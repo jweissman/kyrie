@@ -29,6 +29,8 @@ export type Reach = 'near' | 'off' | 'far' | 'glass';
 // company down after a fight, the line
 // that says so (ActionFeedback.downed): what says a fall twice is known by these, never by the words (OR-5203).
 export interface Typed {
+  // An authored line within this occurrence of an event. Two speakers may say the same thing.
+  utterance?: string;
   ended?: Ended; levelled?: Levelled; roll?: Throw; sight?: SightPart; concluded?: true; fell?: string; ours?: true;
   down?: string[];
   // bout: of a command of several fights (OR-8700), which one an end's line ends, its end's place among the command's

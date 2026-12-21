@@ -113,6 +113,7 @@ export interface Pursuit {
 // within: anywhere inside an area (a city, a country), for what is said there (a Rule or an Event), which waits for
 // the company to be there.
 export type Anchor = 'at' | 'near' | 'beside' | 'within';
+export interface EventLine { text: string; by?: string }
 export interface WorldRule {
   id: string; when: Predicate; effects: Change[]; say?: string; place?: string; anchor?: Anchor;
   // What it says each time after the first the company hears it (see CampaignTick.fire).
@@ -121,7 +122,8 @@ export interface WorldRule {
   then?: string[];
   // A fact its words teach whoever hears them: known, as witnessed, when the company perceives them.
   teaches?: string;
-  // Whose words its quoted speech is (an Event's `said by`, OR-7919): told as their speech, not as narration.
+  // Each part of an Event has its own speaker or is narration. The first speaker is the source of testimony.
+  lines?: EventLine[];
   by?: string;
   // Read again once the rules of the moment have run: a way's opening (see WorldConstructs.opening).
   upkeep?: boolean;

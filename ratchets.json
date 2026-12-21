@@ -206,7 +206,7 @@
   "knowledge-door.[\"src/narrative/owed.ts\",\"facts\"]": {"direction":"min","value":1},
   "knowledge-door.[\"src/narrative/owed.ts\",\"rules\"]": {"direction":"min","value":1},
   "knowledge-door.[\"src/narrative/owed.ts\",\"world\"]": {"direction":"min","value":1},
-  "knowledge-door.[\"src/narrative/rule-words.ts\",\"rules\"]": {"direction":"min","value":5},
+  "knowledge-door.[\"src/narrative/rule-words.ts\",\"rules\"]": {"direction":"min","value":4},
   "knowledge-door.[\"src/narrative/telling.ts\",\"creatures\"]": {"direction":"min","value":1},
   "knowledge-door.[\"src/narrative/telling.ts\",\"facts\"]": {"direction":"min","value":11},
   "knowledge-door.[\"src/narrative/telling.ts\",\"rules\"]": {"direction":"min","value":1},

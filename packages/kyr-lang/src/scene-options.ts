@@ -7,7 +7,7 @@ import { SceneNames } from './scene-names';
 import { SceneCounters } from './scene-counters';
 import { SceneRisks, type Risk } from './scene-risks';
 import { sections, type Beat, type SceneFile, type ScenePage } from './scene-types';
-import type { Change } from './module';
+import type { Change, EventLine } from './module';
 
 // A scene whose choices are written under it (OR-8097; doc/design/proposal-2026-12-09-script-dialect.md, slices 1 and
 // 2): its prose told where it holds, as a situation's is; each bullet an Action of the company where the page stands,
@@ -257,9 +257,6 @@ export class SceneOptions {
   private static beat(condition: string, option: Option, beats: readonly Beat[],
     by: { head: Head; at: PageWhere; n: number }): void {
     const { head, at } = by, party: PageWhere = { ...at, who: 'party' }, r = this.read(option, at);
-    const speaker = beats.find((b): b is Extract<Beat, { kind: 'speech' }> => b.kind === 'speech');
-    const by_ = speaker ? at.names.person(speaker.speaker) : undefined;
-    if (speaker && !by_) { throw new Error(`${at.file}:${speaker.line}: ${speaker.speaker} is no one the cast names`); }
     const told = this.told(beats, party), acts = SceneActs.lower(told.acts, party, told.text);
     at.counts.inline += acts.kyr;
     ScenePages.unspent([acts], at.file, 'a beat the page plays itself', true);
@@ -277,21 +274,25 @@ export class SceneOptions {
     const opened = leads.map(l => SceneValues.fact(l)), effects = acts.changes && opened.every(Boolean)
       ? [...acts.changes, ...opened as Change[]] : undefined;
     ScenePages.emit(at, option.line, SceneValues.beat({ id, when, then, ...effects ? { effects } : {},
-      ...head.at ? { at: head.at } : {}, ...told.text ? { text: told.text } : {}, ...by_ ? { by: by_ } : {},
+      ...head.at ? { at: head.at } : {}, ...told.text ? { text: told.text } : {}, lines: told.lines,
       ...r.teaches ? { teaches: r.teaches } : {} }));
   }
   // What a run of lines tells as one passage: narration as written, each line said in quotes (who says it is the
   // row's speaker or the event's), and the acts in it.
-  private static told(beats: readonly Beat[], at: PageWhere): { text: string; acts: { text: string; line: number }[] } {
-    const parts: string[] = [], acts: { text: string; line: number }[] = [];
+  private static told(beats: readonly Beat[], at: PageWhere) {
+    const lines: EventLine[] = [], acts: { text: string; line: number }[] = [];
     for (const b of beats) {
-      if (b.kind === 'speech') { parts.push(`'${SceneTold.yours(b.words)}'`, ...b.directions); acts.push(...b.acts); }
-      else if (b.kind === 'narration') { parts.push(SceneTold.yours(b.text)); acts.push(...b.acts); }
-      else if (b.kind === 'plain') { parts.push(SceneTold.yours(b.text)); }
+      if (b.kind === 'speech') {
+        const by = at.names.person(b.speaker);
+        if (!by && at.who === 'party') { throw new Error(`${at.file}:${b.line}: ${b.speaker} is no one the cast names`); }
+        lines.push({ text: `'${SceneTold.yours(b.words)}'`, ...by ? { by } : {} }, ...b.directions.map(text => ({ text })));
+        acts.push(...b.acts);
+      } else if (b.kind === 'narration') { lines.push({ text: SceneTold.yours(b.text) }); acts.push(...b.acts); }
+      else if (b.kind === 'plain') { lines.push({ text: SceneTold.yours(b.text) }); }
       else if (b.kind === 'acts') { acts.push(...b.acts); }
       else if (b.kind === 'fence' || b.kind === 'branch' || b.kind === 'option') { continue; }
       else { throw new Error(`${at.file}:${b.line}: a ${b.kind} line is not read under a choice`); }
     }
-    return { text: parts.filter(Boolean).join(' '), acts };
+    return { text: lines.map(l => l.text).filter(Boolean).join(' '), lines, acts };
   }
 }

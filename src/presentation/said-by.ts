@@ -1,21 +1,13 @@
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
 import { Typography } from './typography';
 
-type Line = { text: string; kind: string; by?: string };
+type Line = { text: string; kind: string; by?: string; source?: string };
 
-// Whose words a world's line quotes (OR-7919): an Event `said by` someone tells its quoted speech as their speech, by
-// name, and what is around it as the event it is. Morrow's threat through the grate had been narration in every
-// client and in the radio script ("NARRATOR. ‘Light down there? Good.’ A man's voice…"). Only a declared speaker
-// parts a line: speech is never guessed from the prose.
+// Combat declarations still mix words and directions. Scripted events carry their own
+// lines from the command. An identical cry in a fight must never claim them.
 export class SaidBy {
-  // The lines of a command's world's words that have a speaker, by their words, and that speaker's name.
-  // And a person's own words in a fight (Warns, Comes, Pleads: "Morrow throws down his axe. 'Enough!'"), theirs.
-  // speakers: each Event line heard and who it is said by (RuleWords.by), by their id.
-  static of(campaign: Pick<Campaign, 'module'>, event: Pick<CampaignEvent, 'combat'>, speakers: Map<string, string>): Map<string, string> {
+  static of(campaign: Pick<Campaign, 'module'>, event: Pick<CampaignEvent, 'combat'>): Map<string, string> {
     const out = new Map<string, string>();
-    for (const [text, by] of speakers) {
-      SaidBy.set(out, text, campaign.module.entities.find(e => e.id === by)?.name.split(', ')[0]);
-    }
     if (event.combat.length) { for (const [text, who] of this.fighting(campaign)) { SaidBy.set(out, text, who); } }
     return out;
   }
@@ -39,7 +31,7 @@ export class SaidBy {
   // A line in its parts: each quotation their speech, each run of words between an event; a line with no declared
   // speaker as it was.
   static parted<L extends Line>(line: L, by: Map<string, string>): L[] {
-    const who = ['event', 'change', 'fight'].includes(line.kind) ? by.get(line.text) : undefined;
+    const who = !line.source && ['event', 'change', 'fight'].includes(line.kind) ? by.get(line.text) : undefined;
     if (!who) { return [line]; }
     const text = Typography.curl(line.text), out: L[] = [];
     const quote = /‘([^’]*(?:’\w[^’]*)*)’/g;

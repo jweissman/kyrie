@@ -444,7 +444,7 @@ export class Narrator {
     const informant = action?.schema === 'ask' ? action.bindings?.informant : undefined;
     const speaker = informant ? this.nameOf(campaign, informant) : undefined;
     const spoken = speaker ? feedback.discoveries.map(d => Spoken.speech(d, speaker)) : [];
-    const fight = event.combat.some(e => e.type === 'end'), saidBy = SaidBy.of(campaign, event, RuleWords.by(campaign.module, event));
+    const fight = event.combat.some(e => e.type === 'end'), saidBy = SaidBy.of(campaign, event);
     // What the voice tables told of it (someone joining, a dog patted) stands for the bare result of the command.
     // How a skilled act went (feat) is told before what it came to: the lock picked, then the padlock open (BP-06).
     const [feat = [], voiced = []] = [true, false].map(f => (event.voiced ?? []).filter(v => !Voice.apart(v.kind)
@@ -469,7 +469,7 @@ export class Narrator {
     const chapter = Undertakings.chapter(campaign, event.perceptions);
     // A question someone puts as they are greeted is told after the greeting, as they would say it (RuleWords.askers),
     // and what came to the purse with the world's words is a change, said whatever the room (OR-696).
-    const [put, events] = RuleWords.parted(campaign.module, event.perceptions, feedback.events,
+    const [put, events] = RuleWords.parted(campaign.module, feedback.events,
       { besides: chapter?.text, paid: feedback.paid });
     // A thing changed is told by what came of it (the water going down) before how it is now (the well dry); a wait,
     // by how the place has become (night on the crest) before what broke it off (the Mower come up onto it).
@@ -529,7 +529,7 @@ export class Narrator {
   // long." under it, and again among what happened.
   private static unstopped(event: CampaignEvent, feedback: ActionFeedback): string | undefined {
     const result = feedback.result, stop = event.cut && result
-      ? feedback.events.map(e => FictionalTime.prose(e)).find(e => result === e || result.endsWith(` ${e}`)) : undefined;
+      ? feedback.events.map(e => FictionalTime.prose(e.text)).find(e => result === e || result.endsWith(` ${e}`)) : undefined;
     return stop ? result.slice(0, -stop.length).trim() || undefined : result || undefined;
   }
   // What the act brought to light that its author marked as a revelation (a body found, who drowned the miller): told

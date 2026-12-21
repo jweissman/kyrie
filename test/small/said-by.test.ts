@@ -36,7 +36,7 @@ describe('speech said by a declared speaker', () => {
   Goal false.
 }`);
     const by = SaidBy.of({ module },
-      { combat: [{}] } as Parameters<typeof SaidBy.of>[1], new Map());
+      { combat: [{}] } as Parameters<typeof SaidBy.of>[1]);
     expect(by.get('‘Hold!’')).toBe('Nell');
     expect(by.has('‘Run!’')).toBe(false);
   });

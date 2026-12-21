@@ -47,7 +47,7 @@ export interface ActionFeedback {
   attempt: string; result: string; fallback?: 'arrival' | 'wait';
   // immediate keeps each line with what it was when made.
   resources: Tally[]; time: string; immediate: FeedbackLine[]; discoveries: string[];
-  observations: string[]; available: string[]; unavailable: string[]; events: string[];
+  observations: string[]; available: string[]; unavailable: string[]; events: NonNullable<CampaignEvent['perceptions']>;
   // Of the observations, each one's part of a view from up high, where it is one (its observation's ObservationView,
   // or whose knowledge made it out), in step with them; given only where one is (OR-5204).
   viewed?: (SightPart | null)[];
@@ -348,7 +348,7 @@ export class ActionFeedbackView {
   // What of the world's words came with the purse changing (see RuleWords.paying).
   private static paid(campaign: Campaign, event: CampaignEvent): Pick<ActionFeedback, 'paid'> {
     const paying = RuleWords.paying(campaign), paid = RuleWords.said(event)
-      .filter(p => paying.has(p.id.split('@')[0]!)).map(p => p.text);
+      .filter(p => paying.has(p.id.split('@')[0]!)).map(p => p.id);
     return paid.length ? { paid } : {};
   }
   private static ran(event: CampaignEvent, names: Parameters<typeof CombatPresenter.format>[1]): Pick<ActionFeedback,
@@ -410,7 +410,7 @@ export class ActionFeedbackView {
     // event where the act made one so (what it is goes with it), else as said.
     return { ...feedback, immediate: [...told.map(t => ActionFeedbackView.made(feedback, t)),
       ...feedback.immediate.filter(l => l.witnessed !== undefined || lapsed.has(l.text) || keep.includes(l.text))],
-    events: feedback.events.filter(t => !said.has(t)), ...FeedbackSights.unsaid(feedback, said) };
+    events: feedback.events.filter(t => !said.has(t.text)), ...FeedbackSights.unsaid(feedback, said) };
   }
   // A line of the fight's own telling not made of one event is an exchange of it (from its action), a turning point
   // where its events were one (Telling: turning).
@@ -478,7 +478,7 @@ export class ActionFeedbackView {
       ...aims.length ? { aims } : {}, ...offered.length ? { offered, offeredIds } : {},
       ...amended.length ? { amended } : {}, ...taken.length ? { taken } : {}, ...this.borne(campaign, before, after),
       // Not the world's words held back as told lately (see RuleWords).
-      events: RuleWords.said(event).map(p => p.text), ...this.paid(campaign, event),
+      events: RuleWords.said(event), ...this.paid(campaign, event),
       observations: changed.map(o => FictionalTime.prose(o.text)),
       ...FeedbackSights.viewed(campaign, changed, this.observation.bind(this)),
       available: before.location?.id === after.location?.id ?

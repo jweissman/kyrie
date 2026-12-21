@@ -1,3 +1,6 @@
+import { Narration } from '../../src/presentation/narration';
+import { SaidBy } from '../../src/presentation/said-by';
+import { RuleWords } from '../../src/narrative/rule-words';
 import { describe, expect, it } from 'bun:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -37,6 +40,29 @@ class Gate {
 }
 
 describe('what came of an act, typed', () => {
+  it('keeps each event speaker even when words coincide and the stage direction quotes a sign', async () => {
+    const t = await Tiny.start(`
+      Place gate "the gate" is room at 0, 0.
+      Company party "You" of 1 at gate.
+      Person nell "Nell" at gate { Role "keeper". Ancestry human. Peaceable. }
+      Person robin "Robin" at gate { Role "porter". Ancestry human. Peaceable. }
+      Relation rang(group).
+      Action ring(actor: group) "Ring" { Requires true. On success { Assert rang(actor). } }
+      Event echo at gate when rang(party) "Wait." said by nell, "'Hold!' is cut in the gate.", "Wait." said by robin.
+    `, { horizon: [] });
+    await t.perform('t__ring');
+    const heard = RuleWords.said(t.campaign.history.at(-1)!).filter(p => p.id === 't__echo');
+    expect(heard.map(p => p.text)).toEqual(["Wait. 'Hold!' is cut in the gate. Wait."]);
+    const [, lines] = RuleWords.parted(t.campaign.module, JSON.parse(JSON.stringify(heard)));
+    expect(Narration.once([...lines, ...lines])).toEqual(lines);
+    expect(lines.map(l => l.utterance)).toEqual(['t__echo#0', 't__echo#1', 't__echo#2']);
+    expect(lines).toMatchObject([
+      { source: 'rule:t__echo', kind: 'speech', text: 'Wait.', by: 'Nell' },
+      { source: 'rule:t__echo', kind: 'event', text: "'Hold!' is cut in the gate." },
+      { source: 'rule:t__echo', kind: 'speech', text: 'Wait.', by: 'Robin' },
+    ]);
+    expect(SaidBy.parted(lines[1]!, new Map([[lines[1]!.text, 'Nell']]))).toEqual([lines[1]!]);
+  });
   it('gives a roll its die and need, and the page draws the die from them', async () => {
     const t = await Gate.plead('fail');
     const roll = t.leaf.exchange!.lines.find(l => l.kind === 'roll');

@@ -10,7 +10,17 @@ export class InformationParser {
   static teaching(teaches: Node): { teaches?: string } {
     return teaches.children.length ? { teaches: teaches.children[0]!.children[1]!.sourceString } : {};
   }
+  static EventLine(text: Node, by: Node) {
+    return { text: InformationParser.ast(text) as string,
+      ...(by.children.length ? { by: by.children[0]!.children[2]!.sourceString } : {}) };
+  }
+  static passage(first: Node, rest: Node) {
+    const lines = [first, ...rest.children].map(n => InformationParser.ast(n) as import('./module').EventLine);
+    const by = lines.find(l => l.by)?.by;
+    return { text: lines.map(l => l.text).join(' '), ...by ? { by, lines } : {} };
+  }
   static readonly actions = {
+    EventLine: InformationParser.EventLine,
     Information_plain: InformationParser.InformationPlain, KnownBy: InformationParser.KnownBy,
     DeniedBy: InformationParser.DeniedBy, Speakers: InformationParser.Speakers,
   };

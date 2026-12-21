@@ -1492,6 +1492,19 @@ A topic can be grave too: a hand shaken on a bargain, in the middle of talk (`Gr
   }
 ```
 
+### An event with several voices
+
+Write each part in order, separated by commas. Give each spoken line its own `said by`.
+Leave directions unsigned, including directions that quote a sign.
+
+```text
+  Event echo at gate when rang(party)
+    "Wait." said by nell, "'Hold!' is cut in the gate.", "Wait." said by robin.
+```
+
+The company hears Nell and Robin separately. If an event teaches a fact, its first speaker
+is the source. A scene script supplies these parts from its speakers and directions.
+
 ### Words that teach
 
 What is known is learned, not set: a rule cannot `Assert knows(…)`. A rule's or an event's words can teach what they

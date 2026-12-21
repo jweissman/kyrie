@@ -88,10 +88,14 @@ export class SceneValues {
   // A beat a page plays itself (SceneOptions' beat): an Event where words are told, said by whoever speaks, else a
   // Rule of the world's; each the parser's own field for its line (its Kyr given whole, kyr, as its twin's words).
   // then: what it does as Kyr, its twin's words; effects, the same as values, where all of it is (else its Kyr).
-  static beat(b: { id: string; when: When; then: string; effects?: Change[]; at?: string; text?: string; by?: string;
+  static beat(b: { id: string; when: When; then: string; effects?: Change[]; at?: string; text?: string;
+    lines: import('./module').EventLine[];
     teaches?: string }): string {
+    const by = b.lines.find(l => l.by)?.by;
+    const words = by ? b.lines.map(l => JSON.stringify(l.text) + (l.by ? ` said by ${l.by}` : '')).join(', ')
+      : JSON.stringify(b.text);
     const kyr = b.text !== undefined ? `Event ${b.id}${b.at ? ` at ${b.at}` : ''} when ${this.words(b.when)} `
-      + `${JSON.stringify(b.text)}${b.by ? ` said by ${b.by}` : ''}${b.teaches ? ` teaches ${b.teaches}` : ''} then { ${b.then} }`
+      + `${words}${b.teaches ? ` teaches ${b.teaches}` : ''} then { ${b.then} }`
       : `Rule ${b.id} when ${this.words(b.when)} { ${b.then} }`;
     if (!b.effects || /\{\w+\}/.test(this.words(b.when))) { return kyr; }
     const when = this.condition(b.when);
@@ -99,7 +103,7 @@ export class SceneValues {
       return ModuleSource.field({ field: 'rule', value: { id: b.id, when, effects: b.effects } }, kyr,
         this.of('Rule'));
     }
-    const value = { id: b.id, ...b.by ? { by: b.by } : {}, ...b.at ? { anchor: { kind: 'at', id: b.at } } : {}, when,
+    const value = { id: b.id, ...by ? { by, lines: b.lines } : {}, ...b.at ? { anchor: { kind: 'at', id: b.at } } : {}, when,
       text: b.text, ...b.teaches ? { teaches: b.teaches } : {}, effects: b.effects };
     return ModuleSource.field({ field: 'event', value }, kyr, this.of('Event'));
   }

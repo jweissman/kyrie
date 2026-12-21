@@ -117,7 +117,7 @@ describe('an engine update, known by what its line was made as', () => {
       rules: [{ id: 'l1_learned', say: known, teaches: 'k', effects: [], when: {} },
         { id: 'told', say: 'Old letters run along the lintel.', teaches: 'j', effects: [], when: {} }] } as unknown as Module;
     const [, lines] = RuleWords.parted(module, [{ id: 'l1_learned@3', text: known },
-      { id: 'told@3', text: 'Old letters run along the lintel.' }], [known, 'Old letters run along the lintel.']);
+      { id: 'told@3', text: 'Old letters run along the lintel.' }]);
     expect(lines.map(l => !!l.update)).toEqual([true, false]);
   });
 });

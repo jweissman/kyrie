@@ -49,7 +49,8 @@ export class Narration {
   // is said once for each fight, by its end (bout): the second of two fights won in one command ends "The fight is
   // won." too (OR-8701).
   static once<L extends { text: string; kind: string } & Typed>(lines: L[]): L[] {
-    const keys = lines.map(l => `${l.text}${l.concluded && l.bout !== undefined ? `#${l.bout}` : ''}`);
+    const keys = lines.map(l => l.utterance !== undefined ? `part:${l.utterance}`
+      : `words:${l.text}${l.concluded && l.bout !== undefined ? `#${l.bout}` : ''}`);
     return lines.filter((l, i) => ((l.kind === 'fight' && !l.concluded) || keys.indexOf(keys[i]!) === i)
       && !(l.used && lines.some(o => o !== l && o.names?.includes(l.used!))));
   }
