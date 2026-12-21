@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { QuantityCaution } from '../../scripts/quantity/caution';
 import { QuantityStaging } from '../../scripts/quantity/staging';
 import { ItemCatalog } from '../../src/item-catalog';
+import { Tiny } from '../support/tiny';
 import { Battle } from '../../src/battle';
 import { Content } from '../../src/content';
 import { CreatureStore } from '../../src/creature-store';
@@ -34,6 +35,27 @@ const adit = (seed: string, careful = true) => {
   return { broke, won: b.state.outcome === 'fighters', near: ours.some(c => c.hp <= c.maxHp / 3) };
 };
 describe('the expeditions\' caution', () => {
+  it('puts on the cloak bought for the next descent (OR-10335)', async () => {
+    const t = await Tiny.start(`Module region "The house" {
+      Place s1_taproom "the taproom" is room. Company party "You" of 1 at s1_taproom.
+      Person s1_nest "Nest" at s1_taproom { Role "an innkeeper". Peaceable. Pronouns she.
+        Sells cloak_of_protection for 100 coin from 1. }
+      Measure s1_deepest(group). Initially Set s1_deepest(party) to 2.
+      Initially Set quantity(party, gold) to 100.
+    }`, { horizon: ['services'], party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
+    const played: string[] = [], stops: string[] = [];
+    QuantityStaging.invested.set(t.session, 300);
+    await QuantityStaging.buy(t.session, {
+      ids: () => t.journey.choices().map(c => c.command),
+      walk: async (_, room) => { stops.push(room); },
+      act: async (_, id) => { played.push(id!); await t.perform(id!); return true; },
+    });
+    expect(stops).toEqual(['region__s1_taproom', 'region__s1_shop']);
+    const args = '(region__s1_nest_cloak_of_protection_1,region__member_party_1)';
+    expect(played).toEqual(['buy_item' + args, 'equip_item' + args]);
+    expect(QuantityStaging.invested.get(t.session)).toBe(400);
+    expect(t.campaign.fighters[0]!.equipment.modifiers).toMatchObject({ ac: -1, saveVersusAll: 1 });
+  });
   it('breaks off a fight going badly: anyone at a third, or at half with the foes still strong', () => {
     // s4's adit: Wenna at 6 of 14, two of three robbers unhurt, fell the next blow.
     expect(QuantityCaution.flees([f('fighters', 6, 14), f('fighters', 8, 12), f('goblins', 7, 7), f('goblins', 0, 6),
