@@ -98,7 +98,7 @@ and travel: (MapRows: Doable's rows carry their command as does), and the bark's
 
 | class | reads |
 |---|---|
-| semantic | 41 |
+| semantic | 40 |
 | formatting | 50 |
 | diagnostics | 13 |
 | catalog | 7 |
@@ -157,13 +157,12 @@ a sale or a request for news identified by the command text. Live choices need t
 - src/presentation/promotion.ts:542: `const command = c.leaves?.[w], aspect = Aspects.by[w], borne = w === 'own' || (w === 'spoils' && /^sell_/.test`
 - src/ui/news-fold.ts:52: `static hearsay(command: string): boolean { return /^ask\([^,]+,word\w*__/.test(command); }`
 
-### semantic: speech-by-words (3)
+### semantic: speech-by-words (2)
 
-quotation marks in mixed prose still decide the speech paragraphs and whether to keep a whole passage (OR-5203)
+quotation marks in mixed prose still decide the speech paragraphs and the delivery of a response (OR-5203)
 
 - src/presentation/said-by.ts:47: `for (const m of text.matchAll(quote)) {`
 - src/presentation/spoken.ts:54: `if (!actor || !form || (form === 'prose' && !SpeechTurns.spans(Typography.curl(text)).some(s => s.quoted))) {`
-- src/frame/scene-told.ts:158: `const spoken = SpeechTurns.spans(Typography.curl(life.text)).some(s => s.quoted);`
 
 ### semantic: row-by-label (1)
 
@@ -205,7 +204,7 @@ the engine's own words shaped for saying: a stop added, a sentence's first, a la
 - src/frame/menu-model.ts:295: `const ask = /^(Ask|Tell|Show|Offer|Give|Pay) (about|what|why|how|if|for|whether|that|where|who)\b/.exec(label)`
 - src/frame/menu-model.ts:298: `return /^\w+( \w+)?( of| at| to| with)?$/.test(label) ? '${label} ${this.inline(subject.name)}' : label;`
 - src/frame/notebook.ts:87: `? 'Someone you know of' : 'Somewhere you know of', ...n.name.includes(', ')`
-- src/frame/scene-told.ts:67: `return /^.*?[.!?](?=\s|$)/.exec(text)?.[0] ?? text;`
+- src/frame/scene-told.ts:66: `return /^.*?[.!?](?=\s|$)/.exec(text)?.[0] ?? text;`
 - src/frame/trade-use.ts:56: `return first && { ...first, label: /^(for|to)\b/i.test(first.label) ? '${buy.label} ${first.label}' : buy.labe`
 - src/ui/choice-grouping.ts:353: `if (!text) { return rule.slot === 'target' && subject && /\S/.test(data.choice) && !data.choice.includes('; ')`
 - src/ui/intentions.ts:48: `const label = id === 'look' || !only.label.includes(' ') ? this.with(only.label, name) : only.label;`
@@ -407,3 +406,10 @@ destination. A quarter reached on the way is selected from the available steps.
 An old itinerary can refer to a door that has since moved, so it uses the Mercy
 reader for a single recorded invocation. LedAgain keeps the committed step with
 the record of what the player followed. See test/small/journey-led-round.
+
+## The glance on arrival (OR-9547)
+
+The count fell from 41 to 40. The terminal, page and Spectrum keep the selected
+observation whole even without quotation marks. When the same passage belongs
+to the setting, its last sentence can still wait for a closer look. See
+test/small/speech-verbatim and test/small/life-told-once.

@@ -32,6 +32,16 @@ describe('speech, verbatim in every client', () => {
     const terminal = new TerminalScene().lines(t.screen, t.leaf, 'arrive').join(' ');
     for (const client of [page, spectrum, terminal]) { expect(plain(client)).toContain(plain(words)); }
   });
+  it('keeps the same observation in all three clients without quotation marks', async () => {
+    const extra = 'He points out a snag across the ford.';
+    const t = await Tiny.start(kyr.replace("'Mind the ford. It took my brother.'", extra), { horizon: [] });
+    const told = SceneTold.of({ screen: t.screen, leaf: t.leaf, subjects: SceneModel.build(t.screen).subjects });
+    const life = told.find(p => p.kind === 'life');
+    const terminal = new TerminalScene().lines(t.screen, t.leaf, 'arrive').join(' ');
+    const spectrum = told.flatMap(p => ZxPlay.part(p)).map(l => l.text).join(' ');
+    expect(life?.text).toBe('Hale looks up from his nets. ' + extra);
+    for (const client of [spectrum, terminal]) { expect(plain(client)).toContain(plain(extra)); }
+  });
   it('says a talk\'s answer in the same words in each, as its author wrote them', async () => {
     const t = await Tiny.start(kyr, { horizon: [] });
     await t.play('Talk to Hale');
