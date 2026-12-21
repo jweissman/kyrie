@@ -132,7 +132,7 @@ export class Origins {
     const town = p && this.home(region, p.bindings.town ?? '');
     if (!town || !member.name) { return member; }
     const as = member.pronouns === 'she' || member.pronouns === 'he' ? member.pronouns : 'they';
-    return { ...member, name: FamilyNames.household({ key: `${town.name}:drover`, people: member.raceId ?? 'human',
+    return { ...member, name: FamilyNames.household({ key: `${RegionKey.town(region, town)}:drover`, people: member.raceId ?? 'human',
       roster: '', own: member.name, as }).you ?? member.name };
   }
   // The origin's module, written against this world, for the campaign to install after the region.
