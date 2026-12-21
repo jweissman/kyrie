@@ -32,6 +32,11 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Spectrum\'s first hour', () => 
         pointer: size.touch });
       const hour = new ZxHour(page, size.touch);
       await hour.begin();
+      console.log('PHONE BOUNDS', await page.evaluate(() =>
+        ['.zx', '.zx-box', '.zx-row'].map(selector => {
+          const e = document.querySelector(selector)!, r = e.getBoundingClientRect();
+          return [selector, r.left, r.right, e.clientWidth, e.scrollWidth, innerWidth];
+        })));
       await hour.opening();
       const traded = await hour.town();
       const rounds = await hour.fight();

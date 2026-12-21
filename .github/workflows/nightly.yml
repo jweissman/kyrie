@@ -539,15 +539,12 @@ jobs:
           path: kyrie/node_modules/.cache/kyrie-parse
           key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}
           restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
-      - run: bun test test/glance-liberty.test.ts
       - run: bunx playwright-core install --with-deps chromium
-      - run: bun test test/glance-browser.test.ts test/hollins-browser.test.ts -t 'comes to Freezeland Street|comes down the moor road'
-        env: { KYRIE_BROWSER: "1", GLANCE_SHOTS: "/tmp/freezeland", HOLLINS_SHOTS: "1" }
-      - run: cp doc/adventures/behind-the-wainscot/playtest/browser-6-chart.png /tmp/freezeland/
+      - run: bun test test/spectrum-hour-browser.test.ts -t '390 by 844'
+        env: { KYRIE_BROWSER: "1", KYRIE_ZX_SHOTS: "/tmp/phone" }
       - uses: actions/upload-artifact@v4
-        with:
-          name: freezeland
-          path: /tmp/freezeland
+        if: always()
+        with: { name: phone, path: /tmp/phone }
   browser:
     if: ${{ (!inputs.only && github.ref == 'refs/heads/main') || contains(format(' {0} ', inputs.only), ' browser ') }}
     name: "4 · browser specs ${{ matrix.shard }}/6"
