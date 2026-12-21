@@ -12,7 +12,7 @@ import { Marks } from '../../../src/presentation/marks';
 import type { Campaign } from '../../../src/campaign/campaign';
 import type { CreatureStore } from '../../../src/creature-store';
 import { ModuleWriter } from 'kyr-lang';
-import { ambush, spent, pit, grate, aledFree, has, rolled, dark, lit, freed, below, armed } from '../../support/mill-journey';
+import { ambush, payMorrow, spent, pit, grate, aledFree, has, rolled, dark, lit, freed, below, armed } from '../../support/mill-journey';
 import { Walked } from '../../support/walked';
 import { Runner } from '../../../src/cli/runner';
 import { ChoiceList } from '../../../src/presentation/choice-list';
@@ -468,8 +468,8 @@ describe('the contested opening, the oubliette under the mill', () => {
     // Held, the yard's road is refused.
     expect(road(j)).toBe(false);
     const gold = j.campaign.world.number(ModuleWriter.call('quantity', 'party', 'gold'));
-    await j.play('Give Morrow the toll-silver');
-    expect([has(j, 'paid'), holds(j), has(j, 'beaten')]).toEqual([true, false, false]);
+    await payMorrow(j);
+    expect([holds(j), has(j, 'beaten')]).toEqual([false, false]);
     expect(j.holds('dead', 'oubliette__miller')).toBe(false);
     expect(j.campaign.world.number(ModuleWriter.call('quantity', 'party', 'gold'))).toBe(gold);
     expect((j.screen().aims ?? []).some(a => a.id.startsWith('oubliette__'))).toBe(false);

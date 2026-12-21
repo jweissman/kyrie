@@ -112,7 +112,9 @@ Feature: Generated stories that play authored patterns with local people, places
       test/support/mill-journey tries the spent command on both paths. Morrow taking the company and the company
       taking Morrow use opposite directions of captured. Shielding the match changes the difficulty read by
       the next roll. The 13 repeat questions now read the original topic's installed receipt. The receipt
-      alone does not count as a consequence. The 46 acts read nine distinct private gates, down from 27.
+      alone does not count as a consequence. Kell lowering the ladder and bolting it on escape
+      change the grate. The wheel-pit flags lift whether Aled or the player digs. Paying Morrow transfers
+      the sack to him. The 46 acts read six distinct private gates, down from 27.
       Telling from the delta and the remaining word reads still need proof.
     When: M22-beta, Instruments
 

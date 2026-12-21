@@ -20,7 +20,7 @@ describe('an opening in scene form', () => {
     expect(census.missing).toEqual([]);
     expect(census.privateReads).toEqual([]);
     const flags = census.privateRequirements.map(r => r.flag);
-    expect(flags.length).toBeLessThanOrEqual(9);
+    expect(flags.length).toBeLessThanOrEqual(6);
     const recalls = mill.actions.filter(a => a.recalls);
     expect(recalls.length).toBeGreaterThanOrEqual(13);
     for (const a of recalls) {
@@ -28,7 +28,7 @@ describe('an opening in scene form', () => {
       expect(a.requires).toMatchObject({ kind: 'and', right: receipt });
       expect(mill.actions.find(q => q.id === a.recalls)!.success).toContainEqual({ kind: 'assert', call: receipt });
     }
-    for (const gone of ['caged', 'penned', 'sheltered']) { expect(flags).not.toContain(gone); }
+    for (const gone of ['caged', 'penned', 'sheltered', 'paid', 'dug', 'banked']) { expect(flags).not.toContain(gone); }
     const trap = mill.actions.find(a => a.id === 'tell_morrow_the_silver_lies_in_the_toll_pit')!;
     expect(trap.success).toContainEqual({ kind: 'assert', call: ModuleWriter.call('captured', 'actor', 'captain') });
     expect(flags).not.toContain('kellTaken');

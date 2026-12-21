@@ -59,7 +59,7 @@ describe('the mill told true again', () => {
     expect(action('take_the_iron_bar_off_the_wheel_shaft')).toContain('Assert handed(bar, actor).');
     expect(action('lift_the_wheel_pit_flags_and_dig')).toContain('Assert handed(tollsack, actor).');
     expect(action('lever_up_the_race_grating_and_pull_wenna_out')).not.toContain('barTaken');
-    expect(action('give_morrow_the_toll_silver')).toMatch(/carries\(actor, tollsack\)[^]*Spend toll_silver from actor\./);
+    expect(action('give_morrow_the_toll_silver')).toMatch(/carries\(actor, tollsack\)[^]*Assert handed\(tollsack, captain\)\./);
   });
   it('reads Aled dead only when he is slain, never a fall at no hit points; cut down only by himself up (OR-10047)', () => {
     const slain = String.raw`\(memberOf\(\?m, miller\) and slain\(\?m\)\)`;

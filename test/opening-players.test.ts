@@ -322,7 +322,7 @@ describe("the oubliette's knot", () => {
     await played(j, ['Take the iron bar off the wheel-shaft', 'Lever up the race-grating', 'Cut Aled Hale loose',
       'Lift the wheel-pit flags and dig', 'Cut the bell-rope', 'Up to the mill yard', 'Give Morrow the toll-silver'],
     broken);
-    expect(has(j, 'paid')).toBe(true);
+    expect(j.holds('carries', 'oubliette__captain', 'oubliette__tollsack')).toBe(true);
     expect([turned(j), j.campaign.world.number(ModuleWriter.call('standingWith', backer, 'party'))]).toEqual([false, 1]);
     resolved(j);
     expect(broken).toEqual([]);

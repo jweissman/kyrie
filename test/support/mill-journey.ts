@@ -19,6 +19,8 @@ export const lit = [...dark, 'Ask Wenna how to get out'];
 // Lit (Wenna tells her plan through the bars), the fire banked and Kell taken off the ladder, the grate open.
 export const freed = async (j: Journey): Promise<void> => {
   await j.play(...lit, 'Bank the fire under the straw');
+  expect(grate(j, 'descending')).toBe(true);
+  expect(j.offers('Bank the fire under the straw')).toBe(false);
   await rolled(j, 'pass', 'Take Kell as he steps off the ladder');
 };
 // Out of the pit into the cellar, the gear taken back, the rats fought (OR-8733: the first fight, Wenna still below).
@@ -48,7 +50,8 @@ export const spent = async (j: Journey, declaration: string) => {
 export const ambush = async (j: Journey, caught: boolean) => {
   const event = await spent(j, 'take_kell_as_he_steps_off_the_ladder');
   const alarm = ['oubliette__captain', 'oubliette__kell', 'oubliette__alarm'];
-  expect(has(j, 'banked')).toBe(true);
+  expect(grate(j, 'descending')).toBe(false);
+  expect(grate(j, 'abandoned')).toBe(!caught);
   expect(j.holds('captured', 'party', 'oubliette__kell')).toBe(caught);
   expect(j.holds('toldBy', ...alarm)).toBe(!caught);
   expect(j.holds('knows', 'oubliette__captain', 'oubliette__alarm')).toBe(!caught);
@@ -56,4 +59,14 @@ export const ambush = async (j: Journey, caught: boolean) => {
   const changes = EventDelta.of(event).changes;
   expect(changes).toContainEqual(caught ? { sign: '+', name: 'captured', args: ['party', 'oubliette__kell'] }
     : { sign: '+', name: 'toldBy', args: alarm });
+};
+
+// The same sack leaves the company and goes to the captain. The mill is freed by the payment.
+export const payMorrow = async (j: Journey) => {
+  expect(j.holds('state', 'oubliette__flagslab', 'oubliette__lifted')).toBe(true);
+  expect(j.holds('carries', 'party', 'oubliette__tollsack')).toBe(true);
+  await j.play('Give Morrow the toll-silver');
+  expect(j.holds('carries', 'party', 'oubliette__tollsack')).toBe(false);
+  expect(j.holds('knows', 'party', 'oubliette__freed_mill')).toBe(true);
+  expect(j.holds('carries', 'oubliette__captain', 'oubliette__tollsack')).toBe(true);
 };
