@@ -138,13 +138,11 @@ export class SceneTold {
   private static life({ leaf, subjects }: ToldOf): Extract<ToldPart, { kind: 'life' }> | undefined {
     const g = leaf.glance!, life = g.life;
     if (!life) { return undefined; }
-    // A sign can join several of the setting's sounds. The setting already owns that whole
-    // passage, including any part held for a closer look (OR-7265).
-    const told = leaf.situation.map(t => Typography.curl(t)).join(' ');
-    // A person's observation can also be buried in a paragraph held for a closer
-    // look (Gant at the fair, OR-10348). Only the words actually drawn can stand in for it.
-    if (!life.danger && !life.subject && told.includes(Typography.curl(life.text))) { return undefined; }
-    const drawn = (leaf.glanced?.situation ?? leaf.situation).map(t => Typography.curl(t)).join(' ');
+    // The stair's sounds are joined across several lines, some held for a closer look (OR-7265).
+    // For other observations only the lines actually drawn count, even for an unnamed
+    // observation like the Lady at the chart table (OR-10348).
+    const lines = life.sounds ? leaf.situation : leaf.glanced?.situation ?? leaf.situation;
+    const drawn = lines.map(t => Typography.curl(t)).join(' ');
     const subject = life.subject ? subjects.find(x => x.id === life.subject) : undefined;
     const ids = { ...life.id ? { id: life.id } : {}, ...life.subject ? { subject: life.subject } : {} };
     if (life.danger && subject) {
