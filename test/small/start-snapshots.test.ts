@@ -1,5 +1,7 @@
 import { describe, expect, it, spyOn } from 'bun:test';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
+import { EngineCreation } from '../../web/engine/engine-creation';
+import { EngineForesight } from '../../web/engine/engine-foresight';
 import { EngineStarts } from '../../web/engine/engine-starts';
 import { Creation } from '../../web/engine/creation';
 import { EngineAhead } from '../../web/engine/engine-ahead';
@@ -54,6 +56,12 @@ describe('a start made ahead', () => {
       starts.readying(request);
       await starts.settled();
       expect(reads).toEqual([]);
+      const abandoned = new EngineStarts(creation, () => undefined);
+      abandoned.readying({ ...request, origin: 'wanderer' }, 'read');
+      const finished = abandoned.settled();
+      abandoned.drop();
+      await finished;
+      expect(reads).toEqual([]);
       const custom = new EngineStarts(creation, () => undefined);
       custom.readying({ ...request, origin: 'wanderer' }, 'read');
       await custom.settled();
@@ -62,6 +70,21 @@ describe('a start made ahead', () => {
       EngineAhead.store = previous;
       origin.mockRestore();
     }
+  });
+  it('returns a seed asked on the title without starting its country after a save opens', async () => {
+    const pool = Promise.withResolvers<string[]>(), seeds = spyOn(EngineAhead, 'seeds').mockReturnValue(pool.promise);
+    const creation = new Creation(), starts = new EngineStarts(creation, () => undefined);
+    const foresight = new EngineForesight(creation, new EngineCreation(), starts);
+    const ahead = spyOn(foresight, 'ahead').mockImplementation(() => undefined);
+    try {
+      const asked = foresight.asked({ kind: 'seed' });
+      foresight.drop();
+      pool.resolve(['ford']);
+      expect(await asked).toBe('ford');
+      expect(ahead).not.toHaveBeenCalled();
+      expect(await foresight.asked({ kind: 'seed' })).toBe('ford');
+      expect(ahead).toHaveBeenCalledWith('ford');
+    } finally { seeds.mockRestore(); ahead.mockRestore(); }
   });
   it('uses only the matching stock opening of the same edition, falling back on damaged lines', async () => {
     const told = { title: 'The pit', beats: ['The rope falls.'], dark: true as const };
