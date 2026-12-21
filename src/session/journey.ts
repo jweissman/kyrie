@@ -1,3 +1,4 @@
+import { CommandRefused } from '../campaign/command-refused';
 import { PlaySession, type CombatController } from './play-session'; import { Config } from '../ports/config';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
 import type { BundleSource } from '../campaign/bundle-source';
@@ -406,7 +407,7 @@ export class Journey {
   private async untold(hour: Offered): Promise<string | undefined> {
     let done: Commanded;
     try { done = await this.commanded({ key: hour.command }); } catch (error) {
-      if (error instanceof Error && error.message.startsWith('Unavailable command')) { return undefined; }
+      if (error instanceof CommandRefused && error.at === 'command') { return undefined; }
       throw error;
     }
     const event = done.result;
