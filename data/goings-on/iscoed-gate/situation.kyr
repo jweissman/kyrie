@@ -116,9 +116,13 @@ Module gate "The last sea-gate" {
   // The claim, and with it what came of the cold pans' fuel boat (data/goings-on/iscoed-pans; ST-04): which pans burned
   // is the salt the reeve writes into her tally before it goes north (what the Exchange reads of a tally past the march
   // is its own: WD-16).
-  Topic claim with reeve "Tell the reeve the sea-gate at Gatesend shuts" when mended(party) and not gateClaimed(actor) and not knows(actor, saltwhole) and not knows(actor, saltshared) and not knows(actor, saltlost) once {
-    Says "The reeve rides out to see for herself before she pays, and stands on the sea-bank a long while with the wind in her cloak. Then thirty crowns, counted out on the gatehouse sill. 'The fen owes you,' she says. 'So do I. When the tally goes up to the Tower of the Scales this quarter, I will need someone to carry it who knows what the sea costs.'".
+  Topic claim with reeve "Tell the reeve the sea-gate at Gatesend shuts" when mended(party) and not gateClaimed(actor) and not knows(actor, saltsacks) and not knows(actor, saltwhole) and not knows(actor, saltshared) and not knows(actor, saltlost) once {
+    Says "The reeve counts out thirty crowns on the gatehouse sill. 'The fen owes you. Take my tally north to the Tower of the Scales.'".
     On discuss { Increase quantity(actor, gold) by 30. Assert gateClaimed(actor). Give tally_case to actor. Assert knows(actor, road_north). }
+  }
+  Topic claim_sacks with reeve "Tell the reeve the sea-gate at Gatesend shuts" when mended(party) and not gateClaimed(actor) and knows(actor, saltsacks) once {
+    Says "The reeve counts out thirty crowns. 'Take this north to the Tower of the Scales.' She writes on the tally. 'Salt of {town}: two sacks, two days of boiling.'".
+    On discuss { Increase quantity(actor, gold) by 30. Assert gateClaimed(actor). Give tally_case to actor. Assert knows(actor, road_north). Assert saltWritten(actor). }
   }
   Topic claim_whole with reeve "Tell the reeve the sea-gate at Gatesend shuts" when mended(party) and not gateClaimed(actor) and knows(actor, saltwhole) once {
     Says "The reeve counts out thirty crowns. 'Take my tally north to the Tower of the Scales.' She adds a line. 'Salt of {town}: one salter's pans, a month's boiling; Ffion Wyn's, none.' She seals it. 'A short march. The Exchange will price Iscoed's jar as dear as ever, and thank me for it.'".

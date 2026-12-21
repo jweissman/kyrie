@@ -53,8 +53,8 @@ Module pans "The cold pans" {
     Says "{trader} wipes salt off both hands. 'No fuel. The boat from {fuelvillage} is two days late and there's not a stick to be had in {town}: the ridge wood is the reeve's and the peat is wet. Three days cold and the brine's spoiled, and the season with it.' A look at your arms. 'If you've a back, I'll pay for it. Get me fuel and there's work here after.'".
     On discuss { Assert asked(actor). Assert knows(actor, cold). Retract knows(actor, chimney). }
   }
-  Topic ianto_boat with ianto "Ask Ianto about the fuel boat" when not fuelled(party) and not afloat(party) and not aground(party) and not carted(party) once {
-    Says "'Broke it on the windlass, loading her,' says Ianto, and nods at the arm. 'She's full. Two sacks would keep his fires a day or two; the whole load, a month. I can't pole her down with one arm, and nobody here will take her through the sluice-cut since the water went wrong.' He looks at you. 'You could carry two. Or pole her, if you've done it.'".
+  Topic ianto_boat with ianto "Ask Ianto about the fuel boat" when not fuelled(party) once {
+    Says "'Broke it on the windlass, loading her,' says Ianto, tapping the splint. 'A month of boiling in that load. Two sacks on your back would buy him two days.'".
     On discuss { Assert knows(actor, boatman). }
   }
   // Why nobody at the staithe will take her through: they have been told not to (the sheet's opposing claim).
@@ -140,7 +140,7 @@ Module pans "The cold pans" {
   }
   Milestone m_fuelled "kept {trader}'s pans burning" worth 100 when fuelled(party).
   // Meeting Ianto explains the delay. The same errand still needs somebody to move the fuel.
-  Objective cold_aim when (knows(party, cold) or knows(party, boatman)) and not fuelled(party) and not spoiled(party) and not carted(party) and not afloat(party) and not aground(party) and not holding(party, fuel_sack_kind) toward ianto by staithe "Get fuel from Ianto's boat at {fuelvillage}: the salt-pans at {town} go cold in three days without it.".
+  Objective cold_aim when (knows(party, cold) or knows(party, boatman)) and not fuelled(party) and not spoiled(party) and not carted(party) and not afloat(party) and not aground(party) and not holding(party, fuel_sack_kind) toward ianto by staithe "Get charcoal from Ianto's fuel boat at {fuelvillage}: the salt-pans at {town} go cold in three days without it.".
   Objective cold_stranded when aground(party) and not holding(party, fuel_sack_kind) and not fuelled(party) and not spoiled(party) toward sacks by staithe "Take two sacks from the staithe. The boat is aground.".
   Objective cold_carry when holding(party, fuel_sack_kind) and not afloat(party) and not carted(party) and not fuelled(party) and not spoiled(party) toward trader by shop "Give {trader} the charcoal at the salt-house in {town}.".
   Objective cold_down when (afloat(party) or carted(party)) and not fuelled(party) and not spoiled(party) toward trader by shop "Bring the boat to {town} and tell {trader} at the salt-house who gets the fuel.".
