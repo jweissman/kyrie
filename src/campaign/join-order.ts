@@ -83,7 +83,8 @@ export class JoinOrder {
     if (!kept) { return order; }
     const is = { ...now, creatures: JoinOrder.ids(now.store) }, keys = { module: this.module,
       definition: this.definition };
-    for (const slot of kept.slots) { order.slots.set(slot.id, KeptJoins.held(slot, is, keys)); }
+    const restored = new KeptJoins();
+    for (const slot of kept.slots) { order.slots.set(slot.id, restored.held(slot, is, keys)); }
     for (const [k, rank] of kept.ranks) { order.ranks.set(k, rank); }
     for (const [entry, rank] of kept.entries) {
       const found = WorldSlots.entry(now.world, entry);

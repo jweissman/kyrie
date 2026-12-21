@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { KeptJoins, type KeptJoinOrder } from '../../src/campaign/kept-joins';
 import { JoinLookups } from '../../src/campaign/join-lookups';
 
 // What JoinOrder reads of the lists it places, kept from one placement to the next (OR-9363): each answer the one a
@@ -11,6 +12,25 @@ class Draws {
   next(n: number): number { this.seed = (this.seed * 1103515245 + 12345) & 0x7fffffff; return this.seed % n; }
 }
 describe('what a placement reads of the lists it places', () => {
+  it('shares equal prefixes only within an opening of the same list (OR-7850)', () => {
+    const restore = new KeptJoins(), entities = [{ id: 'a' }, { id: 'b' }, { id: 'c' }];
+    const slot = (runs: KeptJoinOrder['slots'][number]['module'][string]) => ({
+      id: 'den', rank: 1, module: { entities: runs }, definition: {}, catalog: {}, creatures: [],
+      world: { relations: [], measures: [] } });
+    const keys = { module: { entities: ['e', 'id'] }, definition: {} };
+    const read = (reader: KeptJoins, list: E[], kept = slot([[0, 2]])) =>
+      KeptJoins.read(reader.held(kept, { module: { entities: list }, definition: {}, creatures: [] } as unknown as
+        Parameters<KeptJoins['held']>[1], keys).module, 'entities');
+    const first = read(restore, entities);
+    expect(first).toEqual(entities.slice(0, 2));
+    expect(first[0]).toBe(entities[0]!);
+    expect(read(restore, entities)).toBe(first);
+    expect(read(restore, [...entities])).not.toBe(first);
+    expect(read(new KeptJoins(), entities)).not.toBe(first);
+    expect(read(restore, entities, slot([[0, 3]]))).not.toBe(entities);
+    expect(read(restore, entities, slot([[1, 3]]))).toEqual(entities.slice(1));
+    expect(read(restore, entities, slot([[0, 1], { x: 'gone' }, [2, 3]]))).toEqual([entities[0], 'gone', entities[2]]);
+  });
   it('finds the entries of these keys, and whether a slot holds an entry, as reading them whole does', () => {
     const draws = new Draws(7), rand = draws.next.bind(draws);
     for (let round = 0; round < 60; round++) {

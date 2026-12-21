@@ -474,6 +474,38 @@ declared time-based activation for early hooks. 5. Split local hooks from distan
    the first frame 3017 -> 2991 ms, taken up between frames 1210 -> 680, the first act pressed at once 4390 -> 3808
    (the walk whole, to its first act, 3400-3531).
 
+## Restoring the lists of deferred placements (r5, OR-7850)
+
+When several placements wait at the same point in a declaration list, their slots
+can share one copy of that prefix. KeptJoins uses the source array and end index
+as the key for a single opening. It copies the prefix even when it spans the
+entire array, so the live list stays separate. Disjoint runs and removed entries
+still use the full reconstruction. test/small/join-lookups checks those boundaries.
+
+[Job 156756061628](https://github.com/jweissman/kyrie/actions/runs/50795452033/job/156756061628)
+opened one golden snapshot with near placements held through the first frame.
+The diagnostic alternated the prior flatMap and the new reader in one Bun process
+with collection before each opening. The first frame, first answer and history
+matched on every run. The independent full walk in test/start-snapshot-world and
+the nine test/lazy-placements cases also passed.
+
+| Reader | JoinOrder.restored ms | Open through first frame ms | First act pressed immediately ms |
+|---|---:|---:|---:|
+| Prior | 14.90 | 317 | 1336 |
+| Shared | 4.22 | 161 | 908 |
+| Shared | 4.39 | 161 | 817 |
+| Prior | 10.68 | 171 | 859 |
+| Shared | 3.98 | 162 | 858 |
+| Prior | 9.68 | 171 | 912 |
+| Prior | 12.44 | 176 | 850 |
+| Shared | 3.85 | 171 | 831 |
+
+The 31 slots reference 801,043 entries in their module, definition and creature
+lists. Counting each array once gave 801,043 before and 349,932 after. This
+counts references, with no estimate of heap bytes. The first run includes warmup
+and the first-act ranges overlap. Browser startup and the quality baseline stand
+on their own measurements.
+
 ## The next deferrals, in order
 
 1. A far placement's catch-up written where the world installed whole wrote it (the order of command 59 above): what

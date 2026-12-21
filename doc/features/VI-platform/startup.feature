@@ -583,6 +583,10 @@ Feature: Start-up and loading
       commands' records differ from the walk installed whole, so not landed: branch start-1221-due). Quiet, warm, as
       the page begins a life (quickest of three interleaved): to the first frame 2494 ms, held through it 791, the
       first act after it 258, the first act pressed at once 3553
+    Note: the later OR-9360 proof below supersedes the first experiment. The howe and arcology now wait.
+      In r5, restoring the same prefix of a list once per opening reduced entries across distinct
+      slot arrays from 801,043 to 349,932 on the golden start. Job 156756061628, test/start-snapshot-world
+      and test/lazy-placements. See design-lazy-activation.md for the timing and limits.
     When: M22-beta, Instruments
 
   @OR-9360 @P2 @requirement
