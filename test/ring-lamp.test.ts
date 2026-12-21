@@ -19,36 +19,48 @@ const fall = async (j: Journey) => {
   j.assert('routed', 'ring_head');
   await j.play('^Wait a while');
 };
+// Take the actual offered crossing. Its label can change when this situation is used in another work.
+const waysTo = (j: Journey, place: string) => j.choices().filter(c => j.session.whither(c.command) === k(place));
+const cross = async (j: Journey, place: string) => {
+  const ways = waysTo(j, place);
+  expect(ways).toHaveLength(1);
+  const way = ways[0]!;
+  await j.perform(way.command, way.label);
+  expect(j.at('party')).toBe(k(place));
+};
 const descend = async (j: Journey) => {
   await fall(j);
-  await j.play('^Into the oil store|oil store', 'Into the Lamp Below');
+  await cross(j, 'oil_store');
+  await cross(j, 'lb_head');
 };
 
 describe('the Lamp Below', () => {
   it('is shut while the ring stands and open when its Principal has fallen', async () => {
     const j = await start();
-    await j.play('oil store');
+    await cross(j, 'oil_store');
     expect(j.holds(k('ringFallen'), 'party')).toBe(false);
-    expect(j.matches('Into the Lamp Below').length).toBe(0);
+    expect(waysTo(j, 'lb_head')).toHaveLength(0);
     expect(j.page).toContain('House padlock');
     // Waiting does not open it, nor does anything but the fall.
     await j.play('^Wait an hour');
-    expect(j.matches('Into the Lamp Below').length).toBe(0);
-    expect(j.at(k('lb_head'))).toBeUndefined();
+    expect(waysTo(j, 'lb_head')).toHaveLength(0);
+    expect(j.at('party')).toBe(k('oil_store'));
+    expect(j.holds(k('sealCut'), 'party')).toBe(false);
     await fall(j);
     expect(j.holds(k('ringFallen'), 'party')).toBe(true);
-    expect(j.matches('Into the Lamp Below').length).toBe(1);
+    expect(j.holds(k('sealCut'), 'party')).toBe(true);
     expect(j.page).toContain('drops into the dust like a dead bird');
-    await j.play('Into the Lamp Below');
-    expect(j.at('party')).toBe(k('lb_head'));
+    await cross(j, 'lb_head');
   }, 300000);
 
   it('is open too if the Principal is dead and not merely routed', async () => {
     const j = await start();
     j.assert('dead', 'ring_head');
-    await j.play('oil store', '^Wait a while');
+    await cross(j, 'oil_store');
+    await j.play('^Wait a while');
     expect(j.holds(k('ringFallen'), 'party')).toBe(true);
-    expect(j.matches('Into the Lamp Below').length).toBe(1);
+    expect(j.holds(k('sealCut'), 'party')).toBe(true);
+    await cross(j, 'lb_head');
   }, 300000);
 
   it('lets a company through the keepers\' gate by the rubbing, and across the wheel-floor by the lines', async () => {
