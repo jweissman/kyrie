@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { City } from './support/quittance';
 
-// The Lamplighter's Round (doc/adventures/quittance/quests/lamplighter.md): Hob Tansy's last dusk in the Glass
+// The Lamplighter's Round (doc/adventures/quittance/quests/lamplighter.md (archived: docs-prune-2026-12-28)): Hob
+// Tansy's last dusk in the Glass
 // Quarter, four lamps each dark for a different reason, five ways to retire an old man, and the pilot-flames.
 const row = [...City.honest, '>quittance__foundry_row'];
 const meet = ['Talk to Hob Tansy', 'what he is doing with that pole', 'about the four lamps'];

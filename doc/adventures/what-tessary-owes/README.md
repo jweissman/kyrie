@@ -1,8 +1,10 @@
 # What Tessary Owes
 
 *An independent adventure for Kyrie, set in Imbar. Conceived first as literature and design
-([01-treatment.md](01-treatment.md)), attacked by its own editor ([02-critique.md](02-critique.md)), revised
-([03-revised-design.md](03-revised-design.md)), then built in Kyr (`data/adventures/what-tessary-owes`) and played.
+(doc/adventures/what-tessary-owes/01-treatment.md (archived: docs-prune-2026-12-28)), attacked by its own editor
+(doc/adventures/what-tessary-owes/02-critique.md (archived: docs-prune-2026-12-28)), revised
+(doc/adventures/what-tessary-owes/03-revised-design.md (archived: docs-prune-2026-12-28)), then built in Kyr
+(`data/adventures/what-tessary-owes`) and played.
 The reports that close the commission are linked at the end. Spoilers throughout.*
 
 ```sh
@@ -140,12 +142,17 @@ a redeemed soldier for silence.
 
 ## The reports
 
-- [04-editorial-account.md](04-editorial-account.md): what changed between the first conception and the work, and why.
-- [05-playability.md](05-playability.md): journeys, alternatives, difficulty, persistence and replay, known limits.
+- doc/adventures/what-tessary-owes/04-editorial-account.md (archived: docs-prune-2026-12-28): what changed between the
+  first conception and the work, and why.
+- doc/adventures/what-tessary-owes/05-playability.md (archived: docs-prune-2026-12-28): journeys, alternatives,
+  difficulty, persistence and replay, known limits.
 - [friction.md](friction.md): what Kyr, Deem and the engine made hard, what was changed.
-- [07-integration.md](07-integration.md): entry, placement, dependencies, campaigns.
-- [08-judgment.md](08-judgment.md): where it succeeds, where it falls short, what another revision would change.
-- [09-literary-review.md](09-literary-review.md): the built work read critically as literature, and the revision that
+- doc/adventures/what-tessary-owes/07-integration.md (archived: docs-prune-2026-12-28): entry, placement, dependencies,
+  campaigns.
+- doc/adventures/what-tessary-owes/08-judgment.md (archived: docs-prune-2026-12-28): where it succeeds, where it falls
+  short, what another revision would change.
+- doc/adventures/what-tessary-owes/09-literary-review.md (archived: docs-prune-2026-12-28): the built work read
+  critically as literature, and the revision that
   followed.
 - doc/adventures/what-tessary-owes/playtest/ (archived: docs-prune-2026-12-28): journeys written out as the page tells
   them.

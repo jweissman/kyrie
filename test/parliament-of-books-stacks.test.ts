@@ -5,7 +5,8 @@ import type { CreatureGenerationContext } from '../src/content';
 // The rest of these tests moved into the adventure's own specs (data/adventures/<id>/specs). Those left here are what
 // the spec dialect cannot yet say: a support's own waits, arguments and claims (OR-5873: 3 tests).
 
-// The Stacks (doc/adventures/parliament-of-books/12-the-stacks.md): the Library proper, behind the Reading Room, where
+// The Stacks (doc/adventures/parliament-of-books/12-the-stacks.md (archived: docs-prune-2026-12-28)): the Library
+// proper, behind the Reading Room, where
 // what is written does not stay written. Each journey is one thread of it: the books and their law; the lost scholar;
 // the murder of the Concordance; the doors to the realms beyond.
 const withCrake = [...Steps.corvell, ...Steps.crakeTrust];

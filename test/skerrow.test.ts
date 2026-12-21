@@ -8,7 +8,8 @@ import { Itineraries } from '../src/presentation/itinerary';
 import steps from './fixtures/skerrow/journey.json';
 
 // The Light on Scarth Holm, played from the road end by the labels a player sees: no teleports. Each journey is a
-// different night, and each ends in a different place (doc/adventures/anthology/skerrow.md).
+// different night, and each ends in a different place
+// (doc/adventures/anthology/skerrow.md (archived: docs-prune-2026-12-28)).
 const campaign = 'data/campaigns/skerrow.campaign.json';
 // A night's pages are built only where its spec reads them (Journey.pagesAre, OR-9510): kept for those that do.
 const start = (pages: 'kept' | 'read' = 'read') => Journey.start(campaign, 'skerrow', { pages });

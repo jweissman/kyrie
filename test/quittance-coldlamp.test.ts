@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { City } from './support/quittance';
 
-// The Cold-Lamp Demonstration (doc/adventures/quittance/quests/coldlamp.md): a hundred lamps to be shown to the
+// The Cold-Lamp Demonstration (doc/adventures/quittance/quests/coldlamp.md (archived: docs-prune-2026-12-28)): a
+// hundred lamps to be shown to the
 // Offices on the fourth day at three, a spark in each that must be vented nightly, and a Gas Company that needs them
 // to fail. The clock's day is one on the first morning: day 4 is the day of the demonstration.
 const row = [...City.honest, '>quittance__foundry_row'];

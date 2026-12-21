@@ -1,6 +1,7 @@
 # A Face for the Whale: friction
 
-Branch `adventure/a-face-for-the-whale`. Story first: [story.md](story.md).
+Branch `adventure/a-face-for-the-whale`. Story first:
+doc/adventures/whaleface/story.md (archived: docs-prune-2026-12-28).
 
 ## Creative intent
 The collection's least-written form is the wonder. This is one: a still mere that holds the sky, a girl who netted a

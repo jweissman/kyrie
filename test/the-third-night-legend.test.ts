@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { Wrayford, build, home, steps, w } from './support/wrayford';
 
-// The second revision of The Third Night (doc/adventures/the-third-night/11-second-reading.md): Saint Wade's legend
+// The second revision of The Third Night
+// (doc/adventures/the-third-night/11-second-reading.md (archived: docs-prune-2026-12-28)): Saint Wade's legend
 // told in pieces, the city's past, the days as chapters, the third night's weather, the Bargeman at Wade's Step, and
 // Maudie's bread, which opens what coin cannot.
 const bread = steps('bread', 'bread');

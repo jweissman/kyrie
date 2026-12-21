@@ -29,17 +29,17 @@ doorstep: WANTED, A RATCATCHER.
 
 | Document | |
 |---|---|
-| [01 — concepts](01-concepts.md) | Five conceptions, and why this one |
-| [02 — treatment](02-treatment.md) | The selected conception, before criticism |
-| [03 — critique](03-critique.md) | A severe reading (E1–E13), and the design as revised |
-| [04 — adaptation](04-adaptation.md) | What Kyr and the engine say directly, what was worked round, what was not attempted |
-| [05 — the map](05-map.md) | The world, the country, the house by floors; who is where when; the calendar |
-| [06 — synopsis](06-synopsis.md) | The situation, the acts, the people, the themes, the nine endings |
-| [07 — the smaller adventures](07-adventures.md) | Thirteen stories and the places with none |
-| [08 — builds](08-builds.md) | The interaction matrix; five builds played |
-| [09 — rewards](09-rewards.md) | Money, experience, companions, institutions, persistence |
-| [10 — playtest](10-playtest.md) | The suites, the journeys, the cold run, the browser; what was not done |
-| [11 — the second pass](11-second-pass.md) | Read again as a finished work; what changed; what is still wrong; the record of revisions |
+| 01 — concepts (doc/adventures/behind-the-wainscot/01-concepts.md (archived: docs-prune-2026-12-28)) | Five conceptions, and why this one |
+| 02 — treatment (doc/adventures/behind-the-wainscot/02-treatment.md (archived: docs-prune-2026-12-28)) | The selected conception, before criticism |
+| 03 — critique (doc/adventures/behind-the-wainscot/03-critique.md (archived: docs-prune-2026-12-28)) | A severe reading (E1–E13), and the design as revised |
+| 04 — adaptation (doc/adventures/behind-the-wainscot/04-adaptation.md (archived: docs-prune-2026-12-28)) | What Kyr and the engine say directly, what was worked round, what was not attempted |
+| 05 — the map (doc/adventures/behind-the-wainscot/05-map.md (archived: docs-prune-2026-12-28)) | The world, the country, the house by floors; who is where when; the calendar |
+| 06 — synopsis (doc/adventures/behind-the-wainscot/06-synopsis.md (archived: docs-prune-2026-12-28)) | The situation, the acts, the people, the themes, the nine endings |
+| 07 — the smaller adventures (doc/adventures/behind-the-wainscot/07-adventures.md (archived: docs-prune-2026-12-28)) | Thirteen stories and the places with none |
+| 08 — builds (doc/adventures/behind-the-wainscot/08-builds.md (archived: docs-prune-2026-12-28)) | The interaction matrix; five builds played |
+| 09 — rewards (doc/adventures/behind-the-wainscot/09-rewards.md (archived: docs-prune-2026-12-28)) | Money, experience, companions, institutions, persistence |
+| 10 — playtest (doc/adventures/behind-the-wainscot/10-playtest.md (archived: docs-prune-2026-12-28)) | The suites, the journeys, the cold run, the browser; what was not done |
+| 11 — the second pass (doc/adventures/behind-the-wainscot/11-second-pass.md (archived: docs-prune-2026-12-28)) | Read again as a finished work; what changed; what is still wrong; the record of revisions |
 | [friction](friction.md) | Where Kyr, the engine and the page resisted, by severity, with remedies |
 | doc/adventures/behind-the-wainscot/playtest (archived: docs-prune-2026-12-28) | Transcripts and browser screenshots |
 

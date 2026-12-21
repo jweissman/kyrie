@@ -7,7 +7,8 @@ import type { Battle } from '../src/battle';
 import type { Command } from '../src/model';
 import { Played } from './support/played';
 
-// Thrume's second pass (doc/imbar/adventures/thrume.md), played by the labels a player sees: the Paymasters' hall and
+// Thrume's second pass (doc/imbar/adventures/thrume.md (archived: docs-prune-2026-12-28)), played by the labels a
+// player sees: the Paymasters' hall and
 // its
 // four ways round, the Shoulder Hall's child, its young blood and its wolves, the Saltgrave faces, the company's own
 // voices, the world events Thrume reads, and the two payoffs at the edge of the Mouth. Starts that are not Saltgrave

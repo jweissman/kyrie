@@ -29,19 +29,19 @@ speak of it.
 
 | | |
 |---|---|
-| [00-concepts.md](00-concepts.md) | Five competing concepts, and why this one |
-| [01-treatment.md](01-treatment.md) | The first treatment, unrevised |
-| [02-editorial.md](02-editorial.md) | The severe editorial criticism of it |
-| [03-revised-design.md](03-revised-design.md) | The design that was built |
-| [04-adaptation.md](04-adaptation.md) | Kyrie inspected; the design mapped onto Kyr |
-| [05-map.md](05-map.md) | The geography, a map, the places and why each is there |
-| [06-story.md](06-story.md) | Synopsis, acts, characters, themes, endings |
-| [07-adventures.md](07-adventures.md) | The fifteen smaller stories |
-| [08-builds.md](08-builds.md) | Which builds open which ways |
-| [09-rewards.md](09-rewards.md) | Experience, goods, training, companions, and what persists where |
-| [10-playtest.md](10-playtest.md) | What was tested, encountered and looked at; doc/adventures/half-the-hive/playtest (archived: docs-prune-2026-12-28) holds transcripts and screens |
-| [11-critique.md](11-critique.md) | The second, more severe reading of the finished work |
-| [12-changes.md](12-changes.md) | What changed from conception to the last revision |
+| doc/adventures/half-the-hive/00-concepts.md (archived: docs-prune-2026-12-28) | Five competing concepts, and why this one |
+| doc/adventures/half-the-hive/01-treatment.md (archived: docs-prune-2026-12-28) | The first treatment, unrevised |
+| doc/adventures/half-the-hive/02-editorial.md (archived: docs-prune-2026-12-28) | The severe editorial criticism of it |
+| doc/adventures/half-the-hive/03-revised-design.md (archived: docs-prune-2026-12-28) | The design that was built |
+| doc/adventures/half-the-hive/04-adaptation.md (archived: docs-prune-2026-12-28) | Kyrie inspected; the design mapped onto Kyr |
+| doc/adventures/half-the-hive/05-map.md (archived: docs-prune-2026-12-28) | The geography, a map, the places and why each is there |
+| doc/adventures/half-the-hive/06-story.md (archived: docs-prune-2026-12-28) | Synopsis, acts, characters, themes, endings |
+| doc/adventures/half-the-hive/07-adventures.md (archived: docs-prune-2026-12-28) | The fifteen smaller stories |
+| doc/adventures/half-the-hive/08-builds.md (archived: docs-prune-2026-12-28) | Which builds open which ways |
+| doc/adventures/half-the-hive/09-rewards.md (archived: docs-prune-2026-12-28) | Experience, goods, training, companions, and what persists where |
+| doc/adventures/half-the-hive/10-playtest.md (archived: docs-prune-2026-12-28) | What was tested, encountered and looked at; doc/adventures/half-the-hive/playtest (archived: docs-prune-2026-12-28) holds transcripts and screens |
+| doc/adventures/half-the-hive/11-critique.md (archived: docs-prune-2026-12-28) | The second, more severe reading of the finished work |
+| doc/adventures/half-the-hive/12-changes.md (archived: docs-prune-2026-12-28) | What changed from conception to the last revision |
 | [friction.md](friction.md) | Authoring and simulation friction (HTH-1 to HTH-20) |
 
 ## Files
@@ -58,7 +58,7 @@ speak of it.
 
 | | |
 |---|---|
-| **Implemented** | Everything in the revised design except what [11-critique.md](11-critique.md) lists as unanswered |
+| **Implemented** | Everything in the revised design except what doc/adventures/half-the-hive/11-critique.md (archived: docs-prune-2026-12-28) lists as unanswered |
 | **Mechanically tested** | Sixteen journeys; seven of the nine endings (not the Dell taken in blood or held nightly against the brocks); both placements; the browser at two sizes |
 | **Encountered in ordinary play** | A cold run by visible labels; a curious autoplayer; the author's own long sessions in the terminal |
 | **Judged satisfying** | By its author only, in part, and with the reservations in the critique. Not by a stranger. |

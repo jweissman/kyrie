@@ -1,6 +1,6 @@
 # When the Moths Are Late: friction
 
-Branch `adventure/ombry-late-moths`. Story draft: [story.md](story.md).
+Branch `adventure/ombry-late-moths`. Story draft: doc/adventures/ombry/story.md (archived: docs-prune-2026-12-28).
 
 ## Intent
 A wonder adventure (the corpus had none): one night in seven the lampmoths come down off a scarp into a terraced village's thorn orchard. The old Caller is dead and nobody knows how to answer them. The Caller never copied the moths' phrase; she turned it over. The company learns this from three people who each hold a piece (Hesper, the Caller's daughter, who will not speak of it; Sister Cuthra, a Keeper of the Cauldron; the lintel of the dead woman's house), hears the phrase on the scarp at dusk, puts out the village's lights, and answers. The morning then asks who gets the harvest and who gets the next flight. The lore ties are the Rì's vigil (the Chamberlain wants nine hundred lamps), the Keepers of the Cauldron carrying names, and the Llys's lamp-factor; nothing registered in canon was touched.

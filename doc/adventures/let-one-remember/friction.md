@@ -171,7 +171,8 @@ design said, and what the module does instead. **Wishes** are extensions that wo
 
 The first critique asked whether this was a supermodule in the sense of the classic *G-D-Q* run (*Against the
 Giants*, *Descent into the Depths*, *Queen of the Spiders*): a strategic adversary, acts with movement, faces that
-change. It was not. The second pass wrote a spine ([spine.md](spine.md)) and built four more acts against it.
+change. It was not. The second pass wrote a spine
+(doc/adventures/let-one-remember/spine.md (archived: docs-prune-2026-12-28)) and built four more acts against it.
 
 ### What changed in answer to the critique
 

@@ -3,7 +3,8 @@
 27 November 2026. Findings from writing, revising and proving the succession
 drama, Guild, mathematical expedition and corpus vignettes.
 
-Companion assessment: [literary and authoring review](review.md).
+Companion assessment: literary and authoring review
+(doc/adventures/theemptyseat/review.md (archived: docs-prune-2026-12-28)).
 
 ## How to read this log
 
@@ -330,7 +331,7 @@ was separately checked for the two revised vignettes.
 Neither method proves timing, humour, beauty, legibility or emotional
 satisfaction on the page. No browser tour, contact sheet or fresh human
 acceptance is claimed here. The
-[scoring rubric](review.md#final-scoring-rubric) is an editorial assessment
+scoring rubric (doc/adventures/theemptyseat/review.md (archived: docs-prune-2026-12-28)) is an editorial assessment
 with explicit limits, not an automated quality score.
 
 ## ES-F16: a permanent sense is not yet an instrument portfolio

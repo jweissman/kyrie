@@ -8,10 +8,15 @@ Quittance is a river-port metropolis of eighty thousand, burned to the ground ni
 house wears a fire-mark; each mark names the Office of Assurance whose brigade will save it. Under the Exchange lives something
 that has not been paid, and this year's Receipt is nearly blank. You have nine days.
 
-**Reading order.** [01-design](01-design.md) (the original treatment) → [02-review](02-review.md) (the first severe review, R1–R12) →
-[03-engine-plan](03-engine-plan.md) → this file (the work as built) → [04-critique](04-critique.md) (the second, harsher review, and
-what it changed) → [05-changes](05-changes.md) (design → final) → [friction](friction.md) → [playtests/](playtests/).
-The thirteen small adventures have a card each in [quests/](quests/).
+**Reading order.** 01-design (doc/adventures/quittance/01-design.md (archived: docs-prune-2026-12-28)) (the original
+treatment) → 02-review (doc/adventures/quittance/02-review.md (archived: docs-prune-2026-12-28)) (the first severe
+review, R1–R12) →
+03-engine-plan (doc/adventures/quittance/03-engine-plan.md (archived: docs-prune-2026-12-28)) → this file (the work as
+built) → 04-critique (doc/adventures/quittance/04-critique.md (archived: docs-prune-2026-12-28)) (the second, harsher
+review, and
+what it changed) → 05-changes (doc/adventures/quittance/05-changes.md (archived: docs-prune-2026-12-28)) (design →
+final) → [friction](friction.md) → doc/adventures/quittance/playtests/ (archived: docs-prune-2026-12-28).
+The thirteen small adventures have a card each in doc/adventures/quittance/quests/ (archived: docs-prune-2026-12-28).
 
 ---
 

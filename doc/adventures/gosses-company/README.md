@@ -2,8 +2,10 @@
 
 *An independent adventure for Kyrie: a comedy about a company of travelling players, and the first adventure written
 to perform in the generated world's own towns. Conceived first as literature and design
-([01-treatment.md](01-treatment.md)), attacked by its own editor ([02-critique.md](02-critique.md)), revised
-([03-revised-design.md](03-revised-design.md)), read against the engine ([04-adaptation.md](04-adaptation.md)), then
+(doc/adventures/gosses-company/01-treatment.md (archived: docs-prune-2026-12-28)), attacked by its own editor
+(doc/adventures/gosses-company/02-critique.md (archived: docs-prune-2026-12-28)), revised
+(doc/adventures/gosses-company/03-revised-design.md (archived: docs-prune-2026-12-28)), read against the engine
+(doc/adventures/gosses-company/04-adaptation.md (archived: docs-prune-2026-12-28)), then
 built in Kyr (`data/adventures/gosses-company`, `data/goings-on/players`) and played. Spoilers throughout.*
 
 ```sh
@@ -35,15 +37,15 @@ was written by his daughter, who keeps his Office.
 
 | | |
 |---|---|
-| [05-map.md](05-map.md) | the city, the Soke and the road; where Pentrice lies in a generated world, and how the company finds it |
-| [06-the-week.md](06-the-week.md) | the dramatic synopsis, the acts, the characters and their strategic conflicts; the inventory of the small adventures and how they bear on each other |
-| [07-the-night.md](07-the-night.md) | the performance scene by scene; environmental design; the resolutions and endings |
-| [08-builds.md](08-builds.md) | the character-build interaction matrix; rewards and their implications |
-| [09-playtest.md](09-playtest.md) | playthrough evidence: the journeys, the entries, negotiations, alternate outcomes, persistence, wandering |
+| doc/adventures/gosses-company/05-map.md (archived: docs-prune-2026-12-28) | the city, the Soke and the road; where Pentrice lies in a generated world, and how the company finds it |
+| doc/adventures/gosses-company/06-the-week.md (archived: docs-prune-2026-12-28) | the dramatic synopsis, the acts, the characters and their strategic conflicts; the inventory of the small adventures and how they bear on each other |
+| doc/adventures/gosses-company/07-the-night.md (archived: docs-prune-2026-12-28) | the performance scene by scene; environmental design; the resolutions and endings |
+| doc/adventures/gosses-company/08-builds.md (archived: docs-prune-2026-12-28) | the character-build interaction matrix; rewards and their implications |
+| doc/adventures/gosses-company/09-playtest.md (archived: docs-prune-2026-12-28) | playthrough evidence: the journeys, the entries, negotiations, alternate outcomes, persistence, wandering |
 | [friction.md](friction.md) | the authoring-friction report: what the engine needed, what was changed, what was worked round |
-| [10-editorial.md](10-editorial.md) | the final editorial revision, and the record of changes made after play |
-| [11-critique.md](11-critique.md) | an honest literary and experiential critique |
-| [12-second-pass.md](12-second-pass.md) | the second pass: what was wrong, the play performed, the Bench's supper, what the riot cost, the dogs and the weir, and the 10x answer |
+| doc/adventures/gosses-company/10-editorial.md (archived: docs-prune-2026-12-28) | the final editorial revision, and the record of changes made after play |
+| doc/adventures/gosses-company/11-critique.md (archived: docs-prune-2026-12-28) | an honest literary and experiential critique |
+| doc/adventures/gosses-company/12-second-pass.md (archived: docs-prune-2026-12-28) | the second pass: what was wrong, the play performed, the Bench's supper, what the riot cost, the dogs and the weir, and the 10x answer |
 | doc/adventures/gosses-company/playtest/ (archived: docs-prune-2026-12-28) | full transcripts, every step as the page told it |
 
 ## What is where

@@ -4,7 +4,8 @@
 The census found no adventure of wonder (0 of 41) and many of ledgers and bells. This is a night of wonder: a village
 puts out every light so that moths can rise from a meadow of lilies, and the blind lead the sighted through it. Four
 people hold a light for reasons of their own (a drunk-proof cellar lantern, a herald's candle, a lamp-maker's
-daughter's unquenchable lamps, a mother's lamp that her blind son cannot see). The story is in [story.md](story.md).
+daughter's unquenchable lamps, a mother's lamp that her blind son cannot see). The story is in
+doc/adventures/seventhdark/story.md (archived: docs-prune-2026-12-28).
 Ties to the world: Dun Rì's dead sovereign (the herald's funeral oil, the regency, the Ash at the south road).
 Ilsabet says the Ash "counts what is left in the dark".
 

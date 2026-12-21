@@ -2,7 +2,8 @@ import { describe, expect, it } from 'bun:test';
 import { ModuleWriter, type Change } from 'kyr-lang';
 import { Wrayford, build, home } from './support/wrayford';
 
-// The Third Night, broad pass (doc/imbar/adventures/wrayford.md): the company's callings speak in the city, a lamp is
+// The Third Night, broad pass (doc/imbar/adventures/wrayford.md (archived: docs-prune-2026-12-28)): the company's
+// callings speak in the city, a lamp is
 // kept
 // for no one living, a tale comes up the drove road from the south, and the Bargeman is put at its ease in two ways.
 const toStep = ["To Northgate", "To the Market Cross", "Shambles", "Wharf", "bank under", "=103", "To Wade's Step"];

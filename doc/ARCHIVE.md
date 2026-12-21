@@ -85,3 +85,118 @@ is its data (data/adventures/).
 - `doc/adventures/the-quiet-in-the-sky/playtest/`
 - `doc/adventures/the-third-night/playtest/`
 - `doc/adventures/what-tessary-owes/playtest/`
+
+### Adventures' working notes
+
+Treatments, critiques, beat sheets, maps, builds, rewards and second passes of the adventures being dissolved into
+tables (and Imbar's per-adventure notes). Each folder keeps its README.md and friction.md (scripts/corpus-ledger.ts
+reads them); the adventure is its data (data/adventures/, data/goings-on/); what its author needed is its friction,
+carried into the registers; how stories are made now is [the bible](BIBLE.md) §5 and doc/dev/authoring.md.
+
+- in `doc/adventures/`: `fine-comb-depth-2026-12-11.md`, `fine-comb-friction-2026-12-11.md`, `phase-ii-plan.md`
+- in `doc/adventures/`: `repertoire-2026-10-26.md`, `repertoire-2026-11-03.md`
+- in `doc/adventures/a-winter-in-carth/`: `01-treatment.md`, `02-critique.md`, `03-revised-design.md`
+- in `doc/adventures/a-winter-in-carth/`: `04-adaptation.md`, `05-map.md`, `06-adventures.md`, `07-story.md`
+- in `doc/adventures/a-winter-in-carth/`: `08-environment.md`, `09-builds.md`, `10-rewards.md`, `11-playtest.md`
+- in `doc/adventures/a-winter-in-carth/`: `12-critique.md`, `13-changes.md`, `14-second-pass.md`
+- in `doc/adventures/anthology/`: `craft-checklist.md`, `forms.md`, `sallowfield.md`, `skerrow.md`, `tallow-deep.md`
+- in `doc/adventures/anthology/`: `the-fourth-act.md`, `the-kings-players.md`, `the-long-muster.md`, `the-repertory.md`
+- in `doc/adventures/anthology/`: `the-wrong-boat.md`
+- in `doc/adventures/banns-at-hessel/`: `00-withdrawn-critique.md`, `00-withdrawn-treatment.md`, `01-treatment.md`
+- in `doc/adventures/banns-at-hessel/`: `02-critique.md`, `03-revised-design.md`, `04-adaptation.md`, `05-map.md`
+- in `doc/adventures/banns-at-hessel/`: `06-adventures.md`, `07-story.md`, `08-environment.md`, `09-builds.md`
+- in `doc/adventures/banns-at-hessel/`: `10-rewards.md`, `11-playtest.md`, `12-critique.md`, `13-changes.md`
+- in `doc/adventures/banns-at-hessel/`: `14-second-pass.md`
+- in `doc/adventures/behind-the-wainscot/`: `01-concepts.md`, `02-treatment.md`, `03-critique.md`, `04-adaptation.md`
+- in `doc/adventures/behind-the-wainscot/`: `05-map.md`, `06-synopsis.md`, `07-adventures.md`, `08-builds.md`
+- in `doc/adventures/behind-the-wainscot/`: `09-rewards.md`, `10-playtest.md`, `11-second-pass.md`
+- `doc/adventures/candlewing/story.md`
+- `doc/adventures/cleave/story.md`
+- `doc/adventures/dryfleet/story.md`
+- in `doc/adventures/fair-weather/`: `01-concepts.md`, `02-treatment.md`, `03-critique.md`, `04-consequences.md`
+- in `doc/adventures/fair-weather/`: `05-adaptation.md`, `06-final-critique.md`, `inventory.md`, `map.md`, `matrix.md`
+- in `doc/adventures/fair-weather/`: `synopsis.md`
+- in `doc/adventures/gosses-company/`: `01-treatment.md`, `02-critique.md`, `03-revised-design.md`, `04-adaptation.md`
+- in `doc/adventures/gosses-company/`: `05-map.md`, `06-the-week.md`, `07-the-night.md`, `08-builds.md`
+- in `doc/adventures/gosses-company/`: `09-playtest.md`, `10-editorial.md`, `11-critique.md`, `12-second-pass.md`
+- in `doc/adventures/half-the-hive/`: `00-concepts.md`, `01-treatment.md`, `02-editorial.md`, `03-revised-design.md`
+- in `doc/adventures/half-the-hive/`: `04-adaptation.md`, `05-map.md`, `06-story.md`, `07-adventures.md`, `08-builds.md`
+- in `doc/adventures/half-the-hive/`: `09-rewards.md`, `10-playtest.md`, `11-critique.md`, `12-changes.md`
+- `doc/adventures/haywad/story.md`
+- `doc/adventures/hexworth/story.md`
+- in `doc/adventures/house-that-grows/`: `fidelity.md`, `ledger.md`
+- `doc/adventures/leaven/story.md`
+- `doc/adventures/leaving/story.md`
+- `doc/adventures/let-one-remember/spine.md`
+- in `doc/adventures/liberty-of-the-ice/`: `00-treatment.md`, `01-editorial.md`, `02-adaptation.md`, `03-map.md`
+- in `doc/adventures/liberty-of-the-ice/`: `04-adventures.md`, `05-synopsis.md`, `06-builds.md`, `07-rewards.md`
+- in `doc/adventures/liberty-of-the-ice/`: `08-playtests.md`, `09-critique.md`, `10-changes.md`
+- in `doc/adventures/low-water/`: `00-conception-2026-10-25.md`, `01-corpus-comparison.md`
+- in `doc/adventures/low-water/`: `02-implementation-strategy.md`, `03-dossier.md`, `04-revisions.md`
+- in `doc/adventures/low-water/`: `05-implementation-report.md`, `06-editorial.md`, `07-second-pass.md`
+- in `doc/adventures/low-water/`: `08-second-pass-built.md`, `09-critique.md`, `10-final-revision.md`, `11-act-four.md`
+- `doc/adventures/lowlight/story.md`
+- `doc/adventures/ombry/story.md`
+- `doc/adventures/over-exall/story.md`
+- in `doc/adventures/parliament-of-books/`: `00-treatment.md`, `01-editorial.md`, `02-adaptation.md`, `03-map.md`
+- in `doc/adventures/parliament-of-books/`: `04-adventures.md`, `05-commonplace-and-parliament.md`, `06-builds.md`
+- in `doc/adventures/parliament-of-books/`: `07-rewards.md`, `08-playtests.md`, `09-critique.md`, `10-changes.md`
+- in `doc/adventures/parliament-of-books/`: `11-second-pass.md`, `12-the-stacks.md`
+- in `doc/adventures/patient-star/`: `fidelity.md`, `ledger.md`
+- `doc/adventures/pitchpass/story.md`
+- in `doc/adventures/quittance/`: `01-design.md`, `02-review.md`, `03-engine-plan.md`, `04-critique.md`, `05-changes.md`
+- in `doc/adventures/quittance/`: `AUTHOR-BRIEF.md`, `playtests/`, `quests/`
+- `doc/adventures/rejoinder/story.md`
+- `doc/adventures/sennow/story.md`
+- `doc/adventures/seventhdark/story.md`
+- `doc/adventures/skirl/story.md`
+- `doc/adventures/stillhours/story.md`
+- `doc/adventures/tailrace/story.md`
+- in `doc/adventures/the-book-of-faces/`: `00-treatment.md`, `01-editorial.md`, `02-adaptation.md`, `03-map.md`
+- in `doc/adventures/the-book-of-faces/`: `04-adventures.md`, `05-story.md`, `06-status-and-critique.md`, `AUTHORS.md`
+- in `doc/adventures/the-book-of-faces/`: `notes-bard.md`, `notes-chapel.md`, `notes-cisterns.md`, `notes-counting.md`
+- in `doc/adventures/the-book-of-faces/`: `notes-drip.md`, `notes-gate.md`, `notes-hill.md`, `notes-local.md`
+- in `doc/adventures/the-book-of-faces/`: `notes-maskers.md`, `notes-post.md`
+- in `doc/adventures/the-borrowed-bell/`: `interoperation.md`, `plot.md`
+- `doc/adventures/the-eel-bell/story.md`
+- `doc/adventures/the-going-bank/story.md`
+- in `doc/adventures/the-grand-tour/`: `00-treatment.md`, `01-editorial.md`, `02-adaptation.md`, `03-map.md`
+- in `doc/adventures/the-grand-tour/`: `04-adventures.md`, `05-story.md`, `06-environment.md`, `07-builds.md`
+- in `doc/adventures/the-grand-tour/`: `08-rewards.md`, `09-playtest.md`, `10-critique.md`, `11-changes.md`
+- in `doc/adventures/the-grand-tour/`: `12-second-pass.md`
+- in `doc/adventures/the-long-man/`: `authoring.md`, `mismatches.md`
+- in `doc/adventures/the-lull/`: `01-concepts.md`, `02-treatment.md`, `03-critique.md`, `04-adaptation.md`, `05-map.md`
+- in `doc/adventures/the-lull/`: `06-synopsis.md`, `07-adventures.md`, `08-builds.md`, `09-rewards.md`, `10-playtest.md`
+- in `doc/adventures/the-lull/`: `11-second-pass.md`
+- in `doc/adventures/the-quiet-in-the-sky/`: `01-concepts.md`, `02-treatment.md`, `03-critique.md`
+- in `doc/adventures/the-quiet-in-the-sky/`: `04-revised-design.md`, `05-map.md`, `06-synopsis.md`
+- in `doc/adventures/the-quiet-in-the-sky/`: `07-small-adventures.md`, `08-builds.md`, `09-rewards-and-consequences.md`
+- in `doc/adventures/the-quiet-in-the-sky/`: `10-playthroughs.md`, `11-critique.md`
+- in `doc/adventures/the-third-night/`: `01-treatment.md`, `02-critique.md`, `03-revised-design.md`, `04-adaptation.md`
+- in `doc/adventures/the-third-night/`: `05-the-city.md`, `06-adventures.md`, `07-builds-and-rewards.md`
+- in `doc/adventures/the-third-night/`: `08-playtest.md`, `09-friction.md`, `10-critique.md`, `11-second-reading.md`
+- `doc/adventures/the-warm-wall/story.md`
+- `doc/adventures/theemptyseat/review.md`
+- in `doc/adventures/wapshotts-circus/`: `critique.md`, `future.md`, `phase2.md`
+- `doc/adventures/weatherdrove/story.md`
+- `doc/adventures/wetdrusilla/story.md`
+- `doc/adventures/whaleface/story.md`
+- in `doc/adventures/what-tessary-owes/`: `01-treatment.md`, `02-critique.md`, `03-revised-design.md`
+- in `doc/adventures/what-tessary-owes/`: `04-editorial-account.md`, `05-playability.md`, `07-integration.md`
+- in `doc/adventures/what-tessary-owes/`: `08-judgment.md`, `09-literary-review.md`
+- `doc/adventures/windfall/story.md`
+- `doc/adventures/winnard/story.md`
+- `doc/adventures/woadsel/story.md`
+- in `doc/imbar/adventures/`: `book-of-faces-prose.md`, `book-of-faces.md`, `gosses-company-prose.md`
+- in `doc/imbar/adventures/`: `gosses-company.md`, `half-the-hive-prose.md`, `half-the-hive.md`, `hessel-prose.md`
+- in `doc/imbar/adventures/`: `hessel.md`, `hollins-prose.md`, `hollins.md`, `house-that-grows-prose.md`
+- in `doc/imbar/adventures/`: `house-that-grows.md`, `let-one-remember-prose.md`, `let-one-remember.md`
+- in `doc/imbar/adventures/`: `liberty-of-the-ice-prose.md`, `liberty-of-the-ice.md`, `low-water-prose.md`
+- in `doc/imbar/adventures/`: `low-water.md`, `parliament-of-books-prose.md`, `parliament-of-books.md`
+- in `doc/imbar/adventures/`: `patient-star-prose.md`, `patient-star.md`, `quittance-prose.md`, `quittance.md`
+- in `doc/imbar/adventures/`: `skeel-prose.md`, `skeel.md`, `the-dorothea-archipelago.md`, `the-dorothea-prose.md`
+- in `doc/imbar/adventures/`: `the-grand-tour-prose.md`, `the-grand-tour.md`, `the-long-man-prose.md`, `the-long-man.md`
+- in `doc/imbar/adventures/`: `the-lull-prose.md`, `the-lull.md`, `the-quiet-in-the-sky-prose.md`
+- in `doc/imbar/adventures/`: `the-quiet-in-the-sky.md`, `thrume-prose.md`, `thrume.md`, `what-tessary-owes-prose.md`
+- in `doc/imbar/adventures/`: `what-tessary-owes.md`, `winter-in-carth-prose.md`, `winter-in-carth.md`
+- in `doc/imbar/adventures/`: `wrayford-prose.md`, `wrayford.md`

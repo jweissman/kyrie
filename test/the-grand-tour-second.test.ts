@@ -5,7 +5,8 @@ import { Sennet, steps } from './support/sennet';
 // The rest of these tests moved into the adventure's own specs (data/adventures/<id>/specs). Those left here are what
 // the spec dialect cannot yet say: a support's own waits, arguments and claims (OR-5873: 2 tests).
 
-// What the second pass added to Sennet (doc/adventures/the-grand-tour/12-second-pass.md): the Sexton in the drowned
+// What the second pass added to Sennet
+// (doc/adventures/the-grand-tour/12-second-pass.md (archived: docs-prune-2026-12-28)): the Sexton in the drowned
 // belfry, which the bell keeps up; the Rector's memoirs in the Courant, whose printed lie is a witness; and the wrong
 // answer to the fall, carried to the Watch.
 const whelm = () => steps('outcomes', 'undertow').slice(0, steps('outcomes', 'undertow').indexOf('Tell the guards Ha\'penny') + 1);

@@ -7,7 +7,7 @@ import type { CampaignEvent } from '../src/campaign/campaign';
 
 // The House That Grows, Act III: the Slope, the gate, the front door, and the three answers to Neme, played by the
 // labels
-// a player sees (doc/imbar/adventures/house-that-grows.md).
+// a player sees (doc/imbar/adventures/house-that-grows.md (archived: docs-prune-2026-12-28)).
 class Ring {
   static start(party?: Parameters<typeof PlaySession.start>[3]) {
     return PlaySession.start('data/campaigns/the-house-that-grows.campaign.json', 'noon', NodeBundleSource.shared, party);

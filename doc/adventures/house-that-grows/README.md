@@ -12,8 +12,8 @@ met is recorded with a reproducible case. The documents are:
 
 | Document | What it holds |
 |---|---|
-| [fidelity.md](fidelity.md) | What the implementation had to preserve, written before any Kyr; what it had to decide |
-| [ledger.md](ledger.md) | 21 findings, each with intention, attempt, behaviour, workaround, loss, cause and remedy |
+| doc/adventures/house-that-grows/fidelity.md (archived: docs-prune-2026-12-28) | What the implementation had to preserve, written before any Kyr; what it had to decide |
+| doc/adventures/house-that-grows/ledger.md (archived: docs-prune-2026-12-28) | 21 findings, each with intention, attempt, behaviour, workaround, loss, cause and remedy |
 | [data/adventures/house-that-grows](../../../data/adventures/house-that-grows) | The module: 819 lines of Kyr in five files |
 | [test/house-that-grows.test.ts](../../../test/house-that-grows.test.ts) | 17 journeys, one per way of playing, all passing |
 | [test/authorability-probes.test.ts](../../../test/authorability-probes.test.ts) | 12 probes pinning today's limits, on minimal fixtures in [test/fixtures/probes](../../../test/fixtures/probes) |
@@ -139,7 +139,8 @@ Two setup notes:
 
 ### The approaches, and what the world does
 
-Approaches 1–4 were specified in [fidelity.md](fidelity.md) before implementation. The unforeseen ones were tried
+Approaches 1–4 were specified in doc/adventures/house-that-grows/fidelity.md (archived: docs-prune-2026-12-28) before
+implementation. The unforeseen ones were tried
 afterwards.
 
 | Approach | What happens | Journey |
@@ -160,7 +161,8 @@ afterwards.
 
 ## 3. The ledger, ranked
 
-Full entries, with reproducible cases, are in [ledger.md](ledger.md).
+Full entries, with reproducible cases, are in
+doc/adventures/house-that-grows/ledger.md (archived: docs-prune-2026-12-28).
 
 | # | Finding | Severity | Kind |
 |---|---|---|---|
@@ -256,7 +258,7 @@ place. `recruit` reads `kin` and takes `Joins "…"`.
 
 ## 5. Creative fidelity review
 
-Against the facts F1–F20 in [fidelity.md](fidelity.md).
+Against the facts F1–F20 in doc/adventures/house-that-grows/fidelity.md (archived: docs-prune-2026-12-28).
 
 | Fact | Outcome | How |
 |---|---|---|

@@ -2,7 +2,8 @@ import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { Hessel, build } from './support/hessel';
 
-// The Banns at Hessel: the layer added in the broad pass (doc/imbar/adventures/hessel.md): the Season's bill, the
+// The Banns at Hessel: the layer added in the broad pass
+// (doc/imbar/adventures/hessel.md (archived: docs-prune-2026-12-28)): the Season's bill, the
 // peal on
 // the third morning, the King's Hesitation at the Ball, the Colonel on the end bed, and calling voices.
 const phases = JSON.parse(readFileSync('test/fixtures/hessel/rooms.json', 'utf8')) as Record<string, string[]>;

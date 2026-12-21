@@ -1,6 +1,6 @@
 # The Calf in the Tail-Race: notes
 
-A rescue with no villain: see doc/adventures/tailrace/story.md and friction.md.
+A rescue with no villain: see doc/adventures/tailrace/story.md (archived: docs-prune-2026-12-28) and friction.md.
 
 ## Before you hand it in
 

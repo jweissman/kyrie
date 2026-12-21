@@ -17,20 +17,20 @@ with Hern, escorting a heretic to his trial; the city is called Gaunt here.
 
 | Document | |
 |---|---|
-| [01 — treatment](01-treatment.md) | Stage 1: the original design |
-| [02 — critique](02-critique.md) | Stage 2: a severe editorial review |
-| [03 — revised design](03-revised-design.md) | The design the build is held to: the strands, the calendar, the two approaches |
-| [04 — adaptation](04-adaptation.md) | Stage 3: Kyrie inspected, and how each part is said in Kyr |
-| [05 — the map](05-map.md) | Where Gaunt is in a generated world; the fell, the farm, the city's three walls; ways that are conditions; who is where when |
-| [06 — the small adventures](06-adventures.md) | Fourteen strands and three local stories; every way through the night at Carth; how they hold together |
-| [07 — the story](07-story.md) | Synopsis, acts, characters, conflicts, endings |
-| [08 — environment and resolutions](08-environment.md) | Cold, dark, snow, doors with prices, bodies that pay; every resolution and where it comes back |
-| [09 — builds](09-builds.md) | What each build can do, the checks and gates, the two approaches compared, a company without charm |
-| [10 — rewards](10-rewards.md) | Experience, things, coin, the soles, companions, and what follows the company out |
-| [11 — playtest evidence](11-playtest.md) | The suites, ten journeys, the portal, negotiations, outcomes, persistence, from outside |
-| [12 — critique](12-critique.md) | The final literary and experiential critique |
-| [13 — changes](13-changes.md) | Renames, cuts, and what play and reading changed |
-| [14 — the second pass](14-second-pass.md) | **Read as literature**: the diagnosis (no history, strands that touched only at the trial, one voice, pulp, a handed-over mystery); the buried history added (Ellen Wray; Cuthbert Thwaite and the put-outs' fold; the Lady's first putting-out; Raistrick's childhood); themes, tone by place, foreshadowing, acts and arcs; what is still wrong; where 10× would start |
+| 01 — treatment (doc/adventures/a-winter-in-carth/01-treatment.md (archived: docs-prune-2026-12-28)) | Stage 1: the original design |
+| 02 — critique (doc/adventures/a-winter-in-carth/02-critique.md (archived: docs-prune-2026-12-28)) | Stage 2: a severe editorial review |
+| 03 — revised design (doc/adventures/a-winter-in-carth/03-revised-design.md (archived: docs-prune-2026-12-28)) | The design the build is held to: the strands, the calendar, the two approaches |
+| 04 — adaptation (doc/adventures/a-winter-in-carth/04-adaptation.md (archived: docs-prune-2026-12-28)) | Stage 3: Kyrie inspected, and how each part is said in Kyr |
+| 05 — the map (doc/adventures/a-winter-in-carth/05-map.md (archived: docs-prune-2026-12-28)) | Where Gaunt is in a generated world; the fell, the farm, the city's three walls; ways that are conditions; who is where when |
+| 06 — the small adventures (doc/adventures/a-winter-in-carth/06-adventures.md (archived: docs-prune-2026-12-28)) | Fourteen strands and three local stories; every way through the night at Carth; how they hold together |
+| 07 — the story (doc/adventures/a-winter-in-carth/07-story.md (archived: docs-prune-2026-12-28)) | Synopsis, acts, characters, conflicts, endings |
+| 08 — environment and resolutions (doc/adventures/a-winter-in-carth/08-environment.md (archived: docs-prune-2026-12-28)) | Cold, dark, snow, doors with prices, bodies that pay; every resolution and where it comes back |
+| 09 — builds (doc/adventures/a-winter-in-carth/09-builds.md (archived: docs-prune-2026-12-28)) | What each build can do, the checks and gates, the two approaches compared, a company without charm |
+| 10 — rewards (doc/adventures/a-winter-in-carth/10-rewards.md (archived: docs-prune-2026-12-28)) | Experience, things, coin, the soles, companions, and what follows the company out |
+| 11 — playtest evidence (doc/adventures/a-winter-in-carth/11-playtest.md (archived: docs-prune-2026-12-28)) | The suites, ten journeys, the portal, negotiations, outcomes, persistence, from outside |
+| 12 — critique (doc/adventures/a-winter-in-carth/12-critique.md (archived: docs-prune-2026-12-28)) | The final literary and experiential critique |
+| 13 — changes (doc/adventures/a-winter-in-carth/13-changes.md (archived: docs-prune-2026-12-28)) | Renames, cuts, and what play and reading changed |
+| 14 — the second pass (doc/adventures/a-winter-in-carth/14-second-pass.md (archived: docs-prune-2026-12-28)) | **Read as literature**: the diagnosis (no history, strands that touched only at the trial, one voice, pulp, a handed-over mystery); the buried history added (Ellen Wray; Cuthbert Thwaite and the put-outs' fold; the Lady's first putting-out; Raistrick's childhood); themes, tone by place, foreshadowing, acts and arcs; what is still wrong; where 10× would start |
 | [friction.md](friction.md) | Where Kyr and the engine resisted, by severity, with remedies |
 | doc/adventures/a-winter-in-carth/playtest (archived: docs-prune-2026-12-28) | Ten journeys as the page told them |
 

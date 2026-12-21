@@ -3,7 +3,8 @@ import type { Journey } from '../src/session/journey';
 import { City, Q } from './support/quittance';
 import { Ds } from './support/quittance-descent';
 
-// The Descent, played by the labels a player sees (doc/adventures/quittance/quests/descent.md). The company is set down
+// The Descent, played by the labels a player sees
+// (doc/adventures/quittance/quests/descent.md (archived: docs-prune-2026-12-28)). The company is set down
 // where a scene begins with a fact or two written into the world, as the other ways down and the Hearing do not exist
 // in this file: what the lead's spine will assert (cellarLeave, witnessCount, returnSaid, following) is asserted here.
 

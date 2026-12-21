@@ -40,7 +40,7 @@ The main evidence is:
   response to four independent adventures, doc/history/reviews/adventures-response.md (archived: docs-archive-2026-12-28);
 - the friction reports for [Thrume](../../../../doc/adventures/thrume/friction.md),
   [Low Water](../../../../doc/adventures/low-water/friction.md),
-  [The Third Night](../../../../doc/adventures/the-third-night/09-friction.md),
+  The Third Night (doc/adventures/the-third-night/09-friction.md (archived: docs-prune-2026-12-28)),
   [Gosse's Company](../../../../doc/adventures/gosses-company/friction.md),
   [Wapshott's Peregrine Circus](../../../../doc/adventures/wapshotts-circus/friction.md), and
   [the Parliament of Books](../../../../doc/adventures/parliament-of-books/friction.md);

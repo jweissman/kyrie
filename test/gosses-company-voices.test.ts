@@ -4,7 +4,8 @@ import { ModuleWriter, type Change } from 'kyr-lang';
 import { KyrLint } from '../src/cli/kyr-lint';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 
-// Gosse's Company, broad pass (doc/imbar/adventures/gosses-company.md): the company's callings speak in Pentrice, a
+// Gosse's Company, broad pass (doc/imbar/adventures/gosses-company.md (archived: docs-prune-2026-12-28)): the company's
+// callings speak in Pentrice, a
 // cleric may say the office for the lamplighter alone or before his son, and a playbill comes up from the south.
 const build = (name: string) => `test/fixtures/gosse/${name}.campaign.json`;
 const p = (id: string) => `pentrice__${id}`;

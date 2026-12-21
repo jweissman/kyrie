@@ -1,7 +1,7 @@
 # Wapshott's Peregrine Circus — Phase I
 
 *The first adventure of a recurring company. Written 30 October 2026. Spoilers throughout. What might come after it,
-kept apart from what is built, is [future.md](future.md).*
+kept apart from what is built, is doc/adventures/wapshotts-circus/future.md (archived: docs-prune-2026-12-28).*
 
 A travelling circus goes round three towns of the first country, three days in each, and has done for nineteen years.
 Its proprietor, Colonel Florian Wapshott, is the best showman in the country and the worst man of business in the
@@ -13,7 +13,8 @@ people rather than names, warmth, theatre, a social life, and play that is self-
 
 ## Shape and themes (second pass)
 
-The second pass ([critique.md](critique.md)) gave it acts and a spine. Four **chapters** open on the page:
+The second pass (doc/adventures/wapshotts-circus/critique.md (archived: docs-prune-2026-12-28)) gave it acts and a
+spine. Four **chapters** open on the page:
 **The Wagons** (the first step onto a pitched ground), **The Note** (when the company learns of the debt),
 **The Goose Fair** (in the fair town once the Fair is on), **On the Road Again** (the strike after the reckoning).
 The note is foreshadowed before it is served: a man in a grey hat at the back of the house counting benches,

@@ -3,7 +3,8 @@ import { Journey } from '../src/session/journey';
 import { ModuleWriter, type Change } from 'kyr-lang';
 import { Kept } from './support/kept';
 
-// Wapshott's Fourth Act (doc/adventures/anthology/the-fourth-act.md), over the host towns of test/fixtures/circus:
+// Wapshott's Fourth Act (doc/adventures/anthology/the-fourth-act.md (archived: docs-prune-2026-12-28)), over the host
+// towns of test/fixtures/circus:
 // the crate, the hatching, the town, the charter, the Sundial, and Sarn. The Revels are staged as done: what they
 // were is Phase II's own spec.
 const host = 'test/fixtures/circus/circus.campaign.json';

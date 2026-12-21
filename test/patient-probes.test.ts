@@ -12,7 +12,8 @@ import { PlayerView } from '../src/presentation/player-view';
 import { Played } from './support/played';
 
 // The smallest modules that show what an independent author met writing Hold One Season (a slice of The Patient Star;
-// doc/adventures/patient-star/ledger.md). Each test pins what Kyr does today, and names the ledger entry. Where
+// doc/adventures/patient-star/ledger.md (archived: docs-prune-2026-12-28)). Each test pins what Kyr does today, and
+// names the ledger entry. Where
 // the behaviour is a defect, the test says so, so that a repair turns it red and the ledger can be updated.
 class Probe {
   static start(name: string) {

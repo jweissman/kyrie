@@ -4,7 +4,8 @@ import { Sennet, steps } from './support/sennet';
 // The rest of these tests moved into the adventure's own specs (data/adventures/<id>/specs). Those left here are what
 // the spec dialect cannot yet say: a support's own waits, arguments and claims (OR-5873: 5 tests).
 
-// The Grand Tour's other ends (doc/adventures/the-grand-tour/09-playtest.md): each played by the labels a player sees,
+// The Grand Tour's other ends (doc/adventures/the-grand-tour/09-playtest.md (archived: docs-prune-2026-12-28)): each
+// played by the labels a player sees,
 // from test/fixtures/sennet/outcomes.json, by a company the route suits. The end each reaches is the one its choices
 // earn, and the city after it is the one those choices left.
 describe('The Grand Tour, other ends', () => {

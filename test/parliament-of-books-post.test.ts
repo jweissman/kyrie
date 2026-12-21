@@ -4,7 +4,8 @@ import type { Journey } from '../src/session/journey';
 import { ModuleWriter } from 'kyr-lang';
 import { Played } from './support/played';
 
-// The Road and the company's voices (doc/imbar/adventures/parliament-of-books.md), played by the labels a player sees:
+// The Road and the company's voices (doc/imbar/adventures/parliament-of-books.md (archived: docs-prune-2026-12-28)),
+// played by the labels a player sees:
 // the dead-letter hook at the Hithe stairs, the post-house under the drowned ridge at dead low water, the Undelivered
 // and its ways round, the tide that asks for the room back, an almanack posted of its own leave, and the Roll's answer.
 const hold = (j: Journey, rel: string, ...args: string[]) => j.campaign.world.test(ModuleWriter.call(C(rel), ...args.map(a => a === 'party' ? a : C(a))));

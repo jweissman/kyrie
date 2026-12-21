@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
 
-// The Quiet in the Sky, revised against doc/imbar/14-bible.md (see doc/imbar/adventures/the-quiet-in-the-sky.md): a
+// The Quiet in the Sky, revised against doc/imbar/14-bible.md (see
+// doc/imbar/adventures/the-quiet-in-the-sky.md (archived: docs-prune-2026-12-28)): a
 // company of five, what each calling sees (data/adventures/quiet-in-the-sky/fellowship.kyr), the ranger's word with the
 // bear, and a grave that a warrior and a cleric disagree about.
 const five = 'test/fixtures/quiet-in-the-sky/revised.campaign.json';

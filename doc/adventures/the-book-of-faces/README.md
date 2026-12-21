@@ -6,14 +6,14 @@ Ombra is a delta city where by day everyone is masked and to say aloud who is un
 
 | Document | |
 |---|---|
-| [00 treatment](00-treatment.md) | Stage 1: the original design |
-| [01 editorial](01-editorial.md) | Stage 2: a severe reading (E1 to E15) and the design as revised |
-| [02 adaptation](02-adaptation.md) | Stage 3: what Kyr says directly, what is worked round, placement |
-| [03 map](03-map.md) | The Sleeves, ways that are conditions, who is where when, the calendar |
-| [04 adventures](04-adventures.md) | Thirty-eight threads, the eight callings, how they hold together |
-| [05 story](05-story.md) | Synopsis, acts, people, strategic conflicts, the ends |
-| [06 status, builds, rewards, critique, friction](06-status-and-critique.md) | What was and was not verified; the build matrix; rewards; the friction report; the honest critique |
-| [AUTHORS](AUTHORS.md), [notes-*](.) | The brief the ten authors worked to; each author's own notes with their friction |
+| 00 treatment (doc/adventures/the-book-of-faces/00-treatment.md (archived: docs-prune-2026-12-28)) | Stage 1: the original design |
+| 01 editorial (doc/adventures/the-book-of-faces/01-editorial.md (archived: docs-prune-2026-12-28)) | Stage 2: a severe reading (E1 to E15) and the design as revised |
+| 02 adaptation (doc/adventures/the-book-of-faces/02-adaptation.md (archived: docs-prune-2026-12-28)) | Stage 3: what Kyr says directly, what is worked round, placement |
+| 03 map (doc/adventures/the-book-of-faces/03-map.md (archived: docs-prune-2026-12-28)) | The Sleeves, ways that are conditions, who is where when, the calendar |
+| 04 adventures (doc/adventures/the-book-of-faces/04-adventures.md (archived: docs-prune-2026-12-28)) | Thirty-eight threads, the eight callings, how they hold together |
+| 05 story (doc/adventures/the-book-of-faces/05-story.md (archived: docs-prune-2026-12-28)) | Synopsis, acts, people, strategic conflicts, the ends |
+| 06 status, builds, rewards, critique, friction (doc/adventures/the-book-of-faces/06-status-and-critique.md (archived: docs-prune-2026-12-28)) | What was and was not verified; the build matrix; rewards; the friction report; the honest critique |
+| AUTHORS (doc/adventures/the-book-of-faces/AUTHORS.md (archived: docs-prune-2026-12-28)), [notes-*](.) | The brief the ten authors worked to; each author's own notes with their friction |
 
 ## Play it
 
