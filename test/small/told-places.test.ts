@@ -1,3 +1,4 @@
+import { ToldNames } from '../../src/campaign/told-names';
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { ToldWalk } from '../support/told-walk';
@@ -29,6 +30,29 @@ const party = [{ name: 'Hild', raceId: 'human', classId: 'warrior' }];
 const start = () => Tiny.start(yard, { horizon: [], party });
 
 describe('a place told of', () => {
+  it('keeps only the directions the company heard, including a failure and an act completed before a fight', async () => {
+    const { campaign } = await start();
+    const topic = campaign.offered()[0]!;
+    const act = { ...topic, report: 'Try {t__lane}.', otherwise: 'Back to {t__court}.', told: undefined };
+    const tried = ToldNames.act(campaign, act, false);
+    expect(tried.places).toEqual(['t__court']);
+    expect(ToldNames.response('Interrupted.', tried.places, true, true)).not.toHaveProperty('places');
+    expect(ToldNames.response(tried.response, tried.places, true, false).places).toEqual(['t__court']);
+    expect(ToldNames.act(campaign, act, true).places).toEqual(['t__lane']);
+  });
+  it('keeps a bound direction and the voice that gave it when an event answers an act', async () => {
+    const t = await Tiny.start(yard + `
+      Relation pointed(place).
+      Action ask(actor: group) "Call out" { Requires true. On success { Assert pointed(lane). } }
+      Event reply at yard when pointed(?road) "Listen.", "Work in {?road}." said by tam.
+    `, { horizon: [], party });
+    await t.play('Call out');
+    const c = t.campaign, said = c.history.at(-1)!;
+    expect(said.perceptions?.find(p => p.id.startsWith('t__reply@'))?.text).toContain("tanners' lane");
+    expect(said.places).toEqual(['t__lane']);
+    await t.play('To the well-court');
+    expect([...LeadsOn.told(c, ScreenModel.build(c))]).toEqual([['exit:t__lane', 'as Tam told you']]);
+  });
   it('reads a direction once on leaving, even if named late, and forgets a discarded visit', async () => {
     const { campaign: c } = await start(), history: CampaignEvent[] = [];
     const view = { history, module: c.module, world: c.world } as Campaign;

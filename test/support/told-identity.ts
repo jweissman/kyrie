@@ -45,7 +45,7 @@ export class ToldIdentity {
   static unreached(c: Campaign, event: CampaignEvent): Breach[] {
     const here = c.world.one('at', c.playerActor ?? 'party');
     if (!here) { return []; }
-    return ToldNames.places(c, event).filter(p => !ToldIdentity.reached(c, here, p)).map(p => ({ kind: 'false' as const,
+    return ToldNames.places(event).filter(p => !ToldIdentity.reached(c, here, p)).map(p => ({ kind: 'false' as const,
       act: event.action, change: `${p} told of, and no way from ${here} reaches it`, telling: [] }));
   }
   // Whether the world joins where the company stands to a place (or a place within it) by its passages (connects), or

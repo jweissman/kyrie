@@ -51,9 +51,13 @@ export class ActionParts {
   // done, or else its plain Result or Otherwise, where the senses it is perceived by reach the company (OR-4920: in the
   // dark, a thing seen to happen is not told; its author's words for the dark, `Result "…" when …`, are).
   static told(action: Operator, success: boolean, world: World, dark = false): string | undefined {
+    return this.account(action, success, world, dark).response;
+  }
+  static account(action: Operator, success: boolean, world: World, dark = false) {
+    const places: string[] = [];
     const fits = action.told?.find(t => !t.failed === success && world.test(t.when));
     const plain = Senses.reach(action.perceived, dark) ? (success ? action.report : action.otherwise) : undefined;
     const told = fits?.text ?? plain;
-    return told ? ObservationText.render(told, world) : undefined;
+    return { response: told ? ObservationText.read(told, world, {}, { places }) : undefined, places };
   }
 }

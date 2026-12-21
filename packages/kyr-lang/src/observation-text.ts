@@ -214,8 +214,17 @@ export class ObservationText {
   // A measure in it is read with what its rule bound ("{gold(?g)}" was read of nobody, and said 0: the architecture
   // review's A17), and in words where it says so: "I've lost one to them so far", not 1 (play 9).
   static render(text: string, world: World, capitalize = true, binding: Record<string, string> = {}): string {
+    return this.read(text, world, binding, { capitalize });
+  }
+  // Collect place references during the same substitution that gives the player their names.
+  static read(text: string, world: World, binding: Record<string, string>,
+    { places, capitalize = true }: { places?: string[]; capitalize?: boolean }): string {
     const rendered = this.map(this.pronouns(text, world, binding),
-      (call, said) => this.say(world.number(call, binding), said), id => this.label(world, binding[id] ?? id, binding));
+      (call, said) => this.say(world.number(call, binding), said), id => {
+        const bound = binding[id] ?? id;
+        if (places && this.entity(world, bound)?.type === 'place') { places.push(bound); }
+        return this.label(world, bound, binding);
+      });
     // A time said at the end of a sentence ends it once ("at 9:30 p.m.", not "p.m..").
     const told = rendered.replaceAll(KyrText.brace[0], '{').replaceAll(KyrText.brace[1], '}')
       .replace(/([ap]\.m\.)\./g, '$1');

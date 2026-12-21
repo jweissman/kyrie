@@ -127,13 +127,14 @@ export class CommandCoordinator {
     const { event, resolved: { aims, asked }, barked, combat } = done;
     try {
       if (expander) { await open.timed('expand', () => Costs.timed('expand', () => expander.expand(campaign))); }
-      CommandCoordinator.recorded(campaign, event); ToldNames.keep(campaign, event);
+      CommandCoordinator.recorded(campaign, event);
       open.reach('expanded');
       // What the company is told of it, in the voice tables' words, kept with the command so it is not said again.
       const { words, voiced } = open.time('narrate', () => Costs.time('tell', () => {
         const words = RuleWords.tell(campaign, event);
         return { words, voiced: [...barked, ...words.told, ...Telling.tell(campaign, event)] };
       }));
+      ToldNames.keep(campaign, event, words.unsaid);
       open.reach('told');
       open.time('settle', () => Costs.time('aims', () => Pursuit.after(campaign, aims, asked)));
       open.reach('settled');

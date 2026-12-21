@@ -1,7 +1,8 @@
+import { ToldNames } from './told-names';
 import { RandomStreams } from '../rules/random-streams'; import { Installed, type InstalledDomain } from '../ports/installed';
 import { SavedDeclarations } from './saved-declarations'; import { CampaignAssembly } from './campaign-assembly'; import { CommandResolutions } from './command-resolution'; import { ActConsequences } from './act-consequences';
 import { Aftermath } from './aftermath'; import { FieldUse } from './field-use'; import { PlaneLaws } from './plane-laws';
-import { ActionParts, Guards, KeptReading, ModuleCompiler, WorldReads, ModuleWriter, Endings, type Module, World,
+import { Guards, KeptReading, ModuleCompiler, WorldReads, ModuleWriter, Endings, type Module, World,
   type VocabularyContext } from 'kyr-lang'; import { Operators } from './operators'; import { Shelter } from './shelter';
 import { FieldResolver } from './field-resolver'; import { Perceptions } from './perceptions'; import { Costs } from '../costs';
 import { ModuleBundle, type BundleRequest } from './module-bundle'; import type { BundleSource } from './bundle-source';
@@ -346,8 +347,7 @@ export class Campaign implements WatchHost {
     this.commit(Aftermath.record(before, this.world, action, combat));
     this.resolutions(combat, true);
     // Told where the senses it is perceived by reach the company as it stands after it (dark, nothing seen: OR-4920).
-    let response = ActionParts.told(action, success, this.world, Interruption.dark(this.world, this.playerActor));
-    if (!success && action.resolve?.name === 'expose' && !action.otherwise) { response = CommandResolutions.downed(action, this.world); }
+    const told = ToldNames.act(this, action, success); let response = told.response;
     const pass = WatchLoop.pass(this, action,
       { before, combat, ...leg ? { journey: { leg, arrive: Journey.arrive.bind(Journey, this, action, leg) } } : {} });
     const { npc, happenings, interrupted } = pass;
@@ -366,7 +366,7 @@ export class Campaign implements WatchHost {
     if (action.resolve) { this.encounter++; } this.updateOutcome();
     const done: CampaignEvent = { action: action.id, ...action.identity ? { act: action.identity } : {}, elapsed: this.current.elapsed, result: success ? 'success' : 'failure', ...ActConsequences.on(this.playerActor, before, after, { combat, delta, ...ActConsequences.words(action, success) }),
       changes: EventDelta.written(delta), combat: combat.filter(e => e.visibility !== 'private'),
-      ...(response ? { response } : {}), ...(interrupted ? { cut: true as const } : {}),
+      ...ToldNames.response(response, told.places, !!interrupted, deferred),
       ...(this.definition ? { npc } : {}), ...HostTransitions.spoken(action) };
     const resolution = causal ? CommandResolutions.receipt(action,
       { creatures: checkpoint.creatures.live, world: checkpoint.world, elapsed: checkpoint.current.elapsed },

@@ -94,7 +94,7 @@ export interface CampaignEvent {
   // What the company perceived of the command; an ending among it carries the others that held as it was reached
   // (rivals: see EndingOrder.rivals).
   perceptions?: { id: string; text: string; kind: 'observation' | 'discovery' | 'event';
-  lines?: import('kyr-lang').EventLine[]; assailants?: string[]; rivals?: string[] }[];
+  directions?: import('./happening').Direction[]; lines?: import('kyr-lang').EventLine[]; assailants?: string[]; rivals?: string[] }[];
   // A fight the company was drawn into: what it had been doing when it was fallen on, and where it ran to, if it ran.
   // What the company did before it was set upon, and how many of the combat's events were that first fight's.
   // And each fight met after the first in the same command (OR-8700): where its combat begins, what is told before it.
