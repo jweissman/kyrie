@@ -68,7 +68,8 @@ describe('first-class world declarations lower to ordinary facts', () => {
     const m = Source.module(`
   Place a "A" is room at 1, 2. Place b "B" is room. Passage door "the door" between a and b.
   Thing gate "the gate" on door { State shut blocking "Shut.". State open "Open.". Change lift "Lift {self}" from shut to open. }
-  Event noise beside door when state(gate, open) "The gate creaks." then { Assert at(gate, b). }
+  Entity wat: group "Wat".
+  Event noise beside door when state(gate, open) "The gate creaks.", "Run!" said by wat then { Assert at(gate, b). }
   Objective leave when state(gate, shut) "Get the gate open.".`);
     const again = ModuleParser.parse(ModuleWriter.write(m));
     expect(new World(again).apply(again.initial).key()).toBe(new World(m).apply(m.initial).key());

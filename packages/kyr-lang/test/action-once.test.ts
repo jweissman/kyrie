@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { ModuleParser, SymbolTable, Transitions, VocabularyContext, World, WorldReceipts,
+import { ModuleParser, ModuleWriter, SymbolTable, Transitions, VocabularyContext, World, WorldReceipts,
   KyrInterpreter } from 'kyr-lang';
 
 // `Action … once` and `done(<act>)` (DIRECTION's instruments item; OR-700/1370/1371's lift): an act written once is
@@ -25,6 +25,10 @@ class Acts {
 }
 const { act, offered } = { act: Acts.act.bind(Acts), offered: Acts.offered.bind(Acts) };
 describe('an act written once, and its receipt', () => {
+  it('writes the act and its reference back without exposing a generated receipt', () => {
+    const again = ModuleParser.parse(ModuleWriter.write(m));
+    expect(again.actions.map(a => [a.requires, a.success])).toEqual(m.actions.map(a => [a.requires, a.success]));
+  });
   it('is offered until it is done, and done is read by another act', () => {
     const w0 = new World(m).apply(m.initial);
     expect(offered(w0, 'mend_roof')).toBe(true);

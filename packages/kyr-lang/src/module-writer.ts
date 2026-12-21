@@ -26,7 +26,7 @@ export class ModuleWriter {
   }
   static predicate(predicate: Predicate): string {
     switch (predicate.kind) {
-      case 'call': return World.format(predicate);
+      case 'call': return predicate.of ? `done(${predicate.of})` : World.format(predicate);
       case 'boolean': return String(predicate.value);
       case 'not': return `not (${ModuleWriter.predicate(predicate.value)})`;
       case 'and': case 'or':
@@ -71,12 +71,7 @@ export class ModuleWriter {
     for (const p of module.pursuits ?? []) {
       lines.push(`  Pursuit ${p.id} for ${p.actor}${p.label ? ` ${JSON.stringify(p.label)}` : ''} priority ${p.priority} when ${ModuleWriter.predicate(p.when)} seeks ${ModuleWriter.predicate(p.target)}${p.using?.length ? ` using ${p.using.join(', ')}${p.planning ? ` planning ${p.planning} steps` : ''}` : ''}.`);
     }
-    for (const rule of module.rules ?? []) {
-      const anchor = rule.place ? `${rule.heard ? ' heard' : ''} ${rule.anchor ?? 'at'} ${rule.place}` : '';
-      lines.push(`  Rule ${rule.id}${anchor} when ${ModuleWriter.predicate(rule.when)}${rule.say ? ` says ${JSON.stringify(rule.say)}` : ''}${rule.again ? ` again ${JSON.stringify(rule.again)}` : ''}${(rule.then ?? []).map(t => ` then ${JSON.stringify(t)}`).join('')}${rule.teaches ? ` teaches ${rule.teaches}` : ''} {`);
-      rule.effects.forEach(c => lines.push(`    ${ModuleWriter.change(c)}`));
-      lines.push('  }');
-    }
+    for (const line of this.rules(module)) { lines.push(line); }
     for (const o of module.observations ?? []) {
       const how = `${o.aspect ? ` as ${o.aspect}` : ''}${o.sense ? ` by ${o.sense}` : ''}${o.by ? ` noticed by ${o.by}` : ''}${o.against ? ` against ${o.against}` : ''}${ModuleWriter.view(o.view)}`;
       lines.push(`  Observe ${o.id} ${o.anchor ?? 'at'} ${o.place}${o.from ? ` from ${o.from}` : ''}${o.about ? ` of ${o.about}` : ''}${how} when ${ModuleWriter.predicate(o.when)} ${JSON.stringify(o.text)}${o.teaches ? ` teaches ${o.teaches}` : ''}.`);
@@ -112,11 +107,37 @@ export class ModuleWriter {
     }
     return `  Entity ${entity.id}: ${entity.type} ${JSON.stringify(entity.name)}${entity.creatureId ? ` bound to ${entity.creatureId}` : ''}.`;
   }
+  // Write the originating declaration. A generated receipt key is never a Kyr expression.
+  private static rules(module: Module): string[] {
+    const lines: string[] = [];
+    const arrivals = new Set(module.people?.filter(p => p.arrives).map(p => `${p.id}_arrives`));
+    for (const rule of module.rules ?? []) {
+      const receipt = rule.effects[0]?.call.ofRule;
+      if (receipt && arrivals.has(receipt)) { continue; }
+      const anchor = rule.place ? `${rule.heard ? ' heard' : ''} ${rule.anchor ?? 'at'} ${rule.place}` : '';
+      if (receipt === rule.id && rule.when.kind === 'and') {
+        const words = (rule.lines ?? [{ text: rule.say ?? '', by: rule.by }])
+          .map(l => JSON.stringify(l.text) + (l.by ? ` said by ${l.by}` : '')).join(', ');
+        const teaches = rule.teaches ? ` teaches ${rule.teaches}` : '';
+        const effects = rule.effects.slice(1).map(c => this.change(c)).join(' ');
+        const tail = effects ? ` then { ${effects} }` : '.';
+        lines.push(`  Event ${rule.id}${anchor} when ${this.predicate(rule.when.left)} ${words}${teaches}${tail}`);
+        continue;
+      }
+      lines.push(`  Rule ${rule.id}${anchor} when ${ModuleWriter.predicate(rule.when)}${rule.say ? ` says ${JSON.stringify(rule.say)}` : ''}${rule.again ? ` again ${JSON.stringify(rule.again)}` : ''}${(rule.then ?? []).map(t => ` then ${JSON.stringify(t)}`).join('')}${rule.teaches ? ` teaches ${rule.teaches}` : ''} {`);
+      rule.effects.forEach(c => lines.push(`    ${ModuleWriter.change(c)}`));
+      lines.push('  }');
+    }
+    return lines;
+  }
   private static action(action: Operator): string[] {
     const parameters = action.parameters ? `(${action.parameters.map(p => `${p.name}: ${p.type}`).join(', ')})` : '';
-    const lines = [`  Action ${action.id}${parameters} ${JSON.stringify(action.name)} {`,
+    const gate = action.requires;
+    const once = gate.kind === 'and' && gate.right.kind === 'not' && gate.right.value.kind === 'call'
+      && gate.right.value.of === action.id && action.success.at(-1)?.call.of === action.id;
+    const lines = [`  Action ${action.id}${parameters} ${JSON.stringify(action.name)}${once ? ' once' : ''} {`,
       `    Description ${JSON.stringify(action.description)}.`,
-      `    Requires ${ModuleWriter.predicate(action.requires)}.`,
+      `    Requires ${ModuleWriter.predicate(once ? gate.left : gate)}.`,
       `    Cost ${action.cost}. Time ${action.duration ? ModuleWriter.value(action.duration) : action.time}.`];
     if (action.report) { lines.push(`    Result ${JSON.stringify(action.report)}.`); }
     if (action.otherwise) { lines.push(`    Otherwise ${JSON.stringify(action.otherwise)}.`); }
@@ -135,7 +156,7 @@ export class ModuleWriter {
     if (action.interrupt) { lines.push(`    Interrupted when ${ModuleWriter.predicate(action.interrupt)}.`); }
     if (action.watchful) { lines.push('    Watchful.'); }
     if (action.meanwhile) { lines.push(`    Meanwhile ${action.meanwhile.map(c => World.format(c)).join(', ')}.`); }
-    lines.push('    On success {', ...action.success.map(change => `      ${ModuleWriter.change(change)}`), '    }');
+    lines.push('    On success {', ...(once ? action.success.slice(0, -1) : action.success).map(change => `      ${ModuleWriter.change(change)}`), '    }');
     if (action.failure.length) {
       lines.push('    On failure {', ...action.failure.map(change => `      ${ModuleWriter.change(change)}`), '    }');
     }
@@ -148,6 +169,7 @@ export class ModuleWriter {
     // A species person has a kind and no class; every person of an ancestry has one (commoner by default).
     const species = authored.has('raceId') && p.classId === undefined;
     return [p.role ? `Role ${JSON.stringify(p.role)}.` : '', species ? `${p.device ? 'Device' : 'Species'} ${p.raceId}.` : '',
+      p.arrives ? `Arrives at ${p.arrives.place} when ${this.predicate(p.arrives.when)}.` : '',
       p.aspect ? `Aspect ${p.aspect}.` : '', p.template ? `Undead ${p.template}.` : '',
       ...(p.variations ?? []).map(v => `Variant ${v}.`),
       p.creature ? `Creature ${Object.entries(p.creature).map(([k, v]) => `${k} ${v}`).join(', ')}.` : '',

@@ -21,6 +21,7 @@ describe('an opening in scene form', () => {
     expect(census.privateReads).toEqual([]);
     expect(census.privateRequirements).toEqual([]);
     expect(census.privateWrites).toEqual([]);
+    expect(census.privateState).toEqual([]);
     const recalls = mill.actions.filter(a => a.recalls);
     expect(recalls.length).toBeGreaterThanOrEqual(13);
     for (const a of recalls) {

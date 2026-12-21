@@ -19,6 +19,7 @@ const bell = (more = '') => `Module bell "A bell" {
     Core toll "the bell rings" resolved when done(ring).
     Done when done(ring).
   }
+  Event ring at yard when done(ring) "A peal rolls over the fields.".
   Action ring(actor: group) "Ring the bell" once {
     Requires able(actor)${more}. Time 1.
   }
@@ -117,6 +118,8 @@ describe('an act known by its identity (OR-7968)', () => {
         const done = r.phases.find(p => p.id === 'done')!;
         expect(resumed.campaign.world.test(done.holds)).toBe(r.names!.installation === 'east');
       }
+      const rules = resumed.campaign.world.related('receipt').map(c => c.args[0]).filter(k => k?.includes(':rule:ring'));
+      expect(rules).toEqual(['east:rule:ring']);
       expect(WorldReceipts.held(resumed.campaign.world)).toEqual(WorldReceipts.held(s.campaign.world));
       expect(resumed.campaign.offered().some(a => a.schema === 'home__own_wait')).toBe(false);
     });
