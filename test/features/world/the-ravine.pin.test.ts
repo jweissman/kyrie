@@ -79,7 +79,11 @@ ${given}  }
   it('leads from a search to the spider and the ladder without denying the way', async () => {
     const t = await lighted();
     take(t);
-    await t.play('Ask Mab to join', 'Search');
+    await t.play('Ask Mab to join');
+    const offered = [...t.glance.offer!.primary, ...t.glance.offer!.rest];
+    expect(offered.find(o => o.label === 'Search here')?.marks.filter(m => m.kind === 'warned'))
+      .toEqual([{ kind: 'warned', said: 'Mind the cave spider.' }]);
+    await t.play('Search');
     expect(t.glance.continuance).toEqual({ kind: 'step', witness: id('spider') + '/0:Attack' });
     for (let n = 0; n < 12 && t.journey.offers('Attack'); n++) { await t.play('Attack'); }
     expect(t.glance.continuance).toEqual({ kind: 'step', witness: 'exit:t__gallery' });

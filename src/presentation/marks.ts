@@ -111,7 +111,7 @@ export class Marks {
     return this.leaves(exit.acts).some(a => this.meets(a));
   }
   // Warned off, whatever would take the company past the minutes they will wait; and beside a danger, whatever the
-  // company would do by itself and take its time over (waiting, camping, searching), which it will not be let do.
+  // company takes time over. A threat alone does not prevent a search (OR-10341).
   private static warned(c: Choice, s: Section, here: Here): Mark | undefined {
     const warned = here.screen.warned;
     const toward = !!here.toward && new RegExp(`[(,]${here.toward}[,)]`).test(c.command ?? '');
@@ -121,7 +121,8 @@ export class Marks {
       return { kind: 'warned', said: Patience.note(warned.by) };
     }
     if (here.threat && s.tone === 'company' && c.command && (c.minutes ?? 0) >= 10) {
-      return { kind: 'warned', said: `Not with ${ChoiceList.inline(here.threat.name.split(', ')[0]!)} here.` };
+      const who = ChoiceList.inline(here.threat.name.split(', ')[0]!).replace(/^an? /, 'the ');
+      return { kind: 'warned', said: `Mind ${who}.` };
     }
     return undefined;
   }
