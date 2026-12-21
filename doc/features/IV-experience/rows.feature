@@ -1010,7 +1010,11 @@ Feature: Rows, lenses and the frame
   @OR-8379 @P2 @defect
   Scenario: The fight's rows held still, measured on a fight that grinds again
     Wanted: test/fight-rows-hold-browser (nightly) starts its fight by lighting a candle from SheetTurn's save, and a warrior made since carries none: it reaches no fight on main. Falling on the banshees in the dark (the turn walk's fallback) loses before the grind the spec reads, so the save itself needs a light again (or a fight chosen that grinds), never the claim weakened. Acceptance: the spec green in the nightly at 1280 and 390 | the lead, 13 December (the frame builder's note of round 3)
-    Status: open (13 Dec)
+    Spec: test/fight-rows-hold-browser.test.ts
+    In: the fight's rows hold still
+    Test: at 1280x800, from an act to whom to the fight's turn
+    Status: closed (r5, Nightly 50756729877, job 156626037062). Both the desktop and phone reached the turn
+      from the candle in the saved fight and held the positions of the rows.
     When: M22-beta, Instruments
 
   @OR-8400 @P1 @defect

@@ -473,7 +473,10 @@ Feature: Fights that cost
       if the median is long, a swarm is not losing heart at the first of it to fall as OR-1855 and OR-1864 say (the
       morale draw, the rout), and that is a defect to file with its fight | the world gate over reckon-1202, 2
       December (scripts/quantity/delver.ts a1 --trace)
-    Status: open (21 Dec, gate-1221): settled by replay: each swarm fight played out from where it began over
+    Spec: test/small/quantity-days.test.ts
+    In: a life's days, read by the world gate
+    Test: reads a swarm's rounds as each fight's median over its draws, not the one throw the delve fought (OR-7114)
+    Status: closed (r5). Nightly 50756729877, job 156626036888. The swarm medians held at 3, 3 and 3 against the ceiling of 3. · before: open (21 Dec, gate-1221): settled by replay: each swarm fight played out from where it began over
       keyed draws (DangerSense.rounds), a1's rats at the head of the winze are 3 rounds at the median of 101, 401 and
       1,001 draws (4 at 200 under other keys: at the line), 11 their tail; the bats 3; iscoed's 3 and 3, thorn's 2
       and 3. The dice, then, and the band had read one throw: the gate now reads each swarm's median over 101 draws
