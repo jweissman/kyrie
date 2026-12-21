@@ -108,7 +108,7 @@ jobs:
           PARTS: src/campaign/operators.ts:Operators#bindings,src/campaign/operators.ts:Operators#join,src/campaign/schema-asks.ts:SchemaAsks:met,src/campaign/campaign-grounding.ts:CampaignGrounding#offered
         run: |
           cp -a . ../before
-          git archive 8cc41793e6addfe70458612c76a7382ec818b761 src | tar -x -C ../before
+          git archive 8cc41793e6addfe70458612c76a7382ec818b761 src packages/kyr-lang/src | tar -x -C ../before
           for tree in ../before . . ../before; do
             echo "Walk in $tree"
             (cd "$tree" && bun scripts/performance/still-turns.ts)
