@@ -52,7 +52,7 @@ class Hall {
     if (!c) { throw new Error(`No ${pattern}: ${this.names(s).join(' | ')}`); }
     const before = PlayerView.observe(s.campaign), event = await Played.leg(s, c.choice.id);
     const f = ActionFeedbackView.read(s.campaign, event, before);
-    return [f.result, ...f.observations, ...f.events].join(' ');
+    return [f.result, ...f.observations, ...f.events.map(e => e.text)].join(' ');
   }
 }
 

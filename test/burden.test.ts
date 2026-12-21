@@ -33,7 +33,7 @@ class Load {
     if (!c) { throw new Error(`No ${pattern}: ${PlayerView.choices(s.campaign).map(x => x.choice.name).join(' | ')}`); }
     const before = PlayerView.observe(s.campaign), event = await Played.leg(s, c.choice.id);
     const f = ActionFeedbackView.read(s.campaign, event, before);
-    return { said: [f.result, ...f.events, ...f.observations].join(' '), time: f.time };
+    return { said: [f.result, ...f.events.map(e => e.text), ...f.observations].join(' '), time: f.time };
   }
   static laden(s: PlaySession) { return s.campaign.world.test(ModuleWriter.call('laden', 'party')); }
 }

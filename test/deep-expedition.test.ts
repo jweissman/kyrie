@@ -40,7 +40,7 @@ class Delve {
     const feedback = ActionFeedbackView.read(s.campaign, event, before), f = feedback;
     const leaf = Narrator.leaf(s.campaign, ScreenModel.build(s.campaign), { event, feedback, said: choice.choice.name,
       moved: before.location?.id !== s.campaign.world.one('at', 'party') });
-    return [...(leaf.exchange?.lines ?? []).map(l => l.text), f.result, ...f.observations, ...f.events,
+    return [...(leaf.exchange?.lines ?? []).map(l => l.text), f.result, ...f.observations, ...f.events.map(e => e.text),
       ...f.immediate.map(l => l.text),
       ...f.discoveries].join(' ');
   }

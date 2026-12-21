@@ -34,7 +34,7 @@ class Lamp {
     if (!c) { throw new Error(`No ${pattern}: ${this.names(s).join(' | ')}`); }
     const before = PlayerView.observe(s.campaign), event = await Played.leg(s, c.choice.id);
     const f = ActionFeedbackView.read(s.campaign, event, before);
-    return [f.result, ...f.events, ...f.observations].join(' ');
+    return [f.result, ...f.events.map(e => e.text), ...f.observations].join(' ');
   }
 }
 
