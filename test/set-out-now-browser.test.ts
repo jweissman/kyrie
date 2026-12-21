@@ -98,8 +98,24 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('Set out now in the page', () => {
     expect(await page.locator('[data-hold]').count()).toBe(0);
     // Each page on at its first press, to the name (the sign's page and the calling passed on the way, OR-169; no drawn
     // country asks the life before since d39fec89d).
+    // Keep the gesture and its target on a miss. A held row can be replaced before the finger lifts.
+    const trace = await page.evaluateHandle(() => {
+      const events: string[] = [];
+      for (const name of ['pointerdown', 'pointerup', 'pointercancel', 'pointerout', 'click', 'blur']) {
+        window.addEventListener(name, e => {
+          const row = e.target instanceof Element ? e.target.closest<HTMLElement>('[data-option]') : null;
+          const step = document.querySelector<HTMLElement>('.creation')?.dataset.page;
+          const gesture = [Math.round(performance.now()), step, name, row?.dataset.option,
+            row?.dataset.press, row?.hasAttribute('data-holding'), row?.hasAttribute('data-committed')];
+          queueMicrotask(() => events.push([...gesture, e.defaultPrevented].join(' ')));
+        }, true);
+      }
+      return events;
+    });
     const passed: [string | null, boolean][] = [];
     for (let i = 0; i < 14 && !passed.some(([p]) => p === 'name'); i++) { passed.push([await Now.at(page), await Now.tap(page)]); }
+    if (passed.some(([, on]) => !on)) { console.error('Creation gestures', (await trace.jsonValue()).join('\n')); }
+    await trace.dispose();
     expect(passed.filter(([, on]) => !on)).toEqual([]);
     expect(passed.map(([p]) => p)).toEqual(expect.arrayContaining(['presenting', 'sign', 'calling', 'name']));
     expect(errors).toEqual([]);
