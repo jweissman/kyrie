@@ -177,7 +177,7 @@ export class GlanceLines {
     // Every one heard, not the first alone: from s7's long gallery the ossuary's band moving about had been told, and
     // the embalmers' mummy beside it ("a sound you do not like at all") never was, and was drawn out unseen (OR-1951).
     const sounds = at.kept.filter(l => this.def(at.defs, l.id)?.aspect === 'sound' && fresh(l.text));
-    if (sounds.length) { return { id: sounds[0]!.id, text: sounds.map(l => this.curl(l.text)).join(' ') }; }
+    if (sounds.length) { return { id: sounds[0]!.id, sounds: true, text: sounds.map(l => this.curl(l.text)).join(' ') }; }
     const stake = people.find(p => p.stake && p.says?.some(fresh));
     if (stake) { return { text: this.curl(stake.says!.find(fresh)!), subject: stake.id }; }
     const busy = first ? people.find(p => p.kind === 'person' && p.activity) : undefined;

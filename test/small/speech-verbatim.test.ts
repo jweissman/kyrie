@@ -32,6 +32,20 @@ describe('speech, verbatim in every client', () => {
     const terminal = new TerminalScene().lines(t.screen, t.leaf, 'arrive').join(' ');
     for (const client of [page, spectrum, terminal]) { expect(plain(client)).toContain(plain(words)); }
   });
+  it('keeps the person seen on arrival when their words are also in a held paragraph (OR-10348)', async () => {
+    const t = await Tiny.start(kyr, { horizon: [] });
+    const life = t.glance.life!, first = 'The tide is out.', rest = 'The nets hang beside the door. ' + life.text;
+    const leaf = { ...t.leaf, situation: [first + ' ' + rest],
+      glanced: { situation: [first], held: [rest], presence: [] } };
+    const tell = () => SceneTold.of({ screen: t.screen, leaf, subjects: SceneModel.build(t.screen).subjects });
+    expect(tell().filter(p => p.kind === 'life')).toMatchObject([{ text: life.text, subject: 't__hale' }]);
+    // An ambience observation need not be bound to a person (the Lady at the chart table).
+    const ambient = { ...leaf, glance: { ...t.glance, life: { id: 't__shore', text: life.text } } };
+    expect(SceneTold.of({ screen: t.screen, leaf: ambient, subjects: [] }).filter(p => p.kind === 'life'))
+      .toMatchObject([{ text: life.text }]);
+    leaf.glanced.situation.push(life.text);
+    expect(tell().filter(p => p.kind === 'life')).toEqual([]);
+  });
   it('keeps the same observation in all three clients without quotation marks', async () => {
     const extra = 'He points out a snag across the ford.';
     const t = await Tiny.start(kyr.replace("'Mind the ford. It took my brother.'", extra), { horizon: [] });
