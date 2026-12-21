@@ -98,7 +98,7 @@ and travel: (MapRows: Doable's rows carry their command as does), and the bark's
 
 | class | reads |
 |---|---|
-| semantic | 40 |
+| semantic | 39 |
 | formatting | 50 |
 | diagnostics | 13 |
 | catalog | 7 |
@@ -113,7 +113,7 @@ whether words name someone, by a name found in them (Acquainted, GroundRules, Te
 - src/presentation/ground-rules.ts:155: `const k = first.length > 2 ? this.view(at).knowledge.find(x => named.test(x.text)) : undefined;`
 - src/narrative/telling.ts:215: `return !!name && (said.includes(name) || (/^[A-Z]\w{2,}$/.test(first) && new RegExp('\\b${first}\\b').test(sai`
 
-### semantic: kind-by-name (32)
+### semantic: kind-by-name (31)
 
 a kind read from a name or an id's naming convention (an installed relation's <module>__, origin__, standing__, __opens, __shut, _beyond_told_, _u_notice_post, __z<n>_strike, _traveller, a numbered band member, temper_…@, a tract's id, an epithet after a comma, inn and shrine, a spell of light, a level that rises): wants the kind declared where it is made
 
@@ -122,7 +122,6 @@ a kind read from a name or an id's naming convention (an installed relation's <m
 - src/presentation/charge.ts:35: `const first = (screen.aims ?? []).filter(a => a.id.includes('__')).map(a => a.id.split('__')[0]!)`
 - src/presentation/charge.ts:45: `|| !(screen.observed.some(o => o.id.startsWith('${Charge.origin}__')) || opening);`
 - src/presentation/company-bed.ts:18: `const post = campaign.module.entities.find(e => /_u_notice_post$/.test(e.id))?.id;`
-- src/presentation/doable.ts:252: `return /_beyond_told_|^ask\(/.test(command) && !commands.has(command);`
 - src/presentation/glance-lines.ts:293: `for (const r of (module.rules ?? []).filter(x => x.id.endsWith('__opens'))) {`
 - src/presentation/known-country.ts:129: `if (!names) { names = relations.filter(r => r.name.endsWith('__${end}')).map(r => r.name); had.by.set(end, nam`
 - src/presentation/map-rows.ts:39: `return !!tracts && screen.place.id.startsWith(tracts) && /^\d+$/.test(screen.place.id.slice(tracts.length));`
@@ -130,7 +129,7 @@ a kind read from a name or an id's naming convention (an installed relation's <m
 - src/presentation/moods.ts:36: `if (/shrine|temple|chapel|church|sanctuary/.test(words)) { return 'shrine'; }`
 - src/presentation/narrator.ts:196: `&& !(/__shut$/.test(o.id) && seenBefore.has(o.id)) && !altered.includes(o)), opening);`
 - src/presentation/narrator.ts:296: `const from = runs && line.id.includes('__') ? line.id.split('__')[0]! : '';`
-- src/presentation/player-view.ts:324: `private static own(id: string): number { return /^origin__/.test(id) ? 0 : 1; }`
+- src/presentation/player-view.ts:325: `private static own(id: string): number { return /^origin__/.test(id) ? 0 : 1; }`
 - src/presentation/prologue.ts:79: `const why = (campaign.module.observations ?? []).find(o => o.id.startsWith('origin__') && o.id !== this.arriva`
 - src/presentation/prologue.ts:115: `if (a.command && !a.disabled && a.does?.startsWith(own) && !into.some(c => c.command === a.command)) {`
 - src/presentation/scene.ts:136: `private static across(c: Choice): boolean { return /__z\d+_(strike|cast|follow)(\(|$)/.test(c.command ?? ''); `
@@ -144,8 +143,8 @@ a kind read from a name or an id's naming convention (an installed relation's <m
 - src/narrative/obituary.ts:114: `const spent = (event.prelude.perceptions ?? []).map(p => /^temper_(closes|defends|keeps_post|seizes)@([^,]+),/`
 - src/narrative/voice-context.ts:59: `const traveller = campaign.module.entities.find(e => e.id === actor)?.name.includes(', ') && /_traveller$/.tes`
 - src/ui/intentions.ts:32: `private static across(c: Choice): boolean { return /__z\d+_(strike|cast|follow)(\(|$)/.test(c.command ?? ''); `
-- src/ui/news-fold.ts:25: `const far = acts.filter(a => /_beyond_told_/.test(a.command ?? '') && !a.children);`
-- src/ui/news-fold.ts:47: `const here = acts.find(a => /_beyond_told_/.test(a.command ?? '') && !a.children);`
+- src/ui/news-fold.ts:30: `const far = acts.filter(a => /_beyond_told_/.test(a.command ?? '') && !a.children);`
+- src/ui/news-fold.ts:52: `const here = acts.find(a => /_beyond_told_/.test(a.command ?? '') && !a.children);`
 - src/ui/scene-kinds.ts:58: `const mark = screen.region?.land?.marks.find(m => site.id.startsWith('${m.id}_'));`
 - src/ui/screen-model.ts:215: `const by = own && o.id.includes('__') ? o.id.split('__')[0]! : '', from = teller.get(by) ?? by;`
 - src/ui/screen-model.ts:316: `&& !p.name.includes(', ') ? '${Content.race(catalog, member.raceId)?.name ?? member.raceId}' : undefined);`
@@ -155,14 +154,14 @@ a kind read from a name or an id's naming convention (an installed relation's <m
 a sale or a request for news identified by the command text. Live choices need typed roles.
 
 - src/presentation/promotion.ts:542: `const command = c.leaves?.[w], aspect = Aspects.by[w], borne = w === 'own' || (w === 'spoils' && /^sell_/.test`
-- src/ui/news-fold.ts:52: `static hearsay(command: string): boolean { return /^ask\([^,]+,word\w*__/.test(command); }`
+- src/ui/news-fold.ts:57: `static hearsay(command: string): boolean { return /^ask\([^,]+,word\w*__/.test(command); }`
 
 ### semantic: speech-by-words (2)
 
 quotation marks in mixed prose still decide the speech paragraphs and the delivery of a response (OR-5203)
 
 - src/presentation/said-by.ts:47: `for (const m of text.matchAll(quote)) {`
-- src/presentation/spoken.ts:54: `if (!actor || !form || (form === 'prose' && !SpeechTurns.spans(Typography.curl(text)).some(s => s.quoted))) {`
+- src/presentation/spoken.ts:61: `if (!actor || !form || (form === 'prose' && !SpeechTurns.spans(Typography.curl(text)).some(s => s.quoted))) {`
 
 ### semantic: row-by-label (1)
 
@@ -190,8 +189,8 @@ the engine's own words shaped for saying: a stop added, a sentence's first, a la
 - src/presentation/introduced.ts:17: `if (!life.text.startsWith(label)) { return leaf; }`
 - src/presentation/introduced.ts:19: `const lines = leaf.exchange.lines.map(l => l.kind === 'event' && l.text.startsWith(label) && !unsaid.has(l.tex`
 - src/presentation/out-of.ts:7: `const m = /, ([^,]+?) out of ([A-Z][^,]*?)( to |$)/.exec(label);`
-- src/presentation/player-view.ts:175: `return /\{[^}]*\(/.test(name) ? ObservationText.render(name, world, false, bindings ?? {}) : name;`
-- src/presentation/player-view.ts:403: `return name && /^[a-z0-9_]+$/.test(name) ? name.replace(/_/g, ' ') : name;`
+- src/presentation/player-view.ts:176: `return /\{[^}]*\(/.test(name) ? ObservationText.render(name, world, false, bindings ?? {}) : name;`
+- src/presentation/player-view.ts:404: `return name && /^[a-z0-9_]+$/.test(name) ? name.replace(/_/g, ' ') : name;`
 - src/presentation/speech-turns.ts:103: `if ((ch !== '‘' && ch !== '“') || (i > 0 && !/[\s([{—–]/.test(line.charAt(i - 1)))) { continue; }`
 - src/presentation/tending.ts:31: `const [who, what] = one.label.includes(': ') ? one.label.split(/: (.*)/s) : [undefined, one.label.toLowerCase(`
 - src/presentation/tending.ts:101: `return label.includes(name) ? label : /\bthem\b/.test(label) ? label.replace(/\bthem\b/, name) : '${name}: ${l`
@@ -240,7 +239,7 @@ a verb or a pronoun agreeing with its subject, a line chosen for its grammar: gr
 a review or a lint whose purpose is words (the voice tables' review, the prose lint, the asks' census, whether words are readable at all)
 
 - src/presentation/ground-words.ts:26: `for (const c of GroundWords.all(sub.choices).filter(x => x.teaches && x.command && /^Ask /.test(x.label))) {`
-- src/presentation/player-view.ts:159: `if (PlayerView.slot.test(row.choice.name)) { throw new Error('Unfilled slot in a row: ${row.choice.name}'); }`
+- src/presentation/player-view.ts:160: `if (PlayerView.slot.test(row.choice.name)) { throw new Error('Unfilled slot in a row: ${row.choice.name}'); }`
 - src/presentation/prose-lint.ts:30: `const m = re.exec(text);`
 - src/presentation/speech-prose.ts:40: `const quoted = SpeechTurns.spans(line).filter(s => s.quoted);`
 - src/presentation/worded.ts:15: `static said(words: string | undefined): boolean { return !!words && /[\p{L}\p{N}]/u.test(words); }`
@@ -328,7 +327,7 @@ a world query by a relation's name (world.test(ModuleWriter.call(…))), no read
 - src/presentation/known-country.ts:110: `been(place: string): boolean { return this.world.test(ModuleWriter.call('been', this.actor, place)); }`
 - src/presentation/outcome.ts:113: `const shown = teachers.filter(t => !this.known(world, actor, t.fact) && (!t.place || after.test(ModuleWriter.c`
 - src/presentation/patience.ts:47: `return world.relates(name) && world.test(ModuleWriter.call(name, g));`
-- src/presentation/player-view.ts:104: `return world.relates(name) && world.test(ModuleWriter.call(name, ...args));`
+- src/presentation/player-view.ts:105: `return world.relates(name) && world.test(ModuleWriter.call(name, ...args));`
 - src/presentation/presence.ts:95: `: this.test(world, 'unlit', place) && !this.test(world, 'capable', actor, 'light');`
 - src/presentation/presence.ts:102: `return world.relates(name) && world.test(ModuleWriter.call(name, ...args));`
 - src/presentation/waits.ts:38: `if (w.test(ModuleWriter.call(leaf.name, ...leaf.args.map(a => (a === 'actor' ? party : a))))) { continue; }`
@@ -424,3 +423,10 @@ a full summary when the voice table has already told it. See test/small/told-con
 
 These comparisons were outside the counted families. The census stays at 40. The two mixed
 speech readings and the narrator's generic action prefix still need work.
+
+## Questions grouped into news (OR-9547)
+
+NewsFold keeps the commands behind a single question, including a group of distant news folded
+into the local one. ChoiceList carries them to Doable. The runner only drops a question the
+scene has grouped, even when commands are renamed. See test/talk-focus and test/small/town-knows-less.
+The total falls from 40 to 39. Identifying distant news in NewsFold still relies on naming.

@@ -108,7 +108,9 @@ Feature: Generated stories that play authored patterns with local people, places
       In hosted job 156664591066 the rescue writes freedBy and resolves the miller incident. Trying
       the same command again identifies the act and its unmet requirement without appending a command.
       test/small/command-lineage also distinguishes an unknown key. The remaining paths need the same
-      proof. Telling from the delta and the remaining word reads still need proof.
+      proof. Kell's capture and release now change custody. On failure the captain learns the alarm from Kell.
+      test/support/mill-journey tries the spent command on both paths. The 46 acts read 25 distinct private
+      gates, down from 27, including 13 repeat questions. Telling from the delta and the remaining word reads still need proof.
     When: M22-beta, Instruments
 
   @OR-10294 @P2 @requirement
