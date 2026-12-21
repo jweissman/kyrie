@@ -15,6 +15,7 @@ try {
       const save = await FightSave.text(2, foes);
       const { page, driver, errors } = await MonoBrowser.page(browser, {width, height: width === 390 ? 844 : 800},
         { site, query: '', pointer: width === 390 });
+      page.on('console', msg => { if (msg.text().startsWith('WORKER-COST')) { console.log(msg.text()); } });
       await page.addInitScript(() => {
         const trace = window.__fightTrace = [];
         const sent = new WeakSet(), old = Worker.prototype.postMessage;
@@ -55,6 +56,7 @@ try {
         return events.filter(x => x[0] >= start-160 && x[0] <= until).slice(0,150);
       });
       console.log('FIRST BLOW', width, foes, JSON.stringify(trace));
+      console.log('PAGE ORIGIN', await page.evaluate(() => performance.timeOrigin));
       await page.close();
     }
   }
