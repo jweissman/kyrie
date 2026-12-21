@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { DocLinks } from '../../scripts/doc-links';
 import generated from '../../scripts/generated-outputs.json';
 import { DocInventory } from '../../scripts/doc-inventory';
+import { DocArchive } from '../../scripts/doc-archive';
 
 // The documentation stays findable (the owner, 14 November: the README a mess, still naming old missions, and earlier
 // consolidations had not reached the cause). Every link in it and every doc/ path the code cites finds what it names;
@@ -30,6 +31,13 @@ describe('the documentation', () => {
   });
   it('finds what every link names, and every path the code cites', () => {
     expect([...DocLinks.broken(), ...DocLinks.uncited()]).toEqual([]);
+  });
+  // The documents taken out of the tree are read at a tag, and cited with its note (the owner, 28 December): each such
+  // citation names a path the manifest (doc/ARCHIVE.md) lists, none of the removed history is cited without it, and
+  // nothing the manifest lists is still in the tree.
+  it('cites an archived document only as archived, and only one the manifest lists', () => {
+    expect(DocLinks.unarchived()).toEqual([]);
+    expect(DocArchive.paths().filter(path => existsSync(path))).toEqual([]);
   });
   it('says only what lasts at its entry points, and where things stand in STATUS.md alone', () => {
     for (const file of ['README.md', 'doc/README.md']) {

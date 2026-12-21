@@ -16,6 +16,7 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { ClosureClauses } from './closure-clauses';
+import { DocArchive } from './doc-archive';
 import { RegisterTickets, type Row } from './register-tickets';
 
 export type Kind = 'missing' | 'ambiguous' | 'size' | 'unpinned' | 'unanswered' | 'negative';
@@ -52,11 +53,13 @@ export class ClosureLint {
   // taken: the effect grammar renamed as its level (OR-2156), the language into its package (OR-2230).
   static readonly moved: [string, string][] = [['src/lang/Abilities.ohm', 'packages/kyr-lang/src/KyrEffect.ohm'],
     ['src/lang', 'packages/kyr-lang/src']];
-  // A path as written, or with the extension a row leaves off (test/wares for test/wares.test.ts); history/ is doc's.
+  // A path as written, or with the extension a row leaves off (test/wares for test/wares.test.ts); history/ is doc's. A
+  // document archived at its tag (doc/ARCHIVE.md) still answers: it is read there.
   static resolve(said: string): string[] {
     const [from, to] = this.moved.find(([m]) => said === m || said.startsWith(`${m}/`)) ?? ['', ''];
     const path = said.startsWith('history/') ? `doc/${said}` : from ? `${to}${said.slice(from.length)}` : said;
-    const hit = this.ends.map(e => `${path}${e}`).find(p => existsSync(join(this.root, p)));
+    const hit = this.ends.map(e => `${path}${e}`)
+      .find(p => existsSync(join(this.root, p)) || p.startsWith('doc/') && DocArchive.has(p));
     return hit ? [hit] : [];
   }
   // A path from the repository's root; not one inside another (/var/tmp/…/doc/…), nor a glob's stem (src/ui/*.ts).
