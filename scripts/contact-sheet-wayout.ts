@@ -25,9 +25,28 @@ export class SheetWayOut {
     await page.waitForFunction(() => ['explore', 'prologue'].includes((window as unknown as {
       kyrieMono: { inspect: () => { mode: string } } }).kyrieMono.inspect().mode), undefined, { timeout: 120000 });
   }
+  // Check the actual menu column in its loaded face. A character budget alone cannot
+  // detect a grid gap left over from an absent price or a clipped button (OR-10330).
+  private static async measure(page: Page): Promise<void> {
+    const line = await page.locator('.zx [data-row="begin"] .zx-words').evaluate(async words => {
+      await document.fonts.ready;
+      const sample = document.createElement('span');
+      sample.style.cssText = 'display:block;visibility:hidden';
+      sample.textContent = 'Attack the conger in the gate-well';
+      words.append(sample);
+      const range = document.createRange();
+      range.selectNodeContents(sample);
+      const rects = [...range.getClientRects()], width = sample.getBoundingClientRect().width;
+      sample.remove();
+      return { width, lines: rects.length, inside: rects.every(r => r.left >= 0 && r.right <= innerWidth) };
+    });
+    console.log('Spectrum menu at 390', line);
+    if (line.lines !== 1 || !line.inside) { throw new Error('A 34-character title does not fit'); }
+  }
   private static async steps(cam: SheetCamera, page: Page, zx: boolean): Promise<void> {
     const row = SheetWayOut.row.bind(null, zx), name = zx ? 'spectrum' : 'painted';
     await cam.step('title', `${name}: the title`, () => page.waitForSelector(row('begin'), { timeout: 120000 }));
+    if (zx && page.viewportSize()?.width === 390 && !cam.broken) { await this.measure(page); }
     await cam.step('begin', `${name}: New Game`, () => page.click(row('begin')));
     await cam.step('place', `${name}: a life at once, its place, the game's mark`, async () => {
       await page.click(row('set-out-now')); await SheetWayOut.played(page);
