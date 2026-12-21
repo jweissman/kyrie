@@ -225,8 +225,11 @@ Module ravine "Fallen into the ravine" {
   Objective fallen_teague when state(cut, tried) and teagueHolds() and knows(party, held) and not teagueTalked(party) and not teagueDeaf(party) and not gotOut(party) "Teague holds the rope at the lip, for the copper. Talk him out of it.".
   Objective fallen_past when state(cut, tried) and teagueHolds() and teagueDeaf(party) and not ladderFound(party) and not gotOut(party) "Teague will not hear you. Trick him, buy the rope, or find the way the spider goes.".
   Objective fallen_spider when state(cut, tried) and not teagueHolds() and not state(cut, roped) and not ladderFound(party) and not gotOut(party) "Teague is gone, and the rope with him at the top. Climb to it, or find the way the spider goes.".
-  Objective fallen_hold when ladderFound(party) and not spiderClear(party) and not state(cut, roped) and not gotOut(party) toward spider "The spider sits on the foot of the service ladder. Get past it.".
-  Objective fallen_ladder when ladderFound(party) and spiderClear(party) and not state(cut, roped) and not gotOut(party) toward deep "Climb out by the service ladder behind the wheel.".
+  // Once the ladder is found, hanging a rope would switch routes. The bargain for it is no prerequisite
+  // of either step on the ladder route (OR-10340).
+  Query ladderRoute(a: group) means ladderFound(a) and not state(cut, roped).
+  Objective fallen_hold when ladderRoute(party) and not spiderClear(party) and not gotOut(party) toward spider "The spider sits on the foot of the service ladder. Get past it.".
+  Objective fallen_ladder when ladderRoute(party) and spiderClear(party) and not gotOut(party) toward deep "Climb out by the service ladder behind the wheel.".
   Objective fallen_rope when state(cut, roped) and not gotOut(party) and not been(party, further) toward further "The rope hangs down the cut wall. Up it, and out.".
   Objective fallen_tender when gotOut(party) and not knows(party, wheel_mark) and not state(wheel, true_count) toward tender "Something nests in the engine gallery and carries off what shines. Whatever came out of the wheel's hub, it took.".
   Objective fallen_governor when knows(party, wheel_mark) and not state(wheel, true_count) and not carries(party, governor) toward further "The pack-rat's runs go up the long stair: find the wheel's governor in its hoard by the door.".
