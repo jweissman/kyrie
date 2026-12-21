@@ -1548,7 +1548,8 @@ Feature: Adventures and their endings
       declared once, the world's, whatever installs; the heap a start keeps and an installation's join fall, and an
       adventure head (OR-9541) costs a third less | the World/maturity helper, 24 December (heads-1224,
       doc/architecture/mission-22/beta/adventure-heads.md)
-    Status: open (24 Dec)
+    Status: open (r5). Sharing cuts the extra entities by 53% on s0. The two warm trials do not show a
+      cheaper join or a fall in starting heap. See adventure-heads.md, run 50848563930.
     When: M22-beta, Instruments
 
   @OR-9821 @P1 @requirement
