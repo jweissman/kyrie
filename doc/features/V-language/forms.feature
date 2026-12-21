@@ -1327,7 +1327,7 @@ Feature: Authoring forms and their lint
   Scenario: The oubliette is its script alone, no Kyr beside it (OR-8097)
     Spec: test/small/opening-scene.test.ts
     In: an opening in scene form
-    Test: lowers the oubliette's stakes, talk, facts, flags, aims and clock from the script alone
+    Test: lowers the oubliette's stakes, talk, facts, witnesses, aims and clock from the script alone
 
   Scenario: A talk page's line told nowhere, or guarded inside an answer, is refused at its line
     Spec: test/small/scene-traps.test.ts

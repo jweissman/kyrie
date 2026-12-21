@@ -109,7 +109,7 @@ describe('an opening in scene form', () => {
   });
   // The oubliette's stakes, talk and facts in words (OR-8097): ## Stakes its Situation, a talk page Wenna's questions,
   // the front matter's facts its premise.
-  it('lowers the oubliette\'s stakes, talk, facts, flags, aims and clock from the script alone', async () => {
+  it('lowers the oubliette\'s stakes, talk, facts, witnesses, aims and clock from the script alone', async () => {
     const o = await StockOpenings.load(NodeBundleSource.shared, 'oubliette'), source = DeclaredLines.text(o.source);
     expect(source).toContain('Situation mill_held "The mill at the ford" at pit {');
     // Morrow resolved four ways (OR-8733): talked round, outwitted, paid or fought.
@@ -129,12 +129,14 @@ describe('an opening in scene form', () => {
     expect(/Action lever_up_the_race_grating[^]*?Requires ([^\n]*)/.exec(source)?.[1]).not.toMatch(/barTaken/);
     expect(source).toMatch(/Topic wenna_silver with wenna "Ask Wenna about the toll-silver" when .* once \{/);
     expect(source).toContain('Entity charter: fact "The mill at the ford keeps the ford toll by an old charter.');
-    // And its flags (front matter's flags:, declared by the glossary, private), its aims (## Aims) and its clock (the
+    // And its witnesses, its aims (## Aims) and its clock (the
     // EVENTs at noon): none of them Kyr beside the script either; nor is anything else (OR-8097): the opening is its
     // script alone, the company it is bound to its front matter's (company: You), noon twelve o'clock in
     // the glossary's words, the reason known from the start a front-matter form (known:), whoever joins let go from
     // where they stood by the act that joins them, and the pit's bed made by the day going on.
-    expect(source).toContain('Relation grudge(group, group) private.');
+    expect(source).toContain('Assert witnessed(kell, threat).');
+    expect(source).toContain('Assert knows(wenna, hanged).');
+    expect(readFileSync('data/openings/oubliette/opening.scene', 'utf8')).not.toMatch(/^flags:/m);
     expect(source).toContain('Objective o_pit when (state(pitgrate, raised)) and (not been(party, cellar)) toward cellar ');
     expect(source).toMatch(new RegExp(String.raw`Rule noon_hangs when \(day\(clock\) > 1 or hour\(clock\) >= 12\) .* `
       + String.raw`\{ Slay miller\. Retract at\(miller, cellar\)\. Retract at\(miller, yard\)\.`));

@@ -450,7 +450,7 @@ describe('the contested opening, the oubliette under the mill', () => {
       while (watch(j) < 24) { await j.play('Wait an hour'); }
       expect(j.holds('dead', 'oubliette__miller')).toBe(true);
       expect(holds(j)).toBe(true);
-      expect(j.holds('oubliette__grudge', 'oubliette__wenna', 'party')).toBe(true);
+      expect(j.holds('knows', 'oubliette__wenna', 'oubliette__hanged')).toBe(true);
       expect(j.holds('travelsWith', 'oubliette__wenna', 'party')).toBe(false);
       expect(j.holds('knows', 'party', 'oubliette__hanged')).toBe(true);
     }, 60000);
@@ -490,7 +490,10 @@ describe('the contested opening, the oubliette under the mill', () => {
     expect(j.latest).toContain('A witch, then. Good.');
     expect(j.offers('Strike a match')).toBe(false);
     expect(j.offers('Ask Wenna how to get out')).toBe(true);
-    expect(has(j, 'kellStirred')).toBe(true);
+    expect(j.holds('witnessed', 'oubliette__kell', 'oubliette__threat')).toBe(true);
+    for (const who of ['wenna', 'captain']) {
+      expect(j.holds('witnessed', 'oubliette__' + who, 'oubliette__gleam')).toBe(true);
+    }
   }, 60000);
   // Why the life came is its origin's, a fact the opening reads and says in the dark, in Wenna's whisper.
   it("says the life's own reason when Wenna is asked: the order's scribe came with the brothers' sealed letter", async () => {

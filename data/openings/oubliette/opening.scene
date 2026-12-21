@@ -7,8 +7,7 @@ carries: 3 matches
 gear: taken from you and thrown in a heap in the cellar
 things: pitgrate (the pit grate), bellrope (the alarm-bell rope), bar (the iron bar), tollsack (the toll-silver), flagslab (the wheel-pit flags)
 bound: storekeeper (the store-keeper)
-flags: witchlit, kellStirred, lightSeen, feud, grudge
-facts: ban (Morrow barred you from the mill.), flight (Morrow caught you on the wheel.), decoy (The silver lies in the toll-pit.), alarm (The prisoners are loose in the toll-pit.), charter (The mill at the ford keeps the ford toll by an old charter. Aled Hale has kept the lord's share under the wheel-pit floor for forty years, since the old lord died without an heir.), tollpit (The pit under the mill is the toll-pit, where the ford-keepers put toll-dodgers in the old lord's day.), plan (Wenna's plan: told she will show him the silver, Kell will come down the ladder alone, with the grate's key.), band (Morrow is a sell-sword. His band of six sleeps in the barn.), why default (You paid your penny at dusk and slept in the mill loft. At midnight Morrow's riders came in, and you broke Kell's nose.), why order (You crossed the ford at dusk with the brothers' letter under seal. Morrow saw the seal and took you for the lord's clerk, come to count forty years of toll.), why map (Morrow's men found the dead man's map on you at the ford. Its cross made Morrow take you for a treasure-hunter come for the toll-silver.), why lost (You came to the mill asking after your sister. Aled Hale saw her cross the ford at midsummer. You were at his table when Morrow's riders came in.), threat (Captain Morrow hangs Aled Hale the miller from his own wheel at noon, unless the toll-silver is found.), hanged (Morrow hanged Aled Hale from his own wheel at noon. The mill at the ford is Morrow's.), freed mill (The mill at the ford is the Hales' again, and Morrow's riders are gone.), lawless (Morrow holds the mill by no right. The charter is the Hales'.), reeve (The lord's share of the toll is kept for the lord's reeve to count.), backer ({storekeeper} at the store in {town} paid for Morrow's ride, for a third of the toll-silver.), shut ({storekeeper} at the store in {town} will not deal with you until the loss of Morrow's ride is made good.)
+facts: gleam (A light shone in the toll-pit.), ban (Morrow barred you from the mill.), flight (Morrow caught you on the wheel.), decoy (The silver lies in the toll-pit.), alarm (The prisoners are loose in the toll-pit.), charter (The mill at the ford keeps the ford toll by an old charter. Aled Hale has kept the lord's share under the wheel-pit floor for forty years, since the old lord died without an heir.), tollpit (The pit under the mill is the toll-pit, where the ford-keepers put toll-dodgers in the old lord's day.), plan (Wenna's plan: told she will show him the silver, Kell will come down the ladder alone, with the grate's key.), band (Morrow is a sell-sword. His band of six sleeps in the barn.), why default (You paid your penny at dusk and slept in the mill loft. At midnight Morrow's riders came in, and you broke Kell's nose.), why order (You crossed the ford at dusk with the brothers' letter under seal. Morrow saw the seal and took you for the lord's clerk, come to count forty years of toll.), why map (Morrow's men found the dead man's map on you at the ford. Its cross made Morrow take you for a treasure-hunter come for the toll-silver.), why lost (You came to the mill asking after your sister. Aled Hale saw her cross the ford at midsummer. You were at his table when Morrow's riders came in.), threat (Captain Morrow hangs Aled Hale the miller from his own wheel at noon, unless the toll-silver is found.), hanged (Morrow hanged Aled Hale from his own wheel at noon. The mill at the ford is Morrow's.), freed mill (The mill at the ford is the Hales' again, and Morrow's riders are gone.), lawless (Morrow holds the mill by no right. The charter is the Hales'.), reeve (The lord's share of the toll is kept for the lord's reeve to count.), backer ({storekeeper} at the store in {town} paid for Morrow's ride, for a third of the toll-silver.), shut ({storekeeper} at the store in {town} will not deal with you until the loss of Morrow's ride is made good.)
 company: You
 known: why {reason}
 ---
@@ -99,16 +98,16 @@ your reason is the brothers' letter: knows(you, why_order)
 your reason is the dead man's map: knows(you, why_map)
 your reason is your sister: knows(you, why_lost)
 you can see: not benighted(you)
-Wenna has seen your own light: witchlit(you)
-Wenna has yet to see your own light: not witchlit(you)
-Morrow has heard you: lightSeen(you)
+Wenna has seen your own light: witnessed(wenna, gleam)
+Wenna has yet to see your own light: not witnessed(wenna, gleam)
+Morrow saw the light: witnessed(captain, gleam)
 Morrow holds the mill: holds(captain, yard)
 Aled is on the rope: at(miller, yard) and holds(captain, yard) and not freedBy(miller, you)
 Aled is dead: memberOf(?m, miller) and slain(?m)
 you yielded in the yard: yielded(you, captain) or yielded(you, riders)
 you are in the yard: at(you, yard)
 Wenna is willing: willing(wenna, you)
-Wenna holds a grudge: grudge(wenna, you)
+Wenna knows Aled hanged: knows(wenna, hanged)
 the rats are down: not able(rats)
 the rats are routed: routed(rats)
 the rats have given up: yielded(rats, you)
@@ -174,7 +173,7 @@ Morrow is beaten: not holds(captain, yard) and not at(riders, yard) and not at(c
 Morrow rides away paid: handed(tollsack, captain) and not holds(captain, yard) and not at(captain, yard) and not at(riders, yard)
 the mill is won back: knows(you, freed_mill)
 Aled stays at his mill: not travelsWith(miller, you) and grateful(miller, you) and at(miller, yard)
-Wenna turns her back on you: not travelsWith(wenna, you) and grudge(wenna, you) and at(wenna, yard)
+Wenna turns her back on you: not travelsWith(wenna, you) and knows(wenna, hanged) and at(wenna, yard)
 the mill holds you: contested(pit) or contested(cellar) or contested(yard)
 the mill lets you go: not contested(pit) and not contested(cellar) and not contested(yard)
 Aled is still bound: not freedBy(miller, you)
@@ -184,7 +183,7 @@ the silver is still under the floor: state(flagslab, covered)
 you are without Wenna: not travelsWith(wenna, you)
 the wheel-slot is untried: not done(slip_out_through_the_wheel_slot_to_the_ford) and not witnessed(captain, flight)
 the grate still holds: not state(pitgrate, raised)
-Kell is listening: kellStirred(you)
+Kell heard Morrow: witnessed(kell, threat)
 Kell lowers the ladder: state(pitgrate, descending)
 Kell is still above: state(pitgrate, guarded)
 Kell shoots the bolt: state(pitgrate, abandoned)
@@ -203,7 +202,7 @@ Aled is still below: not at(miller, yard) and not (memberOf(?m, miller) and slai
 Aled is up: able(miller) or (joinedAs(?m, miller) and awake(?m))
 Aled is down: not able(miller) and not (joinedAs(?m, miller) and awake(?m))
 you face the draught: toBeat(dc_draught) > 12
-Morrow has yet to hear you: not lightSeen(you)
+Morrow has yet to see the light: not witnessed(captain, gleam)
 the mill is not yet won back: not knows(you, freed_mill)
 Aled has yet to tell of the silver: not knows(you, charter)
 you are out of the mill: not inMill(you)
@@ -225,7 +224,7 @@ Morrow saw through you: toldBy(captain, you, decoy) and assumesFalse(captain, de
 the talk is untried: not toldBy(captain, you, lawless)
 the talk is spent: toldBy(captain, you, lawless) or not (knows(you, lawless) or knows(you, charter)) or not state(bellrope, cut)
 the trick is untried: not captured(you, captain) and not toldBy(captain, you, decoy)
-Morrow's band swears to remember you: feud(captain, you)
+Morrow is dead: dead(captain)
 the lord's share is kept for the reeve: knows(you, reeve)
 the pit is a bed: restful(pit)
 the pit is not yet a bed: not restful(pit)
@@ -332,7 +331,7 @@ WENNA HALE: Wenna Hale, the miller's daughter, thrown into the wet pen for spitt
     a human warrior, with a handaxe; she; peaceable, grim
     joins: Wenna wrings the race-water out of her hair and takes a handaxe from the wall.
     seen when you can see and Wenna is in the pit and not Wenna is willing and you are without Wenna: Wenna Hale stands to her waist in black water behind the grille, her arms wrapped round her.
-    seen bitter when Wenna holds a grudge: Wenna Hale sits under the wheel and will not look at you.
+    seen bitter when Wenna knows Aled hanged: Wenna Hale sits under the wheel and will not look at you.
 ALED HALE: Aled Hale, the miller at the ford (in the cellar)
     a human warrior, with a light flail; he; peaceable, stoic
     seen when Aled is still bound and Aled is roped in the cellar: Aled Hale is roped to his own wheel-shaft.
@@ -380,7 +379,7 @@ SCENE THE PIT, DARK at pit when the pit is dark
     *You crouch with your back to the grate and your coat held open.*
     (the draught against 12) -> again
 * Strike a match [woodcraft against the draught 25; 1 minute; a match spent either way; press long on the last; about: Dry sulphur in oilcloth. Mind the draught.]
-    success: *The straw takes. Across the pit, behind a grille in a low drain-arch, a young woman stands to her waist in black water.* -> the pit, lit
+    success: *The straw takes. Behind the drain grille a young woman stands waist-deep in black water.* -> the pit, lit
     failure: *The match flares blue, and the draught snuffs it.* -> again
 * when two matches are left and you face the draught:
     WENNA. Not in the open! Kell's on the grate. Turn your back to it. Cup it.
@@ -395,15 +394,15 @@ SCENE THE PIT, DARK at pit when the pit is dark
     WENNA. A witch, then. Good. (Wenna has seen your own light) (the pit is lit)
 * when no matches are left:
     WENNA. Here. Reach through the bars.
-    *A flint and steel comes into your hand, warm from her bodice. Steel rings on flint, close to the straw, and the straw takes.*
+    *Warm steel slips into your palm. Steel rings on flint. The straw catches.*
     WENNA. There. Now I can see your face. -> the pit, lit
 ---
 SCENE THE PIT, LIT at pit when the pit is lit
 [teaches the threat] *A bottle-shaped pit of wet stone and old straw. At the foot of the wall, a low drain-arch, barred with a grille.*
-* when you can see and Morrow has yet to hear you and you face the draught and it is before noon: [teaches the threat]
-    MORROW (through the grate). Light down there? Good! Hear me, miller's girl! Tell your new friend where it's hid, and your father lives past noon. (Morrow has heard you) (Kell is listening)
-* when you can see and Morrow has yet to hear you and you face the draught and it is noon: [teaches the threat]
-    MORROW (through the grate). Light down there? Hear me, miller's girl! Tell your new friend where it's hid, or you go up on the wheel beside him. (Morrow has heard you) (Kell is listening)
+* when you can see and Morrow has yet to see the light and you face the draught and it is before noon: [teaches the threat]
+    MORROW (through the grate). Light down there? Good! Hear me, miller's girl! Tell your new friend where it's hid, and your father lives past noon. (Morrow saw the light) (Kell heard Morrow)
+* when you can see and Morrow has yet to see the light and you face the draught and it is noon: [teaches the threat]
+    MORROW (through the grate). Light down there? Hear me, miller's girl! Tell your new friend where it's hid, or you go up on the wheel beside him. (Morrow saw the light) (Kell heard Morrow)
 * Bank the fire under the straw, and wait in the dark at the ladder's foot [when you know Wenna's plan and the grate still holds and the ruse is untried and Kell is still above; 5 minutes]
     *You heap wet straw over the fire until only a red eye shows under it.*
     WENNA (calling up). Kell! Kell, I'll show you where Father hid it. You alone. Not him.
@@ -566,15 +565,17 @@ SCENE THE YARD at yard
     *Hoofbeats on the ford, going away.*
 * when you have penned Morrow and you are in the yard and the mill is not yet won back: [teaches freed mill]
     *Under the boards, Morrow shouts himself hoarse.*
-* when you have beaten Morrow and you are in the yard and the mill is not yet won back: [teaches freed mill]
-    MORROW. Ride! Ride, curse you! {storekeeper} will hear of you, pit-rat. (Morrow's band swears to remember you)
+* when you have beaten Morrow and Morrow is dead and you are in the yard and the mill is not yet won back: [teaches freed mill]
+    *Hoofbeats fade. Morrow lies still.*
+* when you have beaten Morrow and Morrow is alive and you are in the yard and the mill is not yet won back: [teaches freed mill]
+    MORROW. Ride! Ride, curse you! {storekeeper} will hear of you, pit-rat.
     *Morrow's riders saddle in a hurry and splash away over the ford.*
 // Whom Morrow answers to (OR-9160): {storekeeper}, who keeps the store at {town} and paid for the ride. A hand laid on
 // his sell-sword, beaten or penned, and his riders carry it to him: he will not deal with the company until his loss
 // is made good (his talk, below). Talked round, Morrow rides off whole and the loss is the law's; paid, the backer
 // has his third.
 * when Morrow was broken by your hand and you are in the yard and the store-keeper has yet to hear of you: [teaches shut]
-    *They will tell the one who paid for their ride whose hand it was.* (the store-keeper will not deal with you)
+    *The riders will name you to their paymaster.* (the store-keeper will not deal with you)
 * when you have beaten Morrow and you are in the yard and Aled is free and you are without Wenna and the silver is still under the floor:
     ALED. Forty years of tolls.
     *Aled unearths the sack.* (Aled uncovers the silver)

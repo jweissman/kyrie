@@ -130,7 +130,7 @@ Feature: Choices that change what follows
       oubliette declares no Situation: writing it so is OR-8733's first step
     Spec: test/small/opening-scene.test.ts
     In: an opening in scene form
-    Test: lowers the oubliette's stakes, talk, facts, flags, aims and clock from the script alone
+    Test: lowers the oubliette's stakes, talk, facts, witnesses, aims and clock from the script alone
     Status: closed (19 Dec, knot-1219): no new mechanism. The oubliette's ## Stakes lower to its Situation (mill_held),
       its incidents interlocking, each held by the acts' own conditions: the grate forced before the cellar, the race
       rats before the means (Aled's iron bar, an incident of its own), the means before Wenna, Morrow (the core,
