@@ -194,5 +194,5 @@ Feature: Perks that make possible what was impossible
       known by level and discipline, the psion's manifesting rules, its powers from the psionic SRD content already
       installable (OR-2440), proved by a player who takes it at the third level and manifests a first-level power. It
       replaces OR-8120's feat track for the monk, and what was gated on the mystic calling reads "has the Mystic"
-      (OR-8165) | the owner, 10 December (asks/2026-12-10-mystic-feat.md)
+      (OR-8165) | the owner, 10 December (asks/2026-12-10-mystic-feat.md (archived: docs-decisions-2026-12-28))
     Status: open (10 Dec)

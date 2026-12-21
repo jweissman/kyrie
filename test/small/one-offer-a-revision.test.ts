@@ -5,10 +5,11 @@ import { Tiny } from '../support/tiny';
 import { PlayerRevision } from '../../src/presentation/player-revision';
 import { Played } from '../support/played';
 
-// One offer for each revision of a campaign (OR-7964; asks/2026-12-07-maturity-path.md, Slice 3): what is on offer is
-// worked out once for a revision (CampaignReading, read through PlayerRevision and PlayerFrame), and every row and
-// mark the frame draws derives from that one collection. The screen's marks had asked the campaign again for each
-// person shown; now the page's whole frame asks it once, and presentation never asks it for itself.
+// One offer for each revision of a campaign (OR-7964; asks/2026-12-07-maturity-path.md (archived:
+// docs-decisions-2026-12-28), Slice 3): what is on offer is worked out once for a revision (CampaignReading, read
+// through PlayerRevision and PlayerFrame), and every row and mark the frame draws derives from that one collection. The
+// screen's marks had asked the campaign again for each person shown; now the page's whole frame asks it once, and
+// presentation never asks it for itself.
 const yard = `
   Place yard "the yard" is room at 0, 0 outdoors.
   Company party "You" of 1 at yard.

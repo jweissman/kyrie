@@ -1,7 +1,7 @@
 # Cosmopolite: a sketch (15 December)
 
 The owner, 15 December: "It would be nice to sketch Cosmopolite if we think we have the pattern down." The brief is
-the owner's of 9 December ([asks/2026-12-09-campaign-structure.md](../architecture/mission-22/beta/asks/2026-12-09-campaign-structure.md),
+the owner's of 9 December (doc/architecture/mission-22/beta/asks/2026-12-09-campaign-structure.md (archived: docs-decisions-2026-12-28),
 "Literary client and Cosmopolite"): a very small experiment in contemporary life (an apartment, a few relationships, a
 profession, a continuing undertaking, conversation, news, ordinary activities), presented by a modest textual client.
 It is to investigate:

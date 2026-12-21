@@ -9,8 +9,9 @@ import { readFileSync } from 'fs';
 // parchment paper or its inks, and on every rule of a page read, no ground lighter than the table's glass. The
 // ?look= experiments (look.css, Look) are the lookbook's, never a page of the game's, and are not read.
 // The one exception is the books (the owner, 13 December: "consider moving back to parchment for encyclopedia";
-// OR-8507; asks/2026-12-13-encyclopedia.md): their own light application, in books.css alone, every rule of it scoped
-// to the books (data-books, which the frame writes only for the books' theme), so that no other page draws it.
+// OR-8507; asks/2026-12-13-encyclopedia.md (archived: docs-decisions-2026-12-28)): their own light application, in
+// books.css alone, every rule of it scoped to the books (data-books, which the frame writes only for the books' theme),
+// so that no other page draws it.
 const books = 'web/reader/books.css';
 const sheets = [...new Bun.Glob('web/reader/**/*.css').scanSync('.')].filter(f => !f.endsWith('/look.css')
   && f !== books).sort();

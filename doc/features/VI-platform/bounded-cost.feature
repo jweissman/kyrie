@@ -47,7 +47,7 @@ Feature: Cost kept to what is needed as a world grows, ages and fills
   @OR-8146 @P3 @requirement
   Scenario: A latency overlay in dev mode
     Wanted: On the page in a dev mode each press shows its settle time and its split across engine, frame and page, so the
-      browser p95's cost is seen locally, not only on CI | the lead's proposal, taken by the owner, 9 December (asks/2026-12-09-low-hanging.md)
+      browser p95's cost is seen locally, not only on CI | the lead's proposal, taken by the owner, 9 December (asks/2026-12-09-low-hanging.md (archived: docs-decisions-2026-12-28))
     Status: open (9 Dec)
 
   @OR-8635 @P1 @direction
@@ -55,6 +55,6 @@ Feature: Cost kept to what is needed as a world grows, ages and fills
     Wanted: The engine as a tree of decisions, the company at one node: a routine act settled in microseconds, so that
       experiment is smooth (a walk of thousands of acts a few seconds); measured by layer as the beta's targets are,
       and the embarrassing costs found first (the 5.5 s attack on the oubliette's rats of the owner's talirawe life) |
-      the owner, 15 December (asks/2026-12-15-tethys-company-rail.md)
+      the owner, 15 December (asks/2026-12-15-tethys-company-rail.md (archived: docs-decisions-2026-12-28))
     Status: open (15 Dec)
     When: M22-beta, Instruments

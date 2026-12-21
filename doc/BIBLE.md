@@ -2,7 +2,7 @@
 
 A top-down map of the whole system, then a tour through each of its components: what it is, where it lives, how it
 connects, how mature it is, and what comes next. After the tour, the maturity path that runs through all of them, the
-product they serve, where we are, and what is waiting to be decided. Standing rules live in [AGENTS.md](../AGENTS.md).
+product they serve, where we are, and what is waiting to be decided. Standing rules live in [AGENTS.md](../AGENTS.md) and, each numbered with its source, [DECISIONS.md](DECISIONS.md).
 The engine's manual is [doc/dev/architecture.md](dev/architecture.md), with file-level detail this page leaves out.
 Tonight's readings are [STATUS.md](STATUS.md). Where this page and the code disagree, the code is the truth and this
 page is corrected. Written 28 December 2026, at the close of M22-beta's fourth revision.
@@ -642,7 +642,8 @@ Waiting on the owner:
 
 ## 10. Where to read more
 
-1. [AGENTS.md](../AGENTS.md): the owner's standing rulings.
+1. [AGENTS.md](../AGENTS.md): how work is done, and the rulings every contributor must know;
+   [DECISIONS.md](DECISIONS.md): every standing ruling, numbered and sourced, by area (what is undecided is §9).
 2. **The developer guides:**
    - [architecture.md](dev/architecture.md): every component at file level;
    - [workflow.md](dev/workflow.md): lanes, gates, landing and the register;
@@ -655,14 +656,14 @@ Waiting on the owner:
    - [story-shapes-findings.md](architecture/mission-22/beta/story-shapes-findings.md);
    - [decomposition-strategy.md](architecture/mission-22/beta/decomposition-strategy.md).
 6. **The direction:**
-   - [DOCTRINE.md](design/DOCTRINE.md), [VISION.md](design/VISION.md) and [DIRECTION.md](design/DIRECTION.md);
+   - [DOCTRINE.md](design/DOCTRINE.md), and [VISION.md](design/VISION.md);
    - [menu-items.md](design/menu-items.md).
 7. **The mission:**
    - [BRIEF.md](architecture/mission-22/beta/BRIEF.md) and [r5.md](architecture/mission-22/beta/r5.md);
    - the retros of [7 December](architecture/mission-22/beta/retro-2026-12-07.md),
      [16 December](architecture/mission-22/beta/retro-2026-12-16.md) and
      [28 December](architecture/mission-22/beta/retro-2026-12-28.md).
-8. **The owner's words, verbatim:** [asks/](architecture/mission-22/beta/asks/).
+8. **The owner's words, verbatim:** [asks/](architecture/mission-22/beta/asks/), each distilled into DECISIONS.md.
 
 Everything older is kept at the archive tags and listed, with where its content now lives, in
 [ARCHIVE.md](ARCHIVE.md).

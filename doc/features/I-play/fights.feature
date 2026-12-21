@@ -599,7 +599,7 @@ Feature: Fights that cost
       turn back; a pacing of action meters that count down and points built up in the fight spent on what is done (a
       spell two, for its concentration); the page's head coherent (OR-8024). Measured against the reference loop's
       fights and proved on the yard first | the owner's play, 8 December: "Combat is still really underwhelming … it
-      needs a full rethinking … we need a clearer design" (asks/2026-12-08-play-notes.md)
+      needs a full rethinking … we need a clearer design" (asks/2026-12-08-play-notes.md (archived: docs-decisions-2026-12-28))
       Archaeology (21 Dec, B03): after a meaningful opening decision the fight may be committed to: its autoplay obeys
       the same mechanics, dangers and costs as a fight played by hand, and stops at a consequential change | the
       owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, B03).
@@ -622,7 +622,7 @@ Feature: Fights that cost
   Scenario: The SRD migration picked up again, and Orsino's orphans passed over
     Wanted: The SRD migration by proof slices again (a row migrates when the player can meet its defining behaviour), and a last
       pass over data/catalog/orsino for content no proof slice carries, each listed with what would prove it; no
-      catalogue import | the owner, 9 December (asks/2026-12-09-living-hex.md;
+      catalogue import | the owner, 9 December (asks/2026-12-09-living-hex.md (archived: docs-decisions-2026-12-28);
       doc/design/proposal-2026-12-09-living-hex.md (archived: docs-prune-2026-12-28))
     Status: deferred (17 Dec, the sprint's close-out: held for later sprints at its open, after OR-8129's combat)
 
@@ -655,7 +655,7 @@ Feature: Fights that cost
       resistance; blinded's miss chance, lost Dexterity and half speed; fatigue's and entangled's numbers. The modifiers
       they need added (a miss chance, Dexterity lost to AC, actions limited, speed, spell failure, helpless), each
       proved in a fragment. Then the SRD wolf's trip restored. Acceptance: each condition's fragment; the world gate
-      read before and after | the owner, 12 December (asks/2026-12-12-conditions-sonic.md;
+      read before and after | the owner, 12 December (asks/2026-12-12-conditions-sonic.md (archived: docs-decisions-2026-12-28);
       doc/design/conditions-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M22-beta, Game
@@ -666,7 +666,7 @@ Feature: Fights that cost
       → exhausted; dazed → stunned; entangled → grappling → pinned; and fascinated (ended by a threat) and helpless
       (coup de grace). A condition of the same kind and worse escalates; recovery steps back down. Acceptance: a
       fragment for each remaining ladder, escalation and recovery | the owner, 12 December
-      (asks/2026-12-12-conditions-sonic.md; doc/design/conditions-2026-12-12.md (archived: docs-prune-2026-12-28));
+      (asks/2026-12-12-conditions-sonic.md (archived: docs-decisions-2026-12-28); doc/design/conditions-2026-12-12.md (archived: docs-prune-2026-12-28));
       dazzled split to OR-8484
     Status: open (12 Dec)
     When: M23, Game
@@ -685,14 +685,14 @@ Feature: Fights that cost
       when cured by a named spell family or remedy; a save each round; until removed), replacing encounter/persistent;
       the words said match the record; a persistent condition kept by the world. Acceptance: a lint that no condition's
       prose names a duration its record does not; a fatigue that ends at rest and a curse that outlasts a fight, in
-      fragments | the owner, 12 December (asks/2026-12-12-conditions-sonic.md;
+      fragments | the owner, 12 December (asks/2026-12-12-conditions-sonic.md (archived: docs-decisions-2026-12-28);
       doc/design/conditions-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M23, Instruments
 
   @OR-8422 @P1 @defect
   Scenario: A fight's end shows its last blow, and one who yielded is said to
-    Wanted: At a fight's end the log was scrolled to its foot in a box three lines tall, so how it ended and what it cost pushed the blow that ended it out of view ("Naivara falls" with nothing of what felled her). And a bout to yielding (Morale.yielded) leaves the one beaten 1 HP, beaten, not killed, by design: their card drew that life as "hurt" with a bar not empty, and the page asked to go on. Acceptance: the end's last blows, how it ended and what it cost in view together at 1280; one who yielded said "yields" on their card and in the company, drawn as beaten | the owner's playtest, 13 December, morning (asks/2026-12-13-playtest-morning.md)
+    Wanted: At a fight's end the log was scrolled to its foot in a box three lines tall, so how it ended and what it cost pushed the blow that ended it out of view ("Naivara falls" with nothing of what felled her). And a bout to yielding (Morale.yielded) leaves the one beaten 1 HP, beaten, not killed, by design: their card drew that life as "hurt" with a bar not empty, and the page asked to go on. Acceptance: the end's last blows, how it ended and what it cost in view together at 1280; one who yielded said "yields" on their card and in the company, drawn as beaten | the owner's playtest, 13 December, morning (asks/2026-12-13-playtest-morning.md (archived: docs-decisions-2026-12-28))
     Spec: test/small/bout-yielded-said.test.ts
     In: one beaten in a bout
     Test: is said to yield, with the little life the bout leaves
@@ -703,7 +703,7 @@ Feature: Fights that cost
 
   @OR-8489 @P1 @direction
   Scenario: A fight is active: the hero in the hand, the rest on a timer
-    Wanted: Combat active and engaging by default: the player controls the hero alone at first (a companion's casting and items in hand only at a certain intimacy, later), everyone else acting by themselves on a clock; the acts chosen go into a queue; automations that answer a condition, each role or archetype beginning with one (a healer heals one at 20%, a tank strikes the highest defence, a skirmisher the lowest hit points), the player able to set them | the owner's playtest, 13 December, evening (asks/2026-12-13-playtest-evening.md)
+    Wanted: Combat active and engaging by default: the player controls the hero alone at first (a companion's casting and items in hand only at a certain intimacy, later), everyone else acting by themselves on a clock; the acts chosen go into a queue; automations that answer a condition, each role or archetype beginning with one (a healer heals one at 20%, a tank strikes the highest defence, a skirmisher the lowest hit points), the player able to set them | the owner's playtest, 13 December, evening (asks/2026-12-13-playtest-evening.md (archived: docs-decisions-2026-12-28))
       Archaeology (21 Dec, B05): a policy is equipment for the mind (protect, survive, conserve magic, focus the
       dangerous foe, retreat at a threshold), set for a companion or the company, and a part of a build | the owner's
       archaeology, 21 December (asks/2026-12-21-archaeology.md, B05).
@@ -712,14 +712,14 @@ Feature: Fights that cost
 
   @OR-8543 @P1 @defect
   Scenario: A bed and a place to rest can be found, and a safehouse set up
-    Wanted: It is impossible to find a bed or a place to rest, much less to set up a safehouse. Acceptance: in the reference town a bed to be had (the inn's, paid), a place to rest outdoors (a camp, its risk), and a way to make a place one's own (the home of the basic fantasy: OR-7792), each found from the scene's menu | the owner, 13 December, night (asks/2026-12-13-coins-rest-combat-options.md)
+    Wanted: It is impossible to find a bed or a place to rest, much less to set up a safehouse. Acceptance: in the reference town a bed to be had (the inn's, paid), a place to rest outdoors (a camp, its risk), and a way to make a place one's own (the home of the basic fantasy: OR-7792), each found from the scene's menu | the owner, 13 December, night (asks/2026-12-13-coins-rest-combat-options.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec; again the owner, 18 December, night: "it's impossible to find: healing, rest, a hostel, never mind find a safe-house you can develop ... this is the whole point of the game really, it should be quite central")
     How: the reference town's inn and the camp offered where they are; the home's first form
     When: M22-beta, Game
 
   @OR-8544 @P1 @direction
   Scenario: Combat dangerous and understandable, never dull: the OSR posture
-    Wanted: Combat is still incomprehensibly boring and terminally dull. The lead's call: slow and lethal, not a rush to level 3; fights the player can read before joining, choose against (parley, flight, a bout) and win by a plan, never by grinding; the dullness fixed in the fight's grammar and stakes (OR-8489, the active fight on a clock), magic users kept alive by companions and by choosing their fights | the owner, 13 December, night (asks/2026-12-13-coins-rest-combat-options.md)
+    Wanted: Combat is still incomprehensibly boring and terminally dull. The lead's call: slow and lethal, not a rush to level 3; fights the player can read before joining, choose against (parley, flight, a bout) and win by a plan, never by grinding; the dullness fixed in the fight's grammar and stakes (OR-8489, the active fight on a clock), magic users kept alive by companions and by choosing their fights | the owner, 13 December, night (asks/2026-12-13-coins-rest-combat-options.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec)
     How: OR-8477 (a fast combat simulation) then OR-8489; the reference fights read against the encounter budget (OR-8129)
     When: M22-beta, Game

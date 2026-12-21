@@ -1139,7 +1139,7 @@ Feature: Authoring forms and their lint
       necessary (OR-7960), files the language friction it met, and deletes the legacy source it replaces. The count of
       adventures in scene form (the floor in test/small/adventures-raised) is kept as a diagnostic, not the goal |
       the owner, 5 December ("Have most of the adventures been lifted into script form?"), reframed by the
-      critical-path review of 8 December, §6, adopted by the lead (asks/2026-12-08-critical-path-review.md; the
+      critical-path review of 8 December, §6, adopted by the lead (asks/2026-12-08-critical-path-review.md (archived: docs-decisions-2026-12-28); the
       lead, 8 December)
     Status: open (8 Dec, record-1214, reframed): 24 of 59 adventures have scene scripts (5438c4fb9, Woadsel and Over
       Exall; the floor in test/small/adventures-raised is 24, a diagnostic); of the raise's defects OR-7826–7834,
@@ -1169,7 +1169,7 @@ Feature: Authoring forms and their lint
       the bundle, never as .scene text parsed again (OR-7970's gate); the same binder and conformer as authored source.
       The raise builder found these families cannot be converted today (no scene template form); a .scene written per
       region was refused by the lead as more text across the boundary | the raise builder (raise-1214), the lead's
-      call, 8 December (asks/2026-12-08-critical-path-review.md, Gate 6)
+      call, 8 December (asks/2026-12-08-critical-path-review.md (archived: docs-decisions-2026-12-28), Gate 6)
     Status: open (8 Dec)
     When: M22-beta, Instruments
 
@@ -1287,7 +1287,7 @@ Feature: Authoring forms and their lint
       becomes so, `not` what stops being so, a measure takes its arithmetic (`On success { rung(bell). not lit(lamp).
       gold(actor) - 3. }`): not "Let", which in nearly every language binds a name, as Kyr's own ?m and parameters do.
       The corpus says Assert 14,569 times in its .kyr files and 2,922 in its scenes, Retract 2,163 | the owner, 14
-      December (asks/2026-12-14-perf-kyr-platform.md)
+      December (asks/2026-12-14-perf-kyr-platform.md (archived: docs-decisions-2026-12-28))
     Status: open (14 Dec)
     How: a grammar alternative beside Assert and Retract, lowered to the same Change; a codemod proved file by file to
       make what it made (as OR-6503's and OR-8483's); the old forms deleted once the corpus has moved (canonical
@@ -1302,8 +1302,8 @@ Feature: Authoring forms and their lint
       people and groups; facts and measures; acts (their guards, resolutions and outcomes); rules (what follows of
       itself); what is seen and said (observations, topics); aims and endings; and generation (Deem's templates, a
       country installed). Each with what an author can do with it, an example from the corpus, what the runtime adds
-      (time, fights, consequences told), and where the formal analysis (asks/2026-12-10-kyr-formal-analysis.md) and
-      ground-up-kyr.md stand beside it | the owner, 14 December (asks/2026-12-14-perf-kyr-platform.md)
+      (time, fights, consequences told), and where the formal analysis (asks/2026-12-10-kyr-formal-analysis.md (archived: docs-decisions-2026-12-28)) and
+      ground-up-kyr.md stand beside it | the owner, 14 December (asks/2026-12-14-perf-kyr-platform.md (archived: docs-decisions-2026-12-28))
     Status: open (14 Dec)
     How: packages/kyr-lang/doc/design/how-kyr-builds-a-world.md, short of a formal spec, each example a fragment its
       spec plays (a Tiny world), so the statement stays true

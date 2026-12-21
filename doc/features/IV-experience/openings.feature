@@ -303,7 +303,7 @@ Feature: Openings
       click-counts for specific milestones! We need a broader simplification." A measure of the whole: how many kinds of
       thing a player must hold (resources, currencies, menus, surfaces, verbs) over the first hour and the fifth
       expedition, each a count that may only fall on main; the five quasi-abstract resources (OR-7715) the economy's
-      whole vocabulary | the owner, 13 December (asks/2026-12-13-priest-plates-simplicity.md)
+      whole vocabulary | the owner, 13 December (asks/2026-12-13-priest-plates-simplicity.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec)
     How: a census over the golden walk and the reference loop: distinct resources and currencies named, distinct
       surfaces opened, distinct verbs offered; a ratchet in scripts/quality, then the beta gate names it
@@ -317,7 +317,7 @@ Feature: Openings
     Note: what simplicity means, 14 December: "primarily information architecture, interaction design and economics
       (ie making five quasi-abstract resources to gate things, limiting actions per day with fatigue). Counting verbs
       is not the worst way to think about whether there's unification possible at the prose/narrative level" | the
-      owner (asks/2026-12-14-one-world-simplicity.md). So the gate's measure is first the surfaces and the economy (OR-7715's five, fatigue a day's
+      owner (asks/2026-12-14-one-world-simplicity.md (archived: docs-decisions-2026-12-28)). So the gate's measure is first the surfaces and the economy (OR-7715's five, fatigue a day's
       budget); the verb count stays as the prose's signal of acts that could be one
     When: M22-beta, Game
 
@@ -391,7 +391,7 @@ Feature: Openings
       headlessly as the hole's and the oubliette's are; then drawn, and the census's openings ratchet raised to each.
       The undercroft wants a keeper of the shut way (it is a confinement with one way out and no talk); the ravine is
       staged only where the arcology stands (Iscoed), so it wants a staging in the reference country first; the adit is
-      Iscoed's own, its prose the fen's | the owner, 19 December (asks/2026-12-19-opening-variation-economy.md), split by
+      Iscoed's own, its prose the fen's | the owner, 19 December (asks/2026-12-19-opening-variation-economy.md (archived: docs-decisions-2026-12-28)), split by
       open-1219 from OR-7913
     Spec: test/features/world/the-undercroft-opening.pin.test.ts
     In: the undercroft, opened in the reference country
@@ -552,7 +552,7 @@ Feature: Openings
       release), each with its premise caused (OR-8022). Built from the oubliette's kit as situations and kits, not
       copies of it; the contested openings' knots (owner-contested-1206) a source | the owner's play, 8 December:
       "it's already very dull doing this more than once; we need several different possible starts"
-      (asks/2026-12-08-play-notes.md)
+      (asks/2026-12-08-play-notes.md (archived: docs-decisions-2026-12-28))
     Status: open (8 Dec). A design proposed
       (doc/design/proposal-2026-12-08-openings.md (archived: docs-prune-2026-12-28)); its direction-level choices are
       the owner's
@@ -731,7 +731,7 @@ Feature: Openings
       confrontation that ends without a death); the story rewritten: a dramatic question the player understands on its
       first page, why the mill, the ford and the toll-silver matter to the country beyond, what the player is to it by
       the origin chosen, told in speech first (in medias res, start at a 7), the world explained by what is done to the
-      player. Amended the same day (asks/2026-12-12-oubliette-situation.md: "why is it so easy to escape? … if it was
+      player. Amended the same day (asks/2026-12-12-oubliette-situation.md (archived: docs-decisions-2026-12-28): "why is it so easy to escape? … if it was
       easy for Wenna to turn on the light, she would have tried"): structured as a situation, each obstacle with its
       reason (doc/design/oubliette-situation-2026-12-12.md (archived: docs-prune-2026-12-28)): Wenna in the wet pen
       wakes you with a whisper, the light
@@ -741,7 +741,7 @@ Feature: Openings
       (doc/design/teleplays (archived: docs-prune-2026-12-28)), then the
       script; the opening's pins re-pinned on the new sequence; a cold reader can say why Wenna needed them, what they
       did to open the grate, and what the dispute is after the yard | the owner, 12 December
-      (asks/2026-12-12-oubliette.md; asks/2026-12-12-oubliette-situation.md)
+      (asks/2026-12-12-oubliette.md (archived: docs-decisions-2026-12-28); asks/2026-12-12-oubliette-situation.md (archived: docs-decisions-2026-12-28))
     Status: open (12 Dec)
     When: M22-beta, World
 
@@ -752,7 +752,7 @@ Feature: Openings
       name and standing, the origin's reason for the country, and how the scenario put you here; composed from those
       parts, the same life the same words. Acceptance: in the oubliette first; a fragment that two lives of different
       standing and origin hear different words; a cold reader after the page can say who they are, why they came and how
-      they came to be here | the owner, 12 December (asks/2026-12-12-openings-voice.md;
+      they came to be here | the owner, 12 December (asks/2026-12-12-openings-voice.md (archived: docs-decisions-2026-12-28);
       doc/design/openings-voice-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M22-beta, World
@@ -763,7 +763,7 @@ Feature: Openings
       back, a stake above with an hour on it), several scenarios: the ravine (already in an arcology's works) and a
       mountain fall brought to the beats with their stakes and voices, then added to StockOpenings.drawable beside the
       oubliette. Acceptance: each scenario played through its beats by its pin; the reference game draws among the three
-      | the owner, 12 December (asks/2026-12-12-openings-voice.md;
+      | the owner, 12 December (asks/2026-12-12-openings-voice.md (archived: docs-decisions-2026-12-28);
       doc/design/openings-voice-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M22-beta, World
@@ -773,7 +773,7 @@ Feature: Openings
     Wanted: Deem tables for each of the voice's three speeches, keyed by name, standing, origin, calling, perks and
       scenario, a perk or build choice adding its own line where it has one; stable by identity. Acceptance: a census of
       the distinct voices over the reference seeds' lives, held to a floor that only rises | the owner, 12 December
-      (asks/2026-12-12-openings-voice.md; doc/design/openings-voice-2026-12-12.md (archived: docs-prune-2026-12-28))
+      (asks/2026-12-12-openings-voice.md (archived: docs-decisions-2026-12-28); doc/design/openings-voice-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M22-beta, World
 
@@ -784,7 +784,7 @@ Feature: Openings
       hole in the story. The table kept beside the scenario's teleplay, and the authoring guide teaches it. Acceptance:
       the oubliette's table (doc/design/oubliette-situation-2026-12-12.md (archived: docs-prune-2026-12-28)) and one for
       each scenario drawn; no way out opened by a single roll with nothing resisting it | the owner, 12 December
-      (asks/2026-12-12-oubliette-situation.md)
+      (asks/2026-12-12-oubliette-situation.md (archived: docs-decisions-2026-12-28))
       Archaeology (21 Dec, A04): the table names the strategic adversary apart from the tactical one: the captain is
       fought, but the institution that imprisons, its interest in the prisoner and its hold on the country go on, so
       defeating Morrow does not by itself free the company (OR-9160 is the oubliette's defect of it) | the owner's
@@ -834,7 +834,7 @@ Feature: Openings
 
   @OR-8376 @P0 @defect
   Scenario: Morrow is not talked round: no generic parley in the yard, so no success that leads nowhere
-    Wanted: The yard offered the band's generic parleys (ask to let you by, warn off, after the same thing); a talk-round that succeeded made Morrow tolerate the company and left the ford road shut ("while Morrow holds the yard") with nothing to do: the owner's soft stop ("when Captain Morrow lets you go no new path seems to open up … aren't you escaped prisoners?"). Morrow and his riders have said their piece (spokenTo from the start), so the yard offers its own choices alone: the fight, the silver, the way back down. Acceptance: no parley among the yard's rows on s0; the contested opening's pin green | the owner's playtest, 12 December, night, second (asks/2026-12-12-playtest-night-2.md)
+    Wanted: The yard offered the band's generic parleys (ask to let you by, warn off, after the same thing); a talk-round that succeeded made Morrow tolerate the company and left the ford road shut ("while Morrow holds the yard") with nothing to do: the owner's soft stop ("when Captain Morrow lets you go no new path seems to open up … aren't you escaped prisoners?"). Morrow and his riders have said their piece (spokenTo from the start), so the yard offers its own choices alone: the fight, the silver, the way back down. Acceptance: no parley among the yard's rows on s0; the contested opening's pin green | the owner's playtest, 12 December, night, second (asks/2026-12-12-playtest-night-2.md (archived: docs-decisions-2026-12-28))
     Spec: test/opening-players.test.ts
     In: the oubliette's yard
     Test: offers Morrow no generic parley, and goes on by the fight or the wheel-slot
@@ -846,7 +846,7 @@ Feature: Openings
 
   @OR-8377 @P1 @requirement
   Scenario: The opening's onboarding measured: a fight within 5 acts, a companion within 10, the open world within 20
-    Wanted: The constrained opening's promises measured on every reference start and held as ratchets: acts to the first fight, to the first companion, to the open world; and the opening's contest telegraphed (what is contested, by whom, why it matters) on its first pages; every Atlas colour met in it. Acceptance: a census of the three counts on the reference seeds, each under its bound; the colours the opening shows counted | the owner's playtest, 12 December, night, second (asks/2026-12-12-playtest-night-2.md)
+    Wanted: The constrained opening's promises measured on every reference start and held as ratchets: acts to the first fight, to the first companion, to the open world; and the opening's contest telegraphed (what is contested, by whom, why it matters) on its first pages; every Atlas colour met in it. Acceptance: a census of the three counts on the reference seeds, each under its bound; the colours the opening shows counted | the owner's playtest, 12 December, night, second (asks/2026-12-12-playtest-night-2.md (archived: docs-decisions-2026-12-28))
     Spec: test/opening-players.test.ts
     In: the oubliette's promises
     Test: come to a fight, a companion and the open country in no more acts than kept
@@ -886,13 +886,13 @@ Feature: Openings
 
   @OR-8428 @P1 @requirement
   Scenario: The oubliette comes to a fight within five acts
-    Wanted: The constrained opening's promise of a fight within 5 acts (the owner, 12 December): the oubliette, the gold followed, first fights at act 12 (the race rats, after the pit's matches, the grille and Wenna's hand up). A fight brought nearer without padding: Kell taken as he steps off the ladder made the first fight, or a threat in the pit itself. Acceptance: test/opening-players' kept fight act at 5 or fewer | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night-2.md)
+    Wanted: The constrained opening's promise of a fight within 5 acts (the owner, 12 December): the oubliette, the gold followed, first fights at act 12 (the race rats, after the pit's matches, the grille and Wenna's hand up). A fight brought nearer without padding: Kell taken as he steps off the ladder made the first fight, or a threat in the pit itself. Acceptance: test/opening-players' kept fight act at 5 or fewer | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night-2.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec)
     When: M22-beta, Game
 
   @OR-8429 @P1 @requirement
   Scenario: The oubliette's contest telegraphed on its first pages, and every Atlas colour met in it
-    Wanted: What is contested, by whom, and why it matters said on the opening's first pages (Morrow's hold on the mill and the noon hanging, Wenna's father), and every Atlas colour met within the opening. Split from OR-8377 (its measures closed 13 December). Acceptance: the first three pages name the contest; a census of the Atlas colours the opening's walk meets, all of them | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night-2.md)
+    Wanted: What is contested, by whom, and why it matters said on the opening's first pages (Morrow's hold on the mill and the noon hanging, Wenna's father), and every Atlas colour met within the opening. Split from OR-8377 (its measures closed 13 December). Acceptance: the first three pages name the contest; a census of the Atlas colours the opening's walk meets, all of them | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night-2.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec)
     When: M22-beta, Game
 
@@ -903,35 +903,35 @@ Feature: Openings
 
   @OR-8530 @P1 @defect
   Scenario: The yard tells Aled where he is
-    Wanted: Up to the mill yard with Aled cut loose and in the company, the yard says "Aled Hale hangs from the rim of his own wheel". Acceptance: the yard's arrival tells Aled on the wheel only while he is roped there | the owner, 13 December, night (asks/2026-12-13-oubliette-sense.md)
+    Wanted: Up to the mill yard with Aled cut loose and in the company, the yard says "Aled Hale hangs from the rim of his own wheel". Acceptance: the yard's arrival tells Aled on the wheel only while he is roped there | the owner, 13 December, night (asks/2026-12-13-oubliette-sense.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec)
     How: the yard's line conditioned on Aled bound (data/openings/oubliette/opening.scene); a pin over the freed walk
     When: M22-beta, Game
 
   @OR-8531 @P1 @defect
   Scenario: A bout is lost by most of a side, never by one fall
-    Wanted: In a bout (Terms.yields) whoever fell first ended it for their side: one companion down, the whole company yielded with two still standing (Morale.yielded). Acceptance: a side yields when more than half of those who stood when it began are down; one who falls before that yields alone and stays down to the end; alone, the first fall is the side's | the owner, 13 December, night (asks/2026-12-13-oubliette-sense.md)
+    Wanted: In a bout (Terms.yields) whoever fell first ended it for their side: one companion down, the whole company yielded with two still standing (Morale.yielded). Acceptance: a side yields when more than half of those who stood when it began are down; one who falls before that yields alone and stays down to the end; alone, the first fall is the side's | the owner, 13 December, night (asks/2026-12-13-oubliette-sense.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec)
     How: Morale.yielded counting each side's fallen against its upright; test/small/a-bout-fall-stands extended (a company of three, one down, the bout goes on)
     When: M22-beta, Game
 
   @OR-8532 @P1 @defect
   Scenario: A lost yard does not walk the company into town
-    Wanted: Lost in the yard, the company was pitched into the ford and walked into the town at once, Aled still in it, while Wenna at noon said he was on the rope. Acceptance: a lost yard puts the company back in the pit and Aled back on the rope; at noon he hangs, the band rides, and only then is the company let out, into a mill that is Morrow's; never a softlock | the owner, 13 December, night (asks/2026-12-13-oubliette-sense.md)
+    Wanted: Lost in the yard, the company was pitched into the ford and walked into the town at once, Aled still in it, while Wenna at noon said he was on the rope. Acceptance: a lost yard puts the company back in the pit and Aled back on the rope; at noon he hangs, the band rides, and only then is the company let out, into a mill that is Morrow's; never a softlock | the owner, 13 December, night (asks/2026-12-13-oubliette-sense.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec)
     How: the scene's thrown_out event rewritten; a pin over the lost yard on three seeds, its way out at noon held
     When: M22-beta, Game
 
   @OR-8533 @P2 @requirement
   Scenario: Who stays with the company after the pit stays for a reason
-    Wanted: Freed, the other prisoners stay with the company for no reason the story gives (Wenna "to watch that face"). Acceptance: each who stays says why, by what the life did and where the story goes next (the road Morrow's riders took); one with no reason stays home | the owner, 13 December, night (asks/2026-12-13-oubliette-sense.md)
+    Wanted: Freed, the other prisoners stay with the company for no reason the story gives (Wenna "to watch that face"). Acceptance: each who stays says why, by what the life did and where the story goes next (the road Morrow's riders took); one with no reason stays home | the owner, 13 December, night (asks/2026-12-13-oubliette-sense.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec)
     How: Wenna's line at the release given her own reason, pointing forward; Aled at his mill as now
     When: M22-beta, Game
 
   @OR-8534 @P1 @direction
   Scenario: The opening hangs together before it is multiplied
-    Wanted: Variation in openings is wanted badly, and waits on the one there is making sense end to end: lost, won, slipped and paid, each told as a story. Acceptance: a story read of each ending of the oubliette (a cold player's account), no contradiction between what is told and what the world keeps | the owner, 13 December, night (asks/2026-12-13-oubliette-sense.md)
+    Wanted: Variation in openings is wanted badly, and waits on the one there is making sense end to end: lost, won, slipped and paid, each told as a story. Acceptance: a story read of each ending of the oubliette (a cold player's account), no contradiction between what is told and what the world keeps | the owner, 13 December, night (asks/2026-12-13-oubliette-sense.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec)
     How: OR-8530 to OR-8533, then a cold play of each ending
     When: M22-beta, Game
@@ -982,7 +982,7 @@ Feature: Openings
     Wanted: OR-8733's last clause, split from it when it closed on its headless proof: three cold-play agents of stated
       kinds, blind on the rendered page, each resolving Morrow a different way (talked round, outwitted, fought), their
       reports read for whether each way was found and understood; never reported as human acceptance | the owner, 19
-      December (asks/2026-12-19-opening-variation-economy.md), split by knot-1219
+      December (asks/2026-12-19-opening-variation-economy.md (archived: docs-decisions-2026-12-28)), split by knot-1219
     Status: open (19 Dec): the page's half unmet (CI holds no agent to play it). Headless first (open-1219, on the
       runner at 5e1e56b2d, s0, the oubliette; results/2026-12-19-*-knot, judged on the reference loop's version 2): the
       impatient presser talked Morrow round (judged 39), the careful reader outwitted him into the toll-pit (judged 45,

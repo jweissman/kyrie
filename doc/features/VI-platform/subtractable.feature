@@ -29,7 +29,7 @@ Feature: Subsystems that may be absent or swapped without broken assumptions
       The frame's charting over twenty gold-led frames (kin): kite 259-277 to 134 ms, a1 223-232 to 138 ms.
       The remainder, the leads still planned for the menu in a frame without the map: OR-8083
     Sources: the lead's perf map (perf-map-2026-12-07.md), the r3 brief, the owner, 7 December
-      (asks/2026-12-07-maturity-path.md, Slice 4); the critical-path review's Gate 5
+      (asks/2026-12-07-maturity-path.md (archived: docs-decisions-2026-12-28), Slice 4); the critical-path review's Gate 5
     When: M22-beta, Instruments
 
   @OR-8083 @P2 @requirement

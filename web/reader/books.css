@@ -1,11 +1,12 @@
 /* ---- The books' own light application (the owner, 13 December: "consider moving back to parchment for encyclopedia
    (which is fine as long as we can make it organic, design the page carefully etc)"; the lead's call, OR-8507;
-   doc/architecture/mission-22/beta/asks/2026-12-13-encyclopedia.md). Every page of the encyclopedia in the frame is the
-   folio's form (folio.css) on the books' parchment, set once for all of them by the engine's theme hint (BookPages.hints:
-   theme books; PageFrame writes data-books), never page by page; the title, play and Options keep the dark glass. The
-   paper and its inks are the book apart's (Folio.ink, src/handbook/folio.ts; test/small/books-material holds them
-   equal): a warm vellum, its slow mottle and its grain, the words in iron-gall ink, and red rubrics the one colour eased
-   (a page's name, the running head, a card's count), as an old rulebook was rubricated. Read after folio.css. ---- */
+   doc/architecture/mission-22/beta/asks/2026-12-13-encyclopedia.md (archived: docs-decisions-2026-12-28)). Every page
+   of the encyclopedia in the frame is the folio's form (folio.css) on the books' parchment, set once for all of them by
+   the engine's theme hint (BookPages.hints: theme books; PageFrame writes data-books), never page by page; the title,
+   play and Options keep the dark glass. The paper and its inks are the book apart's (Folio.ink, src/handbook/folio.ts;
+   test/small/books-material holds them equal): a warm vellum, its slow mottle and its grain, the words in iron-gall
+   ink, and red rubrics the one colour eased (a page's name, the running head, a card's count), as an old rulebook was
+   rubricated. Read after folio.css. ---- */
 [data-books] { --folio-paper: #E2D3B4; --ink: #24180E; --ivory: #24180E; --dim: #4E3E2C; --grey: #4E3E2C;
   --faint: #5C4A36; --rubric: #8A2313; --text-meta: #4E3E2C;
   --hair: rgba(60, 40, 20, .17); --edge: rgba(60, 40, 20, .17); --edge-strong: rgba(60, 40, 20, .34);

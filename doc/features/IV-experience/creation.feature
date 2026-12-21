@@ -505,7 +505,7 @@ Feature: Character creation
   @OR-7766 @P2 @direction
   Scenario: The embers become the sky's stars, and embers again
     Wanted: On the sky instrument the embers cleanly become stars or dust, tilting all to blue, then become embers again
-      on the next page or instrument | the owner, 6 December (asks/2026-12-06-studio-stab-embers.md)
+      on the next page or instrument | the owner, 6 December (asks/2026-12-06-studio-stab-embers.md (archived: docs-decisions-2026-12-28))
     Status: open (7 Dec, register-1207)
     How: after the sky's centring (5ff14316d)
     When: M22-beta, Game
@@ -583,7 +583,7 @@ Feature: Character creation
       own fact; creation keeps only what the first fight needs (calling, ancestry, name). The oubliette is the first
       case: Wenna in the pit asks why you are there, and the answer is the reason ({reason}). Acceptance: a reference life
       made with no reason asked at creation is asked it by Wenna, and later play reads the answer | the owner,
-      9 December (asks/2026-12-09-loose-not-a-game.md)
+      9 December (asks/2026-12-09-loose-not-a-game.md (archived: docs-decisions-2026-12-28))
     Status: open (9 Dec)
 
   Scenario: gives each name its own cell of the owner's sheet: the monk the beads and lotus, the commoner the pack
@@ -596,13 +596,13 @@ Feature: Character creation
     Spec: test/small/card-faces.test.ts
     In: the cards' faces
     Test: are drawn by the one treatment wherever a card shows
-    Wanted: A card treatment for the tarot cards (the arcana): the card's own image brought to the page where today none is; a black border with rounded corners; a slight three-dimensional motion on hover or tilt that moves no row and no words, and never flashes (test/small/no-flash); one treatment wherever a card is drawn (creation, the character page, an item's focus). Acceptance: a contact sheet at 1280 and 390 of a card in creation and on the character page, held by its contrast ratchet | the owner, 10 December (asks/2026-12-10-character-page.md)
+    Wanted: A card treatment for the tarot cards (the arcana): the card's own image brought to the page where today none is; a black border with rounded corners; a slight three-dimensional motion on hover or tilt that moves no row and no words, and never flashes (test/small/no-flash); one treatment wherever a card is drawn (creation, the character page, an item's focus). Acceptance: a contact sheet at 1280 and 390 of a card in creation and on the character page, held by its contrast ratchet | the owner, 10 December (asks/2026-12-10-character-page.md (archived: docs-decisions-2026-12-28))
     Status: closed (12 Dec, cards-1219): every card's own face (the old master's, cropped as a card; the black cards' pixel art, crisp) in one card frame, a black border and rounded corners, a slight tilt that moves no row nor words and none under reduced motion; opened whole to its painting, full screen (CardWhole); the contact sheet at 1280 and 390 looked at
     When: M22-beta, Game
 
   @OR-8178 @P2 @requirement
   Scenario: Starting gear specific to calling and profession, each piece read by something
-    Wanted: A scribe begins with quills and ink, a herb-wife with a knife and twine, each calling and profession with the tools its work names, and each tool read by an act or a check (a tool that helps nothing is a prop). Acceptance: a census of every starting kit, no piece unread | the owner, 10 December (asks/2026-12-10-character-page.md)
+    Wanted: A scribe begins with quills and ink, a herb-wife with a knife and twine, each calling and profession with the tools its work names, and each tool read by an act or a check (a tool that helps nothing is a prop). Acceptance: a census of every starting kit, no piece unread | the owner, 10 December (asks/2026-12-10-character-page.md (archived: docs-decisions-2026-12-28))
     Status: open (10 Dec)
     When: M22-beta, Game
 
@@ -613,19 +613,19 @@ Feature: Character creation
       Summer strength, Autumn dexterity, Faith wisdom, Hope constitution, Time intelligence); found, never bought, on the
       reference dungeon's and the woods' treasure tables (Deem). Acceptance: a fragment where carrying each raises its
       quality and wearing it raises it more, and the tables' census holds each card | the owner, 10 December
-      (asks/2026-12-10-character-page.md)
+      (asks/2026-12-10-character-page.md (archived: docs-decisions-2026-12-28))
     Status: open (11 Dec); 12 Dec, built and landed (arcana-1219, batch5: test/small/lesser-arcana; Hope given by Lambert's brother, Time by Garrick Thorne, Autumn in the grand tier); Spring, Summer and Faith wait for the quests that give them
     When: M22-beta, World
 
   @OR-8194 @P3 @requirement
   Scenario: A deck of multiplicity made by a mage from eleven cards of different names
-    Wanted: A mage holding eleven cards of different names (the arcana, black, major or lesser) may make a deck of multiplicity from them, the cards spent; the deck's use (Orsino's item:deck_of_multiplicity, represented and not executable) made playable as a proof slice. Acceptance: a fragment where a mage with eleven named cards makes the deck and draws from it, and one with ten cannot | the owner, 11 December (asks/2026-12-10-character-page.md)
+    Wanted: A mage holding eleven cards of different names (the arcana, black, major or lesser) may make a deck of multiplicity from them, the cards spent; the deck's use (Orsino's item:deck_of_multiplicity, represented and not executable) made playable as a proof slice. Acceptance: a fragment where a mage with eleven named cards makes the deck and draws from it, and one with ten cannot | the owner, 11 December (asks/2026-12-10-character-page.md (archived: docs-decisions-2026-12-28))
     Status: open (11 Dec)
     When: M22-beta, Game
 
   @OR-8195 @P3 @requirement
   Scenario: The cartomancer perk: a build start that begins with a deck of multiplicity
-    Wanted: Perks as fast-tracks to build starts, each testing a part of the game from the start, as the aristocrat begins with the coin to buy anything: the cartomancer (background:cartomancer exists) begins holding a deck of multiplicity (OR-8194). Acceptance: a life begun with the perk holds the deck and can draw from it on its first day | the owner, 11 December (asks/2026-12-10-character-page.md)
+    Wanted: Perks as fast-tracks to build starts, each testing a part of the game from the start, as the aristocrat begins with the coin to buy anything: the cartomancer (background:cartomancer exists) begins holding a deck of multiplicity (OR-8194). Acceptance: a life begun with the perk holds the deck and can draw from it on its first day | the owner, 11 December (asks/2026-12-10-character-page.md (archived: docs-decisions-2026-12-28))
     Status: open (11 Dec)
     When: M22-beta, Game
 
@@ -635,7 +635,7 @@ Feature: Character creation
       rules today, 267 unplaced), with depth and lineages; the unplaced census a ratchet that only falls; a generated
       page (doc/architecture/profession-map.md) drawing roots, generations and kinds; the 172 occupations Kyrie lacks
       listed as candidates for professions and backgrounds. Acceptance: the census at zero unplaced or each with its
-      reason; the page generated by bootstrap | the owner, 12 December (asks/2026-12-12-combination-algebra.md;
+      reason; the page generated by bootstrap | the owner, 12 December (asks/2026-12-12-combination-algebra.md (archived: docs-decisions-2026-12-28);
       doc/design/combination-algebra-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M23, World
@@ -645,7 +645,7 @@ Feature: Character creation
     Wanted: Origins, the graded features and the sixteen roles read as combinations (a counselor who is a mastermind is
       a spymaster), so a character's paths onward are the algebra's neighbours and growth follows its edges; the arcane
       ladder's "profession algebra carried to its end" made real. Acceptance: a drawn person's two aspects combined into
-      a third that talk reads | the owner, 12 December (asks/2026-12-12-combination-algebra.md;
+      a third that talk reads | the owner, 12 December (asks/2026-12-12-combination-algebra.md (archived: docs-decisions-2026-12-28);
       doc/design/combination-algebra-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M24, World
@@ -657,7 +657,7 @@ Feature: Character creation
       away (srd-b-1224: a first-level mage's median 4 hit points, felled by the woods' wolves 10 in 12 with a
       companion). A balance change to every mage's first hour, landed in its own round. Acceptance: the world gate read
       before and after (callings felled on careful play 0); the mage leaves depth 0 on her careful expeditions | the
-      owner, 12 December (asks/2026-12-12-caster-sets.md;
+      owner, 12 December (asks/2026-12-12-caster-sets.md (archived: docs-decisions-2026-12-28);
       doc/design/caster-sets-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M22-beta, Game
@@ -668,20 +668,20 @@ Feature: Character creation
       table, one possibly a set's piece; minor items generated from Deem tables of bases × enchantments × makes (elven,
       dwarven, eastern, arcane), true uniques authored; the Pouch of Marvels as the procedural showcase (twelve kinds of
       six, 1d20+10 draws, then gone to another hoard the world places). Acceptance: a life with the gift begins with
-      what it rolled; a census of generated items by make | the owner, 12 December (asks/2026-12-12-caster-sets.md;
+      what it rolled; a census of generated items by make | the owner, 12 December (asks/2026-12-12-caster-sets.md (archived: docs-decisions-2026-12-28);
       doc/design/caster-sets-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M24, Game
 
   @OR-8368 @P1 @requirement
   Scenario: Creation snappy: no instrument still moving when its page is left
-    Wanted: The sky's turn and zoom and the callings' carousel settle before their hold completes (or the hold the ultra-long press where the instrument needs the time); every transition snappy, elegant and refined; the cosmos majestic, its motion designed, not defaulted. Acceptance: no animation of a step running when the next page draws (a browser spec at the commit); the sky and the carousel looked at on contact sheets in motion | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night.md)
+    Wanted: The sky's turn and zoom and the callings' carousel settle before their hold completes (or the hold the ultra-long press where the instrument needs the time); every transition snappy, elegant and refined; the cosmos majestic, its motion designed, not defaulted. Acceptance: no animation of a step running when the next page draws (a browser spec at the commit); the sky and the carousel looked at on contact sheets in motion | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night.md (archived: docs-decisions-2026-12-28))
     Status: open (12 Dec)
     When: M22-beta, Game
 
   @OR-8369 @P1 @requirement
   Scenario: Creation's step marker apart from the page's title, without rules under it
-    Wanted: The step (its pip and word) set apart from the title it overlaps, with its own space above the hero; the horizontal lines under the current step removed (the pip and the word already say it). Acceptance: the geometry census reads no overlap between the step and the title at 1280, 820 and 390 | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night.md)
+    Wanted: The step (its pip and word) set apart from the title it overlaps, with its own space above the hero; the horizontal lines under the current step removed (the pip and the word already say it). Acceptance: the geometry census reads no overlap between the step and the title at 1280, 820 and 390 | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night.md (archived: docs-decisions-2026-12-28))
     Spec: test/small/creation-step-apart.test.ts
     In: creation's step marker
     Test: stands at the safe top, the pages begun lower by its room
@@ -693,13 +693,13 @@ Feature: Character creation
 
   @OR-8370 @P1 @requirement
   Scenario: The standing's page says what is being chosen: its levels, and the sociology behind them
-    Wanted: The page lays out what a standing is and what its levels mean (commoner, yeoman, landholder and so on: what each owns, owes and may do), with the country's demographics and sociology (how many are born to each, who rules whom), chosen by a held row among the four, never a confirming row beside them (OR-8367). Acceptance: a cold reader can say what they picked and what it changes | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night.md)
+    Wanted: The page lays out what a standing is and what its levels mean (commoner, yeoman, landholder and so on: what each owns, owes and may do), with the country's demographics and sociology (how many are born to each, who rules whom), chosen by a held row among the four, never a confirming row beside them (OR-8367). Acceptance: a cold reader can say what they picked and what it changes | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night.md (archived: docs-decisions-2026-12-28))
     Status: open (12 Dec)
     When: M22-beta, Game
 
   @OR-8371 @P1 @requirement
   Scenario: The calling's note one paragraph, no page in creation scrolled
-    Wanted: The calling's encyclopedia note without its little headers ("who becomes one", "where they gather"), its content one compact paragraph; no page of creation (or any page, on any client) needing a scroll at 1280, 820 or 390. Acceptance: a census of pages whose content exceeds the frame, held to zero for creation | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night.md)
+    Wanted: The calling's encyclopedia note without its little headers ("who becomes one", "where they gather"), its content one compact paragraph; no page of creation (or any page, on any client) needing a scroll at 1280, 820 or 390. Acceptance: a census of pages whose content exceeds the frame, held to zero for creation | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night.md (archived: docs-decisions-2026-12-28))
     Spec: test/features/character/calling-instrument.pin.test.ts
     In: Character › The calling as an instrument
     Test: notes the calling attended to, from the encyclopedia, and keeps the last where none is found
@@ -710,7 +710,7 @@ Feature: Character creation
 
   @OR-8378 @P1 @requirement
   Scenario: Creation measured by its presses, and a proposed character to begin from
-    Wanted: The presses creation takes (taps, holds, long holds) counted on the reference walk and held by a ratchet that only falls; creation able to begin by proposing a whole character, its details shown and each changeable, unlike a cold start which shows none. Acceptance: the census in test/small; the proposed character taken in one press | the owner's playtest, 12 December, night, second (asks/2026-12-12-playtest-night-2.md)
+    Wanted: The presses creation takes (taps, holds, long holds) counted on the reference walk and held by a ratchet that only falls; creation able to begin by proposing a whole character, its details shown and each changeable, unlike a cold start which shows none. Acceptance: the census in test/small; the proposed character taken in one press | the owner's playtest, 12 December, night, second (asks/2026-12-12-playtest-night-2.md (archived: docs-decisions-2026-12-28))
     Spec: test/small/creation-presses.test.ts
     In: the presses creation takes
     Test: are no more than the count kept, each step taken by its own press
@@ -721,19 +721,19 @@ Feature: Character creation
 
   @OR-8424 @P1 @requirement
   Scenario: The sky and the carousel precise in their interaction
-    Wanted: The sky (birth signs) and the callings' carousel do not yet feel precision engineered: what a press, a drag, a key and a hold each do on them, what answers under the hand, and how a choice is read and taken, designed as an instrument's controls are, not defaulted. Beside OR-8368 (their motion settled before their page is left). Acceptance: each instrument's interactions written down (press, drag, keys, hold, the answer each gets), built to it, and looked at in motion on contact sheets at 1280 and 390 | the owner's playtest, 13 December, morning (asks/2026-12-13-playtest-morning.md)
+    Wanted: The sky (birth signs) and the callings' carousel do not yet feel precision engineered: what a press, a drag, a key and a hold each do on them, what answers under the hand, and how a choice is read and taken, designed as an instrument's controls are, not defaulted. Beside OR-8368 (their motion settled before their page is left). Acceptance: each instrument's interactions written down (press, drag, keys, hold, the answer each gets), built to it, and looked at in motion on contact sheets at 1280 and 390 | the owner's playtest, 13 December, morning (asks/2026-12-13-playtest-morning.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec)
     When: M22-beta, Game
 
   @OR-8426 @P1 @requirement
   Scenario: No page of creation needs a scroll, by a census that only falls
-    Wanted: A census of pages whose content runs past the frame (a slot's scrollHeight over its clientHeight, or content cut by its box), read on the contact sheets' walks at 1280, 820 and 390, held by a ratchet that only falls and at zero for creation. Split from OR-8371 (its calling note closed 13 December) | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night.md)
+    Wanted: A census of pages whose content runs past the frame (a slot's scrollHeight over its clientHeight, or content cut by its box), read on the contact sheets' walks at 1280, 820 and 390, held by a ratchet that only falls and at zero for creation. Split from OR-8371 (its calling note closed 13 December) | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec)
     When: M22-beta, Instruments
 
   @OR-8427 @P1 @requirement
   Scenario: Creation begins by proposing a whole character, each detail shown and changeable
-    Wanted: Creation able to begin from a proposed character: the life drawn whole (people, sign, calling, before, trade, perk, name), its details shown and each changeable by going to its step, taken by the long hold alone, unlike a cold start which shows none. Its fall is held by creation.presses (OR-8378: nine on the reference walk). Acceptance: the proposed life set out in two presses or fewer; the census's count falls | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night-2.md)
+    Wanted: Creation able to begin from a proposed character: the life drawn whole (people, sign, calling, before, trade, perk, name), its details shown and each changeable by going to its step, taken by the long hold alone, unlike a cold start which shows none. Its fall is held by creation.presses (OR-8378: nine on the reference walk). Acceptance: the proposed life set out in two presses or fewer; the census's count falls | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night-2.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec): the external design review of 24 December asks to go back to any step from the
       phases (asks/2026-12-24-design-review.md), which this row's changeable details give
     When: M22-beta, Game
@@ -754,7 +754,7 @@ Feature: Character creation
   @OR-8633 @P2 @requirement
   Scenario: Setting out shows the character sheet as it will be
     Wanted: Creation's last page, setting out, has for its instrument a replica of the character's sheet as play will
-      show it (calling, qualities, kit, purse, sign), read before the life is begun | the owner, 15 December (asks/2026-12-15-tethys-company-rail.md)
+      show it (calling, qualities, kit, purse, sign), read before the life is begun | the owner, 15 December (asks/2026-12-15-tethys-company-rail.md (archived: docs-decisions-2026-12-28))
     Status: open (15 Dec)
     When: M22-beta, Game
 

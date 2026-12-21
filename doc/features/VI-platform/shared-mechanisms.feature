@@ -31,7 +31,7 @@ Feature: Shared rules and mechanisms over one-off scripts
       consequences it must have) run against a setting's ruleset with no runtime, campaign, catalog of the world or
       player; the corpus of rule cases counted and held to milliseconds a case. With OR-407's remainder (the tiny-world
       specs still on the whole of the shared rules and the canon) | the owner, 18 December
-      (asks/2026-12-18-packages-and-inner-loop.md)
+      (asks/2026-12-18-packages-and-inner-loop.md (archived: docs-decisions-2026-12-28))
       Archaeology (21 Dec, P13): beyond combat, an independent ecological ruleset as the second proof: production,
       material interaction, growth or social interaction simulated from a minimal installed ruleset without
       instantiating Westernesse (the allotment society of test/small/boundary-allotment the nearest today) | the

@@ -10,14 +10,14 @@
     Says "{{s}_innkeeper} lifts the lid of the chest: 'A delver took it off a finger in the barrows.' The ring goes down on the bench. 'It turns a blow, they say: a hundred and fifty coin.'".
     On discuss { Set price({s}_innkeeper_ring_of_protection_1) to 150. }
   }
-// ---- The town's own encounters, written with the ring into the reference game's first town only, drawn from a
-// repertoire (OR-8754: every start had had the same three). Three kinds, one of each drawn for a town by its world's
-// seed (ReferenceSettlement.encounters): a room of Trader 2's house (house), a trouble out in the wild beside the town
-// (wild) and a door off the green (door). {t} is the settlement's id (as {s}), {town} its name, {wild} the wild
-// beside it as the archetype names it (the old woods, the headland, the fen). The owner's three of 6 December are one
-// of each kind; their teleplays are doc/design/teleplays/town-antlers.md (archived: docs-prune-2026-12-28), town-hero.md and town-wicks.md, the ask
-// doc/architecture/mission-22/beta/asks/2026-12-06-town-encounters.md. Nothing here is handed out: each begins with a
-// thing seen in the town and a question put to the right person, and each ends in a change the town keeps.
+// ---- The town's own encounters, written with the ring into the reference game's first town only, drawn from a repertoire (OR-8754: every
+// start had had the same three). Three kinds, one of each drawn for a town by its world's seed (ReferenceSettlement.encounters): a room of
+// Trader 2's house (house), a trouble out in the wild beside the town (wild) and a door off the green (door). {t} is the settlement's id (as
+// {s}), {town} its name, {wild} the wild beside it as the archetype names it (the old woods, the headland, the fen). The owner's three of 6
+// December are one of each kind; their teleplays are doc/design/teleplays/town-antlers.md (archived: docs-prune-2026-12-28), town-hero.md and
+// town-wicks.md, the ask doc/architecture/mission-22/beta/asks/2026-12-06-town-encounters.md (archived: docs-decisions-2026-12-28). Nothing
+// here is handed out: each begins with a thing seen in the town and a question put to the right person, and each ends in a change the town
+// keeps.
 //
 // ---- The antler tavern (a Fun Friday): Oswy Hart, who hunts for the house, has hung every rack he ever took in its
 // taproom. Asked about them, he wants the bare room upstairs made over without one more pair, and asks the company

@@ -3,8 +3,9 @@ import { PresenterReads } from '../../scripts/presenter-reads';
 import { Ratchets } from '../../scripts/ratchet-ledger';
 
 // The Presenter reads the Campaign through one versioned reading (CampaignReading), never by a pass of its own over the
-// world's truth (OR-8671; asks/2026-12-16-two-kernels.md): the files of src/presentation that import the Campaign, and
-// the world's queries they make by hand, may only fall, and a fall is written back (`bun scripts/ratchets.ts update`).
+// world's truth (OR-8671; asks/2026-12-16-two-kernels.md (archived: docs-decisions-2026-12-28)): the files of
+// src/presentation that import the Campaign, and the world's queries they make by hand, may only fall, and a fall is
+// written back (`bun scripts/ratchets.ts update`).
 describe('the Presenter\'s direct reads of the Campaign', () => {
   const kept = Ratchets.group('presenter-reads');
   const now = PresenterReads.count();

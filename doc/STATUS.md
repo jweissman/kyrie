@@ -4,7 +4,7 @@ The one page that says where things stand now. Its head is the product verdict, 
 whether delivery is healthy, all three generated from one reading at one revision: the nightly writes
 [architecture/health.json](architecture/health.json), [health.md](architecture/health.md), this page's head and
 [exit.md](architecture/mission-22/beta/exit.md) in the same commit. Nothing below the head repeats a count. What is
-ruled now, by area, is [design/DIRECTION.md](design/DIRECTION.md); what the documentation holds is
+ruled now, by area, is [DECISIONS.md](DECISIONS.md); what the documentation holds is
 [INVENTORY.md](INVENTORY.md).
 
 **Last reconciled: 7 December 2026.** The news of the work: [NEWS.md](NEWS.md).
@@ -75,7 +75,7 @@ Two registers and a record ([architecture/registers.md](architecture/registers.m
 - **the buglist:** defects only, in [architecture/bugs.md](architecture/bugs.md);
 - **the record:** the closed rows.
 
-The work runs in week-long sprints on the two active directions (DIRECTION.md); the current one is
+The work runs in week-long sprints on the two active directions (DECISIONS.md); the current one is
 [the sprint of 3–10 December](architecture/mission-22/beta/sprint-2026-12-03.md).
 
 The generated views say what is current:

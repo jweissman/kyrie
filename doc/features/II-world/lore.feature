@@ -188,7 +188,7 @@ Feature: Lore, history and the codex
       filed by kind in data/rules/encyclopedia-kinds.json (9 instruments, 17 engines, 20 phenomena) and told as one
       who meets it sees it; six relics by explicit mark; every other thing of power is treasure, with the arms.
       Misfiled before 60 of 67 (every catalog magic item but the relics), after 0
-    Sources: the owner's browse of the encyclopedia, 5 December (asks/2026-12-08-encyclopedia-browse.md)
+    Sources: the owner's browse of the encyclopedia, 5 December (asks/2026-12-08-encyclopedia-browse.md (archived: docs-decisions-2026-12-28))
     When: M22-beta, cyclo-1208
 
   @OR-7812 @P2 @requirement
@@ -200,7 +200,7 @@ Feature: Lore, history and the codex
       turret's existing description is no longer mistaken for engine metadata, and the seven lineage adaptations
       formerly without prose now say what their resistance means. Of the four under 120 characters two remain short
       (the cow's 114, the hen's 102), real descriptions left to OR-8508's deepening, never padded
-    Sources: the owner's browse of the encyclopedia, 5 December (asks/2026-12-08-encyclopedia-browse.md)
+    Sources: the owner's browse of the encyclopedia, 5 December (asks/2026-12-08-encyclopedia-browse.md (archived: docs-decisions-2026-12-28))
     When: M22-beta, cyclo-1208
 
   @OR-7788 @P2 @requirement
@@ -212,7 +212,7 @@ Feature: Lore, history and the codex
     Test: reads as three books, every chapter in one, each by the parts that hold its chapters
     Status: closed (12 Dec): ordered as the three books (OR-7716's closure); its remainder, a page for each entity
       with its flavour rather than entries in long chapters, is OR-7719's
-    Sources: the owner's browse of the encyclopedia, 5 December (asks/2026-12-08-encyclopedia-browse.md)
+    Sources: the owner's browse of the encyclopedia, 5 December (asks/2026-12-08-encyclopedia-browse.md (archived: docs-decisions-2026-12-28))
     When: M22-beta, cyclo-1208
 
   @OR-7789 @P3 @direction
@@ -224,14 +224,14 @@ Feature: Lore, history and the codex
       (codex/2026-12-09-srd-encyclopedia, test/small/encyclopedia-depth) gave every chapter substantive entries, full
       accounts to the thin callings, fourteen kinds of life, plant stands, materials, domain meanings and the
       Mathematicians; the depth itself is not claimed done
-    Sources: the owner's browse of the encyclopedia, 5 December (asks/2026-12-08-encyclopedia-browse.md)
+    Sources: the owner's browse of the encyclopedia, 5 December (asks/2026-12-08-encyclopedia-browse.md (archived: docs-decisions-2026-12-28))
     When: M22-beta, cyclo-1208
 
   @OR-8149 @P2 @requirement
   Scenario: The encyclopedia bookish by a frame on the dark glass, its overleaf the three books
     Wanted: The encyclopedia's content drawn on the dark glass inside a quiet SVG frame in the table's inks (a book's for a
       chapter, a letter's for a short entry, a note's for a line), never a switch of theme; its overleaf of sections
-      the entry to the three books (OR-7716) | the owner, 10 December (asks/2026-12-10-glass-glossary-annals.md)
+      the entry to the three books (OR-7716) | the owner, 10 December (asks/2026-12-10-glass-glossary-annals.md (archived: docs-decisions-2026-12-28))
     Status: duplicate (10 Dec, encyc-1210): its overleaf of the three books is OR-8503's question; its frame on the
       dark glass is overruled by the owner's ask of 13 December (the books their own parchment, OR-8507)
 
@@ -239,7 +239,7 @@ Feature: Lore, history and the codex
   Scenario: A Glossary of every named entity of the lore and the stories
     Wanted: Every named person, place, people, thing and event of the lore and the stories, each with what the world lets a
       reader know, redacted where the truth is unknown or kept uncertain even to the authors, linked to where it is met;
-      generated from the corpus's named entities, never hand-kept | the owner, 10 December (asks/2026-12-10-glass-glossary-annals.md)
+      generated from the corpus's named entities, never hand-kept | the owner, 10 December (asks/2026-12-10-glass-glossary-annals.md (archived: docs-decisions-2026-12-28))
     Status: open (10 Dec)
 
   @OR-8357 @P3 @requirement
@@ -250,7 +250,7 @@ Feature: Lore, history and the codex
 
   @OR-8503 @P1 @requirement
   Scenario: The encyclopedia asks which book first, then sets out the book's subjects as cards
-    Wanted: Entered (from play, or the title's quiet book link), the encyclopedia asks which book is wanted: the player's handbook, the bestiary and the referee's guide, the referee's guide only once a life has played past a few scenes. Then that book's subjects are cards to choose, and a subject its entries. Wandering is kept (cross-links, a book's index), never the way in | the owner, 13 December, night (asks/2026-12-13-encyclopedia.md)
+    Wanted: Entered (from play, or the title's quiet book link), the encyclopedia asks which book is wanted: the player's handbook, the bestiary and the referee's guide, the referee's guide only once a life has played past a few scenes. Then that book's subjects are cards to choose, and a subject its entries. Wandering is kept (cross-links, a book's index), never the way in | the owner, 13 December, night (asks/2026-12-13-encyclopedia.md (archived: docs-decisions-2026-12-28))
     Spec: test/features/interface/encyclopedia-four.pin.test.ts
     In: Interface › The encyclopedia, brought back subtly
     Test: asks which book first, the referee's guide once a life has gone past its first few scenes, in both clients
@@ -265,7 +265,7 @@ Feature: Lore, history and the codex
 
   @OR-8504 @P1 @defect
   Scenario: Every entity named in play opens its own entry
-    Wanted: An individual entity's entry cannot be seen: a person, a place, a thing, a kind or a rule the player meets has no page of its own to open. Acceptance: every entity of a census of the golden walk's frames opens an entry, which says what the company knows of it (knowledge belongs to characters) | the owner, 13 December, night (asks/2026-12-13-encyclopedia.md)
+    Wanted: An individual entity's entry cannot be seen: a person, a place, a thing, a kind or a rule the player meets has no page of its own to open. Acceptance: every entity of a census of the golden walk's frames opens an entry, which says what the company knows of it (knowledge belongs to characters) | the owner, 13 December, night (asks/2026-12-13-encyclopedia.md (archived: docs-decisions-2026-12-28))
     Spec: test/small/book-entries.test.ts
     In: every entity its own entry
     Test: opens whatever play links to: every creature, every thing and every name in the told words
@@ -281,7 +281,7 @@ Feature: Lore, history and the codex
       to OR-8510
     Note: 14 December (books-1214), the owner: "it shouldn't have to use the menu action items to navigate; and we
       shouldn't completely lose the collective 'at once' view … We shouldn't lose the top Rail entirely … there needs to
-      be a link somewhere back to the encyclopedia front door" (asks/2026-12-14-encyclopedia-navigation.md). The entries are reached in the one encyclopedia
+      be a link somewhere back to the encyclopedia front door" (asks/2026-12-14-encyclopedia-navigation.md (archived: docs-decisions-2026-12-28)). The entries are reached in the one encyclopedia
       since: the title's mark opens it apart at its front door (OpeningPages.book: read), and a link in play opens it
       over the game at the entry (EncyclopediaOverlay, an iframe of its own pages: the front door's ?id= takes it to
       its chapter, the entry in view among the chapter's entries at once), its rail of books and chapters and its front
@@ -293,7 +293,7 @@ Feature: Lore, history and the codex
   Scenario: The people and places named in play each open an entry of what the company knows
     Wanted: A person or a place met in play opens an entry of its own, saying what the company knows of it and no more
       (knowledge belongs to characters, truth to the world): today only the book's kinds, things and named words do.
-      Split from OR-8504 | the owner, 13 December, night (asks/2026-12-13-encyclopedia.md)
+      Split from OR-8504 | the owner, 13 December, night (asks/2026-12-13-encyclopedia.md (archived: docs-decisions-2026-12-28))
     Status: open (10 Dec, encyc2-1210)
     How: read through the one query layer over the known (OR-7718); a census over the golden walk's frames, its count
       of the named without an entry held by a ratchet that only falls
@@ -301,7 +301,7 @@ Feature: Lore, history and the codex
 
   @OR-8505 @P1 @defect
   Scenario: Everything in the encyclopedia has its emblem
-    Wanted: Many entries draw no emblem. Acceptance: a census of every entry's emblem, its ratchet falling to none missing; an emblem chosen from the emblem language by what the thing is, never a blank | the owner, 13 December, night (asks/2026-12-13-encyclopedia.md)
+    Wanted: Many entries draw no emblem. Acceptance: a census of every entry's emblem, its ratchet falling to none missing; an emblem chosen from the emblem language by what the thing is, never a blank | the owner, 13 December, night (asks/2026-12-13-encyclopedia.md (archived: docs-decisions-2026-12-28))
     Spec: test/small/encyclopedia-emblem-census.test.ts
     In: the emblem census
     Test: gives every entry of the book its emblem from the one language, never a blank
@@ -330,7 +330,7 @@ Feature: Lore, history and the codex
 
   @OR-8506 @P1 @requirement
   Scenario: The encyclopedia is ordered by urgency
-    Wanted: Entries are ordered by how intolerable it is that the player does not know them: what decides a life (danger, a rule that kills, the economy at the start) first and fullest, the curious after. Acceptance: each book's order given by a stated urgency for each subject, held by a spec | the owner, 13 December, night (asks/2026-12-13-encyclopedia.md)
+    Wanted: Entries are ordered by how intolerable it is that the player does not know them: what decides a life (danger, a rule that kills, the economy at the start) first and fullest, the curious after. Acceptance: each book's order given by a stated urgency for each subject, held by a spec | the owner, 13 December, night (asks/2026-12-13-encyclopedia.md (archived: docs-decisions-2026-12-28))
     Spec: test/small/book-urgency.test.ts
     In: the books ordered by urgency
     Test: states every subject's urgency and why, and sets each book's subjects most urgent first
@@ -352,7 +352,7 @@ Feature: Lore, history and the codex
 
   @OR-8507 @P1 @requirement
   Scenario: The encyclopedia is parchment, organic, its rubrics red
-    Wanted: The darklight treatment (the plates in photo negative on the dark glass) does not work, and the muddy mid-dark ground tried before made its plates stand out. The encyclopedia becomes the books' own light application: organic parchment, carefully designed, its plates in 1-2 bit ink, its words in ink, red rubrics the one eased colour (headings, initials, a rule's number), monochrome the fallback. Acceptance: the contact sheets at 1280, 390 and 1920, looked at; their contrast ratchet held | the owner, 13 December, night (asks/2026-12-13-encyclopedia.md)
+    Wanted: The darklight treatment (the plates in photo negative on the dark glass) does not work, and the muddy mid-dark ground tried before made its plates stand out. The encyclopedia becomes the books' own light application: organic parchment, carefully designed, its plates in 1-2 bit ink, its words in ink, red rubrics the one eased colour (headings, initials, a rule's number), monochrome the fallback. Acceptance: the contact sheets at 1280, 390 and 1920, looked at; their contrast ratchet held | the owner, 13 December, night (asks/2026-12-13-encyclopedia.md (archived: docs-decisions-2026-12-28))
     Spec: test/small/books-material.test.ts
     In: the books' material
     Test: lays the book in the frame on the same paper and inks as the book apart
@@ -369,14 +369,14 @@ Feature: Lore, history and the codex
 
   @OR-8508 @P1 @requirement
   Scenario: The encyclopedia says what matters to play, worth reading
-    Wanted: Its content is beneath basic standards of interest and importance for the game: entries thin, generic or beside the point. Acceptance: each book's urgent subjects written fully and in the setting's voice, read against the prose ratchets; thin entries cut or deepened, never padded | the owner, 13 December, night (asks/2026-12-13-encyclopedia.md)
+    Wanted: Its content is beneath basic standards of interest and importance for the game: entries thin, generic or beside the point. Acceptance: each book's urgent subjects written fully and in the setting's voice, read against the prose ratchets; thin entries cut or deepened, never padded | the owner, 13 December, night (asks/2026-12-13-encyclopedia.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec)
     How: after OR-8506's order: the urgent subjects first; the prose ratchets of test/small
     When: M22-beta, Game
 
   @OR-8552 @P1 @defect
   Scenario: The encyclopedia hangs together: whole accounts, true tables of contents
-    Wanted: The encyclopedia is quite disappointing: no individual (member) pages; an ancestry's prose broken apart under "how they are seen" and "a life begun as one"; tables of contents impoverished, not showing a page's structure; broken navigationally and ontologically. Acceptance: each ancestry one account; each page's contents its sections as they stand; every member its page (OR-8504) | the owner, 13 December, night (asks/2026-12-13-way-back-gold-encyclopedia.md)
+    Wanted: The encyclopedia is quite disappointing: no individual (member) pages; an ancestry's prose broken apart under "how they are seen" and "a life begun as one"; tables of contents impoverished, not showing a page's structure; broken navigationally and ontologically. Acceptance: each ancestry one account; each page's contents its sections as they stand; every member its page (OR-8504) | the owner, 13 December, night (asks/2026-12-13-way-back-gold-encyclopedia.md (archived: docs-decisions-2026-12-28))
     Spec: test/small/book-walk.test.ts
     In: a navigational read of the books
     Test: reaches every member of the book from the question, each on a page of its own
@@ -392,14 +392,14 @@ Feature: Lore, history and the codex
 
   @OR-8554 @P1 @requirement
   Scenario: Reference prose says plainly what it means
-    Wanted: The encyclopedia has some of the worst lines yet: "Blood gives a human life nothing but a quickness to learn. No door is shut on the face, and the market's talk is a human's own tongue", where "Humans learn quickly and speak Common, the language of traders" is what an encyclopedia says. Acceptance: reference prose (the books) written directly, a fact a sentence, no figure standing for a fact | the owner, 13 December, night (asks/2026-12-13-prose-mouthfeel-and-overnight.md)
+    Wanted: The encyclopedia has some of the worst lines yet: "Blood gives a human life nothing but a quickness to learn. No door is shut on the face, and the market's talk is a human's own tongue", where "Humans learn quickly and speak Common, the language of traders" is what an encyclopedia says. Acceptance: reference prose (the books) written directly, a fact a sentence, no figure standing for a fact | the owner, 13 December, night (asks/2026-12-13-prose-mouthfeel-and-overnight.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec)
     How: the encyclopedia's generated sentences rewritten plain (with OR-8508); a lint for figures in reference prose
     When: M22-beta, World
 
   @OR-8555 @P2 @direction
   Scenario: Prose linted for its sound, not only its words
-    Wanted: Prose's mouthfeel is uniformly horrendous: tin-eared, grimy doggerel. Beyond a denylist of fixations and words reserved to at most once an adventure, something deeper: an experiment analysing prosody (stress, rhythm, vowel and consonant texture), read against lines the owner calls good and bad, then a census held by a ratchet | the owner, 13 December, night (asks/2026-12-13-prose-mouthfeel-and-overnight.md)
+    Wanted: Prose's mouthfeel is uniformly horrendous: tin-eared, grimy doggerel. Beyond a denylist of fixations and words reserved to at most once an adventure, something deeper: an experiment analysing prosody (stress, rhythm, vowel and consonant texture), read against lines the owner calls good and bad, then a census held by a ratchet | the owner, 13 December, night (asks/2026-12-13-prose-mouthfeel-and-overnight.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec)
     How: an experiment first (a scorer over stress patterns and phoneme clusters, checked against labelled lines); the denylist and the at-most-once words as prose ratchets
     When: M22-beta, World
@@ -410,7 +410,7 @@ Feature: Lore, history and the codex
       front door, its chapters at once; OR-8504's note), the engine's book pages in the frame are reached by nothing:
       BookPages' question and subjects, BookEntries' sections and entries, web/reader/book-page.tsx and book-content.ts,
       the 'book' page act and its phase, and the specs that hold them (test/small/book-entries,
-      test/features/interface/encyclopedia-four's in-frame cases), deleted, not kept beside it | asks/2026-12-14-encyclopedia-navigation.md
+      test/features/interface/encyclopedia-four's in-frame cases), deleted, not kept beside it | asks/2026-12-14-encyclopedia-navigation.md (archived: docs-decisions-2026-12-28)
     Status: open (14 Dec)
     How: a census of what still reads them first (the terminal's books, the Spectrum's), each moved to the one
       encyclopedia or deleted with its reason
@@ -426,7 +426,7 @@ Feature: Lore, history and the codex
       prose rulings (the axe, at most three sentences a turn, drama in the speech) and decomposed into reusable
       situations and kits where its story allows, its endings and ids kept; held by the world gate's `texts` ratchet,
       every adventure still loaded in one world (test/all-in-one-world, test/adventure-library) | the owner, 14
-      December (asks/2026-12-14-prose-volume.md)
+      December (asks/2026-12-14-prose-volume.md (archived: docs-decisions-2026-12-28))
     Status: open (14 Dec)
     When: M22-beta, World
 
@@ -439,7 +439,7 @@ Feature: Lore, history and the codex
       maturity goals: three or four small adventures broken into kits chosen from a scenario table, the world realised
       as the company moves; measured by the start, the heap, the kits a walk meets, and the reference game's checks
       unchanged. Shares OR-8600's decomposition and closes OR-8360 from the other side | the owner, 14 December
-      (asks/2026-12-14-generated-world.md)
+      (asks/2026-12-14-generated-world.md (archived: docs-decisions-2026-12-28))
     Status: open (14 Dec)
     When: M23, World
 
@@ -450,7 +450,7 @@ Feature: Lore, history and the codex
       the rules hold of it: its attacks and its breath as the fight engine plays them (checked against the SRD, a
       breath weapon's shape, save and recharge), its family (the chromatic and metallic dragons, their ages), and a
       variants section from the catalog's variations; where the engine does not model what the SRD says, a row of its
-      own | the owner, 15 December (asks/2026-12-15-encyclopedia-browse.md)
+      own | the owner, 15 December (asks/2026-12-15-encyclopedia-browse.md (archived: docs-decisions-2026-12-28))
     Spec: test/handbook.test.ts
     In: the handbooks
     Test: say on a creature's page its kinds, their breath and its variants
@@ -516,7 +516,7 @@ Feature: Lore, history and the codex
       _did_ have a similar table -- but it was actually clicking links to the spells by level (which would be nice to
       do here in the same table spaces, ie by class)." Magic's first page a table by calling and spell level whose
       cells are the spells themselves, each a link to its entry; the slots table later, under the callings that cast |
-      the owner, 15 December (asks/2026-12-15-encyclopedia-browse.md)
+      the owner, 15 December (asks/2026-12-15-encyclopedia-browse.md (archived: docs-decisions-2026-12-28))
     Spec: test/small/encyclopedia-depth.test.ts
     In: the encyclopedia gives every part of Imbar a useful account
     Test: opens Magic on linked spells by calling and level, with slots later
@@ -529,7 +529,7 @@ Feature: Lore, history and the codex
       intelligently (`Level 1 > 19 entries v` could logically be one folder instead of two entries -- it has no other
       siblings than 'entries')." A contents node with one child folds into it (Level 1 with its 19 entries, one
       folder), held by a spec over every book's contents: no node with a single child folder | the owner, 15 December
-      (asks/2026-12-15-encyclopedia-browse.md)
+      (asks/2026-12-15-encyclopedia-browse.md (archived: docs-decisions-2026-12-28))
     Spec: test/small/encyclopedia-depth.test.ts
     In: the encyclopedia gives every part of Imbar a useful account
     Test: folds a section of entries alone under its own name
@@ -544,7 +544,7 @@ Feature: Lore, history and the codex
       feats table, which also suggests that we haven't really modelled feats very effectively)." The first sentence an
       italic epigram, the rest one plain run of prose; "Its ways" gone, its aspects told with the feats table; and the
       feats' own modelling reviewed (what a feat is, what it grants) as a row of its own if wanting | the owner, 15
-      December (asks/2026-12-15-encyclopedia-browse.md)
+      December (asks/2026-12-15-encyclopedia-browse.md (archived: docs-decisions-2026-12-28))
     Spec: test/small/encyclopedia-depth.test.ts
     In: the encyclopedia gives every part of Imbar a useful account
     Test: sets a calling as an epigram, one run of prose and its aspects
@@ -556,7 +556,7 @@ Feature: Lore, history and the codex
     Wanted: "What does 'In Play' mean? Everything is 'In Play'. I'm tempted to forbid that phrase from the
       encyclopedia user text." The phrase removed from every heading and line the encyclopedia shows, each section
       named for what it holds, and a lint that refuses it in the books' text | the owner, 15 December
-      (asks/2026-12-15-encyclopedia-browse.md)
+      (asks/2026-12-15-encyclopedia-browse.md (archived: docs-decisions-2026-12-28))
     Spec: test/small/encyclopedia-depth.test.ts
     In: the encyclopedia gives every part of Imbar a useful account
     Test: never says "in play"
@@ -567,7 +567,7 @@ Feature: Lore, history and the codex
   Scenario: The encyclopedia's front cards each drawn alike
     Wanted: The calling icons on one card of the encyclopedia's front page make the others look empty (the owner, 5
       December, inside OR-7720): each card drawn with its own emblem, or none with any, so that no card reads as
-      unfinished | the owner, 5 December (asks/2026-12-05-encyclopedia.md); found unticketed by the lead's sweep
+      unfinished | the owner, 5 December (asks/2026-12-05-encyclopedia.md (archived: docs-decisions-2026-12-28)); found unticketed by the lead's sweep
     Status: open (15 Dec)
     When: M22-beta, World
 
@@ -620,6 +620,6 @@ Feature: Lore, history and the codex
     Spec: test/encyclopedia-overlay.test.ts
     In: the encyclopedia, from a game
     Test: opens an entry over the game in play, the encyclopedia's own page at it
-    Status: closed (14 Dec, 636414a67): the owner's navigation of 14 December (asks/2026-12-14-encyclopedia-navigation.md:
+    Status: closed (14 Dec, 636414a67): the owner's navigation of 14 December (asks/2026-12-14-encyclopedia-navigation.md (archived: docs-decisions-2026-12-28):
       no menu-driven navigation, the group view and top rail kept, a link to the front door), delivered by
       EncyclopediaOverlay and EncyclopediaHtml.within, met here since it had been only a note on OR-8504

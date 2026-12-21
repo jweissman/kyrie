@@ -12,10 +12,11 @@ interface Entry<A, T> { args: A; value: T; version: number; kept?: Kept<unknown>
 // A node being worked out: the nodes it has asked, and the depth of its own reading (WorldReads.depth).
 interface Asking { deps: Dep[]; depth: number }
 
-// A node of the presenter graph (OR-8596, the spike; asks/2026-12-14-cqs-switches.md): a query of the frame, keyed by
-// what varies (the place, the member, where the company has been), its value kept with what it read and the nodes it
-// asked, in the manner of Salsa's derived queries over the world's stamped inputs (World's Stamps, KeptReading).
-// - Keyed: a node keeps one value for each key lately asked (`lately`), never one slot for every asker. KeptParts keeps
+// A node of the presenter graph (OR-8596, the spike; asks/2026-12-14-cqs-switches.md (archived:
+// docs-decisions-2026-12-28)): a query of the frame, keyed by what varies (the place, the member, where the company has
+// been), its value kept with what it read and the nodes it asked, in the manner of Salsa's derived queries over the
+// world's stamped inputs (World's Stamps, KeptReading). - Keyed: a node keeps one value for each key lately asked
+// (`lately`), never one slot for every asker. KeptParts keeps
 //   one part by its name and tells it apart by `from`, so two askers of the same part with different `from`s put each
 //   other out (the known ways: the region's chart and the journeys asked them with two sets of places, and 39 still
 //   turns of the golden walk read every known way twice).

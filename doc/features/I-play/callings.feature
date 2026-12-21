@@ -140,7 +140,7 @@ Feature: Each calling with something of its own
       Elementalist (prepared slots shaping an element's family of effects in place of learned spells, better with
       weapons, an element's physical bonus, mastery packages with at-will gifts); then from about the fifth
       level the SRD's arcane prestige classes as each path's next step (Eldritch Knight, Archmage, Loremaster, Arcane
-      Trickster, Mystic Theurge, Dragon Disciple, Thaumaturgist, Arcane Archer), by proof slices | the owner, 10 December (asks/2026-12-10-wizard-paths.md)
+      Trickster, Mystic Theurge, Dragon Disciple, Thaumaturgist, Arcane Archer), by proof slices | the owner, 10 December (asks/2026-12-10-wizard-paths.md (archived: docs-decisions-2026-12-28))
     Status: open (10 Dec)
 
   @OR-8168 @P3 @direction
@@ -149,7 +149,7 @@ Feature: Each calling with something of its own
       the Guru (arcane ki, a short list cast spontaneously, no thermal shaping, spells that feed the body and the
       fist), the Hermit (divine, prayers of its own: healing, warding, sanctuary), the Teacher (the SRD monk's unarmed
       fighting at its fullest) and the Seeker (perception, the senses, skills and lore); each changing the build from
-      the second level, proved by a player who takes it and meets its first gift | the owner, 10 December (asks/2026-12-10-wizard-paths.md)
+      the second level, proved by a player who takes it and meets its first gift | the owner, 10 December (asks/2026-12-10-wizard-paths.md (archived: docs-decisions-2026-12-28))
     Status: open (10 Dec)
 
   @OR-8169 @P3 @direction
@@ -157,15 +157,15 @@ Feature: Each calling with something of its own
     Wanted: An epic monk's form (the owner, 10 December): open to a monk who has gathered all the monk's paths' build
       feats and completed the monk's paragon quest; the Teacher's discipline at its height; and its own casting, unique in the game, close to casting at will most
       spells it knows (the owner, 15 December: "some 'new' form of spellcasting, maybe even unique in the game (possibly
-      close to at-willing most spells they know?)") | the owner, 10 and 15 December (asks/2026-12-10-wizard-paths.md,
-      asks/2026-12-15-mystic-monk.md)
+      close to at-willing most spells they know?)") | the owner, 10 and 15 December (asks/2026-12-10-wizard-paths.md (archived: docs-decisions-2026-12-28),
+      asks/2026-12-15-mystic-monk.md (archived: docs-decisions-2026-12-28))
     Status: open (10 Dec)
 
   @OR-8637 @P2 @requirement
   Scenario: Feats modelled as what they are and what they grant
     Wanted: "(ie merge with the feats table, which also suggests that we haven't really modelled feats very
       effectively)": a feat a thing of its own (what it is, what it grants, its prerequisites), read by the calling's
-      page and by play alike, in place of a table's lines | the owner, 15 December (asks/2026-12-15-encyclopedia-browse.md); found unticketed by the lead's sweep of the encyclopedia asks
+      page and by play alike, in place of a table's lines | the owner, 15 December (asks/2026-12-15-encyclopedia-browse.md (archived: docs-decisions-2026-12-28)); found unticketed by the lead's sweep of the encyclopedia asks
     Status: open (15 Dec)
     When: M22-beta, Game
 
@@ -177,7 +177,7 @@ Feature: Each calling with something of its own
       Hermit, Teacher, Seeker) and the Master as the Teacher's epic form after every path's build feats and the paragon
       quest (OR-8169), and also the Mystic as a feat open to every calling from the third level (OR-8166). Wanted: the
       two tensions (is the Master the psion; is the Mystic the monk's or everyone's) put to the owner once, then one
-      design page as the record | the owner, 15 December (asks/2026-12-15-mystic-monk.md)
+      design page as the record | the owner, 15 December (asks/2026-12-15-mystic-monk.md (archived: docs-decisions-2026-12-28))
     Status: closed (15 Dec, mystic-1215): reconciled by the owner the same hour, "the original mapping is fine": the
       record of 10 December stands (OR-8166, OR-8168, OR-8169), the Master's own casting added to OR-8169
     When: M22-beta, Game

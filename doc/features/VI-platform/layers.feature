@@ -694,7 +694,7 @@ Feature: Architecture and layers
       files and the transport caches are deleted. Values go through the same binder and conformer as authored source,
       never around them; each family moved is proved semantically equal to its text path, and its writer and cache
       deleted. One reference-country writer first | the owner, 7 December (perf-map-2026-12-07.md's gate;
-      asks/2026-12-07-maturity-path.md, Slice 6)
+      asks/2026-12-07-maturity-path.md (archived: docs-decisions-2026-12-28), Slice 6)
     Status: open (7 Dec). Its count is held by the experience gate (`bun run quality --only=text`,
       scripts/quality/generated-text.ts, ratchets.json quality.*.text): a world's start on s0 hands the bundle 3 738
       declarations as Kyr text of 10 915 (34%); the region's 36 files 2 812 of theirs, beside 7 177 values; fifteen
@@ -712,7 +712,7 @@ Feature: Architecture and layers
       origin and never an authored span (OR-1370's remainder); its writer and its parse and cache path deleted; the
       generated-text count (quality `text`) falls; the fresh-process start measured again | split from OR-7970 as the
       language track's gate 6 narrowed to one direct silver constructor (OR-7951; the critical-path review of 8
-      December, Gate 6; asks/2026-12-07-maturity-path.md, Slice 6)
+      December, Gate 6; asks/2026-12-07-maturity-path.md (archived: docs-decisions-2026-12-28), Slice 6)
     Status: closed (15 Dec, lang-1215): a world's start on s0 hands the bundle 4 declarations as text, the deep's
       Riddle and Stage with the two lines of their section, read where they were written by design (a riddle keeps its
       span); 3 738 on 8 December, 297 on 14 December. The declaration shapes, the parse path a generator's text took,
@@ -796,7 +796,7 @@ Feature: Architecture and layers
       presentation resources, runtime facts and the player contract alone, with ScreenModel's direct Canon, Content
       and BackgroundCatalog reads for it removed; proved by two campaigns of different domains in one process; then
       the boundary enforced by the import lint. Packages follow such slices, not the reverse | the owner, 7 December
-      (asks/2026-12-07-maturity-path.md, §6)
+      (asks/2026-12-07-maturity-path.md (archived: docs-decisions-2026-12-28), §6)
     Status: open (7 Dec)
     When: M22-beta, Instruments
 
@@ -810,7 +810,7 @@ Feature: Architecture and layers
       bunfig's preload, bin/kyrie, the browser's worker and pages each call it in place of their side-effect imports;
       the import lint holds at zero any import of src/Kyrie.ts from src, packages or web/engine. Acceptance: a spec that
       boots twice and finds each port given once; the lint's count; no process.env read left in shared src | the owner,
-      12 December (asks/2026-12-12-kyrie-namespace.md;
+      12 December (asks/2026-12-12-kyrie-namespace.md (archived: docs-decisions-2026-12-28);
       doc/design/kyrie-front-door-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: closed (9 Dec, boot-1209): src/Kyrie.ts boots once and in order (the configuration read, SettingInstall,
       PresentationInstall, the installation carried, the parse store), a second boot returning the Kyrie booted
@@ -832,7 +832,7 @@ Feature: Architecture and layers
       and the life it returns offers rows, acts, follows the gold and says its turn; the CLI's play, the runner, the
       teleplay and the bots go through it, other commands through Kyrie.cli(args). Acceptance: the teleplay and
       bin/kyrie play reach a life only by Kyrie.begin; presentCreature retired with its spec | the owner, 12 December
-      (asks/2026-12-12-kyrie-namespace.md; doc/design/kyrie-front-door-2026-12-12.md (archived: docs-prune-2026-12-28))
+      (asks/2026-12-12-kyrie-namespace.md (archived: docs-decisions-2026-12-28); doc/design/kyrie-front-door-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M22-beta, Instruments
 
@@ -841,7 +841,7 @@ Feature: Architecture and layers
     Wanted: Static members of Kyrie resolving to memoized services over the ports (the setting, the paintings, the
       store), and Kyrie.with(overrides, fn) swapping some for one call, carried through awaits; a service added only
       when a second implementation exists. Acceptance: Tethys's setting and Westernesse's in one process by Kyrie.with,
-      each life reading its own | the owner, 12 December (asks/2026-12-12-kyrie-namespace.md;
+      each life reading its own | the owner, 12 December (asks/2026-12-12-kyrie-namespace.md (archived: docs-decisions-2026-12-28);
       doc/design/kyrie-front-door-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M23, Instruments
@@ -904,7 +904,7 @@ Feature: Architecture and layers
       first, a re-exporting module a folder for src's 339 static imports, then folder by folder, each a gated commit
       with the census (scripts/census/data-paths.ts) rerun; today's scenarios/ placement records dissolved beside their
       stories. Acceptance: data/'s top level is kernel, settings, scenarios and campaigns; the alias table empty and
-      removed | the owner, 12 December (asks/2026-12-12-kyrie-namespace.md;
+      removed | the owner, 12 December (asks/2026-12-12-kyrie-namespace.md (archived: docs-decisions-2026-12-28);
       doc/design/kyrie-front-door-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M22-beta, Instruments
@@ -913,14 +913,14 @@ Feature: Architecture and layers
   Scenario: src's root is Kyrie.ts and folders
     Wanted: Each of the 47 files at src's root moved to the folder of the layer the import lint places it in, after the
       packages' order (platform-separation.md) so no file moves twice. Acceptance: src's root holds Kyrie.ts and folders
-      alone; the lint's baseline does not rise | the owner, 12 December (asks/2026-12-12-kyrie-namespace.md;
+      alone; the lint's baseline does not rise | the owner, 12 December (asks/2026-12-12-kyrie-namespace.md (archived: docs-decisions-2026-12-28);
       doc/design/kyrie-front-door-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M23, Instruments
 
   @OR-8360 @P2 @requirement
   Scenario: No generated Kyr in the parser or the runtime's core
-    Wanted: The core never writes Kyr as text to read it back: a script's lowering (SceneLowering, its difficulties and rules written as `Entity …`/`Rule …` strings), a template's expansion and the world assembler's modules made as Kyr source become structured declarations handed to the compiler, so the parser reads only what an author wrote; generated Kyr, where any is kept, lives outside the core as an author's tool. Measured first: every place in packages/kyr-lang/src and the runtime that builds Kyr text, counted by a census that only falls. Acceptance: the census at zero in the parser and the runtime's core; the scene dialect and the assembler compiling with no Kyr text between them and the compiler | the owner, 12 December (asks/2026-12-12-voice-and-generativity.md: "less generated code, certainly none in the parser/runtime core"; corrected the same evening: "I really meant no generated Kyr, not generated Ohm")
+    Wanted: The core never writes Kyr as text to read it back: a script's lowering (SceneLowering, its difficulties and rules written as `Entity …`/`Rule …` strings), a template's expansion and the world assembler's modules made as Kyr source become structured declarations handed to the compiler, so the parser reads only what an author wrote; generated Kyr, where any is kept, lives outside the core as an author's tool. Measured first: every place in packages/kyr-lang/src and the runtime that builds Kyr text, counted by a census that only falls. Acceptance: the census at zero in the parser and the runtime's core; the scene dialect and the assembler compiling with no Kyr text between them and the compiler | the owner, 12 December (asks/2026-12-12-voice-and-generativity.md (archived: docs-decisions-2026-12-28): "less generated code, certainly none in the parser/runtime core"; corrected the same evening: "I really meant no generated Kyr, not generated Ohm")
     Note: measured (9 Dec, scene-traps-1209): scripts/census/generated-kyr.ts finds 197 sites in the core (kyr-lang 120,
       world 76, campaign 1, session 0) and 89 lines filling a .kyrt template; 161 of the sites are read back (less
       ModuleWriter's printer, 34, and ModuleSource's twins, 2). The scene lowering is 79 of them. First cut: its head
@@ -1234,7 +1234,7 @@ Feature: Architecture and layers
       But we should probaly wait until cycles-zero." The bounded core first (the world's facts and measures, guarded
       acts, rules closed over, the receipts), the runtime's campaign and session left where they are; after the 28
       cyclic edges are at zero (ratchets.json cycles.*) and the semantic spine has settled (OR-8131) | the owner, 14
-      December (asks/2026-12-14-perf-kyr-platform.md)
+      December (asks/2026-12-14-perf-kyr-platform.md (archived: docs-decisions-2026-12-28))
     Status: open (14 Dec). Re-scoped the same day (the lead's research,
       doc/architecture/mission-22/beta/language-path-2026-12-14.md (archived: docs-prune-2026-12-28)): only 3 of the 28
       cyclic edges
@@ -1393,7 +1393,7 @@ Feature: Architecture and layers
       challenge.json and the deep's generators; the deep's tables' named people, the scholar Isaure Venn among them),
       each moved to the adventure that owns it or named generically (the dinosaurs and beasts kept, by generic names),
       held by a ratchet that only falls; the encyclopedia still showing everything every installed adventure brings,
-      Tethys's books wholly unlike Westernesse's | the owner, 17 December (asks/2026-12-17-cleanse-title.md)
+      Tethys's books wholly unlike Westernesse's | the owner, 17 December (asks/2026-12-17-cleanse-title.md (archived: docs-decisions-2026-12-28))
     Status: open (17 Dec)
     When: M22-beta, Instruments
 
@@ -1403,7 +1403,7 @@ Feature: Architecture and layers
       benefits. We could cheapen tests and co-locate them at the appropriate level" (no folders moved for their own
       sake). Each package's specs import that package and those beneath it alone, start nothing above it, and run only
       when it or what it depends on changes; the share of specs that start a world falls. OR-8583 and OR-8593 are its
-      first steps | the owner, 18 December (asks/2026-12-18-packages-and-inner-loop.md)
+      first steps | the owner, 18 December (asks/2026-12-18-packages-and-inner-loop.md (archived: docs-decisions-2026-12-28))
     Status: open (18 Dec)
     When: M22-beta, Instruments
 

@@ -282,12 +282,12 @@ Feature: Companions and hirelings
   @OR-8143 @P3 @requirement
   Scenario: Companions react to what the act changed
     Wanted: One authored line per companion for a few consequence kinds (Wenna on coin, Aled on the mill), keyed by the typed
-      consequence, data not code; at most one a turn, never repeated | the lead's proposal, taken by the owner, 9 December (asks/2026-12-09-low-hanging.md)
+      consequence, data not code; at most one a turn, never repeated | the lead's proposal, taken by the owner, 9 December (asks/2026-12-09-low-hanging.md (archived: docs-decisions-2026-12-28))
     Status: open (9 Dec)
 
   @OR-8189 @P1 @requirement
   Scenario: The character page as the character's home: sections, and slots that make things do
-    Wanted: The character page is galling and likely one of the app's central problems: anything meaningful about a character shows there, and almost nothing there helps. Designed before built (a design document first), from the engine's sheet alone (OR-6304), with the hidden census at zero (OR-6300): the body (a body plan for what is worn and carried), the qualities and what they make (shown, not abstracted), the build (level, path, what the next levels could give), how the character fits the world (standing, distinctions, factions, diplomacy), and sections of slots, more as the character grows, configurable: a spellbook set in one gives its spells, a calling's totem its abilities and specials, a tarot card its gifts, or a card set into a slot becomes an ability or a spell; perks and feats; legends (super-perks of achievements); distinctions (a faction's or a relation's paragon status). Folds in OR-1977. Acceptance: the design document, then a page whose every section is read by play, by a pin per section | the owner, 10 December (asks/2026-12-10-character-page.md)
+    Wanted: The character page is galling and likely one of the app's central problems: anything meaningful about a character shows there, and almost nothing there helps. Designed before built (a design document first), from the engine's sheet alone (OR-6304), with the hidden census at zero (OR-6300): the body (a body plan for what is worn and carried), the qualities and what they make (shown, not abstracted), the build (level, path, what the next levels could give), how the character fits the world (standing, distinctions, factions, diplomacy), and sections of slots, more as the character grows, configurable: a spellbook set in one gives its spells, a calling's totem its abilities and specials, a tarot card its gifts, or a card set into a slot becomes an ability or a spell; perks and feats; legends (super-perks of achievements); distinctions (a faction's or a relation's paragon status). Folds in OR-1977. Acceptance: the design document, then a page whose every section is read by play, by a pin per section | the owner, 10 December (asks/2026-12-10-character-page.md (archived: docs-decisions-2026-12-28))
     Status: open (10 Dec); 12 Dec, slice 1 of nine landed (sheet1-1219, batch5: the frame and the body, test/features/interface/character-body.pin; OR-7999 closed); slice 2 building (sheet2-1220)
     When: M22-beta, Game
 
@@ -296,7 +296,7 @@ Feature: Companions and hirelings
     Wanted: "Recruiting companions should maybe change the game more fundamentally: it's part of the build." Party
       combinations verified and built out (three clerics a Synod, with stacking bonuses: Orsino has many), and each
       companion bringing a sense, a widget on the resting screen: "you see the combination of all widgets enabled by the
-      senses of your party members", companions exemplifying by training what instruments train magically | the owner's playtest, 18 December, night (asks/2026-12-18-playtest-night.md)
+      senses of your party members", companions exemplifying by training what instruments train magically | the owner's playtest, 18 December, night (asks/2026-12-18-playtest-night.md (archived: docs-decisions-2026-12-28))
     Status: open (18 Dec)
     When: M22-beta, Game
 

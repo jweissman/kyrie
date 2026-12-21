@@ -147,8 +147,9 @@ export class MissionExit {
     // §11.3's p95 beside each median: held by their ratchets, BRIEF.md §4 naming no target of their own.
     const tails = all.filter(r => ['decision95', 'still95', 'leg95'].includes(r.id));
     // BRIEF §4's numbers are a guiding direction and a forcing function, not the exit's bar (the owner, 18 December:
-    // asks/2026-12-18-performance-direction.md): each budget measured and said met or unmet, as §11.3 asks, and the
-    // start shown to fall by deferral under compactification (OR-7850 closed on its measured fall).
+    // asks/2026-12-18-performance-direction.md (archived: docs-decisions-2026-12-28)): each budget measured and said
+    // met or unmet, as §11.3 asks, and the start shown to fall by deferral under compactification (OR-7850 closed on
+    // its measured fall).
     const old = rows.filter(r => this.aged(r, today)).map(r => r.id);
     const measured = rows.length > 0 && rows.every(r => r.reading !== null) && !old.length;
     const deferral = PlanningViews.rows().get(this.deferral), deferred = !!deferral && !PlanningViews.live(deferral);

@@ -443,7 +443,7 @@ Feature: The title and Play
   Scenario: The studio stab and the title one continuous field of embers
     Wanted: The studio stab and the title continuous, the embers begun on the stab and kept; a tiny first stab as the
       studio's identity (a player's default "made with <3 in kyrie"); a tiny wizard icon replays the stab; the embers
-      intensified, transformed and varied | the owner, 6 December (asks/2026-12-06-studio-stab-embers.md)
+      intensified, transformed and varied | the owner, 6 December (asks/2026-12-06-studio-stab-embers.md (archived: docs-decisions-2026-12-28))
     Status: open (7 Dec, register-1207)
     How: a contact sheet of the stab into the title
     When: M22-beta, Game
@@ -473,7 +473,7 @@ Feature: The title and Play
 
   @OR-8372 @P2 @requirement
   Scenario: The embers alive: wind, flicker, snap, heat; and the tiny gradient at the foot
-    Wanted: The title's embers motion-designed: gusts of wind, flicker, the snap of a spark, intensity and heat, mobile and powerful, still nothing behind the title (no glow, no band); the owner's earlier tiny gradient at the bottom tried and judged against distraction. Acceptance: the embers looked at in motion; the frame budget held | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night.md)
+    Wanted: The title's embers motion-designed: gusts of wind, flicker, the snap of a spark, intensity and heat, mobile and powerful, still nothing behind the title (no glow, no band); the owner's earlier tiny gradient at the bottom tried and judged against distraction. Acceptance: the embers looked at in motion; the frame budget held | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night.md (archived: docs-decisions-2026-12-28))
     Status: open (12 Dec)
     When: M22-beta, Game
 
@@ -508,7 +508,7 @@ Feature: The title and Play
       several effects lashed together to suggest elemental chaos; three.js tried lightly for depth in the rows and the
       rail, in things the rest of the game can take up; and little upgrades kept coming. Tried as small experiments,
       each looked at in a contact sheet and kept or dropped, within the rule of no lights or glow behind the title
-      | the owner, 15 December (asks/2026-12-15-playtest-evening.md)
+      | the owner, 15 December (asks/2026-12-15-playtest-evening.md (archived: docs-decisions-2026-12-28))
     Status: open (15 Dec)
     When: M22-beta, Game
 
@@ -517,7 +517,7 @@ Feature: The title and Play
     Wanted: "a version with a huge stylized \"westernesse.\" hero text and centered menu items; ... a 'heroic' version of the
       menu action item rack that's extra large and centered ... a good lab for m22": built beside the standing title as an
       engine hint, compared on contact sheets; it amends "the title has no hero wordmark" (29 November) for the
-      experiment, the standing ruling kept until the owner chooses | the owner, 17 December (asks/2026-12-17-cleanse-title.md)
+      experiment, the standing ruling kept until the owner chooses | the owner, 17 December (asks/2026-12-17-cleanse-title.md (archived: docs-decisions-2026-12-28))
     Spec: test/features/interface/engine-pages.pin.test.ts
     In: Interface › Pages the engine draws
     Test: gives the title its rows, rail and hints: the ways in, Options and the encyclopedia, over the embers, its name
@@ -526,7 +526,7 @@ Feature: The title and Play
 
   @OR-8690 @P2 @direction
   Scenario: The hero title worth its place
-    Wanted: "The new hero title needs some work. Even 'large' menu action items should not have different typefaces or styling (if they're always small caps in the game it should be the same here). The title is underwhelming somehow": the rack's styling mended the same day (the rows' one face and small caps, only larger); what would make the title land is a design question, its composition, scale and motion within the rulings (no light behind it) | the owner's play, 17 December, evening (asks/2026-12-17-playtest-title-tethys.md)
+    Wanted: "The new hero title needs some work. Even 'large' menu action items should not have different typefaces or styling (if they're always small caps in the game it should be the same here). The title is underwhelming somehow": the rack's styling mended the same day (the rows' one face and small caps, only larger); what would make the title land is a design question, its composition, scale and motion within the rulings (no light behind it) | the owner's play, 17 December, evening (asks/2026-12-17-playtest-title-tethys.md (archived: docs-decisions-2026-12-28))
     Status: open (17 Dec)
     When: M22-beta, Game
 
@@ -536,7 +536,7 @@ Feature: The title and Play
       be so large; or at least we could consider some artful treatment of the text to make it feel more like a product
       identity. In general it would be nice to only show the 'Westernesse' prism-mage for Westernesse itself, not Tethys
       (or eventually Cosmopolite)". The name's treatment designed as an identity (looked at by contact sheet), and the
-      prism-mage shown only for Westernesse, each world its own sigil or none | the owner's playtest, 18 December, night (asks/2026-12-18-playtest-night.md)
+      prism-mage shown only for Westernesse, each world its own sigil or none | the owner's playtest, 18 December, night (asks/2026-12-18-playtest-night.md (archived: docs-decisions-2026-12-28))
     Status: open (18 Dec)
     When: M22-beta, Game
 

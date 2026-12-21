@@ -17,7 +17,7 @@ Feature: Weight measured as it is felt: pacing, responsiveness and readability a
   @OR-8142 @P3 @requirement
   Scenario: A sound for gain and loss
     Wanted: A quiet sound on the typed consequence, never on words: a coin's clink for coin, cloth for a find, a low thud when
-      someone goes down; from the foley bed, restrained, off with the sound | the lead's proposal, taken by the owner, 9 December (asks/2026-12-09-low-hanging.md)
+      someone goes down; from the foley bed, restrained, off with the sound | the lead's proposal, taken by the owner, 9 December (asks/2026-12-09-low-hanging.md (archived: docs-decisions-2026-12-28))
     Status: open (9 Dec)
 
   @OR-9223 @P2 @requirement

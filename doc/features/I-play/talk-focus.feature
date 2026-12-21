@@ -198,7 +198,7 @@ Feature: Conversation held to its focus
 
   @OR-8358 @P2 @direction
   Scenario: Talk as a query of the world: anyone asked what they would know
-    Wanted: Any person may be asked a question the world can answer ("where's the nearest smith?", "who buys furs?", "is there a healer near?"), answered from what that person would know (their place, their trade, their bonds, what they have seen and heard), in their voice, and shaped by what the company needs now (hurt: the healer; poor: work; lost: the road); a wrong or partial answer where they know no better, never the system's omniscience. One query layer over what is known (OR-7718), asked through talk. Acceptance: in the reference town, three people asked the same question answer by what each would know | the owner, 12 December (asks/2026-12-12-voice-and-generativity.md)
+    Wanted: Any person may be asked a question the world can answer ("where's the nearest smith?", "who buys furs?", "is there a healer near?"), answered from what that person would know (their place, their trade, their bonds, what they have seen and heard), in their voice, and shaped by what the company needs now (hurt: the healer; poor: work; lost: the road); a wrong or partial answer where they know no better, never the system's omniscience. One query layer over what is known (OR-7718), asked through talk. Acceptance: in the reference town, three people asked the same question answer by what each would know | the owner, 12 December (asks/2026-12-12-voice-and-generativity.md (archived: docs-decisions-2026-12-28))
     Status: open (12 Dec)
     When: M23, Game
 
@@ -211,13 +211,13 @@ Feature: Conversation held to its focus
       company means to do (an intention), where and with whom (a context), and what may sensibly be done there,
       worked out by the world from what it holds rather than authored row by row; voiced by setting and social
       class; asked of a person, an instrument or a spell alike | the owner, 14 December
-      (asks/2026-12-14-perf-pins-intentions.md)
+      (asks/2026-12-14-perf-pins-intentions.md (archived: docs-decisions-2026-12-28))
     Status: open (14 Dec)
     When: M24, Game
 
   @OR-8374 @P2 @requirement
   Scenario: The hero's own portrait large in conversation, subject and field composed
-    Wanted: In a conversation the hero's portrait drawn large beside the speaker's, composed by what the TV prototype taught (a clean subject against its field), so the content is shown off. Acceptance: the conversation page looked at with both portraits at 1280 and 390 | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night.md)
+    Wanted: In a conversation the hero's portrait drawn large beside the speaker's, composed by what the TV prototype taught (a clean subject against its field), so the content is shown off. Acceptance: the conversation page looked at with both portraits at 1280 and 390 | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night.md (archived: docs-decisions-2026-12-28))
     Status: open (12 Dec)
     Note: 23 December, the owner (asks/2026-12-23-design-threads.md): "Explore the hero and interlocutor as figures
       composed within the same field, drawing on the TV prototype, without requiring two equally large portraits in
@@ -226,7 +226,7 @@ Feature: Conversation held to its focus
 
   @OR-8692 @P1 @requirement
   Scenario: One standing pattern of play that works, in either world
-    Wanted: "Tethys still doesn't come close to working as a game ... it's not obvious how to do anything ... Is it able to reuse canned situations from the adventuring pool? We should try to create at least one standing pattern -- eg go out on patrol, find an Incident, resolve it, return to hq ... this much should work in Westernesse too, ie it seems like the core game engine motion still isn't working anywhere": go out from the base on an errand of the place's kind (a patrol), meet an incident drawn from the situations pool, resolve it by the acts it offers, come back and be told what came of it; the same pattern in Westernesse and in Tethys, held by a walk of each that a gold-follower and a wanderer finish | the owner's play, 17 December, evening (asks/2026-12-17-playtest-title-tethys.md)
+    Wanted: "Tethys still doesn't come close to working as a game ... it's not obvious how to do anything ... Is it able to reuse canned situations from the adventuring pool? We should try to create at least one standing pattern -- eg go out on patrol, find an Incident, resolve it, return to hq ... this much should work in Westernesse too, ie it seems like the core game engine motion still isn't working anywhere": go out from the base on an errand of the place's kind (a patrol), meet an incident drawn from the situations pool, resolve it by the acts it offers, come back and be told what came of it; the same pattern in Westernesse and in Tethys, held by a walk of each that a gold-follower and a wanderer finish | the owner's play, 17 December, evening (asks/2026-12-17-playtest-title-tethys.md (archived: docs-decisions-2026-12-28))
     Status: open (17 Dec)
     When: M22-beta, Game
 

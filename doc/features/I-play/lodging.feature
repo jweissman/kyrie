@@ -72,7 +72,7 @@ Feature: Lodging and rest
     In: World › The loft kept
     Test: is bought outright: a home that keeps a find on its shelf and a friend waiting, and counts the return
     Sources: OR-7713 (closed 7 Dec on this spec), the owner's found family
-      (doc/architecture/mission-22/beta/asks/2026-12-06-found-family-home.md)
+      (doc/architecture/mission-22/beta/asks/2026-12-06-found-family-home.md (archived: docs-decisions-2026-12-28))
 
   @OR-7792 @P1 @requirement
   Scenario: comes home with Wenna to the loft, by what the trip met, and looks to the level below

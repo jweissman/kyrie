@@ -48,5 +48,5 @@ Feature: The oracle: what is seen, for a developer
     Wanted: The trust contracts as temporal properties checked over a fragment's reachable worlds (bounded): every offered act
       executable, no softlock (from every reachable world some act or the goal), every promise eventually received or
       explicitly refused, rules settle; a counterexample reported as the acts that reach it. The oubliette's no-free-way-out
-      census and the fixed-point specs are its first instances | the owner, 10 December (asks/2026-12-10-kyr-formal-analysis.md)
+      census and the fixed-point specs are its first instances | the owner, 10 December (asks/2026-12-10-kyr-formal-analysis.md (archived: docs-decisions-2026-12-28))
     Status: open (10 Dec)

@@ -18,5 +18,5 @@ Feature: A moment replayed and inspected: a seed, a turn, a failure
   Scenario: The owner's routes as one command
     Wanted: `bin/kyrie replay owner` plays the owner-style lives (a fresh life, the gold followed, through the oubliette and the
       first town) and prints a transcript judged by the cold-play judge's caps: gold loops, untold consequences, pages over
-      four rows, silent stops | the lead's proposal, taken by the owner, 9 December (asks/2026-12-09-low-hanging.md)
+      four rows, silent stops | the lead's proposal, taken by the owner, 9 December (asks/2026-12-09-low-hanging.md (archived: docs-decisions-2026-12-28))
     Status: open (9 Dec)

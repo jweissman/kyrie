@@ -410,7 +410,7 @@ Feature: Narration
     Wanted: An autoplay life through the oubliette and the first town played from its typed trace as an illustrated serial:
       paintings, portraits, speakers' lines, the consequences told (OR-8131), the browser's speech synthesis to begin;
       its raw trace and dialogue-only script kept beside it; meant to show the deficiencies, not to wait for them | the
-      owner, 9 December (asks/2026-12-09-campaign-structure-2.md;
+      owner, 9 December (asks/2026-12-09-campaign-structure-2.md (archived: docs-decisions-2026-12-28);
       doc/design/assessment-2026-12-09-campaign-structure.md (archived: docs-prune-2026-12-28), addendum)
       Archaeology (21 Dec, K01): a trace is not a drama: the authoritative event trace kept apart from choosing
       scenes, finding transitions, staging participants and writing the dialogue that expresses their intentions | the
@@ -421,7 +421,7 @@ Feature: Narration
   Scenario: A day's reckoning told at rest
     Wanted: When the company sleeps, one short paragraph in the game's voice sums up the day from its typed consequences (OR-8131):
       what was gained and spent, what was beaten, who joined or parted, and what waits on the morrow (a deadline met or
-      not); the session's end-of-chapter beat, durable in history, the same on every client | the lead's proposal, taken by the owner, 9 December (asks/2026-12-09-low-hanging.md)
+      not); the session's end-of-chapter beat, durable in history, the same on every client | the lead's proposal, taken by the owner, 9 December (asks/2026-12-09-low-hanging.md (archived: docs-decisions-2026-12-28))
     Status: open (9 Dec)
 
   @OR-9681 @P2 @requirement

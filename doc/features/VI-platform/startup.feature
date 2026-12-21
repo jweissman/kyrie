@@ -468,7 +468,7 @@ Feature: Start-up and loading
       it begins 138 ms, the country's drawing and writing taken up 390, composed 1059: the country restored and
       copied about 115, the company's part installed about 340, the last kit and settling about 220, the joined check
       130; the first frame told 274); the target is under 1 s | split from OR-7774, 9 December (snap-1209)
-      Amended by the owner's ruling of 18 December (asks/2026-12-18-performance-direction.md): under 1 s stays the
+      Amended by the owner's ruling of 18 December (asks/2026-12-18-performance-direction.md (archived: docs-decisions-2026-12-28)): under 1 s stays the
       target, a direction and a forcing function, not this row's close; accepted when the dominant stage is deferred
       (what the one hex does not yet need, installed when it is), the start's fall measured on an equivalent workload
       (the quality gate's startRatio on CI, 1363 at the open) and the next target set from it. Exit condition 3 reads
@@ -732,7 +732,7 @@ Feature: Start-up and loading
       source or declared values' hash, the grammar and compiler's version, the vocabulary's edition and the identities
       of what it imports, so that an edit to an unrelated catalog or to application code reads nothing afresh (today
       the store's version hashes all of kyr-lang, src/information, src/canon and data/catalog) | the owner, 7 December
-      (asks/2026-12-07-maturity-path.md, §4B)
+      (asks/2026-12-07-maturity-path.md (archived: docs-decisions-2026-12-28), §4B)
     Status: open (7 Dec)
     How: after OR-7968 gives silver its bound identities; the store's key named from them, proved by a catalog edit
       that reads none of the shared rules again
@@ -905,7 +905,7 @@ Feature: Start-up and loading
       completely drawn into the world, _but_ … we'd need to run at least some kind of initial placement so that there
       aren't contradictions later." The start's measures (scripts/quality, start-stages) read with every adventure's
       hook placed (OR-8562), never with the content held back; a site's interior realised later is checked by the
-      contradiction census (src/autoplay/contradictions.ts) against what was placed | the owner, 14 December (asks/2026-12-14-one-world-simplicity.md)
+      contradiction census (src/autoplay/contradictions.ts) against what was placed | the owner, 14 December (asks/2026-12-14-one-world-simplicity.md (archived: docs-decisions-2026-12-28))
     Status: open (14 Dec)
     How: the placement pass first, measured; then the deferred interiors, each realised in a walk that runs the
       contradiction census before and after it; acceptance: start and first-act baselines held with all hooks placed,
@@ -926,7 +926,7 @@ Feature: Start-up and loading
     How: the kernel measure first (walk-timings: the act's execute and the legal actions after it, timed apart), its
       baseline the reading; each step after it behind an oracle against the full recompute, as the checks were
     Note: the owner, 14 December: "maybe inversion-of-control could help; ie a high-level framework for constructing
-      the ply flow? … can we please do less than 600 things a turn" (asks/2026-12-14-less-a-turn.md). The ply driven by
+      the ply flow? … can we please do less than 600 things a turn" (asks/2026-12-14-less-a-turn.md (archived: docs-decisions-2026-12-28)). The ply driven by
       one framework that owns its order (the act, the world woken by what changed, the page's views), each view
       registered with what it reads and worked out only when the page draws it; and "fewer things a turn" a measure,
       the readings a turn asks for (about 280 a still turn), held by the experience gate as a count that only falls
@@ -938,7 +938,7 @@ Feature: Start-up and loading
       problems (how/when do you invalidate/reset things?)". Specs and the author's checks asked of a warm process that
       holds the parsed and compiled modules once; first answered: what is shared, what a case resets, how a changed
       file invalidates (campaign isolation held, OR-8702's kind of leak impossible). With the warm session of OR-8697 |
-      the owner, 18 December (asks/2026-12-18-packages-and-inner-loop.md)
+      the owner, 18 December (asks/2026-12-18-packages-and-inner-loop.md (archived: docs-decisions-2026-12-28))
     Status: open (18 Dec)
     When: M22-beta, Instruments
 
@@ -952,7 +952,7 @@ Feature: Start-up and loading
       change can break that they cannot see); then the tests tiered by what they start (Kyr alone, a fragment, a
       world, a walk), each tier's cost held by a ratchet, the slow specs made cheaper at the lowest tier that proves
       their claim; perf, deferred generation (OR-7850) and the packages (OR-8703, OR-8704) brought to it together.
-      OR-7494 raised to it | the owner, 18 December (asks/2026-12-18-packages-and-inner-loop.md)
+      OR-7494 raised to it | the owner, 18 December (asks/2026-12-18-packages-and-inner-loop.md (archived: docs-decisions-2026-12-28))
     Status: open (18 Dec; 19 Dec: test/small's one-process outlier, 20 s for a spec of 1 s, halved and found to be
       the corpus's cold lowering, not anything earlier in the process; the worktree seed now keeps it
       (doc/architecture/perf/inner-loop-2026-12-18.md))

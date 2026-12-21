@@ -2,7 +2,7 @@
 """Prints the encyclopedia's plates in ink: each painting an entry of the books shows, converted to one bit, the
 book's ink on nothing, for the books' parchment (the owner, 13 December: the photo negative on the dark glass "really
 doesn't work", the muddy dark ground before it made the images stick out; the lead's call: plates in 1-2 bit ink;
-doc/architecture/mission-22/beta/asks/2026-12-13-encyclopedia.md, OR-8507).
+doc/architecture/mission-22/beta/asks/2026-12-13-encyclopedia.md (archived: docs-decisions-2026-12-28), OR-8507).
 
   python3 scripts/ink-plates.py animals/badger plants/betony …   (or the list on stdin, one a line)
   bun scripts/ink-plates.ts                                       (every plate the books show, from the book itself)

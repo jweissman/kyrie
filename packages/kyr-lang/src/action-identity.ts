@@ -2,11 +2,12 @@ import type { Module } from './module';
 import type { SiteSpan, Sites } from './declaration-sites';
 import type { SymbolOccurrence } from './symbol-references';
 
-// An Action's or a Topic's one identity (OR-7968; asks/2026-12-07-maturity-path.md §1): the installation that holds
-// it and the name its declaration gives it. A module made (conformed) holds each of its acts so, its installation its
-// own id; installed, its installation's id (ModuleNamespace), the shared rules' acts their rules module's. What an
-// installation stores and shows it as (`lull__own_wait`, its words) may be renamed; this is not. Its key is the symbol
-// table's id of the declaration (`<installation>:act:<name>`), and a stable string for what is serialized.
+// An Action's or a Topic's one identity (OR-7968; asks/2026-12-07-maturity-path.md (archived:
+// docs-decisions-2026-12-28) §1): the installation that holds it and the name its declaration gives it. A module made
+// (conformed) holds each of its acts so, its installation its own id; installed, its installation's id
+// (ModuleNamespace), the shared rules' acts their rules module's. What an installation stores and shows it as
+// (`lull__own_wait`, its words) may be renamed; this is not. Its key is the symbol table's id of the declaration
+// (`<installation>:act:<name>`), and a stable string for what is serialized.
 export interface ActionIdentity { readonly installation: string; readonly declaration: string }
 // Where a reference is written: the Kyr's line and column (span), and, where the Kyr is a scene script's or a
 // persona's lowering (SceneMap), the line and column the author wrote; and the file, where its reader knows it.

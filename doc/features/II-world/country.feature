@@ -425,14 +425,14 @@ Feature: Countries and regions
       The start is railroaded at most for a very brief introduction, and the player is free within 20 to 30 presses.
       Far places reachable: the southern continent and its dinosaurs, the enchanted isles over the sea westward.
       The endless reach comes from the planes, Explore's dynamic generation, other planets among the planes, or a
-      mathematical-era starship found buried deep and started, opening a new phase | the owner, 15 December, evening (asks/2026-12-15-pages-creatures-compactification.md)
+      mathematical-era starship found buried deep and started, opening a new phase | the owner, 15 December, evening (asks/2026-12-15-pages-creatures-compactification.md (archived: docs-decisions-2026-12-28))
     Note: 15 Dec, measured (scripts/adventure-census.ts on main; ratchets.json): of 59 authored adventures, all are
       placed in the first country and findable as town leads (after the first return, one at a time), 1 is open at
       once, 3–5 are within two hexes, none is in the reference hex, none is present as the world starts (absent 59),
       and a led life enters 0 (s0, s4) or 1 (s7). The leads cross hexes while compactification hides the map, so the
       standard experience reaches almost none. The lead's recommendation: bring the nearest dozen into the hex first
       (inHex, absent and entered as the measure), then lift compactification and unhide the map for the rest.
-    Note: 15 Dec, the architecture review (asks/2026-12-15-architecture-review-3.md): compactification's model is lazy
+    Note: 15 Dec, the architecture review (asks/2026-12-15-architecture-review-3.md (archived: docs-decisions-2026-12-28)): compactification's model is lazy
       activation: module descriptors kept, bodies installed by proximity or discovery (eager kernel, eager local, lazy
       placed), identities stable whatever the order, save and replay and campaign isolation proved; the same change
       the cold start wants (doc/architecture/perf/spikes-2026-12-15.md).
@@ -443,7 +443,7 @@ Feature: Countries and regions
   Scenario: The first country's names in plain Common, by the languages module's dictionary, checked against the ask
     Wanted: OR-7704 closed on 7 December with the first country and town named in Common; the review found the ask's
       route (the region, town and world named from the languages module's concept dictionary, the owner, 4 and 6
-      December, asks/2026-12-06-common-names.md) not shown done. Read what landed against the ask; close here on a spec
+      December, asks/2026-12-06-common-names.md (archived: docs-decisions-2026-12-28)) not shown done. Read what landed against the ask; close here on a spec
       that names a town, a region and the world from the dictionary, or file what is missing | the lead's spin-down review, 15 December (rows closed without the thing asked)
     Status: open (15 Dec)
     When: M22-beta, World

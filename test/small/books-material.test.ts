@@ -9,10 +9,10 @@ import { HandbookPublisher } from '../../src/handbook/publish';
 import { EncyclopediaPlates } from '../../src/handbook/encyclopedia-plates';
 import { BookPages } from '../../src/creation/book-pages';
 
-// The books' material (OR-8507; the owner, 13 December, the lead's call: asks/2026-12-13-encyclopedia.md): one
-// parchment for the book apart and the book in the frame, its paper and inks the same in both (Folio.ink and
-// books.css), its plates printed in the book's ink (scripts/ink-plates.py), and the theme the engine's hint for every
-// page of the books, the Spectrum's dress standing over it where Options sets it.
+// The books' material (OR-8507; the owner, 13 December, the lead's call: asks/2026-12-13-encyclopedia.md (archived:
+// docs-decisions-2026-12-28)): one parchment for the book apart and the book in the frame, its paper and inks the same
+// in both (Folio.ink and books.css), its plates printed in the book's ink (scripts/ink-plates.py), and the theme the
+// engine's hint for every page of the books, the Spectrum's dress standing over it where Options sets it.
 const css = readFileSync(join(import.meta.dir, '../../web/reader/books.css'), 'utf8');
 const token = (name: string): string => new RegExp(`--${name}:\\s*([^;]+);`).exec(css)?.[1]?.trim() ?? '';
 const book = HandbookPublisher.book(new Handbooks(process.cwd(), CanonVocabulary.context(), CatalogContext.canon));

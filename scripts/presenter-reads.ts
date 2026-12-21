@@ -1,10 +1,11 @@
 #!/usr/bin/env bun
-// Presentation's direct reads of the Campaign (OR-8671; the owner, 16 December, asks/2026-12-16-two-kernels.md): the
-// Presenter is meant to be a pure function of a versioned reading (CampaignReading), never a second pass over the
-// world's truth. Counted two ways, each held to fall by test/small/presenter-reads against ratchets.json: the files
-// of src/presentation that import the Campaign itself, and the world's queries they make by hand (a relation tested,
-// related, solved or read for its one value). CampaignReading is the one asker and is not counted. A keyword reading
-// of the source, as scripts/canon-reads.ts's: a count to fall, not a verdict on any one file.
+// Presentation's direct reads of the Campaign (OR-8671; the owner, 16 December, asks/2026-12-16-two-kernels.md
+// (archived: docs-decisions-2026-12-28)): the Presenter is meant to be a pure function of a versioned reading
+// (CampaignReading), never a second pass over the world's truth. Counted two ways, each held to fall by
+// test/small/presenter-reads against ratchets.json: the files of src/presentation that import the Campaign itself, and
+// the world's queries they make by hand (a relation tested, related, solved or read for its one value). CampaignReading
+// is the one asker and is not counted. A keyword reading of the source, as scripts/canon-reads.ts's: a count to fall,
+// not a verdict on any one file.
 //   bun scripts/presenter-reads.ts [--list]
 import { readFileSync } from 'node:fs';
 import { Glob } from 'bun';

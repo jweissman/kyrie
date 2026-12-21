@@ -53,7 +53,7 @@ Feature: Creatures with lore
   Scenario: A dragon's breath as the SRD models it, and each shortfall a row
     Wanted: "Do we even model breath weapons faithfully? Aren't there dragon families?": breath weapons read against
       the SRD (shape, damage by age, save, recharge), each place the engine falls short filed as a row of its own
-      (OR-8604 asks for the page; this asks for the rules beneath it) | the owner, 15 December (asks/2026-12-15-encyclopedia-browse.md); found unticketed by the lead's sweep of the encyclopedia asks
+      (OR-8604 asks for the page; this asks for the rules beneath it) | the owner, 15 December (asks/2026-12-15-encyclopedia-browse.md (archived: docs-decisions-2026-12-28)); found unticketed by the lead's sweep of the encyclopedia asks
     Status: open (15 Dec)
     When: M22-beta, Game
 
@@ -62,7 +62,7 @@ Feature: Creatures with lore
     Wanted: "there's some creatures we should just remove (what is the 'Tide-Caller' supposed to be anyway?). We could
       reconceptualize as a plesiosaur perhaps": a pass over the bestiary for creatures no one could picture, each cut
       or given a body and a place (the Tide-caller, "a thing that lives in the sea … and calls, in the voices of the
-      drowned", as a plesiosaur that hunts by mimicry), the encyclopedia's pages and the corpus's uses kept true | the owner, 15 December, evening (asks/2026-12-15-pages-creatures-compactification.md)
+      drowned", as a plesiosaur that hunts by mimicry), the encyclopedia's pages and the corpus's uses kept true | the owner, 15 December, evening (asks/2026-12-15-pages-creatures-compactification.md (archived: docs-decisions-2026-12-28))
     Status: open (15 Dec)
     When: M22-beta, World
 

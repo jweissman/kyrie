@@ -995,6 +995,7 @@ Source: AGENTS.md (27 December) › Architecture rulings › Marks derive from t
 ### DR-010 · Trust contracts, enforced mechanically · undated · active
 
 A pip has a witness; the gold stays continuous to its destination; a lens's contents inherit its mark; travel unfolds leg by leg. "Colour belongs to indicators; action text is neutral." Every selectable row has a nonempty, intelligible label.
+The gold among ordinary ways (OR-10295, test/small/led-unchosen; AGENTS.md as amended 28 December): the followed aim's next step leads the promoted four however often the player passes it over; immediate needs such as light in the dark keep their priority; with no followed aim, a first way may yield to another lead after something else is chosen seven times running in one place, its way still reachable.
 Source: AGENTS.md (27 December) › Architecture rulings › Trust contracts. Capability: IV-experience/atlas.feature, I-play/gold-thread.feature.
 
 ### DR-011 · Layers import only downward; the lint baseline is zero · undated · active

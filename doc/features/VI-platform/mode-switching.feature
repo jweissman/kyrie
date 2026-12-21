@@ -35,7 +35,7 @@ Feature: Switching between a run, an inspection and a rendering, keeping one's p
       page and terminal alike (FirstChoice's worlds; test/terminal-begin). Remaining, the address's switches, each
       given a way in the player or retired: ?world, ?campaign, ?dev (the campaigns page), ?origin, ?terrain, ?earned,
       ?opening, ?oracle, ?safe, ?stock, ?ident, ?look, ?face, ?sound | the owner, 14 December
-      (asks/2026-12-14-cqs-switches.md)
+      (asks/2026-12-14-cqs-switches.md (archived: docs-decisions-2026-12-28))
     Status: open (14 Dec)
     When: M22-beta, Game
 
@@ -46,7 +46,7 @@ Feature: Switching between a run, an inspection and a rendering, keeping one's p
       swords?)". An engine page before any world's title: its rows the worlds (FirstChoice's worlds), each a square-cut
       painting of a scene in it and its name (Tethys's the moon harbor's rocket); then that world's title, then New
       Game. New Game's "Another world" row then retired, one way in to each world. Acceptance: the chooser's contact
-      sheet at 1280 and 390, page and terminal alike | the owner, 14 December (asks/2026-12-14-cqs-switches.md)
+      sheet at 1280 and 390, page and terminal alike | the owner, 14 December (asks/2026-12-14-cqs-switches.md (archived: docs-decisions-2026-12-28))
     Status: open (14 Dec)
     When: M22-beta, Game
 
@@ -57,6 +57,6 @@ Feature: Switching between a run, an inspection and a rendering, keeping one's p
       The platform's own look, no setting's: one neutral type and ink, plain rules, no colour, no embers, no painting
       but the chooser's squares; the theme a world that declares none is given, as a global engine hint. Cosmopolite
       played on it with no theme work, as the proof that the player stands without Westernesse's look | the owner, 14
-      December (asks/2026-12-14-cqs-switches.md)
+      December (asks/2026-12-14-cqs-switches.md (archived: docs-decisions-2026-12-28))
     Status: open (14 Dec)
     When: M23, Instruments
