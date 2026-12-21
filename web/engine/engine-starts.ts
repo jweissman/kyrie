@@ -57,7 +57,8 @@ export class EngineStarts {
     if (this.foreseen !== key) { this.foreseen = undefined; }
     if (this.warm?.key !== country) {
       const before = this.warm?.done ?? Promise.resolve();
-      this.warm = { key: country, done: before.then(() => this.warmed(r)).catch(() => undefined) };
+      const done = before.then(() => this.warmed(r, () => this.warm?.done === done)).catch(() => undefined);
+      this.warm = { key: country, done };
     }
     const warm = this.warm.done;
     if (only) { this.next = undefined; return; }
@@ -93,19 +94,20 @@ export class EngineStarts {
       r.chain ?? null, r.opening ?? null]);
   }
   // A turn of the worker's loop first, so that the answer to what asked for it is sent before the reading begins.
-  private async warmed(r: Starting): Promise<void> {
-    await new Promise(resolve => setTimeout(Object.assign(resolve, { timerSite: 'engine-starts-97' }), 0));
+  private async warmed(r: Starting, current: () => boolean): Promise<void> {
+    await new Promise(resolve => setTimeout(resolve, 0));
     // A start made ahead for them has nothing to read (EngineAhead).
-    if (r.campaign !== Creation.generated || EngineAhead.store && await EngineAhead.has(EngineStarts.key(r))) {
+    if (!current() || r.campaign !== Creation.generated || EngineAhead.store && await EngineAhead.has(EngineStarts.key(r))) {
       return;
     }
     // Drawing reads the country synchronously. Finish its preload before drawing for a custom life.
     if (EngineAhead.store) { await EngineAhead.countries(r.seed); }
+    if (!current()) { return; }
     const drawn = this.creation.origin(r.campaign, r.seed, r.party,
       { ...EngineStarts.at(r), countries: this.countries });
     this.drawnFor = { key: EngineStarts.key(r), world: drawn };
     const world = await drawn;
-    await Creation.warm(world.path, world.source);
+    if (current()) { await Creation.warm(world.path, world.source); }
   }
   // The world the texts were read for, kept for the start made for the same choices (OR-144): it had been drawn again
   // by the start, the same world a second time (a third of a second of a Set out now pressed while the country drew).
@@ -127,7 +129,7 @@ export class EngineStarts {
   // Nothing made ready any longer: a new country is being drawn.
   drop(): void {
     clearTimeout(this.soon); this.soon = undefined; this.ready = undefined; this.next = undefined;
-    this.foreseen = undefined; this.drawnFor = undefined;
+    this.foreseen = undefined; this.drawnFor = undefined; this.warm = undefined;
   }
   prepare(r: Starting): void {
     const key = EngineStarts.key(r);
@@ -209,7 +211,7 @@ export class EngineStarts {
   // It yields first, a turn of the worker's own loop, so that a Begin asked meanwhile is heard (an await alone does not
   // let a message in, and the stale start had run on to its end unheard).
   private async step(key: string, asked: boolean, n: number, of: number): Promise<void> {
-    await new Promise(resolve => setTimeout(Object.assign(resolve, { timerSite: 'engine-starts-212' }), 0));
+    await new Promise(resolve => setTimeout(resolve, 0));
     if (asked || this.waiting === key) { this.said('Placing its people', [n, of]); return; }
     if (this.ready?.key !== key) { throw new Error('A start made ready for other choices was given up.'); }
   }

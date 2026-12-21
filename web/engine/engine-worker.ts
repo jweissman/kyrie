@@ -12,13 +12,6 @@ import { FlightMarks } from './flight-marks';
 import type { Envelope, Message } from '../../src/creation/protocol';
 
 // The engine's worker: Kyrie runs here, away from the page, so the page answers at once whatever the engine is doing.
-const callbacks = new Map();
-const originalTimer = self.setTimeout;
-self.setTimeout = function(fn,delay,...args) {
-  const id=originalTimer.call(self,fn,delay,...args);
-  callbacks.set(id, [delay, fn.timerSite ?? (delay === 0 && String(fn).includes('[native code]') ? new Error().stack : String(fn).slice(0,240))]);
-  return id;
-};
 class EngineWorker {
   static readonly scope = self as unknown as DedicatedWorkerGlobalScope;
   // The site's worlds made ahead, opened (no fetch: see ahead) before the host, whose starts come into the countries
@@ -36,7 +29,6 @@ class EngineWorker {
     // Each boundary crossed said as it is (the flight recorder's, OR-9661): a request that never comes back is known by
     // the last of them.
     FlightMarks.received(id, request);
-    if (request.kind==='fight' && callbacks.size) { console.log('TIMER TABLE',JSON.stringify([...callbacks])); callbacks.clear(); }
     try {
       await EngineWorker.keeping;
       FlightMarks.mark('handle', id);

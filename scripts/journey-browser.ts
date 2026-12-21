@@ -30,7 +30,7 @@ interface BrowserStep {
   // The page's keeping of the game after the command before this one (see Timings.kept).
   keep: number;
 }
-export class JourneyBrowser {
+class JourneyBrowser {
   constructor(private readonly page: Page, private readonly cdp: CDPSession) {}
   static async main(args: string[]): Promise<number> {
     const [file, seed] = args;
@@ -169,4 +169,4 @@ export class JourneyBrowser {
     }
   }
 }
-if (import.meta.main) { process.exitCode = await JourneyBrowser.main(process.argv.slice(2)); }
+process.exitCode = await JourneyBrowser.main(process.argv.slice(2));

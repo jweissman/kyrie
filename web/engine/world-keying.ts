@@ -56,7 +56,7 @@ export class WorldKeying {
   // How much text is written, or folded into the key, between two turns of the loop: a few milliseconds of either.
   static slice = 1 << 18;
   // A turn of the loop: a timer, so that a message waiting is heard (an await alone lets none in).
-  static turn(this: void): Promise<void> { return new Promise(resolve => { setTimeout(Object.assign(resolve, { timerSite: 'world-keying-59' }), 0); }); }
+  static turn(this: void): Promise<void> { return new Promise(resolve => { setTimeout(resolve, 0); }); }
   private under?: Promise<Written>;
   // The world a checkpoint is played in, keyed: the one under way, if any, else begun now.
   keyed(checkpoint: SessionCheckpoint): Promise<Written> {
