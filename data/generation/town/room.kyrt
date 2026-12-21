@@ -1,7 +1,6 @@
 # room: a room of one's own at the inn of the town the company begins in, rented by the week and kept.
 // A Kyr template (see src/world/kyr-template.ts), written for the first town where it keeps travellers (see
-// src/world/region-room.ts). The first-hour beat sheet's checkpoint 7, a home
-// (doc/design/golden-thread.md (archived: docs-prune-2026-12-28)): rented of
+// src/world/region-room.ts). The first-hour beat sheet's checkpoint 7, a home (doc/design/golden-thread.md (archived: docs-prune-2026-12-28)): rented of
 // whoever keeps the house, at a price the company can pay early; then kept. What is put in the chest stays there. The
 // house remembers the company: the bed made, a candle in the window after dark, a letter from home sent up to the
 // pillow instead of left under the scrivener's stone. Coming back to it after time away is told, by the keeper and by

@@ -6,8 +6,7 @@ Module ravine "Fallen into the ravine" {
   Place further "the way out" is room.
   Entity fellow: group "your fellow".
 
-  // What it is, in the order a life meets it
-  // (doc/design/direction-2026-11-28-openings.md (archived: docs-prune-2026-12-28)): the dark, heard and felt at
+  // What it is, in the order a life meets it (doc/design/direction-2026-11-28-openings.md (archived: docs-prune-2026-12-28)): the dark, heard and felt at
   // the foot of the cut; then by a light, five things on one floor of scree, one for each promise: the spider (to
   // fight), the purse (to take), the numbers on the wall (to read), the sheer wall (the way out) and the wheel turning
   // (strange); the one who fell with you, hurt; the service ladder behind the wheel, up into the House's engine

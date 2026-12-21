@@ -1,7 +1,6 @@
 Module evening "An evening at the Stone Horn" {
   Description "Of an evening Hywel Delyn plays the crwth in the taproom of the Stone Horn at {town} for his supper, and the room sings when it knows the words.".
-  // Fun Fridays (doc/design/fun-fridays.md (archived: docs-prune-2026-12-28), 20 November): a world worth spending time
-  // in. An evening at the inn, met
+  // Fun Fridays (doc/design/fun-fridays.md (archived: docs-prune-2026-12-28), 20 November): a world worth spending time in. An evening at the inn, met
   // through the ordinary rows: a musician who is a person of the place, with songs of his own; someone who asks the
   // company to sit with them; listening as a real way to pass the evening; joining in, which a check only colours; a
   // round stood; and the room, the musician and the woman on the bench remembering it after. Nothing here pays or

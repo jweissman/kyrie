@@ -1,5 +1,4 @@
-// A Whale on Skelder Moor, played by the labels a player sees
-// (doc/design/direction-2026-12-01-authoring.md (archived: docs-prune-2026-12-28), "Specs
+// A Whale on Skelder Moor, played by the labels a player sees (doc/design/direction-2026-12-01-authoring.md (archived: docs-prune-2026-12-28), "Specs
 // that belong to their adventure"): the company comes in on the first morning (watch 0); the heart races from watch 216
 // and the Dowager rises at watch 276. Its walks are specs/walks.json. Ported from the branch's test/haywad.test.ts, the
 // two endings it had reached by asserting Marit's word played to it instead (by what the lamps burn).

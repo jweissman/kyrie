@@ -31,8 +31,7 @@
   Place {room} {!name} is room within {level} at {x}, {y} {!air}.
   Observe {room}_scene at {room} when {!seen} {!scene}.
 --- dark
-  // How an unlit room is told in the pitch dark, where its sight is not
-  // (doc/design/direction-2026-11-29-senses.md (archived: docs-prune-2026-12-28)).
+  // How an unlit room is told in the pitch dark, where its sight is not (doc/design/direction-2026-11-29-senses.md (archived: docs-prune-2026-12-28)).
   Observe {room}_felt at {room} as felt when benighted(party) {!dark}.
 --- unlit
   Initially Assert unlit({room}).
@@ -48,8 +47,7 @@
 --- levels
   Relation deepLevelOf(place, place).
 --- hungry
-  // Below is hungry work (OR-5442; doc/design/economy-1201.md (archived: docs-prune-2026-12-28): in five expeditions to
-  // the first dungeon not one ration
+  // Below is hungry work (OR-5442; doc/design/economy-1201.md (archived: docs-prune-2026-12-28): in five expeditions to the first dungeon not one ration
   // was eaten, every meal the inn's supper). Gone down into the deep, the company eats within the hour, whenever it
   // last ate: each descent costs a ration, and a company gone down with none goes hungry, and fights weary. Come up
   // and gone down again, it eats again.

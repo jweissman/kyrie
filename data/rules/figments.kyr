@@ -1,7 +1,6 @@
 Module figments "Figments: illusions, by the senses they fool" {
   // An illusion as the SRD makes one (OR-8585; the lead's research of 14 December,
-  // doc/design/research-2026-12-14-light-sound.md (archived: docs-prune-2026-12-28)): a thing that fools the senses it
-  // was made for and no other. Ghost
+  // doc/design/research-2026-12-14-light-sound.md (archived: docs-prune-2026-12-28)): a thing that fools the senses it was made for and no other. Ghost
   // sound fools hearing alone, silent image sight alone, minor image both, major image every sense; the Hologram
   // Mage's simulacrum is the ladder's top (OR-8573). Tried by a way whose sense it does not fool (probing's looking, listening, prodding and
   // pushing), it is seen through, as the SRD's illusions are by whoever interacts with them, and stays so.

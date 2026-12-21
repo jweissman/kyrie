@@ -1,5 +1,4 @@
-// The Late Thunder, played by the labels a player sees
-// (doc/design/direction-2026-12-01-authoring.md (archived: docs-prune-2026-12-28), "Specs that
+// The Late Thunder, played by the labels a player sees (doc/design/direction-2026-12-01-authoring.md (archived: docs-prune-2026-12-28), "Specs that
 // belong to their adventure"): a thunder eleven years late walks down the Long Field and reaches Brattle green on the
 // third evening. Each ending is a spec of its own. Its walks are specs/walks.json. Ported from the branch's
 // test/latethunder.test.ts.

@@ -9,8 +9,7 @@ Module undercroft "Shut in under the shrine" {
   Entity fellow: group "your fellow".
 
   // What it is, in the order a life meets it (the owner, 28 November: "you begin in the dark … the world takes shape";
-  // doc/design/direction-2026-11-28-openings.md (archived: docs-prune-2026-12-28)): the dark, heard and felt; then by a
-  // light, five things in one low
+  // doc/design/direction-2026-11-28-openings.md (archived: docs-prune-2026-12-28)): the dark, heard and felt; then by a light, five things in one low
   // room, one for each promise: the rat (to fight), the coin (to take), the words on the wall (to read), the trapdoor
   // (the way out) and the orrery (strange); the fellow beside you; the way through the far wall, into the barrow;
   // and the chain: a fight there pays and gives the gear's mark, the mark makes the undertaking, and the gear set back

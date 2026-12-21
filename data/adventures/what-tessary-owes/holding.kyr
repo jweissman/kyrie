@@ -2,8 +2,7 @@ Module tessary "What Tessary Owes" {
   // ── The Holding ───────────────────────────────────────────────────────────────────────────────────────────────────
   // Where pledged things are kept against their promises, and forfeit things for ever: beyond the Balance, a white
   // floor under no sky. Everything here has a tag. (A contribution to Imbar's cosmology for canon review: the Kept's
-  // tradition, not a narrator's fact. See
-  // doc/adventures/what-tessary-owes/03-revised-design.md (archived: docs-prune-2026-12-28).)
+  // tradition, not a narrator's fact. See doc/adventures/what-tessary-owes/03-revised-design.md (archived: docs-prune-2026-12-28).)
   Place holding_plane "the Holding" is plane.
   Place white_floor "the white floor" is region within holding_plane.
   Place holding "the Holding" is site within white_floor at 0, 0.

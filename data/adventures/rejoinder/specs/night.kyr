@@ -1,5 +1,4 @@
-// Rejoinder, played by the labels a player sees
-// (doc/design/direction-2026-12-01-authoring.md (archived: docs-prune-2026-12-28), "Specs that belong to
+// Rejoinder, played by the labels a player sees (doc/design/direction-2026-12-01-authoring.md (archived: docs-prune-2026-12-28), "Specs that belong to
 // their adventure"): the night the Reply gives back the year. Its walks are specs/walks.json. Ported from
 // test/rejoinder.test.ts.
 Module rejoinder_night "Rejoinder, Return Night" {

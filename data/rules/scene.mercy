@@ -1,5 +1,4 @@
-// The scene script's acts (Mercy phrases:
-// doc/design/direction-2026-12-01-authoring.md (archived: docs-prune-2026-12-28), OR-5630). Each is what an
+// The scene script's acts (Mercy phrases: doc/design/direction-2026-12-01-authoring.md (archived: docs-prune-2026-12-28), OR-5630). Each is what an
 // author writes in parentheses in a .scene, and what it does in World Kyr: an interstitial is always an act, never
 // flavour (prose belongs in *…*). The first phrase whose reading the words are is the one used, so a narrower reading
 // stands before a wider one. `who` is whoever acts (the actor of a choice, the company in an event) and `here` where
