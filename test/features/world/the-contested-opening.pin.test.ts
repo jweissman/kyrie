@@ -449,7 +449,7 @@ describe('the contested opening, the oubliette under the mill', () => {
       while (watch(j) < 24) { await j.play('Wait an hour'); }
       expect(j.holds('dead', 'oubliette__miller')).toBe(true);
       expect(holds(j)).toBe(true);
-      expect(j.holds('knows', 'oubliette__wenna', 'oubliette__hanged')).toBe(true);
+      expect(j.holds('toldBy', 'party', 'oubliette__wenna', 'oubliette__hanged')).toBe(true);
       expect(j.holds('travelsWith', 'oubliette__wenna', 'party')).toBe(false);
       expect(j.holds('knows', 'party', 'oubliette__hanged')).toBe(true);
     }, 60000);

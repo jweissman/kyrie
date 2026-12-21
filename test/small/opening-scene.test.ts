@@ -6,7 +6,7 @@ import { StockOpenings } from '../../src/world/stock-openings';
 import { Tiny } from '../support/tiny';
 import { WhyCommand } from '../../src/cli/why-command';
 import { SceneLint } from '../../src/cli/scene-lint';
-import { DeclaredLines, SceneModules, World, ModuleWriter, WorldReceipts } from 'kyr-lang';
+import { EngineOwned, DeclaredLines, SceneModules, World, ModuleWriter, WorldReceipts } from 'kyr-lang';
 
 // An opening written as a scene script (OR-7825, the adit, Under the fall; OR-9162, its script alone): read as one
 // module, the script lowered, the template's slots ({town}) left for the world to fill.
@@ -22,6 +22,11 @@ describe('an opening in scene form', () => {
     expect(census.privateRequirements).toEqual([]);
     expect(census.privateWrites).toEqual([]);
     expect(census.privateState).toEqual([]);
+    const illegal = mill.rules!.flatMap(r => r.effects.filter(c => EngineOwned.rules.has(c.call.name))
+      .map(c => [r.id, c.call.name]));
+    expect(illegal).toEqual([]);
+    expect(mill.rules!.find(r => r.id === 'noon_wenna_looks_up_the_river')).toMatchObject({
+      teaches: 'hanged', by: 'wenna' });
     const recalls = mill.actions.filter(a => a.recalls);
     expect(recalls.length).toBeGreaterThanOrEqual(13);
     for (const a of recalls) {
@@ -136,7 +141,7 @@ describe('an opening in scene form', () => {
     // the glossary's words, the reason known from the start a front-matter form (known:), whoever joins let go from
     // where they stood by the act that joins them, and the pit's bed made by the day going on.
     expect(source).toContain('Assert witnessed(kell, threat).');
-    expect(source).toContain('Assert knows(wenna, hanged).');
+    expect(source).toContain('toldBy(party, wenna, hanged)');
     expect(readFileSync('data/openings/oubliette/opening.scene', 'utf8')).not.toMatch(/^flags:/m);
     expect(source).toContain('Objective o_pit when (state(pitgrate, raised)) and (not been(party, cellar)) toward cellar ');
     expect(source).toMatch(new RegExp(String.raw`Rule noon_hangs when \(day\(clock\) > 1 or hour\(clock\) >= 12\) .* `

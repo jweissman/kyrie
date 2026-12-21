@@ -107,7 +107,7 @@ Aled is dead: memberOf(?m, miller) and slain(?m)
 you yielded in the yard: yielded(you, captain) or yielded(you, riders)
 you are in the yard: at(you, yard)
 Wenna is willing: willing(wenna, you)
-Wenna knows Aled hanged: knows(wenna, hanged)
+Wenna told you Aled hanged: toldBy(you, wenna, hanged)
 the rats are down: not able(rats)
 the rats are routed: routed(rats)
 the rats have given up: yielded(rats, you)
@@ -173,7 +173,6 @@ Morrow is beaten: not holds(captain, yard) and not at(riders, yard) and not at(c
 Morrow rides away paid: handed(tollsack, captain) and not holds(captain, yard) and not at(captain, yard) and not at(riders, yard)
 the mill is won back: knows(you, freed_mill)
 Aled stays at his mill: not travelsWith(miller, you) and grateful(miller, you) and at(miller, yard)
-Wenna turns her back on you: not travelsWith(wenna, you) and knows(wenna, hanged) and at(wenna, yard)
 the mill holds you: contested(pit) or contested(cellar) or contested(yard)
 the mill lets you go: not contested(pit) and not contested(cellar) and not contested(yard)
 Aled is still bound: not freedBy(miller, you)
@@ -331,7 +330,7 @@ WENNA HALE: Wenna Hale, the miller's daughter, thrown into the wet pen for spitt
     a human warrior, with a handaxe; she; peaceable, grim
     joins: Wenna wrings the race-water out of her hair and takes a handaxe from the wall.
     seen when you can see and Wenna is in the pit and not Wenna is willing and you are without Wenna: Wenna Hale stands to her waist in black water behind the grille, her arms wrapped round her.
-    seen bitter when Wenna knows Aled hanged: Wenna Hale sits under the wheel and will not look at you.
+    seen bitter when Wenna told you Aled hanged and you slipped out: Wenna Hale sits under the wheel and will not look at you.
 ALED HALE: Aled Hale, the miller at the ford (in the cellar)
     a human warrior, with a light flail; he; peaceable, stoic
     seen when Aled is still bound and Aled is roped in the cellar: Aled Hale is roped to his own wheel-shaft.
@@ -633,7 +632,7 @@ SCENE AS THE DAY GOES ON
     WENNA. Noon.
     *Wenna looks up the river toward the mill.*
     WENNA. He's on the rope now. And I ran with you.
-    *She goes back up the ford road alone.* (Wenna turns her back on you)
+    *She goes back up the ford road alone.* (Wenna stays to bury him)
 ---
 EVENT thrown_out when you yielded in the yard and Morrow holds the mill and you are in the yard and you are still on your feet and you are not caged
 *Morrow's men drag you back down the steps and drop you through the grate. The bolt shoots home over your head.*
