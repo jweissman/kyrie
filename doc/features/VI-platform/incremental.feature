@@ -1103,6 +1103,16 @@ Feature: Incremental computation
       test/screen-oracle passed. All 53 golden walk and 1857 continuity perceptions agreed.
       The subsequent quality gate failed on the old ladder lead. Its replacement passed both gold
       walks in job 156826888393. The full quality gate needs its own reading.
+    Note: r5, hosted run 50824044719, job 156853792944. The town and lodging searches now wait for an
+      empty selection. test/small/gold-out-townward records zero fallback searches on the way down, previously
+      two town searches. The company’s ways from a place are kept by actor, place and their world reads.
+      test/small/tower-foot-means compares a cold reading across a wait and a rope purchase. The stair opens
+      at purchase. The screen oracle passed. The golden walk and continuity census agreed on 1,915 perceptions.
+      In order before, after, after, before, the 50 still turns averaged 1.12, 0, 0, 0.75 ms looking for the
+      town and 0.34, 0.28, 0.29, 0.33 ms in KnownWays.stand. Glance.of averaged 12.94, 12.19, 10.52, 11.61 ms.
+      Still-turn medians were 70.2, 70.3, 65.9, 68.4 ms. The local saving repeated. Whole-turn timings overlap.
+      The quality gate passed with decision, still-turn and leg medians of 19, 71 and 26.7 ms. All three
+      targets remain unmet. The gate also passed on the ladder repair alone (50819436391).
     When: M22-beta, Instruments
 
   @OR-10282 @P2 @requirement
