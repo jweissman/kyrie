@@ -115,7 +115,8 @@ score beside many untold outcomes) is sent back to the judge.
 is good with a named flaw. 2 is mixed: it worked, but the player put up with it. 1 is poor, or capped. 0 is absent or
 blocked. With no complaint and nothing remarkable, a criterion scores 2, not 3.
 
-**5. Calibration.** The owner's own plays are the calibration set (doc/cold-play/calibration/). Before a version-2
+**5. Calibration.** The owner's own plays are the calibration set
+(doc/cold-play/calibration/ (archived: docs-prune-2026-12-28)). Before a version-2
 round counts, the judge scores each calibration play from the owner's words. The rubric is sound only if those score
 where the owner placed them: the play of 9 December ("not quite a game yet") under 50. A judge whose calibration
 scores land elsewhere is re-briefed, and the version is not used until it agrees.

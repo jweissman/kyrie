@@ -23,5 +23,6 @@ is that world's way in until the guide has one of its own that no world needs.
 
 - [The manual](../manual/index.md): every construct, with the friction that shaped it.
 - [The reference](../reference/index.md): what a module means, and the languages beside Kyr.
-- Westernesse's own authoring notes stay with the setting: [doc/authoring](../../../../doc/authoring/README.md) (the
+- Westernesse's own authoring notes stay with the setting: doc/authoring
+  (doc/authoring/README.md (archived: docs-prune-2026-12-28)) (the
   author's checklist, how the page's words should read, corpus friction, the teleplay and radio tools).

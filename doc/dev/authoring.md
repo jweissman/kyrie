@@ -199,7 +199,8 @@ and Atlas colours are inferred from what an act does (teaches, gives, opens a wa
 ## 4. The scene script dialect
 
 A scene script (`.scene`) is written to be read aloud like a screenplay and lowers to ordinary Kyr, one line to one
-declaration. The line-by-line guide is [script-dialect.md](../authoring/script-dialect.md); the reference is
+declaration. The line-by-line guide is doc/authoring/script-dialect.md (archived: docs-prune-2026-12-28); the reference
+is
 `data/openings/oubliette/opening.scene`, which uses every form. Its parts, in order:
 
 1. **Front matter** between `---` lines: `id`, `title`, `description`, `cast: id (Name), …`, `things: id (name), …`,
@@ -292,7 +293,8 @@ placement won.
 **Shape a situation as a knot.** The owner's direction for openings and situations (OR-8733): at least three things
 to do to resolve it; a way to talk, a way to fight, a way to trick or pay; each a change the world keeps. The
 oubliette, the hole (`data/situations/hole/situation.kyr`), the ravine and the undercroft are worked examples. Avoid
-the stale forms in [friction.md](../authoring/friction.md): a hearing as the default crux, a payer-and-payout ending,
+the stale forms in doc/authoring/friction.md (archived: docs-prune-2026-12-28): a hearing as the default crux, a
+payer-and-payout ending,
 an aftermath only told, a problem that waits politely forever.
 
 ## 6. Talk
@@ -326,7 +328,8 @@ topics alone and their leave-taking. Long answers are said three things a turn, 
 - **Experience.** A skill check in conversation earns experience (compactification).
 
 The dialogue should be drama, not an information desk: start in the middle, in speech
-([narrative.md](../authoring/narrative.md), "What people say" in [plain-prose.md](../authoring/plain-prose.md)).
+(doc/authoring/narrative.md (archived: docs-prune-2026-12-28), "What people say" in
+[plain-prose.md](../authoring/plain-prose.md)).
 
 ## 7. Generation and placement
 
@@ -390,11 +393,13 @@ tables, and state what they `provides` and `claims`. **Adventures** are installe
 
 ## 8. Voice and prose
 
-Where text lives and how a line is chosen is in [narrative.md](../authoring/narrative.md): place and thing text in
+Where text lives and how a line is chosen is in doc/authoring/narrative.md (archived: docs-prune-2026-12-28): place and
+thing text in
 Kyr beside what it describes; what anyone might say at a happening in `data/voice/*.json`, chosen by the most specific
 `when` (bond, manner, species, time, land…) and a hash of the moment, so the same moment always reads the same.
 
-The rules, in short ([plain-prose.md](../authoring/plain-prose.md), [narratology.md](../authoring/narratology.md)):
+The rules, in short ([plain-prose.md](../authoring/plain-prose.md),
+doc/authoring/narratology.md (archived: docs-prune-2026-12-28)):
 
 - Ordinary events (an act's result, a journey, a generated description, a greeting) get plain, exact, literal English:
   who does what to what, and what comes of it. No simile or wry aside on an ordinary event; no invented detail to
@@ -403,7 +408,7 @@ The rules, in short ([plain-prose.md](../authoring/plain-prose.md), [narratology
 - Empty words are an obstacle. Avoid "X, and Y, and Z" chains, "someone/something", and the "as if" tic.
 - A turn says at most three things: an act, a speech, one sensed event.
 - Read it aloud. `bun scripts/teleplay.ts` and `bun scripts/radio.ts` turn a play into a script and audio
-  ([doc/authoring/README.md](../authoring/README.md)).
+  (doc/authoring/README.md (archived: docs-prune-2026-12-28)).
 
 What holds it, in `test/small/`:
 
@@ -636,10 +641,12 @@ These notes stay as they are; this list says where they differ from the code tod
   has no `openings/`, `origins/`, `goings-on/`, `adventures/`, `voice/` or `paintings/` rows, and the text still names
   `regions/` and `institutions/`, which no longer exist. Its `scenarios/` row is today's placement records, which
   clash with the planned `scenarios/` of stories.
-- [doc/authoring/README.md](../authoring/README.md): says the trail is "ten pages" while the pages say "page n of 9".
+- doc/authoring/README.md (archived: docs-prune-2026-12-28): says the trail is "ten pages" while the pages say "page n
+  of 9".
   Its commands were run on `fbf38d58` (6 November); `bun run author`, the corpus budget, scene play and `inspect --why
   command|process` came after.
-- [script-dialect.md](../authoring/script-dialect.md): it does not cover `## Stakes`, `## Aims`, the front matter's
+- doc/authoring/script-dialect.md (archived: docs-prune-2026-12-28): it does not cover `## Stakes`, `## Aims`, the front
+  matter's
   `things:`, `facts:`, `flags:`, `bound:` and `known:`, talk pages with `> [once]` topics and `(learn …)`, or `PERSON`
   heads (`data/goings-on/factors/cavel.scene`). §4 above covers them.
 - [first-encounter.md](../../packages/kyr-lang/doc/user-guide/introduction/first-encounter.md): its "known limit" (a

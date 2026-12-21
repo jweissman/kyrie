@@ -171,7 +171,8 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
 
   @OR-8170 @P1 @requirement
   Scenario: The first expedition makes the second: a choice in town changes the preparation, the preparation the trip
-    Wanted: Conversion, the missing proof of the owner's open-ended cold play (doc/reviews/2026-12-08-open-ended-playthrough.md,
+    Wanted: Conversion, the missing proof of the owner's open-ended cold play
+      (doc/reviews/2026-12-08-open-ended-playthrough.md (archived: docs-prune-2026-12-28),
       Copilot, careful cold play, 8 December): coin appeared but no purchase changed an expedition's outcome. From
       Elara's house in Broadbourne: Petronel's five-coin map reveals a way or a warning that changes the woundwort
       trip; the woundwort brought home changes Elara's, a companion's or a patient's situation at once; success in the

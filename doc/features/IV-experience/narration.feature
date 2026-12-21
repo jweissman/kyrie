@@ -60,7 +60,8 @@ Feature: Narration
       (a) authored text refers to entities and their states rather than restating them, the compiler checking a state
       word against the fact it names; (b) a said-vs-held census in the continuity census (a told count against the
       group's size; a concrete noun said with no entity to take or look at), its baseline written and held to fall;
-      (c) paintings chosen by asset metadata (OR-442) | doc/architecture/defects-by-cause-2026-11-25.md §2 (cause D),
+      (c) paintings chosen by asset metadata (OR-442) |
+      doc/architecture/defects-by-cause-2026-11-25.md (archived: docs-prune-2026-12-28) §2 (cause D),
       §3 recommendation 3, §5
     Status: open (25 Nov)
     When: M22-beta, prose, trust
@@ -86,7 +87,8 @@ Feature: Narration
       consequences (persistence, causal degree, threads, unique identities, changed possibilities), never by their
       adjectives; a checked rhetorical plan before sentences; a source's knowledge horizon, so that no account
       narrates what its source could not know; returning threads re-anchored by their last consequential state | a
-      review shared by the owner, 29 November (doc/reviews/high-fantasy-chronicle-2026-11-28.md)
+      review shared by the owner, 29 November
+      (doc/reviews/high-fantasy-chronicle-2026-11-28.md (archived: docs-prune-2026-12-28))
     Status: open (29 Nov)
     How: a direction, after the causal event ledger (OR-2330); its proof the brothers' writing told six ways from one
       settled event graph (OR-2334: the scene, an artifact history, a town annal, the shrine's account, the opposing

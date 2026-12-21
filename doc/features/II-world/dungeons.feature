@@ -237,7 +237,7 @@ Feature: Dungeons and sites
     How: a direction: the first proof of OR-2330 to OR-2333 in the reference game **29 Nov, the chronicle review:**
       its acceptance gains the six accounts from one settled event graph, every factual sentence supported by state,
       event or attributed belief, and the history leaving a present playable consequence
-      (doc/reviews/high-fantasy-chronicle-2026-11-28.md §7)
+      (doc/reviews/high-fantasy-chronicle-2026-11-28.md (archived: docs-prune-2026-12-28) §7)
     When: M22-gamma, Game
 
   @OR-1214 @P3 @direction

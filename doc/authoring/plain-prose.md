@@ -45,12 +45,14 @@ What this means for a writer of Kyr, a table or an engine string:
    the ordinary prose (the shared rules, the voice tables, the generation tables and templates, the origins); an
    authored adventure is its author's.
 7. **Read it aloud.** Mechanical checks cannot judge cadence, diction, emphasis or sound. The passages met most often
-   are read aloud by the owner and kept as a reference corpus ([prose-comparison.md](prose-comparison.md)); an editor
+   are read aloud by the owner and kept as a reference corpus
+   (doc/authoring/prose-comparison.md (archived: docs-prune-2026-12-28)); an editor
    does not polish an approved passage again.
 
 ## What it supersedes in narratology.md
 
-[narratology.md](narratology.md) (7 November) stays the rule for the order and limits of a place's description. Its
+doc/authoring/narratology.md (archived: docs-prune-2026-12-28) (7 November) stays the rule for the order and limits of a
+place's description. Its
 note of 17 November marks what this page supersedes:
 
 - **"The senses first ... the light, the ground underfoot, the shape of the space, the noise in it, the smell of its
@@ -116,7 +118,7 @@ The editorial guidance was right more often than not. It was not what decided wh
   given a mind, the narrator winking), each with its evidence, for an editor to read. Not failures, and no ordinary
   word is listed for one bad sentence.
 - **The first hour's commonest passages rewritten plainly**, facts and consequences unchanged; the before and after
-  of each, with the reason, in [prose-comparison.md](prose-comparison.md).
+  of each, with the reason, in doc/authoring/prose-comparison.md (archived: docs-prune-2026-12-28).
 - **A reference corpus awaiting the owner's reading**: the passages a first hour meets most, listed in
   prose-comparison.md. Once the owner has read them aloud and approved them, they are not polished again without the
   owner's word; the lint keeps their banned expressions out, and a change to one is said in its commit.

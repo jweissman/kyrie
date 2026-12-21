@@ -103,7 +103,7 @@ export class SettlementWriter {
       ...has.taproom ? [this.observe(`${s.id}_tap`, `${s.id}_taproom`, { aspect: 'fixture',
         when: 'true', text: SettlementScenes.taproom(region, i) })] : [],
       // Why the place is there is history: it goes in the company's notes on first seeing the place, not in what is
-      // seen there (doc/authoring/narratology.md).
+      // seen there (doc/authoring/narratology.md (archived: docs-prune-2026-12-28)).
       ...this.group('why', { t: s.id, why: q(`${f.why} ${this.oldest(region, s)}`.trim()) }),
       ...SettlementScenes.life(region, i) ? [this.observe(`${s.id}_life`, `${s.id}_green`, { aspect: 'ambience',
         when: 'not dark()', text: SettlementScenes.life(region, i)! })] : [],

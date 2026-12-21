@@ -85,7 +85,8 @@ export class RegionGeography {
   }
   // Where a settlement lies, as it is seen from its heart, told with its description so that the land is met before
   // it is crossed: the river going by below its houses, the lake beyond its roofs, the fells behind; not when it grew
-  // up (doc/authoring/narratology.md). What the scene has said already (a ford's river, a harbour's water) is not
+  // up (doc/authoring/narratology.md (archived: docs-prune-2026-12-28)). What the scene has said already (a ford's
+  // river, a harbour's water) is not
   // said again.
   static placement(region: Region, i: number, shore = true, said = ''): string {
     const atlas = this.atlas(region), seat = atlas.seats[i], s = region.settlements[i];

@@ -82,7 +82,8 @@ Feature: The Atlas: marks and their witnesses
   @AT-10 @P1 @direction
   Scenario: The opportunity architecture's M23 part (AT-07 split, 19 November
     Wanted: The opportunity architecture's M23 part (AT-07 split, 19 November;
-      doc/architecture/reviews/opportunity-architecture-2026-11-19.md §5 steps 5 to 7): the Offering tree in place of
+      doc/architecture/reviews/opportunity-architecture-2026-11-19.md (archived: docs-prune-2026-12-28) §5 steps 5 to
+      7): the Offering tree in place of
       Doable, paging and grouping in the engine, bounded reachability behind a Known facade, `kyrie inspect --why
       indicator`
     Status: open (19 Nov)
@@ -136,7 +137,7 @@ Feature: The Atlas: marks and their witnesses
       undertakings' guidance, the character and the pack. Each slice done when its APIs take no Campaign, its
       noninterference case passes and the door's census (test/small/knowledge-door) falls; OR-560 is the census's
       count, this the boundary | platform-separation.md, the fifth review, step 6;
-      doc/architecture/defects-by-cause-2026-11-25.md §2 (cause M), §5
+      doc/architecture/defects-by-cause-2026-11-25.md (archived: docs-prune-2026-12-28) §2 (cause M), §5
     Status: open (25 Nov)
     When: M22-beta, atlas, trust
 
