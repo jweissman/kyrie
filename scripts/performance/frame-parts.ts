@@ -27,7 +27,7 @@ type Method = (...args: unknown[]) => unknown;
 const parts = ['screen', 'playerFrame', 'choiceRows', 'frameRows', 'keptParts', 'glanceRouting', 'fightHelp', 'dangerSense',
   'dangerSimulation', 'observe', 'withheld', 'choiceGrouping', 'townPlan', 'services', 'quarters', 'itineraries',
   'fees', 'prices', 'agency', 'revisionCheck', 'perceive', 'keptHolds', 'keptReads', 'worldAgrees'];
-class FrameParts {
+export class FrameParts {
   private static readonly samples = new Map(parts.map(name => [name, [] as Timing[]]));
   private static current = new Map<string, Timing>();
   private static measure(owner: object, method: string, part: string) {
@@ -53,7 +53,7 @@ class FrameParts {
   private static at(part: string, q: number): number {
     return Math.round(10 * this.quantile(this.samples.get(part)!.map(x => x.ms), q)) / 10;
   }
-  static async run() {
+  static instrument() {
     this.measure(ScreenModel, 'built', 'screen');
     this.measure(PlayerFrame, 'of', 'playerFrame');
     this.measure(PlayerView, 'choices', 'choiceRows');
@@ -79,6 +79,13 @@ class FrameParts {
     this.measure(ScreenPrices, 'fees', 'fees');
     this.measure(ScreenPrices, 'items', 'prices');
     this.measure(Agency, 'explain', 'agency');
+  }
+  static begin() { this.current.clear(); }
+  static parts() {
+    return Object.fromEntries([...this.current].map(([name,t])=>[name,[Math.round(t.ms*10)/10,t.calls]]));
+  }
+  static async run() {
+    this.instrument();
     const { journey } = await PlayTool.start(PlayTool.parse(GoldenWalk.args()));
     const runner = new Runner(journey.session);
     runner.said();

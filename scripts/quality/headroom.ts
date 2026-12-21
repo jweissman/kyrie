@@ -1,3 +1,4 @@
+import { FrameParts } from '../performance/frame-parts';
 import { Costs } from '../../src/costs';
 import { heapStats } from 'bun:jsc';
 import { Caches } from 'kyr-lang';
@@ -26,6 +27,7 @@ export class Headroom {
       const copy = Journey.of(j.session.copy());
       const act = copy.choices().find(c => c.command === command);
       if (!act) { throw new Error(`The company can no longer choose ${command}`); }
+      FrameParts.begin();
       const mark = Costs.mark(), t = performance.now();
       await copy.offer(act);
       const offered = performance.now();
@@ -33,7 +35,7 @@ export class Headroom {
       const end = performance.now();
       if (i) {
         times.push(end - t);
-        samples.push({ elapsed: end-t, offerMs: offered-t, choicesMs: end-offered, stages: Costs.said(Costs.since(mark)) });
+        samples.push({ elapsed: end-t, offerMs: offered-t, choicesMs: end-offered, stages: Costs.said(Costs.since(mark)), parts: FrameParts.parts() });
       }
     }
     console.log('DECISION', JSON.stringify(samples.sort((a,b)=>a.elapsed-b.elapsed)[3]));
@@ -50,6 +52,7 @@ export class Headroom {
       Object.assign(files, head.files);
       requests.push(AdventureHeads.request(country, head.bundle));
     }
+    FrameParts.instrument();
     const source = new OverlayBundleSource(base, files);
     console.log('HEADROOM', JSON.stringify({ seed, startMs: Math.round(started - t), startBytes,
       sourceMs: Math.round(performance.now() - begin), available: requests.length }));
@@ -64,7 +67,7 @@ export class Headroom {
         joined += performance.now() - at;
         if ([1,10,30,59].includes(i)) { console.log('INSTALL', i, Costs.said(Costs.since(start))); }
       }
-      if (![0, 10, 30, requests.length].includes(i)) { continue; }
+      if (![0, requests.length].includes(i)) { continue; }
       const at = performance.now();
       c.refreshProjection();
       const projectionMs = Math.round(performance.now() - at), decisionMs = await this.decision(journey, command);
