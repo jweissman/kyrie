@@ -8,7 +8,7 @@ import { Agency } from './agency';
 import { ActionTime } from './action-time'; import { EventDelta } from './event-delta';
 import { CreatureFacts } from './creature-facts';
 import { Planner } from './planner';
-import { ModuleWriter, World, KeyedReads, Reads, WorldReads, EndingOrder, type Call, type Change,
+import { ModuleWriter, World, KeyedReads, Reads, WorldReads, type Call, type Change,
   type Module, type Operator, type Predicate, type WorldRule, type WorldState, KyrObservations } from 'kyr-lang';
 import { Anchoring } from './anchoring';
 import { Journey } from './journey';
@@ -367,15 +367,14 @@ export class CampaignTick {
       // The world itself is kept, not a copy of its facts, which the next reading of the world would build again
       // from every fact (Mission 15's profile: most of a command's time in a country of several regions).
       host.commitWorld(next);
-      CampaignTick.witness?.(Object.keys(binding).length ? `${rule.id}@${Object.values(binding).join(',')}` : rule.id,
-        next.changes(prior));
+      if (!rule.say && !CampaignTick.witness) { continue; }
+      // Each binding has its own identity for the trace and for whoever hears the rule.
+      const instance = Object.keys(binding).length ? `${rule.id}@${Object.values(binding).join(',')}` : rule.id;
+      CampaignTick.witness?.(instance, next.changes(prior));
       if (rule.say && this.heard(host, rule, [began, prior, next], binding)) {
-        // One told for each binding it fires for (each member polled), as an observation near a variable is seen once
-        // for each thing it is near: an instance's id is its rule's and the binding's (aye@roll).
-        const instance = Object.keys(binding).length ? `${rule.id}@${Object.values(binding).join(',')}` : rule.id;
         // An ending is told with any other that held where it was reached, as it was, for the journeys to warn of.
-        const rivals = EndingOrder.rivals(host.module, rule, prior), say = this.telling(host, rule, instance);
-        happenings.push(Happenings.heard(instance, say, rule.lines, { next, binding, rivals }));
+        happenings.push(Happenings.heard(instance, this.telling(host, rule, instance), rule,
+          { prior, next, effects, player: host.playerActor, binding }));
       }
     }
   }

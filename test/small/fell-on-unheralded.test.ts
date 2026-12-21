@@ -9,7 +9,7 @@ import type { CampaignEvent } from '../../src/campaign/campaign-types';
 // onslaught ("Morrow comes at you across the cobbles") was told over the cellar the company had fled down to, no
 // fight following it. The fight's page says how it began. The line had been looked for by the band's name, and
 // Morrow's own words name him without his role ("Captain Morrow"), so it was neither found nor let go: it is found
-// now by the words' own entity, as the rule said them (temper_closes@band,company,its onslaught).
+// by the rule's actual assertion of assails, regardless of binding order or how the band is named.
 const yard = `
   Place yard "the yard" is room at 0, 0 outdoors.
   Person sentry "Captain Rook, a sentry" at yard { Role "a sentry". Ancestry human. Calling warrior. Level 1.
@@ -22,10 +22,11 @@ describe('a band the company fell on', () => {
   it('is not told to come at it, whatever its words name it', async () => {
     const t = await Tiny.start(yard, { horizon: ['inhabitants', 'canon'],
       party: [{ name: 'Odile', raceId: 'human', classId: 'warrior' }] });
-    const c = t.campaign, words = c.world.related('onslaught', 't__sentry')[0]!.args[1]!;
-    const said = { id: `temper_closes@t__sentry,party,${words}`, text: comes, kind: 'event' as const };
-    // Found by its words, where the name without its role had found nothing ("Captain Rook comes at you!").
-    expect(Engagement.announced(c, 't__sentry', [said])).toBe(comes);
+    const c = t.campaign;
+    const said = { id: 'a_charge', text: comes, kind: 'event' as const, assailants: ['t__sentry'] };
+    const rumor = { text: 'Captain Rook watches the ford.', assailants: ['another'] };
+    expect(Engagement.announced(c, 't__sentry', [rumor, said])).toBe(comes);
+    expect(Engagement.announced(c, 't__sentry', [rumor])).toBe('Captain Rook comes at you!');
     // The company's own attack, its warning run out in the same command: the onslaught is no line of it.
     const attack = { action: 'attack(party,t__sentry,t__yard)', result: 'success', combat: [{ type: 'end' }],
       perceptions: [said, { id: 'yard_1', text: 'The yard is swept.', kind: 'observation' }] } as unknown as CampaignEvent;

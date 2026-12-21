@@ -32,6 +32,8 @@ describe('who comes at the company as something is done', () => {
     await t.perform('light_item(t__party_1__candle)');
     const said = (t.leaf.exchange?.lines ?? []).map(l => l.text);
     expect(t.campaign.history.at(-1)!.prelude?.response).toBe('Ama lights a candle. The barrow-king comes at you.');
+    const perceived = t.campaign.history.at(-1)!.prelude?.perceptions;
+    expect(perceived?.find(p => p.assailants?.includes('t__king'))?.text).toBe('The barrow-king comes at you.');
     expect(said[0]).toBe('Ama lights a candle. The barrow-king comes at you.');
     expect(said.filter(l => l.includes('comes at you'))).toHaveLength(1);
     expect(said.some(l => /^The fight is won\b/.test(l))).toBe(true);

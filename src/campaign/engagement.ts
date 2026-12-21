@@ -50,23 +50,8 @@ export class Engagement {
   }
   // How the company learns it is set upon: in the assailant's own words, if they were just told ("The Wet comes down
   // the gallery at you"), or plainly.
-  // Its own coming said by a rule first, by the words it was given (OR-10024: "Morrow comes at you across the cobbles"
-  // names Captain Morrow without his role, and the company that ran from him was told it in the cellar).
-  static announced(host: TickHost, foe: string, told: { text: string; id?: string }[]): string {
-    const name = (host.world.module.entities.find(e => e.id === foe)?.name ?? foe).split(', ')[0]!.toLowerCase();
-    return this.onslaught(host, foe, told)?.text ?? told.find(h => h.text.toLowerCase().includes(name))?.text
-      ?? this.told(host, foe);
-  }
-  // A foe's onslaught as a rule said it (temper_closes@foe,party,its onslaught's words): by the words' entity.
-  static onslaught<T extends { text: string; id?: string }>(host: TickHost, foe: string, told: readonly T[]):
-    T | undefined {
-    const world = host.world;
-    if (!world.relates('onslaught')) { return undefined; }
-    const own = new Set(world.related('onslaught', foe).map(r => r.args[1]!));
-    return told.find(t => {
-      const args = /^temper_\w+@(.+)$/.exec(t.id ?? '')?.[1]?.split(',') ?? [];
-      return args[0] === foe && args.some(a => own.has(a));
-    });
+  static announced(host: TickHost, foe: string, told: readonly { text: string; assailants?: string[] }[]): string {
+    return told.find(h => h.assailants?.includes(foe))?.text ?? this.told(host, foe);
   }
   // The company that fell on a band is not told that the band came at it: the fight's page says how it began ("You
   // fall on Captain Morrow"), and the band's own onslaught, said by its warning running out in the same command, had
@@ -75,7 +60,7 @@ export class Engagement {
     const event = result.kept, player = host.playerActor, op = event && host.operator(event.action);
     const foe = op?.bindings?.opponent;
     if (!event?.combat.length || !player || op?.schema !== 'attack' || op.bindings?.actor !== player || !foe) { return; }
-    const line = this.onslaught(host, foe, event.perceptions ?? []);
+    const line = event.perceptions?.find(p => p.assailants?.includes(foe));
     if (!line) { return; }
     const { response, ...rest } = event;
     result.keep({ ...rest, ...response && response !== line.text ? { response } : {},
@@ -145,7 +130,7 @@ export class Engagement {
     const { response, ...kept } = fight;
     const told: CampaignEvent = { ...kept, ...response && !gone.has(response) ? { response } : {},
       combat: [...first.combat, ...fight.combat],
-      perceptions: [...before, ...(fight.perceptions ?? []).filter(p => !gone.has(p.text))],
+      perceptions: [...before, ...(fight.perceptions ?? []).filter(p => !p.assailants?.some(f => others.includes(f)))],
       changes: EventDelta.joined(EventDelta.of(fight), after.delta(world)),
       prelude: { ...first.prelude ? this.onset(first.prelude, first, came)
         : { action: first.action, fought: first.combat.length, ...(first.response ? { response: first.response } : {}),
@@ -187,7 +172,7 @@ export class Engagement {
     host.commitWorld(after);
     const { response, ...rest } = event;
     result.keep({ ...rest, ...response && !gone.has(response) ? { response } : {},
-      perceptions: event.perceptions?.filter(p => !gone.has(p.text)),
+      perceptions: event.perceptions?.filter(p => !p.assailants?.some(f => foes.includes(f))),
       changes: EventDelta.joined(EventDelta.of(event), after.delta(world)), fledTo: back });
   }
   private static ran(event: CampaignEvent): boolean {
