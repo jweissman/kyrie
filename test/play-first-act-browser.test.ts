@@ -3,7 +3,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { Browser } from 'playwright-core';
+import type { Browser, BrowserContext } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 
@@ -31,6 +31,9 @@ class Timed {
     warm: boolean): Promise<Run> {
     const touch = size.width < 600;
     const context = await browser.newContext({ viewport: size, ...touch ? { hasTouch: true, isMobile: true } : {} });
+    try { return await this.visit(context, site, warm); } finally { await context.close(); }
+  }
+  static async visit(context: BrowserContext, site: string, warm: boolean): Promise<Run> {
     const page = await context.newPage(), began = Date.now();
     await page.goto(`file://${join(site, 'mono.html')}?render=painted`);
     await page.waitForSelector('[data-action="begin"]', { state: 'visible', timeout: 60000 });
@@ -56,7 +59,7 @@ class Timed {
     }));
     const engine = await page.evaluate(() => (window as unknown as { kyrieMono: { inspect(): { begun?: Record<string,
       number> } } }).kyrieMono.inspect().begun ?? {});
-    await context.close();
+    await page.close();
     return { titled, rolled, ...timed, engine };
   }
   static pct(xs: number[], p: number): number {
@@ -79,6 +82,21 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('Play to the first meaningful action
     browser = await MonoBrowser.launch();
   }, 300000);
   afterAll(async () => { await browser?.close(); await rm(site, { recursive: true, force: true }); });
+
+  // AX-04's returning reader opens the same file again in the same browser profile, presses Play
+  // immediately and starts a new life. Leave the title's pre-roll and a saved game's Continue out of it.
+  it('returns twice to the same file in one browser profile', async () => {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    try {
+      const first = await Timed.visit(context, site, false);
+      const returns = [await Timed.visit(context, site, false), await Timed.visit(context, site, false)];
+      console.log('PLAY RETURN 1280x800', JSON.stringify({ first, returns }));
+      for (const visit of [first, ...returns]) {
+        expect(visit.entered).toBeGreaterThan(0);
+        expect(visit.total).toBeLessThan(Timed.cold);
+      }
+    } finally { await context.close(); }
+  }, 300000);
 
   const cases = [[1280, 800, 'warm'], [390, 844, 'warm'], [1280, 800, 'cold'], [390, 844, 'cold']] as const;
   it.each(cases)('at %ix%i, %s', async (width, height, how) => {
