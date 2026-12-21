@@ -10,7 +10,8 @@ export interface Icon { sign: string; plain: string; said: string }
 // the tone's (the owner, 1 December: "the atlas indicator -- this is allowed to be a gradient, even a flowing one, on
 // every platform"): a client may draw the indicator a gradient of them; the one colour stays the tone.
 export interface Indicated { aspect?: Aspect; tone?: string; tones?: string[]; icons: Icon[]; detail: string[] }
-// How an opportunity stands, beside what kind it is (M22, doc/architecture/mission-22/indicator-appendix.md): the hue
+// How an opportunity stands, beside what kind it is (M22,
+// doc/architecture/mission-22/indicator-appendix.md (archived: docs-prune-2026-12-28)): the hue
 // says the kind; the condition is said by value and shape, never by another hue. From what the engine knows and the
 // company perceives, each a field it already gives: here and seen (present); perceived off along a way and not here
 // (afar: Promoted.afar, Glance.sensed); known only by word, never seen (heard: a map mark's state); a place with

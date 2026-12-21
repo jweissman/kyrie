@@ -12,7 +12,8 @@ import type { Defense } from '../src/rules/defenses';
 import { CombatTelling } from '../src/ui/combat-telling';
 import type { CombatEvent, Fighter } from '../src/model';
 
-// Spell resistance (doc/architecture/mission-22/srd-proving-cases.md, case 43; engine-pressure.md §4's resist
+// Spell resistance (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 43;
+// engine-pressure.md §4's resist
 // stage): a spell that allows it is checked once a casting against each creature with some, the caster's d20 and
 // casting level against it; a failure leaves that one untouched by every effect of the spell. A pixie's is 15.
 const c = new Content('spell-resistance');

@@ -10,7 +10,8 @@ import { isAbsolute, relative } from 'node:path';
 export interface Advance { step: string; watch: number; from: string; to: string; by: string }
 
 // `kyrie inspect --why process`: a Route, a Promise or an Occasion explained in the author's terms, from the record
-// its lowering kept (MT-30, doc/architecture/mission-22/semantic-tracing.md): what is happening, what phase it is in,
+// its lowering kept (MT-30, doc/architecture/mission-22/semantic-tracing.md (archived: docs-prune-2026-12-28)): what is
+// happening, what phase it is in,
 // why it advanced, what can affect it, what came of it. Names are the module's own, never the installation's
 // (decided(h_tables), not quittance__decided(quittance__h_tables)); its lowered rules only support a step.
 //   bin/kyrie inspect --why process <campaign.json> | --world <seed> <name> [step ...]

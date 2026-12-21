@@ -5,7 +5,8 @@ import { Effects } from '../src/effects';
 import { Fighting } from '../src/rules/fighting';
 import type { Fighter } from '../src/model';
 
-// Protection from Evil, the SRD's (doc/architecture/mission-22/srd-proving-cases.md, case 32): the caster or one ally
+// Protection from Evil, the SRD's (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28),
+// case 32): the caster or one ally
 // warded for a minute a level (ten rounds a casting level, case 46): two harder to hit by a deflection added to worn
 // armour, +2 to every save, proof
 // against charm; where Orsino's was three rounds of proof against charm and fear, half of necrotic harm and +2 to

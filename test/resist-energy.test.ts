@@ -9,7 +9,8 @@ import { DefenseTelling } from '../src/presentation/defense-telling';
 import { ModifierSet } from '../src/rules/modifiers';
 import type { CombatEvent, Fighter } from '../src/model';
 
-// Resist Energy against fire by the SRD's resolution (doc/architecture/mission-22/srd-proving-cases.md, case 38),
+// Resist Energy against fire by the SRD's resolution
+// (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 38),
 // Orsino's Resist Fire: second level, abjuration beside Life, on the caster or one ally, ten off each blow of fire for
 // the fight (a flat resistance: the `resist` modifier), the better of two such and never both; Orsino's half of fire's
 // harm for three rounds gone. Its play-identity test.

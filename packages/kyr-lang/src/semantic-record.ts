@@ -4,7 +4,8 @@ import type { Call, Change, Module, Predicate, Value } from './module';
 import type { Provenance } from './module-source';
 
 // A high-level declaration as the author wrote it, kept beside what it was lowered into (MT-30; the language review
-// of 20 November, §3.1, Phase A; doc/architecture/mission-22/semantic-tracing.md). Made by the lowering itself, so the
+// of 20 November, §3.1, Phase A; doc/architecture/mission-22/semantic-tracing.md (archived: docs-prune-2026-12-28)).
+// Made by the lowering itself, so the
 // two cannot disagree; read by the tools (inspect --why process, the compatibility snapshot), never by the runtime,
 // which runs the lowered rules as before. The compiler's output, never current truth: a save does not keep it.
 export type SemanticKind = 'route' | 'promise' | 'occasion' | 'situation' | 'staging' | 'expansion' | 'riddle';

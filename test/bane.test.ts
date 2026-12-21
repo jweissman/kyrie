@@ -7,7 +7,8 @@ import { Fighting } from '../src/rules/fighting';
 import { CombatTelling } from '../src/ui/combat-telling';
 import type { Fighter } from '../src/model';
 
-// Bane by the SRD's numbers (doc/architecture/mission-22/srd-proving-cases.md, case 39), Orsino's Mass Curse: first
+// Bane by the SRD's numbers (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case
+// 39), Orsino's Mass Curse: first
 // level, enchantment beside Death, every foe, a Will save to negate (the fear save, made with Wisdom) at case 7's
 // difficulty; whoever fails is baned for a minute a casting level (case 46): −1 to hit and −1 on saves against fear.
 // Orsino's −1 to

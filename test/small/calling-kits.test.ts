@@ -5,7 +5,8 @@ import { Canon } from '../../src/canon/canon';
 import { Content } from '../../src/content';
 import { Overlays } from '../../src/overlays';
 
-// The mundane item and kit seam (doc/architecture/mission-21/rules/proof-slices.md, step 7): every calling's first
+// The mundane item and kit seam (doc/architecture/mission-21/rules/proof-slices.md (archived: docs-prune-2026-12-28),
+// step 7): every calling's first
 // inventory, made by the ordinary creation path, holds exactly its kit (the calling's startingGear and the road's
 // candle), each a kind the item catalog has; the arms and armour beside it are drawn from the calling's own tables.
 // Before, the ranger's rations and the monk's alms bowl were dropped without a word (Overlays.classGear filtered them):

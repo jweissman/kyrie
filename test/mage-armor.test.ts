@@ -5,7 +5,8 @@ import { Effects } from '../src/effects';
 import { Fighting } from '../src/rules/fighting';
 import type { Fighter } from '../src/model';
 
-// Mage Armor by the SRD's resolution (doc/architecture/mission-22/srd-proving-cases.md, case 22, the owner's word of 18
+// Mage Armor by the SRD's resolution
+// (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 22, the owner's word of 18
 // November: option 2): on the caster or one ally, an armour of force as good as a mail coat (+4), which never adds to
 // armour worn; no temporary hit points; Orsino's school, abjuration, kept. Before, Orsino's on the caster alone, four
 // harder to hit over worn armour, and twenty hit points more. Its play-identity test.

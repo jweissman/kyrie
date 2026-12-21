@@ -5,7 +5,8 @@ import type { JourneyShot, Snapshot, StepShot, WorldShot } from '../../src/cli/c
 // The compatibility harness's kinds (MT-06), on snapshots shaped as scripts/compat.ts takes them: a wording change
 // (a voice line of data/voice/conditions.json) is presentation-only; faster roads (TR-03's RegionRoads.minutesPerHour
 // 30 to 20) move the world and name the replay step that no longer goes; a save that will not open breaks saves.
-// The runs on the pinned worlds themselves are in doc/architecture/mission-22/maturity-track.md, step 6.
+// The runs on the pinned worlds themselves are in
+// doc/architecture/mission-22/maturity-track.md (archived: docs-prune-2026-12-28), step 6.
 const world: WorldShot = { name: 'iscoed/weir', places: ['region__s1', 'region__s4', 'region__r1'],
   passages: { region__r1_out_s1: 'region__s1 - region__r1, 90 min', region__r1_out_s4: 'region__r1 - region__s4, 80 min' },
   people: { gate__reeve: 'gate__green' }, placements: { 'region:gate#gate': 'gatehouse=region__w2' } };

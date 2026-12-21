@@ -3,7 +3,8 @@ import { Battle } from '../src/arena';
 import { Content } from '../src/content';
 import type { CombatEvent, Fighter } from '../src/model';
 
-// Cause Fear, the SRD's (doc/architecture/mission-22/srd-proving-cases.md, case 20), and the partial save it runs by
+// Cause Fear, the SRD's (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 20),
+// and the partial save it runs by
 // (a save's lesser hold): one foe of five Hit Dice or fewer afraid three rounds, or one round if it saves. This spec is
 // its play-identity test.
 const c = new Content('dread');

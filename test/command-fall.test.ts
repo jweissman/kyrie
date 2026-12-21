@@ -3,7 +3,8 @@ import { Battle } from '../src/arena';
 import { Content } from '../src/content';
 import type { CombatEvent, Fighter } from '../src/model';
 
-// Command, the SRD's (doc/architecture/mission-22/srd-proving-cases.md, case 33): a first-level word of Law at one foe,
+// Command, the SRD's (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 33): a
+// first-level word of Law at one foe,
 // a Will save at case 7's difficulty, and whoever fails falls prone and loses a turn (the SRD's "Fall", for a round),
 // where Orsino's fifth-level Command made its foe flee the fight against a save of 20. This spec is its play-identity
 // test.

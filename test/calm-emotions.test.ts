@@ -4,7 +4,8 @@ import { Content } from '../src/content';
 import { Positions } from '../src/rules/positions';
 import type { CombatEvent, Fighter } from '../src/model';
 
-// Calm Emotions, the SRD's (doc/architecture/mission-22/srd-proving-cases.md, case 24): a burst falling on friend and
+// Calm Emotions, the SRD's (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case
+// 24): a burst falling on friend and
 // foe, a Will save to negate; whoever fails does nothing until harm or a blow breaks the calm, where Orsino's calm was
 // a boon to every foe. This spec is its play-identity test.
 const c = new Content('calm');

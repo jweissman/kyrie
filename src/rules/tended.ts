@@ -3,7 +3,8 @@ import type { Creature } from '../creature';
 
 // A healing cantrip mends each member once between rests, out of a fight (R10-12, R11-05, the lead's ruling of 13
 // November: a first-level cleric with Kindle had healed thirty times in the hour between two fights, two or three
-// times the company's whole; doc/architecture/mission-21/rules/recovery.md). Who has been mended so is tended until the
+// times the company's whole; doc/architecture/mission-21/rules/recovery.md (archived: docs-prune-2026-12-28)). Who has
+// been mended so is tended until the
 // company rests (a rest's recovery, a night in the open, a healer: they lift it). In a fight cantrips are at will.
 export class Tended {
   static readonly id = 'tended';

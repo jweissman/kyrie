@@ -4,7 +4,8 @@ import { Content } from '../src/content';
 import { Effects } from '../src/effects';
 import type { Fighter } from '../src/model';
 
-// Remove Fear, the SRD's (doc/architecture/mission-22/srd-proving-cases.md, case 21): the fear on the caster or one
+// Remove Fear, the SRD's (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 21):
+// the fear on the caster or one
 // ally ends, and for ten minutes they have +4 against fear, where Orsino's only ended the fear. This spec is its
 // play-identity test.
 const c = new Content('steady');

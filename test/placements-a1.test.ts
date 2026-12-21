@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { PlayTool } from '../src/cli/play-tool';
 
-// The PL-07 placements in a1 (the lead's decisions of 13 November, doc/architecture/mission-21/rules/placements.md):
+// The PL-07 placements in a1 (the lead's decisions of 13 November,
+// doc/architecture/mission-21/rules/placements.md (archived: docs-prune-2026-12-28)):
 // no work's den holds a single of a kind that dens two or more; the vault under the first town is kept by the barrow
 // ghoul alone, not Orsino's ghoul, and the ossuary's brood is Orsino's still; and the spiders of the old workings are
 // told at the adit, before the gallery, to anyone with a light (in a quarry that has them).

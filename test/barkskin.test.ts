@@ -5,7 +5,8 @@ import { Effects } from '../src/effects';
 import { Fighting } from '../src/rules/fighting';
 import type { Fighter } from '../src/model';
 
-// Barkskin by the SRD's numbers (doc/architecture/mission-22/srd-proving-cases.md, case 50): second level,
+// Barkskin by the SRD's numbers (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28),
+// case 50): second level,
 // transmutation beside Nature, on the caster or one ally, two harder to hit added to worn armour (the SRD's natural
 // armour +2) and a point each three casting levels past the third to +5 (case 59), ten minutes a casting level.
 const c = new Content('barkskin');

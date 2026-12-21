@@ -10,7 +10,8 @@ import { PersonParser } from './person-parser';
 import { PersonParts, type PersonPart } from './person-parts';
 import { KyrText } from './kyr-text';
 
-// What a generator declares as typed values rather than Kyr text (AX-04; doc/architecture/mission-22/generated-ir.md,
+// What a generator declares as typed values rather than Kyr text (AX-04;
+// doc/architecture/mission-22/generated-ir.md (archived: docs-prune-2026-12-28),
 // the review of generated parsing's §1): lowered into the same Module elements the parser makes of the text, before
 // the module's files are joined, so that binding, declaring, validation, compiling and installing run on both alike,
 // downstream of one point. The settlement writer's Observe first; then, by bytes, a Topic of the lands beyond (each

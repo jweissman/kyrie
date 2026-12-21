@@ -7,7 +7,8 @@ import { KindDefenses } from '../src/kind-defenses';
 import { RegionStock } from '../src/world/region-stock';
 import type { EffectContext } from '../src/effects';
 
-// The SRD skeleton template's defenses on Kyr's skeletal (doc/architecture/mission-22/srd-proving-cases.md, case 53):
+// The SRD skeleton template's defenses on Kyr's skeletal
+// (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 53):
 // damage reduction 5/bludgeoning and immunity to cold, on every skeletal kind, by an alias (the bone hound) or a
 // template (the Bound Howe's mounts); a first den's skeletal pair held without them (skeletal_held), until a blunt
 // weapon is on offer in the first town.

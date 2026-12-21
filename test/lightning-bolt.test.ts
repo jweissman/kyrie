@@ -7,7 +7,8 @@ import { SpellLines } from '../src/presentation/spell-lines';
 import { ItemCatalog } from '../src/item-catalog';
 import type { CombatEvent, Fighter } from '../src/model';
 
-// Lightning Bolt, the SRD's (doc/architecture/mission-22/srd-proving-cases.md, case 9), and the line it runs along:
+// Lightning Bolt, the SRD's (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case
+// 9), and the line it runs along:
 // 1d6 electricity a casting level to ten, a Reflex save for half, struck along a line from the caster through the one
 // it is aimed at and on to the far end, catching that one and the first who stands in each other place it crosses,
 // friend or foe. This spec is its play-identity test, and the line's.

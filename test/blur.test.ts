@@ -5,7 +5,8 @@ import { Effects } from '../src/effects';
 import { Fighting } from '../src/rules/fighting';
 import type { Fighter } from '../src/model';
 
-// Blur by the SRD's numbers (doc/architecture/mission-22/srd-proving-cases.md, case 49): second level, illusion, on
+// Blur by the SRD's numbers (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case
+// 49): second level, illusion, on
 // the caster or one ally, concealment for a minute a casting level: one blow in five that would land goes astray.
 const c = new Content('blur');
 const blur = Content.abilities.find(a => a.id === 'blur')!;

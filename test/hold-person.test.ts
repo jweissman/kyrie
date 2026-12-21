@@ -4,7 +4,8 @@ import { Content } from '../src/content';
 import type { CombatEvent, Fighter } from '../src/model';
 import { Lasting } from '../src/rules/lasting';
 
-// Hold Person, the SRD's (doc/architecture/mission-22/srd-proving-cases.md, case 18), and the shaking off it runs by
+// Hold Person, the SRD's (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 18),
+// and the shaking off it runs by
 // (ShakingOff): one humanoid held, a Will save to negate, and on each turn the held one loses to it a new save, a
 // success ending it. This spec is its play-identity test.
 const c = new Content('hold');

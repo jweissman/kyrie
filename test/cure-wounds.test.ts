@@ -7,7 +7,8 @@ import { Amounts } from '../src/rules/amounts';
 import { Advancement } from '../src/rules/advancement';
 import { WorldAssembler } from '../src/world/world-assembler';
 
-// The cure family, the SRD's (doc/architecture/mission-22/srd-proving-cases.md, case 16): each its dice and a point a
+// The cure family, the SRD's (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case
+// 16): each its dice and a point a
 // casting level, to its cap (Cure Light Wounds 1d8 to +5, Moderate 2d8 to +10, Serious 3d8 to +15, Critical 4d8 to
 // +20), where Orsino's healed the same at every level. Each is at its SRD level. This spec is their play-identity test.
 const mean = (id: string, castingLevel: number) => {

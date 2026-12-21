@@ -8,7 +8,8 @@
 //   wonder      wonders placed in the country, met by an unguided player, and how far into the hour
 //   capability  verbs first offered (topics aside), of the shared rules or of a module's own, by source
 //   dead time   acts that changed nothing of note and told nothing new, and the minutes they took
-// A measure, not a gate; numbers to read later reports against (doc/architecture/mission-22/boredom-census.md).
+// A measure, not a gate; numbers to read later reports against
+// (doc/architecture/mission-22/boredom-census.md (archived: docs-prune-2026-12-28)).
 //   bun scripts/boredom-census.ts [--seeds a1,kite,thorn,b2,ember] [--policies wander,investigate,expedition,mixed]
 //     [--steps 60] [--json out.json]
 import { AutoplayRun } from '../src/autoplay/run';

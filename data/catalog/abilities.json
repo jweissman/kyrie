@@ -13,7 +13,7 @@
         "srd35": "spell:cure-minor-wounds",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Cure Minor Wounds (doc/architecture/mission-22/srd-proving-cases.md, case 51): a cantrip, one point on one ally, its school the SRD's conjuration beside its domain. Out of a fight it mends each member once between rests, as every healing cantrip (Tended). Omitted: the harm a cure does the undead (the SRD's touch and its Will save for half). Before, Orsino's 1d4."
+        "notes": "The SRD's Cure Minor Wounds (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 51): a cantrip, one point on one ally, its school the SRD's conjuration beside its domain. Out of a fight it mends each member once between rests, as every healing cantrip (Tended). Omitted: the harm a cure does the undead (the SRD's touch and its Will save for half). Before, Orsino's 1d4."
       }
     },
     "weakness": {
@@ -48,7 +48,7 @@
         "srd35": "spell:ray-of-enfeeblement",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Ray of Enfeeblement (doc/architecture/mission-22/srd-proving-cases.md, case 58): first-level arcane necromancy; one foe a ranged touch lands on (Touch), no save, spell resistance answering it, 1d6 off its Strength and a point each two casting levels, to +5 at the tenth (an amount its caster throws: ConditionAmount, the enfeebled condition), a minute a casting level (Lasting). Its first-level place moves it from second-level necromancer picks. Before, Orsino's Weakness: second level; Strength two less and two less harm a blow for three rounds, a Fortitude save against 14 + the caster's level."
+        "notes": "The SRD's Ray of Enfeeblement (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 58): first-level arcane necromancy; one foe a ranged touch lands on (Touch), no save, spell resistance answering it, 1d6 off its Strength and a point each two casting levels, to +5 at the tenth (an amount its caster throws: ConditionAmount, the enfeebled condition), a minute a casting level (Lasting). Its first-level place moves it from second-level necromancer picks. Before, Orsino's Weakness: second level; Strength two less and two less harm a blow for three rounds, a Fortitude save against 14 + the caster's level."
       }
     },
     "flesh_to_stone": {
@@ -68,7 +68,7 @@
         "srd35": "spell:flesh-to-stone",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Flesh to Stone (doc/architecture/mission-22/srd-proving-cases.md, case 55): sixth level, transmutation, one creature, a Fortitude save to negate at case 7's difficulty, spell resistance answering it (exact). Converted: its instantaneous, lasting stone is Kyr's petrified for the fight it is laid in (the condition's lifetime ends with the fight; Stone to Flesh ends it sooner). Omitted: the stone kept past the fight, and its gear turned with it. Before, Orsino's ten rounds against 18 + the caster's whole level, no spell resistance."
+        "notes": "The SRD's Flesh to Stone (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 55): sixth level, transmutation, one creature, a Fortitude save to negate at case 7's difficulty, spell resistance answering it (exact). Converted: its instantaneous, lasting stone is Kyr's petrified for the fight it is laid in (the condition's lifetime ends with the fight; Stone to Flesh ends it sooner). Omitted: the stone kept past the fight, and its gear turned with it. Before, Orsino's ten rounds against 18 + the caster's whole level, no spell resistance."
       }
     },
     "plane_shift": {
@@ -134,7 +134,7 @@
         "srd35": "monster:mummy",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD mummy's despair (doc/architecture/mission-22/srd-proving-cases.md, case 30): whoever sees it saves against fear (the SRD's Will, DC 16, exact) or is paralysed with fear; two rounds for the SRD's 1d4 (converted). Adapted: the SRD's is at sight and takes no action, where Kyr's is the royal mummy's act on its turn, once a day (the SRD's: once a day for whoever saved). Its save is fear's (Remove Fear's heartened answers it), as Cause Fear's is (case 20)."
+        "notes": "The SRD mummy's despair (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 30): whoever sees it saves against fear (the SRD's Will, DC 16, exact) or is paralysed with fear; two rounds for the SRD's 1d4 (converted). Adapted: the SRD's is at sight and takes no action, where Kyr's is the royal mummy's act on its turn, once a day (the SRD's: once a day for whoever saved). Its save is fear's (Remove Fear's heartened answers it), as Cause Fear's is (case 20)."
       }
     },
     "howl": {
@@ -319,7 +319,7 @@
         "srd35": "spell:magic-missile",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Magic Missile (doc/architecture/mission-21/rules/magic-missile.md): first level, a missile at the first casting level and one more for every two past it, to five at the ninth (by #castingLevel), each 1d4+1 force dealt on its own, no roll and no save. Converted: every missile goes to the one foe chosen, passing to the next foe standing as it falls (the SRD lets the caster split them). Omitted: Shield, which Westernesse has not yet. Before, Orsino's 1d4 + floor(#level/3) at a count of distinct foes drawn at random. Spell resistance answers it (SpellResistance, srd-proving-cases.md case 43)."
+        "notes": "The SRD's Magic Missile (doc/architecture/mission-21/rules/magic-missile.md (archived: docs-prune-2026-12-28)): first level, a missile at the first casting level and one more for every two past it, to five at the ninth (by #castingLevel), each 1d4+1 force dealt on its own, no roll and no save. Converted: every missile goes to the one foe chosen, passing to the next foe standing as it falls (the SRD lets the caster split them). Omitted: Shield, which Westernesse has not yet. Before, Orsino's 1d4 + floor(#level/3) at a count of distinct foes drawn at random. Spell resistance answers it (SpellResistance, srd-proving-cases.md case 43)."
       }
     },
     "sleep": {
@@ -349,7 +349,7 @@
         "srd35": "spell:sleep",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Sleep (doc/architecture/mission-22/srd-proving-cases.md, case 14): first level, a burst (the rules' areas: everyone in the place it falls on, friend or foe), four Hit Dice of them, fewest first, none of five or more (HitDicePool; a Kyr creature's Hit Dice are its level), a Will save to negate (the sleep save, made with Wisdom, which the undead are proof against), at case 7's difficulty for a first-level spell. A blow that wounds wakes the sleeper (the asleep condition's own). It lasts a minute a casting level (Lasting). Outside a fight FieldUse keeps the same countdown on the world's clock. Omitted: the sleeper helpless (a blow at one is an ordinary blow); the nearest first among equals (the fight's order). Before, Orsino's third level, every foe, three rounds, against 16 + the caster's level; Kyr had then kept ten rounds at every casting level. Spell resistance answers it (SpellResistance, srd-proving-cases.md case 43)."
+        "notes": "The SRD's Sleep (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 14): first level, a burst (the rules' areas: everyone in the place it falls on, friend or foe), four Hit Dice of them, fewest first, none of five or more (HitDicePool; a Kyr creature's Hit Dice are its level), a Will save to negate (the sleep save, made with Wisdom, which the undead are proof against), at case 7's difficulty for a first-level spell. A blow that wounds wakes the sleeper (the asleep condition's own). It lasts a minute a casting level (Lasting). Outside a fight FieldUse keeps the same countdown on the world's clock. Omitted: the sleeper helpless (a blow at one is an ordinary blow); the nearest first among equals (the fight's order). Before, Orsino's third level, every foe, three rounds, against 16 + the caster's level; Kyr had then kept ten rounds at every casting level. Spell resistance answers it (SpellResistance, srd-proving-cases.md case 43)."
       }
     },
     "chain_lightning": {
@@ -381,7 +381,7 @@
         "srd35": "spell:chain-lightning",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Chain Lightning (doc/architecture/mission-22/srd-proving-cases.md, case 15): sixth level, 1d6 electricity a casting level to 20d6 at the twentieth on the one it is aimed at, and a leap to one other foe a casting level, to twenty (the rules' chain: each struck once, in the fight's order, never a friend), each leap half what the first was dealt, rounded down; a Reflex save for half by each, at case 7's difficulty for a sixth-level spell. Adapted: the leaps go to foes in the fight's order (the SRD's caster chooses them, within 30 feet of the first). Orsino's had no effect Kyr could run (its cascade: unsupported). Spell resistance answers it (SpellResistance, srd-proving-cases.md case 43). Its lightning sets off nothing by its kind (the SRD's harm lays nothing by its kind: triggers false, srd-proving-cases.md case 56)."
+        "notes": "The SRD's Chain Lightning (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 15): sixth level, 1d6 electricity a casting level to 20d6 at the twentieth on the one it is aimed at, and a leap to one other foe a casting level, to twenty (the rules' chain: each struck once, in the fight's order, never a friend), each leap half what the first was dealt, rounded down; a Reflex save for half by each, at case 7's difficulty for a sixth-level spell. Adapted: the leaps go to foes in the fight's order (the SRD's caster chooses them, within 30 feet of the first). Orsino's had no effect Kyr could run (its cascade: unsupported). Spell resistance answers it (SpellResistance, srd-proving-cases.md case 43). Its lightning sets off nothing by its kind (the SRD's harm lays nothing by its kind: triggers false, srd-proving-cases.md case 56)."
       }
     },
     "cure_disease": {
@@ -398,7 +398,7 @@
         "srd35": "spell:remove-disease",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Remove Disease (doc/architecture/mission-22/srd-proving-cases.md, case 42): third level, its school conjuration beside Life, on the caster or one ally (the creature touched), every disease on them ended (every condition whose harm is disease: the Diseased, the Infected), and nothing else; at once, in a fight or out of one. Its save is the SRD's harmless one. Kept: Orsino's name (the dens' Scroll of Cure Disease is named for it, though the scroll's own use ends the Diseased alone). Omitted: the parasites and green slime it kills; the diseases the SRD says it may not counter, which Kyr has none of. Before, Orsino's the same removal, without the SRD's school."
+        "notes": "The SRD's Remove Disease (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 42): third level, its school conjuration beside Life, on the caster or one ally (the creature touched), every disease on them ended (every condition whose harm is disease: the Diseased, the Infected), and nothing else; at once, in a fight or out of one. Its save is the SRD's harmless one. Kept: Orsino's name (the dens' Scroll of Cure Disease is named for it, though the scroll's own use ends the Diseased alone). Omitted: the parasites and green slime it kills; the diseases the SRD says it may not counter, which Kyr has none of. Before, Orsino's the same removal, without the SRD's school."
       }
     },
     "cure": {
@@ -413,7 +413,7 @@
         "srd35": "spell:cure-light-wounds",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Cure Light Wounds (doc/architecture/mission-22/srd-proving-cases.md, case 16): 1d8 and a point a casting level, to 5 (by #castingLevel), on one ally; its school the SRD's conjuration, beside its domain. Omitted: the harm a cure does the undead (the SRD's touch and its Will save for half), and spell resistance. Before, Orsino's 1d8, the same at every level."
+        "notes": "The SRD's Cure Light Wounds (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 16): 1d8 and a point a casting level, to 5 (by #castingLevel), on one ally; its school the SRD's conjuration, beside its domain. Omitted: the harm a cure does the undead (the SRD's touch and its Will save for half), and spell resistance. Before, Orsino's 1d8, the same at every level."
       }
     },
     "cure_moderate": {
@@ -428,7 +428,7 @@
         "srd35": "spell:cure-moderate-wounds",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Cure Moderate Wounds (doc/architecture/mission-22/srd-proving-cases.md, case 16): second level, 2d8 and a point a casting level, to 10 (by #castingLevel), on one ally; its school the SRD's conjuration, beside its domain. Omitted: the harm a cure does the undead (the SRD's touch and its Will save for half), and spell resistance. Before, Orsino's third level and 2d8, the same at every level."
+        "notes": "The SRD's Cure Moderate Wounds (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 16): second level, 2d8 and a point a casting level, to 10 (by #castingLevel), on one ally; its school the SRD's conjuration, beside its domain. Omitted: the harm a cure does the undead (the SRD's touch and its Will save for half), and spell resistance. Before, Orsino's third level and 2d8, the same at every level."
       }
     },
     "cure_serious": {
@@ -443,7 +443,7 @@
         "srd35": "spell:cure-serious-wounds",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Cure Serious Wounds (doc/architecture/mission-22/srd-proving-cases.md, case 16): third level, 3d8 and a point a casting level, to 15 (by #castingLevel), on one ally; its school the SRD's conjuration, beside its domain. Omitted: the harm a cure does the undead (the SRD's touch and its Will save for half), and spell resistance. Before, Orsino's fourth level and 3d8, the same at every level."
+        "notes": "The SRD's Cure Serious Wounds (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 16): third level, 3d8 and a point a casting level, to 15 (by #castingLevel), on one ally; its school the SRD's conjuration, beside its domain. Omitted: the harm a cure does the undead (the SRD's touch and its Will save for half), and spell resistance. Before, Orsino's fourth level and 3d8, the same at every level."
       }
     },
     "cure_critical": {
@@ -458,7 +458,7 @@
         "srd35": "spell:cure-critical-wounds",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Cure Critical Wounds (doc/architecture/mission-22/srd-proving-cases.md, case 16): fourth level, 4d8 and a point a casting level, to 20 (by #castingLevel), on one ally; its school the SRD's conjuration, beside its domain. Omitted: the harm a cure does the undead (the SRD's touch and its Will save for half), and spell resistance. Before, Orsino's sixth level and 4d8, the same at every level."
+        "notes": "The SRD's Cure Critical Wounds (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 16): fourth level, 4d8 and a point a casting level, to 20 (by #castingLevel), on one ally; its school the SRD's conjuration, beside its domain. Omitted: the harm a cure does the undead (the SRD's touch and its Will save for half), and spell resistance. Before, Orsino's sixth level and 4d8, the same at every level."
       }
     },
     "divine_favor": {
@@ -485,7 +485,7 @@
         "srd35": "spell:divine-favor",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Divine Favor (doc/architecture/mission-22/srd-proving-cases.md, case 23, by the owner's word of 18 November): on the caster, +1 to hit and +1 damage (Orsino's blessed, the SRD's +1 luck) for a minute, ten rounds; its school the SRD's evocation beside its domain. Kept: Orsino's level, a War cantrip, where the SRD's is first level (the lead's decision: at the first level 48 installed divine casters would lose it and none gain it); and a point more of each at the sixth casting level and the ninth, to +3 (the SRD's +1 each three casting levels; exact since case 60: an amount its caster throws, ConditionAmount). Before, Orsino's blessed and keen (+2 to hit and damage more, a telling blow on 18) for three rounds."
+        "notes": "The SRD's Divine Favor (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 23, by the owner's word of 18 November): on the caster, +1 to hit and +1 damage (Orsino's blessed, the SRD's +1 luck) for a minute, ten rounds; its school the SRD's evocation beside its domain. Kept: Orsino's level, a War cantrip, where the SRD's is first level (the lead's decision: at the first level 48 installed divine casters would lose it and none gain it); and a point more of each at the sixth casting level and the ninth, to +3 (the SRD's +1 each three casting levels; exact since case 60: an amount its caster throws, ConditionAmount). Before, Orsino's blessed and keen (+2 to hit and damage more, a telling blow on 18) for three rounds."
       }
     },
     "armor": {
@@ -504,7 +504,7 @@
         "srd35": "spell:mage-armor",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Mage Armor by its resolution (doc/architecture/mission-22/srd-proving-cases.md, case 22, the owner's word of 18 November: option 2): the caster or one ally, a +4 armour bonus of force that does not add to worn armour, no temporary hit points. Kept: Orsino's school, abjuration, where the SRD's is conjuration (the school moves abjurers' and conjurers' draws). Converted: the fight, twenty rounds, where the SRD's is an hour a level. Before, Orsino's on the caster alone, four harder to hit over worn armour, and twenty temporary hit points."
+        "notes": "The SRD's Mage Armor by its resolution (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 22, the owner's word of 18 November: option 2): the caster or one ally, a +4 armour bonus of force that does not add to worn armour, no temporary hit points. Kept: Orsino's school, abjuration, where the SRD's is conjuration (the school moves abjurers' and conjurers' draws). Converted: the fight, twenty rounds, where the SRD's is an hour a level. Before, Orsino's on the caster alone, four harder to hit over worn armour, and twenty temporary hit points."
       }
     },
     "blur": {
@@ -521,7 +521,7 @@
         "srd35": "spell:blur",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Blur (doc/architecture/mission-22/srd-proving-cases.md, case 49): second level (Orsino's first), illusion, on the caster or one ally (the creature touched), concealment for a minute a casting level (Lasting): one blow in five that would land goes astray (concealed: the SRD's 20 % miss chance, thrown on d100 once a blow lands, exact since case 57; it had been Westernesse's evasion of 3, the same one in five). Omitted: the creatures that see through it (true seeing). Before, Orsino's first level, on the caster alone, three rounds of one harder to hit, +2 against magic and an evasion of 10."
+        "notes": "The SRD's Blur (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 49): second level (Orsino's first), illusion, on the caster or one ally (the creature touched), concealment for a minute a casting level (Lasting): one blow in five that would land goes astray (concealed: the SRD's 20 % miss chance, thrown on d100 once a blow lands, exact since case 57; it had been Westernesse's evasion of 3, the same one in five). Omitted: the creatures that see through it (true seeing). Before, Orsino's first level, on the caster alone, three rounds of one harder to hit, +2 against magic and an evasion of 10."
       }
     },
     "barkskin": {
@@ -538,7 +538,7 @@
         "srd35": "spell:barkskin",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Barkskin (doc/architecture/mission-22/srd-proving-cases.md, case 50): second level (the SRD's druid's; Orsino's first), its school transmutation beside Nature, on the caster or one ally (the creature touched), Orsino's barkskin (two harder to hit, added to worn armour: the SRD's natural armour +2) for ten minutes a casting level, a hundred rounds (Lasting). And a point more each three casting levels past the third, to +5 at the twelfth (exact since case 59: an amount its caster throws, ConditionAmount); it lasts the fight. Before, Orsino's first level, on the caster alone, three rounds."
+        "notes": "The SRD's Barkskin (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 50): second level (the SRD's druid's; Orsino's first), its school transmutation beside Nature, on the caster or one ally (the creature touched), Orsino's barkskin (two harder to hit, added to worn armour: the SRD's natural armour +2) for ten minutes a casting level, a hundred rounds (Lasting). And a point more each three casting levels past the third, to +5 at the twelfth (exact since case 59: an amount its caster throws, ConditionAmount); it lasts the fight. Before, Orsino's first level, on the caster alone, three rounds."
       }
     },
     "bless": {
@@ -555,7 +555,7 @@
         "srd35": "spell:bless",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Bless (doc/architecture/mission-22/srd-proving-cases.md, case 17): the caster and every ally, first level, its school the SRD's enchantment beside its domain. Converted: the whole company, where the SRD's is those within fifty feet (Kyr's field has no distances). A minute, ten rounds, a casting level (exact since case 46: Lasting). Kept: Orsino's blessed (+1 to hit and +1 damage; Divine Favor and Neptune's Blessing lay it too), where the SRD's is +1 to hit and to saves against fear. Before, Orsino's one ally for three rounds."
+        "notes": "The SRD's Bless (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 17): the caster and every ally, first level, its school the SRD's enchantment beside its domain. Converted: the whole company, where the SRD's is those within fifty feet (Kyr's field has no distances). A minute, ten rounds, a casting level (exact since case 46: Lasting). Kept: Orsino's blessed (+1 to hit and +1 damage; Divine Favor and Neptune's Blessing lay it too), where the SRD's is +1 to hit and to saves against fear. Before, Orsino's one ally for three rounds."
       }
     },
     "calm_emotions": {
@@ -571,7 +571,7 @@
         "srd35": "spell:calm-emotions",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Calm Emotions (doc/architecture/mission-22/srd-proving-cases.md, case 24): second level, its school enchantment beside Nature, a burst (everyone in the place it falls on, friend or foe), a Will save to negate at case 7's difficulty for a second-level spell; whoever fails is calmed, doing nothing, until harm or a blow from another breaks it (the calmed condition). Converted: three rounds, the census's caster's (the third level), at every casting level, for the SRD's concentration up to a round a level (Kyr's casters do not concentrate); a calmed creature does nothing, where the SRD's may defend itself (Kyr's fight has no action between a blow and none). Omitted: a blow on one breaking it on all; the fear, confusion and morale it suppresses; the undead's and constructs' proof against the mind (its save is Will, as Hold Person's). Before, Orsino's calm on every foe, against 15 + the caster's level: a boon to them (immune to fear and madness, +1 to hit, +2 to Will saves). Spell resistance answers it (SpellResistance, srd-proving-cases.md case 43)."
+        "notes": "The SRD's Calm Emotions (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 24): second level, its school enchantment beside Nature, a burst (everyone in the place it falls on, friend or foe), a Will save to negate at case 7's difficulty for a second-level spell; whoever fails is calmed, doing nothing, until harm or a blow from another breaks it (the calmed condition). Converted: three rounds, the census's caster's (the third level), at every casting level, for the SRD's concentration up to a round a level (Kyr's casters do not concentrate); a calmed creature does nothing, where the SRD's may defend itself (Kyr's fight has no action between a blow and none). Omitted: a blow on one breaking it on all; the fear, confusion and morale it suppresses; the undead's and constructs' proof against the mind (its save is Will, as Hold Person's). Before, Orsino's calm on every foe, against 15 + the caster's level: a boon to them (immune to fear and madness, +1 to hit, +2 to Will saves). Spell resistance answers it (SpellResistance, srd-proving-cases.md case 43)."
       }
     },
     "remove_fear": {
@@ -589,7 +589,7 @@
         "srd35": "spell:remove-fear",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Remove Fear (doc/architecture/mission-22/srd-proving-cases.md, case 21): first level, its school abjuration beside Life, on the caster or one ally: any fear on them ends, and for ten minutes (a hundred rounds) they have +4 against fear (the heartened condition). Converted: the fear on them ended, where the SRD's is suppressed for the spell's ten minutes (Kyr's fear lasts a few rounds); the ten minutes end with the fight, as every condition of a fight does; its save the SRD's harmless one. Omitted: the SRD's one more subject each four casting levels (Kyr aims a spell at one ally or the whole company). Before, Orsino's: the fear on one ally ended, and nothing after."
+        "notes": "The SRD's Remove Fear (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 21): first level, its school abjuration beside Life, on the caster or one ally: any fear on them ends, and for ten minutes (a hundred rounds) they have +4 against fear (the heartened condition). Converted: the fear on them ended, where the SRD's is suppressed for the spell's ten minutes (Kyr's fear lasts a few rounds); the ten minutes end with the fight, as every condition of a fight does; its save the SRD's harmless one. Omitted: the SRD's one more subject each four casting levels (Kyr aims a spell at one ally or the whole company). Before, Orsino's: the fear on one ally ended, and nothing after."
       }
     },
     "terror": {
@@ -620,7 +620,7 @@
         "srd35": "spell:cause-fear",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Cause Fear (doc/architecture/mission-22/srd-proving-cases.md, case 20): first level, its school necromancy beside Death, one foe of five Hit Dice or fewer (a pool of five on one: HitDicePool), a save against fear (made with Wisdom, the SRD's Will) at case 7's difficulty for a first-level spell; whoever fails is afraid three rounds, whoever saves one (the save's lesser hold: the SRD's partial). Converted: three rounds for the SRD's 1d4 (its mean, 2.5, rounded up: Kyr's durations are not rolled). Kept: Orsino's fear (−2 to hit, −2 to every save, −1 to every roll, slower), the same for the failed and the saved, where the SRD's frightened flees and its shaken does not (Kyr's afraid do not flee; their penalties are near the shaken's). Omitted: the living only (Kyr's undead are not proof against fear). Before, Orsino's second level, any one foe, three rounds against 15 + the caster's level, or none for whoever saved. Spell resistance answers it (SpellResistance, srd-proving-cases.md case 43)."
+        "notes": "The SRD's Cause Fear (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 20): first level, its school necromancy beside Death, one foe of five Hit Dice or fewer (a pool of five on one: HitDicePool), a save against fear (made with Wisdom, the SRD's Will) at case 7's difficulty for a first-level spell; whoever fails is afraid three rounds, whoever saves one (the save's lesser hold: the SRD's partial). Converted: three rounds for the SRD's 1d4 (its mean, 2.5, rounded up: Kyr's durations are not rolled). Kept: Orsino's fear (−2 to hit, −2 to every save, −1 to every roll, slower), the same for the failed and the saved, where the SRD's frightened flees and its shaken does not (Kyr's afraid do not flee; their penalties are near the shaken's). Omitted: the living only (Kyr's undead are not proof against fear). Before, Orsino's second level, any one foe, three rounds against 15 + the caster's level, or none for whoever saved. Spell resistance answers it (SpellResistance, srd-proving-cases.md case 43)."
       }
     },
     "shield": {
@@ -637,7 +637,7 @@
         "srd35": "spell:shield-of-faith",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Shield of Faith (doc/architecture/mission-22/srd-proving-cases.md, case 19): first level, its school abjuration beside Law, on the caster or one ally (the creature touched), two harder to hit by a deflection that adds to worn armour (the shield_of_faith condition). And a point more each six casting levels, to +5 at the eighteenth (exact since case 59: an amount its caster throws, ConditionAmount). A minute, ten rounds, a casting level (exact since case 46: Lasting). Its save is the SRD's harmless one, made by none who takes it willingly. Before, Orsino's second level and its shielded (one harder to hit, ten more hit points and +1 against magic), which Orsino's abyssal shield keeps."
+        "notes": "The SRD's Shield of Faith (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 19): first level, its school abjuration beside Law, on the caster or one ally (the creature touched), two harder to hit by a deflection that adds to worn armour (the shield_of_faith condition). And a point more each six casting levels, to +5 at the eighteenth (exact since case 59: an amount its caster throws, ConditionAmount). A minute, ten rounds, a casting level (exact since case 46: Lasting). Its save is the SRD's harmless one, made by none who takes it willingly. Before, Orsino's second level and its shielded (one harder to hit, ten more hit points and +1 against magic), which Orsino's abyssal shield keeps."
       }
     },
     "entangle": {
@@ -666,7 +666,7 @@
         "srd35": "spell:entangle",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Entangle (doc/architecture/mission-22/srd-proving-cases.md, case 31): first level, its school transmutation beside Nature, a burst on friend and foe (the rules' areas made Orsino's one), each a Reflex save against case 7's difficulty for a first-level spell or entangled (Orsino's condition: two worse to hit, Dexterity five less, slower to act). A minute, ten rounds, a casting level (exact since case 46: Lasting). Omitted: the plants it needs (Kyr's field does not say what grows there), the vines trying again each round at whoever slipped them (a persistent area: proof-slices.md, do not cross yet), the half speed of whoever saved and the Strength or Escape Artist check to tear free (Kyr's fight has no movement). Before, Orsino's three rounds against 15 and the caster's whole level."
+        "notes": "The SRD's Entangle (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 31): first level, its school transmutation beside Nature, a burst on friend and foe (the rules' areas made Orsino's one), each a Reflex save against case 7's difficulty for a first-level spell or entangled (Orsino's condition: two worse to hit, Dexterity five less, slower to act). A minute, ten rounds, a casting level (exact since case 46: Lasting). Omitted: the plants it needs (Kyr's field does not say what grows there), the vines trying again each round at whoever slipped them (a persistent area: proof-slices.md, do not cross yet), the half speed of whoever saved and the Strength or Escape Artist check to tear free (Kyr's fight has no movement). Before, Orsino's three rounds against 15 and the caster's whole level."
       }
     },
     "mirror_image": {
@@ -683,7 +683,7 @@
         "srd35": "spell:mirror-image",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Mirror Image (doc/architecture/mission-22/srd-proving-cases.md, case 40): second level, illusion, on the caster, 1d4 images and one each three casting levels to eight (by #castingLevel, thrown as it is cast); each attack roll at the caster falls on the caster or an image, each as likely, and one at an image is struck as though it wore nothing, a hit putting it out (Images). A minute, ten rounds, a casting level (exact since case 46: Lasting). Omitted: the images' moving within five feet; a foe that cannot see being fooled the less; the images' own size. Before, Orsino's two harder to hit, +2 to every save and an evasion of 15, for three rounds."
+        "notes": "The SRD's Mirror Image (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 40): second level, illusion, on the caster, 1d4 images and one each three casting levels to eight (by #castingLevel, thrown as it is cast); each attack roll at the caster falls on the caster or an image, each as likely, and one at an image is struck as though it wore nothing, a hit putting it out (Images). A minute, ten rounds, a casting level (exact since case 46: Lasting). Omitted: the images' moving within five feet; a foe that cannot see being fooled the less; the images' own size. Before, Orsino's two harder to hit, +2 to every save and an evasion of 15, for three rounds."
       }
     },
     "mass_curse": {
@@ -712,7 +712,7 @@
         "srd35": "spell:bane",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Bane (doc/architecture/mission-22/srd-proving-cases.md, case 39): first level (Orsino's third), its school enchantment beside Death, every foe, a Will save to negate (the fear save, made with Wisdom, which a ward against fear helps) at case 7's difficulty, baned: −1 to hit and −1 on saves against fear. Converted: every foe, where the SRD's is those within fifty feet (Kyr's field has no distances). A minute, ten rounds, a casting level (exact since case 46: Lasting). Omitted: the SRD's dispelling of Bless. Before, Orsino's Mass Curse, cursed (−1 to every score) for three rounds against 15 + the caster's level. Spell resistance answers it (SpellResistance, srd-proving-cases.md case 43)."
+        "notes": "The SRD's Bane (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 39): first level (Orsino's third), its school enchantment beside Death, every foe, a Will save to negate (the fear save, made with Wisdom, which a ward against fear helps) at case 7's difficulty, baned: −1 to hit and −1 on saves against fear. Converted: every foe, where the SRD's is those within fifty feet (Kyr's field has no distances). A minute, ten rounds, a casting level (exact since case 46: Lasting). Omitted: the SRD's dispelling of Bless. Before, Orsino's Mass Curse, cursed (−1 to every score) for three rounds against 15 + the caster's level. Spell resistance answers it (SpellResistance, srd-proving-cases.md case 43)."
       }
     },
     "resist_fire": {
@@ -734,7 +734,7 @@
         "srd35": "spell:resist-energy",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Resist Energy, against fire (doc/architecture/mission-22/srd-proving-cases.md, case 38): second level, its school abjuration beside Life, on the caster or one ally (the creature touched), fire-resistant: ten off each blow of fire (a flat resistance, the new resist modifier), for ten minutes a casting level (Lasting). Converted: ten at every casting level (the SRD's twenty from the seventh and thirty from the eleventh omitted: a condition's amount does not read its caster); fire alone, where the SRD's caster chooses the energy. Its save is the SRD's harmless one. Before, Orsino's fireproof (half of fire's harm) for three rounds; Kyr had then kept twenty rounds at every casting level."
+        "notes": "The SRD's Resist Energy, against fire (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 38): second level, its school abjuration beside Life, on the caster or one ally (the creature touched), fire-resistant: ten off each blow of fire (a flat resistance, the new resist modifier), for ten minutes a casting level (Lasting). Converted: ten at every casting level (the SRD's twenty from the seventh and thirty from the eleventh omitted: a condition's amount does not read its caster); fire alone, where the SRD's caster chooses the energy. Its save is the SRD's harmless one. Before, Orsino's fireproof (half of fire's harm) for three rounds; Kyr had then kept twenty rounds at every casting level."
       }
     },
     "protection_from_evil": {
@@ -751,7 +751,7 @@
         "srd35": "spell:protection-from-evil",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Protection from Evil (doc/architecture/mission-22/srd-proving-cases.md, case 32): first level, its school abjuration beside Law, on the caster or one ally (the creature touched), warded (the warded_from_evil condition): two harder to hit by a deflection that adds to worn armour, +2 to every save, and proof against charm (the SRD's mental control). A minute, ten rounds, a casting level (exact since case 46: Lasting). Adapted: against every foe, where the SRD's is against the evil (Kyr's fight does not ask a foe's alignment). Omitted: the summoned creatures' touch it keeps off. Its save is the SRD's harmless one, made by none who takes it willingly. Before, Orsino's protected and courage for three rounds: proof against charm and fear, half of necrotic harm, +2 to saves, and no ward against blows."
+        "notes": "The SRD's Protection from Evil (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 32): first level, its school abjuration beside Law, on the caster or one ally (the creature touched), warded (the warded_from_evil condition): two harder to hit by a deflection that adds to worn armour, +2 to every save, and proof against charm (the SRD's mental control). A minute, ten rounds, a casting level (exact since case 46: Lasting). Adapted: against every foe, where the SRD's is against the evil (Kyr's fight does not ask a foe's alignment). Omitted: the summoned creatures' touch it keeps off. Its save is the SRD's harmless one, made by none who takes it willingly. Before, Orsino's protected and courage for three rounds: proof against charm and fear, half of necrotic harm, +2 to saves, and no ward against blows."
       }
     },
     "command": {
@@ -766,7 +766,7 @@
         "srd35": "spell:command",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Command (doc/architecture/mission-22/srd-proving-cases.md, case 33): first level (Orsino's fifth), its school enchantment beside Law, one foe, a Will save to negate at case 7's difficulty for a first-level spell, and one round: the SRD's 'Fall', whoever fails prone (the prone condition: they lose their turn, Dexterity two less). Adapted: the one command of the SRD's five that Kyr's fight can hold (approach, drop, flee and halt want movement, things in hand, or a flight that is not leaving the fight). Omitted: its language and the mindless's proof (its save is Will, as Hold Person's). Before, Orsino's fifth level, a Will save against 20, and two rounds fleeing: the foe gone from the fight. Spell resistance answers it (SpellResistance, srd-proving-cases.md case 43)."
+        "notes": "The SRD's Command (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 33): first level (Orsino's fifth), its school enchantment beside Law, one foe, a Will save to negate at case 7's difficulty for a first-level spell, and one round: the SRD's 'Fall', whoever fails prone (the prone condition: they lose their turn, Dexterity two less). Adapted: the one command of the SRD's five that Kyr's fight can hold (approach, drop, flee and halt want movement, things in hand, or a flight that is not leaving the fight). Omitted: its language and the mindless's proof (its save is Will, as Hold Person's). Before, Orsino's fifth level, a Will save against 20, and two rounds fleeing: the foe gone from the fight. Spell resistance answers it (SpellResistance, srd-proving-cases.md case 43)."
       }
     },
     "hold_animal": {
@@ -797,7 +797,7 @@
         "srd35": "spell:hold-animal",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Hold Animal (doc/architecture/mission-22/srd-proving-cases.md, case 48), Hold Person's for an animal: one animal (a body of the animal kind: Targeting.bears), second level (the SRD's druid's; Orsino's a cantrip), its school enchantment beside Law (Kyr's casts it as a cleric of Law), a Will save to negate at case 7's difficulty, and a new save on each turn the held one loses to it, a success ending it (ShakingOff), for a round a casting level (Lasting). Spell resistance answers it. Omitted: the held helpless. Before, Orsino's cantrip, three rounds against 15 + the caster's level saved with Strength, which fell on no Kyr animal (none bore the animal trait it wanted)."
+        "notes": "The SRD's Hold Animal (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 48), Hold Person's for an animal: one animal (a body of the animal kind: Targeting.bears), second level (the SRD's druid's; Orsino's a cantrip), its school enchantment beside Law (Kyr's casts it as a cleric of Law), a Will save to negate at case 7's difficulty, and a new save on each turn the held one loses to it, a success ending it (ShakingOff), for a round a casting level (Lasting). Spell resistance answers it. Omitted: the held helpless. Before, Orsino's cantrip, three rounds against 15 + the caster's level saved with Strength, which fell on no Kyr animal (none bore the animal trait it wanted)."
       }
     },
     "hold_person": {
@@ -828,7 +828,7 @@
         "srd35": "spell:hold-person",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Hold Person (doc/architecture/mission-22/srd-proving-cases.md, case 18): one humanoid, second level, its school enchantment beside Law, a Will save to negate at case 7's difficulty, and a new save on each turn the held one loses to it, a success ending it (ShakingOff), for one round a casting level (Lasting). Omitted: the held helpless. Before, Orsino's three rounds against 20 + the caster's level, saved with Strength, once; Kyr had then kept five rounds at every casting level. Spell resistance answers it (SpellResistance, srd-proving-cases.md case 43)."
+        "notes": "The SRD's Hold Person (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 18): one humanoid, second level, its school enchantment beside Law, a Will save to negate at case 7's difficulty, and a new save on each turn the held one loses to it, a success ending it (ShakingOff), for one round a casting level (Lasting). Omitted: the held helpless. Before, Orsino's three rounds against 20 + the caster's level, saved with Strength, once; Kyr had then kept five rounds at every casting level. Spell resistance answers it (SpellResistance, srd-proving-cases.md case 43)."
       }
     },
     "paralyzing_touch": {
@@ -859,7 +859,7 @@
         "srd35": "spell:ghoul-touch",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Ghoul Touch (doc/architecture/mission-22/srd-proving-cases.md, case 36): second level, necromancy, one humanoid a melee touch attack lands on (Touch), paralysed unless a Fortitude save at case 7's difficulty for a second-level spell negates it. Converted: six rounds, the SRD's 1d6+2, its mean rounded up (Kyr's durations are not rolled). Omitted: the stench that sickens those beside the paralysed; the undead's and elves' proof against it beyond the humanoid it wants. Before, Orsino's three rounds on one humanoid against 14 + the caster's level, saved with Strength, no attack roll. Spell resistance answers it (SpellResistance, srd-proving-cases.md case 43)."
+        "notes": "The SRD's Ghoul Touch (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 36): second level, necromancy, one humanoid a melee touch attack lands on (Touch), paralysed unless a Fortitude save at case 7's difficulty for a second-level spell negates it. Converted: six rounds, the SRD's 1d6+2, its mean rounded up (Kyr's durations are not rolled). Omitted: the stench that sickens those beside the paralysed; the undead's and elves' proof against it beyond the humanoid it wants. Before, Orsino's three rounds on one humanoid against 14 + the caster's level, saved with Strength, no attack roll. Spell resistance answers it (SpellResistance, srd-proving-cases.md case 43)."
       }
     },
     "cone_of_cold": {
@@ -890,7 +890,7 @@
         "srd35": "spell:cone-of-cold",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Cone of Cold (doc/architecture/mission-22/srd-proving-cases.md, case 7): fifth level, 1d6 cold a casting level to 15d6 at the fifteenth (by #castingLevel), a cone (the rules' areas: every place from the caster out to where it is aimed, friend or foe), a Reflex save for half. Converted: the save's difficulty is the SRD's 10 + the spell's level + the casting score's modifier, and half the casting level, since a Westernesse save adds the saver's whole level where the SRD's base save adds about half of it (18 for a ninth-level caster of 16 is 22). Before, Orsino's 3d12 on 1d6 + half the level foes drawn at random, a magic save against 15. Spell resistance answers it (SpellResistance, srd-proving-cases.md case 43). Its cold sets off none of Orsino's freezing (the SRD's harm lays nothing by its kind: triggers false, srd-proving-cases.md case 56)."
+        "notes": "The SRD's Cone of Cold (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 7): fifth level, 1d6 cold a casting level to 15d6 at the fifteenth (by #castingLevel), a cone (the rules' areas: every place from the caster out to where it is aimed, friend or foe), a Reflex save for half. Converted: the save's difficulty is the SRD's 10 + the spell's level + the casting score's modifier, and half the casting level, since a Westernesse save adds the saver's whole level where the SRD's base save adds about half of it (18 for a ninth-level caster of 16 is 22). Before, Orsino's 3d12 on 1d6 + half the level foes drawn at random, a magic save against 15. Spell resistance answers it (SpellResistance, srd-proving-cases.md case 43). Its cold sets off none of Orsino's freezing (the SRD's harm lays nothing by its kind: triggers false, srd-proving-cases.md case 56)."
       }
     },
     "lightning_bolt": {
@@ -921,7 +921,7 @@
         "srd35": "spell:lightning-bolt",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Lightning Bolt (doc/architecture/mission-22/srd-proving-cases.md, case 9): 1d6 electricity a casting level to 10d6 at the tenth (by #castingLevel), a line (the rules' areas: the one aimed at, and the first standing in each place the line crosses from the caster out to the far end, friend or foe), a Reflex save for half at the SRD's difficulty for a third-level spell and half the casting level (case 7's conversion). Its level the SRD's third since case 12 (Orsino's had been the fourth). Omitted: the SRD's bolt setting things alight and breaking through barriers. Before, Orsino's 3d8 on two foes drawn at random, a magic save against 15, and paralysis on a second save, which the SRD's has not. Spell resistance answers it (SpellResistance, srd-proving-cases.md case 43). Its lightning sets off nothing by its kind (the SRD's harm lays nothing by its kind: triggers false, srd-proving-cases.md case 56)."
+        "notes": "The SRD's Lightning Bolt (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 9): 1d6 electricity a casting level to 10d6 at the tenth (by #castingLevel), a line (the rules' areas: the one aimed at, and the first standing in each place the line crosses from the caster out to the far end, friend or foe), a Reflex save for half at the SRD's difficulty for a third-level spell and half the casting level (case 7's conversion). Its level the SRD's third since case 12 (Orsino's had been the fourth). Omitted: the SRD's bolt setting things alight and breaking through barriers. Before, Orsino's 3d8 on two foes drawn at random, a magic save against 15, and paralysis on a second save, which the SRD's has not. Spell resistance answers it (SpellResistance, srd-proving-cases.md case 43). Its lightning sets off nothing by its kind (the SRD's harm lays nothing by its kind: triggers false, srd-proving-cases.md case 56)."
       }
     },
     "burning_hands": {
@@ -951,7 +951,7 @@
         "srd35": "spell:burning-hands",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Burning Hands (doc/architecture/mission-22/srd-proving-cases.md, case 12): first level, 1d4 fire a casting level to 5d4 at the fifth (by #castingLevel), a cone (the rules' areas), a Reflex save for half at the SRD's difficulty and half the casting level (case 7's conversion). Omitted: setting things alight. Before, Orsino's second level and 2d6 on every foe, no save. Spell resistance answers it (SpellResistance, srd-proving-cases.md case 43)."
+        "notes": "The SRD's Burning Hands (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 12): first level, 1d4 fire a casting level to 5d4 at the fifth (by #castingLevel), a cone (the rules' areas), a Reflex save for half at the SRD's difficulty and half the casting level (case 7's conversion). Omitted: setting things alight. Before, Orsino's second level and 2d6 on every foe, no save. Spell resistance answers it (SpellResistance, srd-proving-cases.md case 43)."
       }
     },
     "acid_splash": {
@@ -1054,7 +1054,7 @@
         "srd35": "spell:acid-arrow",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Acid Arrow (doc/architecture/mission-22/srd-proving-cases.md, case 44): second level (Orsino's first), conjuration, one foe a ranged touch attack lands on (Touch), 2d4 acid, and the acid clinging (acid_clinging: 2d4 acid at the end of its holder's turn) for a round every three casting levels, to six at the eighteenth (Lasting: none at the first and second). No spell resistance (the SRD's). Its acid sets off none of Orsino's acid burn (triggers: false), which the SRD's has not. Omitted: the arrow's range. Before, Orsino's sure 1d4 acid on one foe at the first level, and its acid burn."
+        "notes": "The SRD's Acid Arrow (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 44): second level (Orsino's first), conjuration, one foe a ranged touch attack lands on (Touch), 2d4 acid, and the acid clinging (acid_clinging: 2d4 acid at the end of its holder's turn) for a round every three casting levels, to six at the eighteenth (Lasting: none at the first and second). No spell resistance (the SRD's). Its acid sets off none of Orsino's acid burn (triggers: false), which the SRD's has not. Omitted: the arrow's range. Before, Orsino's sure 1d4 acid on one foe at the first level, and its acid burn."
       }
     },
     "ray_of_frost": {
@@ -1078,7 +1078,7 @@
         "srd35": "spell:ray-of-frost",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Ray of Frost (doc/architecture/mission-22/srd-proving-cases.md, case 45): a cantrip (Orsino's second level), evocation, one foe a ranged touch attack lands on (Touch), 1d3 cold; spell resistance answers it (SpellResistance). Its cold sets off none of Orsino's freezing (triggers: false), which the SRD's has not. Omitted: its range. Before, Orsino's sure 2d6 cold on one foe at the second level."
+        "notes": "The SRD's Ray of Frost (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 45): a cantrip (Orsino's second level), evocation, one foe a ranged touch attack lands on (Touch), 1d3 cold; spell resistance answers it (SpellResistance). Its cold sets off none of Orsino's freezing (triggers: false), which the SRD's has not. Omitted: its range. Before, Orsino's sure 2d6 cold on one foe at the second level."
       }
     },
     "life_drain": {
@@ -1102,7 +1102,7 @@
         "srd35": "spell:vampiric-touch",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Vampiric Touch (doc/architecture/mission-22/srd-proving-cases.md, case 52), Orsino's Life Drain: third level (the SRD's wizard's; Orsino's second), necromancy beside Death (Kyr's casts it as a cleric of Death, and the dead as their own), one foe a melee touch lands on (Touch), 1d6 negative energy (Kyr's necrotic) every two casting levels to 10d6, no save, spell resistance answering it; its harm sets off none of Orsino's necrotic disease (triggers: false). Converted: what it draws mends its caster (Kyr's drain), where the SRD's gives as many temporary hit points for an hour. Before, Orsino's 1d6 necrotic at every level, no touch, negated by a magic save against 15."
+        "notes": "The SRD's Vampiric Touch (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 52), Orsino's Life Drain: third level (the SRD's wizard's; Orsino's second), necromancy beside Death (Kyr's casts it as a cleric of Death, and the dead as their own), one foe a melee touch lands on (Touch), 1d6 negative energy (Kyr's necrotic) every two casting levels to 10d6, no save, spell resistance answering it; its harm sets off none of Orsino's necrotic disease (triggers: false). Converted: what it draws mends its caster (Kyr's drain), where the SRD's gives as many temporary hit points for an hour. Before, Orsino's 1d6 necrotic at every level, no touch, negated by a magic save against 15."
       }
     },
     "shocking_grasp": {
@@ -1126,7 +1126,7 @@
         "srd35": "spell:shocking-grasp",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Shocking Grasp (doc/architecture/mission-22/srd-proving-cases.md, case 35): first level (Orsino's second), 1d6 electricity a casting level to 5d6 at the fifth (by #castingLevel), on one foe a melee touch attack lands on (Touch: worn armour, hide and an armour of force do not count). Omitted: the +3 against a foe in metal armour; a touch's critical (Kyr's criticals are a weapon's weight); holding the charge. Its harm is Kyr's electric, as Lightning Bolt's: Orsino's lightning may paralyse, which the SRD's has not. Before, Orsino's 2d6 lightning on one foe, no attack roll. Spell resistance answers it (SpellResistance, srd-proving-cases.md case 43). Its lightning sets off nothing by its kind (the SRD's harm lays nothing by its kind: triggers false, srd-proving-cases.md case 56)."
+        "notes": "The SRD's Shocking Grasp (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 35): first level (Orsino's second), 1d6 electricity a casting level to 5d6 at the fifth (by #castingLevel), on one foe a melee touch attack lands on (Touch: worn armour, hide and an armour of force do not count). Omitted: the +3 against a foe in metal armour; a touch's critical (Kyr's criticals are a weapon's weight); holding the charge. Its harm is Kyr's electric, as Lightning Bolt's: Orsino's lightning may paralyse, which the SRD's has not. Before, Orsino's 2d6 lightning on one foe, no attack roll. Spell resistance answers it (SpellResistance, srd-proving-cases.md case 43). Its lightning sets off nothing by its kind (the SRD's harm lays nothing by its kind: triggers false, srd-proving-cases.md case 56)."
       }
     },
     "fireball": {
@@ -1157,7 +1157,7 @@
         "srd35": "spell:fireball",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Fireball (doc/architecture/mission-22/srd-proving-cases.md, case 12): third level, 1d6 fire a casting level to 10d6 at the tenth (by #castingLevel), a burst (the rules' areas: everyone in the place it bursts in), a Reflex save for half at the SRD's difficulty and half the casting level (case 7's conversion). Omitted: the bead's range and setting things alight. Before, Orsino's fourth level and 6d6, a magic save against 15. Spell resistance answers it (SpellResistance, srd-proving-cases.md case 43). Its fire sets off none of Orsino's burning (the SRD's harm lays nothing by its kind: triggers false, srd-proving-cases.md case 56)."
+        "notes": "The SRD's Fireball (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 12): third level, 1d6 fire a casting level to 10d6 at the tenth (by #castingLevel), a burst (the rules' areas: everyone in the place it bursts in), a Reflex save for half at the SRD's difficulty and half the casting level (case 7's conversion). Omitted: the bead's range and setting things alight. Before, Orsino's fourth level and 6d6, a magic save against 15. Spell resistance answers it (SpellResistance, srd-proving-cases.md case 43). Its fire sets off none of Orsino's burning (the SRD's harm lays nothing by its kind: triggers false, srd-proving-cases.md case 56)."
       }
     },
     "mind_thrust": {

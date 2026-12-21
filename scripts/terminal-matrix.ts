@@ -1,11 +1,12 @@
 // The terminal matrix (TB-06): blind walks through the runner (src/cli/runner.ts), every calling, each with a
 // background of its kind and an origin, on a few seeds, by a few policies; what each build was offered, led with,
-// chose and came to, written to doc/architecture/mission-21/terminal/matrix.md. Bounded: one world drawn per walk, a
+// chose and came to, written to out/terminal/matrix.md. Bounded: one world drawn per walk, a
 // fixed number of turns. Regenerate with
 //   bun scripts/terminal-matrix.ts [--lab | --create] [--seeds a1,b2,c3] [--turns 20] [--policies straight,curious]
 //     [--out file]
 // --lab walks the laboratory (scripts/laboratory.ts) instead, each build alone in the first town's undertown.
-import { writeFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { dirname } from 'node:path';
 import { DrawnWorld } from '../src/composition/drawn-world';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Runner } from '../src/cli/runner';
@@ -164,8 +165,8 @@ export class TerminalMatrix {
   static async main() {
     const seeds = this.flag('seeds', 'a1,b2,c3').split(','), turns = Number(this.flag('turns', '20'));
     const policies = this.flag('policies', 'straight,curious').split(',') as Policy[];
-    const out = this.flag('out', this.lab ? 'doc/architecture/mission-21/laboratory/matrix.md'
-      : 'doc/architecture/mission-21/terminal/matrix.md');
+    const out = this.flag('out', this.lab ? 'out/laboratory/matrix.md' : 'out/terminal/matrix.md');
+    await mkdir(dirname(out), { recursive: true });
     await writeFile(out, this.report(await this.walks(seeds, policies, turns), seeds, policies, turns));
     console.error(`wrote ${out}`);
   }

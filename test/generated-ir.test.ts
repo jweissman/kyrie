@@ -7,7 +7,8 @@ import { RuntimeCapabilities } from '../src/campaign/runtime-capabilities';
 // The settlement writer's Observe, the Topic each town's keeper is asked of a land beyond by (by bytes the largest
 // of a drawn country's constructs) and the stretches' ways and sights (RegionTracts' Passage and Observe, the next),
 // declared as values, each where its line was and nothing of it in the text (ModuleSource; AX-04,
-// doc/architecture/mission-22/generated-ir.md), held to the text they stand for by a differential harness: over the
+// doc/architecture/mission-22/generated-ir.md (archived: docs-prune-2026-12-28)), held to the text they stand for by a
+// differential harness: over the
 // six countries, a1 and iscoed,
 // each world begun twice in one process, once with the values written as their Kyr and parsed as before, once lowered
 // into their files' modules, and the two the same module and the same game. A malformed value is refused by the

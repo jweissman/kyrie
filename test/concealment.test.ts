@@ -7,7 +7,8 @@ import { ModifierSet } from '../src/rules/modifiers';
 import { CombatTelling } from '../src/ui/combat-telling';
 import type { CombatEvent, Fighter } from '../src/model';
 
-// Concealment as a fight rule (doc/architecture/mission-22/srd-proving-cases.md, case 57): a blow that lands at one
+// Concealment as a fight rule (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case
+// 57): a blow that lands at one
 // concealed is thrown for again on d100, and misses at or under the concealment's chance (Blur's 20); the forecast
 // says as much; of two sources the better holds, never summed; and the page tells the miss as the blur's.
 const c = new Content('concealment');

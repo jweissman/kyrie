@@ -1,4 +1,5 @@
-  // BX-01's tiny science-fiction expedition (BX-01, doc/architecture/mission-22/boundary-brief.md): an orbital station, a
+  // BX-01's tiny science-fiction expedition (BX-01,
+  // doc/architecture/mission-22/boundary-brief.md (archived: docs-prune-2026-12-28)): an orbital station, a
   // shuttle run to a planet, its surface and a dead survey outpost, a problem that matters, and a return to report and
   // trade. Two nested scales (the system and the station or the planet; the planet's surface and the outpost) and one
   // journey: the platform's own passages, travel and actions. Nothing here names Westernesse's catalog but what the

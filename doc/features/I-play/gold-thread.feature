@@ -249,7 +249,8 @@ Feature: Aims and the gold thread
   @CR-01 @P1 @direction @deferred
   Scenario: A hunter's career
     Wanted: A hunter's career: royal posting → dragon venture → knighthood → royal game-warden → continuing bounties
-      and honors (doc/architecture/mission-22/career-brief.md, the owner's commission of 17 November)
+      and honors (doc/architecture/mission-22/career-brief.md (archived: docs-prune-2026-12-28), the owner's commission
+      of 17 November)
     Status: deferred (19 Nov, re-triaged)
     How: M23 candidate: careers are out of M22's scope (planning-report §5); phases 1 and 2 held
       (test/small/career-proof, test/career-world); left: forms of address, trophies with history, the Record of

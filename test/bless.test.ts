@@ -3,7 +3,8 @@ import { Battle } from '../src/arena';
 import { Content } from '../src/content';
 import type { Fighter } from '../src/model';
 
-// Bless, the SRD's (doc/architecture/mission-22/srd-proving-cases.md, case 17): the caster and every ally, for a
+// Bless, the SRD's (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 17): the
+// caster and every ally, for a
 // minute (ten rounds), where Orsino's blessed one ally for three. This spec is its play-identity test.
 const c = new Content('bless');
 const hardy = (f: Fighter): Fighter => ({ ...f, level: 3, hp: 300, maxHp: 300 });

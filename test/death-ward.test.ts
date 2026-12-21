@@ -7,7 +7,8 @@ import { CombatTelling } from '../src/ui/combat-telling';
 import type { Creature } from '../src/creature';
 import type { CombatEvent } from '../src/model';
 
-// Death Ward, what the SRD's wards (doc/architecture/mission-22/srd-proving-cases.md, case 8): no level is taken of the
+// Death Ward, what the SRD's wards (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28),
+// case 8): no level is taken of the
 // warded (a wraith's touch, any enervate), told as an immunity, and the dark's harm (necrotic: the Negative's law
 // among it, GT-01) does not touch them. A wraith at a warded hero, the hero only waiting.
 const c = new Content('death-ward');

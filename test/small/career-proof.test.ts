@@ -9,7 +9,8 @@ import { PlaySession } from '../../src/session/play-session';
 // Each probe on the kernel and the packages it reads (OR-407).
 const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['belongings', 'probing', 'inhabitants'], ...options });
 
-// The hunter's career, its smallest proof (CR-01; doc/architecture/mission-22/career-phase1.md): a royal posting at
+// The hunter's career, its smallest proof (CR-01;
+// doc/architecture/mission-22/career-phase1.md (archived: docs-prune-2026-12-28)): a royal posting at
 // Hollow Ford, a dragon on the Crag above it, wolves at the fold whose bounty arises from what they take, and the
 // royal game-warden at Dun Rìerdan (test/fixtures/career/career.kyr). The four things the brief asks tested. The
 // fixture's Scathe is a dragon; where a fight with it is to be won here, it is a wyrmling, for a deed is proved by

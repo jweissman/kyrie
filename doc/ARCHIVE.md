@@ -181,3 +181,17 @@ specs replay. The findings were triaged into the registers; cold play as it is r
 - `doc/architecture/mission-22/cold/{cold-2-log.md,cold-2-report.md,cold-3-log.md,cold-3-report.md,cold-4-log.md,cold-4-report.md,cold-5-log.md}`
 - `doc/architecture/mission-22/cold/{cold-5-report.md,cold-6-log.md,cold-6-report.md,cold-7-log.md,cold-7-report.md,cold-8-log.md,cold-9-log.md}`
 - `doc/architecture/mission-22/cold/{cold-9-report.md,cold-9-triage.md}`
+
+### Mission 21's record and alpha's notes
+
+Mission 21's terminal and laboratory walks, its rules notes and its pins, and Mission 22 alpha's briefs, reviews and
+studies. Alpha's verdict is doc/architecture/mission-22/closeout.md (kept), the rulings AGENTS.md, the open rows the
+registers; the SRD reports generated into mission-21/rules/ are not archived. The walks' writers
+(scripts/terminal-walks.ts, terminal-matrix.ts, experience-matrix.ts, capstones.ts, test/support/ui-discovery.ts) now
+write under out/.
+
+- `doc/architecture/mission-21/rules/{common-names.md,engine-pressure.md,magic-missile.md,placements.md,proof-slices.md,recovery.md,srd-invariants.md}`
+- `doc/architecture/mission-21/{button-data.json,capstones.md,laboratory/,order-independent-generation.md,terminal/,verb-pins.md}`
+- `doc/architecture/mission-22/{adventure-structure-brief.md,boredom-census.md,boundary-brief.md,career-brief.md,career-phase1.md,feature-pins-brief.md}`
+- `doc/architecture/mission-22/{generated-ir.md,indicator-appendix.md,maturity-track.md,onboarding-diagnosis.md,review-071f20dd.md,review-43697c8a.md}`
+- `doc/architecture/mission-22/{review-e729.md,semantic-tracing.md,srd-proving-cases.md}`
