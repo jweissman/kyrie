@@ -234,3 +234,8 @@ Feature: Jobs, debts and payoffs
     Spec: test/small/tally-board.test.ts
     In: the tally-board
     Test: recognizes a band already driven off and pays the posted price once
+
+  Scenario: recognizes a band already driven off and pays the posted price once
+    Spec: test/small/tally-board.test.ts
+    In: the tally-board
+    Test: recognizes a band already driven off and pays the posted price once
