@@ -579,6 +579,18 @@ jobs:
           PYCODE
       - run: bun test test/world-in-the-page-browser.test.ts -t ahead
         env: { KYRIE_BROWSER: "1" }
+      - name: Measure the same prepared start with its screen built on request
+        env: { KYRIE_BROWSER: "1" }
+        run: |
+          python3 - <<'PYCODE'
+          from pathlib import Path
+          file = Path('web/engine/engine-starts.ts')
+          text = file.read_text()
+          line = '      if (!asked) { ScreenModel.build(kept.campaign); }'
+          assert text.count(line) == 1
+          file.write_text(text.replace(line, ''))
+          PYCODE
+          bun test test/world-in-the-page-browser.test.ts -t ahead
   browser:
     if: ${{ (!inputs.only && github.ref == 'refs/heads/main') || contains(format(' {0} ', inputs.only), ' browser ') }}
     name: "4 · browser specs ${{ matrix.shard }}/6"
