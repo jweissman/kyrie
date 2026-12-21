@@ -13,6 +13,8 @@ export type Tone = 'way' | 'person' | 'creature' | 'thing' | 'company' | 'item' 
 // One thing the player can choose. A choice either performs its command when chosen or opens a short list of
 // further choices (who carries the torch, which goods to buy). A disabled choice says why it cannot be done.
 export interface Choice {
+  // A look promoted as its sole act keeps the look's marks, but the drawn act has its own id.
+  drawnAs?: string;
   id: string; label: string; tone: Tone;
   // act: the grounded act its row carries (row.action.id), which a client sends with the command (OR-8750).
   command?: string; act?: string; children?: Choice[];

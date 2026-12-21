@@ -32,7 +32,7 @@ export class PageRunner {
     const drawn = await this.drawn();
     const primary = drawn.length ? drawn
       : (led.size ? choices.filter(c => led.has(c.id)) : choices.slice(0, 4)).map(PageRunner.row);
-    const rest = choices.filter(c => !primary.some(p => p.id === c.id)).map(PageRunner.row);
+    const rest = PageRunner.rest(choices, primary, s.asked);
     return { turn: this.turn, moment: s.mode, at: s.place?.name ?? s.place?.id, scene: { lines },
       offer: { primary, rest },
       ...s.combat ? { fight: { yours: s.combat.ours, foes: s.combat.foes, outcome: s.combat.outcome } } : {},
@@ -46,6 +46,12 @@ export class PageRunner {
   // third zombie "with no gauge").
   static lines(text: string): string[] {
     return text.split('\n').map(l => l.trim()).filter((l, i, all) => l && l !== all[i - 1]).slice(0, 100);
+  }
+  // A find led with by its sole act has no second, undrawn look to offer among the rest.
+  static rest(choices: ChoiceShape[], primary: Row[], asked: ChoiceShape[] = []): Row[] {
+    const shown = new Set(primary.map(p => p.id));
+    for (const c of asked) { if (c.drawnAs && shown.has(c.drawnAs)) { shown.add(c.id); } }
+    return choices.filter(c => !shown.has(c.id)).map(PageRunner.row);
   }
   private static row(c: ChoiceShape): Row {
     return { id: c.id, label: c.label, ...c.disabled ? { aspects: [`shut: ${c.disabled}`] } : {} };

@@ -314,7 +314,8 @@ export class MenuModel {
       minutes: choice.minutes ?? 0 };
   }
   static shape(c: Choice) {
-    return { id: c.id, label: c.label, ...(c.command ? { command: c.command } : {}),
+    return { id: c.id, label: c.label, ...c.drawnAs ? { drawnAs: c.drawnAs } : {},
+      ...(c.command ? { command: c.command } : {}),
       ...(c.children ? { children: c.children.length } : {}), ...(c.disabled ? { disabled: c.disabled } : {}) };
   }
 }
