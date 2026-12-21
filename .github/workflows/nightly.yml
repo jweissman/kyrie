@@ -163,7 +163,8 @@ jobs:
   # strict pass run here. Outside the funnel, allowed to fail, every step too.
   health:
     name: the health meter (a window, never a gate)
-    needs: [quality, quantity, paintings, earnings]
+    # The health page must see the late browser and suite results even on a red night.
+    needs: [quality, quantity, paintings, earnings, funnel]
     if: ${{ !cancelled() && ((!inputs.only && github.ref == 'refs/heads/main') || contains(format(' {0} ', inputs.only), ' health ')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -258,6 +259,8 @@ jobs:
         id: page
         if: ${{ !cancelled() }}
         continue-on-error: true
+        env:
+          NIGHTLY_FUNNEL: ${{ !inputs.only && (needs.funnel.outputs.verdict || 'unavailable') || '' }}
         run: bun scripts/health/page-write.ts --by "nightly run ${{ github.run_id }}"
       - name: Commit the health page to main
         if: ${{ !cancelled() && steps.page.outcome == 'success' && github.ref == 'refs/heads/main' }}
@@ -611,6 +614,8 @@ jobs:
   # reads the stages it ran: one it skipped is told, not counted.
   funnel:
     name: the funnel
+    outputs:
+      verdict: ${{ steps.stages.outputs.verdict }}
     if: always()
     needs: [suite, quality, quantity, paintings, earnings, starts, kyr-lint, play, long, browser, webkit, tour]
     runs-on: ubuntu-latest
@@ -618,8 +623,12 @@ jobs:
     defaults: { run: { working-directory: . } }
     steps:
       - name: Read the stages
+        id: stages
         env: { NEEDS: "${{ toJSON(needs) }}", ONLY: "${{ inputs.only }}" }
         run: |
           echo "$NEEDS" | jq -r '"| Stage | Job | Result |", "|---|---|---|", (to_entries[] | "| \(if .key == "suite" then "1" elif (.key | IN("quality","quantity","paintings","earnings","starts","kyr-lint")) then "2" elif .key == "play" then "3 (evidence)" elif .key == "tour" then "4 (evidence)" else "4" end) | \(.key) | \(.value.result) |")' >> "$GITHUB_STEP_SUMMARY"
           bad=$(echo "$NEEDS" | jq -r 'to_entries[] | select((.key | IN("play","tour")) | not) | select(.value.result != "success") | select(env.ONLY == "" or .value.result != "skipped") | .key')
+          # Publish exactly the stage names used by this gate before failing the job.
+          verdict=${bad:-green}
+          echo "verdict=${verdict//$'\n'/, }" >> "$GITHUB_OUTPUT"
           test -z "$bad" || { echo "red at: $bad"; exit 1; }

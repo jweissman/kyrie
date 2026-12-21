@@ -41,7 +41,8 @@ export class HealthPage {
   // Every line the page has, in its order, with its name: a line not yet read says so.
   static readonly lines: [string, string][] = [
     ['verdict', 'Fun'], ['cold', 'Cold play'], ['opening', 'First quarter hour'], ['defects', 'Defects'],
-    ['quality', 'Experience gate'], ['performance', 'Performance'], ['world', 'World'], ['guards', 'World guards'], ['daily', 'Combats per game day'],
+    ['funnel', 'Nightly gates'], ['quality', 'Experience gate'],
+    ['performance', 'Performance'], ['world', 'World'], ['guards', 'World guards'], ['daily', 'Combats per game day'],
     ['exposure', 'Atlas colours'], ['novelty', 'New words'], ['atlas', 'Atlas census'], ['parity', 'Parity'],
     ['features', 'Features'], ['debt', 'Debt'], ['exit', 'Exit'], ['soak', 'Long lives'],
   ];
