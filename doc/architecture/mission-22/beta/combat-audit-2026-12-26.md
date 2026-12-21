@@ -221,3 +221,20 @@ contrast checks passed, with no missed frames.
 After the lodging and arrival fixes, full branch CI 50793707908 and world gate
 50793712706 passed together. Job 156750116790 repeated the 26% result and
 the 21% median, including the 17% reading in the oubliette.
+
+### The passage-grave in isolation (r5, OR-10327)
+
+The millrace result above is the control. The forecourt and passage-grave
+changes remain off main. All readings use the same limits.
+
+| Trial | Evidence | What changed |
+| --- | --- | --- |
+| Three territorial fire beetles and two mound zombies | CI 50796833224 and the paired world reading | Trivial fights fell to 24%, but the swarm median reached nine rounds against a ceiling of three. |
+| Hawise's recorded choices, each change separately | 50798859016, job 156767535886 | Searching the forecourt on move 29 provoked the territorial beetles. Move 30 could no longer draw from the robbers' camp. With the zombies alone Hawise still reached moves 124, 125, 235, 246 and 251. |
+| Keep the beetles wary | 50800806357, job 156774166272 | On nine focused checks, the beetle change alone passed eight and lost the start. Both changes together passed five. The monk's route moved and coin reached 553 against 315. The zombies alone passed all nine. |
+| Two mound zombies alone | CI 50803741297 and quantity 50803746390, job 156784126045 | The full walks found 64 empty turns against 62. Wren's first checksum moved. The mage fell on expedition five. Trivial bands rose from 26% to 28% overall and from 46% to 50% on the first level. The median cost held at 21% and swarms at three rounds. |
+
+The forecourt interruption is a change of behaviour on search. The empty
+turns and the mage's loss persist with that change removed. A new replay
+checksum alone cannot clear the latter trial. Follow the mage's fifth trip
+and compare the first-level bands by room before retuning the grave.
