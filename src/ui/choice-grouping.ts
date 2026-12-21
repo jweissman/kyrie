@@ -1,4 +1,3 @@
-import { OffTrail } from '../presentation/off-trail';
 import { NewsFold } from './news-fold'; import { Lessons } from './lessons';
 import type { Operator, Predicate } from 'kyr-lang';
 import { Presses, type Held } from '../presentation/press';
@@ -376,7 +375,7 @@ export class ChoiceGrouping {
     else if (onWay) {
       this.exit(out, context.passageOf.get(onWay)!, { acts: [], path: this.under(onWay, path, context), leaf });
     }
-    else { this.insert(out.camp, path, OffTrail.way(row.action, context.world) ? { ...leaf, offTrail: true } : leaf); }
+    else { this.insert(out.camp, path, context.offTrail?.(row.action) ? { ...leaf, offTrail: true } : leaf); }
   }
   // What is done to a thing on a way, under it: "Look at the speaking door", then the act without the thing's name.
   private static under(thing: string, path: string[], context: GroupingContext): string[] {
