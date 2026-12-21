@@ -12,3 +12,8 @@ Feature: Making that turns declared inputs into outputs, their materials traced
     Status: open (7 Dec, register-1207)
     How: after the five colours' herbs economy (OR-7715)
     When: M23, World
+
+  Scenario: is offered of two, each once
+    Spec: test/small/brewed-of-two.test.ts
+    In: a thing made of two
+    Test: is offered of two, each once

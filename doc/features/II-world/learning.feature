@@ -22,3 +22,8 @@ Feature: Learning: colleges, libraries, scholars
     Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was TS-01
       (doc/architecture/record.md)
     When: re-heard, 29 Nov
+
+  Scenario: earns the encyclopedia in a library, and keeps it on leaving
+    Spec: test/small/surfaces-earned.test.ts
+    In: surfaces earned
+    Test: earns the encyclopedia in a library, and keeps it on leaving

@@ -14,3 +14,8 @@ Feature: New instruments and skills that make known places new
       of the ordinary building over an ancient installation
       (doc/design/worldbuilding-record.md (archived: docs-prune-2026-12-28))
     Status: open (21 Dec): recorded, not activated; in no slice or queue
+
+  Scenario: asks in turn, teaches for coin what then shows in the woods, and tests before telling
+    Spec: test/features/world/the-herb-wife-asks.pin.test.ts
+    In: World › The herb-wife asks, and the shrine tests
+    Test: asks in turn, teaches for coin what then shows in the woods, and tests before telling

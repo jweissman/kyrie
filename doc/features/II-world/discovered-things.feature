@@ -19,3 +19,8 @@ Feature: Exploration finding places, resources, ways, dangers, dwellers and old 
       in the hex, an encounter table rolled, a treasure cache (Deem's treasure tables), or nothing; its cost a fatigue
       point (no fatigue points in the rules yet: only weary; with the economy's slice, OR-8737). OR-8736 its duplicate
     Status: open (9 Dec)
+
+  Scenario: is found by searching where it starts, without hearing of the trouble
+    Spec: test/way-in.test.ts
+    In: a hidden way in
+    Test: is found by searching where it starts, without hearing of the trouble

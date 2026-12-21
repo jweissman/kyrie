@@ -13,3 +13,8 @@ Feature: Markets, caravans and routes joining the work of different towns
     How: a route a carrier of capacities between places, a break felt by every process downstream (III supply-breaks,
       transport), its repair an act with consequences told by people
     Status: open (21 Dec): recorded, not activated; in no slice or queue
+
+  Scenario: makes the inns at either end of a tolled road dearer, stops the company there, and remembers one that runs it
+    Spec: test/generated-economy.test.ts
+    In: generated campaigns
+    Test: makes the inns at either end of a tolled road dearer, stops the company there, and remembers one that runs it

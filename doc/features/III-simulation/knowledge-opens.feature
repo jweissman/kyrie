@@ -19,3 +19,8 @@ Feature: Knowledge that opens what could not be done before
       exercise of 18 December's knowledge-gated way); written by a gamma author in Kyr with no native change, its cost
       measured (OR-9280)
     Status: open (21 Dec): recorded, not activated; in no slice or queue
+
+  Scenario: teaches for coin a skill that then notices what it is for
+    Spec: test/features/choice/asked-in-turn.pin.test.ts
+    In: Choice › Asked in turn
+    Test: teaches for coin a skill that then notices what it is for

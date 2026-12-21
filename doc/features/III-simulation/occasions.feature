@@ -14,3 +14,8 @@ Feature: Occasions that bring people and circumstance into a meaningful meeting
     How: occasions on the calendar as gatherings of people with aims (III occasions, II social-places), each person's
       presence and errand their own
     Status: open (21 Dec): recorded, not activated; in no slice or queue
+
+  Scenario: takes up its matters in order, each until it is decided or its time is up, and is over after the last
+    Spec: test/occasions.test.ts
+    In: an occasion
+    Test: takes up its matters in order, each until it is decided or its time is up, and is over after the last

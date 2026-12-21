@@ -13,3 +13,8 @@ Feature: Places whose resources, dwellers, building and troubles come from one h
     Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was OR-66
       (doc/architecture/record.md)
     When: re-heard, 29 Nov
+
+  Scenario: carries what Deem drew into play: a keep in marsh country stands drowned, and its well is shut
+    Spec: test/world-assembly.test.ts
+    In: a generated region with situated scenarios
+    Test: carries what Deem drew into play: a keep in marsh country stands drowned, and its well is shut

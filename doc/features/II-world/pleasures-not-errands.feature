@@ -15,3 +15,8 @@ Feature: Pleasures taken without becoming an undertaking or a sale
       (doc/design/fun-fridays.md (archived: docs-prune-2026-12-28);
       test/features/pleasure), which already play some of these but are not yet bound to this capability
     Status: open (21 Dec): recorded, not activated; in no slice or queue
+
+  Scenario: are each played through, and remembered on coming back
+    Spec: test/features/pleasure/pleasures-in-town.pin.test.ts
+    In: three pleasant things on Edderwick's green
+    Test: are each played through, and remembered on coming back

@@ -11,3 +11,8 @@ Feature: Magic learnt, inherited, granted, held in things or got by wonder
     Status: open (7 Dec, register-1207)
     How: held with the magic directions
     When: M23, World
+
+  Scenario: keeps a wand used out of a fight, with one charge fewer, until its last
+    Spec: test/item-gaps.test.ts
+    In: what the item audit found the runtime left undone
+    Test: keeps a wand used out of a fight, with one charge fewer, until its last

@@ -39,3 +39,8 @@ Feature: Senses with their reach, keenness and limits
       (asks/2026-12-24-playtest.md)
     Status: open (24 Dec)
     When: M22-beta, Game
+
+  Scenario: tells the reek and not the mud in the dark, and both by a light
+    Spec: test/small/senses-told.test.ts
+    In: a line told by its sense
+    Test: tells the reek and not the mud in the dark, and both by a light

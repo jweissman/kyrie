@@ -16,3 +16,8 @@ Feature: Tracks, spoor, sounds and droppings to read
       (doc/architecture/mission-22/beta/authoring-exercise-2026-12-18.md (archived: docs-prune-2026-12-28))
       the first
     Status: open (21 Dec): recorded, not activated; in no slice or queue
+
+  Scenario: is heard from the stair, its spoor seen on a look, and the way in says it may come at you
+    Spec: test/small/foreboding.test.ts
+    In: a band that falls on whoever comes in, foreboded
+    Test: is heard from the stair, its spoor seen on a look, and the way in says it may come at you

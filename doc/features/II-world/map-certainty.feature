@@ -13,3 +13,8 @@ Feature: Maps that tell known, inferred, reported and walked ground apart
     How: acceptance: the golden walk is offered a map by ten minutes; a no-map life reaches the first dungeon's
       deepest level by its own ways
     When: M22-beta, Game
+
+  Scenario: shows a place heard of as a mark, a site past the known land as a question, and keeps what is learned
+    Spec: test/land-knowing.test.ts
+    In: what the map knows of a place
+    Test: shows a place heard of as a mark, a site past the known land as a question, and keeps what is learned

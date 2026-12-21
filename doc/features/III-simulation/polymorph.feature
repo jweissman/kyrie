@@ -14,3 +14,8 @@ Feature: A changed form that keeps who it is
     How: a changed form as a body swapped under a kept identity (VI stable-identity, III bodies), its capabilities,
       belongings and bonds each read rightly
     Status: open (21 Dec): recorded, not activated; in no slice or queue
+
+  Scenario: authors a changed form and its acts without changing the live creature body
+    Spec: test/small/gamma-expressive-capability.test.ts
+    In: Gamma expressive capability probes
+    Test: authors a changed form and its acts without changing the live creature body

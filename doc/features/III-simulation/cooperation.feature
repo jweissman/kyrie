@@ -18,3 +18,8 @@ Feature: Many hands on work beyond one
     Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was SR-04
       (doc/architecture/record.md)
     When: re-heard, 29 Nov
+
+  Scenario: executes a named two-role collective act as one action
+    Spec: test/small/gamma-expressive-capability.test.ts
+    In: Gamma expressive capability probes
+    Test: executes a named two-role collective act as one action
