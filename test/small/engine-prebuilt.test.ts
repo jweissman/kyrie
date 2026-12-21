@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'bun:test';
 import { isDeepStrictEqual } from 'node:util';
-import { ModuleParser, TextHash, type Module, type ParseStorage } from 'kyr-lang';
+import { ParseCache, ModuleParser, TextHash, type Module, type ParseStorage } from 'kyr-lang';
 import fantasy from '../../data/rules/fantasy.kyr' with { type: 'text' };
 import { SiteBuild } from '../../src/cli/site-build';
 import { Creation } from '../../web/engine/creation';
-import { ParsePack } from '../../web/engine/parse-pack';
+import { ParsePack, SiteParses } from '../../web/engine/parse-pack';
 import { randomUUID } from '../../web/node-crypto';
 
 // What the site's build makes ahead for the engine's worker (OR-1138): its script compiled once (the bundle's own
@@ -35,6 +35,29 @@ describe('the engine as the site builds it', () => {
   it('keeps a parse whole through its writing out, as the pack carries it', () => {
     const parsed = ModuleParser.parse(fantasy);
     expect(isDeepStrictEqual(JSON.parse(JSON.stringify(parsed)), parsed)).toBe(true);
+  });
+  it('leaves the pack on the server for a prepared title and reads it once for a fresh drawing', async () => {
+    const was = ParseCache.store, requests: string[] = [];
+    const site = { content: 'here', async read(key: string) {
+      requests.push(key);
+      return JSON.stringify({ [TextHash.of('new rule')]: { id: 'new' } });
+    } };
+    const ahead = { content: site.content, parses: 'pack', seeds: { s: { setting: 's', starts: ['start'] } } };
+    const parses = new SiteParses(site, Promise.resolve(ahead));
+    try {
+      expect(await parses.drawsAtTitle()).toBe(false);
+      expect(await new SiteParses(site, Promise.resolve({ ...ahead, seeds: {} })).drawsAtTitle()).toBe(true);
+      expect(requests).toEqual([]);
+      await Promise.all([parses.ready(), parses.ready()]);
+      expect(requests).toEqual(['pack']);
+      expect(ParseCache.store?.get('new rule')?.id).toBe('new');
+    } finally { ParseCache.store = was; }
+  });
+  it('keeps the browser store when the site pack is unreadable', async () => {
+    const was = ParseCache.store, site = { content: 'here', async read() { return 'bad JSON'; } };
+    const parses = new SiteParses(site, Promise.resolve({ content: site.content, parses: 'pack', seeds: {} }));
+    await parses.ready();
+    expect(ParseCache.store).toBe(was);
   });
   it('asks the parses made ahead after the store the browser keeps, and writes only to that one', () => {
     const own = new Map<string, Module>(), written: string[] = [];

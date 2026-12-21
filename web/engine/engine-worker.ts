@@ -6,7 +6,7 @@ import { ParseKeep } from './parse-keep';
 import { EngineAhead } from './engine-ahead';
 import { SiteSnapshots } from './site-snapshots';
 import { EngineStarts } from './engine-starts';
-import { ParsePack } from './parse-pack';
+import { ParsePack, SiteParses } from './parse-pack';
 import { ParseCache } from 'kyr-lang';
 import { FlightMarks } from './flight-marks';
 import type { Envelope, Message } from '../../src/creation/protocol';
@@ -44,9 +44,12 @@ class EngineWorker {
   // The shared clock's time (the page's performance.now() plus its own timeOrigin is the same instant).
   static now(this: void): number { return performance.timeOrigin + performance.now(); }
   // The worlds the site made ahead, their index read at once (EngineAhead: none from a file).
-  static ahead(this: void) {
+  static async ahead(this: void) {
     EngineAhead.store = EngineWorker.site;
-    ParsePack.fetch(EngineAhead.store, EngineAhead.index().then(index => index?.parses));
+    const site = EngineWorker.site;
+    const parses = ParsePack.site = site ? new SiteParses(site, EngineAhead.index()) : undefined;
+    await EngineWorker.keeping;
+    if (!parses || await parses.drawsAtTitle()) { EngineWorker.host.warm(); }
   }
   // What this browser parsed before, read in before anything is asked of the engine (see ParseKeep).
   static readonly keeping = ParseKeep.open().then(keep => { ParseCache.store = keep; });
@@ -55,9 +58,6 @@ EngineWorker.scope.onmessage = EngineWorker.receive;
 // The worker's beat and what goes wrong in it outside an answer, for the page's watchdog and flight recorder (OR-9661).
 FlightMarks.start(EngineWorker.post);
 FlightMarks.watch(EngineWorker.scope);
-// And the parses every new world asks for, fetched beside them, read only where a world is drawn (ParsePack). Asked
-// once the script has run, from a turn of its own: a fetch made on the script's own stack, where a debugger is attached
-// (the browser lane's), had the 22 MB parsed again for the places of that stack (OR-7110).
+// Open the index off the script's own stack (OR-7110). Only a title with no prepared
+// starts draws a world immediately. A custom life asks for its parses in Creation.origin.
 queueMicrotask(EngineWorker.ahead);
-// The rules are the same for every game: they are read as soon as the engine starts, while the title is up.
-void EngineWorker.keeping.then(() => EngineWorker.host.warm());
