@@ -545,7 +545,7 @@ a decision, the engine is missing a hint.
     `src/presentation/promotion.ts`, `src/presentation/choice-list.ts` and `src/frame/menu-model.ts`. Its four layers
     (Deem, Kyr, Kyrie, Presentation) are a conceptual split, not the mechanical one `scripts/layers.ts` enforces.
 
-[^commanded]: `doc/architecture/mission-22/beta/commanded-lifecycle.md` describes the page acting through
+[^commanded]: `doc/architecture/mission-22/beta/commanded-lifecycle.md (archived: docs-archive-2026-12-28)` describes the page acting through
     `session.perform` and `session.enact`. Both are gone from the public surface; every client calls
     `PlaySession.command` (`test/small/one-lifecycle.test.ts`).
 
@@ -561,15 +561,15 @@ None of these is deleted or edited. Each is either outdated, or its architectura
   [^readme]), and its command flow predates `PlaySession.command` and `Commanded`.
 - [doc/architecture/mission-22/beta/platform-separation.md](../architecture/mission-22/beta/platform-separation.md):
   its "where it stands" (Kyr in `src/lang`, 154 edges) is history; the order of extraction is still the plan.
-- [doc/architecture/mission-22/beta/commanded-lifecycle.md](../architecture/mission-22/beta/commanded-lifecycle.md):
+- doc/architecture/mission-22/beta/commanded-lifecycle.md (archived: docs-archive-2026-12-28):
   the migration it planned is done (see [^commanded]); section 3 describes the result.
 - [doc/architecture/mission-22/beta/engine-focus.md](../architecture/mission-22/beta/engine-focus.md): the design is
   built (see [^focus]).
-- [doc/architecture/runtime-boundary-2026-12-13.md](../architecture/runtime-boundary-2026-12-13.md): its account of
+- doc/architecture/runtime-boundary-2026-12-13.md (archived: docs-archive-2026-12-28): its account of
   the worker boundary is folded into section 6; its measurements are of that date.
-- [doc/architecture/mission-22/beta/start-seam.md](../architecture/mission-22/beta/start-seam.md): the country/company
+- doc/architecture/mission-22/beta/start-seam.md (archived: docs-archive-2026-12-28): the country/company
   split it proposed exists (`CountryCache`); its timings are older than `health.json`'s.
-- [doc/architecture/mission-22/beta/incremental-frame-2026-11-27.md](../architecture/mission-22/beta/incremental-frame-2026-11-27.md):
+- doc/architecture/mission-22/beta/incremental-frame-2026-11-27.md (archived: docs-archive-2026-12-28):
   a baseline from before the presenter graph and kept groundings; section 5 gives today's mechanisms.
 - [doc/architecture/mission-22/beta/installed-domain.md](../architecture/mission-22/beta/installed-domain.md): its
   layer table places the language in `src/lang`, and its Tethys domain is not built (see [^tethys]).

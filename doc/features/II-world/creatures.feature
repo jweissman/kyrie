@@ -45,7 +45,7 @@ Feature: Creatures with lore
   @OR-526 @P3 @direction
   Scenario: SRD proving case 66, the spiders' mother as the SRD Large monstrous spider, deferred at…
     Wanted: SRD proving case 66, the spiders' mother as the SRD Large monstrous spider, deferred at alpha's close
-      (handoff-beta.md) and never filed | mission-22/handoff-beta.md; srd-proving-cases.md
+      (doc/architecture/mission-22/handoff-beta.md (archived: docs-archive-2026-12-28)) and never filed | doc/architecture/mission-22/handoff-beta.md (archived: docs-archive-2026-12-28); srd-proving-cases.md
     Status: open (25 Nov)
     When: rules
 

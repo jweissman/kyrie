@@ -99,7 +99,7 @@ Blank or wrong because of how a place or person is bound, not for want of a pain
 - **Portraits:** a calling or a life, its tools in hand, never a named person.
 - **Name** it as given, and drop it in `assets/bg/` (scenes) or `assets/portraits/` (portraits).
 - **Light:** one light per painting. A room wanted after dark shows no window light.
-- **Import:** see doc/architecture/mission-22/handoff-beta.md (Paintings). Then re-run the census.
+- **Import:** see doc/architecture/mission-22/handoff-beta.md (archived: docs-archive-2026-12-28) (Paintings). Then re-run the census.
 
 ## The owner's folders by terrain and subject
 

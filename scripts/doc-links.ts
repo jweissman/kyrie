@@ -39,9 +39,11 @@ export class DocLinks {
         .map(link => ({ file, link })));
   }
   // Every archived citation in the documents that the manifest does not list, and every archived path written bare
-  // (as plain text: a link to one is broken by the first check). The manifest itself lists them so.
+  // (as plain text: a link to one is broken by the first check). The manifest itself lists them so, and the owner's
+  // asks are kept verbatim, as written.
+  static readonly verbatim = 'doc/architecture/mission-22/beta/asks/';
   static unarchived(files = this.markdown()): Broken[] {
-    return files.filter(file => file !== DocArchive.manifest).flatMap(file => {
+    return files.filter(file => file !== DocArchive.manifest && !file.startsWith(this.verbatim)).flatMap(file => {
       const text = readFileSync(file, 'utf8');
       return [...text.matchAll(/\bdoc\/[\w./-]*[\w/]/g)]
         .filter(m => DocArchive.noted(text, m.index + m[0].length) ? !DocArchive.has(m[0])

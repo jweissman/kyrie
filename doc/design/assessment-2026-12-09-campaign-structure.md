@@ -80,7 +80,7 @@ In a year: the five frames as variations over one substrate, institutions with t
 at the prince's scale, and Cosmopolite as the proof that the substrate is the product.
 
 **Held, not commissioned:** nothing here enters beta's sprints until the owner says so. The three small thoughts are
-held as directions in sprint-2026-12-10.md.
+held as directions in doc/architecture/mission-22/beta/sprint-2026-12-10.md (archived: docs-archive-2026-12-28).
 
 ---
 
@@ -202,7 +202,7 @@ happens (the authoritative resolution, which no policy can see ahead of time exc
   the browser's own speech synthesis to begin. Its raw trace and dialogue-only script are kept beside it. It proceeds now
   on existing autoplay and typed narration, and it is meant to show the deficiencies, not wait for them to be fixed.
 
-Both enter the Instruments backlog after OR-8097 and OR-8131 (sprint-2026-12-10.md), within the cap of three builders.
+Both enter the Instruments backlog after OR-8097 and OR-8131 (doc/architecture/mission-22/beta/sprint-2026-12-10.md (archived: docs-archive-2026-12-28)), within the cap of three builders.
 
 ## Sequencing, as a dependency hypothesis
 

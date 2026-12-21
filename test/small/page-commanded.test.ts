@@ -9,7 +9,8 @@ import type { Entry, Frame } from '../../src/creation/protocol';
 import type { PlaySession } from '../../src/session/play-session';
 
 // The page's host acts through the session's one public lifecycle (OR-9503; doc/architecture/mission-22/beta/
-// commanded-lifecycle.md): a row, a journey's leg, an aim followed and a command of the focus each go through
+// doc/architecture/mission-22/beta/commanded-lifecycle.md (archived: docs-archive-2026-12-28)): a row, a journey's leg,
+// an aim followed and a command of the focus each go through
 // PlaySession.command, and the host keeps the Commanded it returns. What it tells of the act is that command's own: its
 // telling (what was perceived before and after, whether the company moved, the feedback) and its entry in the story,
 // and the screen it sends is built from the command's projection (ScreenModel.of), never asked of the campaign again.

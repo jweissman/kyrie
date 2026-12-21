@@ -19,7 +19,8 @@ import { CreatureDelta } from './creature-delta';
 // world elsewhere (elsewhere:<rule>). A relation of none of these is unclassified, which the census fails
 // (scripts/continuity-census.ts): a new kernel fact arrives with how it is told, and a module's with its witness or
 // its schema's declaration. No relation is covered for being a module's own: that fallback, the old escape hatch, is
-// gone (OR-8131's closure; doc/architecture/mission-22/beta/baseline-2026-12-12.md).
+// gone (OR-8131's closure;
+// doc/architecture/mission-22/beta/baseline-2026-12-12.md (archived: docs-archive-2026-12-28)).
 export type ChangeClass = 'told' | 'covered' | 'merged' | 'deferred' | 'silent';
 // A change's class and what witnesses it: engine (the act's consequences, told or merged by the engine's line), kernel
 // (the kernel's table), act:<id>, rule:<id> or observation:<id> (an authored telling), private (its schema's

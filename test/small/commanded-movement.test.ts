@@ -6,7 +6,8 @@ import { ActionFeedbackView } from '../../src/presentation/action-feedback';
 import { CrossingRefused } from '../../src/campaign/crossing-refused';
 
 // A command as a client gives it says how it is carried (Given.movement, OR-9503's first step;
-// doc/architecture/mission-22/beta/commanded-lifecycle.md): a local act of the scene goes into no other hex, and a leg
+// doc/architecture/mission-22/beta/commanded-lifecycle.md (archived: docs-archive-2026-12-28)): a local act of the
+// scene goes into no other hex, and a leg
 // of a journey set out on from the map goes toward its leg's end, the one way across (Crossing). And it comes back with
 // its telling: what was perceived before it and after, whether the company moved, and its feedback, worked out once
 // as every client tells it, so that none reads them from the campaign again.

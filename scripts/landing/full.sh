@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The whole suite on CI for a commit before it lands (doc/architecture/landing.md): a change that moves the world
+# The whole suite on CI for a commit before it lands (doc/architecture/landing.md (archived: docs-archive-2026-12-28)): a change that moves the world
 # (content, paintings, generation, rules) is seen whole only by the full run, which the push lane does not make.
 # Pushes the commit to a check branch, dispatches CI there, waits for that run (it can take a minute to be listed),
 # and only if it passes lands the same commit by land.sh.

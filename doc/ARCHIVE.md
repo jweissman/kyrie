@@ -662,3 +662,38 @@ test/orsino-registry) and doc/generation/activation-dormant.json (scripts/activa
 - `doc/history/reviews/westernesse-prose-density-audit-2026-11-13.md`: a dated review; its adopted findings are register rows and AGENTS.md rulings, the engine as it is in doc/dev/architecture.md
 - `doc/history/reviews/world-interaction-platform-evolution-study-2026-11-18.md`: a dated review; its adopted findings are register rows and AGENTS.md rulings, the engine as it is in doc/dev/architecture.md
 - `doc/history/walk-gen/`: 5 files besides its Markdown (traces, transcripts, data, pictures): the scripts that once wrote data/situations/walk; the Kyr they wrote is in data/situations/walk and edited by hand
+
+## Architecture and beta notes superseded (doc/architecture/)
+
+Each archived because a developer guide lists it as superseded (doc/dev/architecture.md and workflow.md, their
+appendices), or because it is a dated hand-over, state, sprint, nightly or baseline note from before r4's close whose
+content a guide, a retro or the register now carries.
+
+- `doc/architecture/landing.md`: doc/dev/workflow.md §5 (land.sh, full.sh, the queue, gate.sh, stack.sh) and AGENTS.md's "Landing"
+- `doc/architecture/runtime-boundary-2026-12-13.md`: doc/dev/architecture.md §6 (the clients: the worker boundary); its measurements are superseded by health.json
+- `doc/architecture/ways-of-working.md`: doc/dev/workflow.md §1–6 (worktrees, the owner's checkout, gates, landing, housekeeping) and AGENTS.md's "Ways of working"
+- `doc/architecture/mission-22/handoff-beta.md`: beta's contracts in doc/architecture/mission-22/beta/BRIEF.md, alpha's verdict in doc/architecture/mission-22/closeout.md, how work is done in doc/dev/workflow.md
+- `doc/architecture/mission-22/beta/baseline-2026-12-12.md`: the reading of 12 December; its standing in retro-2026-12-16.md ("Where it stands against the brief"), today's numbers in doc/architecture/health.json and doc/STATUS.md
+- `doc/architecture/mission-22/beta/commanded-lifecycle.md`: the migration it planned is done; doc/dev/architecture.md §3.1 (`PlaySession.command`, the only lifecycle)
+- `doc/architecture/mission-22/beta/handover-2026-12-07.md`: retro-2026-12-07.md (the period and its lessons) and doc/dev/workflow.md §8 (the rules learned)
+- `doc/architecture/mission-22/beta/handover-2026-12-15.md`: retro-2026-12-16.md (r3 and its close) and doc/dev/workflow.md §5 (landing)
+- `doc/architecture/mission-22/beta/incremental-frame-2026-11-27.md`: doc/dev/architecture.md §5 (incremental computation)
+- `doc/architecture/mission-22/beta/nightly-2026-12-07.md`: a night's triage; its reds filed as register rows, the nightly's lanes in doc/dev/workflow.md §3
+- `doc/architecture/mission-22/beta/nightly-2026-12-09.md`: a night's performance reading; today's in doc/architecture/health.json, where the time goes in doc/dev/architecture.md §2.4
+- `doc/architecture/mission-22/beta/sprint-0-baseline.md`: the continuity census, now held by `bun run quality` (scripts/quality/baseline.json; doc/dev/workflow.md §4)
+- `doc/architecture/mission-22/beta/sprint-2026-12-02.md`: its rows in the register; the period in retro-2026-12-07.md
+- `doc/architecture/mission-22/beta/sprint-2026-12-10.md`: its rows in the register; its close in retro-2026-12-16.md ("The close, 17 December")
+- `doc/architecture/mission-22/beta/start-seam.md`: doc/dev/architecture.md §2.3–2.4 (the country made once per seed, `CountryCache`; where the time goes at the start)
+- `doc/architecture/mission-22/beta/state-2026-12-07-r3.md`: r3's resume point; r3 in retro-2026-12-16.md, its ways of working in doc/dev/workflow.md §8 and AGENTS.md
+
+## Early cold-play results (doc/architecture/mission-22/beta/cold/results/)
+
+The six earliest blind runs, judged in prose before the reference-loop rubric (no judge.md, so not read by
+scripts/health/cold-play.ts). Their findings were triaged into the register; the runs judged since are kept.
+
+- `doc/architecture/mission-22/beta/cold/results/2026-11-24-careful-reader-1/`: its findings as register rows (its triage.md filed them); the method in doc/architecture/mission-22/beta/cold/README.md
+- `doc/architecture/mission-22/beta/cold/results/2026-12-02-careful-reader-1/`: its findings as register rows (its triage.md, which also triaged the impatient presser of the same day, filed them); the method in doc/architecture/mission-22/beta/cold/README.md
+- `doc/architecture/mission-22/beta/cold/results/2026-12-02-impatient-presser-1/`: its findings as register rows (triaged with the careful reader of the same day); the method in doc/architecture/mission-22/beta/cold/README.md
+- `doc/architecture/mission-22/beta/cold/results/2026-12-07-gold-follower-1/`: its findings as register rows (its audit.md filed them)
+- `doc/architecture/mission-22/beta/cold/results/2026-12-07-impatient-presser-1/`: its findings as register rows (its audit.md, cited by bugs.md's rows, filed them)
+- `doc/architecture/mission-22/beta/cold/results/2026-12-08-wanderer-1/`: its findings as register rows (its audit.md, cited by bugs.md's rows, filed them)

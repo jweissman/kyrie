@@ -261,7 +261,7 @@ document, not scenarios, and "there is creative value in keeping some of these t
 | Item | Class | Existing rows | Its unifying purpose stated? | Done |
 |---|---|---|---|---|
 | P01 A settlement protocol | 1 | OR-5201 (slice defect), OR-5203, OR-8131, OR-8695 | in parts: AGENTS.md "one projection" and the engine owning the question; OR-8695 one projection per command. Not yet named as the one result autoplay and Radio consume | none |
-| P02 Runtime substitutability | 1 | OR-8448, OR-8593 | yes: doc/architecture/runtime-boundary-2026-12-13.md; AGENTS.md "incremental computation, not a language port" | none |
+| P02 Runtime substitutability | 1 | OR-8448, OR-8593 | yes: doc/architecture/runtime-boundary-2026-12-13.md (archived: docs-archive-2026-12-28); AGENTS.md "incremental computation, not a language port" | none |
 | P03 A structural ply | 1 | OR-8449 | yes: ply-framework-2026-12-14.md, ply-as-it-stands-2026-12-18.md | none |
 | P04 Speculation cannot leak | 2 | OR-8473 | no: speculative execution was stated, its non-leakage (clock, randomness, knowledge) was not | OR-8473 strengthened |
 | P05 One decision-policy interface | 3 | parts: TB-09, OR-8489, OR-2159, OR-8473, the runners | no | **OR-9279** a direction in V-language/three-interfaces, recorded, not activated |

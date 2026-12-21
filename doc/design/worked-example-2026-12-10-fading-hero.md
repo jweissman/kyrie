@@ -1,6 +1,6 @@
 # Worked example: the fading folk hero, in the dialect, on belief.kyr
 
-*10 December 2026, the lead, in the foreground. The corpus thread's reference conversion (sprint-2026-12-10.md row 2g,
+*10 December 2026, the lead, in the foreground. The corpus thread's reference conversion (doc/architecture/mission-22/beta/sprint-2026-12-10.md (archived: docs-archive-2026-12-28) row 2g,
 OR-8097, OR-8157, OR-8158, OR-8164): an existing encounter rewritten as its author should write it, on the shared
 concepts, every gap met written down. The source is data/generation/town/uneasy.kyrt, "the fading folk hero" (the
 owner's 6 December encounter 2), held by test/features/pleasure/fog-in-the-first-town.pin.*

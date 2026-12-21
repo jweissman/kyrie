@@ -604,12 +604,12 @@ The next candidates for automation are:
 
 These notes are left as they are. Where they disagree with the scripts, this guide follows the scripts.
 
-- [doc/architecture/ways-of-working.md](../architecture/ways-of-working.md):
+- doc/architecture/ways-of-working.md (archived: docs-archive-2026-12-28):
   - Its worktree recipe (`git worktree add` and a symlinked `node_modules`) is superseded by worktree.sh.
   - Its "check:fast about 70 s" is now about 16 s warm.
   - "A new row needs a feature in features.json" predates the feature files: requirements now go to feature files.
   - Its register section names open-register.md as the record of every promise, which registers.md has replaced.
-- [doc/architecture/landing.md](../architecture/landing.md): it is still accurate on land.sh and full.sh. It omits
+- doc/architecture/landing.md (archived: docs-archive-2026-12-28): it is still accurate on land.sh and full.sh. It omits
   the queue, gate.sh, stack.sh and finish.sh, and names `bun scripts/m22-status.ts` and `register-state.ts` as the
   status readers, where the planning views and `scripts/support health` now serve.
 - AGENTS.md: its heavy.sh lock, check:fast's time, the subagent count and the six pillars were stale when this guide

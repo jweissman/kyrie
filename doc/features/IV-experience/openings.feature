@@ -560,7 +560,7 @@ Feature: Openings
     Wanted: A way past the adit's badger that is not a fight: bread from the bait-bag thrown to it, or backing
       off and waiting until it goes to its sett. The opening's `clear` already reads `routed` and `yielded`
       (opening.kyr:100), so a non-violent route should end in one of them. Feature file: openings | the wanderer
-      cold round, 8 December (cold/results/2026-12-08-wanderer-1)
+      cold round, 8 December (doc/architecture/mission-22/beta/cold/results/2026-12-08-wanderer-1 (archived: docs-archive-2026-12-28))
     Status: open (8 Dec)
     When: M22-beta, Game
 

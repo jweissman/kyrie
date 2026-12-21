@@ -280,7 +280,7 @@ can run in a separate process; the performance occasion.
 ## H. Hand-off for beta's first builder
 
 - **Read**:
-  - doc/architecture/mission-22/handoff-beta.md, for the working practice;
+  - doc/architecture/mission-22/handoff-beta.md (archived: docs-archive-2026-12-28), for the working practice;
   - this report;
   - doc/history/design/kyr-semantic-boundaries.md (archived: docs-archive-2026-12-28) and doc/design/focus-activity-engagement.md.
 - **Critical files**:
@@ -299,7 +299,7 @@ can run in a separate process; the performance occasion.
   - whether "no save promise" holds for the deployed alpha.
 - **The first well-defined task** (revised 23 November): act cost. Add a turn-cost ratchet over every turn of the
   golden walks, by stage, then re-ground legal actions incrementally (act-cost-profile.md, fixes 1 and 2), re-profiling
-  with `bun --cpu-prof` after each. *Previously:* Sprint 0's first item, now done (sprint-0-baseline.md): Write the three continuity invariants (focus, opportunity,
+  with `bun --cpu-prof` after each. *Previously:* Sprint 0's first item, now done (doc/architecture/mission-22/beta/sprint-0-baseline.md (archived: docs-archive-2026-12-28)): Write the three continuity invariants (focus, opportunity,
   undertaking) as specs over every turn of the warrior's and the mage's golden walks, as test/one-world-map does, and
   record how many turns break each. Change no engine code. The count is beta's baseline and the gate sprint 1 must
   move.

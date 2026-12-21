@@ -306,7 +306,7 @@ After these: sprint 2's first minute, starting with OR-160 (Play) and the pre-ro
 - **Baseline measurements:**
   - act-cost-profile.md: stages and profile shares;
   - outcome-cost-study.md: 10.5 ms an act forked;
-  - sprint-0-baseline.md: census breaches warrior 4, mage 6, gold 3; browser settled: act 372 ms, talk 202 ms,
+  - doc/architecture/mission-22/beta/sprint-0-baseline.md (archived: docs-archive-2026-12-28): census breaches warrior 4, mage 6, gold 3; browser settled: act 372 ms, talk 202 ms,
     reply 134 ms;
   - the probe above.
 - **Commands:**
@@ -323,7 +323,7 @@ After these: sprint 2's first minute, starting with OR-160 (Play) and the pre-ro
   - src/ui/screen-model.ts and src/presentation/glance.ts;
   - then the sprint-3 files named in the preparation report's §H.
 - **Branches:** main is the one app. Work in dated worktrees under /var/tmp/kyrie and land small verified increments
-  often (mission-22/handoff-beta.md).
+  often (doc/architecture/mission-22/handoff-beta.md (archived: docs-archive-2026-12-28)).
 - **Regression risks:**
   - cache invalidation, guarded by incremental-equals-full;
   - journeys walking past a guard, guarded by the five-case spec;

@@ -165,7 +165,7 @@ Every maturity landing deletes something, and no new architecture stream opens u
 
 - **next · candidate** The start seam: the country built once, the company installed at Play, a created character's
   first act under one and a half seconds (OR-4543, OR-4544).
-  [The start seam](../architecture/mission-22/beta/start-seam.md).
+  The start seam, doc/architecture/mission-22/beta/start-seam.md (archived: docs-archive-2026-12-28).
 - **next** Incremental execution: one dependency vocabulary, incremental equal to full every turn (OR-1700, OR-1436).
   [One authoritative player model, 28 November](../architecture/mission-22/beta/platform-separation.md).
 - **next** One consequence made durable and one return changed by it: the census, then one typed effect with two

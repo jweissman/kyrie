@@ -278,7 +278,7 @@ Feature: Start-up and loading
   @OR-4544 @P1 @requirement
   Scenario: The start's seam: what of the country is written from who comes, moved to the company's own module
     Wanted: The start's seam: what of the country is written from who comes, moved to the company's own module
-      (OR-4543's lever, perf7, 30 Nov: doc/architecture/mission-22/beta/start-seam.md). A second life on the same seed
+      (OR-4543's lever, perf7, 30 Nov: doc/architecture/mission-22/beta/start-seam.md (archived: docs-archive-2026-12-28)). A second life on the same seed
       in one process still takes 3.2 to 3.3 s headless (the world written 0.85 s, the campaign 2.2 s, 36 installs 0.95):
       what is left is written and installed for the company. Seven crossings found: the region module's company.kyr
       (with the undertown and outskirts under the home town, sized by the company), the region's letter and origin,
@@ -289,11 +289,11 @@ Feature: Start-up and loading
       ahead once a seed and the company's module installed at Play (about 0.7 to 0.9 s reckoned, not yet measured)
       | perf7-1130, 30 Nov (three lives in one process timed by Costs; WorldAssembler.built read for every party read)
     Status: open (30 Nov)
-    How: 30 Nov, perf8: step 1's first finding (start-seam.md): the protagonist's name out of the placements' `taken`
+    How: 30 Nov, perf8: step 1's first finding (doc/architecture/mission-22/beta/start-seam.md (archived: docs-archive-2026-12-28)): the protagonist's name out of the placements' `taken`
       changes nothing on the golden walk (digests, rules fired, turns said, marks identical), so the draws are keyed by
       identity already; what it buys is the rule that no story person shares the protagonist's name, which must move to
       the company's side. The lead's call: the name stays in `taken` until step 4's cached country, then creation checks
-      a name against it · 30 Nov, seam-1130: step 2 done (start-seam.md): company.kyr a module of its own
+      a name against it · 30 Nov, seam-1130: step 2 done (doc/architecture/mission-22/beta/start-seam.md (archived: docs-archive-2026-12-28)): company.kyr a module of its own
       (company.json), installed after the country as a part of it (BundleRequest.under, ModuleExtension), the company
       first among the country's own, the deep under the reference woods written with the country; the golden walk
       (first frame, 59 answers and digests, 630 rules fired) and every origin on s0 and s4 and a custom build on each
@@ -301,18 +301,18 @@ Feature: Start-up and loading
       4. Next: step 3 · 30 Nov, seam2: the country kept by a player's starts, never the process (CountryCache an
       instance, EngineStarts.countries; test/country-kept, test/country-lives), the crossings counted with a ratchet
       (test/small/start-crossings: five open, the letter moved); Play to the first act measured 2.5 to 3.8 s on a prepared country, unmet
-      (start-seam.md) · 1 Dec, start2-1201: the kits that name nothing of the company's part installed with the
+      (doc/architecture/mission-22/beta/start-seam.md (archived: docs-archive-2026-12-28)) · 1 Dec, start2-1201: the kits that name nothing of the company's part installed with the
       country; the region module's files and the kits' composition kept with it for a company like one before; the
       first look finding people by id; a player's start handed its campaign uncopied. Play to the first act 1,099 to
       1,460 ms on iscoed and kite (met); the company installed 575 to 737 (OR-4970) and the first frame 308 to 345,
-      unmet (start-seam.md)
+      unmet (doc/architecture/mission-22/beta/start-seam.md (archived: docs-archive-2026-12-28))
     When: M22-beta, startup
 
   @OR-4970 @P2 @requirement
   Scenario: A life taken up into a prepared country installs its company in 0.6 to 0.7 s, over the 0.5 s budget
     Wanted: A life taken up into a prepared country installs its company in 0.6 to 0.7 s, over the 0.5 s budget
       (start2-1201, 1 Dec, iscoed and kite, the first and second lives after the country: 575 to 737 ms). What is left
-      (CPU profile, start-seam.md): the company's part compiled and joined again for every life (about 260 ms, its
+      (CPU profile, doc/architecture/mission-22/beta/start-seam.md (archived: docs-archive-2026-12-28)): the company's part compiled and joined again for every life (about 260 ms, its
       text the same for a company like one before), every actor's facts projected again at the last install because
       the module grew (Projection.dirty reads a changed module as all changed: 140 to 200 ms), the joined whole
       checked again (80 to 110 ms), the country copied as it is taken up (40 to 56 ms). Wanted: the part's compiled
