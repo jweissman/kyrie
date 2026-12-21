@@ -160,6 +160,7 @@
     "creatureId": {"tier": "host-only", "by": ["src/campaign/declared-joined.ts", "src/campaign/consequences.ts"]},
     "id": {"tier": "reference", "by": ["packages/kyr-lang/src/asking.ts", "packages/kyr-lang/src/observation-text.ts"]},
     "type": {"tier": "reference", "by": ["packages/kyr-lang/src/computed-relations.ts", "packages/kyr-lang/src/observation-text.ts"]},
+    "lines": {"tier": "projection", "by": ["packages/kyr-lang/src/observation-text.ts", "src/campaign/happening.ts", "src/narrative/rule-words.ts"]},
     "name": {"tier": "reference", "by": ["packages/kyr-lang/src/observation-text.ts"]},
     "space": {"tier": "reference", "by": ["packages/kyr-lang/src/computed-relations.ts"]},
     "exit": {"tier": "host-only", "by": ["src/campaign/module-namespace.ts", "src/presentation/company-map.ts"]},
