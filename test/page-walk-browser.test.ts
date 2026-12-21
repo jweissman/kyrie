@@ -7,7 +7,10 @@ import { join } from 'node:path';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 import { Rail } from './support/rail';
-import type { MonoDriver } from './support/mono-driver';
+import { MonoDriver } from './support/mono-driver';
+import { Chests } from './support/chests';
+import { PageCensus } from './support/page-census';
+import { PageRunner } from '../scripts/cold-play/page-runner';
 
 // The page cold play's driver works the controls a player has (GR-24; cold play 9 had stopped measuring the game at
 // T32, its driver pressing rows under a lens or a view it never opened). A short walk in Iscoed as Set out now draws
@@ -55,6 +58,57 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the page cold play\'s driver', () =
     browser = await MonoBrowser.launch();
   }, 300000);
   afterAll(async () => { await browser?.close(); await rm(site, { recursive: true, force: true }); });
+  it('opens finds among the four and through More by the drawn rows alone (OR-1850)', async () => {
+    const page = await browser.newPage({ hasTouch: true });
+    page.setDefaultTimeout(3000);
+    const t = await Chests.begin(), pressed: string[] = [];
+    // Render the real stage on a fragment. Only the transport is replaced. There is no
+    // automation act to fall back on, and only a row in the current question can run.
+    const draw = (f: ReturnType<typeof Chests.frame>) =>
+      ({ html: PageCensus.html(f), state: PageCensus.app(f).inspect() });
+    try {
+      await page.exposeFunction('pressRow', async (id: string) => {
+        pressed.push(id);
+        return draw(await Chests.press(t, id));
+      });
+      await page.evaluate(first => {
+        type Drawn = typeof first;
+        const host = window as unknown as { pressRow(id: string): Promise<Drawn>; kyrieMono: { inspect(): unknown } };
+        let current = first;
+        document.body.innerHTML = first.html;
+        host.kyrieMono = { inspect: () => current.state };
+        document.addEventListener('click', async event => {
+          const id = (event.target as Element).closest<HTMLElement>('[data-choice]')?.dataset.choice;
+          if (!id) { return; }
+          current.state.pending = true;
+          current = await host.pressRow(id);
+          document.body.innerHTML = current.html;
+        });
+      }, draw(Chests.frame(t)));
+      const driver = new MonoDriver(page, true), runner = new PageRunner(page, driver);
+      const move = async (act: string) => {
+        const turn = await runner.move(JSON.stringify({ act }));
+        console.log('OR-1850', JSON.stringify({ act, turn }));
+        expect(turn.error).toBeUndefined();
+        expect(turn.by).toBeUndefined();
+        return turn;
+      };
+      const { primary, rest } = (await runner.said()).offer as { primary: { id: string }[]; rest: { id: string }[] };
+      const ash = 't__ash/0:Lift the ash lid';
+      expect(primary.map(r => r.id)).toContain(ash);
+      expect(rest.map(r => r.id)).not.toContain('t__ash#look');
+      expect(primary.map(r => r.id)).toContain('t__elm#look');
+      expect(rest.map(r => r.id)).toContain('t__pine#look');
+      for (const wood of ['elm', 'pine']) {
+        const turn = await move(`t__${wood}#look`);
+        expect(turn.scene).toMatchObject({ lines: expect.arrayContaining([`The ${wood} lid is shut.`]) });
+        await driver.click('[data-choice="place:back"]');
+      }
+      await move(ash);
+      expect(t.world.one('state', 't__ash')).toBe('t__up');
+      expect(pressed).toEqual(['t__elm#look', 'place:back', 'place:more', 't__pine#look', 'place:back', ash]);
+    } finally { await page.close(); }
+  }, 30000);
   it('follows an aim, searches and walks the town, by a player\'s controls', async () => {
     const { page, errors, driver: d } = await MonoBrowser.page(browser, { width: 1280, height: 800 },
       { site, pointer: false, query: '?world=iscoed' });

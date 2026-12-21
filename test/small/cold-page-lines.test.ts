@@ -12,6 +12,12 @@ describe('the page runner', () => {
     expect(PageRunner.lines(fight)).toEqual(['The first zombie', '6/6', '████████', 'The second zombie', '7/7',
       '████████', 'The third zombie', '6/6', '████████', 'Go on']);
   });
+  it('withholds a led find’s look only while the page draws its act (OR-1850)', () => {
+    const look = { id: 'stone#look', label: 'Look at the stone' }, act = { id: 'listen', label: 'Listen' };
+    const asked = [{ ...look, drawnAs: act.id }], other = { id: 'bell#look', label: look.label };
+    expect(PageRunner.rest([look, other], [act], asked)).toEqual([other]);
+    expect(PageRunner.rest([look, other], [], asked)).toEqual([look, other]);
+  });
   it('reads the Spectrum when the address asks for it by either name, and the painted page otherwise', () => {
     expect(SpectrumRunner.asked('?client=spec')).toBe(true);
     expect(SpectrumRunner.asked('?render=spectrum&world=s0')).toBe(true);

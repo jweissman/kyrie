@@ -4,7 +4,8 @@ import { PlacePages } from './place-pages';
 import type { Page } from 'playwright-core';
 import { LensPages } from './lens-pages';
 
-export interface ChoiceShape { id: string; label: string; command?: string; children?: number; disabled?: string }
+export interface ChoiceShape { id: string; drawnAs?: string; label: string; command?: string;
+  children?: number; disabled?: string }
 export interface MonoInspection {
   mode: string; place?: { id: string; name: string }; path?: { kind: string; name: string }[];
   sections: { id: string; title: string; choices: ChoiceShape[] }[];

@@ -1,3 +1,4 @@
+import { Chests } from '../support/chests';
 import { describe, expect, it, spyOn } from 'bun:test';
 import { Doable } from '../../src/presentation/doable';
 import { Tiny } from '../support/tiny';
@@ -27,6 +28,18 @@ const framed = (t: Tiny, focus = t.session.focus) => {
   return frame;
 };
 describe('a thing of several acts, looked at', () => {
+  it('opens a find in the same frame on either side of More (OR-10346)', async () => {
+    const t = await Chests.begin();
+    for (const wood of ['elm', 'pine']) {
+      if (wood === 'pine') { await Chests.press(t, PlaceQuestion.more); }
+      const frame = await Chests.press(t, `t__${wood}#look`);
+      expect(frame.question.place?.says).toBe(`The ${wood} lid is shut.`);
+      expect(frame.question.place?.rows.map(r => r.label)).toEqual([
+        `Lift the ${wood} lid`, `Knock on the ${wood} lid`, 'Back']);
+      expect(PageCensus.html(frame)).toContain('data-mode="explore"');
+      await Chests.press(t, PlaceQuestion.back);
+    }
+  });
   it('is asked in place of the four in the one frame, its acts the rows and Back fourth', async () => {
     const t = await Tiny.start(table, { horizon: ['probing'], party: [{ name: 'Wynn', raceId: 'human', classId: 'warrior' }] });
     const frame = framed(t), menu = QuestionMenu.drawn(frame, 'here', []);

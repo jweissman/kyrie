@@ -101,10 +101,7 @@ export class PlaceQuestion {
     page = 0): PlaceAsked | undefined {
     const menu = frame.menu;
     if (!menu || frame.combat) { return undefined; }
-    const scene = menu.scene;
-    const tops = [...scene.subjects.flatMap(x => x.choices), ...scene.near, ...scene.far, ...scene.you];
-    const opener = Attending.all(tops)
-      .find(c => c.id === id && (c.focus || this.look.test(c.id)) && c.children?.length);
+    const scene = menu.scene, opener = this.opener(menu, id);
     if (!opener) { return undefined; }
     // A thing looked at is asked here too, in the one frame (OR-8669: looking at cards had drawn a page of its own),
     // what it is said above its acts.
@@ -136,6 +133,12 @@ export class PlaceQuestion {
   // the hole's standard on its contact sheet, OR-8669); none where neither asks.
   static askedBy(place: PlaceAsked | undefined, c: Choice): Choice | undefined {
     return this.asks(c) ? c : place?.rows.find(r => r.id === c.id && this.asks(r));
+  }
+  private static opener(menu: MenuNode, id: string): Choice | undefined {
+    const scene = menu.scene;
+    const tops = [...scene.subjects.flatMap(x => x.choices), ...scene.near, ...scene.far, ...scene.you];
+    return Attending.all(tops)
+      .find(c => c.id === id && (c.focus || this.look.test(c.id)) && c.children?.length);
   }
   static looked(c: Choice): Choice {
     const row = { ...c, command: `focus:ask:${c.id}` };
@@ -333,7 +336,11 @@ export class PlaceQuestion {
     const self: PersonLens | undefined = pages.length > chain ? { id: this.person, label: 'Yourself',
       tone: 'company', command: `focus:page:${mine ? 0 : chain}`, on: mine }
       : undefined;
-    const rows = back && !shown.rows.some(r => r.command === back.command) ? [...shown.rows, back] : shown.rows;
+    // A look after More needs the same session focus as a promoted look (OR-10346).
+    // The menu keeps its children on the subject, away from the displayed row.
+    const rows = shown.rows.map(c => !c.command && this.look.test(c.id) && this.opener(menu, c.id)
+      ? this.looked(c) : c);
+    if (back && !rows.some(r => r.command === back.command)) { rows.push(back); }
     return { rows, promoted: n ? 0 : promoted,
       page: { at: n, of: pages.length, top: pages.length, ...self ? { own: chain } : {} },
       controls, ...shown.groups?.length ? { groups: shown.groups } : {}, ...back ? { back } : {},
@@ -489,7 +496,7 @@ export class PlaceQuestion {
     const { grave, risk, about, marks } = kid;
     // In the engine's words for it standing alone (Doable's: "Collect a silver penny for Sibyl", as the page says it),
     // never the act's bare word under its thing ("Take": the census's rest phantoms, OR-8098).
-    const thing = { ...c, label: row.called ?? row.label ?? kid.label, command: kid.command!,
+    const thing = { ...c, drawnAs: kid.id, label: row.called ?? row.label ?? kid.label, command: kid.command!,
       ...grave ? { grave } : {}, ...risk ? { risk } : {},
       ...about ? { about } : {}, ...marks?.length ? { marks } : {} };
     delete thing.children;
