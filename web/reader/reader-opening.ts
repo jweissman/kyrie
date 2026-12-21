@@ -281,7 +281,7 @@ export class ReaderOpening {
   async resume(text: string, world?: string, otherwise: Otherwise = 'title') {
     // The engine lets go of a country drawn ahead as a kept game is opened (EngineForesight.drop): the page forgets it
     // too, so that a new game begun after it is rolled afresh, never asked of a country no longer drawn (AX-04).
-    this.foreseen = undefined;
+    this.roll++; this.foreseen = undefined;
     this.app.setState({ phase: 'loading', stage: 'Finding where you left off', error: '', leaving: false });
     await this.enter(this.app.engine.request<Frame>({ kind: 'resume', saved: text, ...world ? { world } : {},
       apart: this.apart() }), otherwise);
@@ -370,11 +370,16 @@ export class ReaderOpening {
   // The seed is kept as it is asked of the engine (ready), so that a choice made before it has come takes the same
   // seed, and the country drawn ahead for it, never a second roll (OR-770).
   private foreseen?: { seed?: string; ready: Promise<string> };
+  private roll = 0;
   private foresee(asked?: string) {
+    const roll = ++this.roll;
     if (asked) { this.foreseen = { seed: asked, ready: Promise.resolve(asked) }; void this.ahead(asked); return; }
     const foreseen: NonNullable<ReaderOpening['foreseen']> = { ready: this.fresh() };
     this.foreseen = foreseen;
-    void foreseen.ready.then(seed => { foreseen.seed = seed; }).catch(() => undefined);
+    void foreseen.ready.then(seed => {
+      foreseen.seed = seed;
+      if (this.roll === roll) { return this.ahead(seed); }
+    }).catch(() => undefined);
   }
   private ahead(seed: string) { return this.app.engine.request({ kind: 'ahead', seed }).catch(() => undefined); }
   // A new life's seed, the engine's (FreshSeeds): a world whose first town is the reference game's.
