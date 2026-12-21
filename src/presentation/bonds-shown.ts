@@ -4,7 +4,8 @@ import { Knowing } from './knowing';
 
 // A bond the company holds: someone whose standing with it the world has raised (data/rules/bonds.kyr), said by their
 // name, the one word they are said by (their most marked feature, their wealth read from their purse) and the step
-// their standing has come to. The book's fifth tier, bonds (doc/design/arcana-2026-11-29.md: "the people and oaths the
+// their standing has come to. The book's fifth tier, bonds
+// (doc/design/arcana-2026-11-29.md (archived: docs-prune-2026-12-28): "the people and oaths the
 // character holds"), on the character's own page in every client, from these rows.
 export interface BondRow { id: string; name: string; word: string; step: string; standing: number;
   // The sentence the page says it in: "Samwise, devout: trusted".

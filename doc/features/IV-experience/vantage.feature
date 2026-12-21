@@ -10,7 +10,8 @@ Feature: Another vantage on the same world: what a role sees, cares for and can 
     Spec: test/small/quarry-pit.test.ts
     In: the quarry pit
     Test: shows a ranger the fox-runs and the vixen by night, and a scholar the wheel, the ivy then to be pulled
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Role & Perspective
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Role & Perspective
       Shifts on the Same World: "Same world, different vantage"
     Note: crosses I callings
 
@@ -21,7 +22,8 @@ Feature: Another vantage on the same world: what a role sees, cares for and can 
     Status: open (29 Nov)
     How: a later life in the same world, or a companion's errand, meeting the traces an earlier one left (III
       world-goes-on), its facts kept
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Role & Perspective
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Role & Perspective
       Shifts on the Same World: "Mutual visibility across roles"
     Note: crosses III memory-of-others
     When: M22-beta, feature map

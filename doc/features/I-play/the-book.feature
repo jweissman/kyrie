@@ -44,61 +44,71 @@ Feature: The Book that grows to hold skills, abilities, perks, knowledge, a comp
     Spec: test/features/interface/character-does.pin.test.ts
     In: Interface › What they do
     Test: holds every act the fight's hand offers as a row with its kind, and none it would not offer
-    Sources: OR-8189 (slice 2 of doc/design/character-page-2026-12-11.md: what they do)
+    Sources: OR-8189 (slice 2 of doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28): what they
+      do)
 
   Scenario: calls a cantrip a cantrip, a first-level spell a spell of level 1, and a third-level one not yet
     Spec: test/features/interface/character-does.pin.test.ts
     In: Interface › What they do
     Test: calls a cantrip a cantrip, a first-level spell a spell of level 1, and a third-level one not yet
-    Sources: OR-8189 (slice 2 of doc/design/character-page-2026-12-11.md: what they do)
+    Sources: OR-8189 (slice 2 of doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28): what they
+      do)
 
   Scenario: shows the difficulty a cast rolls against, for the spells and each act that is resisted
     Spec: test/features/interface/character-does.pin.test.ts
     In: Interface › What they do
     Test: shows the difficulty a cast rolls against, for the spells and each act that is resisted
-    Sources: OR-8189 (slice 2 of doc/design/character-page-2026-12-11.md: what they do)
+    Sources: OR-8189 (slice 2 of doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28): what they
+      do)
 
   Scenario: draws the slots as circles in ink, filled while ready, and says each skill with its check
     Spec: test/features/interface/character-does.pin.test.ts
     In: Interface › What they do
     Test: draws the slots as circles in ink, filled while ready, and says each skill with its check
-    Sources: OR-8189 (slice 2 of doc/design/character-page-2026-12-11.md: what they do)
+    Sources: OR-8189 (slice 2 of doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28): what they
+      do)
 
   Scenario: draws a cell for every slot the catalog wears a thing in, in the body's order, a ring to each hand
     Spec: test/features/interface/character-carries.pin.test.ts
     In: Interface › What they carry
     Test: draws a cell for every slot the catalog wears a thing in, in the body's order, a ring to each hand
-    Sources: OR-8189 (slice 4 of doc/design/character-page-2026-12-11.md: what they carry)
+    Sources: OR-8189 (slice 4 of doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28): what they
+      carry)
 
   Scenario: fills one ring cell with a ring worn and both with two, and holds as worn just what the pack has in use
     Spec: test/features/interface/character-carries.pin.test.ts
     In: Interface › What they carry
     Test: fills one ring cell with a ring worn and both with two, and holds as worn just what the pack has in use
-    Sources: OR-8189 (slice 4 of doc/design/character-page-2026-12-11.md: what they carry)
+    Sources: OR-8189 (slice 4 of doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28): what they
+      carry)
 
   Scenario: says what is carried against what can be, as the rules read it
     Spec: test/features/interface/character-carries.pin.test.ts
     In: Interface › What they carry
     Test: says what is carried against what can be, as the rules read it
-    Sources: OR-8189 (slice 4 of doc/design/character-page-2026-12-11.md: what they carry)
+    Sources: OR-8189 (slice 4 of doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28): what they
+      carry)
 
   Scenario: says a torch put out in daylight as carried with what is left of it, never as lit; lit where it is dark
     Spec: test/features/interface/character-carries.pin.test.ts
     In: Interface › What they carry
     Test: says a torch put out in daylight as carried with what is left of it, never as lit; lit where it is dark
-    Sources: OR-8189 (slice 4 of doc/design/character-page-2026-12-11.md: what they carry), OR-8008
+    Sources: OR-8189 (slice 4 of doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28): what they
+      carry), OR-8008
 
   Scenario: draws the body plan by the body, an empty slot by its name alone, the pack under it and the load, in ink
     Spec: test/features/interface/character-carries.pin.test.ts
     In: Interface › What they carry
     Test: draws the body plan by the body, an empty slot by its name alone, the pack under it and the load, in ink
-    Sources: OR-8189 (slice 4 of doc/design/character-page-2026-12-11.md: what they carry)
+    Sources: OR-8189 (slice 4 of doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28): what they
+      carry)
 
   Scenario: draws the modifier large and the word under it, never the score beside the word
     Spec: test/small/sheet-word-or-number.test.ts
     In: a quality said by its modifier, its word the caption
     Test: draws the modifier large and the word under it, never the score beside the word
-    Sources: OR-8189 (slice 1 of doc/design/character-page-2026-12-11.md), reversing OR-7410 for the sheet alone
+    Sources: OR-8189 (slice 1 of doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28)), reversing
+      OR-7410 for the sheet alone
 
   @OR-9723 @P2 @direction
   Scenario: The encyclopedia's entrance pages invite

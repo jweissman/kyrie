@@ -5,7 +5,8 @@ import { Presses, type Press } from '../presentation/press';
 
 // A row's three depths (the owner, 28 November, OR-2223: "favor just printing out the high-level intent for actions if
 // they're long at all, and have the full title somewhere else … deep explanations of the action, but the high-level
-// presentation in the four menu items is simple and clear"; doc/design/direction-2026-11-28-spectrum.md). Every row the
+// presentation in the four menu items is simple and clear";
+// doc/design/direction-2026-11-28-spectrum.md (archived: docs-prune-2026-12-28)). Every row the
 // engine asks carries them, so that every client reads the same:
 // - intent: what it is, short enough for one of the four ("Ask about the barrow", "Go down", "Pay the toll"): the
 //   title itself where it is short, else worked out from its words here (RowDepth.intent), never written by an author;

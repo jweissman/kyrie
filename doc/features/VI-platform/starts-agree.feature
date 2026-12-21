@@ -9,6 +9,7 @@ Feature: Starts that agree: fresh, made ahead or resumed, on the same facts and 
     Spec: test/small/start-snapshots.test.ts
     In: a start made ahead
     Test: is taken up as the game it was, its first frame and next turns the same
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Saves, Start-Up, and
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Saves, Start-Up, and
       World Continuity: "Cold start vs. warm continuity without contradiction"
     Note: crosses VI startup

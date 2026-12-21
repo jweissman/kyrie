@@ -761,7 +761,7 @@
     }
   },
   "musicLevel": {
-    "about": "Each mood's level, a share of the desk's gain (AyDesk.trim), so that the moods sit together: set from the census's measures over six seeds (doc/design/spectrum-atmosphere-2026-11-29.md), most at about -34 dBFS RMS at a gain of a half, a fight and a town a little forward, the dark, a rest, an empty inn's hearth, a marsh, the shrine and the levels below further back the deeper they go.",
+    "about": "Each mood's level, a share of the desk's gain (AyDesk.trim), so that the moods sit together: set from the census's measures over six seeds (doc/design/spectrum-atmosphere-2026-11-29.md (archived: docs-prune-2026-12-28)), most at about -34 dBFS RMS at a gain of a half, a fight and a town a little forward, the dark, a rest, an empty inn's hearth, a marsh, the shrine and the levels below further back the deeper they go.",
     "discriminator": "mood",
     "groups": {
       "title": [

@@ -3,7 +3,8 @@ import { Tiny } from '../../support/tiny';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Character › A card in the book (the owner, 29
 // November: a charm "able to be slotted into any tier of your personal character book … skills, abilities,
-// spells/effects, 'legend' … and maybe a fifth"; register OR-2581; doc/design/arcana-2026-11-29.md). The book's five
+// spells/effects, 'legend' … and maybe a fifth"; register OR-2581;
+// doc/design/arcana-2026-11-29.md (archived: docs-prune-2026-12-28)). The book's five
 // tiers, left to right: skills, abilities, spells and effects, legend, and bonds. A card is set in one tier of its
 // bearer's book, one card to a tier, by a row on the character's own page (data/rules/arcana.kyr's slot_card), and
 // what it does there is shaded by the tier: a skill, a knack, its first price held off, its second turned to a name.

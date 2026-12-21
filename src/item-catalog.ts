@@ -291,7 +291,8 @@ export class CatalogContext {
   // How many things a slot holds at once: a ring to each hand, one of anything else (the item audit's G10).
   static holds(slot: string): number { return slot === 'ring' ? 2 : 1; }
   // The slots things are worn in, as the body bears them, head to foot and left to right (the character page's body
-  // plan, doc/design/character-page-2026-12-11.md §2 C), each as often as it holds (two rings); the book a reader
+  // plan, doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28) §2 C), each as often as it holds
+  // (two rings); the book a reader
   // studies from last, carried at the foot.
   static readonly bodyPlan: readonly string[] = ['head', 'neck', 'cloak', 'light', 'arms', 'body', 'hands', 'ring',
     'waist', 'ring', 'weapon', 'feet', 'shield', 'charm', 'focus', 'tool', 'book'];

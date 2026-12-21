@@ -9,7 +9,8 @@ Feature: What is known kept as of when it was learnt: a lead gone cold, a map go
     Spec: test/house-that-grows.test.ts
     In: The House That Grows: its maps, its people and its sounds
     Test: pays for a true map of the Annex, and refuses one that has gone stale
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Deep State Meets
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Experience › Deep State Meets
       Partial Perception: "Information aging and going stale"
     Note: crosses III knowledge-provenance
 
@@ -21,7 +22,8 @@ Feature: What is known kept as of when it was learnt: a lead gone cold, a map go
     Status: open (29 Nov)
     How: each known fact keeps when and how it was learnt (III knowledge-provenance); the Notes and a lead say its
       age, and a change since is found on going there
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Deep State Meets
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Experience › Deep State Meets
       Partial Perception: "Information aging and going stale"
     Note: the Annex map is met; the company's dated knowledge is this row
     When: M22-beta, feature map

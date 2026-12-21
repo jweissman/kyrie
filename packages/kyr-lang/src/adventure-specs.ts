@@ -39,7 +39,8 @@ export interface AdventureSpec {
   party?: SpecMember[];
 }
 
-// An adventure's own spec (doc/design/direction-2026-12-01-authoring.md, "Specs that belong to their adventure"):
+// An adventure's own spec (doc/design/direction-2026-12-01-authoring.md (archived: docs-prune-2026-12-28), "Specs that
+// belong to their adventure"):
 //   Spec unvouched "Ysmay will not carry anyone the baker has not vouched for" seed journey from arrive {
 //     Play "To the deck of the Mild Intention".
 //     Expect no choice "Sail on".

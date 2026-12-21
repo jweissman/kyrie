@@ -2,7 +2,8 @@ import { describe, expect, it } from 'bun:test';
 import { ModuleWriter } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
 
-// Belief moved by the world (the corpus thread's first laws: doc/design/worked-example-2026-12-10-fading-hero.md):
+// Belief moved by the world (the corpus thread's first laws:
+// doc/design/worked-example-2026-12-10-fading-hero.md (archived: docs-prune-2026-12-28)):
 // a refuting fact heard shakes a claim a degree, and stays a reason; evidence heard of holds it the firmer, and brings
 // back one who doubted it without a reason. On the kernel and belief alone.
 const green = `Place green "the green" is room at 0, 0 outdoors. Company party "You" of 1 at green.

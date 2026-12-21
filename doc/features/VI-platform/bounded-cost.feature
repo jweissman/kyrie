@@ -12,7 +12,8 @@ Feature: Cost kept to what is needed as a world grows, ages and fills
     Status: open (29 Nov)
     How: a measure of a turn, a save and a start on a long-played world against a fresh one (scripts/quality's
       walk-timings, a long walk), held by a ratchet
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Saves, Start-Up, and
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Saves, Start-Up, and
       World Continuity: "Cost scaling with world history, not just current screen"
     Note: crosses VI incremental
     When: M22-beta, feature map
@@ -21,7 +22,8 @@ Feature: Cost kept to what is needed as a world grows, ages and fills
     Spec: test/working-set.test.ts
     In: the working set
     Test: starts in time near the world it holds, and looks and acts in a room at a cost near the room
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › World Scale, Sprawl,
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › World Scale, Sprawl,
       and Unvisited Edges: "Bounded work when worlds get big"
     Note: crosses VI incremental
 

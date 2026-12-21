@@ -10,7 +10,8 @@ import { FirstQuarter } from '../../../scripts/first-quarter';
 import { Pursuit } from '../../../src/session/pursuit';
 import { Played } from '../../support/played';
 
-// Under the town (doc/design/first-hour-beats.md, 15–35 minutes): fewer, stranger things below, and one sight of awe
+// Under the town (doc/design/first-hour-beats.md (archived: docs-prune-2026-12-28), 15–35 minutes): fewer, stranger
+// things below, and one sight of awe
 // at the bottom. The warrior walks by the gold from the corn-store's rats job down through the cellar, the runs, the
 // drain and the undercroft to the sealed vault; its keeper fought (the page does not lead into a fight that could end
 // the one who plays: OR-412; a player answers it), and on down the stair behind its chair, where the vast old hall

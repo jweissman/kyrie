@@ -2,7 +2,8 @@
 
 **28 November, the owner's direction,** with what the code holds today, how the levels should interoperate, and the
 first steps. It sits under the platform separation (doc/architecture/mission-22/beta/platform-separation.md) and beside
-the sagas (doc/design/direction-2026-11-28-sagas.md). The file keeps its first name, under which the register cites it.
+the sagas (doc/design/direction-2026-11-28-sagas.md (archived: docs-prune-2026-12-28)). The file keeps its first name,
+under which the register cites it.
 
 ## The owner's words
 
@@ -143,7 +144,8 @@ vocabulary:
 
 The proof: a wish's rows are derived, not authored, and every one is an act or change the rest of the game also knows.
 
-**Polymorph keeps identity and changes form** (doc/design/direction-2026-11-26-transformations.md §2). Mercy needs form
+**Polymorph keeps identity and changes form**
+(doc/design/direction-2026-11-26-transformations.md (archived: docs-prune-2026-12-28) §2). Mercy needs form
 as a value. `Set form(target) to wolf` changes what the target looks like, can do and is made as. Its id, relations and
 memory are untouched, so its debts, its friends and its quest still find it. A disguise changes only what others
 believe of its form.

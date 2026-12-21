@@ -5,7 +5,8 @@ import { ScreenModel } from '../../../src/ui/screen-model';
 import { RunnerFind } from '../../support/runner-find';
 
 // A hand at the window table, as an engagement (OR-174; the owner, 21 November: "when I'm playing cards, there
-// should be an actual hand, rules, turns, and a way to finish or resign"; doc/design/focus-activity-engagement.md).
+// should be an actual hand, rules, turns, and a way to finish or resign";
+// doc/design/focus-activity-engagement.md (archived: docs-prune-2026-12-28)).
 // Morwen Ashlock deals the company in only when it sits, for a penny said before it sits. While the hand is dealt the
 // frame is the hand (Screen.engaged): its moves, laying the cards down and the doors out, and nothing else in the room
 // (no fiddle, no haggling, no wait). Each trick is a choice of three (straight, watch her hands, cheat back), each its

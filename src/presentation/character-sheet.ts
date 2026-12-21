@@ -36,7 +36,8 @@ export interface QualityRow {
   // The score said as a graded word (QualityWords: mighty, nimble, brilliant).
   word: string;
   // What the page says of it in words: its graded word, the caption under its modifier. The sheet says both, the
-  // modifier large and the word under it (doc/design/character-page-2026-12-11.md, reversing OR-7410 for the sheet
+  // modifier large and the word under it (doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28),
+  // reversing OR-7410 for the sheet
   // alone: the owner's 3 December objection was to the two said as equals, "robust 13").
   said: string;
   // The modifier a check on it adds (the check's), the sheet's figure for it: "+3".
@@ -126,7 +127,8 @@ export class CharacterSheets {
     return { sheet: persona ? { ...sheet, persona } : sheet, ...development ? { development } : {} };
   }
   // A member's persona as the world holds it (the company's own knowledge of itself: CompanySenses), quarter by
-  // quarter, each word alone (never its figure: doc/design/character-page-2026-12-11.md); none where it holds none of
+  // quarter, each word alone (never its figure:
+  // doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28)); none where it holds none of
   // them. One word per faculty: the words that grade a quality's faculty (QualityWords.faculty: intellect under
   // mental, might under physical) are left to the quality's own word, which the sheet says from the score the rules
   // read (the cold rounds' "INTELLIGENCE dense" beside "Mental incisive": OR-7999).

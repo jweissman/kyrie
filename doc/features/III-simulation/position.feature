@@ -8,6 +8,7 @@ Feature: Stance, movement, cover, ground and position that make real differences
     Spec: test/small/high-ground.test.ts
     In: the high ground
     Test: is taken where a stair meets the place: a point surer of every blow, held by one at a time
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Encounter Dynamics,
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Experience › Encounter Dynamics,
       Stances, and Shifting Momentum: "Shifting advantage mid-encounter"
     Note: crosses III morale

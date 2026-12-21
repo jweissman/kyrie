@@ -14,7 +14,8 @@ import type { Region, Settlement } from './region-writer';
 export interface Chalked { question: string; answer: string; words: string[] }
 
 // Small pleasant things to do at a generated settlement's waterside (Fun Fridays, the owner, 14 December: "at least a
-// few activity/experience pins for fun friday from the pleasant activities list"; doc/design/fun-fridays.md): a boat
+// few activity/experience pins for fun friday from the pleasant activities list";
+// doc/design/fun-fridays.md (archived: docs-prune-2026-12-28)): a boat
 // lent by whoever works there, a riddle chalked on a shed door, the waterside drawn from the jetty. Written for every
 // settlement that has a waterside (a town by water whose people work at it), from data/generation/town/pleasures.kyrt's
 // ws_ groups, with the one who works there as its lender and the riddle drawn by the settlement's own key, so that

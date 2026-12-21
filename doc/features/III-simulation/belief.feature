@@ -9,6 +9,7 @@ Feature: Mistaken belief, suspicion, testimony and knowledge told apart
     In: The Drip: the Lamp-Trimmers' strike
     Test: by night, bare, the steward is a man at a stove: the Owls' oath is told, and a masked knock is taken for a
       burglar
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Deep State Meets
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Experience › Deep State Meets
       Partial Perception: "Being judged on incomplete evidence"
     Note: crosses III witnesses and local-reputation

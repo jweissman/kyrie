@@ -2,7 +2,8 @@ Module world_bonds "Standing with people, and what each of them values" {
   // A bond (the owner, 29 November: "I wanted to ally/partner with Orym … or that there was at least a path to
   // companionship"; OR-2520): a person's standing with a company, a measure of the world that rises and falls by what
   // the company does, never a private flag. What raises it is what that person values, and what a person values is
-  // their role's (the owner's eco and chancery models, OR-2537; doc/design/direction-2026-11-29-concept-algebra.md):
+  // their role's (the owner's eco and chancery models, OR-2537;
+  // doc/design/direction-2026-11-29-concept-algebra.md (archived: docs-prune-2026-12-28)):
   // each of the four natures opens into four roles, and each role esteems a deed or two. An act that does a deed for
   // someone raises their standing by what it is worth to anyone, and by one more where they esteem that deed:
   //   Increase standingWith(keeper, actor) by 1. If esteemed(keeper, deed_care), Increase standingWith(keeper, actor) by 1.

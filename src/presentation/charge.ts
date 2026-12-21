@@ -2,7 +2,8 @@ import type { Candidate } from './promotion';
 import { SceneBudget, type BudgetLine, type Budgeted } from './scene-budget';
 import type { Screen } from './screen-types';
 
-// The company's charge at the opening (doc/design/first-hour-beats.md, 0–30 s, "the image and the wrong"): the first
+// The company's charge at the opening (doc/design/first-hour-beats.md (archived: docs-prune-2026-12-28), 0–30 s, "the
+// image and the wrong"): the first
 // turn tells only the incident, what the company has come into and has in its hands, and leads only with what answers
 // it. The charge is the origin's own (origin__…) and the first aim's installation (the held drove's drove__…), by the
 // ids the world declares, never by the words: Bran taken, the tally-stick at your feet, Owain, the customs-house door.

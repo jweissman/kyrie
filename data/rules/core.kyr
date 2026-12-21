@@ -269,7 +269,8 @@ Module world_core "Bodies, places, time and the shared catalog" {
     Meanwhile sittingOut(actor).
     Result "The light goes. It is dark.".
   }
-  // Fun Friday (20 November; doc/design/fun-fridays.md): the night sky watched for its own sake (stargazing, #266;
+  // Fun Friday (20 November; doc/design/fun-fridays.md (archived: docs-prune-2026-12-28)): the night sky watched for
+  // its own sake (stargazing, #266;
   // watching the sky, #114; sitting and thinking, #97). Anywhere out of doors after dark; told by the sky as it is that
   // night (the sign riding this month, the clouds, whose sign it is among the company: src/narrative/night-skies.ts,
   // data/voice/day.json). Nothing is gained but the half hour.

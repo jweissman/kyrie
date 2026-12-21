@@ -3,7 +3,8 @@ import { join, relative, resolve } from 'node:path';
 import { ModuleParser, type AdventureSpec, type SpecOpening } from 'kyr-lang';
 import type { Finding } from './kyr-lint';
 
-// An adventure's specs, as its folder holds them (doc/design/direction-2026-12-01-authoring.md, "Specs that belong to
+// An adventure's specs, as its folder holds them
+// (doc/design/direction-2026-12-01-authoring.md (archived: docs-prune-2026-12-28), "Specs that belong to
 // their adventure"): every data/adventures/<id>/specs/*.kyr, a Kyr module of Spec declarations, its walk fixtures in
 // specs/walks.json, and the campaign it is played in (the adventure's own, data/campaigns/<id>.campaign.json, or one
 // the spec names `in` its folder). Its openings (Opening …, OR-5760) are the folder's, whichever file declares them.

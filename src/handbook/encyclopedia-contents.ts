@@ -7,7 +7,8 @@ import { EncyclopediaWords } from './encyclopedia-words';
 import { DrawnEmblems } from '../presentation/drawn-emblems';
 import { Emblems } from '../presentation/emblems';
 
-// The encyclopedia's contents (doc/design/encyclopedia-architecture.md; the owner, 2 December: "Most of the time major
+// The encyclopedia's contents (doc/design/encyclopedia-architecture.md (archived: docs-prune-2026-12-28); the owner, 2
+// December: "Most of the time major
 // headings/groups aren't even in a TOC"): the book read top-down by the owner's ontology emblems, every part, every
 // chapter in it, and every major heading and group of every chapter, each by its category's emblem; and a chapter's own
 // contents, every section and all its groups. Each emblem is a mark in the paper's ink, never a control.

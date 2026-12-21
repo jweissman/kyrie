@@ -5,7 +5,8 @@ import { MonoDriver } from '../test/support/mono-driver';
 import type { SheetCamera } from './contact-sheet-camera';
 import { SheetWalks, type SheetRun } from './contact-sheet-walks';
 
-// The first opening's first minutes (OR-2320; doc/design/direction-2026-11-28-openings.md): a warrior of the brothers'
+// The first opening's first minutes (OR-2320;
+// doc/design/direction-2026-11-28-openings.md (archived: docs-prune-2026-12-28)): a warrior of the brothers'
 // errand begun in the undercroft under s0's shrine, as the page begins a life asked for in it (kyrieMono.begin with
 // the opening, as ?stock=undercroft asks), then played by the page's own rows as the gold leads (scripts/opening-
 // beats.ts walks the same by the runner's offer): the dark, the light and the five things, the aim taken up, the

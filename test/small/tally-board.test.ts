@@ -3,7 +3,7 @@ import { TallyTown as T } from '../support/tally-town';
 import { TownTally } from '../../src/world/town-tally';
 
 // The town's tally-board and its Company (data/generation/town/notice.kyrt's tally groups;
-// doc/design/direction-2026-11-29-anchors.md;
+// doc/design/direction-2026-11-29-anchors.md (archived: docs-prune-2026-12-28);
 // the owner, 29 November, evening: "some kind of reliable quest-giver in town, some kind of institutions you can get
 // involved with"), in a fragment (TallyTown): the keeper always has work that pays, a job or the standing bounty; the
 // jobs are drawn, each a different kind on the first level and a level further on after; rank in the Company is a

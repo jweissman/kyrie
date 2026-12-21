@@ -11,6 +11,7 @@ Feature: Pleasures taken without becoming an undertaking or a sale
       scenes not organised around adventuring, acquisition, violence or obligation, each its own pleasure, none
       starting an undertaking or paying a currency: the world worth inhabiting apart from its dangers | the owner's
       archaeology, 21 December (asks/2026-12-21-archaeology.md, I01)
-    How: a gamma anthology commissioned as one piece of work, beside the Fun Friday pins (doc/design/fun-fridays.md;
+    How: a gamma anthology commissioned as one piece of work, beside the Fun Friday pins
+      (doc/design/fun-fridays.md (archived: docs-prune-2026-12-28);
       test/features/pleasure), which already play some of these but are not yet bound to this capability
     Status: open (21 Dec): recorded, not activated; in no slice or queue

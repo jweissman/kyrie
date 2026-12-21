@@ -5,7 +5,8 @@ import { Tiny } from '../support/tiny';
 import { ScreenModel } from '../../src/ui/screen-model';
 
 // A line tagged with the sense it reaches the company by, and told only where the company has that sense (the owner's
-// narratology, 1 December: "perceptions … tagged by sense"; doc/design/direction-2026-11-29-senses.md; OR-3130's
+// narratology, 1 December: "perceptions … tagged by sense";
+// doc/design/direction-2026-11-29-senses.md (archived: docs-prune-2026-12-28); OR-3130's
 // clause, `Observe … by <sense>`, and OR-3131's reading, Senses). The engine tells it (KyrObservations, the glance),
 // so every client draws the same lines. The first-hour scene it is proved on: the boar's wallow in the old woods,
 // whose reek is smelled in the dark where its mud is not seen.

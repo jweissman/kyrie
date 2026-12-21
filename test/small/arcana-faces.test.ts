@@ -4,7 +4,8 @@ import faces from '../../data/arcana/faces.json';
 import table from '../../data/generation/town/neighbours.kyrt' with { type: 'text' };
 import rules from '../../data/rules/arcana.kyr' with { type: 'text' };
 
-// The arcana's faces (data/arcana/faces.json; doc/design/arcana-2026-11-29.md): the twenty-two major arcana in their
+// The arcana's faces (data/arcana/faces.json; doc/design/arcana-2026-11-29.md (archived: docs-prune-2026-12-28)): the
+// twenty-two major arcana in their
 // order, each an old master's painting the page has (web/reader/paintings/<painting>.webp), cropped as a card within
 // the painting, its meaning upright and reversed and its game effect stated; the rituals and events the same, an effect
 // each; and the reading at the window table says the major arcana by the catalog's own names and meanings.

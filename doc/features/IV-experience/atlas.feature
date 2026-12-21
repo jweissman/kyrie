@@ -123,7 +123,7 @@ Feature: The Atlas: marks and their witnesses
   Scenario: Latent and immediate opportunities told apart
     Wanted: Latent and immediate opportunities told apart: what the company knows may be had, quieter (pastel), and
       what is reachable now, plainer, by what is known and genuinely reachable, never to excuse a mark that misleads
-      (OR-302) | the owner's playtests, 23–24 Nov (doc/design/playtest-2026-11-24.md)
+      (OR-302) | the owner's playtests, 23–24 Nov (doc/design/playtest-2026-11-24.md (archived: docs-prune-2026-12-28))
     Status: open (24 Nov)
     When: M22-beta, Game
 
@@ -189,7 +189,8 @@ Feature: The Atlas: marks and their witnesses
       major dramatic segments (what invites involvement, the meaningful alternatives, the risks and costs, what can be
       discovered), since counting places, actions, people or encounters is no evidence of a compelling adventure
     Status: open (29 Nov)
-    Sources: the owner, 19 Nov (doc/design/directions-2026-11-19.md), §2 (kept whole; filed by the asks audit of 29 Nov)
+    Sources: the owner, 19 Nov (doc/design/directions-2026-11-19.md (archived: docs-prune-2026-12-28)), §2 (kept whole;
+      filed by the asks audit of 29 Nov)
     When: a direction kept whole
 
   @OR-6125 @P2 @requirement

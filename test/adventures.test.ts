@@ -5,7 +5,8 @@ import { KyrLint } from '../src/cli/kyr-lint';
 import { SpecPlay } from '../src/session/spec-play';
 import { Kept } from './support/kept';
 
-// Every adventure's own specs (data/adventures/<id>/specs/*.kyr; doc/design/direction-2026-12-01-authoring.md, "Specs
+// Every adventure's own specs (data/adventures/<id>/specs/*.kyr;
+// doc/design/direction-2026-12-01-authoring.md (archived: docs-prune-2026-12-28), "Specs
 // that belong to their adventure"), one describe to an adventure: its campaign lints clean, its specs hold the
 // doctrine, and each spec is played. An author adds a spec to the adventure's folder and never edits test/.
 //   KYRIE_ADVENTURE=leaven[,skeel]   those adventures alone

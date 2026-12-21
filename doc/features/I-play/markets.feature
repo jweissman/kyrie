@@ -61,7 +61,7 @@ Feature: Markets and prices
       five-colour economy is a hypothesis to prove on a tabletop first
       (doc/design/direction-2026-11-25-reference-game.md): the tabletop deliverable, to be commissioned. With SI-07
       (the economy flooded) and OR-610 (nothing to buy between a coat and a domain) |
-      doc/design/playtest-2026-11-25.md
+      doc/design/playtest-2026-11-25.md (archived: docs-prune-2026-12-28)
     Status: open (25 Nov)
     How: direction, to be commissioned
     When: M22-beta, Game
@@ -100,7 +100,8 @@ Feature: Markets and prices
   Scenario: Five resources in a regular tournament (each beats two and is beaten by two), aligned with the…
     Wanted: Five resources in a regular tournament (each beats two and is beaten by two), aligned with the Atlas's
       five tones; transformations between them (junk refined into machines, most of the junk spent) charged to the
-      day's fatigue | the owner, 26 November (doc/design/direction-2026-11-26-transformations.md)
+      day's fatigue | the owner, 26 November
+      (doc/design/direction-2026-11-26-transformations.md (archived: docs-prune-2026-12-28))
     Status: open (26 Nov)
     How: a direction, proved on a tabletop with OR-678 before it is built
     When: M22-beta, World
@@ -210,7 +211,7 @@ Feature: Markets and prices
       (data/generation/town/notice.kyrt, returnveteran). In the original s0 reading at 150, the company saves for four trips,
       takes her on, and on the sixth trip fights the band it had gone round without her. The economy's flatness, held
       by scripts/economy-loop.json: 465 coin piled at the fifth return before, 315 after; 12% of the third to fifth
-      trips' earnings spent before, 43% after (doc/design/economy-1201.md)
+      trips' earnings spent before, 43% after (doc/design/economy-1201.md (archived: docs-prune-2026-12-28))
     When: M22-beta, Game
 
   @OR-7946 @P2 @direction

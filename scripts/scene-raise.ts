@@ -7,7 +7,8 @@ import { KyrDeclarations as K } from './scene-raise/kyr-declarations';
 import { RaisedIds } from './scene-raise/raised-ids';
 import { RaisedPages, type RaisedPage } from './scene-raise/raised-pages';
 
-// An adventure's Kyr raised to scene scripts (OR-5632; doc/design/direction-2026-12-01-authoring.md, the experiment):
+// An adventure's Kyr raised to scene scripts (OR-5632;
+// doc/design/direction-2026-12-01-authoring.md (archived: docs-prune-2026-12-28), the experiment):
 // each .kyr of its module a .scene of the same name, each declaration a page's lines where a page writes it (talk, an
 // act, what a place shows, a rule, a person, an ending: RaisedPages), every other kept as Kyr in a fence. A passage of
 // prose is raised to speakers' lines only where they lower to it again word for word. It prints what it raised and

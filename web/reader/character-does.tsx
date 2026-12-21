@@ -9,7 +9,8 @@ import { Act, type Draw } from './stage/act';
 import { Glyphs } from './creation/glyphs';
 import { ReadInPlace } from './read-in-place';
 
-// What they do (the character page's section B, doc/design/character-page-2026-12-11.md, slice 2): every act the
+// What they do (the character page's section B,
+// doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28), slice 2): every act the
 // member can choose, each labelled by its kind with its dice, as the engine's sheet holds them (CharacterSheet.does):
 // the blow, with what it needs on the die and who goes first; the abilities; the spells in three groups, at will (the
 // cantrips), prepared (each level's slots drawn as circles in ink, filled while ready and empty when spent, the spells

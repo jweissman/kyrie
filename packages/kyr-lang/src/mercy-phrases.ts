@@ -6,7 +6,8 @@ import { StatementParser } from './statement-parser';
 import { TextHash } from './text-hash';
 import type { Change } from './module';
 
-// Mercy's phrases (OR-5630; doc/design/direction-2026-12-01-authoring.md): the scene script's acts. A phrase is a macro
+// Mercy's phrases (OR-5630; doc/design/direction-2026-12-01-authoring.md (archived: docs-prune-2026-12-28)): the scene
+// script's acts. A phrase is a macro
 // of statements called by the words an author writes in parentheses (`(+5 gold)`, `(Sonya liked that)`): each of its
 // readings is a pattern whose `{hole}`s are its holes, and its body World's statements, filled as a macro's is (a
 // hole's name replaced by what fills it, outside strings) and read by World. `needs` is what the act it is written in

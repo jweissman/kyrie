@@ -9,7 +9,8 @@ Feature: Fast feedback while shaping content: a change seen in motion at once
     Spec: test/small/single-module.test.ts
     In: a bare module, from the command line
     Test: is played, and says why an act is refused, in Kyr
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Authoring (Writing
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Authoring (Writing
       Rules, Situations, and Worlds That Compose): "Fast feedback loops while shaping content"
     Note: crosses V forms (kyrie lint)
 

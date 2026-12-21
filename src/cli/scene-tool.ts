@@ -10,7 +10,8 @@ import { ScenePlay } from './scene-play';
 import { SpeechCorpus } from './speech-corpus';
 import { SpeechLint } from './speech-lint';
 
-// The scene script's tool (OR-5630; doc/design/direction-2026-12-01-authoring.md): `kyrie scene lower <file|dir>…`
+// The scene script's tool (OR-5630; doc/design/direction-2026-12-01-authoring.md (archived: docs-prune-2026-12-28)):
+// `kyrie scene lower <file|dir>…`
 // prints the World Kyr a module's scripts lower to, and their seam report: every line the engine can only fictionalise
 // (an act's words claiming a change it writes nowhere, a camera with no hint, a montage, a line only heard, an act no
 // phrase reads), each with the capability it asks for. A line that cannot be lowered fails it (exit 1).

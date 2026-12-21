@@ -6,7 +6,8 @@ import { ScreenModel } from '../../src/ui/screen-model';
 import { ModuleWriter } from 'kyr-lang';
 
 // Nothing seen is told where the company cannot see (the owner, 29 November: "disable [senses] that don't make sense
-// (visual stimuli in darkness, magical silence)"; doc/design/direction-2026-11-29-senses.md). Today a line's sense is
+// (visual stimuli in darkness, magical silence)";
+// doc/design/direction-2026-11-29-senses.md (archived: docs-prune-2026-12-28)). Today a line's sense is
 // its aspect: `as sound` and `as felt` reach the company in the dark, every other aspect is seen. In a dark room the
 // engine tells only what is heard or felt; with a light, what is seen, and not the words written for the dark. And over
 // the corpus, a line written to be told only in the dark (its condition requires benighted) is heard or felt, never

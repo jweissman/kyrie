@@ -1,6 +1,7 @@
 import { PresentationResources, type DrawnSheet } from '../ports/presentation-resources';
 
-// The owner's drawn emblems (data/paintings/emblems.json, `drawn`; doc/design/direction-2026-11-29-emblems.md): one
+// The owner's drawn emblems (data/paintings/emblems.json, `drawn`;
+// doc/design/direction-2026-11-29-emblems.md (archived: docs-prune-2026-12-28)): one
 // for each category (the ontology's top level, the callings, the monster orders, the item, weapon and mundane kinds),
 // keyed `set:cell` (ontology:animal, orders:undead, items:ring), cut to ink on nothing by scripts/emblem-cut.py. An
 // emblem always stands for a category, never one thing: the wonders' sheet is plates, each for its one wonder, and

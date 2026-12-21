@@ -28,7 +28,8 @@ import type { Owed } from '../presentation/speech-turns';
 // The company's own page (the character, save and Options: the backstage) is among them, the first of its kind. rows:
 // this page's acts, in the order drawn; promoted: how many of them lead are the four (the first page's); controls: the
 // question's own, never among the acts and never counted in the four (the owner's play, 4 December: five rows on the
-// first page, "Something else…" among them; doc/design/four-controls.md): see more (Something else…) where there is a
+// first page, "Something else…" among them; doc/design/four-controls.md (archived: docs-prune-2026-12-28)): see more
+// (Something else…) where there is a
 // page after this one, and Back where there is one before it, each drawn by every client in one fixed place; marks:
 // each row's leaves and each control's (the four's as the glance leads them, every other as the scene's drawer marks
 // it, see more the fold of what is ahead, Back of what is behind); depths: each row's intent, title and why, by its id

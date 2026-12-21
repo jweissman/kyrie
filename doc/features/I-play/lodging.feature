@@ -48,7 +48,8 @@ Feature: Lodging and rest
     Spec: test/expedition.test.ts
     In: food and rest
     Test: an inn sells a night: coin goes to the innkeeper, the company eats, sleeps eight hours and recovers
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Quiet Ground vs.
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Experience › Quiet Ground vs.
       Active Pressure: "Downtime that actually means something"
     Note: crosses I routine
 
@@ -59,7 +60,8 @@ Feature: Lodging and rest
     Status: open (29 Nov)
     How: a rest offers what to do with it (mend, study, talk, keep watch) and what may come meanwhile, by the place
       and the weather
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Quiet Ground vs.
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Experience › Quiet Ground vs.
       Active Pressure: "Downtime that actually means something"
     Note: the inn's night is met; downtime's choices are this row
     When: M22-beta, feature map

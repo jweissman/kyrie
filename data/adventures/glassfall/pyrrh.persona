@@ -1,6 +1,7 @@
 // Dame Isaut Pyrrh, Warden of the Fall, who sweeps the Catchfield and keeps the town off it after dark: who she is,
 // what she tells of the Fall, the stones and the Stand, the net she gives and what a king might learn of her, in one
-// file (doc/design/persona-form.md). Nim carried off the field (nim.persona) and the Fall itself are not hers.
+// file (doc/design/persona-form.md (archived: docs-prune-2026-12-28)). Nim carried off the field (nim.persona) and the
+// Fall itself are not hers.
 ---
 person: pyrrh
 name: Dame Isaut Pyrrh

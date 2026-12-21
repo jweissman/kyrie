@@ -1,4 +1,5 @@
-/* ---- The one row's states (M22 step 3; doc/design/GRAMMAR.md, Focus and Choosing): every row the game is played by,
+/* ---- The one row's states (M22 step 3; doc/design/GRAMMAR.md (archived: docs-prune-2026-12-28), Focus and Choosing):
+   every row the game is played by,
    the scene's acts, a conversation's, the map's menu, a fight's moves and creation's rows, answers the hand and the keys
    in one way. Its layout stays its family's (menu.css, creation.css); what it does in each state is said here once.
    - at rest: a faint ground; its mark a short line at the left, quiet;

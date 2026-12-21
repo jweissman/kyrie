@@ -8,7 +8,8 @@ import { OverlayBundleSource } from '../campaign/overlay-bundle-source';
 import { PlayTool } from './play-tool';
 
 // `kyrie scene play <file.scene> [--watch] [--seed s] [step …]` (OR-5636; the studio's first tier,
-// doc/design/direction-2026-12-01-authoring.md): a scene script played at once in the terminal's plain lines, from its
+// doc/design/direction-2026-12-01-authoring.md (archived: docs-prune-2026-12-28)): a scene script played at once in the
+// terminal's plain lines, from its
 // head. Its folder's scripts are its module, lowered as every reader lowers them: played in the campaign that installs
 // the folder's module where one does (an adventure's own), else on their own on the shared rules (a script that
 // writes its own sets and company). The company is put at the script's place (its `where:`, or its first page's) and

@@ -57,7 +57,8 @@ Feature: Wonders and traps
       undertakings); existing whether or not the protagonist finds them, a commoner and a prince learning of them
       differently; five by Atlas affinity (red force, gold correspondence of events, green matter and transformation,
       blue the orrery, violet possibility and planes), each a permanent way of perceiving or intervening, not a bonus,
-      some still operating, some intelligences | the owner, 2 December (doc/design/direction-2026-12-02-grammar.md)
+      some still operating, some intelligences | the owner, 2 December
+      (doc/design/direction-2026-12-02-grammar.md (archived: docs-prune-2026-12-28))
     Status: open (2 Dec)
     How: design documents first, then one proving instrument
     When: the grammar of the interface, filed 2 Dec
@@ -70,7 +71,7 @@ Feature: Wonders and traps
       extraordinary perception), coherent with the real calendar and sky, each lasting and changing what the
       protagonist can do (timing a ritual, anticipating a creature); the greatest observatory an ancient intelligence
       still scanning the heavens, its purpose not answered quickly | the owner, 2 December
-      (doc/design/direction-2026-12-02-grammar.md)
+      (doc/design/direction-2026-12-02-grammar.md (archived: docs-prune-2026-12-28))
     Status: open (2 Dec)
     How: the first proving instrument for OR-7210
     When: the grammar of the interface, filed 2 Dec
@@ -110,18 +111,29 @@ Feature: Wonders and traps
 
   @OR-8362 @P2 @requirement
   Scenario: Worn by make: an armour says who may wear it
-    Wanted: An armour's own wornBy (callings or traditions) overriding a calling's list of armour ids, so that Elven Chain Mail is a mage's and a thief's, and the Armor of the Arcane a mage's. Acceptance: a fragment where a mage wears elven chain and not banded mail | the owner, 12 December (asks/2026-12-12-caster-sets.md; doc/design/caster-sets-2026-12-12.md)
+    Wanted: An armour's own wornBy (callings or traditions) overriding a calling's list of armour ids, so that Elven
+      Chain Mail is a mage's and a thief's, and the Armor of the Arcane a mage's. Acceptance: a fragment where a mage
+      wears elven chain and not banded mail | the owner, 12 December (asks/2026-12-12-caster-sets.md;
+      doc/design/caster-sets-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M23, Game
 
   @OR-8363 @P2 @requirement
   Scenario: The four starting sets in the catalogue: Ranging Days, Arms of Elvenkind, the Blacksuit, Modern Medium
-    Wanted: Each piece in the item catalogue with what it does today (its slot, modifiers, armour, grants) and its unsupported effects said honestly; each naming its set; the sets drawn whole in the Keeper's Book; none placed on a treasure table until the world gate is read. Acceptance: the fifteen pieces loaded and validated; the book draws each set | the owner, 12 December (asks/2026-12-12-caster-sets.md; doc/design/caster-sets-2026-12-12.md)
+    Wanted: Each piece in the item catalogue with what it does today (its slot, modifiers, armour, grants) and its
+      unsupported effects said honestly; each naming its set; the sets drawn whole in the Keeper's Book; none placed on
+      a treasure table until the world gate is read. Acceptance: the fifteen pieces loaded and validated; the book draws
+      each set | the owner, 12 December (asks/2026-12-12-caster-sets.md;
+      doc/design/caster-sets-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M23, World
 
   @OR-8364 @P3 @requirement
   Scenario: A power a day, a save against a kind, and a set's bonus
-    Wanted: Charges that return at dawn by the world's clock (silence once a day, a command a day, a wall of force twice); a save against one kind of thing (+4 against fear, on the conditions' fear ladder); a bonus for two or more of a set's pieces worn together. Each proved by one piece of the four sets. Acceptance: three fragments, one each | the owner, 12 December (asks/2026-12-12-caster-sets.md; doc/design/caster-sets-2026-12-12.md)
+    Wanted: Charges that return at dawn by the world's clock (silence once a day, a command a day, a wall of force
+      twice); a save against one kind of thing (+4 against fear, on the conditions' fear ladder); a bonus for two or
+      more of a set's pieces worn together. Each proved by one piece of the four sets. Acceptance: three fragments, one
+      each | the owner, 12 December (asks/2026-12-12-caster-sets.md;
+      doc/design/caster-sets-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M23, Game

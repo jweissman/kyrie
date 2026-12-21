@@ -5,7 +5,8 @@ import { MonoDriver } from '../test/support/mono-driver';
 import { SheetWalks, type SheetRun } from './contact-sheet-walks';
 import type { SheetCamera } from './contact-sheet-camera';
 
-// The standings as the owner asked for them on 29 November, evening (doc/design/direction-2026-11-29-standing.md): the
+// The standings as the owner asked for them on 29 November, evening
+// (doc/design/direction-2026-11-29-standing.md (archived: docs-prune-2026-12-28)): the
 // making on the reference country, its standing's page with each of the four read at a press, and then each standing
 // set out once, its first screen pictured: the commoner's knife and no coin, the hero's start as it is today, the
 // aristocrat's purse and known name, the prince's.

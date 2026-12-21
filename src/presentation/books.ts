@@ -89,7 +89,8 @@ export class Books {
   static byId(id: string): Book | undefined { return this.books.find(b => b.id === id); }
   // The books a reader may open: all three once a life has gone past its first few scenes, else all but the kept one.
   static open(seasoned: boolean): Book[] { return this.books.filter(b => seasoned || b.id !== this.kept); }
-  // The nine parts of the ontology (doc/design/encyclopedia-architecture.md, OR-7171): each the owner's emblem and the
+  // The nine parts of the ontology (doc/design/encyclopedia-architecture.md (archived: docs-prune-2026-12-28),
+  // OR-7171): each the owner's emblem and the
   // chapters it holds, the contents read top-down by them.
   static readonly parts: Part[] = [
     { id: 'wonder', title: 'Wonders and things', emblem: 'ontology:wonder', chapters: ['wonders', 'arms'] },

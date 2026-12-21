@@ -11,7 +11,8 @@ Feature: Groups with identities, members, roles, means and purposes that outlast
     Status: open (29 Nov)
     How: a group's standing and grudges held by the group, not its head (III group-standing), read by its people after
       a change of rule (III regime-change)
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Cross-Mode &
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Experience › Cross-Mode &
       Cross-Scale Friction: "A place's reputation outliving its rulers"
     Note: crosses III regime-change and local-reputation
     When: M22-beta, feature map

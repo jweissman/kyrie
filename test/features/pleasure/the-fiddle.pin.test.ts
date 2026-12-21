@@ -4,7 +4,8 @@ import { Runner, type Said } from '../../../src/cli/runner';
 import { ModuleWriter } from 'kyr-lang';
 import { RunnerFind } from '../../support/runner-find';
 
-// Fun Friday (20 November; doc/design/fun-fridays.md): playing a musical instrument (#65). The fiddle over the
+// Fun Friday (20 November; doc/design/fun-fridays.md (archived: docs-prune-2026-12-28)): playing a musical instrument
+// (#65). The fiddle over the
 // taproom's settle, taken down, tuned, tried badly and tried again slower, gives a tune; the innkeeper says whose it
 // was; leave, and on the green a boy whistles the tune with the company's wrong note in it. Nothing paid, no aim.
 const said = (x: Said | { error: string }): Said => { if ('error' in x) { throw new Error(x.error); } return x; };

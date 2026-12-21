@@ -11,7 +11,8 @@ import making from '../../../data/origins/making.json';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › The cards in the Spectrum (the owner, 29
 // November: "integrate these cards in the spectrum game particularly"; register OR-2587;
-// doc/design/arcana-2026-11-29.md). The card table is a Spectrum template of its own (web/reader/spectrum/
+// doc/design/arcana-2026-11-29.md (archived: docs-prune-2026-12-28)). The card table is a Spectrum template of its own
+// (web/reader/spectrum/
 // zx-cards.tsx), registered with the frame and drawn while the engine says the company is at a card table
 // (Screen.engaged.table): her leader face up, two hands face down and the company's leader, a strip of the Spectrum's
 // own pixels; the tricks as pips; the rows the engine's. Creation's draw lays the cards dealt out the same (CardDraw,

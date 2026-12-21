@@ -30,7 +30,7 @@ Module first_aims "First aims" {
 // the town's notices. Each is of the one story (aims__), so the one followed goes on into the next as it arises
 // (Undertakings.after); each is held only while the whole is not achieved, which is what the Notes read its parts from
 // (AimParts). None is offered a commoner (station.kyr's lowly): the heroic undertakings open once the life is
-// vouched for (doc/design/direction-2026-11-29-standing.md).
+// vouched for (doc/design/direction-2026-11-29-standing.md (archived: docs-prune-2026-12-28)).
 --- body aims
   Milestone oriented "found your feet in {region}" worth 100 when {!parts}.
   Objective orient when ({!any}) and not lowly(party) and not achieved(oriented) and not achieved(dungeon_explored) toward {first} "Find your feet in {region}: go down into the workings under {home}, find someone who will go with you{far}.".

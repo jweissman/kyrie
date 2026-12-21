@@ -2,7 +2,8 @@ import { describe, expect, it } from 'bun:test';
 import { EconomyLoop } from '../scripts/economy-loop';
 import { QuantityStaging } from '../scripts/quantity/staging';
 
-// Something worth saving for (OR-5443; doc/design/economy-1201.md): the Company's old hand, at the board's fire from
+// Something worth saving for (OR-5443; doc/design/economy-1201.md (archived: docs-prune-2026-12-28)): the Company's old
+// hand, at the board's fire from
 // the first return, says her price (300 coin, TownReturn.fee), and is taken on only once the purse holds it.
 // On s0 the careful player makes seven expeditions twice, with and without the hire.
 // The property: the trips are the same until the purse first holds her price, at a return within the first five; she

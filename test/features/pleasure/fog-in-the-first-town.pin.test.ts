@@ -12,7 +12,8 @@ import { Instruments } from '../../../src/presentation/instruments';
 import { NightSky } from '../../../src/campaign/night-sky';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Pleasure › Fog in the first town (the arcana's first
-// proof: "one table at the first town's inn"; register OR-2582; doc/design/arcana-2026-11-29.md). In the reference
+// proof: "one table at the first town's inn"; register OR-2582;
+// doc/design/arcana-2026-11-29.md (archived: docs-prune-2026-12-28)). In the reference
 // game (s0), the first town has no inn: whoever comes out of the woods comes first to Trader 2's house, to the fire,
 // and Morwen Ashlock deals there (ReferenceSettlement.table). Sat down to, the hand is the whole frame, the engine
 // saying the table as it stands for every client to draw. A whole world: CI's suite, away from the push lane.
@@ -93,7 +94,8 @@ describe('Pleasure › Fog in the first town, sat at again', () => {
     expect(rows(s).some(l => sit.test(l))).toBe(false);
   }, 120000);
 });
-// The owner's town encounters of 6 December (uneasy.kyrt; doc/design/teleplays/town-antlers.md),
+// The owner's town encounters of 6 December (uneasy.kyrt;
+// doc/design/teleplays/town-antlers.md (archived: docs-prune-2026-12-28)),
 // played in the same first town by the rows a player sees: each found by noticing or asking, each ending in a change
 // the world keeps. A whole world each, so here beside the table's, in CI's suite.
 const said = (r: Runner) => r.said() as Said;
@@ -147,7 +149,8 @@ describe('World › The fading folk hero', () => {
     expect(text(r.said('look') as Said)).toContain("Two wolf pelts hang on Garrick Thorne's door");
   }, 180000);
   // Told, the legend is shaken by belief's own law, not a flag of the encounter's: the children heard that his hand
-  // shakes (the corpus thread, doc/design/worked-example-2026-12-10-fading-hero.md), and the bargain is broken unpaid.
+  // shakes (the corpus thread, doc/design/worked-example-2026-12-10-fading-hero.md (archived: docs-prune-2026-12-28)),
+  // and the bargain is broken unpaid.
   it('told, shakes the children\'s legend by what they heard, and pays nothing', async () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Aud']));
     const r = new Runner(journey.session), c = journey.session.campaign;

@@ -8,6 +8,7 @@ Feature: People pursuing ordinary and extraordinary aims while the company is el
     Spec: test/deep-rivals.test.ts
     In: rivals for a deep site's prize
     Test: set out on the second morning, as the talk has it, and leave their mark on each level they pass
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Offstage Causality &
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Experience › Offstage Causality &
       Delayed Consequences: "Agents and actors acting on their own leads"
     Note: crosses III participants-act

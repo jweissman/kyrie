@@ -18,7 +18,7 @@ describe('the encyclopedia\'s peoples and callings', () => {
       expect(StatBlock.html(e, x => x)).toContain('<b>STR</b>');
       // These peoples can appear in the deeper world without being settled in the towns' regional mix; the ogre,
       // merfolk, fishfolk, kobold and troll are catalogued before they are placed
-      // (doc/design/direction-2026-11-28-peoples.md).
+      // (doc/design/direction-2026-11-28-peoples.md (archived: docs-prune-2026-12-28)).
       const unsettled = ['goblin', 'glimmerkin', 'gnoll', 'minotaur', 'ogre', 'merfolk', 'fishfolk', 'kobold', 'troll'];
       expect([e.id, facts.has('Folk of') || facts.has('Lives among others in')
         || unsettled.includes(e.id.replace('ancestry:', ''))]).toEqual([e.id, true]);

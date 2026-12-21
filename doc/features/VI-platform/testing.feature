@@ -135,7 +135,8 @@ Feature: Testing instruments
     Wanted: Which opening helps is not measured: a factorial cold-play experiment (each opening on the same seed,
       played by each kind of cold agent, twice or more) with a table per opening and kind of the rubric's criteria and
       the Experience measures, each mean with its spread, keeping what beats the current start and retiring the rest
-      with their reasons | the owner, 28 November, night (doc/design/direction-2026-11-28-openings.md)
+      with their reasons | the owner, 28 November, night
+      (doc/design/direction-2026-11-28-openings.md (archived: docs-prune-2026-12-28))
     Status: open (28 Nov)
     How: acceptance: the runner's `--opening`; the first experiment over three openings and four kinds, its analysis
       written
@@ -146,7 +147,7 @@ Feature: Testing instruments
     Wanted: The first minutes are not measured by their beats: seconds and acts to first light, to all five colours
       seen, to a companion, to the release, to the first fight and to the colour chain's first close, read for every
       opening and life in the Experience tree | the owner, 28 November, night
-      (doc/design/direction-2026-11-28-openings.md)
+      (doc/design/direction-2026-11-28-openings.md (archived: docs-prune-2026-12-28))
     Status: open (28 Nov)
     How: acceptance: the measures in the quality gate or the world gate and in the Experience tree, each read per
       opening
@@ -521,7 +522,12 @@ Feature: Testing instruments
 
   @OR-8330 @P2 @requirement
   Scenario: test/ ordered by the feature map, not spread on the table
-    Wanted: The 1,344 specs at test's root moved to test/<aspect>/<capability>/ by the capability whose met scenario names them, by a move script that carries every key naming a spec by path (timings.json, lanes.json, quarantine.json, canary.json, the feature files) in the same commit; test/small, support and fixtures stay; specs no scenario names listed, then each given its capability or retired with its reason. Acceptance: test's root holds folders alone; every lane's count unchanged by the move | the owner, 12 December (asks/2026-12-12-kyrie-namespace.md; doc/design/kyrie-front-door-2026-12-12.md)
+    Wanted: The 1,344 specs at test's root moved to test/<aspect>/<capability>/ by the capability whose met scenario
+      names them, by a move script that carries every key naming a spec by path (timings.json, lanes.json,
+      quarantine.json, canary.json, the feature files) in the same commit; test/small, support and fixtures stay; specs
+      no scenario names listed, then each given its capability or retired with its reason. Acceptance: test's root holds
+      folders alone; every lane's count unchanged by the move | the owner, 12 December
+      (asks/2026-12-12-kyrie-namespace.md; doc/design/kyrie-front-door-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M22-beta, Instruments
 

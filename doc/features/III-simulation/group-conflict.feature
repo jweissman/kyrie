@@ -8,6 +8,7 @@ Feature: Raids, sieges, defence, occupation, parley and surrender between groups
     Spec: test/arcology-rivals.test.ts
     In: allying with, racing, being robbed by and fighting the expedition
     Test: allies with the Prior over the Prefect’s tablet: she gives a pass, and the hands let the pass-bearer by
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Encounter Dynamics,
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Experience › Encounter Dynamics,
       Stances, and Shifting Momentum: "Unlikely allies and uneasy truces"
     Note: crosses III feelings-grow

@@ -12,7 +12,8 @@ import type { CreatureStore } from '../../../src/creature-store';
 import { CharacterCarries } from '../../../web/reader/character-carries';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › What they carry (the character page's
-// section C, doc/design/character-page-2026-12-11.md, slice 4; OR-8008, OR-6300, OR-8178): every slot of the catalog
+// section C, doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28), slice 4; OR-8008, OR-6300,
+// OR-8178): every slot of the catalog
 // has its cell in the body plan, in the body's order; a ring worn fills one of two ring cells, two fill both; the worn
 // cells and the pack's things in use are the same set; how much is carried is what the rules read; and a torch put
 // out in daylight is said as carried, with what is left of it, never as lit (OR-8008), lit again somewhere unlit.

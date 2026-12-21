@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { ModuleParser } from 'kyr-lang';
 
-// The adventure spec dialect (AdventureSpecs; doc/design/direction-2026-12-01-authoring.md, "Specs that belong to
+// The adventure spec dialect (AdventureSpecs;
+// doc/design/direction-2026-12-01-authoring.md (archived: docs-prune-2026-12-28), "Specs that belong to
 // their adventure"), read: each statement into what the runner plays, and nothing installed into a world.
 describe('an adventure\'s spec, read', () => {
   const m = ModuleParser.parse(`Module x_specs "x" {

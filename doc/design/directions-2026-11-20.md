@@ -6,7 +6,8 @@ illustrative example into a separate defect ticket. Identify explicit proving ex
 let the register turn an ambitious creative direction into hundreds of premature P1 obligations." M22's essential work
 continues first (truthful Atlas and action semantics, coherent interaction design, performance, client parity,
 architectural maturity, honest backlog reconciliation). M23 is foreseen as a substantial creative-content and
-authorability mission, its scope set after more of M22 and human playtesting. Continues doc/design/directions-2026-11-19.md
+authorability mission, its scope set after more of M22 and human playtesting. Continues
+doc/design/directions-2026-11-19.md (archived: docs-prune-2026-12-28)
 and doc/design/VISION.md.
 
 **The central ambition:** a world in which people can live distinctive lives, societies can develop distinctive

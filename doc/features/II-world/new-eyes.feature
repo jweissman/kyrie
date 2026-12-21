@@ -11,5 +11,6 @@ Feature: New instruments and skills that make known places new
       stars, and the mill was built on something much older that watched the sky. Nothing at the mill changed; the
       character did | the owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, H03, L07)
     How: a place's readings gated by the character's knowledge, instruments and senses (OR-7211, OR-4011), the motif
-      of the ordinary building over an ancient installation (doc/design/worldbuilding-record.md)
+      of the ordinary building over an ancient installation
+      (doc/design/worldbuilding-record.md (archived: docs-prune-2026-12-28))
     Status: open (21 Dec): recorded, not activated; in no slice or queue

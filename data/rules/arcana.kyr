@@ -1,5 +1,6 @@
 Module world_arcana "The arcana: cards that are charms" {
-  // The arcana (the owner, 29 November; doc/design/arcana-2026-11-29.md). A card is a thing in the world and a charm.
+  // The arcana (the owner, 29 November; doc/design/arcana-2026-11-29.md (archived: docs-prune-2026-12-28)). A card is a
+  // thing in the world and a charm.
   // What it gives carried and worn, and the technique it lends in a fight, are the catalog's, as every thing's are
   // (data/catalog/items/arcana.json). What is written here is what the world does about it: what a card teaches, kept
   // for good; the price of a black card and its one strange gift; and a card set in a tier of the character's book.
@@ -11,7 +12,8 @@ Module world_arcana "The arcana: cards that are charms" {
   // The lesser arcana: seven of the old masters' allegories (OR-8179), each a quality carried, as every card is.
   Initially Assert arcanum(lesser_spring). Initially Assert arcanum(lesser_summer). Initially Assert arcanum(lesser_autumn).
   Initially Assert arcanum(lesser_faith). Initially Assert arcanum(lesser_hope). Initially Assert arcanum(lesser_time).
-  // The rest of the twenty-two Major Arcana (doc/design/direction-2026-12-01-perks.md): cards as the Fool is, each its
+  // The rest of the twenty-two Major Arcana
+  // (doc/design/direction-2026-12-01-perks.md (archived: docs-prune-2026-12-28)): cards as the Fool is, each its
   // gift and its binding drawback below where built (the catalog's charm.arcanum names the row a half waits on).
   Initially Assert arcanum(arcanum_magician). Initially Assert arcanum(arcanum_priestess).
   Initially Assert arcanum(arcanum_empress). Initially Assert arcanum(arcanum_emperor).
@@ -26,7 +28,8 @@ Module world_arcana "The arcana: cards that are charms" {
   Initially Assert arcanum(arcanum_world).
   Initially Assert blackCard(masked_heart). Initially Assert blackCard(horned_bride). Initially Assert blackCard(bonfire).
   Initially Assert blackCard(aphrodite). Initially Assert blackCard(winter).
-  // A company's leader at any table (doc/design/arcana-2026-11-29.md): the card it wears in the charm slot, in play
+  // A company's leader at any table (doc/design/arcana-2026-11-29.md (archived: docs-prune-2026-12-28)): the card it
+  // wears in the charm slot, in play
   // from the first card dealt, shaping the whole game; what the others carry only shortens the odds.
   Query leads(c: group, k: itemkind) means memberOf(?m, c) and ownedItem(?i, ?m) and wearing(?i, ?m) and itemKind(?i, k)
     and arcanum(k).
@@ -105,7 +108,8 @@ Module world_arcana "The arcana: cards that are charms" {
     Result "{bearer} has carried {card} long enough to know it. What it gave is {bearer}'s own now.".
   }
   // ---- The book's five tiers, left to right (the owner, 29 November): skills, abilities, spells and effects,
-  // legend, and bonds (doc/design/arcana-2026-11-29.md: the people and oaths the character holds). A card is set in
+  // legend, and bonds (doc/design/arcana-2026-11-29.md (archived: docs-prune-2026-12-28): the people and oaths the
+  // character holds). A card is set in
   // one tier of one bearer's book, one card to a tier; what it does there is shaded by the tier, below.
   Entity tier_skills: booktier "skills". Entity tier_abilities: booktier "abilities".
   Entity tier_spells: booktier "spells and effects". Entity tier_legend: booktier "legend". Entity tier_bonds: booktier "bonds".
@@ -236,7 +240,8 @@ Module world_arcana "The arcana: cards that are charms" {
   Rule winter_wakeful when company(?c) and holding(?c, winter) and weary(?c) {
     Retract weary(?c). Set lastSlept(?c) to watch(clock).
   }
-  // ---- The Major Arcana (doc/design/direction-2026-12-01-perks.md, the Major Arcana): each card carried gives a gift
+  // ---- The Major Arcana (doc/design/direction-2026-12-01-perks.md (archived: docs-prune-2026-12-28), the Major
+  // Arcana): each card carried gives a gift
   // that is a new verb or a perception, and binds its holder with a drawback that is a rule of the life while it is
   // held, never a number. Only the cards whose two halves are both written here are dealt at the making (CardDraw);
   // the rest wait on the rows the catalog names (charm.arcanum.unbuilt).

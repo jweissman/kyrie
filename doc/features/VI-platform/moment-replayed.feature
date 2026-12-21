@@ -9,7 +9,8 @@ Feature: A moment replayed and inspected: a seed, a turn, a failure
     Spec: test/small/journey-reader.test.ts
     In: the journey reader
     Test: keeps each step as it was shown: the choice, where it stood, the scene, and the transcript to it
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Testing, Inspection,
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Testing, Inspection,
       and Verification of Emergent Behavior: "Replaying and inspecting weird world states"
     Note: crosses VI oracle
 

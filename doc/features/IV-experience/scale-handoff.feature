@@ -10,7 +10,8 @@ Feature: Handing off between scene, journey, fight and aftermath, and back, with
     Spec: test/journey-receipt.test.ts
     In: a journey told leg by leg from its receipts
     Test: comes to the same frames, story and game through a fight on the way, with a companion beside
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Role & Perspective
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Role & Perspective
       Shifts on the Same World: "Smooth handoff between modes or scales"
     Note: crosses I journeys and fights
 
@@ -25,7 +26,8 @@ Feature: Handing off between scene, journey, fight and aftermath, and back, with
     Status: open (29 Nov)
     How: the company-work and holdings scales (III company-work, holdings) entered and left from a scene, the thread
       kept
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Role & Perspective
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Role & Perspective
       Shifts on the Same World: "Smooth handoff between modes or scales"
     Note: journey to fight is met; the broader scales are this row
     When: M22-beta, feature map

@@ -7,7 +7,8 @@ import { SheetWalks, type SheetRun } from './contact-sheet-walks';
 // The character's page, the kernel of the game (the owner, 4 December: "the information architecture and layout and
 // composition of the character page could use work … party member's portraits are aligned with their containers"):
 // a company of one at the first level, whole; of three at the second, hurt and held by conditions; of five at act II
-// (the fourth level, the figures earned: doc/design/character-page.md), each member's page in turn
+// (the fourth level, the figures earned: doc/design/character-page.md (archived: docs-prune-2026-12-28)), each member's
+// page in turn
 // (CharacterCompanies).
 //   bun scripts/contact-sheets.ts --walks character --sizes 1280x800,1440x900,390x844
 export class SheetCharacter {

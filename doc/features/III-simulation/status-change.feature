@@ -11,7 +11,8 @@ Feature: Status won or lost by birth, service, appointment, purchase, recognitio
     Status: open (29 Nov)
     How: a station's duties as obligations the world asks of its holder (III word-given), beside what it opens (I
       deeds)
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Institution, Guild,
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Experience › Institution, Guild,
       and Household Friction: "Inherited burdens of a station or title"
     Note: crosses I deeds
     When: M22-beta, feature map

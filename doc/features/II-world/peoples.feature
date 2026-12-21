@@ -60,7 +60,7 @@ Feature: Peoples and ancestries
   Scenario: Ancestry told as a people
     Wanted: Ancestry told as a people: an entry's demographic, social, cultural and physical information, not combat
       figures only, and perhaps silhouettes or comparisons at the choice (cf. FH-19, AU-16) | the owner's playtests,
-      23–24 Nov (doc/design/playtest-2026-11-24.md)
+      23–24 Nov (doc/design/playtest-2026-11-24.md (archived: docs-prune-2026-12-28))
     Status: open (24 Nov)
     When: M22-beta, World
 

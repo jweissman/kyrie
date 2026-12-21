@@ -14,7 +14,8 @@ import { RepetitionCensus, type Walked } from './repetition-census';
 // a draught as its purse allows, goes down, delves, comes home and sells), every command's coin and rations kept and
 // classed (earned by a sale, a reward, coin found; spent on gear, lodging, a hand; eaten); at each return the town's
 // wares against the purse: what it could buy, what it could not, the cheapest thing it could not. And beside it, the
-// repetition census's gold-follower and wanderer, their purse turn by turn. doc/design/economy-1201.md reads it.
+// repetition census's gold-follower and wanderer, their purse turn by turn.
+// doc/design/economy-1201.md (archived: docs-prune-2026-12-28) reads it.
 //   bun scripts/economy-loop.ts [--trips] [--lean] [--json out.json]
 // --trips: the expeditions alone; --lean: a company that buys no rations (QuantityStaging.provision 0).
 export type Flow = 'sale' | 'reward' | 'found' | 'gear' | 'lodging' | 'hand' | 'eaten' | 'other';

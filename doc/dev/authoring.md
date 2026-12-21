@@ -322,7 +322,7 @@ topics alone and their leave-taking. Long answers are said three things a turn, 
   `promiseMade(id)`; it stands as an aim until kept or broken (manual, "A promise made").
 - **A person with much to say** goes in a `.persona` file: front matter (person, name, at, role, people, pronouns,
   manner, persona words), greetings, a farewell, and a `SCENE … ` of topics
-  ([persona-form.md](../design/persona-form.md); `data/adventures/latethunder/` has examples).
+  (doc/design/persona-form.md (archived: docs-prune-2026-12-28); `data/adventures/latethunder/` has examples).
 - **Experience.** A skill check in conversation earns experience (compactification).
 
 The dialogue should be drama, not an information desk: start in the middle, in speech

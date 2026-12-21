@@ -6,7 +6,8 @@
   Entity {w}_found: fact "The way down into {site} is behind the keeper's chair in the vault.".
   Place {w} "the stair below the vault" is room within {t} at 1, 7 underground 4 down.
   Initially Assert unlit({w}).
-// The one sight of awe at the bottom of the first hour's under-the-town (doc/design/first-hour-beats.md, 15–35
+// The one sight of awe at the bottom of the first hour's under-the-town
+// (doc/design/first-hour-beats.md (archived: docs-prune-2026-12-28), 15–35
 // minutes): a vast old place under a small town, told once, the first time the company comes out on the stair, and
 // nothing to fight there.
   Relation {w}_beheld(group).

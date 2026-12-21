@@ -40,7 +40,8 @@ import { Ratchets } from './ratchet-ledger';
 //             begins by the act and holds the company in (OR-173). Since OR-6160 a hand of cards is played from the
 //             four, its moves led, and the gold-follower plays it out at Morwen Ashlock's table: three turns of a game
 //             that were read as nothing new, as the turns of a fight never were (OR-7000).
-// A measure, held by test/repetition-census's ratchet (doc/design/economy-1201.md reads the purse it logs beside).
+// A measure, held by test/repetition-census's ratchet (doc/design/economy-1201.md (archived: docs-prune-2026-12-28)
+// reads the purse it logs beside).
 //   bun scripts/repetition-census.ts [--steps 120] [--json out.json]
 export type Player = 'lines' | 'gold' | 'wander';
 // aimed: those of the four offered as the followed aim's own step (LedUnchosen.aims).

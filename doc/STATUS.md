@@ -59,7 +59,8 @@ next two expeditions. The supported first fifteen minutes carry the defect gate:
 
 **The owner's order of priority** (1 December, after play): boredom and the economy first; then content, depth and
 variation; then aesthetics and playfeel. **The baseline experience comes before every broader ambition** (2 December,
-after play: [the grammar of the interface](design/direction-2026-12-02-grammar.md)): the title, the menu's rhythm, the
+after play: the grammar of the interface
+(doc/design/direction-2026-12-02-grammar.md (archived: docs-prune-2026-12-28))): the title, the menu's rhythm, the
 zodiac and class selection repaired first, understood in relation to the grammar they serve.
 
 **What is closed and stable infrastructure:**

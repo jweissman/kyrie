@@ -4,7 +4,8 @@ import { join } from 'node:path';
 import { DeclaredLines, Grammars, MercyPhrases, SceneLowering, SceneOptions, SceneScript } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
 
-// The script dialect (OR-8097; doc/design/proposal-2026-12-09-script-dialect.md), slices 1 to 4: pages named in their
+// The script dialect (OR-8097; doc/design/proposal-2026-12-09-script-dialect.md (archived: docs-prune-2026-12-28)),
+// slices 1 to 4: pages named in their
 // own words that say where they go (`-> the cave, lit`, `-> next`, `-> back`, `-> again`); choices written under
 // their scene (`* label [check; time; once; cost]`, `success:` and `failure:`); conditions said in the script's own
 // glossary (each phrase written in place as its definition), a predicate on a page an error; a page head that

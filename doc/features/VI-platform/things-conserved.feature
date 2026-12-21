@@ -9,7 +9,8 @@ Feature: Things that neither vanish nor multiply between scenes, hands, storage 
     Spec: test/ombra-chapel.test.ts
     In: Chapel Island: nothing in the Chapel is in two places, or known that cannot be
     Test: the first offered action, taken two hundred times from the lamp-room, never breaks an invariant
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Objects, Claims, and
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Objects, Claims, and
       Custody Across Systems: "Physical presence vs. abstract accounting"
     Note: crosses III quantities
 
@@ -20,7 +21,8 @@ Feature: Things that neither vanish nor multiply between scenes, hands, storage 
     Status: open (29 Nov)
     How: a conservation invariant checked at every turn of the seeded walks (the acceptance ladder's rung 2), as the
       gold's continuity is
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Objects, Claims, and
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Objects, Claims, and
       Custody Across Systems: "Physical presence vs. abstract accounting"
     Note: Chapel Island's invariant is met; the contract over every world is this row
     When: M22-beta, feature map

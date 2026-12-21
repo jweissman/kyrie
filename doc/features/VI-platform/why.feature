@@ -9,7 +9,8 @@ Feature: Why a thing happened or did not: the rule that fired, blocked or slept
     Spec: test/small/why.test.ts
     In: kyrie inspect --why
     Test: says the step and the rule that changed it, where the rule is written
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Incremental
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Incremental
       Computation, Causality, and World Time: "Explanatory causality"
     Note: crosses VI oracle
 
@@ -17,7 +18,8 @@ Feature: Why a thing happened or did not: the rule that fired, blocked or slept
     Spec: test/small/why.test.ts
     In: kyrie inspect --why
     Test: names, for a fact that does not hold, each writer's first condition that fails now
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Explaining (Seeing the
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Explaining (Seeing the
       Why Behind the World): "Inspectable moments and "what if" clarity"
     Note: crosses VI rule-bounds
 
@@ -28,7 +30,8 @@ Feature: Why a thing happened or did not: the rule that fired, blocked or slept
     Status: open (29 Nov)
     How: a forked replay from a capture (the journey reader) with one change, its frames compared (as the
       noninterference cases do)
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Explaining (Seeing the
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Explaining (Seeing the
       Why Behind the World): "Inspectable moments and "what if" clarity"
     Note: what blocked is met; what if is this row
     When: M22-beta, feature map

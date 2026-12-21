@@ -19,7 +19,8 @@ import { SceneCast } from './scene-cast';
 import { SceneSets } from './scene-sets';
 import { SceneSources } from './scene-sources';
 
-// The scene script lowered to World Kyr (OR-5630; doc/design/direction-2026-12-01-authoring.md): every .scene file of
+// The scene script lowered to World Kyr (OR-5630;
+// doc/design/direction-2026-12-01-authoring.md (archived: docs-prune-2026-12-28)): every .scene file of
 // a module read at once (its cast and sets are the module's), each lowered to a Module of World Kyr, page by page
 // (ScenePages), its acts through Mercy's phrases (data/rules/scene.mercy). Kyr stays the one language that runs: what
 // this writes is what `kyrie scene lower` prints, and what the module compiles. Its seams are every line the engine

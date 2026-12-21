@@ -3,7 +3,8 @@ import type { Creature } from '../creature';
 import { Burden } from '../rules/burden';
 import { FictionalTime } from '../campaign/fictional-time';
 
-// What a member wears and carries (the character page's section C, doc/design/character-page-2026-12-11.md, slice 4):
+// What a member wears and carries (the character page's section C,
+// doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28), slice 4):
 // the body plan, every slot a thing is worn in (ItemCatalog.bodyPlan), each a cell in the body's order with what is
 // worn in it or nothing; and how much they carry against what they can (Burden), as the rules read it.
 export interface WornSlot {

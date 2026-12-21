@@ -11,7 +11,8 @@ Feature: Things that decay, rust, dry, freeze, burn and break
     Status: open (29 Nov)
     How: a thing's condition as a measure that use and weather lower (III thing-measures), and a mend that holds for a
       while (III repair)
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Materiality, Craft,
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Experience › Materiality, Craft,
       and Physical Contagion: "Wear, degradation, and makeshift fixes"
     Note: crosses III repair
     When: M22-beta, feature map

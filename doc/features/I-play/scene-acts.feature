@@ -73,7 +73,8 @@ Feature: Acts offered in a scene
   Scenario: Slice 4: light a room
     Wanted: Slice 4: light a room: the effect language's targets it and here (L1) and Try <verb> on <target> (L2); a
       place kindled stays lit for the next descent, its painting, telling and dwellers answering |
-      doc/design/research-abilities-and-the-world-2026-11-26.md, with the owner's answers, 26 November
+      doc/design/research-abilities-and-the-world-2026-11-26.md (archived: docs-prune-2026-12-28), with the owner's
+      answers, 26 November
     Status: open (26 Nov)
     How: language (leave given, 26 November), data, runtime; its language, L1 and L2, landed as OR-1221, and a verb
       tried here is written by Exposure (OR-1103); what is left is the kernel's kindled/kindledUntil, benighted
@@ -124,7 +125,8 @@ Feature: Acts offered in a scene
   @OR-5446 @P2 @requirement
   Scenario: The aim to take up gives its place when passed over turn after turn
     Wanted: The aim to take up gives its place when passed over turn after turn: "Ask Finnan" stood first in the
-      wanderer's four on s0 for sixteen turns (scripts/repetition-census.ts; doc/design/economy-1201.md) | the
+      wanderer's four on s0 for sixteen turns (scripts/repetition-census.ts;
+      doc/design/economy-1201.md (archived: docs-prune-2026-12-28)) | the
       boredom-1201 builder, 1 December
     Status: open (1 Dec)
     How: as LedUnchosen passes over a way, without changing what the first town's walks find (a first try did:

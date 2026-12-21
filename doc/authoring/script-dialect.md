@@ -1,7 +1,7 @@
 # The script dialect: a guide, line by line
 
 A scene script (`.scene`) is written for its author to read aloud (OR-8097; the design,
-[doc/design/proposal-2026-12-09-script-dialect.md](../design/proposal-2026-12-09-script-dialect.md)). It lowers to
+doc/design/proposal-2026-12-09-script-dialect.md (archived: docs-prune-2026-12-28)). It lowers to
 ordinary Kyr, one line to one declaration, and no Kyr is written on a page: a predicate on a page is an error at its
 line, and a Kyr fence is an error unless [doc/architecture/scene-fences.json](../architecture/scene-fences.json) names it
 with the gap it stands in for. The oubliette (`data/openings/oubliette/opening.scene`) is the reference: every form below

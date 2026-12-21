@@ -1,7 +1,8 @@
 import type { SceneNames } from './scene-names';
 
 // How a passage's lines are tagged (OR-5634): the prose's own convention, read from the script's order, never guessed.
-// Measured on the corpus's own passages (doc/design/direction-2026-12-01-authoring.md), each default is the commonest.
+// Measured on the corpus's own passages
+// (doc/design/direction-2026-12-01-authoring.md (archived: docs-prune-2026-12-28)), each default is the commonest.
 //   - A line is tagged at the end of its first sentence, or where the author writes `(beat)` in it
 //     (`YSMAY. Passengers, (beat) pay.` is `'Passengers,' she says, 'pay.'`).
 //   - Its tag is its speaker's pronoun where the narration just before it named them first (`*Ysmay weighs the coin.*`

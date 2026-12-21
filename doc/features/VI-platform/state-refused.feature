@@ -9,7 +9,8 @@ Feature: State that does not fit refused or mended cleanly: an old save, a stale
   Scenario: A kept game that cannot be opened is refused on the title, said, and a new game offered
     Spec: test/begin-flow.test.ts
     Test: refuses a kept game it cannot open, says so on the title, and offers a new game
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Saves, Start-Up, and
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Saves, Start-Up, and
       World Continuity: "Graceful handling of mismatched, partial, or legacy state"
     Note: crosses VI saves
 
@@ -17,7 +18,8 @@ Feature: State that does not fit refused or mended cleanly: an old save, a stale
     Spec: test/small/care.test.ts
     In: who needs care
     Test: brings up to date a save that held a lit torch as needing care, and refuses any other difference
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Saves, Start-Up, and
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Saves, Start-Up, and
       World Continuity: "Graceful handling of mismatched, partial, or legacy state"
     Note: crosses VI saves
 
@@ -25,7 +27,8 @@ Feature: State that does not fit refused or mended cleanly: an old save, a stale
     Spec: test/action-identity.test.ts
     In: an absent or stale action
     Test: is refused by the engine, in the page host and in the session alike
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Operating (The Machine
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Operating (The Machine
       in Your Hands): "Clean recovery when something goes sideways"
     Note: crosses VI saves
 

@@ -1,4 +1,5 @@
-// The Fair on Old Winnard, played by the labels a player sees (doc/design/direction-2026-12-01-authoring.md, "Specs
+// The Fair on Old Winnard, played by the labels a player sees
+// (doc/design/direction-2026-12-01-authoring.md (archived: docs-prune-2026-12-28), "Specs
 // that belong to their adventure"): three days on a hill of shell, the hatch at the third night, the hill down at 396.
 // Its walks are specs/walks.json. Ported from test/winnard.test.ts; its waits by the hour are waits to the watch.
 Module winnard_fair "The Fair on Old Winnard, the fair" {

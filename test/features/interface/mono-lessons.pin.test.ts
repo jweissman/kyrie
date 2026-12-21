@@ -13,7 +13,8 @@ import { Depth } from '../../../src/presentation/depth';
 import type { ReaderApp } from '../../../web/reader/reader-app';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › The Spectrum's lessons on the painted
-// page (doc/design/spectrum-lessons-2026-11-29.md; the owner, 29 November, night: "Let's get the existing experiences
+// page (doc/design/spectrum-lessons-2026-11-29.md (archived: docs-prune-2026-12-28); the owner, 29 November, night:
+// "Let's get the existing experiences
 // as clean as possible"), each held here by its own check and walked on the page by test/mono-hour-browser:
 // - one indicator to a row and no number (OR-2555), the keys unseen shortcuts that Help says;
 // - the place at rest on its whole painting, its words on solid ground (OR-2556);

@@ -185,7 +185,8 @@ export class GlanceStage {
       ? <GlanceStage.Acts app={app} draw={draw} acts={four} top={top} after={after} controls={controls} /> : null;
   }
   // The question's own controls (PlaceAsked.controls: see more and Back, never among the acts nor counted in the
-  // four; doc/design/four-controls.md), in one fixed place: the menu's last line, side by side, each marked by the fold
+  // four; doc/design/four-controls.md (archived: docs-prune-2026-12-28)), in one fixed place: the menu's last line,
+  // side by side, each marked by the fold
   // of the pages it turns to. Drawn because the engine asks them; the page invents none.
   static Controls({ app, draw, controls }: { app: ReaderApp; draw: Draw; controls: Choice[] }) {
     if (!controls.length) { return null; }

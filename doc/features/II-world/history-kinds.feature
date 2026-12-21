@@ -10,5 +10,7 @@ Feature: Histories of founding, migration, war, invention, building, succession,
       columns of events and processes branching like trees; readable straight through as a history; told above all as
       dialogues (Herodotus, Thucydides), from the gods' councils of the first aeons to intimate talk in the latest age;
       built background-first by standing commitments and institutions running history, its exchanges in the script
-      dialect, watched as Kyrie TV. Held after beta (doc/design/assessment-2026-12-09-campaign-structure.md) | the owner, 10 December (asks/2026-12-10-glass-glossary-annals.md)
+      dialect, watched as Kyrie TV. Held after beta
+      (doc/design/assessment-2026-12-09-campaign-structure.md (archived: docs-prune-2026-12-28)) | the owner, 10
+      December (asks/2026-12-10-glass-glossary-annals.md)
     Status: open (10 Dec)

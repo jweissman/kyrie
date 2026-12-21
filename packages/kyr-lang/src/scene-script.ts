@@ -8,7 +8,8 @@ import { PersonaScript } from './persona-script';
 import { TextHash } from './text-hash';
 import type { Beat, PageKind, PersonaParts, SceneAct, SceneFile, ScenePage } from './scene-types';
 
-// The scene script read (Scene.ohm; doc/design/direction-2026-12-01-authoring.md): front matter and pages, each page a
+// The scene script read (Scene.ohm; doc/design/direction-2026-12-01-authoring.md (archived: docs-prune-2026-12-28)):
+// front matter and pages, each page a
 // run of beats as written, with its line. What a beat means is SceneLowering's; a text that is not a script is said
 // at the line where it stops being one.
 type Node = ohm.Node;

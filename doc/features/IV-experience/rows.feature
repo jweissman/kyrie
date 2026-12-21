@@ -292,7 +292,7 @@ Feature: Rows, lenses and the frame
     Wanted: Items have no icon language: the pack, the shops and the encyclopedia name a thing in words alone; the
       owner would have "tiny/cute versions of things … a tiny language of icon-scale things … nice icons/glyphs for
       each category of item" (the Oryx megapack's 8×8 one-bit and 16×16 sheets as the reference;
-      doc/design/study-2026-11-29-procgen-lineage.md) | the owner, 29 November, late
+      doc/design/study-2026-11-29-procgen-lineage.md (archived: docs-prune-2026-12-28)) | the owner, 29 November, late
     Status: open (29 Nov)
     How: acceptance: a glyph per item category (weapon kinds, armour, potion, scroll, key, ring, gem, book, food,
       tool, card, charm…), one-bit 8×8 for the Spectrum and 16×16 for the painted page, drawn where items are named;
@@ -303,7 +303,7 @@ Feature: Rows, lenses and the frame
   Scenario: One semantic presentation of the rules' things
     Wanted: One semantic presentation of the rules' things: an ability, a condition, a fight's figures and a creature
       drawn by the same primitives on the sheet, in the fight and in the Encyclopedia, none interpreting the rules for
-      itself | the owner's playtests, 23–24 Nov (doc/design/playtest-2026-11-24.md)
+      itself | the owner's playtests, 23–24 Nov (doc/design/playtest-2026-11-24.md (archived: docs-prune-2026-12-28))
     Status: open (24 Nov)
     When: M22-beta, Game
 
@@ -385,7 +385,7 @@ Feature: Rows, lenses and the frame
       right-hand menu unpaged on a large screen, its stars in three dimensions to turn or come close to; a lock's
       mechanism; a crafted thing): each shows and changes the world's own state, never simulates for itself; one
       bounded proof at most, after the page frame (cf. TO-05, OR-70) | the owner's playtests, 23–24 Nov
-      (doc/design/playtest-2026-11-24.md)
+      (doc/design/playtest-2026-11-24.md (archived: docs-prune-2026-12-28))
     Status: open (24 Nov)
     When: M22-beta, research
 
@@ -747,7 +747,7 @@ Feature: Rows, lenses and the frame
       overview, back to the previous creation step, or Gather your thoughts where nothing can be undone; returning,
       compensating, withdrawing, reconsidering and reversing kept distinct; an impossible return acknowledged, never
       offered falsely; never a place with no intelligible way on | the owner, 2 December
-      (doc/design/direction-2026-12-02-grammar.md)
+      (doc/design/direction-2026-12-02-grammar.md (archived: docs-prune-2026-12-28))
     Status: open (2 Dec)
     How: the engine keeps the protagonist's recent continuity and offers its return as an ordinary row
     When: the grammar of the interface, filed 2 Dec
@@ -796,7 +796,8 @@ Feature: Rows, lenses and the frame
     Wanted: Yes (accept the act armed, or the positive answer) and no (put the armed act down, or the negative answer)
       carried by the question as controls beside see more and Back, never among the four acts; and the talk's, the
       trade's and the fight's see more and back moved from their rows to their questions' controls, one question at a
-      time, each with its parity specs at zero (doc/design/four-controls.md) | the owner's play, 4 December
+      time, each with its parity specs at zero (doc/design/four-controls.md (archived: docs-prune-2026-12-28)) | the
+      owner's play, 4 December
     Status: open (4 Dec)
     When: M22-beta, Game
 
@@ -945,7 +946,12 @@ Feature: Rows, lenses and the frame
     Spec: test/small/rail-marks.test.ts
     In: the rail as one list
     Test: lists the lenses with the person lens among them, then the tools, and gathers them; never the way back
-    Wanted: The rail drawn from the engine's one list (each mark a lens, a tool or a way, on or lit), the way back and the person lens in it; the person lens (the inner sense) one of the lenses; the diamond whenever two lenses or more are offered; a mark on shown by its lit ground alone, the underline gone; no ground behind a mark not on. Acceptance: the geometry census at zero on the rail, a contact sheet at 1280, 820 and 390 looked at | the owner, 12 December (asks/2026-12-12-rail-and-composition.md; doc/design/frame-leverage-2026-12-12.md)
+    Wanted: The rail drawn from the engine's one list (each mark a lens, a tool or a way, on or lit), the way back and
+      the person lens in it; the person lens (the inner sense) one of the lenses; the diamond whenever two lenses or
+      more are offered; a mark on shown by its lit ground alone, the underline gone; no ground behind a mark not on.
+      Acceptance: the geometry census at zero on the rail, a contact sheet at 1280, 820 and 390 looked at | the owner,
+      12 December (asks/2026-12-12-rail-and-composition.md;
+      doc/design/frame-leverage-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: closed (13 Dec, frame-1223 and frame-1224): the rail drawn from the engine's one list (RailMarks: each mark a way, a lens or a tool, on or lit by its leaves), the way back and the person lens in it, every mark drawn by one component (SceneRail.Drawn), the terminal's keys and the runner's turn listing the same marks; the person lens one of the lenses, in the fold; the diamond whenever two lenses or more are offered (RailMarks.gathered; test/small/folded-rail); a mark on shown by its lit ground alone, the underline bar gone; no ground behind a mark not on (the hover's and the keys' ground gone, the keys' focus a ring). Acceptance: the geometry census at zero on the rail (the whole run of 13 December at 1280, 820 and 390: no breach names the rail, the making's edge clear of its column and the unfolded strip under the rail upright), the contact sheets at 1280, 820 and 390 looked at page by page. The Spectrum's diamond still read by Rail.drawn is OR-8302
     When: M22-beta, Game
 
@@ -954,13 +960,21 @@ Feature: Rows, lenses and the frame
     Spec: test/small/sheet-geometry.test.ts
     In: the frame's geometry census
     Test: names a line of the narrative under the title block, once for the pair however many lines
-    Wanted: On every page of the contact sheets at 1280, 820 and 390, the frame's slots measured as boxes; an overlap, text under another slot or a slot outside the safe zone a breach named by page and size; held to a ratchet that only falls, at zero once reached. Acceptance: the census run in the contact sheets' workflow, its first reading recorded, its breaches each a row or mended | the owner, 12 December (asks/2026-12-12-rail-and-composition.md; doc/design/frame-leverage-2026-12-12.md)
+    Wanted: On every page of the contact sheets at 1280, 820 and 390, the frame's slots measured as boxes; an overlap,
+      text under another slot or a slot outside the safe zone a breach named by page and size; held to a ratchet that
+      only falls, at zero once reached. Acceptance: the census run in the contact sheets' workflow, its first reading
+      recorded, its breaches each a row or mended | the owner, 12 December (asks/2026-12-12-rail-and-composition.md;
+      doc/design/frame-leverage-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: closed (13 Dec, frame-1223 and frame-1224): the census in the contact sheets' run (scripts/contact-sheet-geometry.ts, so in the contact-sheets workflow): every page and size, the slots (data-slot and the place's title block) measured as boxes by their pieces, a breach named by page and size in the sheet's index and geometry.json: a line under or over another slot or two lines of one slot over each other (a line in no slot measured too), an overlap, a touch outside the safe zone; held by its ratchet (ratchets.json geometry.1280x800,820x1180,390x844, only falling). Its first reading 53 (38 the making's stages above the zone, 6 its edge over the column, the fight's last row past the zone, the sky over the sign's rows, the card's spread); its breaches mended in the frame (one --page-top, the making's column above its edge, the spread inside the zone, the fight's hand ending at the zone's foot, the ending one column upright) to 1, that one a row: OR-8300 (the conversation on a phone scrolled under the game's mark); and the rows the mends left, OR-8306
     When: M22-beta, Game
 
   @OR-8298 @P2 @requirement
   Scenario: One page template: page-specific placements counted and falling
-    Wanted: The CSS rules that place a frame slot by a page's own class or a size counted (rest.css alone over 650 lines of overrides); a ratchet that only falls as pages move onto PageFrame's one grid, placed by the frame from the engine's hints. Acceptance: the count recorded and held, the resting scene and the character page the first moved | the owner, 12 December (asks/2026-12-12-rail-and-composition.md; doc/design/frame-leverage-2026-12-12.md)
+    Wanted: The CSS rules that place a frame slot by a page's own class or a size counted (rest.css alone over 650 lines
+      of overrides); a ratchet that only falls as pages move onto PageFrame's one grid, placed by the frame from the
+      engine's hints. Acceptance: the count recorded and held, the resting scene and the character page the first moved
+      | the owner, 12 December (asks/2026-12-12-rail-and-composition.md;
+      doc/design/frame-leverage-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M22-beta, Game
 
@@ -969,7 +983,11 @@ Feature: Rows, lenses and the frame
     Spec: test/small/atlas-honesty.test.ts
     In: the Atlas's honesty census
     Test: holds its count of breaches to only fall, and a run of some routes to nothing
-    Wanted: Over the golden walk and the cold-play routes, each Atlas mark on a row with its witness and whether pressing it keeps its promise (knowledge learnt, a way opened, a thing given, danger met) in its turn or the act it leads to; a mark unkept a breach by colour and place; held at zero. Acceptance: the census's first reading, its breaches filed as defects | the owner, 12 December (asks/2026-12-12-rail-and-composition.md; doc/design/frame-leverage-2026-12-12.md)
+    Wanted: Over the golden walk and the cold-play routes, each Atlas mark on a row with its witness and whether
+      pressing it keeps its promise (knowledge learnt, a way opened, a thing given, danger met) in its turn or the act
+      it leads to; a mark unkept a breach by colour and place; held at zero. Acceptance: the census's first reading, its
+      breaches filed as defects | the owner, 12 December (asks/2026-12-12-rail-and-composition.md;
+      doc/design/frame-leverage-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: closed (13 Dec, frame-1224): the census (scripts/atlas-honesty.ts) over the golden walk and the seven cold plays' routes: each Atlas mark a row carries (an aspect in its colour, or someone who might join) with its witness (Attest: every one witnessed) and whether pressing it keeps its promise (RunnerFidelity, the act done in a copy of the world: knowledge learnt, a way opened, a thing given, danger met); a mark unkept a breach by colour and place, a roll's promise told apart; held by its ratchet (atlas-honesty.all, only falling, at zero once reached). Its first reading: 1,142 marks over 449 turns, 10 breaches, filed as defects: OR-8303 (the reeve's talk green, nine), OR-8304 (the starstone seam violet, one); and the 60 unkept promises of rows with no colour, told apart, OR-8305
     When: M22-beta, Game
 

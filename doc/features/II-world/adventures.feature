@@ -147,7 +147,8 @@ Feature: Adventures and their endings
   @OR-2105 @P2 @direction
   Scenario: The adventures are not yet consequential situations
     Wanted: The adventures are not yet consequential situations: the owner's study, with the intervention matrix
-      (doc/design/direction-2026-11-28-intervention-matrix.md: physical, social, economic, intellectual and magical
+      (doc/design/direction-2026-11-28-intervention-matrix.md (archived: docs-prune-2026-12-28): physical, social,
+      economic, intellectual and magical
       intervention against the five Atlas promises), of two or three adventures in the compact start, their situation
       maps, and one adventure improved from the findings | the owner, 28 November (a commission for Gamma's
       preparation, never interrupting Beta)

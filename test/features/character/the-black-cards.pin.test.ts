@@ -7,7 +7,8 @@ import type { Creature } from '../../../src/creature';
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Character › The black cards (the owner, 29 November,
 // late: three "forbidden" cards, assets/cards.png, "they offer two negatives along with an unusual perk … permanently
 // improve a stat just from carrying it; but also give a significant boost in battle"; register OR-2531, OR-2580;
-// doc/design/arcana-2026-11-29.md). Each card is a thing of the catalog and a charm (data/catalog/items/arcana.json):
+// doc/design/arcana-2026-11-29.md (archived: docs-prune-2026-12-28)). Each card is a thing of the catalog and a charm
+// (data/catalog/items/arcana.json):
 // carried, a quality one higher, worn two; and a battle technique lent while it is carried, once a day at a cost in
 // blood. Its price and its gift are Kyr's (data/rules/arcana.kyr), each proved here in a fragment on the arcana's own
 // horizon: the kernel, food and sleep, care, belongings, and the arcana.

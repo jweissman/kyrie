@@ -10,7 +10,8 @@ Feature: Switching between a run, an inspection and a rendering, keeping one's p
     Spec: test/small/one-question.test.ts
     In: one question on the frame
     Test: carries every way from here whatever the focus, the menu's own, and the page's Go… reads them there
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Operating (The Machine
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Operating (The Machine
       in Your Hands): "Frictionless switching between views, states, and modes"
     Note: crosses IV rows
 
@@ -21,7 +22,8 @@ Feature: Switching between a run, an inspection and a rendering, keeping one's p
     Status: open (29 Nov)
     How: the oracle and the journey reader opened over a live run and closed into it, a snapshot opened beside it (VI
       oracle, moment-replayed)
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Operating (The Machine
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Operating (The Machine
       in Your Hands): "Frictionless switching between views, states, and modes"
     Note: focus and rendering are met; snapshots and inspection are this row
     When: M22-beta, feature map

@@ -23,6 +23,7 @@ Feature: People who remember what was done to them and with them
     Spec: test/features/conflict/parley.pin.test.ts
     In: Conflict › A band answered more ways than one
     Test: lied to (seed p3), lets the tunnel slip, and after a night falls on the company when it comes back
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Escalation, Leverage,
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Experience › Escalation, Leverage,
       and Non-Binary Outcomes: "Retaliation with a memory"
     Note: crosses III choices (delayed fallout)

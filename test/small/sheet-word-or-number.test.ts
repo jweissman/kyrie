@@ -8,7 +8,8 @@ import { CharacterPage } from '../../web/reader/character-page';
 import type { MemberRow } from '../../src/presentation/screen-types';
 
 // The sheet says each quality by its modifier and its word, the number the figure and the word its caption
-// (doc/design/character-page-2026-12-11.md, slice 1; OR-8189, reversing OR-7410 for the sheet alone: the owner's 3
+// (doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28), slice 1; OR-8189, reversing OR-7410 for
+// the sheet alone: the owner's 3
 // December objection, "We shouldn't present both the eco-humanized description of the attribute and the number here",
 // was to the two said as equals in one line, "robust 13"). The engine's sheet as every client draws it holds both
 // from one score (QualityRow.mod, the check's; said, its graded word), the same before act II and after (the sheet

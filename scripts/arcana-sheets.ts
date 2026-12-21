@@ -1,5 +1,6 @@
 /// <reference lib="dom" />
-// Contact sheets of the arcana's first proof (doc/design/arcana-2026-11-29.md; AGENTS.md: every change to the page is
+// Contact sheets of the arcana's first proof (doc/design/arcana-2026-11-29.md (archived: docs-prune-2026-12-28);
+// AGENTS.md: every change to the page is
 // looked at, at 1280 and 390): creation's card step, the character's page with a card set in the book, and Fog at the
 // first town's table, a hand dealt, each painted and in the Spectrum. One PNG a page a size a dress, and a captioned
 // sheet of each size (SheetCompose).

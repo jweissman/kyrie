@@ -11,7 +11,8 @@ Feature: Ordinary life with worth of its own, apart from danger and loot
     Status: open (29 Nov)
     How: a town's routines (II goings-on, town-lives) bent by a threat near it: fewer at market, a curfew, talk of it,
       prices
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Quiet Ground vs.
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Experience › Quiet Ground vs.
       Active Pressure: "Ordinary life under a shadow"
     Note: crosses II goings-on
     When: M22-beta, feature map

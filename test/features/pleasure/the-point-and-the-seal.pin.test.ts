@@ -3,7 +3,8 @@ import { PlayTool } from '../../../src/cli/play-tool';
 import { Runner, type Said } from '../../../src/cli/runner';
 import { GeneratedWorld } from '../../support/generated';
 
-// Fun Fridays (doc/design/fun-fridays.md): a walk and a quiet place, at Porthalen (data/goings-on/iscoed-shore), played
+// Fun Fridays (doc/design/fun-fridays.md (archived: docs-prune-2026-12-28)): a walk and a quiet place, at Porthalen
+// (data/goings-on/iscoed-shore), played
 // through the runner by the rows' words. Out along the sea-wall to the point and back, the shore as the hour has it
 // (the oystercatchers of a morning, the stars of a night); on the point, sitting still, a seal that comes up to look,
 // and the next time comes nearer, knowing you. Nothing pays.

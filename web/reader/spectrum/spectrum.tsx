@@ -26,7 +26,8 @@ import type { Atmosphere } from '../../../src/presentation/atmosphere';
 import './zx-cards';
 
 // The Spectrum (the owner, 28 and 29 November: "even a rough version of the zx spectrum client up and playable?
-// Ideally just a rendering option in the main kyrie player"; doc/design/direction-2026-11-28-spectrum.md, OR-2222):
+// Ideally just a rendering option in the main kyrie player";
+// doc/design/direction-2026-11-28-spectrum.md (archived: docs-prune-2026-12-28), OR-2222):
 // the same app, the same engine and the same state, drawn by five templates in one frame (ZxScreen) when the engine's
 // settings make the Spectrum the application's theme (OpeningPages.theme), which the frame applies to every page, the
 // title too. What the Spectrum cannot draw simply is drawn by the painted page as it is, and each such place is a

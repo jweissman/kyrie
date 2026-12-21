@@ -88,7 +88,8 @@ Kyr <: KyrEffect {
   Milestone = "Milestone" ident string MilestoneWorth
   MilestoneWorth = "worth" integer MilestoneWhen
   MilestoneWhen = "when" Predicate "."
-  // An adventure's own spec (doc/design/direction-2026-12-01-authoring.md, "Specs that belong to their adventure"),
+  // An adventure's own spec (doc/design/direction-2026-12-01-authoring.md (archived: docs-prune-2026-12-28), "Specs
+  // that belong to their adventure"),
   // kept in its folder (data/adventures/<id>/specs/*.kyr) and run by test/adventures.test.ts: a life begun on a named
   // seed, from a walk of the adventure's fixtures, played by the labels a player sees, then what the world holds.
   //   Spec unvouched "Ysmay will not carry anyone the baker has not vouched for" seed journey from arrive {
@@ -345,7 +346,8 @@ Kyr <: KyrEffect {
   ObservationInstead = "instead" "of" ident
   ObservationAbout = "of" term
   ObservationAspect = "as" ident
-  // The sense it reaches the company by (doc/design/direction-2026-11-29-senses.md, OR-3130): told only where the
+  // The sense it reaches the company by (doc/design/direction-2026-11-29-senses.md (archived: docs-prune-2026-12-28),
+  // OR-3130): told only where the
   // company has that sense now (sight is lost to the dark).
   ObservationSense = "by" Sense
   Sense = "sight" | "sound" | "smell" | "touch" | "taste" | "beyond"

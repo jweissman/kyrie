@@ -3,7 +3,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DeclaredLines, Grammars, MercyPhrases, SceneLowering, SceneScript } from 'kyr-lang';
 
-// The scene script (Scene.ohm; doc/design/direction-2026-12-01-authoring.md, OR-5630): read as a screenplay, lowered
+// The scene script (Scene.ohm; doc/design/direction-2026-12-01-authoring.md (archived: docs-prune-2026-12-28),
+// OR-5630): read as a screenplay, lowered
 // through Mercy's phrases (data/rules/scene.mercy) to World Kyr that World reads, each idiom to what the engine holds,
 // and every line it can only fictionalise reported as a seam (OR-5631).
 const root = join(import.meta.dir, '../..');

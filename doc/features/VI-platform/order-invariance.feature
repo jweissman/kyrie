@@ -9,7 +9,8 @@ Feature: The same world whatever the order and schedule
     Spec: test/small/wild-ranked.test.ts
     In: a stretch of the wild
     Test: is drawn, not counted: by key, whatever order the list comes in
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Testing, Inspection,
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Testing, Inspection,
       and Verification of Emergent Behavior: "Proving invariance under different orders and schedules"
     Note: crosses III order-free-world and V order-free-identity
 

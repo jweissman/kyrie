@@ -1,6 +1,7 @@
 // Nim Sark, a child of the Sarks, ten, who means to speak to the sky at the Fall and say a word a woman of forty-one
 // will be glad of: who she is, what she asks, her run to the stone and what she says after, in one file
-// (doc/design/persona-form.md). Pulling her in under the felt (shelter-nim) is with nobody, and stays with the
+// (doc/design/persona-form.md (archived: docs-prune-2026-12-28)). Pulling her in under the felt (shelter-nim) is with
+// nobody, and stays with the
 // adventure; so does the cheer at dawn (night.scene).
 ---
 person: nim

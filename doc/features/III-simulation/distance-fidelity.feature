@@ -12,7 +12,8 @@ Feature: Near things simulated closely, far things advanced in aggregate
     Status: open (29 Nov)
     How: a deep site's dawns are caught up one by one (DeepTime); wanted is the same contract for every offstage
       process, each step under the rules, measured against stepping it live
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Incremental
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Incremental
       Computation, Causality, and World Time: "Deferred and catch-up simulation without cheating the world"
     Note: crosses III world-goes-on and V lazy-history
     When: M22-beta, feature map

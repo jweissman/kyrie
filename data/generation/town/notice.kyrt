@@ -298,7 +298,8 @@
     Says "'The others went on to {farname}, and did not come back,' says {lostname}. 'When my leg mends, I go down with you, for nothing.'".
     On discuss { Assert knows(actor, {t}_sw_story1). }
   }
-// Something worth saving for (OR-5443; doc/design/economy-1201.md): the Company's old hand, up from {farname} on the
+// Something worth saving for (OR-5443; doc/design/economy-1201.md (archived: docs-prune-2026-12-28)): the Company's old
+// hand, up from {farname} on the
 // night the company first comes back, who goes down again only for real money. Her price is said at the fire once the
 // company has been met; she is taken on (people.kyr's recruit) only once the purse holds it, so that what the trips
 // bring home has somewhere to go that changes the next: a third below, and a healer. Until then she is away below, in

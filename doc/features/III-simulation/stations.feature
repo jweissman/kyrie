@@ -11,7 +11,8 @@ Feature: Strangers, friends, enemies, authorities and dependants met differently
     Status: open (29 Nov)
     How: a bond of station (a patron, a lord, a hireling) that asks of the company on its own clock, and remembers an
       answer (III word-given, memory-of-others)
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Institution, Guild,
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Experience › Institution, Guild,
       and Household Friction: "Demands and expectations from above or below"
     Note: crosses III belonging and status-change
     When: M22-beta, feature map

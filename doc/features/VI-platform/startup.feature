@@ -234,7 +234,8 @@ Feature: Start-up and loading
     Spec: test/new-world-warm.test.ts
     In: a new world, warm
     Test: starts within its budget, its new Kyr parsed among the stages
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Operating (The Machine
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Operating (The Machine
       in Your Hands): "Predictable pacing and tactile responsiveness"
     Note: crosses VI felt-weight
 

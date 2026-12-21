@@ -8,6 +8,7 @@ Feature: Defeat with lasting consequence, not a reset
     Spec: test/small/laboratory-retreat.test.ts
     In: a retreat from the old buck rat
     Test: keeps the rat where it was and what was learned, and a better second descent ends it
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Escalation, Leverage,
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Experience › Escalation, Leverage,
       and Non-Binary Outcomes: "Living with a bad outcome"
     Note: crosses II expedition-economy

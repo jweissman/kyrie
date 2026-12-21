@@ -5,7 +5,7 @@ import type { DeepLayout, DeepLevel, DeepRoom } from './deep/deep-layout';
 import { TownReturn } from './town-return';
 
 // The town's tally-board and its Company (data/generation/town/notice.kyrt's tally groups;
-// doc/design/direction-2026-11-29-anchors.md;
+// doc/design/direction-2026-11-29-anchors.md (archived: docs-prune-2026-12-28);
 // the owner, 29 November, evening: "some kind of reliable quest-giver in town, some kind of institutions you can get
 // involved with"). Written for a first town with a deep under or beside it: whoever keeps the town's travellers keeps
 // the board, and every job on it is drawn from the repertoire of kinds (a lamp lit on the ledge, the Company's mark

@@ -58,7 +58,8 @@ Mercy <: Kyr {
   MacroHole = ident ":" ident FieldOptional?
   macroBody = "{" macroPart* "}"
   macroPart = macroBody | string | comment | ~("{" | "}" | "\"") any
-  // Phrases (the scene script's acts, OR-5630; doc/design/direction-2026-12-01-authoring.md): a macro of statements,
+  // Phrases (the scene script's acts, OR-5630;
+  // doc/design/direction-2026-12-01-authoring.md (archived: docs-prune-2026-12-28)): a macro of statements,
   // not declarations, called by the words an author writes in parentheses in a scene (`(+5 gold)`, `(Sonya liked
   // that)`), each reading a pattern whose `{hole}`s are its holes. `needs` is what the act it is written in requires
   // (a cost never offered unaffordable). Its body is World's statements (and an act's Resolve or Time), read by World

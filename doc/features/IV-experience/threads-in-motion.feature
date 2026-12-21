@@ -9,7 +9,8 @@ Feature: A life begun inside threads already in motion: a debt, a feud, a claim,
     Spec: test/origins.test.ts
     In: an origin
     Test: holds a debt that comes due
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Cross-Mode &
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Experience › Cross-Mode &
       Cross-Scale Friction: "Borrowed stakes from another life or era"
     Note: crosses I jobs (debts) and III contracts
 
@@ -24,7 +25,8 @@ Feature: A life begun inside threads already in motion: a debt, a feud, a claim,
     Status: open (29 Nov)
     How: origins and finds that carry a feud, a claim or a provenance the world remembers (III provenance, ownership;
       II artifact-lives)
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Cross-Mode &
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Experience › Cross-Mode &
       Cross-Scale Friction: "Borrowed stakes from another life or era"
     Note: the debt is met (origins); the rest is this row
     When: M22-beta, feature map

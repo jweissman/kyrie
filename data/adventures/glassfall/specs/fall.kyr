@@ -1,4 +1,5 @@
-// The Night of the Glassfall, played by the labels a player sees (doc/design/direction-2026-12-01-authoring.md, "Specs
+// The Night of the Glassfall, played by the labels a player sees
+// (doc/design/direction-2026-12-01-authoring.md (archived: docs-prune-2026-12-28), "Specs
 // that belong to their adventure"): the Fall comes at midnight on the first night (watch 96) and ends at two; dawn is
 // the second morning at eight. Its walks are specs/walks.json. Ported from the branch's test/glassfall.test.ts.
 Module glassfall_fall "The Night of the Glassfall, the Fall" {

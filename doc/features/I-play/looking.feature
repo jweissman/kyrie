@@ -64,7 +64,7 @@ Feature: Looking, searching and reading a place
   Scenario: Explore… as a lottery a few times a day
     Wanted: Explore… as a lottery a few times a day: it spends fatigue and draws a new encounter or sublocation
       generated on demand, keyed by place, day and try (stable identity), lazily realised and replayable | the owner,
-      26 November (doc/design/direction-2026-11-26-tethys.md)
+      26 November (doc/design/direction-2026-11-26-tethys.md (archived: docs-prune-2026-12-28))
     Status: open (26 Nov)
     How: after OR-1200; acceptance: a spec that the same place, day and try draws the same, a different try another,
       and a spent budget offers no Explore
@@ -74,7 +74,8 @@ Feature: Looking, searching and reading a place
   Scenario: A focus of investigation
     Wanted: A focus of investigation: an object the company turns its attention to (a machine, a ledger, a seal), its
       clues read by checks and knowledge; a focus may carry an instrument, and a manual found elsewhere explains how
-      to work it | the owner, 26 November (doc/design/direction-2026-11-26-transformations.md)
+      to work it | the owner, 26 November
+      (doc/design/direction-2026-11-26-transformations.md (archived: docs-prune-2026-12-28))
     Status: open (26 Nov)
     How: a direction, with the wonders' instruments (OR-1139) and books as perception instruments
     When: M22-beta, Game

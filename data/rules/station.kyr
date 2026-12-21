@@ -1,6 +1,7 @@
 Module world_station "Standing: the lot a life begins in" {
   // A company's standing (the owner, 29 November, evening: "commoner, hero, aristocrat, prince … increasing difficulty
-  // levels"; doc/design/direction-2026-11-29-standing.md): a fact of the world about it, gained or lost by what
+  // levels"; doc/design/direction-2026-11-29-standing.md (archived: docs-prune-2026-12-28)): a fact of the world about
+  // it, gained or lost by what
   // happens (19 November: "standing is gained or lost through actual world events"), never a mode of the engine. Its
   // word here is station, since standing is a person's regard for the company (bonds.kyr's standingWith).
   // What gates by it asks one condition: a heroic undertaking `not lowly(party)`, an act beneath a house

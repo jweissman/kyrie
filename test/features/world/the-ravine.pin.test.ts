@@ -6,7 +6,8 @@ import { Pursuit } from '../../../src/session/pursuit';
 import { ModuleWriter } from 'kyr-lang';
 import { GoldBreach } from '../../support/gold-breach';
 
-// The third opening (OR-2310; doc/design/direction-2026-11-28-openings.md): fallen into a ravine in the ruined
+// The third opening (OR-2310; doc/design/direction-2026-11-28-openings.md (archived: docs-prune-2026-12-28)): fallen
+// into a ravine in the ruined
 // arcology, staged by a ruin's own Kyr with its roles bound (data/situations/ravine), on the kernel alone, every glance
 // in the strict Atlas grounds. Its beats, each by act: the dark (one sentence heard, nothing drawn the company cannot
 // perceive, a light made by touch); by the light five things, one for each promise, the way out gold once its aim is

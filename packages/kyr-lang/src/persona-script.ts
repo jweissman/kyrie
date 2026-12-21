@@ -1,7 +1,8 @@
 import { PersonFields } from './person-fields';
 import type { Beat, PersonaParts, PersonaWritten, SceneFile, ScenePage } from './scene-types';
 
-// A person's own file (.persona, OR-7445; doc/design/persona-form.md): one file for everything an author writes about
+// A person's own file (.persona, OR-7445; doc/design/persona-form.md (archived: docs-prune-2026-12-28)): one file for
+// everything an author writes about
 // one person, read as the scene script it is, so that it lowers as any script does (SceneLowering) and there is no
 // second runtime. Its front matter says who they are; it becomes their PERSON page, at the line of `person:`, each
 // part of their Kyr at the line its key is written on, and what is written before the first page is what they say on

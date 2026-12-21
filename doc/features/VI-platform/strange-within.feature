@@ -9,6 +9,7 @@ Feature: The strange within the invariants: unusual rules that keep the world co
     Spec: test/small/planar-laws.test.ts
     In: the planes' laws and Plane Shift
     Test: burns the company a little each watch it stands in the Fire, and not in Imbar
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Rule Generalization vs.
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Rule Generalization vs.
       Special-Case Exceptions: "Room for the weird without breaking invariants"
     Note: crosses III domain-laws

@@ -14,7 +14,8 @@ Feature: Threads tying a town to its country
     Wanted: World assembly in chains: a generated lake calls for a fisher's hut, the hut a fisher drawn by Deem's character
       template (Markov name, calling, temperament), the fisher one or two hooks from the feature's hook table, each a
       situation of the repertoire (OR-310, OR-311) instantiated with the local cast; the same tables rolled at play time
-      by an Explore roll that lands on a hook | the owner, 9 December (asks/2026-12-09-living-hex.md; doc/design/proposal-2026-12-09-living-hex.md)
+      by an Explore roll that lands on a hook | the owner, 9 December (asks/2026-12-09-living-hex.md;
+      doc/design/proposal-2026-12-09-living-hex.md (archived: docs-prune-2026-12-28))
       Archaeology (21 Dec, H10, P07): the chains longer (mountains give minerals, minerals industries, industries
       occupations and wealth, wealth institutions and their tensions, institutions people and situations); and two
       situations authored apart, placed in one region, share its things, people, places, rumours and institutions

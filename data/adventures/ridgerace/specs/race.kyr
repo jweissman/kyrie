@@ -1,4 +1,5 @@
-// The Ridge Race, played by the labels a player sees (doc/design/direction-2026-12-01-authoring.md, "Specs that belong
+// The Ridge Race, played by the labels a player sees
+// (doc/design/direction-2026-12-01-authoring.md (archived: docs-prune-2026-12-28), "Specs that belong
 // to their adventure"): the flag falls at watch 168 (noon on the second day); Fenn Peverel touches the cock at 182, or
 // at 174 once Dorcas Hollin has opened her attic to the Ridge. Under the seed ridgerace a wedding stands on the slope
 // (onSlope 1), danced through by `clear`; under r2 the geese. Its walks are specs/walks.json. Ported from the branch's

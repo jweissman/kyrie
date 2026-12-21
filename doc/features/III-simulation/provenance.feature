@@ -8,6 +8,7 @@ Feature: A thing's history kept through change: a reforged sword remembers
     Spec: test/owners-and-agents.test.ts
     In: owners, agents and guards
     Test: a thing remembers who last changed it, and a rule can ask
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Materiality, Craft,
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Experience › Materiality, Craft,
       and Physical Contagion: "Things carrying their origin and history"
     Note: crosses I belongings and II artifact-lives

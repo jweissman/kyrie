@@ -9,7 +9,8 @@ Feature: Identity kept through change of form, name, status and allegiance
     Spec: test/random-streams.test.ts
     In: random identities
     Test: keeps creature draws and encounter initiative stable when an installation is renamed
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Architecture, Rules,
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Architecture, Rules,
       and Emergent Friction: "Identity persisting across change"
     Note: crosses III thing-identity and polymorph
 
@@ -17,6 +18,7 @@ Feature: Identity kept through change of form, name, status and allegiance
     Spec: test/origins.test.ts
     In: an origin
     Test: keeps the brother's face when he joins the company
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Architecture, Rules,
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Architecture, Rules,
       and Emergent Friction: "Identity persisting across change"
     Note: crosses I companions

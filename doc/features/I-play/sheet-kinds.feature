@@ -103,7 +103,7 @@ Feature: Skills as competence, abilities as interventions, perks as exceptional 
       character sheet if you have a certain profession", rather than a screen to wait on)
     Status: open (4 Dec): the table is in; two lines are held until their translations' licences are checked (the
       Amarna letter, read as Moran's 1992; Newton's Principia, read as Cohen and Whitman's 1999). Which line, or none,
-      when nothing fits is the sheet's call (doc/design/character-page.md)
+      when nothing fits is the sheet's call (doc/design/character-page.md (archived: docs-prune-2026-12-28))
     How: a direction; the engine's sheet model gains the line (CharacterSheets), the page draws it in the head band
       under the name; contact sheets at 1280 and 390
     When: after persona2-1204 lands, Game

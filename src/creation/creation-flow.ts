@@ -331,7 +331,8 @@ export class CreationFlow {
     ];
   }
   // The lot the life begins in, where the setting offers standings (the owner, 29 November, evening: "a phase of
-  // creation dedicated to picking this"; doc/design/direction-2026-11-29-standing.md): each by what it holds and owes
+  // creation dedicated to picking this";
+  // doc/design/direction-2026-11-29-standing.md (archived: docs-prune-2026-12-28)): each by what it holds and owes
   // in a line, and the reference's facts of it (its purse, its kit, who knows the name, what it owes and reaches),
   // from the easiest; taken by a hold. Unchosen, a hero's: today's start, what a life set out at once is.
   private standing(): CreationStep[] {

@@ -39,7 +39,8 @@ Feature: Saving and loading
     Spec: test/small/mornings-told.test.ts
     In: the day's turn, told
     Test: goes on from what was told in a game kept and opened again, as the same game does
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Saves, Start-Up, and
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Saves, Start-Up, and
       World Continuity: "Resuming into a world that kept moving or kept its history"
     Note: crosses III world-goes-on
 

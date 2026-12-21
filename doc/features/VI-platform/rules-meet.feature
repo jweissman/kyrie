@@ -9,7 +9,8 @@ Feature: Two rules met coherently: side effects and secondary collisions
     Spec: test/small/hide.test.ts
     In: a hide
     Test: takes Barkskin only where Barkskin is the better, never both
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Rule Generalization vs.
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Rule Generalization vs.
       Special-Case Exceptions: "Side effects and secondary collisions"
     Note: crosses III armour-regions
 

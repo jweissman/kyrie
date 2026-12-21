@@ -4,7 +4,8 @@ import { Runner, type Said } from '../src/cli/runner';
 import { ModuleWriter } from 'kyr-lang';
 import { RunnerFind } from './support/runner-find';
 
-// Fun Friday (20 November; doc/design/fun-fridays.md): working on machines and repairing things (#38, #217). Hesper
+// Fun Friday (20 November; doc/design/fun-fridays.md (archived: docs-prune-2026-12-28)): working on machines and
+// repairing things (#38, #217). Hesper
 // Lowe calls the company over to the seized pump on Porthalen's green: the tinker kit's resident (data/kits/tinker/
 // resident), bound to her from the assembler's ledger as one who practises tinkering there (test/people-ledger).
 // Taken apart, new leather cut and greased, put back and tried, it gives water; come back later and children are

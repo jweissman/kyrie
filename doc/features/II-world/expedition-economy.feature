@@ -126,7 +126,8 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
     Wanted: Five countable, spendable resources, one per colour (meat, gold, herbs, rumours, ancient coins); action
       points a productive budget; a five-way tournament of conversions; wondrous things only for ancient coins;
       settlements as networks of productive institutions; the demo one settlement, a daily budget, a safe house and a
-      findable dungeon | the owner, 5 December (doc/design/direction-2026-12-05-five-colours.md, on dirs-1205); beside
+      findable dungeon | the owner, 5 December
+      (doc/design/direction-2026-12-05-five-colours.md (archived: docs-prune-2026-12-28), on dirs-1205); beside
       OR-1206
       Archaeology (21 Dec, C14): a unit of the blue resource may pay for an exchange or stand for informational
       capital, but never stands in for the specific proposition the character has learned | the owner's archaeology,

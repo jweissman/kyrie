@@ -12,7 +12,7 @@ situations". Then, defining it:
 > headcount basically)
 
 It lands on the owner's pattern language for story shapes
-([direction-2026-11-28-story-shapes.md](../../../design/direction-2026-11-28-story-shapes.md)):
+(doc/design/direction-2026-11-28-story-shapes.md (archived: docs-prune-2026-12-28)):
 - **thread:** what persists through a story;
 - **beat:** an act's dramatic function;
 - **situation:** a staged trouble with roles;

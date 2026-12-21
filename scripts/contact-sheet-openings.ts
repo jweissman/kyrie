@@ -6,7 +6,8 @@ import { MonoDriver } from '../test/support/mono-driver';
 import type { SheetCamera } from './contact-sheet-camera';
 import { SheetWalks, type SheetRun } from './contact-sheet-walks';
 
-// The second and third openings' first minutes (OR-2310; doc/design/direction-2026-11-28-openings.md), as the
+// The second and third openings' first minutes (OR-2310;
+// doc/design/direction-2026-11-28-openings.md (archived: docs-prune-2026-12-28)), as the
 // undercroft's are (scripts/contact-sheet-undercroft.ts): a warrior begun in each as the page begins a life asked for
 // in it (kyrieMono.begin with the opening, as ?stock=<id> asks), then played by the page's own rows as the gold leads
 // (scripts/opening-beats.ts walks the same by the runner's offer). The hole on s0, the brothers' errand: the dark, the
@@ -58,7 +59,8 @@ export class SheetOpenings {
     ['edge', 'Out along the strand to the foot of the headland'],
     ['cliff', 'Up the cliff path']] };
   static walkCoast(run: SheetRun): Promise<void> { return SheetOpenings.walk(run, SheetOpenings.coast); }
-  // The contested opening as rebuilt (doc/design/oubliette-situation-2026-12-12.md): its first clicks, the pit in the
+  // The contested opening as rebuilt (doc/design/oubliette-situation-2026-12-12.md (archived: docs-prune-2026-12-28)):
+  // its first clicks, the pit in the
   // dark and Wenna's whisper from the wet pen, three matches against the draught and her flint,
   // her plan through the bars when she is asked, the ruse on Kell (or the grate climbed to where
   // he gets away), the cellar, the gear, the rats fought, Aled's iron bar and Wenna levered out from under the

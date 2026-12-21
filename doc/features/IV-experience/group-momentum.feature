@@ -10,7 +10,8 @@ Feature: A quiet move made inside a group's momentum and visibility
     Spec: test/ring-lamp.test.ts
     In: the Lamp Below
     Test: lets a mage cipher the wheels and a lone company slip the gate by the tally-crawl
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Cross-Mode &
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Experience › Cross-Mode &
       Cross-Scale Friction: "Scale mismatch between personal intent and group momentum"
     Note: crosses III body-fit
 
@@ -22,7 +23,8 @@ Feature: A quiet move made inside a group's momentum and visibility
     Status: open (29 Nov)
     How: the company's size, its followers and a crowd's noticing as inputs to a quiet act's chance (III position,
       belonging); a caravan's own pace on a journey leg
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Cross-Mode &
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Experience › Cross-Mode &
       Cross-Scale Friction: "Scale mismatch between personal intent and group momentum"
     Note: the lone company's crawl is met; a group's momentum and visibility are this row; crosses III party-tactics
       and I journeys

@@ -8,6 +8,7 @@ Feature: Communities with customs, rights, duties, offices and authority
     Spec: test/ombra-hill.test.ts
     In: two registers
     Test: is cold to a bare face by day, a customer to a masked one, and a burglar at night
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Myth & World
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Experience › Myth & World
       Structure Colliding With Ground Truth: "Customs and law as live constraints"
     Note: crosses II law

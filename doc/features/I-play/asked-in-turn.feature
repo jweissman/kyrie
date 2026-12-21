@@ -60,7 +60,8 @@ Feature: Interlocutors who ask, test and teach
     Wanted: Slice 6: revealing and soothing: Try revealing here teaches revealedBy facts (the way under the stones
       found by art as by searching); Try soothing writes tolerates, read by a trader's and the shrine-keeper's topics;
       charmed read as tolerates and hidden or invisible as unseen |
-      doc/design/research-abilities-and-the-world-2026-11-26.md, with the owner's answers, 26 November
+      doc/design/research-abilities-and-the-world-2026-11-26.md (archived: docs-prune-2026-12-28), with the owner's
+      answers, 26 November
     Status: open (26 Nov)
     How: language (L2), data
     When: M22-beta, Instruments
