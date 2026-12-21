@@ -320,6 +320,7 @@
   "curse": "bestow-curse",
   "dancing_lights": "dancing-lights",
   "daylight": "daylight",
+  "displacement": "displacement",
   "daze": "daze",
   "death": "power-word-kill",
   "death_ward": "death-ward",
@@ -466,6 +467,7 @@
   "command": "test/command-fall.test.ts",
   "hold_animal": "test/hold-animal.test.ts",
   "blur": "test/blur.test.ts",
+  "displacement": "test/blur.test.ts",
   "barkskin": "test/barkskin.test.ts",
   "life_drain": "test/vampiric-touch.test.ts"
  },
@@ -477,6 +479,10 @@
    "save": "the harmless save is omitted because Kyr targets a willing ally",
    "dc": "the harmless save's difficulty is omitted with the save",
    "target": "the 10-foot emanation and its range collapse to the ally touched"
+  },
+  "displacement": {
+   "save": "the harmless save is omitted because Kyr targets a willing ally",
+   "dc": "the harmless save's difficulty is omitted with the save"
   },
   "magic_missile": {
    "target": "every missile on the one foe chosen, passing on as it falls (rules/magic-missile.md)"

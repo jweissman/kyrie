@@ -64,6 +64,11 @@ Feature: Spellcasting
     In: SRD school and domain spells
     Test: Magic Circle Against Chaos wards one ally for ten minutes per caster level
 
+  Scenario: Displacement grants half concealment for one round per level
+    Spec: test/blur.test.ts
+    In: SRD concealment spells
+    Test: Displacement gives one ally 50% concealment for a round per level
+
   @OR-11000 @P1 @requirement
   Scenario: Every SRD school and current domain has a spell at each level
     Wanted: The Kyr SRD-backed catalog has at least one mapped, playable spell at levels 0–9 for each of its eight schools and levels 1–9 for each current domain. The coverage proof counts only data/catalog/abilities.json, not generated Orsino spells; each counted spell has a play-identity proof.

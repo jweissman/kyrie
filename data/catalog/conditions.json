@@ -690,6 +690,17 @@
         "notes": "The SRD's concealment (srd-proving-cases.md, cases 49 and 57), as Blur lays it: a 20 % miss chance, thrown on d100 after a blow lands (exact; it had been Westernesse's evasion of 3, four hits in twenty turned)."
       }
     },
+    "displaced": {
+      "name": "Displaced",
+      "description": "An illusory double shifts aside from the true creature: half the blows meant for them go astray.",
+      "lifetime": "encounter",
+      "modifiers": { "concealment": 50 },
+      "begins": "An image slips away from {target}.",
+      "ends": "The image around {target} fades.",
+      "source": { "kyr": true, "srd35": "spell:displacement", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
+        "notes": "The SRD's Displacement: 50% concealment, the chance a blow that lands misses after all."
+      }
+    },
     "fire_resistant": {
       "name": "Fire-Resistant",
       "description": "Fire's heat is held off: ten less from each burn.",
