@@ -1,0 +1,171 @@
+import { Harm } from '../rules/harm';
+import { ModuleWriter, KeptPredicates, ObservationText, ItemNames, type Entity, type Module, type Predicate,
+  WorldReads, KeptReading, type Kept, type World, QueryIndex, KyrObservations } from 'kyr-lang';
+
+// The ways from a place as read, and what they read (nothing where they read everything: see WorldReads).
+type Read = Kept<readonly WayInfo[]>;
+export type WayStatus = 'open' | 'blocked' | 'hazard' | 'guarded' | 'needs';
+export interface WayInfo {
+  passage: string; name: string; from: string; to: string; oneWay: boolean; status: WayStatus;
+  reason?: string; via?: string;
+  // Open to this company only because it holds what opens the thing that bars it (its key): said where it is looked at.
+  keyed?: boolean;
+  // What a hazard on it does to whoever goes first, on an average roll (see Harm).
+  harm?: number;
+}
+
+// Reads first-class passages (connects/on/guards/needs/revealedBy) for the player's side of the world: which ways the
+// company knows from a place, and what physically stands in each. Reasons are the obstacle's own current description.
+export class PassageModel {
+  // Whether what lies in wait where a way leads shows at its mouth to the company: something there that lurks
+  // (lurks(band, place): the ambush's sign, DeepSounds), and light here to see the sign by; never in the dark. A
+  // journey reads the mark, and stops at such a way's mouth (Travel), from here, never from a page built for it.
+  static lurking(w: World, actor: string, here: string, there: string): boolean {
+    if (!w.relates('lurks')) { return false; }
+    const dark = QueryIndex.of(w.module, 'benighted') ? w.test(ModuleWriter.call('benighted', actor))
+      : w.test(ModuleWriter.call('unlit', here));
+    return !dark && w.related('lurks').some(r => r.args[1] === there && w.one('at', r.args[0]!) === there
+      && w.test(ModuleWriter.call('able', r.args[0]!)));
+  }
+  // dark: whether the company is in the dark where it stands, where the asker has read it already (see ChartModel),
+  // so that the ways read do not read it again: else read here.
+  constructor(private world: World, private actor: string, private entities: Map<string, Entity>,
+    private readonly benighted?: boolean) {}
+  // Whether the company is in the pitch dark where it stands (see dark).
+  static dark(world: World, actor: string): boolean {
+    return world.declares('benighted') && world.test(ModuleWriter.call('benighted', actor));
+  }
+  supported(): boolean { return this.world.module.relations.some(r => r.name === 'connects'); }
+  private first(p: Predicate): Record<string, string> | undefined {
+    const next = this.world.solve(p, {}).next();
+    return next.done ? undefined : next.value;
+  }
+  private call(name: string, ...args: string[]): Predicate { return ModuleWriter.call(name, ...args); }
+  // The parts joined, kept by what they ask of which way (see KeptPredicates).
+  private all(asked: string, ...parts: Predicate[]): Predicate {
+    return KeptPredicates.of(`passage:${asked}`, () => parts.reduce((left, right) => ({ kind: 'and', left, right })));
+  }
+  // What bars a way, in its own words for the state it is in: a thing's, or a person's (whose words also ask that
+  // they are able), not another place's that only mentions it (the hall's dead, guarding the stair, were described by
+  // the bailey's footprints in the mud).
+  describe(id: string): string | undefined {
+    const state = this.world.one('state', id), observations = this.world.module.observations ?? [];
+    const o = observations.find(x => x.about === id && PassageModel.asks(x.when, id, state))
+      ?? observations.find(x => !x.about && x.when.kind === 'call' && PassageModel.asks(x.when, id, state));
+    return o ? ObservationText.render(o.text, this.world) : undefined;
+  }
+  // Whether a condition asks that something is in a state (alone, or with more besides).
+  private static asks(p: Predicate, id: string, state?: string): boolean {
+    return p.kind === 'call' ? p.name === 'state' && p.args[0] === id && p.args[1] === state
+      : p.kind === 'and' && (this.asks(p.left, id, state) || this.asks(p.right, id, state));
+  }
+  label(id: string): string { return ObservationText.label(this.world, id); }
+  // "The webs are in the way.", not "the webs is" (play 9); felt, in the dark.
+  static inTheWay(label: string, dark: boolean): string {
+    const said = `${label} ${/[^siuo]s$/.test(label) ? 'are' : 'is'} in the way.`;
+    return dark ? `In the dark, ${said}` : said.charAt(0).toUpperCase() + said.slice(1);
+  }
+  // A clause the rules have where the world declares it: that it does not hold.
+  private unless(name: string, ...args: string[]): Predicate[] {
+    return this.world.declares(name) ? [{ kind: 'not', value: this.call(name, ...args) }] : [];
+  }
+  private shut(passage: string): string | undefined {
+    // Of a way's clauses, the words of the one that keeps it shut now (WorldConstructs.opening).
+    const o = this.world.module.observations?.find(x => new RegExp(`^${passage}__shut\\d*$`).test(x.id)
+      && this.world.test(x.when));
+    return o ? ObservationText.render(o.text, this.world) : undefined;
+  }
+  // In the pitch dark what bars a way is felt or heard, not seen as it looks (A Winter in Carth's friction 11).
+  private dark(): boolean { return this.benighted ?? PassageModel.dark(this.world, this.actor); }
+  visible(passage: string): boolean { return this.world.test(this.call('visibleTo', passage, this.actor)); }
+  // The ways from a place, read once for each world and company (a world does not change; another is built for each
+  // state): the page, its chart, its itineraries and the road ahead each ask of them, the chart and the itineraries of
+  // every place the company knows. Asked afresh each time, they were three quarters of every turn in A Parliament
+  // of Books, whose city has eighty rooms. For reading only.
+  // And kept from one world to the next of its line, of the same module, while nothing they read has been written and
+  // every way is still called what it was (see WorldReads): the ways of the whole open country, which a journey plans
+  // over, had been read again for every act, though an act changes few of them (OR-91: about 50 ms of an act's 245).
+  private static readonly read = new WeakMap<World, Map<string, { value: readonly WayInfo[]; kept?: Read }>>();
+  private static readonly lasting = new WeakMap<Module, Map<string, Read>>();
+  ways(from: string): readonly WayInfo[] {
+    if (!this.supported()) { return []; }
+    let kept = PassageModel.read.get(this.world);
+    if (!kept) { kept = new Map(); PassageModel.read.set(this.world, kept); }
+    const key = `${this.actor}\u0000${from}\u0000${this.benighted ?? ''}`, now = kept.get(key);
+    if (now && this.named(now.value)) {
+      if (now.kept) { WorldReads.note(now.kept.reads, now.kept.picks); } else { WorldReads.all(); }
+      return now.value;
+    }
+    const had = this.lasted(key);
+    if (had) { kept.set(key, { value: had.value, kept: had }); return had.value; }
+    const read = KeptReading.read(this.world, () => this.world.relatedTo('connects', from)
+      .filter(r => this.visible(r.args[0]!)).map(r => this.way(r.args[0]!, from, r.args[2]!)));
+    kept.set(key, read);
+    if (read.kept) {
+      const lasting = PassageModel.lasting.get(this.world.module) ?? new Map<string, Read>();
+      PassageModel.lasting.set(this.world.module, lasting.set(key, read.kept));
+    }
+    return read.value;
+  }
+  // The ways read in an earlier world of this one's line, if nothing they read has been written since (or nothing of
+  // what they picked).
+  private lasted(key: string): Read | undefined {
+    const was = PassageModel.lasting.get(this.world.module)?.get(key);
+    return was && this.named(was.value) && KeptReading.holds(this.world, was) ? was : undefined;
+  }
+  // Whether each way is called as these entities call it (the company's names for things: see ObservationText).
+  private named(ways: readonly WayInfo[]): boolean {
+    return ways.every(w => (this.entities.get(w.passage)?.name ?? w.passage) === w.name);
+  }
+  private way(passage: string, from: string, to: string): WayInfo {
+    const base = { passage, name: this.entities.get(passage)?.name ?? passage, from, to,
+      oneWay: !this.world.test(this.call('connects', passage, to, from)) };
+    // As the rules have it for this company (barredFor, watchedAgainst): what bars a way is no bar to whoever holds
+    // its key, nor a guard to one it is allied with or tolerates, and a hazard not noticed is not named (the
+    // architecture review's H5: a keyholder's way was told barred beside a Go across it).
+    const blocker = this.first(this.all(`blocker:${passage}:${this.actor}`, this.call('on', '?t', passage),
+      this.call('state', '?t', '?s'), this.call('blocksWhen', '?t', '?s'), ...this.unless('opens', this.actor, '?t')));
+    if (blocker) {
+      const dark = this.dark();
+      const t = blocker['?t']!;
+      return { ...base, status: 'blocked', via: this.label(t),
+        reason: (dark ? undefined : this.describe(t)) ?? PassageModel.inTheWay(this.label(t), dark) };
+    }
+    // Barred to anyone else, and the company holds the key: the corn-store's padlock said only "pick" and "wrench" to
+    // a player with its key in hand, three times over (Mission 20's cold rounds).
+    if (this.first(this.all(`locked:${passage}`, this.call('on', '?t', passage), this.call('state', '?t', '?s'),
+      this.call('blocksWhen', '?t', '?s')))) { Object.assign(base, { keyed: true }); }
+    if (this.world.test(this.call('unopened', passage))) {
+      return { ...base, status: 'blocked', via: base.name, reason: this.shut(passage) ?? `${this.label(passage)} does not open now.` };
+    }
+    const guard = this.first(this.all(`guard:${passage}:${this.actor}`, this.call('guards', '?g', passage),
+      this.call('able', '?g'), this.call('state', '?g', '?s'), this.call('blocksWhen', '?g', '?s'),
+      this.call('at', '?g', '?p'), this.call('connects', passage, '?p', '?q'), ...this.unless('allied', '?g', this.actor),
+      ...this.unless('tolerates', '?g', this.actor)));
+    if (guard) {
+      const g = guard['?g']!, dark = this.dark();
+      return { ...base, status: 'guarded', via: this.label(g), reason: dark
+        ? `In the dark you can hear ${this.label(g)} there.` : this.describe(g) ?? `${this.label(g)} bars the way.` };
+    }
+    const hazard = this.first(this.all(`hazard:${passage}`, this.call('on', '?h', passage), this.call('state', '?h', '?s'),
+      this.call('harmsWhen', '?h', '?s')));
+    if (hazard && KyrObservations.noticed(this.world, hazard['?h']!, this.actor)) {
+      const h = hazard['?h']!;
+      const effect = (this.entities.get(this.world.one('hurtsWith', h) ?? '') as { effect?: string } | undefined)?.effect;
+      return { ...base, status: 'hazard', via: this.label(h), reason: this.describe(h) ?? `${this.label(h)} is dangerous.`,
+        ...effect ? { harm: Harm.average(effect) } : {} };
+    }
+    // A way that needs something is open to a company with any one of what it needs (climbing, or a rope), and one
+    // that needs something going to this end only, so too (GTR-X08).
+    const needs = [this.world.related('needs').filter(r => r.args[0] === passage).map(r => r.args[1]!),
+      this.world.related('needsInto').filter(r => r.args[0] === passage && r.args[1] === to).map(r => r.args[2]!)]
+      .find(n => n.length && !n.some(k => this.world.test(this.call('meets', this.actor, k))));
+    if (needs) {
+      // A skill by its name (climbing); a kind of thing as one of it (a coil of rope).
+      const named = needs.map(k => this.entities.get(k)?.type === 'capability' ? this.label(k).toLowerCase()
+        : ItemNames.called(this.label(k)));
+      return { ...base, status: 'needs', via: this.label(needs[0]!), reason: `You would need ${named.join(' or ')}.` };
+    }
+    return { ...base, status: 'open' };
+  }
+}

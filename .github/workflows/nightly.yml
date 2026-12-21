@@ -546,7 +546,7 @@ jobs:
       - name: Measure the same carter conversation across corpus sizes
         run: |
           cp src/presentation/passage-model.ts /tmp/experiment.ts
-          git show HEAD^:src/presentation/passage-model.ts > src/presentation/passage-model.ts
+          cp scripts/quality/passage-control.txt src/presentation/passage-model.ts
           bun scripts/quality/headroom.ts s0
           mkdir /tmp/old-charts
           mv /tmp/chart-*.json /tmp/old-charts/
