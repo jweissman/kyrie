@@ -496,7 +496,7 @@ by a decision, never by a migration; the ledger of directions is [DIRECTION.md](
 Cold play is rung four of the acceptance ladder: blind agents of stated kinds play the rendered page. Their success is
 never reported as human acceptance, and no gate waits on a human. The method is in
 [regimen.md](../cold-play/regimen.md) and [rubric.md](../cold-play/rubric.md). The kit is in
-[mission-22/beta/cold](../architecture/mission-22/beta/cold/README.md).
+mission-22/beta/cold (doc/architecture/mission-22/beta/cold/README.md (archived: docs-prune-2026-12-28)).
 
 - **A session.** The lead starts it, not the agent:
 
