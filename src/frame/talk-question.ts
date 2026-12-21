@@ -158,10 +158,12 @@ export class TalkQuestion {
     // Everything asked and nothing new to say (OR-5445): the page leads with the leave, and what can be asked again is
     // a page on (Ask again…). A gold-follower on Iscoed had asked Carlin each thing again twice over, the leave beside
     // it unchosen for ten turns.
-    const spent = !salient.length && !trades && !focused.answers.length && !on && order.length > 0
+    const spent = !salient.length && !leads && !focused.answers.length && !on && order.length > 0
       && order.every(c => c !== 'trade' && this.spent(asked, c));
     const spread = this.spread(order, room, c => this.hues(replies, c), c => c !== 'trade' && TalkFocus.pays(c, screen.paying ?? []));
-    const paged = spent ? this.rested(order, room, focus.page) : this.paged(spread, trades && !leads, room, focus.page);
+    const tail = trades && !leads;
+    const later = [...order, ...tail ? ['trade' as const] : []];
+    const paged = spent ? this.rested(later, room, focus.page) : this.paged(spread, tail, room, focus.page);
     const out = { talk, lines: conversation?.lines ?? [], trading: focus.trading, ...on ? { owed: on } : {}, asked,
       opened: [...focused.opened],
       answers: focused.answers, shown: paged.shown, page: { at: paged.at, of: paged.pages }, trades, sales, services,
@@ -172,7 +174,7 @@ export class TalkQuestion {
       const name = campaign && PlayerFrame.keptRows(campaign).find(r => r.choice.id === row.id)?.choice.name;
       return name ? { ...row, label: name } : row;
     });
-    const hidden = traded?.hidden ?? [...order, ...trades && !leads ? ['trade' as const] : []]
+    const hidden = traded?.hidden ?? later
       .filter(x => !paged.shown.includes(x)).flatMap(x => x === 'trade' ? counted : [x]);
     return { ...out, ...traded ? { page: traded.page } : {}, ...traded?.list ? { list: traded.list } : {}, rows,
       marks: this.marks(rows, replies, { services: counted, hidden, leave: this.left(g, who, talk, replies),
@@ -217,7 +219,7 @@ export class TalkQuestion {
   // Talking: an answer owed, the page shown (Trade in its place among it), taking leave, and the next page.
   private static talking(q: Omit<TalkAsked, 'rows' | 'marks'>, salient: Choice[], more: Choice[]): Choice[] {
     const next = q.page.of > 1 ? [{ id: this.more, tone: 'person' as const, command: `focus:page:${q.page.at + 1}`,
-      label: [...salient, ...more].every(c => this.spent(q.asked, c)) ? 'Ask again…' : 'Something else…',
+      label: !q.trades && [...salient, ...more].every(c => this.spent(q.asked, c)) ? 'Ask again…' : 'Something else…',
       note: `${q.page.at + 1} of ${q.page.of}` }] : [];
     return [...q.owed ? [q.owed] : [], ...q.answers, ...q.shown.map(c => c === 'trade' ? { id: this.trade, label: 'Trade', tone: 'person' as const,
       command: 'focus:trade:on' } : c), q.talk.leave, ...next];
