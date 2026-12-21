@@ -46,7 +46,12 @@ class EngineWorker {
   // The worlds the site made ahead, their index read at once (EngineAhead: none from a file).
   static ahead(this: void) {
     EngineAhead.store = EngineWorker.site;
-    ParsePack.fetch(EngineAhead.store, EngineAhead.index().then(index => index?.parses));
+    const index = EngineAhead.index();
+    ParsePack.offer(EngineAhead.store, index.then(i => i?.parses));
+    // A prebuilt start restores its own compiled module. Custom lives still ask ParsePack.ready on demand.
+    void Promise.all([EngineWorker.keeping, index]).then(([, i]) => {
+      if (!i || !Object.values(i.seeds).some(seed => seed.starts.length)) { EngineWorker.host.warm(); }
+    });
   }
   // What this browser parsed before, read in before anything is asked of the engine (see ParseKeep).
   static readonly keeping = ParseKeep.open().then(keep => { ParseCache.store = keep; });
@@ -55,9 +60,6 @@ EngineWorker.scope.onmessage = EngineWorker.receive;
 // The worker's beat and what goes wrong in it outside an answer, for the page's watchdog and flight recorder (OR-9661).
 FlightMarks.start(EngineWorker.post);
 FlightMarks.watch(EngineWorker.scope);
-// And the parses every new world asks for, fetched beside them, read only where a world is drawn (ParsePack). Asked
-// once the script has run, from a turn of its own: a fetch made on the script's own stack, where a debugger is attached
-// (the browser lane's), had the 22 MB parsed again for the places of that stack (OR-7110).
+// Read the index once the script has run. With a debugger attached, fetching on the script's own stack
+// can reparse the whole worker for source locations (OR-7110).
 queueMicrotask(EngineWorker.ahead);
-// The rules are the same for every game: they are read as soon as the engine starts, while the title is up.
-void EngineWorker.keeping.then(() => EngineWorker.host.warm());

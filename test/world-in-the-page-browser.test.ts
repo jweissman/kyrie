@@ -85,7 +85,7 @@ class InThePage {
 }
 
 describe.skipIf(!process.env.KYRIE_BROWSER)('A new world in the page', () => {
-  let site = '', browser: Browser, server: ReturnType<typeof Bun.serve>, drawn: ReturnType<typeof Bun.serve>;
+  let site = '', fetched = 0, browser: Browser, server: ReturnType<typeof Bun.serve>, drawn: ReturnType<typeof Bun.serve>;
   beforeAll(async () => {
     site = await mkdtemp(join(tmpdir(), 'kyrie-in-the-page-'));
     await SiteBuild.site(site);
@@ -94,11 +94,15 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('A new world in the page', () => {
     expect(made.exitCode).toBe(0);
     const index = JSON.parse(await readFile(join(site, 'snapshots/index.json'), 'utf8')) as { parses?: string };
     expect(index.parses).toBeString();
+    const serve = (request: Request) => {
+      if (new URL(request.url).pathname.endsWith('/snapshots/' + index.parses + '.json')) { fetched++; }
+      return SiteBuild.serve(site, request);
+    };
     // Two servers: the site as built, and the same with no seed made ahead (a world drawn, its parses taken).
-    server = Bun.serve({ port: 0, fetch: SiteBuild.serve.bind(SiteBuild, site) });
+    server = Bun.serve({ port: 0, fetch: serve });
     drawn = Bun.serve({ port: 0, fetch: async (request: Request) => {
       if (new URL(request.url).pathname.endsWith('/snapshots/index.json')) { return Response.json({ ...index, seeds: {} }); }
-      return SiteBuild.serve(site, request);
+      return serve(request);
     } });
     browser = await MonoBrowser.launch();
   }, 600000);
@@ -107,11 +111,16 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('A new world in the page', () => {
     await rm(site, { recursive: true, force: true });
   });
   it.each(['ahead', 'drawn'] as const)('%s', async how => {
-    const rs: Run[] = [];
-    for (let i = 0; i < runs; i++) { rs.push(await InThePage.run(browser, (how === 'drawn' ? drawn : server).port!)); }
+    const rs: Run[] = [], counts: number[] = [];
+    for (let i = 0; i < runs; i++) {
+      fetched = 0;
+      rs.push(await InThePage.run(browser, (how === 'drawn' ? drawn : server).port!));
+      counts.push(fetched);
+    }
     const said = InThePage.said(rs), baseline = InThePage.baseline(how);
     console.log(`IN THE PAGE ${how} ${JSON.stringify(said)} totals=${JSON.stringify(rs.map(r => r.total))} `
       + `baseline=${baseline}`);
+    expect(counts).toEqual(Array(runs).fill(how === 'drawn' ? 1 : 0));
     expect(rs.every(r => r.setOut > 0)).toBe(true);
     expect(said.total).toBeLessThanOrEqual(baseline * (1 + InThePage.slack));
   }, 900000);
