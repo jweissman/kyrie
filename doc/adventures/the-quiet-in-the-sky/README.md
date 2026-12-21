@@ -77,7 +77,7 @@ Twenty-five milestones.
 11. [11-critique.md](11-critique.md): the second, harder reading; revisions; what remains weak.
 12. [friction.md](friction.md): what Kyr and Kyrie could not say, and what would fix it.
 
-Transcripts and screenshots are in [playtest/](playtest/).
+Transcripts and screenshots are in doc/adventures/the-quiet-in-the-sky/playtest/ (archived: docs-prune-2026-12-28).
 
 ## Names
 

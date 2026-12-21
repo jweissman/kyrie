@@ -24,7 +24,7 @@ title page's list, because it belongs to the world.
 | [05-synopsis.md](05-synopsis.md) | The overarching synopsis, the acts, the people, the conflicts, the settlements |
 | [06-builds.md](06-builds.md) | Who the protagonist is: the build matrix |
 | [07-rewards.md](07-rewards.md) | Rewards, and what they cost |
-| [08-playtests.md](08-playtests.md) | The evidence: tests, wanders, the world beyond the march, keeping; [playtest/](playtest/) has thirteen transcripts |
+| [08-playtests.md](08-playtests.md) | The evidence: tests, wanders, the world beyond the march, keeping; doc/adventures/liberty-of-the-ice/playtest/ (archived: docs-prune-2026-12-28) has thirteen transcripts |
 | [friction.md](friction.md) | What it cost to say this in Kyr, Deem, the engine and the page |
 | [09-critique.md](09-critique.md) | An honest literary and experiential critique |
 | [10-changes.md](10-changes.md) | The record of changes, treatment to final pass |

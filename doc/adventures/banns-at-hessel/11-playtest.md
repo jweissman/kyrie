@@ -2,7 +2,7 @@
 
 Everything here is reproducible. The journeys are step files in `test/fixtures/hessel/`, played by the labels a player
 sees. `test/hessel.test.ts` asserts what each must leave behind, and `scripts/hessel-transcripts.ts` writes nine of
-them out, as the page told them, to [`playtest/`](playtest).
+them out, as the page told them, to `doc/adventures/banns-at-hessel/playtest (archived: docs-prune-2026-12-28)`.
 
 ```sh
 bin/kyrie lint data/campaigns/hessel.campaign.json
@@ -16,15 +16,15 @@ bin/kyrie play data/campaigns/hessel.campaign.json --choices     # to play it yo
 
 | Journey | Build, seed | What it shows | Ending |
 |---|---|---|---|
-| [Left alone](playtest/alone.md) | bard, h1 | The world without the company. The banns stand; Rupert walks past his bride on the church steps to his wife; the knock goes on; Mrs Cherrett does not wake | *The Season's End* |
-| [The Rooms](playtest/rooms.md) | bard, h1 | The apology in form; Jack in Lady Wenlock's arms; Ismay asks her grandmother; the navvy story and the blessing; the poem through Mrs Brannagh; the last minuet; Mopsa's yes | *The Last Dance* |
-| [The Rooms, without the gifts](playtest/rooms-soldier.md) | warrior, h1 | The same, with no check rolled | *The Last Dance* |
-| [The Old Town](playtest/oldtown.md) | thief, o1 | With the chairmen; Jem as a cousin; the drops swapped for Pump water; Hetty up the aisle; the coal-hole; Celia out of the window to her mother; Hartopp's boots, heard at the Two Poles | *The Morning After* |
-| [The Road to Orm](playtest/orm.md) | ranger, r1 | The stile, the child, the sheep-path, the gibbet, the College; Ottery at Carth House; the door opened by Sir Gervase's own hand | *The Morning After* |
-| [Turned Away](playtest/gossip.md) | bard, h1 | A lie told to Mrs Scrope. Public by three; the company dismissed by note; "She cried. M. G." | *Turned Away* |
-| [The Window](playtest/window.md) | monk, m1 | The climb fails; Mrs Brannagh takes the poem; the window set ajar; Rob and Celia; Celia out at night | *The Season's End* |
-| [The Prayers](playtest/cleric.md) | cleric, c1 | Hired from her bed as someone who only watched; the ankle strapped; Ismay read; the drops reckoned and not acted on; the prayers said | *The Season's End* |
-| [Ismay Stands](playtest/objection.md) | bard, h1 | Stood beside, Ismay objects at the third reading herself, which does not stop the banns | *The Season's End* |
+| Left alone (doc/adventures/banns-at-hessel/playtest/alone.md (archived: docs-prune-2026-12-28)) | bard, h1 | The world without the company. The banns stand; Rupert walks past his bride on the church steps to his wife; the knock goes on; Mrs Cherrett does not wake | *The Season's End* |
+| The Rooms (doc/adventures/banns-at-hessel/playtest/rooms.md (archived: docs-prune-2026-12-28)) | bard, h1 | The apology in form; Jack in Lady Wenlock's arms; Ismay asks her grandmother; the navvy story and the blessing; the poem through Mrs Brannagh; the last minuet; Mopsa's yes | *The Last Dance* |
+| The Rooms, without the gifts (doc/adventures/banns-at-hessel/playtest/rooms-soldier.md (archived: docs-prune-2026-12-28)) | warrior, h1 | The same, with no check rolled | *The Last Dance* |
+| The Old Town (doc/adventures/banns-at-hessel/playtest/oldtown.md (archived: docs-prune-2026-12-28)) | thief, o1 | With the chairmen; Jem as a cousin; the drops swapped for Pump water; Hetty up the aisle; the coal-hole; Celia out of the window to her mother; Hartopp's boots, heard at the Two Poles | *The Morning After* |
+| The Road to Orm (doc/adventures/banns-at-hessel/playtest/orm.md (archived: docs-prune-2026-12-28)) | ranger, r1 | The stile, the child, the sheep-path, the gibbet, the College; Ottery at Carth House; the door opened by Sir Gervase's own hand | *The Morning After* |
+| Turned Away (doc/adventures/banns-at-hessel/playtest/gossip.md (archived: docs-prune-2026-12-28)) | bard, h1 | A lie told to Mrs Scrope. Public by three; the company dismissed by note; "She cried. M. G." | *Turned Away* |
+| The Window (doc/adventures/banns-at-hessel/playtest/window.md (archived: docs-prune-2026-12-28)) | monk, m1 | The climb fails; Mrs Brannagh takes the poem; the window set ajar; Rob and Celia; Celia out at night | *The Season's End* |
+| The Prayers (doc/adventures/banns-at-hessel/playtest/cleric.md (archived: docs-prune-2026-12-28)) | cleric, c1 | Hired from her bed as someone who only watched; the ankle strapped; Ismay read; the drops reckoned and not acted on; the prayers said | *The Season's End* |
+| Ismay Stands (doc/adventures/banns-at-hessel/playtest/objection.md (archived: docs-prune-2026-12-28)) | bard, h1 | Stood beside, Ismay objects at the third reading herself, which does not stop the banns | *The Season's End* |
 
 `test/hessel.test.ts` also plays the following:
 

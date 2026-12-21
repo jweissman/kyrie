@@ -32,7 +32,7 @@ world north over the march of a fen, forest or frost country, two to five countr
 | [04-consequences.md](04-consequences.md) | Experience, things, institutions that respond, what persists and is seen on return; fault |
 | [friction.md](friction.md) | Eighteen places where Kyr or Kyrie resisted, by severity, with what would help |
 | [06 — the second critique](06-final-critique.md) | What works, what does not, the record of revisions, and what has been verified |
-| [playtest/](playtest) | Nine journeys as the page told them, and four screenshots from the browser |
+| doc/adventures/fair-weather/playtest (archived: docs-prune-2026-12-28) | Nine journeys as the page told them, and four screenshots from the browser |
 
 ## Status
 

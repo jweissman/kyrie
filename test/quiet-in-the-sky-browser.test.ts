@@ -9,9 +9,9 @@ import { MonoBrowser } from './support/mono-browser';
 import type { MonoDriver } from './support/mono-driver';
 
 // The Quiet in the Sky as a player meets it in the browser: the valley road into Larum, the Hark, the guide, the White,
-// the Teller at the Coming-in, the Field, and Halt. Keeps screenshots in doc/adventures/the-quiet-in-the-sky/playtest
+// the Teller at the Coming-in, the Field, and Halt. Keeps screenshots in out/the-quiet-in-the-sky/playtest
 // when LARUM_SHOTS is set. Opt in with KYRIE_BROWSER=1.
-const shots = process.env.LARUM_SHOTS ? 'doc/adventures/the-quiet-in-the-sky/playtest' : '';
+const shots = process.env.LARUM_SHOTS ? 'out/the-quiet-in-the-sky/playtest' : '';
 const act = async (d: MonoDriver, ...labels: string[]) => {
   for (const label of labels) {
     for (const part of label.split(' › ')) {

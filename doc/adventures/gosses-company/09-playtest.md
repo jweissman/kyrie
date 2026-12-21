@@ -2,24 +2,25 @@
 
 *Every journey below is played by the labels a player sees (`src/session/journey.ts`, the same driver as
 `bin/kyrie play`), from the steps in `test/fixtures/gosse`, and asserted in `test/gosses-company.test.ts`. The full
-pages are in [playtest/](playtest/). Dice are seeded; a journey is the same journey every time.*
+pages are in doc/adventures/gosses-company/playtest/ (archived: docs-prune-2026-12-28). Dice are seeded; a journey is
+the same journey every time.*
 
 ## The journeys, and what each ended in
 
 | Journey | Build, entry | Approach | Ending | Votes | Temper | Fines | Clay / Gammage / Mallory / Carrow (regard − slight) |
 |---|---|---|---|---|---|---|---|
-| [book](playtest/book.md) | a bard, the city from the road | the Book: struck, nineteen lines restored under the Eighth Ordinance, licensed | **The Patent House** | 3 | 23 | 1 | 10−2 ✓ · 14−2 ✓ · 6−0 ✓ · 4−1 |
-| [supper](playtest/supper.md) | the bard | the Book, then the Bench's supper at the Orde house, asked by the Master: the true thing, Gosse's *Dido* note, Swale's innocence, the secret kept, both things true | **The Patent House** | 4 | 23 | 1 | 13−2 ✓ · 16−2 ✓ · 10−0 ✓ · 5−1 ✓ |
-| [liberty](playtest/liberty.md) | a soldier, from Wending Cross with the players | the Liberty: whole, in the Soke, the tallymen counting | **The Patent House** | 3 | 24 | 21 | 8−4 ✓ · 14−0 ✓ · 4−2 · 6−0 ✓ |
-| [famous](playtest/famous.md) | the same soldier | the Liberty, without giving Clay back his *Dido* | **The Liberty** | 2 | 24 | 21 | 6−4 · 14−0 ✓ · 4−2 · 6−0 ✓ |
-| [empty-wing](playtest/empty-wing.md) | the soldier | the Liberty, with nobody between Hepzibah and the Office's men | **The Patent House**, and the proposal never made | 3 | 22 | 21 | 8−4 ✓ · 13−0 ✓ · 3−2 · 6−0 ✓ |
-| [bow](playtest/bow.md) | the bard | the Book, and a nod to the Master in the last scene | **The Author's Bow** | 4 | 26 | 0 | 11−2 ✓ · 14−2 ✓ · 7−0 ✓ · 6−1 ✓ |
-| [refused](playtest/refused.md) | the bard | the Book, with the siege-tower's wedge knocked out | **The Patent Refused** | 3 | 23 | 1 | as the Book |
-| [road](playtest/road.md) | the bard | licensed, two acts rehearsed, nothing else | **The Road Again** | 0 | 7 | 3 | 3−8 · 6−3 · 2−0 · 1−1 |
-| [pension](playtest/pension.md) | the bard | told Gosse to take Fallow's pension on the first morning | **The Pension** | — | — | — | — |
-| [burned](playtest/burned.md) | the bard | the parcel, one rehearsal, nothing else: Shad prints, Fallow informs | **The Fair Copy Burned** | 0 | 2 | 0 | — |
-| [alone](playtest/alone.md) | nobody, from the road | walked to the Westgate and waited | **The Company Broken** | 0 | 6 | 22 | 1−9 · 7−3 · 1−2 · 1−0 |
-| [tallyman](playtest/tallyman.md) | a stranger, never hired | signed on with the Office; let the angel off; laid the stick down | **The Company Broken** | 0 | 6 | 14 | — |
+| book (doc/adventures/gosses-company/playtest/book.md (archived: docs-prune-2026-12-28)) | a bard, the city from the road | the Book: struck, nineteen lines restored under the Eighth Ordinance, licensed | **The Patent House** | 3 | 23 | 1 | 10−2 ✓ · 14−2 ✓ · 6−0 ✓ · 4−1 |
+| supper (doc/adventures/gosses-company/playtest/supper.md (archived: docs-prune-2026-12-28)) | the bard | the Book, then the Bench's supper at the Orde house, asked by the Master: the true thing, Gosse's *Dido* note, Swale's innocence, the secret kept, both things true | **The Patent House** | 4 | 23 | 1 | 13−2 ✓ · 16−2 ✓ · 10−0 ✓ · 5−1 ✓ |
+| liberty (doc/adventures/gosses-company/playtest/liberty.md (archived: docs-prune-2026-12-28)) | a soldier, from Wending Cross with the players | the Liberty: whole, in the Soke, the tallymen counting | **The Patent House** | 3 | 24 | 21 | 8−4 ✓ · 14−0 ✓ · 4−2 · 6−0 ✓ |
+| famous (doc/adventures/gosses-company/playtest/famous.md (archived: docs-prune-2026-12-28)) | the same soldier | the Liberty, without giving Clay back his *Dido* | **The Liberty** | 2 | 24 | 21 | 6−4 · 14−0 ✓ · 4−2 · 6−0 ✓ |
+| empty-wing (doc/adventures/gosses-company/playtest/empty-wing.md (archived: docs-prune-2026-12-28)) | the soldier | the Liberty, with nobody between Hepzibah and the Office's men | **The Patent House**, and the proposal never made | 3 | 22 | 21 | 8−4 ✓ · 13−0 ✓ · 3−2 · 6−0 ✓ |
+| bow (doc/adventures/gosses-company/playtest/bow.md (archived: docs-prune-2026-12-28)) | the bard | the Book, and a nod to the Master in the last scene | **The Author's Bow** | 4 | 26 | 0 | 11−2 ✓ · 14−2 ✓ · 7−0 ✓ · 6−1 ✓ |
+| refused (doc/adventures/gosses-company/playtest/refused.md (archived: docs-prune-2026-12-28)) | the bard | the Book, with the siege-tower's wedge knocked out | **The Patent Refused** | 3 | 23 | 1 | as the Book |
+| road (doc/adventures/gosses-company/playtest/road.md (archived: docs-prune-2026-12-28)) | the bard | licensed, two acts rehearsed, nothing else | **The Road Again** | 0 | 7 | 3 | 3−8 · 6−3 · 2−0 · 1−1 |
+| pension (doc/adventures/gosses-company/playtest/pension.md (archived: docs-prune-2026-12-28)) | the bard | told Gosse to take Fallow's pension on the first morning | **The Pension** | — | — | — | — |
+| burned (doc/adventures/gosses-company/playtest/burned.md (archived: docs-prune-2026-12-28)) | the bard | the parcel, one rehearsal, nothing else: Shad prints, Fallow informs | **The Fair Copy Burned** | 0 | 2 | 0 | — |
+| alone (doc/adventures/gosses-company/playtest/alone.md (archived: docs-prune-2026-12-28)) | nobody, from the road | walked to the Westgate and waited | **The Company Broken** | 0 | 6 | 22 | 1−9 · 7−3 · 1−2 · 1−0 |
+| tallyman (doc/adventures/gosses-company/playtest/tallyman.md (archived: docs-prune-2026-12-28)) | a stranger, never hired | signed on with the Office; let the angel off; laid the stick down | **The Company Broken** | 0 | 6 | 14 | — |
 
 All eight endings are reached by at least one journey.
 
@@ -36,10 +37,10 @@ Patience's bonnet.
 
 | Entry | Evidence |
 |---|---|
-| **A generated world** | [generated-world.md](playtest/generated-world.md) and the last test in `test/gosses-company.test.ts`: seed `gosse`, a forest country, holds the vale of the Arle west; the players are on the market-place of Tussanand, the west road's town; the innkeeper tells of the Trial; a playbill is nailed up; the reckoning paid, service taken; the march-stone; Pentrice drawn as a chapter; in the Moon's taproom, Gosse greets the company as one of his own (`inCompany` true from the herald's `joined`) |
-| **With the players, from Wending Cross** (the standalone campaign) | [green.md](playtest/green.md) and [liberty.md](playtest/liberty.md): freed and signed on at Wending Cross; the road across the march; "Tell Gosse you have come, as you said on the green" |
-| **From the road, a stranger** | [book.md](playtest/book.md): never met the players; asks Gosse at the Moon whether the company needs a hand |
-| **As the Office's tallyman** | [tallyman.md](playtest/tallyman.md): signed on with Tunstall at the Westgate; never one of the company |
+| **A generated world** | doc/adventures/gosses-company/playtest/generated-world.md (archived: docs-prune-2026-12-28) and the last test in `test/gosses-company.test.ts`: seed `gosse`, a forest country, holds the vale of the Arle west; the players are on the market-place of Tussanand, the west road's town; the innkeeper tells of the Trial; a playbill is nailed up; the reckoning paid, service taken; the march-stone; Pentrice drawn as a chapter; in the Moon's taproom, Gosse greets the company as one of his own (`inCompany` true from the herald's `joined`) |
+| **With the players, from Wending Cross** (the standalone campaign) | doc/adventures/gosses-company/playtest/green.md (archived: docs-prune-2026-12-28) and doc/adventures/gosses-company/playtest/liberty.md (archived: docs-prune-2026-12-28): freed and signed on at Wending Cross; the road across the march; "Tell Gosse you have come, as you said on the green" |
+| **From the road, a stranger** | doc/adventures/gosses-company/playtest/book.md (archived: docs-prune-2026-12-28): never met the players; asks Gosse at the Moon whether the company needs a hand |
+| **As the Office's tallyman** | doc/adventures/gosses-company/playtest/tallyman.md (archived: docs-prune-2026-12-28): signed on with Tunstall at the Westgate; never one of the company |
 | **Too late, or never** | the wander test: a company that never crossed the march, or came after the verdict, is given no ending and the campaign goes on |
 
 ## Negotiations
@@ -81,7 +82,7 @@ Social choices in Kyrie are checks with the odds shown; the evidence is what hap
 | the Fountain | set running (Book: the Mayor's line about it gets the loudest laugh in forty years); dry (Liberty: Tam's watering-can) |
 | the ringers | the jackdaws found, the Trial peal rung (Book); never asked (others) |
 | the wing | the line given from Gosse's good side (Book, Liberty); Gosse dries alone and apologises (alone) |
-| Hepzibah at the end | kept in her wing, and "Yes. And your line is: And so, good night" (Book, Liberty); taken to the bench and the proposal never made, Gosse turning to an empty wing ([empty-wing](playtest/empty-wing.md), the Liberty with nobody in the way: still the Patent) |
+| Hepzibah at the end | kept in her wing, and "Yes. And your line is: And so, good night" (Book, Liberty); taken to the bench and the proposal never made, Gosse turning to an empty wing (empty-wing (doc/adventures/gosses-company/playtest/empty-wing.md (archived: docs-prune-2026-12-28)), the Liberty with nobody in the way: still the Patent) |
 | the angel | let off by a tallyman (tallyman) |
 | the Master | bowed (bow); kept her secret and comes in Sukey's hood (Book) |
 

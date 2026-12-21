@@ -44,7 +44,7 @@ was written by his daughter, who keeps his Office.
 | [10-editorial.md](10-editorial.md) | the final editorial revision, and the record of changes made after play |
 | [11-critique.md](11-critique.md) | an honest literary and experiential critique |
 | [12-second-pass.md](12-second-pass.md) | the second pass: what was wrong, the play performed, the Bench's supper, what the riot cost, the dogs and the weir, and the 10x answer |
-| [playtest/](playtest/) | full transcripts, every step as the page told it |
+| doc/adventures/gosses-company/playtest/ (archived: docs-prune-2026-12-28) | full transcripts, every step as the page told it |
 
 ## What is where
 

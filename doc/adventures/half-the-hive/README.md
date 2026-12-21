@@ -39,7 +39,7 @@ speak of it.
 | [07-adventures.md](07-adventures.md) | The fifteen smaller stories |
 | [08-builds.md](08-builds.md) | Which builds open which ways |
 | [09-rewards.md](09-rewards.md) | Experience, goods, training, companions, and what persists where |
-| [10-playtest.md](10-playtest.md) | What was tested, encountered and looked at; [playtest/](playtest) holds transcripts and screens |
+| [10-playtest.md](10-playtest.md) | What was tested, encountered and looked at; doc/adventures/half-the-hive/playtest (archived: docs-prune-2026-12-28) holds transcripts and screens |
 | [11-critique.md](11-critique.md) | The second, more severe reading of the finished work |
 | [12-changes.md](12-changes.md) | What changed from conception to the last revision |
 | [friction.md](friction.md) | Authoring and simulation friction (HTH-1 to HTH-20) |

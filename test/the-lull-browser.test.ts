@@ -9,9 +9,9 @@ import { MonoBrowser } from './support/mono-browser';
 import type { MonoDriver } from './support/mono-driver';
 
 // The Lull as a player meets it in the browser: the march road into Sixways, the board by the pump, the Fold-stone,
-// the wait, and the valley below the Tump on its morning. Keeps screenshots in doc/adventures/the-lull/playtest when
+// the wait, and the valley below the Tump on its morning. Keeps screenshots in out/the-lull/playtest when
 // LULL_SHOTS is set. Opt in with KYRIE_BROWSER=1.
-const shots = process.env.LULL_SHOTS ? 'doc/adventures/the-lull/playtest' : '';
+const shots = process.env.LULL_SHOTS ? 'out/the-lull/playtest' : '';
 const act = async (d: MonoDriver, ...labels: string[]) => {
   for (const label of labels) {
     for (const part of label.split(' › ')) {

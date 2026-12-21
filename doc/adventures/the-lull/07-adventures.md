@@ -2,7 +2,8 @@
 
 Each is listed by its person, its place, what is unknown, the approaches built, the turn, how it can end, what it
 changes later, and how it was checked: **T** a test plays it (`test/the-lull.test.ts`, fixture named), **P** a
-transcript of it is in [playtest](playtest), **U** written and reachable but not driven by any test.
+transcript of it is in doc/adventures/the-lull/playtest (archived: docs-prune-2026-12-28), **U** written and reachable
+but not driven by any test.
 
 ### 1. The Bride-Gift (Abel Rooke and Wenna Spurling) — *comic, romantic; touches the climax*
 - **Place**: Rooke's yard (the chair under the sack); Spurling's chandlery; the Watching.

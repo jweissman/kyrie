@@ -1,13 +1,13 @@
 #!/usr/bin/env bun
 // Plays The Banns at Hessel's journeys (the step files in test/fixtures/hessel) by the labels a player sees, waits out
-// the Season, and writes each out as the page told it to doc/adventures/banns-at-hessel/playtest: the evidence its
+// the Season, and writes each out as the page told it to out/banns-at-hessel/playtest: the evidence its
 // editorial assessment quotes. Waits that tell nothing are counted, not repeated.
 import { writeFile, mkdir } from 'node:fs/promises';
 import { Journey } from '../src/session/journey';
 import { TranscriptWriter } from '../src/cli/transcript-writer';
 import { Hessel, build, alone as bard } from '../test/support/hessel';
 
-const out = 'doc/adventures/banns-at-hessel/playtest';
+const out = 'out/banns-at-hessel/playtest';
 const journeys: { file: string; title: string; who: string; campaign: string; seed: string; steps: string }[] = [
   { file: 'alone.md', title: 'Left Alone', who: 'Tamsin, a bard', campaign: bard, seed: 'h1', steps: 'alone' },
   { file: 'rooms.md', title: 'The Rooms', who: 'Tamsin, a bard', campaign: bard, seed: 'h1', steps: 'rooms' },

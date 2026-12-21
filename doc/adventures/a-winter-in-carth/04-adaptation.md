@@ -129,4 +129,5 @@ he leaves Gaunt free or put out and the company is with him. Fly is `Species dog
 Gate; the two principal approaches to the trial end to end; each ending; builds: a bard, a thief, a warrior, a ranger,
 a cleric, a commoner with no charisma or learning; keeping and resuming; replay from a seed; the generated world),
 `test/winter-in-carth-wander.test.ts` (seeded random offered play with invariants), `test/support/gaunt.ts`, fixtures
-in `test/fixtures/gaunt/`, and `scripts/winter-in-carth-transcripts.ts` writing `doc/adventures/a-winter-in-carth/playtest/`.
+in `test/fixtures/gaunt/`, and `scripts/winter-in-carth-transcripts.ts` writing
+`doc/adventures/a-winter-in-carth/playtest/ (archived: docs-prune-2026-12-28)`.

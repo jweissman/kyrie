@@ -1,7 +1,8 @@
 # A Winter in Carth: playtest evidence
 
 *Every journey here was played by the labels a player sees (`Journey.play`), from the Penitent's Cross, and the
-transcripts in [playtest/](playtest) are the pages as they were told, written by
+transcripts in doc/adventures/a-winter-in-carth/playtest (archived: docs-prune-2026-12-28) are the pages as they were
+told, written by
 `bun scripts/winter-in-carth-transcripts.ts`. The assertions are in the tests named.*
 
 ## The suites
@@ -20,16 +21,16 @@ All pass at the final commit.
 
 | Transcript | Build | Approach | Ending | Steps |
 |---|---|---|---|---|
-| [alone](playtest/alone.md) | bard | waits at the Cross and does nothing | Put Out | 83 |
-| [above](playtest/above.md) | bard | the Close | The Bearer (Thackray) | 174 |
-| [below](playtest/below.md) | thief | the Row | The Fast | 143 |
-| [flight](playtest/flight.md) | warrior | the Row and the lane | The Flight | 116 |
-| [bearer](playtest/bearer.md) | cleric | the Close, by its own body | The Bearer (the company), put out | 135 |
-| [dead](playtest/dead.md) | ranger | does nothing at Carth | Put Out, in a coffin | 95 |
-| [letter](playtest/letter.md) | bard | the letter of the vigil, then waits at the Fell Gate | Put Out | 106 |
-| [recant](playtest/recant.md) | bard | the masked Lady and the window | The Recantation | 122 |
-| [peg](playtest/peg.md) | bard | Annis's sister, the coin matched, Thackray told | Put Out | 111 |
-| [fold](playtest/fold.md) | bard | Hern taken to the fold on the way in; Joby told of his son | Put Out, to the fold | 124 |
+| alone (doc/adventures/a-winter-in-carth/playtest/alone.md (archived: docs-prune-2026-12-28)) | bard | waits at the Cross and does nothing | Put Out | 83 |
+| above (doc/adventures/a-winter-in-carth/playtest/above.md (archived: docs-prune-2026-12-28)) | bard | the Close | The Bearer (Thackray) | 174 |
+| below (doc/adventures/a-winter-in-carth/playtest/below.md (archived: docs-prune-2026-12-28)) | thief | the Row | The Fast | 143 |
+| flight (doc/adventures/a-winter-in-carth/playtest/flight.md (archived: docs-prune-2026-12-28)) | warrior | the Row and the lane | The Flight | 116 |
+| bearer (doc/adventures/a-winter-in-carth/playtest/bearer.md (archived: docs-prune-2026-12-28)) | cleric | the Close, by its own body | The Bearer (the company), put out | 135 |
+| dead (doc/adventures/a-winter-in-carth/playtest/dead.md (archived: docs-prune-2026-12-28)) | ranger | does nothing at Carth | Put Out, in a coffin | 95 |
+| letter (doc/adventures/a-winter-in-carth/playtest/letter.md (archived: docs-prune-2026-12-28)) | bard | the letter of the vigil, then waits at the Fell Gate | Put Out | 106 |
+| recant (doc/adventures/a-winter-in-carth/playtest/recant.md (archived: docs-prune-2026-12-28)) | bard | the masked Lady and the window | The Recantation | 122 |
+| peg (doc/adventures/a-winter-in-carth/playtest/peg.md (archived: docs-prune-2026-12-28)) | bard | Annis's sister, the coin matched, Thackray told | Put Out | 111 |
+| fold (doc/adventures/a-winter-in-carth/playtest/fold.md (archived: docs-prune-2026-12-28)) | bard | Hern taken to the fold on the way in; Joby told of his son | Put Out, to the fold | 124 |
 
 ## Exploration by offered choices
 

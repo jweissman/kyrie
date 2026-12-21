@@ -109,4 +109,4 @@ with their tests. Each design element is mapped to a mechanism and marked **dire
   resumed, replayed twice); the traveller entering from a generated world by its fiction.
 - `test/the-third-night-wander.test.ts`: seeded random offered-action play with invariants.
 - `scripts/third-night-transcripts.ts`: journeys written out as the page tells them, into
-  `doc/adventures/the-third-night/playtest/`.
+  `doc/adventures/the-third-night/playtest/ (archived: docs-prune-2026-12-28)`.

@@ -1,7 +1,8 @@
 # Gosse's Company — the final editorial revision
 
 *Stage 6: what was changed after the adventure was built, and why. Three sources fed it: the journeys (read as a player
-reads them, in [playtest/](playtest/)); the full test suite and the wander test; and an independent editorial read of
+reads them, in doc/adventures/gosses-company/playtest/ (archived: docs-prune-2026-12-28)); the full test suite and the
+wander test; and an independent editorial read of
 every authored line, commissioned for a view not anchored on the author's, which returned thirty-eight findings. Most
 were acted on; those that were not are listed at the end, with the reason.*
 
