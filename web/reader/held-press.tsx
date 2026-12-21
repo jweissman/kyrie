@@ -45,16 +45,17 @@ export class HeldPress {
     return { 'data-press': 'hold', ...holding ? { 'data-holding': true } : {},
       ...committed ? { 'data-committed': true, 'data-taken': true, 'aria-busy': true } : {},
       style: { '--hold': `${ms}ms` } as CSSProperties,
-      onPointerDown: (e: PointerEvent) => { if (e.button === 0) { m.down(e.clientX, e.clientY); } },
-      onPointerMove: (e: PointerEvent) => m.move(e.clientX, e.clientY),
-      onPointerUp: () => m.up(), onPointerCancel: () => m.cancel(), onPointerLeave: () => m.cancel(),
+      onPointerDown: (e: PointerEvent) => { if (e.button === 0) { m.down(e.clientX, e.clientY, e.pointerId); } },
+      onPointerMove: (e: PointerEvent) => m.move(e.clientX, e.clientY, e.pointerId),
+      onPointerUp: (e: PointerEvent) => m.up(e.pointerId), onPointerCancel: (e: PointerEvent) => m.leave(e.pointerId),
+      onPointerLeave: (e: PointerEvent) => m.leave(e.pointerId),
       onKeyDown: (e: KeyboardEvent) => {
         if (e.key !== 'Enter' && e.key !== ' ') { return; }
         e.preventDefault();
-        if (!e.repeat) { m.down(0, 0, true); }
+        if (!e.repeat) { m.down(0, 0, 'key'); }
       },
-      onKeyUp: (e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); m.up(); } },
-      onBlur: () => m.cancel(), onClick: () => m.clicked(),
+      onKeyUp: (e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); m.up('key'); } },
+      onBlur: () => m.blur(document.hasFocus()), onClick: () => m.clicked(),
       onContextMenu: (e: Event | { preventDefault: () => void }) => e.preventDefault() };
   }
 }

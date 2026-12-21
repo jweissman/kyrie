@@ -34,6 +34,19 @@ const make = () => {
 };
 
 describe('a held press', () => {
+  it('keeps a finger down across a change of focus and a different pointer leaving (OR-10336)', () => {
+    const { said, clock, m } = make();
+    m.down(10, 10, 7); clock.pass(66); m.blur(true);
+    m.move(70, 10, 1); m.leave(1); m.up(1); m.up('key'); clock.pass(584); m.up(7); m.clicked();
+    expect(said).toEqual(['fill', 'commit', 'take']);
+  });
+  it('cancels on keyboard blur, leaving the window or the initiating finger leaving', () => {
+    const { said, clock, m } = make();
+    m.down(0, 0, 'key'); m.blur(true); clock.pass(700);
+    m.down(10, 10, 7); m.blur(false); clock.pass(700);
+    m.down(10, 10, 7); m.leave(7); clock.pass(700);
+    expect(said).toEqual(['fill', 'empty', 'fill', 'empty', 'fill', 'empty']);
+  });
   it('reads at a tap and takes nothing', () => {
     const { said, clock, m } = make();
     m.down(10, 10); clock.pass(120); m.up(); m.clicked();
@@ -56,8 +69,8 @@ describe('a held press', () => {
   });
   it('is held alike by the keys: Enter let up early reads, held takes', () => {
     const { said, clock, m } = make();
-    m.down(0, 0, true); clock.pass(90); m.up();
-    m.down(0, 0, true); clock.pass(700); m.up();
+    m.down(0, 0, 'key'); clock.pass(90); m.up('key');
+    m.down(0, 0, 'key'); clock.pass(700); m.up('key');
     expect(said.filter(x => x === 'read' || x === 'take')).toEqual(['read', 'take']);
   });
   it('reads at a click with no press before it, and hears a press\'s own click once', () => {
