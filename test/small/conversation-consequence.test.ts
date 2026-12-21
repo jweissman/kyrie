@@ -50,6 +50,18 @@ describe('conversations that open a consequential answer', () => {
     expect(t.journey.holds('acquainted', 'keeper', 'party')).toBe(true);
     expect(t.journey.offers('Ask Nell again about the weather')).toBe(true);
   });
+  it('lets the site keeper repeat directions after the first question, until the company arrives', async () => {
+    const t = await Tiny.start(`${hall}
+      Place mill "the mill" is room at 1, 0 outdoors.
+      Topic mill_asked with keeper "Ask Nell about the mill" when true once only { Says "'North.'". }
+      Topic mill_asked_again with keeper "Ask Nell the way again" when done(mill_asked) and not been(party, mill) {
+        Says "'North.'".
+      }`, { horizon: [] });
+    expect(t.journey.offers('Ask Nell the way again')).toBe(false);
+    await t.perform('t__mill_asked');
+    expect(t.journey.offers('Ask Nell the way again')).toBe(true);
+    expect(t.journey.offers('Ask Nell about the mill')).toBe(false);
+  });
   it('counts a failed attempt when spending the try opens another course of action', async () => {
     const t = await Tiny.start(`
       Place hall "the hall" is room at 0, 0 outdoors.

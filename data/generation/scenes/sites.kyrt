@@ -26,7 +26,7 @@
     Says {!says}.
     On discuss { Assert knows(actor, {id}_named).{!also} }
   }
-  Topic {id}_asked_again with {keeper} {!again} when said_{id}_asked() and not been(party, {id}) {
+  Topic {id}_asked_again with {keeper} {!again} when done({id}_asked) and not been(party, {id}) {
     Says {!says}.
   }
 --- leads
