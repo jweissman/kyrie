@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'bun:test';
-import { readFileSync } from 'node:fs';
 import { CompanyPortraits } from '../src/paintings/company-portraits';
 
 // The company's portraits as cut from their sheets (scripts/pc-portraits.py, data/paintings/pcs.json): each a square
@@ -9,8 +8,9 @@ import { CompanyPortraits } from '../src/paintings/company-portraits';
 // and birdfolk where the frame's arches were in the way, and the map drew it in half as close again.
 class Sizes {
   // A WebP's width and height, lossy, lossless or extended.
-  static webp(path: string): [number, number] {
-    const b = readFileSync(path), kind = b.toString('ascii', 12, 16);
+  static async webp(path: string): Promise<[number, number]> {
+    const b = Buffer.from(await Bun.file(path).slice(0, 30).arrayBuffer());
+    const kind = b.toString('ascii', 12, 16);
     if (kind === 'VP8 ') { return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff]; }
     if (kind === 'VP8L') {
       const bits = b.readUInt32LE(21);
@@ -23,12 +23,15 @@ class Sizes {
 describe('the cut of the company\'s portraits', () => {
   const all = CompanyPortraits.all;
   // Within its sheet: test/portrait-sheets-images, which reads the sheets in assets/pcs (CI's images job).
-  it('cuts each a square, and writes its copies at the sizes the page shows', () => {
-    for (const p of all) {
-      const [x0, y0, x1, y1] = p.crop as [number, number, number, number];
-      expect([p.id, x1 - x0 === y1 - y0, x0 >= 0 && y0 >= 0]).toEqual([p.id, true, true]);
-      expect([p.id, Sizes.webp(`web/reader/${p.file}`), Sizes.webp(`web/reader/${p.medium}`)])
-        .toEqual([p.id, [160, 160], [320, 320]]);
+  it('cuts each a square, and writes its copies at the sizes the page shows', async () => {
+    // Keep a bounded number of header reads in flight on a cold checkout.
+    for (let i = 0; i < all.length; i += 16) {
+      await Promise.all(all.slice(i, i + 16).map(async p => {
+        const [x0, y0, x1, y1] = p.crop as [number, number, number, number];
+        expect([p.id, x1 - x0 === y1 - y0, x0 >= 0 && y0 >= 0]).toEqual([p.id, true, true]);
+        const sizes = await Promise.all([p.file, p.medium].map(path => Sizes.webp(`web/reader/${path}`)));
+        expect([p.id, ...sizes]).toEqual([p.id, [160, 160], [320, 320]]);
+      }));
     }
   });
   it('keeps the face near the middle across, a quarter of the square or more over it, under half beneath', () => {
