@@ -67,8 +67,11 @@ Feature: Generation and tables
     Wanted: Deem's lookupUnique ignores the seed (node_modules/deem/src/Template.ts: no randomFunc passed, so
       Math.random): used only by the Orsino registry's sources today, not by world generation, but any template that
       uses it is not deterministic (the KX-01 experiment, 19 November)
-    Status: open (19 Nov)
-    How: to be fixed in Deem itself, randomFunc passed as select does
+    Status: closed (28 Dec, deem-seed-1228): fixed in Deem itself (12cebde), the runtime's seeded stream passed as
+      lookup and select pass it; Kyrie's pin moved to it
+    Spec: test/small/deem-unique-seed.test.ts
+    In: Deem's unique draws
+    Test: draws the same unique names from the same seed
     When: M22, lead
 
   @KX-04 @P2 @direction

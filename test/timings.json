@@ -1494,6 +1494,7 @@
     "test/small/declared-verbs.test.ts": 1062,
     "test/small/deed-and-note.test.ts": 828,
     "test/small/deeds.test.ts": 525,
+    "test/small/deem-unique-seed.test.ts": 573,
     "test/small/deem-workbench.test.ts": 933,
     "test/small/deep-answers.test.ts": 371,
     "test/small/deep-beside.test.ts": 390,
