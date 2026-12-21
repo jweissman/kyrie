@@ -65,6 +65,11 @@ Counted per file, by the number of other files' story state it reads:
 
 A file is a coarse unit; a scene within a bound file may be detachable. The census below reads at the scene's grain.
 
+**Read again, the same day** ([story-shapes-findings.md](story-shapes-findings.md)): counted both ways (a file
+neither reads its siblings' state nor is read by them) and with Discoveries and scene flags as state, only 1–3% of
+adventure words are detachable as written; the median file shares 10–20 facts. The table above is the one-way count.
+Lifting is therefore mostly rebinding state as roles, and threads, one binding a story, are what make it cheap.
+
 ## Counting what dissolves
 
 As the owner rules, a table's prose is counted once, however often it is rolled, and recurring scenario prose does not
