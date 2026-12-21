@@ -47,6 +47,26 @@ describe('the counters here, drawn by a talk', () => {
       expect(QuestionAsked.drawn(t.session, talked).screen).toBe(talked.screen);
     })).toBe(0);
   });
+  it('leads with taking leave when a trader has only old answers and nothing useful to trade', async () => {
+    const site = probe.replace('Goal false.', 'Topic yard_news with dace "Ask Dace about the yard" when true { '
+      + 'Says "The yard is quiet." again "Still quiet.". } Goal false.');
+    const t = await Tiny.start(site, { horizon: ['services'] });
+    const dace = t.screen.people.find(p => p.id.endsWith('__dace'))!.id;
+    await Played.perform(t.session, `talk_to(${dace})`);
+    const first = asked(t).question.talk!;
+    const news = first.rows.find(r => r.command?.endsWith('__yard_news'))!;
+    await Played.perform(t.session, news.command!);
+    const done = asked(t).question.talk!;
+    expect(done.trades).toBe(true);
+    expect(done.rows[0]?.command).toBe(done.talk.leave.command);
+    const commands = [];
+    for (let n = 1; n < done.page.of; n++) {
+      await Played.perform(t.session, `focus:page:${n}`);
+      commands.push(...asked(t).question.talk!.rows.map(r => r.command));
+    }
+    expect(commands).toContain('focus:trade:on');
+    expect(commands).toContain(`${news.command}_again`);
+  });
   it('are held by the oracle to the counters read whole, and a kept counter not the whole is caught', async () => {
     const t = await start();
     const halm = t.screen.people.find(p => /Halm/.test(p.name))!.id;
