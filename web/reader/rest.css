@@ -620,8 +620,9 @@
 .shell.scene-full .world-page.scale-scene .world-body > .focus.focus { background: var(--ground); border: 0;
   backdrop-filter: none; box-shadow: none; }
 .shell.scene-full .world-page.scale-scene .focus :is(.told-col, .glance) p { text-shadow: none; }
-.shell.scene-full .world-page.scale-scene .surface .portraits .portrait .pn { padding: 1px 5px; background: var(--ground);
-  text-shadow: none; }
+/* Cover the full text box over pale skies, keeping the face and name in place (OR-10338). */
+.shell.scene-full .world-page.scale-scene .surface .portraits .portrait .pn { padding: 3px 5px; margin-block: -2px;
+  background: var(--ground); text-shadow: none; }
 .shell.scene-full .scene-rail { background: var(--ground); backdrop-filter: none; }
 /* A conversation's words and the book's leaf, held up over the place, on the same solid ground. */
 .shell.scene-full .talk .dialogue, .shell.scene-full .book-frame { background: var(--ground); backdrop-filter: none; }
