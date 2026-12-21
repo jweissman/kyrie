@@ -1,6 +1,5 @@
 Module standing "An aristocrat" {
-  // A house's name and its coin, and its debt
-  // (doc/design/direction-2026-11-29-standing.md (archived: docs-prune-2026-12-28)). The town's three know the
+  // A house's name and its coin, and its debt (doc/design/direction-2026-11-29-standing.md (archived: docs-prune-2026-12-28)). The town's three know the
   // house from the first (said by a rule, since they are the region's). On the fifth day the creditor's man comes:
   // met, the purse pays it; unmet, the house's name is lost and the life is a commoner's from that evening.
   Entity party: group "You".

@@ -6,8 +6,7 @@ Module hole "Hiding from the army" {
   Place road "the road" is room.
   Entity fellow: group "your fellow".
 
-  // What it is, in the order a life meets it
-  // (doc/design/direction-2026-11-28-openings.md (archived: docs-prune-2026-12-28)): the dark, heard and felt
+  // What it is, in the order a life meets it (doc/design/direction-2026-11-28-openings.md (archived: docs-prune-2026-12-28)): the dark, heard and felt
   // under the hurdle; then by the light through its gap, five things in one hole in the ground, one for each promise:
   // the dog (to fight), the crock (to take), the names on the post (to read), the hurdle (the way out) and the
   // standard (strange); the drummer beside you; the creep the dog came in by, out into the burned farm; and the chain:

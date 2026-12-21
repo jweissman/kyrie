@@ -1,8 +1,7 @@
 Module calamy "A Parliament of Books" {
   Description "What the company makes of Calamy, by what it is: the bard at the tide-table and the skipping rope and the Roll, the thief in the back stacks, the ranger on the flats, the cleric at the Lamp; and at the Kindling, the one who holds a crowd.".
 
-  // Voices keyed by calling (doc/imbar/11-technical-report.md (archived: docs-prune-2026-12-28) 11.6). Said once, by
-  // whoever the company has of the calling.
+  // Voices keyed by calling (doc/imbar/11-technical-report.md (archived: docs-prune-2026-12-28) 11.6). Said once, by whoever the company has of the calling.
   Relation heardRoll(group).
   Relation heardLocks(group).
 

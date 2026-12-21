@@ -1,5 +1,4 @@
-// Act Three at Lowlight, played by the labels a player sees
-// (doc/design/direction-2026-12-01-authoring.md (archived: docs-prune-2026-12-28), "Specs that
+// Act Three at Lowlight, played by the labels a player sees (doc/design/direction-2026-12-01-authoring.md (archived: docs-prune-2026-12-28), "Specs that
 // belong to their adventure"): one night in thirty-one years the sea leaves the Pellmouth Flats and a drowned theatre
 // stands open until the Bore comes back. The masks are dealt from the seed: under the seed lowlight the Sea's mask will
 // not let its wearer lie (virtue 3) and the Fool's breathes water (virtue 4). Its walks are specs/walks.json. Ported
