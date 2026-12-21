@@ -19,8 +19,6 @@ export class EngineWordFamilies {
       + 'paragraphs and whether to keep a whole passage (OR-5203)' },
     'row-by-label': { class: 'semantic', why: 'SceneModel decides whether to keep the addressee in a short '
       + 'label by matching the words of the choice.' },
-    'lines-by-words': { class: 'semantic', why: 'narration\'s lines picked, kept or left out by their words (You '
-      + 'witness, You arrive at, time passes): OR-5203\'s, the lines carried as objects with their events' },
     'name-in-words': { class: 'semantic', why: 'whether words name someone, by a name found in them (Acquainted, '
       + 'GroundRules, Telling): wants the line\'s subjects carried with it' },
     'articles': { class: 'formatting', why: 'an article, a/an, a case or a possessive chosen for a name: grammar' },
@@ -50,7 +48,6 @@ export class EngineWordFamilies {
     ['src/presentation/led-again.ts', /\^go\\\(/, 'act-by-spelling'],
     ['src/ui/news-fold.ts', /\/\^ask\\\(/, 'act-by-spelling'],
     ['src/presentation/acquainted.ts', /new RegExp/, 'name-in-words'],
-    ['src/presentation/action-feedback.ts', /You witness: /, 'lines-by-words'],
     ['src/presentation/affordances.ts', /startsWith\(`\$\{exit\}\/`\)/, 'row-ids'],
     ['src/presentation/affordances.ts', /'ward:'|'light:'|'mend:'/, 'requests'],
     ['src/presentation/affordances.ts', /startsWith\(`\$\{e\.id\}\/`\)/, 'row-ids'],
@@ -99,7 +96,6 @@ export class EngineWordFamilies {
     ['src/presentation/mechanics-text.ts', /'s\\s|\[aeiou\]/, 'articles'],
     ['src/presentation/moods.ts', /inn\\b|shrine/, 'kind-by-name'],
     ['src/presentation/narrator.ts', /__shut|includes\('__'\)/, 'kind-by-name'],
-    ['src/presentation/narrator.ts', /You arrive at /, 'lines-by-words'],
     ['src/presentation/offer.ts', /travel:|follow:/, 'requests'],
     ['src/presentation/out-of.ts', / out of /, 'shaping'],
     ['src/presentation/outcome.ts', /ModuleWriter\.call/, 'world-query'],
@@ -131,7 +127,6 @@ export class EngineWordFamilies {
     ['src/presentation/undertakings.ts', /__`\)|standing__|origin__/, 'kind-by-name'],
     ['src/presentation/waits.ts', /ModuleWriter\.call/, 'world-query'],
     ['src/presentation/worded.ts', /\\p\{L\}/, 'word-review'],
-    ['src/presentation/words.ts', /time\|a while\|an hour/, 'lines-by-words'],
     ['src/presentation/words.ts', /\.(exec|test)\((label|said)\)/, 'shaping'],
     ['src/narrative/band-names.ts', /\(the\|a\|an\)/, 'articles'],
     ['src/narrative/band-names.ts', /\\d\+\$/, 'kind-by-name'],

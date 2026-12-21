@@ -29,7 +29,8 @@ type Observed = NonNullable<Campaign['module']['observations']>[number];
 // Taught: what an act taught as it was seen; credit, whose knowledge made it out (FeedbackSights.credit).
 // parted: of a line of the fight's own telling told with the harm it did apart from the blow, what the flow says and
 // what the log keeps (CombatTelling: Typed's parted).
-export type FeedbackLine = Tidied & { rolled?: true };
+// witnessed keeps the chronicle's original words beside the labelled feedback shown in isolation.
+export type FeedbackLine = Tidied & { rolled?: true; witnessed?: string };
 type Told = { text: string; turning?: true; parted?: { told: string; logged: string } };
 type Taught = { id: string; text: string; credit?: true };
 // How a fight's lines are made: who is named how, whether it is a fight, and, of a command of several fights, their
@@ -41,8 +42,10 @@ type At = { names: Parameters<typeof CombatPresenter.format>[1]; fight: boolean;
 // fields where it is made, never written as words and read back).
 export interface Tally { name: string; from: number; to: number }
 export interface ActionFeedback {
-  // immediate: what happened at once, each line with what it is as it was made (FeedbackLine).
-  attempt: string; result: string; resources: Tally[]; time: string; immediate: FeedbackLine[]; discoveries: string[];
+  // A plain arrival is already told by the destination. An authored result can begin the same way.
+  attempt: string; result: string; fallback?: 'arrival' | 'wait';
+  // immediate keeps each line with what it was when made.
+  resources: Tally[]; time: string; immediate: FeedbackLine[]; discoveries: string[];
   observations: string[]; available: string[]; unavailable: string[]; events: string[];
   // Of the observations, each one's part of a view from up high, where it is one (its observation's ObservationView,
   // or whose knowledge made it out), in step with them; given only where one is (OR-5204).
@@ -404,7 +407,7 @@ export class ActionFeedbackView {
     // The fight's own lines (its page's, or the runner's turns) are given as it said them: each the line made of its
     // event where the act made one so (what it is goes with it), else as said.
     return { ...feedback, immediate: [...told.map(t => ActionFeedbackView.made(feedback, t)),
-      ...feedback.immediate.filter(l => l.text.startsWith('You witness: ') || lapsed.has(l.text) || keep.includes(l.text))],
+      ...feedback.immediate.filter(l => l.witnessed !== undefined || lapsed.has(l.text) || keep.includes(l.text))],
     events: feedback.events.filter(t => !said.has(t)), ...FeedbackSights.unsaid(feedback, said) };
   }
   // A line of the fight's own telling not made of one event is an exchange of it (from its action), a turning point
@@ -448,15 +451,13 @@ export class ActionFeedbackView {
     // A wait's first light or dark is told as the voice tables told it this time (see Days).
     // And an answer given again word for word, as given again (see Answers).
     const response = split ? undefined : Days.told(event) ?? Answers.told(event) ?? event.response;
-    const result = response ? `${response}${nothing}` : battleResult ?? (event.result === 'failure' ? 'Your attempt did not succeed.' :
-      unsaid.length ? unsaid.map(k => k.text).join(' ') :
-        before.location?.id !== after.location?.id ? `You arrive at ${after.location?.name}.` :
-          combat.length ? '' :
-            action.schema === 'wait' ? 'Time passes.' :
-              changed[0] ? FictionalTime.prose(changed[0].text)
-                // What happened is told by what came of it, when something did; otherwise the act said is enough
-                // (the Story read "You carry out the action." under every greeting).
-                : '');
+    const answered = response ? `${response}${nothing}` : battleResult ?? (event.result === 'failure'
+      ? 'Your attempt did not succeed.' : unsaid.length ? unsaid.map(k => k.text).join(' ') : undefined);
+    const fallback = answered !== undefined ? undefined : before.location?.id !== after.location?.id ? 'arrival'
+      : !combat.length && action.schema === 'wait' ? 'wait' : undefined;
+    // Otherwise the change tells what happened, or the act said is enough.
+    const result = answered ?? (fallback === 'arrival' ? `You arrive at ${after.location?.name}.` :
+      fallback === 'wait' ? 'Time passes.' : !combat.length && changed[0] ? FictionalTime.prose(changed[0].text) : '');
     const resources = [...new Set([...(before.resources ?? []).map(r => r.id),
       ...(after.resources ?? []).map(r => r.id)])]
       .flatMap(id => {
@@ -468,10 +469,10 @@ export class ActionFeedbackView {
     // or offered to take up (OR-248): Eamon warns a lone mage of the quarry as he tells of it.
     const warned = Outmatched.warning(campaign, event, [...taken, ...arose.arisen]);
     return { resources, attempt: this.attempt(campaign, event, before),
-      result: FictionalTime.prose(warned ? `${result} ${warned}`.trim() : result),
+      result: FictionalTime.prose(warned ? `${result} ${warned}`.trim() : result), ...fallback && !warned ? { fallback } : {},
       time: this.time(before, { elapsed: event.elapsed, minutes: after.minutes }),
       immediate: [...combat, ...PlayerView.chronicle(campaign).filter(e => e.kind === 'npc'
-        && e.at > before.elapsed && e.at <= event.elapsed).map(e => ({ text: `You witness: ${e.text}` }))],
+        && e.at > before.elapsed && e.at <= event.elapsed).map(e => ({ text: `You witness: ${e.text}`, witnessed: e.text }))],
       ...this.ran(event, names), discoveries: learned.map(k => shown.get(k.id) ?? k.text),
       learned: learned.map(k => k.id), ...this.leads(campaign, learned, new Set(before.knowledge.map(k => k.id))),
       ...!response && battleResult ? { ended: true, ...this.downed(event, before, after), ...this.bout(event) } : {},

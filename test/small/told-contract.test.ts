@@ -7,6 +7,9 @@ import { FightBegun } from '../../src/presentation/fight-begun';
 import { PlayerView } from '../../src/presentation/player-view';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { ActionFeedbackView } from '../../src/presentation/action-feedback';
+import { TalkLines } from '../../src/frame/talk-lines';
+import type { Frame } from '../../src/creation/protocol';
+import { PlayTranscript } from '../../src/session/play-transcript';
 import { Narrator } from '../../src/presentation/narrator';
 import type { CampaignEvent } from '../../src/campaign/campaign';
 import type { Screen } from '../../src/presentation/screen-types';
@@ -34,6 +37,41 @@ const start = () => Tiny.start(yard, { horizon: ['belongings'], party });
 const act = (t: Tiny, pattern: RegExp) => t.journey.choices().find(x => pattern.test(x.command))!.command;
 
 describe('a change of note', () => {
+  it('omits the echo only for a wait told by the engine as passing time', async () => {
+    const t = await start(), c = t.campaign, before = PlayerView.observe(c);
+    const event = await Played.leg(t.session, 'wait'), screen = ScreenModel.build(c);
+    const feedback = ActionFeedbackView.read(c, event, before);
+    expect(feedback.fallback).toBe('wait');
+    const leaf = Narrator.leaf(c, screen, { event, feedback, moved: false });
+    const first = leaf.exchange!.lines[0]!;
+    expect(first.passageOfTime).toBe(true);
+    const echoes = (line: typeof first) => TalkLines.lines({ leaf: { exchange: { lines: [line] } } } as Frame,
+      { id: 'pause', label: 'Wait a while', tone: 'way' }, 'Wait a while').some(l => l.kind === 'you');
+    expect(echoes({ ...first, text: 'The bells toll.' })).toBe(false);
+    expect(echoes({ text: 'Time passes.', kind: 'speech' })).toBe(true);
+  });
+  it('omits the plain arrival but keeps authored consequences beginning the same way (OR-9547)', async () => {
+    const t = await start(), c = t.campaign, before = PlayerView.observe(c);
+    const event = await Played.leg(t.session, act(t, /^go\(/)), screen = ScreenModel.build(c);
+    const plain = ActionFeedbackView.read(c, event, before);
+    expect(plain.fallback).toBe('arrival');
+    const response = 'You arrive at the gate too late. The cart has gone.';
+    const authored = ActionFeedbackView.read(c, { ...event, response }, before);
+    expect(authored.fallback).toBeUndefined();
+    const lines = (feedback: typeof plain) => Narrator.leaf(c, screen, { event, feedback, moved: true })
+      .exchange?.lines.map(l => l.text) ?? [];
+    expect(lines({ ...plain, result: 'Here is the lane.' })).not.toContain('Here is the lane.');
+    expect(lines(authored)).toContain(response);
+    const witnessed = 'Tam drops the reins.', other = 'You witness: the seal is broken.';
+    const withNews = { ...plain, immediate: [{ text: 'At the gate: ' + witnessed, witnessed }, { text: other }] };
+    expect(ActionFeedbackView.fought(withNews).immediate).toEqual([withNews.immediate[0]!]);
+    expect(lines(withNews)).toEqual(expect.arrayContaining([witnessed, other]));
+    const step = { id: 0, said: 'Go', move: true, moved: true, place: 'lane', placeName: 'the lane', elapsed: event.elapsed };
+    const entry = PlayTranscript.entry(event, withNews, step);
+    expect(entry.lines).toEqual(expect.arrayContaining([witnessed, other]));
+    expect(entry.lines).not.toContain(plain.result);
+    expect(PlayTranscript.entry(event, authored, step).lines.join(' ')).toContain(response);
+  });
   it('is told by the line made from what covers it, never by words alike', async () => {
     const t = await start(), c = t.campaign, contract = new ToldContract();
     const from = c.history.length, snapshot = PlayerView.observe(c);
