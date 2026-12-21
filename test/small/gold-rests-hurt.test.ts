@@ -48,5 +48,16 @@ describe('the gold at low health, the way on into somewhere not yet been', () =>
     expect(t.gold.map(a => a.label)).toEqual(['To the inn']);
     expect(t.glance.need).toContain(AimHurt.said);
     expect(GoldBreach.of(t.campaign, t.glance, t.screen)).toBeUndefined();
+    await t.play('To the inn');
+    // Reaching the inn must keep the lead on the bed. The yard is already visited.
+    expect(GoldBreach.of(t.campaign, t.glance, t.screen)).toBeUndefined();
+    expect(t.gold[0]?.choice).toBe('t__keeper#talk');
+    const bed = t.gold[0]?.for;
+    expect(bed).toMatch(/^take_lodging\(/);
+    await t.perform(bed!);
+    expect(t.screen.party[0]!.hp).toBe(t.screen.party[0]!.maxHp);
+    expect(t.gold.map(a => a.label)).toEqual(['To the yard']);
+    await t.play('To the yard');
+    expect(t.gold.map(a => a.label)).toEqual(["To the barrow's mouth"]);
   }, 30000);
 });

@@ -23,7 +23,7 @@ const unled = (h: Awaited<ReturnType<typeof made>>) => h.log
 const begun = (h: Awaited<ReturnType<typeof made>>) => {
   expect(h.asked.filter(id => id === 'you' || id === 'perk')).toEqual([]);
   expect(h.callings).toEqual(['warrior', 'mage', 'thief', 'cleric', 'ranger', 'monk']);
-  expect(h.stair).not.toBeNull();
+  expect(h.stair, h.log.join('\n')).not.toBeNull();
   expect(h.stair!).toBeLessThanOrEqual(12);
   expect(h.standing).toBe(true);
   // The barrow is named as it is seen, never "the old dead" as a place one goes into (OR-2760).
