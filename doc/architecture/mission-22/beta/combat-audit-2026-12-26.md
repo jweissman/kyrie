@@ -194,3 +194,26 @@ OR-9341, a Second Wind back every fight.
 - **The first room survivable.** One wolf at the mine's mouth, not two: a first-level mage with Lambert met two and
   fell three times in four.
 - **No measure of the walks' outcomes.** It would hold the forecast's choosing. The budget measures the fights.
+
+## r5 · The millrace alone
+
+The two race rats now use the midden breed. Both the objective and the warning
+give their size. The fight is still a bout. The first dungeon tables are unchanged.
+
+| World gate | Reference bands costing under 10% | Oubliette alone | Median cost across all bands |
+| --- | ---: | ---: | ---: |
+| Main, job 156626036888 | 29% | 50% | 21% |
+| Millrace, job 156725553701 | 26% | 17% | 21% |
+
+The calling medians stayed at 10% for warriors, 32% for thieves and 26% for mages.
+The gate samples each fight with a hire. The first-hour walk instead meets the
+rats with Aled. On s0, Odo fell from 5 HP to 1 and Aled from 16 to 12. Gold led
+the mage to the shrine and then back out without the bed, repeatedly (OR-10347).
+After the fix Odo asked Samwise for the pallet and reached the stair on move
+12. Both runs kept the same combat and route limits. The gate now holds 26%.
+The result leaves the barrow's first level at 46% under a tenth and its second
+at 17%. OR-8129 remains open.
+
+I reviewed the 70 captures in run 50790371468 at 1280 and 390, including the
+millrace fight, escape and collecting the heap through More. Geometry and
+contrast checks passed, with no missed frames.
