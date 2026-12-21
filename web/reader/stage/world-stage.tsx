@@ -75,7 +75,7 @@ export class WorldStage {
           <section className="surface" aria-label="Where you are" {...PageFrame.slot('background')}>
             {overworld ? <WorldStage.Board app={app} screen={screen} chosen={focus} choose={pick} />
               : <><SceneSurface.View screen={screen} instruments={frame.leaf.instruments} />
-                {frame.leaf.glance && SceneRail.talking(app) && <WorldStage.Portraits app={app} draw={draw} />}
+                {frame.leaf.glance && !app.state.exploring && <WorldStage.Portraits app={app} draw={draw} />}
                 </>}
           </section>
           <aside className={`focus${panel ? ' scene-panel' : ''}`} aria-label={overworld ? 'On the map' : 'What you are attending to'}>
@@ -107,11 +107,13 @@ export class WorldStage {
   // Everyone is on the picture, the faces smaller the more there are (the owner's own play, 7 November: "+3" had
   // folded people into a second screen, the wagoner who owed two coin among them).
   static Portraits({ app, draw }: { app: ReaderApp; draw: Draw }) {
-    const { company, shown } = WorldStage.placed(app), many = company.length + shown.length;
+    // At rest keep the company in sight. Talk or a present danger brings everyone else into view too.
+    const { company, shown } = WorldStage.placed(app);
+    const faces = SceneRail.talking(app) ? [...company, ...shown] : company, many = faces.length;
     if (!many) { return null; }
     return (
       <ul className={`portraits${many > WorldStage.crowd ? ' crowd' : ''}`} aria-label="Who is here">
-        {[...company, ...shown].map(x => { const seen = WorldStage.seen(app, x); return <li key={x.id} data-subject={x.id}
+        {faces.map(x => { const seen = WorldStage.seen(app, x); return <li key={x.id} data-subject={x.id}
           className={`${x.kind}${x.danger ? ' danger' : ''}${seen?.tone === 'gold' ? ' led' : ''}`
             + `${x.stake ? ' stake' : ''}${x.owed ? ' owed' : ''}${seen?.tone ? ` toned tone-${seen.tone}` : ''}`}
           data-aspects={[...new Set(seen?.witnesses.flatMap(w => w.aspects))].join(' ') || undefined}>

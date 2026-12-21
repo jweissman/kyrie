@@ -57,17 +57,17 @@ export class SheetOpenings {
     ['cliff', 'Up the cliff path']] };
   static walkCoast(run: SheetRun): Promise<void> { return SheetOpenings.walk(run, SheetOpenings.coast); }
   // The contested opening as rebuilt (doc/design/oubliette-situation-2026-12-12.md): its first clicks, the pit in the
-  // dark and Wenna's whisper from the wet pen, three matches against the draught (the shelter a hold, the last a long
-  // press) and her flint, her plan through the bars when she is asked, the ruse on Kell (or the grate climbed to where
+  // dark and Wenna's whisper from the wet pen, three matches against the draught and her flint,
+  // her plan through the bars when she is asked, the ruse on Kell (or the grate climbed to where
   // he gets away), the
   // cellar: the gear, the rats fought, Aled's iron bar and Wenna levered out from under the race-grating (OR-7911,
   // OR-7921, OR-8322, OR-8733).
   static readonly oubliette: Opening = { id: 'oubliette', begun: { campaign: 'world', seed: 's0', origin: 'order', opening: 'oubliette',
     party: SheetOpenings.party }, steps: [
-    ['pit', 'The pit in the dark: three matches, the back to the draught held (a hold)'],
-    ['shelter', 'The back turned to the draught, held: the matches within reach'],
+    ['pit', 'The pit in the dark: three matches against the draught'],
+    ['shelter', 'The back turned to the draught: the matches within reach'],
     ['match', 'The first match: the draught snuffs it, the rider and Morrow overhead'],
-    ['second', 'The second match: Wenna in the dark; the last match held long (the long press)'],
+    ['second', 'The second match: Wenna in the dark; one match left'],
     ['flint', 'The last match: Wenna\'s flint through the bars, and Morrow\'s threat through the grate'],
     ['out', 'Wenna asked how to get out: her plan through the bars (OR-8721)'],
     ['bank', 'The fire banked, Wenna calling up to Kell, the ladder coming down'],
