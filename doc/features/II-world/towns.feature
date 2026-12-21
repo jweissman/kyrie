@@ -166,6 +166,11 @@ Feature: Towns and their frames
     In: World › The Wizard of the Wicks
     Test: is found by the wax under his door, and cleaning his waxworks gives the Wick, which lends augury
 
+  Scenario: A failed scrape sets the wax and the company can reheat it at the stove
+    Spec: test/features/pleasure/fog-in-the-first-town.pin.test.ts
+    In: World › The Wizard of the Wicks
+    Test: keeps the waxwork in the shop and lets the company reheat set wax after a failed scrape
+
   Scenario: The first town's unusual sites drawn from a repertoire, one of each kind by the world's seed (OR-8754)
     Spec: test/small/town-encounters-drawn.test.ts
     In: the first town's encounters, drawn
