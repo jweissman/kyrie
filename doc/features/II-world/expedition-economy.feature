@@ -21,6 +21,16 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       first return's purse 65 → 72, held 26–250 (poor at the start). The second trip's remainder is OR-7390
     When: M22-beta, World
 
+  Scenario: The next descent can bring out more
+    Spec: test/small/haggle.test.ts
+    In: saving for a second descent
+    Test: buys a ring that helps force a door and carry the spoils out
+
+  Scenario: Protection for a lightly armed delver
+    Spec: test/small/haggle.test.ts
+    In: saving for a second descent
+    Test: lets a thief improve protection without buying heavy armour
+
   @OR-7390 @P1 @requirement
   Scenario: A second expedition into the halls brings home more than it cost, as every calling
     Wanted: A second expedition into the halls brings home more than it cost, as every calling: the world gate's

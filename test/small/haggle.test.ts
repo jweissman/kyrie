@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { Journey } from '../../src/session/journey';
+import { Burden } from '../../src/rules/burden';
+import { Checks } from '../../src/rules/checks';
 import { Tiny } from '../support/tiny';
 
 // Haggling (the owner, 15 November: a skill check and a discount): one argument with a trader over everything on the
@@ -30,4 +32,36 @@ describe('haggling over a price', () => {
     await j.play(buy.label);
     expect(gold - j.measure('quantity', 'party', 'gold')).toBe(prices[0]!);
   }, 30000);
+});
+
+describe('saving for a second descent', () => {
+  it('lets a thief improve protection without buying heavy armour', async () => {
+    const t = await Tiny.start(`Place yard "the yard" is room. Company party "You" of 1 at yard.
+      Person nest "Nest" at yard { Role "an innkeeper". Peaceable. Pronouns she. Sells silvered_bracers for 80 coin from 1. }
+      Initially Set quantity(party, gold) to 80.`, { horizon: ['services'],
+      party: [{ name: 'Wenna', raceId: 'human', classId: 'thief' }] });
+    const protection = () => t.campaign.fighters[0]!.equipment.modifiers?.ac ?? 0;
+    const bare = protection();
+    await t.perform('buy_item(t__nest_silvered_bracers_1,t__member_party_1)');
+    expect(t.journey.measure('quantity', 'party', 'gold')).toBe(0);
+    expect(protection()).toBe(bare);
+    await t.journey.play('Pack › Silvered bracers › Equip');
+    expect(protection()).toBe(bare - 1);
+  });
+  it('buys a ring that helps force a door and carry the spoils out', async () => {
+    const t = await Tiny.start(`Place yard "the yard" is room. Company party "You" of 1 at yard.
+      Person nest "Nest" at yard { Role "an innkeeper". Peaceable. Pronouns she. Sells ring_of_strength for 150 coin from 1. }
+      Initially Set quantity(party, gold) to 150.`, { horizon: ['services'],
+      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
+    const strength = () => {
+      const c = t.campaign, hero = c.state.creatures.find(x => x.id === c.partyIds[0])!;
+      return [Burden.capacity(c.catalog, hero), Checks.total(c.catalog, hero, 'brawn')] as const;
+    };
+    const [load, force] = strength();
+    await t.journey.play('Buy a ring of strength — 150 coin');
+    expect(t.journey.measure('quantity', 'party', 'gold')).toBe(0);
+    expect(strength()).toEqual([load, force]);
+    await t.journey.play('Pack › A ring of strength › Equip');
+    expect(strength()).toEqual([load + 4, force + 1]);
+  });
 });

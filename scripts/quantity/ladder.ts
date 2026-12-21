@@ -13,7 +13,7 @@ import type { Trip } from './expeditions';
 // - Expeditions to a price: the first return whose purse holds it; past the last return, the purse's mean gain an
 //   expedition carried on (a purse that gains nothing never affords it: `never`).
 // - The company buys nothing dear on the way but what is worth saving for (the policy's purchases are a light, a
-//   ration, a firebomb and a pallet; and since OR-5443 the Company's old hand, 150): what it has saved at each return
+//   ration, a firebomb and a pallet; and since OR-5443 the Company's old hand, 300): what it has saved at each return
 //   is its purse and what it has spent on that, so that buying the thing the ladder is for is not read as not affording
 //   it (the hire had read the second rung as fourteen expeditions away, and the fifth expedition's take as -100).
 // Where it is read over several lives, each one's purses (each) beside the median the rungs are read from.

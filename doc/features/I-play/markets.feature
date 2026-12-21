@@ -206,8 +206,8 @@ Feature: Markets and prices
     In: something in the first town worth saving for
     Test: is saved for, bought, and changes the expedition after
     Status: closed (1 Dec, boredom2-1201): the Company's old hand, a cleric of the fourth rank, comes up to the board's
-      fire on the company's first return and says her price, 150 coin; she is taken on only once the purse holds it
-      (data/generation/town/notice.kyrt, returnveteran). On s0 the careful player saves to it by the fourth return,
+      fire on the company's first return. Her hire rose from 150 to 300 coin in r5. She waits until the purse holds it
+      (data/generation/town/notice.kyrt, returnveteran). In the original s0 reading at 150, the company saves for four trips,
       takes her on, and on the sixth trip fights the band it had gone round without her. The economy's flatness, held
       by scripts/economy-loop.json: 465 coin piled at the fifth return before, 315 after; 12% of the third to fifth
       trips' earnings spent before, 43% after (doc/design/economy-1201.md)
