@@ -529,7 +529,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: kyrie
-          ref: d0bf0b920b13a41c688644c46b2b196f32b136ad
+          ref: 51a30b3eefc194693be556500e9fc3c6e97755a6
           sparse-checkout: |
             /*
             !/assets/
