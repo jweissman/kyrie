@@ -113,11 +113,13 @@ export class ReferenceSettlement {
   static readonly dearer: [string, number, number][] = [['longbow', 30, 1], ['greatsword', 30, 1], ['scale', 40, 1],
     ['healing_potion', 40, 1], ['chainmail', 50, 1], ['banded', 60, 1], ['splint', 70, 1], ['plate', 100, 1]];
   // Trader 2's chest (OR-1124's ladder above the first rung): the SRD's wonders, come up out of the old places and
-  // bought by the house, one of each at the catalog's worth. The first rung's top (a cloak, a greater potion, a wand),
+  // bought by the house, one of each at the catalog's worth. The first rung's top (bracers to wand),
   // the second rung (300 to 1,200: a ring of protection to one of spell turning) and the long haul (a belt of giant
   // strength), each a few expeditions on from the last. The deep's own treasure stays rolled on its tables.
-  static readonly chest: [string, number, number][] = [['cloak_of_protection', 100, 1],
-    ['major_healing_potion', 120, 1], ['wand_of_magic_missile', 250, 1], ['ring_of_protection', 300, 1],
+  static readonly chest: [string, number, number][] = [['silvered_bracers', 80, 1],
+    ['cloak_of_protection', 100, 1], ['major_healing_potion', 120, 1],
+    // A second return can buy the strength to bring out a heavier load (OR-7390).
+    ['ring_of_strength', 150, 1], ['wand_of_magic_missile', 250, 1], ['ring_of_protection', 300, 1],
     ['wand_of_wonder', 500, 1], ['ring_of_regeneration', 800, 1], ['ring_of_spell_turning', 1200, 1],
     ['belt_of_giant_strength', 2500, 1]];
   // Trader 2's: what the country gives (the settlement's own trade's stock) and the woods' remedies.

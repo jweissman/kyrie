@@ -65,6 +65,8 @@ describe('the reference game\'s settlement', () => {
       expect([Canon.items[what]?.value, n]).toEqual([fee, 1]);
       expect(Canon.items[what]?.source?.orsino).toBeTruthy();
     }
+    expect(person(`${t}_innkeeper`)).toContain('Sells silvered_bracers for 80 coin from 1.');
+    expect(person(`${t}_innkeeper`)).toContain('Sells ring_of_strength for 150 coin from 1.');
     // Every rung of the ladder has a ware on it, each a few times the last's dearest.
     const wares = [...ReferenceSettlement.provisions, ...ReferenceSettlement.arms, ...ReferenceSettlement.dearer,
       ...ReferenceSettlement.remedies, ...ReferenceSettlement.chest];
