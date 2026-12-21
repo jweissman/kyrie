@@ -1,0 +1,12 @@
+{
+  "2026-12-24-careful-reader-v3-1": { "depth": "town" },
+  "2026-12-24-careful-reader-v3-2": { "depth": "town" },
+  "2026-12-25-careful-reader-v3-3": { "depth": "town" },
+  "2026-12-26-careful-reader-v3-4": { "depth": "town" },
+  "2026-12-26-careful-reader-v3-5": { "depth": "town", "families": [3,3,4] },
+  "2026-12-26-careful-reader-v3-6": { "depth": "town", "families": [1,2,2,2,5,2,1,4] },
+  "2026-12-26-careful-reader-v3-7": { "depth": "town", "families": [5,3,4,2,3,4,2] },
+  "2026-12-26-impatient-presser-v3-1": { "depth": "level 2", "families": [2,1,2,2,4,1,1,1,5,5,5,1,1] },
+  "2026-12-26-impatient-presser-v3-2": { "depth": "level 2", "families": [3,2,2,2,2,5,4,4,1,1,1,1,1,2] },
+  "2026-12-26-impatient-presser-v3-3": { "depth": "level 3", "families": [2,2,2,2,1,1,1,1,1,1,4,4,4,4,4,1,3,5,5,5,5,5,5] }
+}

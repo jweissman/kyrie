@@ -1,0 +1,107 @@
+# Log (impatient presser)
+- P1: WHO page "How do you present?" — skipped, pressed "Set out now". Got THE MILL AT THE FORD intro (a letter, she went to old workings above Grovewatch). Who am I? Never chose a character.
+- P2: Go on → Wenna "Wake up! Kell threw you down himself." At first only GAME was shown, no Go on; after a moment "Go on…" appeared (a wait).
+- P3: Oubliette under the mill, pitch dark. Wenna: Morrow hangs her father at noon; have I a light? Pressed the gold one, "Turn your back to the draught".
+- P4: Crouched, back to the grate. Now gold is "Strike a match, three left". Pressing it.
+- P5: Straw lit. Wenna behind grille in black water. Gold: "Ask Wenna how to get out".
+- P6: Wenna: lure Kell down with the key; "Bury the fire under the straw". Gold is "Take your leave". Taking it (impatient).
+- P7: Back in pit. Gold: "Bank the fire under the straw".
+- P8: Kell comes down ("since you threw him" – so I am a he, by default since I skipped). Gold: "Take Kell as he steps off the ladder".
+- P9: Kell bound. Wenna: find Father’s iron bar and get me out. Gold: "To the wheel-race cellar". Also "The compass: a companion, that way" (gold). Going up.
+- P10: Cellar, Aled Hale (the father?) roped to wheel-shaft. Gold: cut him loose.
+- P11: Aled freed. Lines pile up with no clear speaker: "I’ll stand with you." / "Six riders asleep in my barn. Cut that bell-rope." / ... / "For a while, then." – confusing who says what. Learned I am "Tam" from the gold row "Gather up what lies here, for Tam". Pressing it.
+- P12: Gear gathered (battleaxe, ring mail...). Rats appear. Gold: "Attack the race rats — Should be won". Attacking.
+- P13: Fight. Pressed "Attack with the battleaxe".
+- P14: Target pick, Rat 1 (3 in 4).
+- P15: Rat 1 down. Now I control Aled too. Attack with flail.
+- P16: Pressed Aled attack; no line said whether Aled hit or missed. Then two bites listed though only one rat is up. Round two, and it is Aled’s turn again (not Tam’s first?). Pressing attack again.
+- P17: Won, 22 xp. Go on.
+- P18: Take iron bar (gold).
+- P19: Lever up the race-grating (gold).
+- P20: Wenna free. Cut the bell-rope (gold).
+- P21: Rope cut. Gold first: Ask Wenna about Morrow.
+- P22: Morrow is a sell-sword paid by Myriil at the store. Up to the mill yard (gold, your aim).
+- P23: Yard. Morrow with axe. Gold: "Tell Morrow he has no right to the mill". Taking gold.
+- P24: Talked Morrow off; band rode away. +10 coin purse from Aled. Wenna: "I’m coming." Aim now: sister went into the old air shaft. Gold: To the old air shaft.
+- P25: At the air shaft. Search here (gold).
+- P26: Found sister’s cloak-pin. Collect it.
+- P27: Pin: "the heart. She went down for the heart of the vein." But "Into the old workings" row vanished, the menu now offers "Take up this aim — The old stones lie up the ride" (no gold). Confusing: she went DOWN, yet the way down is gone. Taking the aim.
+- P28: Aim taken; "Into the old workings" is back. Gold: To the fallen stones.
+- P29: Fallen stones. Compass says "a companion, that way" – is Wenna not with me? She said "I’m coming". Gold: Down to the stair.
+- P30: Stair, dark. "In the dark you can hear Laucian Siannodel close by." Who is that? Never met. Where is Wenna? Light torch (gold).
+- P31: "Tam lights your torch." (odd: Tam is me, "your"). Big hall, scorched adit. Wall of text, skimmed. No gold row now; first is "Resolve to bring the heart". Pressing.
+- P32: Aim set. Into the adit mouth (gold).
+- P33: Adit mouth, Wenna is with me after all. Wolves; "Should be won". Big caps line: "WHAT IS LEFT ... LIES PAST MORE THAN THE COMPANY CAN TAKE AS IT STANDS: MORE HANDS, OR MORE SEASONING, FIRST." Mixed message: told I should win, but also told I can’t go on. Attacking anyway.
+- P34: Fight with wolves. Using "Let Wenna fight this turn — T" to go fast.
+- P35-P41: Pressed T (auto-fight) seven times. Many misses (Sweeping Strike, Cleave miss). Once it was Tam’s turn twice in a row with no foe action between that I could tell. Won: 165 xp each. Fast enough with T.
+- P42: Go on. No gold row now. Still says the rest lies past more than the company can take. Pressing "To the adit" (deeper) anyway.
+- P43: The adit. "The goblins are here. A fight: a hard fight." but there is no Attack row, goblins marked "(not now)". What do I do about them? Gold: Look closely at the carved wall.
+- P44: A boss in the wall, looks like a trap switch; "Wedge the switch...: needs trapwork". Gold mark is on "Push the switch" – the gold invites me to press a trap? Pressing it (impatient).
+- P45: Set it off with the ten-foot pole — nice, safe. Goblins still listed, still "not now". Grab coins.
+- P46: +10 coin. Now a goblin row appears ("Ask the goblins to let you by"). Ignoring; gold: To the crossing.
+- P47: Crossing. Bats and "A blasting charge stands across the way". Odd offer: "Attack a blasting charge — Easily won: it is no match for you" – attacking an explosive? Took gold: To the old stope.
+- P48: Old stope. "Coins glint in a crack" but no row for the coins (only a bronze tally-board, green). Gold says "To the air shaft" while "To the shaft head — further in" sounds like the way to the heart. Collect the tally-board first (quick).
+- P49: Got tally-board; now a star-iron lump. Collect.
+- P50: Star-iron taken. Coins row finally appears. Gather.
+- P51: +7 coin (36). Three presses to empty one room, one item per press. Now gold: To the air shaft.
+- P52: Air shaft — gold led to a side room with loot, not toward the heart. Same exact sentence "Coins glint in a crack between two flagstones, a row of them, pushed in edgeways long ago." as the stope. Collect beads.
+- P53-54: beads, +16 coin (52). A "humming thing" trap row appeared only after I took the beads. Skipping it. Going "To the old stope — on toward the shaft head", then shaft head.
+- P55-56: Shaft head. Cage at bottom, wheel seized, "OR BY THE CHAIN, HAND OVER HAND" – but no chain row. Gold: To the ore pass. Taking star-iron first? No — impatient, gold.
+- P57: Ore pass, rats. Attack, then T through.
+- P58-P65: Pressed T eight times. Round eight: Tam 4/16, Wenna DOWN, one rat still up. "Should be won ... not unhurt" against barn rats, and I am nearly dead. Looking at Other for flight.
+- P66: Other: Defend/Wait/Flee. One rat left, so going back and attacking it myself.
+- P67-68: Back, attacked myself: rat fell. Won, but Tam 4/16, Wenna down. "Should be won" was badly optimistic for 4 barn rats. Letting the game fight (T) did much worse than my own presses felt.
+- P69: Tend Wenna (gold).
+- P70: Binding ate a ration but Wenna is still down, "needs a bed, or a healer". Gold now points back "To the shaft head" (deeper), with me at 4/16 and her down — odd. Gathering coins, then checking my character for a level.
+- P71-72: +11 coin (63). Character page: Human warrior level 1, 891/1000 to level 2. Torch: 10 minutes left! Near death. "Who they are — Spiritual" lists ten words ("droll, generous, sound, fair, inoffensive, intrepid, narrow, spiritual, humble, severe") – a pile, contradictory (generous/severe, humble/narrow). Long page to scroll on a phone.
+- P73-74: Back, then "Out to the market-place": it stopped me at the crossing, in the dark (torch out). Blasting charge "in 7 minutes will go off". The GOLD row is "Risk the humming thing — ... Tam has 4 left: it could kill." Gold pointing me at a trap that could kill me! Also the humming thing was at the air shaft before; now it's in my way here. Lighting the candle first.
+- P75: Candle lit. 6 minutes on the charge. Gold still the deadly humming thing. Pressing "To the adit — the way you came" to get out.
+- P76: Adit. Goblins "beyond you". Text bug: "you are hurt, A fight with them could be lost." (capital A mid-sentence). Press "Go on to the market-place".
+- P77: Market of Grovewatch in one press, good. Gold: To the shrine of Arawn (healing, I hope).
+- P78: Shrine. Talk to Dayereth (gold).
+- P79: Dayereth, priestess. "Ask for a dressing · 2 coin · 1h". Pressing.
+- P80: Healed to 16. Wenna only "comes round, with 1 HP. Wenna Hale recovers 1 hit point (1 of 13)" — said twice, and she barely helped. Leave and rest six hours.
+- P81-82: Took leave; "Rest six hours" is gone now (was there before I talked). Wenna 1/13 and no way to rest her. Aim waits: "more hands, or more seasoning". No gold row. Trying Arannis’s house for hands.
+- P83: Arannis knows I put down the rats. Says ask Thamior to go with you. Gold: "Ask whether he would come along" (which he? Thamior presumably, not named in row). Pressing.
+- P84: Thamior, elf bard pedlar, 6 HP, 6 coin. The stat block is dense ("armour class 2: 10, less 3 for the studded leather armor, 4 for Dexterity and 1 for what else they have") — I skimmed. He can cure light wounds! Hire, 6 coin.
+- P85: Thamior joins. Take leave, claim bounty (green).
+- P86-87: Claimed bounty: "Arannis counts the bounty out" — but how much is not said. Then she asks "YOUR ANSWER" with no question shown. She is a herb-wife; "Say you have come for herbs" for Wenna.
+- P88: She wants woundwort brought to her (an errand), no healing. Leave; gold "Set out for the old workings".
+- P89-90: Coin 61 → 59 after hiring (6) and bounty: so the bounty was about 4 coin? never said. Back at the adit mouth. "Cast Cure Light Wounds, by Thamior" – pressing for Wenna.
+- P91: Wenna to 7/13. To the adit (gold).
+- P92: Goblins: two forecasts of the same fight disagree side by side: "Attack — Should be won" vs "Ask to let you by — A hard fight: ... you could fall" (and one is "Tam reckons", the other "Wenna reckons"). Gold just walks past them: To the crossing.
+- P93: Crossing again; this time no countdown on the blasting charge and no humming thing; a new gold way "To the head of the winze — Something lies in wait in there." Going.
+- P94: Winze head, cave spiders. Gold: Down to the foot of the winze (past them).
+- P95: Foot of winze: a bear and a hollow-stalker. "The sturdy bear will not let you come any nearer." Yet gold "To the haulage way" just walks on. "The way back" is marked red now. Going on.
+- P96: Haulage way: a wall of warnings (rune, a thing to knock over, a lair), "It is Thamior’s lore that makes it out." said twice. Skimmed. Gather up what lies here (green) quickly.
+- P97: Got pyrite and star-iron. Gold: To the shaft bottom (rune in the way? It walked me over?).
+- P98: Found Gilbert Thorne, leg broken (the lost party Arannis spoke of). Rescue is "another aim"; gold goes on "To the ore bin". Impatient: gold.
+- P99: Ore bin: a mud "slump", no way on but to fight. Attack; then T.
+- P100-105: T six times; slump falls to a Cleave. (Wenna now shows 13/13 though she was 7 – healed when?) Fight goes on against the blasting charge ("countdown").
+- P106: Won, no wounds, 110 xp. "Tam uses Sweeping Strike on the blasting charge ... The blasting charge falls." – a bomb that falls to a sweep; silly. Go on.
+- P107: Ore bin clear. No gold row; no way on from here. I should be level 2 (1001/1000) but nothing said. Coins, then the lenses.
+- P108-109: +8 coin (67). "The lenses" just added Talk/Look/Wait/Search rows – not a hint toward my aim. Trying The compass.
+- P110: Pressed The compass: nothing visible happened except two rows (star-iron, market-place) vanished. Pressing again.
+- P111: Compass pressed again: toggles a row of icons, nothing tells me where to go. Shot 001: narration box clips its second line ("A rotted pouch lies empty under a" cut off). Going back to shaft bottom.
+- P112: Shaft bottom: gold now points back "To the haulage way" — I seem to be going round in a loop (haulage→shaft bottom→ore bin→dead end). Following gold.
+- P113: Haulage way, gold: "Break the rune’s lines". Pressing.
+- P114: Rune made safe by Thamior ("They hold together" then "made safe" – unclear if it worked, but it says safe). New way: To the Delvers’ hall (gold).
+- P115: Delvers’ hall. Rations went 1 → 0 with no word. Hound and rats. Gold: To the long haulage (may come at you).
+- P116: Beetles "will not let you come any nearer" — yet gold "To the sealed stair" walks on. The sealed stair is where Thorne’s party went.
+- P117: Sealed stair. "a large body moving, in no hurry" behind. Gold: Break the wall down.
+- P118: Broke the wall with Aled’s iron bar — satisfying use of an item. But Gilbert said "The others went on to the sealed stair" – yet it was walled up until I broke it. Where did they go? Down (gold).
+- P119: Third level. A jewel elemental blocks the aim. "A body of one element given shape and will." (which element? a jewel?) Attack row has no forecast this time. Attacking.
+- P120: First press only revealed the forecast: "you could fall. Choose it again to do it." Pressing again.
+- P121: Fight begins.
+- P122-137: Pressed T sixteen times. Six rounds; every single blow missed (Tam, Wenna, Thamior), the jewel elemental "unhurt". Tam 8/16, Wenna 3/13. Thamior "reckons you would likely beat it" — it was nothing like that. Game now says "Your blows barely bite it ... you could fall back." Fleeing.
+- P138: "Thamior tries to get away, and cannot." Flee is one person at a time? Flee with Tam.
+- P139: Tam got away, "You are clear of the fight" (the whole company, it seems). Go on.
+- P140: Back at sealed stair. "In the rotted pack: a minor potion of healing." — but no row to take it. Reading the wall (blue) for a hint about the elemental.
+- P141: The wall: "IT CANNOT BEAR THE NOON. THE PAYMASTER KEEPS NOON IN A JAR." A real clue! The paymaster’s strong-box was in the haulage way. Coins, then back there.
+- P142-143: +13 coin (80). Long haulage: "THE SACRED BEETLES STANDS IN YOUR AIM’S WAY" (grammar; and they are not in my aim’s way – my aim lies behind me, down the stair). Passing to the Delvers’ hall.
+- P144: Same "STANDS IN YOUR AIM’S WAY" said of the hound now too — every creature is "in my aim’s way". To the haulage way.
+- P145-146: Haulage way, strong-box: three stamps, hammer, pick, star. A puzzle. Impatient: "Pry at it with the bar".
+- P147: Bar finds no purchase. And it threw me out of the box view. Open it again, More…
+- P148-149: More… shows "Prise the strong-box open — 1h" and "Press down the stamp of the hammer". Trying hammer.
+- P150: Hammer first is wrong; "the order begins again" and the box view closes, so each guess costs three presses (Look, More…, stamp). Impatient: prise it open (1h).
+- P151-153: Prised it open: "The lid tears open, and what was inside is broken." The noon-jar, the one key to the elemental, is gone — speed punished, fairly I suppose, but the row never warned that prising breaks what is inside. Candle burnt out too. Stopping here.
