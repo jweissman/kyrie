@@ -112,6 +112,16 @@ describe('the first town’s troubles', () => {
     expect(led()).toBe(true);
   }, 240000);
 
+  it('recognises the different rates under the same seal away from home', async () => {
+    const j = await start('a1');
+    const led = () => Undertakings.held(j.campaign).some(a => a.id === r('s1_rooke_aim_seal'));
+    Placed.knows(j, r('s1_rec_b'));
+    expect(led()).toBe(false);
+    Placed.knows(j, r('s1_rec_c'));
+    expect(led()).toBe(true);
+    expect(Placed.holds(j, 'knows', 'party', r('s1_forged'))).toBe(false);
+  }, 240000);
+
   it('lets a company report the bailiff and wait it out, or buy her silence and be remembered for it', async () => {
     const j = await start();
     Placed.at(j, r('s1_green'));

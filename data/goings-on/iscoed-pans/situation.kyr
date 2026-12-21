@@ -139,8 +139,8 @@ Module pans "The cold pans" {
     Assert spoiled(party). Assert stale(cold).
   }
   Milestone m_fuelled "kept {trader}'s pans burning" worth 100 when fuelled(party).
-  Objective cold_aim when knows(party, cold) and not knows(party, boatman) and not fuelled(party) and not spoiled(party) toward ianto "Find out what has become of {trader}'s fuel boat at {fuelvillage}: the salt-pans at {town} go cold in three days without it.".
-  Objective cold_fetch when knows(party, boatman) and not fuelled(party) and not spoiled(party) and not carted(party) and not afloat(party) and not aground(party) and not holding(party, fuel_sack_kind) toward ianto by staithe "Bring {trader} fuel from Ianto's boat at {fuelvillage}: pole her down the cut, or carry two sacks.".
+  // Meeting Ianto explains the delay. The same errand still needs somebody to move the fuel.
+  Objective cold_aim when (knows(party, cold) or knows(party, boatman)) and not fuelled(party) and not spoiled(party) and not carted(party) and not afloat(party) and not aground(party) and not holding(party, fuel_sack_kind) toward ianto by staithe "Get fuel from Ianto's boat at {fuelvillage}: the salt-pans at {town} go cold in three days without it.".
   Objective cold_stranded when aground(party) and not holding(party, fuel_sack_kind) and not fuelled(party) and not spoiled(party) toward sacks by staithe "Take two sacks from the staithe. The boat is aground.".
   Objective cold_carry when holding(party, fuel_sack_kind) and not afloat(party) and not carted(party) and not fuelled(party) and not spoiled(party) toward trader by shop "Give {trader} the charcoal at the salt-house in {town}.".
   Objective cold_down when (afloat(party) or carted(party)) and not fuelled(party) and not spoiled(party) toward trader by shop "Bring the boat to {town} and tell {trader} at the salt-house who gets the fuel.".

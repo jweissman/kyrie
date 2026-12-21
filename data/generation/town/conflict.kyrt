@@ -35,7 +35,7 @@
     Found by searching {t}_manor_hall "A fresh entry in the steward's ledger. Four crowns a hearth for the road.".
   }
   Topic {t}_receipt_accounts with {t}_manor_steward "Ask about the four crowns for the road" when knows(actor, {t}_road_accounts) and not {t}_rooke_end(party) and not knows(party, {t}_rec_a) once {
-    Says "'She marked three leaves with that seal.' The steward shows you the receipt. A wheel in lead, without a wing.".
+    Says "The steward shows you a wheel in lead. 'No wing, unlike our grant.'".
     On discuss { Assert knows(actor, {t}_rec_a). }
   }
 --- receipt post 2
@@ -44,22 +44,22 @@
     State read "RECEIVED OF THE FOLK OF {townup}, FOR THE KEEPING OF THE ROAD, FOUR CROWNS A HEARTH, BY THE OFFICE OF THE ROAD. The seal: a wheel, in lead. Only a wheel.".
     Change read "Read the dues-receipt on the post" from nailed to read.
   }
-  Observe {t}_receipt_a_learned at {t}_green of {t}_receipt_a as reading when state({t}_receipt_a, read) "A wheel; no wing." teaches {t}_rec_a.
+  Observe {t}_receipt_a_learned at {t}_green of {t}_receipt_a as reading when state({t}_receipt_a, read) "A wheel without the wing on the Hall's grant." teaches {t}_rec_a.
 --- receipts
   Entity {t}_rec_a: fact "A dues-receipt at {town} is sealed with a wheel and no wing.".
   Thing {t}_receipt_b "the dues-receipt on the lintel" at {b}_green {
-    State nailed "A strip of vellum is pinned to the lintel of the inn at {bname}, with a lead seal in wax.".
+    State nailed "A lead seal pins the receipt to the lintel.".
     State read "RECEIVED OF THE FOLK OF {bnameup}, FOR THE KEEPING OF THE ROAD, FOUR CROWNS A HEARTH, BY THE OFFICE OF THE ROAD. A wheel in lead, and no wing.".
     Change read "Read the dues-receipt on the lintel" from nailed to read.
   }
-  Observe {t}_receipt_b_learned at {b}_green of {t}_receipt_b as reading when state({t}_receipt_b, read) "The same wheel." teaches {t}_rec_b.
+  Observe {t}_receipt_b_learned at {b}_green of {t}_receipt_b as reading when state({t}_receipt_b, read) "A plain wheel in lead." teaches {t}_rec_b.
   Entity {t}_rec_b: fact "A dues-receipt at {bname} is sealed with a wheel and no wing.".
   Thing {t}_receipt_c "the dues-receipt in the window" at {c}_green {
-    State nailed "A strip of vellum is pasted in the window of the inn at {cname}, with a lead seal in wax.".
+    State nailed "A sealed receipt curls in the inn window.".
     State read "RECEIVED OF THE FOLK OF {cnameup}, FOR THE KEEPING OF THE ROAD, THREE CROWNS A HEARTH (A HAMLET'S RATE), BY THE OFFICE OF THE ROAD. A wheel in lead, and no wing.".
     Change read "Read the dues-receipt in the window" from nailed to read.
   }
-  Observe {t}_receipt_c_learned at {c}_green of {t}_receipt_c as reading when state({t}_receipt_c, read) "The same again." teaches {t}_rec_c.
+  Observe {t}_receipt_c_learned at {c}_green of {t}_receipt_c as reading when state({t}_receipt_c, read) "Three crowns under a plain wheel." teaches {t}_rec_c.
   Entity {t}_rec_c: fact "A dues-receipt at {cname} is sealed with a wheel and no wing.".
   // What proves it, at the Hall or, where there is one, the posting-house.
   Observe {t}_seal_proof_a at {t}_manor_muniments when state({t}_manor_deed, read) and knows(party, {t}_rec_a) "The grant of the road is sealed with a wheel *and a wing*. The receipts at {town} are a wheel only. The bailiff's seal is a copy of a copy, by someone who had never seen the first." teaches {t}_forged.
@@ -87,7 +87,10 @@
     Says "'Half,' says Maudlin Rooke, and looks at you as at a good coin. 'Twenty now, and a share each quarter. I shall remember you, and so will my men.'".
     On discuss { Assert {t}_rooke_bought(party). Give 20 gold to actor. }
   }
-  Objective {t}_rooke_aim_seal when (knows(party, {t}_rec_a) or knows(party, {t}_rec_b) or knows(party, {t}_rec_c)) and not knows(party, {t}_forged) and not {t}_rooke_end(party) toward {t}_manor_muniments "Hold the bailiff's receipt up against the seal on the Hall's old grant: a wheel, or a wheel with a wing.".
+  // At home the missing wing stands out. Away, suspect the mark after comparing the two rates
+  // or hearing Rooke vouch for the seal. Any receipt still proves the forgery against the grant.
+  Query {t}_dues_doubt(g: group) means knows(g, {t}_rec_a) or (knows(g, {t}_rec_b) and knows(g, {t}_rec_c)) or ({t}_rooke_asked(g) and (knows(g, {t}_rec_b) or knows(g, {t}_rec_c))).
+  Objective {t}_rooke_aim_seal when {t}_dues_doubt(party) and not knows(party, {t}_forged) and not {t}_rooke_end(party) toward {t}_manor_muniments "Hold the bailiff's receipt up against the seal on the Hall's old grant: a wheel, or a wheel with a wing.".
   Objective {t}_rooke_aim_act when knows(party, {t}_forged) and not {t}_rooke_end(party) toward {t}_reeve "The bailiff's seal is a forgery: tell {{t}_reeve}, or face her before the queue, or take her price.".
   Topic {t}_rooke_report with {t}_reeve "Tell {{t}_reeve} the bailiff's seal is a forgery" when knows(party, {t}_forged) and not {t}_rooke_reported(party) and not {t}_rooke_end(party) once {
     Says "{{t}_reeve} puts the receipt in his coat. 'I cannot raise the wardens on a seal, but the castellan's clerk can. It will take days, and once it is said to the right clerk it cannot be hidden.'".
