@@ -39,6 +39,11 @@ Feature: Spellcasting
     In: SRD mass cure spells
     Test: casts each mass cure on every ally and spends its correct slot
 
+  Scenario: Mass Heal restores each ally by caster level up to the SRD cap
+    Spec: test/effects.test.ts
+    In: SRD Mass Heal
+    Test: heals each ally by caster level up to 250, clears represented afflictions, and spends a ninth-level slot
+
   Scenario: a spell cast says what it does in the world's terms and does exactly that (casting-fiction)
     Wanted: a spell cast says what it does in the world's terms and does exactly that (casting-fiction)
     Toward: test/features/conflict/combat-and-stakes.pin.test.ts (Conflict › Spells and abilities with mechanics and

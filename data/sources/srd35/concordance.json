@@ -515,6 +515,12 @@
    "target": "the SRD's one creature per caster level; Kyr heals every ally in the encounter without a range or count limit",
    "duration": "the mass cure is instantaneous; its extracted row has no duration header"
   },
+    "mass_heal": {
+     "dice": "the SRD's ten hit points per caster level, capped at 250; the extracted Heal, Mass row does not carry its healing expression",
+     "target": "the SRD's one or more creatures within close range; Kyr heals every ally in the encounter",
+     "save": "harmless: Kyr applies the cure to willing company members; undead-specific harm is omitted",
+     "dc": "harmless: none is made by willing allies"
+    },
   "armor": {
    "school": "Orsino's abjuration, kept by the owner's word: the SRD's conjuration would move abjurers' and conjurers' draws (srd-proving-cases.md, case 22)",
    "duration": "the fight, twenty rounds, where the SRD's is an hour a level (srd-proving-cases.md, case 22)",

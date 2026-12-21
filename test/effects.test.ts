@@ -306,3 +306,31 @@ describe('SRD mass cure spells', () => {
     }
   });
 });
+
+describe('SRD Mass Heal', () => {
+  it('heals each ally by caster level up to 250, clears represented afflictions, and spends a ninth-level slot', () => {
+    for (const [level, amount] of [[20, 200], [30, 250]] as const) {
+      const scenario = Fixture.scenario('Defend.'), caster = scenario.combatants[0]!;
+      caster.level = level;
+      caster.abilities.push('mass_heal');
+      const slots = Array.from({ length: 9 }, (_, i) => Number(i === 8));
+      caster.maxSlots = [...slots]; caster.slots = [...slots];
+      caster.prepared = Array.from({ length: 9 }, (_, i) => i === 8 ? ['mass_heal'] : []);
+      caster.ready = caster.prepared.map(row => [...row]);
+      for (const fighter of scenario.combatants) { fighter.hp = 1; fighter.maxHp = 300; }
+      const company = scenario.combatants.filter(f => f.team === caster.team);
+      const ally = company.find(f => f.id !== caster.id)!;
+      ally.statuses.push({ id: 'poisoned', remaining: 5 }, { id: 'blessed', remaining: 5 });
+      const battle = new Battle(scenario, `mass-heal-${level}`);
+      const command = battle.legalCommands().find(c => c.ability === 'mass_heal');
+      expect(command).toBeDefined();
+      battle.step(command!);
+
+      const heals = battle.events.filter(e => e.type === 'heal');
+      expect(heals).toHaveLength(company.length);
+      expect(heals.every(e => e.type === 'heal' && e.amount === amount && company.some(f => f.id === e.target))).toBe(true);
+      expect(battle.state.combatants.find(f => f.id === ally.id)!.statuses.map(s => s.id)).toEqual(['blessed']);
+      expect(battle.state.combatants.find(f => f.id === caster.id)!.slots?.[8]).toBe(0);
+    }
+  });
+});

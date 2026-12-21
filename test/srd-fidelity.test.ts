@@ -37,6 +37,8 @@ describe('the SRD fidelity census', () => {
       .toMatchObject({ grade: 'E1', mapped: 'dispel_magic', missing: [] });
     expect(records.find(r => r.id === 'dispel-magic-greater')?.missing).toEqual(['effect.dispel.greater']);
     expect(records.find(r => r.id === 'antimagic-field')?.missing).toContain('effect.dispel.area');
+    expect(records.find(r => r.id === 'heal-mass'))
+      .toMatchObject({ grade: 'E2', mapped: 'mass_heal', missing: [] });
     expect(new Content('spell:fireball').generate('srd_spell_record', { id: 'fireball' }))
       .toMatchObject({ id: 'fireball', family: 'damage', mapped: 'fireball', grade: 'E3' });
     expect(new Content('spell:local-fireball').generate('local_spell_record', { id: 'fireball' }))
