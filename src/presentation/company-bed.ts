@@ -1,5 +1,4 @@
-import { PresenterNode } from './presenter-graph';
-import { DeclaredReads, type Predicate, type World, EntityIndex, Spatial, type Entity } from 'kyr-lang';
+import { EntityIndex, Spatial, type Entity } from 'kyr-lang';
 import { Knowing } from './knowing';
 import type { Campaign } from '../campaign/campaign';
 import { CompanyRecall } from './company-recall';
@@ -16,27 +15,12 @@ export class CompanyBed {
   // been: else the first town the company has been in (s0's first town has no well-post by that name).
   static home(campaign: Campaign, byId: Map<string, Entity> = EntityIndex.of(campaign.module.entities).byId,
     been = true): string | undefined {
-    for (const post of this.posts.of(campaign.world, campaign.playerActor ?? 'party')) {
+    for (const post of Knowing.postedLeads(campaign)) {
       const where = CompanyRecall.where(campaign, post), town = where && this.town(byId, where);
       if (town) { return town; }
     }
     return been ? [...VisitedPlaces.of(campaign, campaign.playerActor ?? 'party')]
       .map(id => this.town(byId, id)).find(Boolean) : undefined;
-  }
-  // Keep the declared posts while the same facts name their givers. The company's
-  // recollection of a post changes independently as it travels.
-  private static readonly posts = new PresenterNode<string, string[]>('posted leads', { read: CompanyBed.signs });
-  private static signs(this: void, world: World, actor: string): string[] {
-    const leads = new Set(DeclaredReads.optional(world, 'askedOf').map(r => r.args[0]!));
-    if (!leads.size) { return []; }
-    return (world.module.observations ?? []).flatMap(o => o.aspect === 'sign' && o.about
-      && CompanyBed.posted(o.when, leads, actor) ? [o.about] : []);
-  }
-  // The sign is up until the company knows the lead that names whom to ask.
-  private static posted(p: Predicate, leads: Set<string>, actor: string): boolean {
-    if (p.kind === 'and') { return this.posted(p.left, leads, actor) || this.posted(p.right, leads, actor); }
-    return p.kind === 'not' && p.value.kind === 'call' && p.value.name === 'knows'
-      && p.value.args[0] === actor && leads.has(p.value.args[1]!);
   }
   private static town(byId: Map<string, Entity>, id: string): string | undefined {
     return Spatial.ancestry(byId, id).find(e => e.space?.kind === 'settlement')?.id;

@@ -53,6 +53,7 @@ export interface GroupingContext {
   // The world as it is, by which a choice is reckoned as long as the clock will reckon it (ActionTime): a step through
   // a door is a minute, not ten.
   world?: World;
+  offTrail?: Knowing['offTrail'];
   news?: ReturnType<Knowing['news']>;
   // The kinds of thing its campaign knows (see ItemCatalog): what a ware is beside what is worn.
   catalog: ItemCatalog;
