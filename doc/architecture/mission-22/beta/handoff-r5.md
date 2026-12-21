@@ -24,6 +24,8 @@
 
 Running `bun scripts/planning-views.ts` on the tree at `7a8b7e109` again counted 11 live supported P0/P1 rows among 326 declared. Three conditions met, four structurally proved at the last exit reading. The nightly and branch experiments measure different revisions. [Nightly](https://github.com/jweissman/kyrie/actions/runs/50756729877) · [Rendered cold-play notes](cold/results)
 
+**Language and restore.** OR-10294 closed on the rebuild of all seven semantic record kinds from declaration inputs and installation bindings. OR-10218 is still open. The oubliette has source lines for 46 acts and eight incidents, including repeat questions. Its remaining end-to-end obligations are in [the authored-patterns feature](../../../features/V-language/authored-patterns.feature). OR-9547's census still counts 30 reads of meaning from words, one in speech. [Census](engine-word-reads.md)
+
 ## Where to resume
 
 First check the landing records below against current main. Then revisit the last six cold rounds with the careful reader and impatient presser on the same build. Record failures per hundred presses, depth reached, and clarity and desire to continue where the basic elements hold. Use the flight recorder for the iPad hang. Keep the supported slice and its ratchets intact.
@@ -51,3 +53,8 @@ This checkpoint starts at green main `7a8b7e109`. The landing script rebases com
 **The last gameplay batch.** `r5-ford-and-bounty` at `1a81dc8a8` contains two independent changes. OR-10090 gives the ford distinct outward and return rules. With the old script, KnownWays returned cellar → yard → road while Morrow held the gate. The regression now proves that route closed, lawful entry from town possible, entry under a ban refused, and both directions restored after the mill is free. OR-10303 gives the keeper a record of the standing bounty actually paid. On four coin owed, the test sees four in both the purse and the line for a member, or eight in both for a warden. The sum is preserved in the command history. Both branches passed check:fast. Their local full-small runs hit the same forecast-yard wall-clock timeout under concurrent load. [Full CI](https://github.com/jweissman/kyrie/actions/runs/50902300775) · [Oubliette sheets](https://github.com/jweissman/kyrie/actions/runs/50902306421)
 
 **Delivery baseline.** Main's last scheduled nightly was red before these branches. Check WebKit's first hour, the two browser shards and quantity's second-return purchasing measure. Do not mark those repaired based on a green branch suite. The iPad reproduction and an independent rendered verdict remain outstanding.
+
+
+**Other checkout residue.** `r5-prelude` at `7bfe0b808` preserves an earlier prepared-title parse deferral experiment. Its focused engine-prebuilt cases passed but lint failed, and no browser improvement was measured. Compare against today's worker before reusing it. The old `r5-wick` checkout's shorter match line already appears on main. The two files in `r5-lamp-photos` were the failing-before controls for the identity tests. Neither checkout needs a landing.
+
+The final batch's [opening sheets](https://github.com/jweissman/kyrie/actions/runs/50902306421) reached all 26 frames at 1280 and 390 with zero contrast failures. The walk stops in the cellar. The directional ford and the standing-bounty receipt are covered by the engine regressions.
