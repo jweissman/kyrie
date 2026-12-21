@@ -93,6 +93,7 @@ class Yard {
     for (let n = 1; n <= 40 && said && journey.session.campaign.running && !done(); n++) {
       const id = said.led?.[0] ?? Yard.rows(said)[0]?.id;
       if (!id) { break; }
+      console.log("R5STEP", n, id, JSON.stringify(said.led), JSON.stringify(said.going));
       said = await Yard.ask(runner, JSON.stringify({ act: id }));
       if (said?.moment === 'fight') { at.fight ??= n; }
       while (said?.moment === 'fight') { said = await Yard.ask(runner, '{"act":"fight:through"}'); }
@@ -240,6 +241,7 @@ const backer = 'region__s1_merchant';
 const turned = (j: Journey) => j.holds('refusesService', backer, 'party');
 // Resolved: Morrow gone from the yard, the mill let go, the ford road open, and no aim of the opening's left.
 const resolved = (j: Journey) => {
+  console.log("R5PAID", JSON.stringify(j.campaign.history.at(-1)), JSON.stringify(j.screen().aims));
   expect(j.holds('holds', 'oubliette__captain', 'region__s1_oubliette_yard')).toBe(false);
   expect(j.holds('knows', 'party', 'oubliette__freed_mill')).toBe(true);
   expect(j.takes('ford road') || j.offers('To the road into')).toBe(true);
@@ -310,6 +312,7 @@ describe("the oubliette's knot", () => {
     const j = await begin(), broken: string[] = [];
     await below(j, broken);
     await played(j, ['Cut the bell-rope', 'Up to the mill yard'], broken);
+    console.log("R5YARD", JSON.stringify(j.screen().aims), JSON.stringify(Glanced.of(j.session).glance.acts));
     expect(Glanced.of(j.session).glance.acts.find(a => a.continues)?.label).toMatch(/^Down to the wheel-race cellar/);
     await fight(j, broken);
     expect([beaten(j.campaign.world), j.holds('captured', 'oubliette__captain', 'party'), at(j, 'party')]).toEqual([false, true, 'region__s1_oubliette_pit']);

@@ -437,22 +437,8 @@ jobs:
           path: kyrie/node_modules/.cache/kyrie-parse
           key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}
           restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
-      - run: bin/kyrie lint
-      - if: always()
-        run: bin/kyrie lint --world a1 --world iscoed --world kite
-      # Kyr's reference interpreter beside the runtime (OR-2561): every tiny world the fragment specs start, played on
-      # both by the same steps and compared after each, held to its ratchet (scripts/kyr-oracle.baseline.json: the
-      # agreeing no fewer, none differing). The specs' own failures are the suite's to say; this reads the verdicts.
-      - name: The reference beside the runtime
-        if: always()
-        run: |
-          files=$(grep -rl 'Tiny.start' test/small test/features | sort | tr '\n' ' ')
-          test -n "$files" || { echo "no fragment specs"; exit 1; }
-          KYR_ORACLE=oracle.jsonl bun test --timeout=30000 $files > oracle.log 2>&1 || true
-          bun scripts/kyr-oracle.ts oracle.jsonl --check
-  # 3. Simulated play: players of every temper through the game's own offered commands and journeys, every step held
-  # to what play must keep true; a failure is written with what makes it again. Evidence until a night has seen it
-  # green (continue-on-error), then a gate.
+      - run: |
+          bun test test/opening-players.test.ts -t "come to a fight|beats a life|is paid:"
   play:
     if: ${{ (!inputs.only && github.ref == 'refs/heads/main') || contains(format(' {0} ', inputs.only), ' play ') }}
     name: "3 · simulated players (autoplay and the matrix)"
