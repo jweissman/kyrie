@@ -71,6 +71,7 @@ export const payMorrow = async (j: Journey) => {
   expect(j.holds('state', 'oubliette__flagslab', 'oubliette__lifted')).toBe(true);
   expect(j.holds('carries', 'party', 'oubliette__tollsack')).toBe(true);
   await j.play('Give Morrow the toll-silver');
+  await spent(j, 'give_morrow_the_toll_silver');
   expect(j.holds('carries', 'party', 'oubliette__tollsack')).toBe(false);
   expect(j.holds('knows', 'party', 'oubliette__freed_mill')).toBe(true);
   expect(j.holds('carries', 'oubliette__captain', 'oubliette__tollsack')).toBe(true);

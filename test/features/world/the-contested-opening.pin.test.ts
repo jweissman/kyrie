@@ -285,8 +285,8 @@ describe('the contested opening, the oubliette under the mill', () => {
     await armed(j);
     await j.play('Cut the bell-rope', 'Up to the mill yard');
     const gold = j.campaign.world.number(ModuleWriter.call('quantity', 'party', 'gold'));
-    j.roll('pass');
-    try { await j.play('Tell Morrow the silver lies in the toll-pit'); } finally { j.roll(); }
+    await rolled(j, 'pass', 'Tell Morrow the silver lies in the toll-pit');
+    await spent(j, 'tell_morrow_the_silver_lies_in_the_toll_pit');
     expect([j.holds('captured', 'party', 'oubliette__captain'), aledFree(j)]).toEqual([true, false]);
     expect(j.latest).toContain('splash away over the ford');
     expect(j.latest).not.toMatch(/Aled|toll-chest|Half is yours/);
@@ -442,6 +442,7 @@ describe('the contested opening, the oubliette under the mill', () => {
       const j = await begin('pufopude');
       await armed(j);
       await rolled(j, 'pass', 'Slip out through the wheel-slot to the ford');
+      await spent(j, 'slip_out_through_the_wheel_slot_to_the_ford');
       expect(slipped(j)).toBe(true);
       expect(j.holds('travelsWith', 'oubliette__wenna', 'party')).toBe(true);
       // Released: the drama is no longer the aim, and the origin's errand is the company's again.
@@ -589,6 +590,7 @@ describe('the contested opening, the oubliette under the mill', () => {
     await armed(j);
     await j.play('Cut the bell-rope');
     await rolled(j, 'fail', 'Slip out through the wheel-slot');
+    await spent(j, 'slip_out_through_the_wheel_slot_to_the_ford');
     expect([slipped(j), j.holds('witnessed', 'oubliette__captain', 'oubliette__flight')]).toEqual([false, true]);
     // Met as a lost bout is: hauled out and pitched into the ford, the opening left, Aled to hang at noon.
     expect(j.holds('knows', 'oubliette__captain', 'oubliette__ban')).toBe(true);
