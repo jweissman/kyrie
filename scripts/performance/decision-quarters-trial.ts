@@ -7,11 +7,14 @@ const { journey } = await PlayTool.start(PlayTool.parse(['--world', seed, '--as'
 const runner = new Runner(journey.session);
 let said = await runner.ask('{"look":true}');
 const rows = [];
-while (rows.length < 129 && journey.session.campaign.running) {
+while (rows.length < 90 && journey.session.campaign.running) {
   if ('error' in said) throw new Error(JSON.stringify(said));
   const offered = [...said.offer.primary, ...said.offer.rest], act = said.led?.[0] ?? offered[0]?.id;
   if (!act) break;
   const place = journey.session.campaign.world.one('at', 'party'), label = Teleplay.label(offered, act);
+  if (rows.length >= 82) console.log('CLUE', rows.length + 1, JSON.stringify({
+    led: said.led, primary: said.offer.primary, rest: said.offer.rest.map(r => [r.id, r.label])
+  }));
   const before = journey.session.campaign.history.length;
   const start = performance.now();
   said = await runner.ask(JSON.stringify({ act }));
