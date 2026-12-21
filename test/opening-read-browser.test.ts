@@ -59,7 +59,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the opening\'s pages read before th
     it(`keeps the date and answers the first press in the pit at ${size.width}`, async () => {
       const { page, driver, errors } = await MonoBrowser.page(browser, size, { site, pointer: true, query: '' });
       const life = { campaign: 'world', seed: 'talirawe', origin: 'debt', opening: 'oubliette',
-        party: [{ name: 'Gytha', raceId: 'human', classId: 'ranger' }] };
+        party: [{ name: 'Gytha', raceId: 'human', classId: 'ranger', weapon: 'shortbow', armor: 'leather' }] };
       await page.waitForFunction(() => 'kyrieMono' in window);
       await page.evaluate(`window.kyrieMono.begin(${JSON.stringify(life)})`);
       await MonoBrowser.entered(page, ['explore'], 180000);
@@ -94,12 +94,15 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the opening\'s pages read before th
           if (!await row.count()) {
             throw new Error(`Missing ${item} on ${await page.locator('.world-page').innerText()}`);
           }
+          const id = await row.getAttribute('data-act');
+          expect(id).toBeTruthy();
           await row.tap();
           await driver.settle();
           const words = await page.locator('.world-page').innerText();
           expect(words).toContain('You take your ' + item);
           if (item === 'leather armor') { expect(words).toMatch(/rats/i); }
-          expect((await driver.inspect()).choices.some(c => c.label === 'Collect your ' + item)).toBe(false);
+          expect((await driver.inspect()).choices.some(c => c.id === id)).toBe(false);
+          expect(await row.count()).toBe(0);
         }
       }
       expect(errors).toEqual([]);
