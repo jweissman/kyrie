@@ -46,4 +46,4 @@ cluster F).
 Changes to the engine are the builder's or the owner's to make; an adventure's author changes their own module and
 the shared data they are asked to.
 
-*[Back to the start](../../../../../doc/authoring/README.md).*
+*Back to the start (doc/authoring/README.md (archived: docs-prune-2026-12-28)).*

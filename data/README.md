@@ -136,7 +136,7 @@ See the living world, doc/history/architecture-2026-10/living-world.md (archived
 > (`data/adventures/countries.json`). The standalone `*.campaign.json` files that remain are each adventure played on
 > its own with a preset company (legacy; see M19-75). `catalog/` no longer has `organisms`: plants are
 > `plants.json`, creatures `animals.json` and `monsters.json`. For how to write and place content today, see
-> [doc/authoring/README.md](../doc/authoring/README.md).
+> doc/authoring/README.md (archived: docs-prune-2026-12-28).
 
 - `campaigns/serewater-march.campaign.json`, the recommended campaign and the testbed for play across expeditions:
   `regions/serewater-march` (Reedwake, Chalkcross, the downs) → `institutions/keepers-of-names` →

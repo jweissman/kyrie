@@ -57,7 +57,8 @@ describe('a settlement is what made it', () => {
     const screen = ScreenModel.build(s.campaign);
     expect(screen.place.id).toMatch(/_green$/);
     expect(screen.place.name).not.toMatch(/ green$/);
-    // Why it is there is history: noted on seeing it, not told in what is seen (doc/authoring/narratology.md).
+    // Why it is there is history: noted on seeing it, not told in what is seen
+    // (doc/authoring/narratology.md (archived: docs-prune-2026-12-28)).
     const town = w.report.region.settlements.find(t => screen.place.id === `region__${t.id}_green`)!;
     const why = Foundings.of(w.report.region as Region, w.report.region.settlements.indexOf(town)).why;
     expect(screen.prose.join(' ')).not.toContain(why);

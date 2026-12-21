@@ -84,7 +84,7 @@ Feature: Rows, lenses and the frame
     Wanted: A conversation, a thing examined, the map's selection and what has been asked are held by each client
       (ReaderApp's state, the Runner's own conversation), not by the engine: a session-owned focus, one Question on
       the frame, so that page, terminal and runner cannot diverge (TB-09; the owner's question engine) |
-      doc/architecture/reviews/arch-insights.md (27 November)
+      doc/architecture/reviews/arch-insights.md (archived: docs-prune-2026-12-28) (27 November)
     Status: open (27 Nov; designed 27 Nov,
       doc/architecture/mission-22/beta/engine-focus.md (archived: docs-prune-2026-12-28), for review: a
       session-owned Focus and Conversation, focus commands as transcript steps taking no watch, one Question on the

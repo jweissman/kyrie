@@ -183,7 +183,7 @@ headless):
 | `leg` | 29.5 (p95 70) | one journey leg (target 5) |
 
 So the start is roughly half drawing the country and half composing the campaign. The targets come from the mission
-brief; [doc/architecture/performance.md](../architecture/performance.md) has the method. Read the live numbers from
+brief; doc/architecture/performance.md (archived: docs-prune-2026-12-28) has the method. Read the live numbers from
 `health.json`, not from this table.
 
 ## 3. One command's life

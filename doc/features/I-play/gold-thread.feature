@@ -278,7 +278,8 @@ Feature: Aims and the gold thread
       (decision, consequence, traversal, recovery, administration, exposition) or records what each return changed (an
       option, the world, a fact learned, a risk, a durable memory); every expedition after the first should create one
       new strategic option and one persistent change, and five trips with the same preparation and approach is the
-      cheapest disconfirming result | doc/reviews/conflict-economy-boredom-stimulation.md (27 November)
+      cheapest disconfirming result |
+      doc/reviews/conflict-economy-boredom-stimulation.md (archived: docs-prune-2026-12-28) (27 November)
     Status: open (27 Nov)
     When: M22-beta, Game
 

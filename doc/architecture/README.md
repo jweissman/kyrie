@@ -124,7 +124,8 @@ doc/history/architecture-2026-10/ (archived: docs-archive-2026-12-28). They expl
 describe the code as it was: check what they say against the code before you act on it.
 
 Kept here, because they are maintained or generated:
-- [verification.md](verification.md) and [performance.md](performance.md): the checks and the measures.
+- [verification.md](verification.md) and doc/architecture/performance.md (archived: docs-prune-2026-12-28): the checks
+  and the measures.
 - [pages.md](pages.md): publishing the page.
 - [domain-model.md](domain-model.md): the catalogs' families (cited by `src/canon/schema.ts`).
 - [orsino-coverage.md](orsino-coverage.md) (generated), [orsino-inventory.md](orsino-inventory.md) (generated),

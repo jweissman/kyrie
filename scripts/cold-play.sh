@@ -8,7 +8,8 @@
 #   scripts/cold-play.sh --n 7 --world iscoed --as human/warrior/Wenna [--rev origin/main] [--agent none|claude|codex]
 #     [--turns 120] [--dir /var/tmp/kyrie/cold/7]
 #   scripts/cold-play.sh --stop /var/tmp/kyrie/cold/7
-# --kind '<disposition>': the player's kind as doc/cold-play/regimen.md names them (default the careful reader).
+# --kind '<disposition>': the player's kind as doc/cold-play/regimen.md (archived: docs-prune-2026-12-28) names them
+# (default the careful reader).
 # --page <url> [--query '?world=iscoed']: on the deployed page in one headless Chromium (scripts/cold-play/page-runner.ts,
 #   OB-05), not the runner on a revision built here; the browser's libraries as the host needs them (LD_LIBRARY_PATH).
 #   With --creation <seed> the life is made through the creation page's own rows, drawn by the seed, and with

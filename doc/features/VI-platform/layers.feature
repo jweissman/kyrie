@@ -274,7 +274,7 @@ Feature: Architecture and layers
       by string (849 direct reads of shared-rule relations when filed); wanted, the relations and measures a module
       declares generated as typed accessors, so that a misspelled or undeclared read fails at compile time, not only
       in a spec that happens to make it | MT-25 (doc/architecture/reviews/architectural-review-2026-11-20.md, Finding
-      D); doc/architecture/defects-by-cause-2026-11-25.md §4
+      D); doc/architecture/defects-by-cause-2026-11-25.md (archived: docs-prune-2026-12-28) §4
     Status: open (25 Nov)
     How: the ordered-signature proof slice is closed on `test/small/kyr-symbol-table.test.ts` and
       `test/small/relation-exports.test.ts`; remaining work is generated accessors, stale-generation checks, the
@@ -490,7 +490,8 @@ Feature: Architecture and layers
       `kyrie-player`): decomposed by authority, not by section, into projection, opportunity, situation and resources,
       then a pure composition over those four that cannot read the campaign. Done when ScreenModel.build takes no
       Campaign and a spec builds a screen from the four inputs alone, page and terminal output unchanged |
-      platform-separation.md, the fifth review, step 7; doc/architecture/defects-by-cause-2026-11-25.md §2
+      platform-separation.md, the fifth review, step 7;
+      doc/architecture/defects-by-cause-2026-11-25.md (archived: docs-prune-2026-12-28) §2
     Status: open (25 Nov)
     When: M22-beta, architecture
 

@@ -79,7 +79,8 @@ Feature: Playing in the terminal
     Wanted: Beginning again as someone else after an ending, in the runner and the terminal (split from CL-53, closed
       25 Nov): they offer only to begin again in this country from its first day, where the page goes back through
       creation; wanted, the engine's ending question offering a new life by creation, so that every client offers the
-      same | CL-53 (cold play 6, its 3); doc/architecture/defects-by-cause-2026-11-25.md §4
+      same | CL-53 (cold play 6, its 3);
+      doc/architecture/defects-by-cause-2026-11-25.md (archived: docs-prune-2026-12-28) §4
     Status: open (25 Nov)
     When: M22, terminal
 

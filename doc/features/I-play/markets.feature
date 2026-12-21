@@ -125,7 +125,7 @@ Feature: Markets and prices
       firebomb is never afforded when it is wanted (coin 0 to 21 after the first three trips) and never wanted once it
       is (52 and 62 after the fourth and fifth, with nothing else to buy); and a company home hurt and poor had no way
       to mend but working the shrine's keep, without which it turned back at the mouth three trips running |
-      doc/reviews/conflict-economy-boredom-stimulation.md (27 November)
+      doc/reviews/conflict-economy-boredom-stimulation.md (archived: docs-prune-2026-12-28) (27 November)
     Status: open (27 Nov)
     When: M22-beta, Game
 

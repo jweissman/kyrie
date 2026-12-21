@@ -57,7 +57,7 @@ Feature: Countries and regions
     Wanted: Generated trouble varies its enemy and its payer but not its crux (understand, influence, exchange,
       protect, confront, evade): a visible opening should call for different evidence, tools and consequences, as a
       rat notice may lead to a nest, a thief in the drain, a predator below or a poisoned well |
-      doc/reviews/conflict-economy-boredom-stimulation.md (27 November)
+      doc/reviews/conflict-economy-boredom-stimulation.md (archived: docs-prune-2026-12-28) (27 November)
     Status: open (27 Nov)
     When: M22-beta, Game
 

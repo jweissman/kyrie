@@ -266,3 +266,33 @@ cited by a feature file and specs) and its friction at doc/imbar/friction.md; it
 - `doc/imbar/{08-treatment-the-slack.md,09-the-slack-as-adventure.md,10-exchange.md,11-technical-report.md,12-relationships.md,13-critique-and-status.md}`
 - `doc/imbar/{15-lore-ledger.md,16-critical-review.md,17-the-ring.md,18-engine-spec.md,19-sea-region.md,20-handoff.md,calling-portability.md,companies.md}`
 - `doc/imbar/{diffs/,playtests/}`
+
+### Architecture notes superseded
+
+Each superseded by a guide or a register.
+
+- `doc/architecture/defects-by-cause-2026-11-25.md`: the buglist and doc/architecture/register-kinds.json (each row's kind and blocker)
+- `doc/architecture/performance.md`: doc/dev/architecture.md §2.4 and §5, AGENTS.md's Performance, today's numbers in doc/architecture/health.json
+- `doc/architecture/ratchet-migration-review.md`: doc/dev/workflow.md §4 (the ratchet ledger)
+- `doc/architecture/reviews/arch-insights.md`: doc/dev/architecture.md, architecture-synthesis-2026-12-28.md, AGENTS.md's architecture rulings
+- `doc/architecture/reviews/opportunity-architecture-2026-11-19.md`: doc/dev/architecture.md §4 (the projection), AGENTS.md's architecture rulings
+
+### Reviews, cold-play method and authoring notes superseded
+
+Read by no code, and superseded by a developer guide. Kept: doc/reviews/corpus-review-2026-11.md
+(scripts/health/exit.ts), doc/cold-play/rubric.md and rounds/ (scripts/health/cold-play.ts, judge.sh),
+doc/authoring/checklist.md (bin/kyrie verify and new) and doc/authoring/plain-prose.md (the rules the prose lint's data
+and doc/dev/authoring.md §8 name as their source).
+
+- `doc/authoring/README.md`: doc/dev/authoring.md (its appendix lists this trail as superseded)
+- `doc/authoring/friction.md`: doc/dev/authoring.md §5 (the stale forms to avoid)
+- `doc/authoring/narrative.md`: doc/dev/authoring.md §6 and §8
+- `doc/authoring/narratology.md`: doc/dev/authoring.md §8 (voice and prose)
+- `doc/authoring/prose-comparison.md`: doc/dev/authoring.md §8 (voice and prose)
+- `doc/authoring/script-dialect.md`: doc/dev/authoring.md §4 (the scene script dialect)
+- `doc/cold-play/calibration-2026-11-28.md`: doc/dev/workflow.md §7 (cold play)
+- `doc/cold-play/calibration/2026-12-09-owner.md`: doc/dev/workflow.md §7 (cold play); the owner's verdicts in doc/architecture/owner-verdicts.jsonl
+- `doc/cold-play/regimen.md`: doc/dev/workflow.md §7 (cold play) and the briefs in mission-22/beta/cold/briefs/
+- `doc/reviews/2026-12-08-open-ended-playthrough.md`: a dated review; its findings filed as register rows
+- `doc/reviews/conflict-economy-boredom-stimulation.md`: a dated review; its findings filed as register rows and wanted scenarios
+- `doc/reviews/high-fantasy-chronicle-2026-11-28.md`: a dated review; its findings filed as register rows

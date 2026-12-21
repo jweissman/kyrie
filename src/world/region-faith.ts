@@ -87,7 +87,8 @@ export class RegionFaith {
   // The shrine as Kyr: what stands there, whose it is and what it asks, and how it looks and is kept; in a shrine of
   // its own, or by the track where a hamlet keeps its god (a wayside shrine, told in a line).
   // What is seen first is what stands there, then whose it is; then how it is kept. Its story goes in the company's
-  // notes on seeing it, not in the telling of it (doc/authoring/narratology.md); so does its practice, which is told,
+  // notes on seeing it, not in the telling of it (doc/authoring/narratology.md (archived: docs-prune-2026-12-28)); so
+  // does its practice, which is told,
   // not seen (the owner, 29 November: the flow holds an act, a speech or one sensed event; "Quarrels are settled
   // before it on the first day of the week" had stood in the first screen's telling).
   static lines(s: Settlement, cult: Cult, at = `${s.id}_shrine`, wayside?: string): string[] {
