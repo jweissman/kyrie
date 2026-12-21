@@ -123,7 +123,10 @@ export class PassageModel {
     // As the rules have it for this company (barredFor, watchedAgainst): what bars a way is no bar to whoever holds
     // its key, nor a guard to one it is allied with or tolerates, and a hazard not noticed is not named (the
     // architecture review's H5: a keyholder's way was told barred beside a Go across it).
-    const blocker = this.first(this.all(`blocker:${passage}:${this.actor}`, this.call('on', '?t', passage),
+    // Most passages have nothing on them. Read that once before asking three questions about the
+    // obstacle. The existential also holds when a setting defines on or guards through a query.
+    const occupied = this.world.test(this.call('on', '?t', passage));
+    const blocker = occupied && this.first(this.all(`blocker:${passage}:${this.actor}`, this.call('on', '?t', passage),
       this.call('state', '?t', '?s'), this.call('blocksWhen', '?t', '?s'), ...this.unless('opens', this.actor, '?t')));
     if (blocker) {
       const dark = this.dark();
@@ -133,12 +136,13 @@ export class PassageModel {
     }
     // Barred to anyone else, and the company holds the key: the corn-store's padlock said only "pick" and "wrench" to
     // a player with its key in hand, three times over (Mission 20's cold rounds).
-    if (this.first(this.all(`locked:${passage}`, this.call('on', '?t', passage), this.call('state', '?t', '?s'),
+    if (occupied && this.first(this.all(`locked:${passage}`, this.call('on', '?t', passage), this.call('state', '?t', '?s'),
       this.call('blocksWhen', '?t', '?s')))) { Object.assign(base, { keyed: true }); }
     if (this.world.test(this.call('unopened', passage))) {
       return { ...base, status: 'blocked', via: base.name, reason: this.shut(passage) ?? `${this.label(passage)} does not open now.` };
     }
-    const guard = this.first(this.all(`guard:${passage}:${this.actor}`, this.call('guards', '?g', passage),
+    const watched = this.world.test(this.call('guards', '?g', passage));
+    const guard = watched && this.first(this.all(`guard:${passage}:${this.actor}`, this.call('guards', '?g', passage),
       this.call('able', '?g'), this.call('state', '?g', '?s'), this.call('blocksWhen', '?g', '?s'),
       this.call('at', '?g', '?p'), this.call('connects', passage, '?p', '?q'), ...this.unless('allied', '?g', this.actor),
       ...this.unless('tolerates', '?g', this.actor)));
@@ -147,7 +151,7 @@ export class PassageModel {
       return { ...base, status: 'guarded', via: this.label(g), reason: dark
         ? `In the dark you can hear ${this.label(g)} there.` : this.describe(g) ?? `${this.label(g)} bars the way.` };
     }
-    const hazard = this.first(this.all(`hazard:${passage}`, this.call('on', '?h', passage), this.call('state', '?h', '?s'),
+    const hazard = occupied && this.first(this.all(`hazard:${passage}`, this.call('on', '?h', passage), this.call('state', '?h', '?s'),
       this.call('harmsWhen', '?h', '?s')));
     if (hazard && KyrObservations.noticed(this.world, hazard['?h']!, this.actor)) {
       const h = hazard['?h']!;
@@ -157,8 +161,8 @@ export class PassageModel {
     }
     // A way that needs something is open to a company with any one of what it needs (climbing, or a rope), and one
     // that needs something going to this end only, so too (GTR-X08).
-    const needs = [this.world.related('needs').filter(r => r.args[0] === passage).map(r => r.args[1]!),
-      this.world.related('needsInto').filter(r => r.args[0] === passage && r.args[1] === to).map(r => r.args[2]!)]
+    const needs = [this.world.related('needs', passage).map(r => r.args[1]!),
+      this.world.related('needsInto', passage).filter(r => r.args[1] === to).map(r => r.args[2]!)]
       .find(n => n.length && !n.some(k => this.world.test(this.call('meets', this.actor, k))));
     if (needs) {
       // A skill by its name (climbing); a kind of thing as one of it (a coil of rope).
