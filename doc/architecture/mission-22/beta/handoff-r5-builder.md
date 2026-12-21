@@ -7,7 +7,7 @@ the earlier r5-track builder is paused (the owner, 28 December).
 
 1. [doc/BIBLE.md](../../../BIBLE.md): the system as a map and a tour, the maturity path, the open decisions.
 2. [AGENTS.md](../../../../AGENTS.md): how work is done, and the rulings every contributor must know.
-3. [doc/DECISIONS.md](../../../DECISIONS.md): every ruling, DR-001 to DR-348, with status.
+3. [doc/DECISIONS.md](../../../DECISIONS.md): every ruling, DR-001 to DR-349, with status.
 4. [r5.md](r5.md): the brief.
 5. [critical-paths-2026-12-28.md](critical-paths-2026-12-28.md): the order of work.
 6. [doc/dev/](../../../dev/): the engine, the workflow, authoring.

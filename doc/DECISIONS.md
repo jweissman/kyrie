@@ -1719,6 +1719,11 @@ Source: asks/2026-12-26-arch-review.md (external review, adopted). Supersedes: D
 "I'm hoping r5 can be short and mostly just prep for gamma"; "we can't let it spin out indefinitely!!". The exit is "reframing as entirely objective measurements, but cold-play readings can be part of that"; "closing perf is also important to unlocking expressive breadth. So is maturity and architecture and language depth". (Beta's end and r5's scope are BIBLE §9.11–12, open)
 Source: asks/2026-12-28-retro.md.
 
+### DR-349 · r5 worked on the critical path alone, reported by five readings · 2026-12-28 · active
+
+"Work the critical path in its order… Before starting anything, name the path step it advances. If it advances none, don't do it; file it, or tell me." Each day: cold-play caps with Return and Variety; the slice's P0/P1; the start in the page; the variation census; the share of landed commits on the path. "Delete as you go… Don't grow doc/." "Measure before you claim." The unlanded experiments are not merged: "not being better than what's already there".
+Source: asks/2026-12-28-r5-builder-brief.md. Rows: OR-10361.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
