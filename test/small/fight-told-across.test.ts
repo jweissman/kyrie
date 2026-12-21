@@ -51,6 +51,13 @@ describe('a fight that falls on the company as another ends', () => {
   it('goes on from its telling: grown at its end, its round never going back', async () => {
     const was = FightRecord.rewritten, { frames, t } = await fought();
     expect(t.campaign.history.at(-1)!.combat.filter(e => e.type === 'end')).toHaveLength(2);
+    const onset = t.campaign.history.at(-1)!.prelude!.onsets![0]!.told;
+    expect(onset).toEqual(['The barrow-thane comes at you.']);
+    const log = frames.at(-1)!.exchanges.map(e => e.text);
+    const at = log.indexOf(onset[0]!);
+    expect(log.filter(line => line === onset[0])).toHaveLength(1);
+    expect(log.slice(0, at).some(line => line.includes('barrow-king'))).toBe(true);
+    expect(log.slice(at + 1).some(line => line.includes('barrow-thane'))).toBe(true);
     expect(frames.length).toBeGreaterThan(2);
     frames.reduce((before, now) => {
       expect(now.round).toBeGreaterThanOrEqual(before.round);

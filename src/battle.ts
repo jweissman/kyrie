@@ -148,7 +148,7 @@ export class Battle {
   // The fight met before this one in the same command (a band come at the company as that fight ended:
   // Engagement.next), whose telling this one's goes on from, its rounds counted on (OR-10210: a slump's fight gave onto
   // a blasting charge's, the round going back from two to one, the slump's last blow never shown: impatient-presser).
-  earlier?: Battle; after(earlier?: Battle): this { this.earlier = earlier; return this; }
+  previous?: { battle: Battle; onset: readonly string[] };
   get events(): CombatEvent[] { return structuredClone(this.history); }
   // What happened, uncopied, to be read only (three copies of a rehearsal's events had been a tenth of its cost).
   get record(): readonly CombatEvent[] { return this.history; }

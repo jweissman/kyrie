@@ -1,3 +1,4 @@
+import { RoundsTold } from '../ui/rounds-told';
 import type { Battle } from '../battle';
 import type { Command } from '../model';
 import { Tactics } from '../tactics';
@@ -35,7 +36,7 @@ export class RunnerFight {
   private halted?: string;
   private opened = false;
   private ground = false;
-  // What was left untold of a fight the command met before this one (Battle.after), told before this one's (OR-10210):
+  // What was left untold of a fight the command met before this one is told before this one's (OR-10210):
   // its last blows had been lost, the telling begun again at the next fight's own count of events.
   private left: Telling[] = [];
   // The controller the session's leg is given: each of the company's turns waits for the agent, unless it said through.
@@ -44,6 +45,7 @@ export class RunnerFight {
       const b = this.battle;
       this.left = this.left.concat(CombatTelling.since(b.events, this.from, b.state)); this.from = 0;
     }
+    if (this.battle !== battle) { this.left.push(...RoundsTold.onset(battle)); }
     this.battle = battle;
     if (this.rest) {
       this.halted = this.pressed.halt(battle);

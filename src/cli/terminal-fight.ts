@@ -21,8 +21,9 @@ export class TerminalFight {
   // left of that one's, and counts its rounds on from it (OR-10210): the terminal's telling only grows, as the page's.
   static told(battle: Battle, at: { told: Map<Battle, number>; rounds: Map<Battle, number>;
     called?: ReadonlyMap<string, string> }): void {
-    const earlier = battle.earlier, events = battle.events;
+    const earlier = battle.previous?.battle, events = battle.events;
     if (earlier && at.told.has(earlier) && !at.told.has(battle)) { this.since(earlier, at); }
+    if (!at.told.has(battle)) { for (const line of battle.previous?.onset ?? []) { console.log(line); } }
     this.since(battle, at, at.told.get(battle) ?? events.length);
     FoeIntents.lines(battle, at.called).forEach(l => console.log(l));
   }

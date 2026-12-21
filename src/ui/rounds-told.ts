@@ -8,8 +8,11 @@ import { Counted } from '../counted';
 export interface RoundLine { text: string; kind: 'round' | 'blow' | 'latest'; round: number }
 export interface Exchanged { text: string; round: number; actor?: string }
 // A fight as its rounds are counted: its record's rounds begun, and the fight met before it in its command.
-interface Fought { record: readonly { type: string }[]; earlier?: Fought }
+interface Fought { record: readonly { type: string }[]; previous?: { battle: Fought; onset: readonly string[] } }
 export class RoundsTold {
+  static onset(fight: Fought) {
+    return (fight.previous?.onset ?? []).map(text => ({ text, detail: '', round: this.before(fight) + 1 }));
+  }
   // ours: the company's own (by id); what came of the company's last act and everything after it is new.
   static lines(exchanges: readonly Exchanged[], ours: ReadonlySet<string>): RoundLine[] {
     const fresh = RoundsTold.since(exchanges, ours), out: RoundLine[] = [];
@@ -36,9 +39,9 @@ export class RoundsTold {
     }
     return 0;
   }
-  // The rounds of the fights met before this one in the same command (its earlier, Battle.after), which its own are
+  // The rounds of the fights met before this one in the same command (its previous battle), which its own are
   // counted on from: a fight that fell on the company as another ended had said "Round one" again (OR-10210).
-  static before(fight: Fought): number { return fight.earlier ? RoundsTold.reached(fight.earlier) : 0; }
+  static before(fight: Fought): number { return fight.previous ? RoundsTold.reached(fight.previous.battle) : 0; }
   // The round a fight has reached, counted on from the fights before it in its command.
   static reached(fight: Fought): number {
     return RoundsTold.before(fight) + fight.record.filter(e => e.type === 'initiative').length;
