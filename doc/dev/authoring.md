@@ -1,0 +1,658 @@
+# Making content in Kyrie
+
+This guide is for an author or engineer, human or AI, who wants to add a situation, a person, an adventure or a rule
+to the reference game, see it work, and keep it tested. It covers the whole path once, at working depth, and links to
+the deeper pages for each part. Every command and example below was run against the code; where an older note says
+something else, the code wins, and the [appendix](#appendix-notes-this-guide-supersedes-or-contradicts) lists the
+differences.
+
+The tie-breaker for every choice is the doctrine ([DOCTRINE.md](../design/DOCTRINE.md)): does this help the player
+forget the interface and become interested in what happens next? For the current priorities, see
+[STATUS.md](../STATUS.md). For how a change is tested, gated and landed, see `doc/dev/workflow.md`. For how the
+engine is built, see `doc/dev/architecture.md`.
+
+**Read this first: the corpus has a word budget.** Everything a player can read (Kyr strings, scene speech, labels,
+told lines) is counted by `bun scripts/corpus-words.ts`. The budget is 500,000 words, and the corpus holds about
+1,580,000. `test/small/corpus-words.test.ts` fails any change that adds words while the corpus is over budget. So
+**new words need room made first**: prune or decompose a story that is not working into reusable situations and kits
+(never delete it), write the fall back with `bun scripts/corpus-words.ts --write`, then add. The owner's ruling is in
+[asks/2026-12-21-word-budget.md](../architecture/mission-22/beta/asks/2026-12-21-word-budget.md) (OR-9211).
+
+## 1. Which language for which part
+
+Kyrie has several languages. Each one has a job. The full table is
+[languages.md](../../packages/kyr-lang/doc/reference/languages.md); in short:
+
+| You are writing | Use | Lives in |
+|---|---|---|
+| A story: scenes, what people say, what a place shows, choices and what comes of them | **Scene** (`.scene`), or `.persona` for one person with much to say | `data/adventures/<id>/`, `data/openings/<id>/`, beside a module's Kyr |
+| A mechanism: entities, relations, rules, acts, situations, endings | **Kyr** (`.kyr`) | any module folder; `data/rules/*.kyr` for the shared rules |
+| Something that should vary: names, people, rooms, treasure, meetings | **Deem** tables (`.json`) and Kyr templates (`.kyrt`) | `data/generation/`, a module's own `tables.json` / `templates.json` |
+| A phrase or macro many authors would otherwise write again | **Mercy** (`.mercy`) | `data/rules/*.mercy` |
+| Reference records: items, plants, creatures | **Catalog JSON** | `data/catalog/` |
+
+TypeScript holds no content, and content holds no TypeScript. If what you want cannot be said in these languages, see
+[§ When the language is not enough](#when-the-language-is-not-enough).
+
+## 2. Where content lives
+
+[data/README.md](../../data/README.md) describes each folder. What is in `data/` today:
+
+| Folder | Holds |
+|---|---|
+| `catalog/` | The canonical fantasy domain: ancestries, classes, items, plants, animals, monsters. `catalog/orsino/` is generated (`bin/kyrie orsino catalog`): never hand-edit it. A hand entry may replace a generated one only by naming the same `source.orsino`. |
+| `rules/` | The shared Kyr rule modules every world is written against (`core`, `passages`, `people`, `discovery` are the kernel), `packages.json` (what each reads), and the Mercy files (`scene.mercy`, `voices.mercy`, `atlas.mercy`, `perks.mercy`). |
+| `imbar/` | The canon: the world Imbar, its planes and shared places, and `shape.json`. Installed first in every world. |
+| `campaigns/` | `*.campaign.json`: which modules are installed, in what order, how their imports are bound. Composition only. |
+| `adventures/` | 60-odd authored adventures. Each is installed as a province of the generated world (`adventures/countries.json`), and each also has a standalone campaign for testing. |
+| `openings/` | How a life begins: five contested openings (`oubliette`, `hole`, `ravine`, `undercroft`, `adit`), listed in `library.json`. |
+| `origins/` | A life's reason for being there (debt, the order's letter, a lost sister…) and `reference.kyrt`, what each reason opens in the reference country. |
+| `situations/` | The generator's library of reusable problems with roles (`den`, `brood-hollow`, `caught-below`…). A situation should install in at least two settings. |
+| `goings-on/` | What is happening in a settlement (`fever`, `quarrel`, `drover`, `theemptyseat`…). |
+| `sites/`, `kits/`, `frameworks/` | Sites some situations need; kits the assembler fits to a region by slots (`toll-road`, `bounty`); frameworks. |
+| `scenarios/` | **Placement records**, not stories: one `*.scenario.json` per situation or going-on, saying where it fits, what it binds and how word of it travels; `library.json` lists those a generated region draws from. |
+| `generation/`, `assembly/` | Deem tables and Kyr templates by domain (`tables/`, `town/`, `wild/`, `deep/`, `works/`, `scenes/`), and the assembler's vocabulary. |
+| `voice/` | Voice tables: lines said of anyone at a happening (greet, join, part, thank, journey, combat…). |
+| `paintings/` | The painting registry and the tables that fit paintings to places, people and things. |
+| `sources/orsino/` | Provenance only. Nothing at runtime reads it. |
+
+`data/regions/` and `data/institutions/`, which older notes name, no longer exist: regions are generated, and an
+authored country is an adventure.
+
+**The direction.** The owner has ruled two top-level parts an author can latch onto: `settings/` (a setting's
+metadata and tables) and `scenarios/` (one folder per story, each beside its placement record), with a small global
+part for rules and catalogs. This is planned and not yet done
+([data-layout.md](../architecture/mission-22/beta/data-layout.md); OR-8329, OR-9509). Note the name clash in the
+meantime: today's `data/scenarios/` holds placement records, and the planned `scenarios/` means stories.
+
+### A module
+
+Every situation, site, going-on, opening and adventure is a folder with a `module.json` and its sources:
+
+```json
+{
+  "version": 1,
+  "source": ["situation.kyr", "carter.scene"],
+  "rules": ["world"],
+  "globals": ["party"],
+  "imports": ["party", "road"],
+  "roles": { "party": { "type": "group" }, "road": { "type": "place" } },
+  "exports": { "cart": "cart" }
+}
+```
+
+- `source` may mix `.kyr`, `.scene` and `.persona` files; they are one module (`data/goings-on/factors/module.json`
+  mixes all three kinds).
+- `imports` are placeholders the module declares (`Place road "the road" is room.`) and a campaign or scenario binds to
+  another module's export. `roles` gives each import's type.
+- `exports` name what later modules may bind to.
+- `canon` names the ids of `data/imbar` the module uses; the loader supplies them, and the module declares none of them.
+- `generation` (optional) names the module's own Deem `tables.json` and `templates.json`, used to cast and label its
+  people and things per setting (`data/situations/den/module.json`).
+
+### Installing in order, and namespacing
+
+A campaign installs modules in the order it lists them, each binding its imports to earlier exports:
+
+```json
+"modules": [
+  { "id": "country", "bundle": "country/module.json" },
+  { "id": "ditch", "bundle": "../../../data/situations/ditch/module.json",
+    "imports": { "party": "country.party", "road": "country.road" } }
+]
+```
+
+Ids are namespaced by installation: a thing `cart` in the module installed as `ditch` is `ditch__cart` in the world.
+Ask for the full id in probes and specs (`state ditch__cart ditch__out`). Catalog-backed entities (abilities, item
+kinds, goods) keep their ids everywhere. In a generated world the assembler installs modules and binds them from a
+scenario (`@party`, `@road`, `@town.taproom`); see [§7](#7-generation-and-placement).
+
+## 3. Kyr essentials for authors
+
+Kyr is a declarative language of places, people, things, facts and the acts that change them. Depth:
+[the user guide](../../packages/kyr-lang/doc/user-guide/index.md) (read in order),
+[the manual](../../packages/kyr-lang/doc/manual/authoring-a-world.md) (every construct, with the friction that
+shaped it), [forms the engine already has](../../packages/kyr-lang/doc/reference/forms.md) (check before inventing a
+flag), and [semantics](../../packages/kyr-lang/doc/reference/semantics.md). The grammar itself is
+`packages/kyr-lang/src/Kyr.ohm`, and its comments are the most current reference.
+
+**Places and passages.** Places form one containment tree (region, settlement, site, level, room); passages join
+them. From `bin/kyrie new site`'s scaffold (`src/cli/new-site.ts`):
+
+```kyr
+Place march "the country it is in" is region.
+Place hollow "Hollow Hill" is site within march at 0, 0.
+Place mouth "the mouth of Hollow Hill" is room within hollow at 0, 0.
+Place below "Hollow Hill below" is level within hollow.
+Place hall "the hall below" is room within below at 0, 1.
+Passage track "the track to Hollow Hill" is path between approach and mouth taking 30 minutes.
+Passage steps "the steps down" is stair between mouth and hall.
+```
+
+Name a place as what it is ("the taproom", "the crypt"): its painting is chosen from those words (§9).
+
+**Persons, things and facts.**
+
+```kyr
+Person carter "the carter" at road { Role "a carter". Peaceable. }
+Thing cart "the cart" at road {
+  State stuck "A cart leans in the ditch, one wheel sunk to the hub.".
+  State out "The cart stands on the road again.".
+}
+Relation calm(entity).
+Measure hoard(entity).
+Entity rumour: fact "Something has made its den at {den}.".
+Initially Assert established(rumour).
+```
+
+A thing is in one state at a time, and the state's text is what the player sees. A `Change` inside a thing
+(`Change lift "Lift the lid" from shut to open.`) is the simplest act on it. A `Discovery` is something that can be
+known, with optional sources to read (manual §5).
+
+**Actions.** An act has a label, conditions, time, a check, and what comes of it:
+
+```kyr
+Action heave "Put your shoulder to the wheel" at road before cart {
+  Requires state(cart, stuck).
+  Time 10 minutes.
+  On success { Retract state(cart, stuck). Assert state(cart, out). Increase quantity(actor, gold) by 2. }
+  Result "The wheel comes up out of the mud. The carter presses two coins on you.".
+}
+```
+
+- `at road` makes it the company's act where it stands, at that place: `able(actor)`, `at(actor, road)` and the
+  `(actor: group, site: place)` parameters are supplied for you.
+- `with carter` means the person must be there and is who the act is spoken with (its `Speaker`). `before cart` means
+  they or it must be there, but nobody speaks. An act is `with` one or `before` one, never both.
+- `once` offers it until it succeeds; `done(heave)` reads that receipt anywhere.
+- `for 12 gold` sets a price, paid to the one it is `with`, or spent.
+- `Resolve check(actor, persuasion, dc_fair).` makes it a check; `On failure { … }` and `Otherwise "…"` say what a
+  failure does and tells.
+- `Speaker nell.` names who answers, for an act that is a word said to someone.
+
+**Rules, observations, aims, queries.**
+
+```kyr
+Rule word_old when dead(beasts) and not stale(rumour) { Assert stale(rumour). }
+Observe cleared at den when dead(beasts) "{den} is quiet now. Flies settle on what is left.".
+Observe service_plan at serviceway as feature when capable(party, lore) "On the wall beside the door, …" teaches slab_known_plan.
+Objective heard when knows(party, rumour) and not been(party, den) "Something has made its den at {den}.".
+Query ms_open() means state(ms_house, ms_whole) or state(ms_house, ms_alight).
+Milestone vigil_milestone "sat up with Hesper through the dark" worth 60 when keptVigil(party).
+```
+
+- A `Rule` fires when its condition holds. `Rule … once says "…" teaches fact { }` tells a line once and teaches.
+  Anchor any telling rule (`at`, `near`, `within`), or it is heard wherever the company is.
+- `Observe` is what a place shows while its condition holds; `teaches` makes seeing it knowing it. A sign is told
+  each time it holds; ambience is told the first time.
+- `Objective` is an aim the company is told it might pursue (`toward <place or person>` gives it a lead). Condition
+  aims on what the company *knows*, never on what happened out of its sight.
+- `Query` names a condition for reuse. `Milestone` gives a peaceful solution its experience; lint advises one when a
+  module rewards only fighting.
+- Endings (`Ending id "Title" when … "…"`), chapters, `Promise`, `Occasion`, `Route` and the rest are in the manual's
+  §10.
+
+The world must keep what the prose claims: a present-tense consequence of the player's act is written to the world,
+never only told ([review-2026-11-29-fiction.md](../architecture/mission-22/beta/review-2026-11-29-fiction.md)). Facets
+and Atlas colours are inferred from what an act does (teaches, gives, opens a way); authors never declare indicators.
+
+## 4. The scene script dialect
+
+A scene script (`.scene`) is written to be read aloud like a screenplay and lowers to ordinary Kyr, one line to one
+declaration. The line-by-line guide is [script-dialect.md](../authoring/script-dialect.md); the reference is
+`data/openings/oubliette/opening.scene`, which uses every form. Its parts, in order:
+
+1. **Front matter** between `---` lines: `id`, `title`, `description`, `cast: id (Name), …`, `things: id (name), …`,
+   `facts: id (text), …` (things that can be known), `flags: name, …` (relations of the company, such as
+   `ivorDeaf` in `data/openings/adit/opening.scene`), `bound: id (name)` (someone the opening binds from the world),
+   `carries: 3 matches` (a count a choice spends), and an opening's `gear:`.
+2. **`## Glossary`**: `<words>: <condition>`, the one place a predicate is written. `you` is the company, or whoever
+   acts. Pages then use the words: `[when the pit is lit]`. A phrase of facts alone is also an act: `(Aled is free)`.
+3. **`## Stakes`**: the situation, written in words (see §5). From the oubliette:
+
+   ```
+   MILL HELD: The mill at the ford (at the pit)
+       rats: the rats of the wheel-race; of the race rats; resolved when the rats are down or the rats are routed …
+       means: Aled's iron bar on the wheel-shaft, past the rats; of you; after the rats; resolved when the bar is off the shaft
+       core captain: Captain Morrow in the mill yard, talked round, outwitted, paid or fought; of Morrow; resolved when Morrow is gone
+       turn: Morrow is gone from the mill; when Morrow is gone
+       done when you slipped out or you were thrown out or Morrow is gone and you are in the yard
+   ```
+
+   Each line is an incident: its words; `of` whom; `after` which other incidents; `resolved when`. `core` marks the
+   incident that must be resolved; `turn:` and `done when` close it.
+4. **`## Aims`**: `id: what the company is told; when <words>; toward <place or thing>`. Each lowers to an
+   `Objective`.
+5. **`## Places`, `## Ways`, `## Things`, `## Cast`**: the sets and the people. A way is `<its words>: a stair from the
+   pit to the cellar, 20 minutes, open when <words>`, with a `shut:` line. A thing lists its states and its changes
+   (`* Cut the bell-rope [taut to cut; when …; refused: …]`). A cast head is `NAME: Their Name, what they are (in the
+   cellar)`, with their people, calling, level, pronouns, temper and lines below.
+6. **Pages**: `SCENE THE PIT, LIT at pit when the pit is lit`. On a page: `*told lines*`, `[when …]` conditions,
+   `NAME. speech`, `[teaches fact]`.
+7. **Choices**: `* Strike a match [woodcraft against the draught 25; 1 minute; a match spent either way]`, with
+   `success:` / `failure:` and a link (`-> the pit, lit`, `-> back`, `-> next`, `-> again`). Acts in parentheses are
+   glossary phrases or Mercy phrases from `data/rules/scene.mercy`: `(Wenna joins you)`, `(+30 gold)`,
+   `(pay Widow Arkle 6 gold)`.
+8. **Beats**: `* when <words>:` lines the page plays itself when they come to hold.
+9. **Talk pages**: `SCENE cavel-rubbing with cavel`, then topics as `> [once] Ask Brother Cavel what the rubbing came
+   off`, speech below, and `(learn bell_borrowing)` to teach (`data/goings-on/factors/cavel.scene`).
+
+No Kyr is written on a page. A ```` ```kyr ```` fence is an error in `data/` unless
+[scene-fences.json](../architecture/scene-fences.json) names it with the gap it stands in for.
+
+Tools: `bin/kyrie scene lint <file|dir>` (each fault at the script's line), `bin/kyrie scene lower <file>` (the Kyr
+it becomes: read this when a script does not do what you meant), and `bin/kyrie scene play <file> [--watch] [step …]`
+(played from its head, again on each save).
+
+## 5. Situations and incidents
+
+A `Situation` says what a bounded scene *is*: the incidents to deal with, which one is the core, where it turns and
+when it is done. It lowers to a semantic record, not to rules, so declaring one changes no play; it gives the tools,
+the aims and the gold lead something to read. The proving spec is `test/small/situations.test.ts`; the compiler is
+`packages/kyr-lang/src/situations.ts` and `situation-order.ts`.
+
+```kyr
+Situation ditched "A cart in the ditch" at road {
+  Incident horse "the horse, pulling at the traces" of horse resolved when calm(horse).
+  Core cart "the cart, sunk to the hub" of cart after horse resolved when state(cart, out).
+  Turn "the wheel comes up out of the mud" when state(cart, out).
+  Done when state(cart, out).
+}
+```
+
+- **Phases.** The situation is in the first phase whose facts hold: done, turned, each incident open (the core
+  first), then before.
+- **`after`.** `Core cart … after horse` opens the cart only once the horse is resolved. Write the order here, never in
+  the acts' own `Requires`. The compiler finds each act that *serves* an incident (its success writes a fact the
+  incident's `resolved when` reads) and makes it wait as if it had said so. Waits on an unknown incident, on itself, or
+  in a ring are refused at load.
+- **The lint** (`Situations.lint`, run by `bin/kyrie lint`) asks for a `Turn`, a `Core`, and incidents something can
+  resolve. It warns when an `after` has no act to hold: only an `Action` counts as serving, so a `Change` declared
+  inside a `Thing` does not (write the step as an `Action` when it must wait).
+
+**What the tools show.** `bin/kyrie inspect --why process <campaign> <situation> [step …]` tells its record: where it
+is written, who takes part, its phases, `cart waits on horse`, `cart served by heave`, the phase now, and each step
+that advanced it. `bin/kyrie inspect --why command <campaign> - [step …]` (note the `-`) tells each command played:
+the act and the line it is written at, who it bound, the incidents it served and resolved, the phases it moved, every
+fact it changed, and what was told. From the walk-through in §11:
+
+```text
+command 1: ditch__heave(party,country__lane) (success)
+  act: ditch/heave, written at data/situations/ditch/situation.kyr:17
+  served: ditched's cart (core: the cart, sunk to the hub), written at data/situations/ditch/situation.kyr:23
+  resolved: ditched's cart (core: the cart, sunk to the hub), …
+  advanced: ditched cart -> done, …
+  changed: + state(ditch__cart, ditch__out)
+  told: The wheel comes up out of the mud. The carter presses two coins on you.
+```
+
+`--why fact <campaign> "<fact>"` says why a fact holds or not, and `--why placement --world <seed> <id>` why a
+placement won.
+
+**Shape a situation as a knot.** The owner's direction for openings and situations (OR-8733): at least three things
+to do to resolve it; a way to talk, a way to fight, a way to trick or pay; each a change the world keeps. The
+oubliette, the hole (`data/situations/hole/situation.kyr`), the ravine and the undercroft are worked examples. Avoid
+the stale forms in [friction.md](../authoring/friction.md): a hearing as the default crux, a payer-and-payout ending,
+an aftermath only told, a problem that waits politely forever.
+
+## 6. Talk
+
+Conversation as it stands: a person has topics; the company opens a talk with them; the page draws that person's
+topics alone and their leave-taking. Long answers are said three things a turn, the rest asked for
+(`doc/features/I-play/talk-focus.feature`). It is moving toward one scrolling page and then an engine-owned dialectic
+(OR-149, OR-165); write topics and acts, not page layout.
+
+- **A topic** is declared at module level, not inside the `Person`, and must have a `when`:
+
+  ```kyr
+  Topic thanks with carter "Ask the carter where he was going" when state(cart, out) once {
+    Says "'To the mill, before the rain.'".
+  }
+  ```
+
+  In a scene: `> [once] Ask the carter where he was going`, then the speech.
+- **What teaches.** `On discuss { Assert knows(actor, fact). }` in Kyr, `(learn fact)` in a scene. Teaching is not
+  payoff by itself: give the fact a reader (another question, a route, an inference, an act it opens). The consequence
+  census counts what a topic opens, not its own recall ([data/README.md](../../data/README.md), "Conversations that
+  move something").
+- **Questions.** A topic put `once` is a question; topics `answering` it are its answers, offered under "Your answer".
+  A question whose condition is `addressed(nell, actor)` is put by the person when greeted. An action with their
+  `Speaker` that `Requires asks(nell, actor)` is an answer that may not come off (manual §5).
+- **Promises.** `Promise id "…" to person kept when … broken when …`, made by an act or topic asserting
+  `promiseMade(id)`; it stands as an aim until kept or broken (manual, "A promise made").
+- **A person with much to say** goes in a `.persona` file: front matter (person, name, at, role, people, pronouns,
+  manner, persona words), greetings, a farewell, and a `SCENE … ` of topics
+  ([persona-form.md](../design/persona-form.md); `data/adventures/latethunder/` has examples).
+- **Experience.** A skill check in conversation earns experience (compactification).
+
+The dialogue should be drama, not an information desk: start in the middle, in speech
+([narrative.md](../authoring/narrative.md), "What people say" in [plain-prose.md](../authoring/plain-prose.md)).
+
+## 7. Generation and placement
+
+**Deem tables** are weighted, conditional choices: `data/generation/tables/*.json` (names, peoples, trade, treasure,
+wealth, creatures, weather…) and a module's own `tables.json`. A table names a `discriminator` and groups of options,
+each a value or `{ "__weight": 3, "__value": "wolf" }` (`data/situations/den/tables.json`). A module's
+`templates.json` composes them with expressions (`=lookup(denFamily, #terrain)`, `gen(den_hoard)`).
+
+**Kyr templates** (`.kyrt`) are ordinary Kyr in groups: `--- <group> <option> <weight>`, holes in braces
+(`{town}`, `{m}`), drawn per place (`data/generation/town/`, `wild/meetings.kyrt`, `deep/`, `works/`). Each group draws
+by its own key (`src/world/kyr-template.ts`, held by `test/small/keyed-draws`), so:
+
+- a new group anywhere changes nothing else drawn;
+- a new option, or a changed weight, changes that group's draw and only that group's.
+
+That makes a new template group the cheapest way to add variation to every world. The loop is in
+[variations-with-deem.md](../../packages/kyr-lang/doc/user-guide/introduction/variations-with-deem.md): change the
+table or template, `bin/kyrie world <seed>` (it compiles every template; a mistake fails here), then
+`bin/kyrie play --world <seed> --as human/thief/Wat "<label>" zzqqxx` to see it offered (an unmatched label lists every
+choice). `bin/kyrie deem browse|sample|compare` is the Deem workbench.
+
+**Names** are drawn, not invented: `bin/kyrie suggest names [--kind given|family|place] [--people p] [--like
+<adventure>]` draws free names in a people's manner, and `bin/kyrie names <Surname> <Place> …` says whether each is
+free (one world holds every adventure, so a surname or place-name belongs to one).
+
+**Treasure** is rolled on Deem tables, never placed (compactification): a find's worth comes from a table
+(`data/generation/tables/treasure.json`, a module's `hoard` from its own tables), not a literal in the Kyr. A person
+paying for a service (the carter's two coins) is not treasure.
+
+**Mercy** holds the setting's macros and phrases. `data/rules/scene.mercy` defines the parenthesised acts a scene may
+use (`Phrase gold(who, n) reads "+{n} gold"`); `voices.mercy` defines `Macro voice(…)`, used as `Use voice(…) as id.`
+Add a phrase when many scripts would otherwise write the same Kyr; see
+[direction-2026-11-29-mercy.md](../../packages/kyr-lang/doc/design/direction-2026-11-29-mercy.md).
+
+**Placing a situation in a world.** A scenario record in `data/scenarios/` says what a situation needs and binds it:
+
+```json
+{ "version": 1, "id": "ditch", "name": "A cart in the ditch", "instances": 1, "weight": 1,
+  "places": { "town": { "settlement": "any" }, "road": { "way": "near:town" } },
+  "modules": [{ "id": "ditch", "bundle": "../situations/ditch/module.json",
+    "imports": { "party": "@party", "road": "@road" } }] }
+```
+
+`places` asks for slots (`{ "site": ["cave", "barrow"] }` for a wild site, `{ "way": "near:town" }` for a road,
+`{ "settlement": "any" }`); `hooks` say how word travels (`"channels": ["road", "tavern"]`); `"lazy": true` realises
+it only when reached. Listing the file in `data/scenarios/library.json` makes the assembler consider it for every
+generated region (`src/world/world-assembler.ts`). `bin/kyrie world <seed>` then shows `fits ditch` and, where it was
+chosen, `ditch <- ditch: town=s4, road=s1_s4_way`.
+
+**The cost of a library entry.** The assembler chooses among the scenarios that fit, so a new entry changes which
+scenarios other worlds get and where. Measured: with `ditch` added, world 2 gained the ditch, lost its den, and
+renumbered its wild sites. Every kept trace, golden walk and world canary that plays a world where the new entry lands
+can move. Prefer, in order of cost: a module played in a probe campaign; a new group in a `.kyrt` template (moves
+nothing else); a `when` on an existing option; a library entry, landed with its re-pinned traces.
+
+**Kits** (`data/kits/<id>/kit.json`) fit to a region by slots with `is`, `requires`, `prefers`, draw from `proposals`
+tables, and state what they `provides` and `claims`. **Adventures** are installed as provinces of the first country
+(`data/adventures/countries.json`; `bin/kyrie countries --diff` shows what a change moves). The reference game itself
+(the first town, its woods and the first deep) is mostly generated: `src/world/reference-settlement.ts`,
+`data/generation/town/` and `deep/`, and `data/origins/reference.kyrt` for what each reason opens there.
+
+## 8. Voice and prose
+
+Where text lives and how a line is chosen is in [narrative.md](../authoring/narrative.md): place and thing text in
+Kyr beside what it describes; what anyone might say at a happening in `data/voice/*.json`, chosen by the most specific
+`when` (bond, manner, species, time, land…) and a hash of the moment, so the same moment always reads the same.
+
+The rules, in short ([plain-prose.md](../authoring/plain-prose.md), [narratology.md](../authoring/narratology.md)):
+
+- Ordinary events (an act's result, a journey, a generated description, a greeting) get plain, exact, literal English:
+  who does what to what, and what comes of it. No simile or wry aside on an ordinary event; no invented detail to
+  sound particular; a plain line met twice is not a fault.
+- Remarkable moments keep remarkable sentences: a wonder, a climax, a named character's own speech.
+- Empty words are an obstacle. Avoid "X, and Y, and Z" chains, "someone/something", and the "as if" tic.
+- A turn says at most three things: an act, a speech, one sensed event.
+- Read it aloud. `bun scripts/teleplay.ts` and `bun scripts/radio.ts` turn a play into a script and audio
+  ([doc/authoring/README.md](../authoring/README.md)).
+
+What holds it, in `test/small/`:
+
+- `prose-lint` holds the banned expressions out of ordinary prose, and the first hour's recorded pages free of unfilled
+  slots and doubled words.
+- `clause-load` and `empty-words` ratchet the first hour's prose (origins, the town, generated places, voice tables):
+  it may grow lighter, never heavier.
+- `corpus-words` holds the whole corpus's words under the budget (the top of this guide).
+- `colour-grammar` keeps words out of hues.
+- `bin/kyrie scene lint` gives prose advice at the line (`script speech cluster`, `script turn`), and
+  `bin/kyrie voice repeats <module dir>` finds your own phrases said again and again.
+
+An authored adventure is its author's: the ordinary-prose lint reads shared rules, voice tables, generation and
+origins, not adventures.
+
+## 9. Paintings, the encyclopedia and handbooks
+
+**Paintings.** A place is painted by what kind of place it is, read from the words of its name and id
+(`data/paintings/scenery.json`, read by `src/ui/scene-kinds.ts` and `src/ui/scenery.ts`). Name places as what they
+are. An author's own choice goes under `places` in `scenery.json`. Indoors and underground places are painted from
+within. A person's portrait is chosen by calling (`Role`), not by name: portraits show callings. Commission a painting
+only for a calling the corpus lacks. `bin/kyrie suggest paintings [--terrain t]` lists painted places no place uses
+yet. The images live in `assets/` (not in sparse worktrees); [the registry](../paintings/registry.md) is generated.
+
+**The encyclopedia** is built from the catalog, the canon and the corpus (`src/handbook/encyclopedia*.ts`):
+creatures, peoples, callings, perks, wonders (`data/generation/scenes/wonders.json`), and how things are filed
+(`data/rules/encyclopedia-kinds.json`). A scene's `[[wikilinks]]` are resolved to entries. `bun run author` (the
+rope-works, `scripts/author-serve.ts`) serves the page on this machine, rebuilds the books whenever a `.json`, `.kyr`,
+`.mercy`, `.scene` or `.kyrt` under `data/` changes, and lets each entry open the line it was read from. An engine
+change needs a restart.
+
+**Handbooks.** `bin/kyrie handbook` regenerates the PHB, DMG and MM audit (`doc/handbook/`): every rules entry and the
+status the game gives it (faithful, adapted, Kyr, not playable, unreachable). Run it after a catalog or rule edit.
+SRD-accurate changes land without a per-case ruling; rules work goes by proof slices, never a catalog import.
+
+## 10. Testing content cheaply
+
+Climb the ladder from the cheapest rung, and stop when the question is answered. A failure higher up becomes the
+cheapest reliable test lower down.
+
+**A Tiny fragment** (`test/support/tiny.ts`) proves a mechanism in a world of one module, in about a second: no
+country is drawn. Ids are the module's own under `t__`; the company must be `party`.
+
+```ts
+const t = await Tiny.start(kyr, { horizon: ['probing'] });
+await t.play("Hold the horse's head");
+expect(t.journey.offers('Put your shoulder to the wheel')).toBe(true);
+```
+
+`horizon` names the shared-rule packages beyond the kernel the fragment reads; a read beyond it fails and names the
+package (a `Thing` needs `probing`). Omit it to load every shared rule (slower).
+
+**Lint and compile.** `bin/kyrie compile <module.kyr>` prints the lowered module or the error at its line.
+`bin/kyrie lint <campaign.json>` loads and lints a campaign in seconds; `--world <seed>` lints a whole generated
+world (about 90 s). `bin/kyrie scene lint <file|dir>` lints scripts.
+
+**Play by the labels a player sees.**
+
+- `bin/kyrie play <campaign.json> [step …] --choices` plays, then lists every choice.
+- `--probe "state ditch__cart ditch__out"` asks a fact after the steps.
+- `bin/kyrie play --world <seed> ">region__s1_s4_way" …` travels straight to a place in a generated world (`>` means
+  go there).
+- `bin/kyrie reach <campaign>` plays a curious player and lists what it never reached.
+- `bin/kyrie inspect --why …` explains (§5).
+
+**A probe campaign.** A situation or site has no campaign of its own. Install it in a small country of its own under
+`test/fixtures/<id>/`, as `bin/kyrie new site <id>` writes for a site. Then a spec walks it with
+`Journey.start('test/fixtures/<id>/probe.campaign.json', '<id>')`, `j.play(...labels)`, `j.page` and
+`j.campaign.world.one('state', 'ditch__cart')`, in about a second.
+
+**Adventures** have their own scaffold and checklist: `bin/kyrie new <id> "Title"` (refuses a taken id), `bin/kyrie
+new scene|item|chapter|character <id> --in <adventure>`, and `bin/kyrie verify <id>`, which runs compile, lint,
+names, repeats, tests, traces and reach, and keeps each kind of evidence apart ([checklist.md](../authoring/checklist.md)).
+`verify` takes an adventure id only, not a situation.
+
+**What a content change moves, and how to keep its cost low.**
+
+- `bun scripts/test-changed.ts --list` says which specs a change reaches. Data is read at run time, so a change under
+  `data/situations/` reaches about 1,000 specs (about half run locally, the rest left to CI). A change under
+  `data/generation/`, `data/kits/`, `data/rules/`, `data/origins/` and the other paths in its `moving` pattern runs the
+  world canary (`test/canary.json`) too. `data/scenarios/` is not in that pattern, although a library entry moves every
+  world where it lands: run `bun run test:canary` yourself after one.
+- **Kept traces** (`test/fixtures/traces/`) replay a recorded game step by step with checksums. A change that alters
+  the world underneath without changing where play goes is re-pinned with `bun scripts/trace-repin.ts <trace>`; it
+  refuses where play goes elsewhere.
+- **The world gate** (`bun run quantity`) and **the experience gate** (`bun run quality`, from one replay of the golden
+  walk) read the world's numbers; never widen a band to pass.
+- **Write properties, not transcripts.** Assert the phase, the fact, that an act is offered or not, that a line
+  `toContain` its key words; not a page's whole text or an exact transcript. A property survives the next author's
+  change elsewhere; a transcript breaks on it.
+- Pay only for the semantics under test: a Tiny fragment for a rule, a probe campaign for a module, a generated world
+  only for placement.
+- Every new spec lands with its kept time in `test/timings.json` in the same commit, and no push-lane spec may take
+  over ten seconds. See `doc/dev/workflow.md`.
+
+## 11. A worked walk-through: a cart in the ditch
+
+This adds one small situation, a carter's cart stuck in the ditch beside a road, and takes it from file to a generated
+world. Each step below was run; the content was not committed.
+
+**1. Prove the mechanism in a Tiny fragment.** Write the module body into a spec under `test/small/` and assert the
+phases (as `test/small/situations.test.ts` does): the cart is not offered until the horse is held, then `cart`, then
+`turned`, then `done`. `bun test <spec>` ran in under a second. Two things the compiler taught on the way: a `Thing`
+needs `horizon: ['probing']`, and a `Change` inside the `Thing` did not count as serving the cart (the lint warned
+"waits on horse, but no act serves it"), so the heave is an `Action`.
+
+**2. Write the module.** `data/situations/ditch/module.json` (as in §2, with `"source": ["situation.kyr"]`) and
+`data/situations/ditch/situation.kyr`:
+
+```kyr
+Module ditch "A cart in the ditch" {
+  Description "A carter's cart has slid into the ditch beside the road, its horse still in the traces.".
+  Entity party: group "Your company".
+  Place road "the road" is room.
+  Relation calm(entity).
+  Person carter "the carter" at road { Role "a carter". Peaceable. }
+  Thing cart "the cart" at road {
+    State stuck "A cart leans in the ditch, one wheel sunk to the hub.".
+    State out "The cart stands on the road again.".
+  }
+  Entity horse: entity "the carter's horse".
+  Action soothe "Hold the horse's head" at road {
+    Requires not calm(horse).
+    On success { Assert calm(horse). }
+    Result "You hold the bridle and talk to the horse until it stops pulling.".
+  }
+  Action heave "Put your shoulder to the wheel" at road before cart {
+    Requires state(cart, stuck).
+    Time 10 minutes.
+    On success { Retract state(cart, stuck). Assert state(cart, out). Increase quantity(actor, gold) by 2. }
+    Result "The wheel comes up out of the mud. The carter presses two coins on you.".
+  }
+  Situation ditched "A cart in the ditch" at road {
+    Incident horse "the horse, pulling at the traces" of horse resolved when calm(horse).
+    Core cart "the cart, sunk to the hub" of cart after horse resolved when state(cart, out).
+    Turn "the wheel comes up out of the mud" when state(cart, out).
+    Done when state(cart, out).
+  }
+  Goal false.
+}
+```
+
+**3. A probe campaign.** `test/fixtures/ditch/country/` holds a country module (a region within `imbar`, a
+settlement, a room `lane`, `Company party "Your company" of 1 at lane.`, exporting `party`, `region` and
+`road: "lane"`), and `test/fixtures/ditch/probe.campaign.json` installs it, then the ditch with `party` and `road`
+bound to its exports (the `modules` list in §2), with a test company of one. Copy the shape `bin/kyrie new site`
+writes.
+
+**4. Lint, play, probe, explain.**
+
+```sh
+bin/kyrie lint test/fixtures/ditch/probe.campaign.json
+#   test/fixtures/ditch/probe.campaign.json [legacy]: 0 errors, 0 warnings
+bin/kyrie play test/fixtures/ditch/probe.campaign.json --choices
+#   … The company: Hold the horse's head   (the wheel is not offered yet)
+bin/kyrie play test/fixtures/ditch/probe.campaign.json "Hold the horse's head" "Put your shoulder to the wheel" \
+  --probe "state ditch__cart ditch__out"
+#   [Put your shoulder to the wheel] The wheel comes up out of the mud. … You gain 2 coin. The cart stands on the road again.
+#   state ditch__cart ditch__out: yes
+bin/kyrie inspect --why process test/fixtures/ditch/probe.campaign.json ditched "Hold the horse's head"
+#   cart waits on horse / cart served by heave / horse served by soothe
+#   advanced: "Hold the horse's head" (watch 1): horse -> cart
+bin/kyrie inspect --why command test/fixtures/ditch/probe.campaign.json - "Hold the horse's head" "Put your shoulder to the wheel"
+```
+
+**5. Give the carter words, in a scene.** Add `carter.scene` to the module's `source`:
+
+```
+---
+id: ditch-carter
+title: A cart in the ditch
+cast: carter (the carter)
+---
+SCENE carter-talk with carter
+> [once] Ask the carter where he was going
+CARTER. To the mill, before the rain.
+```
+
+`bin/kyrie scene lint data/situations/ditch` lints it, and `bin/kyrie play … "Talk to the carter" "Ask the carter
+where he was going"` plays it. (The page attributed the line "says Carter", capitalised as a name; see the friction
+notes.)
+
+**6. A spec of the installed module**, `test/ditch.test.ts`, about one second:
+
+```ts
+const j = await Journey.start('test/fixtures/ditch/probe.campaign.json', 'ditch');
+expect(j.offers('Put your shoulder to the wheel')).toBe(false);
+await j.play("Hold the horse's head", 'Put your shoulder to the wheel');
+expect(j.page).toContain('The cart stands on the road again');
+expect(j.campaign.world.one('state', 'ditch__cart')).toBe('ditch__out');
+```
+
+Record its time in `test/timings.json`.
+
+**7. Place it in the generated world.** Write `data/scenarios/ditch.scenario.json` (§7) and add it to
+`data/scenarios/library.json`. Then:
+
+```sh
+bin/kyrie world 2 | grep ditch                  #   fits  ditch / ditch <- ditch: town=s4, road=s1_s4_way
+bin/kyrie inspect --why placement --world 2 ditch
+bin/kyrie play --world 2 ">region__s1_s4_way" "Hold the horse's head" "Put your shoulder to the wheel"
+#   … A cart leans in the ditch, one wheel sunk to the hub. The carter is here.
+#   [Put your shoulder to the wheel] … The cart stands on the road again.
+```
+
+It was placed in worlds 2 to 6 and not in 1, 7 or 8.
+
+**8. What it cost.**
+
+- `test/small/corpus-words` failed: the module added 112 words to a corpus over its budget. Make room before landing.
+- The library entry moved world 2's other placements (see §7).
+- `bun scripts/test-changed.ts --list` reached 1,082 specs, and did not ask for the world canary (see §10).
+
+Land the module and its probe spec first, and the library entry separately, with its re-pinned traces. If the
+situation should appear only in the reference town, a template group in `data/generation/` moves less.
+
+## When the language is not enough
+
+If a story needs something Kyr cannot say, do not write a hand-made flag. Look in
+[forms.md](../../packages/kyr-lang/doc/reference/forms.md) first. Then write it as a wanted scenario in the feature
+file of the capability it needs (`doc/features/<aspect>/<capability>.feature`; [registers.md](../architecture/registers.md)).
+An adventure branch writes what its author needed and the engine lacked in `doc/adventures/<id>/friction.md`
+([extending.md](../../packages/kyr-lang/doc/user-guide/introduction/extending.md)).
+
+## Appendix: notes this guide supersedes or contradicts
+
+These notes stay as they are; this list says where they differ from the code today.
+
+- [data/README.md](../../data/README.md): its "Current composition" section is marked obsolete in place. Its table
+  has no `openings/`, `origins/`, `goings-on/`, `adventures/`, `voice/` or `paintings/` rows, and the text still names
+  `regions/` and `institutions/`, which no longer exist. Its `scenarios/` row is today's placement records, which
+  clash with the planned `scenarios/` of stories.
+- [doc/authoring/README.md](../authoring/README.md): says the trail is "ten pages" while the pages say "page n of 9".
+  Its commands were run on `fbf38d58` (6 November); `bun run author`, the corpus budget, scene play and `inspect --why
+  command|process` came after.
+- [script-dialect.md](../authoring/script-dialect.md): it does not cover `## Stakes`, `## Aims`, the front matter's
+  `things:`, `facts:`, `flags:`, `bound:` and `known:`, talk pages with `> [once]` topics and `(learn …)`, or `PERSON`
+  heads (`data/goings-on/factors/cavel.scene`). §4 above covers them.
+- [first-encounter.md](../../packages/kyr-lang/doc/user-guide/introduction/first-encounter.md): its "known limit" (a
+  preset company of three, M19-75) is past. `bin/kyrie new` now writes a test company of one (`src/cli/new-tool.ts`).
+- [variations-with-deem.md](../../packages/kyr-lang/doc/user-guide/introduction/variations-with-deem.md): its count
+  of TypeScript generators (27 of 61, 6 November) is dated. Its `site/index.html?world=<seed>` address sits uneasily
+  with AGENTS.md's "no hidden switches" ruling (OR-8597).
+- The first hour's words ratchet ("take an axe", 29 November) is superseded, for words alone, by the corpus budget
+  (OR-9211); clause and sentence quality in the first hour still ratchet.
+- [the manual](../../packages/kyr-lang/doc/manual/authoring-a-world.md), §4: it presents a `Change` inside a `Thing`
+  as the way to change a thing's state. That is still true, but such a change does not serve a situation's incident
+  for `after`; an `Action` does (§5).
+- [scenes-and-opportunities.md](../../packages/kyr-lang/doc/user-guide/introduction/scenes-and-opportunities.md)
+  cites `src/ui/affordances.ts` and `src/ui/promotion.ts`, which no longer exist.
+- [checklist.md](../authoring/checklist.md) and `bin/kyrie verify` serve adventures only. Situations, goings-on and
+  kits have no equivalent; a probe campaign and a spec stand in (§10).
