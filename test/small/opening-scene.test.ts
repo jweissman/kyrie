@@ -6,7 +6,7 @@ import { StockOpenings } from '../../src/world/stock-openings';
 import { Tiny } from '../support/tiny';
 import { WhyCommand } from '../../src/cli/why-command';
 import { SceneLint } from '../../src/cli/scene-lint';
-import { DeclaredLines, SceneModules, World, ModuleWriter } from 'kyr-lang';
+import { DeclaredLines, SceneModules, World, ModuleWriter, WorldReceipts } from 'kyr-lang';
 
 // An opening written as a scene script (OR-7825, the adit, Under the fall; OR-9162, its script alone): read as one
 // module, the script lowered, the template's slots ({town}) left for the world to fill.
@@ -20,7 +20,14 @@ describe('an opening in scene form', () => {
     expect(census.missing).toEqual([]);
     expect(census.privateReads).toEqual([]);
     const flags = census.privateRequirements.map(r => r.flag);
-    expect(flags.length).toBeLessThanOrEqual(22);
+    expect(flags.length).toBeLessThanOrEqual(9);
+    const recalls = mill.actions.filter(a => a.recalls);
+    expect(recalls.length).toBeGreaterThanOrEqual(13);
+    for (const a of recalls) {
+      const receipt = WorldReceipts.call(mill.id, a.recalls!);
+      expect(a.requires).toMatchObject({ kind: 'and', right: receipt });
+      expect(mill.actions.find(q => q.id === a.recalls)!.success).toContainEqual({ kind: 'assert', call: receipt });
+    }
     for (const gone of ['caged', 'penned', 'sheltered']) { expect(flags).not.toContain(gone); }
     const trap = mill.actions.find(a => a.id === 'tell_morrow_the_silver_lies_in_the_toll_pit')!;
     expect(trap.success).toContainEqual({ kind: 'assert', call: ModuleWriter.call('captured', 'actor', 'captain') });

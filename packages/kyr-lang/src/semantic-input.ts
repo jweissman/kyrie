@@ -18,7 +18,7 @@ export type SemanticInput = { kind: 'route'; spec: RouteSpec } | { kind: 'occasi
   | { kind: 'expansion'; spec: ExpansionSource };
 
 export class SemanticInputs {
-  static read(input: SemanticInput): SemanticRecord {
+  static read(input: SemanticInput, module = 'source'): SemanticRecord {
     const m: Module = { id: 'source', name: '', description: '', kinds: [], entities: [], relations: [],
       measures: [], queries: [], initial: [], actions: [], goal: { kind: 'boolean', value: false },
       budget: { kind: 'number', value: 0 } };
@@ -30,7 +30,7 @@ export class SemanticInputs {
       case 'situation': Situations.lower(m, input.spec); break;
       case 'expansion': MacroUses.record(m, input.spec); break;
       case 'riddle': {
-        const transitions = Riddles.acts(input.spec, ModuleParser).map(a => a.transition);
+        const transitions = Riddles.acts(input.spec, module, ModuleParser).map(a => a.transition);
         Riddles.record(m, { ...input.spec, transitions });
         break;
       }

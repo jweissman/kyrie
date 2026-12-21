@@ -54,7 +54,7 @@ const silent = ['canTrain', 'relieves', 'untilTurn', 'dice', 'watch', 'untilDark
   // never news.
   'hasCalling', 'hasAncestry', 'craft', 'temperament', 'keenness',
   'price', 'goodsPrice', 'itemKind', 'thanksPriced', 'thanksPricedItem', 'withheld', 'objected', 'searched', 'stage',
-  'stageDue', 'tolerates', 'peaceable', 'addressed', 'acquainted', 'greeted', 'been', 'tookWay', 'stoodAt',
+  'stageDue', 'tolerates', 'peaceable', 'receipt', 'addressed', 'acquainted', 'greeted', 'been', 'tookWay', 'stoodAt',
   'arrivedAt', 'toldMatter', 'toldBy', 'warned', 'dark', 'unlit', 'persona', 'keeps', 'able', 'awake',
   // A band's terms, whether its fight is a bout (core.kyr's yields), are its disposition, as peaceable is: what comes
   // of them is told by the fight's own lines (yielded, routed). The adit's badger takes them as a light shows it

@@ -148,8 +148,8 @@ describe('a riddle put by someone', () => {
       const step = t.steps.at(-1)!;
       return step.kind === 'write' ? `${step.change.kind} ${step.change.call.name}` : step.kind;
     });
-    expect(last).toEqual(['assert said_rite', 'assert answered_rite', 'assert answered_rite', 'assert answered_rite',
-      'choice', 'assert said_rite_again']);
+    expect(last).toEqual(['assert receipt', 'assert answered_rite', 'assert answered_rite', 'assert answered_rite',
+      'choice', 'assert receipt']);
   });
   it('runs as transitions in the reference: its right answer a write, its recall by the host\'s check either way',
     async () => {

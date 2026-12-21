@@ -7,6 +7,7 @@ import { PersonParser } from './person-parser';
 import { Guards } from './guards';
 import { SemanticRecords as S, type Span } from './semantic-record';
 
+type Act = { transition: Transition; offer: Offer };
 type Node = ohm.Node;
 interface Field { field: string; value: unknown }
 interface Asked {
@@ -57,9 +58,7 @@ export class Riddles {
   // Riddle = "Riddle" RiddleHead "{" RiddleBody
   static Riddle(this: void, word: Node, head: Node, _open: Node, body: Node) {
     const spec = { ...Riddles.ast(head) as object, ...Riddles.ast(body) as object, span: S.span(word) } as RiddleSpec;
-    const acts = Riddles.acts(spec, Riddles.M);
-    return { field: 'riddle', value: { spec: { ...spec, transitions: acts.map(a => a.transition) },
-      fields: Riddles.lower(spec, acts) } };
+    return { field: 'riddle', value: { spec } };
   }
   // RiddleHead = ident RiddleWho string RiddleWhen
   static RiddleHead(this: void, id: Node, who: Node, title: Node, when: Node) {
@@ -116,24 +115,31 @@ export class Riddles {
   // question and the again writes; the recall a choice of two means, by its check or otherwise), made the Operator the
   // host runs with what its declaration offers (Transitions.operator): the same a hand would have written (proved equal
   // by test/small/riddle-lowered).
+  static declare(module: Module, spec: RiddleSpec, declare: (f: Field) => void) {
+    // Only now is the module that will own each topic receipt known.
+    const acts = Riddles.acts(spec, module.id);
+    for (const f of Riddles.lower(spec, acts)) { declare(f); }
+    Riddles.record(module, { ...spec, transitions: acts.map(a => a.transition) });
+  }
   static lower(r: RiddleSpec, acts: readonly { transition: Transition; offer: Offer }[]): Field[] {
     const states = [`${r.id}_put`, `${r.id}_doubted`].map(name => ({ field: 'relation',
       value: { name, types: ['group'], exclusive: false } }));
     // Each act's latch relations declared before it, each once, as its declaration had declared them (OR-4923).
     const declared = new Set<string>();
     return [...states, ...acts.flatMap(({ transition, offer }) => [
-      ...Transitions.latches(transition, offer).filter(name => !declared.has(name) && declared.add(name))
-        .map(name => ({ field: 'relation', value: { name, types: [], exclusive: false, private: true } })),
+      ...offer.answers && !declared.has(offer.answers) && declared.add(offer.answers)
+        ? [{ field: 'relation', value: { name: `answered_${offer.answers}`, types: [], exclusive: false, private: true } }]
+        : [],
       { field: 'action', value: Transitions.operator(transition, offer) }])];
   }
   // Its acts as transitions, each with its offer: the question put, its answers, the recall and the again.
-  static acts(r: RiddleSpec, M: typeof ModuleParser): { transition: Transition; offer: Offer }[] {
+  static acts(r: RiddleSpec, module: string, M: typeof ModuleParser = Riddles.M): Act[] {
     const { call, and, assert } = Riddles;
     const put = call(`${r.id}_put`, 'actor'), doubted = call(`${r.id}_doubted`, 'actor');
     const open: Predicate = { kind: 'not', value: r.until };
     const wrong = [assert(doubted), assert(call('knows', 'actor', r.wrong))];
     const asked = TemplatedPredicates.topic(r.speaker, false, M.predicate), yes = M.predicate('true');
-    const topic = Riddles.topic.bind(Riddles, r, asked);
+    const topic = Riddles.topic.bind(Riddles, r, module, asked);
     return [
       topic({ id: r.id, label: r.title, says: r.asks.says, when: and(r.when, open), extra: { once: true },
         success: [assert(put), assert(call('knows', 'actor', r.asks.teaches))] }),
@@ -143,13 +149,13 @@ export class Riddles {
       ...r.again ? [topic({ id: r.again.id, label: r.again.label, says: r.again.says, extra: { once: true },
         when: and(Riddles.wronged(r.again.when, doubted), open), success: r.solved })] : []];
   }
-  private static topic(r: RiddleSpec, asked: Predicate, t: Asked): { transition: Transition; offer: Offer } {
+  private static topic(r: RiddleSpec, module: string, asked: Predicate, t: Asked): Act {
     const success = PersonParser.told(Guards.read(`Topic ${t.id}`, t.success, new Set(['actor', 'site'])), r.speaker);
     // Its latch (asked once; an answer given) is a step of its transition, not added by its declaration after it.
     const plain: Transition = { id: t.id, name: t.label, parameters: Riddles.parameters(),
       requires: Riddles.and(asked, t.when), steps: Transitions.writes(success), takes: { cost: 1, watches: 0 },
       speaker: r.speaker, source: { form: 'Riddle', id: r.id } };
-    return { transition: Transitions.latched(plain, t.extra ?? {}),
+    return { transition: Transitions.latched(plain, t.extra ?? {}, module),
       offer: { description: '', topic: true, report: t.says, ...t.extra, latched: true } };
   }
   private static call(this: void, name: string, ...args: string[]): Call { return { kind: 'call', name, args }; }
@@ -157,7 +163,7 @@ export class Riddles {
   private static assert(this: void, c: Call): Change { return { kind: 'assert', call: c }; }
   // Calling the answer to mind, at the speaker, once asked: a minute's thought, and solved by the check or, otherwise,
   // as a wrong answer.
-  private static recall(r: RiddleSpec, put: Call, wrong: Change[]): { transition: Transition; offer: Offer } {
+  private static recall(r: RiddleSpec, put: Call, wrong: Change[]): Act {
     const c = r.recall!, call = Riddles.call;
     return { transition: { id: c.id, name: c.label, parameters: Riddles.parameters(),
       requires: S.all(call('able', 'actor'), call('at', 'actor', 'site'), call('at', r.speaker, 'site'),

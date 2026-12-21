@@ -73,11 +73,12 @@ describe('every committed change classified (ConsequencePolicy)', () => {
     const a = ConsequencePolicy.authored(m, { action: 'none', result: 'success' });
     expect([...a.kept]).toEqual(['asked', 'tries']);
   });
-  it('keeps the latches the language lowers private: an event\'s once, a topic put once', () => {
+  it('keeps an event private and remembers a topic by a silent receipt', () => {
     const m = ModuleParser.parse('Module m "M" { Entity party: group "You". Entity yard: place "Yard". '
       + 'Entity bran: person "Bran". Event gate_shut at yard when true "The gate bangs shut.". '
       + 'Topic bran_ask with bran "Ask Bran the way" when true once { Says "West.". } Goal false. }');
-    expect(m.relations.filter(r => r.private).map(r => r.name).sort()).toEqual(['once_gate_shut', 'said_bran_ask']);
+    expect(m.relations.filter(r => r.private).map(r => r.name).sort()).toEqual(['once_gate_shut']);
+    expect(ConsequencePolicy.classify('+ receipt(m:act:bran_ask)', [], 'party')).toBe('silent');
   });
   it('keeps a rule\'s writes heard at a place and unheard as the world elsewhere, and a witness before a declaration', () => {
     const call = (name: string) => ({ kind: 'call' as const, name, args: ['party'] });

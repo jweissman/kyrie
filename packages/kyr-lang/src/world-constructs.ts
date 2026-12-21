@@ -1,3 +1,4 @@
+import { WorldReceipts } from './world-receipts';
 import { ItemNames } from './item-names';
 import type { Anchor, Call, Change, Module, Predicate } from './module';
 import type { VocabularyContext } from './vocabulary';
@@ -384,7 +385,7 @@ export class WorldConstructs {
   // review's A19, 10 of Tessary's 82 and 12 of a generated country's 101).
   // One that says something else again (`Says "…" again "…"`: R60, a person asked the same thing three days later had
   // only one answer) is asked again for that, whatever it did; it must be a question, to be asked again.
-  static recall(action: Module['actions'][number], says?: string): Module['actions'][number][] {
+  static recall(module: string, action: Module['actions'][number], says?: string): Module['actions'][number][] {
     const name = typeof action.name === 'string' ? action.name : '';
     const asked = /^(Ask .+?) (about|what|where|who|whom|why|how|whether|if|for|after) /;
     if (says !== undefined && !asked.test(name)) {
@@ -398,7 +399,7 @@ export class WorldConstructs {
       ...action.identity ? { identity: { installation: action.identity.installation,
         declaration: `${action.identity.declaration}_again` } } : {},
       requires: { kind: 'and', left: WorldConstructs.taught(structuredClone(action.requires), action.success),
-        right: { kind: 'call', name: `said_${action.id}`, args: [] } }, success: [], failure: [] }];
+        right: WorldReceipts.call(module, action.id) }, success: [], failure: [] }];
   }
   // What asking teaches, and nothing else.
   private static readonly learnt = new Set(['knows', 'toldBy', 'heard']);
@@ -410,10 +411,10 @@ export class WorldConstructs {
     return own ? { kind: 'boolean', value: true } : p;
   }
   // An answer to a question put to the company: offered once the question, a topic put once, has been put (its
-  // said_ latch), and no other answer to it has been given (A topic could not take an answer: Low Water's 5, the
+  // receipt), and no other answer to it has been given (A topic could not take an answer: Low Water's 5, the
   // Liberty of the Ice's 10, Callow's question with three answers that the page could not show as answers to it).
   static answer(module: Module, action: Module['actions'][number], question: string) {
-    const put = { kind: 'call' as const, name: `said_${question}`, args: [] };
+    const put = WorldReceipts.call(module.id, question);
     const given = { kind: 'call' as const, name: `answered_${question}`, args: [] };
     if (!module.relations.some(r => r.name === given.name)) {
       module.relations.push({ name: given.name, types: [], exclusive: false, private: true });
@@ -432,11 +433,5 @@ export class WorldConstructs {
     action.requires = { kind: 'and', left: action.requires, right: { kind: 'not', value: call } };
     action.success = [...action.success, { kind: 'assert', call }];
     action.failure = [...action.failure, { kind: 'assert', call }];
-  }
-  static once(module: Module, action: Module['actions'][number]) {
-    const latch = `said_${action.id}`;
-    module.relations.push({ name: latch, types: [], exclusive: false, private: true });
-    action.requires = { kind: 'and', left: action.requires, right: { kind: 'not', value: { kind: 'call', name: latch, args: [] } } };
-    action.success = [...action.success, { kind: 'assert', call: { kind: 'call', name: latch, args: [] } }];
   }
 }

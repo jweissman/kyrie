@@ -55,7 +55,7 @@ export class WorldReceipts {
     action.success = [...action.success, { kind: 'assert', call: { ...receipt, args: [...receipt.args] } }];
   }
   // The language's receipt relation, declared once in a module that keeps or reads one.
-  private static declare(module: Module): void {
+  static declare(module: Module): void {
     if (!module.relations.some(r => r.name === this.relation)) {
       module.relations.push({ ...this.signature, types: [...this.signature.types] });
     }

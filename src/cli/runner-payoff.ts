@@ -14,7 +14,7 @@ export class RunnerPayoff {
   private readonly made = new Map<string, string[]>();
   // And not the bookkeeping of what was said and carried, nor the world's own ticking elsewhere (prices, larders):
   // a change counts where it touches the company or what the act was done to.
-  private static readonly kept = new RegExp(`^[+-] (\\w+__)*(${['said_', 'heard_', 'toldBy', 'readIn', 'learnedFrom',
+  private static readonly kept = new RegExp(`^[+-] (\\w+__)*(${['receipt\\(', 'heard_', 'toldBy', 'readIn', 'learnedFrom',
     'carried', 'goodsPrice', 'larder', 'wages', 'lingered', 'arrivedAt', 'tookWay', 'addressed', 'acquainted', 'tried',
     'greeted', '\\w*answered', '\\w*asked', '\\w*noted',
     // What a member could be taught, every ability at once as the experience comes: 68 of them after one act, from

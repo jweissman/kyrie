@@ -1,3 +1,4 @@
+import { WorldReceipts } from './world-receipts';
 import type { Call, Change, Operator, Predicate, Sense, Value } from './module';
 import { Senses } from './senses';
 import type { Effect } from './parse';
@@ -151,29 +152,21 @@ export class Transitions {
     return { cost: takes.cost, time: takes.watches, ...takes.duration ? { duration: takes.duration } : {},
       ...takes.minutes !== undefined ? { minutes: takes.minutes } : {}, ...takes.until ? { until: takes.until } : {} };
   }
-  // A topic's latch as its transition's own (OR-4923): put once, it is not offered again once said (said_<id>); an
-  // answer to a question put is offered once the question is (said_<q>) and no answer has been given (answered_<q>),
-  // and gives one. Its condition and its last write, as the declaration had added them after (WorldConstructs.once
-  // and answer), so that the act the host runs is the same; the relations they name are the latches' (latches).
-  static latched(t: Transition, latch: { once?: boolean; answers?: string }): Transition {
+  // The same receipt as an ordinary topic, kept in the transition itself (OR-4923).
+  static latched(t: Transition, latch: { once?: boolean; answers?: string }, module: string): Transition {
     let { requires, steps } = t;
-    const call = Transitions.flag;
     if (latch.once) {
-      requires = { kind: 'and', left: requires, right: { kind: 'not', value: call(`said_${t.id}`) } };
-      steps = [...steps, ...this.writes([{ kind: 'assert', call: call(`said_${t.id}`) }])];
+      const receipt = WorldReceipts.call(module, t.id);
+      requires = { kind: 'and', left: requires, right: { kind: 'not', value: receipt } };
+      steps = [...steps, ...this.writes([{ kind: 'assert', call: WorldReceipts.call(module, t.id) }])];
     }
     if (latch.answers) {
-      const given = call(`answered_${latch.answers}`);
-      requires = { kind: 'and', left: requires,
-        right: { kind: 'and', left: call(`said_${latch.answers}`), right: { kind: 'not', value: given } } };
+      const given: Call = { kind: 'call', name: `answered_${latch.answers}`, args: [] };
+      requires = { kind: 'and', left: requires, right: { kind: 'and', left: WorldReceipts.call(module, latch.answers),
+        right: { kind: 'not', value: given } } };
       steps = [...steps, ...this.writes([{ kind: 'assert', call: given }])];
     }
     return { ...t, requires, steps };
-  }
-  private static flag(this: void, name: string): Call { return { kind: 'call', name, args: [] }; }
-  // The relations a latch writes: said_<id> where it is put once, answered_<q> where it answers q.
-  static latches(t: Transition, latch: { once?: boolean; answers?: string }): string[] {
-    return [...latch.once ? [`said_${t.id}`] : [], ...latch.answers ? [`answered_${latch.answers}`] : []];
   }
   static writes(changes: readonly Change[]): Step[] { return changes.map(change => ({ kind: 'write' as const, change })); }
   // One act done by a check, or otherwise: the means its outcome takes, each its writes.
