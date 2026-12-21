@@ -1,7 +1,6 @@
 import type { Campaign } from '../campaign/campaign';
 import type { Screen } from './screen-types';
-import { Delta, EntityIndex } from 'kyr-lang';
-import { EventDelta } from '../campaign/event-delta';
+import { EntityIndex } from 'kyr-lang';
 import { Passages } from './passages';
 import { Threshold } from './threshold';
 import { AimLeading } from './aim-lead';
@@ -55,14 +54,8 @@ export class LeadsOn {
   // the rest with that one): the words said the place is there, so the way there leads on, saying who told of it. Near
   // alone: a walk about the town to it, or a way out of here straight to it; never across the hex (the map's).
   static told(campaign: Campaign, screen: Screen): Map<string, string> {
-    const out = new Map<string, string>(), here = screen.place.id, log = campaign.history;
-    const company = campaign.playerActor ?? 'party', been = VisitedPlaces.of(campaign, company);
-    let came = log.length - 1;
-    while (came > 0 && !Delta.facts(EventDelta.of(log[came]!), 'at').some(([who]) => who === company)) { came--; }
-    const told = new Map<string, string | undefined>();
-    for (const e of log.slice(0, Math.max(0, came))) {
-      for (const p of e.places ?? []) { if (!told.has(p)) { told.set(p, e.speaker); } }
-    }
+    const out = new Map<string, string>(), here = screen.place.id;
+    const { visited: been, told } = VisitedPlaces.account(campaign, campaign.playerActor ?? 'party');
     const around = new Set((screen.around ?? []).map(d => d.id));
     for (const [place, by] of told) {
       if (been.has(place) || place === here || Passages.leaves(campaign.module, here, [place])) { continue; }

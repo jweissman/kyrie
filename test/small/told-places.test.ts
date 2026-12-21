@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { ToldWalk } from '../support/told-walk';
+import type { Campaign, CampaignEvent } from '../../src/campaign/campaign';
+import { VisitedPlaces } from '../../src/presentation/visited-places';
 import { LeadsOn } from '../../src/presentation/leads-on';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { Runner } from '../../src/cli/runner';
@@ -27,6 +29,28 @@ const party = [{ name: 'Hild', raceId: 'human', classId: 'warrior' }];
 const start = () => Tiny.start(yard, { horizon: [], party });
 
 describe('a place told of', () => {
+  it('reads a direction once on leaving, even if named late, and forgets a discarded visit', async () => {
+    const { campaign: c } = await start(), history: CampaignEvent[] = [];
+    const view = { history, module: c.module, world: c.world } as Campaign;
+    const leads = () => [...VisitedPlaces.account(view, 'party').told];
+    let reads = 0;
+    const turn = (changes: string[]): CampaignEvent => ({ action: 'wait', changes, combat: [], elapsed: 1,
+      result: 'success' });
+    const first = turn([]);
+    history.push(first);
+    expect(leads()).toEqual([]);
+    Object.defineProperty(first, 'places', { get() { reads++; return ['lane']; } });
+    history.push({ ...turn([]), places: ['lane'], speaker: 'tam' }, { ...turn(['+ at(party, court)']), places: ['yard'] });
+    expect(leads()).toEqual([['lane', undefined]]);
+    history.push(turn([]));
+    expect(leads()).toEqual([['lane', undefined]]);
+    expect(reads).toBe(1);
+    history.length = 1;
+    expect(leads()).toEqual([]);
+    history[0] = { ...turn([]), places: ['vault'], speaker: 'tam' };
+    history.push(turn(['+ at(party, court)']));
+    expect(leads()).toEqual([['vault', 'tam']]);
+  });
   it('is kept with the history, and come near it, the way there is led with, saying who told of it', async () => {
     const t = await start(), c = t.campaign;
     await t.play('Talk to Tam', 'Ask Tam where work is', 'Take your leave');
