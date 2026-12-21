@@ -35,6 +35,17 @@ const adit = (seed: string, careful = true) => {
   return { broke, won: b.state.outcome === 'fighters', near: ours.some(c => c.hp <= c.maxHp / 3) };
 };
 describe('the expeditions\' caution', () => {
+  it('steps back from a lethal newcomer even when each decision gets a fresh context (OR-10354)', async () => {
+    const t = await Tiny.start(`
+      Place cave "The cavern" is room. Company party "You" of 1 at cave.
+      Goal false.`, { horizon: ['inhabitants'] });
+    const arrival = { room: '', bands: new Set<string>() }, met = { n: 0 }, shunned = new Set<string>();
+    const keeper = 'attack(keeper)', visitor = 'attack(mouther)';
+    expect(QuantityCaution.away(t.session, [keeper], { arrival, met, shunned })).toBeUndefined();
+    expect(QuantityCaution.away(t.session, [keeper, visitor], { arrival, met, shunned })).toBe('back');
+    expect(shunned.has('t__cave')).toBe(true);
+    expect(QuantityCaution.away(t.session, [visitor], { arrival, met, shunned })).toBe('home');
+  });
   it('puts on the cloak bought for the next descent (OR-10335)', async () => {
     const t = await Tiny.start(`Module region "The house" {
       Place s1_taproom "the taproom" is room. Company party "You" of 1 at s1_taproom.
