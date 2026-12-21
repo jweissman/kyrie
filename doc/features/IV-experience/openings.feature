@@ -260,11 +260,13 @@ Feature: Openings
     How: a direction; first proved as one opening of the reference game, the safehouse a place the world keeps
     When: M23, Game and World
 
+  @OR-7729
   Scenario: Captain Morrow a warrior again in the oubliette, beaten with the knots tied (OR-7729)
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
     Test: leads every step by gold on pufopude, the ruse missed and the grate climbed to, the talk refused, to a warrior Morrow beaten and the release
 
+  @OR-7763
   Scenario: The forecast before the oubliette's yard reads beatable with the knots tied (OR-7763)
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
@@ -319,17 +321,20 @@ Feature: Openings
       budget); the verb count stays as the prose's signal of acts that could be one
     When: M22-beta, Game
 
+  @OR-7910
   Scenario: Every new life in the reference game begins constrained, never on the debt or no opening (OR-7910)
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
     Test: is drawn among the openings for a new life in the reference game, never for a kept or named world
 
+  @OR-7911
   Scenario: The light orchestrated: three matches against the draught, and Wenna's whisper when all fail (OR-7911)
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
     Test: lights the pit by three matches against the draught, and Wenna's flint when all three fail
 
-  Scenario: A talk, a recruitment and a fight, in that order, within nine acts of the first (OR-7912)
+  @OR-7912
+  Scenario: A talk, a fight and a recruitment within twelve acts (OR-7912, order revised by OR-8733)
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
     Test: comes to a talk, a fight and a recruitment within twelve acts, in that order
@@ -970,6 +975,7 @@ Feature: Openings
     When: M22-beta, World
 
 
+  @OR-8735
   Scenario: A hundred starts drawn, each the reference game's, in every terrain a first town is written for (OR-8735)
     Spec: test/small/start-census.test.ts
     In: a hundred starts, drawn

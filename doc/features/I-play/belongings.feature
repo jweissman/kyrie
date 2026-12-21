@@ -450,6 +450,7 @@ Feature: Belongings with a history
     How: a spec over an opening that holds the gear
     When: M22-beta, Game
 
+  @OR-9860
   Scenario: holds each stage at its count or above
     Spec: test/small/item-pipeline.test.ts
     In: the things of the catalog, defined to integrated

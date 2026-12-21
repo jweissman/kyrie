@@ -53,12 +53,13 @@ Feature: Paintings by terrain, subject, season, weather and light
       1280 and 390
     When: the grammar of the interface, filed 2 Dec
 
-  Scenario: No page draws the parchment: Options, the Book, the encyclopedia over the game, creation's book and the callings' wheel on the dark glass (OR-7721, OR-8148)
+  @OR-7721
+  Scenario: Only the books may draw parchment. Options, creation and the callings' wheel stay on dark glass (OR-7721, OR-8148, revised by OR-8507)
     Spec: test/small/no-parchment.test.ts
     In: no page draws the parchment
     Test: sets no light colour scheme, and none of the parchment's paper or inks
 
-  Scenario: Every page read is laid on the dark, no ground on it lighter than the glass (OR-7721, OR-8148)
+  Scenario: Outside the books, no reading surface is lighter than the glass (OR-7721, OR-8148)
     Spec: test/small/no-parchment.test.ts
     In: no page draws the parchment
     Test: lays every page read on the dark: no ground on it lighter than the glass

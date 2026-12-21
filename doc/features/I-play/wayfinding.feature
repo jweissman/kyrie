@@ -266,3 +266,30 @@ Feature: Wayfinding and bearings
       play, 24 December
     Status: open (24 Dec)
     When: M22-beta, Game
+
+  @OR-7899 @P2 @requirement
+  Scenario: An in-hex map of the place, its compass routes and the way back to the surface
+    Wanted: Under compactification the world map is off (OR-7895); what a company needs in its one hex is a map of
+      that place found in play: its topology (the town, the woods' points of interest, the deep's levels), the routes
+      the compass already knows drawn on it, and the way back up to the surface from wherever it stands below
+      (the owner's play of 6 December)
+    How: an engine-owned topological view of the start's hex, the compass's routes (Compass) as its edges, earned by a
+      find as the rail's surfaces are; drawn alike by the page, the Spectrum and the terminal
+    Status: open (r5, recovered from hex-1210 at 8d117b2d5).
+    When: M22-beta, Game (not built in hex-1210)
+
+  @OR-7900 @P2 @requirement
+  Scenario: The reasons and works that lay across the hex brought into it
+    Wanted: With the world map off, only a distant work's aim learned by rumour or from a fellow traveller (a work's
+      _sought: the Cloudtower, a watchtower of the Star-Readers ten legs off on pufopude) is let go across the hex
+      (OR-7932, narrowed 6 December). Held for now though their places lie across it, until brought inside: the
+      origins' errands (kin, courier, lost, map, the debt's creditor, the drover's ruts), the town's leads into each
+      province (the signs on the green), the three deep modules told by the third day, and the makers' works an
+      origin's ending points to. At the Cloudtower the only way in, the broken stair, needs climbing or a rope, drawn
+      by no row that says so; the letters round the door need lore. Place what they need within the start's hex,
+      topologically (a watchtower on a height of the old woods, the next town's errand a house in this one), so that
+      each is held within the hex and the distant works' aims come back
+    How: the works' placement (RegionWorks) and Origins.surveyed's reasons placed within the first hex, as the
+      reference game's deep is; a walk over a seed pool that every origin holds an aim within the hex
+    Status: open (r5, recovered from hex-1210 at 8d117b2d5).
+    When: M22-beta, World

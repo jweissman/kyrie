@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { RegisterTickets } from '../../scripts/register-tickets';
 import { FeatureCatalogFormat } from '../../scripts/features-format';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 
 // The register is read as tickets and its rows placed on features (the owner, 15 November: register items as specific
 // issues, and a formal feature map from the defects, reports and requests). The map is held to the register and to the
@@ -11,6 +11,17 @@ const root = RegisterTickets.root, map = RegisterTickets.map();
 // The record, the buglist and the feature files' scenarios with ids, read as one (doc/architecture/registers.md).
 const rows = RegisterTickets.every(map);
 describe('the register as tickets', () => {
+  it('keeps each explicit OR id from a dated beta ask in the registers or the record', () => {
+    const dir = `${root}/doc/architecture/mission-22/beta/asks`;
+    const ids = new Set(rows.map(r => r.id));
+    const asks = readdirSync(dir).filter(name => /^\d{4}-\d{2}-\d{2}-.*\.md$/.test(name));
+    expect(asks.length).toBeGreaterThan(0);
+    const missing = asks.flatMap(name => {
+      const refs = readFileSync(`${dir}/${name}`, 'utf8').match(/\bOR-\d+\b/g) ?? [];
+      return [...new Set(refs)].filter(id => !ids.has(id)).map(id => `${name} → ${id}`);
+    });
+    expect(missing).toEqual([]);
+  });
   it('formats keyed placements without reordering priority rules', () => {
     const text = readFileSync(FeatureCatalogFormat.file, 'utf8');
     expect(JSON.parse(FeatureCatalogFormat.format(text))).toEqual(JSON.parse(text));

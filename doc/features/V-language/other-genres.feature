@@ -37,6 +37,7 @@ Feature: A world of ships, engines, instruments and crews without Westernesse's 
       flown; and the same story's shape (an overextended empire's succession, a dark enemy rising). Acceptance: a seeded
       headless walk from the door earns, takes a job and leaves the first station within the first expedition | the owner, 15 December (asks/2026-12-15-tethys-company-rail.md)
 
+  @OR-8642
   Scenario: Tethys painted from the moon terrain, high science fiction from its first frame
     Spec: test/small/tethys-paintings.test.ts
     In: Tethys's places

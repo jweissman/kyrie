@@ -64,6 +64,7 @@ Feature: Lodging and rest
     Note: the inn's night is met; downtime's choices are this row
     When: M22-beta, feature map
 
+  @OR-7713
   Scenario: is bought outright: a home that keeps a find on its shelf and a friend waiting, and counts the return
     Spec: test/features/world/the-loft-kept.pin.test.ts
     In: World › The loft kept
