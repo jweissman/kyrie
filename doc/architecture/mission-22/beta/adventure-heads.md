@@ -26,14 +26,14 @@ asking how it blocks or harms the company. It reads equipment requirements by pa
 A comparison on one CI runner measured the median of seven carter conversations from
 independent session copies, with the baseline process first. After each set the complete
 screen and next choices agreed byte for byte.
-[Paired comparison](https://github.com/jweissman/kyrie/actions/runs/50878251431)
+[Paired comparison](https://github.com/jweissman/kyrie/actions/runs/50879621553)
 
 | Installed heads | Offer and next choices, before → after | Screen in the median sample | Itinerary in the median sample |
 |---:|---:|---:|---:|
-| 0 | 217.4 → 189.6 ms | 77 → 63 ms | 61 → 45 ms |
-| 59 | 360.2 → 305.3 ms | 137 → 119 ms | 75 → 56 ms |
+| 0 | 220.1 → 179.9 ms | 49 → 44 ms | 70 → 38 ms |
+| 59 | 392.8 → 297.6 ms | 140 → 118 ms | 81 → 52 ms |
 
-The heads still added 115.7 ms to this command in the changed process. This reading
+The heads still added 117.7 ms to this command in the changed process. This reading
 covers one command and seed. The default-start decision still needs startup and heap evidence.
 
 ## 1. What an installed province costs, by part
