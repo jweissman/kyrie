@@ -8,3 +8,8 @@ Feature: Weather, sky and season
     Spec: test/small/sky.test.ts
     In: the weather
     Test: is told under the sky, and not under the ground
+
+  Scenario: The field under a clear sky after midnight, sunny again at dawn
+    Spec: test/small/sky.test.ts
+    In: the weather
+    Test: shows a clear sky after midnight on the same screen that gives the hour

@@ -93,7 +93,7 @@ export class Stage {
   }
   static when(frame: Frame): string[] {
     const s = frame.screen, part = FictionalTime.part(s.elapsed);
-    return [Words.upper(part), Words.sky(part, s.weather), s.date?.short ?? ''].filter(Boolean);
+    return [Words.upper(part), s.weather ?? '', s.date?.short ?? ''].filter(Boolean);
   }
   // Where and when, said once and quietly under the heading of what is before you: "Bretheltaure, Galadhtaure ·
   // Morning, fair, 24 Wolfmoon". Its mark is a short neutral dash, whatever the hour: no Atlas tone off the action

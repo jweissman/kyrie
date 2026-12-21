@@ -28,6 +28,7 @@ import { CarriedFlame } from './carried-flame'; import { WornSlots } from '../pr
 import { ItemStow } from './item-stow'; import { PerkText } from '../presentation/perk-text'; import { Exposure } from './exposure';
 import { Headings } from '../presentation/headings';
 import { ItemUses } from '../presentation/item-uses'; import { Skies } from './skies';
+import { Words } from '../presentation/words';
 import { ScreenBeside } from './screen-beside'; import { MemberSheets } from './member-sheets';
 import { Stakes } from '../presentation/stakes';
 import type { Act, ItemRow, MemberRow, Screen, TargetRow } from '../presentation/screen-types';
@@ -40,10 +41,10 @@ import { ChoiceWording } from '../presentation/choice-wording';
 // Builds the renderer-independent game screen from the authoritative campaign. Pure: same campaign, same screen.
 export class ScreenModel {
   // The date by the campaign's calendar, and the weather by the sky of the region the company is in.
-  private static when(campaign: Campaign, elapsed: number): Pick<Screen, 'date' | 'weather'> {
+  private static when(campaign: Campaign, elapsed: number, daylight: string): Pick<Screen, 'date' | 'weather'> {
     const start = campaign.readout.calendar, sky = Skies.over(campaign.world, campaign.playerActor);
     return { ...start ? { date: { short: Calendar.short(start, elapsed), long: Calendar.long(start, elapsed) } } : {},
-      ...sky ? { weather: sky.replace(/^.*__/, '').replace(/^weather_/, '') } : {} };
+      ...sky ? { weather: Words.sky(daylight, sky.replace(/^.*__/, '').replace(/^weather_/, '')) } : {} };
   }
   // Only between commands: one open (MT-24, command-receipt.md) is half done, its world not yet the game's; a client
   // that must draw meanwhile draws the last frame it was given. A fight of it waiting on the player is drawn where it
@@ -112,10 +113,11 @@ export class ScreenModel {
     // What is drawn beside the rows, in four parts where it has always been laid, or none of it (see rows).
     const [held, kept, charted, journeys] = bare ? [{}, {}, {}, {}] : ScreenBeside.of({ campaign, view, frame, world,
       entities, names, here, visited, knowledge: this.knowledge.bind(this), formations: this.formations.bind(this) });
-    const screen = {
-      title: view.title, clock: FictionalTime.at(view.elapsed, view.minutes), elapsed: view.elapsed,
+    const expedition = this.expedition(world, view, items, unlit);
+    const screen = { title: view.title, clock: FictionalTime.at(view.elapsed, view.minutes), elapsed: view.elapsed,
       running: view.running, ...Patience.of(campaign, view.minutes),
-      ...this.when(campaign, view.elapsed), path: here ? passages.path(here) : [], place: passages.place(here),
+      ...this.when(campaign, view.elapsed, expedition.daylight), expedition,
+      path: here ? passages.path(here) : [], place: passages.place(here),
       prose: scene.prose, fresh: scene.fresh, observed: view.observations, dark,
       exits: here ? Headings.of(world.module, passages.path(here), here, passages.exits(here, grouped.exits,
         { ...(view.spatial ? { spatial: view.spatial } : {}), visited })) : [],
@@ -127,7 +129,7 @@ export class ScreenModel {
       deadlines: view.deadlines.map(d => `${d.pressure}: ${FictionalTime.at(d.at)}${d.passed ? ' (passed)' : ''}`),
       capabilities: (view.capabilities ?? []).map(c => `${c.name} — ${c.providers.join(', ')}`), ...kept,
       // Not the counters here nor the town's services: views, worked out only where a step draws them (ScreenViews).
-      ...stakes.size ? { aimed: [...stakes] } : {}, ...charted, expedition: this.expedition(world, view, items, unlit),
+      ...stakes.size ? { aimed: [...stakes] } : {}, ...charted,
       map: view.map.places.map(p => ({ id: p.id, name: p.name, visited: p.visited, here: p.id === here,
         zone: passages.path(p.id).slice(0, -1).at(-1)?.name ?? p.zone ?? '' })), ...journeys,
       unplaced: [...grouped.unplaced, ...[...unclaimed.entries()].flatMap(([id, acts]) =>
