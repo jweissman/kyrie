@@ -19,6 +19,9 @@ describe('the Liberty of the Ice at a glance', () => {
     expect(g.glance).toMatchObject({ arrival: 'opening', sight: { id: 'pellam__north_road_scene' } });
     await p.play('go:swan_lane', 'Shake on a penny a stair', 'go:swan_foot', '=9:00');
     const street = await Fair.freezeland(p, g);
+    console.log('street', JSON.stringify({ life: street.life, situation: g.leaf.situation,
+      glanced: g.leaf.glanced, told: g.frame().question?.told }));
+    expect(g.frame().question?.told?.some(p => p.kind === 'life')).toBe(true);
     expect(street.arrival).toBe('first');
     expect(street.sight?.id).toBe('pellam__freezeland_scene');
     expect(Glanced.sentences(street.sight!.text)).toBeLessThanOrEqual(2);

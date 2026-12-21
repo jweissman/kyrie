@@ -517,9 +517,9 @@ jobs:
   # been cut off at its limit every night (runs 49241024643, 49405100105), so that its later specs were never read and
   # shard 1's reds had hidden the same way until 14 December (OR-8672); 103 files. And 45 minutes: at six, the shard
   # holding the long walks (spectrum-hour, mono-hour) was still cut off at 30 (run 49433341117).
-  mage:
-    if: inputs.only == 'mage'
-    name: Mage at the mill
+  street:
+    if: inputs.only == 'street'
+    name: Freezeland Street
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
@@ -539,9 +539,7 @@ jobs:
           path: kyrie/node_modules/.cache/kyrie-parse
           key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}
           restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
-      - run: bun test test/new-world-warm.test.ts
-      - if: always()
-        run: bun test test/features/character/first-hour.pin.test.ts -t 'as a mage'
+      - run: bun test test/glance-liberty.test.ts
   browser:
     if: ${{ (!inputs.only && github.ref == 'refs/heads/main') || contains(format(' {0} ', inputs.only), ' browser ') }}
     name: "4 · browser specs ${{ matrix.shard }}/6"
@@ -637,7 +635,7 @@ jobs:
   funnel:
     name: the funnel
     if: always()
-    needs: [mage, suite, quality, quantity, paintings, earnings, starts, kyr-lint, play, long, browser, webkit, tour]
+    needs: [street, suite, quality, quantity, paintings, earnings, starts, kyr-lint, play, long, browser, webkit, tour]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     defaults: { run: { working-directory: . } }
