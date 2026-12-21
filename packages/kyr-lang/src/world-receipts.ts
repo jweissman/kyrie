@@ -22,13 +22,26 @@ export class WorldReceipts {
   static call(installation: string, act: string): Call {
     return { kind: 'call', name: this.relation, args: [this.key(installation, act)], of: act };
   }
-  // A receipt read or written: what an installation qualifies, and a check reads by the act, not as an entity.
-  static is(call: Call): boolean { return call.name === this.relation && call.of !== undefined; }
+  // An event, or the two ways a person may arrive, can fire once. Keep the identity of
+  // the rule, distinct from a player act of the same name. Both arrival paths share one receipt.
+  static rule(module: Module, rule: string): Call {
+    this.declare(module);
+    return { kind: 'call', name: this.relation, args: [`${module.id}:rule:${rule}`], ofRule: rule };
+  }
+  static installed(call: Call, module: string, installation: string): Call {
+    const key = call.args[0]!;
+    const own = call.ofRule ? key === `${module}:rule:${call.ofRule}` : this.identity(key)?.installation === module;
+    return { ...call, args: [own ? installation + key.slice(module.length) : key] };
+  }
+  // A receipt read or written: what an installation qualifies, and a check reads by declaration.
+  static is(call: Call): boolean {
+    return call.name === this.relation && (call.of !== undefined || call.ofRule !== undefined);
+  }
   // A receipt as a check reads it: one an act's once or done(<act>) names (true: its key is no entity), or none
   // (false); one named by hand is refused, for the act alone writes its own.
   static checked(call: Call): boolean {
     if (call.name !== this.relation) { return false; }
-    if (call.of === undefined) { throw new Error(`receipt(${call.args.join(', ')}): a receipt is an act's own, kept by once`); }
+    if (!this.is(call)) { throw new Error(`receipt(${call.args.join(', ')}): a receipt is an act's own, kept by once`); }
     return true;
   }
   // What a call written done(<name>) may be: a receipt read, settled as the module is made (settle).

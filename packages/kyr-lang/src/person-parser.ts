@@ -1,4 +1,5 @@
 import type * as ohm from 'ohm-js';
+import { WorldReceipts } from './world-receipts';
 import { ModuleParser } from './module-parser';
 import { PersonFields } from './person-fields';
 import { WorldConstructs, type ThingSpec } from './world-constructs';
@@ -187,13 +188,14 @@ export class PersonParser {
   // Their coming, once, when its condition first holds: from wherever they were, or from nowhere, but not from among
   // the company. The shared rules say it as they come, in their own words, if the company is there (Arrives "…").
   private static arrives(module: Module, id: string, arrival: NonNullable<Person['arrives']>) {
-    const latch = `${id}_arrived`, call = ModuleWriter.call, when = arrival.when;
-    module.relations.push({ name: latch, types: [], exclusive: false, private: true });
-    const come = [{ kind: 'assert' as const, call: call(latch) }, { kind: 'assert' as const, call: call('at', id, arrival.place) }];
-    (module.rules ??= []).push({ id: `${id}_arrives`, effects: [come[0]!, { kind: 'retract', call: call('at', id, '?p') }, come[1]!],
-      when: PersonParser.and(when, ModuleParser.predicate(`at(${id}, ?p) and not ${latch}()`)) },
-    { id: `${id}_arrives_from_nowhere`, effects: come, when: PersonParser.and(when, ModuleParser.predicate(`not at(${id}, ?q)`
-      + ` and not ${latch}() and not travelsWith(${id}, ?c) and not following(${id}, ?c)`)) });
+    const rule = `${id}_arrives`, receipt = WorldReceipts.rule(module, rule), call = ModuleWriter.call;
+    const first = this.and(arrival.when, { kind: 'not', value: receipt });
+    const come = [{ kind: 'assert' as const, call: receipt }, { kind: 'assert' as const, call: call('at', id, arrival.place) }];
+    (module.rules ??= []).push({ id: rule, effects: [come[0]!, { kind: 'retract', call: call('at', id, '?p') }, come[1]!],
+      when: this.and(first, ModuleParser.predicate(`at(${id}, ?p)`)) },
+    { id: `${rule}_from_nowhere`, effects: come,
+      when: this.and(first, ModuleParser.predicate(
+        `not at(${id}, ?q) and not travelsWith(${id}, ?c) and not following(${id}, ?c)`)) });
   }
   private static and(left: Predicate, right: Predicate): Predicate { return { kind: 'and', left, right }; }
   // Said when the company comes to the place with them, travelling with it or following it, once.

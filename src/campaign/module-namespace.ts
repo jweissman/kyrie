@@ -83,7 +83,7 @@ export class ModuleNamespace {
     return { catalog: { ...catalog, items } };
   }
   private call(call: Call, bound: string[] = []): Call {
-    if (WorldReceipts.is(call)) { return this.receipt(call); }
+    if (WorldReceipts.is(call)) { return WorldReceipts.installed(call, this.instance.module.id, this.bindings.id); }
     return { ...call, name: this.functions[call.name] ?? call.name,
       args: call.args.map(arg => bound.includes(arg) ? arg : this.entities[arg] ?? arg) };
   }
@@ -145,12 +145,6 @@ export class ModuleNamespace {
       success: action.success.map(c => this.change(c, bound)), failure: action.failure.map(c => this.change(c, bound)),
       ...(action.resolve ? { resolve: this.call(action.resolve, bound) } : {}),
       ...(action.duration ? { duration: this.value(action.duration, bound) } : {}) }, action, this.names);
-  }
-  // A receipt of the module's own act keyed by its installation's identity of it (OR-7634); a shared act's, its own.
-  private receipt(call: Call): Call {
-    const id = WorldReceipts.identity(call.args[0]!);
-    const own = id && id.installation === this.instance.module.id;
-    return { ...call, args: [own ? WorldReceipts.key(this.bindings.id, id.declaration) : call.args[0]!] };
   }
   // An act's one identity as installed (OR-7968): the installation's own, by the name its declaration gave it, however
   // it is stored (its id here, a shadowing's own_ before it: ModuleShadow); a shared rule's, the rules module's.

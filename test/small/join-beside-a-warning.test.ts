@@ -44,6 +44,7 @@ describe('a row titled for asking someone to join', () => {
   });
   it('where a warning falls as the talk opens, tells it, the join taken, and the company then answers the rat', async () => {
     const t = await pressed(true), lines = t.leaf.exchange?.lines.map(l => l.text) ?? [];
+    expect(t.world.related('receipt').map(c => c.args[0])).toContain('t:rule:rat_arrives');
     expect(t.world.one('at', 't__rat')).toBe('t__cellar');
     expect(joined(t)).toBe(true);
     expect(lines.indexOf('By the far wall a rat sits up in the light and does not run.')).toBe(0);

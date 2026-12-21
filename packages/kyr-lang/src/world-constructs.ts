@@ -370,11 +370,10 @@ export class WorldConstructs {
   }
   // An event happens once, when its condition first holds, and is perceived only by those at its anchor.
   static event(context: VocabularyContext, module: Module, e: EventSpec) {
-    const latch = `once_${e.id}`;
-    module.relations.push({ name: latch, types: [], exclusive: false, private: true });
+    const receipt = WorldReceipts.rule(module, e.id);
     (module.rules ??= []).push({ id: e.id, when: { kind: 'and', left: e.when,
-      right: { kind: 'not', value: { kind: 'call', name: latch, args: [] } } },
-    effects: [{ kind: 'assert', call: { kind: 'call', name: latch, args: [] } }, ...e.effects], say: e.text,
+      right: { kind: 'not', value: receipt } },
+    effects: [{ kind: 'assert', call: receipt }, ...e.effects], say: e.text,
     ...(e.anchor ? { place: e.anchor.id, anchor: e.anchor.kind } : {}), ...(e.by ? { by: e.by } : {}),
     ...e.lines ? { lines: e.lines } : {},
     ...(e.teaches ? { teaches: e.teaches } : {}) });

@@ -21,9 +21,7 @@ export class RecordBinding {
   }
   private call(c: Call): Call {
     if (WorldReceipts.is(c)) {
-      const id = WorldReceipts.identity(c.args[0]!);
-      return { ...c, args: [id && id.installation === this.at.module
-        ? WorldReceipts.key(this.at.installation, id.declaration) : c.args[0]!] };
+      return WorldReceipts.installed(c, this.at.module, this.at.installation);
     }
     return { ...c, name: this.fn(c.name), args: c.args.map(id => this.entity(id)) };
   }
