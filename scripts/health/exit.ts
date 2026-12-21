@@ -140,7 +140,8 @@ export class MissionExit {
     // The first act pressed at once read beside the first act (the owner's review of 21 December, item 5.7: "a faster
     // frame followed by a slower first act is not a gain"), against the first act's target; said unread, and so the
     // condition unmeasured, until the gate keeps a reading of it.
-    const ids = ['start', 'first', 'atOnce', 'decision', 'still', 'leg', 'fresh-start', 'settled', 'play-first-act'];
+    const ids = ['start', 'first', 'atOnce', 'decision', 'still', 'leg', 'fresh-start',
+      'settled', 'play-ahead', 'play-drawn', 'play-first-act'];
     const all = this.unread(PerformanceSynthesis.rows(this.root), ['atOnce']);
     const rows = all.filter(r => ids.includes(r.id) && r.target !== null);
     // §11.3's p95 beside each median: held by their ratchets, BRIEF.md §4 naming no target of their own.

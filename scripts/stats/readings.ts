@@ -74,7 +74,7 @@ export class StatsReadings {
     ...this.frame(), ...this.reads()] };
   }
   static browser(): StatGroup {
-    return { title: 'The browser', lines: this.keptReadings(['settled', 'play-first-act']),
+    return { title: 'The browser', lines: this.keptReadings(['settled', 'play-ahead', 'play-drawn', 'play-first-act']),
       about: 'kept by hand in scripts/performance/readings.json when a browser instrument is run' };
   }
   static memory(): StatGroup {

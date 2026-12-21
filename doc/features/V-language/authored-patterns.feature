@@ -105,8 +105,10 @@ Feature: Generated stories that play authored patterns with local people, places
       The yard defeat bolts the grate again and undoes the rescue. The contested opening pin forces a failed
       climb and follows gold again while the grate is still shut. Sheet 50712535931 shows both routes out
       at 1280 and 390, including the shorter rescue label with the same act id (test/small/mill-told).
-      Typed refusals, telling from the delta and
-      the remaining word reads still need proof. The source census alone cannot prove those.
+      In hosted job 156664591066 the rescue writes freedBy and resolves the miller incident. Trying
+      the same command again identifies the act and its unmet requirement without appending a command.
+      test/small/command-lineage also distinguishes an unknown key. The remaining paths need the same
+      proof. Telling from the delta and the remaining word reads still need proof.
     When: M22-beta, Instruments
 
   @OR-10294 @P2 @requirement
