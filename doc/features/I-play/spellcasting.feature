@@ -14,6 +14,31 @@ Feature: Spellcasting
     In: Character › A diviner's cantrip
     Test: a diviner begins knowing Minor Foretelling
 
+  Scenario: Dispel Magic checks active spell effects and can target either side
+    Spec: test/effects.test.ts
+    In: controlled English effect resolution
+    Test: casts Dispel Magic at a selected ally or foe and spends a spell slot
+
+  Scenario: Dispel Magic removes an ongoing spell from an ally in the field
+    Spec: test/spellcasting.test.ts
+    In: prepared spells
+    Test: Dispel Magic lifts an ongoing spell from an ally in the field
+
+  Scenario: A dispel check removes every effect from one casting together
+    Spec: test/effects.test.ts
+    In: SRD dispel casting identity
+    Test: rolls once for a multi-effect spell and removes the whole casting together
+
+  Scenario: Ability-score enhancements grant +4 for caster-level durations, singly or to the company
+    Spec: test/effects.test.ts
+    In: SRD ability-score enhancement spells
+    Test: casts the ability-score enhancement family at SRD values and durations
+
+  Scenario: Mass cures heal each ally with the SRD's dice and capped caster-level bonus
+    Spec: test/effects.test.ts
+    In: SRD mass cure spells
+    Test: casts each mass cure on every ally and spends its correct slot
+
   Scenario: a spell cast says what it does in the world's terms and does exactly that (casting-fiction)
     Wanted: a spell cast says what it does in the world's terms and does exactly that (casting-fiction)
     Toward: test/features/conflict/combat-and-stakes.pin.test.ts (Conflict › Spells and abilities with mechanics and
@@ -41,7 +66,7 @@ Feature: Spellcasting
 
   Scenario: SRD spell durations distinguish rounds, minutes and hours and scale with the caster
     Spec: test/srd-fidelity.test.ts
-    In: the SRD fidelity census
+    In: SRD fidelity rows
     Test: compares durations at four casting levels instead of calling every long duration equal
 
   @OR-1328 @P1 @requirement

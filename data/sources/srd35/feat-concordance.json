@@ -1,6 +1,18 @@
 {
  "about": "Explicit semantic counterparts between SRD feats and local content. Presence is not an execution grade; the manifest judges that separately.",
  "feats": {
+    "great-fortitude": [
+     {"source":"mercy","id":"great_fortitude","fidelity":"adapted"}
+    ],
+    "iron-will": [
+     {"source":"mercy","id":"iron_will","fidelity":"adapted"}
+    ],
+    "lightning-reflexes": [
+     {"source":"mercy","id":"lightning_reflexes","fidelity":"adapted"}
+    ],
+    "greater-weapon-focus": [
+     {"source":"mercy","id":"greater_focus_?w","fidelity":"adapted"}
+    ],
   "weapon-focus": [
    {"source":"mercy","id":"focus_?w","fidelity":"faithful"}
   ]

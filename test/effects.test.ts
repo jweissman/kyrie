@@ -1,8 +1,13 @@
 import { describe, expect, it } from 'bun:test';
 import { Battle, createArena } from '../src/arena';
+import { AbilityUse } from '../src/ability-use';
 import { Content } from '../src/content';
 import { parseAbility } from 'kyr-lang';
 import { FantasyVerbs } from '../src/canon/fantasy-verbs';
+import { Effects } from '../src/effects';
+import { Expressions } from '../src/rules/expressions';
+import { Targeting } from '../src/rules/targeting';
+import type { EffectContext } from '../src/effect-context';
 import type { Fighter, Scenario } from '../src/model';
 
 // Turn order is Orsino's initiative (d20 + DEX modifier + initiative bonus, rolled each round); the fixture fixes it
@@ -69,6 +74,71 @@ describe('controlled English effect resolution', () => {
     Fixture.use(damage, 'goblins-1');
     expect(damage.state.combatants.find(f => f.id === 'goblins-1')!.hp).toBe(25);
   });
+  it('tracks dispellable spell effects at their cast level without dispelling ordinary conditions', () => {
+    const fighters = createArena('dispel').combatants;
+    const [caster, target] = fighters as [Fighter, Fighter];
+    expect(Targeting.candidates('creature', caster, fighters).map(f => f.id)).toEqual(fighters.map(f => f.id));
+    expect(parseAbility('test', 'Test', 'Dispel spells from creature.', FantasyVerbs.resolve).effects)
+      .toEqual([{ kind: 'remove', status: '', target: 'creature', pattern: '.*', dispel: true }]);
+    const context: EffectContext = {
+      actor: caster, source: { id: 'test_spell', kind: 'ability' }, castingLevel: 7, spell: true,
+      fighters, turn: 0, events: [], content: new Content('dispel'), abilities: Content.abilities.map(a => a.id),
+      retreat: false, location: null, expressions: new Expressions('dispel')
+    };
+    Effects.apply({ kind: 'apply', status: 'blessed', duration: 3, target: 'enemy' }, target, 0, context);
+    Effects.apply({ kind: 'apply', status: 'poisoned', duration: 3, target: 'enemy' }, target, 0,
+      { ...context, source: { id: 'ordinary', kind: 'ability' }, spell: false });
+
+    expect(target.statuses.find(s => s.id === 'blessed')).toMatchObject({ dispellable: true, casterLevel: 7 });
+    Effects.apply({ kind: 'remove', status: '', pattern: '.*', target: 'enemy', dispel: true }, target, 0, context);
+    expect(target.statuses.map(s => s.id)).toEqual(['poisoned']);
+    Effects.apply({ kind: 'apply', status: 'blessed', duration: 3, target: 'enemy' }, target, 0,
+      { ...context, castingLevel: 20 });
+    Effects.apply({ kind: 'remove', status: '', pattern: '.*', target: 'creature', dispel: true }, target, 0,
+      { ...context, actor: target, castingLevel: 1, expressions: new Expressions('failed-dispel') });
+    expect(target.statuses.map(s => s.id)).toEqual(['poisoned', 'blessed']);
+    expect(Content.abilities.find(a => a.id === 'dispel_magic')?.spell).toEqual({
+      tradition: 'arcane', level: 3, school: 'abjuration'
+    });
+  });
+  it('casts Dispel Magic at a selected ally or foe and spends a spell slot', () => {
+    const scenario = Fixture.scenario('Defend.');
+    const caster = scenario.combatants[0]!;
+    caster.level = 10;
+    caster.abilities.push('dispel_magic');
+    caster.maxSlots = [0, 0, 1]; caster.slots = [0, 0, 1];
+    caster.prepared = [[], [], ['dispel_magic']]; caster.ready = [[], [], ['dispel_magic']];
+    const ally = scenario.combatants[1]!;
+    ally.statuses.push({ id: 'blessed', remaining: 3, by: caster.id, dispellable: true, casterLevel: 10 });
+    ally.statuses.push({ id: 'poisoned', remaining: 3 });
+    const battle = new Battle(scenario, 'dispel-magic');
+    const targets = battle.legalCommands().filter(c => c.ability === 'dispel_magic').map(c => c.target).sort();
+    expect(targets).toEqual(scenario.combatants.filter(f => f.hp > 0).map(f => f.id).sort());
+
+    battle.step({ actor: caster.id, ability: 'dispel_magic', target: ally.id });
+    expect(battle.state.combatants.find(f => f.id === ally.id)!.statuses.map(s => s.id)).toEqual(['poisoned']);
+    expect(battle.state.combatants.find(f => f.id === caster.id)!.slots).toEqual([0, 0, 0]);
+  });
+  it('casts Bull\'s Strength, raises the ally\'s score by four, and spends a spell slot', () => {
+    const scenario = Fixture.scenario('Defend.');
+    const caster = scenario.combatants[0]!;
+    caster.level = 7;
+    caster.abilities.push('bulls_strength');
+    caster.maxSlots = [0, 1]; caster.slots = [0, 1];
+    caster.prepared = [[], ['bulls_strength']]; caster.ready = [[], ['bulls_strength']];
+    const ally = scenario.combatants[1]!;
+    const strength = Effects.scores(ally).strength;
+    const battle = new Battle(scenario, 'bulls-strength');
+
+    battle.step({ actor: caster.id, ability: 'bulls_strength', target: ally.id });
+
+    const affected = battle.state.combatants.find(f => f.id === ally.id)!;
+    expect(Effects.scores(affected).strength).toBe(strength + 4);
+    expect(affected.statuses.find(s => s.id === 'strengthened')).toMatchObject({
+      amount: 4, remaining: 70, dispellable: true, casterLevel: 7
+    });
+    expect(battle.state.combatants.find(f => f.id === caster.id)!.slots).toEqual([0, 0]);
+  });
   it('drains only the actual HP lost and never overheals', () => {
     const battle = Fixture.battle('Deal 5 true damage to self. Drain 99 health from enemy.');
     Fixture.use(battle, 'goblins-1');
@@ -123,5 +193,116 @@ describe('controlled English effect resolution', () => {
     expect(() => Fixture.battle('Apply nonsense to self for 2 turns.')).toThrow();
     expect(() => Fixture.battle('Deal 3 nonsense damage to enemy.')).toThrow();
     expect(() => Fixture.battle('Grant 3 nonexistent_resource to self.')).toThrow();
+  });
+});
+
+describe('SRD ability-score enhancement spells', () => {
+  it('casts the ability-score enhancement family at SRD values and durations', () => {
+    const family = [
+      { id: 'bulls_strength', status: 'strengthened', attribute: 'strength', level: 2, mass: false },
+      { id: 'bulls_strength_mass', status: 'strengthened', attribute: 'strength', level: 6, mass: true },
+      { id: 'cats_grace', status: 'srd_agile', attribute: 'dexterity', level: 2, mass: false },
+      { id: 'cats_grace_mass', status: 'srd_agile', attribute: 'dexterity', level: 6, mass: true },
+      { id: 'eagles_splendor', status: 'srd_splendid', attribute: 'charisma', level: 2, mass: false },
+      { id: 'eagles_splendor_mass', status: 'srd_splendid', attribute: 'charisma', level: 6, mass: true },
+      { id: 'foxs_cunning', status: 'srd_cunning', attribute: 'intelligence', level: 2, mass: false },
+      { id: 'foxs_cunning_mass', status: 'srd_cunning', attribute: 'intelligence', level: 6, mass: true },
+      { id: 'owls_wisdom', status: 'srd_wise', attribute: 'wisdom', level: 2, mass: false },
+      { id: 'owls_wisdom_mass', status: 'srd_wise', attribute: 'wisdom', level: 6, mass: true },
+    ] as const;
+    for (const spell of family) {
+      const scenario = Fixture.scenario('Defend.'), caster = scenario.combatants[0]!;
+      caster.level = 12;
+      caster.abilities.push(spell.id);
+      const slots = Array.from({ length: spell.level }, (_, i) => Number(i === spell.level - 1));
+      caster.maxSlots = [...slots]; caster.slots = [...slots];
+      caster.prepared = Array.from({ length: spell.level }, (_, i) => i === spell.level - 1 ? [spell.id] : []);
+      caster.ready = caster.prepared.map(row => [...row]);
+      const company = scenario.combatants.filter(f => f.team === caster.team);
+      const recipients = spell.mass ? company : [company[1]!];
+      const scores = new Map(recipients.map(f => [f.id, Effects.scores(f)[spell.attribute]]));
+      const battle = new Battle(scenario, spell.id);
+      const command = battle.legalCommands().find(c => c.ability === spell.id
+        && (spell.mass || c.target === recipients[0]!.id));
+      expect(command).toBeDefined();
+      battle.step(command!);
+
+      for (const recipient of recipients) {
+        const affected = battle.state.combatants.find(f => f.id === recipient.id)!;
+        expect(Effects.scores(affected)[spell.attribute]).toBe(scores.get(recipient.id)! + 4);
+        expect(affected.statuses.find(s => s.id === spell.status)).toMatchObject({
+          amount: 4, remaining: 120, dispellable: true, casterLevel: 12
+        });
+      }
+      expect(battle.state.combatants.find(f => f.id === caster.id)!.slots?.[spell.level - 1]).toBe(0);
+    }
+  });
+});
+
+describe('SRD dispel casting identity', () => {
+  it('rolls once for a multi-effect spell and removes the whole casting together', () => {
+    const stream = new Expressions('dispel-stream'), comparison = new Expressions('dispel-stream');
+    stream.numberAt('dispel:one', '1d20');
+    expect(stream.number('1d20')).toBe(comparison.number('1d20'));
+    const fighters = createArena('paired-dispel').combatants;
+    const [caster, dispeller, target] = fighters as [Fighter, Fighter, Fighter];
+    const paired = {
+      id: 'paired_spell', name: 'Paired Spell',
+      effects: [
+        { kind: 'apply' as const, status: 'blessed', duration: 3, target: 'enemy' as const },
+        { kind: 'apply' as const, status: 'srd_splendid', duration: 3, target: 'enemy' as const }
+      ],
+      spell: { tradition: 'arcane' as const, level: 1 }
+    };
+    caster.abilities.push(paired.id);
+    caster.maxSlots = [1]; caster.slots = [1]; caster.prepared = [[paired.id]]; caster.ready = [[paired.id]];
+    const context: EffectContext = {
+      actor: caster, fighters, turn: 0, events: [], content: new Content('paired-dispel'),
+      abilities: [...Content.abilities.map(a => a.id), paired.id], retreat: false, location: null
+    };
+    AbilityUse.perform(paired, target.id, new Expressions('paired-dispel'), context);
+    expect(target.statuses.map(s => s.dispelGroup)).toEqual([expect.any(String), expect.any(String)]);
+    expect(target.statuses[0]!.dispelGroup).toBe(target.statuses[1]!.dispelGroup);
+
+    let checks = 0;
+    const expressions = { numberAt: () => { checks++; return 20; } } as unknown as Expressions;
+    Effects.apply({ kind: 'remove', status: '', pattern: '.*', target: 'enemy', dispel: true }, target, 0, {
+      ...context, actor: dispeller, events: [], expressions
+    });
+    expect(checks).toBe(1);
+    expect(target.statuses).toEqual([]);
+  });
+});
+
+describe('SRD mass cure spells', () => {
+  it('casts each mass cure on every ally and spends its correct slot', () => {
+    const family = [
+      { id: 'cure_light_mass', level: 5 },
+      { id: 'cure_moderate_mass', level: 6 },
+      { id: 'cure_serious_mass', level: 7 },
+      { id: 'cure_critical_mass', level: 8 },
+    ] as const;
+    for (const spell of family) {
+      const scenario = Fixture.scenario('Defend.'), caster = scenario.combatants[0]!;
+      caster.level = 16;
+      caster.abilities.push(spell.id);
+      const slots = Array.from({ length: spell.level }, (_, i) => Number(i === spell.level - 1));
+      caster.maxSlots = [...slots]; caster.slots = [...slots];
+      caster.prepared = Array.from({ length: spell.level }, (_, i) => i === spell.level - 1 ? [spell.id] : []);
+      caster.ready = caster.prepared.map(row => [...row]);
+      for (const fighter of scenario.combatants) { fighter.hp = 1; fighter.maxHp = 100; }
+      const company = scenario.combatants.filter(f => f.team === caster.team);
+      const battle = new Battle(scenario, spell.id);
+      const command = battle.legalCommands().find(c => c.ability === spell.id);
+      expect(command).toBeDefined();
+      battle.step(command!);
+
+      const healing = battle.events.filter(e => e.type === 'heal');
+      expect(healing).toHaveLength(company.length);
+      expect(healing.every(e => e.type === 'heal' && company.some(f => f.id === e.target))).toBe(true);
+      expect(battle.state.combatants.filter(f => f.team === caster.team).every(f => f.hp > 1)).toBe(true);
+      expect(battle.state.combatants.filter(f => f.team !== caster.team).every(f => f.hp === 1)).toBe(true);
+      expect(battle.state.combatants.find(f => f.id === caster.id)!.slots?.[spell.level - 1]).toBe(0);
+    }
   });
 });

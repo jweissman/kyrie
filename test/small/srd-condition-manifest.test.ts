@@ -9,7 +9,7 @@ describe('Conflict › Fights that cost', () => {
     const counts = SrdConditionManifest.counts(entries), held = Ratchets.group('srd-conditions');
     expect(entries).toHaveLength(38);
     expect(entries.every(entry => entry.difference.length > 0)).toBe(true);
-    expect(locals.filter(entry => entry.catalog === 'hand')).toHaveLength(63);
+    expect(locals.filter(entry => entry.catalog === 'hand')).toHaveLength(68);
     expect(locals.filter(entry => entry.catalog === 'orsino')).toHaveLength(162);
     expect(locals.find(entry => entry.catalog === 'orsino' && entry.id === 'prone')).toMatchObject({
       claimed: 'faithful', source: 'status:prone', srd: [{ id: 'prone', grade: 'divergent' }],

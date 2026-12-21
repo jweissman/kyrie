@@ -285,6 +285,10 @@
   "barkskin": "barkskin",
   "blade_barrier": "blade-barrier",
   "bless": "bless",
+  "bulls_strength_mass": "bulls-strength-mass",
+  "cats_grace": "cats-grace",
+  "cats_grace_mass": "cats-grace-mass",
+  "bulls_strength": "bulls-strength",
   "blur": "blur",
   "burning_hands": "burning-hands",
   "calm_emotions": "calm-emotions",
@@ -303,10 +307,14 @@
   "create_darkness": "darkness",
   "cure": "cure-light-wounds",
   "cure_critical": "cure-critical-wounds",
+  "cure_critical_mass": "cure-critical-wounds-mass",
   "cure_disease": "remove-disease",
+  "cure_light_mass": "cure-light-wounds-mass",
   "cure_minor": "cure-minor-wounds",
   "cure_moderate": "cure-moderate-wounds",
+  "cure_moderate_mass": "cure-moderate-wounds-mass",
   "cure_serious": "cure-serious-wounds",
+  "cure_serious_mass": "cure-serious-wounds-mass",
   "curse": "bestow-curse",
   "dancing_lights": "dancing-lights",
   "daylight": "daylight",
@@ -320,6 +328,8 @@
   "dominate_person": "dominate-person",
   "domination": "dominate-monster",
   "earthquake": "earthquake",
+  "eagles_splendor": "eagles-splendor",
+  "eagles_splendor_mass": "eagles-splendor-mass",
   "enlarge": "enlarge-person",
   "entangle": "entangle",
   "false_life": "false-life",
@@ -328,6 +338,8 @@
   "fireball": "fireball",
   "flesh_to_stone": "flesh-to-stone",
   "flight": "fly",
+  "foxs_cunning": "foxs-cunning",
+  "foxs_cunning_mass": "foxs-cunning-mass",
   "foresight": "foresight",
   "glyph_of_warding": "glyph-of-warding",
   "goodberry": "goodberry",
@@ -360,6 +372,8 @@
   "mirror_image": "mirror-image",
   "nightmare": "nightmare",
   "obscuring_mist": "obscuring-mist",
+  "owls_wisdom": "owls-wisdom",
+  "owls_wisdom_mass": "owls-wisdom-mass",
   "paralyzing_touch": "ghoul-touch",
   "plane_shift": "plane-shift",
   "polar_ray": "polar-ray",
@@ -484,6 +498,23 @@
    "save": "harmless: Kyr's cure mends the living alone, whom the SRD's save does not touch; the save is an undead's against its harm, omitted (srd-proving-cases.md, case 16)",
    "dc": "harmless: none is made by the living (srd-proving-cases.md, case 16)"
   },
+  "cure_light_mass": {
+   "target": "the SRD's one creature per caster level within close range; Kyr heals every ally in the encounter without a range or count limit",
+   "save": "harmless: Kyr heals willing allies; undead-specific harm and its save are omitted",
+   "dc": "harmless: none is made by willing allies"
+  },
+  "cure_moderate_mass": {
+   "target": "the SRD's one creature per caster level; Kyr heals every ally in the encounter without a range or count limit",
+   "duration": "the mass cure is instantaneous; its extracted row has no duration header"
+  },
+  "cure_serious_mass": {
+   "target": "the SRD's one creature per caster level; Kyr heals every ally in the encounter without a range or count limit",
+   "duration": "the mass cure is instantaneous; its extracted row has no duration header"
+  },
+  "cure_critical_mass": {
+   "target": "the SRD's one creature per caster level; Kyr heals every ally in the encounter without a range or count limit",
+   "duration": "the mass cure is instantaneous; its extracted row has no duration header"
+  },
   "armor": {
    "school": "Orsino's abjuration, kept by the owner's word: the SRD's conjuration would move abjurers' and conjurers' draws (srd-proving-cases.md, case 22)",
    "duration": "the fight, twenty rounds, where the SRD's is an hour a level (srd-proving-cases.md, case 22)",
@@ -496,6 +527,51 @@
   },
   "bless": {
    "target": "the whole company, the caster among them: Kyr's field has no distances (srd-proving-cases.md, case 17)"
+  },
+  "bulls_strength": {
+   "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to an ally",
+   "dc": "harmless: none is made by a willing ally"
+  },
+  "bulls_strength_mass": {
+   "target": "the SRD's one creature per caster level within range; Kyr affects all allies in the encounter without a distance or count limit",
+   "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to allies",
+   "dc": "harmless: none is made by willing allies"
+  },
+  "cats_grace": {
+   "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to an ally",
+   "dc": "harmless: none is made by a willing ally"
+  },
+  "cats_grace_mass": {
+   "target": "the SRD's one creature per caster level within range; Kyr affects all allies in the encounter without a distance or count limit",
+   "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to allies",
+   "dc": "harmless: none is made by willing allies"
+  },
+  "eagles_splendor": {
+   "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to an ally",
+   "dc": "harmless: none is made by a willing ally"
+  },
+  "eagles_splendor_mass": {
+   "target": "the SRD's one creature per caster level within range; Kyr affects all allies in the encounter without a distance or count limit",
+   "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to allies",
+   "dc": "harmless: none is made by willing allies"
+  },
+  "foxs_cunning": {
+   "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to an ally",
+   "dc": "harmless: none is made by a willing ally"
+  },
+  "foxs_cunning_mass": {
+   "target": "the SRD's one creature per caster level within range; Kyr affects all allies in the encounter without a distance or count limit",
+   "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to allies",
+   "dc": "harmless: none is made by willing allies"
+  },
+  "owls_wisdom": {
+   "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to an ally",
+   "dc": "harmless: none is made by a willing ally"
+  },
+  "owls_wisdom_mass": {
+   "target": "the SRD's one creature per caster level within range; Kyr affects all allies in the encounter without a distance or count limit",
+   "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to allies",
+   "dc": "harmless: none is made by willing allies"
   },
   "cure_disease": {
    "save": "harmless: made by none who takes it willingly, and Kyr's caster lays it only on themselves or a companion (srd-proving-cases.md, case 42)",

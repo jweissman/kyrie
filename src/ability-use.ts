@@ -93,6 +93,7 @@ export class AbilityUse {
   static perform(ability: ArenaAbility, chosenId: string, expressions: Expressions, context: EffectContext) {
     AbilityUse.validate(ability, context);
     const actor = context.actor, outer = context.drawn, aimed = context.aim, area = actor && Positions.area(ability);
+    const priorSpell = context.spell, priorCastId = context.spellCastId;
     const laid = context.applies, resisting = context.resisting; context.applies = AbilityUse.lays(ability.effects);
     context.drawn = undefined; context.aim = area ? { area, at: chosenId } : undefined;
     const targetId = AbilityUse.guarded(ability, chosenId, context);
@@ -111,21 +112,18 @@ export class AbilityUse {
         actor.cooldowns[ability.id] = Math.max(ability.cooldown ?? 0, rests) + 1;
       }
     }
-    context.spell = !!ability.spell; context.resisting = ability.spell?.resistance ? new Map() : undefined;
+    context.spell = !!ability.spell;
+    context.spellCastId = ability.spell
+      ? `${priorCastId ?? context.turn}:${actor?.id ?? context.source?.id ?? 'source'}:${ability.id}:${context.events.length}`
+      : undefined;
+    context.resisting = ability.spell?.resistance ? new Map() : undefined;
     context.events.push({ type: 'action', turn: context.turn,
       command: { actor: actor?.id ?? Effects.sourceId(context), ability: ability.id, target: chosenId },
       source: context.source ?? { id: actor!.id, kind: 'ability' } });
     if (targetId !== chosenId) {
       context.events.push({ type: 'intercept', turn: context.turn, actor: targetId, target: chosenId });
     }
-    const resisted = new Set<string>();
-    if (ability.resist && actor) {
-      const dc = expressions.amount(ability.resist.difficulty, Effects.context(actor, context.castingLevel));
-      const touched = new Set(effects.flatMap(e => AbilityUse.targets(e, targetId, expressions, context)));
-      for (const t of [...touched].filter(t => area || t.team !== actor.team)) {
-        if (Effects.save(t, ability.resist.kind, dc, context)) { resisted.add(t.id); }
-      }
-    }
+    const resisted = AbilityUse.resisted({ ability, effects, targetId, expressions, context, area: !!area });
     let applied = 0, failed = 0;
     const touched = new Set<string>(), alive = new Set(context.fighters.filter(f => f.hp > 0).map(f => f.id));
     for (const [i, effect] of effects.entries()) {
@@ -145,10 +143,25 @@ export class AbilityUse {
       if (!success && !(next?.kind === 'attack' && next.with)) { break; }
     }
     if (applied) { PerkTriggers.after(ability, actor, alive, context); }
+    context.spell = priorSpell; context.spellCastId = priorCastId;
     Reactions.cast(ability, actor, context);
-    context.drawn = outer; context.aim = aimed; context.applies = laid; context.resisting = resisting;
+    context.drawn = outer; context.aim = aimed; context.applies = laid;
+    context.spell = priorSpell; context.spellCastId = priorCastId; context.resisting = resisting;
     return { outcome: applied ? failed ? 'partial' as const : 'success' as const : 'failure' as const,
       actor: actor?.id, source: context.source?.id ?? actor!.id, targets: [...touched], mana: ability.cost ?? 0 };
+  }
+  private static resisted(options: { ability: ArenaAbility; effects: Effect[]; targetId: string;
+    expressions: Expressions; context: EffectContext; area: boolean }): Set<string> {
+    const { ability, effects, targetId, expressions, context, area } = options;
+    const resisted = new Set<string>(), actor = context.actor;
+    if (ability.resist && actor) {
+      const dc = expressions.amount(ability.resist.difficulty, Effects.context(actor, context.castingLevel));
+      const touched = new Set(effects.flatMap(e => AbilityUse.targets(e, targetId, expressions, context)));
+      for (const target of [...touched].filter(t => area || t.team !== actor.team)) {
+        if (Effects.save(target, ability.resist.kind, dc, context)) { resisted.add(target.id); }
+      }
+    }
+    return resisted;
   }
   // Whom an effect lands on, each of its targets once; or for a volley, each of its blows as it is about to be dealt
   // (Volley), the chosen foe until it falls and then the next standing: read one blow at a time, after the last landed.

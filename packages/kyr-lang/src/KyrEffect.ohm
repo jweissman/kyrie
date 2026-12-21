@@ -6,7 +6,7 @@
 KyrEffect <: KyrCore {
   Program = Statement+
   Statement = AbilityAction Save? Outcome* "."
-  AbilityAction = Conditional | Defend | Apply | Remove | DrainLevel | Drain | Revive | Flee | Summon | Travel | Cast | VerbCall
+  AbilityAction = Conditional | Defend | Apply | Remove | Dispel | DrainLevel | Drain | Revive | Flee | Summon | Travel | Cast | VerbCall
   Conditional = "If" expression "," AbilityAction
   Save = "unless" ident "save" "against" Amount
   Outcome = ";" "a" ident "save" "against" Amount Verdict "it"  -- saved
@@ -17,6 +17,7 @@ KyrEffect <: KyrCore {
   Apply = "Apply" ident "to" Target "for" integer Span
   Remove = "Remove" "any" "of" string ("," string)* "from" Target  -- any
          | "Remove" ident "from" Target                             -- one
+  Dispel = "Dispel" "spells" "from" Target
   Drain = "Drain" Amount "health" "from" Target
   DrainLevel = "Drain" Amount Levels "from" Target
   Levels = "levels" | "level"
@@ -32,5 +33,5 @@ KyrEffect <: KyrCore {
   Turns = "turns" | "turn"
   Hours = "hours" | "hour"
   Amount = expression | integer
-  Target = "dead ally" | "random enemy" | "enemies" | "allies" | "party" | "enemy" | "ally" | "self" | "all" | "it" | "here"
+  Target = "dead ally" | "random enemy" | "enemies" | "allies" | "party" | "creature" | "enemy" | "ally" | "self" | "all" | "it" | "here"
 }

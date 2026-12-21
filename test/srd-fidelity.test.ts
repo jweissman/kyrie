@@ -29,31 +29,58 @@ describe('the SRD fidelity census', () => {
   });
   it('builds the SRD spell manifest from the current catalog', () => {
     expect(SrdManifest.main([])).toBe(0);
-    const records = JSON.parse(readFileSync('doc/architecture/mission-21/rules/srd-manifest.json', 'utf8')) as unknown[];
+    const records = JSON.parse(readFileSync('doc/architecture/mission-21/rules/srd-manifest.json', 'utf8')) as {
+      id: string; grade: string; missing: string[]; mapped?: string }[];
     expect(records.length).toBeGreaterThan(0);
     expect(readFileSync('doc/architecture/mission-21/rules/srd-manifest.md', 'utf8')).toContain('# The SRD spell manifest');
+    expect(records.find(r => r.id === 'dispel-magic'))
+      .toMatchObject({ grade: 'E1', mapped: 'dispel_magic', missing: [] });
+    expect(records.find(r => r.id === 'dispel-magic-greater')?.missing).toEqual(['effect.dispel.greater']);
+    expect(records.find(r => r.id === 'antimagic-field')?.missing).toContain('effect.dispel.area');
     expect(new Content('spell:fireball').generate('srd_spell_record', { id: 'fireball' }))
       .toMatchObject({ id: 'fireball', family: 'damage', mapped: 'fireball', grade: 'E3' });
     expect(new Content('spell:local-fireball').generate('local_spell_record', { id: 'fireball' }))
       .toMatchObject({ id: 'fireball', localId: 'fireball', tradition: 'arcane', srd: 'fireball' });
   });
+  it('grades all four mapped mass cures through existing effects', () => {
+    expect(SrdManifest.main([])).toBe(0);
+    const records = JSON.parse(readFileSync('doc/architecture/mission-21/rules/srd-manifest.json', 'utf8')) as {
+      id: string; grade: string; missing: string[]; mapped?: string }[];
+    for (const [id, mapped] of Object.entries({ 'cure-light-wounds-mass': 'cure_light_mass',
+      'cure-moderate-wounds-mass': 'cure_moderate_mass', 'cure-serious-wounds-mass': 'cure_serious_mass',
+      'cure-critical-wounds-mass': 'cure_critical_mass' })) {
+      expect(records.find(r => r.id === id)).toMatchObject({ id, grade: 'E2', mapped, missing: [] });
+    }
+  });
   it('keeps every core feat and every local feat or perk visible and selectable through Deem', () => {
     expect(SrdFeatManifest.main([])).toBe(0);
     const manifest = JSON.parse(readFileSync('doc/architecture/mission-21/rules/srd-feat-manifest.json', 'utf8')) as {
-      entries: { id: string; grade: string }[]; locals: { source: string; id: string }[] };
+      entries: { id: string; grade: string; mapped: { source: string; id: string; fidelity: string }[] }[];
+      locals: { source: string; id: string; srd: string[] }[] };
     expect(manifest.entries).toHaveLength(110);
-    expect(manifest.locals.filter(local => local.source === 'mercy')).toHaveLength(26);
+    expect(manifest.locals.filter(local => local.source === 'mercy')).toHaveLength(30);
     expect(manifest.locals.filter(local => local.source === 'orsino')).toHaveLength(10);
+    for (const [id, local] of Object.entries({ 'great-fortitude': 'great_fortitude', 'iron-will': 'iron_will',
+      'lightning-reflexes': 'lightning_reflexes', 'greater-weapon-focus': 'greater_focus_?w' })) {
+      expect(manifest.entries.find(entry => entry.id === id)).toMatchObject({
+        id, grade: 'E1', mapped: [{ source: 'mercy', id: local, fidelity: 'adapted' }]
+      });
+    }
     expect(new Content('feat:weapon-focus').generate('srd_feat_record', { id: 'weapon-focus' }))
       .toMatchObject({ id: 'weapon-focus', family: 'combat', grade: 'E1' });
     expect(new Content('feat:mercy-focus').generate('local_feat_record', { id: 'mercy:focus_?w' }))
       .toMatchObject({ id: 'mercy:focus_?w', localId: 'focus_?w', source: 'mercy', srd: ['weapon-focus'] });
+    expect(manifest.locals.find(local => local.source === 'mercy' && local.id === 'greater_focus_?w')?.srd)
+      .toEqual(['greater-weapon-focus']);
   });
   it('builds the census page from the catalog and kept encounters', async () => {
     const file = 'doc/architecture/mission-21/rules/srd-fidelity.md';
     await AtomicFile.write(file, SrdFidelityReport.markdown(kept));
     expect(readFileSync(file, 'utf8')).toContain('# SRD fidelity');
   });
+});
+
+describe('SRD fidelity rows', () => {
   it('names only creatures, spells and SRD entries there are', () => {
     const monsters = CreatureFidelity.monsters, spells = SpellFidelity.spells;
     expect(Object.entries(concordance.creatures).filter(([id, e]) => !Canon.isBody(id) || !monsters[e.srd]))

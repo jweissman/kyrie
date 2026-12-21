@@ -968,6 +968,64 @@
         "conversion": "srd35-westernesse-v1",
         "notes": "Filth fever's toll (srd-proving-cases.md, case 64): a point of Dexterity and of Constitution off for each point it was laid with, 1d3 (ConditionAmount), on the world's clock for a day. Adapted: one throw for both, where the SRD throws 1d3 for each; all of it back at the end of the day, where the SRD's comes back a point a day. Not a disease itself: the damage done stays when the disease is cured, as the SRD's does."
       }
+    },
+    "strengthened": {
+      "name": "Strengthened",
+      "description": "Strength rises by four while the spell holds.",
+      "lifetime": "encounter",
+      "modifiers": {},
+      "perAmount": { "attributes": { "strength": 1 } },
+      "stacking": "source-refresh",
+      "begins": "Strength gathers in {target}'s limbs.",
+      "ends": "The added strength leaves {target}.",
+      "source": {
+        "kyr": true,
+        "notes": "An enhancement to Strength carried by Bull's Strength. The amount laid is four (ConditionAmount); typed enhancement stacking is not modelled."
+      }
+    },
+    "srd_agile": {
+      "name": "Agile",
+      "description": "Dexterity rises by four while the spell holds.",
+      "lifetime": "encounter",
+      "modifiers": {},
+      "perAmount": { "attributes": { "dexterity": 1 } },
+      "stacking": "source-refresh",
+      "begins": "{target} moves with sudden grace.",
+      "ends": "The borrowed grace leaves {target}'s movements.",
+      "source": { "kyr": true, "notes": "An enhancement to Dexterity carried by Cat's Grace; its amount is four (ConditionAmount). Typed enhancement stacking is not modelled." }
+    },
+    "srd_splendid": {
+      "name": "Splendid",
+      "description": "Charisma rises by four while the spell holds.",
+      "lifetime": "encounter",
+      "modifiers": {},
+      "perAmount": { "attributes": { "charisma": 1 } },
+      "stacking": "source-refresh",
+      "begins": "{target} shines with an eagle's splendour.",
+      "ends": "The splendour fades from {target}.",
+      "source": { "kyr": true, "notes": "An enhancement to Charisma carried by Eagle's Splendor; its amount is four (ConditionAmount). Typed enhancement stacking is not modelled." }
+    },
+    "srd_cunning": {
+      "name": "Cunning",
+      "description": "Intelligence rises by four while the spell holds.",
+      "lifetime": "encounter",
+      "modifiers": {},
+      "perAmount": { "attributes": { "intelligence": 1 } },
+      "stacking": "source-refresh",
+      "begins": "A fox's quick cunning takes hold of {target}.",
+      "ends": "The fox's cunning leaves {target}.",
+      "source": { "kyr": true, "notes": "An enhancement to Intelligence carried by Fox's Cunning; its amount is four (ConditionAmount). Typed enhancement stacking is not modelled." }
+    },
+    "srd_wise": {
+      "name": "Wise",
+      "description": "Wisdom rises by four while the spell holds.",
+      "lifetime": "encounter",
+      "modifiers": {},
+      "perAmount": { "attributes": { "wisdom": 1 } },
+      "stacking": "source-refresh",
+      "begins": "{target}'s thoughts grow quiet and clear.",
+      "ends": "The borrowed wisdom leaves {target}.",
+      "source": { "kyr": true, "notes": "An enhancement to Wisdom carried by Owl's Wisdom; its amount is four (ConditionAmount). Typed enhancement stacking is not modelled." }
     }
   }
 }

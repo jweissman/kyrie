@@ -16,6 +16,124 @@
         "notes": "The SRD's Cure Minor Wounds (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 51): a cantrip, one point on one ally, its school the SRD's conjuration beside its domain. Out of a fight it mends each member once between rests, as every healing cantrip (Tended). Omitted: the harm a cure does the undead (the SRD's touch and its Will save for half). Before, Orsino's 1d4."
       }
     },
+    "dispel_magic": {
+      "name": "Dispel Magic",
+      "kind": "spell",
+      "description": "Dispel ongoing spells affecting one creature.",
+      "effect": "Dispel spells from creature.",
+      "cost": 1,
+      "spell": { "tradition": "arcane", "level": 3, "school": "abjuration" },
+      "source": {
+        "orsino": "arcaneSpell:dispel_magic",
+        "srd35": "spell:dispel-magic",
+        "conversion": "srd35-westernesse-v1",
+        "fidelity": "adapted",
+        "notes": "The SRD's targeted Dispel Magic: one living creature; check each spell casting with 1d20 + caster level (maximum +10) against 11 + that spell's caster level, ending all conditions from that casting together. In the field, only company members can be targeted. Omitted: area dispel, counterspell and magic-item suppression."
+      }
+    },
+    "bulls_strength": {
+      "name": "Bull's Strength",
+      "kind": "spell",
+      "description": "Strengthen one ally: their Strength rises by four for ten minutes per caster level.",
+      "effects": [
+        {
+          "kind": "apply",
+          "status": "strengthened",
+          "amount": { "kind": "literal", "value": 4 },
+          "duration": { "kind": "deem", "expression": "10 * #castingLevel" },
+          "target": "ally"
+        }
+      ],
+      "spell": { "tradition": "divine", "level": 2, "school": "transmutation", "resistance": true },
+      "source": {
+        "kyr": true,
+        "srd35": "spell:bulls-strength",
+        "conversion": "srd35-westernesse-v1",
+        "fidelity": "adapted",
+        "notes": "The SRD's second-level transmutation: +4 enhancement Strength for a minute per caster level. Kyr applies it to one ally for ten combat rounds per caster level. Converted: only allies in the encounter can be selected; harmless saves and a willing target's spell-resistance waiver are omitted. Typed enhancement stacking and ability-damage interactions are not modelled."
+      }
+    },
+    "bulls_strength_mass": {
+      "name": "Bull's Strength, Mass",
+      "kind": "spell",
+      "description": "Strengthen every ally in the encounter: their Strength rises by four for ten minutes per caster level.",
+      "effects": [{ "kind": "apply", "status": "strengthened", "amount": { "kind": "literal", "value": 4 }, "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "allies" }],
+      "spell": { "tradition": "divine", "level": 6, "school": "transmutation", "resistance": true },
+      "source": { "kyr": true, "srd35": "spell:bulls-strength-mass", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
+        "notes": "The SRD's sixth-level mass transmutation: +4 enhancement Strength for a minute per caster level, up to one creature per level within range. Kyr affects every ally in the encounter; range and the per-level cap are omitted. Harmless saves, a willing target's spell-resistance waiver, and typed enhancement stacking are not modelled." }
+    },
+    "cats_grace": {
+      "name": "Cat's Grace",
+      "kind": "spell",
+      "description": "Give one ally a cat's grace: Dexterity rises by four for ten minutes per caster level.",
+      "effects": [{ "kind": "apply", "status": "srd_agile", "amount": { "kind": "literal", "value": 4 }, "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "ally" }],
+      "spell": { "tradition": "arcane", "level": 2, "school": "transmutation", "resistance": true },
+      "source": { "kyr": true, "srd35": "spell:cats-grace", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
+        "notes": "The SRD's second-level transmutation: +4 enhancement Dexterity for a minute per caster level. Kyr applies it to one ally for ten combat rounds per caster level. The Bard, Druid and Ranger lists are not distinct from Kyr's arcane tradition. Harmless saves, a willing target's spell-resistance waiver, and typed enhancement stacking are not modelled." }
+    },
+    "cats_grace_mass": {
+      "name": "Cat's Grace, Mass",
+      "kind": "spell",
+      "description": "Give every ally in the encounter a cat's grace: Dexterity rises by four for ten minutes per caster level.",
+      "effects": [{ "kind": "apply", "status": "srd_agile", "amount": { "kind": "literal", "value": 4 }, "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "allies" }],
+      "spell": { "tradition": "arcane", "level": 6, "school": "transmutation", "resistance": true },
+      "source": { "kyr": true, "srd35": "spell:cats-grace-mass", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
+        "notes": "The SRD's sixth-level mass transmutation: +4 enhancement Dexterity for a minute per caster level, up to one creature per level within range. Kyr affects every ally in the encounter; range and the per-level cap are omitted. Harmless saves, a willing target's spell-resistance waiver, and typed enhancement stacking are not modelled." }
+    },
+    "eagles_splendor": {
+      "name": "Eagle's Splendor",
+      "kind": "spell",
+      "description": "Give one ally an eagle's splendour: Charisma rises by four for ten minutes per caster level.",
+      "effects": [{ "kind": "apply", "status": "srd_splendid", "amount": { "kind": "literal", "value": 4 }, "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "ally" }],
+      "spell": { "tradition": "divine", "level": 2, "school": "transmutation", "resistance": true },
+      "source": { "kyr": true, "srd35": "spell:eagles-splendor", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
+        "notes": "The SRD's second-level transmutation: +4 enhancement Charisma for a minute per caster level. Kyr applies it to one ally for ten combat rounds per caster level. Bard, Paladin and Sorcerer/Wizard lists are not distinct from Kyr's divine tradition. Harmless saves, a willing target's spell-resistance waiver, and typed enhancement stacking are not modelled." }
+    },
+    "eagles_splendor_mass": {
+      "name": "Eagle's Splendor, Mass",
+      "kind": "spell",
+      "description": "Give every ally in the encounter an eagle's splendour: Charisma rises by four for ten minutes per caster level.",
+      "effects": [{ "kind": "apply", "status": "srd_splendid", "amount": { "kind": "literal", "value": 4 }, "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "allies" }],
+      "spell": { "tradition": "divine", "level": 6, "school": "transmutation", "resistance": true },
+      "source": { "kyr": true, "srd35": "spell:eagles-splendor-mass", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
+        "notes": "The SRD's sixth-level mass transmutation: +4 enhancement Charisma for a minute per caster level, up to one creature per level within range. Kyr affects every ally in the encounter; range and the per-level cap are omitted. Harmless saves, a willing target's spell-resistance waiver, and typed enhancement stacking are not modelled." }
+    },
+    "foxs_cunning": {
+      "name": "Fox's Cunning",
+      "kind": "spell",
+      "description": "Give one ally a fox's cunning: Intelligence rises by four for ten minutes per caster level.",
+      "effects": [{ "kind": "apply", "status": "srd_cunning", "amount": { "kind": "literal", "value": 4 }, "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "ally" }],
+      "spell": { "tradition": "arcane", "level": 2, "school": "transmutation", "resistance": true },
+      "source": { "kyr": true, "srd35": "spell:foxs-cunning", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
+        "notes": "The SRD's second-level transmutation: +4 enhancement Intelligence for a minute per caster level. Kyr applies it to one ally for ten combat rounds per caster level. The Bard list is not distinct from Kyr's arcane tradition. Harmless saves, a willing target's spell-resistance waiver, and typed enhancement stacking are not modelled." }
+    },
+    "foxs_cunning_mass": {
+      "name": "Fox's Cunning, Mass",
+      "kind": "spell",
+      "description": "Give every ally in the encounter a fox's cunning: Intelligence rises by four for ten minutes per caster level.",
+      "effects": [{ "kind": "apply", "status": "srd_cunning", "amount": { "kind": "literal", "value": 4 }, "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "allies" }],
+      "spell": { "tradition": "arcane", "level": 6, "school": "transmutation", "resistance": true },
+      "source": { "kyr": true, "srd35": "spell:foxs-cunning-mass", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
+        "notes": "The SRD's sixth-level mass transmutation: +4 enhancement Intelligence for a minute per caster level, up to one creature per level within range. Kyr affects every ally in the encounter; range and the per-level cap are omitted. Harmless saves, a willing target's spell-resistance waiver, and typed enhancement stacking are not modelled." }
+    },
+    "owls_wisdom": {
+      "name": "Owl's Wisdom",
+      "kind": "spell",
+      "description": "Give one ally an owl's wisdom: Wisdom rises by four for ten minutes per caster level.",
+      "effects": [{ "kind": "apply", "status": "srd_wise", "amount": { "kind": "literal", "value": 4 }, "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "ally" }],
+      "spell": { "tradition": "divine", "level": 2, "school": "transmutation", "resistance": true },
+      "source": { "kyr": true, "srd35": "spell:owls-wisdom", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
+        "notes": "The SRD's second-level transmutation: +4 enhancement Wisdom for a minute per caster level. Kyr applies it to one ally for ten combat rounds per caster level. Druid, Paladin, Ranger and Sorcerer/Wizard lists are not distinct from Kyr's divine tradition. Harmless saves, a willing target's spell-resistance waiver, and typed enhancement stacking are not modelled." }
+    },
+    "owls_wisdom_mass": {
+      "name": "Owl's Wisdom, Mass",
+      "kind": "spell",
+      "description": "Give every ally in the encounter an owl's wisdom: Wisdom rises by four for ten minutes per caster level.",
+      "effects": [{ "kind": "apply", "status": "srd_wise", "amount": { "kind": "literal", "value": 4 }, "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "allies" }],
+      "spell": { "tradition": "divine", "level": 6, "school": "transmutation", "resistance": true },
+      "source": { "kyr": true, "srd35": "spell:owls-wisdom-mass", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
+        "notes": "The SRD's sixth-level mass transmutation: +4 enhancement Wisdom for a minute per caster level, up to one creature per level within range. Kyr affects every ally in the encounter; range and the per-level cap are omitted. Harmless saves, a willing target's spell-resistance waiver, and typed enhancement stacking are not modelled." }
+    },
     "weakness": {
       "name": "Ray of Enfeeblement",
       "kind": "spell",
@@ -460,6 +578,46 @@
         "fidelity": "adapted",
         "notes": "The SRD's Cure Critical Wounds (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 16): fourth level, 4d8 and a point a casting level, to 20 (by #castingLevel), on one ally; its school the SRD's conjuration, beside its domain. Omitted: the harm a cure does the undead (the SRD's touch and its Will save for half), and spell resistance. Before, Orsino's sixth level and 4d8, the same at every level."
       }
+    },
+    "cure_light_mass": {
+      "name": "Cure Light Wounds, Mass",
+      "kind": "spell",
+      "description": "Bind light wounds throughout the company: 1d8 and a point for every caster level, to twenty-five, on each ally.",
+      "effects": [{ "kind": "heal", "amount": { "kind": "deem", "expression": "1d8 + min(25, #castingLevel)" }, "target": "allies" }],
+      "cost": 1,
+      "spell": { "tradition": "divine", "level": 5, "domain": "life", "school": "conjuration" },
+      "source": { "kyr": true, "srd35": "spell:cure-light-wounds-mass", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
+        "notes": "The SRD's mass cure: 1d8 plus caster level to +25 for each target. Kyr rolls separately for every ally in the encounter, without the SRD's range or one-creature-per-level cap. Harmless saves, spell resistance waiver, and undead-specific harm are omitted; non-Cleric lists use Kyr's divine tradition." }
+    },
+    "cure_moderate_mass": {
+      "name": "Cure Moderate Wounds, Mass",
+      "kind": "spell",
+      "description": "Bind moderate wounds throughout the company: 2d8 and a point for every caster level, to thirty, on each ally.",
+      "effects": [{ "kind": "heal", "amount": { "kind": "deem", "expression": "2d8 + min(30, #castingLevel)" }, "target": "allies" }],
+      "cost": 1,
+      "spell": { "tradition": "divine", "level": 6, "domain": "life", "school": "conjuration" },
+      "source": { "kyr": true, "srd35": "spell:cure-moderate-wounds-mass", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
+        "notes": "The SRD's mass cure: 2d8 plus caster level to +30 for each target. The extracted row omits its target and duration headers; Kyr treats it as the mass-cure family, rolling separately for every ally in the encounter without range or a target cap. Harmless saves, spell resistance waiver, and undead-specific harm are omitted; non-Cleric lists use Kyr's divine tradition." }
+    },
+    "cure_serious_mass": {
+      "name": "Cure Serious Wounds, Mass",
+      "kind": "spell",
+      "description": "Bind serious wounds throughout the company: 3d8 and a point for every caster level, to thirty-five, on each ally.",
+      "effects": [{ "kind": "heal", "amount": { "kind": "deem", "expression": "3d8 + min(35, #castingLevel)" }, "target": "allies" }],
+      "cost": 1,
+      "spell": { "tradition": "divine", "level": 7, "domain": "life", "school": "conjuration" },
+      "source": { "kyr": true, "srd35": "spell:cure-serious-wounds-mass", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
+        "notes": "The SRD's mass cure: 3d8 plus caster level to +35 for each target. The extracted row omits its target and duration headers; Kyr treats it as the mass-cure family, rolling separately for every ally in the encounter without range or a target cap. Harmless saves, spell resistance waiver, and undead-specific harm are omitted; non-Cleric lists use Kyr's divine tradition." }
+    },
+    "cure_critical_mass": {
+      "name": "Cure Critical Wounds, Mass",
+      "kind": "spell",
+      "description": "Bind critical wounds throughout the company: 4d8 and a point for every caster level, to forty, on each ally.",
+      "effects": [{ "kind": "heal", "amount": { "kind": "deem", "expression": "4d8 + min(40, #castingLevel)" }, "target": "allies" }],
+      "cost": 1,
+      "spell": { "tradition": "divine", "level": 8, "domain": "life", "school": "conjuration" },
+      "source": { "kyr": true, "srd35": "spell:cure-critical-wounds-mass", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
+        "notes": "The SRD's mass cure: 4d8 plus caster level to +40 for each target. The extracted row omits its target and duration headers; Kyr treats it as the mass-cure family, rolling separately for every ally in the encounter without range or a target cap. Harmless saves, spell resistance waiver, and undead-specific harm are omitted; non-Cleric lists use Kyr's divine tradition." }
     },
     "divine_favor": {
       "name": "Divine Favor",

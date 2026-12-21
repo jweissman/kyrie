@@ -75,6 +75,42 @@ describe('the perk form', () => {
       && !p.effects.some(e => e.verb === 'quality')).map(p => PerkForms.tone(p));
     expect(new Set(perception)).toEqual(new Set(['gold', 'blue', 'red', 'green', 'violet']));
   });
+  it('maps the three SRD save feats to level-two perks with their corresponding +2 modifier', () => {
+    const saveFeats = [
+      ['great_fortitude', ['fortitude', 'poison', 'disease']],
+      ['iron_will', ['will', 'charm', 'fear', 'sleep']],
+      ['lightning_reflexes', ['reflex']],
+    ] as const;
+    for (const [id, saves] of saveFeats) {
+      const perk = declared.find(p => p.id === id)!;
+      const gates = Array.isArray(perk.offered) ? perk.offered : [];
+      expect(gates.some(g => g.kind === 'level' && g.n === 2)).toBe(true);
+      const without = made(`without_${id}`), holder = made(`with_${id}`, [id]);
+      holder.base.level = 2;
+      expect(Advancement.holds(holder, gates.find(g => g.kind === 'level')!)).toBe(true);
+      for (const save of saves) {
+        expect(Effects.saveModifier(fighter(holder), save) - Effects.saveModifier(fighter(without), save)).toBe(2);
+      }
+    }
+  });
+  it('expands Greater Weapon Focus with the matching Weapon Focus prerequisite', () => {
+    const expanded = declared.filter(p => p.id.startsWith('greater_focus_'));
+    expect(expanded.map(p => p.id).sort()).toEqual(PerkForms.domains.weaponkind!.map(kind => `greater_focus_${kind}`).sort());
+    expect(new Set(expanded.map(p => p.says)).size).toBe(expanded.length);
+    expect(expanded.some(p => p.says?.includes('?w'))).toBe(false);
+    for (const kind of PerkForms.domains.weaponkind!) {
+      const perk = declared.find(p => p.id === `greater_focus_${kind}`)!;
+      const gates = Array.isArray(perk.offered) ? perk.offered : [];
+      const prerequisite = gates.find(g => g.kind === 'holding')!;
+      expect(prerequisite.values).toEqual([`focus_${kind}`]);
+      const holder = made(`greater_focus_${kind}_holder`, [`focus_${kind}`]);
+      holder.base.level = 8;
+      expect(gates.every(gate => Advancement.holds(holder, gate))).toBe(true);
+      const effect = { verb: 'hits' as const, target: kind, by: 1 };
+      expect(reading(effect, made(`greater_focus_${kind}`, [perk.id]))
+        - reading(effect, made(`greater_focus_${kind}`))).toBe(1);
+    }
+  });
   it('changes play by every effect of every perk: its holder can do what one without it cannot', () => {
     // The same life with the perk and without it.
     const without = made('subject');

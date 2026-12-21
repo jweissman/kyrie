@@ -14,7 +14,8 @@ export type Attributes = Record<Attribute, number>;
 // it has (a stun laid after its holder had acted ran out before it cost a turn: the architecture review's A5).
 export interface ConditionInstance {
   id: string; remaining: number; source?: string; clock?: 'owner-turn' | 'world-time' | 'until-removed';
-  by?: string; tempHp?: number; images?: number; waits?: boolean;
+  by?: string; tempHp?: number; images?: number; waits?: boolean; dispellable?: true; casterLevel?: number;
+  dispelGroup?: string;
   // What it was laid with, its caster's throw (see ConditionAmount).
   amount?: number;
   // The save its holder makes again on each turn it loses to it, a success ending it (see ShakingOff).

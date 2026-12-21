@@ -25,8 +25,8 @@ export class SrdManifest {
   // and the melee and ranged touch (srd-proving-cases.md case 35). Everything else a record needs is missing, and
   // blocks it.
   static readonly present = new Set(['area.burst', 'area.cone', 'area.line', 'area.chain', 'effect.harm', 'effect.heal',
-    'effect.condition', 'effect.travel', 'duration.converted', 'attack.meleeTouch', 'attack.rangedTouch',
-    'resist.spell']);
+    'effect.condition', 'effect.travel', 'effect.remove', 'effect.dispel.targeted', 'duration.converted',
+    'attack.meleeTouch', 'attack.rangedTouch', 'resist.spell']);
   // Families by name first (what a spell is for), then by its fields.
   static readonly named: [string, RegExp][] = [
     ['healing', /^heal|cure minor|raise dead|resurrection|reincarnate|heroes' feast|goodberry/i],
@@ -58,12 +58,20 @@ export class SrdManifest {
   static readonly effects: Record<string, string> = { damage: 'effect.harm', healing: 'effect.heal',
     control: 'effect.condition', protection: 'effect.condition', summoning: 'effect.summon',
     transformation: 'effect.transform', communication: 'effect.contact', movement: 'effect.travel',
-    creation: 'effect.create', removal: 'effect.dispel', divination: 'effect.reveal', illusion: 'effect.manifest',
+    creation: 'effect.create', removal: 'effect.remove', divination: 'effect.reveal', illusion: 'effect.manifest',
     environment: 'area.persistent', object: 'target.object',
     world: 'effect.world' };
   // What a record needs, from its fields.
   static needs(s: SrdSpell, family: string): string[] {
-    const t = s.targets.toLowerCase(), d = s.duration.toLowerCase(), out = new Set([this.effects[family]!]);
+    const t = s.targets.toLowerCase(), d = s.duration.toLowerCase(), name = s.name.replace(/[\u2018\u2019]/g, "'").toLowerCase();
+    const out = new Set([this.effects[family]!]);
+    if (family === 'removal') {
+      if (name === 'dispel magic') { out.delete('effect.remove'); out.add('effect.dispel.targeted'); }
+      else if (name === 'dispel magic, greater') { out.delete('effect.remove'); out.add('effect.dispel.greater'); }
+      else if (name === 'antimagic field' || name === "mage's disjunction") {
+        out.delete('effect.remove'); out.add('effect.dispel.area');
+      }
+    }
     if (/^yes/i.test(s.sr) && !/harmless/i.test(s.sr)) { out.add('resist.spell'); }
     if (s.attack === 'melee touch') { out.add('attack.meleeTouch'); }
     if (s.attack === 'ranged touch') { out.add('attack.rangedTouch'); }

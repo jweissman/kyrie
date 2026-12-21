@@ -135,6 +135,7 @@ export class SpellLines {
     return `${said} ${to}, ${e.kind === 'random' ? 'by chance' : 'each in turn'}`;
   }
   private static remove(e: Extract<Effect, { kind: 'remove' }>, to: string): string {
+    if (e.dispel) { return `dispel spells affecting ${to}`; }
     const ids = e.status ? [e.status] : (e.pattern ?? '').split('|').filter(Boolean);
     if (ids.includes('hidden') || ids.includes('invisible')) { return `reveals ${to.replace(/(foes?)$/, 'hidden $1')}`; }
     const names = [...new Set(ids.map(id => this.ends[id] ?? MechanicsText.conditionName(id)))];
@@ -150,6 +151,7 @@ export class SpellLines {
       case 'enemies': return `every ${kind}foe`;
       case 'random enemy': return `a ${kind}foe at random`;
       case 'random enemies': return `${e.count ? this.count(e.count) : 'some'} ${kind}foes at random`;
+      case 'creature': return 'one creature';
       case 'ally': return 'an ally';
       case 'allies': return 'every ally';
       case 'party': return 'the whole company';

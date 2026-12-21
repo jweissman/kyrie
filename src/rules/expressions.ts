@@ -51,6 +51,11 @@ export class Expressions {
     }
     return value;
   }
+  numberAt(key: string, expression: string, context: Record<string, number> = {}): number {
+    const prior = this.runtime;
+    try { return this.keyed(key).number(expression, context); }
+    finally { this.runtime = prior; }
+  }
   condition(expression: string, context: Record<string, number>): boolean {
     const result = this.runtime.evaluate(CastingLevel.expand(expression), context);
     if (typeof result !== 'boolean') { throw new Error(`Expected boolean from (${expression})`); }

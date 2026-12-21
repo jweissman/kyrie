@@ -259,9 +259,10 @@ export class FieldUse {
   // Those of the setting's abilities that are, found once (each had been looked for among them all, for each).
   private static readonly safeOnes = new WeakMap<readonly ArenaAbility[], Set<string>>();
   private static safeAbility(ability: ArenaAbility): boolean {
-    return ability.effects.every(e => ((['heal', 'remove'].includes(e.kind)
-      || (e.kind === 'apply' && Effects.status(e.status).lifetime === 'persistent')) && e.target === 'ally' && !e.save)
-      || (e.kind === 'revive' && e.target === 'dead ally' && !e.traits?.length));
+    return ability.effects.every(e => ((['heal', 'remove'].includes(e.kind) && e.target === 'ally'
+      || (e.kind === 'remove' && e.dispel && e.target === 'creature')
+      || (e.kind === 'apply' && Effects.status(e.status).lifetime === 'persistent' && e.target === 'ally')) && !e.save
+      || (e.kind === 'revive' && e.target === 'dead ally' && !e.traits?.length)));
   }
   // A spell that takes those it is cast at out of what they were doing (asleep, held), and nothing else: castable at a
   // band outside a fight (CF-03), where a blow-by-blow effect would end with the moment (see Items.use).
@@ -285,6 +286,7 @@ export class FieldUse {
         .map(c => CombatProjection.fighter(lease.catalog, c, c.id === options.caster ? 'fighters' : 'goblins'));
       const actor = this.caster(fighters, options.caster, ability);
       const context = { actor, fighters, turn: 0, events: [] as CombatEvent[], field: true,
+        spellCastId: `${options.seed}:${options.caster}:${ability.id}`,
         content: new Content(`${options.seed}:content`), abilities: Content.abilities.map(a => a.id),
         retreat: false, location: null };
       AbilityUse.perform(ability, foes[0]!, new Expressions(options.seed), context);
@@ -372,6 +374,7 @@ export class FieldUse {
       const fighters = lease.creatures.map(c => CombatProjection.fighter(lease.catalog, c, 'fighters'));
       const actor = this.caster(fighters, options.caster, ability, options.service);
       const context = { actor, fighters, turn: 0, events: [] as CombatEvent[],
+        spellCastId: `${options.seed}:${options.caster}:${ability.id}`,
         ...(actor.abilitySources?.[ability.id] ? { source: actor.abilitySources[ability.id] } : {}),
         content: new Content(`${options.seed}:content`), abilities: Content.abilities.map(a => a.id),
         retreat: false, location: null, ...options.recovery ? { recovery: options.recovery } : {} };

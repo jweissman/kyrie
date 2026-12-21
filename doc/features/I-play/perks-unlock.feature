@@ -104,6 +104,16 @@ Feature: Perks that make possible what was impossible
     In: the perk map
     Test: holds its coverage: elements with a boost and elements with a trade-off never fall
 
+  Scenario: the three root SRD save feats are executable Mercy perks
+    Spec: test/small/perk-forms.test.ts
+    In: the perk form
+    Test: maps the three SRD save feats to level-two perks with their corresponding +2 modifier
+
+  Scenario: Greater Weapon Focus follows the matching Weapon Focus
+    Spec: test/small/perk-forms.test.ts
+    In: the perk form
+    Test: expands Greater Weapon Focus with the matching Weapon Focus prerequisite
+
   @OR-6096 @P2 @direction
   Scenario: A lens perk for each Atlas colour: its holder perceives that colour's opportunities farther off
     Wanted: A lens perk for each Atlas colour (the owner, 1 December: "see the lens even in act I"): a perk effect
