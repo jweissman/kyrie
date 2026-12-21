@@ -167,6 +167,12 @@ Feature: Generated stories that play authored patterns with local people, places
       (experiment 0d4f59eb2) kept all 12 losing countries and all 16 reversals stable, comparing placements
       and region together. Switching algorithms changed 15 of 16 original countries including s0. Keep open
       until the migration is tested against the playable routes and their proofs.
+    Note: The full suite on the candidate-ranked draw (50860639070, 0d4f59eb2) recorded 79 distinct failing
+      test names. Fifteen of sixteen suite shards failed. The Wren tower replay diverged on its first step,
+      and a1 drew the fever in place of the drover, changing which origins it could hold. Route proofs for
+      the bound tower and a real map crossing passed in 50861702541. The explicit drover story passed in
+      50862318501 and all eight original origins reached their first-page aims in 50862870220. These
+      focused runs cover only those scenarios. The change of draw remains experimental.
     When: M22-beta, r5
 
   @OR-10362 @P2 @defect
