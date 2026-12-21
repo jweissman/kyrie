@@ -1,0 +1,11 @@
+{
+  "about": "The brood-hollow and the goings-on alone, so that a spec of the brood-hollow has it drawn whatever ground the other adventures take first (OR-10361).",
+  "scenarios": [
+    "../../../data/scenarios/brood-hollow.scenario.json",
+    "../../../data/scenarios/drover.scenario.json",
+    "../../../data/scenarios/fever.scenario.json",
+    "../../../data/scenarios/oldcoin.scenario.json",
+    "../../../data/scenarios/quarrel.scenario.json",
+    "../../../data/scenarios/disputation.scenario.json"
+  ]
+}

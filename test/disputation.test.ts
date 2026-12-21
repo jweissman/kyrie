@@ -21,7 +21,8 @@ class Green {
   static said(text: string) { return this.as.reduce((t, [name, as]) => t.replaceAll(name, as), text); }
   static async start(calling = 'mage') {
     const w = await WorldAssembler.assemble('b2', NodeBundleSource.shared,
-      { origin: 'wanderer', party: [{ name: 'Wenna', raceId: 'human', classId: calling }] });
+      { library: 'test/fixtures/disputation/library.json', origin: 'wanderer',
+        party: [{ name: 'Wenna', raceId: 'human', classId: calling }] });
     const s = await PlaySession.start(w.path, 'b2', w.source);
     // On the green where the disputation was placed (which settlement it is moves with the world's other placements).
     const town = w.report.placements.find(p => p.scenario === 'disputation')!.bindings.town;

@@ -1,0 +1,9 @@
+{
+  "about": "The adventures and the quarrel alone, so that a spec of the quarrel has it drawn whatever the town's other goings-on rank (OR-10361).",
+  "scenarios": [
+    "../../../data/scenarios/brood-hollow.scenario.json",
+    "../../../data/scenarios/den.scenario.json",
+    "../../../data/scenarios/unquiet-tower.scenario.json",
+    "../../../data/scenarios/quarrel.scenario.json"
+  ]
+}

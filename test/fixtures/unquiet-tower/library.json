@@ -1,0 +1,11 @@
+{
+  "about": "The unquiet-tower and the goings-on alone, so that a spec of the unquiet-tower has it drawn whatever ground the other adventures take first (OR-10361).",
+  "scenarios": [
+    "../../../data/scenarios/unquiet-tower.scenario.json",
+    "../../../data/scenarios/drover.scenario.json",
+    "../../../data/scenarios/fever.scenario.json",
+    "../../../data/scenarios/oldcoin.scenario.json",
+    "../../../data/scenarios/quarrel.scenario.json",
+    "../../../data/scenarios/disputation.scenario.json"
+  ]
+}

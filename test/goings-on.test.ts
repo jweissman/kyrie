@@ -13,8 +13,11 @@ import { Played } from './support/played';
 // that a company can find out about and do something about, and that does not wait for it. Thorn: a drover from
 // Broadford went out on the causeway road and did not come home.
 class Town {
-  static async start(seed = 'thorn', towns?: number) {
-    const w = await WorldAssembler.assemble(seed, NodeBundleSource.shared, towns ? { towns } : {});
+  // The going-on a test is of, drawn from a library of it alone among the goings-on (OR-10361: which of the town's
+  // goings-on a seed draws is the library's rank, not the test's).
+  static async start(story: string, seed = 'thorn', towns?: number) {
+    const w = await WorldAssembler.assemble(seed, NodeBundleSource.shared,
+      { library: `test/fixtures/${story}/library.json`, ...towns ? { towns } : {} });
     return { w, s: await PlaySession.start(w.path, seed, w.source) };
   }
   static async act(s: PlaySession, pattern: RegExp): Promise<CampaignEvent> {
@@ -27,7 +30,7 @@ class Town {
 
 describe('a drover who did not come home', () => {
   it('is found on the road, mourned at the inn, and his son goes with whoever found him', async () => {
-    const { w, s } = await Town.start(), placed = w.report.placements.find(p => p.scenario === 'drover')!;
+    const { w, s } = await Town.start('drover'), placed = w.report.placements.find(p => p.scenario === 'drover')!;
     const { town, road } = placed.bindings as { town: string; road: string };
     GeneratedWorld.put(s, `${town}_green`);
     await Played.leg(s, 'wait');
@@ -49,7 +52,7 @@ describe('a drover who did not come home', () => {
   // Found playing cov11 as his own family: making much of the dog told its coat twice, what the hand finds and at
   // once the short of it that the place keeps from then on.
   it('has its dog tell once what it has been through', async () => {
-    const { w, s } = await Town.start(), town = w.report.placements.find(p => p.scenario === 'drover')!.bindings.town!;
+    const { w, s } = await Town.start('drover'), town = w.report.placements.find(p => p.scenario === 'drover')!.bindings.town!;
     GeneratedWorld.put(s, `${town}_green`);
     await Played.leg(s, 'wait');
     const before = PlayerView.observe(s.campaign), event = await Town.act(s, /^Make much of the grey dog$/);
@@ -60,7 +63,7 @@ describe('a drover who did not come home', () => {
   }, 60000);
   // The follow-up review took the drover's knife, and the road still said it was in his belt.
   it('has his knife in his belt until it is taken', async () => {
-    const { w, s } = await Town.start(), placed = w.report.placements.find(p => p.scenario === 'drover')!;
+    const { w, s } = await Town.start('drover'), placed = w.report.placements.find(p => p.scenario === 'drover')!;
     GeneratedWorld.put(s, placed.bindings.road!);
     await Played.leg(s, 'wait');
     await Town.act(s, /^Search/);
@@ -73,7 +76,7 @@ describe('a drover who did not come home', () => {
   // The follow-up review found nothing to do for him but read that he was there. What becomes of him is the
   // company's to choose and the family's to hear, and there is somewhere to stand a while, later.
   it('is covered where he lies and fetched home, or buried by the road; either way there is a grave to stand at', async () => {
-    const { w, s } = await Town.start(), placed = w.report.placements.find(p => p.scenario === 'drover')!;
+    const { w, s } = await Town.start('drover'), placed = w.report.placements.find(p => p.scenario === 'drover')!;
     const { town, road } = placed.bindings as { town: string; road: string };
     const seen = () => PlayerView.observe(s.campaign).observations.map(o => o.text).join(' ');
     GeneratedWorld.put(s, road);
@@ -90,7 +93,7 @@ describe('a drover who did not come home', () => {
     await Played.leg(s, 'wait');
     expect(seen()).toContain('there is a new grave, with a drover\'s whip laid along it');
     expect(Town.said(await Town.act(s, /^Stand a while at the grave$/))).toContain('nothing needs saying');
-    const other = await Town.start();
+    const other = await Town.start('drover');
     GeneratedWorld.put(other.s, road);
     await Played.leg(other.s, 'wait');
     await Town.act(other.s, /^Search/);
@@ -106,7 +109,7 @@ describe('a drover who did not come home', () => {
     expect(PlayerView.choices(other.s.campaign).map(c => c.choice.name)).toContain('Stand a while at the grave');
   }, 90000);
   it('goes out after his father himself if nobody brings word by the second evening', async () => {
-    const { w, s } = await Town.start(), town = w.report.placements.find(p => p.scenario === 'drover')!.bindings.town!;
+    const { w, s } = await Town.start('drover'), town = w.report.placements.find(p => p.scenario === 'drover')!.bindings.town!;
     GeneratedWorld.put(s, `${town}_green`);
     let said = '';
     while (s.campaign.state.elapsed < 210) { said += Town.said(await Played.leg(s, 'wait_hour')); }
@@ -116,7 +119,7 @@ describe('a drover who did not come home', () => {
 
 describe('a fever on the green', () => {
   it('breaks with willow bark from the road by the water, and the sister will come with whoever brought it', async () => {
-    const { w, s } = await Town.start(), placed = w.report.placements.find(p => p.scenario === 'fever')!;
+    const { w, s } = await Town.start('fever'), placed = w.report.placements.find(p => p.scenario === 'fever')!;
     const { town, road } = placed.bindings as { town: string; road: string };
     // The road the mother remembers runs by water, and willows grow there as she said, for anyone to gather.
     GeneratedWorld.put(s, road);
@@ -140,7 +143,7 @@ describe('a fever on the green', () => {
   // mother, the fever comes back and the herbs are spent, so that something more must be brought.
   it('is kept by the sister if she is asked, and comes back hotter if nobody keeps the cups', async () => {
     for (const asked of [true, false]) {
-      const { w, s } = await Town.start(), placed = w.report.placements.find(p => p.scenario === 'fever')!;
+      const { w, s } = await Town.start('fever'), placed = w.report.placements.find(p => p.scenario === 'fever')!;
       const { town, road } = placed.bindings as { town: string; road: string };
       GeneratedWorld.put(s, road);
       await Played.leg(s, 'wait');
@@ -158,7 +161,7 @@ describe('a fever on the green', () => {
     }
   }, 120000);
   it('is lost on the third morning if no one brings anything', async () => {
-    const { w, s } = await Town.start(), town = w.report.placements.find(p => p.scenario === 'fever')!.bindings.town!;
+    const { w, s } = await Town.start('fever'), town = w.report.placements.find(p => p.scenario === 'fever')!.bindings.town!;
     GeneratedWorld.put(s, `${town}_green`);
     let said = '';
     // The third morning: first light on day 3 is the 276th watch.
@@ -169,7 +172,7 @@ describe('a fever on the green', () => {
 
 describe('a stranger who pays in old coin', () => {
   it('is taken to the old place they came to read, reads its name, and would read on with you', async () => {
-    const { w, s } = await Town.start('ash', 4), placed = w.report.placements.find(p => p.scenario === 'oldcoin')!;
+    const { w, s } = await Town.start('oldcoin', 'ash', 4), placed = w.report.placements.find(p => p.scenario === 'oldcoin')!;
     const { town, ruin } = placed.bindings as { town: string; ruin: string };
     GeneratedWorld.put(s, `${town}_taproom`);
     await Played.leg(s, 'wait');
@@ -191,7 +194,7 @@ describe('a stranger who pays in old coin', () => {
 
 describe('the boundary stones', () => {
   it('are set back by whoever finds the old holes, and the inn remembers it', async () => {
-    const { w, s } = await Town.start('ash'), town = w.report.placements.find(p => p.scenario === 'quarrel')!.bindings.town!;
+    const { w, s } = await Town.start('quarrel', 'ash'), town = w.report.placements.find(p => p.scenario === 'quarrel')!.bindings.town!;
     GeneratedWorld.put(s, `${town}_taproom`);
     await Played.leg(s, 'wait');
     await Town.act(s, /what the matter is/);
@@ -208,7 +211,7 @@ describe('the boundary stones', () => {
     expect(s.campaign.world.number(ModuleWriter.call('quantity', 'party', 'gold'))).toBe(gold + 6);
   }, 60000);
   it('cost the company the inn if it takes the merchant\'s coin', async () => {
-    const { w, s } = await Town.start('ash'), town = w.report.placements.find(p => p.scenario === 'quarrel')!.bindings.town!;
+    const { w, s } = await Town.start('quarrel', 'ash'), town = w.report.placements.find(p => p.scenario === 'quarrel')!.bindings.town!;
     GeneratedWorld.put(s, `${town}_shop`);
     await Played.leg(s, 'wait');
     // Offered first, when the stones are asked about; then taken.
@@ -228,8 +231,8 @@ describe('the boundary stones', () => {
 // you take him, of another who joins you, and of what comes after the cart.
 describe('your brother on the road', () => {
   it('remembers home, and has something of his own to say of the dark and of a fellow', async () => {
-    const w = await WorldAssembler.assemble('mere', NodeBundleSource.shared,
-      { origin: 'kin', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
+    const w = await WorldAssembler.assemble('mere', NodeBundleSource.shared, { library: 'test/fixtures/drover/library.json',
+      origin: 'kin', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
     const s = await PlaySession.start(w.path, 'mere', w.source), placed = w.report.placements.find(p => p.scenario === 'drover')!;
     GeneratedWorld.put(s, `${placed.bindings.town}_green`);
     await Played.leg(s, 'wait');
