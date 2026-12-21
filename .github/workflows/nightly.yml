@@ -438,8 +438,13 @@ jobs:
           key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}
           restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
       - run: |
-          bun scripts/trace-repin.ts wren-tower-climbed
-          git diff -- test/fixtures/traces
+          cp data/generation/deep/barrow.json /tmp/base.json
+          for species in base beetle zombie both; do
+            echo VARIANT $species
+            python3 -c 'import sys; print("\n".join(b if sys.argv[1]=="both" or ("\""+sys.argv[1]+"\"") in a else a for a,b in zip(open("/tmp/base.json").read().splitlines(),open("r5barrow.json").read().splitlines())))' "$species" >data/generation/deep/barrow.json
+            bash scripts/bootstrap-artifacts.sh
+            bun test/r5barrow.ts
+          done
   play:
     if: ${{ (!inputs.only && github.ref == 'refs/heads/main') || contains(format(' {0} ', inputs.only), ' play ') }}
     name: "3 · simulated players (autoplay and the matrix)"

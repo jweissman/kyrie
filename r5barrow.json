@@ -1,0 +1,350 @@
+{
+  "about": "The Barrow-Kin's king-barrow: a deep site generated from what it was for. They laid their first king under a mound on the bounds of their land, in a stone grave below the halls where his people were laid round him, and sealed the way down to him with a seal-stone. Levels follow the dead down: the passage-grave under the mound, the halls of the dead, the king's grave. A portal stone on a counterweight closes the stair behind the passage-grave; the king's door is sealed and the makers' warning cut round it; grave-robbers have dug their own way to the king's treasury; a light-box over the door lets in a thread of daylight and is a second way out. Roles give each room its names and its scene. Written by hand.",
+  "art": "bone",
+  "walks": ["the passage", "the way through", "the low way"],
+  "plan": {
+    "buried": "the barrow under {town}",
+    "wooded": "the barrow under the beeches",
+    "id": "deep_barrow",
+    "kind": "barrow",
+    "seen": "a great long mound with a door of stone",
+    "names": ["king", "mound", "rest", "keep"],
+    "ground": ["heath", "meadow", "fell"],
+    "danger": 1
+  },
+  "levels": [
+    {
+      "id": "barrow",
+      "names": ["the passage-grave", "under the mound"],
+      "spine": ["mouth", "passage", "chamber", "back_stone"],
+      "branches": [
+        { "at": "chamber", "roles": ["recess", "recess"] },
+        { "at": "passage", "roles": ["vent"] },
+        { "at": "mouth", "roles": ["?robbers"] }
+      ],
+      "loops": []
+    },
+    {
+      "id": "halls",
+      "names": ["the halls of the dead", "the long halls"],
+      "spine": ["stair_foot", "bone_hall", "gallery", "kings_door"],
+      "branches": [
+        { "at": "bone_hall", "roles": ["mourners", "ossuary"] },
+        { "at": "gallery", "roles": ["embalmers", "?well"] }
+      ],
+      "loops": [
+        { "from": "ossuary", "to": "gallery", "kind": "crawl", "chance": 0.5, "names": ["a gap where the bones have fallen"] }
+      ]
+    },
+    {
+      "id": "grave",
+      "names": ["the king's grave", "under the halls"],
+      "spine": ["antechamber", "heart"],
+      "branches": [
+        { "at": "heart", "roles": ["deep_grave"] },
+        { "at": "antechamber", "roles": ["treasury", "guard_room"] }
+      ],
+      "loops": []
+    }
+  ],
+  "below": {"from": "guard_room", "kind": "crawl", "minutes": 6, "names": ["the crack under the guard-benches"]},
+  "connectors": [
+    { "kind": "stair", "from": ["barrow", "back_stone"], "to": ["halls", "stair_foot"], "mechanism": "winch", "minutes": 3, "names": ["the stair behind the portal stone"] },
+    { "kind": "door", "from": ["halls", "kings_door"], "to": ["grave", "antechamber"], "mechanism": "seal", "minutes": 1, "names": ["the king's door"] },
+    { "kind": "crawl", "from": ["halls", "ossuary"], "to": ["grave", "treasury"], "minutes": 8, "names": ["the robbers' tunnel"] }
+  ],
+  "roles": {
+    "mouth": { "lit": true, "open": true, "names": ["the forecourt"], "wooded": ["Standing stones make a court in the dark under the old woods. It curves in to a low door under a lintel of one stone."], "buried": ["A court of standing stones in the dark under {town} curves in to a low door under a lintel of one stone."], "scenes": ["A forecourt of standing stones faces the sunrise, curving in to the mound's high end. Between the two tallest is the door, a low black square under a lintel of one stone."] },
+    "passage": { "dark": "Upright slabs, either side, close enough to touch. Grooves run in them under your fingers, and the roof brushes your hair.", "names": ["the long passage"], "scenes": ["A passage of upright slabs runs into the mound, roofed so low you go bent. The slabs are cut with spirals and lines like roads."] },
+    "chamber": { "dark": "The walls fall away from your hands. Your steps come back from a high roof, and the air smells of old ash.", "names": ["the cross-chamber"], "scenes": ["The passage opens into a cross-shaped chamber, its roof stepped in to a single capstone. Stone basins of ash stand in the arms."] },
+    "recess": { "dark": "Your hand finds the lip of a stone basin, and dry things in it that crumble at a touch.", "names": ["a side recess", "the north recess", "the south recess"], "scenes": ["A recess off the chamber holds a stone basin. The burned bones of the first-laid are heaped in it, a bead or two among them.", "The slabs of this recess are carved closest, each with the same sign: a ring with a dot at its centre."], "finds": [{ "cue": "a bead or two among them", "found": "Among the burned bones in the basin, a string of amber beads, the cord gone to nothing and the beads still in their order.", "valuable": "amber_beads" }] },
+    "vent": { "lit": true, "names": ["the light-box"], "wooded": ["Over the door a shaft of slabs goes up into the beech roots. Once it let the sun down the passage one morning a year. Now a draught comes down it, smelling of leaf-mould. A body could squeeze through."], "buried": ["Over the door a shaft of slabs goes up into the dark under {town}. Once it let the sun down the passage one morning a year. Now a draught comes down it, smelling of the town. A body could squeeze through."], "scenes": ["Over the door is a box of slabs open to the sky. One morning a year the sun shines through it down the whole passage. A body could squeeze through."] },
+    "robbers": { "dark": "Cold ashes underfoot, and the smell of old smoke.", "names": ["the robbers' camp"], "scenes": ["Robbers have camped under the overhang of the forecourt: a hearth of three stones, a bundle of picks, a sack with the bottom cut out."] },
+    "back_stone": { "dark": "A smooth tall stone stops the way. Cold air comes up past its edge from below.", "names": ["the back-stone"], "scenes": ["The chamber's far arm ends in a tall uncarved stone. A draught comes up from below where it meets the wall. A portal stone hangs in a slot beside it."] },
+    "stair_foot": { "names": ["the foot of the stair"], "scenes": ["The stair comes down into a low chalk hall under the mound, its walls grey with lamp-smoke and lined with niches."] },
+    "bone_hall": { "names": ["the hall of the bones"], "scenes": ["A long hall of niches, each with its dead laid on their side, knees drawn up, a pot by the head. The floor is swept clean."] },
+    "mourners": { "names": ["the mourners' hall"], "scenes": ["A hall with a hearth and chalk benches, where the living sat with the dead before a burial. A row of bone flutes hangs on pegs along the wall."] },
+    "ossuary": { "names": ["the ossuary"], "scenes": ["Bones are stacked into walls to the roof, skulls in rows between courses of long bones. In one place the wall has fallen, and the gap behind it is dug out."] },
+    "gallery": { "names": ["the long gallery"], "scenes": ["A gallery runs on under the halls. Painted on its walls, people walk toward its end with pots, children and lights."] },
+    "embalmers": { "names": ["the embalmers' room"], "scenes": ["The dead were made ready here, on stone tables over stone basins. Clay-sealed jars stand in the niches. The air smells of resin."] },
+    "well": { "names": ["the well of offerings"], "scenes": ["A shaft drops through the floor inside a kerb worn smooth by hands. Far down, a white heap catches your light."] },
+    "kings_door": { "names": ["the king's door"], "scenes": ["The gallery ends at a door of two carved posts and a lintel, each one stone. Between them is a black opening as tall as a man."] },
+    "antechamber": { "names": ["the antechamber"], "scenes": ["Beyond the door the chalk gives way to dark rock. The small chamber is empty but for a stone bench, the floor before it worn by knees."] },
+    "treasury": { "names": ["the king's treasury"], "scenes": ["A low room of stone shelves, most of them bare. A rotted sack, a pick and a man's bones lie where the robbers' tunnel comes through the wall."] },
+    "guard_room": { "names": ["the guard-chamber"], "scenes": ["A long low chamber before the king's grave. The king's guard were laid in their arms on the benches down both walls. Most of the benches are empty."] },
+    "heart": { "names": ["the king's hall"], "scenes": ["The first king's grave is a ring of standing stones under the rock. On a stone bier in the ring lies a cloak gone to dust in the shape of a body."] },
+    "deep_grave": { "names": ["the deep grave"], "scenes": ["Behind the ring a smooth-sided pit goes down into the rock. It smells of turned earth."] }
+  },
+  "dwellerHabitats": ["barrow", "cave", "ruin"],
+  "incomers": [{ "ancestry": "gnoll", "calling": "commoner", "count": 2, "label": "the gnolls", "role": "a pack of gnolls come in from outside to dig at the dead", "temperament": "territorial" }],
+  "dwellers": [
+    { "depth": 0, "groups": [
+      { "species": "rat", "count": 5, "label": "the rats", "role": "rats that live on what the mound gives up", "temperament": "wary" },
+      { "species": "bat", "count": 4, "label": "the bats", "role": "bats that roost in the passage roof", "temperament": "wary" },
+      { "ancestry": "human", "calling": "thief", "count": 3, "label": "the grave-robbers", "role": "grave-robbers working the passage-grave", "temperament": "wary" },
+      { "species": "beetle/fire", "count": 3, "label": "the beetles", "role": "beetles as big as a cat, their glands glowing red among the bones", "temperament": "territorial" },
+      { "species": "zombie/mound", "count": 2, "label": "the dead of the mound", "role": "the barrow's dead, risen and going nowhere", "temperament": "savage" }
+    ] },
+    { "depth": 1, "groups": [
+      { "species": "ghoul", "count": 3, "label": "the ghouls", "role": "things that came down for the dead and stayed, and wait in the dark of the halls for what comes after them", "temperament": "territorial" },
+      { "species": "hound/skeletal", "count": 3, "label": "the bone hounds", "role": "hounds of knitted bone, that keep the halls", "temperament": "territorial" },
+      { "species": "spirit", "count": 2, "label": "the restless dead", "role": "two of the laid dead, who do not lie still", "temperament": "savage" },
+      { "species": "wisp", "count": 3, "label": "the corpse-lights", "role": "lights that go before the dead and lead the living astray", "temperament": "territorial" }
+    ] },
+    { "depth": 2, "groups": [
+      { "species": "revenant", "count": 3, "label": "the king's men", "role": "the king's own, laid with him and risen with him", "temperament": "territorial" },
+      { "species": "wraith", "count": 2, "label": "the shades", "role": "shades that walk the king's grave, and cool the air before them", "temperament": "territorial" },
+      { "species": "vampire", "count": 1, "label": "the drinker", "role": "one of the king's house who would not lie down, and is thirsty", "temperament": "savage" }
+    ] }
+  ],
+  "elites": [
+    { "depth": 0, "groups": [
+      { "ancestry": "human", "calling": "warrior", "count": 1, "label": "the robbers' captain", "role": "the captain of the grave-robbers, who means to have the king's gold", "temperament": "territorial",
+        "parley": {
+          "ask": "Ask {band} what is worth having down here",
+          "tells": "'Not the king's door,' says {band}. 'There are words cut round it I would not read twice. We went under it. Behind the fallen bones in the ossuary there's a tunnel up into his treasury. Go quiet, and leave me my share.'",
+          "way": ["halls", "ossuary"],
+          "found": "Behind the fallen bones in the ossuary, a tunnel propped with grave-boards goes down under the king's door. It is the robbers' way to his treasury.",
+          "slips": "Taken for one of the gang, you hear its business: nobody breaks the king's door, and a tunnel behind the fallen bones in the ossuary comes up in his treasury.",
+          "quit": "The recess is empty. The captain's fire is kicked out and the bedroll gone. Only a cut strap and the smell of smoke are left.",
+          "sign": "No smoke comes down the passage now. The robbers' fire is out.",
+          "known": "The captain is waiting, sword out. A night was long enough to think over what you said you were after."
+        } }
+    ] },
+    { "depth": 1, "groups": [
+      { "species": "hound/skeletal", "count": 1, "label": "the great hound", "role": "the king's own hound, knitted of bones bigger than a horse's", "temperament": "territorial", "variations": ["great"] },
+      { "species": "banshee", "count": 2, "label": "the mourners", "role": "mourners who never stopped mourning, whose keening goes before them down the long halls", "temperament": "territorial" }
+    ] },
+    { "depth": 2, "groups": [
+      { "species": "revenant", "count": 2, "label": "the king's champions", "role": "the champions who were laid at the king's door, and stand there still", "temperament": "territorial", "variations": ["elder"] },
+      { "species": "lich", "count": 1, "label": "the king's priest", "role": "the priest who laid the king down, and keeps his door still", "temperament": "savage" },
+      { "species": "nightmare", "count": 1, "label": "the king's horse", "role": "the black horse they buried with the king, burning where its eyes were", "temperament": "territorial" }
+    ] }
+  ],
+  "keeper": {
+    "species": "mummy",
+    "variations": ["royal"],
+    "label": "the king under the mound",
+    "role": "the first king of the Barrow-Kin, who keeps the bounds",
+    "level": 12,
+    "temperament": "territorial",
+    "refuge": "deep_grave",
+    "fears": "sunlight",
+    "words": {
+      "Warns": "The king sits up on his bier, slowly, like a man who has been called, and turns his face toward you. There is no face, only the crown. Round the bier the shields of his household lie in a ring, each split to the boss. He is in no hurry.",
+      "Flinches": "The king puts up an arm against the daylight you bring, and goes back from it, step by step, into the deep grave behind the ring."
+    },
+    "robbed": "The crown comes up off the king's head, and his dry hands close on the air where it was. Then he is off the bier and coming for you."
+  },
+  "bane": {
+    "item": "noonlight",
+    "role": "embalmers",
+    "seen": "Behind the sealed jars in one niche stands a jar of thick old glass, stoppered with clay and full of daylight.",
+    "cut": "HE CANNOT ABIDE THE DAY. THE EMBALMERS KEPT THE DAY IN A JAR.",
+    "fact": "What sleeps in the king's grave cannot abide the light of day. The embalmers of the Barrow-Kin kept day in a jar against it.",
+    "aim": "Find the jar of day the embalmers kept, on the way down to the king."
+  },
+  "objective": {
+    "item": "the crown of the first king",
+    "kind": "barrow_crown",
+    "worth": 300,
+    "weight": 3,
+    "text": "The Barrow-Kin buried their first king in a crown of their land's first gold, with his people laid round him. Whoever brings it out from under the mound has the bounds' own crown.",
+    "goal": "Bring the crown of the first king up out of {name}, from the king's bier.",
+    "raised": "In daylight the first king's crown, out from under {name} at last, is only a ring of soft old gold."
+  },
+  "rumours": [
+    "'The king-barrow at {name}? The old folk's first king is under it, they say. He has his crown on, and his people lie round him. Robbers go in every few years. Some come out.'",
+    "'A man went into {name} after the king's gold. He came out with a pocket of amber, and his hair gone white. I buy grave-goods, and I do not ask whose they were.'"
+  ],
+  "land": {
+    "blight": "No bird sits on the mound. Its grass grows long and pale, ungrazed, though sheep crop the field round it.",
+    "signs": {
+      "rites": "The dead in this mound do not lie still. Mornings, the grass over the chambers is pressed flat in the shape of a large body.",
+      "woodcraft": "Hares lie out on every field round here but this one. The owls hunt only the mound, and the voles keep away from it."
+    },
+    "healed": "A blackbird is singing on the mound, and the sheep have come up onto it to graze.",
+    "wooded": {
+      "blight": "Nothing lives on the ledge. Beech roots come down through the rock over the door and stop a hand short of it, dead and grey.",
+      "signs": {
+        "rites": "The dead behind this door do not lie still. The dust before it is pressed flat in the shape of a large body, and no tracks come to it.",
+        "woodcraft": "Bats hang all down the stair, but none over the door. The rats' runs turn back short of the ledge."
+      },
+      "healed": "A bat hangs over the door now, and the beech roots have grown down onto the lintel."
+    }
+  },
+  "hook": {
+    "topic": "the king-barrow",
+    "trade": { "topic": "what is buried in the king-barrow", "says": "weighs a bead of amber on a fingertip. 'Bring me what the old folk buried and I will pay what it is worth.'", "shown": "What you sold {merchant} out of {name} is in the glass case by the door now, on black cloth. Its price is one nobody in the town will pay." },
+    "below": "'Past the first door?' says {keeper}. 'Into the halls of the old dead?' The cloth goes down on the counter. 'You eat on the house tonight, and I'll not ask what you saw.'", "home": "'Out from under {name}?' {keeper} looks a long while at the crown, and does not touch it. 'Tonight you eat and sleep on the house.'"
+  },
+  "camp": {
+    "later": "The same party camped here too, further in: a smaller fire, a blanket and an empty water-skin.",
+    "scene": "A party camped here not long ago, in the lee of a slab. Dead ashes lie in a ring of stones, by a bedroll stiff with damp and a pack with its straps cut.",
+    "journal": [
+      "A notebook, swollen with damp. 'The portal stone is down and its weight is jammed in the slot. A bar under the weight would free it, Ebbe says. The light comes in through a box over the door at sunrise; we got in that way.'",
+      "A notebook, the last pages written small. 'The king's door is sealed with a stone and there are words round it nobody can read. The robbers have dug round it through the ossuary, and they did not come back. In the embalmers' room there is a jar that is warm to the touch.'",
+      "A notebook with one line in it, written by someone lying down: 'he is not asleep'."
+    ]
+  },
+  "outside": "The mound lies long on the land, grassed over, higher at its east end. At the high end a forecourt of standing stones curves in to the door, and on the lintel, cut in the old script: {oldup}.",
+  "wooded": "The stair ends at a door of dressed stone set in the rock, older than the woods above it. On the lintel, cut in the old script: {oldup}.",
+  "under": "The stair ends at a door of dressed stone set in the rock, older than the town's cellars above it. On the lintel, cut in the old script: {oldup}.",
+  "finds": {
+    "negligible": ["broken_dagger", "cloth_pouch", "wooden_figurine", "iron_figurine", "candle", "chalk", "hand_mirror", "bell", "simple_ring"],
+    "minor": ["bronze_bracelet", "iron_torc", "steel_torc", "broken_flute", "grave_rings", "bronze_statue", "cloak_pin", "iron_idol", "jade_idol"],
+    "major": ["jeweled_dagger", "golden_idol", "ring_of_minor_protection", "silvered_bracers", "toll_silver", "wardens_blade"],
+    "grand": ["jeweled_torc", "ring_of_protection", "helm_of_the_stars", "ring_of_strength"]
+  },
+  "valuables": {
+    "negligible": [
+      { "id": "amber_beads", "name": "a string of amber beads", "worth": 18, "weight": 0, "text": "Amber beads on a cord gone to nothing, warm-coloured even in the dark." },
+      { "id": "jet_button", "name": "a jet button", "worth": 14, "weight": 0, "text": "A button of black jet, polished, with a hole drilled through it on the slant." },
+      { "id": "bone_flute", "name": "a bone flute", "worth": 20, "weight": 0, "text": "A flute made from the leg-bone of a crane, with four holes; the Barrow-Kin spoke with their dead through flutes like it." }
+    ],
+    "minor": [
+      { "id": "bronze_mirror", "name": "a bronze mirror", "worth": 24, "weight": 1, "text": "A disc of bronze, its back cast with spirals, its face gone green: you can still see yourself in it, darkly." },
+      { "id": "silver_armring", "name": "a silver arm-ring", "worth": 20, "weight": 0, "text": "A ring of twisted silver made to be worn above the elbow." },
+      { "id": "gold_pin", "name": "a gold cloak-pin", "worth": 30, "weight": 0, "text": "A pin of gold with a head like a sun, for a cloak that rotted round it." }
+    ],
+    "major": [
+      { "id": "gold_torc", "name": "a gold torc", "worth": 60, "weight": 1, "text": "A torc of twisted gold, heavy, its ends cast as two heads looking at each other." },
+      { "id": "jet_necklace", "name": "a jet necklace", "worth": 70, "weight": 0, "text": "A necklace of jet plates and beads, strung in the order they were found, black and bright." },
+      { "id": "shield_boss", "name": "a bronze shield-boss", "worth": 50, "weight": 2, "text": "The bronze boss of a shield long gone, cast with a face." }
+    ],
+    "grand": [
+      { "id": "gold_lunula", "name": "a gold lunula", "worth": 160, "weight": 0, "text": "A crescent of beaten gold, thin as a leaf, made to lie on a breast: a queen's, or a priest's." },
+      { "id": "gold_cup", "name": "a gold cup", "worth": 140, "weight": 1, "text": "A cup beaten out of a single piece of gold, corrugated like a shell, made for one drink." }
+    ]
+  },
+  "wonders": ["whispering_voices", "phantom_flame", "glowing_runes", "arcane_symbols", "living_mural", "enchanted_flute", "eternal_candle"],
+  "mechanisms": {
+    "shortcuts": [
+      {"level": "halls", "at": "stair_foot", "thing": "the dead-shaft", "unmade": "A square shaft goes up through the roof of the hall, its edges worn smooth by ropes. The Barrow-Kin let their dead down this way. A bronze ring is set in the floor beneath it.", "made": "Your rope hangs down the dead-shaft, made fast to the bronze ring.", "make": "Climb the dead-shaft and leave a rope hanging in it", "needs": "rope", "consumes": "rope", "told": "Your rope hangs in the dead-shaft now. From the level above, you can go straight down it to the halls.", "way": "the rope in the dead-shaft", "kind": "shaft", "minutes": 6},
+      {"level": "grave", "at": "antechamber", "thing": "the king's chimney", "unmade": "Over the stone bench a narrow chimney goes up through the dark rock, cut straight and true. The smoke of the king's pyre went up this way. Iron staples climb it a little way, then stop.", "made": "Your rope hangs down the king's chimney from the topmost staple.", "make": "Climb the king's chimney and leave a rope hanging in it", "needs": "rope", "consumes": "rope", "told": "Your rope hangs in the king's chimney now. From the level above, you can go straight down it to the antechamber.", "way": "the rope in the king's chimney", "kind": "shaft", "minutes": 10}
+    ],
+    "winch": { "kind": "stair", "thing": "the portal stone's counterweight",
+      "seized": "The portal stone stands down across the stair behind the back-stone, and its counterweight hangs jammed in its slot, wedged with fallen stone.",
+      "turning": "The counterweight runs free in its slot, and the portal stone can be raised off the stair and let down again.",
+      "free": "Lever the jammed counterweight free",
+      "shut": "A portal stone stands down across the stair, as heavy as a house-wall, and its counterweight will not move.",
+      "climb": "the gap over the portal stone" },
+    "seal": { "kind": "door", "thing": "the seal-stone across the king's door", "noun": "the sealed door of the king-barrow", "opened": "the king's door",
+      "standing": "A seal-stone as tall as a man closes the king's door, its edges packed with clay and the clay marked with handprints.",
+      "broken": "The seal-stone lies cracked across the threshold, and the king's door stands open.",
+      "break": "Break the seal-stone", "rebuild": "Set the seal-stone back across the king's door",
+      "words": "the words cut round the king's door",
+      "unread": "Words are cut all round the king's door, in the old script, deep and close. Someone who reads the old script could say what they mean.",
+      "readLabel": "Read what is cut round the king's door",
+      "read": "{oldup}. HERE THE KING KEEPS THE BOUNDS. LET HIM KEEP THEM. {FATE}",
+      "told": "Read aloud, the old words say plainly enough who is behind the door, and what he cannot abide.",
+      "loosed": { "role": "guard_room", "scene": "The king's men have come up through the broken door. They stand on this side of it now, with the living.", "sign": "A cold comes down the stair to meet you, and the smell of the grave with it. The king's men are walking the halls." } },
+    "vent": { "found": "Where the light and the air come from: the light-box over the door, a slot of stones a body could squeeze through, out to the top of the mound.",
+      "sign": "A thread of grey daylight lies along the floor of the passage, coming from somewhere above the door.",
+      "night": "A breath of night air comes along the floor of the passage, from somewhere above the door, and it smells of grass.",
+      "crawl": "the slot of the light-box", "rungs": "the climb out over the lintel" },
+    "kindling": { "role": "embalmers", "thing": "the embalmers' linen",
+      "whole": "On the stone tables lie the embalmers' last lengths of linen, rolled and stiff with resin, waiting for dead who never came.",
+      "burnt": "The stone tables are black with soot where the resined linen burned, and the smell of it hangs in the room.",
+      "catches": "The resined linen catches at once. It burns high, roll after roll, with a hard yellow light.",
+      "told": "In its light the paintings on the walls show the embalmers sealing the noon sun into jars for the king's door." }
+  },
+  "after": {
+    "warlords": [
+      { "role": "mouth", "scene": "The warlords who came after the Barrow-Kin made a fort of the forecourt: a bank of earth thrown up across it, with a palisade's post-holes along the top, and a ditch the grass has half filled." },
+      { "role": "passage", "document": { "name": "the words cut on the passage stone", "shut": "On one slab of the passage the warlords have cut words in the kingdom's letters, not the old script, over the spirals.", "label": "Read the words on the passage stone", "text": "HELD FOR THE LORD OF {kingdomup}. WHOEVER GOES DOWN GOES DOWN BY HIS LEAVE." } }
+    ],
+    "abbots": [
+      { "role": "mourners", "scene": "The brothers who came after the Barrow-Kin hung a bell in the mourners' hall and cut their sign over the hearth, and said their own prayers for the old dead.",
+        "document": { "name": "the brothers' tablet", "shut": "A slate tablet hangs on a peg among the bone flutes, written over in a careful hand.", "label": "Read the brothers' tablet", "text": "The brothers of {kingdom} prayed here for the dead of the old folk, and sealed the king's door a second time with a blessing. Let no one break it, and let the old king keep his bounds." },
+        "valuable": { "id": "abbey_bell", "name": "a brothers' hand-bell", "worth": 24, "weight": 1, "text": "A hand-bell of bronze with the brothers' sign cast on it, rung for the dead." } }
+    ],
+    "princes": [
+      { "role": "treasury", "scene": "The merchant-princes after the Barrow-Kin sent men down for the king's gold: their tally of what they took is scratched on the wall, and stops after the third line.",
+        "document": { "name": "a scratched tally", "shut": "Lines are scratched in the wall by the robbers' tunnel, in the kingdom's letters.", "label": "Read the scratched tally", "text": "For the {kingdom} company: four torcs, a cup, eleven pins of gold. The men will not go past the ring. Given up." } }
+    ]
+  },
+  "fallen": {
+    "plague": [
+      { "role": "recess", "scene": "When the plague came, the town laid its own dead in the old king's recesses, wrapped in sacking, and limed them, and went away." }
+    ],
+    "winter": [
+      { "role": "chamber", "scene": "In the long winter people lived in the passage-grave, where the cold could not get in: there are hearths in the arms of the chamber, and the basins have been used to cook in." }
+    ],
+    "heirs": [
+      { "role": "well", "scene": "In the war of the heirs an heir's man climbed down into the well of offerings with his lord's coin to hide: there are new knots in an old rope tied to the kerb.",
+        "hidden": { "found": "At the bottom of the well, among the offerings, a strongbox an heir's man lowered in the war of the heirs.", "valuable": { "id": "heirs_strongbox", "name": "an heir's strongbox", "worth": 60, "weight": 3, "text": "An iron box with a broken seal, full of the coin of a kingdom that no longer exists." } } }
+    ],
+    "raiders": [
+      { "role": "mouth", "scene": "Raiders from over the sea dug into the forecourt one summer looking for gold, and gave up: there is a trench half across it, and a broken spade in the bottom." }
+    ]
+  },
+  "rest": ["mourners"],
+  "devices": [{"id": "bomb", "label": "a ticking charge", "role": "a charge"}, {"id": "phylactery", "label": "a dark vessel", "role": "a phylactery"}],
+  "marks": {"name": "the marks on the kerb-stones", "unread": "Marks run along the kerb-stones of the forecourt in the old script.", "read": "The marks are the makers' own, cut when the mound was raised: who lies within, and what they were.", "label": "Read the marks on the kerb-stones"},
+  "cache": {
+    "role": "bone_hall",
+    "cue": "At the far end of the hall the niches stop. The wall there is of smaller stones, laid dry and close, with none of the dead in it.",
+    "searched": "The small stones at the end of the hall are not the barrow's. They are laid against an opening, and a cold draught comes between them.",
+    "found": "At the end of the hall of the bones, a later wall of small stones closes a chamber off.",
+    "mark": "the mark on the small stones",
+    "markseen": "A mark is scratched into one of the small stones: a word in the kingdom's letters, and under it a tally.",
+    "readlabel": "Make out the mark scratched in the small stones",
+    "lore": "It is the kingdom's script, in a hurried hand: KEPT FOR THE RETURN. Under it is a tally of what was kept. The stones beneath are loose to the hand.",
+    "loreno": "The letters are worn past reading.",
+    "forcelabel": "Lever the small stones out of the wall, one by one",
+    "force": "It takes the best part of an hour. Every stone that comes out rings on the floor, and the sound goes down the hall. Behind them is a low chamber.",
+    "chambername": "the walled-up chamber",
+    "chamber": "A low chamber, dry, its floor swept. Along one wall, things have been set out in a row to be counted.",
+    "way": "the gap in the small stones",
+    "docname": "a folded paper under a stone",
+    "docshut": "A folded paper lies under a flat stone, the stone set on it to keep it.",
+    "doclabel": "Unfold the paper and read it",
+    "docthe": "the folded paper",
+    "doctext": "In the letters of {kingdom}: 'This was taken out of the king's hall below when the seal was set again. It is kept for whoever comes back for it. Whoever comes back: the dead are not ours to keep.' No one came back."
+  },
+  "order": {
+    "marks": [
+      "the owl",
+      "the hare",
+      "the heron",
+      "the stag",
+      "the salmon"
+    ],
+    "chest": "a stone chest with three carved bosses",
+    "chestseen": "A stone chest stands against the wall, its lid one piece with it. Three bosses are carved along its front: {a}, {b} and {c}. Each gives a little under the thumb. Pressed out of their order, they would all spring back.",
+    "chestopen": "The stone chest stands open, its lid turned back on a pivot.",
+    "frieze": "the painted frieze",
+    "friezeseen": "A frieze is painted along the wall: the dead carried to their barrow. First, leading the bearers, goes {first}. Among them walks {second}. Last comes {third}.",
+    "known": "The frieze in the halls shows the order of the procession: {first}, then {second}, then {third}.",
+    "press": "Press the boss carved as {part}",
+    "held": "The boss sinks under your thumb and stays down.",
+    "wrong": "The boss sinks, and every boss springs back up with a crack that goes down the halls.",
+    "right": "The last boss sinks. A catch turns over inside the chest, and the lid swings up on its pivot.",
+    "readlabel": "Read the makers' marks on the chest",
+    "lore": "Under each boss is a count in the makers' letters. In that count: {first}, then {second}, then {third}.",
+    "loreno": "The marks under the bosses are worn. You cannot make the count out.",
+    "forcelabel": "Break the chest's lid off by main force",
+    "force": "It takes an hour, and the lid comes off in two pieces. What the chest held is crushed under it.",
+    "picklabel": "Feel behind the bosses for the catch",
+    "pick": "Behind the third boss your fingers find the catch the order would have turned. You turn it yourself, and the lid swings up on its pivot.",
+    "pickno": "The catch is there behind the bosses, but it will not turn for you. Every boss springs back up with a crack that goes down the halls."
+  },
+  "woods": {
+    "story": "What lies with the old king",
+    "mound": "Under the beeches the ground rises to a long mound. Great mossy stones lie fallen along it, set in a row once by {old}.",
+    "top": "the light-box on the mound's back",
+    "topscene": "On the back of the mound a slot of stones opens in the turf, a body's width, going down. Grey light falls into it, and stops.",
+    "topsign": "Up through the bracken the long back of a mound shows, and on it a dark slot in the turf.",
+    "topknown": "On the back of the mound under the beeches, a slot of stones goes down into the barrow: its light-box.",
+    "slip": "the slot of the light-box",
+    "short": "the first king's crown",
+    "word": "the crown",
+    "sought": "the first king's crown, on his bier below",
+    "shrine": "‘The makers kept daylight in a jar,’ she says. ‘Against what sleeps below.’",
+    "owed": "a barrow: what lies with its dead would pay it"
+  },
+  "coast": {"plan": {"wooded": "the barrow in the headland"}, "wooded": "The stair ends at a door of dressed stone set in the rock, older than the headland's turf above it. On the lintel, cut in the old script: {oldup}.", "roles": {"mouth": {"wooded": ["Standing stones make a court in the dark under the headland. It curves in to a low door under a lintel of one stone. Beyond the rock the sea booms."]}, "vent": {"wooded": ["Over the door a shaft of slabs goes up through the rock. Once it let the sun down the passage one morning a year. Now a draught comes down it, smelling of salt. A body could squeeze through."]}}, "land": {"wooded": {"blight": "Nothing lives on the ledge. Salt has crusted white on the rock over the door, and nothing grows in it.", "healed": "A bat hangs over the door now, and the salt on the lintel has weathered away."}}, "woods": {"mound": "On the headland the turf rises to a long mound. Great grey stones lie fallen along it, set in a row once by {old}.", "topscene": "On the back of the mound a slot of stones opens in the turf, a body's width, going down. Grey sea-light falls into it, and stops.", "topsign": "Out along the cliff the long back of a mound shows, and on it a dark slot in the turf.", "topknown": "On the back of the mound on the headland, a slot of stones goes down into the barrow: its light-box."}},
+  "marsh": {"plan": {"wooded": "the barrow on the island"}, "wooded": "The stair ends at a door of dressed stone set in the island's clay, older than the peat over it. On the lintel, cut in the old script: {oldup}.", "roles": {"mouth": {"wooded": ["Standing stones make a court in the dark under the island. It curves in to a low door under a lintel of one stone. Water stands on the floor of it, an inch deep."]}, "vent": {"wooded": ["Over the door a shaft of slabs goes up through the clay. Once it let the sun down the passage one morning a year. Now a draught comes down it, smelling of reed. A body could squeeze through."]}}, "land": {"wooded": {"blight": "Nothing lives on the ledge. A grey scum lies on the water by the door, and no reed grows in it.", "healed": "A frog sits on the sill of the door now, and the water by it is clear."}}, "woods": {"mound": "On the island the turf rises to a long mound. Great grey stones lie fallen along it, set in a row once by {old}.", "topscene": "On the back of the mound a slot of stones opens in the turf, a body's width, going down. Grey fen-light falls into it, and stops.", "topsign": "Out on the island the long back of a mound shows, and on it a dark slot in the turf.", "topknown": "On the back of the mound on the island, a slot of stones goes down into the barrow: its light-box."}},
+  "mountain": {"plan": {"wooded": "the barrow under the fell"}, "wooded": "The stair ends at a door of dressed stone set in the fell's rock, older than the turf over it. On the lintel, cut in the old script: {oldup}.", "roles": {"mouth": {"wooded": ["Standing stones make a court in the dark under the fell. It curves in to a low door under a lintel of one stone. Water drips from the roof of it, slow and cold."]}, "vent": {"wooded": ["Over the door a shaft of slabs goes up through the rock. Once it let the sun down the passage one morning a year. Now a draught comes down it, smelling of snow. A body could squeeze through."]}}, "land": {"wooded": {"blight": "Nothing lives on the ledge. Frost lies white on the rock over the door in every season, and nothing grows in it.", "healed": "A wren nests in a crack of the lintel now, and the frost has gone from the rock."}}, "woods": {"mound": "On the shoulder of the fell the turf rises to a long mound. Great grey stones lie fallen along it, set in a row once by {old}.", "topscene": "On the back of the mound a slot of stones opens in the turf, a body's width, going down. Grey hill-light falls into it, and stops.", "topsign": "Up on the shoulder a long mound shows against the sky. A dark slot opens in its turf.", "topknown": "A slot of stones goes down into the barrow from the back of its mound, high on the fell: its light-box."}}
+}
