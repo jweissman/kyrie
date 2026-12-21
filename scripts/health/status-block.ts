@@ -17,7 +17,7 @@ export class StatusBlock {
   static readonly groups: [string, string[]][] = [
     ['Would a player make a fifth expedition?', ['verdict', 'cold']],
     ['Is play trustworthy?', ['defects', 'parity', 'atlas', 'exit']],
-    ['Is delivery healthy?', ['performance', 'quality', 'world', 'daily', 'exposure', 'novelty', 'features', 'debt']],
+    ['Is delivery healthy?', ['funnel', 'performance', 'quality', 'world', 'daily', 'exposure', 'novelty', 'features', 'debt']],
   ];
   static revision(doc: HealthDoc): string {
     const tree = Object.values(doc.readings).map(r => /the tree at (\w+)/.exec(r.from)?.[1]).find(Boolean);
@@ -27,7 +27,8 @@ export class StatusBlock {
   static render(doc: HealthDoc): string {
     const now = new Date(doc.written), names = new Map(HealthPage.lines);
     const body = this.groups.flatMap(([q, ids]) => ['', `**${q}**`, '',
-      ...ids.map(id => `- ${HealthPage.line(names.get(id) ?? id, doc.readings[id], now)}`)]);
+      ...ids.filter(id => id !== 'funnel' || doc.readings.funnel)
+        .map(id => `- ${HealthPage.line(names.get(id) ?? id, doc.readings[id], now)}`)]);
     return [this.begin, '', this.revision(doc), ...body, '', this.end].join('\n');
   }
   // The page with its block replaced; a page without the markers is returned as it was.
