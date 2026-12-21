@@ -1724,6 +1724,11 @@ Source: asks/2026-12-28-retro.md.
 "Work the critical path in its order… Before starting anything, name the path step it advances. If it advances none, don't do it; file it, or tell me." Each day: cold-play caps with Return and Variety; the slice's P0/P1; the start in the page; the variation census; the share of landed commits on the path. "Delete as you go… Don't grow doc/." "Measure before you claim." The unlanded experiments are not merged: "not being better than what's already there".
 Source: asks/2026-12-28-r5-builder-brief.md. Rows: OR-10361.
 
+### DR-350 · The joins sealed before the story layer: ordinal, immutable result, a narrow player contract · 2026-12-28 · active
+
+"why don't you start a few work streams and see about making progress in the foreground on derisking upcoming work?" The review passed on, adopted: the problem is "boundary-completion"; a command gets "a stable ordinal independent of `history.length`", its result finalized and "append[ed] once"; "do not postpone the public player contract until after the undertaking" (proved on Tiny and a canonless scenario); the undertaking's state stays world facts, lifted from the semantic records; OR-10361 landed "as an explicit generation-version transition", its moved seeds inspected, "rather than mass re-pinning"; the first chain read for start, heap, reachability, map and painting. Streams beside the one builder derisk and land nothing (DR-343 stands).
+Source: asks/2026-12-28-arch-review-streams.md (the owner's words, and an external review adopted). Rows: OR-10361, OR-8743, OR-10210.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
