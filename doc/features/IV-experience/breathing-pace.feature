@@ -15,6 +15,12 @@ Feature: Pacing that breathes: quiet, preparation and watching that set up tensi
       Can Actually Read): "Moments of quiet, tension, and payoff"
     Note: crosses II expedition-economy
 
+  Scenario: A trader with no fresh answer or useful bargain lets the conversation end
+    Spec: test/small/trade-drawn.test.ts
+    In: the counters here, drawn by a talk
+    Test: leads with taking leave when a trader has only old answers and nothing useful to trade
+    Sources: OR-10370
+
   @OR-3187 @P3 @direction
   Scenario: Pace that breathes, measured: quiet stretches setting up sharp turns
     Wanted: Moments of quiet, tension and payoff measured as a rhythm: ordinary travel, preparation and observation
