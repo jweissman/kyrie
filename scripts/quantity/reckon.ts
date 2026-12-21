@@ -118,9 +118,10 @@ export class Reckon {
     return this.of(each, this.median(done.map(a => a.travelled)), `${this.said(each)}; ${done.length} aims seen through`);
   }
   static nowhere(r: Readings): Reading {
-    const done = this.walks(r).flatMap(w => w.aims.filter(a => a.done)), alone = done.filter(a => a.arrived);
+    const done = this.walks(r).flatMap(w => w.aims.filter(a => a.done).map(a => ({ walk: w.name, aim: a })));
+    const alone = done.filter(a => a.aim.arrived);
     return { value: done.length ? this.pct(alone.length, done.length) : null, note: `${alone.length} of ${done.length}`
-      + `${alone.length ? `: ${alone.slice(0, 3).map(a => a.key).join(', ')}` : ''}` };
+      + `${alone.length ? `: ${alone.map(a => `${a.walk} ${a.aim.id}`).join(', ')}` : ''}` };
   }
   // Of the aims taken up in the first town on the gold-follower's walks, those handed out, not uncovered (%).
   static handed(r: Readings): Reading {

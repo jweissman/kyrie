@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
+import { Undertakings } from '../src/presentation/undertakings';
 import { Placed } from './support/placed';
 import { Kept } from './support/kept';
 import { ScreenModel } from '../src/ui/screen-model';
@@ -94,6 +95,17 @@ describe('the first town’s troubles', () => {
     Placed.assert(j, 's1_roadwood_open', 'party');
     await j.play('Read the grant that is under the paperweight').catch(() => '');
     expect(b).toMatch(/^s\d+$/);
+  }, 240000);
+
+  it('keeps the receipt in the Hall accounts in another town, to learn from the steward', async () => {
+    const j = await start('a1');
+    const led = () => Undertakings.held(j.campaign).some(a => a.id === r('s1_rooke_aim_seal'));
+    Placed.at(j, r('s1_manor_hall'));
+    expect(led()).toBe(false);
+    await j.play('Ask about the four crowns for the road');
+    expect(Placed.holds(j, 'knows', 'party', r('s1_rec_a'))).toBe(true);
+    expect(Placed.holds(j, 'knows', 'party', r('s1_forged'))).toBe(false);
+    expect(led()).toBe(true);
   }, 240000);
 
   it('lets a company report the bailiff and wait it out, or buy her silence and be remembered for it', async () => {
