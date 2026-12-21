@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
+import { EngineAhead } from '../../web/engine/engine-ahead';
 import { Runner } from '../../src/cli/runner';
 import { Journey } from '../../src/session/journey';
 import { PlaySession } from '../../src/session/play-session';
@@ -34,6 +35,20 @@ async function played(session: PlaySession): Promise<string[]> {
 }
 
 describe('a start made ahead', () => {
+  it('uses only the matching stock opening of the same edition, falling back on damaged lines', async () => {
+    const told = { title: 'The pit', beats: ['The rope falls.'], dark: true as const };
+    const index = { content: 'c1', seeds: { ford: { opening: { id: 'pit', told } } } };
+    const store = new Memory(), stale = new Memory('c2'), broken = new Memory();
+    await store.write('index', JSON.stringify(index));
+    await stale.write('index', JSON.stringify(index));
+    expect(await EngineAhead.opening('ford', 'pit', store)).toEqual(told);
+    expect(await EngineAhead.opening('ford', 'adit', store)).toBeUndefined();
+    expect(await EngineAhead.opening('moor', 'pit', store)).toBeUndefined();
+    expect(await EngineAhead.opening('ford', 'pit', stale)).toBeUndefined();
+    told.beats = [''];
+    await broken.write('index', JSON.stringify(index));
+    expect(await EngineAhead.opening('ford', 'pit', broken)).toBeUndefined();
+  });
   it('is taken up as the game it was, its first frame and next turns the same', async () => {
     const store = new Memory(), made = await begun();
     const key = await StartSnapshots.keep(ask, made, store);

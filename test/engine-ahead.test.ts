@@ -2,6 +2,8 @@ import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { StockOpenings } from '../src/world/stock-openings';
+import { Scenarios } from '../web/scenarios';
 import { EngineAhead, type AheadIndex } from '../web/engine/engine-ahead';
 
 // The page's New Game from a world made ahead (EngineAhead, OR-2711): a seed of the site's pool made as the site's
@@ -31,6 +33,14 @@ describe('the page\'s Set out now on a world made ahead', () => {
     expect(built.exitCode).toBe(0);
   }, 120000);
   afterAll(() => { rmSync(dir, { recursive: true, force: true }); });
+  it('keeps the opening lines from the exact script of the prepared country', async () => {
+    const index = JSON.parse(readFileSync(join(dir, 'index.json'), 'utf8')) as AheadIndex;
+    const id = StockOpenings.chosen(seed)!;
+    const told = StockOpenings.told(await StockOpenings.load(Scenarios.source(), id));
+    if (!told) { throw new Error('Expected a prepared opening'); }
+    expect(told.beats.length).toBeGreaterThan(0);
+    expect(index.seeds[seed]?.opening).toEqual({ id, told });
+  });
   it('tells the frames the world drawn tells, without drawing it', () => {
     const index = JSON.parse(readFileSync(join(dir, `${EngineAhead.indexKey}.json`), 'utf8')) as AheadIndex;
     expect(Object.keys(index.seeds)).toEqual([seed]);
