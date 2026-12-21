@@ -13,6 +13,10 @@ src=$W/${WT:?}; sha=${SHA:-$(git -C "$src" rev-parse HEAD)} || exit 9
 # One fixed worktree for every gate (12 December): ESLint's cache is valid only for the root it was made in, so a
 # worktree named for each landing linted cold every time (3.5 GB, 73 s); the gate's own is kept with the seed.
 : "${TAG:?}"; G=$W/wt-gate
+# Two queue files can have live runners. Take the lock before removing the shared
+# checkout and keep it until done_ has removed our own. land.sh locks only the push.
+exec 7>"$W/gate.lock" || exit 9
+flock 7 || exit 9
 : > "$S/${TAG}-run.log"
 echo "gating $sha" >> "$S/${TAG}-run.log"
 git -C "$R" worktree remove --force "$G" 2> /dev/null
