@@ -520,6 +520,17 @@ export class MonoDriver {
       `${subject} ${first ?? ''}`);
     await this.choose(...rest);
   }
+  // A question promoted under its own words in place of the speaker's Talk row. Read the answer to the end.
+  async askAtPlace(label: string) {
+    const row = this.page.locator('ol.led [data-act]:visible', { hasText: label }).first();
+    await row.click();
+    await this.settle();
+    const more = this.page.locator('[data-choice]:visible', { hasText: /to go on/i }).first();
+    for (let n = 0; n < 8 && await more.count(); n++) {
+      await more.click();
+      await this.settle();
+    }
+  }
   // Labels picked in order from whatever list is on show.
   async choose(...labels: string[]) {
     for (const label of labels) { await this.pick(c => c.label === label || c.label.startsWith(label), label); }

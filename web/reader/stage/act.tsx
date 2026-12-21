@@ -32,8 +32,9 @@ export class Act {
   // said: its name to a reader, where it is drawn by its picture alone (a reticle on a foe's card).
   // A choice the menu does not hold (a way of the Wayfinder's, the way into a town, a likeness's look) is drawn by it
   // too, and chosen as itself: the page draws no engine choice by a button of its own (OR-94).
-  static View({ choice: c, draw, className, children, marked, quiet, number, variant = 'row', said }: { choice: Choice;
-    draw: Draw; className?: string; children?: ReactNode; marked?: boolean; quiet?: boolean; number?: number;
+  static View({ choice: c, draw, className, children: body, marked, quiet, number, variant = 'row', said }: { choice: Choice;
+    draw: Draw; className?: string; children?: ReactNode | ((hint?: string) => ReactNode);
+    marked?: boolean; quiet?: boolean; number?: number;
     variant?: 'row' | 'glyph'; said?: string }) {
     const i = draw.index.get(c.id) ?? -1, s = draw.app.state, selected = !!s.keyed && i === s.cursor;
     // Every act commits at a tap or its key (IG-07; OR-185: nothing held), what it spends said on its row beforehand.
@@ -45,19 +46,20 @@ export class Act {
     const tags = marked && !quiet ? Act.tags(c) : [];
     // One aside to a row, never two half-said (M22's baseline: "the way yo… · The rats … wil…"): a risk or what cannot
     // be undone says so in place of the plain note.
-    const warned = !!c.about && (c.risk || c.grave) && !children && !quiet;
+    const warned = !!c.about && (c.risk || c.grave) && !body && !quiet;
     // The act taken, drawn so while the engine answers.
     const taken = s.pending?.taken === c.id || undefined;
-    // The act just done, offered again: held to be done again (Frame.repeat, OR-2226: "this must be long-pressed
-    // again"), a press of it alone reading nothing; held, it is chosen as a repeat meant, and drawn committed.
+    // A deliberate repeat, or a grave act with its own hold.
     const repeat = Presses.again(s.frame?.repeat, c.command);
-    // Or one its act says is held (Press: the oubliette's shelter from the draught, its last match held long).
     const press = repeat?.press ?? (Presses.held(c.press) ? c.press : undefined);
     // A press arms it and says so; a second press while armed takes it, as a hold does (Press: OR-9898).
     const [armedBy, arm] = useState<string>(), primed = !!press && armedBy === (press ? `${c.id}:${press.take}` : '');
     const take = () => { arm(undefined); draw.app.choose(c, !!repeat); };
     const held = HeldPress.use(press, { read: () => { if (primed) { take(); } else { arm(`${c.id}:${press!.take}`); } },
       take });
+    // Rows with their own layout need the same live aside as a plain act.
+    const hint = primed ? Presses.armed : repeat?.press.take;
+    const children = typeof body === 'function' ? body(hint) : body;
     // Words a player can read, or the row is not drawn (RowWords; the owner, 20 November, P0): a row's own, else its
     // choice's whole words; a glyph (a likeness, the fight's reticle on its card) the words of the act it is the face
     // of, or what it is said to be.
@@ -72,9 +74,8 @@ export class Act {
         aria-expanded={opens ? draw.open.has(c.id) : undefined} data-taken={taken} aria-label={said}
         onClick={i >= 0 ? Act.click.bind(null, draw.app) : Act.direct.bind(null, draw.app, c)}
         {...press ? held : {}}>
-        {children ?? <><span className="row-label">{Typography.curl(words)}</span>{primed && !warned
-          ? <RowAside.View note>{Presses.armed}</RowAside.View> : repeat && !warned
-          ? <RowAside.View note>{repeat.press.take}</RowAside.View> : c.note
+        {children ?? <><span className="row-label">{Typography.curl(words)}</span>{hint && !warned
+          ? <RowAside.View note>{hint}</RowAside.View> : c.note
           && !warned && <RowAside.View note>{Typography.curl(c.note)}</RowAside.View>}</>}
         {tags.map(m => <span key={m.kind} className={`mark-tag mark-${m.kind}${m.danger ? ` danger-${m.danger}` : ''}`}>
           {Signs.marks[m.kind]}</span>)}

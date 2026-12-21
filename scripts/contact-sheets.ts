@@ -60,7 +60,7 @@ export class ContactSheets {
   static readonly asked: [string, (run: SheetRun) => Promise<void>][] = [['rail', SheetRail.walk],
     ['home', SheetHome.walk], ['fight', SheetFight.walk], ['undercroft', SheetUndercroft.walk],
     ['hole', SheetOpenings.walkHole], ['ravine', SheetOpenings.walkRavine], ['coast', SheetOpenings.walkCoast],
-    ['oubliette', SheetOpenings.walkOubliette], ['callings', SheetCallings.walk],
+    ['oubliette', SheetOpenings.walkOubliette], ['collect', SheetOpenings.walkCollect], ['callings', SheetCallings.walk],
     ['standings', SheetStandings.walk], ['wayout', SheetWayOut.walk], ['ballback', SheetBallBack.walk], ['backstage', SheetBackstage.walk],
     ['sure', SheetSure.walk], ['classes', SheetClasses.walk], ['encyclopedia', SheetEncyclopedia.walk],
     ['character', SheetCharacter.walk], ['sky', SheetSky.walk], ['dark', SheetDark.walk]];

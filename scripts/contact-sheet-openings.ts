@@ -59,9 +59,8 @@ export class SheetOpenings {
   // The contested opening as rebuilt (doc/design/oubliette-situation-2026-12-12.md): its first clicks, the pit in the
   // dark and Wenna's whisper from the wet pen, three matches against the draught and her flint,
   // her plan through the bars when she is asked, the ruse on Kell (or the grate climbed to where
-  // he gets away), the
-  // cellar: the gear, the rats fought, Aled's iron bar and Wenna levered out from under the race-grating (OR-7911,
-  // OR-7921, OR-8322, OR-8733).
+  // he gets away), the cellar, the gear, the rats fought, Aled's iron bar and Wenna levered out from under the
+  // race-grating (OR-7911, OR-7921, OR-8322, OR-8733).
   static readonly oubliette: Opening = { id: 'oubliette', begun: { campaign: 'world', seed: 's0', origin: 'order', opening: 'oubliette',
     party: SheetOpenings.party }, steps: [
     ['pit', 'The pit in the dark: three matches against the draught'],
@@ -78,6 +77,14 @@ export class SheetOpenings {
     ['bar', 'Aled\'s iron bar taken off the wheel-shaft'],
     ['wenna', 'The race-grating levered up: Wenna joins']] };
   static walkOubliette(run: SheetRun): Promise<void> { return SheetOpenings.walk(run, SheetOpenings.oubliette); }
+  // The careful reader's Search lens, including the redraw after taking the armour (OR-10041).
+  static walkCollect(run: SheetRun): Promise<void> {
+    return SheetOpenings.walk(run, { id: 'collect', begun: { campaign: 'world', seed: 'talirawe',
+      origin: 'debt', opening: 'oubliette', party: [{ name: 'Gytha', raceId: 'human', classId: 'ranger' }] },
+    steps: [['pit', 'Gytha in the dark'], ['fire', 'Sheltered from the draught, the straw lit'],
+      ...SheetOpenings.oubliette.steps.slice(5, 9), ['shortbow', 'The bow recovered through Search'],
+      ['leather armor', 'The armour recovered, the race rats warned'], ['bedroll', 'The bedroll taken under threat']] });
+  }
   private readonly began = performance.now();
   constructor(readonly page: Page, readonly d: MonoDriver, readonly cam: SheetCamera,
     readonly at: { size: string; opening: Opening }) {}
@@ -110,14 +117,23 @@ export class SheetOpenings {
     const { d } = this;
     switch (name) {
       case 'dark': case 'arrive': case 'pit': return this.begin();
+      case 'fire':
+        await d.choose('Turn your back to the draught');
+        for (let n = 0; n < 3 && (await d.inspect()).choices.some(c => c.label.startsWith('Strike a match')); n++) {
+          await d.choose('Strike a match');
+        }
+        return;
+      case 'shortbow': case 'leather armor': case 'bedroll':
+        await (await d.inLens('look', 'Collect your ' + name)).click();
+        return d.settle();
       case 'shelter': return d.choose('Turn your back to the draught');
       case 'talk': return d.choose('Talk to Wenna Hale');
       case 'match': return d.choose('Strike a match');
       case 'second': return d.choose('Strike a match, two left');
       case 'flint': return d.choose('Strike a match, one left');
       case 'straw': return d.choose('Feel through the straw');
-      case 'out': return d.choose('Ask Wenna how to get out');
-      case 'bank': return d.choose('Bank the fire under the straw');
+      case 'out': return d.askAtPlace('Ask Wenna how to get out');
+      case 'bank': await d.away(); return d.choose('Bank the fire under the straw');
       case 'kell': return this.kell();
       case 'cellar': return d.choose('To the wheel-race cellar');
       case 'gear': return d.choose('Gather up what lies here');

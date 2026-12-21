@@ -2,7 +2,6 @@ import type { AnchorHTMLAttributes, ButtonHTMLAttributes, CSSProperties, MouseEv
 import type { Choice } from '../../../src/presentation/choice-list';
 import { Act, type Draw } from './act';
 import type { Attested } from '../../../src/presentation/attest';
-import { Presses } from '../../../src/presentation/press';
 import { Glyphs } from '../creation/glyphs';
 import { Figures } from '../creation/figures';
 import type { Figure } from '../../../src/creation/protocol';
@@ -76,12 +75,10 @@ export class ChoiceRow {
     const drawn = number ?? shown;
     if (!RowWords.said(parts.label)) { return RowWords.refuse(choice.id, 'ChoiceRow.Act'); }
     if (RowWords.signed(parts.label)) { RowWords.unsigned(choice.id, 'ChoiceRow.Act'); }
-    // The act just done, offered again, says it is held to repeat (Frame.repeat, OR-2226) in place of its own aside.
-    const repeat = Presses.again(draw.app.state.frame?.repeat, choice.command)?.press.take;
     return <Act.View choice={choice} draw={draw} quiet={quiet} number={number}
       className={`${ChoiceRow.cls}${className ? ` ${className}` : ''}`}>
-      <ChoiceRow.Parts {...parts} {...repeat ? { aside: repeat } : {}} glyph={parts.glyph ?? choice.emblem}
-        {...drawn !== undefined ? { number: drawn } : {}} /></Act.View>;
+      {hint => <ChoiceRow.Parts {...parts} {...hint ? { aside: hint } : {}} glyph={parts.glyph ?? choice.emblem}
+        {...drawn !== undefined ? { number: drawn } : {}} />}</Act.View>;
   }
   // Anything else that is chosen as a row (a fight's move, Trade): a button with its own data.
   // act: the id of the act it does, where it does one (the action system's mark: data-act); none for what only opens

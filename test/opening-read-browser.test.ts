@@ -82,7 +82,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the opening\'s pages read before th
         for (let n = 0; n < 3 && (await driver.inspect()).choices.some(c => c.label.startsWith('Strike a match')); n++) {
           await driver.choose('Strike a match');
         }
-        await driver.choose('Ask Wenna how to get out', 'Bank the fire', 'Take Kell as he steps off the ladder');
+        await driver.askAtPlace('Ask Wenna how to get out');
+        await driver.away();
+        await driver.choose('Bank the fire', 'Take Kell as he steps off the ladder');
         for (let n = 0; n < 8 && await page.locator('[data-choice]', { hasText: 'Climb to the grate' }).count(); n++) {
           await driver.choose('Climb to the grate');
         }
