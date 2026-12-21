@@ -3,7 +3,7 @@
 // a file in the repository must name one that is there, and every path into doc/ that the code, specs and scripts
 // cite in their comments must be there too. What a move of the documents leaves broken is found here, not by a
 // reader (the owner, 14 November: the docs' housecleaning). External links and anchors are not checked. A document
-// taken out of the tree is cited as `<path> (archived: docs-archive-2026-12-28)` and holds when doc/ARCHIVE.md lists it
+// taken out of the tree is cited as `<path> (archived: <tag>)` and holds when doc/ARCHIVE.md lists it under that tag
 // (scripts/doc-archive.ts; the owner, 28 December: the docs pruned, archived at a tag).
 //   bun scripts/doc-links.ts [--list]
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -33,7 +33,10 @@ export class DocLinks {
   static uncited(): Broken[] {
     return this.cited.filter(existsSync).flatMap(d => this.walk(d, /\.(ts|tsx|js|yml|json|kyr|sh)$/))
       .flatMap(file => [...readFileSync(file, 'utf8').matchAll(/(?:\bpackages\/[\w-]+\/|\b)doc\/[\w./-]*[\w/]/g)]
-        .filter(m => !DocArchive.noted(m.input!, m.index + m[0].length) || !DocArchive.has(m[0]))
+        .filter(m => {
+          const tag = DocArchive.noted(m.input!, m.index + m[0].length);
+          return !tag || !DocArchive.has(m[0], tag);
+        })
         .map(m => m[0].replace(/[.]$/, ''))
         .filter(link => !link.includes('<') && !existsSync(link) && !this.output(file, link))
         .map(link => ({ file, link })));
@@ -45,9 +48,10 @@ export class DocLinks {
   static unarchived(files = this.markdown()): Broken[] {
     return files.filter(file => file !== DocArchive.manifest && !file.startsWith(this.verbatim)).flatMap(file => {
       const text = readFileSync(file, 'utf8');
-      return [...text.matchAll(/\bdoc\/[\w./-]*[\w/]/g)]
-        .filter(m => DocArchive.noted(text, m.index + m[0].length) ? !DocArchive.has(m[0])
-          : DocArchive.has(m[0]) && !existsSync(m[0].replace(/[.]$/, '')))
+      return [...text.matchAll(/(?:\bpackages\/[\w-]+\/|\b)doc\/[\w./-]*[\w/]/g)].filter(m => {
+        const tag = DocArchive.noted(text, m.index + m[0].length);
+        return tag ? !DocArchive.has(m[0], tag) : DocArchive.has(m[0]) && !existsSync(m[0].replace(/[.]$/, ''));
+      })
         .map(m => ({ file, link: m[0] }));
     });
   }

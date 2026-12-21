@@ -151,7 +151,7 @@ export class DocInventory {
       `- ${top.length} files at the top of doc/; ${reference.length} Markdown files in the reference layer` +
         ' (reference folders and the current mission);',
       `- ${md.filter(f => f.startsWith('doc/adventures/')).length} in the adventures' records; ` +
-        `${DocArchive.paths().length} paths archived at the tag ${DocArchive.tag} ([ARCHIVE.md](ARCHIVE.md));`,
+        `${DocArchive.paths().length} paths archived at the tags ${DocArchive.tags.join(' and ')} ([ARCHIVE.md](ARCHIVE.md));`,
       `- ${all.images} images, ${this.size(all.imageBytes)}.`,
       '',
       ...this.table(folders, touched, cites),
