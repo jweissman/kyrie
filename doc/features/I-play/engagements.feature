@@ -93,7 +93,7 @@ Feature: Engagements and warnings
     Wanted: Fights end only in death or flight: surrender as an agreement and a situation transition (terms,
       restraint, custody after), morale derived from wounds, odds, leadership, loyalty, escape and stakes, capture and
       its prisoner situation | an external review shared by the owner, 28 November, night
-      (doc/architecture/mission-22/beta/review-2026-11-28-middle.md)
+      (doc/architecture/mission-22/beta/review-2026-11-28-middle.md (archived: docs-prune-2026-12-28))
       Archaeology (21 Dec, B02): a confrontation known to be near lets the company stand, withdraw, bargain,
       surrender, hide or prepare an intervention, each possible only as the foe's disposition and awareness allow |
       the owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, B02).

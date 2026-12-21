@@ -7,7 +7,8 @@ import { LaidCallings } from './laid-callings';
 // it last asked for.
 export interface HeldInstallation { readonly base: InstalledDomain; catalog?: object; laid?: InstalledDomain }
 
-// A campaign's own installation (OR-8713; doc/architecture/mission-22/beta/design-people-in-kyr.md, "A calling"): the
+// A campaign's own installation (OR-8713;
+// doc/architecture/mission-22/beta/design-people-in-kyr.md (archived: docs-prune-2026-12-28), "A calling"): the
 // process's, with the callings its modules declare laid over, so that every reader of a calling through the port
 // (Callings.of, Callings.table: creation, advancement, spellcasting, the company's choices) reads the campaign's own
 // within it, and nothing is written into the process's. A campaign with none of its own runs within the process's

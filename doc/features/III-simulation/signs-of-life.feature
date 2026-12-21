@@ -12,6 +12,7 @@ Feature: Tracks, spoor, sounds and droppings to read
       leave it alone; a creature has a territory, habits and a life that can be acted upon without a fight | the
       owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, G07)
     How: creatures with territories, routines and signs the world places (III habitats, food-chains); the authoring
-      exercise of 18 December's runs and wallow (doc/architecture/mission-22/beta/authoring-exercise-2026-12-18.md)
+      exercise of 18 December's runs and wallow
+      (doc/architecture/mission-22/beta/authoring-exercise-2026-12-18.md (archived: docs-prune-2026-12-28))
       the first
     Status: open (21 Dec): recorded, not activated; in no slice or queue

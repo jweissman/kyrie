@@ -9,7 +9,8 @@ the Tethys direction (direction-2026-11-26-tethys.md), the grammar direction's s
 
 It is revisable, and it is not a work list. Nothing here is an implementation obligation; where a row of the registers
 bears on an idea it is named, so the idea can be found from the work and the work from the idea. The reconciliation
-that placed each item is doc/architecture/mission-22/beta/archaeology-reconciliation.md.
+that placed each item is
+doc/architecture/mission-22/beta/archaeology-reconciliation.md (archived: docs-prune-2026-12-28).
 
 **Three marks.** Every entry carries one:
 

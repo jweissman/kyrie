@@ -4,7 +4,8 @@ import { Content } from '../src/content';
 import { Creation } from '../src/rules/creation';
 import type { Fighter } from '../src/model';
 
-// Zephyrwild, Orsino's eighth-level prayer of the Ocean (doc/architecture/mission-22/beta/spells-orsino.md; OR-9873):
+// Zephyrwild, Orsino's eighth-level prayer of the Ocean
+// (doc/architecture/mission-22/beta/spells-orsino.md (archived: docs-prune-2026-12-28); OR-9873):
 // a swift wind that carries the caster and every ally, hasted, flying and enlightened, for three turns. Orsino aims it
 // at the caster and the allies, which Kyr had read as no target; it is the whole company's. This spec is its proof
 // slice: an oceanist reaches it, and casting it in a fight lays all three on the company and on no foe.

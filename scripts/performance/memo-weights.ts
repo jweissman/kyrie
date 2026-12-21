@@ -1,6 +1,7 @@
 #!/usr/bin/env bun
 // The memos the engine makes as it loads, counted and weighed after the experience gate's walk (OR-7971; the spike,
-// doc/architecture/mission-22/beta/cache-spike.md): every Map and WeakMap made while the engine imports is recorded
+// doc/architecture/mission-22/beta/cache-spike.md (archived: docs-prune-2026-12-28)): every Map and WeakMap made while
+// the engine imports is recorded
 // with the line that made it, each strong one's gets counted as hits and misses through the walk, and after it the
 // largest are weighed by peeling: each cleared in turn, the heap collected, and what fell is its weight.
 //   scripts/machine/heavy.sh bun scripts/performance/memo-weights.ts [--peel 30] [--json]

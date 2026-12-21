@@ -14,7 +14,8 @@ type Laid = Partial<Screen>;
 interface View { lay(campaign: Campaign, screen: Screen): Laid; whole(campaign: Campaign, screen: Screen): Laid }
 export type ViewName = 'chart' | 'trade' | 'services';
 
-// The page's views worked out when drawn (OR-8587; doc/architecture/mission-22/beta/ply-framework-2026-12-14.md):
+// The page's views worked out when drawn (OR-8587;
+// doc/architecture/mission-22/beta/ply-framework-2026-12-14.md (archived: docs-prune-2026-12-28)):
 // each registered by its name, worked out only where a step draws it, never by every turn's screen
 // (ScreenModel.build), and kept from one world to the next while nothing it read has been written (KeptParts:
 // KeptReading's read sets). Which views a step draws is the engine's (drawing: the question's focus), laid for every

@@ -751,7 +751,9 @@ Feature: Fights that cost
       careful player on s0 and s4, both openings), the fights an act begins are won 99% of the time on average as the
       forecast's own fights read them, a first-level life fell in 3%, because the page's player fights only what the
       page reckons fair and goes round the rest; the outcome distribution of the walks measures the forecast's
-      choosing, not the fights (doc/architecture/mission-22/beta/combat-audit-2026-12-26.md) | the combat builder
+      choosing, not the fights
+      (doc/architecture/mission-22/beta/combat-audit-2026-12-26.md (archived: docs-prune-2026-12-28)) | the combat
+      builder
       (combat-1226), 26 December, from OR-8129
     Status: open (26 Dec)
     How: an aim of the reference loop that sends the company to a hard band it must meet (the barrow's robbers'

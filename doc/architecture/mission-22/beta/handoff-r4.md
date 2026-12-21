@@ -1,7 +1,8 @@
 # r4 spun down: hand-off to the next builder (28 December)
 
 For whoever picks up M22-beta next. Read [AGENTS.md](../../../../AGENTS.md) first; it overrides anything here.
-[closure-r4.md](closure-r4.md) is r4's contract against BRIEF §11; this page is where the work actually stands, what is
+doc/architecture/mission-22/beta/closure-r4.md (archived: docs-prune-2026-12-28) is r4's contract against BRIEF §11;
+this page is where the work actually stands, what is
 half-done, and what to watch out for.
 
 ## State at the hand-off (main 08f90c2f2)
@@ -93,7 +94,7 @@ half-done, and what to watch out for.
 - **The world:**
   - **OR-8125:** almost no adventures in the hex.
   - **OR-8129:** combat is trivial.
-    - The audit is doc/architecture/mission-22/beta/combat-audit-2026-12-26.md.
+    - The audit is doc/architecture/mission-22/beta/combat-audit-2026-12-26.md (archived: docs-prune-2026-12-28).
     - The SRD breeds exist but were held back: placing them moved 44 tests world-wide, because the barrow and mine
       tables are every country's first dungeon.
     - OR-10327 plans it one place at a time, the oubliette first, each with a branch CI run.

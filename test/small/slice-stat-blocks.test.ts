@@ -5,7 +5,8 @@ import barrow from '../../data/generation/deep/barrow.json';
 import mine from '../../data/generation/deep/deep.json';
 
 // The reference slice's fights by the SRD's stat blocks (OR-8129, the owner, 9 December: "Combat is quite trivial so
-// we should make sure things are accurate"; doc/architecture/mission-22/beta/combat-audit-2026-12-26.md). Every kind
+// we should make sure things are accurate";
+// doc/architecture/mission-22/beta/combat-audit-2026-12-26.md (archived: docs-prune-2026-12-28)). Every kind
 // of beast or monster the slice fields at its first fights is read against its Revised 3.5 SRD block, field by field
 // (CreatureFidelity: Hit Dice, armour, the routine, each blow's chance and damage, defences, saves), from the data
 // alone: the oubliette's race rats, the woods' wolves and old boar, and the dwellers of the first two levels of both

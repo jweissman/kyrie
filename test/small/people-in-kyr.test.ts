@@ -6,7 +6,8 @@ import { Content } from '../../src/content';
 import { ItemCatalog } from '../../src/item-catalog';
 import type { Ancestry } from '../../src/rules/catalog-schema';
 
-// A people declared in Kyr (OR-8713; doc/architecture/mission-22/beta/design-people-in-kyr.md): a module's People, in
+// A people declared in Kyr (OR-8713;
+// doc/architecture/mission-22/beta/design-people-in-kyr.md (archived: docs-prune-2026-12-28)): a module's People, in
 // a perk's words, lowered by the setting to the record ancestries.json gives, and read by the making of a life through
 // the campaign's catalog. The catalog's human, written so, is ancestries.json's human but for its prose and
 // provenance (the encyclopedia's), and a life made of it is the life made of the JSON's, byte for byte.

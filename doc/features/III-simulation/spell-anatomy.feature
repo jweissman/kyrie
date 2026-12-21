@@ -40,7 +40,8 @@ Feature: Spells and rites with targets, needs, costs, durations and consequences
     Test: carries the caster and every ally, hasted, flying and enlightened, and no foe
     Status: closed (24 Dec, spells-1224): the translator reads Orsino's ["self", "allies"] as the whole company
       (party), and Zephyrwild (divine 8, Ocean) plays; the nineteen still missing are listed by level with what blocks
-      each (doc/architecture/mission-22/beta/spells-orsino.md), their blockers filed by shared mechanic (OR-9877 to
+      each (doc/architecture/mission-22/beta/spells-orsino.md (archived: docs-prune-2026-12-28)), their blockers filed
+      by shared mechanic (OR-9877 to
       OR-9885)
     When: M22-beta, Game
 

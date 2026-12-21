@@ -1,5 +1,6 @@
 #!/usr/bin/env bun
-// The three clients held to one another at every step (OR-1450; doc/architecture/mission-22/beta/engine-focus.md §6):
+// The three clients held to one another at every step (OR-1450;
+// doc/architecture/mission-22/beta/engine-focus.md (archived: docs-prune-2026-12-28) §6):
 // the page (its engine and its own step machine), the terminal and the runner, from one checkpoint, given the same
 // commands (test/support/three-clients). The world and the place are held equal outright by test/focus-parity; whom
 // each attends to and the question's rows and marks are read against the page's, and today's differences kept as a

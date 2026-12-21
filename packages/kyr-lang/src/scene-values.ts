@@ -19,7 +19,8 @@ export interface ThingValues { site: ThingSpec['site']; type?: string; hidden?: 
   parts: { field: string; value: unknown }[] }
 
 // The scene lowering's head declarations handed to the compiler as values (OR-8360, its first cut; the census of
-// generated Kyr, doc/architecture/mission-22/beta/generated-kyr-census.md): a difficulty, its easing, a counter, a
+// generated Kyr, doc/architecture/mission-22/beta/generated-kyr-census.md (archived: docs-prune-2026-12-28)): a
+// difficulty, its easing, a counter, a
 // claim and a fact, a flag the glossary declares, the open and done flags a page's links make. Each is the parser's
 // own field for the line it stands for (ModuleSource.field, .initially), declared where its line is (DeclaredLines),
 // never written as Kyr to be parsed back. Its Kyr is written beside it only for inspection (`kyrie scene lower`) and
