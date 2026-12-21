@@ -41,6 +41,10 @@ describe("a talk's rows in the runner", () => {
     const rows = RunnerOffer.flat([...talk.offer.primary, ...talk.offer.rest]).filter(o => /^Ask Finn/.test(o.label));
     expect(rows.map(o => [o.label, sorted(o.aspects)])).toEqual([
       ['Ask Finn what work there is', ['payoff', 'undertaking']], ['Ask Finn about the stones', ['knowledge']]]);
+    const stones = rows.find(o => o.does === 't__stones')!;
+    await r.ask(JSON.stringify({ act: stones.id }));
+    expect(t.session.checkpoint().conversation?.lines.filter(l => l.kind === 'you').map(l => l.text))
+      .toContain('You ask Finn about the stones.');
     for (const o of rows) { expect(sorted(o.aspects)).toEqual(drawn.get(o.label)!); }
   });
 });
