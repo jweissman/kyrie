@@ -1,8 +1,10 @@
+import { PresenterNode } from './presenter-graph';
+import { HexBoundary } from '../hex-boundary';
 import type { ItemCatalog } from '../item-catalog';
 import { ItemKnown } from './item-known';
 import { Valuable } from '../campaign/valuable';
 import type { Campaign } from '../campaign/campaign';
-import { type Call, type Operator, ModuleWriter, ObservationText, WorldReceipts, type World } from 'kyr-lang';
+import { DeclaredReads, type Predicate, type Call, type Operator, ModuleWriter, ObservationText, WorldReceipts, type World } from 'kyr-lang';
 import { Outcome } from './outcome';
 import { Telling, type Moved } from './telling';
 import { PlayerView, type PlayerSnapshot } from './player-view';
@@ -233,5 +235,48 @@ export class Knowing {
       : undefined;
     const routed = !!owner && w.relates('routed') && w.test(ModuleWriter.call('routed', owner));
     return owner && !routed ? ObservationText.label(w, owner) : undefined;
+  }
+  static postedLeads(campaign: Campaign): readonly string[] {
+    return this.posts.of(campaign.world, campaign.playerActor ?? 'party');
+  }
+  // Keep the declared posts while the same facts name their givers. The company's
+  // recollection of a post changes independently as it travels.
+  private static readonly posts = new PresenterNode<string, string[]>('posted leads', { read: Knowing.signs });
+  private static signs(this: void, world: World, actor: string): string[] {
+    const leads = new Set(DeclaredReads.optional(world, 'askedOf').map(r => r.args[0]!));
+    if (!leads.size) { return []; }
+    return (world.module.observations ?? []).flatMap(o => o.aspect === 'sign' && o.about
+      && Knowing.posted(o.when, leads, actor) ? [o.about] : []);
+  }
+  // The sign is up until the company knows the lead that names whom to ask.
+  private static posted(p: Predicate, leads: Set<string>, actor: string): boolean {
+    if (p.kind === 'and') { return this.posted(p.left, leads, actor) || this.posted(p.right, leads, actor); }
+    return p.kind === 'not' && p.value.kind === 'call' && p.value.name === 'knows'
+      && p.value.args[0] === actor && leads.has(p.value.args[1]!);
+  }
+  // Striking out and following water cross the uncharted part of a wilderness directly.
+  // Casting about can leave it only through the rule the act enables. A rest there is still a rest.
+  offTrail(action: Operator): boolean {
+    const actor = action.bindings?.actor;
+    const module = this.world.module;
+    if (!actor || !module.charts) { return false; }
+    for (const change of action.success) {
+      const { name, args } = change.call;
+      if (name === 'at' && args[0] === actor && args[1] && HexBoundary.offTrail(module, args[1])) { return true; }
+    }
+    const here = Knowing.place(action.requires, actor);
+    if (!here || !HexBoundary.offTrail(module, here)) { return false; }
+    return action.success.some(c => c.kind === 'assert' && c.call.args[0] === actor && module.rules?.some(r =>
+      Knowing.needs(r.when, c.call) && r.effects.some(e => e.kind === 'retract' && e.call.name === 'at'
+        && e.call.args[0] === actor && e.call.args[1] === here)));
+  }
+  private static place(p: Predicate, actor: string): string | undefined {
+    if (p.kind === 'and') { return Knowing.place(p.left, actor) ?? Knowing.place(p.right, actor); }
+    return p.kind === 'call' && p.name === 'at' && p.args[0] === actor ? p.args[1] : undefined;
+  }
+  private static needs(p: Predicate, signal: Call): boolean {
+    if (p.kind === 'and') { return Knowing.needs(p.left, signal) || Knowing.needs(p.right, signal); }
+    return p.kind === 'call' && p.name === signal.name && p.args.length === signal.args.length
+      && p.args.every((a, i) => a === signal.args[i]);
   }
 }
