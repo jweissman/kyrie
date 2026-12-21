@@ -79,7 +79,7 @@ export class AimLeads {
     if (!def || !w.relates('leadsTo')) { return new Set(); }
     const places = new Set([...Stakes.named(campaign, def), ...this.supplies(campaign, def)]);
     const actor = campaign.playerActor ?? 'party';
-    return new Set(w.related('leadsTo').filter(l => places.has(l.args[1]!)).map(l => l.args[0]!)
+    return new Set([...places].flatMap(place => w.relatedTo('leadsTo', place).map(l => l.args[0]!))
       .filter(f => !w.test(ModuleWriter.call('knows', actor, f))));
   }
   // The places the aim followed names, been to, where nothing would now bring it about: nothing new there for now
@@ -87,6 +87,9 @@ export class AimLeads {
   // Nor, from inside an enclosed place, one outside it: that is the way out toward the aim (see AimRoute.outward).
   static spent(campaign: Campaign, screen: Screen, named: Set<string>): Set<string> {
     const been = new Set(screen.map.filter(p => p.visited).map(p => p.id)), here = screen.place.id;
+    // Only a place already left can be spent. No route or gate is needed to clear an unseen destination.
+    const visited = [...named].filter(id => id !== here && been.has(id));
+    if (!visited.length) { return new Set(); }
     // Never the place the aim's author says it is gone to by, while that is still to be taken: the rat-runs, been to
     // for the rats, are the way down to the old drain, and from the corn-merchant's nothing had been gold (the first
     // quarter hour's census, 19 November).
@@ -100,7 +103,7 @@ export class AimLeads {
     if (mouth) { by.add(mouth); }
     const inside = Itineraries.enclosed(campaign, here);
     const gates = this.gates(campaign);
-    return new Set([...named].filter(id => id !== here && been.has(id) && !by.has(id) && !gates(id)
+    return new Set(visited.filter(id => !by.has(id) && !gates(id)
       && !(inside && !Itineraries.enclosed(campaign, id)) && !this.there(campaign, id)));
   }
   // Nor a place it names whose way into the site of a place the aim is to come to is open to the company now, and not
