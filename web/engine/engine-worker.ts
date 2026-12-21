@@ -12,27 +12,6 @@ import { FlightMarks } from './flight-marks';
 import type { Envelope, Message } from '../../src/creation/protocol';
 
 // The engine's worker: Kyrie runs here, away from the page, so the page answers at once whatever the engine is doing.
-import { DangerSense } from '../../src/presentation/danger-sense';
-import { EngineHost } from './engine-host';
-import { EngineTakeUp } from './engine-take-up';
-import { ScreenModel } from '../../src/ui/screen-model';
-const timed = (label, fn) => new Proxy(fn, { apply(target, receiver, args) {
-  const start = performance.now();
-  try { return Reflect.apply(target, receiver, args); }
-  finally {
-    if (performance.now()-start > 75) { console.log('WORKER-COST',label, Math.round(performance.timeOrigin+start), Math.round(performance.now()-start)); }
-  }
-}});
-for (const [o,ms] of [[DangerSense, ['of','known','play']], [EngineHost.prototype,['frame','framing','controller','keep']],
- [EngineTakeUp.prototype,['run','first','prepare']], [ScreenModel,['built']]]) {
-  for (const m of ms) { if (typeof o[m] === 'function') { o[m] = timed(m,o[m]); } }
-}
-const timer = self.setTimeout;
-self.setTimeout = function(call, delay, ...args) {
-  if (typeof call !== 'function') { return timer.call(self,call,delay,...args); }
-  const where = call.name + ' delay=' + delay;
-  return timer.call(self,timed('timer '+where,call),delay,...args);
-};
 class EngineWorker {
   static readonly scope = self as unknown as DedicatedWorkerGlobalScope;
   // The site's worlds made ahead, opened (no fetch: see ahead) before the host, whose starts come into the countries
