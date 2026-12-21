@@ -3,9 +3,9 @@ import { Journey } from '../src/session/journey';
 import { Countries } from '../src/world/countries';
 import { ProvincePlay } from './support/province-play';
 
-// The Quiet in the Sky in a generated world (doc/adventures/the-quiet-in-the-sky), a province of its first country
-// (Gate B: one country, every adventure in it): an ordinary wanderer hears of Larum from whoever keeps travellers in a
-// town of the country, walks the road to its way in, and comes up the valley road.
+// The Quiet in the Sky in a generated world (doc/adventures/the-quiet-in-the-sky (archived: docs-compact-2026-12-28)),
+// a province of its first country (Gate B: one country, every adventure in it): an ordinary wanderer hears of Larum
+// from whoever keeps travellers in a town of the country, walks the road to its way in, and comes up the valley road.
 describe('The Quiet in the Sky in the world', () => {
   it('is a province of every first country, its way in on the country\'s own land', () => {
     expect(Countries.provinces.some(c => c.id === 'larum')).toBe(true);

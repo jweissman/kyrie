@@ -329,7 +329,7 @@ Feature: Start-up and loading
     In: the interpreter, headless
     Test: begins a world in microseconds
     Sources: OR-7494, the owner, 4 Dec: "the pure headless interpreter should start in microseconds, and the headless
-      campaign in millis" (doc/architecture/audits/inner-loop-2026-12-04.md: about 4 µs, held under 50; a parse about
+      campaign in millis" (doc/architecture/audits/inner-loop-2026-12-04.md (archived: docs-compact-2026-12-28): about 4 µs, held under 50; a parse about
       0.4 ms, held under 5)
 
   Scenario: A tiny headless campaign starts again in a process in milliseconds
@@ -389,7 +389,7 @@ Feature: Start-up and loading
       creatures without being met. Drawing a settlement's people, the deep's levels below the first and the far sites
       when first read, as templates of the tree (OR-7431), would save by estimate 1 to 1.6 s of a warm 4.3 to 5.8 s
       start: Deem itself is 2 to 5% of the start, Kyr's parse, install and filled templates the rest. SP-02 and
-      OR-2402 are the same case for countries beyond | the Deem clearing-house, 4 December (doc/architecture/audits/deem-content-2026-12-04.md)
+      OR-2402 are the same case for countries beyond | the Deem clearing-house, 4 December (doc/architecture/audits/deem-content-2026-12-04.md (archived: docs-compact-2026-12-28))
     Status: open (4 Dec)
     How: measured by scripts/performance/deem-share.ts --reach; first proof a deep level drawn on first descent,
       the start's `world` and `install` stages falling by its share, the kept traces' play unchanged
@@ -399,7 +399,7 @@ Feature: Start-up and loading
   Scenario: Deem.parse cached where the catalog is checked, Kyr template holes kept
     Wanted: The catalog's amounts are checked by Deem.parse uncached (src/rules/amounts.ts:17, 24;
       src/rules/stat-expressions.ts:17: 355 parses, about 50 ms of every start) where Amounts.parse caches; Kyr
-      templates' holes are parsed cold at about 1 s with no parse store | the Deem clearing-house, 4 December (doc/architecture/audits/deem-content-2026-12-04.md)
+      templates' holes are parsed cold at about 1 s with no parse store | the Deem clearing-house, 4 December (doc/architecture/audits/deem-content-2026-12-04.md (archived: docs-compact-2026-12-28))
     Status: open (4 Dec)
     How: through Amounts.parse; acceptance: the start's Deem.parse under 5 ms in deem-share.ts
     When: M22-beta, Instruments
@@ -955,5 +955,5 @@ Feature: Start-up and loading
       OR-7494 raised to it | the owner, 18 December (asks/2026-12-18-packages-and-inner-loop.md)
     Status: open (18 Dec; 19 Dec: test/small's one-process outlier, 20 s for a spec of 1 s, halved and found to be
       the corpus's cold lowering, not anything earlier in the process; the worktree seed now keeps it
-      (perf/inner-loop-2026-12-18.md))
+      (doc/architecture/perf/inner-loop-2026-12-18.md))
     When: M22-beta, Instruments

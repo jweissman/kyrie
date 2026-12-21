@@ -9,5 +9,5 @@ Feature: Ground that sets the pace: speed, sight, fatigue, burden and shelter
     Wanted: Travel cost (F): a six-to-eight-hex journey differs from one hex only in time
     Status: open (29 Nov)
     Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was TR-03
-      (doc/architecture/register-archive.md)
+      (doc/architecture/record.md)
     When: re-heard, 29 Nov

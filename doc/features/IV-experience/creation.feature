@@ -471,7 +471,7 @@ Feature: Character creation
     Wanted: One unusual gift per sign, a global effect and not a stat bump (the owner's play, 18 November)
     Status: open (29 Nov)
     Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was OR-118
-      (doc/architecture/register-archive.md)
+      (doc/architecture/record.md)
     When: re-heard, 29 Nov
 
   Scenario: tells the one chosen in creation from the one considered, whether or not the keys are on it

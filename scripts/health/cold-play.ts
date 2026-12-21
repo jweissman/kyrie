@@ -93,6 +93,9 @@ export class ColdPlay {
     }).length : 0;
   }
 
+  // A register row whose source is a cold round, by its words (the exit's §11.7, MissionExit.found; a row moved to the
+  // record keeps the words that say so, scripts/register-archive.ts).
+  static readonly coldly = /\bcold[- ](play|round|agent|reader)|cold-\d|\bcold plays?\b/i;
   static readonly judgedIn = 'doc/architecture/mission-22/beta/cold/results';
   static readonly kinds = 'doc/architecture/mission-22/beta/cold/briefs';
   // Every round judged to a total (the reference loop's version 2 onward, judge.sh), and every round kept as JSON, as

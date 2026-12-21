@@ -7,10 +7,11 @@ import { PlayerView } from '../src/presentation/player-view';
 import { ProvincePlay } from './support/province-play';
 import { Wrayford, build, home, steps, w } from './support/wrayford';
 
-// The Third Night (doc/adventures/the-third-night): each journey plays by the labels a player sees, from the steps in
-// test/fixtures/wrayford, and checks what the world did. The homecoming starts at eight in the morning on watch 0.
-// Its days turn at dawn: the first night's small hours are watches 102-120, the Remonstrance sits 168-180 on the
-// second day, Kit's fire is at 240, the captain comes at 354, Maudie goes at 396 and the verdict is at 438.
+// The Third Night (doc/adventures/the-third-night (archived: docs-compact-2026-12-28)): each journey plays by the
+// labels a player sees, from the steps in test/fixtures/wrayford, and checks what the world did. The homecoming starts
+// at eight in the morning on watch 0. Its days turn at dawn: the first night's small hours are watches 102-120, the
+// Remonstrance sits 168-180 on the second day, Kit's fire is at 240, the captain comes at 354, Maudie goes at 396 and
+// the verdict is at 438.
 describe('The Third Night', () => {
   it('lints clean, played alone and placed in a world', async () => {
     for (const c of [home, build('traveller'), build('continuing')]) {

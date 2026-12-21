@@ -1,10 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { Journey } from '../../src/session/journey';
 
-// The Banns at Hessel (doc/adventures/banns-at-hessel), played by the labels a player sees from the steps in
-// test/fixtures/hessel. The campaign starts on the south road at eight in the morning on watch 0, the first day of
-// the Season's last four; the third reading of the banns is at eleven on the third day (watch 306); the Closing Ball
-// is the fourth night from seven (watch 498); the Season ends at noon on the fifth day (watch 600).
+// The Banns at Hessel (doc/adventures/banns-at-hessel (archived: docs-compact-2026-12-28)), played by the labels a
+// player sees from the steps in test/fixtures/hessel. The campaign starts on the south road at eight in the morning on
+// watch 0, the first day of the Season's last four; the third reading of the banns is at eleven on the third day (watch
+// 306); the Closing Ball is the fourth night from seven (watch 498); the Season ends at noon on the fifth day (watch
+// 600).
 export const alone = 'data/campaigns/hessel.campaign.json';
 export const build = (name: string) => `test/fixtures/hessel/${name}.campaign.json`;
 export const steps = (name: string): string[] => {

@@ -55,9 +55,9 @@ Feature: Playing in the terminal
       whoever would join", "go toward X", "rest until morning", "buy a light", "answer the riddle") resolved by the
       engine's projection into an act of the four, a lens unfolded, the book's aim followed, or a journey; each says
       how it resolved or which layer refused it; one resolver for runner, terminal and page
-      (mission-22/audit/intent-runner.md; AR-06 adjacent)
+      (doc/architecture/mission-22/audit/intent-runner.md (archived: docs-compact-2026-12-28); AR-06 adjacent)
     Status: open (19 Nov, re-checked)
-    How: the design is written (8aff582e0, mission-22/audit/intent-runner.md); no resolver exists in src
+    How: the design is written (8aff582e0, doc/architecture/mission-22/audit/intent-runner.md (archived: docs-compact-2026-12-28)); no resolver exists in src
       (src/ui/intentions.ts groups choices for the page, it resolves no intent)
     When: M22
 

@@ -194,7 +194,7 @@ Feature: Spellcasting
   Scenario: The phantasmal spells (Minor Image, Image, Weird) do what they say, over statuses Kyr has
     Wanted: minor_image (an arcane illusion cantrip), image and weird are refused: "Summoning with the phantasmal
       aspect is not modelled" (src/registry/orsino-effects.ts, OrsinoEffects.summon), so an illusionist has one cantrip
-      fewer | the content-wiring audit's twelfth rank, 3 December (doc/architecture/audits/content-wiring-2026-12-03.md)
+      fewer | the content-wiring audit's twelfth rank, 3 December (doc/architecture/audits/content-wiring-2026-12-03.md (archived: docs-compact-2026-12-28))
     Status: open (3 Dec)
     How: hand entries in data/catalog naming the same source.orsino, as SRD adaptations: minor_image → distracted on
       one foe, image → mirror_images or concealed, weird → fear on the foes; acceptance: each executable and an

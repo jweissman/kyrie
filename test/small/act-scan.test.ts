@@ -7,10 +7,11 @@ import { ScreenModel } from '../../src/ui/screen-model';
 import { EngagedRows } from '../support/engaged-rows';
 import { Glanced } from '../support/glanced';
 
-// The hard scan's own fragment (doc/architecture/rca/2026-11-30-ambiguous-command.md): what the kept worlds' scans
-// (test/no-throw-s0, -s4, -s7, CI's suite and the night's) do to a world, done to a tiny one, and seen to find what
-// it is there to find: two offers of one public id, and a throw in performing an act. The counterweight of the sev-0
-// is here, needing brawn or crowbar, with the crowbar given as the scan gives every means.
+// The hard scan's own fragment
+// (doc/architecture/rca/2026-11-30-ambiguous-command.md (archived: docs-compact-2026-12-28)): what the kept worlds'
+// scans (test/no-throw-s0, -s4, -s7, CI's suite and the night's) do to a world, done to a tiny one, and seen to find
+// what it is there to find: two offers of one public id, and a throw in performing an act. The counterweight of the
+// sev-0 is here, needing brawn or crowbar, with the crowbar given as the scan gives every means.
 const stair = `
   Place top "the stair-head" is room at 0, 0 indoors.
   Place foot "the stair-foot" is room at 1, 0 indoors.

@@ -18,12 +18,12 @@ Module stranded "A beast in the race" {
   }
 
   // The knot (the owner, 19 December, OR-8733; decomposed from The Calf in the Tail-Race, data/adventures/tailrace,
-  // doc/adventures/shapes-2026-11-28.md's Whale Out of Place): the beast is the core, resolved four ways, each a change
-  // the world keeps. Floated out by the sluice (fed first, or it will not swim; the sluice heaved up, a roll of brawn
-  // each failure eases): it goes downstream and the wheel turns. Talked free (persuasion, easier once the boy has been
-  // asked, whom the reeve will not cross): the reeve's men rope it out to the river. Bought free (its worth to the lord,
-  // in coin): the same. Given up to the reeve: it is cut up on the bank, the wheel turns, a share of it is the
-  // company's and the boy will not speak to it. Left alone, the reeve takes it the day after he comes; unfed, it dies.
+  // doc/adventures/shapes-2026-11-28.md (archived: docs-compact-2026-12-28)'s Whale Out of Place): the beast is the core,
+  // resolved four ways, each a change the world keeps. Floated out by the sluice (fed first, or it will not swim; the sluice
+  // heaved up, a roll of brawn each failure eases): it goes downstream and the wheel turns. Talked free (persuasion, easier
+  // once the boy has been asked, whom the reeve will not cross): the reeve's men rope it out to the river. Bought free (its
+  // worth to the lord, in coin): the same. Given up to the reeve: it is cut up on the bank, the wheel turns, a share of it is
+  // the company's and the boy will not speak to it. Left alone, the reeve takes it the day after he comes; unfed, it dies.
 
   // Written without a Situation block (Incident, Core, Done): declared in a town, one drew the gold of a life's aim
   // for the deep to recruiting the town's traveller (coast2's walks, OR-8874).

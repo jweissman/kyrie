@@ -51,7 +51,6 @@
   "filed": [],
   "evidence": [
     "doc/cold-play/rounds/2026-11-28-wanderer/out.jsonl",
-    "doc/cold-play/rounds/2026-11-28-wanderer/lines.txt",
-    "doc/cold-play/rounds/2026-11-28-wanderer/report.md"
+    "doc/cold-play/rounds/2026-11-28-wanderer/lines.txt"
   ]
 }

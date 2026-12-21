@@ -3,8 +3,8 @@
 Documents taken out of the tree because they are outdated, their still-true content carried elsewhere (the owner, 28
 December 2026: "purge, prune and archive the docs pretty aggressively, as long as it's definitively outdated and the
 actual info is captured _somewhere_"; and the same afternoon, "even more aggressively retiring older docs … pull out
-the BLUFs, put things in order and prune massively"). They were taken out in two passes, each kept at a git tag of the
-documentation as it stood before it:
+the BLUFs, put things in order and prune massively"; and that evening, "I still feel 1m sloc markdown is excessive").
+They were taken out in three passes, each kept at a git tag of the documentation as it stood before it:
 
     git show <tag>:<path>
     git ls-tree -r --name-only <tag> -- <folder>
@@ -296,3 +296,79 @@ and doc/dev/authoring.md §8 name as their source).
 - `doc/reviews/2026-12-08-open-ended-playthrough.md`: a dated review; its findings filed as register rows
 - `doc/reviews/conflict-economy-boredom-stimulation.md`: a dated review; its findings filed as register rows and wanted scenarios
 - `doc/reviews/high-fantasy-chronicle-2026-11-28.md`: a dated review; its findings filed as register rows
+
+## The compaction, at `docs-compact-2026-12-28`
+
+The register's closed history, the adventures' notes, the cold rounds' prose, beta's leftover folders and data's
+working notes, taken out the same evening. What code reads stayed, or was kept in place as what it reads.
+
+### The record in full
+
+The register as it was compiled from 11 November (its sections, sources and compiling notes) and its archive of proved
+rows. Every row of theirs, and every closed or duplicate row of the buglist (630 of its 1,115), is one line of
+[the record](architecture/record.md) now: its id, its words to twelve, its state and date with its proof spec or where
+it went, its priority and its capability, read by the registers' readers as it was (doc/architecture/registers.md).
+The buglist's closed rows in full are in doc/architecture/bugs.md at this tag; the buglist kept its live rows.
+
+- `doc/architecture/{open-register,register-archive}.md`
+
+### The adventures' folders
+
+Each adventure's README.md and friction.md (and the anthology's and the Quittance's friction notes, the story shapes of
+28 November). Their friction was carried into the registers at integration (AGENTS.md: an adventure branch brings its
+friction.md, and integrating it files what it found); each adventure is its data (data/adventures/, data/goings-on/);
+the shapes are the situations' modules (data/situations/), whose "about" names them; how stories are made now is
+[the bible](BIBLE.md) §5 and doc/dev/authoring.md. scripts/corpus-ledger.ts no longer has a friction column.
+doc/adventures/README.md stays, saying where a branch's friction goes.
+
+- `doc/adventures/{a-winter-in-carth,anthology,banns-at-hessel,behind-the-wainscot,candlewing,cleave,dryfleet}/`
+- `doc/adventures/{fair-weather,glassfall,gosses-company,half-the-hive,haywad,hexworth,house-that-grows,latethunder}/`
+- `doc/adventures/{leaven,leaving,let-one-remember,liberty-of-the-ice,long-campaign,low-water,lowlight,ombry}/`
+- `doc/adventures/{over-exall,parliament-of-books,patient-star,pitchpass,quittance,rejoinder,ridgerace,sennow}/`
+- `doc/adventures/{seventhdark,skirl,stillhours,tailrace,the-book-of-faces,the-borrowed-bell,the-eel-bell}/`
+- `doc/adventures/{the-going-bank,the-grand-tour,the-long-man,the-lull,the-quiet-in-the-sky,the-third-night}/`
+- `doc/adventures/{the-warm-wall,theemptyseat,thrume,wapshotts-circus,weatherdrove,wetdrusilla,whaleface}/`
+- `doc/adventures/{what-tessary-owes,windfall,winnard,woadsel}/`
+- `doc/adventures/shapes-2026-11-28.md`
+
+### Cold rounds' prose
+
+The kept rounds' prompts, reports and logs (their JSON round keeps its scores, its rubric and its evidence that is not
+prose: the lines played and the transcript). Each judged round's judge.md under mission-22/beta/cold/results/ is kept
+in place as what scripts/health/cold-play.ts and played.ts read (its FAILED RUN mark, its findings by title, its scores
+and its total); its reasons in full are at this tag.
+
+- `doc/cold-play/rounds/2026-11-28-{aim-follower,aim-follower-f6,careful-reader,careful-reader-e5}/{prompt,report}.md`
+- `doc/cold-play/rounds/2026-11-28-{impatient-presser,wanderer}/{prompt,report}.md`
+- `doc/cold-play/rounds/2026-11-29-{aim-follower,careful-reader}/{prompt,report}.md`
+- `doc/cold-play/rounds/2026-12-05-careful-reader/{log,prompt,report}.md`
+
+### Mission 22's and the architecture's leftover folders
+
+Dated audits, spikes, perf notes, reviews, recordings and studies that no code reads, and the recorded runs of the
+journey reader and the review tool (their tools' READMEs stay, and the tools write a run where they are told). Where
+they lead now: doc/dev/architecture.md (performance §5, the projection §4), [the bible](BIBLE.md) §6–8, AGENTS.md's
+Performance and the experience gate's numbers (doc/architecture/health.json), and their rows in the registers. Kept:
+mission-22/golden/ and s3-0's lines (specs replay them), world/ (the strategic atlas's definition, data/imbar/atlas.json
+names it), beta/workbench/ (scripts/health/exit.ts reads it) and rca/escapes.json (test/escape-walks reads it).
+
+- `doc/architecture/{audits,mission-23,perf,reviews}/`
+- `doc/architecture/mission-22/{audit,identity,perf,recordings,sites,variety-study}/`
+- `doc/architecture/mission-22/journey-reader/iscoed-drove/`
+- `doc/architecture/mission-22/review/drove-opening/`
+- `doc/architecture/mission-22/s3-0/{mage,warrior}/`
+- `doc/architecture/rca/2026-11-30-ambiguous-command.md`
+
+### Data's working notes
+
+The adventures' NOTES.md and friction notes, the Empty Seat's design chapters and the Walk of the Milestones' working
+document; each module is its data, and its manifest says what it is. The Empty Seat's NOTES.md keeps the Act III sketch
+alone, which test/small/succession-witnesses reads.
+
+- `data/adventures/{borrowedbell,candlewing,cleave,dryfleet,eelbell,glassfall,goingbank,haywad,hexworth}/NOTES.md`
+- `data/adventures/{latethunder,leaven,leaving,lowlight,ombry,overexall,pitchpass,rejoinder,ridgerace,romance}/NOTES.md`
+- `data/adventures/{sennow,seventhdark,skirl,stillhours,tailrace,weatherdrove,wetdrusilla,whaleface,windfall}/NOTES.md`
+- `data/adventures/{winnard,woadsel}/NOTES.md`
+- `data/adventures/{eelbell,romance}/friction.md`
+- `data/goings-on/theemptyseat/{ACT-IV,HIGH-CITY,MATHEMATICAL-WORLD}.md`
+- `data/situations/walk/walk.md`

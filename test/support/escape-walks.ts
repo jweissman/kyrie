@@ -11,12 +11,12 @@ import { RunnerFind } from './runner-find';
 import { ThreadWalks, type Player } from './thread-walks';
 
 // Walkers that regress escapes (the owner, 30 November: "nightly walkers aimed at conditions resembling historical
-// escaped defects"; doc/architecture/rca/2026-11-30-ambiguous-command.md). For each escape of
-// doc/architecture/rca/escapes.json that seeks a condition, the condition is made in a kept world, wherever the world
-// has its makings, and played on from by the cheap players (the gold-follower, the wanderer and the adversary of
-// ThreadWalks), each as a headless client through the runner. Found: any throw (a refusal the boundary caught, an
-// error the runner answered), any collision or offer pruned (PlayCensus), and any hard lock: nothing left to do,
-// or the same lead taken round (the gold's row taken at one place three times with nothing new between).
+// escaped defects"; doc/architecture/rca/2026-11-30-ambiguous-command.md (archived: docs-compact-2026-12-28)). For each
+// escape of doc/architecture/rca/escapes.json that seeks a condition, the condition is made in a kept world, wherever
+// the world has its makings, and played on from by the cheap players (the gold-follower, the wanderer and the adversary
+// of ThreadWalks), each as a headless client through the runner. Found: any throw (a refusal the boundary caught, an
+// error the runner answered), any collision or offer pruned (PlayCensus), and any hard lock: nothing left to do, or the
+// same lead taken round (the gold's row taken at one place three times with nothing new between).
 export interface Escape { id: string; seek?: string; what: string }
 export interface Condition { seek: string; at: string; made: string }
 export interface Walked { condition: Condition; player: Player; turns: number; found: string[] }

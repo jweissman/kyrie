@@ -1,6 +1,7 @@
 import { Journey } from '../../src/session/journey';
 
-// The Lull (doc/adventures/the-lull), played by the labels a player sees from the steps in test/fixtures/the-lull.
+// The Lull (doc/adventures/the-lull (archived: docs-compact-2026-12-28)), played by the labels a player sees from the
+// steps in test/fixtures/the-lull.
 export const home = 'data/campaigns/the-lull.campaign.json';
 export const k = (id: string) => `lull__${id}`;
 

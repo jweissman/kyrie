@@ -366,7 +366,7 @@ Feature: Countries and regions
       clock. Split from OB-03
     Status: open (29 Nov)
     Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was OB-19
-      (doc/architecture/register-archive.md)
+      (doc/architecture/record.md)
     When: re-heard, 29 Nov
 
   @OR-6127 @P2 @requirement
@@ -435,7 +435,7 @@ Feature: Countries and regions
     Note: 15 Dec, the architecture review (asks/2026-12-15-architecture-review-3.md): compactification's model is lazy
       activation: module descriptors kept, bodies installed by proximity or discovery (eager kernel, eager local, lazy
       placed), identities stable whatever the order, save and replay and campaign isolation proved; the same change
-      the cold start wants (perf/spikes-2026-12-15.md).
+      the cold start wants (doc/architecture/perf/spikes-2026-12-15.md).
     Status: open (15 Dec)
     When: M22-beta, World
 

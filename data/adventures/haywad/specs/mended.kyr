@@ -1,4 +1,4 @@
-// What integration mended in A Whale on Skelder Moor (doc/adventures/haywad/friction.md).
+// What integration mended in A Whale on Skelder Moor (doc/adventures/haywad/friction.md (archived: docs-compact-2026-12-28)).
 Module haywad_mended "A Whale on Skelder Moor mended at integration" {
   // Talk whose words were all it did teaches what it tells.
   Spec oswin "teaches what its talk tells: Hesper's husband at the Quay" seed haywad from arrive {

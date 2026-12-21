@@ -2,9 +2,10 @@ import { Journey } from '../../src/session/journey';
 import type { BundleSource } from '../../src/campaign/bundle-source';
 import type { CreatureGenerationContext } from '../../src/content';
 
-// A Parliament of Books, played by the labels a player sees (doc/adventures/parliament-of-books). Steps are the page's
-// own labels, or `go:room`, which walks the shortest way there through the passages as they stand, one exit at a time,
-// by the command each exit offers: the city has eighty rooms, and a journey says where it goes, not every turning.
+// A Parliament of Books, played by the labels a player sees
+// (doc/adventures/parliament-of-books (archived: docs-compact-2026-12-28)). Steps are the page's own labels, or
+// `go:room`, which walks the shortest way there through the passages as they stand, one exit at a time, by the command
+// each exit offers: the city has eighty rooms, and a journey says where it goes, not every turning.
 export const campaign = 'data/campaigns/parliament-of-books.campaign.json';
 export const C = (id: string) => `calamy__${id}`;
 export class Calamy {

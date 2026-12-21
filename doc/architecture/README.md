@@ -3,7 +3,7 @@
 Written for a builder or an agent new to the code who needs to know where things are, how a command becomes what
 the player sees, and where a change belongs. It is reference: when the code it describes changes, change it in the
 same commit. For what the project promises to keep true, read [CONTRACT.md](../CONTRACT.md); for which check proves
-what, read [verification.md](verification.md); for what is open, read [the register](open-register.md).
+what, read [verification.md](verification.md); for what is open, read [the registers](registers.md).
 
 ## The four layers
 
@@ -131,4 +131,5 @@ Kept here, because they are maintained or generated:
 - [orsino-coverage.md](orsino-coverage.md) (generated), [orsino-inventory.md](orsino-inventory.md) (generated),
   [capability-audit.md](capability-audit.md) and [orsino-semantics.md](orsino-semantics.md): what of Orsino and the
   SRD Kyr represents.
-- [open-register.md](open-register.md): every open row.
+- [record.md](record.md): every row no longer live, one line each (registers.md: the buglist and the feature files
+  hold the live ones).

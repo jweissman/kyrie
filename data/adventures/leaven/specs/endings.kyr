@@ -1,5 +1,5 @@
 // The Mild Intention's endings, by what the crossing came to; and what integration mended
-// (doc/adventures/leaven/friction.md), played as the crossing is.
+// (doc/adventures/leaven/friction.md (archived: docs-compact-2026-12-28)), played as the crossing is.
 Module leaven_endings "The Mild Intention, its endings" {
   Spec toll_road "the toll road, thirty coin and Holin goes, and the Mother reaches Corsey without a pot to follow: Corsey Rises"
     seed journey from arrive, hire, supplies, board, ear, stove, legOne, legTwo, feed, furl {

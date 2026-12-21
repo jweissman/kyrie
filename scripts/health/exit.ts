@@ -297,7 +297,7 @@ export class MissionExit {
   }
   // What cold play found, filed (BRIEF.md §11.7: "objective discoveries turn into cheap tests"): the register's rows
   // whose source is a cold round, closed (each on its proving spec) or live, and those live at P0 or P1.
-  static readonly coldly = /\bcold[- ](play|round|agent|reader)|cold-\d|\bcold plays?\b/i;
+  static readonly coldly = ColdPlay.coldly;
   static found(rows: Row[]): { filed: number; closed: number; high: string[] } {
     const filed = rows.filter(r => !r.wanted && this.coldly.test(r.what));
     const live = filed.filter(r => PlanningViews.live(r));

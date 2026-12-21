@@ -1,4 +1,4 @@
-// What integration mended in A Face for the Whale (doc/adventures/whaleface/friction.md).
+// What integration mended in A Face for the Whale (doc/adventures/whaleface/friction.md (archived: docs-compact-2026-12-28)).
 Module whaleface_mended "A Face for the Whale mended at integration" {
   // Talk whose words were all it did teaches or gives what it tells.
   Spec tyre_iron "lends Pellick's tyre-iron when it is asked for" seed whaleface from arrive {

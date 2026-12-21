@@ -51,7 +51,7 @@ Feature: Saving and loading
       migrations and cache-empty restore tests (Stage 5)
     Status: open (29 Nov)
     Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was MT-27
-      (doc/architecture/register-archive.md)
+      (doc/architecture/record.md)
     When: re-heard, 29 Nov
 
   @OR-7740 @P3 @direction

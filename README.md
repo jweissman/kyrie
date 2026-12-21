@@ -34,7 +34,7 @@ branch each time its tests pass, so it is always the latest version.
 | writing adventures and content | [the authoring guide](doc/dev/authoring.md) and [data/README.md](data/README.md) |
 | how the code is organised | [the architecture overview](doc/architecture/README.md) and [the contract](doc/CONTRACT.md) |
 | contributing (people and agents) | [AGENTS.md](AGENTS.md) and [how work is done](doc/dev/workflow.md) |
-| known bugs and open work | [the buglist](doc/architecture/bugs.md) and [the register](doc/architecture/open-register.md) |
+| known bugs and open work | [the buglist](doc/architecture/bugs.md), the feature files' wanted scenarios ([the registers](doc/architecture/registers.md)) and [the record](doc/architecture/record.md) of rows closed |
 | everything else | [the full documentation index](doc/README.md) |
 
 ## Running it locally

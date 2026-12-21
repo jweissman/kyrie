@@ -9,10 +9,10 @@ import { ModuleWriter, type Change } from 'kyr-lang';
 import { GeneratedWorld } from './support/generated';
 import { Played } from './support/played';
 
-// Wapshott's Peregrine Circus (doc/adventures/wapshotts-circus): played by the labels a player sees over a host of
-// three small towns (test/fixtures/circus), and once in a generated country, where every first country keeps it.
-// The wagons come into the fair town (Ashby Lowe) at two on the first day, play three nights, strike at six on the
-// fourth morning for Burl, then Cotter's Cross, and are back at Ashby on the tenth.
+// Wapshott's Peregrine Circus (doc/adventures/wapshotts-circus (archived: docs-compact-2026-12-28)): played by the
+// labels a player sees over a host of three small towns (test/fixtures/circus), and once in a generated country, where
+// every first country keeps it. The wagons come into the fair town (Ashby Lowe) at two on the first day, play three
+// nights, strike at six on the fourth morning for Burl, then Cotter's Cross, and are back at Ashby on the tenth.
 const host = 'test/fixtures/circus/circus.campaign.json';
 const c = (id: string) => `circus__${id}`;
 class Circus {

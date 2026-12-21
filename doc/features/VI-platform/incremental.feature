@@ -276,7 +276,7 @@ Feature: Incremental computation
       6.1 ms a turn inclusive, legs included, of Campaign.complete's 50; by the wrapped act attribution 4.1 ms an
       ordinary act and 12.6 a leg. Wanted: refresh called once where several follow one another with nothing written
       between, or its dirty check (Projection.dirty) made cheaper; measured base against branch, with a fresh
-      projection as the oracle | scripts/act-attribution.ts; doc/architecture/open-register.md
+      projection as the oracle | scripts/act-attribution.ts; doc/architecture/open-register.md (archived: docs-compact-2026-12-28)
     Status: open (25 Nov)
     When: M22-beta, Instruments
 
@@ -803,7 +803,7 @@ Feature: Incremental computation
       and the 541 still regroundings to the same operators (at(·, here) and ownedItem(·, member) touched, 23%), which
       only a join-level delta (the written tuple pushed through the schema's other conditions) would hold. Still turn
       untouched: 81.2 ms p50 (one walk), Presence.here 1.41 ms and the legal actions 8.68 ms a still turn (1.8 asks)
-      Read for what repeats (19 Dec, perf/stable-parts-2026-12-19.md): the screen, the leaf and the glance differ every
+      Read for what repeats (19 Dec, doc/architecture/perf/stable-parts-2026-12-19.md): the screen, the leaf and the glance differ every
       turn; of the act's path, a perfect key on every repeating part could skip about 14 ms a turn of the screen's and
       the leaf's 55, spread over ten parts none above 4 ms; worth building only the cheap ones (ChoiceGrouping.place 91%
       the same, AimAdvances.of, SkillReading.read, Succession.next: about 8 ms), and the still turn's fall is the work
@@ -817,7 +817,7 @@ Feature: Incremental computation
       Taken back: ActionTime.passage kept (796 -> 225 questions, no time saved); the join delta (GroundingDelta, a
       written fact pushed through the precondition's other conditions: 1,063 of 2,315 groundings not held pushed
       through, none differing under ReadsOracle, at 0.125 ms each against a regrounding's 0.158, so the legal actions
-      7.4 -> 8.1-8.7 ms a still turn: slower). perf/stable-parts-2026-12-19.md, the last two sections
+      7.4 -> 8.1-8.7 ms a still turn: slower). doc/architecture/perf/stable-parts-2026-12-19.md, the last two sections
     Status: open (14 Dec)
     When: M22-beta, Instruments
 
@@ -844,7 +844,7 @@ Feature: Incremental computation
       CampaignReading.of is asked once or a small constant number of times a command, the rows, screen, leaf and trace
       are the same (the oracle kept), no new mutable ownership, and the still turn falls measurably
       (scripts/performance/still-turns.ts) | asks/2026-12-17-architecture-review-4.md
-      Amended by the lead, 18 December (perf/spikes-2026-12-15.md, "The still turn's asks counted"): the forty asks
+      Amended by the lead, 18 December (doc/architecture/perf/spikes-2026-12-15.md, "The still turn's asks counted"): the forty asks
       are kept readings found again, about 2 ms of a still turn, and the screen, leaf and perceiving are each worked out
       once already; so the still turn is held not slower, and its fall is OR-8596's (dependency nodes), not this row's
     Status: open (17 Dec)

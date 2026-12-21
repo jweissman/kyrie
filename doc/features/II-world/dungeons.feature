@@ -253,8 +253,8 @@ Feature: Dungeons and sites
     When: M22-beta, World
 
   @OR-1640 @P3 @requirement
-  Scenario: The Pitch of the Glass's thin parts (doc/adventures/pitchpass/friction.md)
-    Wanted: The Pitch of the Glass's thin parts (doc/adventures/pitchpass/friction.md): no beat reads the company's
+  Scenario: The Pitch of the Glass's thin parts (doc/adventures/pitchpass/friction.md (archived: docs-compact-2026-12-28))
+    Wanted: The Pitch of the Glass's thin parts (doc/adventures/pitchpass/friction.md (archived: docs-compact-2026-12-28)): no beat reads the company's
       calling (a musician who hears the glass's note without Nesta, a ranger who reads the fog); the eleven mules are
       prose (Alidade in two lines, Gnomon one passage); Lathe never pursues, his consequence one fate line and an
       ending; the chord is told, never heard; the dawn on the Saddle comes only of the camp's wait; the reach tool
@@ -265,7 +265,7 @@ Feature: Dungeons and sites
       never be set, and it is drawn with the site; a company over the Cut had no way back down the Stair (a softlock
       once the ending lets the world go on), and the Cut is a way on foot once the train is over, the train waiting on
       the far side; seven talks whose words were all they did teach what they tell, and Lathe's offer, refused, is
-      read at the Shelf | doc/adventures/pitchpass/friction.md (adventure/the-glass-mule-train, 83c929081), integrated
+      read at the Shelf | doc/adventures/pitchpass/friction.md (archived: docs-compact-2026-12-28) (adventure/the-glass-mule-train, 83c929081), integrated
       27 November
     Status: open (27 Nov)
     How: its author's thin parts, kept whole; the mends held by test/pitchpass (16) and test/pitchpass-placed
@@ -306,7 +306,7 @@ Feature: Dungeons and sites
     Wanted: One permanent sense is not an instrument portfolio (ES-F16): the counting glass earns structural sense and
       the orrery Astronomy; a second glass gives no second faculty, and the twelve constellation drawings cannot
       honestly yield a three-dimensional orrery or an eclipse forecast | the Empty Seat branch's friction log, 27 Nov
-      (data/goings-on/theemptyseat/MATHEMATICAL-WORLD.md)
+      (data/goings-on/theemptyseat/MATHEMATICAL-WORLD.md (archived: docs-compact-2026-12-28))
     Status: open (27 Nov). Wanted
     How: one distinct second instrument with a new perception and a reason to revisit an old place; a forecast only
       once a world model supports it
@@ -328,7 +328,7 @@ Feature: Dungeons and sites
   @OR-401 @P3 @requirement
   Scenario: The Weather Drove's east_fires, fires_sniff and letter_obs were never seen by reach (signs…
     Wanted: The Weather Drove's east_fires, fires_sniff and letter_obs were never seen by reach (signs that want the
-      ridge before the fires go out): unverified in play | doc/adventures/weatherdrove/friction.md
+      ridge before the fires go out): unverified in play | doc/adventures/weatherdrove/friction.md (archived: docs-compact-2026-12-28)
       (adventure/rain-drove, 827aeebcc), 24 Nov
     Status: open (24 Nov)
     When: M22-beta, adventures
@@ -339,13 +339,13 @@ Feature: Dungeons and sites
       about five hours, Imke found early), and its soldiers are scenery but for four; its author verified the journeys
       headless and did not look at it in the browser; the ladle's telling teaches only what it is (integration, 24
       Nov), where it could be what brings Imke to the Captain's table, the author's to weigh |
-      doc/adventures/leaving/friction.md
+      doc/adventures/leaving/friction.md (archived: docs-compact-2026-12-28)
     Status: open (24 Nov)
     When: M22-beta, World
 
   @OR-672 @P3 @requirement
-  Scenario: The Going Bank's thin parts (doc/adventures/the-going-bank/friction.md)
-    Wanted: The Going Bank's thin parts (doc/adventures/the-going-bank/friction.md): Ketter's choice is one question
+  Scenario: The Going Bank's thin parts (doc/adventures/the-going-bank/friction.md (archived: docs-compact-2026-12-28))
+    Wanted: The Going Bank's thin parts (doc/adventures/the-going-bank/friction.md (archived: docs-compact-2026-12-28)): Ketter's choice is one question
       to Osbel, and the folk the endings name (old Moll, the Pettifers' twins) are never met; the kite east at dusk is
       a one-way flight with no ending of its own for Bettony; a ranger's pack holds rope already, so the hand-line is
       not scarce for one; only the ranger was walked, the thief's, bard's and cleric's voices written and not played;
@@ -355,7 +355,7 @@ Feature: Dungeons and sites
       carries the folk, the Gape, the voices and the endings: test/goingbank-placed walks to it); twelve topics whose
       words were all they did each teach what they tell (test/small/inert-acts), Bettony's winds now what her kite
       waits on and Varnish's plan for the pins what asking him to the wall waits on (test/goingbank) |
-      doc/adventures/the-going-bank/friction.md
+      doc/adventures/the-going-bank/friction.md (archived: docs-compact-2026-12-28)
     Status: open (25 Nov)
     When: M22-beta, World
 

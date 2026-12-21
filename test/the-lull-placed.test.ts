@@ -3,9 +3,9 @@ import { Journey } from '../src/session/journey';
 import { Countries } from '../src/world/countries';
 import { ProvincePlay } from './support/province-play';
 
-// The Lull in a generated world (doc/adventures/the-lull), a province of the first country (Gate B:
-// one country, every adventure in it): an ordinary wanderer hears of the Lull from whoever keeps travellers in a town
-// of the country, walks the road to its way in, and comes to the march road at Sixways.
+// The Lull in a generated world (doc/adventures/the-lull (archived: docs-compact-2026-12-28)), a province of the first
+// country (Gate B: one country, every adventure in it): an ordinary wanderer hears of the Lull from whoever keeps
+// travellers in a town of the country, walks the road to its way in, and comes to the march road at Sixways.
 describe('The Lull in the world', () => {
   it('is a province of every first country, its way in on the country\'s own land', () => {
     expect(Countries.provinces.some(c => c.id === 'lull')).toBe(true);

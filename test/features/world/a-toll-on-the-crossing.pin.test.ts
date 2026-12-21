@@ -4,11 +4,11 @@ import { Pursuit } from '../../../src/session/pursuit';
 import { GoldBreach } from '../../support/gold-breach';
 
 // A Toll on the Crossing (data/situations/toll; decomposed from The Third Night, data/adventures/wrayford, the toll
-// rising of doc/adventures/shapes-2026-11-28.md): a kit of the library, staged by a town's own Kyr with its town, green
-// and the trader its carriers bring to bound, on the kernel and probing. Its knot played by its words, every path a
-// change the world keeps: struck by talk once the old grant is read; paid off for the year; the post hauled down in the
-// dark; kept for a share of it; and left, the carriers turn back for good. At every move the gold keeps its contract
-// (GoldBreach).
+// rising of doc/adventures/shapes-2026-11-28.md (archived: docs-compact-2026-12-28)): a kit of the library, staged by a
+// town's own Kyr with its town, green and the trader its carriers bring to bound, on the kernel and probing. Its knot
+// played by its words, every path a change the world keeps: struck by talk once the old grant is read; paid off for the
+// year; the post hauled down in the dark; kept for a share of it; and left, the carriers turn back for good. At every
+// move the gold keeps its contract (GoldBreach).
 describe('a toll on the crossing, staged', () => {
   const town = (given = '') => `Module t "A road town" {
   Place road_town "Amble" is settlement at 0, 0.

@@ -1,7 +1,8 @@
 import { Config } from '../ports/config';
 // What went wrong in play and was kept from the player (the owner, 30 November: never let an exception bubble through
-// to the player, or show a literal error in a production build; doc/architecture/rca/2026-11-30-ambiguous-command.md).
-// The counts since the process began, which the census and /health read, never the page:
+// to the player, or show a literal error in a production build;
+// doc/architecture/rca/2026-11-30-ambiguous-command.md (archived: docs-compact-2026-12-28)). The counts since the
+// process began, which the census and /health read, never the page:
 //   collided: offered acts that met another's public id, told apart or offered once (ActionPresentation.apart);
 //   twinned:  one act grounded twice, the same words and bindings, offered once (apart: OR-4701, the sev-0's pair
 //             of one act, which the census had not counted and so no scan or walk could have seen);

@@ -1,11 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { Journey } from '../../src/session/journey';
 
-// Half the Hive (doc/adventures/half-the-hive), played by the labels a player sees from the steps in
-// test/fixtures/half-the-hive. The campaign starts at the drove road at eight in the morning on watch 0; the Calling
-// is at six on the second evening (watch 138); Squire Corve uncorks his flask at dawn on the fourth day (watch 286);
-// the Mother goes, at the latest, between ten and one that day; the book closes at eight on the evening of the
-// second day after she goes.
+// Half the Hive (doc/adventures/half-the-hive (archived: docs-compact-2026-12-28)), played by the labels a player sees
+// from the steps in test/fixtures/half-the-hive. The campaign starts at the drove road at eight in the morning on watch
+// 0; the Calling is at six on the second evening (watch 138); Squire Corve uncorks his flask at dawn on the fourth day
+// (watch 286); the Mother goes, at the latest, between ten and one that day; the book closes at eight on the evening of
+// the second day after she goes.
 export const alone = 'data/campaigns/half-the-hive.campaign.json';
 export const build = (name: string) => `test/fixtures/half-the-hive/${name}.campaign.json`;
 export const steps = (...names: string[]): string[] => names.flatMap(name => {

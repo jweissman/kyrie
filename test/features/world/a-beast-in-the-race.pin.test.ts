@@ -4,10 +4,10 @@ import { Pursuit } from '../../../src/session/pursuit';
 import { GoldBreach } from '../../support/gold-breach';
 
 // A Beast in the Race (data/situations/stranded; decomposed from The Calf in the Tail-Race, data/adventures/tailrace,
-// the Whale Out of Place of doc/adventures/shapes-2026-11-28.md): a kit of the library, staged by a town's own Kyr with
-// its town and green bound, on the kernel alone. Its knot played by its words, every path a change the world keeps:
-// floated out by the sluice once fed; talked free of the reeve; bought free of him; given up to him; and left, taken
-// by him or starved. At every move the gold keeps its contract (GoldBreach).
+// the Whale Out of Place of doc/adventures/shapes-2026-11-28.md (archived: docs-compact-2026-12-28)): a kit of the
+// library, staged by a town's own Kyr with its town and green bound, on the kernel alone. Its knot played by its words,
+// every path a change the world keeps: floated out by the sluice once fed; talked free of the reeve; bought free of
+// him; given up to him; and left, taken by him or starved. At every move the gold keeps its contract (GoldBreach).
 describe('a beast in the race, staged', () => {
   const town = (given = '') => `Module t "A mill town" {
   Place mill_town "Pendle" is settlement at 0, 0.

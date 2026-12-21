@@ -77,7 +77,7 @@ Feature: Generation and tables
   @KX-04 @P2 @direction
   Scenario: Kyr expressivity, what the lodestar experiment recorded for later (split from KX-01, 20 November
     Wanted: Kyr expressivity, what the lodestar experiment recorded for later (split from KX-01, 20 November;
-      doc/architecture/reviews/kyr-authorability-2026-11-19.md §3): the item categories closed, a new category (an
+      doc/architecture/reviews/kyr-authorability-2026-11-19.md (archived: docs-compact-2026-12-28) §3): the item categories closed, a new category (an
       instrument with its own trade and slot behaviour) needing TypeScript (F2); Deem fills only slots declared ahead
       and cannot create instances, unbounded generation being the .kyrt route in TypeScript (F3); no unshipped home in
       data/ for an experiment or a third-party module, everything under data/ the page's bundle (F5); placing a kind
@@ -138,7 +138,7 @@ Feature: Generation and tables
   Scenario: A Deem table of sounds and voices (hums, strikes, the words for pitch) so that craft prose is…
     Wanted: A Deem table of sounds and voices (hums, strikes, the words for pitch) so that craft prose is not written
       afresh by every author (The Eel Bell's founder reads a bell by ear) | The Eel Bell's friction
-      (doc/adventures/the-eel-bell/friction.md, adventure/the-eel-bell, 23 November), checked against main by the
+      (doc/adventures/the-eel-bell/friction.md (archived: docs-compact-2026-12-28), adventure/the-eel-bell, 23 November), checked against main by the
       lead, 24 November
     Status: open (24 Nov)
     How: direction
@@ -152,7 +152,7 @@ Feature: Generation and tables
       which is for the golden walk's migration (OR-186) to take in one go; the eleventh hour's refrain never felt at
       the rope; no re-melt after a bad pour; tuning a narrow three-choice loop; the ringers said to come, never
       standing in the loft; the inscription never spoken; the tide's dusk relative to arrival. Not yet played by
-      anyone but its author's journeys | The Eel Bell's friction (doc/adventures/the-eel-bell/friction.md,
+      anyone but its author's journeys | The Eel Bell's friction (doc/adventures/the-eel-bell/friction.md (archived: docs-compact-2026-12-28),
       adventure/the-eel-bell, 23 November), checked against main by the lead, 24 November
     Status: open (24 Nov)
     How: the adventure on main, its journeys green (test/eelbell, 12)
@@ -168,7 +168,7 @@ Feature: Generation and tables
       Hazard bound to a place on a deck (the crust is a rule asserting `strikes`); `Result … when` shown in the guide
       for an act, not only for rolls in text. Its `heard aboard` was already Kyr, unfound: a rule `heard within` the
       ship's site (applied at integration to the voyage's twelve rules; the guide's anchors section), so the guide's
-      index should lead an author asking for it there | doc/adventures/wetdrusilla/friction.md
+      index should lead an author asking for it there | doc/adventures/wetdrusilla/friction.md (archived: docs-compact-2026-12-28)
     Status: open (26 Nov)
     How: direction
     When: M22-beta, Instruments
@@ -183,7 +183,7 @@ Feature: Generation and tables
       message shown only until it holds; weight that halves the company's pace said before it eats a window (a cask
       and a crock ate a three-hour calm); Manners a closed list (no "brave"); an ending's aftermath lines keyed to
       relations and told with it, rather than each an unanchored rule (AU-24); a Deem table for "what the barbel takes
-      tonight" that a world could reuse (AU-10) | doc/adventures/over-exall/friction.md
+      tonight" that a world could reuse (AU-10) | doc/adventures/over-exall/friction.md (archived: docs-compact-2026-12-28)
     Status: open (26 Nov)
     How: direction
     When: M22-beta, Instruments
@@ -200,7 +200,7 @@ Feature: Generation and tables
       keeper's stops (AU-10); the reach tool's greedy player spending a ration where a mule bars the road; `verify`
       counting the endings its journeys reach (OR-781's). Checked on main, 27 Nov: the shared rules' `shelf` and
       `shut` are said by `kyrie names` (AU-35); a journey step is a pattern, so `$` ends it, and one that matches two
-      rows is kept as ambiguous and refused in strict mode | doc/adventures/pitchpass/friction.md
+      rows is kept as ambiguous and refused in strict mode | doc/adventures/pitchpass/friction.md (archived: docs-compact-2026-12-28)
       (adventure/the-glass-mule-train), integrated 27 November
     Status: open (27 Nov)
     How: direction
@@ -211,18 +211,18 @@ Feature: Generation and tables
     Wanted: The Weather Drove's proposals for Kyr and Deem: a Chorus (several named people each giving a part, one act
       to invoke it); fates as an ending's conditions, not a hand-chained ladder of rules; a journey clock's label
       ('dusk of day 3') and a `hold until` step; a Deem table of drove-songs, so a call's third part differs by seed |
-      doc/adventures/weatherdrove/friction.md (adventure/rain-drove, 827aeebcc), 24 Nov
+      doc/adventures/weatherdrove/friction.md (archived: docs-compact-2026-12-28) (adventure/rain-drove, 827aeebcc), 24 Nov
     Status: open (24 Nov)
     When: M22-beta, adventures
 
   @OR-421 @P3 @direction
-  Scenario: The Leaving Supper's Kyr and Deem proposals (doc/adventures/leaving/friction.md), with the…
-    Wanted: The Leaving Supper's Kyr and Deem proposals (doc/adventures/leaving/friction.md), with the Weather Drove's
+  Scenario: The Leaving Supper's Kyr and Deem proposals (doc/adventures/leaving/friction.md (archived: docs-compact-2026-12-28)), with the…
+    Wanted: The Leaving Supper's Kyr and Deem proposals (doc/adventures/leaving/friction.md (archived: docs-compact-2026-12-28)), with the Weather Drove's
       (OR-405): a slot choice of kinds with right and wrong marked (eight actions and eight observations stood for one
       slot); a `when` on an effect within an action (right and wrong split into paired actions); a topic's replies
       branching by `when` (six taste topics for one); an ending's epilogue reading the player's choices, and fates
       ordered by declaration not by luck; a per-play Deem draw, not only at install |
-      doc/adventures/leaving/friction.md
+      doc/adventures/leaving/friction.md (archived: docs-compact-2026-12-28)
     Status: open (24 Nov)
     How: direction
     When: M22-beta, authoring
@@ -238,7 +238,7 @@ Feature: Generation and tables
       standalone campaign's clock counted from midnight where a placed one counts from its first morning (ClockShift),
       so a rule for day 2 reads a little differently in the two. Seen again: OR-402 (four names the shared rules own),
       OR-403 and AU-59 (endings heard everywhere), AU-33 (not placed: placed at integration) |
-      doc/adventures/windfall/friction.md
+      doc/adventures/windfall/friction.md (archived: docs-compact-2026-12-28)
     Status: open (25 Nov)
     How: direction
     When: M22-beta, Instruments
@@ -253,7 +253,7 @@ Feature: Generation and tables
       offered a ranger nothing with no word of which callings carry it; a Deem table of folk who will not leave, so
       that a village's choice names its people; `bin/kyrie names` checking one name at a time, where a draw of free
       surnames would help (AU-21's kin). Seen again: OR-403 and AU-59 (endings, chapters and fates heard everywhere),
-      AU-23 (no screen to look at), AU-33 (placed at integration) | doc/adventures/the-going-bank/friction.md
+      AU-23 (no screen to look at), AU-33 (placed at integration) | doc/adventures/the-going-bank/friction.md (archived: docs-compact-2026-12-28)
     Status: open (25 Nov)
     How: direction
     When: M22-beta, Instruments
@@ -270,7 +270,7 @@ Feature: Generation and tables
       authored adventure to draw one of N lines per visit; `verify` playing named journeys and marking each ending
       reached by a test. Seen again: Fair Weather's 5 (the tide as `hour + 24 - lag`, its lag stepped by hand; a
       declared Cycle with named phases, usable in `opening when`), AU-59 (endings heard everywhere, six listed), AU-23
-      (no screen to look at), AU-33 (placed at integration) | doc/adventures/tailrace/friction.md
+      (no screen to look at), AU-33 (placed at integration) | doc/adventures/tailrace/friction.md (archived: docs-compact-2026-12-28)
     Status: open (25 Nov)
     How: direction
     When: M22-beta, Instruments
@@ -341,7 +341,7 @@ Feature: Generation and tables
       into the assembly ledger, so a situation binds a resident rather than duplicating one (R37, R38, R85)
     Status: open (29 Nov)
     Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was MT-07
-      (doc/architecture/register-archive.md)
+      (doc/architecture/record.md)
     When: re-heard, 29 Nov
 
   @OR-4141 @P3 @direction
@@ -352,7 +352,7 @@ Feature: Generation and tables
       moves a crowd (wdTownUp) with no ending or act reading where it was put; module-local Deem tables for the
       hour's grey by day and the panels' titles (AU-10); `Says … again` for a topic that repeats unconditionally.
       Checked on main, 29 Nov: a Thing's state named as a place is now refused saying the name names two things, and
-      where; `Journey.seen()` is a string by design (the told text joined) | doc/adventures/woadsel/friction.md
+      where; `Journey.seen()` is a string by design (the told text joined) | doc/adventures/woadsel/friction.md (archived: docs-compact-2026-12-28)
       (adventure/woadsel), integrated 29 November
     Status: open (29 Nov)
     How: direction
@@ -367,7 +367,7 @@ Feature: Generation and tables
       shared Deem table for every adventure with a clock (AU-10); a journey step refused after play has stopped naming
       the ending that stopped it (checked on main: "No way on by …" says nothing of it, met again integrating Woadsel).
       Checked on main: `at` is a room's and `within` a settlement's (the author's `at(party, selve)`), and reserved
-      words as state names are refused with a good message | doc/adventures/seventhdark/friction.md
+      words as state names are refused with a good message | doc/adventures/seventhdark/friction.md (archived: docs-compact-2026-12-28)
       (adventure/seventh-dark), integrated 29 November
     Status: open (29 Nov)
     How: direction
@@ -381,7 +381,7 @@ Feature: Generation and tables
       lost); words varied by who is aboard without a rule for each combination; a named repeating clock ("the
       Turning") in place of watch numbers in queries; endings and fates anchored, so `verify` stops listing them as
       heard everywhere; a Deem draw per visit, not only at install (AU-10); `verify` marking the endings its journeys
-      reach (OR-781's) | doc/adventures/sennow/friction.md (adventure/looking-water), integrated 29 November
+      reach (OR-781's) | doc/adventures/sennow/friction.md (archived: docs-compact-2026-12-28) (adventure/looking-water), integrated 29 November
     Status: open (29 Nov)
     How: direction
     When: M22-beta, Instruments
@@ -393,7 +393,7 @@ Feature: Generation and tables
       answer need not live in a rule over measures; anchors for an Ending and a Chapter (their "heard everywhere"
       advice, checked on main: still given); a construct for the fate rules before an Ending (`accounting()` copied by
       hand); a compile error saying `as sign` comes before `when` in an Observe; a scenery hint for a scarp and an
-      orchard | doc/adventures/ombry/friction.md (adventure/ombry-late-moths), integrated 29 November
+      orchard | doc/adventures/ombry/friction.md (archived: docs-compact-2026-12-28) (adventure/ombry-late-moths), integrated 29 November
     Status: open (29 Nov)
     How: direction
     When: M22-beta, Instruments
@@ -405,7 +405,7 @@ Feature: Generation and tables
       (`fateTold(deck)`); a Wonder held back until it holds (`Wonder … when`), so that the singing is not described
       at the quay; words that vary by an action's outcome without two acts of one label (checked on main, 1 Dec: `If`
       in an act's effects is written now, its Result still one); odds for a fight begun by `Bring`; a Role's article
-      learned only by running it | doc/adventures/leaven/friction.md (adventure/leaven), integrated 1 December
+      learned only by running it | doc/adventures/leaven/friction.md (archived: docs-compact-2026-12-28) (adventure/leaven), integrated 1 December
     Status: open (1 Dec)
     How: direction
     When: M22-beta, Instruments
@@ -418,7 +418,7 @@ Feature: Generation and tables
       assertion for a scalar measure (`masqueLine()` cannot be read from the harness); an ending told over turns
       (`Ending … after N`); a Deem template for a repeated frame with a varying last line (the masque's five couplets);
       a slipway or lamp stair in a one-level site linted as needing a level (`incline`, `stair`) |
-      doc/adventures/dryfleet/friction.md (adventure/dryfleet), integrated 1 December
+      doc/adventures/dryfleet/friction.md (archived: docs-compact-2026-12-28) (adventure/dryfleet), integrated 1 December
     Status: open (1 Dec)
     How: direction
     When: M22-beta, Instruments
@@ -431,7 +431,7 @@ Feature: Generation and tables
       module-local Deem table of lines drawn by seed into an Observe (eighteen rules for its stray voices); a lint for a
       topic reachable only by hearing a rule that repeats; a Route paused while following, built in. Seen again: OR-403
       and AU-59 (heard everywhere), AU-04's schedules and OR-673's Clock (returns at fixed watches) |
-      doc/adventures/rejoinder/friction.md (adventure/rejoinder), integrated 1 December
+      doc/adventures/rejoinder/friction.md (archived: docs-compact-2026-12-28) (adventure/rejoinder), integrated 1 December
     Status: open (1 Dec)
     How: direction
     When: M22-beta, Instruments
@@ -445,7 +445,7 @@ Feature: Generation and tables
       are authored (`Wait until nine`); a module-level Table drawn by seed and keyed by identity, what was drawn said in
       the journal; a Vigil form (a held posture with beats, a difficulty and an outcome per door); an Ending's telling
       anchored. Seen again: OR-403 and AU-59 (heard everywhere), OR-5702 (an ending told over turns) |
-      doc/adventures/stillhours/friction.md (adventure/standing-wood), integrated 1 December
+      doc/adventures/stillhours/friction.md (archived: docs-compact-2026-12-28) (adventure/standing-wood), integrated 1 December
     Status: open (1 Dec)
     How: direction
     When: M22-beta, Instruments
@@ -457,7 +457,7 @@ Feature: Generation and tables
       Foot"); a Deem table keyed by a stable id for vignettes, usable from an act's Result; a lint for a step pattern
       that matches a topic's label as a substring of a way's; a place's Observe replaced by a state's line without
       `instead of`; `Give … to actor` in a Rule, and `Resolve drop` taking a kind. Seen again: OR-5708 (a module Table),
-      OR-403 and AU-59 (heard everywhere) | doc/adventures/winnard/friction.md (adventure/winnard-fair), integrated 1
+      OR-403 and AU-59 (heard everywhere) | doc/adventures/winnard/friction.md (archived: docs-compact-2026-12-28) (adventure/winnard-fair), integrated 1
       December
     Status: open (1 Dec)
     How: direction
@@ -471,7 +471,7 @@ Feature: Generation and tables
       utterance (a call and its answer) as one form, not two rules and two acts; `Initially Assert state(...)` in a
       Thing refused with no word in the guide that the first State is the default; a `Rule … once says` anchored to a
       place. Seen again: OR-403 and AU-59 (heard everywhere, endings included), AU-04's schedules and OR-673's Clock;
-      the Wonder drawn on the page, which it asked for, is drawn (violet) | doc/adventures/latethunder/friction.md
+      the Wonder drawn on the page, which it asked for, is drawn (violet) | doc/adventures/latethunder/friction.md (archived: docs-compact-2026-12-28)
       (adventure/late-thunder), integrated 1 December
     Status: open (1 Dec)
     How: direction
@@ -485,7 +485,7 @@ Feature: Generation and tables
       after the tick's rules (a rule's own change was not seen by an ending in its tick); a table for what stands in
       the way this time, with its foreshadowing and answers in one place; an `Observe … teaches` the room's text is
       built from (told twice on arrival); `near` and `within` for a site's rooms said in the guide |
-      doc/adventures/ridgerace/friction.md (adventure/ridgerace), integrated 1 December
+      doc/adventures/ridgerace/friction.md (archived: docs-compact-2026-12-28) (adventure/ridgerace), integrated 1 December
     Status: open (1 Dec)
     How: direction
     When: M22-beta, Instruments
@@ -499,7 +499,7 @@ Feature: Generation and tables
       a test searched seeds by hand; one list of the reserved names, met one at a time by the compiler; a lint for a
       `Joins` text with a shared name; and, met at integration, the spec dialect reading `rope` as the catalog's kind
       before the module's room (`at(party, rope)` failed while the company stood at lowlight__rope) |
-      doc/adventures/lowlight/friction.md (adventure/lowlight), integrated 1 December
+      doc/adventures/lowlight/friction.md (archived: docs-compact-2026-12-28) (adventure/lowlight), integrated 1 December
     Status: open (1 Dec)
     How: direction
     When: M22-beta, Instruments
@@ -559,7 +559,7 @@ Feature: Generation and tables
       that TypeScript expands into things (the owner, 4 December: "Templates should generate the objects they are
       concerned with"). `possessions` does now; still not: `settlement` names its four townsfolk as strings, each
       made a person by src/world/region-peoples.ts and settlement-writer.ts; `gemstone` leaves its name and worth to
-      src/world/deep/stones.ts:39-50 | the Deem clearing-house, 4 December (doc/architecture/audits/deem-content-2026-12-04.md)
+      src/world/deep/stones.ts:39-50 | the Deem clearing-house, 4 December (doc/architecture/audits/deem-content-2026-12-04.md (archived: docs-compact-2026-12-28))
     Status: open (4 Dec)
     How: settlement's roles as `gen(person, {role})`, gemstone's name and worth as derived fields; each lands with one
       re-pin of the kept traces it moves; acceptance: the workbench's sample of a settlement shows whole people
@@ -571,7 +571,7 @@ Feature: Generation and tables
       settlement / site → deep → person / things, each level absorbing the TypeScript that composes it today (persons:
       town-natures, region-peoples, story-people; settlement: livelihoods, founding, general-stores; deep:
       deep-purposes, deep-pacing, deep-rooms, stones; region: region-books, region-faith, compose/*; world: world-grid,
-      world-shape, strategic-atlas, frontier). deem.run.json's `person` is only the CLI's default target, not a root | the Deem clearing-house, 4 December (doc/architecture/audits/deem-content-2026-12-04.md)
+      world-shape, strategic-atlas, frontier). deem.run.json's `person` is only the CLI's default target, not a root | the Deem clearing-house, 4 December (doc/architecture/audits/deem-content-2026-12-04.md (archived: docs-compact-2026-12-28))
     Status: open (4 Dec)
     How: in the audit's order: person (OR-7437), settlement's people (OR-7430), deep levels, region, world last; each
       step a commit that keeps the draws it can and re-pins where it cannot
@@ -582,7 +582,7 @@ Feature: Generation and tables
     Wanted: The `region` template draws a wonder no one reads (src/world/region-writer.ts:91 only types it) and three
       sites that the history's works replace (src/world/world-assembler.ts:263); the `settlement` template draws a
       size, trade and merchant that Livelihoods overrides (src/world/livelihoods.ts:18, 41-44). The `wonder` template,
-      wonderKind and wonderDescription deleted, the sites and trade drawn where they are kept | the Deem clearing-house, 4 December (doc/architecture/audits/deem-content-2026-12-04.md)
+      wonderKind and wonderDescription deleted, the sites and trade drawn where they are kept | the Deem clearing-house, 4 December (doc/architecture/audits/deem-content-2026-12-04.md (archived: docs-compact-2026-12-28))
     Status: open (4 Dec)
     How: removing a draw moves every later draw of the region (its name among them): one commit, every kept trace
       re-pinned, the world gate's bands read before and after
@@ -593,7 +593,7 @@ Feature: Generation and tables
     Wanted: placeFeature, placeAffix, regionAffix, innAdjective, innObject and townsfolkName give a word and what it
       means or bears: a ford, a burnt hill, an inn known for its sign's thing, a name's meaning, so that a place's or a
       person's name is something the world and the conversation can attach to (an aspect, a secondary meaning) and
-      not a list of words | the Deem clearing-house, 4 December (doc/architecture/audits/deem-content-2026-12-04.md)
+      not a list of words | the Deem clearing-house, 4 December (doc/architecture/audits/deem-content-2026-12-04.md (archived: docs-compact-2026-12-28))
     Status: open (4 Dec)
     How: rows widened to objects in place, order and weights kept so no draw moves; one reader first (a place's
       meaning said when it is asked about)
@@ -603,7 +603,7 @@ Feature: Generation and tables
   Scenario: Lookups that no one rolls on kept as plain data
     Wanted: Tables of one entry a group, or never rolled, moved out of Deem's setting into plain data: musicBassVoice,
       musicOctave, musicLevel and musicThird (one per mood), folkWord, personaTier, seasonLine, skyAt, tradeMerchant
-      (its first entry taken) and merchantType (a catalog of shops) | the Deem clearing-house, 4 December (doc/architecture/audits/deem-content-2026-12-04.md)
+      (its first entry taken) and merchantType (a catalog of shops) | the Deem clearing-house, 4 December (doc/architecture/audits/deem-content-2026-12-04.md (archived: docs-compact-2026-12-28))
     Status: open (4 Dec)
     How: housekeeping; draws unchanged where TS reads them by key
     When: M22-beta, Instruments
@@ -611,7 +611,7 @@ Feature: Generation and tables
   @OR-7440 @P2 @requirement
   Scenario: Forenames drawn by a Markov chain in Deem's character template
     Wanted: `creature_name` draws from 43 forenames in 5 groups; AGENTS.md has names drawn by Markov chain in Deem's
-      character template, as tongue-names.json's NameChain already draws a tongue's names | the Deem clearing-house, 4 December (doc/architecture/audits/deem-content-2026-12-04.md)
+      character template, as tongue-names.json's NameChain already draws a tongue's names | the Deem clearing-house, 4 December (doc/architecture/audits/deem-content-2026-12-04.md (archived: docs-compact-2026-12-28))
     Status: open (4 Dec)
     How: a chain trained on townsfolkName's 467 by people, drawn under the creature's key
     When: M22-beta, World

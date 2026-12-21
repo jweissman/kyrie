@@ -125,9 +125,12 @@ export class FeatureMap {
     return by[0];
   }
   static mark(state: PinState): string { return state === 'met' ? '✓' : state === 'missing' ? '✗' : '○'; }
+  // Its words to n characters, cut at a word; an archived document's note (scripts/doc-archive.ts) kept whole with its
+  // path, or cut with it.
   static short(text: string, n = 120): string {
-    const one = text.replace(/\s+/g, ' ').trim();
-    return one.length > n ? `${one.slice(0, n - 1).replace(/\s+\S*$/, '')}…` : one;
+    const one = text.replace(/\s+/g, ' ').trim().replace(/ \(archived: (docs-[\w-]+\))/g, '\u0001(archived:\u0001$1');
+    const cut = one.length > n ? `${one.slice(0, n - 1).replace(/\s+\S*$/, '')}…` : one;
+    return cut.replaceAll('\u0001', ' ');
   }
   // A pinned behaviour (a describe) and the words of all its pins.
   static behaviours(pins: Pin[]): Behaviour[] {

@@ -1,16 +1,18 @@
 // The documents taken out of the tree and kept at a tag (the owner, 28 December: "purge, prune and archive the docs
 // pretty aggressively, as long as it's definitively outdated and the actual info is captured somewhere"; and again the
-// same day: "even more aggressively retiring older docs"). Each archived path is listed in doc/ARCHIVE.md, under the
-// heading of the tag that holds it, with where its still-true content now lives, and is read at that tag:
-// `git show <tag>:<path>`. A citation of one is written `<path> (archived: <tag>)`, and holds when the manifest lists
-// the path under that tag, a folder of it, or a file under it. The manifest, not the tag, is what is checked: CI's
-// shallow checkouts carry no tags.
+// same day: "even more aggressively retiring older docs"; and again: "I still feel 1m sloc markdown is excessive").
+// Each archived path is listed in doc/ARCHIVE.md, under the heading of the tag that holds it, with where its still-true
+// content now lives, and is read at that tag: `git show <tag>:<path>`. A citation of one is written `<path> (archived:
+// <tag>)`, and holds when the manifest lists the path under that tag, a folder of it, or a file under it. The manifest,
+// not the tag, is what is checked: CI's shallow checkouts carry no tags.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 export class DocArchive {
-  // The tags, oldest first: the history (docs-archive) and the second prune of the same day (docs-prune).
-  static readonly tags = ['docs-archive-2026-12-28', 'docs-prune-2026-12-28'] as const;
+  // The tags, oldest first: the history (docs-archive), the second prune of the same day (docs-prune) and the
+  // compaction that followed it (docs-compact: the register's closed history, the adventures' notes, the cold rounds'
+  // prose, beta's leftover folders and data's working notes).
+  static readonly tags = ['docs-archive-2026-12-28', 'docs-prune-2026-12-28', 'docs-compact-2026-12-28'] as const;
   static readonly tag = DocArchive.tags.at(-1)!;
   static readonly manifest = 'doc/ARCHIVE.md';
   private static listed: Map<string, string[]> | undefined;

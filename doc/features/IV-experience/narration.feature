@@ -225,7 +225,7 @@ Feature: Narration
       fell" disclosure (OR-20), under the owner's rule that nothing unfolds outside a fight
     Status: open (29 Nov)
     Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was OR-138
-      (doc/architecture/register-archive.md)
+      (doc/architecture/record.md)
     When: re-heard, 29 Nov
 
   @OR-4570 @P1 @requirement

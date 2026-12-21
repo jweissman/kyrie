@@ -7,7 +7,8 @@ import type { Journey } from '../src/session/journey';
 // arguments and claims (OR-5873: 5 tests).
 
 // The arcs of A Parliament of Books: Hester Rhule's three ends, the Recall, the Lexicon unchained, the bestiary in the
-// bond, and the night the Awls come to Doble's yard (doc/adventures/parliament-of-books).
+// bond, and the night the Awls come to Doble's yard
+// (doc/adventures/parliament-of-books (archived: docs-compact-2026-12-28)).
 const reached = (j: Journey) => j.campaign.world.related('reached').map(r => r.args[0]);
 const until = async (j: Journey, watch: number) => { try { await j.play(`=${watch}`); } catch (e) {
   if (!reached(j).length) { throw e; } } };

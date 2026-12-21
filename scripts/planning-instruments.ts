@@ -80,10 +80,10 @@ export class PlanningInstruments {
       ...ps.sort((a, b) => a.pri.localeCompare(b.pri)).map(r => `  ${r.id} ${r.pri} ${r.kind}: ${r.what.slice(0, 84)}`),
       'capabilities (capabilities.json):', ...caps.deficiencies.map(d => `  ${d.rank}. ${d.state}: ${d.title.slice(0, 80)}`)];
   }
-  // The record at the last revision of each of the past days that touched it.
+  // The record at the last revision of each of the past days that touched it (the register in full until 28 December).
   static trend(days = 10): string[] {
-    const log = execSync('git log --format="%h %ad" --date=short -- doc/architecture/open-register.md '
-      + 'doc/architecture/bugs.md',
+    const files = [RegisterTickets.legacy[0]!, ...RegisterTickets.files].join(' ');
+    const log = execSync(`git log --format="%h %ad" --date=short -- ${files}`,
       { cwd: RegisterTickets.root }).toString().trim().split('\n').map(l => l.split(' '));
     const seen = new Set<string>();
     const at = log.filter(([, d]) => !seen.has(d!) && !!seen.add(d!)).slice(0, days).reverse();

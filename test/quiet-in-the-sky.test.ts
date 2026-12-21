@@ -4,10 +4,11 @@ import { Journey } from '../src/session/journey';
 // The rest of these tests moved into the adventure's own specs (data/adventures/<id>/specs). Those left here are what
 // the spec dialect cannot yet say: a support's own waits, arguments and claims (OR-5873: 2 tests).
 
-// The Quiet in the Sky (doc/adventures/the-quiet-in-the-sky), played by the labels a player sees from the steps in
-// test/fixtures/quiet-in-the-sky. The company comes up the valley road into Larum at eight on the first morning
-// (watch 0). The story is counted from the first time the company stands in Ysgard; at the first Hour after that (six
-// in the evening) Torold names the Testing for the fourth morning: day 5 when the company goes up on day 1.
+// The Quiet in the Sky (doc/adventures/the-quiet-in-the-sky (archived: docs-compact-2026-12-28)), played by the labels
+// a player sees from the steps in test/fixtures/quiet-in-the-sky. The company comes up the valley road into Larum at
+// eight on the first morning (watch 0). The story is counted from the first time the company stands in Ysgard; at the
+// first Hour after that (six in the evening) Torold names the Testing for the fourth morning: day 5 when the company
+// goes up on day 1.
 const home = 'data/campaigns/the-quiet-in-the-sky.campaign.json';
 const k = (id: string) => `larum__${id}`;
 class Larum {

@@ -9,88 +9,87 @@ count, scripts/corpus-words.ts). The rest of the corpus is situations, kits, gen
   five-expedition life of the world gate follows the first three. — where it is no province.
 - **Entered**: the seeds whose gate life entered it, not read by name: no reading of the world gate at hand that names them (bun run quantity -- --only expeditions keeps one).
 - **Rows**: the live rows of the registers whose words name it (its folder, title or province).
-- **Friction**: doc/adventures/<doc>/friction.md, by its sections. **Cold**: the last cold-play record naming it.
 
-| scenario | words | leads | entered | rows | friction | cold |
-|---|--:|---|---|---|---|---|
-| book-of-faces (The Book of Faces) | 203,669 | 53/33/11 | — | 3: OR-235 OR-2200 OR-230 |  |  |
-| gosses-company (Gosse's Company) | 86,006 | 49/24/16 | — | 3: OR-7259 OR-2261 OR-2590 | gosses-company (26) |  |
-| quittance (Quittance) | 83,581 | 27/40/35 | — | 5: OR-7237 OR-2590 OR-1113 OR-6507 … | quittance (5) |  |
-| goings-on/circus (Wapshott's Peregrine Circus) | 72,762 | — | — | 1: PP-06 | wapshotts-circus (8) |  |
-| the-grand-tour (The Grand Tour) | 54,715 | 8/34/32 | — | 5: OR-7227 OR-9590 OR-1339 OR-1340 … | the-grand-tour (8) |  |
-| low-water (Low Water) | 51,996 | 19/8/52 | — | 9: OR-7235 OR-2820 OR-8052 OR-8672 … | low-water (15) |  |
-| parliament-of-books (A Parliament of Books) | 46,193 | 5/30/22 | — | 6: OR-7250 OR-9588 OR-5320 OR-8672 … | parliament-of-books (6) |  |
-| liberty-of-the-ice (The Liberty of the Ice) | 43,746 | 42/14/26 | — | 2: OR-7246 OR-2261 | liberty-of-the-ice (5) |  |
-| winter-in-carth (A Winter in Carth) | 41,106 | 23/47/41 | — | 4: OR-7236 OR-2163 OR-5871 OR-5873 | a-winter-in-carth (6) |  |
-| wrayford (The Third Night) | 38,514 | 30/9/21 | — |  |  |  |
-| hollins (Behind the Wainscot) | 38,366 | 31/43/25 | — |  | behind-the-wainscot (4) |  |
-| what-tessary-owes (What Tessary Owes) | 36,715 | 3/29/46 | — | 3: OR-7227 OR-9590 OR-8675 | what-tessary-owes (6) |  |
-| the-dorothea (The Dorothea) | 36,411 | 12/35/40 | — | 2: OR-7228 OR-7600 |  |  |
-| hessel (The Banns at Hessel) | 34,905 | 24/42/23 | — | 1: OR-6804 | banns-at-hessel (5) |  |
-| quiet-in-the-sky (The Quiet in the Sky) | 34,236 | 39/12/8 | — | 2: OR-7239 OR-5870 |  |  |
-| the-lull (The Lull) | 34,153 | 1/52/4 | — | 4: OR-7249 OR-2163 OR-5870 OR-5871 | the-lull (5) |  |
-| half-the-hive (Half the Hive) | 34,001 | 26/11/37 | — | 2: OR-7243 OR-2590 | half-the-hive (4) |  |
-| let-one-remember (The Road the Star Came Down) | 31,848 | 47/26/2 | — | 2: OR-7240 OR-7600 | let-one-remember (14) |  |
-| skeel (Fair Weather) | 29,664 | 21/41/17 | — | 4: OR-2820 OR-781 OR-5871 OR-5762 | fair-weather (10) |  |
-| patient-star (The Patient Star) | 26,296 | 45/10/7 | — | 2: OR-7258 OR-2590 |  |  |
-| tallow (Tallow Deep) | 26,125 | 52/18/1 | — | 1: OR-7232 |  |  |
-| muster (The Long Muster's Road) | 25,163 | 20/31/48 | — | 1: OR-7401 |  |  |
-| thrume (Thrume) | 18,615 | 11/39/30 | — | 3: OR-7234 OR-7285 OR-1339 | thrume (4) |  |
-| wrongboat (The Wrong Boat) | 13,719 | 18/3/43 | — |  |  |  |
-| the-long-man (The Long Man) | 12,962 | 50/38/27 | — | 4: CO-03 OR-7248 OR-9521 OR-7600 |  |  |
-| house-that-grows (The House That Grows) | 12,350 | 34/1/44 | — | 1: OR-7245 |  |  |
-| sallowfield (Three Nights at Sallowfield) | 11,542 | 43/13/3 | — |  |  |  |
-| rejoinder (Rejoinder) | 10,054 | 51/20/6 | — | 2: OR-5703 OR-5705 | rejoinder (6) |  |
-| eelbell (The Eel Bell) | 9,876 | 2/32/51 | — | 4: OR-2161 AU-57 AU-58 AU-60 |  |  |
-| wetdrusilla (Wet Drusilla) | 9,654 | 15/16/50 | — | 8: OR-8052 OR-7880 OR-1110 OR-2161 … | wetdrusilla (6) |  |
-| hexworth (A Voice for Hexworth) | 9,443 | 16/23/15 | — | 7: AU-46 AU-49 AU-50 OR-2161 … | hexworth (6) |  |
-| warmwall (The Warm Wall) | 9,043 | 44/19/34 | — | 1: AU-38 |  |  |
-| dryfleet (The Sea Is Late) | 7,968 | 6/49/47 | — | 2: OR-5700 OR-5702 | dryfleet (6) |  |
-| skerrow (The Light on Scarth Holm) | 7,751 | 13/44/53 | — | 1: OR-7252 |  |  |
-| whaleface (A Face for the Whale) | 7,738 | 56/59/58 | — | 2: OR-7221 OR-7223 | whaleface (5) |  |
-| winnard (The Fair on Old Winnard) | 7,602 | 22/5/14 | — | 2: OR-5709 OR-5711 | winnard (6) |  |
-| stillhours (The Still Hours) | 7,527 | 28/4/29 | — | 2: OR-5706 OR-5708 | stillhours (7) |  |
-| leaven (The Mild Intention) | 7,368 | 46/6/18 | — | 2: OR-5510 OR-5511 | leaven (7) |  |
-| overexall (Over Exall) | 7,243 | 7/36/13 | — | 5: OR-1117 OR-1114 OR-1113 OR-1116 … |  |  |
-| weatherdrove (The Weather Drove) | 7,210 | 17/2/20 | — | 2: OR-401 OR-405 | weatherdrove (6) |  |
-| tailrace (The Calf in the Tail-Race) | 6,573 | 4/45/33 | — | 2: OR-780 OR-781 | tailrace (5) |  |
-| glassfall (The Night of the Glassfall) | 6,546 | 59/58/57 | — | 1: OR-6021 | glassfall (6) |  |
-| lowlight (Act Three at Lowlight) | 6,498 | 48/17/49 | — | 3: OR-5907 OR-5908 OR-5909 | lowlight (6) |  |
-| cleave (The Cradle Across the Cleave) | 6,311 | 38/27/5 | — | 3: OR-1215 OR-1216 OR-6209 | cleave (5) |  |
-| leaving (The Leaving Supper) | 6,279 | 25/7/45 | — | 2: OR-422 OR-421 | leaving (5) |  |
-| goingbank (The Going Bank) | 5,768 | 29/37/42 | — | 2: OR-672 OR-673 |  |  |
-| candlewing (The Candlewing Road) | 5,212 | 58/55/54 | — | 1: OR-7220 | candlewing (6) |  |
-| goings-on/factors (The copyist with the bell rubbing) | 5,088 | — | — |  |  |  |
-| latethunder (The Late Thunder) | 5,075 | 41/51/38 | — | 2: OR-5900 OR-5902 | latethunder (6) |  |
-| haywad (A Whale on Skelder Moor) | 4,820 | 55/57/56 | — | 2: OR-6022 OR-6023 | haywad (5) |  |
-| windfall (Windfall) | 4,775 | 9/50/24 | — | 2: OR-670 OR-671 | windfall (5) |  |
-| ombry (When the Moths Are Late) | 4,681 | 40/28/9 | — | 3: OR-4150 OR-4152 OR-4151 | ombry (7) |  |
-| goings-on/iscoed-gate (The last sea-gate) | 4,632 | — | — | 1: ST-03 |  |  |
-| pitchpass (The Pitch of the Glass) | 4,513 | 32/48/31 | — | 2: OR-1640 OR-1641 | pitchpass (6) |  |
-| ridgerace (The Ridge Race) | 4,264 | 14/21/39 | — | 2: OR-5904 OR-5906 | ridgerace (7) |  |
-| goings-on/theemptyseat (The Empty Seat) | 4,015 | — | — | 2: OR-1784 OR-1790 | theemptyseat (19) |  |
-| sennow (The Looking-Water) | 3,690 | 36/53/36 | — | 3: OR-4147 OR-4146 OR-4148 | sennow (6) |  |
-| openings/oubliette (The mill at the ford) | 3,316 | — | — | 1: OR-10090 |  |  |
-| woadsel (The Blue Hour at Woadsel) | 3,263 | 37/22/12 | — | 2: OR-4140 OR-4141 | woadsel (7) |  |
-| skirl (The Skirl) | 3,231 | 57/54/59 | — | 1: OR-7222 | skirl (6) |  |
-| seventhdark (The Seventh Dark) | 3,109 | 35/25/10 | — | 2: OR-4143 OR-4144 | seventhdark (7) |  |
-| raingourd (The Rain-Gourd) | 2,976 | 10/46/28 | — |  |  |  |
-| goings-on/iscoed-drove (The held drove) | 2,658 | — | — | 1: OR-8044 |  |  |
-| goings-on/players (The players on the green) | 2,429 | — | — |  |  |  |
-| goings-on/drover (The thing that took the oxen) | 2,318 | — | — | 1: OR-8740 |  |  |
-| romance (The Rose of Orlane) | 2,115 | 33/15/19 | — | 3: OR-1214 OR-1212 OR-1213 |  |  |
-| openings/adit (Under the fall) | 1,755 | — | — | 2: OR-9841 OR-8051 |  |  |
-| goings-on/disputation (The disputation on the green) | 1,574 | — | — |  |  |  |
-| goings-on/iscoed-pans (The cold pans) | 1,361 | — | — | 2: OR-7988 OR-8043 |  |  |
-| borrowedbell (Mara hears what Cavel chose) | 1,090 | 54/56/55 | — | 1: OR-8689 |  |  |
-| goings-on/fever (A fever on the green) | 800 | — | — |  |  |  |
-| tethys-halcyon (Tethys: The Ship That Answered) | 687 | — | — |  |  |  |
-| goings-on/iscoed-evening (An evening at the Stone Horn) | 681 | — | — |  |  |  |
-| goings-on/oldcoin (The stranger who pays in old coin) | 589 | — | — |  |  |  |
-| goings-on/quarrel (The boundary stones) | 504 | — | — |  |  |  |
-| goings-on/iscoed-shore (The point beyond the sea-wall) | 397 | — | — |  |  |  |
-| goings-on/brynach-hall (The drovers' hall at the pass) | 359 | — | — |  |  |  |
-| goings-on/rierdan-scales (The Tower of the Scales) | 300 | — | — | 1: OR-1784 |  |  |
-| openings/ravine (The day the ground gave way) | 143 | — | — |  |  |  |
-| openings/hole (The morning of the army) | 111 | — | — |  |  |  |
-| openings/undercroft (Under the shrine) | 108 | — | — |  |  |  |
+| scenario | words | leads | entered | rows |
+|---|--:|---|---|---|
+| book-of-faces (The Book of Faces) | 203,669 | 53/33/11 | — | 3: OR-235 OR-2200 OR-230 |
+| gosses-company (Gosse's Company) | 86,006 | 49/24/16 | — | 3: OR-7259 OR-2261 OR-2590 |
+| quittance (Quittance) | 83,581 | 27/40/35 | — | 5: OR-7237 OR-2590 OR-1113 OR-6507 … |
+| goings-on/circus (Wapshott's Peregrine Circus) | 72,762 | — | — | 1: PP-06 |
+| the-grand-tour (The Grand Tour) | 54,715 | 8/34/32 | — | 5: OR-7227 OR-9590 OR-1339 OR-1340 … |
+| low-water (Low Water) | 51,996 | 19/8/52 | — | 9: OR-7235 OR-2820 OR-8052 OR-8672 … |
+| parliament-of-books (A Parliament of Books) | 46,193 | 5/30/22 | — | 6: OR-7250 OR-9588 OR-5320 OR-8672 … |
+| liberty-of-the-ice (The Liberty of the Ice) | 43,746 | 42/14/26 | — | 2: OR-7246 OR-2261 |
+| winter-in-carth (A Winter in Carth) | 41,106 | 23/47/41 | — | 4: OR-7236 OR-2163 OR-5871 OR-5873 |
+| wrayford (The Third Night) | 38,514 | 30/9/21 | — |  |
+| hollins (Behind the Wainscot) | 38,366 | 31/43/25 | — |  |
+| what-tessary-owes (What Tessary Owes) | 36,715 | 3/29/46 | — | 3: OR-7227 OR-9590 OR-8675 |
+| the-dorothea (The Dorothea) | 36,411 | 12/35/40 | — | 2: OR-7228 OR-7600 |
+| hessel (The Banns at Hessel) | 34,905 | 24/42/23 | — | 1: OR-6804 |
+| quiet-in-the-sky (The Quiet in the Sky) | 34,236 | 39/12/8 | — | 2: OR-7239 OR-5870 |
+| the-lull (The Lull) | 34,153 | 1/52/4 | — | 4: OR-7249 OR-2163 OR-5870 OR-5871 |
+| half-the-hive (Half the Hive) | 34,001 | 26/11/37 | — | 2: OR-7243 OR-2590 |
+| let-one-remember (The Road the Star Came Down) | 31,848 | 47/26/2 | — | 2: OR-7240 OR-7600 |
+| skeel (Fair Weather) | 29,664 | 21/41/17 | — | 4: OR-2820 OR-781 OR-5871 OR-5762 |
+| patient-star (The Patient Star) | 26,296 | 45/10/7 | — | 2: OR-7258 OR-2590 |
+| tallow (Tallow Deep) | 26,125 | 52/18/1 | — | 1: OR-7232 |
+| muster (The Long Muster's Road) | 25,163 | 20/31/48 | — | 1: OR-7401 |
+| thrume (Thrume) | 18,615 | 11/39/30 | — | 3: OR-7234 OR-7285 OR-1339 |
+| wrongboat (The Wrong Boat) | 13,719 | 18/3/43 | — |  |
+| the-long-man (The Long Man) | 12,962 | 50/38/27 | — | 4: CO-03 OR-7248 OR-9521 OR-7600 |
+| house-that-grows (The House That Grows) | 12,350 | 34/1/44 | — | 1: OR-7245 |
+| sallowfield (Three Nights at Sallowfield) | 11,542 | 43/13/3 | — |  |
+| rejoinder (Rejoinder) | 10,054 | 51/20/6 | — | 2: OR-5703 OR-5705 |
+| eelbell (The Eel Bell) | 9,876 | 2/32/51 | — | 4: OR-2161 AU-57 AU-58 AU-60 |
+| wetdrusilla (Wet Drusilla) | 9,654 | 15/16/50 | — | 8: OR-8052 OR-7880 OR-1110 OR-2161 … |
+| hexworth (A Voice for Hexworth) | 9,443 | 16/23/15 | — | 7: AU-46 AU-49 AU-50 OR-2161 … |
+| warmwall (The Warm Wall) | 9,043 | 44/19/34 | — | 1: AU-38 |
+| dryfleet (The Sea Is Late) | 7,968 | 6/49/47 | — | 2: OR-5700 OR-5702 |
+| skerrow (The Light on Scarth Holm) | 7,751 | 13/44/53 | — | 1: OR-7252 |
+| whaleface (A Face for the Whale) | 7,738 | 56/59/58 | — | 2: OR-7221 OR-7223 |
+| winnard (The Fair on Old Winnard) | 7,602 | 22/5/14 | — | 2: OR-5709 OR-5711 |
+| stillhours (The Still Hours) | 7,527 | 28/4/29 | — | 2: OR-5706 OR-5708 |
+| leaven (The Mild Intention) | 7,368 | 46/6/18 | — | 2: OR-5510 OR-5511 |
+| overexall (Over Exall) | 7,243 | 7/36/13 | — | 5: OR-1117 OR-1114 OR-1113 OR-1116 … |
+| weatherdrove (The Weather Drove) | 7,210 | 17/2/20 | — | 2: OR-401 OR-405 |
+| tailrace (The Calf in the Tail-Race) | 6,573 | 4/45/33 | — | 2: OR-780 OR-781 |
+| glassfall (The Night of the Glassfall) | 6,546 | 59/58/57 | — | 1: OR-6021 |
+| lowlight (Act Three at Lowlight) | 6,498 | 48/17/49 | — | 3: OR-5907 OR-5908 OR-5909 |
+| cleave (The Cradle Across the Cleave) | 6,311 | 38/27/5 | — | 3: OR-1215 OR-1216 OR-6209 |
+| leaving (The Leaving Supper) | 6,279 | 25/7/45 | — | 2: OR-422 OR-421 |
+| goingbank (The Going Bank) | 5,768 | 29/37/42 | — | 2: OR-672 OR-673 |
+| candlewing (The Candlewing Road) | 5,212 | 58/55/54 | — | 1: OR-7220 |
+| goings-on/factors (The copyist with the bell rubbing) | 5,088 | — | — |  |
+| latethunder (The Late Thunder) | 5,075 | 41/51/38 | — | 2: OR-5900 OR-5902 |
+| haywad (A Whale on Skelder Moor) | 4,820 | 55/57/56 | — | 2: OR-6022 OR-6023 |
+| windfall (Windfall) | 4,775 | 9/50/24 | — | 2: OR-670 OR-671 |
+| ombry (When the Moths Are Late) | 4,681 | 40/28/9 | — | 3: OR-4150 OR-4152 OR-4151 |
+| goings-on/iscoed-gate (The last sea-gate) | 4,632 | — | — | 1: ST-03 |
+| pitchpass (The Pitch of the Glass) | 4,513 | 32/48/31 | — | 2: OR-1640 OR-1641 |
+| ridgerace (The Ridge Race) | 4,264 | 14/21/39 | — | 2: OR-5904 OR-5906 |
+| goings-on/theemptyseat (The Empty Seat) | 4,015 | — | — | 2: OR-1784 OR-1790 |
+| sennow (The Looking-Water) | 3,690 | 36/53/36 | — | 3: OR-4147 OR-4146 OR-4148 |
+| openings/oubliette (The mill at the ford) | 3,316 | — | — | 1: OR-10090 |
+| woadsel (The Blue Hour at Woadsel) | 3,263 | 37/22/12 | — | 2: OR-4140 OR-4141 |
+| skirl (The Skirl) | 3,231 | 57/54/59 | — | 1: OR-7222 |
+| seventhdark (The Seventh Dark) | 3,109 | 35/25/10 | — | 2: OR-4143 OR-4144 |
+| raingourd (The Rain-Gourd) | 2,976 | 10/46/28 | — |  |
+| goings-on/iscoed-drove (The held drove) | 2,658 | — | — | 1: OR-8044 |
+| goings-on/players (The players on the green) | 2,429 | — | — |  |
+| goings-on/drover (The thing that took the oxen) | 2,318 | — | — | 1: OR-8740 |
+| romance (The Rose of Orlane) | 2,115 | 33/15/19 | — | 3: OR-1214 OR-1212 OR-1213 |
+| openings/adit (Under the fall) | 1,755 | — | — | 2: OR-9841 OR-8051 |
+| goings-on/disputation (The disputation on the green) | 1,574 | — | — |  |
+| goings-on/iscoed-pans (The cold pans) | 1,361 | — | — | 2: OR-7988 OR-8043 |
+| borrowedbell (Mara hears what Cavel chose) | 1,090 | 54/56/55 | — | 1: OR-8689 |
+| goings-on/fever (A fever on the green) | 800 | — | — |  |
+| tethys-halcyon (Tethys: The Ship That Answered) | 687 | — | — |  |
+| goings-on/iscoed-evening (An evening at the Stone Horn) | 681 | — | — |  |
+| goings-on/oldcoin (The stranger who pays in old coin) | 589 | — | — |  |
+| goings-on/quarrel (The boundary stones) | 504 | — | — |  |
+| goings-on/iscoed-shore (The point beyond the sea-wall) | 397 | — | — |  |
+| goings-on/brynach-hall (The drovers' hall at the pass) | 359 | — | — |  |
+| goings-on/rierdan-scales (The Tower of the Scales) | 300 | — | — | 1: OR-1784 |
+| openings/ravine (The day the ground gave way) | 143 | — | — |  |
+| openings/hole (The morning of the army) | 111 | — | — |  |
+| openings/undercroft (Under the shrine) | 108 | — | — |  |

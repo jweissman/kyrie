@@ -104,9 +104,9 @@ Feature: Openings
       (the predicament told, the first meaningful act, the first change of perception, the first investigation, the
       first obstacle, danger, reward and relationship, the wider world revealed), and each origin able to attach to
       more things in the world than the one place it was written for (the owner, 18 November; the M23 candidate:
-      mission-23/beginning-in-the-dark.md)
+      doc/architecture/mission-23/beginning-in-the-dark.md (archived: docs-compact-2026-12-28))
     Status: open (18 Nov)
-    How: a thread, not a commission; the assessment in mission-23/beginning-in-the-dark-assessment.md
+    How: a thread, not a commission; the assessment in doc/architecture/mission-23/beginning-in-the-dark-assessment.md (archived: docs-compact-2026-12-28)
     When: M22, lead
 
   Scenario: begins in the dark: one sentence heard, nothing drawn it cannot perceive, a light let in
@@ -197,7 +197,7 @@ Feature: Openings
       choices")
     Status: open (29 Nov)
     Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was AT-08
-      (doc/architecture/register-archive.md)
+      (doc/architecture/record.md)
     When: re-heard, 29 Nov
 
   Scenario: keeps the first goal as the opening's note in the log, said on no page of the opening

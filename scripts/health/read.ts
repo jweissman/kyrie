@@ -68,8 +68,9 @@ export class HealthRead {
     const sha = this.git(['rev-list', '--first-parent', '-1', `--before=${date}T00:00:00Z`, 'HEAD'], root);
     if (!sha) { throw new Error(`No register history before ${date}; fetch enough Git history to cover the grace period`); }
     const sources: Record<string, string> = {};
-    const files = [...RegisterTickets.files, RegisterKinds.file];
-    // A file not yet there at the revision (the buglist, before 29 November) reads as empty and is not a source.
+    const files = [...RegisterTickets.history, RegisterKinds.file];
+    // A file not there at the revision (the buglist before 29 November, the record in full after 28 December) reads as
+    // empty and is not a source.
     const contents = files.map(file => {
       let data: string;
       try {

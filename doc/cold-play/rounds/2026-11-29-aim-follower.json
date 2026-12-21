@@ -63,8 +63,6 @@
   "evidence": [
     "doc/cold-play/rounds/2026-11-29-aim-follower/out.jsonl",
     "doc/cold-play/rounds/2026-11-29-aim-follower/lines.txt",
-    "doc/cold-play/rounds/2026-11-29-aim-follower/report.md",
-    "doc/cold-play/rounds/2026-11-29-aim-follower/played.txt",
-    "doc/cold-play/rounds/2026-11-29-aim-follower/prompt.md"
+    "doc/cold-play/rounds/2026-11-29-aim-follower/played.txt"
   ]
 }

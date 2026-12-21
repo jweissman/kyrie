@@ -4,10 +4,11 @@ import { ScenarioTowns } from '../../src/world/scenario-towns';
 import { WorldAssembler } from '../../src/world/world-assembler';
 import { WorldShape } from '../../src/world/world-shape';
 
-// The Empty Seat is set in the canon's city, Dun Rìerdan, and makes no city of its own (doc/adventures/theemptyseat/
-// friction.md, ES-F01): its seat says what goes on there in every world (data/imbar/shape.json's `goings`), and the
-// country the seat makes the city of places it there, its ward the city and its square the city's heart, one march
-// north of the first country and never in it. The install itself is test/dun-rierdan.test.ts's (a drawn world).
+// The Empty Seat is set in the canon's city, Dun Rìerdan, and makes no city of its own
+// (doc/adventures/theemptyseat/friction.md (archived: docs-compact-2026-12-28), ES-F01): its seat says what goes on
+// there in every world (data/imbar/shape.json's `goings`), and the country the seat makes the city of places it there,
+// its ward the city and its square the city's heart, one march north of the first country and never in it. The install
+// itself is test/dun-rierdan.test.ts's (a drawn world).
 describe('The Empty Seat, in the city of the canon', () => {
   it('is placed in the seat\'s country, over the city, and in no other country', async () => {
     for (const seed of ['wren']) {

@@ -9,12 +9,13 @@ type Written = Keyed & { text: string };
 export type HeldWorld = Keyed & { kept: boolean; sent?: boolean; text?: string; packed?: Promise<string> };
 interface Writing { pieces: string[]; since: number; turn: () => Promise<void> }
 // A world new to keep, keyed a part at a time (OR-5001): its text written and its key folded a slice at a time, a turn
-// of the worker's loop between, so that an act pressed meanwhile is answered between two slices, not after the whole.
-// A new life's world is some sixteen megabytes of text: written and keyed whole as the first frame went to the page
+// of the worker's loop between, so that an act pressed meanwhile is answered between two slices, not after the whole. A
+// new life's world is some sixteen megabytes of text: written and keyed whole as the first frame went to the page
 // (0.13–0.5 s), the first act pressed then had waited behind it (30–180 ms of a first way's settling in the browser,
-// doc/architecture/perf/browser-settle-1201.md). The text is JSON.stringify's of the world's part, character for
-// character, and the key KeptGame.key's of it: a world kept so opens as one kept whole did.
-// One keying at a time: a keep asked while one is under way waits for it (see under). The host's world is held here.
+// doc/architecture/perf/browser-settle-1201.md). The text is JSON.stringify's of
+// the world's part, character for character, and the key KeptGame.key's of it: a world kept so opens as one kept whole
+// did. One keying at a time: a keep asked while one is under way waits for it (see under). The host's world is held
+// here.
 export class WorldKeying {
   held?: HeldWorld;
   // The game as it stands, in a world keyed: one new to keep keyed first, a part at a time, and the game then taken as

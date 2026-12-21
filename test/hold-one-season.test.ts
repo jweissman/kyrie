@@ -5,8 +5,8 @@ import { KyrLint } from '../src/cli/kyr-lint';
 import { Journey as Driver } from '../src/session/journey';
 
 // Hold One Season, a slice of The Patient Star written in Kyr by an author who did not make Kyr
-// (doc/adventures/patient-star). Each journey plays by the labels a player sees, in the reader's own sections, and
-// checks what the world did: the fiction, not the implementation.
+// (doc/adventures/patient-star (archived: docs-compact-2026-12-28)). Each journey plays by the labels a player sees, in
+// the reader's own sections, and checks what the world did: the fiction, not the implementation.
 class Journey {
   static readonly campaign = 'data/campaigns/hold-one-season.campaign.json';
   static async start(seed = 'p', campaign = Journey.campaign) { return new Journey(await Driver.start(campaign, seed)); }

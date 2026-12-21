@@ -7,9 +7,9 @@ import { Pellam, build, home } from './support/pellam';
 // the spec dialect cannot yet say: 1 the world set by fiat, or a loop (OR-5762), a walk that ends only by the
 // support's own router (OR-5872: 1 test), a support's own waits, arguments and claims (OR-5873: 1 test).
 
-// The Liberty of the Ice (doc/adventures/liberty-of-the-ice): Pellam's Frost Fair, three days on the ice under its own
-// law, played by the labels a player sees from the steps in test/fixtures/pellam. Each journey ends on the morning
-// after the ice goes out (watch 420), on the ending its three days prepared.
+// The Liberty of the Ice (doc/adventures/liberty-of-the-ice (archived: docs-compact-2026-12-28)): Pellam's Frost Fair,
+// three days on the ice under its own law, played by the labels a player sees from the steps in test/fixtures/pellam.
+// Each journey ends on the morning after the ice goes out (watch 420), on the ending its three days prepared.
 describe('The Liberty of the Ice', () => {
   it('lints clean, played alone and as a chapter of a world', async () => {
     for (const c of [home, build('continuing')]) {

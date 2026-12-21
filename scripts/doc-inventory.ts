@@ -21,7 +21,7 @@ export class DocInventory {
   // The kind of a folder, by its longest matching prefix. A folder a generator writes is found from the scripts.
   static readonly kinds: [string, string][] = [
     ['doc', 'reference'],
-    ['doc/adventures', 'adventure record'],
+    ['doc/adventures', 'adventure branches\' friction (the convention; the record at a tag)'],
     ['doc/cold-play', 'record (cold-play rounds)'],
     ['doc/handbook', 'generated'],
     ['doc/paintings', 'generated'],
@@ -30,11 +30,9 @@ export class DocInventory {
     ['doc/features', 'register (features as files)'],
     ['doc/architecture/mission-22/beta', 'current mission'],
     ['doc/architecture/mission-22/gamma', 'commission (held)'],
-    ['doc/architecture/mission-23', 'next mission (draft)'],
     ['doc/architecture/mission-21', 'generated: the SRD reports (the record is archived)'],
     ['doc/architecture/mission-22', 'baselines and goldens (read by specs)'],
-    ['doc/architecture/perf', 'measurements (dated)'],
-    ['doc/architecture/rca', 'root-cause analyses'],
+    ['doc/architecture/rca', 'escapes (read by specs)'],
   ];
 
   static walk(dir: string): string[] {

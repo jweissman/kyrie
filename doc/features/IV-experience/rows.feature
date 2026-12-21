@@ -616,7 +616,7 @@ Feature: Rows, lenses and the frame
 
   @PA-13 @P2 @requirement
   Scenario: The name page as the identity work left it for the page
-    Wanted: The name page as the identity work left it for the page (mission-22/identity/morgren.md): the deeper lists
+    Wanted: The name page as the identity work left it for the page (doc/architecture/mission-22/identity/morgren.md (archived: docs-compact-2026-12-28)): the deeper lists
       in a denser grid a screenful at a time, the folk's names first; and for a kin start the family name shown before
       setting out ("Morgran *Strakeln*"), with a way to write another surname
     Status: open (19 Nov, audit): nothing landed since 17 Nov: the name page's deeper lists a screenful at a time in a

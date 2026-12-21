@@ -8,10 +8,11 @@ import { PlayerFrame } from '../../src/presentation/player-frame';
 import type { Frame, Message } from '../../src/creation/protocol';
 import type { PlaySession } from '../../src/session/play-session';
 
-// A world new to keep is keyed a part at a time (OR-5001; doc/architecture/perf/browser-settle-1201.md): a new life's
-// world, sixteen megabytes of text written and keyed whole as its first frame went to the page, had held the first act
-// pressed then for 30–180 ms in the browser. Written a slice at a time, with a turn of the loop between, its text and
-// key are what KeptGame.keyed makes of it whole, and an act pressed meanwhile is answered before it is done.
+// A world new to keep is keyed a part at a time (OR-5001;
+// doc/architecture/perf/browser-settle-1201.md): a new life's world, sixteen
+// megabytes of text written and keyed whole as its first frame went to the page, had held the first act pressed then
+// for 30–180 ms in the browser. Written a slice at a time, with a turn of the loop between, its text and key are what
+// KeptGame.keyed makes of it whole, and an act pressed meanwhile is answered before it is done.
 class Keying {
   static readonly kyr = `
       Place lane "the lane" is room at 0, 0 outdoors.

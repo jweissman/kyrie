@@ -4,13 +4,14 @@ import { HealthWalk } from '../../src/frame/health-walk';
 import type { Frame } from '../../src/creation/protocol';
 import type { EngineHealth } from '../engine/engine-guard';
 
-// /health (the owner, 30 November: "a /health page on the deployed app: smoke tests the live system and reports
-// stats invisible to us today"; doc/architecture/rca/2026-11-30-ambiguous-command.md): health.html beside the page.
-// It loads the engine as the page does (engine.js, in its worker), begins a seeded life on the reference world and
-// plays a few acts of it live, then says what is true of this build: the page's commit and the engine's stamp, the
-// start to its first frame, a decision's time, and the engine's census (offers that collided or were pruned, errors
-// caught at its boundary). Red on any count of the census, any error, or nothing left to do. Nothing leaves the
-// browser: it is a page the owner or CI opens (pages.yml's smoke step: scripts/health-smoke.ts reads data-health).
+// /health (the owner, 30 November: "a /health page on the deployed app: smoke tests the live system and reports stats
+// invisible to us today"; doc/architecture/rca/2026-11-30-ambiguous-command.md (archived: docs-compact-2026-12-28)):
+// health.html beside the page. It loads the engine as the page does (engine.js, in its worker), begins a seeded life on
+// the reference world and plays a few acts of it live, then says what is true of this build: the page's commit and the
+// engine's stamp, the start to its first frame, a decision's time, and the engine's census (offers that collided or
+// were pruned, errors caught at its boundary). Red on any count of the census, any error, or nothing left to do.
+// Nothing leaves the browser: it is a page the owner or CI opens (pages.yml's smoke step: scripts/health-smoke.ts reads
+// data-health).
 export class HealthPage {
   static async run(): Promise<void> {
     const rows: [string, string][] = [['the page built from', Build.commit]], errors: string[] = [];

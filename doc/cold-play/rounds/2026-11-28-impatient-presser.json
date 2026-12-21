@@ -54,7 +54,6 @@
   ],
   "evidence": [
     "doc/cold-play/rounds/2026-11-28-impatient-presser/out.jsonl",
-    "doc/cold-play/rounds/2026-11-28-impatient-presser/lines.txt",
-    "doc/cold-play/rounds/2026-11-28-impatient-presser/report.md"
+    "doc/cold-play/rounds/2026-11-28-impatient-presser/lines.txt"
   ]
 }

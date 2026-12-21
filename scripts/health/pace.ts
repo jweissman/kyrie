@@ -25,8 +25,8 @@ export class HealthPace {
     const m = /closed\W*\((\d{1,2}) ([A-Z][a-z]{2})[a-z]*(?:,? (\d{4}))?/.exec(status.replaceAll('*', ''));
     return m ? HealthScoreModel.calendar(m[1]!, m[2]!, m[3], today) : null;
   }
-  static readonly registers = ['doc/architecture/bugs.md', 'doc/architecture/open-register.md',
-    'doc/architecture/register-archive.md', 'doc/features'];
+  // The registers as they are and as they were (the record in full and its archive, until 28 December).
+  static readonly registers = [...RegisterTickets.history, 'doc/features'];
   // Each id's first day in the registers' history, in one pass of git's log (about two seconds).
   static filings(root: string): Map<string, string> {
     const log = spawnSync('git', ['log', '--reverse', '--format=@%as', '--unified=0', '-p', '--', ...this.registers],

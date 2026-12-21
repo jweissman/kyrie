@@ -1,5 +1,6 @@
 #!/usr/bin/env bun
-// Where Deem is drawn, and what it costs (doc/architecture/audits/deem-content-2026-12-04.md): a new life on the golden
+// Where Deem is drawn, and what it costs
+// (doc/architecture/audits/deem-content-2026-12-04.md (archived: docs-compact-2026-12-28)): a new life on the golden
 // walk's world started, then the walk's turns, with every Deem entry point timed (a template drawn, a runtime
 // bootstrapped, an expression evaluated or parsed) beside Costs' own stages (Kyr parsed, modules installed, rules
 // fired, the act). Each Deem figure counts its outermost call alone, so a draw's own evaluations are within the draw.

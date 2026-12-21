@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 // Closures checked mechanically (MT-17; the closure review of 19 November, mission-22/closure-review-method.md, its
 // patterns 5 and 6: evidence asserted in prose that is false or stale, and the size a defect names not the one
-// pinned). For every closed row of the register and its archive, the status is read for what it cites: a path under
+// pinned). For every closed row of the buglist, the status is read for what it cites: a path under
 // test/, src/, data/, doc/ (or its history/), web/, scripts/ or .github/; a spec by `small/x`, by `x.test.ts`, by
 // `x` followed by its lines (`drove-reeve:21-50`), in backquotes or after "held by"; and any hyphenated word that is a
 // spec's own name. A cited path that is not on disk is missing; a spec named by its name alone that two files answer
@@ -10,7 +10,10 @@
 // 3, scripts/closure-clauses.ts): a cold-play reference or "; " clause of the what cell the status leaves unanswered,
 // and a rule against ("must not", "must be held") closed on no spec with a negative assertion. Today's findings are in
 // doc/architecture/mission-22/closure-lint-baseline.json, and test/small/closure-lint fails on a new one, or on one
-// gone that the baseline still lists (so that it only shrinks, and on purpose).
+// gone that the baseline still lists (so that it only shrinks, and on purpose). A closure is checked while it stands
+// in the buglist, at closing time: once it moves to the record (doc/architecture/record.md, one line a row, by
+// scripts/register-archive.ts) it is not read again. The rows moved on 28 December, read until then, are at
+// docs-compact-2026-12-28 with the 417 findings the baseline held for them.
 //   bun scripts/closure-lint.ts            the findings by kind, with counts and each one
 //   bun scripts/closure-lint.ts --write    the baseline written from today's findings
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -130,10 +133,11 @@ export class ClosureLint {
     return new RegExp(`\\b${w}\\b`).test(text) && new RegExp(`\\b${h}\\b`).test(text);
   }
   static key(f: Finding): string { return `${f.id} ${f.kind}: ${f.detail}`; }
-  // The closed rows of the register, its archive and the buglist; not a bankrupt row (doc/architecture/registers.md),
-  // which closes the story list and claims no fix.
+  // The buglist's closed rows, not yet moved to the record; not a bankrupt row (doc/architecture/registers.md), which
+  // closes the story list and claims no fix.
   static closed(): Row[] {
-    return RegisterTickets.rows(RegisterTickets.text()).filter(r => r.state === 'closed' && !this.bankrupt(r.status));
+    return RegisterTickets.rows(RegisterTickets.read(RegisterTickets.bugs))
+      .filter(r => r.state === 'closed' && !this.bankrupt(r.status));
   }
   static bankrupt(status: string): boolean { return /^\W*bankrupt\b/i.test(status); }
   static all(rows: Row[] = this.closed()): Finding[] { return rows.flatMap(r => this.findings(r)); }
@@ -141,7 +145,9 @@ export class ClosureLint {
     const rows = this.closed(), found = this.all(rows), counted = found.filter(f => this.counted.includes(f.kind));
     if (argv.includes('--write')) {
       writeFileSync(join(this.root, this.baseline), `${JSON.stringify({ about: 'Closed rows whose cited evidence does '
-        + 'not hold, or whose parts are unanswered (MT-17, MT-19, scripts/closure-lint.ts), kept so that none is added; each mended is taken off.',
+        + 'not hold, or whose parts are unanswered (MT-17, MT-19, scripts/closure-lint.ts), kept so that none is added; each mended is taken off. '
+        + 'Read in the buglist only: a row moved to the record is not read again (the 417 findings of the rows moved on 28 December '
+        + 'went with them, at docs-compact-2026-12-28).',
       kinds: this.kinds(counted), findings: counted.map(f => this.key(f)) }, null, 1)}\n`);
     }
     console.log(`${rows.length} closed rows; ${new Set(counted.map(f => f.id)).size} with a finding`);

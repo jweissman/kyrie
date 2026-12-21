@@ -6,11 +6,11 @@ import { Journey } from '../../../src/session/journey';
 import { RunnerFind } from '../../support/runner-find';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. The corn-store's third cause (the variety study's
-// experiment, doc/architecture/mission-22/variety-study/experiment.md): something at the grain, and it is a girl run
-// from the mill, living in the crawl behind the cellar wall. kite's first town draws it (Newmeet, Falkor's
-// herb-shop; mere's until keyed draws, MT-14). Shown first: a child's bare prints; the crux is a coaxing (bread held
-// out), never a blow; where she is sent is what the merchant and the priest say after; and left two days, the
-// merchant lays poison, and she is gone.
+// experiment, doc/architecture/mission-22/variety-study/experiment.md (archived: docs-compact-2026-12-28)): something
+// at the grain, and it is a girl run from the mill, living in the crawl behind the cellar wall. kite's first town draws
+// it (Newmeet, Falkor's herb-shop; mere's until keyed draws, MT-14). Shown first: a child's bare prints; the crux is a
+// coaxing (bread held out), never a blow; where she is sent is what the merchant and the priest say after; and left two
+// days, the merchant lays poison, and she is gone.
 const job = 'region__s1_u_runaway_job';
 const said = (s: Said) => s.scene.lines.join(' ');
 class Store {

@@ -1,12 +1,12 @@
 #!/usr/bin/env bun
-// The SRD spell manifest (the SRD migration strategy of 18 November, Phase A; doc/architecture/reviews/
-// srd-spell-migration-strategy-2026-11-18.md): every one of the extracted SRD's spell records made visible, none
-// silently absent. Each is proposed a semantic family from its structured fields (school, descriptors, name, target,
-// duration, save, dice: no rules text is extracted), the capabilities it would need, and an execution grade: E3 where
-// its resolution passes the fidelity census and a focused test proves its play identity, E2 where its resolution
-// passes, E1 where it is mapped and castable, E0 where it is unmapped (with what blocks it, or ready where it needs
-// nothing the engine lacks). A family is a proposal, never an approval (the strategy's §9). Writes
-// doc/architecture/mission-21/rules/srd-manifest.md and .json.
+// The SRD spell manifest (the SRD migration strategy of 18 November, Phase A;
+// doc/history/reviews/srd-spell-migration-strategy-2026-11-18.md (archived: docs-archive-2026-12-28)): every one
+// of the extracted SRD's spell records made visible, none silently absent. Each is proposed a semantic family from its
+// structured fields (school, descriptors, name, target, duration, save, dice: no rules text is extracted), the
+// capabilities it would need, and an execution grade: E3 where its resolution passes the fidelity census and a focused
+// test proves its play identity, E2 where its resolution passes, E1 where it is mapped and castable, E0 where it is
+// unmapped (with what blocks it, or ready where it needs nothing the engine lacks). A family is a proposal, never an
+// approval (the strategy's §9). Writes doc/architecture/mission-21/rules/srd-manifest.md and .json.
 //   bun scripts/srd-manifest.ts [--check]
 import { readFileSync } from 'node:fs';
 import srd from '../data/sources/srd35/spells.json';
