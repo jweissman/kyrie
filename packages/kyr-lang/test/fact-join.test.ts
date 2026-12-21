@@ -43,6 +43,25 @@ class Joins {
 }
 
 describe('a conjunction of facts asked whether it holds (OR-9141)', () => {
+  it('records only the unmet need, including its nested reads, and unwinds on errors', () => {
+    const w = Joins.seeded(1), depth = WorldReads.depth;
+    const held = WorldReads.of(() => {
+      expect(WorldReads.required(() => { w.related('at', 'party'); return true; })).toBe(true);
+      expect(() => WorldReads.required(() => { w.related('owns'); throw new Error('stop'); })).toThrow('stop');
+      return WorldReads.required(() => {
+        WorldReads.of(() => w.related('connects', 'a'));
+        w.related('box', 'b');
+        w.related('box');
+        return false;
+      });
+    });
+    expect(WorldReads.depth).toBe(depth);
+    expect(held.value).toBe(false);
+    expect(held.reads).toEqual(['box', 'connects']);
+    expect(held.picks).toEqual(new Map([['connects', new Set([WorldReads.pick(0, 'a')])]]));
+    expect(WorldReads.of(() => WorldReads.required(() => { WorldReads.all(); return false; })).reads)
+      .toBeUndefined();
+  });
   it('answers as World.test asking the facts in their order, over seeded worlds', () => {
     let held = 0;
     for (let seed = 1; seed <= 120; seed++) {

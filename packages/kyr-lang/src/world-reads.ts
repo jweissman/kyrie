@@ -10,7 +10,7 @@
 // one fact or value of this key (picks). A name written since is then no matter where nothing written of it is among
 // what was picked (see KeptReading): a word with someone writes what the company knows, and a schema that asked only
 // whether it knows one thing (or a way only whether its secret is known) need not be read again.
-interface Open { names: Set<string>; picks: Map<string, Set<string>>; noted: Set<readonly string[]> }
+interface Open { names: Set<string>; picks: Map<string, Set<string>>; noted?: Set<readonly string[]> }
 export type Picks = ReadonlyMap<string, ReadonlySet<string>>;
 export class WorldReads {
   private static readonly open: Open[] = [];
@@ -49,8 +49,8 @@ export class WorldReads {
   // journeys' time).
   static note(names: readonly string[], picks?: Picks): void {
     const reading = this.open[this.open.length - 1];
-    if (!reading || reading.noted.has(names)) { return; }
-    reading.noted.add(names);
+    if (!reading || reading.noted?.has(names)) { return; }
+    (reading.noted ??= new Set()).add(names);
     for (const name of names) {
       const picked = picks?.get(name);
       if (!picked) { reading.names.add(name); continue; }
@@ -61,16 +61,21 @@ export class WorldReads {
   // What a reading gives, and the names it read; none where it read everything (nothing then is kept of it). Of the
   // names it read only in part, what it picked.
   static of<T>(read: () => T, within = true): { value: T; reads?: string[]; picks?: Picks } {
-    const reading: Open = { names: new Set(), picks: new Map(), noted: new Set() };
+    const reading: Open = { names: new Set(), picks: new Map() };
     this.open.push(reading);
     let value: T;
     try { value = read(); } finally {
-      const at = this.open.lastIndexOf(reading);
-      this.open.splice(at, 1);
-      if (within && at > 0) { this.within(reading, this.open[at - 1]!); }
+      this.open.pop();
+      const outer = this.open[this.open.length - 1];
+      if (within && outer) { this.within(reading, outer); }
     }
     if (reading.names.has(this.every)) { return { value }; }
-    const picks = new Map([...reading.picks].filter(([name]) => !reading.names.has(name)));
+    // The reader owns its map. A whole name subsumes any individual picks of it.
+    const picks = reading.picks;
+    if (!picks.size) { return { value, reads: [...reading.names] }; }
+    if (reading.names.size) {
+      for (const name of picks.keys()) { if (reading.names.has(name)) { picks.delete(name); } }
+    }
     return { value, reads: [...reading.names, ...picks.keys()], ...picks.size ? { picks } : {} };
   }
   // A reading kept apart from any under way: what it read is noted there only as its asker chooses (note, all), as
@@ -80,6 +85,19 @@ export class WorldReads {
   static noted(read: { reads?: readonly string[]; picks?: Picks }): void {
     if (read.reads) { this.note(read.reads, read.picks); } else { this.all(); }
   }
+  // A necessary condition (SchemaAsks). Only a failed condition settles the question. Pass its
+  // dependencies straight to the enclosing reader, without publishing a separate record for each test.
+  static required(test: () => boolean): boolean {
+    const outer = this.open[this.open.length - 1];
+    if (!outer) { return test(); }
+    const reading: Open = { names: new Set(), picks: new Map() };
+    this.open.push(reading);
+    try {
+      const met = test();
+      if (!met) { this.within(reading, outer); }
+      return met;
+    } finally { this.open.pop(); }
+  }
   // What a reading read, read too by the one it was within.
   private static within(reading: Open, outer: Open): void {
     for (const name of reading.names) { outer.names.add(name); }
@@ -87,6 +105,9 @@ export class WorldReads {
       const has = outer.picks.get(name);
       if (has) { for (const p of picked) { has.add(p); } } else { outer.picks.set(name, new Set(picked)); }
     }
-    for (const noted of reading.noted) { outer.noted.add(noted); }
+    if (reading.noted) {
+      const seen = outer.noted ??= new Set();
+      for (const noted of reading.noted) { seen.add(noted); }
+    }
   }
 }

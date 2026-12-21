@@ -33,12 +33,12 @@ export class SchemaAsks {
     const bound: Record<string, string> = actor !== undefined ? { actor } : {};
     for (let i = 0; i < asks.parts.length; i++) {
       const part = asks.parts[i]!, facts = asks.facts[i];
-      const asked = WorldReads.apart(() => facts ? FactJoin.holds(world, facts, bound) : world.test(part, bound));
-      if (!asked.value) { WorldReads.noted(asked); return false; }
+      const met = WorldReads.required(() => facts ? FactJoin.holds(world, facts, bound) : world.test(part, bound));
+      if (!met) { return false; }
     }
     for (const need of actor !== undefined ? asks.proposing : []) {
-      const asked = WorldReads.apart(() => this.proposes(world, need, actor!));
-      if (!asked.value) { WorldReads.noted(asked); return false; }
+      const met = WorldReads.required(() => this.proposes(world, need, actor!));
+      if (!met) { return false; }
     }
     return true;
   }
