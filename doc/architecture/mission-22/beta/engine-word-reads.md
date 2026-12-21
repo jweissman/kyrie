@@ -98,7 +98,7 @@ and travel: (MapRows: Doable's rows carry their command as does), and the bark's
 
 | class | reads |
 |---|---|
-| semantic | 47 |
+| semantic | 44 |
 | formatting | 50 |
 | diagnostics | 13 |
 | catalog | 7 |
@@ -112,14 +112,6 @@ whether words name someone, by a name found in them (Acquainted, GroundRules, Te
 - src/presentation/acquainted.ts:25: `&& new RegExp('\\b${w}\\b').test(words));`
 - src/presentation/ground-rules.ts:155: `const k = first.length > 2 ? this.view(at).knowledge.find(x => named.test(x.text)) : undefined;`
 - src/narrative/telling.ts:215: `return !!name && (said.includes(name) || (/^[A-Z]\w{2,}$/.test(first) && new RegExp('\\b${first}\\b').test(sai`
-
-### semantic: lines-by-words (3)
-
-narration's lines picked, kept or left out by their words (You witness, You arrive at, time passes): OR-5203's, the lines carried as objects with their events
-
-- src/presentation/action-feedback.ts:407: `...feedback.immediate.filter(l => l.text.startsWith('You witness: ') || lapsed.has(l.text) || keep.includes(l.`
-- src/presentation/narrator.ts:497: `.filter(l => !(told.moved && /^You arrive at /.test(l.text)));`
-- src/presentation/words.ts:69: `if (verb === 'wait' && /^(time|a while|an hour) pass/.test(said.join(' '))) { return true; }`
 
 ### semantic: kind-by-name (32)
 
@@ -136,9 +128,9 @@ a kind read from a name or an id's naming convention (an installed relation's <m
 - src/presentation/map-rows.ts:39: `return !!tracts && screen.place.id.startsWith(tracts) && /^\d+$/.test(screen.place.id.slice(tracts.length));`
 - src/presentation/moods.ts:35: `if (/inn\b|tavern|taproom|alehouse/.test(words)) { return people.some(p => p.kind === 'person') ? 'inn' : 'hea`
 - src/presentation/moods.ts:36: `if (/shrine|temple|chapel|church|sanctuary/.test(words)) { return 'shrine'; }`
-- src/presentation/narrator.ts:195: `&& !(/__shut$/.test(o.id) && seenBefore.has(o.id)) && !altered.includes(o)), opening);`
-- src/presentation/narrator.ts:295: `const from = runs && line.id.includes('__') ? line.id.split('__')[0]! : '';`
-- src/presentation/player-view.ts:326: `private static own(id: string): number { return /^origin__/.test(id) ? 0 : 1; }`
+- src/presentation/narrator.ts:196: `&& !(/__shut$/.test(o.id) && seenBefore.has(o.id)) && !altered.includes(o)), opening);`
+- src/presentation/narrator.ts:296: `const from = runs && line.id.includes('__') ? line.id.split('__')[0]! : '';`
+- src/presentation/player-view.ts:324: `private static own(id: string): number { return /^origin__/.test(id) ? 0 : 1; }`
 - src/presentation/prologue.ts:79: `const why = (campaign.module.observations ?? []).find(o => o.id.startsWith('origin__') && o.id !== this.arriva`
 - src/presentation/prologue.ts:115: `if (a.command && !a.disabled && a.does?.startsWith(own) && !into.some(c => c.command === a.command)) {`
 - src/presentation/scene.ts:136: `private static across(c: Choice): boolean { return /__z\d+_(strike|cast|follow)(\(|$)/.test(c.command ?? ''); `
@@ -173,7 +165,7 @@ a step through a town, a return journey, a sale or a request for news identified
 quotation marks in mixed prose still decide the speech paragraphs and whether to keep a whole passage (OR-5203)
 
 - src/presentation/said-by.ts:47: `for (const m of text.matchAll(quote)) {`
-- src/presentation/spoken.ts:53: `if (!actor || !form || (form === 'prose' && !SpeechTurns.spans(Typography.curl(text)).some(s => s.quoted))) {`
+- src/presentation/spoken.ts:54: `if (!actor || !form || (form === 'prose' && !SpeechTurns.spans(Typography.curl(text)).some(s => s.quoted))) {`
 - src/frame/scene-told.ts:158: `const spoken = SpeechTurns.spans(Typography.curl(life.text)).some(s => s.quoted);`
 
 ### semantic: row-by-label (1)
@@ -202,16 +194,16 @@ the engine's own words shaped for saying: a stop added, a sentence's first, a la
 - src/presentation/introduced.ts:17: `if (!life.text.startsWith(label)) { return leaf; }`
 - src/presentation/introduced.ts:19: `const lines = leaf.exchange.lines.map(l => l.kind === 'event' && l.text.startsWith(label) && !unsaid.has(l.tex`
 - src/presentation/out-of.ts:7: `const m = /, ([^,]+?) out of ([A-Z][^,]*?)( to |$)/.exec(label);`
-- src/presentation/player-view.ts:177: `return /\{[^}]*\(/.test(name) ? ObservationText.render(name, world, false, bindings ?? {}) : name;`
-- src/presentation/player-view.ts:405: `return name && /^[a-z0-9_]+$/.test(name) ? name.replace(/_/g, ' ') : name;`
+- src/presentation/player-view.ts:175: `return /\{[^}]*\(/.test(name) ? ObservationText.render(name, world, false, bindings ?? {}) : name;`
+- src/presentation/player-view.ts:403: `return name && /^[a-z0-9_]+$/.test(name) ? name.replace(/_/g, ' ') : name;`
 - src/presentation/speech-turns.ts:103: `if ((ch !== '‘' && ch !== '“') || (i > 0 && !/[\s([{—–]/.test(line.charAt(i - 1)))) { continue; }`
 - src/presentation/tending.ts:31: `const [who, what] = one.label.includes(': ') ? one.label.split(/: (.*)/s) : [undefined, one.label.toLowerCase(`
 - src/presentation/tending.ts:101: `return label.includes(name) ? label : /\bthem\b/.test(label) ? label.replace(/\bthem\b/, name) : '${name}: ${l`
 - src/presentation/words.ts:24: `const m = /^((?:To|Into|Out to|Up|Down|Back to) .+?) (?:— |(?=by ))(.+)$/.exec(label);`
 - src/presentation/words.ts:53: `return /[.!?]$/.test(said) ? said : '${said}.';`
-- src/presentation/words.ts:97: `const lone = /^Examine — (.+)$/.exec(label)?.[1];`
-- src/presentation/words.ts:99: `const at = /^[Ll]ook at (.+) — Look closely$/.exec(label)?.[1];`
-- src/presentation/words.ts:116: `return '${said}${/[.!?]$/.test(said) ? '' : '.'} ${told}'.trim();`
+- src/presentation/words.ts:95: `const lone = /^Examine — (.+)$/.exec(label)?.[1];`
+- src/presentation/words.ts:97: `const at = /^[Ll]ook at (.+) — Look closely$/.exec(label)?.[1];`
+- src/presentation/words.ts:114: `return '${said}${/[.!?]$/.test(said) ? '' : '.'} ${told}'.trim();`
 - src/frame/four-words.ts:92: `const tried = /^exit:[^/]+\/\d+:/.test(c.id) ? / — (.+)$/.exec(c.label)?.[1] : undefined;`
 - src/frame/menu-model.ts:295: `const ask = /^(Ask|Tell|Show|Offer|Give|Pay) (about|what|why|how|if|for|whether|that|where|who)\b/.exec(label)`
 - src/frame/menu-model.ts:298: `return /^\w+( \w+)?( of| at| to| with)?$/.test(label) ? '${label} ${this.inline(subject.name)}' : label;`
@@ -252,7 +244,7 @@ a verb or a pronoun agreeing with its subject, a line chosen for its grammar: gr
 a review or a lint whose purpose is words (the voice tables' review, the prose lint, the asks' census, whether words are readable at all)
 
 - src/presentation/ground-words.ts:26: `for (const c of GroundWords.all(sub.choices).filter(x => x.teaches && x.command && /^Ask /.test(x.label))) {`
-- src/presentation/player-view.ts:161: `if (PlayerView.slot.test(row.choice.name)) { throw new Error('Unfilled slot in a row: ${row.choice.name}'); }`
+- src/presentation/player-view.ts:159: `if (PlayerView.slot.test(row.choice.name)) { throw new Error('Unfilled slot in a row: ${row.choice.name}'); }`
 - src/presentation/prose-lint.ts:30: `const m = re.exec(text);`
 - src/presentation/speech-prose.ts:40: `const quoted = SpeechTurns.spans(line).filter(s => s.quoted);`
 - src/presentation/worded.ts:15: `static said(words: string | undefined): boolean { return !!words && /[\p{L}\p{N}]/u.test(words); }`
@@ -332,15 +324,15 @@ the engine's own request grammar (travel:, follow:, focus:page:, focus:ask:, vie
 
 a world query by a relation's name (world.test(ModuleWriter.call(…))), no read of words
 
-- src/presentation/company-knowledge.ts:116: `return !!QueryIndex.of(world.module, name) && world.test(ModuleWriter.call(name, ...args));`
-- src/presentation/company-knowledge.ts:119: `return world.relates(name) && world.test(ModuleWriter.call(name, ...args));`
+- src/presentation/company-knowledge.ts:128: `return !!QueryIndex.of(world.module, name) && world.test(ModuleWriter.call(name, ...args));`
+- src/presentation/company-knowledge.ts:131: `return world.relates(name) && world.test(ModuleWriter.call(name, ...args));`
 - src/presentation/company-light.ts:41: `private static unlit(w: Campaign['world'], place: string): boolean { return w.test(ModuleWriter.call('unlit', `
 - src/presentation/guarded.ts:22: `if (!party || !w.test(ModuleWriter.call('been', party, place))) { return undefined; }`
 - src/presentation/information-view.ts:18: `return world.test(ModuleWriter.call(name, ...args));`
 - src/presentation/known-country.ts:110: `been(place: string): boolean { return this.world.test(ModuleWriter.call('been', this.actor, place)); }`
 - src/presentation/outcome.ts:113: `const shown = teachers.filter(t => !this.known(world, actor, t.fact) && (!t.place || after.test(ModuleWriter.c`
 - src/presentation/patience.ts:47: `return world.relates(name) && world.test(ModuleWriter.call(name, g));`
-- src/presentation/player-view.ts:106: `return world.relates(name) && world.test(ModuleWriter.call(name, ...args));`
+- src/presentation/player-view.ts:104: `return world.relates(name) && world.test(ModuleWriter.call(name, ...args));`
 - src/presentation/presence.ts:95: `: this.test(world, 'unlit', place) && !this.test(world, 'capable', actor, 'light');`
 - src/presentation/presence.ts:102: `return world.relates(name) && world.test(ModuleWriter.call(name, ...args));`
 - src/presentation/waits.ts:38: `if (w.test(ModuleWriter.call(leaf.name, ...leaf.args.map(a => (a === 'actor' ? party : a))))) { continue; }`
@@ -401,3 +393,12 @@ The counts describe the patterns the instrument recognizes. For example, it
 did not count the old parsing of the command for a repeated pat or a feat.
 Those now use the animal and method bound by the act. Three decisions still
 depend on quotation marks in mixed prose.
+
+## Witnesses, arrivals and waits (OR-9547)
+
+The count fell from 47 to 44. Feedback carries the words the company witnessed
+alongside the labelled line. A fight can keep the witness even if its label changes.
+A plain arrival and an uneventful wait identify themselves at the point where
+feedback supplies their text. An authored consequence beginning “You arrive at”
+survives both narration and the Story. A speaker can say “Time passes.” without
+erasing the question. The counterexamples are in test/small/told-contract.
