@@ -411,6 +411,7 @@
   "terror": "cause-fear",
   "time_stop": "time-stop",
   "true_sight": "true-seeing",
+  "true_resurrection": "true-resurrection",
   "weakness": "ray-of-enfeeblement",
   "weird": "weird"
  },
@@ -445,6 +446,7 @@
   "cure_moderate": "test/cure-wounds.test.ts",
   "cure_serious": "test/cure-wounds.test.ts",
   "cure_critical": "test/cure-wounds.test.ts",
+  "true_resurrection": "test/spellcasting.test.ts",
   "bless": "test/bless.test.ts",
   "hold_person": "test/hold-person.test.ts",
   "shield": "test/shield-of-faith.test.ts",

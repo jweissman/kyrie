@@ -3,6 +3,7 @@ import { describe, expect, it } from 'bun:test';
 import { Content } from '../src/content';
 import { CreatureStore } from '../src/creature-store';
 import { FieldUse } from '../src/campaign/field-use';
+import { Advancement } from '../src/rules/advancement';
 import { Spellcasting } from '../src/rules/spellcasting';
 
 const spells = ['cure', 'bless', 'anoint', 'prayer', 'resist_fire', 'cure_serious'];
@@ -62,6 +63,29 @@ describe('prepared spells', () => {
     expect(store.get(ally.id).state.conditions.map(s => s.id)).toEqual(['poisoned']);
     expect(store.get(caster.id).state.slots).not.toEqual(slots);
     expect(events.some(e => e.type === 'remove' && e.detail === 'srd_splendid')).toBe(true);
+  });
+  it('a level-17 cleric learns and casts True Resurrection on a dead companion in the field', () => {
+    const caster = Casters.cleric(17);
+    caster.state.advances = { qualities: 0, spells: 1 };
+    expect(Advancement.learnable(caster)).toContain('true_resurrection');
+    Advancement.learn(caster, 'true_resurrection');
+    const outgoing = caster.state.prepared![8]![0]!;
+    expect(Spellcasting.prepare(caster.state, 8, outgoing, 'true_resurrection')).toBe(true);
+    const dead = new Content('true-resurrection').createCreature(ItemCatalog.canon, 'bran', {
+      raceId: 'human', classId: 'warrior'
+    });
+    dead.state.hp = 0;
+    dead.state.conditions.push({ id: 'slain', remaining: 1, clock: 'until-removed' });
+    const store = new CreatureStore(ItemCatalog.canon, [caster, dead]);
+
+    const events = FieldUse.perform(store, ['dori', 'bran'], {
+      ability: 'true_resurrection', caster: 'dori', target: 'bran', seed: 'true-resurrection'
+    });
+
+    expect(events.some(e => e.type === 'revive' && e.target === 'bran')).toBe(true);
+    expect(store.get('bran').state.hp).toBe(store.get('bran').base.maxHp);
+    expect(store.get('bran').state.conditions.some(c => c.id === 'slain')).toBe(false);
+    expect(store.get('dori').state.slots![8]).toBe(0);
   });
   it('preparing a spell in a ready slot readies it at once; in a spent slot, after the next rest', () => {
     const dori = Casters.cleric(3);

@@ -37,6 +37,8 @@ describe('the SRD fidelity census', () => {
       .toMatchObject({ grade: 'E1', mapped: 'dispel_magic', missing: [] });
     expect(records.find(r => r.id === 'dispel-magic-greater')?.missing).toEqual(['effect.dispel.greater']);
     expect(records.find(r => r.id === 'antimagic-field')?.missing).toContain('effect.dispel.area');
+    expect(records.find(r => r.id === 'true-resurrection'))
+      .toMatchObject({ grade: 'E3', mapped: 'true_resurrection', missing: [] });
     expect(records.find(r => r.id === 'heal-mass'))
       .toMatchObject({ grade: 'E2', mapped: 'mass_heal', missing: [] });
     expect(new Content('spell:fireball').generate('srd_spell_record', { id: 'fireball' }))
@@ -169,7 +171,7 @@ describe('SRD fidelity rows', () => {
       'burning_hands',
       'calm_emotions', 'centipede/long', 'chain_lightning', 'command', 'comprehend_languages', 'cone_of_cold', 'cure', 'cure_critical', 'cure_disease', 'cure_moderate', 'cure_serious', 'disrupt_undead', 'divine_favor',
       'entangle', 'fireball', 'flesh_to_stone', 'hold_animal', 'hold_person', 'life_drain', 'lightning_bolt', 'magic_missile', 'mass_curse', 'mirror_image', 'paralyzing_touch', 'protection_from_evil', 'rat/cellar', 'rat/midden', 'ray_of_frost', 'remove_fear', 'resist_fire', 'shield',
-      'shocking_grasp', 'sleep', 'terror', 'weakness']);
+      'shocking_grasp', 'sleep', 'terror', 'true_resurrection', 'weakness']);
     expect(SpellFidelity.row('cloudkill', 'cloudkill').grades).toEqual({ structural: 'fail', resolution: 'fail',
       identity: 'unassessed' });
     expect(SpellFidelity.row('fireball', 'fireball').grades).toEqual({ structural: 'pass', resolution: 'pass',
