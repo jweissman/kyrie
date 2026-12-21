@@ -1,3 +1,5 @@
+import { PresenterNode } from '../../src/presentation/presenter-graph';
+import { CompanyBed } from '../../src/presentation/company-bed';
 import { describe, expect, it, spyOn } from 'bun:test';
 import { AimContinuity } from '../../src/presentation/aim-continuity';
 import { CompanyLodging } from '../../src/presentation/company-lodging';
@@ -42,6 +44,30 @@ const walked = async (deep: boolean, beforeLast?: () => void) => {
 };
 const led = (t: Tiny) => t.glance.acts.map(a => `${a.why} ${a.label}`);
 describe('the way out of a site walked through', () => {
+  it('remembers a posted lead only after seeing its sign, independent of the post’s name', async () => {
+    const t = await Tiny.start(`
+      Place town "Holm" is settlement at 0, 0.
+      Place green "the green" is room within town outdoors.
+      Place jetty "the jetty" is room within town outdoors.
+      Passage lane "the lane" is path between green and jetty.
+      Thing old_u_notice_post "an old marker" at green { }
+      Thing rail "a slate" at jetty { }
+      Person nell "Nell" at jetty { Role "a fisher". }
+      Entity tide: fact "A net has washed up at the mouth.".
+      Observe slate near rail of rail as sign when not knows(party, tide) "A wet notice.".
+      Initially Assert askedOf(tide, nell).
+      Company party "You" of 1 at green.
+      Goal false.`, { party, horizon: ['discovery', 'probing'] });
+    const { oracle } = PresenterNode;
+    try {
+      PresenterNode.oracle = true;
+      expect(CompanyBed.home(t.campaign, undefined, false)).toBeUndefined();
+      await t.perform('go(t__lane,t__jetty)');
+      expect(CompanyBed.home(t.campaign, undefined, false)).toBe('t__town');
+      await t.perform('go(t__lane,t__green)');
+      expect(CompanyBed.home(t.campaign, undefined, false)).toBe('t__town');
+    } finally { PresenterNode.oracle = oracle; }
+  });
   it('gives way at the fallen stones to the way on toward the working unseen below the stair', async () => {
     const home = spyOn(AimContinuity, 'townward'), bed = spyOn(CompanyLodging, 'rest');
     try {

@@ -98,7 +98,7 @@ and travel: (MapRows: Doable's rows carry their command as does), and the bark's
 
 | class | reads |
 |---|---|
-| semantic | 31 |
+| semantic | 30 |
 | formatting | 50 |
 | diagnostics | 13 |
 | catalog | 7 |
@@ -113,15 +113,14 @@ whether words name someone, by a name found in them (Acquainted, GroundRules, Te
 - src/presentation/ground-rules.ts:155: `const k = first.length > 2 ? this.view(at).knowledge.find(x => named.test(x.text)) : undefined;`
 - src/narrative/telling.ts:215: `return !!name && (said.includes(name) || (/^[A-Z]\w{2,}$/.test(first) && new RegExp('\\b${first}\\b').test(sai`
 
-### semantic: kind-by-name (26)
+### semantic: kind-by-name (25)
 
-a kind read from a name or an id's naming convention (an installed relation's <module>__, origin__, standing__, __opens, __shut, _u_notice_post, _traveller, a numbered band member, a tract's id, an epithet after a comma, inn and shrine, a spell of light, a level that rises): wants the kind declared where it is made
+a kind read from a name or an id's naming convention (an installed relation's <module>__, origin__, standing__, __opens, __shut, _traveller, a numbered band member, a tract's id, an epithet after a comma, inn and shrine, a spell of light, a level that rises): wants the kind declared where it is made
 
 - src/presentation/aim-placed.ts:22: `&& e.call.name.includes('__')) && this.stands(r, actor));`
 - src/presentation/atmosphere.ts:45: `const wind = sky !== 'under' && Atmospheres.windy.test(said);`
 - src/presentation/charge.ts:35: `const first = (screen.aims ?? []).filter(a => a.id.includes('__')).map(a => a.id.split('__')[0]!)`
 - src/presentation/charge.ts:45: `|| !(screen.observed.some(o => o.id.startsWith('${Charge.origin}__')) || opening);`
-- src/presentation/company-bed.ts:18: `const post = campaign.module.entities.find(e => /_u_notice_post$/.test(e.id))?.id;`
 - src/presentation/glance-lines.ts:293: `for (const r of (module.rules ?? []).filter(x => x.id.endsWith('__opens'))) {`
 - src/presentation/known-country.ts:129: `if (!names) { names = relations.filter(r => r.name.endsWith('__${end}')).map(r => r.name); had.by.set(end, nam`
 - src/presentation/map-rows.ts:39: `return !!tracts && screen.place.id.startsWith(tracts) && /^\d+$/.test(screen.place.id.slice(tracts.length));`
@@ -276,7 +275,7 @@ the engine's own request grammar (travel:, follow:, focus:page:, focus:ask:, vie
 - src/presentation/charge.ts:82: `const followed = new Set(acts.filter(a => a.choice.startsWith('follow:')).map(a => a.label));`
 - src/presentation/charge.ts:83: `return acts.filter(a => a.choice.startsWith('follow:')`
 - src/presentation/choice-ids.ts:10: `static folded(c: { id: string; command?: string }): boolean { return c.id.startsWith(this.fold) && !c.command;`
-- src/presentation/company-bed.ts:58: `return c.exit ? ways.get(c.exit) : /^travel:(.+)$/.exec(c.choice)?.[1];`
+- src/presentation/company-bed.ts:76: `return c.exit ? ways.get(c.exit) : /^travel:(.+)$/.exec(c.choice)?.[1];`
 - src/presentation/doable-journeys.ts:88: `const to = /^travel:(.+)$/.exec(r.does ?? '')?.[1];`
 - src/presentation/doable-journeys.ts:110: `const to = /^travel:(.+)$/.exec(command ?? '')?.[1];`
 - src/presentation/doable-journeys.ts:168: `: (r.does?.startsWith('travel:') && !JourneyFold.keeps(kept, r.does)) || (to && crossing.has(to)) ? { ...r, ma`
@@ -496,3 +495,11 @@ out, is a way across country. The act carries that reading to both menus.
 In test/small/cross-hex-act the fog can be entered by wading, left by following
 water or escaped by feeling for the bank. An unrelated wait named z3_strike
 stays with the company. The count falls from 33 to 31.
+
+## The well-post and the way home (OR-9547)
+
+The post carries a sign shown until a lead is known. The lead names whom to ask.
+The company must have seen the post before the town counts as home by that sign.
+In test/small/gold-out-townward the old marker's id fooled the earlier reading.
+The slate at the jetty now counts once visited and is remembered on return.
+The cold comparison runs at each step. Thirty semantic reads remain.
