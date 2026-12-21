@@ -77,6 +77,29 @@ describe('a module installed as a part of another', () => {
     expect(split.entities).toContain('host__cellar');
     expect(split.coins[0]).toBeGreaterThan(0);
   });
+  it('shares rule declarations across books while their own lands and facts stay local', async () => {
+    const c = await load('whole');
+    const book = new OverlayBundleSource(source, {
+      'parts/shore.json': JSON.stringify({ version: 1, source: ['shore.kyr'], rules: ['world'] }),
+      'parts/shore.kyr': `Module shore "Shore" {
+        Entity skerry: landkind "the reef". Entity reef_news: fact "The reef is awash.".
+        Place sands "the sands" is room at 0, 0 outdoors.
+        Goal false.
+      }` });
+    const shared = () => c.module.entities.filter(e => ['landkind', 'perk', 'tradeclass', 'degree'].includes(e.type)
+      || e.id.includes('temper_words_')).map(e => e.id).sort();
+    const before = shared();
+    for (const id of ['east', 'west']) {
+      await c.install({ id, bundle: book.resolve('parts/shore.json'), chapter: true }, book);
+      expect(c.module.entities.some(e => e.id === `${id}__reef_news`)).toBe(true);
+    }
+    expect(shared()).toEqual([...before, 'east__skerry', 'west__skerry'].sort());
+    expect(before).toContain('land_river');
+    expect(before).toContain('trade_arms');
+    expect(before).toContain('by_one');
+    expect(before.some(id => id.startsWith('temper_words_'))).toBe(true);
+    expect(c.module.entities.some(e => e.type === 'perk')).toBe(true);
+  });
   it('keeps a reserved chapter out of the journey until its own goal joins', async () => {
     const start = await load('whole');
     const own = (text: string, chart?: object) => JSON.stringify({ version: 1, source: [text], rules: ['world'], chart });

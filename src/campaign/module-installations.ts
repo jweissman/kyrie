@@ -110,7 +110,7 @@ export class ModuleInstallations {
   }
   // The entity of the world (or the module joining it) with an id.
   static entity(module: Module, id: string) { return this.keyed.entities.index(module.entities).get(id); }
-  // An installation brings its own entities (an import must match the type it names; only canonical ones may be
+  // An installation brings its own entities (an import must match its type; only rule or catalog entries may be
   // declared twice, identically) and may not reset imported or campaign-owned state.
   private static admit(existing: Module['entities'], incoming: Module, draft: ModuleDraft) {
     const known = this.keyed.entities.index(existing), imports = new Set(draft.imports);
@@ -119,9 +119,11 @@ export class ModuleInstallations {
       if (ModuleInstallations.completes(draft, previous, entity)) { continue; }
       if (imports.has(entity.id)) {
         if (!previous || previous.type !== entity.type) { throw new Error(`Invalid typed import ${entity.id}`); }
-      } else if (previous && !(ModuleNamespace.canonical.includes(entity.type)
-        && (previous === entity || JSON.stringify(previous) === JSON.stringify(entity)))) {
-        throw new Error(`Duplicate entity ${entity.id}`);
+      } else if (previous) {
+        const shared = draft.ruleEntities?.has(entity.id) || ModuleNamespace.canonical.includes(entity.type);
+        if (!shared || (previous !== entity && JSON.stringify(previous) !== JSON.stringify(entity))) {
+          throw new Error(`Duplicate entity ${entity.id}`);
+        }
       }
     }
     // What a module says of an imported entity by a name of its own (The Patient Star's breath and memories of the
