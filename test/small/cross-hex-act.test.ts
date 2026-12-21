@@ -1,3 +1,6 @@
+import { ScreenModel } from '../../src/ui/screen-model';
+import { SceneModel } from '../../src/presentation/scene';
+import { Intentions } from '../../src/ui/intentions';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../../src/campaign/overlay-bundle-source';
 import { PlaySession } from '../../src/session/play-session';
@@ -40,6 +43,32 @@ class Fen {
   static offered(t: Tiny): string[] { return PlayerView.choices(t.campaign).map(r => r.action.schema ?? r.action.id); }
 }
 describe('an act that would cross into another hex', () => {
+  it('offers the way off trail and back from its effects, even under another name', async () => {
+    const t = await Tiny.start(`
+      Place region "The fens" is region.
+      Place t0 "The marsh" is wilderness within region at 0, 0.
+      Place ford "The ford" is room within t0 outdoors.
+      Place fog "In the fog" is room within t0 outdoors.
+      Company party "You" of 1 at ford.
+      Relation trying(group).
+      Action wade(actor: group) "Wade in" {
+        Requires at(actor, ford). On success { Retract at(actor, ford). Assert at(actor, fog). } }
+      Action z3_strike(actor: group) "Wait" { Requires at(actor, ford). }
+      Action grope(actor: group) "Feel for the bank" {
+        Requires at(actor, fog). On success { Assert trying(actor). } }
+      Rule ashore when trying(party) { Retract trying(party). Retract at(party, fog). Assert at(party, ford). }
+      Action follow(actor: group) "Follow the stream" {
+        Requires at(actor, fog). On success { Retract at(actor, fog). Assert at(actor, ford). } }
+      Goal false.`, { horizon: [], chart: { width: 1, height: 1, cover: '.', rivers: [], roads: {}, parts: {},
+        places: { t0: 0, ford: 0 } } });
+    const screen = ScreenModel.build(t.campaign), scene = SceneModel.build(screen);
+    expect(scene.far.map(c => c.does)).toContain('t__wade');
+    expect(scene.you.map(c => c.does)).toContain('t__z3_strike');
+    expect(Intentions.book(screen).find(s => s.tone === 'way')?.choices.map(c => c.does)).toContain('t__wade');
+    await Played.leg(t.session, scene.far.find(c => c.does === 't__wade')!.command!);
+    const fog = ScreenModel.build(t.campaign);
+    expect(SceneModel.build(fog).far.map(c => c.does)).toEqual(expect.arrayContaining(['t__grope', 't__follow']));
+  });
   it('a local entrance places its destination in the same hex only in the joined campaign', async () => {
     const t = await Fen.start(), original = t.campaign.copy();
     const source = new OverlayBundleSource(NodeBundleSource.shared, {

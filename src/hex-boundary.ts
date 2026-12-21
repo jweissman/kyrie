@@ -53,6 +53,13 @@ export class HexBoundary {
     }
     return marked.has(wild.id);
   }
+  static offTrail(module: Module, id: string): boolean {
+    const byId = EntityIndex.of(module.entities).byId;
+    if (byId.get(id)?.space?.kind !== 'room') { return false; }
+    const line = Spatial.ancestry(byId, id), land = line.findLast(e => e.space!.kind === 'region');
+    const chart = land && module.charts?.[land.id];
+    return !!chart && this.nowhere(module, chart, line);
+  }
   static cell(module: Module, id: string): number | undefined {
     return this.once(this.cells, module, id, () => this.celled(module, id));
   }

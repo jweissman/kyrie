@@ -13,7 +13,7 @@ export class Intentions {
       ...this.gather('look', 'Look', this.of(sections, 'thing'), 'Look at'),
       ...this.go(sections),
       ...this.of(sections, 'company').map(s => ({ ...s, title: 'Yourself',
-        choices: s.choices.filter(c => !this.across(c)) })),
+        choices: s.choices.filter(c => !c.offTrail) })),
     ].filter(s => s.choices.length);
   }
   // The ways about the place the company is in, and the ways that set out across country (a road, a path into wild
@@ -27,11 +27,10 @@ export class Intentions {
     return [...near.length ? [{ ...base, id: 'ways', title: 'Go', choices: near }] : [],
       ...far.length ? [{ ...base, id: near.length ? 'ways-out' : 'ways', title: near.length ? 'Set out' : 'Go', choices: far }] : []];
   }
-  private static far(c: Choice): boolean { return (c.minutes ?? 0) > 10 || this.across(c); }
+  private static far(c: Choice): boolean { return (c.minutes ?? 0) > 10 || !!c.offTrail; }
   // Striking out across wild country, and finding the way again, are ways to go, not things to do where you stand.
-  private static across(c: Choice): boolean { return /__z\d+_(strike|cast|follow)(\(|$)/.test(c.command ?? ''); }
   private static astray(sections: Section[]): Choice[] {
-    return sections.filter(s => s.tone === 'company').flatMap(s => s.choices.filter(c => this.across(c)));
+    return sections.filter(s => s.tone === 'company').flatMap(s => s.choices.filter(c => !!c.offTrail));
   }
   private static of(sections: Section[], tone: Section['tone']): Section[] { return sections.filter(s => s.tone === tone); }
   // Each subject as one choice: what can be done with it, if there is only one thing; otherwise a choice that opens

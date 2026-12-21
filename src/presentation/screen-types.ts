@@ -48,7 +48,7 @@ export interface Act {
   // Where doing it takes the company, by its action's movement (a way's destination): never read from its command.
   to?: string;
   // Whether doing it takes the company somewhere (its action moves it), as against what is done at a way.
-  moves?: boolean;
+  offTrail?: true; moves?: boolean;
   // Whether doing it teaches the company something (its action's success is that it knows a fact): what is said to
   // someone that tells, drawn as knowledge where they are marked for it (the owner's player report, 12 November).
   teaches?: boolean;
