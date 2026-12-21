@@ -9,6 +9,8 @@ import type { ExportRole } from './module-exports';
 
 export interface ModuleDraft {
   id: string; seed: string; instance: CampaignInstance; imports: string[]; exports: Record<string, string>;
+  // Definitions contributed by the named ruleset. A book can still declare its own land kinds and facts.
+  ruleEntities?: ReadonlySet<string>;
   roles?: BoundRole[]; experience?: number;
   // The roles its manifest declares for its exports, by export (see ModuleExports).
   exported?: Record<string, ExportRole>;
@@ -45,15 +47,19 @@ export class ModuleNamespace {
     // A company's standing (station.kyr): one station_commoner, whichever installation asks lowly(party).
     'station',
     // A persona's words (core.kyr's persona): one persona_valor, whichever installation asks.
-    'personaword'];
+    'personaword',
+    // The same trait catalog supplies all installations with their level choices (ModuleAssembly).
+    'perk'];
+  private readonly ruleEntities: ReadonlySet<string>;
   private entities: Record<string, string>;
   private functions: Record<string, string>;
   private kinds: Record<string, string>;
   constructor(private instance: CampaignInstance, private rules: Module, private bindings: ModuleBindings) {
     const scope = `${bindings.id}__`;
+    this.ruleEntities = new Set(rules.entities.map(e => e.id));
     this.entities = Object.fromEntries(instance.module.entities.map(e => [e.id,
-      bindings.imports[e.id] ?? ((bindings.globals.includes(e.id) || ModuleNamespace.canonical.includes(e.type)) ? e.id
-        : scope + e.id)]));
+      bindings.imports[e.id] ?? ((this.ruleEntities.has(e.id) || bindings.globals.includes(e.id)
+        || ModuleNamespace.canonical.includes(e.type)) ? e.id : scope + e.id)]));
     // The language's receipt relation is one for every installation (WorldReceipts), its keys each installation's.
     const shared = [...rules.relations, ...rules.measures, ...rules.queries].map(f => f.name)
       .concat(WorldReceipts.relation);
@@ -230,6 +236,7 @@ export class ModuleNamespace {
       pressures: definition.pressures.map(p => ({ ...p, id: this.entities[p.id]!, measure: this.call(p.measure) })),
       outcomes: definition.outcomes.map(o => ({ ...o, predicate: this.predicate(o.predicate) })) };
     return { id: this.bindings.id, seed: this.bindings.seed, instance: { ...this.instance, module, campaign },
+      ruleEntities: this.ruleEntities,
       imports: Object.values(this.bindings.imports), exports: Object.fromEntries(
         Object.entries(this.bindings.exports).map(([name, local]) => {
           const id = this.entities[local] ?? this.vocabulary(local);
