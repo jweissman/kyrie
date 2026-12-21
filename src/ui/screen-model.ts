@@ -270,14 +270,15 @@ export class ScreenModel {
   // "10 minutes left" in daylight, and after a night's sleep, read as burning on (play 7).
   private static light(view: PlayerSnapshot, items: ItemRow[], unlit: boolean): { light?: string } {
     const lit = view.party.flatMap(m => m.conditions.filter(c => this.burning[c]).map(c => `${m.name}'s ${this.burning[c]}`
-      + `${c !== 'lit' && !unlit ? ', put out' : ''}${m.lasting?.[c] ? `${c !== 'lit' && !unlit ? ' with' : ','} `
+      + `${c !== 'lit' && !unlit ? ', ready for the dark' : ''}${m.lasting?.[c] ? `${c !== 'lit' && !unlit ? ' with' : ','} `
         + `${FictionalTime.spoken(m.lasting[c])} left` : ''}`)).concat(unlit ? items.flatMap(i => i.shines ?? []) : []);
     if (!lit.length && !unlit) { return {}; }
     const spare = ([[this.count(items, 'torch'), 'torch', 'torches'], [this.count(items, 'candle'), 'candle', 'candles'],
       [this.count(items, 'lamp_oil'), 'flask of oil', 'flasks of oil']] as [number, string, string][])
       .filter(([n]) => n > 0).map(([n, one, many]) => `${n} ${n === 1 ? one : many}`).join(', ');
+    const charged = view.party.some(m => m.conditions.includes('lamplit'));
     return { light: `${lit.length ? lit.join('; ') : 'Nothing lit'} · ${spare ? `${spare} to spare` : 'nothing to spare'}`
-      + (ItemUses.dry(items) ? ' · a lamp, and no oil for it' : '') };
+      + (ItemUses.dry(items) ? charged ? ' · no spare oil' : ' · a lamp, and no oil for it' : '') };
   }
   private static count(items: ItemRow[], kind: string): number { return items.filter(i => i.kind === kind).length; }
   private static look(catalog: ItemCatalog,

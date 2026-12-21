@@ -214,7 +214,7 @@ Module belongings "What the company carries" {
   // Only a flame is put out (a candle, a torch, a lantern): a light that is no flame (the Bonfire's, a jar of moonlight)
   // is not, and was offered as if it were (OR-7987).
   Action douse_light(actor: group, carrier: member) "Put out {carrier}'s light for good" {
-    Description "What is left of it is spent: a torch put out is done with, and a lantern's oil goes with it.".
+    Description "Putting it out spends the remaining candle, torch or oil.".
     Time 1 minute.
     Requires able(actor) and memberOf(carrier, actor) and awake(carrier) and brings(carrier, flame).
     Resolve douse(carrier).
@@ -229,6 +229,7 @@ Module belongings "What the company carries" {
       and itemKind(vessel, shape) and burns(shape, form) and memberOf(holder, actor) and awake(holder)
       and ownedItem(dose, holder) and itemKind(dose, form) and relieves(carrier, form).
     Resolve consume(dose, holder, carrier).
+    Result "{carrier} fills {vessel} and tests its wick. Ready for the dark." when at(actor, ?here) and not unlit(?here).
     Result "{carrier} fills {vessel} and lights it.".
   }
   Action transfer_item(actor: group, cargo: item, carrier: member, recipient: member) "Give {cargo} to {recipient}" {

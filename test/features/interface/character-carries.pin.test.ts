@@ -73,7 +73,7 @@ describe('Interface › What they carry', () => {
     const day = t.screen.party[0]!;
     expect(day.boons ?? []).not.toContainEqual(expect.stringMatching(/torchlit/i));
     expect(day.sheet!.worn.find(w => w.slot === 'light')!.flame)
-      .toEqual({ kind: 'torchlit', name: 'Torch', lit: false, left: '30 minutes', said: 'carried, put out, with 30 minutes left' });
+      .toEqual({ kind: 'torchlit', name: 'Torch', lit: false, left: '30 minutes', said: 'ready for the dark, with 30 minutes left' });
     t.campaign.commitWorld(t.campaign.world.apply([{ kind: 'assert', call: ModuleWriter.call('unlit', 't__yard') }]));
     const dark = t.look().screen.party[0]!;
     expect(dark.boons).toContainEqual(expect.stringMatching(/^Torchlit · 30 min left$/));

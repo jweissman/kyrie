@@ -44,7 +44,7 @@ export class WornSlots {
     const held = kind && c.state.conditions.find(s => s.id === kind);
     if (!kind || !held) { return worn; }
     const name = this.flames[kind]!, left = held.clock === 'world-time' ? FictionalTime.spoken(held.remaining) : undefined;
-    const said = `${unlit ? 'lit' : 'carried, put out'}${left ? `, with ${left} left` : ''}`;
+    const said = `${unlit ? 'lit' : 'ready for the dark'}${left ? `, with ${left} left` : ''}`;
     const flame = { kind, name: name.replace(/^./, x => x.toUpperCase()), lit: unlit, ...left ? { left } : {}, said };
     return worn.map(w => w.slot === 'light' ? { ...w, flame } : w);
   }
