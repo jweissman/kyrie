@@ -1,8 +1,13 @@
+import { WorldReceipts, ModuleWriter, type World } from 'kyr-lang';
 import { EventDelta } from '../../src/campaign/event-delta';
 import { expect } from 'bun:test';
 import type { Journey } from '../../src/session/journey';
 
 // The two ways through the mill grate and the company the player takes up to the yard.
+export const beaten = (w: World) => w.test(ModuleWriter.call('routed', 'oubliette__captain'))
+  || w.test(ModuleWriter.call('routed', 'oubliette__riders')) || w.test(ModuleWriter.call('dead', 'oubliette__captain'));
+export const slipped = (j: Journey) => j.holds('receipt',
+  WorldReceipts.key('oubliette', 'slip_out_through_the_wheel_slot_to_the_ford'));
 export const pit = (j: Journey) => j.holds('at', 'party', 'region__s1_oubliette_pit');
 export const grate = (j: Journey, state: string) => j.holds('state', 'oubliette__pitgrate', `oubliette__${state}`);
 export const aledFree = (j: Journey) => j.holds('freedBy', 'oubliette__miller', 'party');

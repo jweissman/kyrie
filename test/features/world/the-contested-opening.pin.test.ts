@@ -12,7 +12,7 @@ import { Marks } from '../../../src/presentation/marks';
 import type { Campaign } from '../../../src/campaign/campaign';
 import type { CreatureStore } from '../../../src/creature-store';
 import { ModuleWriter } from 'kyr-lang';
-import { ambush, payMorrow, spent, pit, grate, aledFree, has, rolled, dark, lit, freed, below, armed } from '../../support/mill-journey';
+import { beaten, slipped, ambush, payMorrow, spent, pit, grate, aledFree, has, rolled, dark, lit, freed, below, armed } from '../../support/mill-journey';
 import { Walked } from '../../support/walked';
 import { Runner } from '../../../src/cli/runner';
 import { ChoiceList } from '../../../src/presentation/choice-list';
@@ -251,7 +251,7 @@ describe('the contested opening, the oubliette under the mill', () => {
       : ModuleWriter.call('toldBy', 'oubliette__captain', 'oubliette__kell', 'oubliette__alarm');
     expect(w().test(way)).toBe(true);
     expect(w().test(ModuleWriter.call('state', 'oubliette__bellrope', 'oubliette__cut'))).toBe(true);
-    expect(w().test(ModuleWriter.call(take === 'pass' ? 'oubliette__talked' : 'oubliette__beaten', me))).toBe(true);
+    expect(take === 'pass' ? w().test(ModuleWriter.call('knows', me, 'oubliette__reeve')) : beaten(w())).toBe(true);
     expect(forecast).toBeDefined();
     if (take === 'fail') {
       expect(Marks.asks(forecast!)).toBe(false);
@@ -425,10 +425,10 @@ describe('the contested opening, the oubliette under the mill', () => {
     await armed(j);
     await j.play('Wait an hour');
     expect(watch(j)).toBeLessThan(24);
-    expect(j.holds('oubliette__noosed', 'oubliette__miller')).toBe(false);
+    expect(j.holds('at', 'oubliette__miller', yard(j))).toBe(false);
     while (watch(j) < 24) { await j.play('Wait an hour'); }
-    expect(j.holds('oubliette__noosed', 'oubliette__miller')).toBe(true);
     expect(j.holds('at', 'oubliette__miller', yard(j))).toBe(true);
+    expect(aledFree(j)).toBe(false);
     expect(j.latest).toContain('drag Aled Hale up to his wheel');
     await j.play('Wait an hour');
     expect(j.holds('dead', 'oubliette__miller')).toBe(true);
@@ -442,7 +442,7 @@ describe('the contested opening, the oubliette under the mill', () => {
       const j = await begin('pufopude');
       await armed(j);
       await rolled(j, 'pass', 'Slip out through the wheel-slot to the ford');
-      expect(has(j, 'slipped')).toBe(true);
+      expect(slipped(j)).toBe(true);
       expect(j.holds('travelsWith', 'oubliette__wenna', 'party')).toBe(true);
       // Released: the drama is no longer the aim, and the origin's errand is the company's again.
       expect((j.screen().aims ?? []).some(a => a.id.startsWith('oubliette__'))).toBe(false);
@@ -469,7 +469,7 @@ describe('the contested opening, the oubliette under the mill', () => {
     expect(road(j)).toBe(false);
     const gold = j.campaign.world.number(ModuleWriter.call('quantity', 'party', 'gold'));
     await payMorrow(j);
-    expect([holds(j), has(j, 'beaten')]).toEqual([false, false]);
+    expect([holds(j), beaten(j.campaign.world)]).toEqual([false, false]);
     expect(j.holds('dead', 'oubliette__miller')).toBe(false);
     expect(j.campaign.world.number(ModuleWriter.call('quantity', 'party', 'gold'))).toBe(gold);
     expect((j.screen().aims ?? []).some(a => a.id.startsWith('oubliette__'))).toBe(false);
@@ -586,9 +586,9 @@ describe('the contested opening, the oubliette under the mill', () => {
     await armed(j);
     await j.play('Cut the bell-rope');
     await rolled(j, 'fail', 'Slip out through the wheel-slot');
-    expect([has(j, 'slipped'), has(j, 'seen')]).toEqual([false, true]);
+    expect([slipped(j), j.holds('witnessed', 'oubliette__captain', 'oubliette__flight')]).toEqual([false, true]);
     // Met as a lost bout is: hauled out and pitched into the ford, the opening left, Aled to hang at noon.
-    expect(has(j, 'thrown')).toBe(true);
+    expect(j.holds('knows', 'oubliette__captain', 'oubliette__ban')).toBe(true);
     expect(/oubliette_(pit|cellar|yard)$/.test(whereAt(j))).toBe(false);
     expect(j.latest).toContain('Rats in my wheel');
     expect((j.screen().aims ?? []).some(a => a.id.startsWith('oubliette__'))).toBe(false);
@@ -608,7 +608,7 @@ describe('the contested opening, the oubliette under the mill', () => {
       await j.play('Attack');
       expect(j.holds('yielded', 'party', 'oubliette__captain') || j.holds('yielded', 'party', 'oubliette__riders'))
         .toBe(true);
-      expect([j.holds('captured', 'oubliette__captain', 'party'), has(j, 'thrown'), pit(j)]).toEqual([true, false, true]);
+      expect([j.holds('captured', 'oubliette__captain', 'party'), j.holds('knows', 'oubliette__captain', 'oubliette__ban'), pit(j)]).toEqual([true, false, true]);
       expect(j.latest).toContain('drop you through the grate');
       expect(j.choices().filter(c => /Morrow|captain/i.test(c.label) && /^Attack|^Fight/.test(c.label))).toEqual([]);
     }, 300000);

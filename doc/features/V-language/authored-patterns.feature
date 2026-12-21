@@ -114,7 +114,10 @@ Feature: Generated stories that play authored patterns with local people, places
       the next roll. The 13 repeat questions now read the original topic's installed receipt. The receipt
       alone does not count as a consequence. Kell lowering the ladder and bolting it on escape
       change the grate. The wheel-pit flags lift whether Aled or the player digs. Paying Morrow transfers
-      the sack to him. The 46 acts read six distinct private gates, down from 27.
+      the sack to him. The 46 acts now read and write no private gates,
+      down from 27 read. Morrow remembers the argument and rejects the lie, the wheel escape keeps its
+      receipt or its witness, and control of the yard determines whether Aled stands there under the noose.
+      Rule memory outside these acts still needs review.
       Telling from the delta and the remaining word reads still need proof.
     When: M22-beta, Instruments
 

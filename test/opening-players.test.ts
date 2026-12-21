@@ -1,3 +1,4 @@
+import { beaten } from './support/mill-journey';
 import { inspected, script, written } from './support/oubliette-lines';
 import { describe, expect, it } from 'bun:test';
 import { AutoplayRun } from '../src/autoplay/run';
@@ -260,7 +261,7 @@ describe("the oubliette's knot", () => {
     expect(j.offers('Tell Morrow the silver lies in the toll-pit')).toBe(true);
     expect(j.offers('Attack')).toBe(true);
     await played(j, [['Tell Morrow he has no right to the mill', 'pass']], broken);
-    expect([has(j, 'talked'), has(j, 'beaten'), j.holds('captured', 'party', 'oubliette__captain')]).toEqual([true, false, false]);
+    expect([j.holds('knows', 'party', 'oubliette__reeve'), beaten(j.campaign.world), j.holds('captured', 'party', 'oubliette__captain')]).toEqual([true, false, false]);
     expect(at(j, 'oubliette__captain')).not.toBe('region__s1_oubliette_yard');
     expect(j.holds('knows', 'party', 'oubliette__reeve')).toBe(true);
     // Talked round, he rides off whole: the loss is the law's, and whom he answers to still deals with the company.
@@ -273,7 +274,7 @@ describe("the oubliette's knot", () => {
     const j = await begin(), broken: string[] = [];
     await yard(j, broken);
     await played(j, [['Tell Morrow the silver lies in the toll-pit', 'pass']], broken);
-    expect([j.holds('captured', 'party', 'oubliette__captain'), has(j, 'talked'), has(j, 'beaten')]).toEqual([true, false, false]);
+    expect([j.holds('captured', 'party', 'oubliette__captain'), j.holds('knows', 'party', 'oubliette__reeve'), beaten(j.campaign.world)]).toEqual([true, false, false]);
     expect(at(j, 'oubliette__captain')).toBe('region__s1_oubliette_pit');
     expect(j.holds('captured', 'oubliette__captain', 'party')).toBe(false);
     // His riders carry it to the one who paid for the ride (OR-9160).
@@ -286,10 +287,10 @@ describe("the oubliette's knot", () => {
     await yard(j, broken);
     // A contested act failed is met: Morrow hears no more of it, and the knot stays open by the other ways.
     await played(j, [['Tell Morrow he has no right to the mill', 'fail']], broken);
-    expect([has(j, 'rebuffed'), j.offers('Tell Morrow he has no right')]).toEqual([true, false]);
+    expect([j.holds('toldBy', 'oubliette__captain', 'party', 'oubliette__lawless'), j.offers('Tell Morrow he has no right')]).toEqual([true, false]);
     expect(j.offers('Attack')).toBe(true);
     await fight(j, broken);
-    expect(has(j, 'beaten')).toBe(true);
+    expect(beaten(j.campaign.world)).toBe(true);
     expect(has(j, 'feud', 'oubliette__captain', 'party')).toBe(true);
     resolved(j);
     expect(broken).toEqual([]);
@@ -311,7 +312,7 @@ describe("the oubliette's knot", () => {
     await played(j, ['Cut the bell-rope', 'Up to the mill yard'], broken);
     expect(Glanced.of(j.session).glance.acts.find(a => a.continues)?.label).toMatch(/^Down to the wheel-race cellar/);
     await fight(j, broken);
-    expect([has(j, 'beaten'), j.holds('captured', 'oubliette__captain', 'party'), at(j, 'party')]).toEqual([false, true, 'region__s1_oubliette_pit']);
+    expect([beaten(j.campaign.world), j.holds('captured', 'oubliette__captain', 'party'), at(j, 'party')]).toEqual([false, true, 'region__s1_oubliette_pit']);
     expect(turned(j)).toBe(false);
   }, 60000);
   // Paid with the toll-silver, Morrow rides off with it, and the one who paid for his ride has a third: the company
@@ -574,6 +575,8 @@ describe('the careful reader\'s third run, replayed', () => {
     for (let n = 0; n < 12 && j.offers('Attack'); n++) { await played('Attack'); }
     await played('Take the iron bar off the wheel-shaft', 'Lever up the race-grating', 'Cut the bell-rope',
       'Lift the wheel-pit flags and dig', 'Up to the mill yard', ['Tell Morrow the silver lies', 'fail']);
+    expect(j.holds('assumesFalse', 'oubliette__captain', 'oubliette__decoy')).toBe(true);
+    expect(j.offers('Tell Morrow the silver lies')).toBe(false);
     // Morrow's patience spent by the first try, the second, failed, brings him on: the fight opens on its roll.
     let opened: string[] | undefined;
     const since = c.history.length;

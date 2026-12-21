@@ -19,8 +19,8 @@ describe('an opening in scene form', () => {
     expect(census.unsourced).toEqual([]);
     expect(census.missing).toEqual([]);
     expect(census.privateReads).toEqual([]);
-    const flags = census.privateRequirements.map(r => r.flag);
-    expect(flags.length).toBeLessThanOrEqual(6);
+    expect(census.privateRequirements).toEqual([]);
+    expect(census.privateWrites).toEqual([]);
     const recalls = mill.actions.filter(a => a.recalls);
     expect(recalls.length).toBeGreaterThanOrEqual(13);
     for (const a of recalls) {
@@ -28,11 +28,8 @@ describe('an opening in scene form', () => {
       expect(a.requires).toMatchObject({ kind: 'and', right: receipt });
       expect(mill.actions.find(q => q.id === a.recalls)!.success).toContainEqual({ kind: 'assert', call: receipt });
     }
-    for (const gone of ['caged', 'penned', 'sheltered', 'paid', 'dug', 'banked']) { expect(flags).not.toContain(gone); }
     const trap = mill.actions.find(a => a.id === 'tell_morrow_the_silver_lies_in_the_toll_pit')!;
     expect(trap.success).toContainEqual({ kind: 'assert', call: ModuleWriter.call('captured', 'actor', 'captain') });
-    expect(flags).not.toContain('kellTaken');
-    expect(flags).not.toContain('ruseFailed');
     const ambush = mill.actions.find(a => a.id === 'take_kell_as_he_steps_off_the_ladder')!;
     expect(ambush.success).toContainEqual({ kind: 'assert', call: ModuleWriter.call('captured', 'actor', 'kell') });
     expect(ambush.failure).toContainEqual({ kind: 'assert', call: ModuleWriter.call('toldBy', 'captain', 'kell', 'alarm') });
@@ -140,7 +137,7 @@ describe('an opening in scene form', () => {
     expect(source).toContain('Relation grudge(group, group) private.');
     expect(source).toContain('Objective o_pit when (state(pitgrate, raised)) and (not been(party, cellar)) toward cellar ');
     expect(source).toMatch(new RegExp(String.raw`Rule noon_hangs when \(day\(clock\) > 1 or hour\(clock\) >= 12\) .* `
-      + String.raw`\{ Slay miller\. Retract noosed\(miller\)\.`));
+      + String.raw`\{ Slay miller\. Retract at\(miller, cellar\)\. Retract at\(miller, yard\)\.`));
     expect(o.manifest.source).toBe('opening.scene');
     expect(existsSync('data/openings/oubliette/opening.kyr')).toBe(false);
     expect(source).toContain('Entity party: group "You".');

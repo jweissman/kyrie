@@ -33,7 +33,10 @@ export class OpeningSpine {
     const requirements = m.actions.flatMap(a => this.flags(m, a.requires).map(flag => ({ flag, action: a.id })));
     const privateRequirements = [...new Set(requirements.map(r => r.flag))].sort().map(flag => ({ flag,
       actions: requirements.filter(r => r.flag === flag).map(r => r.action) }));
-    return { actions: m.actions.length, unsourced, privateRequirements, incidents: incidents.length,
+    const kept = new Set([...m.relations, ...m.measures].filter(r => r.private).map(r => r.name));
+    const privateWrites = m.actions.flatMap(a => [...a.success, ...a.failure].filter(c => kept.has(c.call.name))
+      .map(c => ({ action: a.id, flag: c.call.name })));
+    return { actions: m.actions.length, unsourced, privateRequirements, privateWrites, incidents: incidents.length,
       missing: incidents.filter(i => !i.source).map(i => i.incident),
       privateReads: incidents.filter(i => i.flags.length) };
   }
