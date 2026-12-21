@@ -14,7 +14,8 @@ export class Happenings {
     const directions: Direction[] = [];
     // A rule saying a bound fact in full carries the parts the author declared for that fact.
     // No search by rendered words. A quotation embedded in a longer account stays in that account.
-    const passage = rule.lines ?? (rule.by ? undefined : ObservationText.passage(say, next, binding));
+    const passage = rule.lines ?? (rule.by ? [{ text: say, by: rule.by }]
+      : ObservationText.passage(say, next, binding));
     const lines = passage?.map(l => this.line(l, next, binding, directions));
     const text = lines ? lines.map(l => l.text).join(' ') : this.line({ text: say, by: rule.by }, next,
       binding, directions).text;

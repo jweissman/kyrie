@@ -41,7 +41,7 @@
   Initially Assert established(heard). Initially Assert knows(party, heard).
   Initially Assert leadsTo(heard, inn). Initially Assert leadsVia(heard, indoor).
   Objective work when not been(party, inn) and not genteel(party) toward inn "Go to {inn} and ask after the work in {home} that others will not do.".
-  Rule work_told when at(party, inn) and not knows(party, stones) and not genteel(party) once says "‘Work?’ says {keeper}. ‘Hiring on pays coppers. The tally-board pays better, and all of it is under {wilds}.’" { }
+  Rule work_told when at(party, inn) and not knows(party, stones) and not genteel(party) once says "‘Work?’ says {keeper}. ‘Hiring on pays coppers. The tally-board pays better, and all of it is under {wilds}.’" said by keeper { }
   Objective work_woods when been(party, inn) and not knows(party, stones) and not genteel(party) toward inn "Ask {keeper} about {wild}: what pays in {home} comes out of them.".
 // The one who draws the maps of the country (the owner, 2 December: "openings stay in the hex ... you could visit a
 // surveyor"; src/world/surveyors.ts places them): in the reference game's first town, found by asking after the map

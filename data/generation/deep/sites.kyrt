@@ -130,7 +130,7 @@
 --- below
   // The keeper of the inn hearing, once, that the company has been below the first level.
   Relation {w}_below_told().
-  Rule {w}_below_talk when been(party, {below}) and at(party, {at}) and at({keeper}, {at}) and not {w}_below_told() says {!said} { Assert {w}_below_told(). Assert onTheHouse({keeper}, party). }
+  Rule {w}_below_talk when been(party, {below}) and at(party, {at}) and at({keeper}, {at}) and not {w}_below_told() says {!said} said by {keeper} { Assert {w}_below_told(). Assert onTheHouse({keeper}, party). }
 --- blight
   // The land round it, while what keeps its bottom is there and after.
   Observe {site}_blight at {site} as sign when able({keeper}) {!text}.

@@ -335,7 +335,7 @@ Kyr <: KyrEffect {
   RuleWhere = "heard" Anchor -- heard
     | Anchor -- plain
   RuleOnce = "once"
-  RuleSays = "says" string RuleAgain?
+  RuleSays = "says" EventLine RuleAgain?
   // And after that each in turn, round again: a parrot's repertoire (QTC-A35).
   RuleAgain = "again" string RuleThen*
   RuleThen = "then" string

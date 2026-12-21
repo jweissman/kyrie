@@ -44,6 +44,17 @@ describe('speech said by a declared speaker', () => {
     const read = ModuleParser.parse(ModuleWriter.write(book));
     expect(read.entities.find(e => e.id === fact)?.lines).toEqual([{ text: "'Hold!'", by: 'nell' }]);
   });
+  it('keeps the speaker through writing a rule and its later words', () => {
+    const book = ModuleParser.parse(`Module m "M" {
+      Person nell "Nell" nowhere { Role "a keeper". }
+      Rule bell when true says "Wait." said by nell again "Come in." then "Shut the door." { }
+      Goal false.
+    }`);
+    const read = ModuleParser.parse(ModuleWriter.write(book));
+    expect(read.rules?.find(r => r.id === 'bell')).toMatchObject({
+      say: 'Wait.', by: 'nell', again: 'Come in.', then: ['Shut the door.'],
+    });
+  });
   it('reads said by on an Event and a press on an act', () => {
     const m = ModuleParser.parse(`Module m "M" {
   Entity party: group "You". Person morrow "Morrow" nowhere { Role "a captain". }

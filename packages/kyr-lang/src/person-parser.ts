@@ -135,10 +135,11 @@ export class PersonParser {
   // Circus friction 26, WPC-26).
   // Each written after `then` is said in its turn after that, and round again (a parrot's repertoire, said in order:
   // Quittance's wk 2, QTC-A35, whose parrot took twenty rules and six measures).
-  static RuleSays(_says: Node, text: Node, again: Node): { say: string; again?: string; then?: string[] } {
+  static RuleSays(_says: Node, text: Node, again: Node): { say: string; by?: string; again?: string; then?: string[] } {
     const after = again.children[0];
     const then = after?.children[2]?.children.map(t => ModuleParser.ast(t.children[1]!) as string);
-    return { say: ModuleParser.ast(text) as string,
+    const line = ModuleParser.ast(text) as import('./module').EventLine;
+    return { say: line.text, ...line.by ? { by: line.by } : {},
       ...after ? { again: ModuleParser.ast(after.children[1]!) as string } : {}, ...then?.length ? { then } : {} };
   }
   // What someone with the company says on coming somewhere that matters to them, once (A Winter in Carth's friction
