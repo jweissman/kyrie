@@ -1,3 +1,4 @@
+import { Costs } from '../../src/costs';
 import { heapStats } from 'bun:jsc';
 import { Caches } from 'kyr-lang';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
@@ -20,15 +21,22 @@ export class Headroom {
   // Refuse a comparison if a larger world stops offering the control act.
   private static async decision(j: Journey, command: string): Promise<number> {
     const times: number[] = [];
+    const samples = [];
     for (let i = 0; i < 8; i++) {
       const copy = Journey.of(j.session.copy());
       const act = copy.choices().find(c => c.command === command);
       if (!act) { throw new Error(`The company can no longer choose ${command}`); }
-      const t = performance.now();
+      const mark = Costs.mark(), t = performance.now();
       await copy.offer(act);
+      const offered = performance.now();
       copy.choices();
-      if (i) { times.push(performance.now() - t); }
+      const end = performance.now();
+      if (i) {
+        times.push(end - t);
+        samples.push({ elapsed: end-t, offerMs: offered-t, choicesMs: end-offered, stages: Costs.said(Costs.since(mark)) });
+      }
     }
+    console.log('DECISION', JSON.stringify(samples.sort((a,b)=>a.elapsed-b.elapsed)[3]));
     return Math.round(times.sort((a, b) => a - b)[3]! * 10) / 10;
   }
   static async measure(seed: string): Promise<void> {
@@ -51,9 +59,10 @@ export class Headroom {
     let joined = 0;
     for (let i = 0; i <= requests.length; i++) {
       if (i) {
-        const at = performance.now();
+        const start = Costs.mark(), at = performance.now();
         await c.install(requests[i - 1]!, source, false, false);
         joined += performance.now() - at;
+        if ([1,10,30,59].includes(i)) { console.log('INSTALL', i, Costs.said(Costs.since(start))); }
       }
       if (![0, 10, 30, requests.length].includes(i)) { continue; }
       const at = performance.now();

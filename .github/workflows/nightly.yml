@@ -520,6 +520,32 @@ jobs:
   # been cut off at its limit every night (runs 49241024643, 49405100105), so that its later specs were never read and
   # shard 1's reds had hidden the same way until 14 December (OR-8672); 103 files. And 45 minutes: at six, the shard
   # holding the long walks (spectrum-hour, mono-hour) was still cut off at 30 (run 49433341117).
+  headroom:
+    if: inputs.only == 'headroom'
+    name: Conversation and adventure head costs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: kyrie
+          sparse-checkout: |
+            /*
+            !/assets/
+          sparse-checkout-cone-mode: false
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: 1.4.3 }
+      - run: bun install --frozen-lockfile
+      # The parse store across runs, as ci.yml keeps it.
+      - uses: actions/cache@v4
+        with:
+          path: kyrie/node_modules/.cache/kyrie-parse
+          key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}
+          restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
+      - name: Measure the same carter conversation across corpus sizes
+        run: |
+          bun scripts/quality/headroom.ts s0
+          bun scripts/quality/headroom.ts s0
   browser:
     if: ${{ (!inputs.only && github.ref == 'refs/heads/main') || contains(format(' {0} ', inputs.only), ' browser ') }}
     name: "4 · browser specs ${{ matrix.shard }}/6"
