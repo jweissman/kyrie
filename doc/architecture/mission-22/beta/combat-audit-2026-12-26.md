@@ -238,3 +238,27 @@ The forecourt interruption is a change of behaviour on search. The empty
 turns and the mage's loss persist with that change removed. A new replay
 checksum alone cannot clear the latter trial. Follow the mage's fifth trip
 and compare the first-level bands by room before retuning the grave.
+
+### The mage at the cavern (r5, OR-10354)
+
+On 73597fb0a, job 156885458088 played the same s0 mage with Lambert. Each
+first-level cost uses twelve trials. The percentages are median hit points lost
+against the dead of the mound alone. The last column counts all first-level
+encounters below a tenth across the three callings.
+
+| Passage-grave | Warrior | Thief | Mage | Mage victories | Below a tenth |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Three original zombies | 10% | 23% | 58% | 9/12 | 11/24 |
+| Two mound zombies | 10% | 9% | 26% | 9/12 | 12/24 |
+| Three mound zombies | 10% | 18% | 100% | 1/12 | 11/24 |
+
+With three mound zombies the mage fell on trip four. With two, the extra
+trivial encounter was the thief's. The mage reached the third depth on trip
+five. Job 156888402027 shows the mouther arriving from the pool on watch 320.
+The company still had 8/8 and 22/25 hit points. A second listen spent the next
+watch. The mouther used psychic damage, acid and a final blow against Lambert.
+
+The careful player recreated the decision context each turn. Replacing its
+arrival record lost the memory of the room before the mouther came. The test
+now passes a new wrapper each time, as the walk does. Keep both experimental
+bands off main. The cost and the mage's ability to survive are separate checks.
