@@ -13,7 +13,7 @@ import { SheetWalks, type SheetRun } from './contact-sheet-walks';
 // light and the five things, the aim, the drummer, the hole searched, the burned farm by the creep, the straggler
 // fought, the standard's head on the army's road, back, the standard raised. The ravine on Iscoed, where the arcology
 // stands, the dark, the light, the aim, the salvager, the search, the spider fought, the gallery by the
-// service ladder, the pack-rat fought, the governor on the Landing, back, the wheel counting. Each page pictured, and
+// service ladder, the pack-rat fought, the governor at the lip, back, the wheel counting. Each page pictured, and
 // the page's milliseconds from Begin to it logged.
 //   bun scripts/contact-sheets.ts --walks hole,ravine --sizes 1280x800,390x844
 interface Opening { id: string; begun: Record<string, unknown>; steps: readonly [string, string][] }
@@ -43,7 +43,7 @@ export class SheetOpenings {
     ['spider', 'The spider fought at the foot of the ladder'],
     ['gallery', 'Up the ladder into the engine gallery: the pack-rat on its nest'],
     ['fought', 'The pack-rat fought: coins, and the wheel\'s mark'],
-    ['governor', 'Up the long stair to the Landing, and the governor in the rat\'s hoard'],
+    ['governor', 'Up the long stair to the lip of the cut, and the governor in the rat\'s hoard'],
     ['back', 'Back down the stair and the ladder to the wheel, the governor carried'],
     ['wheel', 'The governor set: the wheel counting, mathematics, the Last Number']] };
   // The coast's first town (settlement archetypes, OR-7590): a life come over the hills into a coast seed's fishing
@@ -169,10 +169,10 @@ export class SheetOpenings {
       case 'dog': return this.fight(/dog\/0:Attack/);
       case 'farm': return d.choose('Up to the burned farm');
       case 'spider': return this.fight(/spider\/0:Attack/);
-      case 'gallery': return d.choose('To the engine gallery');
+      case 'gallery': return d.go('region__s1_ravine_gallery');
       case 'fought': return this.fight(/(straggler|tender)\/0:Attack/);
       case 'head': await d.choose('To the army\'s road'); return this.within('ol.led [data-act] >> visible=true', 'Take');
-      case 'governor': await d.choose('Up to the Landing'); return this.within('ol.led [data-act] >> visible=true', 'Take');
+      case 'governor': await d.go('region__s1_ravine_top'); return this.within('ol.led [data-act] >> visible=true', 'Take');
       case 'back': return this.back();
       // Its look pressed alone (OR-8669): what it asks, in the resting scene's frame.
       case 'looked': await MonoDriver.enter(this.page, '[data-act="holearmymorning__standard#look"] >> visible=true');
@@ -186,7 +186,7 @@ export class SheetOpenings {
     if (this.at.opening.id === 'hole') {
       await this.d.choose('To the burned farm'); return this.d.choose('Down to the hiding-hole');
     }
-    await this.d.choose('Down to the engine gallery'); return this.d.choose('To the foot of the cut');
+    await this.d.go('region__s1_ravine_gallery'); return this.d.go('region__s1_ravine_floor');
   }
   async begin(): Promise<void> {
     await this.page.waitForFunction(() => 'kyrieMono' in window);
