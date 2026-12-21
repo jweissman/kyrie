@@ -3,6 +3,7 @@ import { SceneModules } from 'kyr-lang';
 import type { BundleSource } from '../campaign/bundle-source';
 import type { BundleManifest } from '../campaign/module-bundle';
 import type { Entry, Placement, ScenarioManifest } from './world-assembler';
+import { RegionKey } from './region-key';
 import type { Region } from './region-writer';
 import { Outfitters } from './outfitters';
 import { ModuleSource, type FileSource } from './kyr-values';
@@ -101,11 +102,12 @@ export class StoryPeople {
   // The protagonist's own family (kin) are of the protagonist's people; and no one of a story is called by the
   // protagonist's own name (a dwarf's brother had been Harbek, as Harbek was, and a dwarf Rangrim met a Rangrim: the
   // fresh playtests of 7 November).
-  static folk(placement: Placement, region: Region, kin?: { folk?: string; own?: string }): Record<string, DeemValue> {
+  static folk(placement: Pick<Placement, 'bindings'>, region: Region, kin?: { folk?: string; own?: string }): Record<string, DeemValue> {
     const town = region.settlements.find(t => Object.values(placement.bindings).includes(t.id));
     // The protagonist's own name is not among them: creation draws and takes it apart from the country's (Setting.held)
     // so that the country is the same whoever comes (OR-4544).
-    return { ...town ? { folk: town.folk ?? region.ancestry, townName: town.name } : {}, taken: this.country(region),
+    return { taken: this.country(region), ...town ? { folk: town.folk ?? region.ancestry, townName: town.name,
+      townKey: RegionKey.town(region, town) } : {},
       ...kin?.folk ? { folk: kin.folk, kin: true, ...kin.own ? { own: kin.own } : {} } : {} };
   }
 }

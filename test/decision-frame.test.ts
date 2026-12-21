@@ -44,10 +44,9 @@ describe('the frame after an act, in kite', () => {
   it('says what an answer opened, and leads a company of one to the brother who would now join it', async () => {
     await g.perform('talk_to(drover__son)');
     const v = await g.perform('drover__son_plan');
-    // (Lambert: his given name drawn apart from the town's, the Company's hand and its overdue delver among them. He
-    // was Walter Sedge until OR-8722 renamed the town: the drover's kin are drawn by the town's name.)
-    expect(v.after).toMatchObject({ attempt: 'Ask Lambert Brook what he means to do',
-      result: '\'Go after him,\' says Lambert Brook.' });
+    const brother = g.screen.people.find(p => p.id === 'drover__son')!.name.split(',')[0]!;
+    expect(v.after).toMatchObject({ attempt: `Ask ${brother} what he means to do`,
+      result: `'Go after him,' says ${brother}.` });
     expect(v.after!.next).toMatchObject({ choice: 'drover__son#talk', command: 'recruit(drover__son)', why: 'companion' });
     expect(v.acts.find(a => a.choice === 'drover__son#talk')).toMatchObject({ for: 'recruit(drover__son)',
       note: 'would join you' });
