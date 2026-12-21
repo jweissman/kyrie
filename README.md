@@ -28,9 +28,10 @@ branch each time its tests pass, so it is always the latest version.
 
 | For | Start with |
 |---|---|
+| what Kyrie is, in one document | [the product bible](doc/BIBLE.md) |
 | the current state of the project | [doc/STATUS.md](doc/STATUS.md) and the running log in [doc/NEWS.md](doc/NEWS.md) |
 | the design and where it is heading | [doc/design/DIRECTION.md](doc/design/DIRECTION.md), [the vision](doc/design/VISION.md), [the doctrine](doc/design/DOCTRINE.md) |
-| writing adventures and content | the authoring guide (doc/authoring/README.md (archived: docs-prune-2026-12-28)) and [data/README.md](data/README.md) |
+| writing adventures and content | [the authoring guide](doc/dev/authoring.md) and [data/README.md](data/README.md) |
 | how the code is organised | [the architecture overview](doc/architecture/README.md) and [the contract](doc/CONTRACT.md) |
 | contributing (people and agents) | [AGENTS.md](AGENTS.md) and [how work is done](doc/dev/workflow.md) |
 | known bugs and open work | [the buglist](doc/architecture/bugs.md) and [the register](doc/architecture/open-register.md) |
