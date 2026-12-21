@@ -77,13 +77,7 @@ export class Glance {
     const { acts: picked, continuance } = AimContinuity.of(campaign, screen, { acts: Promotion.pick(leadable, s),
       cands: led.filter(c => !c.held), s,
       ...aside ? { aside: aside.said } : {}, ...out ? { out } : {} });
-    // Nothing led at all, everything here gone round (OR-417): the way toward the town, where the next true lead is.
-    // And hurt in a town with still nothing led: a rest here, or the way out it came by (HurtRest).
-    // Only where nothing within the hex leads at all (a site hexes off, the aim seen through), a way beyond it, which
-    // every client draws as the map opened on it (DoableJourneys.mapped): never nothing.
-    const on = [picked, ...[near, led].map(l => l.filter(c => !c.held)).flatMap(f => [AimContinuity.townward(campaign,
-      { acts: picked, cands: f, ...out ? { out } : {} }), CompanyLodging.rest(f, reading.needs, Promotion)])]
-      .find(x => x.length) ?? [];
+    const on = picked.length ? picked : GlanceSituation.fallback(campaign, [near, led], reading.needs, out);
     const held = TalkWeight.heldFor(campaign, Undertakings.heldFor(campaign, screen, on));
     const folded = HeldLead.fold(campaign, { acts: held, cands: led }, HeldActs.follow(screen), screen);
     const acts = DoableJourneys.within(screen, Charge.once(LedWords.with(campaign, HeldActs.with(folded.acts,

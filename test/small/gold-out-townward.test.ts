@@ -1,4 +1,6 @@
-import { describe, expect, it } from 'bun:test';
+import { describe, expect, it, spyOn } from 'bun:test';
+import { AimContinuity } from '../../src/presentation/aim-continuity';
+import { CompanyLodging } from '../../src/presentation/company-lodging';
 import { Tiny } from '../support/tiny';
 
 // The way out of a site walked through goes toward the town, and never against the way on to the unseen (OR-8094; the
@@ -31,23 +33,28 @@ const holm = (deep: boolean) => `
 const party = [{ name: 'Wenna', raceId: 'human' as const, classId: 'ranger' as const }];
 // Walked as the company walked it: into the woods, the stones, down to the stair and up the seam to the cellar; or to
 // the cellar first, down the seam and up the slot to the stones, the working below the stair not gone into.
-const walked = async (deep: boolean) => {
+const walked = async (deep: boolean, beforeLast?: () => void) => {
   const t = await Tiny.start(holm(deep), { party, horizon: [] });
   const steps = deep ? ['go(t__woodpath,t__edge)', 'go(t__barley,t__cellar)', 'go(t__seam,t__stair)', 'go(t__slot,t__stones)']
     : ['go(t__woodpath,t__edge)', 'go(t__ride,t__stones)', 'go(t__slot,t__stair)', 'go(t__seam,t__cellar)'];
-  for (const step of steps) { await t.perform(step); }
+  for (const step of steps) { if (step === steps.at(-1)) { beforeLast?.(); } await t.perform(step); }
   return t;
 };
 const led = (t: Tiny) => t.glance.acts.map(a => `${a.why} ${a.label}`);
 describe('the way out of a site walked through', () => {
+  it('gives way at the fallen stones to the way on toward the working unseen below the stair', async () => {
+    const home = spyOn(AimContinuity, 'townward'), bed = spyOn(CompanyLodging, 'rest');
+    try {
+      const t = await walked(true, () => { home.mockClear(); bed.mockClear(); });
+      expect(led(t)[0]).toMatch(/^leads Down to the stair/);
+      expect(led(t).some(x => x.startsWith('out '))).toBe(false);
+      expect(home).not.toHaveBeenCalled();
+      expect(bed).not.toHaveBeenCalled();
+    } finally { home.mockRestore(); bed.mockRestore(); }
+  });
   it('goes toward the town from the root cellar, not down the seam to the stair', async () => {
     const t = await walked(false);
     expect(led(t)[0]).toBe('out To the edge of the woods');
     expect(led(t).some(x => /stair/.test(x))).toBe(false);
-  });
-  it('gives way at the fallen stones to the way on toward the working unseen below the stair', async () => {
-    const t = await walked(true);
-    expect(led(t)[0]).toMatch(/^leads Down to the stair/);
-    expect(led(t).some(x => x.startsWith('out '))).toBe(false);
   });
 });
