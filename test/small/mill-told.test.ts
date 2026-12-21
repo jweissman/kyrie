@@ -22,6 +22,7 @@ describe('the mill told as it is', () => {
     expect(lowered).toContain('Rule dc_grate_eased when (holding(party, rope))');
     expect(lowered).not.toMatch(/ropeFound/);
     expect(lowered).toMatch(/Observe pit_dark_\d+ at pit as felt [^\n]*"They took your gear/);
+    expect(action('cut_aled_hale_loose_from_the_wheel_shaft')).toContain('"Cut Aled Hale loose"');
     expect(action('cut_aled_hale_loose_from_the_wheel_shaft')).toMatch(/Result "You saw the ropes through on a sickle/);
   });
   it('says nothing stale of the bell-rope and the rats in the cellar (OR-9936)', () => {

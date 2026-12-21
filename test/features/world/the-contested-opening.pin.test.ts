@@ -298,7 +298,7 @@ describe('the contested opening, the oubliette under the mill', () => {
     const told = () => j.taken.at(-1)?.told ?? '';
     const n = (x: string) => j.campaign.world.number(ModuleWriter.call(P(x), 'party'));
     await armed(j);
-    await j.play('Cut Aled Hale loose from the wheel-shaft', 'Cut the bell-rope', 'Up to the mill yard', 'Attack',
+    await j.play('Cut Aled Hale loose', 'Cut the bell-rope', 'Up to the mill yard', 'Attack',
       'To the road into Streamhold', ...['green', 'wood_edge', 'wood_ride', 'wood_stones'].map(x => `>${P(x)}`),
       '?Wait an hour', `>${P('ud')}`, `>${P('taproom')}`, 'Talk to Finnan', 'Ask Finnan for the loft, by the week',
       'Ask Finnan to sell you the loft outright');
@@ -329,7 +329,7 @@ describe('the contested opening, the oubliette under the mill', () => {
     const j = (await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/thief/Cecily',
       '--opening', 'oubliette']))).journey;
     await armed(j);
-    await j.play('Cut Aled Hale loose from the wheel-shaft', 'Cut the bell-rope', 'Up to the mill yard');
+    await j.play('Cut Aled Hale loose', 'Cut the bell-rope', 'Up to the mill yard');
     expect(aledFree(j)).toBe(true);
     expect(j.latest).not.toMatch(/hangs from the rim/);
     await j.play('Attack');

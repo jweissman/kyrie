@@ -489,7 +489,7 @@ SCENE THE CELLAR at cellar
 * when you are in the cellar and the rats are dealt with and Aled is still bound and Aled is roped in the cellar and you are without Wenna:
     ALED. Who's there? If you're Morrow's, get it over with.
     *A man roped to the wheel-shaft lifts his swollen face.*
-* Cut Aled Hale loose from the wheel-shaft [speaker Aled; when Aled is roped in the cellar and Aled is still bound and the company has room; 2 minutes]
+* Cut Aled Hale loose [id cut_aled_hale_loose_from_the_wheel_shaft; speaker Aled; when Aled is roped in the cellar and Aled is still bound and the company has room; 2 minutes]
     *You saw the ropes through on a sickle from the wall. Aled takes his flail off its hook.*
     ALED. I'll stand with you.
     (Aled is free) (Aled joins you) (Aled leaves the wheel-shaft) -> back
