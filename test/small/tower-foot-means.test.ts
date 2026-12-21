@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'bun:test';
+import { KnownWays } from '../../src/presentation/known-ways';
+import { PresenterNode } from '../../src/presentation/presenter-graph';
 import { Tiny } from '../support/tiny';
 
 // OR-8980 (the owner's play of 19 December, night, on pufopude: "I got told to go climb a tower at cloudtower ...
@@ -29,6 +31,25 @@ const tower = `
 const party = [{ name: 'Wenna', raceId: 'human' as const, classId: 'fighter' as const }];
 
 describe('a tower whose way in wants climbing or a rope', () => {
+  it('keeps the blocked stair across a wait and opens it as soon as the rope is bought', async () => {
+    const t = await Tiny.start(tower, { party, horizon: ['belongings', 'services'] });
+    await t.perform('go(t__shop_door,t__shop)');
+    const { oracle, told } = PresenterNode;
+    const stair = () => KnownWays.stand(t.campaign, 't__foot').ways.find(w => w.to === 't__floor');
+    let reads = 0;
+    try {
+      PresenterNode.oracle = true;
+      PresenterNode.told = (name, key) => { if (name === 'ways from here' && key.includes('t__foot')) { reads++; } };
+      expect(stair()?.barred).toBe(true);
+      const before = reads;
+      await t.perform('wait');
+      expect(stair()?.barred).toBe(true);
+      expect(reads).toBe(before);
+      await t.perform('buy_item(t__nest_rope_1,t__member_party_1)');
+      expect(stair()?.barred).toBe(false);
+      expect(reads).toBeGreaterThan(before);
+    } finally { PresenterNode.oracle = oracle; PresenterNode.told = told; }
+  });
   it('says the need at its foot and leads to whoever sells a rope, then in and up', async () => {
     const t = (await Tiny.start(tower, { party, horizon: ['belongings', 'services'] })).follow('climb');
     await t.perform('go(t__track,t__foot)');
