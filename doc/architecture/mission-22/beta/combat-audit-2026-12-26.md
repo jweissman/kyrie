@@ -238,3 +238,45 @@ The forecourt interruption is a change of behaviour on search. The empty
 turns and the mage's loss persist with that change removed. A new replay
 checksum alone cannot clear the latter trial. Follow the mage's fifth trip
 and compare the first-level bands by room before retuning the grave.
+
+### The mage at the cavern (r5, OR-10354)
+
+On 73597fb0a, job 156885458088 played the same s0 mage with Lambert. Each
+first-level cost uses twelve trials. The percentages are median hit points lost
+against the dead of the mound alone. The last column counts all first-level
+encounters below a tenth across the three callings.
+
+| Passage-grave | Warrior | Thief | Mage | Mage victories | Below a tenth |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Three original zombies | 10% | 23% | 58% | 9/12 | 11/24 |
+| Two mound zombies | 10% | 9% | 26% | 9/12 | 12/24 |
+| Three mound zombies | 10% | 18% | 100% | 1/12 | 11/24 |
+
+With three mound zombies the mage fell on trip four. With two, the extra
+trivial encounter was the thief's. The mage reached the third depth on trip
+five. Job 156888402027 shows the mouther arriving from the pool on watch 320.
+The company still had 8/8 and 22/25 hit points. A second listen spent the next
+watch. The mouther used psychic damage, acid and a final blow against Lambert.
+
+The careful player recreated the decision context each turn. Replacing its
+arrival record lost the memory of the room before the mouther came. The branch test
+passes a new wrapper each time, as the walk does. Keep both experimental
+bands off main. The cost and the mage's ability to survive are separate checks.
+
+### Arrival memory on a fresh decision (OR-10354)
+
+With the existing encounters, hosted quantity run 50835041579 passed. All
+three callings survived their five trips. The mage returned with 62, 64,
+41, 37 and 39 coins. The median fifth haul was 50 across the expedition
+seeds. Easy bands stayed at the ceiling of 26%.
+
+In the separate two-zombie trial (job 156892410607) the mage returned with
+62, 55, 42, 45 and 38 coins. Maximum depths were 0, 0, 1, 1 and 0.
+Remembering arrivals changed the route. That walk never repeated the
+third-depth encounter, so it cannot establish that the mage survives it.
+
+The seven-trip control in test/worth-saving-for found a regression in the
+same batch (job 156910082098). With a veteran and without one the company
+fought six times after the hire. The pile reached 582 against 315. Keep
+the player change on its experimental branch pending a comparison. The
+five-trip world gate alone could not detect this.

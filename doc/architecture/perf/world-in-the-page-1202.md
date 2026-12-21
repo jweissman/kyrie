@@ -122,3 +122,39 @@ Gates: check:fast, test:small, the browser specs changed and FEEL (p95 463/430 m
 browser lane on start-1202 (run 46871393096) was red on specs red on main too (folio, menu-still, rest, hold: run
 locally on main at aeff09a8a, the same eight failures); test/world-in-the-page-browser fell in a shard cancelled, so
 CI's baselines stay unset.
+
+### r5 startup experiment on 73597fb0a
+
+In hosted job 156884164704 the same worker loaded ordinary and compressed
+adventure sources in A/B/B/A order. Made ahead measured 2194, 2170, 2022,
+2189 ms against 1849.5 ms. Drawn measured 13251, 12843, 12803, 12894 ms
+against 10176 ms. Neither build met either budget.
+
+Deflating groups of up to 192 Ki characters preserved all 2122 paths, order
+and text. It cut the raw bundle from 18,244,177 to 10,620,511 bytes but grew
+the gzipped transfer from 4,755,837 to 4,834,428 bytes. The slowest local
+first read took 47 ms. Keep this off main. Preparing a reusable world would
+target work that still runs after the sources become available.
+
+### Keep the opening lines with the prepared country (r5, OR-7110)
+
+Trace job 156913857282 showed the setting arriving hundreds of milliseconds
+before the world reply. The default start still lowered the opening script
+to recover the stock lines before creation. Build those lines with the seed,
+under the same content key. The character's own first beat still comes from
+their origin. A different opening, missing lines or a different edition
+takes the original source path.
+
+Job 156918085317 ran test/world-in-the-page-browser four times on one
+Chromium runner in A/B/B/A order, four fresh contexts per case each time.
+A was eddbc95af. B added the prepared lines (68a4282a1).
+
+| Time in ms | A | B | B | A |
+|---|---:|---:|---:|---:|
+| Prepared world reply | 632 | 399 | 424 | 651 |
+| Prepared first page | 1316 | 1111 | 1114 | 1347 |
+| Drawn first page | 7983 | 8088 | 8046 | 8002 |
+
+The prepared first page was about 16% quicker on that runner and still
+over one second. No improvement measured for a drawn country. Other
+runners have been slower. Neither baseline changes on this comparison.
