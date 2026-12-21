@@ -21,6 +21,7 @@ const module = new ModuleCompiler().instantiate(ModuleParser.parse(`Module rooms
   Entity door: passage "Door". Entity trap: passage "Trap". Entity gate: passage "Gate".
   Entity cup: thing "Cup". Entity lamp: thing "Lamp". Entity penny: thing "Penny". Entity ale: thing "Ale".
   Query here(g: group, p: place) means at(g, p) and lit(p).
+  Query lent(a: group, t: thing) means owns(a, t) or owns(a, penny).
   Initially Assert at(party, hall). Initially Assert at(bryn, yard). Initially Assert keeper(bryn).
   Initially Assert connects(door, hall, yard). Initially Assert connects(door, yard, hall).
   Initially Assert connects(trap, hall, cellar). Initially Assert connects(trap, cellar, hall).
@@ -51,6 +52,15 @@ const module = new ModuleCompiler().instantiate(ModuleParser.parse(`Module rooms
     Requires at(actor, site) and lit(site) and not dangerous(site).
   }
   Action count(actor: group, money: thing) "Count {money}" { Requires owns(actor, money) and coin(money). }
+  Action borrow(actor: group, item: thing) "Borrow {item}" {
+    Requires lent(actor, item) and portable(item).
+  }
+  Action leave(actor: group, site: place) "Leave {site}" {
+    Requires at(actor, site) and connects(?way, site, ?beyond).
+  }
+  Action chart(actor: group, way: passage) "Chart {way}" {
+    Requires connects(way, ?from, ?to) and not shut(way).
+  }
   Goal false.
 }`), 'rooms').module;
 const call = ModuleWriter.call;
@@ -102,6 +112,23 @@ class Rooms {
 const fresh = (world: World) => Rooms.afresh(world);
 
 describe('a move re-grounds only the schemas whose reads it changed', () => {
+  it('keeps a join order across moves even when a query leaves a parameter open for one turn', () => {
+    const ops = new Operators(module), start = new World(module).apply(module.initial);
+    const cup = start.apply([assert('owns', 'party', 'cup')]);
+    const paid = cup.apply([assert('owns', 'party', 'penny')]);
+    const back = paid.apply([retract('owns', 'party', 'penny'), retract('at', 'party', 'hall'),
+      assert('at', 'party', 'yard')]);
+    const offers = (world: World) => ops.applicable(world, 'party', new Set(['borrow', 'leave'])).map(o => o.id);
+    // Two ways out of the hall witness one leave. The penny admits every portable item, then only the cup again.
+    expect(offers(cup)).toEqual(['borrow(party,cup)', 'leave(party,hall)']);
+    expect(offers(paid)).toEqual(['borrow(party,cup)', 'borrow(party,lamp)', 'leave(party,hall)']);
+    expect(offers(back)).toEqual(['borrow(party,cup)', 'leave(party,yard)']);
+    // Both directions of the door project to the same binding when the two endpoints are existential.
+    expect(ops.applicable(back, 'party', new Set(['chart'])).map(o => o.id)).toEqual([
+      'chart(party,door)', 'chart(party,gate)']);
+    expect(ops.one(back, 'borrow(party,lamp)', 'party')).toBeUndefined();
+    expect(ops.applicable(back).map(o => o.id)).toEqual(new Operators(module).applicable(back).map(o => o.id));
+  });
   it('keeps every grounding equal to grounding afresh, over seeded walks of moves and of what the schemas read', () => {
     let checked = 0;
     for (const seed of [1, 7, 42, 1126, 2027]) {

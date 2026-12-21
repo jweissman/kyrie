@@ -1,3 +1,4 @@
+import { BindingPlan, type JoinStep } from './binding-plan';
 import { ActionSchemas } from './action-schemas';
 import { Config } from '../ports/config';
 import { ComputedRelations, type Call, type Module, type Operator, type Predicate, type World, Candidates,
@@ -30,7 +31,7 @@ export class Operators {
   // holds 48 MB in all). One made again is the same action.
   private readonly made = new Map<string, Operator>();
   private static readonly kept = 4096;
-  private readonly atoms = new Map<string, Call[]>();
+  private readonly plans = new Map<string, BindingPlan>();
   // What of each schema's precondition is left to ask once its joins have proved some of it (see PreconditionRest).
   private readonly rests = new Map<string, Map<string, Predicate>>();
   // Its schemas filed by what their acts could be done to (OR-5412: what a reader of a few rows grounds).
@@ -210,14 +211,16 @@ export class Operators {
     return !!actual && (type === 'entity' || actual === type)
       && (parameter !== 'actor' || ActionSchemas.mayAct(schema, value!, this.actors));
   }
-  // The positive relation facts a schema's precondition requires, at the top of its conjunction.
-  private required(schema: Operator): Call[] {
-    let atoms = this.atoms.get(schema.id);
-    if (!atoms) {
-      atoms = this.collect(schema.requires, new Set(schema.parameters!.map(p => p.name)), []);
-      this.atoms.set(schema.id, atoms);
+  private plan(schema: Operator, actor: boolean): BindingPlan {
+    const key = actor ? schema.id : '*' + schema.id;
+    let plan = this.plans.get(key);
+    if (!plan) {
+      const names = new Set(schema.parameters!.map(p => p.name));
+      plan = new BindingPlan(names, this.queries, this.collect(schema.requires, names, []),
+        new Set(actor ? ['actor'] : []));
+      this.plans.set(key, plan);
     }
-    return atoms;
+    return plan;
   }
   // A query at the top of the conjunction proposes too (see Candidates), after the facts that constrain as much.
   private collect(p: Predicate, names: Set<string>, out: Call[]): Call[] {
@@ -229,42 +232,39 @@ export class Operators {
     }
     return out;
   }
-  // An atom joined through a parameter already bound reads the working set's own facts (where the actor is, what it
-  // has noticed); one known only by a constant (suits(target, looking)) proposes from the whole world, and is
-  // preferred after: look_closely went through every thing in the world that suits looking, to test whether the
-  // company reached it (scripts/scale-costs, 4,000 rooms: 220 ms a look).
-  private score(atom: Call, names: Set<string>, bound: Set<string>): number {
-    const local = atom.args.some(x => names.has(x) && bound.has(x)) ? 10 : 0;
-    return local + Operators.known(atom, names, bound) - (this.queries.has(atom.name) ? 0.5 : 0);
-  }
-  private static known(atom: Call, names: Set<string>, bound: Set<string>): number {
-    return atom.args.filter(x => !names.has(x) || bound.has(x)).length;
-  }
   // Candidate bindings: join the required facts most-constrained first, then enumerate any parameter they leave
   // open over the entities of its type. A superset of the applicable bindings; applicable() tests each one.
   // proved: the parts every candidate given holds of, as their joins found or tested them (see PreconditionRest).
   private bindings(world: World, schema: Operator, initial: Binding, proved?: Set<Call>): Binding[] {
-    const parameters = schema.parameters!, names = new Set(parameters.map(p => p.name));
+    const parameters = schema.parameters!;
     if (Object.entries(initial).some(([p, v]) => !this.fits(schema, p, v))) { return []; }
-    let rows: Binding[] = [initial];
-    const pending = [...this.required(schema)];
-    while (rows.length && pending.length) {
-      const bound = new Set(Object.keys(rows[0]!));
-      const open = pending.filter(a => a.args.some(x => names.has(x) && !bound.has(x)));
-      if (!open.length) { break; }
-      const atom = open.reduce((best, a) => this.score(a, names, bound) > this.score(best, names, bound) ? a : best);
-      pending.splice(pending.indexOf(atom), 1);
-      const joined = this.join(world, schema, atom, rows);
-      if (joined && proved && !this.queries.has(atom.name) && PreconditionRest.proves(atom)) { proved.add(atom); }
-      rows = this.closed(world, pending, joined ?? rows, { names, proved });
+    // A lookup by id (one) has already given all parameters. Its caller tests the full precondition.
+    if (parameters.every(p => initial[p.name] !== undefined)) { return [initial]; }
+    let rows: Binding[] = [initial], plan = this.plan(schema, initial.actor !== undefined);
+    for (let i = 0; i < plan.steps.length; i++) {
+      const step = plan.steps[i]!;
+      const joined = this.join(world, schema, step, rows);
+      if (!joined) {
+        plan = plan.without(i, rows[0]!);
+        i = -1;
+        continue;
+      }
+      if (!joined.length) { return []; }
+      if (proved && !step.query && PreconditionRest.proves(step.atom)) { proved.add(step.atom); }
+      for (const test of step.tests) { if (proved && PreconditionRest.proves(test)) { proved.add(test); } }
+      rows = step.tests.length ? joined.filter(b => step.tests.every(a => world.test(a, b))) : joined;
+      if (!rows.length) { return []; }
     }
     // A parameter left open is enumerated over the entities of its type, in the module's order: over every entity, a
     // company's raise_quality had tested the whole world's for being a quality each step (performance-report.md §3).
     for (const p of parameters) {
+      if (!rows.length) { return []; }
+      if (rows[0]![p.name] !== undefined) { continue; }
       const pool = p.type === 'entity' ? this.module.entities : EntityIndex.of(this.module.entities).typed(p.type);
-      rows = rows.flatMap(row => row[p.name] !== undefined ? [row] : pool
+      rows = rows.flatMap(row => pool
         .filter(e => this.fits(schema, p.name, e.id)).map(e => ({ ...row, [p.name]: e.id })));
     }
+    if (rows.length < 2) { return rows; }
     const ranked = rows.map(row => ({ row, rank: parameters.map(p => this.order.get(row[p.name]!) ?? 0) }));
     return ranked.sort((a, b) => a.rank.reduce((d, v, i) => d || v - b.rank[i]!, 0)).map(r => r.row);
   }
@@ -287,40 +287,28 @@ export class Operators {
       return out;
     });
   }
-  // The rows that hold every required fact the joins so far have bound all of, each taken from what is pending (it
-  // must hold of any binding that is an act). Joined only while it had something left open, such a fact had been
-  // tested only with the whole precondition at the end: give's every thing carried by everyone here (2,148 candidates
-  // over the warrior's walk, none an act), for want of what the one given to wants (OR-183's legal actions).
-  private closed(world: World, pending: Call[], rows: Binding[], { names, proved }: { names: Set<string>;
-    proved?: Set<Call> }): Binding[] {
-    if (!rows.length) { return rows; }
-    const bound = new Set(Object.keys(rows[0]!));
-    const shut = pending.filter(a => a.args.every(x => !names.has(x) || bound.has(x)));
-    if (!shut.length) { return rows; }
-    for (const a of shut) {
-      pending.splice(pending.indexOf(a), 1);
-      if (proved && PreconditionRest.proves(a)) { proved.add(a); }
-    }
-    return rows.filter(b => shut.every(a => world.test(a, b)));
-  }
   // The rows extended by what an atom proposes for its open parameters. A query that leaves one of them open in any
   // of what it proposes narrows nothing, and the rows are left as they were (undefined).
-  private join(world: World, schema: Operator, atom: Call, rows: Binding[]): Binding[] | undefined {
-    const names = new Set(schema.parameters!.map(p => p.name)), next = new Map<string, Binding>();
-    const asked = this.queries.has(atom.name);
+  private join(world: World, schema: Operator, step: JoinStep, rows: Binding[]): Binding[] | undefined {
+    const { atom, query: asked, open } = step;
+    // Stored facts are unique. Only a query or a projected-away ?variable can give a binding twice.
+    const seen = asked || !PreconditionRest.proves(atom) ? new Set<string>() : undefined;
+    const next: Binding[] = [];
     for (const row of rows) {
-      const query = { ...atom, args: atom.args.map(x => names.has(x) ? row[x] ?? `?$${x}` : x) };
+      const query = { ...atom, args: step.args.map(x => Object.hasOwn(row, x) ? row[x]! : x) };
       for (const solution of asked ? Operators.proposed(world, query) : world.solve(query, {})) {
+        if (asked && open.some(x => solution[`?$${x}`] === undefined)) { return undefined; }
         const extended = { ...row };
-        if (asked && atom.args.some(x => names.has(x) && row[x] === undefined && solution[`?$${x}`] === undefined)) {
-          return undefined;
+        if (!open.every(x => this.fits(schema, x, solution[`?$${x}`])
+          && (extended[x] = solution[`?$${x}`]!))) { continue; }
+        if (seen) {
+          const key = JSON.stringify(extended);
+          if (seen.has(key)) { continue; }
+          seen.add(key);
         }
-        if (atom.args.every(x => !names.has(x) || extended[x] !== undefined
-          || (this.fits(schema, x, solution[`?$${x}`]) && (extended[x] = solution[`?$${x}`]!)))) {
-          next.set(JSON.stringify(extended), extended);
-        }
+        next.push(extended);
       }
     }
-    return [...next.values()];
+    return next;
   }
 }
