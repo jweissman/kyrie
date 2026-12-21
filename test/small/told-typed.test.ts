@@ -60,6 +60,22 @@ describe('what came of an act, typed', () => {
     ]);
     expect(lines[0]).not.toHaveProperty('by');
   });
+  it('carries the speaker of a rule through installation and a change of words', async () => {
+    const t = await Tiny.start(`
+      Place gate "the gate" is room at 0, 0.
+      Company party "You" of 1 at gate.
+      Person nell "Nell" at gate { Role "keeper". Ancestry human. Peaceable. }
+      Relation rang(group).
+      Action ring(actor: group) "Ring" { Requires true. On success { Assert rang(actor). } }
+      Rule echo heard at gate when rang(party) says "Wait." said by nell again "Come in." { Retract rang(party). }
+    `, { horizon: [] });
+    for (const text of ['Wait.', 'Come in.']) {
+      await t.perform('t__ring');
+      const heard = RuleWords.said(t.campaign.history.at(-1)!).filter(p => p.id === 't__echo');
+      const [, lines] = RuleWords.parted(t.campaign.module, JSON.parse(JSON.stringify(heard)));
+      expect(lines).toMatchObject([{ kind: 'speech', by: 'Nell', text }]);
+    }
+  });
   it('keeps each event speaker even when words coincide and the stage direction quotes a sign', async () => {
     const t = await Tiny.start(`
       Place gate "the gate" is room at 0, 0.

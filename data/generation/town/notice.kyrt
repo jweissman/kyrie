@@ -87,7 +87,7 @@
   }
   // Ranks, by the deeds the Company has recorded and the depth reached; said at the board.
   Rule {t}_co_delver heard at {house} when rankIn(party, {t}_co) == 1 and not lowly(party) and deedsFor(party, {t}_co) >= 3 and {t}_deepest(party) >= 1 and not {t}_co_shirked(party) says "{{keeper}} chalks 'delver' by your name." { Set rankIn(party, {t}_co) to 2. Set {t}_co_since(party) to watch(clock). }
-  Rule {t}_co_warden heard at {house} when rankIn(party, {t}_co) == 2 and not lowly(party) and deedsFor(party, {t}_co) >= 6 and {t}_deepest(party) >= 3 and not {t}_co_shirked(party) says "{{keeper}} chalks 'warden' by your name. 'The bounty pays you double now.'" { Set rankIn(party, {t}_co) to 3. }
+  Rule {t}_co_warden heard at {house} when rankIn(party, {t}_co) == 2 and not lowly(party) and deedsFor(party, {t}_co) >= 6 and {t}_deepest(party) >= 3 and not {t}_co_shirked(party) says "{{keeper}} chalks 'warden' by your name. 'The bounty pays you double now.'" said by {keeper} { Set rankIn(party, {t}_co) to 3. }
   // What the Company's own save for.
   Topic {t}_co_dear with {keeper} "Ask {{keeper}} what the Company's own save for" when rankIn(actor, {t}_co) >= 1 once {
     Says "'Plate at {{merchant}}'s is a hundred. The wardens wear it,' says {{keeper}}. 'And the ring in my chest, three hundred.'".
@@ -95,7 +95,7 @@
 --- duty
   // The Company's duty: a delver is called on, a day after the rank, when a party of its own is overdue on the second
   // level. Found (their chalk at {room}), it is a deed; left past two days, a shirking the board shows until paid off.
-  Rule {t}_duty_call heard at {house} when rankIn(party, {t}_co) >= 2 and watch(clock) >= {t}_co_since(party) + 144 and not {t}_duty(party) says "'A party of ours is two days overdue in {levelname},' says {{keeper}}. 'Go down to {roomname} and see.'" { Assert {t}_duty(party). Set {t}_duty_by(party) to watch(clock) + 288. }
+  Rule {t}_duty_call heard at {house} when rankIn(party, {t}_co) >= 2 and watch(clock) >= {t}_co_since(party) + 144 and not {t}_duty(party) says "'A party of ours is two days overdue in {levelname},' says {{keeper}}. 'Go down to {roomname} and see.'" said by {keeper} { Assert {t}_duty(party). Set {t}_duty_by(party) to watch(clock) + 288. }
   Objective {t}_duty_aim when {t}_duty(party) and not {t}_duty_met(party) and not {t}_co_shirked(party) toward {room} "Go down to {{room}} in {levelname}, for the party overdue.".
   Rule {t}_duty_found when {t}_duty(party) and at(party, {room}) and not {t}_duty_met(party) says "Fresh chalk on the wall: the overdue party's mark, and an arrow up the way out. They came up another way." { Assert {t}_duty_met(party). }
   Topic {t}_duty_report with {keeper} "Tell {{keeper}} the overdue party came up another way" when {t}_duty_met(actor) and not {t}_duty_told(actor) once {
@@ -288,7 +288,7 @@
     Says "'Another party of ours brought {lostname} up,' says {{keeper}}.".
   }
   // Brought up: the Company pays, records the deed, and {lostname} owes the company his life.
-  Rule {t}_saved_home when following({lost}, party) and at(party, {house}) and not {t}_saved(party) says "'{lostname}!' says {{keeper}}, and counts twenty coin out of the Company's box." {
+  Rule {t}_saved_home when following({lost}, party) and at(party, {house}) and not {t}_saved(party) says "'{lostname}!' says {{keeper}}, and counts twenty coin out of the Company's box." said by {keeper} {
     Assert {t}_saved(party). Retract following({lost}, party). Retract acceptsEscort({lost}, party).
     Increase quantity(party, gold) by 20. Increase deedsFor(party, {t}_co) by 2. Increase standingWith({keeper}, party) by 2.
     Set standingWith({lost}, party) to 6. Set {t}_saved_at(party) to watch(clock). }
@@ -320,9 +320,9 @@
 // The first return met, by name and by deed: the strongest band of the first level the company put down, else where it
 // reached. Each guarded by the one before it, in order, so that one is said.
 --- returndeed
-  Rule {t}_hail_{b} heard at {house} when {t}_due(party) and (dead({b}) or routed({b})) and not following({lost}, party) and not {t}_hail(party) and memberOf(?you, party) and not joinedAs(?you, ?g) says "'{?you}, who put down {bandname} in {roomname},' says {{keeper}}. '{lostname}'s party went down {stair} three days ago, and is not up.'" { Assert {t}_hail(party). }
+  Rule {t}_hail_{b} heard at {house} when {t}_due(party) and (dead({b}) or routed({b})) and not following({lost}, party) and not {t}_hail(party) and memberOf(?you, party) and not joinedAs(?you, ?g) says "'{?you}, who put down {bandname} in {roomname},' says {{keeper}}. '{lostname}'s party went down {stair} three days ago, and is not up.'" said by {keeper} { Assert {t}_hail(party). }
 --- returnreached
-  Rule {t}_hail_reached heard at {house} when {t}_due(party) and not following({lost}, party) and not {t}_hail(party) and memberOf(?you, party) and not joinedAs(?you, ?g) says "'{?you}, back up from {firstname},' says {{keeper}}. '{lostname}'s party went down {stair} three days ago, and is not up.'" { Assert {t}_hail(party). }
+  Rule {t}_hail_reached heard at {house} when {t}_due(party) and not following({lost}, party) and not {t}_hail(party) and memberOf(?you, party) and not joinedAs(?you, ?g) says "'{?you}, back up from {firstname},' says {{keeper}}. '{lostname}'s party went down {stair} three days ago, and is not up.'" said by {keeper} { Assert {t}_hail(party). }
 --- returndead
   Initially Assert {t}_dead({b}).
 --- returnfoot
@@ -339,9 +339,9 @@
 // The town's news of who came in below is told only up in the town, never to a company in one of the deep's levels
 // (which are within the town: "since you came up" had been told in the passage-grave's guard-chamber, OR-7002).
 --- returnwarn
-  Rule {t}_rumour_{b} when {t}_stood(party) and at({b}, {beyond}) and not {t}_kit(party) once says "'And {bandname} have been seen on the hills, digging at graves,' says {{keeper}}." { }
+  Rule {t}_rumour_{b} when {t}_stood(party) and at({b}, {beyond}) and not {t}_kit(party) once says "'And {bandname} have been seen on the hills, digging at graves,' says {{keeper}}." said by {keeper} { }
   Rule {t}_warn_priest_{b} when {t}_stake(party) and within(party, {t}) and not (at(party, ?r) and deepLevelOf(?r, ?l)) and not at({b}, {beyond}) and able({b}) and not forewarned(party, {b}) and together(party, {priest}) says "'{bandup} have gone down into {firstname} since you came up,' says {{priest}}. '{witness} saw them go.'" { Assert forewarned(party, {b}). }
-  Rule {t}_warn_keeper_{b} when {t}_stake(party) and within(party, {t}) and not (at(party, ?r) and deepLevelOf(?r, ?l)) and not at({b}, {beyond}) and able({b}) and not forewarned(party, {b}) and together(party, {keeper}) says "'{bandup} have gone down into {firstname} since you came up,' says {{keeper}}. '{witness} saw them go.'" { Assert forewarned(party, {b}). }
+  Rule {t}_warn_keeper_{b} when {t}_stake(party) and within(party, {t}) and not (at(party, ?r) and deepLevelOf(?r, ?l)) and not at({b}, {beyond}) and able({b}) and not forewarned(party, {b}) and together(party, {keeper}) says "'{bandup} have gone down into {firstname} since you came up,' says {{keeper}}. '{witness} saw them go.'" said by {keeper} { Assert forewarned(party, {b}). }
   Rule {t}_warn_{b} when {t}_stake(party) and within(party, {t}) and not (at(party, ?r) and deepLevelOf(?r, ?l)) and not at({b}, {beyond}) and able({b}) and not forewarned(party, {b}) and not together(party, {priest}) and not together(party, {keeper}) says "Word goes round the town: {bandname} have gone down into {firstname} since you came up. {witness} saw them go." { Assert forewarned(party, {b}). }
   Rule {t}_warded_{b} when {t}_blessed(party) and not tolerates({b}, party) { Assert tolerates({b}, party). Assert breaks({b}). }
   Rule {t}_unwarded_{b} when not {t}_blessed(party) and {t}_kit(party) and not {t}_kit_hand(party) and tolerates({b}, party) { Retract tolerates({b}, party). }

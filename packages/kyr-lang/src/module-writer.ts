@@ -127,7 +127,7 @@ export class ModuleWriter {
         lines.push(`  Event ${rule.id}${anchor} when ${this.predicate(rule.when.left)} ${words}${teaches}${tail}`);
         continue;
       }
-      lines.push(`  Rule ${rule.id}${anchor} when ${ModuleWriter.predicate(rule.when)}${rule.say ? ` says ${JSON.stringify(rule.say)}` : ''}${rule.again ? ` again ${JSON.stringify(rule.again)}` : ''}${(rule.then ?? []).map(t => ` then ${JSON.stringify(t)}`).join('')}${rule.teaches ? ` teaches ${rule.teaches}` : ''} {`);
+      lines.push(`  Rule ${rule.id}${anchor} when ${ModuleWriter.predicate(rule.when)}${rule.say ? ` says ${this.passage([{ text: rule.say, by: rule.by }])}` : ''}${rule.again ? ` again ${JSON.stringify(rule.again)}` : ''}${(rule.then ?? []).map(t => ` then ${JSON.stringify(t)}`).join('')}${rule.teaches ? ` teaches ${rule.teaches}` : ''} {`);
       rule.effects.forEach(c => lines.push(`    ${ModuleWriter.change(c)}`));
       lines.push('  }');
     }
