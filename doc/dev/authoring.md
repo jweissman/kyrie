@@ -225,7 +225,9 @@ is
 4. **`## Aims`**: `id: what the company is told; when <words>; toward <place or thing>`. Each lowers to an
    `Objective`.
 5. **`## Places`, `## Ways`, `## Things`, `## Cast`**: the sets and the people. A way is `<its words>: a stair from the
-   pit to the cellar, 20 minutes, open when <words>`, with a `shut:` line. A thing lists its states and its changes
+   pit to the cellar, 20 minutes, open when <words>`, with a `shut:` line. For a directional way, put `one way` before its duration.
+   The mill uses two such ways because the ford gate admits and releases travellers on different terms.
+   A thing lists its states and its changes
    (`* Cut the bell-rope [taut to cut; when …; refused: …]`). A cast head is `NAME: Their Name, what they are (in the
    cellar)`, with their people, calling, level, pronouns, temper and lines below.
 6. **Pages**: `SCENE THE PIT, LIT at pit when the pit is lit`. On a page: `*told lines*`, `[when …]` conditions,

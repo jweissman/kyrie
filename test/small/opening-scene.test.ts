@@ -3,6 +3,7 @@ import { describe, expect, it } from 'bun:test';
 import { existsSync, readFileSync } from 'node:fs';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { StockOpenings } from '../../src/world/stock-openings';
+import { KnownWays } from '../../src/presentation/known-ways';
 import { Tiny } from '../support/tiny';
 import { WhyCommand } from '../../src/cli/why-command';
 import { SceneLint } from '../../src/cli/scene-lint';
@@ -192,5 +193,37 @@ describe('an opening in scene form', () => {
   });
   it('is linted as the world fills it: its company, rooms and binds given, its gear\'s slots and reason filled', () => {
     expect(SceneLint.compiled(['data/openings/oubliette/opening.scene']).filter(f => f.level === 'error')).toEqual([]);
+  });
+});
+
+describe('the ford gate in the mill opening', () => {
+  it('plans the ford from each end while Morrow holds the yard and when he leaves', async () => {
+    const lowered = DeclaredLines.text((await StockOpenings.load(NodeBundleSource.shared, 'oubliette')).source);
+    const ways = lowered.split('\n').filter(l => l.includes('Passage ') && l.includes('yard'));
+    const t = await Tiny.start(`
+      Place road "the ford road" is room at 0, 0 outdoors.
+      Place yard "the mill yard" is room at 1, 0 outdoors.
+      Place cellar "the cellar" is room at 2, 0 indoors.
+      Company party "You" of 1 at road.
+      Entity captain: group "Captain Morrow".
+      Entity ban: fact "the ban".
+      Relation holds(group, place).
+      Initially Assert holds(captain, yard).
+      Action banish(actor: group) "Take the ban" { Requires not knows(captain, ban).
+        On success { Assert knows(captain, ban). } }
+      Action free(actor: group) "Free the mill" { Requires holds(captain, yard).
+        On success { Retract holds(captain, yard). } }
+      ${ways.join('\n').replaceAll('{town}', 'town')}
+      Goal false.`, { horizon: ['inhabitants'] });
+    await t.play('>t__yard', '>t__cellar');
+    const route = (from: string, to: string) => KnownWays.places(t.campaign, from, to, { able: true });
+    const cellar = 't__cellar', yard = 't__yard', road = 't__road';
+    expect(route(cellar, road)).toEqual([]);
+    expect(route(road, cellar)).toEqual([road, yard, cellar]);
+    await t.perform('t__banish(party)');
+    expect(route(road, cellar)).toEqual([]);
+    await t.perform('t__free(party)');
+    expect(route(cellar, road)).toEqual([cellar, yard, road]);
+    expect(route(road, cellar)).toEqual([road, yard, cellar]);
   });
 });

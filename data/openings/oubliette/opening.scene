@@ -235,7 +235,7 @@ the store-keeper deals with you again: not refusesService(storekeeper, you)
 you are with the store-keeper: at(you, ?p) and at(storekeeper, ?p)
 // Thrown out, told not to come back, the company is turned back at the ford while Morrow holds the mill (careful-reader-v3-4,
 // P118: let out by Kell, it had walked back into the yard unchallenged).
-the ford lets you pass: not at(you, yard) and not knows(captain, ban)
+Morrow has not banned you: not knows(captain, ban)
 ---
 ## Stakes
 // The knot (OR-8733, OR-8734): its incidents interlock: the rats before the means, the means before Wenna, said here
@@ -288,8 +288,10 @@ THE ROAD: The road below the mill
 the ford-keepers' ladder, up through the grate: a stair from the pit to the cellar, open when the grate is forced and you are not caged
     shut: The grate is bolted from above, and Kell sits on it with the key.
 the stone steps up into the yard: a stair from the cellar to the yard
-the ford road down into {town}: a road from the yard to the road, 20 minutes, open when the mill is free of Morrow or the ford lets you pass
+the ford road down into {town}: a road from the yard to the road, one way, 20 minutes, open when the mill is free of Morrow
     shut: Morrow's riders keep the ford gate.
+the mill road: a road from the road to the yard, one way, 20 minutes, open when the mill is free of Morrow or Morrow has not banned you
+    shut: Morrow’s ban stands.
 ---
 ## Things
 // The ladder presents the grate. Its bolt has state, with no second Look act in the dark.
@@ -300,8 +302,8 @@ THE PIT GRATE: the pit grate (nowhere)
     raised: The grate stands open.
     rebolted: The bolt is shot over the pit.
 THE ALARM-BELL ROPE: the alarm-bell rope (in the cellar)
-    taut: The ford-keepers' bell-rope runs up to the bell over the yard gate. One pull wakes the barn.
-    cut: The bell-rope hangs cut, a yard above the floor.
+    taut: The bell-rope climbs to the yard gate. One pull wakes the barn.
+    cut: The severed rope hangs a yard up.
     * Cut the bell-rope [taut to cut; when the rats are dealt with; refused: The rats are between you and the rope.]
 THE IRON BAR: Aled's iron bar, a crowbar (nowhere)
 THE TOLL-SILVER: the toll-silver, toll silver (nowhere)

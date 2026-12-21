@@ -26,9 +26,9 @@ export class SceneSets {
       return [SceneValues.place(SceneNames.ident(b.speaker), b.words.trim())];
     });
   }
-  // `<its words>: a <stair> from <place> to <place>[, 20 minutes][, open when <words>]`.
+  // `<its words>: a <stair> from <place> to <place>[, one way][, 20 minutes][, open when <words>]`.
   private static readonly way = new RegExp(String.raw`^(.+?):\s*an?\s+(\w+)\s+from\s+(.+?)\s+to\s+(.+?)`
-    + String.raw`(?:,\s*(\d+)\s+(minutes?|hours?))?(?:,\s*open\s+when\s+(.+))?$`);
+    + String.raw`(?:,\s*(one way))?(?:,\s*(\d+)\s+(minutes?|hours?))?(?:,\s*open\s+when\s+(.+))?$`);
   private static readonly kinds = new Set(['stair', 'road', 'path', 'door', 'gate', 'passage', 'way', 'track']);
   private static ways(beats: readonly Beat[], file: SceneFile): string[] {
     const out: { kyr: string[]; line: number }[] = [];
@@ -43,9 +43,9 @@ export class SceneSets {
       }
       if (!this.kinds.has(m[2]!)) { throw new Error(`${file.file}:${b.line}: ${m[2]}: no kind of way (${[...this.kinds].join(', ')})`); }
       const id = SceneNames.ident(m[1]!.replace(/\{\w+\}/g, '')), from = SceneNames.ident(m[3]!), to = SceneNames.ident(m[4]!);
-      const opening = m[7] ? ` opening when ${SceneHeads.said(m[7], file.file, b.line).replace(/\byou\b/g, 'party')}` : '';
+      const opening = m[8] ? ` opening when ${SceneHeads.said(m[8], file.file, b.line).replace(/\byou\b/g, 'party')}` : '';
       out.push({ line: b.line, kyr: [`Passage ${id} ${JSON.stringify(m[1]!.trim())} is ${m[2]} between ${from} and ${to}`
-        + `${m[5] ? ` taking ${m[5]} ${m[6]}` : ''}${opening}`] });
+        + `${m[5] ? ' one way' : ''}${m[6] ? ` taking ${m[6]} ${m[7]}` : ''}${opening}`] });
     }
     return out.map(w => `${w.kyr.join(' ')}.`);
   }
