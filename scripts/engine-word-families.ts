@@ -8,19 +8,17 @@ export interface Family { class: WordReadClass; why: string }
 
 export class EngineWordFamilies {
   static readonly families: Record<string, Family> = {
-    'act-by-spelling': { class: 'semantic', why: 'an act\'s kind, what it is done to or where it goes, read from its '
-      + 'command\'s or its schema\'s spelling (sell_, go(, look_closely, rest_unfed(, wait_for_light, recruit(, '
-      + 'light_item(, use_item(, light_lamp(, take_pile(, put_in(, talk_to(, draw_out(, change_thing, bind_wounds(, '
-      + 'field_spell(, an action\'s name for the cause of a bark): wants the row\'s own does (Act.does, the schema) or '
-      + 'a typed role where it is set' },
+    'act-by-spelling': { class: 'semantic', why: 'a step through a town, a return journey, a sale or a request '
+      + 'for news identified by the command text. Live choices need typed roles. Old itineraries need an explicit '
+      + 'reader for recorded steps.' },
     'kind-by-name': { class: 'semantic', why: 'a kind read from a name or an id\'s naming convention (an installed '
       + 'relation\'s <module>__, origin__, standing__, __opens, __shut, _beyond_told_, _u_notice_post, '
       + '__z<n>_strike, _traveller, a numbered band member, temper_…@, a tract\'s id, an epithet after a comma, inn '
       + 'and shrine, a spell of light, a level that rises): wants the kind declared where it is made' },
     'speech-by-words': { class: 'semantic', why: 'quotation marks in mixed prose still decide the speech '
       + 'paragraphs and whether to keep a whole passage (OR-5203)' },
-    'row-by-label': { class: 'semantic', why: 'a row\'s kind or its place among the rest read from its label '
-      + '(SceneModel\'s said words, Buy from, Wait, for sale): wants the row\'s own kind' },
+    'row-by-label': { class: 'semantic', why: 'SceneModel decides whether to keep the addressee in a short '
+      + 'label by matching the words of the choice.' },
     'lines-by-words': { class: 'semantic', why: 'narration\'s lines picked, kept or left out by their words (You '
       + 'witness, You arrive at, time passes): OR-5203\'s, the lines carried as objects with their events' },
     'name-in-words': { class: 'semantic', why: 'whether words name someone, by a name found in them (Acquainted, '
