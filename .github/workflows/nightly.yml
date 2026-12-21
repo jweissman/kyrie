@@ -547,14 +547,12 @@ jobs:
         run: bun scripts/test-summary.ts junit.xml --title "Browser specs, shard ${{ matrix.shard }} of 6" --none-skipped
   # The first hour in Playwright's WebKit (OR-9664): set out, played to the first act, the gold walked on the page. A
   # rehearsal of Safari's engine for the owner's iPad hang (OR-9660), never the iPad itself: WebKit's APIs and its
-  # JavaScriptCore, on Linux's threads and memory. Evidence, not yet a gate: asked by name (-f only=webkit), and on
-  # main's night.
+  # JavaScriptCore, on Linux's threads and memory. Gated since the first green rehearsal (OR-9664, run 50760728042).
   webkit:
     if: ${{ (!inputs.only && github.ref == 'refs/heads/main') || contains(format(' {0} ', inputs.only), ' webkit ') }}
     name: "4 · the first hour in WebKit"
     runs-on: ubuntu-24.04
     timeout-minutes: 45
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
         with:
@@ -622,6 +620,6 @@ jobs:
       - name: Read the stages
         env: { NEEDS: "${{ toJSON(needs) }}", ONLY: "${{ inputs.only }}" }
         run: |
-          echo "$NEEDS" | jq -r '"| Stage | Job | Result |", "|---|---|---|", (to_entries[] | "| \(if .key == "suite" then "1" elif (.key | IN("quality","quantity","paintings","earnings","starts","kyr-lint")) then "2" elif .key == "play" then "3 (evidence)" elif (.key | IN("tour","webkit")) then "4 (evidence)" else "4" end) | \(.key) | \(.value.result) |")' >> "$GITHUB_STEP_SUMMARY"
-          bad=$(echo "$NEEDS" | jq -r 'to_entries[] | select((.key | IN("play","tour","webkit")) | not) | select(.value.result != "success") | select(env.ONLY == "" or .value.result != "skipped") | .key')
+          echo "$NEEDS" | jq -r '"| Stage | Job | Result |", "|---|---|---|", (to_entries[] | "| \(if .key == "suite" then "1" elif (.key | IN("quality","quantity","paintings","earnings","starts","kyr-lint")) then "2" elif .key == "play" then "3 (evidence)" elif .key == "tour" then "4 (evidence)" else "4" end) | \(.key) | \(.value.result) |")' >> "$GITHUB_STEP_SUMMARY"
+          bad=$(echo "$NEEDS" | jq -r 'to_entries[] | select((.key | IN("play","tour")) | not) | select(.value.result != "success") | select(env.ONLY == "" or .value.result != "skipped") | .key')
           test -z "$bad" || { echo "red at: $bad"; exit 1; }
