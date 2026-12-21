@@ -1,5 +1,6 @@
+import { WrittenKyr } from '../../src/world/written-kyr';
 import { afterAll, beforeAll, describe, expect, it, spyOn } from 'bun:test';
-import { DeclaredLines, ModuleParser, ModuleSource, ParseCache } from 'kyr-lang';
+import { DeclaredLines, ModuleParser, ModuleSource, ParseCache, VocabularyContext } from 'kyr-lang';
 import { KyrTemplates } from '../../src/world/kyr-template';
 
 // A template's section is read by its declarations, each kept by its own holed text with its holes numbered from the
@@ -65,5 +66,28 @@ describe('declarations that share a line', () => {
     const { text, source } = ModuleSource.parted('f', [...made, '}']);
     expect(text.length).toBe(lines.length + 1);
     expect(ModuleSource.whole(text.join('\n'), source)).toBe([...KyrTemplates.fill(lines, v), '}'].join('\n'));
+  });
+});
+
+describe('a work already written as declarations', () => {
+  it('reads rooms and passages without parsing a fresh script and still parses any loose Kyr', () => {
+    const lines = ['  Place {w}_in "the porch" is room at 0, 0 outdoors.',
+      '  Place {w}_out "the gate" is room at 1, 0 outdoors.',
+      '  Passage {w}_walk "the walk" is path between {w}_in and {w}_out.'];
+    const made = filled(lines, { w: 'w12' }), vocabulary = VocabularyContext.none.fork();
+    expect(made.every(l => ModuleSource.is(l))).toBe(true);
+    const plain = WrittenKyr.of(KyrTemplates.fill(lines, { w: 'w12' }), vocabulary);
+    const parse = spyOn(ModuleParser, 'parseWithin');
+    try {
+      const work = WrittenKyr.of(made, vocabulary);
+      expect(work.rooms()).toEqual(['w12_in', 'w12_out']);
+      expect(work.ends('w12_walk')).toEqual(['w12_in', 'w12_out']);
+      expect(work.module.entities).toEqual(plain.module.entities);
+      expect(work.module.initial).toEqual(plain.module.initial);
+      expect(parse).not.toHaveBeenCalled();
+      const mixed = WrittenKyr.of([...made, '  Place tower "the tower" is room at 2, 0.'], vocabulary);
+      expect(mixed.rooms()).toContain('tower');
+      expect(parse).toHaveBeenCalledTimes(1);
+    } finally { parse.mockRestore(); }
   });
 });

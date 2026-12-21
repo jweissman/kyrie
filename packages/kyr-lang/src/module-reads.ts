@@ -12,6 +12,15 @@ import { parseAbility } from './parse';
 import { ModulePhases, type ParsedFields, type ConformedModule } from './module-phases';
 
 export class ModuleReads {
+  // A generator inspecting a complete set of values has no syntax left to parse.
+  // Use the same binder, conformance checks and ability validation as a parsed unit.
+  static values(context: VocabularyContext, unit: { id: string; name: string; text: string },
+    declared: readonly Declared[]): ConformedModule {
+    const parsed = ModulePhases.parsed({ ...unit, fields: [], starts: [] });
+    const module = DeclaredValues.during(declared, () => ModuleMade.of(context, parsed, (_, run) => run()));
+    this.abilities(context, module, unit.text);
+    return module;
+  }
   static parse(parser: typeof ModuleParser, context: VocabularyContext, text: string,
     declared: readonly Declared[]): ConformedModule {
     const key = KeptParses.key(context, text, declared);

@@ -34,6 +34,7 @@ export class ModuleParser {
     const p = DeclaredLines.within(text, declared); SceneMap.alias(text, p.text);
     return SceneMap.located(text, () => ModuleReads.syntax(this, p.text, p.declared));
   }
+  static readonly valuesWithin = ModuleReads.values.bind(ModuleReads);
   static parseWithin(context: VocabularyContext, text: string, declared: readonly Declared[] = []): ConformedModule {
     SceneMap.within(text, context);
     const p = DeclaredLines.within(text, declared); SceneMap.alias(text, p.text);

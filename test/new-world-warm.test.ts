@@ -35,6 +35,7 @@ describe('a new world, warm', () => {
     // first town of an archetype (the woods', the coast's, the marsh's) the process has not yet written once.
     const x = `${tag}-x`, terrain = WorldGrid.land(x, [0, 0]).terrain;
     const y = Array.from({ length: 64 }, (_, k) => `${tag}-y${k}`).find(s => WorldGrid.land(s, [0, 0]).terrain === terrain)!;
+    console.log(`  warm start seeds ${x} and ${y} on ${terrain}`);
     await Warm.start(x);
     const contexts = new Map<string, Parameters<typeof ModuleParser.chunkedWithin>[0]>(), get = ParseCache.get;
     const looked = spyOn(ParseCache, 'get').mockImplementation((context, key, size) => {

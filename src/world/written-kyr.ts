@@ -24,9 +24,13 @@ export class WrittenKyr {
   readonly module: Module;
   private constructor(written: string[], vocabulary: VocabularyContext) {
     // What it declared as values (ModuleSource) declared so, as in its region's file.
-    const head = 'Module written "what a generator wrote" {';
-    const { text, source } = ModuleSource.parted('written', [...written, '  Goal false.'], head.length + 1);
-    this.module = ModuleParser.parseWithin(vocabulary, [head, ...text, '}'].join('\n'), source.declared);
+    const id = 'written', name = 'what a generator wrote', head = `Module ${id} "${name}" {`;
+    const { text, source } = ModuleSource.parted(id, written, head.length + 1);
+    const unit = { id, name, text: [head, ...text, '}'].join('\n') };
+    // Goal false is the module default. Keep line offsets even for a work made entirely of values.
+    this.module = text.every(line => /^\s*(?:\/\/[^\r\n]*)?$/.test(line))
+      ? ModuleParser.valuesWithin(vocabulary, unit, source.declared)
+      : ModuleParser.parseWithin(vocabulary, unit.text, source.declared);
   }
   private facts(name: string): string[][] {
     return this.module.initial.flatMap(c => c.kind === 'assert' && c.call.name === name ? [c.call.args] : []);
