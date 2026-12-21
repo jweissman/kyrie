@@ -209,13 +209,11 @@ export class ModuleParser {
   }
   static Anchor(word: Node, id: Node) { return { kind: word.sourceString, id: id.sourceString }; }
   static Heard(_heard: Node, anchor: Node) { return { ...ModuleParser.ast(anchor) as object, heard: true }; }
-  // `said by <person>`: whose words the line's quoted speech is (OR-7919), recorded as their speech, not narration.
-  static Event(_e: Node, id: Node, anchor: Node, _when: Node, when: Node, text: Node, by: Node, taught: Node,
-    tail: Node): Field {
-    return { field: 'event', value: { id: id.sourceString,
-      ...(by.children.length ? { by: by.children[0]!.children[2]!.sourceString } : {}),
+  static Event(_e: Node, id: Node, anchor: Node, _when: Node, when: Node, first: Node, _comma: Node, rest: Node,
+    taught: Node, tail: Node): Field {
+    return { field: 'event', value: { id: id.sourceString, ...InformationParser.passage(first, rest),
       ...(anchor.children.length ? { anchor: ModuleParser.ast(anchor.children[0]!) } : {}),
-      when: ModuleParser.ast(when), text: ModuleParser.ast(text), ...InformationParser.teaching(taught),
+      when: ModuleParser.ast(when), ...InformationParser.teaching(taught),
       effects: Guards.read(`Event ${id.sourceString}`, ModuleParser.ast(tail) as Change[]) } };
   }
   static EventEffects(_then: Node, _open: Node, changes: Node, _close: Node) {

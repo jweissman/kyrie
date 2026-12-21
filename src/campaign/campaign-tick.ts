@@ -1,3 +1,4 @@
+import { Happenings, type Happening } from './happening';
 import type { Operators } from './operators';
 import { FictionalTime, type Night } from './fictional-time';
 import { Calendar, type CalendarStart } from './calendar';
@@ -7,7 +8,7 @@ import { Agency } from './agency';
 import { ActionTime } from './action-time'; import { EventDelta } from './event-delta';
 import { CreatureFacts } from './creature-facts';
 import { Planner } from './planner';
-import { ModuleWriter, ObservationText, World, KeyedReads, Reads, WorldReads, EndingOrder, type Call, type Change,
+import { ModuleWriter, World, KeyedReads, Reads, WorldReads, EndingOrder, type Call, type Change,
   type Module, type Operator, type Predicate, type WorldRule, type WorldState, KyrObservations } from 'kyr-lang';
 import { Anchoring } from './anchoring';
 import { Journey } from './journey';
@@ -46,7 +47,7 @@ export interface TickDecision {
 }
 // rivals: for an ending, the others that held as it was reached and could have been reached instead (see
 // EndingOrder.rivals).
-export type Happening = { id: string; text: string; kind: 'event'; rivals?: string[] };
+export type { Happening } from './happening';
 
 // One watch of the world after the player's action: every NPC acts or continues what it is doing, then each rule
 // fires once in authored order. A rule with ?variables fires once for every binding that satisfies it.
@@ -374,8 +375,7 @@ export class CampaignTick {
         const instance = Object.keys(binding).length ? `${rule.id}@${Object.values(binding).join(',')}` : rule.id;
         // An ending is told with any other that held where it was reached, as it was, for the journeys to warn of.
         const rivals = EndingOrder.rivals(host.module, rule, prior), say = this.telling(host, rule, instance);
-        happenings.push({ id: instance, text: ObservationText.render(say, next, true, binding), kind: 'event',
-          ...rivals.length ? { rivals } : {} });
+        happenings.push(Happenings.heard(instance, say, rule.lines, { next, binding, rivals }));
       }
     }
   }

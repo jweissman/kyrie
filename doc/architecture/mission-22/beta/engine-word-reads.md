@@ -153,7 +153,7 @@ a kind read from a name or an id's naming convention (an installed relation's <m
 
 quotation marks in mixed prose still decide the speech paragraphs and the delivery of a response (OR-5203)
 
-- src/presentation/said-by.ts:47: `for (const m of text.matchAll(quote)) {`
+- src/presentation/said-by.ts:39: `for (const m of text.matchAll(quote)) {`
 - src/presentation/spoken.ts:61: `if (!actor || !form || (form === 'prose' && !SpeechTurns.spans(Typography.curl(text)).some(s => s.quoted))) {`
 
 ### semantic: row-by-label (1)
@@ -170,10 +170,10 @@ the engine's own words shaped for saying: a stop added, a sentence's first, a la
 - src/presentation/aim-said.ts:44: `const asked = / (?:how|what|who|where|whether|why) /.exec(title)?.index ?? Infinity;`
 - src/presentation/aim-words.ts:35: `const e = byId.get(id), town = this.town(world, byId, id), at = o.text.indexOf('{${id}}');`
 - src/presentation/aim-words.ts:41: `return !/^(['’]s\b|, (the|a|an) )/.test(o.text.slice(at + id.length + 2))`
-- src/presentation/choice-list.ts:192: `return ChoiceList.whereabouts.test(label) ? this.upper(room) : '${label.split(' ')[0]} ${room}';`
-- src/presentation/choice-list.ts:239: `const c = ChoiceWords.called(this.choice(a, id, 'way')), going = this.moves(a) || a.label.startsWith('Go by ')`
-- src/presentation/choice-list.ts:240: `const how = this.moves(a) && !a.label.startsWith('Go by ') ? label : a.label.startsWith('Go by ') ? '${label},`
-- src/presentation/choice-list.ts:312: `: /^Make camp/.test(a.label) ? 'until morning' : a.minutes && a.minutes > 10 ? this.minutes(a.minutes) : '';`
+- src/presentation/choice-list.ts:194: `return ChoiceList.whereabouts.test(label) ? this.upper(room) : '${label.split(' ')[0]} ${room}';`
+- src/presentation/choice-list.ts:241: `const c = ChoiceWords.called(this.choice(a, id, 'way')), going = this.moves(a) || a.label.startsWith('Go by ')`
+- src/presentation/choice-list.ts:242: `const how = this.moves(a) && !a.label.startsWith('Go by ') ? label : a.label.startsWith('Go by ') ? '${label},`
+- src/presentation/choice-list.ts:314: `: /^Make camp/.test(a.label) ? 'until morning' : a.minutes && a.minutes > 10 ? this.minutes(a.minutes) : '';`
 - src/presentation/choice-price.ts:21: `const fee = this.coin(c), said = !!fee && c.label.endsWith(fee);`
 - src/presentation/choice-wording.ts:82: `const m = /^(.* to (.+?)) to (.+)$/.exec(name);`
 - src/presentation/choice-words.ts:20: `return /\b(on|for|to|with|by|at|from|into)$/i.test(label) || !/^[A-Z]/.test(rest) || /^(A|An|The|Some) /.test(`
@@ -205,7 +205,7 @@ the engine's own words shaped for saying: a stop added, a sentence's first, a la
 
 an article, a/an, a case or a possessive chosen for a name: grammar
 
-- src/presentation/choice-list.ts:113: `const name = /^(the|a|an|your) /i.test(i.name) ? i.name.toLowerCase() : /^[A-Z]\w*'s /.test(i.name) ? i.name`
+- src/presentation/choice-list.ts:115: `const name = /^(the|a|an|your) /i.test(i.name) ? i.name.toLowerCase() : /^[A-Z]\w*'s /.test(i.name) ? i.name`
 - src/presentation/company-preview.ts:59: `return '${/^[aeiou]/.test(name) ? 'an' : 'a'} ${name}';`
 - src/presentation/mechanics-text.ts:192: `const name = this.conditionName(status), being = !/'s\s/.test(name) && name.split(/\s+/).some(w => said.test(w`
 - src/presentation/mechanics-text.ts:302: `: MechanicsText.species([e.from?.[0] ?? e.creature]).map(n => '${/^[aeiou]/.test(n) ? 'an' : 'a'} ${n}')[0];`
@@ -266,7 +266,7 @@ a row's id under its way's or group's (<exit>/<key>), and the story's own mark: 
 - src/presentation/leaving.ts:32: `return [...ways].some(w => row.id === w || row.id.startsWith('${w}/'));`
 - src/presentation/marks.ts:42: `const exit = s.tone === 'way' ? here.exits.find(e => c.id === e.id || c.id.startsWith('${e.id}/')) : undefined`
 - src/presentation/prologue.ts:133: `static kept(entry: { place: string }): boolean { return entry.place.endsWith(this.mark); }`
-- src/frame/place-question.ts:185: `return this.tried(c) && all.some(x => (x.id === of || x.id.startsWith('${of}/')) && !!x.command && !this.tried`
+- src/frame/place-question.ts:188: `return this.tried(c) && all.some(x => (x.id === of || x.id.startsWith('${of}/')) && !!x.command && !this.tried`
 - src/frame/place-ways.ts:137: `return ways.find(w => w.id === exit || w.id.startsWith('${exit}/'));`
 
 ### protocol: requests (34)
@@ -303,8 +303,8 @@ the engine's own request grammar (travel:, follow:, focus:page:, focus:ask:, vie
 - src/frame/menu-model.ts:239: `const m = /^view:(\w+)(?::(.+))?$/.exec(command ?? '');`
 - src/frame/menu-model.ts:251: `const pull = frame.leaf.glance?.acts.find(a => a.choice.startsWith('follow:'));`
 - src/frame/menu-tree.ts:238: `const next = g?.acts.find(a => a.continues && a.choice.startsWith('travel:')`
-- src/frame/place-question.ts:133: `static asks(c: Choice): boolean { return !!c.command?.startsWith('focus:ask:'); }`
-- src/frame/place-question.ts:504: `return place.rows.flatMap(r => !r.command || r.command.startsWith('view:') || r.id === place.back?.id ? [] : [`
+- src/frame/place-question.ts:130: `static asks(c: Choice): boolean { return !!c.command?.startsWith('focus:ask:'); }`
+- src/frame/place-question.ts:511: `return place.rows.flatMap(r => !r.command || r.command.startsWith('view:') || r.id === place.back?.id ? [] : [`
 - src/frame/place-ways.ts:129: `const walks = ways.filter(c => c.id.startsWith('travel:')).map(c => ({ c, exit: undefined }));`
 - src/frame/threads.ts:111: `return PlaceQuestion.drawn(q.place!).filter(r => this.paging(r.id) && r.command?.startsWith('focus:page:')).fl`
 
@@ -444,3 +444,12 @@ test/small/town-knows-less gives a personal topic the old generated spelling
 and renames the real rumour. test/small/teaches-marked takes the generic news
 question in a shop and checks that the company learned the fact about the key.
 Distant news still depends on land names.
+
+## Each voice in an event (OR-9547)
+
+Scene beats keep their speaker and directions through Kyr, binding and the event heard.
+The rule instance and part number distinguish two people saying the same words. In
+test/small/told-typed Nell and Robin both say “Wait.” A sign quoted between them is
+narration. Their lines survive serialization and the narrator's duplicate check.
+The knowledge boundary loses one direct read of rules. The semantic count stays at 37.
+Mixed combat prose still needs explicit speakers for each part, as do topic replies.

@@ -37,7 +37,7 @@ export interface PassageSpec {
 }
 export interface EventSpec {
   id: string; anchor?: { kind: Anchor; id: string }; when: Predicate; text: string; effects: Change[]; teaches?: string;
-  by?: string;
+  by?: string; lines?: import('./module').EventLine[];
 }
 
 // First-class world declarations lowered into ordinary entities, facts, observations and rules. The runtime
@@ -376,6 +376,7 @@ export class WorldConstructs {
       right: { kind: 'not', value: { kind: 'call', name: latch, args: [] } } },
     effects: [{ kind: 'assert', call: { kind: 'call', name: latch, args: [] } }, ...e.effects], say: e.text,
     ...(e.anchor ? { place: e.anchor.id, anchor: e.anchor.kind } : {}), ...(e.by ? { by: e.by } : {}),
+    ...e.lines ? { lines: e.lines } : {},
     ...(e.teaches ? { teaches: e.teaches } : {}) });
   }
   // A topic asked once ("Ask {gizon} about the opened graves"), once it has been asked: the same answer again, with

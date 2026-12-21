@@ -7,7 +7,7 @@ import type { Module } from 'kyr-lang';
 // source: what the line was made from, a rule's words (rule:<id>) or an observation's (observation:<id>), as the
 // relevance policy names its witnesses (ConsequencePolicy), so that a change it covers is known told by what was drawn
 // (OR-10066), never by its words.
-type Line = { text: string; kind: 'event' | 'change'; update?: true; source?: string };
+type Line = { text: string; kind: 'event' | 'change'; update?: true; source?: string; utterance?: string };
 
 // A put question is a whole utterance, including the attribution that follows it.
 type QuestionLine = Omit<Line, 'kind'> & { kind: 'speech'; by: string };
@@ -71,22 +71,13 @@ export class RuleWords {
   }
   // A question put by someone (packages/kyr-lang/src/put-questions.ts) is the line of a rule `<question>_put`, said by
   // the question's speaker: told after their greeting, and in place of the tables'.
-  // Who put a question among what was perceived, by the rule that put it: each line's words and the one who said it.
+  // Who put a question among what was perceived, by the rule that put it: each instance and the one who said it.
   static askers(module: Module, perceived: readonly { id: string; text: string }[] = []): Map<string, string> {
     const out = new Map<string, string>();
     for (const p of perceived) {
       const id = p.id.split('@')[0]!, rule = id.endsWith('_put') ? module.rules?.find(r => r.id === id) : undefined;
       const q = rule && module.actions.find(a => a.id === id.slice(0, -'_put'.length));
-      if (q?.topic && q.speaker && q.speaker === rule!.place) { out.set(p.text, q.speaker); }
-    }
-    return out;
-  }
-  // Who said each of the world's lines heard, by its words, where its Event names them (`said by`: OR-7919).
-  static by(module: Module, event: CampaignEvent): Map<string, string> {
-    const out = new Map<string, string>();
-    for (const p of event.perceptions ?? []) {
-      const by = p.kind === 'event' ? module.rules?.find(r => r.id === p.id.split('@')[0])?.by : undefined;
-      if (by) { out.set(p.text, by); }
+      if (q?.topic && q.speaker && q.speaker === rule!.place) { out.set(p.id, q.speaker); }
     }
     return out;
   }
@@ -96,31 +87,32 @@ export class RuleWords {
     const rule = v.kind === 'rule' && v.id ? v.id.replace(/^rule\./, '').split('@')[0] : undefined;
     return { text: v.text, kind: 'telling', ...rule ? { source: `rule:${rule}` } : {} };
   }
+  private static nameOf(module: Module, who: string) {
+    return module.entities.find(e => e.id === who)?.name.split(', ')[0] ?? who;
+  }
   // What was told, as event lines: the questions put, and the rest; what came to the purse with the world's words is a
   // change among the rest, said whatever the room (OR-696); and the words of a rule that notes (noting) an update.
-  static parted(module: Module, perceived: readonly { id: string; text: string; kind?: string }[] | undefined,
-    all: string[],
-    told: { besides?: string; paid?: readonly string[] } = {}): [QuestionLine[], Line[]] {
-    const asked = RuleWords.askers(module, perceived), said = all.filter(t => t !== told.besides);
-    const paid = new Set(told.paid ?? []), noting = RuleWords.noting(module);
-    const noted = new Set((perceived ?? []).filter(p => noting.has(p.id.split('@')[0]!)).map(p => p.text));
-    const from = RuleWords.sources(perceived), at = { noted, from };
-    const questions = said.filter(t => asked.has(t)).map(text => {
-      const speaker = asked.get(text)!;
-      const by = module.entities.find(e => e.id === speaker)?.name.split(', ')[0] ?? speaker;
-      return { ...RuleWords.line(text, 'event', at), kind: 'speech' as const, by };
-    });
-    return [questions, said.filter(t => !asked.has(t))
-      .map(text => RuleWords.line(text, paid.has(text) ? 'change' : 'event', at))];
+  static parted(module: Module, heard: readonly { id: string; text: string; lines?: import('kyr-lang').EventLine[] }[],
+    told: { besides?: string; paid?: readonly string[] } = {}): [QuestionLine[], (Line | QuestionLine)[]] {
+    const asked = RuleWords.askers(module, heard), paid = new Set(told.paid), noting = RuleWords.noting(module);
+    const questions: QuestionLine[] = [], events: (Line | QuestionLine)[] = [];
+    for (const p of heard) {
+      if (p.text === told.besides) { continue; }
+      const id = p.id.split('@')[0]!, speaker = asked.get(p.id);
+      const source = { source: `rule:${id}`, ...noting.has(id) ? { update: true as const } : {} };
+      if (speaker) { questions.push({ ...source, kind: 'speech', text: p.text, by: this.nameOf(module, speaker) }); continue; }
+      const kind = paid.has(p.id) ? 'change' : 'event';
+      if (!p.lines) { events.push({ ...source, text: p.text, kind }); continue; }
+      for (const [index, { text, by }] of p.lines.entries()) {
+        const part = { ...source, text, utterance: `${p.id}#${index}` };
+        events.push(by ? { ...part, kind: 'speech', by: this.nameOf(module, by) } : { ...part, kind });
+      }
+    }
+    return [questions, events];
   }
   // What each perceived line was made from, as it was perceived (its id, and its kind): a rule's words (an event),
   // else an observation's.
   static sources(perceived: readonly { id: string; text: string; kind?: string }[] = []): Map<string, string> {
     return new Map(perceived.map(p => [p.text, `${p.kind === 'event' ? 'rule' : 'observation'}:${p.id.split('@')[0]!}`]));
-  }
-  private static line(text: string, kind: Line['kind'], at: { noted: ReadonlySet<string>;
-    from: ReadonlyMap<string, string> }): Line {
-    const source = at.from.get(text);
-    return { text, kind, ...at.noted.has(text) ? { update: true } : {}, ...source ? { source } : {} };
   }
 }
