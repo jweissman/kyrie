@@ -153,7 +153,13 @@ export class TownTally {
     said: Record<string, string>): string[] {
     // A job's station: heroic where it fights or goes deep, menial where it is a servant's errand (OR-3949).
     const station = j.kind === 'lamp' ? 'menial' : j.kind === 'lost' ? undefined : 'heroic';
-    return [...this.put(shared, 'job', said), ...station ? this.put(shared, station, { j: j.id }) : [],
+    const bounty = j.kind === 'slay' || j.kind === 'warden';
+    const done = `${shared.t}_done(${j.id})`;
+    return [...this.put(shared, 'job', said),
+      ...this.put(shared, 'offer', { ...said, ending: 'ask', status: bounty ? `and not ${done} ` : '' }),
+      ...bounty ? this.put(shared, 'offer', { ...said, ending: 'earned', status: `and ${done} `,
+        offer: `'That clears the chalk for ${j.band!.name}. Your company is owed ${j.pay} coin.'` }) : [],
+      ...station ? this.put(shared, station, { j: j.id }) : [],
       ...shared.wooded ? [...this.put(shared, 'lead', { j: j.id, room: j.room }), ...this.put(shared, 'aim', { j: j.id })]
         : [],
       ...prev ? this.put(shared, 'next', { j: j.id, prev: prev.id }) : this.put(shared, 'first', { j: j.id }),

@@ -29,6 +29,21 @@ describe('the tally-board', () => {
     expect(offers.length).toBe(7);
     for (const o of offers) { expect(o).toMatch(/\d+ coin/); }
   });
+  it('recognizes a band already driven off and pays the posted price once', async () => {
+    const key = Array.from({ length: 80 }, (_, i) => `s${i}`).find(k => TownTally.jobs(T.town(k))[0]!.kind === 'slay')!;
+    const job = TownTally.jobs(T.town(key))[0]!;
+    const before = await T.start(key, 30);
+    await before.play(matter, work);
+    expect(T.told(before)).toContain('Dead or driven off.');
+    expect(T.labels(before).some(label => label.startsWith('Tell Finnan the work'))).toBe(false);
+    const t = await T.start(key, 30, [`Initially Assert routed(${job.band!.id}).`]);
+    await t.play(matter, work);
+    expect(T.told(t)).toContain(`Your company is owed ${job.pay} coin`);
+    expect(T.n(t, 'quantity', 'party', 'gold')).toBe(30);
+    await t.play('^Tell Finnan the work');
+    expect(T.n(t, 'quantity', 'party', 'gold')).toBe(30 + job.pay);
+    expect(T.labels(t).some(label => label.startsWith('Tell Finnan the work'))).toBe(false);
+  });
   it('always has work: a job chalked, then the next, and the standing bounty once they are done', async () => {
     const t = await T.start();
     const jobs = TownTally.jobs(T.town(T.quiet));
