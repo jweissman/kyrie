@@ -413,3 +413,14 @@ The count fell from 41 to 40. The terminal, page and Spectrum keep the selected
 observation whole even without quotation marks. When the same passage belongs
 to the setting, its last sentence can still wait for a closer look. See
 test/small/speech-verbatim and test/small/life-told-once.
+
+## A reply that begins with the name of a fact (OR-9547)
+
+A reply can start with the discovery and go on to warn of a ford. Spoken.kept used to discard
+everything after the matching prefix. ActionFeedbackView now records the ids behind a result
+assembled from discoveries, along with any warning. A conversation filters those facts and their
+ids together. An authored reply keeps its own ending. The narrator also uses the ids to recognise
+a full summary when the voice table has already told it. See test/small/told-contract.
+
+These comparisons were outside the counted families. The census stays at 40. The two mixed
+speech readings and the narrator's generic action prefix still need work.
