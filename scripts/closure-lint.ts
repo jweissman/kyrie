@@ -54,12 +54,12 @@ export class ClosureLint {
   static readonly moved: [string, string][] = [['src/lang/Abilities.ohm', 'packages/kyr-lang/src/KyrEffect.ohm'],
     ['src/lang', 'packages/kyr-lang/src']];
   // A path as written, or with the extension a row leaves off (test/wares for test/wares.test.ts); history/ is doc's. A
-  // document archived at its tag (doc/ARCHIVE.md) still answers: it is read there.
+  // document archived at its tag (doc/ARCHIVE.md), the repository's or a package's, still answers: it is read there.
   static resolve(said: string): string[] {
     const [from, to] = this.moved.find(([m]) => said === m || said.startsWith(`${m}/`)) ?? ['', ''];
     const path = said.startsWith('history/') ? `doc/${said}` : from ? `${to}${said.slice(from.length)}` : said;
     const hit = this.ends.map(e => `${path}${e}`)
-      .find(p => existsSync(join(this.root, p)) || p.startsWith('doc/') && DocArchive.has(p));
+      .find(p => existsSync(join(this.root, p)) || /^(packages\/[\w-]+\/)?doc\//.test(p) && DocArchive.has(p));
     return hit ? [hit] : [];
   }
   // A path from the repository's root; not one inside another (/var/tmp/…/doc/…), nor a glob's stem (src/ui/*.ts).
