@@ -162,6 +162,11 @@ Feature: Generated stories that play authored patterns with local people, places
       so one entry added moves only where it is itself placed | the authoring guide's walk-through, 28 December
       (doc/dev/authoring.md; gamma's evidence)
     Status: open (28 Dec)
+    Evidence: In hosted comparison 50855925640 the old draw changed 3 of 13 countries where the extra town
+      story lost, including world 2. Reversing the library changed 15 of 16. Ranking candidates by identity
+      (experiment 0d4f59eb2) kept all 12 losing countries and all 16 reversals stable, comparing placements
+      and region together. Switching algorithms changed 15 of 16 original countries including s0. Keep open
+      until the migration is tested against the playable routes and their proofs.
     When: M22-beta, r5
 
   @OR-10362 @P2 @defect
