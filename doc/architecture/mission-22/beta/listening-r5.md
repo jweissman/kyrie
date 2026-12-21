@@ -32,3 +32,10 @@ At 390×844 the opening shows the goal in full but cuts the top of the preceding
 line about the boy. The column opens at its foot and clips on black by design
 (rest.css). On the next phone pass check whether a player sees how to read back
 to the start. The sheets cover a different walk from the s0 conversation.
+
+The [third reading](https://github.com/jweissman/kyrie/actions/runs/50870015951)
+replayed the same 80 presses at 51a30b3ee. Wenna had already cleared the beetles.
+Finnan said, “That clears the chalk for the vicious beetles. Your company is owed
+12 coin.” Wenna reported the work done, received the twelve coins, and heard the
+offer for Gervase Gosling's tally-stick. Comparing the two dialogue scripts found
+just that one changed speech. The full script again has 74 choice headings.
