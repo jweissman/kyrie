@@ -120,7 +120,7 @@
 /* One line of its actor's: what they did, then what came of it, a breath apart; what anyone said of it, quieter, on
    its own line (OR-1352). */
 .fight .beat .what .bark, .fight-log .bark { font-style: italic; font-size: .82em; color: var(--dim); margin-top: 2px; }
-.fight .beat .what.earlier { font-size: 15px; color: var(--faint); animation: none; }
+.fight .beat .what.earlier { font-size: 15px; color: var(--dim); animation: none; }
 .fight .beat .after { font: 500 14.5px/1.5 var(--do); color: var(--dim); }
 /* What the other side means to do next, under what has just happened: the telling's face, quieter. */
 .fight .beat .coming { font: italic 400 17px/1.5 var(--told); color: var(--dim); margin: 0 0 .4em; }
@@ -385,11 +385,13 @@
 @media (max-width: 899px), (orientation: portrait) { .fight .sides > .field { display: contents; } }
 /* More of the field or the telling below than is in view: its foot fades (see Scrolled). */
 .fight .sides > :is(.field, .beat)[data-more] { mask-image: linear-gradient(180deg, #000 calc(100% - 36px), transparent); }
-/* The telling over the rows (OR-8024) says so too: more below, its foot fades; more above, its head; both, both. */
-.fight .telling > .beat[data-more] { mask-image: linear-gradient(180deg, #000 calc(100% - 36px), transparent); }
-.fight .telling > .beat[data-above] { mask-image: linear-gradient(180deg, transparent, #000 36px); }
+/* The telling over the rows (OR-8024) says so too: more below, its foot fades; more above, its head; both, both.
+   The mask fades the backing too. Keep enough of it under the older blows for the words to stay legible over
+   a bright sky (OR-10332, the bailey at the end of the fight). */
+.fight .telling > .beat[data-more] { mask-image: linear-gradient(180deg, #000 calc(100% - 36px), #000d); }
+.fight .telling > .beat[data-above] { mask-image: linear-gradient(180deg, #000d, #000 36px); }
 .fight .telling > .beat[data-above][data-more] {
-  mask-image: linear-gradient(180deg, transparent, #000 36px, #000 calc(100% - 36px), transparent); }
+  mask-image: linear-gradient(180deg, #000d, #000 36px, #000 calc(100% - 36px), #000d); }
 @media (min-width: 900px) and (orientation: landscape) {
   /* The field is as wide as its cards, a column of them or two (two where either side has two or more), each card at
      most --card-w; the column beside it takes the rest, the telling from the field's edge and the hand's rows in the

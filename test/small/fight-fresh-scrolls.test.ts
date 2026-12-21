@@ -80,7 +80,9 @@ describe('the newest lines in the turn\'s own room, never under the telling\'s h
     expect(narrow).toContain('.fight .turn .fresh { flex: 0 1 auto; min-height: 0; overflow-y: auto;');
     expect(narrow).toContain('.fight .turn .fresh[data-above] { mask-image: linear-gradient(180deg, transparent, #000 8px); }');
     // On a wide screen the telling over the rows fades where it goes on, as the field does.
-    expect(css).toContain('.fight .telling > .beat[data-more] { mask-image: linear-gradient(180deg, #000 calc(100% - 36px), transparent); }');
-    expect(css).toContain('.fight .telling > .beat[data-above] { mask-image: linear-gradient(180deg, transparent, #000 36px); }');
+    expect(css).toContain('.fight .telling > .beat[data-more] { mask-image: linear-gradient(180deg, #000 calc(100% - 36px), #000d); }');
+    expect(css).toContain('.fight .telling > .beat[data-above] { mask-image: linear-gradient(180deg, #000d, #000 36px); }');
+    expect(css).toContain('linear-gradient(180deg, #000d, #000 36px, #000 calc(100% - 36px), #000d)');
+    expect(css).toContain('.fight .beat .what.earlier { font-size: 15px; color: var(--dim);');
   });
 });
