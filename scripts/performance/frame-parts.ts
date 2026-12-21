@@ -1,4 +1,5 @@
 #!/usr/bin/env bun
+import { PassageModel } from '../../src/presentation/passage-model';
 import { Passages } from '../../src/presentation/passages';
 import { ScreenBeside } from '../../src/ui/screen-beside';
 import { ChartModel } from '../../src/presentation/chart-model';
@@ -61,6 +62,21 @@ export class FrameParts {
     return Math.round(10 * this.quantile(this.samples.get(part)!.map(x => x.ms), q)) / 10;
   }
   static instrument() {
+    this.measure(ChartModel.prototype, 'graphed', 'chart.graphed');
+    this.measure(ChartModel.prototype, 'kind', 'chart.kind');
+    this.measure(ChartModel.prototype, 'toldWays', 'chart.toldWays');
+    this.measure(ChartModel.prototype, 'across', 'chart.across');
+    this.measure(ChartModel.prototype, 'joined', 'chart.joined');
+    this.measure(ChartModel.prototype, 'region', 'chart.region');
+    this.measure(ChartModel.prototype, 'glossed', 'chart.glossed');
+    this.measure(ChartModel.prototype, 'standing', 'chart.standing');
+    this.measure(ChartModel.prototype, 'marked', 'chart.marked');
+    this.measure(ChartModel.prototype, 'ways', 'chart.ways');
+    this.measure(ChartModel.prototype, 'regional', 'chart.regional');
+    this.measure(PassageModel.prototype, 'ways', 'passage.ways');
+    this.measure(PassageModel.prototype, 'way', 'passage.way');
+    this.measure(PassageModel.prototype, 'lasted', 'passage.lasted');
+    this.measure(PassageModel.prototype, 'named', 'passage.named');
     this.measure(Passages.prototype, 'path', 'Passages.path');
     this.measure(Passages.prototype, 'exits', 'Passages.exits');
     this.measure(ScreenBeside, 'of', 'ScreenBeside.of');
