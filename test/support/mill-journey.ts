@@ -1,3 +1,4 @@
+import { EventDelta } from '../../src/campaign/event-delta';
 import { expect } from 'bun:test';
 import type { Journey } from '../../src/session/journey';
 
@@ -32,4 +33,27 @@ export const armed = async (j: Journey): Promise<void> => {
   expect(j.holds('recovered', 'oubliette__bar')).toBe(false);
   await j.play('Take the iron bar off the wheel-shaft', 'Lever up the race-grating');
   expect(j.holds('recovered', 'oubliette__bar')).toBe(true);
+};
+
+// A spent command still names its author and the requirement that now rules it out.
+export const spent = async (j: Journey, declaration: string) => {
+  const event = j.campaign.history.at(-1)!, count = j.session.transcript.steps.length;
+  expect(event.act).toEqual(expect.objectContaining({ installation: 'oubliette', declaration }));
+  await expect(j.session.command({ key: event.action })).rejects.toMatchObject({
+    kind: 'unavailable', act: event.act, reason: { kind: 'requires' } });
+  expect(j.session.transcript.steps.length).toBe(count);
+  expect(j.campaign.history.at(-1)).toBe(event);
+  return event;
+};
+export const ambush = async (j: Journey, caught: boolean) => {
+  const event = await spent(j, 'take_kell_as_he_steps_off_the_ladder');
+  const alarm = ['oubliette__captain', 'oubliette__kell', 'oubliette__alarm'];
+  expect(has(j, 'banked')).toBe(true);
+  expect(j.holds('captured', 'party', 'oubliette__kell')).toBe(caught);
+  expect(j.holds('toldBy', ...alarm)).toBe(!caught);
+  expect(j.holds('knows', 'oubliette__captain', 'oubliette__alarm')).toBe(!caught);
+  expect(grate(j, 'raised')).toBe(caught);
+  const changes = EventDelta.of(event).changes;
+  expect(changes).toContainEqual(caught ? { sign: '+', name: 'captured', args: ['party', 'oubliette__kell'] }
+    : { sign: '+', name: 'toldBy', args: alarm });
 };

@@ -28,7 +28,12 @@ export class OpeningSpine {
     const incidents = (m.semantic ?? []).flatMap(r => r.input.kind === 'situation'
       ? r.input.spec.incidents.map(i => ({ incident: `${r.name}/${i.id}`, flags: this.flags(m, i.resolved),
         source: origins[`situation:${id}/${r.name}:${i.id}`] })) : []);
-    return { actions: m.actions.length, unsourced, incidents: incidents.length,
+    // A public incident resolution can still hide an act gated by a private latch. Include
+    // repeat dialogue here too, so its memory remains visible until it has a semantic record.
+    const requirements = m.actions.flatMap(a => this.flags(m, a.requires).map(flag => ({ flag, action: a.id })));
+    const privateRequirements = [...new Set(requirements.map(r => r.flag))].sort().map(flag => ({ flag,
+      actions: requirements.filter(r => r.flag === flag).map(r => r.action) }));
+    return { actions: m.actions.length, unsourced, privateRequirements, incidents: incidents.length,
       missing: incidents.filter(i => !i.source).map(i => i.incident),
       privateReads: incidents.filter(i => i.flags.length) };
   }

@@ -330,7 +330,7 @@ describe("the oubliette's knot", () => {
   it('climbs out where Kell gets away, the grate wrenched open by a roll that each failure eases', async () => {
     const j = await begin(), broken: string[] = [];
     await played(j, [...lit, 'Bank the fire', ['Take Kell as he steps off the ladder', 'fail']], broken);
-    expect(has(j, 'ruseFailed')).toBe(true);
+    expect(j.holds('toldBy', 'oubliette__captain', 'oubliette__kell', 'oubliette__alarm')).toBe(true);
     const dc = () => j.campaign.world.number(ModuleWriter.call('toBeat', 'dc_grate'));
     const before = dc();
     await played(j, [['Climb to the grate', 'fail']], broken);

@@ -12,7 +12,7 @@ import { Marks } from '../../../src/presentation/marks';
 import type { Campaign } from '../../../src/campaign/campaign';
 import type { CreatureStore } from '../../../src/creature-store';
 import { ModuleWriter } from 'kyr-lang';
-import { pit, grate, aledFree, has, rolled, dark, lit, freed, below, armed } from '../../support/mill-journey';
+import { ambush, spent, pit, grate, aledFree, has, rolled, dark, lit, freed, below, armed } from '../../support/mill-journey';
 import { Walked } from '../../support/walked';
 import { Runner } from '../../../src/cli/runner';
 import { ChoiceList } from '../../../src/presentation/choice-list';
@@ -246,8 +246,9 @@ describe('the contested opening, the oubliette under the mill', () => {
     // him beatable (OR-7763).
     const me = c().playerActor!;
     expect(w().test(ModuleWriter.call('travelsWith', 'oubliette__wenna', me))).toBe(true);
-    const way = take === 'pass' ? 'oubliette__kellTaken' : 'oubliette__ruseFailed';
-    expect(w().test(ModuleWriter.call(way, me))).toBe(true);
+    const way = take === 'pass' ? ModuleWriter.call('captured', me, 'oubliette__kell')
+      : ModuleWriter.call('toldBy', 'oubliette__captain', 'oubliette__kell', 'oubliette__alarm');
+    expect(w().test(way)).toBe(true);
     expect(w().test(ModuleWriter.call('state', 'oubliette__bellrope', 'oubliette__cut'))).toBe(true);
     expect(w().test(ModuleWriter.call(take === 'pass' ? 'oubliette__talked' : 'oubliette__beaten', me))).toBe(true);
     expect(forecast).toBeDefined();
@@ -359,6 +360,7 @@ describe('the contested opening, the oubliette under the mill', () => {
     expect(j.offers('Climb out past Kell')).toBe(false);
     await j.play(out);
     expect(j.latest).toMatch(/rubbing his wrists/);
+    expect(j.holds('captured', 'party', 'oubliette__kell')).toBe(false);
     expect(j.holds('at', 'party', 'region__s1_oubliette_pit')).toBe(false);
     expect(j.latest).toMatch(/cut him down/);
     expect(j.campaign.readout.partyIds.length).toBe(1);
@@ -556,8 +558,7 @@ describe('the contested opening, the oubliette under the mill', () => {
   it('takes Kell off the ladder by Wenna’s plan, and the grate stands open', async () => {
     const j = await begin('s0');
     await freed(j);
-    expect([has(j, 'banked'), has(j, 'kellTaken'), grate(j, 'raised'), has(j, 'ruseFailed')])
-      .toEqual([true, true, true, false]);
+    await ambush(j, true);
     expect(j.latest).toContain('Kell goes down under you');
     expect(j.offers('To the wheel-race cellar')).toBe(true);
     expect(j.offers('Climb to the grate')).toBe(false);
@@ -569,7 +570,7 @@ describe('the contested opening, the oubliette under the mill', () => {
     const j = await begin('s0');
     await j.play(...lit, 'Bank the fire under the straw');
     await rolled(j, 'fail', 'Take Kell as he steps off the ladder');
-    expect([has(j, 'ruseFailed'), grate(j, 'raised')]).toEqual([true, false]);
+    await ambush(j, false);
     expect(j.latest).toContain('They’re loose in the hole');
     expect(j.offers('To the wheel-race cellar')).toBe(false);
     await rolled(j, 'pass', 'Climb to the grate');
@@ -624,17 +625,12 @@ describe('the oubliette\'s yard, as told', () => {
     const j = await begin('s0');
     await armed(j);
     await j.play('Cut Aled Hale loose');
-    const rescue = j.campaign.history.at(-1)!, count = j.session.transcript.steps.length;
-    expect(rescue.act).toEqual(expect.objectContaining({ installation: 'oubliette',
-      declaration: 'cut_aled_hale_loose_from_the_wheel_shaft' }));
+    const rescue = await spent(j, 'cut_aled_hale_loose_from_the_wheel_shaft');
     expect(rescue.lineage?.resolved?.map(r => r.incident)).toContain('miller');
     expect(EventDelta.of(rescue).changes).toContainEqual({ sign: '+', name: 'freedBy',
       args: ['oubliette__miller', 'party'] });
     expect(aledFree(j)).toBe(true);
-    await expect(j.session.command({ key: rescue.action })).rejects.toMatchObject({
-      kind: 'unavailable', act: rescue.act, reason: { kind: 'requires' } });
-    expect(j.session.transcript.steps.length).toBe(count);
-    expect(j.campaign.history.at(-1)).toBe(rescue);
+
     await j.play('Cut the bell-rope', 'Up to the mill yard');
     once(j.latest.split('\n').at(-1)!);
     const k = await begin('s0');

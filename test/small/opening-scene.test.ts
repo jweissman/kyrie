@@ -19,6 +19,14 @@ describe('an opening in scene form', () => {
     expect(census.unsourced).toEqual([]);
     expect(census.missing).toEqual([]);
     expect(census.privateReads).toEqual([]);
+    const flags = census.privateRequirements.map(r => r.flag);
+    expect(flags.length).toBeLessThanOrEqual(25);
+    expect(flags).not.toContain('kellTaken');
+    expect(flags).not.toContain('ruseFailed');
+    const ambush = mill.actions.find(a => a.id === 'take_kell_as_he_steps_off_the_ladder')!;
+    expect(ambush.success).toContainEqual({ kind: 'assert', call: ModuleWriter.call('captured', 'actor', 'kell') });
+    expect(ambush.failure).toContainEqual({ kind: 'assert', call: ModuleWriter.call('toldBy', 'captain', 'kell', 'alarm') });
+    expect(ambush.failure).toContainEqual({ kind: 'assert', call: ModuleWriter.call('knows', 'captain', 'alarm') });
   });
   it('reads the heap from the items still lying there, even with no gear taken', async () => {
     const m = await OpeningSpine.module('oubliette');
