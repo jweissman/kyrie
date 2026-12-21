@@ -693,3 +693,24 @@ Feature: Narration
       done (OR-10306) | the careful reader's seventh cold run, 26 December, P120
     Status: open (26 Dec)
     When: M22-beta, cold play
+
+  @OR-10373 @P1 @requirement
+  Scenario: A command's result is final before it is kept, and kept once
+    Wanted: Each command's result made whole and appended to the record once, never written after: its ordinal and
+      its draws' occurrences counted from the commands and parts done, not the record's length or shape (OR-8743;
+      the receipt is `command:${log.length}`, campaign.ts:372); its fights' parts held by the result, no partial entry
+      written between them (engagement.ts:97); what its watch heard, what the company was told and held back, and the
+      places its telling named derived before it is kept, not written onto the kept entry by CommandResult.heard, tell
+      and named (command-result.ts:62–74) nor onto the returned event by the coordinator (command-coordinator.ts:111,
+      112, 137, 143, 151); its receipt, digest, projection and telling read from that one value; every appended entry
+      frozen, a later write failing | the architecture review the owner adopted, 28 December
+      (asks/2026-12-28-arch-review-streams.md, "The most important architectural seam"); OR-10210's remainder beyond
+      the fight
+    How: in order, each landable alone: a ledger of commands and parts beside the record, rebuilt on restore and kept
+      in the checkpoint (moves no byte); receipts by ordinal and part; parts held until the command closes; the telling
+      derived before the append; the freeze at append; one value downstream. Re-keying draws by part is OR-8743's own
+      ruling and moves assault fights. Measured on a scratch freeze pin (second-assault's world, 3.5 s): the first
+      write after append is CommandResult.tell, from the coordinator, on the second command
+    Toward: test/small/record-frozen.test.ts (it.failing until the freeze holds)
+    Status: open (28 Dec)
+    When: M22-beta r5, Instruments

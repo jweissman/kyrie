@@ -1590,3 +1590,23 @@ Feature: Architecture and layers
       agent's backlog is the language aspect's wanted scenarios and the story-shapes blockers (condition and default
       roles, threads, beats). A second builder amends the one-builder ruling of 26 December: the owner's to grant
     When: M22-beta r5, Instruments
+
+  @OR-10374 @P1 @requirement
+  Scenario: The player reaches the runtime through a narrow contract, proved on Tiny and a canonless world
+    Wanted: A logical runtime-to-player contract before the undertaking widens the surface: install, start and resume;
+      the frame and its grounded offers; an offer submitted with its revision, a stale one refused (Given has none
+      today, command-coordinator.ts:31, so an older frame's offer is taken while it is still legal); the finalized
+      Commanded (OR-10373); checkpoint and replay; read-only process views (the aims' story, phase, participants,
+      places, obstruction and help, and the ways from a place with their bars, which presentation now works out:
+      known-ways.ts:365–386, aim-aside.ts, aim-lead.ts, undertakings.ts by id prefix). Proved by the allotment
+      scenario and a Tiny world importing the contract alone: a command after resume, a replay compared, an aim
+      followed and read, a stale offer refused | the architecture review the owner adopted, 28 December
+      (asks/2026-12-28-arch-review-streams.md, "One adjustment"; DR-350)
+    How: measured at main, 28 December: 164 of 408 player files import src/campaign (197 with the root's runtime
+      files) and scripts/layers.ts allows it; 142 of the 143 Campaign imports are types only read. First a read-only
+      view type over Campaign (82 files), then the command result's family as Commanded (21; EventDelta.of called 29
+      times beside Commanded.delta), the offer and situation helpers (22), time (21). The fight (23 files) and the
+      catalog (27) want a seventh and eighth item; following an aim is a submission of its own. A count of player
+      imports of the campaign, held to fall
+    Status: open (28 Dec)
+    When: M22-beta r5, Instruments
