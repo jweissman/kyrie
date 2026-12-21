@@ -719,13 +719,15 @@
   max-height: max(min(calc(var(--vh) - var(--safe-t) - 96px), calc(var(--vh) - var(--bar-h, 0px) + 40px)),
     min(var(--need, 0px), calc(var(--vh) - var(--safe-t)))); }
 /* With who is here under the head, the panel under them (scale.css), as tall as it must be all the same. */
-:root .shell.scene-full .world-page.scale-scene.talking[data-over] .world-body > .focus.focus {
+:root .shell.scene-full .world-page.scale-scene:is(.talking, :has(.surface .portraits))[data-over]
+  .world-body > .focus.focus {
   max-height: max(calc(var(--vh) - var(--bar-h, 200px) - 48px), min(var(--need, 0px), calc(var(--vh) - var(--safe-t)))); }
 /* Set smaller, the head keeps who is here under it and under the rail's foot, the panel under them. */
 .shell.scene-full .world-page.scale-scene[data-head] {
   --faces-top: max(calc(var(--rail-foot, 0px) + 8px), calc(var(--bar-h, 0px) - 8px)); }
 :root .shell.scene-full .world-page.scale-scene[data-head] .surface :is(.portraits, .lens-strip) { top: var(--faces-top); }
-:root .shell.scene-full .world-page.scale-scene.talking[data-head] .world-body > .focus.focus {
+:root .shell.scene-full .world-page.scale-scene:is(.talking, :has(.surface .portraits))[data-head]
+  .world-body > .focus.focus {
   max-height: max(calc(var(--vh) - var(--faces-top) - 78px), min(var(--need, 0px), calc(var(--vh) - var(--safe-t)))); }
 .shell.scene-full .world-page.scale-scene[data-head] > .world-bar { padding-bottom: 28px; }
 .shell.scene-full .world-page.scale-scene[data-head="lifted"] > .world-bar {

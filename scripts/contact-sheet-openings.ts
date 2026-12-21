@@ -1,6 +1,7 @@
 /// <reference lib="dom" />
 import type { Page } from 'playwright-core';
 import { MonoBrowser } from '../test/support/mono-browser';
+import { LensPages } from '../test/support/lens-pages';
 import { MonoDriver } from '../test/support/mono-driver';
 import type { SheetCamera } from './contact-sheet-camera';
 import { SheetWalks, type SheetRun } from './contact-sheet-walks';
@@ -82,7 +83,8 @@ export class SheetOpenings {
     return SheetOpenings.walk(run, { id: 'collect', begun: { campaign: 'world', seed: 'talirawe',
       origin: 'debt', opening: 'oubliette', party: [{ name: 'Gytha', raceId: 'human', classId: 'ranger' }] },
     steps: [['pit', 'Gytha in the dark'], ['fire', 'Sheltered from the draught, the straw lit'],
-      ...SheetOpenings.oubliette.steps.slice(5, 9), ['shortbow', 'The bow recovered through Search'],
+      ...SheetOpenings.oubliette.steps.slice(5, 9), ['heap', 'The second page of Search'],
+      ['shortbow', 'The bow recovered through Search'],
       ['leather armor', 'The armour recovered, the race rats warned'], ['bedroll', 'The bedroll taken under threat']] });
   }
   private readonly began = performance.now();
@@ -113,6 +115,17 @@ export class SheetOpenings {
   private logged(said: string) {
     console.log(`  ${this.at.opening.id} ${this.at.size} ${said}: ${Math.round(performance.now() - this.began)} ms from Begin`);
   }
+  private async heap(): Promise<void> {
+    const d = this.d;
+    await d.click('.opens-look:not([disabled]) >> nth=-1');
+    const seen: string[] = [];
+    await LensPages.every(this.page, async () => { seen.push(await LensPages.said(this.page)); });
+    if (!seen.some(s => s.includes('Collect your shortbow'))) {
+      throw new Error(seen.join(' / '));
+    }
+    await this.page.locator(LensPages.pager).click();
+    return d.settle();
+  }
   private async act(name: string): Promise<void> {
     const { d } = this;
     switch (name) {
@@ -123,6 +136,7 @@ export class SheetOpenings {
           await d.choose('Strike a match');
         }
         return;
+      case 'heap': return this.heap();
       case 'shortbow': case 'leather armor': case 'bedroll':
         await (await d.inLens('look', 'Collect your ' + name)).click();
         return d.settle();
