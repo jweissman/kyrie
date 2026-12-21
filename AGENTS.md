@@ -3,7 +3,10 @@
 For every agent and builder in this repository. It collects the owner's standing rulings: what the project is
 committed to, and how work is done. Where a mission brief says otherwise, the brief wins. Today that is
 [doc/architecture/mission-22/beta/BRIEF.md](doc/architecture/mission-22/beta/BRIEF.md). What is current is
-[doc/STATUS.md](doc/STATUS.md).
+[doc/STATUS.md](doc/STATUS.md). How the engine works, how work is done and landed, and how content is made are in the
+developer guides: [doc/dev/architecture.md](doc/dev/architecture.md), [doc/dev/workflow.md](doc/dev/workflow.md) and
+[doc/dev/authoring.md](doc/dev/authoring.md). Where a guide and this page disagree, this page wins; where either and the
+code disagree, the code is the truth and the page is corrected.
 
 The tie-breaker for every design choice is the doctrine ([doc/design/DOCTRINE.md](doc/design/DOCTRINE.md)): **does
 this help the player forget the interface and become interested in what happens next?**
@@ -92,15 +95,21 @@ this help the player forget the interface and become interested in what happens 
   - travel unfolds leg by leg.
 
   Colour belongs to indicators; action text is neutral. Every selectable row has a nonempty, intelligible label.
-- **Layers,** each importing only from those below:
+- **Layers,** each importing only from those below (scripts/layers.ts, the import lint):
   - Kyr the language (packages/kyr-lang);
-  - the runtime (campaign, rules);
-  - a generic player that knows no setting (session, presentation, creation);
-  - setting modules (Westernesse canon, world, data; Tethys).
+  - the runtime (src/campaign, rules, ports, kept and the files at src's root);
+  - a generic player that knows no setting (src/session, presentation, ui, frame, narrative, creation);
+  - the setting (src/world, canon, paintings, registry, and data/): Westernesse, and Tethys, a campaign with no canon
+    over its own adventure (data/campaigns/tethys.campaign.json);
+  - the clients, above all of these: src/cli, autoplay, web/, the handbooks, composition, and the composition root
+    (src/Kyrie.ts, src/boot).
 
-  An import lint holds a counted baseline: no new violations. SRD/Orsino is an installable fantasy-rules domain,
+  The lint holds a counted baseline, now at no wrong-way edges: none may be added. SRD/Orsino is an installable fantasy-rules domain,
   distinct from the kernel and from Imbar; remaining core→fantasy edges stay visible.
-- **Packages, the direction:** `kyr-lang`, `kyrie-runtime` and `kyrie-player`.
+- **Packages, the direction:** `kyr-lang`, `kyrie-runtime` and `kyrie-player`. Only `kyr-lang` is extracted today. The
+  other two are held behind the extraction gate of the owner's architecture review of 26 December
+  (doc/architecture/mission-22/beta/asks/2026-12-26-arch-review.md): the command result complete, the engine's reads of
+  meaning from words near zero, and a public lifecycle exercised by one real scenario.
   - TB-09's engine-owned questions are the player package's contract. `web` becomes part of it in time.
   - Assembly speaks in medallion layers: bronze sources, a silver conformed module, gold facts and views. Each
     boundary is a contract (OR-408).
@@ -158,8 +167,8 @@ this help the player forget the interface and become interested in what happens 
   not pull in the universe: rule packages with declared dependencies and a fragment harness that takes a declared
   horizon (OR-407, blocked by BX-02).
 - **Feature pins:** `test/features/<pillar>/<feature>.pin.test.ts`, each a narrow scenario proving one behaviour.
-  The pillars are prose, choice and consequence, character, conflict, world and exploration, interface and
-  persistence.
+  The pillars are prose, choice and consequence, character, conflict, world and exploration, interface,
+  persistence and pleasure.
 - **Experiential pins by failure family** keep the owner from rediscovering the same failures:
   - promise fidelity;
   - attention;
@@ -367,7 +376,13 @@ this help the player forget the interface and become interested in what happens 
   `scripts/landing/queue.sh <file>` (a line a branch's head or a batch of shas; it stops on a red main except for a
   `mend…` line, and stops after a landing that leaves main red), not hand-made chains of waits. Plain lines waiting in a row land
   together, one gate and one wait on main's CI; a `solo…` or `mend…` line lands alone, and a batch that fails its gate
-  is taken again a line at a time. `scripts/support`
+  is taken again a line at a time.
+  **Main's push CI runs the push lane only**, so green on a push is not green on the full suite. A branch that changes
+  what a page offers, the rules, data, the gold, forecasts, fights or lives gets a green full-lane run of its own
+  (`gh workflow run ci.yml --ref <branch>`) before it is queued, compared against main's same lane before a red is
+  blamed on it. Main's nightly is read every morning as main's health: a red nightly is a red main for the slice.
+  This rule was written down on 7, 16 and 26 December and lost each time; until the queue enforces it
+  (doc/dev/workflow.md, "The rules learned"), it is the lead's to hold. `scripts/support`
   names every tool in one word (`worktree`, `heavy`, `gate`, `stack`, `queue`, `queue-add`, `rebase`, `finish`, `guard`,
   `red`). Give every git-changing command a guarded `cd <worktree> || exit 1`.
   doc/architecture/features.json merges by key (a merge driver, scripts/landing/features-merge.ts, main's value on a
@@ -375,17 +390,18 @@ this help the player forget the interface and become interested in what happens 
 - **Gates:** a gate is the runner's exit status, read in its own call before committing; never a grep for "N fail".
   Guard spec paths (`test -n "$f" &&`): a bare `bun test` is the whole suite. Check a spec name is free before writing
   one. Never read `process.env` at module load in shared src.
-- **Inner loop:** `bun run check:fast` (~30 s), `bun run test:small` and the specs being fixed. **No long tests on
+- **Inner loop:** `bun run check:fast` (about 16 s warm; it takes heavy.sh's slot itself), `bun run test:small` through
+  `scripts/machine/heavy.sh` (it does not wrap itself) and the specs being fixed. **No long tests on
   this machine** (the owner, 25 November): the changed specs, the canary, the world gate, the full suite, browser runs
   and tours are CI's load. Land small and often; a red main is mended or reverted at once. Use `gh run watch --interval 60`, one at a time.
 - **Branch nightlies are the lead's, rare and batched** (the owner, 21 December: "nightlies run against every branch which
   is wasting gh minutes"). A builder dispatches ci.yml only, never nightly.yml; one that needs a browser, gate or world
   reading says so and the lead runs one lane (`-f only=<job>`) for a batch of branches. A dispatch naming no jobs runs
   the whole night on main alone (nightly.yml).
-- **Machine load:** at most two subagents at once, cold-play agents included (the owner, 26 November, superseding
-  three besides the lead). The first slot goes to the critical path (the frame tree); the other rotates among World,
-  Game and cold play. WSL has 19 GB: every heavy run (a suite, a world walk, the world gate) goes
-  through `scripts/machine/heavy.sh`, which takes the machine's lock and holds it under a memory ceiling, so a
+- **Machine load:** one builder at a time for now, working single file (the owner, 26 December, after four parallel
+  builders turned main red four times in a day; superseding two at most). Read-only work, such as writing documents,
+  may run beside it. WSL has 19 GB: every heavy run (a suite, a world walk, the world gate) goes through
+  `scripts/machine/heavy.sh`, which takes one of three slots (5 GB each) and holds the run under a memory ceiling, so a
   runaway is killed rather than WSL (it hung twice on 25 November). Where there is no lock directory (a cloud builder,
   CI) it simply runs the command. No edits in a tree while its suite runs; no poll
   loops; never `pkill -f` a pattern that is in the command itself. A worktree is removed once its branch lands.
