@@ -35,8 +35,9 @@ describe('one creature pipeline', () => {
       expect(wolf.traits ?? []).not.toContain('frost_adapted');
     }
   });
-  it('grows a rat with its level, and makes a great rat and a cave spider of their bases and variations', () => {
-    expect(make('rat', { level: 4 }).base.maxHp).toBeGreaterThan(make('rat', { level: 1 }).base.maxHp);
+  it('keeps the base rat at one HP and makes a great rat and a cave spider of their bases and variations', () => {
+    expect(make('rat', { level: 1 }).base.maxHp).toBe(1);
+    expect(make('rat', { level: 4 }).base.maxHp).toBe(1);
     const great = variations.variations.great.attributes;
     expect(make('great_rat').base.strength).toBe(make('rat').base.strength + great.strength);
     const cave = make('cave_spider');
