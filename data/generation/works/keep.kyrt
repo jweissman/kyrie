@@ -83,7 +83,7 @@
 --- present castellan 1
   Person {w}_castellan "the last castellan" at {w}_hall {
     Role "the keep's last castellan, who would not give up the keep, and has not". Species revenant. Level 3. Temperament territorial. Lair {w}_hall.
-    Warns "In the hall a man in rotted mail rises from the hearth-seat, and the cold of him reaches you across the floor. 'Who comes to the lord's hall?' His voice is dust.".
+    Warns "In the hall a man in rotted mail rises from the hearth-seat, and the cold of him reaches you across the floor.", "'Who comes to the lord's hall?'" said by {w}_castellan, "His voice is dust.".
   }
   Observe {w}_smoke at {w} as sign noticed by perception when able({w}_castellan) "A thread of smoke goes up from inside the walls. Somebody keeps a fire in there.".
   // His question answered (round 7, L 147: "Who comes to the lord's hall?", and nothing to answer him with but a

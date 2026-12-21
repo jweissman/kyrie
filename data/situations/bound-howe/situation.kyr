@@ -149,18 +149,18 @@ Module bound_howe "The Bound Howe" {
 
   Person watchers "the salvagers' watch" at lookout {
     Role "two of the Spade-Company, on the hill's knuckle". Ancestry human. Calling warrior. Level 3. Numbers 2. Temperament territorial. Lair lookout.
-    Warns "Two people in patched leather rise from behind the lookout wall, one with a crossbow resting on the stones and one with a horn at her belt. 'That's far enough,' says the one with the horn. 'You're on the Spade-Company's hill. Say what you've come for, or get down off it.'".
+    Warns "Two people in patched leather rise from behind the lookout wall, one with a crossbow resting on the stones and one with a horn at her belt.", "'That's far enough,' says the one with the horn. 'You're on the Spade-Company's hill. Say what you've come for, or get down off it.'" said by watchers.
   }
   Initially Set encounterXp(watchers) to 100.
   Person crew "the Spade-Company's hands" at lee {
     Role "four diggers of the Spade-Company". Ancestry human. Calling warrior. Level 3. Numbers 4. Temperament territorial. Lair lee.
-    Warns "Spades go down all along the camp as the diggers straighten. 'Hold,' says someone, and four hands in canvas and iron caps move between you and the trench, not drawing yet. They are looking over your shoulder for who else is with you.".
+    Warns "Spades go down all along the camp as the diggers straighten.", "'Hold,' says someone, and four hands in canvas and iron caps move between you and the trench, not drawing yet." said by crew, "They are looking over your shoulder for who else is with you.".
   }
   Initially Set encounterXp(crew) to 200.
   Initially Assert breaks(crew).
   Person foreman "Someone" at lee {
     Role "the foreman of the Spade-Company". Level 4. Temperament territorial. Lair lee. Pronouns she.
-    Warns "The foreman comes out of the biggest tent with a ledger under her arm and does not put it down. 'State your business,' she says, to your face and to the hands behind her. 'Short. I have a face to get through by Thursday, a clerk to pay by Michaelmas and a woman on the high ground who is trying to steal both. The licence I hold says nobody digs here but us. It says it in the reeve's own hand, and I have read it twice, which is more than he has.'".
+    Warns "The foreman comes out of the biggest tent with a ledger under her arm and does not put it down.", "'State your business,' she says, to your face and to the hands behind her. 'Short. I have a face to get through by Thursday, a clerk to pay by Michaelmas and a woman on the high ground who is trying to steal both. The licence I hold says nobody digs here but us. It says it in the reeve's own hand, and I have read it twice, which is more than he has.'" said by foreman.
   }
   Initially Set encounterXp(foreman) to 250.
   Initially Assert serves(crew, foreman). Initially Assert serves(watchers, foreman). Initially Assert serves(foreman, clerk).
@@ -182,7 +182,7 @@ Module bound_howe "The Bound Howe" {
   Initially Assert serves(surgeon, foreman).
   Person sentry "the pit sentry" at shaft_head {
     Role "a salvager on the shaft winch". Ancestry human. Calling warrior. Level 3. Temperament territorial. Lair shaft_head.
-    Warns "The man on the winch stands up and puts his hand on the bell-cord. 'Not down there,' he says. 'Foreman's orders. There's nothing down there but our dead, and we mean to keep it quiet.'".
+    Warns "The man on the winch stands up and puts his hand on the bell-cord.", "'Not down there,' he says. 'Foreman's orders. There's nothing down there but our dead, and we mean to keep it quiet.'" said by sentry.
   }
   Initially Set encounterXp(sentry) to 100.
   Initially Assert serves(sentry, foreman).

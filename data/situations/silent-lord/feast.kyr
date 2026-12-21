@@ -83,7 +83,7 @@ Module silent_lord "The silent lord" {
   }
   Person deserters "unpaid spearmen" nowhere {
     Role "men of the garrison who would not stay for the mutiny and have not been paid in three months". Ancestry human. Calling warrior. Numbers 3. Level 1. Temperament territorial.
-    Warns "Three men in the keep's old colours stand across the road with their spears grounded. 'A toll,' says the one in front, and does not look as though he has said it before. 'For the king's roads.'".
+    Warns "Three men in the keep's old colours stand across the road with their spears grounded.", "'A toll,' says the one in front, and does not look as though he has said it before. 'For the king's roads.'" said by deserters.
   }
   Initially Set encounterXp(deserters) to 70.
   Person heir "the young heiress" nowhere {

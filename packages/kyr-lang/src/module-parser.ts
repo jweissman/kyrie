@@ -210,9 +210,9 @@ export class ModuleParser {
   }
   static Anchor(word: Node, id: Node) { return { kind: word.sourceString, id: id.sourceString }; }
   static Heard(_heard: Node, anchor: Node) { return { ...ModuleParser.ast(anchor) as object, heard: true }; }
-  static Event(_e: Node, id: Node, anchor: Node, _when: Node, when: Node, first: Node, _comma: Node, rest: Node,
+  static Event(_e: Node, id: Node, anchor: Node, _when: Node, when: Node, passage: Node,
     taught: Node, tail: Node): Field {
-    return { field: 'event', value: { id: id.sourceString, ...InformationParser.passage(first, rest),
+    return { field: 'event', value: { id: id.sourceString, ...InformationParser.told(passage),
       ...(anchor.children.length ? { anchor: ModuleParser.ast(anchor.children[0]!) } : {}),
       when: ModuleParser.ast(when), ...InformationParser.teaching(taught),
       effects: Guards.read(`Event ${id.sourceString}`, ModuleParser.ast(tail) as Change[]) } };
@@ -384,9 +384,8 @@ export class ModuleParser {
     return { field: 'verb', value: { name: name.sourceString, parameters: ModuleParser.list(parameters),
      phrase: ModuleParser.ast(phrase), lowering: ModuleParser.ast(change) } };
   }
-  static Entity(_entity: Node, id: Node, _colon: Node, type: Node, name: Node, binding: Node, _dot: Node): Field {
-    return { field: 'entity', value: { id: id.sourceString, type: type.sourceString, name: ModuleParser.ast(name),
-      ...(binding.children.length ? { creatureId: ModuleParser.ast(binding.children[0]!) } : {}) } };
+  static Entity(_entity: Node, id: Node, _colon: Node, type: Node, passage: Node, binding: Node, _dot: Node): Field {
+    return InformationParser.entity(id, type, passage, binding);
   }
   static Action(_action: Node, id: Node, parameters: Node, name: Node, once: Node, place: Node, along: Node,
     price: Node, _open: Node, parts: Node, _close: Node): Field {

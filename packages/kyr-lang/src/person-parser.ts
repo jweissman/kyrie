@@ -1,6 +1,7 @@
 import type * as ohm from 'ohm-js';
 import { WorldReceipts } from './world-receipts';
 import { ModuleParser } from './module-parser';
+import { InformationParser } from './information-parser';
 import { PersonFields } from './person-fields';
 import { WorldConstructs, type ThingSpec } from './world-constructs';
 import type { VocabularyContext } from './vocabulary';
@@ -11,7 +12,7 @@ import { ObjectParser } from './object-parser';
 type Node = ohm.Node;
 type Field = { field: string; value: unknown };
 // A person's words, and when they are said, if not always (Leaves "…" when …).
-interface Manner { kind: string; text: string; when?: Predicate; place?: string }
+interface Manner { lines?: import('./module').EventLine[]; kind: string; text: string; when?: Predicate; place?: string }
 // The Person declaration of the Kyr grammar: who someone is (a role, an ancestry and calling or a species, how many
 // and what each is called, what they carry, offer and sell), and how they enter a module.
 export class PersonParser {
@@ -42,6 +43,7 @@ export class PersonParser {
   }
   static readonly actions = {
     PersonTemperament: PersonParser.PersonTemperament, PersonWords: PersonParser.PersonWords,
+    PersonCry: PersonParser.PersonCry,
     PersonWhere_at: PersonParser.PersonAt, PersonWhere_nowhere: PersonParser.PersonNowhere,
     PersonArrival: PersonParser.PersonArrival, ArrivalAt: PersonParser.PersonAt,
   };
@@ -112,6 +114,11 @@ export class PersonParser {
   // How they carry themselves (proud, grim, cheerful…), and the words they are spoken of in (he, she, they, it).
   static PersonManner(_m: Node, id: Node, _dot: Node): Field { return PersonFields.manner(id.sourceString); }
   static PersonPronouns(_p: Node, id: Node, _dot: Node): Field { return PersonFields.pronouns(id.sourceString); }
+  static PersonCry(word: Node, passage: Node, when: Node, _dot: Node): Field {
+    const { text, lines } = InformationParser.told(passage);
+    return PersonFields.words(word.sourceString, text,
+      when.children[0] ? ModuleParser.ast(when.children[0]) as Predicate : undefined, lines);
+  }
   static PersonWords(word: Node, text: Node, when: Node, _dot: Node): Field {
     return PersonFields.words(word.sourceString, ModuleParser.ast(text) as string,
       when.children[0] ? ModuleParser.ast(when.children[0]) as Predicate : undefined);
@@ -167,7 +174,7 @@ export class PersonParser {
       // A second of the same (two Greets, each with its when) is words of its own (the Book of Faces' BOF-03).
       const first = `${id}_${relation}`, n = module.entities.filter(e => e.id === first || e.id.startsWith(`${first}_`)
         && /^\d+$/.test(e.id.slice(first.length + 1))).length, words = n ? `${first}_${n + 1}` : first;
-      module.entities.push({ id: words, type: 'fact', name: m.text });
+      module.entities.push({ id: words, type: 'fact', name: m.text, ...m.lines ? { lines: m.lines } : {} });
       PersonParser.fact(module, relation, id, words);
       // Said only while it holds: a gaol door shutting on someone is no parting (A Winter in Carth's friction 8).
       if (m.when) { (module.queries ??= []).push({ name: `${words}_when`, parameters: [], body: m.when }); }

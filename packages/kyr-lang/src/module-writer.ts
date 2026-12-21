@@ -90,6 +90,9 @@ export class ModuleWriter {
     }
     return `${lines.join('\n')}\n}\n`;
   }
+  static passage(lines: readonly import('./module').EventLine[]): string {
+    return lines.map(l => JSON.stringify(l.text) + (l.by ? ` said by ${l.by}` : '')).join(', ');
+  }
   // A place, an exit, a hazard or a plain entity, as its own declaration.
   private static entity(entity: Module['entities'][number]): string {
     if (entity.space) {
@@ -105,7 +108,8 @@ export class ModuleWriter {
     if (entity.type === 'hazard' && entity.effect) {
       return `  Hazard ${entity.id} ${JSON.stringify(entity.name)} means ${JSON.stringify(entity.effect)}.`;
     }
-    return `  Entity ${entity.id}: ${entity.type} ${JSON.stringify(entity.name)}${entity.creatureId ? ` bound to ${entity.creatureId}` : ''}.`;
+    const name = entity.lines ? this.passage(entity.lines) : JSON.stringify(entity.name);
+    return `  Entity ${entity.id}: ${entity.type} ${name}${entity.creatureId ? ` bound to ${entity.creatureId}` : ''}.`;
   }
   // Write the originating declaration. A generated receipt key is never a Kyr expression.
   private static rules(module: Module): string[] {
@@ -116,8 +120,7 @@ export class ModuleWriter {
       if (receipt && arrivals.has(receipt)) { continue; }
       const anchor = rule.place ? `${rule.heard ? ' heard' : ''} ${rule.anchor ?? 'at'} ${rule.place}` : '';
       if (receipt === rule.id && rule.when.kind === 'and') {
-        const words = (rule.lines ?? [{ text: rule.say ?? '', by: rule.by }])
-          .map(l => JSON.stringify(l.text) + (l.by ? ` said by ${l.by}` : '')).join(', ');
+        const words = this.passage(rule.lines ?? [{ text: rule.say ?? '', by: rule.by }]);
         const teaches = rule.teaches ? ` teaches ${rule.teaches}` : '';
         const effects = rule.effects.slice(1).map(c => this.change(c)).join(' ');
         const tail = effects ? ` then { ${effects} }` : '.';

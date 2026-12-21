@@ -522,7 +522,7 @@
   Initially Set encounterXp({t}_u_dead) to 75.
   Person {t}_u_raiser "the man with the black candle" at {t}_u_ossuary {
     Role "a grave-robber who has read a book he should not have, and is trying what it says". Ancestry human. Calling mage. Level 2. Temperament defensive. Lair {t}_u_ossuary. Pronouns he.
-    Warns "A man in a muddy coat stands up behind a burning black candle, among the bones. 'Go back up,' he says. 'This is not yours.'".
+    Warns "A man in a muddy coat stands up behind a burning black candle, among the bones.", "'Go back up,' he says. 'This is not yours.'" said by {t}_u_raiser.
   }
   Initially Set encounterXp({t}_u_raiser) to 90.
   Milestone {t}_u_dead_laid "laid the dead under the churchyard down again" worth 150 when {t}_u_done({t}_u_raiser) or not able({t}_u_raiser).

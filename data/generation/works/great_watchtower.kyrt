@@ -40,7 +40,7 @@
   }
   Person {w}_reckoner "the last reckoner" at {w}_count {
     Role "the last of the Star-Readers, still at the count, who has not noticed that he is dead". Species spirit. Level 5. Temperament territorial. Lair {w}_count.
-    Warns "Between the racks a figure in a long coat is cutting a mark in a tablet, very slowly. It stops, and turns, and you can see the racks through it. 'You have made me lose my place,' it says.".
+    Warns "Between the racks a figure in a long coat is cutting a mark in a tablet, very slowly. It stops, and turns, and you can see the racks through it.", "'You have made me lose my place,' it says." said by {w}_reckoner.
   }
   Item {w}_orrery_piece "{greatname}" is {great} at {w}_orrery.
   Item {w}_chart "{richname}" is {rich} at {w}_count.
