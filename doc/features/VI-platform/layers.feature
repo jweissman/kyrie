@@ -1533,3 +1533,17 @@ Feature: Architecture and layers
       each classified under act-by-spelling. The separate ceiling preserves the existing limit of 50.
       Binding threats to the attack schema lowered the new ceiling to nine.
     When: M22-beta, Instruments
+
+  @OR-10369 @P2 @requirement
+  Scenario: kyr-lang worked as its own stream, behind a contract
+    Wanted: kyr-lang worked by an agent of its own, its changes reaching the app only through a contract, as Deem's do
+      through a pin: a snapshot of the package's public exports that a change to them bumps (its version and a line of
+      its changelog), the corpus's lint (`bin/kyrie lint` over data/) as its contract test, its own lane and CI job
+      on packages/kyr-lang, its timings kept in the package, its defects in the language aspect's feature files | the
+      owner, 28 December (asks/2026-12-28-gamma-ground.md: "an agent _just_ living in kyr-lang and working its issues
+      down")
+    Status: open (28 Dec)
+    How: a workspace package cannot be pinned at a version, so the contract is enforced where kyr-lang changes; the
+      agent's backlog is the language aspect's wanted scenarios and the story-shapes blockers (condition and default
+      roles, threads, beats). A second builder amends the one-builder ruling of 26 December: the owner's to grant
+    When: M22-beta r5, Instruments
