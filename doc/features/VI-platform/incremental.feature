@@ -1097,6 +1097,12 @@ Feature: Incremental computation
       68.9 ms, Glance.of 12.92, 11.60, 13.96, 11.62 and Companions.possible 0.48, 0.17, 0.19, 0.47.
       Only the recruitment saving repeated consistently. The lead, ways and aims remain.
       The quality gate read 74 ms against a kept 63, so the baseline stands.
+    Note: r5, diagnostic job 156827133589. Four walks, before, after, after, before. CompanyLight.of
+      averaged 0.07, 0.03, 0.03, 0.06 ms per turn. LeadsOn.told averaged 0.04, 0.02, 0.02, 0.04.
+      The 50 still turns had medians 86.7, 87.1, 84.9, 83.4 ms. No overall gain established.
+      test/screen-oracle passed. All 53 golden walk and 1857 continuity perceptions agreed.
+      The subsequent quality gate failed on the old ladder lead. Its replacement passed both gold
+      walks in job 156826888393. The full quality gate needs its own reading.
     When: M22-beta, Instruments
 
   @OR-10282 @P2 @requirement

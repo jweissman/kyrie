@@ -117,7 +117,12 @@ Feature: Generated stories that play authored patterns with local people, places
       the sack to him. The 46 acts now read and write no private gates,
       down from 27 read. Morrow remembers the argument and rejects the lie, the wheel escape keeps its
       receipt or its witness, and control of the yard determines whether Aled stands there under the noose.
-      Rule memory outside these acts still needs review.
+      Both arrival paths and one-shot events now use installed rule receipts, separate from act receipts.
+      test/small/act-bound-identity checks a rule and an act of the same name across two installs and a save.
+      Run 50816248942, jobs 156826888393 and 156826888708, proved the gold on s0 and pufopude,
+      both wheel-slot results, payment, negotiation, deception, defeat and victory. Morrow's riders
+      name the company to the storekeeper, whose refusal lasts until the debt is settled.
+      On seed 7 the companion came at act 8, combat at 10 and the road at 17. Combat still misses 5.
       Telling from the delta and the remaining word reads still need proof.
     When: M22-beta, Instruments
 

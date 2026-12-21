@@ -453,3 +453,12 @@ test/small/told-typed Nell and Robin both say “Wait.” A sign quoted between 
 narration. Their lines survive serialization and the narrator's duplicate check.
 The knowledge boundary loses one direct read of rules. The semantic count stays at 37.
 Mixed combat prose still needs explicit speakers for each part, as do topic replies.
+
+## Who began the fight (OR-9547)
+
+The event that first asserts assails against the player records the attacking group.
+The warning follows that group through the fight, including a second band arriving
+in the same command. The king's own line now follows Wenna taking his crown.
+The old lookup guessed from the group's name and the spelling of a temper rule.
+The campaign sits outside this census, so this change earns no drop in the count.
+See test/small/onset-once, test/small/fell-on-unheralded and test/iscoed-cold-four.
