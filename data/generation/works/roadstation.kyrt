@@ -279,7 +279,7 @@
 --- present robbers 2
   Person {w}_robbers "the road-wardens" at {w}_hall {
     Role "road-robbers who call themselves wardens and charge a toll at the old post, and keep the stage as their hold". Ancestry human. Calling thief. Numbers 4. Level 2. Temperament wary. Lair {w}_hall.
-    Warns "Four men and a woman rise from the hearth with their hands on their belts. 'This is the Warden's road,' says the woman. 'There is a toll. You didn't pay it at the stone.'".
+    Warns "Four men and a woman rise from the hearth with their hands on their belts.", "'This is the Warden's road,' says the woman. 'There is a toll. You didn't pay it at the stone.'" said by {w}_robbers.
   }
   Observe {w}_robbers_sign at {w} as sign noticed by perception when able({w}_robbers) "A rope stretched across the road at ankle height, tied to a branch and to a ring in the stone, is slack and half hidden in the grass. Beyond the arch, smoke.".
 --- present keeper 2

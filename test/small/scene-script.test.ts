@@ -40,6 +40,15 @@ describe('the scene script', () => {
     expect(text).toContain('On discuss { Assert knows(actor, tide_known). }');
     expect(reads(text)).toBe(true);
   });
+  it('keeps a warning on a person page in the voices that gave it', () => {
+    const text = kyr(`PERSON guard: The guard, at quay
+WARNS:
+*The gate swings shut.*
+AMA. Stand back.
+`);
+    expect(text).toContain(`Warns "The gate swings shut.", "'Stand back,' says Ama." said by ama.`);
+    expect(reads(text)).toBe(true);
+  });
   it('reads a guard said as an author says it, [if …] and [unless …], by the condition phrases', () => {
     const text = kyr('SITUATION berth with ama\n> [if you know tide_known] [unless paid] Ask Ama for a berth\n'
       + 'AMA. Tomorrow, then.\n');

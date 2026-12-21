@@ -37,10 +37,10 @@ Module circus "Wapshott's Peregrine Circus" {
   Person raiders "three men from Dunmere" at tober_a {
     Role "tober-raiders with knives and cudgels". Ancestry human. Calling warrior. Level 2. Numbers 3. Pronouns they.
     Temperament territorial.
-    Warns "Three men are coming across the dark field from the hedge, low, with their hats pulled down: one has a lantern with the shutter nearly closed, and in the slice of light you see a knife, and a rope parting under it with a sound like a bow-string. The biggest of them sees you and stops. 'Go back to bed,' he says, quite kindly. 'This is none of yours. We're paid by the rope.'".
+    Warns "Three men are coming across the dark field from the hedge, low, with their hats pulled down: one has a lantern with the shutter nearly closed, and in the slice of light you see a knife, and a rope parting under it with a sound like a bow-string. The biggest of them sees you and stops.", "'Go back to bed,' he says, quite kindly. 'This is none of yours. We're paid by the rope.'" said by raiders.
     Comes "The three of them come at you through the guy-ropes with their cudgels up.".
     Flinches "The men from Dunmere go back over the hedge the way they came, faster than they came.".
-    Pleads "The last of the men from Dunmere sits down in the wet grass with his hands up. 'A shilling a rope,' he says. 'The gent in grey. That's all I know. That's all any of us know.'".
+    Pleads "The last of the men from Dunmere sits down in the wet grass with his hands up.", "'A shilling a rope,' he says. 'The gent in grey. That's all I know. That's all any of us know.'" said by raiders.
   }
   Initially Assert offstage(raiders).
   Relation raidOn(concern). Relation raidStopped(concern). Relation canvasCut(concern). Measure raidAt(concern).

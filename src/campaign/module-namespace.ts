@@ -169,8 +169,7 @@ export class ModuleNamespace {
       when: this.predicate(r.when), effects: r.effects.map(c => this.change(c)),
       ...(r.place ? { place: this.entities[r.place] ?? r.place } : {}), ...this.words(r),
       ...(r.by ? { by: this.entities[r.by] ?? r.by } : {}),
-      ...r.lines ? { lines: r.lines.map(l => ({ text: this.text(l.text),
-        ...l.by ? { by: this.entities[l.by] ?? l.by } : {} })) } : {},
+      ...this.lines(r),
       ...(r.teaches ? { teaches: this.entities[r.teaches]! } : {}) }, r, this.names);
   }
   // An aim, its condition, words and target in the installation's own names.
@@ -256,8 +255,12 @@ export class ModuleNamespace {
     return { ...(r.say ? { say: this.text(r.say) } : {}), ...(r.again ? { again: this.text(r.again) } : {}),
       ...(r.then ? { then: r.then.map(t => this.text(t)) } : {}) };
   }
+  private lines(r: Pick<WorldRule, 'lines'>) {
+    return r.lines ? { lines: r.lines.map(l => ({ text: this.text(l.text),
+      ...l.by ? { by: this.entities[l.by] ?? l.by } : {} })) } : {};
+  }
   private entity(e: Module['entities'][number]): Module['entities'][number] {
-    return { ...e, id: this.entities[e.id]!, type: this.kinds[e.type] ?? e.type,
+    return { ...e, ...this.lines(e), id: this.entities[e.id]!, type: this.kinds[e.type] ?? e.type,
       ...(e.name.includes('{') ? { name: this.text(e.name) } : {}),
       ...(e.creatureId ? { creatureId: `${this.bindings.id}__${e.creatureId}` } : {}),
       ...(e.space ? { space: { ...e.space,

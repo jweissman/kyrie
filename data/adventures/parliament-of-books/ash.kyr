@@ -26,13 +26,13 @@ Module calamy "A Parliament of Books" {
   Relation ashen(group). Relation ashReleased(group).
   Person pickets "the Ash's pickets" at char_edge {
     Role "burned books, standing guard". Species cinder_kind. Level 1. Numbers 2.
-    Warns "Two folio-sized grey shapes stand up out of the ash, their writing crawling, their cut edges bright. 'Not read,' one whispers. 'Not read.'".
+    Warns "Two folio-sized grey shapes stand up out of the ash, their writing crawling, their cut edges bright.", "'Not read,' one whispers. 'Not read.'" said by pickets.
     Comes "The pickets come at you edge-first, like pages thrown.".
     Pleads "The pickets fall back into the ash and lie down in it, whispering.".
   }
   Person cinders "the Cinders" at cinderfield {
     Role "the burned of three hundred years, in ranks". Species cinder_kind. Level 1. Numbers 4.
-    Warns "The nearest rank turns, and four grey shapes step out of it as books come off a press. 'Not read. Not asked. Not read.'".
+    Warns "The nearest rank turns, and four grey shapes step out of it as books come off a press.", "'Not read. Not asked. Not read.'" said by cinders.
     Comes "The Cinders come at you in a line, the way they have been drilled.".
     Pleads "The Cinders break their line and go back into the ranks, and you cannot tell which they were.".
   }

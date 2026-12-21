@@ -1,3 +1,4 @@
+import type { EventLine } from './module';
 import type { SceneWhere } from './scene-acts';
 import type { Beat, SceneAct } from './scene-types';
 import { SceneVoice } from './scene-voice';
@@ -15,26 +16,27 @@ const going = new RegExp(String.raw`\b(lumbers|walks|comes|goes|runs|steps|strid
   + String.raw`back to|in to))?\s+(?:the\s+)?([a-z][\w-]*(?:\s+[a-z][\w-]*)?)`);
 const leaving = /\b(leaves|exits|goes out|walks out|walks off|is gone)\b/;
 export class SceneTold {
-  static told(beats: readonly Beat[], at: SceneWhere): Told {
-    const parts: string[] = [], acts: SceneAct[] = [], moves: string[] = [], voice = new SceneVoice(at.names, at.with);
+  static told(beats: readonly Beat[], at: SceneWhere, parts: EventLine[] = []): Told {
+    const acts: SceneAct[] = [], moves: string[] = [], voice = new SceneVoice(at.names, at.with);
     for (const b of beats) {
       if (b.kind === 'speech') {
-        parts.push(this.said(b.speaker, b.parentheticals, b.words, { at, voice, line: b.line }));
-        for (const d of b.directions) { parts.push(this.direction(d, at, b.line, moves)); voice.narrated(d); }
+        const said = this.said(b.speaker, b.parentheticals, b.words, { at, voice, line: b.line });
+        parts.push(said);
+        for (const d of b.directions) { parts.push({ text: this.direction(d, at, b.line, moves) }); voice.narrated(d); }
         acts.push(...b.acts);
       } else if (b.kind === 'narration') {
-        parts.push(this.direction(b.text, at, b.line, moves)); acts.push(...b.acts); voice.narrated(b.text);
+        parts.push({ text: this.direction(b.text, at, b.line, moves) }); acts.push(...b.acts); voice.narrated(b.text);
       } else if (b.kind === 'plain') {
-        parts.push(this.names(b.text, at, b.line)); voice.narrated(b.text);
+        parts.push({ text: this.names(b.text, at, b.line) }); voice.narrated(b.text);
       } else if (b.kind === 'acts') {
         acts.push(...b.acts);
       }
     }
-    return { text: parts.filter(Boolean).join(' '), acts, moves };
+    return { text: parts.map(p => p.text).filter(Boolean).join(' '), acts, moves };
   }
   static sentences(words: string): string[] { return SceneVoice.sentences(words); }
   private static said(speaker: string, parentheticals: readonly string[], words: string,
-    by: { at: SceneWhere; voice: SceneVoice; line: number }): string {
+    by: { at: SceneWhere; voice: SceneVoice; line: number }): EventLine {
     const { at, voice, line } = by, you = /^(PROTAGONIST|YOU)$/.test(speaker);
     const who = you ? { id: 'you', tag: 'you' } : at.names.speaker(speaker);
     if (!who) {
@@ -54,7 +56,7 @@ export class SceneTold {
     });
     const tag = continued ? undefined : written ?? voice.tag(who);
     voice.spoke(who.id);
-    return SceneVoice.said(this.names(words, at, line), tag, how);
+    return { text: SceneVoice.said(this.names(words, at, line), tag, how), by: you ? at.who : who.id };
   }
   // A direction told as written; one that brings on someone by name and moves them is also that move.
   private static direction(text: string, at: SceneWhere, line: number, moves: string[]): string {

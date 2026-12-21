@@ -18,7 +18,7 @@ import { Narration } from './narration';
 import { ScreenEconomy } from './screen-economy';
 import type { Typed } from './line-moments'; import { ToldConsequences } from './told-consequences';
 import { ActConsequences } from '../campaign/act-consequences';
-import { SaidBy } from './said-by'; import { Spoken } from './spoken'; import { SpeechOwed } from './speech-owed'; import type { Owed } from './speech-turns';
+import { Spoken } from './spoken'; import { SpeechOwed } from './speech-owed'; import type { Owed } from './speech-turns';
 import { Prologue, type Opening, type Told as Opened } from './prologue';
 import { Succession } from './succession'; import { Readings } from './readings';
 import { Compass } from './compass'; import { Noted, type Note } from './noted';
@@ -444,7 +444,7 @@ export class Narrator {
     const informant = action?.schema === 'ask' ? action.bindings?.informant : undefined;
     const speaker = informant ? this.nameOf(campaign, informant) : undefined;
     const spoken = speaker ? feedback.discoveries.map(d => Spoken.speech(d, speaker)) : [];
-    const fight = event.combat.some(e => e.type === 'end'), saidBy = SaidBy.of(campaign, event);
+    const fight = event.combat.some(e => e.type === 'end');
     // What the voice tables told of it (someone joining, a dog patted) stands for the bare result of the command.
     // How a skilled act went (feat) is told before what it came to: the lock picked, then the padlock open (BP-06).
     const [feat = [], voiced = []] = [true, false].map(f => (event.voiced ?? []).filter(v => !Voice.apart(v.kind)
@@ -492,8 +492,7 @@ export class Narrator {
       ...fight && !changing ? events : [], ...waiting ? [] : seen,
       // Weariness come on is told after the rest, not in the middle of a scene; and the map earned (LastingTold).
       ...LastingTold.of(EventDelta.of(event), campaign.playerActor, campaign.readout.partyIds.length === 1),
-    // Only the world’s own lines can be parted by an Event or combat speaker.
-    ].flatMap(l => SaidBy.parted(l, saidBy));
+    ];
     const unique = Narration.once(lines);
     // What was learned is noted, unless it has just been said.
     const said = new Set(unique.map(l => l.text));

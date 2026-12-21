@@ -108,6 +108,10 @@ export class ObservationText {
   }
   // A module's entities by id, indexed once per entity list (rebuilt if the list grows).
   private static readonly indexes = new WeakMap<Entity[], { size: number; byId: Map<string, Entity> }>();
+  static passage(text: string, world: World, binding: Record<string, string>) {
+    const ref = text.startsWith('{') && text.endsWith('}') ? text.slice(1, -1).trim() : '';
+    return this.bare(ref) ? this.entity(world, binding[ref] ?? ref)?.lines : undefined;
+  }
   static entity(world: World, id: string): Entity | undefined {
     const entities = world.module.entities;
     let index = this.indexes.get(entities);

@@ -1,4 +1,4 @@
-import type { Predicate } from './module';
+import type { Predicate, EventLine } from './module';
 
 type Field = { field: string; value: unknown };
 // A Person's parts as the parser makes them (PersonParser's actions call these), and as a scene's cast and its PERSON
@@ -23,8 +23,8 @@ export class PersonFields {
   static role(text: string, when?: Predicate): Field {
     return when ? { field: 'roles', value: { role: text, when } } : { field: 'role', value: text };
   }
-  static words(kind: string, text: string, when?: Predicate): Field {
-    return { field: 'words', value: { kind, text, ...when ? { when } : {} } };
+  static words(kind: string, text: string, when?: Predicate, lines?: EventLine[]): Field {
+    return { field: 'words', value: { kind, text, ...when ? { when } : {}, ...lines ? { lines } : {} } };
   }
   static arrival(place: string, when: Predicate): Field { return { field: 'arrival', value: { place, when } }; }
   static persona(grades: [string, number][]): Field { return { field: 'persona', value: grades }; }

@@ -92,7 +92,7 @@ export class SceneValues {
     lines: import('./module').EventLine[];
     teaches?: string }): string {
     const by = b.lines.find(l => l.by)?.by;
-    const words = by ? b.lines.map(l => JSON.stringify(l.text) + (l.by ? ` said by ${l.by}` : '')).join(', ')
+    const words = by ? ModuleWriter.passage(b.lines)
       : JSON.stringify(b.text);
     const kyr = b.text !== undefined ? `Event ${b.id}${b.at ? ` at ${b.at}` : ''} when ${this.words(b.when)} `
       + `${words}${b.teaches ? ` teaches ${b.teaches}` : ''} then { ${b.then} }`

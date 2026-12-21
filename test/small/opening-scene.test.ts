@@ -13,6 +13,11 @@ import { EngineOwned, DeclaredLines, SceneModules, World, ModuleWriter, WorldRec
 describe('an opening in scene form', () => {
   it('names every command and incident at the mill and resolves each incident on world facts', async () => {
     const mill = await OpeningSpine.module('oubliette');
+    const plea = mill.initial.find(c => c.kind === 'assert' && c.call.name === 'plea' && c.call.args[0] === 'captain');
+    const fact = plea?.kind === 'assert' && plea.call.args[1];
+    expect(mill.entities.find(e => e.id === fact)?.lines).toEqual([
+      { text: 'Morrow throws down his axe.' }, { text: "'Enough! Enough. Take your mill.'", by: 'captain' },
+    ]);
     const census = await OpeningSpine.census('oubliette', mill);
     expect(census.actions).toBeGreaterThanOrEqual(46);
     expect(census.incidents).toBeGreaterThanOrEqual(8);

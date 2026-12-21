@@ -14,12 +14,24 @@ export class InformationParser {
     return { text: InformationParser.ast(text) as string,
       ...(by.children.length ? { by: by.children[0]!.children[2]!.sourceString } : {}) };
   }
-  static passage(first: Node, rest: Node) {
+  static passage(first: Node, _commas: Node, rest: Node) {
     const lines = [first, ...rest.children].map(n => InformationParser.ast(n) as import('./module').EventLine);
     const by = lines.find(l => l.by)?.by;
     return { text: lines.map(l => l.text).join(' '), ...by ? { by, lines } : {} };
   }
+  static told(passage: Node) {
+    return InformationParser.ast(passage) as ReturnType<typeof InformationParser.passage>;
+  }
+  static entity(id: Node, type: Node, passage: Node, binding: Node): Field {
+    const { text, lines } = InformationParser.told(passage);
+    if (type.sourceString !== 'fact' && (lines || passage.children[2]!.children.length)) {
+      throw new Error('Only a fact can carry a passage');
+    }
+    return { field: 'entity', value: { id: id.sourceString, type: type.sourceString, name: text, ...lines ? { lines } : {},
+      ...(binding.children.length ? { creatureId: InformationParser.ast(binding.children[0]!) } : {}) } };
+  }
   static readonly actions = {
+    ToldPassage: InformationParser.passage,
     EventLine: InformationParser.EventLine,
     Information_plain: InformationParser.InformationPlain, KnownBy: InformationParser.KnownBy,
     DeniedBy: InformationParser.DeniedBy, Speakers: InformationParser.Speakers,

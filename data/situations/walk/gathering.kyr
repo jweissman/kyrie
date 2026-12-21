@@ -4,9 +4,9 @@ Module walk "The Walk of the Milestones" {
   // Station of the Gathering town for a sanctuary; they let pass whoever speaks the names, and fight whoever comes armed.
   Person gaunt "Someone" nowhere {
     Role "the Stave-Master of the Brethren, who holds the Station". Calling warrior. Level 4. Temperament defensive. Manner grim. Pronouns he.
-    Warns "The man at the Station arch has not moved since you came in sight; his staff is planted like a pole in a flag-bearer's hand. 'Names,' says {gaunt}. 'Not yours. The road's. Say one and pass. Say none and turn.' The three behind him have lowered their staves an inch, each, as one.".
+    Warns "The man at the Station arch has not moved since you came in sight; his staff is planted like a pole in a flag-bearer's hand.", "'Names,' says {gaunt}. 'Not yours. The road's. Say one and pass. Say none and turn.'" said by gaunt, "The three behind him have lowered their staves an inch, each, as one.".
     Comes "{gaunt} does not shout. He says a word, which is a number, and the staves come down in a row.".
-    Pleads "{gaunt} sits down on the Station step with his staff across his knees, and breathes, and looks at the stone. 'The road is not held,' he says, 'by this arm. Remember that I said it.'".
+    Pleads "{gaunt} sits down on the Station step with his staff across his knees, and breathes, and looks at the stone.", "'The road is not held,' he says, 'by this arm. Remember that I said it.'" said by gaunt.
     Lair station_b.
   }
   Person staves "the Stave-Brethren" nowhere {
@@ -18,9 +18,9 @@ Module walk "The Walk of the Milestones" {
   Person hask "Someone" nowhere {
     Likeness "halberdier".
     Role "a sergeant of the Marcher's horse, who has been asked to see the Hundred quiet". Calling warrior. Level 5. Temperament territorial. Manner stoic. Pronouns he.
-    Warns "The sergeant sits his horse as if it were furniture. 'We have been asked to see the Hundred quiet,' says {hask}, courteously. 'I have a price for that, and it is not money. It is that you are not here when the courtesy stops.' He looks past you at what is behind you. 'I do not like what I count.' The three behind him have not drawn, and the way they sit says it is a matter of time and not of intention.".
+    Warns "The sergeant sits his horse as if it were furniture.", "'We have been asked to see the Hundred quiet,' says {hask}, courteously. 'I have a price for that, and it is not money. It is that you are not here when the courtesy stops.'" said by hask, "He looks past you at what is behind you.", "'I do not like what I count.'" said by hask, "The three behind him have not drawn, and the way they sit says it is a matter of time and not of intention.".
     Comes "{hask} says one word, and it is not loud. The horsemen come on at a walk, which is worse.".
-    Pleads "{hask} puts up a hand, and his men stop. 'That will do,' he says. 'I was not told there would be anyone.'".
+    Pleads "{hask} puts up a hand, and his men stop.", "'That will do,' he says. 'I was not told there would be anyone.'" said by hask.
     Lair green_b.
   }
   Person riders "the Marcher's riders" nowhere {
