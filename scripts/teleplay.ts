@@ -21,6 +21,7 @@ export interface Beat {
   turn: number; chose: string; said: Said; place: string; day: number; talk?: string; fight: boolean;
   painting?: string; faces?: Record<string, string>;
 }
+type Row = { id: string; label: string; does?: string };
 export class Teleplay {
   static async play(lines: string[], args: string[]): Promise<Beat[]> {
     const { journey: j } = await PlayTool.start(PlayTool.parse(args));
@@ -40,7 +41,7 @@ export class Teleplay {
       while (!line.startsWith('{') && (said as { moment?: string }).moment === 'fight') {
         said = await runner.ask('{"act":"fight:through"}');
       }
-      const asked = id.act ?? `follow:${id.follow ?? ''}`, chose = offer.find(o => o.id === asked)?.label ?? asked;
+      const asked = id.act ?? `follow:${id.follow ?? ''}`, chose = this.label(offer, asked);
       offer = this.offered(said);
       beats.push(...this.beats(j, from, chose));
     }
@@ -57,15 +58,16 @@ export class Teleplay {
       const offer = this.offered(said), led = (said as { led?: string[] }).led ?? [];
       const id = led[0] ?? offer[0]?.id;
       if (!id) { break; }
-      const from = j.session.campaign.history.length, chose = offer.find(o => o.id === id)?.label ?? id;
+      const from = j.session.campaign.history.length, chose = this.label(offer, id);
       said = await runner.ask(JSON.stringify({ act: id }));
       while ((said as { moment?: string }).moment === 'fight') { said = await runner.ask('{"act":"fight:through"}'); }
       beats.push(...this.beats(j, from, chose));
     }
     return beats;
   }
-  private static offered(said: unknown): { id: string; label: string }[] {
-    type Row = { id: string; label: string };
+  // A led way may be the command under the row. Use the same resolution as the act itself.
+  static label(offer: Row[], id: string): string { return Runner.row(offer, id)?.label ?? id; }
+  private static offered(said: unknown): Row[] {
     const o = (said as { offer?: { primary?: Row[]; rest?: Row[] } }).offer;
     return [...o?.primary ?? [], ...o?.rest ?? []];
   }

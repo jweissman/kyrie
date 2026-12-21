@@ -11,6 +11,12 @@ const beats = [
   beat({ turn: 2, chose: 'Up to the cellar', place: 'the cellar' }),
 ];
 describe('the teleplay script', () => {
+  it('records the visible label of a led command while preferring an exact row id', () => {
+    const way = { id: 'exit:cellar', does: 'go(stairs,cellar)', label: 'Up to the cellar' };
+    expect(Teleplay.label([way], way.does)).toBe(way.label);
+    expect(Teleplay.label([way, { id: way.does, label: 'Take the stair' }], way.does)).toBe('Take the stair');
+    expect(Teleplay.label([], 'absent')).toBe('absent');
+  });
   it('lifts speech by the engine\'s speaker and brackets what is seen', () => {
     expect(Teleplay.dialogue(beats).split('\n')).toEqual(['[chooses: Strike a light]', '[Sparks, then flame.]',
       '[chooses: Swear to Wenna]', 'WENNA. A spy.', '[She picks up the rope.]', '[chooses: Up to the cellar]']);
