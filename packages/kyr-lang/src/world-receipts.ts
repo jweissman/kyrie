@@ -45,7 +45,14 @@ export class WorldReceipts {
       if (!c?.of || c.name !== 'done') { continue; }
       if (own) { delete c.of; } else { Object.assign(c, this.call(module.id, c.of)); read = true; }
     }
-    if (read) { this.declare(module); }
+    if (read) {
+      this.declare(module);
+      for (const r of module.semantic ?? []) {
+        if (r.kind === 'situation' && r.reads.includes('done')) {
+          r.reads = [...new Set(r.reads.map(n => n === 'done' ? this.relation : n))].sort();
+        }
+      }
+    }
     return own && occurrences.some(o => o.call && o.call.name === 'done' && o.sought === 'act');
   }
   static lower(module: Module, action: Operator): void {

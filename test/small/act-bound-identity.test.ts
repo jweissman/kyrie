@@ -15,6 +15,10 @@ const phrases = MercyPhrases.library(readFileSync(join(import.meta.dir, '../../d
   'scene.mercy');
 const bell = (more = '') => `Module bell "A bell" {
   Place yard "the yard" is wilderness.
+  Situation peal "The bells" at yard {
+    Core toll "the bell rings" resolved when done(ring).
+    Done when done(ring).
+  }
   Action ring(actor: group) "Ring the bell" once {
     Requires able(actor)${more}. Time 1.
   }
@@ -105,6 +109,14 @@ describe('an act known by its identity (OR-7968)', () => {
       await Played.perform(s, s.campaign.offered().find(a => a.schema === 'home__ring')!.id);
       expect(offered('home__own_wait')).toBe(false);
       const resumed = PlaySession.resume(JSON.parse(JSON.stringify(s.checkpoint())) as ReturnType<PlaySession['checkpoint']>);
+      const phases = resumed.campaign.module.semantic!.filter(r => r.name === 'peal');
+      expect(phases).toHaveLength(2);
+      for (const r of phases) {
+        expect(r.reads).toContain('receipt');
+        expect(r.phases.find(p => p.id === 'toll')!.serves).toContain('ring');
+        const done = r.phases.find(p => p.id === 'done')!;
+        expect(resumed.campaign.world.test(done.holds)).toBe(r.names!.installation === 'east');
+      }
       expect(WorldReceipts.held(resumed.campaign.world)).toEqual(WorldReceipts.held(s.campaign.world));
       expect(resumed.campaign.offered().some(a => a.schema === 'home__own_wait')).toBe(false);
     });

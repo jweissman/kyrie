@@ -29,7 +29,19 @@ export class SymbolReferences {
     module.initial.forEach((c, i) => r.change(c, { fact: i }, new Set()));
     r.stagings(module);
     r.questions(module);
+    for (const ref of this.situations(module)) { r.add(ref); }
     return r.out;
+  }
+  // A Situation can name an act even when no objective reads its phases. Its
+  // conditions share their calls with the phases and the input kept for a resume.
+  static situations(module: Module): SymbolOccurrence[] {
+    const refs = new SymbolReferences();
+    for (const r of module.semantic ?? []) {
+      if (r.kind !== 'situation' || !r.reads.some(id => id === 'done' || id === 'receipt')) { continue; }
+      const within = { namespace: 'entity' as const, name: r.name };
+      for (const p of r.requires) { refs.predicate(p, within, new Set()); }
+    }
+    return refs.out.filter(o => o.call?.of !== undefined);
   }
   // The question a topic answers (Topic … answering q) and the one it asks again (recalls): an act each, named by its
   // declaration (OR-7968). Read last, so that every reference read before keeps its place among them.
