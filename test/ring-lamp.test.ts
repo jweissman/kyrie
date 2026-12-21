@@ -2,7 +2,8 @@ import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
 import { PlayerView } from '../src/presentation/player-view';
 
-// The Lamp Below (doc/imbar/17-the-ring.md, section 5): the lamp-engine under the Pharos, reached through a trap in the
+// The Lamp Below (doc/imbar/17-the-ring.md (archived: docs-prune-2026-12-28), section 5): the lamp-engine under the
+// Pharos, reached through a trap in the
 // oil store that stays shut while the ring's Principal stands, and opens when he has fallen (routed or dead: canonical
 // relations on the entity the herald binds; here, in the standalone campaign, a local stand-in for it).
 const campaign = 'data/campaigns/the-dorothea.campaign.json';
@@ -170,7 +171,8 @@ describe('the Lamp Below', () => {
   }, 300000);
 });
 
-// What a descent costs and what it leaves (the play-through in doc/imbar/playtests/ring-and-lamp-player.md).
+// What a descent costs and what it leaves (the play-through in
+// doc/imbar/playtests/ring-and-lamp-player.md (archived: docs-prune-2026-12-28)).
 describe('the Lamp Below, what it costs and what it leaves', () => {
   it('makes Oswin Tarn a choice: carry the man and leave his book, or carry the book and leave the man to be fetched', async () => {
     const carry = await start();

@@ -79,7 +79,7 @@ oracle (scripts/kyr-oracle.ts).
 - Kyr learnt by growing the door into a small story, the manual's first chapter:
   [packages/kyr-lang/doc/manual/tutorial.md](doc/manual/tutorial.md) (its example `src/examples/cell.kyr`).
 - How to write Kyr: [doc/authoring](../../doc/authoring).
-- The three levels (Effect, World and Mercy): [packages/kyr-lang/doc/design/direction-2026-11-28-two-kyrs.md](doc/design/direction-2026-11-28-two-kyrs.md).
+- The three levels (Effect, World and Mercy): packages/kyr-lang/doc/design/direction-2026-11-28-two-kyrs.md (archived: docs-prune-2026-12-28).
 - The package's place among Kyrie's: [platform-separation.md](../../doc/architecture/mission-22/beta/platform-separation.md).
 
 The rest of the manual (a reference generated from the grammars, and the tutorial's later chapters) comes later.

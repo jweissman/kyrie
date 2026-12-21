@@ -21,25 +21,37 @@ The distinction is useful:
 
 ## Reviews
 
-- [The little language](reviews/2026-11-29-the-little-language.md) — an initial review of Kyr's semantic core,
+- The little language
+  (packages/kyr-lang/doc/reviews/2026-11-29-the-little-language.md (archived: docs-prune-2026-12-28)) — an initial
+  review of Kyr's semantic core,
   authoring surface and principal design risk.
-- [One transition algebra](reviews/2026-12-08-one-transition-algebra-code-review.md) — a code-grounded review of
+- One transition algebra
+  (packages/kyr-lang/doc/reviews/2026-12-08-one-transition-algebra-code-review.md (archived: docs-prune-2026-12-28)) — a
+  code-grounded review of
   World, Effect, Mercy, host actions, time, combat and perception, with concerns and a migration plan.
 
-- [Kyr as an interactive-fiction authoring language](reviews/2026-10-30-if-fitness-and-affordances.md) — an
+- Kyr as an interactive-fiction authoring language
+  (packages/kyr-lang/doc/reviews/2026-10-30-if-fitness-and-affordances.md (archived: docs-prune-2026-12-28)) — an
   independent review of 30 October (historical: its remedies IFR-01 to IFR-10 deferred).
-- [Kyr's authorability](reviews/2026-11-19-authorability.md) — a review of 19 November.
+- Kyr's authorability (packages/kyr-lang/doc/reviews/2026-11-19-authorability.md (archived: docs-prune-2026-12-28)) — a
+  review of 19 November.
 - [The corpus's anatomy](reviews/2026-12-01-corpus-anatomy.md) — what the Kyr corpus is made of, 1 December.
 
 ## Design
 
-- [Kyr from the ground up](design/ground-up-kyr.md) — a ground-up semantic and architectural direction for
+- Kyr from the ground up (packages/kyr-lang/doc/design/ground-up-kyr.md (archived: docs-prune-2026-12-28)) — a ground-up
+  semantic and architectural direction for
   unifying World, Effect and Command Kyr, with a staged implementation plan.
-- The owner's directions for the language: [Kyr as a language in its own right](design/direction-2026-11-28-kyr-product.md),
-  [three Kyrs in medallion layers](design/direction-2026-11-28-two-kyrs.md), Mercy
-  ([29 November](design/direction-2026-11-29-mercy.md), [5 December](design/direction-2026-12-05-mercy.md)).
-- [The binding authority](design/symbol-table.md) — the symbol table's design and spike.
-- [Deem and Kyr](design/deem-kyr-interop.md) — Deem templates made usable by Kyr.
+- The owner's directions for the language: Kyr as a language in its own right
+  (packages/kyr-lang/doc/design/direction-2026-11-28-kyr-product.md (archived: docs-prune-2026-12-28)),
+  three Kyrs in medallion layers
+  (packages/kyr-lang/doc/design/direction-2026-11-28-two-kyrs.md (archived: docs-prune-2026-12-28)), Mercy
+  (29 November (packages/kyr-lang/doc/design/direction-2026-11-29-mercy.md (archived: docs-prune-2026-12-28)), 5
+  December (packages/kyr-lang/doc/design/direction-2026-12-05-mercy.md (archived: docs-prune-2026-12-28))).
+- The binding authority (packages/kyr-lang/doc/design/symbol-table.md (archived: docs-prune-2026-12-28)) — the symbol
+  table's design and spike.
+- Deem and Kyr (packages/kyr-lang/doc/design/deem-kyr-interop.md (archived: docs-prune-2026-12-28)) — Deem templates
+  made usable by Kyr.
 
 ## Suggested shape as this grows
 

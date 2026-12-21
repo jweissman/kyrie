@@ -7,7 +7,8 @@ import { Kept } from './support/kept';
 import { Frontier } from '../src/world/frontier';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 
-// The Ring (doc/imbar/17-the-ring.md): a Deem-cast ring of cellar-men, a fence, a lieutenant and a Principal, rolled up
+// The Ring (doc/imbar/17-the-ring.md (archived: docs-prune-2026-12-28)): a Deem-cast ring of cellar-men, a fence, a
+// lieutenant and a Principal, rolled up
 // by evidence across the largest town and Tolleth, with each rank's way past it other than a fight.
 type World = Awaited<ReturnType<typeof Ring.world>>;
 const F = (id: string) => `factors__${id}`;

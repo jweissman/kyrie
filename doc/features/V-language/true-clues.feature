@@ -13,5 +13,5 @@ Feature: Generated clues pointing to evidence that exists
       (asks/2026-12-21-archaeology.md, C04)
     How: a clue a referential object of the shared world (a made thing with its maker and what it refers to), readable
       by any situation that refers to the same thing; the Imbar lore sweep's tally_rubbing and test/lore-links the
-      precedent (doc/imbar/15-lore-ledger.md)
+      precedent (doc/imbar/15-lore-ledger.md (archived: docs-prune-2026-12-28))
     Status: open (21 Dec): recorded, not activated; in no slice or queue

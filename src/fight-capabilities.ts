@@ -3,7 +3,8 @@ import { Effects } from './effects';
 import type { EffectContext } from './effect-context';
 import type { Fighter } from './model';
 
-// The fantasy rules' operations as Kyr's transitions invoke them (packages/kyr-lang/doc/design/ground-up-kyr.md, §4.3
+// The fantasy rules' operations as Kyr's transitions invoke them
+// (packages/kyr-lang/doc/design/ground-up-kyr.md (archived: docs-prune-2026-12-28), §4.3
 // and §4.4; the proving case of §19): each a capability that reads the World and gives back the changes to make and the
 // events to emit, never a world or a fighter it has changed. What a body keeps besides the World's measures (the most
 // health it can have) is read from the bodies it is installed with. Its meaning is the fight's own (Effects), run on a

@@ -1,7 +1,8 @@
 import { MercyCommands } from './mercy-commands';
 import type { Invocation, Transition } from './transition';
 
-// Command Kyr's invocation identity (packages/kyr-lang/doc/design/ground-up-kyr.md §6.1, the note's decision 7 and
+// Command Kyr's invocation identity (packages/kyr-lang/doc/design/ground-up-kyr.md (archived: docs-prune-2026-12-28)
+// §6.1, the note's decision 7 and
 // success criterion 6): a command selects a declared transition and gives its arguments; it constructs none. Written,
 // it is a Mercy act naming the transition and its arguments in its parameters' order (change_thing(party,t__latch_lift,
 // t__latch,t__down,t__up)), the same words a grounded act's id is: so the player's command (the page's row, resolved

@@ -12,7 +12,8 @@ export interface ExpansionSource {
   names: [string, string][]; rules: string[]; objectives: string[]; entities: string[];
 }
 // A macro used in World Kyr (OR-2461's second proving case;
-// packages/kyr-lang/doc/design/direction-2026-11-29-mercy.md): a shape of World declarations written once in Mercy (a
+// packages/kyr-lang/doc/design/direction-2026-11-29-mercy.md (archived: docs-prune-2026-12-28)): a shape of World
+// declarations written once in Mercy (a
 // Macro, given by the setting: MercyMacros), used by name with what fills its holes and the id its declarations are
 // named by: Use voice(candlewick, calling_ranger, "{?m} goes along the foot of the houses…") as qv_voice_court. World
 // names no macro: the use is read as its arguments (words, a condition, a name or a figure, by what each is written

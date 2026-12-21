@@ -3,7 +3,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import ts from 'typescript';
 import { KyrCommand, KyrCoverage, KyrInterpreter, ModuleParser } from 'kyr-lang';
 
-// Kyr's coverage made explicit (packages/kyr-lang/doc/design/ground-up-kyr.md, §2.5 and Phase 0: "valid syntax can be
+// Kyr's coverage made explicit (packages/kyr-lang/doc/design/ground-up-kyr.md (archived: docs-prune-2026-12-28), §2.5
+// and Phase 0: "valid syntax can be
 // silent at runtime"): every field of every declaration form of the silver has an entry saying what executes it
 // (packages/kyr-lang/src/kyr-coverage.json), each file it names names the field, and nothing accepted executes nothing
 // but the rows filed for it. bin/kyrie lint holds the corpus to the same statement (its coverage check).

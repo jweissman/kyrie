@@ -43,7 +43,9 @@ construct, with the adventure friction that shaped it; its examples are played b
 each kind of content lives. Mission 19's authoring workflows, doc/history/missions/19/authoring.md (archived: docs-archive-2026-12-28) are the three
 data changes made end to end during that mission, with their commits.
 
-**Historical, not instructions.** [if-fitness-and-affordances.md](../../packages/kyr-lang/doc/reviews/2026-10-30-if-fitness-and-affordances.md) is an independent
+**Historical, not instructions.** if-fitness-and-affordances.md
+(packages/kyr-lang/doc/reviews/2026-10-30-if-fitness-and-affordances.md (archived: docs-prune-2026-12-28)) is an
+independent
 review of Kyr as an interactive-fiction language (30 October; its ten remedies are IFR-01 to IFR-10, deferred);
 doc/history/reviews/findings-response.md (archived: docs-archive-2026-12-28) and doc/history/reviews/adventures-response.md (archived: docs-archive-2026-12-28) are the builder's
 answers to the October authors' findings.

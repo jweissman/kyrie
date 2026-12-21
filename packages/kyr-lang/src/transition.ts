@@ -5,7 +5,8 @@ import type { Effect } from './parse';
 import { World } from './world';
 import { KyrBound } from './kyr-bound';
 
-// Kyr's transition IR, its smallest form (packages/kyr-lang/doc/design/ground-up-kyr.md, §4, §5 and §19's proving
+// Kyr's transition IR, its smallest form
+// (packages/kyr-lang/doc/design/ground-up-kyr.md (archived: docs-prune-2026-12-28), §4, §5 and §19's proving
 // case): one typed plan that a World act, an Effect's operation and a command's invocation all are, with one lifecycle
 // (Transitions.run) and one trace. Beside the present systems, not yet instead of them, but for the reference
 // interpreter's acts, which it runs (KyrInterpreter).

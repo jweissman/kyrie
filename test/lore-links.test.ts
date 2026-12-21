@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
 
-// The lore sweep (doc/imbar/15-lore-ledger.md): links added between adventures by reading a world event, by reacting
+// The lore sweep (doc/imbar/15-lore-ledger.md (archived: docs-prune-2026-12-28)): links added between adventures by
+// reading a world event, by reacting
 // to an item kind another adventure hands out, and by an itinerant named in several places. Each is played in its own
 // campaign, as a player would, and must fire when its event or item is present and stay silent when it is not.
 const campaign = (name: string) => `data/campaigns/${name}.campaign.json`;

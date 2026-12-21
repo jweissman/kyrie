@@ -8,7 +8,8 @@ import { ModuleWriter } from 'kyr-lang';
 import { GeneratedWorld } from './generated';
 import { Played } from './played';
 
-// The Ring (doc/imbar/17-the-ring.md): a Deem-cast smuggling ring in the largest town, whose lieutenant sits in a store
+// The Ring (doc/imbar/17-the-ring.md (archived: docs-prune-2026-12-28)): a Deem-cast smuggling ring in the largest
+// town, whose lieutenant sits in a store
 // in Tolleth and whose Principal goes round town, Tolleth, Port Ness and home. The harness plays it as a player would,
 // from a drawn world.
 export class Ring {

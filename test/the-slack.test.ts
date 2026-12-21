@@ -8,7 +8,7 @@ import { GeneratedWorld } from './support/generated';
 import { Kept } from './support/kept';
 
 // The black square in the Nexus floor, the Slack beneath it, and the ship that lies there
-// (doc/imbar/09-the-slack-as-adventure.md). The
+// (doc/imbar/09-the-slack-as-adventure.md (archived: docs-prune-2026-12-28)). The
 // locks open to things that can be had in several adventures and in several forms; the ship is entered, sailed in and
 // left by the ordinary travel of the world.
 class Slack {

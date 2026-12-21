@@ -377,7 +377,8 @@ export class ChartModel {
   }
   // Aboard a vessel (decks: a ship's decks, a place that is also a thing somewhere), where the company is on the map is
   // where she is: alongside, at the quay on the country's land; under way, at her station on the sea's chart. Her own
-  // plan is still the local one (the Dorothea's voyage had been on no map at all: doc/imbar/19-sea-region.md).
+  // plan is still the local one (the Dorothea's voyage had been on no map at all:
+  // doc/imbar/19-sea-region.md (archived: docs-prune-2026-12-28)).
   private afloat(place: string): string {
     const w = this.world;
     for (const r of w.relates('decks') ? w.related('decks') : []) {

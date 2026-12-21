@@ -16,7 +16,8 @@ describe('a company of one to three', () => {
     await expect(probe('four')).rejects.toThrow(/Choose 1 to 3 companions/);
   }, 30000);
 
-  // The shipped lone campaigns are of one to three (doc/imbar/companies.md): each starts with its one protagonist, and
+  // The shipped lone campaigns are of one to three (doc/imbar/companies.md (archived: docs-prune-2026-12-28)): each
+  // starts with its one protagonist, and
   // a company chosen at creation (a ready company of three) may come instead.
   it('starts a lone story with its one, unless a company is chosen', async () => {
     const lull = 'data/campaigns/the-lull.campaign.json';

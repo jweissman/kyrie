@@ -8,7 +8,8 @@ import { PlayerView } from '../src/presentation/player-view';
 import { GeneratedWorld } from './support/generated';
 import { Played } from './support/played';
 
-// The Dorothea (doc/imbar/07-voyage.md): a real passage between separated landmasses on the existing travel system.
+// The Dorothea (doc/imbar/07-voyage.md (archived: docs-prune-2026-12-28)): a real passage between separated landmasses
+// on the existing travel system.
 // The ship is a thing that is somewhere; the company walks her decks; the clock moves her through five stations.
 const campaign = 'data/campaigns/the-dorothea.campaign.json';
 const k = (id: string) => `dorothea__${id}`;
