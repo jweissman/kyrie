@@ -122,3 +122,16 @@ Gates: check:fast, test:small, the browser specs changed and FEEL (p95 463/430 m
 browser lane on start-1202 (run 46871393096) was red on specs red on main too (folio, menu-still, rest, hold: run
 locally on main at aeff09a8a, the same eight failures); test/world-in-the-page-browser fell in a shard cancelled, so
 CI's baselines stay unset.
+
+### r5 startup experiment on 73597fb0a
+
+In hosted job 156884164704 the same worker loaded ordinary and compressed
+adventure sources in A/B/B/A order. Made ahead measured 2194, 2170, 2022,
+2189 ms against 1849.5 ms. Drawn measured 13251, 12843, 12803, 12894 ms
+against 10176 ms. Neither build met either budget.
+
+Deflating groups of up to 192 Ki characters preserved all 2122 paths, order
+and text. It cut the raw bundle from 18,244,177 to 10,620,511 bytes but grew
+the gzipped transfer from 4,755,837 to 4,834,428 bytes. The slowest local
+first read took 47 ms. Keep this off main. Preparing a reusable world would
+target work that still runs after the sources become available.

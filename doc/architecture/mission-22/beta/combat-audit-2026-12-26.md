@@ -262,3 +262,15 @@ The careful player recreated the decision context each turn. Replacing its
 arrival record lost the memory of the room before the mouther came. The test
 now passes a new wrapper each time, as the walk does. Keep both experimental
 bands off main. The cost and the mage's ability to survive are separate checks.
+
+### Arrival memory on a fresh decision (OR-10354)
+
+With the existing encounters, hosted quantity run 50835041579 passed. All
+three callings survived their five trips. The mage returned with 62, 64,
+41, 37 and 39 coins. The median fifth haul was 50 across the expedition
+seeds. Easy bands stayed at the ceiling of 26%.
+
+In the separate two-zombie trial (job 156892410607) the mage returned with
+62, 55, 42, 45 and 38 coins. Maximum depths were 0, 0, 1, 1 and 0.
+Remembering arrivals changed the route. That walk never repeated the
+third-depth encounter, so it cannot establish that the mage survives it.
