@@ -98,11 +98,18 @@ Feature: Generated stories that play authored patterns with local people, places
       --why command` answering each command at its script line (OR-10215), and no private latch or word inference
       left in its path (OR-9547); a census of what in its path still falls short, falling to zero | the owner's
       architecture review of 26 December (asks/2026-12-26-arch-review.md, §4)
-    Status: open (26 Dec)
+    Status: open (r5, CI 50699158898). bun scripts/opening-spine.ts finds script lines for all 46 acts
+      including 13 repeat questions and all eight incidents. The heap reads the gear left there. Control of
+      the yard resolves the captain, with the outcomes still remembered separately. Three incident resolutions
+      still read private flags (grateForced, barTaken and freed). Typed refusals, telling from the delta and
+      the remaining word reads still need proof. The source census alone cannot prove those.
     When: M22-beta, Instruments
 
   @OR-10294 @P2 @requirement
   Scenario: A module opened from a save holds every semantic record its lowering made
+    Spec: test/small/riddle-lowered.test.ts
+    In: a riddle put by someone
+    Test: traces the answer after a portable save from the question to the solution
     Wanted: A module opened again from a save holds only some of the semantic records its lowering made (a region's
       riddles are missing, its Situations kept), so a command's lineage, which reads them, would differ between a
       life played and the same life replayed from a save (the reference loop saved and opened again, the Grand Tour
@@ -110,8 +117,10 @@ Feature: Generated stories that play authored patterns with local people, places
       meanwhile (mend-lineage-1226); wanted: every record a lowering made present after a restore, read again from
       source as SemanticRecords.unwritten says, so lineage can name a Route's, a Promise's or a riddle's phase too |
       the lead, 26 December
-    Status: open. In r5 the start and country caches read compiler records beside the checkpoint under
-      the source content key. test/small/riddle-lowered.test.ts shows both keeping the rite's source and
-      phases and placing a deferred declaration after it. Portable player saves still omit records and
-      need source recovery. Lineage stays restricted to Situations until replay agrees.
+    Status: closed (r5, CI 50699158898). Portable saves, start snapshots and country caches rebuild
+      all seven record kinds from declaration inputs and installation bindings. History traces every
+      phase. test/small/command-lineage covers two installations and successive portable saves.
+      test/semantic-tracing checks Quittance. test/drawn-replay and test/play-session check portable paths
+      and equality across the CLI and bundled browser source. The compiler digest changed for 76 files.
+      Omitting the added input field reproduced every prior hash.
     When: M22-beta, Instruments
