@@ -201,3 +201,31 @@ The whole supplies its own installation record. Keeping the provisional goal cou
 adventure active. Its chart belongs to the province, under the same id as its places. The fragment in
 test/small/module-extension saves and restores the head before joining the whole. The comparisons in
 test/consequence-census include the installation records. No heads have been added to ordinary startup.
+
+## r5 · Sharing rules across installations (OR-9820)
+
+[Paired reading](https://github.com/jweissman/kyrie/actions/runs/50848563930), using
+`bun scripts/quality/headroom.ts s0` in four processes on one runner. The order was
+original, shared, shared, original. The first process warmed the shared parse store
+(11,216 ms to prepare the 59 sources, then 314–315 ms). Compare the warm runs below.
+Each asks the carter the same question seven times from independent copies after a warmup.
+The clock covers the act and the next choices. It excludes copying.
+
+| Heads | Entities before → shared | Rules, both | Cumulative join in ms before → shared | Talk in ms before → shared |
+|---|---|---|---|---|
+| 0 | 9,540 → 7,833 | 1,579 | 0 → 0 | 154 → 157, 150 |
+| 10 | 12,803 → 10,036 | 1,729 | 202 → 182, 187 | 213 → 205, 201 |
+| 30 | 17,371 → 12,484 | 1,932 | 505 → 484, 492 | 271 → 251, 259 |
+| 59 | 21,331 → 13,370 | 1,958 | 858 → 847, 882 | 255 → 258, 278 |
+
+At 59 heads the 3,496 perk declarations become 46. The heads add 5,537 entities
+instead of 11,791. The process heap after clearing caches and collecting at 59 heads
+was 304 MB before and 297 and 269 MB with sharing. Start alone was 163 MB before and
+164 MB in both trials. Heap readings varied even within a run. A per-module heap
+saving or a faster join remains unproved. Adding the corpus still costs roughly
+100–130 ms on this decision. Rules and entities grow together in this walk, so it
+cannot attribute that time to either alone. Keep the heads out of the default start.
+
+The keeper's nature and social role now use the rule declarations in bonds.kyr.
+The shrine walk passed with those identities. The Wren replay kept every command,
+place, watch and word. Only its three step digests changed.

@@ -45,7 +45,7 @@ describe('Character › A bond with the keeper', () => {
     const holds = (name: string, ...args: string[]) => w().test(ModuleWriter.call(name, ...args));
     const gold = (who: string) => w().number(ModuleWriter.call('quantity', P(who), 'gold'));
     // Drawn for her, by her own id: a guardian, a provider.
-    expect([holds('natureOf', P('priest'), 'region__nature_guardian'), holds('roleOf', P('priest'), 'region__role_provider')])
+    expect([holds('natureOf', P('priest'), 'nature_guardian'), holds('roleOf', P('priest'), 'role_provider')])
       .toEqual([true, true]);
     await to('green'); await to('shrine');
     // Met: a stranger, and nothing of the shrine's wants is offered yet, nor any companionship.
