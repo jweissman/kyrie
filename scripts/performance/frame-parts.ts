@@ -1,4 +1,11 @@
 #!/usr/bin/env bun
+import { Passages } from '../../src/presentation/passages';
+import { ScreenBeside } from '../../src/ui/screen-beside';
+import { ChartModel } from '../../src/presentation/chart-model';
+import { TalkWeight } from '../../src/presentation/talk-weight';
+import { Undertakings } from '../../src/presentation/undertakings';
+import { BondsShown } from '../../src/presentation/bonds-shown';
+import { CharacterSheets } from '../../src/presentation/character-sheet';
 import { PlayTool } from '../../src/cli/play-tool';
 import { LastReading } from '../last-reading';
 import { Runner } from '../../src/cli/runner';
@@ -54,6 +61,22 @@ export class FrameParts {
     return Math.round(10 * this.quantile(this.samples.get(part)!.map(x => x.ms), q)) / 10;
   }
   static instrument() {
+    this.measure(Passages.prototype, 'path', 'Passages.path');
+    this.measure(Passages.prototype, 'exits', 'Passages.exits');
+    this.measure(ScreenBeside, 'of', 'ScreenBeside.of');
+    this.measure(ChartModel, 'kept', 'ChartModel.kept');
+    this.measure(TalkWeight, 'shown', 'TalkWeight.shown');
+    this.measure(Undertakings, 'shown', 'Undertakings.shown');
+    this.measure(BondsShown, 'shown', 'BondsShown.shown');
+    this.measure(CharacterSheets, 'recruit', 'CharacterSheets.recruit');
+    this.measure(ScreenModel, 'scene', 'screen.scene');
+    this.measure(ScreenModel, 'party', 'screen.party');
+    this.measure(ScreenModel, 'items', 'screen.items');
+    this.measure(ScreenModel, 'knowledge', 'screen.knowledge');
+    this.measure(ScreenModel, 'companions', 'screen.companions');
+    this.measure(ScreenModel, 'target', 'screen.target');
+    this.measure(ScreenModel, 'expedition', 'screen.expedition');
+    this.measure(ScreenModel, 'passageOf', 'screen.passageOf');
     this.measure(ScreenModel, 'built', 'screen');
     this.measure(PlayerFrame, 'of', 'playerFrame');
     this.measure(PlayerView, 'choices', 'choiceRows');
