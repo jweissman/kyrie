@@ -32,7 +32,7 @@ branch each time its tests pass, so it is always the latest version.
 | the design and where it is heading | [doc/design/DIRECTION.md](doc/design/DIRECTION.md), [the vision](doc/design/VISION.md), [the doctrine](doc/design/DOCTRINE.md) |
 | writing adventures and content | [the authoring guide](doc/authoring/README.md) and [data/README.md](data/README.md) |
 | how the code is organised | [the architecture overview](doc/architecture/README.md) and [the contract](doc/CONTRACT.md) |
-| contributing (people and agents) | [AGENTS.md](AGENTS.md) and [ways of working](doc/architecture/ways-of-working.md) |
+| contributing (people and agents) | [AGENTS.md](AGENTS.md) and [how work is done](doc/dev/workflow.md) |
 | known bugs and open work | [the buglist](doc/architecture/bugs.md) and [the register](doc/architecture/open-register.md) |
 | everything else | [the full documentation index](doc/README.md) |
 
