@@ -45,7 +45,7 @@ export class RunnerFight {
       const b = this.battle;
       this.left = this.left.concat(CombatTelling.since(b.events, this.from, b.state)); this.from = 0;
     }
-    if (this.battle !== battle) { this.left.push(...RoundsTold.onset(battle)); }
+    if (this.battle !== battle) { this.left = this.left.concat(RoundsTold.onset(battle)); }
     this.battle = battle;
     if (this.rest) {
       this.halted = this.pressed.halt(battle);

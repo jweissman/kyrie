@@ -501,7 +501,8 @@ Feature: Narration
     In: a fight that falls on the company as another ends
     Test: goes on from its telling: grown at its end, its round never going back
     Status: closed (r5). The thane's arrival is spoken once between the king's last exchanges and the
-      thane's first. The live fight carries the same arrival words as the completed command.
+      thane's first. The live fight carries the same arrival words as the completed command. The rendered
+      walk at 1280 and 390 shows both opponents in sequence (contact sheets, run 50875713754).
     When: M22-beta, Instruments
 
   @OR-10251 @P3 @requirement
