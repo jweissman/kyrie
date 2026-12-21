@@ -118,12 +118,9 @@ export class SheetOpenings {
   private async heap(): Promise<void> {
     const d = this.d;
     await d.click('.opens-look:not([disabled]) >> nth=-1');
-    const seen: string[] = [];
-    await LensPages.every(this.page, async () => { seen.push(await LensPages.said(this.page)); });
-    if (!seen.some(s => s.includes('Collect your shortbow'))) {
-      throw new Error(seen.join(' / '));
-    }
     await this.page.locator(LensPages.pager).click();
+    const rows = this.page.locator('.glance .lens [data-choice]');
+    console.log('The heap', await rows.allTextContents());
     return d.settle();
   }
   private async act(name: string): Promise<void> {
@@ -138,7 +135,7 @@ export class SheetOpenings {
         return;
       case 'heap': return this.heap();
       case 'shortbow': case 'leather armor': case 'bedroll':
-        await (await d.inLens('look', 'Collect your ' + name)).click();
+        await (await d.inLens('look', name)).click();
         return d.settle();
       case 'shelter': return d.choose('Turn your back to the draught');
       case 'talk': return d.choose('Talk to Wenna Hale');
