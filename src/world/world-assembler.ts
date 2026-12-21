@@ -139,7 +139,7 @@ export class WorldAssembler {
     // Its stories' people drawn apart from its own people's names (OR-418: see StoryCasts).
     const names = StoryPeople.held(region, files, `${root}/region/`);
     files[path] = JSON.stringify({ version: 1, name: region.name, modules: listed, party, names,
-      calendar: region.calendar, ...lazy.length ? { lazy } : {},
+      calendar: region.calendar, generation: this.generation, ...lazy.length ? { lazy } : {},
       ...RegionWriter.ahead(files, { region, company, life, root, lazy: lazy.length > 0 }),
       pitch: { heading: `A company in ${region.name}`, text: `${region.name} is ${RegionWriter.terrain(region.terrain)} `
         + `country, home to ${RegionWriter.peoples(region)}, who keep the faith of ${region.deity}. Nobody hires a `
@@ -234,6 +234,10 @@ export class WorldAssembler {
     StoryPeople.reserve(region, placements, [...library, ...at.standing ?? [], ...at.heralds ?? []]);
     return { context, eligibility, placements };
   }
+  // The version of how a world is drawn, written in its manifest: what drew a world is said, though no save is promised
+  // across versions (DR-013). 1: the library drawn a round at a time and generated sites numbered by count; 2: the
+  // library ranked by each scenario's own id, sites numbered and options dealt by their own keys (OR-10361).
+  static readonly generation = 2;
   static readonly standing = 'data/scenarios/standing.json';
   static readonly recurrent = 'data/scenarios/recurrent.json';
   // Each placement's modules, and the module that spreads word of it.
@@ -355,11 +359,9 @@ export class WorldAssembler {
   }
   // A generated site's number is its own key's, past the makers' works (OR-10361). Numbered by count, a story placed
   // before it renumbered it and every site after it. Another number is drawn only where one is held already.
-  private static siteId(region: Region, key: string): string {
-    for (let i = 0; ; i++) {
-      const id = `w${100 + Draw.index(`${key}:id:${i}`, 900)}`;
-      if (!region.sites.some(s => s.id === id)) { return id; }
-    }
+  private static siteId(region: Region, key: string, again = 0): string {
+    const id = `w${100 + Draw.index(`${key}:id:${again}`, 900)}`;
+    return region.sites.some(s => s.id === id) ? this.siteId(region, key, again + 1) : id;
   }
   // Nothing fitting is no choice; any other failure of the setting (a table broken, a function unknown) is said, never
   // a scenario quietly left out of the world (ARV-M8).

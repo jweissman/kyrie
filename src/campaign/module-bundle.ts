@@ -71,7 +71,8 @@ export interface CampaignManifest {
   start?: string;
   // What the country's own files are, as its assembler wrote them (a hash): a country made once is taken up again for
   // a life whose manifest names the same (CountryCache).
-  country?: string;
+  // And the version of the drawing a generated world was drawn by (WorldAssembler.generation): its provenance only.
+  country?: string; generation?: number;
 }
 // A module manifest: the Kyr source files it consists of, the rule modules it is written against, what it imports
 // and exports, and optional DEEM generation. Every region, site, situation and institution is such a module.
