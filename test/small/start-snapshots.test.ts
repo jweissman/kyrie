@@ -1,5 +1,7 @@
-import { describe, expect, it } from 'bun:test';
+import { describe, expect, it, spyOn } from 'bun:test';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
+import { EngineStarts } from '../../web/engine/engine-starts';
+import { Creation } from '../../web/engine/creation';
 import { EngineAhead } from '../../web/engine/engine-ahead';
 import { Runner } from '../../src/cli/runner';
 import { Journey } from '../../src/session/journey';
@@ -35,6 +37,32 @@ async function played(session: PlaySession): Promise<string[]> {
 }
 
 describe('a start made ahead', () => {
+  it('loads the country before drawing a custom life and skips it for a complete start', async () => {
+    const previous = EngineAhead.store, reads: string[] = [];
+    const store = Object.assign(new Memory(), { preload: async (keys: string[]) => { reads.push(...keys); } });
+    const creation = new Creation(), starts = new EngineStarts(creation, () => undefined);
+    const origin = spyOn(creation, 'origin').mockImplementation(async () => {
+      reads.push('draw');
+      return { path: 'test/fixtures/ford-road/campaign.json', source: NodeBundleSource.shared };
+    });
+    const request = { campaign: Creation.generated, seed: 'ford', party };
+    const key = StartSnapshots.key(EngineAhead.ask(EngineStarts.key(request)), store.content);
+    await store.write('index', JSON.stringify({ content: store.content,
+      seeds: { ford: { starts: [key], countries: ['country'] } } }));
+    EngineAhead.store = store;
+    try {
+      starts.readying(request);
+      await starts.settled();
+      expect(reads).toEqual([]);
+      const custom = new EngineStarts(creation, () => undefined);
+      custom.readying({ ...request, origin: 'wanderer' }, 'read');
+      await custom.settled();
+      expect(reads).toEqual(['country', 'draw']);
+    } finally {
+      EngineAhead.store = previous;
+      origin.mockRestore();
+    }
+  });
   it('uses only the matching stock opening of the same edition, falling back on damaged lines', async () => {
     const told = { title: 'The pit', beats: ['The rope falls.'], dark: true as const };
     const index = { content: 'c1', seeds: { ford: { opening: { id: 'pit', told } } } };

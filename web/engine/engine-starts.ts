@@ -61,8 +61,6 @@ export class EngineStarts {
     }
     const warm = this.warm.done;
     if (only) { this.next = undefined; return; }
-    // A life made for a seed made ahead: its country fetched while it is made (EngineAhead.countries, OR-7850).
-    if (r.campaign === Creation.generated) { void EngineAhead.countries(r.seed); }
     this.soon = setTimeout(() => {
       this.soon = undefined;
       void warm.then(() => { if (!this.soon && this.next === key) { this.prepare(r); } });
@@ -101,6 +99,8 @@ export class EngineStarts {
     if (r.campaign !== Creation.generated || EngineAhead.store && await EngineAhead.has(EngineStarts.key(r))) {
       return;
     }
+    // Drawing reads the country synchronously. Finish its preload before drawing for a custom life.
+    if (EngineAhead.store) { await EngineAhead.countries(r.seed); }
     const drawn = this.creation.origin(r.campaign, r.seed, r.party,
       { ...EngineStarts.at(r), countries: this.countries });
     this.drawnFor = { key: EngineStarts.key(r), world: drawn };
