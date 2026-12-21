@@ -27,6 +27,7 @@ describe('the landing scripts bootstrap their generated files', () => {
 describe('branch evidence before the landing queue stacks commits', () => {
   test('requires the full lane for rules, gold and content, leaving reports and tests on the fast path', () => {
     for (const path of ['src/presentation/glance.ts', 'src/rules/strike.ts', 'data/sites/inn.kyr',
+      'data/openings/yard.scene', 'data/people/priest.persona', 'data/rules/perks.mercy',
       'data/catalog/items/gear.json', 'web/engine/engine-host.ts',
       'src/frame/menu.ts', 'src/fight-end.ts', 'packages/kyr-lang/src/world.ts']) {
       expect(LandingEvidence.gameplay(['doc/STATUS.md', path])).toBe(true);

@@ -11,9 +11,11 @@ export class LandingEvidence {
   static readonly root = join(import.meta.dir, '../..');
   static gameplay(paths: string[]): boolean {
     return paths.some(p => {
-      if (!/\.(kyrt?|json|ts)$/.test(p) || p.endsWith('.d.ts')) { return false; }
+      // Includes scene scripts, personae and Mercy vocabulary as well as Kyr modules and tables.
+      if (p.startsWith('data/')) { return !p.endsWith('.md'); }
+      if (!p.endsWith('.ts') || p.endsWith('.d.ts')) { return false; }
       const layer = Layers.of(p);
-      return layer === 'player' || layer === 'runtime' || layer === 'lang' || p.startsWith('data/')
+      return layer === 'player' || layer === 'runtime' || layer === 'lang'
         || /^(src\/(world|canon|blows)|web\/(engine|reader))\//.test(p);
     });
   }
