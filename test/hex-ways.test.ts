@@ -7,6 +7,8 @@ import { ScreenModel } from '../src/ui/screen-model';
 import { Itineraries } from '../src/presentation/itinerary';
 import { QuestionMenu } from '../src/frame/question-menu';
 import { Glanced } from './support/glanced';
+import { KnownWays } from '../src/presentation/known-ways';
+import { HexBoundary } from '../src/hex-boundary';
 import { Travel } from '../src/session/travel';
 import { Played } from './support/played';
 
@@ -74,6 +76,14 @@ describe('the campaign crosses into another hex only on a journey', () => {
     const local = ScreenModel.build(c).exits.find(e => !e.crosses && !e.blocked)!;
     await Played.perform(s, local.acts.find(a => a.command)!.command!);
     expect(c.world.one('at', 'party')).toBe(local.destination.id);
+    // Start the boundary check at a known crossing in this country.
+    const crossing = [...KnownWays.graph(c, true).values()].flat()
+      .find(way => HexBoundary.crosses(c.module, way.from, way.to));
+    expect(crossing).toBeDefined();
+    const held = c as unknown as { commit(change: unknown): void };
+    held.commit(c.world.apply([
+      { kind: 'retract', call: ModuleWriter.call('at', 'party', local.destination.id) },
+      { kind: 'assert', call: ModuleWriter.call('at', 'party', crossing!.from) }]));
     const out = ScreenModel.build(c).exits.find(e => e.crosses && !e.blocked && e.transition !== 'cross_plane')!;
     const command = out.acts.find(a => a.command)!.command!, here = c.world.one('at', 'party'), clock = c.history.length;
     await expect(Played.perform(s, command)).rejects.toThrow(/from the map/);

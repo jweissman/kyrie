@@ -24,7 +24,9 @@ describe('an aim at the place a site stands at', () => {
     Pursuit.follow(c, 'tower__rumoured');
     put('tower__crypt');
     await g.perform('wait');
-    const out = g.screen.exits.find(e => e.destination.id === 'region__w9')!;
+    const tower = w.report.placements.find(p => p.scenario === 'unquiet-tower');
+    expect(tower?.bindings.spire).toBeTruthy();
+    const out = g.screen.exits.find(e => e.destination.id === `region__${tower!.bindings.spire}`)!;
     expect(out.id).toBeDefined();
     expect(g.glance.aimed).not.toContain(out.id);
     expect(g.glance.acts.map(a => a.choice)).not.toContain(out.id);

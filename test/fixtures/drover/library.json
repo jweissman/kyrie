@@ -1,0 +1,6 @@
+{
+  "scenarios": [
+    "../../../data/scenarios/den.scenario.json",
+    "../../../data/scenarios/drover.scenario.json"
+  ]
+}

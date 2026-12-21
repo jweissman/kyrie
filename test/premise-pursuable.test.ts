@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'bun:test';
+import { NodeBundleSource } from '../src/campaign/node-bundle-source';
+import { WorldDrawings } from '../src/world/world-drawings';
 import { PlayTool } from '../src/cli/play-tool';
 import { Undertakings } from '../src/presentation/undertakings';
 import { ScreenModel } from '../src/ui/screen-model';
@@ -12,15 +14,22 @@ import { Pursuit } from '../src/session/pursuit';
 // map" named Greyhold, the map drew it, and nothing routed to it. On a1, each origin's own errand: where it sends the
 // company is on the map with a way planned to it (or is where the company already stands, or in its town), and
 // followed, its next step is gold on the first page.
-describe('the first page of every origin on a1', () => {
+describe('the first page of each of the eight original origins', () => {
   it('can set out on its premise', async () => {
     const out: string[] = [];
+    const { placements } = await WorldDrawings.of('a1', NodeBundleSource.shared);
+    const stories = new Set(placements.map(p => p.scenario));
+    const start = (seed: string, origin: string) => PlayTool.start(PlayTool.parse(
+      ['--earned', '--world', seed, '--origin', origin, '--as', 'human/thief/Haze']));
     for (const origin of ['debt', 'kin', 'herbs', 'order', 'wanderer', 'map', 'lost', 'courier']) {
-      // An origin this world cannot hold (herbs, with no fever placed) is not offered at creation, and is refused
-      // where it is asked for by name (--as): it had set out with "No aim is held".
-      const s = await PlayTool.start(PlayTool.parse(['--earned', '--world', 'a1', '--origin', origin, '--as', 'human/thief/Haze']))
-        .then(x => x.journey.session).catch((e: Error) => { out.push(`refused: ${e.message}`); return undefined; });
-      if (!s) { continue; }
+      // A missing father needs the drover, and a sick child needs the fever. Check the refusal
+      // where the story is absent, then actually pursue that premise in a country that holds it.
+      let seed = 'a1';
+      if ((origin === 'kin' && !stories.has('drover')) || (origin === 'herbs' && !stories.has('fever'))) {
+        await expect(start(seed, origin)).rejects.toThrow(`no ${origin} origin in ${seed}`);
+        seed = origin === 'kin' ? 's0' : 'kite';
+      }
+      const s = (await start(seed, origin)).journey.session;
       // The origin's own errand; or, where its premise is a trouble of the country's (the fever's child, the
       // wanderer's first trouble), the first aim it is held by.
       const c = s.campaign, held = Undertakings.held(c), aim = held.find(o => Undertakings.errand(c, o)) ?? held[0];
@@ -41,6 +50,6 @@ describe('the first page of every origin on a1', () => {
         out.push(`${origin}: at ${screen.place.id}, toward ${named.join(',')}; routed ${routed}; gold ${gold?.label}`);
       }
     }
-    expect(out).toEqual(['refused: no herbs origin in a1']);
+    expect(out).toEqual([]);
   }, 300000);
 });
