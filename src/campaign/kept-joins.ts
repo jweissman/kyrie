@@ -39,7 +39,7 @@ export class KeptJoins {
       world: WorldSlots.kept(this.world(slot), now.world, reads.names) };
   }
   // A slot found again in a game opened (its world read when it is taken up: the game's world as it was opened).
-  static held(kept: KeptSlotOf, now: Now, keys: { module: Keys; definition: Keys }): SlotHeld {
+  held(kept: KeptSlotOf, now: Now, keys: { module: Keys; definition: Keys }): SlotHeld {
     const catalog = Object.fromEntries(Object.entries(kept.catalog).map(([family, ks]) =>
       [family, Object.fromEntries(ks.map(k => [k, true]))]));
     const module = { ...this.founds(keys.module, kept.module, now.module), catalog };
@@ -58,8 +58,9 @@ export class KeptJoins {
     return Object.fromEntries(Object.keys(of).map(list =>
       [list, this.list(this.read(was, list), this.read(is, list), of[list]!, at)]));
   }
-  private static founds(of: Keys, from: Record<string, KeptList>, is: object): Record<string, unknown[]> {
-    return Object.fromEntries(Object.keys(of).map(list => [list, this.found(from[list] ?? [], this.read(is, list))]));
+  private founds(of: Keys, from: Record<string, KeptList>, is: object): Record<string, unknown[]> {
+    return Object.fromEntries(Object.keys(of).map(list =>
+      [list, this.found(from[list] ?? [], KeptJoins.read(is, list))]));
   }
   static read(m: object, list: string): readonly unknown[] {
     return (m as Record<string, unknown[] | undefined>)[list] ?? [];
@@ -86,7 +87,20 @@ export class KeptJoins {
     const [, ...named] = fields;
     return Object.fromEntries(named.map(f => [f, (x as Record<string, unknown>)[f]]));
   }
-  private static found(kept: KeptList, now: readonly unknown[]): unknown[] {
+  // Consecutive placements often waited at the same point in a list. Restore that
+  // prefix once per opening. Share only immutable slot lists, never the live array.
+  private readonly prefixes = new Map<readonly unknown[], Map<number, unknown[]>>();
+  private found(kept: KeptList, now: readonly unknown[]): unknown[] {
+    const run = kept[0];
+    if (kept.length === 1 && Array.isArray(run) && run[0] === 0) {
+      let cuts = this.prefixes.get(now);
+      if (!cuts) { cuts = new Map(); this.prefixes.set(now, cuts); }
+      const held = cuts.get(run[1]);
+      if (held) { return held; }
+      const prefix = now.slice(0, run[1]);
+      cuts.set(run[1], prefix);
+      return prefix;
+    }
     return kept.flatMap(run => Array.isArray(run) ? now.slice(run[0], run[1]) : [run.x]);
   }
 }
