@@ -80,8 +80,12 @@ export class Scrolled {
   }
   private static end(el: HTMLElement, state: { read: boolean }) {
     Scrolled.newest(el);
-    if (!state.read && el.scrollHeight > el.clientHeight + 1 && !el.querySelector('.happened')) {
-      el.scrollTop = el.scrollHeight;
+    if (!state.read && el.scrollHeight > el.clientHeight + 1) {
+      // The rows can change height after useNewest ran. Keep the answer in sight through that resize, until
+      // the reader takes over (OR-10041). On arrival leave the place's own opening in view as before.
+      const answer = el.querySelector<HTMLElement>('.happened');
+      if (!answer) { el.scrollTop = el.scrollHeight; }
+      else if (answer.hasAttribute('data-newest')) { Scrolled.reveal(answer); }
     }
     Scrolled.mark(el);
   }

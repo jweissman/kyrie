@@ -78,7 +78,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the opening\'s pages read before th
       expect(await page.locator('.world-page').innerText()).toContain('You crouch with your back');
       expect(await date()).toBe(before);
       // OR-10041. Through Search in the order of the cold run, including the redraw under the rats' warning.
-      if (size.width === 1280) {
+      {
         for (let n = 0; n < 3 && (await driver.inspect()).choices.some(c => c.label.startsWith('Strike a match')); n++) {
           await driver.choose('Strike a match');
         }
@@ -98,9 +98,16 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the opening\'s pages read before th
           expect(id).toBeTruthy();
           await row.tap();
           await driver.settle();
-          const words = await page.locator('.world-page').innerText();
+          const response = page.locator('[data-id="response"]');
+          const words = await response.innerText();
           expect(words).toContain('You take your ' + item);
-          if (item === 'leather armor') { expect(words).toMatch(/rats/i); }
+          if (item === 'leather armor') { expect(words).toContain('rats are watching you'); }
+          // A result below the clipped column reads as silence, even though innerText includes it.
+          await page.waitForFunction(() => {
+            const first = document.querySelector('[data-id="response"] p')?.getBoundingClientRect();
+            const column = document.querySelector('.told-col')?.getBoundingClientRect();
+            return first && column && first.top >= column.top - 1 && first.bottom <= column.bottom + 1;
+          }, null, { timeout: 3000 });
           expect((await driver.inspect()).choices.some(c => c.id === id)).toBe(false);
           expect(await row.count()).toBe(0);
         }

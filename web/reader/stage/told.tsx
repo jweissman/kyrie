@@ -183,7 +183,8 @@ export class Told {
       return null;
     }
     return (
-      <section ref={at} className={`happened tone-${exchange.tone}`} data-id="response" aria-live="polite">
+      <section ref={at} className={`happened tone-${exchange.tone}`} data-id="response" data-newest={said || undefined}
+        aria-live="polite">
         {echoed && <p className="you">{Typography.curl(echo)}</p>}
         {plain!.map((l, i) => Check.of(l, i)
           ?? <p key={i} className={l.kind}><Told.Said text={l.text} /></p>)}
