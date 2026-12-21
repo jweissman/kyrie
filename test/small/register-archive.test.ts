@@ -64,7 +64,8 @@ describe('the record', () => {
       + '|---|---|---|---|---|\n| ZZ-01 | One two three four five six seven eight nine ten eleven twelve… | '
       + 'fixed (19 Nov): test/small/own-hex | P1 | scene |\n');
     expect(RegisterArchive.place(placed, moves.map(m => RegisterArchive.line(m.row!)))).toBe(placed);
-    const [was, now] = [bugs, placed].map(t => RegisterTickets.rows(t).find(r => r.id === 'ZZ-01')!);
+    const was = RegisterTickets.rows(bugs).find(r => r.id === 'ZZ-01')!;
+    const now = RegisterTickets.rows(placed).find(r => r.id === 'ZZ-01')!;
     expect([now.state, now.pri, now.capability, RegisterArchive.said(now.status)])
       .toEqual([was.state, was.pri, was.capability, RegisterArchive.said(was.status)]);
   });

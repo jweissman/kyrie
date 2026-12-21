@@ -93,16 +93,14 @@ are not counted.
 
 ## The reference route: the drove opening (Phase A's report, 18 November)
 
-`drove-opening/` held the reference route the brief's §9 and §11 ask for; it is at a tag now,
-doc/architecture/mission-22/review/drove-opening (archived: docs-compact-2026-12-28), and a review is recorded where
-the command names. It is cold play 6's own lines
+`drove-opening/` holds the reference route the brief's §9 and §11 ask for. It is cold play 6's own lines
 ([../cold/cold-6-lines.txt](../cold/cold-6-lines.txt), all 43 of them, first played at c7fa2382):
 `--world iscoed --as human/warrior/Wenna`. The route runs from the landing through Owain's count, the Black Rhyne,
 Bran let out and the reeve, then the shrine, the catacombs and the black candle, to the keeper of the vault, where Wenna
 dies. It was recorded live at f4daf813, a clean tree. The review names that revision and keeps the session transcript.
 
 ```sh
-bin/kyrie review record out/drove-opening doc/architecture/mission-22/cold/cold-6-lines.txt \
+bin/kyrie review record doc/architecture/mission-22/review/drove-opening doc/architecture/mission-22/cold/cold-6-lines.txt \
   --played-at c7fa2382 --world iscoed --as human/warrior/Wenna
 ```
 
