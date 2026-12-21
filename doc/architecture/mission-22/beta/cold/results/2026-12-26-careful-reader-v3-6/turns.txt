@@ -1,0 +1,149 @@
+> look
+> shot
+> press A woman
+> look
+> press The Fox
+> press The Lantern
+> press The Lantern
+> press Hero
+> press Aristocrat
+> press Prince
+> press Hero
+> press Hero
+> press Ranger: what it is
+> press #13
+> look
+> press Sibyl
+> shot
+> press Sibyl
+> hold Set out into Greengrove
+> shot
+> press Go on
+> shot
+> press Talk to Wenna
+> press about Morrow
+> press Ask Wenna Hale to go on
+> press toll-silver
+> press Something else
+> press how you came
+> press Take your leave
+> press Turn your back
+> press Feel through the straw
+> press Strike a match
+> shot
+> press Ask Wenna how to get out
+> press to go on
+> press Take your leave
+> press Bank the fire
+> press Your character
+> press #1
+> press Take Kell
+> press To the wheel-race cellar
+> press Cut Aled
+> press Gather up
+> press Your character
+> press #1
+> press Attack the race rats
+> shot
+> press Shoot with the shortbow
+> press #4
+> press Attack with the light flail
+> press Attack with the light flail
+> press Go on
+> press Take the iron bar
+> press Lever up
+> press Cut the bell-rope
+> press The lenses
+> press Talk: who is here
+> press #2
+> press Ask Wenna what now
+> press Take your leave
+> press Up to the mill yard
+> shot
+> press Tell Morrow he has no right
+> press Abilities
+> press Ensnare
+> press Attack with the handaxe
+> press Attack with the light flail
+> press Attack with the handaxe
+> press Shoot with the shortbow
+> press Attack with the light flail
+> press Shoot with the shortbow
+> look
+> press Attack with the handaxe
+> press Attack with the light flail
+> press Shoot with the shortbow
+> press Attack with the handaxe
+> press Attack with the light flail
+> press Other
+> press Back
+> press Shoot with the shortbow
+> look
+> press Attack with the handaxe
+> press Shoot with the shortbow
+> press Attack with the handaxe
+> press Shoot with the shortbow
+> look
+> press Attack with the handaxe
+> press Shoot with the shortbow
+> look
+> press Attack with the handaxe
+> look
+> press Shoot with the shortbow
+> look
+> press Attack with the handaxe
+> look
+> press Go on
+> press Your character
+> press #1
+> press The lenses
+> press Search: look closely
+> press Search here
+> press Talk: who is here
+> press Wenna Hale
+> press Ask Wenna what now
+> press Something else
+> press Something else
+> press Take your leave
+> press Sit in the straw and wait
+> press #4
+> press Wait an hour
+> hold Wait an hour
+> press Wait and watch
+> press Wait and watch
+> press Rest six hours
+> press The lenses
+> press Climb out
+> shot
+> press Talk to the wagoner
+> press Ask what he is carrying
+> press Help him
+> press Take your leave
+> press To the market-place
+> press The lenses
+> press Look
+> press Gather a sprig of bay
+> press Talk: who is here
+> press Talk to Wat
+> press Ask about the wolf game
+> press Take your leave
+> press To the shrine of Arawn
+> press The lenses
+> press Tend Sibyl
+> press To the shrine of Arawn
+> press Talk to Dayereth
+> press Ask what the matter
+> press Ask what the shrine is short of
+> press Ask for a dressing
+> press Something else
+> press Something else
+> press Something else
+> press Tell Dayereth plainly
+> press Something else
+> press Tell Dayereth plainly
+> press Take your leave
+> press To Myriil's store
+> press To the Wizard
+> press Talk to the Wizard
+> press Ask about the wax
+> shot

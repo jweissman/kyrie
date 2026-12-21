@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { HealthPage, type HealthDoc, type Reading } from './page';
+import { Played } from './played';
 import { StatusBlock } from './status-block';
 import { SoakReading } from '../soak/reading';
 import { RegisterTickets } from '../register-tickets';
@@ -148,6 +149,10 @@ export class HealthPageWriter {
     }
     const today = at.slice(0, 10);
     out.cold = { said: MissionExit.cold(today), at, from, fresh: this.nightly };
+    const played = Played.read(root);
+    if (played.length) {
+      out.played = { said: played.join('. '), at, from: 'rendered v3 logs, ' + from, fresh: this.nightly };
+    }
     const rows = PlanningInstruments.placed().filter(r => r.kind === 'defect' && r.slice);
     out.defects = { said: `${rows.filter(r => r.pri === 'P0').length} P0 and ${rows.filter(r => r.pri === 'P1').length} `
       + 'P1 open in the supported slice', at, from, fresh: this.nightly };

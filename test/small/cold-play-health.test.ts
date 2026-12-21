@@ -3,6 +3,7 @@ import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { HealthScoreModel } from '../../scripts/health/score';
+import { Played } from '../../scripts/health/played';
 import { ColdPlay, type ColdRound } from '../../scripts/health/cold-play';
 
 const round = (date: string, session: string): ColdRound => ({
@@ -12,6 +13,23 @@ const round = (date: string, session: string): ColdRound => ({
 });
 
 describe('cold-play evidence', () => {
+  it('counts attempts and numbered findings, withholding scores when basic elements failed', () => {
+    const inputs = '> look\n> press Wait\n> key T\n> shot\n> hold Set out';
+    const judgment = '# FAILED RUN\n1. P1\n2. P2–3\n## Lesser faults\n1. P3';
+    const review = { depth: 'town', families: [2, 3], clarity: 7, continuation: 8, passed: true };
+    const run = Played.run('abc', inputs, judgment, review)!;
+    expect(run.inputs).toBe(3);
+    expect(run.failures).toBe(2);
+    expect(run.scores).toBeUndefined();
+    expect(Played.run('def', '', judgment, review)).toBeUndefined();
+    expect(Played.run('ghi', inputs, '', {})).toBeUndefined();
+    const passed = Played.run('jkl', '> press Enter', '# PASSED RUN', review)!;
+    const said = Played.describe('careful-reader', [run, run, run, passed, run, passed]);
+    expect(said).toContain('40.0 findings per 100 inputs (previous three 66.7)');
+    expect(said).toContain('reckoning 20.0, acts 20.0');
+    expect(said).toContain('7/8, 7/8');
+    expect(said).toContain('through jkl');
+  });
   it('scores all recent judged rounds on the latest rubric across both records (OR-9222)', () => {
     const root = mkdtempSync(join(tmpdir(), 'kyrie-judged-')), today = '2026-11-27';
     try {
