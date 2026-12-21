@@ -520,16 +520,16 @@ jobs:
   # been cut off at its limit every night (runs 49241024643, 49405100105), so that its later specs were never read and
   # shard 1's reds had hidden the same way until 14 December (OR-8672); 103 files. And 45 minutes: at six, the shard
   # holding the long walks (spectrum-hour, mono-hour) was still cut off at 30 (run 49433341117).
-  listen:
-    if: inputs.only == 'listen'
-    name: Exercise generated-world contracts on current main
+  page-start:
+    if: inputs.only == 'page-start'
+    name: Chromium startup probe
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
           path: kyrie
-          ref: ad953d6022547ceb583809059995669a9dd6a2f4
+          ref: a2f56c9bf18501f63b2f752f4b58ae6eb8a0ee4c
           sparse-checkout: |
             /*
             !/assets/
@@ -537,7 +537,48 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with: { bun-version: 1.4.3 }
       - run: bun install --frozen-lockfile
-      - run: bun test test/aim-inside-site.test.ts test/hex-ways.test.ts test/loot-in-reach.test.ts test/narrator.test.ts test/premise-pursuable.test.ts
+      # The parse store across runs, as ci.yml keeps it.
+      - uses: actions/cache@v4
+        with:
+          path: kyrie
+          ref: a2f56c9bf18501f63b2f752f4b58ae6eb8a0ee4c/node_modules/.cache/kyrie-parse
+          key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}
+          restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
+      - run: bunx playwright-core install --with-deps chromium
+      - name: Time snapshot reads and restoration in the worker
+        run: |
+          python3 - <<'PYCODE'
+          from pathlib import Path
+          worker=Path('web/engine/engine-worker.ts')
+          src=worker.read_text()
+          i=src.index('class EngineWorker')
+          worker.write_text(src[:i]+'''import { StartSnapshots } from '../../src/session/start-snapshots';
+          import { PlaySession } from '../../src/session/play-session';
+          import { Campaign } from '../../src/campaign/campaign';
+          import { ScreenModel } from '../../src/ui/screen-model';
+          for (const [object, names] of [[StartSnapshots, ['parsed','resumed','take']], [PlaySession,['resume']],
+            [Campaign,['restore']], [ScreenModel,['build']], [EngineAhead,['setting','opening','start']],
+            [SiteSnapshots.prototype,['read']], [EngineStarts.prototype,['take']]]) {
+            for(const name of names) {
+              const fn=object[name];
+              object[name]=function(...args) {
+                const t=performance.now(), done=v=>{
+                  console.log('STARTPART',object.name??object.constructor.name,name,Math.round(performance.now()-t),
+                    v==null?'missing':typeof v==='string'?v.length:'present');
+                  return v;
+                };
+                const value=fn.apply(this,args);
+                return value instanceof Promise?value.then(done):done(value);
+              };
+            }
+          }
+          '''+src[i:])
+          test=Path('test/world-in-the-page-browser.test.ts')
+          test.write_text(test.read_text().replace('const page = await context.newPage(), began = Date.now();', '''const page = await context.newPage(), began = Date.now();
+              page.on('console', msg => { if(msg.text().startsWith('STARTPART')) console.log(msg.text()); });'''))
+          PYCODE
+      - run: bun test test/world-in-the-page-browser.test.ts -t ahead
+        env: { KYRIE_BROWSER: "1" }
   browser:
     if: ${{ (!inputs.only && github.ref == 'refs/heads/main') || contains(format(' {0} ', inputs.only), ' browser ') }}
     name: "4 · browser specs ${{ matrix.shard }}/6"
