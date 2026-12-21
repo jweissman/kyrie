@@ -102,7 +102,7 @@ Feature: Wonders and traps
       because it is a granted passive (seeing_stone, life_tree, whispering_tree, soul_mirror, phoenix_heart,
       starfall_crystal, storm_core…): 34 of 80 wonders unused (src/registry/orsino-world.ts:168,
       RegionMarvels.wonders) | the content-wiring audit's ninth rank, 3 December
-      (doc/architecture/audits/content-wiring-2026-12-03.md)
+      (doc/architecture/audits/content-wiring-2026-12-03.md (archived: docs-compact-2026-12-28))
     Status: open (3 Dec)
     How: a wonder's upgrade expressed as a perk granted at the wonder (Mercy's legendary and legend tiers, declared
       and unused); a world act or effect that grants a perk; each wonder its met-line in scenes/wonders.json;

@@ -4,11 +4,12 @@ import { Pursuit } from '../../../src/session/pursuit';
 import { GoldBreach } from '../../support/gold-breach';
 
 // A Neighbour on Trial (data/situations/trial; decomposed from A Winter in Carth, data/adventures/winter-in-carth, the
-// trial and the official on a schedule of doc/adventures/shapes-2026-11-28.md): a kit of the library, staged by a
-// town's own Kyr with its town, green and the keeper of its shrine bound, on the kernel and probing. Its knot played by
-// its words, every path a change the world keeps: his neighbour shamed out of the charge once her cord is read; spoken
-// for before the justice, the keeper vouching; his fine paid; the lock-up's bar forced and he gone; and left, the
-// justice puts him out of the town. At every move the gold keeps its contract (GoldBreach).
+// trial and the official on a schedule of doc/adventures/shapes-2026-11-28.md (archived: docs-compact-2026-12-28)): a
+// kit of the library, staged by a town's own Kyr with its town, green and the keeper of its shrine bound, on the kernel
+// and probing. Its knot played by its words, every path a change the world keeps: his neighbour shamed out of the
+// charge once her cord is read; spoken for before the justice, the keeper vouching; his fine paid; the lock-up's bar
+// forced and he gone; and left, the justice puts him out of the town. At every move the gold keeps its contract
+// (GoldBreach).
 describe('a neighbour on trial, staged', () => {
   const town = (given = '') => `Module t "A carters' town" {
   Place carts "Hobley" is settlement at 0, 0.

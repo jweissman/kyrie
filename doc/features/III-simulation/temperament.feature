@@ -83,7 +83,7 @@ Feature: Temperament in how a person acts and speaks, never in what an act means
     Wanted: Two person models: Deem's `person` and `persona` (26 graded attributes, 104 words, drawn only by the CLI)
       and natures.json's `townsperson` (nature, role and graded features, the first town's three:
       src/world/town-natures.ts). One `person` template for both, drawn for every person the company meets (OR-2524's
-      reach) | the Deem clearing-house, 4 December (doc/architecture/audits/deem-content-2026-12-04.md)
+      reach) | the Deem clearing-house, 4 December (doc/architecture/audits/deem-content-2026-12-04.md (archived: docs-compact-2026-12-28))
     Status: open (4 Dec)
     How: townsperson's fields folded into persona, the first town's three drawn on it under their keys; acceptance:
       the workbench samples a whole person, the first town's people reading as before

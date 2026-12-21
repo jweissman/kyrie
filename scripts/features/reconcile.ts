@@ -13,7 +13,7 @@ export class MigrationReconcile {
   }
   // The ids twice: in the record, and in the buglist or a feature file.
   static twice(root: string): string[] {
-    const record = this.ids(this.read(root, RegisterTickets.files[0]!));
+    const record = this.ids(this.read(root, RegisterTickets.record));
     const bugs = this.ids(this.read(root, RegisterTickets.bugs));
     const featured = FeatureFiles.all(root).flatMap(f => f.scenarios.flatMap(s => s.id ? [s.id] : []));
     return [...new Set([...bugs, ...featured])].filter(id => record.has(id)).sort();

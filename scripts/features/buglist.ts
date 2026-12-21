@@ -14,8 +14,8 @@ export class BugList {
       'but on its own").** A defect is an observed violation of a claimed contract. Each row keeps its id, its words,',
       'its sources, its status and its priority as filed; `blocked by` names the row it waits on',
       '(register-kinds.json\'s blockedBy: a blocked defect is still a defect); `capability` is the feature map\'s',
-      '(doc/architecture/feature-map.json) it was placed on. A row closes here on its proving spec, as in the record,',
-      'and `bun scripts/register-archive.ts --apply` moves it to the archive. Requirements and directions are not',
+      '(doc/architecture/feature-map.json) it was placed on. A row closes here on its proving spec, and',
+      '`bun scripts/register-archive.ts --apply` moves it to the record (record.md), one line. Requirements and directions are not',
       'here: each is a wanted scenario of its capability\'s feature file (doc/features). The slice\'s P0/P1 gate, the',
       'active queue and the experience gate\'s count read this list (doc/architecture/registers.md).', '',
       'File a defect at the end of its capability\'s aspect, with the next id of your block.', ''];

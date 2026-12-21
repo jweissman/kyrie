@@ -4,10 +4,11 @@ import { KyrLint } from '../src/cli/kyr-lint';
 import { Journey as Driver } from '../src/session/journey';
 import phases from './fixtures/patient/journeys.json';
 
-// The Patient Star, all five tiers, written in Kyr by an author who did not make Kyr (doc/adventures/patient-star).
-// Each journey plays by the labels a player sees; the phases are in test/fixtures/patient/journeys.json. A label
-// starting with ~ is a move that is retried after a short wait if the way is not open yet (the Steam Stair's blast).
-// The deep tiers are pitched at levels 4 to 12, so those journeys play a company of that level.
+// The Patient Star, all five tiers, written in Kyr by an author who did not make Kyr
+// (doc/adventures/patient-star (archived: docs-compact-2026-12-28)). Each journey plays by the labels a player sees;
+// the phases are in test/fixtures/patient/journeys.json. A label starting with ~ is a move that is retried after a
+// short wait if the way is not open yet (the Steam Stair's blast). The deep tiers are pitched at levels 4 to 12, so
+// those journeys play a company of that level.
 class Journey {
   static async start(campaign = 'test/fixtures/patient/deep.campaign.json') {
     return new Journey(await Driver.start(campaign, 'p'));

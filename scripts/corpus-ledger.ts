@@ -1,8 +1,8 @@
 #!/usr/bin/env bun
 // The corpus's ledger, a row a scenario (OR-9585; gamma-prep.md's step 2, OR-9509): each adventure, going-on and
-// opening under data/, with its words (the one count, scripts/corpus-words.ts), how a life reaches it, its open rows,
-// its friction and its last cold play where one is recorded. It says where pruning pays (OR-9211): which stories are
-// bloated, and which are reached and still dull. Generated, never hand-kept:
+// opening under data/, with its words (the one count, scripts/corpus-words.ts), how a life reaches it and its open
+// rows. It says where pruning pays (OR-9211): which stories are bloated, and which are reached and still dull.
+// Generated, never hand-kept:
 //   bun scripts/corpus-ledger.ts [--write] [--readings <the world gate's readings, JSON>]
 // Reached is read two ways. The first town's leads (the adventure census's: RegionGates.led on each census seed, a
 // world drawn, no life begun) give each province its place in the order a led life is given them; the world gate's
@@ -10,10 +10,9 @@
 // where a reading is at hand (its kept reading, node_modules/.cache/kyrie-quantity/last.json, or the nightly's
 // quantity-readings.json named by --readings); otherwise said unread.
 // Open rows are the live rows of the two registers and the record (RegisterTickets.every) whose words name it: its
-// folder, its title or its province's name. Friction is doc/adventures/<its doc folder>/friction.md, the doc folder the
-// one whose README or friction links to its data folder, or named as it is. A cold play is a record under a cold-play
-// folder of doc/ (a path with `cold` in it) that names it; the last is the latest, dated by its path or its last
-// commit.
+// folder, its title or its province's name. Its friction and its last cold play had their columns until 28 December:
+// the adventures' friction notes, carried into the registers at integration, and the cold rounds' records, which no
+// longer named a scenario, are at docs-compact-2026-12-28 (doc/ARCHIVE.md); what was found is in its rows.
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { Glob } from 'bun';
@@ -28,7 +27,7 @@ import { RegisterTickets } from './register-tickets';
 export interface Scenario {
   id: string; area: string; title: string; province?: { id: string; name: string };
   words: number; leads: Record<string, number | null>; entered: string[] | null;
-  rows: string[]; friction: { doc: string; sections: number } | null; cold: { date: string; path: string } | null;
+  rows: string[];
 }
 export class CorpusLedger {
   static readonly root = join(import.meta.dir, '..');
@@ -38,7 +37,6 @@ export class CorpusLedger {
   static async scenarios(readings?: string): Promise<Scenario[]> {
     const counted = await CorpusWords.count(this.root), leads = await this.leads(), entered = this.entered(readings);
     const live = RegisterTickets.every().filter(r => RegisterTickets.live.includes(r.state));
-    const docs = this.docs(), colds = this.colds();
     return this.folders().map(({ area, id }) => {
       const title = this.title(area, id), province = this.province(id), names = this.names(area, id, title, province);
       return { id, area, title, ...province ? { province } : {}, words: counted.areas[`${area}/${id}`] ?? 0,
@@ -46,8 +44,7 @@ export class CorpusLedger {
           province ? order.includes(province.id) ? order.indexOf(province.id) + 1 : null : null])),
         entered: entered && province ? Object.entries(entered).filter(([, ids]) => ids.includes(province.id))
           .map(([seed]) => seed) : null,
-        rows: live.filter(r => names.some(n => n.test(r.what))).map(r => r.id),
-        friction: this.friction(docs.get(id)), cold: this.cold(colds, names) };
+        rows: live.filter(r => names.some(n => n.test(r.what))).map(r => r.id) };
     }).sort((a, b) => b.words - a.words);
   }
   static folders(): { area: string; id: string }[] {
@@ -93,42 +90,6 @@ export class CorpusLedger {
     if (!note?.includes('[')) { return null; }
     return Object.fromEntries([...note.matchAll(/(\w+) \d+ \[([^\]]*)\]/g)].map(m => [m[1]!, m[2]!.split(' ')]));
   }
-  // Each data folder's doc folder: the doc folder whose README or friction links to it, or one named as it is.
-  static docs(): Map<string, string> {
-    const out = new Map<string, string>(), dir = join(this.root, 'doc/adventures');
-    for (const d of readdirSync(dir).filter(n => statSync(join(dir, n)).isDirectory()).sort()) {
-      const text = ['README.md', 'friction.md'].map(f => join(dir, d, f)).filter(existsSync)
-        .map(f => readFileSync(f, 'utf8')).join('\n');
-      const linked = [...text.matchAll(/data\/(?:adventures|goings-on|openings)\/([\w-]+)/g)].map(m => m[1]!);
-      const most = [...new Set(linked)].sort((a, b) => linked.filter(x => x === b).length
-        - linked.filter(x => x === a).length)[0];
-      const id = this.areas.some(a => existsSync(join(this.root, 'data', a, d))) ? d : most;
-      if (id && !out.has(id)) { out.set(id, d); }
-    }
-    return out;
-  }
-  static friction(doc?: string): Scenario['friction'] {
-    const path = doc ? join(this.root, 'doc/adventures', doc, 'friction.md') : '';
-    if (!doc || !existsSync(path)) { return null; }
-    return { doc, sections: readFileSync(path, 'utf8').split('\n').filter(l => /^#{2,3} /.test(l)).length };
-  }
-  // The cold-play records: text files under a path with `cold` in it, each dated by its path, or else by the last
-  // commit that touched it.
-  static colds(): { path: string; date: string; text: string }[] {
-    return [...new Glob('doc/**/*.{md,txt}').scanSync(this.root)].filter(p => /cold/i.test(p)).sort()
-      .map(path => ({ path, date: /(\d{4}-\d{2}-\d{2})/.exec(path)?.[1] ?? '',
-        text: readFileSync(join(this.root, path), 'utf8') }));
-  }
-  static cold(colds: { path: string; date: string; text: string }[], names: RegExp[]): Scenario['cold'] {
-    const named = colds.filter(c => names.some(n => n.test(c.text)))
-      .map(c => ({ ...c, date: c.date || this.dated(c.path) })).sort((a, b) => a.date.localeCompare(b.date));
-    const last = named.at(-1);
-    return last ? { date: last.date, path: last.path } : null;
-  }
-  static dated(path: string): string {
-    const git = Bun.spawnSync(['git', '-C', this.root, 'log', '-1', '--format=%cs', '--', path]);
-    return git.stdout.toString().trim() || '?';
-  }
   static figure(x: number): string { return x.toLocaleString('en-GB'); }
   static markdown(all: Scenario[], readings: string): string {
     const seeds = AdventureCensus.seeds, total = all.reduce((n, s) => n + s.words, 0);
@@ -142,14 +103,11 @@ export class CorpusLedger {
       '  five-expedition life of the world gate follows the first three. — where it is no province.',
       `- **Entered**: the seeds whose gate life entered it, ${readings}.`,
       '- **Rows**: the live rows of the registers whose words name it (its folder, title or province).',
-      '- **Friction**: doc/adventures/<doc>/friction.md, by its sections. **Cold**: the last cold-play record naming it.',
-      '', '| scenario | words | leads | entered | rows | friction | cold |', '|---|--:|---|---|---|---|---|',
+      '', '| scenario | words | leads | entered | rows |', '|---|--:|---|---|---|',
       ...all.map(s => `| ${s.area === 'adventures' ? '' : `${s.area}/`}${s.id}${s.title !== s.id ? ` (${s.title})` : ''}`
         + ` | ${n(s.words)} | ${s.province ? seeds.map(x => s.leads[x] ?? '—').join('/') : '—'}`
         + ` | ${s.entered === null ? '—' : s.entered.join(' ') || 'none'} | ${s.rows.length ? `${s.rows.length}: `
-          + `${s.rows.slice(0, 4).join(' ')}${s.rows.length > 4 ? ' …' : ''}` : ''}`
-        + ` | ${s.friction ? `${s.friction.doc} (${s.friction.sections})` : ''}`
-        + ` | ${s.cold ? `${s.cold.date} ${s.cold.path.split('/').slice(-2).join('/')}` : ''} |`), ''].join('\n');
+          + `${s.rows.slice(0, 4).join(' ')}${s.rows.length > 4 ? ' …' : ''}` : ''} |`), ''].join('\n');
   }
   static async main(args: string[]): Promise<number> {
     const at = args.indexOf('--readings'), readings = at >= 0 ? args[at + 1] : undefined;

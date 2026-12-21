@@ -7,8 +7,8 @@ import type { CampaignEvent } from '../src/campaign/campaign';
 import { Played } from './support/played';
 
 // The House That Grows, played by the labels a player sees. Cobble Ring watches the room in Haddo's barley from its
-// stools; a door of the house opens only behind your back, onto the less-watched copy of the room beyond it. Each
-// test is one way into, through or around the house (doc/adventures/house-that-grows).
+// stools; a door of the house opens only behind your back, onto the less-watched copy of the room beyond it. Each test
+// is one way into, through or around the house (doc/adventures/house-that-grows (archived: docs-compact-2026-12-28)).
 class Ring {
   static start() {
     return PlaySession.start('data/campaigns/the-house-that-grows.campaign.json', 'noon', NodeBundleSource.shared);

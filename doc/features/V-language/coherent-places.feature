@@ -11,5 +11,5 @@ Feature: Places whose resources, dwellers, building and troubles come from one h
       not geometry
     Status: open (29 Nov)
     Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was OR-66
-      (doc/architecture/register-archive.md)
+      (doc/architecture/record.md)
     When: re-heard, 29 Nov

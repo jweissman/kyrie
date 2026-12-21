@@ -18,11 +18,26 @@ registers and a record.
 |---|---|---|---|
 | **Features** | `doc/features/<aspect>/<capability>.feature`, one per capability of feature-map.json | what a capability does (met scenarios, each naming the spec that proves it) and what is wanted of it (wanted scenarios, the requirements and directions) | `bun scripts/features.ts`, the feature map, `support health`, `support stats`, the census |
 | **The buglist** | `doc/architecture/bugs.md` | defects only: observed violations of a claimed contract, with stable ids, priority, the row that blocks each, and its capability | the slice's P0/P1 gate, the active queue, the quality gate's count, the P1 age cost, the trend |
-| **The record** | `doc/architecture/open-register.md` and `register-archive.md` | closed, duplicate and reference rows, and the bankrupt batch of 29 November | the closure lint, the archive, history |
+| **The record** | `doc/architecture/record.md` | one line for every row no longer live: closed, duplicate, superseded, reference, and the bankrupt batch of 29 November | the views (a declared row's state), the pace, an id's uniqueness, history |
 
-`RegisterTickets.text()` reads the record and the buglist as one table text, as it always read the register and its
-archive. `RegisterTickets.every()` adds the feature files' id-tagged scenarios as rows, each with its kind, its
-priority and its capability. So every reader that counted live rows still counts them, from the two registers.
+**The record is an index** (the owner, 28 December: "1m sloc markdown is excessive"). Until 28 December it was
+open-register.md, the register in full with its sections and its compiling notes, and register-archive.md, its proved
+rows; the buglist kept its closed rows in full too (some 350,000 words in all). Now each row no longer live is one line
+of doc/architecture/record.md, sorted by id: `| id | what | status | pri | capability |`, its words to twelve
+(longer only where its feature is placed by its words), its status as its state word and date followed by its proof
+spec or where it went (`fixed (15 Nov): test/small/own-hex`, `duplicate of RI-03`, `bankrupt (29 Nov)`), its
+priority and its capability. Every reading a reader takes from a row (its state, priority, capability and feature,
+the day it closed, the first date its status says) reads the same from its line, and the rows' full text is at the tag
+docs-compact-2026-12-28 (doc/architecture/open-register.md (archived: docs-compact-2026-12-28),
+doc/architecture/register-archive.md (archived: docs-compact-2026-12-28), and the buglist at that tag). The buglist
+holds live rows: a row closes there on its proving spec, the closure lint reads it there, and
+`bun scripts/register-archive.ts --apply` moves it to the record as its line once its proof holds and a second
+reading or a fortnight has passed; its full text stays in git's history at the commit before it moved.
+
+`RegisterTickets.text()` reads the record and the buglist as one table text (at a revision before 28 December, the
+register and its archive as they were). `RegisterTickets.every()` adds the feature files' id-tagged scenarios as rows,
+each with its kind, its priority and its capability. So every reader that counted live rows still counts them, from
+the two registers.
 
 ## A feature file
 
@@ -120,8 +135,7 @@ doc/architecture/bugs.md is one table per aspect, with these columns:
 - `capability` is the capability the feature map placed the row on when it was moved.
 
 A defect is filed here, and nowhere else, under its capability's aspect. It closes here on its proving spec, as
-before. `bun scripts/register-archive.ts --apply` moves closed rows from the buglist to the archive, as it does from
-the record.
+before. `bun scripts/register-archive.ts --apply` moves closed rows from the buglist to the record, one line each.
 
 The planning views read it:
 
@@ -148,10 +162,11 @@ when all of these hold:
    - no bet of hypotheses.json works on it;
    - it cites no standing direction of the owner (doc/design/direction-*.md).
 
-The bankrupt rows are closed together, in one batch, in the archive under
-`## Bankrupt (29 November): requirements and directions no capability holds and no one champions`. Each status reads
-`bankrupt (29 Nov): <the reason>. Was: <its status>`, so nothing is silently dropped, and a row can be revived by
-moving it into a feature file. The cutoff date is fixed, so the rule reads the same row the same way on every re-run.
+The bankrupt rows were closed together, in one batch, in the archive under
+`## Bankrupt (29 November): requirements and directions no capability holds and no one champions`, each status
+reading `bankrupt (29 Nov): <the reason>. Was: <its status>`, so nothing is silently dropped; a row can be revived by
+moving it into a feature file. They are now lines of the record, `bankrupt (29 Nov)`, their reasons at
+docs-compact-2026-12-28; a row the migration finds bankrupt since is a line `bankrupt (<day>): <the reason>`. The cutoff date is fixed, so the rule reads the same row the same way on every re-run.
 The owner's standing directions stay as documents under doc/design/. Their rows become wanted scenarios where a
 capability holds them.
 
@@ -167,13 +182,13 @@ not read it.
    and `it.todo`.
 2. **Defects:** every live defect still in the record moves to the buglist.
 3. **Requirements and directions:** every live one still in the record moves into its capability's file as a wanted
-   scenario, or into the archive's bankrupt batch.
+   scenario, or becomes a bankrupt line of the record.
 4. **The manifest:** every id it moved goes into doc/architecture/registers-migration.json, with where it went and,
    for a bankrupt row, why.
 
 It edits text, line by line, never rewriting a file whole from parsed data. It adds only what is not there yet (a
 row by its id, a scenario by its proof or its id). A re-run over the register as it stands therefore moves only the
-rows filed since. After a rebase that brings new rows into open-register.md, run
+rows filed since. After a rebase that brings new rows into the record, run
 `bun scripts/features.ts migrate --apply`. `scripts/landing/rebase-register.sh` runs it and commits what it moved.
 
 test/small/registers-migration holds that no row is lost. Every id the manifest moved is a row of the buglist or

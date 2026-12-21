@@ -15,8 +15,8 @@ import { FeatureSeed } from './seed';
 import { RegisterText, type Block, type Cells } from './text';
 
 // The register moved into the two registers (doc/architecture/registers.md), re-runnable: every live row still in
-// the record (open-register.md) goes to the buglist (a defect), its capability's feature file (a requirement or a
-// direction someone champions or a capability holds, as a wanted scenario) or the archive's bankrupt batch (one no
+// the record (doc/architecture/record.md) goes to the buglist (a defect), its capability's feature file (a requirement
+// or a direction someone champions or a capability holds, as a wanted scenario) or the record's bankrupt lines (one no
 // capability holds and no one champions), and every capability has a feature file, seeded from its pins. It only adds
 // what is not there (a row by its id, a scenario by its id or its title) and removes the lines it moved, so a re-run
 // over the register as it stands moves only the rows filed since. Each id moved is kept in the manifest.
@@ -28,12 +28,10 @@ type Cap = ReturnType<typeof FeatureMap.capabilities>[number];
 export class FeatureMigration {
   static readonly cutoff = '2026-11-22';
   static readonly manifest = 'doc/architecture/registers-migration.json';
-  static readonly bankrupt = RegisterArchive.apart(RegisterArchive.bankrupt)!;
-  static readonly header = '| id | what | sources | status | pri | when |';
   static root = RegisterTickets.root;
   // The record's live rows, each with where it goes and why.
   static plan(today = new Date().toISOString().slice(0, 10)): Moved[] {
-    const text = this.read(RegisterTickets.files[0]!), places = RegisterArchive.places(text);
+    const text = this.read(RegisterTickets.record), places = RegisterArchive.places(text);
     const caps = FeatureMap.capabilities(), kinds = RegisterKinds.read(), champions = this.champions();
     const aspectOf = new Map(FeatureMap.tree().flatMap(a => a.sections.flatMap(s => s.capabilities
       .map(c => [c.id, a.n]))));
@@ -84,31 +82,26 @@ export class FeatureMigration {
     mkdirSync(dirname(join(this.root, file)), { recursive: true });
     writeFileSync(join(this.root, file), text);
   }
-  // Everything applied: the feature files, the buglist, the bankrupt batch, the record lifted, the manifest.
+  // Everything applied: the feature files, the buglist, the record lifted and its bankrupt lines, the manifest.
   static apply(moves: Moved[], today: string): { files: number; scenarios: number } {
     MigrationReconcile.drop(this.root, MigrationReconcile.twice(this.root));
     const written = this.features(moves.filter(m => m.to === 'feature'));
     const bugs = moves.filter(m => m.to === 'bugs');
     if (bugs.length) { this.write(RegisterTickets.bugs, BugList.add(this.read(RegisterTickets.bugs), bugs)); }
     const out = moves.filter(m => m.to === 'bankrupt');
-    const register = this.read(RegisterTickets.files[0]!), archive = this.read(RegisterTickets.files[1]!);
-    if (out.length) {
-      this.write(RegisterTickets.files[1]!, RegisterArchive.place(archive, out.map(m => ({ id: m.id, why: m.why,
-        heading: this.bankrupt, header: this.header, rule: '|---|---|---|---|---|---|', line: this.closed(m, today) })),
-      register));
-    }
     if (moves.length) {
-      this.write(RegisterTickets.files[0]!, RegisterArchive.lift(register, moves.map(m => ({ id: m.id, line: m.line,
-        why: m.why, heading: '', header: '', rule: '' }))));
+      const record = RegisterArchive.lift(this.read(RegisterTickets.record), moves);
+      this.write(RegisterTickets.record, RegisterArchive.place(record, out.map(m => RegisterArchive.line(m.row,
+        this.closed(m, today)))));
     }
     const base = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: this.root, encoding: 'utf8' }).trim();
     this.write(this.manifest, MigrationManifest.add(this.read(this.manifest), moves, today, base));
     return written;
   }
+  // A bankrupt row's status in the record: the day and its reason (its full text in git's history).
   static closed(m: Moved, today: string): string {
     const day = new Date(`${today}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
-    const status = `bankrupt (${day}): ${m.why}. Was: ${m.cells.status}`;
-    return `| ${[m.id, m.cells.what, m.cells.sources, status, m.cells.pri, m.cells.when].join(' | ')} |`;
+    return `bankrupt (${day}): ${m.why}`;
   }
   // Every capability's file, made where there is none and seeded from its pins; the pins' scenarios it lacks, and the
   // wanted scenarios moved to it, added at its end.

@@ -10,7 +10,7 @@
 // aim comes of asking the one who gives it (HP-01: the notice had made each job a held aim at once). Add an option
 // to add a trouble; nothing in the engine needs to change. An option may be another cause of the same trouble rather
 // than another creature: the store's apprentice and runaway are the people its job turns out to be about, not foes
-// (the variety study's experiment, mission-22/variety-study/experiment.md). A country of the strategic atlas may fix a group's option (its `fix` in
+// (the variety study's experiment, doc/architecture/mission-22/variety-study/experiment.md (archived: docs-compact-2026-12-28)). A country of the strategic atlas may fix a group's option (its `fix` in
 // data/imbar/atlas.json): Iscoed's first town keeps the rats, so the first-hour route it is measured by holds.
 --- base
   // Each fight under the town is worth three times its plain worth, so that a company that clears all of it (some
@@ -141,7 +141,7 @@
   Relation {t}_u_hurt_told().
   Rule {t}_u_hurt_talk when memberOf(?m, party) and needsCare(?m) and at(party, {innkeeperat}) and at({t}_innkeeper, {innkeeperat}) and not {t}_u_hurt_told() says "'Sit,' says {{t}_innkeeper}, and pulls out a chair without being asked. 'Bleed on my floor and I'll charge you for the sand.'" { Assert {t}_u_hurt_told(). }
 --- store apprentice 1
-  // Taken by the trapdoor (the variety study, mission-22/variety-study/report.md §5.1 and §8): the merchant's
+  // Taken by the trapdoor (the variety study, doc/history/missions/22/variety-study/report.md (archived: docs-archive-2026-12-28) §5.1 and §8): the merchant's
   // apprentice lets a buyer's men up the drain by night, and the merchant blames rats. From the green it is the same
   // trouble; below, the floor is swept and nothing gnaws. Found first: the swept path (by anyone), the greased bolt
   // (by one who knows locks), the sacks the innkeeper sees on the landing at dawn. The crux is a night's watch and

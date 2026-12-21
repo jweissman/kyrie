@@ -11,9 +11,10 @@ import { GeneratedWorld } from './support/generated';
 import { News } from './support/news';
 import { ModuleWriter, type Change } from 'kyr-lang';
 
-// Gosse's Company (doc/adventures/gosses-company): each journey plays by the labels a player sees, from the steps in
-// test/fixtures/gosse, and checks what the world did. The city campaign starts at the Westgate road at eight in the
-// morning on watch 0; Gosse's night is the fourth evening, from watch 492, and the Bench reads its verdict at 588.
+// Gosse's Company (doc/adventures/gosses-company (archived: docs-compact-2026-12-28)): each journey plays by the labels
+// a player sees, from the steps in test/fixtures/gosse, and checks what the world did. The city campaign starts at the
+// Westgate road at eight in the morning on watch 0; Gosse's night is the fourth evening, from watch 492, and the Bench
+// reads its verdict at 588.
 const city = 'test/fixtures/gosse/city.campaign.json';
 const build = (name: string) => `test/fixtures/gosse/${name}.campaign.json`;
 const steps = (name: string): string[] => {

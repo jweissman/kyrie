@@ -10,7 +10,7 @@ Feature: Instruments that extend the senses and observe as they are made to
       November evening)
     Status: open (29 Nov)
     Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was OR-70
-      (doc/architecture/register-archive.md)
+      (doc/architecture/record.md)
     When: re-heard, 29 Nov
 
   @OR-4011 @P3 @direction
@@ -21,5 +21,5 @@ Feature: Instruments that extend the senses and observe as they are made to
       clients. Split from OB-03, whose "almanac" stood for it
     Status: open (29 Nov)
     Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was OB-18
-      (doc/architecture/register-archive.md)
+      (doc/architecture/record.md)
     When: re-heard, 29 Nov

@@ -13,14 +13,14 @@ Module toll "A toll on the crossing" {
   Person tollman "the toll-farmer" at crossing { Role "the toll-farmer, who has had the lord's lease of the crossing since the spring". Peaceable. Pronouns he. }
   Person carter "the carter" at crossing { Role "a carrier turned back at the chain with her load". Peaceable. Pronouns she. }
 
-  // The knot (the owner, 19 December, OR-8733; decomposed from The Third Night, data/adventures/wrayford, the toll
-  // rising of doc/adventures/shapes-2026-11-28.md, its Bridge Company's board and its ancient privilege): the chain is
-  // the core, resolved four ways, each a change the world keeps. Struck by talk, once the town's old grant is read on
-  // the mark-stone by the crossing (the trader remembers it is there): the toll-farmer takes his chain down. Paid off for
-  // the year: the chain lies coiled and the carts come in. Hauled down in the night (a roll of brawn each failure
-  // eases): the carts come in and the toll-farmer goes to the lord to complain. Kept, collecting it for him for a share:
-  // the carriers turn back for good. Left, the carriers turn back for good the second day after the company comes.
-  // Written without a Situation block (Incident, Core, Done), as the shape group's other kits (OR-8864).
+  // The knot (the owner, 19 December, OR-8733; decomposed from The Third Night, data/adventures/wrayford, the toll rising
+  // of doc/adventures/shapes-2026-11-28.md (archived: docs-compact-2026-12-28), its Bridge Company's board and its ancient
+  // privilege): the chain is the core, resolved four ways, each a change the world keeps. Struck by talk, once the town's
+  // old grant is read on the mark-stone by the crossing (the trader remembers it is there): the toll-farmer takes his
+  // chain down. Paid off for the year: the chain lies coiled and the carts come in. Hauled down in the night (a roll of
+  // brawn each failure eases): the carts come in and the toll-farmer goes to the lord to complain. Kept, collecting it for
+  // him for a share: the carriers turn back for good. Left, the carriers turn back for good the second day after the
+  // company comes. Written without a Situation block (Incident, Core, Done), as the shape group's other kits (OR-8864).
 
   // ── The crossing, and the chain across it ───────────────────────────────────────────────────────────────────────
   Place crossing "the crossing" is room within town at 3, 2 outdoors.

@@ -16,5 +16,5 @@ Feature: Many hands on work beyond one
       of it; CB-11's ruling until then: drawn on the company's side only if it joins
     Status: open (29 Nov)
     Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was SR-04
-      (doc/architecture/register-archive.md)
+      (doc/architecture/record.md)
     When: re-heard, 29 Nov

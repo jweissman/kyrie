@@ -1,4 +1,4 @@
-// What integration mended in the Night of the Glassfall (doc/adventures/glassfall/friction.md).
+// What integration mended in the Night of the Glassfall (doc/adventures/glassfall/friction.md (archived: docs-compact-2026-12-28)).
 Module glassfall_mended "The Night of the Glassfall mended at integration" {
   // A promise to Ruel had changed only its own row: it is an errand the company carries to the ninth stone.
   Spec promise "makes the promise to Ruel an errand toward the ninth stone" seed glassfall from arrive {

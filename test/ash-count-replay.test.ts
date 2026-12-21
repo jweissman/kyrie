@@ -3,17 +3,17 @@ import { createHash } from 'crypto';
 import { Journey } from '../src/session/journey';
 import { Placed } from './support/placed';
 
-// The thirteen ways in whose count.kyr was one template (doc/adventures/shapes-2026-11-28.md §3), each now the Ash's
-// Count staged with its own words (data/situations/ash-count, OR-2162), play as they did: each way through the count
-// (the coin found; the collectors met and sent off by the coin, the Ash's oath, its tally-board, the place's own way,
-// or fought; the board broken; the board triumphant), read as the player has it (the page told, every choice offered,
-// the scene's prose, what is seen, known and carried) and digested, is byte for byte the digest of the same walk on
-// main before the staging (29 November, 136599fc3). Ids are not read: the kit's are its installation's own.
-// Re-pinned for warmwall and windfall (scene-traps-1209, OR-8380): set down at a place, its signs that teach were told
-// on its first page and again with the first act; now once.
-// Re-pinned for twelve (nightly-1215, OR-8578): what is worn can be taken off, so every choice offered now holds a
-// Remove beside the Equip, in the pack's group. And skerrow (f5cf73ad7, OR-8564): its fight with Sergeant Chale is told
-// after its own page by how it turned out.
+// The thirteen ways in whose count.kyr was one template
+// (doc/adventures/shapes-2026-11-28.md (archived: docs-compact-2026-12-28) §3), each now the Ash's Count staged with
+// its own words (data/situations/ash-count, OR-2162), play as they did: each way through the count (the coin found; the
+// collectors met and sent off by the coin, the Ash's oath, its tally-board, the place's own way, or fought; the board
+// broken; the board triumphant), read as the player has it (the page told, every choice offered, the scene's prose,
+// what is seen, known and carried) and digested, is byte for byte the digest of the same walk on main before the
+// staging (29 November, 136599fc3). Ids are not read: the kit's are its installation's own. Re-pinned for warmwall and
+// windfall (scene-traps-1209, OR-8380): set down at a place, its signs that teach were told on its first page and again
+// with the first act; now once. Re-pinned for twelve (nightly-1215, OR-8578): what is worn can be taken off, so every
+// choice offered now holds a Remove beside the Equip, in the pack's group. And skerrow (f5cf73ad7, OR-8564): its fight
+// with Sergeant Chale is told after its own page by how it turned out.
 type Case = [adventure: string, campaign: string, module: string, coin: string, road: string, local: string,
   digest: string, acts: string[]];
 const cases: Case[] = [

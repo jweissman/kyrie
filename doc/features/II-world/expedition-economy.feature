@@ -91,7 +91,7 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
   Scenario: An inn's larder and a general store rolled, not looked up
     Wanted: innStock is a template now (rations' price and count by the settlement's size, as the table had them);
       its draw should vary by season, by what the settlement lives by and by the roads' tolls, so that a larder can be
-      short; general-stores.json's stock by size is the same shape and becomes a template beside it | the Deem clearing-house, 4 December (doc/architecture/audits/deem-content-2026-12-04.md)
+      short; general-stores.json's stock by size is the same shape and becomes a template beside it | the Deem clearing-house, 4 December (doc/architecture/audits/deem-content-2026-12-04.md (archived: docs-compact-2026-12-28))
     Status: open (4 Dec)
     How: dice in the innStock template, drawn under each settlement's own key (no other draw moves); the world gate's
       economy group read before and after

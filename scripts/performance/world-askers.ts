@@ -6,13 +6,14 @@ import { Travel } from '../../src/session/travel';
 import { AsMeant } from '../../test/support/as-meant';
 import { GoldenWalk } from '../../test/support/golden-walk';
 
-// The world's questions a command of the golden walk (OR-8596): every test, related, relatedTo, one and number asked
-// of a World, counted where it is outermost (a question asked while answering another is the first's), and each
-// put down to the project's code that asked it (the first frame of src/ on its stack). The runner's idle between
-// commands (the fights reckoned ahead) is apart, as the still turn's; STILL=1 counts the still turns alone (no leg of
-// a journey taken, as scripts/performance/still-turns.ts reads them). Reads the askers to cut first: the callers
-// that ask the most, each the same as the last turn mostly (perf/stable-parts-2026-12-19.md).
-// SKIP names files whose frames are passed over, to put a question down to who asked the asker.
+// The world's questions a command of the golden walk (OR-8596): every test, related, relatedTo, one and number asked of
+// a World, counted where it is outermost (a question asked while answering another is the first's), and each put down
+// to the project's code that asked it (the first frame of src/ on its stack). The runner's idle between commands (the
+// fights reckoned ahead) is apart, as the still turn's; STILL=1 counts the still turns alone (no leg of a journey
+// taken, as scripts/performance/still-turns.ts reads them). Reads the askers to cut first: the callers that ask the
+// most, each the same as the last turn mostly
+// (doc/architecture/perf/stable-parts-2026-12-19.md). SKIP names files whose frames
+// are passed over, to put a question down to who asked the asker.
 //   [TOP=n] [STILL=1] [SKIP=<file>,…] bun scripts/performance/world-askers.ts
 type Fn = (...a: unknown[]) => unknown;
 interface Asker { n: number; ms: number }

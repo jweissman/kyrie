@@ -8,6 +8,7 @@ import { HealthReport } from '../../scripts/health/report';
 import { HealthRead } from '../../scripts/health/read';
 import { HealthPace } from '../../scripts/health/pace';
 import type { Judged } from '../../scripts/health/cold-play';
+import { RegisterTickets } from '../../scripts/register-tickets';
 
 const round = (date: string, session: string, total: number): Judged => ({
   date, session, total, kind: 'reader', rubric: 'first-hour v1', client: 'the page',
@@ -161,9 +162,9 @@ describe('project health calculation', () => {
     try {
       mkdirSync(join(root, 'doc/architecture'), { recursive: true });
       execFileSync('git', ['init', '-q', root]);
-      const file = join(root, 'doc/architecture/open-register.md');
+      const file = join(root, RegisterTickets.legacy[0]!);
       const header = '| ID | What | Status | Pri |\n|---|---|---|---|\n';
-      writeFileSync(join(root, 'doc/architecture/register-archive.md'), header);
+      writeFileSync(join(root, RegisterTickets.legacy[1]!), header);
       writeFileSync(join(root, 'doc/architecture/register-kinds.json'), '{"rows":{},"blockedBy":{}}');
       writeFileSync(file, `${header}| OR-701 | First request | open | P1 |\n`);
       execFileSync('git', ['add', '.'], { cwd: root });
@@ -205,7 +206,7 @@ describe('project health, an aspect asked nothing', () => {
     const old = { date: none.date, sha: 'a'.repeat(40), sources: {}, historyReferences: { grace: '', yesterday: '' },
       components: HealthScoreModel.compute(none) };
     const sources = Object.fromEntries(['scripts/health/cold-play.ts', 'doc/architecture/feature-map.json',
-      'doc/architecture/feature-census.json', 'doc/architecture/open-register.md', 'doc/architecture/register-kinds.json',
+      'doc/architecture/feature-census.json', 'doc/architecture/bugs.md', 'doc/architecture/register-kinds.json',
       'doc/architecture/mission-22/planning.json'].map(path => [path, 'b'.repeat(40)]));
     // Its words alone: nothing read of the repository beyond the snapshot (HealthReading).
     const unread = { performance: () => [], pace: (d: string) => HealthPace.of([], d), hypotheses: () => [] };

@@ -154,7 +154,7 @@ export class HealthReport {
       ...this.features(snapshot),
       ...this.acceptance(s),
       `P1 age cost: −${s.p1.cost}`,
-      `  source: ${this.sources(snapshot, ['doc/architecture/open-register.md',
+      `  source: ${this.sources(snapshot, ['doc/architecture/bugs.md',
         'doc/architecture/register-kinds.json', 'doc/architecture/mission-22/planning.json'])}`,
       `  filing-day history: ${snapshot.historyReferences.yesterday}`,
       '  Dates come from the first date in the status; a row first filed today costs nothing, even if undated.',

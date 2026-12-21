@@ -126,10 +126,10 @@ Feature: Wayfinding and bearings
   Scenario: Wander
     Wanted: Wander (the owner, 15 November): a deterministic, authoritative exploration policy over known routes,
       routine rest and resupply, pausing at opportunity, never committing danger. Split from OB-03; the intent runner's
-      `explore` (mission-22/audit/intent-runner.md)
+      `explore` (doc/architecture/mission-22/audit/intent-runner.md (archived: docs-compact-2026-12-28))
     Status: open (29 Nov)
     Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was OB-20
-      (doc/architecture/register-archive.md)
+      (doc/architecture/record.md)
     When: re-heard, 29 Nov
 
   Scenario: is never among the four with no map carried, and a walker that takes it fails

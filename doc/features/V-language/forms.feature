@@ -164,7 +164,7 @@ Feature: Authoring forms and their lint
     Status: open · progress (18 Nov)
     How: Phase A done. `bin/kyrie review` (record, replay, step, render) (src/cli/journey-review.ts) keeps
       JourneyReviewV1, and the reference route is cold play 6's 43 lines recorded live at f4daf813
-      (mission-22/review/drove-opening). It keeps every scene, offer, choice, event and delta. Each world change is
+      (doc/architecture/mission-22/review/drove-opening (archived: docs-compact-2026-12-28)). It keeps every scene, offer, choice, event and delta. Each world change is
       put down to its act, rule, person, perception or the clock, and each line to its maker, known exactly from the
       engine's own records or else unknown. Narration: 91% of words exact, 7% producer only, 2% unknown (four
       ActionFeedback event lines). Choices: 72% exact, 28% producer only, none unknown. The §14 answers are in
@@ -180,7 +180,7 @@ Feature: Authoring forms and their lint
       `before ending`); a thing needing two of something needs three states; and no form for a craft batch
       (ingredients, a test of the recipe, a result) that metal-working, brewing and baking could share (with PV-01's
       recipes). Kyr's few strong concepts (AGENTS.md): each weighed against what it would replace, proved on The Eel
-      Bell, before any is added | The Eel Bell's friction (doc/adventures/the-eel-bell/friction.md,
+      Bell, before any is added | The Eel Bell's friction (doc/adventures/the-eel-bell/friction.md (archived: docs-compact-2026-12-28),
       adventure/the-eel-bell, 23 November), checked against main by the lead, 24 November
     Status: open (24 Nov)
     How: direction; its first ask, a change that depends on a condition (`If` in On success), is answered by OR-1333's
@@ -284,7 +284,7 @@ Feature: Authoring forms and their lint
       by leg on a clock from one site to the next, its ways off opened and shut where it lies, its rules heard aboard.
       Wet Drusilla wrote it as five states of a measure, four hand-set day-and-hour thresholds and a ladder on every
       way off; the engine's own journeys unfold leg by leg (the travel trust contract) but no authored place can be
-      the thing that travels | doc/adventures/wetdrusilla/friction.md
+      the thing that travels | doc/adventures/wetdrusilla/friction.md (archived: docs-compact-2026-12-28)
     Status: open (26 Nov)
     How: direction
     When: M22-beta, Instruments
@@ -296,7 +296,7 @@ Feature: Authoring forms and their lint
       which two raise the whale; the same shape in Skerrow's love, Hessel's goodwill, Quittance's regard and
       Sallowfield's nerve). Each author who wanted it showed had to write a rule with words of its own for every
       threshold (both mended so at integration, 26 Nov), and one who did not leaves the player never told what the
-      ending reads | doc/adventures/wetdrusilla/friction.md, doc/adventures/over-exall/friction.md
+      ending reads | doc/adventures/wetdrusilla/friction.md (archived: docs-compact-2026-12-28), doc/adventures/over-exall/friction.md (archived: docs-compact-2026-12-28)
     Status: open (26 Nov)
     How: direction
     When: M22-beta, Instruments
@@ -308,7 +308,7 @@ Feature: Authoring forms and their lint
       the Windlass Field"; a ladder in wind, a rope bridge, a gutter over roofs). Travel unfolds leg by leg (the trust
       contract), and the words of a leg are the engine's, never the author's; an author who wants the crossing told
       must hang an Observe on its far end, which is told on every arrival, by any way |
-      doc/adventures/over-exall/friction.md
+      doc/adventures/over-exall/friction.md (archived: docs-compact-2026-12-28)
     Status: open (26 Nov)
     How: direction
     When: M22-beta, Instruments
@@ -335,7 +335,7 @@ Feature: Authoring forms and their lint
   Scenario: For the author
     Wanted: For the author: endings that read who followed (Fate lines keyed by the company's companions and choices),
       so Dov, Ned and Cassia can close; and endings anchored to where they fire, so none is told everywhere | The
-      Cradle Across the Cleave's friction (adventure/cleave; doc/adventures/cleave/friction.md), integrated 26
+      Cradle Across the Cleave's friction (adventure/cleave; doc/adventures/cleave/friction.md (archived: docs-compact-2026-12-28)), integrated 26
       November
     Status: open (26 Nov)
     How: a Kyr proposal, with Ending's form
@@ -345,7 +345,7 @@ Feature: Authoring forms and their lint
   Scenario: For the author
     Wanted: For the author: a Vigil form (stay, with named beats at hours, interrupted by a wind) and Action Results
       that vary by the clock, so a night's sitting is not one text four times | The Cradle Across the Cleave's
-      friction (adventure/cleave; doc/adventures/cleave/friction.md), integrated 26 November
+      friction (adventure/cleave; doc/adventures/cleave/friction.md (archived: docs-compact-2026-12-28)), integrated 26 November
     Status: open (26 Nov)
     How: a Kyr proposal; relates to OR-1200's day and the conversation's beats
     When: M22-beta, Instruments
@@ -356,7 +356,7 @@ Feature: Authoring forms and their lint
       the Doorwarden "keeps the Fire Door… from his desk" on the far side, and the dust of the Room of Three Breaths
       is said from the room past it; authors write words true from either side, or make the way one-way. Wanted: a
       line `from <place>`, or told only at the near (or shut) end. Beside OR-1116 (a way's words as it is crossed) |
-      doc/adventures/the-grand-tour/friction.md 8; doc/adventures/thrume/friction.md F6; checked against main 27
+      doc/adventures/the-grand-tour/friction.md (archived: docs-compact-2026-12-28) 8; doc/adventures/thrume/friction.md (archived: docs-compact-2026-12-28) F6; checked against main 27
       November
     Status: open (27 Nov)
     How: direction
@@ -367,7 +367,7 @@ Feature: Authoring forms and their lint
     Wanted: An observation's words cannot vary with the moment: ObservationText is deliberately no narration language,
       so a place by day and by night, aloft and fallen, is a pair of gated Observes per place. The act's half of the
       ask is built (`Result … when`, `Otherwise … when`: ActionParts); the observation's is not, and is weighed
-      against keeping Observe's text plain | doc/adventures/the-grand-tour/friction.md 6; checked against main 27
+      against keeping Observe's text plain | doc/adventures/the-grand-tour/friction.md (archived: docs-compact-2026-12-28) 6; checked against main 27
       November
     Status: open (27 Nov)
     How: direction
@@ -378,7 +378,7 @@ Feature: Authoring forms and their lint
     Wanted: No counted scene: "this happens n times, and is told when the nth does" (the Warm Wall's hatch, a bucket
       passed four times) is a counter and four rules each with its latch relation, about thirty lines and a class of
       mistakes; wanted a Beat (n of m) inside an Occasion's matters. Beside OR-1334 (an authored question) and OR-1335
-      (situations with parameters) | doc/adventures/the-warm-wall/friction.md 3; checked against main 27 November
+      (situations with parameters) | doc/adventures/the-warm-wall/friction.md (archived: docs-compact-2026-12-28) 3; checked against main 27 November
     Status: open (27 Nov)
     How: direction
     When: M22-beta, Instruments
@@ -388,7 +388,7 @@ Feature: Authoring forms and their lint
     Wanted: A follower who has not joined cannot be put a `travelling` topic: the topic asks travelsWith, not
       following, so Mercy or Imogen, carried along by every move (Journey's followers, built since), still has to join
       for the author's words on the road. Beside OR-1212 (a Rescue as one object) |
-      doc/adventures/the-grand-tour/friction.md 10 (its first half, followers left behind, built); checked against
+      doc/adventures/the-grand-tour/friction.md (archived: docs-compact-2026-12-28) 10 (its first half, followers left behind, built); checked against
       main 27 November
     Status: open (27 Nov)
     How: direction
@@ -868,7 +868,7 @@ Feature: Authoring forms and their lint
   @OR-6209 @P2 @requirement
   Scenario: `kyrie names` offers free surnames
     Wanted: `kyrie names` offers free surnames for an author | split from OR-1217 (register-1201, 1 Dec); its sources:
-      The Cradle Across the Cleave's friction (adventure/cleave; doc/adventures/cleave/friction.md), integrated 26
+      The Cradle Across the Cleave's friction (adventure/cleave; doc/adventures/cleave/friction.md (archived: docs-compact-2026-12-28)), integrated 26
       November
     Status: open (1 Dec, register-1201, split from OR-1217): acceptance, as OR-1217 said it: names suggests surnames
     When: M22-beta, Instruments

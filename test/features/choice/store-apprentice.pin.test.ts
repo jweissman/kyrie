@@ -6,11 +6,11 @@ import { Journey } from '../../../src/session/journey';
 import { RunnerFind } from '../../support/runner-find';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. The corn-store's second cause (the variety study's
-// experiment, doc/architecture/mission-22/variety-study/experiment.md): the same trouble on the notice, but no rat. The
-// merchant's apprentice lets a buyer's men up the drain by night. w5's first town draws it (Flowerkeep, Coldton
-// before OR-8722's Common names, re-pinned on purpose; Caw's chandlery; m1's until keyed draws, MT-14). What is shown
-// first is the swept path; the crux is a night's watch and a word, never a fight; the word chosen is what the house
-// comes to; and left alone, the lad runs, said wherever the company is.
+// experiment, doc/architecture/mission-22/variety-study/experiment.md (archived: docs-compact-2026-12-28)): the same
+// trouble on the notice, but no rat. The merchant's apprentice lets a buyer's men up the drain by night. w5's first
+// town draws it (Flowerkeep, Coldton before OR-8722's Common names, re-pinned on purpose; Caw's chandlery; m1's until
+// keyed draws, MT-14). What is shown first is the swept path; the crux is a night's watch and a word, never a fight;
+// the word chosen is what the house comes to; and left alone, the lad runs, said wherever the company is.
 const job = 'region__s1_u_apprentice_job';
 const all = (s: Said) => [...s.offer.primary, ...s.offer.rest].map(o => o.label);
 const said = (s: Said) => s.scene.lines.join(' ');

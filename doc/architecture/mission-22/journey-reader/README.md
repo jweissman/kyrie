@@ -116,8 +116,10 @@ undertown.kyrt: a template with too few words of its own to be matched safely) a
 
 ## The example
 
-[iscoed-drove/](iscoed-drove/) is `--world iscoed --as human/warrior/Wenna`, 45 steps by the policy. It goes from the
-landing at Porthalen through the drove (customs-house, pens, the Black Rhyne), the Stone Horn's taproom (a recruit,
+The example run, iscoed-drove/, is at a tag now,
+doc/architecture/mission-22/journey-reader/iscoed-drove (archived: docs-compact-2026-12-28); a run is recorded where
+the command names. It is `--world iscoed --as human/warrior/Wenna`, 45 steps by the policy. It goes from the landing
+at Porthalen through the drove (customs-house, pens, the Black Rhyne), the Stone Horn's taproom (a recruit,
 the tally-stick, the Merrowdale notice), the well-post's notices, and Porthalen Hall (hall, library, loggia, garden,
 kitchen), down to the Hall cellar and the first turns of a fight with its rats.
 
@@ -127,10 +129,10 @@ kitchen), down to the Hall cellar and the first turns of a fight with its rats.
   second diction. They are marked in `reader.html`.
 - `replay.json` and `compare.html`/`compare.md` are a **demonstration**. The "after" was played in a throwaway
   worktree with three sentences revised by hand. Those changes are kept in
-  [iscoed-drove/demo-revision.diff](iscoed-drove/demo-revision.diff) and were never landed, so the replay's label
+  its demo-revision.diff and were never landed, so the replay's label
   says "with changes not committed". Three of the 46 steps read otherwise, and three notes are no longer shown. A
   replay under main at the time changed nothing on this route. After the prose revision lands, run
-  `bin/kyrie read replay doc/architecture/mission-22/journey-reader/iscoed-drove` to replace the demonstration with
+  `bin/kyrie read replay <the run's folder>` to replace the demonstration with
   the real before-and-after.
 - The scene view of step 22 ("Ask the steward of the Hall about the old road") was opened in the built page from a
   12 MB checkpoint made in 6 s. The page told the steward's answer word for word as captured. The checkpoint is not

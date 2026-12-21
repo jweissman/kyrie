@@ -5,9 +5,10 @@ import { ModuleWriter } from 'kyr-lang';
 import { PlayerView } from '../src/presentation/player-view';
 import { Played } from './support/played';
 
-// Two things A Parliament of Books needed the engine to say (doc/adventures/parliament-of-books/friction.md): a book
-// that raises a quality outside a level's development (Resolve endow, with levelOf for what it asks of its reader), and
-// a rule that speaks once for each binding it fires for (a roll called, each member answering), not once in all.
+// Two things A Parliament of Books needed the engine to say
+// (doc/adventures/parliament-of-books/friction.md (archived: docs-compact-2026-12-28)): a book that raises a quality
+// outside a level's development (Resolve endow, with levelOf for what it asks of its reader), and a rule that speaks
+// once for each binding it fires for (a roll called, each member answering), not once in all.
 const start = (campaign: string) => PlaySession.start(campaign, 'p', NodeBundleSource.shared);
 const act = async (s: PlaySession, re: RegExp) => {
   const c = PlayerView.choices(s.campaign).find(x => re.test(x.choice.name));

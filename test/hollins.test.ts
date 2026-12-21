@@ -4,10 +4,10 @@ import { KyrLint } from '../src/cli/kyr-lint';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Hollins, home, k } from './support/hollins';
 
-// Behind the Wainscot (doc/adventures/behind-the-wainscot), played by the labels a player sees from the steps in
-// test/fixtures/hollins. The company comes down the moor road into Bootscrape at eight on the first morning (watch 0);
-// the Lady came home three days before and dies on the tenth night, whatever anyone does. Each journey is an ordinary
-// protagonist (a human warrior, the campaign's default) unless it says otherwise.
+// Behind the Wainscot (doc/adventures/behind-the-wainscot (archived: docs-compact-2026-12-28)), played by the labels a
+// player sees from the steps in test/fixtures/hollins. The company comes down the moor road into Bootscrape at eight on
+// the first morning (watch 0); the Lady came home three days before and dies on the tenth night, whatever anyone does.
+// Each journey is an ordinary protagonist (a human warrior, the campaign's default) unless it says otherwise.
 describe('Behind the Wainscot: the endings', () => {
   it('lints clean', async () => {
     const findings = await KyrLint.campaign(home, new NodeBundleSource());

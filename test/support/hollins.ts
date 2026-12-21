@@ -1,8 +1,9 @@
 import { Journey } from '../../src/session/journey';
 import { Kept } from './kept';
 
-// Behind the Wainscot (doc/adventures/behind-the-wainscot), played by the labels a player sees from the steps in
-// test/fixtures/hollins. The company comes down the moor road into Bootscrape at eight on the first morning (watch 0).
+// Behind the Wainscot (doc/adventures/behind-the-wainscot (archived: docs-compact-2026-12-28)), played by the labels a
+// player sees from the steps in test/fixtures/hollins. The company comes down the moor road into Bootscrape at eight on
+// the first morning (watch 0).
 export const home = 'data/campaigns/hollins.campaign.json';
 export const k = (id: string) => `hollins__${id}`;
 

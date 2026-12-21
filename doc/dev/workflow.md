@@ -432,8 +432,15 @@ File a defect at the end of its capability's aspect, with the next id of your id
 one. Never put a `|` inside a cell. A row is `open`, `closed`, `duplicate`, `deferred` or `reference`, and nothing
 else. There is no "partly": close on the proving spec, and split the remainder into a row of its own.
 `test/small/closure-lint` checks that a closure cites specs that exist and answers each clause.
-`bun scripts/register-archive.ts --apply` moves closed rows to the archive. The record is
-[open-register.md](../architecture/open-register.md) and the register archive.
+`bun scripts/register-archive.ts --apply` moves closed rows to the record.
+
+**The record** is [record.md](../architecture/record.md): one line for every row no longer live, sorted by id, `| id |
+what | status | pri | capability |`, its words to twelve and its status as the state word and date with the proof spec
+or where it went. It is an index, not a register: nothing live is filed there, and the closure lint reads a closure
+while it stands in the buglist, never again once it has moved. A row's full text is in git's history at the commit
+before it moved; the rows moved on 28 December, with the record in full (open-register.md) and its archive, are at the
+tag docs-compact-2026-12-28 (`git show docs-compact-2026-12-28:doc/architecture/bugs.md`). The readers read the record
+and the buglist as one (`RegisterTickets.text()`), so a row's state, priority and capability read as they did.
 
 ### The slice and the queue: planning.json
 

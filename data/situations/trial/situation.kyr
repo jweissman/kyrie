@@ -20,14 +20,14 @@ Module trial "A neighbour on trial" {
   }
 
   // The knot (the owner, 19 December, OR-8733; decomposed from A Winter in Carth, data/adventures/winter-in-carth, the
-  // trial of doc/adventures/shapes-2026-11-28.md, and its official on a schedule): the charge is the core, resolved four
-  // ways, each a change the world keeps. His neighbour shamed out of it (once the cord on the evidence is read: she
-  // plaited it, and wanted his ground): she withdraws, and pays his costs. Spoken for before the justice (persuasion,
-  // easier once the keeper of the shrine has vouched for him or the cord is read): acquitted. His fine paid: let go,
-  // his name in the justice's book. The lock-up's bar forced while the justice is away (a roll of brawn each failure
-  // eases): he goes into the night with his family, and the town has an empty house. Left, the justice hears it the
-  // first light after he comes and puts him out of the town.
-  // Written without a Situation block (Incident, Core, Done), as the shape group's other kits (OR-8864).
+  // trial of doc/adventures/shapes-2026-11-28.md (archived: docs-compact-2026-12-28), and its official on a schedule):
+  // the charge is the core, resolved four ways, each a change the world keeps. His neighbour shamed out of it (once the
+  // cord on the evidence is read: she plaited it, and wanted his ground): she withdraws, and pays his costs. Spoken for
+  // before the justice (persuasion, easier once the keeper of the shrine has vouched for him or the cord is read):
+  // acquitted. His fine paid: let go, his name in the justice's book. The lock-up's bar forced while the justice is
+  // away (a roll of brawn each failure eases): he goes into the night with his family, and the town has an empty house.
+  // Left, the justice hears it the first light after he comes and puts him out of the town. Written without a Situation
+  // block (Incident, Core, Done), as the shape group's other kits (OR-8864).
 
   // ── The lock-up, and who is in it ───────────────────────────────────────────────────────────────────────────────
   Place lockup "the lock-up" is room within town at 0, 2 outdoors.

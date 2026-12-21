@@ -1,4 +1,4 @@
-// What integration mended in the Skirl (doc/adventures/skirl/friction.md).
+// What integration mended in the Skirl (doc/adventures/skirl/friction.md (archived: docs-compact-2026-12-28)).
 Module skirl_mended "The Skirl mended at integration" {
   // The wedding goes at dusk on the second day, as it says, not on the first.
   Spec first_dusk "keeps the wedding waiting through the first dusk" seed skirl from arrive {

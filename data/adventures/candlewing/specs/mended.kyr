@@ -1,4 +1,4 @@
-// What integration mended in the Candlewing Road (doc/adventures/candlewing/friction.md).
+// What integration mended in the Candlewing Road (doc/adventures/candlewing/friction.md (archived: docs-compact-2026-12-28)).
 Module candlewing_mended "The Candlewing Road mended at integration" {
   // Talk whose words were all it did teaches what it tells.
   Spec eyes "teaches what its talk tells: the Warden's eyes" seed journey from arrive {

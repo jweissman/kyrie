@@ -1,8 +1,8 @@
 import { Journey } from '../../src/session/journey';
 import { Kept } from './kept';
 
-// Quittance, played by the labels a player sees (doc/adventures/quittance). Every id a module declares is prefixed
-// quittance__ in the world; Q('d_bell_rule') is the world's name for it.
+// Quittance, played by the labels a player sees (doc/adventures/quittance (archived: docs-compact-2026-12-28)). Every
+// id a module declares is prefixed quittance__ in the world; Q('d_bell_rule') is the world's name for it.
 export const campaign = 'data/campaigns/quittance.campaign.json';
 export const Q = (id: string) => `quittance__${id}`;
 export class City {

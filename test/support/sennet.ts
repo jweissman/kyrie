@@ -2,12 +2,12 @@ import { readFileSync } from 'node:fs';
 import { Journey } from '../../src/session/journey';
 import type { CreatureGenerationContext } from '../../src/content';
 
-// The Grand Tour (doc/adventures/the-grand-tour): Sennet in three storeys, seven days, played by the labels a player
-// sees from the steps in test/fixtures/sennet. Steps are the page's own labels, or >sennet__room, which walks the
-// fewest ways there by the ways open now. The company comes down the coast road at eight on the first morning
-// (watch 0); each day begins at watch (day - 1) * 144 from eight, so the Night of Lanterns (the fourth night, from
-// seven) opens at watch 456, and the book closes at nine on the morning after the Door of Doors is opened or
-// Cloudgate comes down, or on the eighth morning (watch 1009).
+// The Grand Tour (doc/adventures/the-grand-tour (archived: docs-compact-2026-12-28)): Sennet in three storeys, seven
+// days, played by the labels a player sees from the steps in test/fixtures/sennet. Steps are the page's own labels, or
+// >sennet__room, which walks the fewest ways there by the ways open now. The company comes down the coast road at eight
+// on the first morning (watch 0); each day begins at watch (day - 1) * 144 from eight, so the Night of Lanterns (the
+// fourth night, from seven) opens at watch 456, and the book closes at nine on the morning after the Door of Doors is
+// opened or Cloudgate comes down, or on the eighth morning (watch 1009).
 export const home = 'data/campaigns/the-grand-tour.campaign.json';
 const fixture = (name: string): Record<string, string[]> =>
   JSON.parse(readFileSync(`test/fixtures/sennet/${name}.json`, 'utf8')) as Record<string, string[]>;

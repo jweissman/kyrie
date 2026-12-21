@@ -631,7 +631,8 @@ If a story needs something Kyr cannot say, do not write a hand-made flag. Look i
 [forms.md](../../packages/kyr-lang/doc/reference/forms.md) first. Then write it as a wanted scenario in the feature
 file of the capability it needs (`doc/features/<aspect>/<capability>.feature`; [registers.md](../architecture/registers.md)).
 An adventure branch writes what its author needed and the engine lacked in `doc/adventures/<id>/friction.md`
-([extending.md](../../packages/kyr-lang/doc/user-guide/introduction/extending.md)).
+([extending.md](../../packages/kyr-lang/doc/user-guide/introduction/extending.md)), which integration carries into the
+registers ([doc/adventures/README.md](../adventures/README.md)); the folders integrated before 28 December are at a tag.
 
 ## Appendix: notes this guide supersedes or contradicts
 

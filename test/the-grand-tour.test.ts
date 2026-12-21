@@ -6,8 +6,8 @@ import { Journey } from '../src/session/journey';
 // The rest of these tests moved into the adventure's own specs (data/adventures/<id>/specs). Those left here are what
 // the spec dialect cannot yet say: a support's own waits, arguments and claims (OR-5873: 1 test).
 
-// The Grand Tour (doc/adventures/the-grand-tour): the principal approaches to the Door of Doors, played by the labels a
-// player sees from the steps in test/fixtures/sennet.
+// The Grand Tour (doc/adventures/the-grand-tour (archived: docs-compact-2026-12-28)): the principal approaches to the
+// Door of Doors, played by the labels a player sees from the steps in test/fixtures/sennet.
 describe('The Grand Tour', () => {
 
   it('shows a dark green ship on the Moon through the opened Door', async () => {

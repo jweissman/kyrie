@@ -1,5 +1,5 @@
-// What integration mended in Rejoinder (doc/adventures/rejoinder/friction.md; the feature file's met scenarios): talk
-// whose words were all it did teaches what it tells, and later play reads it.
+// What integration mended in Rejoinder (doc/adventures/rejoinder/friction.md (archived: docs-compact-2026-12-28); the
+// feature file's met scenarios): talk whose words were all it did teaches what it tells, and later play reads it.
 Module rejoinder_mended "Rejoinder mended at integration" {
   Spec caller_price "teaches what its talk tells: Jessamy names the price of the Caller" seed rejoinder from arrive {
     Play "Into the Last Word", "Ask Jessamy about the Caller".

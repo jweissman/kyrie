@@ -23,9 +23,8 @@ export class DocLinks {
     return files.flatMap(file => [...readFileSync(file, 'utf8').matchAll(/\]\(([^)\s]+)\)/g)]
       .map(m => decodeURI(m[1]!.split('#')[0]!))
       .filter(link => link && !/^[a-z]+:/i.test(link) && !link.startsWith('/') && /^[\w./-]+$/.test(link))
-      .filter(link => !existsSync(normalize(join(dirname(file), link))) && !this.review(file, link)
-        && !this.generated(normalize(join(dirname(file), link)))
-        && !(file.startsWith('doc/architecture/reviews/') && this.generated(link)))
+      .filter(link => !existsSync(normalize(join(dirname(file), link)))
+        && !this.generated(normalize(join(dirname(file), link))))
       .map(link => ({ file, link })));
   }
   // Every path into doc/ that the code cites and finds nothing at: the repository's, or a package's own
@@ -54,11 +53,6 @@ export class DocLinks {
       })
         .map(m => ({ file, link: m[0] }));
     });
-  }
-  // A review made outside the repository and checked in byte for byte (doc/architecture/reviews) may write its paths
-  // from the repository's root: each is found there, or it is broken.
-  private static review(file: string, link: string): boolean {
-    return file.startsWith('doc/architecture/reviews/') && existsSync(link.replace(/#.*$/, ''));
   }
   // A script's own output: a directory it writes, in a place that is there.
   private static output(file: string, link: string): boolean {

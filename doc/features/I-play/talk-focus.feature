@@ -167,7 +167,7 @@ Feature: Conversation held to its focus
     Wanted: Talk that moves its speaker ends the conversation, and its label does not say so: "Ask Varnish to come and
       look at the river wall" sends him to the ladder and the talk is over, which is right, but the player learns it
       only after (the Going Bank's friction). Wanted: such a topic's label, or what follows it, says that the speaker
-      goes | doc/adventures/the-going-bank/friction.md
+      goes | doc/adventures/the-going-bank/friction.md (archived: docs-compact-2026-12-28)
     Status: open (25 Nov)
     When: M22-beta, Game
 

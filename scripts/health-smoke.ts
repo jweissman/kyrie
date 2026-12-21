@@ -1,9 +1,10 @@
 #!/usr/bin/env bun
-// The deployed page's smoke (pages.yml, after each deploy; doc/architecture/rca/2026-11-30-ambiguous-command.md): opens
-// /health (health.html) in Chromium, which plays a short seeded walk live in the browser and says what is true of the
-// build (its commit and stamp, the start, a decision's time, the engine's census), and fails on red: anything the
-// engine caught, pruned or told apart, an error, or no verdict within its time. Nothing leaves the browser: the
-// verdict is read from the page (data-health) and printed here.
+// The deployed page's smoke (pages.yml, after each deploy;
+// doc/architecture/rca/2026-11-30-ambiguous-command.md (archived: docs-compact-2026-12-28)): opens /health
+// (health.html) in Chromium, which plays a short seeded walk live in the browser and says what is true of the build
+// (its commit and stamp, the start, a decision's time, the engine's census), and fails on red: anything the engine
+// caught, pruned or told apart, an error, or no verdict within its time. Nothing leaves the browser: the verdict is
+// read from the page (data-health) and printed here.
 //   bun scripts/health-smoke.ts <url of health.html | path to a built site's health.html> [--timeout ms]
 import { chromium } from 'playwright-core';
 import { resolve } from 'node:path';

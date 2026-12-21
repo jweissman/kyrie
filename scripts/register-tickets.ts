@@ -1,10 +1,10 @@
 #!/usr/bin/env bun
 // The register as tickets and features (the owner, 15 November: register items as specific issues, and a formal
-// feature map from the defects, reports and requests). Reads doc/architecture/open-register.md and its archive
-// (register-archive.md: closed rows proved and read twice, moved out of the way) as one, in both of its table layouts
-// (six cells: id, what, sources, status, priority, home; five: id, what, status, priority, when) and
-// doc/architecture/features.json, and says: how many rows there are by state; each live row's readiness (ready, wants a
-// decision, wants research, unverified); and, by feature, the live defects and the specs that guard it.
+// feature map from the defects, reports and requests). Reads the record (doc/architecture/record.md: one line for every
+// row no longer live, its full text at its tag) and the buglist (doc/architecture/bugs.md) as one, each table by the
+// columns its header names, and doc/architecture/features.json, and says: how many rows there are by state; each live
+// row's readiness (ready, wants a decision, wants research, unverified); and, by feature, the live defects and the
+// specs that guard it.
 //   bun scripts/register-tickets.ts                     the summary, by feature
 //   bun scripts/register-tickets.ts --feature fight     a feature's live rows
 //   bun scripts/register-tickets.ts --touching web/reader/stage/fight-moves.tsx   what a changed file could touch
@@ -31,15 +31,22 @@ interface Map { features: Feature[]; byPrefix: Record<string, string>; textFirst
 export class RegisterTickets {
   static readonly root = join(import.meta.dir, '..');
   static readonly live: State[] = ['open', 'partly', 'deferred', 'unverified', 'other'];
-  // The record (the register and its archive) and the buglist, read as one: each id in only one of them
-  // (test/small/register-archive). The requirements and directions are scenarios of the feature files (every()).
-  static readonly files = ['doc/architecture/open-register.md', 'doc/architecture/register-archive.md',
-    'doc/architecture/bugs.md'];
+  // The record and the buglist, read as one: each id in only one of them (test/small/register-archive). The
+  // requirements and directions are scenarios of the feature files (every()). The record was, until 28 December, the
+  // register in full (open-register.md) and its archive (register-archive.md): read at a revision before then, as
+  // they were (archived: docs-compact-2026-12-28).
+  static readonly record = 'doc/architecture/record.md';
   static readonly bugs = 'doc/architecture/bugs.md';
-  // Both files' text, now or at a revision (where the archive may not yet be).
+  static readonly files = [this.record, this.bugs];
+  static readonly legacy = ['open-register', 'register-archive'].map(f => `doc/architecture/${f}.md`);
+  static readonly history = [...this.legacy, ...this.files];
+  // The files' text, now or at a revision (where the buglist or the record may not yet be).
   static text(revision?: string): string {
-    return this.files.map(f => revision ? this.shown(revision, f) : existsSync(join(this.root, f))
-      ? readFileSync(join(this.root, f), 'utf8') : '').join('\n\n');
+    return (revision ? this.history : this.files).map(f => revision ? this.shown(revision, f)
+      : this.read(f)).join('\n\n');
+  }
+  static read(file: string): string {
+    return existsSync(join(this.root, file)) ? readFileSync(join(this.root, file), 'utf8') : '';
   }
   private static shown(revision: string, file: string): string {
     try {
@@ -52,7 +59,7 @@ export class RegisterTickets {
   // A status read by its first words: "**fixed (15 Nov):** … Open: …" is closed, loosely, the rest still said.
   static state(status: string): { state: State; loose: boolean } {
     const lead = status.toLowerCase().replaceAll('*', '').trim(), rest = lead.slice(20);
-    const state: State = /^duplicate/.test(lead) ? 'duplicate'
+    const state: State = /^duplicate/.test(lead) ? 'duplicate' : /^reference\b/.test(lead) ? 'reference'
       : /^(fixed|done|mended|found and mended|met\b|closed|decided|not reproduced|superseded|dropped|bankrupt)/
         .test(lead) ? 'closed'
         : /^(partly|partial|in part|improved)/.test(lead) ? 'partly'

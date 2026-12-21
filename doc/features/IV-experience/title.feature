@@ -270,7 +270,7 @@ Feature: The title and Play
       first find, key repeat sending three commands, is IG-17
     Status: open (19 Nov, re-checked)
     How: no evaluation of the whole as one experience at desktop and tablet, by keys, touch and reduced motion, is
-      recorded after the interaction research's first find (IG-17); mission-22/recordings/s1-3-opening.md covers the
+      recorded after the interaction research's first find (IG-17); doc/architecture/mission-22/recordings/s1-3-opening.md (archived: docs-compact-2026-12-28) covers the
       opening by keys and touch only, without reduced motion. Wants the lead's browser lane or the owner's eye
     When: M21, aesthetic
 

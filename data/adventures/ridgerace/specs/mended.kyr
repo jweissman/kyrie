@@ -1,4 +1,4 @@
-// What integration mended in the Ridge Race (doc/adventures/ridgerace/friction.md).
+// What integration mended in the Ridge Race (doc/adventures/ridgerace/friction.md (archived: docs-compact-2026-12-28)).
 Module ridgerace_mended "The Ridge Race mended at integration" {
   // A runner who took the street and a Fenn who won held at once: the Pedestrian is told over Six.
   Spec pedestrian "tells the Pedestrian over Six, not both" seed ridgerace from arrive, enter, scout, backToGable, flag {

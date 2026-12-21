@@ -3,9 +3,9 @@ import { Journey } from '../src/session/journey';
 import { Countries } from '../src/world/countries';
 import { ProvincePlay } from './support/province-play';
 
-// Behind the Wainscot in a generated world (doc/adventures/behind-the-wainscot), a province of its first country
-// (Gate B: one country, every adventure in it): an ordinary wanderer hears of Hollins from whoever keeps travellers in
-// a town of the country, and walks the moor road down into Bootscrape.
+// Behind the Wainscot in a generated world (doc/adventures/behind-the-wainscot (archived: docs-compact-2026-12-28)), a
+// province of its first country (Gate B: one country, every adventure in it): an ordinary wanderer hears of Hollins
+// from whoever keeps travellers in a town of the country, and walks the moor road down into Bootscrape.
 describe('Behind the Wainscot in the world', () => {
   it('is a province of every first country, its way in on the country\'s own land', () => {
     expect(Countries.provinces.some(c => c.id === 'hollins')).toBe(true);

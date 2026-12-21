@@ -12,5 +12,5 @@ Feature: Things holding things, with limits of room, weight and reach
       (asks/2026-12-21-archaeology.md, G02).
     Status: open (29 Nov)
     Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was OPR-07
-      (doc/architecture/register-archive.md)
+      (doc/architecture/record.md)
     When: re-heard, 29 Nov

@@ -1,11 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { Journey } from '../../src/session/journey';
 
-// A Winter in Carth (doc/adventures/a-winter-in-carth), played by the labels a player sees from the steps in
-// test/fixtures/gaunt. The campaign starts at the Penitent's Cross at eight in the morning on watch 0, the Saturday
-// before the Fast. Shrove Monday begins at six on watch 132; Fastens' Eve's licence runs from seven on the third
-// evening (watch 330) to the Fast rung in at midnight (watch 360); the Consistory sits at noon on Ash Day (watch 456)
-// and rises at two (468); the Gate of Ash is opened at dusk (480 to 492); the book closes at six (watch 492).
+// A Winter in Carth (doc/adventures/a-winter-in-carth (archived: docs-compact-2026-12-28)), played by the labels a
+// player sees from the steps in test/fixtures/gaunt. The campaign starts at the Penitent's Cross at eight in the
+// morning on watch 0, the Saturday before the Fast. Shrove Monday begins at six on watch 132; Fastens' Eve's licence
+// runs from seven on the third evening (watch 330) to the Fast rung in at midnight (watch 360); the Consistory sits at
+// noon on Ash Day (watch 456) and rises at two (468); the Gate of Ash is opened at dusk (480 to 492); the book closes
+// at six (watch 492).
 export const alone = 'data/campaigns/a-winter-in-carth.campaign.json';
 export const build = (name: string) => `data/adventures/winter-in-carth/specs/${name}.campaign.json`;
 export const phases = (name: string): Record<string, string[]> => {

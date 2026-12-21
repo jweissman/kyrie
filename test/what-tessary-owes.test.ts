@@ -9,10 +9,10 @@ import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { ProvincePlay } from './support/province-play';
 
-// What Tessary Owes (doc/adventures/what-tessary-owes): each journey plays by the labels a player sees, from the
-// steps in test/fixtures/tessary, and checks what the world did. The standalone campaign starts at eight in the
-// morning on watch 0; the first night's spring ebb is watch 108, the eighth's 1116, the Board sits 1884 to 1908, the
-// note falls due at 2124 and the morning after is 2154.
+// What Tessary Owes (doc/adventures/what-tessary-owes (archived: docs-compact-2026-12-28)): each journey plays by the
+// labels a player sees, from the steps in test/fixtures/tessary, and checks what the world did. The standalone campaign
+// starts at eight in the morning on watch 0; the first night's spring ebb is watch 108, the eighth's 1116, the Board
+// sits 1884 to 1908, the note falls due at 2124 and the morning after is 2154.
 const campaign = 'data/campaigns/what-tessary-owes.campaign.json';
 const steps = (name: string): string[] => {
   const phases = JSON.parse(readFileSync(`test/fixtures/tessary/${name}.json`, 'utf8')) as Record<string, string[]> | string[];

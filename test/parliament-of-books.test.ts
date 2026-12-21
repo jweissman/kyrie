@@ -6,8 +6,9 @@ import { PlaceShelter } from '../src/campaign/place-shelter';
 // The rest of these tests moved into the adventure's own specs (data/adventures/<id>/specs). Those left here are what
 // the spec dialect cannot yet say: a support's own waits, arguments and claims (OR-5873: 5 tests).
 
-// A Parliament of Books, played by the labels a player sees (doc/adventures/parliament-of-books). Calamy, a city of
-// paper; its books waking; nine days to the Kindling. Each journey is one way through it, from the causeway.
+// A Parliament of Books, played by the labels a player sees
+// (doc/adventures/parliament-of-books (archived: docs-compact-2026-12-28)). Calamy, a city of paper; its books waking;
+// nine days to the Kindling. Each journey is one way through it, from the causeway.
 const reached = (j: Journey) => j.campaign.world.related('reached').map(r => r.args[0]);
 const sealed = (j: Journey) => j.campaign.world.related(C('sealed')).map(r => r.args[0]).sort();
 // Waits to a watch; an ending that closes the book mid-wait ends the journey there.

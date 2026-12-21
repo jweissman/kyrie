@@ -2,11 +2,11 @@ import { readFileSync } from 'node:fs';
 import { Journey } from '../../src/session/journey';
 import type { CreatureGenerationContext } from '../../src/content';
 
-// The Liberty of the Ice (doc/adventures/liberty-of-the-ice): each journey plays by the labels a player sees, from the
-// steps in test/fixtures/pellam, and checks what the world did. The company comes down the North Road at eight in the
-// morning on watch 0. Pellam's days turn at dawn: the second day begins at watch 132, the third at 276; the Landing
-// opens at watch 324 (two on the third day), the ice goes out at 378 (eleven that night), and the morning after, when
-// the book closes, is watch 420.
+// The Liberty of the Ice (doc/adventures/liberty-of-the-ice (archived: docs-compact-2026-12-28)): each journey plays by
+// the labels a player sees, from the steps in test/fixtures/pellam, and checks what the world did. The company comes
+// down the North Road at eight in the morning on watch 0. Pellam's days turn at dawn: the second day begins at watch
+// 132, the third at 276; the Landing opens at watch 324 (two on the third day), the ice goes out at 378 (eleven that
+// night), and the morning after, when the book closes, is watch 420.
 export const home = 'data/campaigns/the-liberty-of-the-ice.campaign.json';
 export const build = (name: string) => `test/fixtures/pellam/${name}.campaign.json`;
 const fixture = (name: string): Record<string, string[]> =>

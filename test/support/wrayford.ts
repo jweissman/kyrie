@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { Journey } from '../../src/session/journey';
 
-// The Third Night (doc/adventures/the-third-night): each journey plays by the labels a player sees, from the steps in
-// test/fixtures/wrayford, and checks what the world did.
+// The Third Night (doc/adventures/the-third-night (archived: docs-compact-2026-12-28)): each journey plays by the
+// labels a player sees, from the steps in test/fixtures/wrayford, and checks what the world did.
 export const home = 'data/campaigns/the-third-night.campaign.json';
 export const build = (name: string) => `test/fixtures/wrayford/${name}.campaign.json`;
 const fixture = (name: string): Record<string, string[]> =>

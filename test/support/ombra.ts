@@ -2,9 +2,10 @@ import type { Journey } from '../../src/session/journey';
 import { Kept } from './kept';
 import type { CreatureGenerationContext } from '../../src/content';
 
-// The Book of Faces (doc/adventures/the-book-of-faces): Ombra, nine days to the Drawing, played by the labels a player
-// sees. The company comes to the end of the delta road at eight on the first morning (watch 0); day n begins at watch
-// (n - 1) * 144 from eight. Dusk's Bare Hours begin at eight in the evening (watch 72 of the day).
+// The Book of Faces (doc/adventures/the-book-of-faces (archived: docs-compact-2026-12-28)): Ombra, nine days to the
+// Drawing, played by the labels a player sees. The company comes to the end of the delta road at eight on the first
+// morning (watch 0); day n begins at watch (n - 1) * 144 from eight. Dusk's Bare Hours begin at eight in the evening
+// (watch 72 of the day).
 export const home = 'data/campaigns/the-book-of-faces.campaign.json';
 const shared = new Set(['party', 'state', 'at', 'knows', 'travelsWith', 'following', 'asleep', 'reached', 'tolerates', 'able',
   'believes', 'conviction', 'quantity', 'gold', 'willing', 'carries', 'heardOf', 'promiseKept', 'promiseBroken', 'dead']);

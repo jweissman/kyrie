@@ -9,15 +9,16 @@ import { Glanced } from './glanced';
 import { Played } from './played';
 
 // The hard scan: no reachable act throws (the owner, 30 November: "a hard CI scan, in some phase, that no world
-// contains an action that would throw"; doc/architecture/rca/2026-11-30-ambiguous-command.md). In a kept world
-// installed whole, the company is stood in every place, holding one of every thing the world's acts need
-// (`needing a or b`: needs and needsInto) and a warrior's own means (brawn); at each place the acts on offer are
-// presented as the page presents them (the rows, the screen); each distinct act (by its schema) is then performed
-// once, from the first place it is offered, and undone, and the screen after it presented too. Found: any collision
-// (two offers of one public id, ActionPresentation.apart), any offer pruned (PlayCensus.row), any throw in presenting
-// or performing. What it cannot make (another calling's means, a story advanced, a sequence of acts) is the RCA's.
-// And an act that engages the company in an occasion (a hand of cards, a riddle put: OR-6160) is read as the question
-// stands after it: a row that does nothing when taken, or a move of the occasion not among the four, is idle.
+// contains an action that would throw";
+// doc/architecture/rca/2026-11-30-ambiguous-command.md (archived: docs-compact-2026-12-28)). In a kept world installed
+// whole, the company is stood in every place, holding one of every thing the world's acts need (`needing a or b`: needs
+// and needsInto) and a warrior's own means (brawn); at each place the acts on offer are presented as the page presents
+// them (the rows, the screen); each distinct act (by its schema) is then performed once, from the first place it is
+// offered, and undone, and the screen after it presented too. Found: any collision (two offers of one public id,
+// ActionPresentation.apart), any offer pruned (PlayCensus.row), any throw in presenting or performing. What it cannot
+// make (another calling's means, a story advanced, a sequence of acts) is the RCA's. And an act that engages the
+// company in an occasion (a hand of cards, a riddle put: OR-6160) is read as the question stands after it: a row that
+// does nothing when taken, or a move of the occasion not among the four, is idle.
 export interface ScanFound { kind: 'collided' | 'pruned' | 'thrown' | 'idle'; at: string; act?: string; said: string }
 export interface Scanned { found: ScanFound[]; places: number; offered: number; performed: number; means: string[];
   // The slowest acts performed, for the scan's own time (not a finding).

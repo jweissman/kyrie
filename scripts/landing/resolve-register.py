@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Resolve a rebase's conflicts in the register's files, three-way by row id against the merge base: a row takes the
 # side that changed it from the base (both changed: the commit being applied); rows only one side has are kept.
-#   open-register.md: by table row; register-kinds.json: semantically (written as json.dumps indent 1, its own form);
+#   record.md (one line a row): by table row; register-kinds.json: semantically (json.dumps indent 1, its own form);
 #   features.json and registers-migration.json: their conflicted "ID": "value" pairs; bugs.md by table row, as the
 #   register; a feature file (doc/features/*.feature): both sides' scenarios, ours first. Exit 2 if any is unresolved.
 import json, re, subprocess, sys

@@ -29,7 +29,7 @@ Feature: Lore, history and the codex
       region's tradition (the report's first immediate action)
     Status: open (29 Nov)
     Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was WB-07
-      (doc/architecture/register-archive.md)
+      (doc/architecture/record.md)
     When: re-heard, 29 Nov
 
   @OR-7170 @P2 @requirement

@@ -6,7 +6,8 @@ import type { CreatureGenerationContext } from '../src/content';
 // the spec dialect cannot yet say: a support's own waits, arguments and claims (OR-5873: 1 test).
 
 // Who the protagonist is changes what they can do in Calamy and before the Parliament: not a number on a roll, but
-// another way through (doc/adventures/parliament-of-books, the build matrix). Each journey is one person, alone.
+// another way through (doc/adventures/parliament-of-books (archived: docs-compact-2026-12-28), the build matrix). Each
+// journey is one person, alone.
 const one = (classId: string, backgroundId: string, level = 1, raceId = 'human'): CreatureGenerationContext[] =>
   [{ name: 'Sam', raceId, classId, backgroundId, level } as CreatureGenerationContext];
 

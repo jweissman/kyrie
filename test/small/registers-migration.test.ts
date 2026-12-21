@@ -9,7 +9,8 @@ import { RegisterTickets } from '../../scripts/register-tickets';
 // The register moved into the two registers (the owner, 29 November: "declare bankruptcy on our current story
 // list"; doc/architecture/registers.md). No row is lost: every id the migration moved is a row of the buglist or the
 // record, or a scenario of a feature file; the buglist took every live defect the record held, and holds defects
-// only; a bankrupt row is closed in the archive with its reason; and the record holds no live row, so that a row
+// only; a bankrupt row is closed in the record, dated (its reason in its full text, at docs-compact-2026-12-28 for
+// the batch of 29 November); and the record holds no live row, so that a row
 // filed there since fails here, naming the migration that moves it (`bun scripts/features.ts migrate --apply`).
 const root = RegisterTickets.root;
 const manifest = MigrationManifest.read(readFileSync(join(root, FeatureMigration.manifest), 'utf8'));
@@ -34,14 +35,14 @@ describe('the registers\' migration', () => {
     expect(bugs.filter(r => RegisterKinds.kind(r.id, kinds) !== 'defect').map(r => r.id)).toEqual([]);
     expect(bugs.filter(r => !r.capability).map(r => r.id)).toEqual([]);
   });
-  it('closes each bankrupt row in the archive with its reason, never silently', () => {
+  it('closes each bankrupt row in the record, dated, never silently', () => {
     const out = Object.entries(manifest.moved).filter(([, to]) => to === 'bankrupt').map(([id]) => all.get(id)!);
-    expect(out.filter(r => r.state !== 'closed' || !/^bankrupt \(\d+ \w+\): .+\. Was: /.test(r.status))
+    expect(out.filter(r => r.state !== 'closed' || !/^bankrupt \(\d+ \w+\)/.test(r.status))
       .map(r => r.id)).toEqual([]);
     expect(out.filter(r => RegisterKinds.kind(r.id) === 'defect').map(r => r.id)).toEqual([]);
   });
   it('leaves no live row in the record: a row filed there since is moved by the migration', () => {
-    const record = RegisterTickets.rows(readFileSync(join(root, RegisterTickets.files[0]!), 'utf8'));
+    const record = RegisterTickets.rows(readFileSync(join(root, RegisterTickets.record), 'utf8'));
     expect(record.filter(r => RegisterTickets.live.includes(r.state)).map(r => r.id)).toEqual([]);
     expect(FeatureMigration.plan()).toEqual([]);
   });

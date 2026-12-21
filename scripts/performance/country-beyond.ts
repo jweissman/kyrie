@@ -1,10 +1,10 @@
 #!/usr/bin/env bun
-// How often the reference lives and the walks cross a march (the owner, 1 December: "crossing to the country beyond
-// is an artifact of when stories were separate countries … understand whether the country beyond is needed at all";
-// doc/architecture/perf/country-beyond-1201.md). Measures, changes nothing: the world gate's own walkers are run as
-// they run (the census walks, the leads' forty first hours, the five-expedition lives), every life they begin caught
-// as it is begun, and each read after: the march-stones it stood at, the countries beyond it had drawn, the provinces
-// it entered, and how far into the life it first stood at a march-stone.
+// How often the reference lives and the walks cross a march (the owner, 1 December: "crossing to the country beyond is
+// an artifact of when stories were separate countries … understand whether the country beyond is needed at all";
+// doc/architecture/perf/country-beyond-1201.md). Measures, changes nothing: the
+// world gate's own walkers are run as they run (the census walks, the leads' forty first hours, the five-expedition
+// lives), every life they begin caught as it is begun, and each read after: the march-stones it stood at, the countries
+// beyond it had drawn, the provinces it entered, and how far into the life it first stood at a march-stone.
 //   bun scripts/performance/country-beyond.ts [walks,leads,lives]
 import { PlayTool } from '../../src/cli/play-tool';
 import type { PlaySession } from '../../src/session/play-session';

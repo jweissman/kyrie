@@ -1,4 +1,4 @@
-// What integration mended in Act Three at Lowlight (doc/adventures/lowlight/friction.md).
+// What integration mended in Act Three at Lowlight (doc/adventures/lowlight/friction.md (archived: docs-compact-2026-12-28)).
 Module lowlight_mended "Act Three at Lowlight mended at integration" {
   // Telling Marde that Holin lives had changed nothing but its own row: it opens her about the rope.
   Spec told "opens Marde about the rope when she is told Holin lives" seed lowlight from toSea, morwyHolin {

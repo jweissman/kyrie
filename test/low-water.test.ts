@@ -6,8 +6,9 @@ import { PlaySession } from '../src/session/play-session';
 // The rest of these tests moved into the adventure's own specs (data/adventures/<id>/specs). Those left here are what
 // the spec dialect cannot yet say: a support's own waits, arguments and claims (OR-5873: 12 tests).
 
-// Low Water, played by the labels a player sees (doc/adventures/low-water). Ammerlin's Mere is falling; the company is
-// the Office's Independent Assessor. Each journey is one way the six days to the Hearing can go, from the Rim.
+// Low Water, played by the labels a player sees (doc/adventures/low-water (archived: docs-compact-2026-12-28)).
+// Ammerlin's Mere is falling; the company is the Office's Independent Assessor. Each journey is one way the six days to
+// the Hearing can go, from the Rim.
 describe('Low Water', () => {
   it('finds the forty ells, the Short Hymn and the keeper\'s book, and puts them together', async () => {
     const j = await Bowl.start();

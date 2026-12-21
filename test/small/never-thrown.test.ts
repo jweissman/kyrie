@@ -10,11 +10,12 @@ import { RuleWords } from '../../src/narrative/rule-words';
 import type { Frame } from '../../src/creation/protocol';
 import type { PlaySession } from '../../src/session/play-session';
 
-// Never a raw error on the page (the owner, 30 November: a sev-0, "Ambiguous public command", thrown to the page at
-// the portal stone's counterweight, a hard lock; doc/architecture/rca/2026-11-30-ambiguous-command.md). An engine error
-// thrown in the midst of an act is caught at each client's boundary: the act refused, committing nothing, the frame
-// the world's as it was with the refusal in the world's words, and the game played on. The painted page and the
-// Spectrum are one host's (EngineGuard, in the worker); the terminal and the runner are their own.
+// Never a raw error on the page (the owner, 30 November: a sev-0, "Ambiguous public command", thrown to the page at the
+// portal stone's counterweight, a hard lock;
+// doc/architecture/rca/2026-11-30-ambiguous-command.md (archived: docs-compact-2026-12-28)). An engine error thrown in
+// the midst of an act is caught at each client's boundary: the act refused, committing nothing, the frame the world's
+// as it was with the refusal in the world's words, and the game played on. The painted page and the Spectrum are one
+// host's (EngineGuard, in the worker); the terminal and the runner are their own.
 const yard = `
   Place yard "the yard" is room at 0, 0 outdoors.
   Place byre "the byre" is room at 1, 0 indoors.

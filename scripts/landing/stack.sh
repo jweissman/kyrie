@@ -13,8 +13,8 @@ for c in "$@"; do
   if git -c "$features_driver" cherry-pick "$c" > /dev/null 2>&1; then continue; fi
   files=$(git diff --name-only --diff-filter=U)
   [ -z "$files" ] && { git cherry-pick --skip > /dev/null 2>&1; echo "skip (empty) $c"; continue; }
-  reg=$(echo "$files" | grep -E "open-register.md|bugs.md|\.feature$|registers-migration.json|features.json|register-kinds.json|test/timings.json")
-  other=$(echo "$files" | grep -vE "open-register.md|bugs.md|\.feature$|registers-migration.json|feature-census.json|features.json|register-kinds.json|test/timings.json|feature-map.md|feature-map.json|bundles.generated.json|mission-22/planning.json|test/fixtures/traces/.*\.transcript\.json|^test/traces\.test\.ts$")
+  reg=$(echo "$files" | grep -E "record.md|bugs.md|\.feature$|registers-migration.json|features.json|register-kinds.json|test/timings.json")
+  other=$(echo "$files" | grep -vE "record.md|bugs.md|\.feature$|registers-migration.json|feature-census.json|features.json|register-kinds.json|test/timings.json|feature-map.md|feature-map.json|bundles.generated.json|mission-22/planning.json|test/fixtures/traces/.*\.transcript\.json|^test/traces\.test\.ts$")
   [ -n "$other" ] && { echo "STOP at $c: $other"; exit 2; }
   [ -z "$reg" ] || python3 "$L/resolve-register.py" $reg || { echo "STOP register at $c"; exit 2; }
   if echo "$files" | grep -qx doc/architecture/features.json; then

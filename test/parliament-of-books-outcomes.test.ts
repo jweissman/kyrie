@@ -4,7 +4,7 @@ import type { Journey } from '../src/session/journey';
 import type { CreatureGenerationContext } from '../src/content';
 
 // The settlements the Parliament of the Bound can come to, each by the members it moved and the city's part at the
-// fire (doc/adventures/parliament-of-books, 06: the council and its outcomes).
+// fire (doc/adventures/parliament-of-books (archived: docs-compact-2026-12-28), 06: the council and its outcomes).
 const reached = (j: Journey) => j.campaign.world.related('reached').map(r => r.args[0]);
 const sealed = (j: Journey) => j.campaign.world.related(C('sealed')).map(r => r.args[0]).sort();
 const until = async (j: Journey, watch: number) => { try { await j.play(`=${watch}`); } catch (e) {

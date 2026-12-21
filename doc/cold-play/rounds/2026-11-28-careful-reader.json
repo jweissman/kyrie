@@ -58,7 +58,6 @@
   ],
   "evidence": [
     "doc/cold-play/rounds/2026-11-28-careful-reader/out.jsonl",
-    "doc/cold-play/rounds/2026-11-28-careful-reader/lines.txt",
-    "doc/cold-play/rounds/2026-11-28-careful-reader/report.md"
+    "doc/cold-play/rounds/2026-11-28-careful-reader/lines.txt"
   ]
 }

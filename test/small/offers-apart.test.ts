@@ -4,12 +4,12 @@ import { PlayCensus } from '../../src/presentation/play-census';
 import type { Operator } from 'kyr-lang';
 
 // The class of the sev-0 of 30 November cannot recur as a lock (OR-4701; its RCA,
-// doc/architecture/rca/2026-11-30-ambiguous-command.md): its pair was not reproduced (no seed, calling or country tried
-// offers two acts of one public id), so what is proved is the class. Over every shape of offers that meet one public
-// id, drawn at random by a seeded rule, the menu is never thrown, every id it offers is its own, every act of other
-// words is offered, and every pair is counted for the census and /health: other acts as collided, and one act grounded
-// twice (the same words and bindings, the shape the lead read the owner's pair as) as twinned, which the census had not
-// counted, so that no scan, walk or /health could have seen it.
+// doc/architecture/rca/2026-11-30-ambiguous-command.md (archived: docs-compact-2026-12-28)): its pair was not
+// reproduced (no seed, calling or country tried offers two acts of one public id), so what is proved is the class. Over
+// every shape of offers that meet one public id, drawn at random by a seeded rule, the menu is never thrown, every id
+// it offers is its own, every act of other words is offered, and every pair is counted for the census and /health:
+// other acts as collided, and one act grounded twice (the same words and bindings, the shape the lead read the owner's
+// pair as) as twinned, which the census had not counted, so that no scan, walk or /health could have seen it.
 const schema = { id: 'change_thing', schema: undefined, name: '{how}',
   parameters: [{ name: 'actor', type: 'group' }, { name: 'how', type: 'change' }, { name: 'thing', type: 'entity' }] };
 let seed = 4701;

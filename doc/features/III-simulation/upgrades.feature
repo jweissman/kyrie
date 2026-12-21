@@ -19,5 +19,5 @@ Feature: Things improved, changed, enchanted, grafted or combined, keeping who t
       a version of a thing, not a separate thing, keeping each version's own effects where they differ
     Status: open (29 Nov)
     Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was OR-157
-      (doc/architecture/register-archive.md)
+      (doc/architecture/record.md)
     When: re-heard, 29 Nov

@@ -273,7 +273,7 @@ Feature: Architecture and layers
     Wanted: Generated typed vocabulary (split from MT-25, whose Stage 0 closed 25 Nov): TypeScript still reads facts
       by string (849 direct reads of shared-rule relations when filed); wanted, the relations and measures a module
       declares generated as typed accessors, so that a misspelled or undeclared read fails at compile time, not only
-      in a spec that happens to make it | MT-25 (doc/architecture/reviews/architectural-review-2026-11-20.md, Finding
+      in a spec that happens to make it | MT-25 (doc/architecture/reviews/architectural-review-2026-11-20.md (archived: docs-compact-2026-12-28), Finding
       D); doc/architecture/defects-by-cause-2026-11-25.md (archived: docs-prune-2026-12-28) §4
     Status: open (25 Nov)
     How: the ordered-signature proof slice is closed on `test/small/kyr-symbol-table.test.ts` and
@@ -624,7 +624,7 @@ Feature: Architecture and layers
       scales
     Status: open (29 Nov)
     Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was MT-29
-      (doc/architecture/register-archive.md)
+      (doc/architecture/record.md)
     When: re-heard, 29 Nov
 
   @OR-7212 @P2 @requirement
