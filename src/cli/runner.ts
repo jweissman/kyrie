@@ -228,7 +228,7 @@ export class Runner {
     return page ? { page } : {};
   }
   // A row by its id, by what it does, or by the id an older build kept it by (its place among its siblings: ChoiceIds).
-  private static row<T extends { id: string; does?: string }>(all: T[], id: string): T | undefined {
+  static row<T extends { id: string; does?: string }>(all: T[], id: string): T | undefined {
     const kept = all.find(x => x.id === id) ?? all.find(x => x.does === id);
     if (kept) { return kept; }
     const now = ChoiceIds.resolve(id, all.map(x => x.id));
