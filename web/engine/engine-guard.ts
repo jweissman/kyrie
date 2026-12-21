@@ -6,6 +6,7 @@ import { BuildStamp } from '../../src/session/build-stamp';
 import { Oracle, type OracleDecision, type OracleReport } from '../../src/presentation/oracle';
 import { FlightMarks } from './flight-marks';
 
+interface FirstAnswer { sent?: number; timing?: Frame['timing'] }
 export interface EngineHealth { commit: string; stamp: string; counts: typeof PlayCensus.counts; last: Caught[] }
 
 // Never thrown to the page (the owner, 30 November; doc/architecture/rca/2026-11-30-ambiguous-command.md): the host
@@ -25,42 +26,53 @@ export class EngineGuard extends EngineHost {
   // When the first frame went out during the act under way: a fight's opening answers the act, while the request
   // itself stays open until the fight is over, so an attack's time had been the whole fight, the player's thinking
   // included (OR-9214: the crystal ball's "6576 ms attack", the engine's part under 150 ms).
-  // The times of the frames lately sent, each request's answer the first of them after it began (requests overlap: a
-  // fight's blows are asked while the act that opened it is still under way).
-  private readonly frames: number[];
+  // Keep the first answer with its pending request. A long fight can outlive
+  // any window of recent frames. Only the timestamp and timing fields are retained.
+  private readonly pending: Set<FirstAnswer>;
   constructor(post: ConstructorParameters<typeof EngineHost>[0]) {
-    const frames: number[] = [];
-    super(m => { if (m.kind === 'frame') { frames.push(performance.now()); if (frames.length > 64) { frames.shift(); } } post(m); });
-    this.frames = frames;
+    const pending = new Set<FirstAnswer>();
+    super(m => {
+      if (m.kind === 'frame' && pending.size) {
+        const sent = performance.now();
+        for (const answer of pending) { answer.sent = sent; answer.timing = m.frame.timing; }
+        pending.clear();
+      }
+      post(m);
+    });
+    this.pending = pending;
   }
   override async handle(request: Request): Promise<unknown> {
     if (request.kind === 'health') { return EngineGuard.health(); }
     // The oracle's report with the start's and the decisions' times this host has seen (OR-1151, the crystal ball).
     if (request.kind === 'about') { return Oracle.timings(await super.handle(request) as OracleReport, this.timings); }
     if (request.kind === 'record') { return this.played ? Oracle.record(this.played) : null; }
-    const game = this.game, began = performance.now();
+    const start = EngineGuard.starts.has(request.kind), decided = EngineGuard.acts.has(request.kind);
+    if (!start && !decided) { return super.handle(request); }
+    const game = this.game, began = performance.now(), answer: FirstAnswer = {};
+    this.pending.add(answer);
     try {
-      const done = await super.handle(request), framed = this.frames.find(at => at >= began);
-      // An act answered by a frame before its request ends (a fight opened) is timed to that frame.
-      const took = (framed ?? performance.now()) - began;
-      if (EngineGuard.starts.has(request.kind)) { this.timings.start = took; this.timings.decisions.length = 0; }
-      const decided = EngineGuard.acts.has(request.kind);
-      if (decided) { this.timings.decisions.push(EngineGuard.decision(request, done, took)); }
+      const done = await super.handle(request);
+      const took = (answer.sent ?? performance.now()) - began;
+      if (start) { this.timings.start = took; this.timings.decisions.length = 0; }
+      if (decided && game === this.game) {
+        // Never attach the closing frame's costs to a fight's opening.
+        const timing = answer.sent === undefined ? (done as Partial<Frame> | undefined)?.timing : answer.timing;
+        this.timings.decisions.push(EngineGuard.decision(request, timing, took));
+      }
       return done;
     } catch (error) {
       const message = error instanceof Error ? error.message : '';
-      if (!EngineGuard.acts.has(request.kind) || !this.played || game !== this.game
+      if (!decided || !this.played || game !== this.game
         || EngineGuard.protocol.has(message)) { throw error; }
       return this.refused(error, 'command' in request ? request.command
         : `travel:${(request as { destination?: string }).destination ?? ''}`);
-    }
+    } finally { this.pending.delete(answer); }
   }
   // The frame built, its projection marked for the flight recorder (OR-9661).
   protected override settled(): Frame { return FlightMarks.projected(() => super.settled()); }
   // A decision as the crystal ball tells it: its act and its frame's parts (Frame.timing).
-  private static decision(request: Request, done: unknown, ms: number): OracleDecision {
+  private static decision(request: Request, timing: Frame['timing'], ms: number): OracleDecision {
     const act = 'command' in request ? request.command : `travel:${(request as { destination?: string }).destination ?? ''}`;
-    const timing = (done as Partial<Frame> | undefined)?.timing as Record<string, number> | undefined;
     return { ms, act, ...timing ? { parts: Object.fromEntries(Object.entries(timing)
       .filter(([, v]) => typeof v === 'number').map(([k, v]) => [k, Math.round(v)])) } : {} };
   }
