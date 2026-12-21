@@ -7,6 +7,13 @@ import { readFileSync } from 'node:fs';
 const read = (path: string) => readFileSync(path, 'utf8');
 
 describe('the landing scripts bootstrap their generated files', () => {
+  test('serializes access to the fixed gate checkout before even clearing it', () => {
+    const gate = read('scripts/landing/gate.sh');
+    const lock = gate.indexOf('flock 7 || exit 9');
+    expect(gate).toContain('exec 7>"$W/gate.lock" || exit 9');
+    expect(lock).toBeGreaterThan(gate.indexOf('exec 7>'));
+    expect(lock).toBeLessThan(gate.indexOf('worktree remove'));
+  });
   test('worktree.sh runs the bootstrap after bun install', () => {
     const text = read('scripts/machine/worktree.sh');
     expect(text.indexOf('bootstrap-artifacts.sh')).toBeGreaterThan(text.indexOf('bun install'));
