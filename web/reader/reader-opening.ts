@@ -35,7 +35,7 @@ export class ReaderOpening {
       if (!asked && FirstChoice.continues(kept)) { return; }
       if (query.get('world')) { await this.pick('world', query.get('world')!); }
       else if (asked) { await this.pick(asked); }
-      else { this.foresee(); }
+      else if (app.state.phase === 'title') { this.foresee(); }
     } catch (error) { this.fail(error); }
   }
   // ?campaign= names a campaign by its manifest path or by its id ("serewater-march").
@@ -374,7 +374,7 @@ export class ReaderOpening {
     if (asked) { this.foreseen = { seed: asked, ready: Promise.resolve(asked) }; void this.ahead(asked); return; }
     const foreseen: NonNullable<ReaderOpening['foreseen']> = { ready: this.fresh() };
     this.foreseen = foreseen;
-    void foreseen.ready.then(seed => { foreseen.seed = seed; return this.ahead(seed); }).catch(() => undefined);
+    void foreseen.ready.then(seed => { foreseen.seed = seed; }).catch(() => undefined);
   }
   private ahead(seed: string) { return this.app.engine.request({ kind: 'ahead', seed }).catch(() => undefined); }
   // A new life's seed, the engine's (FreshSeeds): a world whose first town is the reference game's.

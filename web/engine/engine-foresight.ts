@@ -52,11 +52,13 @@ export class EngineForesight {
   }
   // A new life's seed: one made ahead where the site has them (EngineAhead: its world taken up, not drawn), else drawn;
   // a people asked for (`?people=lizardfolk`) is always drawn, its first country that people's own.
+  private revision = 0;
   private async fresh(people?: string): Promise<string> {
+    const revision = this.revision;
     const pool = people ? [] : await EngineAhead.seeds(), at = new Uint32Array(1);
     crypto.getRandomValues(at);
     const seed = pool.length ? pool[at[0]! % pool.length]! : FreshSeeds.seed(FirstChoice.seed, people);
-    this.ahead(seed);
+    if (revision === this.revision) { this.ahead(seed); }
     return seed;
   }
   // The country for the seed a new game will use, and the start Set out now would ask, made ready meanwhile.
@@ -69,7 +71,7 @@ export class EngineForesight {
   // The country under way drawn, and the start it asks begun (see EngineHost.idle).
   async settled(): Promise<void> { await this.drawing?.setting.catch(() => undefined); }
   // Nothing drawn ahead is kept any longer: a kept game is being opened.
-  drop(): void { this.drawing = undefined; this.starts.drop(); }
+  drop(): void { this.revision++; this.drawing = undefined; this.starts.drop(); }
   private foreseen(drawing: NonNullable<EngineForesight['drawing']>, setting: Setting) {
     if (this.drawing !== drawing) { return; }
     this.made.begun(setting, EngineForesight.at(drawing.seed));
