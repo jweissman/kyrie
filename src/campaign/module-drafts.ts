@@ -14,6 +14,7 @@ export class ModuleDrafts {
     if (manifest.chart) { draft.instance.module.charts = { [`${request.id}__region`]: this.chart(manifest.chart, request.id) }; }
     if (request.within) { ModuleDrafts.nest(draft, request.within); }
     if (manifest.experience) { draft.experience = manifest.experience; }
+    if (request.anchor) { draft.anchor = request.anchor; }
     if (request.chapter) { draft.chapter = true; }
     if (request.head) { draft.head = true; }
     if (request.stagedBy) { draft.stagedBy = request.stagedBy; }

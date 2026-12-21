@@ -1,3 +1,4 @@
+import { HexBoundary } from '../hex-boundary';
 import type { Campaign } from '../campaign/campaign';
 import type { BundleSource } from '../campaign/bundle-source';
 import { OverlayBundleSource } from '../campaign/overlay-bundle-source';
@@ -150,7 +151,12 @@ export class Frontier {
     const way = [gate, within].find(w => here === `${RegionWriter.id}__${w.room}`);
     if (!way || campaign.installed.includes(way.link)) { return; }
     const other = way === gate ? within : gate, both = campaign.installed.includes(other.link);
-    await campaign.install({ id: way.link, bundle: `${way.link}/module.json`, imports: {
+    // The gate is on the land. Once the local way opens, the province's own places share the
+    // way's hex. Leaving the gate's cell on the chart sends the gold back down the track (OR-9542).
+    const place = way === within && campaign.installations.find(i => i.id === install)?.exports.region;
+    const cell = place ? HexBoundary.cell(campaign.module, here) : undefined;
+    const anchor = place && cell !== undefined ? { land: `${RegionWriter.id}__region`, place, cell } : undefined;
+    await campaign.install({ id: way.link, ...anchor ? { anchor } : {}, bundle: `${way.link}/module.json`, imports: {
       here: `${RegionWriter.id}.${way.room}`, there: `${install}.${country.entry}` } },
     new OverlayBundleSource(this.base, this.road(way.link, `the road on into ${country.name}`, '1 hour',
       both && way === gate)));

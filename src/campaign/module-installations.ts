@@ -167,6 +167,15 @@ export class ModuleInstallations {
       }
     }
   }
+  // The joined module owns the charts dictionary. Copy the affected chart and its places so that
+  // the world before this join, including another campaign started from it, stays where it was.
+  private static anchor(module: Module, { land, place, cell }: NonNullable<ModuleDraft['anchor']>): void {
+    const chart = module.charts?.[land];
+    if (!chart || !Number.isInteger(cell) || cell < 0 || cell >= chart.width * chart.height) {
+      throw new Error(`Cannot place ${place} in cell ${cell} of ${land}`);
+    }
+    module.charts![land] = { ...chart, places: { ...chart.places, [place]: cell } };
+  }
   // The campaign module with an installation joined to it.
   private static joined(base: Module | undefined, incoming: Module, draft: ModuleDraft,
     schemas: Module['actions']): Module {
@@ -234,6 +243,7 @@ export class ModuleInstallations {
     const schemas = this.keyed.schemas.union(prior?.schemas ?? [], addition.schemas!);
     const company = new CompanyFirst(draft, prior?.creatures ?? []);
     const module = company.module(this.joined(base?.module, incoming.module, draft, schemas), incoming.module);
+    if (draft.anchor) { this.anchor(module, draft.anchor); }
     JoinedCheck.joined(module, base?.module);
     const conflicts = [...(prior?.conflicts ?? []), ...(addition.conflicts ?? [])];
     const shadows = [...(prior?.shadows ?? []), ...(addition.shadows ?? [])];

@@ -1,3 +1,4 @@
+import { HexBoundary } from '../src/hex-boundary';
 import { describe, expect, it } from 'bun:test';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
@@ -188,6 +189,7 @@ describe('the world beyond a region', () => {
       const way = `region__${Provinces.way(country.id)}`, gate = `region__${Provinces.room(country.id)}`;
       for (const at of order) { await stand(at === 'way' ? way : gate); }
       const entry = `${Provinces.install(country.id)}__${country.entry}`;
+      expect(HexBoundary.crosses(c.module, way, entry)).toBe(false);
       const from = (place: string) => c.world.related('connects').filter(r => r.args[1] === place).map(r => r.args[2]);
       expect([country.id, order, from(entry).includes(way), from(entry).includes(gate)])
         .toEqual([country.id, order, true, false]);

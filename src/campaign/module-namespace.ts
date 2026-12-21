@@ -17,6 +17,7 @@ export interface ModuleDraft {
   chapter?: boolean;
   // The module that staged it (StagedSituations), whose telling of a place its own lines run on with.
   stagedBy?: string;
+  anchor?: import('./module-bundle').BundleRequest['anchor'];
   // The situations it stages (StagedSituations), to be installed after it.
   staged?: import('./module-bundle').BundleRequest[];
   // Installed as a part of the module of its id, already installed (ModuleExtension): joined to it, no installation

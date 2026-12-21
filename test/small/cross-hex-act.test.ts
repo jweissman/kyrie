@@ -1,3 +1,7 @@
+import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
+import { OverlayBundleSource } from '../../src/campaign/overlay-bundle-source';
+import { PlaySession } from '../../src/session/play-session';
+import { HexBoundary } from '../../src/hex-boundary';
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { PlayerView } from '../../src/presentation/player-view';
@@ -36,6 +40,20 @@ class Fen {
   static offered(t: Tiny): string[] { return PlayerView.choices(t.campaign).map(r => r.action.schema ?? r.action.id); }
 }
 describe('an act that would cross into another hex', () => {
+  it('a local entrance places its destination in the same hex only in the joined campaign', async () => {
+    const t = await Fen.start(), original = t.campaign.copy();
+    const source = new OverlayBundleSource(NodeBundleSource.shared, {
+      'bridge/bridge.kyr': 'Module bridge "The bridge" { Goal false. }',
+      'bridge/module.json': JSON.stringify({ version: 1, source: 'bridge.kyr', rules: ['world'] }) });
+    await t.campaign.install({ id: 'bridge', bundle: 'bridge/module.json',
+      anchor: { land: 't__region', place: 't__bank', cell: 0 } }, source);
+    expect(HexBoundary.crosses(original.module, 't__quay', 't__bank')).toBe(true);
+    expect(HexBoundary.crosses(t.campaign.module, 't__quay', 't__bank')).toBe(false);
+    expect(HexBoundary.crosses(t.campaign.module, 't__quay', 't__t1')).toBe(true);
+    const saved = PlaySession.resume(JSON.parse(JSON.stringify(t.session.checkpoint())));
+    expect(HexBoundary.cell(saved.campaign.module, 't__bank')).toBe(0);
+    expect(Fen.offered(t)).toContain('t__ferry_over');
+  });
   it('is not offered, and is refused if sent, changing nothing', async () => {
     const t = await Fen.start(), clock = t.campaign.history.length;
     expect(Fen.offered(t)).not.toContain('t__ferry_over');

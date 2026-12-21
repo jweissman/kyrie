@@ -37,7 +37,8 @@ export interface BundleRequest {
   // A place the module's own top-level regions are set inside: an adventure installed as a province of the country
   // it is placed in, not as a country of its own (Mission 18's Gate B). Its places then lie in that country, and the
   // map, the sky and the news are that country's.
-  within?: string;
+  // A local entrance places its destination on the host chart when the link is installed.
+  within?: string; anchor?: { land: string; place: string; cell: number };
   // The module that staged it (StagedSituations): what it tells of a place, it tells as that module does.
   stagedBy?: string;
   // The installed module it is a part of (ModuleExtension): named under that one's namespace, drawing on its random
