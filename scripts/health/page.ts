@@ -42,7 +42,7 @@ export class HealthPage {
   static readonly lines: [string, string][] = [
     ['verdict', 'Fun'], ['cold', 'Cold play'], ['played', 'Rendered play'],
     ['opening', 'First quarter hour'], ['defects', 'Defects'],
-    ['funnel', 'Nightly gates'], ['quality', 'Experience gate'],
+    ['change', 'Cost of change'], ['funnel', 'Nightly gates'], ['quality', 'Experience gate'],
     ['performance', 'Performance'], ['world', 'World'], ['guards', 'World guards'], ['daily', 'Combats per game day'],
     ['exposure', 'Atlas colours'], ['novelty', 'New words'], ['atlas', 'Atlas census'], ['parity', 'Parity'],
     ['features', 'Features'], ['debt', 'Debt'], ['exit', 'Exit'], ['soak', 'Long lives'],

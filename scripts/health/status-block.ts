@@ -17,7 +17,7 @@ export class StatusBlock {
   static readonly groups: [string, string[]][] = [
     ['Would a player make a fifth expedition?', ['verdict', 'cold', 'played']],
     ['Is play trustworthy?', ['defects', 'parity', 'atlas', 'exit']],
-    ['Is delivery healthy?', ['funnel', 'performance', 'quality', 'world', 'daily', 'exposure', 'novelty', 'features', 'debt']],
+    ['Is delivery healthy?', ['funnel', 'change', 'performance', 'quality', 'world', 'daily', 'exposure', 'novelty', 'features', 'debt']],
   ];
   static revision(doc: HealthDoc): string {
     const tree = Object.values(doc.readings).map(r => /the tree at (\w+)/.exec(r.from)?.[1]).find(Boolean);
@@ -27,7 +27,7 @@ export class StatusBlock {
   static render(doc: HealthDoc): string {
     const now = new Date(doc.written), names = new Map(HealthPage.lines);
     const body = this.groups.flatMap(([q, ids]) => ['', `**${q}**`, '',
-      ...ids.filter(id => !['funnel', 'played'].includes(id) || doc.readings.funnel)
+      ...ids.filter(id => id === 'change' ? doc.readings.change : !['funnel', 'played'].includes(id) || doc.readings.funnel)
         .map(id => `- ${HealthPage.line(names.get(id) ?? id, doc.readings[id], now)}`)]);
     return [this.begin, '', this.revision(doc), ...body, '', this.end].join('\n');
   }

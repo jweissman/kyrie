@@ -1,3 +1,4 @@
+import { ChangeCost } from '../../scripts/health/change-cost';
 import { describe, expect, it } from 'bun:test';
 import { HealthPace, type PaceRow } from '../../scripts/health/pace';
 
@@ -17,5 +18,31 @@ describe('the health meter\'s pace', () => {
     expect(pace.close).toEqual([{ pri: 'P1', n: 2, median: 19, longest: 19 }]);
     expect(pace.open).toEqual([{ pri: 'P1', n: 1, median: 10, longest: 10 }]);
     expect(HealthPace.said(pace).at(-1)).toContain('6.1 minutes');
+  });
+});
+
+describe('the cost of editing content', () => {
+  it('separates new proof, edits to pins and mixed changes, keeping zero-cost changes in the sample', () => {
+    const edits = ChangeCost.edits(`@a
+M\tdata/door.scene
+A\ttest/small/door.test.ts
+@b
+M\tdata/a.kyr
+M\tdata/b.kyrt
+M\ttest/gold.pin.test.ts
+D\ttest/old.test.ts
+@c
+M\tdata/a.json
+M\tsrc/world.ts
+M\ttest/changed.test.ts
+@d
+M\ttest/alone.test.ts`);
+    expect(edits).toEqual([
+      { sha: 'a', changed: 0, pins: 0, added: 1, mixed: false },
+      { sha: 'b', changed: 2, pins: 1, added: 0, mixed: false },
+      { sha: 'c', changed: 1, pins: 0, added: 0, mixed: true },
+    ]);
+    expect(ChangeCost.said(edits)).toContain('2 existing specs (including 1 pin) edited across 2 content commits, peak 2');
+    expect(ChangeCost.said([])).toBeUndefined();
   });
 });
