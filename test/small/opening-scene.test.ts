@@ -102,6 +102,7 @@ describe('an opening in scene form', () => {
       + 'captain resolved when (not holds(captain, yard)).');
     // Its incidents interlock (OR-8734): the grate forced before the cellar, the means found past the rats before
     // Wenna, the order said where the incidents are (OR-9506), never again in the acts' conditions.
+    expect(source).toContain('Thing pitgrate "the pit grate" nowhere {');
     expect(source).toContain('Incident grate "the grate bolted over the toll-pit, with Kell\'s key in it" of kell resolved '
       + 'when (state(pitgrate, raised)).');
     expect(source).toContain('Incident means "Aled\'s iron bar on the wheel-shaft, past the rats" of party after rats '

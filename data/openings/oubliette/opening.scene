@@ -295,8 +295,9 @@ the ford road down into {town}: a road from the yard to the road, 20 minutes, op
     shut: Morrow's riders keep the ford gate.
 ---
 ## Things
-THE PIT GRATE: the pit grate (in the pit)
-    guarded: Cold air pours through the bars.
+// The ladder presents the grate. Its bolt has state, with no second Look act in the dark.
+THE PIT GRATE: the pit grate (nowhere)
+    guarded: Cold air through iron.
     raised: The grate stands open.
     rebolted: The bolt is shot over the pit.
 THE ALARM-BELL ROPE: the alarm-bell rope (in the cellar)
@@ -408,7 +409,7 @@ SCENE THE PIT, LIT at pit when the pit is lit
 * Take Kell as he steps off the ladder [when the fire is banked and the ruse is untried; stealth against the ambush 13, or 10 when you have the straw rope; 1 minute; cost: Missed, Kell shouts for his captain and is back up the ladder with the key.]
     success: *You come at him out of the dark. The lantern rolls in the straw, and Kell goes down under you.* (Kell is taken) (the grate is forced) -> back
         WENNA (through the bars). Tie him with his own belt. Then find Father's iron bar, and get me out of here.
-        *You bind Kell's wrists with his own belt. His lantern lies drowned in the wet straw. Kell left the key in its lock.*
+        *You bind Kell's wrists with his own belt. His lantern lies drowned in the wet straw. The grate stands open, key in its lock.*
     failure: *Kell twists away and goes up the ladder like a cat, shouting.* (Kell got away) -> back
         KELL (above). Captain! They're loose in the hole!
         *The ladder goes up after him. The bolt slams home.*
