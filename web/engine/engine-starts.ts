@@ -94,7 +94,7 @@ export class EngineStarts {
   }
   // A turn of the worker's loop first, so that the answer to what asked for it is sent before the reading begins.
   private async warmed(r: Starting): Promise<void> {
-    await new Promise(resolve => setTimeout(resolve, 0));
+    await new Promise(resolve => setTimeout(Object.assign(resolve, { timerSite: 'engine-starts-97' }), 0));
     // A start made ahead for them has nothing to read (EngineAhead).
     if (r.campaign !== Creation.generated || EngineAhead.store && await EngineAhead.has(EngineStarts.key(r))) {
       return;
@@ -209,7 +209,7 @@ export class EngineStarts {
   // It yields first, a turn of the worker's own loop, so that a Begin asked meanwhile is heard (an await alone does not
   // let a message in, and the stale start had run on to its end unheard).
   private async step(key: string, asked: boolean, n: number, of: number): Promise<void> {
-    await new Promise(resolve => setTimeout(resolve, 0));
+    await new Promise(resolve => setTimeout(Object.assign(resolve, { timerSite: 'engine-starts-212' }), 0));
     if (asked || this.waiting === key) { this.said('Placing its people', [n, of]); return; }
     if (this.ready?.key !== key) { throw new Error('A start made ready for other choices was given up.'); }
   }

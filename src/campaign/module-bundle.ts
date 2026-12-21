@@ -337,7 +337,7 @@ export class ModuleBundle {
       const own = i < situations.length, declared = values[i]?.declared ?? [];
       this.ahead(local, own ? lowered[i]! : await source.read(file), declared);
       if (own) { read.push({ text: lowered[i]!, kinds: local.fingerprint(), declared }); }
-      await new Promise(resolve => setTimeout(resolve, 0));
+      await new Promise(resolve => setTimeout(Object.assign(resolve, { timerSite: 'module-bundle-340' }), 0));
     }
     // Those of its own read before all its kinds were known, read again among them, as its loading will (see `own`).
     const all = local.fingerprint();
@@ -367,7 +367,7 @@ export class ModuleBundle {
       // The parse kept, uncopied: these are copied as they are handed out (see parsed); a failure said when it is
       // loaded.
       this.ahead(local, text, declared);
-      if (fresh) { await new Promise(resolve => setTimeout(resolve, 0)); }
+      if (fresh) { await new Promise(resolve => setTimeout(Object.assign(resolve, { timerSite: 'module-bundle-370' }), 0)); }
       if (own) { read.push({ text, kinds: local.fingerprint(), declared }); }
     }
     // Its own read before all its kinds were known, read again among them, as its loading will (see `own`).

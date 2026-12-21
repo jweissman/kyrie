@@ -54,7 +54,7 @@ export class SaveCodec {
     }
     return parts.join('');
   }
-  static turn(this: void): Promise<void> { return new Promise(resolve => { setTimeout(resolve, 0); }); }
+  static turn(this: void): Promise<void> { return new Promise(resolve => { setTimeout(Object.assign(resolve, { timerSite: 'save-codec-57' }), 0); }); }
   private static bytes(base64: string): Uint8Array<ArrayBuffer> {
     const text = atob(base64), bytes = new Uint8Array(text.length);
     for (let i = 0; i < text.length; i++) { bytes[i] = text.charCodeAt(i); }

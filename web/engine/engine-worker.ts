@@ -16,7 +16,7 @@ const callbacks = new Map();
 const originalTimer = self.setTimeout;
 self.setTimeout = function(fn,delay,...args) {
   const id=originalTimer.call(self,fn,delay,...args);
-  callbacks.set(id, [delay, String(fn).slice(0,480)]);
+  callbacks.set(id, [delay, fn.timerSite ?? (delay === 0 && String(fn).includes('[native code]') ? new Error().stack : String(fn).slice(0,240))]);
   return id;
 };
 class EngineWorker {
