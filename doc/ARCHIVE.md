@@ -352,7 +352,7 @@ Performance and the experience gate's numbers (doc/architecture/health.json), an
 mission-22/golden/ and s3-0's lines (specs replay them), world/ (the strategic atlas's definition, data/imbar/atlas.json
 names it), beta/workbench/ (scripts/health/exit.ts reads it) and rca/escapes.json (test/escape-walks reads it).
 
-- `doc/architecture/{audits,mission-23,perf,reviews}/`
+- `doc/architecture/{audits,mission-23,reviews}/`
 - `doc/architecture/mission-22/{audit,identity,perf,recordings,sites,variety-study}/`
 - `doc/architecture/mission-22/journey-reader/iscoed-drove/`
 - `doc/architecture/mission-22/review/drove-opening/`
