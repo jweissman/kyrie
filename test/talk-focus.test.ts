@@ -50,8 +50,8 @@ describe('what is said, as attention holds it', () => {
       ...['crowns', 'saltgrave', 'glass'].map(act)]]]);
     const one = inn();
     NewsFold.of(one as never, new Map([['inn', 'Hob']]));
-    expect(one.get('inn')!.map(a => [a.command, a.label, (a as { folds?: true }).folds]))
-      .toEqual([['ask(inn,word2)', 'Ask Hob for news', true]]);
+    expect(one.get('inn')!.map(a => [a.command, a.label, (a as { folds?: string[] }).folds]))
+      .toEqual([['ask(inn,word2)', 'Ask Hob for news', inn().get('inn')!.map(a => a.command)]]);
     const heard = new Map([['inn', ['crowns', 'saltgrave', 'glass'].map(act)]]);
     NewsFold.of(heard as never, new Map([['inn', 'Hob']]));
     expect(heard.get('inn')!.map(a => a.command)).toEqual(['gate_crowns_beyond_told_s2']);

@@ -9,6 +9,11 @@ import type { World } from 'kyr-lang';
 // authored adventure's asks are.
 export class NewsFold {
   static readonly most = 3;
+  // A local question can absorb a whole group of distant news. Keep the commands represented
+  // by both groups so a client can recognise exactly which rows the question stands for.
+  private static commands(acts: Act[]): string[] {
+    return acts.flatMap(a => a.folds ?? a.command ?? []);
+  }
   // What is told of the countries beyond this one (twenty and more at an inn) is one question too, "what news is
   // there?": the next of them not yet heard, in the order they are written, each heard known as a fact of the world
   // (knows(actor, the discovery), which takes its ask off the offer), so every client asks the same next one (MT-18:
@@ -27,7 +32,7 @@ export class NewsFold {
       const reasons = far.filter(a => NewsFold.reason(a.command!, known)), next = reasons[0] ?? far[0]!;
       const label = reasons.length === 1 ? next.label : this.beyond;
       acts.splice(0, acts.length, ...acts.filter(a => !far.includes(a)), { ...next, key: `${acts.length}:beyond`,
-        label, folds: true, alone: reasons.length === 1 ? next.alone ?? next.label : this.beyond });
+        label, folds: this.commands(far), alone: reasons.length === 1 ? next.alone ?? next.label : this.beyond });
     }
     for (const a of acts) { if (a.children) { NewsFold.lands(a.children, known); } }
   }
@@ -70,7 +75,8 @@ export class NewsFold {
       const label = own ? far.act.label : `Ask ${(names.get(who) ?? who).split(', ')[0]} for news`;
       if (far) { far.in.splice(far.in.indexOf(far.act), 1); }
       const kept = acts.filter(a => !asks.includes(a));
-      targets.set(who, [...kept, { ...pick, key: ChoiceIds.key(kept, label), label, folds: true,
+      targets.set(who, [...kept, { ...pick, key: ChoiceIds.key(kept, label), label,
+        folds: this.commands(far ? [...asks, far.act] : asks),
         alone: own ? far.act.alone ?? label : label, about: 'They tell you what they have heard lately.' }]);
     }
   }

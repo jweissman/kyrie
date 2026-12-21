@@ -27,7 +27,7 @@ export interface Choice {
   // One question standing for many it folds (see Act.folds).
   // opens: turning to talk to someone, or to look at a thing, the opener of it (Attending.opener), never its id's
   // spelling (OR-5200).
-  folds?: true; opens?: 'talk' | 'look';
+  folds?: string[]; opens?: 'talk' | 'look';
   // What kind of act it is, and what it is done to or with (see Act.does, Act.targets).
   does?: string; targets?: string[]; binds?: Record<string, string>; to?: string;
   // Whether doing it takes the company somewhere, or teaches it something (see Act.moves, Act.teaches).
@@ -327,7 +327,7 @@ export class ChoiceList {
       ...(a.deed ? { deed: true } : {}), ...(a.spoken ? { spoken: true } : {}), ...a.versus ? { versus: a.versus } : {},
       ...(a.again ? { again: true } : {}), ...(a.alone ? { alone: a.alone } : {}),
       ...(a.apart ? { apart: a.apart } : {}), ...(a.instead ? { instead: a.instead } : {}),
-      ...(a.folds ? { folds: true } : {}), ...(a.lesson ? { lesson: a.lesson } : {}),
+      ...(a.folds ? { folds: a.folds } : {}), ...(a.lesson ? { lesson: a.lesson } : {}),
       ...SpellSchools.field(a.targets), ...a.price ? { priced: { coin: a.price } } : {} };
   }
   // Nothing is held (the owner, 23 November, OR-185: "No long presses"; a night's rest, a camp and a journey had been,

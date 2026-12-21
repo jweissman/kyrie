@@ -145,9 +145,12 @@ export class Doable {
     // the golden walk's camp: the page had drawn no talk with them, the parity measure's page engine only).
     const mute = new Set(scene.subjects.filter(x => x.kind === 'person' && (!x.choices.length || SceneModel.threat(x)))
       .map(x => `talk_to(${x.id})`));
+    // Only hide commands actually represented by a question in the scene (NewsFold).
+    const folded = new Set<string>();
+    for (const c of commands.values()) { if (c.folds) { for (const key of c.folds) { folded.add(key); } } }
     const listed = [...glance.offer?.primary ?? [], ...(glance.offer?.rest ?? [])
       .filter(o => !mute.has(o.command ?? o.choice) && !this.another(o.command ?? o.choice, screen, commands)
-        && !this.folded(o.command ?? o.choice, commands))];
+        && (!folded.has(o.command ?? o.choice) || commands.has(o.command ?? o.choice)))];
     // And what a lens holds within an opener that the offer leaves out (a person's questions under their talk, the
     // people lens's): the engine offers them, so every client does, within their holder (MT-18: the page's menu and
     // serve had offered them, the runner not).
@@ -242,14 +245,6 @@ export class Doable {
     const out = { ...r };
     delete out.within;
     return out;
-  }
-  // A telling of the lands beyond the scene has folded into its one question (NewsFold: the next not yet heard), which
-  // the offer still lists by itself: the scene's one is the engine's row, not each (int-mat5's CI: the parity measure
-  // at Porthalen's taproom, the lands under Kynes's Talk now folded too). So with hearsay, a word asked of someone
-  // (ask(informant, topic)): the runner had offered Kynes's six one by one where the page asked him once for news
-  // (CL-67).
-  private static folded(command: string, commands: Map<string, Choice>): boolean {
-    return /_beyond_told_|^ask\(/.test(command) && !commands.has(command);
   }
   // A row of the company's gear held in the pack (Row.pack): what is done with a thing carried (set down, given across,
   // put in, taken in hand), whose command the pack has under that thing; never one the four lead with, nor a spell

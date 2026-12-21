@@ -1,3 +1,4 @@
+import { ChoiceList } from '../../src/presentation/choice-list';
 import { describe, expect, it } from 'bun:test';
 import { WorldAssembler } from '../../src/world/world-assembler';
 import { RegionWriter } from '../../src/world/region-writer';
@@ -22,6 +23,18 @@ describe('the first town', () => {
     expect(text).toMatch(/Person \w+_way_t /);
     // No country's notice is nailed up in it ("Read the Watch's notice from Ombra", led at its inn).
     expect(text).not.toMatch(new RegExp(`Source \\w+_notice_${t} `));
+  });
+  it('keeps the exact commands behind news folded twice, including renamed questions', () => {
+    const stories = ['first', 'second', 'third'].map(command => ({ key: command, label: command, command, does: 'ask' }));
+    const lands = ['east', 'west'].map(id => ({ key: id, label: id, command: id + '_beyond_told_here' }));
+    const own = { key: 'own', command: 'ask(after)', label: 'Ask after her son', does: 'visit' };
+    const targets = new Map<string, Act[]>([['nell', [...stories, ...lands, own]]]);
+    NewsFold.of(targets, new Map([['nell', 'Nell']]));
+    const rows = targets.get('nell')!;
+    expect(rows.length).toBe(2);
+    expect(rows).toContain(own);
+    const question = ChoiceList.choice(rows.find(a => a.folds)!, 'nell', 'company');
+    expect(question.folds).toEqual([...stories, ...lands].map(a => a.command));
   });
   it('asks a teller of hearsay for news, never about a thing the company has not heard of', () => {
     const ask = (n: number, about: string): Act => ({ key: `${n}`, label: `Ask Samwise about ${about}`, does: 'ask',
