@@ -100,8 +100,9 @@ Feature: Generated stories that play authored patterns with local people, places
       architecture review of 26 December (asks/2026-12-26-arch-review.md, §4)
     Status: open (r5, CI 50699158898). bun scripts/opening-spine.ts finds script lines for all 46 acts
       including 13 repeat questions and all eight incidents. The heap reads the gear left there. Control of
-      the yard resolves the captain, with the outcomes still remembered separately. Three incident resolutions
-      still read private flags (grateForced, barTaken and freed). Typed refusals, telling from the delta and
+      the yard resolves the captain, with the outcomes still remembered separately. All eight incidents now resolve
+      on world facts. The grate changes state, the bar is recovered, and freedBy names Aled and his rescuers.
+      The yard defeat bolts the grate again and undoes the rescue. Typed refusals, telling from the delta and
       the remaining word reads still need proof. The source census alone cannot prove those.
     When: M22-beta, Instruments
 

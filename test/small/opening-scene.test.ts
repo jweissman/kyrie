@@ -11,16 +11,14 @@ import { DeclaredLines, SceneModules, World, ModuleWriter } from 'kyr-lang';
 // An opening written as a scene script (OR-7825, the adit, Under the fall; OR-9162, its script alone): read as one
 // module, the script lowered, the template's slots ({town}) left for the world to fill.
 describe('an opening in scene form', () => {
-  it('names every command and incident at the mill and counts private resolution conditions', async () => {
+  it('names every command and incident at the mill and resolves each incident on world facts', async () => {
     const mill = await OpeningSpine.module('oubliette');
     const census = await OpeningSpine.census('oubliette', mill);
     expect(census.actions).toBeGreaterThanOrEqual(46);
     expect(census.incidents).toBeGreaterThanOrEqual(8);
     expect(census.unsourced).toEqual([]);
     expect(census.missing).toEqual([]);
-    expect(census.privateReads.map(i => [i.incident, i.flags])).toEqual([
-      ['mill_held/grate', ['grateForced']], ['mill_held/means', ['barTaken']],
-      ['mill_held/miller', ['freed']]]);
+    expect(census.privateReads).toEqual([]);
   });
   it('reads the heap from the items still lying there, even with no gear taken', async () => {
     const m = await OpeningSpine.module('oubliette');
@@ -105,9 +103,11 @@ describe('an opening in scene form', () => {
     // Its incidents interlock (OR-8734): the grate forced before the cellar, the means found past the rats before
     // Wenna, the order said where the incidents are (OR-9506), never again in the acts' conditions.
     expect(source).toContain('Incident grate "the grate bolted over the toll-pit, with Kell\'s key in it" of kell resolved '
-      + 'when (grateForced(party)).');
+      + 'when (state(pitgrate, raised)).');
     expect(source).toContain('Incident means "Aled\'s iron bar on the wheel-shaft, past the rats" of party after rats '
-      + 'resolved when (barTaken(party)).');
+      + 'resolved when (recovered(bar)).');
+    expect(source).toMatch(/Incident miller .* resolved when \(freedBy\(miller, party\)\)/);
+    expect(source).not.toMatch(/Relation (grateForced|barTaken|freed|unbolted)\(/);
     expect(source).toMatch(/Incident wenna_will "[^"]*" of wenna after means resolved when/);
     expect(/Action take_the_iron_bar[^]*?Requires ([^\n]*)/.exec(source)?.[1]).not.toMatch(/rats|clear/);
     expect(/Action lever_up_the_race_grating[^]*?Requires ([^\n]*)/.exec(source)?.[1]).not.toMatch(/barTaken/);
@@ -119,7 +119,7 @@ describe('an opening in scene form', () => {
     // the glossary's words, the reason known from the start a front-matter form (known:), whoever joins let go from
     // where they stood by the act that joins them, and the pit's bed made by the day going on.
     expect(source).toContain('Relation grudge(group, group) private.');
-    expect(source).toContain('Objective o_pit when (grateForced(party)) and (not been(party, cellar)) toward cellar ');
+    expect(source).toContain('Objective o_pit when (state(pitgrate, raised)) and (not been(party, cellar)) toward cellar ');
     expect(source).toMatch(new RegExp(String.raw`Rule noon_hangs when \(day\(clock\) > 1 or hour\(clock\) >= 12\) .* `
       + String.raw`\{ Slay miller\. Retract noosed\(miller\)\.`));
     expect(o.manifest.source).toBe('opening.scene');
@@ -127,7 +127,7 @@ describe('an opening in scene form', () => {
     expect(source).toContain('Entity party: group "You".');
     expect(source).toMatch(new RegExp(String.raw`Action lever_up_the_race_grating[^]*?On success `
       + String.raw`\{ Assert travelsWith\(wenna, actor\)\. Retract at\(wenna, pit\)\. \}`));
-    expect(source).toMatch(new RegExp(String.raw`Rule \w+ when \(grateForced\(party\)\) and \(not restful\(pit\)\) `
+    expect(source).toMatch(new RegExp(String.raw`Rule \w+ when \(state\(pitgrate, raised\)\) and \(not restful\(pit\)\) `
       + String.raw`\{ Assert restful\(pit\)\. \}`));
     expect(source).not.toMatch(/hangsAt|noon\(\)|Goal /);
     // What the climb's row says it costs is what its failure does (OR-9770: it had said a fall was a bruise, and dealt
