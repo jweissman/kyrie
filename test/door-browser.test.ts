@@ -3,6 +3,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { Presses } from '../src/presentation/press';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 import { MonoDriver } from './support/mono-driver';
@@ -80,6 +81,18 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a thing on a way', () => {
     const lie = page.locator('.act', { hasText: 'Lie as you are' });
     expect(await lie.count()).toBe(1);
     expect(await page.locator('[data-id="need"]').textContent()).toContain('Hild: asleep');
+    // OR-9898. A repeat uses Act.View's genuine held press, even after ordinary play went to one press.
+    await lie.click();
+    await driver.settle();
+    expect(await lie.getAttribute('data-press')).toBe('hold');
+    const before = (await driver.inspect()).log;
+    await lie.click();
+    expect(await lie.innerText()).toContain(Presses.armed);
+    expect((await driver.inspect()).log).toEqual(before);
+    await lie.click();
+    await driver.settle();
+    expect((await driver.inspect()).log).not.toEqual(before);
+    expect(await lie.innerText()).not.toContain(Presses.armed);
     // Lain again, it is held to be done again (Frame.repeat, OR-2226), as a player holds it.
     const lying = '.act:has-text("Lie as you are")';
     for (let i = 0; i < 12 && await lie.count(); i++) { await MonoDriver.press(page, lying); await driver.settle(); }

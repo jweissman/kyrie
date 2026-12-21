@@ -54,6 +54,57 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the opening\'s pages read before th
   }, 300000);
   afterAll(async () => { await browser?.close(); if (built) { await rm(site, { recursive: true, force: true }); } });
 
+  // OR-9898 and OR-10023. These are deliberately short presses. MonoDriver.enter would hold a held row.
+  for (const size of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
+    it(`keeps the date and answers the first press in the pit at ${size.width}`, async () => {
+      const { page, driver, errors } = await MonoBrowser.page(browser, size, { site, pointer: true, query: '' });
+      const life = { campaign: 'world', seed: 'talirawe', origin: 'debt', opening: 'oubliette',
+        party: [{ name: 'Gytha', raceId: 'human', classId: 'ranger' }] };
+      await page.waitForFunction(() => 'kyrieMono' in window);
+      await page.evaluate(`window.kyrieMono.begin(${JSON.stringify(life)})`);
+      await MonoBrowser.entered(page, ['explore'], 180000);
+      await driver.settle();
+      const hour = page.locator('[data-id="clock"] .hour');
+      const date = async () => {
+        expect(await hour.isVisible()).toBe(true);
+        const when = await hour.innerText();
+        expect(when).toMatch(/\d+\s+\S+/);
+        return when.split(', ').at(-1);
+      };
+      const before = await date();
+      const turn = page.locator('[data-choice]:visible', { hasText: 'Turn your back to the draught' }).first();
+      await turn.tap();
+      await driver.settle();
+      expect(await page.locator('.world-page').innerText()).toContain('You crouch with your back');
+      expect(await date()).toBe(before);
+      // OR-10041. Through Search in the order of the cold run, including the redraw under the rats' warning.
+      if (size.width === 1280) {
+        for (let n = 0; n < 3 && (await driver.inspect()).choices.some(c => c.label.startsWith('Strike a match')); n++) {
+          await driver.choose('Strike a match');
+        }
+        await driver.choose('Ask Wenna how to get out', 'Bank the fire', 'Take Kell as he steps off the ladder');
+        for (let n = 0; n < 8 && await page.locator('[data-choice]', { hasText: 'Climb to the grate' }).count(); n++) {
+          await driver.choose('Climb to the grate');
+        }
+        await driver.choose('To the wheel-race cellar');
+        for (const item of ['shortbow', 'leather armor', 'bedroll']) {
+          const row = await driver.inLens('look', 'Collect your ' + item);
+          if (!await row.count()) {
+            throw new Error(`Missing ${item} on ${await page.locator('.world-page').innerText()}`);
+          }
+          await row.tap();
+          await driver.settle();
+          const words = await page.locator('.world-page').innerText();
+          expect(words).toContain('You take your ' + item);
+          if (item === 'leather armor') { expect(words).toMatch(/rats/i); }
+          expect((await driver.inspect()).choices.some(c => c.label === 'Collect your ' + item)).toBe(false);
+        }
+      }
+      expect(errors).toEqual([]);
+      await page.close();
+    }, 300000);
+  }
+
   it('goes on only by its way on, and holds what came of the answer a reading time under a clicking hand', async () => {
     const { page, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 },
       { site, query: '?world=a1&opening' });
