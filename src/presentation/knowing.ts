@@ -105,11 +105,27 @@ export class Knowing {
   readonly carried = true;
   // Learnt: whether the company knows a fact (or has heard of a thing).
   knows(fact: string): boolean { return this.world.test(ModuleWriter.call('knows', this.actor, fact)); }
-  // A question about a land needs a fact known to this actor. A rumour can be heard
-  // without knowing its subject, which the question must then leave unnamed.
-  news() {
-    const known = new Set(this.world.related('knows', this.actor).map(f => f.args[1]!));
-    return { known, hearsay: this.hearsay.bind(this) };
+  // A teller of distant news teaches one fact locating a march-stone or a province gate (RegionChart).
+  // A lead that also opens a track or starts an undertaking stays a question in its own right.
+  // Knowing a different fact about the same destination, such as a notice, gives grounds for naming it.
+  news(rows: readonly { action: Operator; choice: { id: string } }[]) {
+    const lands = new Map<string, boolean>();
+    for (const { action, choice } of rows) {
+      if (!action.speaker) { continue; }
+      const changes = action.success ?? [];
+      const learnt = changes.find(c => c.kind === 'assert' && c.call.name === 'knows');
+      if (!learnt || learnt.kind !== 'assert' || learnt.when || learnt.call.args[0] !== this.actor
+        || changes.some(c => c !== learnt
+          && (c.kind !== 'assert' || !['acquainted', 'toldBy'].includes(c.call.name)))) { continue; }
+      const roads = this.world.related('leadsTo', learnt.call.args[1]!);
+      if (roads.length !== 1) { continue; }
+      const place = roads[0]!.args[1]!;
+      const charts = Object.values(this.world.module.charts ?? {});
+      if (charts.some(chart => ['gate', 'stone'].includes(chart.signs?.[place] ?? ''))) {
+        lands.set(choice.id, this.world.relatedTo('leadsTo', place).some(r => this.knows(r.args[0]!)));
+      }
+    }
+    return { lands, hearsay: this.hearsay.bind(this) };
   }
   private hearsay(topic: string): boolean { return !!this.world.related('hearsay', topic).length; }
   // These relations run from the speaker to this company. A campaign may install

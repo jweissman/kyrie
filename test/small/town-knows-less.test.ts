@@ -1,3 +1,4 @@
+import { Tiny } from '../support/tiny';
 import { ChoiceList } from '../../src/presentation/choice-list';
 import { describe, expect, it } from 'bun:test';
 import { WorldAssembler } from '../../src/world/world-assembler';
@@ -24,12 +25,43 @@ describe('the first town', () => {
     // No country's notice is nailed up in it ("Read the Watch's notice from Ombra", led at its inn).
     expect(text).not.toMatch(new RegExp(`Source \\w+_notice_${t} `));
   });
+  it('names the land of a notice by the place the teller teaches', async () => {
+    const t = await Tiny.start(`
+      Place region "The Downs" is region.
+      Place town "Ford" is settlement within region at 0, 0.
+      Place inn "the inn" is room within town at 0, 0.
+      Place west "the pass" is room within town at 1, 0.
+      Place east "the bridge" is room within town at 2, 0.
+      Company party "You" of 1 at inn.
+      Person nell "Nell" at inn { Role "an innkeeper". Peaceable. Pronouns she. }
+      Entity ice: fact "The pass is frozen.".
+      Entity lost: fact "A cart is missing.".
+      Entity flood: fact "The river is up.".
+      Initially Assert leadsTo(ice, west). Initially Assert leadsTo(flood, east).
+      Initially Assert leadsTo(lost, east).
+      Action read_bill(actor: group) "Read the bill" { Requires not knows(actor, lost). Time 1.
+        On success { Assert knows(actor, lost). } Result "A cart is missing.". }
+      Topic snow with nell "Ask about the pass" when not knows(actor, ice) {
+        Says "Snow all week.". On discuss { Assert knows(actor, ice). }
+      }
+      Topic water with nell "Ask about the bridge" when not knows(actor, flood) {
+        Says "Under water.". On discuss { Assert knows(actor, flood). }
+      }
+      Goal false.`, { horizon: [], chart: { width: 3, height: 1, cover: '...', rivers: [], roads: {}, parts: {},
+      places: { inn: 0, west: 1, east: 2 }, signs: { west: 'stone', east: 'gate' } } });
+    const news = () => t.journey.choices().find(c => c.command === 't__snow' || c.command === 't__water');
+    expect(news()?.label).toBe(NewsFold.beyond);
+    await t.perform(t.journey.choices().find(c => c.label === 'Read the bill')!.command);
+    expect(news()?.label).toBe('Ask about the bridge');
+    await t.perform(news()!.command);
+    expect(t.world.related('knows', 'party').map(r => r.args[1])).toContain('t__flood');
+  });
   it('keeps the exact commands behind news folded twice, including renamed questions', () => {
     const stories = ['first', 'second', 'third'].map(command => ({ key: command, label: command, command, does: 'ask' }));
-    const lands = ['east', 'west'].map(id => ({ key: id, label: id, command: id + '_beyond_told_here' }));
-    const own = { key: 'own', command: 'ask(after)', label: 'Ask after her son', does: 'visit' };
+    const lands = ['east', 'west'].map(id => ({ key: id, label: id, command: id + '_renamed' }));
+    const own = { key: 'own', command: 'west_beyond_told_here', label: 'Ask after her son', does: 'visit' };
     const targets = new Map<string, Act[]>([['nell', [...stories, ...lands, own]]]);
-    NewsFold.of(targets, new Map([['nell', 'Nell']]));
+    NewsFold.of(targets, new Map([['nell', 'Nell']]), new Map(lands.map(a => [a.command, false])));
     const rows = targets.get('nell')!;
     expect(rows.length).toBe(2);
     expect(rows).toContain(own);

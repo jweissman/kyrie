@@ -84,7 +84,7 @@ export class ScreenModel {
     const passageOf = this.passageOf(world, view.location?.id ?? ''), fees = ScreenPrices.fees(campaign), catalog = campaign.catalog;
     const ground = TopicGrounds.said.bind(TopicGrounds, view, names, view.actor), bearer = knowing.whole.bind(knowing);
     const grouped = ChoiceGrouping.group(Withheld.rows(campaign, frame.rows), { present, names, prices, passageOf, fees,
-      tell: ScreenModel.tell, news: knowing.news(), bearer, ...Exposure.of(world),
+      tell: ScreenModel.tell, news: knowing.news(frame.rows), bearer, ...Exposure.of(world),
       ...view.party.length === 1 ? { solo: true } : {},
       world, reckon: DangerSense.reckon.bind(DangerSense, campaign), worn: Carriers.worn(campaign),
       holder: Carriers.holder.bind(Carriers, campaign),

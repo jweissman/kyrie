@@ -8,6 +8,9 @@ import { NewsFold } from '../src/ui/news-fold';
 // for coin set apart for trading, and the countries beyond one thing to ask about.
 const said = (id: string, command?: string, more: Partial<Choice> = {}): Choice =>
   ({ id, label: id, tone: 'person', ...command ? { command, does: command.replace(/\(.*$/, '') } : {}, ...more });
+const lands = (...known: string[]) => new Map(['crowns', 'saltgrave', 'glass'].map(x =>
+  [`gate_${x}_beyond_told_s2`, known.includes(x)]));
+
 describe('what is said, as attention holds it', () => {
   const replies = [said('well', 'ask(inn,word2)'), said('mound', 'ask(inn,word4)'),
     said('tower', 'w9_asked'), said('quarry', 'spiders_job_ask'), said('ford', 'ask(inn,word6)'),
@@ -34,12 +37,12 @@ describe('what is said, as attention holds it', () => {
   it('asks of the lands beyond as one question, the next not yet heard', () => {
     const act = (x: string) => ({ label: `Ask the keeper about ${x}`, command: `gate_${x}_beyond_told_s2`, key: x });
     const targets = new Map([['inn', ['crowns', 'saltgrave', 'glass'].map(act)]]);
-    NewsFold.of(targets as never, new Map());
+    NewsFold.of(targets as never, new Map(), lands());
     const news = targets.get('inn')!.filter(a => /beyond_told/.test(a.command ?? ''));
     expect(news.map(a => [a.command, a.label])).toEqual([['gate_crowns_beyond_told_s2', NewsFold.beyond]]);
     // Heard (its ask taken off the offer), the next is the one asked.
     const after = new Map([['inn', ['saltgrave', 'glass'].map(act)]]);
-    NewsFold.of(after as never, new Map());
+    NewsFold.of(after as never, new Map(), lands());
     expect(after.get('inn')!.map(a => a.command)).toEqual(['gate_saltgrave_beyond_told_s2']);
   });
   // And what is heard of this country with it, as one question in all (CL-67: the word and the lands beyond had stood
@@ -49,14 +52,14 @@ describe('what is said, as attention holds it', () => {
     const inn = () => new Map([['inn', [{ label: 'Ask about the well', command: 'ask(inn,word2)', does: 'ask', key: 'w' },
       ...['crowns', 'saltgrave', 'glass'].map(act)]]]);
     const one = inn();
-    NewsFold.of(one as never, new Map([['inn', 'Hob']]));
+    NewsFold.of(one as never, new Map([['inn', 'Hob']]), lands());
     expect(one.get('inn')!.map(a => [a.command, a.label, (a as { folds?: string[] }).folds]))
       .toEqual([['ask(inn,word2)', 'Ask Hob for news', inn().get('inn')!.map(a => a.command)]]);
     const heard = new Map([['inn', ['crowns', 'saltgrave', 'glass'].map(act)]]);
-    NewsFold.of(heard as never, new Map([['inn', 'Hob']]));
+    NewsFold.of(heard as never, new Map([['inn', 'Hob']]), lands());
     expect(heard.get('inn')!.map(a => a.command)).toEqual(['gate_crowns_beyond_told_s2']);
     const reason = inn();
-    NewsFold.of(reason as never, new Map([['inn', 'Hob']]), new Set(['gate_glass_notice']));
+    NewsFold.of(reason as never, new Map([['inn', 'Hob']]), lands('glass'));
     expect(reason.get('inn')!.map(a => [a.command, a.label])).toEqual([['gate_glass_beyond_told_s2',
       'Ask the keeper about glass']]);
   });
@@ -66,11 +69,11 @@ describe('what is said, as attention holds it', () => {
     const act = (x: string) => ({ label: `Ask the keeper about ${x}`, command: `gate_${x}_beyond_told_s2`, key: x });
     const inn = () => new Map([['inn', ['crowns', 'saltgrave', 'glass'].map(act)]]);
     const one = inn();
-    NewsFold.of(one as never, new Map(), new Set(['gate_glass_notice']));
+    NewsFold.of(one as never, new Map(), lands('glass'));
     expect(one.get('inn')!.map(a => [a.command, a.label])).toEqual([['gate_glass_beyond_told_s2',
       'Ask the keeper about glass']]);
     const two = inn();
-    NewsFold.of(two as never, new Map(), new Set(['gate_glass_notice', 'gate_saltgrave_notice']));
+    NewsFold.of(two as never, new Map(), lands('glass', 'saltgrave'));
     expect(two.get('inn')!.map(a => [a.command, a.label])).toEqual([['gate_saltgrave_beyond_told_s2', NewsFold.beyond]]);
   });
   // What the last answer opened is kept among the few, in its written place: put first, it had moved every other

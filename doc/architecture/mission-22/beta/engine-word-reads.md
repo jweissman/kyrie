@@ -98,7 +98,7 @@ and travel: (MapRows: Doable's rows carry their command as does), and the bark's
 
 | class | reads |
 |---|---|
-| semantic | 36 |
+| semantic | 34 |
 | formatting | 50 |
 | diagnostics | 13 |
 | catalog | 7 |
@@ -113,9 +113,9 @@ whether words name someone, by a name found in them (Acquainted, GroundRules, Te
 - src/presentation/ground-rules.ts:155: `const k = first.length > 2 ? this.view(at).knowledge.find(x => named.test(x.text)) : undefined;`
 - src/narrative/telling.ts:215: `return !!name && (said.includes(name) || (/^[A-Z]\w{2,}$/.test(first) && new RegExp('\\b${first}\\b').test(sai`
 
-### semantic: kind-by-name (30)
+### semantic: kind-by-name (28)
 
-a kind read from a name or an id's naming convention (an installed relation's <module>__, origin__, standing__, __opens, __shut, _beyond_told_, _u_notice_post, __z<n>_strike, _traveller, a numbered band member, a tract's id, an epithet after a comma, inn and shrine, a spell of light, a level that rises): wants the kind declared where it is made
+a kind read from a name or an id's naming convention (an installed relation's <module>__, origin__, standing__, __opens, __shut, _u_notice_post, __z<n>_strike, _traveller, a numbered band member, a tract's id, an epithet after a comma, inn and shrine, a spell of light, a level that rises): wants the kind declared where it is made
 
 - src/presentation/aim-placed.ts:22: `&& e.call.name.includes('__')) && this.stands(r, actor));`
 - src/presentation/atmosphere.ts:45: `const wind = sky !== 'under' && Atmospheres.windy.test(said);`
@@ -142,8 +142,6 @@ a kind read from a name or an id's naming convention (an installed relation's <m
 - src/narrative/band-names.ts:33: `const numbered = person ? /^(.+?) \d+$/.exec(c.name ?? '')?.[1]?.toLowerCase() : undefined;`
 - src/narrative/voice-context.ts:59: `const traveller = campaign.module.entities.find(e => e.id === actor)?.name.includes(', ') && /_traveller$/.tes`
 - src/ui/intentions.ts:32: `private static across(c: Choice): boolean { return /__z\d+_(strike|cast|follow)(\(|$)/.test(c.command ?? ''); `
-- src/ui/news-fold.ts:29: `const far = acts.filter(a => /_beyond_told_/.test(a.command ?? '') && !a.children);`
-- src/ui/news-fold.ts:46: `const here = acts.find(a => /_beyond_told_/.test(a.command ?? '') && !a.children);`
 - src/ui/scene-kinds.ts:58: `const mark = screen.region?.land?.marks.find(m => site.id.startsWith('${m.id}_'));`
 - src/ui/screen-model.ts:216: `const by = own && o.id.includes('__') ? o.id.split('__')[0]! : '', from = teller.get(by) ?? by;`
 - src/ui/screen-model.ts:317: `&& !p.name.includes(', ') ? '${Content.race(catalog, member.raceId)?.name ?? member.raceId}' : undefined);`
@@ -468,3 +466,12 @@ The death page names the opponent whose warning ended in an attack or capture.
 The event keeps that group's identity when both changes occurred together.
 test/small/stand-witness renames the rule instance in the record before the
 death page is read. The semantic count falls from 37 to 36.
+
+## Why ask about that country (OR-9547)
+
+A single report of a march-stone or province gate carries the destination of the fact it teaches.
+Knowing checks for other facts pointing to that same place. A notice can therefore give grounds
+to name a country even when the two facts share no words. A topic that also opens a track or
+begins an undertaking keeps its own place. NewsFold carries the grounds through nested questions
+without reading their labels. test/small/town-knows-less follows a missing cart to news of a flooded
+bridge and keeps a personal question whose command has the old distant spelling. 36 reads fall to 34.
