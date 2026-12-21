@@ -188,3 +188,16 @@ keeps):
   It is equivalent to today's frontier (the whole is installed at arrival), but no spec walks it.
 - **A saved game with heads:** not reopened (the `head` flag is in the record; there is no save-compatibility promise).
 - **The full suite and the world gate:** left to CI. test:small and check:fast pass locally.
+
+## r5 reader audit (OR-9822)
+
+Assembly, save, symbol binding, random identity and Frontier.held need the complete installation list.
+Endings.reached also needs every reserved chapter prefix to exclude those endings from the end of a life.
+An unopened head has no ending rule. Campaign.installed gives Journey, CityResidents, the oracle, tours,
+Frontier and GoldRounds only playable ids. A named day, story, plan, status and experience wait for the
+whole. Frontier.author still needs the reservation to choose how to install the adventure.
+
+The whole supplies its own installation record. Keeping the provisional goal could leave a completed
+adventure active. Its chart belongs to the province, under the same id as its places. The fragment in
+test/small/module-extension saves and restores the head before joining the whole. The comparisons in
+test/consequence-census include the installation records. No heads have been added to ordinary startup.

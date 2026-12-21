@@ -7,7 +7,7 @@ import type { Campaign } from '../campaign/campaign';
 export interface Story { id: string; title: string }
 export class Stories {
   static of(campaign: Pick<Campaign, 'installations'>, aim: string): Story | undefined {
-    const m = campaign.installations.find(i => i.chapter && aim.startsWith(`${i.id}__`));
+    const m = campaign.installations.find(i => !i.head && i.chapter && aim.startsWith(`${i.id}__`));
     return m && { id: m.id, title: m.name };
   }
 }

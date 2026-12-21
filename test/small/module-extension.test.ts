@@ -5,6 +5,7 @@ import { ModuleBundle } from '../../src/campaign/module-bundle';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../../src/campaign/overlay-bundle-source';
 import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
+import { Stories } from '../../src/presentation/stories';
 import { Digest } from '../../src/session/digest';
 
 // A module installed as a part of another (ModuleExtension, OR-4544): a country's company.kyr, written for whoever
@@ -75,6 +76,28 @@ describe('a module installed as a part of another', () => {
     expect(split).toEqual(whole);
     expect(split.entities).toContain('host__cellar');
     expect(split.coins[0]).toBeGreaterThan(0);
+  });
+  it('keeps a reserved chapter out of the journey until its own goal joins', async () => {
+    const start = await load('whole');
+    const own = (text: string, chart?: object) => JSON.stringify({ version: 1, source: [text], rules: ['world'], chart });
+    const book = new OverlayBundleSource(source, {
+      'parts/map.json': own('map.kyr'), 'parts/book.json': own('book.kyr', {
+        width: 1, height: 1, cover: 'g', rivers: [], roads: {}, parts: {}, places: { bay: 0 } }),
+      'parts/map.kyr': 'Module isle "Isle" { Place bay "the bay" is room at 0, 0 outdoors. Goal false. }',
+      'parts/book.kyr': 'Module isle "Isle" { Place bay "the bay" is room at 0, 0 outdoors. Goal true. }' });
+    await start.install({ id: 'isle', bundle: book.resolve('parts/map.json'), chapter: true, head: true }, book);
+    const c = Campaign.restore(JSON.parse(JSON.stringify(start.save())));
+    expect(c.installations.find(i => i.id === 'isle')?.head).toBe(true);
+    expect(c.installed).not.toContain('isle');
+    expect(Stories.of(c, 'isle__aim')).toBeUndefined();
+    expect(c.state.modules?.some(m => m.id === 'isle')).toBe(false);
+    expect(() => c.plan('isle')).toThrow('Unknown module');
+    await c.install({ id: 'islewhole', under: 'isle', bundle: book.resolve('parts/book.json'),
+      chapter: true, whole: true }, book);
+    expect(c.installed.filter(id => id === 'isle')).toEqual(['isle']);
+    expect(c.module.charts?.isle__region?.places).toEqual({ isle__bay: 0 });
+    expect(Stories.of(c, 'isle__aim')?.id).toBe('isle');
+    expect(c.state.modules?.find(m => m.id === 'isle')?.outcome).toBe('success');
   });
   it('joins a running campaign as one more of its host\'s files', async () => {
     const c = await load('split');

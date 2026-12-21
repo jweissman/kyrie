@@ -212,13 +212,15 @@ export class ModuleInstallations {
   }
   // A part's exports are its host's, as if declared by it (another module imports the company's approach as the
   // region's): the host's installation, with them.
-  private static joinedTo(installations: InstalledModule[], draft: ModuleDraft): InstalledModule[] {
-    return installations.map(m => m.id !== draft.id ? m : { ...draft.whole ? (({ head: _, ...rest }) => rest)(m) : m,
+  private static joinedTo(installations: InstalledModule[], draft: ModuleDraft, elapsed: number): InstalledModule[] {
+    // A whole compiled independently owns its goal, cast and clock, just as at a direct installation.
+    if (draft.whole) {
+      return installations.map(m => m.id === draft.id ? ModuleNamespace.record(draft, elapsed) : m);
+    }
+    return installations.map(m => m.id !== draft.id ? m : { ...m,
       exports: { ...m.exports, ...draft.exports },
       ...draft.exported ? { exported: { ...m.exported, ...draft.exported } } : {},
-      ...draft.rolled ? { rolled: (m.rolled ?? 0) + draft.rolled } : {},
-      // A whole's symbols are its head's and more, bound as its own: what is staged after it imports by them.
-      ...draft.whole && draft.symbols ? { symbols: draft.symbols } : {} });
+      ...draft.rolled ? { rolled: (m.rolled ?? 0) + draft.rolled } : {} });
   }
   // Those installed before and those a draft adds: for the whole of a head (ModuleExtension), its own in place of
   // the head's of the same id, where the head had them.
@@ -249,7 +251,7 @@ export class ModuleInstallations {
     const shadows = [...(prior?.shadows ?? []), ...(addition.shadows ?? [])];
     const definition: CampaignDefinition = { schemas: module.actions, ...(conflicts.length ? { conflicts } : {}),
       ...(shadows.length ? { shadows } : {}), ...(prior?.names ? { names: prior.names } : {}),
-      installations: draft.part ? this.joinedTo(prior?.installations ?? [], draft)
+      installations: draft.part ? this.joinedTo(prior?.installations ?? [], draft, elapsed)
         : [...(prior?.installations ?? []), ModuleNamespace.record(draft, elapsed)],
       actors: this.extended(company.actors(company.among(this.completed(prior?.actors ?? [], addition.actors, draft),
         new Set(addition.actors.map(a => a.id)), a => a.id)), addition.extensions ?? []),

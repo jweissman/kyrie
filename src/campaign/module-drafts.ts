@@ -11,7 +11,8 @@ export class ModuleDrafts {
   static finish(draft: ModuleDraft, at: { request: BundleRequest; manifest: BundleManifest; staged: Staged[] }):
     ModuleDraft {
     const { request, manifest, staged } = at;
-    if (manifest.chart) { draft.instance.module.charts = { [`${request.id}__region`]: this.chart(manifest.chart, request.id) }; }
+    const by = request.whole ? { ...request, id: draft.id } : request;
+    if (manifest.chart) { draft.instance.module.charts = { [`${by.id}__region`]: this.chart(manifest.chart, by.id) }; }
     if (request.within) { ModuleDrafts.nest(draft, request.within); }
     if (manifest.experience) { draft.experience = manifest.experience; }
     if (request.anchor) { draft.anchor = request.anchor; }
@@ -19,7 +20,6 @@ export class ModuleDrafts {
     if (request.head) { draft.head = true; }
     if (request.stagedBy) { draft.stagedBy = request.stagedBy; }
     // Staged by the installation it joins: a whole's, by its head's (ModuleExtension), as the whole installed alone.
-    const by = request.whole ? { ...request, id: draft.id } : request;
     if (staged.length) { draft.staged = StagedSituations.requests(staged, by); }
     return draft;
   }

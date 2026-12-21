@@ -124,7 +124,7 @@ export class Frontier {
   private async province(campaign: Campaign, id: string) {
     const country = Countries.provinces.find(c => c.id === id), install = Provinces.install(id);
     if (!country) { return; }
-    if (!campaign.installed.includes(install) || AdventureHeads.headOnly(campaign.installations, install)) {
+    if (!campaign.installed.includes(install)) {
       await this.author(campaign, country, install);
     }
     await this.roadOn(campaign, country, install);
@@ -211,7 +211,7 @@ export class Frontier {
       const hidden = edge.endsWith(Provinces.way(province.id))
         && !campaign.world.test({ kind: 'call', name: 'knows', args: ['party', `${edge}_known`] });
       const install = Provinces.install(province.id);
-      const whole = campaign.installed.includes(install) && !AdventureHeads.headOnly(campaign.installations, install);
+      const whole = campaign.installed.includes(install);
       if (!hidden && !whole) {
         await ModuleBundle.prepare(campaign.vocabulary, this.base.resolve(`data/adventures/${province.bundle}`),
           this.base);
@@ -328,7 +328,8 @@ export class Frontier {
   }
   // What the world holds by its drawing: its installations, and what it holds back until it is neared.
   static held(campaign: Campaign): string[] {
-    return [...campaign.installed, ...ModuleBundle.pending.held(campaign).flatMap(p => p.requests.map(r => r.id))];
+    return [...campaign.installations.map(m => m.id),
+      ...ModuleBundle.pending.held(campaign).flatMap(p => p.requests.map(r => r.id))];
   }
   // What the works already drawn anywhere in the world are called (b2's eastern country had a second Caelumspir).
   private works(campaign: Campaign): string[] {

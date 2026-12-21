@@ -215,7 +215,8 @@ export class Campaign implements WatchHost {
   get readWorld() { return KeptReading.memo.bind(KeptReading, this.world); }
   // The log, the action schemas and the company as it would fight, likewise without copies. Never change them.
   get history() { return this.log; } get schemaList() { return this.definition?.schemas ?? []; }
-  get installed(): string[] { return (this.definition?.installations ?? []).map(m => m.id); }
+  // Play sees a province once its whole joins. Assembly and saves keep every reservation in installations.
+  get installed(): string[] { return this.installations.filter(m => !m.head).map(m => m.id); }
   get fighters(): Fighter[] { return this.current.partyIds.map(id => CombatProjection.fighter(this.catalog, this.creatures.get(id), 'fighters')); }
   get events() { return structuredClone(this.log); }
   // The result of the command a session has open, until it closes: what comes after the act is kept by its hand.

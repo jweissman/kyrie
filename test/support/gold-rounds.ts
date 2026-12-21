@@ -81,7 +81,7 @@ export class GoldRounds {
       } catch (e) { stopped = (e as Error).message; break; }
     }
     return { life, places, rounds: this.rounds(places, marks), ...stopped ? { stopped } : {},
-      installed: c.installations.map(i => i.id), breaches: [...breaches, ...this.stalls(frontiers, marks)],
+      installed: c.installed, breaches: [...breaches, ...this.stalls(frontiers, marks)],
       ended: !c.running, told };
   }
   // An aim across the hex followed with no map carried (OR-8852): the opening walked by the page's leads, then told of

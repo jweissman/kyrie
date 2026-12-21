@@ -83,9 +83,12 @@ describe('an adventure installed by its head, then its whole', () => {
       const headSource = new OverlayBundleSource(base, head.files);
       await headed.install(AdventureHeads.request(country, head.bundle), headSource, false, false);
       expect(AdventureHeads.headOnly(headed.installations, install)).toBe(true);
+      expect(headed.installed).not.toContain(install);
       expect(headed.module.entities.some(e => e.id === `${install}__${country.marker}`)).toBe(true);
       await headed.install(AdventureHeads.whole(request), base, false, false);
       expect(AdventureHeads.headOnly(headed.installations, install)).toBe(false);
+      expect(headed.installed).toEqual(whole.installed);
+      expect(headed.installations.find(m => m.id === install)).toEqual(whole.installations.find(m => m.id === install));
       whole.refreshProjection(); headed.refreshProjection();
       const a = read(whole), b = read(headed);
       for (const k of ['entities', 'facts', 'actors'] as const) {

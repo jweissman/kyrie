@@ -54,7 +54,7 @@ export class Oracle {
     const standing = (party as { standing?: string } | undefined)?.standing;
     const region = screen?.path.find(p => p.kind === 'region');
     return { ...base,
-      world: { seed: session.seed, scenario: session.scenario, installed: campaign.installations.map(i => i.id),
+      world: { seed: session.seed, scenario: session.scenario, installed: campaign.installed,
         ...drawn?.terrain ? { terrain: drawn.terrain } : {} },
       life: { name: lead?.name ?? party?.name ?? '', ...lead?.calling ?? party?.classId ? { calling: lead?.calling ?? party?.classId } : {},
         ...drawn?.origin ? { origin: drawn.origin } : {}, ...lead ? { level: lead.level } : {},

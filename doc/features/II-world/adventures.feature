@@ -1563,12 +1563,13 @@ Feature: Adventures and their endings
 
   @OR-9822 @P1 @requirement
   Scenario: What reads an installation as an adventure entered tells its head from its whole
-    Wanted: With heads drawn (OR-9541), every province is installed from the start, its record `head: true` until its
-      whole joins (AdventureHeads.headOnly). Some 66 reads of campaign.installed take an installation for an adventure
-      entered: CityResidents, a journey by a province's name, the walked census's callers (test/adventures-entered
-      passes ids alone), Endings and chapters. Acceptance: each audited and reading the whole, before the heads are
-      wired | the World/maturity helper, 24 December (heads-1224)
-    Status: open (24 Dec)
+    Spec: test/small/module-extension.test.ts
+    In: a module installed as a part of another
+    Test: keeps a reserved chapter out of the journey until its own goal joins
+    Status: closed (r5). Campaign.installed gives the playable ids to Journey, CityResidents, the oracle and
+      GoldRounds. An unopened chapter has no story, plan or outcome even across a save. Its whole supplies
+      the installation record at arrival. See adventure-heads.md for the readers and test/consequence-census
+      for the three real provinces. Drawing the heads remains OR-9541.
     When: M22-beta, World
 
   @OR-9823 @P2 @requirement

@@ -15,8 +15,8 @@ export class CampaignPlan {
     const { current, definition } = host.tickState;
     if (!host.persistent && current.outcome === 'failure') { return null; }
     const player = definition?.actors.find(actor => actor.player);
-    const installed = moduleId ? host.installations.find(m => m.id === moduleId)
-      : host.installations.find(m => !host.world.test(m.goal));
+    const installed = moduleId ? host.installations.find(m => !m.head && m.id === moduleId)
+      : host.installations.find(m => !m.head && !host.world.test(m.goal));
     if (moduleId && !installed) { throw new Error('Unknown module'); }
     return Planner.search(host.world, installed?.goal ?? host.module.goal, this.moves.bind(this, host, player), {
       maxNodes: 2000, timeRemaining: (installed ? installed.deadline ?? Infinity : current.deadline) - current.elapsed,

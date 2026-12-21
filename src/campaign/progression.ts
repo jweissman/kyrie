@@ -9,7 +9,8 @@ export class Progression {
   // Each installed module's standing: failed by an unmet pressure, succeeded by its goal, or still active.
   static statuses(installations: readonly InstalledModule[], world: World,
     observations: Record<string, number>): ModuleStatus[] {
-    return installations.map(m => ({ id: m.id, name: m.name, installedAt: m.installedAt, deadline: m.deadline,
+    return installations.filter(m => !m.head).map(m => ({ id: m.id, name: m.name, installedAt: m.installedAt,
+      deadline: m.deadline,
       outcome: m.pressures.some(id => world.number(ModuleWriter.call('deficit', id)) > 0) ? 'failure' as const
         : world.test(m.goal) ? 'success' as const : 'active' as const,
       outcomes: Object.fromEntries(m.outcomes.map(o => [o.id, world.test(o.predicate)])),
@@ -41,7 +42,7 @@ export class Progression {
     const player = definition.actors.find(a => a.player)?.id;
     for (const m of definition.installations ?? []) {
       const key = `${m.id}.resolved`;
-      if (m.experience && seen[key] === undefined && world.test(m.goal)) {
+      if (!m.head && m.experience && seen[key] === undefined && world.test(m.goal)) {
         seen[key] = award.elapsed;
         if (award.own || (player && this.present(world, m, player))) {
           // Said for what it was, so it is not taken for a fight's ("experience: deserters on the road, seen through").
@@ -86,7 +87,7 @@ export class Progression {
   }
   private static earned(world: World, id: string, own: boolean | undefined,
     by?: { definition: CampaignDefinition; player?: string }): boolean {
-    const m = by?.definition.installations?.find(i => id.startsWith(`${i.id}__`));
+    const m = by?.definition.installations?.find(i => !i.head && id.startsWith(`${i.id}__`));
     return !!own || !m || !by?.player || this.names(world, id, by.player) || this.present(world, m, by.player);
   }
   // Whether the milestone's condition names the company itself, not under a negation.

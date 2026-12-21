@@ -353,7 +353,7 @@ export class Journey {
   // the first morning after it was reached, a later day of the world's (the Grand Tour's friction 20, GTR-20). It is
   // named by its installation (psennet) or, a province, by its country (sennet).
   private moduleDay(name: string, [day, hours, minutes]: string[]): (string | undefined)[] {
-    const m = this.campaign.installations.find(i => [name, RegionIds.install(name)].includes(i.id));
+    const m = this.campaign.installations.find(i => !i.head && [name, RegionIds.install(name)].includes(i.id));
     if (!m) { throw new Error(`=${name} day ${day}: nothing installed is called ${name}`); }
     return [String(Number(day) + Math.ceil(m.installedAt / Journey.day)), hours, minutes];
   }
