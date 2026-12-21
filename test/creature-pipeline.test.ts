@@ -2,7 +2,6 @@ import { ItemCatalog } from '../src/item-catalog';
 import { describe, expect, it } from 'bun:test';
 import animals from '../data/catalog/animals.json';
 import monsters from '../data/catalog/monsters.json';
-import variations from '../data/catalog/variations.json';
 import { Canon } from '../src/canon/canon';
 import { Content } from '../src/content';
 import { Cast } from '../src/campaign/cast';
@@ -35,11 +34,14 @@ describe('one creature pipeline', () => {
       expect(wolf.traits ?? []).not.toContain('frost_adapted');
     }
   });
-  it('keeps the base rat at one HP and makes a great rat and a cave spider of their bases and variations', () => {
+  it('keeps the base rat fixed and makes the Great Rat from its SRD stat block', () => {
     expect(make('rat', { level: 1 }).base.maxHp).toBe(1);
     expect(make('rat', { level: 4 }).base.maxHp).toBe(1);
-    const great = variations.variations.great.attributes;
-    expect(make('great_rat').base.strength).toBe(make('rat').base.strength + great.strength);
+    const great = make('great_rat');
+    expect([great.base.maxHp, great.base.strength, great.base.dexterity, great.base.constitution])
+      .toEqual([5, 10, 17, 12]);
+  });
+  it('makes a cave spider from its base and variations', () => {
     const cave = make('cave_spider');
     // Its web and its venom are the spider's; the cave and its size are what vary it.
     expect(cave.base.abilities).toEqual(expect.arrayContaining(['venomous_bite', 'ensnare']));

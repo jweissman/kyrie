@@ -31,8 +31,8 @@ const field = (f: Fighter, seed: string): EffectContext => ({ fighters: [f], tur
   expressions: new Expressions(seed), lapse: AbilityUse.lapse.bind(AbilityUse), content: c, abilities: [],
   retreat: false, location: null });
 // A fight until a bite has given the fever, and the one it bit as the fight leaves them.
-const bite = (seed: string): Fighter | undefined => {
-  const b = new Battle({ id: 'nest', combatants: [bitten(), c.creature('rat/midden', 'g', 'goblins', 2)],
+const bite = (seed: string, species = 'rat/midden'): Fighter | undefined => {
+  const b = new Battle({ id: 'nest', combatants: [bitten(), c.creature(species, 'g', 'goblins', 2)],
     abilities: Content.abilities }, seed, 200);
   for (let i = 0; i < 40; i++) {
     const w = b.state.combatants.find(f => f.id === 'w')!;
@@ -49,7 +49,7 @@ describe('the midden rat by the SRD\'s numbers', () => {
     expect(ranks[0]).toMatchObject({ hp: 5, armour: 6, blow: '1d4', saves: [3, 5, 3] });
   });
   it('gives its fever where its bite lands and the save against 11 fails, coming on in one to three days', () => {
-    const struck = 'abcdefghijkl'.split('').map(bite).filter((w): w is Fighter => !!w);
+    const struck = 'abcdefghijkl'.split('').map(seed => bite(seed)).filter((w): w is Fighter => !!w);
     expect(struck.length).toBeGreaterThan(0);
     for (const w of struck) {
       const fever = w.statuses.find(s => s.id === 'filth_fever')!;
@@ -60,6 +60,15 @@ describe('the midden rat by the SRD\'s numbers', () => {
     const gnaw = Canon.creature('rat/midden').statistics!.riders!.gnaw![0]!;
     expect(gnaw.kind === 'apply' && gnaw.save).toEqual({ kind: 'disease', difficulty: { kind: 'literal', value: 11 } });
   });
+    it('the Great Rat carries Filth Fever on its bite', () => {
+      const struck = 'abcdefghijkl'.split('').map(seed => bite(seed, 'great_rat')).filter((w): w is Fighter => !!w);
+      expect(struck.length).toBeGreaterThan(0);
+      for (const w of struck) {
+        const fever = w.statuses.find(s => s.id === 'filth_fever')!;
+        expect(fever.clock).toBe('world-time');
+        expect([144, 288, 432]).toContain(fever.remaining);
+      }
+    });
   it('comes on as Fevered when its days are out: Dexterity and Constitution down for a day, and back', () => {
     const w: Fighter = { ...bitten(), constitution: 12, statuses: [{ id: 'filth_fever', remaining: 1, clock: 'world-time' }] };
     const ctx = field(w, 'fever'), before = Effects.scores(w);
@@ -84,10 +93,14 @@ describe('the midden rat by the SRD\'s numbers', () => {
     expect(nest).toContain('Species rat. Variant midden. Numbers 1. Level 2. Temperament territorial. Lair {t}_u_nest.');
     expect(nest).not.toContain('great_rat');
   });
-  it('passes the census in structure and resolution, its disease carried; the great rat does not', () => {
+  it('proves both Great and Midden Rats by the Dire Rat profile and Filth Fever', () => {
     const row = CreatureFidelity.row('rat/midden');
     expect(row.grades).toEqual({ structural: 'pass', resolution: 'pass', identity: 'proved' });
     expect(row.specials.verdict).toBe('exact');
-    expect(CreatureFidelity.row('rat/great').grades.resolution).toBe('fail');
+    const great = CreatureFidelity.row('rat/great');
+    expect(great.hitDice).toEqual({ verdict: 'exact', ours: '1d8+1', theirs: '1d8+1' });
+    expect(great.damage).toEqual({ verdict: 'exact', ours: '1d4', theirs: '1d4' });
+    expect(great.specials).toEqual({ verdict: 'exact', ours: 'disease', theirs: 'disease' });
+    expect(great.grades.resolution).toBe('pass');
   });
 });
