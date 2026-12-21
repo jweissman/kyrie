@@ -750,6 +750,16 @@
         "notes": "The SRD's Remove Fear (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 21): first level, its school abjuration beside Life, on the caster or one ally: any fear on them ends, and for ten minutes (a hundred rounds) they have +4 against fear (the heartened condition). Converted: the fear on them ended, where the SRD's is suppressed for the spell's ten minutes (Kyr's fear lasts a few rounds); the ten minutes end with the fight, as every condition of a fight does; its save the SRD's harmless one. Omitted: the SRD's one more subject each four casting levels (Kyr aims a spell at one ally or the whole company). Before, Orsino's: the fear on one ally ended, and nothing after."
       }
     },
+    "resistance": {
+      "name": "Resistance",
+      "kind": "spell",
+      "description": "Lay a faint ward on an ally: their saving throws improve by one for a minute.",
+      "effects": [{ "kind": "apply", "status": "resistant", "duration": 10, "target": "ally" }],
+      "cost": 1,
+      "spell": { "tradition": "arcane", "level": 0, "school": "abjuration" },
+      "source": { "kyr": true, "srd35": "spell:resistance", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
+        "notes": "The SRD's Resistance: an abjuration cantrip granting +1 on saves for one minute. Kyr represents the arcane list, one willing ally, and ten encounter rounds. Omitted: its cleric, druid, bard and paladin access, a Will save and Spell Resistance against unwilling targets, and nonstacking of same-type resistance bonuses; Kyr adds save modifiers." }
+    },
     "terror": {
       "name": "Cause Fear",
       "kind": "spell",

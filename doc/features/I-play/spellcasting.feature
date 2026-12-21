@@ -49,6 +49,15 @@ Feature: Spellcasting
     In: prepared spells
     Test: a level-17 cleric learns and casts True Resurrection on a dead companion in the field
 
+  Scenario: Resistance grants an ally +1 to every save for a minute
+    Spec: test/spellcasting.test.ts
+    In: prepared spells
+    Test: Resistance gives an ally +1 to every save for ten rounds
+
+  @OR-11000 @P1 @requirement
+  Scenario: Every SRD school and current domain has a spell at each level
+    Wanted: The Kyr SRD-backed catalog has at least one mapped, playable spell at levels 0–9 for each of its eight schools and levels 1–9 for each current domain. The coverage proof counts only data/catalog/abilities.json, not generated Orsino spells; each counted spell has a play-identity proof.
+
   Scenario: a spell cast says what it does in the world's terms and does exactly that (casting-fiction)
     Wanted: a spell cast says what it does in the world's terms and does exactly that (casting-fiction)
     Toward: test/features/conflict/combat-and-stakes.pin.test.ts (Conflict › Spells and abilities with mechanics and

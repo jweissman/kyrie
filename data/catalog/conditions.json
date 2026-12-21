@@ -747,6 +747,16 @@
         "notes": "The 3.5 SRD's Defensive Precognition (psion 1, the seer's here: OR-2440): a +1 insight bonus to Armor Class and to saving throws. A minute a level in the SRD; an hour here, and kept beyond a fight (persistent), so that it is foreseen before one."
       }
     },
+    "resistant": {
+      "name": "Resistance",
+      "description": "A faint ward strengthens every saving throw by one.",
+      "lifetime": "encounter",
+      "modifiers": { "saveVersusAll": 1 },
+      "begins": "A faint ward settles over {target}.",
+      "ends": "The faint ward over {target} fades.",
+      "source": { "kyr": true, "srd35": "spell:resistance", "conversion": "srd35-westernesse-v1",
+        "notes": "The SRD's Resistance grants +1 on saves for one minute. Kyr's save modifiers add, so same-type bonus nonstacking is not represented." }
+    },
     "shield_of_faith": {
       "name": "Shield of Faith",
       "description": "A shimmer of faith turns blows aside: two harder to hit, whatever armour is worn.",

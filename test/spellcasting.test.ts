@@ -1,8 +1,10 @@
 import { ItemCatalog } from '../src/item-catalog';
 import { describe, expect, it } from 'bun:test';
+import { Battle } from '../src/arena';
 import { Content } from '../src/content';
 import { CreatureStore } from '../src/creature-store';
 import { FieldUse } from '../src/campaign/field-use';
+import { Effects } from '../src/effects';
 import { Advancement } from '../src/rules/advancement';
 import { Spellcasting } from '../src/rules/spellcasting';
 
@@ -42,6 +44,29 @@ describe('prepared spells', () => {
     expect(store.get('dori').state.slots).toEqual([1, 0]);
     Casters.cast(store, 'cure');
     expect(() => Casters.cast(store, 'cure')).toThrow('No ready slot for cure');
+  });
+  it('Resistance gives an ally +1 to every save for ten rounds', () => {
+    const content = new Content('resistance');
+    const caster = content.character('warrior', 'dori', 'fighters');
+    caster.level = 3; caster.hp = 300; caster.maxHp = 300;
+    caster.abilities.push('resistance');
+    const ally = content.character('warrior', 'bran', 'fighters');
+    ally.hp = 300; ally.maxHp = 300;
+    const enemy = content.character('warrior', 'g1', 'goblins');
+    const battle = new Battle({ id: 'resistance', combatants: [caster, ally, enemy], abilities: Content.abilities },
+      'resistance', 200);
+    for (let turn = 0; turn < 40 && battle.state.actor !== 'dori'; turn++) {
+      battle.step(battle.legalCommands().find(command => command.ability === 'wait') ?? battle.chosen());
+    }
+    const one = (id: string) => battle.state.combatants.find(f => f.id === id)!;
+    const saves = ['fortitude', 'reflex', 'will'];
+    const before = saves.map(kind => Effects.saveModifier(one('bran'), kind));
+
+    battle.step({ actor: 'dori', ability: 'resistance', target: 'bran' });
+
+    expect(one('bran').statuses.find(c => c.id === 'resistant')?.remaining).toBe(10);
+    expect(saves.map(kind => Effects.saveModifier(one('bran'), kind))).toEqual(before.map(value => value + 1));
+    expect(one('dori').slots).toBeUndefined();
   });
   it('Dispel Magic lifts an ongoing spell from an ally in the field', () => {
     const content = new Content('field-dispel');
