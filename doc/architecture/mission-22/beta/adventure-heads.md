@@ -13,6 +13,29 @@ leaves the same world as the whole installed alone, for all 59. **The heads are 
 today's footprint they would add 3 s to a warm start and about 47 MB to the heap the world keeps. Two maturity rows
 shrink that first (OR-9820, OR-9821). The wiring is three lines (below).
 
+## R5 experiment · the carter's conversation
+
+Installing all 59 heads makes the regional chart check roads far beyond the current scene.
+With the same opening command on s0, finding the ways of the requested road kinds took
+11 ms in both control trials and 77 and 74 ms with the heads. Drawing the region from
+those ways took 1–3 ms. These timings include the work each function called.
+[Road profile](https://github.com/jweissman/kyrie/actions/runs/50877762210)
+
+The passage reader now checks whether anything occupies or guards the passage before
+asking how it blocks or harms the company. It reads equipment requirements by passage id.
+A comparison on one CI runner measured the median of seven carter conversations from
+independent session copies, with the baseline process first. After each set the complete
+screen and next choices agreed byte for byte.
+[Paired comparison](https://github.com/jweissman/kyrie/actions/runs/50878251431)
+
+| Installed heads | Offer and next choices, before → after | Screen in the median sample | Itinerary in the median sample |
+|---:|---:|---:|---:|
+| 0 | 217.4 → 189.6 ms | 77 → 63 ms | 61 → 45 ms |
+| 59 | 360.2 → 305.3 ms | 137 → 119 ms | 75 → 56 ms |
+
+The heads still added 115.7 ms to this command in the changed process. This reading
+covers one command and seed. The default-start decision still needs startup and heap evidence.
+
 ## 1. What an installed province costs, by part
 
 Measured headless on s0 (a human warrior's start, then Frontier's `author` for provinces, `checked` and `everyone`
