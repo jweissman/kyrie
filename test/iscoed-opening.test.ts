@@ -1,3 +1,4 @@
+import { AimAdvances } from "../src/presentation/aim-advances";
 import { GoldFollower } from './support/gold-follower';
 import { Walked } from './support/walked';
 import { Undertakings } from '../src/presentation/undertakings';
@@ -93,6 +94,7 @@ describe('the gold through the ravine', () => {
     for (let i = 0; i < 10 && f.screen.place.id !== 'region__s1_ravine_gallery'; i++) {
       const aim = Undertakings.followed(host.played!.campaign), g = f.leaf.glance;
       const pick = GoldFollower.pick(f);
+      if (aim) { const c = host.played!.campaign; console.log("WAIT",JSON.stringify([aim.id,AimAdvances.unknown(c,aim).facts,AimAdvances.waits(c.module,aim).map(x=>[x.name,...x.args])])); }
       console.log('LED', JSON.stringify([aim?.id, aim?.toward, g?.lead, g?.continuance, pick?.command,
         g?.acts.map(a => [a.choice, a.why, a.continues])]));
       if (!pick?.command) { break; }
