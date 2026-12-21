@@ -56,7 +56,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the opening\'s pages read before th
 
   // OR-9898 and OR-10023. These are deliberately short presses. MonoDriver.enter would hold a held row.
   for (const size of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
-    it(`keeps the date and answers the first press in the pit at ${size.width}`, async () => {
+    it(`keeps the pit date and shows each item taken under threat at ${size.width}`, async () => {
       const { page, driver, errors } = await MonoBrowser.page(browser, size, { site, pointer: true, query: '' });
       const life = { campaign: 'world', seed: 'talirawe', origin: 'debt', opening: 'oubliette',
         party: [{ name: 'Gytha', raceId: 'human', classId: 'ranger', weapon: 'shortbow', armor: 'leather' }] };
@@ -78,39 +78,37 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the opening\'s pages read before th
       expect(await page.locator('.world-page').innerText()).toContain('You crouch with your back');
       expect(await date()).toBe(before);
       // OR-10041. Through Search in the order of the cold run, including the redraw under the rats' warning.
-      {
-        for (let n = 0; n < 3 && (await driver.inspect()).choices.some(c => c.label.startsWith('Strike a match')); n++) {
-          await driver.choose('Strike a match');
+      for (let n = 0; n < 3 && (await driver.inspect()).choices.some(c => c.label.startsWith('Strike a match')); n++) {
+        await driver.choose('Strike a match');
+      }
+      await driver.askAtPlace('Ask Wenna how to get out');
+      await driver.away();
+      await driver.choose('Bank the fire', 'Take Kell as he steps off the ladder');
+      for (let n = 0; n < 8 && await page.locator('[data-choice]', { hasText: 'Climb to the grate' }).count(); n++) {
+        await driver.choose('Climb to the grate');
+      }
+      await driver.choose('To the wheel-race cellar');
+      for (const item of ['shortbow', 'leather armor', 'bedroll']) {
+        const row = await driver.inLens('look', 'Collect your ' + item);
+        if (!await row.count()) {
+          throw new Error(`Missing ${item} on ${await page.locator('.world-page').innerText()}`);
         }
-        await driver.askAtPlace('Ask Wenna how to get out');
-        await driver.away();
-        await driver.choose('Bank the fire', 'Take Kell as he steps off the ladder');
-        for (let n = 0; n < 8 && await page.locator('[data-choice]', { hasText: 'Climb to the grate' }).count(); n++) {
-          await driver.choose('Climb to the grate');
-        }
-        await driver.choose('To the wheel-race cellar');
-        for (const item of ['shortbow', 'leather armor', 'bedroll']) {
-          const row = await driver.inLens('look', 'Collect your ' + item);
-          if (!await row.count()) {
-            throw new Error(`Missing ${item} on ${await page.locator('.world-page').innerText()}`);
-          }
-          const id = await row.getAttribute('data-act');
-          expect(id).toBeTruthy();
-          await row.tap();
-          await driver.settle();
-          const response = page.locator('[data-id="response"]');
-          const words = await response.innerText();
-          expect(words).toContain('You take your ' + item);
-          if (item === 'leather armor') { expect(words).toContain('rats are watching you'); }
-          // A result below the clipped column reads as silence, even though innerText includes it.
-          await page.waitForFunction(() => {
-            const first = document.querySelector('[data-id="response"] p')?.getBoundingClientRect();
-            const column = document.querySelector('.told-col')?.getBoundingClientRect();
-            return first && column && first.top >= column.top - 1 && first.bottom <= column.bottom + 1;
-          }, null, { timeout: 3000 });
-          expect((await driver.inspect()).choices.some(c => c.id === id)).toBe(false);
-          expect(await row.count()).toBe(0);
-        }
+        const id = await row.getAttribute('data-act');
+        expect(id).toBeTruthy();
+        await row.tap();
+        await driver.settle();
+        const response = page.locator('[data-id="response"]');
+        const words = await response.innerText();
+        expect(words).toContain('You take your ' + item);
+        if (item === 'leather armor') { expect(words).toContain('rats are watching you'); }
+        // A result below the clipped column reads as silence, even though innerText includes it.
+        await page.waitForFunction(() => {
+          const first = document.querySelector('[data-id="response"] p')?.getBoundingClientRect();
+          const column = document.querySelector('.told-col')?.getBoundingClientRect();
+          return first && column && first.top >= column.top - 1 && first.bottom <= column.bottom + 1;
+        }, null, { timeout: 3000 });
+        expect((await driver.inspect()).choices.some(c => c.id === id)).toBe(false);
+        expect(await row.count()).toBe(0);
       }
       expect(errors).toEqual([]);
       await page.close();

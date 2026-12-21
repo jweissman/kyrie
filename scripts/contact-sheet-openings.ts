@@ -126,9 +126,6 @@ export class SheetOpenings {
     const d = this.d;
     await (await d.inLens('look', 'Collect your ' + name)).click();
     await d.settle();
-    console.log('Collect', name, JSON.stringify({ last: (await d.inspect()).log.slice(-2),
-      response: await this.page.locator('[data-id="response"]').allTextContents(),
-      rows: await LensPages.said(this.page) }));
   }
   private async act(name: string): Promise<void> {
     const { d } = this;

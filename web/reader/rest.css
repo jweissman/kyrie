@@ -19,7 +19,9 @@
    and scrolls within it (the second blind playtest, BL-01: the Go lens's twenty-five ways ran off the fixed screen,
    the way the rail pointed to among them, out of reach). */
 .world-page.scale-scene .focus > .glance > .do-col { flex: none; }
-.world-page.scale-scene .focus > .glance > .do-col:has(.lens-rest) { flex: 0 1 auto; min-height: 0; }
+.world-page.scale-scene .focus > .glance > .do-col:has(.lens-rest):not(:has(.lens-focus)) {
+  flex: 0 1 auto; min-height: 0; }
+/* A paged lens already fits the four rows. Give its More row the same room as the other three. */
 /* A row's second look stands in the reserved line under the rows (OR-2557), of one height: the column never grows;
    the line's own room is the foot of the rows, so that the telling above loses no more than the line. */
 .world-page.scale-scene .focus > .glance .do-list:has(.look-line) { padding-bottom: 0; }
