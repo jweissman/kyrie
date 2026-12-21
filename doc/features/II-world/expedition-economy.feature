@@ -52,7 +52,13 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       lone mage or thief on the barrow gains nothing on its second and third trips (tazegoze 38, 39, 34 and 48, 49, 44:
       every band below reckoned mortal and gone round), nuvabefu's mage 50 → 17, pufopude's mage 65 → 66; and three
       lives whose purse grew past no ware's price (nuvabefu's map 131 → 220 and tazegoze's lost 122 → 192, the town
-      selling nothing between 120 and 250; nuvabefu's thief 71 → 87, nothing between 70 and 100)
+      selling nothing between 120 and 250; nuvabefu's thief 71 → 87, nothing between 70 and 100).
+      R5, hosted earnings jobs 156626036960 (main 6feae5c96) and 156629525833 (1e319a452). With the same
+      purses in all 32 lives, 21 → 27 second returns bought a wider choice (66% → 84%). Trader 2 stocks
+      silvered bracers at 80 and a ring of strength at 150. Each works when worn (test/small/haggle).
+      All first trips paid, three of four debt lives could pay and the median first purse was 85.
+      Still short of 90%. Pufopude and tazegoze mages gained 11 and 1. The talirawe map, nuvabefu
+      mage and tazegoze thief lost 22, 33 and 33. These readings precede the cloak correction OR-10335.
 
   @OR-7451 @P1 @requirement
   Scenario: A new life's purse is the wealth chart's, by standing and level
