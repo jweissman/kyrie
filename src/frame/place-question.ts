@@ -216,8 +216,22 @@ export class PlaceQuestion {
     // first page holds: no page turned on from it (doc/design/menu-items.md rule 4, "The default view has no More…"),
     // the rest a lens away; and the aim's next step stands among them (see gilt).
     const lensed = Object.keys(frame.leaf.glance?.lenses ?? {}).length > 1;
-    const { four, bumped, kept, promoted } = this.gilt(menu, { four: offered.slice(0, room),
+    const ranked = this.gilt(menu, { four: offered.slice(0, room),
       bumped: offered.slice(room), kept: kept0, promoted: Math.min(room, offered.length) }, lensed, room);
+    // The route all the way out and the single step back can both be needed (OR-10337).
+    // Keep the gold. Only the unchanged prefix still corresponds to the offer's promoted rows.
+    const out = frame.leaf.glance?.compass?.out?.command;
+    const exit = out && out !== came?.command && ranked.bumped.find(c => c.command === out);
+    if (exit && lensed) {
+      const at = ranked.four.findLastIndex(c => !this.golden(menu, c));
+      if (at >= 0) {
+        ranked.bumped = [ranked.four[at]!, ...ranked.bumped.filter(c => c !== exit)];
+        ranked.four.splice(at, 1);
+        ranked.four.push(exit);
+        ranked.promoted = Math.min(ranked.promoted, at);
+      }
+    }
+    const { four, bumped, kept, promoted } = ranked;
     // The company's own are the person lens's (OR-8198): on pages of their own after the rest, never turned to by
     // next.
     const rest = [...bumped, ...kept.filter(c => this.kind(c) !== 'yours')];
