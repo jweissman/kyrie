@@ -676,7 +676,7 @@ jobs:
     outputs:
       verdict: ${{ steps.stages.outputs.verdict }}
     if: always()
-    needs: [listen, suite, quality, quantity, paintings, earnings, starts, kyr-lint, play, long, browser, webkit, tour]
+    needs: [page-start, suite, quality, quantity, paintings, earnings, starts, kyr-lint, play, long, browser, webkit, tour]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     defaults: { run: { working-directory: . } }
