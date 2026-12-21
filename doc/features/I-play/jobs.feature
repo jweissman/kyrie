@@ -80,8 +80,9 @@ Feature: Jobs, debts and payoffs
       In world job 156596061382 at 3bce30427, 0 of 31 first-hour aims recurred in every seed, down from
       1 of 31 in run 50599711621. Arrival alone ended 6 of 32, down from 8 of 34. Six structural kinds
       remained. Thorn returned below for a fight and reward. An earlier change to the wanderer's inquiry
-      lost that return in job 156586849318 and was removed. Later edits to the reeve's claim and the
-      wording need the next main reading. The walks cannot establish the appeal of the first fifteen minutes.
+      lost that return in job 156586849318 and was removed. The scheduled world gate on main 6feae5c96
+      (job 156626036888) confirmed all three counts after the reeve and wording edits. Only one of
+      sixteen town aims was handed out. The walks cannot establish the appeal of the first fifteen minutes.
     How: relates US-04 (handed-out aims kill or loot), FH-03 (origin errands lose momentum)
     When: M22-beta, World
 

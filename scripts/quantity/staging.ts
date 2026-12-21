@@ -43,16 +43,22 @@ export class QuantityStaging {
       await d.walk(s, room);
       const before = this.gold(s);
       while (this.count(s, kind) < want) {
-        const buy = d.ids(s).find(id => id.startsWith('buy_item(') && id.includes(`_${kind}_`));
+        const buy = d.ids(s).find(id => {
+          const item = /^buy_item\(([^,]+),/.exec(id)?.[1];
+          return item && s.campaign.world.one('itemKind', item) === kind;
+        });
         if (!buy || !await d.act(s, buy)) { break; }
+        // Both choices name the same instance and bearer. The kind is bound by the rule (OR-10335).
+        if (kind === 'cloak_of_protection') {
+          const wear = buy.replace(/^buy_item/, 'equip_item');
+          if (d.ids(s).includes(wear)) { await d.act(s, wear); }
+        }
       }
       // What the deep asks is bought off the ladder's rungs, as her hire is: kept beside the purse, so that buying it
       // is not read as a trip that brought nothing home (QuantityLadder.of).
       if (deep.has(kind) && this.gold(s) < before) {
         this.invested.set(s, (this.invested.get(s) ?? 0) + before - this.gold(s));
       }
-      const wear = d.ids(s).find(id => id.startsWith('equip_item(') && id.includes(`,${kind},`));
-      if (wear && kind === 'cloak_of_protection') { await d.act(s, wear); }
     }
     await d.walk(s, 'region__s1_shop');
     // And food to go down with (OR-5442: below is hungry work, a ration within the hour of each descent and every six
