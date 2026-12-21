@@ -1,7 +1,8 @@
 # Working on Kyrie
 
 For every agent and builder in this repository. It collects the owner's standing rulings: what the project is
-committed to, and how work is done. Where a mission brief says otherwise, the brief wins. Today that is
+committed to, and how work is done. What we are building, in order and in brief, is [doc/BIBLE.md](doc/BIBLE.md): read it
+first. Where a mission brief says otherwise, the brief wins. Today that is
 [doc/architecture/mission-22/beta/BRIEF.md](doc/architecture/mission-22/beta/BRIEF.md). What is current is
 [doc/STATUS.md](doc/STATUS.md). How the engine works, how work is done and landed, and how content is made are in the
 developer guides: [doc/dev/architecture.md](doc/dev/architecture.md), [doc/dev/workflow.md](doc/dev/workflow.md) and
