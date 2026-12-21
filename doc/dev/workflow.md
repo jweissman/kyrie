@@ -324,6 +324,10 @@ main. To ask whether a commit has landed, run `git cherry origin/main <sha>`; no
 
 ### The queue
 
+Use the active queue file when another landing is in progress. All queues use the same
+`wt-gate` checkout. The gate takes `gate.lock` before touching that checkout and holds it
+through cleanup. Restart older queue runners after upgrading to pick up this protection.
+
 One runner over one file replaces hand-made chains of waits:
 
 ```

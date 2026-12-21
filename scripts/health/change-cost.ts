@@ -50,4 +50,3 @@ if (import.meta.main) {
   console.log(ChangeCost.said(rows) ?? 'No content sample available');
   for (const row of rows.slice(0, 30)) { console.log(JSON.stringify(row)); }
 }
-
