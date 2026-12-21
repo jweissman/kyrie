@@ -33,7 +33,9 @@ export class QuantityCaution {
     arrival: { room: string; bands: Set<string> } }): Away {
     const here = s.campaign.world.one('at', 'party') ?? '';
     const bands = beyond.map(id => this.band(id)).filter(b => !this.holds(s, 'tolerates', b));
-    if (at.arrival.room !== here) { at.arrival = { room: here, bands: new Set(bands) }; }
+    // Each decision wraps the trip's arrival in a fresh context. Keep the first sight of this
+    // room on that shared record, so a later arrival cannot become a keeper by standing still.
+    if (at.arrival.room !== here) { at.arrival.room = here; at.arrival.bands = new Set(bands); }
     if (bands.some(b => this.holds(s, 'assails', b) || !at.arrival.bands.has(b))) {
       at.shunned.add(here);
       return ++at.met.n > 1 ? 'home' : 'back';
