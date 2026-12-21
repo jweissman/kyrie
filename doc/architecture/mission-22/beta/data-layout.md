@@ -79,3 +79,64 @@ Today's `scenarios/` (placement records, not stories) dissolves into the new one
    (deem.run.json moves with `generation`), then `scenarios/` (the placement records dissolved into their stories).
    Each move is one commit, gated, the census rerun and its numbers in this page.
 4. **The alias table is emptied** once no trace, pin or fixture reads an old path, and then removed.
+
+## Read again against decomposition (28 December)
+
+The owner, 28 December: "investigate what it would take at this point to houseclean `data`? Although presumably it
+should wait until after decomposing major adventure code."
+
+**The census again** (`bun scripts/census/data-paths.ts`): 22 folders and 2,454 files, of which `adventures/` is
+1,804 (17 MB, 62 adventures, each installed by its own campaign). What names a folder by path:
+
+| | adventures | campaigns | generation | catalog | everything else |
+|---|--:|--:|--:|--:|--:|
+| static imports in src | 2 | 0 | 184 | 75 | 81 |
+| literals in test (files) | 86 (58) | 156 (145) | 49 (61) | 22 (24) | about 170 |
+| mentions in test/fixtures | 1,558 | 0 | 0 | 98 | about 190 |
+| the semantic-id pin | 36 | 0 | 0 | 0 | 5 |
+
+**The finding: the target tree above predates decomposition.**
+- Its `scenarios/` is "one folder a story". Decomposition leaves almost no literal stories, so moving 1,804 adventure
+  files into it now would move them twice: once into the tree, once into tables.
+- Their cost is not the folders. It is the 1,558 fixture references and 58 test files that name an adventure's paths
+  and transcripts, which are decomposition's own Phase 0 (specs asserting properties, not transcripts).
+
+**The tree revised:**
+
+```text
+data/
+  kernel/      rules/, catalog/, sources/: the global part, as before
+  settings/    westernesse/ (imbar, generation, voice, paintings, origins, standing, arcana, career, openings,
+               editorial), tethys/ in time: as before
+  library/     what a world rolls on: situations, kits, sites, goings-on, and decomposition's scenario tables,
+               frame-story components, picayunes and generative chains, each beside its placement record
+  works/       the set works the owner keeps whole, if any (the "set works" ruling)
+  campaigns/   composition only
+```
+
+Today's `scenarios/` folder (the assembler's placement records) dissolves into `library/`, each record beside what it
+places, which also settles the name clash.
+
+**What can be done now, independent of decomposition** (each a commit, gated, the census rerun):
+1. The path alias in BundleSource.resolve and one re-exporting module a folder (`generation`'s 184 static imports
+   become one edit). The enablers, about a day.
+2. The one-file folders (`arcana`, `assembly`, `frameworks`, `sites`, `editorial`, `career`) into their homes.
+3. `kernel/`: rules, catalog, sources.
+4. `settings/westernesse/`. `deem.run.json` moves with `generation`. It is one of the owner's uncommitted edits, so the
+   owner moves it in their checkout, or rules on it.
+5. `scenarios/` renamed in place to the placement records' eventual home, `library/`, with situations, kits, sites and
+   goings-on beside it. These are already library-shaped and few tests name them by path.
+
+**What waits for decomposition:** `adventures/` and its 61 per-adventure campaigns. They empty into `library/` (and
+`works/`) as each adventure is decomposed, and their specs become property specs then, not before. Moving them first
+buys nothing and moves the fixtures twice.
+
+**Pruning, apart from the move:**
+- **Stranded authored content:** 17, as the nightly reads it.
+- **Inert acts,** under their falling baseline.
+- **The corpus ledger** (`bun scripts/corpus-ledger.ts`) already says where pruning pays, a row per scenario: its
+  words, its place in the first town's leads, its open rows and its friction.
+- **Nothing is dead by reach.** Every adventure is led on at least one census seed, since every adventure is placed
+  in the hex (OR-8125).
+
+So pruning is decomposition's work, not housekeeping's.
