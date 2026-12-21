@@ -1,4 +1,4 @@
-import { Consequence, type Module, type Operator, type Predicate } from 'kyr-lang';
+import { Consequence, ModuleWriter, WorldReceipts, type Call, type Module, type Operator, type Predicate } from 'kyr-lang';
 import type { CampaignLint } from './campaign-lint';
 import { LintSource } from './lint-source';
 
@@ -58,7 +58,7 @@ export class ClaimLint {
   private static learning(a: Operator, module: Module, { taught }: Readers): boolean {
     if (!this.lesson.test(a.name) || this.question.test(a.name)) { return true; }
     if (a.resolve && a.resolve.name !== 'check' && this.teaching(module, a.resolve.args)) { return true; }
-    return a.success.some(c => this.knowing.has(this.base(c.call.name)) || taught.has(c.call.name));
+    return a.success.some(c => this.knowing.has(this.base(c.call.name)) || taught.has(this.key(c.call)));
   }
   // An "I will" said with something the world keeps; true of an act that says none.
   private static will(a: Operator, inert: Set<string>): boolean {
@@ -77,8 +77,14 @@ export class ClaimLint {
     const taught = new Set<string>();
     const whens: Predicate[] = [...(module.rules ?? []).filter(x => x.teaches).map(r => r.when),
       ...(module.observations ?? []).filter(x => x.teaches).map(o => o.when)];
-    for (const n of JSON.stringify(whens).matchAll(/"name":"([^"]+)"/g)) { taught.add(n[1]!); }
+    for (const when of whens) {
+      ModuleWriter.conditionCalls(when, call => { taught.add(this.key(call)); return call; });
+    }
     return { taught };
+  }
+  // All once-only acts share a relation. Only the act whose receipt the lesson reads can teach it.
+  private static key(call: Call): string {
+    return WorldReceipts.is(call) ? call.args[0]! : call.name;
   }
   private static base(name: string): string { return name.includes('__') ? name.slice(name.lastIndexOf('__') + 2) : name; }
 }

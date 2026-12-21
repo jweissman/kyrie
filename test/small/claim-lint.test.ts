@@ -25,6 +25,8 @@ const yard = `Place yard "the yard" is room at 0, 0 outdoors. Company party "You
     Requires at(actor, site). Result "You see the hitch.". On success { Assert knotTaught(actor). }
   }
   Rule knot_seen when knotTaught(party) says "A knot comes to your hands." teaches knot_known { }
+  Topic sal_turn with sal "Ask Sal to teach you the turn" when true once { Says "Watch the post.". }
+  Rule turn_seen when done(sal_turn) says "The rope slips." teaches knot_known { }
   Topic sal_where with sal "Ask Sal where she learned her knots" when true once { Says "'At sea,' says Sal.". }
   Topic ferry_wait with ferry "Ask Ferry to wait for you" when true once {
     Says "'I'll wait till dark,' says Ferry.". On discuss { Assert waits(ferry). }
