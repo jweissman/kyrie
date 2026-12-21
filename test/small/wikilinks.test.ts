@@ -57,6 +57,18 @@ describe('wikilinks in told words', () => {
     // A script with none lowers as it did, with or without the names.
     expect(bare('AMA. Mind the bar.')).not.toContain('[[');
   });
+  it('resolves an unchanged scene against each book even when only the entry changes', async () => {
+    const text = script('AMA. The [[fair folk|Dryad]] keep the wood.');
+    const read = async (dryad?: string) => {
+      const [out] = await SceneModules.lower(['book.scene'], [text], { resolve: p => p,
+        read: async path => path === SceneModules.namesPath ? JSON.stringify({ names: { dryad } })
+          : readFileSync(join(root, path), 'utf8') });
+      return DeclaredLines.text(out!);
+    };
+    expect(await read('ash')).toContain('[[fair folk|ash]]');
+    expect(await read('elm')).toContain('[[fair folk|elm]]');
+    await expect(read()).rejects.toThrow(/book.scene:12.*no entry/);
+  });
   // A .kyr's says as well (OR-7300): resolved as its module is read, every reader going through SceneModules.lower,
   // failed at its file and line where the encyclopedia holds no such entry.
   it('resolves a .kyr\'s wikilink as its module is read, and fails it at its line where none is named', async () => {
