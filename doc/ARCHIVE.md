@@ -204,13 +204,13 @@ register-sweep-2026-12-28.md and platform-separation.md (all kept), [the bible](
 doc/dev/architecture.md and doc/dev/workflow.md, and their rows in the registers.
 
 - `doc/architecture/mission-22/beta/typed-vocabulary.md`
-- `doc/architecture/mission-22/beta/{act-cost-profile.md,adventure-heads.md,archaeology-reconciliation.md,authoring-exercise-2026-12-18.md,cache-spike.md}`
+- `doc/architecture/mission-22/beta/{act-cost-profile.md,archaeology-reconciliation.md,authoring-exercise-2026-12-18.md,cache-spike.md}`
 - `doc/architecture/mission-22/beta/{canon-ports.md,closure-r4.md,combat-audit-2026-12-26.md,copilot-brief.md,delta-evaluator-2026-12-04.md}`
 - `doc/architecture/mission-22/beta/{design-people-in-kyr.md,drawing-taken-up-2026-12-10.md,drawing-taken-up-measured-2026-12-10.md,engine-focus.md}`
 - `doc/architecture/mission-22/beta/{execution-plan.md,exit-path.md,fight-budget.md,finds-r5.md,fun-friday-review.md,generated-kyr-census.md}`
 - `doc/architecture/mission-22/beta/{haystack-v0.3.1-adoption.md,hexes-on-approach.md,horizons-plan.md,inner-loop-2026-12-12.md}`
 - `doc/architecture/mission-22/beta/{install-projection-2026-12-10.md,journey-parts-2026-12-10.md,language-gates.md,language-path-2026-12-14.md}`
-- `doc/architecture/mission-22/beta/{language-unblock-2026-12-13.md,lazy-provinces.md,listening-r5.md,maturity-order-2026-12-19.md}`
+- `doc/architecture/mission-22/beta/{language-unblock-2026-12-13.md,lazy-provinces.md,maturity-order-2026-12-19.md}`
 - `doc/architecture/mission-22/beta/{maturity-status-2026-12-18.md,memory-2026-11-27.md,one-effect-sentence-spike.md}`
 - `doc/architecture/mission-22/beta/{orthogonal-extraction-consolidation-plan.md,outcome-cost-study.md,owner-direction-2026-11-23.md,planning-instruments.md}`
 - `doc/architecture/mission-22/beta/{ply-as-it-stands-2026-12-18.md,ply-framework-2026-12-14.md,preparation-report.md,presenter-graph-2026-12-15.md}`
