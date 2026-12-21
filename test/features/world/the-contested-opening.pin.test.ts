@@ -160,6 +160,7 @@ describe('the contested opening, the oubliette under the mill', () => {
     expect(press(sheltered, 'Strike a match')).toBeUndefined();
     expect(press(sheltered, 'Turn your back')).toBeUndefined();
     await sheltered.play('Turn your back to the draught');
+    expect(sheltered.offers('Turn your back to the draught')).toBe(false);
     expect(sheltered.campaign.world.number(ModuleWriter.call('toBeat', 'dc_draught'))).toBe(12);
   }, 60000);
   // Then, quickly (the owner, 6 December: "the next interactions should be a conversation, recruitment, combat"), in
@@ -286,7 +287,7 @@ describe('the contested opening, the oubliette under the mill', () => {
     const gold = j.campaign.world.number(ModuleWriter.call('quantity', 'party', 'gold'));
     j.roll('pass');
     try { await j.play('Tell Morrow the silver lies in the toll-pit'); } finally { j.roll(); }
-    expect([has(j, 'penned'), aledFree(j)]).toEqual([true, false]);
+    expect([j.holds('captured', 'party', 'oubliette__captain'), aledFree(j)]).toEqual([true, false]);
     expect(j.latest).toContain('splash away over the ford');
     expect(j.latest).not.toMatch(/Aled|toll-chest|Half is yours/);
     expect(j.campaign.world.number(ModuleWriter.call('quantity', 'party', 'gold'))).toBe(gold);
@@ -338,7 +339,7 @@ describe('the contested opening, the oubliette under the mill', () => {
     expect([grate(j, 'raised'), grate(j, 'rebolted'), aledFree(j)]).toEqual([false, true, false]);
     // Two of the three down, the thief come up from the rats' bout with a little life among them (OR-8733).
     expect(j.latest).toMatch(/falls\.[\s\S]*falls\.[\s\S]*You are beaten, and yield/);
-    expect([pit(j), has(j, 'caged'), j.holds('travelsWith', 'oubliette__miller', 'party')]).toEqual([true, true, false]);
+    expect([pit(j), j.holds('captured', 'oubliette__captain', 'party'), j.holds('travelsWith', 'oubliette__miller', 'party')]).toEqual([true, true, false]);
     // Kell, taken and bound with his own belt on the way out, lets no one out: one of Morrow's riders does (OR-8902).
     const out = 'Climb out past Morrow\'s rider';
     // Sat in the straw, the company waits until something comes of it, told as what broke the wait off: noon, and
@@ -359,6 +360,7 @@ describe('the contested opening, the oubliette under the mill', () => {
     expect(j.campaign.world.test(ModuleWriter.call('dead', 'oubliette__miller'))).toBe(true);
     expect(j.offers('Climb out past Kell')).toBe(false);
     await j.play(out);
+    expect(j.holds('captured', 'oubliette__captain', 'party')).toBe(false);
     expect(j.latest).toMatch(/rubbing his wrists/);
     expect(j.holds('captured', 'party', 'oubliette__kell')).toBe(false);
     expect(j.holds('at', 'party', 'region__s1_oubliette_pit')).toBe(false);
@@ -606,7 +608,7 @@ describe('the contested opening, the oubliette under the mill', () => {
       await j.play('Attack');
       expect(j.holds('yielded', 'party', 'oubliette__captain') || j.holds('yielded', 'party', 'oubliette__riders'))
         .toBe(true);
-      expect([has(j, 'caged'), has(j, 'thrown'), pit(j)]).toEqual([true, false, true]);
+      expect([j.holds('captured', 'oubliette__captain', 'party'), has(j, 'thrown'), pit(j)]).toEqual([true, false, true]);
       expect(j.latest).toContain('drop you through the grate');
       expect(j.choices().filter(c => /Morrow|captain/i.test(c.label) && /^Attack|^Fight/.test(c.label))).toEqual([]);
     }, 300000);
