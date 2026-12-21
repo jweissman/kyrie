@@ -229,3 +229,24 @@ cannot attribute that time to either alone. Keep the heads out of the default st
 The keeper's nature and social role now use the rule declarations in bonds.kyr.
 The shrine walk passed with those identities. The Wren replay kept every command,
 place, watch and word. Only its three step digests changed.
+
+### Talking to the carter with the heads installed
+
+[The s0 comparison](https://github.com/jweissman/kyrie/actions/runs/50876042331)
+timed the same available command with 0, 10, 30 and 59 heads. Each cell below
+gives both runs, in milliseconds. Each column comes from the same median
+sample within its run. The instrument times a Journey offering the act and
+reading the next choices. JourneyScreens includes the charted map in its
+screen. The nightly decision target measures the act and legal actions.
+
+| Heads | Offer and next choices | Screen | Itinerary | Resolve |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 155.7 / 154.5 | 47 / 61 | 51 / 40 | 5 / 6 |
+| 10 | 190.8 / 190.7 | 61 / 50 | 46 / 66 | 4 / 4 |
+| 30 | 235.5 / 235.7 | 81 / 110 | 73 / 46 | 4 / 4 |
+| 59 | 266.5 / 261.6 | 105 / 119 | 56 / 73 | 25 / 4 |
+
+Screen construction took 58 ms more with the corpus in both runs. The call
+that reads the next choices after the offer took under half a millisecond at
+every size. The itinerary and resolution stages varied. These measurements
+make screen construction the first place to compare with a cold projection.

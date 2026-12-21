@@ -1,3 +1,4 @@
+import { Costs } from '../../src/costs';
 import { heapStats } from 'bun:jsc';
 import { Caches } from 'kyr-lang';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
@@ -18,18 +19,24 @@ export class Headroom {
   }
   // Repeat one ordinary decision from independent copies. The copies themselves are outside the timing.
   // Refuse a comparison if a larger world stops offering the control act.
-  private static async decision(j: Journey, command: string): Promise<number> {
-    const times: number[] = [];
+  private static async decision(j: Journey, command: string) {
+    const samples = [];
     for (let i = 0; i < 8; i++) {
       const copy = Journey.of(j.session.copy());
       const act = copy.choices().find(c => c.command === command);
       if (!act) { throw new Error(`The company can no longer choose ${command}`); }
-      const t = performance.now();
+      const mark = Costs.mark(), t = performance.now();
       await copy.offer(act);
       copy.choices();
-      if (i) { times.push(performance.now() - t); }
+      const elapsed = performance.now() - t;
+      if (i) {
+        const stages = Costs.since(mark);
+        samples.push({ decisionMs: Math.round(elapsed * 10) / 10, resolveMs: Math.round(stages.resolve?.ms ?? 0),
+          screenMs: Math.round(stages.screen?.ms ?? 0), itineraryMs: Math.round(stages.itinerary?.ms ?? 0) });
+      }
     }
-    return Math.round(times.sort((a, b) => a - b)[3]! * 10) / 10;
+    // Return the stages of the median sample so that all its readings describe the same command.
+    return samples.sort((a, b) => a.decisionMs - b.decisionMs)[3]!;
   }
   static async measure(seed: string): Promise<void> {
     const t = performance.now(), base = NodeBundleSource.shared;
@@ -58,9 +65,9 @@ export class Headroom {
       if (![0, 10, 30, requests.length].includes(i)) { continue; }
       const at = performance.now();
       c.refreshProjection();
-      const projectionMs = Math.round(performance.now() - at), decisionMs = await this.decision(journey, command);
+      const projectionMs = Math.round(performance.now() - at), decision = await this.decision(journey, command);
       console.log('HEADROOM', JSON.stringify({ heads: i, joinedMs: Math.round(joined), projectionMs,
-        command, decisionMs, entities: c.module.entities.length, perks: c.module.entities.filter(e => e.type === 'perk').length,
+        command, ...decision, entities: c.module.entities.length, perks: c.module.entities.filter(e => e.type === 'perk').length,
         rules: c.module.rules?.length, bytes: this.heap() }));
     }
   }
