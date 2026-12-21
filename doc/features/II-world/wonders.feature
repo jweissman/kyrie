@@ -113,7 +113,7 @@ Feature: Wonders and traps
   Scenario: Worn by make: an armour says who may wear it
     Wanted: An armour's own wornBy (callings or traditions) overriding a calling's list of armour ids, so that Elven
       Chain Mail is a mage's and a thief's, and the Armor of the Arcane a mage's. Acceptance: a fragment where a mage
-      wears elven chain and not banded mail | the owner, 12 December (asks/2026-12-12-caster-sets.md;
+      wears elven chain and not banded mail | the owner, 12 December (asks/2026-12-12-caster-sets.md (archived: docs-decisions-2026-12-28);
       doc/design/caster-sets-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M23, Game
@@ -123,7 +123,7 @@ Feature: Wonders and traps
     Wanted: Each piece in the item catalogue with what it does today (its slot, modifiers, armour, grants) and its
       unsupported effects said honestly; each naming its set; the sets drawn whole in the Keeper's Book; none placed on
       a treasure table until the world gate is read. Acceptance: the fifteen pieces loaded and validated; the book draws
-      each set | the owner, 12 December (asks/2026-12-12-caster-sets.md;
+      each set | the owner, 12 December (asks/2026-12-12-caster-sets.md (archived: docs-decisions-2026-12-28);
       doc/design/caster-sets-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M23, World
@@ -133,7 +133,7 @@ Feature: Wonders and traps
     Wanted: Charges that return at dawn by the world's clock (silence once a day, a command a day, a wall of force
       twice); a save against one kind of thing (+4 against fear, on the conditions' fear ladder); a bonus for two or
       more of a set's pieces worn together. Each proved by one piece of the four sets. Acceptance: three fragments, one
-      each | the owner, 12 December (asks/2026-12-12-caster-sets.md;
+      each | the owner, 12 December (asks/2026-12-12-caster-sets.md (archived: docs-decisions-2026-12-28);
       doc/design/caster-sets-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M23, Game

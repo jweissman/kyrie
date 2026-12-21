@@ -1359,7 +1359,7 @@ Feature: Adventures and their endings
       new hex-at-once 'meso' view between the world map and the local environment/resting scene." Every adventure's
       hook drawn into the world at the start as a place in the home hex, joined to the rest by ways (above, below,
       beyond), its interior generated when first entered; the hex at once (OR-8128) shows them as the character knows
-      them | the owner, 14 December (asks/2026-12-14-one-world-simplicity.md)
+      them | the owner, 14 December (asks/2026-12-14-one-world-simplicity.md (archived: docs-decisions-2026-12-28))
     Status: duplicate (14 Dec): of OR-8125 (the buglist, P1, in the slice since 9 December, its census
       scripts/adventure-census.ts reading inHex 0 on s0, s4 and s7); this morning's words and findings are noted there
     How: a placement pass at the country's start over every installed adventure: its entrance a place in the home
@@ -1375,7 +1375,7 @@ Feature: Adventures and their endings
       tightened toward several acts a place and every line advancing plot or character. Measured by bin/kyrie stats as
       ratchets moved only by the world: acts a place (1.0 on 17 December) rising; words (1,165,193), inert acts and
       topics (1,201, 12.7%) and texts said again (2,105) falling. One exemplary adventure first (the oubliette's,
-      OR-8097), read aloud, the model for the rest | the owner, 17 December (doc/architecture/mission-22/beta/asks/2026-12-17-reduction-and-kyr-cli.md)
+      OR-8097), read aloud, the model for the rest | the owner, 17 December (doc/architecture/mission-22/beta/asks/2026-12-17-reduction-and-kyr-cli.md (archived: docs-decisions-2026-12-28))
     Status: open (17 Dec)
     When: M22-beta, World
 
@@ -1412,7 +1412,7 @@ Feature: Adventures and their endings
   Scenario: A cast the assembler places only where a role is asked
     Wanted: People of decomposed adventures kept as a cast, each with the roles and hooks it can fill (keeper, witness,
       rival, the one who knows); placed only where a situation or a feature asks that role (OR-8127), never at random;
-      a census naming every placement's reason | the owner, 17 December (doc/architecture/mission-22/beta/asks/2026-12-17-reduction-and-kyr-cli.md)
+      a census naming every placement's reason | the owner, 17 December (doc/architecture/mission-22/beta/asks/2026-12-17-reduction-and-kyr-cli.md (archived: docs-decisions-2026-12-28))
     Status: open (17 Dec)
     When: M22-beta, World
 

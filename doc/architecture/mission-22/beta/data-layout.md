@@ -2,7 +2,7 @@
 
 The owner, 24 November: two subfolders, `settings/` (campaign-level metadata and tables) and `scenarios/` (specific
 adventures and stories), with a small global part (rules modules, catalogs). The owner, 12 December
-(asks/2026-12-12-kyrie-namespace.md): "`data` is most urgent … moving things into ordered folders (by layer or by
+(asks/2026-12-12-kyrie-namespace.md (archived: docs-decisions-2026-12-28)): "`data` is most urgent … moving things into ordered folders (by layer or by
 feature just not spread all over the table)".
 
 The research began on branch datalayout-1124 (57948b748) and was paused for the quantity gate. Its census script is

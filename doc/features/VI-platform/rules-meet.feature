@@ -32,7 +32,7 @@ Feature: Two rules met coherently: side effects and secondary collisions
       bindings within a pass closed), host and interpreter held equal on many bindings and cycles; forward dependencies
       in ordered modules reported; a settled rule set that is not monotone diagnosed; the reference modules migrated
       one at a time; settled the default only when the order-dependence count is zero or a declared baseline | the
-      owner, 7 December (asks/2026-12-07-maturity-path.md, §7)
+      owner, 7 December (asks/2026-12-07-maturity-path.md (archived: docs-decisions-2026-12-28), §7)
     Status: open (7 Dec)
     When: M22-beta, Instruments
 
@@ -48,7 +48,7 @@ Feature: Two rules met coherently: side effects and secondary collisions
   Scenario: Rules classified by what they are
     Wanted: Derived (stratified, monotone views), reactive (once, on a triggering event), constraints (checked at admission,
       before commit), scheduled (at a declared boundary), maintenance (an invariant restored); each with its own
-      semantics, and the lint naming a rule whose form fits none (with OR-7973) | the owner, 10 December (asks/2026-12-10-kyr-formal-analysis.md)
+      semantics, and the lint naming a rule whose form fits none (with OR-7973) | the owner, 10 December (asks/2026-12-10-kyr-formal-analysis.md (archived: docs-decisions-2026-12-28))
     Status: open (10 Dec)
 
   @OR-8666 @P2 @direction

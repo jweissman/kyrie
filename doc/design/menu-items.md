@@ -3,7 +3,7 @@
 The owner, 15 December: "it might be time for a simple specification for menu action items (this would be something
 like a crowning achievement of m22 if we can nail it down!) … there should always be a 'back' capability if it exists,
 but it should just be the fourth menu item (unless you're using a lens, in which case it likely falls off due to not
-being weighted highly in that perspective)" (asks/2026-12-15-tethys-company-rail.md).
+being weighted highly in that perspective)" (asks/2026-12-15-tethys-company-rail.md (archived: docs-decisions-2026-12-28)).
 
 This page supersedes doc/design/four-controls.md (archived: docs-prune-2026-12-28) (4 December: Something else… and Back
 as controls "never counted in

@@ -227,10 +227,10 @@ Feature: Wayfinding and bearings
       adjacent region or into a site; indoors, a site's room and storey ("The mill · cellar"). The hex at once is an
       instrument page drawn outdoors, opened by an act from a height or a map found, laying out what the character knows:
       regions, sites within them, ways between, the unknown blank | the owner, 9 December
-      (asks/2026-12-09-living-hex.md; doc/design/proposal-2026-12-09-living-hex.md (archived: docs-prune-2026-12-28))
+      (asks/2026-12-09-living-hex.md (archived: docs-decisions-2026-12-28); doc/design/proposal-2026-12-09-living-hex.md (archived: docs-prune-2026-12-28))
     Status: deferred (17 Dec, the sprint's close-out: held for later sprints at its open, after the town's topology and on the one place tree)
     Note: raised to P1, 13 December: "we really do need that 'meso' map of the whole hex at once" | the owner
-      (asks/2026-12-13-priest-plates-simplicity.md)
+      (asks/2026-12-13-priest-plates-simplicity.md (archived: docs-decisions-2026-12-28))
 
   @OR-8560 @P1 @requirement
   Scenario: The hex truly explored: a draw into the unknown, and a wander between the places known
@@ -238,7 +238,7 @@ Feature: Wayfinding and bearings
       discovery; and also just to wander between POIs." Explore… in the open draws against the hex's encounter table or
       finds a place not yet known there (OR-1200's lottery, kept to the hex), at a cost in the day; and any place known
       in the hex is reached by walking there from where the company stands, by its rows or the hex at once (OR-8128),
-      never only by an aim | the owner, 13 December (asks/2026-12-13-priest-plates-simplicity.md)
+      never only by an aim | the owner, 13 December (asks/2026-12-13-priest-plates-simplicity.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec)
     How: a pin on the reference hex: from the town, Explore… thrice finds a place unknown or an encounter each time,
       and a known place is walked to in one act and back; the wanderer's reach ratchet in the world gate

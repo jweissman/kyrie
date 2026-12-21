@@ -9,9 +9,9 @@ Feature: Exploration finding places, resources, ways, dangers, dwellers and old 
     Wanted: "Explore…" at every outdoor region of the hex, an hour's act rolling a Deem table keyed by the region, the day and
       the company: a point of interest not yet known, a person, a hook (OR-8127), tracks, a forage, an encounter or
       nothing said plainly; weights by the region's kind and what is left to find; every find written to the world | the
-      owner, 9 December (asks/2026-12-09-living-hex.md;
+      owner, 9 December (asks/2026-12-09-living-hex.md (archived: docs-decisions-2026-12-28);
       doc/design/proposal-2026-12-09-living-hex.md (archived: docs-prune-2026-12-28))
-      Refined by the owner, 19 December (asks/2026-12-19-opening-variation-economy.md): "certain areas, eg large Jungles
+      Refined by the owner, 19 December (asks/2026-12-19-opening-variation-economy.md (archived: docs-decisions-2026-12-28)): "certain areas, eg large Jungles
       or Woods, but maybe Deserts etc might have an action 'Explore...' -- this could come up for large structures too.
       But it would just roll on a scenario table to see what you find, whether just a new POI in the hex, or roll an
       encounter table, or a treasure cache, or nothing. It should cost a fatigue point to perform." So: offered in the

@@ -117,7 +117,7 @@ Feature: Choices that change what follows
       like a real choice is available. Some of this may be deeper simulationism; but some of it is just writing, too."
       A choice offered where it matters holds two or three ways that each give up something the others keep (a friend,
       coin, time, a way closed), said so before it is made; measured by a census of the first hour's choices by what
-      each forecloses | the owner's playtest, 18 December, night (asks/2026-12-18-playtest-night.md)
+      each forecloses | the owner's playtest, 18 December, night (asks/2026-12-18-playtest-night.md (archived: docs-decisions-2026-12-28))
     Status: open (18 Dec)
     When: M22-beta, World
 
@@ -125,7 +125,7 @@ Feature: Choices that change what follows
   Scenario: A situation as interlocking incidents, each to resolve before it goes on
     Wanted: "It might help to think about a Situation being several interlocking Incidents that each require resolution
       before it can progress." Kyr's Incident (resolved when …) composed into a situation whose next stage waits on its
-      incidents; the oubliette the first written so | the owner, 19 December (asks/2026-12-19-opening-variation-economy.md)
+      incidents; the oubliette the first written so | the owner, 19 December (asks/2026-12-19-opening-variation-economy.md (archived: docs-decisions-2026-12-28))
       The lead's reading (19 Dec): Kyr has it already, no new mechanism: `Situation … { Incident … resolved when …. Core …
       resolved when …. Turn … when …. Done when …. }` (packages/kyr-lang/src/situations.ts), a semantic record the lint
       and tools read, progress held by the ordinary declarations' own conditions (the adit opening is written so). The

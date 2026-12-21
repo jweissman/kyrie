@@ -137,7 +137,7 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
     When: M23, Game
     Note: 13 December, the owner: the five as the core of a simpler game (OR-8559): "gold or [local currency],
       meat/rations, herbs/also rations sometimes, ancient coins, 'rumors' … a number of economic engines which involve
-      their transformation, cost daily fatigue points, and make possible economic development" (asks/2026-12-13-priest-plates-simplicity.md)
+      their transformation, cost daily fatigue points, and make possible economic development" (asks/2026-12-13-priest-plates-simplicity.md (archived: docs-decisions-2026-12-28))
 
   Scenario: holds the debt and half again on each of the page's seeds, and less than half the second level
     Spec: test/features/world/the-first-level-pays.pin.test.ts
@@ -189,7 +189,7 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       the least, a safe-house bought and improved, a base for agents acting for the company); the first dungeon, a
       place to heal and rest and the safe-house's first steps always open, the story's later parts behind resource
       loops. First a design on paper of the loops and their gates, proved on a tabletop before the engine | the owner,
-      15 December (asks/2026-12-15-standings-tethys-economy.md)
+      15 December (asks/2026-12-15-standings-tethys-economy.md (archived: docs-decisions-2026-12-28))
     Status: open (15 Dec)
     When: M22-beta, Game
 
@@ -197,6 +197,6 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
   Scenario: The simplified economy's tabletop resources, a first slice
     Wanted: "I'd love to see progress on the simplified economy with tabletop-style resources" (OR-8617: a few loops that
       gate the story, designed on paper and proved on a tabletop first; the five colours as a hypothesis). A first slice:
-      the resources and their loops written down as a tabletop sheet, then played by the bots over five expeditions | the owner, 19 December (asks/2026-12-19-opening-variation-economy.md)
+      the resources and their loops written down as a tabletop sheet, then played by the bots over five expeditions | the owner, 19 December (asks/2026-12-19-opening-variation-economy.md (archived: docs-decisions-2026-12-28))
     Status: open (19 Dec)
     When: M22-beta, World

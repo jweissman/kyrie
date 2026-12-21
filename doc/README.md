@@ -33,7 +33,7 @@ The guides. Each is current, checked against the code, and lists the older notes
 
 | Document | What it is |
 |---|---|
-| [design/DIRECTION.md](design/DIRECTION.md) | what is ruled now, by area: each direction active, next or held, linked to its source |
+| [DECISIONS.md](DECISIONS.md) | the decisions register: every standing ruling, numbered, by area, active, next, held or superseded, with its source |
 | [design/VISION.md](design/VISION.md) | the owner's creative vision |
 | [design/DOCTRINE.md](design/DOCTRINE.md) | the aesthetic doctrine: a world that repays attention, and the question every design answers |
 | [design/menu-items.md](design/menu-items.md) | the menu action item's specification |

@@ -32,7 +32,7 @@ Feature: Installed Kyr domains that say what a world holds and what may be done 
       kept through Scene and Mercy's lowering; a rename at installation changes the names shown and stored, not the
       identity; one runtime consumer (receipts, offers or tracing) reads the identity and looks no name up again, and
       nothing reparses source or searches prose for it; compile and bind budgets held. The families after it are
-      OR-8068's. Receipts keyed by it follow (OR-7634) | the owner, 7 December (asks/2026-12-07-maturity-path.md,
+      OR-8068's. Receipts keyed by it follow (OR-7634) | the owner, 7 December (asks/2026-12-07-maturity-path.md (archived: docs-decisions-2026-12-28),
       Slice 1)
     Status: closed (8 Dec, identity-1214; test/small/act-bound-identity): every Action and Topic has its identity
       ({installation, declaration}: packages/kyr-lang/src/action-identity.ts) on the act itself in the conformed module
@@ -60,7 +60,7 @@ Feature: Installed Kyr domains that say what a world holds and what may be done 
       external origin (OR-1371's remainder); each family's references spanned at their own identifiers where the walker
       does not yet reach (OR-1370's remainder); each family read by the runtime without a name looked up again, the
       compile and bind budgets held | split from OR-7968 (record-1214, the lead, 8 December), so that OR-7968 is the
-      Action and Topic slice alone (asks/2026-12-07-maturity-path.md, Slice 1: "Then repeat the pattern … Do not
+      Action and Topic slice alone (asks/2026-12-07-maturity-path.md (archived: docs-decisions-2026-12-28), Slice 1: "Then repeat the pattern … Do not
       generalize them all before the Action slice proves the representation")
     Status: open (8 Dec): waits on OR-7968, which proves the representation
     When: M22-beta, Instruments

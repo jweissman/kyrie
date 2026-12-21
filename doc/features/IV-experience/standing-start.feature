@@ -164,7 +164,7 @@ Feature: A standing chosen at the start: commoner, hero, aristocrat, prince
       (whether the safe-house is owned, how well it is furnished, whom nearby one may order): the villein the commoner
       calling, the freeholder any heroic calling, the guildsman and the knight the aristocrat's; a fifth, Lord, a purely
       strategic start as a prince or a minor king; and a pass over the material (creation's words, the encyclopedia,
-      adventures that name a standing) | the owner, 15 December (asks/2026-12-15-standings-tethys-economy.md)
+      adventures that name a standing) | the owner, 15 December (asks/2026-12-15-standings-tethys-economy.md (archived: docs-decisions-2026-12-28))
     Status: open (15 Dec)
     When: M22-beta, Game
 

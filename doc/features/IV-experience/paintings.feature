@@ -119,7 +119,7 @@ Feature: Paintings and portraits
       and so on all the way to whole pay layouts but we can start top-down with a few seeds (global page template and
       inventory components) … we shouldn't indulge in components for their own sake (we should in any case have a very
       small number of them)"; the lookbook as the game's minimal working examples, one kept for each mission (OR-8571,
-      OR-8572; asks/2026-12-14-lookbook-mwes.md)
+      OR-8572; asks/2026-12-14-lookbook-mwes.md (archived: docs-decisions-2026-12-28))
     When: M22-beta, presentation
 
   @OR-2541 @P3 @direction
@@ -340,7 +340,7 @@ Feature: Paintings and portraits
   Scenario: The encyclopedia's plates converted for a dark page
     Wanted: The encyclopedia's images are down-converted to 1 or 2 bits, which suits a light page; on dark glass they
       want their ground keyed out and their ink lightened, beside OR-7510 | the owner, 6 December
-      (asks/2026-12-06-dark-glass.md)
+      (asks/2026-12-06-dark-glass.md (archived: docs-decisions-2026-12-28))
     Spec: test/small/books-material.test.ts
     In: the books' material
     Test: prints every plate the books show in the book's ink, one bit, its paper clear
@@ -356,14 +356,14 @@ Feature: Paintings and portraits
 
   @OR-8556 @P1 @requirement
   Scenario: Every portrait's figure cut out once, to rest on any scene
-    Wanted: Huge portraits of the characters, ideally easily cut out so they rest against the background. Acceptance: each portrait's figure separated from its painted ground (an alpha mask kept beside the portrait, made once by a script), drawn on any scene in TV, the conversation page and the sheet | the owner, 13 December, night (asks/2026-12-13-tv-portraits.md)
+    Wanted: Huge portraits of the characters, ideally easily cut out so they rest against the background. Acceptance: each portrait's figure separated from its painted ground (an alpha mask kept beside the portrait, made once by a script), drawn on any scene in TV, the conversation page and the sheet | the owner, 13 December, night (asks/2026-12-13-tv-portraits.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec)
     How: a cut-out script over the portraits (segmentation, then a hand-checked sheet), its masks served beside them; the images lane's spec
     When: M22-beta, Game
 
   @OR-8557 @P2 @direction
   Scenario: Big heads while speaking, in every renderer
-    Wanted: TV's staging (the one who speaks large on the scene) taken back into the other renderers as a dialogue modality, above all for several speakers; the two-party conversation page, one of the only screens the owner truly likes, kept and evolved from, never replaced | the owner, 13 December, night (asks/2026-12-13-tv-portraits.md)
+    Wanted: TV's staging (the one who speaks large on the scene) taken back into the other renderers as a dialogue modality, above all for several speakers; the two-party conversation page, one of the only screens the owner truly likes, kept and evolved from, never replaced | the owner, 13 December, night (asks/2026-12-13-tv-portraits.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec)
     How: after OR-8556; a design pass on the conversation page with several speakers
     When: M22-beta, Game
@@ -373,7 +373,7 @@ Feature: Paintings and portraits
     Wanted: web/reader/paintings/gear/cloak.webp is cut flat across the top of its hood in the painting itself, so its
       plate in the encyclopedia's Arms reads sliced (the owner, 13 December: "slicer is leaving weird artifacts on some
       items"; the rest of those artifacts were the printer's, mended by ink-1210). A painting of the cloak whole, or the
-      painting moved down within its frame where the source has the hood | asks/2026-12-13-priest-plates-simplicity.md
+      painting moved down within its frame where the source has the hood | asks/2026-12-13-priest-plates-simplicity.md (archived: docs-decisions-2026-12-28)
     Status: open (13 Dec)
     When: M22-beta, World
 
@@ -384,9 +384,9 @@ Feature: Paintings and portraits
       made now (OR-543): two places, a person to talk to, a chest, a company of two. The one page frame and its menu
       move between the place, the other place, the talk and the character page in the browser, by press and key. It
       is this mission's MWE, kept under its name; each mission after keeps one, so that the lookbook remembers them.
-      More game than webapp: what is drawn is the game's own page, never a mock | the owner, 14 December (asks/2026-12-14-lookbook-mwes.md)
+      More game than webapp: what is drawn is the game's own page, never a mock | the owner, 14 December (asks/2026-12-14-lookbook-mwes.md (archived: docs-decisions-2026-12-28))
     Status: deferred (14 Dec): behind the reference route (the external review's hold on new presentation surface,
-      asks/2026-12-14-external-review.md); the inventory's own example (OR-8572) goes on, on the route
+      asks/2026-12-14-external-review.md (archived: docs-decisions-2026-12-28)); the inventory's own example (OR-8572) goes on, on the route
     How: the fragment beside the lookbook's rows (src/cli/lookbook-rows.ts), served live by the page's worker host;
       a page-object spec headless (each press moves the frame where the engine says) and one browser spec walking the
       four pages at 1280 and 390

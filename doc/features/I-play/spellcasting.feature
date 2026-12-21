@@ -243,37 +243,37 @@ Feature: Spellcasting
 
   @OR-8180 @P2 @requirement
   Scenario: Spell Mastery: a known spell cast in place of a ready one, at a casting check
-    Wanted: A feat: burn a ready spell as a free action to cast a known spell with mastery, the spontaneous attempt a check at DC 20 + twice the spell's level, counting as a simple change; failure loses the burnt spell. Blocked by action costs (OR-8185). Acceptance: a fragment fight where a mage with the feat burns a first-level slot for a known spell, the check rolled at the stated DC, the turn's action not spent | the owner, 10 December (asks/2026-12-10-casters.md)
+    Wanted: A feat: burn a ready spell as a free action to cast a known spell with mastery, the spontaneous attempt a check at DC 20 + twice the spell's level, counting as a simple change; failure loses the burnt spell. Blocked by action costs (OR-8185). Acceptance: a fragment fight where a mage with the feat burns a first-level slot for a known spell, the check rolled at the stated DC, the turn's action not spent | the owner, 10 December (asks/2026-12-10-casters.md (archived: docs-decisions-2026-12-28))
     Status: open (10 Dec)
     When: M22-beta, Game
 
   @OR-8181 @P2 @requirement
   Scenario: A real spellbook: an arcane caster knows what the book holds
-    Wanted: The spellbook an item holding its spells (instance contents), an arcane caster's known spells read from it, a book lost or found mattering, shown as a page of the backstage; preparation stays loose until play asks more. Acceptance: a mage whose book is taken cannot learn or prepare from it, and a found book's spells can be copied | the owner, 10 December (asks/2026-12-10-casters.md)
+    Wanted: The spellbook an item holding its spells (instance contents), an arcane caster's known spells read from it, a book lost or found mattering, shown as a page of the backstage; preparation stays loose until play asks more. Acceptance: a mage whose book is taken cannot learn or prepare from it, and a found book's spells can be copied | the owner, 10 December (asks/2026-12-10-casters.md (archived: docs-decisions-2026-12-28))
     Status: open (10 Dec)
     When: M22-beta, Game
 
   @OR-8182 @P1 @requirement
   Scenario: Spells learned from scrolls
-    Wanted: An arcane caster copies a scroll's spell into their book: a scroll's use names its spell; the act takes time and an Arcana check, and spends the scroll; only an arcane tradition (classes.json's scroll proficiency read at last). Acceptance: a fragment where a mage reads a scroll of a spell they lack, copies it, and casts it; a warrior cannot copy it | the owner, 10 December (asks/2026-12-10-casters.md)
+    Wanted: An arcane caster copies a scroll's spell into their book: a scroll's use names its spell; the act takes time and an Arcana check, and spends the scroll; only an arcane tradition (classes.json's scroll proficiency read at last). Acceptance: a fragment where a mage reads a scroll of a spell they lack, copies it, and casts it; a warrior cannot copy it | the owner, 10 December (asks/2026-12-10-casters.md (archived: docs-decisions-2026-12-28))
     Status: open (10 Dec)
     When: M22-beta, Game
 
   @OR-8183 @P3 @requirement
   Scenario: Academician of a subschool: every spell of one subschool known
-    Wanted: A perk or paragon path for a caster whose book holds every spell of one subschool (calling, summoning, teleportation…), named for it (Academician (caller)); able to teach it whole. Needs subschool data (re-extract the SRD with subschools, map to our ids; 152 divine spells have no school) and a Mercy perk form over spells known; distinct from the party trait academician (the Academy). Acceptance: the census of subschools on the catalog, and a fragment caster granted the perk on learning the last spell | the owner, 10 December (asks/2026-12-10-casters.md)
+    Wanted: A perk or paragon path for a caster whose book holds every spell of one subschool (calling, summoning, teleportation…), named for it (Academician (caller)); able to teach it whole. Needs subschool data (re-extract the SRD with subschools, map to our ids; 152 divine spells have no school) and a Mercy perk form over spells known; distinct from the party trait academician (the Academy). Acceptance: the census of subschools on the catalog, and a fragment caster granted the perk on learning the last spell | the owner, 10 December (asks/2026-12-10-casters.md (archived: docs-decisions-2026-12-28))
     Status: open (10 Dec)
     When: M22-beta, Game
 
   @OR-8184 @P3 @direction
   Scenario: Metamagic
-    Wanted: Empower, maximize and extend as changes to an effect's amounts and durations at cast time, a spell cast through a higher slot by choice; quicken once there are action costs (OR-8185); feats to take them and a way to choose them in the fight's menu | the owner, 10 December (asks/2026-12-10-casters.md)
+    Wanted: Empower, maximize and extend as changes to an effect's amounts and durations at cast time, a spell cast through a higher slot by choice; quicken once there are action costs (OR-8185); feats to take them and a way to choose them in the fight's menu | the owner, 10 December (asks/2026-12-10-casters.md (archived: docs-decisions-2026-12-28))
     Status: open (10 Dec)
     When: M22-beta, Game
 
   @OR-8185 @P2 @requirement
   Scenario: Action costs in a fight: free, move and standard
-    Wanted: Combat counts actions per turn as one number; the shared blocker of Spell Mastery's free action and quicken, and of the effects pipeline's honesty about what a turn holds. Acceptance: a fight's turn offers a free action beside its standard one, and a fragment spec proves one free action does not spend the turn | the owner, 10 December (asks/2026-12-10-casters.md)
+    Wanted: Combat counts actions per turn as one number; the shared blocker of Spell Mastery's free action and quicken, and of the effects pipeline's honesty about what a turn holds. Acceptance: a fight's turn offers a free action beside its standard one, and a fragment spec proves one free action does not spend the turn | the owner, 10 December (asks/2026-12-10-casters.md (archived: docs-decisions-2026-12-28))
     Status: open (10 Dec)
     When: M22-beta, Game
 
@@ -284,7 +284,7 @@ Feature: Spellcasting
       creation rather than refused. The catalog's load refuses a spell with no effect unless it is marked unsupported,
       and no caster can learn, be taught, be given or find (a scroll, a wand) an unsupported spell; the count of
       unsupported spells a ratchet that only falls (20 Orsino spells carry a note today). Acceptance: a small spec over
-      the catalog, every learnable list and every item's use | the owner, 10 December (asks/2026-12-10-casters.md)
+      the catalog, every learnable list and every item's use | the owner, 10 December (asks/2026-12-10-casters.md (archived: docs-decisions-2026-12-28))
     Status: open (10 Dec)
     When: M22-beta, Instruments
 
@@ -294,7 +294,7 @@ Feature: Spellcasting
       specialise in a school once: the Evoker, the Warden, the Summoner, the Seer, the Charmer, the Veiled, the
       Bone-Reader or the Shaper, each one more prepared spell a level of its school and one or two schools given up;
       the generalist one more spell known a level. Acceptance: a fragment for each school, its extra slot cast and its
-      given-up school refused | the owner, 12 December (asks/2026-12-12-arcane-prestige.md;
+      given-up school refused | the owner, 12 December (asks/2026-12-12-arcane-prestige.md (archived: docs-decisions-2026-12-28);
       doc/design/arcane-paths-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M22-beta, Game
@@ -305,7 +305,7 @@ Feature: Spellcasting
       the god's domains, one domain slot a level, the granted powers, a divine focus from the fourth level, undead
       turned at theurge levels; the faithful's support held to a high standard. contact other plane and commune added
       (SRD). Acceptance: a life that swears the oath and casts a domain spell from its domain slot; one who falls from
-      the standard finds the temple closed | the owner, 12 December (asks/2026-12-12-arcane-prestige.md;
+      the standard finds the temple closed | the owner, 12 December (asks/2026-12-12-arcane-prestige.md (archived: docs-decisions-2026-12-28);
       doc/design/arcane-paths-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M22-beta, Game
@@ -315,7 +315,7 @@ Feature: Spellcasting
     Wanted: A profession taught by someone who has it (the Arcane Tinker first, in the reference town), its checks and
       makings read by play; two held together opening a third (Mechatronics + Mathematician = Technomancer; Astronomer +
       Mathematician = Orrerist; Alchemist + Physician = Iatromancer). Acceptance: one profession taught and used, one
-      combination opened | the owner, 12 December (asks/2026-12-12-arcane-prestige.md;
+      combination opened | the owner, 12 December (asks/2026-12-12-arcane-prestige.md (archived: docs-decisions-2026-12-28);
       doc/design/arcane-paths-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M22-beta, Game
@@ -325,7 +325,7 @@ Feature: Spellcasting
     Wanted: Very rare: a temporal refugee's origin, or the profession algebra carried to its end and a device made to
       prove it; a week's labor makes a device with seasonal charges, animated objects with one role, effects on chance
       itself at the top. Acceptance: a life of the origin makes a device that the world keeps and uses it a season later
-      | the owner, 12 December (asks/2026-12-12-arcane-prestige.md;
+      | the owner, 12 December (asks/2026-12-12-arcane-prestige.md (archived: docs-decisions-2026-12-28);
       doc/design/arcane-paths-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M22-beta, Game
@@ -335,7 +335,7 @@ Feature: Spellcasting
     Wanted: The conditions the SRD's spells and the lights family rest on, none of which data/catalog/conditions.json
       has (62 today): each with its SRD effect on rolls and actions, its duration and what ends it, and a fragment spec
       each (a Kyr fragment with a minimal prelude, no world). Acceptance: each condition applied and ended in a
-      fragment; the fight's forecast and the sheet say it | the owner, 12 December (asks/2026-12-12-lights.md;
+      fragment; the fight's forecast and the sheet say it | the owner, 12 December (asks/2026-12-12-lights.md (archived: docs-decisions-2026-12-28);
       doc/design/lights-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: duplicate (12 Dec): split into OR-8344 to OR-8347; the conditions exist in Orsino's catalogue, scoped to a
       fight and graded against Orsino (doc/design/conditions-2026-12-12.md (archived: docs-prune-2026-12-28))
@@ -347,7 +347,7 @@ Feature: Spellcasting
       lights spell sets the place's light level; a lights effect is undone by darkness of higher level. Then the
       Illuminationist perk (dancing lights and a homologue known, a scroll of another, the place lit a step brighter)
       played through the oubliette. Acceptance: a pin for each spell's defining behaviour; the Illuminationist's
-      oubliette walked to the cellar without a match struck | the owner, 12 December (asks/2026-12-12-lights.md;
+      oubliette walked to the cellar without a match struck | the owner, 12 December (asks/2026-12-12-lights.md (archived: docs-decisions-2026-12-28);
       doc/design/lights-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     Note: researched 14 December (doc/design/research-2026-12-14-light-sound.md (archived: docs-prune-2026-12-28)): its
@@ -361,7 +361,7 @@ Feature: Spellcasting
       black, flirtatious, marshalling, capricious, signal, drowned, reading, seeking, way-, hearth and remembering
       lights; and foxfire, fireflies, will-o'-wisp and corposant, already words for a light, without the affix), each
       granted with its domain and cast as arcane by a theurge who takes it. Acceptance: each met by a caster of its
-      domain in a fragment; remembering lights' past told as told | the owner, 12 December (asks/2026-12-12-lights.md;
+      domain in a fragment; remembering lights' past told as told | the owner, 12 December (asks/2026-12-12-lights.md (archived: docs-decisions-2026-12-28);
       doc/design/lights-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M23, Game
@@ -371,7 +371,7 @@ Feature: Spellcasting
     Wanted: The four as written, on what they need: an affliction with a daily course (radiance-sickness), alignment on
       creatures (rectifying glare's −2 to the evil-aligned), madness as a lasting confusion, vaporising by HD threshold;
       each taught by its paragon quest. Acceptance: each spell's defining behaviour pinned; the sickness's course kept
-      by the world | the owner, 12 December (asks/2026-12-12-lights.md;
+      by the world | the owner, 12 December (asks/2026-12-12-lights.md (archived: docs-decisions-2026-12-28);
       doc/design/lights-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M24, Game
@@ -382,7 +382,7 @@ Feature: Spellcasting
       character has (a scroll's marginalia, a lit window in a wall, a priest's remark); lights scrolls on Deem treasure
       tables; the three paragon quests; the Illuminationist perk. World content: waits on the reference game's
       fifth-expedition question. Acceptance: the Lantern found on each of its three grounds by a cold-play agent, never
-      handed | the owner, 12 December (asks/2026-12-12-lights.md;
+      handed | the owner, 12 December (asks/2026-12-12-lights.md (archived: docs-decisions-2026-12-28);
       doc/design/lights-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M24, World
@@ -392,7 +392,7 @@ Feature: Spellcasting
     Wanted: The epic series, each operation a deed and a spell the world keeps; the seventh, Second Dawn, a season
       without night over one hex, its undead destroyed and its sky, crops, trade and creatures changed, written to the
       world. Acceptance: Second Dawn's consequences read by the world after a season, not only told | the owner, 12
-      December (asks/2026-12-12-lights.md; doc/design/lights-2026-12-12.md (archived: docs-prune-2026-12-28))
+      December (asks/2026-12-12-lights.md (archived: docs-decisions-2026-12-28); doc/design/lights-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M25, Game
 
@@ -406,7 +406,7 @@ Feature: Spellcasting
       turned back told why; the guru overcome, not slain, teaching that a figment of sight and one of sound held
       together are a thing; the path a prestige path of the Lantern (OR-8337) and the Bellwright (OR-8349), crowned by
       simulacrum as a ninth-level spell, "sort of a greater _illusion_" (the SRD's is seventh-level; Kyrie's departs
-      on purpose), a duplicate the world keeps as a companion | the owner, 14 December (asks/2026-12-14-hologram-mage.md)
+      on purpose), a duplicate the world keeps as a companion | the owner, 14 December (asks/2026-12-14-hologram-mage.md (archived: docs-decisions-2026-12-28))
     Status: open (14 Dec)
     How: after the light and sound first slices (OR-8334, OR-8348) and their conditions (OR-8345 to OR-8347); maze
       from the SRD and simulacrum as Kyrie's own ninth-level illusion; a companion able to be the second caster; the
@@ -428,7 +428,7 @@ Feature: Spellcasting
       without a roll (one per two levels, at most five), the creature traced a minute (it glows, cannot hide, and ranged
       attacks ignore range penalties, concealment and darkness against it). Needs the fight to read range, not only
       positions. Acceptance: a fragment where an archer's attacks against a traced far foe lose their penalties | the
-      owner, 12 December (asks/2026-12-12-lights-glares-candles.md;
+      owner, 12 December (asks/2026-12-12-lights-glares-candles.md (archived: docs-decisions-2026-12-28);
       doc/design/lights-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M23, Game
@@ -440,7 +440,7 @@ Feature: Spellcasting
       their strength and source, the mind (rectifying glare), the way (find the path in large, shown on the map leg by
       leg), and deeds (radiant by the grave deeds the world keeps, never the caster's word). Acceptance: each glare's
       truth read from the world, pinned in a fragment; glare of destiny's way drawn only on the map | the owner, 12
-      December (asks/2026-12-12-lights-glares-candles.md;
+      December (asks/2026-12-12-lights-glares-candles.md (archived: docs-decisions-2026-12-28);
       doc/design/lights-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M24, Game
@@ -450,7 +450,7 @@ Feature: Spellcasting
     Wanted: The eight of doc/design/lights-2026-12-12.md (archived: docs-prune-2026-12-28), each met on its occasion in
       play: beacon lights in the survival cycle (lost alive), festival lights as a pleasant activity in a town,
       guttering lights for stealth. Acceptance: each spell's defining behaviour pinned | the owner, 12 December
-      (asks/2026-12-12-lights-glares-candles.md; doc/design/lights-2026-12-12.md (archived: docs-prune-2026-12-28))
+      (asks/2026-12-12-lights-glares-candles.md (archived: docs-decisions-2026-12-28); doc/design/lights-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M24, Game
 
@@ -462,7 +462,7 @@ Feature: Spellcasting
       blue (protection from evil or good, secret ways revealed), red (a detection or divination without a slot; the
       followed aim shown from afar and one step past what the character knows), green (wall of fire), gold (1d6 healed a
       turn), and the lead's white (undead kept out) and grey (silence). Acceptance: a chandler's life makes each candle
-      and spends it in play | the owner, 12 December (asks/2026-12-12-lights-glares-candles.md;
+      and spends it in play | the owner, 12 December (asks/2026-12-12-lights-glares-candles.md (archived: docs-decisions-2026-12-28);
       doc/design/lights-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M24, Game
@@ -472,7 +472,7 @@ Feature: Spellcasting
     Wanted: The candle's first proof before any chandler exists: a gold candle rolled on the barrow's treasure table;
       lit, set down, its place candlelit, each of the company's acts a turn, everyone in its light healed 1d6 a turn;
       snuffed and lit again, its turns a budget. Acceptance: a fragment with a candle burnt through its turns; the
-      barrow's table draws it on some seeds | the owner, 12 December (asks/2026-12-12-lights-glares-candles.md;
+      barrow's table draws it on some seeds | the owner, 12 December (asks/2026-12-12-lights-glares-candles.md (archived: docs-decisions-2026-12-28);
       doc/design/lights-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M23, Game
@@ -483,7 +483,7 @@ Feature: Spellcasting
       place and beyond (the build that can't sneak); silence ends the family. Then the Resonant start through the
       oubliette. Needs the conditions (OR-8345, OR-8346) and hearing as a state. Acceptance: each spell's defining
       behaviour pinned; a sonic spell cast in the cellar heard in the yard | the owner, 12 December
-      (asks/2026-12-12-conditions-sonic.md; doc/design/sonic-2026-12-12.md (archived: docs-prune-2026-12-28))
+      (asks/2026-12-12-conditions-sonic.md (archived: docs-decisions-2026-12-28); doc/design/sonic-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     Note: researched 14 December (doc/design/research-2026-12-14-light-sound.md (archived: docs-prune-2026-12-28)): the
       catalog holds only silence and command of sound; its first spells sound
@@ -496,7 +496,7 @@ Feature: Spellcasting
     Wanted: Bronze (an alarm), silver (the dead turned), iron (a door, lock or chain shattered a turn), glass
       (fascinated), lead (the dead bell, silence); entered at a foundry; the bronze handbell found on a treasure table
       first, as a ringing item. Acceptance: the handbell rung through its turns in a fragment, then a Bellwright's life
-      casting and ringing each | the owner, 12 December (asks/2026-12-12-conditions-sonic.md;
+      casting and ringing each | the owner, 12 December (asks/2026-12-12-conditions-sonic.md (archived: docs-decisions-2026-12-28);
       doc/design/sonic-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M24, Game
@@ -507,7 +507,7 @@ Feature: Spellcasting
       chords (stunning, shattering, countering, binding, resonant) and anthems; thunderclap and the knell; the Lost
       Chord's seven notes, sounded once to retune a hex for a season, written to the world. Acceptance: each piece
       pinned as it comes; the Lost Chord's season read by the world | the owner, 12 December
-      (asks/2026-12-12-conditions-sonic.md; doc/design/sonic-2026-12-12.md (archived: docs-prune-2026-12-28))
+      (asks/2026-12-12-conditions-sonic.md (archived: docs-decisions-2026-12-28); doc/design/sonic-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M25, Game
 

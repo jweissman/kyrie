@@ -7,7 +7,7 @@ Feature: Identity, cause, knowledge, change, authority and intent shared across 
   @OR-8156 @P3 @direction
   Scenario: Relations declared by their kind of truth
     Wanted: Inertial, derived, event, historical, temporary, epistemic, institutional: a derived relation never asserted, an event
-      never left true, a historical fact append-only, a temporary one naming its clock or ending; checked by the lint | the owner, 10 December (asks/2026-12-10-kyr-formal-analysis.md)
+      never left true, a historical fact append-only, a temporary one naming its clock or ending; checked by the lint | the owner, 10 December (asks/2026-12-10-kyr-formal-analysis.md (archived: docs-decisions-2026-12-28))
     Status: open (10 Dec)
 
   @OR-8157 @P2 @requirement
@@ -19,14 +19,14 @@ Feature: Identity, cause, knowledge, change, authority and intent shared across 
       testimony first (onto belief.kyr's heardOf and passesTo), then payment and debt, presence and witness, messages
       and tokens, needs: shared relations and general laws, each adventure's private copies rewritten onto them and
       deleted, riding the dialect's glossary. The dividend measured per adventure (install time, heap, rules evaluated a
-      turn, before and after); a concept extracted only where it removes a repeated obligation | the owner, 10 December (asks/2026-12-10-passive-patterns.md)
+      turn, before and after); a concept extracted only where it removes a repeated obligation | the owner, 10 December (asks/2026-12-10-passive-patterns.md (archived: docs-decisions-2026-12-28))
     Status: open (10 Dec)
 
   @OR-8158 @P2 @requirement
   Scenario: Testimony: what is heard, told, asked and named, as one concept on belief.kyr
     Wanted: heard… in 18 adventures, told… 15, asked… 11, spoke…, answered…, named… 7 each: private relations for who has heard
       what. Rewritten onto belief.kyr's heardOf, passesTo, overhearing and claims; each adventure's private copies and their
-      rules deleted | the owner, 10 December (asks/2026-12-10-passive-patterns.md: "register the rule repetitions")
+      rules deleted | the owner, 10 December (asks/2026-12-10-passive-patterns.md (archived: docs-decisions-2026-12-28): "register the rule repetitions")
       Archaeology (21 Dec, C01): a claim kept as a record: who asserted it, when, to whom, on what grounds, with what
       confidence and how it bears on other claims; testimony never collapsed at once into established fact | the
       owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, C01).
@@ -36,7 +36,7 @@ Feature: Identity, cause, knowledge, change, authority and intent shared across 
   @OR-8159 @P2 @requirement
   Scenario: Payment and debt: what is paid, owed, counted and sold, as one concept
     Wanted: paid… in 10 adventures, counted… 10, sold… 6: private latches for a price met or a debt settled. One shared
-      relation family (owes, paid, sold) with its laws (a debt defaults, a payment settles it, a sale moves the thing) | the owner, 10 December (asks/2026-12-10-passive-patterns.md: "register the rule repetitions")
+      relation family (owes, paid, sold) with its laws (a debt defaults, a payment settles it, a sale moves the thing) | the owner, 10 December (asks/2026-12-10-passive-patterns.md (archived: docs-decisions-2026-12-28): "register the rule repetitions")
     Status: open (10 Dec; 11 Dec, belief-1217: owes, a day, called in and paid are shared, test/small/debt-laws; the
       sale and the corpus moved onto them are not)
 
@@ -44,27 +44,27 @@ Feature: Identity, cause, knowledge, change, authority and intent shared across 
   @OR-8160 @P2 @requirement
   Scenario: Presence and witness: who was where and saw what, as one concept
     Wanted: visited… and walked… 7–8, saw… 7, crossed… 6, gate… 7: private flags for having been somewhere or seen something.
-      One shared presence and witness record (the world's own `sees` and receipts), read by every adventure | the owner, 10 December (asks/2026-12-10-passive-patterns.md: "register the rule repetitions")
+      One shared presence and witness record (the world's own `sees` and receipts), read by every adventure | the owner, 10 December (asks/2026-12-10-passive-patterns.md (archived: docs-decisions-2026-12-28): "register the rule repetitions")
     Status: open (10 Dec)
 
 
   @OR-8161 @P2 @requirement
   Scenario: Messages and tokens: letters, seals and bells as things that carry a claim
     Wanted: letter… 9, bell… 9, seal… 6, book… 7: private relations for a message carried, read, rung or broken. A token as
-      a thing carrying a claim (OR-8158's claims), read, delivered or forged by shared acts | the owner, 10 December (asks/2026-12-10-passive-patterns.md: "register the rule repetitions")
+      a thing carrying a claim (OR-8158's claims), read, delivered or forged by shared acts | the owner, 10 December (asks/2026-12-10-passive-patterns.md (archived: docs-decisions-2026-12-28): "register the rule repetitions")
     Status: open (10 Dec)
 
 
   @OR-8162 @P3 @requirement
   Scenario: Needs: fed, rested, sheltered as the shared needs, never an adventure's own
-    Wanted: fed… in 9 adventures: private relations for a need met. Onto the shared needs (core.kyr's hunger and rest), deleted | the owner, 10 December (asks/2026-12-10-passive-patterns.md: "register the rule repetitions")
+    Wanted: fed… in 9 adventures: private relations for a need met. Onto the shared needs (core.kyr's hunger and rest), deleted | the owner, 10 December (asks/2026-12-10-passive-patterns.md (archived: docs-decisions-2026-12-28): "register the rule repetitions")
     Status: open (10 Dec)
 
 
   @OR-8163 @P3 @requirement
   Scenario: Fate and keeping: what became of someone, as one concept
     Wanted: fate… in 10 adventures, kept… 9, dawned… 7: private relations for an ending reached or a vow kept. One shared
-      record of what became of whom, which the aftermath and the Annals read | the owner, 10 December (asks/2026-12-10-passive-patterns.md: "register the rule repetitions")
+      record of what became of whom, which the aftermath and the Annals read | the owner, 10 December (asks/2026-12-10-passive-patterns.md (archived: docs-decisions-2026-12-28): "register the rule repetitions")
     Status: open (10 Dec)
 
 
@@ -72,7 +72,7 @@ Feature: Identity, cause, knowledge, change, authority and intent shared across 
   Scenario: The adventures modernized onto belief.kyr
     Wanted: The corpus predates belief.kyr: knowledge, rumour, testimony, doubt and argument are hand-made per adventure. Every
       adventure's knowledge reads and writes through belief.kyr (believes, conviction, refutes, heardOf, passesTo); the
-      census counts adventures still on private knowledge relations, a ratchet that only falls | the owner, 10 December (asks/2026-12-10-passive-patterns.md: "register the rule repetitions")
+      census counts adventures still on private knowledge relations, a ratchet that only falls | the owner, 10 December (asks/2026-12-10-passive-patterns.md (archived: docs-decisions-2026-12-28): "register the rule repetitions")
     Status: open (10 Dec)
 
   Scenario: moves a belief by the world: a refuting fact heard shakes it, evidence heard of holds it firmer
@@ -114,7 +114,7 @@ Feature: Identity, cause, knowledge, change, authority and intent shared across 
       the same kind of thing, checked by one lint and read by one oracle (OR-8154). First slice: effect strings and
       typed effects lowered into the act model World Kyr already has, so a field spell and a fight's spell share it;
       the formal analysis's relation kinds (OR-8156) and rule kinds (OR-8155) on the same model | the owner,
-      10 December (asks/2026-12-10-casters.md; asks/2026-12-10-kyr-formal-analysis.md)
+      10 December (asks/2026-12-10-casters.md (archived: docs-decisions-2026-12-28); asks/2026-12-10-kyr-formal-analysis.md (archived: docs-decisions-2026-12-28))
     Status: open (10 Dec)
     When: M22-beta, Instruments
 
@@ -125,7 +125,7 @@ Feature: Identity, cause, knowledge, change, authority and intent shared across 
       neighbours and roots by stable ids; a lint that every result is reachable from the roots and no concept is named
       two ways. The occupations algebra (356 rules, 288 concepts) first. Acceptance: the table built for occupations; a
       fragment spec of combine, parents and depth; the lint in check:fast | the owner, 12 December
-      (asks/2026-12-12-combination-algebra.md;
+      (asks/2026-12-12-combination-algebra.md (archived: docs-decisions-2026-12-28);
       doc/design/combination-algebra-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M23, Instruments
@@ -136,7 +136,7 @@ Feature: Identity, cause, knowledge, change, authority and intent shared across 
       kind, or a candidate); a concept's lineages to the roots and its neighbours; a census by domain; an interactive
       bench where a candidate is kept or rejected, the kept written to the algebra's file as a rule. Acceptance: a
       candidate kept at the bench is a rule the next combine answers | the owner, 12 December
-      (asks/2026-12-12-combination-algebra.md;
+      (asks/2026-12-12-combination-algebra.md (archived: docs-decisions-2026-12-28);
       doc/design/combination-algebra-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M23, Instruments
@@ -146,7 +146,7 @@ Feature: Identity, cause, knowledge, change, authority and intent shared across 
     Wanted: Where no rule combines two concepts, their kinds' small algebra answers, else a candidate composed by Deem's
       templates (a name, a kind, its parents) shown as a proposal and never put in play unreviewed. Acceptance: every
       pair of the occupation roots answered, each saying how | the owner, 12 December
-      (asks/2026-12-12-combination-algebra.md;
+      (asks/2026-12-12-combination-algebra.md (archived: docs-decisions-2026-12-28);
       doc/design/combination-algebra-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M24, Instruments

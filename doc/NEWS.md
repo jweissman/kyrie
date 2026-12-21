@@ -3,7 +3,7 @@
 *The latest news of the work, kept by the lead at each landing batch until it is generated (OR-7949): the mission, the
 sprint, and the large initiatives, each in a few lines. `scripts/support status` prints it with the burn-down counted
 from the tree. What is true of the product is [STATUS.md](STATUS.md); what is ruled is
-[design/DIRECTION.md](design/DIRECTION.md).*
+[DECISIONS.md](DECISIONS.md).*
 
 **As of 7 December 2026.**
 

@@ -79,7 +79,7 @@ Feature: Levels and growth
       a reflected spell, a consumable's multiplier, a body that cannot be raised), each made to run by a fragment; then
       a census that each of the 100 is offered to a life somewhere, a trait no life can take a row of its own.
       Acceptance: the coverage report's traits all executable, the census held at zero | the owner, 12 December
-      (asks/2026-12-12-feats.md; doc/design/feats-2026-12-12.md (archived: docs-prune-2026-12-28))
+      (asks/2026-12-12-feats.md (archived: docs-decisions-2026-12-28); doc/design/feats-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M22-beta, Game
 
@@ -90,6 +90,6 @@ Feature: Levels and growth
       Death (the owner's) on a ki pool and the death save first, then one feat a calling that needs nothing new (Second
       Wind, Arcane Ward, Light Fingers, Votive, Mocking Verse, Forager, Foreseen, Stubborn, Commanding Presence).
       Acceptance: a fragment for each feat, offered at a level and read by play | the owner, 12 December
-      (asks/2026-12-12-feats.md; doc/design/feats-2026-12-12.md (archived: docs-prune-2026-12-28))
+      (asks/2026-12-12-feats.md (archived: docs-decisions-2026-12-28); doc/design/feats-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M22-beta, Game

@@ -527,7 +527,7 @@ Feature: Testing instruments
       quarantine.json, canary.json, the feature files) in the same commit; test/small, support and fixtures stay; specs
       no scenario names listed, then each given its capability or retired with its reason. Acceptance: test's root holds
       folders alone; every lane's count unchanged by the move | the owner, 12 December
-      (asks/2026-12-12-kyrie-namespace.md; doc/design/kyrie-front-door-2026-12-12.md (archived: docs-prune-2026-12-28))
+      (asks/2026-12-12-kyrie-namespace.md (archived: docs-decisions-2026-12-28); doc/design/kyrie-front-door-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M22-beta, Instruments
 
@@ -558,7 +558,7 @@ Feature: Testing instruments
 
   @OR-8441 @P2 @requirement
   Scenario: The key pages sheeted at a large desk's size each night
-    Wanted: The contact sheets' nightly job adds 1920x1440 for the key pages: the title, creation, the first hour, a fight and the rail, in a folder of their own beside the nightly's sizes (some walks only, no ratchet). Acceptance: the nightly's artifact holds the 1920x1440 pages; the walk reaches every page at that size | the owner, 13 December, afternoon (asks/2026-12-13-contact-sheets-review-journey.md)
+    Wanted: The contact sheets' nightly job adds 1920x1440 for the key pages: the title, creation, the first hour, a fight and the rail, in a folder of their own beside the nightly's sizes (some walks only, no ratchet). Acceptance: the nightly's artifact holds the 1920x1440 pages; the walk reaches every page at that size | the owner, 13 December, afternoon (asks/2026-12-13-contact-sheets-review-journey.md (archived: docs-decisions-2026-12-28))
     Status: closed (13 Dec): .github/workflows/contact-sheets.yml's scheduled run sheets title, make, hour, fight and rail
       at 1920x1440 into contact-sheets/desk; run here at that size: 37 pages, none missed, no breach of the frame, one
       line below AA (a fight's blow, 4.38:1, OR-8444)
@@ -566,25 +566,25 @@ Feature: Testing instruments
 
   @OR-8479 @P2 @requirement
   Scenario: A ratchet-zero party: every open ratchet driven toward zero
-    Wanted: Every ratchet in ratchets.json and the quality and quantity baselines listed with its value, its gap to zero and what zero would take; the cheap ones driven to zero first, each its own commit, the party held over the next days. Acceptance: the census written, and the count of ratchets at zero risen | the owner, 13 December, evening (asks/2026-12-13-ratchet-zero.md)
+    Wanted: Every ratchet in ratchets.json and the quality and quantity baselines listed with its value, its gap to zero and what zero would take; the cheap ones driven to zero first, each its own commit, the party held over the next days. Acceptance: the census written, and the count of ratchets at zero risen | the owner, 13 December, evening (asks/2026-12-13-ratchet-zero.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec)
     When: M22-beta, Instruments
 
   @OR-8480 @P2 @requirement
   Scenario: The file limit tightened by five, to see where the logic centres
-    Wanted: max-lines 380 to 375: the files that break it listed as where the core logic centres, each split along a seam the code already has, never merely to meet the number. Acceptance: the lint passing at 375, the list of the files split and their seams written down | the owner, 13 December, evening (asks/2026-12-13-ratchet-zero.md)
+    Wanted: max-lines 380 to 375: the files that break it listed as where the core logic centres, each split along a seam the code already has, never merely to meet the number. Acceptance: the lint passing at 375, the list of the files split and their seams written down | the owner, 13 December, evening (asks/2026-12-13-ratchet-zero.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec)
     When: M22-beta, Instruments
 
   @OR-8481 @P3 @direction
   Scenario: The patterns repeated across the largest files, and what they suggest
-    Wanted: The obligations the largest files repeat (not their shapes), and the helpers, support classes, frameworks or language forms that would lighten the footprint, written up before anything is extracted | the owner, 13 December, evening (asks/2026-12-13-ratchet-zero.md)
+    Wanted: The obligations the largest files repeat (not their shapes), and the helpers, support classes, frameworks or language forms that would lighten the footprint, written up before anything is extracted | the owner, 13 December, evening (asks/2026-12-13-ratchet-zero.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec)
     When: M22-beta, Instruments
 
   @OR-8482 @P2 @requirement
   Scenario: Each boundary's source lines held by a ratchet
-    Wanted: A ratchet on the source lines of each architectural boundary (kyr-lang, the runtime, the player, the setting modules, web), read by the layers the import lint knows; each may only fall. Acceptance: the ratchets in ratchets.json, measured by a census script, held by a spec | the owner, 13 December, evening (asks/2026-12-13-ratchet-zero.md)
+    Wanted: A ratchet on the source lines of each architectural boundary (kyr-lang, the runtime, the player, the setting modules, web), read by the layers the import lint knows; each may only fall. Acceptance: the ratchets in ratchets.json, measured by a census script, held by a spec | the owner, 13 December, evening (asks/2026-12-13-ratchet-zero.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec)
     When: M22-beta, Instruments
 
@@ -593,7 +593,7 @@ Feature: Testing instruments
     Wanted: The contact sheets draw Tethys's pages (its door, its first place, a talk, its company and character pages)
       at the sheets' sizes; the census and quality walks and cold play walk it as they do Westernesse; each instrument
       that reads only Westernesse says so by name or is made to read any world | the owner, 15 December
-      (asks/2026-12-15-instruments-cosmopolite-hs.md)
+      (asks/2026-12-15-instruments-cosmopolite-hs.md (archived: docs-decisions-2026-12-28))
     Status: open (15 Dec)
     When: M22-beta, Instruments
 
@@ -602,7 +602,7 @@ Feature: Testing instruments
     Wanted: "I keep getting stuck in a loop with Tethys and broken gold. Maybe there's some verification we can do
       mechanically to help authors identify places where things get stuck": one command an author runs on a campaign
       (Tethys first) that reports where the gold loops or stops and where no act leads on, by gold continuity and the
-      bounded model checker over fragments (OR-8154), each finding at its line | the owner's play, 15 December, night (asks/2026-12-15-playtest-night.md)
+      bounded model checker over fragments (OR-8154), each finding at its line | the owner's play, 15 December, night (asks/2026-12-15-playtest-night.md (archived: docs-decisions-2026-12-28))
     Status: open (15 Dec)
     When: M22-beta, Instruments
 
@@ -629,7 +629,7 @@ Feature: Testing instruments
   Scenario: The cold-play bots refreshed, and their scores the acceptance
     Wanted: "don't gate on human play, just try to close the register and maximize scores with cold play bots (it seems
       like these might need refreshing)". The cold-play rounds run again on the current page (the reference loop's
-      rubric), the agents' kinds refreshed, their scores held by the exit's condition 7 and reported each night they run | the owner, 19 December (asks/2026-12-19-opening-variation-economy.md)
+      rubric), the agents' kinds refreshed, their scores held by the exit's condition 7 and reported each night they run | the owner, 19 December (asks/2026-12-19-opening-variation-economy.md (archived: docs-decisions-2026-12-28))
     Status: open (19 Dec)
     How: refreshed so far (open-1219): the runner's prompt to version 2 (the player scores nothing), the kit's file
       rules (a log had never been written: "Edit(/var/…)" is read from the project's root; "//" is absolute), and a

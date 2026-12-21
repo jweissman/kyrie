@@ -457,7 +457,7 @@ Feature: Aims and the gold thread
   @OR-8140 @P2 @requirement
   Scenario: The followed aim on the resting scene
     Wanted: One quiet line under the place's name names the followed aim and its progress ("Earn your living · 2 of 20", OR-8040's
-      count), so the player always knows what they mean to do, with or without the gold | the lead's proposal, taken by the owner, 9 December (asks/2026-12-09-low-hanging.md)
+      count), so the player always knows what they mean to do, with or without the gold | the lead's proposal, taken by the owner, 9 December (asks/2026-12-09-low-hanging.md (archived: docs-decisions-2026-12-28))
     Spec: test/small/aim-short.test.ts
     In: the aim followed, at rest
     Test: is said by its title, with its parts done counted

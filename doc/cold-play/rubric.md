@@ -73,7 +73,7 @@ until their rules are implemented.
 ## The reference loop, version 2: a judge, caps and counts
 
 **Accepted · id `reference-loop` · version `2`** (the owner, 9 December: "How are our cold play scores so decent while
-the experience is so poor? I think our rubric needs work"; asks/2026-12-09-rubric.md). The last round on version 1 read
+the experience is so poor? I think our rubric needs work"; asks/2026-12-09-rubric.md (archived: docs-decisions-2026-12-28)). The last round on version 1 read
 84 on 5 December, with prose, memory, anchors and responsiveness at 4, while the owner's play of 9 December found seven
 P1s in one sitting. Version 1 let the player score itself on impressions, let a failure met leave its criterion
 untouched, and counted nothing. Version 2 keeps version 1's fourteen criteria and changes how they are scored.

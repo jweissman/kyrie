@@ -233,7 +233,7 @@ Feature: The Atlas: marks and their witnesses
       (recruiting only where it is hard). Dexterity and constitution are the negative space: few dexterity challenges
       and little modelling of heights, gaps or high ground; endurance tasks paid in fatigue, made easier by
       constitution, a colour of their own only if extraordinary ones earn it. Each colour later its own lifestyle and
-      day-flow | the owner, 15 December (asks/2026-12-15-atlas-attributes.md)
+      day-flow | the owner, 15 December (asks/2026-12-15-atlas-attributes.md (archived: docs-decisions-2026-12-28))
     Status: open (15 Dec)
     Note: 23 December, the owner (asks/2026-12-23-design-threads.md): "Extend OR-8651's design direction thoughtfully.
       Distinguish the Atlas's indication of stakes and opportunities from the attribute or skill genuinely tested by an
@@ -247,7 +247,7 @@ Feature: The Atlas: marks and their witnesses
       every turn exactly one of a witnessed gold step, a grave but led step, a stated frontier, or an aim completed
       and its aftermath; no two places pointing back at one another without the world changing; and the same Stand
       giving the same gold in the page's engine, the terminal and the runner. The deep loop's hanging cause
-      (gold-to-help, OR-8741's record) found on its own first | asks/2026-12-19-architecture-reframe.md ("Close gold
+      (gold-to-help, OR-8741's record) found on its own first | asks/2026-12-19-architecture-reframe.md (archived: docs-decisions-2026-12-28) ("Close gold
       continuity as a world-derived contract")
     Status: open (19 Dec; first part the same day, page-1219: the contract read at every turn by GoldRounds.breach,
       with an aim followed exactly one of a witnessed gold step (its row drawn, the one gold), a grave but led step (its

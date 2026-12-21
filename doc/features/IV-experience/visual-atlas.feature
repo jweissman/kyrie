@@ -79,54 +79,54 @@ Feature: Paintings by terrain, subject, season, weather and light
 
   @OR-8444 @P1 @requirement
   Scenario: Secondary text bright enough on every page, at every size
-    Wanted: An external review (13 December): secondary text too dark against the black, unreadable on a bright monitor or a handheld. Measured on today's sheets: one line below AA at 1920x1440 (a fight's blow, 4.38:1), one at 390 (the hand's talk). Acceptance: no line below AA on the full contact sheet at 390, 820, 1280 and 1920; the contrast ratchet at zero | the owner, 13 December, afternoon (asks/2026-12-13-contact-sheets-review-journey.md)
+    Wanted: An external review (13 December): secondary text too dark against the black, unreadable on a bright monitor or a handheld. Measured on today's sheets: one line below AA at 1920x1440 (a fight's blow, 4.38:1), one at 390 (the hand's talk). Acceptance: no line below AA on the full contact sheet at 390, 820, 1280 and 1920; the contrast ratchet at zero | the owner, 13 December, afternoon (asks/2026-12-13-contact-sheets-review-journey.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec)
     When: M22-beta, Game
 
   @OR-8445 @P2 @requirement
   Scenario: The external review's notes that hold, built; those the rulings refuse, answered
-    Wanted: The external review's notes read against today's pages and the standing rulings (the triage in the ask): centered body text left-aligned; justified text flush left; a portrait's lower edge faded into its ground; the name field's affordance; the story page's scroll thumb. Refused, with why: words in a hue (banes red, boons green), a bright filled call to action, parchment, a card round each calling's icon | the owner, 13 December, afternoon (asks/2026-12-13-contact-sheets-review-journey.md)
+    Wanted: The external review's notes read against today's pages and the standing rulings (the triage in the ask): centered body text left-aligned; justified text flush left; a portrait's lower edge faded into its ground; the name field's affordance; the story page's scroll thumb. Refused, with why: words in a hue (banes red, boons green), a bright filled call to action, parchment, a card round each calling's icon | the owner, 13 December, afternoon (asks/2026-12-13-contact-sheets-review-journey.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec)
     When: M22-beta, Game
 
   @OR-8446 @P1 @requirement
   Scenario: The frame grows with a large desk
-    Wanted: At 1920x1440 the fight's field, its telling and its rows keep their 1280 sizes in a sea of painting (the external review: "the combat UI is tucked into a tiny box"). The frame's type, its columns and the fight's cards scale with a large desk, as the frame's grid does at its other sizes. Acceptance: the 1920x1440 sheets of the fight, a resting scene and a talk looked at: the field and the rows a proportion of the window, not a fixed size | the owner, 13 December, afternoon (asks/2026-12-13-contact-sheets-review-journey.md)
+    Wanted: At 1920x1440 the fight's field, its telling and its rows keep their 1280 sizes in a sea of painting (the external review: "the combat UI is tucked into a tiny box"). The frame's type, its columns and the fight's cards scale with a large desk, as the frame's grid does at its other sizes. Acceptance: the 1920x1440 sheets of the fight, a resting scene and a talk looked at: the field and the rows a proportion of the window, not a fixed size | the owner, 13 December, afternoon (asks/2026-12-13-contact-sheets-review-journey.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec): asked again by the external design review of 24 December for creation too (asks/2026-12-24-design-review.md): at
       1920x1440 creation's question hugs the left and its rows the right, some 500 px of black between them
     When: M22-beta, Game
 
   @OR-8535 @P2 @direction
   Scenario: The diamond, closed, lets the Atlas be ignored
-    Wanted: The diamond open or closed decides whether the Atlas indicators show at all: closed, no gold and no colour on any row, so the player may wander without being led, which is hard otherwise and may be part of the wandering feeling | the owner, 13 December, night (asks/2026-12-13-rail-and-sheet.md)
+    Wanted: The diamond open or closed decides whether the Atlas indicators show at all: closed, no gold and no colour on any row, so the player may wander without being led, which is hard otherwise and may be part of the wandering feeling | the owner, 13 December, night (asks/2026-12-13-rail-and-sheet.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec)
     How: a HUD state the engine keeps (the session's), every client drawing the rows' indicators by it
     When: M22-beta, Game
 
   @OR-8536 @P2 @direction
   Scenario: The compass leads, quietly, where it is asked to
-    Wanted: The non-lens tools draw what they find in dim grey when selected: the compass the routes. A point of interest may be set for it to lead to; by default it points out of the current structure, never solving a maze for the player | the owner, 13 December, night (asks/2026-12-13-rail-and-sheet.md)
+    Wanted: The non-lens tools draw what they find in dim grey when selected: the compass the routes. A point of interest may be set for it to lead to; by default it points out of the current structure, never solving a maze for the player | the owner, 13 December, night (asks/2026-12-13-rail-and-sheet.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec)
     How: the compass's leading a projection the engine owns (Bearings), its target the session's; a maze's own ways not given away
     When: M22-beta, Game
 
   @OR-8537 @P1 @defect
   Scenario: The key lens says what it marks
-    Wanted: What the key lens indicates is unclear; at the least a hover names the kind of thing it marks ("places", "people"). Acceptance: every lens names its kind on hover, on every client | the owner, 13 December, night (asks/2026-12-13-rail-and-sheet.md)
+    Wanted: What the key lens indicates is unclear; at the least a hover names the kind of thing it marks ("places", "people"). Acceptance: every lens names its kind on hover, on every client | the owner, 13 December, night (asks/2026-12-13-rail-and-sheet.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec)
     How: a lens's kind as an engine hint beside its marks (one derivation per lens)
     When: M22-beta, Game
 
   @OR-8538 @P2 @requirement
   Scenario: The rail is unobtrusive and still easy to press
-    Wanted: The rail hidden until the player presses something that is not a menu row, then shown; still easily pressed when shown; seen at 1280 and 390 | the owner, 13 December, night (asks/2026-12-13-rail-and-sheet.md)
+    Wanted: The rail hidden until the player presses something that is not a menu row, then shown; still easily pressed when shown; seen at 1280 and 390 | the owner, 13 December, night (asks/2026-12-13-rail-and-sheet.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec)
     How: the rail's showing a HUD state; contact sheets at 1280 and 390
     When: M22-beta, Game
 
   @OR-8539 @P1 @defect
   Scenario: A lens chosen stays chosen across screens and acts
-    Wanted: Lens selections are lost when the screen changes or an act is done; they are part of the HUD, not the scene. Acceptance: a lens chosen stays chosen across acts, screens and a page drawn again, until the player puts it away | the owner, 13 December, night (asks/2026-12-13-rail-and-sheet.md)
+    Wanted: Lens selections are lost when the screen changes or an act is done; they are part of the HUD, not the scene. Acceptance: a lens chosen stays chosen across acts, screens and a page drawn again, until the player puts it away | the owner, 13 December, night (asks/2026-12-13-rail-and-sheet.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec)
     How: the chosen lens held by the session (as attention is: SessionAttention), never by the page alone
     When: M22-beta, Game

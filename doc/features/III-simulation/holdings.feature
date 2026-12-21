@@ -9,7 +9,7 @@ Feature: Land, workshops, houses, ships and other holdings got and kept
     Wanted: Every life begins with what a free company needs and a safe-house to grow (a barracks, a church, a grand
       estate), with a retinue, allies and entourage in regiments, and close lieutenants as its staff or officers; an
       aristocrat begins with an estate and much more; Westernesse and Tethys play this core alike, each by its own
-      words (OR-8615, OR-8617, OR-8621) | the owner, 15 December (asks/2026-12-15-tethys-company-rail.md)
+      words (OR-8615, OR-8617, OR-8621) | the owner, 15 December (asks/2026-12-15-tethys-company-rail.md (archived: docs-decisions-2026-12-28))
       Archaeology (21 Dec, A09, E11): the safe-house becomes what the company does in it (a guildhall, barracks,
       laboratory, workshop, church, academy or estate), each a productive institution that transforms resources and
       opens processes, never a cosmetic upgrade; owning it carries upkeep and risk, not a daily gold award | the
@@ -21,7 +21,7 @@ Feature: Land, workshops, houses, ships and other holdings got and kept
   Scenario: One place tree, containment only
     Wanted: The owner, 9 December: one place tree for navigation and containment, "containment ONLY", kept apart from
       adjacency and reachability; OR-8128 (the hex at once) and OR-8132 (nested containment) built on it, not apart.
-      After beta | the owner, 9 December (asks/2026-12-09-campaign-structure.md); unticketed until the lead's
+      After beta | the owner, 9 December (asks/2026-12-09-campaign-structure.md (archived: docs-decisions-2026-12-28)); unticketed until the lead's
       spin-down review of 15 December
     Status: open (15 Dec)
     When: after M22-beta
@@ -30,7 +30,7 @@ Feature: Land, workshops, houses, ships and other holdings got and kept
   Scenario: Standing commitments
     Wanted: The owner, 9 December, "potentially the most important investment": standing commitments, a company's
       undertakings that persist and recur (a stipend, a patrol, a vow), kept by the world and read by play. After beta
-      | the owner, 9 December (asks/2026-12-09-campaign-structure.md); unticketed until the lead's spin-down review
+      | the owner, 9 December (asks/2026-12-09-campaign-structure.md (archived: docs-decisions-2026-12-28)); unticketed until the lead's spin-down review
       Archaeology (21 Dec, F01, C08): one common process: an undertaking belongs to an actor or an institution,
       advances on the world's clock under a policy, and can be observed or interrupted; a vow, a patrol, a research
       programme and a military expedition share it, and so does an adversary's plan | the owner's archaeology, 21

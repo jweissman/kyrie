@@ -7,10 +7,11 @@ import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { PlaySession } from '../../src/session/play-session';
 import { Played } from '../support/played';
 
-// OR-7968 (the language track's gate 2; asks/2026-12-07-maturity-path.md §1): every Action and Topic has one
-// installation-qualified identity, carried in the module made (conformed) and qualified as it is installed; every
-// reference to one is bound or refused before installation, where it was written; and the committed act's event and
-// receipt read the identity off the act carried out, so that an act an installation renames is still the act it is.
+// OR-7968 (the language track's gate 2; asks/2026-12-07-maturity-path.md (archived: docs-decisions-2026-12-28) §1):
+// every Action and Topic has one installation-qualified identity, carried in the module made (conformed) and qualified
+// as it is installed; every reference to one is bound or refused before installation, where it was written; and the
+// committed act's event and receipt read the identity off the act carried out, so that an act an installation renames
+// is still the act it is.
 const phrases = MercyPhrases.library(readFileSync(join(import.meta.dir, '../../data/rules/scene.mercy'), 'utf8'),
   'scene.mercy');
 const bell = (more = '') => `Module bell "A bell" {

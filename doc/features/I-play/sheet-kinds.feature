@@ -129,7 +129,7 @@ Feature: Skills as competence, abilities as interventions, perks as exceptional 
   Scenario: A build's change shown in figures, before and after
     Wanted: Wielding, wearing or taking off a thing says what it changes in the battle line's figures (CharacterSheets.compare,
       BattleLines): on the row before it is pressed ("Wield the battleaxe: blow 1d8+2, +1.5 avg; armour unchanged") and in
-      the battle band after | the lead's proposal, taken by the owner, 9 December (asks/2026-12-09-low-hanging.md)
+      the battle band after | the lead's proposal, taken by the owner, 9 December (asks/2026-12-09-low-hanging.md (archived: docs-decisions-2026-12-28))
     Status: open (9 Dec)
 
   Scenario: says a member's fight in figures at the head of their page, each the one a fight reads
@@ -137,28 +137,28 @@ Feature: Skills as competence, abilities as interventions, perks as exceptional 
     In: the battle line
     Test: says the figures a fight reads: the die to land a blow, the armour class, the hit points, who goes first
     Sources: the owner, 9 December ("The character page is still a mess … We need to frontload some clear battle damage
-      stats; representative magical attacks/special abilities and _their_ battle stats", asks/2026-12-09-campaign-structure.md);
+      stats; representative magical attacks/special abilities and _their_ battle stats", asks/2026-12-09-campaign-structure.md (archived: docs-decisions-2026-12-28));
       the blow with its average, the die, the armour and who goes first under the head, then up to two harms the member
       can use, strongest first, each by its line and average (BattleLines); contact sheets of the character walk at
       1280x800 and 390x844, looked at, none below AA
 
   @OR-8373 @P1 @requirement
   Scenario: The character page as a game's hero screen, not an administrative sheet
-    Wanted: A huge image of the hero intruding from beyond the viewport, their name as the huge title, quick vitals; clear sections for each kind of thing that belongs there (perks, gear, bonds, knowledge…), compact, never scrolled; a lookbook entry of several heroes at different levels to judge it by. Acceptance: the lookbook entry looked at; a cold aesthetic evaluation | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night.md)
+    Wanted: A huge image of the hero intruding from beyond the viewport, their name as the huge title, quick vitals; clear sections for each kind of thing that belongs there (perks, gear, bonds, knowledge…), compact, never scrolled; a lookbook entry of several heroes at different levels to judge it by. Acceptance: the lookbook entry looked at; a cold aesthetic evaluation | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night.md (archived: docs-decisions-2026-12-28))
     Status: open (12 Dec): the external design review of 24 December asks the same of the pack and the sheet:
       firmer sections and larger type, so the rows do not blur (asks/2026-12-24-design-review.md)
     When: M22-beta, Game
 
   @OR-8540 @P1 @direction
   Scenario: The character sheet, a surgical strike: columns that each develop an aspect
-    Wanted: The character page is still a mess. After the encyclopedia's first iterations, a slice: the sheet as columns that each develop one aspect of the character: inventory; stats (the SRD's six and the supporting ones, HP, AC, XP and saves); skills; abilities and spells; feats, perks and flaws; legends and myths; distinctions (achievements, faction status). Each standing has its own: a commoner only inventory, stats, skills and abilities. The register's historical sheet asks and rows reviewed and gathered into it | the owner, 13 December, night (asks/2026-12-13-rail-and-sheet.md)
+    Wanted: The character page is still a mess. After the encyclopedia's first iterations, a slice: the sheet as columns that each develop one aspect of the character: inventory; stats (the SRD's six and the supporting ones, HP, AC, XP and saves); skills; abilities and spells; feats, perks and flaws; legends and myths; distinctions (achievements, faction status). Each standing has its own: a commoner only inventory, stats, skills and abilities. The register's historical sheet asks and rows reviewed and gathered into it | the owner, 13 December, night (asks/2026-12-13-rail-and-sheet.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec)
     How: after OR-8503 to OR-8508's first rounds; a review of the register's sheet rows first, then one slice through the reference life; contact sheets at 1280, 390 and 1920
     When: M22-beta, Game
 
   @OR-8541 @P1 @requirement
   Scenario: The inventory is a body plan, by drag and drop, its slots by who you are
-    Wanted: The inventory is still not a body plan. Not every life has every slot: nobles a cloak and a charm, and a second ring in place of the tool; a book only for the literate, books for mystics; a focus object for divine casters, for the most part; more slots overall, the psion's orbit of buff stones circling the head. Arranged by drag and drop | the owner, 13 December, night (asks/2026-12-13-rail-and-sheet.md)
+    Wanted: The inventory is still not a body plan. Not every life has every slot: nobles a cloak and a charm, and a second ring in place of the tool; a book only for the literate, books for mystics; a focus object for divine casters, for the most part; more slots overall, the psion's orbit of buff stones circling the head. Arranged by drag and drop | the owner, 13 December, night (asks/2026-12-13-rail-and-sheet.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec)
     How: slots as data of standing and calling (the engine's), the body plan drawn from them; drag and drop as the page's gesture for the engine's own moves
     When: M22-beta, Game
@@ -170,7 +170,7 @@ Feature: Skills as competence, abilities as interventions, perks as exceptional 
       page's inventory drawn alone on a fixture company (a noble, a mystic, a warrior: their body plans differ, OR-8541),
       every move a player makes there (equip, take off, move between slots, give to another, drop, read a thing) a
       press or a drag through the engine's own moves, and its interaction specs cheap enough for the push lane. The
-      body plan is designed and proven here | the owner, 14 December (asks/2026-12-14-lookbook-mwes.md)
+      body plan is designed and proven here | the owner, 14 December (asks/2026-12-14-lookbook-mwes.md (archived: docs-decisions-2026-12-28))
     Status: open (14 Dec)
     How: an inventory specimen in the lookbook played live on a fixture company (as OR-8571); page-object specs of the
       engine's moves headless, under a second each; one browser spec for drag and drop and touch
@@ -190,7 +190,7 @@ Feature: Skills as competence, abilities as interventions, perks as exceptional 
       over two pages and candidly a mess right now." Information architecture and a story told by the data's flow; the
       main sheet the build (a large hero image to the left of the profile to be tried), inventory a sheet of its own,
       spells and abilities another; less a web app, more a game; any difference the engine makes about a character shown
-      on the sheet. Not before the core experience is great, but a great sheet is part of it (r4 §15) | the owner's playtest, 18 December, night (asks/2026-12-18-playtest-night.md)
+      on the sheet. Not before the core experience is great, but a great sheet is part of it (r4 §15) | the owner's playtest, 18 December, night (asks/2026-12-18-playtest-night.md (archived: docs-decisions-2026-12-28))
     Status: open (18 Dec)
     When: M22-beta, Game
 
@@ -199,7 +199,7 @@ Feature: Skills as competence, abilities as interventions, perks as exceptional 
     Wanted: "anything in the character sheet should be impactful in the world: there should be at least tens of
       scenarios where a given skill or ability is relevant (this is maybe a very sharp constraint that we could
       ratchet?)". A census of each skill's and ability's uses in the world's acts, checks and situations, every one on
-      the sheet held to a floor that only rises | the owner's playtest, 18 December, night (asks/2026-12-18-playtest-night.md)
+      the sheet held to a floor that only rises | the owner's playtest, 18 December, night (asks/2026-12-18-playtest-night.md (archived: docs-decisions-2026-12-28))
     Status: open (18 Dec)
     When: M22-beta, World
 

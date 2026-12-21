@@ -30,7 +30,7 @@ branch each time its tests pass, so it is always the latest version.
 |---|---|
 | what Kyrie is, in one document | [the product bible](doc/BIBLE.md) |
 | the current state of the project | [doc/STATUS.md](doc/STATUS.md) and the running log in [doc/NEWS.md](doc/NEWS.md) |
-| the design and where it is heading | [doc/design/DIRECTION.md](doc/design/DIRECTION.md), [the vision](doc/design/VISION.md), [the doctrine](doc/design/DOCTRINE.md) |
+| the design and where it is heading | [the decisions](doc/DECISIONS.md), [the vision](doc/design/VISION.md), [the doctrine](doc/design/DOCTRINE.md) |
 | writing adventures and content | [the authoring guide](doc/dev/authoring.md) and [data/README.md](data/README.md) |
 | how the code is organised | [the architecture overview](doc/architecture/README.md) and [the contract](doc/CONTRACT.md) |
 | contributing (people and agents) | [AGENTS.md](AGENTS.md) and [how work is done](doc/dev/workflow.md) |

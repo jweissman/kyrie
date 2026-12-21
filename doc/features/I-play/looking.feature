@@ -111,7 +111,7 @@ Feature: Looking, searching and reading a place
   Scenario: Explore… worked out
     Wanted: "It would be really nice to work out the 'Explore...' action" (the resting scene's discreet Go… / Explore…,
       AGENTS.md): what exploring a place does (a table rolled per action point, what is found, what it costs), one row of
-      the four, the same in every client | the owner, 19 December (asks/2026-12-19-opening-variation-economy.md)
+      the four, the same in every client | the owner, 19 December (asks/2026-12-19-opening-variation-economy.md (archived: docs-decisions-2026-12-28))
       The lead's reading (19 Dec): no act explores today. "explore" is only the name of the place's section list
       (ChoiceList.explore: who and what is here, the ways, what the company can do); the nearest act is `search`
       (data/rules/discovery.kyr: Search a site, once). Composition before invention: Explore… as one act of the four that

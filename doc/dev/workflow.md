@@ -481,7 +481,7 @@ older note.
 Every ask is saved **verbatim** on the day it is made, in `doc/architecture/mission-22/beta/asks/<date>-<slug>.md`,
 with the lead's call beneath it. Its work items are filed as rows the same day, and each row cites the ask by its file
 name. On 28 December a mechanical check found 53 of 176 asks cited by no row, ledger or rule. A direction is dropped
-by a decision, never by a migration; the ledger of directions is [DIRECTION.md](../design/DIRECTION.md).
+by a decision, never by a migration; the register of decisions is [DECISIONS.md](../DECISIONS.md).
 
 ### Common failures and their fixes
 

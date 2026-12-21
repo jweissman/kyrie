@@ -920,7 +920,7 @@ Feature: Rows, lenses and the frame
     Test: sets each row on a faint ground of its own, the painting between them
     Wanted: The place's head and the telling on solid ground, the panel no longer a box, the rows standing on the
       painting in their own space, each on a faint ground of its own at most. Acceptance: a contact sheet at 1280 and
-      390 looked at, page by page, its contrast ratchet held | the owner, 11 December (asks/2026-12-11-resting-scene.md)
+      390 looked at, page by page, its contrast ratchet held | the owner, 11 December (asks/2026-12-11-resting-scene.md (archived: docs-decisions-2026-12-28))
     Status: closed (12 Dec, rest-1219): the head and the telling on solid ground, the panel no box, each row on a faint ground of its own; the contact sheets at 1280 and 390, 4 lines below AA → 0
     When: M22-beta, Game
 
@@ -929,7 +929,7 @@ Feature: Rows, lenses and the frame
     Spec: test/small/rows-free.test.ts
     In: the resting scene's rows, and a phone's frame
     Test: puts a phone's rail at the top of the safe zone and the four at its foot
-    Wanted: On a phone (390 by 844): the rail at the top of the page, the game menu (GAME) one of its marks rather than a hamburger of its own; the four rows pinned to the foot of the page inside the safe zone, the telling above them. Acceptance: a contact sheet at 390 looked at page by page, the safe-zone and contrast ratchets held, test/small four-rows guards green | the owner, 11 December (asks/2026-12-11-resting-scene.md)
+    Wanted: On a phone (390 by 844): the rail at the top of the page, the game menu (GAME) one of its marks rather than a hamburger of its own; the four rows pinned to the foot of the page inside the safe zone, the telling above them. Acceptance: a contact sheet at 390 looked at page by page, the safe-zone and contrast ratchets held, test/small four-rows guards green | the owner, 11 December (asks/2026-12-11-resting-scene.md (archived: docs-decisions-2026-12-28))
     Status: closed (12 Dec, rest-1219): the rail at the top of the safe zone under the game's mark, the four at the zone's foot; the contact sheets at 390 and 820, 0 lines below AA. The game's mark joined into the rail as one control is the engine's, with OR-8198's rail
     When: M22-beta, Game
 
@@ -938,7 +938,7 @@ Feature: Rows, lenses and the frame
     Spec: test/small/way-back-on-the-compass.test.ts
     In: the way back and the person lens
     Test: the way back the fourth row, never on the rail; the person lens on the rail from the first page
-    Wanted: Back becomes an icon on the place's way back (a nav path), found from the compass; Yourself becomes the person lens again, given from the beginning. Both made in the engine's question (the frame controls of four-1215), every client alike. Acceptance: the four rows hold only the place's own acts at every size; a fragment proves the way back is offered on the compass and the person lens at the first page | the owner, 11 December (asks/2026-12-11-resting-scene.md)
+    Wanted: Back becomes an icon on the place's way back (a nav path), found from the compass; Yourself becomes the person lens again, given from the beginning. Both made in the engine's question (the frame controls of four-1215), every client alike. Acceptance: the four rows hold only the place's own acts at every size; a fragment proves the way back is offered on the compass and the person lens at the first page | the owner, 11 December (asks/2026-12-11-resting-scene.md (archived: docs-decisions-2026-12-28))
     Status: closed (12 Dec, back-1219, landed in batch5): the way back an icon beside the compass (place:back; a site's way in, place:came), the person lens (place:self) from the first page holding the company's own acts; neither among the four, on every client; its first half taken back by OR-8724 (19 Dec: the owner, 18 December, "There should be no 'back' icon in the rail"): the way back the last of the rows again, the person lens kept, by a glyph of its own
 
   @OR-8296 @P1 @requirement
@@ -950,7 +950,7 @@ Feature: Rows, lenses and the frame
       the person lens in it; the person lens (the inner sense) one of the lenses; the diamond whenever two lenses or
       more are offered; a mark on shown by its lit ground alone, the underline gone; no ground behind a mark not on.
       Acceptance: the geometry census at zero on the rail, a contact sheet at 1280, 820 and 390 looked at | the owner,
-      12 December (asks/2026-12-12-rail-and-composition.md;
+      12 December (asks/2026-12-12-rail-and-composition.md (archived: docs-decisions-2026-12-28);
       doc/design/frame-leverage-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: closed (13 Dec, frame-1223 and frame-1224): the rail drawn from the engine's one list (RailMarks: each mark a way, a lens or a tool, on or lit by its leaves), the way back and the person lens in it, every mark drawn by one component (SceneRail.Drawn), the terminal's keys and the runner's turn listing the same marks; the person lens one of the lenses, in the fold; the diamond whenever two lenses or more are offered (RailMarks.gathered; test/small/folded-rail); a mark on shown by its lit ground alone, the underline bar gone; no ground behind a mark not on (the hover's and the keys' ground gone, the keys' focus a ring). Acceptance: the geometry census at zero on the rail (the whole run of 13 December at 1280, 820 and 390: no breach names the rail, the making's edge clear of its column and the unfolded strip under the rail upright), the contact sheets at 1280, 820 and 390 looked at page by page. The Spectrum's diamond still read by Rail.drawn is OR-8302
     When: M22-beta, Game
@@ -963,7 +963,7 @@ Feature: Rows, lenses and the frame
     Wanted: On every page of the contact sheets at 1280, 820 and 390, the frame's slots measured as boxes; an overlap,
       text under another slot or a slot outside the safe zone a breach named by page and size; held to a ratchet that
       only falls, at zero once reached. Acceptance: the census run in the contact sheets' workflow, its first reading
-      recorded, its breaches each a row or mended | the owner, 12 December (asks/2026-12-12-rail-and-composition.md;
+      recorded, its breaches each a row or mended | the owner, 12 December (asks/2026-12-12-rail-and-composition.md (archived: docs-decisions-2026-12-28);
       doc/design/frame-leverage-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: closed (13 Dec, frame-1223 and frame-1224): the census in the contact sheets' run (scripts/contact-sheet-geometry.ts, so in the contact-sheets workflow): every page and size, the slots (data-slot and the place's title block) measured as boxes by their pieces, a breach named by page and size in the sheet's index and geometry.json: a line under or over another slot or two lines of one slot over each other (a line in no slot measured too), an overlap, a touch outside the safe zone; held by its ratchet (ratchets.json geometry.1280x800,820x1180,390x844, only falling). Its first reading 53 (38 the making's stages above the zone, 6 its edge over the column, the fight's last row past the zone, the sky over the sign's rows, the card's spread); its breaches mended in the frame (one --page-top, the making's column above its edge, the spread inside the zone, the fight's hand ending at the zone's foot, the ending one column upright) to 1, that one a row: OR-8300 (the conversation on a phone scrolled under the game's mark); and the rows the mends left, OR-8306
     When: M22-beta, Game
@@ -973,7 +973,7 @@ Feature: Rows, lenses and the frame
     Wanted: The CSS rules that place a frame slot by a page's own class or a size counted (rest.css alone over 650 lines
       of overrides); a ratchet that only falls as pages move onto PageFrame's one grid, placed by the frame from the
       engine's hints. Acceptance: the count recorded and held, the resting scene and the character page the first moved
-      | the owner, 12 December (asks/2026-12-12-rail-and-composition.md;
+      | the owner, 12 December (asks/2026-12-12-rail-and-composition.md (archived: docs-decisions-2026-12-28);
       doc/design/frame-leverage-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M22-beta, Game
@@ -986,7 +986,7 @@ Feature: Rows, lenses and the frame
     Wanted: Over the golden walk and the cold-play routes, each Atlas mark on a row with its witness and whether
       pressing it keeps its promise (knowledge learnt, a way opened, a thing given, danger met) in its turn or the act
       it leads to; a mark unkept a breach by colour and place; held at zero. Acceptance: the census's first reading, its
-      breaches filed as defects | the owner, 12 December (asks/2026-12-12-rail-and-composition.md;
+      breaches filed as defects | the owner, 12 December (asks/2026-12-12-rail-and-composition.md (archived: docs-decisions-2026-12-28);
       doc/design/frame-leverage-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: closed (13 Dec, frame-1224): the census (scripts/atlas-honesty.ts) over the golden walk and the seven cold plays' routes: each Atlas mark a row carries (an aspect in its colour, or someone who might join) with its witness (Attest: every one witnessed) and whether pressing it keeps its promise (RunnerFidelity, the act done in a copy of the world: knowledge learnt, a way opened, a thing given, danger met); a mark unkept a breach by colour and place, a roll's promise told apart; held by its ratchet (atlas-honesty.all, only falling, at zero once reached). Its first reading: 1,142 marks over 449 turns, 10 breaches, filed as defects: OR-8303 (the reeve's talk green, nine), OR-8304 (the starstone seam violet, one); and the 60 unkept promises of rows with no colour, told apart, OR-8305
     When: M22-beta, Game
@@ -999,7 +999,7 @@ Feature: Rows, lenses and the frame
 
   @OR-8367 @P0 @requirement
   Scenario: Nothing drawn as a menu row stands anywhere but the four or the rail, by a census that only falls
-    Wanted: The four axiom made structural: every element drawn as a choice row (.choice-row, a held press, or anything styled like one) is inside the menu's four or the rail; any other is a breach counted on the contact sheets at every size (the geometry census's own walk) and held to zero. First breach to mend: "Be born to this" under the standing's selection (a confirming row beside the four; a hold on the standing's own row takes it). And the held row's look explored further: its fill, its arming, its commit, each tried on the sheets. A selectable thing that is itself pressed (a calling's emblem with its own small progress) is allowed only where it is the same act as choosing it by its row among the four, and never drawn to look like a menu row (the owner's second note of the night) | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night.md)
+    Wanted: The four axiom made structural: every element drawn as a choice row (.choice-row, a held press, or anything styled like one) is inside the menu's four or the rail; any other is a breach counted on the contact sheets at every size (the geometry census's own walk) and held to zero. First breach to mend: "Be born to this" under the standing's selection (a confirming row beside the four; a hold on the standing's own row takes it). And the held row's look explored further: its fill, its arming, its commit, each tried on the sheets. A selectable thing that is itself pressed (a calling's emblem with its own small progress) is allowed only where it is the same act as choosing it by its row among the four, and never drawn to look like a menu row (the owner's second note of the night) | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night.md (archived: docs-decisions-2026-12-28))
     Note: 13 Dec: the first breach mended: the row that took what was read (TakeRow: "Be born to this" and its like at
       an entry's foot, in the book, on the callings' step) is gone; a held choice is taken on itself by a hold or a second
       press (ReadTwice, test/small/read-twice.test.ts), the action census's allowance for it removed. The book's "Back to the
@@ -1017,7 +1017,7 @@ Feature: Rows, lenses and the frame
 
   @OR-8375 @P1 @requirement
   Scenario: No browser tooltip on a menu row; a second look is our own drawing or nothing
-    Wanted: No title attribute (a browser's hover text) inside the menu or the rail: a row's second look (why it bears its colour, RowDepth.look) drawn by the page's own means where it is drawn at all (an encyclopedia card on hover is welcome; a minor modal is not), never the browser's; a lint over the page's components and a census on the contact sheets. Acceptance: no [title] under [data-menu] or the rail on any sheet | the owner's playtest, 12 December, night, second (asks/2026-12-12-playtest-night-2.md)
+    Wanted: No title attribute (a browser's hover text) inside the menu or the rail: a row's second look (why it bears its colour, RowDepth.look) drawn by the page's own means where it is drawn at all (an encyclopedia card on hover is welcome; a minor modal is not), never the browser's; a lint over the page's components and a census on the contact sheets. Acceptance: no [title] under [data-menu] or the rail on any sheet | the owner's playtest, 12 December, night, second (asks/2026-12-12-playtest-night-2.md (archived: docs-decisions-2026-12-28))
     Spec: test/small/row-depths.test.ts
     In: the engine's question
     Test: is drawn by the page with its title and why on a second look
@@ -1066,7 +1066,7 @@ Feature: Rows, lenses and the frame
 
   @OR-8420 @P0 @defect
   Scenario: Nothing told draws no box
-    Wanted: A resting scene with no narration drew the told column's black ground and padding with nothing in it, an empty box where words would go. Acceptance: with nothing told, the column has no ground and no padding, and the rows stand where it would have been; seen at 1280 | the owner's playtest, 13 December, morning (asks/2026-12-13-playtest-morning.md)
+    Wanted: A resting scene with no narration drew the told column's black ground and padding with nothing in it, an empty box where words would go. Acceptance: with nothing told, the column has no ground and no padding, and the rows stand where it would have been; seen at 1280 | the owner's playtest, 13 December, morning (asks/2026-12-13-playtest-morning.md (archived: docs-decisions-2026-12-28))
     Spec: test/small/glyph-and-told-ground.test.ts
     In: what is drawn only where there is something
     Test: nothing told draws no ground
@@ -1076,7 +1076,7 @@ Feature: Rows, lenses and the frame
 
   @OR-8421 @P0 @defect
   Scenario: No square behind the rail's glyphs
-    Wanted: The row's diamond (.act::before, a small rotated square) was drawn for every act, and a glyph (a rail mark, a likeness, a way tile, the fight's reticle, an entrance) is an act too: a little square stood behind the rail's glyphs, some glyphs having hidden it one by one. Acceptance: no glyph draws the row's diamond; the rail looked at | the owner's playtest, 13 December, morning (asks/2026-12-13-playtest-morning.md)
+    Wanted: The row's diamond (.act::before, a small rotated square) was drawn for every act, and a glyph (a rail mark, a likeness, a way tile, the fight's reticle, an entrance) is an act too: a little square stood behind the rail's glyphs, some glyphs having hidden it one by one. Acceptance: no glyph draws the row's diamond; the rail looked at | the owner's playtest, 13 December, morning (asks/2026-12-13-playtest-morning.md (archived: docs-decisions-2026-12-28))
     Spec: test/small/glyph-and-told-ground.test.ts
     In: what is drawn only where there is something
     Test: a glyph draws no row diamond
@@ -1086,7 +1086,7 @@ Feature: Rows, lenses and the frame
 
   @OR-8423 @P1 @defect
   Scenario: The diamond absorbs the lenses
-    Wanted: The engine unfolded the rail's lenses after act I and whenever the diamond was lit (OR-1880's rule of 27 November), so the diamond never held what its colours showed: the lenses stood beside it with pips of their own, against the ruling of 26 November (OR-1084: the folded lenses' diamond filled with their colours, in place of pips). Acceptance: the lenses folded into the diamond whatever the act and however lit, the diamond filled with what they hold, the player unfolding them at it; seen at 1280 and 390 | the owner's playtest, 13 December, morning (asks/2026-12-13-playtest-morning.md)
+    Wanted: The engine unfolded the rail's lenses after act I and whenever the diamond was lit (OR-1880's rule of 27 November), so the diamond never held what its colours showed: the lenses stood beside it with pips of their own, against the ruling of 26 November (OR-1084: the folded lenses' diamond filled with their colours, in place of pips). Acceptance: the lenses folded into the diamond whatever the act and however lit, the diamond filled with what they hold, the player unfolding them at it; seen at 1280 and 390 | the owner's playtest, 13 December, morning (asks/2026-12-13-playtest-morning.md (archived: docs-decisions-2026-12-28))
     Spec: test/small/folded-rail.test.ts
     In: the rail
     Test: is lit by what the folded lenses hold, and keeps them folded while it is
@@ -1149,19 +1149,19 @@ Feature: Rows, lenses and the frame
 
   @OR-8486 @P1 @requirement
   Scenario: No solid rounded right border on a row
-    Wanted: The solid rounded right-border effect on a row removed, and any hint of it, for now. Acceptance: no row in any state draws a right border, a rounded right edge or a shade standing for one; the colour grammar's spec holds it | the owner's playtest, 13 December, evening (asks/2026-12-13-playtest-evening.md)
+    Wanted: The solid rounded right-border effect on a row removed, and any hint of it, for now. Acceptance: no row in any state draws a right border, a rounded right edge or a shade standing for one; the colour grammar's spec holds it | the owner's playtest, 13 December, evening (asks/2026-12-13-playtest-evening.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec)
     When: M22-beta, Game
 
   @OR-8487 @P2 @requirement
   Scenario: A row is spare: few rows carry a subtitle
-    Wanted: What is inside a row is spare; few rows carry a subtitle. Acceptance: a census of the subtitles the golden walk's menus draw, held by a ratchet that only falls | the owner's playtest, 13 December, evening (asks/2026-12-13-playtest-evening.md)
+    Wanted: What is inside a row is spare; few rows carry a subtitle. Acceptance: a census of the subtitles the golden walk's menus draw, held by a ratchet that only falls | the owner's playtest, 13 December, evening (asks/2026-12-13-playtest-evening.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec)
     When: M22-beta, Game
 
   @OR-8488 @P2 @direction
   Scenario: Pressing a row is satisfying, and an unlocking is felt
-    Wanted: Juice for pressing a row, done so many times that it must reward in itself, and an unlocking most of all: a long press that shudders, prismatic glass where the indicator is a gradient of several colours (OR-125), and kinds of press conceived for kinds of act: a heavy pull, a complex mechanism investigated, a huge door knocked on, a press contested against an opponent or a crowd, a triple press to rap on a door or cast knock. The engine names the kind of press as a render hint; the page plays it | the owner's playtest, 13 December, evening (asks/2026-12-13-playtest-evening.md)
+    Wanted: Juice for pressing a row, done so many times that it must reward in itself, and an unlocking most of all: a long press that shudders, prismatic glass where the indicator is a gradient of several colours (OR-125), and kinds of press conceived for kinds of act: a heavy pull, a complex mechanism investigated, a huge door knocked on, a press contested against an opponent or a crowd, a triple press to rap on a door or cast knock. The engine names the kind of press as a render hint; the page plays it | the owner's playtest, 13 December, evening (asks/2026-12-13-playtest-evening.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec; with OR-125)
     When: M22-beta, Game
 
@@ -1173,7 +1173,7 @@ Feature: Rows, lenses and the frame
       loss driven by the typed consequences, so it never says what did not happen (OR-8142); a fight with energy
       (OR-7942, with OR-8129); then the world before the interface (OR-8556, OR-8374, OR-3178) and the chrome cut (the
       Options page, the scrolling note, the body plan by drag and drop) | the owner, 14 December
-      (asks/2026-12-14-game-feel.md)
+      (asks/2026-12-14-game-feel.md (archived: docs-decisions-2026-12-28))
     Status: open (14 Dec)
     How: on the reference route alone, no new surface (the external review's hold): the commit and press slice first
       on the menu rows, held by the press hint's spec and a contact sheet; the sound of gain and loss after the spine
@@ -1184,7 +1184,7 @@ Feature: Rows, lenses and the frame
     Spec: test/small/coins-gathered-at-once.test.ts
     In: scattered coins
     Test: are gathered in one act at the place, how much told by it
-    Wanted: Collecting scattered coins is not a single action, and their taking goes to the item focus page, which is forbidden since it is not the resting scene. Acceptance: a heap or a scatter of coins gathered by one act from the scene's menu, its count told; no focus page for it | the owner, 13 December, night (asks/2026-12-13-coins-rest-combat-options.md)
+    Wanted: Collecting scattered coins is not a single action, and their taking goes to the item focus page, which is forbidden since it is not the resting scene. Acceptance: a heap or a scatter of coins gathered by one act from the scene's menu, its count told; no focus page for it | the owner, 13 December, night (asks/2026-12-13-coins-rest-combat-options.md (archived: docs-decisions-2026-12-28))
     Status: closed (21 Dec, defects13-coins-1221, with OR-8133): nothing more to see in the coins by looking closely (data/generation/deep/rooms.kyrt), so their one act is the place's row, no focus page; how much told at once ("Nine coin, all told, …"). test/small/coins-gathered-at-once fails before and passes after
     When: M22-beta, Game
 
@@ -1200,56 +1200,56 @@ Feature: Rows, lenses and the frame
 
   @OR-8545 @P0 @defect
   Scenario: Menu rows are the frame's alone: no quasi-rows on the character sheet
-    Wanted: The character sheet draws quasi-menu rows of its own. Menu rows are on every page, embedded by the page's frame; there are no other interactive items, and they are never hidden by a fold or a scroll (as a component: an absurd number of options may scroll within it). Acceptance: no interactive element outside the frame's menu on any page, held by a contact-sheet census and the design-system check (OR-8547) | the owner, 13 December, night (asks/2026-12-13-coins-rest-combat-options.md)
+    Wanted: The character sheet draws quasi-menu rows of its own. Menu rows are on every page, embedded by the page's frame; there are no other interactive items, and they are never hidden by a fold or a scroll (as a component: an absurd number of options may scroll within it). Acceptance: no interactive element outside the frame's menu on any page, held by a contact-sheet census and the design-system check (OR-8547) | the owner, 13 December, night (asks/2026-12-13-coins-rest-combat-options.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec)
     How: a census of interactive elements outside the frame's menu (scripts/contact-sheet-geometry.ts' row breach, widened); the sheet's own controls made the frame's rows
     When: M22-beta, Game
 
   @OR-8547 @P1 @defect
   Scenario: No icon in a menu row's label; a pre-production build fails on one
-    Wanted: Icons are mixed into the labels of menu rows, which the design system forbids. Acceptance: a label holding a glyph or an icon is refused by the engine's row check, and in a pre-production build (a query flag the browser walk sets) the page throws, so that one quick browser walk meets it and fails | the owner, 13 December, night (asks/2026-12-13-coins-rest-combat-options.md)
+    Wanted: Icons are mixed into the labels of menu rows, which the design system forbids. Acceptance: a label holding a glyph or an icon is refused by the engine's row check, and in a pre-production build (a query flag the browser walk sets) the page throws, so that one quick browser walk meets it and fails | the owner, 13 December, night (asks/2026-12-13-coins-rest-combat-options.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec)
     How: the label rule in the engine's rows (every selectable row has an intelligible label), and a strict mode for the page the walks turn on
     When: M22-beta, Game
 
   @OR-8546 @P1 @defect
   Scenario: The Options page rethought whole
-    Wanted: The Options page is miserable on mono, worse on the Spectrum: it does not work and is deeply unpleasant. Acceptance: an engine page with no more than four promoted rows, its settings said plainly, seen on mono at 1280 and 390 and on the Spectrum, the owner's verdict asked | the owner, 13 December, night (asks/2026-12-13-coins-rest-combat-options.md)
+    Wanted: The Options page is miserable on mono, worse on the Spectrum: it does not work and is deeply unpleasant. Acceptance: an engine page with no more than four promoted rows, its settings said plainly, seen on mono at 1280 and 390 and on the Spectrum, the owner's verdict asked | the owner, 13 December, night (asks/2026-12-13-coins-rest-combat-options.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec)
     How: a design pass with contact sheets before and after; Options as an engine page (Every screen is an engine page)
     When: M22-beta, Game
 
   @OR-8548 @P1 @defect
   Scenario: The Spectrum shows all its options at once, under one line or none
-    Wanted: On the Spectrum, Options needs every option seen at once; its header takes two rows (one is enough, none better); the menu is fixed hard to the bottom (it would float a little above it); and far more than four menu rows are shown, against the basic principle. Acceptance: no Spectrum page over four promoted rows; Options one list on one screen; a one-line header or none | the owner, 13 December, night (asks/2026-12-13-coins-rest-combat-options.md)
+    Wanted: On the Spectrum, Options needs every option seen at once; its header takes two rows (one is enough, none better); the menu is fixed hard to the bottom (it would float a little above it); and far more than four menu rows are shown, against the basic principle. Acceptance: no Spectrum page over four promoted rows; Options one list on one screen; a one-line header or none | the owner, 13 December, night (asks/2026-12-13-coins-rest-combat-options.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec)
     How: the Spectrum's frame (ZxFrame) and its Options page; the four-row census extended to the Spectrum's frames
     When: M22-beta, Game
 
   @OR-8549 @P2 @defect
   Scenario: "Westernesse" is not said on every page
-    Wanted: The setting's name is said everywhere and on every page. Acceptance: the product's identity small and once (the title's hard right, AGENTS.md), never a page's header | the owner, 13 December, night (asks/2026-12-13-coins-rest-combat-options.md)
+    Wanted: The setting's name is said everywhere and on every page. Acceptance: the product's identity small and once (the title's hard right, AGENTS.md), never a page's header | the owner, 13 December, night (asks/2026-12-13-coins-rest-combat-options.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec)
     How: a census of the name on the frames of the golden walk
     When: M22-beta, Game
 
   @OR-8550 @P1 @defect
   Scenario: The way back says where it goes, and stands last
-    Wanted: "The way back" is ambiguous and can lead in a circle. Acceptance: its label names where it takes the company; it never leads to where the company just came from in a loop; it stands last of the four | the owner, 13 December, night (asks/2026-12-13-way-back-gold-encyclopedia.md)
+    Wanted: "The way back" is ambiguous and can lead in a circle. Acceptance: its label names where it takes the company; it never leads to where the company just came from in a loop; it stands last of the four | the owner, 13 December, night (asks/2026-12-13-way-back-gold-encyclopedia.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec)
     How: the way back's label from its destination; a walk that follows it twice and is not where it began
     When: M22-beta, Game
 
   @OR-8551 @P1 @defect
   Scenario: Gold leads somewhere, never in circles
-    Wanted: Gold led the owner back to the shrine of Danu with nothing there, then elsewhere; and back and forth between the barrow and the standing stones three times (tazegoze, a warrior of origin map, day 2). Acceptance: a gold-follower on that life reaches what the gold promised, never the same two places three times; an aim whose gold has nowhere to lead says so | the owner, 13 December, night (asks/2026-12-13-way-back-gold-encyclopedia.md)
+    Wanted: Gold led the owner back to the shrine of Danu with nothing there, then elsewhere; and back and forth between the barrow and the standing stones three times (tazegoze, a warrior of origin map, day 2). Acceptance: a gold-follower on that life reaches what the gold promised, never the same two places three times; an aim whose gold has nowhere to lead says so | the owner, 13 December, night (asks/2026-12-13-way-back-gold-encyclopedia.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec)
     How: the gold-follower (test/support/gold-follower) on tazegoze to day 2, its places visited counted; the circling's cause found and fixed at the aim's route
     When: M22-beta, Game
 
   @OR-8553 @P1 @requirement
   Scenario: The crystal ball says what a long session needs
-    Wanted: Some acts took a really long time (one of 11.2 s in 214 decisions, median 218 ms), and the crystal ball said neither which nor why. Acceptance: it names the slowest acts with their parts (engine, screen, telling, page, the crossing), the decisions' median by stretch of the session (the trend), and the worker's heap | the owner, 13 December, night (asks/2026-12-13-way-back-gold-encyclopedia.md)
+    Wanted: Some acts took a really long time (one of 11.2 s in 214 decisions, median 218 ms), and the crystal ball said neither which nor why. Acceptance: it names the slowest acts with their parts (engine, screen, telling, page, the crossing), the decisions' median by stretch of the session (the trend), and the worker's heap | the owner, 13 December, night (asks/2026-12-13-way-back-gold-encyclopedia.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec)
     How: the oracle's report (Oracle) and the page's timings (Timings), each act kept with its id
     When: M22-beta, Game
@@ -1257,21 +1257,21 @@ Feature: Rows, lenses and the frame
   @OR-8623 @P2 @requirement
   Scenario: A lens says what it is, in words, by the rail
     Wanted: The lens under the hand or the keys named in a word or two, set against the rail on its own side, small and
-      neutral, never over text; the rail's one place for a short message | the owner, 15 December (asks/2026-12-15-tethys-company-rail.md)
+      neutral, never over text; the rail's one place for a short message | the owner, 15 December (asks/2026-12-15-tethys-company-rail.md (archived: docs-decisions-2026-12-28))
     Status: open (15 Dec)
     When: M22-beta, Game
 
   @OR-8625 @P2 @direction
   Scenario: A caster's lens is Magic: every spell, ranked by what it would do here
     Wanted: In place of a Yourself lens worn with magic's emblem, a Magic lens holding the caster's every spell, purple
-      ranked higher, and each spell's outcome on each possible target simulated in the scene and ranked by it | the owner, 15 December (asks/2026-12-15-tethys-company-rail.md)
+      ranked higher, and each spell's outcome on each possible target simulated in the scene and ranked by it | the owner, 15 December (asks/2026-12-15-tethys-company-rail.md (archived: docs-decisions-2026-12-28))
     Status: open (15 Dec)
     When: M22-beta, Game
 
   @OR-8626 @P2 @direction
   Scenario: No rail in act I
     Wanted: Until level 4 or 5 the page draws no rail at all; it comes up with act II (and, as ruled on 27 November,
-      where a find earns it sooner) | the owner, 15 December (asks/2026-12-15-tethys-company-rail.md)
+      where a find earns it sooner) | the owner, 15 December (asks/2026-12-15-tethys-company-rail.md (archived: docs-decisions-2026-12-28))
     Status: deferred (15 Dec: held back by OR-8629, every lens out for testing)
     When: M22-beta, Game
 
@@ -1280,7 +1280,7 @@ Feature: Rows, lenses and the frame
     Wanted: A lens audit (is there one for people?): every lens there is offered from the first page, none gated by
       level or find; the rail folded to its diamond, mostly transparent, unfolding into the whole rail when wanted and
       folding again when not, so the page stays quiet. Holds OR-8626 back for now: the owner needs the lenses in play
-      to test them and to think with | the owner, 15 December (asks/2026-12-15-tethys-company-rail.md)
+      to test them and to think with | the owner, 15 December (asks/2026-12-15-tethys-company-rail.md (archived: docs-decisions-2026-12-28))
     Status: open (15 Dec; 19 Dec, lenses-1219: every lens out from the start (Surfaces.rail no longer reads a lens
       earned), folded behind the diamond, which stands wherever two lenses or more are offered (OR-8296); the glance
       worked out every lens's rows already, so nothing more is computed; the perk that gave a lens early (keen_eyed)
@@ -1293,14 +1293,14 @@ Feature: Rows, lenses and the frame
   Scenario: A focus is no separate kind of path in the engine
     Wanted: Looking closely at a thing stays an act the engine can draw, but nothing a player needs is reached only
       through a focus: an act on a thing is offered where the thing is, as any act is, and a focus is one more view of
-      the same rows | the owner, 15 December (asks/2026-12-15-tethys-company-rail.md)
+      the same rows | the owner, 15 December (asks/2026-12-15-tethys-company-rail.md (archived: docs-decisions-2026-12-28))
     Status: open (15 Dec)
     When: M22-beta, Instruments
 
   @OR-8634 @P2 @direction
   Scenario: Menus as a tree where a list would be long
     Wanted: A fight's acts grouped as a tree (Magic › Abjuration › …), each level at most four (menu-items.md rules 8
-      and 9), and the same principle wherever a list would otherwise be long | the owner, 15 December (asks/2026-12-15-tethys-company-rail.md)
+      and 9), and the same principle wherever a list would otherwise be long | the owner, 15 December (asks/2026-12-15-tethys-company-rail.md (archived: docs-decisions-2026-12-28))
     Status: open (15 Dec)
     When: M22-beta, Game
 
@@ -1310,7 +1310,7 @@ Feature: Rows, lenses and the frame
       has proven really challenging in the game": a small grey indicator beside a row that heals, lets the company rest,
       or is a place to sleep (a campfire), drawn only when it matters to the company (someone hurt, the company tired,
       night coming), as the companions' indicator is, and never in the label's words (OR-8547) | the owner, 15 December
-      (asks/2026-12-15-indicators-housekeeping.md)
+      (asks/2026-12-15-indicators-housekeeping.md (archived: docs-decisions-2026-12-28))
     Status: open (15 Dec)
     When: M22-beta, Game
 
@@ -1319,7 +1319,7 @@ Feature: Rows, lenses and the frame
     Wanted: "What is the 'sun' lens? I get it's 'yourself' but -- it's strange to use your class emblem there … 'waiting'
       doesn't count as 'yourself' (there should be a separate 'time' lens)": the self lens marked as the self, not by
       the calling's emblem; waiting and the turning of the day under a time lens of their own; part of OR-8629's audit
-      | the owner's play, 15 December, night (asks/2026-12-15-playtest-night.md)
+      | the owner's play, 15 December, night (asks/2026-12-15-playtest-night.md (archived: docs-decisions-2026-12-28))
     Status: open (15 Dec)
     When: M22-beta, Game
 
@@ -1328,7 +1328,7 @@ Feature: Rows, lenses and the frame
     Wanted: "it feels like it should be possible to enforce that nothing else is interactive on the page": a census
       over the rendered pages of the census walks counting every interactive element, allowed only the engine's rows
       (at most four), the rail's diamond and Yourself, and the game menu; lens-walking rows ("Ways…", "People…") are
-      the lenses' work, never rows | the owner's play, 16 December (asks/2026-12-16-playtest-rows-aside-focus.md)
+      the lenses' work, never rows | the owner's play, 16 December (asks/2026-12-16-playtest-rows-aside-focus.md (archived: docs-decisions-2026-12-28))
     Status: open (16 Dec)
     When: M22-beta, Game
 
@@ -1337,7 +1337,7 @@ Feature: Rows, lenses and the frame
     Wanted: "What if the 'game' hamburger was actually a genuine hamburger and unfolded an aside?": an engine page
       drawn beside the scene, never a modal: the character large in a round portrait, a reactive run-down worth
       leaving open in play, and the existing Options and retirement | the owner's play, 16 December
-      (asks/2026-12-16-playtest-rows-aside-focus.md)
+      (asks/2026-12-16-playtest-rows-aside-focus.md (archived: docs-decisions-2026-12-28))
     Status: open (16 Dec)
     When: M22-beta, Game
 
@@ -1345,47 +1345,47 @@ Feature: Rows, lenses and the frame
   Scenario: One-off page templates counted, the count only falling
     Wanted: "It would even be nice to have a ratchet for 'one-off pages' that can only go down": the page draws one
       template the engine fills, or a few stable layouts it hints; a census of the page's templates and layouts beyond
-      the frame, held by a ratchet | the owner's play, 16 December (asks/2026-12-16-playtest-rows-aside-focus.md)
+      the frame, held by a ratchet | the owner's play, 16 December (asks/2026-12-16-playtest-rows-aside-focus.md (archived: docs-decisions-2026-12-28))
     Status: open (16 Dec)
     When: M22-beta, Instruments
 
   @OR-8681 @P2 @requirement
   Scenario: Body copy readable at a glance on every page
-    Wanted: Body copy on creation's pages, the pack, the character page and the fight is small and grey on near black: a larger base size and line height, warm ivory rather than mid-grey, every body line at 4.5:1 or more on the contact sheets (scripts/contact-sheet-contrast.ts the measure, its ratchet only falling) | the outside UI review the owner passed on, 17 December (asks/2026-12-17-ui-review.md)
+    Wanted: Body copy on creation's pages, the pack, the character page and the fight is small and grey on near black: a larger base size and line height, warm ivory rather than mid-grey, every body line at 4.5:1 or more on the contact sheets (scripts/contact-sheet-contrast.ts the measure, its ratchet only falling) | the outside UI review the owner passed on, 17 December (asks/2026-12-17-ui-review.md (archived: docs-decisions-2026-12-28))
     Status: open (17 Dec): the external design review of 24 December finds the pack and character page dim
       (asks/2026-12-24-design-review.md); at 1920x1440 every line on them measures AA, so the size and warmth are what remain
     When: M22-beta, Game
 
   @OR-8682 @P2 @requirement
   Scenario: One plate for words over a painting
-    Wanted: The plates of words over a painting (the opening, a talk, the town, the rest, the ways within the hex, the climb, the lenses) differ in width, padding and opacity: one plate, the frame's, with one measure, padding, hairline edge and scrim, held by the contact sheets; with OR-8669 and OR-8670's one template | the outside UI review the owner passed on, 17 December (asks/2026-12-17-ui-review.md)
+    Wanted: The plates of words over a painting (the opening, a talk, the town, the rest, the ways within the hex, the climb, the lenses) differ in width, padding and opacity: one plate, the frame's, with one measure, padding, hairline edge and scrim, held by the contact sheets; with OR-8669 and OR-8670's one template | the outside UI review the owner passed on, 17 December (asks/2026-12-17-ui-review.md (archived: docs-decisions-2026-12-28))
     Status: open (17 Dec): the external design review of 24 December asks it again (asks/2026-12-24-design-review.md); the plates measured
       on its sheets at 1920x1440 hold AA over the brightest paintings (0 lines below), so what is left is the one plate
     When: M22-beta, Game
 
   @OR-8683 @P2 @requirement
   Scenario: A row's states unmistakable everywhere
-    Wanted: Hover, the keys' focus, chosen, shut and taken told apart at a glance on every page that offers rows, creation's decks (sign, calling, specialty, learn, perk, card) and both fights among them; read by OR-8667's census over the rendered pages | the outside UI review the owner passed on, 17 December (asks/2026-12-17-ui-review.md)
+    Wanted: Hover, the keys' focus, chosen, shut and taken told apart at a glance on every page that offers rows, creation's decks (sign, calling, specialty, learn, perk, card) and both fights among them; read by OR-8667's census over the rendered pages | the outside UI review the owner passed on, 17 December (asks/2026-12-17-ui-review.md (archived: docs-decisions-2026-12-28))
     Status: open (17 Dec): the external design review of 24 December asks the rows' hover and focus plainer
       against the told plate (asks/2026-12-24-design-review.md)
     When: M22-beta, Game
 
   @OR-8684 @P2 @requirement
   Scenario: A fight ends in its own telling, and the page after it sums it up
-    Wanted: The end of a fight and the page after it are too sparse: won or lost, the wounds, what was taken and what was gained, and on, told from the fight's typed consequences (OR-8131), its last act said (OR-6306) | the outside UI review the owner passed on, 17 December (asks/2026-12-17-ui-review.md)
+    Wanted: The end of a fight and the page after it are too sparse: won or lost, the wounds, what was taken and what was gained, and on, told from the fight's typed consequences (OR-8131), its last act said (OR-6306) | the outside UI review the owner passed on, 17 December (asks/2026-12-17-ui-review.md (archived: docs-decisions-2026-12-28))
     Status: open (17 Dec): the external design review of 24 December finds the page after a fight empty
       (asks/2026-12-24-design-review.md)
     When: M22-beta, Game
 
   @OR-8685 @P2 @requirement
   Scenario: Conversation portraits framed alike
-    Wanted: The portrait on a conversation's page is cropped tall, half-length or wide by its painting: one matted plate of fixed proportion and margin, the portrait chosen for it (with OR-149) | the outside UI review the owner passed on, 17 December (asks/2026-12-17-ui-review.md)
+    Wanted: The portrait on a conversation's page is cropped tall, half-length or wide by its painting: one matted plate of fixed proportion and margin, the portrait chosen for it (with OR-149) | the outside UI review the owner passed on, 17 December (asks/2026-12-17-ui-review.md (archived: docs-decisions-2026-12-28))
     Status: open (17 Dec)
     When: M22-beta, Game
 
   @OR-8686 @P2 @requirement
   Scenario: The fight's acting one and target unmistakable, at every aspect
-    Wanted: Who acts and whom they aim at drawn plainly, the order of turns shown, the life bars in the page's warm palette, and the larger company's stack holding at 16:9 and 16:10 (a Steam Deck) without overflow | the outside UI review the owner passed on, 17 December (asks/2026-12-17-ui-review.md)
+    Wanted: Who acts and whom they aim at drawn plainly, the order of turns shown, the life bars in the page's warm palette, and the larger company's stack holding at 16:9 and 16:10 (a Steam Deck) without overflow | the outside UI review the owner passed on, 17 December (asks/2026-12-17-ui-review.md (archived: docs-decisions-2026-12-28))
     Status: open (17 Dec): asked again by the external design review of 24 December: whose turn it is hard to
       read on the company's stack, its only sign a thin tick at the bar's end (asks/2026-12-24-design-review.md)
     When: M22-beta, Game

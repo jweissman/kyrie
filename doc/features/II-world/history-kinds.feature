@@ -12,5 +12,5 @@ Feature: Histories of founding, migration, war, invention, building, succession,
       built background-first by standing commitments and institutions running history, its exchanges in the script
       dialect, watched as Kyrie TV. Held after beta
       (doc/design/assessment-2026-12-09-campaign-structure.md (archived: docs-prune-2026-12-28)) | the owner, 10
-      December (asks/2026-12-10-glass-glossary-annals.md)
+      December (asks/2026-12-10-glass-glossary-annals.md (archived: docs-decisions-2026-12-28))
     Status: open (10 Dec)

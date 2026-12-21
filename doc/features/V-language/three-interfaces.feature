@@ -10,7 +10,7 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
       source opens that line in the editor; on save the module is lowered again (OR-8072's cache), linted, and the
       session replays its commands to the same point; the ordinary languages and corpus, no separate model. The
       demonstration: add a question to a person, save, replay, ask it, in under a minute | the owner, 9 December
-      (asks/2026-12-09-campaign-structure-2.md;
+      (asks/2026-12-09-campaign-structure-2.md (archived: docs-decisions-2026-12-28);
       doc/design/assessment-2026-12-09-campaign-structure.md (archived: docs-prune-2026-12-28), addendum)
       Archaeology (21 Dec, P18): and later, generated variation editable: an author chooses among several
       realisations, inspects their origins, alters particular features and keeps the result without making it
@@ -23,7 +23,7 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
       why, lint, stats, replay, a command played, a page read), each a name, its arguments and its result, from which the
       CLI, the stdio/MCP server and the API are derived; a warm session holding the author's scenario answers first, the
       CLI its thin client where one runs. After OR-8696's coordinator; packages from proved protocols, not by moving
-      directories | the owner, 17 December (doc/architecture/mission-22/beta/asks/2026-12-17-reduction-and-kyr-cli.md)
+      directories | the owner, 17 December (doc/architecture/mission-22/beta/asks/2026-12-17-reduction-and-kyr-cli.md (archived: docs-decisions-2026-12-28))
     Status: open (17 Dec)
     When: M22-beta, Instruments
 
