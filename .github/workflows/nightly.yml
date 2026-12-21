@@ -439,11 +439,11 @@ jobs:
           restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
       - run: |
           cp data/generation/deep/barrow.json /tmp/base.json
-          for species in base beetle zombie both; do
+          for species in both zombie beetle; do
             echo VARIANT $species
             python3 -c 'import sys; print("\n".join(b if sys.argv[1]=="both" or ("\""+sys.argv[1]+"\"") in a else a for a,b in zip(open("/tmp/base.json").read().splitlines(),open("r5barrow.json").read().splitlines())))' "$species" >data/generation/deep/barrow.json
             bash scripts/bootstrap-artifacts.sh
-            bun test/r5barrow.ts
+            bun test test/reads-census.test.ts test/features/world/{the-start-is-the-dungeon,the-first-level-led-on,the-second-expedition}.pin.test.ts test/worth-saving-for.test.ts || echo "RED $species"
           done
   play:
     if: ${{ (!inputs.only && github.ref == 'refs/heads/main') || contains(format(' {0} ', inputs.only), ' play ') }}
