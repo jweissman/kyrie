@@ -252,7 +252,7 @@ Feature: Dungeons and sites
       the compactification exercise
     When: M22-beta, World
 
-  @OR-1640 @P3 @requirement
+  @OR-1640 @P3 @requirement @deferred
   Scenario: The Pitch of the Glass's thin parts (doc/adventures/pitchpass/friction.md (archived: docs-compact-2026-12-28))
     Wanted: The Pitch of the Glass's thin parts (doc/adventures/pitchpass/friction.md (archived: docs-compact-2026-12-28)): no beat reads the company's
       calling (a musician who hears the glass's note without Nesta, a ranger who reads the fog); the eleven mules are
@@ -267,7 +267,7 @@ Feature: Dungeons and sites
       the far side; seven talks whose words were all they did teach what they tell, and Lathe's offer, refused, is
       read at the Shelf | doc/adventures/pitchpass/friction.md (archived: docs-compact-2026-12-28) (adventure/the-glass-mule-train, 83c929081), integrated
       27 November
-    Status: open (27 Nov)
+    Status: deferred (28 Dec): to decomposition (DR-344). Was: open (27 Nov)
     How: its author's thin parts, kept whole; the mends held by test/pitchpass (16) and test/pitchpass-placed
     When: M22-beta, World
 
@@ -325,25 +325,25 @@ Feature: Dungeons and sites
     Status: open (28 Nov)
     When: M22-beta, World
 
-  @OR-401 @P3 @requirement
+  @OR-401 @P3 @requirement @deferred
   Scenario: The Weather Drove's east_fires, fires_sniff and letter_obs were never seen by reach (signs…
     Wanted: The Weather Drove's east_fires, fires_sniff and letter_obs were never seen by reach (signs that want the
       ridge before the fires go out): unverified in play | doc/adventures/weatherdrove/friction.md (archived: docs-compact-2026-12-28)
       (adventure/rain-drove, 827aeebcc), 24 Nov
-    Status: open (24 Nov)
+    Status: deferred (28 Dec): to decomposition (DR-344). Was: open (24 Nov)
     When: M22-beta, adventures
 
-  @OR-422 @P3 @requirement
+  @OR-422 @P3 @requirement @deferred
   Scenario: The Leaving Supper's pacing
     Wanted: The Leaving Supper's pacing: the first right pot may come too easily (8:00 to 17:00 with a perfect run of
       about five hours, Imke found early), and its soldiers are scenery but for four; its author verified the journeys
       headless and did not look at it in the browser; the ladle's telling teaches only what it is (integration, 24
       Nov), where it could be what brings Imke to the Captain's table, the author's to weigh |
       doc/adventures/leaving/friction.md (archived: docs-compact-2026-12-28)
-    Status: open (24 Nov)
+    Status: deferred (28 Dec): to decomposition (DR-344). Was: open (24 Nov)
     When: M22-beta, World
 
-  @OR-672 @P3 @requirement
+  @OR-672 @P3 @requirement @deferred
   Scenario: The Going Bank's thin parts (doc/adventures/the-going-bank/friction.md (archived: docs-compact-2026-12-28))
     Wanted: The Going Bank's thin parts (doc/adventures/the-going-bank/friction.md (archived: docs-compact-2026-12-28)): Ketter's choice is one question
       to Osbel, and the folk the endings name (old Moll, the Pettifers' twins) are never met; the kite east at dusk is
@@ -356,7 +356,7 @@ Feature: Dungeons and sites
       words were all they did each teach what they tell (test/small/inert-acts), Bettony's winds now what her kite
       waits on and Varnish's plan for the pins what asking him to the wall waits on (test/goingbank) |
       doc/adventures/the-going-bank/friction.md (archived: docs-compact-2026-12-28)
-    Status: open (25 Nov)
+    Status: deferred (28 Dec): to decomposition (DR-344). Was: open (25 Nov)
     When: M22-beta, World
 
   @OR-2160 @P3 @direction

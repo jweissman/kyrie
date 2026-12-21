@@ -144,7 +144,7 @@ Feature: Generation and tables
     How: direction
     When: M22-beta, authoring, Deem
 
-  @AU-60 @P3 @direction
+  @AU-60 @P3 @direction @deferred
   Scenario: The Eel Bell's own thin parts, as its author lists them, and its place in the world
     Wanted: The Eel Bell's own thin parts, as its author lists them, and its place in the world: it plays standalone
       from its campaign (data/campaigns/eelbell.campaign.json) and is in no country (countries.json, AU-33), because
@@ -154,7 +154,7 @@ Feature: Generation and tables
       standing in the loft; the inscription never spoken; the tide's dusk relative to arrival. Not yet played by
       anyone but its author's journeys | The Eel Bell's friction (doc/adventures/the-eel-bell/friction.md (archived: docs-compact-2026-12-28),
       adventure/the-eel-bell, 23 November), checked against main by the lead, 24 November
-    Status: open (24 Nov)
+    Status: deferred (28 Dec): to decomposition (DR-344). Was: open (24 Nov)
     How: the adventure on main, its journeys green (test/eelbell, 12)
     When: later, content
 

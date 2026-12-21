@@ -183,7 +183,7 @@ Feature: Adventures and their endings
     Sources: OWN-34, OWN-36, OWN-37, OWN-38, GTR-26, GTR-27, GTR-X20, GTR-X21
     When: later
 
-  @OR-1110 @P3 @requirement
+  @OR-1110 @P3 @requirement @deferred
   Scenario: Wet Drusilla's thin parts (doc/adventures/wetdrusilla/friction.md (archived: docs-compact-2026-12-28))
     Wanted: Wet Drusilla's thin parts (doc/adventures/wetdrusilla/friction.md (archived: docs-compact-2026-12-28)): the cleric and performance lines are
       thin (one Observe for rites, nothing for a bard, who should lead the song); verses four and nine want a poet, by
@@ -199,11 +199,11 @@ Feature: Adventures and their endings
       the rail, and warms her; A Hand's Depth, the one ending without a journey, has one; its pitch said the
       template's words and says the story's (test/wetdrusilla, test/wetdrusilla-placed) |
       doc/adventures/wetdrusilla/friction.md (archived: docs-compact-2026-12-28)
-    Status: open (26 Nov)
+    Status: deferred (28 Dec): to decomposition (DR-344). Was: open (26 Nov)
     How: the performance line, the raiders fought and the neighbours' after remain
     When: M22-beta, World
 
-  @OR-1114 @P3 @requirement
+  @OR-1114 @P3 @requirement @deferred
   Scenario: Over Exall's thin parts (doc/adventures/over-exall/friction.md (archived: docs-compact-2026-12-28))
     Wanted: Over Exall's thin parts (doc/adventures/over-exall/friction.md (archived: docs-compact-2026-12-28)): its rolls (arguing Saley, spiking the
       gun, swaying the Alderman), the gust on the ladder, Judith's topics, the arithmetic endings with and without
@@ -220,7 +220,7 @@ Feature: Adventures and their endings
       saying what each wants; a single lift is felt as it comes, not counted unseen (OR-1113); the Lodger staying with
       Dorcas on it, which no ending told, has an ending of its own (test/overexall, test/overexall-placed) |
       doc/adventures/over-exall/friction.md (archived: docs-compact-2026-12-28)
-    Status: open (26 Nov)
+    Status: deferred (28 Dec): to decomposition (DR-344). Was: open (26 Nov)
     How: the rolls, Saley's price, the ladder's gust and time's slackness remain
     When: M22-beta, World
 
@@ -237,7 +237,7 @@ Feature: Adventures and their endings
     How: direction
     When: M22-beta, World
 
-  @OR-670 @P3 @requirement
+  @OR-670 @P3 @requirement @deferred
   Scenario: Windfall's thin parts (doc/adventures/windfall/friction.md (archived: docs-compact-2026-12-28))
     Wanted: Windfall's thin parts (doc/adventures/windfall/friction.md (archived: docs-compact-2026-12-28)): every ending waits for seven on the fourth
       morning, so a company that settles the orchard on the first day waits or rests three days for it (a
@@ -246,10 +246,10 @@ Feature: Adventures and their endings
       answers are not told apart; its author looked at no page in the browser, and no human has played it. Checked on
       main, 25 Nov: its listening Wonder does fire (Listen at it, by the orchard, teaches the salt: test/windfall),
       and reach only missed it | doc/adventures/windfall/friction.md (archived: docs-compact-2026-12-28)
-    Status: open (25 Nov)
+    Status: deferred (28 Dec): to decomposition (DR-344). Was: open (25 Nov)
     When: M22-beta, World
 
-  @OR-780 @P3 @requirement
+  @OR-780 @P3 @requirement @deferred
   Scenario: The Calf in the Tail-Race's thin parts (doc/adventures/tailrace/friction.md (archived: docs-compact-2026-12-28))
     Wanted: The Calf in the Tail-Race's thin parts (doc/adventures/tailrace/friction.md (archived: docs-compact-2026-12-28)): the Dam is a sound and a
       shape, never met but by answering a horn; the tide is the clock in hand-set watch numbers (168, 276, 372, 408,
@@ -263,7 +263,7 @@ Feature: Adventures and their endings
       oil in the Notes; the finder's fifth Waric speaks of is paid (twelve coin), where it had been said and never
       given; the knives route, written and never walked, has its journey; placed as a province of the first country
       (test/tailrace-placed, set out for on the map) | doc/adventures/tailrace/friction.md (archived: docs-compact-2026-12-28)
-    Status: open (25 Nov)
+    Status: deferred (28 Dec): to decomposition (DR-344). Was: open (25 Nov)
     When: M22-beta, World
 
   @WB-06 @P3 @direction
@@ -357,7 +357,7 @@ Feature: Adventures and their endings
     In: mended at integration
     Test: tells a company away from the Ridge that the town waits for it there
 
-  @OR-4140 @P3 @requirement
+  @OR-4140 @P3 @requirement @deferred
   Scenario: The Blue Hour at Woadsel's thin parts (doc/adventures/woadsel/friction.md (archived: docs-compact-2026-12-28))
     Wanted: The Blue Hour at Woadsel's thin parts: no danger and no fight (the Ice Stair asks a rope or a climb, and
       nothing else resists); no reward but experience and two purses; no beat reads the company's calling (a painter's
@@ -365,7 +365,7 @@ Feature: Adventures and their endings
       wherever in the vale the company stands at the hour; the Ash only as Fustian's pennants; its author looked at no
       page and nobody has played it (AU-23) | doc/adventures/woadsel/friction.md (archived: docs-compact-2026-12-28) (adventure/woadsel), integrated 29
       November
-    Status: open (29 Nov): mended at integration: it was in no country, and is a province now (west, the Woadsel vale,
+    Status: deferred (28 Dec): to decomposition (DR-344). Was: open (29 Nov): mended at integration: it was in no country, and is a province now (west, the Woadsel vale,
       on fell and heath, its marker Hester); seven talks whose words were all they did teach what they tell; the glasses
       opened wide with the town agreed, a company elsewhere is told the town waits for it on the Ridge (it had stood
       at the Seam unseen); Hester's "the rest when there is blue" is paid once an ending brings the blue back; its prose
@@ -399,7 +399,7 @@ Feature: Adventures and their endings
     In: mended at integration
     Test: has Ilsabet, told what burns, put out the herald's candle herself, as she says she will
 
-  @OR-4143 @P3 @requirement
+  @OR-4143 @P3 @requirement @deferred
   Scenario: The Seventh Dark's thin parts (doc/adventures/seventhdark/friction.md (archived: docs-compact-2026-12-28))
     Wanted: The Seventh Dark's thin parts: the felt's leak is a dice gamble no seed's journey holds; of the night's
       four tempers only wind and dew change play (mist hides the cutters' boots, and is otherwise words); a company's
@@ -407,7 +407,7 @@ Feature: Adventures and their endings
       company that breaks the dark cannot try to mend it; no Ash staging, no `after` talk in countries.json, no painting
       asked for; its author looked at no page and nobody has played it (AU-23) | doc/adventures/seventhdark/friction.md (archived: docs-compact-2026-12-28)
       (adventure/seventh-dark), integrated 29 November
-    Status: open (29 Nov): mended at integration: it is a province (west, the Selve country, on meadow and fen, its
+    Status: deferred (28 Dec): to decomposition (DR-344). Was: open (29 Nov): mended at integration: it is a province (west, the Selve country, on meadow and fen, its
       marker Ilsabet), placed so that no way in moves; its pitch said the template's words ("What is asked, and why it
       matters") and says its own; eight talks whose words were all they did teach what they tell; Ilsabet, told what
       burns, says she will see to Notler's candle herself and now does (her report had written only what its own
@@ -436,7 +436,7 @@ Feature: Adventures and their endings
     In: mended at integration
     Test: Tegwen, told her window is dark in the water, comes down to the boat: she would not be at home
 
-  @OR-4146 @P3 @requirement
+  @OR-4146 @P3 @requirement @deferred
   Scenario: The Looking-Water's thin parts (doc/adventures/sennow/friction.md (archived: docs-compact-2026-12-28))
     Wanted: The Looking-Water's thin parts: the Dark Pass is one act with no check and no witness, and Eluned's answer
       to it a fate line, not play; the boarding rules' lines come before the water's own, so the arrival on the water
@@ -445,7 +445,7 @@ Feature: Adventures and their endings
       not a person; a player waiting on the quay may not know the boats go out at ten; the red wanderer's sign is the
       one drawn variation and changes a line only; its author looked at no page and nobody has played it (AU-23) |
       doc/adventures/sennow/friction.md (archived: docs-compact-2026-12-28) (adventure/looking-water), integrated 29 November
-    Status: open (29 Nov): mended at integration: it is a province (north, the Sennow country, on heath and meadow,
+    Status: deferred (28 Dec): to decomposition (DR-344). Was: open (29 Nov): mended at integration: it is a province (north, the Sennow country, on heath and meadow,
       its marker Tegwen), placed so that no way in moves; its pitch said the template's words and says its own; eleven
       talks whose words were all they did teach what they tell; Tegwen, told her window is dark in the water, says she
       would not be at home, and now comes down to the boat (her answer had changed nothing); Eluned's Teasel was
@@ -479,7 +479,7 @@ Feature: Adventures and their endings
     In: mended at integration
     Test: has Sister Cuthra tell where the moths come from: Selve, and its night of the dark
 
-  @OR-4150 @P3 @requirement
+  @OR-4150 @P3 @requirement @deferred
   Scenario: When the Moths Are Late's thin parts (doc/adventures/ombry/friction.md (archived: docs-compact-2026-12-28))
     Wanted: When the Moths Are Late's thin parts: the day before dusk is asking people one thing each (the goat
       stair's hazard is rarely met, since Nettie shows the safe way); the vigil between descent and dawn is a handful
@@ -487,7 +487,7 @@ Feature: Adventures and their endings
       check rarely worth it; an unwon Hesper leaves The Flight Goes By reachable only by wrong answers; no painting
       names the scarp, the thorn or the moths' lights; nobody has played it | doc/adventures/ombry/friction.md (archived: docs-compact-2026-12-28)
       (adventure/ombry-late-moths), integrated 29 November
-    Status: open (29 Nov): mended at integration: it is a province (west, the Ombry country, on hills and heath, its
+    Status: deferred (28 Dec): to decomposition (DR-344). Was: open (29 Nov): mended at integration: it is a province (west, the Ombry country, on hills and heath, its
       marker Cuthra), placed so that no way in moves; its pitch said the template's words and says its own; five talks
       whose words were all they did teach what they tell, and Corwen mends the harp only once he has said he can; one
       cycle with the Seventh Dark (Cuthra and Nan Brisley each tell that Ombry's lampmoths are Selve's lampwings);
@@ -525,7 +525,7 @@ Feature: Adventures and their endings
     Spec: data/adventures/leaven/specs/endings.kyr
     Test: a quiet Pan, heard from Ysmay, sends the company to Rabin, who tells of the ear
 
-  @OR-5510 @P3 @requirement
+  @OR-5510 @P3 @requirement @deferred
   Scenario: The Mild Intention's thin parts (doc/adventures/leaven/friction.md (archived: docs-compact-2026-12-28))
     Wanted: The Mild Intention's thin parts: a first leg sailed as called is holed one time in three with no warning
       but a topic (the safe and unsafe acts share a label on purpose); the Weatherwife's hand is lethal to a lone
@@ -534,7 +534,7 @@ Feature: Adventures and their endings
       play; Rabin has no arc of his own and cannot be the second ear; seven people on one deck, the Dry Mooring thin;
       the fates kept on borrowed entities; nobody has played it, and no page was looked at |
       doc/adventures/leaven/friction.md (archived: docs-compact-2026-12-28) (adventure/leaven), integrated 1 December
-    Status: open (1 Dec): mended at integration: it was in no country, and is a province now (south, the Ullamar
+    Status: deferred (28 Dec): to decomposition (DR-344). Was: open (1 Dec): mended at integration: it was in no country, and is a province now (south, the Ullamar
       country, on heath and fell, its marker Avert Maugh); its pitch said the template's words and says its own; ten
       talks whose words were all they did teach what they tell (the odds open the wager, Ysmay names the baker, her
       "quiet" sends the company to Rabin, and knowing how the Pan is read makes the ear's berth an easy check); the
@@ -572,7 +572,7 @@ Feature: Adventures and their endings
     In: World › The town leads on
     Test: leads a life from the first town into dryfleet by its sign on the green
 
-  @OR-5700 @P3 @requirement
+  @OR-5700 @P3 @requirement @deferred
   Scenario: The Sea Is Late's thin parts (doc/adventures/dryfleet/friction.md (archived: docs-compact-2026-12-28))
     Wanted: The Sea Is Late's thin parts: the whole tour takes thirteen hours of a fifty-eight-hour deadline, the rest
       waiting, with no second pressure; no fight, and Skellow's crew never fights for the Cormorant (its plot only
@@ -580,7 +580,7 @@ Feature: Adventures and their endings
       Wet Bar's crowd thin, Orlo's fate a joke and not a stake; the Return's fates arrive as one block, where a page
       might tell them over a few turns; nobody has played it, and no page was looked at |
       doc/adventures/dryfleet/friction.md (archived: docs-compact-2026-12-28) (adventure/dryfleet), integrated 1 December
-    Status: open (1 Dec): mended at integration: it was in no country, and is a province now (east, on the coast, the
+    Status: deferred (28 Dec): to decomposition (DR-344). Was: open (1 Dec): mended at integration: it was in no country, and is a province now (east, on the coast, the
       Seaward Flat on fen and heath, its marker Ketil Auger), led to from the first town after the first return (the
       bucket of harbour mud, asked of the merchant: test/features/world/the-town-leads-on); its pitch said the
       template's words and says its own; twenty-one talks whose words were all they did teach what they tell (Hesper's
@@ -620,7 +620,7 @@ Feature: Adventures and their endings
     In: World › The town leads on
     Test: leads a life from the first town into rejoinder by its sign on the green
 
-  @OR-5703 @P3 @requirement
+  @OR-5703 @P3 @requirement @deferred
   Scenario: Rejoinder's thin parts (doc/adventures/rejoinder/friction.md (archived: docs-compact-2026-12-28))
     Wanted: Rejoinder's thin parts: Orla's stay by persuasion and by a cleric's rite written and never journeyed (only
       the hand is); the Reply's listening by day and the Ash's two Pole topics unjourneyed; of the endings only
@@ -628,7 +628,7 @@ Feature: Adventures and their endings
       skips; the Rim's cairns painted as a dim ground, with no cairn or cliff painting; the Reply returning its year
       read by no neighbour (no world event); nobody has played it, and no page was looked at |
       doc/adventures/rejoinder/friction.md (archived: docs-compact-2026-12-28) (adventure/rejoinder), integrated 1 December
-    Status: open (1 Dec): mended at integration: it was in no country, and is a province now (west, the Reply country
+    Status: deferred (28 Dec): to decomposition (DR-344). Was: open (1 Dec): mended at integration: it was in no country, and is a province now (west, the Reply country
       on fell and heath, its marker Ines Larkin), led to from the first town after the first return (the twist of grey
       wool, asked of the priest: test/features/world/the-town-leads-on); fourteen talks whose words were all they did
       teach what they tell (the cairn's terms, wool, the Caller's price, Jory's wrong order, the count's purpose and the
@@ -660,7 +660,7 @@ Feature: Adventures and their endings
     In: World › The town leads on
     Test: leads a life from the first town into stillhours by its sign on the green
 
-  @OR-5706 @P3 @requirement
+  @OR-5706 @P3 @requirement @deferred
   Scenario: The Still Hours' thin parts (doc/adventures/stillhours/friction.md (archived: docs-compact-2026-12-28))
     Wanted: The Still Hours' thin parts: a wait-heavy middle (from dusk to the Walk a company can only wait); the Hollow
       stands by itself, its holding earning only crowns; a flinch is a count, and the text never says who flinched;
@@ -668,7 +668,7 @@ Feature: Adventures and their endings
       player's; the Leaner told by a chapter, a sign, a wonder and a state in one step; the Long Way ending has no
       journey; Orrin's first name shared with Orrin Gadd and Orrin Day; nobody has played it, and no page was looked at
       | doc/adventures/stillhours/friction.md (archived: docs-compact-2026-12-28) (adventure/standing-wood), integrated 1 December
-    Status: open (1 Dec): mended at integration: its id was haywad, which A Whale on Haywad Moor also takes, and is
+    Status: deferred (28 Dec): to decomposition (DR-344). Was: open (1 Dec): mended at integration: its id was haywad, which A Whale on Haywad Moor also takes, and is
       stillhours (data/adventures/stillhours, test/stillhours); it was in no country, and is a province now (south,
       Haywad on the Sellow, on wood and meadow, its marker Edda Wendle), led to from the first town after the first
       return (the seedlings in a bread-crock, asked of the priest: test/features/world/the-town-leads-on); south, as its
@@ -705,7 +705,7 @@ Feature: Adventures and their endings
     In: World › The town leads on
     Test: leads a life from the first town into winnard by its sign on the green
 
-  @OR-5709 @P3 @requirement
+  @OR-5709 @P3 @requirement @deferred
   Scenario: The Fair on Old Winnard's thin parts (doc/adventures/winnard/friction.md (archived: docs-compact-2026-12-28))
     Wanted: The Fair on Old Winnard's thin parts: the middle of the second day thin (a stroll and a wait); the Hilltop
       wedding's vows told, never played; Folle, Jos and Teasel thin, Teasel's boat only mentioned until the hill goes
@@ -713,7 +713,7 @@ Feature: Adventures and their endings
       to the company; untested: the landward procession's talk with Merrin on the Foot, Bywad's sell topic, the lore
       and woodcraft signs, Evey's duet roll; nobody has played it, and no page was looked at |
       doc/adventures/winnard/friction.md (archived: docs-compact-2026-12-28) (adventure/winnard-fair), integrated 1 December
-    Status: open (1 Dec): mended at integration: it was in no country, and is a province now (south, the Hexam Slakes
+    Status: deferred (28 Dec): to decomposition (DR-344). Was: open (1 Dec): mended at integration: it was in no country, and is a province now (south, the Hexam Slakes
       on fen and meadow, its marker Ludo Thorne), led to from the first town after the first return (the warm pearls,
       asked of the merchant: test/features/world/the-town-leads-on); the hill's going down is the country's from then
       (whoever is left on the shell, under it, on the flat or on the causeway is taken off by Teasel's boat to the
@@ -749,14 +749,14 @@ Feature: Adventures and their endings
     In: World › The town leads on
     Test: leads a life from the first town into latethunder by its sign on the green
 
-  @OR-5900 @P3 @requirement
+  @OR-5900 @P3 @requirement @deferred
   Scenario: The Late Thunder's thin parts (doc/adventures/latethunder/friction.md (archived: docs-compact-2026-12-28))
     Wanted: The Late Thunder's thin parts: nothing to do at the oak but look, and the cap that "has finished falling"
       told, never given; Tarlow (the author's Maugh Tarlow) one-note, the Ash's link to Dun Rì told only in the endings;
       the wax the only gear (no use for a bell-lining, rope or a second listener); talk takes no time, so the dread is
       in the first two days and not the last hour; `reach` alone ends at the wool; nobody has played it, and no page
       was looked at | doc/adventures/latethunder/friction.md (archived: docs-compact-2026-12-28) (adventure/late-thunder), integrated 1 December
-    Status: open (1 Dec): mended at integration: it was in no country, and is a province now (north, the Brattle
+    Status: deferred (28 Dec): to decomposition (DR-344). Was: open (1 Dec): mended at integration: it was in no country, and is a province now (north, the Brattle
       Cleugh on fell and meadow, its way in by the sea, its marker Drice Mirelow), led to from the first town after
       the first return (the hush-wax, asked of the innkeeper: test/features/world/the-town-leads-on); its placed
       bundle carried the site alone and carries the folk and the thunder; left to break on the village, the thunder
@@ -793,7 +793,7 @@ Feature: Adventures and their endings
     In: World › The town leads on
     Test: leads a life from the first town into ridgerace by its sign on the green
 
-  @OR-5904 @P3 @requirement
+  @OR-5904 @P3 @requirement @deferred
   Scenario: The Ridge Race's thin parts (doc/adventures/ridgerace/friction.md (archived: docs-compact-2026-12-28))
     Wanted: The Ridge Race's thin parts: the roof rooms have no paintings (a town seen from its roofs is wanted); no
       other runners are modelled, only told; Jessamy and Pip have few topics, and Pip is never met again but in the
@@ -801,7 +801,7 @@ Feature: Adventures and their endings
       answer a shutter opened at midday; the Gap and the attic differ by one watch, invisible to a player; the
       hurdles are four hand-written blocks and the names hand-written; nobody has played it, and no page was looked at
       | doc/adventures/ridgerace/friction.md (archived: docs-compact-2026-12-28) (adventure/ridgerace), integrated 1 December
-    Status: open (1 Dec): mended at integration: its own countries.json entry taken in and given a lead (south,
+    Status: deferred (28 Dec): to decomposition (DR-344). Was: open (1 Dec): mended at integration: its own countries.json entry taken in and given a lead (south,
       Thackrow on meadow and heath, its marker Mother Wickes), led to from the first town after the first return (the
       race bill on the green, asked of the merchant: test/features/world/the-town-leads-on, past the deserters' toll,
       OR-5903); the Pedestrian told over Six where both held (the engine's "contested"); five talks whose words were
@@ -837,7 +837,7 @@ Feature: Adventures and their endings
     In: World › The town leads on
     Test: leads a life from the first town into lowlight by its sign on the green
 
-  @OR-5907 @P3 @requirement
+  @OR-5907 @P3 @requirement @deferred
   Scenario: Act Three at Lowlight's thin parts (doc/adventures/lowlight/friction.md (archived: docs-compact-2026-12-28))
     Wanted: Act Three at Lowlight's thin parts: Marde and Holin never exchange a line in play, their meeting only the
       ending's; whether a Bore two hours early with Morwy's route and Marde's walk is thrilling or unfair wants play;
@@ -845,7 +845,7 @@ Feature: Adventures and their endings
       mending Cue, the walk with Elowy and Quince together under the Bore, and every Bore that comes mid-scene; the
       clock starts in the morning where the night festival wants dusk; nobody has played it, and no page was looked at
       | doc/adventures/lowlight/friction.md (archived: docs-compact-2026-12-28) (adventure/lowlight), integrated 1 December
-    Status: open (1 Dec): mended at integration: it was in no country, and is a province now (south, the Pellmouth
+    Status: deferred (28 Dec): to decomposition (DR-344). Was: open (1 Dec): mended at integration: it was in no country, and is a province now (south, the Pellmouth
       country on fen and heath, its marker Marde Pelter), led to from the first town after the first return (the
       salt-stained playbill, asked of the innkeeper: test/features/world/the-town-leads-on); the scene's endings are
       the world's (the Pelters walk home up the Stair together, or go down through the boards; the drummer goes up
@@ -980,14 +980,14 @@ Feature: Adventures and their endings
     In: the adventures played census, held
     Test: counts every led province, and its counts are what its stalls leave
 
-  @OR-6021 @P3 @requirement
+  @OR-6021 @P3 @requirement @deferred
   Scenario: The Night of the Glassfall's thin parts (doc/adventures/glassfall/friction.md (archived: docs-compact-2026-12-28))
     Wanted: The Night of the Glassfall's thin parts: no approach to the Fall but the clock (everything done in the first
       hour, then Wait nine times); Dorrit's compromise told, the bead never moved; dying on the field easy to avoid
       and abrupt; the felt cheap against the starting purse; Fragments and Strangers' Voices endings with no scene;
       two set-piece acts that only tell (hear_sark, hear_haul); the Stand a crowd with no one in it | doc/adventures/
       glassfall/friction.md (integrate4-glassfall-wip), integrated 1 December
-    Status: open (1 Dec): mended at integration: it was in no country, and is a province now, placed after the first
+    Status: deferred (28 Dec): to decomposition (DR-344). Was: open (1 Dec): mended at integration: it was in no country, and is a province now, placed after the first
       country filled (OR-5910): east, the Lee of the Strewn on heath and meadow, its marker Dame Isaut Pyrrh, four
       hexes or more from the first town (on s0, in on the interior land), led to after the first return and after
       the others (the quilted felt, asked of the merchant: test/features/world/the-town-leads-on); studied,
@@ -997,14 +997,14 @@ Feature: Adventures and their endings
     How: the Fall staged as an hour (OR-6023's Moment); the bead lent and returned; the felt priced against the purse
     When: M22-beta, World
 
-  @OR-6022 @P3 @requirement
+  @OR-6022 @P3 @requirement @deferred
   Scenario: A Whale on Skelder Moor's thin parts (doc/adventures/haywad/friction.md (archived: docs-compact-2026-12-28))
     Wanted: A Whale on Skelder Moor's thin parts: the heart's quickening told only by the Row's signs and chapters;
       the sieve gives the same two things every time (no Deem); Marit's persuasion check, the bell and the chapel's
       lesson played in no spec; the endings aboard do not say who else rides; a company that talks only to Hesper has
       no way to Moult; mostly authored, its wind (1d3) the only draw | doc/adventures/haywad/friction.md (archived: docs-compact-2026-12-28)
       (adventure/haywad-whale), integrated 1 December
-    Status: open (1 Dec): mended at integration: it was in no country, and is a province now, placed after the first
+    Status: deferred (28 Dec): to decomposition (DR-344). Was: open (1 Dec): mended at integration: it was in no country, and is a province now, placed after the first
       country filled (OR-5910): north, Skelder Moor on heath and fell, its marker Otty Oldroyd, four hexes or more
       from the first town, led to after the first return and after the others (the baleen combs, asked of the
       innkeeper: test/features/world/the-town-leads-on); Haywad Moor is Skelder Moor (the Still Hours'
@@ -1017,7 +1017,7 @@ Feature: Adventures and their endings
       bell and the persuasion
     When: M22-beta, World
 
-  @OR-7220 @P3 @requirement
+  @OR-7220 @P3 @requirement @deferred
   Scenario: The Candlewing Road's thin parts (doc/adventures/candlewing/friction.md (archived: docs-compact-2026-12-28))
     Wanted: The Candlewing Road's thin parts: the amber route's three payoffs (the Fete of Amber, Pennet's minute,
       Ennor in the river) seen only by spec; each ending a paragraph, the held and stripped lamps' epilogues thin; the
@@ -1025,7 +1025,7 @@ Feature: Adventures and their endings
       come after ten meets the lamps, the rising and the passing at once; no companion path for Pim or Ennor;
       Pennet's payoff one line; the Reeve's two persuasions and Ennor's hard check played in no spec |
       doc/adventures/candlewing/friction.md (archived: docs-compact-2026-12-28) (adventure/candlewing), integrated 2 December
-    Status: open (2 Dec): mended at integration: it was in no country, and is a province now, placed after the first
+    Status: deferred (28 Dec): to decomposition (DR-344). Was: open (2 Dec): mended at integration: it was in no country, and is a province now, placed after the first
       country filled (OR-5910): west, the Candlewood on wood and meadow, its marker Ennor Tillet, four hexes or more
       from the first town, led to after the first return and after the others (the candle-gold silk, asked of the
       merchant: test/features/world/the-town-leads-on); its dialogue cut within every prose rule
@@ -1038,14 +1038,14 @@ Feature: Adventures and their endings
       scene for each amber payoff; specs of the Reeve's persuasions and Ennor's hard check
     When: M22-beta, World
 
-  @OR-7221 @P3 @requirement
+  @OR-7221 @P3 @requirement @deferred
   Scenario: A Face for the Whale's thin parts (doc/adventures/whaleface/friction.md (archived: docs-compact-2026-12-28))
     Wanted: A Face for the Whale's thin parts: nothing in the world remembers what came of the whale (freed, grounded
       or kept by the mere), where the Grand Tour's sylphs and the first town might; the whale's lower stages, the Lenn's
       and the Sheen's lines seen by no curious walk; the whale at every place by rule, not by sight; Rhodri's haul at
       two felt only by a company that lingers, talk taking no time; the crew a number (oars), not people | doc/adventures/
       whaleface/friction.md (adventure/a-face-for-the-whale), integrated 2 December
-    Status: open (2 Dec): mended at integration: it was in no country, and is a province now, placed after the first
+    Status: deferred (28 Dec): to decomposition (DR-344). Was: open (2 Dec): mended at integration: it was in no country, and is a province now, placed after the first
       country filled (OR-5910): east, Ostrel Mere on lake, fen and meadow, its marker Mererid Hoyle, four hexes or
       more from the first town, led to after the first return and after the others (the moonlight jars, asked of the
       priest: test/features/world/the-town-leads-on); its dialogue cut within every prose rule (test/small/
@@ -1060,14 +1060,14 @@ Feature: Adventures and their endings
       named
     When: M22-beta, World
 
-  @OR-7222 @P3 @requirement
+  @OR-7222 @P3 @requirement @deferred
   Scenario: The Skirl's thin parts (doc/adventures/skirl/friction.md (archived: docs-compact-2026-12-28))
     Wanted: The Skirl's thin parts: the company never stands on the far side, every ending told at the east lip, the
       wedding's crossing one act and not a walk; the Stone-Singers' bell (the cantors' knell that stills what they
       sang) not written; the thin Span's hazard (3d6, dexterity 12 a crossing) untuned; the Span's fading said only at
       the lip; the carved stone (lore) and the ear at the lip (performance) played in no spec; the Span, its marvel,
       declares no Wonder | doc/adventures/skirl/friction.md (archived: docs-compact-2026-12-28) (adventure/singing-span), integrated 2 December
-    Status: open (2 Dec): mended at integration: it was in no country, and is a province now, placed after the first
+    Status: deferred (28 Dec): to decomposition (DR-344). Was: open (2 Dec): mended at integration: it was in no country, and is a province now, placed after the first
       country filled (OR-5910): south, the Skirl on heath and fell, its marker the cantor, four hexes or more from the
       first town, led to after the first return and after the others (the wedding perry, asked of the innkeeper:
       test/features/world/the-town-leads-on); the wedding went down the Steps at dusk on the first day while saying
