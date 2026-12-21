@@ -134,7 +134,8 @@ main. Most were superseded or landed with changed patches; judge each before del
 - **GitHub's network:** it flaked repeatedly on 26 December (checkout failures). Rerun failed jobs
   (`gh run rerun <id> --failed`) before believing a red.
 - **The register:** a new P1 row must be declared in or out of the slice (doc/architecture/mission-22/planning.json)
-  and placed on a feature in doc/architecture/features.json, in id order, or check:fast's haystack fails. bugs.md's
+  and placed on a feature in doc/architecture/features.json, in id order: haystack checks the first, and
+  test/small/register-tickets the second. bugs.md's
   columns are: id | what | source | status | priority | blocked by | capability | when.
 - **Cold play** (paused): scripts/cold-play/blind-page.ts with the briefs in mission-22/beta/cold/briefs/; judge with
   judge.md's brief; the runs of 26 December are in /var/tmp/kyrie-cold/.

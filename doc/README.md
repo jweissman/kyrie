@@ -10,6 +10,15 @@ index nor the README names a mission or a date. Every open promise is a row in o
 [the register](architecture/open-register.md). `bun scripts/doc-links.ts` checks that every link here, and every
 `doc/` path the code cites, finds what it names; `test/small/doc-links` holds it on every push.
 
+## Developer guides
+
+Start here. Each is current, checked against the code, and lists the older notes it supersedes.
+
+| Document | What it is |
+|---|---|
+| [dev/architecture.md](dev/architecture.md) | how the engine works: the layers, from Kyr source to a campaign, one command's life, the projection, incremental computation, the clients, persistence |
+| [dev/workflow.md](dev/workflow.md) | how work is done: the inner loop, the lanes and what each runs, ratchets and gates, landing, the register, cold play, and the rules learned, each marked enforced or only written |
+
 ## The game and its design
 
 | Document | What it is |
