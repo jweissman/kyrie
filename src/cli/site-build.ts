@@ -1,3 +1,5 @@
+import { PackedAdventure } from '../../web/engine/packed-adventure';
+import { deflateRawSync } from 'node:zlib';
 import { AssetCatalog } from './asset-catalog';
 import { Config } from '../ports/config';
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
@@ -50,10 +52,11 @@ export class SiteBuild {
   // the campaign's own directory; the bundle on disk carries data/ alone.
   static async engine(minify: boolean, dirs: string[] = []): Promise<string> {
     await AssetCatalog.write(this.root);
-    const files = dirs.length ? await AssetCatalog.files(this.root, ['data', ...dirs]) : undefined;
+    const files = dirs.length ? await AssetCatalog.files(this.root, ['data', ...dirs])
+      : JSON.parse(await readFile(join(this.root, 'web/bundles.generated.json'), 'utf8')) as Record<string, string>;
     const result = await Bun.build({ entrypoints: [join(this.root, 'web/engine/engine-worker.ts')], target: 'browser',
       format: 'iife', minify, plugins: [...SiteBuild.browser,
-        ...files ? [{ name: 'fixtures', setup: SiteBuild.fixtures.bind(SiteBuild, files) }] : []],
+        { name: 'sources', setup: SiteBuild.fixtures.bind(SiteBuild, this.packed(files)) }],
       define: { 'process.env.NODE_ENV': '"production"', KYRIE_BUILD: JSON.stringify(BuildStamp.placeholder),
         KYRIE_ENGINE_COMMIT: JSON.stringify(BuildStamp.committed),
         // The engine's and the data's content hash, which the worlds made ahead are kept by (EngineAhead, OR-2711).
@@ -73,6 +76,24 @@ export class SiteBuild {
     // Booted as every process here is (Kyrie.boot: the preload, or bin/kyrie), as the worker boots its own.
     const { Creation } = await import('../../web/engine/creation');
     return JSON.stringify(Creation.computed());
+  }
+  // Keep the original path order. Bound a first read even for an adventure with a hundred
+  // scenes. A file longer than the budget is a group of its own.
+  static packed(files: Record<string, string>): Record<string, string> {
+    const out: Record<string, string> = {}, paths = Object.keys(files);
+    for (let i = 0; i < paths.length;) {
+      const first = paths[i++]!, adventure = /^data\/adventures\/[^/]+\//.exec(first)?.[0];
+      if (!adventure) { out[first] = files[first]!; continue; }
+      const group = [first];
+      let chars = files[first]!.length;
+      while (paths[i]?.startsWith(adventure) && chars + files[paths[i]!]!.length <= 192 * 1024) {
+        chars += files[paths[i]!]!.length;
+        group.push(paths[i++]!);
+      }
+      const texts = JSON.stringify(group.map(path => files[path]!));
+      out[PackedAdventure.prefix + JSON.stringify(group)] = deflateRawSync(texts, { level: 9 }).toString('base64');
+    }
+    return out;
   }
   static fixtures(files: Record<string, string>, build: PluginBuilder) {
     build.onLoad({ filter: /bundles\.generated\.json$/ }, () => ({ contents: JSON.stringify(files), loader: 'json' }));

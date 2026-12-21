@@ -1,3 +1,4 @@
+import { PackedAdventure } from './engine/packed-adventure';
 import bundled from './bundles.generated.json';
 import { MemoryBundleSource } from '../src/campaign/memory-bundle-source';
 import type { WorldChoice } from '../src/creation/first-choice';
@@ -99,5 +100,15 @@ export class Scenarios {
   // it (a country's drawing, its parses) is kept for it, and a new one for each ask had kept nothing between creation's
   // look at a country and the start into it.
   private static shared?: MemoryBundleSource;
-  static source(): MemoryBundleSource { return Scenarios.shared ??= new MemoryBundleSource(Scenarios.files); }
+  static source(): MemoryBundleSource { return Scenarios.shared ??= this.bundled(Scenarios.files); }
+  // The site carries the paths of each adventure beside its texts. The bundle can enumerate
+  // those paths before the adventure is ever read.
+  static bundled(files: Record<string, string>): MemoryBundleSource {
+    const texts: Record<string, string | (() => string)> = {};
+    for (const [path, text] of Object.entries(files)) {
+      if (path.startsWith(PackedAdventure.prefix)) { PackedAdventure.open(path, text, texts); }
+      else { texts[path] = text; }
+    }
+    return new MemoryBundleSource(texts);
+  }
 }

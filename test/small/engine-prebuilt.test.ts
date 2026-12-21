@@ -1,3 +1,4 @@
+import { Scenarios } from '../../web/scenarios';
 import { describe, expect, it } from 'bun:test';
 import { isDeepStrictEqual } from 'node:util';
 import { ModuleParser, TextHash, type Module, type ParseStorage } from 'kyr-lang';
@@ -35,6 +36,23 @@ describe('the engine as the site builds it', () => {
   it('keeps a parse whole through its writing out, as the pack carries it', () => {
     const parsed = ModuleParser.parse(fantasy);
     expect(isDeepStrictEqual(JSON.parse(JSON.stringify(parsed)), parsed)).toBe(true);
+  });
+  it('opens one bundled adventure at a time, with the same paths and words as the author wrote', async () => {
+    const a = 'data/adventures/one/entry.scene', b = 'data/adventures/two/other.kyr';
+    const words = '‘À travers le gué.’ 🌘\n'.repeat(50);
+    const second = 'data/adventures/one/extra.kyr', rules = 'data/rules/a.kyr';
+    const files = SiteBuild.packed({ [a]: words, [second]: 'An afterword.', [b]: words, [rules]: words });
+    const keys = Object.keys(files);
+    expect(keys.length).toBe(3);
+    expect(files[keys.find(key => key.includes(a))!]!.length).toBeLessThan(words.length);
+    expect(files[rules]).toBe(words);
+    files[keys.find(key => key.includes(b))!] = '!';
+    const source = Scenarios.bundled(files);
+    expect(source.paths).toEqual([a, second, b, rules]);
+    expect(await source.read(second)).toBe('An afterword.');
+    expect(await source.read('data/adventures/one/../one/entry.scene')).toBe(words);
+    expect(await source.read(a)).toBe(words);
+    await expect(source.read(b)).rejects.toThrow();
   });
   it('asks the parses made ahead after the store the browser keeps, and writes only to that one', () => {
     const own = new Map<string, Module>(), written: string[] = [];
