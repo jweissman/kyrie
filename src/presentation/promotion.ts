@@ -24,7 +24,8 @@ export interface Candidate {
   // The reason's words, by reason ("your brother", "the way you came").
   notes?: Partial<Record<Why, string>>;
   // For an opener, the act within it each reason is for, by reason (the topic that teaches, the asking to come along).
-  leaves?: Partial<Record<Why, string>>;
+  // A buyer's offer bears the payoff mark without leading the talk.
+  leaves?: Partial<Record<Why, string>>; sale?: string;
   // Where it is drawn among the rest (the authored order: people in the module's order, ways in the headings').
   order: number; marks: Mark[];
   minutes?: number; risk?: boolean; own?: boolean;
@@ -539,7 +540,7 @@ export class Promotion {
   static inside(c: Candidate, whys: Why[]): { command: string; aspects: Aspect[]; whys: Why[]; borne?: true }[] {
     const out: { command: string; aspects: Aspect[]; whys: Why[]; borne?: true }[] = [];
     for (const w of whys) {
-      const command = c.leaves?.[w], aspect = Aspects.by[w], borne = w === 'own' || (w === 'spoils' && /^sell_/.test(command ?? ''));
+      const command = c.leaves?.[w], aspect = Aspects.by[w], borne = w === 'own' || (w === 'spoils' && command === c.sale);
       // What is next to ask whoever is spoken to is found inside their talk, drawn by nothing of its own.
       if (!command || (!aspect && w !== 'talking')) { continue; }
       const at = out.find(x => x.command === command);

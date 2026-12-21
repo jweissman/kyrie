@@ -98,7 +98,7 @@ and travel: (MapRows: Doable's rows carry their command as does), and the bark's
 
 | class | reads |
 |---|---|
-| semantic | 39 |
+| semantic | 37 |
 | formatting | 50 |
 | diagnostics | 13 |
 | catalog | 7 |
@@ -143,18 +143,11 @@ a kind read from a name or an id's naming convention (an installed relation's <m
 - src/narrative/obituary.ts:114: `const spent = (event.prelude.perceptions ?? []).map(p => /^temper_(closes|defends|keeps_post|seizes)@([^,]+),/`
 - src/narrative/voice-context.ts:59: `const traveller = campaign.module.entities.find(e => e.id === actor)?.name.includes(', ') && /_traveller$/.tes`
 - src/ui/intentions.ts:32: `private static across(c: Choice): boolean { return /__z\d+_(strike|cast|follow)(\(|$)/.test(c.command ?? ''); `
-- src/ui/news-fold.ts:30: `const far = acts.filter(a => /_beyond_told_/.test(a.command ?? '') && !a.children);`
-- src/ui/news-fold.ts:52: `const here = acts.find(a => /_beyond_told_/.test(a.command ?? '') && !a.children);`
+- src/ui/news-fold.ts:29: `const far = acts.filter(a => /_beyond_told_/.test(a.command ?? '') && !a.children);`
+- src/ui/news-fold.ts:46: `const here = acts.find(a => /_beyond_told_/.test(a.command ?? '') && !a.children);`
 - src/ui/scene-kinds.ts:58: `const mark = screen.region?.land?.marks.find(m => site.id.startsWith('${m.id}_'));`
-- src/ui/screen-model.ts:215: `const by = own && o.id.includes('__') ? o.id.split('__')[0]! : '', from = teller.get(by) ?? by;`
-- src/ui/screen-model.ts:316: `&& !p.name.includes(', ') ? '${Content.race(catalog, member.raceId)?.name ?? member.raceId}' : undefined);`
-
-### semantic: act-by-spelling (2)
-
-a sale or a request for news identified by the command text. Live choices need typed roles.
-
-- src/presentation/promotion.ts:542: `const command = c.leaves?.[w], aspect = Aspects.by[w], borne = w === 'own' || (w === 'spoils' && /^sell_/.test`
-- src/ui/news-fold.ts:57: `static hearsay(command: string): boolean { return /^ask\([^,]+,word\w*__/.test(command); }`
+- src/ui/screen-model.ts:216: `const by = own && o.id.includes('__') ? o.id.split('__')[0]! : '', from = teller.get(by) ?? by;`
+- src/ui/screen-model.ts:317: `&& !p.name.includes(', ') ? '${Content.race(catalog, member.raceId)?.name ?? member.raceId}' : undefined);`
 
 ### semantic: speech-by-words (2)
 
@@ -430,3 +423,24 @@ NewsFold keeps the commands behind a single question, including a group of dista
 into the local one. ChoiceList carries them to Doable. The runner only drops a question the
 scene has grouped, even when commands are renamed. See test/talk-focus and test/small/town-knows-less.
 The total falls from 40 to 39. Identifying distant news in NewsFold still relies on naming.
+
+## A buyer's offer inside a conversation (OR-9547)
+
+Affordances carries the command of the selected sale alongside the reasons
+for opening the conversation. Promotion uses that identity to keep the
+payoff inside the conversation. A chest whose command starts with `sell_`
+still opens directly. See test/small/promotion-obligations. The expanded
+count falls from 39 to 38.
+
+## A rumour before its subject is known (OR-9547)
+
+The discovery rules now distinguish a source of hearsay. Both the scenario
+and kit generators assert it on the source. Knowing projects the actor's
+facts and checks only the topics bound to the questions on offer. NewsFold
+no longer inspects the command to decide if a lone question is a rumour.
+The command spelling family falls to zero, and the expanded count to 37.
+
+test/small/town-knows-less gives a personal topic the old generated spelling
+and renames the real rumour. test/small/teaches-marked takes the generic news
+question in a shop and checks that the company learned the fact about the key.
+Distant news still depends on land names.

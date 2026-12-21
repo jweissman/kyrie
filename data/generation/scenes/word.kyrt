@@ -21,6 +21,7 @@ Module word_{instance} {!name} {
 --- told
   Entity {topic}: source {!said}.
   Initially Assert knows({carrier}, {fact}). Initially Assert testimony({carrier}, {topic}).
+  Initially Assert hearsay({topic}).
   Initially Assert reveals({topic}, {fact}). Initially Assert noticeable({topic}).
   Initially Assert at({topic}, {room}).
 --- place

@@ -38,12 +38,13 @@ describe('the first town', () => {
   });
   it('asks a teller of hearsay for news, never about a thing the company has not heard of', () => {
     const ask = (n: number, about: string): Act => ({ key: `${n}`, label: `Ask Samwise about ${about}`, does: 'ask',
-      command: `ask(s1_priest,word${n}__h1_s1_priest)` } as Act);
-    const own: Act = { key: 'x', label: 'Ask Samwise about the old towers', does: 'ask', command: 'ask(s1_priest,towers)' } as Act;
+      command: `question-${n}`, binds: { topic: 't__silk' } } as Act);
+    const own: Act = { key: 'x', label: 'Ask Samwise about the old towers', does: 'ask',
+      command: 'ask(s1_priest,word3__towers)', binds: { topic: 'word3__towers' } } as Act;
     // One word of hearsay beside her own question (three or more fold whole, as before).
     const targets = new Map([['s1_priest', [ask(3, 'the silk from the sink at a cave in the hillside west of Oakhythe'),
       own]]]);
-    NewsFold.of(targets, new Map([['s1_priest', 'Samwise, the priestess of Lugh']]));
+    NewsFold.of(targets, new Map([['s1_priest', 'Samwise, the priestess of Lugh']]), undefined, topic => topic === 't__silk');
     expect(targets.get('s1_priest')!.map(a => a.label).sort()).toEqual(['Ask Samwise about the old towers',
       'Ask Samwise for news']);
   });

@@ -26,6 +26,15 @@ const shop = `
   Company party "You" of 1 at shop.
   Goal false.`;
 describe('what someone would tell', () => {
+  it('asks for news by the source of the testimony and learns the fact it reveals', async () => {
+    const t = await Tiny.start(shop + ' Initially Assert hearsay(key_talk).', { horizon: ['services', 'discovery'] });
+    const tuck = SceneModel.build(t.screen).subjects.find(x => x.id === 't__tuck')!;
+    const ask = Attending.all(tuck.choices).find(c => c.does === 'ask')!;
+    expect(ask.label).toBe('Ask for news');
+    expect(ask.binds?.topic).toBe('t__key_talk');
+    await t.perform(ask.command!);
+    expect(t.campaign.world.related('knows', 'party').some(f => f.args[1] === 't__key_where')).toBe(true);
+  });
   it('is typed by what it teaches, and drawn so among the replies', async () => {
     const t = await Tiny.start(shop, { horizon: ['services', 'discovery'] });
     const tuck = SceneModel.build(ScreenModel.build(t.campaign)).subjects.find(x => x.id === 't__tuck')!;

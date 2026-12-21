@@ -8,8 +8,6 @@ export interface Family { class: WordReadClass; why: string }
 
 export class EngineWordFamilies {
   static readonly families: Record<string, Family> = {
-    'act-by-spelling': { class: 'semantic', why: 'a sale or a request for news identified by the '
-      + 'command text. Live choices need typed roles.' },
     'kind-by-name': { class: 'semantic', why: 'a kind read from a name or an id\'s naming convention (an installed '
       + 'relation\'s <module>__, origin__, standing__, __opens, __shut, _beyond_told_, _u_notice_post, '
       + '__z<n>_strike, _traveller, a numbered band member, temper_…@, a tract\'s id, an epithet after a comma, inn '
@@ -43,7 +41,6 @@ export class EngineWordFamilies {
   };
   // [file, the read's own text, its family]: the first that matches a read names it.
   static readonly reads: readonly (readonly [string, RegExp, string])[] = [
-    ['src/ui/news-fold.ts', /\/\^ask\\\(/, 'act-by-spelling'],
     ['src/presentation/acquainted.ts', /new RegExp/, 'name-in-words'],
     ['src/presentation/affordances.ts', /startsWith\(`\$\{exit\}\/`\)/, 'row-ids'],
     ['src/presentation/affordances.ts', /'ward:'|'light:'|'mend:'/, 'requests'],
@@ -106,7 +103,6 @@ export class EngineWordFamilies {
     ['src/presentation/presence.ts', /this\.test\(world|ModuleWriter\.call/, 'world-query'],
     ['src/presentation/prologue.ts', /origin__|startsWith\(own\)/, 'kind-by-name'],
     ['src/presentation/prologue.ts', /endsWith\(this\.mark\)/, 'row-ids'],
-    ['src/presentation/promotion.ts', /change_thing|\^sell_/, 'act-by-spelling'],
     ['src/presentation/prose-lint.ts', /re\.exec\(text\)/, 'word-review'],
     ['src/presentation/said-by.ts', /matchAll\(quote\)/, 'speech-by-words'],
     ['src/presentation/spoken.ts', /SpeechTurns\.spans/, 'speech-by-words'],

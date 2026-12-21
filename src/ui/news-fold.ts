@@ -1,6 +1,5 @@
 import type { Act } from '../presentation/screen-types';
 import { ChoiceIds } from '../presentation/choice-ids';
-import type { World } from 'kyr-lang';
 
 // Someone who has heard a good deal is asked once, for news (the owner, 15 November: "I shouldn't open a topic to
 // find 30 rumors beneath it. Just sample one and have a 'Heard any news?' question"). Hearsay is the shared ask:
@@ -41,11 +40,6 @@ export class NewsFold {
     const land = command.replace(/_beyond_told_.*$/, '_');
     return !!known && [...known].some(k => k.startsWith(land));
   }
-  // What the company knows (knows(party, …)), for the lands it has reason to ask about first.
-  static known(world?: World): Set<string> | undefined {
-    return world?.relates('knows') ? new Set(world.related('knows').filter(f => f.args[0] === 'party')
-      .map(f => f.args[1]!)) : undefined;
-  }
   // The one telling of the lands beyond someone has left to give, wherever it stands among what is said to them (their
   // Talk's own or at its top), and the list it stands in.
   private static far(acts: Act[]): { act: Act; in: Act[] } | undefined {
@@ -53,21 +47,21 @@ export class NewsFold {
     return here ? { act: here, in: acts }
       : acts.flatMap(a => a.children ? [NewsFold.far(a.children)] : []).find(x => !!x);
   }
-  // Word of a placed story, spread to the towns about it (ScenarioWord, KitWord: ask(informant, word…)).
-  static hearsay(command: string): boolean { return /^ask\([^,]+,word\w*__/.test(command); }
   // known: what the company knows, for the lands it has reason to ask about first.
   // What someone has heard of far places is one question in all (CL-67: at the Stone Horn the word of this country and
   // the news of the lands beyond had stood as two, and the word as six where a client read the offer's rows): the word
   // of this country first, a thing sampled from it, then the lands beyond; but a land the company has reason to ask
   // about before either, in its own words.
-  static of(targets: Map<string, Act[]>, names: { get(id: string): string | undefined }, known?: Set<string>) {
+  static of(targets: Map<string, Act[]>, names: { get(id: string): string | undefined }, known?: Set<string>,
+    hearsay?: (topic: string) => boolean) {
     for (const [who, acts] of targets) {
       NewsFold.lands(acts, known);
       const all = acts.filter(a => a.does === 'ask' && a.command && !a.children), far = NewsFold.far(acts);
       // Hearsay is asked for as news, however little of it someone has: its matter, by name, is what the company has
       // not yet heard of (the owner's playtest, 25 November: the first town's character "knows too much", asking a
       // priest at once about "the silk from the sink at a cave in the hillside west of Oakhythe").
-      const asks = all.length >= this.most || (all.length && far) ? all : all.filter(a => NewsFold.hearsay(a.command!));
+      const asks = all.length >= this.most || (all.length && far) ? all : all.filter(a =>
+        a.binds?.topic && hearsay?.(a.binds.topic));
       if (!asks.length) { continue; }
       const reason = !!far && NewsFold.reason(far.act.command!, known), own = reason && far.act.label !== this.beyond;
       const pick = reason ? far.act : asks.length

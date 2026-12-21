@@ -1,5 +1,6 @@
 // The choice grouping's contract (OR-7215): its rules, rows and context, beneath ui's ChoiceGrouping (which groups the
 // screen's choices) so that the presentation's readers of them reach no higher.
+import type { Knowing } from './knowing';
 import type { ItemCatalog } from '../item-catalog';
 import type { Operator, World } from 'kyr-lang';
 import type { PublicChoice } from './action-presentation';
@@ -52,6 +53,7 @@ export interface GroupingContext {
   // The world as it is, by which a choice is reckoned as long as the clock will reckon it (ActionTime): a step through
   // a door is a minute, not ten.
   world?: World;
+  news?: ReturnType<Knowing['news']>;
   // The kinds of thing its campaign knows (see ItemCatalog): what a ware is beside what is worn.
   catalog: ItemCatalog;
   // How a fight with a group would go, for a choice that begins one (see DangerSense).

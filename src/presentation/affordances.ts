@@ -254,8 +254,8 @@ export class Affordances {
     const looked = leaves.find(c => r.schema.get(c.command!) === 'look_closely' && !r.done.has(c.command!));
     // A treasure lying here is what the delve was for: taken up, led with (the vault's rings and moonstone had been
     // under Look about once its keeper fell: OWN-57's play).
-    const spoils = screen.things.find(t => t.id === s.id)?.valuable
-      && leaves.some(c => /^(take_item|take_out)\(/.test(c.command!));
+    const take = screen.things.find(t => t.id === s.id)?.valuable
+      && this.offered(leaves, r, ['take_item', 'take_out'])?.command;
     // What there is to learn of someone with something to ask, and the asking that would have them come along: a
     // likeness is drawn blue, or rose, only for something within it that is (the owner, 12 November: blue pips with no
     // blue question, a rose pip and the recruiting unmarked).
@@ -274,8 +274,8 @@ export class Affordances {
       // So with someone the aim does not name (Harbek, who knows where willow grows, PL-13), unless one it names is
       // here: the fevered child's mother is gone to before her daughter, who could keep the cups for her.
       ...(moving.length && (!person || (!named && !screen.people.some(p => p.id !== s.id && r.named.has(p.id)))))
-        || (!person && spoils && r.coin) ? ['advance' as const] : [],
-      ...spoils ? ['spoils' as const] : [], ...person && this.owes(s, leaves, screen) ? ['owed' as const] : [],
+        || (!person && take && r.coin) ? ['advance' as const] : [],
+      ...take ? ['spoils' as const] : [], ...person && this.owes(s, leaves, screen) ? ['owed' as const] : [],
       ...this.about(fresh, r) ? ['about' as const] : [],
       ...person && r.life === s.id && !talked ? ['life' as const] : [],
       ...this.ownWhy(leaves, r), ...r.signs.has(s.id) ? ['sign' as const] : [],
@@ -286,12 +286,11 @@ export class Affordances {
       ...person && joining ? this.joins(s.id, r) : []];
     // A talk is never led for a sale (OR-7530); the sale is kept inside it as borne (Promotion.inside), its witness,
     // so that the talk drawn payoff has a row inside that is (Uriel's, the Atlas threads' holds).
-    const needs = this.served(leaves, r), leading = needs.filter(n => !n.choice?.binds?.buyer);
+    const needs = this.served(leaves, r), leading = needs.find(n => !n.choice?.binds?.buyer)?.choice?.command;
     const asked = named ? serving[0] ?? (talked ? undefined : fresh.find(c => !r.done.has(c.command!)))
       : this.unasked(fresh, r, fresh_);
     // The act within that each reason is for, so that the page finds it again inside (see Promotion.inside).
-    const kept = (kin || named || held) && (asked?.command ?? fresh_?.command), take = spoils
-      ? leaves.find(c => /^(take_item|take_out)\(/.test(c.command!))?.command : undefined;
+    const kept = (kin || named || held) && (asked?.command ?? fresh_?.command);
     const within: Partial<Record<Why, string>> = { ...answer?.command ? { answer: answer.command } : {},
       ...this.kept(kept, asked), ...moving[0] ? { advance: moving[0].command! } : {},
       ...take ? { spoils: take, ...!moving[0] ? { advance: take } : {} } : {},
@@ -301,7 +300,8 @@ export class Affordances {
       // The place's own act within (AT-07: the cart in the ditch lit worth a look, and nothing inside it).
       ...Leaves.own(leaves, r), ...Leaves.swaying(s, fresh).leaves,
       ...Object.fromEntries(needs.flatMap(n => n.choice?.command ? [[n.why, n.choice.command]] : [])) };
-    const base = { subject: s.id, kind: person ? 'talk' as const : 'act' as const, r };
+    const base = { subject: s.id, kind: person ? 'talk' as const : 'act' as const, r,
+      sale: needs.find(n => n.why === 'spoils')?.choice?.command };
     return [this.candidate(opener, { ...base, whys: [...whys, ...needs.map(n => n.why)], leaves: within, notes: {
       ...answer ? { answer: answer.label } : {}, ...kin || named ? { kin: word?.startsWith('your ') ? word : 'your aim' } : {},
       ...held ? { held: word?.startsWith('your ') ? word : this.held(r) } : {}, companion: 'might come along',
@@ -311,7 +311,7 @@ export class Affordances {
     // company needs of them.
     ...!answer && (kin || named || held) && asked ? { for: asked.command! }
       : !answer && moving[0] ? { for: moving[0].command! } : !answer && within.sways ? { for: within.sways }
-        : !answer && leading[0]?.choice?.command ? { for: leading[0].choice.command } : {} })];
+        : !answer && leading ? { for: leading } : {} })];
   }
   // What pays the company, said to someone with something for it now (see Owed): the act inside their talk's payoff.
   private static owes(s: SceneSubject, leaves: Choice[], screen: Screen): Choice | undefined {
@@ -623,7 +623,7 @@ export class Affordances {
     return k.find(x => x.command === command) ?? k.map(x => this.inside(x.children ?? [], command)).find(Boolean);
   }
   private static candidate(c: Choice, at: { kind: Kind; whys: Why[]; r: Reading; subject?: string; exit?: string;
-    notes?: Candidate['notes']; leaves?: Candidate['leaves']; command?: string; for?: string; visited?: boolean;
+    notes?: Candidate['notes']; leaves?: Candidate['leaves']; sale?: string; command?: string; for?: string; visited?: boolean;
     pointed?: boolean }): Candidate {
     const command = at.command ?? this.command(c);
     // Done here already, and going nowhere, it is not the way toward the aim: the speaking door listened at, and
@@ -637,7 +637,7 @@ export class Affordances {
     return { choice: c.id, label: c.alone || c.label, ...command ? { command } : {}, ...at.for ? { for: at.for } : {},
       ...Attending.doing(c, command), ...at.subject ? { subject: at.subject } : {},
       ...at.kind === 'talk' && at.subject && at.r.known && !at.r.known.has(at.subject) ? { unmet: true as const } : {},
-      ...at.leaves && Object.keys(at.leaves).length ? { leaves: at.leaves } : {},
+      ...at.leaves && Object.keys(at.leaves).length ? { leaves: at.leaves, ...at.sale ? { sale: at.sale } : {} } : {},
       ...at.exit ? { exit: at.exit } : {}, kind: at.kind, whys, ...at.notes ? { notes: at.notes } : {},
       order: 0, marks: this.marksOf(c, command), ...c.minutes ? { minutes: c.minutes } : {},
       ...this.risky(c) ? { risk: true } : {}, ...c.own ? { own: true } : {}, ...c.teaches ? { teaches: true } : {},

@@ -6,6 +6,7 @@ Module kit_teller "One who tells of a placement" {
   Place square "Where they hear it" is room.
   Entity asked: source "What they are asked about".
   Initially Assert knows(teller, word). Initially Assert testimony(teller, asked).
+  Initially Assert hearsay(asked).
   Initially Assert reveals(asked, word). Initially Assert noticeable(asked). Initially Assert at(asked, square).
   // Once what was said of it is old news (the bell hung back, the outlaws gone), it is not asked about any more, and
   // whoever told of it thanks the company, once (the expedition diagnosis: nothing noticed a hold seen to).

@@ -22,6 +22,14 @@ const busy = () => [cand('notice', 'act', ['own'], { subject: 'notice' }), cand(
   cand('meal', 'eat', ['hungry']), cand('bed', 'camp', ['night'])];
 
 describe('the four, by obligation', () => {
+  it('keeps a sale inside a talk by its offer even when the commands suggest the opposite (OR-7530)', () => {
+    const sale = 'barter(ring)', take = 'sell_story(chest)';
+    const trader = cand('aldred', 'talk', ['spoils'], { sale, leaves: { spoils: sale } });
+    const chest = cand('chest', 'act', ['spoils'], { leaves: { spoils: take } });
+    expect(Promotion.inside(trader, trader.whys)).toMatchObject([{ command: sale, borne: true }]);
+    expect(Promotion.inside(chest, chest.whys)[0]?.borne).toBeUndefined();
+    expect(Promotion.inside(chest, chest.whys)[0]?.command).toBe(take);
+  });
   it('take no place the cap left free while a marked act is held out by it (the lead\'s ruling, 3 December)', () => {
     const keeper = cand('aldred#talk', 'talk', ['keeper'], { subject: 'aldred' });
     // Three of the place's own take the three places besides talk; the untaken door, marked, is held out by them.

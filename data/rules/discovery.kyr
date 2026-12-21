@@ -12,6 +12,8 @@ Module discovery_rules "Reliable discovery and trusted reports" {
   Relation toldBy(group, group, fact).
   Relation publicPlace(place).
   Relation testimony(group, source).
+  // A teller can share a rumour without the company already knowing what to ask about.
+  Relation hearsay(source).
   Relation witnessed(group, fact).
   // Known by reading it (a tally, a tablet): the writing's own account, as good as whoever wrote it.
   Relation readIn(group, fact).
