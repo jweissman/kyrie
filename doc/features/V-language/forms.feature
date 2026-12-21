@@ -164,7 +164,7 @@ Feature: Authoring forms and their lint
     Status: open · progress (18 Nov)
     How: Phase A done. `bin/kyrie review` (record, replay, step, render) (src/cli/journey-review.ts) keeps
       JourneyReviewV1, and the reference route is cold play 6's 43 lines recorded live at f4daf813
-      (doc/architecture/mission-22/review/drove-opening (archived: docs-compact-2026-12-28)). It keeps every scene, offer, choice, event and delta. Each world change is
+      (doc/architecture/mission-22/review/drove-opening). It keeps every scene, offer, choice, event and delta. Each world change is
       put down to its act, rule, person, perception or the clock, and each line to its maker, known exactly from the
       engine's own records or else unknown. Narration: 91% of words exact, 7% producer only, 2% unknown (four
       ActionFeedback event lines). Choices: 72% exact, 28% producer only, none unknown. The §14 answers are in

@@ -346,17 +346,16 @@ and its total); its reasons in full are at this tag.
 ### Mission 22's and the architecture's leftover folders
 
 Dated audits, spikes, perf notes, reviews, recordings and studies that no code reads, and the recorded runs of the
-journey reader and the review tool (their tools' READMEs stay, and the tools write a run where they are told). Where
+journey reader (its README stays, and the tool writes a run where it is told). Where
 they lead now: doc/dev/architecture.md (performance §5, the projection §4), [the bible](BIBLE.md) §6–8, AGENTS.md's
 Performance and the experience gate's numbers (doc/architecture/health.json), and their rows in the registers. Kept:
-mission-22/golden/ and s3-0's lines (specs replay them), world/ (the strategic atlas's definition, data/imbar/atlas.json
+mission-22/golden/ and s3-0's lines (specs replay them), the review tool's runs (review/drove-opening, s3-0/mage and
+warrior: scripts/kyr-names.ts reads their replays' names), world/ (the strategic atlas's definition, data/imbar/atlas.json
 names it), beta/workbench/ (scripts/health/exit.ts reads it) and rca/escapes.json (test/escape-walks reads it).
 
 - `doc/architecture/{audits,mission-23,reviews}/`
 - `doc/architecture/mission-22/{audit,identity,perf,recordings,sites,variety-study}/`
 - `doc/architecture/mission-22/journey-reader/iscoed-drove/`
-- `doc/architecture/mission-22/review/drove-opening/`
-- `doc/architecture/mission-22/s3-0/{mage,warrior}/`
 - `doc/architecture/rca/2026-11-30-ambiguous-command.md`
 
 ### Data's working notes
