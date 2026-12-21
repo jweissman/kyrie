@@ -46,6 +46,7 @@ export interface ExchangeLine extends Typed {
   // (act:<id>), a rule's (rule:<id>) or an observation's (observation:<id>), so that a change covered by them is known
   // told by the lines drawn (ToldContract, OR-10066), never by their words.
   source?: string;
+  passageOfTime?: true;
   // Harm done, the line made from a damage event (Narration.made), so that hurt on the way in is told first.
   harm?: true;
 }
@@ -454,12 +455,13 @@ export class Narrator {
     // The act's own words, with the things they name as its author wrote them (names: a thing got said already).
     const own = this.unstopped(event, feedback), names = action ? ActConsequences.said(action, event.result === 'success') : [];
     const telling = spoken.length || bare || !own ? [] : [{ text: own, ...Spoken.reply(campaign, action, event, own),
+      ...feedback.fallback === 'wait' ? { passageOfTime: true as const } : {},
       ...names.length ? { names } : {}, source: `act:${event.action.split('(')[0]!}` }];
     // How a fight ended is told after the blows that ended it: What Tessary Owes' cold playtest read "Your company is
     // defeated" before "Bettany Slake hits Ivo" (W23).
     // Its lines are the fight's, as the fight's end event says, for the page to know them by (the owner, 11 November:
     // a fight's completion from the game's state, not its sentence).
-    const result = feedback.ended ? [] : telling;
+    const result = feedback.ended || (told.moved && feedback.fallback === 'arrival') ? [] : telling;
     // Of several fights, the last's (bout), said once with its own end (OR-8701).
     const outcome = feedback.ended ? telling.map(l => ({ ...l, kind: 'fight' as const, concluded: true as const, down: feedback.downed,
       ...feedback.bout === undefined ? {} : { bout: feedback.bout } })) : [];
@@ -482,7 +484,7 @@ export class Narrator {
       ...waiting ? seen.filter(l => l.text !== feedback.result) : [], ...feat, ...changing ? events : [],
       ...rolled, ...done, ...first ? [] : opened, ...spoken.map(text => ({ text, kind: 'speech' as const, by: speaker! })),
       ...changing || fight ? [] : events, ...voiced, ...put,
-      ...feedback.immediate.filter(l => !rolled.some(r => r.text === l.text) && !consequent.some(c => c.folds.includes(l.item ?? ''))).map(l => ({ ...l, text: l.text.replace(/^You witness: /, ''), kind: feedback.lapsed?.includes(l.text)
+      ...feedback.immediate.filter(l => !rolled.some(r => r.text === l.text) && !consequent.some(c => c.folds.includes(l.item ?? ''))).map(l => ({ ...l, text: l.witnessed ?? l.text, kind: feedback.lapsed?.includes(l.text)
         ? 'event' as const : fight ? 'fight' as const : l.rolled ? 'roll' as const : 'event' as const })),
       ...outcome, ...consequent,
       // What a fight set off is told after the blows that set it off: the Banns at Hessel read a man on his knees
@@ -492,9 +494,7 @@ export class Narrator {
       ...LastingTold.of(EventDelta.of(event), campaign.playerActor, campaign.readout.partyIds.length === 1),
     // Only the world’s own lines can be parted by an Event or combat speaker.
     ].flatMap(l => SaidBy.parted(l, saidBy));
-    // Going somewhere is told by the place it brings you to: "You arrive at the old bank" adds nothing to it.
-    const unique = Narration.once(lines)
-      .filter(l => !(told.moved && /^You arrive at /.test(l.text)));
+    const unique = Narration.once(lines);
     // What was learned is noted, unless it has just been said.
     const said = new Set(unique.map(l => l.text));
     // Nor what a new aim says again ("You know now: Clear the rats out of the cellar" over the aim to).

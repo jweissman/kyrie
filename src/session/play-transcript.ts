@@ -28,10 +28,10 @@ export class PlayTranscript {
     const voiced = (event.voiced ?? []).filter(v => !Voice.apart(v.kind)).map(v => v.text);
     // How a fight ended is told after its blows, as the fight's page told it: the Story had "The fight is won." before
     // the badger bled and fell (the first blind cold play's P90, OR-259).
-    const result = plain ? [] : [f.result], first = f.ended ? [] : result, last = f.ended ? result : [];
+    const result = plain && f.fallback === 'arrival' ? [] : [f.result], first = f.ended ? [] : result, last = f.ended ? result : [];
     // Each line as it was made (what it gained goes with it: Narration.gain), the same words once.
     const lines: Tidied[] = [...[...ambush, ...first, ...voiced].map(PlayTranscript.as),
-      ...f.immediate.map(l => ({ ...l, text: l.text.replace(/^You witness: /, '') }))
+      ...f.immediate.map(l => ({ ...l, text: l.witnessed ?? l.text }))
         .filter(l => !/^[^:]+: set down /.test(l.text)),
       // The fight's end as told, with who of the company it left down (LineMoments: down; OR-5203).
       // Of several fights, the last's (bout): each fight's end is its own, though its words are another's (OR-8701).

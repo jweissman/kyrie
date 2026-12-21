@@ -58,7 +58,8 @@ export class TalkLines {
   static readonly again = 'The same answer as before.';
   static lines(frame: Frame, choice: Choice, said: string, heard: readonly TalkLine[] = []): TalkLine[] {
     const exchange = frame.leaf.exchange, words = exchange?.said ?? said.split(' › ').at(-1)!;
-    const restated = Words.restates(Words.echo(words), exchange?.lines[0]?.text);
+    const first = exchange?.lines[0];
+    const restated = first?.passageOfTime || Words.restates(Words.echo(words), first?.text);
     const you: TalkLine[] = /#talk$/.test(choice.id) || restated ? [] : [{ kind: 'you', text: words }];
     // What it took up is said from the aims themselves, each by its id (see Exchange.aims); the narration's notes of
     // them are the terminal's.
