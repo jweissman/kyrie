@@ -56,8 +56,12 @@ export class VoiceContext {
       && campaign.world.number(ModuleWriter.call('standingWith', actor, company)) >= 6) { return 'friend'; }
     if (campaign.world.number(ModuleWriter.call('hire', actor)) > 0) { return 'hire'; }
     if (this.holds(campaign, 'acceptsEscort', actor, company)) { return 'escort'; }
-    const traveller = campaign.module.entities.find(e => e.id === actor)?.name.includes(', ') && /_traveller$/.test(actor);
-    if (traveller) { return 'fellow'; }
+    // Joining moves the member from memberOf to joinedAs. Their bond travels with them.
+    for (const relation of ['memberOf', 'joinedAs']) {
+      if (campaign.world.relatedTo(relation, actor).some(m => campaign.world.related('fellow', m.args[0]).length)) {
+        return 'fellow';
+      }
+    }
     return person && this.neighbour(campaign, actor, company) ? 'neighbour' : 'stranger';
   }
   // Someone of the settlement the one who plays grew up in, met there.
