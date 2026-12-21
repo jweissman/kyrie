@@ -33,6 +33,12 @@ Feature: Pacing that breathes: quiet, preparation and watching that set up tensi
     In: the repetition census
     Test: holds every count at or under its ratchet
 
+  Scenario: A trader has finished speaking and the company can take its leave
+    Spec: test/small/trade-drawn.test.ts
+    In: the counters here, drawn by a talk
+    Test: leads with taking leave when a trader has only old answers and nothing useful to trade
+    Sources: OR-10370
+
   @OR-5445 @P2 @direction
   Scenario: Fewer turns with nothing new
     Wanted: Fewer turns with nothing new: in 280 of the repetition census's 441 turns the company learns no fact, gains
