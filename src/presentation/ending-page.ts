@@ -10,6 +10,7 @@ export interface Ending {
   title: string; who: string; what?: string; lines: string[]; did: string[]; fellows?: string; rows: PageRow[];
 }
 export class EndingPage {
+  static readonly againLabel = 'Begin again in this country';
   static readonly again = 'again';
   static readonly title = 'new';
   static of(frame: Pick<Frame, 'ending' | 'screen'>): Ending {
@@ -18,7 +19,7 @@ export class EndingPage {
     return { title: ending.title, who: you?.name ?? 'You', ...you ? { what: `${you.line}, level ${you.level}` } : {},
       lines: ending.lines, did: [...screen.done ?? [], ...(screen.deeds ?? []).map(d => d.text)],
       ...others.length ? { fellows: `With you: ${others.map(o => `${o.name}, ${o.line}`).join('; ')}.` } : {},
-      rows: [...ending.memorial ? [{ id: this.again, label: 'Begin again in this country, from its first day',
+      rows: [...ending.memorial ? [{ id: this.again, label: this.againLabel,
         act: { kind: 'again' } as const }] : [], { id: this.title, label: 'Back to the title', act: { kind: 'title' } }] };
   }
 }

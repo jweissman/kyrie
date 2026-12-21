@@ -1,3 +1,5 @@
+import { RunnerEnding } from '../../src/cli/runner-ending';
+import { RowDepth } from '../../src/frame/row-depth';
 import { describe, expect, it } from 'bun:test';
 import type { ReaderApp } from '../../web/reader/reader-app';
 import type { Frame } from '../../src/creation/protocol';
@@ -18,6 +20,8 @@ describe('the end of a life', () => {
     expect(e).toMatchObject({ title: 'Fallen in the cellar', who: 'Wenna', what: 'A human warrior, level 2',
       lines: ['The rats had the better.'], did: ['Lit the lamp.', 'Paid the debt.'],
       fellows: 'With you: Bran, An elf ranger.' });
+    expect(e.rows[0]!.label).toBe(RunnerEnding.again.label);
+    expect(e.rows[0]!.label.length).toBeLessThanOrEqual(RowDepth.width);
     expect(e.rows.map(r => r.id)).toEqual([EndingPage.again, EndingPage.title]);
     expect(EndingPage.of(frame(false)).rows.map(r => r.label)).toEqual(['Back to the title']);
   });

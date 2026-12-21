@@ -39,7 +39,7 @@ describe('the terminal, after a death', () => {
     finally { console.log = log; console.table = table; }
     const end = said.findIndex(l => l.includes('The story has ended.'));
     expect(end).toBeGreaterThan(0);
-    expect(said.slice(end).join('\n')).toContain('1. Begin again in this country, from its first day');
+    expect(said.slice(end).join('\n')).toContain('1. Begin again in this country');
     // Begun again, the landing at the first light, and the terminal asks for the next choice there.
     const after = said.slice(end + 1).join('\n');
     expect(after).toContain('Down the drove road');

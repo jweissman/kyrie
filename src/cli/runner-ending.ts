@@ -1,3 +1,4 @@
+import { EndingPage } from '../presentation/ending-page';
 import type { PlaySession } from '../session/play-session';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
 import { DrawnWorld } from '../composition/drawn-world';
@@ -9,7 +10,7 @@ import type { Offered, Said } from './runner';
 // page's own condition). Cold play 6 (CL-53): the ending said "Begun again, the country is as it was…", the offer was
 // empty, and the runner had stopped reading, so a look after it was never answered.
 export class RunnerEnding {
-  static readonly again: Offered = { id: 'again', label: 'Begin again in this country, from its first day',
+  static readonly again: Offered = { id: EndingPage.again, label: EndingPage.againLabel,
     aspects: [], type: 'other', marks: [] };
   static offer(session: PlaySession): Said['offer'] {
     return { primary: this.can(session) ? [this.again] : [], rest: [] };
