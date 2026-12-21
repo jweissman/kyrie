@@ -618,10 +618,10 @@ These notes are left as they are. Where they disagree with the scripts, this gui
   "check:fast's haystack" fail. The check is `test/small/register-tickets` (test:small), not haystack.
 - [retro-2026-12-16.md](../architecture/mission-22/beta/retro-2026-12-16.md) names "both browser groups" and
   "browser group 4/4". The nightly's browser job now runs six shards.
-- [handover-2026-12-07.md](../architecture/mission-22/beta/handover-2026-12-07.md) and
+- doc/architecture/mission-22/beta/handover-2026-12-07.md (archived: docs-archive-2026-12-28) and
   [retro-2026-12-07.md](../architecture/mission-22/beta/retro-2026-12-07.md): their process lessons are carried into
   section 8 with their current state.
-- [handover-2026-12-15.md](../architecture/mission-22/beta/handover-2026-12-15.md): its landing mechanics are
+- doc/architecture/mission-22/beta/handover-2026-12-15.md (archived: docs-archive-2026-12-28): its landing mechanics are
   superseded by section 5.
 - `retro-2026-12-28.md` (on its own branch when this was written, not yet on main): its three lessons are rules 1 to 3
   above, and its r5 asks are listed at the end of section 8.
