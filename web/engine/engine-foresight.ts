@@ -41,7 +41,8 @@ export class EngineForesight {
     const drawing = kept ?? this.draw(seed, terrain), drawn = await drawing.setting;
     const stock = StockOpenings.chosen(seed, opening);
     // In their place, the stock opening's own first lines, told over the dark while the world is drawn (OR-8078).
-    const own = stock ? StockOpenings.told(await StockOpenings.load(Scenarios.source(), stock)) : undefined;
+    const own = stock ? await EngineAhead.opening(seed, stock)
+      ?? StockOpenings.told(await StockOpenings.load(Scenarios.source(), stock)) : undefined;
     const told = drawn.origins && Origins.told(drawn.origins, stock, own);
     const setting = told ? { ...drawn, origins: told } : drawn;
     if (this.drawing !== drawing) { return setting; }

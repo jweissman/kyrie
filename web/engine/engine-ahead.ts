@@ -1,3 +1,4 @@
+import type { OriginOpening } from '../../src/world/origin-opening';
 import type { PlaySession } from '../../src/session/play-session';
 import { StartSnapshots, type SnapshotStore } from '../../src/session/start-snapshots';
 import type { Setting } from '../../src/creation/protocol';
@@ -7,7 +8,8 @@ import type { Setting } from '../../src/creation/protocol';
 // countries: the keys of a seed's country kept beside its start (its drawing, its kits' placing and the country itself,
 // CountryCache's store), for any life made for the seed to come into (OR-7850).
 export interface AheadIndex { content: string;
-  seeds: Record<string, { setting: string; starts: string[]; countries?: string[] }>; parses?: string }
+  seeds: Record<string, { setting: string; starts: string[]; countries?: string[];
+    opening?: { id: string; told: OriginOpening } }>; parses?: string }
 
 // The worlds the page's New Game draws first, made ahead as the site is built (OR-2711; StartSnapshots, OR-2710): for
 // each seed of the pool, the country as creation reads it (its Setting) and the start Set out now asks (the life rolled
@@ -37,6 +39,15 @@ export class EngineAhead {
   }
   // The seeds made ahead, for the title to name one of.
   static async seeds(): Promise<string[]> { return Object.keys((await this.index())?.seeds ?? {}); }
+  // The opening's first lines are the same for every life in this country. An explicitly
+  // different opening or a site of another edition must read its own source.
+  static async opening(seed: string, id: string, store = this.store): Promise<OriginOpening | undefined> {
+    const entry = (await this.index(store))?.seeds?.[seed]?.opening;
+    const told = entry?.told;
+    return entry?.id === id && told?.dark === true && typeof told.title === 'string'
+      && Array.isArray(told.beats) && told.beats.length && told.beats.every(b => typeof b === 'string' && b)
+      ? told : undefined;
+  }
   // The country creation reads for a seed made ahead; none for another.
   static async setting(seed: string, terrain?: string): Promise<Setting | undefined> {
     const store = this.store, ahead = (await this.index())?.seeds[seed];
