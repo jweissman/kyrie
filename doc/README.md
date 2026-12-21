@@ -16,7 +16,7 @@ index nor the README names a mission or a date. Every open promise is a row in o
 
 | Document | What it is |
 |---|---|
-| [BIBLE.md](BIBLE.md) | the product bible: the bottom line, what Kyrie is, its doctrine, world, stories, engine and language, how it is built, and the open decisions |
+| [BIBLE.md](BIBLE.md) | the product bible, read first: a top-down map of the system and a tour through its components, then the language's expressivity, the maturity path, the product, where we are and the open decisions |
 
 ## Developer guides
 
