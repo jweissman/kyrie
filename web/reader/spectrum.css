@@ -50,7 +50,7 @@
 .zx-box { position: absolute; background: var(--zx-paper); overflow: hidden; }
 /* On a phone the box stands the screen's whole width, and so reaches the window's sides (no border, no painting
    beside it). */
-.zx.phone .zx-box { margin-left: calc(-1 * var(--zx-sx)); padding: 0 var(--zx-sx); box-sizing: content-box; }
+.zx.phone .zx-box, .zx.phone .zx-actions-region { margin-left: calc(-1 * var(--zx-sx)); padding: 0 var(--zx-sx); box-sizing: content-box; }
 .zx-inner { display: flex; flex-direction: column; gap: 1em; box-sizing: border-box;
   padding: calc(var(--zx-cell) / 2) 1ch; }
 .zx-text { flex: 0 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: none; }
@@ -131,6 +131,8 @@
   width: 100%; margin: 0; padding: 0.25em 0; border: 0; border-radius: 0; background: var(--zx-paper); color: inherit;
   font: inherit; line-height: 1.25; text-align: left; text-decoration: none; cursor: pointer;
   -webkit-tap-highlight-color: transparent; outline: none; box-sizing: border-box; position: relative; }
+/* A third track takes a gap even at zero width. Only a price or a hold needs it. */
+.zx-row:not(.figured):not(:has(.zx-price, .zx-hold)) { grid-template-columns: 1ch minmax(0, 1fr); }
 .row-mark.zx-bar { display: block; width: 1ch; height: 1.25em; background: var(--zx-paper); }
 /* A row with its figure (a calling's, OR-3055): the figure two cells square between its bar and its words, its two
    colours the row's ink and paper (ZxSprite), by whole pixels. */

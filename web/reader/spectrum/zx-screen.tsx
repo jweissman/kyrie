@@ -178,7 +178,8 @@ export class ZxScreen {
     at: { lit: number; armed?: string; said: string; light: (n: number) => void; taken?: { id: string; n: number };
       pressed?: string } }) {
     return <>
-      <ol className="zx-rows" {...PageFrame.slot('menu')} aria-label="What you can do">
+      <ol className="zx-rows" {...PageFrame.slot('menu')} aria-label="What you can do"
+        style={{ marginInline: `${-ZxGrids.outset(grid)}ch` }}>
         {shown.rows.map((row, i) => <li key={row.id}><ZxRows.Row row={row} n={i + 1} lit={at.lit === i}
           armed={at.armed === row.id} taken={at.taken?.id === row.id ? at.taken.n : 0} pressed={at.pressed === row.id}
           onLight={() => { if (!at.pressed && !parts.busy) { at.light(i); } }} /></li>)}

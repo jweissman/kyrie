@@ -25,6 +25,12 @@ export class ZxGrids {
     const sx = Math.max(0, (width - cols * cell) / 2), sy = Math.max(0, (height - rows * cell) / 2);
     return { k, cell, cols, rows, phone: cols < 30, sx, sy };
   }
+  // The phone box is paper through the bleed. A menu can use the inset and one character
+  // beyond it on either side while keeping every letter on the grid (OR-10330).
+  static outset(grid: ZxGrid): number { return grid.phone ? 2 : 0; }
+  static rowWidth(grid: ZxGrid): number {
+    return this.place(grid, true, 4).width * 2 - 4 + 2 * this.outset(grid);
+  }
   static use(): ZxGrid {
     const [grid, set] = useState(() => ZxGrids.now());
     useEffect(ZxGrids.watch.bind(ZxGrids, set), []);

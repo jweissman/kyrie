@@ -62,6 +62,6 @@ describe('a row\'s title on one line', () => {
     expect(html).toMatch(/<span class="n row-label"[^>]*>Ask Dai to join the company<\/span><span class="row-icons">/);
   });
   it('is measured against each client\'s line, from its own style and grid', () => {
-    expect(RowLines.measures).toEqual({ page390: 34, page1280: 55, terminal: 74, spectrum1280: 36, spectrum390: 30 });
+    expect(RowLines.measures).toEqual({ page390: 34, page1280: 55, terminal: 74, spectrum1280: 36, spectrum390: 34 });
   });
 });

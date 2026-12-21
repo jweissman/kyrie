@@ -13,6 +13,7 @@ export class SheetWayOut {
   static async walk(run: SheetRun): Promise<void> {
     for (const render of ['painted', 'spectrum'] as const) {
       const { page, driver } = await MonoBrowser.page(run.browser, run.size, { site: run.site,
+        deviceScaleFactor: render === 'spectrum' && run.size.width === 390 ? 3 : 1,
         query: `?render=${render}`, reduced: run.reduced });
       page.setDefaultTimeout(60000);
       await SheetWayOut.steps(SheetWalks.camera(run, page, `wayout-${render}`, driver), page, render === 'spectrum');

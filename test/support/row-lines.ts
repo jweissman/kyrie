@@ -20,13 +20,13 @@ import { Typography } from '../../src/presentation/typography';
 //   short of (Terminal: width - 1);
 // - the Spectrum: its box of words in character cells (ZxGrids.place: two characters a painting cell), less its padding
 //   each side (1ch) and the row's bar and the gap after it (1ch each): at 1280 by 800 on a desk, and at 390 by 844 on a
-//   phone of three device pixels to the CSS pixel.
+//   phone of three device pixels to the CSS pixel. The phone's menu reaches into the bleed (ZxGrids.outset).
 export interface RowLine { client: string; words: string; most: number }
 export class RowLines {
   static readonly terminal = 80 - 1 - '  1. '.length;
   static spectrum(width: number, height: number, dpr: number): number {
     const grid = ZxGrids.of(width, height, dpr);
-    return ZxGrids.place(grid, true, 4).width * 2 - 4;
+    return ZxGrids.rowWidth(grid);
   }
   static readonly measures = { page390: RowDepth.width, page1280: RowDepth.desk, terminal: RowLines.terminal,
     spectrum1280: RowLines.spectrum(1280, 800, 1), spectrum390: RowLines.spectrum(390, 844, 3) };

@@ -55,10 +55,8 @@ describe('a row\'s title on the warrior\'s walk', () => {
 });
 class LabelLength {
   static readonly held = 57;
-  // Each client's words over its line, at their honest count, lowered as each is mended, never raised: the Spectrum on
-  // a phone holds thirty characters a row, under the four's thirty-four, and 17 intents of 31 to 34 wrap there
-  // (OR-10330); every other client none.
-  static readonly over: Record<string, number> = { spectrum390: 17 };
+  // The phone's Spectrum menu uses its side insets too (OR-10330).
+  static readonly over: Record<string, number> = { spectrum390: 0 };
   // A row's words, without what the runner says beside them of its chances (" · an even chance · one try").
   static words(label: string): string { return label.split(' · ')[0]!; }
 }
