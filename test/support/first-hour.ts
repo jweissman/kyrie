@@ -58,6 +58,7 @@ export class FirstHour {
       if (!gold?.command) {
         throw new Error(`The oubliette walked by gold: nothing gold at ${f.screen.place.name}: ${GoldFollower.rows(f).map(x => x.row.label).join(" | ")}`);
       }
+      console.log('opening', gold.label, f.screen.party.map(m => [m.name,m.hp]));
       f = await Walked.fought(host, gold.command);
       if (!GoldFollower.rows(f).length) { f = await host.handle({ kind: 'unbind' }) as Frame; }
     }
@@ -98,6 +99,8 @@ export class FirstHour {
       points.push([me.state.mana, me.base.maxMana]);
       if (!ok) { break; }
     }
+    console.log('mage', h.log, c.running, c.readout.creatures.filter(x => c.readout.partyIds.includes(x.id))
+      .map(x => [x.id,x.state.hp,x.state.mana]));
     const you = c.fighters.find(f => f.id === c.readout.partyIds[0]);
     const callings = state.steps.find(x => x.id === 'calling')?.cards.map(x => x.id) ?? [];
     return { asked: state.steps.map(x => x.id), callings, life: state.life, stair: at,
