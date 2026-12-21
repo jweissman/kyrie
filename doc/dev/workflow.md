@@ -64,7 +64,7 @@ place.
 
 - `bun run check:fast` wraps itself in heavy.sh. **`bun run test:small` does not**: call it as
   `scripts/machine/heavy.sh bun run test:small`, as gate.sh and finish.sh do.
-- AGENTS.md says that heavy.sh "takes the machine's lock". It now takes one of three slots.
+- heavy.sh takes one of three slots (5 GB each), not the machine whole.
 - On this machine, run no long suites, browsers, tours or world walks. They are CI's load.
 
 ## 2. The inner loop
@@ -535,7 +535,7 @@ as words only. The written rows are the next revision's work.
 |---|---|---|---|
 | 1 | Main's push CI is not the full suite: a change to the gold, forecasts, fights, lives, rows, presentation, rules or data goes green on a dispatched full-lane run (`ci.yml --ref <branch>`) before it is queued | **Written** | handoff-r4.md; retro-2026-12-16.md; retro-2026-12-07.md; landing.md (full.sh). finish.sh and full.sh exist, but queue.sh does not require them. |
 | 2 | Read the nightly every morning; a red nightly is a red main for the slice | **Written** | retro-2026-12-16.md. queue.sh reads only the push run. STATUS.md's head shows the gates' readings, not the suite's reds. |
-| 3 | Work single-file, or nearly: parallel builders collide in the hot files (told-contract.ts, bugs.md, timings.json, ratchets.json) | **Written** | AGENTS.md (at most two subagents); retro-2026-12-07.md; handoff-r4.md (one agent). The merge drivers soften the collisions. |
+| 3 | Work single-file, or nearly: parallel builders collide in the hot files (told-contract.ts, bugs.md, timings.json, ratchets.json) | **Written** | AGENTS.md (one builder at a time, the owner, 26 December); retro-2026-12-07.md; handoff-r4.md. The merge drivers soften the collisions. |
 | 4 | A cancelled CI job is unknown, never green | **Written** | retro-2026-12-16.md, postscript |
 | 5 | Never land onto a red main, except a mend | **Enforced** | queue.sh stops before a line while main's push run is red, unless the tag is `mend…` |
 | 6 | Fast-forward the owner's checkout only to a green main | **Enforced** | land.sh (`FF HELD`) |
@@ -605,12 +605,8 @@ These notes are left as they are. Where they disagree with the scripts, this gui
 - [doc/architecture/landing.md](../architecture/landing.md): it is still accurate on land.sh and full.sh. It omits
   the queue, gate.sh, stack.sh and finish.sh, and names `bun scripts/m22-status.ts` and `register-state.ts` as the
   status readers, where the planning views and `scripts/support health` now serve.
-- AGENTS.md:
-  - "heavy.sh takes the machine's lock": it takes one of three slots.
-  - "check:fast (~30 s)": 16 s warm.
-  - "at most two subagents at once": the owner's later instruction (handoff-r4.md, 26 December) is one agent, single
-    file.
-  - The feature-pin pillars are listed as six; `test/features/` has seven folders, `pleasure` among them.
+- AGENTS.md: its heavy.sh lock, check:fast's time, the subagent count and the six pillars were stale when this guide
+  was written. They were corrected in the same batch that landed it (28 December).
 - [handoff-r4.md](../architecture/mission-22/beta/handoff-r4.md) says a features.json placement out of id order makes
   "check:fast's haystack" fail. The check is `test/small/register-tickets` (test:small), not haystack.
 - [retro-2026-12-16.md](../architecture/mission-22/beta/retro-2026-12-16.md) names "both browser groups" and

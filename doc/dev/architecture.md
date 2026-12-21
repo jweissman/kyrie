@@ -78,7 +78,8 @@ Three things in this table surprise newcomers:
 
 **Packages.** Only one package exists today: `packages/kyr-lang`, imported everywhere by its name `kyr-lang`, never
 by a path into it (`test/small/lang-entry.test.ts`). The `kyrie-runtime` and `kyrie-player` packages that AGENTS.md
-names are a direction, not code: the layers above are the boundary they will be cut along[^packages].
+names are a direction, held behind the extraction gate, not code: the layers above are the boundary they will be cut
+along[^packages].
 
 **Inside the runtime.** The runtime holds one omniscient state per campaign:
 
@@ -529,16 +530,14 @@ a decision, the engine is missing a hint.
 [^kyrie-imports]: `src/Kyrie.ts` cites `test/small/kyrie-imports` for the rule that shared code never imports Kyrie.
     No such spec exists; the rule is held by `test/small/kyrie-boot.test.ts`.
 
-[^tethys]: AGENTS.md lists Tethys among the "setting modules" beside Westernesse. In code it is a canonless
-    campaign (`"canon": false`) over one adventure. Its company is still made from the shared catalog
-    (`raceId: human`, `classId: noble`). `doc/architecture/mission-22/beta/installed-domain.md` describes a
-    "minimal Tethys domain" with its own ontology; no such installed domain exists yet.
+[^tethys]: Tethys is a canonless campaign (`"canon": false`) over one adventure, as AGENTS.md now says. Its company is
+    still made from the shared catalog (`raceId: human`, `classId: noble`). `doc/architecture/mission-22/beta/installed-domain.md`
+    describes a "minimal Tethys domain" with its own ontology; no such installed domain exists yet.
 
 [^packages]: AGENTS.md and `platform-separation.md` name `kyrie-runtime` and `kyrie-player` packages. Only
     `packages/kyr-lang` exists. `platform-separation.md` also places Kyr in `src/lang` and counts 154 layer edges;
-    the language moved to `packages/kyr-lang` and the edge baseline is now zero. AGENTS.md lists the player layer as
-    "session, presentation, creation"; `scripts/layers.ts` also puts `ui`, `frame` and `narrative` there, puts
-    `ports` and `kept` in the runtime, and classes `handbook`, `composition` and `boot` as clients.
+    the language moved to `packages/kyr-lang` and the edge baseline is now zero. AGENTS.md's layers were brought into
+    line with `scripts/layers.ts` on 28 December.
 
 [^readme]: `doc/architecture/README.md` ("How Kyrie is built: the map") still cites `src/lang/world.ts`,
     `src/lang/engine-owned.ts`, `src/ui/promotion.ts`, `src/ui/choice-list.ts` and `web/reader/menu-model.ts`. Today
