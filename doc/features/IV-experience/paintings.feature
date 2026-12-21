@@ -281,6 +281,9 @@ Feature: Paintings and portraits
       highlights kept; the sheet's rules painted out at the cut) and served as WebP with alpha, drawn in the pack with
       no square of paper behind it | the owner, 4 December (the plates' bright ground forced the backstage parchment
       bright to match, against the dark glass of play)
+    Spec: test/item-keyed-images.test.ts
+    In: the item plates, keyed
+    Test: has every served plate with an alpha channel and clear corners
     Status: closed (4 Dec, items-1204): scripts/item-key.py, 387 plates, proved by test/item-keyed-images (the images
       lane: every served plate has alpha and clear corners); looked at on contact sheets, the pale things hand-fixed
       (PALE, FILLED, HULLED); candle wax drips, a few botanical plates' pale stems and the battleaxe's edge flagged

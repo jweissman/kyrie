@@ -199,8 +199,10 @@ Feature: Start-up and loading
       fetches nothing beside it), Play pressed the moment it shows, A new life, at once at once; measured by
       test/play-ahead-browser (the nightly's browser lane, KYRIE_BROWSER), not on the builder's machine (browser runs
       are CI's). Its reading wanted in the register beside OR-23's (cold, a world drawn: 15–18 s) | start-1129, 29 Nov
-    Status: open (29 Nov)
-    How: the spec is written and waits on its first nightly
+    Spec: test/play-ahead-browser.test.ts
+    In: Play to the first meaningful action, its world made ahead
+    Test: at 1280x800, cold
+    Status: closed (r5). Nightly 50756729877, job 156626036976. Three cold Chromium runs at each size reached the first act in a median 2172 ms at 1280 and 2003 ms at 390. This closes the measurement only. · before: open (29 Nov)
     When: M22-beta, Instruments
 
   @OR-2712 @P3 @requirement
@@ -440,6 +442,9 @@ Feature: Start-up and loading
       Play, 3.2-3.6 s headless to the first frame: the reference country built once ahead, and at Play only the
       company, standing, origin and opening installed on a versioned prepared snapshot of it; distant placements and
       take-ups (OR-7702) deferred past the first frame | split from OR-7712, 7 December (start-1207)
+    Spec: test/country-snapshot.test.ts
+    In: a life begun into a country kept
+    Test: is the same world, act by act, as one drawn whole
     Status: closed (9 Dec, snap-1209, by the lead; proved by test/country-snapshot.test.ts, "a life begun into a
       country kept"; first frame 3.31 s to 1.97 s kept, a cold start 3.60 s to 2.98 s; the sub-second target is
       OR-7850): the country a player's lives come into (CountryCache:
