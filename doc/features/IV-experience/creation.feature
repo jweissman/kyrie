@@ -618,12 +618,12 @@ Feature: Character creation
     In: the lesser arcana
     Test: raise their quality by two worn and by one carried
     Status: closed (28 Dec, sweep2-1228): test/small/lesser-arcana, each card raising its quality by one carried and
-      two worn; the cards found as each is given (OR-10370). Was: open (11 Dec); 12 Dec, built and landed (arcana-1219,
+      two worn; the cards found as each is given (OR-10372). Was: open (11 Dec); 12 Dec, built and landed (arcana-1219,
       batch5: test/small/lesser-arcana; Hope given by Lambert's brother, Time by Garrick Thorne, Autumn in the grand
       tier); Spring, Summer and Faith wait for the quests that give them
     When: M22-beta, World
 
-  @OR-10370 @P3 @requirement
+  @OR-10372 @P3 @requirement
   Scenario: Spring, Summer and Faith given by the quests that find them
     Wanted: Three of the lesser arcana are in no table and given by no one yet: Spring, Summer and Faith each found by a
       quest, as Hope is given by Lambert's brother and Time by Garrick Thorne (split from OR-8179, 28 December)
