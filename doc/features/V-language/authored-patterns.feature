@@ -98,11 +98,14 @@ Feature: Generated stories that play authored patterns with local people, places
       --why command` answering each command at its script line (OR-10215), and no private latch or word inference
       left in its path (OR-9547); a census of what in its path still falls short, falling to zero | the owner's
       architecture review of 26 December (asks/2026-12-26-arch-review.md, §4)
-    Status: open (r5, CI 50699158898). bun scripts/opening-spine.ts finds script lines for all 46 acts
+    Status: open (r5, CI 50699158898 and 50711439636). bun scripts/opening-spine.ts finds script lines for all 46 acts
       including 13 repeat questions and all eight incidents. The heap reads the gear left there. Control of
       the yard resolves the captain, with the outcomes still remembered separately. All eight incidents now resolve
       on world facts. The grate changes state, the bar is recovered, and freedBy names Aled and his rescuers.
-      The yard defeat bolts the grate again and undoes the rescue. Typed refusals, telling from the delta and
+      The yard defeat bolts the grate again and undoes the rescue. The contested opening pin forces a failed
+      climb and follows gold again while the grate is still shut. Sheet 50712535931 shows both routes out
+      at 1280 and 390, including the shorter rescue label with the same act id (test/small/mill-told).
+      Typed refusals, telling from the delta and
       the remaining word reads still need proof. The source census alone cannot prove those.
     When: M22-beta, Instruments
 
