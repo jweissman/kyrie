@@ -484,8 +484,8 @@ names, repeats, tests, traces and reach, and keeps each kind of evidence apart (
 - `bun scripts/test-changed.ts --list` says which specs a change reaches. Data is read at run time, so a change under
   `data/situations/` reaches about 1,000 specs (about half run locally, the rest left to CI). A change under
   `data/generation/`, `data/kits/`, `data/rules/`, `data/origins/` and the other paths in its `moving` pattern runs the
-  world canary (`test/canary.json`) too. `data/scenarios/` is not in that pattern, although a library entry moves every
-  world where it lands: run `bun run test:canary` yourself after one.
+  world canary (`test/canary.json`) too. Changes under `data/scenarios/` now select it as well, including an edit to
+  the library index alone (OR-10362). Use `--list` locally and leave the walks to CI.
 - **Kept traces** (`test/fixtures/traces/`) replay a recorded game step by step with checksums. A change that alters
   the world underneath without changing where play goes is re-pinned with `bun scripts/trace-repin.ts <trace>`; it
   refuses where play goes elsewhere.
@@ -615,7 +615,7 @@ It was placed in worlds 2 to 6 and not in 1, 7 or 8.
 
 - `test/small/corpus-words` failed: the module added 112 words to a corpus over its budget. Make room before landing.
 - The library entry moved world 2's other placements (see §7).
-- `bun scripts/test-changed.ts --list` reached 1,082 specs, and did not ask for the world canary (see §10).
+- `bun scripts/test-changed.ts --list` reached 1,082 specs, and at the time missed the world canary (fixed in OR-10362, §10).
 
 Land the module and its probe spec first, and the library entry separately, with its re-pinned traces. If the
 situation should appear only in the reference town, a template group in `data/generation/` moves less.

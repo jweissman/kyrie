@@ -13,7 +13,7 @@ import { TestWorkers } from './test-workers';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, relative, resolve } from 'node:path';
 
-class ChangedSpecs {
+export class ChangedSpecs {
   private static readonly transpiler = new Bun.Transpiler({ loader: 'tsx' });
   private static readonly imports = new Map<string, string[]>();
   static run(args: string[]): number {
@@ -55,7 +55,7 @@ class ChangedSpecs {
   // What can move every world: its generators and assembly, the shared rules, the kits and tables every country is
   // drawn from, the countries and provinces, the setting's data, the language.
   static readonly moving = new RegExp('^(src/(world|lang|campaign|rules|canon|ports)/|data/(rules|generation|kits|imbar|catalog|campaigns'
-    + '|origins)/|data/adventures/(countries\\.json|[^/]+/placed\\.json))');
+    + '|origins|scenarios)/|data/adventures/(countries\\.json|[^/]+/placed\\.json))');
   static moves(changed: string[]): boolean { return changed.some(f => this.moving.test(f)); }
   static canary(): string[] {
     return (JSON.parse(readFileSync('test/canary.json', 'utf8')) as { specs: { file: string }[] }).specs.map(s => s.file);
@@ -112,4 +112,4 @@ class ChangedSpecs {
     return specs.filter(s => { const text = readFileSync(s, 'utf8'); return [...keys].some(k => text.includes(k)); });
   }
 }
-process.exit(ChangedSpecs.run(process.argv.slice(2)));
+if (import.meta.main) { process.exit(ChangedSpecs.run(process.argv.slice(2))); }

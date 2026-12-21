@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
+import { ChangedSpecs } from '../../scripts/test-changed';
 import { Glob } from 'bun';
 
 // No test over ten seconds on the push suite (the owner, 24 November: "I don't think any test that takes more than
@@ -16,6 +17,11 @@ describe('the push lane', () => {
   it('holds no file of test/small over ten kept seconds', () => {
     const small = [...new Glob('test/small/*.test.ts').scanSync('.')];
     expect(small.filter(f => (kept[f] ?? 0) > 10000).map(f => `${f}: ${Math.round(kept[f]! / 1000)} s`)).toEqual([]);
+  });
+  it('selects the world canary for the library and for individual scenario placements', () => {
+    expect(ChangedSpecs.moves(['doc/dev/authoring.md', 'data/scenarios/library.json'])).toBe(true);
+    expect(ChangedSpecs.moves(['data/scenarios/ditch.scenario.json'])).toBe(true);
+    expect(ChangedSpecs.moves(['doc/dev/authoring.md', 'test/small/push-lane.test.ts'])).toBe(false);
   });
   it('names in the canary only specs that are there', () => {
     const canary = JSON.parse(readFileSync('test/canary.json', 'utf8')) as { specs: { file: string }[] };
