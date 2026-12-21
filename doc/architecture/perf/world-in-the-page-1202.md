@@ -182,3 +182,12 @@ headless clock started with the world request. Begin followed idle preparation.
 The first frame had the same digest in all four runs. The result measures
 engine preparation for a custom life. Browser startup and iPad memory still
 need their own readings.
+
+[The served Chromium comparison](https://github.com/jweissman/kyrie/actions/runs/50873489024)
+played the same hero thief through presentation, birth sign, standing and
+calling in each fresh browser context. The final Set out press reached play in
+4378 and 3612 ms on the control, 3142 and 3174 ms with the preload fixed
+(before, after, after, before). From Play through all the automated choices the
+four runs took 10089, 8827, 8680 and 8781 ms respectively. Each page answered
+again after its first frame. The custom life still takes over three seconds
+from the final press. The default immediate start and iPad were outside this run.
