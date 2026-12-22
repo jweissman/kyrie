@@ -1,4 +1,4 @@
-import type { Call } from './module';
+import type { Call } from './world-definition';
 import { FactLineage, type Line } from './fact-lineage';
 
 type Held = Call | { call: Call; value: number };

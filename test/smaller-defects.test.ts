@@ -84,7 +84,7 @@ describe('the smaller defects', () => {
     const current = { partyIds: [] as string[], inhabitants: { hal: ['hal_body', 'hob_body'], party: [] as string[] } as
       Record<string, string[]>, enlisted: {} as Record<string, string>, released: [] as string[] };
     const base = [{ id: 'party', player: true, members: [] }, { id: 'hal', members: ['hal_body', 'hob_body'] }] as never[];
-    let world = new World(module).apply(module.initial);
+    let world: World = new World(module).apply(module.initial);
     world = Membership.enlist({ current, company: 'party', module, world, creatures: store }, 'hal', 'party');
     world = Membership.release({ current, company: 'party', module, world }, 'hob_m');
     Membership.depart({ current, company: 'party', module, world, creatures: store });

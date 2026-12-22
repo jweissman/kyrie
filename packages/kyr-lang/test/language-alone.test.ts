@@ -22,6 +22,17 @@ class Package {
       .map(m => m[1]!).filter(to => to.startsWith('.') ? relative(this.root, join(this.root, dirname(file), to))
         .startsWith('..') : !named.test(to)).map(to => `${file}: ${to}`));
   }
+  // A source and every one it is made of, each with what it imports, its types among them; not looked into: `past`.
+  static made(root: string, past: string): Map<string, string[]> {
+    const found = new Map<string, string[]>(), due = [root];
+    for (const file of due) {
+      if (found.has(file)) { continue; }
+      const to = [...this.read(`src/${file}.ts`).matchAll(/(?:from |import\(|^import )'([^']+)'/gm)].map(m => m[1]!);
+      found.set(file, to);
+      for (const t of to) { if (t !== past && t.startsWith('./')) { due.push(t.slice(2)); } }
+    }
+    return found;
+  }
 }
 describe('the language alone', () => {
   it('imports in its sources only itself and what it depends on, no file system among them', () => {
@@ -33,6 +44,16 @@ describe('the language alone', () => {
     const named = new RegExp(`^(bun|bun:test|node:.*|kyr-lang|${
       [...Package.named('dependencies'), ...Package.named('devDependencies')].join('|')})$`);
     expect(Package.beyond(Package.files('test', 'scripts'), named)).toEqual([]);
+  });
+  // OR-10482: a world is of a definition (world-definition.ts), and none of its files knows what else a module says.
+  it('has a World made of files that name no module, but for what a World unsaid is of', () => {
+    const files = Package.made('world', './module'), imports = [...files].flatMap(([file, to]) => to.map(t => [file, t]));
+    expect(files.size).toBeGreaterThan(15);
+    expect(files.get('world-definition')).toEqual([]);
+    expect(imports.filter(([, to]) => to === './module' || !to!.startsWith('./'))).toEqual([['world', './module']]);
+    expect(Package.read('src/world.ts').replace(/^\s*\/\/.*$/gm, '').match(/.*\bModule\b.*/g)).toEqual([
+      expect.stringContaining("import type { Module } from './module';"),
+      'export class World<D extends WorldDefinition = Module> {']);
   });
   it('preloads nothing', () => { expect(Package.read('bunfig.toml')).not.toMatch(/^\s*preload/m); });
   it('keeps a time for each spec, the whole well under a minute', () => {

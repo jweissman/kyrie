@@ -1,57 +1,10 @@
-// of: a receipt read (`done(mend_roof)`): the act whose success it is, the call its lowering (done_mend_roof()).
-export interface Call { kind: 'call'; name: string; args: string[]; of?: string; ofRule?: string }
-export type NumberValue = { kind: 'number'; value: number } | { kind: 'deem'; expression: string };
-export type Value = NumberValue | Call | Arithmetic | Count;
-// How many ways a condition holds as it is read: count(memberOf(?m, party)) (HTH-06). Its variables are its own, but
-// for any bound around it.
-export interface Count { kind: 'count'; of: Predicate }
-// A sum, difference or product of values, worked out when it is read.
-export interface Arithmetic { kind: 'arith'; op: '+' | '-' | '*' | '/' | 'min' | 'max'; left: Value; right: Value }
-export type Predicate = Call | { kind: 'boolean'; value: boolean }
-  | { kind: 'not'; value: Predicate }
-  | { kind: 'and' | 'or'; left: Predicate; right: Predicate }
-  | { kind: 'compare'; operator: '>=' | '<=' | '>' | '<' | '==' | '!='; left: Value; right: Value };
-// when: a change made only where its guard holds (`If lit(lamp), Assert seen(actor, door).`: OR-1333, AU-57), read
-// against the world as it was before any of its consequence's changes, which are one moment (World.due). A guarded
-// change is still one the act may make, so whatever reads what an act may write reads it as it reads any other.
-export type Change = ({ kind: 'assert'; call: Call } | { kind: 'retract'; call: Call }
-  | { kind: 'set'; call: Call; value: Value }
-  | { kind: 'increase'; call: Call; value: Value }
-  // toNothing: by so much, or to nothing if there is less (a debt of one pain paid with six: A Winter in Carth's 2).
-  | { kind: 'decrease'; call: Call; value: Value; toNothing?: boolean }) & { when?: Predicate };
-export type PlaceKind = 'plane' | 'region' | 'settlement' | 'wilderness' | 'site' | 'building' | 'level' | 'room';
-export type MovementMode = 'walk' | 'enter' | 'leave' | 'ascend' | 'descend' | 'travel' | 'cross_plane';
-// Whether a place is under the sky, under a roof or under the ground: what can be seen and felt there of the weather
-// and the day.
-// Elsewhere: a place out of the world (a plane, a dream) with no sky over it and no hour told in it.
-export type Shelter = 'outdoors' | 'indoors' | 'underground' | 'elsewhere';
-// depth: storeys under the ground, as its author says (see Passages.depth).
-export interface PlaceDefinition { kind: PlaceKind; parent?: string; grid?: [number, number]; shelter?: Shelter;
-  depth?: number }
-export interface ExitDefinition {
-  passage?: string; origin: string; destination: string; mode: MovementMode; door?: string; knowledge?: string;
-}
-export interface Entity {
-  creatureId?: string; id: string; type: string; name: string; space?: PlaceDefinition; exit?: ExitDefinition;
-  effect?: string;
-  // A warning, onslaught or plea that carries its voices into a rule through a bound fact.
-  lines?: EventLine[];
-  // What a place is called by a company that does not know the fact naming it ("a lone tower").
-  alias?: { name: string; until: string };
-  // Who a person is, where their name is said with it ("Garth, shepherd": shepherd), as their author gave it.
-  role?: string;
-  // Who someone is while something holds, the first that does, instead of who they are otherwise (role: what of that
-  // name says who they are, as above; none for a name that is the whole of it).
-  roles?: { name: string; when: Predicate; role?: string }[];
-}
-// A measure may say the most it can be (Measure fondness(group) at most 10): a change past it stops there. A
-// relation may name the part each argument plays (roles), the same length as its types.
-// private: its schema keeps it as bookkeeping (Relation tried(group) private.): a change of it is never told, and the
-// continuity census counts it silent by that declaration (ConsequencePolicy; OR-8131).
-export interface Signature {
-  name: string; types: string[]; exclusive: boolean; most?: number; roles?: string[]; private?: true;
-}
-export interface Query { name: string; parameters: { name: string; type: string }[]; body: Predicate }
+import type { Call, Change, ExitDefinition, EventLine, NumberValue, Predicate, Value, WorldDefinition, WorldState
+} from './world-definition';
+// What a world is of and holds is the world's own (world-definition.ts), read by the language's files from here too.
+export type { Arithmetic, Call, Change, Count, Entity, EventLine, ExitDefinition, MovementMode, NumberValue,
+  PlaceDefinition, PlaceKind, Predicate, Query, Shelter, Signature, Value, WorldDefinition, WorldState
+} from './world-definition';
+
 export interface VerbDeclaration {
   name: string; parameters: { name: string; type: string }[]; phrase: string; lowering: Change;
 }
@@ -118,7 +71,6 @@ export interface Pursuit {
 // within: anywhere inside an area (a city, a country), for what is said there (a Rule or an Event), which waits for
 // the company to be there.
 export type Anchor = 'at' | 'near' | 'beside' | 'within';
-export interface EventLine { text: string; by?: string }
 export interface WorldRule {
   id: string; when: Predicate; effects: Change[]; say?: string; place?: string; anchor?: Anchor;
   // What it says each time after the first the company hears it (see CampaignTick.fire).
@@ -212,15 +164,16 @@ export interface Person { role?: string; roles?: { role: string; when: Predicate
   buys?: { what: string; fee: number }[] }
 // most: of as many as are chosen for it, from size to most (Company party "You" of 1 to 3): see ModuleBundle.sized.
 export interface CompanyDeclaration { id: string; name: string; size: number; place: string; most?: number }
-export interface Module {
+// What a module of Kyr says: what a world is of (WorldDefinition, which alone its World reads), and the rest, which the
+// language and whoever runs it read.
+export interface Module extends WorldDefinition {
   people?: Person[];
   observations?: Observation[];
   company?: CompanyDeclaration;
   objectives?: Objective[];
   rules?: WorldRule[];
   pursuits?: Pursuit[];
-  id: string; name: string; description: string; kinds: string[]; entities: Entity[];
-  relations: Signature[]; measures: Signature[]; queries: Query[]; initial: Change[];
+  id: string; name: string; description: string; kinds: string[]; initial: Change[];
   verbs?: VerbDeclaration[];
   goal: Predicate; actions: Operator[]; budget: NumberValue;
   // Its rules settle within a watch (Rules settle): marked on each as it is made one module (ModuleMade), and on
@@ -230,8 +183,6 @@ export interface Module {
   charts?: Record<string, LandChart>;
   // The kinds of thing and of creature the module declares for itself (see LocalKinds).
   catalog?: import('./vocabulary').KindsMade;
-  // Who and what is seen only by some: each entity's condition, ?viewer being whoever is looking (Person … Seen when).
-  seen?: Record<string, Predicate>;
   // Each high-level declaration (a Route, a Promise, an Occasion) as written, beside what it was lowered into: for
   // the tools, never the runtime, and never saved (MT-30; see SemanticRecords).
   semantic?: import('./semantic-record').SemanticRecord[];
@@ -270,9 +221,5 @@ export interface LandChart {
   rooms?: Record<string, number>;
   // The place on it that each site's ground is, by the site: where its door opens on the country.
   grounds?: Record<string, string>;
-}
-export interface WorldState {
-  relations: Call[];
-  measures: { call: Call; value: number }[];
 }
 export interface Instance { module: Module; world: WorldState; budget: number }

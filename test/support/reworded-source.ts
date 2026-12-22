@@ -21,14 +21,14 @@ export class RewordedSource implements BundleSource {
     return text.split('\n').map(l => /^\s*\/\//.test(l) ? l
       : l.replace(/"(?:[^"\\]|\\.)*"/g, s => RewordedSource.moved(s))).join('\n');
   }
-  // A scene's, its headings and front matter apart (its speakers are found by the names there): what a choice offers
+  // A scene's, its headings, front matter and who people are apart (speakers are found by them): what a choice offers
   // after its guards, what someone says after their name, what is told between stars, and what Kyr in it quotes.
   static scene(text: string): string {
     return text.split('\n').map(l => {
       const [head, said] = (/^(> (?:\[[^\]]*\] ?)*)(.*)$/.exec(l)
         ?? /^([A-Z][A-Z' -]+(?: \([^)]*\))*\. )(.*)$/.exec(l)
         ?? /^((?:\[[^\]]*\] ?)*)(\*.*)$/.exec(l))?.slice(1) ?? [];
-      if (/^[A-Z]+ [\w-]+: |^[a-z][\w ]*: /.test(l)) { return l; }
+      if (/^[A-Z]+ [\w-]+: |^[a-z][\w ]*: |^(?:Role|Called) /.test(l)) { return l; }
       return head === undefined ? RewordedSource.words(l) : head + RewordedSource.moved(said!);
     }).join('\n');
   }

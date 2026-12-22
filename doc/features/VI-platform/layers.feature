@@ -1702,10 +1702,17 @@ Feature: Architecture and layers
       an hour, or any condition of a person (Seen when), so that the pinder's sleep is the situation's; and a sign of
       the map for a pen or a hut, which both show as a camp. A story's roles are written twice, in its module.json and
       in picayunes.json, held to one another by a spec. A person's name yields to one who has it already, so a chain
-      taken out gives it back to a later one's (test/lake-elements says so now: it had held by luck))
-    How: the solver's narrow type goes in with OR-10369. Then the lake's chain (OR-8707) is grown by the planner, and a
-      second chain added as data alone; if that one still needs TypeScript, the line stops there. Relations stay the one
-      authority, stored by relation (of 1,607, 247 hold facts; an indexed query under a microsecond)
+      taken out gives it back to a later one's (test/lake-elements says so now: it had held by luck).
+      28 Dec, define-1228: the narrow schema is in, kyr-lang 0.5.0: a World is of a WorldDefinition (world-definition.ts:
+      entities, relations, measures, queries, who is seen only by some), which imports nothing and which a Module
+      extends; none of the files World is made of names a module, but for what a World unsaid is of (test/language-alone
+      in the package). A keep of plain values, with no parser loaded, is asked what can be come to and is changed by an
+      ordinary delta (test/world-alone there). Remains: an entity and a passage brought in as values by a delta, which
+      says an installation alone today; the chain grown by the planner; the building drawn from slots and tables, taken
+      by the runtime and added to in play, which the spike alone has shown)
+    How: the lake's chain (OR-8707) is grown by the planner, and a second chain added as data alone; if that one still
+      needs TypeScript, the line stops there. Relations stay the one authority, stored by relation (of 1,607, 247 hold
+      facts; an indexed query under a microsecond)
     When: M22-beta r5
 
   @OR-10483 @P2 @requirement

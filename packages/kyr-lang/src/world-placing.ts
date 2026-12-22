@@ -1,4 +1,4 @@
-import type { Call } from './module';
+import type { Call } from './world-definition';
 import { ForkedMap } from './forked-map';
 import { SharedFacts } from './shared-facts';
 

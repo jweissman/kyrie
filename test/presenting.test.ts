@@ -5,7 +5,7 @@ import { PlaySession } from '../src/session/play-session';
 import { ScreenModel } from '../src/ui/screen-model';
 import { VoiceContext } from '../src/narrative/voice-context';
 import { CompanyPortraits } from '../src/paintings/company-portraits';
-import { ModuleParser, World } from 'kyr-lang';
+import { ModuleParser, World, type Module } from 'kyr-lang';
 import { Membership } from '../src/campaign/membership';
 import type { Campaign } from '../src/campaign/campaign';
 import type { Member } from '../src/creation/protocol';
@@ -63,7 +63,8 @@ describe('how the protagonist presents', () => {
     module.entities.find(e => e.id === 'hal_m')!.creatureId = 'hal_body';
     const current = { partyIds: ['me_body'], inhabitants: { party: ['me_body'], hal: ['hal_body'] } as
       Record<string, string[]>, enlisted: {} as Record<string, string> };
-    const company = { world: new World(module).apply(module.initial), readout: current, playerActor: 'party' };
+    const company = { world: new World<Module>(module).apply(module.initial), readout: current,
+      playerActor: 'party' };
     const said = () => [VoiceContext.pronoun(company as unknown as Campaign, 'party', 'person'),
       CompanyPortraits.said(company.world, 'me')];
     expect(said()).toEqual(['she', 'pron_she']);

@@ -1,5 +1,5 @@
 import { EntityIndex } from './entity-index';
-import type { Call, Module, Predicate } from './module';
+import type { Call, Predicate, WorldDefinition } from './world-definition';
 
 // Relations the world computes rather than keeps, each a test of what is bound that binds nothing: two parties are
 // distinct when they are not the same one, and someone or something is within an area when it is in a place of it,
@@ -11,7 +11,7 @@ import type { Call, Module, Predicate } from './module';
 export class ComputedRelations {
   static readonly names: ReadonlySet<string> = new Set(['distinct', 'within', 'sees']);
   static has(name: string): boolean { return this.names.has(name); }
-  static test(world: { module: Module; one(name: string, first: string): string | undefined;
+  static test(world: { module: WorldDefinition; one(name: string, first: string): string | undefined;
     test?(p: Predicate, bindings?: Record<string, string>): boolean }, call: Call): boolean {
     const [first, second] = call.args as [string, string];
     if (call.name === 'distinct') { return first !== second; }
@@ -25,5 +25,5 @@ export class ComputedRelations {
     return false;
   }
   // What a sight reads: what every condition of being seen reads (see Reads).
-  static sights(module: Module): Predicate[] { return Object.values(module.seen ?? {}); }
+  static sights(module: WorldDefinition): Predicate[] { return Object.values(module.seen ?? {}); }
 }

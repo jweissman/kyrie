@@ -1,4 +1,4 @@
-import type { Change, Module, Predicate, Value } from './module';
+import type { Change, Predicate, Value, WorldDefinition } from './world-definition';
 import { ComputedRelations } from './computed-relations';
 import { Reads } from './reads';
 import { Stamps } from './stamps';
@@ -39,13 +39,13 @@ export class KeyedReads {
   // ?variable, at its first place (state(bell, rung), at(party, ?p), patience(boar)) or failing that at its second
   // (at(?c, green), memberOf(?m, party)), by its name and that thing; anything else (a query, a computed relation, a
   // die, a fact asked with both places open) by its name, with all it reads in turn (Reads.names).
-  static of(module: Module, part: Part): string[] {
+  static of(module: WorldDefinition, part: Part): string[] {
     const keys = new Set<string>();
     this.keys(module, part, keys);
     return [...keys].sort();
   }
   private static readonly drawn = new Set(['dice', 'fortune', 'within']);
-  private static keys(module: Module, part: Part, keys: Set<string>) {
+  private static keys(module: WorldDefinition, part: Part, keys: Set<string>) {
     if (part.kind === 'call' && this.stored(module, part.name)) {
       const [first, second] = part.args;
       if (this.given(first)) { keys.add(Stamps.key(part.name, first!)); return; }
@@ -60,9 +60,9 @@ export class KeyedReads {
     }
   }
   private static given(arg: string | undefined): boolean { return arg !== undefined && !arg.startsWith('?'); }
-  private static readonly queries = new WeakMap<Module, Set<string>>();
+  private static readonly queries = new WeakMap<WorldDefinition, Set<string>>();
   // A relation or measure the world holds as written: not a query, computed or drawn.
-  private static stored(module: Module, name: string): boolean {
+  private static stored(module: WorldDefinition, name: string): boolean {
     let queries = this.queries.get(module);
     if (!queries) { queries = new Set(module.queries.map(q => q.name)); this.queries.set(module, queries); }
     return !queries.has(name) && !ComputedRelations.has(name) && !this.drawn.has(name);

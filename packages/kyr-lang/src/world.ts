@@ -1,5 +1,5 @@
-import type { Call, Change, Module, NumberValue, Predicate, Signature, Value, WorldState } from './module'; import { Arithmetic } from './arithmetic';
-import { ComputedRelations } from './computed-relations'; import { RelationViews } from './relation-views';
+import type { Call, Change, NumberValue, Predicate, Query, Signature, Value, WorldDefinition, WorldState } from './world-definition';
+import type { Module } from './module'; import { Arithmetic } from './arithmetic'; import { ComputedRelations } from './computed-relations'; import { RelationViews } from './relation-views';
 import { Asking } from './asking'; import { QueryModes } from './query-modes'; import { Counts } from './counts';
 import { Displaced } from './displaced'; import { FactLineage } from './fact-lineage'; import { Stamps } from './stamps'; import { WorldReads } from './world-reads'; import { DeclaredReads } from './declared-reads';
 import { WorldDiff } from './world-diff'; import type { WorldDelta } from './world-delta'; import { ForkedMap } from './forked-map';
@@ -9,15 +9,18 @@ import { SharedFacts } from './shared-facts'; import { WorldPlacing, type Placin
 // (by identity or length) rebuilds the index.
 interface Signatures {
   // Each measure, and the most it may be where it says (Measure … at most N).
-  relations: Map<string, Signature>; measures: Map<string, number | undefined>; queries: Map<string, Module['queries'][number]>;
-  source: [Signature[], Signature[], Module['queries']]; lengths: [number, number, number] }
+  relations: Map<string, Signature>; measures: Map<string, number | undefined>; queries: Map<string, Query>;
+  source: [Signature[], Signature[], Query[]]; lengths: [number, number, number] }
 type Measure = { call: Call; value: number }; type Measured = Exclude<Change, { kind: 'assert' | 'retract' }>;
 
 // An immutable view of world state. Facts and measures are kept by name, each name's by key, and `apply` forks a
 // world by sharing every name's map with it until it first writes that name: a change costs what it changes and the
 // number of names, not the number of facts (Mission 15's profile: a country of 130,000 facts copied whole for every
 // change). Calls held by a world are never mutated.
-export class World {
+// D is what it is of (`module`): a WorldDefinition is all it reads itself, and one made of plain values is a
+// World<WorldDefinition>. `World` unsaid is of a Kyr Module, as the campaign's is, whose readers may ask the rest of it
+// too; what takes only the world says World<WorldDefinition>, and a reading of an act or a rule there is a type error.
+export class World<D extends WorldDefinition = Module> {
   private byName: ForkedMap<string, Map<string, Call>>; private measuresByName: ForkedMap<string, Map<string, Measure>>;
   private owned = new Set<string>(); private ownedMeasures = new Set<string>();
   private count = 0; private measureCount = 0;
@@ -31,15 +34,15 @@ export class World {
   // telling two worlds apart (a planner's visited states) never sorts every fact (see key).
   private sums: [number, number] = [0, 0];
   private memoSnapshot?: WorldState;
-  private static readonly signatures = new WeakMap<Module, Signatures>();
-  constructor(readonly module: Module, state: WorldState = { relations: [], measures: [] }) {
+  private static readonly signatures = new WeakMap<WorldDefinition, Signatures>();
+  constructor(readonly module: D, state: WorldState = { relations: [], measures: [] }) {
     this.byName = new ForkedMap(); this.measuresByName = new ForkedMap();
     for (const call of state.relations) { this.add(World.key(call), World.copy(call)); }
     for (const m of state.measures) { this.put(World.key(m.call), { call: World.copy(m.call), value: m.value }); }
   }
-  private static fork(from: World): World {
-    const next = Object.create(World.prototype) as World;
-    (next as { module: Module }).module = from.module;
+  private static fork<D extends WorldDefinition>(from: World<D>): World<D> {
+    const next = Object.create(World.prototype) as World<D>;
+    (next as { module: D }).module = from.module;
     next.byName = from.byName.fork(); next.measuresByName = from.measuresByName.fork();
     next.owned = new Set(); next.ownedMeasures = new Set();
     next.count = from.count; next.measureCount = from.measureCount;
@@ -84,9 +87,9 @@ export class World {
   // world lists its relations in (a save's, a receipt's) is the order it would have been. A change that leaves one
   // with nothing drops it too: kept, it stood in its old place when held again, where a world opened from a save put
   // it last (the architecture review's A11).
-  withModule(module: Module): World {
-    const next = World.fork(this);
-    (next as { module: Module }).module = module;
+  withModule<E extends WorldDefinition>(module: E): World<E> {
+    const next = World.fork<WorldDefinition>(this) as World<E>;
+    (next as { module: E }).module = module;
     for (const [name, facts] of next.byName) { if (!facts.size) { next.byName.delete(name); } }
     for (const [name, values] of next.measuresByName) { if (!values.size) { next.measuresByName.delete(name); } }
     return next;
@@ -95,14 +98,14 @@ export class World {
   // taken up late) placed where a world that had them from the first holds them: after what it held at `slot` (where
   // the placement would have joined) and holds still (WorldPlacing; OR-7850). Without a slot, only the names.
   // A slot is a world, or its names as a game kept them and found them again (WorldSlots).
-  placed(before: World, slot?: World | WorldNamed, placing?: Placing): World {
+  placed(before: World<WorldDefinition>, slot?: World<WorldDefinition> | WorldNamed, placing?: Placing): World<D> {
     const next = World.fork(this), [names, measures] = slot instanceof World ? World.named(slot) : slot ?? [];
     next.byName = WorldPlacing.names(this.byName, before.byName, next.owned, names && { slot: names, placing });
     next.measuresByName = WorldPlacing.names(this.measuresByName, before.measuresByName, next.ownedMeasures,
       measures && { slot: measures, placing }); return next;
   }
   // Its facts and its measures by name, as it holds them (WorldSlots): for reading only.
-  static named(w: World): WorldNamed { return [w.byName, w.measuresByName]; }
+  static named(w: World<WorldDefinition>): WorldNamed { return [w.byName, w.measuresByName]; }
   // The names of the relations it holds facts of, in the order it holds them.
   relationNames(): string[] { WorldReads.all(); return [...this.byName.keys()]; }
   of(first: string): Call[] { return this.relationNames().flatMap(name => this.related(name, first)); }
@@ -133,7 +136,7 @@ export class World {
   held(name: string) { return [this.byName.get(name), this.measuresByName.get(name)] as const; }
   static key(call: Call): string { return JSON.stringify([call.name, ...call.args]); }
   static format(call: Call): string { return `${call.name}(${call.args.join(', ')})`; }
-  private static index(module: Module): Signatures {
+  private static index(module: WorldDefinition): Signatures {
     const cached = World.signatures.get(module);
     if (cached && cached.source[0] === module.relations && cached.source[1] === module.measures
       && cached.source[2] === module.queries && cached.lengths[0] === module.relations.length
@@ -268,7 +271,7 @@ export class World {
     }
   }
   // A world is never changed once made, so no changes at all give this world itself.
-  apply(changes: readonly Change[]): World {
+  apply(changes: readonly Change[]): World<D> {
     const due = this.due(changes); if (!due.length) { return this; }
     const next = World.fork(this), counts = new Counts(), displaced = new Displaced();
     for (const change of due) { next.change(change, counts, displaced); }
@@ -348,7 +351,7 @@ export class World {
   }
 
   // Whether two worlds are of one line, so that what each shares with the other is shared (see `differing`).
-  sameLine(other: World): boolean { return this.lineage === other.lineage; }
+  sameLine(other: World<WorldDefinition>): boolean { return this.lineage === other.lineage; }
   private change(change: Change, counts: Counts, displaced: Displaced) {
     const key = World.key(change.call);
     if (change.kind !== 'assert' && change.kind !== 'retract') { this.changeMeasure(change, key, counts); return; }
@@ -416,7 +419,7 @@ export class World {
       .toString(36)}`;
   }
   // Whether another world holds exactly the same facts and measures: a full comparison, not a key's.
-  sameAs(other: World): boolean {
+  sameAs(other: World<WorldDefinition>): boolean {
     WorldReads.all(); if (this.count !== other.count || this.measureCount !== other.measureCount) { return false; }
     for (const [name, facts] of this.byName) {
       const theirs = other.byName.get(name);
@@ -448,7 +451,7 @@ export class World {
   }
   // What changed from an earlier world to this one, as the changes that make the one the other: facts taken away, then
   // facts written, then measures set; only the names whose maps the two do not share are looked at.
-  changesSince(prior: World): Change[] {
+  changesSince(prior: World<WorldDefinition>): Change[] {
     WorldReads.all(); const retracted: Change[] = [], asserted: Change[] = [], set: Change[] = [];
     for (const name of new Set([...prior.byName.keys(), ...this.byName.keys()])) {
       const was = prior.byName.get(name), is = this.byName.get(name);
@@ -468,10 +471,11 @@ export class World {
   }
   // The facts and measures of these names that differ between an earlier world of this line and this one: held in one
   // and not the other, or of another value (one gone to nothing among them), in no order to count on (WorldDiff).
-  differing(prior: World, names: readonly string[]): Call[] { return WorldDiff.differing(prior, this, names); }
+  differing(prior: World<WorldDefinition>, names: readonly string[]): Call[] {
+    return WorldDiff.differing(prior, this, names); }
   // What changed from an earlier world to this one, as "- fact" and "+ fact" lines: of the same line, only what was
   // written since is compared; of another, everything (WorldDiff).
-  changes(from: World): string[] { return WorldDiff.changes(from, this); }
+  changes(from: World<WorldDefinition>): string[] { return WorldDiff.changes(from, this); }
   // The same, as values (OR-9505): what a command carries live, its words written only for the history.
-  delta(from: World): WorldDelta { return WorldDiff.delta(from, this); }
+  delta(from: World<WorldDefinition>): WorldDelta { return WorldDiff.delta(from, this); }
 }

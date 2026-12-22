@@ -1,4 +1,4 @@
-import type { Change, Module, Predicate, Query, Value } from './module';
+import type { Change, Predicate, Query, Value, WorldDefinition } from './world-definition';
 import { ComputedRelations } from './computed-relations';
 
 type Part = Predicate | Value | Change;
@@ -8,19 +8,19 @@ type Part = Predicate | Value | Change;
 // same reading (see World.version).
 export class Reads {
   // A module's queries by name, made once a module (every rule's reads had made the map again: OR-145).
-  private static readonly byName = new WeakMap<Module, Map<string, Query>>();
-  static names(module: Module, parts: readonly (Part | undefined)[]): string[] {
+  private static readonly byName = new WeakMap<WorldDefinition, Map<string, Query>>();
+  static names(module: WorldDefinition, parts: readonly (Part | undefined)[]): string[] {
     const queries = this.queries(module), names = new Set<string>();
     for (const part of parts) { if (part) { this.visit(part, { module, queries }, names); } }
     return [...names].sort();
   }
-  private static queries(module: Module): Map<string, Query> {
+  private static queries(module: WorldDefinition): Map<string, Query> {
     let queries = this.byName.get(module);
     if (!queries) { queries = new Map(module.queries.map(q => [q.name, q])); this.byName.set(module, queries); }
     return queries;
   }
   // (What a part reads keyed by the one thing it asks of: KeyedReads.)
-  private static visit(part: Part, at: { module: Module; queries: Map<string, Query> }, names: Set<string>) {
+  private static visit(part: Part, at: { module: WorldDefinition; queries: Map<string, Query> }, names: Set<string>) {
     switch (part.kind) {
       case 'call': {
         if (names.has(part.name)) { return; }

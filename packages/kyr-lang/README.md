@@ -80,7 +80,9 @@ module.entities.map(e => e.id);   // ['hall', 'yard']
   installs).
 - A text Kyr does not read is refused with its line and column, said as Kyr as written says it (`Grammars.why`).
 - `new ModuleCompiler(signatures).validate(module)` checks a parsed module against the host's declared signatures.
-- `World` holds its facts.
+- `World` holds its facts. It reads only a module's `WorldDefinition` (its entities, relations, measures, queries, and
+  who is seen only by some), so a definition made of plain values, with no source and no parser, makes one too
+  (test/world-alone). `World` unsaid is of a `Module`; what takes any world says `World<WorldDefinition>`.
 
 `ModuleParser.predicate('at(?who, hall)')` reads one condition.
 

@@ -33,10 +33,11 @@ export { KeyedReads, type Keyed } from './keyed-reads';
 export { KeptReading, type Kept } from './kept-reading';
 export { Milestones, type MilestoneSpec } from './milestones';
 export type { AdventureSpec, Bound, SpecClaim, SpecMember, SpecOpening, SpecStep } from './adventure-specs';
-export type { Anchor, Arithmetic, Aspect, Call, Change, CompanyDeclaration, Count, Entity, EventLine, ExitDefinition,
-  Instance, LandChart, Module, MovementMode, NumberValue, Objective, Observation, ObservationView, Operator, Person,
-  PlaceDefinition, PlaceKind, Predicate, Pursuit, Query, Sense, Shelter, Signature, Value, VerbDeclaration, WorldRule,
-  WorldState } from './module';
+export type { Anchor, Aspect, CompanyDeclaration, Instance, LandChart, Module, Objective, Observation, ObservationView,
+  Operator, Person, Pursuit, Sense, VerbDeclaration, WorldRule } from './module';
+export type { Arithmetic, Call, Change, Count, Entity, EventLine, ExitDefinition, MovementMode, NumberValue,
+  PlaceDefinition, PlaceKind, Predicate, Query, Shelter, Signature, Value, WorldDefinition, WorldState
+} from './world-definition';
 export { ModuleCompiler, type Added, type Dice } from './module-compiler';
 export { ModuleParser } from './module-parser';
 export type { BoundUnit, ConformedModule, ParsedUnit } from './module-phases';

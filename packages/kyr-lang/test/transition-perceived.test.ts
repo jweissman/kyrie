@@ -31,7 +31,7 @@ describe('a transition perceived by its senses', () => {
     expect(Transitions.run(new World(m), bare, { site: 'hall' }).trace.events[0]!.senses).toBeUndefined();
   });
   it('is told by the senses the company has: in the dark the counterweight heard, the silent door not', () => {
-    let w = new World(m);
+    let w: World = new World(m);
     const events = [lever, door].flatMap(t => {
       const done = Transitions.run(w, t, { site: 'hall' });
       w = done.world;

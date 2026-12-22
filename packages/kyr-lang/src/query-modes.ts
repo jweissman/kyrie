@@ -1,4 +1,4 @@
-import type { Module, Predicate, Query, Value } from './module';
+import type { Predicate, Query, Value, WorldDefinition } from './world-definition';
 import { ComputedRelations } from './computed-relations';
 
 interface Modes { negated: string[]; binds: string[]; named: string[] }
@@ -10,19 +10,19 @@ interface Modes { negated: string[]; binds: string[]; named: string[] }
 // parameters ranges it over the entities of its type (Mission 15's independent audit, F2). Read once for a module
 // and a predicate; a query's parameters are its asker's arguments.
 export class QueryModes {
-  private static readonly read = new WeakMap<Module, WeakMap<object, Modes>>();
-  static negated(module: Module, p: Predicate): readonly string[] { return this.of(module, p).negated; }
-  static binds(module: Module, p: Predicate): readonly string[] { return this.of(module, p).binds; }
-  static named(module: Module, p: Predicate): readonly string[] { return this.of(module, p).named; }
+  private static readonly read = new WeakMap<WorldDefinition, WeakMap<object, Modes>>();
+  static negated(module: WorldDefinition, p: Predicate): readonly string[] { return this.of(module, p).negated; }
+  static binds(module: WorldDefinition, p: Predicate): readonly string[] { return this.of(module, p).binds; }
+  static named(module: WorldDefinition, p: Predicate): readonly string[] { return this.of(module, p).named; }
   // Whether it reads anything under a negation at all: read without making anything, for a predicate made for one
   // asking (most are plain facts joined).
   private static readonly negating = new WeakMap<object, boolean>();
-  static negates(module: Module, p: Predicate): boolean {
+  static negates(module: WorldDefinition, p: Predicate): boolean {
     let negates = this.negating.get(p);
     if (negates === undefined) { negates = this.reads(module, p); this.negating.set(p, negates); }
     return negates;
   }
-  private static reads(module: Module, p: Predicate): boolean {
+  private static reads(module: WorldDefinition, p: Predicate): boolean {
     switch (p.kind) {
       case 'not': case 'compare': return true;
       case 'and': case 'or': return this.reads(module, p.left) || this.reads(module, p.right);
@@ -45,11 +45,11 @@ export class QueryModes {
     return result;
   }
   // The parameters of a query its body is not sure to bind.
-  static unbound(module: Module, query: Query): string[] {
+  static unbound(module: WorldDefinition, query: Query): string[] {
     const bound = new Set(this.binds(module, query.body));
     return query.parameters.map(p => p.name).filter(name => !bound.has(name));
   }
-  private static of(module: Module, p: Predicate) {
+  private static of(module: WorldDefinition, p: Predicate) {
     let kept = this.read.get(module);
     if (!kept) { kept = new WeakMap(); this.read.set(module, kept); }
     let modes = kept.get(p);
@@ -59,14 +59,14 @@ export class QueryModes {
   // A module's queries by name, and what each one's body does, read once (a query that asks itself, however deeply,
   // is read as binding and negating nothing more of its own).
   private static readonly queries = new WeakMap<readonly Query[], Map<string, Query>>();
-  private static query(module: Module, name: string): Query | undefined {
+  private static query(module: WorldDefinition, name: string): Query | undefined {
     let byName = this.queries.get(module.queries);
     if (!byName || byName.size !== module.queries.length) {
       byName = new Map(module.queries.map(q => [q.name, q])); this.queries.set(module.queries, byName);
     }
     return byName.get(name);
   }
-  private static body(module: Module, query: Query, asking: Set<string>): Modes {
+  private static body(module: WorldDefinition, query: Query, asking: Set<string>): Modes {
     const kept = this.read.get(module)?.get(query.body);
     if (kept) { return kept; }
     asking.add(query.name);
@@ -76,7 +76,7 @@ export class QueryModes {
     if (!asking.size) { this.read.get(module)?.set(query.body, modes); }
     return modes;
   }
-  private static modes(module: Module, p: Predicate, asking: Set<string>): Modes {
+  private static modes(module: WorldDefinition, p: Predicate, asking: Set<string>): Modes {
     switch (p.kind) {
       case 'not': {
         const inner = this.part(module, p.value, asking);
@@ -97,10 +97,10 @@ export class QueryModes {
   }
   // A part of a predicate: read as kept, unless a query is being read around it (which it might then depend on).
   // A predicate made for one asking (`at(a, ?p) and at(b, ?p)`) is so read from what is kept of its parts.
-  private static part(module: Module, p: Predicate, asking: Set<string>): Modes {
+  private static part(module: WorldDefinition, p: Predicate, asking: Set<string>): Modes {
     return asking.size ? this.modes(module, p, asking) : this.of(module, p);
   }
-  private static call(module: Module, p: Extract<Predicate, { kind: 'call' }>, asking: Set<string>): Modes {
+  private static call(module: WorldDefinition, p: Extract<Predicate, { kind: 'call' }>, asking: Set<string>): Modes {
     if (ComputedRelations.has(p.name)) { return { negated: [...p.args], binds: [], named: [...p.args] }; }
     const query = this.query(module, p.name);
     if (!query) { return { negated: [], binds: [...p.args], named: [...p.args] }; }

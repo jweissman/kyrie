@@ -1,11 +1,11 @@
-import type { Module, Query } from './module';
+import type { Query, WorldDefinition } from './world-definition';
 
 // A module's queries by name, built once for its list of them (and again if the list grows): asked for each atom of
 // each candidate an action's grounding proposes, a search of every query had been a third of a grounding's cost
 // (OR-91's profile, 19 November).
 export class QueryIndex {
-  private static readonly kept = new WeakMap<Module['queries'], { length: number; by: Map<string, Query> }>();
-  static of(module: Module, name: string): Query | undefined {
+  private static readonly kept = new WeakMap<WorldDefinition['queries'], { length: number; by: Map<string, Query> }>();
+  static of(module: WorldDefinition, name: string): Query | undefined {
     const queries = module.queries;
     let kept = this.kept.get(queries);
     if (kept?.length !== queries.length) {

@@ -1,4 +1,4 @@
-import type { Call } from './module';
+import type { Call, WorldDefinition } from './world-definition';
 import type { World } from './world';
 import { FactLineage } from './fact-lineage';
 import { WorldReads } from './world-reads';
@@ -16,7 +16,7 @@ type Entry = { text: string; call: Call; value?: number };
 export class WorldDiff {
   // The facts and measures of these names held in one and not the other, or of another value (one gone to nothing
   // among them), each once: in no order a reader may count on.
-  static differing(prior: World, now: World, names: readonly string[]): Call[] {
+  static differing(prior: World<WorldDefinition>, now: World<WorldDefinition>, names: readonly string[]): Call[] {
     WorldReads.note(names); const out: Call[] = [];
     for (const name of names) {
       const [was, then] = prior.held(name), [is, values] = now.held(name);
@@ -52,7 +52,7 @@ export class WorldDiff {
   // What changed from an earlier world to a later one (World.delta): the facts and measures gone, then those come,
   // each sorted by its words: of the same line, only the names written since, and of those only what differs; of
   // another, everything. Made as values, never read back from words; its words (World.changes) are its lines.
-  static delta(from: World, to: World): WorldDelta {
+  static delta(from: World<WorldDefinition>, to: World<WorldDefinition>): WorldDelta {
     if (!from.sameLine(to)) { return this.made(this.whole(this.entries(from), this.entries(to))); }
     const names = new Set(to.stamping.written(from.stamping, true)), whole = new Set<string>();
     const gone: Entry[] = [], come: Entry[] = [];
@@ -64,7 +64,9 @@ export class WorldDiff {
     const rest = this.whole(this.entries(from, whole), this.entries(to, whole));
     return this.made({ gone: gone.concat(rest.gone), come: come.concat(rest.come) });
   }
-  static changes(from: World, to: World): string[] { return Delta.lines(this.delta(from, to)); }
+  static changes(from: World<WorldDefinition>, to: World<WorldDefinition>): string[] {
+    return Delta.lines(this.delta(from, to));
+  }
   private static made({ gone, come }: { gone: Entry[]; come: Entry[] }): WorldDelta {
     return Delta.made([...this.sorted(gone).map(e => this.changed('-', e)),
       ...this.sorted(come).map(e => this.changed('+', e))]);
@@ -76,7 +78,7 @@ export class WorldDiff {
     return { sign, name: e.call.name, args: e.call.args, ...e.value === undefined ? {} : { value: e.value } };
   }
   // Everything one world holds (of these names), each with its words, by which two are compared whole.
-  private static entries(world: World, names?: ReadonlySet<string>): Entry[] {
+  private static entries(world: World<WorldDefinition>, names?: ReadonlySet<string>): Entry[] {
     const held = names ? [...names].map(name => world.held(name)) : undefined;
     const facts = held ? held.flatMap(([f]) => [...f?.values() ?? []]) : world.view.relations;
     const measures = held ? held.flatMap(([, m]) => [...m?.values() ?? []]) : world.view.measures;

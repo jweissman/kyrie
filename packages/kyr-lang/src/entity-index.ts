@@ -1,4 +1,4 @@
-import type { Entity } from './module';
+import type { Entity } from './world-definition';
 
 // A module's entities by id, by type and by the place each way out leads from, and their places in the module's
 // order: built once for a list of entities, and again only if the list grows (a frontier adds to it). Whatever is

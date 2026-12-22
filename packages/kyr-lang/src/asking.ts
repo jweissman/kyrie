@@ -1,4 +1,4 @@
-import type { Predicate, Query } from './module';
+import type { Predicate, Query, WorldDefinition } from './world-definition';
 import type { World } from './world';
 import { QueryModes } from './query-modes';
 import { EntityIndex } from './entity-index';
@@ -9,19 +9,20 @@ type Binding = Record<string, string>;
 export class Asking {
   // The parts of a conjunction, in order; but where one reads under a negation what another would bind (`not
   // marked(?t) and candidate(?t)`), it is asked once that is bound, not of nothing at all (see QueryModes).
-  static *conjunction(world: World, p: Extract<Predicate, { kind: 'and' | 'or' }>, b: Binding): Generator<Binding> {
+  static *conjunction(world: World<WorldDefinition>, p: Extract<Predicate, { kind: 'and' | 'or' }>, b: Binding): Generator<Binding> {
     // Only a name read under a negation in one part and named in another can make the order matter, and only if it is
     // not bound yet as the conjunction is asked (a precondition's are, by its action's binding).
     const parts = this.conjuncts(p), risky = this.risky(world, parts);
     if (!risky.some(a => this.free(a, b) !== undefined)) { yield* this.ordered(world, parts, b, 0); return; }
     yield* this.parts(world, parts, b);
   }
-  private static *ordered(world: World, parts: readonly Predicate[], b: Binding, at: number): Generator<Binding> {
+  private static *ordered(world: World<WorldDefinition>, parts: readonly Predicate[], b: Binding, at: number):
+    Generator<Binding> {
     if (at === parts.length) { yield b; return; }
     for (const found of world.solve(parts[at]!, b)) { yield* this.ordered(world, parts, found, at + 1); }
   }
   private static readonly risks = new WeakMap<readonly Predicate[], string[]>();
-  private static risky(world: World, parts: readonly Predicate[]): string[] {
+  private static risky(world: World<WorldDefinition>, parts: readonly Predicate[]): string[] {
     let risky = this.risks.get(parts);
     if (!risky) {
       const m = world.module;
@@ -32,7 +33,8 @@ export class Asking {
     return risky;
   }
   // From `at` on: the next part in order if it is ready, without copying; another, put first, if that one is not.
-  private static *parts(world: World, parts: readonly Predicate[], b: Binding, at = 0): Generator<Binding> {
+  private static *parts(world: World<WorldDefinition>, parts: readonly Predicate[], b: Binding, at = 0):
+    Generator<Binding> {
     if (at === parts.length) { yield b; return; }
     const i = this.ready(world, parts, b, at);
     const rest = i === at ? parts : [...parts.slice(0, at), parts[i]!, ...parts.slice(at, i), ...parts.slice(i + 1)];
@@ -40,14 +42,14 @@ export class Asking {
   }
   // The first part from `at` that reads under a negation nothing another part would bind; the first, if none does
   // not.
-  private static ready(world: World, parts: readonly Predicate[], b: Binding, at: number): number {
+  private static ready(world: World<WorldDefinition>, parts: readonly Predicate[], b: Binding, at: number): number {
     const span = { parts, at };
     for (let i = at; i < parts.length; i++) { if (!this.blocked(world, b, span, i)) { return i; } }
     return at;
   }
   // Whether a part reads under a negation something another part still to be asked would bind.
-  private static blocked(world: World, b: Binding, span: { parts: readonly Predicate[]; at: number }, i: number):
-    boolean {
+  private static blocked(world: World<WorldDefinition>, b: Binding, span: { parts: readonly Predicate[]; at: number },
+    i: number): boolean {
     const { parts, at } = span;
     for (const a of QueryModes.negated(world.module, parts[i]!)) {
       const v = this.free(a, b);
@@ -76,7 +78,7 @@ export class Asking {
   // A query asked of someone not yet known ("held(p) means looks(?w, p)"): each binding of its body that satisfies it,
   // with the asker's variables bound to what the query's parameters came to be. One variable asked of twice is one
   // variable (`diagonal(?t, ?t)`); a parameter the body is not sure to bind ranges over the entities of its type.
-  static *ask(world: World, query: Query, args: string[], b: Binding): Generator<Binding> {
+  static *ask(world: World<WorldDefinition>, query: Query, args: string[], b: Binding): Generator<Binding> {
     const inner: Binding = {}, back: [string, string][] = [], locals = new Map<string, string>();
     query.parameters.forEach((parameter, i) => {
       const arg = args[i]!;
@@ -97,7 +99,8 @@ export class Asking {
       }
     }
   }
-  private static *ranges(world: World, query: Query, names: string[], inner: Binding): Generator<Binding> {
+  private static *ranges(world: World<WorldDefinition>, query: Query, names: string[], inner: Binding):
+    Generator<Binding> {
     const [name, ...rest] = names;
     if (name === undefined) { yield inner; return; }
     const local = inner[name]!, type = query.parameters.find(q => q.name === name)!.type;

@@ -29,7 +29,7 @@ describe('a group that joined the company, projected by its bodies there', () =>
       Record<string, string[]>, enlisted: {} as Record<string, string>, released: [] as string[] };
     const base = [{ id: 'party', player: true, members: ['you_body'] }, { id: 'hal', members: ['hal_body'] }] as
       unknown as CampaignActor[];
-    let world = new World(module).apply(module.initial);
+    let world: World = new World(module).apply(module.initial);
     world = Membership.enlist({ current, company: 'party', module, world, creatures: store }, 'hal', 'party');
     const actors = Membership.live(base, current).actors, projection = new Projection();
     world = projection.refresh(world, actors, store);

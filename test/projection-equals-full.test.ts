@@ -54,7 +54,7 @@ describe('what is kept from world to world, against working it out afresh', () =
     expect(part(w1, 'there')).toBe('Anna3');
     expect(part(w1.apply([Twins.fact('assert', 'c', 'b')]), 'there')).toBe('Anna4');
     // An install adds to the module's entities in place: a part that went through them is read again.
-    const w2 = new World({ ...Twins.knowing, entities: [] }, { relations: [ModuleWriter.call('knows', 'c', 'a')],
+    const w2: World = new World({ ...Twins.knowing, entities: [] }, { relations: [ModuleWriter.call('knows', 'c', 'a')],
       measures: [] });
     const count = () => KeptParts.of(w2, 'twins', '', () => `${w2.module.entities.length}:${++reads}`);
     expect([count(), count()]).toEqual(['0:5', '0:5']);

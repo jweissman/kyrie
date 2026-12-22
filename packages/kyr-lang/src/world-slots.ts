@@ -1,4 +1,4 @@
-import type { Call } from './module';
+import type { Call, WorldDefinition } from './world-definition';
 import { ForkedMap } from './forked-map';
 import { World } from './world';
 import type { WorldNamed } from './world-placing';
@@ -19,23 +19,24 @@ export type SlotReads = Map<Map<string, unknown>, [Map<string, unknown>, KeptRun
 // holds still of what the slot held, and an entry placed by its name and key; so that a game opened again (a world
 // made ahead, a country kept on disk) places what it takes up as the game never kept does.
 export class WorldSlots {
-  static kept(slot: World | WorldNamed, now: World, reads: SlotReads = new Map()): KeptSlot {
+  static kept(slot: World<WorldDefinition> | WorldNamed, now: World<WorldDefinition>, reads: SlotReads = new Map()):
+    KeptSlot {
     const [names, measures] = slot instanceof World ? World.named(slot) : slot, [is, are] = World.named(now);
     return { relations: this.runsOf(names, is, reads), measures: this.runsOf(measures, are, reads) };
   }
-  static found(kept: KeptSlot, now: World): WorldNamed {
+  static found(kept: KeptSlot, now: World<WorldDefinition>): WorldNamed {
     const [names, measures] = World.named(now);
     return [this.slotted(kept.relations, names), this.slotted(kept.measures, measures)] as unknown as WorldNamed;
   }
   // One of a world's own entries (the fact or the measure it holds, itself) by its name and key; and found again.
-  static entryOf(world: World, entry: object): KeptEntry | undefined {
+  static entryOf(world: World<WorldDefinition>, entry: object): KeptEntry | undefined {
     const measure = 'call' in entry, call = (measure ? (entry as { call: Call }).call : entry) as Call;
     if (!Array.isArray(call?.args)) { return undefined; }
     const key = World.key(call), [names, measures] = World.named(world);
     return ((measure ? measures : names) as Entries).get(call.name)?.get(key) === entry
       ? [measure ? 'm' : 'f', call.name, key] : undefined;
   }
-  static entry(world: World, [kind, name, key]: KeptEntry): object | undefined {
+  static entry(world: World<WorldDefinition>, [kind, name, key]: KeptEntry): object | undefined {
     const [names, measures] = World.named(world);
     return ((kind === 'm' ? measures : names) as Entries).get(name)?.get(key) as object | undefined;
   }

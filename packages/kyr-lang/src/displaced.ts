@@ -1,4 +1,4 @@
-import type { Call } from './module';
+import type { Call } from './world-definition';
 import { FactLineage } from './fact-lineage';
 import { RelationViews } from './relation-views';
 

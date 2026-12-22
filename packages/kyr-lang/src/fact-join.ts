@@ -1,11 +1,11 @@
-import type { Call } from './module';
+import type { Call, WorldDefinition } from './world-definition';
 import { RelationViews } from './relation-views';
 import { World } from './world';
 
 type Binding = Record<string, string>;
 // A conjunction of facts asked by FactJoin: its facts parted by the ?variables they share (see of).
 export interface JoinedFacts { readonly parts: readonly (readonly Call[])[] }
-interface Join { world: World; facts: readonly Call[]; used: boolean[] }
+interface Join { world: World<WorldDefinition>; facts: readonly Call[]; used: boolean[] }
 // Whether some binding of their ?variables makes every one of these facts hold: a conjunction of a module's stored
 // relations asked only for whether it holds, never for its answers, and so asked in whatever order costs least. Each
 // step takes the fact the world holds fewest of under what is bound so far (by an argument bound, else the whole
@@ -34,12 +34,12 @@ export class FactJoin {
     return { parts: [...closed, ...parted.map(p => p.facts)] };
   }
   // Whether they hold under this binding (its names those the parts were made with).
-  static holds(world: World, joined: JoinedFacts, b: Binding = {}): boolean {
+  static holds(world: World<WorldDefinition>, joined: JoinedFacts, b: Binding = {}): boolean {
     return joined.parts.every(facts => this.joined({ world, facts, used: new Array<boolean>(facts.length).fill(false) },
       facts.length, b));
   }
   // How many facts of a relation there are (with this argument at this place): read of nothing, to choose by.
-  static sized(world: World, name: string, at?: 0 | 1, value?: string): number {
+  static sized(world: World<WorldDefinition>, name: string, at?: 0 | 1, value?: string): number {
     const facts = world.held(name)[0];
     if (!facts) { return 0; }
     return at === undefined ? facts.size : RelationViews.by(facts, at, value!).length;
@@ -78,7 +78,7 @@ export class FactJoin {
     return true;
   }
   // How many facts the world holds that a fact may match as bound (by an argument bound, else all of its relation).
-  private static cost(world: World, fact: Call, b: Binding): number {
+  private static cost(world: World<WorldDefinition>, fact: Call, b: Binding): number {
     const args = fact.args, first = this.value(args[0]!, b), second = args.length > 1 ? this.value(args[1]!, b)
       : undefined;
     if (first === undefined && second === undefined) { return this.sized(world, fact.name); }
@@ -89,7 +89,7 @@ export class FactJoin {
     return a.charCodeAt(0) === 63 ? b[a] : b[a] ?? a;
   }
   // The facts asked, by the bound argument picking out fewer, as World.solve asks them (and so reads them).
-  private static facts(world: World, name: string, args: string[]): readonly Call[] {
+  private static facts(world: World<WorldDefinition>, name: string, args: string[]): readonly Call[] {
     const first = args[0]!.startsWith('?') ? undefined : args[0], second = args.length > 1
       && !args[1]!.startsWith('?') ? args[1] : undefined;
     if (first !== undefined && (second === undefined

@@ -38,7 +38,7 @@ describe('a rule found idle by its solve', () => {
     expect(keys).not.toContain('at');
   });
   it('sleeps while others walk elsewhere, and wakes when the company or someone where it stands moves', () => {
-    let w = new World(m).apply(m.initial);
+    let w: World = new World(m).apply(m.initial);
     for (const rule of m.rules!) { CampaignTick.instances(rule, w); }
     const seen: string[] = [];
     const steps: [string, string][] = [['rat', 'mill'], ['hob', 'ford'], ['rat', 'ford'], ['hob', 'green'],

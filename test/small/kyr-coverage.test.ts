@@ -8,9 +8,14 @@ import { KyrCommand, KyrCoverage, KyrInterpreter, ModuleParser } from 'kyr-lang'
 // silent at runtime"): every field of every declaration form of the silver has an entry saying what executes it
 // (packages/kyr-lang/src/kyr-coverage.json), each file it names names the field, and nothing accepted executes nothing
 // but the rows filed for it. bin/kyrie lint holds the corpus to the same statement (its coverage check).
-const forms: Record<string, string> = { StagingSpec: 'packages/kyr-lang/src/stagings.ts' };
+// What a world is of (WorldDefinition) and is asked by is in its own file, a Module being one with more said.
+const definition = 'packages/kyr-lang/src/world-definition.ts';
+const forms: Record<string, string> = { StagingSpec: 'packages/kyr-lang/src/stagings.ts',
+  ...Object.fromEntries(['Change', 'Entity', 'ExitDefinition', 'PlaceDefinition', 'Query', 'Signature', 'WorldDefinition']
+    .map(form => [form, definition])) };
 const source = (file: string) => ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true);
-// The fields a form's declaration writes, its own and those of each object type it is a union or intersection of.
+// The fields a form's declaration writes, its own, those of each object type it is a union or intersection of, and
+// those of what it extends.
 const fields = (form: string): string[] => {
   const file = source(forms[form] ?? 'packages/kyr-lang/src/module.ts'), out: string[] = [];
   const members = (n: ts.Node): void => {
@@ -19,7 +24,10 @@ const fields = (form: string): string[] => {
       || ts.isParenthesizedTypeNode(n) || ts.isInterfaceDeclaration(n)) { ts.forEachChild(n, members); }
   };
   file.forEachChild(n => {
-    if (ts.isInterfaceDeclaration(n) && n.name.text === form) { ts.forEachChild(n, members); }
+    if (ts.isInterfaceDeclaration(n) && n.name.text === form) {
+      ts.forEachChild(n, members);
+      out.push(...(n.heritageClauses ?? []).flatMap(h => h.types).flatMap(t => fields(t.expression.getText(file))));
+    }
     if (ts.isTypeAliasDeclaration(n) && n.name.text === form) { members(n.type); }
   });
   return [...new Set(out)].sort();

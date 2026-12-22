@@ -1,4 +1,4 @@
-import type { Call } from './module';
+import type { Call, WorldDefinition } from './world-definition';
 import type { World } from './world';
 
 // A read of a relation the module does not declare, told where it is asked for (MT-25, the architectural review's
@@ -9,11 +9,11 @@ import type { World } from './world';
 export class DeclaredReads {
   static told?: (name: string) => void;
   private static loose = 0;
-  static saw(world: World, name: string): void {
+  static saw(world: World<WorldDefinition>, name: string): void {
     // A name read for its facts and its values alike (World.describe) is declared as either.
     if (this.told && !this.loose && !world.declares(name) && !world.measures(name)) { this.told(name); }
   }
-  static optional(world: World, name: string, first?: string): readonly Call[] {
+  static optional(world: World<WorldDefinition>, name: string, first?: string): readonly Call[] {
     this.loose++;
     try { return world.related(name, first); } finally { this.loose--; }
   }

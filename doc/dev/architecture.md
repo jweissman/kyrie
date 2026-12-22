@@ -85,7 +85,9 @@ along[^packages].
 
 - `World` (`packages/kyr-lang/src/world.ts`): immutable facts and measures. `apply` forks a new world that shares
   every relation's map until it writes that relation. Each write gets a globally unique **stamp** per relation name,
-  and worlds forked from one another form a **line**. Stamps are how caches tell what changed (section 5).
+  and worlds forked from one another form a **line**. Stamps are how caches tell what changed (section 5). What it is
+  of is a `WorldDefinition` (`world-definition.ts`), which a `Module` extends: the campaign's world is of a module, and
+  code that needs only the world says `World<WorldDefinition>`.
 - `CreatureStore` (`src/creature-store.ts`): bodies. Hit points, mana, conditions, slots and possessions live here,
   not in the world. The world sees them only as facts projected from the store (`src/campaign/projection.ts`,
   `CreatureFacts`). Each creature has its own version, bumped by every write to it.

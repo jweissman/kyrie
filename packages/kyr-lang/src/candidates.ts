@@ -1,4 +1,4 @@
-import type { Call, Predicate, Query, Value } from './module';
+import type { Call, Predicate, Query, Value, WorldDefinition } from './world-definition';
 import { ComputedRelations } from './computed-relations';
 import type { World } from './world';
 import { QueryIndex } from './query-index';
@@ -11,7 +11,7 @@ type Binding = Record<string, string>;
 // proposes (see Operators.bindings) without being trusted to answer it: every binding is tested in full afterwards.
 // (Mission 15's profile: an attack's opponents were every able group in the country, each then tested in turn.)
 export class Candidates {
-  static *of(world: World, p: Predicate, b: Binding): Generator<Binding> {
+  static *of(world: World<WorldDefinition>, p: Predicate, b: Binding): Generator<Binding> {
     switch (p.kind) {
       case 'and': for (const left of this.of(world, p.left, b)) { yield* this.of(world, p.right, left); } return;
       case 'or': yield* this.of(world, p.left, b); yield* this.of(world, p.right, b); return;
@@ -19,7 +19,7 @@ export class Candidates {
       default: if (!this.open(p, b) && !world.test(p, this.flat(b))) { return; } yield b;
     }
   }
-  private static *call(world: World, p: Call, b: Binding): Generator<Binding> {
+  private static *call(world: World<WorldDefinition>, p: Call, b: Binding): Generator<Binding> {
     const query = QueryIndex.of(world.module, p.name);
     if (query) { yield* this.ask(world, query, p.args.map(a => this.value(a, b)), b); return; }
     // Two parties distinct, a thing within an area: a test of what is bound, proposing nothing.
@@ -27,7 +27,7 @@ export class Candidates {
     yield* world.solve(p, b);
   }
   // A query's body, asked with the asker's arguments, and what its parameters came to given back to the asker.
-  private static *ask(world: World, query: Query, args: string[], b: Binding): Generator<Binding> {
+  private static *ask(world: World<WorldDefinition>, query: Query, args: string[], b: Binding): Generator<Binding> {
     const inner: Binding = {}, back: [string, string][] = [];
     query.parameters.forEach((parameter, i) => {
       const arg = args[i]!, local = `?${query.name}.${parameter.name}`;
