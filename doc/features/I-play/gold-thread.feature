@@ -548,3 +548,8 @@ Feature: Aims and the gold thread
       the builder of OR-10378, 28 December, not reproduced since
     Status: open (28 Dec)
     When: M22-beta r5, Game
+
+  Scenario: is never a room that would only bring about what is done already
+    Spec: test/small/aim-lead.test.ts
+    In: the aim followed and its next step
+    Test: is never a room that would only bring about what is done already
