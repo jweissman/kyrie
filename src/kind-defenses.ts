@@ -16,7 +16,8 @@ export interface KindTold {
 }
 // A blow as Effects.damage takes it: its amount and kind, what a critical added, and what its weapon carries.
 // triggers: false, its kind sets off none of the conditions it triggers (the SRD's harm: see Effect's).
-export interface Hit { amount: number; type: string; critical?: number; tags?: string[]; triggers?: false }
+export interface Hit {
+  amount: number; type: string; critical?: number; tags?: string[]; triggers?: false; least?: true }
 
 // A fighter's kind's typed defenses as a fight meets them (the SRD adaptation briefing, §3): what a blow carries to
 // them, and its kind's regeneration at the end of its turn. Its kind's fractions are summed into its modifiers with
@@ -61,13 +62,13 @@ export class KindDefenses {
   static of(fighter: Fighter): Defense[] { return FighterBody.defenses(fighter); }
   // A blow, after the attacker's bonus, through the defender's defenses: it carries its damage type, the weapon's
   // tags, and a spell's (spell, magic). Harm of a kind its regeneration cannot mend stops it at the turn's end.
-  static mitigate(target: Fighter, hit: { amount: number; bonus: number; type: string; tags?: string[] },
+  static mitigate(target: Fighter, hit: Hit & { bonus: number },
     context: EffectContext): Mitigated {
     const defenses = KindDefenses.of(target), physical = RuleConstants.physicalDamage;
     const expressions = context.expressions;
     const mitigated = Fighting.mitigate(hit.amount, hit.type, { bonus: hit.bonus, defender: Effects.modifiers(target),
       physical, defenses, tags: [hit.type, ...hit.tags ?? [], ...context.spell ? ['spell', 'magic'] : []],
-      ...expressions ? { evaluate: expressions.number.bind(expressions) } : {} });
+      ...hit.least ? { least: true } : {}, ...expressions ? { evaluate: expressions.number.bind(expressions) } : {} });
     if (mitigated.amount > 0 && Defenses.stops(defenses, hit.type, physical)) { target.unmended = hit.type; }
     return mitigated;
   }

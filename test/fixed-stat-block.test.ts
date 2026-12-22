@@ -9,6 +9,7 @@ import { CreatureSchema, type Creature } from '../src/creature';
 import { CreatureVariants, type Variation } from '../src/creature-variants';
 import { Effects } from '../src/effects';
 import { Fighting } from '../src/rules/fighting';
+import type { Modifiers } from '../src/rules/modifiers';
 import { CharacterSheets } from '../src/presentation/character-sheet';
 
 // A fixed stat block's saves and attack bonus (proof-slices.md, step 2), proved on the SRD rat, rat/cellar: made by
@@ -69,6 +70,13 @@ describe('the SRD rat, a fixed stat block', () => {
     const again = JSON.parse(JSON.stringify(rat)) as Creature;
     expect(() => CreatureSchema.validate(again, ItemCatalog.canon)).not.toThrow();
     expect(sheet(again)).toEqual(sheet(rat));
+  });
+  it('leaves a point of its bite through mail, though not through a whole immunity or a reduction', () => {
+    const bite = (defender: Modifiers, least = true) => Fighting.mitigate(1, 'piercing',
+      { bonus: 0, defender, physical: ['piercing'], least }).amount;
+    expect(bite({ resistances: { piercing: 0.1 } })).toBe(1);
+    expect([bite({ resistances: { piercing: 1 } }), bite({ damageReduction: 1 })]).toEqual([0, 0]);
+    expect(bite({ resistances: { piercing: 0.1 } }, false)).toBe(0);
   });
   it('leaves the base rat\'s unmodeled saves to its level', () => {
     const low = saves(content.createCreature(ItemCatalog.canon, 'o1', { raceId: 'rat', level: 1 }));

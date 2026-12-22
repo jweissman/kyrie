@@ -15,7 +15,7 @@ import type { Fighter } from './model';
 import type { EffectContext } from './effect-context';
 export type { EffectContext } from './effect-context';
 import { Fighting, type Combatant } from './rules/fighting'; import { Targeting } from './rules/targeting';
-import type { Dice, Modifiers } from './rules/modifiers';
+import { ModifierSet, type Dice, type Modifiers } from './rules/modifiers';
 import { KindDefenses, type Hit } from './kind-defenses';
 import { PlaceLaws } from './rules/place-laws';
 import { GatheredModifiers } from './gathered-modifiers';
@@ -68,8 +68,8 @@ export class Effects {
   static saveModifier(fighter: Fighter, kind?: string): number {
     const m = Effects.modifiers(fighter), block = kind ? FixedStatBlock.save(fighter, kind, this.scores(fighter)) : 0;
     const quality = kind ? RuleConstants.saveKinds[kind] : undefined;
-    const base = quality && ['fortitude', 'reflex', 'will'].find(name => RuleConstants.saveKinds[name] === quality);
-    const broad = base && base !== kind ? m.saves?.[base] ?? 0 : 0;
+    const base = quality && ModifierSet.broadSaves.find(name => RuleConstants.saveKinds[name] === quality);
+    const broad = base && base !== kind ? (m.saves?.[base] ?? 0) - (m.savesTwice?.[`${base}:${kind}`] ?? 0) : 0;
     return (m.saveVersusAll ?? 0) + (kind ? m.saves?.[kind] ?? 0 : 0) + broad + block;
   }
   static immune(f: Fighter, kind: string): boolean { return Effects.modifiers(f).immune?.includes(kind) ?? false; }

@@ -33,6 +33,8 @@ export interface Modifiers {
   // Concealment (the SRD's, srd-proving-cases.md case 57): the chance in a hundred that a blow which lands at its
   // holder misses after all (Blur's 20, Darkness's), thrown after the hit; of two sources, the better, never summed.
   concealment?: number;
+  // Worked out as a fighter's are gathered, never written in a catalog (ModifierSet.twice).
+  savesTwice?: Record<string, number>;
   rangedConcealment?: number;
   // A flat resistance to a kind of harm (the SRD's Resist Energy, srd-proving-cases.md case 38): that much off each
   // blow of it, after any fraction; of two sources, the better for each kind, never summed (the SRD's rule).
@@ -61,6 +63,7 @@ export class ModifierSet {
     // Orsino's reflect: the share of a blow (0.25, 0.5, 0.75) its holder sends back on whoever dealt it.
     'reflectDamagePercent'];
   static readonly dice: DiceModifier[] = ['bonusDamage', 'bonusMeleeDamage', 'bonusHealing'];
+  static readonly broadSaves = ['fortitude', 'reflex', 'will'];
   static readonly flags: FlagModifier[] = ['noActions', 'noSpellcasting', 'randomActions', 'changeAllegiance',
     'controlledActions', 'flee', 'invisible', 'seeInvisible', 'ignoreConcealment', 'rerollNaturalOnes', 'untargetable'];
   static readonly keys = [...ModifierSet.numeric, ...ModifierSet.dice, ...ModifierSet.flags, 'saves', 'attributes',
@@ -96,6 +99,19 @@ export class ModifierSet {
         out.rangedConcealment = Math.max(out.rangedConcealment ?? 0, m.rangedConcealment);
       }
       for (const [k, v] of Object.entries(m.resist ?? {})) { (out.resist ??= {})[k] = Math.max(out.resist[k] ?? 0, v); }
+    }
+    return out;
+  }
+  // What one source gives a broad save it gives by its kinds as well (Orsino's sturdy: +1 to every kind, will among
+  // them), by the broad and the kind: a save of that kind counts it once, not as both (Effects.saveModifier).
+  static twice(list: Modifiers[]): Record<string, number> {
+    const out: Record<string, number> = {};
+    for (const { saves } of list) {
+      for (const broad of ModifierSet.broadSaves.filter(b => saves?.[b])) {
+        for (const kind of Object.keys(saves!).filter(k => k !== broad)) {
+          out[`${broad}:${kind}`] = (out[`${broad}:${kind}`] ?? 0) + saves![broad]!;
+        }
+      }
     }
     return out;
   }

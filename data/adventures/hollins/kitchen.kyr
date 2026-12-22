@@ -24,9 +24,10 @@ Module hollins "Behind the Wainscot" {
   Relation toldPinmen(group).
   Discovery hasp_angry "Hasp Tallowby, Jarl of the Jars, knows the Pantry is the Lady's, and hates her for the traps her woman sets in it.".
   Discovery rats_job "Hasp Tallowby will pay three coin and honey to have the rats in the back of the Pantry killed; there are eight or nine, some as big as dogs.".
-  // A great rat, not a cave hound: since a beast strikes at the SRD's rate (FixedStatBlock.natural) two hounds took a
-  // lone first-level warrior in 9 of 16 walks, for a job the Jarl pays three coin for (5 December).
-  Species pantry_rat "a pantry rat" like great_rat temperament ambush described "A brown rat of the back pantry, fat on three hundred years of a giant's stores: as big as a terrier, yellow-toothed, red-eyed, fearless of anything its own size.".
+  // Three rats, not cave hounds or great rats: since a beast strikes at the SRD's rate (FixedStatBlock.natural) two
+  // hounds took a lone first-level warrior in 9 of 16 walks (5 December), and two great rats, the SRD's dire rat now,
+  // in 8 of 24, for a job the Jarl pays three coin for; three of the SRD's rats in none of 24, though they bite.
+  Species pantry_rat "a pantry rat" like rat temperament ambush described "A brown rat of the back pantry, fat on three hundred years of a giant's stores: as big as a terrier, yellow-toothed, red-eyed, fearless of anything its own size.".
   Relation ratted(group). Relation ratsPaid(group).
   Action cut_tails "Cut the tails off the dead rats" once at pantry_back {
     Requires ratted(party).

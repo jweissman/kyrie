@@ -23,6 +23,9 @@ export interface Mitigated {
 // kinds that are blows, and how a defense's dice are thrown.
 interface Blow {
   amount: number; bonus: number; type: string; tags?: string[]; physical: string[];
+  // A stat block's own blow, which does a point at the least (the SRD's rule): a share turned never takes that point
+  // (five rats' bites had all come to nothing on whoever wore mail), though a whole immunity or a reduction does.
+  least?: boolean;
   evaluate?: (amount: string) => number;
 }
 
@@ -75,7 +78,10 @@ export class Defenses {
       return { ...out, amount: 0, resistance: 1, guarded };
     }
     const resistance = Defenses.fraction(modifiers, blow.type, blow.physical);
-    if (resistance > 0) { damage = Math.floor(damage * (1 - Math.min(1, resistance))); }
+    if (resistance > 0) {
+      const least = blow.least && damage > 0 && resistance < 1 ? 1 : 0;
+      damage = Math.max(least, Math.floor(damage * (1 - Math.min(1, resistance))));
+    }
     else if (resistance < 0) { damage = Math.floor(damage * (1 + Math.abs(resistance))); }
     const flat = Math.max(0, ...[...defenses, ...Defenses.flat(modifiers.resist)].filter(d => d.kind === 'resistance' && d.mode === 'flat'
       && Defenses.selects(d.to, blow.type, blow.physical))

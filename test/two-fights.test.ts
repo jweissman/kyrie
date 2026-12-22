@@ -44,7 +44,9 @@ describe('two fights in one', () => {
     expect(lines.some(l => l.toLowerCase().includes(keeper.replace(/s$/, '').toLowerCase()))).toBe(true);
     // Each fight's end told once, the rats' and then the keepers' (OR-8701: the second's had been dropped as said).
     // Each in its own words, over whom it was won (FightEnd: the fight's own end, never the other's).
-    expect(lines.filter(l => /^The fight is won/.test(l))).toEqual(['The fight is won over the rats without a wound.',
+    // Whether the rats left a wound is the dice's: they bite at the SRD's +4.
+    expect(lines.filter(l => /^The fight is won/.test(l))).toEqual([
+      expect.stringMatching(/^The fight is won over the rats( without a wound)?\.$/) as unknown as string,
       'The fight is won over the nimble hollow-stalker and the rest.']);
   }, 60000);
   // The account after a fight tells how it turned out: who fell and how it ended, never the blows, which its own page

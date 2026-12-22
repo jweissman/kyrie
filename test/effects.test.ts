@@ -334,3 +334,13 @@ describe('SRD Mass Heal', () => {
     }
   });
 });
+describe('a broad save and its kinds', () => {
+  it('counts what one source gives to will and to fear once in a save against fear', () => {
+    const plain = new Content('sturdy').character('warrior', 'w', 'fighters');
+    const sturdy = { ...plain, traits: [...plain.traits ?? [], 'sturdy'] };
+    const calm = { ...plain, statuses: [{ id: 'calm', remaining: 3 }] };
+    const more = (f: typeof plain, kind: string) => Effects.saveModifier(f, kind) - Effects.saveModifier(plain, kind);
+    expect(['will', 'fear', 'charm', 'poison'].map(kind => more(sturdy, kind))).toEqual([1, 1, 1, 1]);
+    expect(['will', 'fear', 'poison'].map(kind => more(calm, kind))).toEqual([2, 2, 0]);
+  });
+});

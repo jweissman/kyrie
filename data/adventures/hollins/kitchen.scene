@@ -131,7 +131,7 @@ SITUATION back-scene at pantry_back
 *The back of the Pantry is dark: sacks gnawed open and bled out into dunes of meal, crocks with their lids off, and the droppings of rats everywhere, each the size of a plum stone, which for a rat is what they are. The honey-crocks the Jarmen live by stand along the back wall, and something has been at the nearest one.*
 ---
 PERSON rats: rats, at pantry_back
-Role "brown, as big as terriers, with eyes red in the dark". Species pantry_rat. Level 1. Numbers 2.
+Role "brown, as big as terriers, with eyes red in the dark". Species pantry_rat. Level 1. Numbers 3.
 Pronouns they. Temperament ambush. Lair pantry_back.
 ---
 EVENT rats_cleared when (dead(rats) or routed(rats)) and not ratted(party)
