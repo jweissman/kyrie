@@ -1,0 +1,73 @@
+// What a generated element says of the world, as plain data: places, ways, sights, people and what they answer, and
+// the small story staged on it. Nothing here is of the language or its parser (it imports nothing): the author's Kyr
+// is read into these, and these made into a country's module, in one place (ElementLowering), so that what they are
+// made into can change and they stay.
+// Where a value differs from element to element, a declaration has a typed hole: "{e}_scene" and "the {water}" in its
+// strings, { hole: "x" } for a number.
+//   id      a name of a thing: alone, or part of a name ({e}, {e}_scene); never in words
+//   word    a word of the catalog's (an ancestry), or he or she: alone, or in words
+//   number  a whole number: alone, or in words
+//   text    words: only in a string
+export type HoleType = 'id' | 'word' | 'number' | 'text';
+export type Holes = Readonly<Record<string, HoleType>>;
+export type Values = Readonly<Record<string, string | number>>;
+export type Numeral = number | { hole: string };
+// What an element is to what names it.
+export type Being = 'place' | 'person';
+
+// A place under the sky, within a stretch of country, where it stands on the land.
+export interface PlaceDeclared { is: 'place'; id: string; name: string; within: string; at: [Numeral, Numeral] }
+// A path between two places, walked in so many minutes.
+export interface WayDeclared { is: 'way'; id: string; name: string; between: [string, string]; minutes: Numeral }
+// What is seen at a place whenever it is looked at: a fixture of it, or a feature.
+export interface SightDeclared { is: 'sight'; id: string; place: string; as: string; text: string }
+// Somebody peaceable who lives at a place.
+export interface PersonDeclared { is: 'person'; id: string; name: string; at: string; role: string; folk: string;
+  background: string; pronouns: string; manner: string }
+// What somebody is asked, once, and answers.
+export interface AnswerDeclared { is: 'answer'; id: string; of: string; asked: string; says: string }
+// A situation of the library staged at a place, each of its other roles bound to one of the elements.
+export interface StagingDeclared { is: 'staging'; id: string; title: string; situation: string; at: string;
+  roles: Readonly<Record<string, string>> }
+export type ElementDeclaration = PlaceDeclared | WayDeclared | SightDeclared | PersonDeclared | AnswerDeclared
+  | StagingDeclared;
+
+// A line of a template as it is written, where it is in its file, whose it is ("a hut") and the holes it may have.
+export interface HoledLine { line: number; text: string; of: string; holes: Holes }
+// A hole where a line has it; alone, where it is a whole name and not a part of one.
+export interface Hole { name: string; type: HoleType; line: number; alone: boolean }
+// A declaration as its author wrote it: the line it begins on, what it says, and its own lines and their holes.
+export interface Written { line: number; says: ElementDeclaration; lines: readonly HoledLine[]; holes: readonly Hole[] }
+
+// What an element may grow: a kind, and how often of a hundred.
+export interface Spawn { kind: string; odds: number; line: number }
+// One option of a kind of element: how often it is drawn beside the others, what it declares, what it grows, how often
+// of a hundred it has a story, what the map shows it as and what of it is seen from afar. is: what it is, where it
+// declares itself.
+export interface ElementOption { kind: string; name: string; weight: number; line: number; declares: Written[];
+  spawns: Spawn[]; storied: number; sign?: string; afar?: string; is?: Being }
+// A small story elements of a kind may have: one staging, bound to the element.
+export interface ElementStory { kind: string; name: string; line: number; declares: Written[] }
+
+export class ElementDeclarations {
+  // A declaration with its holes filled for one element.
+  static filled(w: Written, values: Values): ElementDeclaration {
+    return this.put(w.says, values, new Set(w.holes.map(h => h.name))) as ElementDeclaration;
+  }
+  private static put(v: unknown, values: Values, holes: ReadonlySet<string>): unknown {
+    if (typeof v === 'string') {
+      return v.includes('{') ? v.replace(/\{(\w+)\}/g, (whole, name: string) =>
+        holes.has(name) ? this.value(values, name) : whole) : v;
+    }
+    if (Array.isArray(v)) { return v.map(x => this.put(x, values, holes)); }
+    if (!v || typeof v !== 'object') { return v; }
+    if ('hole' in v) { return Number(this.value(values, v.hole as string)); }
+    return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, this.put(x, values, holes)]));
+  }
+  static value(values: Values, name: string): string {
+    const v = values[name];
+    if (v === undefined || /[{}\n]/.test(String(v))) { throw new Error(`{${name}} is given ${v ?? 'nothing'}`); }
+    return String(v);
+  }
+  static fault(file: string, line: number, message: string): Error { return new Error(`${file}:${line}: ${message}`); }
+}

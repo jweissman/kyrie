@@ -1505,6 +1505,7 @@
     "test/small/during.test.ts": 1607,
     "test/small/eased-try-fresh.test.ts": 1700,
     "test/small/effect-in-place.test.ts": 655,
+    "test/small/element-template.test.ts": 1600,
     "test/small/empty-seat-placed.test.ts": 2549,
     "test/small/empty-words.test.ts": 93,
     "test/small/encyclopedia-coin.test.ts": 1706,

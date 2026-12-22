@@ -21,10 +21,12 @@ export class WrittenKyr {
     if (!kept) { kept = new WrittenKyr(written, vocabulary.fork()); cache.values.set(written, kept); }
     return kept;
   }
+  // What a module's lines are read after, where only its lines are written.
+  static head(id: string, name: string): string { return `Module ${id} "${name}" {`; }
   readonly module: Module;
   private constructor(written: string[], vocabulary: VocabularyContext) {
     // What it declared as values (ModuleSource) declared so, as in its region's file.
-    const id = 'written', name = 'what a generator wrote', head = `Module ${id} "${name}" {`;
+    const id = 'written', name = 'what a generator wrote', head = WrittenKyr.head(id, name);
     const { text, source } = ModuleSource.parted(id, written, head.length + 1);
     const unit = { id, name, text: [head, ...text, '}'].join('\n') };
     // Goal false is the module default. Keep line offsets even for a work made entirely of values.

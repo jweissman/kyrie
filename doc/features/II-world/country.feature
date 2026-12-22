@@ -442,6 +442,11 @@ Feature: Countries and regions
     In: what a country's lakes grow
     Test: is drawn by each element's own id: a kind, an option or a lake added moves nothing else
 
+  Scenario: What an author writes wrong in the lakes' chain is refused at its own line, before a world is drawn (OR-10460)
+    Spec: test/small/element-template.test.ts
+    In: a chain of elements read as data
+    Test: refuses a story's role that is not its situation's, is unbound, or is bound to another kind of thing
+
   Scenario: Every hut by a lake is a place of the land: reached from the nearest town, and on the map as itself (OR-10375)
     Spec: test/lake-elements.test.ts
     In: what a country's lakes grow

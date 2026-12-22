@@ -41,9 +41,9 @@ class Wild {
   static first(story: string): { seed: string; fisher: string; cell: number; name: string } {
     for (const seed of this.seeds) {
       const region = WorldAssembler.region(seed, [0, 0]);
-      const [fisher] = [...RegionElements.stories(region)].find(([, s]) => s.option === story) ?? [];
+      const [fisher] = [...RegionElements.stories(region)].find(([, s]) => s.name === story) ?? [];
       const at = RegionElements.of(region).find(e => e.id === fisher);
-      if (fisher && at) { return { seed, fisher, cell: at.cell, name: at.parent!.id }; }
+      if (fisher && at) { return { seed, fisher, cell: at.cell, name: `${at.values.hut}` }; }
     }
     throw new Error(`No country of the pool has the ${story}`);
   }
