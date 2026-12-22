@@ -561,3 +561,28 @@ Feature: Spellcasting
     How: the light and sonic families' method: a design document, a first slice, a start perk, a secret school, a
       prestige conjunction; families a dimension beside the school (OR-9692)
     When: M22-gamma, Game
+
+  @OR-10410 @P2 @requirement
+  Scenario: An effect's power is rated by what it does to the odds of winning
+    Wanted: Each condition and spell effect rated by an even fight between twins, one carrying it, over enough seeds to
+      bound it: its change in log-odds of winning, by level and calling, and by rounds it lasts. A spell's rating the sum
+      of its effects', read against the whole spell's own; where the two part, the effects feed each other and the spell
+      is said to. Spells of a level ranked, and those past a band of their level's median listed: an instrument that
+      reports, never a gate | the owner, 28 December (asks/2026-12-28-balance-and-sprints.md)
+    How: a first trial, 80 fights a case, first-level twins with no abilities, so small differences are noise. Cleric:
+      strength +0.35, heroism +0.35, endurance +1.18, insight +1.23, sum 3.1, together 2.9. Warrior: sum 1.1, together
+      2.2, not additive or too few fights. scripts/srd-value-sim.ts (the SRD branch) is the harness to turn to it
+    Status: open (28 Dec)
+    When: gamma, Instruments
+
+  @OR-10411 @P2 @defect
+  Scenario: Divine Power does what the SRD's does
+    Wanted: The SRD's (Clr 4, War 4): a fighter's base attack for the caster's level, +6 to Strength, one temporary hit
+      point a caster level, a round a level. Ours lays on four of the greatest conditions at once for three rounds:
+      Giant's Strength (the +6, and 1d3), Mammoth's Endurance (+6 to Constitution and forty temporary hit points, where
+      a seventh-level cleric's would be seven), Heroism, and Archmage's Insight (+3 to every roll, +5 to saves), the
+      last two no part of it | the owner, 28 December: "seems lopsided to me"
+    How: measured: a first-level cleric under it wins 94 in 100 even fights, from 46. The SRD figures are from memory:
+      check the source text before the change. Its cost and level stay as they are
+    Status: open (28 Dec)
+    When: M22-beta r5, Game

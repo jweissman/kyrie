@@ -1744,6 +1744,11 @@ Source: asks/2026-12-28-overnight-helpers.md. Rows: OR-10373, OR-10374, OR-10361
 A failed run and its immediate fixes are "an expensive loop and we also need to focus on arch/perf/content things that will actually resolve the issues they're facing in a less superficial way". Work is chosen by the structural causes the failed runs share; a round is run again to confirm a cause gone. (Sharpens DR-331 and DR-340)
 Source: asks/2026-12-28-structure-over-cold-play.md. Capability: VI-platform/testing.feature.
 
+### DR-354 · Power rated by the odds of winning; the sprints again · 2026-12-28 · active
+
+"judge power by sum of spell effect contribution to likely-victory points": an effect's rating is what it does to the odds of winning an even fight, in log-odds, summed and checked against the whole; the SRD first where a spell departs from it. And "get back to using the sprint system": a week, a fixed list of rows, a close-out, counted by `scripts/support status`. "Land whatever goes green."
+Source: asks/2026-12-28-balance-and-sprints.md. Capability: I-play/spellcasting.feature. Rows: OR-10410, OR-10411.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
