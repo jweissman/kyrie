@@ -16,7 +16,6 @@ export class EngineWordFamilies {
       + 'the delivery of a response (OR-5203)' },
     'row-by-label': { class: 'semantic', why: 'SceneModel decides whether to keep the addressee in a short '
       + 'label by matching the words of the choice.' },
-    'act-by-spelling': { class: 'semantic', why: 'an act\'s kind read from its command: wants its schema (does)' },
     'said-by-words': { class: 'semantic', why: 'a line told or left out by the words of another, or by its own: wants '
       + 'what the line is of carried with it (OR-5203)' },
     'name-in-words': { class: 'semantic', why: 'whether words name someone, by a name found in them (Acquainted, '
@@ -187,11 +186,7 @@ export class EngineWordFamilies {
     ['src/session/checkpoint-store.ts', /test\(name\)/, 'typed-in'],
     ['src/session/journey.ts', /re\.test|who\.test|what\.test|pattern\.test/, 'script-steps'],
     ['src/session/journey.ts', /this\.named/, 'world-query'],
-    ['src/session/journey.ts', /Wait an hour/, 'row-by-label'],
     ['src/session/journey.ts', /Journey\.called/, 'typed-in'],
-    ['src/session/play-transcript.ts', /: set down /, 'said-by-words'],
-    ['src/session/play-transcript.ts', / › /, 'row-by-label'],
-    ['src/session/travel.ts', /\^attack/, 'act-by-spelling'],
     ['src/session/travel.ts', /exec\(said\)/, 'shaping'],
     ['src/process/acts.ts', /ModuleWriter\.call/, 'world-query'],
     ['src/process/process-records.ts', /startsWith\(own\)/, 'kind-by-name'],

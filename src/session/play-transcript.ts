@@ -23,7 +23,6 @@ export class PlayTranscript {
     // Fallen on: what was seen and said as it happened comes before how the fight went.
     const ambush = event.prelude ? [...(event.prelude.perceptions ?? []).filter(p => p.kind === 'event').map(p => p.text),
       event.prelude.response ?? ''] : [];
-    // "Bran: set down a sack of bell-teeth." is how an item leaves a hand; the action says how it went.
     // What the voice tables told of it (a greeting, someone joining) is the story's as it was the page's.
     const voiced = (event.voiced ?? []).filter(v => !Voice.apart(v.kind)).map(v => v.text);
     // How a fight ended is told after its blows, as the fight's page told it: the Story had "The fight is won." before
@@ -31,8 +30,7 @@ export class PlayTranscript {
     const result = plain && f.fallback === 'arrival' ? [] : [f.result], first = f.ended ? [] : result, last = f.ended ? result : [];
     // Each line as it was made (what it gained goes with it: Narration.gain), the same words once.
     const lines: Tidied[] = [...[...ambush, ...first, ...voiced].map(PlayTranscript.as),
-      ...f.immediate.map(l => ({ ...l, text: l.witnessed ?? l.text }))
-        .filter(l => !/^[^:]+: set down /.test(l.text)),
+      ...f.immediate.map(l => ({ ...l, text: l.witnessed ?? l.text })),
       // The fight's end as told, with who of the company it left down (LineMoments: down; OR-5203).
       // Of several fights, the last's (bout): each fight's end is its own, though its words are another's (OR-8701).
       ...last.map(text => ({ text, concluded: true as const, ...f.downed ? { down: f.downed } : {},
@@ -41,7 +39,7 @@ export class PlayTranscript {
     const told = Narration.tidy(lines.filter((l, i) => l.text
       && lines.findIndex(o => o.text === l.text && o.bout === l.bout) === i),
       fight ? event.combat.filter(e => e.type === 'action').length : 0);
-    const said = told.join(' '), echo = c.named || c.said.includes(' › ') ? f.attempt : c.said;
+    const said = told.join(' '), echo = c.named ? f.attempt : c.said;
     const notes = [...f.resources.map(r => Narrator.resource(r)),
       ...f.discoveries.filter(d => !said.includes(d)).map(d => `◆ In the journal: ${Narrator.gist(d)}`)];
     return { id: c.id, at: f.time.split(' · ').at(-1)!, elapsed: c.elapsed, place: c.place, placeName: c.placeName,

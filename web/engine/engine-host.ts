@@ -237,7 +237,7 @@ export class EngineHost {
       const { feedback, moved } = telling;
       this.log.push(telling.entry({ ...context, id: this.next() }));
       // A choice made from an opened list is echoed as the action it was ("You buy a torch for Bran").
-      const said = context.named || context.said.includes(' › ') ? feedback.attempt : context.said;
+      const said = context.named ? feedback.attempt : context.said;
       // What the fight opened on as it began, not read again after it, which took what a rule said as it ended for it
       // (OR-6402: the robbers' running, untold).
       // A fought act told after its fight: what the fight opened on is not told again (GR-05).

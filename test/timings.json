@@ -2646,6 +2646,7 @@
     "test/first-town-grounds.test.ts": 144886,
     "test/focus-parity.test.ts": 22125,
     "data/adventures/gosses-company/specs": 5611,
-    "test/small/health-tracks.test.ts": 900
+    "test/small/health-tracks.test.ts": 900,
+    "test/small/reworded.test.ts": 2800
   }
 }

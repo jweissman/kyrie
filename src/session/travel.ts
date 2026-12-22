@@ -197,7 +197,7 @@ export class Travel {
   // Those who could be fought here: the attack rows alone, not the whole frame.
   private static readonly fights: ReadonlySet<string> = new Set(['attack']);
   private static groups(campaign: Campaign): string[] {
-    return PlayerFrame.only(campaign, this.fights).filter(c => /^attack\(/.test(c.choice.id))
+    return PlayerFrame.only(campaign, this.fights).filter(c => c.action.schema === 'attack')
       .map(c => c.action.bindings?.opponent ?? '');
   }
   private static hostile(campaign: Campaign, g: string): boolean {

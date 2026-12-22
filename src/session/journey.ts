@@ -24,7 +24,8 @@ import { JourneyScreens } from './journey-screens';
 // A choice that cannot be undone says so (grave): the page asks before it does it, and a journey says it was asked.
 // A row laid out of a group since a step was written to it (PB-29) is found by the path it had there too (was: "Look at
 // the third tread › Prod it with the pole"), read from its id, whose keys are that path (as ChoiceIds.bare reads them).
-export interface Offered { label: string; full: string; command: string; act?: string; grave?: string; was?: string }
+export interface Offered { label: string; full: string; command: string; act?: string; does?: string; grave?: string;
+  was?: string }
 // One step taken: what was asked, the choice it took, what came back (told: the event's perceptions and response, the
 // action's Result and what rules said, as the module wrote them), and what the page told of it (page: the narrator's
 // lines, set as a book is, its quotes curled). JOURNEY_TRACE=1 prints each step as the page told it.
@@ -385,7 +386,7 @@ export class Journey {
       // (OR-163).
       const c = pick ?? this.find('^Wait an hour') ?? this.choices().find(x => x.command === 'wait');
       if (!c) { throw Journey.unoffered(`Nothing to wait by at watch ${this.watch()}`); }
-      hour = /^Wait an hour/.test(c.label) ? c : undefined;
+      hour = c.does === 'wait_hour' ? c : undefined;
       told += await this.offer({ command: c.command, label: c.label, act: c.act });
     }
     return told;
