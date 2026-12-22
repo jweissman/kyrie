@@ -1729,6 +1729,11 @@ Source: asks/2026-12-28-r5-builder-brief.md. Rows: OR-10361.
 "why don't you start a few work streams and see about making progress in the foreground on derisking upcoming work?" The review passed on, adopted: the problem is "boundary-completion"; a command gets "a stable ordinal independent of `history.length`", its result finalized and "append[ed] once"; "do not postpone the public player contract until after the undertaking" (proved on Tiny and a canonless scenario); the undertaking's state stays world facts, lifted from the semantic records; OR-10361 landed "as an explicit generation-version transition", its moved seeds inspected, "rather than mass re-pinning"; the first chain read for start, heap, reachability, map and painting. Streams beside the one builder derisk and land nothing (DR-343 stands).
 Source: asks/2026-12-28-arch-review-streams.md (the owner's words, and an external review adopted). Rows: OR-10361, OR-8743, OR-10210.
 
+### DR-351 · A spec that weighs the fast gates moves to CI's lane; quarantine is for flaky specs · 2026-12-28 · active
+
+"a single test was like 90% of the weight of `check:fast`, we should exclude/quarantine it if you think that's the right move -- casting-audit." The builder's call: a slow, deterministic spec is moved out of test/small to CI's lane with its kept time measured (test/casting-audit: about 15 s with the parse cache cold, 0.65 s warm, kept at a warm 92 ms), never quarantined; quarantine stays for flaky specs with a replacement. And "integrate `agent/srd-breadth-20261220` if you have bandwidth": landed through the gate on its own green full lane.
+Source: asks/2026-12-28-srd-breadth-casting-audit.md.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { CastingAudit } from '../../scripts/casting-audit';
+import { CastingAudit } from '../scripts/casting-audit';
 
 // The casting-fiction invariant, held at what it is today (the owner, 15 November: every authored action that changes
 // the world by magic resolves through a named ability, item, ritual, environmental mechanism or canonical technique;

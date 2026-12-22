@@ -116,7 +116,7 @@ export class Features {
       proof: ['test/opening-browser.test.ts'], gap: 'the opening teaches by doing; no contextual hints later' },
     // 6. Technical and content pipeline
     { id: 'data', section: 6, name: 'Data-driven content', priority: 'P0', claim: 'present',
-      proof: ['test/small/casting-audit.test.ts'] },
+      proof: ['test/casting-audit.test.ts'] },
     { id: 'hooks', section: 6, name: 'Scripting hooks', priority: 'P0', claim: 'present',
       proof: ['test/small/landholder.test.ts'] },
     { id: 'versioning', section: 6, name: 'Save versioning', priority: 'P0', claim: 'present',

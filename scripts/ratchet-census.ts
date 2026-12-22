@@ -18,7 +18,7 @@ export class RatchetCensus {
     { file: 'test/small/text-inference-ratchet.test.ts', at: /d\.length\)\.toBeLessThanOrEqual\((\d+)\)/, what: 'the page\'s reads of id spellings' },
     { file: 'test/small/scene-fences.test.ts', at: /const kept = (\d+);/, what: 'Kyr fences allowed in scene scripts' },
     { file: 'test/small/start-crossings.test.ts', at: /const open = (\d+);/, what: 'the start\'s crossings still open (who comes)' },
-    { file: 'test/small/casting-audit.test.ts', at: /'bare'\)\.length\)\.toBeLessThanOrEqual\((\d+)\)/, what: 'consequential acts with no named means' },
+    { file: 'test/casting-audit.test.ts', at: /'bare'\)\.length\)\.toBeLessThanOrEqual\((\d+)\)/, what: 'consequential acts with no named means' },
     { file: 'test/small/kyr-coverage.test.ts', at: /const hostOnly = (\d+);/, what: 'Kyr fields the host alone executes' },
     { file: 'test/small/map-draws-knowledge.test.ts', at: /chart-model\.ts'\] \?\? \{\} \}\)\)\.toBeLessThanOrEqual\((\d+)\)/, what: 'the chart\'s world reads' },
     { file: 'test/small/map-draws-knowledge.test.ts', at: /itinerary\.ts'\] \?\? \{\} \}\)\)\.toBeLessThanOrEqual\((\d+)\)/, what: 'the itineraries\' world reads' }];
