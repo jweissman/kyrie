@@ -47,6 +47,25 @@ class Wild {
     }
     throw new Error(`No country of the pool has the ${story}`);
   }
+  // Come to from the open country by the lake, asked, and helped, in the first country to have the story.
+  static async helped(story: string): Promise<void> {
+    const { seed, fisher, cell, name: hut } = Wild.first(story), play = Wild.plays[story]!;
+    const w = await WorldAssembler.assemble(seed, NodeBundleSource.shared, { origin: 'wanderer' });
+    const s = await PlaySession.start(w.path, seed, w.source), t = Journey.of(s, true);
+    GeneratedWorld.put(s, RegionTracts.id(cell));
+    await t.play('Wait a while', 'the lakeside of', 'the fishing-hut');
+    expect(s.campaign.world.one('at', 'party')).toBe(`region__${hut}`);
+    // Painted out of doors, by a painting its sky does not deny; and on the map as itself.
+    const screen = ScreenModel.build(s.campaign);
+    expect(Scenery.indoor(screen)).toBe(false);
+    expect(PaintedSky.judge(screen).fault).toBeUndefined();
+    expect(screen.region!.land!.marks.find(m => m.id === `region__${hut}`)).toMatchObject({ sign: 'camp', state: 'visited' });
+    // Asked by name, of the life there and of what is the matter.
+    const who = s.campaign.module.entities.find(e => e.id === `region__${fisher}`)!.name.split(',')[0]!;
+    await t.play(`Talk to ${who}`, `Ask ${who} about living out here`);
+    await t.play(...play.acts.map(a => a.replace('{who}', who)));
+    expect(`${t.latest} ${t.seen()}`).toMatch(play.after);
+  }
   // kite, or thorn where a cache is wanted: jade's assembled country no longer draws one (7 November), nor kite's
   // since the adventure branch's integration (12 November).
   static async start(seed = 'kite'): Promise<{ s: PlaySession; region: Region; meetings: Meeting[] }> {
@@ -159,22 +178,7 @@ describe('the open country\'s meetings', () => {
 // each story, the first of a pool of seeds to have it; walked to from the open country by the lake, asked about, played
 // to its end where it is found, and seen after.
 describe('somebody living by a lake', () => {
-  it.each(Object.keys(Wild.plays))('is come to, asked, and helped: the %s', async story => {
-    const { seed, fisher, cell, name: hut } = Wild.first(story), play = Wild.plays[story]!;
-    const w = await WorldAssembler.assemble(seed, NodeBundleSource.shared, { origin: 'wanderer' });
-    const s = await PlaySession.start(w.path, seed, w.source), t = Journey.of(s, true);
-    GeneratedWorld.put(s, RegionTracts.id(cell));
-    await t.play('Wait a while', 'the lakeside of', 'the fishing-hut');
-    expect(s.campaign.world.one('at', 'party')).toBe(`region__${hut}`);
-    // Painted out of doors, by a painting its sky does not deny; and on the map as itself.
-    const screen = ScreenModel.build(s.campaign);
-    expect(Scenery.indoor(screen)).toBe(false);
-    expect(PaintedSky.judge(screen).fault).toBeUndefined();
-    expect(screen.region!.land!.marks.find(m => m.id === `region__${hut}`)).toMatchObject({ sign: 'camp', state: 'visited' });
-    // Asked by name, of the life there and of what is the matter.
-    const who = s.campaign.module.entities.find(e => e.id === `region__${fisher}`)!.name.split(',')[0]!;
-    await t.play(`Talk to ${who}`, `Ask ${who} about living out here`);
-    await t.play(...play.acts.map(a => a.replace('{who}', who)));
-    expect(`${t.latest} ${t.seen()}`).toMatch(play.after);
-  }, 30000);
+  it('is come to, asked, and helped: the lamp', () => Wild.helped('lamp'), 30000);
+  it('is come to, asked, and helped: the bell', () => Wild.helped('bell'), 30000);
+  it('is come to, asked, and helped: the lines', () => Wild.helped('lines'), 30000);
 });
