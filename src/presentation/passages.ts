@@ -1,7 +1,7 @@
 import { Spatial, type Entity, type Module, type World, EntityIndex } from 'kyr-lang';
 import type { SpatialScene } from './player-view';
 import type { Act, ExitRow, Passage, PlaceRef, Transition } from './screen-types';
-import { PassageModel } from './passage-model';
+import { Ways } from '../process';
 import { ModuleCanon } from '../campaign/module-canon';
 import { Depth } from './depth';
 import { HexBoundary } from '../hex-boundary';
@@ -123,13 +123,13 @@ export class Passages {
   private inside(id: string, enclosure: string): boolean {
     return Spatial.ancestry(this.entities, id).some(e => e.id === enclosure);
   }
-  // The ways the company knows from here, as the passages are (see PassageModel), and the exits a spatial scene
+  // The ways the company knows from here, as the passages are (see Ways), and the exits a spatial scene
   // offers. The relations ways were written with before passages (route, footway, gate, hazardPassage,
   // climbingPassage, informedPassage) are no module's any longer, and are not read (Mission 17, the architecture
   // review's H3: what the engine reads by name is its contract with the rules).
   private known(here: string, spatial?: SpatialScene): Known[] {
     const rows: Known[] = [];
-    for (const w of new PassageModel(this.world, this.actor, this.entities).ways(here)) {
+    for (const w of new Ways(this.world, this.actor, this.entities).ways(here)) {
       const passage: Passage = w.status === 'guarded' ? 'guarded' : w.status === 'hazard' ? 'hazard'
         : w.status === 'needs' ? 'climb' : w.status === 'blocked' ? 'door' : 'open';
       rows.push({ destination: w.to, passage, way: w.name, ...(w.via ? { via: w.via } : {}),
@@ -195,7 +195,7 @@ export class Passages {
       ...several ? { several } : {},
       ...k.oneWay ? { oneWay: true } : {}, ...k.unmarked && !visited.has(k.destination) ? { unmarked: true } : {},
       ...k.keyed ? { keyed: true } : {},
-      ...PassageModel.lurking(this.world, this.actor, here, k.destination) ? { lurks: true } : {},
+      ...Ways.lurking(this.world, this.actor, here, k.destination) ? { lurks: true } : {},
       visited: visited.has(k.destination), acts };
   }
   // Whether a way goes from the hex of the country the company stands in to another (see HexBoundary): the map's to

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { PlaySession } from '../../src/session/play-session';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { ScreenModel } from '../../src/ui/screen-model';
-import { PassageModel } from '../../src/presentation/passage-model';
+import { Ways } from '../../src/process';
 import { KnownWays } from '../../src/presentation/known-ways';
 import { ObservationText, ModuleWriter, WorldReads, type Change } from 'kyr-lang';
 import type { Campaign } from '../../src/campaign/campaign';
@@ -18,7 +18,7 @@ class Ford {
       .campaign;
   }
   static ways(c: Campaign, from: string) {
-    return new PassageModel(c.world, c.playerActor!, ObservationText.presented(c.world)).ways(from);
+    return new Ways(c.world, c.playerActor!, ObservationText.presented(c.world)).ways(from);
   }
   // How the screen has the way to the copse.
   static lane(c: Campaign) {

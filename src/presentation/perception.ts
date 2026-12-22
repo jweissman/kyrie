@@ -4,7 +4,7 @@ import type { Screen } from './screen-types';
 import type { Aspect, Sensed } from './glance-types';
 import { AtlasRead } from './atlas-read';
 import { Companions } from './companions';
-import { PassageModel } from './passage-model';
+import { Ways } from '../process';
 import { CompanySenses } from './company-senses';
 
 // What a company perceives beyond where it stands, apart from what it can do here (the owner, 11 November: perception
@@ -32,11 +32,11 @@ export class Perception {
     // Where each who could join stands: a few lookups, not every fact of where everyone is.
     const at = CompanySenses.standing(campaign, who);
     if (!at.size) { return []; }
-    // The ways on from each place, as the company would find them (PassageModel), read only where the reach goes past
+    // The ways on from each place, as the company would find them (Ways), read only where the reach goes past
     // the next place: a shut door, a guarded way or one that wants a skill is not seen past, as the first step's is
     // not (a Gregarious company had perceived someone three places off through a padlocked shed door: the atlas
     // characterized).
-    const ways = range > 1 ? CompanySenses.passages(campaign, PassageModel) : undefined;
+    const ways = range > 1 ? CompanySenses.passages(campaign, Ways) : undefined;
     const out: Sensed[] = [];
     for (const to of new Set(screen.exits.filter(e => !e.blocked).map(e => e.destination.id))) {
       const near = this.nearest(to, { ways, here: screen.place.id, range, at });
@@ -46,7 +46,7 @@ export class Perception {
   }
   // How many places off the nearest place along a way holds one, counting the way's own end as one, and the first
   // one there; none past reach.
-  private static nearest(first: string, { ways, here, range, at }: { ways?: PassageModel; here: string;
+  private static nearest(first: string, { ways, here, range, at }: { ways?: Ways; here: string;
     range: number; at: Map<string, string[]> }): { far: number; who?: string } | undefined {
     const seen = new Set([here, first]);
     for (let frontier = [first], far = 1; frontier.length && far <= range; far++) {

@@ -2,7 +2,7 @@ import { PresentationResources } from '../ports/presentation-resources';
 import { Spatial, EntityIndex, WorldMemo, ObservationText, type Entity, type LandChart, type World } from 'kyr-lang';
 import { WaysInto } from './ways-into';
 import { ActionTime } from '../campaign/action-time';
-import { PassageModel, type WayInfo } from './passage-model';
+import { Ways, type WayInfo } from '../process';
 import { KnownCountry } from './known-country';
 import { LandModel, type Surveys } from './land-model';
 import type { Chart, RegionChart } from './screen-types';
@@ -43,10 +43,10 @@ export class ChartModel {
   // roam: for planning a journey toward a place seen, the whole open country, walked or not (the map's land is never
   // made known by it: see LandModel).
   // stands: where the asker has read them, the country the company stands in, whose open country it may go across (see
-  // across), and whether it is in the dark there, as the ways tell what bars them (see PassageModel).
+  // across), and whether it is in the dark there, as the ways tell what bars them (see Ways).
   // Read here where the asker has not, before the ways are read, so that the chart's and every other asker's are one.
   ways(visited: Set<string>, roam = false,
-    stands: { home?: string; dark?: boolean } = { home: this.home(), dark: PassageModel.dark(this.world, this.actor) }):
+    stands: { home?: string; dark?: boolean } = { home: this.home(), dark: Ways.dark(this.world, this.actor) }):
     WayInfo[] {
     const { home, dark } = stands;
     // Read once for a state of the world, whoever asks: the routes (Itineraries.graph) and the plan (build) had each
@@ -91,8 +91,8 @@ export class ChartModel {
   private static at(world: World, at: WaysAt): ChartModel {
     return new ChartModel(world, at.actor, ObservationText.presented(world));
   }
-  private static passages(world: World, at: WaysAt): PassageModel {
-    return new PassageModel(world, at.actor, ObservationText.presented(world), at.dark);
+  private static passages(world: World, at: WaysAt): Ways {
+    return new Ways(world, at.actor, ObservationText.presented(world), at.dark);
   }
   // The known ways (as read, below), each part asked of its node, and each by the places it turns on alone: the ways
   // told by those under the ground the company has been (see toldWays), the ways across the open country by the
@@ -116,7 +116,7 @@ export class ChartModel {
   private home(): string | undefined { return this.regionOf(this.world.one('at', this.actor)); }
   private static readonly read = new WorldMemo<WayInfo[]>();
   private read(visited: Set<string>, at: { roam: boolean; home?: string; dark?: boolean }): WayInfo[] {
-    const model = new PassageModel(this.world, this.actor, this.entities, at.dark);
+    const model = new Ways(this.world, this.actor, this.entities, at.dark);
     const seen = [...[...visited].flatMap(from => model.ways(from)), ...this.toldWays(model, visited),
       ...this.kind(model, ChartModel.roads), ...this.across(model, visited, at)];
     if (!this.country.wayfinding) { return seen; }
@@ -128,7 +128,7 @@ export class ChartModel {
   // things, and only the two march-stones could be set out for (M16).
   // Not from under the ground where the company has not been: a crawl from a cave beside a town into a barrow told of
   // is no way the company knows of, and the journey had gone by it (AR-21's one way-finder, test/small/one-way-finder).
-  private toldWays(model: PassageModel, visited: Set<string>): WayInfo[] {
+  private toldWays(model: Ways, visited: Set<string>): WayInfo[] {
     const w = this.world;
     const passages = new Set([...this.directions(),
       ...this.country.told.flatMap(place => Spatial
@@ -140,7 +140,7 @@ export class ChartModel {
   }
   // Across the open country the company knows (see LandModel.explored): the ways between any two stretches of it it
   // has seen, walked or not, so that a place seen from high ground can be set out toward over the land between.
-  private across(model: PassageModel, visited: Set<string>, at: { roam: boolean; home?: string }): WayInfo[] {
+  private across(model: Ways, visited: Set<string>, at: { roam: boolean; home?: string }): WayInfo[] {
     const { roam, home } = at;
     const chart = home ? PresentationResources.readings().chart(this.world.module, home) : undefined;
     const prefix = chart && Object.keys(chart.places).find(id => LandModel.tract.test(id))?.replace(/\d+$/, '');
@@ -166,7 +166,7 @@ export class ChartModel {
   // From wherever stands on the open country (a town's green, a site, a road), the way out into the stretch it stands
   // in, walked or not: the road into a town, or a shop in it, is joined to the country about it by the town (from the
   // road in, every hex had said "You know no way on": the navigation review).
-  private out(model: PassageModel, tracts: Set<string>): WayInfo[] {
+  private out(model: Ways, tracts: Set<string>): WayInfo[] {
     const w = this.world, overland = new Set(w.related('passageKind').filter(r => r.args[1] === 'way_overland')
       .map(r => r.args[0]!));
     const out = w.related('connects').filter(c => overland.has(c.args[0]!) && tracts.has(c.args[2]!) && !tracts.has(c.args[1]!));
@@ -188,7 +188,7 @@ export class ChartModel {
   private inside(id: string, place: string): boolean {
     return id === place || Spatial.ancestry(this.entities, id).some(e => e.id === place);
   }
-  private kind(model: PassageModel, kinds: string[]): WayInfo[] {
+  private kind(model: Ways, kinds: string[]): WayInfo[] {
     const w = this.world;
     return w.related('passageKind').filter(r => kinds.includes(r.args[1]!))
       .flatMap(r => w.related('connects', r.args[0]!))
@@ -249,7 +249,7 @@ export class ChartModel {
   private standing(here: string): Standing {
     const home = this.floor(here), place = this.afloat(here), area = this.regionalArea(place)?.id;
     return { here, home, below: this.under(here) && home?.space?.kind !== 'level', place, area,
-      region: this.regionOf(area), across: this.home(), dark: PassageModel.dark(this.world, this.actor) };
+      region: this.regionOf(area), across: this.home(), dark: Ways.dark(this.world, this.actor) };
   }
   // A plan with where the company stands on it (see ChartHere).
   private marked(plan: { chart?: Chart; region?: RegionChart }, stands: Standing) {

@@ -9,7 +9,7 @@ import { ChartModel } from './chart-model';
 import { LandModel } from './land-model';
 import { Overland } from './overland';
 import { Passages } from './passages';
-import { type WayInfo, PassageModel } from './passage-model';
+import { type WayInfo, WayBars, Ways } from '../process';
 import { PresenterNode } from './presenter-graph';
 import type { Stand } from './stand';
 import type { Chart, Screen } from './screen-types';
@@ -391,10 +391,7 @@ export class KnownWays {
     return roads;
   }
   // Where the company stands and the ways on from it, as the world has it (OR-8712: the aim's lead reads it, never the
-  // page's rows). A way is barred where every way the company knows there is blocked, guarded or wants what it has not
-  // got, and what bars it is the world's bar (bar). A snare's way is crossed at a risk, whatever the company carries to
-  // make it safe (the lead's ruling of 19 December: the rows had called it barred where one way of making it safe
-  // wanted gear), and said crossed at a risk (risk: no way there open, a hazard on it). In the order the page lists
+  // page's rows): the world's ways on, barred or at a risk as it says (Ways.on). In the order the page lists
   // its exits (Passages.exits): the open first, the nearest kind, by name.
   private static readonly stood = new PresenterNode<{ actor: string; here: string }, Stand>('ways from here',
     { read: KnownWays.standing });
@@ -402,40 +399,15 @@ export class KnownWays {
     return this.stood.of(campaign.world, { actor: campaign.playerActor ?? 'party', here });
   }
   private static standing(this: void, w: World, { actor, here }: { actor: string; here: string }): Stand {
-    const entities = ObservationText.presented(w), shut = new Map<string, boolean>(), open = new Set<string>();
-    for (const way of new PassageModel(w, actor, entities).ways(here)) {
-      shut.set(way.to, (shut.get(way.to) ?? true) && ['blocked', 'guarded', 'needs'].includes(way.status));
-      if (way.status === 'open') { open.add(way.to); }
-    }
-    const passages = new Passages(entities, w, actor), order = KnownWays.order;
-    return { here, ways: [...shut].map(([to, barred]) => {
-      const bars = barred ? KnownWays.barAt(w, here, to) : undefined, risk = !barred && !open.has(to);
-      return { to, barred, ...bars ? { bars } : {}, ...risk ? { risk } : {},
-        rank: order.indexOf(passages.transition(here, to)), name: entities.get(to)?.name ?? to };
-    }).sort((a, b) => Number(a.barred) - Number(b.barred) || a.rank - b.rank || a.name.localeCompare(b.name))
-      .map(({ to, barred, bars, risk }) => ({ to, barred, ...bars ? { bars } : {}, ...risk ? { risk } : {} })) };
+    const entities = ObservationText.presented(w), passages = new Passages(entities, w, actor), order = KnownWays.order;
+    return { here, ways: new Ways(w, actor, entities).on(here).map(way => ({ way,
+      rank: order.indexOf(passages.transition(here, way.to)), name: entities.get(way.to)?.name ?? way.to }))
+      .sort((a, b) => Number(a.way.barred) - Number(b.way.barred) || a.rank - b.rank || a.name.localeCompare(b.name))
+      .map(l => l.way) };
   }
   private static readonly order = ['walk', 'enter', 'leave', 'level', 'ascend', 'descend', 'travel', 'cross_plane'];
   // What stands on the way from one place to the next and bars it now (the speaking door, sealed).
   static bar(campaign: CampaignView, from: string, to: string): string | undefined {
-    return this.barAt(campaign.world, from, to);
-  }
-  private static barAt(w: World, from: string, to: string): string | undefined {
-    const ways = new Set(w.relatedTo('connects', from).filter(l => l.args[2] === to)
-      .map(l => l.args[0]!));
-    const on = w.relates('on') ? w.related('on').filter(r => ways.has(r.args[1]!)).map(r => r.args[0]!) : [];
-    const blocks = w.relates('blocksWhen') ? w.related('blocksWhen') : [];
-    return on.find(t => blocks.some(b => b.args[0] === t && w.test(ModuleWriter.call('state', t, b.args[1]!))))
-      ?? [...ways].map(way => this.works(w, way)).find(Boolean);
-  }
-  // A way that opens only while a thing is so (Passage … opening when state(gear, turning), its rule <way>__opens),
-  // still shut: what it turns on bars it (AT-14: the barrow's winch had barred the stair, and the lead knew no bar; as
-  // GlanceLines.works reads a way's works).
-  private static works(w: World, way: string): string | undefined {
-    const rule = (w.module.rules ?? []).find(r => r.id === `${way}__opens`);
-    if (!rule || !w.test(ModuleWriter.call('unopened', way))) { return undefined; }
-    const gears: string[] = [];
-    ModuleWriter.conditionCalls(rule.when, c => { if (c.name === 'state') { gears.push(c.args[0]!); } return c; });
-    return gears[0];
+    return WayBars.at(campaign, from, to);
   }
 }

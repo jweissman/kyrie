@@ -1,0 +1,61 @@
+import { type Module, type World, ModuleWriter } from 'kyr-lang';
+import { ProcessMemo } from './process-memo';
+import type { ProcessSource } from './process-view';
+
+// What it takes to open a thing that bars a way, from the state it is in: whether the company has it, and all that any
+// change of it asks for.
+export interface WayOpening { able: boolean; needs: readonly string[] }
+
+// What bars a way now, as the world has it (OR-10374): the page, the aim's lead and what a place is shut by had each
+// worked it out. Whether the company has stood before it, and what it is told of it, are the player's.
+type At = Pick<ProcessSource, 'world'>;
+export class WayBars {
+  // The things in a state that blocks a way they are on, once a world.
+  static blocking({ world: w }: At): ReadonlySet<string> {
+    return ProcessMemo.once({ module: w.module, world: w }, 'blocking', () => new Set(w.relates('blocksWhen')
+      ? w.related('blocksWhen').filter(b => w.test(ModuleWriter.call('state', b.args[0]!, b.args[1]!)))
+        .map(b => b.args[0]!) : []));
+  }
+  // A thing on a way from one place to the next, in a state that blocks it (the speaking door, sealed).
+  static thing(at: At, from: string, to: string): string | undefined {
+    const w = at.world, things = this.blocking(at);
+    if (!things.size || !w.relates('on')) { return undefined; }
+    const ways = new Set(this.ways(w, from, to));
+    return w.related('on').find(r => ways.has(r.args[1]!) && things.has(r.args[0]!))?.args[0];
+  }
+  // The same, or what a way there that opens only while a thing is so turns on, still shut (Passage … opening when
+  // state(gear, turning)): AT-14, the barrow's winch had barred the stair, and the lead knew no bar.
+  static at(at: At, from: string, to: string): string | undefined {
+    const w = at.world;
+    return this.thing(at, from, to) ?? this.ways(w, from, to)
+      .flatMap(way => w.test(ModuleWriter.call('unopened', way)) ? this.turning(w.module).get(way) ?? [] : [])[0];
+  }
+  // What every way of the module's that opens so turns on (a winch's wheel, a lever).
+  static works(module: Module): ReadonlySet<string> {
+    return ProcessMemo.of(module, 'works', () => new Set([...this.turning(module).values()].flat()));
+  }
+  // What would open a thing, from the state it is in; none where nothing would.
+  static opening({ world: w }: At, party: string, thing: string): WayOpening | undefined {
+    const state = w.one('state', thing);
+    const changes = w.related('changeOf').filter(r => r.args[1] === thing).map(r => r.args[0]!)
+      .filter(c => !state || w.test(ModuleWriter.call('changeFrom', c, state)));
+    if (!changes.length) { return undefined; }
+    return { able: changes.some(c => w.test(ModuleWriter.call('equippedFor', party, c))),
+      needs: [...new Set(changes.flatMap(c => w.related('needs', c).map(r => r.args[1]!)))] };
+  }
+  private static ways(w: World, from: string, to: string): string[] {
+    return w.relatedTo('connects', from).filter(l => l.args[2] === to).map(l => l.args[0]!);
+  }
+  // Each way that opens only while a thing is so, with the things its rule asks the state of (<way>__opens).
+  private static turning(module: Module): ReadonlyMap<string, string[]> {
+    return ProcessMemo.of(module, 'turning', () => {
+      const out = new Map<string, string[]>(), end = '__opens';
+      for (const r of (module.rules ?? []).filter(x => x.id.endsWith(end))) {
+        const gears: string[] = [];
+        ModuleWriter.conditionCalls(r.when, c => { if (c.name === 'state') { gears.push(c.args[0]!); } return c; });
+        out.set(r.id.slice(0, -end.length), gears);
+      }
+      return out;
+    });
+  }
+}

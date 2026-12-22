@@ -5,7 +5,7 @@ import { ActionTime } from '../campaign/action-time';
 import { VisitedPlaces } from './visited-places';
 import { ChartModel } from './chart-model';
 import { LandModel } from './land-model';
-import type { WayInfo } from './passage-model';
+import type { WayInfo } from '../process';
 
 interface Reckoned {
   chart: LandChart; prefix: string; known: Set<number>; tracts: Map<number, string>; placed?: Set<string>;

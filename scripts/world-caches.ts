@@ -29,7 +29,7 @@ export class WorldCaches {
     'packages/kyr-lang/src/world-memo.ts#kept': 'notes',
     'packages/kyr-lang/src/kept-reading.ts#diffs': 'no-world',
     'src/campaign/nearby.ts#kept': 'notes',
-    'src/presentation/passage-model.ts#read': 'notes',
+    'src/process/ways.ts#read': 'notes',
     'src/presentation/known-country.ts#known': 'handle',
     'src/session/seen-perceptions.ts#kept': 'no-world',
     'src/campaign/pending-placements.ts#aheadSaid': 'no-world',

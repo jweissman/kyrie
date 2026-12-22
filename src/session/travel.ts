@@ -3,7 +3,7 @@ import { ModuleWriter, ObservationText, EntityIndex } from 'kyr-lang';
 import { FictionalTime } from '../campaign/fictional-time';
 import { PlayerFrame } from '../presentation/player-frame';
 import { Itineraries, type Leg } from '../presentation/itinerary';
-import { PassageModel } from '../presentation/passage-model';
+import { Ways } from '../process';
 import { Overland } from '../presentation/overland';
 import { RuleWords } from '../narrative/rule-words';
 import { ArrivalAttention, type Attention, type AttentionReason } from '../presentation/arrival-attention';
@@ -101,7 +101,7 @@ export class Travel {
     if (!choice) { return this.barred(t.campaign, leg); }
     // A way that goes one way only is the player's to take, asked about, not the journey's (PT-17).
     if (this.oneWay(t.campaign, leg)) { return `There is no coming back by ${leg.way}`; }
-    // So is a way whose mouth shows that something lies in wait in there, as the page marks it (PassageModel.lurking):
+    // So is a way whose mouth shows that something lies in wait in there, as the page marks it (Ways.lurking):
     // the careful walks had died on a deep site's second level by a journey walked past the sign into an ambush
     // (SI-01). The ambush is kept: the way taken by hand still leads into it.
     if (this.lurks(t.campaign, leg)) {
@@ -151,7 +151,7 @@ export class Travel {
   // watcher. Before, a ford in spate was said only to "not let you by" (mere, in a newcomer's night).
   private static barred(campaign: Campaign, leg: Leg): string {
     const entities = EntityIndex.of(campaign.module.entities).byId;
-    const way = new PassageModel(campaign.world, campaign.playerActor!, entities).ways(leg.from)
+    const way = new Ways(campaign.world, campaign.playerActor!, entities).ways(leg.from)
       .find(w => w.passage === leg.passage && w.to === leg.to);
     return way?.reason ? way.reason.replace(/\.$/, '') : `${leg.way} will not let you by from here`;
   }
@@ -228,9 +228,9 @@ export class Travel {
     return /^['‘](.+?)[,.!?]?['’](?:\s|$)/.exec(said)?.[1] ?? /^[^.!?]*/.exec(said)![0];
   }
   // Whether the way a leg takes is marked as the page marks it, something lying in wait where it leads (ExitRow lurks,
-  // by the same reading: PassageModel.lurking), read from the world, never from a page built for it.
+  // by the same reading: Ways.lurking), read from the world, never from a page built for it.
   private static lurks(campaign: Campaign, leg: Leg): boolean {
-    return PassageModel.lurking(campaign.world, campaign.playerActor!, leg.from, leg.to);
+    return Ways.lurking(campaign.world, campaign.playerActor!, leg.from, leg.to);
   }
   // Whether a leg's way goes one way only.
   private static oneWay(campaign: Campaign, leg: Leg): boolean {

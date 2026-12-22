@@ -1,5 +1,6 @@
 import type { CampaignView } from '../campaign-view';
-import { Caches, EntityIndex, ItemNames, ModuleWriter, type Operator, type World, WorldMemo } from 'kyr-lang';
+import { Caches, EntityIndex, ItemNames, ModuleWriter, type Operator, type World } from 'kyr-lang';
+import { WayBars } from '../process';
 import { KeptParts } from './kept-parts';
 import { Means } from './means';
 import { PresenterNode } from './presenter-graph';
@@ -32,7 +33,7 @@ export class Shut {
     const been = VisitedPlaces.of(campaign, party);
     let at = from;
     for (const to of ways.legs) {
-      const bar = Shut.bar(campaign, at, to);
+      const bar = WayBars.thing(campaign, at, to);
       if (bar) { return been.has(at) ? Shut.wanting(campaign, party, bar) : undefined; }
       at = to;
     }
@@ -42,17 +43,12 @@ export class Shut {
   // key in hand, OR-172): that place, and then the thing, are the aim's step.
   static opens(campaign: CampaignView, from: string, ways: { able: boolean; legs: string[] }):
     { bar: string; before: string } | undefined {
-    const party = campaign.playerActor, w = campaign.world;
+    const party = campaign.playerActor;
     if (!party || ways.able) { return undefined; }
     let at = from;
     for (const to of ways.legs) {
-      const bar = Shut.bar(campaign, at, to);
-      if (bar) {
-        const state = w.one('state', bar);
-        return w.related('changeOf').some(r => r.args[1] === bar && (!state
-          || w.test(ModuleWriter.call('changeFrom', r.args[0]!, state)))
-          && w.test(ModuleWriter.call('equippedFor', party, r.args[0]!))) ? { bar, before: at } : undefined;
-      }
+      const bar = WayBars.thing(campaign, at, to);
+      if (bar) { return WayBars.opening(campaign, party, bar)?.able ? { bar, before: at } : undefined; }
       at = to;
     }
     return undefined;
@@ -75,11 +71,9 @@ export class Shut {
     { key: Shut.barKey, read: Shut.bars });
   private static barKey(this: void, a: { party: string; bar: string }): string { return `${a.party}\u0000${a.bar}`; }
   private static bars(this: void, w: World, { party, bar }: { party: string; bar: string }): Barring | undefined {
-    const state = w.one('state', bar);
-    const changes = w.related('changeOf').filter(r => r.args[1] === bar).map(r => r.args[0]!)
-      .filter(c => !state || w.test(ModuleWriter.call('changeFrom', c, state)));
-    const needs = [...new Set(changes.flatMap(c => w.related('needs').filter(r => r.args[0] === c).map(r => r.args[1]!)))];
-    if (!changes.length || changes.some(c => w.test(ModuleWriter.call('equippedFor', party, c)))) { return undefined; }
+    const opening = WayBars.opening({ world: w }, party, bar);
+    if (!opening || opening.able) { return undefined; }
+    const needs = [...opening.needs];
     return { needs, finds: Shut.finds(w, party, needs) };
   }
   // The first thing of a kind it wants found somewhere the company has been: where it lies, seen, or whoever tells
@@ -142,7 +136,7 @@ export class Shut {
   // Whether anything stands on a way in a state that blocks it, anywhere: where nothing does, no way is shut (of,
   // opens), and the ways need not be searched to find so (OR-4881: two searches of the known ways from where a leg
   // comes, at every leg where something is said, for an aim's place the company could not be barred from).
-  static barring(campaign: CampaignView): boolean { return Shut.blocks(campaign).things.size > 0; }
+  static barring(campaign: CampaignView): boolean { return WayBars.blocking(campaign).size > 0; }
   // Whether a thing barring a way now wants what the company has not got, and someone it has met knows where that
   // lies (what Shut.of finds, telling and all, for whatever place it bars): where none does, no place is shut so,
   // and the ways need not be searched to find so (AimMeans.opening, at every leg where something is said).
@@ -150,27 +144,10 @@ export class Shut {
     const party = campaign.playerActor;
     if (!party) { return false; }
     const been = VisitedPlaces.of(campaign, party);
-    return [...Shut.blocks(campaign).things].some(bar => {
+    return [...WayBars.blocking(campaign)].some(bar => {
       const barring = Shut.barred.of(campaign.world, { party, bar });
       return !!barring && !!Shut.found(campaign, barring, been, false)?.telling;
     });
-  }
-  // The world, and the things in it in a state that blocks a way they are on, once a world: what it read noted again
-  // wherever it is used again (WorldMemo), or a keeper that found it kept would hold past a door opened.
-  private static readonly blocking = new WorldMemo<ReadonlySet<string>>();
-  private static blocks(campaign: CampaignView): { w: World; things: ReadonlySet<string> } {
-    const w = campaign.world;
-    return { w, things: Shut.blocking.of(w, 'blocking', () => new Set(w.relates('blocksWhen') ? w.related('blocksWhen')
-      .filter(b => w.test(ModuleWriter.call('state', b.args[0]!, b.args[1]!))).map(b => b.args[0]!) : [])) };
-  }
-  // A thing on a way between two places, in a state that blocks it.
-  private static bar(campaign: CampaignView, from: string, to: string): string | undefined {
-    const { w, things } = Shut.blocks(campaign);
-    if (!things.size) { return undefined; }
-    const ways = new Set(w.related('connects').filter(l => l.args[1] === from && l.args[2] === to)
-      .map(l => l.args[0]!));
-    const on = w.relates('on') ? w.related('on').filter(r => ways.has(r.args[1]!)).map(r => r.args[0]!) : [];
-    return on.find(t => things.has(t));
   }
   // Said as a need: "The muniment-press door bars the way: it wants the old press key, lockwork or a crowbar, and
   // the company has none of them."

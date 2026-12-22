@@ -1,6 +1,6 @@
 import type { CampaignView } from '../campaign-view';
 import { EntityIndex, ObservationText } from 'kyr-lang';
-import { PassageModel } from './passage-model';
+import { Ways } from '../process';
 import type { Screen } from './screen-types';
 import type { Glance, Lens, Lensed } from './glance-types';
 
@@ -20,7 +20,7 @@ export class LensSubjects {
     const ids = new Set(acts.flatMap(a => a.subject ?? []).filter(id => id !== 'yourself' && !drawn.has(id)));
     if (!ids.size) { return l; }
     const w = campaign.world, byId = EntityIndex.of(campaign.module.entities).byId;
-    const passages = new PassageModel(w, campaign.playerActor ?? 'party', byId);
+    const passages = new Ways(w, campaign.playerActor ?? 'party', byId);
     const subjects = Object.fromEntries([...ids].map(id => {
       const exit = screen.exits.find(e => e.id === id);
       const seen = exit ? exit.blocked : passages.describe(id);

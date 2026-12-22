@@ -22,7 +22,7 @@ describe('the atlas, perceived', () => {
     expect(await read('yard', true)).toEqual(['vague', 'vague']);
   });
   // A Gregarious company had perceived someone three places off through the shed's padlocked door: perception is not
-  // carried past a way the company could not take, a step off or three (Perception, through PassageModel).
+  // carried past a way the company could not take, a step off or three (Perception, through Ways).
   it('perceives nothing past a shut door, however far the reach', async () => {
     const t = await Atlas.start('companion', 'shed', { gregarious: true });
     expect(t.glance.sensed ?? []).toEqual([]);

@@ -1,6 +1,6 @@
 import { LandCrossing } from './land-crossing';
 import { Spatial, type Entity, type LandChart } from 'kyr-lang';
-import type { WayInfo } from './passage-model';
+import type { WayInfo } from '../process';
 import type { Knowing, RegionChart } from './screen-types';
 
 type Land = NonNullable<RegionChart['land']>;

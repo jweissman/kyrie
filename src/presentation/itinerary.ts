@@ -3,7 +3,7 @@ import { Undertakings } from './undertakings';
 import { type Call, type Entity, ObservationText, Spatial, EntityIndex, WorldMemo } from 'kyr-lang';
 import { ActionTime } from '../campaign/action-time';
 import { LandModel } from './land-model';
-import type { WayInfo } from './passage-model';
+import type { WayInfo } from '../process';
 import { VisitedPlaces } from './visited-places';
 import type { RegionChart, Screen } from './screen-types';
 import { SiteScale } from './site-scale';

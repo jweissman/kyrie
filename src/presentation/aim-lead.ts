@@ -1,6 +1,7 @@
 import type { CampaignView } from '../campaign-view';
 import { type Entity, type Objective, EntityIndex, Spatial, WorldMemo } from 'kyr-lang';
-import type { Stand, StandWay } from './stand';
+import type { WayOn } from '../process';
+import type { Stand } from './stand';
 import { AimAdvances } from './aim-advances';
 import { Undertakings } from './undertakings';
 import { CompanyRecall } from './company-recall';
@@ -241,7 +242,7 @@ export class AimLeading {
   // December on the adit's crossing: the gold had said the quieting words over the air shaft among the goblins, where
   // the old stope led on to the pump-room unfought). Where none is open, the way at a risk is still the lead's.
   // And last of all one into a room whose dwellers it reckons could end it (Guarded.hostile).
-  private static weighed(campaign: CampaignView, stand: Stand, open: readonly StandWay[]): readonly StandWay[] {
+  private static weighed(campaign: CampaignView, stand: Stand, open: readonly WayOn[]): readonly WayOn[] {
     const held = new Set(open.length > 1 ? open.flatMap(e => Guarded.hostile(campaign, e.to) ? [e.to] : []) : []);
     const ways = held.size ? open.toSorted((a, b) => Number(held.has(a.to)) - Number(held.has(b.to))) : open;
     if (!ways.some(e => e.risk) || !Guarded.fallOn(campaign, stand.here)) { return ways; }

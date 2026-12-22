@@ -18,7 +18,7 @@ export class ProcessMemo {
   }
   // Read once for a world, as it is first asked, for whoever asks: what it read is noted again wherever it is used
   // again (WorldMemo), so that nothing the player keeps holds past a change to it.
-  static once<T>({ module, world }: ProcessSource, part: string, read: () => T): T {
+  static once<T>({ module, world }: Pick<ProcessSource, 'module' | 'world'>, part: string, read: () => T): T {
     return this.of(module, 'worlds', () => new WorldMemo<unknown>()).of(world, part, read) as T;
   }
 }

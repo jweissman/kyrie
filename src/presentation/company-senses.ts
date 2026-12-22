@@ -1,7 +1,7 @@
 import type { CampaignView } from '../campaign-view';
 import { ModuleWriter, ObservationText, type Entity, type Objective,
   type Observation, type Predicate, type World } from 'kyr-lang';
-import type { PassageModel } from './passage-model';
+import type { Ways } from '../process';
 import { AimWords } from './aim-words';
 import type { CardTable } from './screen-types';
 
@@ -96,10 +96,10 @@ export class CompanySenses {
     return at;
   }
   // The ways on from each place, as the company would find them (a shut door, a guarded way, one wanting a skill): a
-  // model of them made by the caller's own (the ui folder's PassageModel, which this part does not import: the
+  // model of them made by the caller's own (the ui folder's Ways, which this part does not import: the
   // folders' cycle, test/small/cycles).
   static passages(campaign: CampaignView, model: new (world: World, actor: string, byId: Map<string, Entity>) =>
-    PassageModel): PassageModel | undefined {
+    Ways): Ways | undefined {
     const actor = campaign.playerActor;
     return actor ? new model(campaign.world, actor, new Map(campaign.module.entities.map(e => [e.id, e]))) : undefined;
   }

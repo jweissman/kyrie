@@ -4,6 +4,7 @@ import type { CampaignView } from '../campaign-view';
 import { type Module, type Observation, type Predicate, ModuleWriter, EntityIndex, ObservationText, Senses, Delta,
   type WorldDelta } from 'kyr-lang';
 import { FictionalTime } from '../campaign/fictional-time';
+import { WayBars } from '../process';
 import type { Screen, TargetRow } from './screen-types';
 import { Typography } from './typography';
 import { Charge } from './charge';
@@ -73,7 +74,7 @@ export class GlanceLines {
   static readonly listed = 3;
   private static contents(campaign: CampaignView, screen: Screen, at: { defs: Map<string, Observation>;
     told: (string | undefined)[]; charge?: ReadonlySet<string> }): Glance['contents'] {
-    const byId = EntityIndex.of(campaign.module.entities).byId, works = this.works(campaign.module);
+    const byId = EntityIndex.of(campaign.module.entities).byId, works = WayBars.works(campaign.module);
     const lined = new Set(screen.observed.flatMap(o => {
       const d = this.def(at.defs, o.id);
       return d?.anchor === 'near' && d.place && !at.told.includes(o.id) ? [d.place] : [];
@@ -283,19 +284,6 @@ export class GlanceLines {
   }
   private static def(defs: Map<string, Observation>, id: string): Observation | undefined {
     return defs.get(id.split('@')[0]!);
-  }
-  // What a way's opening turns on (a winch's wheel, a lever): said with the way, not as a thing lying here.
-  private static readonly worked = new WeakMap<Module, Set<string>>();
-  private static works(module: Module): Set<string> {
-    let works = this.worked.get(module);
-    if (!works) {
-      const found = new Set<string>();
-      for (const r of (module.rules ?? []).filter(x => x.id.endsWith('__opens'))) {
-        ModuleWriter.conditionCalls(r.when, call => { if (call.name === 'state') { found.add(call.args[0]!); } return call; });
-      }
-      this.worked.set(module, works = found);
-    }
-    return works;
   }
   private static readonly cached = new WeakMap<Module, Map<string, Observation>>();
   static defs(module: Module): Map<string, Observation> {
