@@ -1,5 +1,5 @@
 {
- "version": "0.3.0",
+ "version": "0.3.1",
  "world": {
   "Arithmetic": "interface { kind, left, op, right }",
   "Asked": "interface { every?, ids, names, of? }",
@@ -258,8 +258,8 @@
   "SiteSpan": "interface { at, column?, end?, field, generator?, line? }",
   "Sites": "interface { declared, facts, references?, signatureTypes?, spans }",
   "SituationRoles": "interface { at?, drawn, imports, types }",
-  "SituationSpec": "interface { at?, begins?, done, id, incidents, span?, title, turn? }",
-  "Situations": "class { static actions, static at, static begins, static body, static done, static head, static incident, static lint, static lower, static made, static of, static parse, static parts, static resolved, static tail, static turn, static when }",
+  "SituationSpec": "interface { at?, begins?, done, id, incidents, left?, span?, title, turn? }",
+  "Situations": "class { static actions, static at, static begins, static body, static done, static head, static incident, static left, static lint, static lower, static made, static of, static parse, static parts, static resolved, static tail, static toward, static turn, static when }",
   "SourceFile": "interface { path, text }",
   "Span": "interface { column, file?, line }",
   "Spatial": "class { static addEscorts, static addSearches, static ancestry, static kinds, static lowerExit, static modes, static placeFacts, static scope, static terrace, static validate, static visible }",

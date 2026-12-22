@@ -3,6 +3,7 @@
 One line for each version of the package's public surface (exports.json, held by test/public-exports), newest first. A
 minor version took something away or changed it; a patch only added.
 
+- 0.3.1: a Situation may say what is left when it is done with its core unresolved, and what that leads toward (`Left "…" toward …`; `left:` in a scene's Stakes).
 - 0.3.0: an effect may dispel, and may name the Hit Dice, the condition or the alignment it falls on (the SRD's spells of 28 December).
 - 0.2.0: the entry names each export (a file's `export` is no longer public by itself), and 18 that nothing outside the package used, nor any type in use named, are the package's own: AdventureSpecs, BoundVerbs, FactLineage, ForkedMap, KeptFiles, KyrD20, KyrRest, Line, PartyMemberType, PartyName, PartyNames, PartyUnbound, PartyUse, Resource, SharedFacts, SymbolReferences, WorldPlacing, sections.
 - 0.1.0: the package as it stood on 28 December, its entry re-exporting 345 names.

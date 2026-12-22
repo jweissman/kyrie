@@ -86,7 +86,7 @@
   "contrast.1280x800,390x844": {"direction":"min","value":0},
   "contrast.1280x800,820x1180,390x844": {"direction":"min","value":1},
   "contrast.390x844,820x1180": {"direction":"min","value":210},
-  "corpus.read": {"direction":"min","value":1581837},
+  "corpus.read": {"direction":"min","value":1581836},
   "creation.presses": {"direction":"min","value":9},
   "empty-words.indeterminate": {"direction":"min","value":241},
   "empty-words.similes": {"direction":"min","value":71},
@@ -541,7 +541,7 @@
   "srd-conditions.absent": {"direction":"min","value":16},
   "srd-conditions.divergent": {"direction":"min","value":12},
   "subtitle-census.repeats": {"direction":"min","value":0},
-  "untimed-specs": {"direction":"min","value":2},
+  "untimed-specs": {"direction":"min","value":1},
   "world-caches.byHand": {"direction":"min","value":19},
   "world-caches.hidden": {"direction":"min","value":0},
   "world-starters": {"direction":"min","value":693}

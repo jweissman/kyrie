@@ -1637,12 +1637,20 @@ Feature: Architecture and layers
 
   @OR-10480 @P1 @requirement
   Scenario: One undertaking lives from its declaration to what the player follows
+    Spec: test/small/situations.test.ts
+    In: a Situation left
+    Test: is no aim while it is open, is one once it is done with its core unresolved, and is met by resolving it
     Wanted: One semantic record (Situation, Promise, Stage) lifted into runtime use: its identity kept, its state facts of
       the world, its phase read by the predicates there are, its history from the commands' lineage, and facts of its own
       for being taken up, given up, failed or fulfilled alone; seen by the player only as a process view. Proved by the
       oubliette, played from its declaration through the kept commands to the aim | the owner, 28 December, passing on a
       review (asks/2026-12-28-process-views-first.md; DR-357)
-    Status: open (28 Dec)
+    Status: closed (28 Dec, undertaking-1228): a Situation says what stands when it is done with its core unresolved, and
+      what that leads toward (`Left`); the language lowers it to an objective and a phase of the Situation's own, so its
+      history, its following and its process view are the ones there were. The oubliette's opening is so declared: slipped
+      out, the company keeps the mill's aim and is led to the yard; thrown out, it is led back by the ford at dark
+      (test/features/world/the-contested-opening.pin, by test/support/mill-journey). Taken up and given up are the
+      following's own, fulfilled and failed the phases'; no fact was added for them. A drawn one is OR-10481's
     How: after OR-10374's process views. Its value to the player is a reason for a second expedition; without one the
       mechanism is not done
     When: M22-beta r5, then gamma
