@@ -1,6 +1,7 @@
 import { Histories } from './history/histories';
 import { Provinces } from './provinces';
 import { RegionBorders } from './region-borders';
+import { RegionElements } from './region-elements';
 import { RegionGeography } from './region-geography';
 import { RegionRoads } from './region-roads';
 import { RegionSites } from './region-sites';
@@ -33,6 +34,7 @@ export class RegionChart {
         ...atlas.borders.map(b => [RegionBorders.room(b), b.cell]),
         ...(region.provinces ?? []).flatMap(p => [[Provinces.room(p.country), p.gate.cell],
           ...p.region ? [[p.region, p.gate.cell]] : []]),
+        ...RegionElements.places(region).map(e => [e.id, e.cell]),
         ...atlas.zones.map(z => [z.id, z.centres[0]]), ...Object.entries(RegionTracts.places(region))]) };
   }
   // What each other place on the land is, for the map's sign, as the world made it: each landmark of wild country by
@@ -43,6 +45,7 @@ export class RegionChart {
     const atlas = RegionGeography.atlas(region);
     return Object.fromEntries([
       ...atlas.zones.flatMap(z => RegionZones.landmarks(region, z).flatMap(l => l.sign ? [[l.id, l.sign]] : [])),
+      ...RegionElements.places(region).map(e => [e.id, e.sign]),
       ...atlas.borders.map(b => [RegionBorders.room(b), 'stone']),
       ...(region.provinces ?? []).map(p => [Provinces.room(p.country), 'gate'])]);
   }

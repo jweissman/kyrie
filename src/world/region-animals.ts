@@ -18,7 +18,7 @@ export class RegionAnimals {
   static readonly most = 30;
   static lines(region: Region): string[] {
     const met = new Set(RegionMeetings.meetings(region).map(m => m.cell));
-    const standing = new Set(RegionTracts.standing(region).map(s => s.cell));
+    const standing = new Set(RegionTracts.built(region).map(s => s.cell));
     const cells = RegionTracts.cells(region).filter(c => !met.has(c) && !standing.has(c));
     const chosen = Draw.ranked(`${RegionKey.of(region)}:animals`, cells).slice(0, Math.min(this.most, Math.round(cells.length / 8)));
     const lines = this.template.sections.flatMap(s => s.lines);

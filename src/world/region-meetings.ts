@@ -58,7 +58,7 @@ export class RegionMeetings {
   }
   // The stretches a meeting can be in: open country with nothing standing on it and no road across it.
   private static open(region: Region): number[] {
-    const standing = new Set(RegionTracts.standing(region).map(s => s.cell));
+    const standing = new Set(RegionTracts.built(region).map(s => s.cell));
     const roads = new Set(RegionGeography.roads(region).flatMap(r => r.route.cells));
     return RegionTracts.cells(region).filter(c => !standing.has(c) && !roads.has(c));
   }

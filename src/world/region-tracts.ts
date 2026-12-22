@@ -6,6 +6,7 @@ import type { Cover } from './land/land-cover';
 import { RegionZones } from './region-zones';
 import { RegionBorders } from './region-borders';
 import { RegionSites } from './region-sites';
+import { RegionElements } from './region-elements';
 import { RegionWeather } from './region-weather';
 import { RegionSights } from './region-sights';
 import { Provinces } from './provinces';
@@ -49,8 +50,10 @@ export class RegionTracts {
   static cells(region: Region): number[] {
     return RegionGeography.atlas(region).land.cover.flatMap((c, i) => c === 'sea' || c === 'lake' ? [] : [i]);
   }
-  // Every place standing on a cell, the room it is gone into by, and how it looks from afar if it can be seen.
-  static standing(region: Region): Standing[] {
+  // Every place standing on a cell, the room it is gone into by, and how it looks from afar if it can be seen: what was
+  // built or named there, and what the land grew of itself (RegionElements), which moves nothing drawn by the first.
+  static standing(region: Region): Standing[] { return [...this.built(region), ...RegionElements.standing(region)]; }
+  static built(region: Region): Standing[] {
     const atlas = RegionGeography.atlas(region), out: Standing[] = [];
     for (const s of region.settlements.filter(t => t.cell !== undefined)) {
       out.push({ id: s.id, room: `${s.id}_green`, cell: s.cell!, afar: s.name });
@@ -149,10 +152,12 @@ export class RegionTracts {
   // "Ramavor": the navigation review).
   private static sightings(region: Region): string[] {
     const land = RegionGeography.atlas(region).land, q = JSON.stringify, lines: string[] = [];
-    const afar = this.standing(region).filter(s => s.afar), seen = new Set<string>();
+    // What the land grew is seen beside them, never in the place of one of them.
+    const views = [this.built(region), RegionElements.standing(region)].map(v => v.filter(s => s.afar));
+    const afar = views.flat(), seen = new Set<string>();
     for (const c of this.cells(region).filter(x => !['wood', 'fen'].includes(land.cover[x]!))) {
-      const there = afar.filter(s => s.cell !== c).map(s => ({ id: s.id, cell: s.cell }));
-      const sights = Vantage.seen(land, c, there, { most: 3 });
+      const sights = views.flatMap(v => Vantage.seen(land, c, v.filter(s => s.cell !== c)
+        .map(s => ({ id: s.id, cell: s.cell })), { most: 3 }));
       for (const s of sights) {
         const what = afar.find(a => a.id === s.id)!, fact = `${s.id}_sighted`;
         if (!seen.has(fact)) {

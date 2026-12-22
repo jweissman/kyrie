@@ -54,7 +54,7 @@ import { RegionRovers } from './region-rovers';
 import { RegionQuarters } from './region-quarters';
 import { GeneralStores } from './general-stores';
 import { StoryPeople } from './story-people';
-import { RegionMeetings } from './region-meetings';
+import { RegionMeetings } from './region-meetings'; import { RegionElements } from './region-elements';
 import { ModuleCanon } from '../campaign/module-canon';
 import { StrategicAtlas } from './strategic-atlas';
 import { StockOpenings, type Opened } from './stock-openings';
@@ -310,9 +310,9 @@ export class RegionWriter {
         { id: `${w.id}_reached`, title: `found ${w.name}`, worth: w.work ? 20 : 10,
           when: ModuleWriter.call('been', 'party', w.id) })),
       ...region.calendar ? RegionWeather.lines(region, region.calendar) : [], ...RegionTracts.lines(region),
-      // What is met with in the open country, a stretch here and there (the owner's OWN-27).
+      // What is met with in the open country (the owner's OWN-27), and what its lakes grew (RegionElements).
       ...RegionMeetings.lines(region), ...RegionAnimals.lines(region), ...RegionRovers.lines(region),
-      ...StrategicAtlas.lines(region));
+      ...RegionElements.lines(region), ...StrategicAtlas.lines(region));
     region.settlements.forEach(s => lines.push(...this.economy(s, region)));
     // Where its ordinary gear and clothing are bought, kept by people named apart from everyone the country has.
     lines.push(...GeneralStores.lines(region, new Set(StoryPeople.country(region))));

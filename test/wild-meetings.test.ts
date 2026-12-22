@@ -12,6 +12,11 @@ import { RegionMeetings, type Meeting } from '../src/world/region-meetings';
 import { RegionTracts } from '../src/world/region-tracts';
 import { RegionSites } from '../src/world/region-sites';
 import type { Region } from '../src/world/region-writer';
+import { RegionElements } from '../src/world/region-elements';
+import { Journey } from '../src/session/journey';
+import { ScreenModel } from '../src/ui/screen-model';
+import { Scenery } from '../src/ui/scenery';
+import { PaintedSky } from '../src/ui/painted-sky';
 import { GeneratedWorld } from './support/generated';
 import { Glanced } from './support/glanced';
 import { Played } from './support/played';
@@ -22,6 +27,26 @@ import { Played } from './support/played';
 // for, and a search where nothing is hidden says so (REV-02); and a journey across the country stops at a meeting the
 // first time it comes to it.
 class Wild {
+  static readonly seeds = Array.from({ length: 30 }, (_, i) => `lake${i}`);
+  // What is done of each lake's story, and what is seen or said after it.
+  static readonly plays: Record<string, { acts: string[]; after: RegExp }> = {
+    lamp: { acts: ['Ask {who} about the empty ring', 'To the lakeside', 'Dive for the lamp', 'To the fishing-hut',
+      'Hang the lamp'], after: /the lamp burns green/ },
+    bell: { acts: ['Ask {who} about the cat', 'To the lakeside', 'Feel along the shallows',
+      'To the fishing-hut', 'Give {who} the bell'], after: /wears a brass bell/ },
+    lines: { acts: ['Ask {who} about the fishing', 'To the lakeside', 'Talk to the woman in the other boat',
+      'Ask the woman in the other boat about the lines', 'Drive a stake', 'To the fishing-hut', 'Talk to {who}',
+      'Tell {who} about the stake'], after: /I was too angry/ } };
+  // The first of the seeds whose country has the story, and who has it.
+  static first(story: string): { seed: string; fisher: string; cell: number; name: string } {
+    for (const seed of this.seeds) {
+      const region = WorldAssembler.region(seed, [0, 0]);
+      const [fisher] = [...RegionElements.stories(region)].find(([, s]) => s.option === story) ?? [];
+      const at = RegionElements.of(region).find(e => e.id === fisher);
+      if (fisher && at) { return { seed, fisher, cell: at.cell, name: at.parent!.id }; }
+    }
+    throw new Error(`No country of the pool has the ${story}`);
+  }
   // kite, or thorn where a cache is wanted: jade's assembled country no longer draws one (7 November), nor kite's
   // since the adventure branch's integration (12 November).
   static async start(seed = 'kite'): Promise<{ s: PlaySession; region: Region; meetings: Meeting[] }> {
@@ -128,4 +153,28 @@ describe('the open country\'s meetings', () => {
     const step = glance.acts.find(a => a.why === 'toward')!;
     expect(g.screen.exits.find(e => e.id === step.choice)?.bearing).toBe('east');
   }, 120000);
+});
+
+// A lake in a generated country, somebody living by it, and something the matter (OR-10375): in three countries, one of
+// each story, the first of a pool of seeds to have it; walked to from the open country by the lake, asked about, played
+// to its end where it is found, and seen after.
+describe('somebody living by a lake', () => {
+  it.each(Object.keys(Wild.plays))('is come to, asked, and helped: the %s', async story => {
+    const { seed, fisher, cell, name: hut } = Wild.first(story), play = Wild.plays[story]!;
+    const w = await WorldAssembler.assemble(seed, NodeBundleSource.shared, { origin: 'wanderer' });
+    const s = await PlaySession.start(w.path, seed, w.source), t = Journey.of(s, true);
+    GeneratedWorld.put(s, RegionTracts.id(cell));
+    await t.play('Wait a while', 'the lakeside of', 'the fishing-hut');
+    expect(s.campaign.world.one('at', 'party')).toBe(`region__${hut}`);
+    // Painted out of doors, by a painting its sky does not deny; and on the map as itself.
+    const screen = ScreenModel.build(s.campaign);
+    expect(Scenery.indoor(screen)).toBe(false);
+    expect(PaintedSky.judge(screen).fault).toBeUndefined();
+    expect(screen.region!.land!.marks.find(m => m.id === `region__${hut}`)).toMatchObject({ sign: 'camp', state: 'visited' });
+    // Asked by name, of the life there and of what is the matter.
+    const who = s.campaign.module.entities.find(e => e.id === `region__${fisher}`)!.name.split(',')[0]!;
+    await t.play(`Talk to ${who}`, `Ask ${who} about living out here`);
+    await t.play(...play.acts.map(a => a.replace('{who}', who)));
+    expect(`${t.latest} ${t.seen()}`).toMatch(play.after);
+  }, 30000);
 });
