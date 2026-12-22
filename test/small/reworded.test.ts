@@ -19,6 +19,13 @@ import { Atmospheres } from '../../src/presentation/atmosphere';
 import { BandNames } from '../../src/narrative/band-names';
 import { InstalledBy } from '../../src/installed-by';
 import { Content } from '../../src/content';
+import { KnownCountry } from '../../src/presentation/known-country';
+import { ProcessStanding } from '../../src/process/process-standing';
+import { Prologue } from '../../src/presentation/prologue';
+import { PlayerView } from '../../src/presentation/player-view';
+import { SceneKinds } from '../../src/ui/scene-kinds';
+import type { Screen } from '../../src/presentation/screen-types';
+import { LandCrossing } from '../../src/presentation/land-crossing';
 
 // Words changed, the game the same (OR-9547): each case rewords a line, a name or an id the engine once read something
 // from, and finds what it decides unchanged; or gives something else the words it once went by, and finds it not taken
@@ -137,5 +144,63 @@ describe('reworded, the game the same', () => {
     for (const c of [campaign, renamed]) {
       expect(band.members.map(id => BandNames.of(c).get(id))).toEqual(['the footpad', 'the footpad']);
     }
+  });
+  it('knows an author\'s own relation by what installed it, and a country\'s surveys by what they are declared as', async () => {
+    const t = await Tiny.start(`Place yard "the yard" is room at 0, 0. Place crown "the crown" is room at 1, 0.
+      Relation surveyed(group, place). Relation raised(place).
+      Rule up when at(party, ?p) and surveyed(party, ?p) { Assert raised(crown). }
+      Company party "You" of 1 at yard. Initially Assert surveyed(party, crown).
+      Objective lift when not raised(crown) "Bring it up.". Goal false.`, { horizon: [] });
+    const { campaign, world } = t, { relations, objectives } = campaign.module;
+    expect(relations.filter(r => InstalledBy.as(r)).map(r => [r.name, InstalledBy.of(r)]))
+      .toEqual([['t__surveyed', 't'], ['t__raised', 't']]);
+    expect(KnownCountry.of(world, 'party').looked('surveyed')).toEqual(['t__crown']);
+    const aim = { ...objectives![0]!, when: { kind: 'call' as const, name: 't__raised', args: ['t__crown'] } };
+    const stands = (module: typeof campaign.module) => ProcessStanding.rules({ world, module, installations: [],
+      playerActor: 'party', history: [] }, aim).length;
+    // One of the shared rules' own, whatever its name, is true wherever the company goes.
+    expect([campaign.module, { ...campaign.module, relations: relations.map(({ name, types, exclusive }) =>
+      ({ name, types, exclusive })) }].map(stands)).toEqual([1, 0]);
+  });
+  it('takes what answers a meeting from what it settles, whatever its acts are called', () => {
+    const m = ModuleParser.parse(`Module r "R" { Kind group. Kind place. Entity party: group "You". Entity carter: group "A".
+      Relation answered(group). Relation able(group).
+      Observe meeting near carter when not answered(party) "A cart is in the ditch.".
+      Action carter_ask(actor: group) "Ask his name" { Requires able(actor). Time 1. On success { Assert able(actor). } }
+      Action heave(actor: group) "Heave" { Requires able(actor). Time 1. On success { Assert answered(actor). } }
+      Goal false. }`);
+    expect([...Prologue.answering({ module: m } as Parameters<typeof Prologue.answering>[0], m.observations![0]!)])
+      .toEqual(['heave']);
+  });
+  it('says who someone is apart from their name, a comma in it or none', async () => {
+    const t = await Tiny.start(`Place yard "the yard" is room at 0, 0. Company party "You" of 1 at yard.
+      Person rook "Rook" at yard { Role "a sentry". Ancestry human. Level 1. }
+      Person band "Three, in grey" at yard { Ancestry human. Level 1. } Goal false.`, { horizon: [] });
+    expect(PlayerView.observe(t.campaign).present.filter(p => p.type === 'group').map(p => [p.name, p.role]))
+      .toEqual([['Rook, a sentry', 'a sentry'], ['Three, in grey', undefined]]);
+  });
+  it('tells again no line its response quotes, and any other whose words are only like it', async () => {
+    const t = await Tiny.start(`Place yard "the yard" is room at 0, 0 outdoors. Company party "You" of 1 at yard.
+      Person king "the king" at yard { Role "a king". Species revenant. Level 1. Temperament territorial. Lair yard. }
+      Relation shouted(group). Relation echoed(group).
+      Action shout(actor: group) "Shout" { Requires able(actor) and company(actor). Time 0.
+        On success { Assert shouted(actor). Assert assails(king, actor). } }
+      Rule echo when shouted(?c) and not echoed(?c) says "The king comes at you!" { Assert echoed(?c). }
+      Goal false.`, { horizon: ['inhabitants'], party: [{ name: 'Ama', raceId: 'human', classId: 'warrior' }] });
+    await t.perform('t__shout(party)');
+    const event = t.campaign.history.at(-1)!;
+    expect(event.prelude?.response).toContain('The king comes at you!');
+    expect(event.perceptions?.map(p => p.id)).toContain('t__echo@party');
+  });
+  it('is at a stretch of open country by the land, not the stretch\'s id', () => {
+    const at = (here: number, goes: Record<number, string>) => LandCrossing.at({ region: { land: { tracts: 'r__t', here,
+      goes } } } as unknown as Parameters<typeof LandCrossing.at>[0], 'moor');
+    expect([at(4, { 4: 'moor' }), at(4, { 5: 'moor' })]).toEqual([true, false]);
+  });
+  it('paints a site by the ground it stands on, whatever either is called', () => {
+    const at = (ground?: string) => SceneKinds.of({ place: { id: 'hollow', name: 'Dolorechies' }, path: [
+      { id: 'works', name: 'Dolorechies', kind: 'site' }, { id: 'hollow', name: 'Dolorechies', kind: 'room' }],
+      region: { land: { ...ground ? { ground } : {}, marks: [{ id: 'mound', kind: 'barrow' }] } } } as unknown as Screen);
+    expect([at('mound')?.kind.kind, at('moor')?.kind.kind, at()?.kind.kind]).toEqual(['barrow', undefined, undefined]);
   });
 });

@@ -1,4 +1,6 @@
 import type { CampaignView } from '../campaign-view';
+import type { Observation } from 'kyr-lang';
+import { Conjuncts } from '../campaign/conjuncts';
 import { ContestedOpening } from '../campaign/contested-opening';
 import type { Act, Screen } from './screen-types';
 import { FictionalTime } from '../campaign/fictional-time';
@@ -100,8 +102,9 @@ export class Prologue {
     const who = said && screen.people.find(p => p.id === said.place);
     if (!said || !who) { return undefined; }
     const choices: Meeting['choices'] = [];
+    const own = this.answering(campaign, said);
     for (const acts of [...[...screen.people, ...screen.things].map(r => r.acts), screen.unplaced]) {
-      this.answers(acts, `${who.id}_`, choices);
+      this.answers(acts, own, choices);
     }
     if (!choices.length) { return undefined; }
     // In the order their author wrote them.
@@ -109,11 +112,17 @@ export class Prologue {
     choices.sort((a, b) => order.indexOf(this.id(a.command)) - order.indexOf(this.id(b.command)));
     return { who: who.id, name: who.name.split(', ')[0]!, text: this.said(seen.get(this.meetingId)!), choices };
   }
-  // Of these acts (and those folded under them), each that answers the meeting: its author's, by the prefix of the
-  // one met, and open now.
-  private static answers(acts: Act[], own: string, into: Meeting['choices']) {
+  // The acts that answer a meeting: each that makes so what the meeting is told until (not answered(party)).
+  static answering(campaign: Pick<CampaignView, 'module'>, met: Pick<Observation, 'when'>): ReadonlySet<string> {
+    const until = new Set(Conjuncts.of(met.when)
+      .flatMap(p => p.kind === 'not' && p.value.kind === 'call' ? [p.value.name] : []));
+    return new Set(campaign.module.actions.filter(a => a.success.some(c => c.kind === 'assert' && until.has(c.call.name)))
+      .map(a => a.id));
+  }
+  // Of these acts (and those folded under them), each that answers the meeting, and open now.
+  private static answers(acts: Act[], own: ReadonlySet<string>, into: Meeting['choices']) {
     for (const a of acts) {
-      if (a.command && !a.disabled && a.does?.startsWith(own) && !into.some(c => c.command === a.command)) {
+      if (a.command && !a.disabled && own.has(a.does ?? '') && !into.some(c => c.command === a.command)) {
         into.push({ label: a.label, command: a.command });
       }
       this.answers(a.children ?? [], own, into);

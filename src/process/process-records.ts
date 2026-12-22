@@ -1,5 +1,6 @@
 import { EntityIndex, type Module, type Objective, type SemanticRecord, SemanticRecords } from 'kyr-lang';
 import { CommandLineage } from '../campaign/command-lineage';
+import { InstalledBy } from '../installed-by';
 import type { ProcessEntry, ProcessIncident, ProcessSource } from './process-view';
 
 // What the authors' own declarations (the semantic records kept beside the rules they were lowered to) say of a
@@ -9,13 +10,12 @@ export class ProcessRecords {
   static own(module: Module, id: string): SemanticRecord | undefined {
     return module.semantic?.find(r => r.lowered.objectives.includes(id));
   }
-  // The situations of the story an aim was written in, by its id's own namespace (oubliette__); every one, for an aim
-  // of no installation's.
-  static beside(module: Module, id: string): SemanticRecord[] {
-    const own = id.includes('__') ? `${id.split('__')[0]}__` : '';
-    return (module.semantic ?? []).filter(r => r.input.kind === 'situation' && (!own || (r.names
-      ? own === `${r.names.installation}__`
-      : r.name.startsWith(own) || r.participants.some(p => p.id.startsWith(own)))));
+  // The situations of the story an aim was written in, by what installed both; every one, for an aim of no
+  // installation's.
+  static beside(module: Module, aim: Objective): SemanticRecord[] {
+    const own = InstalledBy.of(aim);
+    return (module.semantic ?? []).filter(r => r.input.kind === 'situation'
+      && (!own || r.names?.installation === own));
   }
   // The phase that holds, by its authored id; where none does, said as the record of commands says it.
   static phase(at: ProcessSource, r: SemanticRecord): string { return CommandLineage.phase(at.world, r) ?? 'no phase'; }

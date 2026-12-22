@@ -62,13 +62,13 @@ export class Glance {
     const afforded = Affordances.of(scene, screen, reading), visit = { here, aimed: s.aimed };
     const cands = Spent.mark(campaign, screen, { idle: reading.idle, aimed: !!s.aimed }, LedUnchosen.hold(campaign,
       LedAgain.hold(campaign, here, Stranded.hold(campaign, screen, DoableJourneys.drawn(screen, afforded))), visit,
-      c => Promotion.pick(Charge.acts(LedUnchosen.led4(c), screen, Charge.stands(arrival, campaign)), s)[0]?.choice));
+      c => Promotion.pick(Charge.acts(LedUnchosen.led4(c), { campaign, screen }, Charge.stands(arrival, campaign)), s)[0]?.choice));
     // At the opening the four are the charge's (see Charge); the place's lenses and ways hold the rest as ever.
     // Help at hand for the aim followed, as the world has it (AimAside.help, OR-8741), never by whether a row leads
     // to it.
     const helped = !!AimAside.help(campaign, AimLeading.stand(campaign, screen), true);
     const aside = AimAside.of(campaign, screen, helped), out = Threshold.leaving(campaign, screen, reading.named);
-    const led = Charge.acts(aside ? cands.map(c => AimAside.strip(c, screen, aside.room)) : cands, screen,
+    const led = Charge.acts(aside ? cands.map(c => AimAside.strip(c, screen, aside.room)) : cands, { campaign, screen },
       Charge.stands(arrival, campaign));
     // What is held is no step of the aim's either: never gilded back in (OR-417). What is passed over (LedUnchosen) is
     // not led, but is still the aim's way where it is one. Nor a row beyond the hex, the map carried or not: the map's,
@@ -82,7 +82,7 @@ export class Glance {
     const held = TalkWeight.heldFor(campaign, Undertakings.heldFor(campaign, screen, on));
     const folded = HeldLead.fold(campaign, { acts: held, cands: led }, HeldActs.follow(screen), screen);
     const acts = DoableJourneys.within(screen, Charge.once(LedWords.with(campaign, HeldActs.with(folded.acts,
-      folded.pull, screen)), Charge.stands(arrival, campaign) && Charge.of(screen).size > 0), true);
+      folded.pull, screen)), Charge.stands(arrival, campaign) && !!Charge.at(campaign, screen)), true);
     const ways = Promotion.ways(cands, acts, s);
     // The aim this place is about, if one is; said on coming somewhere new, at the opening and on resuming, and when
     // the aims have changed, not on every page (the owner, OWN-53: restrained, and only what is truly held).

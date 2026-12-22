@@ -11,6 +11,11 @@ type Land = NonNullable<RegionChart['land']>;
 export class LandCrossing {
   // The sea and the lakes have no stretch of country (see RegionTracts.cells).
   static readonly water = new Set(['~', 'o']);
+  // Whether a place is the stretch of open country the company is at, by where the land goes from its cell.
+  static at(screen: Pick<Screen, 'region'>, place: string): boolean {
+    const land = screen.region?.land;
+    return !!land?.tracts && land.here !== undefined && land.goes?.[land.here] === place;
+  }
   static of(land: Omit<Land, 'across'>): Record<string, string> {
     if (!land.tracts) { return {}; }
     const known = new Set(land.known);

@@ -1,4 +1,5 @@
 import { type Module, type Objective, type WorldRule, ModuleWriter } from 'kyr-lang';
+import { InstalledBy } from '../installed-by';
 import { ProcessMemo } from './process-memo';
 import type { ProcessSource } from './process-view';
 
@@ -14,10 +15,11 @@ export class ProcessStanding {
   private static read(module: Module, of: Objective, actor: string): WorldRule[] {
     const reads = new Set<string>();
     ModuleWriter.conditionCalls(of.when, c => { reads.add(c.name); return c; });
-    // Only an author's own relation (installed, so named <module>__…): the shared rules' (been, where anyone has
-    // stood) are true wherever the company goes, and had led the survey of a hold out of it.
-    return (module.rules ?? []).filter(r => r.effects.some(e => e.kind === 'assert' && reads.has(e.call.name)
-      && e.call.name.includes('__')) && this.stands(r, actor));
+    // Only an author's own relation (an installation's): the shared rules' (been, where anyone has stood) are true
+    // wherever the company goes, and had led the survey of a hold out of it.
+    const own = new Set(module.relations.filter(r => reads.has(r.name) && InstalledBy.of(r)).map(r => r.name));
+    return (module.rules ?? []).filter(r => r.effects.some(e => e.kind === 'assert' && own.has(e.call.name))
+      && this.stands(r, actor));
   }
   private static stands(r: WorldRule, actor: string): boolean {
     let placed = false;

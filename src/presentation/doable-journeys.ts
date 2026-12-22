@@ -4,6 +4,7 @@ import { JourneyFold } from './journey-fold';
 import { Typography } from './typography';
 import type { Row } from './doable';
 import { Surfaces } from './surfaces';
+import { LandCrossing } from './land-crossing';
 
 interface Journey { command: string; label: string; minutes: number; leaves?: true }
 
@@ -154,8 +155,7 @@ export class DoableJourneys {
     if (JourneyFold.every(screen).some(d => d.id === to && d.crosses)) { return true; }
     const land = screen.region?.land, towns = Object.keys(land?.towns ?? {}), at = this.town(towns, to);
     if (at && screen.exits.some(e => !e.crosses && this.town(towns, e.destination.id) === at)) { return false; }
-    const tract = land?.tracts && to.startsWith(land.tracts) ? Number(to.slice(land.tracts.length)) : undefined;
-    return tract === undefined || tract !== land?.here;
+    return !LandCrossing.at(screen, to);
   }
   private static town(towns: string[], id: string): string | undefined {
     return towns.find(t => id === t || id.startsWith(`${t}_`));

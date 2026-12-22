@@ -1,4 +1,5 @@
 import { EntityIndex, ModuleWriter, ObservationText, type World } from 'kyr-lang';
+import { InstalledBy } from '../installed-by';
 import { PresenterNode } from './presenter-graph';
 
 // A relation of a module, by its name.
@@ -111,12 +112,12 @@ export class KnownCountry {
   get here(): string | undefined { return this.world.one('at', this.actor); }
   toldOf(passage: string): boolean { return this.directions.includes(passage); }
   // The places it stands in a country's relation to (region__surveyed, x1y0__surveyedWell…), in every country: each its
-  // own, named for its module (the owner, OWN-43).
+  // own, declared by the one name in each (the owner, OWN-43; InstalledBy.as).
   looked(end: 'surveyed' | 'surveyedWell' | 'surveyedDim'): string[] {
     return [...this.keep(end, ({ world: w, actor }) => KnownCountry.ending(w.module.relations, end)
       .flatMap(name => w.related(name, actor).map(x => x.args[1]!)))];
   }
-  // The relations of a module named for this end, in its order: found once for its relations as they stand (every
+  // The relations of a module declared by this name, in its order: found once for its relations as they stand (every
   // relation of the world had been gone through three times for every chart drawn).
   private static readonly ends = new WeakMap<readonly Named[], { size: number; by: Map<string, string[]> }>();
   private static ending(relations: readonly Named[], end: string): readonly string[] {
@@ -126,7 +127,7 @@ export class KnownCountry {
       this.ends.set(relations, had);
     }
     let names = had.by.get(end);
-    if (!names) { names = relations.filter(r => r.name.endsWith(`__${end}`)).map(r => r.name); had.by.set(end, names); }
+    if (!names) { names = relations.filter(r => InstalledBy.as(r) === end).map(r => r.name); had.by.set(end, names); }
     return names;
   }
   // The ids its aims' words name, of each aim held: a node of its own, so that a flag an aim's condition reads, written

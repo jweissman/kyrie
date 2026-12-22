@@ -6,7 +6,7 @@
 // answered stays with the company: something in hand, a fact of what it did that it knows of itself (its notes keep
 // it, as the town will), and whoever was met going on to {home}'s inn ({inn}, the inn's taproom), where they remember.
 // The opening sets the meeting apart before the first place (see Prologue): the `meeting`, said near whoever is met,
-// and every act of theirs whose id begins with theirs (carter_…, poacher_…) as its answers, until `answered(party)`.
+// and every act that settles it as its answers, each asserting what it is told until: `answered(actor)`.
 // {home} is the town; {folk} its people. Add an option to add a meeting; nothing in the engine needs to change.
 --- base
   // The town's inn, where whoever was met goes on to, is the origin's own (the region's taproom: see Origins.write).
@@ -86,7 +86,7 @@
     Says "The wagoner says nothing. He turns back to his wheel.".
     On discuss { Assert wayIn(cart_left). Assert answered(actor). Assert knows(actor, cart_left). }
   }
-  // A question, not an answer: kept out of the meeting's answers by its id (Prologue.meeting takes carter_…).
+  // A question, not an answer: it settles nothing (Prologue.answering takes what asserts answered).
   Topic ask_wagoner with carter "Ask the wagoner what he is carrying, and where" when state(cart, ditched) once {
     Says "'Meal for {home}, and the wheel in the ditch a mile from town,' he says. 'Can you give me a hand?'".
   }

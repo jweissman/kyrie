@@ -1,5 +1,6 @@
 import type { Objective } from 'kyr-lang';
 import { ContestedOpening } from '../campaign/contested-opening';
+import { InstalledBy } from '../installed-by';
 import { Process } from './process';
 import { ProcessMemo } from './process-memo';
 import { ProcessRecords } from './process-records';
@@ -22,7 +23,7 @@ export class Processes {
   private static aims(campaign: ProcessSource): readonly Objective[] {
     return ProcessMemo.once(campaign, 'held', () => {
       const own = ContestedOpening.installed(campaign)?.id;
-      return (campaign.module.objectives ?? []).filter(o => (!own || o.id.startsWith(`${own}__`))
+      return (campaign.module.objectives ?? []).filter(o => (!own || InstalledBy.of(o) === own)
         && campaign.world.test(o.when));
     });
   }

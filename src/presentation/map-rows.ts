@@ -4,6 +4,7 @@ import { Doable, type Row } from './doable';
 import { JourneyFold } from './journey-fold';
 import { PlaceFacets } from './place-facets';
 import type { Leaf } from './fold';
+import { LandCrossing } from './land-crossing';
 
 // What the map sets out for, as the engine offers it (OR-152; MT-18): every journey of Doable's that is the map's
 // (Row.map: across the country, a way into another hex), one row a place, in the engine's words, ranked by what the
@@ -33,11 +34,8 @@ export class MapRows {
     }).toSorted((a, b) => Number(!!b.close) - Number(!!a.close) || MapRows.rank(a.leaves) - MapRows.rank(b.leaves)
       || MapRows.kind(a.row) - MapRows.kind(b.row) || a.minutes - b.minutes || a.place.localeCompare(b.place));
   }
-  // Whether the company stands in a stretch of open country (region__t<cell>), where the map is the place itself.
-  private static open(screen: Screen): boolean {
-    const tracts = screen.region?.land?.tracts;
-    return !!tracts && screen.place.id.startsWith(tracts) && /^\d+$/.test(screen.place.id.slice(tracts.length));
-  }
+  // Whether the company stands in a stretch of open country, where the map is the place itself.
+  private static open(screen: Screen): boolean { return LandCrossing.at(screen, screen.place.id); }
   // A way from here into a place on this stretch (one that does not cross into another).
   private static enters(screen: Screen, row: Row, to: string): boolean {
     return screen.exits.some(e => e.destination.id === to && !e.crosses && (e.id === row.id || !!row.to));

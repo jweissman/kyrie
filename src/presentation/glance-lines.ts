@@ -33,9 +33,8 @@ export class GlanceLines {
     const defs = this.defs(campaign.module), present = this.present(screen);
     // The place's own; else, where no line is its own (an opening's, an origin's), one set at it about nothing.
     // At the opening, only the company's charge (see Charge): the rest of the place is the second turn's.
-    const charge = at.arrival === 'opening' && Charge.opening(campaign) && Charge.of(screen).size ? Charge.of(screen)
-      : undefined;
-    const own = this.owned(charge ? Charge.split(at.kept, charge).told : at.kept, defs,
+    const charge = at.arrival === 'opening' && Charge.opening(campaign) ? Charge.at(campaign, screen) : undefined;
+    const own = this.owned(charge ? charge.split(at.kept).told : at.kept, defs,
       { here: screen.place.id, present });
     const sight = at.arrival === 'stay' ? undefined : this.sight(screen, own, { defs, recall: at.recall,
       back: ['return', 'resume'].includes(at.arrival) });
@@ -73,14 +72,14 @@ export class GlanceLines {
   // works (a portal stone's counterweight, said with the way), nor what is told already.
   static readonly listed = 3;
   private static contents(campaign: CampaignView, screen: Screen, at: { defs: Map<string, Observation>;
-    told: (string | undefined)[]; charge?: ReadonlySet<string> }): Glance['contents'] {
+    told: (string | undefined)[]; charge?: Charge }): Glance['contents'] {
     const byId = EntityIndex.of(campaign.module.entities).byId, works = WayBars.works(campaign.module);
     const lined = new Set(screen.observed.flatMap(o => {
       const d = this.def(at.defs, o.id);
       return d?.anchor === 'near' && d.place && !at.told.includes(o.id) ? [d.place] : [];
     }));
     const here = screen.things.filter(t => t.acts.length && !t.note && !at.told.includes(t.id)
-      && (!at.charge || Charge.holds(t.id, at.charge))
+      && (!at.charge || at.charge.thing(t.id))
       && !works.has(t.id) && (byId.get(t.id)?.type === 'item' || (byId.get(t.id)?.type === 'thing' && lined.has(t.id))));
     const ranked = [...here.filter(t => lined.has(t.id)), ...here.filter(t => !lined.has(t.id) && t.valuable),
       ...here.filter(t => !lined.has(t.id) && !t.valuable)].slice(0, this.listed);
@@ -282,7 +281,7 @@ export class GlanceLines {
   private static present(screen: Screen): Set<string> {
     return new Set([...screen.people.filter(p => !p.companion), ...screen.things].map(t => t.id));
   }
-  private static def(defs: Map<string, Observation>, id: string): Observation | undefined {
+  static def(defs: Map<string, Observation>, id: string): Observation | undefined {
     return defs.get(id.split('@')[0]!);
   }
   private static readonly cached = new WeakMap<Module, Map<string, Observation>>();

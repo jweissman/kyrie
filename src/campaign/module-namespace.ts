@@ -55,6 +55,8 @@ export class ModuleNamespace {
   private entities: Record<string, string>;
   private functions: Record<string, string>;
   private kinds: Record<string, string>;
+  // The relations, measures and queries that are the installation's own: neither the shared rules' nor imported.
+  private readonly own: ReadonlySet<string>;
   constructor(private instance: CampaignInstance, private rules: Module, private bindings: ModuleBindings) {
     const scope = `${bindings.id}__`;
     this.ruleEntities = new Set(rules.entities.map(e => e.id));
@@ -69,6 +71,7 @@ export class ModuleNamespace {
     this.functions = Object.fromEntries([...instance.module.relations, ...instance.module.measures,
       ...instance.module.queries].map(f => [f.name, bindings.imports[f.name]
         ?? (shared.includes(f.name) ? f.name : scope + f.name)]));
+    this.own = new Set(Object.keys(this.functions).filter(n => !shared.includes(n) && !bindings.imports[n]));
     this.kinds = Object.fromEntries(instance.module.kinds.map(k => [k, rules.kinds.includes(k) ? k : scope + k]));
     for (const id of this.renamed()) { this.entities[id] = scope + id; }
     this.names = { entities: this.entities, functions: this.functions, kinds: this.kinds };
@@ -210,10 +213,7 @@ export class ModuleNamespace {
         .map(([id, p]) => [this.entities[id] ?? id, this.predicate(p, ['?viewer'])])) } : {},
       kinds: original.kinds.map(k => this.kinds[k]!),
       entities: original.entities.map(e => this.entity(e)),
-      relations: original.relations.map(s => ({ ...s, name: this.functions[s.name]!,
-        types: s.types.map(t => this.kinds[t] ?? t) })),
-      measures: original.measures.map(s => ({ ...s, name: this.functions[s.name]!,
-        types: s.types.map(t => this.kinds[t] ?? t) })),
+      relations: original.relations.map(s => this.signature(s)), measures: original.measures.map(s => this.signature(s)),
       queries: original.queries.map(q => this.query(q)),
       ...original.verbs ? { verbs: original.verbs.map(v => this.verb(v)) } : {},
       pursuits: original.pursuits?.map(p => ({ ...p, actor: this.entities[p.actor]!,
@@ -247,6 +247,12 @@ export class ModuleNamespace {
           return [name, id];
         })) };
   }
+  // A relation or a measure in the installation's names; its own (not the shared rules', nor one imported) says whose
+  // it is and what it was declared as (InstalledBy).
+  private signature(s: Module['relations'][number]): Module['relations'][number] & Declared {
+    return { ...s, name: this.functions[s.name]!, types: s.types.map(t => this.kinds[t] ?? t),
+      ...this.own.has(s.name) ? { installation: this.bindings.id, declaration: s.name } : {} };
+  }
   // A declaration as written, in the installation's names: its id kind:installation/name, and all it names and became
   // as the installation names them (a pursuit keeps its id, a rule and an aim are the installation's own).
   private semantic(r: SemanticRecord): SemanticRecord {
@@ -268,8 +274,9 @@ export class ModuleNamespace {
     return r.lines ? { lines: r.lines.map(l => ({ text: this.text(l.text),
       ...l.by ? { by: this.entities[l.by] ?? l.by } : {} })) } : {};
   }
-  private entity(e: Module['entities'][number]): Module['entities'][number] {
-    return { ...e, ...this.lines(e), id: this.entities[e.id]!, type: this.kinds[e.type] ?? e.type,
+  private entity(e: Module['entities'][number]): Module['entities'][number] & Declared {
+    const id = this.entities[e.id]!, own = id !== e.id && !this.bindings.imports[e.id];
+    return { ...e, ...this.lines(e), id, ...own ? { installation: this.bindings.id } : {}, type: this.kinds[e.type] ?? e.type,
       ...(e.name.includes('{') ? { name: this.text(e.name) } : {}),
       ...(e.creatureId ? { creatureId: `${this.bindings.id}__${e.creatureId}` } : {}),
       ...(e.space ? { space: { ...e.space,
@@ -277,7 +284,7 @@ export class ModuleNamespace {
       ...(e.exit ? { exit: Spatial.scope(e.exit, id => this.entities[id] ?? id) } : {}),
       ...(e.alias ? { alias: { name: e.alias.name.includes('{') ? this.text(e.alias.name) : e.alias.name,
         until: this.entities[e.alias.until] ?? e.alias.until } } : {}),
-      ...(e.roles ? { roles: e.roles.map(r => ({ name: r.name.includes('{') ? this.text(r.name) : r.name,
+      ...(e.roles ? { roles: e.roles.map(r => ({ ...r, name: r.name.includes('{') ? this.text(r.name) : r.name,
         when: this.predicate(r.when) })) } : {}) };
   }
   static record(draft: ModuleDraft, elapsed: number): InstalledModule {

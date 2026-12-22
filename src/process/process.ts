@@ -73,7 +73,7 @@ export class Process implements ProcessView {
   standing(place: string, day = false): boolean { return ProcessStanding.at(this.at, this.of, place, day); }
   get parts(): readonly ProcessPart[] { return ProcessParts.of(this.at, this.of); }
   private get situations(): SemanticRecord[] {
-    return this.record ? [this.record] : ProcessRecords.beside(this.at.module, this.of.id);
+    return this.record ? [this.record] : ProcessRecords.beside(this.at.module, this.of);
   }
   get openIncidents(): readonly ProcessIncident[] { return ProcessRecords.open(this.at, this.situations); }
   get history(): readonly ProcessEntry[] {
