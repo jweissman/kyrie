@@ -159,8 +159,6 @@ describe('the land\'s own chains', () => {
     const [wrong, ...more] = (await KyrLint.run([copy]))[copy]!;
     expect([wrong, more]).toEqual([{ level: 'error', check: 'template', where: copy,
       message: `${copy}:${line}: millar is no kind of element here` }, []]);
-    const [untyped] = KyrLint.template('data/generation/wild/astray.kyrt');
-    expect(untyped!.message).toContain('its holes have no types');
   });
   it('makes of each declaration, filled, what its own Kyr parses to', () => {
     const t = RegionElements.template, kinds = t.kinds();

@@ -608,7 +608,7 @@ author, and C's undertaking; gamma is the rest of C, and D.**
 | Maturity | properties 1, 2, 6 hold; 4 mostly; 5 partly; 3 not yet; language gates 6 of 7 |
 | Expressivity | of 20 probes: 4 near-ripe, 13 green, 3 represented, none ripe |
 | Spine | the extraction gate's 3 conditions unmet; 28 word reads; 82 player files import the campaign, of 164 |
-| Generation | choice keyed everywhere (OR-10361); one chain typed (OR-8707), the other templates not |
+| Generation | choice keyed everywhere (OR-10361); two chains typed as data (OR-10482), the other templates not; a mistake in any told at its line (OR-8707) |
 | Features | 144 of 322 capabilities done |
 | Played quality | cold play median 39 of 100, none above 60 |
 | Responsiveness | 0 of 6 targets met; a new life's first frame 3.5 s; one made ahead shown in 0.16 s, its first press in 1.8 |

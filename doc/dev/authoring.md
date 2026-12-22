@@ -375,10 +375,11 @@ by its own key (`src/world/kyr-template.ts`, held by `test/small/keyed-draws`), 
 - a new option, or a changed weight, changes that group's draw and only that group's.
 
 That makes a new template group the cheapest way to add variation to every world. The loop is in
-[variations-with-deem.md](../../packages/kyr-lang/doc/user-guide/introduction/variations-with-deem.md): change the
-table or template, `bin/kyrie world <seed>` (it compiles every template; a mistake fails here), then
-`bin/kyrie play --world <seed> --as human/thief/Wat "<label>" zzqqxx` to see it offered (an unmatched label lists every
-choice). `bin/kyrie deem browse|sample|compare` is the Deem workbench.
+[variations-with-deem.md](../../packages/kyr-lang/doc/user-guide/introduction/variations-with-deem.md): change the table
+or template, `bin/kyrie lint <file>.kyrt` (it tells a line that is not Kyr where it stands), `bin/kyrie world <seed>`
+(it compiles every template; a mistake fails here), then `bin/kyrie play --world <seed> --as human/thief/Wat "<label>"
+zzqqxx` to see it offered (an unmatched label lists every choice). `bin/kyrie deem browse|sample|compare` is the Deem
+workbench.
 
 **Names** are drawn, not invented: `bin/kyrie suggest names [--kind given|family|place] [--people p] [--like
 <adventure>]` draws free names in a people's manner, and `bin/kyrie names <Surname> <Place> …` says whether each is

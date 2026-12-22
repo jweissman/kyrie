@@ -3,7 +3,7 @@
 // Recommended content
 // must be clean; legacy campaigns are reported so the migration can be measured, not hidden.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, relative, resolve } from 'node:path';
 import { DeclaredLines, ModuleParser, SceneLowering, SceneModules, SymbolTable, type Module, EngineOwned } from 'kyr-lang';
 import { SceneTexts } from './scene-texts';
 import { SceneLint } from './scene-lint';
@@ -22,7 +22,7 @@ import { FictionLint } from './fiction-lint';
 import { LightLint } from './light-lint';
 import { ClaimLint } from './claim-lint';
 import { EffectStringLint } from './effect-string-lint';
-import { SiteKindLint } from './site-kind-lint';
+import { SiteKindLint } from './site-kind-lint'; import { TemplateLint } from './template-lint';
 import { CompoundKindLint } from './compound-kind-lint';
 import { RestatedWeaponLint } from './restated-weapon-lint';
 import { FateChainLint } from './fate-chain-lint';
@@ -181,14 +181,12 @@ export class KyrLint {
     }
     return results;
   }
-  // A template linted by its file (OR-8707): the land's chains, whose holes are typed, are read as a world reads them,
-  // and the first thing wrong is said at the author's own line. No other template says what its holes stand for.
+  // A template linted by its file (OR-8707): the land's chains, whose holes are typed, read as a world reads them, the
+  // first thing wrong said at the author's own line; any other by its grammar, whatever its holes stand for.
   static template(path: string): Finding[] {
     try {
       const text = readFileSync(resolve(this.root, path), 'utf8');
-      if (!/^>>\s*(stands|spawns|storied)\b/m.test(text)) {
-        throw new Error('its holes have no types, so it cannot be linted alone: lint a world that has it (--world <seed>)');
-      }
+      if (!/^>>\s*(stands|spawns|storied)\b/m.test(text)) { return TemplateLint.findings(path, text); }
       RegionElements.read(text, path);
       return [];
     } catch (e) { return [{ level: 'error', check: 'template', where: path, message: (e as Error).message }]; }
@@ -201,6 +199,8 @@ export class KyrLint {
   private static repository(): Record<string, Finding[]> {
     const parsed = this.parsed();
     return { vocabulary: this.vocabulary(parsed), names: this.names(),
+    // Every template of Kyr, by its grammar, at its own lines (OR-8707).
+    templates: this.walk(join(this.root, 'data'), f => f.endsWith('.kyrt')).flatMap(f => this.template(relative(this.root, f))),
     sites: SiteKindLint.findings(SiteKindLint.read(this.root)),
     // Compound kinds named where generation draws a creature (OR-158), against the baseline that only shrinks.
     creatures: CompoundKindLint.run(this.root),
@@ -232,7 +232,7 @@ export class KyrLint {
     }
     return results;
   }
-  static readonly usage = ['kyrie lint [<file>...] [--errors] [--verbose]   the files named (campaigns; the chains, chains.kyrt), or everything',
+  static readonly usage = ['kyrie lint [<file>...] [--errors] [--verbose]   the files named (campaigns; templates, .kyrt), or everything',
     'kyrie lint --world <seed>...                     generated worlds drawn from their seeds',
     'kyrie lint --inventory | --exports               what the corpus declares; every module\'s exports and roles'].join('\n');
   static async main(args: string[]): Promise<number> {
@@ -253,7 +253,7 @@ export class KyrLint {
       // A drawn world is told in full, as recommended content is, but held to its errors only.
       const recommended = this.recommended.includes(where), drawn = seeds.length > 0;
       const tag = recommended ? 'recommended' : drawn ? 'drawn'
-        : ['vocabulary', 'sites', 'creatures', 'speech', 'weapons', 'coverage', 'specs', 'scripts'].includes(where) ? 'repository' : 'legacy';
+        : ['vocabulary', 'templates', 'sites', 'creatures', 'speech', 'weapons', 'coverage', 'specs', 'scripts'].includes(where) ? 'repository' : 'legacy';
       console.log(`${where} [${tag}]: ${errors} errors, ${warnings} warnings${advice ? `, ${advice} to look at` : ''}`);
       for (const f of findings.filter(x => x.level === 'error' || (!only && (verbose || recommended || drawn)))) {
         console.log(`  ${f.level} ${f.check}: ${f.where === where ? '' : `${f.where}: `}${f.message}`);
