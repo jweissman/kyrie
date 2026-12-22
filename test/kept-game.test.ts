@@ -4,7 +4,7 @@ import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
-import { KeptGame } from '../web/engine/kept-game';
+import { KeptGame, type KeptState } from '../web/engine/kept-game';
 import { Played } from './support/played';
 
 // A game kept in the browser is its state, kept after every command, and the world it is played in, kept once. Put
@@ -50,9 +50,10 @@ describe('a game kept in the browser', () => {
     // A world's key is its contents': the same text, the same key.
     expect(KeptGame.key(first.text)).toBe(first.key);
   }, 120000);
-  // A thing given in play is made an entity of the module as it is given: the world kept before it is no longer the
-  // world played in, and is kept again (Mission 19: a game in which Bask had given the corn-store key would not open).
-  it('keeps its world again once something given has grown the module, and opens as it was', async () => {
+  // A thing given in play comes into the world as it is given: the world kept before it had no such thing, and a game
+  // in which Bask had given the corn-store key would not open (Mission 19). The state keeps it, beside the world kept
+  // once (OR-10482; the whole world had been kept again for it).
+  it('keeps something given with its state, beside the world kept before it, and opens as it was', async () => {
     const w = await WorldAssembler.assemble('kite', NodeBundleSource.shared,
       { party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
     const s = await PlaySession.start(w.path, 'kite', w.source), first = KeptGame.keyed(s.checkpoint(true));
@@ -65,13 +66,15 @@ describe('a game kept in the browser', () => {
     await Played.leg(s, PlayerView.choices(s.campaign).find(x => /^region__s1_u_(rats|runaway|apprentice)_job_ask$/
       .test(x.choice.id))!.choice.id);
     const checkpoint = s.checkpoint(true);
-    expect(KeptGame.still(first, checkpoint)).toBe(false);
-    // Kept beside the world from before the gift, as the browser had kept it, it would not open.
-    const stale = KeptGame.join(JSON.parse(JSON.stringify(KeptGame.split(checkpoint, first, []))),
-      JSON.parse(first.text));
+    expect(KeptGame.still(first, checkpoint)).toBe(true);
+    const kept = JSON.parse(JSON.stringify(KeptGame.split(checkpoint, first, []))) as KeptState;
+    expect(kept.checkpoint.save.introduced?.map(e => e.type)).toEqual(['item']);
+    // Kept without it, as the browser had kept it, it would not open.
+    const without = structuredClone(kept);
+    delete without.checkpoint.save.introduced;
+    const stale = KeptGame.join(without, JSON.parse(first.text));
     expect(() => PlaySession.resume(stale.checkpoint, { trusted: true })).toThrow(/creature facts/);
-    const again = KeptGame.keyed(checkpoint), kept = JSON.parse(JSON.stringify(KeptGame.split(checkpoint, again, [])));
-    const whole = KeptGame.join(kept, JSON.parse(again.text));
-    expect(() => PlaySession.resume(whole.checkpoint, { trusted: true })).not.toThrow();
+    const whole = KeptGame.join(kept, JSON.parse(first.text));
+    expect(PlaySession.resume(whole.checkpoint, { trusted: true }).canonical()).toBe(s.canonical());
   }, 120000);
 });

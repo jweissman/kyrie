@@ -8,6 +8,8 @@ export interface WorldDefinition {
   entities: Entity[]; relations: Signature[]; measures: Signature[]; queries: Query[];
   // Who and what is seen only by some: each entity's condition, ?viewer being whoever is looking (Person … Seen when).
   seen?: Record<string, Predicate>;
+  // The kinds of thing there are, where they are listed: who or what comes in play is of one of them (Introduced).
+  kinds?: string[];
 }
 export interface WorldState {
   relations: Call[];

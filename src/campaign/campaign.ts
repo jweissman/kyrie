@@ -369,7 +369,7 @@ export class Campaign implements WatchHost {
     const after = this.world, delta = after.delta(before);
     if (action.resolve) { this.encounter++; } this.updateOutcome();
     const done: CampaignEvent = { action: action.id, ...action.identity ? { act: action.identity } : {}, elapsed: this.current.elapsed, result: success ? 'success' : 'failure',
-      changes: EventDelta.written(delta), combat: combat.filter(e => e.visibility !== 'private'),
+      ...EventDelta.said(delta), combat: combat.filter(e => e.visibility !== 'private'),
       ...ToldNames.response(response, told.places, interrupted, deferred),
       ...(this.definition ? { npc } : {}), ...HostTransitions.spoken(action) };
     const resolution = causal ? CommandResolutions.receipt(action,

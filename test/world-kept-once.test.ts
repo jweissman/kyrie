@@ -44,8 +44,14 @@ describe('the world a game is played in', () => {
     const copy = (module: typeof checkpoint.save.module) => ({ ...checkpoint, save: { ...checkpoint.save, module } });
     expect(KeptGame.still(world, copy({ ...checkpoint.save.module }))).toBe(true);
     expect(KeptGame.still(world, copy({ ...checkpoint.save.module, semantic: [] }))).toBe(true);
-    expect(KeptGame.still(world, copy({ ...checkpoint.save.module, entities: [...checkpoint.save.module.entities] })))
-      .toBe(false);
+    // With someone come into it in play, it is the same world still, and they are the state's to keep; not where a list
+    // of it is another (an installation), nor where one of its own is gone.
+    const { module } = checkpoint.save, given = { ...module.entities[0]!, id: 't__given' };
+    const grown = copy({ ...module, entities: [...module.entities, given] });
+    expect(KeptGame.still(world, grown)).toBe(true);
+    expect(KeptGame.split(grown, world, []).checkpoint.save.introduced).toEqual([given]);
+    expect(KeptGame.still(world, copy({ ...module, relations: [...module.relations] }))).toBe(false);
+    expect(KeptGame.still(world, copy({ ...module, entities: module.entities.slice(1) }))).toBe(false);
   });
   it('is posted to the page once across acts that do not change it, and again after one that does', async () => {
     const { t, host, posted } = await Kept.host();
@@ -54,10 +60,10 @@ describe('the world a game is played in', () => {
     await Kept.act(host, t, /lane/);
     expect(posted.length).toBe(2);
     expect(posted.filter(m => m.world).length).toBe(1);
-    // The module grown (as a thing given in play is made one of its entities): the world is kept again, so that no
+    // The module grown by more than who came into it in play (a country drawn): the world is kept again, so that no
     // save is kept beside a world it no longer matches.
     const module = t.campaign.module;
-    module.entities = [...module.entities, { ...module.entities[0]!, id: 't__given' }];
+    module.relations = [...module.relations, { ...module.relations[0]!, name: 't__drawn' }];
     await Kept.act(host, t, /hall/);
     expect(posted.length).toBe(3);
     expect(posted.at(-1)!.world).toBeDefined();

@@ -1,5 +1,5 @@
 {
- "version": "0.5.0",
+ "version": "0.5.1",
  "world": {
   "Arithmetic": "interface { kind, left, op, right }",
   "Asked": "interface { every?, ids, names, of? }",
@@ -40,10 +40,10 @@
   "SlotReads": "type Map<Map<string, unknown>, [ Map<string, unknown>, KeptRuns ]>",
   "Stamps": "class { agree, displaced, fork, of, stamp, static few, static key, static mark, static second, write, written }",
   "Value": "type NumberValue | Call | Arithmetic | Count",
-  "World": "class { admits, agrees, apply, changes, changesSince, declares, delta, describe, differing, due, held, holds, key, measured, measures, measuresOf, module, number, of, one, placed, related, relatedTo, relates, relationNames, sameAs, sameLine, snapshot, solve, stamp, stamped, stamping, static format, static hash, static key, static literal, static named, static variables, test, view, withModule }",
+  "World": "class { admits, agrees, apply, changes, changesSince, declares, delta, describe, differing, due, held, holds, introduce, introduced, key, measured, measures, measuresOf, module, number, of, one, placed, related, relatedTo, relates, relationNames, sameAs, sameLine, snapshot, solve, stamp, stamped, stamping, static format, static hash, static key, static literal, static named, static variables, test, view, withModule }",
   "WorldChange": "class { static delta, static of, static read }",
-  "WorldDefinition": "interface { entities, measures, queries, relations, seen? }",
-  "WorldDelta": "interface { changes, entities, installed?, measures, relations }",
+  "WorldDefinition": "interface { entities, kinds?, measures, queries, relations, seen? }",
+  "WorldDelta": "interface { changes, entities, installed?, introduced?, measures, relations }",
   "WorldMemo": "class { of, static carrying, static lately }",
   "WorldNamed": "type readonly [ Named<Call>, Named<{ call: Call; value: number; }> ]",
   "WorldReads": "class { static all, static apart, static depth, static note, static noted, static of, static pick, static required, static saw, static under }",

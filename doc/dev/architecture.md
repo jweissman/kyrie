@@ -87,7 +87,9 @@ along[^packages].
   every relation's map until it writes that relation. Each write gets a globally unique **stamp** per relation name,
   and worlds forked from one another form a **line**. Stamps are how caches tell what changed (section 5). What it is
   of is a `WorldDefinition` (`world-definition.ts`), which a `Module` extends: the campaign's world is of a module, and
-  code that needs only the world says `World<WorldDefinition>`.
+  code that needs only the world says `World<WorldDefinition>`. `introduce` is the one way anyone or anything comes into
+  it in play as itself: a new definition that declares them, never a push onto the shared list, so that undoing the
+  command takes them out again. The campaign checks them as they are committed (`CommittedWorld.commit`).
 - `CreatureStore` (`src/creature-store.ts`): bodies. Hit points, mana, conditions, slots and possessions live here,
   not in the world. The world sees them only as facts projected from the store (`src/campaign/projection.ts`,
   `CreatureFacts`). Each creature has its own version, bumped by every write to it.
@@ -259,8 +261,8 @@ assault after it (`Engagement`), each further fight is a further part. Any throw
 - run the **watch loop** (`WatchLoop.pass`, `src/campaign/watch-loop.ts`): time passes a watch at a time;
   conditions expire, people act on plans, rules fire, an activity can be interrupted;
 - compute **`delta = after.delta(before)`** once, the `WorldDelta`;
-- build the event: `ActConsequences.on(...)` for typed consequences, `EventDelta.written(delta)` for the durable
-  text, the visible combat events, the response words;
+- build the event: `ActConsequences.on(...)` for typed consequences, `EventDelta.said(delta)` for the durable
+  text and whom it introduced, the visible combat events, the response words;
 - settle what was perceived (`Perceptions.settle`) and what the rules did in answer;
 - hand it to `CommandResult.act`, with the creature stores before and after and `CommandLineage.of(...)`.
 
@@ -272,7 +274,7 @@ with the telling: `CommandRecord.append` then keeps them together, each frozen, 
 
 | Part | Type and file | What it is |
 |---|---|---|
-| world delta | `WorldDelta`, `packages/kyr-lang/src/world-delta.ts` | each fact or measure come (+) or gone (−), by relation, args and value, with the sets of relations, entities and measures touched. Made by `World.delta` (`WorldDiff`). |
+| world delta | `WorldDelta`, `packages/kyr-lang/src/world-delta.ts` | each fact or measure come (+) or gone (−), by relation, args and value, with the sets of relations, entities and measures touched. Made by `World.delta` (`WorldDiff`). What came into the world with it: an installation by its id (`installed`, `CampaignEvent.installed`); who and what none brought, as entities (`introduced`). |
 | creature delta | `CreatureDelta`, `src/campaign/creature-delta.ts` | the store's changes as the same `Changed` values, names beginning `creature` (`creatureHp`, `creatureXp`, `creatureCarries`…), read only from creatures whose version moved. Joined into the event's changes. |
 | changes (text) | `EventDelta`, `src/campaign/event-delta.ts` | the delta's durable text lines (`+ knows(party, x)`), with the live delta attached to the array by a symbol. Engine code reads `EventDelta.of(event)`, never the text. Only a restored history parses the text back (`WorldChange.delta`). |
 | consequences | `ActConsequence[]`, `src/campaign/act-consequences.ts` and `body-consequences.ts` | typed: acquired, spent, joined, parted, opened, learned, moved, condition, fight-ended, experience, mana, health, level-ready; each `handled: 'told' \| 'covered'`. |
@@ -480,6 +482,7 @@ read (`KeptShape`, `src/kept/kept-shape.ts`; `KeptRecord`, `src/session/kept-rec
 played in changes rarely, so it is kept once under a content key, in IndexedDB where available. The state, which
 changes every command, is kept as a diff against that world after each receipt (`PlaySession.keeping`). Writes go to
 the slot not in use, and the summary naming the slots is written last, so a failed write leaves the last good game.
+What came into the world in play since it was kept (`introduced`) is the state's, not a reason to keep the world again.
 Saves are gzipped and base64'd (`save-codec.ts`). A save file taken elsewhere is plain JSON and opens as well.
 
 **Restore and replay:**

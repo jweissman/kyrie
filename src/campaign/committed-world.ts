@@ -1,4 +1,5 @@
 import { World, type Module, type WorldState, ModuleWriter } from 'kyr-lang';
+import { ModuleInstallations } from './module-installations';
 
 // A campaign's world as last committed, kept as itself. It is written into the campaign's state as its facts only when
 // the state is read whole (a save, the state, an install), not at every commit: Mission 15's profile found the list
@@ -11,7 +12,12 @@ export class CommittedWorld {
   private stale = false;
   constructor(private declared?: Module) {}
   get module(): Module { return this.declared!; }
+  // A world with someone or something in it that came as itself (World.introduce) brings the module that declares them,
+  // checked before it is the campaign's; an installation's is checked as it is joined (ModuleInstallations), and one
+  // gone back to (a command undone) was.
   commit(current: { world: WorldState }, world: World) {
+    const was = this.viewed?.world, came = was && world.module !== was.module ? world.introduced(was) : [];
+    if (came.length) { ModuleInstallations.introduced(was!.module, world, came); }
     this.declared = world.module;
     this.viewed = { state: current.world, module: world.module, world: CommittedWorld.been(world) }; this.stale = true;
   }

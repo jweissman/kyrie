@@ -149,7 +149,7 @@ words stand at 9, over the campaign and the rules as well; one probe of twenty i
 | 1 | A kit's requirements hold together, under one binding (OR-10485) | built (binder-1228) |
 | 2 | `World` is of a narrow definition, which a module extends | built (define-1228) |
 | 3 | The smallest permanent proof: a keep made of plain values, asked, and changed by one delta | built with 2; the runtime's taking of it follows with 4 |
-| 4 | A delta may introduce an entity, a passage among them, as a value | next |
+| 4 | A delta may introduce an entity, a passage among them, as a value | built (introduce-1228) |
 | 5 | One of the land's chains grown by the planner's slots and constraints | after 4 |
 | 6 | The fixed declaration shapes replaced as a chain needs it | with 5, never ahead of a chain |
 | 7 | Something made in play that lasts: kept, asked after by Kyr, consequential, undone | after 5; it is the proof of the whole |

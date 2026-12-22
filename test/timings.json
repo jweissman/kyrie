@@ -1519,6 +1519,7 @@
     "test/small/engine-prebuilt.test.ts": 1675,
     "test/small/engine-word-reads.test.ts": 470,
     "test/small/event-delta.test.ts": 1000,
+    "test/small/introduced-in-play.test.ts": 1800,
     "test/small/every-adventure-placed.test.ts": 227,
     "test/small/every-blow-told.test.ts": 174,
     "test/small/exchange-act.test.ts": 624,

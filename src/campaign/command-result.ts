@@ -42,7 +42,7 @@ export class CommandResult {
     const body = after.creatures ? BodyConsequences.of(bodies, after.creatures[1], after.party ?? [],
       combat.filter(e => e.visibility !== 'private')) : [];
     const consequences = [...after.consequences, ...ActConsequences.doused(done, body, module)];
-    const event: CampaignEvent = { ...done, changes: EventDelta.joined(EventDelta.of(done), after.noted, bodies),
+    const event: CampaignEvent = { ...done, ...EventDelta.said(EventDelta.of(done), after.noted, bodies),
       combat, ...after.resolution ? { resolution: after.resolution } : {},
       ...consequences.length ? { consequences } : {}, ...after.lineage ? { lineage: after.lineage } : {} };
     ActConsequences.perceived(event, after.perceptions, module);

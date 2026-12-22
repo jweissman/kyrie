@@ -1707,9 +1707,17 @@ Feature: Architecture and layers
       entities, relations, measures, queries, who is seen only by some), which imports nothing and which a Module
       extends; none of the files World is made of names a module, but for what a World unsaid is of (test/language-alone
       in the package). A keep of plain values, with no parser loaded, is asked what can be come to and is changed by an
-      ordinary delta (test/world-alone there). Remains: an entity and a passage brought in as values by a delta, which
-      says an installation alone today; the chain grown by the planner; the building drawn from slots and tables, taken
-      by the runtime and added to in play, which the spike alone has shown)
+      ordinary delta (test/world-alone there).
+      28 Dec, introduce-1228: who and what comes into the world in play comes as a value (World.introduce, kyr-lang
+      0.5.1), refused whole where it could not be asked after, and the delta says it beside its facts (introduced), an
+      installation still by its id. The keep gains a room and a passage by one delta, which made again of the keep
+      before gives the keep after (test/world-alone there); in a campaign, by one command, both are in its delta and its
+      history, saved, resumed, undone, replayed, asked after by a query and gone into (test/small/introduced-in-play).
+      A thing given of a kind (Give … to …) is the first the language brings in so: it had been pushed onto the module's
+      list, in no delta and still there once undone. In a made world of 7,685 entities and 1,512 schemas a turn that
+      brings in a room and its way takes 42 ms, a plain one 11, one that installs a module of one room 59.
+      Remains: the chain grown by the planner; the building drawn from slots and tables, taken by the runtime and added
+      to in play, which the spike alone has shown; an author's form for what an act makes, with the thing that needs it)
     How: the lake's chain (OR-8707) is grown by the planner, and a second chain added as data alone; if that one still
       needs TypeScript, the line stops there. Relations stay the one authority, stored by relation (of 1,607, 247 hold
       facts; an indexed query under a microsecond)
@@ -1730,7 +1738,9 @@ Feature: Architecture and layers
       resumed and undone. By its installation, not each entity: a country drawn in play holds 4,837, 237 KB a command.
       What the world held back and had from its start is not said to come. Two things ruled out: an entity made by an
       act alone (nothing asks for one; a thing made is a fact and a creature's record), and one retired (who is gone is
-      said by facts, and stays someone a story can name). A story begun by what happens is OR-10481's
+      said by facts, and stays someone a story can name). A story begun by what happens is OR-10481's.
+      28 Dec: the first ruling is reopened by DR-363 and answered under OR-10482, its measure kept: what an installation
+      brings is said by its id, and only who and what none brought by value (introduced). The second stands
     How: entities have two owners, World.module and Campaign.compiled, kept in step by installation alone: one owner
       first. By the spike's reading, what installation brings in is in no command's delta; that mended here too. After
       OR-10374 and before the undertaking (OR-10480), whose history is read from the deltas

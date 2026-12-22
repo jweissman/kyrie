@@ -1,6 +1,6 @@
 import type { SessionCheckpoint } from '../../src/session/play-session';
 import type { CampaignSave } from '../../src/campaign/campaign-types';
-import type { Call, WorldState, World } from 'kyr-lang';
+import type { Call, Entity, WorldState, World } from 'kyr-lang';
 import type { Entry, SaveSummary } from '../../src/creation/protocol';
 import type { Campaign } from '../../src/campaign/campaign';
 import { FictionalTime } from '../../src/campaign/fictional-time';
@@ -28,7 +28,9 @@ export interface KeptState {
   // The build that kept it (BuildStamp): a game kept by another build is checked as it is opened, not trusted.
   build?: string;
   checkpoint: Omit<SessionCheckpoint, 'save'> & {
-    save: Omit<CampaignSave, 'module' | 'definition' | 'state'> & { state: Omit<State, 'world'>; facts: Facts } };
+    // introduced: who and what came into the world in play since it was kept (KeptGame.grown), its module's last.
+    save: Omit<CampaignSave, 'module' | 'definition' | 'state'> & { state: Omit<State, 'world'>; facts: Facts;
+      introduced?: Entity[] } };
 }
 // A save file: what it holds, and the build that made it.
 export interface Whole { checkpoint: SessionCheckpoint; log?: Entry[]; bound?: string; build?: string }
@@ -48,24 +50,30 @@ export class KeptGame {
     const text = JSON.stringify(part);
     return { key: this.key(text), part, index: this.index(base), text, shape: this.shape(save.module) };
   }
-  // Whether a world kept is still the module played in: the same module, grown by nothing since. A thing given in
-  // play is made an entity of the module as it is given (Consequences.make); kept without it, the world opened again
-  // had no such thing, and the game would not open ("Inconsistent saved creature facts", once Bask gave the corn-store
-  // key: Mission 19's play).
+  // Whether a world kept is still the module played in: the same module, or with who and what has come into it in play
+  // since (a thing given: World.introduce), which the state keeps (split) and puts back (join). Kept without them, the
+  // world opened again had no such thing, and the game would not open ("Inconsistent saved creature facts", once Bask
+  // gave the corn-store key: Mission 19's play); kept whole again for each, a key given had written all of it.
   // The same module is the same parts: a save hands it over as a copy without its semantic records (the compiler's,
   // never kept: SemanticRecords.unwritten), made afresh at every save, whose every other part is the module's own. Read
   // by the copy's identity, every world was kept again after every act, the whole of it, a megabyte and a half packed
   // and written into the browser (OR-1150: "Ask … for news" took seconds).
   static still(world: Keyed, checkpoint: SessionCheckpoint): boolean {
     const { module, definition } = checkpoint.save;
-    return KeptGame.same(world.part.module, module) && world.part.definition === definition
-      && world.shape === this.shape(module);
+    return world.part.definition === definition && world.shape === this.shape(world.part.module)
+      && !!KeptGame.grown(world.part.module, module);
   }
-  static same(kept: CampaignSave['module'], now: CampaignSave['module']): boolean {
-    if (kept === now) { return true; }
+  // What the module played in declares that the one kept does not, where it is that one with more come into it in play
+  // and nothing else: none, where it is the same. An installation makes others of its lists anew besides.
+  static grown(kept: CampaignSave['module'], now: CampaignSave['module']): Entity[] | undefined {
+    if (kept === now) { return []; }
     const was = kept as unknown as Record<string, unknown>, is = now as unknown as Record<string, unknown>;
     const keys = KeptGame.parts(kept);
-    return keys.length === KeptGame.parts(now).length && keys.every(k => was[k] === is[k]);
+    if (keys.length !== KeptGame.parts(now).length || !keys.every(k => k === 'entities' || was[k] === is[k])) {
+      return undefined;
+    }
+    if (kept.entities === now.entities) { return []; }
+    return kept.entities.every((e, i) => e === now.entities[i]) ? now.entities.slice(kept.entities.length) : undefined;
   }
   private static parts(module: object): string[] { return Object.keys(module).filter(k => k !== 'semantic'); }
   static shape(module: CampaignSave['module']): string {
@@ -76,12 +84,13 @@ export class KeptGame {
   // Given the world the checkpoint was taken of (live), its facts are read from it relation by relation.
   static split(checkpoint: SessionCheckpoint, world: Keyed, log: Entry[], live?: World): KeptState {
     const save = checkpoint.save, { world: facts, ...state } = save.state;
+    const introduced = this.grown(world.part.module, save.module) ?? [];
     return { version: 2, world: world.key, build: BuildStamp.current, log, checkpoint: { ...checkpoint, save: {
       version: save.version,
       ...save.actionFormat ? { actionFormat: save.actionFormat } : {}, ...save.schemas ? { schemas: save.schemas } : {},
       state, creatures: save.creatures,
       events: save.events, encounter: save.encounter, observations: save.observations,
-      ...save.joins ? { joins: save.joins } : {},
+      ...save.joins ? { joins: save.joins } : {}, ...introduced.length ? { introduced } : {},
       facts: live ? this.differLive(live, facts.measures, world) : this.differ(facts, world) } } };
   }
   // The same, from the world itself. A relation it still shares with the last world kept (the same list of facts: a
@@ -177,12 +186,14 @@ export class KeptGame {
   static join(parsed: KeptState | Whole | SessionCheckpoint, world?: WorldPart): Whole {
     if (KeptGame.state(parsed)) {
       if (!world) { throw new Error('The world this game was played in is no longer kept in this browser.'); }
-      const { facts, state: { seed, ...state }, ...rest } = parsed.checkpoint.save, gone = new Set(facts.removed);
+      const { facts, introduced, state: { seed, ...state }, ...rest } = parsed.checkpoint.save;
+      const gone = new Set(facts.removed);
       const kept = (world.base ?? []).filter((_, n) => !gone.has(n));
       const relations = this.ordered([...kept, ...facts.tail], facts.names);
       // The world in its place in the state, after the seed, as the game played on holds it.
       const save = { ...rest, state: { seed, world: { relations, measures: facts.measures }, ...state },
-        module: world.module, ...world.definition ? { definition: world.definition } : {} } as CampaignSave;
+        module: introduced ? { ...world.module, entities: [...world.module.entities, ...introduced] } : world.module,
+        ...world.definition ? { definition: world.definition } : {} } as CampaignSave;
       return { checkpoint: { ...parsed.checkpoint, save }, ...parsed.log ? { log: parsed.log } : {},
         ...parsed.bound ? { bound: parsed.bound } : {} };
     }

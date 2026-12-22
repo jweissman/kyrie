@@ -60,6 +60,6 @@ export class AwaitedStagings {
     const kept = result.kept, had = kept.perceptions ?? [];
     const fresh = (perceptions ?? []).filter(p => !had.some(h => h.kind === p.kind && h.id === p.id));
     if (!fresh.length && !noted.changes.length) { return; }
-    result.keep({ ...kept, changes: EventDelta.joined(EventDelta.of(kept), noted), perceptions: [...had, ...fresh] });
+    result.keep({ ...kept, ...EventDelta.said(EventDelta.of(kept), noted), perceptions: [...had, ...fresh] });
   }
 }

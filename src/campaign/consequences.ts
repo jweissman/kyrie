@@ -1,7 +1,7 @@
 import { RuleConstants } from '../ports/rule-constants';
 import { Expressions } from '../rules/expressions';
 import { RandomStreams } from '../rules/random-streams';
-import { ModuleWriter, ItemNames, ObservationText, type Call, type Change, type World } from 'kyr-lang';
+import { EntityIndex, ModuleWriter, ItemNames, ObservationText, type Call, type Change, type Entity, type World } from 'kyr-lang';
 import { Items } from './items';
 import { Effects } from '../effects';
 import type { Creature } from '../creature';
@@ -85,7 +85,7 @@ export class Consequences {
     changes.push(...counted.map(m => ({ kind: 'set' as const, call: m.call, value: ModuleWriter.number(0) })));
     const gifts = [...handed.map(r => r.args as [string, string]),
       ...counted.flatMap(m => Array.from({ length: m.value }, () => m.call.args as [string, string]))];
-    const from = combat.length;
+    const from = combat.length, came: Entity[] = [];
     for (const [given, group] of gifts) {
       const members = definition.actors.find(a => a.id === group)?.members ?? [];
       // A kind given is a new one of it (Give wonders_list_kind to actor: the circus's friction 13, Half the Hive's 5,
@@ -99,10 +99,17 @@ export class Consequences {
       combat.push(...owner ? Items.transfer(creatures, { id: item, label }, owner, taker)
         : Items.take(creatures, taker, { id: item, definition: kind, label }));
       // A thing made as it is given is a thing of the world as a kit's is, of its kind: held, it opens what needs its
-      // kind (a key given with a job had opened nothing: the owner's town quests, 3 November).
+      // kind (a key given with a job had opened nothing: the owner's town quests, 3 November). It comes into the world
+      // with the facts of it, by the command that gives it, and is gone from it with that command undone (OR-10482).
       // Named as a kit's own things are ("a lantern", not "Lantern"): the review's lantern was filled twice over, the
       // act's words and its telling naming it two ways (T24-17).
-      if (made) { this.make(world, made.id, ItemNames.called(label)); changes.push(this.fact('itemKind', made.id, kind)); }
+      if (made) {
+        // One used up and given again under the name it had is in the world already.
+        if (!EntityIndex.of(world.module.entities).byId.has(made.id)) {
+          came.push({ id: made.id, type: 'item', name: ItemNames.called(label) });
+        }
+        changes.push(this.fact('itemKind', made.id, kind));
+      }
       changes.push(...[...world.related('at', item), ...world.related('inside', item)].map(r => this.retract(r)));
       // A thing given is the company's: whoever owned it no longer says "That is mine" of it (M19-178).
       if (world.relates('owns')) {
@@ -116,7 +123,7 @@ export class Consequences {
       const [carrier, thing] = this.spendable(carriers, what, 'id') ?? this.spendable(carriers, what, 'definition') ?? [];
       if (carrier && thing) { Items.drop(creatures, carrier.id, thing.id); }
     }
-    host.commitWorld(world.apply(changes));
+    host.commitWorld(world.introduce(came, changes));
     host.refreshProjection();
     return true;
   }
@@ -129,9 +136,6 @@ export class Consequences {
       if (same?.type === 'gain' && e.type === 'gain') { same.amount = same.amount! + e.amount!; } else { said.push(e); }
     }
     events.push(...said);
-  }
-  private static make(world: World, id: string, name: string) {
-    if (!world.module.entities.some(e => e.id === id)) { world.module.entities.push({ id, type: 'item', name }); }
   }
   private static fact(name: string, ...args: string[]): Change {
     return { kind: 'assert', call: ModuleWriter.call(name, ...args) };

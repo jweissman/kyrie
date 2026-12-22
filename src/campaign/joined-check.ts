@@ -46,6 +46,16 @@ export class JoinedCheck {
     }
     this.checked.add(module); this.bases.delete(module);
   }
+  // Who and what an act brought into the world as itself (World.introduce), checked in the whole it came into and
+  // nothing else asked again: what was checked before it is checked still, and what was not is yet to be.
+  static introduced(was: Module, world: World, came: readonly Entity[], index: ReadonlyMap<string, Entity>) {
+    const { module } = world, part = { ...module, entities: [...came], initial: [], actions: [], rules: [],
+      observations: [], objectives: [], pursuits: [], seen: {} };
+    new ModuleCompiler(RuntimeCapabilities.signatures, true).validate({ ...part, entities: module.entities }, [],
+      { entities: part.entities, relations: [], measures: [], queries: [], index });
+    Discovery.validate(part, world);
+    if (this.checked.has(was)) { this.checked.add(module); } else { this.joined(module, was); }
+  }
   static whole(module: Module, world: World) {
     this.counts.whole++; this.counts.read += this.size(module);
     new ModuleCompiler(RuntimeCapabilities.signatures, true).validate(module);

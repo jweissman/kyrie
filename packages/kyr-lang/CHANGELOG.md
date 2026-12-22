@@ -3,6 +3,7 @@
 One line for each version of the package's public surface (exports.json, held by test/public-exports), newest first. A
 minor version took something away or changed it; a patch only added.
 
+- 0.5.1: who and what comes into a world in play comes as a value (`World.introduce(entities, changes)`, refused whole where an id is taken, a kind or a place is none, or a fact names what is not there), and a delta says them (`WorldDelta.introduced`, `World.introduced(from)`); a definition may list its kinds (`WorldDefinition.kinds`).
 - 0.5.0: a World is of a definition (`WorldDefinition`: who and what there is, the relations and measures, the queries, who is seen only by some), which a `Module` extends and one made of plain values serves as well; `World<D>` is of the definition given it, `World` unsaid of a Module, as before.
 - 0.4.1: what is put once and only teaches can be put again whatever its words (`once only` where it never is), named `…, again` where its label is no `Ask … about`; a scene's line is said by whoever is in view where its speaker's word names two of the cast, and no one is tagged by a title alone.
 - 0.4.0: a conclusion drawn from what is known is an act of the player's (`Inference drain from clay and tide "…" says "…"`; `InferenceSpec`, the semantic kind `inference`).

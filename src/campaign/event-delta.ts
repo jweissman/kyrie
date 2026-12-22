@@ -1,4 +1,5 @@
-import { Delta, WorldChange, type WorldDelta } from 'kyr-lang';
+import { Delta, WorldChange, type Entity, type WorldDelta } from 'kyr-lang';
+import type { CampaignEvent } from './campaign-types';
 
 // What one event of the history changed in the world (CampaignEvent.changes, an NPC's decision's), as values
 // (OR-9505). The record keeps the changes as the history's durable text (Delta.lines), written once where the change
@@ -19,14 +20,18 @@ export class EventDelta {
     if (lines.length) { this.hold(lines, delta); }
     return lines;
   }
-  static of(event: { readonly changes?: readonly string[]; readonly installed?: readonly string[] }): WorldDelta {
-    const facts = this.facts(event.changes), { installed } = event;
+  // Who and what was introduced is no line of the text, but kept beside it as it is (CampaignEvent.introduced).
+  static of(event: { readonly changes?: readonly string[]; readonly installed?: readonly string[];
+    readonly introduced?: readonly Entity[] }): WorldDelta {
+    const facts = this.facts(event.changes, event.introduced), { installed } = event;
     return installed?.length ? { ...facts, installed } : facts;
   }
-  private static facts(lines?: readonly string[]): WorldDelta {
-    if (!lines?.length) { return Delta.none; }
+  private static facts(lines?: readonly string[], introduced?: readonly Entity[]): WorldDelta {
+    if (!lines?.length) { return introduced?.length ? Delta.made([], introduced) : Delta.none; }
     let delta = (lines as Held)[this.key];
-    if (!delta) { delta = WorldChange.delta(lines); this.hold(lines, delta); this.restored++; }
+    if (!delta) {
+      delta = Delta.made(WorldChange.delta(lines).changes, introduced); this.hold(lines, delta); this.restored++;
+    }
     return delta;
   }
   // A copy of an event to keep (the record's own: CommandRecord.append), its delta and its NPCs'
@@ -44,7 +49,10 @@ export class EventDelta {
   private static hold(lines: readonly string[], delta: WorldDelta) {
     if (Object.isExtensible(lines)) { Object.defineProperty(lines, this.key, { value: delta, configurable: true }); }
   }
-  // The changes of one command made in parts (its act, what was learned by it, its flight from a fight), one after
-  // another, as one record.
-  static joined(...parts: readonly WorldDelta[]): string[] { return this.written(Delta.joined(...parts)); }
+  // What an event says of the changes of one command made in parts (its act, what was learned by it, its flight from
+  // a fight), one after another, as one record: their text, and who and what was introduced among them.
+  static said(...parts: readonly WorldDelta[]): Pick<CampaignEvent, 'changes' | 'introduced'> {
+    const delta = Delta.joined(...parts), { introduced } = delta;
+    return { changes: this.written(delta), ...introduced ? { introduced: [...introduced] } : {} };
+  }
 }

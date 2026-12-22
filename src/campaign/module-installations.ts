@@ -212,6 +212,13 @@ export class ModuleInstallations {
   static check(module: Instance['module'], world: World) {
     JoinedCheck.check(module, world, this.keyed.entities.index(module.entities));
   }
+  // Who and what came into a world by an act, as itself (CommittedWorld): checked in the whole it came into, whose
+  // lists' index is carried to it.
+  static introduced(was: Module, world: World, came: readonly Module['entities'][number][]) {
+    const { module } = world;
+    this.keyed.entities.grown(was.entities, module.entities);
+    JoinedCheck.introduced(was, world, came, this.keyed.entities.index(module.entities));
+  }
   // A part's exports are its host's, as if declared by it (another module imports the company's approach as the
   // region's): the host's installation, with them.
   private static joinedTo(installations: InstalledModule[], draft: ModuleDraft, elapsed: number): InstalledModule[] {

@@ -1,5 +1,6 @@
-import type { Call, WorldDefinition } from './world-definition';
+import type { Call, Change, Entity, WorldDefinition } from './world-definition';
 import type { World } from './world';
+import type { WorldNamed } from './world-placing';
 import { FactLineage } from './fact-lineage';
 import { WorldReads } from './world-reads';
 import { Delta, type Changed, type WorldDelta } from './world-delta';
@@ -49,27 +50,53 @@ export class WorldDiff {
     for (const [key, m] of now ?? []) { if (then?.get(key)?.value !== m.value) { out.push(m.call); } }
     for (const [key, m] of then ?? []) { if (!now?.has(key)) { out.push(m.call); } }
   }
+  // What changed from an earlier world to a later one, as the changes that make the one the other (World.changesSince):
+  // facts taken away, then facts written, then measures set; only the names whose maps the two do not share.
+  static since([facts, measures]: WorldNamed, [nowFacts, nowMeasures]: WorldNamed): Change[] {
+    const retracted: Change[] = [], asserted: Change[] = [], set: Change[] = [];
+    for (const name of new Set([...facts.keys(), ...nowFacts.keys()])) {
+      const was = facts.get(name), is = nowFacts.get(name);
+      if (was === is) { continue; }
+      for (const [key, call] of was ?? []) { if (!is?.has(key)) { retracted.push({ kind: 'retract', call }); } }
+      for (const [key, call] of is ?? []) { if (!was?.has(key)) { asserted.push({ kind: 'assert', call }); } }
+    }
+    for (const name of new Set([...nowMeasures.keys(), ...measures.keys()])) {
+      const was = measures.get(name), is = nowMeasures.get(name);
+      if (was === is) { continue; }
+      for (const [key, m] of is ?? []) {
+        if (was?.get(key)?.value !== m.value) { set.push(this.set(m.call, m.value)); }
+      }
+      // One gone to nothing (held no longer), set to nothing: the last coin spent went untold (OR-10067).
+      for (const [key, m] of was ?? []) { if (!is?.has(key) && m.value) { set.push(this.set(m.call, 0)); } }
+    }
+    return [...retracted, ...asserted, ...set];
+  }
+  private static set(call: Call, value: number): Change {
+    return { kind: 'set', call, value: { kind: 'number', value } };
+  }
   // What changed from an earlier world to a later one (World.delta): the facts and measures gone, then those come,
   // each sorted by its words: of the same line, only the names written since, and of those only what differs; of
-  // another, everything. Made as values, never read back from words; its words (World.changes) are its lines.
+  // another, everything; and who and what was introduced since. Made as values, never read back from words; its words
+  // (World.changes) are its lines.
   static delta(from: World<WorldDefinition>, to: World<WorldDefinition>): WorldDelta {
-    if (!from.sameLine(to)) { return this.made(this.whole(this.entries(from), this.entries(to))); }
+    const came = to.introduced(from);
+    if (!from.sameLine(to)) { return this.made(this.whole(this.entries(from), this.entries(to)), came); }
     const names = new Set(to.stamping.written(from.stamping, true)), whole = new Set<string>();
     const gone: Entry[] = [], come: Entry[] = [];
     for (const name of names) {
       WorldReads.saw(name);
       if (!this.lined(from.held(name), to.held(name), gone, come)) { whole.add(name); }
     }
-    if (!whole.size) { return this.made({ gone, come }); }
+    if (!whole.size) { return this.made({ gone, come }, came); }
     const rest = this.whole(this.entries(from, whole), this.entries(to, whole));
-    return this.made({ gone: gone.concat(rest.gone), come: come.concat(rest.come) });
+    return this.made({ gone: gone.concat(rest.gone), come: come.concat(rest.come) }, came);
   }
   static changes(from: World<WorldDefinition>, to: World<WorldDefinition>): string[] {
     return Delta.lines(this.delta(from, to));
   }
-  private static made({ gone, come }: { gone: Entry[]; come: Entry[] }): WorldDelta {
+  private static made({ gone, come }: { gone: Entry[]; come: Entry[] }, came: readonly Entity[]): WorldDelta {
     return Delta.made([...this.sorted(gone).map(e => this.changed('-', e)),
-      ...this.sorted(come).map(e => this.changed('+', e))]);
+      ...this.sorted(come).map(e => this.changed('+', e))], came);
   }
   private static sorted(entries: Entry[]): Entry[] {
     return entries.sort((a, b) => a.text < b.text ? -1 : a.text > b.text ? 1 : 0);

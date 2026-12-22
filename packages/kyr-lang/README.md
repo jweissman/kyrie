@@ -83,6 +83,9 @@ module.entities.map(e => e.id);   // ['hall', 'yard']
 - `World` holds its facts. It reads only a module's `WorldDefinition` (its entities, relations, measures, queries, and
   who is seen only by some), so a definition made of plain values, with no source and no parser, makes one too
   (test/world-alone). `World` unsaid is of a `Module`; what takes any world says `World<WorldDefinition>`.
+- `world.introduce(entities, changes)` is the world with someone or something more in it: a room and the way to it, each
+  an entity, and the facts of both. Its definition declares them; the world before, and its definition, stay as they
+  were. `after.delta(before)` says them (`introduced`) beside its changes.
 
 `ModuleParser.predicate('at(?who, hall)')` reads one condition.
 

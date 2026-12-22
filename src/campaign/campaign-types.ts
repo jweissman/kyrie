@@ -4,7 +4,7 @@ import type { CommandResolution } from './command-resolution';
 import type { CampaignDefinition } from './definition';
 import type { Creature } from '../creature';
 import type { Fighter, CombatEvent } from '../model';
-import type { ActionIdentity, WorldState } from 'kyr-lang';
+import type { ActionIdentity, Entity, WorldState } from 'kyr-lang';
 import type { PendingAction } from './campaign-tick';
 
 // What a campaign is and leaves behind: its state, its save, and the record of each command.
@@ -79,6 +79,8 @@ export interface CampaignEvent {
   action: string; elapsed: number; changes: string[];
   // What came into the world by it, by its installation (OR-10483): who and what each holds is the module's to say.
   installed?: string[];
+  // And who and what came by it as itself, that no installation brought (World.introduce; OR-10482): as it was then.
+  introduced?: Entity[];
   // The act committed, by its one identity (OR-7968): read off the act carried out, never looked up by its name; the
   // same act under whatever name its installation stores it by (action).
   act?: ActionIdentity;

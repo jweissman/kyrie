@@ -1,9 +1,9 @@
-import type { Call, Change, NumberValue, Predicate, Query, Signature, Value, WorldDefinition, WorldState } from './world-definition';
+import type { Call, Change, Entity, NumberValue, Predicate, Query, Signature, Value, WorldDefinition, WorldState } from './world-definition';
 import type { Module } from './module'; import { Arithmetic } from './arithmetic'; import { ComputedRelations } from './computed-relations'; import { RelationViews } from './relation-views';
 import { Asking } from './asking'; import { QueryModes } from './query-modes'; import { Counts } from './counts';
 import { Displaced } from './displaced'; import { FactLineage } from './fact-lineage'; import { Stamps } from './stamps'; import { WorldReads } from './world-reads'; import { DeclaredReads } from './declared-reads';
 import { WorldDiff } from './world-diff'; import type { WorldDelta } from './world-delta'; import { ForkedMap } from './forked-map';
-import { SharedFacts } from './shared-facts'; import { WorldPlacing, type Placing, type WorldNamed } from './world-placing';
+import { SharedFacts } from './shared-facts'; import { Introduced } from './introduced'; import { EntityIndex } from './entity-index'; import { WorldPlacing, type Placing, type WorldNamed } from './world-placing';
 
 // Name lookups for a module's signatures. Modules are assembled before execution; a changed signature list
 // (by identity or length) rebuilds the index.
@@ -34,6 +34,9 @@ export class World<D extends WorldDefinition = Module> {
   // telling two worlds apart (a planner's visited states) never sorts every fact (see key).
   private sums: [number, number] = [0, 0];
   private memoSnapshot?: WorldState;
+  // Who and what came into this line of worlds as itself, in the order they came (introduce), apart from what an
+  // installation declares (withModule).
+  private came: readonly Entity[] = [];
   private static readonly signatures = new WeakMap<WorldDefinition, Signatures>();
   constructor(readonly module: D, state: WorldState = { relations: [], measures: [] }) {
     this.byName = new ForkedMap(); this.measuresByName = new ForkedMap();
@@ -46,7 +49,7 @@ export class World<D extends WorldDefinition = Module> {
     next.byName = from.byName.fork(); next.measuresByName = from.measuresByName.fork();
     next.owned = new Set(); next.ownedMeasures = new Set();
     next.count = from.count; next.measureCount = from.measureCount;
-    next.stamps = from.stamps.fork(); next.sums = [...from.sums]; next.lineage = from.lineage;
+    next.stamps = from.stamps.fork(); next.sums = [...from.sums]; next.lineage = from.lineage; next.came = from.came;
     return next;
   }
   private static copy(call: Call): Call { WorldDiff.saw(call); return { ...call, args: [...call.args] }; }
@@ -277,6 +280,22 @@ export class World<D extends WorldDefinition = Module> {
     for (const change of due) { next.change(change, counts, displaced); }
     return next;
   }
+  // Who and what comes into the world as itself, and the changes that come with them (a room, the way to it and the
+  // facts of both), at once or not at all (see Introduced): the world after, which declares them. This one and what it
+  // is of stay as they were, so that whoever goes back to it goes back to a world without them.
+  introduce(entities: readonly Entity[], changes: readonly Change[] = []): World<D> {
+    if (!entities.length) { return this.apply(changes); }
+    const come = structuredClone(entities), next = World.fork(this);
+    (next as { module: D }).module = Introduced.into(this.module, come, changes);
+    next.came = [...this.came, ...come]; return next.apply(changes);
+  }
+  // Who and what is there and was not in an earlier world: of its line, those introduced since (what an installation
+  // brought is its own to say); of another, whatever that one does not declare.
+  introduced(from: World<WorldDefinition>): readonly Entity[] {
+    if (this.module === from.module) { return []; }
+    if (this.sameLine(from)) { const had = new Set(from.came); return this.came.filter(e => !had.has(e)); }
+    const had = EntityIndex.of(from.module.entities).byId; return this.module.entities.filter(e => !had.has(e.id));
+  }
   // What of a consequence is made in this world: each guarded change only where its guard holds here, before any of
   // them is made (they are one moment: a guard is never read over what its fellows write), and then as a change with
   // no guard, so that what is due is not asked again of a later world (a journey's effects, made as it arrives).
@@ -449,26 +468,9 @@ export class World<D extends WorldDefinition = Module> {
       : this.allMeasures();
     return [...facts.map(World.format), ...measures.map(entry => `${World.format(entry.call)} = ${entry.value}`)].sort();
   }
-  // What changed from an earlier world to this one, as the changes that make the one the other: facts taken away, then
-  // facts written, then measures set; only the names whose maps the two do not share are looked at.
+  // What changed from an earlier world to this one, as the changes that make the one the other (WorldDiff).
   changesSince(prior: World<WorldDefinition>): Change[] {
-    WorldReads.all(); const retracted: Change[] = [], asserted: Change[] = [], set: Change[] = [];
-    for (const name of new Set([...prior.byName.keys(), ...this.byName.keys()])) {
-      const was = prior.byName.get(name), is = this.byName.get(name);
-      if (was === is) { continue; }
-      for (const [key, call] of was ?? []) { if (!is?.has(key)) { retracted.push({ kind: 'retract', call }); } }
-      for (const [key, call] of is ?? []) { if (!was?.has(key)) { asserted.push({ kind: 'assert', call }); } }
-    }
-    for (const name of new Set([...this.measuresByName.keys(), ...prior.measuresByName.keys()])) {
-      const was = prior.measuresByName.get(name), is = this.measuresByName.get(name);
-      if (was === is) { continue; }
-      for (const [key, m] of is ?? []) { if (was?.get(key)?.value !== m.value) { set.push({ kind: 'set', call: m.call, value: { kind: 'number', value: m.value } }); } }
-      // One gone to nothing (this world holds it no longer), set to nothing: the last coin spent went untold
-      // (OR-10067).
-      for (const [key, m] of was ?? []) { if (!is?.has(key) && m.value) { set.push({ kind: 'set', call: m.call, value: { kind: 'number', value: 0 } }); } }
-    }
-    return [...retracted, ...asserted, ...set];
-  }
+    WorldReads.all(); return WorldDiff.since(World.named(prior), World.named(this)); }
   // The facts and measures of these names that differ between an earlier world of this line and this one: held in one
   // and not the other, or of another value (one gone to nothing among them), in no order to count on (WorldDiff).
   differing(prior: World<WorldDefinition>, names: readonly string[]): Call[] {
@@ -476,6 +478,7 @@ export class World<D extends WorldDefinition = Module> {
   // What changed from an earlier world to this one, as "- fact" and "+ fact" lines: of the same line, only what was
   // written since is compared; of another, everything (WorldDiff).
   changes(from: World<WorldDefinition>): string[] { return WorldDiff.changes(from, this); }
-  // The same, as values (OR-9505): what a command carries live, its words written only for the history.
+  // The same, as values (OR-9505), with who and what was introduced: what a command carries live, its words written
+  // only for the history.
   delta(from: World<WorldDefinition>): WorldDelta { return WorldDiff.delta(from, this); }
 }

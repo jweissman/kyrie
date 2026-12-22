@@ -1,5 +1,5 @@
 import { Nearby } from './nearby';
-import { ObservationText, ModuleWriter, type Module, type World, KyrObservations, Delta, type Changed,
+import { ObservationText, ModuleWriter, type Module, type World, KyrObservations, Delta, type Changed, type Entity,
   type WorldDelta, type Observation, type WorldRule } from 'kyr-lang';
 import type { CampaignEvent } from './campaign-types';
 import { CampaignTick, type Happening, type TickHost } from './campaign-tick';
@@ -55,11 +55,13 @@ export class Perceptions {
   // to the host, and noted among the command's changes; answered says whether the rules did anything.
   static settle(host: TickHost, seen: { before: World; after: World; happenings: Happening[] }):
     { perceptions: CampaignEvent['perceptions']; noted: WorldDelta; answered: boolean } {
-    const module = host.module, player = host.playerActor;
-    let world = seen.after, perceived = this.after(module, { ...seen, player }), answered = false;
+    // Its module read as it stands (host.module): the rules' answer may bring something into the world.
+    const player = host.playerActor;
+    let world = seen.after, perceived = this.after(host.module, { ...seen, player }), answered = false;
     const all = [...perceived ?? []], noted: Changed[] = [];
+    let came: readonly Entity[] = [];
     for (let pass = 0; perceived && pass < 3; pass++) {
-      const learned = this.witness(module, world, player, perceived);
+      const learned = this.witness(host.module, world, player, perceived);
       if (!learned.changes.length) { break; }
       const since = host.world;
       host.commitWorld(since.apply(learned.changes));
@@ -67,18 +69,20 @@ export class Perceptions {
       all.push(...learned.told);
       const known = host.world, said = CampaignTick.answer(host, since);
       if (host.world !== known) {
-        answered = true; host.refreshProjection(); noted.push(...host.world.delta(known).changes);
+        answered = true; host.refreshProjection();
+        const { changes, introduced } = host.world.delta(known);
+        noted.push(...changes); came = came.concat(introduced ?? []);
       }
       world = host.world;
-      perceived = this.after(module, { ...seen, player, after: world, happenings: said });
+      perceived = this.after(host.module, { ...seen, player, after: world, happenings: said });
       all.push(...(perceived ?? []).filter(p => !all.some(a => a.kind === p.kind && a.id === p.id)));
     }
     // What is learned is told as the company knows it at the end of the moment: word of the hobs' hold, with the
     // name the same word gave the place, not what it looks like to a stranger (see KitWord).
     const told = all.map(p => p.kind === 'discovery'
-      ? { ...p, text: ObservationText.render(module.entities.find(e => e.id === p.id)!.name, world) } : p);
+      ? { ...p, text: ObservationText.render(host.module.entities.find(e => e.id === p.id)!.name, world) } : p);
     return { perceptions: told.length || perceived ? told.filter((p, i) => told.findIndex(a => a.kind === p.kind
-      && a.id === p.id) === i) : undefined, noted: Delta.made(noted), answered };
+      && a.id === p.id) === i) : undefined, noted: Delta.made(noted, came), answered };
   }
   static after(module: Module, seen: { before: World; after: World; player: string | undefined;
     happenings: Happening[] }): CampaignEvent['perceptions'] {

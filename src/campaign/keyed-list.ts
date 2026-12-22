@@ -25,6 +25,12 @@ export class KeyedList<T> {
     if (index.size !== from.length) { return; }
     this.kept.delete(from); this.kept.set(to, { size: to.length, index });
   }
+  // The same list with more after it (who came into the world in play: ModuleInstallations.introduced): the index
+  // moved to it, caught up as it is next read.
+  grown(from: readonly T[], to: readonly T[]): void {
+    const at = this.kept.get(from);
+    if (at) { this.kept.delete(from); this.kept.set(to, at); }
+  }
   // The left with what the right names that it does not (each once), sharing both's values: the left's index moved
   // to it.
   union(left: readonly T[], right: readonly T[]): T[] {

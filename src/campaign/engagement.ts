@@ -147,7 +147,7 @@ export class Engagement {
     const told: CampaignEvent = { ...kept, ...this.response(response, quotes, gone),
       combat: [...first.combat, ...fight.combat],
       perceptions: [...before, ...(fight.perceptions ?? []).filter(p => !p.assailants?.some(f => others.includes(f)))],
-      changes: EventDelta.joined(EventDelta.of(fight), after.delta(world)),
+      ...EventDelta.said(EventDelta.of(fight), after.delta(world)),
       prelude: { ...first.prelude ? this.onset(first.prelude, first, lines)
         : { action: first.action, fought: first.combat.length, ...(first.response ? { response: first.response } : {}),
           ...(first.perceptions?.length ? { perceptions: first.perceptions } : {}) }, ...this.came(first) },
@@ -195,7 +195,7 @@ export class Engagement {
     const { response, quotes, ...rest } = event;
     result.keep({ ...rest, ...this.response(response, quotes, gone),
       perceptions: event.perceptions?.filter(p => !p.assailants?.some(f => foes.includes(f))),
-      changes: EventDelta.joined(EventDelta.of(event), after.delta(world)), fledTo: back });
+      ...EventDelta.said(EventDelta.of(event), after.delta(world)), fledTo: back });
   }
   private static ran(event: CampaignEvent): boolean {
     return event.combat.some(e => e.type === 'end' && e.outcome === 'escaped' && e.fled?.team !== 'goblins');
