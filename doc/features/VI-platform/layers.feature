@@ -1695,7 +1695,14 @@ Feature: Architecture and layers
       added as text by a spec (test/lake-elements). What a chain still cannot say without TypeScript: a ground that is
       not a lake, a river, a wood, a fen, a heath or a fell (the open meadow, a road, a town); and a declaration of a
       shape no chain has yet (ElementLowering.shapes). The rest of this row is not begun: the narrow schema, and the
-      chain grown by the planner)
+      chain grown by the planner.
+      28 Dec, author-1228: a third and a fourth are in, written from the authoring guide with no file of src, web or
+      packages touched: a turf-hut on a fen, whose cutter has the man in the peat (data/situations/peat-man), and a
+      pinfold on a heath, whose pinder holds a heifer (data/situations/pound-heifer). Further that a chain cannot say:
+      an hour, or any condition of a person (Seen when), so that the pinder's sleep is the situation's; and a sign of
+      the map for a pen or a hut, which both show as a camp. A story's roles are written twice, in its module.json and
+      in picayunes.json, held to one another by a spec. A person's name yields to one who has it already, so a chain
+      taken out gives it back to a later one's (test/lake-elements says so now: it had held by luck))
     How: the solver's narrow type goes in with OR-10369. Then the lake's chain (OR-8707) is grown by the planner, and a
       second chain added as data alone; if that one still needs TypeScript, the line stops there. Relations stay the one
       authority, stored by relation (of 1,607, 247 hold facts; an indexed query under a microsecond)

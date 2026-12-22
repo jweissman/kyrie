@@ -463,6 +463,21 @@ Feature: Countries and regions
     In: somebody living at a mill
     Test: is come to, asked, and helped: the toll-dish
 
+  Scenario: A turf-hut on a fen grows its cutter, and the cutter a story with three ends, written from the guide alone (OR-10482)
+    Spec: test/wild-meetings.test.ts
+    In: somebody living at a turf-hut, or keeping a pinfold
+    Test: is come to, asked, and answered: the man in the peat
+
+  Scenario: A pinfold, a kind of place the library had not had, is kept by a pinder, who lets a stray out for its fine (OR-10482)
+    Spec: test/wild-meetings.test.ts
+    In: somebody living at a turf-hut, or keeping a pinfold
+    Test: is come to, asked, and helped: the heifer
+
+  Scenario: The pinder sleeps by night, and the gate can be lifted: a chain is on it afterwards, and the fine dearer (OR-10482)
+    Spec: test/small/picayunes.test.ts
+    In: a picayune
+    Test: or by night, with its keeper asleep: a chain on the gate from then on, and the fine dearer
+
   Scenario: A chain added to the land's moves nothing of another's (OR-10482)
     Spec: test/lake-elements.test.ts
     In: the chains the land grows
