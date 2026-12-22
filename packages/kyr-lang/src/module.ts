@@ -38,8 +38,11 @@ export interface Entity {
   lines?: EventLine[];
   // What a place is called by a company that does not know the fact naming it ("a lone tower").
   alias?: { name: string; until: string };
-  // Who someone is while something holds, the first that does, instead of who they are otherwise.
-  roles?: { name: string; when: Predicate }[];
+  // Who a person is, where their name is said with it ("Garth, shepherd": shepherd), as their author gave it.
+  role?: string;
+  // Who someone is while something holds, the first that does, instead of who they are otherwise (role: what of that
+  // name says who they are, as above; none for a name that is the whole of it).
+  roles?: { name: string; when: Predicate; role?: string }[];
 }
 // A measure may say the most it can be (Measure fondness(group) at most 10): a change past it stops there. A
 // relation may name the part each argument plays (roles), the same length as its types.
@@ -265,6 +268,8 @@ export interface LandChart {
   // Where along each road its way room stands (its crossing, or its middle: see RegionRoads.room), the cell a company
   // on the road is at.
   rooms?: Record<string, number>;
+  // The place on it that each site's ground is, by the site: where its door opens on the country.
+  grounds?: Record<string, string>;
 }
 export interface WorldState {
   relations: Call[];

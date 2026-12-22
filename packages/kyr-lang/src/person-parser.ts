@@ -329,11 +329,13 @@ export class PersonParser {
     // A person's role follows their name ("Garth, shepherd"), unless it only repeats it, or it is what each
     // of a numbered group is ("a cave spider") rather than the group ("a sow bear and her grown cub").
     const each = (p.count ?? 1) > 1 && !/ and |,/.test(p.role ?? '');
-    const named = p.role && !each && p.role.toLowerCase() !== p.name.toLowerCase() ? `${p.name}, ${p.role}` : p.name;
+    const said = !each && p.role?.toLowerCase() !== p.name.toLowerCase() ? p.role : undefined;
     // What they are called while something holds comes before who they are while something else does.
     const roles = p.roles?.toSorted((a, b) => Number(!!b.whole) - Number(!!a.whole));
-    module.entities.push({ id: p.id, name: named, type: 'group',
-      ...roles ? { roles: roles.map(r => ({ name: r.whole ? r.role : `${p.name}, ${r.role}`, when: r.when })) } : {} });
+    module.entities.push({ id: p.id, name: said ? `${p.name}, ${said}` : p.name, type: 'group',
+      ...said ? { role: said } : {},
+      ...roles ? { roles: roles.map(r => r.whole ? { name: r.role, when: r.when }
+        : { name: `${p.name}, ${r.role}`, when: r.when, role: r.role }) } : {} });
     if (p.place) { module.initial.push({ kind: 'assert', call: { kind: 'call', name: 'at', args: [p.id, p.place] } }); }
     if (p.arrives) { PersonParser.arrives(module, p.id, p.arrives); }
     if (peaceable) { module.initial.push({ kind: 'assert', call: { kind: 'call', name: 'peaceable', args: [p.id] } }); }

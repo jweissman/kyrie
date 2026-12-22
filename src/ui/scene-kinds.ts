@@ -44,7 +44,7 @@ export class SceneKinds {
     const own = this.named(screen.place, parent?.id);
     const inner = [...screen.path].reverse()
       .filter(p => p.id !== screen.place.id && ['level', 'site'].includes(p.kind));
-    const kins = inner.map(p => this.named(p)?.kind ?? (p.kind === 'site' ? this.marked(screen, p) : undefined))
+    const kins = inner.map(p => this.named(p)?.kind ?? (p.kind === 'site' ? this.marked(screen) : undefined))
       .filter(k => !!k && !this.generic.has(k.kind)) as SceneKind[];
     // A part of the nearest that paints it its own way: a barrow's chamber is its chamber, not a cathedral's hall.
     if (own && kins[0]?.parts?.[own.kind.kind]) { return { kind: kins[0], part: own.kind.kind }; }
@@ -54,8 +54,8 @@ export class SceneKinds {
   }
   // A site named by a name and no kind (Dolorechies) is what the map marks the ground it opens from for (a barrow):
   // its chambers had been a cathedral's and a scholar's room (Mission 20's third cold round, D 114, 124).
-  private static marked(screen: Screen, site: PlaceRef): SceneKind | undefined {
-    const mark = screen.region?.land?.marks.find(m => site.id.startsWith(`${m.id}_`));
+  private static marked(screen: Screen): SceneKind | undefined {
+    const land = screen.region?.land, mark = land?.marks.find(m => m.id === land.ground);
     return mark && this.kinds.find(k => k.kind === mark.kind);
   }
   // How a place of the kind is painted where it is: as its part, where the kind paints that part, else as the kind.

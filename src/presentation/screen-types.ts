@@ -393,7 +393,8 @@ export interface RegionChart {
   // town; the known cells of each stretch of wild country; and what names mean. The board and the flat map draw
   // both by these, and work out nothing of their own about what is known.
   land?: { width: number; height: number; cover: string; rivers: number[][]; roads: Record<string, number[]>;
-    known: number[]; here?: number;
+    // ground: the place on it that the site the company is in stands on (LandChart.grounds).
+    known: number[]; here?: number; ground?: string;
     // sign: what the world says it is on the land, where its kind does not (a way into wild country, a grove, a ford:
     // LandChart.signs); form: how a site of shapes stands (a square tower: LandChart.forms).
     marks: { id: string; name: string; cell: number; kind: string; visited: boolean; here: boolean; state: Knowing;

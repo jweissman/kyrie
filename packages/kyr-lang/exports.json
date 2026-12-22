@@ -1,5 +1,5 @@
 {
- "version": "0.3.4",
+ "version": "0.3.5",
  "world": {
   "Arithmetic": "interface { kind, left, op, right }",
   "Asked": "interface { every?, ids, names, of? }",
@@ -139,7 +139,7 @@
   "KyrObservations": "class { static capable, static learned, static noticed, static noticing, static read, static ruled, static sure, static swing, static taught, static within }",
   "KyrSeen": "interface { about?, id, sure?, text }",
   "KyrTrace": "interface { act, came?, changed, fired, identity?, reached, said? }",
-  "LandChart": "interface { blocks?, cover, falls?, forms?, glosses?, height, kinds?, parts, places, rivers, roads, rooms?, signs?, springs?, width }",
+  "LandChart": "interface { blocks?, cover, falls?, forms?, glosses?, grounds?, height, kinds?, parts, places, rivers, roads, rooms?, signs?, springs?, width }",
   "Lens": "type 'lens_talk' | 'lens_go' | 'lens_look' | 'lens_wait' | 'lens_search'",
   "Lesson": "class { static change }",
   "LocalCallingSpec": "interface { description?, id, levels, like, name, playable?, qualities, teaches }",
@@ -328,7 +328,7 @@
  },
  "both": {
   "Entity": {
-   "is": "interface { alias?, creatureId?, effect?, exit?, id, lines?, name, roles?, space?, type }",
+   "is": "interface { alias?, creatureId?, effect?, exit?, id, lines?, name, role?, roles?, space?, type }",
    "why": "a thing of the world by its id, type and name, and what an author declared of it (a place's kind and grid, a way, its words and roles)"
   },
   "Instance": {

@@ -235,7 +235,7 @@ export class ObservationText {
     return !asked || AskedEntities.same(asked, this.presented(world));
   }
   private static present(world: World, e: Entity): Entity {
-    const role = e.roles?.find(r => world.test(r.when)), now = role ? { ...e, name: role.name } : e;
+    const role = e.roles?.find(r => world.test(r.when)), now = role ? { ...e, name: role.name, role: role.role } : e;
     if (now.alias || (now.type !== 'group' && now.name.includes('{'))) { return { ...now, name: this.label(world, e.id) }; }
     // Someone's whole name, their role and all, with what the role names filled in: "Ianto, the fuel boatman of
     // Tolleth", not "of {region__s5}" (the cold pans, 19 November: a label keeps only the name before the comma).

@@ -48,7 +48,8 @@ export interface PartyMember {
   abilities?: string[]; attributes?: Record<string, number>; backgroundId?: string;
 }
 export interface PresentEntity {
-  id: string; name: string; type: string;
+  // role: who they are, where their name says it with them (Entity.role).
+  id: string; name: string; type: string; role?: string;
   members?: { name: string; raceId: string; classId?: string; level: number; hp: number; maxHp: number;
     backgroundId?: string; professionId?: string }[];
   state?: 'dead' | 'incapacitated'; intact?: boolean; activity?: string; condition?: string;
@@ -376,7 +377,7 @@ export class PlayerView {
     if (e.type === 'group') {
       const ids = ReadoutReads.inhabitants(campaign, e.id) ?? [], activity = this.activity(campaign, world, e.id);
       const condition = this.condition(world, e.id, campaign.playerActor);
-      return { id: e.id, name: e.name, type: e.type, ...(activity ? { activity } : {}),
+      return { id: e.id, name: e.name, type: e.type, ...e.role ? { role: e.role } : {}, ...(activity ? { activity } : {}),
         ...(condition ? { condition } : {}),
         members: ids.map(id => ReadoutReads.creature(campaign, id)!).map(c => ({ name: c.name, raceId: c.raceId,
           classId: c.classId, level: c.base.level, hp: c.state.hp, maxHp: c.base.maxHp,

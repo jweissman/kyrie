@@ -30,13 +30,16 @@ export class ModuleDrafts {
       ...chart.kinds ? { kinds: this.scoped(chart.kinds, id) } : {},
       ...chart.signs ? { signs: this.scoped(chart.signs, id) } : {},
       ...chart.forms ? { forms: this.scoped(chart.forms, id) } : {},
-      ...chart.rooms ? { rooms: this.scoped(chart.rooms, id) } : {} };
+      ...chart.rooms ? { rooms: this.scoped(chart.rooms, id) } : {},
+      ...chart.grounds ? { grounds: this.scoped(Object.fromEntries(Object.entries(chart.grounds)
+        .map(([site, ground]) => [site, this.name(ground, id)])), id) } : {} };
   }
   // A chart's own ids, scoped to its module; one of another module's already (a province's region, drawn on the land
   // of the country it is a part of) is kept as it is.
   private static scoped<T>(o: Record<string, T>, id: string): Record<string, T> {
-    return Object.fromEntries(Object.entries(o).map(([k, v]) => [k.includes('__') ? k : `${id}__${k}`, v]));
+    return Object.fromEntries(Object.entries(o).map(([k, v]) => [this.name(k, id), v]));
   }
+  private static name(k: string, id: string): string { return k.includes('__') ? k : `${id}__${k}`; }
   // Sets a province's own country inside a host place: the region its manifest exports as its region, or, if it
   // names none, each region it sets in Imbar or in no plane. Never a region elsewhere (Parliament's Commonplace, which
   // every city that writes has), nor one in another plane (its Cthelll, in Cthelll), nor, where it names its own

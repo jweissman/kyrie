@@ -126,7 +126,7 @@ describe('the painting of a place', () => {
     const named: PlaceRef = { id: 'region__w1_site', name: 'Dolorechies', kind: 'site' };
     const end = Scene.room('region__w1_end', 'the round chamber', under);
     const marked = { ...Scene.of(end, [named]), region: { areas: [], terrain: 'forest', edges: [], within: {},
-      land: { marks: [{ id: 'region__w1', kind: 'barrow' }] } } } as unknown as Screen;
+      land: { ground: 'region__w1', marks: [{ id: 'region__w1', kind: 'barrow' }] } } } as unknown as Screen;
     expect(Scenery.seen(marked)).toBe('scene-barrow-chamber');
     const wild: PlaceRef = { id: 'region__z1', name: 'Birchwood', kind: 'wilderness' };
     const tower: PlaceRef = { id: 'tower__tower', name: 'The tower', kind: 'site' };

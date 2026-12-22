@@ -318,7 +318,7 @@ export class ScreenModel {
       // kind, which may be what the company has yet to find out (an automaton). In the dark neither is seen: a
       // revenant in a pitch-black crypt was "The risen dead · Revenant" (A Winter in Carth's friction 11, CTH-11).
       const note = dark ? undefined : (p.state ? undefined : p.condition) ?? (member && !playable && !animal
-        && !p.name.includes(', ') ? `${Content.race(catalog, member.raceId)?.name ?? member.raceId}` : undefined);
+        && !p.role ? `${Content.race(catalog, member.raceId)?.name ?? member.raceId}` : undefined);
       // People are described when they follow a calling (a necromancer, a hired blade), creatures always.
       // In the dark they are heard, not seen: nothing of how many are hurt, how seasoned or how hardy (the
       // architecture review's H5: exact hit points beside "In the dark you can hear…").
