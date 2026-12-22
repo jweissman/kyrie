@@ -28,8 +28,11 @@ export class Structure {
   static among(schema: WorldSchema): WorldSchema {
     const has = new Set([...schema.relations, ...schema.measures].map(s => s.name));
     const relations = this.relations.filter(r => !has.has(r.name)), measures = this.measures.filter(m => !has.has(m.name));
-    return relations.length || measures.length ? { ...schema, relations: [...schema.relations, ...relations],
-      measures: [...schema.measures, ...measures] } : schema;
+    if (!relations.length && !measures.length) { return schema; }
+    // (A Kyr module's kinds too: the world reads none, but its compiler checks every signature and thing by them.)
+    const { kinds } = schema as { kinds?: string[] };
+    return { ...schema, relations: [...schema.relations, ...relations], measures: [...schema.measures, ...measures],
+      ...kinds ? { kinds: [...new Set([...kinds, ...this.kinds])] } : {} };
   }
   static call(name: string, ...args: string[]): Call { return { kind: 'call', name, args }; }
 }

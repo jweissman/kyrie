@@ -107,6 +107,7 @@ export class FieldResolver {
     if (call.name === 'drop') { return Items.drop(creatures, call.args[1]!, call.args[0]!); }
     if (call.name === 'douse') { return Items.douse(creatures, call.args[0]!); }
     if (call.name === 'realize') { return this.realize(call, host); }
+    if (call.name === 'build') { return []; }
     if (call.name === 'check') {
       const members = host.actors.find(a => a.id === call.args[0])?.members ?? [];
       // A difficulty of the world's own, or a band's watch (see Checks.watch).

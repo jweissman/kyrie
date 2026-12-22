@@ -6,7 +6,7 @@ import { Guards, KeptReading, ModuleCompiler, WorldReads, ModuleWriter, Endings,
   type VocabularyContext } from 'kyr-lang'; import { Operators } from './operators'; import { Shelter } from './shelter';
 import { FieldResolver } from './field-resolver'; import { Perceptions } from './perceptions'; import { Costs } from '../costs';
 import { ModuleBundle, type BundleRequest } from './module-bundle'; import type { BundleSource } from './bundle-source';
-import { ModuleInstallations } from './module-installations'; import { CanonInstall } from './canon-install';
+import { ModuleInstallations } from './module-installations'; import { RuleWakes } from './rule-wakes'; import { Construction } from '../ports/construction'; import { CanonInstall } from './canon-install';
 import { CreatureFacts } from './creature-facts'; import { Progression } from './progression';
 import type { InstalledModule, CampaignActor, CampaignDefinition, CampaignInstance } from './definition';
 import { CreatureStore } from '../creature-store'; import { HeldConditions } from './held-conditions';
@@ -224,7 +224,15 @@ export class Campaign implements WatchHost {
   private open(r: CommandResult) { if (this.command) { this.opened = r; return r.ended(); } return r.close(); }
   // The world as last committed (see CommittedWorld): its facts are written into the state only when it is read whole.
   private committed = new CommittedWorld();
-  private commit(world: World) { this.committed.commit(this.current, this.module, world); }
+  // A world with more in it than the campaign declares (something constructed) brings what it declares with it: the
+  // one owner of what there is, kept in step here as an installation keeps it.
+  private commit(world: World) {
+    const was = this.compiled;
+    if (world.module !== was) {
+      this.compiled = world.module; JoinedCheck.joined(world.module, was); RuleWakes.joined(was, world.module);
+    }
+    this.committed.commit(this.current, this.module, world);
+  }
   private keepFacts() { this.committed.keep(this.current); }
   get world(): World { return this.committed.of(this.current, this.module); }
   // Actions are grounded on demand against the current module and controllers (see CampaignGrounding).
@@ -448,7 +456,8 @@ export class Campaign implements WatchHost {
       this.resolutions(combat, false); this.observe();
   }); }
   private apply(action: Operator, success: boolean) {
-    const before = this.world, done = HostTransitions.apply(before, action, this.operators.schema(action), success);
+    const before = this.world, acted = HostTransitions.apply(before, action, this.operators.schema(action), success);
+    const done = success && action.resolve?.name === 'build' ? Construction.done(acted, action.resolve.args) : acted;
     const after = Crossing.kept(this, action, before, Journey.along(before, done, this.playerActor));
     if (this.definition) { CreatureFacts.commitMoney(before, after, this.live, this.creatures); }
     this.commit(after);

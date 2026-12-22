@@ -19,6 +19,8 @@ export class RuntimeCapabilities {
       { name: 'check', types: ['group', 'capability', 'difficulty|place'] },
     ].map(s => ({ ...s, exclusive: false })),
     { name: 'combat', types: ['group'], exclusive: false },
+    // Something constructed in the world where it stands (Construction): at what, and what.
+    { name: 'build', types: ['place', 'entity'], exclusive: false },
     { name: 'enlist', types: ['group', 'group'], exclusive: false },
     { name: 'inter', types: ['member'], exclusive: false },
     // A member's ability on one of the company, a hostile spell at a band outside a fight (CF-03: FieldUse.cast), or

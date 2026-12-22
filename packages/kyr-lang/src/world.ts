@@ -473,5 +473,10 @@ export class World {
   // written since is compared; of another, everything (WorldDiff).
   changes(from: World): string[] { return WorldDiff.changes(from, this); }
   // The same, as values (OR-9505): what a command carries live, its words written only for the history.
-  delta(from: World): WorldDelta { return WorldDiff.delta(from, this); }
+  delta(from: World): WorldDelta {
+    const facts = WorldDiff.delta(from, this), was = from.module.entities, now = this.module.entities;
+    // Of worlds that declare one after the other, what the later adds at the end (WorldOps, an installation).
+    const introduced = now !== was && this.sameLine(from) && was.at(-1) === now[was.length - 1] ? now.slice(was.length) : [];
+    return introduced.length ? { ...facts, introduced } : facts;
+  }
 }

@@ -1,3 +1,4 @@
+import type { Entity } from './module';
 // What a command changed in the world, as values (OR-9505; the owner's architecture review of 24 December,
 // asks/2026-12-24-arch-review.md §2): each fact or measure come (+) or gone (-), by its relation's name, its arguments
 // and, for a measure, its value; with the relations, the entities and the measures it touched. Made once, where the
@@ -13,6 +14,8 @@ export interface WorldDelta {
   // The relations whose facts came or went, the measures whose values moved, and every entity named among them.
   readonly relations: ReadonlySet<string>; readonly entities: ReadonlySet<string>;
   readonly measures: ReadonlySet<string>;
+  // Who and what is there that was not, where any is (something constructed): what no fact says, its kind and its place.
+  readonly introduced?: readonly Entity[];
 }
 export class Delta {
   static made(changes: readonly Changed[]): WorldDelta {
@@ -27,7 +30,9 @@ export class Delta {
   // One after another, as one command's (its act, then what was learned by it, then a fight's flight).
   static joined(...deltas: readonly WorldDelta[]): WorldDelta {
     const some = deltas.filter(d => d.changes.length);
-    return some.length > 1 ? Delta.made(some.flatMap(d => d.changes)) : some[0] ?? Delta.none;
+    if (some.length < 2) { return some[0] ?? Delta.none; }
+    const introduced = some.flatMap(d => d.introduced ?? []);
+    return { ...Delta.made(some.flatMap(d => d.changes)), ...introduced.length ? { introduced } : {} };
   }
   // The changes of one relation or measure come (or gone).
   static named(delta: WorldDelta, name: string, sign?: '+' | '-'): Changed[] {
