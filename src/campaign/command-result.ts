@@ -25,6 +25,8 @@ export class CommandResult {
   private readonly parts: CampaignEvent[];
   private done = 0;
   private closed = false;
+  // The game as the result left it, for the command's step in the transcript.
+  digest = '';
   constructor(private readonly record: CommandRecord, act: CampaignEvent) { this.told = act; this.parts = [act]; }
   // The act's part, built once: what it did, then what was perceived after it and learned (noted among its changes),
   // what the rules did in answer (a milestone's experience among its combat: OR-8577), and its causal receipt; and
@@ -69,8 +71,11 @@ export class CommandResult {
   // The command's result, final, its parts each written to the record once, and its last given as the record has it:
   // told with it (Told), what the company was told of it, so that it is not said again, what the world said that was
   // held back as told lately (RuleWords), and the places its telling named (ToldNames), the leads it gave.
-  close(told: Told = {}): CampaignEvent {
+  // digest: what the game is by it (Digest), read as it closes; nothing done after it (the aims settled) is the
+  // command's.
+  close(told: Told = {}, digest = ''): CampaignEvent {
     this.keep({ ...this.kept, ...told });
+    this.digest = digest;
     // Each covered consequence's witness checked against the whole of what is kept: one it does not hold (never said,
     // or held back as told lately) is the engine's to tell.
     this.parts.forEach((p, i) => { this.parts[i] = ToldWitness.settled(p); });

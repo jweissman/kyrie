@@ -131,21 +131,24 @@ export class CommandCoordinator {
       open.reach('expanded');
       // What the company is told of it, in the voice tables' words, kept with the command so it is not said again: the
       // last of its result, which is then final, and the record's (OR-10373).
-      const event = open.time('narrate', () => Costs.time('tell', () => CommandCoordinator.told(campaign, barked)));
+      // And what the game is by it, for its step: the result's own, never read of the campaign after it.
+      const result = campaign.result!;
+      const digest = open.time('checkpoint', () => Costs.time('digest', () => Digest.of(campaign)));
+      const event = open.time('narrate', () => Costs.time('tell',
+        () => CommandCoordinator.told(campaign, barked, digest)));
       open.reach('told');
       open.time('settle', () => Costs.time('aims', () => Pursuit.after(campaign, aims, asked)));
       open.reach('settled');
-      const digest = open.time('checkpoint', () => Costs.time('digest', () => Digest.of(campaign)));
-      const step: TranscriptStep = { command: open.id, ...combat.length ? { combat } : {}, digest };
+      const step: TranscriptStep = { command: open.id, ...combat.length ? { combat } : {}, digest: result.digest };
       return { step, event };
     } catch (error) { campaign.undo(); throw error; }
   }
   // The command's result closed with its telling: the words said of it, those held back as told lately, and the places
   // they named.
-  private static told(campaign: Campaign, barked: Voiced[]): CampaignEvent {
+  private static told(campaign: Campaign, barked: Voiced[], digest: string): CampaignEvent {
     const result = campaign.result!, event = result.kept, { told, unsaid } = RuleWords.tell(campaign, event);
     const voiced = [...barked, ...told, ...Telling.tell(campaign, event)], places = ToldNames.places(event, unsaid);
     return result.close({ ...places.length ? { places } : {}, ...voiced.length || unsaid.length ? { voiced } : {},
-      ...unsaid.length ? { unsaid } : {} });
+      ...unsaid.length ? { unsaid } : {} }, digest);
   }
 }

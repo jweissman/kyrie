@@ -740,6 +740,9 @@ Feature: Narration
 
   @OR-10373 @P1 @requirement
   Scenario: A command's result is final before it is kept, and kept once
+    Spec: test/small/record-frozen.test.ts
+    In: the record, frozen as it is appended
+    Test: gives its command's step the digest its result closed with, which nothing after it moves
     Wanted: Each command's result made whole and appended to the record once, never written after: its ordinal and
       its draws' occurrences counted from the commands and parts done, not the record's length or shape (OR-8743;
       the receipt is `command:${log.length}`, campaign.ts:372); its fights' parts held by the result, no partial entry
@@ -756,12 +759,11 @@ Feature: Narration
       ruling and moves assault fights. Measured on a scratch freeze pin (second-assault's world, 3.5 s): the first
       write after append is CommandResult.tell, from the coordinator, on the second command
     Toward: test/small/record-frozen.test.ts, test/small/command-ledger.test.ts
-    Status: open (28 Dec) · measured: the ledger's seeds equal the old formula's for every act done and offered, over
-      a command of two fights, undone, copied and restored; receipts by command and part; no part in the record while
-      a fight of its command is played; heard, voiced, unsaid and places derived before the one append; every entry
-      frozen, a later write throwing; the receipt, its inert mark, the projection and the telling read from the
-      record's own entry. What remains: the step's digest is still read from the campaign as it stands after the aims
-      settle (Digest.of), not from the result
+    Status: closed (28 Dec, digest-1228) · measured: the ledger's seeds equal the old formula's for every act done and
+      offered, over a command of two fights, undone, copied and restored; receipts by command and part; no part in the
+      record while a fight of its command is played; heard, voiced, unsaid and places derived before the one append;
+      every entry frozen, a later write throwing; the receipt, its inert mark, the projection and the telling read from
+      the record's own entry, and the step's digest from the closed result, taken before the aims settle
     When: M22-beta r5, Instruments
 
   @OR-10395 @P1 @requirement

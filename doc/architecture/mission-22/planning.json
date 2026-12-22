@@ -508,11 +508,6 @@
   ],
   "platform": [
    {
-    "id": "OR-10373",
-    "owner": "The lead (its digest clause is what is left)",
-    "accept": "a command's result final before it is kept; test/journey-receipt green on the redrawn worlds"
-   },
-   {
     "id": "OR-10374",
     "owner": "The lead",
     "accept": "a stale offer refused; the aim's stand supplied by the runtime"

@@ -3,6 +3,7 @@ import { ModuleWriter } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
 import { CommandResult } from '../../src/campaign/command-result';
 import { CommandRecord } from '../../src/campaign/command-record';
+import { Digest } from '../../src/session/digest';
 import type { CampaignEvent } from '../../src/campaign/campaign-types';
 
 // A command's result is final before it is kept, and kept once (OR-10373): every entry is frozen whole as it is
@@ -46,6 +47,21 @@ describe('the record, frozen as it is appended', () => {
     expect(last.voiced?.length).toBeGreaterThan(0);
     expect(() => { last.voiced = []; }).toThrow();
     expect(() => { last.perceptions!.push(...last.perceptions!); }).toThrow();
+  });
+  // The step's digest is the closed result's, never read of the campaign after it: the telling and the aims settled
+  // since change nothing a digest is of, so that a transcript replayed comes to the same.
+  it('gives its command\'s step the digest its result closed with, which nothing after it moves', async () => {
+    const t = await warned(), s = t.journey.session, close = CommandResult.prototype.close, closed: string[] = [];
+    CommandResult.prototype.close = function (this: CommandResult, ...told) {
+      const event = close.apply(this, told);
+      closed.push(this.digest);
+      return event;
+    };
+    try { for (const act of [candle, 'wait']) { await t.perform(act); } } finally { CommandResult.prototype.close = close; }
+    const steps = s.transcript.steps.slice(-2).map(x => x.digest);
+    expect(closed).toEqual(steps as string[]);
+    expect(closed.at(-1)).toBe(Digest.of(t.campaign));
+    expect(new Set(closed).size).toBe(2);
   });
   it('takes nothing more once its command is closed', () => {
     const act = { action: 'wait', elapsed: 1, result: 'success', changes: [], combat: [] } as unknown as CampaignEvent;
