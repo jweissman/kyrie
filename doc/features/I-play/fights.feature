@@ -774,7 +774,6 @@ Feature: Fights that cost
 
   Scenario: tells a level earned in a command's first fight where the command is told, and counts both fights' cost
     Spec: test/features/conflict/fights-foretold.pin.test.ts
-    In: Conflict › One fact, one reckoning
     Test: tells a level earned in a command's first fight where the command is told, and counts both fights' cost
 
   @OR-10324 @P2 @requirement
