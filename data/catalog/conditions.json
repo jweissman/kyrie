@@ -1,6 +1,16 @@
 {
   "about": "Conditions: states applied to a creature for a while (or until removed). modifiers use the Orsino vocabulary (see src/rules/modifiers.ts); onTurnEnd damage or healing happens at the end of the holder's turn, or on each tick of a world-time clock. Orsino statuses are generated into data/catalog/orsino/conditions.json; this file holds Kyr's own conditions and deliberate adaptations of Orsino ones.",
   "conditions": {
+    "dazed": {
+      "name": "Dazed",
+      "description": "The creature cannot act for a moment, but remains able to defend itself.",
+      "lifetime": "encounter",
+      "modifiers": { "noActions": true },
+      "begins": "{target} is dazed.",
+      "ends": "{target} shakes off the daze.",
+      "source": { "kyr": true, "srd35": "condition:dazed", "conversion": "srd35-westernesse-v1", "fidelity": "faithful",
+        "notes": "The SRD's Dazed: no actions for one round, with no penalty to Armor Class." }
+    },
     "dazzled": {
       "name": "Dazzled",
       "description": "Light swims before the eyes: attacks are one point less sure.",
@@ -15,6 +25,44 @@
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
         "notes": "The SRD's dazzled condition: -1 on attack rolls. Sight-based checks are omitted until checks carry their senses."
+      }
+    },
+    "color_unconscious": {
+      "name": "Unconscious, blinded and stunned",
+      "description": "The spray leaves the creature unconscious, blinded and stunned.",
+      "lifetime": "encounter",
+      "modifiers": { "noActions": true, "toHit": -4, "evasion": -10, "allRolls": -2 },
+      "hooks": { "onExpire": [{ "kind": "apply", "status": "color_blinded", "duration": { "kind": "deem", "expression": "1d4" }, "target": "self" }] },
+      "begins": "{target} falls beneath the colours.",
+      "ends": "{target} stirs, still blinded and stunned.",
+      "source": { "kyr": true, "srd35": "spell:color-spray", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
+        "notes": "The low-Hit-Dice stage of Color Spray. Kyr represents unconsciousness as no actions, but does not model helplessness." }
+    },
+    "color_blinded": {
+      "name": "Blinded and stunned",
+      "description": "The creature is blinded and stunned by the spray.",
+      "lifetime": "encounter",
+      "modifiers": { "noActions": true, "toHit": -4, "evasion": -10, "allRolls": -2 },
+      "hooks": { "onExpire": [{ "kind": "apply", "status": "stun", "duration": 1, "target": "self" }] },
+      "begins": "{target} is blinded and stunned by the colours.",
+      "ends": "The colours fade from {target}'s sight.",
+      "source": { "kyr": true, "srd35": "spell:color-spray", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
+        "notes": "The middle stage of Color Spray lasts 1d4 rounds, followed by one round stunned. Blindness uses Kyr's represented combat penalties." }
+    },
+    "srd_shaken": {
+      "name": "Shaken",
+      "description": "Fear makes attacks and saves less certain.",
+      "lifetime": "encounter",
+      "modifiers": { "toHit": -2, "saveVersusAll": -2 },
+      "saveKind": "fear",
+      "begins": "{target} falters as fear takes hold.",
+      "ends": "{target} masters their fear.",
+      "source": {
+        "kyr": true,
+        "srd35": "condition:shaken",
+        "conversion": "srd35-westernesse-v1",
+        "fidelity": "adapted",
+        "notes": "The SRD's shaken condition applies -2 to attacks and saves. Its penalties to skill and ability checks are omitted."
       }
     },
     "poisoned": {
@@ -573,6 +621,46 @@
         "notes": "The SRD's Protection from Evil's ward (mission-22/srd-proving-cases.md, case 32): +2 to armour class by a deflection (Kyr's armour class descends, so ac -2), +2 to every save (the SRD's resistance bonus), and proof against charm (its mental control). Adapted: against every foe, where the SRD's is against the evil; it adds to Shield of Faith's deflection, where the SRD's two deflections do not stack."
       }
     },
+    "srd_hastened": {
+      "name": "Hastened",
+      "description": "A quickening lends one point to attacks, AC, and Reflex.",
+      "lifetime": "encounter",
+      "modifiers": { "toHit": 1, "ac": -1, "saves": { "reflex": 1 } },
+      "begins": "{target} moves with a sudden quickness.",
+      "ends": "The quickness about {target} passes.",
+      "source": { "kyr": true, "srd35": "spell:haste", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
+        "notes": "The SRD's Haste: +1 attack, dodge AC and Reflex. Movement and the full-attack extra strike are omitted." }
+    },
+    "warded_from_chaos": {
+      "name": "Warded from chaos",
+      "description": "A circle of order stands about them: two harder to hit, +2 to every save, and no voice can bend their will.",
+      "lifetime": "encounter",
+      "modifiers": { "ac": -2, "saveVersusAll": 2, "immune": ["charm"] },
+      "begins": "A circle of order forms around {target}.",
+      "ends": "The circle around {target} fades.",
+      "source": { "kyr": true, "srd35": "spell:magic-circle-against-chaos", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
+        "notes": "The SRD's Magic Circle Against Chaos ward: +2 deflection to AC, +2 saves, and protection from mental control. Kyr applies the ward against all foes; alignment and the barrier against summoned creatures are not modeled." }
+    },
+    "warded_from_good": {
+      "name": "Warded from good",
+      "description": "A ward turns blows aside, steadies saves, and guards the mind.",
+      "lifetime": "encounter",
+      "modifiers": { "ac": -2, "saveVersusAll": 2, "immune": ["charm"] },
+      "begins": "A ward forms around {target}.",
+      "ends": "The ward around {target} fades.",
+      "source": { "kyr": true, "srd35": "spell:protection-from-good", "conversion": "srd35-westernesse-v1",
+        "fidelity": "adapted", "notes": "Kyr's ward grants its deflection and saves against all foes, not only good foes; summoned-creature barriers and typed nonstacking are omitted." }
+    },
+    "warded_from_law": {
+      "name": "Warded from law",
+      "description": "A ward turns blows aside, steadies saves, and guards the mind.",
+      "lifetime": "encounter",
+      "modifiers": { "ac": -2, "saveVersusAll": 2, "immune": ["charm"] },
+      "begins": "A ward forms around {target}.",
+      "ends": "The ward around {target} fades.",
+      "source": { "kyr": true, "srd35": "spell:protection-from-law", "conversion": "srd35-westernesse-v1",
+        "fidelity": "adapted", "notes": "Kyr's ward grants its deflection and saves against all foes, not only lawful foes; summoned-creature barriers and typed nonstacking are omitted." }
+    },
     "baned": {
       "name": "Baned",
       "description": "A dread is on them: their blows go wider, and fear finds them easier.",
@@ -685,6 +773,53 @@
         "notes": "The SRD's concealment (srd-proving-cases.md, cases 49 and 57), as Blur lays it: a 20 % miss chance, thrown on d100 after a blow lands (exact; it had been Westernesse's evasion of 3, four hits in twenty turned)."
       }
     },
+    "true_strike_focus": {
+      "name": "True Strike",
+      "description": "The next attack is guided and ignores ordinary concealment.",
+      "lifetime": "encounter",
+      "modifiers": { "toHit": 20, "ignoreConcealment": true },
+      "hooks": { "onAttackResolved": [{ "kind": "remove", "status": "true_strike_focus", "target": "self" }] },
+      "begins": "{target} sees where the next blow must fall.",
+      "ends": "The guiding sight leaves {target}.",
+      "source": { "kyr": true, "srd35": "spell:true-strike", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
+        "notes": "True Strike guides the next attack roll and ignores concealment; it ends after that attack or at the end of the next round. Kyr's encounter clock ends it at the next round boundary after that turn." }
+    },
+    "entropic_ward": {
+      "name": "Entropic Ward",
+      "description": "A shifting field turns aside some ranged attacks.",
+      "lifetime": "encounter",
+      "modifiers": { "rangedConcealment": 20 },
+      "begins": "A shifting field gathers around {target}.",
+      "ends": "The shifting field around {target} fades.",
+      "source": { "kyr": true, "srd35": "spell:entropic-shield", "conversion": "srd35-westernesse-v1",
+        "fidelity": "adapted", "notes": "The SRD's Entropic Shield turns one in five ranged attacks that require an attack roll, including ranged touches. The better of this and ordinary concealment applies; visual concealment is not otherwise implied." }
+    },
+    "displaced": {
+      "name": "Displaced",
+      "description": "An illusory double shifts aside from the true creature: half the blows meant for them go astray.",
+      "lifetime": "encounter",
+      "modifiers": { "concealment": 50 },
+      "begins": "An image slips away from {target}.",
+      "ends": "The image around {target} fades.",
+      "source": { "kyr": true, "srd35": "spell:displacement", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
+        "notes": "The SRD's Displacement: 50% concealment, the chance a blow that lands misses after all."
+      }
+    },
+    "greater_invisible": {
+      "name": "Greater Invisible",
+      "description": "Unseen even when attacking.",
+      "lifetime": "encounter",
+      "modifiers": { "invisible": true },
+      "begins": "{target} vanishes from sight.",
+      "ends": "{target} comes into view again.",
+      "source": {
+        "kyr": true,
+        "srd35": "spell:invisibility-greater",
+        "conversion": "srd35-westernesse-v1",
+        "fidelity": "adapted",
+        "notes": "Greater Invisibility remains after attacks. Kyr's invisibility prevents individual enemy targeting unless the enemy sees invisible; it does not model locating an unseen creature or the SRD's attack bonuses."
+      }
+    },
     "fire_resistant": {
       "name": "Fire-Resistant",
       "description": "Fire's heat is held off: ten less from each burn.",
@@ -761,6 +896,16 @@
         "conversion": "srd35-westernesse-v1",
         "notes": "The 3.5 SRD's Defensive Precognition (psion 1, the seer's here: OR-2440): a +1 insight bonus to Armor Class and to saving throws. A minute a level in the SRD; an hour here, and kept beyond a fight (persistent), so that it is foreseen before one."
       }
+    },
+    "resistant": {
+      "name": "Resistance",
+      "description": "A faint ward strengthens every saving throw by one.",
+      "lifetime": "encounter",
+      "modifiers": { "saveVersusAll": 1 },
+      "begins": "A faint ward settles over {target}.",
+      "ends": "The faint ward over {target} fades.",
+      "source": { "kyr": true, "srd35": "spell:resistance", "conversion": "srd35-westernesse-v1",
+        "notes": "The SRD's Resistance grants +1 on saves for one minute. Kyr's save modifiers add, so same-type bonus nonstacking is not represented." }
     },
     "shield_of_faith": {
       "name": "Shield of Faith",
@@ -983,6 +1128,64 @@
         "conversion": "srd35-westernesse-v1",
         "notes": "Filth fever's toll (srd-proving-cases.md, case 64): a point of Dexterity and of Constitution off for each point it was laid with, 1d3 (ConditionAmount), on the world's clock for a day. Adapted: one throw for both, where the SRD throws 1d3 for each; all of it back at the end of the day, where the SRD's comes back a point a day. Not a disease itself: the damage done stays when the disease is cured, as the SRD's does."
       }
+    },
+    "strengthened": {
+      "name": "Strengthened",
+      "description": "Strength rises by four while the spell holds.",
+      "lifetime": "encounter",
+      "modifiers": {},
+      "perAmount": { "attributes": { "strength": 1 } },
+      "stacking": "source-refresh",
+      "begins": "Strength gathers in {target}'s limbs.",
+      "ends": "The added strength leaves {target}.",
+      "source": {
+        "kyr": true,
+        "notes": "An enhancement to Strength carried by Bull's Strength. The amount laid is four (ConditionAmount); typed enhancement stacking is not modelled."
+      }
+    },
+    "srd_agile": {
+      "name": "Agile",
+      "description": "Dexterity rises by four while the spell holds.",
+      "lifetime": "encounter",
+      "modifiers": {},
+      "perAmount": { "attributes": { "dexterity": 1 } },
+      "stacking": "source-refresh",
+      "begins": "{target} moves with sudden grace.",
+      "ends": "The borrowed grace leaves {target}'s movements.",
+      "source": { "kyr": true, "notes": "An enhancement to Dexterity carried by Cat's Grace; its amount is four (ConditionAmount). Typed enhancement stacking is not modelled." }
+    },
+    "srd_splendid": {
+      "name": "Splendid",
+      "description": "Charisma rises by four while the spell holds.",
+      "lifetime": "encounter",
+      "modifiers": {},
+      "perAmount": { "attributes": { "charisma": 1 } },
+      "stacking": "source-refresh",
+      "begins": "{target} shines with an eagle's splendour.",
+      "ends": "The splendour fades from {target}.",
+      "source": { "kyr": true, "notes": "An enhancement to Charisma carried by Eagle's Splendor; its amount is four (ConditionAmount). Typed enhancement stacking is not modelled." }
+    },
+    "srd_cunning": {
+      "name": "Cunning",
+      "description": "Intelligence rises by four while the spell holds.",
+      "lifetime": "encounter",
+      "modifiers": {},
+      "perAmount": { "attributes": { "intelligence": 1 } },
+      "stacking": "source-refresh",
+      "begins": "A fox's quick cunning takes hold of {target}.",
+      "ends": "The fox's cunning leaves {target}.",
+      "source": { "kyr": true, "notes": "An enhancement to Intelligence carried by Fox's Cunning; its amount is four (ConditionAmount). Typed enhancement stacking is not modelled." }
+    },
+    "srd_wise": {
+      "name": "Wise",
+      "description": "Wisdom rises by four while the spell holds.",
+      "lifetime": "encounter",
+      "modifiers": {},
+      "perAmount": { "attributes": { "wisdom": 1 } },
+      "stacking": "source-refresh",
+      "begins": "{target}'s thoughts grow quiet and clear.",
+      "ends": "The borrowed wisdom leaves {target}.",
+      "source": { "kyr": true, "notes": "An enhancement to Wisdom carried by Owl's Wisdom; its amount is four (ConditionAmount). Typed enhancement stacking is not modelled." }
     }
   }
 }

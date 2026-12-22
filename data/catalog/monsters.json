@@ -68,6 +68,7 @@
     },
     "archon": {
       "name": "Archon",
+      "alignment": "lawful good",
       "type": "celestial",
       "kind": "monster",
       "description": "A celestial of Orsino's bestiary. It fights with longsword, armoured in chain mail, and knows Smite Evil, Heal Ally, Bless and Defend.",
@@ -168,6 +169,7 @@
     },
     "balor": {
       "name": "Balor",
+      "alignment": "chaotic evil",
       "type": "demon",
       "kind": "monster",
       "description": "A demon of Orsino's bestiary. It fights with claws, armoured in leather armor, and knows Curse, Terror, Burning Hands and Bane.",
@@ -1742,6 +1744,7 @@
     },
     "solar": {
       "name": "Solar",
+      "alignment": "neutral good",
       "type": "celestial",
       "kind": "monster",
       "description": "A celestial of Orsino's bestiary. It fights with longsword, armoured in chain mail, and knows Smite Evil, Heal Ally, Bless, Inspire and Rally the Faithful.",

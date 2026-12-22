@@ -60,8 +60,10 @@ export class GatheredModifiers {
     const at = { ...fighter.environment ? { environment: fighter.environment } : {},
       ...fighter.equipment?.weapon ? { weapon: fighter.equipment.weapon } : {},
       ...fighter.equipment?.armor ? { armor: fighter.equipment.armor } : {} };
-    return ModifierSet.sum([...conditions, ...counted, ...CatalogPort.domain.passives(fighter.traits, at).modifiers,
-      fighter.equipment?.modifiers ?? {}, ...KindDefenses.fractions(fighter)]);
+    const list = [...conditions, ...counted, ...CatalogPort.domain.passives(fighter.traits, at).modifiers,
+      fighter.equipment?.modifiers ?? {}, ...KindDefenses.fractions(fighter)];
+    const twice = ModifierSet.twice(list);
+    return { ...ModifierSet.sum(list), ...Object.keys(twice).length ? { savesTwice: twice } : {} };
   }
   // Frozen through, as far as what it holds is its own (the turn-end harms it lists are the canon's own, and left be).
   private static frozen(m: Modifiers): Modifiers {

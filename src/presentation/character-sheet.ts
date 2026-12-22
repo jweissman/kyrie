@@ -286,6 +286,11 @@ export class CharacterSheets {
       // sheet census found both nowhere on the sheet.
       ...m.bonusSpellDC ? [{ label: 'Their spells', value: `${Math.abs(m.bonusSpellDC)} ${m.bonusSpellDC > 0 ? 'harder'
         : 'easier'} to resist` }] : [],
+      ...m.bonusSpellDamage ? [{ label: 'Spell damage', value: `${this.signed(m.bonusSpellDamage)} damage` }] : [],
+      ...m.bonusHealing ? [{ label: 'Healing', value: `${m.bonusHealing} more hit points restored` }] : [],
+      ...m.evasion ? [{ label: 'To evade', value: `${20 - m.evasion} or more avoids a hit` }] : [],
+      ...Object.keys(m.resist ?? {}).length ? [{ label: 'Turns aside', value: Object.entries(m.resist!)
+        .map(([kind, amount]) => `${amount} ${this.harm(kind)} damage per hit`).join(', ') }] : [],
       ...m.untargetable ? [{ label: 'Out of reach', value: 'nothing can be aimed at them' }] : []];
   }
   private static harm(kind: string): string { return kind === 'all' ? 'every kind of harm' : kind; }

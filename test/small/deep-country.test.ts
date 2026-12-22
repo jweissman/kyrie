@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Canon } from '../../src/canon/canon';
 import { Challenge } from '../../src/world/challenge';
 import { DeepCountries } from '../../src/world/deep/deep-country';
+import world from '../../data/generation/scenes/orsino-world.json';
 import { DeepLayouts } from '../../src/world/deep/deep-layout';
 import { DeepPacing } from '../../src/world/deep/deep-pacing';
 import { DeepPurposes, type DeepGroup, type DeepPurpose } from '../../src/world/deep/deep-purposes';
@@ -61,6 +62,21 @@ describe('the first dungeon\'s own country', () => {
         }
       });
       expect([art, bands > 0, led > 0]).toEqual([art, true, true]);
+    }
+  });
+  it('scales generated trap DC tiers with depth', () => {
+    for (const purpose of DeepPurposes.order) {
+      for (const plan of plans(DeepPurposes.of(purpose)!)) {
+        for (const room of plan) {
+          const trap = room.trap?.trap;
+          if (!trap) { continue; }
+          const tier = room.room.level <= 1 ? 'easy'
+            : room.room.level <= 3 ? 'medium'
+              : room.room.level <= 5 ? 'hard' : 'deadly';
+          const dc = world.dungeon.trapDc[tier]!;
+          expect(trap.dc).toEqual(dc);
+        }
+      }
     }
   });
   it('draws the country\'s habitat\'s creatures below the first level, and nothing of it in the woods', () => {

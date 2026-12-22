@@ -31,10 +31,76 @@ const battle = (seed: string) => {
 const touches = (events: CombatEvent[]) => events.flatMap(e => e.type === 'attack' && e.touch ? [e] : []);
 const shocks = (events: CombatEvent[]) => events.filter(e => e.type === 'damage' && e.damageType === 'electric');
 describe('the touch', () => {
+  it('True Strike guides one weapon or touch attack and is spent even on a miss', () => {
+    expect(Creation.spellbook('arcane', 1, 'divination')).toContain('true_strike');
+    for (const ability of ['melee', 'shocking_grasp']) {
+      const caster = { ...mage(), abilities: ['true_strike', 'shocking_grasp'], maxSlots: [2], slots: [2],
+        prepared: [['true_strike', 'shocking_grasp']], ready: [['true_strike', 'shocking_grasp']] };
+      const target = hardy(c.character('warrior', 'g1', 'goblins'));
+      target.equipment = { ...target.equipment, modifiers: { ...target.equipment.modifiers, ac: -100 } };
+      target.abilities = ['wait'];
+      const b = new Battle({ id: `true-strike-${ability}`, combatants: [caster, target], abilities: Content.abilities },
+        'true-strike', 100);
+      for (let turn = 0; turn < 30 && b.state.actor !== 'mage'; turn++) {
+        b.step(b.legalCommands().find(command => command.ability === 'wait') ?? b.chosen());
+      }
+      const base = Fighting.toHit(Effects.combatant(b.state.combatants.find(fighter => fighter.id === 'mage')!));
+      b.step({ actor: 'mage', ability: 'true_strike', target: 'mage' });
+      for (let turn = 0; turn < 30 && b.state.actor !== 'mage'; turn++) {
+        b.step(b.legalCommands().find(command => command.ability === 'wait') ?? b.chosen());
+      }
+      expect(b.state.combatants.find(fighter => fighter.id === 'mage')!.statuses
+        .some(status => status.id === 'true_strike_focus')).toBe(true);
+      const events = b.step({ actor: 'mage', ability, target: 'g1' });
+      const attack = events.find(event => event.type === 'attack' && event.actor === 'mage');
+      expect(attack?.type === 'attack' && [attack.toHit, attack.success]).toEqual([base + 20, false]);
+      expect(b.state.combatants.find(fighter => fighter.id === 'mage')!.statuses
+        .some(status => status.id === 'true_strike_focus')).toBe(false);
+    }
+    const attacker = { ...Effects.combatant(mage()), modifiers: { ignoreConcealment: true } };
+    const defender = { ...Effects.combatant(hardy(c.character('warrior', 'g', 'goblins'))),
+      modifiers: { concealment: 50, rangedConcealment: 20 } };
+    expect(Fighting.attack(attacker, defender, () => 19, () => 1).concealment).toBeUndefined();
+    expect(Fighting.attack({ ...attacker, weapon: { ...attacker.weapon, missile: true } }, defender,
+      () => 19, () => 1).concealment).toMatchObject({ chance: 20, rangedWard: true, missed: true });
+  });
+  it('True Strike ends after a successful attack or after the next turn without one', () => {
+    for (const action of ['melee', 'wait']) {
+      const caster = { ...mage(), abilities: ['true_strike'], maxSlots: [1], slots: [1],
+        prepared: [['true_strike']], ready: [['true_strike']] };
+      const target = hardy(c.character('warrior', 'g1', 'goblins'));
+      target.abilities = ['wait'];
+      const b = new Battle({ id: `true-strike-${action}`, combatants: [caster, target], abilities: Content.abilities },
+        'true-strike-hit', 100);
+      for (let turn = 0; turn < 30 && b.state.actor !== 'mage'; turn++) {
+        b.step(b.legalCommands().find(command => command.ability === 'wait') ?? b.chosen());
+      }
+      b.step({ actor: 'mage', ability: 'true_strike', target: 'mage' });
+      for (let turn = 0; turn < 30 && b.state.actor !== 'mage'; turn++) {
+        b.step(b.legalCommands().find(command => command.ability === 'wait') ?? b.chosen());
+      }
+      expect(b.state.combatants.find(fighter => fighter.id === 'mage')!.statuses
+        .some(status => status.id === 'true_strike_focus')).toBe(true);
+      const events = b.step({ actor: 'mage', ability: action, target: action === 'wait' ? 'mage' : 'g1' });
+      if (action === 'melee') {
+        expect(events.some(event => event.type === 'attack' && event.actor === 'mage' && event.success)).toBe(true);
+        expect(b.state.combatants.find(fighter => fighter.id === 'mage')!.statuses
+          .some(status => status.id === 'true_strike_focus')).toBe(false);
+      } else {
+        expect(events.some(event => event.type === 'remove' && event.detail === 'true_strike_focus')).toBe(false);
+        for (let turn = 0; turn < 10 && b.state.combatants.find(fighter => fighter.id === 'mage')!.statuses
+          .some(status => status.id === 'true_strike_focus'); turn++) {
+          b.step(b.legalCommands().find(command => command.ability === 'wait') ?? b.chosen());
+        }
+        expect(b.state.combatants.find(fighter => fighter.id === 'mage')!.statuses
+          .some(status => status.id === 'true_strike_focus')).toBe(false);
+      }
+    }
+  });
   it('is struck at the one touched as though it wore nothing, what it dodges by still counting', () => {
     const at = Effects.combatant(mage()), bare = Effects.combatant(hardy(c.character('warrior', 'w', 'goblins')));
     const forced = { ...bare, modifiers: { ...bare.modifiers, force: 4 } };
-    const dodging = { ...bare, modifiers: { ac: -2 } };
+    const dodging = { ...bare, modifiers: { ...bare.modifiers, ac: (bare.modifiers.ac ?? 0) - 2 } };
     const chance = (d: typeof bare) => Fighting.touchChance(at, d, false);
     expect(chance({ ...bare, armorAc: 8 })).toBe(chance(bare));
     expect(chance(forced)).toBe(chance(bare));

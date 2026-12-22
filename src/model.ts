@@ -14,7 +14,8 @@ export interface EncounterParticipant {
 export interface Fighter {
   id: string; name: string; team: Team; hp: number; maxHp: number;
   strength: number; speed: number; level: number; abilities: string[];
-  raceId: string; classId?: string; dexterity: number; intelligence: number; wisdom: number;
+  raceId: string; classId?: string; alignment?: import('./rules/catalog-schema').Alignment;
+  dexterity: number; intelligence: number; wisdom: number;
   constitution: number; charisma: number; mana: number; maxMana: number; maxSlots?: number[]; slots?: number[];
   // The spell prepared in each slot, by spell level, and those of them not yet cast.
   prepared?: string[][]; ready?: string[][];
@@ -91,7 +92,7 @@ export type CombatEvent = (
     // Captured with the act so narration does not resolve a weapon against another campaign's catalog.
     evaded?: boolean;
     // concealed: it would have landed, and the target's concealment turned it (see Fighting.attack).
-    concealed?: true;
+    concealed?: true; deflected?: true;
     // A touch spell's attack (see Touch), no weapon's: melee or ranged. image: it fell on one of the target's images,
     // and a success put that image out (see Images).
     touch?: 'melee' | 'ranged'; image?: true }

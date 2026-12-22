@@ -14,13 +14,13 @@ import type { Condition, HookKey } from './rules/catalog-schema';
 import type { Fighter } from './model';
 import type { EffectContext } from './effect-context';
 export type { EffectContext } from './effect-context';
-import { Fighting, type Combatant } from './rules/fighting';
-import type { Dice, Modifiers } from './rules/modifiers';
+import { Fighting, type Combatant } from './rules/fighting'; import { Targeting } from './rules/targeting';
+import { ModifierSet, type Dice, type Modifiers } from './rules/modifiers';
 import { KindDefenses, type Hit } from './kind-defenses';
 import { PlaceLaws } from './rules/place-laws';
 import { GatheredModifiers } from './gathered-modifiers';
 import { SaveOutcome } from './rules/save-outcome';
-import { Lasting } from './rules/lasting';
+import { Lasting } from './rules/lasting'; import { HitDicePool } from './rules/hit-dice-pool';
 import { Images } from './rules/images';
 import { ConditionAmount } from './rules/condition-amount';
 import { Effecting } from './rules/effecting';
@@ -66,7 +66,10 @@ export class Effects {
   }
   static saveModifier(fighter: Fighter, kind?: string): number {
     const m = Effects.modifiers(fighter), block = kind ? FixedStatBlock.save(fighter, kind, this.scores(fighter)) : 0;
-    return (m.saveVersusAll ?? 0) + (kind ? m.saves?.[kind] ?? 0 : 0) + block;
+    const quality = kind ? RuleConstants.saveKinds[kind] : undefined;
+    const base = quality && ModifierSet.broadSaves.find(name => RuleConstants.saveKinds[name] === quality);
+    const broad = base && base !== kind ? (m.saves?.[base] ?? 0) - (m.savesTwice?.[`${base}:${kind}`] ?? 0) : 0;
+    return (m.saveVersusAll ?? 0) + (kind ? m.saves?.[kind] ?? 0 : 0) + broad + block;
   }
   static immune(f: Fighter, kind: string): boolean { return Effects.modifiers(f).immune?.includes(kind) ?? false; }
   static hitDice(fighter: Fighter): number { return ActorValues.hitDice(fighter); }
@@ -104,8 +107,7 @@ export class Effects {
       && !RuleConstants.damageTypes.includes(effect.damageType!)) {
       throw new Error(`Unknown damage type ${effect.damageType}`);
     }
-    if (effect.onResist && !['damage', 'drain'].includes(effect.kind)) { throw new Error('Only damage halves on a resisted spell'); }
-    SaveOutcome.validate(effect);
+    SaveOutcome.validate(effect); HitDicePool.validateRange(effect); Targeting.validate(effect);
     if (effect.save && (effect.save.stat === undefined) === (effect.save.kind === undefined)) {
       throw new Error('A save names either an attribute or a save category');
     }

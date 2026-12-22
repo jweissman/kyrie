@@ -255,6 +255,7 @@ export class CombatTelling {
     // evaluation; "the risen dead's claws catches Maren": play 8).
     const many = natural && /(?<!s)s$/.test(weapon);
     if (!record.landed) {
+      if (attack.deflected) { return `${natural ? how : CombatTelling.whose(actor, weapon || 'blow')} is turned aside from ${target}.`; }
       if (attack.concealed) { return `${natural ? how : CombatTelling.whose(actor, weapon || 'blow')} goes wide of ${target}, hard to make out.`; }
       if (attack.evaded) { return `${target} slips aside from ${natural ? how : CombatTelling.whose(actor, weapon || 'blow')}.`; }
       return natural ? `${how} ${many ? 'miss' : 'misses'} ${target}.`

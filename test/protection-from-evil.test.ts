@@ -3,6 +3,7 @@ import { Battle } from '../src/arena';
 import { Content } from '../src/content';
 import { Effects } from '../src/effects';
 import { Fighting } from '../src/rules/fighting';
+import { Creation } from '../src/rules/creation';
 import type { Fighter } from '../src/model';
 
 // Protection from Evil, the SRD's (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28),
@@ -27,6 +28,37 @@ const battle = () => {
 const one = (b: Battle, id: string) => b.state.combatants.find(f => f.id === id)!;
 const ac = (b: Battle, id: string) => Fighting.armorClass(Effects.combatant(one(b, id)));
 describe('Protection from Evil, by the SRD\'s numbers', () => {
+  it('lets arcane and divine casters cast the first-level protection family', () => {
+    const wards = [
+      ['protection_from_chaos', 'divine', 'law', 'warded_from_chaos'],
+      ['protection_from_law', 'divine', 'chaos', 'warded_from_law'],
+      ['protection_from_good', 'divine', undefined, 'warded_from_good'],
+      ['protection_from_evil_arcane', 'arcane', 'abjuration', 'warded_from_evil'],
+      ['protection_from_chaos_arcane', 'arcane', 'abjuration', 'warded_from_chaos'],
+      ['protection_from_good_arcane', 'arcane', 'abjuration', 'warded_from_good'],
+      ['protection_from_law_arcane', 'arcane', 'abjuration', 'warded_from_law']
+    ] as const;
+    for (const [id, tradition, restriction, condition] of wards) {
+      expect(Creation.spellbook(tradition, 1, restriction)).toContain(id);
+      const caster = { ...hardy(c.character(tradition === 'arcane' ? 'mage' : 'cleric', 'caster', 'fighters')),
+        abilities: [id], maxSlots: [1], slots: [1], prepared: [[id]], ready: [[id]] };
+      const ally = hardy(c.character('warrior', 'ally', 'fighters'));
+      const foe = hardy(c.character('warrior', 'foe', 'goblins'));
+      const b = new Battle({ id, combatants: [caster, ally, foe], abilities: Content.abilities }, id, 100);
+      for (let turn = 0; turn < 30 && b.state.actor !== 'caster'; turn++) {
+        b.step(b.legalCommands().find(command => command.ability === 'wait') ?? b.chosen());
+      }
+      expect(b.legalCommands().filter(command => command.ability === id).map(command => command.target).sort())
+        .toEqual(['ally', 'caster']);
+      const before = ac(b, 'ally'), saves = Effects.saveModifier(one(b, 'ally'), 'will');
+      b.step({ actor: 'caster', ability: id, target: 'ally' });
+      expect(ac(b, 'ally')).toBe(before - 2);
+      expect(Effects.saveModifier(one(b, 'ally'), 'will')).toBe(saves + 2);
+      expect(Effects.modifiers(one(b, 'ally')).immune).toContain('charm');
+      expect(one(b, 'ally').statuses.find(status => status.id === condition)?.remaining).toBe(30);
+      expect(one(b, 'caster').slots).toEqual([0]);
+    }
+  });
   it('is offered on the caster or a companion, never a foe, and is a first-level abjuration of Law', () => {
     const b = battle(), ward = Content.abilities.find(a => a.id === 'protection_from_evil')!;
     expect(b.legalCommands().filter(x => x.ability === 'protection_from_evil').map(x => x.target).sort())

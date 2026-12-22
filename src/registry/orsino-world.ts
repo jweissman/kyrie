@@ -6,8 +6,11 @@ type Raw = Record<string, unknown>;
 export interface WorldPiece {
   name: string; text: string; effect?: string; omits?: Record<string, string>; source: string;
 }
+export interface TrapPiece extends WorldPiece {
+  mechanism: string; sign: string; dc: { alert: number; disable: number };
+}
 export interface WorldTables {
-  wonders: Record<string, WorldPiece>; traps: Record<string, WorldPiece & { mechanism: string; sign: string }>;
+  wonders: Record<string, WorldPiece>; traps: Record<string, TrapPiece>;
   // What each shop sells: its kinds of item, and the Kyr items of those kinds it stocks, with their prices.
   shops: Record<string, { name: string; text: string; sells: string[]; source: string; stock: [string, number][] }>;
   riddles: Record<string, { question: string; answer: string; kind: string; level: string; source: string }[]>;
@@ -55,7 +58,8 @@ export class OrsinoWorld {
   private traps(): WorldTables['traps'] {
     const mechanisms = this.family('trapMechanism');
     const medium = this.family('trapDc').find(e => e.key === 'medium')?.definition as Raw | undefined;
-    const dc = medium?.alert ?? 14;
+    const dc = Number(medium?.alert ?? 14);
+    const tier = { alert: dc, disable: Number(medium?.disable ?? 13) };
     // Orsino draws a trap's mechanism at random; here a blade, a dart or a gas is worked by a plate, a wire or a
     // switch, and a spell by a glyph, a rune or a charged thing, each in turn.
     const made = mechanisms.filter(m => OrsinoWorld.worked.test(m.key));
@@ -67,7 +71,7 @@ export class OrsinoWorld {
       const kind = OrsinoWorld.mechanical.test(e.key) ? 'made' : 'cast', from = kind === 'made' ? made : cast;
       const m = from[counts[kind]++ % from.length]!;
       return [e.key, { name: e.key.replace(/_/g, ' '), text: String(d.trapPunishmentDescriptions ?? ''), mechanism: m.key.replace(/_/g, ' '),
-        sign: String(m.definition).replace(/^"|"$/g, ''), ...effect ? { effect } : {}, ...omits ? { omits } : {},
+        sign: String(m.definition).replace(/^"|"$/g, ''), dc: tier, ...effect ? { effect } : {}, ...omits ? { omits } : {},
         source: `trap:${e.key}` }];
     }));
   }

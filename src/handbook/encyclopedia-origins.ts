@@ -45,7 +45,18 @@ export class EncyclopediaOrigins {
     if (!(family in EncyclopediaOrigins.families)) { return undefined; }
     const files = this.within([...EncyclopediaOrigins.families[family]!, ...EncyclopediaOrigins.fallback]);
     const named = key.replace(/,.*$/, '').replace(/[^a-zA-Z0-9]+/g, '_').toLowerCase();
-    return this.found(files, key.split('_'), family === 'item') ?? this.found(files, named.split('_'), false);
+    return this.found(files, key.split('_'), family === 'item') ?? this.template(files, key)
+      ?? this.found(files, named.split('_'), false);
+  }
+  private template(files: string[], key: string): Origin | undefined {
+    for (const file of files) {
+      for (const [pattern, line] of this.keys(file)) {
+        if (!pattern.includes('?')) { continue; }
+        const expression = pattern.replace(/[.+^${}()|[\]\\]/g, '\\$&')
+          .replace(/\?[a-z][a-z0-9_]*/g, '[a-z][a-z0-9_]*');
+        if (new RegExp(`^${expression}$`).test(key)) { return { file, line }; }
+      }
+    }
   }
   private found(files: string[], words: string[], based: boolean): Origin | undefined {
     for (let i = 0; i < (based ? words.length : 1); i++) {
@@ -81,7 +92,7 @@ export class EncyclopediaOrigins {
   static read(text: string, kyr: boolean): Map<string, number> {
     const keys = new Map<string, number>(), depth = new Map<string, number>();
     text.split('\n').forEach((line, i) => {
-      const found = kyr ? /^(\s*)(?:Entity|Place|Kind|Creature|Item|Perk)\s+([a-z][a-z0-9_]*)\b/.exec(line)
+      const found = kyr ? /^(\s*)(?:Entity|Place|Kind|Creature|Item|Perk)\s+([a-z][a-z0-9_?]*)\b/.exec(line)
         : /^(\s*)"([^"]+)"\s*:\s*\{/.exec(line) ?? /^(\s*)(?:\{\s*)?"id"\s*:\s*"([^"]+)"/.exec(line)
           // What a plant yields is read from the plant's record (rowan berries, of the rowan).
           ?? /^(\s*).*"yields"\s*:\s*"([^"]+)"/.exec(line);

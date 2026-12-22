@@ -8,6 +8,10 @@ import { Effects, type EffectContext } from '../src/effects';
 import { Expressions } from '../src/rules/expressions';
 import { Burden } from '../src/rules/burden';
 import { Checks } from '../src/rules/checks';
+import { LootTables } from '../src/canon/loot-tables';
+import { Battle } from '../src/battle';
+import { Creation } from '../src/rules/creation';
+import { FieldUse } from '../src/campaign/field-use';
 
 // The item audit's gaps in what the runtime does
 // (doc/history/missions/19/items.md (archived: docs-archive-2026-12-28)): a ring of regeneration's
@@ -24,6 +28,80 @@ class Kit {
 }
 
 describe('what the item audit found the runtime left undone', () => {
+  it('lets characters equip distinct legendary staves and higher-value elite weapons', () => {
+    const kinds = ['staff_of_the_anchor', 'staff_of_cinders', 'staff_of_mercy',
+      'blade_of_the_last_watch', 'hammer_of_the_fallen_star'];
+    const power = ItemCatalog.canon.get('staff_of_power');
+    for (const id of kinds) {
+      expect(LootTables.tiers.legendary).toContain(id);
+      const store = Kit.store();
+      Items.take(store, 'hero', { id: 'weapon', definition: id });
+      Items.equip(store, 'hero', 'weapon');
+      const fighter = CombatProjection.fighter(ItemCatalog.canon, store.get('hero'), 'fighters');
+      expect(fighter.equipment.weapon.id).toBe(id);
+      expect(fighter.equipment.hooks.onAttackHit?.length).toBeGreaterThan(0);
+      expect(ItemCatalog.canon.get(id).value).toBeGreaterThanOrEqual(power.value!);
+    }
+    expect(ItemCatalog.canon.get('blade_of_the_last_watch').value).toBeGreaterThan(power.value!);
+    expect(ItemCatalog.canon.get('hammer_of_the_fallen_star').value).toBeGreaterThan(power.value!);
+    expect(ItemCatalog.canon.get('staff_of_mercy').modifiers?.bonusHealing).toBe('1d6');
+    expect(ItemCatalog.canon.get('staff_of_cinders').modifiers?.bonusSpellDamage).toBe(4);
+    expect(ItemCatalog.canon.get('staff_of_the_anchor').modifiers?.ac).toBe(-3);
+    expect(kinds.slice(0, 3).every(id => Creation.canEquip(ItemCatalog.canon, 'mage', id))).toBe(true);
+    expect(Creation.canEquip(ItemCatalog.canon, 'cleric', 'staff_of_mercy')).toBe(true);
+  });
+  it('executes each new weapon hook when a real attack hits', () => {
+    const kinds = ['staff_of_the_anchor', 'staff_of_cinders', 'staff_of_mercy',
+      'blade_of_the_last_watch', 'hammer_of_the_fallen_star'];
+    for (const id of kinds) {
+      const hero = new Content('weapon-hook').createCreature(ItemCatalog.canon, 'hero',
+        { raceId: 'human', classId: 'warrior', level: 4 });
+      hero.base.maxHp = hero.state.hp = 300;
+      const store = new CreatureStore(ItemCatalog.canon, [hero]);
+      const enemy = new Content('weapon-hook').createCreature(ItemCatalog.canon, 'enemy',
+        { raceId: 'human', classId: 'warrior', constitution: 1 });
+      enemy.base.maxHp = enemy.state.hp = 300;
+      store.insert(enemy);
+      Items.take(store, 'hero', { id: 'weapon', definition: id });
+      Items.equip(store, 'hero', 'weapon');
+      const battle = Battle.encounter(store, [{ creatureId: 'hero', team: 'fighters' },
+        { creatureId: 'enemy', team: 'goblins' }], { seed: `hook:${id}`, maxTurns: 100 });
+      for (let turn = 0; turn < 30 && !battle.view.outcome
+        && !battle.record.some(event => event.type === 'attack' && event.actor === 'hero' && event.success); turn++) {
+        battle.step(battle.view.actor === 'hero'
+          ? battle.legalCommands().find(command => command.ability === 'melee')! : battle.chosen());
+      }
+      expect(battle.record.some(event => event.type === 'attack' && event.actor === 'hero' && event.success)).toBe(true);
+      if (id === 'staff_of_the_anchor' || id === 'hammer_of_the_fallen_star') {
+        expect(battle.record.some(event => event.type === 'save' && event.target === 'enemy' && event.kind === 'fortitude'))
+          .toBe(true);
+      }
+      const type = id === 'staff_of_cinders' ? 'fire' : id === 'staff_of_mercy' || id === 'blade_of_the_last_watch'
+        ? 'radiant' : id === 'hammer_of_the_fallen_star' ? 'force' : undefined;
+      if (type) {
+        expect(battle.record.some(event => event.type === 'damage' && event.actor === 'hero'
+          && event.target === 'enemy' && event.damageType === type)).toBe(true);
+      }
+      battle.close();
+    }
+  });
+  it('lets the Staff of Mercy strengthen a cleric\'s actual healing', () => {
+    const cleric = new Content('mercy-staff').createCreature(ItemCatalog.canon, 'cleric', {
+      raceId: 'human', classId: 'cleric', level: 5, traits: ['vitalist'], wisdom: 14,
+      spells: ['cure', 'bless', 'anoint', 'prayer', 'resist_fire', 'cure_serious'],
+    });
+    cleric.base.maxHp = 100; cleric.state.hp = 10;
+    const bare = new CreatureStore(ItemCatalog.canon, [structuredClone(cleric)]);
+    const equipped = new CreatureStore(ItemCatalog.canon, [structuredClone(cleric)]);
+    Items.take(equipped, 'cleric', { id: 'mercy', definition: 'staff_of_mercy' });
+    Items.equip(equipped, 'cleric', 'mercy');
+    const cast = (store: CreatureStore) => FieldUse.perform(store, ['cleric'], {
+      ability: 'cure', caster: 'cleric', target: 'cleric', seed: 'mercy-healing',
+    }).find(event => event.type === 'heal');
+    const plain = cast(bare), stronger = cast(equipped);
+    expect(stronger?.type === 'heal' && plain?.type === 'heal' && stronger.amount - plain.amount).toBeGreaterThanOrEqual(1);
+    expect(stronger?.type === 'heal' && plain?.type === 'heal' && stronger.amount - plain.amount).toBeLessThanOrEqual(6);
+  });
   it('mends the wearer of a ring of regeneration at the end of each of their turns', () => {
     const store = Kit.store();
     Items.take(store, 'hero', { id: 'ring-1', definition: 'ring_of_regeneration' });

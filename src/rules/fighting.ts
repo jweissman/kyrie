@@ -32,7 +32,7 @@ export interface AttackRoll {
   die: number; need: number; toHit: number; armorClass: number; success: boolean; critical: boolean;
   evasion?: { die: number; need: number; evaded: boolean };
   // The concealment's throw (d100 at or under its chance misses), when the defender had some and the blow landed.
-  concealment?: { die: number; chance: number; missed: boolean };
+  concealment?: { die: number; chance: number; missed: boolean; rangedWard?: true };
 }
 
 // Orsino's Fighting rules (src/orsino/rules/Fighting.ts), with Orsino's numbers.
@@ -91,10 +91,13 @@ export class Fighting {
     if (!success) { return { die, need, toHit, armorClass, success: false, critical: false }; }
     const critical = success && die >= 20 - (attacker.modifiers.criticalRangeIncrease ?? 0);
     const result: AttackRoll = { die, need, toHit, armorClass, success, critical };
-    const hidden = defender.modifiers.concealment ?? 0;
+    const hidden = this.concealment(attacker, defender);
     if (success && hidden > 0 && percent) {
       const thrown = percent();
-      result.concealment = { die: thrown, chance: hidden, missed: thrown <= hidden };
+      const visibleConcealment = attacker.modifiers.ignoreConcealment ? 0 : defender.modifiers.concealment ?? 0;
+      const rangedWard = attacker.weapon.missile && (defender.modifiers.rangedConcealment ?? 0) > visibleConcealment;
+      result.concealment = { die: thrown, chance: hidden, missed: thrown <= hidden,
+        ...rangedWard ? { rangedWard: true } : {} };
       if (result.concealment.missed) { result.success = false; result.critical = false; return result; }
     }
     const evasion = defender.modifiers.evasion ?? 0;
@@ -121,7 +124,11 @@ export class Fighting {
         evades += this.odds(r, defender.modifiers);
       }
     }
-    return (hits / 20) * (1 - Math.min(100, defender.modifiers.concealment ?? 0) / 100) * (1 - evades / 20);
+    return (hits / 20) * (1 - Math.min(100, this.concealment(attacker, defender)) / 100) * (1 - evades / 20);
+  }
+  static concealment(attacker: Combatant, defender: Combatant): number {
+    return Math.max(attacker.modifiers.ignoreConcealment ? 0 : defender.modifiers.concealment ?? 0,
+      attacker.weapon.missile ? defender.modifiers.rangedConcealment ?? 0 : 0);
   }
   // How often a natural face comes up, in twentieths: a 1 rerolled comes up once in twenty of its twentieths, and each
   // other face a twentieth more often.

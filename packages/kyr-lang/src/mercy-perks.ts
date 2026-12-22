@@ -57,9 +57,13 @@ export class MercyPerks {
       const elements = domains[p.each.domain], v = p.each.variable;
       if (!elements) { throw new Error(`perk ${p.id}: no domain ${p.each.domain}`); }
       return elements.map(e => {
-        const said = e.replace(/_/g, ' '), rest = { ...p };
+        const said = e.replace(/_/g, ' '), id = p.id.replaceAll(v, e);
+        const name = p.name.replaceAll(v, said).replace(/^./, c => c.toUpperCase()), rest = { ...p };
         delete rest.each;
-        return { ...rest, id: p.id.replace(v, e), name: p.name.replace(v, said).replace(/^./, c => c.toUpperCase()),
+        return { ...rest, id, name,
+          ...Array.isArray(p.offered) ? { offered: p.offered.map(c => ({ ...c,
+            values: c.values.map(value => value.replaceAll(v, e)) })) } : {},
+          ...p.says ? { says: p.says.replaceAll(v, said) } : {},
           effects: p.effects.map(f => f.target === v ? { ...f, target: e } : f) };
       });
     });

@@ -5,6 +5,9 @@ import { CombatProjection } from '../src/combat-projection';
 import { Content } from '../src/content';
 import { Effects, type EffectContext } from '../src/effects';
 import { Targeting } from '../src/rules/targeting';
+import { Advancement } from '../src/rules/advancement';
+import { Battle } from '../src/arena';
+import { Creation } from '../src/rules/creation';
 
 // Orsino's reflect, executed (it had been only represented): a share of each blow its holder takes goes back on
 // whoever dealt it, through that one's own defences, and the holder takes the rest; never true damage, nor a blow
@@ -36,6 +39,41 @@ describe('a reflection', () => {
 // Orsino's invisible, executed: no one picks an invisible creature out as the one foe they go for, unless they see
 // the invisible (truesight); what falls on every foe falls on it too.
 describe('the invisible', () => {
+  it('lets an illusionist learn Greater Invisibility and remain unseen when attacking', () => {
+    const content = new Content('greater-invisibility');
+    const caster = content.createCreature(ItemCatalog.canon, 'mage', {
+      raceId: 'human', classId: 'mage', traits: ['illusionist'], level: 5
+    });
+    caster.state.experience = Advancement.threshold(7);
+    Advancement.train(caster, 'greater-invisibility');
+    expect(Creation.spellbook('arcane', 4, 'illusion')).toContain('invisibility_greater');
+    expect(Advancement.learnable(caster)).toContain('invisibility_greater');
+    Advancement.learn(caster, 'invisibility_greater');
+    const fighter = CombatProjection.fighter(ItemCatalog.canon, caster, 'fighters');
+    fighter.hp = fighter.maxHp = 300;
+    const ally = content.character('warrior', 'ally', 'fighters');
+    ally.hp = ally.maxHp = 300;
+    const enemy = content.character('warrior', 'enemy', 'goblins');
+    enemy.hp = enemy.maxHp = 300;
+    const battle = new Battle({ id: 'greater-invisibility', combatants: [fighter, ally, enemy],
+      abilities: Content.abilities }, 'greater-invisibility', 100);
+    for (let turn = 0; turn < 30 && battle.state.actor !== 'mage'; turn++) {
+      battle.step(battle.legalCommands().find(command => command.ability === 'wait') ?? battle.chosen());
+    }
+    const before = [...battle.state.combatants.find(member => member.id === 'mage')!.slots!];
+    battle.step({ actor: 'mage', ability: 'invisibility_greater', target: 'mage' });
+    const mage = battle.state.combatants.find(member => member.id === 'mage')!;
+    const foe = battle.state.combatants.find(member => member.id === 'enemy')!;
+    expect(mage.statuses.find(status => status.id === 'greater_invisible')?.remaining).toBe(7);
+    expect(mage.slots![3]).toBe(before[3]! - 1);
+    expect(Targeting.candidates('enemy', foe, battle.state.combatants).map(target => target.id)).not.toContain('mage');
+    for (let turn = 0; turn < 30 && battle.state.actor !== 'mage'; turn++) {
+      battle.step(battle.legalCommands().find(command => command.ability === 'wait') ?? battle.chosen());
+    }
+    battle.step({ actor: 'mage', ability: 'melee', target: 'enemy' });
+    expect(battle.state.combatants.find(member => member.id === 'mage')!.statuses
+      .some(status => status.id === 'greater_invisible')).toBe(true);
+  });
   it('are not gone for one by one, unless the invisible are seen', () => {
     const content = new Content('unseen');
     const thief = CombatProjection.fighter(ItemCatalog.canon, content.createCreature(ItemCatalog.canon, 'thief', { raceId: 'human', classId: 'thief', level: 3 }),

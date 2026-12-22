@@ -229,7 +229,10 @@ export class DeepPacing {
     const fresh = fitting.filter(([, t]) => !laid.has(t.mechanism));
     const [key, trap] = draw.pick(fresh.length ? fresh : fitting.length ? fitting : RegionMarvels.traps);
     laid.add(trap.mechanism);
-    return { way, trap, key };
+    const tiers = ['easy', 'easy', 'medium', 'medium', 'hard', 'hard', 'deadly'] as const;
+    const tier = tiers[Math.min(depth, tiers.length - 1)]!;
+    const dc = world.dungeon.trapDc[tier]!;
+    return { way, trap: { ...trap, dc }, key };
   }
   // Orsino's riddle difficulty, by depth: easy at the top, deadly at the bottom.
   private static riddle(depth: number, draw: Draw): string {

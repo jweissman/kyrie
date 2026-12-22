@@ -14,6 +14,7 @@ import type { Attribute, Creature } from './creature';
 import { CreatureVariants } from './creature-variants';
 export type ItemDefinition = RuntimeItem;
 export interface BodyStatistics {
+  alignment?: import('./rules/catalog-schema').Alignment;
   kind?: string;
   type?: string;
   actions?: number;
@@ -211,7 +212,8 @@ export class CatalogContext {
     let stats = this.bodyStatistics.get(species);
     if (!stats) {
       const source = species.statistics;
-      stats = CatalogContext.frozen({ ...species.kind ? { kind: species.kind } : {},
+      stats = CatalogContext.frozen({ ...species.alignment ? { alignment: species.alignment } : {},
+        ...species.kind ? { kind: species.kind } : {},
         ...species.type ? { type: species.type } : {},         ...source?.actions !== undefined
           ? { actions: source.actions } : {},
         ...species.temperament ? { temperament: species.temperament } : {},
