@@ -805,17 +805,17 @@ Feature: Fights that cost
     How: a direction; the call made and written down, then the budget read again by calling
     When: M22-beta, Game
 
-  @OR-10377 @P1 @requirement
-  Scenario: An attack says when a fight there may bring others
-    Wanted: A level's savage and territorial go about it (data/generation/deep/sites.kyrt's wanders), and up to four bands
-      come at the company one after another in the one command that began a fight (Engagement.next); the row says the
-      odds of the first alone. What the company has heard or seen on the level, and what stands within reach of the
-      noise, said on the attack's row and weighed in its odds; and a band come after a fight met with the choice to
-      withdraw before its first blow, never carried straight on by "Whole fight" where the company reckons it beyond
-      them | the trust floor, 28 December: on s0 a monk of five hit points pressed "Attack the alpha render", told "you
-      would likely beat it" (won 99 in 100 of 100 fights fought again), and died to the mouther come along the passage
-      two fights later, reckoned deadly and won 11 in 100
-    How: measured with src/autoplay/forecast-calibration.ts over the encounters the act began. The careful cold runs'
-      lost "likely" fights (v3-2, v3-6, v3-7) to be read for a second band before any other cause
+  @OR-10377 @P2 @requirement
+  Scenario: A fight met after another opens on what the company reckons of it, with the way back beside it
+    Wanted: Bands come at the company one after another in the command that began a fight (Engagement.next, up to four):
+      warned ones whose time runs out, and a level's wanderers, one watch in twenty each. Each opens on its reckoning
+      and, where it is grave or deadly, with withdrawing beside the first blow, held by a spec over such a chain in the
+      page's frame and the terminal; and the walks' players (HonestPlayer, which fights to the end by the game's
+      tactics) withdraw from a fight reckoned beyond the company, as one who reads the page would | the trust floor, 28
+      December: on s0 the monk's first hour won the fight it was told it would likely win (99 in 100, fought again 100
+      times) and fell two bands later to the mouther, reckoned deadly
+    Note: Read against the page: every turn of each fight is the player's to choose, so no act was untrue. Nor is it
+      what lost the careful cold runs' "likely" fights: v3-2, v3-6 and v3-7 are all Captain Morrow's second winds
+      (OR-10211).
     Status: open (28 Dec)
     When: M22-beta r5, trust floor
