@@ -34,7 +34,7 @@
     "bulls_strength": {
       "name": "Bull's Strength",
       "kind": "spell",
-      "description": "Strengthen one ally: their Strength rises by four for ten minutes per caster level.",
+      "description": "Strengthen one ally: their Strength rises by four for a minute per caster level.",
       "effects": [
         {
           "kind": "apply",
@@ -56,7 +56,7 @@
     "bulls_strength_mass": {
       "name": "Bull's Strength, Mass",
       "kind": "spell",
-      "description": "Strengthen every ally in the encounter: their Strength rises by four for ten minutes per caster level.",
+      "description": "Strengthen every ally in the encounter: their Strength rises by four for a minute per caster level.",
       "effects": [{ "kind": "apply", "status": "strengthened", "amount": { "kind": "literal", "value": 4 }, "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "allies" }],
       "spell": { "tradition": "divine", "level": 6, "school": "transmutation", "resistance": true },
       "source": { "kyr": true, "srd35": "spell:bulls-strength-mass", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
@@ -65,7 +65,7 @@
     "cats_grace": {
       "name": "Cat's Grace",
       "kind": "spell",
-      "description": "Give one ally a cat's grace: Dexterity rises by four for ten minutes per caster level.",
+      "description": "Give one ally a cat's grace: Dexterity rises by four for a minute per caster level.",
       "effects": [{ "kind": "apply", "status": "srd_agile", "amount": { "kind": "literal", "value": 4 }, "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "ally" }],
       "spell": { "tradition": "arcane", "level": 2, "school": "transmutation", "resistance": true },
       "source": { "kyr": true, "srd35": "spell:cats-grace", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
@@ -74,7 +74,7 @@
     "cats_grace_mass": {
       "name": "Cat's Grace, Mass",
       "kind": "spell",
-      "description": "Give every ally in the encounter a cat's grace: Dexterity rises by four for ten minutes per caster level.",
+      "description": "Give every ally in the encounter a cat's grace: Dexterity rises by four for a minute per caster level.",
       "effects": [{ "kind": "apply", "status": "srd_agile", "amount": { "kind": "literal", "value": 4 }, "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "allies" }],
       "spell": { "tradition": "arcane", "level": 6, "school": "transmutation", "resistance": true },
       "source": { "kyr": true, "srd35": "spell:cats-grace-mass", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
@@ -83,7 +83,7 @@
     "eagles_splendor": {
       "name": "Eagle's Splendor",
       "kind": "spell",
-      "description": "Give one ally an eagle's splendour: Charisma rises by four for ten minutes per caster level.",
+      "description": "Give one ally an eagle's splendour: Charisma rises by four for a minute per caster level.",
       "effects": [{ "kind": "apply", "status": "srd_splendid", "amount": { "kind": "literal", "value": 4 }, "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "ally" }],
       "spell": { "tradition": "divine", "level": 2, "school": "transmutation", "resistance": true },
       "source": { "kyr": true, "srd35": "spell:eagles-splendor", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
@@ -92,7 +92,7 @@
     "eagles_splendor_mass": {
       "name": "Eagle's Splendor, Mass",
       "kind": "spell",
-      "description": "Give every ally in the encounter an eagle's splendour: Charisma rises by four for ten minutes per caster level.",
+      "description": "Give every ally in the encounter an eagle's splendour: Charisma rises by four for a minute per caster level.",
       "effects": [{ "kind": "apply", "status": "srd_splendid", "amount": { "kind": "literal", "value": 4 }, "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "allies" }],
       "spell": { "tradition": "divine", "level": 6, "school": "transmutation", "resistance": true },
       "source": { "kyr": true, "srd35": "spell:eagles-splendor-mass", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
@@ -101,7 +101,7 @@
     "foxs_cunning": {
       "name": "Fox's Cunning",
       "kind": "spell",
-      "description": "Give one ally a fox's cunning: Intelligence rises by four for ten minutes per caster level.",
+      "description": "Give one ally a fox's cunning: Intelligence rises by four for a minute per caster level.",
       "effects": [{ "kind": "apply", "status": "srd_cunning", "amount": { "kind": "literal", "value": 4 }, "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "ally" }],
       "spell": { "tradition": "arcane", "level": 2, "school": "transmutation", "resistance": true },
       "source": { "kyr": true, "srd35": "spell:foxs-cunning", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
@@ -110,7 +110,7 @@
     "foxs_cunning_mass": {
       "name": "Fox's Cunning, Mass",
       "kind": "spell",
-      "description": "Give every ally in the encounter a fox's cunning: Intelligence rises by four for ten minutes per caster level.",
+      "description": "Give every ally in the encounter a fox's cunning: Intelligence rises by four for a minute per caster level.",
       "effects": [{ "kind": "apply", "status": "srd_cunning", "amount": { "kind": "literal", "value": 4 }, "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "allies" }],
       "spell": { "tradition": "arcane", "level": 6, "school": "transmutation", "resistance": true },
       "source": { "kyr": true, "srd35": "spell:foxs-cunning-mass", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
@@ -119,7 +119,7 @@
     "owls_wisdom": {
       "name": "Owl's Wisdom",
       "kind": "spell",
-      "description": "Give one ally an owl's wisdom: Wisdom rises by four for ten minutes per caster level.",
+      "description": "Give one ally an owl's wisdom: Wisdom rises by four for a minute per caster level.",
       "effects": [{ "kind": "apply", "status": "srd_wise", "amount": { "kind": "literal", "value": 4 }, "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "ally" }],
       "spell": { "tradition": "divine", "level": 2, "school": "transmutation", "resistance": true },
       "source": { "kyr": true, "srd35": "spell:owls-wisdom", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
@@ -128,7 +128,7 @@
     "owls_wisdom_mass": {
       "name": "Owl's Wisdom, Mass",
       "kind": "spell",
-      "description": "Give every ally in the encounter an owl's wisdom: Wisdom rises by four for ten minutes per caster level.",
+      "description": "Give every ally in the encounter an owl's wisdom: Wisdom rises by four for a minute per caster level.",
       "effects": [{ "kind": "apply", "status": "srd_wise", "amount": { "kind": "literal", "value": 4 }, "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "allies" }],
       "spell": { "tradition": "divine", "level": 6, "school": "transmutation", "resistance": true },
       "source": { "kyr": true, "srd35": "spell:owls-wisdom-mass", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
@@ -2290,7 +2290,6 @@
     "mass_charm": {"name": "Mass Charm", "kind": "spell", "description": "Charm multiple humanoid enemies, making them friendly towards you.", "effects": [{"kind": "apply", "status": "charmed", "duration": 3, "target": "enemies", "save": {"kind": "charm", "difficulty": {"kind": "deem", "expression": "19 + #level + #bonusSpellDC"}}, "targetTrait": "humanoid"}], "cost": 1, "spell": {"tradition": "arcane", "level": 8, "school": "enchantment"}, "source": {"orsino": "arcaneSpell:mass_charm", "srd35": "spell:charm-monster-mass", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Charm Monster, Mass by its structure (doc/architecture/mission-22/beta/spells-orsino.md (archived: docs-prune-2026-12-28), the pass of 24 December; OR-9874): eighth level (Orsino's seventh). What it does is Orsino's still; doc/architecture/mission-21/rules/srd-fidelity.md says how far from the SRD's. No creature casts it, and no caster meets it before a slot of the seventh level, after every draw a life begins with."}},
     "true_resurrection": {"name":"True Resurrection","kind":"spell","description":"Call a dead ally back to life, fully restored and without loss of level.","effects":[{"kind":"revive","amount":{"kind":"literal","value":1},"target":"dead ally","percent":100}],"cost":1,"spell":{"tradition":"divine","level":9,"school":"conjuration","domain":"life"},"source":{"kyr":true,"srd35":"spell:true-resurrection","conversion":"srd35-westernesse-v1","fidelity":"adapted","notes":"The SRD's ninth-level True Resurrection restores full hit points without level or Constitution loss. Kyr restores a represented dead ally at full health. Omitted: the 25,000 gp material component, ten-minute casting time, death-age limit, recreating a destroyed body, and restrictions on constructs, undead and death by old age."}},
     "haste": {"name":"Haste","kind":"spell","description":"The one you touch moves and strikes more surely for a round per level.","effects":[{"kind":"apply","status":"srd_hastened","duration":{"kind":"deem","expression":"#castingLevel"},"target":"ally"}],"cost":1,"spell":{"tradition":"arcane","level":3,"school":"transmutation"},"source":{"orsino":"arcaneSpell:haste","srd35":"spell:haste","conversion":"srd35-westernesse-v1","fidelity":"adapted","notes":"The SRD's Haste: transmutation 3, +1 attack, dodge AC and Reflex for one round per caster level. Kyr uses a separate status so Orsino's Dex and initiative bonuses do not leak into this spell. Omitted: doubled movement and the additional attack during a full attack; Kyr's extra action could also cast another spell, so it is not used as a substitute. Its Will-less harmless target, range and one-creature-per-level breadth are reduced to one willing ally."}},
-    "delayed_blast_fireball": {"name":"Delayed Blast Fireball","kind":"spell","description":"A bead of fire bursts where you aim it, dealing 1d6 per caster level up to 20d6 to every foe; a quick dodge halves the blast.","effects":[{"kind":"damage","amount":{"kind":"deem","expression":"roll(cappedLevel(20), 6)"},"damageType":"fire","triggers":false,"target":"enemies","save":{"kind":"reflex","difficulty":{"kind":"deem","expression":"17 + floor((#castingScore - 10) / 2) + floor(#castingLevel / 2) + #bonusSpellDC"},"success":"half"}}],"cost":1,"area":"burst","spell":{"tradition":"arcane","level":7,"school":"evocation","resistance":true},"source":{"kyr":true,"srd35":"spell:delayed-blast-fireball","conversion":"srd35-westernesse-v1","fidelity":"adapted","notes":"The SRD's Delayed Blast Fireball: seventh-level evocation, 1d6 fire per caster level to 20d6, burst, Reflex half, Spell Resistance. Kyr uses the Fireball burst and damage pipeline. Omitted: the optional one-to-five round delay, long range, and setting objects alight."}},
     "horrid_wilting": {"name":"Horrid Wilting","kind":"spell","description":"Desiccate up to one foe per caster level for 1d6 damage per level, to 20d6; a Fortitude save halves it.","effects":[{"kind":"damage","amount":{"kind":"deem","expression":"roll(cappedLevel(20), 6)"},"damageType":"untyped","target":"random enemies","count":{"kind":"deem","expression":"cappedLevel(20)"},"save":{"kind":"fortitude","difficulty":{"kind":"deem","expression":"18 + floor((#castingScore - 10) / 2) + floor(#castingLevel / 2) + #bonusSpellDC"},"success":"half"}}],"cost":1,"spell":{"tradition":"arcane","level":8,"school":"necromancy","resistance":true},"source":{"kyr":true,"srd35":"spell:horrid-wilting","conversion":"srd35-westernesse-v1","fidelity":"adapted","notes":"The SRD's Horrid Wilting: Sor/Wiz 8 and Water 8, mapped to Kyr's Ocean domain, with 1d6 damage per caster level to 20d6, Fortitude half and spell resistance. Omitted: the 60-foot spacing and long range; Kyr's enemy targets do not distinguish living creatures from undead or constructs."}},
     "horrid_wilting_ocean": {"name":"Horrid Wilting","kind":"spell","description":"Desiccate up to one foe per caster level for 1d6 damage per level, to 20d6; a Fortitude save halves it.","effects":[{"kind":"damage","amount":{"kind":"deem","expression":"roll(cappedLevel(20), 6)"},"damageType":"untyped","target":"random enemies","count":{"kind":"deem","expression":"cappedLevel(20)"},"save":{"kind":"fortitude","difficulty":{"kind":"deem","expression":"18 + floor((#castingScore - 10) / 2) + floor(#castingLevel / 2) + #bonusSpellDC"},"success":"half"}}],"cost":1,"spell":{"tradition":"divine","level":8,"school":"necromancy","domain":"ocean","resistance":true},"source":{"kyr":true,"srd35":"spell:horrid-wilting","conversion":"srd35-westernesse-v1","fidelity":"adapted","notes":"The SRD's Water 8 listing is available to Kyr's Ocean-domain clerics. Its 60-foot spacing and long range are omitted; Kyr's enemy targets do not distinguish living creatures from undead or constructs."}},
     "wail_of_the_banshee": {"name":"Wail of the Banshee","kind":"spell","description":"Slay up to one foe per caster level with a piercing wail; a Fortitude save negates it.","effects":[{"kind":"kill","target":"random enemies","count":{"kind":"deem","expression":"cappedLevel(20)"},"save":{"kind":"fortitude","difficulty":{"kind":"deem","expression":"19 + floor((#castingScore - 10) / 2) + floor(#castingLevel / 2) + #bonusSpellDC"}}}],"cost":1,"spell":{"tradition":"arcane","level":9,"school":"necromancy","resistance":true},"source":{"kyr":true,"srd35":"spell:wail-of-the-banshee","conversion":"srd35-westernesse-v1","fidelity":"adapted","notes":"The SRD's Wail of the Banshee: Sor/Wiz 9 and Death 9, represented by the engine's save-negated kill effect. Omitted: its close range, 40-foot spread, living-only restriction and exact creature-per-level selection; Kyr selects from the enemy group."}},

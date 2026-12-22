@@ -3,7 +3,6 @@ import { Content } from '../../src/content';
 import { CreatureStore } from '../../src/creature-store';
 import { Battle } from '../../src/battle';
 import { PlainBlows } from '../../src/presentation/plain-blows';
-import { FightOdds } from '../../src/presentation/fight-odds';
 import type { Creature } from '../../src/creature';
 
 // A company of one against some of one kind: a level-one calling of the human people, `count` of `foe`. The company is
@@ -62,9 +61,7 @@ export class Gauntlet {
   // seeded fights.
   static readonly ceiling: Record<string, number> = { deadly: 0.4, grave: 0.8 };
   static readonly floor: Record<string, number> = { slight: 0.8, fair: 0.75, hard: 0.35 };
-  static contradicts(danger: string, won: number, played?: number): boolean {
-    const lower = played ? FightOdds.lower(Math.round(won * played), played) : won;
-    const upper = played ? FightOdds.upper(Math.round(won * played), played) : won;
-    return lower > (this.ceiling[danger] ?? 1) || upper < (this.floor[danger] ?? 0);
+  static contradicts(danger: string, won: number): boolean {
+    return won > (this.ceiling[danger] ?? 1) || won < (this.floor[danger] ?? 0);
   }
 }

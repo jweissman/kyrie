@@ -1,41 +1,6 @@
 {
   "about": "Traits: permanent grants. Orsino traits are generated into data/catalog/orsino/traits.json with their categories: lineage (given at birth by an ancestry), nature, affinity, character, feat, party and specialization (a school or domain with spell access). This file holds Kyr's own traits and adaptations.",
   "traits": {
-    "lineage_lucky": {
-      "name": "Lucky lineage",
-      "category": "lineage",
-      "description": "A natural one checks against is thrown again.",
-      "modifiers": { "rerollNaturalOnes": true },
-      "source": { "kyr": true, "notes": "Ancestry-level SRD-style luck, first used by halflings and play-balancing kin." }
-    },
-    "lineage_nimble": {
-      "name": "Nimble lineage",
-      "category": "lineage",
-      "description": "A little harder to catch with a blow.",
-      "modifiers": { "evasion": 1 },
-      "source": { "kyr": true, "notes": "Ancestry-level skirmisher identity for lightly built peoples." }
-    },
-    "lineage_sturdy": {
-      "name": "Sturdy lineage",
-      "category": "lineage",
-      "description": "Hard to knock down or stun.",
-      "modifiers": { "saves": { "stun": 2 }, "damageReduction": 1 },
-      "source": { "kyr": true, "notes": "Ancestry-level endurance for dwarves and similarly hardy peoples." }
-    },
-    "lineage_fierce": {
-      "name": "Fierce lineage",
-      "category": "lineage",
-      "description": "A stronger strike in the first exchange.",
-      "modifiers": { "bonusDamage": 1 },
-      "source": { "kyr": true, "notes": "Ancestry-level fighter identity for fierce or pack-hunting peoples." }
-    },
-    "lineage_versatile": {
-      "name": "Versatile lineage",
-      "category": "lineage",
-      "description": "Well placed to turn a hand to many builds.",
-      "modifiers": { "evasion": 1, "initiative": 1 },
-      "source": { "kyr": true, "notes": "A modest generalist identity for humans and adaptable peoples." }
-    },
     "rises_again": {
       "name": "Rises Again",
       "category": "nature",

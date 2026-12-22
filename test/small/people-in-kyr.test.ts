@@ -13,7 +13,7 @@ import type { Ancestry } from '../../src/rules/catalog-schema';
 // provenance (the encyclopedia's), and a life made of it is the life made of the JSON's, byte for byte.
 const human = `People kyr_human "Human" playable from valley {
   Raise strength, dexterity, constitution, intelligence, wisdom, charisma by 1.
-  Grant humanoid, adaptable, lineage_versatile.
+  Grant humanoid, adaptable, versatile.
   Take up warrior, mage, thief, cleric, bard, ranger, monk, mystic, commoner, noble.
 }`;
 const read = (text: string): KindsMade => ModuleParser.parseWithin(CanonVocabulary.context(),

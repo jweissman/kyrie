@@ -71,9 +71,8 @@ export class PlayChapters {
     const a = Canon.abilities[id]!, level = a.spell!.level;
     const playable = HandbookStatus.of(a);
     const status: Status = playable !== 'unsupported' && level > reach ? 'unreachable' : playable;
-    const mechanics = HandbookText.mechanics(id);
+    const mechanics = HandbookText.twin(id) ?? HandbookText.mechanics(id);
     const runtime = Content.abilities.find(ability => ability.id === id), effects = runtime?.effects ?? [];
-    const condition = effects.length === 1 && effects[0]?.kind === 'apply';
     const saves = new Set(effects.flatMap(effect => effect.save
       ? [this.saveLine(effect.save.stat ?? effect.save.kind, effect.save.difficulty)] : []));
     if (!saves.size && runtime?.resist) {
@@ -89,12 +88,11 @@ export class PlayChapters {
       ...touches.length ? [['Touch attack', touches.join(' or ')] as [string, string]] : [],
       ...runtime?.area ? [['Area', HandbookText.capital(runtime.area)] as [string, string]] : [],
       ...durations.length ? [['Duration', durations.join('; ')] as [string, string]] : [],
-      ...condition && mechanics ? [['Effect', mechanics] as [string, string]] : [],
     ];
     return { id: `ability:${id}`, title: a.name, status, facts,
       kind: `${level ? `level ${level}` : 'cantrip'} ${a.spell!.tradition} spell${a.spell!.school ? `, ${a.spell!.school}` : ''}`
         + `${a.spell!.domain ? `, ${a.spell!.domain} domain` : ''}`,
-      ...mechanics && !condition ? { rules: [mechanics] } : {}, ...a.description ? { text: [a.description] } : {},
+      ...mechanics ? { rules: [mechanics] } : {}, ...a.description ? { text: [a.description] } : {},
       notes: [...HandbookStatus.notes(a), ...status === 'unreachable' ? [`No calling has a slot of level ${level} yet.`] : []] };
   }
   // How long what a spell lays lasts: its turns, or the rest of the fight where the condition ends with the fight and
@@ -148,15 +146,18 @@ export class PlayChapters {
   }
   static conditions(): Section {
     const sorted = Object.entries(Canon.conditions).sort(([, a], [, b]) => a.name.localeCompare(b.name));
+    // What several conditions do alike is told once, by the first of them, and named by the rest (OR-9872).
+    const first = new Map<string, string>();
     const entries = sorted.map(([id, c]): Entry => {
-      const effects = MechanicsText.modifiers(c.modifiers ?? {});
+      const said = MechanicsText.modifiers(c.modifiers ?? {}).join(', '), like = first.get(said);
+      if (said && !like) { first.set(said, c.name); }
       return { id: `condition:${id}`, title: c.name, status: HandbookStatus.of(c),
         kind: c.lifetime === 'persistent' ? 'lasts beyond a fight' : 'lasts the fight at most',
         // What sets it off is told here, once, never again on each blow or spell whose harm may (OR-9870).
         facts: [...c.trigger ? [['Set off by', `${c.trigger} damage (${MechanicsText.setOff(id)})`] as [string, string]]
           : c.saveKind ? [['Resisted by', `a ${c.saveKind} save`] as [string, string]] : [],
-          ...c.compel ? [['Compels', HandbookText.ability(c.compel)] as [string, string]] : [],
-          ...effects.length ? [['Modifiers', HandbookText.capital(effects.join(', '))] as [string, string]] : []],
+          ...c.compel ? [['Compels', HandbookText.ability(c.compel)] as [string, string]] : []],
+        rules: said ? [like ? `As ${like}.` : `${HandbookText.capital(said)}.`] : [],
         ...c.description ? { text: [c.description] } : {}, notes: HandbookStatus.notes(c) };
     });
     return { id: 'conditions', title: 'Conditions', entries, intro: ['What a creature can be under, from a spell, a blow, '

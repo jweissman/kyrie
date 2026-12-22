@@ -38,7 +38,7 @@
       "traits": [
         "humanoid",
         "adaptable",
-        "lineage_versatile"
+        "versatile"
       ],
       "source": {
         "orsino": "ancestry:human",
@@ -79,7 +79,7 @@
       },
       "traits": [
         "humanoid",
-        "lineage_nimble",
+        "agile",
         "perceptive"
       ],
       "forbiddenTraits": [
@@ -121,8 +121,8 @@
       },
       "traits": [
         "humanoid",
-        "lineage_sturdy",
-        "lineage_sturdy"
+        "sturdy",
+        "tough"
       ],
       "source": {
         "orsino": "ancestry:dwarf",
@@ -273,8 +273,8 @@
       },
       "traits": [
         "humanoid",
-        "lineage_nimble",
-        "lineage_lucky"
+        "nimble",
+        "lucky"
       ],
       "source": {
         "orsino": "ancestry:halfling",
@@ -399,8 +399,8 @@
       },
       "traits": [
         "humanoid",
-        "lineage_versatile",
-        "lineage_fierce"
+        "versatile",
+        "fierce"
       ],
       "source": {
         "orsino": "ancestry:half_orc",
@@ -444,7 +444,7 @@
       },
       "traits": [
         "humanoid",
-        "lineage_nimble",
+        "nimble",
         "curious"
       ],
       "source": {

@@ -213,14 +213,12 @@ export class CompanyChapters {
       facts: [...i.weapon ? [['Harm', `${i.weapon.damage} ${i.weapon.type}`] as [string, string]] : [],
         ...i.armor ? [['Armour class', String(i.armor.ac)] as [string, string]] : [],
         ...i.material ? [['Made of', i.material.replaceAll('_', ' ')] as [string, string]] : [],
-        ...i.modifiers?.bonusSpellDC ? [['Spell DC bonus', String(i.modifiers.bonusSpellDC)] as [string, string]] : [],
         ...i.value ? [['Worth', `${i.value}`] as [string, string]] : [], ...i.slot ? [['Worn', i.slot] as [string, string]] : []],
       rules: [...i.grants?.skill ? [`Brings ${Canon.skills[i.grants.skill]?.name ?? i.grants.skill} to whoever carries it equipped.`] : [],
         ...i.tool ? [`A tool of ${CompanyChapters.named(i.tool)}: one trained in it does better at its checks (+${Checks.toolBonus}); it lends one who is not nothing.`] : [],
         ...i.aids ? [`Used for ${CompanyChapters.named(i.aids)}: whoever carries it can do what needs it, and does a little better at its checks (+${Checks.toolBonus}), trained or not.`] : [],
         ...i.grants?.ability ? [`Lets its bearer use ${HandbookText.ability(i.grants.ability)}.`] : [],
-        ...i.use ? [`Used: ${HandbookText.use(i.use)}.`] : [],
-        ...MechanicsText.modifiers({ ...i.modifiers, bonusSpellDC: undefined }).map(m => `${m}.`)],
+        ...i.use ? [`Used: ${HandbookText.use(i.use)}.`] : [], ...MechanicsText.modifiers(i.modifiers ?? {}).map(m => `${m}.`)],
       ...CompanyChapters.plate(i), text: [i.description], notes: HandbookStatus.notes(i) };
   }
   private static usedAbilities(item: ItemKind): string[] {

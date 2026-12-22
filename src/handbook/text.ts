@@ -23,6 +23,13 @@ export class HandbookText {
     if (!a) { return id; }
     return a.unsupported ? `${a.name} (not playable)` : a.name;
   }
+  // A divine spell that is an arcane one by the same name, to the same effect, says so, never told again (OR-9872).
+  static twin(id: string): string | undefined {
+    const own = Canon.abilities[id];
+    if (own?.spell?.tradition !== 'divine' || !own.effects?.length) { return undefined; }
+    return Object.values(Canon.abilities).some(a => a.spell?.tradition === 'arcane' && a.name === own.name
+      && JSON.stringify(a.effects) === JSON.stringify(own.effects)) ? 'As the arcane spell.' : undefined;
+  }
   // What an executable ability does, from its typed effects.
   static mechanics(id: string, told?: Told): string | undefined {
     const runtime = Content.abilities.find(a => a.id === id);
