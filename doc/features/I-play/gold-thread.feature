@@ -495,15 +495,20 @@ Feature: Aims and the gold thread
     Test: says the way the aim goes on by, and says so when none of the ways from here is it
 
   @OR-10378 @P1 @defect
-  Scenario: With no aim to lead, the page does not lead round between the green and the store
-    Wanted: Where the page leads on by a way alone, it leads somewhere that has something for the company, and not back
-      to a keeper with nothing new; a company that has seen both is told that nothing presses, or led to rest, a lead
-      or the deep | the trust floor, 28 December: masked by the walks' own player, which on a keeper led for being
-      there takes the first line of their talk and so buys the first of the shelf over and over (eight torches, six
-      candles and six flasks of oil on talirawe), each purchase counted as something having happened
-    How: HonestPlayer made to leave such a keeper by the way out (kept off OR-10361's landing) showed it on five lives
-      of test/gold-rounds and test/gold-rounds-b (commoner heirs, a prince), green to store to green, in CI run
-      50952566175. Mend the lead first, then teach the player to leave, so that the walks read it
+  Scenario: An aim that cannot lead says why it cannot, and says only what is true
+    Wanted: Where the followed aim leads nowhere now, the page says the reason its stand gives (shut until an hour,
+      beyond the company as it is, barred and by whom, wanting what it has not got, sleep first) and leads to what would
+      meet it; "what it waits on is still to be found" only where nothing the company knows bears on it. Never a lead
+      gold on one side of a door that the other side denies. Then the page has no turn to fill with doors, and does not
+      lead round | the trust floor, 28 December
+    How: masked by the walks' own player, which bought the first of the shelf over and over (eight torches, six candles
+      and six flasks of oil on talirawe), each purchase counted as something having happened. Made to leave such a
+      keeper by the way out (test/support/honest-player), it shows two causes over test/gold-rounds and
+      test/gold-rounds-b, on s0. Lives 5 and 8, standing__living ("hire on at the store"): gold to the store from the
+      green, and in the store, in the evening, "Nothing here bears on your aim now: what it waits on is still to be
+      found". Life 13, region__s1_job1_aim (the beetles in the back-stone, down a stair the company knows): the same
+      line at every place above ground, and the page leads by doors alone for nineteen turns. A rule that never leads to
+      a place twice was tried and dropped: it hid both
     Status: open (28 Dec)
     When: M22-beta r5, trust floor
 
