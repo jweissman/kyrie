@@ -1,7 +1,8 @@
 #!/usr/bin/env bun
 // The engine's reads of meaning from words (OR-9547; the owner's architecture review of 24 December, §4): every place
-// in src/presentation, src/narrative, src/frame and src/ui that the page's census (test/small/text-inference-ratchet: a
-// regex or a startsWith over a label, a name, a text; an id's spelling) catches, each classed by what it is:
+// in the folders below (the player's four; the campaign, the rules, the session and the processes since 28 December,
+// DR-359) that the page's census (test/small/text-inference-ratchet: a regex or a startsWith over a label, a name, a
+// text; an id's spelling) catches, each classed by what it is:
 //   semantic     something of play decided from words, a name or an id's spelling, where the layer that knows it could
 //                say it in a field (the reads to migrate, family by family; their count only falls)
 //   formatting   grammatical formatting only: an article, a case, a stop, agreement, the engine's own words cut or
@@ -26,7 +27,8 @@ import { EngineWordFamilies, type Family, type WordReadClass } from './engine-wo
 export interface WordRead { at: string; line: string; family?: string; class?: WordReadClass }
 
 export class EngineWordReads {
-  static readonly folders = ['src/presentation', 'src/narrative', 'src/frame', 'src/ui'];
+  static readonly folders = ['src/presentation', 'src/narrative', 'src/frame', 'src/ui',
+    'src/campaign', 'src/rules', 'src/session', 'src/process'];
   // The page's census's patterns (test/small/text-inference-ratchet), the same: a read of words, or an id's spelling.
   private static readonly field = '(label|text|note|notes|said|name|title|about|alone|aside|says|words|response|line'
     + '|stage|progress|told|seen|place)';
@@ -67,15 +69,15 @@ export class EngineWordReads {
     return out;
   }
   // The census as the doc keeps it (doc/architecture/mission-22/beta/engine-word-reads.md's tables): by class, then
-  // each family with its why and its reads.
+  // each family with its why, and the semantic ones with their reads (every other's by --list).
   static doc(): string {
     const count = this.count(), families = [...this.families()];
     const order: WordReadClass[] = ['semantic', 'formatting', 'diagnostics', 'catalog', 'protocol', 'query'];
     const out = ['| class | reads |', '|---|---|', ...order.map(c => `| ${c} | ${count[c]} |`), ''];
     for (const c of order) {
       for (const [name, { family, reads }] of families.filter(([, f]) => f.family.class === c)) {
-        out.push(`### ${c}: ${name} (${reads.length})`, '', family.why, '',
-          ...reads.map(r => `- ${r.at}: \`${r.line.replace(/`/g, "'").slice(0, 110)}\``), '');
+        out.push(`### ${c}: ${name} (${reads.length})`, '', family.why, '');
+        if (c === 'semantic') { out.push(...reads.map(r => `- ${r.at}: \`${r.line.replace(/`/g, "'").slice(0, 110)}\``), ''); }
       }
     }
     return out.join('\n');

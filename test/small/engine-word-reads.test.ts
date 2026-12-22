@@ -17,7 +17,7 @@ import { SceneModel } from '../../src/presentation/scene';
 import type { TargetRow } from '../../src/presentation/screen-types';
 
 // The engine's reads of meaning from words (OR-9547; doc/architecture/mission-22/beta/engine-word-reads.md): every
-// read the page's census's patterns catch in src/presentation, src/narrative, src/frame and src/ui is classed (semantic
+// read the page's census's patterns catch in EngineWordReads.folders is classed (semantic
 // inference, formatting, diagnostics, a catalog's own words; and, named outside them, the engine's own protocol and
 // what is no read of words at all), each by its file and its own text with its family and why. The semantic reads only
 // fall (ratchets.json), family by family, each moved to a field the layer that knows it sets.

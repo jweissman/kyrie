@@ -16,6 +16,9 @@ export class EngineWordFamilies {
       + 'the delivery of a response (OR-5203)' },
     'row-by-label': { class: 'semantic', why: 'SceneModel decides whether to keep the addressee in a short '
       + 'label by matching the words of the choice.' },
+    'act-by-spelling': { class: 'semantic', why: 'an act\'s kind read from its command: wants its schema (does)' },
+    'said-by-words': { class: 'semantic', why: 'a line told or left out by the words of another, or by its own: wants '
+      + 'what the line is of carried with it (OR-5203)' },
     'name-in-words': { class: 'semantic', why: 'whether words name someone, by a name found in them (Acquainted, '
       + 'GroundRules, Telling): wants the line\'s subjects carried with it' },
     'articles': { class: 'formatting', why: 'an article, a/an, a case or a possessive chosen for a name: grammar' },
@@ -36,8 +39,17 @@ export class EngineWordFamilies {
       + 'own mark: the engine\'s id hierarchy, read where it is made' },
     'world-query': { class: 'query', why: 'a world query by a relation\'s name (world.test(ModuleWriter.call(…))), no '
       + 'read of words' },
-    'id-lists': { class: 'query', why: 'a list of ids asked whether it holds one (told.includes(id)), no read of '
-      + 'words' },
+    'namespace': { class: 'protocol', why: 'whose installation a thing is, by its namespace (<id>__), and a shared '
+      + 'thing by having none: read in src/campaign alone, the layer that writes it (ModuleNamespace); anywhere else it '
+      + 'is a kind by its name' },
+    'kyr-syntax': { class: 'protocol', why: 'Kyr\'s own marks in what is being compiled: a variable\'s ?, a template\'s '
+      + 'brace, a module\'s head in its source text; an author who changes one has written other Kyr, not other words' },
+    'typed-in': { class: 'protocol', why: 'something given from outside held to the form it must have, or refused: a '
+      + 'save\'s name, a companion\'s, a file\'s extension, a number in a catalog, a condition a script gives' },
+    'script-steps': { class: 'diagnostics', why: 'a script\'s step matched with the row it names (Journey, which plays '
+      + 'scripts and specs by the words on the page): finding words is its purpose, and no game reads it' },
+    'id-lists': { class: 'query', why: 'a list of ids asked whether it holds one (told.includes(id)) or where it stands in it, no '
+      + 'read of words' },
   };
   // [file, the read's own text, its family]: the first that matches a read names it.
   static readonly reads: readonly (readonly [string, RegExp, string])[] = [
@@ -143,6 +155,51 @@ export class EngineWordFamilies {
     ['src/ui/scene-kinds.ts', /k\.words\.includes/, 'catalog-words'],
     ['src/ui/scenery.ts', /words\.indexOf/, 'catalog-words'],
     ['src/ui/screen-model.ts', /includes\('__'\)|includes\(', '\)/, 'kind-by-name'],
+    ['src/campaign/aftermath.ts', /__felled/, 'kind-by-name'],
+    ['src/campaign/anchoring.ts', /ModuleWriter\.call|KeptPredicates/, 'world-query'],
+    ['src/campaign/arriving-beside.ts', /_arrives_from_nowhere/, 'kind-by-name'],
+    ['src/campaign/arriving-beside.ts', /this\.there/, 'world-query'],
+    ['src/campaign/begun-rules.ts', /companyCameHere/, 'kind-by-name'],
+    ['src/campaign/campaign-tick.ts', /ModuleWriter\.call/, 'world-query'],
+    ['src/campaign/campaign-tick.ts', /startsWith\('\?'\)/, 'kyr-syntax'],
+    ['src/campaign/cast.ts', /Cast\.ordinals/, 'shaping'],
+    ['src/campaign/clock-shift.ts', /startsWith\(prefix\)|includes\('__'\)/, 'namespace'],
+    ['src/campaign/company-choices.ts', /context\.name/, 'typed-in'],
+    ['src/campaign/company-first.ts', /startsWith\(this\.scope\)/, 'namespace'],
+    ['src/campaign/engagement.ts', /includes\(p\.text\)/, 'said-by-words'],
+    ['src/campaign/exposure.ts', /exposedTo/, 'world-query'],
+    ['src/campaign/field-use.ts', /ModuleWriter\.call/, 'world-query'],
+    ['src/campaign/module-installations.ts', /__`\)|includes\('__'\)/, 'namespace'],
+    ['src/campaign/module-namespace.ts', /startsWith\('\?'\)|includes\('\{'\)/, 'kyr-syntax'],
+    ['src/campaign/nearby.ts', /ModuleWriter\.call/, 'world-query'],
+    ['src/campaign/parse-store.ts', /ts\|ohm\|json/, 'typed-in'],
+    ['src/campaign/pending-placements.ts', /startsWith\(p\)|includes\('__'\)/, 'namespace'],
+    ['src/campaign/progression.ts', /\$\{m\.id\}__/, 'namespace'],
+    ['src/campaign/provocation.ts', /_heard_/, 'kind-by-name'],
+    ['src/campaign/provocation.ts', /kind: 'call'/, 'world-query'],
+    ['src/campaign/schema-families.ts', /world\.test\(a, /, 'world-query'],
+    ['src/campaign/single-module.ts', /Module\\s/, 'kyr-syntax'],
+    ['src/campaign/staged-situations.ts', /search\(pattern\)/, 'kyr-syntax'],
+    ['src/campaign/story-casts.ts', /Module\\s/, 'kyr-syntax'],
+    ['src/campaign/venturing-surveys.ts', /ModuleWriter\.call/, 'world-query'],
+    ['src/rules/amounts.ts', /\\d\+\$/, 'typed-in'],
+    ['src/rules/positions.ts', /this\.line\.indexOf/, 'id-lists'],
+    ['src/session/checkpoint-store.ts', /test\(name\)/, 'typed-in'],
+    ['src/session/journey.ts', /re\.test|who\.test|what\.test|pattern\.test/, 'script-steps'],
+    ['src/session/journey.ts', /this\.named/, 'world-query'],
+    ['src/session/journey.ts', /Wait an hour/, 'row-by-label'],
+    ['src/session/journey.ts', /Journey\.called/, 'typed-in'],
+    ['src/session/play-transcript.ts', /: set down /, 'said-by-words'],
+    ['src/session/play-transcript.ts', / › /, 'row-by-label'],
+    ['src/session/travel.ts', /\^attack/, 'act-by-spelling'],
+    ['src/session/travel.ts', /exec\(said\)/, 'shaping'],
+    ['src/process/acts.ts', /ModuleWriter\.call/, 'world-query'],
+    ['src/process/process-records.ts', /startsWith\(own\)/, 'kind-by-name'],
+    ['src/process/process-standing.ts', /includes\('__'\)/, 'kind-by-name'],
+    ['src/process/process-steps.ts', /ModuleWriter\.call/, 'world-query'],
+    ['src/process/processes.ts', /__`\)/, 'kind-by-name'],
+    ['src/process/way-bars.ts', /endsWith\(end\)/, 'kind-by-name'],
+    ['src/process/ways.ts', /siuo/, 'agreement'],
   ];
   static named(file: string, line: string): { family: string; class: WordReadClass } | undefined {
     const hit = this.reads.find(([f, read]) => f === file && read.test(line));
