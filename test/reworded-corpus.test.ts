@@ -6,7 +6,7 @@ import { RewordedSource } from './support/reworded-source';
 import { PlaySession } from '../src/session/play-session';
 import { Played } from './support/played';
 import { WorldAssembler } from '../src/world/world-assembler';
-import type { Operator, Predicate } from 'kyr-lang';
+import { AskedAgain } from './support/asked-again';
 
 // Rewording a line never changes what a game does (OR-9547). Every authored adventure is loaded as it is written and
 // with each quoted word of its Kyr changed: what may be done, what each act needs and makes so, and every rule and
@@ -35,32 +35,13 @@ class Rewording {
     return [...new Set([...a.keys(), ...b.keys()])].filter(k => a.get(k) !== b.get(k));
   }
 }
-// Every question that can be asked again can be: none of the copies waits on its own fact being unknown (the
-// architecture review's A19, from its probe new-topic-again: 10 of What Tessary Owes' and 12 of a generated country's
-// could never be offered), and none repeats more than teaching.
-class Copies {
-  static key(c: { name: string; args: string[] }) { return `${c.name}(${c.args.join(',')})`; }
-  static negated(p: Predicate | undefined, out = new Set<string>()): Set<string> {
-    if (!p) { return out; }
-    if (p.kind === 'not' && p.value.kind === 'call') { out.add(this.key(p.value)); }
-    if (p.kind === 'and' || p.kind === 'or') { this.negated(p.left, out); this.negated(p.right, out); }
-    return out;
-  }
-  static dead(c: Campaign): string[] {
-    const actions = c.module.actions as Operator[], byId = new Map(actions.map(a => [a.id, a]));
-    return actions.filter(a => a.recalls).filter(a => {
-      const asked = byId.get(a.id.slice(0, -'_again'.length))!, barred = this.negated(a.requires);
-      return asked.success.some(e => e.kind === 'assert' && barred.has(this.key(e.call)));
-    }).map(a => a.id);
-  }
-}
 describe('an adventure reworded', () => {
   const files = readdirSync('data/campaigns').filter(f => f.endsWith('.campaign.json')).sort();
   for (const f of files) {
     it(`${f.replace('.campaign.json', '')} is the same game, and its questions can be asked again`, async () => {
       const written = await Campaign.load(`data/campaigns/${f}`, 's0', NodeBundleSource.shared);
       expect(Rewording.differs(written, await Campaign.load(`data/campaigns/${f}`, 's0', Rewording.source))).toEqual([]);
-      expect(Copies.dead(written)).toEqual([]);
+      expect(AskedAgain.dead(written)).toEqual([]);
     }, 60000);
   }
   it('plays the same: the same acts offered, and the same made so by each', async () => {
@@ -85,7 +66,7 @@ describe('a question that can be asked again', () => {
   it('can be in a drawn country', async () => {
     const w = await WorldAssembler.assemble('s0', NodeBundleSource.shared);
     const drawn = await Campaign.load(w.path, 's0', w.source);
-    expect(Copies.dead(drawn)).toEqual([]);
+    expect(AskedAgain.dead(drawn)).toEqual([]);
     expect(drawn.module.actions.filter(a => a.recalls).length).toBeGreaterThan(20);
   }, 240000);
 });

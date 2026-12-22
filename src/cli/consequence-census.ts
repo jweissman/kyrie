@@ -68,7 +68,7 @@ export class ConsequenceCensus {
     const claimed = { ...module, actions: withoutTopicMemory };
     const inert = new Set([...Consequence.census(claimed, 'adventure'), ...Consequence.census(claimed, 'region')]
       .map(x => x.id));
-    const ids = new Set(module.actions.map(a => a.id)), kept = new Set([...module.relations, ...module.measures]
+    const kept = new Set([...module.relations, ...module.measures]
       .filter(r => r.private).map(r => r.name));
     return module.actions.filter(a => this.authored(a.id) && !a.movement && !a.searchPlace && !a.recalls)
       .flatMap(a => {

@@ -13,7 +13,7 @@ import { join } from 'node:path';
 // nearest cells; SaveCodec's runs, a quarter of what they were). Lower the ceiling as one goes; never raise it.
 class Spreads {
   static readonly ceiling: Record<string, number> = { '.push': 235, '.splice': 4, '.unshift': 1, 'Math.max': 63,
-    'Math.min': 39, 'String.fromCharCode': 1 };
+    'Math.min': 38, 'String.fromCharCode': 1 };
   static readonly roots = ['src', 'web', 'packages'];
   static readonly calls =
     /(\.push|\.unshift|\.splice|Math\.max|Math\.min|String\.fromCharCode|String\.fromCodePoint)\(/g;

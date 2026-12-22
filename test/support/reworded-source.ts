@@ -21,18 +21,20 @@ export class RewordedSource implements BundleSource {
     return text.split('\n').map(l => /^\s*\/\//.test(l) ? l
       : l.replace(/"(?:[^"\\]|\\.)*"/g, s => RewordedSource.moved(s))).join('\n');
   }
-  // A scene's, its headings and front matter apart (its speakers are found by the names there): what a choice offers after its
-  // guards, what someone says after their name, what is told between stars, and what Kyr in it quotes.
+  // A scene's, its headings and front matter apart (its speakers are found by the names there): what a choice offers
+  // after its guards, what someone says after their name, what is told between stars, and what Kyr in it quotes.
   static scene(text: string): string {
     return text.split('\n').map(l => {
-      const [head, said] = (/^(> (?:\[[^\]]*\] ?)*)(.*)$/.exec(l) ?? /^([A-Z][A-Z' -]+(?: \([^)]*\))*\. )(.*)$/.exec(l)
+      const [head, said] = (/^(> (?:\[[^\]]*\] ?)*)(.*)$/.exec(l)
+        ?? /^([A-Z][A-Z' -]+(?: \([^)]*\))*\. )(.*)$/.exec(l)
         ?? /^((?:\[[^\]]*\] ?)*)(\*.*)$/.exec(l))?.slice(1) ?? [];
       if (/^[A-Z]+ [\w-]+: |^[a-z][\w ]*: /.test(l)) { return l; }
       return head === undefined ? RewordedSource.words(l) : head + RewordedSource.moved(said!);
     }).join('\n');
   }
   private static moved(said: string): string {
-    return said.replace(/\{[^}]*\}|\[[^\]]*\]+|\([^)]*\)|\\.|[A-Za-z]/g, x => x.length > 1 ? x : RewordedSource.next(x));
+    return said.replace(/\{[^}]*\}|\[[^\]]*\]+|\([^)]*\)|\\.|[A-Za-z]/g,
+      x => x.length > 1 ? x : RewordedSource.next(x));
   }
   private static next(x: string): string {
     const ring = RewordedSource.rings.find(r => r.includes(x))!;
