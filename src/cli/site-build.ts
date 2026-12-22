@@ -83,7 +83,9 @@ export class SiteBuild {
     const result = await Bun.build({ entrypoints: [join(this.root, 'web/reader/reader-main.tsx')], target: 'browser',
       format: 'iife', outdir: out, naming: 'mono.js', minify, sourcemap: minify ? 'linked' : 'none',
       plugins: SiteBuild.browser,
+      // The same content hash as its engine's, which the first frames kept beside the site are taken by (KeptStart).
       define: { 'process.env.NODE_ENV': '"production"', KYRIE_COMMIT: JSON.stringify(SiteBuild.commit()),
+        KYRIE_CONTENT: JSON.stringify(StartSnapshotFiles.hash(this.root)),
         KYRIE_DEV: JSON.stringify(!minify) } });
     if (!result.success) { throw new AggregateError(result.logs, 'Reader build failed'); }
     const board = await Bun.build({ entrypoints: [join(this.root, 'web/reader/board/board-main.ts')], target: 'browser',

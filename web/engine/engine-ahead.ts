@@ -2,14 +2,7 @@ import type { OriginOpening } from '../../src/world/origin-opening';
 import type { PlaySession } from '../../src/session/play-session';
 import { StartSnapshots, type SnapshotStore } from '../../src/session/start-snapshots';
 import type { Setting } from '../../src/creation/protocol';
-// What the site was built with ahead (see EngineAhead.index): its content, and for each seed made ahead, its country as
-// creation reads it and the starts kept for it, by key.
-// parses: the key of the parses every new world asks for, made as the site was built (ParsePack), where it was.
-// countries: the keys of a seed's country kept beside its start (its drawing, its kits' placing and the country itself,
-// CountryCache's store), for any life made for the seed to come into (OR-7850).
-export interface AheadIndex { content: string;
-  seeds: Record<string, { setting: string; starts: string[]; countries?: string[];
-    opening?: { id: string; told: OriginOpening } }>; parses?: string }
+import { FirstKept, type AheadIndex } from './first-kept';
 
 // The worlds the page's New Game draws first, made ahead as the site is built (OR-2711; StartSnapshots, OR-2710): for
 // each seed of the pool, the country as creation reads it (its Setting) and the start Set out now asks (the life rolled
@@ -21,7 +14,7 @@ export class EngineAhead {
   // The site's own (SiteSnapshots), set by the worker; a spec's, or none.
   static store?: SnapshotStore;
   private static read?: { store: SnapshotStore; index: Promise<AheadIndex | undefined> };
-  static readonly indexKey = 'index';
+  static readonly indexKey = FirstKept.indexKey;
   // What a start is kept by: the page's start as EngineStarts keys it (who comes, and why).
   static ask(key: string): unknown[] { return ['page', key]; }
   static settingAsk(seed: string, terrain?: string): unknown[] { return ['setting', seed, terrain ?? null]; }
@@ -29,10 +22,7 @@ export class EngineAhead {
   static index(store = this.store): Promise<AheadIndex | undefined> {
     if (!store) { return Promise.resolve(undefined); }
     if (this.read?.store !== store) {
-      const index = store.read(this.indexKey).then(text => {
-        const read = text ? JSON.parse(text) as AheadIndex : undefined;
-        return read?.content === store.content ? read : undefined;
-      }).catch(() => undefined);
+      const index = FirstKept.index(store);
       this.read = { store, index };
     }
     return this.read.index;

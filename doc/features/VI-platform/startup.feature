@@ -738,6 +738,26 @@ Feature: Start-up and loading
       that reads none of the shared rules again
     When: M22-beta, Instruments
 
+  @OR-10400 @P1 @requirement
+  Scenario: The first frame of a world made ahead is the engine's own, told once and kept beside its start
+    Spec: test/first-kept.test.ts
+    In: the first frame kept beside a world made ahead
+    Test: is kept for every seed of the pool
+    Sources: OR-23, OR-1138 and OR-7110 (r5's fourth critical-path step, 28 December)
+    Status: closed (28 Dec, start-1228): scripts/site-snapshots asks the engine's host what Set out now asks for each
+      seed and keeps its answers (FirstKept, about 140 KB a frame); the page names the seed from the site's index and
+      draws them at the press (KeptStart), the worker asked the same behind it, and its own frame, held equal, changes
+      nothing drawn. For every seed, its opening apart or not, the kept frame is the one the engine tells in a process
+      of its own. Another content hash, seed, or anything the address asks takes the way before it
+    When: M22-beta, Instruments
+
+  Scenario: A press on the first frame before the engine is ready is held, and answered by the engine in order
+    Spec: test/small/kept-start.test.ts
+    In: a press on it before the engine is ready
+    Test: is asked of the engine after its start, in order, and answered by it
+    Sources: OR-10400
+    When: M22-beta, Instruments
+
   @OR-8385 @P1 @requirement
   Scenario: A life made at creation for a seed made ahead comes into its kept country, never drawn again
     Spec: test/engine-ahead.test.ts
