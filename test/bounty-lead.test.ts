@@ -64,7 +64,8 @@ describe('a price on a power', () => {
     // each asked first, in a life of its own, since the time one answer takes can see another gone on down the road.
     const arrive = async () => {
       const s = await PlaySession.start(w.path, 'ember', w.source);
-      await GeneratedWorld.travel(s, 's5_green');
+      // Where the road's travellers are on arrival (s4 since OR-10361 dealt the roads' kinds by their ids; s5 before).
+      await GeneratedWorld.travel(s, 's4_green');
       return s;
     };
     const first = await arrive(), told: string[] = [];
