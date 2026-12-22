@@ -32,6 +32,8 @@ export interface ProcessBar { readonly at: string; readonly thing: string; reado
 export interface ProcessStep {
   readonly act: string; readonly at?: string; readonly wants: readonly string[]; readonly bars: readonly string[];
 }
+// A milestone it is made of, by its id, and whether it is achieved.
+export interface ProcessPart { readonly id: string; readonly done: boolean }
 // What it waits on someone keeping: the kinds of thing they want; each place one grows, with the places round it; and
 // each on a shelf for sale, with who sells it, while the company has none of any of them.
 export interface ProcessSupply {
@@ -87,6 +89,12 @@ export interface ProcessView {
   readonly leads: readonly string[];
   // The acts that advance it, each with where it is done and what bars it.
   readonly steps: readonly ProcessStep[];
+  // Whether an act, by its schema's id, adds to what it counts toward a number: done once, it is still to be done.
+  repeats(act: string): boolean;
+  // Whether what it waits on comes true by standing somewhere, and whether it would at a place, were the company there
+  // as it is now (or by day).
+  readonly placed: boolean; standing(place: string, day?: boolean): boolean;
+  readonly parts: readonly ProcessPart[];
   // What is open in the situations of the story it was written in (a situation's own, for a situation).
   readonly openIncidents: readonly ProcessIncident[];
   readonly history: readonly ProcessEntry[];

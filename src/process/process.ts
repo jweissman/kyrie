@@ -2,10 +2,12 @@ import type { Objective, Operator, SemanticRecord } from 'kyr-lang';
 import { ProcessActs } from './process-acts';
 import { ProcessMemo } from './process-memo';
 import { ProcessNaming } from './process-names';
+import { ProcessParts } from './process-parts';
 import { ProcessRecords } from './process-records';
+import { ProcessStanding } from './process-standing';
 import { ProcessSteps } from './process-steps';
 import { ProcessSupplies } from './process-supplies';
-import type { ProcessEntry, ProcessIncident, ProcessKind, ProcessNames, ProcessSource, ProcessStep,
+import type { ProcessEntry, ProcessIncident, ProcessKind, ProcessNames, ProcessPart, ProcessSource, ProcessStep,
   ProcessTarget, ProcessView } from './process-view';
 import { ProcessWaiting } from './process-waiting';
 
@@ -62,6 +64,14 @@ export class Process implements ProcessView {
     return ProcessMemo.once(this.at, `${this.of.id}|${this.at.playerActor ?? 'party'}|steps`,
       () => ProcessSteps.of(this.at, this.advancesBy));
   }
+  repeats(act: string): boolean {
+    const counted = ProcessParts.counted(this.of.when);
+    return counted.size > 0 && !!this.at.module.actions.find(a => a.id === act)?.success
+      .some(c => c.kind === 'increase' && counted.has(c.call.name));
+  }
+  get placed(): boolean { return ProcessStanding.rules(this.at, this.of).length > 0; }
+  standing(place: string, day = false): boolean { return ProcessStanding.at(this.at, this.of, place, day); }
+  get parts(): readonly ProcessPart[] { return ProcessParts.of(this.at, this.of); }
   private get situations(): SemanticRecord[] {
     return this.record ? [this.record] : ProcessRecords.beside(this.at.module, this.of.id);
   }

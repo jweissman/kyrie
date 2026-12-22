@@ -483,7 +483,7 @@ component's "next" above belongs to one of them.**
 |---|---|
 | 1. The language testable without Westernesse | holds, narrowly (its own specs run alone in about 2 s; most proofs still on adventures) |
 | 2. The runtime runs a minimal domain with no client or setting | holds at the lifecycle |
-| 3. The player has an authoritative participation contract | begun: what an aim waits on is the runtime's to say (OR-10374); offers, time and results not yet (3.6, 3.7) |
+| 3. The player has an authoritative participation contract | holds for processes and the ways from a place (src/process, OR-10374); offers, time and results not yet (OR-10487; 3.6, 3.7) |
 | 4. Clients determine no meaning | mostly |
 | 5. Setting concepts do not become universal | partly (the fight, 3.5) |
 | 6. No installation leaks into another | holds by construction |

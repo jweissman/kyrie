@@ -47,7 +47,6 @@ export class EngineWordFamilies {
     ['src/presentation/affordances.ts', /startsWith\(`\$\{e\.id\}\/`\)/, 'row-ids'],
     ['src/presentation/aim-continuity.ts', /travel:/, 'requests'],
     ['src/presentation/aim-demand.ts', /travel:/, 'requests'],
-    ['src/presentation/aim-placed.ts', /includes\('__'\)/, 'kind-by-name'],
     ['src/presentation/aim-said.ts', /exec\(title\)/, 'shaping'],
     ['src/presentation/aim-words.ts', /indexOf\(`\{\$\{id\}\}`\)|o\.text\.slice/, 'shaping'],
     ['src/presentation/atmosphere.ts', /windy\.test/, 'kind-by-name'],

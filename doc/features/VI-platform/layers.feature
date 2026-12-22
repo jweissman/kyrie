@@ -1598,6 +1598,9 @@ Feature: Architecture and layers
 
   @OR-10374 @P1 @requirement
   Scenario: The player reaches the runtime through a narrow contract, proved on Tiny and a canonless world
+    Spec: test/small/process-contract.test.ts
+    In: the allotment's aim
+    Test: is what it is about, waits on and is brought on by, and closes when the vote is taken
     Wanted: A logical runtime-to-player contract before the undertaking widens the surface: install, start and resume;
       the frame and its grounded offers; an offer submitted with its revision, a stale one refused (Given has none
       today, command-coordinator.ts:31, so an older frame's offer is taken while it is still legal); the finalized
@@ -1613,27 +1616,28 @@ Feature: Architecture and layers
       times beside Commanded.delta), the offer and situation helpers (22), time (21). The fight (23 files) and the
       catalog (27) want a seventh and eighth item; following an aim is a submission of its own. A count of player
       imports of the campaign, held to fall
-    Status: open (28 Dec: the census held (scripts/player-contract.ts, test/small/player-contract): 164 -> 82 of 408
-      player files import src/campaign (presentation 120 -> 51, session 17 -> 14, narrative 12 -> 10, ui 11 -> 6,
-      frame 4 -> 1). CampaignView (src/campaign-view.ts) is what 138 of them read, every name read-only and none that
-      changes a campaign; seven of the session that change one stay on Campaign. It is not yet narrow: its module,
-      record entries and creatures are the runtime's own, read-only by name and not in what lies deeper, and it still
-      names the clock's record whole (tickState). On the allotment, canonless: a command after resume, a replay
-      compared, an objective followed, led by, kept through a resume and gone once met (test/small/boundary-allotment).
-      Of the 29 EventDelta.of calls none has a Commanded.delta to hand: 6 are told of one command (narrator 4, glance,
-      action-feedback) through CommandTelling, which the coordinator makes without it (after OR-10373); the rest read
-      the record's entries, or run before the Commanded is made. An offer is
-      submitted with its frame's revision, and one the game has moved on from is refused, on the page as in a Tiny
-      world (PlaySession.revision, StaleOffer; test/small/stale-offer). The first process views are the runtime's
-      (src/process, read by its index alone, counted apart from the 82, which did not fall): what a process is
-      about, its target, what it waits on and what bars that, the acts that bring it on, its open incidents, phase
-      and history, on the allotment and a Tiny yard importing the contract alone (test/small/process-contract).
-      Left: where a process's acts are to be done and what keeps the company from there (aim-waits.ts), its story's
-      places and the ways on from a place with their bars (the stand); Commanded as the finalized result; the helpers
-      of offers and time (the 82))
+    Status: closed (28 Dec, stand-1228), by what it stops and not by its count: presentation works out nothing about a
+      process. src/process, read by its index alone, says what a process is about, its target, parts and phase; what it
+      waits on, where that is had, sold or told of, and what bars it; the acts that bring it on, where each is done and
+      whether one is to be done again; whether it comes true by standing somewhere; and of the ways from a place, which
+      are open, what bars one, what opens it and where that lies. Whom the player follows, what the company knows and
+      how any of it is said stay the player's. Proved on the allotment and Tiny worlds importing the contract alone
+      (test/small/process-contract). An offer is submitted with its frame's revision, and a stale one refused
+      (test/small/stale-offer). On the allotment, canonless: a command after resume, a replay compared, an aim followed
+      and read (test/small/boundary-allotment). CampaignView is what 138 player files read, every name read-only. 82 of
+      408 player files import src/campaign, from 164. The rest is OR-10487
     Note: The count reads imports of src/campaign alone: a runtime file moved to src's root would lower it with nothing
       uncoupled, so a fall is claimed only with what it took off (reviewed 28 December).
     When: M22-beta r5, Instruments
+
+  @OR-10487 @P2 @requirement
+  Scenario: What the player still reads of the campaign besides its processes comes by the contract
+    Wanted: The rest of OR-10374's contract: a command's telling is passed on and never looked up (EventDelta.of is called
+      in presentation and narrative on the record's entries), the helpers of offers and of time (most of the 82 imports),
+      the clock's record read by name and not whole (CampaignView.tickState), and the keepers' answers, which are found
+      in the acts' own conditions (guarded.ts) | split from OR-10374 as it closed, 28 December
+    Status: open (28 Dec)
+    When: gamma
 
   @OR-10480 @P1 @requirement
   Scenario: One undertaking lives from its declaration to what the player follows

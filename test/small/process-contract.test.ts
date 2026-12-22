@@ -8,7 +8,8 @@ import { Tiny } from '../support/tiny';
 // Every fact the contract gives is named here: one added or taken away fails to typecheck until it is said.
 const facts: Record<keyof ProcessView, true> = { id: true, kind: true, phase: true, about: true, participants: true,
   places: true, words: true, target: true, waitsOn: true, advancesBy: true, advancedBy: true, steps: true,
-  openIncidents: true, history: true, mightBy: true, leads: true };
+  openIncidents: true, history: true, mightBy: true, leads: true,
+  repeats: true, placed: true, standing: true, parts: true };
 const waits: Record<keyof ProcessWaits, true> = { calls: true, facts: true, searched: true, learned: true,
   reached: true, barred: true, teachers: true, coin: true, due: true, supply: true };
 const called = (p: ProcessView) => p.waitsOn.calls.map(c => `${c.name}(${c.args.join(', ')})`);
@@ -192,5 +193,35 @@ describe('what would further an aim, had elsewhere', () => {
     const could = (place: string) => Acts.at(c, place, new Set(['t__pen', 't__browse'])).map(a => a.schema ?? a.id);
     expect([could('t__cot'), could('t__shop')]).toEqual([[], ['t__browse']]);
     expect(c.world.one('at', 'party')).toBe('t__cot');
+  });
+});
+
+// A year's apprenticeship: so many days' work, two things to be learnt, and a flag to be shown in the yard by day.
+const term = `Place loft "the loft" is room at 0, 0 indoors. Place yard "the yard" is room at 1, 0 outdoors.
+  Passage steps "the steps" is door between loft and yard.
+  Company party "You" of 1 at loft.
+  Relation shown(). Relation murk(). Measure days(group).
+  Entity trade: milestone "the trade learnt". Entity knots: milestone "knots". Entity splices: milestone "splices".
+  Initially Set days(party) to 0. Initially Assert achieved(knots). Initially Assert murk().
+  Rule learnt when achieved(knots) and achieved(splices) { Assert achieved(trade). }
+  Rule flown when at(party, ?p) and lookout(?p) and not murk() { Assert shown(). }
+  Relation lookout(place). Initially Assert lookout(yard).
+  Action toil(actor: group) "Work a day" { Requires at(actor, loft). On success { Increase days(actor) by 1. } }
+  Action clear(actor: group) "Wait for the murk to lift" { Requires murk(). On success { Retract murk(). } }
+  Objective serve when days(party) < 3 toward loft "Serve your days.".
+  Objective learn when not achieved(trade) toward loft "Learn the trade.".
+  Objective show when not shown() toward yard "Show the flag.".
+  Goal false.`;
+describe('what an aim is made of, counts, and comes true by', () => {
+  it('is its milestones, the act it wants done again, and the place to be stood in', async () => {
+    const t = await Tiny.start(term, { horizon: [] }), aim = (id: string) => Processes.find(t.campaign, `t__${id}`)!;
+    expect(aim('learn').parts).toEqual([{ id: 't__knots', done: true }, { id: 't__splices', done: false }]);
+    expect([aim('serve').parts, aim('serve').repeats('t__toil'), aim('learn').repeats('t__toil')])
+      .toEqual([[], true, false]);
+    const stood = () => ['t__loft', 't__yard'].map(p => aim('show').standing(p));
+    expect([aim('show').placed, aim('serve').placed, stood()]).toEqual([true, false, [false, false]]);
+    await t.play('Wait for the murk to lift');
+    expect(stood()).toEqual([false, true]);
+    expect(t.campaign.world.one('at', 'party')).toBe('t__loft');
   });
 });

@@ -1,5 +1,5 @@
 import type { CampaignView } from '../campaign-view';
-import type { Objective, Predicate } from 'kyr-lang';
+import { Processes } from '../process';
 import { Undertakings } from './undertakings';
 import type { CompanyRecall } from './company-recall';
 
@@ -10,22 +10,12 @@ import type { CompanyRecall } from './company-recall';
 // aim's condition counts toward a number is never done for the aim while the aim holds: doing it again is the step.
 export class AimRepeats {
   static of(campaign: CampaignView, command: string): boolean {
-    const def: Objective | undefined = Undertakings.followed(campaign);
-    if (!def) { return false; }
-    const counted = this.counted(def.when);
-    if (!counted.size) { return false; }
-    const schema = command.split('(')[0]!, act = campaign.module.actions.find(a => a.id === schema);
-    return !!act?.success.some(c => c.kind === 'increase' && counted.has(c.call.name));
+    const def = Undertakings.followed(campaign);
+    return !!def && Processes.of(campaign, def).repeats(command.split('(')[0]!);
   }
   // Whether an act done here for the aim is still its step: tried and not come off (CompanyRecall.missed, OR-241), or
   // one the aim counts on doing again.
   static again(campaign: CampaignView, recall: CompanyRecall, here: string, command: string): boolean {
     return recall.missed(here, command) || this.of(campaign, command);
-  }
-  // What the condition counts toward a number while it holds (a measure < n, or <= n), under its ands.
-  private static counted(p: Predicate): Set<string> {
-    if (p.kind === 'and') { return new Set([...this.counted(p.left), ...this.counted(p.right)]); }
-    return p.kind === 'compare' && ['<', '<='].includes(p.operator) && p.left.kind === 'call'
-      && p.right.kind === 'number' ? new Set([p.left.name]) : new Set();
   }
 }

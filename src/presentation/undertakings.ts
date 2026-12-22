@@ -8,7 +8,6 @@ import { FictionalTime } from '../campaign/fictional-time';
 import { AimWords } from './aim-words'; import { SiteOutsides } from './site-outsides';
 import type { Promoted } from './glance-types';
 import { Stories } from './stories';
-import { AimParts } from './aim-parts';
 import { CompanyRecall } from './company-recall';
 import { ContestedOpening } from '../campaign/contested-opening';
 import { ContestedLead } from './contested-lead';
@@ -120,9 +119,11 @@ export class Undertakings {
     return { objectives: folded.map(o => o.text), ...folded.length ? { aims: folded } : {},
       ...leads.length ? { leads } : {} };
   }
-  // Which parts of it are done, where it is made of parts (AimParts: the Notes tell them under it, OR-468).
+  // Which parts of it are done, where it is made of parts (ProcessView.parts: the Notes tell them under it, OR-468).
   private static parts(campaign: CampaignView, def: Objective | undefined) {
-    const parts = def ? AimParts.of(campaign, def, t => ObservationText.render(t, campaign.world)) : [];
+    const byId = EntityIndex.of(campaign.module.entities).byId;
+    const parts = def ? Processes.of(campaign, def).parts.map(({ id, done }) =>
+      ({ text: ObservationText.render(byId.get(id)?.name ?? id, campaign.world), done })) : [];
     return parts.length ? { parts } : {};
   }
   // The leads spent: stale, nothing left to ask of them (every job on the notice paid).

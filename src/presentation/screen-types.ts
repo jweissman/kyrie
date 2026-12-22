@@ -296,7 +296,7 @@ export interface Screen {
   // folds: those aims, by id, by which a note of one is known to be of this one (AR-05: never by its words).
   // follow: the action that follows it, where it is not followed (the command the glance and the Notes offer).
   // story: the adventure it is part of (see Stories); none, one of the miscellaneous aims beside the stories.
-  // parts: what it is made of, each done or not (see AimParts).
+  // parts: what it is made of, each done or not (see ProcessView.parts).
   aims?: { id: string; text: string; followed?: true; follow?: string; chosen?: true; own?: true; places?: string[];
     who?: string[]; story?: { id: string; title: string };
     about?: string[]; folds?: string[]; parts?: { text: string; done: boolean }[] }[];
