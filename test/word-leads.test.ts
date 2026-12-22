@@ -15,7 +15,7 @@ import { Played } from './support/played';
 describe('word that leads somewhere', () => {
   let built: Awaited<ReturnType<typeof WorldAssembler.assemble>>;
   beforeAll(async () => {
-    // The tower drawn from a library of it alone among the adventures (OR-10361: wren's other adventures take its ground).
+    // The tower drawn from a library of it alone among the adventures (OR-10361: wren's others take its ground).
     built = await WorldAssembler.assemble('wren', NodeBundleSource.shared,
       { library: 'test/fixtures/unquiet-tower/library.json', origin: 'wanderer', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
   }, 120000);

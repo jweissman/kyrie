@@ -15,8 +15,9 @@ describe('a hidden way in', () => {
     const s = await DrawnWorld.start('kite', { origin: 'wanderer',
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }, NodeBundleSource.shared);
     const c = s.campaign, was = c.world.one('at', 'party')!;
+    const way = await BoundSite.of('kite', 'brood-hollow', 'approach');
     c.commitWorld(c.world.apply([{ kind: 'retract', call: ModuleWriter.call('at', 'party', was) },
-      { kind: 'assert', call: ModuleWriter.call('at', 'party', await BoundSite.of('kite', 'brood-hollow', 'approach')) }]));
+      { kind: 'assert', call: ModuleWriter.call('at', 'party', way) }]));
     const g = Glanced.of(s);
     expect(g.leaf.situation.join(' ')).toContain(ScenarioWord.sign);
     expect(g.glance.acts.map(a => [a.why, a.label])).toContainEqual(['sign', 'Search here']);
