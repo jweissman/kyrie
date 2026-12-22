@@ -299,7 +299,8 @@ describe('Pleasure › A lead to the waterside', () => {
     s = await RunnerFind.act(r, s, /^Ask Finnan who drew the map by the door/);
     s = await RunnerFind.act(r, s, /^Take your leave/);
     s = await RunnerFind.act(r, s, /^To the landing at Streamhold/);
-    s = await RunnerFind.act(r, s, /^To Aldred Tolley's loft/);
+    // The map-maker's loft by whoever keeps it (OR-10361: s0 redrawn, Aldred Tolley is Gilbert).
+    s = await RunnerFind.act(r, s, /^To \w+ Tolley's loft/);
     s = await RunnerFind.act(r, s, /^Buy a map of the country/);
     s = await RunnerFind.act(r, s, /^Open the world map/);
     expect(all(s).map(o => o.label)).toContain('Set out for the waterside at Brookfast');
