@@ -33,10 +33,7 @@ export class ThreadCensus {
   // The ratchet kept: the breaches by kind, each of which may only fall.
   static kept(): Record<ThreadKind, number> {
     const kept = Ratchets.group('thread-census');
-    if (Threads.kinds.some(kind => !Number.isSafeInteger(kept[kind]) || kept[kind]! < 0)) {
-      throw new Error('Missing or invalid thread-census ratchet');
-    }
-    return kept as Record<ThreadKind, number>;
+    return Object.fromEntries(Threads.kinds.map(kind => [kind, kept[kind] ?? 0])) as Record<ThreadKind, number>;
   }
   // Each breach once, by kind, row and what was drawn.
   static distinct(found: readonly Found[]): Found[] {

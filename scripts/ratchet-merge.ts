@@ -28,6 +28,25 @@ export interface Against { main?: Ratchet; given?: boolean; recount?: boolean }
 //   by its spec's equality on either side of it. Moved to two different counts, it is refused, to be measured.
 // A value weaker than main's is refused as it was, whoever wrote it.
 export class RatchetMerge {
+  // The censuses counted by file, edge or chapter, where a key the ledger does not hold is held at none: what stands at
+  // zero is a plain rule and has no line, so no two branches meet on it. (The ledger held 204 such lines of 762 until
+  // 28 December.) A key new to one of these is a loosening, unless its census as a whole has not risen (a file moved
+  // or split carries its count): Ratchets.update refuses it, and `loosened` says it.
+  static readonly none = ['book-links', 'book-repetition', 'canon-ports', 'canon-reads', 'cycles', 'generated-kyr',
+    'knowledge-door', 'kyr-modern.files', 'kyr-writers.files', 'layers', 'memo-census', 'page-census', 'player-contract',
+    'script-kyr', 'standing-words', 'thread-census'] as const;
+  static family(key: string): string | undefined { return this.none.find(family => key.startsWith(`${family}.`)); }
+  static ruled(key: string, ratchet: Ratchet): boolean {
+    return ratchet.direction === 'min' && ratchet.value === 0 && this.family(key) !== undefined;
+  }
+  static sum(ledger: RatchetLedger, family: string): number {
+    return Object.entries(ledger).filter(([key]) => key.startsWith(`${family}.`)).reduce((n, [, r]) => n + r.value, 0);
+  }
+  // The keys a measurement would bring into a census held at none, where the census as a whole has risen by it.
+  static brought(kept: RatchetLedger, now: RatchetLedger): string[] {
+    const fresh = Object.keys(now).filter(key => !kept[key] && now[key]!.value > 0 && this.family(key));
+    return fresh.filter(key => this.sum(now, this.family(key)!) > this.sum(kept, this.family(key)!));
+  }
   static merge(base: RatchetLedger, ours: RatchetLedger, theirs: RatchetLedger, bar?: RatchetLedger): RatchetLedger {
     const merged: RatchetLedger = {}, refused: string[] = [];
     for (const key of [...new Set([...Object.keys(base), ...Object.keys(ours), ...Object.keys(theirs)])].sort()) {
@@ -95,8 +114,9 @@ export class RatchetMerge {
   // What a ledger holds weaker than another's (main's): said by the gate of a branch rebased by hand, whose loosenings
   // no merge reads (OR-8706: thirty-eight in December, each found only by whoever read the commit).
   static loosened(main: RatchetLedger, now: RatchetLedger): string[] {
-    return Object.entries(now).filter(([key, side]) => main[key] && main[key].direction === side.direction
+    const weaker = Object.entries(now).filter(([key, side]) => main[key] && main[key].direction === side.direction
       && this.weaker(side, main[key])).map(([key, side]) => `${key} ${main[key]!.value} -> ${side.value}`);
+    return [...weaker, ...this.brought(main, now).map(key => `${key} 0 -> ${now[key]!.value}`)];
   }
   // The keys both sides moved from the ancestor: their merged value is the stricter of two readings, not a reading of
   // the code put together.

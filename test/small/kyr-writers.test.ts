@@ -24,8 +24,4 @@ describe('the engine\'s writers of Kyr as text', () => {
     expect(Object.entries(now.files).filter(([f, n]) => n > (kept.files[f] ?? 0))).toEqual([]);
     expect(now.templates).toBeLessThanOrEqual(kept.templates);
   });
-  it('keeps its baseline as the writers fall', () => {
-    expect(Object.entries(kept.files).filter(([f, n]) => n > (now.files[f] ?? 0))).toEqual([]);
-    expect(kept.templates).toBe(now.templates);
-  });
 });

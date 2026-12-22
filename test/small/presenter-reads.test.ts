@@ -13,10 +13,6 @@ describe('the Presenter\'s direct reads of the Campaign', () => {
     expect(now.imports).toBeLessThanOrEqual(kept.imports ?? 0);
     expect(now.queries).toBeLessThanOrEqual(kept.queries ?? 0);
   });
-  it('keep no count above what is read, where reads fell', () => {
-    expect(kept.imports).toBe(now.imports);
-    expect(kept.queries).toBe(now.queries);
-  });
   it('are read from the source: an import of the Campaign and a world queried by hand, the asker not counted', () => {
     expect(PresenterReads.imports.test("import { Campaign } from '../campaign/campaign';")).toBe(true);
     expect('x = world.related(\'at\'); campaign.holds(y)'.match(PresenterReads.queries)?.length).toBe(2);

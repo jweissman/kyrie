@@ -10,7 +10,4 @@ describe('the memos kept outside the caches\' registry, by layer', () => {
     expect(Object.entries(now).filter(([k, n]) => n > (kept[k] ?? 0)).map(([k, n]) => `${k}: ${n} (was ${kept[k] ?? 0})`))
       .toEqual([]);
   });
-  it('keep no count above what is made, where they fell', () => {
-    expect(Object.entries(kept).filter(([k, n]) => (now[k as keyof typeof now] ?? 0) < n).map(([k]) => k)).toEqual([]);
-  });
 });

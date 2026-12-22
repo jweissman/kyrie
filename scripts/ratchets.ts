@@ -19,9 +19,10 @@ import { KnowledgeDoor } from './knowledge-door';
 import { KnowledgeRatchets } from './knowledge-ratchets';
 import { ClauseCensus } from './clause-census';
 import { EmptyWords } from './empty-words';
-import { SpeechCorpus } from '../src/cli/speech-corpus';
-import { SpeechLint } from '../src/cli/speech-lint';
-import { SpeechTurns } from '../src/presentation/speech-turns';
+import { BookLinks } from './book-links';
+import { BookRepetition } from './book-repetition';
+import { MemoCensus } from './memo-census';
+import { CorpusWords } from './corpus-words';
 import { LabelLint } from './label-lint';
 import { AnswerCensus } from './answer-census';
 import { SheetCensus } from './sheet-census';
@@ -30,7 +31,6 @@ import { PerkForms } from '../src/canon/perk-forms';
 import { KyrWriters } from './kyr-writers';
 import { KyrModern } from './kyr-modern';
 import { KyrCensus } from './kyr-modern/census';
-import { KyrWith } from './kyr-with';
 import { KyrPrice } from './kyr-price';
 import { GeneratedKyr } from './census/generated-kyr';
 import { ItemPipeline } from './census/item-pipeline';
@@ -54,7 +54,7 @@ if (import.meta.main) {
     }
   } else if (command === 'update' && args.length === 0) {
     const counts = SpecHorizons.census();
-    const speech = SpeechLint.census(), empty = EmptyWords.count();
+    const empty = EmptyWords.count();
     PerkForms.reread();
     const sheet = SheetCensus.count(SheetCensus.census()), perks = PerkMap.coverage();
     const writers = KyrWriters.census(), writersKept = KyrWriters.kept();
@@ -65,7 +65,10 @@ if (import.meta.main) {
       ...Ratchets.falling('canon-reads', CanonReads.count()),
       ...Ratchets.falling('presenter-reads', PresenterReads.count()),
       ...Ratchets.falling('player-contract', PlayerContract.count()),
-      ...Ratchets.falling('speech.corpus', speech.corpus), ...Ratchets.falling('speech.firstHour', speech.firstHour),
+      ...Ratchets.falling('book-links', BookLinks.read().counts),
+      ...Ratchets.falling('book-repetition', BookRepetition.read().repeated),
+      ...Ratchets.falling('memo-census', MemoCensus.count()),
+      'corpus.read': { direction: 'min' as const, value: (await CorpusWords.count()).words },
       ...Ratchets.falling('empty-words', { indeterminate: empty.indeterminate.length, similes: empty.similes.length,
         stock: empty.stock.length }),
       ...Ratchets.falling('sheet-census', { ...sheet }),
@@ -82,7 +85,6 @@ if (import.meta.main) {
       'spec-horizons.rules': { direction: 'min' as const, value: counts.rules },
       'clause-load.heavy': { direction: 'min' as const, value: ClauseCensus.count(true).reduce((n, c) => n + c.heavy.length, 0) },
       'clause-load.pages': { direction: 'min' as const, value: ClauseCensus.pages(10).length },
-      'speech.turns': { direction: 'min' as const, value: SpeechCorpus.lines(true).filter(l => SpeechTurns.over(l.text)).length },
       'answer-census.mean': { direction: 'min' as const, value: AnswerCensus.read().mean },
       'label-lint': { direction: 'min' as const, value: LabelLint.read().length },
       'perk-map.boosted': { direction: 'max' as const, value: perks.boosted },
@@ -92,7 +94,6 @@ if (import.meta.main) {
       'world-starters': { direction: 'min' as const, value: WorldStarters.list().length },
       'pages-unread': { direction: 'min' as const, value: PagesUnread.list().length },
       'creation.presses': { direction: 'min' as const, value: CreationPresses.total() },
-      'presences.handwritten': { direction: 'min' as const, value: KyrWith.count() },
       'prices.handwritten': { direction: 'min' as const, value: KyrPrice.count() } };
     Ratchets.update(measured);
     await QualityBaseline.write();

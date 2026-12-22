@@ -24,10 +24,6 @@ describe('the world read outside the knowledge boundary\'s one door', () => {
       .map(([k, n]) => `${f} ${k}: ${n} (was ${(kept.counts[f] as Record<string, number> | undefined)?.[k] ?? 0})`)))
       .toEqual([]);
   });
-  it('keeps no count above what is read, where reads fell', () => {
-    expect(Object.entries(kept.counts).flatMap(([f, c]) => Object.entries(c)
-      .filter(([k, n]) => ((now[f] ?? {}) as Record<string, number>)[k] !== n).map(([k]) => `${f} ${k}`))).toEqual([]);
-  });
   it('names only files there are in its manifest, each with why, and the calls the projection crosses by', () => {
     expect(Object.entries(kept.manifest).filter(([f, why]) => !existsSync(f) || !why.trim()).map(([f]) => f))
       .toEqual([]);

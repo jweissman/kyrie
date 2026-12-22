@@ -11,10 +11,6 @@ describe('the books\' repetition', () => {
     expect(Object.entries(now).filter(([id, n]) => n > (kept[id] ?? 0)).map(([id, n]) => `${id} ${n} (kept ${kept[id]})`))
       .toEqual([]);
   });
-  it('keeps no count above what is told, where it fell', () => {
-    expect(Object.entries(now).filter(([id, n]) => n < (kept[id] ?? 0)).map(([id, n]) => `${id} kept ${kept[id]}, now ${n}`))
-      .toEqual([]);
-  });
   it('tells a condition by its link, never its definition again (OR-9870)', () => {
     const told = reading.told.map(([clause]) => clause);
     expect(told.filter(c => /^(Petrified|Frightened|Paralyzed|Blessed|Stunned):/.test(c))).toEqual([]);

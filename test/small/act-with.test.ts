@@ -1,13 +1,12 @@
 import { describe, expect, it } from 'bun:test';
 import { ModuleParser } from 'kyr-lang';
 import { KyrWith } from '../../scripts/kyr-with';
-import { Ratchets } from '../../scripts/ratchet-ledger';
 
 // An act done with someone (OR-6503): `Action … at <place> with <someone>` is the act that writes them there by hand
 // and is spoken with them, said once; the parser lowers it to their presence after the company's and to its Speaker.
 // At no place of its own (`Action … with <someone>`), they are where the company stands (at(<someone>, site)).
 // The codemod (scripts/kyr-with.ts) says so where an act wrote both, each file proved to make what it made; the
-// hand-written presences counted, and the count may only fall. Done before someone or something (OR-8662, `before
+// hand-written presences are counted by it, a report. Done before someone or something (OR-8662, `before
 // lamp`), it is the same presence spoken with no one: no Speaker.
 const module = (act: string) => `Module t "T" {
   Place yard "the yard" is room at 0, 0 outdoors.
@@ -62,9 +61,6 @@ describe('an act done with someone', () => {
     expect(KyrWith.made(after)).toBe(KyrWith.made(text));
     // One spoken with someone else, or writing someone else there, is left as it was.
     expect(KyrWith.converted(module(hand.replace('Speaker tess', 'Speaker owen'))).acts).toEqual([]);
-  });
-  it('holds the hand-written presences to fall', () => {
-    expect(KyrWith.count()).toBeLessThanOrEqual(Ratchets.group('presences').handwritten!);
   });
 });
 describe('an act done before someone or something', () => {

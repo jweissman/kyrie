@@ -12,7 +12,4 @@ describe('direct reads of Canon outside the setting', () => {
     expect(Object.entries(now).filter(([k, n]) => n > (kept[k] ?? 0)).map(([k, n]) => `${k}: ${n} (was ${kept[k] ?? 0})`))
       .toEqual([]);
   });
-  it('keep no count above what is read, where reads fell', () => {
-    expect(Object.entries(kept).filter(([k, n]) => (now[k] ?? 0) < n).map(([k]) => k)).toEqual([]);
-  });
 });

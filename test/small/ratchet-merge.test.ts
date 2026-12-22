@@ -98,8 +98,19 @@ describe('ratchet ledger merge', () => {
       expect(() => RatchetMerge.merge(ancestor, weakened, ancestor)).toThrow();
     }
   });
-  it('measures a removed category at zero', () => {
-    expect(Ratchets.falling('canon-ports', {})['canon-ports.resolution']).toEqual({ direction: 'min', value: 0 });
+  it('gives no line to a count at none in a census held at none, and keeps every other', () => {
+    const ledger = { 'layers.a -> b': min(0), 'layers.c -> d': min(1), 'quality.ci.told': min(0), 'item-pipeline.x': max(0) };
+    expect(Object.keys(JSON.parse(Ratchets.text(ledger)) as object))
+      .toEqual(['item-pipeline.x', 'layers.c -> d', 'quality.ci.told']);
+    const kept = Ratchets.read('ratchets.json');
+    expect(Object.keys(kept).filter(key => RatchetMerge.ruled(key, kept[key]!))).toEqual([]);
+  });
+  it('takes a new key into such a census only as a move within it, and says one brought from none', () => {
+    const kept = { 'canon-reads.a': min(3), 'corpus.read': min(9) };
+    expect(RatchetMerge.brought(kept, { ...kept, 'canon-reads.b': min(1) })).toEqual(['canon-reads.b']);
+    expect(RatchetMerge.brought(kept, { ...kept, 'canon-reads.a': min(1), 'canon-reads.b': min(2) })).toEqual([]);
+    expect(RatchetMerge.brought(kept, { ...kept, 'untimed-specs': min(4) })).toEqual([]);
+    expect(RatchetMerge.loosened(kept, { ...kept, 'canon-reads.b': min(1) })).toEqual(['canon-reads.b 0 -> 1']);
   });
   it('only removes known forbidden edges, never exchanges or restores one', () => {
     const kept = { first: 1, removed: 0 };

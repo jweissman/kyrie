@@ -10,9 +10,6 @@ describe('the corpus\'s words', async () => {
   it('gain none until the budget is met', () => {
     expect(now <= Math.max(kept, CorpusWords.budget) ? [] : [`${now} words (kept ${kept})`]).toEqual([]);
   });
-  it('keep no count above what is written, where it fell', () => {
-    expect(now < kept && kept > CorpusWords.budget ? [`kept ${kept}, now ${now}: --write`] : []).toEqual([]);
-  });
 });
 
 // The one count (OR-9584), on a tiny work: a scene's speech, its told line and its choice's label are counted as the

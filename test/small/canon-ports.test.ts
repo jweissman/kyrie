@@ -13,9 +13,6 @@ describe('the generic layers\' reads of Canon, by port', () => {
     expect(Object.entries(now).filter(([k, n]) => n > (kept[k] ?? 0)).map(([k, n]) => `${k}: ${n} (was ${kept[k] ?? 0})`))
       .toEqual([]);
   });
-  it('keep no count above what is read, where reads fell', () => {
-    expect(Object.entries(kept).filter(([k, n]) => (now[k as keyof typeof now] ?? 0) < n).map(([k]) => k)).toEqual([]);
-  });
   it('class every member read', () => {
     expect(CanonPorts.reads().filter(r => r.port === 'unclassified').map(r => `${r.file}: Canon.${r.member}`)).toEqual([]);
   });

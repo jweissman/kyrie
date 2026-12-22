@@ -8,9 +8,9 @@ import type { CampaignView } from '../../src/campaign-view';
 // The player reaches the runtime through a narrow contract (OR-10374; DR-350): the files of the player layer that
 // import src/campaign, by folder, may only fall, and a fall is written back (`bun scripts/ratchets.ts update`).
 describe('the player\'s imports of the campaign', () => {
-  it('are as many as are kept, folder by folder, and only fall', () => {
+  it('are no more than are kept, folder by folder', () => {
     const now = PlayerContract.count(), kept = Ratchets.group('player-contract');
-    expect(Object.fromEntries(Object.entries(kept).filter(([, n]) => n))).toEqual(now);
+    expect(Object.entries(now).filter(([folder, n]) => n > (kept[folder] ?? 0))).toEqual([]);
   });
   // The runtime's named contract (src/process): read by its index alone, what it exports said by name, and never
   // counted for the campaign's nor taken off it.

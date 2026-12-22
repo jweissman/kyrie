@@ -94,7 +94,9 @@ export class HealthRead {
   static sumPrefix(value: unknown, prefix: string): number {
     const entries = Object.entries(value as Record<string, { value: number }>)
       .filter(([key]) => key.startsWith(`${prefix}.`));
-    if (!entries.length || entries.some(([, entry]) => !entry || !Number.isFinite(entry.value) || entry.value < 0)) {
+    // A family with no line is held at none (RatchetMerge.none); a ledger with no line at all was not read.
+    if (!Object.keys(value as object).length
+      || entries.some(([, entry]) => !entry || !Number.isFinite(entry.value) || entry.value < 0)) {
       throw new Error(`Missing or invalid ratchet family ${prefix}`);
     }
     return entries.reduce((sum, [, entry]) => sum + entry.value, 0);

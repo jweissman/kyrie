@@ -277,7 +277,7 @@ export class MissionExit {
   static platform(): Condition {
     const ledger = this.json('ratchets.json');
     const entries = Object.entries(ledger ?? {}).filter(([key]) => key.startsWith('layers.'));
-    const edges = entries.length
+    const edges = ledger
       ? entries.reduce((sum, [, entry]) => sum + (entry as { value: number }).value, 0) : NaN;
     const tethys = 'test/small/boundary-tethys.test.ts', allot = 'test/small/boundary-allotment.test.ts';
     const leaks = 'test/small/boundary-leaks.test.ts', life = this.has(this.lifecycle);

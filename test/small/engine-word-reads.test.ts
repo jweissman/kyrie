@@ -34,7 +34,8 @@ describe('the engine\'s reads of words', () => {
   });
   it('infer no more of play from words than they did', () => {
     const now = EngineWordReads.limits();
-    expect(Ratchets.group('engine-word-reads')).toEqual(now);
+    const kept = Ratchets.group('engine-word-reads');
+    expect(Object.entries(now).filter(([family, n]) => n > (kept[family] ?? 0))).toEqual([]);
     expect(now.semantic + now.escaped).toBe(EngineWordReads.count().semantic);
   });
   it('recognizes a fellow by the member before and after joining the company', async () => {

@@ -16,10 +16,6 @@ describe('the books\' links', () => {
     expect(Object.entries(counts).filter(([id, n]) => n > (kept[id] ?? 0)).map(([id, n]) => `${id} ${n} (kept ${kept[id]})`))
       .toEqual([]);
   });
-  it('keeps no count above what is left, where it fell', () => {
-    expect(Object.entries(counts).filter(([id, n]) => n < (kept[id] ?? 0)).map(([id, n]) => `${id} kept ${kept[id]}, now ${n}`))
-      .toEqual([]);
-  });
   it('links a people\'s tongue to its entry, its gifts to theirs and its callings to theirs', () => {
     const elf = entry('ancestry-elf')!;
     expect(elf.refs).toEqual(expect.arrayContaining(['tongue-quenya', 'class-mage', 'trait-agile']));

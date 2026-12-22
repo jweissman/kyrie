@@ -11,9 +11,6 @@ describe('the Kyr written in script folders', () => {
     expect(Object.entries(now).filter(([k, n]) => n > (kept[k] ?? 0)).map(([k, n]) => `${k}: ${n} (was ${kept[k] ?? 0})`))
       .toEqual([]);
   });
-  it('keeps no count above what is written, where it fell', () => {
-    expect(Object.entries(kept).filter(([k, n]) => (now[k] ?? 0) < n).map(([k]) => k)).toEqual([]);
-  });
   it('holds the oubliette at none', () => {
     expect(now['openings/oubliette']).toBe(0);
   });

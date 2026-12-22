@@ -12,6 +12,8 @@ describe('the standing words of the openings and the generated country', () => {
     expect(new Set(written.flatMap(w => w.unread.map(u => `${w.file} ${u}`))).size).toBeLessThanOrEqual(43);
     const found = StandingWords.census(written);
     const said = [...found].flatMap(([file, fs]) => fs.map(f => `${file} ${f.shape} ${f.id}: ${f.text}`));
-    expect({ counts: StandingWords.counts(found), said }).toEqual({ counts: Ratchets.group('standing-words') as never, said });
+    const kept = Ratchets.group('standing-words');
+    const over = Object.entries(StandingWords.counts(found)).filter(([shape, n]) => n > (kept[shape] ?? 0));
+    expect(over.length ? { over, said } : { over: [], said: [] }).toEqual({ over: [], said: [] });
   }, 60000);
 });

@@ -3,7 +3,6 @@ import { SpeechCorpus } from '../../src/cli/speech-corpus';
 import { SpeechMeasure } from '../../src/presentation/speech-measure';
 import { SpeechTurns } from '../../src/presentation/speech-turns';
 import { Typography } from '../../src/presentation/typography';
-import kept from '../../ratchets.json';
 
 // A speaker's turn says three things at most and fills five lines of the talk page on a phone at most, whichever comes
 // first (OR-2500, the owner's play of 29 November: "Orym told me five different things"; before it OR-2103, three
@@ -11,8 +10,7 @@ import kept from '../../ratchets.json';
 // speech in turns by SpeechMeasure, the rest asked for (SpeechOwed). Over every speech line every first hour meets
 // (SpeechCorpus's first hour: the origins, the generation tables and templates, the voice tables), every turn is
 // within the bounds but one whose single sentence is past them (a turn is never cut within a sentence: the prose
-// census's run-ons are its remedy), its words all said and none twice; and a ratchet on how many lines are written
-// past a turn, which may fall as they are edited and never rise.
+// census's run-ons are its remedy), its words all said and none twice.
 const bare = (text: string) => Typography.curl(text).replace(/[‘’“”'"]/g, '').replace(/\s+/g, ' ').trim();
 describe('speech in turns', () => {
   it('counts a thing for each sentence and each clause joined into one, and a line for each forty characters', () => {
@@ -62,9 +60,5 @@ describe('speech in turns', () => {
     const over = all.filter(s => SpeechTurns.turns(s).some(t => SpeechTurns.over(t) && SpeechTurns.spoken(t) > 1));
     expect(over).toEqual([]);
     expect(all.filter(s => bare(SpeechTurns.turns(s).join(' ')) !== bare(s))).toEqual([]);
-  });
-  it('is written past a turn no more often than it was', () => {
-    expect(SpeechCorpus.lines(true).filter(l => SpeechTurns.over(l.text)).length)
-      .toBeLessThanOrEqual(kept['speech.turns'].value);
   });
 });

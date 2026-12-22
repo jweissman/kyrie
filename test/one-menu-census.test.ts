@@ -133,8 +133,8 @@ describe('every place of the first town is reached by the ways its pages offer',
 // hint (rule 10, sparing). Each sum by kind is a ratchet that only falls (ratchets.json, page-census.<kind>.<measure>),
 // zero its target but for the lists; the breakdown is printed for the commit to quote, and shows each fix lowering
 // its line. The walks are four lives of the census's worlds and Porthalen's counter (PageWalks).
-const census = (key: string): number | undefined =>
-  (kept as Record<string, { value: number } | undefined>)[`page-census.${key}`]?.value;
+const census = (key: string): number =>
+  (kept as Record<string, { value: number } | undefined>)[`page-census.${key}`]?.value ?? 0;
 const walked: Page[] = [];
 describe('every page of the census walks, by its kind', () => {
   for (const life of PageWalks.lives) {
@@ -158,7 +158,7 @@ describe('every page of the census walks, by its kind', () => {
       for (const [measure, n] of Object.entries({ over: k.over, phantoms: k.phantoms, repeats: k.repeats,
         lists: k.lists })) {
         const most = census(`${kind}.${measure}`);
-        if (most === undefined || n > most) { over.push(`${kind}.${measure} ${n} (kept ${most ?? 'none'})`); }
+        if (n > most) { over.push(`${kind}.${measure} ${n} (kept ${most})`); }
       }
     }
     // Every kind the walks are to reach, reached.

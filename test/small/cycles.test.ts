@@ -4,13 +4,12 @@ import { Ratchets } from '../../scripts/ratchet-ledger';
 import { RatchetEdges } from '../../scripts/ratchet-edges';
 
 // The folders' dependency cycles held (MT-29 (c), the architectural review's Stage 0): today's value imports within a
-// cycle are the baseline; a new one fails here, and so does one gone that the baseline still lists, so that the count
-// only falls, each time on purpose (`bun scripts/cycles.ts --write` after removing one, named in the commit).
+// cycle are the baseline; a new one fails here, and one gone leaves the ledger at the landing (scripts/ratchets.ts
+// update), so that the count only falls.
 describe('the folders\' cycles', () => {
   const kept = RatchetEdges.present(Ratchets.group('cycles'));
   const now = Cycles.edges();
   it('gain no import within a cycle', () => { expect(now.filter(e => !kept.includes(e))).toEqual([]); });
-  it('keep no edge in the baseline that is gone', () => { expect(kept.filter(e => !now.includes(e))).toEqual([]); });
   // OR-7212: the rules a pure leaf. They import by value only from themselves and the ports beneath them (the
   // setting's facts come through src/rules/ontology.ts, the resolver's through src/rules/effecting.ts), so that no
   // cycle passes through them.
