@@ -115,7 +115,7 @@ Module quittance_wake_specs "Mr Teague wake" {
   }
 
   Spec argument_that_fails_turns "an argument that fails turns the adjuster suspicious, and the company is left with the parrot" seed a from wake_start {
-    Play "=day 2 11:30", ">quittance__teague_front", "Ask Miss Harbottle what she did", "Ask Miss Harbottle about the trunk", ">quittance__wk_kitchen", ">quittance__teague_front".
+    Play "=day 2 11:30", ">quittance__teague_front", "Ask Miss Harbottle what she did", "Ask Miss Harbottle about the trunk", ">quittance__wk_kitchen", "Put the tea, the trunk and the hands together", ">quittance__teague_front".
     Play "Put it to Mr Fettiplace that Mr Teague meant the lodger".
     Expect not wk_heardL(party).
     Expect wk_argued(party).

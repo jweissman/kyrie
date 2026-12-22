@@ -1,6 +1,8 @@
 [
  "data/adventures/book-of-faces/module.json promise:th_dov_promise: unmade, standing, kept, broken",
+ "data/adventures/book-of-faces/module.json inference:lc_pair_known: short, open, drawn",
  "data/adventures/book-of-faces/module.json promise:lc_unread: unmade, standing, kept, broken",
+ "data/adventures/book-of-faces/module.json inference:hl_heir: short, open, drawn",
  "data/adventures/eelbell/module.json promise:names_promise: unmade, standing, kept, broken",
  "data/adventures/eelbell/module.json promise:hum_promise: unmade, standing, kept, broken",
  "data/adventures/half-the-hive/module.json promise:carry_hannet: unmade, standing, kept, broken",
@@ -12,6 +14,7 @@
  "data/adventures/quittance/module.json promise:bg_kitty: unmade, standing, kept, broken",
  "data/adventures/quittance/module.json promise:an_wragg_promise: unmade, standing, kept, broken",
  "data/adventures/quittance/module.json route:wk_to: before, wake, row",
+ "data/adventures/quittance/module.json inference:wk_meant: short, open, drawn",
  "data/adventures/quittance/module.json occasion:hearing: waiting, h_tables, h_ordinance, h_losses, h_motion, between, over",
  "data/adventures/rejoinder/module.json route:ines_round: before, hut, forty, stood_down",
  "data/adventures/rejoinder/module.json route:orla_round: before, home, cairn, stood_down",
