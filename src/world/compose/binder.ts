@@ -1,4 +1,4 @@
-import { ModuleParser, type Predicate } from 'kyr-lang';
+import { ModuleParser, ModuleWriter, type Predicate } from 'kyr-lang';
 import { RandomStreams } from '../../rules/random-streams';
 import type { Ledger } from './ledger';
 import type { SlotSpec } from './kit';
@@ -53,7 +53,7 @@ export class Binder {
       const score = (spec.prefers ?? [])
         .reduce((sum, p) => sum + (this.ledger.test(this.predicate(p.when), at) ? p.weight : 0), 0);
       this.trace.add({ step: search.step, kind: 'candidate', slot: name, candidate: value, score,
-        ...(failed ? { failed } : {}) });
+        ...(failed ? { failed: Binder.said(failed) } : {}) });
       if (failed) { continue; }
       kept.push({ value, score, draw: Binder.draw(RandomStreams.key(search.seed, search.step, name, value)) });
     }
@@ -62,13 +62,16 @@ export class Binder {
   private reason(name: string, spec: SlotSpec, bindings: Record<string, string>, search: Search): string {
     if (search.fixed[name]) { return `the fixed ${search.fixed[name]} does not meet the requirements`; }
     return this.ledger.solve(this.predicate(spec.is), bindings).length ? 'every candidate fails a requirement'
-      : `no place is ${spec.is}`;
+      : `no place is ${Binder.said(spec.is)}`;
   }
-  private predicate(text: string): Predicate {
+  // A condition as text (a kit's, read once) or already a value.
+  private predicate(text: string | Predicate): Predicate {
+    if (typeof text !== 'string') { return text; }
     let p = this.parsed.get(text);
     if (!p) { p = ModuleParser.predicate(text); this.parsed.set(text, p); }
     return p;
   }
+  private static said(p: string | Predicate): string { return typeof p === 'string' ? p : ModuleWriter.predicate(p); }
   // A stable number in [0, 1) from a key: the seeded order among equally preferred candidates.
   static draw(key: string): number {
     let h = 2166136261;

@@ -1,0 +1,8 @@
+{
+  "name": "kyr-world",
+  "version": "0.0.0",
+  "description": "SPIKE (28 December): a world constructed by plan, with no campaign, player or Kyr source",
+  "type": "module",
+  "private": true,
+  "exports": { ".": "./src/index.ts" }
+}

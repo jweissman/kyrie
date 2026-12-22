@@ -1,11 +1,12 @@
 import type { DeemValue } from 'deem';
+import type { Predicate } from 'kyr-lang';
 import type { BundleSource } from '../../campaign/bundle-source';
 
 // A slot is a place (or power) a kit must be given. `is` names what can fill it, as a Kyr predicate over the slot's
 // own variable (?road for the slot road); `requires` are hard constraints that may also name earlier slots;
 // `prefers` add their weight to a candidate that meets them. Nothing outside these is consulted.
 export interface SlotSpec {
-  is: string; requires?: string[]; prefers?: { when: string; weight: number }[];
+  is: string | Predicate; requires?: (string | Predicate)[]; prefers?: { when: string | Predicate; weight: number }[];
 }
 // A dimension Deem proposes: a row of a kit table, drawn by the region's context. A row may carry `_requires`
 // (Kyr predicates over the bound slots that must hold for it to be accepted) and `_why` (what it means).
