@@ -170,7 +170,7 @@ SCENE THE DRIFT at drift
 ---
 // Why the company is held: the man on the prop's far end, heard once the badger no longer stands between it and the
 // prop (his stake is after the badger's). Each way with him is offered while he sits there.
-SCENE IVOR ON THE PROP at drift when Ivor is on the prop and the prop is down
+SCENE IVOR ON THE PROP at drift when Ivor is on the prop
 * Tell Ivor over the fallen prop that nobody will hear of his coal [when you are without Dai and Ivor will still hear you; persuasion against his fear of the reeve 15; 5 minutes; cost: Talked round, he lifts the prop and goes home. Fail, and he has heard enough.]
     success: *The pipe glows twice. 'Nobody,' Ivor says. 'Nor the boy.' The prop comes up on his shoulder, a lump of shale kicked under it, and his cart goes off down the hill.* (Ivor lifts the prop) (learn ivor_home) -> back
     failure: *'That's what they all say,' says Ivor, and settles his weight on the prop.* (Ivor is deaf to you) -> back

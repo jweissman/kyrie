@@ -678,7 +678,7 @@ Feature: Narration
       rule, a thing's change, a fight or a hand can change, where its condition reads neither them nor what that change
       writes; and for a killing with no trace, someone who speaks of the dead with no word that knows it, and a
       countdown told by no clock. The openings and every template of data/generation, read as written with no world
-      drawn, are held at none (ratchets.json's standing-words.*, test/standing-words-census); 23 before the mends. It
+      drawn, are held at none (ratchets.json's standing-words.*, test/standing-words-census); 22 before the mends. It
       does not see a line that names nobody, a name said by another word, or the words of deep/*.json, which only a
       drawn world joins to their templates (--world)
     When: M22-beta r5, Instruments

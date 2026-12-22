@@ -10,6 +10,7 @@ import { KyrTemplates } from '../../../src/world/kyr-template';
 // in whole ("{!needs}") is what its place in the grammar asks, or nothing. Things of a kind (Item) are read as the
 // entities they are, no catalog being installed, each with where it lies. What still does not read is counted.
 export interface Written { file: string; module: Module; unread: string[]; items: Set<string> }
+interface Read { kyr: string; module: Module }
 export class AsWritten {
   static readonly root = join(import.meta.dir, '..', '..', '..');
   private static readonly hole = '\u0001';
@@ -17,12 +18,17 @@ export class AsWritten {
   private static readonly head = 'Module written "As written" {\n';
   static text(file: string, body: string): Written {
     const split = DeclarationParses.split(`${this.head}${this.holed(body)}\n}`, true);
-    const unread: string[] = split ? [] : [body.slice(0, 80)], items = new Set<string>(), kept: Module[] = [];
+    const unread: string[] = split ? [] : [body.slice(0, 80)], items = new Set<string>(), kept: Read[] = [];
     for (const { text } of split?.chunks ?? []) {
       const read = this.declaration(text, items);
       if (read) { kept.push(read); } else if (read === undefined) { unread.push(text.slice(0, 80).replace(/\s+/g, ' ')); }
     }
-    return { file, module: this.together(kept), unread, items };
+    return { file, module: this.whole(kept) ?? this.together(kept.map(k => k.module)), unread, items };
+  }
+  // One text's declarations read as one module, where they are one's (an opening's; a template's are of many places):
+  // so that an act waits on what its situation says it is after (SituationOrder).
+  private static whole(read: readonly Read[]): Module | undefined {
+    try { return ModuleParser.parse(`${this.head}${read.map(r => r.kyr).join('\n')}\n}`); } catch { return undefined; }
   }
   // Declarations read each alone, one module: the options of a section, which declare the same ids, side by side.
   private static together(read: readonly Module[]): Module {
@@ -31,25 +37,26 @@ export class AsWritten {
       ...Object.fromEntries(kinds.map(k => [k, read.flatMap(m => (m[k] ?? []) as unknown[])])) };
   }
   // A declaration read alone; nothing (null) for one that tells and changes nothing.
-  private static readonly read = new Map<string, Module | null | undefined>();
-  private static declaration(text: string, items: Set<string>): Module | null | undefined {
+  private static readonly read = new Map<string, Read | null | undefined>();
+  private static declaration(text: string, items: Set<string>): Read | null | undefined {
     const placed = /^Item (\w+) "(?:[^"\\]|\\.)*" is \S+ at \w+/.exec(text);
     if (placed) { items.add(placed[1]!); }
     if (!this.read.has(text)) { this.read.set(text, this.alone(text)); }
     return this.read.get(text);
   }
-  private static alone(text: string): Module | null | undefined {
+  private static alone(text: string): Read | null | undefined {
     if (/^(?:Kind|Hazard|Species|People|Calling|Spec|Opening)\b/.test(text)) { return null; }
     const item = /^Item (\w+) ("(?:[^"\\]|\\.)*") is \S+/.exec(text);
     if (item) {
-      return ModuleParser.parse(`${this.head}Entity ${item[1]}: item ${item[2]}.\n}`);
+      return this.parsed(`Entity ${item[1]}: item ${item[2]}.`);
     }
     for (const put of text.includes(this.hole) ? this.tries : ['']) {
       const kyr = text.replace(new RegExp(this.hole, 'g'), (_, at: number) => this.asks(text.slice(0, at)) ?? put);
-      try { return ModuleParser.parse(`${this.head}${kyr}\n}`); } catch { continue; }
+      try { return this.parsed(kyr); } catch { continue; }
     }
     return undefined;
   }
+  private static parsed(kyr: string): Read { return { kyr, module: ModuleParser.parse(`${this.head}${kyr}\n}`) }; }
   // What the grammar asks at a place: a name or words in quotes, a kind of way, a time, a condition.
   private static asks(before: string): string | undefined {
     if (/(?:^(?:Person|Place|Passage|Item|Thing) \w+|\b(?:Role|Says|Result)|\bwith \w+|\bas) $/.test(before)) { return '"@"'; }

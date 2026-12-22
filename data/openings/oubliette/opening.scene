@@ -366,12 +366,12 @@ SCENE IN THE PIT at pit
     *Under the straw your hands find a coil of rope, plaited from straw and rag. You sling it over your shoulder.*
     (+1 rope) -> back
 ---
-SCENE THE PIT, DARK at pit when the pit is dark and Wenna is in the pit and Kell is still above and Kell is free and Morrow holds the mill
-[when no match is struck yet] WENNA (a fierce whisper, off to your left, low to the stone). Wake up. Wake up! Kell threw you down himself.
-[when no match is struck yet and it is before noon] [teaches the threat] WENNA (through the bars). Morrow hangs my father at noon. My tinder's wet, and you're lying on the only dry straw. Have you a light?
-[when no match is struck yet and Aled is on the rope] [teaches the threat] WENNA (through the bars). They're taking Father up to the wheel. My tinder's wet, and you're lying on the only dry straw. Have you a light?
-[when no match is struck yet and Aled is dead] [teaches the threat] WENNA (through the bars, low). They've hanged Father. My tinder's wet, and you're lying on the only dry straw. Have you a light?
-[as felt] [when no match is struck yet] *They took your gear, all but three dry matches in your boot. Overhead, Kell sits on the grate.*
+SCENE THE PIT, DARK at pit when the pit is dark
+[when no match is struck yet and Wenna is in the pit] WENNA (a fierce whisper, off to your left, low to the stone). Wake up. Wake up! Kell threw you down himself.
+[when no match is struck yet and Wenna is in the pit and Morrow holds the mill and it is before noon] [teaches the threat] WENNA (through the bars). Morrow hangs my father at noon. My tinder's wet, and you're lying on the only dry straw. Have you a light?
+[when no match is struck yet and Wenna is in the pit and Aled is on the rope] [teaches the threat] WENNA (through the bars). They're taking Father up to the wheel. My tinder's wet, and you're lying on the only dry straw. Have you a light?
+[when no match is struck yet and Wenna is in the pit and Aled is dead] [teaches the threat] WENNA (through the bars, low). They've hanged Father. My tinder's wet, and you're lying on the only dry straw. Have you a light?
+[as felt] [when no match is struck yet and Kell is still above and Kell is free] *They took your gear, all but three dry matches in your boot. Overhead, Kell sits on the grate.*
 [as felt] [when two matches are left] *Pitch dark. Two matches left.*
 [as felt] [when one match is left] *Pitch dark. One match left.*
 * Turn your back to the draught [when you have a match left and you face the draught; 1 minute; press hold; about: Shield the flame from the draught and Kell's eyes.]
@@ -380,7 +380,7 @@ SCENE THE PIT, DARK at pit when the pit is dark and Wenna is in the pit and Kell
 * Strike a match [woodcraft against the draught 25; 1 minute; a match spent either way; press long on the last; about: Dry sulphur in oilcloth. Mind the draught.]
     success: *The straw takes.* -> the pit, lit
     failure: *The match flares blue, and the draught snuffs it.* -> again
-* when two matches are left and you face the draught:
+* when two matches are left and you face the draught and Kell is still above and Kell is free:
     WENNA. Not in the open! Kell's on the grate. Turn your back to it. Cup it.
 * when two matches are left and your back is to the draught:
     WENNA. Again. Slower. Let it take before you breathe.
@@ -388,7 +388,7 @@ SCENE THE PIT, DARK at pit when the pit is dark and Wenna is in the pit and Kell
     WENNA. Careful. That's two.
 // A light of your own (a spell's, a lantern's) lights the pit as the straw does, and is as plain from the grate as a
 // match (the owner: "the logic wasn't actually predicated on light at all"): no match struck, and Wenna sees you.
-* when you can see and Wenna has yet to see your own light:
+* when you can see and Wenna has yet to see your own light and Kell is still above and Kell is free:
     WENNA. Witchlight? Shade it. Kell's on the grate.
     WENNA. A witch, then. Good. (Wenna has seen your own light) (the pit is lit)
 * when no matches are left:
