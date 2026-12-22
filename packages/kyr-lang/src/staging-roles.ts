@@ -2,14 +2,17 @@ import type { Module } from './module';
 import type { StagingSpec } from './stagings';
 
 // What a situation of the library asks of a staging, the horizon it is checked within (OR-407, OR-2164): the roles it
-// imports, each one's type, the role its place binds, and the values its tables draw. Its host reads it from the
-// situation's manifest; the check is the language's.
+// imports, each one's type, the role its place binds, the roles that may be left to the situation's own declaration of
+// them, and the values its tables draw. Its host reads it from the situation's manifest; the check is the language's.
 export interface SituationRoles {
   imports: readonly string[]; types: Readonly<Record<string, string | undefined>>; at?: string;
-  drawn: readonly string[];
+  optional?: readonly string[]; drawn: readonly string[];
 }
 // A staging's roles checked against its situation's (Stagings): every role bound, to one of the module's own of the
-// role's type, no role the situation has not, and every value given one its tables draw.
+// role's type, or left to the situation's default where it has one; no role the situation has not; and every value
+// given one its tables draw.
+// A role that is a query is bound to a condition: one written in place, or a Query's name. The situation asks it as its
+// own Query (due()), whose condition is its default.
 export class StagingRoles {
   // What a staging binds: the company, where the situation imports it; its place; and its own bindings.
   static bindings(spec: StagingSpec, roles: SituationRoles): Record<string, string> {
@@ -23,21 +26,46 @@ export class StagingRoles {
     if (extra) { return `Stage ${spec.id} binds ${extra}, which ${spec.of} has no role for`; }
     for (const role of roles.imports) {
       const to = bound[role], type = roles.types[role];
+      if (!to && roles.optional?.includes(role)) { continue; }
       if (!to) { return `Stage ${spec.id} leaves ${spec.of}'s role ${role} unbound: say ${role} bound to …`; }
       const found = module.entities.find(e => e.id === to)?.type ?? this.word(to, module);
       if (!found) { return `Stage ${spec.id} binds ${role} to ${to}, which this module does not declare`; }
       if (type && found !== type) {
-        return `Stage ${spec.id} binds ${role} to ${to}, a ${found}, where ${role} is a ${type}`;
+        return `Stage ${spec.id} binds ${role} to ${spec.conditions?.[role] ? 'a condition' : `${to}, a ${found}`}, `
+          + `where ${role} is a ${type}`;
+      }
+      const asked = found === 'query' && module.queries.find(q => q.name === to)!.parameters.map(p => p.name).join(', ');
+      if (asked) {
+        return `Stage ${spec.id} binds ${role} to ${to}, which is asked of ${asked}: say of whom, `
+          + `${role} bound to ${to}(…)`;
       }
     }
     const given = Object.keys(spec.given).find(key => !roles.drawn.includes(key));
     return given ? `Stage ${spec.id} gives ${given}, which ${spec.of}'s tables do not draw (${roles.drawn.join(', ')
       || 'none'})` : undefined;
   }
-  // A relation or a measure of the module's own, bound as a role is (KX-03): the place's own way of saying it has dealt
-  // with what the situation brings (settled bound to sklDangerSettled), which its own acts assert too.
-  private static word(name: string, module: Pick<Module, 'relations' | 'measures'>): string | undefined {
+  // The first of a situation's own roles it declares wrongly, and why: found as the situation is read, so that it is
+  // said where the role is declared and not of a host that binds it. A relation, measure or query named as one of the
+  // shared rules' would be bound in the shared rules too; and a role that is a query is a Query asked of nothing.
+  static misdeclared(situation: Module, roles: SituationRoles, rules: Module):
+    { role: string; wrong: string } | undefined {
+    for (const role of roles.imports) {
+      const type = roles.types[role], shared = this.word(role, rules);
+      if (shared && (type ? this.words.includes(type) : !situation.entities.some(e => e.id === role))) {
+        return { role, wrong: `The role ${role} is named as the shared rules' own ${shared}: a role needs a name of its own` };
+      }
+      if (type === 'query' && situation.queries.find(q => q.name === role)?.parameters.length !== 0) {
+        return { role, wrong: `The role ${role} is a query, a condition asked of nothing: declare it Query ${role}() means …` };
+      }
+    }
+    return undefined;
+  }
+  private static readonly words: readonly string[] = ['relation', 'measure', 'query'];
+  // A relation, a measure or a query of the module's own, bound as a role is (KX-03): the place's own way of saying it
+  // has dealt with what the situation brings (dealt_with bound to sklDangerSettled), which its own acts assert too.
+  private static word(name: string, module: Pick<Module, 'relations' | 'measures' | 'queries'>): string | undefined {
     return module.relations.some(r => r.name === name) ? 'relation'
-      : module.measures.some(m => m.name === name) ? 'measure' : undefined;
+      : module.measures.some(m => m.name === name) ? 'measure'
+        : module.queries.some(q => q.name === name) ? 'query' : undefined;
   }
 }

@@ -1,5 +1,5 @@
 {
- "version": "0.3.2",
+ "version": "0.3.3",
  "world": {
   "Arithmetic": "interface { kind, left, op, right }",
   "Asked": "interface { every?, ids, names, of? }",
@@ -257,7 +257,7 @@
   "Shelter": "type 'outdoors' | 'indoors' | 'underground' | 'elsewhere'",
   "SiteSpan": "interface { at, column?, end?, field, generator?, line? }",
   "Sites": "interface { declared, facts, references?, signatureTypes?, spans }",
-  "SituationRoles": "interface { at?, drawn, imports, types }",
+  "SituationRoles": "interface { at?, drawn, imports, optional?, types }",
   "SituationSpec": "interface { at?, begins?, done, id, incidents, left?, span?, title, turn? }",
   "Situations": "class { static actions, static at, static begins, static body, static done, static head, static incident, static left, static lint, static lower, static made, static of, static parse, static parts, static resolved, static tail, static toward, static turn, static when }",
   "SourceFile": "interface { path, text }",
@@ -269,9 +269,9 @@
   "SpecOpening": "interface { id, party?, steps }",
   "SpecStep": "type { kind: 'play'; moves: ({ step: string; } | { walk: string; })[]; } | { kind: 'fight'; step: string; } | { kind: 'roll'; die: 'pass' | 'fail' | 'free'; } | { kind: 'coin'; amount: number; } | { kind: 'mark'; name: string; args: string[]; } | { kind: 'given'; name: string; args: string[]; } | { kind: 'put'; who: string; place: string; } | { kind: 'give'; item: string; to: string; } | { kind: 'page'; } | { kind: 'expect'; claim: SpecClaim; }",
   "SpeciesMade": "interface { name }",
-  "StagingRoles": "class { static bindings, static wrong }",
-  "StagingSpec": "interface { at, bindings, given, id, of, span?, title, written? }",
-  "Stagings": "class { static actions, static at, static binding, static body, static given, static head, static lower, static of, static parse }",
+  "StagingRoles": "class { static bindings, static misdeclared, static wrong }",
+  "StagingSpec": "interface { at, bindings, conditions?, given, id, of, span?, title, written? }",
+  "Stagings": "class { static actions, static at, static binding, static body, static condition, static given, static head, static holds, static lower, static of, static parse }",
   "StateSpec": "interface { flags, id, text }",
   "StatementParser": "class { static ActionParameters, static And, static Assert, static Bring, static Budget, static Call, static ChangeStatement, static Comparison, static Cost, static Count, static Decrease, static Description, static Duration, static Expression, static Extreme, static ExtremeArgs, static False, static Give, static GiveWhat, static Given, static Goal, static Group, static Guarded, static Increase, static Initial, static Integer, static Interruption, static Kind, static Lessen, static Meanwhile, static MemberBinding, static Minutes, static Not, static Or, static Parameter, static Requires, static Resolve, static Restore, static Retract, static Set, static Settle, static Slay, static Spend, static String, static Time, static ToNothing, static True, static Value, static Watchful, static escapes, static given, static unquote }",
   "Step": "type { kind: 'write'; change: Change; } | { kind: 'invoke'; capability: string; args: Record<string, Term>; } | { kind: 'choice'; means: { label: string; when: Predicate; steps: Step[]; }[]; }",
@@ -340,7 +340,7 @@
    "why": "what a World runs on (its relations, measures, queries, entities and first facts) and every other declaration an author made, in one value"
   },
   "ObservationText": {
-   "is": "class { static call, static counts, static entity, static held, static known, static knownAs, static label, static lent, static map, static names, static parts, static passage, static presented, static pronoun, static pronounOf, static pronounWord, static read, static references, static render, static scope, static sentences, static variables }",
+   "is": "class { static call, static calling, static capital, static counts, static entity, static held, static known, static knownAs, static label, static lent, static map, static names, static parts, static passage, static presented, static pronoun, static pronounOf, static pronounWord, static read, static references, static render, static scope, static sentences, static variables }",
    "why": "fills an author's words from a world's facts, which WorldMemo keeps, and reads the holes in them as Kyr"
   },
   "WorldReceipts": {

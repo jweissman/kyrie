@@ -6,6 +6,7 @@
     "test/grammar-recipes.test.ts": 676,
     "test/kyr-monotone.test.ts": 597,
     "test/lang-entry-first.test.ts": 547,
+    "test/staging-roles.test.ts": 400,
     "test/interpreter-start.test.ts": 333,
     "test/forked-map.test.ts": 191,
     "test/fact-lineage.test.ts": 151,

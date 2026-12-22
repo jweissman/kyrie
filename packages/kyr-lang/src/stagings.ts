@@ -1,5 +1,5 @@
 import type * as ohm from 'ohm-js';
-import type { Call, Module } from './module';
+import type { Call, Module, Predicate } from './module';
 import { SemanticRecords as S, type Span } from './semantic-record';
 import { ReferenceSpans } from './reference-spans';
 
@@ -8,12 +8,14 @@ type Node = ohm.Node;
 // staged at, each of its other roles bound to one of the module's own (keeper bound to sount), and any value its
 // tables would otherwise draw given instead (Given terrain "marsh"). Every value not given is drawn, keyed by the
 // staging's identity (the installation and the staging's id), never by the order anything is installed in.
+// conditions: each role bound to a condition as written, which the module keeps as a Query of its own (see lower).
 // written: each name it binds as written, the place (at(green)) and each role (keeper(sount)), where the symbol table
 // finds it (ReferenceSpans: the reference at its own column).
 export interface StagingSpec {
   id: string; title: string; of: string; at: string; bindings: Record<string, string>; given: Record<string, string>;
-  span?: Span; written?: Call[];
+  conditions?: Record<string, Predicate>; span?: Span; written?: Call[];
 }
+interface StagePart { call?: Call; role?: string; condition?: Predicate; key?: string; value?: string }
 
 // A situation of the library staged at a place, its roles bound and its tables drawn (OR-2152; the owner, 28
 // November: "very easy to invoke them from Kyr"). It is the install a scenario makes (data/scenarios/*.scenario.json:
@@ -22,16 +24,20 @@ export interface StagingSpec {
 // 2026-11-28-sagas) is the same value:
 //   Stage bell_night "the night the bell must ring" of silent-bell at green {
 //     keeper bound to sount.
+//     due bound to secondDay() and hour(clock) >= 17.
 //     Given terrain "marsh".
 //   }
 // The binding is the one an Entity is bound to a member by (MemberBinding: `bound to`), so a staging adds one word to
-// the language and no new way of naming. It lowers to nothing the runtime runs: the module keeps it, and a semantic
-// record of it (its roles as participants), and the bundle that installs the module checks it against the situation's
-// manifest (an unbound, unknown or ill-typed role is an error at the staging's line) and installs the situation after
-// it (StagedSituations).
+// the language and no new way of naming. A role bound to a condition is bound to a Query of the module's, written for
+// it (bell_night_due), as if its author had. A staging lowers to nothing else the runtime runs: the module keeps it,
+// and a semantic record of it (its roles as participants), and the bundle that installs the module checks it against
+// the situation's manifest (an unbound, unknown or ill-typed role is an error at the staging's line) and installs the
+// situation after it (StagedSituations).
 export class Stagings {
   static readonly actions = { Stage: Stagings.parse, StageHead: Stagings.head, StageOf: Stagings.of,
-    StageAt: Stagings.at, StageBody: Stagings.body, StageBinding: Stagings.binding, StageGiven: Stagings.given };
+    StageAt: Stagings.at, StageBody: Stagings.body,
+    StageBinding_name: Stagings.binding, StageBinding_condition: Stagings.condition,
+    ConditionBinding: Stagings.holds, StageGiven: Stagings.given };
   // Stage = "Stage" StageHead StageBody
   static parse(word: Node, head: Node, body: Node) {
     const { place, ...named } = Stagings.ast(head) as { place: Call }, { calls, ...parts } = Stagings.ast(body) as
@@ -52,19 +58,26 @@ export class Stagings {
   // StageBody = "{" StagePart* "}"
   static body(_open: Node, parts: Node, _close: Node) {
     const bindings: Record<string, string> = {}, given: Record<string, string> = {}, calls: Call[] = [];
-    for (const part of parts.children.map(p => Stagings.ast(p) as { call?: Call; key?: string; value?: string })) {
-      const [into, key, value] = part.call ? [bindings, part.call.name, part.call.args[0]!]
-        : [given, part.key!, part.value!];
-      if (key in into) { throw new Error(`A staging says ${key} twice`); }
-      into[key] = value;
-      if (part.call) { calls.push(part.call); }
+    const conditions: Record<string, Predicate> = {};
+    for (const part of parts.children.map(p => Stagings.ast(p) as StagePart)) {
+      const key = part.call?.name ?? part.role ?? part.key!, bound = !part.key;
+      if (key in (bound ? { ...bindings, ...conditions } : given)) { throw new Error(`A staging says ${key} twice`); }
+      if (part.call) { bindings[key] = part.call.args[0]!; calls.push(part.call); }
+      else if (part.condition) { conditions[key] = part.condition; }
+      else { given[key] = part.value!; }
     }
-    return { bindings, given, calls };
+    return { bindings, given, ...Object.keys(conditions).length ? { conditions } : {}, calls };
   }
-  // StageBinding = ident MemberBinding "."
+  // StageBinding_name = ident MemberBinding "."
   static binding(role: Node, bound: Node, _dot: Node) {
     return { call: Stagings.written(role.sourceString, role, bound.children[2]!) };
   }
+  // StageBinding_condition = ident ConditionBinding "."
+  static condition(role: Node, holds: Node, _dot: Node) {
+    return { role: role.sourceString, condition: Stagings.ast(holds) as Predicate };
+  }
+  // ConditionBinding = "bound" "to" Predicate
+  static holds(_bound: Node, _to: Node, condition: Node) { return Stagings.ast(condition) as Predicate; }
   // A name a staging binds, as a call of its role (keeper(sount)), noted where its role and its name were written.
   private static written(role: string, word: Node, name: Node): Call {
     const call: Call = { kind: 'call', name: role, args: [name.sourceString] };
@@ -76,15 +89,20 @@ export class Stagings {
     return { key: key.sourceString, value: Stagings.ast(value) as string };
   }
   private static ast(node: Node): unknown { return (node as unknown as { ast(): unknown }).ast(); }
-  // Kept on the module, and recorded: the place and each role bound as its participants. A module stages a situation
-  // by one id once.
+  // Kept on the module, and recorded: the place and each role bound to a name as its participants, and each condition
+  // as what it asks. A module stages a situation by one id once.
   static lower(module: Module, s: StagingSpec) {
     if ((module.stagings ?? []).some(x => x.id === s.id)) { throw new Error(`Duplicate staging ${s.id}`); }
-    (module.stagings ??= []).push(s);
+    const conditions = Object.entries(s.conditions ?? {}), bindings = { ...s.bindings };
+    for (const [role, body] of conditions) {
+      bindings[role] = `${s.id}_${role}`;
+      module.queries.push({ name: bindings[role], parameters: [], body });
+    }
+    (module.stagings ??= []).push(conditions.length ? { ...s, bindings } : s);
     S.add(module, { input: { kind: 'staging', spec: s },
       kind: 'staging', name: s.id, words: s.title, ...s.span ? { span: s.span } : {},
       participants: [{ role: 'at', id: s.at }, ...Object.entries(s.bindings).map(([role, id]) => ({ role, id }))],
-      phases: [], requires: [], effects: [],
+      phases: [], requires: conditions.map(([, holds]) => holds), effects: [],
       lowered: { rules: [], pursuits: [], objectives: [], entities: [] }, serves: [] });
   }
 }

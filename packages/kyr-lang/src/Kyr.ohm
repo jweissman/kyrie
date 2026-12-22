@@ -208,7 +208,10 @@ Kyr <: KyrEffect {
   StageAt = "at" ident
   StageBody = "{" StagePart* "}"
   StagePart = StageBinding | StageGiven
-  StageBinding = ident MemberBinding "."
+  // A role bound to a name, or to a condition (due bound to secondDay() and hour(clock) >= 17).
+  StageBinding = ident MemberBinding "." -- name
+               | ident ConditionBinding "." -- condition
+  ConditionBinding = "bound" "to" Predicate
   StageGiven = "Given" ident string "."
   // A shape of World Kyr written once in Mercy (a Macro: data/rules/*.mercy), used here by name with what fills its
   // holes and the id its declarations are named by: expanded into World declarations as the module is made, each

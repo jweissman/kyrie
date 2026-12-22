@@ -49,7 +49,9 @@ export class ObservationText {
   // "their" of one with none, so that a line and the row beside it cannot disagree (OR-253: Gek was "her" in one line
   // and "They turn it in the light" in the next). A verb after one does not agree, so it is a possessive or an object
   // ("round {their merchant} neck"), or a subject whose verb does not change ("{They merchant} said").
-  private static readonly pronounRef = /^(they|them|their|They|Them|Their) (\??[A-Za-z][A-Za-z0-9_-]*)$/;
+  // Or what someone is, by their own Role: "{calling kin}" is "a carter" of Ezra Hobb, a carter.
+  private static readonly pronounRef =
+    /^(they|them|their|They|Them|Their|calling|Calling) (\??[A-Za-z][A-Za-z0-9_-]*)$/;
   private static readonly forms: Record<string, Record<'they' | 'them' | 'their', string>> = {
     pron_he: { they: 'he', them: 'him', their: 'his' }, pron_she: { they: 'she', them: 'her', their: 'her' },
     pron_it: { they: 'it', them: 'it', their: 'its' } };
@@ -59,7 +61,25 @@ export class ObservationText {
   // A pronoun word (they, them, their, capitalised or not) for someone's pronouns (pron_she), or as it is for none.
   static pronounWord(pronouns: string | undefined, word: string): string {
     const form = word.toLowerCase() as 'they' | 'them' | 'their', said = this.forms[pronouns ?? '']?.[form] ?? form;
+    return this.capital(word, said);
+  }
+  // Said as its word was written, capitalised or not.
+  static capital(word: string, said: string): string {
     return word[0] === word[0]!.toUpperCase() ? said[0]!.toUpperCase() + said.slice(1) : said;
+  }
+  // What a person's whole name says they are, after their name ("Ezra Hobb, a carter": "a carter"); nothing where it
+  // says no more than the name.
+  static calling(name: string): string | undefined {
+    const at = name.indexOf(', ');
+    return at < 0 ? undefined : name.slice(at + 2);
+  }
+  // What someone is as the world stands: what their Role says now, or else what they are called (by what they are known
+  // as, which is one name whole: PersonParser.PersonKnown).
+  private static called(world: World, id: string, binding: Record<string, string>): string {
+    const entity = this.entity(world, id);
+    const said = entity?.type === 'group'
+      ? this.calling(entity.roles?.find(r => world.test(r.when))?.name ?? entity.name) : undefined;
+    return said ? this.named(world, said, binding) : this.label(world, id, binding);
   }
   // "{their merchant}": the word and whose it is, or nothing.
   static pronounOf(reference: string): { word: string; id: string } | undefined {
@@ -69,7 +89,10 @@ export class ObservationText {
   private static pronouns(text: string, world: World, binding: Record<string, string>): string {
     return text.replace(this.pattern, (whole, reference: string) => {
       const p = this.pronounRef.exec(reference.trim());
-      return p ? this.pronoun(world, binding[p[2]!] ?? p[2]!, p[1]!) : whole;
+      if (!p) { return whole; }
+      const word = p[1]!, id = binding[p[2]!] ?? p[2]!;
+      return /^calling$/i.test(word) ? this.capital(word, this.called(world, id, binding))
+        : this.pronoun(world, id, word);
     });
   }
   static variables(text: string): string[] {
@@ -127,7 +150,11 @@ export class ObservationText {
     if (!entity) { return id; }
     const name = this.knownAs(world, entity)
       ?? (entity.type === 'group' ? entity.name.split(', ')[0]! : this.known(world, entity));
-    return name.includes('{') ? this.map(name, call => World.format(call),
+    return this.named(world, name, binding);
+  }
+  // A name's own references read: whom it names, their pronouns and what they are.
+  private static named(world: World, name: string, binding: Record<string, string> = {}): string {
+    return name.includes('{') ? this.map(this.pronouns(name, world, binding), call => World.format(call),
       ref => this.label(world, binding[ref] ?? ref, binding)) : name;
   }
   // What someone is known as while that holds ("an old man by the stove" until he has said he is Tibb), whole, comma
@@ -213,7 +240,7 @@ export class ObservationText {
     // Someone's whole name, their role and all, with what the role names filled in: "Ianto, the fuel boatman of
     // Tolleth", not "of {region__s5}" (the cold pans, 19 November: a label keeps only the name before the comma).
     return now.type === 'group' && now.name.includes('{')
-      ? { ...now, name: this.map(now.name, call => World.format(call), ref => this.label(world, ref)) } : now;
+      ? { ...now, name: this.named(world, now.name) } : now;
   }
   // A measure in it is read with what its rule bound ("{gold(?g)}" was read of nobody, and said 0: the architecture
   // review's A17), and in words where it says so: "I've lost one to them so far", not 1 (play 9).
