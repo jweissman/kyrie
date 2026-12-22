@@ -1,5 +1,9 @@
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
 import { ActConsequences, type ActConsequence, type Held, type Thing } from '../campaign/act-consequences';
+import { ToldWitness } from '../campaign/told-witness'; import { EventDelta } from '../campaign/event-delta';
+import { Delta } from 'kyr-lang';
+import type { ExchangeLine } from './narrator';
+import { LastingTold } from './lasting-told';
 import { Words } from './words';
 import { ToldBodies } from './told-bodies';
 
@@ -47,6 +51,47 @@ export class ToldConsequences {
   static lines(campaign: CampaignView, event: CampaignEvent):
     { text: string; kind: 'event'; consequences: ActConsequence[]; folds: string[]; update?: true }[] {
     return this.of(campaign, event).map(({ told, ...l }) => ({ ...l, kind: 'event' as const, consequences: told }));
+  }
+  // What came on with it and lasts, or went (LastingTold), told after the rest: one of the company come round, and
+  // weariness and hunger, by its consequences, and the map earned by its delta.
+  static lasting(campaign: CampaignView, event: CampaignEvent):
+    { text: string; kind: 'event'; consequences?: ActConsequence[] }[] {
+    const who = campaign.playerActor ?? '', one = campaign.readout.partyIds.length === 1, kind = 'event' as const;
+    const of = [...event.prelude?.consequences ?? [], ...event.consequences ?? []];
+    const all = of.flatMap(c => c.kind === 'condition' && LastingTold.lasts(c.condition) && c.who === who ? [c] : []);
+    const round = of.flatMap(c => c.kind === 'health' && c.handled === 'told' && ToldBodies.round(c) ? [c] : []);
+    const gone = all.filter(c => !c.gained);
+    return [...round.map(c => ({ text: ToldBodies.came(campaign.readout.partyIds, c), kind, consequences: [c] })),
+      ...all.filter(c => c.gained)
+      .map(c => ({ text: LastingTold.come(c.condition, one), kind, consequences: [c] })),
+      ...gone.length ? [{ text: LastingTold.gone(gone.map(c => c.condition), one), kind, consequences: gone }] : [],
+      ...Delta.has(EventDelta.of(event), '+', 'earned', [who, 'the_map']) ? [{ text: LastingTold.mapped, kind }] : []];
+  }
+  // The covered consequences a line of the telling owes: what the place come to, the fight's end and the journal tell
+  // are their own (at, fight:end, note), and what is the log's (experience, mana) is the log's.
+  private static readonly own: ReadonlySet<ActConsequence['kind']> = new Set(['moved', 'fight-ended', 'experience', 'mana']);
+  static owed(event: Pick<CampaignEvent, 'consequences' | 'prelude'>): ActConsequence[] {
+    return [...event.prelude?.consequences ?? [], ...event.consequences ?? []].filter(c => c.handled === 'covered'
+      && !this.own.has(c.kind) && !c.witness.startsWith('note:'));
+  }
+  // The lines of an act's telling that tell its covered consequences, each made to carry what it tells, as the
+  // engine's own lines do: by the identity of what the line was made from (source: the act's words, a rule's, an
+  // observation's, an event of its record), which the consequence names as its witness (ToldWitness), never by its
+  // words. So a line that is the only word of a change is never held behind an arrival's sentences
+  // (SceneBudget.arriving), nor cut for room (ToldLines), and the telling's contract holds each consequence to a line
+  // drawn (test/support/told-contract).
+  static witnessed(event: CampaignEvent, lines: readonly ExchangeLine[]): ExchangeLine[] {
+    const owed = this.owed(event);
+    // A condition begun by using up a thing (a torch lit) is told by the line that names the thing, where one does.
+    const told = lines.map(l => lines.find(o => o !== l && !!l.used && o.names?.includes(l.used)) ?? l);
+    return lines.map(l => {
+      const mine = owed.filter(c => c.handled === 'covered' && lines.some((o, i) => told[i] === l
+        && o.source === ToldWitness.source(c.witness)));
+      const out = { ...l, ...mine.length ? { consequences: [...l.consequences ?? [], ...mine] } : {} };
+      // An event's identity is for this alone: no client reads it.
+      if (out.source?.startsWith('fight:')) { delete out.source; }
+      return out;
+    });
   }
   private static sentence(parts: readonly string[]): string {
     const text = parts.join('; ');

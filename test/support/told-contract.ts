@@ -2,7 +2,7 @@ import { Delta, ModuleWriter, type World } from 'kyr-lang';
 import { EventDelta } from '../../src/campaign/event-delta';
 import type { ActConsequence } from '../../src/campaign/act-consequences';
 import { ToldWitness } from '../../src/campaign/told-witness';
-import { WitnessedLines } from '../../src/presentation/witnessed-lines';
+import { ToldConsequences } from '../../src/presentation/told-consequences';
 import { ConsequencePolicy } from '../../src/campaign/consequence-policy';
 import type { Campaign, CampaignEvent } from '../../src/campaign/campaign';
 import type { Act, Screen } from '../../src/presentation/screen-types';
@@ -231,7 +231,7 @@ export class ToldContract {
     string[] {
     const all = [...event.prelude?.consequences ?? [], ...event.consequences ?? []];
     const carried = new Set(lines.flatMap(l => (l.consequences ?? []).map(o => JSON.stringify(o))));
-    const items = new Set(lines.flatMap(l => this.item(l))), owed = new Set(WitnessedLines.owed(event));
+    const items = new Set(lines.flatMap(l => this.item(l))), owed = new Set(ToldConsequences.owed(event));
     const page = new Set(event.combat.slice(0, event.combat.findLastIndex(e => e.type === 'end') + 1)
       .flatMap(e => ToldWitness.fight(e)));
     return all.flatMap(o => {

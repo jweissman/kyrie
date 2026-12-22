@@ -33,14 +33,14 @@ export class ToldBodies {
     switch (c.kind) {
       case 'level-ready': return `${this.you(party, c.who) ? 'you are' : `${c.name} is`} ${FieldUse.ready(c.level)}`;
       case 'level': return `${this.you(party, c.who) ? 'you reach' : `${c.name} reaches`} level ${c.level}`;
-      case 'health': return this.health(c, this.you(party, c.who));
+      case 'health': return this.round(c) ? undefined : this.health(c, this.you(party, c.who));
       case 'condition': return this.condition(c);
       default: return undefined;
     }
   }
   // Weariness and hunger are the company's, told with what lasts (LastingTold).
   private static condition(c: Condition): string | undefined {
-    if (LastingTold.lasts(c)) { return undefined; }
+    if (LastingTold.lasts(c.condition)) { return undefined; }
     // One gone with no end of its own did not run its course: a light put out as another was lit is not burnt down.
     const words = (c.gained ? undefined : CombatPresenter.told(c.condition, 'out'))
       ?? CombatPresenter.told(c.condition, c.gained ? 'begins' : 'ends'), who = c.name ?? c.who;
@@ -50,6 +50,13 @@ export class ToldBodies {
   private static said(c: Bodily, you: boolean): string {
     const verb = c.amount > 0 ? c.kind === 'mana' ? 'recover' : 'gain' : 'spend', n = Math.abs(c.amount);
     return `${you ? `you ${verb}` : `${c.name} ${verb}s`} ${n} ${c.kind}${c.amount < 0 ? ` (${c.left} left)` : ''}`;
+  }
+  // One lifted from nothing by no heal of the part's (a company taken, not killed: Mercy), told after what took them
+  // (ToldConsequences.lasting): "You come round, with 1 hit point (1 of 12)."
+  static round(c: Health): boolean { return c.amount > 0 && c.left === c.amount; }
+  static came(party: readonly string[], c: Health): string {
+    return `${this.you(party, c.who) ? 'You come' : `${c.name} comes`} round, with ${c.left} hit point${
+      c.left === 1 ? '' : 's'} (${c.left} of ${c.most}).`;
   }
   private static health(c: Health, you: boolean): string {
     const verb = c.amount > 0 ? 'recover' : 'lose', n = Math.abs(c.amount);

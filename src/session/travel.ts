@@ -10,7 +10,6 @@ import { ArrivalAttention, type Attention, type AttentionReason } from '../prese
 import { ActionFeedbackView } from '../presentation/action-feedback';
 import { SeenPerceptions } from './seen-perceptions';
 import { ToldConsequences } from '../presentation/told-consequences';
-import { LastingTold } from '../presentation/lasting-told';
 
 // A journey made: each leg as it was done (its command and what came of it), and why it stopped where it did.
 // passed: what came on a leg that asked nothing of the player and so did not stop it, in the words a stop would
@@ -128,16 +127,16 @@ export class Travel {
   // What a leg brought that its own telling does not tell (water gone round): for a telling of every leg's own.
   static found(leg: Journeyed['legs'][number]): string[] { return (leg.told ?? []).filter(b => !b.own).map(b => b.text); }
   // What a leg's own telling tells that it brought: what ran out on it, then the world's words said on it, then what
-  // the engine tells of it (a ration eaten, hunger or weariness come on, a condition gone: ToldConsequences,
-  // LastingTold), never an update of the log's. A journey told by its last leg alone had eaten two rations of three
+  // the engine tells of it (a ration eaten, hunger or weariness come on, a condition gone: ToldConsequences and its
+  // lasting), never an update of the log's. A journey told by its last leg alone had eaten two rations of three
   // without a word.
   private static brought(campaign: Campaign, event: CampaignEvent, to: string): { told?: Brought[] } {
     const at = this.named(campaign, to);
     const told = [...ActionFeedbackView.lapses(campaign, event)
       .map(text => ({ text, own: true as const, kept: true as const })),
       ...RuleWords.said(event).map(p => ({ text: p.text, own: true as const, ...at ? { at } : {} })),
-      ...[...ToldConsequences.of(campaign, event), ...LastingTold.lines(event, campaign.playerActor,
-        campaign.readout.partyIds.length === 1)].filter(l => !('update' in l && l.update))
+      ...[...ToldConsequences.of(campaign, event), ...ToldConsequences.lasting(campaign, event)]
+        .filter(l => !('update' in l && l.update))
         .map(l => ({ text: l.text, own: true as const, kept: true as const }))];
     return told.length ? { told } : {};
   }
