@@ -26,7 +26,7 @@ class Start {
       for (let i = 0; i < each; i++) { f(); }
       means.push((performance.now() - began) / each);
     }
-    return Math.min(...means);
+    return means.reduce((least, m) => Math.min(least, m));
   }
 }
 describe('the interpreter, headless', () => {
