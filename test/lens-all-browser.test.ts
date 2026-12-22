@@ -22,7 +22,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a lens, paged', () => {
   for (const [width, height] of [[1280, 800], [820, 1180]] as const) {
     it(`shows four at a time and pages round at ${width}×${height}`, async () => {
       const { page, driver } = await MonoBrowser.page(browser, { width, height }, { site, pointer: false,
-        query: '?world=a1' });
+        query: '?world=a1&origin=lost' });
       await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
       await page.click('[data-action="start"]'); await driver.settle();
       const pager = page.locator(LensPages.pager);

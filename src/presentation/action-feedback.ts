@@ -357,11 +357,12 @@ export class ActionFeedbackView {
     'lapsed' | 'way'> {
     return { ...this.lapsed(event, names), ...event.way?.length ? { way: [...event.way] } : {} };
   }
-  // What lasting conditions ran out (a light, a ward): by the event, and the condition's lifetime.
+  // What lasting conditions ran out (a light, a ward): by the event, and the condition's lifetime; and what the company
+  // lost once its fight was over (ToldWitness.after), which the fight's own page, closed at its end, does not tell.
   private static lapsed(event: CampaignEvent, names: Parameters<typeof CombatPresenter.format>[1]):
     { lapsed?: string[] } {
-    const lapsed = event.combat.filter(e => e.type === 'expire'
-      && Conditions.of(e.detail)?.lifetime === 'persistent')
+    const after = ToldWitness.after(event), lapsed = event.combat.filter(e => e.type === 'expire'
+      && (Conditions.of(e.detail)?.lifetime === 'persistent' || after.has(e)))
       .map(e => CombatPresenter.format(e, names)).filter(Boolean);
     return lapsed.length ? { lapsed } : {};
   }

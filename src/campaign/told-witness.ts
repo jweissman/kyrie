@@ -53,6 +53,13 @@ export class ToldWitness {
       default: return true;
     }
   }
+  // What of the record, after its last fight's end, a covered consequence names: the company's before the command and
+  // gone by it (a power's wisdom, run out as the spirits fell).
+  static after(part: Pick<CampaignEvent, 'combat' | 'consequences'>): Set<CombatEvent> {
+    const end = part.combat.findLastIndex(e => e.type === 'end');
+    const named = new Set((part.consequences ?? []).flatMap(c => c.handled === 'covered' ? [c.witness] : []));
+    return new Set(end < 0 ? [] : part.combat.slice(end + 1).filter(e => this.fight(e).some(w => named.has(w))));
+  }
   private static perceived(part: Told, kind: 'event' | 'observation', id: string): boolean {
     return [part, part.prelude].some(p => p?.perceptions?.some(x => x.kind === kind && x.id === id));
   }

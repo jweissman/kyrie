@@ -22,7 +22,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a lens', () => {
   afterAll(async () => { await browser?.close(); await rm(site, { recursive: true, force: true }); });
   it('lists only acts, each lens at a town\'s camp unfolded whole', async () => {
     const { page, driver } = await MonoBrowser.page(browser, { width: 1280, height: 800 }, { site, pointer: false,
-      query: '?world=a1' });
+      query: '?world=a1&origin=lost' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     await page.click('[data-action="start"]'); await driver.settle();
     await Rail.click(page, '.rail-mark.opens-go'); await driver.settle();

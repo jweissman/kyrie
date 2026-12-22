@@ -7,6 +7,7 @@ import { ToldWitness } from '../../src/campaign/told-witness';
 import { Played } from '../support/played';
 import { Travel } from '../../src/session/travel';
 import { Narrator } from '../../src/presentation/narrator';
+import { ActionFeedbackView } from '../../src/presentation/action-feedback';
 import { ToldLines } from '../../src/presentation/told-lines';
 import { Advancement } from '../../src/rules/advancement';
 import type { ActConsequence } from '../../src/campaign/act-consequences';
@@ -62,12 +63,12 @@ describe('a rest', () => {
   }, 20000);
 });
 
+const cellar = `
+  Place cellar "the cellar" is room at 0, 0.
+  Company party "You" of 1 at cellar.
+  Initially Assert unlit(cellar).
+  Goal false.`;
 describe('a light', () => {
-  const cellar = `
-    Place cellar "the cellar" is room at 0, 0.
-    Company party "You" of 1 at cellar.
-    Initially Assert unlit(cellar).
-    Goal false.`;
   const start = async () => {
     const t = await Tiny.start(cellar, { horizon: ['belongings', 'services'], party });
     const { of, flow } = await played(t, 'light_item(t__party_1__torch)');
@@ -96,6 +97,24 @@ describe('a light', () => {
     expect(of.filter(c => c.kind === 'condition')).toMatchObject([{ gained: false, handled: 'covered',
       witness: 'act:douse_light' }]);
     expect(flow.filter(l => /puts? the light out|is put out|gutters/.test(l))).toHaveLength(1);
+  }, 20000);
+});
+
+// A power's gift that ran out as the fight ended was told by no line (s0's prince's mage: Wenna Hale's wisdom, the
+// quality gate's told walk, 28 December): the fight's page closes at its end, and only a lasting condition's lapse was
+// told after it. One lost within the fight is the fight's page's.
+describe('what a companion loses once a fight is over', () => {
+  it('is told after it, and what is lost in it is not told again', async () => {
+    const t = await Tiny.start(cellar, { horizon: ['belongings', 'services'], party }), who = t.campaign.readout.partyIds[0]!;
+    const gone = { type: 'expire', turn: 2, actor: who, target: who, detail: 'wisdom' };
+    const end = { type: 'end', turn: 3, outcome: 'fighters', reason: 'elimination', beaten: [] };
+    const lost = { kind: 'condition', who, name: 'Tam', condition: 'wisdom', gained: false, handled: 'covered',
+      witness: `fight:expire:${who}:wisdom` };
+    const told = (combat: unknown[], consequences: unknown[] = [lost]) => ActionFeedbackView.lapses(t.campaign,
+      { action: 'attack', elapsed: 1, changes: [], result: 'success', combat, consequences } as unknown as CampaignEvent);
+    expect(told([end, gone])).toEqual(['The wisdom that came to Tam wears off, and leaves Tam as before.']);
+    expect(told([gone, end])).toEqual([]);
+    expect(told([end, gone], [])).toEqual([]);
   }, 20000);
 });
 

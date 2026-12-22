@@ -39,7 +39,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the conversation page, composed', (
   afterAll(async () => { await browser?.close(); await rm(site, { recursive: true, force: true }); });
   for (const [width, height] of [[1280, 800], [820, 1180], [390, 844]] as const) {
     it(`with a painting at ${width}`, async () => {
-      const { page, driver, errors } = await MonoBrowser.page(browser, { width, height }, { site, query: '?world=a1' });
+      const { page, driver, errors } = await MonoBrowser.page(browser, { width, height }, { site, query: '?world=a1&origin=lost' });
       // A scripted life, which meets the carter on the causeway (MonoBrowser.scripted: a life made at creation meets
       // what is drawn by who it is: since names-1219, the pedlar).
       await MonoBrowser.scripted(page, 'a1', 'kin'); await driver.settle();

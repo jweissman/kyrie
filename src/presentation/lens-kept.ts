@@ -34,9 +34,13 @@ export class LensKept {
   // A way's going, never an act done at it that moves no one: the things lens's "Draw out what is in the foot of the
   // stair" had stood for its way out, and the barrow's "To the cross-chamber" was on no row of it (s0's thief, the told
   // walk of 26 December).
+  // A way gone by at a hazard's risk is a going (risk: "To the cross-chamber — risk the magical rune", s0's prince's
+  // mage, whose people's lens had drawn nothing at all).
+  private static readonly going: ReadonlySet<string> = new Set(['go', 'risk']);
   private static way(a: { choice: string }, cands: ReadonlyMap<string, Candidate>): boolean {
     const c = cands.get(a.choice);
-    return !!c && this.ways.has(c.kind) && (!c.exit || c.choice === c.exit || c.kind === 'travel' || c.does === 'go');
+    return !!c && this.ways.has(c.kind) && (!c.exit || c.choice === c.exit || c.kind === 'travel'
+      || this.going.has(c.does ?? ''));
   }
   private static keeps(a: Promoted, c: Candidate | undefined): boolean {
     return !!a.continues || a.tier === 0 || this.continuing.includes(a.why) || a.why === 'own' || !!c?.pointed

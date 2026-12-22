@@ -36,7 +36,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('talk, from the resting scene', () =
   // earned: the lenses taken up as a find earns them (OR-1245: there are none on the rail until then, the one menu
   // alone), for the ways that go through them.
   const begun = async (width: number, height: number, touch: boolean, earned = false) => {
-    const opened = await MonoBrowser.page(browser, { width, height }, { site, pointer: touch, query: '?world=a1' });
+    const opened = await MonoBrowser.page(browser, { width, height }, { site, pointer: touch, query: '?world=a1&origin=lost' });
     await opened.page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     await opened.page.click('[data-action="start"]'); await opened.driver.settle();
     if (earned) { await Rail.earn(opened.page); }

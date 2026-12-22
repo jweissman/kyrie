@@ -70,7 +70,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a press\'s words in their own place
   afterAll(async () => { await browser?.close(); if (built) { await rm(site, { recursive: true, force: true }); } });
 
   it('painted: the telling held, nothing cut, no row moved; the talk opens with its speaker\'s name in view', async () => {
-    const { page, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 }, { site, query: '?world=a1' });
+    const { page, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 }, { site, query: '?world=a1&origin=lost' });
     // A scripted life, which meets the wagoner on the causeway (MonoBrowser.scripted): a1's default life made at
     // creation meets what is drawn by who it is (Origins.meeting), and since names-1219 the boy it had talked to was
     // not there (OR-8773).
@@ -102,7 +102,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a press\'s words in their own place
 
   it('the Spectrum: the lines\' place held, the box and every row where they stood', async () => {
     const { page, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 },
-      { site, query: '?world=a1&render=spectrum' });
+      { site, query: '?world=a1&origin=lost&render=spectrum' });
     await page.waitForSelector('.zx [data-row="begin"]', { timeout: 120000 });
     // The life begun as quickly as the pages allow (New Game, then each page's way on), to the first scene.
     for (let i = 0; i < 24 && await page.locator('.zx').first().getAttribute('data-template') !== 'scene'; i++) {

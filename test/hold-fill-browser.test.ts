@@ -48,7 +48,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a finger on a row', () => {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
     const page = await context.newPage(), errors: string[] = [];
     page.on('pageerror', e => errors.push(String(e)));
-    await page.goto(`file://${join(site, 'mono.html')}?world=a1&render=painted`);
+    await page.goto(`file://${join(site, 'mono.html')}?world=a1&origin=lost&render=painted`);
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     // How one presents, the first step asked (the steps in the order of their weight, Presses.weight: d39fec89d), is
     // not held: a tap takes it.
@@ -84,7 +84,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a finger on a row', () => {
   }, 300000);
 
   it('keeps every row mark one height, at rest, under the hand and pressed', async () => {
-    const { page, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 }, { site, query: '?world=a1' });
+    const { page, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 }, { site, query: '?world=a1&origin=lost' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     await page.waitForTimeout(400);
     const rest = await Fill.marks(page);

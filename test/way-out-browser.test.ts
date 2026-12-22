@@ -59,7 +59,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the way out of play', () => {
   for (const render of ['painted', 'spectrum'] as const) {
     for (const size of [{ width: 1366, height: 650 }, { width: 390, height: 844 }]) {
       it(`is reached by Escape and its mark, and begins a new life with no reload, ${render} at ${size.width}`, async () => {
-        const { page, errors } = await MonoBrowser.page(browser, size, { site, query: `?world=a1&origin=kin&render=${render}` });
+        const { page, errors } = await MonoBrowser.page(browser, size, { site, query: `?world=a1&origin=wanderer&render=${render}` });
         page.setDefaultTimeout(60000);
         await WayOut.begun(page, render === 'spectrum');
         // A mark of this page's life: gone if the page is ever loaded again.
@@ -68,8 +68,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the way out of play', () => {
         expect(await WayOut.escape(page)).toBeLessThanOrEqual(2);
         await page.keyboard.press('Escape');
         await page.waitForSelector(WayOut.play);
-        // From a conversation: within two. A talk's row by its act (#talk), whatever its words: drawn as its intent it
-        // reads "Pay the robbers three coin" where the pedlar is met (a1's kin, since names-1219's re-roll).
+        // From a conversation: within two. A talk's row by its act (#talk), whatever its words, of a life met by
+        // someone plainly talked to: a kin's first row does the boy's led word at one press, and opens no talk.
         await page.locator('[data-choice$="#talk"]:visible, .zx [data-row$="#talk"]').first().click();
         await page.waitForFunction(() => (window as unknown as { kyrieMono: { inspect: () => { mode: string } } })
           .kyrieMono.inspect().mode === 'talk');

@@ -132,9 +132,14 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the sky holds its focus, where it s
     await a.row.hover(); await page.waitForTimeout(600);
     await b.row.hover(); await page.waitForTimeout(300);
     await c.row.hover();
-    // From wherever the drift to the second had got to, the third comes straight to its anchor: never farther from it
-    // than the frame before (the old lens, eased by the stylesheet from where the swing had put it, went out and back).
-    const frames = await Sky.frames(page, c.id, SkyDrift.ms + 600), [cx0, cy0] = (await Sky.anchor(page))!;
+    // From wherever the drift to the second had got to, the third comes straight to where it rests: never farther from
+    // it than the frame before (the old lens, eased by the stylesheet from where the swing had put it, went out and
+    // back). Its hit circle's own rest, not the anchor: what is drawn of the sign is centred there (Sky.drawn), which
+    // leaves the circle's middle some pixels off, so that measured to the anchor a straight way passes by it.
+    const frames = await Sky.frames(page, c.id, SkyDrift.ms + 600), rest = frames.at(-1)!.box;
+    const cx0 = rest.x + rest.width / 2, cy0 = rest.y + rest.height / 2;
+    const [ax0, ay0] = (await Sky.anchor(page))!, [dx0, dy0] = await Sky.drawn(page, c.id);
+    expect([Math.abs(dx0 - ax0) <= 4, Math.abs(dy0 - ay0) <= 4]).toEqual([true, true]);
     const far = frames.filter(f => f.zoom === c.id)
       .map(f => Math.hypot(f.box.x + f.box.width / 2 - cx0, f.box.y + f.box.height / 2 - cy0));
     const back = far.findIndex((d, i) => i > 0 && d > far[i - 1]! + 1);

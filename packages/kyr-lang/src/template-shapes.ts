@@ -1,4 +1,5 @@
 import type { Module } from './module';
+import type { StagingSpec } from './stagings';
 import type { Field } from './module-made';
 import { DeclarationParses, type Parts } from './declaration-parses';
 import { ModuleParser } from './module-parser';
@@ -28,7 +29,7 @@ export class TemplateShapes {
   private static readonly mark = /qz(\d+)zq/g;
   private static readonly numbered = /90909(\d{4})/g;
   private static readonly base = 909090000;
-  private static readonly key = '\u0001template shapes 7\u0000';
+  private static readonly key = '\u0001template shapes 8\u0000';
   // Of each holed text, its declarations, by their lines; null where its lines are not each a declaration's own.
   static readonly known = new Map<string, Held[] | null>();
   static readonly most = 20000;
@@ -184,7 +185,7 @@ export class TemplateShapes {
     if (!held) { return null; }
     const fields = this.fields(split.head, split.chunks.map(c => c.text));
     held.forEach((h, i) => {
-      const f = fields[i];
+      const f = this.unplaced(fields[i]);
       if (f && !this.together.has(f.field) && !this.spanned(f)) {
         h.field = { field: f.field, value: f.value };
       } else if (f) { h.together = true; }
@@ -214,6 +215,14 @@ export class TemplateShapes {
   }
   // A declaration that keeps where it was written (a riddle's span, for its semantic record) is read where it is: its
   // holed reading would keep the line and column of the template's text.
+  // But a staging's (its line, and each name it binds where it was written: optional, for a line an author wrote): a
+  // template's line is no line of the country's, so it is filled without them, its place and roles in its own fields.
+  private static unplaced(f: Field | undefined): Field | undefined {
+    if (f?.field !== 'stage') { return f; }
+    const value = { ...f.value as object } as Partial<StagingSpec>;
+    delete value.span; delete value.written;
+    return { field: 'stage', value };
+  }
   private static spanned(f: Field): boolean { return /"span":\{"line":/.test(JSON.stringify(f.value)); }
   // The declarations' fields, each by its own holed text with its holes numbered from the first (canon): kept in the
   // process and with the parses, so that a section unknown whole reads only the declarations no section had (a
