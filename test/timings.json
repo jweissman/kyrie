@@ -2018,6 +2018,7 @@
     "test/small/rest-unfed.test.ts": 875,
     "test/small/rest-within-reach.test.ts": 1215,
     "test/small/reticle-circle.test.ts": 5,
+    "test/small/reworded.test.ts": 4300,
     "test/small/riddle-lowered.test.ts": 4072,
     "test/small/road-fight-told.test.ts": 2441,
     "test/small/road-fortune.test.ts": 1868,
@@ -2646,7 +2647,6 @@
     "test/first-town-grounds.test.ts": 144886,
     "test/focus-parity.test.ts": 22125,
     "data/adventures/gosses-company/specs": 5611,
-    "test/small/health-tracks.test.ts": 900,
-    "test/small/reworded.test.ts": 4300
+    "test/small/health-tracks.test.ts": 900
   }
 }

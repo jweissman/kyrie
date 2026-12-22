@@ -48,7 +48,7 @@ export class AwaitedStagings {
     }
   }
   private static found({ bundle }: BundleRequest, source: BundleSource): string {
-    return bundle.startsWith('/') ? bundle : source.resolve(bundle);
+    return source.resolve(bundle);
   }
   // What the company sees of it where it stands, seen and learned by the command that brought it in, as it would have
   // been had it been there when the company came.
