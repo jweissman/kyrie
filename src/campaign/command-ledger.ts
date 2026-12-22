@@ -1,5 +1,8 @@
 import type { CampaignEvent } from './campaign-types';
 
+// A part of a command: the command's ordinal, counted from none, and which of its parts (its act 0, then each fight
+// that fell on the company after it): what its receipt is known by (CommandResolution.id).
+export interface CommandPart { command: number; index: number }
 // What has been done, counted: each command's parts in order (its act, then each fight that fell on the company after
 // it), how many parts were each act's (by the key its draws are made with: RandomStreams.action), and how many
 // commands. The next draw of an act reads its count (RandomStreams.command) and the next receipt its command's
@@ -16,8 +19,11 @@ export class CommandLedger {
     return ledger;
   }
   get length(): number { return this.parts.length; }
-  // The commands done: the next one's ordinal, counted from none.
-  get commands(): number { return this.acts; }
+  // The part to be done next: a new command's act, or a fight after the last command's.
+  next(act: boolean): CommandPart {
+    if (act) { return { command: this.acts, index: 0 }; }
+    return { command: this.acts - 1, index: this.parts.length - this.parts.findLastIndex(p => p.act) };
+  }
   // How many parts done were this act's.
   times(key: string): number { return this.counts.get(key) ?? 0; }
   // A part done: its act's key, and whether it is its command's act or a fight after it.

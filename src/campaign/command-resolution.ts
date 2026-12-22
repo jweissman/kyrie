@@ -1,3 +1,4 @@
+import type { CommandPart } from './command-ledger';
 import type { CampaignActor } from './definition';
 import type { Creature } from '../creature';
 import type { CombatEvent } from '../model';
@@ -36,14 +37,14 @@ export class CommandResolutions {
   static world(before: World, after: World): Change[] { return structuredClone(after.changesSince(before)); }
   static receipt(action: Operator, before: { creatures: readonly Creature[]; world: World; elapsed: number },
     after: { creatures: readonly Creature[]; world: World; elapsed: number },
-    result: { events: CombatEvent[]; success: boolean; sequence: number }): CommandResolution {
-    const { events, success, sequence } = result;
+    result: { events: CombatEvent[]; success: boolean; part: CommandPart }): CommandResolution {
+    const { events, success, part } = result;
     const interrupted = events.some(e => e.type === 'end' && e.outcome === 'escaped')
       || (!success && ['recover', 'rough'].includes(action.resolve?.name ?? '')
         && !events.some(e => e.type === 'death'));
     const effectSource = action.resolve?.name !== 'combat'
       ? events.find(e => e.type === 'action')?.source?.id : undefined;
-    return { version: 1, id: `command:${sequence}`, ...(action.actor ? { actor: action.actor } : {}),
+    return { version: 1, id: `command:${part.command}:${part.index}`, ...(action.actor ? { actor: action.actor } : {}),
       source: effectSource ?? action.bindings?.trap ?? action.actor ?? action.id,
       bindings: structuredClone(action.bindings ?? {}),
       elapsed: { start: before.elapsed, end: after.elapsed },
