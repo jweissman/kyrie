@@ -51,7 +51,7 @@ const cases: Case[] = [
       'Lay Bascom’s netting across the booked gangway',
       'Keep Captain Dorr’s press-gang off the quay road']],
   ['the-long-man', 'the-long-man', 'longman', 'rest', 'road_end', 'noticedCart(dunnet)',
-    'dc77bb2af52bc535', [
+    'c1879be764f17368', [
       'Lift the stone bowl in the keeper’s niche',
       'Offer the old coin as the mill-keeper’s water mark',
       'Show the company’s place on the Ash board',
@@ -59,7 +59,7 @@ const cases: Case[] = [
       'Take Dunnet’s marked cart-way past the sluice',
       'Stop Surveyor Stour at the water-measure']],
   ['thrume', 'thrume', 'thrume', 'lantern_back', 'salt_road', 'holding(actor, hush_stone)',
-    '8ee49f6175d19eff', [
+    '0c27cdefe6d0105e', [
       'Lift the board at the end of the salt seam',
       'Offer the blank coin as the price of an empty bed',
       'Show the company’s place on the Ash board',
@@ -187,6 +187,9 @@ async function digest(c: Case): Promise<string> {
 // the-dorothea's, the-long-man's, thrume's and wrongboat's moved by their checks' labels alone ("· Dori tries it ·"),
 // compared path by path against the commit before: with the maker's words withheld each path is the same, but for
 // skerrow's sergeant, whose "Attack" now stands before his three words, the same rows as a set.
+// Re-pinned 28 December (the SRD's spells), each compared path by path against main: thrume's moved by the prayers Dori
+// is dealt alone (Protection from Good where Heat Drain was); the-long-man's by its lost fight's blows alone, a prayer
+// that harms the undead no longer counted for that against living men (Tactics.score, Targeting.eligible).
 describe('the Ash\'s count, staged in thirteen ways in, plays as it did', () => {
   for (const c of cases) {
     it(`${c[0]}: every way through its count, as the player has it, as before`, async () => {

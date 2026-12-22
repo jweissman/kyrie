@@ -39,6 +39,15 @@ describe('a spell that fells, over a blow that might miss', () => {
     expect(Tactics.score(state, cast)).toBeGreaterThan(Tactics.score(state, splash));
     expect(Tactics.choose(state, [splash, cast]).ability).toBe('siphon_life');
   });
+  // Its three effects are for three bands of Hit Dice, and one alone can touch a rat: all three were counted, and she
+  // opened with it for the worse (181 of 400 such fights won, where Coldsnap won 246).
+  it('counts of a spell only what could touch the one it is aimed at', () => {
+    const b = new Battle({ id: 'rats', combatants: [Rats.mage(), ...Rats.rats()], abilities: Content.abilities }, 'rats');
+    const state = { ...b.state, actor: 'mage' };
+    const spray = { actor: 'mage', ability: 'color_spray', target: 'r1' };
+    const cast = { actor: 'mage', ability: 'siphon_life', target: 'r1' };
+    expect(Tactics.score(state, cast)).toBeGreaterThan(Tactics.score(state, spray));
+  });
   it('keeps the slot against a foe the spell would only scratch', () => {
     const b = new Battle({ id: 'big', combatants: [Rats.mage(), ...Rats.rats(30)], abilities: Content.abilities }, 'big');
     const state = { ...b.state, actor: 'mage' };
