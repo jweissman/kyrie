@@ -477,8 +477,8 @@ Feature: Start-up and loading
       (the quality gate's startRatio on CI, 1363 at the open) and the next target set from it. Exit condition 3 reads
       this row
     Status: closed (28 Dec) by its amended terms: what the one hex does not need is held back or comes in when it is come
-      to, and the start's fall is measured on CI (startRatio 699, 704 and 718 over three runs, 1363 at the open; the
-      baseline 718 now). The next target, a kept country's first frame under 1 s from 1.46, is OR-10491's. (8 Dec, kept-1214:
+      to, and the start's fall is measured on CI (startRatio 665 to 724 over seven runs, mean 704, 1363 at the open; the
+      baseline 750 now, above what the same code reads from one run to the next). The next target, a kept country's first frame under 1 s from 1.46, is OR-10491's. (8 Dec, kept-1214:
       where it stands by stage, start-stages --countries, three runs a side, p50, main and the branch alternated at load 4.9-5.2: to the first frame 2411/2452 -> 1941/1929 ms). Done: the drawing kept
       beside the country (asking where it begins 156-161 -> 6-7); its kits' placing kept beside it (RegionHeld, the
       ledger made again in one pass: placed 249 -> 42-45); the country checked as it is kept, and who comes checked for
