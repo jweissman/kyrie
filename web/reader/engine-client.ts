@@ -44,7 +44,29 @@ export class EngineClient {
   private static drawn(then: () => void) {
     requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(then, 0)));
   }
+  // What is asked while a start whose first frame is already drawn is still being answered (see start): held, in order.
+  private held?: (() => void)[];
+  // A start asked behind a first frame already drawn (KeptStart, OR-10400): its own requests go to the engine now, and
+  // whatever else the page asks until it is answered is held and asked after it, in the order it was asked, so that a
+  // press on that frame is the engine's to answer, never dropped. A start asked meanwhile waits its turn too.
+  start<T>(asking: (ask: <A>(request: Request) => Promise<A>) => Promise<T>): Promise<T> {
+    if (this.held) { return new Promise((resolve, reject) => {
+      this.held!.push(() => { this.start(asking).then(resolve, reject); });
+    }); }
+    this.held = [];
+    return asking(r => this.send(r)).finally(() => {
+      const held = this.held ?? [];
+      this.held = undefined;
+      held.forEach(go => { go(); });
+    });
+  }
   request<T>(request: Request): Promise<T> {
+    if (!this.held) { return this.send(request); }
+    return new Promise((resolve, reject) => {
+      this.held!.push(() => { this.request<T>(request).then(resolve, reject); });
+    });
+  }
+  private send<T>(request: Request): Promise<T> {
     const id = ++this.serial;
     return new Promise<T>((resolve, reject) => {
       this.waiting.set(id, { resolve: resolve as (value: unknown) => void, reject, sent: EngineClient.now(),

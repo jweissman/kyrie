@@ -5,6 +5,7 @@ import type { Request, Setting } from '../../src/creation/protocol';
 import { FreshSeeds } from '../../src/world/fresh-seeds';
 import { FirstChoice } from '../../src/creation/first-choice';
 import { EngineAhead } from './engine-ahead';
+import { FirstKept } from './first-kept';
 import { Origins } from '../../src/world/origins';
 import { StockOpenings } from '../../src/world/stock-openings';
 import { Scenarios } from '../scenarios';
@@ -55,9 +56,8 @@ export class EngineForesight {
   private revision = 0;
   private async fresh(people?: string): Promise<string> {
     const revision = this.revision;
-    const pool = people ? [] : await EngineAhead.seeds(), at = new Uint32Array(1);
-    crypto.getRandomValues(at);
-    const seed = pool.length ? pool[at[0]! % pool.length]! : FreshSeeds.seed(FirstChoice.seed, people);
+    const seed = (people ? undefined : FirstKept.seed(await EngineAhead.seeds()))
+      ?? FreshSeeds.seed(FirstChoice.seed, people);
     if (revision === this.revision) { this.ahead(seed); }
     return seed;
   }

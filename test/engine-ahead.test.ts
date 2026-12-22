@@ -4,7 +4,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { StockOpenings } from '../src/world/stock-openings';
 import { Scenarios } from '../web/scenarios';
-import { EngineAhead, type AheadIndex } from '../web/engine/engine-ahead';
+import { EngineAhead } from '../web/engine/engine-ahead';
+import type { AheadIndex } from '../web/engine/first-kept';
 
 // The page's New Game from a world made ahead (EngineAhead, OR-2711): a seed of the site's pool made as the site's
 // build makes it (scripts/site-snapshots.ts), then Set out now through the page's engine host, once drawing its world

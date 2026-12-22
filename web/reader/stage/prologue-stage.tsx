@@ -39,7 +39,7 @@ export class PrologueStage {
     // screen that input is wanted; nothing goes on by itself, nor at a touch anywhere); a meeting is answered.
     const credit = view && Likeness.credits[view];
     // Its first page's way on, already seen waiting while the world was made (LoadingPage.Waiting), stands as it was.
-    const waited = PrologueStage.waited && page.kind === 'beat' && page.at === 0 ? ' waited' : '';
+    const waited = PrologueStage.stood(page) ? ' waited' : '';
     return <PageFrame.View kind="opening" body="prologue-body"
       className={`prologue-page page-${page.kind}${page.kind === 'beat' && !page.last ? '' : ' last'}${waited}`}
       attrs={{ 'data-beat': page.kind === 'beat' ? String(page.at) : page.kind, 'aria-label': 'The opening' }}
@@ -86,7 +86,7 @@ export class PrologueStage {
   // world was made, has been).
   static read(app: ReaderApp): boolean {
     const page = PrologueStage.asked(app)?.page;
-    if (PrologueStage.waited && page?.kind === 'beat' && page.at === 0) { return true; }
+    if (PrologueStage.stood(page)) { return performance.now() - PrologueStage.since >= PrologueStage.instant; }
     return performance.now() - PrologueStage.shown.at >= PrologueStage.held();
   }
   static page(app: ReaderApp): OpeningPage { return PrologueStage.asked(app)!.page; }
@@ -140,12 +140,21 @@ export class PrologueStage {
   static readonly hold = 1400;
   // Whether the opening's first page was shown waiting while the world was made, its row seen (LoadingPage.Waiting).
   static waited = false;
+  // Or drawn at the press that set out, from a first frame kept (KeptStart, OR-10400): its words and its way on stand
+  // together at once, as they do when the page has waited, and a press on it is taken as soon as it cannot be the
+  // press that set out, made twice. since: when it was drawn so.
+  private static since = 0;
+  static standing(): void { PrologueStage.waited = true; PrologueStage.since = performance.now(); }
+  private static stood(page?: OpeningPage): boolean {
+    return PrologueStage.waited && page?.kind === 'beat' && page.at === 0;
+  }
   static readonly instant = 300;
   // The next page, the engine's (its row's command); after the last, the place. A meeting is answered, not passed by a
   // touch (Esc still goes on).
   static next(app: ReaderApp) {
     const s = app.state, asked = PrologueStage.asked(app), page = asked?.page;
-    if (!asked || performance.now() - (s.beat ?? 0) < PrologueStage.held() || !PrologueStage.read(app)
+    const held = PrologueStage.stood(page) ? 0 : PrologueStage.held();
+    if (!asked || performance.now() - (s.beat ?? 0) < held || !PrologueStage.read(app)
       || page?.kind === 'meeting' || s.pending) {
       return;
     }

@@ -1,11 +1,15 @@
 {
- "about": "The ratchet of test/world-in-the-page-browser (OR-1138, OR-23): Play to the first frame of play in the built page, served, the median of four runs, in ms, by case (ahead: a world made ahead; drawn: a world drawn in the page, the parses every world asks taken from the site). A median may pass its baseline by half again. Lowered by hand from a run's log (its IN THE PAGE line) when a number falls; never raised to pass. CI's apart from a machine's; null where none is kept yet.",
+ "about": "The ratchet of test/world-in-the-page-browser (OR-1138, OR-23): Play to the first frame of play in the built page, served, the median of four runs, in ms, by case (ahead: a world made ahead, its first frame kept by the site and drawn while the worker begins, OR-10400, from CI run 50969574770; unkept: the same world with no first frame kept, the engine waited for, which was `ahead` until then and keeps its number; drawn: a world drawn in the page, the parses every world asks taken from the site); and answered: Play to the first press on ahead's frame, made at once, answered by the engine and drawn. A median may pass its baseline by half again. Lowered by hand from a run's log (its IN THE PAGE line) when a number falls; never raised to pass. CI's apart from a machine's; null where none is kept yet.",
  "ci": {
-  "ahead": 1233,
-  "drawn": 6784
+  "ahead": 179,
+  "unkept": 1233,
+  "drawn": 6784,
+  "answered": 2877
  },
  "local": {
   "ahead": 1230,
-  "drawn": 8430
+  "unkept": 1230,
+  "drawn": 8430,
+  "answered": null
  }
 }

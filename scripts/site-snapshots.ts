@@ -15,7 +15,9 @@ import { StartSnapshots } from '../src/session/start-snapshots';
 import { StockOpenings } from '../src/world/stock-openings';
 import { FreshSeeds } from '../src/world/fresh-seeds';
 import { Creation } from '../web/engine/creation';
-import { EngineAhead, type AheadIndex } from '../web/engine/engine-ahead';
+import { EngineAhead } from '../web/engine/engine-ahead';
+import { EngineHost } from '../web/engine/engine-host';
+import { FirstKept, type AheadIndex, type FirstAsk } from '../web/engine/first-kept';
 import { EngineCreation } from '../web/engine/engine-creation';
 import { EngineStarts } from '../web/engine/engine-starts';
 import type { CountryStore } from '../src/campaign/country-cache';
@@ -74,6 +76,21 @@ export class SiteSnapshots {
     return { setting: settingKey, starts: [key], ...countries.length ? { countries } : {},
       ...id && told ? { opening: { id, told } } : {} };
   }
+  // The engine's own answers to Set out now on a seed made ahead, in this process: its start taken up as the page's
+  // worker takes it, and its first frame told, for a page that tells its opening apart and one that does not; the keys
+  // they are kept by (FirstKept).
+  static async told(seed: string, dir: string): Promise<Record<'apart' | 'plain', string>> {
+    const store = StartSnapshotFiles.plain(dir, StartSnapshotFiles.hash(process.cwd()));
+    EngineAhead.store = store; EngineStarts.countryStore = store; EngineHost.keeps = false;
+    const apart = await this.first({ seed, apart: true }, store);
+    return { apart, plain: await this.first({ seed, apart: false }, store) };
+  }
+  private static async first(of: FirstAsk, store: StartSnapshotFiles): Promise<string> {
+    const host = new EngineHost(() => undefined), key = StartSnapshots.key(['first', of], store.content);
+    await store.write(key, FirstKept.written(of, await FirstKept.asked(of, r => host.handle(r))));
+    await host.letGo();
+    return key;
+  }
   // The store, each key written to it kept in the order written: what the index names for the worker to fetch.
   private static recorded(store: StartSnapshotFiles, keys: string[]): CountryStore {
     return { content: store.content, read: store.read.bind(store), readNow: store.readNow.bind(store),
@@ -90,6 +107,7 @@ export class SiteSnapshots {
       console.log(JSON.stringify(await this.made(args[2]!, dir, args[3], args[1] === 'census') ?? null));
       return 0;
     }
+    if (args[1] === 'told') { console.log(JSON.stringify(await this.told(args[2]!, dir))); return 0; }
     const i = args.indexOf('--seeds'), seeds = i >= 0 ? args[i + 1]!.split(',') : this.seeds();
     const index: AheadIndex = { content: StartSnapshotFiles.hash(process.cwd()), seeds: {} };
     mkdirSync(dir, { recursive: true });
@@ -105,7 +123,18 @@ export class SiteSnapshots {
       console.log(`made ahead ${seed} in ${Math.round(performance.now() - t)} ms`);
     }
     index.parses = await this.pack(parsed, StartSnapshotFiles.plain(dir, index.content));
-    writeFileSync(join(dir, `${EngineAhead.indexKey}.json`), JSON.stringify(index));
+    // Written first without the first frames, which are told from the starts it names; then with them.
+    const at = join(dir, `${EngineAhead.indexKey}.json`);
+    writeFileSync(at, JSON.stringify(index));
+    for (const seed of seeds) {
+      const t = performance.now();
+      const r = Bun.spawnSync(['bun', import.meta.path, dir, 'told', seed], { stderr: 'inherit' });
+      if (r.exitCode) { return r.exitCode; }
+      index.seeds[seed]!.first = JSON.parse(r.stdout.toString().trim().split('\n').at(-1)!) as
+        Record<'apart' | 'plain', string>;
+      console.log(`its first frame told ${seed} in ${Math.round(performance.now() - t)} ms`);
+    }
+    writeFileSync(at, JSON.stringify(index));
     return 0;
   }
   // The parses two or more of the processes made alike (each by its key's hash, as ParsePack asks), kept beside the

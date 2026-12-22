@@ -8,7 +8,7 @@ import { Runner } from '../../src/cli/runner';
 import { StartSnapshotFiles } from '../../src/cli/start-snapshot-files';
 import { AsMeant } from '../../test/support/as-meant';
 import { GoldenWalk } from '../../test/support/golden-walk';
-import type { AheadIndex } from '../../web/engine/engine-ahead';
+import type { AheadIndex } from '../../web/engine/first-kept';
 import { EngineAhead } from '../../web/engine/engine-ahead';
 import { EngineTakeUp } from '../../web/engine/engine-take-up';
 import { ParsePack } from '../../web/engine/parse-pack';

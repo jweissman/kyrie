@@ -191,3 +191,38 @@ calling in each fresh browser context. The final Set out press reached play in
 four runs took 10089, 8827, 8680 and 8781 ms respectively. Each page answered
 again after its first frame. The custom life still takes over three seconds
 from the final press. The default immediate start and iPad were outside this run.
+
+## The first frame kept (start-1228, 28 December, OR-10400)
+
+The site keeps, beside each start made ahead, the engine's answers to Set out now: the country, the life, and the first
+frame with its opening apart or not (FirstKept). The page names the seed from the site's index, fetches its answers
+while the title is up, and draws them at the press. The worker is asked the same three questions behind them
+(EngineClient.start), and what the page asks meanwhile goes after them. The engine's frame then comes and is compared
+whole but for its timing; the page keeps what it has drawn, or draws the engine's should they differ.
+
+test/world-in-the-page-browser, four fresh contexts a case, the two ways on one runner within each run (medians in ms):
+
+| From Play | 50968350840 kept | without | 50969574770 kept | without | 50971203141 kept | without |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| The first frame drawn | 122 | 1308 | 179 | 1943 | 145 | 1349 |
+| A press made at once, answered | 1907 | 2071 | 2877 | 3190 | 2300 | 2180 |
+| The worker's first answer | 203 | 195 | 306 | 378 | 246 | 210 |
+| The country answered | 452 | 509 | 689 | 708 | 468 | 516 |
+| The life answered | 480 | 546 | 733 | 757 | 496 | 546 |
+| The set-out answered | 1079 | 1209 | 1580 | 1767 | 1243 | 1264 |
+| of it in the worker | 591 | 671 | 852 | 971 | 723 | 697 |
+| The opening's first words | 38 | 492 | 51 | 791 | 57 | 589 |
+| The opening gone on from | 1678 | 1737 | 2477 | 2600 | 1963 | 2051 |
+
+The frame comes 1.2 to 1.8 s sooner. The press is answered no sooner than before within the noise: it is the engine's to
+answer, and about a second of its wait comes after the set-out is answered (OR-7110). In the first run the opening's
+way on was still held for its reading time; from the second it stands with its words and is taken at once.
+
+Sheets from run 50969574770 at 1280x800 and 390x844, painted and Spectrum, less motion asked for: the frame drawn with
+the engine's script held back six seconds, the same once the engine had begun, and the way without a kept frame are the
+same pixels in all eight pairs. A press held dims its row on the painted page and shows nothing on the Spectrum
+(OR-10401).
+
+A world drawn in the page, run 50971203141: 9442 ms, of it 5574 in the set-out (texts waited for 2988, people placed
+2245, the first screen 240, the telling 104), after the country's reply at 1202 and the life's at 3798. The texts' reading
+and the people's placing are its two largest levers.

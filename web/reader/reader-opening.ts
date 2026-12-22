@@ -1,5 +1,7 @@
 import { Failure } from './failure';
 import { WorldVault } from './world-vault';
+import { KeptStart } from './kept-start';
+import { FirstKept, type FirstAnswers } from '../engine/first-kept';
 import type { Catalog, CompanyView, Frame, Member, Request, Setting } from '../../src/creation/protocol';
 import type { ReaderApp } from './reader-app';
 import { CreationRules } from '../../src/creation/creation-rules';
@@ -11,6 +13,7 @@ import { ReaderStore, type SavedGame } from './reader-store';
 import { WorldStage } from './stage/world-stage';
 import { Scenery } from '../../src/ui/scenery';
 import { Shell } from './shell';
+import { PrologueStage } from './stage/prologue-stage';
 import type { CreationEdgeAct } from '../../src/creation/creation-pages';
 
 // Where a resume that fails goes: back to a phase, or on to what the caller does (Play: a new game, see played).
@@ -20,6 +23,8 @@ export class ReaderOpening {
   constructor(private readonly app: ReaderApp) {}
   async boot() {
     const app = this.app, query = app.props.query;
+    // Where a new life may be the first thing chosen, its first frame is fetched while the engine begins (KeptStart).
+    if (!FirstChoice.continues(this.kept()) && this.unasked()) { KeptStart.ready(this.apart()); }
     try {
       const catalog = await app.engine.request<Catalog>({ kind: 'catalog' });
       app.setState({ catalog });
@@ -384,9 +389,11 @@ export class ReaderOpening {
   private ahead(seed: string) { return this.app.engine.request({ kind: 'ahead', seed }).catch(() => undefined); }
   // A new life's seed, the engine's (FreshSeeds): a world whose first town is the reference game's.
   // A people asked in the address (?people=lizardfolk: a quick way in for testing a people) begins at its home.
-  private fresh(): Promise<string> {
+  // One the site made ahead, where it did, named without waiting on the engine's worker (KeptStart).
+  private async fresh(): Promise<string> {
     const people = new URLSearchParams(globalThis.location?.search ?? '').get('people');
-    return this.app.engine.request<string>({ kind: 'seed', ...people ? { people } : {} });
+    const ahead = people ? undefined : await KeptStart.seed();
+    return ahead ?? this.app.engine.request<string>({ kind: 'seed', ...people ? { people } : {} });
   }
   // How the new game begins, as chosen (see FirstChoice): a life built step by step in the country drawn for it, or
   // set out at once.
@@ -405,6 +412,8 @@ export class ReaderOpening {
   private async now(seed: string) {
     const app = this.app;
     app.setState({ phase: 'loading', stage: 'Setting out', error: '', leaving: true, approach: undefined });
+    const first = this.unasked() ? await KeptStart.first(seed, this.apart()) : undefined;
+    if (first) { await this.told(seed, first); return; }
     try {
       const setting = await app.engine.request<Setting>({ kind: 'world', seed, ...this.stock() });
       const creation = await app.engine.request<CreationState>({ kind: 'creation' });
@@ -414,6 +423,32 @@ export class ReaderOpening {
     } catch (error) { this.fail(error, 'title'); return; }
     await this.enter(app.engine.request<Frame>({ kind: 'set-out', rolled: true, apart: this.apart(), ...this.stock() }),
       'title', true);
+  }
+  // Whether the address asks nothing of a new life that a first frame kept was not told for.
+  private unasked(): boolean {
+    return !['campaign', 'world', 'terrain', 'people', 'stock', 'origin'].some(k => this.app.props.query.has(k));
+  }
+  // Set out now on a world whose first frame was told as the site was built (OR-10400): the engine's answers, kept, are
+  // drawn as its own are, and the engine is asked the same behind them. What is pressed meanwhile is asked of it after
+  // (EngineClient.start). Its own frame says the same, and the page stands as it is; should it ever not, the engine's
+  // is drawn.
+  private async told(seed: string, first: FirstAnswers) {
+    const app = this.app, { setting, creation, frame } = first;
+    const own = app.engine.start(ask => FirstKept.asked({ seed, apart: this.apart() }, ask));
+    own.catch(() => undefined);
+    app.setState({ campaign: 'world', seed, setting, party: [creation.member], editing: -1, origin: creation.origin,
+      named: false, creation });
+    await this.rising({ setting, origin: creation.origin, seed });
+    if (frame.leaf.prologue) { PrologueStage.standing(); }
+    await this.enter(Promise.resolve(frame), 'title', true);
+    try {
+      const engine = (await own).frame, same = KeptStart.same(engine, frame);
+      // The engine's words of its start, sent while the page was in play, are not left to be told under a later act.
+      if (app.state.stage && !app.state.pending) { app.setState({ stage: '' }); }
+      if (!same && app.state.frame === frame) { app.setState({ frame: engine }); }
+    } catch (error) {
+      if (app.state.frame === frame) { this.title(); this.fail(error, 'title'); }
+    }
   }
   // Another country, from creation: drawn from a seed of its own, which the save keeps.
   readonly another = () => {
