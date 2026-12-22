@@ -76,7 +76,7 @@ export class AutoPlayer {
     const legal = battle.plain(battle.legalCommands()), flee = legal.find(c => c.ability === 'flee');
     // In the moment before a fight that came at it closes, a careful player backs away from one it reckons it could
     // lose; someone doing the unexpected stands.
-    if (flee && battle.opening && this.temper !== 'deviate' && ['grave', 'deadly'].includes(DangerSense.of(battle).danger)) {
+    if (flee && battle.opening && this.temper !== 'deviate' && DangerSense.grave.has(DangerSense.alone(battle).danger)) {
       return Promise.resolve(flee);
     }
     if (flee && this.draw.chance(this.temper === 'fight' ? 0.02 : 0.08)) { return Promise.resolve(flee); }

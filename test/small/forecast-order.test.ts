@@ -1,0 +1,72 @@
+import { afterEach, beforeEach, describe, expect, it } from 'bun:test';
+import { Tiny } from '../support/tiny';
+import { AutoPlayer } from '../../src/autoplay/player';
+import { QuantityCaution } from '../../scripts/quantity/caution';
+import { DangerSense } from '../../src/presentation/danger-sense';
+import { PlayerView } from '../../src/presentation/player-view';
+import type { Trial } from '../../src/presentation/rehearsed';
+
+// A forecast moves nothing in the game it forecasts (OR-9403): what is reckoned of a band, and what a player away from
+// the page does by it, are the same whichever of its questions was asked first. A reckoning asked before each of a
+// careful company's attacks had sent its second trip to other bands. The fights a reckoning plays are given here by
+// their number, near a line where the questions could part.
+type Fought = Record<'fought', (ours: unknown, foes: unknown, at: { seed: string }) => Trial>;
+const sense = DangerSense as unknown as Fought, fought = sense.fought;
+const trial = (won: boolean, lead = false): Trial =>
+  ({ won, lead, fell: lead ? ['party'] : [], hurt: 0, harmed: false, blows: 1, blunted: 0, hurtBy: [] }) as never;
+const given = (by: (n: number, joined: boolean) => Trial) => {
+  sense.fought = (_ours, _foes, { seed }) => by(Number(seed.split(':').at(-1)), seed.includes('joined'));
+};
+const met = async () => {
+  const t = await Tiny.start(`
+    Place hall "the hall" is room at 0, 0 underground.
+    Person rats "the rats" at hall { Role "rats". Species rat. Numbers 3. Level 1. Temperament savage. Lair hall. }
+    Company party "You" of 1 at hall.
+    Goal false.`, { horizon: ['inhabitants', 'canon'], party: [{ name: 'Wynn', raceId: 'human', classId: 'warrior' }] });
+  const band = 't__rats', c = t.campaign;
+  const attack = t.journey.choices().map(x => x.command).find(id => id.startsWith('attack('))!;
+  return { c, band, joined: () => c.encounterBattle(PlayerView.resolve(c, attack), true) };
+};
+// Each question's answer asked alone, then with another asked before it.
+const either = <T>(ask: () => T, before: () => unknown): [T, T] => {
+  DangerSense.forget();
+  const alone = ask();
+  DangerSense.forget();
+  before();
+  return [alone, ask()];
+};
+describe('a forecast asked for beside the game', () => {
+  beforeEach(() => { DangerSense.forget(); });
+  afterEach(() => { sense.fought = fought; DangerSense.forget(); });
+  it('leaves whether a band is beyond the company as it was', async () => {
+    const { c, band } = await met();
+    // Six lost, and every one after won: past the line by the first few, not by the whole.
+    given(n => trial(n >= 6));
+    const [alone, after] = either(() => DangerSense.beyond(c, band), () => DangerSense.reckon(c, band));
+    expect(DangerSense.grave.has(DangerSense.reckon(c, band)!.danger)).toBe(false);
+    expect([alone, after]).toEqual([true, true]);
+  });
+  it('holds a band that falls on the company to one bar, made ahead or joined', async () => {
+    const { c, band, joined } = await met(), battle = joined();
+    expect(battle.opening).toBe('seen');
+    // The one who plays falls in one fight in fourteen: past an assault's bar, under a fight's.
+    given(n => trial(true, n % 14 === 13));
+    const said = () => DangerSense.of(battle).mortal, ahead = () => DangerSense.assault(c, band)?.mortal;
+    expect(either(said, ahead)).toEqual([true, true]);
+    expect(either(ahead, said)).toEqual([true, true]);
+    battle.close();
+  });
+  it('leaves what a player away from the page does in the fight as it was', async () => {
+    const { c, band, joined } = await met(), battle = joined();
+    given((_, inIt) => trial(inIt));
+    const player = new AutoPlayer('fight', { chance: () => false, pick: (of: unknown[]) => of[0] } as never);
+    const steady = () => QuantityCaution.steady(battle);
+    expect(either(steady, () => DangerSense.reckon(c, band))).toEqual([true, true]);
+    DangerSense.forget();
+    DangerSense.reckon(c, band);
+    expect((await player.controller(battle)).ability).not.toBe('flee');
+    // The page itself says what it foresaw, until something in the fight has changed.
+    expect(DangerSense.of(battle).danger).toBe('deadly');
+    battle.close();
+  });
+});

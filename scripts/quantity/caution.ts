@@ -116,7 +116,7 @@ export class QuantityCaution {
       || (!!events && ours.some(f => f.hp < f.maxHp * 0.75) && !!FightTurn.grind(events, fighters as Fighter[]));
   }
   // What the page says of a fight as it stands: one the company should win with no one falling.
-  static steady(b: Battle): boolean { return ['slight', 'fair'].includes(DangerSense.of(b).danger); }
+  static steady(b: Battle): boolean { return ['slight', 'fair'].includes(DangerSense.alone(b).danger); }
   // Hurt below, the company tends itself with what it has before it turns back, as a player reading the page's "Tend
   // the company" does (OR-1890): the cure its cleric has ready, on whoever is worst hurt. The careful company had come
   // home from every fight below at three fifths with Cure Light Wounds unspent (s0's third: Thea at 13 of 22).

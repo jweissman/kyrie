@@ -78,10 +78,13 @@ export class DangerSense {
     return ForecastCause.on(this.scope.causes, band, set, { reckoning, party });
   }
   // The forecast of a fight, kept by its key (OR-7320): played out where it has not been, read where it has. A bout is
-  // reckoned as it will be fought, and said to be one, wherever it is reckoned from.
+  // reckoned as it will be fought, and said to be one, wherever it is reckoned from. One that opens on the moment a
+  // band gives is an assault, held to its bar whoever asks it first: made ahead (braced) or joined (of), it had been
+  // kept by one key under two bars (OR-9403).
   private static forecast(set: Sides): Reckoning {
     return this.kept(set, () => {
-      const reckoning = this.judge(this.play(set), set.ours, set.foes);
+      const bar = set.place.moment ? ReckonSample.assault : ReckonSample.mortality;
+      const reckoning = this.judge(this.play(set, bar), set.ours, set.foes);
       return set.place.terms?.yields ? { ...reckoning, text: `${reckoning.text} ${DangerSense.bout}`, bout: true }
         : reckoning;
     });
@@ -125,7 +128,8 @@ export class DangerSense {
   // fights as settle it (OR-145 (b): a quest given that names a band elsewhere had played up to eighteen fights before
   // its giver's answer, 0.8 s of a1's "Ask Eamon about the king-barrow"). The same fights, keyed as reckon keys them,
   // in its order and to its count, stopped once the rest could not change which side of the line the odds fall on;
-  // reckon itself where it has been made, or where its count is open (every fight won, played on until sure).
+  // reckon itself where its count is open. Never read of a reckoning made before it: near the line the two can part,
+  // and a verdict that turned on which was asked first led the company by it (OR-9403).
   static beyond(campaign: CampaignView, group: string): boolean {
     for (;;) {
       const said = this.advance(campaign, group);
@@ -140,8 +144,8 @@ export class DangerSense {
     const set = this.setup(campaign, group);
     if (!set) { return false; }
     const { id, canon } = set, line = this.lost(set), scope = this.scope;
-    const made = scope.reckoned.get(id, canon) ?? scope.verdicts.get(id, canon);
-    if (made !== undefined) { return typeof made === 'boolean' ? made : DangerSense.grave.has(made.danger); }
+    const made = scope.verdicts.get(id, canon);
+    if (made !== undefined) { return made; }
     // The next of the fights reckon would play, in its order, until they settle which side of the grave line the odds
     // fall (as reckon's own do: ReckonSample.side), or reach reckon's most, where the reckoning itself is made from
     // them (kept: none is played twice). Settled sooner than the whole reckoning, often: a new life's start reads a
@@ -158,7 +162,7 @@ export class DangerSense {
       return undefined;
     }
     scope.under.delete(id);
-    return DangerSense.grave.has(this.reckon(campaign, group)!.danger);
+    return scope.verdicts.set(id, canon, DangerSense.grave.has(this.forecast(set).danger));
   }
   static readonly grave: ReadonlySet<Danger> = new Set(['grave', 'deadly']);
   // Who would fight, the key their fights are seeded by, and where; none where either side has no one standing.
@@ -239,6 +243,9 @@ export class DangerSense {
     this.lately.set(battle, reckoning);
     return reckoning;
   }
+  // The same read of the fight alone, never of what was told of it before: what a player who is not at the page decides
+  // by (AutoPlayer, the careful company), so that a reckoning asked for beside the game moves nothing in it (OR-9403).
+  static alone(battle: Battle): Reckoning { return this.forecast(this.joining(battle)); }
   // A fight joined, as its forecast is keyed: who stands in it as they came in, less what they have spent, and the
   // moment it opens on. The same whether it is the fight itself or the one the company would be drawn into, made
   // ahead (braced).
@@ -406,8 +413,7 @@ export class DangerSense {
       { seed: `${set.key.seed}:braced`, ...where, moment, rehearsed: true });
       joined = braced.set(set.id, set.canon, this.joining(battle));
     }
-    const fight = joined;
-    return this.kept(fight, () => this.judge(this.play(fight, ReckonSample.assault), fight.ours, fight.foes));
+    return this.forecast(joined);
   }
   // How the fight a band falls on the company with as it comes into its room would go, opening on the moment it gives
   // (braced): what a way into a band heard from here, that falls on whoever comes in, is reckoned by (ChoiceFight's
