@@ -186,9 +186,8 @@ Module circus "Wapshott's Peregrine Circus" {
   }
   Initially Assert travels(pole). Initially Assert post(pole, rk_tober).
   Observe flap_laced near pole when showOn(wapshotts) and at(pole, ?r) and not admitted(party) "The show is on. The flap of the big top is laced back, and a canvasman stands in it with his arms folded; beside it, in the hatch of the ticket wagon, Ada Thripp sits with her cash-box. One coin, and no arguing.".
-  Observe tober_bare_a at tober_a when not here(tober_a) "There is a ring of yellowed grass in the middle of the field, and a scatter of old sawdust, and deep ruts going out at the gate.".
-  Observe tober_bare_b at tober_b when not here(tober_b) "There is a ring of yellowed grass in the middle of the field, and a scatter of old sawdust, and deep ruts going out at the gate.".
-  Observe tober_bare_c at tober_c when not here(tober_c) "There is a ring of yellowed grass in the middle of the field, and a scatter of old sawdust, and deep ruts going out at the gate.".
+  // The fields it goes round are its grounds but the Long Court, which is setts and no grass.
+  Observe tober_bare at ?g when billOf(?g, ?b) and distinct(?g, tober_r) and not here(?g) "There is a ring of yellowed grass in the middle of the field, and a scatter of old sawdust, and deep ruts going out at the gate.".
   Observe ring_scene near ringpost when ringHere(?r) and at(ringpost, ?r) "Inside, the big top is brown and warm and smells of trodden grass, sawdust, horse and oranges. Benches rise on scaffolding round the ring, which is a low wall of painted boards forty-two feet across, because that is the size a horse likes to canter in. High up between the two king-poles a wire is strung, so fine you lose it against the canvas.".
   Thing ringpost "the ring" at tober_a is scenery {
     State ready "The ring's painted boards are scuffed with a hundred towns' boots.".
@@ -212,9 +211,7 @@ Module circus "Wapshott's Peregrine Circus" {
   Rule camp_pitches when pitched(wapshotts) and state(pole, packed) {
     Assert state(pole, standing). Assert state(ringpost, ready). Assert state(cookfire, lit). Assert state(wagonring, standing). Assert state(beastpost, kept). }
   // A field the circus is coming to: the marking-stakes are in the day before.
-  Observe stakes_a at tober_a when not here(tober_a) and state(bill_a, coming) "Fresh marking-stakes have been driven into the grass in a great circle, each with a red rag tied to it, and one in the middle taller than the rest: the circus is expected.".
-  Observe stakes_b at tober_b when not here(tober_b) and state(bill_b, coming) "Fresh marking-stakes have been driven into the grass in a great circle, each with a red rag tied to it, and one in the middle taller than the rest: the circus is expected.".
-  Observe stakes_c at tober_c when not here(tober_c) and state(bill_c, coming) "Fresh marking-stakes have been driven into the grass in a great circle, each with a red rag tied to it, and one in the middle taller than the rest: the circus is expected.".
+  Observe stakes at ?g when billOf(?g, ?b) and distinct(?g, tober_r) and not here(?g) and state(?b, coming) "Fresh marking-stakes have been driven into the grass in a great circle, each with a red rag tied to it, and one in the middle taller than the rest: the circus is expected.".
   // Where it is now, and for how long: what any of the three innkeepers can say, once asked about the circus at all
   // (the owner, 3 November: the circus could be asked about two ways at once).
   Topic where_a_b with keeper_a "Ask {keeper_a} where the circus is now" when knows(actor, heard_circus) and not here(tober_a) and (current(wapshotts, tober_b) or current(wapshotts, tober_r)) {

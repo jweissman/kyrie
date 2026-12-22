@@ -160,26 +160,8 @@ Module fellowship "The fellowship and its halls" {
     Says "{reply_d}".
     On discuss { Assert sought(merchant_d). }
   }
-  Action redeem_a(actor: group, site: place) "Pay {merchant_a} for the tally" {
-    Requires able(actor) and at(actor, site) and at(merchant_a, site) and buyer(merchant_a) and sought(merchant_a) and quantity(actor, gold) >= tally_price(order) and not answered(actor).
-    Time 5 minutes.
-    On success { Decrease quantity(actor, gold) by tally_price(order). Assert answered(actor). Give fellowship_tally_kind to actor. }
-    Result "The coin is counted out and counted back, and the rod comes across the counter wrapped in a scrap of sacking.".
-  }
-  Action redeem_b(actor: group, site: place) "Pay {merchant_b} for the tally" {
-    Requires able(actor) and at(actor, site) and at(merchant_b, site) and buyer(merchant_b) and sought(merchant_b) and quantity(actor, gold) >= tally_price(order) and not answered(actor).
-    Time 5 minutes.
-    On success { Decrease quantity(actor, gold) by tally_price(order). Assert answered(actor). Give fellowship_tally_kind to actor. }
-    Result "The coin is counted out and counted back, and the rod comes across the counter wrapped in a scrap of sacking.".
-  }
-  Action redeem_c(actor: group, site: place) "Pay {merchant_c} for the tally" {
-    Requires able(actor) and at(actor, site) and at(merchant_c, site) and buyer(merchant_c) and sought(merchant_c) and quantity(actor, gold) >= tally_price(order) and not answered(actor).
-    Time 5 minutes.
-    On success { Decrease quantity(actor, gold) by tally_price(order). Assert answered(actor). Give fellowship_tally_kind to actor. }
-    Result "The coin is counted out and counted back, and the rod comes across the counter wrapped in a scrap of sacking.".
-  }
-  Action redeem_d(actor: group, site: place) "Pay {merchant_d} for the tally" {
-    Requires able(actor) and at(actor, site) and at(merchant_d, site) and buyer(merchant_d) and sought(merchant_d) and quantity(actor, gold) >= tally_price(order) and not answered(actor).
+  Action redeem(actor: group, site: place, seller: group) "Pay {seller} for the tally" {
+    Requires able(actor) and at(actor, site) and at(seller, site) and buyer(seller) and sought(seller) and quantity(actor, gold) >= tally_price(order) and not answered(actor).
     Time 5 minutes.
     On success { Decrease quantity(actor, gold) by tally_price(order). Assert answered(actor). Give fellowship_tally_kind to actor. }
     Result "The coin is counted out and counted back, and the rod comes across the counter wrapped in a scrap of sacking.".
