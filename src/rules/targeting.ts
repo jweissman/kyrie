@@ -62,7 +62,7 @@ export class Targeting {
     const range = effect.targetHitDice;
     if (!range) { return true; }
     const dice = ActorValues.hitDice(fighter);
-    return dice >= (range.min ?? 1) && dice <= (range.max ?? Infinity);
+    return dice >= (range.min ?? 0) && dice <= (range.max ?? Infinity);
   }
   static eligible(effect: Effect, fighter: Fighter): boolean {
     return (!effect.targetTrait || this.bears(fighter, effect.targetTrait)) && this.withinHitDice(effect, fighter)

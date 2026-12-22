@@ -10,6 +10,7 @@ import { Quarry } from './quarry';
 import { Expressions } from './rules/expressions';
 import type { Amount, ArenaAbility } from 'kyr-lang';
 import { Positions } from './rules/positions';
+import { Targeting } from './rules/targeting';
 
 // The automatic controller's choice: score each legal command, take the best. Ties are broken explicitly, never by
 // catalog order: first by the position of the ability in the actor's own ability list (its weapon attack last), then by
@@ -86,6 +87,9 @@ export class Tactics {
     const ours = caught?.filter(f => f.team === actor.team) ?? [], friends = ours.length;
     let score = Tactics.friendly(ability, actor, ours), kept = false;
     for (const effect of ability.effects) {
+      // What could not touch them counts for nothing (Color Spray's three effects, one for each band of Hit Dice, had
+      // been counted all three at a rat).
+      if (effect.target !== 'self' && !Targeting.eligible(effect, target)) { continue; }
       switch (effect.kind) {
         case 'attack': case 'damage': case 'drain': {
           const all = effect.target === 'enemies' || effect.target === 'random enemies';
