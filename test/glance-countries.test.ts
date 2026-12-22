@@ -57,7 +57,8 @@ describe('the glance in other countries', () => {
     expect(g.glance.acts.length).toBeGreaterThan(0);
   }, 180000);
   it('thorn: the causeway in, toward the aim, the gate-yard, a way about it, and back', async () => {
-    const g = await Glanced.country('thorn');
+    // The drover drawn from its library: thorn's own rank no longer draws it (OR-10361).
+    const g = await Glanced.country('thorn', 'test/fixtures/drover/library.json');
     expect(g.glance.acts.map(a => [a.choice, a.why])).toEqual([['exit:region__s5_green', 'toward'],
       ['origin__cart#look', 'own'], ['origin__carter#talk', 'life']]);
     const yard = await g.perform(g.glance.acts[0]!.command!);

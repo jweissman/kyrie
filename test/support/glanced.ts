@@ -32,9 +32,10 @@ export class Glanced {
     this.leaf = Narrator.leaf(s.campaign, this.screen);
   }
   // A generated country, come into by the kin origin, by a warrior alone.
-  static async country(seed: string) {
+  // library: the scenarios drawn from, where a spec is of one the seed's own rank may not draw (OR-10361).
+  static async country(seed: string, library?: string) {
     const w = await WorldAssembler.assemble(seed, NodeBundleSource.shared,
-      { origin: 'kin', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
+      { ...library ? { library } : {}, origin: 'kin', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
     // On the earned stage (OR-1245): the frames these specs read are of the whole page, the map and the lenses too.
     const session = await PlaySession.start(w.path, seed, w.source);
     Earned.grant(session.campaign);
