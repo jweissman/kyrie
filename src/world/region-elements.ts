@@ -1,88 +1,110 @@
-import text from '../../data/generation/wild/zones.kyrt' with { type: 'text' };
+import text from '../../data/generation/wild/chains.kyrt' with { type: 'text' };
+import picayunes from '../../data/generation/wild/picayunes.json';
 import folk from '../../data/generation/scenes/folk.json';
 import { Draw } from './land/draw';
 import { Terrain } from './land/terrain';
 import { GeneralStores } from './general-stores';
-import type { ElementOption, ElementStory, Values } from './element-declarations';
+import type { ElementOption, ElementStory, Root, Stages, Values } from './element-declarations';
 import { ElementLowering } from './element-lowering';
 import { ElementTemplate } from './element-template';
 import { RegionGeography } from './region-geography';
 import { RegionKey } from './region-key';
 import { RegionTracts, type Standing } from './region-tracts';
+import { Zones } from './land/zones';
 import { StoryPeople } from './story-people';
 import type { Region } from './region-writer';
 
 // One thing the land has grown: its kind, the option of the kind drawn for it, the cell it stands on, and what the
 // template's holes are for it. Its id is its parent's and its kind's: the same whatever else its country grows.
-export interface Element { id: string; kind: string; option: ElementOption; cell: number; values: Values }
+// root: the kind its chain grows from; door: the place it is at or within that the open country leads into, its chain's
+// first, if there is one yet.
+export interface Element { id: string; kind: string; option: ElementOption; cell: number; values: Values;
+  root: string; door?: string }
+// A named thing of the land a root may stand on: its cells, and those an element of it could be at.
+interface Ground { cells: readonly number[]; stand: readonly number[]; name: string }
 type Sprung = Omit<Element, 'option'>;
 // Who a person among them is.
 export interface ElementPerson { name: string; folk: string; he: string }
 
 // What a generated country's land grows of itself (the owner, 28 December: "a lake gets a fishing-hut generated, which
-// may spawn a fisherman, which may have adventure hooks/history of his own"): each of its lakes a typed element, by the
-// cell it lies on, which grows what data/generation/wild/zones.kyrt says its kind may, element by element; and each
-// element that has a story (storied) is dealt one of its kind's, a staging of a situation of the library with its roles
-// bound to that element and what it grew from. The template is read once, its kinds, odds, stories and Kyr typed and
-// checked (ElementTemplate), and each element's declarations are filled as data and lowered (ElementLowering), never
-// Kyr read again. Every draw is
-// keyed by the element's own id (OR-10361): a kind, an option, a lake or a story added moves no other element, and only
-// those dealt the new story their story.
+// may spawn a fisherman, which may have adventure hooks/history of his own"): chains of typed elements, each from a
+// root that stands on a ground of the country's (a lake, a river, a stretch of wild country), as
+// data/generation/wild/chains.kyrt says; and each element that has a story (storied) is dealt one of its kind's, a
+// staging of a situation of the library with its roles bound to that element and what it grew from. The file is read
+// once, its kinds, odds, stories and Kyr typed and checked (ElementTemplate), and each element's declarations are
+// filled as data and lowered (ElementLowering), never Kyr read again. No chain is known here by name: another is added
+// in the file. Every draw is keyed by the element's own id (OR-10361): a chain, a kind, an option, a lake or a story
+// added moves no other element, and only those dealt the new story their story.
 export class RegionElements {
   private static made?: ElementTemplate;
+  static readonly file = 'data/generation/wild/chains.kyrt';
   static get template(): ElementTemplate { return this.made ??= this.read(text); }
-  // The template's text read, or another's in its place (a kind, an option or a story added).
+  // The file's text read, or another's in its place (a chain, a kind, an option or a story added).
   static read(written: string): ElementTemplate {
-    return ElementTemplate.read(written, { file: 'data/generation/wild/zones.kyrt', root: 'lake',
-      holes: { water: 'text', x: 'number', y: 'number', within: 'id' },
-      person: { name: 'text', folk: 'word', he: 'word' } });
+    return ElementTemplate.read(written, { file: this.file, grounds: ['lake', 'river', ...Object.keys(Zones.kinds)],
+      holes: { x: 'number', y: 'number', within: 'id' }, person: { name: 'text', folk: 'word', he: 'word' },
+      stages: picayunes.stages as Stages });
   }
   // The most stories a country's elements have at once: each is a module installed at the start (17 to 25 ms, 43 KB).
   static readonly most = 12;
-  // Every element of a country, each after what it grew from. A lake with no shore to stand on grows nothing.
+  // Every element of a country, chain by chain, each after what it grew from: each on one stretch of its ground that
+  // can be walked to, with nothing built on it and no road over it where there is one, ranked by its own cell. A ground
+  // with none grows nothing (an islet between two lakes).
   static of(region: Region, by = this.template): Element[] {
-    const walked = this.walked(region);
-    return RegionGeography.atlas(region).lakes.flatMap(lake => {
-      const id = `lk${[...lake.cells].sort((a, b) => a - b)[0]!}`, cell = this.shore(region, { id, lake: lake.cells, walked });
-      return cell === undefined ? []
-        : this.grow(region, { id, kind: 'lake', cell, values: this.water(region, lake, cell) }, by);
-    });
+    const roots = by.roots();
+    if (!roots.length) { return []; }
+    const open = this.open(region);
+    return roots.flatMap(root => this.grounds(region, root.stands.on).flatMap(ground => {
+      const id = this.root(root, ground), { odds, named } = root.stands;
+      if (Draw.index(`${RegionKey.of(region)}:${id}:stands`, 100) >= odds) { return []; }
+      const free = ground.stand.filter(c => open.free.has(c)), quiet = free.filter(c => !open.roads.has(c));
+      const [cell] = this.ranked(`${RegionKey.of(region)}:${id}:shore`, quiet.length ? quiet : free);
+      return cell === undefined ? [] : this.grow(region, { id, kind: root.kind, root: root.kind, cell,
+        values: { ...this.at(region, cell), [named]: ground.name } }, by);
+    }));
+  }
+  // A root's id: the first cell of its ground's and its kind, as several may stand on one ground. (A lake's is its cell
+  // alone: it is the ground itself, whose cells are water that no other ground has.)
+  private static root({ kind, stands: { on } }: Root, { cells }: Ground): string {
+    const id = `lk${cells.reduce((a, b) => Math.min(a, b))}`;
+    return on === 'lake' && kind === on ? id : `${id}_${kind}`;
+  }
+  // The country's grounds of a sort: a lake is stood beside, a river or a stretch of wild country (Zones) on.
+  private static grounds(region: Region, on: string): Ground[] {
+    const { land, lakes, rivers, zones } = RegionGeography.atlas(region);
+    if (on === 'lake') {
+      return lakes.map(({ cells, naming }) => ({ cells, name: naming.name,
+        stand: [...new Set(cells.flatMap(c => RegionTracts.neighbours(c, land.width, land.height)))] }));
+    }
+    return (on === 'river' ? rivers : zones.filter(z => z.wild === on))
+      .map(({ cells, naming }) => ({ cells, name: naming.name, stand: cells }));
   }
   // An element and all it grows, depth first.
   private static grow(region: Region, at: Sprung, by: ElementTemplate): Element[] {
     const element = this.drawn(region, at, by);
     if (!element) { return []; }
+    if (!at.door && element.option.is === 'place') { element.door = at.id; }
     return [element, ...element.option.spawns.flatMap(({ kind, odds }) => {
       const id = `${at.id}_${kind}`;
       return Draw.index(`${RegionKey.of(region)}:${id}:grows`, 100) < odds
-        ? this.grow(region, { id, kind, cell: at.cell, values: element.values }, by) : [];
+        ? this.grow(region, { ...element, id, kind }, by) : [];
     })];
   }
-  // What a lake's water gives all that grows by it: its name, and where its shore is walked.
-  private static water(region: Region, lake: { naming: { name: string } }, cell: number): Values {
+  // Where on the land a chain stands, which all that grows in it is told by.
+  private static at(region: Region, cell: number): Values {
     const [x, y] = RegionGeography.spot(region, cell);
-    return { water: lake.naming.name, x, y, within: this.within(region, cell) };
+    return { x, y, within: this.within(region, cell) };
   }
-  // The cells that can be walked to from the country's towns (an islet between two lakes cannot).
-  private static walked(region: Region): Set<number> {
+  // The cells that can be walked to from the country's towns with nothing built on them (free), and those its roads
+  // cross.
+  private static open(region: Region): { free: Set<number>; roads: Set<number> } {
     const land = RegionGeography.atlas(region).land, dry = new Set(RegionTracts.cells(region));
-    const seen = new Set(region.settlements.flatMap(s => s.cell === undefined ? [] : [s.cell]));
-    for (const c of seen) {
-      for (const n of RegionTracts.neighbours(c, land.width, land.height)) { if (dry.has(n)) { seen.add(n); } }
+    const free = new Set(region.settlements.flatMap(s => s.cell === undefined ? [] : [s.cell]));
+    for (const c of free) {
+      for (const n of RegionTracts.neighbours(c, land.width, land.height)) { if (dry.has(n)) { free.add(n); } }
     }
-    return seen;
-  }
-  // The one stretch of a lake's shore its elements stand on: of those that can be walked to, one with nothing built on
-  // it and no road over it where there is one, each ranked by its own cell.
-  private static shore(region: Region, at: { id: string; lake: number[]; walked: Set<number> }): number | undefined {
-    const { id, lake, walked } = at;
-    const land = RegionGeography.atlas(region).land, key = RegionKey.of(region);
-    const built = new Set(RegionTracts.built(region).map(s => s.cell));
-    const roads = new Set(RegionGeography.roads(region).flatMap(r => r.route.cells));
-    const free = [...new Set(lake.flatMap(c => RegionTracts.neighbours(c, land.width, land.height)))]
-      .filter(c => walked.has(c) && !built.has(c));
-    const quiet = free.filter(c => !roads.has(c));
-    return this.ranked(`${key}:${id}:shore`, quiet.length ? quiet : free)[0];
+    for (const s of RegionTracts.built(region)) { free.delete(s.cell); }
+    return { free, roads: new Set(RegionGeography.roads(region).flatMap(r => r.route.cells)) };
   }
   // Candidates in the order of a draw of each one's own, by the key and what each is called.
   private static ranked<T>(key: string, list: readonly T[], id: (x: T) => string = String,
@@ -99,28 +121,35 @@ export class RegionElements {
     const option = this.ranked(`${RegionKey.of(region)}:${at.id}:is`, by.of(at.kind), o => o.name, o => o.weight)[0];
     return option && { ...at, option, values: { ...at.values, [at.kind]: at.id, e: at.id } };
   }
-  // The story each of a country's elements has, by the element's id: whether it has one by its own draw, at most as
-  // many as may be (most), and which by a deal, so that no two in a country have the same while there is another.
+  // The story each of a country's elements has, by the element's id: whether it has one by its own draw, and which by a
+  // deal, none twice in a country. At most as many as may be (most), each chain's after those of the chains written
+  // before it, so that a chain added takes none of theirs.
   static stories(region: Region, elements = this.of(region), by = this.template): Map<string, ElementStory> {
     const key = `${RegionKey.of(region)}:picayune`, out = new Map<string, ElementStory>();
-    const storied = this.ranked(`${key}:kept`, elements.filter(e => Draw.index(`${key}:${e.id}:storied`, 100)
-      < e.option.storied), e => e.id).slice(0, this.most);
-    for (const kind of new Set(storied.map(e => e.kind))) {
-      const rows = by.stories(kind);
-      const holders = storied.filter(e => e.kind === kind).map(e => e.id);
-      for (const [id, option] of Draw.deal(`${key}:${kind}`, rows.map(r => r.name), holders)) { out.set(id, rows.find(r => r.name === option)!); }
+    for (const { kind: root } of by.roots()) {
+      const storied = this.ranked(`${key}:kept`, elements.filter(e => e.root === root
+        && Draw.index(`${key}:${e.id}:storied`, 100) < e.option.storied), e => e.id);
+      for (const kind of new Set(storied.map(e => e.kind))) {
+        const rows = by.stories(kind), told = [...out.values()];
+        const left = rows.filter(r => !told.includes(r)).map(r => r.name);
+        const dealt = Draw.deal(`${key}:${kind}`, left, storied.filter(e => e.kind === kind).map(e => e.id));
+        for (const [id, option] of [...dealt].slice(0, Math.min(left.length, this.most - out.size))) {
+          out.set(id, rows.find(r => r.name === option)!);
+        }
+      }
     }
     return out;
   }
-  // Where the elements stand, for the stretch of country each is in: a lake's shore gone into by one way, seen from
-  // afar as the first thing on it that can be.
-  static standing(region: Region): Standing[] {
-    const all = this.of(region);
-    return all.filter(e => e.kind === 'lakeside').map(shore => {
-      const [seen] = all.flatMap(({ id, cell, option: { afar } }) => cell === shore.cell && afar ? [{ id, afar }] : []);
-      return { id: shore.id, room: shore.id, cell: shore.cell, ...seen };
-    });
+  // Where the elements stand, for the stretch of country each chain is in, chain by chain: gone into by its first
+  // place, and seen from afar as the first thing in it that can be.
+  static views(region: Region, by = this.template): Standing[][] {
+    const all = this.of(region, by);
+    return by.roots().map(({ kind }) => all.filter(e => e.root === kind && e.door === e.id).map(door => {
+      const seen = all.find(e => e.door === door.id && e.option.afar);
+      return { id: seen?.id ?? door.id, room: door.id, cell: door.cell, ...seen ? { afar: seen.option.afar! } : {} };
+    }));
   }
+  static standing(region: Region, by = this.template): Standing[] { return this.views(region, by).flat(); }
   // The places among them, each with its cell and what the map shows it as.
   static places(region: Region): { id: string; cell: number; sign?: string }[] {
     return this.of(region).flatMap(e => e.option.sign ? [{ id: e.id, cell: e.cell, sign: e.option.sign }] : []);
@@ -149,7 +178,8 @@ export class RegionElements {
       const people = town?.folk ?? region.ancestry, she = Draw.index(`${key}:${e.id}:pronoun`, 2) === 0;
       const names = this.ranked(`${key}:${e.id}:name`, (given[people] ?? given.human!)[she ? 'she' : 'he']!);
       // Where every given name of a people is borne already, one with a family's name to it.
-      const whole = this.ranked(`${key}:${e.id}:family`, families[people] ?? families.human!).map(f => `${names[0]!} ${f}`);
+      const whole = this.ranked(`${key}:${e.id}:family`, families[people] ?? families.human!)
+        .map(f => `${names[0]!} ${f}`);
       const name = [...names, ...whole].find(n => !taken.has(n)) ?? whole[0]!;
       taken.add(name);
       out.set(e.id, { name, folk: people, he: she ? 'she' : 'he' });

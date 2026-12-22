@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "about": "The lamp the water took (a picayune: the owner, 28 December, move (c)), lifted from the Grand Tour's Remainder (data/adventures/the-grand-tour/remainder.kyr, 'What hangs on the mast'): an empty ring polished for a lamp that was lost; its keeper tells where it went; it is dived for and hung again, and hangs there lit from then on. Its people and places are roles bound to what it attaches to: who has the trouble (keeper), where they live (home) and the water by it (water). Dealt to a generated country's fishers (data/generation/wild/zones.kyrt).",
+  "about": "The lamp the water took (a picayune: the owner, 28 December, move (c)), lifted from the Grand Tour's Remainder (data/adventures/the-grand-tour/remainder.kyr, 'What hangs on the mast'): an empty ring polished for a lamp that was lost; its keeper tells where it went; it is dived for and hung again, and hangs there lit from then on. Its people and places are roles bound to what it attaches to: who has the trouble (keeper), where they live (home) and the water by it (water). Dealt to a generated country's fishers (data/generation/wild/chains.kyrt).",
   "unclocked": "the lamp has been down for years, and lies no deeper for another day",
   "source": "situation.kyr",
   "rules": [

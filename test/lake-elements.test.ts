@@ -44,7 +44,7 @@ class Lakes {
     return seen;
   }
 }
-const text = await Bun.file('data/generation/wild/zones.kyrt').text();
+const text = await Bun.file('data/generation/wild/chains.kyrt').text();
 const rows = RegionElements.template.stories('fisherman');
 
 describe('what a country\'s lakes grow', () => {
@@ -63,7 +63,7 @@ describe('what a country\'s lakes grow', () => {
     // A jetty, written before the hut; and another kind of fisher.
     const hermit = text.split('\n').find(l => l.startsWith('  Person {e}'))!;
     const more = RegionElements.read(text.replace('>> spawns hut 70', '>> spawns jetty 60\n>> spawns hut 70')
-      .replace('--- hut', '--- jetty\n  // A jetty.\n--- hut'));
+      .replace('\n--- hut', '\n--- jetty\n  // A jetty.\n--- hut'));
     const other = RegionElements.read(`${text}\n--- fisherman hermit 1\n${hermit}\n>> storied 75\n`);
     let jetties = 0, hermits = 0;
     for (const s of Lakes.seeds) {
@@ -93,8 +93,8 @@ describe('what a country\'s lakes grow', () => {
       taken += eels;
       // None moves where nobody took it.
       if (!eels) { expect(now).toEqual(was); }
-      // And none is met twice in a country while there is another.
-      expect(new Set(was.values()).size).toBe(Math.min(was.size, rows.length));
+      // And none is met twice in a country.
+      expect(new Set(was.values()).size).toBe(was.size);
     }
     expect(taken).toBeGreaterThan(0);
   });
@@ -132,7 +132,12 @@ describe('what a country\'s lakes grow', () => {
     const lakes = atlas.land.cover.flatMap((c, i) => c === 'sea' || c === 'lake' ? [] : [i]).filter((_, i) => i % 5 === 0)
       .slice(0, 40).map(c => ({ ...atlas.lakes[0]!, cells: [c] }));
     const wet = { ...region, atlas: { ...atlas, lakes } };
-    expect(RegionElements.of(wet).filter(e => e.kind === 'fisherman').length).toBeGreaterThan(RegionElements.most);
-    expect(RegionElements.stories(wet).size).toBe(RegionElements.most);
+    const all = RegionElements.of(wet);
+    expect(all.filter(e => e.kind === 'fisherman').length).toBeGreaterThan(RegionElements.most);
+    // None told twice, however many could have one; and with twenty more to tell, no more than may be.
+    expect([...RegionElements.stories(wet, all).values()].filter(r => r.kind === 'fisherman').length).toBe(rows.length);
+    const more = RegionElements.read(text + Array.from({ length: 20 }, (_, i) => `--- fisherman_story more${i}\n${
+      `  Stage {e}_more${i} "more" of lent-lamp at {hut} { keeper bound to {e}. water bound to {lakeside}. }`}\n`).join(''));
+    expect(RegionElements.stories(wet, RegionElements.of(wet, more), more).size).toBe(RegionElements.most);
   });
 });

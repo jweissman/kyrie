@@ -1,0 +1,83 @@
+# chains: what the land of a generated country grows of itself, element by element (src/world/region-elements.ts)
+// The owner, 28 December: a lake gets a fishing-hut, which may have a fisher, who may have a trouble of his own. A chain
+// is all that grows from one root. To add one, write it here after the rest: nothing in the engine needs to change.
+//
+// Each group is a kind of element ("--- hut"), or one option of a kind ("--- fisherman heir 1"), one of which is drawn
+// for each element of it, by weight. What a kind says of itself for the generator:
+//   >> stands <ground> <percent> <hole>  it is a root: one for each such ground of the country, so often of a hundred. A
+//                                        ground is a lake (stood beside), a river, or wild country: a wood, fen, heath
+//                                        or fell. <hole> is what the ground's name is called in this chain ({water}).
+//   >> spawns <kind> <percent>           what may grow from it, each drawn by its own key
+//   >> sign <sign>                       what the map shows it as: camp, tarn, ruin, tower, cave, barrow, shrine, crag, grove
+//   >> afar <words>                      how it looks across the open country
+//   >> storied <percent>                 how often it has a story of its own, one of its kind's (<kind>_story)
+// The first place of a chain is what the open country leads into; every other needs a Passage. Its Kyr has the holes {e},
+// the element's id; each ancestor's, under its kind ({lakeside}, {hut}); {within}, {x} and {y}, where on the land it
+// stands; its ground's name; and for a person {name}, {folk} and {he}, the name one of their own people's, borne by
+// nobody else in the country. Each hole has a type (an id, a number, a word, words in a string) and is read with it.
+//
+// A story (picayunes: the owner, 28 December, move (c)) is a staging of a situation of the library, its roles bound to
+// the element ({e}) and what it grew from; none is met twice in a country. A situation is staged here once its roles are
+// said in picayunes.json, as its own module.json has them.
+//
+// What is wrong here is refused at its own line, before a world is drawn (src/world/element-template.ts). Every draw is
+// keyed by the element's own id, never by the order of anything (OR-10361): a chain, a kind, an option or a story added
+// moves nothing drawn before it.
+//
+// A lake, its shore, a hut on it and who fishes from it (OR-10375).
+--- lake
+>> stands lake 100 water
+>> spawns lakeside 100
+--- lakeside
+  // The shore that can be walked: what a story binds the water to (dived from, searched along), never the fen or the
+  // wood its stretch of country is.
+  Place {e} "the lakeside of the {water}" is room within {within} at {x}, {y} outdoors.
+  Observe {e}_scene at {e} as fixture when true "The {water} lies open here past a strip of stones, and the ground is firm to the edge.".
+>> spawns hut 70
+>> spawns reeds 50
+>> sign tarn
+--- hut
+  Place {e} "the fishing-hut on the {water}" is room within {within} at {x}, {y} outdoors.
+  Passage {e}_way "the path along the shore" is path between {lakeside} and {e} taking 5 minutes.
+  Observe {e}_scene at {e} as fixture when true "A low hut stands with its back to the wind, and a flat boat lies keel up beside the door.".
+>> spawns fisherman 80
+>> sign camp
+>> afar a hut by the water
+--- reeds
+  Observe {e}_scene at {lakeside} as feature when true "Reeds stand thick along the north side. A heron works the edge of them.".
+--- fisherman widowed 1
+  Person {e} "{name}" at {hut} { Role "a fisher mending nets at the door". Ancestry {folk}. Background laborer. Peaceable. Pronouns {he}. Manner stoic. }
+  Topic {e}_life with {e} "Ask {name} about living out here" when true once {
+    Says "'Two of us built it,' says {name}. 'The other is in the churchyard. I still lay out two bowls, some nights.'".
+  }
+>> storied 75
+--- fisherman runaway 1
+  Person {e} "{name}" at {hut} { Role "a fisher splitting perch on a board". Ancestry {folk}. Background laborer. Peaceable. Pronouns {he}. Manner cheerful. }
+  Topic {e}_life with {e} "Ask {name} about living out here" when true once {
+    Says "'I was bound to a tanner at nine,' says {name}. 'I ran at ten. Nobody has ever come this far to smell for me.'".
+  }
+>> storied 75
+--- fisherman heir 1
+  Person {e} "{name}" at {hut} { Role "a fisher tarring the boat". Ancestry {folk}. Background laborer. Peaceable. Pronouns {he}. Manner acerbic. }
+  Topic {e}_life with {e} "Ask {name} about living out here" when true once {
+    Says "'My mother left me the hut and my sister the mill,' says {name}. 'She sends flour. I send her the bones.'".
+  }
+>> storied 75
+--- fisherman_story lamp
+  // From the Grand Tour's Remainder: an empty ring kept polished for a lamp the water took.
+  Stage {e}_lamp "the lamp the water took" of lent-lamp at {hut} {
+    keeper bound to {e}.
+    water bound to {lakeside}.
+  }
+--- fisherman_story bell
+  // From The Still Hours: a cat that came back without its collar, and the one who went after it.
+  Stage {e}_bell "the cat's bell" of cats-bell at {hut} {
+    keeper bound to {e}.
+    water bound to {lakeside}.
+  }
+--- fisherman_story lines
+  // Two boats' lines laid over each other, and the mark that kept them apart gone.
+  Stage {e}_lines "the crossed lines" of crossed-lines at {hut} {
+    keeper bound to {e}.
+    water bound to {lakeside}.
+  }

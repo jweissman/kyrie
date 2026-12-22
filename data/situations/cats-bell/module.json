@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "about": "The cat's bell (a picayune: the owner, 28 December, move (c)), lifted from The Still Hours (Dunn Brank's bell, given to Sorel; the adventure tells it no longer): a cat came back without its collar, and the one who went after it did not come back; the collar is found in the shallows and given to who is left, and the cat wears it from then on. Its people and places are roles bound to what it attaches to: who has the trouble (keeper), where they live (home) and the water by it (water). Dealt to a generated country's fishers (data/generation/wild/zones.kyrt).",
+  "about": "The cat's bell (a picayune: the owner, 28 December, move (c)), lifted from The Still Hours (Dunn Brank's bell, given to Sorel; the adventure tells it no longer): a cat came back without its collar, and the one who went after it did not come back; the collar is found in the shallows and given to who is left, and the cat wears it from then on. Its people and places are roles bound to what it attaches to: who has the trouble (keeper), where they live (home) and the water by it (water). Dealt to a generated country's fishers (data/generation/wild/chains.kyrt).",
   "unclocked": "the cat came back years ago; nothing is lost by waiting",
   "source": "situation.kyr",
   "rules": [

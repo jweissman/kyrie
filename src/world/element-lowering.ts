@@ -1,11 +1,6 @@
 import { ModuleParser, ModuleSource, StagingRoles, TemplatedPredicates, type DeclaredField, type Module } from 'kyr-lang';
-import lamp from '../../data/situations/lent-lamp/module.json';
-import bell from '../../data/situations/cats-bell/module.json';
-import lines from '../../data/situations/crossed-lines/module.json';
-import type { BundleManifest } from '../campaign/module-bundle';
-import { StagedSituations } from '../campaign/staged-situations';
 import { ElementDeclarations, type Being, type ElementDeclaration, type HoledLine, type Numeral,
-  type StagingDeclared, type Values, type Written } from './element-declarations';
+  type Stages, type StagingDeclared, type Values, type Written } from './element-declarations';
 import { HoledKyr, type HoledField } from './holed-kyr';
 
 // What the parser's fields for the chain's constructs say, each where its own field has it.
@@ -19,10 +14,6 @@ interface Fielded { id: string; name: string; space: { parent: string; grid: [Nu
 // value (line). Whatever a declaration would lose of what was written is refused at its line, so that the two never
 // differ: a construct here is only as wide as the chain uses it.
 export class ElementLowering {
-  // The situations an element's story may stage: a story of another adds its manifest here.
-  private static readonly situations = { 'lent-lamp': lamp, 'cats-bell': bell, 'crossed-lines': lines } as unknown as
-    Readonly<Record<string, BundleManifest>>;
-
   static read(file: string, written: readonly HoledLine[]): Written[] {
     return HoledKyr.read(file, written).map(f => {
       const says = this.raised(f), whole = says && Object.values(says).every(x => x !== undefined);
@@ -90,17 +81,18 @@ export class ElementLowering {
   // The first thing wrong with a story's staging, among elements that are what they are (known, by their holes), and
   // the role it is about: a situation no story may stage, a role it has not, one left unbound or bound to another
   // kind of thing (StagingRoles).
-  static wrong(d: StagingDeclared, known: ReadonlyMap<string, Being>): { said: string; role?: string } | undefined {
-    const manifest = this.situations[d.situation];
-    if (!manifest) {
+  static wrong(d: StagingDeclared, known: ReadonlyMap<string, Being>, stages: Stages):
+    { said: string; role?: string } | undefined {
+    const of = stages[d.situation];
+    if (!of) {
       return { said: `Stage ${d.id} stages ${d.situation}, which no element's story may: `
-        + Object.keys(this.situations).join(', ') };
+        + Object.keys(stages).join(', ') };
     }
     const entities = [{ id: 'party', type: 'group' }, ...[...known].map(([id, is]) =>
       ({ id, type: is === 'person' ? 'group' : 'place' }))];
     const said = StagingRoles.wrong({ entities, relations: [], measures: [] } as unknown as Module,
       { id: d.id, title: d.title, of: d.situation, at: d.at, bindings: { ...d.roles }, given: {} },
-      StagedSituations.roles(manifest));
+      { imports: ['party', ...Object.keys(of.roles)], types: { party: 'group', ...of.roles }, at: of.at, drawn: [] });
     const role = said && / binds (\w+)/.exec(said)?.[1];
     return said ? { said, ...role ? { role } : {} } : undefined;
   }

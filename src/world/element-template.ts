@@ -1,58 +1,66 @@
-import { ElementDeclarations, type Being, type ElementOption, type ElementStory, type HoledLine, type Holes,
-  type Written } from './element-declarations';
+import { ElementDeclarations, type Being, type ElementOption, type ElementStory, type HoledLine, type Holes, type Root,
+  type Stages, type Stands, type Written } from './element-declarations';
 import { ElementLowering } from './element-lowering';
 
-// What the chain grows from (root, the first of its groups), the holes its land gives every element and those a person
-// among them has.
-export interface ElementGround { file: string; root: string; holes: Holes; person: Holes }
+// What the land gives a chain: where on it a root may stand (grounds), the holes every element has and those a person
+// among them has, and the situations its stories may stage.
+export interface ElementGround { file: string; grounds: readonly string[]; holes: Holes; person: Holes;
+  stages: Stages }
 interface Section { kind: string; name: string; weight?: number; story: boolean; line: number;
   kyr: { line: number; text: string }[]; said: { line: number; word: string; rest: string }[] }
 
-// A chain of generated elements as its author writes it (data/generation/wild/zones.kyrt, from its lake on), read whole
-// into what each kind is, may grow, declares and may have for a story, as plain data with typed holes
-// (ElementDeclarations). What is wrong in it
-// is said at its own line before a world is drawn: a hole of no such name or out of its place, a kind nothing grows or
+// The chains of generated elements as their author writes them (data/generation/wild/chains.kyrt), read whole into what
+// each kind is, may grow, declares and may have for a story, as plain data with typed holes (ElementDeclarations). A
+// chain is whatever grows from a root, a kind that says where on the land it stands; its root, its kinds and what the
+// ground's own name is called in it are the file's to say, and nothing here knows a lake from a mill. What is wrong is
+// said at its own line before a world is drawn: a hole of no such name or out of its place, a kind nothing grows or
 // that grows itself, a word of the generator's it does not know, a story that binds a role its situation has not,
 // leaves one unbound, or gives one what is not of its type.
 export class ElementTemplate {
   private readonly options = new Map<string, ElementOption[]>();
   private readonly told = new Map<string, ElementStory[]>();
-  // Of each kind, the kinds every element of it grew from, and itself.
-  private readonly above = new Map<string, readonly string[]>();
+  // Of each kind, the holes every element of it has by what it grew from, whichever way it did: the id of each kind
+  // above it, and itself, and the name of the ground its root stands on.
+  private readonly given = new Map<string, Holes>();
   private constructor(private readonly ground: ElementGround, sections: readonly Section[]) {
     const kinds = sections.filter(s => !s.story);
     for (const s of kinds) {
       this.unique(this.options.get(s.kind) ?? [], s);
       this.options.set(s.kind, [...this.options.get(s.kind) ?? [], this.option(s)]);
     }
-    this.reach(ground.root, [], sections[0]?.line ?? 1);
+    for (const root of this.roots()) { this.reach(root.kind, {}, root.stands.line); }
     for (const s of sections) {
-      if (!this.above.has(s.kind)) { throw this.fault(s.line, `nothing grows a ${s.kind}, from the ${ground.root} on`); }
+      if (!this.given.has(s.kind)) { throw this.fault(s.line, `nothing grows a ${s.kind}, and it stands nowhere itself`); }
     }
     this.declare(sections);
     for (const s of sections) { this.settle(s); }
   }
-  // The template's chain: its text from the root's group on.
   static read(text: string, ground: ElementGround): ElementTemplate {
-    return new ElementTemplate(ground, this.sections(text, ground));
+    return new ElementTemplate(ground, this.sections(text, ground.file));
   }
+  // The kinds that stand on the land of themselves, each what a chain grows from, in the order written.
+  roots(): Root[] {
+    return this.kinds().flatMap(kind => {
+      const stands = this.of(kind).find(o => o.stands)?.stands;
+      return stands ? [{ kind, stands }] : [];
+    });
+  }
+  kinds(): string[] { return [...this.options.keys()]; }
   of(kind: string): readonly ElementOption[] { return this.options.get(kind) ?? []; }
   stories(kind: string): readonly ElementStory[] { return this.told.get(kind) ?? []; }
 
-  private static sections(text: string, { root, file }: ElementGround): Section[] {
+  private static sections(text: string, file: string): Section[] {
     const sections: Section[] = [];
-    let begun = false;
     text.split('\n').forEach((written, i) => {
       const line = i + 1, group = /^---/.test(written);
-      begun ||= new RegExp(`^---\\s+${root}\\b`).test(written);
-      if (!begun || !written.trim() || written.trim().startsWith('//')) { return; }
+      if (!written.trim() || written.trim().startsWith('//') || !i && written.startsWith('#')) { return; }
       if (group) { sections.push(this.section(written, line, file)); return; }
+      if (!sections.length) { throw ElementDeclarations.fault(file, line, 'this is before the first group ("--- <kind>")'); }
       const said = /^>>\s*(\w+)\s*(.*?)\s*$/.exec(written);
       if (said) { sections.at(-1)!.said.push({ line, word: said[1]!, rest: said[2]! }); return; }
       if (written.startsWith('>>')) { throw ElementDeclarations.fault(file, line, 'nothing is said here'); }
       sections.at(-1)!.kyr.push({ line, text: written });
     });
-    if (!sections.length) { throw new Error(`${file} has no ${root} for its elements to grow from`); }
     return sections;
   }
   private static section(written: string, line: number, file: string): Section {
@@ -83,13 +91,27 @@ export class ElementTemplate {
       words.add(said);
       switch (word) {
         case 'spawns': o.spawns.push({ kind: grown, odds: this.odds(at, odds), line: at }); break;
+        case 'stands': o.stands = this.stands(at, rest); break;
         case 'storied': o.storied = this.odds(at, odds); break;
         case 'sign': o.sign = this.worded(at, word, rest, /^\w+$/); break;
         case 'afar': o.afar = this.worded(at, word, rest, /^[^{}]+$/); break;
-        default: throw this.fault(at, `${word} is nothing an element says: spawns, storied, sign or afar`);
+        default: throw this.fault(at, `${word} is nothing an element says: stands, spawns, storied, sign or afar`);
       }
     }
     return o;
+  }
+  // Where a root stands, how often of a hundred, and what the name of the ground it stands on is called in its chain.
+  private stands(line: number, rest: string): Stands {
+    const [on = '', odds, named = ''] = rest.split(/\s+/), { grounds, holes, person } = this.ground;
+    if (!grounds.includes(on)) {
+      throw this.fault(line, `${on || 'nothing'} is no ground an element stands on: ${grounds.join(', ')}`);
+    }
+    const of = this.odds(line, odds);
+    if (!/^[a-z]+$/.test(named) || named === 'e' || named in holes || named in person) {
+      throw this.fault(line, `the ${on}'s name is called ${named || 'nothing'}: say a hole of its own for it, as "${
+        `stands ${on} ${of} water`}"`);
+    }
+    return { on, odds: of, named, line };
   }
   private odds(line: number, said = ''): number {
     if (!/^\d+$/.test(said) || Number(said) > 100) {
@@ -101,12 +123,19 @@ export class ElementTemplate {
     if (!as.test(rest)) { throw this.fault(line, `${word} says ${rest ? `"${rest}"` : 'nothing'}`); }
     return rest;
   }
-  // Each kind grown from the root, by every way it is, with the kinds it always grew from.
-  private reach(kind: string, above: readonly string[], line: number): void {
-    if (above.includes(kind)) { throw this.fault(line, `a ${kind} would grow from a ${kind}, without end`); }
+  // Each kind grown from a root, by every way it is, with the holes it has by all of them.
+  private reach(kind: string, above: Holes, line: number): void {
+    if (above[kind] === 'id') { throw this.fault(line, `a ${kind} would grow from a ${kind}, without end`); }
     if (!this.options.has(kind)) { throw this.fault(line, `${kind} is no kind of element here`); }
-    const way = [...above, kind], had = this.above.get(kind);
-    this.above.set(kind, had ? had.filter(k => way.includes(k)) : way);
+    const [, more] = this.of(kind), stands = this.of(kind).find(o => o.stands)?.stands;
+    if (more && stands) {
+      throw this.fault(more.line, `a ${kind} stands on the land, and is of one kind: let it grow what differs`);
+    }
+    if (stands && this.options.has(stands.named)) {
+      throw this.fault(stands.line, `{${stands.named}} is the id of a ${stands.named} already: call the name another hole`);
+    }
+    const way: Holes = { ...above, [kind]: 'id', ...stands ? { [stands.named]: 'text' } : {} }, had = this.given.get(kind);
+    this.given.set(kind, had ? Object.fromEntries(Object.entries(had).filter(([h, t]) => way[h] === t)) : way);
     for (const s of this.of(kind).flatMap(o => o.spawns)) { this.reach(s.kind, way, s.line); }
   }
   // Every section's Kyr read together, and each declaration given to its section.
@@ -127,8 +156,8 @@ export class ElementTemplate {
     });
   }
   private holes(kind: string): Holes {
-    return { e: 'id', ...Object.fromEntries(this.above.get(kind)!.map(k => [k, 'id' as const])), ...this.ground.holes,
-      ...this.ground.person };
+    const given = Object.entries(this.given.get(kind)!), ids = given.filter(([, t]) => t === 'id');
+    return { e: 'id', ...Object.fromEntries([...ids, ...given]), ...this.ground.holes, ...this.ground.person };
   }
   // What an option's element is, where it declares one by its own id.
   private itself(declares: readonly Written[]): Being | undefined {
@@ -175,11 +204,11 @@ export class ElementTemplate {
       throw this.fault(more?.line ?? d?.line ?? story.line, `a ${story.kind}'s story is one Stage`);
     }
     const known = new Map<string, Being>();
-    for (const [hole, kind] of [['e', story.kind], ...this.above.get(story.kind)!.map(k => [k, k])]) {
+    for (const [hole, kind] of [['e', story.kind], ...Object.keys(this.given.get(story.kind)!).map(k => [k, k])]) {
       const is = this.is(kind!);
       if (is) { known.set(`{${hole}}`, is); }
     }
-    const wrong = ElementLowering.wrong(d.says, known);
+    const wrong = ElementLowering.wrong(d.says, known, this.ground.stages);
     if (!wrong) { return; }
     const at = d.lines.find(l => wrong.role && new RegExp(`^\\s*${wrong.role}\\b`).test(l.text))?.line ?? d.line;
     throw this.fault(at, wrong.said);

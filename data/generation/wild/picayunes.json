@@ -1,0 +1,8 @@
+{
+  "about": "The situations of the library that an element of a chain may have for a story (chains.kyrt): each one's roles and the role its place is, as its data/situations/<id>/module.json has them (test/small/element-template holds the two to one another; the company, party, is bound for it).",
+  "stages": {
+    "lent-lamp": { "at": "home", "roles": { "home": "place", "keeper": "group", "water": "place" } },
+    "cats-bell": { "at": "home", "roles": { "home": "place", "keeper": "group", "water": "place" } },
+    "crossed-lines": { "at": "home", "roles": { "home": "place", "keeper": "group", "water": "place" } }
+  }
+}

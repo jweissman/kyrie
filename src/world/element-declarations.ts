@@ -39,13 +39,19 @@ export interface Hole { name: string; type: HoleType; line: number; alone: boole
 // A declaration as its author wrote it: the line it begins on, what it says, and its own lines and their holes.
 export interface Written { line: number; says: ElementDeclaration; lines: readonly HoledLine[]; holes: readonly Hole[] }
 
+// Where on the land a root stands (a ground of the country's: a lake, a river, a kind of wild country), how often of a
+// hundred, and what the ground's name is called in the chain that grows from it.
+export interface Stands { on: string; odds: number; named: string; line: number }
+export interface Root { kind: string; stands: Stands }
+// The situations of the library an element's story may stage: each one's roles by their types, and its place's role.
+export type Stages = Readonly<Record<string, { at: string; roles: Readonly<Record<string, string>> }>>;
 // What an element may grow: a kind, and how often of a hundred.
 export interface Spawn { kind: string; odds: number; line: number }
 // One option of a kind of element: how often it is drawn beside the others, what it declares, what it grows, how often
-// of a hundred it has a story, what the map shows it as and what of it is seen from afar. is: what it is, where it
-// declares itself.
+// of a hundred it has a story, where on the land it stands if it grows from nothing, what the map shows it as and what
+// of it is seen from afar. is: what it is, where it declares itself.
 export interface ElementOption { kind: string; name: string; weight: number; line: number; declares: Written[];
-  spawns: Spawn[]; storied: number; sign?: string; afar?: string; is?: Being }
+  spawns: Spawn[]; storied: number; stands?: Stands; sign?: string; afar?: string; is?: Being }
 // A small story elements of a kind may have: one staging, bound to the element.
 export interface ElementStory { kind: string; name: string; line: number; declares: Written[] }
 

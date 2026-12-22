@@ -1,17 +1,20 @@
 import { describe, expect, it } from 'bun:test';
 import { ModuleParser, ModuleSource, type Parts } from 'kyr-lang';
+import picayunes from '../../data/generation/wild/picayunes.json';
+import type { BundleManifest } from '../../src/campaign/module-bundle';
+import { StagedSituations } from '../../src/campaign/staged-situations';
 import { ElementLowering } from '../../src/world/element-lowering';
 import { RegionElements } from '../../src/world/region-elements';
 
-// The lakes' chain read as data (OR-10460): what its author writes wrong, a hole, a role or a spawn, is refused at its
-// own file and line before any world is drawn; and what it writes right is, filled, what its own Kyr parses to.
+// The land's chains read as data (OR-10460): what their author writes wrong, a hole, a role or a spawn, is refused at
+// its own file and line before any world is drawn; and what it writes right is, filled, what its own Kyr parses to.
 class Chain {
   // A chain as small as one can be: a lake, a hut by it, somebody in it and a story of theirs.
   static readonly text = `# tiny: a chain
-// Not the chain's: {nobody} reads this.
---- zone
-  Place {z} {!name} is wilderness within region at {x}, {y}.
+// {nobody} reads this.
+
 --- lake
+>> stands lake 100 water
 >> spawns hut 70
 --- hut
   // A comment, which keeps its line.
@@ -32,9 +35,12 @@ class Chain {
   static said(from: string | RegExp, to: string): string {
     const text = this.text.replace(from, to);
     expect(text).not.toBe(this.text);
+    return this.read(text);
+  }
+  static read(text: string): string {
     try { RegionElements.read(text); return 'read'; } catch (error) { return (error as Error).message; }
   }
-  static at(line: number, words: string): string { return `data/generation/wild/zones.kyrt:${line}: ${words}`; }
+  static at(line: number, words: string): string { return `data/generation/wild/chains.kyrt:${line}: ${words}`; }
 }
 
 describe('a chain of elements read as data', () => {
@@ -73,14 +79,47 @@ describe('a chain of elements read as data', () => {
     expect(Chain.said('spawns fisher 80', 'spawns fisher 180')).toBe(Chain.at(11, '180 is no odds: a whole number to 100'));
     expect(Chain.said('spawns fisher 80', 'spawns fisher')).toBe(Chain.at(11, 'nothing is no odds: a whole number to 100'));
     expect(Chain.said('spawns fisher 80', 'spawns hut 80')).toBe(Chain.at(11, 'a hut would grow from a hut, without end'));
-    expect(Chain.said('>> spawns fisher 80\n', '')).toBe(Chain.at(12, 'nothing grows a fisher, from the lake on'));
+    expect(Chain.said('>> spawns fisher 80\n', '')).toBe(Chain.at(12, 'nothing grows a fisher, and it stands nowhere itself'));
     expect(Chain.said('>> storied 75', '>> storyed 75'))
-      .toBe(Chain.at(15, 'storyed is nothing an element says: spawns, storied, sign or afar'));
-    expect(Chain.said('--- fisher_story lamp', '--- fishr_story lamp')).toBe(Chain.at(16, 'nothing grows a fishr, from the lake on'));
+      .toBe(Chain.at(15, 'storyed is nothing an element says: stands, spawns, storied, sign or afar'));
+    expect(Chain.said('--- fisher_story lamp', '--- fishr_story lamp')).toBe(Chain.at(16, 'nothing grows a fishr, and it stands nowhere itself'));
+  });
+  it('takes a chain\'s root, its ground and what the ground\'s name is called from the file, and refuses each at its line', () => {
+    // Another chain beside the first, on another ground, its name another hole: no word of either is the engine's.
+    const camp = `--- fold
+  Place {e} "a fold on {moor}" is room within {within} at {x}, {y} outdoors.
+>> stands heath 40 moor
+`;
+    const both = RegionElements.read(Chain.text + camp);
+    expect(both.roots().map(r => [r.kind, r.stands.on, r.stands.odds, r.stands.named]))
+      .toEqual([['lake', 'lake', 100, 'water'], ['fold', 'heath', 40, 'moor']]);
+    // What grows both ways has the holes of neither alone.
+    expect(Chain.read(Chain.text.replace('"a fisher"', '"a fisher of the {water}"'))).toBe('read');
+    expect(Chain.read(`${Chain.text.replace(/>> storied[\s\S]*/, '').replace('at {hut} {', 'at {e} {').replace('"a fisher"',
+      '"a fisher of the {water}"')}${camp}>> spawns fisher 50\n`)).toStartWith(Chain.at(14, '{water} is no hole of a fisher: it has {e}, {fisher}'));
+    expect(Chain.said('stands lake', 'stands moat'))
+      .toBe(Chain.at(5, 'moat is no ground an element stands on: lake, river, wood, fen, heath, fell'));
+    expect(Chain.said('lake 100 water', 'lake water')).toBe(Chain.at(5, 'water is no odds: a whole number to 100'));
+    expect(Chain.said('lake 100 water', 'lake 100')).toContain(Chain.at(5, 'the lake\'s name is called nothing: say a hole'));
+    expect(Chain.said('lake 100 water', 'lake 100 name')).toContain(Chain.at(5, 'the lake\'s name is called name: say'));
+    expect(Chain.said('lake 100 water', 'lake 100 hut')).toBe(Chain.at(5, '{hut} is the id of a hut already: call the name another hole'));
+    expect(Chain.said('>> stands lake 100 water\n', '')).toBe(Chain.at(4, 'nothing grows a lake, and it stands nowhere itself'));
+    expect(Chain.said('--- lake\n', '--- lake deep\n>> spawns hut 5\n--- lake shoal\n'))
+      .toBe(Chain.at(6, 'a lake stands on the land, and is of one kind: let it grow what differs'));
+    expect(Chain.said('\n--- lake', '>> sign camp\n--- lake')).toBe(Chain.at(3, 'this is before the first group ("--- <kind>")'));
+  });
+  it('stages only what the library has, its roles as their own manifests say them', async () => {
+    expect(Object.keys(picayunes.stages).length).toBeGreaterThan(2);
+    for (const [id, stage] of Object.entries(picayunes.stages)) {
+      const m = await Bun.file(StagedSituations.path(id)).json() as BundleManifest;
+      const { imports, types, at, drawn } = StagedSituations.roles(m);
+      expect([id, at, types, drawn]).toEqual([id, stage.at, { party: 'group', ...stage.roles }, []]);
+      expect([id, [...imports].sort()]).toEqual([id, Object.keys(types).sort()]);
+    }
   });
   it('refuses what is no Kyr where it stops, in its author\'s words, and more than an element declares', () => {
     const stopped = Chain.said('is room within', 'room within');
-    expect(stopped).toStartWith('data/generation/wild/zones.kyrt:9:38: ');
+    expect(stopped).toStartWith('data/generation/wild/chains.kyrt:9:38: ');
     expect(stopped).toContain('Place {e} "the hut on the {water}" room within {within} at {x}, {y}');
     expect(Chain.said('is room within', 'is cave within')).toContain(Chain.at(9, 'more is said of this place than'));
     expect(Chain.said('Observe {e}_scene', 'Observe hut_scene'))
@@ -91,14 +130,14 @@ describe('a chain of elements read as data', () => {
   });
 });
 
-describe('the lakes\' own chain', () => {
+describe('the land\'s own chains', () => {
   it('makes of each declaration, filled, what its own Kyr parses to', () => {
-    const t = RegionElements.template, kinds = ['lake', 'lakeside', 'hut', 'reeds', 'fisherman'];
+    const t = RegionElements.template, kinds = t.kinds();
     const ids = Object.fromEntries(kinds.map(k => [k, `lk7_${k}`]));
     const all = kinds.flatMap(k => [...t.of(k), ...t.stories(k)].flatMap(o => o.declares.map(d => ({ k, d }))));
     expect(all.length).toBeGreaterThan(12);
     for (const { k, d } of all) {
-      const values = { ...ids, e: ids[k]!, water: 'the "Long" Mere', x: 12, y: 0, within: 'z3', name: 'Wat Scully',
+      const values = { ...ids, e: ids[k]!, ...Object.fromEntries(t.roots().map(r => [r.stands.named, 'the "Long" Mere'])), x: 12, y: 0, within: 'z3', name: 'Wat Scully',
         folk: 'elf', he: 'she' };
       const [line] = ElementLowering.line(k, d, values), made = ModuleSource.read(line!);
       const match = ModuleParser.grammar.match(`Module t "t" {\n${made.kyr}\n}`);

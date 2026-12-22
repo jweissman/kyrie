@@ -152,8 +152,8 @@ export class RegionTracts {
   // "Ramavor": the navigation review).
   private static sightings(region: Region): string[] {
     const land = RegionGeography.atlas(region).land, q = JSON.stringify, lines: string[] = [];
-    // What the land grew is seen beside them, never in the place of one of them.
-    const views = [this.built(region), RegionElements.standing(region)].map(v => v.filter(s => s.afar));
+    // What the land grew is seen beside them, never in the place of one of them, nor one chain's in another's.
+    const views = [this.built(region), ...RegionElements.views(region)].map(v => v.filter(s => s.afar));
     const afar = views.flat(), seen = new Set<string>();
     for (const c of this.cells(region).filter(x => !['wood', 'fen'].includes(land.cover[x]!))) {
       const sights = views.flatMap(v => Vantage.seen(land, c, v.filter(s => s.cell !== c)
