@@ -85,10 +85,10 @@ export class Layers {
   // Imported from, imported when wanted, and imported for what loading it does (`import '../canon/canon-vocabulary'`).
   private static readonly importing =
     /(?:import|export)[^'"]*?from\s+['"](\.[^'"]+)['"]|import\(\s*['"](\.[^'"]+)['"]|^import\s+['"](\.[^'"]+)['"]/gm;
-  private static imports(text: string): string[] {
+  static imports(text: string): string[] {
     return [...text.matchAll(this.importing)].map(m => (m[1] ?? m[2] ?? m[3])!);
   }
-  private static files(dir: string): string[] {
+  static files(dir: string): string[] {
     return readdirSync(dir, { withFileTypes: true }).flatMap(d => d.isDirectory() ? this.files(join(dir, d.name))
       : /\.tsx?$/.test(d.name) && !d.name.endsWith('.d.ts') ? [join(dir, d.name)] : []);
   }
