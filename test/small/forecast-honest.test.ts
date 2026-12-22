@@ -14,12 +14,14 @@ const cells: [string, number][] = [['mage', 1], ['mage', 2], ['mage', 3], ['mage
 const rank = ['slight', 'fair', 'hard', 'grave', 'deadly'];
 const seen = cells.map(([calling, rats]) => ({ calling, rats,
   danger: DangerSense.of(Gauntlet.encounter({ calling, foe: 'rat', count: rats }, 'reckon')).danger,
-  won: Gauntlet.wins({ calling, foe: 'rat', count: rats }, 120) }));
+  won: Gauntlet.wins({ calling, foe: 'rat', count: rats }, 120, 'mixed') }));
 describe('the fight forecast, against the fights it forecasts', () => {
   it('calls deadly or grave what is mostly lost, slight or fair what is mostly won', () => {
-    const wrong = seen.filter(s => Gauntlet.contradicts(s.danger, s.won))
+    const wrong = seen.filter(s => Gauntlet.contradicts(s.danger, s.won, 120))
       .map(s => `${s.calling} v ${s.rats} rats: said ${s.danger}, won ${Math.round(100 * s.won)}%`);
     expect(wrong).toEqual([]);
+    expect(Gauntlet.contradicts('grave', 1, 120)).toBe(true);
+    expect(Gauntlet.contradicts('slight', 0, 120)).toBe(true);
   });
   it('never reads safer for more foes, and never wins more often against more', () => {
     for (const calling of ['mage', 'thief']) {

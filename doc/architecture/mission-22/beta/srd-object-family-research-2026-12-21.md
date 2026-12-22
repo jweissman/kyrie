@@ -289,6 +289,25 @@ trials despite the grave forecast, exceeding the existing 80% ceiling; no thresh
 proof failures, the four handbook reachability warnings, and CI contact-sheet review remain unresolved. No branch
 push has been made from this readiness pass.
 
+## Publication checks
+
+The subsequent pass repairs the five targeted failures. Item uses retain their parsed cast references, so the scroll
+of Protection from Evil links to its divine spell despite the equal arcane title. Numeric condition modifiers, item
+spell-DC bonuses and single-condition spell effects are handbook facts, with the effects still linked and targets
+retained; the duplicated protection paragraphs are concise. Repetition baselines only decrease: conditions 14 to 0,
+peoples 23 to 18. Magic remains at 147 and arms at 114. The link and repetition tests pass.
+
+The independent forecast sample now matches the engine's mixed tactics/plain-blow procedure and checks the existing
+win-rate thresholds against the existing Wilson confidence bounds, with all-win grave and all-loss slight negative
+controls. This is a correction to the sampled verifier, not a change to the game's warning or a wider threshold.
+The exact owlbear sample count is 48 with the intentional human lineage bonuses; its sampling ceiling is unchanged.
+
+Full lint passes with Node's heap at 4 GB inside the existing 5 GB heavy-run limit. All three small-suite shards pass:
+3,413 tests, no failures. The 22 changed non-small specs permitted locally pass 157 tests; bestiary and marvels remain
+for CI. Handbook generation completes with the four previously identified formation-reachability warnings. The five
+cached Haystack fights/narration proof failures are not erased; fresh full CI and 1280/390 contact sheets are requested
+on the published branch before any landing. These local results do not claim a green full lane or visual acceptance.
+
 ## Missing ability families to research next
 
 The 605-record manifest and the simulator point to shared blockers rather than isolated spell gaps:

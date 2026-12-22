@@ -1189,7 +1189,7 @@
     },
     "protection_from_chaos": {
       "name": "Protection from Chaos", "kind": "spell",
-      "description": "Ward one ally against harm and mental control for a minute per level.",
+      "description": "A protective ward.",
       "effects": [{ "kind": "apply", "status": "warded_from_chaos", "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "ally" }],
       "cost": 1, "spell": { "tradition": "divine", "level": 1, "domain": "law", "school": "abjuration" },
       "source": { "kyr": true, "srd35": "spell:protection-from-chaos", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
@@ -1197,7 +1197,7 @@
     },
     "protection_from_law": {
       "name": "Protection from Law", "kind": "spell",
-      "description": "Ward one ally against harm and mental control for a minute per level.",
+      "description": "A protective ward.",
       "effects": [{ "kind": "apply", "status": "warded_from_law", "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "ally" }],
       "cost": 1, "spell": { "tradition": "divine", "level": 1, "domain": "chaos", "school": "abjuration" },
       "source": { "kyr": true, "srd35": "spell:protection-from-law", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
@@ -1205,7 +1205,7 @@
     },
     "protection_from_good": {
       "name": "Protection from Good", "kind": "spell",
-      "description": "Ward one ally against harm and mental control for a minute per level.",
+      "description": "A protective ward.",
       "effects": [{ "kind": "apply", "status": "warded_from_good", "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "ally" }],
       "cost": 1, "spell": { "tradition": "divine", "level": 1, "school": "abjuration" },
       "source": { "kyr": true, "srd35": "spell:protection-from-good", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
@@ -1213,7 +1213,7 @@
     },
     "protection_from_evil_arcane": {
       "name": "Protection from Evil", "kind": "spell",
-      "description": "Ward one ally against harm and mental control for a minute per level.",
+      "description": "A protective ward.",
       "effects": [{ "kind": "apply", "status": "warded_from_evil", "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "ally" }],
       "cost": 1, "spell": { "tradition": "arcane", "level": 1, "school": "abjuration" },
       "source": { "kyr": true, "srd35": "spell:protection-from-evil", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
@@ -1221,7 +1221,7 @@
     },
     "protection_from_chaos_arcane": {
       "name": "Protection from Chaos", "kind": "spell",
-      "description": "Ward one ally against harm and mental control for a minute per level.",
+      "description": "A protective ward.",
       "effects": [{ "kind": "apply", "status": "warded_from_chaos", "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "ally" }],
       "cost": 1, "spell": { "tradition": "arcane", "level": 1, "school": "abjuration" },
       "source": { "kyr": true, "srd35": "spell:protection-from-chaos", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
@@ -1229,7 +1229,7 @@
     },
     "protection_from_good_arcane": {
       "name": "Protection from Good", "kind": "spell",
-      "description": "Ward one ally against harm and mental control for a minute per level.",
+      "description": "A protective ward.",
       "effects": [{ "kind": "apply", "status": "warded_from_good", "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "ally" }],
       "cost": 1, "spell": { "tradition": "arcane", "level": 1, "school": "abjuration" },
       "source": { "kyr": true, "srd35": "spell:protection-from-good", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
@@ -1237,7 +1237,7 @@
     },
     "protection_from_law_arcane": {
       "name": "Protection from Law", "kind": "spell",
-      "description": "Ward one ally against harm and mental control for a minute per level.",
+      "description": "A protective ward.",
       "effects": [{ "kind": "apply", "status": "warded_from_law", "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "ally" }],
       "cost": 1, "spell": { "tradition": "arcane", "level": 1, "school": "abjuration" },
       "source": { "kyr": true, "srd35": "spell:protection-from-law", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",

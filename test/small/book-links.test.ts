@@ -27,6 +27,12 @@ describe('the books\' links', () => {
     expect(entry('ancestry-gnome')!.refs ?? []).not.toContain('background-tinker');
   });
   it('reads a capital at a sentence\'s head, or inside a longer name, as no name', () => {
+    expect(entry('item-scroll-of-protection-from-evil')!.refs).toContain('ability-protection-from-evil');
+    expect(entry('item-staff-of-cinders')!.facts).toContainEqual(['Spell DC bonus', '3']);
+    expect(entry('condition-warded-from-chaos')!.facts?.find(([key]) => key === 'Modifiers')?.[1])
+      .toContain('+2 to every save');
+    expect(entry('ability-protection-from-chaos')!.facts?.find(([key]) => key === 'Effect')?.[1])
+      .toContain('One ally');
     expect(entry('ability-sleep')!.refs ?? []).not.toContain('item-dice');
     expect((entry('ancestry-human')!.refs ?? []).filter(r => r.startsWith('background-'))).toEqual([]);
   });

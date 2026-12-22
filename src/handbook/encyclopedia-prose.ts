@@ -33,6 +33,10 @@ export class EncyclopediaProse {
       ...s.sections ? { sections: s.sections.map(x => this.section(x, link)) } : {} };
   }
   static entry(e: Entry, link: Told['link']): Entry {
+    if (e.id.startsWith('ability:') && e.facts?.some(([key]) => key === 'Effect')) {
+      const told = HandbookText.mechanics(e.id.slice('ability:'.length), { link, elsewhere: this.elsewhere(e) });
+      return told ? { ...e, facts: e.facts.map(([key, value]) => [key, key === 'Effect' ? told : value]) } : e;
+    }
     if (e.id.startsWith('ability:') && e.rules?.length) {
       const told = HandbookText.mechanics(e.id.slice('ability:'.length), { link, elsewhere: this.elsewhere(e) });
       return told ? { ...e, rules: [told] } : e;

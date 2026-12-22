@@ -13,6 +13,8 @@ import type { CanonItemReader } from './catalog';
 import sky from '../../data/imbar/sky.json';
 import { CallingPage } from './calling-page';
 import { ReferenceSettlement } from '../world/reference-settlement';
+import { parseAbility } from 'kyr-lang';
+import { EffectShadows } from '../ports/effects';
 
 // The Player's Handbook, first part: who can be in a company and what they bring. Every line is read from the
 // catalog the game plays from.
@@ -207,16 +209,26 @@ export class CompanyChapters {
   // weapon's harm and an armour's class where it is one (a wonder: OR-2514).
   static item(id: string, i: ItemKind): Entry {
     return { id: `item:${id}`, title: i.name, status: HandbookStatus.of(i), kind: i.category,
+      refs: [...i.grants?.ability ? [`ability:${i.grants.ability}`] : [], ...this.usedAbilities(i)],
       facts: [...i.weapon ? [['Harm', `${i.weapon.damage} ${i.weapon.type}`] as [string, string]] : [],
         ...i.armor ? [['Armour class', String(i.armor.ac)] as [string, string]] : [],
         ...i.material ? [['Made of', i.material.replaceAll('_', ' ')] as [string, string]] : [],
+        ...i.modifiers?.bonusSpellDC ? [['Spell DC bonus', String(i.modifiers.bonusSpellDC)] as [string, string]] : [],
         ...i.value ? [['Worth', `${i.value}`] as [string, string]] : [], ...i.slot ? [['Worn', i.slot] as [string, string]] : []],
       rules: [...i.grants?.skill ? [`Brings ${Canon.skills[i.grants.skill]?.name ?? i.grants.skill} to whoever carries it equipped.`] : [],
         ...i.tool ? [`A tool of ${CompanyChapters.named(i.tool)}: one trained in it does better at its checks (+${Checks.toolBonus}); it lends one who is not nothing.`] : [],
         ...i.aids ? [`Used for ${CompanyChapters.named(i.aids)}: whoever carries it can do what needs it, and does a little better at its checks (+${Checks.toolBonus}), trained or not.`] : [],
         ...i.grants?.ability ? [`Lets its bearer use ${HandbookText.ability(i.grants.ability)}.`] : [],
-        ...i.use ? [`Used: ${HandbookText.use(i.use)}.`] : [], ...MechanicsText.modifiers(i.modifiers ?? {}).map(m => `${m}.`)],
+        ...i.use ? [`Used: ${HandbookText.use(i.use)}.`] : [],
+        ...MechanicsText.modifiers({ ...i.modifiers, bonusSpellDC: undefined }).map(m => `${m}.`)],
       ...CompanyChapters.plate(i), text: [i.description], notes: HandbookStatus.notes(i) };
+  }
+  private static usedAbilities(item: ItemKind): string[] {
+    if (!item.use) { return []; }
+    try {
+      return parseAbility('use', 'Use', item.use, EffectShadows.verb()).effects
+        .flatMap(effect => effect.kind === 'cast' ? [`ability:${effect.ability}`] : []);
+    } catch { return []; }
   }
   private static named(skills: string[]): string {
     return skills.map(k => Canon.skills[k]?.name.toLowerCase() ?? k).join(' and ');
