@@ -1,6 +1,7 @@
 import { Frozen } from '../frozen';
 import type { CampaignEvent } from './campaign-types';
 import { EventDelta } from './event-delta';
+import { JourneyLeg } from './journey-leg';
 import { CommandLedger } from './command-ledger';
 
 // The campaign's record: its entries, and beside them the ledger of what was done (CommandLedger), counted as each
@@ -13,8 +14,11 @@ export class CommandRecord {
   // which what is reckoned from it as it grows is kept by (LedUnchosen, LedAgain, Spent).
   readonly history: CampaignEvent[];
   // host: how an act is keyed for its draws (Campaign.actKey: undefined, where it is no act of the world as it stands).
-  constructor(private readonly host: { actKey(action: string): string | undefined },
-    readonly entries: CampaignEvent[] = []) { this.history = [...entries]; }
+  // crossing: whether the command under way is a later leg of a journey (JourneyLeg), its last entry so marked.
+  constructor(private readonly host: { actKey(action: string): string | undefined;
+    readonly crossing?: { readonly onward: boolean } }, readonly entries: CampaignEvent[] = []) {
+    this.history = [...entries];
+  }
   // Counted from the entries kept once, when first asked (a game restored), and as parts are done thereafter.
   get ledger(): CommandLedger {
     return this.counted ??= CommandLedger.of(this.history, e => this.host.actKey(e.action));
@@ -30,7 +34,8 @@ export class CommandRecord {
   append(parts: readonly CampaignEvent[]): CampaignEvent {
     this.history.length = this.entries.length;
     for (const part of parts) {
-      const kept = Frozen.deep(EventDelta.copied(part));
+      const copy = EventDelta.copied(part), leg = this.host.crossing?.onward && part === parts.at(-1);
+      const kept = Frozen.deep(leg ? JourneyLeg.mark(copy) : copy);
       this.entries.push(kept); this.history.push(kept);
     }
     return this.entries.at(-1)!;

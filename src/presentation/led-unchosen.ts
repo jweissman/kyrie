@@ -1,4 +1,4 @@
-import { EventDelta } from '../campaign/event-delta';
+import { EventDelta } from '../campaign/event-delta'; import { JourneyLeg } from '../campaign/journey-leg';
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
 import { Delta } from 'kyr-lang';
 import type { Candidate, Situation } from './promotion';
@@ -76,7 +76,7 @@ export class LedUnchosen {
     let n = 0;
     const oldest = Math.max(0, log.length - this.reach);
     for (let i = log.length - 1, decisions = 0; i >= oldest && decisions < 2 * this.after; i--) {
-      if (this.leg(log[i]!) || this.talked(log[i]!)) { continue; }
+      if (JourneyLeg.is(log[i]!) || this.talked(log[i]!)) { continue; }
       decisions++;
       const at = by.get(i);
       if (at?.here !== here) { break; }
@@ -107,7 +107,7 @@ export class LedUnchosen {
       // A journey's legs after its first are one decision (test/journey-receipt); and what was said in a talk was
       // chosen from the talk's own page, the place's four not on it (OR-10273: "To Myriil's store" passed over for
       // the questions put to Dayereth).
-      if (this.leg(log[i]!) || this.talked(log[i]!)) { continue; }
+      if (JourneyLeg.is(log[i]!) || this.talked(log[i]!)) { continue; }
       if (this.chosen(log[i]!, key)) { return n; }
       const at = by.get(i);
       if (!at?.drawn.has(key)) { continue; }
@@ -115,11 +115,6 @@ export class LedUnchosen {
       n++;
     }
     return n;
-  }
-  // A leg of a journey after its first, as Travel.go marks it: one decision of the player's, however many commands,
-  // and however many frames are built on the way (a journey told leg by leg from its receipts builds none).
-  static leg(event: CampaignEvent): boolean {
-    return !!(event as unknown as Record<symbol, true>)[Symbol.for('kyrie.journey-leg')];
   }
   // A command chosen from a talk's page: a word put to someone (its speaker), or the leave taken of them.
   static talked(event: CampaignEvent): boolean { return !!event.speaker || event.action.startsWith('take_leave('); }
