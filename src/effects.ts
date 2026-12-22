@@ -39,12 +39,12 @@ export class Effects {
     if (!condition || !Object.hasOwn(Content.statuses, id)) { throw new Error(`Unknown status ${id}`); }
     return condition;
   }
-  // Orsino's noActions: the holder loses its turn.
   // Whether a condition outlasts a fight: one that lasts until it is lifted (a curse, a disease), or one that runs on
   // the world's clock or until removed, however it would last in a fight (asleep for an hour).
   static lasting(s: { id: string; clock?: string }): boolean {
     return s.clock === 'world-time' || s.clock === 'until-removed' || Effects.status(s.id).lifetime === 'persistent';
   }
+  // Orsino's noActions: the holder loses its turn.
   static skips(id: string): boolean { return Conditions.skips(id); }
   // Orsino's gatherEffects (see GatheredModifiers).
   static modifiers(fighter: Fighter): Modifiers { return GatheredModifiers.of(fighter); }
@@ -54,8 +54,7 @@ export class Effects {
   }
   // Orsino's effectiveStats: scores with attribute modifiers added.
   static scores(fighter: Fighter): Record<Attribute, number> {
-    const m = Effects.modifiers(fighter).attributes ?? {};
-    const out = {} as Record<Attribute, number>;
+    const m = Effects.modifiers(fighter).attributes ?? {}, out = {} as Record<Attribute, number>;
     for (const a of ATTRIBUTES) { out[a] = Math.max(1, fighter[a] + (m[a] ?? 0)); }
     return out;
   }
