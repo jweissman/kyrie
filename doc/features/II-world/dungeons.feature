@@ -4,6 +4,11 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Dungeons and sites
 
+  Scenario: generated traps scale their DC by deep-level depth
+    Spec: test/small/deep-country.test.ts
+    In: the first dungeon's own country
+    Test: scales generated trap DC tiers with depth
+
   Scenario: No way below ground joins places whose depths differ by more than one, generated or authored (OR-9201)
     Spec: test/small/depth-steps.test.ts
     In: a way below ground

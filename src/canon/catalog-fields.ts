@@ -8,7 +8,7 @@ import type { Homeland } from '../rules/catalog-schema';
 // refuses it.
 const source = ['orsino', 'kyr', 'fidelity', 'notes', 'srd35', 'conversion'];
 const fields = {
-  species: ['name', 'description', 'variantOf', 'type', 'kind', 'looks', 'material', 'requires', 'abundance', 'alone',
+  species: ['name', 'description', 'variantOf', 'type', 'kind', 'alignment', 'looks', 'material', 'requires', 'abundance', 'alone',
     'statistics', 'abilities', 'traits', 'defenses', 'resistances', 'temperament', 'habitats', 'variations',
     'portrait', 'worth', 'omits', 'source', 'tongues'],
   statistics: ['attributes', 'hitPoints', 'hitDie', 'hitDice', 'level', 'weapon', 'armor', 'primary', 'actions',

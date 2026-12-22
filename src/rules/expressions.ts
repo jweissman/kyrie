@@ -25,7 +25,8 @@ export class Expressions {
     return hash >>> 0;
   }
   private keys?: number;
-  constructor(private readonly base: string) {}
+  // overrides: functions this one reads otherwise than the kernel's (a forecast's dice at their mean: Tactics).
+  constructor(private readonly base: string, private readonly overrides?: Record<string, DeemFunc>) {}
   // Draws from here on from the stream of a key (a fight's round and whose turn it is: Battle), each key its own,
   // seeded by the seed and the key: random draws keyed by stable identity, not one sequential stream (AGENTS.md), so
   // that what one drawer does never moves another's dice (OR-6302). The empty key is the seed's own stream.
@@ -35,7 +36,8 @@ export class Expressions {
     if (!stream) {
       const seed = this.key ? Expressions.seed(this.key, this.keys ??= Expressions.seed(`${this.base}|`))
         : Expressions.seed(this.base);
-      stream = new Deem({ seed, stdlib: Expressions.functions });
+      const stdlib = this.overrides ? { ...Expressions.functions, ...this.overrides } : Expressions.functions;
+      stream = new Deem({ seed, stdlib });
       this.streams.set(this.key, stream);
     }
     return stream;

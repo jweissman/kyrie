@@ -1,7 +1,9 @@
 import type { Fighter } from '../model';
-import type { ArenaAbility, Target } from 'kyr-lang';
+import type { ArenaAbility, Effect, Target } from 'kyr-lang';
 import { Effecting } from './effecting';
 import { FighterBody } from './fighter-body';
+import { ActorValues } from './actor-values';
+import { Conditions } from '../ports/conditions';
 
 export class Targeting {
   // A creature whose allegiance has changed (Orsino's charm) sees its own side as the enemy and the other as friends;
@@ -49,9 +51,27 @@ export class Targeting {
   // bears, or its body's kind or type (a wolf is an animal and a beast, though no trait says so: Orsino's Hold Animal
   // had fallen on none, srd-proving-cases.md case 48).
   static bears(f: Fighter, trait: string): boolean {
+    const alignment = FighterBody.alignment(f);
+    if (alignment === trait || alignment?.split(' ').includes(trait)) { return true; }
     const body = FighterBody.of(f);
+    if (trait === 'living') { return !body || !['undead', 'construct'].includes(body.type ?? ''); }
     if (f.traits?.includes(trait)) { return true; }
     return !!body && (body.kind === trait || body.type === trait);
+  }
+  static withinHitDice(effect: Effect, fighter: Fighter): boolean {
+    const range = effect.targetHitDice;
+    if (!range) { return true; }
+    const dice = ActorValues.hitDice(fighter);
+    return dice >= (range.min ?? 1) && dice <= (range.max ?? Infinity);
+  }
+  static eligible(effect: Effect, fighter: Fighter): boolean {
+    return (!effect.targetTrait || this.bears(fighter, effect.targetTrait)) && this.withinHitDice(effect, fighter)
+      && (!effect.targetWithoutStatus || !fighter.statuses.some(status =>
+        Conditions.resolve(status.id) === Conditions.resolve(effect.targetWithoutStatus!)));
+  }
+  static validate(effect: Effect) {
+    if (effect.targetWithoutStatus !== undefined && (typeof effect.targetWithoutStatus !== 'string'
+      || !Conditions.of(effect.targetWithoutStatus))) { throw new Error('Unknown excluded target status'); }
   }
   static selected(target: Target): boolean { return ['enemy', 'ally', 'dead ally'].includes(target); }
 }

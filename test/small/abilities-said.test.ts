@@ -13,8 +13,10 @@ describe('every catalog ability as an effect sentence', () => {
     // lizardfolk's Blade and bite (OR-2628), whose blow with the body's own weapon has no sentence yet; 423 with Take
     // the high ground (OR-2630); 425 with Aphrodite's Fair Face and Winter's Long Frost (29 November, night); 426
     // with the SRD's Flare and its Dazzled condition (OR-8484); 464 with the spells' structure pass, 38 hand entries
-    // standing for Orsino's at the SRD's level or school (OR-9874).
-    expect(census.total).toBe(464);
+    // standing for Orsino's at the SRD's level or school (OR-9874);
+    // 512 with the SRD's breadth of 28 December (the ability-score enhancements, the mass cures, the inflictions, the
+    // protections, the first-level schools and the high levels).
+    expect(census.total).toBe(512);
     expect(census.equal).toBeGreaterThanOrEqual(329);
   });
   it('never prints a sentence that fails to parse or comes back different', () => {

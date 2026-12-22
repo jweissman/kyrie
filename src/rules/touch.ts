@@ -13,14 +13,19 @@ import type { Fighter } from '../model';
 export class Touch {
   static lands(effect: Effect, actor: Fighter | undefined, target: Fighter, context: EffectContext): boolean {
     if (!effect.touch || !actor || !context.expressions) { return true; }
-    if (Images.intercepted(actor, target, context, effect.touch === 'ranged')) { return false; }
+    if (Images.intercepted(actor, target, context, effect.touch === 'ranged')) {
+      context.hook?.(actor, 'onAttackResolved', target, context);
+      return false;
+    }
     const expressions = context.expressions;
     const roll = Fighting.touch(Effecting.given.combatant(actor), Effecting.given.combatant(target),
       sides => expressions.number(`1d${sides}`), effect.touch === 'ranged');
     context.events.push({ type: 'attack', turn: context.turn, actor: actor.id, target: target.id, die: roll.die,
       need: roll.need, toHit: roll.toHit, armorClass: roll.armorClass, weapon: '', touch: effect.touch,
       success: roll.success, critical: false, ...roll.evasion?.evaded ? { evaded: true } : {},
-      ...roll.concealment?.missed ? { concealed: true } : {} });
+      ...roll.concealment?.missed ? { concealed: true,
+        ...roll.concealment.rangedWard ? { deflected: true } : {} } : {} });
+    context.hook?.(actor, 'onAttackResolved', target, context);
     return roll.success;
   }
   // The chance one of an ability's touches lands on a target, before the die (the aim's odds); none if it has none.

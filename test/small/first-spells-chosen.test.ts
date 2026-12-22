@@ -29,12 +29,13 @@ describe('a caster\'s first spells, chosen', () => {
   it('asks for the whole hand at once, every spell in view, the way\'s own picks taken until others are', () => {
     const flow = made('mage', 'evoker'), picks = FirstSpells.picks('evoker', FirstSpells.own('mage'));
     // Shocking Grasp at the SRD's first level since srd-proving-cases.md case 35.
-    const learn = step(flow, 'learn'), school = ['burning_hands', 'firebolt', 'magic_missile', 'shocking_grasp', 'spark'];
+    const learn = step(flow, 'learn'), school = ['burning_hands', 'firebolt', 'gravity_press', 'magic_missile',
+      'shocking_grasp', 'spark'];
     expect([flow.current(), learn.ask, learn.many, learn.all, learn.picked]).toEqual(['learn',
       'Which three spells did you learn first?', 3, true, picks.slice(0, 3)]);
     expect(flow.member.spells).toEqual(picks);
     // The art's own first, every one with its school's emblem; the calling's own Light is not offered again.
-    expect([learn.emblems, learn.cards.slice(0, 5).map(c => c.id).sort()]).toEqual([true, school]);
+    expect([learn.emblems, learn.cards.slice(0, school.length).map(c => c.id).sort()]).toEqual([true, school]);
     expect(learn.cards.find(c => c.id === 'sleep')!.emblem).toBe('enchanter');
     expect(learn.cards.some(c => c.id === 'conjure_light')).toBe(false);
     expect(learn.cards.find(c => c.id === 'firebolt')!.entry!.facts).toContainEqual(['Of', 'Evocation']);

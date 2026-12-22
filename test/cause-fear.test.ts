@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { Battle } from '../src/arena';
 import { Content } from '../src/content';
+import { Effects } from '../src/effects';
+import { Creation } from '../src/rules/creation';
 import type { CombatEvent, Fighter } from '../src/model';
 
 // Cause Fear, the SRD's (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 20),
@@ -23,6 +25,41 @@ const battle = (seed: string) => {
 const save = (events: CombatEvent[]) => events.find(e => e.type === 'save' && e.target === 'g5');
 const afraid = (b: Battle) => b.state.combatants.find(f => f.id === 'g5')!.statuses.find(s => s.id === 'fear')?.remaining;
 describe('Cause Fear, by the SRD\'s numbers', () => {
+  it('Doom affects living foes of any Hit Dice only when they fail their fear save', () => {
+    expect(Creation.spellbook('divine', 1)).toContain('doom');
+    const removal = Content.abilities.find(ability => ability.id === 'remove_fear')!.effects
+      .find(effect => effect.kind === 'remove');
+    if (!removal || removal.kind !== 'remove') { throw new Error('Remove Fear must remove fear'); }
+    expect(Effects.removes(removal, 'srd_shaken')).toBe(true);
+    const seen = new Set<boolean>();
+    for (const seed of ['doom-a', 'doom-b', 'doom-c', 'doom-d', 'doom-e', 'doom-f']) {
+      const caster = { ...cleric(), level: 5, wisdom: 22, abilities: ['doom'], prepared: [['doom']], ready: [['doom']] };
+      const human = at(c.character('warrior', 'living', 'goblins'), 8);
+      human.wisdom = 1;
+      const wolf = at(c.creature('wolf', 'wolf', 'goblins'), 1);
+      const undead = at(c.creature('zombie', 'undead', 'goblins'), 1);
+      const construct = at(c.creature('iron_golem', 'construct', 'goblins'), 1);
+      const b = new Battle({ id: 'doom', combatants: [caster, human, wolf, undead, construct],
+        abilities: Content.abilities }, seed, 200);
+      for (let turn = 0; turn < 30 && b.state.actor !== 'cleric'; turn++) {
+        b.step(b.legalCommands().find(command => command.ability === 'wait') ?? b.chosen());
+      }
+      expect(b.legalCommands().filter(command => command.ability === 'doom').map(command => command.target).sort())
+        .toEqual(['living', 'wolf']);
+      const before = b.state.combatants.find(fighter => fighter.id === 'living')!;
+      const hit = Effects.modifiers(before).toHit ?? 0, saveBefore = Effects.saveModifier(before, 'will');
+      const events = b.step({ actor: 'cleric', ability: 'doom', target: 'living' });
+      const saved = events.find(event => event.type === 'save' && event.target === 'living');
+      expect(saved?.type).toBe('save');
+      if (saved?.type !== 'save') { throw new Error('Doom must allow a save'); }
+      seen.add(saved.success);
+      const after = b.state.combatants.find(fighter => fighter.id === 'living')!;
+      expect(after.statuses.some(status => status.id === 'srd_shaken')).toBe(!saved.success);
+      expect(Effects.modifiers(after).toHit ?? 0).toBe(hit - (saved.success ? 0 : 2));
+      expect(Effects.saveModifier(after, 'will')).toBe(saveBefore - (saved.success ? 0 : 2));
+    }
+    expect(seen).toEqual(new Set([false, true]));
+  });
   it('is a first-level necromancy of Death, aimed only at a foe of five Hit Dice or fewer', () => {
     const e = fear.effects[0]!;
     expect([fear.spell!.level, fear.spell!.school, fear.spell!.domain, e.target, e.hitDice, e.save?.kind,

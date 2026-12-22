@@ -124,6 +124,8 @@ export class SheetCensus {
     'To be struck': /^ac$/, 'Hit points': /^(hp|maxHp)$/, Drained: /^level$/,
     'Each level adds': /^(hitDie|score:constitution)$/, 'To act first': /^initiative$/,
     'Hurt less by': /^mod:resistances$/, 'Hurt more by': /^mod:resistances$/, 'Not hurt by': /^mod:immune$/,
+    'Spell damage': /^mod:bonusSpellDamage$/, Healing: /^mod:bonusHealing$/, 'To evade': /^mod:evasion$/,
+    'Turns aside': /^mod:resist$/,
     'Their spells': /^mod:bonusSpellDC$/, 'Can carry': /^(capacity|load)$/, 'Out of reach': /^mod:untargetable$/ };
   private static plus(c: Creature, more: Partial<Creature>): Creature { return { ...c, ...more }; }
   // A thing worn or wielded in place of what was in its slot.

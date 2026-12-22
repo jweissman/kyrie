@@ -17,7 +17,8 @@ export interface Source {
 export type Omissions = Record<string, string>;
 // Status hooks: Orsino effect lists that run when the holder attacks, hits, is attacked or is missed.
 export interface Hooks {
-  onAttack?: Effect[]; onAttackHit?: Effect[]; onAttacked?: Effect[]; onMissReceived?: Effect[];
+  onAttack?: Effect[]; onAttackHit?: Effect[]; onAttackResolved?: Effect[];
+  onAttacked?: Effect[]; onMissReceived?: Effect[];
   // The holder's own moments: the fight beginning, this condition lapsing, its casting of an offensive spell.
   onCombatStart?: Effect[]; onExpire?: Effect[]; onOffensiveCasting?: Effect[]; onHeal?: Effect[];
   // Answers to what a creature on the other side does, by Orsino's key (onEnemyMelee, onEnemyAttack, onEnemyCasting).
@@ -113,7 +114,7 @@ export interface Ability {
   // A big blow a creature must wind up for a turn first ("rears up on its hind legs"); stun it and it is lost.
   windup?: string;
   // resistance: it allows spell resistance (the SRD's "Spell Resistance: Yes", not harmless: see SpellResistance).
-  spell?: { tradition: 'arcane' | 'divine'; level: number; school?: string; domain?: string; resistance?: boolean };
+  spell?: { tradition: 'arcane' | 'divine'; level: number; school?: string; domain?: string; subschool?: string; resistance?: boolean };
   // Orsino's ability level gate for a technique (a level-2 skill such as Meditate).
   level?: number;
   // Orsino's spell save: offensive spells whose damage halves or negates give each target a save first.
@@ -224,6 +225,7 @@ export interface Overlay {
 }
 export interface Species {
   name: string; description: string; variantOf?: string; type?: string; kind?: 'animal' | 'monster' | 'spirit' | 'device';
+  alignment?: Alignment;
   // What it looks like, for whoever paints it; and what it is made of (data/catalog/materials.json), for a device.
   looks?: string; material?: string;
   // The tongues a thinking kind speaks, where it is not Common alone (a dragon's Draconic): see Tongues.
@@ -369,6 +371,9 @@ export interface Charm {
   arcanum?: { n: number; gift: string; bound: string; touches: string; unbuilt?: { gift?: string; bound?: string };
     after?: string[] };
 }
+export type Alignment = 'lawful good' | 'neutral good' | 'chaotic good'
+  | 'lawful neutral' | 'neutral' | 'chaotic neutral'
+  | 'lawful evil' | 'neutral evil' | 'chaotic evil';
 export interface Domain {
   name: string; alignment: 'good' | 'neutral' | 'evil'; description?: string; spellDomain?: string;
   blessing?: { modifiers: Modifiers; omits?: Omissions; unsupported?: Omissions }; source: Source;

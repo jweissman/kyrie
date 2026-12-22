@@ -18,7 +18,7 @@ import { MathematicalTraces } from './mathematical-traces';
 import { RegionBooks } from './region-books';
 
 interface Piece { name: string; text: string; effect?: string; omits?: Record<string, string>; source: string }
-export interface Trap extends Piece { mechanism: string; sign: string }
+export interface Trap extends Piece { mechanism: string; sign: string; dc?: { alert: number; disable: number } }
 // How a wonder stands in a country (data/generation/scenes/wonders.json): where, what it is called, how it is met,
 // how it looks before anyone meets it, what it does to whoever does, and how it is after.
 interface Met { where: 'wild' | 'within'; name: string; verb: string; seen: string; taken: string; after: string;

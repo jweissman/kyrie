@@ -50,7 +50,7 @@ export class Conditions {
       + Math.sign(modifiers.saveVersusAll ?? 0) + this.sum(modifiers.saves) + this.sum(modifiers.attributes)
       + this.sum(modifiers.resistances) + this.sum(modifiers.resist) + (modifiers.immune?.length ?? 0)
       + (modifiers.tempHp ? 1 : 0) + (modifiers.images ? 1 : 0) + (heals ? 1 : 0)
-      + (modifiers.concealment ? 1 : 0) - (modifiers.noActions && !heals ? 2 : 0)
+      + (modifiers.concealment || modifiers.rangedConcealment ? 1 : 0) - (modifiers.noActions && !heals ? 2 : 0)
       - (modifiers.noSpellcasting ? 1 : 0);
   }
   private static installed(): ConditionDomain { return Installed.need('conditions'); }

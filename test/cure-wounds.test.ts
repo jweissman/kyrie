@@ -32,6 +32,12 @@ describe('the cure family, by the SRD\'s numbers', () => {
     expect(['cure', 'cure_moderate', 'cure_serious', 'cure_critical']
       .map(id => Content.abilities.find(a => a.id === id)!.spell!.level)).toEqual([1, 2, 3, 4]);
   });
+  it('keeps the mass cures\' dice and caster-level caps', () => {
+    const mass = ['cure_light_mass', 'cure_moderate_mass', 'cure_serious_mass', 'cure_critical_mass'];
+    expect(mass.map(id => mean(id, 1))).toEqual([5.5, 10, 14.5, 19]);
+    expect(mass.map(id => mean(id, 50))).toEqual([29.5, 39, 48.5, 58]);
+    expect(mass.map(id => Content.abilities.find(a => a.id === id)!.spell!.level)).toEqual([5, 6, 7, 8]);
+  });
   it('mends a first-level cleric\'s wounds by 1d8 and one, a fifth-level\'s by 1d8 and five, the same die', () => {
     for (const seed of ['a', 'b', 'c', 'd', 'e', 'f']) {
       const [first] = healed(1, seed), [fifth] = healed(5, seed);

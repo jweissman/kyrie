@@ -34,7 +34,8 @@ export class EncyclopediaProse {
   }
   static entry(e: Entry, link: Told['link']): Entry {
     if (e.id.startsWith('ability:') && e.rules?.length) {
-      const told = HandbookText.mechanics(e.id.slice('ability:'.length), { link, elsewhere: this.elsewhere(e) });
+      const id = e.id.slice('ability:'.length);
+      const told = HandbookText.twin(id) ?? HandbookText.mechanics(id, { link, elsewhere: this.elsewhere(e) });
       return told ? { ...e, rules: [told] } : e;
     }
     if (!e.id.startsWith('species:') || !e.rulesOf) { return e; }

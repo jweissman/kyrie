@@ -3,6 +3,7 @@ import { Battle, createArena } from '../src/arena';
 import { Content } from '../src/content';
 import { parseAbility } from 'kyr-lang';
 import { FantasyVerbs } from '../src/canon/fantasy-verbs';
+import { Effects } from '../src/effects';
 import type { Fighter, Scenario } from '../src/model';
 
 // Turn order is Orsino's initiative (d20 + DEX modifier + initiative bonus, rolled each round); the fixture fixes it
@@ -69,6 +70,26 @@ describe('controlled English effect resolution', () => {
     Fixture.use(damage, 'goblins-1');
     expect(damage.state.combatants.find(f => f.id === 'goblins-1')!.hp).toBe(25);
   });
+  it('casts Bull\'s Strength, raises the ally\'s score by four, and spends a spell slot', () => {
+    const scenario = Fixture.scenario('Defend.');
+    const caster = scenario.combatants[0]!;
+    caster.level = 7;
+    caster.abilities.push('bulls_strength');
+    caster.maxSlots = [0, 1]; caster.slots = [0, 1];
+    caster.prepared = [[], ['bulls_strength']]; caster.ready = [[], ['bulls_strength']];
+    const ally = scenario.combatants[1]!;
+    const strength = Effects.scores(ally).strength;
+    const battle = new Battle(scenario, 'bulls-strength');
+
+    battle.step({ actor: caster.id, ability: 'bulls_strength', target: ally.id });
+
+    const affected = battle.state.combatants.find(f => f.id === ally.id)!;
+    expect(Effects.scores(affected).strength).toBe(strength + 4);
+    expect(affected.statuses.find(s => s.id === 'strengthened')).toMatchObject({
+      amount: 4, remaining: 70
+    });
+    expect(battle.state.combatants.find(f => f.id === caster.id)!.slots).toEqual([0, 0]);
+  });
   it('drains only the actual HP lost and never overheals', () => {
     const battle = Fixture.battle('Deal 5 true damage to self. Drain 99 health from enemy.');
     Fixture.use(battle, 'goblins-1');
@@ -123,5 +144,119 @@ describe('controlled English effect resolution', () => {
     expect(() => Fixture.battle('Apply nonsense to self for 2 turns.')).toThrow();
     expect(() => Fixture.battle('Deal 3 nonsense damage to enemy.')).toThrow();
     expect(() => Fixture.battle('Grant 3 nonexistent_resource to self.')).toThrow();
+  });
+});
+
+describe('SRD ability-score enhancement spells', () => {
+  it('casts the ability-score enhancement family at SRD values and durations', () => {
+    const family = [
+      { id: 'bulls_strength', status: 'strengthened', attribute: 'strength', level: 2, mass: false },
+      { id: 'bulls_strength_mass', status: 'strengthened', attribute: 'strength', level: 6, mass: true },
+      { id: 'cats_grace', status: 'srd_agile', attribute: 'dexterity', level: 2, mass: false },
+      { id: 'cats_grace_mass', status: 'srd_agile', attribute: 'dexterity', level: 6, mass: true },
+      { id: 'eagles_splendor', status: 'srd_splendid', attribute: 'charisma', level: 2, mass: false },
+      { id: 'eagles_splendor_mass', status: 'srd_splendid', attribute: 'charisma', level: 6, mass: true },
+      { id: 'foxs_cunning', status: 'srd_cunning', attribute: 'intelligence', level: 2, mass: false },
+      { id: 'foxs_cunning_mass', status: 'srd_cunning', attribute: 'intelligence', level: 6, mass: true },
+      { id: 'owls_wisdom', status: 'srd_wise', attribute: 'wisdom', level: 2, mass: false },
+      { id: 'owls_wisdom_mass', status: 'srd_wise', attribute: 'wisdom', level: 6, mass: true },
+    ] as const;
+    for (const spell of family) {
+      const scenario = Fixture.scenario('Defend.'), caster = scenario.combatants[0]!;
+      caster.level = 12;
+      caster.abilities.push(spell.id);
+      const slots = Array.from({ length: spell.level }, (_, i) => Number(i === spell.level - 1));
+      caster.maxSlots = [...slots]; caster.slots = [...slots];
+      caster.prepared = Array.from({ length: spell.level }, (_, i) => i === spell.level - 1 ? [spell.id] : []);
+      caster.ready = caster.prepared.map(row => [...row]);
+      const company = scenario.combatants.filter(f => f.team === caster.team);
+      const recipients = spell.mass ? company : [company[1]!];
+      const scores = new Map(recipients.map(f => [f.id, Effects.scores(f)[spell.attribute]]));
+      const battle = new Battle(scenario, spell.id);
+      const command = battle.legalCommands().find(c => c.ability === spell.id
+        && (spell.mass || c.target === recipients[0]!.id));
+      expect(command).toBeDefined();
+      battle.step(command!);
+
+      for (const recipient of recipients) {
+        const affected = battle.state.combatants.find(f => f.id === recipient.id)!;
+        expect(Effects.scores(affected)[spell.attribute]).toBe(scores.get(recipient.id)! + 4);
+        expect(affected.statuses.find(s => s.id === spell.status)).toMatchObject({
+          amount: 4, remaining: 120
+        });
+      }
+      expect(battle.state.combatants.find(f => f.id === caster.id)!.slots?.[spell.level - 1]).toBe(0);
+    }
+  });
+});
+
+describe('SRD mass cure spells', () => {
+  it('casts each mass cure on every ally and spends its correct slot', () => {
+    const family = [
+      { id: 'cure_light_mass', level: 5 },
+      { id: 'cure_moderate_mass', level: 6 },
+      { id: 'cure_serious_mass', level: 7 },
+      { id: 'cure_critical_mass', level: 8 },
+    ] as const;
+    for (const spell of family) {
+      const scenario = Fixture.scenario('Defend.'), caster = scenario.combatants[0]!;
+      caster.level = 16;
+      caster.abilities.push(spell.id);
+      const slots = Array.from({ length: spell.level }, (_, i) => Number(i === spell.level - 1));
+      caster.maxSlots = [...slots]; caster.slots = [...slots];
+      caster.prepared = Array.from({ length: spell.level }, (_, i) => i === spell.level - 1 ? [spell.id] : []);
+      caster.ready = caster.prepared.map(row => [...row]);
+      for (const fighter of scenario.combatants) { fighter.hp = 1; fighter.maxHp = 100; }
+      const company = scenario.combatants.filter(f => f.team === caster.team);
+      const battle = new Battle(scenario, spell.id);
+      const command = battle.legalCommands().find(c => c.ability === spell.id);
+      expect(command).toBeDefined();
+      battle.step(command!);
+
+      const healing = battle.events.filter(e => e.type === 'heal');
+      expect(healing).toHaveLength(company.length);
+      expect(healing.every(e => e.type === 'heal' && company.some(f => f.id === e.target))).toBe(true);
+      expect(battle.state.combatants.filter(f => f.team === caster.team).every(f => f.hp > 1)).toBe(true);
+      expect(battle.state.combatants.filter(f => f.team !== caster.team).every(f => f.hp === 1)).toBe(true);
+      expect(battle.state.combatants.find(f => f.id === caster.id)!.slots?.[spell.level - 1]).toBe(0);
+    }
+  });
+});
+
+describe('SRD Mass Heal', () => {
+  it('heals each ally by caster level up to 250, clears represented afflictions, and spends a ninth-level slot', () => {
+    for (const [level, amount] of [[20, 200], [30, 250]] as const) {
+      const scenario = Fixture.scenario('Defend.'), caster = scenario.combatants[0]!;
+      caster.level = level;
+      caster.abilities.push('mass_heal');
+      const slots = Array.from({ length: 9 }, (_, i) => Number(i === 8));
+      caster.maxSlots = [...slots]; caster.slots = [...slots];
+      caster.prepared = Array.from({ length: 9 }, (_, i) => i === 8 ? ['mass_heal'] : []);
+      caster.ready = caster.prepared.map(row => [...row]);
+      for (const fighter of scenario.combatants) { fighter.hp = 1; fighter.maxHp = 300; }
+      const company = scenario.combatants.filter(f => f.team === caster.team);
+      const ally = company.find(f => f.id !== caster.id)!;
+      ally.statuses.push({ id: 'poisoned', remaining: 5 }, { id: 'blessed', remaining: 5 });
+      const battle = new Battle(scenario, `mass-heal-${level}`);
+      const command = battle.legalCommands().find(c => c.ability === 'mass_heal');
+      expect(command).toBeDefined();
+      battle.step(command!);
+
+      const heals = battle.events.filter(e => e.type === 'heal');
+      expect(heals).toHaveLength(company.length);
+      expect(heals.every(e => e.type === 'heal' && e.amount === amount && company.some(f => f.id === e.target))).toBe(true);
+      expect(battle.state.combatants.find(f => f.id === ally.id)!.statuses.map(s => s.id)).toEqual(['blessed']);
+      expect(battle.state.combatants.find(f => f.id === caster.id)!.slots?.[8]).toBe(0);
+    }
+  });
+});
+describe('a broad save and its kinds', () => {
+  it('counts what one source gives to will and to fear once in a save against fear', () => {
+    const plain = new Content('sturdy').character('warrior', 'w', 'fighters');
+    const sturdy = { ...plain, traits: [...plain.traits ?? [], 'sturdy'] };
+    const calm = { ...plain, statuses: [{ id: 'calm', remaining: 3 }] };
+    const more = (f: typeof plain, kind: string) => Effects.saveModifier(f, kind) - Effects.saveModifier(plain, kind);
+    expect(['will', 'fear', 'charm', 'poison'].map(kind => more(sturdy, kind))).toEqual([1, 1, 1, 1]);
+    expect(['will', 'fear', 'poison'].map(kind => more(calm, kind))).toEqual([2, 2, 0]);
   });
 });
