@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { Situations } from 'kyr-lang';
 import { WhyProcess } from '../../src/cli/why-process';
+import { Processes } from '../../src/process';
 
 // A Situation of Incidents (BRIEF §6; AU-55, OR-196): what a bounded scene is, said over the facts its declarations
 // keep, lowered to a record and no rule, so that play is as it was; its phase is the first that holds (done, turned,
@@ -82,5 +83,40 @@ describe('a Situation of Incidents', () => {
     const t = await Tiny.start(unserved, { horizon: [] });
     expect(Situations.lint(t.campaign.module)).toContain('Situation leaving\'s incident dog waits on gate, but no act '
       + 'serves it: none writes what resolves it, so no act waits.');
+  });
+});
+
+// Done with its core unresolved, a situation is left, and says what stands (OR-10480): an aim like any other, held
+// while that is so, with the situation's own identity and history. A man at a mill to be put out of it, and a way out
+// past him.
+const mill = `Place yard "the yard" is room at 0, 0 outdoors. Place road "the road" is room at 1, 0 outdoors.
+  Company party "You" of 1 at yard. Relation out(entity). Relation slipped(group). Entity man: entity "the captain".
+  Passage gate "the ford road" is passage between yard and road.
+  Action oust(actor: group) "Put him out" { Requires at(actor, yard) and not out(man). On success { Assert out(man). } }
+  Rule away when at(party, road) and not slipped(party) { Assert slipped(party). }
+  Situation held "The mill" at yard {
+    Core captain "the captain in the yard" of man resolved when out(man).
+    Turn "he is gone" when out(man).
+    Done when slipped(party) or out(man).
+    Left "The captain still holds the mill." toward man.
+  }`;
+describe('a Situation left', () => {
+  const aims = (t: Tiny) => Processes.held(t.campaign).map(p => [p.id, p.kind, p.phase, p.target.subject]);
+  it('is no aim while it is open, is one once it is done with its core unresolved, and is met by resolving it', async () => {
+    const t = await Tiny.start(mill, { horizon: [] });
+    expect([phase(t), aims(t)]).toEqual(['captain', []]);
+    await t.play('To the road');
+    expect([phase(t), aims(t)]).toEqual(['left', [['t__held_left', 'situation', 'left', 't__man']]]);
+    await t.play('To the yard');
+    expect(t.campaign.offered().filter(a => Processes.held(t.campaign)[0]!.advancedBy(a)).map(a => a.schema ?? a.id))
+      .toEqual(['t__oust']);
+    await t.play('Put him out');
+    expect([phase(t), aims(t)]).toEqual(['done', []]);
+    // Its history is the situation's, from what was done in it before it was left to what ended it.
+    expect(Processes.find(t.campaign, 't__held_left')!.history.flatMap(h => h.moved.map(m => `${m.from} -> ${m.to}`)))
+      .toEqual(['captain -> left', 'left -> done']);
+  });
+  it('is refused where it has no core to leave', async () => {
+    await expect(Tiny.start(mill.replace('Core captain', 'Incident captain'), { horizon: [] })).rejects.toThrow('no Core');
   });
 });

@@ -1,3 +1,4 @@
+import { SceneAims } from './scene-aims';
 import { SceneHeads } from './scene-heads';
 import { SceneNames } from './scene-names';
 import type { SceneFile } from './scene-types';
@@ -11,6 +12,7 @@ import type { SceneFile } from './scene-types';
 //       wenna will: Wenna Hale, behind the grille; of Wenna; after means; resolved when Wenna is with you   (OR-9506)
 //       turn: Morrow is gone from the mill; when you have beaten Morrow or you have paid Morrow
 //       done when you slipped out or you were thrown out or …
+//       left: Captain Morrow still holds the mill.; toward the yard   (done, its core unresolved: an aim; OR-10480)
 // Each lowers to the Situation the engine holds (an Incident each, the core's Core, its Turn and its Done); every
 // condition in the glossary's words.
 export class SceneStakes {
@@ -39,10 +41,15 @@ export class SceneStakes {
     if (turn) {
       return { id: 'turned', text: `Turn ${JSON.stringify(turn[1]!.trim())} when ${this.said(turn[2]!, at)}.` };
     }
+    const left = /^left:\s*(.+?);\s*toward\s+(.+)$/.exec(text);
+    if (left) {
+      return { id: 'left', text: `Left ${JSON.stringify(left[1]!.trim())} toward ${SceneAims.toward(left[2]!, at.names,
+        { file: at.file, line: at.line })}.` };
+    }
     const m = /^(core\s+)?([\w ]+?):\s*(.+?);\s*of\s+(.+?);\s*(?:after\s+(.+?);\s*)?resolved\s+when\s+(.+)$/.exec(text);
     if (!m) {
       throw new Error(`${at.file.file}:${at.line}: a stake is <its name>: <what it is>; of <who>; [after <stakes>;] `
-        + 'resolved when <words> (or core <name>: …, turn: <what>; when <words>, done when <words>)');
+        + 'resolved when <words> (or core <name>: …, turn: <what>; when <words>, done when <words>, left: <what stands>; toward <what>)');
     }
     const of = m[4]!.split(/\s*(?:,|\band\b)\s*/).filter(Boolean).map(w => {
       const who = w === 'you' ? 'party' : at.names.person(w) ?? at.names.thing(w);

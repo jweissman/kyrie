@@ -12,6 +12,8 @@ export interface SituationSpec {
   id: string; title: string; at?: string; begins?: Predicate; incidents: IncidentSpec[];
   turn?: { text: string; when: Predicate };
   done: Predicate; span?: Span;
+  // What stands where it is done and a core of it is not resolved: an aim of the company's, and toward what.
+  left?: { text: string; toward: string[] };
 }
 
 // A bounded situation and what it is made of (BRIEF §6; register AU-55, OR-196): the incidents met in it, each with
@@ -24,14 +26,20 @@ export interface SituationSpec {
 //     Incident dark "the dark" of party resolved when not benighted(party).
 //     Core prop "the fallen prop across the way out" of prop resolved when state(prop, raised).
 //     Turn "the prop comes up, and beyond it the dark is grey" when state(prop, raised).
-//     Done when at(party, mouth). }
+//     Done when at(party, mouth).
+//     Left "Ivor is still under the prop." toward ivor. }
+// Left, where it is given, is the one thing it lowers to besides: a Situation done with a core of it unresolved (the
+// company slipped out of the mill, and the captain holds it still) is not over but left, and what it leaves is an aim
+// like any other, taken up, put by and met as aims are, its history the situation's own (OR-10480: an undertaking
+// lives from its declaration to what the player follows, and gives a reason to come back).
 export class Situations {
   static readonly actions = { Situation: Situations.parse, SituationBody: Situations.body,
     SituationParts: Situations.parts, SituationHead: Situations.head, SituationAt: Situations.at,
     SituationBegins: Situations.begins,
     SituationIncident: Situations.incident, IncidentTail: Situations.tail, IncidentResolved: Situations.resolved,
     IncidentOf: Situations.of, IncidentAfter: Situations.of, SituationTurn: Situations.turn, TurnWhen: Situations.when,
-    SituationDone: Situations.done };
+    SituationDone: Situations.done, SituationLeft: Situations.left,
+    LeftToward: Situations.toward };
   // Situation = "Situation" SituationHead SituationBody
   static parse(word: Node, head: Node, body: Node) {
     return { field: 'situation', value: { ...Situations.ast(head) as object, ...Situations.ast(body) as object,
@@ -39,11 +47,12 @@ export class Situations {
   }
   // SituationBody = "{" SituationParts "}"
   static body(_open: Node, parts: Node, _close: Node): unknown { return Situations.ast(parts); }
-  // SituationParts = SituationIncident+ SituationTurn? SituationDone
-  static parts(incidents: Node, turn: Node, done: Node) {
+  // SituationParts = SituationIncident+ SituationTurn? SituationDone SituationLeft?
+  static parts(incidents: Node, turn: Node, done: Node, left: Node) {
     const t = turn.children.map(c => Situations.ast(c) as SituationSpec['turn'])[0];
     return { incidents: incidents.children.map(i => Situations.ast(i)), ...t ? { turn: t } : {},
-      done: Situations.ast(done) as Predicate };
+      done: Situations.ast(done) as Predicate,
+      ...left.children.length ? { left: Situations.ast(left.children[0]!) as SituationSpec['left'] } : {} };
   }
   // SituationHead = ident string SituationWhere?, where it is (at a place) or what begins it (when it first holds).
   static head(id: Node, title: Node, where: Node) {
@@ -74,20 +83,38 @@ export class Situations {
   static when(_w: Node, p: Node, _dot: Node): unknown { return Situations.ast(p); }
   // SituationDone = "Done" "when" Predicate "."
   static done(_d: Node, _w: Node, when: Node, _dot: Node): Predicate { return Situations.ast(when) as Predicate; }
+  // SituationLeft = "Left" string LeftToward; LeftToward = "toward" NonemptyListOf<ident, ","> "."
+  static left(_l: Node, text: Node, toward: Node): SituationSpec['left'] {
+    return { text: Situations.ast(text) as string, toward: Situations.ast(toward) as string[] };
+  }
+  static toward(_t: Node, list: Node, _dot: Node): string[] {
+    return list.asIteration().children.map(c => c.sourceString);
+  }
   private static ast(node: Node): unknown { return (node as unknown as { ast(): unknown }).ast(); }
-  // Its record, over the facts its declarations keep: done; turned and not yet done; each core incident open, then each
-  // other, once the company has come to it; and before it has. The first that holds is the phase it is in.
+  // Done with a core of it unresolved, and the aim that stands while it is so.
+  private static leaving(module: Module, s: SituationSpec): Predicate | undefined {
+    if (!s.left) { return undefined; }
+    const cores = s.incidents.filter(i => i.core).map(i => i.resolved);
+    if (!cores.length) { throw new Error(`Situation ${s.id} says what is left of it, and has no Core to leave`); }
+    const holds = S.all(s.done, S.not(S.all(...cores)));
+    (module.objectives ??= []).push({ id: `${s.id}_left`, when: holds, toward: [...s.left.toward], text: s.left.text });
+    return holds;
+  }
+  // Its record, over the facts its declarations keep: left, where it says so, or done; turned and not yet done;
+  // each core incident open, then each other, once the company has come to it; and before it has. The first that holds
+  // is the phase it is in.
   static lower(module: Module, s: SituationSpec) {
     module.entities.push({ id: s.id, type: 'situation', name: s.title },
       ...s.incidents.map(i => ({ id: `${s.id}_${i.id}`, type: 'incident', name: i.text })));
     const begun = s.at ? S.call('been', 'party', s.at) : s.begins, done = s.done;
     const incidents = [...s.incidents.filter(i => i.core), ...s.incidents.filter(i => !i.core)];
-    const waits = SituationOrder.waits(s);
+    const waits = SituationOrder.waits(s), left = this.leaving(module, s);
     S.add(module, { input: { kind: 'situation', spec: s },
       kind: 'situation', name: s.id, words: s.title, ...s.span ? { span: s.span } : {},
       participants: [...s.at ? [{ role: 'at', id: s.at }] : [],
         ...s.incidents.flatMap(i => i.of.map(id => ({ role: `in ${i.id}`, id })))],
-      phases: [{ id: 'done', said: 'done', holds: done },
+      phases: [...left ? [{ id: 'left', said: `left: ${s.left!.text}`, holds: left }] : [],
+        { id: 'done', said: 'done', holds: done },
         ...s.turn ? [{ id: 'turned', said: s.turn.text, holds: S.all(s.turn.when, S.not(done)) }] : [],
         ...incidents.map(i => ({ id: i.id, said: `${i.core ? 'core' : 'open'}: ${i.text}`,
           holds: S.all(...begun ? [begun] : [], ...waits.get(i.id) ?? [], S.not(i.resolved), S.not(done)),
@@ -95,7 +122,8 @@ export class Situations {
         ...begun ? [{ id: 'before', said: s.at ? 'not yet come to' : 'not yet begun', holds: S.not(begun) }] : []],
       requires: [...s.incidents.map(i => i.resolved), ...s.turn ? [s.turn.when] : [], done,
         ...s.begins ? [s.begins] : []], effects: [],
-      lowered: { rules: [], pursuits: [], objectives: [], entities: [s.id, ...s.incidents.map(i => `${s.id}_${i.id}`)] },
+      lowered: { rules: [], pursuits: [], objectives: left ? [`${s.id}_left`] : [],
+        entities: [s.id, ...s.incidents.map(i => `${s.id}_${i.id}`)] },
       serves: [] });
   }
   // What a situation must have to be one (AU-55's first check), read off its record as the lint finds it: a marked

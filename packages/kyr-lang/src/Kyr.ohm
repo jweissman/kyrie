@@ -227,7 +227,7 @@ Kyr <: KyrEffect {
   DuringBody = "{" Declaration* "}"
   Situation = "Situation" SituationHead SituationBody
   SituationBody = "{" SituationParts "}"
-  SituationParts = SituationIncident+ SituationTurn? SituationDone
+  SituationParts = SituationIncident+ SituationTurn? SituationDone SituationLeft?
   SituationHead = ident string SituationWhere?
   SituationWhere = SituationAt | SituationBegins
   SituationAt = "at" ident
@@ -242,6 +242,9 @@ Kyr <: KyrEffect {
   SituationTurn = "Turn" string TurnWhen
   TurnWhen = "when" Predicate "."
   SituationDone = "Done" "when" Predicate "."
+  // What stands where it is done with a core unresolved: an aim, and toward what (OR-10480).
+  SituationLeft = "Left" string LeftToward
+  LeftToward = "toward" NonemptyListOf<ident, ","> "."
   EndingWhen = "when" Predicate string "."
   Exit = "Exit" ident string "from" ident "to" ident "by" ident ExitDoor? ExitKnowledge? "."
   ExitDoor = "through" ident

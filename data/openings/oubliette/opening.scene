@@ -233,9 +233,9 @@ the riders tell the store-keeper: toldBy(storekeeper, riders, freed_mill)
 the store-keeper will not deal with you: refusesService(storekeeper, you)
 the store-keeper deals with you again: not refusesService(storekeeper, you)
 you are with the store-keeper: at(you, ?p) and at(storekeeper, ?p)
-// Thrown out, told not to come back, the company is turned back at the ford while Morrow holds the mill (careful-reader-v3-4, P118: let out by Kell, it had walked back into the yard unchallenged).
+// Thrown out, told not to come back, the company is turned back at the ford while Morrow holds the mill (careful-reader-v3-4, P118: let out by Kell, it had walked back into the yard unchallenged). By night the gate is unwatched, and it can come back for him (OR-10480).
 the noose waits for no one: day(clock) > 1 or hour(clock) >= 12 or travelsWith(miller, you)
-the ford lets you pass: not at(you, yard) and not knows(captain, ban)
+the ford lets you pass: not at(you, yard) and (not knows(captain, ban) or dark())
 ---
 ## Stakes
 // The knot (OR-8733, OR-8734): its incidents interlock: the rats before the means, the means before Wenna, said here
@@ -253,6 +253,7 @@ MILL HELD: The mill at the ford (at the pit)
     core captain: Captain Morrow in the mill yard, talked round, outwitted, paid or fought; of Morrow; resolved when Morrow is gone
     turn: Morrow is gone from the mill; when Morrow is gone
     done when you slipped out or you were thrown out or Morrow is gone and you are in the yard
+    left: Captain Morrow still holds the mill at the ford. Put him out.; toward the yard
 ---
 ## Aims
 // What the company is told it might do next (Objectives), each when its words hold, and toward what.
@@ -266,17 +267,17 @@ o_miller: Aled Hale is roped to his own wheel-shaft. Cut him loose.; when you ha
 o_gear: Your gear lies in a heap by the wheel-shaft. Take it back.; when you have seen the cellar and your gear lies in the heap and not you slipped out and the heap is not yet gathered and the mill is not yet won back and the cellar is safe to search; toward the cellar
 o_bar: Aled's iron bar hangs on the wheel-shaft. It would lift the race-grating over Wenna.; when the rats are dealt with and the bar is still on the shaft and Wenna is in the pit and you are in the mill and the mill is not yet won back; toward the cellar
 o_wenna: Wenna is under the race-grating. Lever it up with the iron bar.; when you have the iron bar and you are without Wenna and Wenna is in the pit and you are in the mill and the company has room and the mill is not yet won back; toward the cellar
-o_rats: Rats the size of dogs stand on the race-edge, over the grating that shuts Wenna in. Drive them off.; when the rats are in the cellar and you are in the mill and not the rats are dealt with and the rats are alive and not the rats are routed; toward the cellar
+o_rats: Rats the size of dogs stand over the grating that shuts Wenna in. Drive them off.; when the rats are in the cellar and you are in the mill and not the rats are dealt with and the rats are alive and not the rats are routed; toward the cellar
 o_bell: The bell-rope runs up to the yard gate. One pull, and Morrow's riders wake. Cut it.; when the rats are dealt with and your gear is back and the bell-rope comes next and not the bell-rope is cut and the mill is not yet won back and you are in the mill; toward the alarm-bell rope
 o_yard: Captain Morrow keeps the mill yard. Stop him before noon.; when the bell-rope is cut and you have yet to see the yard and Morrow holds the mill and you are in the mill and it is before noon; toward the yard
 o_yard_late: Captain Morrow keeps the mill yard, and a noose hangs from the wheel. Stop him.; when the bell-rope is cut and you have yet to see the yard and Morrow holds the mill and you are in the mill and it is noon; toward the yard
 o_parley: Captain Morrow holds the mill yard by no right. Talk him off it.; when you have seen the yard and Morrow is in the yard and you are in the mill and the talk is untried and you have grounds against Morrow and the bell-rope is cut and you are not caged; toward the yard
-o_morrow: Captain Morrow stands in the mill yard, under the noose on the wheel. Trick him or beat him.; when you have seen the yard and Morrow holds the mill and you are in the mill and the talk is spent and Morrow is not routed and Morrow is alive and you are not caged; toward the yard
-o_slip: Morrow is too much for you. Slip out by the wheel-slot to the ford, and Aled hangs at noon.; when you have seen the yard and the talk is spent and Morrow holds the mill and you are in the mill and your gear is back and the wheel-slot is untried and Morrow is not routed and the noose still waits for Aled and you are not caged; toward the cellar
+o_morrow: Captain Morrow stands in the mill yard. Trick him or beat him.; when you have seen the yard and Morrow holds the mill and you are in the mill and the talk is spent and Morrow is not routed and Morrow is alive and you are not caged; toward the yard
+o_slip: Morrow is too much for you. Slip out by the wheel-slot, and Aled hangs at noon.; when you have seen the yard and the talk is spent and Morrow holds the mill and you are in the mill and your gear is back and the wheel-slot is untried and Morrow is not routed and the noose still waits for Aled and you are not caged; toward the cellar
 // Dropped back in the pit, the bolt shot: nothing to do from there but wait, said (careful-reader-v3-4, P94-P99: the
 // yard's aims had stood over a pit with no way to them).
 o_caged: The bolt is shot over the pit. Nothing to do but wait.; when you are caged and the grate is still bolted
-o_slip_late: Morrow is too much for you. Slip out by the wheel-slot to the ford.; when you have seen the yard and the talk is spent and Morrow holds the mill and you are in the mill and your gear is back and the wheel-slot is untried and Morrow is not routed and the noose waits for no one and you are not caged; toward the cellar
+o_slip_late: Morrow is too much for you. Slip out by the wheel-slot.; when you have seen the yard and the talk is spent and Morrow holds the mill and you are in the mill and your gear is back and the wheel-slot is untried and Morrow is not routed and the noose waits for no one and you are not caged; toward the cellar
 ---
 ## Places
 THE PIT: The oubliette
@@ -289,7 +290,7 @@ the ford-keepers' ladder, up through the grate: a stair from the pit to the cell
     shut: The grate overhead is beyond your reach.
 the stone steps up into the yard: a stair from the cellar to the yard
 the ford road down into {town}: a road from the yard to the road, 20 minutes, open when the mill is free of Morrow or the ford lets you pass
-    shut: Morrow keeps the ford gate.
+    shut: Morrow keeps the ford gate by day.
 ---
 ## Things
 // The ladder presents the grate. Its bolt has state, with no second Look act in the dark.

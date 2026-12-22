@@ -21,7 +21,7 @@ export class SceneAims {
     });
   }
   // What an aim leads toward: someone of the cast, a thing, or a place of the sets, by its words.
-  private static toward(words: string, names: SceneNames, at: { file: SceneFile; line: number }): string {
+  static toward(words: string, names: SceneNames, at: { file: SceneFile; line: number }): string {
     const bare = words.trim().replace(/^the\s+/, '');
     const id = names.person(words.trim()) ?? names.thing(words.trim()) ?? SceneNames.ident(bare);
     if (!id) { throw new Error(`${at.file.file}:${at.line}: toward ${words}: no one, nothing and nowhere it names`); }

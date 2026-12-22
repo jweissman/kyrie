@@ -248,7 +248,7 @@ it becomes: read this when a script does not do what you meant), and `bin/kyrie 
 ## 5. Situations and incidents
 
 A `Situation` says what a bounded scene *is*: the incidents to deal with, which one is the core, where it turns and
-when it is done. It lowers to a semantic record, not to rules, so declaring one changes no play; it gives the tools,
+when it is done. It lowers to a semantic record, not to rules, so declaring one changes no play (but for `Left`, below); it gives the tools,
 the aims and the gold lead something to read. The proving spec is `test/small/situations.test.ts`; the compiler is
 `packages/kyr-lang/src/situations.ts` and `situation-order.ts`.
 
@@ -257,12 +257,16 @@ Situation ditched "A cart in the ditch" at road {
   Incident horse "the horse, pulling at the traces" of horse resolved when calm(horse).
   Core cart "the cart, sunk to the hub" of cart after horse resolved when state(cart, out).
   Turn "the wheel comes up out of the mud" when state(cart, out).
-  Done when state(cart, out).
+  Done when state(cart, out) or gone(party, road).
+  Left "The cart is still in the ditch." toward cart.
 }
 ```
 
-- **Phases.** The situation is in the first phase whose facts hold: done, turned, each incident open (the core
+- **Phases.** The situation is in the first phase whose facts hold: left, done, turned, each incident open (the core
   first), then before.
+- **`Left`.** Where the situation can be done with its core unresolved (the company gives it up, or is driven off), say
+  what stands: it becomes an aim, held while that is so, with the situation's own history. In a script's Stakes:
+  `left: Captain Morrow still holds the mill at the ford.; toward the yard`.
 - **`after`.** `Core cart … after horse` opens the cart only once the horse is resolved. Write the order here, never in
   the acts' own `Requires`. The compiler finds each act that *serves* an incident (its success writes a fact the
   incident's `resolved when` reads) and makes it wait as if it had said so. Waits on an unknown incident, on itself, or
