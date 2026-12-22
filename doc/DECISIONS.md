@@ -1749,6 +1749,26 @@ Source: asks/2026-12-28-structure-over-cold-play.md. Capability: VI-platform/tes
 "judge power by sum of spell effect contribution to likely-victory points": an effect's rating is what it does to the odds of winning an even fight, in log-odds, summed and checked against the whole; the SRD first where a spell departs from it. And "get back to using the sprint system": a week, a fixed list of rows, a close-out, counted by `scripts/support status`. "Land whatever goes green."
 Source: asks/2026-12-28-balance-and-sprints.md. Capability: I-play/spellcasting.feature. Rows: OR-10410, OR-10411.
 
+### DR-355 · The SRD's rules and content land; the tournament stays an experiment · 2026-12-28 · active
+
+"land as much of the rules and content as you can -- the tournament was just a design experiment although we could adopt some of it if necessary". The breadth branch's spells, feats, weapons, Dispel Magic and rats are taken in, its edits to existing specs with them: "you can make whatever edits are needed to achieve your goals". (Settles what DR-349 left unlanded)
+Source: asks/2026-12-28-land-the-rules-and-pace.md. Capability: I-play/spellcasting.feature. Rows: OR-10410.
+
+### DR-356 · Speed won back by component: the ceremonies refocused, the parts separated by a plan · 2026-12-28 · active
+
+"We should not be precious here, if anything we need to claw back the ability to move quickly." The pins and ratchets are to stand "around the specific components -- ie lots of pins and ratchets for the language, the interpreter, the player, the combat engine"; the whole decomposed into "a bunch of small sharp tools", but by "a careful plan". Product and platform separated "ultimately for inner-loop velocity but also enabling expressive breadth in the next phase". The language, expressivity and maturity tracks are kept in view.
+Source: asks/2026-12-28-land-the-rules-and-pace.md. Capability: VI-platform/layers.feature. Rows: OR-10369, OR-10484.
+
+### DR-357 · The process view first, then one undertaking; packages last · 2026-12-28 · active
+
+The review passed on, adopted: keyed draws, the first chain and the frozen command are invariants now; "OR-10374 is now the most important architectural node", finished "by capability rather than import count". The runtime owns what a process is (its phase, participants, places, what it waits on, what obstructs it); the player keeps the policy (what is followed, what leads, what is gold). Then kyr-lang's contract, the one real chain typed, one undertaking (the oubliette, then a generated picayune), and only after them threads and beats, and packages. (Sharpens DR-350)
+Source: asks/2026-12-28-process-views-first.md (the owner's words, and an external review adopted). Rows: OR-10374, OR-10369, OR-8707, OR-10480, OR-10481.
+
+### DR-358 · A world built without the language: an experiment, which joins the path on its proof · 2026-12-28 · next
+
+"it's not clear where the world model or world assembly itself would live … maybe worth a bit of research into what architecture goals come *after* this". A world "independently constructible, queryable, inspectable and transformable without a campaign, player, renderer or necessarily a Kyr source file", relations its one authority. The builder's call: investigated beside the path; if its proof holds, it stands after the runtime's contract and before the packages; world assembly and story assembly stay apart until code shows what they share.
+Source: asks/2026-12-28-independent-world.md (the owner's words and brief, and an external review). Rows: OR-10482, OR-10483.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

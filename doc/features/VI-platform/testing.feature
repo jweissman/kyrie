@@ -558,6 +558,9 @@ Feature: Testing instruments
 
   @OR-8441 @P2 @requirement
   Scenario: The key pages sheeted at a large desk's size each night
+    Spec: test/small/push-lane.test.ts
+    In: the nightly contact sheets
+    Test: draws the key pages at a large desk's size too
     Wanted: The contact sheets' nightly job adds 1920x1440 for the key pages: the title, creation, the first hour, a fight and the rail, in a folder of their own beside the nightly's sizes (some walks only, no ratchet). Acceptance: the nightly's artifact holds the 1920x1440 pages; the walk reaches every page at that size | the owner, 13 December, afternoon (asks/2026-12-13-contact-sheets-review-journey.md (archived: docs-decisions-2026-12-28))
     Status: closed (13 Dec): .github/workflows/contact-sheets.yml's scheduled run sheets title, make, hour, fight and rail
       at 1920x1440 into contact-sheets/desk; run here at that size: 37 pages, none missed, no breach of the frame, one
@@ -722,3 +725,13 @@ Feature: Testing instruments
       (asks/2026-12-24-encyclopedia-design.md)
     Status: open (24 Dec)
     When: M22-beta, Instruments
+
+  @OR-10484 @P2 @requirement
+  Scenario: The language, expressivity and maturity tracks are read each night like the rest
+    Wanted: One generated reading of the three tracks beside the health page's: the language gates met, the expressivity
+      probes by ripeness, the maturity properties and the extraction gate's counts (word reads, the player's imports of
+      the runtime), and each track's open rows; read by hand until then, on the sprint's page | the owner, 28 December:
+      "please make sure we're tracking the language/expressivity/maturity tracks"
+      (asks/2026-12-28-land-the-rules-and-pace.md; DR-356)
+    Status: open (28 Dec)
+    When: M22-beta r5, Instruments

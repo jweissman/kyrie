@@ -1634,3 +1634,45 @@ Feature: Architecture and layers
     Note: The count reads imports of src/campaign alone: a runtime file moved to src's root would lower it with nothing
       uncoupled, so a fall is claimed only with what it took off (reviewed 28 December).
     When: M22-beta r5, Instruments
+
+  @OR-10480 @P1 @requirement
+  Scenario: One undertaking lives from its declaration to what the player follows
+    Wanted: One semantic record (Situation, Promise, Stage) lifted into runtime use: its identity kept, its state facts of
+      the world, its phase read by the predicates there are, its history from the commands' lineage, and facts of its own
+      for being taken up, given up, failed or fulfilled alone; seen by the player only as a process view. Proved by the
+      oubliette, played from its declaration through the kept commands to the aim | the owner, 28 December, passing on a
+      review (asks/2026-12-28-process-views-first.md; DR-357)
+    Status: open (28 Dec)
+    How: after OR-10374's process views. Its value to the player is a reason for a second expedition; without one the
+      mechanism is not done
+    When: M22-beta r5, then gamma
+
+  @OR-10481 @P2 @requirement
+  Scenario: A generated picayune is an undertaking by the same means
+    Wanted: OR-10480's object, with nothing added for it, carries a picayune the world drew (the lent lamp, or the crossed
+      lines at the lake), so that an undertaking is not the opening's quest under another name | the owner, 28 December,
+      passing on a review (asks/2026-12-28-process-views-first.md; DR-357)
+    Status: open (28 Dec)
+    When: gamma
+
+  @OR-10482 @P2 @direction
+  Scenario: A world is built, asked and changed with no source in the language
+    Wanted: The world takes a narrow schema, not a whole module, and is built, queried, inspected and changed with no
+      campaign, player, renderer or Kyr file; the language compiles into it. Proved by a building of levels, rooms,
+      boundaries and passages drawn from slots, tables and constraints, whose world the runtime takes as it is, and to
+      which a room is added in play by the same planner and an ordinary delta | the owner, 28 December
+      (asks/2026-12-28-independent-world.md; DR-358)
+    Status: open (28 Dec: investigated beside the path)
+    How: relations stay the one authority, their sharing, stamps and deltas as they are. It joins the path between the
+      runtime's contract and the packages only if the proof holds and costs play nothing measured
+    When: gamma
+
+  @OR-10483 @P2 @requirement
+  Scenario: A thing, a household or a place comes into the world by an ordinary change
+    Wanted: A world's delta says who or what came to be or is gone, its properties, and a way opened or closed, with its
+      identity and what brought it about, in the persistence and stamps facts have; today a delta says facts and measures
+      alone, everything in the world having been declared before play | the owner, 28 December
+      (asks/2026-12-28-independent-world.md; DR-358)
+    Status: open (28 Dec)
+    How: with OR-10482; what is staged as a place is neared (WorldSlots) is the nearest thing there is
+    When: gamma

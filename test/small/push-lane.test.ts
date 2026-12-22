@@ -56,3 +56,9 @@ describe('the branch lane', () => {
     expect(readFileSync('.github/workflows/ci.yml', 'utf8')).toContain("github.event_name == 'push' && 'push' || 'branch'");
   });
 });
+describe('the nightly contact sheets', () => {
+  it('draws the key pages at a large desk\'s size too', () => {
+    expect(readFileSync('.github/workflows/contact-sheets.yml', 'utf8'))
+      .toContain('--sizes 1920x1440 --walks title,make,hour,fight,rail');
+  });
+});

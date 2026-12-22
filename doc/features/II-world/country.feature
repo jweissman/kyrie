@@ -437,6 +437,7 @@ Feature: Countries and regions
     Status: open (15 Dec)
     When: M22-beta, World
 
+  @OR-10375
   Scenario: A lake grows a hut, the hut a fisher, the fisher a story, each drawn by its own id (OR-10375)
     Spec: test/lake-elements.test.ts
     In: what a country's lakes grow

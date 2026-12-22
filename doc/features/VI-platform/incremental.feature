@@ -503,6 +503,9 @@ Feature: Incremental computation
 
   @OR-7964 @P1 @requirement
   Scenario: One offer for each revision of a campaign, every row and mark derived from it
+    Spec: test/small/one-offer-a-revision.test.ts
+    In: one offer for each revision of a campaign (OR-7964)
+    Test: is asked of the campaign once as the page draws a frame, the people's marks read from it
     Wanted: campaign.offered() worked out once for a revision and that collection carried through PlayerFrame,
       CampaignReading, ScreenModel (its marks call offered() again for each person shown), prices, forecasts and the
       narration; presentation never calls offered() itself (a lint or a spec counting the calls); the decision's time
@@ -852,6 +855,9 @@ Feature: Incremental computation
 
   @OR-8696 @P2 @requirement
   Scenario: The command's transaction a coordinator, returning its result and projection
+    Spec: test/small/command-as-act.test.ts
+    In: a command given as its act (OR-8696)
+    Test: is resolved against the legal actions with no frame built, and done as its row would be
     Wanted: PlaySession.performing's transaction extracted as a CommandCoordinator in the player layer, returning
       { result, projection, receipt }; no semantics moved merely to shorten the method; direct Campaign.execute* callers
       ratcheted to it; every client reading the projection it returns. With OR-8671's typed result, so that Session
@@ -1272,6 +1278,9 @@ Feature: Incremental computation
 
   @OR-10391 @P1 @defect
   Scenario: A page inside the first dungeon is worked out as quickly as one in the town
+    Spec: test/small/forecast-asks.test.ts
+    In: whether a fight asks before it is begun
+    Test: parts from a settled reckoning one time in two hundred at the most, over every odds
     Wanted: The glance in the barrow's rooms takes as long as any other's. On s0's life 13 the glance takes 1.27 s in the
       chamber, 1.59 s in the recess after a fight and 0.6 s at the north recess, against 10 to 70 ms in the town; coming
       into the barrow, the screen takes 0.8 to 1.0 s | reviewing OR-10378, 28 December: the walks had not gone there

@@ -56,4 +56,10 @@ describe('a feature file', () => {
     const ids = files.flatMap(x => x.scenarios.flatMap(s => s.id ? [s.id] : []));
     expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([]);
   });
+  // One said closed and naming no spec was counted live, on the status page and the asks' (four, 28 December).
+  it('says no scenario closed that names no spec to prove it', () => {
+    const wanted = FeatureFiles.all(RegisterTickets.root).flatMap(x => x.scenarios).filter(s => !FeatureFiles.met(s));
+    expect(wanted.filter(s => RegisterTickets.state(s.fields.Status ?? 'open').state === 'closed').map(s => s.id))
+      .toEqual([]);
+  });
 });
