@@ -38,11 +38,14 @@ export class Tactics {
     const worst = Tactics.worst(ability, actor);
     return ours.reduce((n, f) => n - (f.hp <= worst ? 100 : 15), 0);
   }
-  private static readonly reckoner = new Expressions('tactics');
+  private static maximumRoll(count: number, sides: number): number { return count * sides; }
+  private static averageRoll(count: number, sides: number): number { return count * (sides + 1) / 2; }
+  private static readonly maximum = new Expressions('tactics-maximum', { roll: Tactics.maximumRoll });
+  private static readonly average = new Expressions('tactics-average', { roll: Tactics.averageRoll });
   // The most an ability's harm comes to on one it falls on: its dice at their highest (3d6 is eighteen).
   static worst(ability: ArenaAbility, actor: Fighter): number {
     return ability.effects.reduce((n, e) => n + (e.kind !== 'damage' && e.kind !== 'drain' || !e.amount ? 0
-      : Tactics.reckoner.harm(Tactics.highest(e.amount), Effects.context(actor))), 0);
+      : Tactics.maximum.harm(Tactics.highest(e.amount), Effects.context(actor))), 0);
   }
   // The most one blow of the actor's weapon comes to (a kind's routine, each of its weapons in turn): its dice at
   // their highest, a critical's addition and the strength or dexterity behind it (Fighting.weaponDamage), before the
@@ -51,7 +54,7 @@ export class Tactics {
     const routine = actor.equipment?.routine?.length ? actor.equipment.routine : [undefined];
     return routine.reduce((n, weapon) => {
       const armed = weapon ? { ...actor, equipment: { ...actor.equipment, weapon } } : actor;
-      const rolled = Tactics.reckoner.harm(Tactics.highest({ kind: 'deem',
+      const rolled = Tactics.maximum.harm(Tactics.highest({ kind: 'deem',
         expression: Effects.combatant(armed).weapon.damage }), Effects.context(actor));
       return n + AbilityUse.heaviest(armed, rolled);
     }, 0);
@@ -59,7 +62,7 @@ export class Tactics {
   // What a heal mends on the average, its dice at their mean at the actor's values (a cure of one point mends one: a
   // hurt vitalist had spent every turn on its one-point cantrip, srd-proving-cases.md case 51).
   private static mends(amount: Amount, actor: Fighter): number {
-    return Tactics.reckoner.harm(Tactics.mean(amount), Effects.context(actor));
+    return Tactics.average.harm(Tactics.mean(amount), Effects.context(actor));
   }
   private static mean(amount: Amount): Amount {
     if (amount.kind === 'literal') { return amount; }
@@ -138,14 +141,14 @@ export class Tactics {
   }
   // How much of what one has left a power's harm takes on the average, its save weighed in.
   private static fells(ability: ArenaAbility, e: ArenaAbility['effects'][number], actor: Fighter, hp: number): number {
-    const mean = 'amount' in e && e.amount ? Tactics.reckoner.harm(Tactics.mean(e.amount), Effects.context(actor)) : 0;
+    const mean = 'amount' in e && e.amount ? Tactics.average.harm(Tactics.mean(e.amount), Effects.context(actor)) : 0;
     const of = Math.min(1, mean / hp), half = Math.min(1, mean / 2 / hp), saved = !!ability.resist;
     return e.onResist === 'half' && saved ? (of + half) / 2 : e.onResist === 'negate' && saved ? of / 2 : of;
   }
   // The actor's own blow at them, as surer reads a power: the chance it lands by how much of them its mean harm takes.
   private static blow(actor: Fighter, target: Fighter): number {
     const dice = Effects.combatant(actor).weapon.damage;
-    const rolled = Tactics.reckoner.harm(Tactics.mean({ kind: 'deem', expression: dice }), Effects.context(actor));
+    const rolled = Tactics.average.harm(Tactics.mean({ kind: 'deem', expression: dice }), Effects.context(actor));
     const odds = AbilityUse.odds(actor, target, rolled);
     return odds.lands * Math.min(1, odds.harm / target.hp);
   }

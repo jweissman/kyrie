@@ -285,6 +285,10 @@
   "barkskin": "barkskin",
   "blade_barrier": "blade-barrier",
   "bless": "bless",
+  "bulls_strength_mass": "bulls-strength-mass",
+  "cats_grace": "cats-grace",
+  "cats_grace_mass": "cats-grace-mass",
+  "bulls_strength": "bulls-strength",
   "blur": "blur",
   "burning_hands": "burning-hands",
   "calm_emotions": "calm-emotions",
@@ -293,6 +297,7 @@
   "charm": "charm-person",
   "cloudkill": "cloudkill",
   "command": "command",
+  "color_spray": "color-spray",
   "comprehend_languages": "comprehend-languages",
   "cone_of_cold": "cone-of-cold",
   "confuse": "confusion-lesser",
@@ -303,37 +308,60 @@
   "create_darkness": "darkness",
   "cure": "cure-light-wounds",
   "cure_critical": "cure-critical-wounds",
+  "cure_critical_mass": "cure-critical-wounds-mass",
   "cure_disease": "remove-disease",
+  "cure_light_mass": "cure-light-wounds-mass",
   "cure_minor": "cure-minor-wounds",
   "cure_moderate": "cure-moderate-wounds",
+  "cure_moderate_mass": "cure-moderate-wounds-mass",
   "cure_serious": "cure-serious-wounds",
+  "cure_serious_mass": "cure-serious-wounds-mass",
+  "remove_blindness_deafness": "remove-blindness-deafness",
+  "inflict_minor_wounds": "inflict-minor-wounds",
+  "inflict_light_wounds": "inflict-light-wounds",
+  "inflict_moderate_wounds": "inflict-moderate-wounds",
+  "inflict_serious_wounds": "inflict-serious-wounds",
+  "inflict_critical_wounds": "inflict-critical-wounds",
+  "invisibility_greater": "invisibility-greater",
   "curse": "bestow-curse",
   "dancing_lights": "dancing-lights",
   "daylight": "daylight",
+  "displacement": "displacement",
+  "daze": "daze",
   "death": "power-word-kill",
   "death_ward": "death-ward",
+  "deep_slumber": "deep-slumber",
+  "delayed_blast_fireball": "delayed-blast-fireball",
   "disintegrate": "disintegrate",
   "dispel_magic": "dispel-magic",
   "divine_favor": "divine-favor",
+  "doom": "doom",
   "disrupt_undead": "disrupt-undead",
   "divine_power": "divine-power",
   "dominate_person": "dominate-person",
   "domination": "dominate-monster",
   "earthquake": "earthquake",
+  "eagles_splendor": "eagles-splendor",
+  "eagles_splendor_mass": "eagles-splendor-mass",
   "enlarge": "enlarge-person",
   "entangle": "entangle",
+  "entropic_shield": "entropic-shield",
   "false_life": "false-life",
   "finger_of_death": "finger-of-death",
   "fire_storm": "fire-storm",
   "fireball": "fireball",
   "flesh_to_stone": "flesh-to-stone",
   "flight": "fly",
+  "foxs_cunning": "foxs-cunning",
+  "foxs_cunning_mass": "foxs-cunning-mass",
   "foresight": "foresight",
   "glyph_of_warding": "glyph-of-warding",
   "goodberry": "goodberry",
   "harm": "harm",
   "haste": "haste",
   "heal": "heal",
+  "horrid_wilting": "horrid-wilting",
+  "horrid_wilting_ocean": "horrid-wilting",
   "hold_animal": "hold-animal",
   "hold_person": "hold-person",
   "holy_wrath": "holy-smite",
@@ -347,6 +375,7 @@
   "life_drain": "vampiric-touch",
   "lightning_bolt": "lightning-bolt",
   "magic_missile": "magic-missile",
+  "magic_circle_chaos": "magic-circle-against-chaos",
   "major_restoration": "restoration-greater",
   "mass_charm": "charm-monster-mass",
   "mass_curse": "bane",
@@ -360,6 +389,8 @@
   "mirror_image": "mirror-image",
   "nightmare": "nightmare",
   "obscuring_mist": "obscuring-mist",
+  "owls_wisdom": "owls-wisdom",
+  "owls_wisdom_mass": "owls-wisdom-mass",
   "paralyzing_touch": "ghoul-touch",
   "plane_shift": "plane-shift",
   "polar_ray": "polar-ray",
@@ -367,16 +398,26 @@
   "prayer": "prayer",
   "prismatic_spray": "prismatic-spray",
   "protection_from_evil": "protection-from-evil",
+  "protection_from_chaos": "protection-from-chaos",
+  "protection_from_law": "protection-from-law",
+  "protection_from_good": "protection-from-good",
+  "protection_from_evil_arcane": "protection-from-evil",
+  "protection_from_chaos_arcane": "protection-from-chaos",
+  "protection_from_good_arcane": "protection-from-good",
+  "protection_from_law_arcane": "protection-from-law",
   "protection_from_fire": "protection-from-energy",
   "raise_dead": "raise-dead",
   "ray_of_frost": "ray-of-frost",
   "remove_fear": "remove-fear",
   "resist_fire": "resist-energy",
+  "resistance": "resistance",
   "restoration": "restoration",
   "resurrect": "resurrection",
   "shapechange": "shapechange",
   "shield": "shield-of-faith",
   "shocking_grasp": "shocking-grasp",
+  "scorching_ray": "scorching-ray",
+  "sound_burst": "sound-burst",
   "silence": "silence",
   "sleep": "sleep",
   "slow": "slow",
@@ -397,16 +438,30 @@
   "terror": "cause-fear",
   "time_stop": "time-stop",
   "true_sight": "true-seeing",
+  "true_resurrection": "true-resurrection",
+  "true_strike": "true-strike",
+  "wail_of_the_banshee": "wail-of-the-banshee",
+  "wail_of_the_banshee_death": "wail-of-the-banshee",
   "weakness": "ray-of-enfeeblement",
   "weird": "weird"
  },
  "identities": {
   "boar/wild": "test/wild-boar.test.ts",
+  "daze": "test/spellcasting.test.ts",
+  "color_spray": "test/sleep.test.ts",
+  "delayed_blast_fireball": "test/burning-hands-fireball.test.ts",
+  "haste": "test/spellcasting.test.ts",
+  "magic_circle_chaos": "test/spellcasting.test.ts",
   "rat/midden": "test/midden-rat.test.ts",
   "centipede/long": "test/long-centipede.test.ts",
   "rat/cellar": "test/fixed-stat-block.test.ts",
   "magic_missile": "test/magic-missile.test.ts",
   "divine_favor": "test/divine-favor.test.ts",
+  "doom": "test/cause-fear.test.ts",
+  "entropic_shield": "test/concealment.test.ts",
+  "true_strike": "test/shocking-grasp.test.ts",
+  "scorching_ray": "test/magic-missile.test.ts",
+  "sound_burst": "test/area-positions.test.ts",
   "shocking_grasp": "test/shocking-grasp.test.ts",
   "acid_arrow": "test/acid-arrow.test.ts",
   "comprehend_languages": "test/features/world/reading-by-art.pin.test.ts",
@@ -426,11 +481,19 @@
   "burning_hands": "test/burning-hands-fireball.test.ts",
   "fireball": "test/burning-hands-fireball.test.ts",
   "sleep": "test/sleep.test.ts",
+  "deep_slumber": "test/sleep.test.ts",
+  "invisibility_greater": "test/reflection-and-invisibility.test.ts",
+  "remove_blindness_deafness": "test/spellcasting.test.ts",
   "chain_lightning": "test/chain-lightning.test.ts",
   "cure": "test/cure-wounds.test.ts",
   "cure_moderate": "test/cure-wounds.test.ts",
   "cure_serious": "test/cure-wounds.test.ts",
   "cure_critical": "test/cure-wounds.test.ts",
+  "true_resurrection": "test/spellcasting.test.ts",
+  "horrid_wilting": "test/spellcasting.test.ts",
+  "horrid_wilting_ocean": "test/spellcasting.test.ts",
+  "wail_of_the_banshee": "test/spellcasting.test.ts",
+  "wail_of_the_banshee_death": "test/spellcasting.test.ts",
   "bless": "test/bless.test.ts",
   "hold_person": "test/hold-person.test.ts",
   "shield": "test/shield-of-faith.test.ts",
@@ -439,15 +502,60 @@
   "calm_emotions": "test/calm-emotions.test.ts",
   "entangle": "test/entangle.test.ts",
   "protection_from_evil": "test/protection-from-evil.test.ts",
+  "protection_from_chaos": "test/protection-from-evil.test.ts",
+  "protection_from_law": "test/protection-from-evil.test.ts",
+  "protection_from_good": "test/protection-from-evil.test.ts",
+  "protection_from_evil_arcane": "test/protection-from-evil.test.ts",
+  "protection_from_chaos_arcane": "test/protection-from-evil.test.ts",
+  "protection_from_good_arcane": "test/protection-from-evil.test.ts",
+  "protection_from_law_arcane": "test/protection-from-evil.test.ts",
   "command": "test/command-fall.test.ts",
   "hold_animal": "test/hold-animal.test.ts",
   "blur": "test/blur.test.ts",
+  "displacement": "test/blur.test.ts",
   "barkskin": "test/barkskin.test.ts",
   "life_drain": "test/vampiric-touch.test.ts"
  },
  "conversions": {
+  "sound_burst": {
+   "dc": "The SRD's difficulty plus half the casting level, matching Kyr's saves that add the saver's level.",
+   "duration": "The instantaneous burst leaves a one-round stun on a hearing creature that fails its save."
+  },
+  "color_spray": {
+   "duration": "The SRD's instantaneous spray causes staged 2d4, 1d4 and one-round conditions by the target's Hit Dice; Kyr records those effects as timed conditions."
+  },
   "flare": {
    "duration": "The SRD header's instantaneous light leaves its target dazzled for one minute; Kyr records those ten rounds on the applied condition."
+  },
+  "haste": {
+   "save": "the harmless Fortitude save is omitted because Kyr targets a willing ally",
+   "dc": "the harmless save's difficulty is omitted with the save",
+   "target": "the one-creature-per-level range is reduced to one willing ally"
+  },
+  "horrid_wilting": {
+   "target": "the 60-foot spacing and living-only restriction are not modeled; Kyr chooses from the enemy group"
+  },
+  "horrid_wilting_ocean": {
+   "target": "the 60-foot spacing and living-only restriction are not modeled; Kyr chooses from the enemy group"
+  },
+  "wail_of_the_banshee": {
+   "target": "the close range, 40-foot spread and living-only restriction are not modeled; Kyr chooses from the enemy group"
+  },
+  "wail_of_the_banshee_death": {
+   "target": "the close range, 40-foot spread and living-only restriction are not modeled; Kyr chooses from the enemy group"
+  },
+  "magic_circle_chaos": {
+   "save": "the harmless save is omitted because Kyr targets a willing ally",
+   "dc": "the harmless save's difficulty is omitted with the save",
+   "target": "the 10-foot emanation and its range collapse to the ally touched"
+  },
+  "displacement": {
+   "save": "the harmless save is omitted because Kyr targets a willing ally",
+   "dc": "the harmless save's difficulty is omitted with the save"
+  },
+  "delayed_blast_fireball": {
+   "dc": "Kyr's Reflex save DC adds half caster level (the proof conversion, case 7)",
+   "duration": "the optional one-to-five round delay is omitted; Kyr bursts immediately"
   },
   "magic_missile": {
    "target": "every missile on the one foe chosen, passing on as it falls (rules/magic-missile.md)"
@@ -484,18 +592,82 @@
    "save": "harmless: Kyr's cure mends the living alone, whom the SRD's save does not touch; the save is an undead's against its harm, omitted (srd-proving-cases.md, case 16)",
    "dc": "harmless: none is made by the living (srd-proving-cases.md, case 16)"
   },
+  "cure_light_mass": {
+   "target": "the SRD's one creature per caster level within close range; Kyr heals every ally in the encounter without a range or count limit",
+   "save": "harmless: Kyr heals willing allies; undead-specific harm and its save are omitted",
+   "dc": "harmless: none is made by willing allies"
+  },
+  "cure_moderate_mass": {
+   "target": "the SRD's one creature per caster level; Kyr heals every ally in the encounter without a range or count limit",
+   "duration": "the mass cure is instantaneous; its extracted row has no duration header"
+  },
+  "cure_serious_mass": {
+   "target": "the SRD's one creature per caster level; Kyr heals every ally in the encounter without a range or count limit",
+   "duration": "the mass cure is instantaneous; its extracted row has no duration header"
+  },
+  "cure_critical_mass": {
+   "target": "the SRD's one creature per caster level; Kyr heals every ally in the encounter without a range or count limit",
+   "duration": "the mass cure is instantaneous; its extracted row has no duration header"
+  },
+    "mass_heal": {
+     "dice": "the SRD's ten hit points per caster level, capped at 250; the extracted Heal, Mass row does not carry its healing expression",
+     "target": "the SRD's one or more creatures within close range; Kyr heals every ally in the encounter",
+     "save": "harmless: Kyr applies the cure to willing company members; undead-specific harm is omitted",
+     "dc": "harmless: none is made by willing allies"
+    },
   "armor": {
    "school": "Orsino's abjuration, kept by the owner's word: the SRD's conjuration would move abjurers' and conjurers' draws (srd-proving-cases.md, case 22)",
    "duration": "the fight, twenty rounds, where the SRD's is an hour a level (srd-proving-cases.md, case 22)",
    "save": "harmless: made by none who takes it willingly (srd-proving-cases.md, case 21)",
    "dc": "harmless: none is made (srd-proving-cases.md, case 21)"
   },
-  "divine_favor": {
-   "duration": "a minute, ten rounds, at every casting level: Kyr's durations do not grow with the caster (srd-proving-cases.md, case 14)",
-   "level": "Orsino's, a War cantrip, kept by the lead's decision and the owner's word (srd-proving-cases.md, case 23)"
-  },
   "bless": {
    "target": "the whole company, the caster among them: Kyr's field has no distances (srd-proving-cases.md, case 17)"
+  },
+  "bulls_strength": {
+   "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to an ally",
+   "dc": "harmless: none is made by a willing ally"
+  },
+  "bulls_strength_mass": {
+   "target": "the SRD's one creature per caster level within range; Kyr affects all allies in the encounter without a distance or count limit",
+   "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to allies",
+   "dc": "harmless: none is made by willing allies"
+  },
+  "cats_grace": {
+   "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to an ally",
+   "dc": "harmless: none is made by a willing ally"
+  },
+  "cats_grace_mass": {
+   "target": "the SRD's one creature per caster level within range; Kyr affects all allies in the encounter without a distance or count limit",
+   "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to allies",
+   "dc": "harmless: none is made by willing allies"
+  },
+  "eagles_splendor": {
+   "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to an ally",
+   "dc": "harmless: none is made by a willing ally"
+  },
+  "eagles_splendor_mass": {
+   "target": "the SRD's one creature per caster level within range; Kyr affects all allies in the encounter without a distance or count limit",
+   "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to allies",
+   "dc": "harmless: none is made by willing allies"
+  },
+  "foxs_cunning": {
+   "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to an ally",
+   "dc": "harmless: none is made by a willing ally"
+  },
+  "foxs_cunning_mass": {
+   "target": "the SRD's one creature per caster level within range; Kyr affects all allies in the encounter without a distance or count limit",
+   "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to allies",
+   "dc": "harmless: none is made by willing allies"
+  },
+  "owls_wisdom": {
+   "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to an ally",
+   "dc": "harmless: none is made by a willing ally"
+  },
+  "owls_wisdom_mass": {
+   "target": "the SRD's one creature per caster level within range; Kyr affects all allies in the encounter without a distance or count limit",
+   "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to allies",
+   "dc": "harmless: none is made by willing allies"
   },
   "cure_disease": {
    "save": "harmless: made by none who takes it willingly, and Kyr's caster lays it only on themselves or a companion (srd-proving-cases.md, case 42)",
@@ -545,6 +717,9 @@
    "dc": "the SRD's and half the casting level, a Westernesse save adding the saver's whole level (srd-proving-cases.md, case 7)"
   },
   "sleep": {
+   "dc": "the SRD's and half the casting level, a Westernesse save adding the saver's whole level (srd-proving-cases.md, case 7)"
+  },
+  "deep_slumber": {
    "dc": "the SRD's and half the casting level, a Westernesse save adding the saver's whole level (srd-proving-cases.md, case 7)"
   },
   "hold_animal": {

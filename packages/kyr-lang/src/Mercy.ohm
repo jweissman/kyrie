@@ -103,8 +103,9 @@ Mercy <: Kyr {
                 | "calling" NonemptyListOf<ident, kwOr> -- calling
                 | "profession" NonemptyListOf<ident, kwOr> -- profession
                 | "terrain" NonemptyListOf<ident, kwOr> -- terrain
-                | "holding" ident -- holding
+                | "holding" perkPrerequisite -- holding
                 | ident PerkCompare integer -- quality
+  perkPrerequisite = (identPart | "?")+
   PerkCompare = ">=" | "<="
   PerkEffects = "{" PerkEffect* "}"
   PerkEffect = "Teach" term "." -- teach

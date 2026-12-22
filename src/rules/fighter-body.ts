@@ -8,6 +8,9 @@ export class FighterBody {
     const own = FighterBody.of(fighter)?.defenses ?? [];
     return own.filter(d => !(d.kind === 'resistance' && d.mode === 'fraction'));
   }
+  static alignment(fighter: Pick<Fighter, 'equipment' | 'alignment'>): import('./catalog-schema').Alignment | undefined {
+    return fighter.alignment ?? FighterBody.of(fighter)?.alignment;
+  }
   static of(fighter: Pick<Fighter, 'equipment'>): BodyStatistics | null {
     const body = fighter.equipment?.body;
     if (body === undefined) {

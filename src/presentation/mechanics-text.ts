@@ -134,7 +134,11 @@ export class MechanicsText {
       }
     })();
     const qualifiers = [e.when ? 'when its condition holds' : '', e.targetTrait ? `only ${e.targetTrait} creatures` : '',
+      e.targetWithoutStatus ? `not those ${this.conditionName(e.targetWithoutStatus)}` : '',
       e.hitDice !== undefined ? `${e.hitDice} Hit Dice of them, the fewest first, and none of more` : '',
+      e.targetHitDice ? `only creatures with ${e.targetHitDice.min && e.targetHitDice.max
+        ? `${e.targetHitDice.min} to ${e.targetHitDice.max}` : e.targetHitDice.max
+          ? `at most ${e.targetHitDice.max}` : `at least ${e.targetHitDice.min}`} Hit Dice` : '',
       e.touch ? `only if ${e.touch === 'ranged' ? 'a ranged' : 'a'} touch attack lands, worn armour not counting` : '',
       e.chain ? `leaping from them to ${this.amount(e.chain.count, actor)} other foes, each struck once, each taking ${e.chain.ratio === 0.5 ? 'half' : `${e.chain.ratio} of`} what the first took` : '',
       e.save ? this.save(e.save, told?.elsewhere?.dc ? null : actor) : '',
@@ -224,6 +228,7 @@ export class MechanicsText {
   }
   // What a condition does at its holder's moments, and in answer to what the other side does.
   static readonly moments: Record<string, string> = { onAttackHit: 'on landing a blow', onAttack: 'on attacking',
+    onAttackResolved: 'after an attack',
     onAttacked: 'when attacked', onMissReceived: 'when a blow misses them', onExpire: 'when it ends',
     onOffensiveCasting: 'on casting against an enemy', onHeal: 'when healed', onCombatStart: 'as a fight begins',
     onEnemyMelee: 'against an enemy who strikes in reach', onEnemyAttack: 'against an enemy who attacks',

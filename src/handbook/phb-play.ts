@@ -71,7 +71,7 @@ export class PlayChapters {
     const a = Canon.abilities[id]!, level = a.spell!.level;
     const playable = HandbookStatus.of(a);
     const status: Status = playable !== 'unsupported' && level > reach ? 'unreachable' : playable;
-    const mechanics = HandbookText.mechanics(id);
+    const mechanics = HandbookText.twin(id) ?? HandbookText.mechanics(id);
     const runtime = Content.abilities.find(ability => ability.id === id), effects = runtime?.effects ?? [];
     const saves = new Set(effects.flatMap(effect => effect.save
       ? [this.saveLine(effect.save.stat ?? effect.save.kind, effect.save.difficulty)] : []));
@@ -146,15 +146,18 @@ export class PlayChapters {
   }
   static conditions(): Section {
     const sorted = Object.entries(Canon.conditions).sort(([, a], [, b]) => a.name.localeCompare(b.name));
+    // What several conditions do alike is told once, by the first of them, and named by the rest (OR-9872).
+    const first = new Map<string, string>();
     const entries = sorted.map(([id, c]): Entry => {
-      const effects = MechanicsText.modifiers(c.modifiers ?? {});
+      const said = MechanicsText.modifiers(c.modifiers ?? {}).join(', '), like = first.get(said);
+      if (said && !like) { first.set(said, c.name); }
       return { id: `condition:${id}`, title: c.name, status: HandbookStatus.of(c),
         kind: c.lifetime === 'persistent' ? 'lasts beyond a fight' : 'lasts the fight at most',
         // What sets it off is told here, once, never again on each blow or spell whose harm may (OR-9870).
         facts: [...c.trigger ? [['Set off by', `${c.trigger} damage (${MechanicsText.setOff(id)})`] as [string, string]]
           : c.saveKind ? [['Resisted by', `a ${c.saveKind} save`] as [string, string]] : [],
           ...c.compel ? [['Compels', HandbookText.ability(c.compel)] as [string, string]] : []],
-        rules: [...effects.length ? [`${HandbookText.capital(effects.join(', '))}.`] : []],
+        rules: said ? [like ? `As ${like}.` : `${HandbookText.capital(said)}.`] : [],
         ...c.description ? { text: [c.description] } : {}, notes: HandbookStatus.notes(c) };
     });
     return { id: 'conditions', title: 'Conditions', entries, intro: ['What a creature can be under, from a spell, a blow, '

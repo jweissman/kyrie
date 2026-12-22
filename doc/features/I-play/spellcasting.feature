@@ -4,6 +4,51 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Spellcasting
 
+  Scenario: An evoker can learn and cast Gravity Press
+    Spec: test/spellcasting.test.ts
+    In: Gravity Press, a Kyr evocation
+    Test: lets an evoker learn and cast Gravity Press as a first-level spell
+
+  Scenario: Gravity Well catches the press and makes one save per creature
+    Spec: test/burning-hands-fireball.test.ts
+    In: Gravity Well, a Kyr evocation
+    Test: Gravity Well catches allies and foes, using one save for harm and falling
+
+  Scenario: Scorching Ray rolls each ray's ranged touch separately
+    Spec: test/magic-missile.test.ts
+    In: Magic Missile
+    Test: Scorching Ray rolls a separate ranged touch for each ray and spends one slot
+
+  Scenario: Sound Burst harms its burst without stunning the deafened
+    Spec: test/area-positions.test.ts
+    In: where everyone stands
+    Test: Sound Burst harms everyone in its burst but does not stun the deafened
+
+  Scenario: Color Spray affects creatures by their Hit Dice after one save
+    Spec: test/sleep.test.ts
+    In: Color Spray
+    Test: Color Spray gives each Hit Dice tier its staged effect after a single save
+
+  Scenario: True Strike guides one attack and is spent on a miss
+    Spec: test/shocking-grasp.test.ts
+    In: the touch
+    Test: True Strike guides one weapon or touch attack and is spent even on a miss
+
+  Scenario: Entropic Shield turns ranged attacks without turning melee
+    Spec: test/concealment.test.ts
+    In: concealment
+    Test: Entropic Shield protects against ranged attacks and ranged touches, not melee
+
+  Scenario: Doom affects living foes only when they fail their fear save
+    Spec: test/cause-fear.test.ts
+    In: Cause Fear, by the SRD's numbers
+    Test: Doom affects living foes of any Hit Dice only when they fail their fear save
+
+  Scenario: arcane and divine casters can use first-level alignment protections
+    Spec: test/protection-from-evil.test.ts
+    In: Protection from Evil, by the SRD's numbers
+    Test: lets arcane and divine casters cast the first-level protection family
+
   Scenario: Static Shock strikes the one aimed at, then leaps one and a foe each two levels, never twice
     Spec: test/features/conflict/the-storm-leaps.pin.test.ts
     In: Conflict › The storm leaps
@@ -13,6 +58,89 @@ Feature: Spellcasting
     Spec: test/features/character/a-diviners-cantrip.pin.test.ts
     In: Character › A diviner's cantrip
     Test: a diviner begins knowing Minor Foretelling
+
+  Scenario: Ability-score enhancements grant +4 for caster-level durations, singly or to the company
+    Spec: test/effects.test.ts
+    In: SRD ability-score enhancement spells
+    Test: casts the ability-score enhancement family at SRD values and durations
+
+  Scenario: Mass cures heal each ally with the SRD's dice and capped caster-level bonus
+    Spec: test/effects.test.ts
+    In: SRD mass cure spells
+    Test: casts each mass cure on every ally and spends its correct slot
+
+  Scenario: Mass Heal restores each ally by caster level up to the SRD cap
+    Spec: test/effects.test.ts
+    In: SRD Mass Heal
+    Test: heals each ally by caster level up to 250, clears represented afflictions, and spends a ninth-level slot
+
+  Scenario: A Life cleric learns and casts True Resurrection at ninth level
+    Spec: test/spellcasting.test.ts
+    In: prepared spells
+    Test: a level-17 cleric learns and casts True Resurrection on a dead companion in the field
+
+  Scenario: Resistance grants an ally +1 to every save for a minute
+    Spec: test/spellcasting.test.ts
+    In: prepared spells
+    Test: Resistance gives an ally +1 to every save for ten rounds
+
+  Scenario: Daze stops a humanoid of four Hit Dice or fewer for one round
+    Spec: test/spellcasting.test.ts
+    In: SRD school and domain spells
+    Test: Daze only targets humanoids of four Hit Dice or fewer and can remove their next action
+
+  Scenario: Divine Favor fills War 1 with the SRD's first-level prayer
+    Spec: test/divine-favor.test.ts
+    In: Divine Favor, by the SRD's resolution
+    Test: is cast on the caster alone, a first-level War spell of evocation
+
+  Scenario: Magic Circle Against Chaos is a third-level Law prayer
+    Spec: test/spellcasting.test.ts
+    In: SRD school and domain spells
+    Test: Magic Circle Against Chaos wards one ally for ten minutes per caster level
+
+  Scenario: Displacement grants half concealment for one round per level
+    Spec: test/blur.test.ts
+    In: SRD concealment spells
+    Test: Displacement gives one ally 50% concealment for a round per level
+
+  Scenario: Haste gives a third-level transmutation its SRD combat bonuses
+    Spec: test/spellcasting.test.ts
+    In: SRD school and domain spells
+    Test: Haste grants its represented SRD bonuses for one round per level
+
+  Scenario: Delayed Blast Fireball fills Evocation 7
+    Spec: test/burning-hands-fireball.test.ts
+    In: Delayed Blast Fireball, by the SRD's numbers
+    Test: is a seventh-level evocation with a 20d6 cap and the SRD saving difficulty
+
+  Scenario: Horrid Wilting fills Necromancy 8 and Ocean 8; Wail fills Necromancy 9 and Death 9
+    Spec: test/spellcasting.test.ts
+    In: SRD high-level necromancy
+    Test: Horrid Wilting and Wail of the Banshee fill their eighth- and ninth-level school and domain cells
+
+  Scenario: creature alignment projects into typed targeting
+    Spec: test/spellcasting.test.ts
+    In: SRD alignment and signature spells
+    Test: detects alignment dimensions and targets them as creature traits
+
+  Scenario: signature Meteor Swarm impacts exercise scale and area
+    Spec: test/spellcasting.test.ts
+    In: SRD alignment and signature spells
+    Test: pins signature Meteor Swarm impacts across distinct seeded enemies
+
+  Scenario: signature group summon exercises side-owned high-level creatures
+    Spec: test/spellcasting.test.ts
+    In: SRD alignment and signature spells
+    Test: pins a grouped summon as side-owned high-level creatures
+
+  @OR-9889 @P3 @requirement
+  Scenario: Gate is a ninth-level signature portal and army summon
+    Wanted: Gate is indexed in the SRD manifest but not executable until concentration and summon-capable celestial, fiend or army composition are real. The smallest proof must summon more than one high-level creature, hold the portal for concentration, dismiss or expire it, and keep the caster and summoned creatures replayable.
+
+  @OR-11000 @P3 @requirement
+  Scenario: Every SRD school and current domain has a spell at each level
+    Wanted: The Kyr SRD-backed catalog has at least one mapped, playable spell at levels 0–9 for each of its eight schools and levels 1–9 for each current domain. The coverage proof counts only data/catalog/abilities.json, not generated Orsino spells; each counted spell has a play-identity proof.
 
   Scenario: a spell cast says what it does in the world's terms and does exactly that (casting-fiction)
     Wanted: a spell cast says what it does in the world's terms and does exactly that (casting-fiction)
@@ -41,7 +169,7 @@ Feature: Spellcasting
 
   Scenario: SRD spell durations distinguish rounds, minutes and hours and scale with the caster
     Spec: test/srd-fidelity.test.ts
-    In: the SRD fidelity census
+    In: SRD fidelity rows
     Test: compares durations at four casting levels instead of calling every long duration equal
 
   @OR-1328 @P1 @requirement

@@ -92,6 +92,12 @@ Perk watchful "Watchful" minor boost offered when level >= 2
   says "Never quite surprised: +1 initiative, Reflex +1." {
   Raise initiative by 1. Raise reflex saves by 1.
 }
+Perk great_fortitude "Great Fortitude" micro boost offered when level >= 2
+  says "Fortitude saves are steadier: +2." { Raise fortitude saves by 2. }
+Perk iron_will "Iron Will" micro boost offered when level >= 2
+  says "Will saves are steadier: +2." { Raise will saves by 2. }
+Perk lightning_reflexes "Lightning Reflexes" micro boost offered when level >= 2
+  says "Reflex saves are quicker: +2." { Raise reflex saves by 2. }
 Perk appraiser "Appraiser" minor boost offered when level >= 2
   says "Sees what a bargain hides: Persuasion +2, Deception +1." {
   Raise persuasion checks by 2. Raise deception checks by 1.
@@ -105,6 +111,9 @@ Perk pattern_seer "Pattern-seer" minor boost offered when level >= 2
 // design's §5.2–5.3 minors, beneath each kind's mastery (a major, a later wave).
 Perk focus_?w "?w focus" minor boost for each weaponkind ?w offered when level >= 2
   says "Practised with one kind of weapon: +1 to hit with it." { Raise hits with ?w by 1. }
+Perk greater_focus_?w "?w greater focus" micro boost for each weaponkind ?w
+  offered when level >= 8 and calling warrior and holding focus_?w
+  says "Every ?w blow lands one point truer." { Raise hits with ?w by 1. }
 Perk guard_?a "?a guard" minor boost for each armourtype ?a offered when level >= 2
   says "Practised in one kind of armour: +1 to armour class in it." { Raise guard in ?a armour by 1. }
 

@@ -63,14 +63,15 @@ export type Save = { stat?: string; kind?: string; difficulty: Amount; success?:
 // (`tried(it, opening)`), which each reader binds in its own context: what the forecast and the world read of it.
 export type Effect = EffectBody & { when?: string; save?: Save; onResist?: 'half' | 'negate'; targetTrait?: string;
   lowering?: Change;
-  count?: Amount; hitDice?: number; chain?: { count: Amount; ratio: number }; touch?: 'melee' | 'ranged';
+  count?: Amount; hitDice?: number; targetHitDice?: { min?: number; max?: number }; targetWithoutStatus?: string;
+  chain?: { count: Amount; ratio: number }; touch?: 'melee' | 'ranged';
   triggers?: false };
 export interface ArenaAbility {
   id: string; name: string; effects: Effect[]; cost?: number; cooldown?: number;
   description?: string;
   // A spell spends a slot and is gated by its level; a technique with a level is gated the same way.
   // resistance: it allows spell resistance (the SRD's "Spell Resistance: Yes", not harmless: see SpellResistance).
-  spell?: { tradition: 'arcane' | 'divine'; level: number; school?: string; domain?: string; resistance?: boolean };
+  spell?: { tradition: 'arcane' | 'divine'; level: number; school?: string; domain?: string; subschool?: string; resistance?: boolean };
   level?: number;
   resist?: { kind: string; difficulty: Amount };
   requires?: { status?: string; notStatus?: string; interceptWeapon?: true };

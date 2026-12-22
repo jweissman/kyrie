@@ -39,3 +39,31 @@ describe('Blur, by the SRD\'s numbers', () => {
     expect(Fighting.chance(foe, Effects.combatant(w))).toBeCloseTo(plain * 16 / 20, 5);
   });
 });
+
+describe('SRD concealment spells', () => {
+  it('Displacement gives one ally 50% concealment for a round per level', () => {
+    const caster = { ...hardy(c.character('mage', 'mage', 'fighters'), 5), abilities: ['displacement'],
+      maxSlots: [0, 0, 1], slots: [0, 0, 1], prepared: [[], [], ['displacement']], ready: [[], [], ['displacement']] };
+    const ally = hardy(c.character('warrior', 'w', 'fighters'), 5);
+    const enemy = hardy(c.character('warrior', 'g1', 'goblins'), 5);
+    const b = new Battle({ id: 'displacement', combatants: [caster, ally, enemy], abilities: Content.abilities },
+      'displacement', 200);
+    for (let turn = 0; turn < 40 && b.state.actor !== 'mage'; turn++) {
+      b.step(b.legalCommands().find(command => command.ability === 'wait') ?? b.chosen());
+    }
+    const one = (id: string) => b.state.combatants.find(f => f.id === id)!;
+    const displacement = Content.abilities.find(ability => ability.id === 'displacement')!;
+    expect(displacement.spell).toEqual({ tradition: 'arcane', level: 3, school: 'illusion' });
+    expect(b.legalCommands().filter(command => command.ability === 'displacement').map(command => command.target).sort())
+      .toEqual(['mage', 'w']);
+    const foe = Effects.combatant(one('g1'));
+    const before = Fighting.chance(foe, Effects.combatant({ ...one('w'), statuses: [] }));
+
+    b.step({ actor: 'mage', ability: 'displacement', target: 'w' });
+
+    expect(one('w').statuses.find(status => status.id === 'displaced')?.remaining).toBe(5);
+    expect(Effects.modifiers(one('w')).concealment).toBe(50);
+    expect(Fighting.chance(foe, Effects.combatant(one('w')))).toBeCloseTo(before / 2, 5);
+    expect(one('mage').slots).toEqual([0, 0, 0]);
+  });
+});

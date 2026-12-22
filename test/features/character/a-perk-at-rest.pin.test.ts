@@ -48,7 +48,9 @@ describe('Character › A perk at rest', () => {
   it('takes the perk chosen, the four the place\'s own again, and the next fight reads it', async () => {
     const t = earned(await life());
     await t.perform('rest(t__inn)');
-    const chosen = perks(t)[0]!.command!, id = DeclaredChoices.bare(/,([^,)]+)\)$/.exec(chosen)![1]!);
+    // Of the four asked, a weapon's focus (a level's perks hold the SRD's save feats beside them now).
+    const chosen = perks(t).find(o => /[,_]focus_/.test(o.command!))!.command!;
+    const id = DeclaredChoices.bare(/,([^,)]+)\)$/.exec(chosen)![1]!);
     const hits = (c: Creature, kind: string) => {
       const f = CombatProjection.fighter(t.campaign.catalog, c, 'fighters');
       return Fighting.toHit(Effects.combatant({ ...f, equipment: { ...f.equipment,
@@ -59,7 +61,7 @@ describe('Character › A perk at rest', () => {
     expect(member(t).traits).toContain(id);
     expect(member(t).state.advances?.perks).toBe(0);
     expect(perks(t)).toEqual([]);
-    // A weapon's focus, each perk a level offers a warrior: a blow with that kind of weapon lands more often.
+    // A weapon's focus: a blow with that kind of weapon lands more often.
     expect(id).toStartWith('focus_');
     expect(hits(member(t), kind)).toBe(before + 1);
   });
