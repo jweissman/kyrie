@@ -1355,7 +1355,7 @@
     "test/small/book-urgency.test.ts": 684,
     "test/small/book-walk.test.ts": 1740,
     "test/small/books-material.test.ts": 714,
-    "test/small/boundary-allotment.test.ts": 758,
+    "test/small/boundary-allotment.test.ts": 2269,
     "test/small/boundary-leaks.test.ts": 953,
     "test/small/boundary-lines.test.ts": 419,
     "test/small/boundary-tethys.test.ts": 1588,

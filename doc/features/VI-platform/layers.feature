@@ -1608,5 +1608,16 @@ Feature: Architecture and layers
       times beside Commanded.delta), the offer and situation helpers (22), time (21). The fight (23 files) and the
       catalog (27) want a seventh and eighth item; following an aim is a submission of its own. A count of player
       imports of the campaign, held to fall
-    Status: open (28 Dec)
+    Status: open (28 Dec: the census held (scripts/player-contract.ts, test/small/player-contract): 164 -> 82 of 408
+      player files import src/campaign (presentation 120 -> 51, session 17 -> 14, narrative 12 -> 10, ui 11 -> 6,
+      frame 4 -> 1). CampaignView (src/campaign-view.ts) is what 138 of them read, every name read-only and none that
+      changes a campaign; seven of the session that change one stay on Campaign. It is not yet narrow: its module,
+      record entries and creatures are the runtime's own, read-only by name and not in what lies deeper, and it still
+      names the clock's record whole (tickState). On the allotment, canonless: a command after resume, a replay
+      compared, an objective followed, led by, kept through a resume and gone once met (test/small/boundary-allotment).
+      Of the 29 EventDelta.of calls none has a Commanded.delta to hand: 6 are told of one command (narrator 4, glance,
+      action-feedback) through CommandTelling, which the coordinator makes without it (after OR-10373); the rest read
+      the record's entries, or run before the Commanded is made. Left: the offer's revision and a stale offer refused;
+      the process views; Commanded as the finalized result; the helpers of offers and time (the 82); a Tiny world
+      importing the contract alone)
     When: M22-beta r5, Instruments

@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Tiny } from '../support/tiny';
 import { PlaySession } from '../../src/session/play-session';
+import { Journey } from '../../src/session/journey';
+import { ScreenModel } from '../../src/ui/screen-model';
 
 // BX-01's separation proof (BRIEF §5D, §11.6): a non-Westernesse scenario through the platform's public lifecycle.
 // Thornfield Allotment Society's annual meeting (test/fixtures/boundary/allotment.kyr): money in pounds, not gold; a
@@ -15,6 +17,11 @@ const kyr = readFileSync(join(import.meta.dir, '../fixtures/boundary/allotment.k
 // and what is known; nothing of a fight's, of care, belongings, trade or rule over places.
 const start = () => Tiny.start(kyr, { own: true, currency: 'pound', night: 'none', horizon: [],
   party: [{ name: 'Robin Ashe', raceId: 'human', classId: 'commoner', outfit: 'own' }] });
+// The committee talked round, up to the vote: subs paid, the petition read, the chair won.
+const canvassed = ['To the plots', 'Talk to Stan Mullery', 'Ask Stan Mullery about plot 14', 'Take your leave',
+  'To the society\'s hut', 'Talk to Derek Hales', 'Pay Derek Hales your subs', 'Take your leave', 'Talk to Joan Pryor',
+  'Ask Joan Pryor to read the spring petition', 'Take your leave', 'Talk to Pauline Okonjo',
+  'Tell Pauline Okonjo what the plot is worth', 'Take your leave'], vote = 'Ask the chair to put the motion to a vote';
 const labels = (t: Tiny) => t.journey.choices().map(c => c.label);
 
 describe('the allotment society, on the platform alone', () => {
@@ -57,5 +64,52 @@ describe('the allotment society, on the platform alone', () => {
       'Take your leave', 'Ask the chair to put the motion to a vote');
     expect([t.journey.holds('t__motionDefeated', 'party'), t.journey.holds('t__motionCarried', 'party')])
       .toEqual([false, true]);
+  });
+  // The runtime-to-player contract's lifecycle on a world without the canon (OR-10374): taken up again, it is played
+  // on by the resumed session and no other; played again from its steps, it is the same game; and its objective is
+  // followed as a command and read off the session's own frame.
+  it('is played on by the session taken up again, to the same game as the one never put down', async () => {
+    const t = await start();
+    await t.play(...canvassed);
+    const again = Journey.of(PlaySession.resume(JSON.parse(JSON.stringify(t.session.checkpoint()))), true);
+    const kept = t.session.transcript.steps.length, offered = labels(t);
+    expect(again.choices().map(c => c.label)).toEqual(offered);
+    await again.play(vote);
+    expect([again.holds('t__motionDefeated', 'party'), t.journey.holds('t__motionDefeated', 'party')])
+      .toEqual([true, false]);
+    // Its receipt is the resumed session's own, its step after those it was resumed with.
+    expect(again.session.receipts.map(r => r.outcome)).toEqual(['success']);
+    expect(again.session.transcript.steps).toHaveLength(kept + 1);
+    await t.play(vote);
+    expect(again.session.canonical()).toBe(t.session.canonical());
+  });
+  it('is the same game played again from its steps, a step\'s record that differs refused', async () => {
+    const t = await start();
+    await t.play(...canvassed, vote);
+    const { steps } = t.session.transcript, again = await start();
+    expect(steps.every(s => s.digest)).toBe(true);
+    await again.session.replay(steps);
+    expect(again.session.canonical()).toBe(t.session.canonical());
+    const other = await start();
+    await expect(other.session.replay([{ ...steps[0]!, digest: 'another' }, ...steps.slice(1)]))
+      .rejects.toThrow('The replay came out otherwise');
+  });
+  it('has its objective followed by a command, led by, kept through a resume, and gone once it is met', async () => {
+    const t = await start(), aim = 't__keep';
+    const read = (s: PlaySession) => ScreenModel.of(s.framed()).aims?.find(a => a.id === aim);
+    expect(read(t.session)).toMatchObject({ text: 'Keep plot 14 from being sold at tonight\'s meeting.' });
+    expect(read(t.session)?.followed).toBeUndefined();
+    expect(t.gold).toEqual([]);
+    const before = t.world, done = await t.session.command({ key: `follow:${aim}` });
+    expect([done.receipt?.outcome, done.step?.command, t.world === before]).toEqual(['success', `follow:${aim}`, true]);
+    expect(ScreenModel.of(done.projection()).aims?.find(a => a.id === aim)?.followed).toBe(true);
+    // From the plots, where the hut is in reach, the page leads to it for the aim's sake, and to nothing else.
+    await t.play('To the plots');
+    expect(t.gold.map(g => [g.label, g.note, g.continues])).toEqual([['To the society\'s hut', 'your aim', true]]);
+    const again = PlaySession.resume(JSON.parse(JSON.stringify(t.session.checkpoint())));
+    expect(read(again)?.followed).toBe(true);
+    await t.play(...canvassed.slice(1), vote);
+    expect(read(t.session)).toBeUndefined();
+    await expect(t.session.command({ key: `follow:${aim}` })).rejects.toThrow(`No aim ${aim} is held`);
   });
 });
