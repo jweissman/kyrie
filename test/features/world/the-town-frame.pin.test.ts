@@ -50,11 +50,14 @@ class Walk {
     }
   }
 }
+// bench-1's first town holds the boundary stones' quarrel since OR-10361's keyed draw, and the life begins sent to
+// look at them: the priest is led for the stones first, and for the bones in the churchyard once that is asked.
+const asked = ['^Ask .+ about the stones$', ': the bones in the churchyard$'];
 describe('the first town\'s frame', () => {
   it('under the churchyard, the sexton\'s selling and the bone-pickers, laid by putting back what was taken',
     async () => {
       const walk = await Walk.begun('bench-1');
-      await walk.play(['^To the market-place', '^Read the notice', '^To the shrine', ': the bones in the churchyard$',
+      await walk.play(['^To the market-place', '^Read the notice', '^To the shrine', ...asked,
         '^To the market-place', '^To the churchyard', 'Job Dunstall', '^Down to the crypt', 'light a torch', 'ossuary']);
       // The stripped shelves are seen before the sexton will say what he did.
       expect(walk.holds('knows', 'party', 'region__s1_u_pickers_why')).toBe(true);
@@ -77,7 +80,7 @@ describe('the first town\'s frame', () => {
     }, 300000);
   it('talks at the inn of the sexton found out, once the bone-pickers are laid by what he gave back', async () => {
     const walk = await Walk.begun('bench-1');
-    await walk.play(['^To the market-place', '^Read the notice', '^To the shrine', ': the bones in the churchyard$',
+    await walk.play(['^To the market-place', '^Read the notice', '^To the shrine', ...asked,
       '^To the market-place', '^To the churchyard', '^Down to the crypt', 'light a torch', 'ossuary', '^To the crypt',
       'churchyard', '^Talk to Job Dunstall$', 'crypt', 'ossuary', '^Put the grave-goods back', '^To the crypt',
       'churchyard', '^To the market-place', '^Into the Gentle Eagle']);
@@ -98,7 +101,7 @@ describe('the first town\'s frame', () => {
   // lose to her in a fight, and is told so); and let by, her cub read at the den's mouth (a ranger).
   it('lays the bone-pickers by the rite of rest, said again where it fails', async () => {
     const walk = await Walk.begun('bench-1', 'dwarf/cleric/Dori');
-    await walk.play(['^To the market-place', '^Read the notice', '^To the shrine', ': the bones in the churchyard$',
+    await walk.play(['^To the market-place', '^Read the notice', '^To the shrine', ...asked,
       '^To the market-place', '^To the churchyard', '^Down to the crypt', 'light a (torch|candle)', 'ossuary',
       'rite of rest over the opened shelves', 'rite of rest over the opened shelves']);
     expect(walk.holds('region__s1_u_done', 'region__s1_u_pickers')).toBe(true);
