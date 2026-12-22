@@ -19,8 +19,18 @@
 // A story (picayunes: the owner, 28 December, move (c)) is a staging of a situation of the library, its roles bound to
 // the element ({e}) and what it grew from; none of a kind's is met twice in a country (two kinds that stage one situation
 // may each tell it). It says when it begins (when been(party, {lakeside})): until then nothing of it is in the world, so
-// that a start pays for none of them, and the command that brings it in says so. A situation is staged here once its roles are said in picayunes.json, as its own module.json has
-// them.
+// that a start pays for none of them, and the command that brings it in says so. A situation is staged here once its
+// roles are said in picayunes.json, as its own module.json has them.
+//
+// Beside its Stage a story has what is heard of it in the nearest town, where one is within a day's walk (never the
+// first town, which knows only its old woods): four declarations, as each story below has them.
+//   the fact        what they say, as they say it: never what only going there would show, nor how it ends
+//   leadsTo         where it is, on the map of whoever has been told
+//   the Topic       somebody of the town asked, once they have said what the matter is there, until the company has been
+//   the Objective   an aim until then
+// Its holes are {innkeeper}, {merchant}, {priest} and {traveller}, the town's people ("{{merchant}}" says their name),
+// and {town}, its name. near bound to one of them gives the situation somebody to tell how it ended: a Topic with near,
+// in the situation, when it has. Where no town is near, none of this is written, and the situation goes without.
 //
 // What is wrong here is refused at its own line, before a world is drawn (src/world/element-template.ts). Every draw is
 // keyed by the element's own id, never by the order of anything (OR-10361): a chain, a kind, an option or a story added
@@ -70,19 +80,43 @@
   Stage {e}_lamp "the lamp the water took" of lent-lamp at {hut} when been(party, {lakeside}) {
     keeper bound to {e}.
     water bound to {lakeside}.
+    near bound to {innkeeper}.
   }
+  Entity {e}_told: fact "A green lamp used to hang over {name}'s door on the {water}, they say in {town}.".
+  Initially Assert leadsTo({e}_told, {hut}).
+  Topic {e}_word with {innkeeper} "Ask {{innkeeper}} where the perch comes from" when toldMatter({innkeeper}, actor) and not been(party, {hut}) once {
+    Says "'From the {water},' says {{innkeeper}}. '{name} is out there alone. A green lamp used to hang over that door, and nobody asks where it went.'".
+    On discuss { Assert knows(actor, {e}_told). }
+  }
+  Objective {e}_go when knows(party, {e}_told) and not been(party, {hut}) toward {hut} "{{e}_told}".
 --- fisherman_story bell
   // From The Still Hours: a cat that came back without its collar, and the one who went after it.
   Stage {e}_bell "the cat's bell" of cats-bell at {hut} when been(party, {lakeside}) {
     keeper bound to {e}.
     water bound to {lakeside}.
+    near bound to {priest}.
   }
+  Entity {e}_told: fact "The {water} took {name}'s brother, and {name} blames the cat.".
+  Initially Assert leadsTo({e}_told, {hut}).
+  Topic {e}_word with {priest} "Ask {{priest}} who is prayed for here" when toldMatter({priest}, actor) and not been(party, {hut}) once {
+    Says "'{name}'s brother,' says {{priest}}. 'The {water} took him. {name} blames the cat.'".
+    On discuss { Assert knows(actor, {e}_told). }
+  }
+  Objective {e}_go when knows(party, {e}_told) and not been(party, {hut}) toward {hut} "{{e}_told}".
 --- fisherman_story lines
   // Two boats' lines laid over each other, and the mark that kept them apart gone.
   Stage {e}_lines "the crossed lines" of crossed-lines at {hut} when been(party, {lakeside}) {
     keeper bound to {e}.
     water bound to {lakeside}.
+    near bound to {merchant}.
   }
+  Entity {e}_told: fact "Two boats quarrel over the fishing on the {water}. One of them is {name}'s.".
+  Initially Assert leadsTo({e}_told, {hut}).
+  Topic {e}_word with {merchant} "Ask {{merchant}} who brings in the fish" when toldMatter({merchant}, actor) and not been(party, {hut}) once {
+    Says "'Two boats on the {water}, and each says the fish are its own,' says {{merchant}}. 'Ask {name}. I only sell them.'".
+    On discuss { Assert knows(actor, {e}_told). }
+  }
+  Objective {e}_go when knows(party, {e}_told) and not been(party, {hut}) toward {hut} "{{e}_told}".
 //
 // A mill on a river, and its miller (OR-10482): the second chain, added here and in data alone.
 --- mill
@@ -102,7 +136,15 @@
   // The farms bring no corn: the dish the toll is taken in has a second rim, which its miller has never seen.
   Stage {e}_dish "the toll-dish" of toll-dish at {mill} when been(party, {mill}) {
     keeper bound to {e}.
+    near bound to {merchant}.
   }
+  Entity {e}_told: fact "The farms will not grind at {name}'s mill on the {water}. They say it keeps too much back.".
+  Initially Assert leadsTo({e}_told, {mill}).
+  Topic {e}_word with {merchant} "Ask {{merchant}} where the flour comes from" when toldMatter({merchant}, actor) and not been(party, {mill}) once {
+    Says "'Not from {name},' says {{merchant}}. 'The mill on the {water} keeps too much back. The farms cart their corn a day further.'".
+    On discuss { Assert knows(actor, {e}_told). }
+  }
+  Objective {e}_go when knows(party, {e}_told) and not been(party, {mill}) toward {mill} "{{e}_told}".
 //
 // A turf-hut on a fen, and who cuts there (OR-10482): the third chain.
 --- turfhut
@@ -122,7 +164,15 @@
   // A dead man in the peat, where a father was lost.
   Stage {e}_peat "the man in the peat" of peat-man at {turfhut} when been(party, {turfhut}) {
     keeper bound to {e}.
+    near bound to {priest}.
   }
+  Entity {e}_told: fact "{name}'s father went out on {fen} to cut peat and was never found.".
+  Initially Assert leadsTo({e}_told, {turfhut}).
+  Topic {e}_word with {priest} "Ask {{priest}} whether anyone is missing" when toldMatter({priest}, actor) and not been(party, {turfhut}) once {
+    Says "'{name}'s father,' says {{priest}}. 'He went out on {fen} with a spade when {name} was six. There is a place kept for him by the wall.'".
+    On discuss { Assert knows(actor, {e}_told). }
+  }
+  Objective {e}_go when knows(party, {e}_told) and not been(party, {turfhut}) toward {turfhut} "{{e}_told}".
 //
 // A pinfold on a heath, and its pinder (OR-10482): a pen for strays, let out again for a fine.
 --- pinfold
@@ -141,4 +191,12 @@
 --- pinder_story heifer
   Stage {e}_heifer "the heifer in the pound" of pound-heifer at {pinfold} when been(party, {pinfold}) {
     keeper bound to {e}.
+    near bound to {traveller}.
   }
+  Entity {e}_told: fact "{name} holds a girl's heifer in the pinfold on {heath}.".
+  Initially Assert leadsTo({e}_told, {pinfold}).
+  Topic {e}_word with {traveller} "Ask {{traveller}} what is out on the heath" when toldMatter({traveller}, actor) and not been(party, {pinfold}) once {
+    Says "'One heifer in the pen,' says {{traveller}}, 'and a girl on the wall. She would not go home. {name} likes a fine.'".
+    On discuss { Assert knows(actor, {e}_told). }
+  }
+  Objective {e}_go when knows(party, {e}_told) and not been(party, {pinfold}) toward {pinfold} "{{e}_told}".

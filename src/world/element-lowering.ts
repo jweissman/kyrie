@@ -7,7 +7,9 @@ import { HoledKyr, type HoledField } from './holed-kyr';
 interface Fielded { id: string; name: string; space: { parent: string; grid: [Numeral, Numeral] };
   sides: [string, string]; minutes: Numeral; place: string; aspect: string; text: string; role: string; raceId: string;
   backgroundId: string; manner?: { text: string }[]; speaker: string; report: string; title: string; of: string;
-  at: string; when?: object; bindings: Record<string, string> }
+  at: string; when?: object; bindings: Record<string, string>; type: string; toward: string[];
+  call: { name: string; args: string[] }; requires: { right: { value?: unknown } };
+  success: { call: { args: string[] } }[] }
 
 // The one place an element's declarations meet the language: its author's Kyr read into them (read), and each made
 // into the field of today's Module that the parser makes of the same Kyr (field), which a country's files carry as a
@@ -25,8 +27,9 @@ export class ElementLowering {
     });
   }
   private static readonly shapes = 'a Place (a room within, at, outdoors), a Passage (a path, taking minutes), an '
-    + 'Observe (when true), a Person (Role, Ancestry, Background, Peaceable, Pronouns, Manner), a Topic (when true, '
-    + 'once, that Says) or a Stage';
+    + 'Observe (when true), a Person (Role, Ancestry, Background, Peaceable, Pronouns, Manner), a Topic (when, once, '
+    + 'that Says, and asserts that the actor knows a fact), a fact, an Initially Assert leadsTo of one, an Objective '
+    + '(when, toward) or a Stage';
 
   // A country's line for a declaration of an element's, its holes filled: its value, with the Kyr it stands for.
   static line(kind: string, w: Written, values: Values): string[] {
@@ -57,10 +60,18 @@ export class ElementLowering {
       case 'answer': return ['action', { id: d.id, name: d.asked, description: '', speaker: d.of, topic: true,
         report: d.says, once: true, parameters: [{ name: 'actor', type: 'group' }, { name: 'site', type: 'place' }],
         requires: { kind: 'and', left: TemplatedPredicates.topic(d.of, false, ModuleParser.predicate),
-          right: { kind: 'boolean', value: true } }, success: [], failure: [], cost: 1, time: 0 }];
+          right: d.when ?? this.always }, success: d.teaches ? [this.asserted('knows', 'actor', d.teaches),
+          this.asserted('toldBy', 'actor', d.of, d.teaches)] : [], failure: [], cost: 1, time: 0 }];
+      case 'fact': return ['entity', { id: d.id, type: 'fact', name: d.says }];
+      case 'lead': return ['initial', this.asserted('leadsTo', d.id, d.to)];
+      case 'aim': return ['objective', { id: d.id, when: d.when, text: d.text, toward: [d.toward] }];
       case 'staging': return ['stage', { id: d.id, title: d.title, of: d.situation, at: d.at,
         ...d.when ? { when: d.when } : {}, bindings: d.roles, given: {} }];
     }
+  }
+  private static readonly always = { kind: 'boolean', value: true };
+  private static asserted(name: string, ...args: string[]) {
+    return { kind: 'assert', call: { kind: 'call', name, args } };
   }
   // The declaration a field is, by its own words; what it does not say is found out by lowering it again (read).
   private static raised({ field, value }: HoledField): ElementDeclaration | undefined {
@@ -72,7 +83,13 @@ export class ElementLowering {
       case 'observation': return { is: 'sight', id, place: v.place, as: v.aspect, text: v.text };
       case 'person': return { is: 'person', id, name, at: v.place, role: v.role, folk: v.raceId,
         background: v.backgroundId, pronouns, manner };
-      case 'action': return { is: 'answer', id, of: v.speaker, asked: name, says: v.report };
+      case 'action': return { is: 'answer', id, of: v.speaker, asked: name, says: v.report,
+        ...v.requires.right.value === true ? {} : { when: v.requires.right },
+        ...v.success.length ? { teaches: v.success[0]!.call.args[1]! } : {} };
+      case 'entity': return v.type === 'fact' ? { is: 'fact', id, says: name } : undefined;
+      case 'initial': return v.call.name === 'leadsTo' ? { is: 'lead', id: v.call.args[0]!, to: v.call.args[1]! }
+        : undefined;
+      case 'objective': return { is: 'aim', id, when: v.when!, text: v.text, toward: v.toward?.[0] as string };
       case 'stage': return { is: 'staging', id, title: v.title, situation: v.of, at: v.at,
         ...v.when ? { when: v.when } : {}, roles: v.bindings };
       default: return undefined;
@@ -93,7 +110,8 @@ export class ElementLowering {
       ({ id, type: is === 'person' ? 'group' : 'place' }))];
     const said = StagingRoles.wrong({ entities, relations: [], measures: [] } as unknown as Module,
       { id: d.id, title: d.title, of: d.situation, at: d.at, bindings: { ...d.roles }, given: {} },
-      { imports: ['party', ...Object.keys(of.roles)], types: { party: 'group', ...of.roles }, at: of.at, drawn: [] });
+      { imports: ['party', ...Object.keys(of.roles)], types: { party: 'group', ...of.roles }, at: of.at,
+        optional: of.optional ?? [], drawn: [] });
     const role = said && / binds (\w+)/.exec(said)?.[1];
     return said ? { said, ...role ? { role } : {} } : undefined;
   }

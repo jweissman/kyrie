@@ -4,7 +4,8 @@ import { ElementLowering } from './element-lowering';
 
 // What the land gives a chain: where on it a root may stand (grounds), the holes every element has and those a person
 // among them has, and the situations its stories may stage.
-export interface ElementGround { file: string; grounds: readonly string[]; holes: Holes; person: Holes;
+// (near: the holes an element has where a town is near enough to know of it: its people, by their ids, and its name.)
+export interface ElementGround { file: string; grounds: readonly string[]; holes: Holes; person: Holes; near: Holes;
   stages: Stages }
 interface Section { kind: string; name: string; weight?: number; story: boolean; line: number;
   kyr: { line: number; text: string }[]; said: { line: number; word: string; rest: string }[] }
@@ -157,7 +158,8 @@ export class ElementTemplate {
   }
   private holes(kind: string): Holes {
     const given = Object.entries(this.given.get(kind)!), ids = given.filter(([, t]) => t === 'id');
-    return { e: 'id', ...Object.fromEntries([...ids, ...given]), ...this.ground.holes, ...this.ground.person };
+    return { e: 'id', ...Object.fromEntries([...ids, ...given]), ...this.ground.holes, ...this.ground.person,
+      ...this.ground.near };
   }
   // What an option's element is, where it declares one by its own id.
   private itself(declares: readonly Written[]): Being | undefined {
@@ -197,18 +199,26 @@ export class ElementTemplate {
       }
     }
   }
-  // A story is one staging, its situation known, each of the situation's roles bound to an element of the role's type.
+  // A story is one staging, its situation known, each of the situation's roles bound to an element of the role's type;
+  // and beside it only what is heard of it. A role given to somebody of the town near by is one it may go without.
+  private static readonly heard: readonly string[] = ['fact', 'lead', 'answer', 'aim'];
   private staged(story: ElementStory): void {
-    const [d, more] = story.declares;
+    const [d, more] = story.declares.filter(x => !ElementTemplate.heard.includes(x.says.is));
     if (d?.says.is !== 'staging' || more) {
       throw this.fault(more?.line ?? d?.line ?? story.line, `a ${story.kind}'s story is one Stage`);
     }
+    const { situation, roles } = d.says, { near } = this.ground;
     const known = new Map<string, Being>();
     for (const [hole, kind] of [['e', story.kind], ...Object.keys(this.given.get(story.kind)!).map(k => [k, k])]) {
       const is = this.is(kind!);
       if (is) { known.set(`{${hole}}`, is); }
     }
-    const wrong = ElementLowering.wrong(d.says, known, this.ground.stages);
+    for (const id of Object.keys(near).filter(h => near[h] === 'id')) { known.set(`{${id}}`, 'person'); }
+    const needed = Object.keys(roles).find(r => roles[r]!.replace(/[{}]/g, '') in near
+      && !this.ground.stages[situation]?.optional?.includes(r));
+    const wrong = ElementLowering.wrong(d.says, known, this.ground.stages) ?? (needed ? { role: needed,
+      said: `Stage ${d.says.id} gives ${needed} to somebody of the town, and there may be none near: ${
+        situation} has to be able to go without` } : undefined);
     if (!wrong) { return; }
     const at = d.lines.find(l => wrong.role && new RegExp(`^\\s*${wrong.role}\\b`).test(l.text))?.line ?? d.line;
     throw this.fault(at, wrong.said);

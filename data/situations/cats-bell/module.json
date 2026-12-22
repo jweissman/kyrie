@@ -13,7 +13,11 @@
     "party",
     "home",
     "keeper",
-    "water"
+    "water",
+    "near"
+  ],
+  "optional": [
+    "near"
   ],
   "at": "home",
   "roles": {
@@ -28,6 +32,9 @@
     },
     "water": {
       "type": "place"
+    },
+    "near": {
+      "type": "group"
     }
   }
 }

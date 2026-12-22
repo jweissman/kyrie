@@ -3,6 +3,8 @@ Module catsbell "The cat's bell" {
   Place home "the house" is room.
   Place water "the water" is room.
   Entity keeper: group "the keeper".
+  // Somebody of the town who knows of them, told how it ended, where there is one.
+  Entity near: group "somebody in the town".
   Relation bellFound(entity). Relation bellGiven(entity). Relation bellLeft(entity).
   Entity cat_seen: fact "The cat at {home} has a band of worn fur where a collar was.".
   Entity brother_lost: fact "{keeper}'s brother went into the reeds off {water} after the cat. It came back without its collar. He did not.".
@@ -22,6 +24,11 @@ Module catsbell "The cat's bell" {
     Requires bellFound(keeper) and not bellGiven(keeper).
     On success { Assert bellGiven(keeper). Give 3 rations to actor. }
     Result "'He bought it at the fair. It was a dreadful bell,' says {keeper}. 'All these years I have told myself it was the cat he went after. It was the bell.' You are given what is on the smoke-rack.".
+  }
+  Entity bell_known: fact "The bell {keeper}'s brother went back for is found.".
+  Topic tell_bell with near "Tell {near} the bell is found" when bellGiven(keeper) and not knows(near, bell_known) {
+    Says "'It rang through every prayer I said that year,' says {near}. 'I would not mind it now.'".
+    On discuss { Assert knows(near, bell_known). }
   }
   // Walked away from once told of it, it stands as they left it, theirs to come back to.
   Rule bell_left when knows(party, brother_lost) and not at(party, home) and not at(party, water) and not bellGiven(keeper) and not bellLeft(keeper) { Assert bellLeft(keeper). }

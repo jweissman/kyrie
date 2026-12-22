@@ -3,6 +3,8 @@ Module lentlamp "The lamp the water took" {
   Place home "the house" is room.
   Place water "the water" is room.
   Entity keeper: group "the keeper".
+  // Somebody of the town who knows of them, told how it ended, where there is one.
+  Entity near: group "somebody in the town".
   Relation lampFound(entity). Relation lampHung(entity). Relation lampLeft(entity).
   Entity ring_seen: fact "Over the door of {home} hangs an empty iron ring, polished.".
   Entity lamp_lent: fact "The lamp from {keeper}'s ring was lost off {water} on the night of a squall.".
@@ -22,6 +24,11 @@ Module lentlamp "The lamp the water took" {
     Requires lampFound(keeper) and not lampHung(keeper).
     On success { Assert lampHung(keeper). Increase quantity(actor, gold) by 3. }
     Result "{keeper} lights it, stands under it a while, then presses three coins on you.".
+  }
+  Entity lamp_burns: fact "The lamp burns over {home} again.".
+  Topic tell_lamp with near "Tell {near} the lamp is hung" when lampHung(keeper) and not knows(near, lamp_burns) {
+    Says "'Lit?' says {near}. 'My mother steered home by that lamp. I will walk out and look.'".
+    On discuss { Assert knows(near, lamp_burns). }
   }
   // Walked away from once told of it, it stands as they left it, theirs to come back to.
   Rule lamp_left when knows(party, lamp_lent) and not at(party, home) and not at(party, water) and not lampHung(keeper) and not lampLeft(keeper) { Assert lampLeft(keeper). }

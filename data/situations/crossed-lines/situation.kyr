@@ -3,6 +3,8 @@ Module crossedlines "The crossed lines" {
   Place home "the house" is room.
   Place water "the water" is room.
   Entity keeper: group "the keeper".
+  // Somebody of the town who knows of them, told how it ended, where there is one.
+  Entity near: group "somebody in the town".
   Relation staked(entity). Relation cut(entity). Relation answered(entity). Relation linesLeft(entity).
   Entity lines_told: fact "Another boat lays its lines over {keeper}'s, off {water}.".
   Entity alder_told: fact "An alder off {water} marked where the two boats' lines met. It came down two winters ago.".
@@ -37,6 +39,15 @@ Module crossedlines "The crossed lines" {
   Topic tell_cut with keeper "Tell {keeper} the lines are cut" when cut(keeper) once {
     Says "{keeper} counts four coins into your hand, and looks at the water. 'She has two children over there,' says {keeper}.".
     On discuss { Assert answered(keeper). Increase quantity(actor, gold) by 4. }
+  }
+  Entity lines_known: fact "The quarrel over the lines off {water} is ended.".
+  Topic tell_near with near "Tell {near} the lines are parted" when staked(keeper) and not knows(near, lines_known) {
+    Says "'By a stake?' says {near}. 'I have sold the two of them cord for two years, and it wanted a stake.'".
+    On discuss { Assert knows(near, lines_known). }
+  }
+  Topic tell_gone with near "Tell {near} the other boat is gone" when cut(keeper) and not knows(near, lines_known) {
+    Says "'She owed me for cord,' says {near}. 'So one boat sets the price now.'".
+    On discuss { Assert knows(near, lines_known). }
   }
   // Walked away from once told of it, it stands as they left it, theirs to come back to.
   Rule lines_left when knows(party, lines_told) and not at(party, home) and not at(party, water) and not answered(keeper) and not linesLeft(keeper) { Assert linesLeft(keeper). }

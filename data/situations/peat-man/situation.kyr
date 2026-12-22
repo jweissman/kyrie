@@ -2,6 +2,8 @@ Module peatman "The man in the peat" {
   Entity party: group "You".
   Place home "the house" is room.
   Entity keeper: group "the keeper".
+  // Somebody of the town who knows of them, told how it ended, where there is one.
+  Entity near: group "somebody in the town".
   Relation sackLifted(entity). Relation calledStranger(entity). Relation calledFather(entity). Relation sackLaidBack(entity). Relation peatLeft(entity).
   Query peatAnswered() means calledStranger(keeper) or calledFather(keeper) or sackLaidBack(keeper).
   Entity sack_told: fact "{keeper} has found a dead man in the peat, and fears whose face it is.".
@@ -33,6 +35,15 @@ Module peatman "The man in the peat" {
     Requires sackLifted(keeper) and not peatAnswered().
     On success { Assert sackLaidBack(keeper). }
     Result "You set the spades back on the sack. {keeper} watches you do it, asks nothing, and marks out a trench on the other side.".
+  }
+  Entity peat_known: fact "A dead man was found in the peat by {home}.".
+  Topic tell_near with near "Tell {near} the man in the peat is a stranger" when calledStranger(keeper) and not knows(near, peat_known) {
+    Says "'Then I have two to pray for,' says {near}, 'and the place by the wall is still kept.'".
+    On discuss { Assert knows(near, peat_known). }
+  }
+  Topic tell_found with near "Tell {near} the father is found" when calledFather(keeper) and not knows(near, peat_known) {
+    Says "'After so long?' says {near}. 'What did he look like?' You are watched while you answer.".
+    On discuss { Assert knows(near, peat_known). }
   }
   // Walked away from once told of it, it stands as they left it, theirs to come back to.
   Rule peat_left when knows(party, sack_told) and not at(party, home) and not peatAnswered() and not peatLeft(keeper) { Assert peatLeft(keeper). }

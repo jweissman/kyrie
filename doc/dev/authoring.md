@@ -398,6 +398,11 @@ the country, somebody there, and a story of the library as theirs. To add one: t
 `picayunes.json`, and the chain, written after the rest. `bin/kyrie lint data/generation/wild/chains.kyrt` says what is
 wrong at its line.
 
+- A story is heard of in the nearest town, beside its `Stage`: the fact as they tell it, `Initially Assert leadsTo(…)`,
+  a Topic with one of the town's people (`{innkeeper}`, `{merchant}`, `{priest}`, `{traveller}`; `{town}` its name) and
+  an Objective. Say what they would know, never what only going there shows. Bind the situation's optional role `near`
+  to the same person, and give it a Topic with `near` for each way it ends (`and not knows(near, <fact>)`, a fact of the
+  situation's own). Where no town is within eight hexes none of it is written; the first town hears of none.
 - An element's own Kyr is a few plain shapes (a Person has no hours, a place no things). What changes, or goes by the
   clock, belongs in the situation it stages, which is ordinary Kyr (data/situations/pound-heifer).
 - Its specs: the story in a Tiny world (test/small/picayunes), its line in `Wild.plays` (test/wild-meetings), and

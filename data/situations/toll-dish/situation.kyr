@@ -2,6 +2,8 @@ Module tolldish "The toll-dish" {
   Entity party: group "You".
   Place home "the house" is room.
   Entity keeper: group "the keeper".
+  // Somebody of the town who knows of them, told how it ended, where there is one.
+  Entity near: group "somebody in the town".
   Relation rimFound(entity). Relation rimCut(entity). Relation dishPraised(entity). Relation dishLeft(entity).
   Entity dish_told: fact "{keeper} keeps one dish from every sack ground. The farms say it is too much.".
   Observe idle at home as feature when not rimCut(keeper) and not dishPraised(keeper) "The wheel stands still, and grass has come up in the yard.".
@@ -24,6 +26,15 @@ Module tolldish "The toll-dish" {
   Topic praise with keeper "Tell {keeper} the dish is fair" when rimFound(keeper) and not rimCut(keeper) and not dishPraised(keeper) {
     Says "'I knew it,' says {keeper}, and counts four coins into your hand. 'Let them grind elsewhere.'".
     On discuss { Assert dishPraised(keeper). Increase quantity(actor, gold) by 4. }
+  }
+  Entity dish_known: fact "The dish at {home} has been looked over.".
+  Topic tell_rim with near "Tell {near} the second rim is off" when rimCut(keeper) and not knows(near, dish_known) {
+    Says "'Then I can sell {keeper}'s flour again,' says {near}, and gives you a loaf of the old.".
+    On discuss { Assert knows(near, dish_known). Give 1 rations to actor. }
+  }
+  Topic tell_fair with near "Tell {near} the dish is fair" when dishPraised(keeper) and not knows(near, dish_known) {
+    Says "'I weigh for a living,' says {near}. 'What did {keeper} pay you to say so?'".
+    On discuss { Assert knows(near, dish_known). }
   }
   // Walked away from once told of it, it stands as they left it, theirs to come back to.
   Rule dish_left when knows(party, dish_told) and not at(party, home) and not rimCut(keeper) and not dishPraised(keeper) and not dishLeft(keeper) { Assert dishLeft(keeper). }

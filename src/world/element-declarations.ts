@@ -24,14 +24,20 @@ export interface SightDeclared { is: 'sight'; id: string; place: string; as: str
 // Somebody peaceable who lives at a place.
 export interface PersonDeclared { is: 'person'; id: string; name: string; at: string; role: string; folk: string;
   background: string; pronouns: string; manner: string }
-// What somebody is asked, once, and answers.
-export interface AnswerDeclared { is: 'answer'; id: string; of: string; asked: string; says: string }
+// What somebody is asked, once, and answers: always, or while something is so (when); and the fact it tells (teaches).
+export interface AnswerDeclared { is: 'answer'; id: string; of: string; asked: string; says: string; when?: object;
+  teaches?: string }
+// What can be heard of an element; the place it leads to, on the map of whoever has heard it (id: the fact's own); and
+// what it gives them to do while something is so.
+export interface FactDeclared { is: 'fact'; id: string; says: string }
+export interface LeadDeclared { is: 'lead'; id: string; to: string }
+export interface AimDeclared { is: 'aim'; id: string; when: object; text: string; toward: string }
 // A situation of the library staged at a place, each of its other roles bound to one of the elements; when: what
 // brings it into the world, as its reader has it, where it is not there from the start.
 export interface StagingDeclared { is: 'staging'; id: string; title: string; situation: string; at: string;
   when?: object; roles: Readonly<Record<string, string>> }
 export type ElementDeclaration = PlaceDeclared | WayDeclared | SightDeclared | PersonDeclared | AnswerDeclared
-  | StagingDeclared;
+  | FactDeclared | LeadDeclared | AimDeclared | StagingDeclared;
 
 // A line of a template as it is written, where it is in its file, whose it is ("a hut") and the holes it may have.
 export interface HoledLine { line: number; text: string; of: string; holes: Holes }
@@ -45,7 +51,9 @@ export interface Written { line: number; says: ElementDeclaration; lines: readon
 export interface Stands { on: string; odds: number; named: string; line: number }
 export interface Root { kind: string; stands: Stands }
 // The situations of the library an element's story may stage: each one's roles by their types, and its place's role.
-export type Stages = Readonly<Record<string, { at: string; roles: Readonly<Record<string, string>> }>>;
+// (optional: the roles it may go without.)
+export type Stages = Readonly<Record<string, { at: string; roles: Readonly<Record<string, string>>;
+  optional?: readonly string[] }>>;
 // What an element may grow: a kind, and how often of a hundred.
 export interface Spawn { kind: string; odds: number; line: number }
 // One option of a kind of element: how often it is drawn beside the others, what it declares, what it grows, how often
@@ -53,13 +61,29 @@ export interface Spawn { kind: string; odds: number; line: number }
 // of it is seen from afar. is: what it is, where it declares itself.
 export interface ElementOption { kind: string; name: string; weight: number; line: number; declares: Written[];
   spawns: Spawn[]; storied: number; stands?: Stands; sign?: string; afar?: string; is?: Being }
-// A small story elements of a kind may have: one staging, bound to the element.
+// A small story elements of a kind may have: one staging, bound to the element, and what is heard of it.
 export interface ElementStory { kind: string; name: string; line: number; declares: Written[] }
 
 export class ElementDeclarations {
   // A declaration with its holes filled for one element.
   static filled(w: Written, values: Values): ElementDeclaration {
     return this.put(w.says, values, new Set(w.holes.map(h => h.name))) as ElementDeclaration;
+  }
+  // An element's declarations and its story's, as they stand where a town is near enough to know of it, or none is
+  // (near: the holes of the town's people): with none, nothing of the story is heard, and nobody of a town is named.
+  static heard(own: readonly Written[], story: readonly Written[], values: Values, near: Holes): Written[] {
+    const gone = new Set(Object.keys(near).filter(h => !(h in values)));
+    return gone.size ? [...own, ...story.filter(d => d.says.is === 'staging')].flatMap(d => this.without(d, gone))
+      : [...own, ...story];
+  }
+  // A declaration without some holes: a staging without the roles given to them, and nothing else that names them.
+  private static without(w: Written, gone: ReadonlySet<string>): Written[] {
+    if (!w.holes.some(h => gone.has(h.name))) { return [w]; }
+    if (w.says.is !== 'staging') { return []; }
+    const kept = Object.entries(w.says.roles).filter(([, to]) => !gone.has(to.replace(/[{}]/g, '')));
+    const bound = new RegExp(`\\s*\\w+ bound to \\{(${[...gone].join('|')})\\}\\.`, 'g');
+    return [{ ...w, says: { ...w.says, roles: Object.fromEntries(kept) }, holes: w.holes.filter(h => !gone.has(h.name)),
+      lines: w.lines.map(l => ({ ...l, text: l.text.replace(bound, '') })).filter(l => l.text.trim()) }];
   }
   private static put(v: unknown, values: Values, holes: ReadonlySet<string>): unknown {
     if (typeof v === 'string') {

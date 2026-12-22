@@ -7,6 +7,7 @@ import picayunes from '../../data/generation/wild/picayunes.json';
 import type { BundleManifest } from '../../src/campaign/module-bundle';
 import { StagedSituations } from '../../src/campaign/staged-situations';
 import { KyrLint } from '../../src/cli/kyr-lint';
+import { ElementDeclarations } from '../../src/world/element-declarations';
 import { ElementLowering } from '../../src/world/element-lowering';
 import { RegionElements } from '../../src/world/region-elements';
 
@@ -58,7 +59,8 @@ describe('a chain of elements read as data', () => {
       at: '{hut}', roles: { keeper: '{e}', water: '{hut}' } });
   });
   it('refuses a hole of no such name, or where its type cannot go', () => {
-    const holes = '{e}, {lake}, {hut}, {water}, {x}, {y}, {within}, {name}, {folk}, {he}';
+    const holes = '{e}, {lake}, {hut}, {water}, {x}, {y}, {within}, {name}, {folk}, {he}, '
+      + '{innkeeper}, {merchant}, {priest}, {traveller}, {town}';
     expect(Chain.said('the {water}', 'the {watr}')).toBe(Chain.at(9, `{watr} is no hole of a hut: it has ${holes}`));
     expect(Chain.said('within {within}', 'within {water}')).toBe(Chain.at(9, '{water} is words, which go in a string'));
     expect(Chain.said('the {water}', 'the {e}')).toBe(Chain.at(9, '{e} is an id, which nobody is told: a string has words'));
@@ -77,6 +79,33 @@ describe('a chain of elements read as data', () => {
       .toBe(Chain.at(17, 'Stage {e}_lamp leaves lent-lamp\'s role keeper unbound: say keeper bound to …'));
     expect(Chain.said('of lent-lamp', 'of lent-lump')).toContain(Chain.at(17, 'Stage {e}_lamp stages lent-lump, which no'));
     expect(Chain.said(/ {2}Stage[\s\S]*/, '')).toBe(Chain.at(16, 'a fisher\'s story is one Stage'));
+  });
+  it('has beside a story\'s staging what is heard of it in the nearest town, and none of that where no town is near', () => {
+    const word = `  Entity {e}_told: fact "{name} fishes the {water}, they say in {town}.".
+  Initially Assert leadsTo({e}_told, {hut}).
+  Topic {e}_word with {priest} "Ask {{priest}} who fishes" when toldMatter({priest}, actor) and not been(party, {hut}) once {
+    Says "'{name},' says {{priest}}.".
+    On discuss { Assert knows(actor, {e}_told). }
+  }
+  Objective {e}_go when knows(party, {e}_told) and not been(party, {hut}) toward {hut} "{{e}_told}".
+`, story = Chain.text.replace('water bound to {hut}.', 'water bound to {hut}.\n    near bound to {priest}.') + word;
+    const { declares } = RegionElements.read(story).stories('fisher')[0]!;
+    expect(declares.map(d => d.says.is)).toEqual(['staging', 'fact', 'lead', 'answer', 'aim']);
+    const own = { e: 'f', hut: 'h', water: 'the Mere', name: 'Abel' },
+      near = { innkeeper: 's2_innkeeper', merchant: 's2_merchant', priest: 's2_priest', traveller: 's2_traveller',
+        town: 'Riverkeep' };
+    const said = (values: Record<string, string>) => ElementDeclarations
+      .heard([], declares, values, RegionElements.near)
+      .flatMap(d => ElementLowering.line('fisher', d, values)).map(l => ModuleSource.read(l).kyr).join('\n');
+    expect(said({ ...own, ...near })).toContain('"Ask {s2_priest} who fishes"');
+    expect(said({ ...own, ...near })).toContain('near bound to s2_priest.');
+    expect(said(own)).not.toMatch(/near|told|word/);
+    expect(said(own)).toContain('keeper bound to f.');
+    // Who may not be there is given no role a situation has to have; nor is an id ever said, but by Kyr's own name.
+    expect(Chain.read(story.replace('keeper bound to {e}', 'keeper bound to {priest}')))
+      .toContain(Chain.at(18, 'Stage {e}_lamp gives keeper to somebody of the town'));
+    expect(Chain.read(story.replace('Ask {{priest}}', 'Ask {priest}'))).toContain('{priest} is an id, which nobody is told');
+    expect(Chain.read(story.replace('leadsTo', 'calm'))).toContain('no element declares this');
   });
   it('refuses a spawn of no kind, without end, or of no odds, and a word it does not know', () => {
     expect(Chain.said('spawns fisher 80', 'spawns fishr 80')).toBe(Chain.at(11, 'fishr is no kind of element here'));
@@ -116,8 +145,9 @@ describe('a chain of elements read as data', () => {
     expect(Object.keys(picayunes.stages).length).toBeGreaterThan(2);
     for (const [id, stage] of Object.entries(picayunes.stages)) {
       const m = await Bun.file(StagedSituations.path(id)).json() as BundleManifest;
-      const { imports, types, at, drawn } = StagedSituations.roles(m);
-      expect([id, at, types, drawn]).toEqual([id, stage.at, { party: 'group', ...stage.roles }, []]);
+      const { imports, types, at, drawn, optional } = StagedSituations.roles(m);
+      expect([id, at, types, drawn, optional]).toEqual([id, stage.at, { party: 'group', ...stage.roles }, [],
+        stage.optional]);
       expect([id, [...imports].sort()]).toEqual([id, Object.keys(types).sort()]);
     }
   });
@@ -167,7 +197,8 @@ describe('the land\'s own chains', () => {
     expect(all.length).toBeGreaterThan(12);
     for (const { k, d } of all) {
       const values = { ...ids, e: ids[k]!, ...Object.fromEntries(t.roots().map(r => [r.stands.named, 'the "Long" Mere'])), x: 12, y: 0, within: 'z3', name: 'Wat Scully',
-        folk: 'elf', he: 'she' };
+        folk: 'elf', he: 'she', innkeeper: 's2_innkeeper', merchant: 's2_merchant', priest: 's2_priest',
+        traveller: 's2_traveller', town: 'Riverkeep' };
       const [line] = ElementLowering.line(k, d, values), made = ModuleSource.read(line!);
       const match = ModuleParser.grammar.match(`Module t "t" {\n${made.kyr}\n}`);
       expect([made.kyr, match.succeeded()]).toEqual([made.kyr, true]);

@@ -488,6 +488,21 @@ Feature: Countries and regions
     In: the chains the land grows
     Test: are added to by writing one, on another ground, with nothing else touched
 
+  Scenario: A story the land grew is heard of in the nearest town, by one of its people, and not where no town is near (OR-8127)
+    Spec: test/lake-elements.test.ts
+    In: what a country's lakes grow
+    Test: is heard of in the nearest town, by one of its people and nowhere else, and not where no town is near
+
+  Scenario: How such a story ended is told to somebody of the town, as it ended, once (OR-8127)
+    Spec: test/small/picayunes.test.ts
+    In: a picayune
+    Test: is told of to somebody of the town as it ended, and not before
+
+  Scenario: What the matter is in a town is something of a place of its kind (CO-03)
+    Spec: test/small/town-matters.test.ts
+    In: what the matter is in a town
+    Test: is not the same two things from town to town
+
   Scenario: A mistake in any of the land's chains is refused at its line, and the lint says it there (OR-10482, OR-8707)
     Spec: test/small/element-template.test.ts
     In: the land's own chains

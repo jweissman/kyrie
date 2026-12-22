@@ -14,6 +14,7 @@ class Picayune {
   Person fisher "Abel" at hut { Role "a fisher". Peaceable. }
   Stage story "a small story" of ${situation} at hut { ${roles} }
   Place road "the road" is room at 0, 0 outdoors.
+  Person seller "Nell" at road { Role "a fishwife". Peaceable. }
   Passage shore_road "the road" is path between shore and road taking 5 minutes.
   Company party "You" of 1 at hut.
   Initially Set quantity(party, gold) to 5.`, { horizon: this.horizon[situation] ?? [], seed: 'picayune' });
@@ -116,6 +117,36 @@ describe('a picayune', () => {
     expect(t.journey.seen()).toContain('a new chain');
     await t.play('Talk to Abel', 'Ask Abel about the chain');
     expect(t.journey.latest).toContain('six coins now');
+  });
+  // OR-8127: near, somebody of the town, is told how it ended, as it did and once, and nothing till then.
+  it('is told of to somebody of the town as it ended, and not before', async () => {
+    const both = 'keeper bound to fisher. water bound to shore. near bound to seller.';
+    const one = 'keeper bound to fisher. near bound to seller.', rim = ['Ask Abel why the yard', 'Look over the toll-dish'];
+    const peat = ['Ask Abel about the lamp', 'Lift the sack'];
+    for (const [of, roles, acts, tell, says] of [
+      ['lent-lamp', both, ['Ask Abel about the empty ring', 'To the lakeside', 'Dive for the lamp', 'To the hut',
+        'Hang the lamp'], 'the lamp is hung', 'steered home by that lamp'],
+      ['cats-bell', both, ['Ask Abel about the cat', 'To the lakeside', 'Feel along the shallows', 'To the hut',
+        'Give Abel the bell'], 'the bell is found', 'every prayer'],
+      ['crossed-lines', both, ['Ask Abel about the fishing', 'To the lakeside', 'Cut the other boat', 'To the hut'],
+        'the other boat is gone', 'one boat sets the price'],
+      ['toll-dish', one, [...rim, 'Show Abel the second rim'], 'the second rim is off', 'sell Abel\'s flour again'],
+      ['toll-dish', one, [...rim, 'Tell Abel the dish is fair'], 'the dish is fair', 'What did Abel pay you'],
+      ['peat-man', one, [...peat, 'Tell Abel this man'], 'the man in the peat is a stranger', 'two to pray for'],
+      ['peat-man', one, [...peat, 'Tell Abel it is their father'], 'the father is found', 'What did he look like'],
+      ['peat-man', one, [...peat, 'Lay the sack back'], undefined, ''],
+      ['pound-heifer', one, ['Talk to the girl', 'Ask the girl about the heifer', 'Pay the heifer'],
+        'the heifer is out', 'do not tell me']] as const) {
+      const t = await Picayune.start(of, roles), told = () => t.journey.offers('Tell Nell');
+      await t.play('To the lakeside', 'To the road', 'Talk to Nell');
+      expect([of, told()]).toEqual([of, false]);
+      await t.play('To the lakeside', 'To the hut', 'Talk to Abel', ...acts, 'To the lakeside', 'To the road', 'Talk to Nell');
+      expect([of, told()]).toEqual([of, !!tell]);
+      if (!tell) { continue; }
+      await t.play(`Tell Nell ${tell}`);
+      expect(t.journey.latest).toContain(says);
+      expect([of, told()]).toEqual([of, false]);
+    }
   });
   // OR-10481: each an undertaking by the same object, with nothing said of it but its walking away.
   it('is held as an aim when walked away from once told of, and is there to come back to', async () => {

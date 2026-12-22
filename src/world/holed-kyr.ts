@@ -57,8 +57,10 @@ export class HoledKyr {
       if (m[2] === undefined) { continue; }
       const type = l.holes[m[2]], end = m.index + m[0].length;
       const joined = /[\w-]/.test(l.text[m.index - 1] ?? '') || /[\w-]/.test(l.text[end] ?? '');
+      // Kyr's own name for one, in what is said: "{{merchant}}", "{{e}_told}".
+      const called = quoted && type === 'id' && l.text[m.index - 1] === '{' && /^\w*\}/.test(l.text.slice(end));
       const wrong = m[1] ? 'puts Kyr in as it is, which has no type: say the hole by its name'
-        : this.wrong(l, type, quoted, joined);
+        : called ? undefined : this.wrong(l, type, quoted, joined);
       if (wrong || !type) { throw this.fault(l.line, `${m[0]} ${wrong ?? ''}`); }
       this.holes.push({ name: m[2], type, line: l.line, alone: !joined && !quoted });
       out += l.text.slice(last, m.index) + this.stand(m[0], type === 'number' && !quoted); last = end;

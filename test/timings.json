@@ -1922,7 +1922,7 @@
     "test/small/phrase-collisions.test.ts": 574,
     "test/small/phrase-values.test.ts": 420,
     "test/small/awaited-stagings.test.ts": 1600,
-    "test/small/picayunes.test.ts": 3600,
+    "test/small/picayunes.test.ts": 4300,
     "test/small/pin-deep-mine.test.ts": 1082,
     "test/small/pin-familiar-scouting.test.ts": 662,
     "test/small/pin-fiery-blade.test.ts": 2132,
@@ -2655,6 +2655,7 @@
     "test/small/slot-conditions.test.ts": 1000,
     "test/small/act-asleep.test.ts": 893,
     "test/small/mill-alone.test.ts": 6500,
-    "test/small/made-in-play.test.ts": 1800
+    "test/small/made-in-play.test.ts": 1800,
+    "test/small/town-matters.test.ts": 2850
   }
 }

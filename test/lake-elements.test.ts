@@ -5,6 +5,7 @@ import { RegionGeography } from '../src/world/region-geography';
 import { RegionMeetings } from '../src/world/region-meetings';
 import { RegionTracts } from '../src/world/region-tracts';
 import { RegionChart } from '../src/world/region-chart';
+import { ReferenceSettlement } from '../src/world/reference-settlement';
 import { StoryPeople } from '../src/world/story-people';
 import { ModuleSource } from '../src/world/kyr-values';
 import type { ElementTemplate } from '../src/world/element-template';
@@ -163,6 +164,27 @@ describe('what a country\'s lakes grow', () => {
       expect(new Set([...people.values()].map(p => p.name)).size).toBe(people.size);
     }
   }, 20000);
+  // Heard in the town (OR-8127): a story within a day's walk of a town is asked after there of one of its people, who
+  // is told how it ended; one with no town so near is nobody's news, and the first town hears of none.
+  it('is heard of in the nearest town, by one of its people and nowhere else, and not where no town is near', () => {
+    let heard = 0, unheard = 0;
+    for (const s of Lakes.seeds) {
+      const region = Lakes.region(s), all = RegionElements.of(region), land = RegionGeography.atlas(region).land;
+      const kyr = ModuleSource.text(RegionElements.lines(region)).join('\n');
+      for (const id of RegionElements.stories(region).keys()) {
+        const { cell } = all.find(e => e.id === id)!;
+        const far = (t: { cell?: number }) => Terrain.distance(land, t.cell!, cell);
+        const [near] = ReferenceSettlement.others(region).filter(t => t.cell !== undefined)
+          .sort((a, b) => far(a) - far(b));
+        const who = new RegExp(`Topic ${id}_word with (s\\d+)_\\w+ `).exec(kyr)?.[1];
+        const told = new RegExp(`Stage ${id}_\\w+ [^}]*near bound to (s\\d+)_`).exec(kyr)?.[1];
+        const town = far(near!) <= RegionElements.heard ? near!.id : undefined;
+        expect([s, id, who, told, kyr.includes(`${id}_told`)]).toEqual([s, id, town, town, !!town]);
+        if (town) { heard++; } else { unheard++; }
+      }
+    }
+    expect([heard > unheard, unheard > 0]).toEqual([true, true]);
+  });
   it('asks a start for no more stories than it can carry', () => {
     const most = Math.max(...Lakes.seeds.map(s => Lakes.stories(Lakes.region(s)).size));
     expect(most).toBeLessThanOrEqual(RegionElements.most);

@@ -21,4 +21,11 @@ Feature: Threads tying a town to its country
       situations authored apart, placed in one region, share its things, people, places, rumours and institutions
       without losing their distinct meanings | the owner's archaeology, 21 December (asks/2026-12-21-archaeology.md,
       H10, P07).
-    Status: open (9 Dec)
+    Status: open · progress (28 Dec): what a wild chain grows is heard of. Each of the six stories is asked about in
+      the nearest town within eight hexes, of the one its trouble touches (the merchant of the mill, the priest of the
+      bell), the word puts the place on the map as somewhere to set out for, and the same person is told how it ended,
+      as it ended, and keeps it: 13 stories in s0, s1, s2, a1 and iscoed, heard of by nobody before and 11 of the 13
+      now; 88 of 101 over the five with the 40 lake seeds, each a country by itself. A country's first town hears none,
+      by design (OR-1074, OR-9746). An author adds it in the story's own block (doc/dev/authoring.md, §7). Held by
+      test/lake-elements, test/wild-meetings and test/small/picayunes. Open: two stories sharing one thing or person;
+      word of them on the road and between towns; the hook table rolled in play

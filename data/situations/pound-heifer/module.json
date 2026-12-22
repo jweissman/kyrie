@@ -11,7 +11,11 @@
   "imports": [
     "party",
     "home",
-    "keeper"
+    "keeper",
+    "near"
+  ],
+  "optional": [
+    "near"
   ],
   "at": "home",
   "roles": {
@@ -22,6 +26,9 @@
       "type": "place"
     },
     "keeper": {
+      "type": "group"
+    },
+    "near": {
       "type": "group"
     }
   }

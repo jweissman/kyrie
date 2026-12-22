@@ -2,6 +2,8 @@ Module poundheifer "The heifer in the pound" {
   Entity party: group "You".
   Place home "the pound" is room.
   Entity keeper: group "the keeper".
+  // Somebody of the town who knows of them, told how it ended, where there is one.
+  Entity near: group "somebody in the town".
   Relation finePaid(entity). Relation fineForgiven(entity). Relation pleaRefused(entity). Relation gateLifted(entity). Relation poundLeft(entity).
   Query heiferOut() means finePaid(keeper) or fineForgiven(keeper) or gateLifted(keeper).
   Entity fine_told: fact "{keeper} holds a farm's heifer until the fine is paid: four coins.".
@@ -38,6 +40,11 @@ Module poundheifer "The heifer in the pound" {
   }
   Topic ask_chain with keeper "Ask {keeper} about the chain" when gateLifted(keeper) once {
     Says "'Somebody had one out in the night,' says {keeper}. 'It is six coins now, whoever's beast it is.'".
+  }
+  Entity heifer_known: fact "The heifer is out of {home}.".
+  Topic tell_near with near "Tell {near} the heifer is out" when heiferOut() and not knows(near, heifer_known) {
+    Says "'Paid for, or forgiven?' says {near}. 'No, do not tell me. I have to pass that way.'".
+    On discuss { Assert knows(near, heifer_known). }
   }
   // Walked away from once told of it, it stands as they left it, theirs to come back to.
   Rule pound_left when knows(party, fine_told) and not at(party, home) and not heiferOut() and not poundLeft(keeper) { Assert poundLeft(keeper). }

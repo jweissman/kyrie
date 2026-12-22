@@ -4,9 +4,11 @@ import folk from '../../data/generation/scenes/folk.json';
 import { Draw } from './land/draw';
 import { Terrain } from './land/terrain';
 import { GeneralStores } from './general-stores';
-import type { ElementOption, ElementStory, Root, Stages, Values } from './element-declarations';
+import { ElementDeclarations, type ElementOption, type ElementStory, type Holes, type Root, type Stages, type Values }
+  from './element-declarations';
 import { ElementLowering } from './element-lowering';
 import { ElementTemplate } from './element-template';
+import { ReferenceSettlement } from './reference-settlement';
 import { RegionGeography } from './region-geography';
 import { RegionKey } from './region-key';
 import { RegionTracts, type Standing } from './region-tracts';
@@ -43,7 +45,20 @@ export class RegionElements {
   static read(written: string, file = this.file): ElementTemplate {
     return ElementTemplate.read(written, { file, grounds: ['lake', 'river', ...Object.keys(Zones.kinds)],
       holes: { x: 'number', y: 'number', within: 'id' }, person: { name: 'text', folk: 'word', he: 'word' },
-      stages: picayunes.stages as Stages });
+      near: this.near, stages: picayunes.stages as Stages });
+  }
+  // The town that knows of an element, the nearest within a long day's walk of it, where there is one: its people, each
+  // of whom may have heard of it, and its name. Never the reference game's, which hears of nothing out in the country
+  // but its old woods until the company is back from them (OR-1074; ScenarioWord.towns).
+  static readonly near: Holes = { innkeeper: 'id', merchant: 'id', priest: 'id', traveller: 'id', town: 'text' };
+  static readonly heard = 8;
+  private static town(region: Region, cell: number): Values {
+    const land = RegionGeography.atlas(region).land;
+    const [town] = ReferenceSettlement.others(region).filter(s => s.cell !== undefined)
+      .map(s => ({ s, far: Terrain.distance(land, s.cell!, cell) })).filter(t => t.far <= this.heard)
+      .sort((a, b) => a.far - b.far);
+    return town ? Object.fromEntries(Object.entries(this.near).map(([who, type]) =>
+      [who, type === 'text' ? town.s.name : `${town.s.id}_${who}`])) : {};
   }
   // The most stories a country's elements have at once: each is a module installed at the start (17 to 25 ms, 43 KB).
   static readonly most = 12;
@@ -93,7 +108,7 @@ export class RegionElements {
   // Where on the land a chain stands, which all that grows in it is told by.
   private static at(region: Region, cell: number): Values {
     const [x, y] = RegionGeography.spot(region, cell);
-    return { x, y, within: this.within(region, cell) };
+    return { x, y, within: this.within(region, cell), ...this.town(region, cell) };
   }
   // The cells that can be walked to from the country's towns with nothing built on them (free), and those its roads
   // cross.
@@ -159,8 +174,8 @@ export class RegionElements {
     const people = this.people(region, elements);
     return elements.flatMap(e => {
       const values = { ...e.values, ...people.get(e.id) };
-      const declares = [...e.option.declares, ...stories.get(e.id)?.declares ?? []];
-      return declares.flatMap(d => ElementLowering.line(e.kind, d, values));
+      return ElementDeclarations.heard(e.option.declares, stories.get(e.id)?.declares ?? [], values, this.near)
+        .flatMap(d => ElementLowering.line(e.kind, d, values));
     });
   }
   // Who each person among them is: he or she, of the people of the nearest town, by a name nobody else of the country
