@@ -27,6 +27,7 @@ import { CompoundKindLint } from './compound-kind-lint';
 import { RestatedWeaponLint } from './restated-weapon-lint';
 import { FateChainLint } from './fate-chain-lint';
 import { WorldAssembler } from '../world/world-assembler';
+import { RegionElements } from '../world/region-elements';
 import { SpeechLint } from './speech-lint';
 import { CoverageLint } from './coverage-lint';
 import { AdventureSpecLint } from './adventure-spec-lint';
@@ -172,12 +173,25 @@ export class KyrLint {
   static async run(paths: string[]) {
     const results: Record<string, Finding[]> = paths.length ? {} : this.repository();
     for (const path of paths.length ? paths : this.campaigns()) {
+      if (path.endsWith('.kyrt')) { results[path] = this.template(path); continue; }
       try { results[path] = await this.campaign(path); }
       catch (e) {
         results[path] = [{ level: 'error', check: 'load', where: path, message: (e instanceof Error ? e.message : String(e)).slice(0, 800) }];
       }
     }
     return results;
+  }
+  // A template linted by its file (OR-8707): the land's chains, whose holes are typed, are read as a world reads them,
+  // and the first thing wrong is said at the author's own line. No other template says what its holes stand for.
+  static template(path: string): Finding[] {
+    try {
+      const text = readFileSync(resolve(this.root, path), 'utf8');
+      if (!/^>>\s*(stands|spawns|storied)\b/m.test(text)) {
+        throw new Error('its holes have no types, so it cannot be linted alone: lint a world that has it (--world <seed>)');
+      }
+      RegionElements.read(text, path);
+      return [];
+    } catch (e) { return [{ level: 'error', check: 'template', where: path, message: (e as Error).message }]; }
   }
   // A name given in two adventures, or one module id two adventures have (AdventureNames): the whole lint's.
   static names(): Finding[] {
@@ -218,7 +232,7 @@ export class KyrLint {
     }
     return results;
   }
-  static readonly usage = ['kyrie lint [<file>...] [--errors] [--verbose]   the files named, or the whole repository',
+  static readonly usage = ['kyrie lint [<file>...] [--errors] [--verbose]   the files named (campaigns; the chains, chains.kyrt), or everything',
     'kyrie lint --world <seed>...                     generated worlds drawn from their seeds',
     'kyrie lint --inventory | --exports               what the corpus declares; every module\'s exports and roles'].join('\n');
   static async main(args: string[]): Promise<number> {
