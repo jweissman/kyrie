@@ -1415,6 +1415,7 @@
     "test/small/colour-grammar.test.ts": 51,
     "test/small/command-as-act.test.ts": 880,
     "test/small/command-invocation.test.ts": 1832,
+    "test/small/command-ledger.test.ts": 1800,
     "test/small/command-lineage.test.ts": 965,
     "test/small/command-result-open.test.ts": 700,
     "test/small/commanded-movement.test.ts": 780,
