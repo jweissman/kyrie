@@ -1,44 +1,44 @@
 {
-  "about": "Whoever goes along with a company, as a person: where they come from and who they have there, what their calling has taught them that a company could use, what they notice on the way, and a story of their own told over nights. {name} is their name; {home} the settlement they come from; {kin} what the one they have there is to them, {kinName} that one's name and {kinWork} what they do there; {zone}, {edge} and {heart} the wild country they know and two of its places; {god} and {title} the country's god; {holy}, {site} and {where} a site and where it lies; {makers} and {craft} the makers of the old works and their craft. Nothing here may promise what the world does not hold.",
+  "about": "Whoever goes along with a company, as a person: how they speak of the one they have at home and are welcomed there, what they say of what their calling has taught them, what they notice on the way, and a story of their own told over nights. Who that one is, where, and what a calling knows are the planner's to bind (data/kits/fellow, by whose rows `knows` is keyed). {name} is their name; {home} the settlement they come from, {tie} what the one they have there is to them, {kin} that one's name and {work} what they do there; {of} what they know of; a word of what fills a slot is said with a point ({home.inn}, {of.where}). Nothing here may promise what the world does not hold.",
   "kin": ["cousin", "oldest friend", "godparent", "mother's cousin"],
   "work": {
-    "innkeeper": "keeps {inn} there",
+    "innkeeper": "keeps {home.inn} there",
     "alehouse": "keeps the alehouse there",
     "guesthouse": "keeps the brothers' guest-hall there",
     "canteen": "keeps the garrison's canteen there",
     "none": "speaks for the place",
     "merchant": "keeps a shop there",
     "door": "sells from the house door there",
-    "priest": "keeps the shrine of {god} there",
+    "priest": "keeps the shrine of {home.god} there",
     "chapel": "is prior of the brothers there",
     "garrison": "is chaplain to the garrison there",
-    "wayside": "keeps the wayside shrine of {god} there"
+    "wayside": "keeps the wayside shrine of {home.god} there"
   },
   "home": [
-    "'{home}. My {kin} {kinWork}: {kinName}. If we pass that way, we will eat.' {name} smiles. 'I am not much missed otherwise.'",
-    "'{home}, to begin with. My {kin} is still there; {kinName}, who {kinWork}. I write when I can. I cannot, much.'",
-    "'Over at {home}. {kinName} is there, my {kin}, and {kinWork}. The rest went away, or into the ground.'"
+    "'{home}. My {tie} {work}: {kin}. If we pass that way, we will eat.' {name} smiles. 'I am not much missed otherwise.'",
+    "'{home}, to begin with. My {tie} is still there; {kin}, who {work}. I write when I can. I cannot, much.'",
+    "'Over at {home}. {kin} is there, my {tie}, and {work}. The rest went away, or into the ground.'"
   ],
   "homecoming": [
     "'{home},' says {name}, and stands a moment where the track comes in. 'Smaller than it was.'",
     "{name} looks round {home} slowly, house by house."
   ],
   "greet": {
-    "innkeeper": "'{name}!' {kinName} comes round the end of the counter and holds {name} at arm's length, then hugs hard. There is supper for the company before anyone asks for it, and bread and cheese wrapped up for the road.",
-    "merchant": "'{name}! Look at you.' {kinName} shuts the shop for the length of a cup, asks after everything at once, and will not let you leave without food for the road.",
-    "priest": "{kinName} looks up from the offerings and goes still, then laughs. '{name}. The god has a sense of humour.' There is a blessing for the company, and bread from the offerings for the road."
+    "innkeeper": "'{name}!' {kin} comes round the end of the counter and holds {name} at arm's length, then hugs hard. There is supper for the company before anyone asks for it, and bread and cheese wrapped up for the road.",
+    "merchant": "'{name}! Look at you.' {kin} shuts the shop for the length of a cup, asks after everything at once, and will not let you leave without food for the road.",
+    "priest": "{kin} looks up from the offerings and goes still, then laughs. '{name}. The god has a sense of humour.' There is a blessing for the company, and bread from the offerings for the road."
   },
   "ask": {
-    "label": "Ask {kinName} about {name}",
+    "label": "Ask {kin} about {name}",
     "says": [
-      "'{name}? Always the one who went first and asked afterwards.' {kinName} looks over at {name} a while. 'Bring {name} back to me, will you.'",
-      "'We were children here together.' {kinName} speaks more quietly. 'The heart went out of {name} after the bad winter. It is good to see some of it come back.'"
+      "'{name}? Always the one who went first and asked afterwards.' {kin} looks over at {name} a while. 'Bring {name} back to me, will you.'",
+      "'We were children here together.' {kin} speaks more quietly. 'The heart went out of {name} after the bad winter. It is good to see some of it come back.'"
     ]
   },
   "callings": {
     "charcoal-burner": {
-      "knows": { "of": "wood", "label": "Ask {name} about the woods hereabouts",
-        "says": "'{zone}? I have burned in it.' {name} draws it in the dirt with a stick: the rides, where they cross, the clearings. 'From {edge} the paths run in to {heart}. Keep the fall of the land on your right going in and you will not go far wrong.'" },
+      "knows": { "wood": { "label": "Ask {name} about the woods hereabouts",
+        "says": "'{of}? I have burned in it.' {name} draws it in the dirt with a stick: the rides, where they cross, the clearings. 'From {of.edge} the paths run in to {of.heart}. Keep the fall of the land on your right going in and you will not go far wrong.'" } },
       "remarks": {
         "charcoal": "'Somebody has burned here this year,' says {name}, turning the ash with a boot. 'Not well. They let the clamp breathe.'",
         "pollards": "'Pollarded,' says {name}. 'Every so many years somebody comes and cuts them back. Somebody still does. Look at the cuts.'",
@@ -63,8 +63,8 @@
       ]
     },
     "trapper": {
-      "knows": { "of": "wood", "label": "Ask {name} about the woods hereabouts",
-        "says": "'{zone}.' {name} names the runs the beasts use as if they were roads, and where they cross water. 'From {edge} you can get to {heart} in a morning, if you follow the deer and not the paths.'" },
+      "knows": { "wood": { "label": "Ask {name} about the woods hereabouts",
+        "says": "'{of}.' {name} names the runs the beasts use as if they were roads, and where they cross water. 'From {of.edge} you can get to {of.heart} in a morning, if you follow the deer and not the paths.'" } },
       "remarks": {
         "spring": "{name} kneels and reads the mud at the water's edge. 'Fox, and a badger, and a boar, two nights ago. Gone south.'",
         "windfall": "'Marten den under there, or was,' says {name}, crouching. 'They like a fallen tree.'",
@@ -83,8 +83,8 @@
       ]
     },
     "eel-catcher": {
-      "knows": { "of": "fen", "label": "Ask {name} about the fen",
-        "says": "'{zone}? I have set traps in it since I could walk.' {name} tells you how the channels run and which of them go anywhere, from {edge} in to {heart}, and where the ground will bear you and where it only looks as if it will." },
+      "knows": { "fen": { "label": "Ask {name} about the fen",
+        "says": "'{of}? I have set traps in it since I could walk.' {name} tells you how the channels run and which of them go anywhere, from {of.edge} in to {of.heart}, and where the ground will bear you and where it only looks as if it will." } },
       "remarks": {
         "eelhut": "'Somebody's hut,' says {name}. 'Traps still set, too.' A look into the water. 'Empty. Same as mine.'",
         "decoy": "{name} looks at the decoy pipe a long while. 'My uncle worked one like this. You talk to the ducks in a low voice and they follow you in. I never had the voice.'",
@@ -104,8 +104,8 @@
       ]
     },
     "drover": {
-      "knows": { "of": "heights", "label": "Ask {name} about the high ground",
-        "says": "'I have taken beasts over {zone} more times than I can count.' {name} tells you where it can be crossed and where it cannot, how to get from {edge} up to {heart}, and where you can see the weather coming." },
+      "knows": { "heights": { "label": "Ask {name} about the high ground",
+        "says": "'I have taken beasts over {of} more times than I can count.' {name} tells you where it can be crossed and where it cannot, how to get from {of.edge} up to {of.heart}, and where you can see the weather coming." } },
       "remarks": {
         "fold": "'Somebody's fold,' says {name}, leaning on the wall. 'Kept up, too. They will be back for the autumn gather.'",
         "shieling": "'Summer huts,' says {name}. 'My grandmother had one like it. The best weeks of the year, she said, and she would know.'",
@@ -125,8 +125,8 @@
       ]
     },
     "pilgrim": {
-      "knows": { "of": "faith", "label": "Ask {name} about the gods of this country",
-        "says": "'This country keeps {god}, mostly: {title}. But every shrine keeps its own god too, and they do not all agree with one another.' {name} speaks more quietly. 'The oldest holy place is not a shrine at all. {holy}, in {where}. Folk say it was holy before there were folk.'" },
+      "knows": { "faith": { "label": "Ask {name} about the gods of this country",
+        "says": "'This country keeps {country.god}, mostly: {country.title}. But every shrine keeps its own god too, and they do not all agree with one another.' {name} speaks more quietly. 'The oldest holy place is not a shrine at all. {of}, in {of.where}. Folk say it was holy before there were folk.'" } },
       "shrine": "{name} stops at the threshold of the shrine, touches brow and lips, and says the old words to {god} before going in.",
       "remarks": {
         "stone": "{name} walks round the standing stone the way the sun goes, once, before you can ask why.",
@@ -151,8 +151,8 @@
       ]
     },
     "pedlar": {
-      "knows": { "of": "news", "label": "Ask {name} for the news",
-        "says": "'News? Everybody wants news.' {name} counts it off on the fingers: what bread costs where, who has married and who has died. 'And something nobody likes to talk about: {site}, in {where}. Folk go quiet when it comes up. That is news too.'" },
+      "knows": { "news": { "label": "Ask {name} for the news",
+        "says": "'News? Everybody wants news.' {name} counts it off on the fingers: what bread costs where, who has married and who has died. 'And something nobody likes to talk about: {of}, in {of.where}. Folk go quiet when it comes up. That is news too.'" } },
       "market": "{name} looks over what is for sale with a professional eye, and says nothing, which from a pedlar is praise.",
       "remarks": {
         "staithe": "'You could bring goods in by water, here,' says {name}, 'if anyone still came.'",
@@ -176,8 +176,8 @@
       ]
     },
     "tinker": {
-      "knows": { "of": "makers", "label": "Ask {name} about the old metalwork",
-        "says": "'You see things, mending. There are pots in this country older than the villages: better metal than ours, and marks underneath nobody can read.' {name} turns one of your buckles over and over. '{makers} made them, my master said. {craft}'" },
+      "knows": { "makers": { "label": "Ask {name} about the old metalwork",
+        "says": "'You see things, mending. There are pots in this country older than the villages: better metal than ours, and marks underneath nobody can read.' {name} turns one of your buckles over and over. '{of} made them, my master said. {of.craft}'" } },
       "remarks": {
         "sluice": "{name} runs a thumb along the iron of the sluice gate. 'Good work. Nobody makes a pin like that now.'",
         "footbridge": "{name} looks at how the footbridge is pinned together and sucks in breath at somebody's carpentry.",
@@ -196,8 +196,8 @@
       ]
     },
     "minstrel": {
-      "knows": { "of": "song", "label": "Ask {name} for a song of this country",
-        "says": "'There is only one song anybody here asks for.' {name} sings it low, for you and nobody else: how the kingdom of {kingdom} rose on what the old makers left, where the power lay with {were}, and how it fell to {fall}. 'It is longer,' {name} says, 'but that is the bone of it.'" },
+      "knows": { "song": { "label": "Ask {name} for a song of this country",
+        "says": "'There is only one song anybody here asks for.' {name} sings it low, for you and nobody else: how the kingdom of {of} rose on what the old makers left, where the power lay with {of.were}, and how it fell to {of.fall}. 'It is longer,' {name} says, 'but that is the bone of it.'" } },
       "remarks": {
         "oak": "{name} hums a few bars under the great oak, then stops: it is an old song about a tree like this, and it does not end well.",
         "mere": "{name} skims a stone across the mere: seven, eight. 'There is a song about a woman who drowned in a mere. There always is.'",
@@ -216,8 +216,8 @@
       ]
     },
     "scholar": {
-      "knows": { "of": "fate", "label": "Ask {name} about the old script",
-        "says": "'I can read a little of it. Nobody can read much.' {name} turns the pages of a commonplace book full of copied marks. 'I have pieced together how {makers} ended, I think. {fate}'" },
+      "knows": { "fate": { "label": "Ask {name} about the old script",
+        "says": "'I can read a little of it. Nobody can read much.' {name} turns the pages of a commonplace book full of copied marks. 'I have pieced together how {of} ended, I think. {of.fate}'" } },
       "remarks": {
         "stone": "{name} has a commonplace book out before you reach the standing stone, and is disappointed: no letters on it at all.",
         "cairn": "{name} counts the stones of the cairn, writes the number down, and seems pleased with it."
@@ -235,8 +235,8 @@
       ]
     },
     "soldier": {
-      "knows": { "of": "forts", "label": "Ask {name} about soldiering",
-        "says": "'I stood a summer's watch at {site}, in {where}, before my company was paid off. Old work, older than anybody thought.' {name} rubs a bad knee. 'Draughty. You could hear the wind in it all night like somebody talking in the next room.'" },
+      "knows": { "forts": { "label": "Ask {name} about soldiering",
+        "says": "'I stood a summer's watch at {of}, in {of.where}, before my company was paid off. Old work, older than anybody thought.' {name} rubs a bad knee. 'Draughty. You could hear the wind in it all night like somebody talking in the next room.'" } },
       "remarks": {
         "col": "{name} looks up and down the pass with a soldier's eye. 'Ten could hold this against a hundred. I have been one of the ten.'",
         "crag": "'You would put a lookout up there,' says {name}, 'and then you would forget about them, and they would never forgive you.'",
@@ -255,8 +255,8 @@
       ]
     },
     "mason": {
-      "knows": { "of": "work", "label": "Ask {name} about the old stonework",
-        "says": "'You can tell their work anywhere: no mortar, and every stone cut to sit on the one below as if it grew there.' {name} names one you might not have heard of: {site}, in {where}. 'Go and look at the joints if you ever pass. Nobody can do that now.'" },
+      "knows": { "work": { "label": "Ask {name} about the old stonework",
+        "says": "'You can tell their work anywhere: no mortar, and every stone cut to sit on the one below as if it grew there.' {name} names one you might not have heard of: {of}, in {of.where}. 'Go and look at the joints if you ever pass. Nobody can do that now.'" } },
       "remarks": {
         "sluice": "{name} crouches to see how the sluice is set into the bank. 'Somebody knew what they were doing. Somebody since did not.'",
         "fold": "{name} straightens a capstone on the fold wall without seeming to notice doing it.",

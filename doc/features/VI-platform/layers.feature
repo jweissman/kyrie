@@ -1771,12 +1771,26 @@ Feature: Architecture and layers
       (test/small/made-in-play); Sallowfield's coach, walled across the ford, is a thing there, and a coach driven on
       ahead is no longer told as the wall (test/sallowfield-runner). Not made so: people, a thing with states of its
       own, by a rule; and nothing unmakes.
-      Remains: the chain grown by the planner; the building drawn from slots and tables, taken by the runtime and added
-      to in play, which the spike alone has shown)
+      28 Dec, planner-chain-1228: a chain of the land's is grown by the planner: each settlement's traveller, someone of
+      theirs who holds a post in another settlement and welcomes them home, and the place or the past their calling has
+      taught them of. The slots and constraints are data/kits/fellow, and the code that chose is gone (region-fellows
+      fills the words alone). The planner wanted four things, none of them the chain's own: to plan without installing
+      (Planner, out of Composer), with things given; a country told to its ledger as drawn, before it is written
+      (RegionLedger); a dimension that may be left out (optional); and each condition read once. Over 80 countries each
+      of 400 is whole, a country's five have five kin where they had 4.31, 4.96 homes for 3.29, and of 168 places told
+      of, the town's own inn tells 55 already, for 118. It costs a country 2 to 3 ms of about 300.
+      Remains: a chain begun in play by the same planner; the building drawn from slots and tables, taken by the runtime
+      and added to in play, which the spike alone has shown)
     How: the lake's chain (OR-8707) is grown by the planner, and a second chain added as data alone; if that one still
       needs TypeScript, the line stops there. Relations stay the one authority, stored by relation (of 1,607, 247 hold
       facts; an indexed query under a microsecond)
     When: M22-beta r5
+
+  Scenario: Whoever goes along with a company has a home, kin and something to tell that the planner bound for them
+    Spec: test/small/fellows-planned.test.ts
+    In: whoever goes along, planned
+    Test: has all that is said of them there in the country as written
+    Sources: DR-363; asks/2026-12-28-world-substrate.md, its fifth step (OR-10482)
 
   Scenario: What an act makes in play lasts: a shelter raised at a camp is kept, asked after, slept in and undone
     Spec: test/small/made-in-play.test.ts

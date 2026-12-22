@@ -1,0 +1,143 @@
+{
+  "fellow_knows": {
+    "discriminator": "calling",
+    "groups": {
+      "charcoal-burner": [
+        { "_key": "wood",
+          "_implies": {
+            "of": {
+              "is": "wilds(?of)",
+              "requires": ["wildKind(?of, wood)"],
+              "prefers": [
+                { "when": "not knownTo(?of, ?another)", "weight": 3 },
+                { "when": "hexes(?town, ?of) <= 5", "weight": 2 },
+                { "when": "hexes(?town, ?of) <= 9", "weight": 2 }] },
+            "fact": { "is": "toldBy(?of, ?fact)" }
+          } }
+      ],
+      "trapper": [
+        { "_key": "wood",
+          "_implies": {
+            "of": {
+              "is": "wilds(?of)",
+              "requires": ["wildKind(?of, wood)"],
+              "prefers": [
+                { "when": "not knownTo(?of, ?another)", "weight": 3 },
+                { "when": "hexes(?town, ?of) <= 5", "weight": 2 },
+                { "when": "hexes(?town, ?of) <= 9", "weight": 2 }] },
+            "fact": { "is": "toldBy(?of, ?fact)" }
+          } }
+      ],
+      "eel-catcher": [
+        { "_key": "fen",
+          "_implies": {
+            "of": {
+              "is": "wilds(?of)",
+              "requires": ["wildKind(?of, fen)"],
+              "prefers": [
+                { "when": "not knownTo(?of, ?another)", "weight": 3 },
+                { "when": "hexes(?town, ?of) <= 5", "weight": 2 },
+                { "when": "hexes(?town, ?of) <= 9", "weight": 2 }] },
+            "fact": { "is": "toldBy(?of, ?fact)" }
+          } }
+      ],
+      "drover": [
+        { "_key": "heights",
+          "_implies": {
+            "of": {
+              "is": "wilds(?of)",
+              "requires": ["wildKind(?of, heath) or wildKind(?of, fell)"],
+              "prefers": [
+                { "when": "not knownTo(?of, ?another)", "weight": 3 },
+                { "when": "hexes(?town, ?of) <= 5", "weight": 2 },
+                { "when": "hexes(?town, ?of) <= 9", "weight": 2 }] },
+            "fact": { "is": "toldBy(?of, ?fact)" }
+          } }
+      ],
+      "pilgrim": [
+        { "_key": "faith",
+          "_implies": {
+            "of": {
+              "is": "heardOf(?of)",
+              "prefers": [
+                { "when": "siteKind(?of, barrow) or siteKind(?of, grove) or plan(?of, singing_hall) or plan(?of, abbey)", "weight": 6 },
+                { "when": "not knownTo(?of, ?another)", "weight": 3 },
+                { "when": "not told(?town, ?of)", "weight": 3 },
+                { "when": "hexes(?town, ?of) <= 5", "weight": 2 },
+                { "when": "hexes(?town, ?of) <= 9", "weight": 2 }] },
+            "fact": { "is": "toldBy(?of, ?fact)" }
+          } }
+      ],
+      "pedlar": [
+        { "_key": "news",
+          "_implies": {
+            "of": {
+              "is": "heardOf(?of)",
+              "prefers": [
+                { "when": "not knownTo(?of, ?another)", "weight": 3 },
+                { "when": "not told(?town, ?of)", "weight": 3 },
+                { "when": "hexes(?town, ?of) <= 5", "weight": 2 },
+                { "when": "hexes(?town, ?of) <= 9", "weight": 2 }] },
+            "fact": { "is": "toldBy(?of, ?fact)" }
+          } }
+      ],
+      "tinker": [
+        { "_key": "makers",
+          "_implies": {
+            "of": {
+              "is": "makers(?of)",
+              "prefers": [
+                { "when": "not knownTo(?of, ?another)", "weight": 3 }] },
+            "fact": { "is": "toldBy(?of, ?fact)" }
+          } }
+      ],
+      "minstrel": [
+        { "_key": "song",
+          "_implies": {
+            "of": {
+              "is": "successors(?of)" },
+            "fact": { "is": "toldBy(?of, ?fact)" }
+          } }
+      ],
+      "scholar": [
+        { "_key": "fate",
+          "_implies": {
+            "of": {
+              "is": "makers(?of)",
+              "prefers": [
+                { "when": "not knownTo(?of, ?another)", "weight": 3 }] },
+            "fact": { "is": "endedBy(?of, ?fact)" }
+          } }
+      ],
+      "soldier": [
+        { "_key": "forts",
+          "_implies": {
+            "of": {
+              "is": "heardOf(?of)",
+              "requires": ["siteKind(?of, tower) or plan(?of, ?plan)"],
+              "prefers": [
+                { "when": "siteKind(?of, tower) or plan(?of, keep) or plan(?of, tollhouse)", "weight": 6 },
+                { "when": "not knownTo(?of, ?another)", "weight": 3 },
+                { "when": "not told(?town, ?of)", "weight": 3 },
+                { "when": "hexes(?town, ?of) <= 5", "weight": 2 },
+                { "when": "hexes(?town, ?of) <= 9", "weight": 2 }] },
+            "fact": { "is": "toldBy(?of, ?fact)" }
+          } }
+      ],
+      "mason": [
+        { "_key": "work",
+          "_implies": {
+            "of": {
+              "is": "heardOf(?of)",
+              "requires": ["plan(?of, ?plan)"],
+              "prefers": [
+                { "when": "not knownTo(?of, ?another)", "weight": 3 },
+                { "when": "not told(?town, ?of)", "weight": 3 },
+                { "when": "hexes(?town, ?of) <= 5", "weight": 2 },
+                { "when": "hexes(?town, ?of) <= 9", "weight": 2 }] },
+            "fact": { "is": "toldBy(?of, ?fact)" }
+          } }
+      ]
+    }
+  }
+}

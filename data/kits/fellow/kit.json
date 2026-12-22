@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "id": "fellow",
+  "name": "Whoever goes along with a company",
+  "about": "Each settlement's traveller, who may be asked to join a company, is somebody: they have someone of their own in another settlement of the country, who welcomes them home and feeds the company; and their calling has taught them of a place, or of who was here before, that a company could use. Bound as the country is written, against the country as drawn (RegionLedger), and told in the words of data/generation/scenes/fellows.json by data/generation/scenes/fellows.kyrt (RegionFellows). No two of a country have one home between them, or know one place, while there are others; what they know lies within a day or two, and is not what the inn they are met at tells everyone. One whose calling has nothing to know in the country (a charcoal-burner where there is no wood) is asked nothing.",
+  "slots": {
+    "home": {
+      "is": "settlement(?home)",
+      "requires": ["not dwells(?fellow, ?home)"],
+      "prefers": [{ "when": "not cameFrom(?another, ?home)", "weight": 1 }]
+    },
+    "kin": { "is": "dwells(?kin, ?home) and post(?kin, ?any)" },
+    "role": { "is": "post(?kin, ?role)" },
+    "work": { "is": "work(?kin, ?work)" },
+    "room": { "is": "stands(?kin, ?room)" },
+    "green": { "is": "square(?home, ?green)" }
+  },
+  "proposals": { "knows": { "table": "fellow_knows", "by": "calling", "optional": true } },
+  "provides": ["cameFrom(?fellow, ?home)", "knownTo(?of, ?fellow)"],
+  "tables": "tables.json",
+  "modules": []
+}

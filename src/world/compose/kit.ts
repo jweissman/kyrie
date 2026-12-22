@@ -9,8 +9,9 @@ export interface SlotSpec {
   is: string; requires?: string[]; prefers?: { when: string; weight: number }[];
 }
 // A dimension Deem proposes: a row of a kit table, drawn by the region's context. A row may carry `_requires`
-// (Kyr predicates over the bound slots that must hold for it to be accepted) and `_why` (what it means).
-export interface ProposalSpec { table: string; by?: string }
+// (Kyr predicates over the bound slots that must hold for it to be accepted) and `_why` (what it means). One that is
+// `optional` is left out of the plan where no row of it fits; any other refuses the placement.
+export interface ProposalSpec { table: string; by?: string; optional?: true }
 // A module the kit installs when its proposals match `when`; imports name slots (?slot), the company (@party), a
 // kit entity (@name), or another of the kit's modules (module.export).
 export interface KitModule {

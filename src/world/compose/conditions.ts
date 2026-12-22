@@ -10,12 +10,13 @@ interface Joined { text: string; upTo: Predicate }
 // Asked each by itself, two that are true of different things had passed together (OR-10485: a stair to a storey that
 // is not the next).
 export class Conditions {
-  private readonly parsed = new Map<string, Predicate>();
+  // Each condition read once, whoever asks it: a kit's are asked again of every country drawn.
+  private static readonly parsed = new Map<string, Predicate>();
   constructor(private readonly ledger: Ledger) {}
   joined(texts: readonly string[]): Joined[] {
     const all: Joined[] = [];
     for (const text of texts) {
-      const right = this.predicate(text), left = all.at(-1)?.upTo;
+      const right = Conditions.predicate(text), left = all.at(-1)?.upTo;
       all.push({ text, upTo: left ? { kind: 'and', left, right } : right });
     }
     return all;
@@ -26,11 +27,11 @@ export class Conditions {
   failed(all: readonly Joined[], at: Binding): string | undefined {
     return all.find(c => !this.ledger.test(c.upTo, at))?.text;
   }
-  holds(text: string, at: Binding): boolean { return this.ledger.test(this.predicate(text), at); }
+  holds(text: string, at: Binding): boolean { return this.ledger.test(Conditions.predicate(text), at); }
   solve(asked: string | Predicate, at: Binding): Binding[] {
-    return this.ledger.solve(typeof asked === 'string' ? this.predicate(asked) : asked, at);
+    return this.ledger.solve(typeof asked === 'string' ? Conditions.predicate(asked) : asked, at);
   }
-  private predicate(text: string): Predicate {
+  static predicate(text: string): Predicate {
     let p = this.parsed.get(text);
     if (!p) { p = ModuleParser.predicate(text); this.parsed.set(text, p); }
     return p;
