@@ -4,6 +4,9 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Journey } from '../src/session/journey';
 import { CampaignLint } from '../src/cli/campaign-lint';
 import { PlayerView } from '../src/presentation/player-view';
+import { WorldAssembler } from '../src/world/world-assembler';
+import { PlaySession } from '../src/session/play-session';
+import { BoundSite } from './support/bound-site';
 
 // The first blind cold play's continuity (OR-249 to OR-254, careful reader, iscoed, 24 November), each by its cause:
 // a line said while its fact no longer held (Dai's beast, the empty socket); the weather told where the sky was not
@@ -55,11 +58,16 @@ describe('the first cold play\'s continuity', () => {
     j.assert('gate__gateTried', 'party');
     expect(j.seen()).toMatch(/still empty, its rim scraped bright/);
   }, 120000);
-  it('has Gek one pronoun, her own, in the row and the answer (OR-253)', async () => {
-    const j = await life();
-    expect(labels(j, /coin on the cord/)[0]).toMatch(/round her neck/);
-    await j.play('Ask Gek about the coin on the cord');
-    expect(j.latest).toMatch(/says Gek/);
+  // Gek's coin on the cord was iscoed's s4 thread; the threads are dealt to the towns by their ids now (OR-10361), and
+  // none of iscoed's names its holder by a pronoun, so the coin is asked where it is dealt: thorn's s2, Lindal's.
+  it('has the coin\'s keeper one pronoun, his own, in the row and the answer (OR-253)', async () => {
+    const w = await WorldAssembler.assemble('thorn', NodeBundleSource.shared,
+      { party: [{ name: 'Wren', raceId: 'human', classId: 'bard' }] });
+    const j = Journey.of(await PlaySession.start(w.path, 'thorn', w.source));
+    j.put('party', 'region__s2_green');
+    expect(labels(j, /coin on the cord/)[0]).toMatch(/round his neck/);
+    await j.play('Ask Lindal about the coin on the cord');
+    expect(j.latest).toMatch(/says Lindal/);
     expect(j.latest).not.toMatch(/\bThey\b|\btheir\b/);
   }, 120000);
   // Re-pinned on purpose: OR-8722's rename in the library's Common (Black Howe is Black Mound).
@@ -69,7 +77,8 @@ describe('the first cold play\'s continuity', () => {
     await j.play('>region__s4_taproom');
     // The mound is told apart by its side of the country and its land, not by a town (OR-812).
     expect(j.latest).toMatch(/Dreg has a name for the (?:[a-z-]+ern )?grassed mound\b[^.:]* you heard of: Black Mound/);
-    const howe = PlayerView.observe(j.campaign).knowledge.find(k => k.id === 'region__w13_named');
+    const named = `${await BoundSite.of('iscoed', 'bound-howe', 'howe')}_named`;
+    const howe = PlayerView.observe(j.campaign).knowledge.find(k => k.id === named);
     expect([howe?.source, howe?.from?.split(',')[0]]).toEqual(['heard', 'Dreg']);
   }, 120000);
 });
