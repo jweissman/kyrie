@@ -40,7 +40,7 @@ export class ReaderOpening {
       if (!asked && FirstChoice.continues(kept)) { return; }
       if (query.get('world')) { await this.pick('world', query.get('world')!); }
       else if (asked) { await this.pick(asked); }
-      else if (app.state.phase === 'title') { this.foresee(); }
+      else if (app.state.phase === 'title') { await this.foresee(); }
     } catch (error) { this.fail(error); }
   }
   // ?campaign= names a campaign by its manifest path or by its id ("serewater-march").
@@ -360,7 +360,7 @@ export class ReaderOpening {
   readonly anew = (seed?: string, released = false) => {
     this.released = released;
     this.app.setState({ phase: 'begin', memorial: undefined, error: '' });
-    if (!this.foreseen || (seed && seed !== this.foreseen.seed)) { this.foresee(seed); }
+    if (!this.foreseen || (seed && seed !== this.foreseen.seed)) { void this.foresee(seed); }
   };
   // What New Game says of the game kept here (FirstChoice.step): a new life always begins in a country never seen, in
   // this world; a world of its own is chosen at the door before any world (the owner, 17 December, OR-8691).
@@ -376,15 +376,16 @@ export class ReaderOpening {
   // seed, and the country drawn ahead for it, never a second roll (OR-770).
   private foreseen?: { seed?: string; ready: Promise<string> };
   private seedRequest = 0;
-  private foresee(asked?: string) {
+  // Done once the seed is named and its country asked for (not drawn): the page's start waits for that (boot), so that
+  // the engine asked whether it is idle has heard of the country first. The seed named a moment after the title
+  // (KeptStart), idle had been answered before it, nothing yet begun (nightly 51003655881's Set out now, 7.7 s).
+  private async foresee(asked?: string): Promise<void> {
     const request = ++this.seedRequest;
     if (asked) { this.foreseen = { seed: asked, ready: Promise.resolve(asked) }; void this.ahead(asked); return; }
     const foreseen: NonNullable<ReaderOpening['foreseen']> = { ready: this.fresh() };
     this.foreseen = foreseen;
-    void foreseen.ready.then(seed => {
-      foreseen.seed = seed;
-      if (this.seedRequest === request) { return this.ahead(seed); }
-    }).catch(() => undefined);
+    const seed = foreseen.seed = await foreseen.ready.catch(() => undefined);
+    if (seed && this.seedRequest === request) { void this.ahead(seed); }
   }
   private ahead(seed: string) { return this.app.engine.request({ kind: 'ahead', seed }).catch(() => undefined); }
   // A new life's seed, the engine's (FreshSeeds): a world whose first town is the reference game's.

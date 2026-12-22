@@ -46,7 +46,9 @@ import { Played } from './support/played';
 // before the star-iron is collected.) (Half the star-iron lies in the mine since OR-323, 24 November: wren's record
 // collects and sells the lumps there are, sixteen steps fewer, and the heart comes up as before.) (Since OR-423, 25
 // November, a town's particular rumours are told only to a company that has asked what the matter is there: each record
-// asks its innkeeper first, and the merchant before what he is asked of the deep site.)
+// asks its innkeeper first, and the merchant before what he is asked of the deep site.) (Since what a country holds is
+// drawn by key, OR-10361, a1's first town has another trouble than the quarrel over the stones: six steps that found
+// and returned them are out of its record, which goes on to the crown as before.)
 class Descent {
   static choices(seed: string): string[] {
     return readFileSync(new URL(`./fixtures/descent/${seed}.choices`, import.meta.url), 'utf8').split('\n').filter(Boolean);

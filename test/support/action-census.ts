@@ -13,8 +13,9 @@ export class ActionCensus {
     ['.more-told', 'a disclosure of more of the place (ruling 1: information, not an act)'],
     ['details.how > summary', 'how a roll fell, a disclosure (ruling 1)'],
     ['.board-labels *', "the map's own marks: places, signs, as the instrument draws them"],
-    ['.surface .portraits [data-act], .portraits [data-act]', "a likeness on the scene: the scene's people, who open a "
-      + 'conversation (the settled resting scene, M19; OR-38 decided)'],
+    ['.portraits :is([data-act], .portrait.still)', "a likeness on the scene: the scene's people, who open a "
+      + 'conversation (the settled resting scene, M19; OR-38 decided), or, with nothing to say now, say why at a touch '
+      + '(WorldStage.Still, round 6: a pedlar answered on the road)'],
     ['.book-head .quiet-word', "the Book's way back, the header's one way back (OR-38 decided)"],
     ['input[data-field="name"]', 'writing your own name'],
     ['.note-card', 'a note of your own encyclopedia, opened to its page (Notebook, OR-5141: a presentation gesture, as a '

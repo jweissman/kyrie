@@ -69,7 +69,7 @@ export class JourneyParts {
     ...this.on(Campaign.prototype, 4, 'advanceWatch', 'settleWatch', 'resolutions', 'updateOutcome', 'settle'),
     ...this.on(Consequences, 4, 'strike', 'hand', 'restore', 'slay'), ...this.on(Arrivals, 4, 'tell', 'present'),
     ...this.on(Projection.prototype, 5, 'refresh'), ...this.on(PlayerFrame, 5, 'only'),
-    ...this.on(Travel, 5, 'attention', 'brought'), ...this.on(ActConsequences, 5, 'on', 'perceived'),
+    ...this.on(Travel, 5, 'attention', 'brought'), ...this.on(ActConsequences, 5, 'done', 'perceived'),
     ...this.on(CampaignTick, 5, 'diff'), ...this.on(Aftermath, 5, 'record'), ...this.on(ActionParts, 5, 'told'),
     ...this.on(Perceptions, 5, 'settle'),
     { on: Costs, method: 'time', part: JourneyLedger.glue, by: this.stage },

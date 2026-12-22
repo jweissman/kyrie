@@ -12,7 +12,8 @@ import { MonoBrowser } from './support/mono-browser';
 // desk's size: a click off the way on goes nowhere (the player is shown the button); and what came of the answer on
 // the road stands at least a reading time however the hand goes on clicking where it answered (its Go on had taken the
 // second click of the hand that answered as soon as the answer came: its hold was counted from the press that asked
-// for it, and that page had none).
+// for it, and that page had none). By an origin that meets someone on the road: a1's own, since its worlds are drawn by
+// key (OR-10361), is the herb-wife's errand, which meets no one.
 class Opening {
   static beat(page: Page) { return page.locator('[data-beat]').first().getAttribute('data-beat'); }
   // The way on pressed, or what the page shows in its place: the nightly of 17 December (50006601706) waited 30 s on
@@ -67,7 +68,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the opening\'s pages read before th
       const hour = page.locator('[data-id="clock"] .hour');
       const date = async () => {
         expect(await hour.isVisible()).toBe(true);
-        const when = await hour.innerText();
+        // Its words, not their dress: a head set smaller has them in plain case, one at its full size in capitals
+        // (HeadYield), and the draught's telling is shorter than what stood before it (nightly 51003655881).
+        const when = (await hour.textContent())!.trim();
         expect(when).toMatch(/\d+\s+\S+/);
         return when.split(', ').at(-1);
       };
@@ -117,7 +120,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the opening\'s pages read before th
 
   it('goes on only by its way on, and holds what came of the answer a reading time under a clicking hand', async () => {
     const { page, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 },
-      { site, query: '?world=a1&opening' });
+      { site, query: '?world=a1&origin=kin&opening' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     await page.click('[data-action="start"]');
     await page.waitForSelector('[data-beat="0"] .go-on:not([disabled])', { timeout: 120000 });
