@@ -667,6 +667,44 @@ Feature: Narration
       what the walk reads (ToldDrawn, drawn-1226). A clue's means as a capability the world reads stays with OR-9741
     When: M22-beta, Instruments
 
+  @OR-10380 @P1 @requirement
+  Scenario: A line that says something is so reads what can change it
+    Spec: test/small/standing-words.test.ts
+    In: the census of words that do not know the world
+    Test: finds a grate told bolted beside the grate open, and a rope told hanging once cut
+    Sources: DR-045; careful-reader v3-1 P48, v3-4 P33, P51-P61, v3-2 P93; impatient-presser v3-1 P68-P85
+    Status: closed (28 Dec, words-1228): scripts/census/standing-words.ts reads a module's Kyr, never play, for a line
+      told as so now (a place's, a talk's, an act's, an aim's, a person's own name) of someone or something an act, a
+      rule, a thing's change, a fight or a hand can change, where its condition reads neither them nor what that change
+      writes; and for a killing with no trace, someone who speaks of the dead with no word that knows it, and a
+      countdown told by no clock. The openings and every template of data/generation, read as written with no world
+      drawn, are held at none (ratchets.json's standing-words.*, test/standing-words-census); 23 before the mends. It
+      does not see a line that names nobody, a name said by another word, or the words of deep/*.json, which only a
+      drawn world joins to their templates (--world)
+    When: M22-beta r5, Instruments
+
+  @OR-10381 @P2 @requirement
+  Scenario: A place or a fixture told in plain words is something the world has
+    Spec: test/small/standing-words.test.ts
+    In: the census of words that do not know the world
+    Test: finds a place and a fixture told in plain words that nothing is called, and leaves a reference to its contract
+    Sources: OR-10213; careful-reader v3-5 P114-P119
+    Status: closed (28 Dec, words-1228): the same census reads each line that sends the company somewhere in plain words
+      ("ask at the inn", "a notice by the well", "or by the chain") against the names the module declares; a reference
+      ({house}) stays with the told walk's contract (ToldNames, ToldIdentity.unreached), which reads references alone.
+      None in the openings and templates. That a thing so named has a row where it is told is the walk's, not this
+    When: M22-beta r5, Instruments
+
+  @OR-10382 @P2 @requirement
+  Scenario: A script says which of several things is so, in one answer, one shut way, one state
+    Wanted: The scene dialect has no way to say part of a talk's answer only while it holds (a guarded line there is
+      refused, "told whatever holds": the whole choice must wait, so what Wenna knows of Morrow goes unasked once he is
+      gone), nor a way's shut words by what shuts it (one `shut:` a way, though Kyr's Passage takes words for each of
+      several openings), nor a thing's state by anything but the state (the cards on the window table say Morwen lays
+      them out while she is out on the green at night) | words-1228
+    Status: open (28 Dec)
+    When: M22-beta r5, Instruments
+
   @OR-10216 @P1 @requirement
   Scenario: Words alone are not something happened
     Wanted: At the one lifecycle (PlaySession.command), an offered act commits a meaningful delta, advances a named

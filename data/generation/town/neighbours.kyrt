@@ -481,8 +481,8 @@
   Rule {t}_read_come when {t}_reading(party) and not {t}_told_come(party) and {t}_turn(party) <= 50 and faceMeans(?f, ?m) and faceNumber(?f) == {t}_come(party) says "The last, for what is coming: {?f}, upright. {?m}" { Assert {t}_told_come(party). Set {t}_omen(party) to 1. }
   Rule {t}_read_turned when {t}_reading(party) and not {t}_told_come(party) and {t}_turn(party) > 50 and faceTurned(?f, ?m) and faceNumber(?f) == {t}_come(party) says "The last, for what is coming: {?f}, turned about. {?m}" { Assert {t}_told_come(party). Set {t}_ill(party) to 1. }
   Rule {t}_read_done when {t}_reading(party) and {t}_told_past(party) and {t}_told_now(party) and {t}_told_come(party) { Retract {t}_reading(party). }
-  Observe {t}_read_well at {t}_taproom as event when {t}_read(party) and not {t}_reading(party) and {t}_omen(party) >= 1 "'Upright,' says Morwen Ashlock, squaring the old cards. 'The cards like you today.'".
-  Observe {t}_read_ill at {t}_taproom as event when {t}_read(party) and not {t}_reading(party) and {t}_ill(party) >= 1 "'Turned,' says Morwen Ashlock, squaring the old cards. 'I'd not play my own cards today.'".
+  Observe {t}_read_well at {t}_taproom as event when {t}_read(party) and not {t}_reading(party) and {t}_omen(party) >= 1 and at({t}_morwen, {t}_taproom) "'Upright,' says Morwen Ashlock, squaring the old cards. 'The cards like you today.'".
+  Observe {t}_read_ill at {t}_taproom as event when {t}_read(party) and not {t}_reading(party) and {t}_ill(party) >= 1 and at({t}_morwen, {t}_taproom) "'Turned,' says Morwen Ashlock, squaring the old cards. 'I'd not play my own cards today.'".
   Rule {t}_omen_fades when untilLight(clock) == 1 and {t}_read(party) { Retract {t}_read(party). Set {t}_omen(party) to 0. Set {t}_ill(party) to 0. }
   // The hand's end, two tricks either way; and a hand walked out on. A hand won, she looks at the last card.
   Rule {t}_cards_win when engaged_in(party, {t}_cards) and tricksMine({t}_cards) >= 2 { Assert {t}_cards_won(party). Assert {t}_looking(party). Retract engaged_in(party, {t}_cards). Retract engaged_in(party, {t}_morwen). Assert state({t}_cards, taken). }

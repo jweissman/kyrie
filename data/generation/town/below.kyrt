@@ -121,7 +121,7 @@
   // lesser arcanum: OR-8179, the cards given by quests): carried up on a rope, his leg bound with
   // herbs so that he walks out beside the company, or sent up with {name}, who goes with him and is the company's no
   // more. Brought up, {name} has no one left below to go on after.
-  Person {w}_wt_brother "{name}'s brother" at {last} { Role "a delver of the Company, lying hurt, one leg splinted with a lamp-pole". Ancestry {folk}. Level 1. Peaceable. Pronouns he. }
+  Person {w}_wt_brother "{name}'s brother" at {last} { Role "a delver of the Company, lying hurt" when at({w}_wt_brother, {last}). Role "a delver of the Company" when not at({w}_wt_brother, {last}). Ancestry {folk}. Level 1. Peaceable. Pronouns he. }
   Observe {w}_wt_brother_seen at {last} as fixture when at({w}_wt_brother, {last}) "A man lies against the far wall under a rag of blanket. His leg is splinted with a lamp-pole. He has {name}'s face.".
   Action {w}_wt_carry(actor: group, site: place) "Carry {name}'s brother up on the rope" {
     Requires able(actor) and at(actor, site) and at(actor, {last}) and at({w}_wt_brother, {last}) and holding(actor, rope) and not {w}_wt_saved(actor).

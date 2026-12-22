@@ -26,7 +26,7 @@
   // A light for the dark rooms below: the cellar, the muniment room and the undercroft are unlit, and a torch is an hour.
   Item {t}_manor_lantern "a horn lantern" is lantern at {t}_manor_kitchen.
   Item {t}_manor_lamp_oil "a flask of lamp oil" is lamp_oil at {t}_manor_kitchen.
-  Observe {t}_manor_kitchen_light at {t}_manor_kitchen when true "A horn lantern hangs on a nail by the kitchen door with a flask of oil beneath it, and beyond the dresser the cellar steps go down into a dark that no kitchen fire reaches. Whoever goes down wants a light that will last, and a torch is only an hour.".
+  Observe {t}_manor_kitchen_light at {t}_manor_kitchen when at({t}_manor_lantern, {t}_manor_kitchen) "A horn lantern hangs on a nail by the kitchen door with a flask of oil beneath it, and beyond the dresser the cellar steps go down into a dark that no kitchen fire reaches. Whoever goes down wants a light that will last, and a torch is only an hour.".
   Person {t}_manor_cook "Orla Pennick" at {t}_manor_kitchen {
     Role "the cook of the Hall, who feeds forty on a budget for ten". Ancestry human. Peaceable. Manner acerbic. Pronouns she.
     Greets "Orla Pennick does not stop what she is doing. 'If you want feeding, the answer is no. If you want hiding, the answer is also no. If you want to be useful, there's a sack of onions.'".
