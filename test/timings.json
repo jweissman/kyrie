@@ -2400,7 +2400,7 @@
     "test/timings-from-ci.test.ts": 21,
     "test/tinker-sells.test.ts": 18282,
     "test/to-nothing.test.ts": 944,
-    "test/toasts-still-browser.test.ts": 26720,
+    "test/toasts-still-browser.test.ts": 45870,
     "test/told-again.test.ts": 2193,
     "test/told-as-witnessed.test.ts": 1497,
     "test/told-journey.test.ts": 11,

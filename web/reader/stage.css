@@ -20,9 +20,8 @@
 /* What the last act came to (Stage.Toasts): a line kept under the purse, full or empty, so that nothing moves. */
 .stage-toasts { margin: 2px 0 0; min-height: 1.5em; font: 500 11.5px/1.5 var(--do); letter-spacing: .06em;
   color: var(--ivory); }
-/* In a talk it is over the replies, two lines kept for it where the page is narrow. */
-.talk .answer > .stage-toasts { margin: 0 0 6px; }
-@media (max-width: 900px) { .talk .answer > .stage-toasts { min-height: 3em; } }
+/* In a talk it is over the replies, two lines kept for it (a phone's width folds a long one), its words by the rows. */
+.talk .answer > .stage-toasts { margin: 0 0 6px; min-height: 3em; display: grid; align-content: end; }
 .stage-aim { margin: 2px 0 0; font: 450 13px/1.45 var(--do); color: var(--dim); max-width: 46ch; }
 .when::before { content: ''; flex: none; width: 20px; height: 2px; margin-right: -2px; background: var(--faint); }
 /* The place's own mark in place of the hour's (see PlaceMark): its kind said in words, and a short neutral dash, dim
