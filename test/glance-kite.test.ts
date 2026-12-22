@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, it, setDefaultTimeout } from 'bun:test';
 import { Glanced } from './support/glanced';
 import type { Glance } from '../src/presentation/glance-types';
+import { BoundSite } from './support/bound-site';
 
 // Each step plays a few watches of a whole drawn country, four or five seconds on CI: more than bun's five allows once
 // the open country had its meetings to write.
@@ -110,7 +111,7 @@ describe('kite at a glance', () => {
   // The way back is led with only from a fight the company would lose (see Glance): the den's hounds, biting with
   // their jaws and no rending bite beside them (the owner, 6 November), are a fight a warrior should win.
   it('meets the den with what can be done about it, and the attack weighed', async () => {
-    const glance = await Kite.g.to('region__w11');
+    const glance = await Kite.g.to(await BoundSite.of('kite', 'den', 'den'));
     expect(structuredClone(glance.life)).toMatchObject({ subject: 'den__beasts', danger: true });
     // Kite's den is led (Deem's richer dens: a leader among the beasts), and a led den is not smoked out: its pack and
     // its leader are each met, a fight weighed for each.
@@ -143,12 +144,13 @@ describe('kite at a glance', () => {
   });
   it('offers the den\'s plunder at the den, not on the fells beside it, once its beasts and their leader are gone', async () => {
     const c = Kite.g.campaign as unknown as { world: { apply(x: unknown[]): unknown }; commit(w: unknown): void };
+    const site = await BoundSite.of('kite', 'den', 'den');
     c.commit(c.world.apply(['den__beasts', 'den__leader'].flatMap(who => [
       { kind: 'assert', call: ModuleWriter.call('den__driven', who) }, { kind: 'assert', call: ModuleWriter.call('peaceable', who) },
-      { kind: 'retract', call: ModuleWriter.call('at', who, 'region__w11') }])));
+      { kind: 'retract', call: ModuleWriter.call('at', who, site) }])));
     await Kite.g.choose(/^wait(\(|$)/);
     expect(Kite.g.legal().filter(id => id.includes('plunder'))).toEqual([]);
-    const den = await Kite.g.to('region__w11');
+    const den = await Kite.g.to(site);
     expect(Kite.g.legal().filter(id => id.includes('plunder'))).toHaveLength(1);
     expect(den.acts.map(a => a.why)).not.toContain('danger');
   });

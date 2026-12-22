@@ -5,6 +5,7 @@ import { Hours } from '../src/frame/hours';
 import { MapCard } from './support/map-card';
 import { Countries } from '../src/world/countries';
 import { MapPlay } from './support/map-play';
+import { BoundSite } from './support/bound-site';
 
 // The ways to other countries, set out for from the map (the navigation review: every march-stone and the way into the
 // Strewnfield was offered only as "Go across country", which went to the hex beside it, or from the road into the first
@@ -62,9 +63,9 @@ describe('setting out from the map', () => {
   it('goes to a place known by wayfinding itself, and across country from inside a shop', async () => {
     const j = await MapPlay.start('kite', 'debt'), screen = MapPlay.charted(j), land = screen.region!.land!;
     expect(screen.place.id).toBe('region__s1_shop');
-    const hex = land.marks.find(m => m.id === 'region__w9')!.cell;
+    const lone = await BoundSite.of('kite', 'unquiet-tower', 'spire'), hex = land.marks.find(m => m.id === lone)!.cell;
     expect(land.known).not.toContain(hex);
-    expect(MapCard.of(screen, 'region__w9').command).toBe('travel:region__w9');
+    expect(MapCard.of(screen, lone).command).toBe(`travel:${lone}`);
     for (const m of land.marks.filter(x => ['landmark', 'site'].includes(x.kind)).slice(0, 3)) {
       const card = MapCard.of(screen, m.id), f = MapPlay.fork(j, 'kite', 'debt');
       expect(card.command).toBe(`travel:${m.id}`);

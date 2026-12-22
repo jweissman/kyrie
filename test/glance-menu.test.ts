@@ -4,6 +4,7 @@ import { MenuModel } from '../src/frame/menu-model';
 import { QuestionMenu } from '../src/frame/question-menu';
 import { Routes } from '../src/ui/route';
 import type { Frame } from '../src/creation/protocol';
+import { BoundSite } from './support/bound-site';
 
 // What the page draws to choose among, with the glance (OWN-18, OWN-19): what the glance leads with comes first (the
 // keys' 1, 2 and 3), then everything else as it was, none lost and none twice; every choice the glance does not draw
@@ -48,7 +49,7 @@ describe('the menu at a glance', () => {
     expect([Menus.ids(g.frame()).slice(0, 2), [...QuestionMenu.drawn(g.frame(), 'here', []).leading ?? []]])
       .toEqual([['exit:region__s5_s2_way', 'drover__son#talk'], ['drover__son#talk', 'region__s2_u_hand#talk']]);
     expect(QuestionMenu.drawn(g.frame(), 'here', []).sheets!.look).toContain('drover__son#talk');
-    await g.to('region__w11');
+    await g.to(await BoundSite.of('kite', 'den', 'den'));
     Menus.check(g);
   }, 30000);
   it('offers the place the aims name to set out for beyond the nearest', () => {

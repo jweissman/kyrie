@@ -11,6 +11,7 @@ import { HexLand } from '../web/reader/hex-land';
 import { BoardField } from '../web/reader/board-field';
 import { GeneratedWorld } from './support/generated';
 import { Played } from './support/played';
+import { BoundSite } from './support/bound-site';
 
 type Land = NonNullable<RegionChart['land']>;
 interface Shown { region: RegionChart; land: Land; states: Record<string, Known> }
@@ -83,7 +84,8 @@ describe('what the map knows of a place', () => {
     expect(far).toEqual([]);
     // Sites just past the land known, not made out, a lone tower's among them.
     const questions = Knowing.unmade(start.land);
-    expect(start.land.marks.some(m => m.id === 'region__w9')).toBe(false);
+    const lone = await BoundSite.of('kite', 'unquiet-tower', 'spire');
+    expect(start.land.marks.some(m => m.id === lone)).toBe(false);
     // The innkeeper tells of the light in the lone tower, and the way to it: a mark by the name it was told by, still
     // only heard of, but where the question was, on its hex, and the land the way goes over known with it.
     await GeneratedWorld.travel(s, s.campaign.world.one('at', 'region__s1_innkeeper')!.replace(/^region__/, ''));
@@ -91,11 +93,11 @@ describe('what the map knows of a place', () => {
     // seen from its green, show a cell beside it).
     const walked = Knowing.of(s).land.known.length;
     await Knowing.take(s, /^Ask \S+ about the green light in a lone tower$/);
-    const told = Knowing.of(s), tower = told.land.marks.find(m => m.id === 'region__w9')!;
+    const told = Knowing.of(s), tower = told.land.marks.find(m => m.id === lone)!;
     Knowing.kept(start, told);
     // Heard of as what it is (a tower), not as a mark that says nothing (the owner, 4 November), and by its name, which
     // the word of it says, so that every rumour of it is plainly of one place (the owner, 7 November).
-    const named = s.campaign.module.entities.find(e => e.id === 'region__w9')!.name;
+    const named = s.campaign.module.entities.find(e => e.id === lone)!.name;
     expect(tower).toMatchObject({ name: named, state: 'heard', kind: 'tower' });
     expect(named).not.toBe('a lone tower');
     // (Further off than the one ring known about a town at first, it was no question mark before it was told of.)
