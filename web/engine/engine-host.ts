@@ -33,7 +33,7 @@ import { Itineraries } from '../../src/presentation/itinerary'; import { TravelQ
 import { BuildStamp } from '../../src/session/build-stamp';
 import { Oracle, type OracleAct } from '../../src/presentation/oracle';
 import { EngineAside } from './engine-aside';
-import { Likenesses } from '../../src/presentation/likenesses';
+import { AwaitedStagings } from '../../src/campaign/awaited-stagings'; import { Likenesses } from '../../src/presentation/likenesses';
 import { Glance } from '../../src/presentation/glance'; import { DangerAhead } from './danger-ahead'; import { DangerSense } from '../../src/presentation/danger-sense';
 import { FlightMarks } from './flight-marks'; import { BoundJourney } from './bound-journey'; import { LegTold, type LegPassed } from './leg-told'; import { Earned } from 'kyr-lang'; import { Atmospheres } from '../../src/presentation/atmosphere'; import { Scenery } from '../../src/ui/scenery';
 
@@ -182,7 +182,7 @@ export class EngineHost {
     const t = saved.checkpoint.transcript, terrain = t.drawn?.terrain;
     this.frontier = Frontier.generated(t.scenario)
       ? new Frontier(t.seed, Scenarios.source(), terrain ? { region: { terrain } } : {}) : undefined;
-    if (this.frontier) { this.session.extend(this.widening(game)); }
+    this.session.extend(this.frontier ? this.widening(game) : new AwaitedStagings(Scenarios.source()));
     this.log = (saved.log ?? []).map((e, i) => ({ ...e, id: e.id ?? i, notes: e.notes ?? [] }));
     this.bound = saved.bound;
     this.opening = []; this.screen = undefined; this.told = this.commanded = undefined; this.country = undefined;

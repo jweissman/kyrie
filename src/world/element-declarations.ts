@@ -26,9 +26,10 @@ export interface PersonDeclared { is: 'person'; id: string; name: string; at: st
   background: string; pronouns: string; manner: string }
 // What somebody is asked, once, and answers.
 export interface AnswerDeclared { is: 'answer'; id: string; of: string; asked: string; says: string }
-// A situation of the library staged at a place, each of its other roles bound to one of the elements.
+// A situation of the library staged at a place, each of its other roles bound to one of the elements; when: what
+// brings it into the world, as its reader has it, where it is not there from the start.
 export interface StagingDeclared { is: 'staging'; id: string; title: string; situation: string; at: string;
-  roles: Readonly<Record<string, string>> }
+  when?: object; roles: Readonly<Record<string, string>> }
 export type ElementDeclaration = PlaceDeclared | WayDeclared | SightDeclared | PersonDeclared | AnswerDeclared
   | StagingDeclared;
 

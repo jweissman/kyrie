@@ -11,6 +11,7 @@ import { PlayerView } from '../presentation/player-view';
 import { PlayerFrame } from '../presentation/player-frame';
 import type { Memorial } from '../memorial';
 import { Crossing } from '../campaign/crossing';
+import { AwaitedStagings } from '../campaign/awaited-stagings';
 import { PendingPlacements } from '../campaign/pending-placements';
 import { Travel, type Journeyed } from './travel';
 import { HexBoundary } from '../hex-boundary';
@@ -151,7 +152,8 @@ export class PlaySession {
     party?: CreatureGenerationContext[] | Assembly): Promise<PlaySession> {
     const at: Assembly = Array.isArray(party) ? { party } : party ?? {};
     return new PlaySession(await Campaign.load(scenario, seed, source, at),
-      { scenario, seed, steps: [], complete: true, ...(at.party ? { party: at.party } : {}) });
+      { scenario, seed, steps: [], complete: true, ...(at.party ? { party: at.party } : {}) })
+      .extend(new AwaitedStagings(source));
   }
   // handed: the checkpoint is the session's own from now on (owned), and was kept by this engine (trusted).
   // settled: kept whole by this engine, its facts as it kept them (see Restored).

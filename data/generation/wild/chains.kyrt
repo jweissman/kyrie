@@ -18,7 +18,8 @@
 //
 // A story (picayunes: the owner, 28 December, move (c)) is a staging of a situation of the library, its roles bound to
 // the element ({e}) and what it grew from; none of a kind's is met twice in a country (two kinds that stage one situation
-// may each tell it). A situation is staged here once its roles are said in picayunes.json, as its own module.json has
+// may each tell it). It says when it begins (when been(party, {lakeside})): until then nothing of it is in the world, so
+// that a start pays for none of them, and the command that brings it in says so. A situation is staged here once its roles are said in picayunes.json, as its own module.json has
 // them.
 //
 // What is wrong here is refused at its own line, before a world is drawn (src/world/element-template.ts). Every draw is
@@ -66,19 +67,19 @@
 >> storied 75
 --- fisherman_story lamp
   // From the Grand Tour's Remainder: an empty ring kept polished for a lamp the water took.
-  Stage {e}_lamp "the lamp the water took" of lent-lamp at {hut} {
+  Stage {e}_lamp "the lamp the water took" of lent-lamp at {hut} when been(party, {lakeside}) {
     keeper bound to {e}.
     water bound to {lakeside}.
   }
 --- fisherman_story bell
   // From The Still Hours: a cat that came back without its collar, and the one who went after it.
-  Stage {e}_bell "the cat's bell" of cats-bell at {hut} {
+  Stage {e}_bell "the cat's bell" of cats-bell at {hut} when been(party, {lakeside}) {
     keeper bound to {e}.
     water bound to {lakeside}.
   }
 --- fisherman_story lines
   // Two boats' lines laid over each other, and the mark that kept them apart gone.
-  Stage {e}_lines "the crossed lines" of crossed-lines at {hut} {
+  Stage {e}_lines "the crossed lines" of crossed-lines at {hut} when been(party, {lakeside}) {
     keeper bound to {e}.
     water bound to {lakeside}.
   }
@@ -99,6 +100,6 @@
 >> storied 75
 --- miller_story dish
   // The farms bring no corn: the dish the toll is taken in has a second rim, which its miller has never seen.
-  Stage {e}_dish "the toll-dish" of toll-dish at {mill} {
+  Stage {e}_dish "the toll-dish" of toll-dish at {mill} when been(party, {mill}) {
     keeper bound to {e}.
   }

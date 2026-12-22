@@ -205,7 +205,9 @@ Kyr <: KyrEffect {
   Stage = "Stage" StageHead StageBody
   StageHead = ident string StageOf
   StageOf = "of" ident StageAt
-  StageAt = "at" ident
+  StageAt = "at" ident StageWhen?
+  // What brings it into the world, where it is not there from the start.
+  StageWhen = "when" Predicate
   StageBody = "{" StagePart* "}"
   StagePart = StageBinding | StageGiven
   // A role bound to a name, or to a condition (due bound to secondDay() and hour(clock) >= 17).

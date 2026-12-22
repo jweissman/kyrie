@@ -261,6 +261,10 @@ Stage call "a caller at the house" of caller at hall {
   asked of nothing (`Query due() means at(party, door).`) and reads it as `due()`.
 - **A default** is the situation's own declaration of the role. List the role in the manifest's `optional`, and a
   staging may leave it unbound.
+- **When it begins.** `Stage bucket "the bucket" of well at green when been(party, green) { … }` is no part of the world
+  until that holds: the command that makes it so brings it in, and its result says so. Without `when` it is there from
+  the start, and every start pays for it, so a story the world draws says when. Kept, taken up again and undone, it
+  waits as it did (test/small/awaited-stagings).
 - **Speaking of a role:** `{guest}` is their name, `{they guest}`, `{them guest}` and `{their guest}` their pronoun,
   and `{calling guest}` what their Role says they are ("a carter"). A capital is kept (`{Their guest}`).
 - **A role needs a name of its own.** A relation, measure or query named as one of the shared rules' (`settled`) is
@@ -286,6 +290,8 @@ Situation ditched "A cart in the ditch" at road {
 - **`Left`.** Where the situation can be done with its core unresolved (the company gives it up, or is driven off), say
   what stands: it becomes an aim, held while that is so, with the situation's own history. In a script's Stakes:
   `left: Captain Morrow still holds the mill at the ford.; toward the yard`.
+  `Done when` is asked now, not remembered, so "walked away" is a fact a Rule asserts once, never `not at(party, home)`
+  alone, which would lapse as they came back. The lent lamp (data/situations/lent-lamp) is the pattern.
 - **`after`.** `Core cart … after horse` opens the cart only once the horse is resolved. Write the order here, never in
   the acts' own `Requires`. The compiler finds each act that *serves* an incident (its success writes a fact the
   incident's `resolved when` reads) and makes it wait as if it had said so. Waits on an unknown incident, on itself, or

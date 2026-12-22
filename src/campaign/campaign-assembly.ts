@@ -10,6 +10,7 @@ import { Costs } from '../costs';
 import { Installed } from '../ports/installed';
 import { ModuleInstallations } from './module-installations';
 import { OwnInstallation } from './own-installation';
+import { AwaitedStagings } from './awaited-stagings';
 import { PendingPlacements } from './pending-placements';
 import { JoinOrder } from './join-order';
 import { StoryCasts } from './story-casts';
@@ -84,6 +85,7 @@ export class CampaignAssembly {
     CanonInstall.named(campaign!, manifest);
     // What it holds through the first frame that the first frame reads, taken up before it (PendingPlacements.framed).
     if (at.lazy === 'frame') { await campaign!.within(() => PendingPlacements.framed(campaign!, source)); }
+    await AwaitedStagings.begin(campaign!, source);
     return campaign!;
   }
   // The last installed, when everyone is projected and settled: where the last of all is held back, none.
@@ -134,7 +136,9 @@ export class CampaignAssembly {
       return new Campaign(seed, first, vocabulary, { dated: CanonInstall.dated(manifest) });
     });
     // What the first stages, after it (StagedSituations), joined as the rest are.
-    for (const staged of draft.staged ?? []) { await campaign.install(staged, source, false, at.last); }
+    for (const r of AwaitedStagings.now(campaign, draft, source)) {
+      await campaign.install(r, source, false, at.last);
+    }
     return campaign;
   }
   // A draft joined to what is installed before it, the company chosen written into the one that declares it.

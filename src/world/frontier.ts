@@ -6,6 +6,7 @@ import { Borders, type Side } from './land/borders';
 import { Career } from './career';
 import { WorldAssembler } from './world-assembler';
 import { ModuleBundle, type BundleRequest } from '../campaign/module-bundle';
+import { AwaitedStagings } from '../campaign/awaited-stagings';
 import { WorldGrid } from './world-grid';
 import { WorldShape } from './world-shape';
 import { RegionWriter, type Region } from './region-writer';
@@ -57,7 +58,13 @@ export class Frontier {
   // After each command: the country beyond the march-stone the company stands at, if it is not there yet, and the
   // road to it. The region newly drawn, if one was.
   // And first, what the world held back that the company now stands near (see PendingPlacements).
+  // And last, the stories what has happened brings in (AwaitedStagings).
   async expand(campaign: Campaign): Promise<{ region?: Region; rid: string } | undefined> {
+    const beyond = await this.widened(campaign);
+    await AwaitedStagings.begin(campaign, this.base);
+    return beyond;
+  }
+  private async widened(campaign: Campaign): Promise<{ region?: Region; rid: string } | undefined> {
     await ModuleBundle.pending.nearing(campaign, this.base);
     await this.renew(campaign);
     const gate = Frontier.gate(campaign.world.one('at', 'party') ?? '');
@@ -195,6 +202,7 @@ export class Frontier {
   // it then, 0.75 s, with its modules parsed).
   async prepare(campaign: Campaign, toward: readonly (string | undefined)[] = []): Promise<void> {
     await ModuleBundle.pending.prepare(campaign, this.base);
+    await AwaitedStagings.prepare(campaign, this.base);
     const world = campaign.world, here = world.one('at', 'party');
     const near = here ? world.relatedTo('connects', here).map(w => w.args[2]) : [];
     for (const edge of new Set([...near, ...toward])) { if (edge) { await this.beyond(campaign, edge); } }

@@ -1,5 +1,5 @@
 {
- "version": "0.3.3",
+ "version": "0.3.4",
  "world": {
   "Arithmetic": "interface { kind, left, op, right }",
   "Asked": "interface { every?, ids, names, of? }",
@@ -270,8 +270,8 @@
   "SpecStep": "type { kind: 'play'; moves: ({ step: string; } | { walk: string; })[]; } | { kind: 'fight'; step: string; } | { kind: 'roll'; die: 'pass' | 'fail' | 'free'; } | { kind: 'coin'; amount: number; } | { kind: 'mark'; name: string; args: string[]; } | { kind: 'given'; name: string; args: string[]; } | { kind: 'put'; who: string; place: string; } | { kind: 'give'; item: string; to: string; } | { kind: 'page'; } | { kind: 'expect'; claim: SpecClaim; }",
   "SpeciesMade": "interface { name }",
   "StagingRoles": "class { static bindings, static misdeclared, static wrong }",
-  "StagingSpec": "interface { at, bindings, conditions?, given, id, of, span?, title, written? }",
-  "Stagings": "class { static actions, static at, static binding, static body, static condition, static given, static head, static holds, static lower, static of, static parse }",
+  "StagingSpec": "interface { at, bindings, conditions?, given, id, of, span?, title, when?, written? }",
+  "Stagings": "class { static actions, static at, static awaited, static begins, static binding, static body, static condition, static given, static head, static holds, static lower, static of, static parse }",
   "StateSpec": "interface { flags, id, text }",
   "StatementParser": "class { static ActionParameters, static And, static Assert, static Bring, static Budget, static Call, static ChangeStatement, static Comparison, static Cost, static Count, static Decrease, static Description, static Duration, static Expression, static Extreme, static ExtremeArgs, static False, static Give, static GiveWhat, static Given, static Goal, static Group, static Guarded, static Increase, static Initial, static Integer, static Interruption, static Kind, static Lessen, static Meanwhile, static MemberBinding, static Minutes, static Not, static Or, static Parameter, static Requires, static Resolve, static Restore, static Retract, static Set, static Settle, static Slay, static Spend, static String, static Time, static ToNothing, static True, static Value, static Watchful, static escapes, static given, static unquote }",
   "Step": "type { kind: 'write'; change: Change; } | { kind: 'invoke'; capability: string; args: Record<string, Term>; } | { kind: 'choice'; means: { label: string; when: Predicate; steps: Step[]; }[]; }",

@@ -3,6 +3,7 @@
 One line for each version of the package's public surface (exports.json, held by test/public-exports), newest first. A
 minor version took something away or changed it; a patch only added.
 
+- 0.3.4: a staging may say when it comes into the world (`Stage … at green when been(party, green)`; `StagingSpec.when`, kept as a Query, `Stagings.begins`).
 - 0.3.3: a staging's role may be bound to a condition (`due bound to at(party, hall)`; `StagingSpec.conditions`) or left to its situation's default (`SituationRoles.optional`), a role named as the shared rules' own is found where it is declared (`StagingRoles.misdeclared`), and a string may say what someone is (`{calling guest}`).
 - 0.3.2: a world's delta may name the installations that came into the world with it (`WorldDelta.installed`).
 - 0.3.1: a Situation may say what is left when it is done with its core unresolved, and what that leads toward (`Left "…" toward …`; `left:` in a scene's Stakes).

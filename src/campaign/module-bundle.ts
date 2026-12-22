@@ -17,8 +17,7 @@ import { FictionalTime } from './fictional-time';
 import { ManifestEntries, Realiser, type Realised, type ManifestEntry } from '../ports/realiser';
 import { ModuleExports, type ExportEntry } from './module-exports';
 import { ModuleFiles } from './module-files';
-import { StandardRules } from './standard-rules';
-import { ModuleSymbols } from './module-symbols';
+import { StandardRules } from './standard-rules'; import { ModuleSymbols } from './module-symbols';
 import { ActionBinding } from './action-binding';
 import { StoryCasts } from './story-casts'; import { PendingPlacements } from './pending-placements';
 import { StagedSituations } from './staged-situations'; import { ModuleDrafts } from './module-drafts';
@@ -41,6 +40,8 @@ export interface BundleRequest {
   within?: string; anchor?: { land: string; place: string; cell: number };
   // The module that staged it (StagedSituations): what it tells of a place, it tells as that module does.
   stagedBy?: string;
+  // The query of that module's that brings it into the world, where it is not there from the start (AwaitedStagings).
+  awaits?: string;
   // The installed module it is a part of (ModuleExtension): named under that one's namespace, drawing on its random
   // identity, compiled against what it declares; installed after it, as no installation of its own.
   // whole: the whole of which the module it is under is the head (AdventureHeads), compiled as itself, with no

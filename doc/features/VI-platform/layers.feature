@@ -1661,11 +1661,20 @@ Feature: Architecture and layers
 
   @OR-10481 @P2 @requirement
   Scenario: A generated picayune is an undertaking by the same means
+    Spec: test/small/awaited-stagings.test.ts
+    In: a story staged until something happens
+    Test: is an undertaking like any other: left, held as an aim, taken up again and met
     Wanted: OR-10480's object, with nothing added for it, carries a picayune the world drew (the lent lamp, or the crossed
       lines at the lake), begun in play by something that happens and said by that command to have come in (OR-10483), so
       that an undertaking is not the opening's quest under another name | the owner, 28 December,
       passing on a review (asks/2026-12-28-process-views-first.md; DR-357)
-    Status: open (28 Dec)
+    Status: closed (28 Dec, gaps-1228): a staging may say when it comes into the world (`Stage … at … when …`;
+      AwaitedStagings). It waits with the game, comes in by the command that makes its condition so, whose result names
+      it and tells what is seen of it there, and is undone with that command. The four stories of the land's chains
+      begin so as the company comes to the shore or the mill, and each says what is left of it (`Left`) once walked away
+      from; following, leaving and taking up again are OR-10480's, with nothing added. Played in four drawn countries
+      (test/wild-meetings) and tiny ones (test/small/picayunes). The turn that brings one in takes about 150 ms more than
+      one that does not (six countries), its files read ahead while the player reads
     When: M22-beta r5
 
   @OR-10482 @P2 @direction

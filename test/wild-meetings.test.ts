@@ -5,6 +5,7 @@ import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { ActionFeedbackView } from '../src/presentation/action-feedback';
 import { ModuleWriter } from 'kyr-lang';
+import { EventDelta } from '../src/campaign/event-delta';
 import { Travel } from '../src/session/travel';
 import { Terrain } from '../src/world/land/terrain';
 import { RegionGeography } from '../src/world/region-geography';
@@ -29,16 +30,16 @@ import { Played } from './support/played';
 class Wild {
   static readonly seeds = Array.from({ length: 30 }, (_, i) => `lake${i}`);
   // What is done of each story of somebody the land grew, and what is seen or said after it.
-  static readonly plays: Record<string, { acts: string[]; after: RegExp }> = {
+  static readonly plays: Record<string, { acts: string[]; after: RegExp; left: RegExp }> = {
     lamp: { acts: ['Ask {who} about the empty ring', 'To the lakeside', 'Dive for the lamp', 'To the fishing-hut',
-      'Hang the lamp'], after: /the lamp burns green/ },
+      'Hang the lamp'], after: /the lamp burns green/, left: /door still hangs empty/ },
     bell: { acts: ['Ask {who} about the cat', 'To the lakeside', 'Feel along the shallows',
-      'To the fishing-hut', 'Give {who} the bell'], after: /wears a brass bell/ },
+      'To the fishing-hut', 'Give {who} the bell'], after: /wears a brass bell/, left: /goes without its bell/ },
     lines: { acts: ['Ask {who} about the fishing', 'To the lakeside', 'Talk to the woman in the other boat',
       'Ask the woman in the other boat about the lines', 'Drive a stake', 'To the fishing-hut', 'Talk to {who}',
-      'Tell {who} about the stake'], after: /I was too angry/ },
+      'Tell {who} about the stake'], after: /I was too angry/, left: /waits for word of the fishing lines/ },
     dish: { acts: ['Ask {who} why the yard is empty', 'Look over the toll-dish', 'Show {who} the second rim'],
-      after: /a cart has come into the yard/ } };
+      after: /a cart has come into the yard/, left: /wheel still stands idle/ } };
   // The first of the seeds whose country has the story, and who has it.
   static first(story: string): { seed: string; keeper: string; cell: number; home: string } {
     for (const seed of this.seeds) {
@@ -56,7 +57,10 @@ class Wild {
     const w = await WorldAssembler.assemble(seed, NodeBundleSource.shared, { origin: 'wanderer' });
     const s = await PlaySession.start(w.path, seed, w.source), t = Journey.of(s, true);
     GeneratedWorld.put(s, RegionTracts.id(cell));
-    await t.play('Wait a while', ...ways);
+    await t.play('Wait a while', ways[0]!);
+    // The story is no part of the world until they come to it, and the command that comes there says it came in.
+    expect(EventDelta.of(s.campaign.history.at(-1)!).installed).toEqual([expect.stringMatching(new RegExp(`${story}$`))]);
+    await t.play(...ways.slice(1));
     expect(s.campaign.world.one('at', 'party')).toBe(`region__${home}`);
     // Painted out of doors, by a painting its sky does not deny; and on the map as itself.
     const screen = ScreenModel.build(s.campaign);
@@ -66,7 +70,13 @@ class Wild {
     // Asked by name, of the life there and of what is the matter.
     const who = s.campaign.module.entities.find(e => e.id === `region__${keeper}`)!.name.split(',')[0]!;
     await t.play(`Talk to ${who}`, `Ask ${who} about ${life}`);
-    await t.play(...play.acts.map(a => a.replace('{who}', who)));
+    const [ask, ...acts] = play.acts.map(a => a.replace('{who}', who));
+    await t.play(ask!);
+    // Walked away from, it is an aim of theirs, as a written one is (OR-10481), and there to come back to.
+    GeneratedWorld.put(s, RegionTracts.id(cell));
+    await t.play('Wait a while');
+    expect(ScreenModel.build(s.campaign).aims?.map(a => a.text).join(' ')).toMatch(play.left);
+    await t.play(...ways, ...acts);
     expect(`${t.latest} ${t.seen()}`).toMatch(play.after);
   }
   // kite, or thorn where a cache is wanted: jade's assembled country no longer draws one (7 November), nor kite's

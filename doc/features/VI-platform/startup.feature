@@ -487,6 +487,8 @@ Feature: Start-up and loading
       country restored settled registers as projected the kits' actors, never projected before it was kept, so a
       narrower re-reading leaves their facts unwritten (tried: 3,100 facts fewer); first the country's projection kept
       as it stands at its keeping
+    Note: the drawn stories (28 Dec, gaps-1228; OR-10481): none is installed at the start now, each coming in by the
+      command that comes to it. The start's fall is within the noise of six countries timed here, so it is CI's to say
     Note: lazy activation's third batch (19 Dec, lazy2-1219; design-lazy-activation.md): a kit placement's tellers wait
       apart from its body (Placement.tellers, a word LazyUnit; the raiders' two, 14 and 19 hexes, held and taken up at
       s5 and s4), and a placement held back contributes nothing (LazyProof.contributed, test/lazy-placements). The

@@ -1794,6 +1794,12 @@ Source: asks/2026-12-28-best-judgment.md. Supersedes: DR-243. Capability: VI-pla
 "I would r5's scope is closing the longstanding maturity gaps that have been hindering expressivity and higher levels of creative development". A gap is r5's if it stops an author, or makes them write TypeScript to say a thing; seven are named in r5.md, each with its row and the reading that closes it. The builder's calls on it: a thing brought into the world in play, the drawn picayune, the second chain and a role that binds a condition come forward from gamma; beats, shapes, sagas, the kernel's new forms, the packages' move and the fight as a protocol stay out. The trade-off: r5 is longer than its week, and the demo's feel waits on it, except where play finds a break in trust.
 Source: asks/2026-12-28-r5-scope.md. Supersedes: DR-359's twelfth. Capability: VI-platform/layers.feature. Rows: OR-10374, OR-10480, OR-10481, OR-10482, OR-10483, OR-8707, OR-10450, OR-9547, OR-7850.
 
+### DR-361 · A story the world draws begins by what happens · 2026-12-28 · active
+
+A staging may say when it comes into the world (`Stage … at … when …`), and one the world draws does. The builder's call, under DR-359. The trade: the start pays for none of the drawn stories, so the library may grow; the turn that brings one in pays its join (about 150 ms, once), and until then nothing of it can be heard of from afar. A story others speak of before the company comes is staged from the start, or begins by the hearing. Taken back by leaving the `when` out.
+
+Source: the builder, under asks/2026-12-28-best-judgment.md. Capability: VI-platform/layers.feature. Rows: OR-10481, OR-7850.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

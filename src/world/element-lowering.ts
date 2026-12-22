@@ -7,7 +7,7 @@ import { HoledKyr, type HoledField } from './holed-kyr';
 interface Fielded { id: string; name: string; space: { parent: string; grid: [Numeral, Numeral] };
   sides: [string, string]; minutes: Numeral; place: string; aspect: string; text: string; role: string; raceId: string;
   backgroundId: string; manner?: { text: string }[]; speaker: string; report: string; title: string; of: string;
-  at: string; bindings: Record<string, string> }
+  at: string; when?: object; bindings: Record<string, string> }
 
 // The one place an element's declarations meet the language: its author's Kyr read into them (read), and each made
 // into the field of today's Module that the parser makes of the same Kyr (field), which a country's files carry as a
@@ -58,8 +58,8 @@ export class ElementLowering {
         report: d.says, once: true, parameters: [{ name: 'actor', type: 'group' }, { name: 'site', type: 'place' }],
         requires: { kind: 'and', left: TemplatedPredicates.topic(d.of, false, ModuleParser.predicate),
           right: { kind: 'boolean', value: true } }, success: [], failure: [], cost: 1, time: 0 }];
-      case 'staging': return ['stage', { id: d.id, title: d.title, of: d.situation, at: d.at, bindings: d.roles,
-        given: {} }];
+      case 'staging': return ['stage', { id: d.id, title: d.title, of: d.situation, at: d.at,
+        ...d.when ? { when: d.when } : {}, bindings: d.roles, given: {} }];
     }
   }
   // The declaration a field is, by its own words; what it does not say is found out by lowering it again (read).
@@ -73,7 +73,8 @@ export class ElementLowering {
       case 'person': return { is: 'person', id, name, at: v.place, role: v.role, folk: v.raceId,
         background: v.backgroundId, pronouns, manner };
       case 'action': return { is: 'answer', id, of: v.speaker, asked: name, says: v.report };
-      case 'stage': return { is: 'staging', id, title: v.title, situation: v.of, at: v.at, roles: v.bindings };
+      case 'stage': return { is: 'staging', id, title: v.title, situation: v.of, at: v.at,
+        ...v.when ? { when: v.when } : {}, roles: v.bindings };
       default: return undefined;
     }
   }

@@ -1,6 +1,6 @@
 import type { BundleRequest, BundleManifest } from './module-bundle';
 import type { BundleSource } from './bundle-source';
-import { StagingRoles, type Module, type SituationRoles, type SourceFile, type StagingSpec } from 'kyr-lang';
+import { StagingRoles, Stagings, type Module, type SituationRoles, type SourceFile, type StagingSpec } from 'kyr-lang';
 
 // A staging read with the manifest of the situation it stages, and where that manifest is.
 export interface Staged { spec: StagingSpec; path: string; manifest: BundleManifest }
@@ -72,7 +72,10 @@ export class StagedSituations {
         .map(role => [role, `${request.id}.${this.export(spec, role)}`])),
       ...Object.keys(spec.given).length ? { context: { ...spec.given } } : {},
       randomIdentity: `${request.randomIdentity ?? request.id}/${spec.id}`, stagedBy: request.stagedBy ?? request.id,
-      ...request.chapter ? { chapter: true } : {}, ...request.begun !== undefined ? { begun: request.begun } : {} }));
+      ...request.chapter ? { chapter: true } : {},
+      // One that waits for something to happen begins then: its time counts from when it comes.
+      ...spec.when ? { awaits: `${request.id}__${Stagings.begins(spec)}` }
+        : request.begun !== undefined ? { begun: request.begun } : {} }));
   }
   // Its installation's id, as a scenario's modules are named (letters and figures only): the module's and the
   // staging's, run together (eelbell's bell_night, eelbellbellnight).

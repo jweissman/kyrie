@@ -2,7 +2,7 @@ Module tolldish "The toll-dish" {
   Entity party: group "You".
   Place home "the house" is room.
   Entity keeper: group "the keeper".
-  Relation rimFound(entity). Relation rimCut(entity). Relation dishPraised(entity).
+  Relation rimFound(entity). Relation rimCut(entity). Relation dishPraised(entity). Relation dishLeft(entity).
   Entity dish_told: fact "{keeper} keeps one dish from every sack ground. The farms say it is too much.".
   Observe idle at home as feature when not rimCut(keeper) and not dishPraised(keeper) "The wheel stands still, and grass has come up in the yard.".
   Observe turning at home as feature when rimCut(keeper) "The wheel turns, and a cart has come into the yard.".
@@ -25,11 +25,14 @@ Module tolldish "The toll-dish" {
     Says "'I knew it,' says {keeper}, and counts four coins into your hand. 'Let them grind elsewhere.'".
     On discuss { Assert dishPraised(keeper). Increase quantity(actor, gold) by 4. }
   }
+  // Walked away from once told of it, it stands as they left it, theirs to come back to.
+  Rule dish_left when knows(party, dish_told) and not at(party, home) and not rimCut(keeper) and not dishPraised(keeper) and not dishLeft(keeper) { Assert dishLeft(keeper). }
   Situation dish "The toll-dish" at home {
     Incident rim "the second rim" of keeper resolved when rimFound(keeper).
     Core word "word about the dish" of keeper after rim resolved when rimCut(keeper) or dishPraised(keeper).
     Turn "the rim is found" when rimFound(keeper).
-    Done when rimCut(keeper) or dishPraised(keeper).
+    Done when rimCut(keeper) or dishPraised(keeper) or dishLeft(keeper).
+    Left "{keeper}'s wheel still stands idle." toward home.
   }
   Goal false.
 }

@@ -513,7 +513,8 @@ component's "next" above belongs to one of them.**
   element kinds, generic growth. Proved by the first generative chain across seeds, nothing else moving.
 - **C. The undertaking and the story layer** (the undertaking r5's, the rest gamma's): one runtime object lifted from the
   semantic records, then beats, shapes and sagas.
-  - Proved by the oubliette as an undertaking, then one frame story.
+  - Proved by the oubliette as an undertaking, then one frame story. The first is met, and by the same object a story
+    the world draws, begun in play (OR-10480, OR-10481; 28 December); the frame story is not begun.
   - Unlocks the woven adventures dissolved, institutions and foes with intent, and the standing commitments the owner
     called the most important investment (9 December).
 - **D. The kernel's expressivity** (gamma): transitions, overlays, inference, participant sets, lineage, the place

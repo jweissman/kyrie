@@ -3,7 +3,7 @@ Module lentlamp "The lamp the water took" {
   Place home "the house" is room.
   Place water "the water" is room.
   Entity keeper: group "the keeper".
-  Relation lampFound(entity). Relation lampHung(entity).
+  Relation lampFound(entity). Relation lampHung(entity). Relation lampLeft(entity).
   Entity ring_seen: fact "Over the door of {home} hangs an empty iron ring, polished.".
   Entity lamp_lent: fact "The lamp from {keeper}'s ring was lost off {water} on the night of a squall.".
   Observe ring at home as feature when not lampHung(keeper) "Over the door hangs an iron ring as wide as a dinner plate, with nothing in it. It has been polished." teaches ring_seen.
@@ -21,13 +21,16 @@ Module lentlamp "The lamp the water took" {
   Action hang "Hang the lamp in the ring over the door" at home before keeper {
     Requires lampFound(keeper) and not lampHung(keeper).
     On success { Assert lampHung(keeper). Increase quantity(actor, gold) by 3. }
-    Result "The ring takes the lamp as a hand takes a hand. {keeper} lights it, stands under it a while, then presses three coins on you.".
+    Result "{keeper} lights it, stands under it a while, then presses three coins on you.".
   }
+  // Walked away from once told of it, it stands as they left it, theirs to come back to.
+  Rule lamp_left when knows(party, lamp_lent) and not at(party, home) and not at(party, water) and not lampHung(keeper) and not lampLeft(keeper) { Assert lampLeft(keeper). }
   Situation lent "The lamp the water took" at home {
     Incident lamp "the lamp under the water" of keeper resolved when lampFound(keeper).
     Core ring "the empty ring" of keeper after lamp resolved when lampHung(keeper).
     Turn "the lamp comes up" when lampFound(keeper).
-    Done when lampHung(keeper).
+    Done when lampHung(keeper) or lampLeft(keeper).
+    Left "The ring over {keeper}'s door still hangs empty." toward home.
   }
   Goal false.
 }

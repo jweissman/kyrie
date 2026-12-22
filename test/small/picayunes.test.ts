@@ -1,15 +1,18 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
+import { Processes } from '../../src/process';
 
 // The small stories a generated element may have (data/generation/wild/chains.kyrt; OR-10375), each staged in a tiny
 // world on somebody by some water and played to its end, where it is found: what was done is there to see after.
 class Picayune {
   static start(situation: string, roles = 'keeper bound to fisher. water bound to shore.'): Promise<Tiny> {
-    return Tiny.start(`Place shore "the lakeside" is room at 0, 0 outdoors.
-  Place hut "the hut" is room at 1, 0 outdoors.
+    return Tiny.start(`Place shore "the lakeside" is room at 1, 0 outdoors.
+  Place hut "the hut" is room at 2, 0 outdoors.
   Passage shore_way "the shore path" is path between shore and hut taking 5 minutes.
   Person fisher "Abel" at hut { Role "a fisher". Peaceable. }
   Stage story "a small story" of ${situation} at hut { ${roles} }
+  Place road "the road" is room at 0, 0 outdoors.
+  Passage shore_road "the road" is path between shore and road taking 5 minutes.
   Company party "You" of 1 at hut.`, { horizon: [], seed: 'picayune' });
   }
 }
@@ -68,5 +71,25 @@ describe('a picayune', () => {
     expect(t.journey.latest).toContain('four coins');
     expect(t.journey.seen()).toContain('FULL MEASURE');
     expect(t.journey.offers('Show Abel the second rim')).toBe(false);
+  });
+  // OR-10481: each an undertaking by the same object, with nothing said of it but its walking away.
+  it('is held as an aim when walked away from once told of, and is there to come back to', async () => {
+    const both = 'keeper bound to fisher. water bound to shore.';
+    for (const [of, roles, asked, left, back] of [
+      ['lent-lamp', both, 'Ask Abel about the empty ring', 'The ring over Abel\'s door still hangs empty.', undefined],
+      ['cats-bell', both, 'Ask Abel about the cat', 'Abel\'s old cat still goes without its bell.', undefined],
+      ['crossed-lines', both, 'Ask Abel about the fishing', 'Abel still waits for word of the fishing lines.', undefined],
+      ['toll-dish', 'keeper bound to fisher.', 'Ask Abel why the yard is empty', 'Abel\'s wheel still stands idle.',
+        'Look over the toll-dish']] as const) {
+      const t = await Picayune.start(of, roles), aims = () => t.screen.aims?.map(a => a.text) ?? [];
+      await t.play('To the lakeside', 'To the road');
+      expect([of, aims()]).toEqual([of, []]);
+      await t.play('To the lakeside', 'To the hut', 'Talk to Abel', asked, 'To the lakeside', 'To the road');
+      expect([of, aims()]).toEqual([of, [left]]);
+      await t.session.command({ key: `follow:${t.screen.aims![0]!.id}` });
+      await t.play('To the lakeside');
+      if (back) { await t.play('To the hut', back); } else { expect(t.gold.length).toBeGreaterThan(0); }
+      expect([of, Processes.situations(t.campaign)[0]!.phase]).toEqual([of, 'left']);
+    }
   });
 });
