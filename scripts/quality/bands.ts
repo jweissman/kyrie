@@ -78,7 +78,8 @@ export class QualityBands {
     move: 'The company departed and arrived, the warm world (µs)',
     commitment: 'A thousand journey commitments in one transaction (µs each)',
     breaches: 'Continuity census breaches', ci: 'Main CI on a push (minutes)',
-    text: 'Generated declarations handed the bundle as Kyr text, a world\'s start on s0' } as const;
+    text: 'Generated declarations handed the bundle as Kyr text, a world\'s start on s0',
+    staged: 'Library situations a country stages at a new life\'s start' } as const;
   // Of the walk's readings, the counts: the four's intents wider than a phone's line (OR-2223), and the readings a
   // still turn asks of the world (OR-8587), which may not rise.
   static readonly counted: ReadonlySet<string> = new Set<string>(['wide', 'readings']);
@@ -88,8 +89,11 @@ export class QualityBands {
   // or kept, which no player's start is (scripts/quality/shipped-parses.ts says why); and the words a first hour reads,
   // which no longer stop a change from adding to it (the owner, 21 December: "I'm not sure the ratchet should prevent
   // us from adding first hour words"): the corpus's budget holds the words (OR-9211: scripts/corpus-words.ts).
-  static readonly reported: ReadonlySet<string> = new Set<string>(['packless', 'packlessFirst', 'words']);
+  static readonly reported: ReadonlySet<string> = new Set<string>(['packless', 'packlessFirst', 'words', 'staged']);
+  // And those held under a cap in place of a baseline: what a country stages (RegionElements.most, OR-10375).
+  static readonly capped: Readonly<Record<string, number>> = { staged: 12 };
   static holds(m: string, value: number | null, base: number | undefined): boolean {
+    if (value !== null && this.capped[m] !== undefined) { return value <= this.capped[m]; }
     if (value === null || base === undefined || this.reported.has(m)) { return true; }
     return value <= this.band(m, base);
   }

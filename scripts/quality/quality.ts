@@ -54,6 +54,8 @@
 //   ci:        main's last successful CI run on a push, wall-clock minutes (from GitHub; skipped without gh)
 //   text:      the generated declarations a world's start on s0 hands the bundle as Kyr text, not values
 //              (scripts/quality/generated-text.ts; the owner's gate for separation, OR-7970), a count to none
+//   staged:    the library situations a country stages at a new life's start, the most of iscoed and s0, under a cap
+//              (scripts/quality/staged-installs.ts; QualityBands.capped)
 // Each is compared with scripts/quality/baseline.json, kept apart for CI and for a local machine (times differ): a
 // count may not rise; a time (or the heap kept) may not pass its baseline by more than its slack (Quality.slack: half
 // again for a median, more for a p95, which one slow turn moves; runners vary).
@@ -76,12 +78,13 @@ import { WordsRead } from './words-read';
 import { ScreenCensus } from './screen-census';
 import { SimplicityCensus } from './simplicity-census';
 import { GeneratedText } from './generated-text';
+import { StagedInstalls } from './staged-installs';
 import { type Fought, FightTimings } from './fight-timings';
 import { type Journeyed, JourneyTimings } from './journey-timings';
 import { QualityBaseline } from './baseline';
 import { Ratchets } from '../ratchet-ledger';
 
-type Measure = 'slice' | Walked | Cased | Fought | Journeyed | Worded | Screened | Held | 'breaches' | 'tabled' | 'told' | 'ci' | 'text'
+type Measure = 'slice' | Walked | Cased | Fought | Journeyed | Worded | Screened | Held | 'breaches' | 'tabled' | 'told' | 'ci' | 'text' | 'staged'
   | 'startRatio' | 'wordsOnly';
 type Worded = 'words' | 'answer';
 type Screened = typeof ScreenCensus.measures[number];
@@ -205,6 +208,7 @@ export class Quality {
     if (read.start && read.fight) { read.startRatio = this.ratio(read.start, read.fight); }
     if (this.want(only, 'ci')) { read.ci = this.ci(); }
     if (this.want(only, 'text')) { read.text = await GeneratedText.read(); }
+    if (this.want(only, 'staged')) { read.staged = await StagedInstalls.read(); }
     return read;
   }
   // The start against a reckoning it does not touch, read in the same job (OR-8672): a runner slower one night moves
@@ -232,7 +236,7 @@ export class Quality {
     for (const [m, r] of Object.entries(read) as [Measure, Reading][]) {
       const ok = this.holds(m, r.value, base[m]);
       if (!ok) { failed++; }
-      rows.push(`| ${this.labels[m]} | ${r.value ?? '—'} | ${base[m] ?? '—'} | ${ok ? 'yes' : '**no**'} | ${r.note} |`);
+      rows.push(`| ${this.labels[m]} | ${r.value ?? '—'} | ${base[m] ?? QualityBands.capped[m] ?? '—'} | ${ok ? 'yes' : '**no**'} | ${r.note} |`);
     }
     return { rows, failed };
   }
