@@ -457,3 +457,16 @@ Feature: Countries and regions
       only when a generator needs more. Which painting a hut takes is the owner's
     Status: open (28 Dec)
     When: M22-beta r5, World
+
+  @OR-10376 @P2 @requirement
+  Scenario: Each settlement's travelling recruit's calling dealt by the settlement's own id
+    Wanted: RegionRecruits.distinct shuffles the terrain's callings and gives the i-th settlement the i-th, so a calling
+      added to the table, or a settlement, moves every country's recruits; dealt by each settlement's id (Draw.deal,
+      as OR-10361 deals the threads, border marks and traffic) one moves only the settlements that take it | OR-10361's
+      landing, 28 December: dealt so on keyed-1228, iscoed's first town's recruit turned from an eel-catcher to a
+      pedlar and moved fifteen of the golden route's replays (iscoed-cold-four, -five, hall-answers, golden-told), so
+      it was held back from that landing
+    How: land alone, with the golden route's replays re-read and re-pinned with their reasons in the same commit, after
+      a green full lane
+    Status: open (28 Dec)
+    When: M22-beta r5, World
