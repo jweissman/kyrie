@@ -83,7 +83,7 @@ export interface BundleManifest {
   // its module where it stands, never parsed (AX-04, generated-ir.md).
   ir?: Record<string, string>;
   // Imports a module goes on without, keeping its own: what the country below says of it, in a world kept from before
-  // it said so.
+  // it said so; or a role its situation has a default for, its own declaration of it (StagingRoles).
   optional?: string[];
   // The ids of the canon (data/imbar) it names: given their declarations from there, and bound to the world's own
   // (see ModuleCanon). A plane named brings its region and threshold; a place, the places it lies within.
@@ -301,7 +301,7 @@ export class ModuleBundle {
       const [owner, exported, extra] = reference?.split('.') ?? [];
       const id = installed?.find(m => m.id === owner)?.exports[exported ?? ''];
       // An entity of its own, or a relation or measure it declares (KX-03), bound to the one another exports.
-      const own = module.entities.some(e => e.id === name) || ModuleExports.vocabulary(name, module) !== undefined;
+      const own = module.entities.some(e => e.id === name) || ModuleExports.word(name, module) !== undefined;
       if (!id || extra || !own) {
         if (manifest.optional?.includes(name)) { continue; }
         throw new Error(`Unresolved module import ${name}: ${reference ?? 'missing'}`);
@@ -440,7 +440,7 @@ export class ModuleBundle {
     const told = made.told;
     // Each act it names bound among its own and the shared rules', or refused where it was written (OR-7968).
     ModuleBundle.sized(composed, options.party); ActionBinding.of(request.id, host, composed, combined);
-    const staged = await StagedSituations.read(composed, source, own);
+    const staged = await StagedSituations.read(composed, source, own, { manifest, rules: combined });
     // What it names of the canon is given it, and bound as the world's own (see ModuleCanon).
     const given = ModuleCanon.give(composed, manifest.canon ?? [], canon, path);
     const bound = given.length ? { ...manifest, globals: [...manifest.globals ?? [], ...given] } : manifest;
@@ -469,7 +469,7 @@ export class ModuleBundle {
     } catch (error) {
       throw Diagnostics.explain(error, own, rules);
     }
-    draft.roles = options.unbound ? [] : RoleRequirements.bind(manifest.roles ?? {}, imports);
+    draft.roles = options.unbound ? [] : RoleRequirements.bind(manifest.roles ?? {}, imports, manifest.optional);
     return ModuleDrafts.finish(draft, { request, manifest, staged });
   }
   // A module's files read: its own, then the shared rules it is read with; and the texts of all, in that order.

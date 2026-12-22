@@ -17,8 +17,15 @@ export class ActionSchemas {
   static labelled(entities: readonly Module['entities'][number][], initial: readonly Module['initial'][number][], into = new Map<string, string>()):
     { labels: Map<string, string>; unresolved: boolean } {
     let unresolved = false;
-    for (const e of entities) { into.set(e.id, e.type === 'group' ? e.name.split(', ')[0]! : e.name); }
-    for (const id of new Set(entities.map(e => e.id))) {
+    const named = new Set<string>();
+    for (const e of entities) {
+      into.set(e.id, e.type === 'group' ? e.name.split(', ')[0]! : e.name); named.add(e.id);
+      // What someone is, for "{calling kin}": not of one known as something else for now, who goes by their name here,
+      // which the page says as they are known (Masked).
+      const calling = e.type === 'group' && !e.roles ? ObservationText.calling(e.name) : undefined;
+      if (calling) { into.set(`calling ${e.id}`, calling); named.add(`calling ${e.id}`); }
+    }
+    for (const id of named) {
       into.set(id, into.get(id)!.replace(/\{([A-Za-z][A-Za-z0-9_-]*)\}/g, (whole, ref: string) => {
         const named = into.get(ref);
         if (named === undefined) { unresolved = true; }
@@ -31,11 +38,14 @@ export class ActionSchemas {
     }
     return { labels: into, unresolved };
   }
-  // A label's pronoun words ("round {their merchant} neck"), by the pronouns of whom they name.
+  // A label's pronoun words ("round {their merchant} neck"), by the pronouns of whom they name, and what they are.
   private static pronouns(name: string, bindings: Record<string, string>, labels: Map<string, string>): string {
     return name.replace(/\{([^{}]+)\}/g, (whole, ref: string) => {
       const p = ObservationText.pronounOf(ref), id = p && (bindings[p.id] ?? p.id);
-      return p ? ObservationText.pronounWord(labels.get(`pronouns ${id}`), p.word) : whole;
+      if (!p) { return whole; }
+      return /^calling$/i.test(p.word)
+        ? ObservationText.capital(p.word, labels.get(`calling ${id}`) ?? labels.get(id!) ?? whole)
+        : ObservationText.pronounWord(labels.get(`pronouns ${id}`), p.word);
     });
   }
   static checkLabels(action: Operator, labels: Map<string, string>) {

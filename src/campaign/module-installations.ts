@@ -193,7 +193,7 @@ export class ModuleInstallations {
       entities, kinds: [...new Set([...(base?.kinds ?? []), ...incoming.kinds])],
       relations: keyed.relations.union(base?.relations ?? [], incoming.relations),
       measures: keyed.measures.union(base?.measures ?? [], incoming.measures),
-      queries: keyed.queries.union(base?.queries ?? [], incoming.queries),
+      queries: keyed.queries.union(base?.queries ?? [], incoming.queries.filter(q => !imports.has(q.name))),
       pursuits: [...(base?.pursuits ?? []), ...(incoming.pursuits ?? [])],
       rules: keyed.rules.union(base?.rules ?? [], incoming.rules ?? []),
       observations: ModuleExtension.superseding(base?.observations ?? [], incoming.observations ?? []),

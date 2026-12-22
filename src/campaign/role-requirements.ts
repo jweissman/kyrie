@@ -5,8 +5,10 @@ import { ModuleExports } from './module-exports';
 export interface RoleContract { type: string; conditions?: string[] }
 export interface BoundRole { role: string; entity: string; type: string; conditions: Predicate[] }
 export class RoleRequirements {
-  static bind(roles: Record<string, RoleContract>, imports: Record<string, string>): BoundRole[] {
-    return Object.entries(roles).map(([role, spec]) => {
+  // optional: the roles left unbound that keep the module's own declaration of them, and so are bound to nothing.
+  static bind(roles: Record<string, RoleContract>, imports: Record<string, string>,
+    optional: readonly string[] = []): BoundRole[] {
+    return Object.entries(roles).filter(([role]) => imports[role] || !optional.includes(role)).map(([role, spec]) => {
       if (!imports[role] || typeof spec.type !== 'string') { throw new Error(`Unbound required role ${role}`); }
       return { role, entity: imports[role]!, type: spec.type,
         conditions: (spec.conditions ?? []).map(text => this.predicate(ModuleParser.predicate(text), imports)) };
@@ -28,8 +30,10 @@ export class RoleRequirements {
   static validate(roles: BoundRole[], module: Module, world: World,
     entity: (id: string) => Module['entities'][number] | undefined) {
     for (const role of roles) {
-      // A relation or a measure bound as a role (a staging's settled: StagedSituations) is the module's vocabulary.
-      const word = ['relation', 'measure'].includes(role.type) && ModuleExports.vocabulary(role.entity, module) === role.type;
+      // A relation, a measure or a query bound as a role (a staging's settled: StagedSituations) is the module's
+      // vocabulary.
+      const word = ['relation', 'measure', 'query'].includes(role.type)
+        && ModuleExports.word(role.entity, module) === role.type;
       if (!word && entity(role.entity)?.type !== role.type) {
         throw new Error(`Role ${role.role} requires ${role.type}: ${role.entity}`);
       }

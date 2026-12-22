@@ -78,6 +78,11 @@ export class ModuleExports {
     return module.relations.some(r => r.name === name) ? 'relation'
       : module.measures.some(m => m.name === name) ? 'measure' : undefined;
   }
+  // Those, or a query: what a staging binds a role to (StagedSituations), though no manifest exports one.
+  static word(name: string, module: Pick<Module, 'relations' | 'measures' | 'queries'>):
+    'relation' | 'measure' | 'query' | undefined {
+    return this.vocabulary(name, module) ?? (module.queries.some(q => q.name === name) ? 'query' : undefined);
+  }
   // A role declared that its entity cannot play, said with the module, the export and the entity.
   static admits(role: ExportRole, type: string): boolean { return this.types[role].includes(type); }
   static check(module: string, readings: ExportReading[]): void {

@@ -2121,6 +2121,7 @@
     "test/small/spiders-mother.test.ts": 1058,
     "test/small/spoken-deed.test.ts": 644,
     "test/small/srd-condition-manifest.test.ts": 442,
+    "test/small/staged-roles.test.ts": 2400,
     "test/small/stagings.test.ts": 3264,
     "test/small/stale-offer.test.ts": 640,
     "test/small/stand-witness.test.ts": 2590,

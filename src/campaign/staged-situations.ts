@@ -16,15 +16,19 @@ export interface Staged { spec: StagingSpec; path: string; manifest: BundleManif
 export class StagedSituations {
   // Where a situation of the library is: data/situations/<id>/module.json.
   static path(id: string): string { return `data/situations/${id}/module.json`; }
-  // Each of a module's stagings with its situation's manifest; a situation not in the library is said at its line.
-  static async read(module: Module, source: BundleSource, files: SourceFile[]): Promise<Staged[]> {
+  // Each of a module's stagings with its situation's manifest; a situation not in the library is said at its line. And
+  // the module's own roles first, each checked at the line that declares it (StagingRoles.misdeclared).
+  static async read(module: Module, source: BundleSource, files: SourceFile[],
+    own: { manifest: BundleManifest; rules: Module }): Promise<Staged[]> {
+    const found = StagingRoles.misdeclared(module, this.roles(own.manifest), own.rules);
+    if (found) { throw new Error(this.at(files, `(?:Relation|Measure|Query)\\s+${found.role}`, found.wrong)); }
     const staged: Staged[] = [];
     for (const spec of module.stagings ?? []) {
       const path = source.resolve(this.path(spec.of));
       let text: string;
       try { text = await source.read(path); } catch {
-        throw new Error(this.at(files, spec, `Stage ${spec.id} stages ${spec.of}, which is no situation of the library `
-          + `(${this.path(spec.of)})`));
+        throw new Error(this.at(files, `Stage\\s+${spec.id}`, `Stage ${spec.id} stages ${spec.of}, which is no situation `
+          + `of the library (${this.path(spec.of)})`));
       }
       staged.push({ spec, path, manifest: JSON.parse(text) as BundleManifest });
     }
@@ -40,7 +44,7 @@ export class StagedSituations {
   static check(staged: Staged[], module: Module, files: SourceFile[]) {
     for (const { spec, manifest } of staged) {
       const wrong = StagingRoles.wrong(module, spec, this.roles(manifest));
-      if (wrong) { throw new Error(this.at(files, spec, wrong)); }
+      if (wrong) { throw new Error(this.at(files, `Stage\\s+${spec.id}`, wrong)); }
     }
   }
   // What a situation asks of a staging, read from its manifest.
@@ -49,7 +53,7 @@ export class StagedSituations {
     return { imports: manifest.imports ?? [],
       drawn: [...Object.keys(manifest.generation?.context ?? {}), ...manifest.generation?.given ?? []],
       types: Object.fromEntries(Object.entries(manifest.roles ?? {}).map(([role, r]) => [role, r.type])),
-      ...at ? { at } : {} };
+      ...manifest.optional ? { optional: manifest.optional } : {}, ...at ? { at } : {} };
   }
   private static bindings(spec: StagingSpec, manifest: BundleManifest): Record<string, string> {
     return StagingRoles.bindings(spec, this.roles(manifest));
@@ -75,9 +79,9 @@ export class StagedSituations {
   static install(module: string, staging: string): string {
     return `${module}${staging}`.replace(/[^A-Za-z0-9]/g, '');
   }
-  // A message said at the staging's line, in the file that holds it.
-  private static at(files: SourceFile[], spec: StagingSpec, message: string): string {
-    const pattern = new RegExp(`\\bStage\\s+${spec.id}\\b`);
+  // A message said at the line of what it is of (a staging, a role declared), in the file that holds it.
+  private static at(files: SourceFile[], declared: string, message: string): string {
+    const pattern = new RegExp(`\\b${declared}\\b`);
     for (const f of files) {
       const i = f.text.search(pattern);
       if (i >= 0) { return `${this.short(f.path)}:${f.text.slice(0, i).split('\n').length}: ${message}`; }

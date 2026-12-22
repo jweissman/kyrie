@@ -5,7 +5,7 @@ import { Spatial, ObservationText, type Call, type Change, type Module, type Ope
 import { ModuleKinds } from '../rules/module-kinds';
 import type { BoundRole } from './role-requirements';
 import type { CampaignDefinition, CampaignInstance, InstalledModule } from './definition';
-import type { ExportRole } from './module-exports';
+import { ModuleExports, type ExportRole } from './module-exports';
 
 export interface ModuleDraft {
   id: string; seed: string; instance: CampaignInstance; imports: string[]; exports: Record<string, string>;
@@ -251,10 +251,9 @@ export class ModuleNamespace {
       entities: this.entities, functions: this.functions,
       shared: r.lowered.rules.filter(id => this.rules.rules?.some(s => s.id === id)) });
   }
-  // A relation or measure exported by its name (KX-03), as installed; a query is not exported.
+  // A relation or measure exported by its name (KX-03), as installed, or a query a staging binds a role to.
   private vocabulary(local: string): string | undefined {
-    const own = [...this.instance.module.relations, ...this.instance.module.measures].some(f => f.name === local);
-    return own ? this.functions[local] : undefined;
+    return ModuleExports.word(local, this.instance.module) ? this.functions[local] : undefined;
   }
   // An entity under its installation's names: its id, its kind, what its name and alias name, where it lies.
   // What a rule says, its again and its lines in turn after that (QTC-A35), in the installation's words.
