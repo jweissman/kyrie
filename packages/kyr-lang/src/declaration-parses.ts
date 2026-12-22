@@ -79,15 +79,15 @@ export class DeclarationParses {
       (i, run) => this.at(text, split.chunks[i]!.at, run)));
     } catch { return undefined; }
   }
-  // A Situation, a Stage, a macro's use and a Riddle keep where each was written as its declaration's start
-  // (SemanticRecords.span): split, that is where its part begins in the whole text, not in the text the part was read
-  // in (a world's region, which holds every first town's trouble, is read split; parsed whole for it, the start would
-  // lose what AX-04 won; an adventure's Ash's count, split, had said the line it stood at in its part; the old woods'
-  // rite, split, line 3 of its part where whole it was line 115 of the region).
+  // A Situation, a Stage, a macro's use, an Inference and a Riddle keep where each was written as its declaration's
+  // start (SemanticRecords.span): split, that is where its part begins in the whole text, not in the text the part
+  // was read in (a world's region, which holds every first town's trouble, is read split; parsed whole for it, the
+  // start would lose what AX-04 won; an adventure's Ash's count, split, had said the line it stood at in its part;
+  // the old woods' rite, split, line 3 of its part where whole it was line 115 of the region).
   private static placedAt(field: Field, text: string, start: number): Field {
     type Spanned = { span?: { line: number; column: number } };
     const f = field as { field?: string; value?: Spanned & { spec?: Spanned } };
-    const held = ['situation', 'stage', 'use'].includes(f.field ?? '') ? f.value
+    const held = ['situation', 'stage', 'use', 'inference'].includes(f.field ?? '') ? f.value
       : f.field === 'riddle' ? f.value?.spec : undefined;
     if (!held?.span) { return field; }
     const before = text.slice(0, start).split('\n');

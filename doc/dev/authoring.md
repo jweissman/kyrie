@@ -353,6 +353,10 @@ topics alone and their leave-taking. Long answers are said three things a turn, 
   payoff by itself: give the fact a reader (another question, a route, an inference, an act it opens). The consequence
   census counts what a topic opens, not its own recall ([data/README.md](../../data/README.md), "Conversations that
   move something").
+- **What is put together.** `Inference meant from tea, trunk and hands "Put the tea, the trunk and the hands together"
+  says "…".` gives the player the act of drawing a conclusion: offered once every fact it rests on is known, wherever
+  they are, and never again (`when …` asks more; `{ … }` in place of the full stop does more). Use it where drawing it is
+  a pleasure; a thing plain the moment it is seen stays a rule that `teaches`. `quittance/q_wake.kyr` has one.
 - **Questions.** A topic put `once` is a question; topics `answering` it are its answers, offered under "Your answer".
   A question whose condition is `addressed(nell, actor)` is put by the person when greeted. An action with their
   `Speaker` that `Requires asks(nell, actor)` is an answer that may not come off (manual §5).

@@ -103,7 +103,10 @@ Module quittance_wake_specs "Mr Teague wake" {
   Spec insight_tea_trunk_hands "insight: the tea, the trunk and the hands say the lodger, put to the adjuster it pays her" seed c from wake_start {
     Play "=day 2 11:30", ">quittance__teague_front", "Ask Miss Harbottle what she did", "Ask Miss Harbottle about the trunk", ">quittance__wk_kitchen".
     Expect knows(party, wk_tea).
+    Expect not knows(party, wk_meant).
+    Play "Put the tea, the trunk and the hands together".
     Expect knows(party, wk_meant).
+    Expect no choice "Put the tea, the trunk and the hands together".
     Play ">quittance__teague_front", "Put it to Mr Fettiplace that Mr Teague meant the lodger".
     Expect wk_heardL(party).
     Play "Ask Mr Fettiplace to write his report now".

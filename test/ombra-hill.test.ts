@@ -119,7 +119,8 @@ describe('the Last Servant', () => {
     const o = await start();
     await o.play(...dust, 'Ask whether there is any family', 'Ask Gaspar whether Miss Orla left anything', '=day 1 20:30',
       '>ombra__lisbet_room', 'Knock, bare');
-    expect(o.knows('hl_thimble')).toBe(true);
+    expect([o.knows('hl_thimble'), o.knows('hl_heir')]).toEqual([true, false]);
+    await o.play('Think over the two silver thimbles');
     expect(o.knows('hl_heir')).toBe(true);
     await o.play('Put the key to Orla');
     expect(o.holds('hl_lisbet_told', 'party')).toBe(true);

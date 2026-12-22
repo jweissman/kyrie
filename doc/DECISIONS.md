@@ -1800,6 +1800,12 @@ A staging may say when it comes into the world (`Stage … at … when …`), an
 
 Source: the builder, under asks/2026-12-28-best-judgment.md. Capability: VI-platform/layers.feature. Rows: OR-10481, OR-7850.
 
+### DR-362 · Putting together what is known is the player's act · 2026-12-28 · active
+
+A conclusion worth the pleasure of drawing is an act (`Inference … from … says …`), offered once all it rests on is known and never again; a thing plain on sight stays a rule that teaches. The builder's call, under DR-359. The trade: the row tells an attentive player that there is something to be concluded, and one who passes it by goes without; three deductions that had made themselves (the wake's lodger, the two who write, the Palazzo's heir) are so now. Taken back, each, by its rule.
+
+Source: the owner's playtest of 25 November (OR-424); the builder, under asks/2026-12-28-best-judgment.md. Capability: I-play/talk-focus.feature. Rows: OR-424.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

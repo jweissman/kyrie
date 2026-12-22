@@ -17,6 +17,7 @@ import { Milestones } from './milestones';
 import { AdventureSpecs } from './adventure-specs';
 import { MacroUses } from './macro-uses';
 import { Riddles, type RiddleSpec } from './riddles';
+import { Inferences, type InferenceSpec } from './inferences';
 
 type Field = { field: string; value: unknown };
 type During = { when: Predicate; fields: Field[] };
@@ -107,6 +108,8 @@ export class ModuleDeclarations {
       case 'event': WorldConstructs.event(context, module, value as EventSpec); break;
       case 'during': for (const f of ModuleDeclarations.during(value as During)) { this.declare(context, module, f, into); } break;
       case 'riddle': Riddles.declare(module, (value as { spec: RiddleSpec }).spec,
+        f => this.declare(context, module, f, into)); break;
+      case 'inference': Inferences.declare(module, value as InferenceSpec,
         f => this.declare(context, module, f, into)); break;
       case 'use': MacroUses.declare(context, module, value as never, f => this.declare(context, module, f, into)); break;
       case 'objective': (module.objectives ??= []).push(value as NonNullable<Module['objectives']>[number]); break;

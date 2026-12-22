@@ -136,31 +136,19 @@ describe('Gamma unusual situations', () => {
       Discovery tide "That clay appeared at the lower quay only on the two low tides.".
       Discovery route "The jars were carried by the old drain, which opens behind the lower quay.".
       Initially Assert knows(party, clay). Initially Assert knows(party, tide).
-      Relation reflecting(group). Relation deduced(group).
-      Action gather_thoughts(actor: group, site: place) "Gather your thoughts over the two accounts" {
-        Requires able(actor) and at(actor, site) and knows(actor, clay) and knows(actor, tide)
-          and not knows(actor, route) and not reflecting(actor).
-        Time 1.
-        On success { Assert reflecting(actor). }
-        Result "You stop looking for another mark and put the two you have beside one another.".
-      }
-      Rule thoughts_deduce when reflecting(party) and knows(party, clay) and knows(party, tide)
-          and not knows(party, route)
-          says "Green clay at the quay, twice at the low tide: the jars came through the old drain." teaches route {
-        Assert deduced(party).
-      }
+      Inference route from clay and tide "Gather your thoughts over the two accounts"
+        says "Green clay at the quay, twice at the low tide: the jars came through the old drain.".
       Action ask_drain(actor: group) "Ask which cellar joins the old drain" {
         Requires company(actor) and knows(actor, route) and not drainAsked(actor).
         On success { Assert drainAsked(actor). }
       }
       Relation drainAsked(group).
       Goal false.`);
-    const action = t.campaign.offered().find(option => option.id.startsWith('t__gather_thoughts('))!;
+    const action = t.campaign.offered().find(option => option.id.startsWith('t__route_drawn('))!;
     expect(Outcome.taught(t.campaign.module, t.campaign.world, action, 'party')).toEqual(['t__route']);
     expect(t.journey.choices().some(choice => choice.command.startsWith('t__ask_drain('))).toBe(false);
     await t.perform(action.id);
     expect(t.world.test(call('knows', 'party', 't__route'))).toBe(true);
-    expect(t.world.test(call('t__deduced', 'party'))).toBe(true);
     expect(t.journey.choices().map(choice => choice.command)).toContain('t__ask_drain');
     await t.play('Ask which cellar joins the old drain');
   });

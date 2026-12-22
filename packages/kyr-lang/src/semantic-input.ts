@@ -6,6 +6,7 @@ import { Promises, type PromiseSpec } from './promises';
 import { Stagings, type StagingSpec } from './stagings';
 import { Situations, type SituationSpec } from './situations';
 import { Riddles, type RiddleSpec } from './riddles';
+import { Inferences, type InferenceSpec } from './inferences';
 import { MacroUses, type ExpansionSource } from './macro-uses';
 import { ModuleParser } from './module-parser';
 
@@ -15,7 +16,7 @@ import { ModuleParser } from './module-parser';
 export type SemanticInput = { kind: 'route'; spec: RouteSpec } | { kind: 'occasion'; spec: OccasionSpec }
   | { kind: 'promise'; spec: PromiseSpec } | { kind: 'staging'; spec: StagingSpec }
   | { kind: 'situation'; spec: SituationSpec } | { kind: 'riddle'; spec: Omit<RiddleSpec, 'transitions'> }
-  | { kind: 'expansion'; spec: ExpansionSource };
+  | { kind: 'inference'; spec: InferenceSpec } | { kind: 'expansion'; spec: ExpansionSource };
 
 export class SemanticInputs {
   static read(input: SemanticInput, module = 'source'): SemanticRecord {
@@ -29,6 +30,7 @@ export class SemanticInputs {
       case 'staging': Stagings.lower(m, input.spec); break;
       case 'situation': Situations.lower(m, input.spec); break;
       case 'expansion': MacroUses.record(m, input.spec); break;
+      case 'inference': Inferences.record(m, input.spec); break;
       case 'riddle': {
         const transitions = Riddles.acts(input.spec, module, ModuleParser).map(a => a.transition);
         Riddles.record(m, { ...input.spec, transitions });

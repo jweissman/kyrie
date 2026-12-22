@@ -4,7 +4,7 @@
 // it on KyrCore, whose names, literals, Deem slots and typed parameters it reads with; KyrQuick follows it.
 Kyr <: KyrEffect {
   Module = "Module" ident string "{" Declaration* "}"
-  Declaration = Kind | LocalKind | LocalSpecies | LocalPeople | LocalCalling | Relation | Measure | Query | Verb | Entity | Initial | Goal | Settle | Action | Budget | Description | Observation | WorldRule | Pursuit | Route | Information | Person | Topic | Place | Exit | Passage | Thing | Event | Objective | Ending | Chapter | Promise | Occasion | Riddle | Situation | Stage | Use | During | Milestone | Company | ItemDecl | HazardDecl | Spec | Opening
+  Declaration = Kind | LocalKind | LocalSpecies | LocalPeople | LocalCalling | Relation | Measure | Query | Verb | Entity | Initial | Goal | Settle | Action | Budget | Description | Observation | WorldRule | Pursuit | Route | Information | Person | Topic | Place | Exit | Passage | Thing | Event | Objective | Ending | Chapter | Promise | Occasion | Riddle | Inference | Situation | Stage | Use | During | Milestone | Company | ItemDecl | HazardDecl | Spec | Opening
   Place = "Place" ident string "is" ident PlaceParent? PlaceGrid? PlaceShelter? PlaceDepth? PlaceAlias? "."
   PlaceShelter = "outdoors" | "indoors" | "underground" | "elsewhere"
   PlaceDepth = integer "down"
@@ -179,6 +179,14 @@ Kyr <: KyrEffect {
   MatterUntil = MatterCondition? "."
   MatterCondition = "until" Predicate
   OccasionCloses = "Closes" string "."
+  // What is put together out of what is known already (see Inferences): the facts it rests on, the act that draws it.
+  Inference = "Inference" ident InferenceBody
+  InferenceBody = InferenceFrom string InferenceWhen? InferenceSays
+  InferenceFrom = "from" NonemptyListOf<ident, ","> "and" ident
+  InferenceWhen = "when" Predicate
+  InferenceSays = "says" string InferenceThen
+  InferenceThen = "." -- plain
+    | "{" Consequence* "}" -- does
   // A riddle put by someone, its answers, one right; its own states the riddle's (see Riddles).
   Riddle = "Riddle" RiddleHead "{" RiddleBody
   RiddleHead = ident RiddleWho string RiddleWhen

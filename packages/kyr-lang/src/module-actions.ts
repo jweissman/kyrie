@@ -10,13 +10,14 @@ import { ObjectParser } from './object-parser';
 import { PersonParser } from './person-parser';
 import { Routes } from './routes';
 import { Riddles } from './riddles';
+import { Inferences } from './inferences';
 import { StatementParser } from './statement-parser';
 
 // The module grammar's actions, read when its semantics are first made, not as the parser loads: each names a parser
 // that imports the module parser, so read at load it could be half-made (OR-542). The module parser is handed in.
 export class ModuleActions {
   static of(M: typeof ModuleParser): ohm.ActionDict<unknown> {
-    return { ...this.first(M), ...this.rest(M), ...Riddles.actions(M) };
+    return { ...this.first(M), ...this.rest(M), ...Riddles.actions(M), ...Inferences.actions(M) };
   }
   private static first(M: typeof ModuleParser): ohm.ActionDict<unknown> {
     return {

@@ -144,14 +144,16 @@ Feature: Conversation held to its focus
     When: M22-beta, Game
 
   @OR-424 @P2 @requirement
-  Scenario: Reflection: a bounded act (gathering one's thoughts, study, a long rest) by which evidence the…
-    Wanted: Reflection: a bounded act (gathering one's thoughts, study, a long rest) by which evidence the character
-      holds joins into an insight, a hypothesis or a connection, and a way for other self-directed acts; not every
-      inference needs it, and it is never an endlessly repeatable clue button (the owner and a cold play, 25
-      November). For beta: one combination of evidence producing one insight by reflection, the Atlas showing the
-      knowledge opportunity before and after, truthful across headless walks and the page | the owner's playtest and a
-      cold play, 25 Nov
-    Status: open (25 Nov)
+  Scenario: Reflection: what the company knows is put together by an act of its own
+    Spec: test/small/inference.test.ts
+    In: an inference, drawn from what is known
+    Test: is offered once both facts are had, drawn as knowledge, teaches in the one command, and is not offered again
+    Wanted: Reflection: a bounded act by which evidence the character holds joins into an insight; not every inference
+      needs it, and it is never an endlessly repeatable clue button. For beta: one combination of evidence producing one
+      insight by reflection, the Atlas showing the knowledge opportunity before and after, truthful across headless
+      walks and the page | the owner's playtest and a cold play, 25 Nov
+    Status: closed (28 Dec): `Inference … from … says …`, a form of the language's own, with three in play (the wake's
+      lodger, the two who write, the Palazzo's heir)
     When: M22-beta, Game, language
 
   @OR-1338 @P3 @direction
