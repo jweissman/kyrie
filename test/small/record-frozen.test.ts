@@ -36,7 +36,7 @@ describe('the record, frozen as it is appended', () => {
     await t.perform('go(t__high,t__throne)');
     expect(t.campaign.history.length).toBe(before + 2);
   });
-  it.failing('is never written once appended', async () => {
+  it('is never written once appended', async () => {
     const t = await Tiny.start(howe, { horizon: ['inhabitants', 'belongings'], party });
     Frozen.record((t.campaign as unknown as { record: { entries: object[] } }).record.entries);
     await t.perform('light_item(t__party_1__torch)');

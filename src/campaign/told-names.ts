@@ -41,9 +41,4 @@ export class ToldNames {
     }
     return [...places];
   }
-  // Kept with the event, where its telling named any.
-  static keep(campaign: Campaign, event: CampaignEvent, unsaid: string[]): void {
-    const places = this.places(event, unsaid);
-    if (places.length) { event.places = places; campaign.result?.named(places); }
-  }
 }

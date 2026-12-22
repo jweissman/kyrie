@@ -217,10 +217,11 @@ export class Campaign implements WatchHost {
   get installed(): string[] { return this.installations.filter(m => !m.head).map(m => m.id); }
   get fighters(): Fighter[] { return this.current.partyIds.map(id => CombatProjection.fighter(this.catalog, this.creatures.get(id), 'fighters')); }
   get events() { return structuredClone(this.history); } get schemaList() { return this.definition?.schemas ?? []; }
-  // The result of the command a session has open, until it closes: what comes after the act is kept by its hand.
+  // The result of the command a session has open, until it closes: what comes after the act is held by it, and the
+  // session closes it, all of the command in it (CommandResult.close); outside a session, closed as the act ends.
   get result(): CommandResult | undefined { return this.opened; } private opened?: CommandResult;
   private acted(...a: Parameters<Campaign['complete']>) { return new CommandResult(this.record, this.complete(...a)); }
-  private open(result: CommandResult) { if (this.command) { this.opened = result; } return result.written(); }
+  private open(r: CommandResult) { if (this.command) { this.opened = r; return r.ended(); } return r.close(); }
   // The world as last committed (see CommittedWorld): its facts are written into the state only when it is read whole.
   private committed = new CommittedWorld();
   private commit(world: World) { this.committed.commit(this.current, this.module, world); }

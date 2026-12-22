@@ -55,7 +55,7 @@ export interface Hands {
 }
 // The command resolved: its act, the aims held before it, and the question it puts (see PlaySession.resolving).
 export interface Resolved { id: string; aims: string[]; asked?: string }
-interface Fought { event: CampaignEvent; resolved: Resolved; barked: Voiced[]; combat: Command[] }
+interface Fought { resolved: Resolved; barked: Voiced[]; combat: Command[] }
 
 // Which act a command is, read against the legal actions (Campaign.offered) and not the presented frame: 97.7% of the
 // rows' ids are an abbreviation of their act (maturity-status-2026-12-18.md, "A command's identity, read"), which only
@@ -88,7 +88,7 @@ export class CommandCoordinator {
     const act = resolved.id, ahead = hands.attending.ahead(campaign, act);
     campaign.command = act;
     const combat: Command[] = [], barked: Voiced[] = [], fights: Battle[] = [];
-    const event = await open.timed('execute', () => campaign.executeAsync(act, async battle => {
+    await open.timed('execute', () => campaign.executeAsync(act, async battle => {
       // What fighters said in the fights before is not said again in this one (see Barks).
       battle.heard(Barks.before([...campaign.history.flatMap(e => e.voiced ?? []), ...barked]));
       while (!battle.state.outcome) {
@@ -105,11 +105,9 @@ export class CommandCoordinator {
       barked.push(...CombatTelling.barks(battle.events, battle.state)); fights.push(battle);
     }));
     open.reach('executed');
-    const { step, voiced, unsaid } = await CommandCoordinator.after(campaign, open, { event, resolved, barked, combat },
+    const { step, event } = await CommandCoordinator.after(campaign, open, { resolved, barked, combat },
       hands.expander);
     hands.attending.after(campaign, { command: step.command, event, ahead, fought: fights.length > 0 });
-    if (voiced.length || unsaid.length) { event.voiced = voiced; }
-    if (unsaid.length) { event.unsaid = unsaid; }
     const receipt = open.receipt(hands.steps + 1, event.result, event.act);
     // An act offered and taken does something told, or says why it cannot (InertAct, OR-10200): one that did neither
     // is marked on its receipt, for every walk and the telling's contract to read.
@@ -124,30 +122,27 @@ export class CommandCoordinator {
   // is kept (Mission 15's independent audit, F3; MT-24, the architectural review's Finding C: after the telling, a
   // failure had kept the world's change without its step).
   private static async after(campaign: Campaign, open: OpenCommand, done: Fought, expander?: Hands['expander']) {
-    const { event, resolved: { aims, asked }, barked, combat } = done;
+    const { resolved: { aims, asked }, barked, combat } = done;
     try {
       if (expander) { await open.timed('expand', () => Costs.timed('expand', () => expander.expand(campaign))); }
-      CommandCoordinator.recorded(campaign, event);
       open.reach('expanded');
-      // What the company is told of it, in the voice tables' words, kept with the command so it is not said again.
-      const { words, voiced } = open.time('narrate', () => Costs.time('tell', () => {
-        const words = RuleWords.tell(campaign, event);
-        return { words, voiced: [...barked, ...words.told, ...Telling.tell(campaign, event)] };
-      }));
-      ToldNames.keep(campaign, event, words.unsaid);
+      // What the company is told of it, in the voice tables' words, kept with the command so it is not said again: the
+      // last of its result, which is then final, and the record's (OR-10373).
+      const event = open.time('narrate', () => Costs.time('tell', () => CommandCoordinator.told(campaign, barked)));
       open.reach('told');
       open.time('settle', () => Costs.time('aims', () => Pursuit.after(campaign, aims, asked)));
       open.reach('settled');
       const digest = open.time('checkpoint', () => Costs.time('digest', () => Digest.of(campaign)));
       const step: TranscriptStep = { command: open.id, ...combat.length ? { combat } : {}, digest };
-      if (voiced.length || words.unsaid.length) { campaign.result?.tell(voiced, words.unsaid); }
-      return { step, voiced, unsaid: words.unsaid };
+      return { step, event };
     } catch (error) { campaign.undo(); throw error; }
   }
-  // What a placement taken up after the command said in its watch is kept with its result (PendingPlacements.heard),
-  // and told with it.
-  private static recorded(campaign: Campaign, event: CampaignEvent) {
-    const heard = campaign.result?.perceptions;
-    if ((heard?.length ?? 0) > (event.perceptions?.length ?? 0)) { event.perceptions = structuredClone(heard); }
+  // The command's result closed with its telling: the words said of it, those held back as told lately, and the places
+  // they named.
+  private static told(campaign: Campaign, barked: Voiced[]): CampaignEvent {
+    const result = campaign.result!, event = result.kept, { told, unsaid } = RuleWords.tell(campaign, event);
+    const voiced = [...barked, ...told, ...Telling.tell(campaign, event)], places = ToldNames.places(event, unsaid);
+    return result.close({ ...places.length ? { places } : {}, ...voiced.length || unsaid.length ? { voiced } : {},
+      ...unsaid.length ? { unsaid } : {} });
   }
 }

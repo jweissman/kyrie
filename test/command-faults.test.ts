@@ -26,7 +26,7 @@ const phases: Phase[] = [
   { name: 'the telling', target: Telling, key: 'tell' },
   { name: 'the undertakings', target: Pursuit, key: 'after' },
   { name: 'the transcript\'s digest', target: Digest, key: 'of' },
-  { name: 'the words marked told', target: CommandResult.prototype, key: 'tell' },
+  { name: 'the result closed', target: CommandResult.prototype, key: 'close' },
 ];
 const restore: (() => void)[] = [];
 afterEach(() => { while (restore.length) { restore.pop()!(); } });
