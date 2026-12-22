@@ -506,3 +506,14 @@ Feature: Aims and the gold thread
       50952566175. Mend the lead first, then teach the player to leave, so that the walks read it
     Status: open (28 Dec)
     When: M22-beta r5, trust floor
+
+  @OR-10382 @P2 @defect
+  Scenario: A journey's later legs are not counted as decisions the player made
+    Wanted: LedUnchosen passes over a lead the player has not chosen for so many decisions, a journey being one; it looks
+      for a leg's mark (CampaignEvent.leg) on the record's entries, and the mark has only ever been set on the event
+      given back (Travel.step), so each later leg counts as a decision and a lead gives way too soon | found building
+      OR-10373, 28 December, by reading; not yet shown by a walk
+    How: the leg known as its command is closed, into the record's entry. It moves which leads give way, so it lands
+      with a green full lane and the walks' pins read
+    Status: open (28 Dec)
+    When: M22-beta r5, Game

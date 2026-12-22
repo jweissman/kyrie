@@ -10,7 +10,7 @@ import type { Fighter } from './model';
 // to be read and none of it changed. The player's readers (src/presentation, ui, frame, narrative, and the session's
 // that only read) take this, never the Campaign, which is one of these. What it has no name for is refused by the
 // type: the command and its end (execute, executeAsync, result, closeCommand, undo, mark), the world's writing
-// (commitWorld, applyAction, amend, refreshProjection, advanceWatch, settleWatch), installing, saving, copying, a
+// (commitWorld, applyAction, refreshProjection, advanceWatch, settleWatch), installing, saving, copying, a
 // check's forced roll, and its own mutable parts (the clock's record and the creatures' store are here to read alone).
 // Its worlds are immutable values. Its module, its record's entries and its creatures are the runtime's own, given
 // uncopied: their lists and names are read-only here, but not what lies deeper in them. Never change them.
