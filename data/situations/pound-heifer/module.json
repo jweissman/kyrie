@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "about": "The heifer in the pound (a picayune, 28 December, written with the pinfold, a kind of place the library had not had: a pen for strays, kept by a pinder who lets them out for a fine; OR-10482). A farm's one heifer is in it and the farm cannot pay. The fine is paid; or the pinder is talked round; or the gate is lifted off its pins while the pinder sleeps, and there is a chain on it afterwards and the fine is dearer. Its people and places are roles bound to what it attaches to: who keeps the pound (keeper) and the pound itself (home). Dealt to a generated country's pinders (data/generation/wild/chains.kyrt).",
+  "source": "situation.kyr",
+  "rules": [
+    "core"
+  ],
+  "globals": [
+    "party"
+  ],
+  "imports": [
+    "party",
+    "home",
+    "keeper"
+  ],
+  "at": "home",
+  "roles": {
+    "party": {
+      "type": "group"
+    },
+    "home": {
+      "type": "place"
+    },
+    "keeper": {
+      "type": "group"
+    }
+  }
+}

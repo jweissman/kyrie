@@ -1,0 +1,52 @@
+Module poundheifer "The heifer in the pound" {
+  Entity party: group "You".
+  Place home "the pound" is room.
+  Entity keeper: group "the keeper".
+  Relation finePaid(entity). Relation fineForgiven(entity). Relation pleaRefused(entity). Relation gateLifted(entity). Relation poundLeft(entity).
+  Query heiferOut() means finePaid(keeper) or fineForgiven(keeper) or gateLifted(keeper).
+  Entity fine_told: fact "{keeper} holds a farm's heifer until the fine is paid: four coins.".
+  Person girl "the girl on the wall" at home { Role "a farm girl sitting on the wall with a halter in her lap". Peaceable. Pronouns she. Manner stoic. Seen when not heiferOut(). }
+  Observe penned at home as feature when not heiferOut() "A red heifer stands inside, bawling over the wall.".
+  Observe empty at home as feature when finePaid(keeper) or fineForgiven(keeper) "The gate is tied back, and there is nothing inside.".
+  Observe chained at home as feature when gateLifted(keeper) "There is nothing inside. The gate has a new chain on it.".
+  // The keeper sleeps by night, in the world and not only in the telling: nobody asleep is talked to.
+  Rule keeper_sleeps when (hour(clock) >= 21 or hour(clock) < 5) and not heiferOut() and not asleep(keeper) { Assert asleep(keeper). }
+  Rule keeper_wakes when asleep(keeper) and (heiferOut() or hour(clock) >= 5 and hour(clock) < 21) { Retract asleep(keeper). }
+  Observe sleeping at home as sign when asleep(keeper) "{keeper} is asleep against the wall.".
+  Topic ask_girl with girl "Ask the girl about the heifer" when not knows(actor, fine_told) once {
+    Says "'She got into somebody's oats,' says the girl. 'It is four coins to let her out. She is the only one we have, and we have no coins.'".
+    On discuss { Assert knows(actor, fine_told). }
+  }
+  Action pay "Pay the heifer's fine" with keeper for 4 gold {
+    Requires knows(actor, fine_told) and not heiferOut() and not asleep(keeper).
+    On success { Assert finePaid(keeper). }
+    Result "{keeper} writes it in the book and opens the gate. The girl has the halter on before the ink is dry.".
+  }
+  Action plead "Ask {keeper} to forgive the fine" with keeper {
+    Requires knows(actor, fine_told) and not heiferOut() and not pleaRefused(keeper) and not asleep(keeper).
+    Resolve check(actor, persuasion, dc_fair).
+    On success { Assert fineForgiven(keeper). }
+    On failure { Assert pleaRefused(keeper). }
+    Result "'I never saw her,' says {keeper}, and opens the gate, and looks at the sky until the girl has led her out.".
+    Otherwise "'Then what is the wall for?' says {keeper}.".
+  }
+  Action unhang "Lift the gate off its pins" at home {
+    Requires knows(actor, fine_told) and asleep(keeper) and not heiferOut().
+    Time 10 minutes.
+    On success { Assert gateLifted(keeper). }
+    Result "The gate comes up off its pins without a sound. The girl leads the heifer out past {keeper}'s feet.".
+  }
+  Topic ask_chain with keeper "Ask {keeper} about the chain" when gateLifted(keeper) once {
+    Says "'Somebody had one out in the night,' says {keeper}. 'It is six coins now, whoever's beast it is.'".
+  }
+  // Walked away from once told of it, it stands as they left it, theirs to come back to.
+  Rule pound_left when knows(party, fine_told) and not at(party, home) and not heiferOut() and not poundLeft(keeper) { Assert poundLeft(keeper). }
+  Situation pounded "The heifer in the pound" at home {
+    Incident fine "the fine on her" of keeper resolved when knows(party, fine_told).
+    Core heifer "the heifer in the pound" of keeper after fine resolved when heiferOut().
+    Turn "the gate is open" when heiferOut().
+    Done when heiferOut() or poundLeft(keeper).
+    Left "The girl still waits by the pound for her heifer." toward home.
+  }
+  Goal false.
+}

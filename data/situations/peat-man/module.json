@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "about": "The man in the peat (a picayune, 28 December, written for the land's third chain: OR-10482): a turf-cutter's spade has turned up a hand where a father was lost, and they have put a sack over it and not looked. The man under it died long before there was a father to lose. Told so, they fill the trench in and go on keeping the lamp; told it is their father, they put a stone over a stranger and the lamp out; told nothing, they cut elsewhere and the sack stays. The hut shows which from then on. Its people and places are roles bound to what it attaches to: who has the trouble (keeper) and where they live (home). Dealt to a generated country's turf-cutters (data/generation/wild/chains.kyrt).",
+  "unclocked": "he has lain there longer than the country has had a name, and the keeper will not look by themselves",
+  "source": "situation.kyr",
+  "rules": [
+    "core",
+    "belongings"
+  ],
+  "globals": [
+    "party"
+  ],
+  "imports": [
+    "party",
+    "home",
+    "keeper"
+  ],
+  "at": "home",
+  "roles": {
+    "party": {
+      "type": "group"
+    },
+    "home": {
+      "type": "place"
+    },
+    "keeper": {
+      "type": "group"
+    }
+  }
+}

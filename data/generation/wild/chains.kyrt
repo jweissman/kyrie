@@ -103,3 +103,42 @@
   Stage {e}_dish "the toll-dish" of toll-dish at {mill} when been(party, {mill}) {
     keeper bound to {e}.
   }
+//
+// A turf-hut on a fen, and who cuts there (OR-10482): the third chain.
+--- turfhut
+  Place {e} "the turf-hut on {fen}" is room within {within} at {x}, {y} outdoors.
+  Observe {e}_scene at {e} as fixture when true "A hut of cut turf stands on the firm ground, with peat stacked along its wall to dry.".
+>> stands fen 60 fen
+>> spawns turfcutter 90
+>> sign camp
+>> afar a turf hut on the fen
+--- turfcutter
+  Person {e} "{name}" at {turfhut} { Role "a turf-cutter stacking peat". Ancestry {folk}. Background laborer. Peaceable. Pronouns {he}. Manner grim. }
+  Topic {e}_life with {e} "Ask {name} about cutting turf" when true once {
+    Says "'You cut in May and burn it the next winter,' says {name}. 'I have never been warm in the same year I worked for it.'".
+  }
+>> storied 85
+--- turfcutter_story peat
+  // A dead man in the peat, where a father was lost.
+  Stage {e}_peat "the man in the peat" of peat-man at {turfhut} when been(party, {turfhut}) {
+    keeper bound to {e}.
+  }
+//
+// A pinfold on a heath, and its pinder (OR-10482): a pen for strays, let out again for a fine.
+--- pinfold
+  Place {e} "the pinfold on {heath}" is room within {within} at {x}, {y} outdoors.
+  Observe {e}_scene at {e} as fixture when true "Four stone walls stand in the heather, with a gate and no roof. A board says STRAYS KEPT HERE.".
+>> stands heath 60 heath
+>> spawns pinder 90
+>> sign camp
+>> afar a stone pen on the heath
+--- pinder
+  Person {e} "{name}" at {pinfold} { Role "a pinder with a book of fines". Ancestry {folk}. Background laborer. Peaceable. Pronouns {he}. Manner proud. }
+  Topic {e}_life with {e} "Ask {name} about the pinfold" when true once {
+    Says "'Whatever strays on {heath} comes to me,' says {name}, 'and goes home when it is paid for. I had a bishop's mule once. He paid.'".
+  }
+>> storied 85
+--- pinder_story heifer
+  Stage {e}_heifer "the heifer in the pound" of pound-heifer at {pinfold} when been(party, {pinfold}) {
+    keeper bound to {e}.
+  }

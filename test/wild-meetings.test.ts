@@ -39,7 +39,11 @@ class Wild {
       'Ask the woman in the other boat about the lines', 'Drive a stake', 'To the fishing-hut', 'Talk to {who}',
       'Tell {who} about the stake'], after: /I was too angry/, left: /waits for word of the fishing lines/ },
     dish: { acts: ['Ask {who} why the yard is empty', 'Look over the toll-dish', 'Show {who} the second rim'],
-      after: /a cart has come into the yard/, left: /wheel still stands idle/ } };
+      after: /a cart has come into the yard/, left: /wheel still stands idle/ },
+    peat: { acts: ['Ask {who} about the lamp in the window', 'Lift the sack', 'Tell {who} this man died'],
+      after: /trench behind the hut is filled in/, left: /does not know who lies in the peat/ },
+    heifer: { acts: ['Ask the girl about the heifer', 'Pay the heifer'], after: /The gate is tied back/,
+      left: /waits by the pound/ } };
   // The first of the seeds whose country has the story, and who has it.
   static first(story: string): { seed: string; keeper: string; cell: number; home: string } {
     for (const seed of this.seeds) {
@@ -200,4 +204,10 @@ describe('somebody living by a lake', () => {
 // The land's second chain, written as data alone (OR-10482): a mill on a river, come to the same way.
 describe('somebody living at a mill', () => {
   it('is come to, asked, and helped: the toll-dish', () => Wild.helped('dish', ['the mill on the'], 'the mill'), 30000);
+});
+
+// The third, on a fen, and a fourth for a kind of place the library had not had, each written by an author from the guide.
+describe('somebody living at a turf-hut, or keeping a pinfold', () => {
+  it('is come to, asked, and answered: the man in the peat', () => Wild.helped('peat', ['the turf-hut on'], 'cutting turf'), 30000);
+  it('is come to, asked, and helped: the heifer', () => Wild.helped('heifer', ['the pinfold on'], 'the pinfold'), 30000);
 });

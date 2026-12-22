@@ -5,6 +5,8 @@ import { Processes } from '../../src/process';
 // The small stories a generated element may have (data/generation/wild/chains.kyrt; OR-10375), each staged in a tiny
 // world on somebody by some water and played to its end, where it is found: what was done is there to see after.
 class Picayune {
+  // What a story gives that is not food or coin is of the belongings' rules (the oil of the lamp in the peat's hut).
+  static readonly horizon: Record<string, string[]> = { 'peat-man': ['belongings'] };
   static start(situation: string, roles = 'keeper bound to fisher. water bound to shore.'): Promise<Tiny> {
     return Tiny.start(`Place shore "the lakeside" is room at 1, 0 outdoors.
   Place hut "the hut" is room at 2, 0 outdoors.
@@ -13,7 +15,8 @@ class Picayune {
   Stage story "a small story" of ${situation} at hut { ${roles} }
   Place road "the road" is room at 0, 0 outdoors.
   Passage shore_road "the road" is path between shore and road taking 5 minutes.
-  Company party "You" of 1 at hut.`, { horizon: [], seed: 'picayune' });
+  Company party "You" of 1 at hut.
+  Initially Set quantity(party, gold) to 5.`, { horizon: this.horizon[situation] ?? [], seed: 'picayune' });
   }
 }
 
@@ -72,6 +75,48 @@ describe('a picayune', () => {
     expect(t.journey.seen()).toContain('FULL MEASURE');
     expect(t.journey.offers('Show Abel the second rim')).toBe(false);
   });
+  it('has a dead man under a sack, told as a stranger: the trench filled in, and the lamp kept from then on', async () => {
+    const t = await Picayune.start('peat-man', 'keeper bound to fisher.');
+    expect(t.journey.seen()).toContain('a sack lies over one end');
+    expect(t.journey.offers('Lift the sack')).toBe(false);
+    await t.play('Talk to Abel', 'Ask Abel about the lamp', 'Lift the sack');
+    expect(t.journey.latest).toContain('never cut before');
+    await t.play('Tell Abel this man died long before their father');
+    expect(t.journey.seen()).toContain('trench behind the hut is filled in');
+    expect(t.journey.seen()).toContain('A lamp burns in the window');
+  });
+  it('or called the father: a stone over him, and the window dark', async () => {
+    const t = await Picayune.start('peat-man', 'keeper bound to fisher.');
+    await t.play('Talk to Abel', 'Ask Abel about the lamp', 'Lift the sack', 'Tell Abel it is their father');
+    expect(t.journey.seen()).toContain('It says FATHER');
+    expect(t.journey.seen()).not.toContain('A lamp burns');
+    expect(t.journey.offers('Tell Abel this man died')).toBe(false);
+  });
+  it('or covered again with nothing said, and the peat cut elsewhere', async () => {
+    const t = await Picayune.start('peat-man', 'keeper bound to fisher.');
+    await t.play('Talk to Abel', 'Ask Abel about the lamp', 'Lift the sack', 'Lay the sack back');
+    expect(t.journey.seen()).toContain('A new trench is cut');
+    expect(t.journey.offers('Lift the sack')).toBe(false);
+  });
+  it('has a heifer let out of the pound for her fine, and the girl gone home with her', async () => {
+    const t = await Picayune.start('pound-heifer', 'keeper bound to fisher.');
+    expect(t.journey.offers('Pay the heifer')).toBe(false);
+    await t.play('Talk to the girl', 'Ask the girl about the heifer', 'Pay the heifer');
+    expect(t.journey.seen()).toContain('The gate is tied back');
+    expect(t.journey.offers('Talk to the girl')).toBe(false);
+  });
+  it('or by night, with its keeper asleep: a chain on the gate from then on, and the fine dearer', async () => {
+    const t = await Picayune.start('pound-heifer', 'keeper bound to fisher.');
+    await t.play('Talk to the girl', 'Ask the girl about the heifer');
+    expect(t.journey.offers('Lift the gate')).toBe(false);
+    await t.play('==day 1 22:00');
+    expect(t.journey.seen()).toContain('Abel is asleep');
+    expect(t.journey.offers('Ask Abel to forgive')).toBe(false);
+    await t.play('Lift the gate', '==day 2 08:00');
+    expect(t.journey.seen()).toContain('a new chain');
+    await t.play('Talk to Abel', 'Ask Abel about the chain');
+    expect(t.journey.latest).toContain('six coins now');
+  });
   // OR-10481: each an undertaking by the same object, with nothing said of it but its walking away.
   it('is held as an aim when walked away from once told of, and is there to come back to', async () => {
     const both = 'keeper bound to fisher. water bound to shore.';
@@ -80,7 +125,11 @@ describe('a picayune', () => {
       ['cats-bell', both, 'Ask Abel about the cat', 'Abel\'s old cat still goes without its bell.', undefined],
       ['crossed-lines', both, 'Ask Abel about the fishing', 'Abel still waits for word of the fishing lines.', undefined],
       ['toll-dish', 'keeper bound to fisher.', 'Ask Abel why the yard is empty', 'Abel\'s wheel still stands idle.',
-        'Look over the toll-dish']] as const) {
+        'Look over the toll-dish'],
+      ['peat-man', 'keeper bound to fisher.', 'Ask Abel about the lamp', 'Abel still does not know who lies in the peat.',
+        'Lift the sack'],
+      ['pound-heifer', 'keeper bound to fisher.', 'Ask the girl about the heifer',
+        'The girl still waits by the pound for her heifer.', 'Talk to the girl']] as const) {
       const t = await Picayune.start(of, roles), aims = () => t.screen.aims?.map(a => a.text) ?? [];
       await t.play('To the lakeside', 'To the road');
       expect([of, aims()]).toEqual([of, []]);

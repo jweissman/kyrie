@@ -1,0 +1,47 @@
+Module peatman "The man in the peat" {
+  Entity party: group "You".
+  Place home "the house" is room.
+  Entity keeper: group "the keeper".
+  Relation sackLifted(entity). Relation calledStranger(entity). Relation calledFather(entity). Relation sackLaidBack(entity). Relation peatLeft(entity).
+  Query peatAnswered() means calledStranger(keeper) or calledFather(keeper) or sackLaidBack(keeper).
+  Entity sack_told: fact "{keeper} has found a dead man in the peat, and fears whose face it is.".
+  Observe lamp at home as feature when not calledFather(keeper) "A lamp burns in the window, day and night.".
+  Observe covered at home as feature when not sackLifted(keeper) "Behind the hut a sack lies over one end of a peat trench, weighted with two spades.".
+  Observe uncovered at home as feature when sackLifted(keeper) and not peatAnswered() "In the trench a dead man lies on his side, as brown as the peat.".
+  Observe filled at home as feature when calledStranger(keeper) "The trench behind the hut is filled in.".
+  Observe stone at home as feature when calledFather(keeper) "Behind the hut a new stone stands over the filled trench. It says FATHER. The window is dark.".
+  Observe second at home as feature when sackLaidBack(keeper) "A new trench is cut on the far side of the hut. The sack still lies over the old one.".
+  Topic ask_lamp with keeper "Ask {keeper} about the lamp in the window" when not knows(actor, sack_told) once {
+    Says "'My father went out to the peat when I was six,' says {keeper}. 'The lamp is for him. Three days ago my spade turned up a hand. I put a sack on it.'".
+    On discuss { Assert knows(actor, sack_told). }
+  }
+  Action lift "Lift the sack off the trench" at home {
+    Requires knows(actor, sack_told) and not sackLifted(keeper).
+    Time 10 minutes.
+    On success { Assert sackLifted(keeper). }
+    Result "The peat has kept him whole, beard and all. A plaited cord is tight round his neck. His cap is sewn with sinew, and the peat over him was never cut before.".
+  }
+  Topic tell_stranger with keeper "Tell {keeper} this man died long before {their keeper} father" when sackLifted(keeper) and not peatAnswered() {
+    Says "'Then he is still out,' says {keeper}, and fills the trench in, and goes to trim the lamp.".
+    On discuss { Assert calledStranger(keeper). }
+  }
+  Topic tell_father with keeper "Tell {keeper} it is {their keeper} father" when sackLifted(keeper) and not peatAnswered() {
+    Says "{keeper} does not look. 'Then he was nearly home.' The lamp is put out, and the oil that was kept for it is yours.".
+    On discuss { Assert calledFather(keeper). Give 2 lamp_oil to actor. }
+  }
+  Action lay_back "Lay the sack back and say nothing" at home {
+    Requires sackLifted(keeper) and not peatAnswered().
+    On success { Assert sackLaidBack(keeper). }
+    Result "You set the spades back on the sack. {keeper} watches you do it, asks nothing, and marks out a trench on the other side.".
+  }
+  // Walked away from once told of it, it stands as they left it, theirs to come back to.
+  Rule peat_left when knows(party, sack_told) and not at(party, home) and not peatAnswered() and not peatLeft(keeper) { Assert peatLeft(keeper). }
+  Situation found "The man in the peat" at home {
+    Incident sack "the man under the sack" of keeper resolved when sackLifted(keeper).
+    Core word "what is said of him" of keeper after sack resolved when peatAnswered().
+    Turn "the sack is lifted" when sackLifted(keeper).
+    Done when peatAnswered() or peatLeft(keeper).
+    Left "{keeper} still does not know who lies in the peat." toward home.
+  }
+  Goal false.
+}

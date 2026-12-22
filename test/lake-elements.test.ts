@@ -63,10 +63,23 @@ class Lakes {
   static whole(region: Region, but: string, by = RegionElements.template) {
     const all = RegionElements.of(region, by), stories = RegionElements.stories(region, all, by);
     const people = RegionElements.people(region, all), kept = all.filter(e => e.root !== but);
-    return { elements: kept.map(e => [Lakes.said(e), e.values, stories.get(e.id)?.name, people.get(e.id)]),
+    return { elements: kept.map(e => [Lakes.said(e), e.values, stories.get(e.id)?.name, people.get(e.id)] as const),
       seen: RegionElements.views(region, by).flat().filter(s => kept.some(e => e.id === s.room)) };
   }
+  // What a country had, each who yielded a name to somebody of the chain taken out having it back, and no other name
+  // moved: a name is one person's in a country, and of two who would have it the later written yields.
+  static named(region: Region, gone: string, was: Whole, now: Whole): Whole {
+    const all = RegionElements.of(region), people = RegionElements.people(region, all);
+    const free = new Set(all.filter(e => e.root === gone).flatMap(e => people.get(e.id)?.name ?? []));
+    return { ...was, elements: was.elements.map((e, i) => {
+      const [had, has] = [e[3], now.elements[i]?.[3]];
+      if (!had || !has || had.name === has.name || !free.has(has.name)) { return e; }
+      free.add(had.name);
+      return [e[0], e[1], e[2], { ...had, name: has.name }] as typeof e;
+    }) };
+  }
 }
+type Whole = ReturnType<typeof Lakes.whole>;
 const text = await Bun.file('data/generation/wild/chains.kyrt').text();
 const rows = RegionElements.template.stories('fisherman');
 
@@ -223,13 +236,20 @@ describe('the chains the land grows', () => {
     expect([folds > 5, told > 3]).toEqual([true, true]);
   });
   it('move nothing of one another\'s: with any one taken out, the rest stand and are told and seen as they were', () => {
+    let named = 0;
     for (const root of Lakes.roots) {
       const without = Lakes.unrooted(root);
       expect(without.roots().map(r => r.kind)).toEqual(Lakes.roots.filter(r => r !== root));
       for (const s of Lakes.seeds) {
         const region = Lakes.region(s);
-        expect([s, Lakes.whole(region, root)]).toEqual([s, Lakes.whole(region, root, without)]);
+        const now = Lakes.whole(region, root, without), was = Lakes.whole(region, root);
+        // The last written moves nothing at all: nobody yields a name to it.
+        if (root === Lakes.roots.at(-1)) { expect([s, was]).toEqual([s, now]); }
+        expect([s, Lakes.named(region, root, was, now)]).toEqual([s, now]);
+        named += Number(!Bun.deepEquals(was, now));
       }
     }
+    // Few of them: two in a country seldom want one name.
+    expect(named).toBeLessThan(Lakes.roots.length * Lakes.seeds.length / 20);
   });
 });
