@@ -1739,6 +1739,11 @@ Source: asks/2026-12-28-srd-breadth-casting-audit.md.
 "spin up some background helpers. Try to press overnight and close as much arch and tech debt as you can, and try to make some progress on the major gates!" DR-343 is lifted for the night: helpers build on branches of their own over disjoint files, and the lead alone lands, one at a time.
 Source: asks/2026-12-28-overnight-helpers.md. Rows: OR-10373, OR-10374, OR-10361.
 
+### DR-353 · The causes under the cold runs' failures, not another round · 2026-12-28 · active
+
+A failed run and its immediate fixes are "an expensive loop and we also need to focus on arch/perf/content things that will actually resolve the issues they're facing in a less superficial way". Work is chosen by the structural causes the failed runs share; a round is run again to confirm a cause gone. (Sharpens DR-331 and DR-340)
+Source: asks/2026-12-28-structure-over-cold-play.md. Capability: VI-platform/testing.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
