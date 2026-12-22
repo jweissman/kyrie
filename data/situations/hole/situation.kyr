@@ -76,6 +76,8 @@ Module hole "Hiding from the army" {
   // Out of the hole, the dog goes after its own: it does not wait in the hole for the company to come back by it.
   Event dog_bolts at farm when gotOut(party) and at(dog, hole) and able(dog) and not routed(dog) "The army's dog comes out of the creep behind you at a run, and is gone up the army's road after its own." then {
     Retract at(dog, hole). }
+  // Beaten, or done with the company, it is where it was told gone: into the roots (OR-8844: a dog was still here).
+  Rule dog_goes when at(dog, hole) and able(dog) and dogClear(party) { Retract at(dog, hole). }
   Event dog_gone at hole when dogClear(party) and not creepFound(party) "Where the dog went, the roots at the back of the hole still swing: behind them a low creep runs off under the orchard, propped with old boards, and the smell of smoke comes along it." teaches way_found.
 
   // ── The crock (to take): what the farm hid here against an army ───────────────────────────────────────────────────
@@ -166,6 +168,8 @@ Module hole "Hiding from the army" {
   // A bout, not a killing: beaten, he runs up the army's road sworn to tell the provost where its drummer went; the
   // company beaten, he takes the drummer back over the ridge with him.
   Initially Assert yields(straggler).
+  // The hole's own talk, trick and price are the words there are for him (OR-8847): no band's parley beside them.
+  Initially Assert spokenTo(straggler, party).
   Relation hobTalked(group) private. Relation hobDeaf(group) private. Relation hobTricked(group) private.
   Relation hobWise(group) private. Relation hobPaid(group) private. Relation sworn(group, group).
   Query hobDone(a: group) means not at(straggler, farm) or not able(straggler) or routed(straggler) or yielded(a, straggler).

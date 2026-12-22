@@ -127,6 +127,23 @@ ${given}  }
     expect(t.gold.map(a => a.command)).toEqual([`go(${id('ruts')},t__ridge)`]);
   }, 10000);
 
+  // OR-8844, OR-8847: the dog, told gone into the roots, had still been "here" on coming back down, and Hob, whose
+  // talk, trick and price are the hole's own, had been offered any band's parleys, each failure of them a fight.
+  it('has no dog where it was told gone, and no band\'s parley for Hob beside his own', async () => {
+    const t = await start();
+    await t.play('Put your eye to the gap in the hurdle', 'Search here');
+    expect(t.world.one('at', id('dog'))).toBe('t__hole');
+    for (let n = 0; n < 12 && t.journey.offers('Attack'); n++) { await t.play('Attack'); }
+    expect(t.journey.latest).toContain('gone into the roots');
+    expect(t.world.one('at', id('dog'))).toBeUndefined();
+    await t.play('To the yard');
+    const said = t.campaign.offered().map(o => o.schema);
+    expect(said).toContain('attack');
+    expect(said.filter(s => /^(talk_round|face_down|pass_off)$/.test(s!))).toEqual([]);
+    await t.play('To the hole');
+    expect(t.journey.latest).not.toContain('dog');
+  }, 10000);
+
   it('talked round, the straggler gives up the tassel and where the head went, without the coins', async () => {
     const t = await start();
     await t.play('Put your eye to the gap in the hurdle');
