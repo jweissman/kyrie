@@ -416,6 +416,7 @@ export class AimContinuity {
     const ways = new Map(screen.exits.map(e => [e.id, e.destination.id]));
     return eligible.some(c => !!c.exit && ways.get(c.exit) === first);
   }
+  static readonly unfound = 'Nothing here bears on your aim now: what it waits on is still to be found.';
   // What stands, where nothing offered acts on the step.
   private static frontier(campaign: CampaignView, lead: AimLead, tried: boolean): string {
     const bar = lead.next[0]!, name = EntityIndex.of(campaign.module.entities).byId.get(bar)?.name ?? bar;
@@ -425,7 +426,7 @@ export class AimContinuity {
     // Never where the way there is known (OR-6020: said with Thea down, the way to Skelder Moor's gate planned).
     const known = lead.source === 'toward' && !!Itineraries.plan(campaign, bar);
     return known ? `The way toward ${name} is known, but nothing here goes on along it now.`
-      : 'Nothing here bears on your aim now: what it waits on is still to be found.';
+      : this.unfound;
   }
   // Further into a site the aim is in, nothing within known to hold what it waits on: the way on into a room not been
   // to, the lead's first, is its step, gold, the frontier said beside it; a way into a fight that could end the
