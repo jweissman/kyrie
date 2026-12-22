@@ -39,8 +39,9 @@ export class FieldResolver {
         : shelteredRest, caster, target: caster, seed, service: 'recover', recovery: FieldResolver.recovery(action, host) });
       // Whoever has fallen comes round, or does not; a night under a roof is also when a companion takes in what
       // they have learned.
-      // A healer's dressing binds the wounds of whoever lies senseless too (services.kyr's take_healing; OR-6020).
-      const bound = action.schema === 'take_healing' ? new Set(actor.members) : this.woundsBound(host);
+      // Where somebody gives it as their service, a healer's dressing or a host's bed (services.kyr), whoever lies
+      // senseless is tended through it, and comes round as if bound (OR-6020; OR-8846, DR-366).
+      const bound = action.bindings?.service ? new Set(actor.members) : this.woundsBound(host);
       const shocked = [...rested, ...FieldUse.shock(creatures, actor.members, seed, bound)];
       return call.name === 'recover' ? [...shocked, ...FieldUse.train(creatures, actor.members, seed)] : shocked;
     }

@@ -1824,6 +1824,12 @@ The lead's calls, each of which can be taken back. No calling begins with more t
 
 Source: asks/2026-12-28-sheet-encyclopedia-loops.md. Capability: I-play/fights.feature. Rows: OR-10497, OR-10498, OR-10499, OR-10520.
 
+### DR-366 · A host's bed tends the fallen as a healer does · 2026-12-28 · active
+
+A night taken as somebody's service, a pallet or an inn's bed, brings round whoever of the company lies senseless, with no system shock, as a healer's dressing does: the binding that fails says they need a bed or a healer, and the banner says the host can tend them. A camp, a rest or one's own kept room, with nobody to tend them, keeps the roll unless their wounds are bound. The lead's call, under DR-359. The trade: a fall near an inn costs a coin and a night, where it might have cost a life. Taken back in one line, FieldResolver's reading of who tends, with the words that promise it.
+
+Source: the lead, under asks/2026-12-28-best-judgment.md. Capability: I-play/lodging.feature. Rows: OR-8846.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

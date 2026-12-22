@@ -52,14 +52,14 @@ Module care "Rest, mending and lessons" {
   Relation woundsBound(member). Relation bindingTried(member).
   Action bind_wounds(actor: group, fallen_one: member) "Bind {fallen_one}'s wounds" {
     Time 1.
-    Description "Stop the bleeding and keep them warm. Bound, they come round at the next rest instead of perhaps dying where they fell; no cure reaches them yet.".
+    Description "Stop the bleeding and keep them warm. Bound, they come round at the next rest, where they might have died; no cure reaches them yet.".
     Requires able(actor) and memberOf(fallen_one, actor) and fallen(fallen_one) and not slain(fallen_one)
       and not woundsBound(fallen_one) and not bindingTried(fallen_one) and not benighted(actor).
     Resolve check(actor, mending, dc_easy).
     On success { Assert woundsBound(fallen_one). }
     On failure { Assert bindingTried(fallen_one). }
     Result "{fallen_one}'s wounds are bound. At the next rest {fallen_one} will come round.".
-    Otherwise "The bleeding will not stop for long. {fallen_one} needs a bed, or a healer.".
+    Otherwise "The bleeding will not stop for long. {fallen_one} needs a host's bed, or a healer.".
   }
   Action prepare_spell(actor: group, caster: member, tier: circle, outgoing: ability, incoming: ability) "Have {caster} prepare {incoming} in place of {outgoing}, in a {tier}" {
     Description "An hour of study or prayer. A spell prepared in a slot still ready can be cast at once; in a slot already spent, after the next rest.".
@@ -106,7 +106,7 @@ Module care "Rest, mending and lessons" {
     Result "You dig a grave for {lost} and lay them in it, and say what can be said over them. Then you go on without them.".
   }
   Action rest(actor: group, site: place) "Rest and recover at {site}" {
-    Description "Six hours and a ration, somewhere safe. The living get their strength and mana back, and bleeding is stopped; poison is not mended. Whoever has fallen comes round, or dies where they fell (a d20 and their Constitution against 10). The world does not wait while you sleep.".
+    Description "Six hours and a ration, somewhere safe. The living get their strength and mana back, and bleeding is stopped; poison is not mended. Whoever has fallen comes round if bound, or may die (a d20 and their Constitution against 10). The world does not wait while you sleep.".
     Requires able(actor) and at(actor, site) and restful(site) and quantity(actor, rations) >= 1.
     Time 36. Resolve recover(actor). Interrupted when threatened(actor).
     // Asleep while it lasts: what happens to a company awake in those hours is neither done to it nor told it on

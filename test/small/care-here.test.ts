@@ -26,8 +26,8 @@ const shrine = `
   Objective onward when not been(party, far) toward far "Go on to the far end of the path.".`;
 const party = [{ name: 'Tam', raceId: 'human' as const, classId: 'warrior' as const },
   { name: 'Wenna', raceId: 'human' as const, classId: 'warrior' as const }];
-const down = async (): Promise<Tiny> => {
-  const t = await Tiny.start(shrine, { party, horizon: ['care', 'needs', 'services', 'belongings'], seed: 'shock0' });
+const down = async (world = shrine, seed = 'shock0'): Promise<Tiny> => {
+  const t = await Tiny.start(world, { party, horizon: ['care', 'needs', 'services', 'belongings'], seed });
   const store = (t.campaign as unknown as { creatures: CreatureStore }).creatures;
   const lease = store.acquire([...t.campaign.readout.partyIds]);
   try { lease.creatures[1]!.state.hp = 0; lease.creatures[0]!.state.hp = 3; lease.commit(lease.creatures); }
@@ -41,7 +41,34 @@ const down = async (): Promise<Tiny> => {
   return t.look();
 };
 
+// The shrine with a pallet and no dressing, the company not weary; within a town, or by the wayside as it was.
+const pallet = shrine.replace(/Offers healing [^\n]*/, '').replace(/Initially Assert weary.*/, '');
+const town = pallet.replace('room at 0, 0', 'room within holm at 0, 0')
+  .replace('Place shrine', 'Place holm "Holm" is settlement. Place shrine');
+const wenna = (t: Tiny) => t.campaign.readout.creatures.find(c => c.name === 'Wenna')!.state;
 describe('the care to be had here', () => {
+  it('is a host\'s bed as well as a dressing, by the wayside or in a town, and whoever is down comes round in it '
+    + '(OR-8846, DR-366)', async () => {
+    for (const [world, seed] of [[pallet, 'shock0'], [town, 'shock0'], [pallet, 'shock1'], [pallet, 'shock2'],
+      [pallet, 'shock3']] as const) {
+      const t = await down(world, seed);
+      expect(t.gold.map(a => [a.label, a.for])).toEqual([['Talk to Ruth Coll', expect.stringMatching(/^take_lodging\(/)]]);
+      expect(t.glance.continuance?.said).toBe('Wenna is down, and Ruth Coll here can tend them.');
+      expect(BannerClaims.breaches(t.campaign, t.glance)).toEqual([]);
+      await t.perform(t.campaign.offered().find(o => o.schema === 'take_lodging')!.id);
+      expect(wenna(t).hp).toBeGreaterThan(0);
+      expect(wenna(t).conditions.map(c => c.id)).not.toContain('slain');
+    }
+  });
+  it('is not a camp with nobody to tend them: they may die of it', async () => {
+    const fates = new Set<boolean>();
+    for (const seed of ['shock0', 'shock1', 'shock2', 'shock3', 'shock4', 'shock5']) {
+      const t = await down(pallet.replace('room at 0, 0', 'room at 0, 0 outdoors'), seed);
+      await t.perform(t.campaign.offered().find(o => o.schema === 'camp')!.id);
+      fates.add(wenna(t).conditions.some(c => c.id === 'slain'));
+    }
+    expect([...fates].sort()).toEqual([false, true]);
+  });
   it('is led to and said as here, never "no way to a bed or a healer", where the priestess here gives it', async () => {
     const t = await down();
     expect(t.gold.map(a => a.label)).toEqual(['Talk to Ruth Coll']);

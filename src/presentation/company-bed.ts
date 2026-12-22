@@ -32,15 +32,16 @@ export class CompanyBed {
     return Knowing.caring(campaign);
   }
   // The way toward help from here: a healer's dressing (services.kyr's take_healing, asked within the talk with them,
-  // as for one hurt); else a way or journey to where a healer is; else the journey into the first town, the scene's own
+  // as for one hurt), or a host's bed, through whose night the fallen are tended as well (DR-366); else a way or
+  // journey to where a healer is; else the journey into the first town, the scene's own
   // where it lays one (Itineraries.aimed lays it while one is down), though no reason of the aim's makes it a candidate
   // (Affordances.journeys: only to where the aim names).
   static way(campaign: CampaignView, screen: Screen, cands: Candidate[]): Candidate | undefined {
     const open = cands.filter(c => !c.barred), home = this.home(campaign), healers = CompanySenses.healers(campaign);
     const ways = new Map(screen.exits.map(e => [e.id, e.destination.id]));
     const laid = home ? (screen.destinations ?? []).find(d => d.id === home) : undefined;
-    return this.had(open, /^take_healing\(/) ?? open.find(c => healers.has(this.to(c, ways) ?? ''))
-      ?? this.had(open, /^take_lodging(_guest)?\(/)
+    return this.had(open, /^take_healing\(/) ?? this.had(open, /^take_lodging(_guest)?\(/)
+      ?? open.find(c => healers.has(this.to(c, ways) ?? ''))
       ?? open.find(c => c.kind === 'travel' && !!home && this.to(c, ways) === home)
       ?? (laid ? { choice: `travel:${laid.id}`, command: `travel:${laid.id}`, kind: 'travel', order: 0,
         label: `Set out for ${laid.name}`, minutes: laid.minutes, marks: [], whys: [] } : undefined);

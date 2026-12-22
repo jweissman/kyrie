@@ -341,8 +341,9 @@ export class Affordances {
       && !this.talkish.test(r.schema.get(c.command!) ?? ''))));
   }
   private static served(leaves: Choice[], r: Reading): { why: Why; note: string; choice?: Choice }[] {
-    // A bed at night, weary or hurt (abed: a hurt mage in a spent shop had been led nothing).
-    const bed = r.needs.abed && r.needs.settled && this.offered(leaves, r, TalkFocus.lodging);
+    // A bed at night, weary or hurt (abed: a hurt mage in a spent shop had been led nothing), wherever somebody lets
+    // one: a wayside shrine's pallet is a bed as a town's is (OR-8846).
+    const bed = r.needs.abed && this.offered(leaves, r, TalkFocus.lodging);
     const cure = r.needs.hurt.size > 0 && this.offered(leaves, r, ['take_healing']);
     // Something to make light by, from one who sells it, for a company that has none (a cleric whose job lay under
     // the ground had walked from the quarry to the chandler's and back without ever being told a torch was a coin).

@@ -34,6 +34,11 @@ Feature: Lodging and rest
     In: World › The loft kept
     Test: is let once the company has been below, and keeps what is left in its chest through an expedition
 
+  Scenario: A host's bed tends whoever lies senseless, by the wayside or in a town (OR-8846, DR-366)
+    Spec: test/small/care-here.test.ts
+    In: the care to be had here
+    Test: is a host's bed as well as a dressing, by the wayside or in a town, and whoever is down comes round in it (OR-8846, DR-366)
+
   @CP-06 @P3 @direction @deferred
   Scenario: Orsino room and shop tables not drawn
     Wanted: Orsino room and shop tables not drawn; dungeon and room generation from Orsino; Orsino's companions,
