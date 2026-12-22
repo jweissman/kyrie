@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { PlaySession } from '../../src/session/play-session';
 import { ForecastTool } from '../../src/cli/forecast-tool';
 import { DangerSense } from '../../src/presentation/danger-sense';
+import { ReckonSample } from '../../src/presentation/reckon-sample';
 import { ReckonedAhead } from '../../src/presentation/reckoned-ahead';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { Campaign } from '../../src/campaign/campaign';
@@ -45,12 +46,10 @@ describe('a fight reckoned before it is joined', () => {
     const campaign = await begun(), from = DangerSense.played;
     const said = ForecastTool.bands(campaign).map(band => DangerSense.reckon(campaign, band)?.text);
     expect(said.filter(Boolean)).toHaveLength(4);
-    // Thirty fights each for the wolf, the dog and the badger, whose odds are far from every line; the owlbear's had
-    // sat at three in five, the line between hard and grave for a pair, and been played to the most
-    // (ReckonSample.most).
-    // Its fights played by plain blows as well as the game's tactics (PlainBlows, OR-10310), the pair is clear of that
-    // line, under it, in forty-two: grave.
-    expect(DangerSense.played - from).toBe(30 * 3 + 42);
+    // Thirty fights each for the wolf, the dog and the badger, whose odds are far from every line; the owlbear's sit
+    // at one in four for a pair of the first level, the line between grave and deadly (it was clear of it while a
+    // warrior charged from the first level; OR-10497), and are played to the most.
+    expect(DangerSense.played - from).toBe(30 * 3 + ReckonSample.most);
   }, 30000);
 
   // The dog in the copse falls on the company as it comes (its forecast the fight joined's, made ahead: braced); the

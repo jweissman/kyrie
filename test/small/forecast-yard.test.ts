@@ -13,7 +13,8 @@ import { ForecastCalibration, type Position } from '../../src/autoplay/forecast-
 // plain blows, as a player who presses Attack plays it, six. The calibration's plain play had asked for an "attack" no
 // fight offers and played the game's tactics instead, so both read alike, and the reckoning played only the tactics:
 // Sibyl's yard was "likely". Its fights are played both ways by turns now (PlainBlows), and its words are true of
-// either way to play it, and of both together.
+// either way to play it, and of both together. Two hundred fights each: of sixty the plain play's draw had swung from
+// 45 to 63 in a hundred, where three hundred say 55 to 57.
 type Kept = Omit<Position, 'catalog' | 'reckoning'>;
 class Yard {
   static of(file: string): Position {
@@ -34,7 +35,7 @@ describe('Morrow\'s yard bout, held to the fights it forecasts', () => {
   });
   it('is true of whole fights, of plain blows, and of both by turns', () => {
     const untrue = yards.flatMap(yard => (['mixed', 'whole', 'plain'] as const).flatMap(play =>
-      ForecastCalibration.read(yard, 60, play).untrue.map(u => `${yard.label} ${play}: ${u}`)));
+      ForecastCalibration.read(yard, 200, play).untrue.map(u => `${yard.label} ${play}: ${u}`)));
     expect(untrue).toEqual([]);
   });
   it('finds a plain blow in what a fight offers', () => {

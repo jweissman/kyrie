@@ -835,7 +835,7 @@ Feature: Fights that cost
       (asks/2026-12-28-sheet-encyclopedia-loops.md)
     Spec: test/small/duel-loops.test.ts
     In: a loop of five paths at the sixth level
-    Test: brave beats enchanter more often than not
+    Test: has each beat the next more often than not
     Status: closed (28 Dec): a loop of five at the sixth level, by a calling and its path: a brave warrior beats an
       enchanter, who beats a cleric of the ocean, who beats a tough warrior, who beats a cleric of darkness, who beats
       the brave warrior, the weakest link at 68 in a hundred (scripts/balance/duels.ts --of=paths, 40 duels a pair). At

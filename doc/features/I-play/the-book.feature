@@ -317,11 +317,11 @@ Feature: The Book that grows to hold skills, abilities, perks, knowledge, a comp
       | the owner, 28 December (asks/2026-12-28-sheet-encyclopedia-loops.md)
     Spec: test/small/duel-loops.test.ts
     In: great staves
-    Test: are each the best for somebody: the Long Hour for a mage, the Closed Circle for a young cleric, Power for a mystic
+    Test: are each the best for somebody: the Long Hour for a mage, the Closed Circle for a cleric, Power for a mystic
     Status: closed (28 Dec): the duels found that the Staff of Power was worth no more to a mage than a quarterstaff,
       all it did being in its blow. It has the SRD's +2 to Armor Class and saves now, and strengthens the harm of
       spells; and three stand beside it, drawn from the strongest things worn: the Long Hour (haste, from the Aeon
       Stone), the Closed Circle (an answer to every blow, from the Aegis of Eternity) and the Green Flood (each spell
-      mends its caster). Of nine readings (mage, cleric and mystic at levels 3, 6 and 10) Power is best in four, the
-      Long Hour in three, the Closed Circle in two
+      mends its caster). Of nine readings (mage, cleric and mystic at levels 3, 6 and 10) each of three is best
+      in three: the Long Hour for the mage, the Closed Circle for the cleric, Power for the mystic
     When: M22-beta, Game

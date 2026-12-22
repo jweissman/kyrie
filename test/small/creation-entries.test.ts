@@ -38,7 +38,7 @@ describe('the entry beside a choice', () => {
     expect(knows.find(r => r.id === 'guard')!.line).toBe('Stand in front of a companion');
     expect(knows.every(r => r.line.length > 0)).toBe(true);
     expect(mage.groups![0]!.rows[0]).toMatchObject({ name: 'Light', emblem: 'light' });
-    expect(warrior.after).toMatch(/^And Defend, as every calling\. Later, by level: Dig In \(3\)/);
+    expect(warrior.after).toMatch(/^And Defend, as every calling\. Later, by level: Set Spear \(2\), Dig In \(3\), /);
   });
 
   it('says a sign\'s gifts by their rules, and a trade by what it adds, its coin and its skills', () => {

@@ -20,8 +20,9 @@ export class BookPeek {
   // What it does: the facts that say so and its rules; the first of its facts where it has neither.
   private static does(e: BookEntry): string {
     const facts = (e.facts ?? []).filter(([k]) => BookPeek.telling.has(k)), rules = e.rules ?? [];
-    const said = facts.length || rules.length ? facts : (e.facts ?? []).slice(0, 2);
-    return BookPeek.cut([...said.map(([k, v]) => `${k} ${v}.`), ...rules].join(' '), BookPeek.effects);
+    const said = facts.length || rules.length ? facts.map(([k, v]) => `${k} ${v}.`)
+      : (e.facts ?? []).slice(0, 2).map(([k, v]) => `${k}: ${v}.`);
+    return BookPeek.cut([...said, ...rules].join(' '), BookPeek.effects);
   }
   // The entry of an id that tells the most: a thing in a table of its kind is told whole where it has its own account.
   static fuller(a: BookEntry | undefined, b: BookEntry): BookEntry {

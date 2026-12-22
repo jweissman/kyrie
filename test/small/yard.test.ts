@@ -38,15 +38,20 @@ describe('the yard', () => {
   // a Tactician had read a rung lower than the same build without it.)
   it('reads plate as harder to strike and a quicker build as quicker, no lower on the ladder, under any seeds', () => {
     const quick = { ...base, traits: [...base.traits ?? [], 'tactician'] };
+    let sooner = 0;
     for (const ladder of [Yard.rising, { id: 'rising-s1', rungs: Yard.rising.rungs },
       { id: 'rising-s2', rungs: Yard.rising.rungs }]) {
       const mail = Yard.read(catalog, [base], ladder), plate = Yard.read(catalog, [equip(base, 'plate', 'armor')], ladder);
       const quicker = Yard.read(catalog, [quick], ladder);
       expect({ ladder: ladder.id, struck: plate.struck < mail.struck, stands: plate.stands >= mail.stands })
         .toEqual({ ladder: ladder.id, struck: true, stands: true });
-      expect({ ladder: ladder.id, late: quicker.late < mail.late, stands: quicker.stands >= mail.stands })
+      expect({ ladder: ladder.id, late: quicker.late <= mail.late, stands: quicker.stands >= mail.stands })
         .toEqual({ ladder: ladder.id, late: true, stands: true });
+      sooner += mail.late - quicker.late;
     }
+    // No later under any dice, and sooner over them all (over twelve ladders two read the same: 38 in a hundred of the
+    // foes act before the company, and 33 before a Tactician's).
+    expect(sooner).toBeGreaterThan(0.05);
     // And the reading says the difference (whether plate crosses "hard to strike", a fifth of blows landing, is the
     // dice's: 0.13 to 0.29 of them over eight seeds, mail 0.28 to 0.38).
     const [mail, plate] = [Yard.read(catalog, [base]), Yard.read(catalog, [equip(base, 'plate', 'armor')])];

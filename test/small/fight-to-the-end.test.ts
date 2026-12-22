@@ -10,11 +10,11 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 
 // A fight of some danger is the player's, turn by turn; once they judge it settled, one input presses it on to its end
 // by the company's tactics, unless it turns (the owner's headless review, 14 November, HP-05: after calling Edda,
-// `auto` played routine blows turn by turn, the whole table printed each time). A warrior of the third level and four
-// rats: not foregone, and five turns of his played out one by one, so its first turn is asked.
+// `auto` played routine blows turn by turn, the whole table printed each time). A warrior of the third level and six
+// rats (four are foregone, now that he cleaves from the first level): its first turn is asked.
 const cellar = () => start(`
   Place cellar "the cellar" is room at 0, 0.
-  Person foe "a rat" at cellar { Role "what is in the cellar". Species rat. Numbers 4. }
+  Person foe "a rat" at cellar { Role "what is in the cellar". Species rat. Numbers 6. }
   Company party "You" of 1 at cellar.`, { party: [{ name: 'Wat', raceId: 'human', classId: 'warrior', level: 3 }] });
 const play = async (t: Tiny, answers: string[]) => {
   const asked: string[] = [], said: string[] = [], input = { close: () => undefined, ask: async (q: string) => {

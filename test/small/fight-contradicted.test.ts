@@ -45,7 +45,7 @@ describe('a fight that does not contradict itself', () => {
     expect(say('{Actor} [break|breaks] and [run|runs].', true)).toBe('Wenna break and run.');
   });
   it('brings a ranger the same companion, by its name, in every fight after the first', () => {
-    const made = new Content('companion').createCreature(ItemCatalog.canon, 'ranger', { raceId: 'human', classId: 'ranger', level: 3 });
+    const made = new Content('companion').createCreature(ItemCatalog.canon, 'ranger', { raceId: 'human', classId: 'ranger', level: 4 });
     const fought = call({ ...CombatProjection.fighter(ItemCatalog.canon, made, 'fighters'), environment: 'forest' }, 'first');
     const first = fought.called;
     // What the fight made of the ranger goes on from it (as Battle commits it), and into a fight in other country.

@@ -275,8 +275,8 @@ export class CharacterSheets {
   // what they are under (the sheet census: a cold-proof ring had been nowhere on the sheet).
   private static proof(f: ReturnType<typeof CombatProjection.fighter>): Bearing[] {
     const m = Effects.modifiers(f), r = Object.entries(m.resistances ?? {});
-    const less = r.filter(([, v]) => v > 0).map(([k]) => this.harm(k));
-    const more = r.filter(([, v]) => v < 0).map(([k]) => this.harm(k));
+    const less = r.filter(([, v]) => v > 0).map(([k, v]) => this.share(k, v));
+    const more = r.filter(([, v]) => v < 0).map(([k, v]) => this.share(k, v));
     return [...less.length ? [{ label: 'Hurt less by', value: this.list(less.sort()) }] : [],
       ...m.immune?.length ? [{ label: 'Not hurt by', value: this.list([...m.immune].sort()) }] : [],
       ...more.length ? [{ label: 'Hurt more by', value: this.list(more.sort()) }] : [],
@@ -286,10 +286,15 @@ export class CharacterSheets {
         : 'easier'} to resist` }] : [],
       ...m.bonusSpellDamage ? [{ label: 'Spell damage', value: `${this.signed(m.bonusSpellDamage)} damage` }] : [],
       ...m.bonusHealing ? [{ label: 'Healing', value: `${m.bonusHealing} more hit points restored` }] : [],
-      ...m.evasion ? [{ label: 'To evade', value: `${20 - m.evasion} or more avoids a hit` }] : [],
+      ...m.evasion ? [{ label: 'To evade', value: m.evasion > 0 ? `${20 - m.evasion} or more avoids a hit`
+        : `no hit is avoided (${this.signed(m.evasion)})` }] : [],
       ...Object.keys(m.resist ?? {}).length ? [{ label: 'Turns aside', value: Object.entries(m.resist!)
         .map(([kind, amount]) => `${amount} ${this.harm(kind)} damage per hit`).join(', ') }] : [],
       ...m.untargetable ? [{ label: 'Out of reach', value: 'nothing can be aimed at them' }] : []];
+  }
+  // A kind of harm and by how much: a tenth's proof and a third's had read alike (the staves' census, OR-10498).
+  private static share(kind: string, by: number): string {
+    return `${this.harm(kind)} (${Math.round(Math.abs(by) * 100)}%)`;
   }
   private static harm(kind: string): string { return kind === 'all' ? 'every kind of harm' : kind; }
   // The saves, by the quality each rests on: the die, and the quality's modifier and the member's level added; and

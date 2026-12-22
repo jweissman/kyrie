@@ -10,9 +10,12 @@ import { Callings } from '../../src/ports/callings';
 describe('a loop of five paths at the sixth level', () => {
   const loop = ['brave', 'enchanter', 'oceanist', 'toughness', 'shadowmancer'];
   const by = new Map(Duels.contenders('paths', 6, 'warrior').map(c => [c.id, c]));
-  it.each(loop.map((id, i) => [id, loop[(i + 1) % loop.length]!]))('%s beats %s more often than not', (a, b) => {
-    const won = Duels.table([by.get(a)!, by.get(b)!], 24).get(a)!.get(b)!;
-    expect(won).toBeGreaterThan(0.5);
+  it('has each beat the next more often than not', () => {
+    const lost = loop.filter((a, i) => {
+      const b = loop[(i + 1) % loop.length]!;
+      return Duels.table([by.get(a)!, by.get(b)!], 24).get(a)!.get(b)! <= 0.5;
+    });
+    expect(lost).toEqual([]);
   });
 });
 describe('what armour turns', () => {
@@ -35,7 +38,7 @@ describe('great staves', () => {
     const borne = new Map(Duels.contenders('weapons', level, as).map(c => [c.id, c]));
     return Duels.table([borne.get(a)!, borne.get(b)!], 24).get(a)!.get(b)!;
   };
-  it('are each the best for somebody: the Long Hour for a mage, the Closed Circle for a young cleric, Power for a mystic', () => {
+  it('are each the best for somebody: the Long Hour for a mage, the Closed Circle for a cleric, Power for a mystic', () => {
     expect(beats('mage', 6, 'staff_of_the_long_hour', 'staff_of_power')).toBeGreaterThan(0.5);
     expect(beats('cleric', 3, 'staff_of_the_closed_circle', 'staff_of_power')).toBeGreaterThan(0.5);
     expect(beats('mystic', 6, 'staff_of_power', 'staff_of_the_long_hour')).toBeGreaterThan(0.5);

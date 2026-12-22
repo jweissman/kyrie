@@ -18,7 +18,9 @@ import type { Creature } from '../../src/creature';
 // the fights won), and the haulage stores' ghouls. Held at no fight whose words are untrue: a ratchet at its floor.
 // Played by plain blows as well as the game's tactics (PlainBlows, by turns: the careful readers' yard), Wenna is down
 // at the end of four rat fights won in ten, and of six against the ghouls (impatient-presser-v3-3, P57-P68: "should be
-// won … not unhurt", and Wenna was downed, Tam left at four of sixteen): both are hard, and say she could fall.
+// won … not unhurt", and Wenna was downed, Tam left at four of sixteen): both were hard, and said she could fall. A
+// warrior cleaves from the first level since OR-10497, and the rats down her in one win of seventeen: "though not
+// unhurt" is true of them now; the ghouls still down her in two wins of five, and it is said.
 type Kept = Omit<Position, 'catalog' | 'reckoning'>;
 class Fights {
   static readonly kept = JSON.parse(readFileSync('test/fixtures/forecast/talirawe-warrior.json', 'utf8')) as Kept[];
@@ -36,12 +38,12 @@ describe('a fight\'s forecast, held to the fights it forecasts', () => {
     const untrue = readings.filter(r => r.untrue.length).map(r => `${r.label}: ${r.text} (won ${
       Math.round(100 * r.won)}%, downed ${Math.round(100 * r.downed)}% of wins): ${r.untrue.join('; ')}`);
     expect(untrue).toEqual([]);
-    expect(readings.map(r => r.danger)).toEqual(['hard', 'hard']);
+    expect(readings.map(r => r.danger)).toEqual(['fair', 'hard']);
   });
-  it('says the barn rats could down Wenna, never only "not unhurt"', () => {
-    const rats = positions.find(p => /chute_top/.test(p.label))!;
-    expect(rats.reckoning.text).toMatch(/you would likely beat them, but Wenna Hale could fall\./);
-    expect(rats.reckoning.falls).toBe('Wenna Hale');
+  it('says who the ghouls could down, never only "not unhurt"', () => {
+    const ghouls = positions.find(p => /haulage_stores/.test(p.label))!;
+    expect(ghouls.reckoning.text).toMatch(/you would likely beat them, but Wenna Hale could fall\./);
+    expect(ghouls.reckoning.falls).toBe('Wenna Hale');
   });
   // The fight joined is reckoned on its own terms (OR-10211): a bout had been played out by the banner's reckoning as a
   // fight to the death, and its words had dropped that it is a bout, once a blow had changed it from the row's.
