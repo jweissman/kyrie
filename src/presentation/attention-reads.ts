@@ -68,6 +68,6 @@ export class AttentionReads {
     return kept;
   }
   private static willing(a: Operator): boolean {
-    return (a.success ?? []).some(c => c.kind === 'assert' && c.call?.name.replace(/^.*__/, '') === 'willing');
+    return (a.success ?? []).some(c => c.kind === 'assert' && c.call?.name === 'willing');
   }
 }

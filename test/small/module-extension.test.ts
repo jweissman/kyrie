@@ -106,8 +106,10 @@ describe('a module installed as a part of another', () => {
     const book = new OverlayBundleSource(source, {
       'parts/map.json': own('map.kyr'), 'parts/book.json': own('book.kyr', {
         width: 1, height: 1, cover: 'g', rivers: [], roads: {}, parts: {}, places: { bay: 0 } }),
-      'parts/map.kyr': 'Module isle "Isle" { Place bay "the bay" is room at 0, 0 outdoors. Goal false. }',
-      'parts/book.kyr': 'Module isle "Isle" { Place bay "the bay" is room at 0, 0 outdoors. Goal true. }' });
+      'parts/map.kyr': 'Module isle "Isle" { Place bay "the bay" is room at 0, 0 outdoors. '
+        + 'Objective aim when true "Find the bay.". Goal false. }',
+      'parts/book.kyr': 'Module isle "Isle" { Place bay "the bay" is room at 0, 0 outdoors. '
+        + 'Objective aim when true "Find the bay.". Goal true. }' });
     await start.install({ id: 'isle', bundle: book.resolve('parts/map.json'), chapter: true, head: true }, book);
     const c = Campaign.restore(JSON.parse(JSON.stringify(start.save())));
     expect(c.installations.find(i => i.id === 'isle')?.head).toBe(true);

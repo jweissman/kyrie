@@ -239,7 +239,7 @@ export class Glance {
       speakers: new Set(rows.filter(r => r.action.speaker && !r.action.addressee).map(r => r.choice.id)),
       again: new Set(rows.filter(r => r.action.recalls).map(r => r.choice.id)),
       willing: new Set(rows.filter(r => r.action.speaker && (r.action.success ?? []).some(c => c.kind === 'assert'
-        && c.call?.name.replace(/^.*__/, '') === 'willing' && c.call.args[0] === r.action.speaker)
+        && c.call?.name === 'willing' && c.call.args[0] === r.action.speaker)
         || Companions.enlists(r.action)).map(r => r.choice.id)),
       enlists: new Set(rows.filter(r => Companions.enlists(r.action)).map(r => r.choice.id)),
       named, held, occupied: AimLeads.occupied(campaign, named), companions: Companions.possible(campaign),

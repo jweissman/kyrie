@@ -21,7 +21,7 @@ export class TalkWeight {
     const leads = new Set(w.relates('leadsTo') ? w.related('leadsTo').map(l => l.args[0]!)
       .filter(f => !w.test(ModuleWriter.call('knows', actor, f))) : []);
     const joining = rows.filter(r => (r.action.success ?? []).some(c => c.kind === 'assert'
-      && c.call.name.replace(/^.*__/, '') === 'willing' && c.call.args[0] === r.action.speaker));
+      && c.call.name === 'willing' && c.call.args[0] === r.action.speaker));
     const telling = rows.filter(r => (r.action.success ?? []).some(c => c.kind === 'assert' && c.call.name === 'knows'
       && leads.has(c.call.args[1] ?? '')));
     // And a thing the company can say only because it learned it, that would move whoever hears it (CL-31: Telling).

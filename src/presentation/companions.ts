@@ -62,7 +62,7 @@ export class Companions {
     const module = world.module, kept = this.making.get(module);
     if (kept) { return kept; }
     const made = module.actions.filter(o => o.speaker && ((o.topic && o.success.some(c => c.kind === 'assert'
-      && c.call.name.replace(/^.*__/, '') === 'willing' && c.call.args[0] === o.speaker)) || this.enlists(o)));
+      && c.call.name === 'willing' && c.call.args[0] === o.speaker)) || this.enlists(o)));
     this.making.set(module, made);
     return made;
   }

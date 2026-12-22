@@ -134,7 +134,7 @@ export class ArrivalAttention {
       const schema = r.action.schema ?? r.action.id, who = r.action.speaker ?? frame.bound.get(r.choice.id)?.[0];
       return (schema === 'recruit' && (alone || (!!who && possible.has(who)))) || (!!r.action.speaker
         && possible.has(r.action.speaker) && (r.action.success ?? []).some(c => c.kind === 'assert'
-          && c.call?.name.replace(/^.*__/, '') === 'willing'));
+          && c.call?.name === 'willing'));
     });
   }
   // The signs perceived here and not seen before, by whom or what they are of ('' for the place's own). What is

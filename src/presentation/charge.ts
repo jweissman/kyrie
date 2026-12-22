@@ -1,5 +1,4 @@
-import { EntityIndex } from 'kyr-lang';
-import type { CampaignView } from '../campaign-view';
+import type { Module, Operator } from 'kyr-lang';
 import { InstalledBy } from '../installed-by';
 import { ChoiceIds } from './choice-ids';
 import { GlanceLines } from './glance-lines';
@@ -15,7 +14,8 @@ import type { Screen } from './screen-types';
 // Everything else on the first place (the town's notices, its salter, the boat-builder, the tinker, the pump) is the
 // place's, kept for the second turn or a deliberate look. Cold play 9's first turn had told 27 lines and led with the
 // tinker's daughter beside Owain; cold play 4's "the opening hides its own situation".
-type At = Pick<CampaignView, 'module' | 'history' | 'operator'>;
+// What it asks of the campaign: what is declared, what has been done, and an act by its command.
+type At = { module: Module; history: readonly { action: string }[]; operator(id: string): Operator | undefined };
 export class Charge {
   static readonly origin = InstalledBy.origin; static readonly arrival = 'origin__arrival';
   static readonly meeting = 'origin__meeting';
@@ -62,7 +62,7 @@ export class Charge {
     return InstalledBy.of(GlanceLines.def(GlanceLines.defs(campaign.module), id)) ?? Charge.whose(campaign, id);
   }
   private static whose(campaign: At, id: string | undefined): string | undefined {
-    return id === undefined ? undefined : InstalledBy.of(EntityIndex.of(campaign.module.entities).byId.get(id));
+    return id === undefined ? undefined : InstalledBy.entity(campaign.module, id);
   }
   // Whether a line, or someone, somewhere or something, is the charge's.
   line(id: string): boolean { return this.has(Charge.lineOf(this.campaign, id)); }

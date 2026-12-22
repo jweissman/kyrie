@@ -225,7 +225,7 @@ export class Undertakings {
       ...addressed, ...words.places])];
     // A contested opening's aim lies in its own rooms, never the town they stand within: the town's ways had taken
     // the oubliette's gold out by the yard, past the rats and the captain.
-    const own = /^(\w+?)__/.exec(o.id)?.[1], opening = own && ContestedOpening.installed(campaign)?.id === own;
+    const own = InstalledBy.of(o), opening = own && ContestedOpening.installed(campaign)?.id === own;
     return opening ? all.filter(id => id.includes(`_${own}_`)) : all;
   }
   // Those an aim names who are someone (said with a he, a she or a they), by the names the company knows them by: who

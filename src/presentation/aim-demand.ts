@@ -72,7 +72,7 @@ export class AimDemand {
     return !!row && this.tolerated(row.action.success ?? [], keepers);
   }
   private static tolerated(success: readonly Change[], keepers: string[]): boolean {
-    return success.some(c => c.kind === 'assert' && c.call.name.replace(/^.*__/, '') === 'tolerates'
+    return success.some(c => c.kind === 'assert' && c.call.name === 'tolerates'
       && keepers.includes(c.call.args[0] ?? ''));
   }
   // A sure act before one on a check.

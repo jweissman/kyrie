@@ -98,7 +98,7 @@ and travel: (MapRows: Doable's rows carry their command as does), and the bark's
 
 | class | reads |
 |---|---|
-| semantic | 159 |
+| semantic | 132 |
 | formatting | 131 |
 | diagnostics | 39 |
 | catalog | 34 |
@@ -180,34 +180,22 @@ a value the engine made read back from the words it was put in (an event's "leve
 - src/ui/scenery.ts:129: `const season = /; (\w+)$/.exec(screen.date?.long ?? '')?.[1];`
 - src/campaign/body-consequences.ts:54: `+ (e.type === 'gain' && e.target === b.who && e.detail.startsWith('level ') ? e.amount ?? 0 : 0), 0);`
 
-### semantic: kind-by-name (85)
+### semantic: kind-by-name (59)
 
 a kind read from a name or an id's naming convention (an installed relation's <module>__, __shut, a tract's id, an epithet after a comma, inn and shrine, a level that rises): wants the kind declared where it is made
 
-- src/presentation/aim-demand.ts:75: `return success.some(c => c.kind === 'assert' && c.call.name.replace(/^.*__/, '') === 'tolerates'`
-- src/presentation/arrival-attention.ts:137: `&& c.call?.name.replace(/^.*__/, '') === 'willing'));`
-- src/presentation/attention-reads.ts:71: `return (a.success ?? []).some(c => c.kind === 'assert' && c.call?.name.replace(/^.*__/, '') === 'willing');`
 - src/presentation/carriers.ts:52: `const [x, y] = [a, b].map(k => k.split('__').pop()!);`
 - src/presentation/carriers.ts:72: `const mass = kind ? world.number(ModuleWriter.call('mass', kind)) || Burden.mass(catalog, kind.split('__').pop`
-- src/presentation/charge.ts:36: `const first = (screen.aims ?? []).filter(a => a.id.includes('__')).map(a => a.id.split('__')[0]!)`
-- src/presentation/charge.ts:46: `|| !(screen.observed.some(o => o.id.startsWith('${Charge.origin}__')) || opening);`
-- src/presentation/charge.ts:51: `return !!id && [...id.matchAll(/([A-Za-z0-9]+)__/g)].some(m => charge.has(m[1]!));`
-- src/presentation/charge.ts:88: `return id === Charge.arrival ? 1 : id.startsWith('${Charge.origin}__') ? 0 : 2;`
 - src/presentation/chart-model.ts:349: `return f ? { form: f.replace(/^.*__/, '').replace(/^land_/, '') } : {};`
-- src/presentation/companions.ts:65: `&& c.call.name.replace(/^.*__/, '') === 'willing' && c.call.args[0] === o.speaker)) || this.enlists(o)));`
 - src/presentation/company-senses.ts:76: `const theirs = world.related('dealerLeads').find(r => r.args[0] === id)?.args[1]?.replace(/^.*__/, '');`
-- src/presentation/doable-journeys.ts:157: `const tract = land?.tracts && to.startsWith(land.tracts) ? Number(to.slice(land.tracts.length)) : undefined;`
 - src/presentation/doable-journeys.ts:161: `return towns.find(t => id === t || id.startsWith('${t}_'));`
 - src/presentation/forecast-cause.ts:97: `const lit = conditions.find(c => !then.has(c) && /lit$/.test(c));`
-- src/presentation/glance-lines.ts:250: `const theirs = any ? def?.place === at.here : l.id.split('__')[0] === at.here.split('__')[0];`
-- src/presentation/glance.ts:242: `&& c.call?.name.replace(/^.*__/, '') === 'willing' && c.call.args[0] === r.action.speaker)`
+- src/presentation/glance-lines.ts:249: `const theirs = any ? def?.place === at.here : l.id.split('__')[0] === at.here.split('__')[0];`
 - src/presentation/item-known.ts:10: `const item = catalog.find(kind) ?? catalog.find(kind.split('__').pop()!);`
 - src/presentation/item-known.ts:30: `if (use.effects.some(e => e.kind === 'apply' && /lit$/.test(e.status))) { return 'a light, burned in the using`
 - src/presentation/knowing.ts:63: `.map(m => [/feature_(\w+)$/.exec(m.call.args[1] ?? '')?.[1] ?? '', m.value])) : {};`
-- src/presentation/known-country.ts:129: `if (!names) { names = relations.filter(r => r.name.endsWith('__${end}')).map(r => r.name); had.by.set(end, nam`
 - src/presentation/known-ways.ts:78: `const hearts = world.related('heartOf').filter(r => !r.args[0]!.endsWith('_q_green'))`
 - src/presentation/known-ways.ts:80: `const towns = new Set(hearts.map(([t]) => t).filter(t => [...visited].some(v => v.startsWith('${t}_'))));`
-- src/presentation/map-rows.ts:39: `return !!tracts && screen.place.id.startsWith(tracts) && /^\d+$/.test(screen.place.id.slice(tracts.length));`
 - src/presentation/moods.ts:35: `if (/inn\b|tavern|taproom|alehouse/.test(words)) { return people.some(p => p.kind === 'person') ? 'inn' : 'hea`
 - src/presentation/moods.ts:36: `if (/shrine|temple|chapel|church|sanctuary/.test(words)) { return 'shrine'; }`
 - src/presentation/moods.ts:39: `if (below && /sing/.test(along)) { return 'hall'; }`
@@ -216,20 +204,16 @@ a kind read from a name or an id's naming convention (an installed relation's <m
 - src/presentation/narrator.ts:339: `&& s.args[0]!.endsWith('sky'));`
 - src/presentation/overland.ts:77: `const cell = Number(/\d+$/.exec(id)?.[0] ?? NaN);`
 - src/presentation/own-words.ts:30: `private static module(id: string): string | undefined { return /^([a-z0-9]+)__/.exec(id)?.[1]; }`
-- src/presentation/prologue.ts:53: `return ContestedOpening.title(campaign) ?? campaign.module.entities.find(e => /(^|__)chapter$/.test(e.type))?.`
-- src/presentation/prologue.ts:116: `if (a.command && !a.disabled && a.does?.startsWith(own) && !into.some(c => c.command === a.command)) {`
+- src/presentation/prologue.ts:55: `return ContestedOpening.title(campaign) ?? campaign.module.entities.find(e => /(^|__)chapter$/.test(e.type))?.`
 - src/presentation/quarters.ts:32: `return named ? [...at.own].find(q => q.endsWith('_q_${named}')) : undefined;`
 - src/presentation/shut-ways.ts:11: `static once(id: string, o: Observation | undefined): boolean { return this.why(o) || /__shut$/.test(id); }`
 - src/presentation/site-scale.ts:43: `if (e.space!.kind === 'level') { size.levels++; size.up ||= this.rising.test(e.name); }`
 - src/presentation/spent.ts:39: `return this.tried.has(schema) || /^[a-z0-9]+__/.test(schema);`
-- src/presentation/stories.ts:10: `const m = campaign.installations.find(i => !i.head && i.chapter && aim.startsWith('${i.id}__'));`
-- src/presentation/talk-weight.ts:24: `&& c.call.name.replace(/^.*__/, '') === 'willing' && c.call.args[0] === r.action.speaker));`
 - src/presentation/toasts.ts:64: `const coin = /(^|__)gold$/.test(id), many = Math.abs(x.n) || x.got;`
 - src/presentation/told-consequences.ts:157: `return given ? [] : held.filter(c => c.kind === 'spent' && /(^|__)rations$/.test(c.of));`
 - src/presentation/trade-model.ts:90: `const name = names.get(id) ?? id.replace(/^.*__/, '').replace(/_/g, ' ');`
 - src/presentation/undertakings.ts:151: `for (const b of aims.filter(x => /_sought$/.test(x.id) && !x.followed)) {`
 - src/presentation/undertakings.ts:157: `const host = work && aims.find(a => a !== b && !/_sought$/.test(a.id)`
-- src/presentation/undertakings.ts:228: `const own = /^(\w+?)__/.exec(o.id)?.[1], opening = own && ContestedOpening.installed(campaign)?.id === own;`
 - src/narrative/journeys.ts:65: `if (!/^link[^_]*__march$/.test(way)) { return undefined; }`
 - src/narrative/journeys.ts:73: `const sky = campaign.world.related('state').find(r => /(^|__)sky$/.test(r.args[0]!))?.args[1]`
 - src/narrative/journeys.ts:85: `return campaign.world.one('terrain', '${place.split('__')[0]}__region')?.replace(/^.*__/, '');`
@@ -242,33 +226,23 @@ a kind read from a name or an id's naming convention (an installed relation's <m
 - src/narrative/voice-context.ts:101: `const mood = state && this.moods[state.replace(/^.*__/, '')];`
 - src/narrative/voice-context.ts:109: `for (const c of actor.replace(/^.*__/, '')) { hash = (hash * 31 + c.charCodeAt(0)) >>> 0; }`
 - src/ui/choice-grouping.ts:237: `if (!/^\w+__\w/.test(action.id)) { return {}; }`
-- src/ui/entity-card.ts:108: `module: /^(.+?)__/.exec(entity.id)?.[1] ?? '(the base module)', ...at ? { at } : {}, facts, measures };`
-- src/ui/scene-kinds.ts:58: `const mark = screen.region?.land?.marks.find(m => site.id.startsWith('${m.id}_'));`
 - src/ui/scene-kinds.ts:96: `const own = parent && id.startsWith('${parent}_') ? id.slice(parent.length + 1) : id.split('__').pop()!;`
 - src/ui/scenery.ts:32: `const terrain = screen.region?.terrain?.replace(/^.*__/, '') ?? '';`
 - src/ui/scenery.ts:105: `const form = area?.form?.replace(/^land_/, ''), terrain = screen.region?.terrain?.replace(/^.*__/, '');`
 - src/ui/screen-model.ts:47: `...sky ? { weather: Words.sky(daylight, sky.replace(/^.*__/, '').replace(/^weather_/, '')) } : {} };`
-- src/ui/screen-model.ts:321: `&& !p.name.includes(', ') ? '${Content.race(catalog, member.raceId)?.name ?? member.raceId}' : undefined);`
 - src/ui/skies.ts:12: `const skies = world.related('state').filter(r => /(^|__)sky$/.test(r.args[0]!));`
 - src/ui/skies.ts:13: `const own = at?.split('__')[0];`
 - src/ui/skies.ts:14: `return (skies.find(r => r.args[0] === '${own}__sky') ?? skies[0])?.args[1];`
-- src/campaign/aftermath.ts:24: `const kept = world.module.relations.filter(r => (r.name === 'felled' || r.name.endsWith('__felled'))`
 - src/campaign/creature-facts.ts:158: `if (plain.startsWith('temper_words_') && !words.has(plain)) { words.set(plain, e.id); }`
-- src/campaign/engagement.ts:171: `return ['${foe}__arrives', '${foe}_wanders'].includes(perceived.split('@')[0]!);`
+- src/campaign/engagement.ts:179: `return ['${foe}__arrives', '${foe}_wanders'].includes(perceived.split('@')[0]!);`
 - src/campaign/environment.ts:41: `const fierce = /temper_(savage|obedient)$/.test(temper);`
 - src/campaign/environment.ts:43: `const skittish = /temper_wary$/.test(temper);`
-- src/campaign/fall-awaited.ts:82: `return this.read.includes(name) || name === 'felled' || name.endsWith('__felled');`
 - src/campaign/persona-facts.ts:34: `return /station_(\w+)$/.exec(world.one('stationOf', company) ?? '')?.[1];`
 - src/rules/advancement.ts:204: `const id = Traits.of(named) ? named : named.replace(/^\w*?__/, '');`
 - src/rules/advancement.ts:247: `const n = ({ by_one: 1, by_two: 2, by_three: 3 } as Record<string, number>)[id.replace(/^.*__/, '')];`
 - src/rules/checks.ts:46: `const found = Object.entries(this.difficulties).find(([k]) => id === k || id.endsWith('__${k}'));`
 - src/rules/checks.ts:50: `static skill(id: string): string { return id.replace(/^.*__/, ''); }`
 - src/rules/random-streams.ts:11: `const owner = installations.find(m => id.startsWith('${m.id}__'));`
-- src/process/process-records.ts:15: `const own = id.includes('__') ? '${id.split('__')[0]}__' : '';`
-- src/process/process-records.ts:17: `? own === '${r.names.installation}__'`
-- src/process/process-records.ts:18: `: r.name.startsWith(own) || r.participants.some(p => p.id.startsWith(own)))));`
-- src/process/process-standing.ts:20: `&& e.call.name.includes('__')) && this.stands(r, actor));`
-- src/process/processes.ts:25: `return (campaign.module.objectives ?? []).filter(o => (!own || o.id.startsWith('${own}__'))`
 
 ### semantic: row-by-label (9)
 
@@ -284,14 +258,13 @@ SceneModel decides whether to keep the addressee in a short label by matching th
 - src/presentation/question-title.ts:26: `const named = names.find(n => question.startsWith('Ask ${n} '));`
 - src/presentation/scene.ts:117: `const asked = whom.test(c.label) ? c.label`
 
-### semantic: said-by-words (4)
+### semantic: said-by-words (3)
 
 a line told or left out by the words of another, or by its own: wants what the line is of carried with it (OR-5203)
 
 - src/presentation/narrator-words.ts:22: `return [...said].some(l => NarratorWords.flat(l).includes(fact)) || aims.some(a => a.startsWith(gist));`
 - src/presentation/narrator.ts:457: `const { fromFacts: facts } = feedback, bare = voiced.length && (/^You do /.test(feedback.result ?? '')`
 - src/presentation/narrator.ts:535: `? feedback.events.map(e => FictionalTime.prose(e.text)).find(e => result === e || result.endsWith(' ${e}')) : `
-- src/campaign/engagement.ts:136: `const before = (first.perceptions ?? []).filter(p => p.kind === 'event' && !first.response?.includes(p.text)`
 
 ### semantic: speech-by-words (1)
 
@@ -576,11 +549,7 @@ lines, 1,527 pages, 956 members of bands). Two first drafts changed play there a
 so: a band known only by a sign was no longer heard, and a thing in a state named `shut` was told
 again. The first was mended; the second read is kept, for ShutWays to drop once told by blocksWhen.
 
-The 21 left are in the list above. Eight ask who installed a relation, a place or an act (ProcessStanding,
-Charge, KnownCountry, MapRows, Prologue, the processes' two); the rest want a fact the authors do
-not yet declare: what a place is (Moods, SiteScale), whom an aim, a fact or a line names
-(Acquainted, GroundRules, Telling), a name's epithet, the ground a site stands on, a fight's
-`felled`.
+The second round took the 21 to 9 the same day (below).
 
 ## Seen by form (OR-9547, 28 December)
 
@@ -591,5 +560,35 @@ rose from 21 to 159 by the patterns alone, kept apart as `engine-word-reads.wide
 21 are given no room. Two families are new in it: **act-by-spelling** (`/^buy_/`, `go(`: which act,
 or what kind of act, from the front of its id) and **own-words-back** (`level 3`, `Day 4`, a season:
 a value the engine made, read out of its own words). A regex kept in a constant and tested there
-(`LandModel.tract.test(id)`, about 60) is still not seen, nor an `includes` on a variable of a name
+(`LandModel.tract.test(id)`, about 45 constants) is still not seen, nor an `includes` on a variable of a name
 the patterns do not know.
+
+## The second round (OR-9547, 28 December)
+
+The named reads went from 21 to 9, and those seen by form from 138 to 123: 159 to 132 in all.
+
+- **Whose a relation, a place, a person or a thing is**: `installation` is on them too, and the name
+  a relation was declared by (`InstalledBy.of`, `.as`, `.entity`). The processes, the opening's
+  charge, a story, a country's surveys and the entity card read it.
+- **`felled(group, group)`** is the shared rules' (core.kyr), private, written of every band brought
+  down. Sallowfield's own `felled(group)`, of its villagers, is now `laidLow`.
+- **What a response quotes**: `CampaignEvent.quotes`, the id of the perception, from where the act
+  was broken off (`BrokenBy`).
+- **Who a person is said to be**: `Entity.role`, written where Kyr joins it to the name.
+- **The ground a site stands on**: `LandChart.grounds`. Both are the language's contract at 0.3.5.
+- **What answers a meeting on the road**: the acts that settle what it is told until (`answered`).
+- **The stretch the company is at**: where the land goes from its own cell.
+- `willing` and `tolerates` are the shared rules' names, and are compared whole.
+
+The 9 left, each more than one field with one writer:
+
+- Moods (2): an inn is named so in 46 files of Kyr and a shrine in 39, by their authors; a role
+  would be a word on each.
+- SceneModel's told and asked (1): whether a row tells someone or asks them is only in the words its
+  author gave it, on every topic and act.
+- Acquainted (1), GroundRules (1), Telling (1): whom an aim, a fact or a line names, where it names
+  them in plain words and not by reference.
+- SiteScale (1): whether a level rises or goes down, of every authored site.
+- Spoken (1): quoted speech inside a topic's prose, which Kyr does not mark.
+- ShutWays (1): a thing in a state named `shut`, told once; kept by the lead's ruling, since the
+  change would touch 121 lines.

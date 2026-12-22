@@ -1,3 +1,4 @@
+import { InstalledBy } from '../installed-by';
 import type { CampaignView } from '../campaign-view';
 import { type Entity, ObservationText, World } from 'kyr-lang';
 import { PlayerView } from '../presentation/player-view';
@@ -105,6 +106,6 @@ export class EntityCard {
     const at = world.one('at', entity.id);
     return { name: entity.name, ...entity.alias ? { alias: entity.alias.name } : {},
       ...entity.roles?.length ? { roles: entity.roles.map(r => r.name) } : {},
-      module: /^(.+?)__/.exec(entity.id)?.[1] ?? '(the base module)', ...at ? { at } : {}, facts, measures };
+      module: InstalledBy.of(entity) ?? '(the base module)', ...at ? { at } : {}, facts, measures };
   }
 }
