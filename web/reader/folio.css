@@ -235,13 +235,9 @@
 :root [data-theme="folio"] .character .saves li { display: grid; gap: 0; padding: 4px 0; border-top: 1px solid var(--hair); }
 :root [data-theme="folio"] .character .saves .line { font: 500 var(--fs-body)/1.35 var(--do); color: var(--ink); font-variant-numeric: tabular-nums; }
 :root [data-theme="folio"] .character .saves small { font: 400 var(--fs-caption)/1.4 var(--do); color: var(--dim); }
-/* Who they are: the persona's four quarters at the column's foot, each its name small over its words. */
+/* Who they are: their story at the column's foot. */
 :root [data-theme="folio"] .character .persona { margin-top: 6px; }
-:root [data-theme="folio"] .character .persona .quarters { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0; }
-:root [data-theme="folio"] .character .persona .quarters > div { padding: 5px 0; border-top: 1px solid var(--hair); }
-:root [data-theme="folio"] .character .persona dt { font: 500 var(--fs-caption)/1.5 var(--do); color: var(--dim); }
-:root [data-theme="folio"] .character .persona dd { margin: 2px 0 0; font: 400 var(--fs-body)/1.45 var(--told); color: var(--ink); }
-:root [data-theme="folio"] .character .persona dd span { white-space: nowrap; }
+:root [data-theme="folio"] .character .persona p { margin: 2px 0 0; font: 400 var(--fs-body)/1.5 var(--told); color: var(--ink); }
 /* B, what they do; E, the build; C, what they carry; D, where they stand. */
 :root [data-theme="folio"] .character :is(.progress, .development) { font-size: var(--fs-body); }
 /* What they do (slice 2): each act a line read in place, its name, its kind small, its dice, its figures quiet after;

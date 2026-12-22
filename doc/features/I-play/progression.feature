@@ -93,3 +93,14 @@ Feature: Levels and growth
       (asks/2026-12-12-feats.md (archived: docs-decisions-2026-12-28); doc/design/feats-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M22-beta, Game
+
+  @OR-10497 @P2 @requirement
+  Scenario: A calling's techniques come as a trail over its levels, not a cluster at its first
+    Wanted: Feats and techniques spread over the levels nearer the SRD's own, and a cluster ("the bard starts with too
+      much") broken into a trail. As it stands (28 Dec) a warrior begins with ten techniques and gains five by the
+      seventeenth level, a bard with six and gains one, at the ninth; no calling gains anything at its second but the
+      mystic. Accepted where no playable calling begins with more than four beside its guard, and none goes more than
+      three levels without something new to the twelfth | the owner, 28 December
+      (asks/2026-12-28-sheet-encyclopedia-loops.md)
+    Status: open (28 Dec)
+    When: M22-beta, Game

@@ -1,4 +1,4 @@
-import { Fragment, useState } from 'react';
+import { useState } from 'react';
 import type { MemberRow, Screen } from '../../src/presentation/screen-types';
 import type { Choice } from '../../src/presentation/choice-list';
 import type { CharacterSheet, DevelopmentOption } from '../../src/presentation/character-sheet';
@@ -211,17 +211,11 @@ export class CharacterPage {
       <ul className="saves">{saves.map(b => <li key={b.short ?? b.label}><span className="line">{b.line ?? b.label}</span>
         {b.against && <small>{Typography.curl(`vs ${b.against}`)}</small>}</li>)}</ul></section>;
   }
-  // Who they are (eco's persona): the four quarters of their graded words as the world holds them, each word alone and
-  // in its quarter's order (CharacterSheet.persona), kept whole at a line's end: a portrait in words, never a table of
-  // figures, with or without the figures earned.
+  // Who they are: the story of their graded words as the world holds them (CharacterSheet.persona).
   static Persona({ member: m }: { member: MemberRow }) {
-    const quarters = m.sheet?.persona;
-    if (!quarters) { return null; }
-    return <section className="persona" aria-label="Who they are"><h3>Who they are</h3>
-      <dl className="quarters">{quarters.map(q => <div key={q.id}><dt>{q.name}</dt>
-        <dd>{q.words.map((w, i) => <Fragment key={w.id}>{i ? ', ' : ''}<span>{w.word}</span></Fragment>)}</dd>
-      </div>)}</dl>
-    </section>;
+    const told = m.sheet?.persona;
+    return told ? <section className="persona" aria-label="Who they are"><h3>Who they are</h3>
+      <p>{Typography.curl(told)}</p></section> : null;
   }
   // What the blow's line and the body already say, not said again in the Fighting column.
   static readonly banded: ReadonlySet<string> = new Set(['Hit points', 'Strikes with', 'To land a blow', 'To act first',

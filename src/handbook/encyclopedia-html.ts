@@ -207,8 +207,7 @@ export class EncyclopediaHtml {
     const rules = e.rules?.length ? `<div class="rules"><p class="label">${EncyclopediaHtml.rulesNamed(e.id, creature)}</p>${
       e.rules.map(r => this.rule(r)).join('')}</div>` : '';
     const body = creature || ancestry ? facts + text + parts + rules
-      : spell ? facts + rules + text + parts
-        : text + parts + facts + rules;
+      : text + parts + facts + rules;
     return `<article class="item entry${family}" id="${HandbookHtml.anchor(e.id)}"><h3>${EncyclopediaHtml.named(e.id)}${
       EncyclopediaHtml.esc(e.title)}</h3>`
       // A creature by its painting, as play shows it (the owner, 6 November: the bestiary and the menagerie).

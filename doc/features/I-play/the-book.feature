@@ -294,3 +294,26 @@ Feature: The Book that grows to hold skills, abilities, perks, knowledge, a comp
       alone | split from OR-9990 (books3-1225, 25 Dec)
     Status: open (25 Dec)
     When: M22-beta, Game
+
+  @OR-10496 @P2 @defect
+  Scenario: The book says what a thing does, story first and then its effects, and a relic is on its own shelf too
+    Wanted: The books' small cards show the effect, and the narrative before it, everywhere; the Staff of Power is found
+      under the things of power | the owner, 28 December (asks/2026-12-28-sheet-encyclopedia-loops.md)
+    Spec: test/small/book-effects.test.ts
+    In: what the encyclopedia says a thing does
+    Test: says what every thing of power does as a fight is fought, and what bearing it gives
+    Status: closed (28 Dec): eighteen things of power said nothing of what they do on a blow or as a fight begins (the
+      Staff of Power's 3d6 of force, all of the Sword of Ages), and seven modifiers had no words; a spell's page told
+      its figures before its account; a card stopped at the first sentence, and five were read from a table's bare row;
+      the six relics stood under Wonders alone. Three things are still in neither shelf, since half of what they do is
+      not played (the turning rings, the Dun Rì waystone)
+    When: M22-beta, Game
+
+  @OR-10498 @P2 @requirement
+  Scenario: Great staves that rival the Staff of Power, each best at something
+    Wanted: A bunch of new powerful staves that give the Staff of Power a run for its money, so that it is not plainly
+      the best; drawn from what the tournament finds strongest among items, as inspiration for more of the kind. Accepted
+      where, borne by casters of three callings at three levels, no staff is best in more than half the readings
+      | the owner, 28 December (asks/2026-12-28-sheet-encyclopedia-loops.md)
+    Status: open (28 Dec)
+    When: M22-beta, Game

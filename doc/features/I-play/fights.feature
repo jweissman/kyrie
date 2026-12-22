@@ -828,3 +828,15 @@ Feature: Fights that cost
       in four (OR-10020, OR-10211). Read by code, not met in play | reviewing OR-10391 (danger-1228)
     Status: open (28 Dec)
     When: M22-beta, Game
+
+  @OR-10499 @P2 @requirement
+  Scenario: Who beats whom goes round, by calling first
+    Wanted: Loops of advantage as in rock, paper, scissors: three callings, then five; then weapons, armour, abilities,
+      things of power and ancestries | the owner, 28 December (asks/2026-12-28-sheet-encyclopedia-loops.md)
+    Status: open (28 Dec). Read by scripts/balance/duels.ts, sixty duels a pair, both sides by the game's own tactics, at
+      levels 1, 3, 6 and 10: no loop of three, four or five at any (a link counted at 55 in a hundred). The callings are
+      a ladder: warrior (wins 89 to 94 in a hundred), cleric (80 to 86), ranger (61 to 67), then the rest. Of "cleric
+      beats thief beats fighter beats cleric", the first holds (82 to 97) and the last (61 to 68); thief beats fighter
+      0 to 10. The nearest five: warrior, cleric, thief, mage, and round to warrior, which lacks thief over mage (33 to
+      43) and mage over warrior (3 to 18). First lever: the warrior's ten beginning techniques (OR-10497)
+    When: M22-beta, Game

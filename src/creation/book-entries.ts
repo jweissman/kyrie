@@ -71,7 +71,8 @@ export class BookEntries {
     for (const s of ss) {
       if (!into.sections.has(s.id)) { into.sections.set(s.id, { section: s, chapter, ...parent ? { parent } : {} }); }
       (s.entries ?? []).forEach((entry, at) => {
-        if (!into.entries.has(entry.id)) { into.entries.set(entry.id, { entry, chapter, section: s, at }); }
+        const had = into.entries.get(entry.id)?.entry;
+        if (BookPeek.fuller(had, entry) !== had) { into.entries.set(entry.id, { entry, chapter, section: s, at }); }
       });
       BookEntries.walk(chapter, s.sections ?? [], into, s);
     }

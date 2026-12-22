@@ -12,6 +12,7 @@ import { Bestiary } from '../ports/bestiary';
 import type { Amount, Area, ArenaAbility, Effect, Save, Target } from 'kyr-lang';
 import { Positions } from '../rules/positions';
 import type { Modifiers } from '../rules/modifiers';
+import type { Hooks } from '../rules/catalog-schema';
 
 type Expression = Parameters<Deem['explain']>[0] & object;
 type Interval = { min: number; max: number };
@@ -120,7 +121,7 @@ export class MechanicsText {
         case 'enervate': return `take ${amount === '1' ? 'a level' : `${amount} levels`} from ${to}, until a restoration`;
         case 'defend': return 'guard until your next turn';
         case 'flee': return `try to get away from the fight (${MechanicsText.flight()})`;
-        case 'apply': return `${this.holds(e.target === 'self' ? 'you' : to, e.status)} `
+        case 'apply': return `${this.holds(e.target === 'self' && typeof again !== 'string' ? 'you' : to, e.status)} `
           + `${this.named(e.status, told)}${amount ? ` by ${amount}` : ''}${told?.elsewhere?.lasting ? ''
             : ` ${this.duration(e.duration, e.clock).replace(/^(\d)/, 'for $1').replace(/^a /, 'for a ')}`}`;
         case 'remove': return `end ${e.status ? this.named(e.status, told)
@@ -220,7 +221,7 @@ export class MechanicsText {
     const gives = this.modifiers(c.modifiers ?? {}, actor).join(', ');
     const binds = [c.compel ? `the next turn can only be ${Abilities.of(c.compel)?.name ?? c.compel}, nothing else` : '',
       c.forceTarget ? 'whoever has it can strike at nobody but whoever gave it' : ''].filter(Boolean).join('; ');
-    const said = [gives, binds, ...this.hooks(id, actor)].filter(Boolean).join('; and ');
+    const said = [gives, binds, ...this.hooks(c.hooks, undefined, actor)].filter(Boolean).join('; and ');
     // What it does that no figure says (someone takes the blows meant for them), in its own words.
     const own = c.description && c.description !== c.name
       ? c.description.replace(/\.$/, '').replace(/^[A-Z](?=[a-z])/, x => x.toLowerCase()) : '';
@@ -237,12 +238,23 @@ export class MechanicsText {
   // Who "the enemy" of a moment is: the one struck, the attacker, the enemy that charged.
   static readonly others: Record<string, string> = { onAttackHit: 'the one struck', onAttack: 'the one attacked',
     onAttacked: 'the attacker', onMissReceived: 'the attacker', onOffensiveCasting: 'the enemy' };
-  private static hooks(id: string, actor?: Record<string, number>): string[] {
-    const c = Conditions.exact(id)!, { reactions, ...own } = c.hooks ?? {};
+  // The holder is whoever has the condition, or whoever bears the thing (an item's hooks, as the Staff of Power's); as
+  // a fight begins there is no other yet, and whatever a thing does falls on its holder (Battle's setting out).
+  static hooks(hooks: Hooks = {}, holder = 'whoever has it', actor?: Record<string, number>): string[] {
+    const { reactions, ...own } = hooks;
     return Object.entries({ ...own, ...reactions }).flatMap(([when, effects]) => this.moments[when] && effects?.length
       ? [`${this.moments[when]}, ${effects.map(e => e.kind === 'remove' && !e.status ? 'it ends'
-        : this.effect(e, actor, e.target === 'self' ? 'whoever has it' : this.others[when] ?? 'that enemy'))
+        : this.effect(e, actor, e.target === 'self' || when === 'onCombatStart' ? holder
+          : this.others[when] ?? 'that enemy'))
         .join(', and ')}`] : []);
+  }
+  // What a modifier does to being seen, struck at from afar and struck back from.
+  private static seen(m: Modifiers): string[] {
+    const { rangedConcealment: shots, reflectDamagePercent: back } = m;
+    return [shots ? `a shot that lands at them misses ${shots} times in a hundred` : '',
+      m.force ? `armour of force, as good as armour of ${m.force}` : '', back ? `gives back ${back}% of the harm done them` : '',
+      m.seeInvisible ? 'sees the invisible' : '', m.ignoreConcealment ? 'strikes as surely at what is concealed' : '',
+      m.invisible ? 'not picked out by a foe who cannot see the invisible' : ''].filter(Boolean);
   }
   static modifiers(m: Modifiers, actor?: Record<string, number>): string[] {
     const signed = MechanicsText.signed, out: string[] = [];
@@ -274,6 +286,7 @@ export class MechanicsText {
     }
     // How many is the spell's to say (its description: 1d4 and one each three levels); its formula reads badly.
     if (m.images) { out.push('images of them, each as likely as they to take a blow or a touch, one struck gone'); }
+    out.push(...this.seen(m));
     if (m.extraAttacksPerTurn) { out.push(`${m.extraAttacksPerTurn} more ${m.extraAttacksPerTurn === 1 ? 'blow' : 'blows'} a turn`); }
     if (m.criticalRangeIncrease) { out.push(`a telling blow on ${20 - m.criticalRangeIncrease} or more`); }
     if (m.bonusSpellDC) { out.push(`spells ${m.bonusSpellDC} harder to resist`); }

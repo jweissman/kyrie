@@ -8,8 +8,8 @@ import type { DeemValue } from 'deem';
 // order: what the world says of them (CreatureFacts' persona measure) and what their page shows (CharacterSheets) read
 // it. The SRD six are not derived from it yet (OR-7420).
 export type Quarter = 'physical' | 'social' | 'mental' | 'spiritual';
-export interface PersonaScale { words: Record<string, string[]>; tiers: Record<string, number>;
-  quarters: Record<Quarter, string[]> }
+export interface PersonaScale { words: Record<string, string[]>; well: Record<string, boolean[]>;
+  tiers: Record<string, number>; quarters: Record<Quarter, string[]> }
 export class Persona {
   static readonly quarters: readonly Quarter[] = ['physical', 'social', 'mental', 'spiritual'];
   private static scale?: PersonaScale;
@@ -19,6 +19,7 @@ export class Persona {
     const quarters = Object.fromEntries(this.quarters.map(q => [q,
       [...String(template[q]).matchAll(/(?:\{|, )(\w+): /g)].map(m => m[1]!)])) as Record<Quarter, string[]>;
     this.scale = { words: this.groups(tables, 'personaWords') as Record<string, string[]>,
+      well: this.groups(tables, 'personaFeeling') as Record<string, boolean[]>,
       tiers: this.groups(tables, 'personaTier') as Record<string, number>, quarters };
   }
   private static groups(tables: Record<string, unknown>, name: string): Record<string, unknown> {
@@ -52,12 +53,10 @@ export class Persona {
     return Object.fromEntries(this.order.map((a, i) => [a, Number(packed[i])]));
   }
   // The word a value says on its word's own scale.
-  static word(attribute: string, value: number): string {
-    const tier = this.of.tiers[String(Math.min(6, Math.max(1, Math.round(value))))]!;
-    return this.of.words[attribute]![tier]!;
-  }
-  // The quarter a word is in.
-  static quarter(attribute: string): Quarter {
-    return this.quarters.find(q => this.of.quarters[q].includes(attribute))!;
+  static word(attribute: string, value: number): string { return this.of.words[attribute]![this.tier(value)]!; }
+  // Whether that word is well said of somebody, or ill (personaFeeling).
+  static well(attribute: string, value: number): boolean { return this.of.well[attribute]![this.tier(value)]!; }
+  private static tier(value: number): number {
+    return this.of.tiers[String(Math.min(6, Math.max(1, Math.round(value))))]!;
   }
 }

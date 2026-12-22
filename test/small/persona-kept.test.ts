@@ -9,7 +9,7 @@ import { QualityWords } from '../../src/presentation/quality-words';
 import { PersonaFacts } from '../../src/campaign/persona-facts';
 import { Content } from '../../src/content';
 import { ItemCatalog } from '../../src/item-catalog';
-import type { PersonaQuarter } from '../../src/presentation/character-sheet';
+import { PersonaStory } from '../../src/presentation/persona-story';
 
 // Who each of the company is (eco's persona; the owner, 3 and 4 December): drawn by the person template, the one way a
 // person is made, keyed by their own identity, kept on their record and held by the world (core.kyr's persona), and
@@ -25,7 +25,7 @@ const words = (JSON.parse(readFileSync(table, 'utf8')) as {
   personaWords: { groups: Record<string, string[]> } }).personaWords.groups;
 const sheets = (t: Tiny | PlaySession) => {
   const screen = t instanceof Tiny ? t.screen : ScreenModel.build(t.campaign);
-  return screen.party.map(m => (m as { sheet?: { persona?: PersonaQuarter[] } }).sheet?.persona);
+  return screen.party.map(m => (m as { sheet?: { persona?: string } }).sheet?.persona);
 };
 const members = (s: PlaySession) => s.campaign.readout.creatures
   .filter(c => s.campaign.readout.partyIds.includes(c.id));
@@ -54,25 +54,22 @@ describe('a person\'s persona', () => {
       .toEqual(Object.entries(drawn).filter(([w]) => !['wit', 'demeanor'].includes(w)));
     expect(() => made({ wiit: 6 })).toThrow('No persona word wiit');
   });
-  it('is held by the world and shown in four quarters, each word of its own scale, none with a figure', async () => {
+  it('is held by the world and told as a story, each word of its own scale once, none with a figure', async () => {
     const t = await Tiny.start(place(3), { horizon: [], party: [['Ada', 'warrior'], ['Bel', 'mage'], ['Cor', 'cleric']]
       .map(([name, classId]) => ({ name, raceId: 'human', classId })) });
     const shown = sheets(t);
-    expect(shown).toHaveLength(3);
-    for (const quarters of shown) {
-      expect(quarters!.map(q => q.name)).toEqual(['Physical', 'Social', 'Mental', 'Spiritual']);
-      const all = quarters!.flatMap(q => q.words);
-      // Every word but those that grade a quality's own faculty, which the quality's word says (OR-7999).
-      const faculties = Object.values(QualityWords.faculty);
-      expect(all.map(w => w.id).sort()).toEqual(Object.keys(words).filter(w => !faculties.includes(w)).sort());
-      for (const w of all) { expect(words[w.id]).toContain(w.word); }
-      expect(JSON.stringify(quarters)).not.toMatch(/\d/);
-    }
+    expect(shown.map(told => /^\w+/.exec(told!)![0])).toEqual(['Ada', 'Bel', 'Cor']);
+    // Every word but those that grade a quality's own faculty, which the quality's word says (OR-7999).
+    const faculties = Object.values(QualityWords.faculty);
+    expect([...PersonaStory.said].map(String).sort())
+      .toEqual(Object.keys(words).filter(w => !faculties.includes(w)).sort());
     // Each word the page says is the world's fact of them.
-    const ref = t.campaign.module.entities.find(e => e.creatureId === t.screen.party[0]!.id)!.id, held = t.world.number({ kind: 'call', name: 'persona',
-      args: [ref, 'persona_valor'] });
-    expect(shown[0]!.find(q => q.id === 'mental')!.words.find(w => w.id === 'valor')!.word)
-      .toBe(Persona.word('valor', held));
+    const ref = t.campaign.module.entities.find(e => e.creatureId === t.screen.party[0]!.id)!.id;
+    for (const a of PersonaStory.said) {
+      const held = t.world.number({ kind: 'call', name: 'persona', args: [ref, `persona_${a}`] });
+      expect(shown[0]).toContain(Persona.word(a, held));
+    }
+    expect(shown.join(' ')).not.toMatch(/\d|\{|\[|undefined/);
   });
   it('is the same on replay, and kept and opened again', async () => {
     const t = await Tiny.start(place(1), { horizon: [] }), replay = await Tiny.start(place(1), { horizon: [] });
@@ -85,9 +82,8 @@ describe('a person\'s persona', () => {
   });
   it('says the company\'s wealth by its coin, and its sway by its station', async () => {
     const t = await Tiny.start(place(1, 'station_aristocrat'), { horizon: ['station'] }), c = members(t.session)[0]!;
-    const said = (id: string) => sheets(t)[0]!.find(q => q.id === 'social')!.words.find(w => w.id === id)!.word;
-    expect(said('wealth')).toBe(Persona.word('wealth', PersonaFacts.wealth(c.state.gold)));
-    expect(said('sway')).toBe('influential');
+    expect(sheets(t)[0]).toContain(` ${Persona.word('wealth', PersonaFacts.wealth(c.state.gold))}`);
+    expect(sheets(t)[0]).toContain('clan is influential.');
     expect([0, 7, 8, 59, 60, 2000].map(n => PersonaFacts.wealth(n))).toEqual([1, 1, 2, 2, 3, 6]);
   });
 });

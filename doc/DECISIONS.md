@@ -1812,6 +1812,12 @@ The review's order is taken for OR-10482: the planner sound, the world of a narr
 
 Source: asks/2026-12-28-world-substrate.md. Capability: VI-platform/layers.feature. Rows: OR-10482, OR-10485, OR-10483.
 
+### DR-364 · The character told as a story; the book's story before its effects; advantage goes round · 2026-12-28 · active
+
+The owner's thoughts of 28 December, and the calls taken on them. The sheet's graded words are one story in place of four lists, each word judged well or ill beside the words themselves; the trade is that a word is found by reading, not by its column. Every entry and every card of the book tells the story first and then the effects, and an entry with an effect always shows it; a spell's page gives up the SRD's figures-first order for it. A relic stands on its own shelf as well as among the wonders. Techniques are to be a trail over the levels, great staves to rival the Staff of Power, and advantage to go round among the callings: read first by duels, then moved by the trail, since the strongest calling is the one that begins with most. The aim is a loop that can be felt, never an even share for all.
+
+Source: asks/2026-12-28-sheet-encyclopedia-loops.md. Capability: I-play/sheet-kinds.feature. Rows: OR-10495, OR-10496, OR-10497, OR-10498, OR-10499.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

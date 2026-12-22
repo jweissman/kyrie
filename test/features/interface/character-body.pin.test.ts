@@ -5,6 +5,7 @@ import { Tiny } from '../../support/tiny';
 import { CombatProjection } from '../../../src/combat-projection';
 import { Effects } from '../../../src/effects';
 import { Fighting } from '../../../src/rules/fighting';
+import { PersonaStory } from '../../../src/presentation/persona-story';
 import { QualityWords } from '../../../src/presentation/quality-words';
 import { CharacterSheets } from '../../../src/presentation/character-sheet';
 import type { MemberRow } from '../../../src/presentation/screen-types';
@@ -44,10 +45,9 @@ describe('Interface › The character and the body', () => {
   });
   it('holds no persona word for a quality\'s faculty: one word per faculty', async () => {
     const sheet = (await mage()).screen.party[0]!.sheet!, faculties = Object.values(QualityWords.faculty);
-    expect(sheet.persona?.length).toBe(4);
-    expect(sheet.persona!.flatMap(q => q.words.map(w => w.id)).filter(w => faculties.includes(w))).toEqual([]);
+    expect(PersonaStory.said.filter(w => faculties.includes(w))).toEqual([]);
     const words = new Set(Object.values(QualityWords.scales).flat());
-    expect(sheet.persona!.flatMap(q => q.words.map(w => w.word)).filter(w => words.has(w))).toEqual([]);
+    expect(sheet.persona!.split(/[^\w-]+/).filter(w => words.has(w))).toEqual([]);
   });
   it('says the armour class a fight reads, and the armour worn by its name', async () => {
     const t = await mage(), m = t.screen.party[0]!, c = t.campaign.readout.creatures.find(x => x.id === m.id)!;

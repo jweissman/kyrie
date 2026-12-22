@@ -202,6 +202,37 @@
    ]
   }
  },
+ "personaFeeling": {
+  "discriminator": "attribute",
+  "groups": {
+   "verve": [false, true, false, false],
+   "brawn": [false, true, true, true],
+   "cunning": [false, false, false, false],
+   "agility": [false, true, true, true],
+   "guile": [true, true, true, false],
+   "vigor": [false, false, true, true],
+   "wealth": [false, true, true, false],
+   "sophistication": [true, true, true, true],
+   "sway": [false, false, true, true],
+   "worldliness": [false, true, true, true],
+   "acuity": [false, true, true, true],
+   "gravity": [false, true, true, false],
+   "education": [false, true, true, true],
+   "disposition": [false, true, true, true],
+   "valor": [false, true, true, true],
+   "presence": [false, true, true, true],
+   "wit": [false, true, false, false],
+   "empathy": [false, true, true, true],
+   "integrity": [false, true, true, true],
+   "beauty": [false, true, true, true],
+   "warmth": [false, true, true, true],
+   "resolve": [false, true, true, false],
+   "philosophy": [false, false, true, true],
+   "faith": [false, true, true, false],
+   "demeanor": [false, false, true, true],
+   "justice": [false, false, false, true]
+  }
+ },
  "personaTemperament": {
   "discriminator": "kind",
   "groups": {

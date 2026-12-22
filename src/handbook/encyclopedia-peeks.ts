@@ -1,5 +1,5 @@
-import type { BookData, BookSection } from '../presentation/books';
-import { BookPeek, type Peek } from '../presentation/book-peek';
+import type { BookData, BookEntry, BookSection } from '../presentation/books';
+import { BookPeek } from '../presentation/book-peek';
 
 // The book apart's peeks (OR-9990): a wikilink, or a cross-reference, hovered (or held by touch, or reached by the
 // keyboard) shows its entry's head (BookPeek, from the engine's entry data) in a small card under the line it stands
@@ -8,13 +8,13 @@ import { BookPeek, type Peek } from '../presentation/book-peek';
 // text in a way that makes words unreadable); it is no control (it takes no pointer), and goes when the pointer leaves,
 // the page scrolls, a touch lands elsewhere or Escape is pressed. A hold opens the peek instead of the link.
 export class EncyclopediaPeeks {
-  private readonly heads = new Map<string, Peek>();
+  private readonly entries = new Map<string, BookEntry>();
   constructor(data: BookData) {
     for (const c of data.chapters) { this.walk(c.sections); }
   }
   private walk(sections: readonly BookSection[]) {
     for (const s of sections) {
-      for (const e of s.entries ?? []) { if (!this.heads.has(e.id)) { this.heads.set(e.id, BookPeek.of(e)); } }
+      for (const e of s.entries ?? []) { this.entries.set(e.id, BookPeek.fuller(this.entries.get(e.id), e)); }
       this.walk(s.sections ?? []);
     }
   }
@@ -25,8 +25,8 @@ export class EncyclopediaPeeks {
       .flatMap(m => m[1] ? [m[1]] : [...m[0].matchAll(/\?entry=([^"&#]+)"/g)].map(x => x[1]!))
       .map(x => decodeURIComponent(x)));
     const heads = Object.fromEntries([...named].flatMap(id => {
-      const h = this.heads.get(id);
-      return h ? [[id, [h.title, h.kind ?? '', h.line ?? '']]] : [];
+      const e = this.entries.get(id), h = e && BookPeek.of(e);
+      return h ? [[id, [h.title, h.kind ?? '', h.line ?? '', h.does ?? '']]] : [];
     }));
     return `<script type="application/json" id="peeks">${JSON.stringify(heads).replace(/</g, '\\u003c')}</script>`;
   }
@@ -39,6 +39,7 @@ export class EncyclopediaPeeks {
 .peek .peek-kind { display: block; margin-top: 2px; font: 600 11px/1.3 var(--do); letter-spacing: .18em;
   text-transform: uppercase; color: var(--dim); }
 .peek p { margin: 6px 0 0; }
+.peek .peek-does { padding-top: 6px; border-top: 1px solid var(--rule); font: 400 13px/1.45 var(--do); }
 a.wikilink, .see a { -webkit-touch-callout: none; }
 `;
   static readonly script = `
@@ -60,6 +61,7 @@ a.wikilink, .see a { -webkit-touch-callout: none; }
     card.replaceChildren(); line('b', '', h[0]);
     if (h[1]) { line('span', 'peek-kind', h[1]); }
     if (h[2]) { line('p', '', h[2]); }
+    if (h[3]) { line('p', 'peek-does', h[3]); }
     card.hidden = false;
     const r = a.getBoundingClientRect(), w = card.offsetWidth, ht = card.offsetHeight;
     const top = r.bottom + 8 + ht <= innerHeight ? r.bottom + 8 : Math.max(8, r.top - 8 - ht);

@@ -38,9 +38,10 @@ export class EncyclopediaKinds {
       text: [w.seen, w.taken], facts: [...w.sign ? [['Noticed', w.sign] as [string, string]] : [],
         ['Approached', w.verb], ['Afterwards', w.after]] };
   }
-  // The things of power that are not wonders: treasure, worn and wielded or used up.
+  // The things of power: treasure, worn and wielded or used up, the relics among them (the owner, 28 December: "I
+  // couldn't find staff of power under magic items").
   static treasure(items: CanonItemReader): Section[] {
-    const all = Object.keys(catalogWonders.items).filter(id => !this.relics.has(id)).flatMap(id => {
+    const all = Object.keys(catalogWonders.items).flatMap(id => {
       const i = items.definition(id);
       return i ? [CompanyChapters.item(id, i)] : [];
     }).sort((a, b) => a.title.localeCompare(b.title));

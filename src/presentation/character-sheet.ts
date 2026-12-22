@@ -22,7 +22,8 @@ import { SkyGifts } from '../rules/sky-gifts';
 import { PerkText } from './perk-text';
 import { QualityWords } from './quality-words';
 import { SettingPort } from '../ports/setting-port';
-import { Persona, type Quarter } from '../ports/persona';
+import { Persona } from '../ports/persona';
+import { PersonaStory } from './persona-story';
 import { CompanySenses } from './company-senses';
 import { BattleLines, type BattleLine } from './battle-line';
 import { DoesRows, type DoesRow, type SpellSlots } from './does-rows';
@@ -71,12 +72,11 @@ export interface CharacterSheet {
   specialty?: { name: string; about: string; of: string; prayers: boolean };
   // The sign they were born under and every gift of it, each by its rule (OR-117: "Just give them both things").
   born?: { sign: string; gifts: string[] };
-  // Who they are, in the four quarters of eco's graded words (see Persona), as the world holds them (core.kyr's
-  // persona): a portrait in words, each word alone, never its figure beside it; a quality's own faculty (the brawn
-  // of strength, the acuity of intelligence) said once, by the quality's word, not again here (OR-7999).
-  persona?: PersonaQuarter[];
+  // Who they are, told as a story of eco's graded words (PersonaStory), as the world holds them (core.kyr's persona),
+  // never a figure; a quality's own faculty (the brawn of strength, the acuity of intelligence) is said once, by the
+  // quality's word, not again here (OR-7999).
+  persona?: string;
 }
-export interface PersonaQuarter { id: Quarter; name: string; words: { id: string; word: string }[] }
 // One way to spend a level's development, with what it would change, worked out by doing it to a copy.
 export interface DevelopmentOption {
   kind: 'quality' | 'skill'; id: string; name: string; text?: string; changes: string[];
@@ -122,22 +122,22 @@ export class CharacterSheets {
     const development = this.development(catalog, c, {
       ...at, ...developing ? { opens: Openings.of(campaign) } : {}, named,
       why: asleep ? `Not while ${c.name} sleeps` : 'Not just now' });
-    const persona = at.ref ? this.persona(campaign, at.ref) : undefined;
+    const persona = at.ref ? this.persona(campaign, at.ref, c) : undefined;
     const kept = this.sheet(catalog, c), sheet = { ...kept, worn: WornSlots.lit(kept.worn, c, !!at.unlit) };
     return { sheet: persona ? { ...sheet, persona } : sheet, ...development ? { development } : {} };
   }
-  // A member's persona as the world holds it (the company's own knowledge of itself: CompanySenses), quarter by
-  // quarter, each word alone (never its figure:
-  // doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28)); none where it holds none of
-  // them. One word per faculty: the words that grade a quality's faculty (QualityWords.faculty: intellect under
-  // mental, might under physical) are left to the quality's own word, which the sheet says from the score the rules
-  // read (the cold rounds' "INTELLIGENCE dense" beside "Mental incisive": OR-7999).
-  static persona(campaign: CampaignView, ref: string): PersonaQuarter[] | undefined {
+  // A member's persona as the world holds it (the company's own knowledge of itself: CompanySenses), told as their
+  // story (PersonaStory), never its figures: doc/design/character-page-2026-12-11.md (archived:
+  // docs-prune-2026-12-28); none where the world holds none of it. The words that grade a quality's faculty
+  // (QualityWords.faculty: intellect, might) are left to the quality's own word, which the sheet says from the score
+  // the rules read (the cold rounds' "INTELLIGENCE dense" beside "Mental incisive": OR-7999).
+  static persona(campaign: CampaignView, ref: string, c: Creature): string | undefined {
     const held = CompanySenses.persona(campaign, ref, Persona.order);
-    const faculties = new Set(Object.values(QualityWords.faculty));
-    return held && Persona.quarters.map(q => ({ id: q, name: q.replace(/^./, x => x.toUpperCase()),
-      words: Persona.of.quarters[q].filter(a => !faculties.has(a))
-        .map(a => ({ id: a, word: Persona.word(a, held[a]!) })) }));
+    if (!held) { return undefined; }
+    // Their own, or the company's where they are all of it (VoiceContext.pronoun: creation says the hero's of it).
+    const world = campaign.world, alone = campaign.readout.partyIds.length === 1, said = world.relates('pronouns')
+      ? world.one('pronouns', ref) ?? (alone && campaign.playerActor ? world.one('pronouns', campaign.playerActor) : undefined) : undefined;
+    return PersonaStory.of(c.name, said?.replace(/^pron_/, ''), held);
   }
   // The module's skills, found once for its entities (again where they grow), not by going through every entity for
   // every member's sheet on every page (OR-863).
