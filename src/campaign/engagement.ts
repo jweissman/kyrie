@@ -57,9 +57,9 @@ export class Engagement {
   // fall on Captain Morrow"), and the band's own onslaught, said by its warning running out in the same command, had
   // been told over the place after the fight, won or run from (OR-10024).
   private static unheralded(host: EngagementHost, result: CommandResult) {
-    const event = result.kept, player = host.playerActor, op = event && host.operator(event.action);
+    const event = result.kept, player = host.playerActor, op = host.operator(event.action);
     const foe = op?.bindings?.opponent;
-    if (!event?.combat.length || !player || op?.schema !== 'attack' || op.bindings?.actor !== player || !foe) { return; }
+    if (!event.combat.length || !player || op?.schema !== 'attack' || op.bindings?.actor !== player || !foe) { return; }
     const line = event.perceptions?.find(p => p.assailants?.includes(foe));
     if (!line) { return; }
     const { response, ...rest } = event;
@@ -76,7 +76,7 @@ export class Engagement {
   // The attack the company is drawn into: the standard attack, against the assailant, where they stand. A company
   // that has just run from a fight it chose has gone back the way it came first, and is not fallen on again by what
   // it ran from (the cold playtest fled the cave spiders, and "The ferocious cave spiders come at you!" followed).
-  // result: the command's, as it stands (its part not yet written, which a company that ran is kept by).
+  // result: the command's, as it stands (its last part, which a company that ran is kept by).
   static assault(host: EngagementHost, result: CommandResult): Operator | undefined {
     this.unheralded(host, result);
     this.withdraw(host, result);
@@ -94,7 +94,7 @@ export class Engagement {
   }
   static battle(host: { encounterBattle(id: string, assault: boolean): Battle }, act: Operator,
     result: CommandResult, earlier?: Battle): Battle {
-    result.write();
+    result.count();
     const battle = host.encounterBattle(act.id, true);
     if (earlier) {
       battle.previous = { battle: earlier, onset: this.arrival(result.event, act.bindings!.opponent!).lines };
@@ -172,7 +172,7 @@ export class Engagement {
   }
   private static withdraw(host: EngagementHost, result: CommandResult) {
     const event = result.kept, player = host.playerActor, world = host.world;
-    if (!event || !player || !this.ran(event)) { return; }
+    if (!player || !this.ran(event)) { return; }
     const here = world.one('at', player), back = this.cameFrom(host.history, player, here);
     if (!back || !here) { return; }
     // Whoever would have come at it where it stood does not, and is not said to: the company has gone. Every one of

@@ -210,14 +210,16 @@ export class Campaign implements WatchHost {
   get minutes(): number | undefined { return this.current.minutes; }
   get partyIds(): readonly string[] { return this.current.partyIds; }
   get readWorld() { return KeptReading.memo.bind(KeptReading, this.world); }
-  // The log, the action schemas and the company as it would fight, likewise without copies. Never change them.
-  get history() { return this.record.entries; } get schemaList() { return this.definition?.schemas ?? []; }
+  // The record (and, while a command is under way, the parts of it done, held by its result: CommandRecord.history),
+  // the action schemas and the company as it would fight, likewise without copies. Never change them.
+  get history() { return this.record.history; }
   // Play sees a province once its whole joins. Assembly and saves keep every reservation in installations.
   get installed(): string[] { return this.installations.filter(m => !m.head).map(m => m.id); }
   get fighters(): Fighter[] { return this.current.partyIds.map(id => CombatProjection.fighter(this.catalog, this.creatures.get(id), 'fighters')); }
-  get events() { return structuredClone(this.history); }
+  get events() { return structuredClone(this.history); } get schemaList() { return this.definition?.schemas ?? []; }
   // The result of the command a session has open, until it closes: what comes after the act is kept by its hand.
   get result(): CommandResult | undefined { return this.opened; } private opened?: CommandResult;
+  private acted(...a: Parameters<Campaign['complete']>) { return new CommandResult(this.record, this.complete(...a)); }
   private open(result: CommandResult) { if (this.command) { this.opened = result; } return result.written(); }
   // The world as last committed (see CommittedWorld): its facts are written into the state only when it is read whole.
   private committed = new CommittedWorld();
@@ -270,7 +272,7 @@ export class Campaign implements WatchHost {
       try {
         battle = action.resolve?.name === 'combat' ? this.encounterBattle(id) : undefined;
         if (battle) { play(battle); }
-        const result = new CommandResult(this.record, this.complete(action, checkpoint, battle)); let met = 0;
+        const result = this.acted(action, checkpoint, battle); let met = 0;
         for (let a = Engagement.assault(this, result); a; a = Engagement.next(this, result, battle, ++met)) {
           const was = this.creatures.held(); play(battle = Engagement.battle(this, a, result, battle));
           result.fought(Engagement.after(this, result, this.complete(a, { ...this.checkpoint(), was }, battle), a)); }
@@ -284,7 +286,7 @@ export class Campaign implements WatchHost {
       try {
         battle = action.resolve?.name === 'combat' ? this.encounterBattle(id) : undefined;
         if (battle) { await play(battle); }
-        const result = new CommandResult(this.record, this.complete(action, checkpoint, battle)); let met = 0;
+        const result = this.acted(action, checkpoint, battle); let met = 0;
         for (let a = Engagement.assault(this, result); a; a = Engagement.next(this, result, battle, ++met)) {
           const was = this.creatures.held(); await play(battle = Engagement.battle(this, a, result, battle));
           result.fought(Engagement.after(this, result, this.complete(a, { ...this.checkpoint(), was }, battle), a)); }
@@ -431,7 +433,6 @@ export class Campaign implements WatchHost {
   // canonless: of a setting of its own, without the canon (CanonInstall.dated), whose people none of the canon's
   // likenesses are of (Sittings.painted).
   commitWorld(world: World) { this.commit(world); } get canonless(): boolean { return !!this.current.canonless; }
-  amend(event: CampaignEvent) { this.history[this.history.length - 1] = EventDelta.copied(event); }
   advanceWatch(combat: CombatEvent[], asleep = false) { return Installed.within(this.installation, () => {
       const elapsed = ++this.current.elapsed;
       const scene = { world: this.world, actors: this.live, player: this.playerActor, asleep, seed: this.current.seed };

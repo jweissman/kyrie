@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { ModuleWriter, type Operator } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
 import { Campaign } from '../../src/campaign/campaign';
+import type { CommandRecord } from '../../src/campaign/command-record';
 import { CommandLedger } from '../../src/campaign/command-ledger';
 import { RandomStreams } from '../../src/rules/random-streams';
 
@@ -90,6 +91,18 @@ describe('the ledger of what was done', () => {
     const restored = Campaign.restore(c.save());
     restored.execute(restored.offered().find(o => o.schema === 'wait')!.id);
     expect(restored.history.map(e => e.resolution?.id)).toEqual([...all, 'command:4:0']);
+  });
+  it('counts each part as it is done, and the record keeps them together once all are', async () => {
+    const t = await warned(), c = t.campaign, record = (c as unknown as { record: CommandRecord }).record;
+    const kept: number[] = [], read: number[] = [];
+    c.execute(c.offered().find(o => o.id.startsWith('light_item(party,t__party_1__candle'))!.id, battle => {
+      kept.push(record.entries.length); read.push(c.history.length); Campaign.autofight(battle);
+    });
+    // Neither fight finds a part of its command kept; each reads those done before it after the record's own.
+    expect(kept).toEqual([2, 2]);
+    expect(read).toEqual([3, 4]);
+    expect(record.entries).toHaveLength(5);
+    expect(c.history).toEqual(record.entries);
   });
   it('counts parts by their act and commands by their acts, and takes them back out', () => {
     const ledger = new CommandLedger();

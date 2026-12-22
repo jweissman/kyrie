@@ -1,24 +1,36 @@
 import type { CampaignEvent } from './campaign-types';
 import { CommandLedger } from './command-ledger';
 
-// The campaign's record: its entries, and beside them the ledger of what was done (CommandLedger), counted as each is
-// kept, so that a draw and a receipt are numbered by the commands and parts done and never by reading the record
-// again (OR-10373).
+// The campaign's record: its entries, and beside them the ledger of what was done (CommandLedger), counted as each
+// part is done, so that a draw and a receipt are numbered by the commands and parts done and never by reading the
+// record again (OR-10373).
 export class CommandRecord {
   private counted?: CommandLedger;
+  // The record as it is read: its entries, and after them, while a command is under way, the parts of it done, which
+  // are not in the record yet (a fight's page says what brought it on: FightBegun). One list for the campaign's life,
+  // which what is reckoned from it as it grows is kept by (LedUnchosen, LedAgain, Spent).
+  readonly history: CampaignEvent[];
   // host: how an act is keyed for its draws (Campaign.actKey: undefined, where it is no act of the world as it stands).
   constructor(private readonly host: { actKey(action: string): string | undefined },
-    readonly entries: CampaignEvent[] = []) {}
-  // Counted from the entries kept once, when first asked (a game restored), and as they are kept thereafter.
+    readonly entries: CampaignEvent[] = []) { this.history = [...entries]; }
+  // Counted from the entries kept once, when first asked (a game restored), and as parts are done thereafter.
   get ledger(): CommandLedger {
-    return this.counted ??= CommandLedger.of(this.entries, e => this.host.actKey(e.action));
+    return this.counted ??= CommandLedger.of(this.history, e => this.host.actKey(e.action));
   }
-  append(event: CampaignEvent): void {
-    this.ledger.enter(this.host.actKey(event.action), !event.prelude);
-    this.entries.push(event);
+  // A part of the command under way done: counted now, for what is drawn after it, and kept when all of it is (append).
+  count(part: CampaignEvent): void {
+    this.ledger.enter(this.host.actKey(part.action), !part.prelude); this.history.push(part);
   }
-  // Back to so many entries: a command undone.
-  back(length: number): void { this.entries.length = length; this.counted?.back(length); }
+  // The last part done, not yet kept, made otherwise (CommandResult.keep).
+  amend(part: CampaignEvent): void { this.history[this.history.length - 1] = part; }
+  // A command's parts kept, all together, in the place of those done.
+  append(parts: readonly CampaignEvent[]): void {
+    this.history.splice(this.entries.length, parts.length, ...parts); this.entries.push(...parts);
+  }
+  // Back to so many entries: a command undone, its parts done or kept.
+  back(length: number): void {
+    this.entries.length = length; this.history.length = length; this.counted?.back(length);
+  }
   // For a copy of the campaign, its entries its own.
   fork(host: CommandRecord['host']): CommandRecord {
     const copy = new CommandRecord(host, structuredClone(this.entries));

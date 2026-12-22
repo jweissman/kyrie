@@ -63,7 +63,7 @@ describe('a player revision', () => {
     expect(moved).not.toBe(world);
     // The log's last entry written again, the world as it was: what is perceived (the chronicle) turns on it.
     const seen = PlayerView.observe(c);
-    c.amend({ ...c.history.at(-1)! });
+    c.history[c.history.length - 1] = { ...c.history.at(-1)! };
     expect(PlayerRevision.of(c)).not.toBe(moved);
     expect(PlayerView.observe(c)).not.toBe(seen);
     expect(PlayerView.observe(c)).toEqual(seen);
