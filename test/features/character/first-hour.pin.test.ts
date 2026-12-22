@@ -30,8 +30,10 @@ const begun = (h: Awaited<ReturnType<typeof made>>) => {
   expect([...h.offered].filter(l => /\bthe old dead\b/.test(l))).toEqual([]);
 };
 describe('Character › Each calling\'s first hour', () => {
+  // Sixty moves since OR-10361's keyed draw: the warrior's hour walks as the monk's had (above the monk), selling the
+  // barrow's first finds in town at forty with no fight yet, and at sixty meets the back-stone's beetles.
   it('as a warrior: down under the stones, sweeping and cleaving', async () => {
-    const h = await made('warrior', 40);
+    const h = await made('warrior', 60);
     begun(h);
     expect(['sweep', 'cleave', 'second_wind'].some(a => h.used.has(a))).toBe(true);
   }, 60000);
