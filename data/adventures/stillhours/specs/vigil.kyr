@@ -56,12 +56,12 @@ Module stillhours_vigil "The Still Hours, the vigil" {
     Expect eddaLate(party) and reached(late).
   }
 
-  Spec bell "finds a collar-bell in the Bare after the wood has gone, and Sorel is given it" seed stillhours
-    from arrive {
-    Play "To Wendle's step", "=day 2 07:00", "To the Bare", "Search here", "Take", "To Wendle's step", "To the green",
-      "To the bakehouse step", "Into Brank's bakehouse", "Give Sorel the bell from the Bare".
-    Expect sorelBell(party).
-  }
+  // The bell given to Sorel is played as data/situations/cats-bell now (test/small/picayunes).
+
+
+
+
+
 
   Spec paid "pays at dawn for the doors held" seed stillhours {
     Roll pass.

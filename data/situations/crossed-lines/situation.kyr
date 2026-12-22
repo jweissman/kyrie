@@ -1,0 +1,48 @@
+Module crossedlines "The crossed lines" {
+  Entity party: group "You".
+  Place home "the house" is room.
+  Place water "the water" is room.
+  Entity keeper: group "the keeper".
+  Relation staked(entity). Relation cut(entity). Relation answered(entity).
+  Entity lines_told: fact "Another boat lays its lines over {keeper}'s, off {water}.".
+  Entity alder_told: fact "An alder off {water} marked where one boat's lines ended and the other's began. It came down two winters ago.".
+  Person rival "the woman in the other boat" at water { Role "a fisher from the far shore, holding her boat off the floats with one oar". Peaceable. Pronouns she. Manner proud. Seen when not cut(keeper). }
+  Observe crossed at water as feature when not staked(keeper) and not cut(keeper) "Two lines of floats lie across each other off the stones, and neither could be drawn without the other.".
+  Observe parted at water as feature when staked(keeper) "A stake stands in the shallows, and a line of floats runs out on either side of it.".
+  Observe alone at water as feature when cut(keeper) "One line of floats lies off the stones. A few cut corks have washed in under it.".
+  Topic ask_lines with keeper "Ask {keeper} about the fishing" when not staked(keeper) and not cut(keeper) once {
+    Says "'Half of it is hers,' says {keeper}. 'She lays her lines over mine. Go down and look. If someone cut them I would not ask who.'".
+    On discuss { Assert knows(actor, lines_told). }
+  }
+  Topic ask_alder with rival "Ask the woman in the other boat about the lines" when not staked(keeper) and not cut(keeper) once {
+    Says "'Mine as far as the alder,' she says. 'It came down two winters ago. Now it is mine as far as I say.'".
+    On discuss { Assert knows(actor, alder_told). }
+  }
+  Action stake "Drive a stake at the alder's stump" at water {
+    Requires knows(actor, alder_told) and not staked(keeper) and not cut(keeper).
+    Time 1 hour.
+    On success { Assert staked(keeper). }
+    Result "The stump is there under the water, and the stake goes in beside it. The woman watches, then begins to draw her line over to her own side.".
+  }
+  Action cut_lines "Cut the other boat's lines" at water {
+    Requires knows(actor, lines_told) and not staked(keeper) and not cut(keeper).
+    Time 10 minutes.
+    On success { Assert cut(keeper). }
+    Result "The cords part one by one. The woman says nothing. She ships her oar and rows for the far shore.".
+  }
+  Topic tell_staked with keeper "Tell {keeper} about the stake" when staked(keeper) once {
+    Says "'Then that is mine, and that is hers,' says {keeper}, and wraps you two smoked perch. 'I could have done that. I was too angry.'".
+    On discuss { Assert answered(keeper). Give 2 rations to actor. }
+  }
+  Topic tell_cut with keeper "Tell {keeper} the lines are cut" when cut(keeper) once {
+    Says "{keeper} counts four coins into your hand, and looks at the water. 'She has two children over there,' says {keeper}.".
+    On discuss { Assert answered(keeper). Increase quantity(actor, gold) by 4. }
+  }
+  Situation lines "The crossed lines" at home {
+    Incident quarrel "the lines laid over each other" of keeper resolved when staked(keeper) or cut(keeper).
+    Core word "word brought back" of keeper after quarrel resolved when answered(keeper).
+    Turn "the lines are parted" when staked(keeper) or cut(keeper).
+    Done when answered(keeper).
+  }
+  Goal false.
+}

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { AssemblyChain, type Element } from '../support/assembly-chain';
+import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { WhyProcess } from '../../src/cli/why-process';
 
 // A prototype of the owner's moves (c) and (d) together (28 December; doc/architecture/mission-22/beta/
@@ -12,7 +13,8 @@ import { WhyProcess } from '../../src/cli/why-process';
 // found and played to its end in a Tiny world; installed in no real world.
 const seeds = Array.from({ length: 40 }, (_, i) => `w${i}`);
 const chain = AssemblyChain.read();
-const base = AssemblyChain.library('lent-lamp');
+// (The lamp is in the library now: data/situations/lent-lamp, OR-10375.)
+const base = NodeBundleSource.shared;
 const kinds = (grown: Element[]) => grown.map(e => `${e.id}:${e.option}`);
 const story = (c: AssemblyChain, seed: string) =>
   c.grow(seed, 'lake').filter(e => e.kind === 'fisherman').map(e => `${e.id}:${c.row(seed, e)?.option}`);
@@ -64,18 +66,18 @@ describe('a generative chain with picayunes attached by element kind', () => {
     await t.play(`To the fishing hut on ${lake}`);
     expect(t.journey.seen()).toContain('an iron ring as wide as a dinner plate');
     await t.play(`Talk to ${man}`, `Ask ${man} about the empty ring`);
-    expect(t.journey.latest).toContain(`The lamp from ${man}'s ring went into ${lake}`);
+    expect(t.journey.latest).toContain(`The lamp from ${man}'s ring was lost off ${lake}`);
     // His history is his own option's, beside the picayune.
     expect(t.journey.matches(`Ask ${man} (how long|whose boat)`).length).toBe(1);
     const record = t.campaign.module.semantic!.find(r => r.kind === 'situation' && r.name.endsWith('lent'))!;
     const phase = () => WhyProcess.phase(t.journey, record)?.id;
     expect(phase()).toBe('lamp');
     expect(t.journey.offers('Hang the lamp')).toBe(false);
-    await t.play(`To ${lake}`, 'Dive for the lamp off the point');
+    await t.play(`To ${lake}`, 'Dive for the lamp off the stones');
     expect(phase()).toBe('turned');
     await t.play(`To the fishing hut on ${lake}`, 'Hang the lamp in the ring over the door');
     expect(phase()).toBe('done');
-    expect(t.journey.latest).toContain(`${man} stands under it`);
+    expect(t.journey.latest).toContain(`${man} lights it, stands under it`);
     expect(t.journey.holds('tlakehutfishermanlamp__lampHung', 't__lake_hut_fisherman')).toBe(true);
     // What happened to him is read back from the commands' lineage: each act that moved a record he takes part in.
     const his = t.campaign.history.flatMap(e => e.lineage?.advanced ?? [])

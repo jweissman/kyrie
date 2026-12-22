@@ -1,9 +1,9 @@
 Module stillhours "The Still Hours" {
   Kind seedling_kind "a Sellow seedling in a bread-crock" is gear worth 0 weighing 1 described "A seedling no longer than a spoon, in a ball of grey mere-mud, in a bread-crock. It has four leaves, and they are all facing the same way.".
-  Kind cat_bell_kind "a small brass bell on a cracked collar" is gear worth 0 weighing 0 described "A brass bell no bigger than a thimble, on a collar gone to leather-dust. Engraved on the bell, very small: D.F.".
-  Discovery bell_found "In the grey crust of the Bare, thirty-one years deep, a collar-bell lies where the roots lifted. The initials on it are Dunn Brank's." { Found by searching bare. }
-  Item cat_bell "a small brass bell on a cracked collar" is cat_bell_kind at bare hidden until bell_found.
-  Relation sorelBell(group).
-  Milestone ms_bell "found Dunn Brank's bell in the Bare" worth 80 when sorelBell(party).
+  // Dunn Brank's bell, lost in the Bare and given to Sorel, is a story of its own now (data/situations/cats-bell),
+  // met on a lake's shore in any country. (Its lines are left blank here, so that what follows keeps its own.)
+
+
+
   Relation seedlingPlanted(group).
 }

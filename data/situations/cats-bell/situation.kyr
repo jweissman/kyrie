@@ -1,0 +1,33 @@
+Module catsbell "The cat's bell" {
+  Entity party: group "You".
+  Place home "the house" is room.
+  Place water "the water" is room.
+  Entity keeper: group "the keeper".
+  Relation bellFound(entity). Relation bellGiven(entity).
+  Entity cat_seen: fact "The cat at {home} has a band of worn fur where a collar was.".
+  Entity brother_lost: fact "{keeper}'s brother went into the reeds off {water} after the cat. The cat came back without its collar; he did not come back.".
+  Observe cat at home as feature when not bellGiven(keeper) "A very old cat lies on the nets. Its neck has a band of worn fur where a collar was." teaches cat_seen.
+  Observe cat_belled at home as feature when bellGiven(keeper) "The old cat on the nets wears a brass bell, with the air of a creature wronged.".
+  Topic ask_cat with keeper "Ask {keeper} about the cat's bare neck" when knows(actor, cat_seen) and not bellGiven(keeper) once {
+    Says "'A bell,' says {keeper}. 'My brother went into the reeds after that cat, in the dark. The cat came back without it. He did not.'".
+    On discuss { Assert knows(actor, brother_lost). }
+  }
+  Action grope "Feel along the shallows for the cat's collar" at water {
+    Requires knows(actor, brother_lost) and not bellFound(keeper).
+    Time 1 hour.
+    On success { Assert bellFound(keeper). }
+    Result "Under the grey crust of old reed you find a collar gone to leather-dust, and on it a brass bell no bigger than a thimble.".
+  }
+  Action give "Give {keeper} the bell" at home before keeper {
+    Requires bellFound(keeper) and not bellGiven(keeper).
+    On success { Assert bellGiven(keeper). Give 3 rations to actor. }
+    Result "'He bought it at the fair. It was a dreadful bell,' says {keeper}. 'All these years I have told myself it was the cat he went after. It was the bell.' You are given what is on the smoke-rack.".
+  }
+  Situation bell "The cat's bell" at home {
+    Incident lost "the collar in the shallows" of keeper resolved when bellFound(keeper).
+    Core given "the bell brought home" of keeper after lost resolved when bellGiven(keeper).
+    Turn "the bell is found" when bellFound(keeper).
+    Done when bellGiven(keeper).
+  }
+  Goal false.
+}

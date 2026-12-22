@@ -52,22 +52,22 @@ EDDA. Four leaves. All facing the same way.
 EDDA (says Edda). It will want a stool. It needs company.
 (Spend seedling_kind from actor.) (seedlingPlanted)
 ---
-SITUATION bare-hint at bare
-[if you know orrin_ran] [when walkDone()] [as sign] *Dunn Brank went after a cat the last time. The cat came back; the man did not. Whatever the cat was wearing is somewhere under this.*
----
-SCENE sorel-bell with sorel
-> [id sorel_bell] [once] [when holding(party, cat_bell_kind)] Give Sorel the bell from the Bare
-*Sorel puts down the dough. She turns the bell over in a floury hand until she finds the letters.*
-SOREL. He bought it at the Fair. The cat never rang. It was a dreadful bell.
-*She sits on a flour sack, quite suddenly.*
-SOREL. Thirty-one years I have been telling myself it was the cat he went after. It was the bell.
-*She laughs, and wipes her eyes with her wrist, and leaves flour on her cheek.*
-SOREL. Take what you like off the rack. All of it, if you like. No: three loaves. I am not a fool.
-(Spend cat_bell_kind from actor.) (sorelBell) (Give 3 rations to actor.)
----
-SITUATION cat-bell-oven at oven
-[if sorelBell] [as ambience] *A very old cat on the flour sacks wears a brass bell, with the air of a creature wronged. It rings when he moves, and Sorel stops what she is doing every time.*
----
+// Dunn Brank's bell is data/situations/cats-bell now; its lines are left blank, so that what follows keeps its own.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 SITUATION seedling-step at notler_step
 [if seedlingPlanted] [as sign] *A bread-crock sits on the first flag, with a seedling in it the length of a spoon. All four leaves face east, and there is a second stool.*
 ---

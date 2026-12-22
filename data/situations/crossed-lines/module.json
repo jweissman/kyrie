@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "about": "The crossed lines (a picayune: the owner, 28 December, move (c)): two boats lay their lines over each other since the alder that marked the halves came down. A stake set where it stood keeps both; or the other boat's lines are cut, and its owner does not come back. Either way the water shows it from then on. Its people and places are roles bound to what it attaches to: who has the trouble (keeper), where they live (home) and the water by it (water). Dealt to a generated country's fishers (data/generation/wild/zones.kyrt).",
+  "unclocked": "the two have fished over each other for two winters, and will go on until somebody parts them",
+  "source": "situation.kyr",
+  "rules": [
+    "core"
+  ],
+  "globals": [
+    "party"
+  ],
+  "imports": [
+    "party",
+    "home",
+    "keeper",
+    "water"
+  ],
+  "at": "home",
+  "roles": {
+    "party": {
+      "type": "group"
+    },
+    "home": {
+      "type": "place"
+    },
+    "keeper": {
+      "type": "group"
+    },
+    "water": {
+      "type": "place"
+    }
+  }
+}

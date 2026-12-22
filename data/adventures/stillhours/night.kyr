@@ -28,23 +28,23 @@ Module stillhours "The Still Hours" {
     Resolve check(actor, stealth, stillness).
     On success { Increase held(site) by 1. Increase owed(actor) by 3. }
     On failure { Increase flinched(site) by 1. Assert strikes(bough, party). }
-    Result "The first trunk comes out of the dark at the end of the Way and does not hurry. It lifts one root as thick as a ship's cable, trailing its hem of earth, and sets it down beyond Edda's chalk; the next root follows. The bark goes by at the height of your face, grey, ridged, glowing a cold green at the knee. You look at the stone with the number on it. The tree goes round the step the way a man goes round a sleeping dog." when at(actor, notler_step) and held(site) + flinched(site) == 1.
-    Result "The Sellow is all round you now, a hillside walking. Trunk after trunk, so near that the doorframe ticks where the bark brushes it, and dust shakes out of the lintel. The air is leaf-mould and cold iron and rain. Somewhere in the crowns a long creak like a ship at anchor; a heron rides a bough at the height of the eaves with its eyes shut, and goes by." when at(actor, notler_step) and held(site) + flinched(site) == 2.
+    Result "The first trunk comes out of the dark at the end of the Way and does not hurry. It lifts one root as thick as a ship's cable, trailing its hem of earth, and sets it down beyond Edda's chalk; the next root follows. You look at the stone with the number on it. The tree goes round the step the way a man goes round a sleeping dog." when at(actor, notler_step) and held(site) + flinched(site) == 1.
+    Result "The Sellow is all round you now, a hillside walking. Trunk after trunk, so near that the doorframe ticks where the bark brushes it, and dust shakes out of the lintel. The air is leaf-mould and cold iron and rain." when at(actor, notler_step) and held(site) + flinched(site) == 2.
     Result "The roots come up and go down. You have stopped counting them. A sapling with a child's wooden horse in its fork goes by at a trot, and you do not turn your head; you are a post, and posts are not interested in horses. The stone with the number on it is warm, and, for the first time, a little bit yours." when at(actor, notler_step).
-    Result "The bakehouse step is warm at your back, and it is the oven they are curious about. A trunk leans in at the doorway and hangs its whole weight a hand's breadth off your face, as if smelling the bread. Then it goes on. A rain of dry red leaves falls on the step with no sound at all, each leaf the shape of the one before." when at(actor, fender_step) and held(site) + flinched(site) == 1.
+    Result "The bakehouse step is warm at your back, and it is the oven they are curious about. A trunk leans in at the doorway and hangs its whole weight a hand's breadth off your face, as if smelling the bread. Then it goes on." when at(actor, fender_step) and held(site) + flinched(site) == 1.
     Result "Inside, the loaves on the rack have begun, very gently, to rise a second time. The wood goes by in the dark with a long wet sound of roots, like a crowd of people eating soup, and a sapling trots past carrying in its lowest fork a child's wooden horse it has been given and has not put down." when at(actor, fender_step) and held(site) + flinched(site) == 2.
     Result "Behind you, Sorel is singing something low and unmusical to the dough. A boy is breathing in the doorway as if he were being very good. You count trunks until you find you are not counting them, and then there are fewer." when at(actor, fender_step).
     Result "The Hollow hums, and the trees come slowly here, and slower, and hold their branches up and out as a man holds his arms in a crowded room. They are not going round you. They are making room." when at(actor, hollow_step) and held(site) + flinched(site) == 1.
     Result "Between the trunks there is light that comes from nowhere: the knee-glow, joined up, a low green floor of it. Things go by in it, in the roots and the forks, that the Sellow has taken up in thirty-one years and means to set down at the Mere: a bell, a wheel, a child's boot, a lantern still burning." when at(actor, hollow_step) and held(site) + flinched(site) == 2.
     Result "A heron settles on the Hollow's turf roof and puts its head under its wing. The kettle inside has stopped humming its own note and taken up the wood's. You stand in the doorway of the one house in Haywad that has never been in any danger, and find it is not the easier post." when at(actor, hollow_step).
-    Otherwise "You flinch. It is a hand's breadth, a step back into the doorway, and the whole near side of the wood turns toward it. A bough comes across the step like an arm across a table, and the stool goes with it. You are on your back in the doorway with no breath. The trunk goes by. It was not interested in you. That was the whole of the danger.".
+    Otherwise "You flinch. It is a hand's breadth, a step back into the doorway, and the whole near side of the wood turns toward it. A bough comes across the step like an arm across a table, and the stool goes with it. You are on your back in the doorway with no breath. The trunk goes by.".
   }
   Action edda_go(actor: group, site: place) "Tell Edda to go" {
     Speaker edda.
     Requires able(actor) and at(actor, site) and at(edda, site) and eddaGoing(actor) and not eddaGone(actor) and held(notler_step) >= 1 and watch(clock) < 112.
     Time 1.
     On success { Retract at(edda, notler_step). Assert eddaGone(actor). Set residentHold(notler_step) to 0. Set eddaArrives() to watch(clock) + 14. }
-    Result "'Go on,' you say. At the end of the lane Edda Wendle turns up her collar and steps out into the Way on the far side of a trunk, going east, at the pace of the trees, with her hands in her pockets. The Sellow goes round her like water round a woman wading the same way. She does not look back. You are glad of it, because you are holding her door, and could not have, if she had.".
+    Result "'Go on,' you say. At the end of the lane Edda Wendle turns up her collar and steps out into the Way on the far side of a trunk, going east, at the pace of the trees, with her hands in her pockets. She does not look back.".
   }
   Action fetch_pipet(actor: group, site: place) "Go out among the trees and hold Pipet still" at fender_step {
     Requires pipetOut(actor).
@@ -76,7 +76,7 @@ Module stillhours "The Still Hours" {
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert tibylStays(actor). }
     On failure { Assert tibylGoes(actor). }
-    Result "'Stay,' you say, and nothing else, because there is nothing else. Tibyl looks at the branch, and at the lane, and at the far end of the Way where, a mile off, one lamp burns over a door. 'Why?' You tell her. It is not a very good reason. It is a true one. She nods. 'So be it,' she says, and unslings the bundle, and sets it on the step like a thing she has finished carrying.".
+    Result "'Stay,' you say, and nothing else, because there is nothing else. Tibyl looks at the branch, and at the lane, and at the far end of the Way where, a mile off, one lamp burns over a door. 'Why?' You tell her. She nods. 'So be it,' she says, and unslings the bundle, and sets it on the step like a thing she has finished carrying.".
     Otherwise "'Stay,' you say. 'That is not a reason,' says Tibyl, gently. 'That is a noise.' She settles the bundle on her shoulder.".
   }
   Action tibyl_stay_edda(actor: group, site: place) "Give Tibyl Edda's words" {
