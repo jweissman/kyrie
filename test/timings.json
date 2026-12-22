@@ -1485,6 +1485,7 @@
     "test/small/dark-told.test.ts": 720,
     "test/small/dark-toward-light.test.ts": 2702,
     "test/small/dead-not-ordered.test.ts": 1259,
+    "test/small/divine-power.test.ts": 800,
     "test/small/down-not-dead.test.ts": 845,
     "test/small/death-save.test.ts": 282,
     "test/small/debt-chain.test.ts": 176,

@@ -656,6 +656,21 @@
         "notes": "Orsino's blessed, +1 to hit and +1 damage, and as much again for each it was laid with (perAmount: Divine Favor's +1 each three casting levels to +3, srd-proving-cases.md case 60). Bless and Neptune's Blessing lay the one alone."
       }
     },
+    "divine_power": {
+      "name": "Divine Power",
+      "description": "The god's own strength in a servant's arm: a fighter's skill, and blows shrugged off.",
+      "lifetime": "encounter",
+      "modifiers": { "toHit": 1, "attributes": { "strength": 6 }, "tempHp": "#castingLevel" },
+      "perAmount": { "toHit": 1 },
+      "begins": "{target} is filled with divine power.",
+      "ends": "The divine power leaves {target}.",
+      "source": {
+        "kyr": true,
+        "srd35": "spell:divine-power",
+        "conversion": "srd35-westernesse-v1",
+        "notes": "The SRD's (Clr 4, War 4): a fighter's base attack for the caster's level, +6 Strength and a temporary hit point a caster level (OR-10411). The attack bonus is what a fighter's is above a cleric's three quarters: one at the first level, two at the seventh, five at the twentieth."
+      }
+    },
     "concealed": {
       "name": "Concealed",
       "description": "Blurred and wavering: one blow in five meant for them goes astray.",
