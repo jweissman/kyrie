@@ -267,3 +267,32 @@ Every reading of a press made at once, each a median of four on a runner of its 
 Runners differ by half as much again, so the band keeps the slowest of the final code's three, 1373 (from 2877).
 
 test/kept-at-receipt holds the game the same, step for step and digest for digest, whenever the press is made.
+## The texts of what a drawn world holds back (texts-1228, 28 December, OR-1138)
+
+The texts read while a life is made (Creation.warm) were those of every module the world's manifest names, 33 on
+pufopude, and a set-out waited for them all. A start holds back most of its placements (PendingPlacements), and never
+read theirs: the largest was a circus's, 1243 ms here. Only the seven it installs are read now (252 to 276 ms here,
+from 3104); the others are read as each is taken up, as a world made ahead already has them.
+
+A world drawn in the page, medians of four in ms, before, after, after, before on one runner (run 50988021962):
+
+| From Play | Before | After | After | Before |
+| --- | ---: | ---: | ---: | ---: |
+| The first frame drawn | 9628 | 6841 | 6759 | 9276 |
+| A press made at once, answered | 10279 | 7382 | 7406 | 9848 |
+| Of it, the set-out in the worker | 5606 | 2943 | 2853 | 5427 |
+
+On three runners more the first frame was drawn at 8896 (run 50990879630), 5712 (50990896359) and 8090 (50990911225),
+where other runners of the same runs read 7634, 7751 and 9640 without it. The runners differ by more than the gain,
+which only the pairs on one runner show, and the band stays at 6784.
+
+Its people placed is the largest part left of the set-out, 2.1 to 2.3 s there. Profiled here (2505 ms, one start): the
+modules loaded 939 ms, the country's campaign made 559, and copies made of parses and compiled modules as they are kept
+and handed out (structuredClone) 416 over all of it, 339 of them in ModuleBundle.compiled and parsed. Proposed, not
+built:
+
+1. A parse handed out frozen, and copied only where its module is changed after: up to 0.3 s. The risk is a hidden
+   write to a shared parse, which would carry one world's change into another; frozen objects in the specs would find it.
+2. The start made ready while the opening is chosen, which the engine does already for a life left standing
+   (EngineStarts.prepare), begun without its wait of 300 ms: all of the placing for a player who reads creation, nothing
+   for Play pressed at once. The risk is work thrown away at each change of the life.

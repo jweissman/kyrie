@@ -274,7 +274,10 @@ export class Creation {
   // life is made (see EngineStarts.readying).
   static async warm(path: string, source: BundleSource) {
     const campaign = JSON.parse(await source.read(path)) as CampaignManifest;
-    const bundles = campaign.modules.flatMap(m => 'bundle' in m ? [String(m.bundle)] : [])
+    // Not those the world may hold back (PendingPlacements): a start installs only the few its first frame reads, and
+    // reads their texts as it does.
+    const held = new Set(ModuleBundle.pending.offered(campaign).flatMap(u => u.modules));
+    const bundles = campaign.modules.flatMap(m => 'bundle' in m && !held.has(m.id) ? [String(m.bundle)] : [])
       .sort((a, b) => Number(/\/region\//.test(b)) - Number(/\/region\//.test(a)));
     await ParsePack.ready();
     const vocabulary = CanonVocabulary.context();

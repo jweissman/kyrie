@@ -2266,6 +2266,7 @@
     "test/small/wait-mends.test.ts": 732,
     "test/small/walk-error.test.ts": 752,
     "test/small/wandering.test.ts": 2864,
+    "test/small/warm-reads-near.test.ts": 486,
     "test/small/warned-take.test.ts": 808,
     "test/small/way-back-on-the-compass.test.ts": 1512,
     "test/small/way-companion.test.ts": 51,
