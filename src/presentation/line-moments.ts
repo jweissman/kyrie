@@ -33,6 +33,8 @@ export interface Typed {
   utterance?: string;
   ended?: Ended; levelled?: Levelled; roll?: Throw; sight?: SightPart; concluded?: true; fell?: string; ours?: true;
   down?: string[];
+  // won: the end of a fight the company won, how many it was won over and whether unhurt (Narration.felled).
+  won?: { over: number; unhurt?: true };
   // bout: of a command of several fights (OR-8700), which one an end's line ends, its end's place among the command's
   // ends; given only where there are several, so that each fight's end is its own, never one fight's said for all
   // because their words are alike (OR-8701).
@@ -134,7 +136,11 @@ export class LineMoments {
       const got = CombatPresenter.got(e, target);
       if (got) { return { got, ...this.gained(e, state) }; }
     }
-    return roll ? { roll } : this.concluded(e) ? { concluded: true } : this.gained(e, state);
+    return roll ? { roll } : this.concluded(e) ? { concluded: true, ...this.won(e) } : this.gained(e, state);
+  }
+  private static won(e: CombatEvent): Typed {
+    return e.type === 'end' && e.outcome === 'fighters' && e.beaten
+      ? { won: { over: e.beaten.length, ...e.unhurt ? { unhurt: true as const } : {} } } : {};
   }
   // How a fight ended, the fight's own word on it: won, lost (or yielded by the company), even, or the company clear of
   // it; not the foes yielding, nor one of them fleeing, which are told as what they do (CombatPresenter.format).

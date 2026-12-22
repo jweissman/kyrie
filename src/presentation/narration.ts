@@ -4,6 +4,7 @@
 import type { Typed } from './line-moments';
 import { CombatPresenter } from './combat-presenter';
 import { Words } from './words';
+import { FightEnd } from '../fight-end';
 import type { BattleState, CombatEvent } from '../model';
 
 // Experience gained as its line says it (CombatPresenter.gained): who, how much, and what for (": the fever, seen
@@ -38,6 +39,22 @@ export class Narration {
       const k = falls.get(l.fell)!;
       return k === 1 ? [l] : [this.made(this.other(`${Words.upper(Words.many(k, Words.bare(l.fell)))} fall.`))];
     });
+  }
+  // A fight won with every one of the other side fallen, all alike, says it once, at its end (FightEnd.felled): "The
+  // revenant falls." and "The fight is won over the revenant." said it twice, on a first hour's screen of two fights.
+  // One who yielded or got away keeps the falls and the end apart. By the events (fell, won), never by their words.
+  private static felled(lines: Owned[]): Owned[] {
+    let out: Owned[] = [], falls: Owned[] = [];
+    for (const l of lines) {
+      if (l.fell && !l.ours) { falls.push(l); }
+      const [first] = falls, k = falls.length;
+      if (l.won && first && k === l.won.over && falls.every(f => f.fell === first.fell)) {
+        const who = k === 1 ? first.fell! : Words.many(k, Words.bare(first.fell!)), told = new Set(falls);
+        out = out.filter(o => !told.has(o)); out.push({ ...l, text: FightEnd.felled(who, k > 1, l.won) });
+      } else { out.push(l); }
+      if (l.concluded) { falls = []; }
+    }
+    return out;
   }
   // The words alone, tidied (a fight's page, the story's entry, which give no kinds): see told.
   // Each line once; but a fight's blows told alike are each a blow (two of a kind said by their kind, OR-7456): never
@@ -105,9 +122,9 @@ export class Narration {
     // that felled one of the company (the next line their fall, or the one after it their fall of whom this one hit):
     // by each line's event, never its words. A line made from no event of the fight (what came at the company, a
     // rule's words) is no blow, and is told.
-    return this.fallen(clean.filter((l, i) => !l.from || l.turning || l.concluded || !!l.down?.length
+    return this.fallen(this.felled(clean.filter((l, i) => !l.from || l.turning || l.concluded || !!l.down?.length
       || (l.own && kept(l)) || !!clean[i + 1]?.ours
-      || (!!clean[i + 2]?.ours && !!l.hit && l.hit === clean[i + 1]?.hurt))
+      || (!!clean[i + 2]?.ours && !!l.hit && l.hit === clean[i + 1]?.hurt)))
       // Its dice the chronicle's alone, said without them as its event says it (bare: see retold), never cut out of its
       // words (OR-5203).
       .map(l => this.made(l.bare === undefined ? l : this.other(l.bare))));
@@ -144,6 +161,7 @@ export class Narration {
     const out = { ...l, ...l.hurt ? { harm: true as const } : {} };
     delete out.own; delete out.from; delete out.turning; delete out.hit; delete out.hurt; delete out.retold;
     delete out.ours; delete out.undiced; delete out.bare; delete out.bout; delete out.names; delete out.used;
+    delete out.won;
     return out;
   }
   private static none(this: void): boolean { return false; }

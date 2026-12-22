@@ -1,5 +1,5 @@
 {
- "version": "0.3.1",
+ "version": "0.3.2",
  "world": {
   "Arithmetic": "interface { kind, left, op, right }",
   "Asked": "interface { every?, ids, names, of? }",
@@ -42,7 +42,7 @@
   "Value": "type NumberValue | Call | Arithmetic | Count",
   "World": "class { admits, agrees, apply, changes, changesSince, declares, delta, describe, differing, due, held, holds, key, measured, measures, measuresOf, module, number, of, one, placed, related, relatedTo, relates, relationNames, sameAs, sameLine, snapshot, solve, stamp, stamped, stamping, static format, static hash, static key, static literal, static named, static variables, test, view, withModule }",
   "WorldChange": "class { static delta, static of, static read }",
-  "WorldDelta": "interface { changes, entities, measures, relations }",
+  "WorldDelta": "interface { changes, entities, installed?, measures, relations }",
   "WorldMemo": "class { of, static carrying, static lately }",
   "WorldNamed": "type readonly [ Named<Call>, Named<{ call: Call; value: number; }> ]",
   "WorldReads": "class { static all, static apart, static depth, static note, static noted, static of, static pick, static required, static saw, static under }",

@@ -31,6 +31,11 @@ export class FightEnd {
     const over = this.over(end.beaten ?? []);
     return `The fight is won${over ? ` over ${over}` : ''}${end.unhurt ? ' without a wound' : ''}.`;
   }
+  // Won with every one of the other side fallen: their fall and the end said once (who: as their fall names
+  // them).
+  static felled(who: string, several: boolean, end: Pick<Ended, 'unhurt'>): string {
+    return `The fight is won${end.unhurt ? ' without a wound' : ''}: ${who.replace(/^an? /i, 'the ')} ${several ? 'have' : 'has'} fallen.`;
+  }
   // The other side by its one kind ("Rat 1", "Rat 2": the rats), or the strongest named first of several kinds (the
   // fight's end lists them strongest first) and the rest.
   private static over(names: readonly string[]): string | undefined {

@@ -49,8 +49,9 @@ describe('a fight\'s states', () => {
   });
   it('won: a foe falling and the end told, and the place again with the danger gone', async () => {
     const { t, feedback, leaf, told } = await Fought.run(1, legal => legal.find(x => x.ability === 'melee') ?? legal[0]!);
-    // Those alike who fell counted (OR-8564: "Two rats fall.").
-    expect(told.some(l => /\bfalls?\.$/.test(l))).toBe(true);
+    // Every foe fallen, their fall and the end said once (FightEnd.felled), those alike counted (OR-8564).
+    expect(told.filter(l => /^The fight is won\b.*: .+ (has|have) fallen\.$/.test(l))).toHaveLength(1);
+    expect(told.some(l => /\bfalls?\.$/.test(l))).toBe(false);
     expect(feedback.result).toMatch(/^The fight is won\b[^.]*\.$/);
     expect([t.where(), leaf.glance?.arrival]).toEqual(['t__den', 'stay']);
     expect(leaf.glance?.acts.some(a => a.aspects.includes('danger'))).toBe(false);

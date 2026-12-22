@@ -38,7 +38,6 @@ describe('two fights in one', () => {
       moved: false };
     const leaf = Narrator.leaf(s.campaign, ScreenModel.build(s.campaign), told);
     const lines = (leaf.exchange?.lines ?? []).map(l => l.text);
-    expect(lines.some(l => /^The [a-z ]*rat falls\.$/.test(l))).toBe(true);
     // Whatever keeps the haulage way (the bone hounds when this was written; a party drawn from the bestiary now).
     const keeper = s.campaign.module.entities.find(e => e.id === hounds)!.name.replace(/^the /, '').split(' ').at(-1)!;
     expect(lines.some(l => l.toLowerCase().includes(keeper.replace(/s$/, '').toLowerCase()))).toBe(true);
@@ -46,7 +45,8 @@ describe('two fights in one', () => {
     // Each in its own words, over whom it was won (FightEnd: the fight's own end, never the other's).
     // Whether the rats left a wound is the dice's: they bite at the SRD's +4.
     expect(lines.filter(l => /^The fight is won/.test(l))).toEqual([
-      expect.stringMatching(/^The fight is won over the rats( without a wound)?\.$/) as unknown as string,
+      expect.stringMatching(
+        /^The fight is won( without a wound)?: [a-z ]*rats? (has|have) fallen\.$/) as unknown as string,
       'The fight is won over the nimble hollow-stalker and the rest.']);
   }, 60000);
   // The account after a fight tells how it turned out: who fell and how it ended, never the blows, which its own page

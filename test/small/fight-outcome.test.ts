@@ -20,6 +20,20 @@ describe('a fight told by how it turned out', () => {
     expect(said(Narration.tidied(wisps(), true))).toEqual(['Wenna Hale lights a torch. The corpse-lights come at you.',
       'Two wisps fall.', 'The wisp gets away.', 'The fight is won.']);
   });
+  it('won with every one of the other side fallen, says it once; not where one yielded or got away', () => {
+    const won = (over: number, unhurt?: true) => ({ over, ...unhurt ? { unhurt } : {} });
+    const end = (lines: ReturnType<typeof wisps>, w: ReturnType<typeof won>) =>
+      [...lines.slice(0, -1), { ...lines.at(-1)!, won: w }];
+    const all = wisps().filter(l => l.from !== 'flee');
+    expect(said(Narration.tidied(end(all, won(2, true)), true)).slice(1))
+      .toEqual(['The fight is won without a wound: two wisps have fallen.']);
+    expect(said(Narration.tidied(end(wisps(), won(3)), true)).slice(1))
+      .toEqual(['Two wisps fall.', 'The wisp gets away.', 'The fight is won.']);
+    // One of the company who fell is told apart: theirs is no foe's fall.
+    const ours = { kind: 'fight', text: 'Aled Hale falls.', from: 'death' as const, fell: 'Aled Hale', ours: true as const, turning: true as const };
+    expect(said(Narration.tidied(end([ours, ...all], won(2)), true)))
+      .toEqual(['Aled Hale falls.', 'Wenna Hale lights a torch. The corpse-lights come at you.', 'The fight is won: two wisps have fallen.']);
+  });
   it('unseen, is told whole: no page of it was seen', () => {
     expect(said(Narration.tidied(wisps(), false))).toEqual(said(wisps()));
   });

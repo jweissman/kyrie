@@ -46,10 +46,10 @@ describe('a band that comes at the company as it fights another', () => {
     expect(event.prelude?.onsets).toEqual([{ fought: expect.any(Number), told: ['The barrow-thane comes at you.'] }]);
     const said = (t.leaf.exchange?.lines ?? []).map(l => l.text);
     expect(said[0]).toBe('Ama lights a candle. The barrow-king comes at you.');
-    const king = said.indexOf('The barrow-king falls.'), thane = said.indexOf('The barrow-thane comes at you.');
+    const king = said.indexOf('The fight is won: the barrow-king has fallen.'), thane = said.indexOf('The barrow-thane comes at you.');
     expect(king).toBeGreaterThan(0);
     expect(thane).toBeGreaterThan(king);
-    expect(said.indexOf('The barrow-thane falls.')).toBeGreaterThan(thane);
+    expect(said.indexOf('The fight is won: the barrow-thane has fallen.')).toBeGreaterThan(thane);
     expect(said.filter(l => l.includes('comes at you'))).toHaveLength(2);
   });
   // The campaign's own command, outside any session, meets both too.
@@ -74,9 +74,9 @@ describe('a command of several fights', () => {
   };
   it('tells a fight won and the next lost each in its place, and is lost', async () => {
     const { said, ended, feedback } = await lit(12);
-    expect(ended).toEqual(['The fight is won over the barrow-king.', 'The fight is lost.']);
-    const won = said.indexOf('The fight is won over the barrow-king.'), thane = said.indexOf('The barrow-thane comes at you.');
-    expect(won).toBeGreaterThan(said.indexOf('The barrow-king falls.'));
+    expect(ended).toEqual(['The fight is won: the barrow-king has fallen.', 'The fight is lost.']);
+    const won = said.indexOf('The fight is won: the barrow-king has fallen.'), thane = said.indexOf('The barrow-thane comes at you.');
+    expect(won).toBeGreaterThan(0);
     expect(thane).toBeGreaterThan(won);
     expect(said.indexOf('The fight is lost.')).toBeGreaterThan(said.indexOf('Ama falls.'));
     expect(said.indexOf('Ama falls.')).toBeGreaterThan(thane);
@@ -87,11 +87,10 @@ describe('a command of several fights', () => {
     const { said, ended, feedback } = await lit();
     // Each in its own words, over whom it was won (FightEnd); never "without a wound", Ama cut by each and mended in it
     // (OR-10181: the fight's record has the wound).
-    expect(ended).toEqual(['The fight is won over the barrow-king.', 'The fight is won over the barrow-thane.']);
-    const thane = said.indexOf('The barrow-thane comes at you.'), last = said.indexOf('The fight is won over the barrow-thane.');
-    expect(said.indexOf('The fight is won over the barrow-king.')).toBeLessThan(thane);
-    expect(last).toBeGreaterThan(said.indexOf('The barrow-thane falls.'));
-    expect(said.indexOf('The barrow-thane falls.')).toBeGreaterThan(thane);
+    expect(ended).toEqual(['The fight is won: the barrow-king has fallen.', 'The fight is won: the barrow-thane has fallen.']);
+    const thane = said.indexOf('The barrow-thane comes at you.'), last = said.indexOf('The fight is won: the barrow-thane has fallen.');
+    expect(said.indexOf('The fight is won: the barrow-king has fallen.')).toBeLessThan(thane);
+    expect(last).toBeGreaterThan(thane);
     expect(feedback.result).toBe('The fight is won over the barrow-thane.');
   });
 });
