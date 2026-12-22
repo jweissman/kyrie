@@ -1620,4 +1620,6 @@ Feature: Architecture and layers
       the record's entries, or run before the Commanded is made. Left: the offer's revision and a stale offer refused;
       the process views; Commanded as the finalized result; the helpers of offers and time (the 82); a Tiny world
       importing the contract alone)
+    Note: The count reads imports of src/campaign alone: a runtime file moved to src's root would lower it with nothing
+      uncoupled, so a fall is claimed only with what it took off (reviewed 28 December).
     When: M22-beta r5, Instruments
