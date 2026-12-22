@@ -171,7 +171,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Spectrum, played', () => {
     await page.waitForTimeout(800);
     await look('begin');
     // The first scene of the reference life (the opening's pages are the Spectrum's walk's, above).
-    await MonoBrowser.scripted(page, ZxHour.world, ZxHour.life.origin);
+    await MonoBrowser.scripted(page, ZxHour.world);
     await page.waitForTimeout(2500);
     await look('the first scene');
     expect(moved).toEqual([]);

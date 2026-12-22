@@ -18,8 +18,11 @@ export interface ZxPage {
 }
 export class ZxHour {
   static readonly world = 's0';
-  // The life the town and the deep are walked in (town): the reference life, as the first hour's pins make it.
-  static readonly life = { campaign: 'world', seed: ZxHour.world, origin: 'herbs', opening: 'none',
+  // The life the town and the deep are walked in (town): the reference life, as the first hour's pins make it. No
+  // reason named: it begins on the landing of the reference town. It had been named 'herbs', which bound nothing in s0
+  // and so began there too, until s0 drew the fever (OR-10361) and a life come with feverwort began on the road into
+  // the fever's town, a country away from the deep.
+  static readonly life = { campaign: 'world', seed: ZxHour.world, opening: 'none',
     party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] };
   // A talk's leave, never a reply that begins with the word (the wagoner's "Leave him to it" had been taken for it,
   // and the hour stood in his talk to its end: OR-8748).
