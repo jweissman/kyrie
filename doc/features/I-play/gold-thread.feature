@@ -486,12 +486,10 @@ Feature: Aims and the gold thread
 
   Scenario: marks Look by what it opens, not by the gold row the four already draw
     Spec: test/features/world/gold-to-help.pin.test.ts
-    In: World › The banner said true, back at the shrine
     Test: marks Look by what it opens, not by the gold row the four already draw
 
   Scenario: says the way the aim goes on by, and says so when none of the ways from here is it
     Spec: test/features/world/gold-to-help.pin.test.ts
-    In: World › The banner said true, back at the shrine
     Test: says the way the aim goes on by, and says so when none of the ways from here is it
 
   @OR-10378 @P1 @defect

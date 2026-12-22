@@ -542,7 +542,7 @@ export class AimContinuity {
     // its own had acted on it, so the gold went round by the green and the store (OR-8860).
     const first = KnownWays.first(campaign, here, id => id !== here && step.has(id), { able: true })
       ?? this.planned(campaign, here, lead)
-      ?? AimLeading.onward(campaign, AimLeading.stand(campaign, screen), lead);
+      ?? AimLeading.mouth(campaign, AimLeading.stand(campaign, screen), new Set(lead.next));
     // Where the step is to stand here until the day (AimPlaced), the wait for first light acts on it.
     const dawn = lead.source === 'placed' && lead.next[0] === screen.place.id;
     return cands.filter(c => {

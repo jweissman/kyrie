@@ -398,12 +398,6 @@ export class AimLeading {
   private static into(byId: Map<string, Entity>, sites: Set<string>, id: string): boolean {
     return sites.has(SiteOutsides.siteOf(byId, id) ?? '');
   }
-  // The first place on from here toward the lead's step, where no way the company knows goes all the way: toward a
-  // room further into the site here as far as its ways are known (toward), else as it was told (mouth).
-  static onward(campaign: CampaignView, stand: Stand, lead: AimLead): string | undefined {
-    return ['hidden', 'taught', 'beyond'].includes(lead.source) ? this.toward(campaign, stand.here, lead.next[0]!)[1]
-      : this.mouth(campaign, stand, new Set(lead.next));
-  }
   // Where the lead's step lies: where the company knows it to be, else where the aim's words say it is found
   // (CompanySenses.toldAt), else the first place they name, never seen ("Tell the reeve at {town}": Stakes.addresses).
   static lying(campaign: CampaignView, lead: AimLead): string[] {
