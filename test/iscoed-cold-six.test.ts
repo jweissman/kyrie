@@ -6,8 +6,9 @@ import { Runner, type Said } from '../src/cli/runner';
 import { BeforeRooms } from './support/before-rooms';
 
 // The sixth cold play of the golden route (mission-22/cold/cold-6-report.md), replayed with the keeper's corrected
-// SRD strike bonuses: Wenna is paralysed and badly hurt, but the exchange no longer ends the fight. Each strike is
-// named in the telling rather than collapsed into one generic hit.
+// SRD strike bonuses: Wenna is paralysed and badly hurt. Each strike is named in the telling rather than collapsed into
+// one generic hit. Whether she lives through it is a throw of the dice, and not held: she wins half of such fights (741
+// of 1500 since a stat block's blow does a point at the least, 28 December; 780 before).
 const lines = readFileSync('doc/architecture/mission-22/cold/cold-6-lines.txt', 'utf8').split('\n').filter(Boolean);
 describe('the golden route, after the sixth cold play', () => {
   it('tells a fight the one who plays had no turn in, blow by blow', async () => {
@@ -36,7 +37,6 @@ describe('the golden route, after the sixth cold play', () => {
     const told = text(last!);
     expect(told).toContain('Wenna cannot move.');
     expect(told).toContain('The claws of the keeper of the vault catch Wenna');
-    expect(told).not.toContain('The fight is lost.');
   }, 240000);
   // CL-54, CL-55 and CL-56, by the play's own lines to the book read and the undercroft lit: talk says something and is
   // one step; the man with the black candle has a question; the dead man's clues make an aim; his book is read; and
