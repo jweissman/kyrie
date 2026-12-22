@@ -6,6 +6,8 @@ import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { KeptGame, type KeptState } from '../web/engine/kept-game';
 import { Played } from './support/played';
+import { Reopened } from './support/reopened';
+import { EngineHost } from '../web/engine/engine-host';
 
 // A game kept in the browser is its state, kept after every command, and the world it is played in, kept once. Put
 // back together, it is the game it was: every fact in the order the world held it, and the same things happen next.
@@ -29,7 +31,6 @@ class Kept {
     return done;
   }
 }
-
 describe('a game kept in the browser', () => {
   it('keeps its world once and its state after each command, and is the same game put back together', async () => {
     const s = await Kept.played(6), first = KeptGame.keyed(s.checkpoint());
@@ -77,4 +78,23 @@ describe('a game kept in the browser', () => {
     const whole = KeptGame.join(kept, JSON.parse(first.text));
     expect(PlaySession.resume(whole.checkpoint, { trusted: true }).canonical()).toBe(s.canonical());
   }, 120000);
+  // The world it was opened with is the one kept there (OR-10494): it had been written and posted whole again after the
+  // first act of every game taken up. What came into it in play is still the state's to keep.
+  it('is taken up again without its world being kept again', async () => {
+    EngineHost.keeps = true;
+    try {
+      const first = await Reopened.begun();
+      await first.act(/hall/); await first.act(/lantern/);
+      const { key, world } = first.posted[0]!;
+      let last = first;
+      for (const name of [/lane/, /hall/]) {
+        const next = await Reopened.opened(last.posted.at(-1)!.save, world!.text);
+        expect(next.session.canonical()).toBe(last.session.canonical());
+        expect(next.session.campaign.module.entities.filter(e => e.id === 'lantern_given1').length).toBe(1);
+        await next.act(name);
+        expect(next.posted.map(m => [m.key, !!m.world])).toEqual([[key, false]]);
+        last = next;
+      }
+    } finally { EngineHost.keeps = false; }
+  }, 20000);
 });

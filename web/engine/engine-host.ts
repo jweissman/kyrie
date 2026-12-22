@@ -175,10 +175,9 @@ export class EngineHost {
       throw trusted ? error : KeptGame.unopened(parsed, error);
     }
     // The world it came with is kept already: known by the same key, and by the module the campaign now holds.
-    const live = this.session.checkpoint(true).save;
-    this.worlds.held = KeptGame.state(parsed) && part ? { key: parsed.world, kept: true,
-      part: { ...part, module: live.module, ...live.definition ? { definition: live.definition } : {} },
-      index: KeptGame.index(part.base ?? []) } : undefined;
+    // One another build kept is keyed and kept again, as this one writes it.
+    this.worlds.held = trusted && part
+      ? { ...KeptGame.taken(parsed.world, part, this.session.checkpoint(true).save), kept: true } : undefined;
     const t = saved.checkpoint.transcript, terrain = t.drawn?.terrain;
     this.frontier = Frontier.generated(t.scenario)
       ? new Frontier(t.seed, Scenarios.source(), terrain ? { region: { terrain } } : {}) : undefined;

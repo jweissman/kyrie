@@ -142,6 +142,12 @@ describe('a room and a passage brought into the world by a command', () => {
     expect(state.checkpoint.save.introduced).toEqual([Mason.cellar, Mason.steps]);
     const whole = KeptGame.join(state, JSON.parse(world.text)), again = PlaySession.resume(whole.checkpoint);
     expect([again.canonical() === s.canonical(), Mason.onward(again)]).toEqual([true, true]);
+    // Taken up again, the world it was opened with is the one kept still, and they the state's (OR-10494).
+    const taken = KeptGame.taken(state.world, JSON.parse(world.text), again.checkpoint(true).save);
+    await again.command({ key: Mason.act(again, 'wait'), quiet: true, unsealed: true });
+    const next = again.checkpoint(true);
+    expect(KeptGame.still(taken, next)).toBe(true);
+    expect(KeptGame.split(next, taken, []).checkpoint.save.introduced).toEqual([Mason.cellar, Mason.steps]);
   });
 });
 describe('a thing given of a kind', () => {
@@ -154,11 +160,21 @@ describe('a thing given of a kind', () => {
     expect([Mason.has(s, 'lantern_given1'), module.entities.length]).toEqual([true, n]);
     expect(s.campaign.world.one('itemKind', 'lantern_given1')).toBe('lantern');
     expect(Mason.again(s).canonical()).toBe(s.canonical());
-    // Given back and given again, it is the one that was there: nothing new comes into the world.
+    // Used up, and another given: that is another, of another name (OR-10493).
     await Mason.ask(s, 't__back'); await Mason.ask(s, 't__light');
-    expect([EventDelta.of(s.campaign.history.at(-1)!).introduced,
-      s.campaign.module.entities.filter(e => e.id.startsWith('lantern_given')).length]).toEqual([undefined, 1]);
+    expect(EventDelta.of(s.campaign.history.at(-1)!).introduced?.map(e => e.id)).toEqual(['lantern_given2']);
     s.retract(mark, 't__light');
     expect([Mason.has(s, 'lantern_given1'), s.campaign.module === module]).toEqual([false, true]);
+  });
+  // Told by what people carried alone, the second took the name of the first, set down, which was gone from where it
+  // lay (OR-10493).
+  it('is another where one like it lies on the ground, and the first lies where it was set down', async () => {
+    const s = (await Mason.start()).session;
+    const held = () => s.campaign.world.related('ownedItem').map(r => r.args[0]!).filter(id => id.startsWith('lantern_'));
+    await Mason.ask(s, 't__light');
+    await s.command({ key: Mason.act(s, 'put_item(party,lantern_given1'), quiet: true, unsealed: true });
+    expect([held(), s.campaign.world.one('at', 'lantern_given1')]).toEqual([[], 't__yard']);
+    await Mason.ask(s, 't__light');
+    expect([held(), s.campaign.world.one('at', 'lantern_given1')]).toEqual([['lantern_given2'], 't__yard']);
   });
 });

@@ -104,10 +104,7 @@ export class Consequences {
       // Named as a kit's own things are ("a lantern", not "Lantern"): the review's lantern was filled twice over, the
       // act's words and its telling naming it two ways (T24-17).
       if (made) {
-        // One used up and given again under the name it had is in the world already.
-        if (!EntityIndex.of(world.module.entities).byId.has(made.id)) {
-          came.push({ id: made.id, type: 'item', name: ItemNames.called(label) });
-        }
+        came.push({ id: made.id, type: 'item', name: ItemNames.called(label) });
         changes.push(this.fact('itemKind', made.id, kind));
       }
       changes.push(...[...world.related('at', item), ...world.related('inside', item)].map(r => this.retract(r)));
@@ -142,13 +139,16 @@ export class Consequences {
   }
   // A new one of a kind given, named for its kind, with an id of its own.
   // Two of a kind given at once are two (a priest's two draughts had been one): the ids made already in this giving,
-  // whose kinds are among its changes, are taken too.
+  // whose kinds are among its changes, are taken too. And an id is one thing's for good, wherever that thing is now:
+  // told by what people carried alone, a second lantern given took the name of the first, set down, which was gone from
+  // where it lay (OR-10493).
   private static made(world: World, given: string, creatures: { live: readonly Creature[] }, changes: Change[]) {
-    if (world.module.entities.find(e => e.id === given)?.type !== 'itemkind') { return undefined; }
+    const { byId } = EntityIndex.of(world.module.entities);
+    if (byId.get(given)?.type !== 'itemkind') { return undefined; }
     const ids = new Set([...creatures.live.flatMap(c => (c.state.inventory ?? []).map(i => i.id)),
       ...changes.filter(c => c.kind === 'assert' && c.call.name === 'itemKind').map(c => c.call.args[0]!)]);
     let n = 1;
-    while (ids.has(`${given}_given${n}`)) { n++; }
+    while (ids.has(`${given}_given${n}`) || byId.has(`${given}_given${n}`)) { n++; }
     return { id: `${given}_given${n}`, kind: given };
   }
   // The thing a company gives up: the one of that name (a particular ribbon, not any of its kind: LUL-04), or one of

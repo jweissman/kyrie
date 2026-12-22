@@ -50,6 +50,16 @@ export class KeptGame {
     const text = JSON.stringify(part);
     return { key: this.key(text), part, index: this.index(base), text, shape: this.shape(save.module) };
   }
+  // The world a game was opened with, as the host holds it: kept already, by the same key, its lists those of the
+  // module the campaign now holds, less who and what came into it in play (the state's to keep). With no shape said, it
+  // was taken for another, and written and posted whole again after the first act of every game taken up (OR-10494).
+  static taken(key: string, part: WorldPart, live: CampaignSave): Keyed {
+    const { entities } = part.module, now = live.module;
+    const module = now.entities.length === entities.length ? now
+      : { ...now, entities: now.entities.slice(0, entities.length) };
+    return { key, part: { ...part, module, ...live.definition ? { definition: live.definition } : {} },
+      index: this.index(part.base ?? []), shape: this.shape(module) };
+  }
   // Whether a world kept is still the module played in: the same module, or with who and what has come into it in play
   // since (a thing given: World.introduce), which the state keeps (split) and puts back (join). Kept without them, the
   // world opened again had no such thing, and the game would not open ("Inconsistent saved creature facts", once Bask
