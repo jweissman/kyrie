@@ -32,11 +32,12 @@ describe('a game kept by the page\'s host', () => {
   afterAll(() => { EngineTakeUp.grace = grace; });
   it('is kept once as it begins and once for each command committed, and not for what commits nothing', async () => {
     const host = Kept.host;
-    await host.handle({ kind: 'world', seed: 'a1' });
+    // wren, whose first life begins in its first town (OR-10361: a1's begins at the fever's, s4, holding nothing near).
+    await host.handle({ kind: 'world', seed: 'wren' });
     await host.handle({ kind: 'creation' });
     await host.handle({ kind: 'set-out', rolled: true, apart: true });
-    // What the world held through the first frame (a1's factors and den) is taken up as the frame goes, before the
-    // game is kept: the receipts read a moment after it have it, so that the page's first press, waiting for it as
+    // What the world held through the first frame (wren's factors, brood-hollow and drover) is taken up as the frame
+    // goes, before the game is kept: the receipts read a moment after it have it, so that the page's first press, waiting for it as
     // they do, is its act alone (OR-8825: taken up only once the new world was keyed, the press had paid for it).
     await new Promise(resolve => setTimeout(resolve, 0));
     const first = await host.handle({ kind: 'receipts' }) as { id: string }[];
