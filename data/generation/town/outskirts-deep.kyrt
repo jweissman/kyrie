@@ -230,7 +230,8 @@
   }
   Observe {t}_station_deed_lead at {t}_manor_muniments when state({t}_manor_deed, read) "The grant's margin names the stage-house at {stationname}, the nearest of the Posts' houses on this road, and says the road's own papers are kept there." teaches {station}_named.
   Observe {t}_station_deed_found at {t}_manor_muniments when state({t}_manor_deed, read) "The way to {stationname} is set down plainly in the clerk's hand: the road itself, past the ford, and the arch on the right." teaches {station}_found.
---- keeper road 1 if station
+// One man, written once: what he says at the stage-house only where the country has one.
+--- keeper
   Person {t}_manor_keeper "Wystan Hale" at {t}_manor_front {
     Role "the gamekeeper of the Hall, once a castellan's spearman, who has been told to stand at the road-wood chain and let nobody cut". Ancestry human. Calling ranger. Background hunter. Level 2. Peaceable. Manner stoic. Pronouns he.
     Seen when hour(clock) >= 6 and hour(clock) < 20.
@@ -241,18 +242,8 @@
     Remarks at {t}_stones_under "Wystan Hale stops in the arch with his hand on his bow and does not draw it. 'I have walked this hill since I was seven,' he says, very low, 'and it was here under me the whole time.'".
     Remarks at {t}_green "Wystan Hale stops at the well-curb and looks about for Aldous Fenn, and does not quite find him. 'Seven years,' he says, 'I have not once come down this road without a chain between us. I do not know what to say to him. I find I should like to say it with company.'".
     Remarks at {t}_manor_kitchen "Wystan Hale takes off his hat in the kitchen doorway, as he has not done at the front door in seven years. 'Orla,' he says. 'I am not here for the chain.' The cook does not look round. 'Then wipe your boots,' she says.".
+--- keeper if station
     Remarks at {station}_yard "Wystan Hale walks to the middle of the cobbled yard and turns slowly round. 'The road,' he says. 'Somebody kept this, and I was told to keep a chain across the end of it.' He is quiet a while. 'I should like to have kept it properly.'".
     Remarks at {station}_shrine "Wystan Hale takes off his hat to the figure, with no particular ceremony, and puts it back on. 'My corporal's old saying,' he says. 'Wave on the tired.'".
-  }
---- keeper plain 1 unless station
-  Person {t}_manor_keeper "Wystan Hale" at {t}_manor_front {
-    Role "the gamekeeper of the Hall, once a castellan's spearman, who has been told to stand at the road-wood chain and let nobody cut". Ancestry human. Calling ranger. Background hunter. Level 2. Peaceable. Manner stoic. Pronouns he.
-    Seen when hour(clock) >= 6 and hour(clock) < 20.
-    Greets "Wystan Hale does not move from the end of the chain. 'Not today,' he says, not unkindly. 'Tell the reeve it's not today. Tell him it's not been today for six years.'".
-    Joins "Wystan Hale unhooks the chain, coils it, hangs it on the nearest post as if it were a snake gone to sleep, and shoulders his bow. 'Seven years,' he says. 'I never once wanted to be this man. Where are we going?'".
-    Leaves "Wystan Hale looks at the trees for a moment. 'There's something I should see to,' he says. 'I'll be at the Hall. I always know where the Hall is.'" to {t}_manor_front.
-    Remarks at {t}_stones_hall "Wystan Hale stands at the foot of the dais and looks up at the figures. 'My mother's people would not come up here,' he says. 'They said the judges were still sitting. I never believed it. I would like to know now who they were judging.'".
-    Remarks at {t}_stones_under "Wystan Hale stops in the arch with his hand on his bow and does not draw it. 'I have walked this hill since I was seven,' he says, very low, 'and it was here under me the whole time.'".
-    Remarks at {t}_green "Wystan Hale stops at the well-curb and looks about for Aldous Fenn, and does not quite find him. 'Seven years,' he says, 'I have not once come down this road without a chain between us. I do not know what to say to him. I find I should like to say it with company.'".
-    Remarks at {t}_manor_kitchen "Wystan Hale takes off his hat in the kitchen doorway, as he has not done at the front door in seven years. 'Orla,' he says. 'I am not here for the chain.' The cook does not look round. 'Then wipe your boots,' she says.".
+--- keeper
   }

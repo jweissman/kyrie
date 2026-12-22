@@ -46,10 +46,16 @@ export class KyrTemplates {
         && (!s.unless || !values[s.unless]));
       if (!options.length) { return []; }
       const always = options.filter(s => s.option === s.group);
-      if (always.length) { return always; }
+      if (always.length) { return [this.joined(always)]; }
       const drawn = new Draw(`${key}:${group}`).weighted(options.map(o => [o, o.weight] as const));
       return [options.find(o => o.option === fix[group]) ?? drawn];
     });
+  }
+  // The sections of a group that are all written, as one, so that a declaration may run on from one into the next (a
+  // person, with what they say at a place only some countries have: "--- keeper", "--- keeper if station").
+  private static joined(all: readonly KyrSection[]): KyrSection {
+    const [first, more] = all;
+    return more ? { ...first!, lines: all.flatMap(s => s.lines), said: all.flatMap(s => s.said) } : first!;
   }
   // Lines with their placeholders filled; a brace round anything not a value given is left for Kyr. A value is made
   // safe to stand in a Kyr string; "{!name}" puts a value in as it is, a piece of Kyr the generator wrote (a
