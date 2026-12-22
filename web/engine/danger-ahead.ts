@@ -6,8 +6,9 @@ import { ReckonedAhead, type Ahead } from '../../src/presentation/reckoned-ahead
 // the band's fights before the answer): a few fights a turn of the host's loop, some ten milliseconds, so that
 // an input that comes meanwhile is answered next (stop), and the act that needs a verdict reads it kept. Deterministic:
 // the same fights, keyed and in their order (DangerSense.advance), whenever they are played; what is told is the same
-// whether they were reckoned ahead or at the act. And the whole reckoning of a band a step or two on, which the screen of
-// its room tells: the same fights, kept by their seeds (DangerSense.step), so that its mark is the one it would be.
+// whether they were reckoned ahead or at the act. And the whole reckoning of a band a step or two on, which the
+// screen of its room tells: the same fights, kept by their seeds (DangerSense.step), so that its mark is the one it
+// would be.
 export class DangerAhead {
   private turn = 0;
   // Settled when nothing is left to reckon, or when stopped (for a driver that waits as a player reads).
