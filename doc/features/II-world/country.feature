@@ -437,26 +437,29 @@ Feature: Countries and regions
     Status: open (15 Dec)
     When: M22-beta, World
 
-  @OR-10375 @P1 @requirement
-  Scenario: The first generative chain: a lake grows a hut, the hut a fisherman, the fisherman a picayune
-    Wanted: RegionElements beside RegionMeetings: a lake a typed element of its country, which may grow a fishing hut,
-      the hut a fisherman, and the fisherman one picayune staged from a table filled from detachable scenes (lent-lamp
-      first, in data/situations), every draw keyed by the element's own id, its people named apart from the
-      country's; played across seeds. The hut a place of the land: in its tract's standing ways (not a hand-written
-      path), marked on the chart as itself, the lake given a walkable shore for a picayune's water to bind to, and
-      painted as what it is (today a hut reads as the huts kind, whose one painting is an old master, falls to the
-      fen's painting and is called indoors, so no weather: a contradiction) | the critical paths, 28 December (node 5;
-      decomposition's phase 1); the story-shapes prototype (test/support/assembly-chain.ts); the review the owner
-      adopted (asks/2026-12-28-arch-review-streams.md: "Startup and heap cost per attached/staged module"; "reachable,
-      painted, and represented on the map")
-    How: measured on Iscoed, 28 December (a scratch spike, under load): a staged module costs 17–25 ms and 43 KB at
-      the start, and more as more are installed (3.84 s with none, 5.10 s with 50, 8.06 s with 200); a hut and a
-      person without staging, 3.6 ms. At the chain's odds about one staged module a lake, under 0.1 s. Staged
-      installs counted at the start by the experience gate and capped a country; staging held until neared needs
-      the stagings in the held placements' order (pending-placements.ts:105, staged-situations.ts:65): a day or two,
-      only when a generator needs more. Which painting a hut takes is the owner's
+  Scenario: A lake grows a hut, the hut a fisher, the fisher a story, each drawn by its own id (OR-10375)
+    Spec: test/lake-elements.test.ts
+    In: what a country's lakes grow
+    Test: is drawn by each element's own id: a kind, an option or a lake added moves nothing else
+
+  Scenario: Every hut by a lake is a place of the land: reached from the nearest town, and on the map as itself (OR-10375)
+    Spec: test/lake-elements.test.ts
+    In: what a country's lakes grow
+    Test: is reached from the nearest town by the country's ways, on the map as itself, its people named as nobody else
+
+  Scenario: Somebody living by a lake is come to, asked, and helped where they are (OR-10375)
+    Spec: test/wild-meetings.test.ts
+    In: somebody living by a lake
+    Test: is come to, asked, and helped: the lamp
+
+  @OR-10420 @P3 @requirement
+  Scenario: A painting of a fishing hut's own
+    Wanted: the fishing-hut by a lake (OR-10375) is painted by stand-ins, the hermitage by the lake when dry and the reed
+      landing in rain and fog, neither of them a fisher's hut; in snow, at dusk and by night it falls to its land's |
+      the bible's section 9.8: which painting a hut takes is the owner's
+    How: the owner's choice, or a commission; then data/paintings/scenery.json's fishing-hut
     Status: open (28 Dec)
-    When: M22-beta r5, World
+    When: M22-gamma, World
 
   @OR-10376 @P2 @requirement
   Scenario: Each settlement's travelling recruit's calling dealt by the settlement's own id

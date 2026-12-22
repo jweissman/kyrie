@@ -1,3 +1,4 @@
+/// <reference lib="dom" />
 import { MonoBrowser } from '../test/support/mono-browser';
 import type { MonoDriver } from '../test/support/mono-driver';
 import { SheetWalks, type SheetRun } from './contact-sheet-walks';
@@ -24,9 +25,11 @@ export class SheetLake {
       await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
     });
     await cam.step('country', 'The country beside the lake', async () => {
-      for (const place of SheetLake.ways.slice(0, 3)) {
-        if ((await d.offered()).some(c => c.id === `exit:region__${place}`)) { await SheetLake.to(d, place); }
-      }
+      for (const place of SheetLake.ways.slice(0, 2)) { await SheetLake.to(d, place); }
+      // The next stretch is a step on the map, not a row of the four: walked by its command.
+      await page.evaluate(() => (window as unknown as { kyrieMono: { act(c: string, s: string): void } })
+        .kyrieMono.act('go(region__tw188_209,region__t209)', 'Across country'));
+      await d.settle();
     });
     await cam.step('lakeside', 'The lakeside', () => SheetLake.to(d, SheetLake.ways[3]!));
     await cam.step('hut', 'The fishing-hut, the ring over its door', () => SheetLake.to(d, SheetLake.ways[4]!));
