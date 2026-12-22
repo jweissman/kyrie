@@ -162,11 +162,12 @@ export class Scenery {
   // the outside is seen): under a roof or the ground; or a place in the open painted as a room, a kind seen from
   // within (Levan's store and Finnan's house off the market-place, not said to be indoors, had had the rain falling
   // in them on the Spectrum: the owner, 1 December, "close to P0 in terms of immersion break"), or one no country fits
-  // and a room is shown in its place.
+  // and a room is shown in its place. A kind of the open whose own paintings were all old masters (unpainted: a hut) is
+  // shown as the land it lies in, so its sky is seen (OR-10375).
   static indoor(screen: Screen): boolean {
     if (this.roofed(screen)) { return true; }
     const lit = screen.dark ? { ...screen, dark: false } : screen, named = SceneKinds.of(lit);
-    if (named && !named.kind.ground) { return true; }
+    if (named && !named.kind.ground && !named.kind.unpainted) { return true; }
     return !this.of(lit) && !!this.inside(lit);
   }
   // Or said itself to be indoors: the old corn-store, in the town's open, had been shown as the granary from outside.

@@ -263,6 +263,8 @@
     {"kind": "waterside", "words": ["waterside", "quay", "strand", "shore", "beach", "weirs", "drying", "drying-ground"], "ground": ["scene-estuary", "scene-fishmonger", "scene-landing", "scene-harbor-rain", "scene-harbor-dusk", "scene-town-waterside-fog", "scene-town-waterside-rain", "scene-lake-village"], "room": ["scene-cave-sea", "scene-cave-lake"]},
     {"kind": "mill", "words": ["mill", "fulling"], "ground": ["mill", "miller", "scene-watermill-dawn", "scene-watermill-dusk", "scene-watermill-night"], "room": ["scene-mill-floor"]},
     {"kind": "huts", "words": ["huts", "hut", "shieling", "bothy"], "ground": ["idyll"]},
+    {"kind": "fishing-hut", "words": ["fishing-hut"], "ground": ["scene-lake-hermitage", "scene-reed-landing"]},
+    {"kind": "lakeside", "words": ["lakeside"], "ground": ["scene-lake", "scene-lake-view", "scene-lake-view-spring", "scene-lake-view-autumn", "scene-lake-view-winter", "scene-valley-lake", "scene-reed-landing"]},
     {"kind": "sea", "words": ["deck", "sea", "ocean"], "ground": ["scene-ship-deck", "scene-ship", "tempest", "wreck"]},
     {"kind": "tannery", "words": ["tannery", "tanner", "tanners", "tan-pit", "leatherworks"], "room": ["scene-tannery"]},
     {"kind": "fullery", "words": ["fullery", "fuller", "fullers", "fulling-mill"], "room": ["scene-fullery"]},
