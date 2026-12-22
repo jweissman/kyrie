@@ -48,7 +48,10 @@ describe('the gifts of the sky', () => {
   it('are both held by the one made under the sign, and the sheet says both', () => {
     const made = new Content('sky-gifts').createCreature(ItemCatalog.canon, 'pc', { raceId: 'human', classId: 'warrior', sign: 'sign_hart' });
     expect(made.traits).toEqual(expect.arrayContaining(['star_quick', 'star_wary']));
-    expect(Effects.modifiers(CombatProjection.fighter(ItemCatalog.canon, made, 'fighters')).initiative).toBe(2);
+    const plain = new Content('sky-gifts').createCreature(ItemCatalog.canon, 'pc', { raceId: 'human', classId: 'warrior' });
+    const initiative = (creature: typeof made) =>
+      Effects.modifiers(CombatProjection.fighter(ItemCatalog.canon, creature, 'fighters')).initiative ?? 0;
+    expect(initiative(made) - initiative(plain)).toBe(2);
     expect(CharacterSheets.sheet(ItemCatalog.canon, made).born).toEqual({ sign: 'The Hart', gifts: ['Quick: +2 initiative.',
       'Wary: +2 against what can be dodged. Skilled in woodcraft.'] });
   });

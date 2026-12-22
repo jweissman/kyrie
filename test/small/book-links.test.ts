@@ -22,7 +22,7 @@ describe('the books\' links', () => {
   });
   it('links a people\'s tongue to its entry, its gifts to theirs and its callings to theirs', () => {
     const elf = entry('ancestry-elf')!;
-    expect(elf.refs).toEqual(expect.arrayContaining(['tongue-quenya', 'class-mage', 'trait-agile']));
+    expect(elf.refs).toEqual(expect.arrayContaining(['tongue-quenya', 'class-mage', 'trait-lineage-nimble']));
     // A gift that shares its name with a trade (the gnome's Tinker) is never linked to the trade.
     expect(entry('ancestry-gnome')!.refs ?? []).not.toContain('background-tinker');
   });

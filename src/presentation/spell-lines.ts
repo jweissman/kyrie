@@ -48,7 +48,7 @@ export class SpellLines {
     for (const target of [...new Set(laid.map(e => e.target))]) {
       const group = laid.filter(e => e.target === target);
       if (group.some(effect => effect.targetHitDice)) {
-        clauses.push(...group.map(effect => `${this.lays([effect], new Set(), true)} ${this.hitDice(effect)}`));
+        for (const effect of group) { clauses.push(`${this.lays([effect], new Set(), true)} ${this.hitDice(effect)}`); }
       } else { clauses.push(this.lays(group, named, whole || !clauses.length)); }
     }
     clauses.push(...rest.map(e => this.other(e, named)));

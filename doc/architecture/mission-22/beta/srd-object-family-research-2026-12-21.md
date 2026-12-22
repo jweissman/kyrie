@@ -270,6 +270,25 @@ has 1,121 passes and the same two foregone-rat failures tied to the earlier huma
 reports four existing unreachable ancestry-formation problems. Gravity Press is offered in creation, whose required
 contact-sheet review at both sizes remains for CI; browser runs are not performed on this machine.
 
+## Branch readiness after rebasing
+
+Rebased onto origin/main at 0841cfe0d. Grammar recipes were regenerated from the merged sources and their four
+consistency tests passed. Frozen dependencies were reinstalled; the Deem seeded-draw regression then passed.
+The earlier small-suite summaries displayed only the final shard and did not establish a passing runner: the full
+rebased log exposed failures in the other shards. Publication is withheld, rather than treating that summary as green.
+
+Verified repairs keep the intended lineage bonuses: the fair rat fixture uses ninth level, the armor test separates
+attack and evasion dice, sky gifts are measured against an unsigned character, and the Kyr people and handbook links
+name the new lineage traits. The mage test completes creation and chooses its three spells explicitly; the Sleep
+fixture supplies the new legal third-level enchantment pick. Argument spreads remain within the unchanged ratchet.
+Engine-owned sheet rows now expose evasion, flat resistance, spell damage and healing, and the visibility census passes.
+
+The focused readiness run has 36 passes and five failures: one unlinked-name check, two handbook-repetition checks,
+forecast honesty, and the exact forecast-cost expectation. Against two rats the mage wins 81.46% of 480 mixed-play
+trials despite the grave forecast, exceeding the existing 80% ceiling; no threshold was widened. Cached Haystack
+proof failures, the four handbook reachability warnings, and CI contact-sheet review remain unresolved. No branch
+push has been made from this readiness pass.
+
 ## Missing ability families to research next
 
 The 605-record manifest and the simulator point to shared blockers rather than isolated spell gaps:

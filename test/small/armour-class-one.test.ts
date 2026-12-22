@@ -40,8 +40,12 @@ describe('one armour class', () => {
       const need = Number(/needs (\d+) or more/.exec(said.find(b => b.label === 'To be struck')!.value)![1]);
       const plain = { ...Effects.combatant(attacker), level: 1, modifiers: {}, fixedToHit: 0,
         weapon: { ...Effects.combatant(attacker).weapon, attackBonus: undefined } };
-      expect(Fighting.attack(plain as never, Effects.combatant(fighter), () => need).success).toBe(true);
-      const under = Fighting.attack(plain as never, Effects.combatant(fighter), () => need - 1).success;
+      let draws = 0;
+      expect(Fighting.attack(plain as never, Effects.combatant(fighter), () => draws++ === 0 ? need : 1).success)
+        .toBe(true);
+      draws = 0;
+      const under = Fighting.attack(plain as never, Effects.combatant(fighter),
+        () => draws++ === 0 ? need - 1 : 1).success;
       expect(need <= 2 || !under).toBe(true);
     });
   }

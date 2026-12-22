@@ -24,9 +24,15 @@ const setting: Setting = { title: 'Marshfen', generated: true, pitch: { heading:
   party: [Creation.protagonist('human', 'mage-casts', names)] };
 const made = () => {
   const flow = new CreationFlow(setting, Creation.catalog());
+  flow.choose('presenting', 'she');
+  flow.choose('you', 'human');
+  flow.choose('sign', 'sign_ship');
   flow.choose('calling', 'mage');
   const school = Creation.catalog().callings.find(c => c.id === 'mage')!.specializations.find(s => s.id === 'abjurer')!;
   flow.choose('specialty', school.id);
+  for (const id of flow.member.spells!.slice(0, 3)) { flow.choose('learn', id); }
+  for (const id of ['magic_missile', 'armor', 'ward']) { flow.choose('learn', id); }
+  flow.choose('learn', 'learned');
   return flow.member;
 };
 const fight = () => {

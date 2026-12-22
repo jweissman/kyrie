@@ -13,12 +13,12 @@ import type { Ancestry } from '../../src/rules/catalog-schema';
 // provenance (the encyclopedia's), and a life made of it is the life made of the JSON's, byte for byte.
 const human = `People kyr_human "Human" playable from valley {
   Raise strength, dexterity, constitution, intelligence, wisdom, charisma by 1.
-  Grant humanoid, adaptable, versatile.
+  Grant humanoid, adaptable, lineage_versatile.
   Take up warrior, mage, thief, cleric, bard, ranger, monk, mystic, commoner, noble.
 }`;
 const read = (text: string): KindsMade => ModuleParser.parseWithin(CanonVocabulary.context(),
   `Module peoples "Peoples" { ${text} }`).catalog!;
-const prose = ['description', 'account', 'build', 'ages', 'source'];
+const prose = ['description', 'account', 'build', 'ages', 'source', 'combatRoles'];
 const life = (a: Ancestry) => Object.fromEntries(Object.entries(a).filter(([k]) => !prose.includes(k)));
 describe('a people in Kyr', () => {
   it('writes the catalog\'s human as ancestries.json has it, and a life of it is the same life', () => {
