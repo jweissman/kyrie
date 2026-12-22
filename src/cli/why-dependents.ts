@@ -1,7 +1,7 @@
 import { Glob } from 'bun';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Change, Module } from 'kyr-lang';
+import { type Change, type Module, WorldMade } from 'kyr-lang';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
 import type { BundleManifest } from '../campaign/module-bundle';
 import { ModuleExports } from '../campaign/module-exports';
@@ -69,7 +69,7 @@ export class WhyDependents {
     const n = this.named.bind(this, id);
     return [
       ...module.actions.filter(n).map(a => ({ kind: 'act', id: a.schema ?? a.id,
-        writes: this.writes(id, [...a.success, ...a.failure]) })),
+        writes: this.writes(id, WorldMade.written([...a.success, ...a.failure])) })),
       ...(module.rules ?? []).filter(n).map(r => ({ kind: 'rule', id: r.id, writes: this.writes(id, r.effects) })),
       ...(module.pursuits ?? []).filter(n).map(p => ({ kind: 'pursuit', id: p.id, writes: n(p.target) })),
       ...(module.observations ?? []).filter(n).map(o => ({ kind: 'observation', id: o.id, writes: false })),
@@ -77,7 +77,7 @@ export class WhyDependents {
     ].filter((u, i, all) => all.findIndex(v => v.kind === u.kind && v.id === u.id) === i);
   }
   private static named(id: string, x: unknown): boolean { return (JSON.stringify(x) ?? '').includes(`"${id}"`); }
-  private static writes(id: string, changes: Change[]): boolean {
+  private static writes(id: string, changes: readonly Change[]): boolean {
     return changes.some(c => 'call' in c && this.named(id, c.call));
   }
   // The modules that import the id as a name of their own (a request's `imports`, its name to "module.export"), by the

@@ -1,5 +1,6 @@
 import { WorldReceipts } from './world-receipts';
 import { ItemNames } from './item-names';
+import { Makings } from './makings';
 import type { Anchor, Call, Change, Module, Predicate } from './module';
 import type { VocabularyContext } from './vocabulary';
 
@@ -63,7 +64,7 @@ export class WorldConstructs {
     this.holding([module.actions, module.rules ?? [], module.queries], held);
     // And one a fact names where its relation takes a kind of thing (a recipe's takes(steeped_willow, willow_bark)).
     const typed = new Map(module.relations.map(r => [r.name, r.types]));
-    for (const c of module.initial.filter(x => x.kind === 'assert')) {
+    for (const c of [...module.initial, ...Makings.of(module).flatMap(m => m.changes)].filter(x => x.kind === 'assert')) {
       c.call.args.forEach((arg, i) => { if (typed.get(c.call.name)?.[i] === 'itemkind') { held.add(arg); } });
     }
     for (const kind of [...kinds, ...held]) {

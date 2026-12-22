@@ -1,6 +1,7 @@
 import type { Change, Module, Operator, Predicate, Value } from './module';
 import { SemanticRecords as S } from './semantic-record';
 import { ModuleWriter } from './module-writer';
+import { WorldMade } from './world-made';
 import type { IncidentSpec, SituationSpec } from './situations';
 
 // A fact as a condition reads it or an act writes it: its relation and its arguments.
@@ -98,7 +99,7 @@ export class SituationOrder {
   }
   // What an act's success writes.
   private static written(a: Operator): Fact[] {
-    return (a.success as Change[]).filter(c => ['assert', 'retract', 'set', 'increase', 'decrease'].includes(c.kind))
+    return WorldMade.written(a.success as Change[]).filter(c => ['assert', 'retract', 'set', 'increase', 'decrease'].includes(c.kind))
       .map(c => ({ name: c.call.name, args: [...c.call.args] }));
   }
   // One fact the other: the same relation, each argument the same, a variable, or the act's own parameter (whoever

@@ -494,7 +494,14 @@ Kyr <: KyrEffect {
   // A try spent whatever comes of it: "Resolve check(actor, persuasion, dc_fair) once." (CB-05).
   Resolve = "Resolve" Call ResolveOnce? "."
   ResolveOnce = "once"
-  ChangeStatement = Change "."
+  // What an act does: a change, or something made by it (OR-10482): "Make { Place shelter "a lean-to" is room within
+  // site. Assert shelters(shelter, site). }", in the declarations a module makes its places, ways and things by, and
+  // what holds of them. An act's alone (On success, On failure, On discuss): see Makings.
+  ChangeStatement = Make | ChangeWritten
+  ChangeWritten = Change "."
+  Make = "Make" "{" MakePart+ "}"
+  MakePart = Place | Passage | Thing | ItemDecl | Entity | Person | MakeFact
+  MakeFact = (Assert | Set) "."
   Change = Assert | Retract | Set | Increase | Lessen | Decrease | Give | Spend | Restore | Slay | Bring
   // Whole again: every hit point, no condition, risen if fallen or dead (LUL-01).
   Restore = "Restore" term

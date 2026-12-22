@@ -1,5 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import { type Call, type Change, type Predicate, EntityIndex, ModuleWriter } from 'kyr-lang';
+import { type Call, type Change, type Predicate, EntityIndex, ModuleWriter, WorldMade } from 'kyr-lang';
 import { EngineWrites } from '../campaign/engine-writes';
 import type { Placement } from './world-assembler';
 import { ExpeditionContract } from './expedition-contract';
@@ -148,7 +148,7 @@ export class WorldAudit {
   private static outcomes(campaign: Campaign): AuditFinding[] {
     const module = campaign.module;
     const changes: Change[] = [...module.initial, ...(module.rules ?? []).flatMap(r => r.effects),
-      ...campaign.schemaList.flatMap(a => [...a.success, ...a.failure])];
+      ...campaign.schemaList.flatMap(a => WorldMade.written([...a.success, ...a.failure]))];
     const made = new Set([...changes.filter(c => c.kind !== 'retract').map(c => c.call.name), ...this.engine,
       ...module.queries.map(q => q.name)]);
     return campaign.installations.flatMap(m => [...m.outcomes.map(o => [o.id, o.predicate] as const), [`${m.id}.goal`, m.goal] as const]

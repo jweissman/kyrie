@@ -2,7 +2,7 @@ import { ActionSchemas } from '../campaign/action-schemas';
 import { PlaySession } from '../session/play-session';
 import { ItemCatalog } from '../item-catalog';
 import { Canon } from '../canon/canon';
-import { Spatial, parseAbility, type Entity, type Module, EndingOrder, type World } from 'kyr-lang';
+import { Spatial, parseAbility, type Entity, type Module, EndingOrder, Makings, type Making, type World } from 'kyr-lang';
 import { Effects } from '../effects';
 import { EffectShadows } from '../ports/effects';
 import { DrawnChoice } from './drawn-choice';
@@ -205,11 +205,14 @@ export class CampaignLint {
       return;
     }
     if (!node || typeof node !== 'object') { return; }
-    const n = node as { kind?: string; name?: string; call?: { name: string }; value?: unknown; when?: unknown };
+    const n = node as { kind?: string; name?: string; call?: { name: string }; value?: unknown; when?: unknown;
+      makes?: Making };
     if (n.kind && ['assert', 'retract', 'set', 'increase', 'decrease'].includes(n.kind) && n.call) {
       written.add(n.call.name);
       // What it is made of and, for a guarded change (`If e3Cracked(rierdan), …`), what its guard reads.
-      for (const v of [n.value, n.when]) { if (v) { this.walk(v, read, written); } }
+      // How often an act has made a thing is the language's own to keep (WorldMade), and read as the next is named.
+      if (n.makes) { read.add(n.call.name); }
+      for (const v of [n.value, n.when, n.makes?.changes]) { if (v) { this.walk(v, read, written); } }
       return;
     }
     if (n.kind === 'call' && n.name) { read.add(n.name); }
@@ -285,7 +288,9 @@ export class CampaignLint {
     if (count) { this.add('warning', 'traversal', `${count} legacy directed traversal facts (migrate to Passage)`); }
   }
   geography() {
-    const connects = this.relations('connects');
+    // A way an act makes in play (Makings) is a way once it is made.
+    const connects = [...this.relations('connects'), ...Makings.of(this.module).flatMap(m => m.changes)
+      .map(c => c.call).filter(c => c.name === 'connects')];
     if (!connects.length) { return; }
     const company = this.session.campaign.playerActor;
     const start = this.relations('at').find(r => r.args[0] === company)?.args[1];

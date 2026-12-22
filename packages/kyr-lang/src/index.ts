@@ -31,11 +31,13 @@ export { KeptParses } from './kept-parses';
 export { KeptPredicates } from './kept-predicates';
 export { KeyedReads, type Keyed } from './keyed-reads';
 export { KeptReading, type Kept } from './kept-reading';
+export { Makings } from './makings';
+export { WorldMade } from './world-made';
 export { Milestones, type MilestoneSpec } from './milestones';
 export type { AdventureSpec, Bound, SpecClaim, SpecMember, SpecOpening, SpecStep } from './adventure-specs';
 export type { Anchor, Aspect, CompanyDeclaration, Instance, LandChart, Module, Objective, Observation, ObservationView,
   Operator, Person, Pursuit, Sense, VerbDeclaration, WorldRule } from './module';
-export type { Arithmetic, Call, Change, Count, Entity, EventLine, ExitDefinition, MovementMode, NumberValue,
+export type { Arithmetic, Call, Change, Count, Entity, EventLine, ExitDefinition, Making, MovementMode, NumberValue,
   PlaceDefinition, PlaceKind, Predicate, Query, Shelter, Signature, Value, WorldDefinition, WorldState
 } from './world-definition';
 export { ModuleCompiler, type Added, type Dice } from './module-compiler';

@@ -1,4 +1,4 @@
-import { type Entity, type Module, ModuleParser, SceneModules, type VocabularyContext } from 'kyr-lang';
+import { type Entity, type Module, ModuleParser, SceneModules, type VocabularyContext, WorldMade } from 'kyr-lang';
 import type { BundleSource } from './bundle-source';
 
 // What the canon declares: the ids that are the world's (its manifest's globals), and each one's declaration.
@@ -99,7 +99,7 @@ export class ModuleCanon {
   static settle(module: Module, given: string[]) {
     if (!given.length) { return; }
     const ours = new Set(given), changes = [...module.initial, ...(module.rules ?? []).flatMap(r => r.effects),
-      ...module.actions.flatMap(a => [...a.success, ...a.failure])];
+      ...module.actions.flatMap(a => WorldMade.written([...a.success, ...a.failure]))];
     const law = changes.find(c => c.call.name === 'law' && ours.has(c.call.args[0] ?? ''));
     if (law) {
       throw new Error(`law(${law.call.args.join(', ')}): a module puts no law on a place of the canon (data/imbar), `

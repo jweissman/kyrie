@@ -72,7 +72,8 @@
     "call": {"tier": "reference", "by": ["packages/kyr-lang/src/world.ts"]},
     "value": {"tier": "reference", "by": ["packages/kyr-lang/src/world.ts"]},
     "when": {"tier": "reference", "by": ["packages/kyr-lang/src/world.ts"]},
-    "toNothing": {"tier": "reference", "by": ["packages/kyr-lang/src/world.ts"]}
+    "toNothing": {"tier": "reference", "by": ["packages/kyr-lang/src/world.ts"]},
+    "makes": {"tier": "reference", "by": ["packages/kyr-lang/src/world.ts", "packages/kyr-lang/src/world-made.ts"]}
   },
   "WorldRule": {
     "id": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-rest.ts"]},

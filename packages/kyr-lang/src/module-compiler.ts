@@ -1,5 +1,4 @@
 import { Spatial } from './spatial';
-import { ComputedRelations } from './computed-relations';
 import { ObservationText } from './observation-text';
 import { Deem } from 'deem';
 import type { Aspect, Call, Change, Entity, Instance, Module, NumberValue, Predicate, Signature, Value } from './module';
@@ -12,7 +11,10 @@ import type { SiteSpan } from './declaration-sites';
 import { ModulePositions } from './module-positions';
 import { SceneMap } from './scene-map';
 import { Guards } from './guards';
+import { Makings } from './makings';
+import type { Making } from './world-definition';
 import { Settling } from './settling';
+import { BoundVariables } from './bound-variables';
 import { ModuleDiagnosticText } from './module-diagnostic-text';
 import { VerbDeclarations } from './verb-declarations';
 import { WorldReceipts } from './world-receipts';
@@ -132,7 +134,7 @@ export class ModuleCompiler {
   }
   // A rule's own check (see behaviours), checked once while its lookups hold (once).
   private rule(module: Module, r: NonNullable<Module['rules']>[number]) {
-    this.predicate(module, r.when); ModuleCompiler.bound(`Rule ${r.id}`, r.when);
+    this.predicate(module, r.when); BoundVariables.bound(`Rule ${r.id}`, r.when);
     if (r.place?.startsWith('?')) { this.subject(`Rule ${r.id}`, r.anchor, r.place, r.when); }
     else if (r.place) { this.anchor(module, r.place, r.anchor); }
     if (r.say) {
@@ -149,7 +151,7 @@ export class ModuleCompiler {
         + `teaches fact\`), or the fact is taught where it is seen (\`Observe … teaches fact\`); see the guide's `
         + `"Words that teach"`);
     }
-    r.effects.forEach(c => this.change(module, c)); ModuleCompiler.writes(`Rule ${r.id}`, r.when, r.effects);
+    r.effects.forEach(c => this.change(module, c)); BoundVariables.writes(`Rule ${r.id}`, r.when, r.effects);
     Guards.asked(module, { id: `Rule ${r.id}`, consequences: [r.effects] }, this.positions);
     if (r.effects.some(c => EngineOwned.rules.has(c.call.name))) {
       throw new Error(`Rule ${r.id} cannot change canonical projections, clocks, records or discovery knowledge`
@@ -161,7 +163,7 @@ export class ModuleCompiler {
     // Near a variable: near each entity its condition binds it to (a lamp, wherever a lamp is lit).
     const subject = o.place.startsWith('?') ? o.place : undefined;
     if (subject) { this.subject(o.id, o.anchor, subject, o.when); } else { this.anchor(module, o.place, o.anchor); }
-    this.predicate(module, o.when); ModuleCompiler.bound(`Observation ${o.id}`, o.when);
+    this.predicate(module, o.when); BoundVariables.bound(`Observation ${o.id}`, o.when);
     this.text(module, o.text, subject ? { [subject]: 'entity' } : {});
     // What it speaks of is what its condition binds ("{?who} waits here." printed ?who: the review's A17).
     const named = JSON.stringify(o.when);
@@ -227,7 +229,7 @@ export class ModuleCompiler {
     [...action.success, ...action.failure].forEach(change => this.change(module, change, bindings));
     Guards.asked(module, { id: `Action ${action.id}`, consequences: [action.success, action.failure] }, this.positions);
     // What it writes is what its requirement binds, as a rule's is (ARV-A9: `Assert stale(?nobody)` had loaded).
-    ModuleCompiler.writes(`Action ${action.id}`, action.requires, [...action.success, ...action.failure]);
+    BoundVariables.writes(`Action ${action.id}`, action.requires, [...action.success, ...action.failure]);
     if (action.speaker && this.type(module, action.speaker) !== 'group') {
       throw new Error(`Unknown topic speaker ${action.speaker}`);
     }
@@ -269,7 +271,7 @@ export class ModuleCompiler {
   }
   private subject(id: string, anchor: string | undefined, variable: string, when: Predicate) {
     const seen = { bound: new Set<string>(), compared: new Set<string>() };
-    ModuleCompiler.variables(when, seen, true);
+    BoundVariables.variables(when, seen, true);
     // At or within a place the condition finds, too (Wapshott's Circus friction 2: `near` a place told nothing).
     if (!['near', 'at', 'within'].includes(anchor ?? 'at') || !seen.bound.has(variable)) {
       throw new Error(`${id} is ${anchor ?? 'at'} ${variable}, which its condition must bind (Observe ${id} near ${variable} when …)`);
@@ -367,53 +369,17 @@ export class ModuleCompiler {
       this.value(module, change.value, bindings);
     }
     if (change.when) { this.predicate(module, change.when, bindings); }
+    if (change.makes) { this.making(module, change.makes, bindings); }
   }
-  // A condition that compares ?variables nothing in it binds is never true: the comparison reads nothing. Alone,
-  // "purse(?m) > quantity(?m, gold)" is false for every dealer; "buysValuables(?m) and purse(?m) > …" binds them.
-  private static bound(id: string, when: Predicate) {
-    const seen = { bound: new Set<string>(), compared: new Set<string>() };
-    this.variables(when, seen, true);
-    const loose = [...seen.compared].filter(v => !seen.bound.has(v));
-    if (loose.length) { throw new Error(`${id} compares ${loose.join(', ')}, which nothing in its condition binds`); }
-  }
-  // What a rule writes is what its condition binds: a variable it did not bind was written as itself, and kept (the
-  // architecture review's A9: `Assert marked(?t)` under `at(ann, hall)`, or under `not lit(?t)`, kept marked(?t)).
-  private static writes(id: string, when: Predicate, effects: Change[]) {
-    const bound = this.binds(when);
-    const written = effects.flatMap(c => JSON.stringify(c, ModuleCompiler.uncounted).match(/"\?[A-Za-z0-9_]+"/g) ?? [])
-      .map(v => v.slice(1, -1));
-    for (const v of written) {
-      if (!bound.has(v)) { throw new Error(`${id} writes ${v}, which its condition does not bind`); }
-    }
-  }
-  // What a count names is its own to find (count(…)), and not written: read past, as JSON is written; so too a
-  // change's guard (Change.when), which is read, not written.
-  private static uncounted(this: void, key: string, value: unknown): unknown {
-    return key === 'when' || (value as { kind?: string } | null)?.kind === 'count' ? 0 : value;
-  }
-  // The variables a condition binds wherever it holds: of an `or`, only those both sides bind.
-  private static binds(p: Predicate): Set<string> {
-    switch (p.kind) {
-      case 'call': return new Set(ComputedRelations.has(p.name) ? [] : p.args.filter(a => a.startsWith('?')));
-      case 'and': return new Set([...this.binds(p.left), ...this.binds(p.right)]);
-      case 'or': { const right = this.binds(p.right); return new Set([...this.binds(p.left)].filter(v => right.has(v))); }
-      default: return new Set();
-    }
-  }
-  private static variables(p: Predicate, seen: { bound: Set<string>; compared: Set<string> }, positive: boolean) {
-    if (p.kind === 'call') {
-      // `distinct` and `within` test what is bound, and bind nothing (one asked of nothing bound threw mid-pass: the
-      // review's A9).
-      const into = ComputedRelations.has(p.name) ? seen.compared : positive ? seen.bound : undefined;
-      for (const a of p.args.filter(x => x.startsWith('?'))) { into?.add(a); }
-    }
-    if (p.kind === 'compare') {
-      for (const v of [p.left, p.right]) {
-        if (v.kind === 'call') { for (const a of v.args.filter(a => a.startsWith('?'))) { seen.compared.add(a); } }
-      }
-    }
-    if (p.kind === 'and' || p.kind === 'or') { this.variables(p.left, seen, positive); this.variables(p.right, seen, positive); }
-    if (p.kind === 'not') { this.variables(p.value, seen, false); }
+  // What an act makes in play. What a place may hold is no note of a kept check's (see answer): asked again of each.
+  private making(module: Module, makes: Making, given: Record<string, string>) {
+    const own = Makings.names(makes, given), asked = Makings.asked(makes);
+    this.noted?.push(CheckedActions.unknown);
+    makes.entities.forEach(e => { this.kind(module, e.type); });
+    Makings.check(makes, Object.fromEntries(asked.map(id => [id, own[id] ?? this.type(module, id)])),
+      id => (own[id] ? undefined : this.lookup?.entities.get(id)));
+    try { makes.changes.forEach(c => { this.change(module, c, own); }); }
+    catch (error) { throw Makings.said(error); }
   }
   private acyclic(module: Module, name: string, stack: string[]) {
     if (stack.includes(name)) { throw new Error(`Recursive query ${[...stack, name].join(' -> ')}`); }

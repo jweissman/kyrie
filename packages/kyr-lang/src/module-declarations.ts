@@ -16,6 +16,7 @@ import { Routes } from './routes';
 import { Milestones } from './milestones';
 import { AdventureSpecs } from './adventure-specs';
 import { MacroUses } from './macro-uses';
+import { Makings } from './makings';
 import { Riddles, type RiddleSpec } from './riddles';
 import { Inferences, type InferenceSpec } from './inferences';
 
@@ -160,7 +161,7 @@ export class ModuleDeclarations {
         if (tried) { WorldConstructs.tried(module, action); }
         if (action.answers && !latched) { WorldConstructs.answer(module, action, action.answers); }
         if (ModuleDeclarations.speaking(action) && !topic) { ModuleDeclarations.spoken(action, action.speaker!); }
-        module.actions.push(action, ...again); break;
+        module.actions.push(Makings.act(module, action, (m, f) => this.declare(context, m, f, into)), ...again); break;
       }
       case 'localkind': case 'localspecies': case 'localpeople': case 'localcalling': break;
       default:

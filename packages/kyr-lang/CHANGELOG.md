@@ -3,6 +3,7 @@
 One line for each version of the package's public surface (exports.json, held by test/public-exports), newest first. A
 minor version took something away or changed it; a patch only added.
 
+- 0.6.0: an act may make a place, a way or a thing, in the declarations a module makes them by (`Make { Place shelter "a lean-to" is room within site. … }` in On success, On failure or On discuss; `Making`, `Change.makes`, read by `Makings` and brought in by `WorldMade` as the change is applied); people are not made in play yet.
 - 0.5.2: what is said to someone (`with X`, `Speaker X`, a Speaker the act binds) is offered only while they are awake, and an act or a topic said to someone its own condition has asleep is refused ("… is said to X asleep, who cannot hear it"): what is done to a sleeper is `before X`. Every export is as it was.
 - 0.5.1: who and what comes into a world in play comes as a value (`World.introduce(entities, changes)`, refused whole where an id is taken, a kind or a place is none, or a fact names what is not there), and a delta says them (`WorldDelta.introduced`, `World.introduced(from)`); a definition may list its kinds (`WorldDefinition.kinds`).
 - 0.5.0: a World is of a definition (`WorldDefinition`: who and what there is, the relations and measures, the queries, who is seen only by some), which a `Module` extends and one made of plain values serves as well; `World<D>` is of the definition given it, `World` unsaid of a Module, as before.

@@ -3,7 +3,7 @@ import { Nearby } from '../campaign/nearby';
 import { ActionSchemas } from '../campaign/action-schemas';
 import { Sentences } from '../presentation/sentences';
 import { CampaignLint } from './campaign-lint';
-import { ModuleWriter, type Change, type Module, type Predicate, Situations, Consequence } from 'kyr-lang';
+import { ModuleWriter, WorldMade, type Change, type Module, type Predicate, Situations, Consequence } from 'kyr-lang';
 import { LintSource } from './lint-source';
 import { CampaignTick } from '../campaign/campaign-tick';
 import { CompanionAudit } from './companion-audit';
@@ -168,7 +168,8 @@ export class AuthorLint {
   // does not: an act asking at(x, reed_marsh), a rule its own at(x, ?p).
   private static places(m: Module, x: string): boolean {
     const changes: Change[] = [...(m.rules ?? []).filter(r => !this.asksAt(r.when, x, true)).flatMap(r => r.effects),
-      ...m.actions.filter(a => !this.asksAt(a.requires, x, true)).flatMap(a => [...a.success, ...a.failure]),
+      ...m.actions.filter(a => !this.asksAt(a.requires, x, true))
+        .flatMap(a => WorldMade.written([...a.success, ...a.failure])),
       ...m.initial];
     return changes.some(c => c.kind === 'assert' && ['at', 'bringing'].includes(c.call.name) && c.call.args[0] === x);
   }

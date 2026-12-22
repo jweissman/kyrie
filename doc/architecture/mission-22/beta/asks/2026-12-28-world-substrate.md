@@ -152,7 +152,7 @@ words stand at 9, over the campaign and the rules as well; one probe of twenty i
 | 4 | A delta may introduce an entity, a passage among them, as a value | built (introduce-1228) |
 | 5 | One of the land's chains grown by the planner's slots and constraints | after 4 |
 | 6 | The fixed declaration shapes replaced as a chain needs it | with 5, never ahead of a chain |
-| 7 | Something made in play that lasts: kept, asked after by Kyr, consequential, undone | after 5; it is the proof of the whole |
+| 7 | Something made in play that lasts: kept, asked after by Kyr, consequential, undone | built ahead of 5 as an author's form (`Make { … }`, make-1228); by the planner, with 5 |
 | 8 | Whether `kyr-world` is a package | when two consumers stand on 2 |
 
 **What it changes:** OR-10483 closed on the ruling that nothing asks for an entity made by an act alone. Step 7 asks for

@@ -187,7 +187,8 @@ export class KyrOracle {
   // The fragment's own facts and measures, and where its own entities are, as the reference names them.
   private own(world: World, prefix = ''): string[] {
     const plain = (s: string) => prefix && s.startsWith(`${prefix}own_`) ? s.slice(prefix.length + 4)
-      : prefix && s.startsWith(prefix) ? s.slice(prefix.length) : s;
+      // What an act made is named for what it was made with (WorldMade), each named by the host within it too.
+      : prefix && s.startsWith(prefix) ? s.slice(prefix.length).replaceAll(`__${prefix}`, '__') : s;
     const m = this.module, own = new Set(m.entities.filter(e => !KyrOracle.sharedNames().entities.has(e.id))
       .map(e => e.id));
     const names = new Set([...m.relations, ...m.measures].map(s => s.name)

@@ -89,7 +89,8 @@ along[^packages].
   of is a `WorldDefinition` (`world-definition.ts`), which a `Module` extends: the campaign's world is of a module, and
   code that needs only the world says `World<WorldDefinition>`. `introduce` is the one way anyone or anything comes into
   it in play as itself: a new definition that declares them, never a push onto the shared list, so that undoing the
-  command takes them out again. The campaign checks them as they are committed (`CommittedWorld.commit`).
+  command takes them out again. An author's `Make { … }` comes to it: a change that carries what it makes
+  (`Change.makes`, lowered by `Makings`), brought in as `apply` makes the change (`WorldMade`). The campaign checks them as they are committed (`CommittedWorld.commit`).
 - `CreatureStore` (`src/creature-store.ts`): bodies. Hit points, mana, conditions, slots and possessions live here,
   not in the world. The world sees them only as facts projected from the store (`src/campaign/projection.ts`,
   `CreatureFacts`). Each creature has its own version, bumped by every write to it.

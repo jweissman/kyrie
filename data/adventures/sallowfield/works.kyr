@@ -2,18 +2,20 @@ Module sallowfield "Three Nights at Sallowfield" {
   // ── What can be done with two days ───────────────────────────────────────────────────────────────────────────
   // Every work costs hours that something else needed, and most cost the village something it will want later.
   // Time is in tens of minutes: 24 is four hours.
-  Relation coachGone(group). Relation winterShort(group). Relation caltrops(group). Relation ironForSpikes(group). Relation coachMended(group).
+  Relation coachGone(group). Relation winterShort(group). Relation caltrops(group). Relation ironForSpikes(group). Relation coachMended(group). Relation walls(thing, place).
   Relation drilledOne(group). Relation drilledTwo(group). Measure drillBonus(group).
   Relation evacuated(group). Relation bucketLine(group). Relation bellRung(group). Relation quarmbyAgrees(group).
   Item crowbar_a "a smith's crowbar" is crowbar at forge.
   Item shovel_a "a sod-cutting shovel" is shovel at forge.
   Item shovel_b "a second shovel" is shovel at mill_yard.
   Item pitch_pot "a pot of pitch" is lamp_oil at forge.
+  // The wall (walls) is a thing in the world once it is built, there to be looked over, held and lost: a coach gone from the
+  // road is not a wall for that (Teasdale may have driven it on ahead with the helpless).
   Action build_barricade "Wall the ford with the coach, the inn's tables and the hurdles" at ford_stones {
     Requires not barricadeUp(actor) and posted(?v, ford_stones).
     Time 108.
-    On success { Assert barricadeUp(party). Assert coachGone(party). Increase defence(ford_stones) by 4. }
-    Result "It takes eighteen hours, six people, and every hurdle in the meadow. When it is done the coach is a wall: the body on its side, the wheels roped across the gap, the inn's tables behind for a firing-step. Teasdale watches the last wheel go up.".
+    On success { Make { Thing coach_wall "the coach on its side" at ford_stones { } Assert walls(coach_wall, ford_stones). } Assert barricadeUp(party). Assert coachGone(party). Increase defence(ford_stones) by 4. }
+    Result "It takes eighteen hours, six people, and every hurdle in the meadow. Teasdale watches the last wheel go up.".
   }
   Initially Assert state(bridge_span, standing).
   Initially Assert state(flood_gate, shut).
@@ -29,7 +31,7 @@ Module sallowfield "Three Nights at Sallowfield" {
     Requires not grainSpoiled(party) and holding(actor, lamp_oil) and knows(actor, reeve_would_pay).
     Time 6.
     On success { Spend lamp_oil from actor. Assert grainSpoiled(party). Assert winterShort(party). }
-    Result "It is a thing you can do in an hour. The oil goes on the sacks in a black stain and the brine from the pickle-tubs after it, and by the end the granary stinks of salt and lamp. Tib Elland watches from the door with his tally-sticks hanging and says, 'That was the winter.'".
+    Result "The oil goes on the sacks in a black stain and the brine from the pickle-tubs after it, and by the end the granary stinks of salt and lamp. Tib Elland watches from the door with his tally-sticks hanging and says, 'That was the winter.'".
   }
   Action drill_levy "Drill the levy on the green with staves" at green {
     Requires not drilledTwo(party) and watch(clock) < 330.
@@ -70,7 +72,7 @@ Module sallowfield "Three Nights at Sallowfield" {
     On success { Assert knowsNumbers(party). Assert scouted(party). }
     On failure { Assert badCount(party). Assert scouted(party). }
     Result "You lie on the limestone with the cairn at your head and watch them come down the east road in the late light: forty on horse and foot, a wagon, a string of led horses, a standard with the Margrave's green gone to brown. Twenty more follow, on foot, with women among them. They are not marching. They are walking like people who have not been paid since spring.".
-    Otherwise "You lie on the limestone and count, and it comes to sixty on horse and foot, and you tell it so in the village: sixty armed men. It is a good clear count, and it is a bad one. Twenty of them were women with the wagons, and by the time that is known the levy has stopped asking.".
+    Otherwise "You lie on the limestone and count, and it comes to sixty on horse and foot, and you tell it so in the village: sixty armed men. Twenty of them were women with the wagons, and by the time that is known the levy has stopped asking.".
   }
   Relation badCount(group). Relation scouted(group).
   // The ledger: the hours there are, said in bands, until the night he is expected (a quarter of a day each).
@@ -85,7 +87,7 @@ Module sallowfield "Three Nights at Sallowfield" {
     Otherwise "It is a bad day for a request. You come back with a purse that is lighter than a sixty, and the reeve writes the name of every door that did not open.".
   }
   Relation sixtyCollected(group).
-  Observe ledger_0 within vale when not wyreEarly(party) and watch(clock) >= 0 and watch(clock) < 72 and not battleOn() "Two days and a night before the night he is expected. The wall alone is eighteen hours, the pits fourteen, the drill ten each, the caltrops nine; the iron is only enough for the coach or the caltrops. There are not enough hours for the lot.".
+  Observe ledger_0 within vale when not wyreEarly(party) and watch(clock) >= 0 and watch(clock) < 72 and not battleOn() "Two days and a night before the night he is expected. The wall alone is eighteen hours, the pits fourteen, the drill ten each, the caltrops nine; the iron is only enough for the coach or the caltrops.".
   Observe ledger_1 within vale when not wyreEarly(party) and watch(clock) >= 72 and watch(clock) < 144 and not battleOn() "A day and most of a night. If the wall is not up by the second dusk it will not be up. Choose what you will not do.".
   Observe ledger_2 within vale when not wyreEarly(party) and watch(clock) >= 144 and watch(clock) < 204 and not battleOn() "The second day. The boy in the reeds comes tonight, and the farm is raided the same hour; the company is one body.".
   Observe ledger_3 within vale when not wyreEarly(party) and watch(clock) >= 204 and watch(clock) < 246 and not battleOn() "The second evening. What was not begun by now will not be finished before the stone.".

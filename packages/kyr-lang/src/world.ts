@@ -3,7 +3,7 @@ import type { Module } from './module'; import { Arithmetic } from './arithmetic
 import { Asking } from './asking'; import { QueryModes } from './query-modes'; import { Counts } from './counts';
 import { Displaced } from './displaced'; import { FactLineage } from './fact-lineage'; import { Stamps } from './stamps'; import { WorldReads } from './world-reads'; import { DeclaredReads } from './declared-reads';
 import { WorldDiff } from './world-diff'; import type { WorldDelta } from './world-delta'; import { ForkedMap } from './forked-map';
-import { SharedFacts } from './shared-facts'; import { Introduced } from './introduced'; import { EntityIndex } from './entity-index'; import { WorldPlacing, type Placing, type WorldNamed } from './world-placing';
+import { SharedFacts } from './shared-facts'; import { Introduced } from './introduced'; import { WorldMade } from './world-made'; import { EntityIndex } from './entity-index'; import { WorldPlacing, type Placing, type WorldNamed } from './world-placing';
 
 // Name lookups for a module's signatures. Modules are assembled before execution; a changed signature list
 // (by identity or length) rebuilds the index.
@@ -278,7 +278,7 @@ export class World<D extends WorldDefinition = Module> {
     const due = this.due(changes); if (!due.length) { return this; }
     const next = World.fork(this), counts = new Counts(), displaced = new Displaced();
     for (const change of due) { next.change(change, counts, displaced); }
-    return next;
+    return WorldMade.come(next, due);
   }
   // Who and what comes into the world as itself, and the changes that come with them (a room, the way to it and the
   // facts of both), at once or not at all (see Introduced): the world after, which declares them. This one and what it
@@ -314,6 +314,7 @@ export class World<D extends WorldDefinition = Module> {
         continue;
       }
       if (!signatures.measures.has(change.call.name)) { return false; }
+      if (change.makes && !WorldMade.fits(this, change.makes)) { return false; }
       try {
         const key = World.key(change.call);
         // One that may stop at nothing takes no more than there is (see Counts: the list stops it there).

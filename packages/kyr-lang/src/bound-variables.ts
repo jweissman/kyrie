@@ -1,0 +1,54 @@
+import { ComputedRelations } from './computed-relations';
+import type { Change, Predicate } from './world-definition';
+
+// The ?variables of a condition: which it binds, which it only compares, and whether what is written by them is bound
+// (the module's check: ModuleCompiler).
+export class BoundVariables {
+  // A condition that compares ?variables nothing in it binds is never true: the comparison reads nothing. Alone,
+  // "purse(?m) > quantity(?m, gold)" is false for every dealer; "buysValuables(?m) and purse(?m) > …" binds them.
+  static bound(id: string, when: Predicate) {
+    const seen = { bound: new Set<string>(), compared: new Set<string>() };
+    this.variables(when, seen, true);
+    const loose = [...seen.compared].filter(v => !seen.bound.has(v));
+    if (loose.length) { throw new Error(`${id} compares ${loose.join(', ')}, which nothing in its condition binds`); }
+  }
+  // What a rule writes is what its condition binds: a variable it did not bind was written as itself, and kept (the
+  // architecture review's A9: `Assert marked(?t)` under `at(ann, hall)`, or under `not lit(?t)`, kept marked(?t)).
+  static writes(id: string, when: Predicate, effects: Change[]) {
+    const bound = this.binds(when);
+    const written = effects.flatMap(c => JSON.stringify(c, BoundVariables.uncounted).match(/"\?[A-Za-z0-9_]+"/g) ?? [])
+      .map(v => v.slice(1, -1));
+    for (const v of written) {
+      if (!bound.has(v)) { throw new Error(`${id} writes ${v}, which its condition does not bind`); }
+    }
+  }
+  // What a count names is its own to find (count(…)), and not written: read past, as JSON is written; so too a
+  // change's guard (Change.when), which is read, not written.
+  private static uncounted(this: void, key: string, value: unknown): unknown {
+    return key === 'when' || (value as { kind?: string } | null)?.kind === 'count' ? 0 : value;
+  }
+  // The variables a condition binds wherever it holds: of an `or`, only those both sides bind.
+  private static binds(p: Predicate): Set<string> {
+    switch (p.kind) {
+      case 'call': return new Set(ComputedRelations.has(p.name) ? [] : p.args.filter(a => a.startsWith('?')));
+      case 'and': return new Set([...this.binds(p.left), ...this.binds(p.right)]);
+      case 'or': { const right = this.binds(p.right); return new Set([...this.binds(p.left)].filter(v => right.has(v))); }
+      default: return new Set();
+    }
+  }
+  static variables(p: Predicate, seen: { bound: Set<string>; compared: Set<string> }, positive: boolean) {
+    if (p.kind === 'call') {
+      // `distinct` and `within` test what is bound, and bind nothing (one asked of nothing bound threw mid-pass: the
+      // review's A9).
+      const into = ComputedRelations.has(p.name) ? seen.compared : positive ? seen.bound : undefined;
+      for (const a of p.args.filter(x => x.startsWith('?'))) { into?.add(a); }
+    }
+    if (p.kind === 'compare') {
+      for (const v of [p.left, p.right]) {
+        if (v.kind === 'call') { for (const a of v.args.filter(a => a.startsWith('?'))) { seen.compared.add(a); } }
+      }
+    }
+    if (p.kind === 'and' || p.kind === 'or') { this.variables(p.left, seen, positive); this.variables(p.right, seen, positive); }
+    if (p.kind === 'not') { this.variables(p.value, seen, false); }
+  }
+}

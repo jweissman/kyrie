@@ -85,7 +85,8 @@ module.entities.map(e => e.id);   // ['hall', 'yard']
   (test/world-alone). `World` unsaid is of a `Module`; what takes any world says `World<WorldDefinition>`.
 - `world.introduce(entities, changes)` is the world with someone or something more in it: a room and the way to it, each
   an entity, and the facts of both. Its definition declares them; the world before, and its definition, stay as they
-  were. `after.delta(before)` says them (`introduced`) beside its changes.
+  were. `after.delta(before)` says them (`introduced`) beside its changes. `Make { … }` in what an act does is the
+  author's form of it: applying the act's changes brings in what it declares.
 
 `ModuleParser.predicate('at(?who, hall)')` reads one condition.
 

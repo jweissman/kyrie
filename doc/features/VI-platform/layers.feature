@@ -1716,12 +1716,25 @@ Feature: Architecture and layers
       A thing given of a kind (Give … to …) is the first the language brings in so: it had been pushed onto the module's
       list, in no delta and still there once undone. In a made world of 7,685 entities and 1,512 schemas a turn that
       brings in a room and its way takes 42 ms, a plain one 11, one that installs a module of one room 59.
+      28 Dec, make-1228: an act makes a place, a way or a thing in the declarations a module makes them by (Make { … },
+      kyr-lang 0.6.0), with the facts the module's own would have, by the one reading of containment (PlaceFacts); each
+      is named for the act, what it was done with and which time it is. A shelter raised at a camp is gone into, slept
+      in, asked after by a query, saved, undone, replayed, and raised again beside the first
+      (test/small/made-in-play); Sallowfield's coach, walled across the ford, is a thing there, and a coach driven on
+      ahead is no longer told as the wall (test/sallowfield-runner). Not made so: people, a thing with states of its
+      own, by a rule; and nothing unmakes.
       Remains: the chain grown by the planner; the building drawn from slots and tables, taken by the runtime and added
-      to in play, which the spike alone has shown; an author's form for what an act makes, with the thing that needs it)
+      to in play, which the spike alone has shown)
     How: the lake's chain (OR-8707) is grown by the planner, and a second chain added as data alone; if that one still
       needs TypeScript, the line stops there. Relations stay the one authority, stored by relation (of 1,607, 247 hold
       facts; an indexed query under a microsecond)
     When: M22-beta r5
+
+  Scenario: What an act makes in play lasts: a shelter raised at a camp is kept, asked after, slept in and undone
+    Spec: test/small/made-in-play.test.ts
+    In: what an act makes
+    Test: is in the world by the command that made it, asked after by a query, and gone into
+    Sources: DR-363; asks/2026-12-28-world-substrate.md, its seventh step (OR-10482)
 
   @OR-10483 @P2 @requirement
   Scenario: A thing, a household or a place comes into the world by an ordinary change

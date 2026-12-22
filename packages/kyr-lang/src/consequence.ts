@@ -1,4 +1,5 @@
 import { WorldReceipts } from './world-receipts';
+import { WorldMade } from './world-made';
 import type { Call, Module, Operator } from './module';
 
 // What an act changes that anything asks after (the owner, 24 November, AU-56: "acts that change nothing that
@@ -40,7 +41,7 @@ export class Consequence {
   private static written(a: Operator, census?: Census): Call[] {
     const cut = a.id.indexOf('__') + 2, ns = a.id.slice(0, cut), bare = a.id.slice(cut);
     const tried = `${ns}tried_${bare}`;
-    return [...a.success, ...a.failure].map(c => c.call).filter(c => !this.memory(a, c)
+    return WorldMade.written([...a.success, ...a.failure]).map(c => c.call).filter(c => !this.memory(a, c)
       && ((c.name !== tried && !WorldReceipts.is(c))
       || census && this.readers(census, c).some(r => r.origin !== a.id)));
   }

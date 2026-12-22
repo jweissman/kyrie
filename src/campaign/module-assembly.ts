@@ -1,3 +1,4 @@
+import { WorldMade } from 'kyr-lang';
 import { ModuleKinds } from '../rules/module-kinds';
 import { Spatial, Discovery, type DiscoveryBinding, type DiscoveryDefinition, World, ModuleParser, ModuleCompiler,
   ModuleWriter, type Instance, type Operator, type Module, type Person, type Predicate,
@@ -174,7 +175,7 @@ export class ModuleAssembly {
   // pressures; and every pressure is one of its entities (each a well-formed predicate over it: see `predicates`).
   private static readOnly(instance: Instance, definition: CampaignDefinition) {
     // Each said with what writes it (Quittance's friction 2: "which statement?").
-    const writes = [...new Set(instance.module.actions.flatMap(a => [...a.success, ...a.failure]
+    const writes = [...new Set(instance.module.actions.flatMap(a => WorldMade.written([...a.success, ...a.failure])
       .filter(c => EngineOwned.actions.has(c.call.name)).map(c => `${a.schema ?? a.id} writes ${c.call.name}`)))];
     if (writes.length) {
       throw new Error(`Creature projections and campaign clock/pressure records are read-only: ${writes.join('; ')}`);

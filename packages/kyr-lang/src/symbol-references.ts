@@ -179,6 +179,15 @@ export class SymbolReferences {
     this.call(c.call, 'write', within, own);
     if ('value' in c) { this.value(c.value, within, own); }
     if (c.when) { this.predicate(c.when, within, own); }
+    if (!c.makes) { return; }
+    const names = new Set([...own, ...c.makes.entities.map(e => e.id)]);
+    for (const { type, space } of c.makes.entities) {
+      this.add({ name: type, sought: 'kind', role: 'type', within, lexical: false });
+      if (space?.parent) {
+        this.add({ name: space.parent, sought: 'entity', role: 'mention', within, lexical: names.has(space.parent) });
+      }
+    }
+    for (const fact of c.makes.changes) { this.change(fact, within, names); }
   }
   private predicate(p: Predicate, within: SymbolWithin, own: ReadonlySet<string>): void {
     switch (p.kind) {

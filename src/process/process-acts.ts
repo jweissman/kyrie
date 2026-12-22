@@ -1,4 +1,4 @@
-import { type Call, type Module, type Operator, type World, ModuleLine, ModuleWriter } from 'kyr-lang';
+import { type Call, type Module, type Operator, type World, ModuleLine, ModuleWriter, WorldMade } from 'kyr-lang';
 import { ProcessMemo } from './process-memo';
 import { ProcessNeeds } from './process-needs';
 
@@ -30,7 +30,7 @@ export class ProcessActs {
       const names = new Set([...calls.map(c => c.name), 'searched']);
       return new Set(module.actions.filter(a => ['combat', 'acquire'].includes(a.resolve?.name ?? '')
         || (coin && !!a.parameters?.some(p => p.name === 'buyer'))
-        || (a.success ?? []).some(c => c.call && names.has(c.call.name))).map(a => a.id));
+        || WorldMade.written(a.success ?? []).some(c => c.call && names.has(c.call.name))).map(a => a.id));
     });
   }
   // Whether an act of this schema could bring about one of these, as match has it of what it brings: a call of the
@@ -63,7 +63,7 @@ export class ProcessActs {
   // changes do not say (they take it from where it lay): the dead man's box, found, had not been led as the aim's next
   // step, and the gold went on into the cave and was lost there (the owner's player report, 12 November).
   private static brings(action: Operator): { kind: string; call: Call; thing?: string }[] {
-    const made = (action.success ?? []).flatMap(c => c.call ? [{ kind: c.kind, call: c.call }] : []);
+    const made = WorldMade.written(action.success ?? []).flatMap(c => c.call ? [{ kind: c.kind, call: c.call }] : []);
     // Grounded, the resolution names the thing itself.
     const find = action.resolve?.name === 'acquire' ? action.resolve.args[0] : undefined;
     // A fight won leaves the foe unable, and dead: the rats the corn-store job waits on (`Rule … when not

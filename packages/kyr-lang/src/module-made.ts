@@ -12,6 +12,7 @@ import { Spatial } from './spatial';
 import { Endings } from './endings';
 import { Superseded } from './superseded';
 import { Bringing } from './bringing';
+import { Makings } from './makings';
 import type { VocabularyContext } from './vocabulary';
 import { DeclarationSites } from './declaration-sites';
 import { SymbolReferences } from './symbol-references';
@@ -49,7 +50,10 @@ export class ModuleMade {
     DeclaredValues.interleave(starts, { context, module, into },
       i => sites.during({ field: fields[i]!.field, at: starts[i]! }, DeclarationSites.primary(fields[i]!),
         fields[i]!.typeSpans,
-        () => locate(i, () => ModuleDeclarations.declare(context, module, fields[i]!, into))),
+        () => locate(i, () => {
+          const from = module.rules?.length ?? 0;
+          ModuleDeclarations.declare(context, module, fields[i]!, into); Makings.onlyActs(module, from);
+        })),
       // A scene's value stands where its script's line was (DeclaredLines, OR-8394): placed as a parsed line is, by
       // its line and column; a generator's, by its generator.
       (d, place) => sites.during({ field: d.kind, at: d.at, ...d.generator.startsWith('scene/') ? {}

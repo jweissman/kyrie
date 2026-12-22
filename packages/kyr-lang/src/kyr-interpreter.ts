@@ -152,11 +152,11 @@ export class KyrInterpreter {
   }
   private static supposed(): boolean { return true; }
   private static readonly offering = { check: KyrInterpreter.supposed };
-  // Every binding of an act's parameters to the entities of their types.
+  // Every binding of an act's parameters to the entities of their types, those made since the start among them.
   private bindings(action: Transition): Record<string, string>[] {
     let all: Record<string, string>[] = [{}];
     for (const p of action.parameters) {
-      const of = this.module.entities.filter(e => p.type === 'entity' || e.type === p.type).map(e => e.id);
+      const of = this.world.module.entities.filter(e => p.type === 'entity' || e.type === p.type).map(e => e.id);
       all = all.flatMap(b => of.map(id => ({ ...b, [p.name]: id })));
     }
     return all;

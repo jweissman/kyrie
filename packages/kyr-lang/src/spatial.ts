@@ -1,3 +1,4 @@
+import { PlaceFacts } from './place-facts';
 import type { Change, Entity, ExitDefinition, Module, Operator, Predicate } from './module';
 import { World } from './world';
 
@@ -87,22 +88,11 @@ export class Spatial {
           call: { kind: 'call', name: 'at', args: ['escorted_group', entity.exit!.destination] } }] });
     }
   }
-  // Containment facts a rule can test: inside a building or dungeon level, unless the place says it is outdoors (a
-  // forecourt open to the sky in front of a barrow's door), or a place that says it is indoors; within a settlement.
+  // What follows of each place from what it is within (PlaceFacts), said as the module is assembled.
   static placeFacts(module: Module): void {
-    if (!module.relations.some(r => r.name === 'indoors')) { return; }
     const entities = new Map(module.entities.map(e => [e.id, e]));
-    for (const place of module.entities.filter(e => e.space)) {
-      const line = this.ancestry(entities, place.id).slice(1), above = line.map(e => e.space!.kind);
-      // The nearest that says: the place's own shelter, else the nearest above it that declares one or encloses it (a
-      // building, a level not a terrace), as the page reads it (Narrator.shelter): a level declared outdoors had
-      // been indoors to the rules and outdoors to the page (LOR-16). Elsewhere above (a book's country) says nothing.
-      const near = [place, ...line].find(e => e.space!.shelter && (e === place || e.space!.shelter !== 'elsewhere')
-        || e.space!.kind === 'building' || e.space!.kind === 'level' && !this.terrace(e, entities));
-      const inside = near?.space!.shelter ? near.space.shelter !== 'outdoors' : !!near && near !== place;
-      if (inside) { module.initial.push({ kind: 'assert', call: { kind: 'call', name: 'indoors', args: [place.id] } }); }
-      if (above.includes('settlement')) { module.initial.push({ kind: 'assert', call: { kind: 'call', name: 'settled', args: [place.id] } }); }
-    }
+    module.initial = module.initial.concat(module.entities.flatMap(e =>
+      PlaceFacts.of(module.relations, e, id => entities.get(id))));
   }
   // only: the entities to check (what joined a world checked already: OR-5410), each in the whole; else every one.
   // index: the whole's entities by id, where the one who asks has them.
@@ -139,21 +129,12 @@ export class Spatial {
       }
     }
   }
-  // A level of a town or of the hills, not of a building or a site: a terrace, open to the sky, walked onto rather than
-  // entered (Low Water's 16: Ammerlin's terraces had to be written as steps, a level sitting only in a site).
   static terrace(level: Entity, entities: ReadonlyMap<string, Entity>): boolean {
-    const parent = level.space?.parent ? entities.get(level.space.parent) : undefined;
-    return level.space?.kind === 'level' && ['settlement', 'wilderness'].includes(parent?.space?.kind ?? '');
+    return PlaceFacts.terrace(level, id => entities.get(id));
   }
   private static validateParent(entity: Entity, entities: ReadonlyMap<string, Entity>): void {
     const space = entity.space!;
-    const allowed: Record<string, string[]> = {
-      plane: [], region: ['plane', 'region'], settlement: ['region'], wilderness: ['region'],
-      site: ['region', 'settlement', 'wilderness'], building: ['settlement', 'site', 'wilderness'],
-      level: ['settlement', 'wilderness', 'site', 'building', 'level'],
-      room: ['settlement', 'wilderness', 'site', 'building', 'level', 'room'],
-    };
-    if (space.parent && !allowed[space.kind]!.includes(entities.get(space.parent)!.space!.kind)) {
+    if (space.parent && !PlaceFacts.holds(entities.get(space.parent)!.space!.kind, space.kind)) {
       throw new Error(`Invalid ${space.kind} containment for ${entity.id}`);
     }
   }
@@ -179,11 +160,7 @@ export class Spatial {
     }
   }
   static ancestry(entities: ReadonlyMap<string, Entity>, id: string): Entity[] {
-    const rows: Entity[] = [], seen = new Set<string>(); let e = entities.get(id);
-    while (e?.space && !seen.has(e.id)) {
-      rows.push(e); seen.add(e.id); e = e.space.parent ? entities.get(e.space.parent) : undefined;
-    }
-    return rows;
+    return PlaceFacts.ancestry(e => entities.get(e), id);
   }
   static visible(world: World, actor: string, entity: Entity): boolean {
     return !entity.exit?.knowledge || world.test({ kind: 'call', name: 'knows', args: [actor, entity.exit.knowledge] });

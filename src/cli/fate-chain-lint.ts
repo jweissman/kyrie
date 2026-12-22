@@ -1,4 +1,4 @@
-import { type Module, type Predicate, type WorldRule, EndingOrder, ModuleWriter } from 'kyr-lang';
+import { type Module, type Predicate, type WorldRule, EndingOrder, ModuleWriter, WorldMade } from 'kyr-lang';
 import type { CampaignLint } from './campaign-lint';
 
 // A conjunct of a condition: an atom (its JSON) and whether it is to hold.
@@ -49,7 +49,7 @@ export class FateChainLint {
   // sulphur, bought by Mrs Pyecroft or brought by the carrier on the seventh day).
   private static only(module: Module, steps: Map<string, Step>): Set<string> {
     const mine = new Set([...steps.values()].flatMap(s => s.rules)), elsewhere = new Set<string>();
-    const changes = [...module.actions.flatMap(a => [...a.success, ...a.failure]),
+    const changes = [...module.actions.flatMap(a => WorldMade.written([...a.success, ...a.failure])),
       ...(module.rules ?? []).filter(r => !mine.has(r.id)).flatMap(r => r.effects)];
     for (const c of changes) { if (c.kind === 'assert') { elsewhere.add(JSON.stringify(c.call)); } }
     for (const s of steps.values()) {

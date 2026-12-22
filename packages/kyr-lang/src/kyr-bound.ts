@@ -1,4 +1,5 @@
-import type { Call, Change, Predicate, Value } from './module';
+import type { Call, Change, Predicate, Value } from './world-definition';
+import { WorldMade } from './world-made';
 
 // What a declaration's names come to under a binding (an act's parameters, a rule's ?variables): every argument the
 // binding gives written in its place, the rest as they are. The reference interpreter's own (KyrInterpreter), which
@@ -28,6 +29,7 @@ export class KyrBound {
     const bound = { ...c, call: this.call(c.call, b) } as Change;
     if ('value' in c) { (bound as { value: Value }).value = this.value(c.value, b); }
     if (c.when) { bound.when = this.predicate(c.when, b); }
+    if (c.makes) { bound.makes = WorldMade.bound(c.makes, b); }
     return bound;
   }
 }

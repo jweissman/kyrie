@@ -594,6 +594,33 @@ pin-men `nowhere` until then. A rule has no one who acts, so it says to whom: `B
 `Assert at(pinmen, pantry)`). It is the word for bringing someone in; `Give` hands a thing over, and `Arrives at …
 when …` is for one who comes in their own time.
 
+`Make { … }`, in what an act does, puts something in the world that was not there: a place, a way or a thing, in the
+declarations a module makes them by, and what holds of them (OR-10482). It is there from then on as if the module had
+declared it: gone into, looked over, saved with the game, gone if the act is undone, and called what it is wherever it
+is named.
+
+```text
+  Relation shelters(place, place).
+  Query roofed(ground: place) means shelters(?roof, ground).
+  Action raise "Raise a lean-to" at camp { Time 60.
+    On success { Make {
+      Place lean "a lean-to" is room within camp indoors.
+      Passage flap "the canvas flap" between camp and lean.
+      Assert shelters(lean, camp).
+    } }
+    Result "Poles, canvas, turf. It will keep the rain off.". }
+  Observe lean_seen near ?lean when shelters(?lean, camp) "Smoke has browned the canvas.".
+```
+
+The names inside (`lean`, `flap`) are the Make's own, and nothing outside can say them: assert a relation of your own
+inside it, and find the thing again by that (`shelters(?roof, camp)`), as the query and the observation do. Done again,
+the act makes another beside the first; write a condition (`not roofed(camp)`) where there is to be one. A name may say
+what the act was done with (`"a cairn for {who}"`). What it does not do: people are not made (`Bring` someone who is
+`nowhere`); a made Thing has no `State` or `Change` of its own, so say what becomes of it by a rule and an observation;
+a rule or an event makes nothing, only an act or a topic; and nothing unmakes a thing, though what holds of it can be
+retracted. The act is not offered where what it would make could not stand: a building within a room
+(`test/small/made-in-play`; Sallowfield's coach, walled across the ford by the company, `data/adventures/sallowfield/works.kyr`).
+
 `Assert keeps(actor, heart)` does not do it for the company: what it carries is in its members' packs, so what it
 keeps is in nobody's hands, and `kyrie lint` says so (Low Water's 3). What someone else keeps is theirs.
 

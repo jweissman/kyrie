@@ -1182,7 +1182,7 @@
     "test/said-back.test.ts": 2,
     "test/said-once.test.ts": 11357,
     "test/said-within.test.ts": 720,
-    "test/sallowfield-runner.test.ts": 6028,
+    "test/sallowfield-runner.test.ts": 8100,
     "test/sallowfield.test.ts": 179424,
     "test/same-name.test.ts": 182,
     "test/save-codec.test.ts": 20,
@@ -2654,6 +2654,7 @@
     "test/small/health-tracks.test.ts": 900,
     "test/small/slot-conditions.test.ts": 1000,
     "test/small/act-asleep.test.ts": 893,
-    "test/small/mill-alone.test.ts": 6500
+    "test/small/mill-alone.test.ts": 6500,
+    "test/small/made-in-play.test.ts": 1800
   }
 }

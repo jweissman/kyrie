@@ -34,7 +34,10 @@ CHAPTER ch_morning: The Morning when dawned(party)
 *It is light. You count.*
 ---
 SITUATION fate-coach at east_road
-[if dawned] [if coachGone] *The coach is the ford wall, and the wall is a heap of char. Teasdale is sitting on a wheel in the sun. 'It was a good coach,' he says, without rancour, to the river.*
+[if dawned] [when walls(?wall, ford_stones) and overrun(ford_stones)] *The coach is the ford wall, and the wall is a heap of char. Teasdale is sitting on a wheel in the sun. 'It was a good coach,' he says, without rancour, to the river.*
+---
+SITUATION fate-wall at east_road
+[if dawned] [when walls(?wall, ford_stones) and not overrun(ford_stones)] *The coach still walls the ford. 'Three days, the smith said,' Teasdale tells the river.*
 ---
 SITUATION fate-lowes at taproom
 [if dawned] [if lowesHard] [when heldScout(lowes)] *The boy in the cellar has not eaten. He pulls his boots in when you come down.*

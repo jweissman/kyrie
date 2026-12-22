@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'bun:test';
+import { ModuleWriter } from 'kyr-lang';
 import { Journey } from '../src/session/journey';
+import { PlaySession } from '../src/session/play-session';
 import steps from './fixtures/sallowfield/journey.json';
 
 const campaign = 'data/campaigns/sallowfield.campaign.json';
@@ -22,4 +24,35 @@ describe("Three Nights at Sallowfield: Kit's sash", () => {
     expect(journey.matches('Send the boy back to Wyre')).toHaveLength(0);
     expect(journey.page).toMatch(/Not a boy in a cellar/);
   }, 180000);
+});
+
+// The wall at the ford is a thing the company made (Make, OR-10482): there to be looked over where it stands, and
+// what tells a coach that walls the ford from one driven on ahead, which had been told as the wall all the same.
+describe("Three Nights at Sallowfield: the coach at the ford", () => {
+  const walls = (j: Journey) => j.campaign.world.related('sallowfield__walls').map(c => c.args);
+  const road = 'To the east road, at the ford', chalked = /TICKETS HONOURED/;
+  it('is a wall in the world once it is built, seen at the ford and from the road, and lost with the ford', async () => {
+    const journey = await Journey.start(campaign, 'sallowfield-wall');
+    journey.roll('pass');
+    await journey.play(...steps.muster, ...steps.toTheFord);
+    expect(walls(journey)).toEqual([]);
+    await journey.play(...steps.wall);
+    const [[wall, at]] = walls(journey) as [string[]];
+    expect([at, journey.at(wall!)]).toEqual(['sallowfield__ford_stones', 'sallowfield__ford_stones']);
+    expect(journey.page).toContain('The coach lies on its side across the stones');
+    const again = Journey.of(PlaySession.resume(JSON.parse(JSON.stringify(journey.session.checkpoint()))));
+    expect([walls(again), again.session.canonical() === journey.session.canonical()]).toEqual([walls(journey), true]);
+    await again.play(road);
+    expect(again.page).toMatch(chalked);
+    const { campaign: c } = journey;
+    c.commitWorld(c.world.apply([{ kind: 'assert', call: ModuleWriter.call('sallowfield__overrun', at!) }]));
+    await journey.play('To the ford meadow', 'To the ford stones');
+    expect(journey.page).toContain('The coach is char and iron tyres');
+  }, 180000);
+  it('is no wall where it has gone on ahead', async () => {
+    const journey = await Journey.start(campaign, 'sallowfield-gone'), { campaign: c } = journey;
+    c.commitWorld(c.world.apply([{ kind: 'assert', call: ModuleWriter.call('sallowfield__coachGone', 'party') }]));
+    await journey.play('To the ford stones', road);
+    expect(journey.page).not.toMatch(chalked);
+  }, 60000);
 });

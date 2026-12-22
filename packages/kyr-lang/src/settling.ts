@@ -7,7 +7,8 @@ import type { Dice } from './module-compiler';
 export class Settling {
   // A change with its value and its guard (Change.when) settled, as a new change; one with neither as it is.
   static change<C extends Change>(expressions: Dice | undefined, c: C): C {
-    const next = 'value' in c ? { ...c, value: Settling.value(expressions, c.value) } : c;
+    const next = { ...c, ...'value' in c ? { value: Settling.value(expressions, c.value) } : {},
+      ...c.makes ? { makes: { ...c.makes, changes: c.makes.changes.map(f => Settling.change(expressions, f)) } } : {} };
     return next.when ? { ...next, when: Settling.predicate(expressions, next.when) } : next;
   }
   static value(expressions: Dice | undefined, value: Value): Value {

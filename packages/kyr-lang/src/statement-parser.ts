@@ -5,6 +5,7 @@ import { ModuleParser } from './module-parser';
 import { KyrText } from './kyr-text';
 import { Arithmetic } from './arithmetic';
 import { Bringing } from './bringing';
+import { Makings } from './makings';
 import { ReferenceSpans } from './reference-spans';
 
 type Node = ohm.Node;
@@ -76,6 +77,11 @@ export class StatementParser {
   static Spend(_spend: Node, kind: Node, _from: Node, group: Node) {
     return { kind: 'assert', call: { kind: 'call', name: 'usesUp', args: [group.sourceString, kind.sourceString] } };
   }
+  // "Make { Place shelter … }": what an act makes, in the declarations it is written in (lowered with it: Makings).
+  static Make(_make: Node, _open: Node, parts: Node, _close: Node) {
+    return Makings.written(parts.children.map(p => ModuleParser.ast(p) as Field));
+  }
+  static MakeFact(change: Node, _dot: Node): Field { return { field: 'fact', value: ModuleParser.ast(change) }; }
   // "Restore ?g.": whoever it names whole again, risen if they had died (see Consequences.restore).
   static Restore(_restore: Node, group: Node) {
     return { kind: 'assert', call: { kind: 'call', name: 'madeWhole', args: [group.sourceString] } };

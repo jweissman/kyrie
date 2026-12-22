@@ -1,6 +1,6 @@
 import { CampaignTick } from '../campaign/campaign-tick';
 import type { Journey } from '../session/journey';
-import { type Call, type Change, type Module, type Predicate, type Phase, type SemanticRecord,
+import { WorldMade, type Call, type Change, type Module, type Predicate, type Phase, type SemanticRecord,
   ModuleWriter } from 'kyr-lang';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
 import { isAbsolute, relative } from 'node:path';
@@ -85,16 +85,16 @@ export class WhyProcess {
     const own = new Set(r.lowered.rules), ids = new Set(m.entities.map(e => e.id)), out: string[] = [];
     const reads = [...r.requires, ...r.phases.map(p => p.holds)].flatMap(p => this.calls(p))
       .filter(c => c.name !== 'watch');
-    const acts = m.actions.filter(a => this.writes(reads, [...a.success, ...a.failure], ids));
+    const acts = m.actions.filter(a => this.writes(reads, WorldMade.written([...a.success, ...a.failure]), ids));
     const rules = (m.rules ?? []).filter(x => !own.has(x.id) && this.writes(reads, x.effects, ids));
-    const serving = m.actions.filter(a => this.writes(r.serves, [...a.success, ...a.failure], ids)
+    const serving = m.actions.filter(a => this.writes(r.serves, WorldMade.written([...a.success, ...a.failure]), ids)
       || this.calls(a.requires).some(c => r.serves.some(s => this.meets(s, c, ids))));
     if (serving.length) { out.push(`  choices serving it: ${serving.map(a => `"${a.name}"`).join(', ')}`); }
     const by = [...acts.map(a => `"${a.name}"`), ...rules.map(x => `rule ${this.authored(r, x.id)}`)];
     if (by.length) { out.push(`  affected by: ${by.slice(0, 12).join(', ')}${by.length > 12 ? ', …' : ''}`); }
     return out.length ? out : ['  affected by: nothing but the clock and its own rules'];
   }
-  private static writes(reads: Call[], changes: Change[], ids: Set<string>): boolean {
+  private static writes(reads: Call[], changes: readonly Change[], ids: Set<string>): boolean {
     return changes.some(c => reads.some(x => this.meets(x, c.call, ids)));
   }
   // A fact read and one written are the same where each argument is, or either is not a thing of the world (an

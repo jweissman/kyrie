@@ -1,5 +1,5 @@
 import { World, ObservationText, type Call, type Change, type Module, type Operator, type Predicate, type Value,
-  ModuleWriter } from 'kyr-lang';
+  ModuleWriter, Makings, WorldMade } from 'kyr-lang';
 import type { CampaignActor } from './definition';
 import { EngineWrites } from './engine-writes';
 
@@ -74,7 +74,9 @@ export class ActionSchemas {
   // `failed` for lint to say (it was taken for targeted unsaid: the architecture review's M8).
   static targeted(module: Module, actors?: readonly Pick<CampaignActor, 'id' | 'actions' | 'allActions'>[],
     failed?: Map<string, string>): Set<string> {
-    const context = this.context(module);
+    // What an act of its own would make can be what another is for (a shelter, taken down).
+    const context = this.context({ ...module,
+      entities: [...module.entities, ...Makings.of(module).flatMap(m => m.entities)] });
     return new Set(module.actions.filter(action => {
       try { return this.some(module, action, { ...context, actors }); } catch (error) {
         const why = error instanceof Error ? error.message : String(error);
@@ -105,8 +107,11 @@ export class ActionSchemas {
   // Join only on relations that no action, rule or campaign projection can write. Keep dynamic
   // preconditions for execution, including cross-module distinct facts installed after grounding.
   private static context(module: Module) {
+    // What an act makes is written by it, with what follows of a place from what it is within (Makings).
+    const makings = Makings.of(module);
     const written = new Set([...EngineWrites.names,
-      ...module.actions.flatMap(a => [...a.success, ...a.failure].map(c => c.call.name)),
+      ...module.actions.flatMap(a => WorldMade.written([...a.success, ...a.failure]).map(c => c.call.name)),
+      ...makings.some(m => m.entities.some(e => e.space)) ? ['indoors', 'settled'] : [],
       ...(module.rules ?? []).flatMap(r => r.effects.map(c => c.call.name))]);
     const constants = new Set(module.relations.filter(r => !written.has(r.name)).map(r => r.name));
     const facts = new Set(new World(module).apply(module.initial).view.relations.map(c => ActionSchemas.key(c)));
@@ -238,6 +243,7 @@ export class ActionSchemas {
     if ('value' in next) { next.value = this.value(next.value, bindings) as typeof next.value; }
     // Its guard bound as the change is (Change.when).
     if (next.when) { next.when = this.predicate(next.when, bindings); }
+    if (next.makes) { next.makes = WorldMade.bound(next.makes, bindings); }
     return next;
   }
 }

@@ -1,6 +1,7 @@
 import type { Call, Change, Module, NumberValue, ObservationView, Operator, Person, Predicate, Value } from './module';
 import { World } from './world';
 import { Arithmetic } from './arithmetic';
+import { Makings } from './makings';
 
 export class ModuleWriter {
   static value(value: Value): string {
@@ -40,6 +41,7 @@ export class ModuleWriter {
       : ModuleWriter.unguarded(change);
   }
   private static unguarded(change: Change): string {
+    if (change.makes) { return Makings.text(change.makes, e => ModuleWriter.entity(e), c => ModuleWriter.change(c)); }
     const call = World.format(change.call);
     switch (change.kind) {
       case 'assert': return `Assert ${call}.`;
@@ -57,7 +59,9 @@ export class ModuleWriter {
       const args = relation.types.map((t, i) => relation.roles?.[i] ? `${relation.roles[i]}: ${t}` : t);
       lines.push(`  Relation ${relation.name}(${args.join(', ')})${relation.exclusive ? ' exclusive' : ''}.`);
     }
-    for (const measure of module.measures) {
+    // A Make's own count is declared with it.
+    const counts = new Set(module.actions.flatMap(a => [...a.success, ...a.failure]).map(c => c.makes && c.call.name));
+    for (const measure of module.measures.filter(m => !counts.has(m.name))) {
       lines.push(`  Measure ${measure.name}(${measure.types.join(', ')})${measure.most !== undefined ? ` at most ${measure.most}` : ''}.`);
     }
     for (const query of module.queries) { lines.push(`  ${ModuleWriter.query(query)}`); }

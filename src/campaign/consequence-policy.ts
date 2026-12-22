@@ -1,4 +1,4 @@
-import type { Changed, Module, Predicate } from 'kyr-lang';
+import { type Changed, type Module, type Predicate, WorldMade } from 'kyr-lang';
 import { ActConsequences, type ActConsequence } from './act-consequences';
 import { CreatureDelta } from './creature-delta';
 
@@ -144,7 +144,7 @@ export class ConsequencePolicy {
       unsaid?: readonly string[] }): Authored {
     const id = event.action.split('(')[0]!, act = event.response ? module.actions.find(a => a.id === id) : undefined;
     const changes = act ? event.result === 'success' ? act.success : act.failure : [];
-    const wrote = new Map(changes.map(c => [c.call.name, `act:${act!.id}`]));
+    const wrote = new Map(WorldMade.written(changes).map(c => [c.call.name, `act:${act!.id}`]));
     const ids = new Set([...(event.perceptions ?? []).map(p => p.id), ...event.unsaid ?? []].map(p => p.split('@')[0]!));
     const perceived = new Map<string, string>(), elsewhere = new Map<string, string>();
     for (const r of (module.rules ?? []).filter(x => x.say)) {

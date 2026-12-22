@@ -35,7 +35,10 @@ export type Change = ({ kind: 'assert'; call: Call } | { kind: 'retract'; call: 
   | { kind: 'set'; call: Call; value: Value }
   | { kind: 'increase'; call: Call; value: Value }
   // toNothing: by so much, or to nothing if there is less (a debt of one pain paid with six: A Winter in Carth's 2).
-  | { kind: 'decrease'; call: Call; value: Value; toNothing?: boolean }) & { when?: Predicate };
+  | { kind: 'decrease'; call: Call; value: Value; toNothing?: boolean }) & { when?: Predicate; makes?: Making };
+// makes: who and what comes into the world with the change, as itself (Make { … }: Makings), where the change counts
+// how often it has: each by a name of the making's own (`+shelter`), which is no one's id, and the facts of them.
+export interface Making { entities: Entity[]; changes: Change[] }
 export type PlaceKind = 'plane' | 'region' | 'settlement' | 'wilderness' | 'site' | 'building' | 'level' | 'room';
 export type MovementMode = 'walk' | 'enter' | 'leave' | 'ascend' | 'descend' | 'travel' | 'cross_plane';
 // Whether a place is under the sky, under a roof or under the ground: what can be seen and felt there of the weather

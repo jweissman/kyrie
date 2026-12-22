@@ -10,6 +10,13 @@ Change cut_the_arch "Prise out the keystone of the near arch" from standing to c
 EVENT bridge_cut_marks when state(bridge_span, cut) and not bridgeCut(party)
 (bridgeCut) (Increase defence(bridge) by 10.)
 ---
+// The company's own work, a thing at the ford once it is made (build_barricade), as it stands and as it is lost.
+SITUATION wall-standing at ford_stones
+[when walls(?wall, ford_stones) and not overrun(ford_stones)] *The coach lies on its side across the stones, the wheels roped over the gap, the inn's tables behind for a firing-step.*
+---
+SITUATION wall-lost at ford_stones
+[when walls(?wall, ford_stones) and overrun(ford_stones)] *The coach is char and iron tyres, and a gap a horse could take.*
+---
 THING flood_gate: the flood-gate on the race, at race
 SHUT. A flood-gate of black oak stands shut across the head of the race, with a windlass and a pin. A painted board nailed over it says: MILLER ONLY.
 DRAWN. The flood-gate is drawn, and the river is going over the sill and out across the meadow in a long sheet, brown, quiet and a hand deep and rising.

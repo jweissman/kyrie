@@ -12,7 +12,7 @@ SITUATION coach-in-chapel at nave
 [unless greenBurns] [when battleOn()] *The coach's passengers have been put among the pews with the old and the very young. The man in the good coat has found something to do with the hymn-boards and is doing it with enormous care. The woman with the hatbox holds it on her knees like a sleeping child, and does not say what is in it.*
 ---
 SITUATION coach-gone-on at east_road
-[if coachGone] *The coach lies on its side across the ford road with its wheels toward the east. Someone has chalked on the boot: TICKETS HONOURED. The passengers are in the chapel, and Teasdale is sitting on the box with his back to what he did.*
+[when walls(?wall, ford_stones)] *The coach lies on its side across the ford road with its wheels toward the east. Someone has chalked on the boot: TICKETS HONOURED. The passengers are in the chapel, and Teasdale is sitting on the box with his back to what he did.*
 ---
 SITUATION coach-after at green
 [if morning] [unless greenBurns] *Eleven strangers have taken their places in the bucket line without being asked, and are carrying water to a fire that is out. The man in the good coat has a blackened sleeve and is happier than he has been in years.*

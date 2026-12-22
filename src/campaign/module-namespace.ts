@@ -1,7 +1,7 @@
 import { RecordBinding } from './record-binding';
 import { Spatial, ObservationText, type Call, type Change, type Module, type Operator, type Predicate, type Value,
   type ObservationView, type WorldRule, ModuleWriter, type SemanticRecord, CheckedActions, type Rename,
-  type ActionIdentity, WorldReceipts } from 'kyr-lang';
+  type ActionIdentity, type Making, WorldMade, WorldReceipts } from 'kyr-lang';
 import { ModuleKinds } from '../rules/module-kinds';
 import type { BoundRole } from './role-requirements';
 import type { CampaignDefinition, CampaignInstance, InstalledModule } from './definition';
@@ -115,7 +115,14 @@ export class ModuleNamespace {
     const next = { ...change, call: this.call(change.call, bound) };
     if ('value' in next) { next.value = this.value(next.value, bound); }
     if (next.when) { next.when = this.predicate(next.when, bound); }
+    if (next.makes) { next.makes = this.making(next.makes, bound); }
     return next;
+  }
+  // What an act makes in play (Makings): what it names in the installation's names, and the installation's own.
+  private making(m: Making, bound: string[]): Making {
+    const made = WorldMade.through(m, id => bound.includes(id) ? id : this.entities[id] ?? id,
+      c => this.change(c, bound), kind => this.kinds[kind] ?? kind);
+    return { ...made, entities: made.entities.map(e => ({ ...e, installation: this.bindings.id })) };
   }
   private verb(v: NonNullable<Module['verbs']>[number]): NonNullable<Module['verbs']>[number] {
     const name = this.rules.verbs?.some(shared => shared.name === v.name) ? v.name : `${this.bindings.id}__${v.name}`;
