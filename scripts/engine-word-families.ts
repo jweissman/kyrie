@@ -3,6 +3,8 @@
 // deleted here with it. Emptied so far: own-words-back, a value read back from words the engine made (the census's
 // sample, 24 December: a dice amount's "per" and "to", MechanicsText.scales; a check's "sure" or "likely",
 // ChoiceWording.of; a purchase's "better than your …", Act.versus; a shelf's "×n", WaresStacked).
+import { EngineWordWide } from './engine-word-wide';
+
 export type WordReadClass = 'semantic' | 'formatting' | 'diagnostics' | 'catalog' | 'protocol' | 'query';
 export interface Family { class: WordReadClass; why: string }
 
@@ -19,6 +21,10 @@ export class EngineWordFamilies {
       + 'what the line is of carried with it (OR-5203)' },
     'name-in-words': { class: 'semantic', why: 'whether words name someone, by a name found in them (Acquainted, '
       + 'GroundRules, Telling): wants the line\'s subjects carried with it' },
+    'act-by-spelling': { class: 'semantic', why: 'which act a command is, or what kind (a purchase, a wait, a way), read '
+      + 'from how its id begins (go(, buy_, /^camp/): wants the act\'s schema, or a kind its declaration gives' },
+    'own-words-back': { class: 'semantic', why: 'a value the engine made read back from the words it was put in (an '
+      + 'event\'s "level 3", the day in a date, a season, a member asleep, "your mother"): wants the value itself' },
     'articles': { class: 'formatting', why: 'an article, a/an, a case or a possessive chosen for a name: grammar' },
     'shaping': { class: 'formatting', why: 'the engine\'s own words shaped for saying: a stop added, a sentence\'s first, '
       + 'a label cut at its dash or colon, words joined, a phrase cut short, a price or a name not said twice, a '
@@ -35,6 +41,7 @@ export class EngineWordFamilies {
       + 'writes it' },
     'row-ids': { class: 'protocol', why: 'a row\'s id under its way\'s or group\'s (<exit>/<key>), and the story\'s '
       + 'own mark: the engine\'s id hierarchy, read where it is made' },
+    'command-grammar': { class: 'protocol', why: 'a command taken apart by its form, name(arguments), whatever its name' },
     'world-query': { class: 'query', why: 'a world query by a relation\'s name (world.test(ModuleWriter.call(…))), no '
       + 'read of words' },
     'namespace': { class: 'protocol', why: 'whose installation a thing is, by its namespace (<id>__), and a shared '
@@ -184,9 +191,19 @@ export class EngineWordFamilies {
     ['src/process/process-steps.ts', /ModuleWriter\.call/, 'world-query'],
     ['src/process/processes.ts', /__`\)/, 'kind-by-name'],
     ['src/process/ways.ts', /siuo/, 'agreement'],
+    ...EngineWordWide.reads,
+  ];
+  // Reads whose own text says what they are wherever they stand, where no file's entry above names them: a variable's
+  // mark, a request's or a row's, an article.
+  static readonly shapes: readonly (readonly [RegExp, string])[] = [
+    [/startsWith\('\?'\)/, 'kyr-syntax'],
+    [/\b(travel|follow|advance|prepare|focus|view|exit|to|hex|thing|take-up)\)?:|place:kind:/, 'requests'],
+    [/#\(?(talk|look)|'(note|fight|rule):'|\(rule\|observation\)/, 'row-ids'],
+    [/\[aeiou(AEIOU)?\]|\^\((a\|an\|the|the\|a\|an|A\|An\|The)\b/, 'articles'],
   ];
   static named(file: string, line: string): { family: string; class: WordReadClass } | undefined {
-    const hit = this.reads.find(([f, read]) => f === file && read.test(line));
-    return hit ? { family: hit[2], class: this.families[hit[2]]!.class } : undefined;
+    const family = this.reads.find(([f, read]) => f === file && read.test(line))?.[2]
+      ?? this.shapes.find(([read]) => read.test(line))?.[1];
+    return family ? { family, class: this.families[family]!.class } : undefined;
   }
 }

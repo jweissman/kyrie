@@ -36,7 +36,7 @@ describe('the engine\'s reads of words', () => {
     const now = EngineWordReads.limits();
     const kept = Ratchets.group('engine-word-reads');
     expect(Object.entries(now).filter(([family, n]) => n > (kept[family] ?? 0))).toEqual([]);
-    expect(now.semantic + now.escaped).toBe(EngineWordReads.count().semantic);
+    expect(now.semantic + now.escaped + now.wide).toBe(EngineWordReads.count().semantic);
   });
   it('recognizes a fellow by the member before and after joining the company', async () => {
     const t = await Tiny.start(`
@@ -72,6 +72,14 @@ describe('the engine\'s reads of words', () => {
       expect(EngineWordReads.escaped.test(line)).toBe(true);
     }
     expect(EngineWordReads.escaped.test('/^sell_/.test(command)')).toBe(false);
+  });
+  it('catch a read by its form, whatever it is a read of', () => {
+    for (const line of ['if (below && /sing/.test(along)) { return \'hall\'; }', 'what.startsWith(\'level \') ? 1 : 0',
+      'return !!id && [...id.matchAll(/([A-Za-z0-9]+)__/g)].some(m => charge.has(m[1]!));', 'a.name.replace(/^.*__/, \'\')',
+      'return [`${foe}__arrives`, `${foe}_wanders`].includes(p);', 'i.chapter && aim.startsWith(`${i.id}__`)']) {
+      expect(EngineWordReads.caught(line)).toBe(true);
+    }
+    expect(EngineWordReads.caught('return list.includes(id) && world.test(when);')).toBe(false);
   });
   it('still catch a read of words, of each class, where one is written', () => {
     for (const line of ['SpeechTurns.spans(line).some(s => s.quoted)', 'text.matchAll(quote)', 'if (/inn\\b|tavern/.test(words)) {', 'return a.command?.startsWith(\'take_pile(\');',

@@ -2,7 +2,7 @@
 // The engine's reads of meaning from words (OR-9547; the owner's architecture review of 24 December, §4): every place
 // in the folders below (the player's four; the campaign, the rules, the session and the processes since 28 December,
 // DR-359) that the page's census (test/small/text-inference-ratchet: a regex or a startsWith over a label, a name, a
-// text; an id's spelling) catches, each classed by what it is:
+// text; an id's spelling) catches, or that is a read by its form (wide, below), each classed by what it is:
 //   semantic     something of play decided from words, a name or an id's spelling, where the layer that knows it could
 //                say it in a field (the reads to migrate, family by family; their count only falls)
 //   formatting   grammatical formatting only: an article, a case, a stop, agreement, the engine's own words cut or
@@ -41,9 +41,15 @@ export class EngineWordReads {
   static readonly ids = [EngineWordReads.escaped,
     /\.(id|command|choice|act|does)\??\.(startsWith|endsWith|includes)\(/,
     /\/\^?[a-z_]+[:#(_][^/\n]*\/[gimsuy]*\.(test|exec)\([^)]*\b(id|command|choice|act|does)\b/];
-  static caught(line: string): boolean {
-    return [...this.words, ...this.ids].some(r => r.test(line));
-  }
+  // The patterns above know a read by the name of what is read. These know it by its form, whatever it is read of: a
+  // regex tested on anything, a string asked how it begins or ends, an installation's mark (__) cut out of an id, a
+  // name made up to be looked for. Counted apart (limits' wide), so that seeing further gives no room to the rest.
+  static readonly wide = [
+    /\/(?![/*])(?:\\.|\[(?:\\.|[^\]])*\]|[^/\n\\])+\/[gimsuy]*\.(test|exec)\(/,
+    /\.(startsWith|endsWith)\(/,
+    /\.(matchAll|match|replace)\(\/[^/]*__\)?\/|\.split\('__'\)/, /\[`[^\]]*`\]\.includes\(/, /=== `\$\{[^}]*\}__/];
+  static caught(line: string): boolean { return this.named(line) || this.wide.some(r => r.test(line)); }
+  private static named(line: string): boolean { return [...this.words, ...this.ids].some(r => r.test(line)); }
   static reads(root = '.'): WordRead[] {
     const out: WordRead[] = [];
     for (const dir of this.folders) {
@@ -60,8 +66,8 @@ export class EngineWordReads {
   }
   static limits(root = '.') {
     const reads = this.reads(root).filter(r => r.class === 'semantic');
-    const escaped = reads.filter(r => this.escaped.test(r.line)).length;
-    return { semantic: reads.length - escaped, escaped };
+    const named = reads.filter(r => this.named(r.line)), escaped = named.filter(r => this.escaped.test(r.line)).length;
+    return { semantic: named.length - escaped, escaped, wide: reads.length - named.length };
   }
   static count(root = '.'): Record<WordReadClass | 'unclassified', number> {
     const out = { semantic: 0, formatting: 0, diagnostics: 0, catalog: 0, protocol: 0, query: 0, unclassified: 0 };
