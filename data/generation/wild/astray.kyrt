@@ -1,7 +1,33 @@
-# astray: leaving the trails of a wild country: straight across to a landmark the company has been to, quicker but risked.
-// A Kyr template (see src/world/kyr-template.ts), written for every wild country (wood, fen, heath, fell) of a
-// generated country (see src/world/region-zones.ts, which places its landmarks and trails, and says which pairs of
-// landmarks the trails do not join). Somewhere with a view, or someone who reads wild country, keeps you right;
+# astray: a wild country of a generated world: its landmarks and its trails, and leaving them (src/world/region-zones.ts)
+// A Kyr template (see src/world/kyr-template.ts); the names and what is seen there, drawn in the writer from the wild
+// countries' tables, go in as Kyr strings ({!name}, {!scene}...). `zone` the wild country {z} at {x}, {y}; each of its
+// landmarks {l}: `landmark` the place at {x}, {y}{!seen} and its look, `life` what lives there by day, and `view`
+// somewhere high enough to see from ({v}): climbed, it tells the lie of the land ({z}_mapped), and once the company has
+// gone from it, it is somewhere to climb again. `trail` each trail {i} between landmarks {a} and {b}, taking {!time};
+// `entry` each way {i} in from {from} to the landmark {to}.
+--- zone
+  Place {z} {!name} is wilderness within region at {x}, {y}.
+--- landmark
+  Place {l} {!name} is room within {z} at {x}, {y} outdoors{!seen}.
+  Observe {l}_scene at {l} as fixture when true {!scene}.
+--- life
+  Observe {l}_life at {l} as ambience when not dark() {!life}.
+--- view
+  Thing {v} {!name} at {l} is scenery {
+    State below {!unseen}.
+    State above {!down}.
+    Change climb {!change} from below to above.
+  }
+  Observe {v}_learned at {l} as sign when state({v}, above) {!seen} teaches {z}_mapped.
+  Rule {v}_down when state({v}, above) and not at(party, {l}) { Assert state({v}, below). }
+--- trail
+  Passage {z}_trail{i} {!name} is track between {a} and {b} taking {!time}.
+--- entry
+  Passage {z}_way{i} {!name} is path between {from} and {to} taking {!time}.
+//
+// Leaving the trails of a wild country: straight across to a landmark the company has been to, quicker but risked.
+// Written for every wild country (wood, fen, heath, fell); the writer says which pairs of landmarks the trails do not
+// join. Somewhere with a view, or someone who reads wild country, keeps you right;
 // otherwise you may lose the way. Lost, running water leads to the crossing, and casting about finds the edge again,
 // in time. {z} is the wild country's id, {zone} its name; {lostname}, {lostscene}, {!guided} and {astray} its kind's
 // words for being lost (data/generation/scenes/wilds.json); {edge} the landmark you come out at, {edgename} its name.

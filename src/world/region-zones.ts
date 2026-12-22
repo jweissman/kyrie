@@ -8,7 +8,6 @@ import type { Region } from './region-writer';
 import { Features, type Feature } from './features';
 import tables from '../../data/generation/scenes/wilds.json';
 import text from '../../data/generation/wild/astray.kyrt' with { type: 'text' };
-import zonesText from '../../data/generation/wild/zones.kyrt' with { type: 'text' };
 import { KyrTemplates } from './kyr-template';
 import { RegionKey } from './region-key';
 import { Vantage } from './vantage';
@@ -42,16 +41,15 @@ interface Start { from: string; cell: number; through: boolean; by: string; at?:
 export class RegionZones {
   static readonly roles = ['edge', 'deep', 'heart'] as const;
   static readonly habitat: Record<Wild, string> = { wood: 'wood', fen: 'fen', heath: 'heights', fell: 'heights' };
-  // Leaving the trails and losing the way: the author's, in data/generation/wild/astray.kyrt.
+  // The wild country itself, its landmarks and its trails, leaving them and losing the way: the author's, in
+  // data/generation/wild/astray.kyrt.
   static readonly template = KyrTemplates.parse(text);
   private static section(group: string, values: Record<string, string>): string[] {
     return KyrTemplates.declared(this.template.sections.filter(t => t.group === group).flatMap(t => t.lines), values,
       `astray ${group}`);
   }
-  // The wild country itself, its landmarks and its trails: the author's, in data/generation/wild/zones.kyrt.
-  static readonly zones = KyrTemplates.parse(zonesText);
   private static wild(group: string, values: Record<string, string>): string[] {
-    return KyrTemplates.group(this.zones, group, values, 'zones');
+    return KyrTemplates.group(this.template, group, values, 'zones');
   }
   static readonly table = tables as unknown as Record<Wild, Table>;
   static lines(region: Region): string[] {
