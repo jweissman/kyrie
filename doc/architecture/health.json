@@ -1,6 +1,6 @@
 {
- "written": "2026-12-21T08:30:44.289Z",
- "by": "nightly run 50756729877",
+ "written": "2026-12-22T08:54:36.954Z",
+ "by": "nightly run 51006556305",
  "readings": {
   "verdict": {
    "said": "the owner's last verdict of play is 2 of 10, and no fifth expedition made willingly",
@@ -9,39 +9,39 @@
    "fresh": 14
   },
   "cold": {
-   "said": "cold rounds: 34 kept, 27 counting (reference-loop v2, the terminal runner, headless: 29 to 48, the median 39); 0 above 60 of 100. Another 4 failed without a score in the same period",
-   "at": "2026-12-21T08:30:44.289Z",
-   "from": "the tree at 6feae5c96",
+   "said": "cold rounds: 34 kept, 27 counting (reference-loop v2, the terminal runner, headless: 29 to 48, the median 39); 0 above 60 of 100. Another 10 failed without a score in the same period",
+   "at": "2026-12-22T08:54:36.954Z",
+   "from": "the tree at a69a6acfd",
    "fresh": 2
   },
   "defects": {
-   "said": "1 P0 and 10 P1 open in the supported slice",
-   "at": "2026-12-21T08:30:44.289Z",
-   "from": "the tree at 6feae5c96",
+   "said": "1 P0 and 11 P1 open in the supported slice",
+   "at": "2026-12-22T08:54:36.954Z",
+   "from": "the tree at a69a6acfd",
    "fresh": 2
   },
   "features": {
-   "said": "144 of 322 capabilities have a met scenario whose proof holds and no P0 or P1 open against them (161 represented, 17 with one open)",
-   "at": "2026-12-21T08:30:44.289Z",
-   "from": "the tree at 6feae5c96",
+   "said": "170 of 322 capabilities have a met scenario whose proof holds and no P0 or P1 open against them (187 represented, 17 with one open)",
+   "at": "2026-12-22T08:54:36.954Z",
+   "from": "the tree at a69a6acfd",
    "fresh": 2
   },
   "parity": {
    "said": "the clients diverge 0 times on what they offer and 0 on focus and questions, of zero allowed",
-   "at": "2026-12-21T08:30:44.289Z",
-   "from": "the tree at 6feae5c96",
+   "at": "2026-12-22T08:54:36.954Z",
+   "from": "the tree at a69a6acfd",
    "fresh": 2
   },
   "debt": {
-   "said": "closure-lint findings 417, stranded authored content 17, moves without a worthwhile lead 1",
-   "at": "2026-12-21T08:30:44.289Z",
-   "from": "the tree at 6feae5c96",
+   "said": "stranded authored content 17, moves without a worthwhile lead 1",
+   "at": "2026-12-22T08:54:36.954Z",
+   "from": "the tree at a69a6acfd",
    "fresh": 2
   },
   "exit": {
    "said": "4 of M22-beta's 7 exit conditions structurally proved, 0 accepted by a human",
-   "at": "2026-12-21T08:30:44.289Z",
-   "from": "the tree at 6feae5c96",
+   "at": "2026-12-22T08:54:36.954Z",
+   "from": "the tree at a69a6acfd",
    "fresh": 2
   },
   "quality": {
@@ -118,52 +118,70 @@
    }
   },
   "world": {
-   "said": "7 world-gate targets at 88 of 100 toward their goals; atlas colours met above ground in the first hour (median, of 5) 3, its goal 5 (60); aims seen through by arriving alone (%) 19, its goal 0 (81); fights per game hour at combat places, walked 1.82, its goal 2 (91); and 4 more",
-   "at": "2026-12-21T08:11:45.247Z",
-   "from": "world gate, nightly run 50756729877",
+   "said": "7 world-gate targets at 80 of 100 toward their goals; fights per game hour at combat places, walked 0.82, its goal 2 (41); atlas colours met above ground in the first hour (median, of 5) 3, its goal 5 (60); aims seen through by arriving alone (%) 24, its goal 0 (76); and 4 more",
+   "at": "2026-12-22T08:11:26.274Z",
+   "from": "world gate, nightly run 51006556305",
    "fresh": 2,
-   "score": 88
+   "score": 80
   },
   "daily": {
-   "said": "1.5 a game day off the core loop, the census walks pooled (within its band)",
-   "at": "2026-12-21T08:11:45.247Z",
-   "from": "world gate, nightly run 50756729877",
+   "said": "1.16 a game day off the core loop, the census walks pooled (within its band)",
+   "at": "2026-12-22T08:11:26.274Z",
+   "from": "world gate, nightly run 51006556305",
    "fresh": 2
   },
   "exposure": {
    "said": "4 of the five Atlas colours both offered and taken, the median walk (reported, not held)",
-   "at": "2026-12-21T08:11:45.247Z",
-   "from": "world gate, nightly run 50756729877",
+   "at": "2026-12-22T08:11:26.274Z",
+   "from": "world gate, nightly run 51006556305",
    "fresh": 2
   },
   "novelty": {
-   "said": "672 words not seen before in the second hour of play, the median walk (reported, not held)",
-   "at": "2026-12-21T08:11:45.247Z",
-   "from": "world gate, nightly run 50756729877",
+   "said": "675 words not seen before in the second hour of play, the median walk (reported, not held)",
+   "at": "2026-12-22T08:11:26.274Z",
+   "from": "world gate, nightly run 51006556305",
    "fresh": 2
   },
   "atlas": {
    "said": "the strict pass holds: 0 coloured claims of the first act without a ground, 0 unjustified",
-   "at": "2026-12-21T08:30:44.288Z",
-   "from": "Atlas census, nightly run 50756729877",
+   "at": "2026-12-22T08:54:36.954Z",
+   "from": "Atlas census, nightly run 51006556305",
    "fresh": 2
   },
   "guards": {
-   "said": "44 of 45 world-gate guards hold; out: lives whose second return can buy a ware the first could not (%) at 66",
-   "at": "2026-12-21T08:11:45.247Z",
-   "from": "world gate, nightly run 50756729877",
+   "said": "45 of 45 world-gate guards hold",
+   "at": "2026-12-22T08:11:26.274Z",
+   "from": "world gate, nightly run 51006556305",
    "fresh": 2
   },
   "opening": {
    "said": "6 of 6 walks free of gamebreakers in their first 30 presses; 0 found",
-   "at": "2026-12-21T08:19:04.860Z",
-   "from": "the opening walks, nightly run 50756729877",
+   "at": "2026-12-22T08:37:39.154Z",
+   "from": "the opening walks, nightly run 51006556305",
    "fresh": 2
   },
   "soak": {
-   "said": "longest life: thief 61 days (alive at the day cap), warrior 61 days (alive at the day cap), ranger 61 days (alive at the day cap), mystic 60 days (alive at the day cap), monk 60 days (alive at the day cap), mage 21 days (alive at the trip cap); 432 lives over 72 runs, 25 with a broken invariant",
-   "at": "2026-12-21T06:47:24.757Z",
-   "from": "the soak's runs to run 72",
+   "said": "longest life: thief 61 days (alive at the day cap), warrior 61 days (alive at the day cap), ranger 61 days (alive at the day cap), mystic 60 days (alive at the day cap), monk 60 days (alive at the day cap), mage 21 days (alive at the trip cap); 456 lives over 76 runs, 25 with a broken invariant",
+   "at": "2026-12-22T06:45:06.117Z",
+   "from": "the soak's runs to run 76",
+   "fresh": 2
+  },
+  "funnel": {
+   "said": "failed stages include quality, quantity, long, browser, webkit",
+   "at": "2026-12-22T08:54:36.954Z",
+   "from": "nightly run 51006556305",
+   "fresh": 2
+  },
+  "change": {
+   "said": "8 existing specs (including 2 pins) edited across 10 content commits, peak 3. Target under ten per content commit, excluding new specs. With engine or client edits, 150 existing specs (including 40 pins) edited across 10 content commits, peak 67",
+   "at": "2026-12-22T08:54:36.954Z",
+   "from": "first-parent git history, the tree at a69a6acfd",
+   "fresh": 2
+  },
+  "played": {
+   "said": "careful-reader (3 runs) 4.7 findings per 100 inputs (previous three 9.6) [telling 0.5, reckoning 1.6, acts 1.0, world 1.0, other 0.5], reached town, town, town, no scores through cfc6c586. impatient-presser (3 runs) 10.7 findings per 100 inputs [telling 3.9, reckoning 2.6, acts 0.4, world 1.7, other 2.1], reached level 2, level 2, level 3, no scores through cfc6c586",
+   "at": "2026-12-22T08:54:36.954Z",
+   "from": "rendered v3 logs, the tree at a69a6acfd",
    "fresh": 2
   }
  },
@@ -176,7 +194,7 @@
    "criteria": [
     {
      "name": "P0 and P1 defects live in the supported slice",
-     "reading": "11 (1 P0) of 321 declared",
+     "reading": "11 (1 P0) of 326 declared",
      "target": "0",
      "met": false,
      "blockers": [
@@ -307,15 +325,29 @@
      "blockers": []
     },
     {
-     "name": "An ordinary act settled in the browser",
-     "reading": "427 ms to 460 ms",
+     "name": "An ordinary act settled in Chromium, p95",
+     "reading": "288 ms to 379 ms",
      "target": "< 300 ms",
      "met": false,
      "blockers": []
     },
     {
-     "name": "Play to the first act in the browser, returning",
-     "reading": "10.9 s to 12.3 s (stale: 2026-11-24)",
+     "name": "Play to first actionable frame in Chromium, returning to the local file",
+     "reading": "19.09 s to 19.79 s",
+     "target": "< 1.5 s",
+     "met": false,
+     "blockers": []
+    },
+    {
+     "name": "Play to first actionable frame in Chromium, served prepared world",
+     "reading": "2 s to 2.17 s",
+     "target": "< 1.5 s",
+     "met": false,
+     "blockers": []
+    },
+    {
+     "name": "Play to first actionable frame in Chromium, served drawn world",
+     "reading": "12.86 s",
      "target": "< 1.5 s",
      "met": false,
      "blockers": []
@@ -343,9 +375,9 @@
     },
     {
      "name": "every budget measured within two weeks",
-     "reading": "1 stale: play-first-act",
+     "reading": "all",
      "target": "all",
-     "met": false,
+     "met": true,
      "blockers": []
     },
     {
@@ -359,7 +391,7 @@
     }
    ],
    "met": false,
-   "readiness": 0,
+   "readiness": 8,
    "proved": false
   },
   {
@@ -393,21 +425,17 @@
     },
     {
      "name": "the owner's report, a defect of the played row: a row's title one line, on every client (OR-8558)",
-     "reading": "OR-8558 open",
+     "reading": "OR-8558 closed",
      "target": "OR-8558 closed",
-     "met": false,
-     "blockers": [
-      "OR-8558"
-     ]
+     "met": true,
+     "blockers": []
     },
     {
      "name": "the owner's report, a defect of the played row: every row one height (OR-8485)",
-     "reading": "OR-8485 open",
+     "reading": "OR-8485 closed",
      "target": "OR-8485 closed",
-     "met": false,
-     "blockers": [
-      "OR-8485"
-     ]
+     "met": true,
+     "blockers": []
     },
     {
      "name": "cold rounds counting, each above 60 of 100",
@@ -418,7 +446,7 @@
     }
    ],
    "met": false,
-   "readiness": 33,
+   "readiness": 67,
    "proved": false
   },
   {
@@ -528,12 +556,10 @@
     },
     {
      "name": "what cold play found at P0 or P1, still live",
-     "reading": "1",
+     "reading": "0",
      "target": "0 (a direction, not this gate's)",
      "met": null,
-     "blockers": [
-      "OR-1850"
-     ]
+     "blockers": []
     }
    ],
    "met": false,
@@ -763,7 +789,7 @@
     },
     {
      "name": "catalog spells passing the SRD in resolution",
-     "reading": "29 of 290 (123 with an SRD counterpart)",
+     "reading": "30 of 290 (123 with an SRD counterpart)",
      "target": "none set",
      "met": null,
      "blockers": []
@@ -773,5 +799,5 @@
    "readiness": null
   }
  ],
- "gatesAt": "2026-12-21T08:30:44.289Z"
+ "gatesAt": "2026-12-22T08:54:36.954Z"
 }
