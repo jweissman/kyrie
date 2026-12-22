@@ -218,8 +218,8 @@ export class AbilityUse {
     const harms = effect.kind === 'damage' || effect.kind === 'drain';
     const harder = actor && options.ability && harms ? Perks.abilityDamage(actor.traits, options.ability) : 1;
     const thrown = 'amount' in effect && effect.kind !== 'summon' && effect.kind !== 'apply';
-    const roll = thrown ? Math.floor((harms
-      ? expressions.harm(effect.amount, values) : expressions.amount(effect.amount, values)) * harder) : 0;
+    // Never less than nothing (Expressions.harm): a cure by one of little Wisdom had thrown mid-fight (OR-10530).
+    const roll = thrown ? Math.floor(expressions.harm(effect.amount, values) * harder) : 0;
     let amount = Chain.amount(effect, roll, target, context);
     const rolled = amount;
     if (options.resisted && effect.onResist) {

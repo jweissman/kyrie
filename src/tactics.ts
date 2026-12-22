@@ -6,6 +6,7 @@ import { Effects } from './effects';
 import { ItemCatalog } from './item-catalog';
 import type { BattleState, CombatEvent, Command, Fighter } from './model';
 import { FightTurn } from './fight-turn';
+import { Holding } from './holding';
 import { Quarry } from './quarry';
 import { Reckoned } from './reckoned';
 import type { ArenaAbility } from 'kyr-lang';
@@ -97,7 +98,10 @@ export class Tactics {
           if (Effects.status(effect.status).guard) { score += Quarry.cover(state, actor, target); break; }
           // What one lays on oneself is one turn's readiness, worth the same however many conditions it names (a
           // cleric had blessed and cloaked herself, two apiece, rather than smite the glass men).
-          if (Effects.skips(effect.status)) { score += 18; }
+          if (Effects.skips(effect.status)) {
+            score += Holding.worth(ability, effect, known, Targeting.selected(effect.target) && !caught ? [target]
+              : (caught ?? state.combatants).filter(f => f.team !== actor.team && f.hp > 0));
+          }
           else if (!target.statuses.some(s => s.id === effect.status) && !(effect.target === 'self' && kept)) {
             score += 6 + (target === actor ? Tactics.opens(actor, effect.status) : 0);
             kept ||= effect.target === 'self' || effect.target === 'party';
@@ -151,8 +155,9 @@ export class Tactics {
   // that only hinders (a curse, a fear), which would have the barrow-dead cursing instead of striking.
   private static own(actor: Fighter, c: Command): number {
     const power = actor.innate?.includes(c.ability) ? Content.ability(c.ability) : undefined;
-    return power?.spell && power.effects.some(e => ['damage', 'drain'].includes(e.kind)
-      || (e.kind === 'apply' && Effects.skips(e.status))) ? 12 : 0;
+    // A hold of its nature, no spell, is its own as well (the mummy's despair, once a day).
+    return power?.effects.some(e => (power.spell && ['damage', 'drain'].includes(e.kind))
+      || (e.kind === 'apply' && e.target !== 'self' && Effects.skips(e.status))) ? 12 : 0;
   }
   static choose(state: BattleState, all: Command[]): Command {
     const actor = state.combatants.find(f => f.id === state.actor)!;

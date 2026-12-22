@@ -6,14 +6,16 @@ import { Callings } from '../../src/ports/callings';
 
 // The loops among who beats whom (the owner, 28 December: "can we have longer, ideally 5-node graphs of rps-like
 // loops"; OR-10499): no calling's path is the best of all, since each of these five is beaten by another of them. The
-// instrument is scripts/balance/duels.ts; here only the links of the kept loop are fought, not the whole table.
+// instrument is scripts/balance/duels.ts; here only the links of the kept loop are fought, not the whole table. These
+// five since a hold is weighed by its chance and its length (OR-10500): over 200 fights each beats the next 60 times in
+// 100 or more.
 describe('a loop of five paths at the sixth level', () => {
-  const loop = ['brave', 'enchanter', 'oceanist', 'toughness', 'shadowmancer'];
+  const loop = ['enchanter', 'oceanist', 'toughness', 'shadowmancer', 'strong_willed'];
   const by = new Map(Duels.contenders('paths', 6, 'warrior').map(c => [c.id, c]));
   it('has each beat the next more often than not', () => {
     const lost = loop.filter((a, i) => {
       const b = loop[(i + 1) % loop.length]!;
-      return Duels.table([by.get(a)!, by.get(b)!], 24).get(a)!.get(b)! <= 0.5;
+      return Duels.table([by.get(a)!, by.get(b)!], 48).get(a)!.get(b)! <= 0.5;
     });
     expect(lost).toEqual([]);
   });

@@ -824,6 +824,11 @@ Feature: Fights that cost
     In: a value the engine made, read as the value, never back from its words
     Test: hears a hard fight as likely won only where the same fight met would be said so (OR-10431)
 
+  Scenario: The game's own fighters hold a foe only where the turns it costs are worth a blow (OR-10500)
+    Spec: test/small/a-hold-weighed.test.ts
+    In: a hold, weighed by the tactics
+    Test: of a turn, that may be saved against, is worth less than a harm; one of three turns, seldom saved, more
+
   @OR-10499 @P2 @requirement
   Scenario: Who beats whom goes round, by calling first
     Wanted: Loops of advantage as in rock, paper, scissors, ideally of five | the owner, 28 December
@@ -831,12 +836,13 @@ Feature: Fights that cost
     Spec: test/small/duel-loops.test.ts
     In: a loop of five paths at the sixth level
     Test: has each beat the next more often than not
-    Status: closed (28 Dec): a loop of five at the sixth level, by a calling and its path: a brave warrior beats an
-      enchanter, who beats a cleric of the ocean, who beats a tough warrior, who beats a cleric of darkness, who beats
-      the brave warrior, the weakest link at 68 in a hundred (scripts/balance/duels.ts --of=paths, 40 duels a pair). At
-      the first level three loops of five hold at 55. By calling alone there is still a ladder, warrior first: a
-      warrior's charge could not miss and Second Wind came back every three turns, both mended; a thief never used
-      what it knew. The rest is OR-10520
+    Status: closed (28 Dec): a loop of five at the sixth level, by a calling and its path: an enchanter beats a cleric
+      of the ocean, who beats a tough warrior, who beats a cleric of darkness, who beats a strong-willed warrior, who
+      beats the enchanter, the weakest link at 60 in a hundred over 200 duels a pair (scripts/balance/duels.ts
+      --of=paths); the loop kept first, through a brave warrior, went with the tactics that held on with a hold
+      seldom worth it (OR-10500). By calling alone there is still a ladder, warrior first: a warrior's charge could
+      not miss and Second Wind came back every three turns, both mended; a thief never used what it knew. The rest is
+      OR-10520
     When: M22-beta, Game
 
   @OR-10520 @P2 @requirement

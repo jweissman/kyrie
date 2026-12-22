@@ -2657,6 +2657,8 @@
     "test/small/mill-alone.test.ts": 6500,
     "test/small/made-in-play.test.ts": 1800,
     "test/small/town-matters.test.ts": 2850,
-    "test/small/word-goes.test.ts": 4400
+    "test/small/word-goes.test.ts": 4400,
+    "test/small/a-hold-weighed.test.ts": 900,
+    "test/small/a-weak-cure.test.ts": 600
   }
 }

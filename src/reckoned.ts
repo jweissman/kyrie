@@ -18,7 +18,7 @@ export class Reckoned {
     layer: 'runtime', scope: 'process', weigh: Reckoned.weighed, most: 1000 });
   private readonly meant = new Map<string, number>();
   private readonly most = new Map<string, number>();
-  private readonly blows = new Map<string, number>();
+  private readonly blows = new Map<string, { lands: number; harm: number }>();
   private read?: Record<string, number>;
   constructor(readonly actor: Fighter) {}
   private get context(): Record<string, number> { return this.read ??= Effects.context(this.actor); }
@@ -35,13 +35,18 @@ export class Reckoned {
   }
   // How much of what one has left the actor's own blow takes on the average, by the chance that it lands.
   blow(target: Fighter): number {
-    let share = this.blows.get(target.id);
-    if (share === undefined) {
+    const { lands, harm } = this.odds(target);
+    return lands * Math.min(1, harm / target.hp);
+  }
+  // The chance that the actor's own blow lands.
+  lands(target: Fighter): number { return this.odds(target).lands; }
+  private odds(target: Fighter): { lands: number; harm: number } {
+    let odds = this.blows.get(target.id);
+    if (!odds) {
       const dice = Effects.combatant(this.actor).weapon.damage;
-      const odds = AbilityUse.odds(this.actor, target, this.mean({ kind: 'deem', expression: dice }));
-      this.blows.set(target.id, share = odds.lands * Math.min(1, odds.harm / target.hp));
+      this.blows.set(target.id, odds = AbilityUse.odds(this.actor, target, this.mean({ kind: 'deem', expression: dice })));
     }
-    return share;
+    return odds;
   }
   private once(kept: Map<string, number>, amount: Amount, reckon: () => number): number {
     const key = amount.kind === 'literal' ? `=${amount.value}` : amount.expression;
