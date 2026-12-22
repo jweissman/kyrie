@@ -779,7 +779,7 @@ Feature: Narration
   Scenario: A count got or paid is said where the player reads it, not in the log alone
     Wanted: Coin gained or paid, rations got and experience gained are typed and told by a line that carries them, but
       the line is an update, the log's (the owner, 29 November: engine updates leave the flow), and no client draws it:
-      over the gate's walks and lives 45 changes of coin, two of rations and 82 of experience, which the cold players
+      over the gate's walks and lives 43 changes of coin, two of rations and 80 of experience, which the cold players
       report as gained with no sum. DR-320's toasts (OR-9681) are where they would be said | the lead's census, 28
       December
     Status: open (28 Dec): for a ruling, since the flow is closed to them by the owner's word
