@@ -60,7 +60,7 @@ export class Proposer {
     const keep = refused.map(k => `dig(#__it, "_key") != ${JSON.stringify(k)}`).join(' && ') || 'true';
     const name = `${spec.table}_choice`;
     const setting = Content.settingWith({ [spec.table]: kit.tables[spec.table] } as never,
-      { [name]: { __no_id: true, _pick: `=select(${spec.table}, ${group}, '${keep}')`, key: "=dig(#_pick, '_key')" } } as never);
+      { [name]: { __no_id: true, _pick: `=select(${spec.table}, "${group}", '${keep}')`, key: "=dig(#_pick, '_key')" } } as never);
     try {
       const drawn = new Content(seed, setting).generate(name, context as Record<string, DeemValue>) as { key: string };
       return String(drawn.key);

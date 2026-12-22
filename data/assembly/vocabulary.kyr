@@ -1,6 +1,6 @@
 Module assembly "What a world is made of, for assembling one" {
   Description "The assembler's commitments are facts in this vocabulary. Geography comes from region modules; kits add powers and what they do to the land. Facts are only ever added while a world is assembled.".
-  Kind place. Kind group. Kind sitekind. Kind terrainkind. Kind kit.
+  Kind place. Kind group. Kind entity. Kind sitekind. Kind terrainkind. Kind kit.
   // Geography, read from region modules: areas (settlements, wild country, sites) and the rooms on the ways between.
   Relation region(place). Relation terrain(place, terrainkind). Relation company(group).
   Relation settlement(place). Relation wilds(place). Relation site(place, sitekind).
@@ -35,6 +35,23 @@ Module assembly "What a world is made of, for assembling one" {
   Query tended(t: place, c: craft) means practises(?p, c) and dwells(?p, t).
   // One of them a town's author wrote (Hesper Lowe), whom a kit binds before the town's generated folk.
   Relation written(group).
+  // A country as drawn, before any of it is written (RegionLedger), for what is planned as it is written (the fellow's
+  // kit). Hexes between a settlement and a place, as the crow flies: the hours by its ways are not known yet.
+  Measure hexes(place, place).
+  // What kind of wild country it is (wood, fen, heath, fell), and the plan a makers' work follows.
+  Relation wildKind(place, entity). Relation plan(place, entity).
+  // A site that may be told of to anybody (no great work, nor a deep one that kills the new); and one a settlement's
+  // inn tells every newcomer of.
+  Relation heardOf(place). Relation told(place, place).
+  // The post someone holds in the settlement they dwell in (innkeeper, merchant, priest), the work it is there (an
+  // alehouse kept, a door sold from), and where they stand at it.
+  Relation post(group, entity). Relation work(group, entity). Relation stands(group, place).
+  // Who made the old works, by the fact of them, and the kingdom that came after.
+  Relation makers(entity). Relation successors(entity).
+  // The fact by which a place, or who was here before, is known to whoever is told of it; and that of how they ended.
+  Relation toldBy(entity, entity). Relation endedBy(entity, entity).
+  // Where someone met on the road comes from, and whom a place has been told by.
+  Relation cameFrom(group, place). Relation knownTo(entity, group).
   // A place given over to one placement's purpose; another kit does not take it.
   Relation taken(place, kit).
   Query free(p: place) means not taken(p, ?k).

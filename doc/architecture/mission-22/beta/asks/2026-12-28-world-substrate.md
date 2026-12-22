@@ -150,7 +150,7 @@ words stand at 9, over the campaign and the rules as well; one probe of twenty i
 | 2 | `World` is of a narrow definition, which a module extends | built (define-1228) |
 | 3 | The smallest permanent proof: a keep made of plain values, asked, and changed by one delta | built with 2; the runtime's taking of it follows with 4 |
 | 4 | A delta may introduce an entity, a passage among them, as a value | built (introduce-1228) |
-| 5 | One of the land's chains grown by the planner's slots and constraints | after 4 |
+| 5 | One of the land's chains grown by the planner's slots and constraints | built (planner-chain-1228): the fellows, each settlement's traveller, their kin and home, and what they know |
 | 6 | The fixed declaration shapes replaced as a chain needs it | with 5, never ahead of a chain |
 | 7 | Something made in play that lasts: kept, asked after by Kyr, consequential, undone | built ahead of 5 as an author's form (`Make { … }`, make-1228); by the planner, with 5 |
 | 8 | Whether `kyr-world` is a package | when two consumers stand on 2 |

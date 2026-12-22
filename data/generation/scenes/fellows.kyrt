@@ -3,7 +3,8 @@
 // as Kyr strings ({!asks}, {!says}...). Once for the country, `places` the kinds of place a fellow may have something
 // to say at: `mark` each kind of landmark ({kind}) and `marked` each landmark of it ({at}), `door` each door of the
 // makers' works ({at}), `green` each town's green ({at}). For each fellow {f} (one of the company as {member}):
-// `fellow` that they are one; `home` asked about home; `knows` what their calling taught them, the fact {fact} told;
+// `fellow` that they are one; `home` asked about home; `knows` what their calling taught them, the fact {fact} told
+// (data/kits/fellow, whose planner binds who their kin are, and where, too);
 // `night` each night of their story ({n} the nights told before, {i} this one's number); `kin` their own at home
 // ({kin}, at {green} and {room}), the welcome there with food for the road and what their kin says of them; `remark`
 // the first time at a landmark of a kind ({kind}), `ruin` at a door of the makers' works, `market` at another town's
