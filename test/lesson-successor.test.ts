@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'bun:test';
-import { PlayTool } from '../src/cli/play-tool';
+import { Earned } from 'kyr-lang';
+import { WorldAssembler } from '../src/world/world-assembler';
+import { PlaySession } from '../src/session/play-session';
+import { NodeBundleSource } from '../src/campaign/node-bundle-source';
+import { Journey } from '../src/session/journey';
 import { Runner, type Said } from '../src/cli/runner';
 import { SeenThrough } from '../src/presentation/seen-through';
 import type { Campaign } from '../src/campaign/campaign';
@@ -11,8 +15,11 @@ import type { Campaign } from '../src/campaign/campaign';
 class Stones {
   static campaign?: Campaign;
   static async walk(purse: number): Promise<Said> {
-    const { journey } = await PlayTool.start(PlayTool.parse(['--earned', '--world', 'a1', '--origin', 'wanderer',
-      '--as', 'human/warrior/Wenna']));
+    // The quarrel drawn from a library that holds it (OR-10361: a1's town draws the fever now).
+    const w = await WorldAssembler.assemble('a1', NodeBundleSource.shared, { library: 'test/fixtures/quarrel/library.json',
+      origin: 'wanderer', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
+    const journey = Journey.of(await PlaySession.start(w.path, 'a1', w.source));
+    Earned.grant(journey.session.campaign);
     journey.coin(purse);
     Stones.campaign = journey.session.campaign;
     const r = new Runner(journey.session);
