@@ -7,7 +7,7 @@ import { RegionTracts } from '../src/world/region-tracts';
 import { RegionChart } from '../src/world/region-chart';
 import { StoryPeople } from '../src/world/story-people';
 import { ModuleSource } from '../src/world/kyr-values';
-import { KyrTemplates, type KyrTemplate } from '../src/world/kyr-template';
+import type { ElementTemplate } from '../src/world/element-template';
 import { Terrain } from '../src/world/land/terrain';
 import type { Region } from '../src/world/region-writer';
 
@@ -23,10 +23,10 @@ class Lakes {
     this.drawn.set(seed, had);
     return had;
   }
-  static said(e: Element): string { return `${e.id}:${e.section.option}@${e.cell}`; }
-  static stories(region: Region, by?: KyrTemplate): Map<string, string> {
+  static said(e: Element): string { return `${e.id}:${e.option.name}@${e.cell}`; }
+  static stories(region: Region, by?: ElementTemplate): Map<string, string> {
     const stories = RegionElements.stories(region, RegionElements.of(region, by), by);
-    return new Map([...stories].map(([id, s]) => [id, s.option]));
+    return new Map([...stories].map(([id, s]) => [id, s.name]));
   }
   static without(region: Region, lake: number): Region {
     const atlas = RegionGeography.atlas(region);
@@ -45,7 +45,7 @@ class Lakes {
   }
 }
 const text = await Bun.file('data/generation/wild/zones.kyrt').text();
-const rows = RegionElements.template.sections.filter(s => s.group === 'fisherman_story');
+const rows = RegionElements.template.stories('fisherman');
 
 describe('what a country\'s lakes grow', () => {
   it('differs from lake to lake: some with a hut, some of those with a fisher, some of those with a story', () => {
@@ -57,22 +57,23 @@ describe('what a country\'s lakes grow', () => {
     expect(count('fisherman')).toBeLessThan(count('hut'));
     const stories = Lakes.seeds.flatMap(s => [...Lakes.stories(Lakes.region(s)).values()]);
     expect(stories.length).toBeLessThan(count('fisherman'));
-    expect(new Set(stories)).toEqual(new Set(rows.map(s => s.option)));
+    expect(new Set(stories)).toEqual(new Set(rows.map(s => s.name)));
   });
   it('is drawn by each element\'s own id: a kind, an option or a lake added moves nothing else', () => {
     // A jetty, written before the hut; and another kind of fisher.
-    const more = KyrTemplates.parse(text.replace('>> spawns hut 70', '>> spawns jetty 60\n>> spawns hut 70')
+    const hermit = text.split('\n').find(l => l.startsWith('  Person {e}'))!;
+    const more = RegionElements.read(text.replace('>> spawns hut 70', '>> spawns jetty 60\n>> spawns hut 70')
       .replace('--- hut', '--- jetty\n  // A jetty.\n--- hut'));
-    const other = KyrTemplates.parse(`${text}\n--- fisherman hermit 1\n  // Another.\n>> storied 75\n`);
+    const other = RegionElements.read(`${text}\n--- fisherman hermit 1\n${hermit}\n>> storied 75\n`);
     let jetties = 0, hermits = 0;
     for (const s of Lakes.seeds) {
       const region = Lakes.region(s), was = RegionElements.of(region), said = was.map(e => Lakes.said(e));
       const grown = RegionElements.of(region, more), again = RegionElements.of(region, other);
       jetties += grown.filter(e => e.kind === 'jetty').length;
-      hermits += again.filter(e => e.section.option === 'hermit').length;
+      hermits += again.filter(e => e.option.name === 'hermit').length;
       expect(grown.filter(e => e.kind !== 'jetty').map(e => Lakes.said(e))).toEqual(said);
       expect(Lakes.stories(region, more)).toEqual(Lakes.stories(region));
-      expect(again.flatMap((e, i) => e.section.option === 'hermit' ? [] : [Lakes.said(e) === said[i]])).not.toContain(false);
+      expect(again.flatMap((e, i) => e.option.name === 'hermit' ? [] : [Lakes.said(e) === said[i]])).not.toContain(false);
       // One lake fewer: what the others grew, where they stand and who lives by them is as it was.
       const fewer = Lakes.without(region, 0), kept = RegionElements.of(fewer);
       expect(kept.map(e => Lakes.said(e))).toEqual(said.filter(x => kept.some(e => x.startsWith(`${e.id}:`))));
@@ -82,7 +83,8 @@ describe('what a country\'s lakes grow', () => {
     expect(hermits).toBeGreaterThan(0);
   });
   it('gives a story added only to those who take it, or whom it leaves another', () => {
-    const more = KyrTemplates.parse(`${text}\n--- fisherman_story eels\n  // Another.\n`);
+    const more = RegionElements.read(`${text}\n--- fisherman_story eels\n${
+      '  Stage {e}_eels "the eels" of lent-lamp at {hut} { keeper bound to {e}. water bound to {lakeside}. }'}\n`);
     let taken = 0;
     for (const s of Lakes.seeds) {
       const region = Lakes.region(s), was = Lakes.stories(region), now = Lakes.stories(region, more);
