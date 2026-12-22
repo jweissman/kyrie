@@ -272,13 +272,9 @@ third follow as each component gets its gate.
 
 ## The tracks
 
-Read by hand until OR-10484 reads them each night; the sprint's page carries the readings.
-
-| Track | Reading, 28 December | Next | Rows open |
-|---|---|---|---|
-| Language | 6 of 7 gates met; gate 2 waits on words read for meaning (OR-9547) | the contract (OR-10369), then typed holes (OR-8707) | 141 (8 P1) in the language aspect |
-| Expressivity | of 20 probes 4 near ripe, 13 green, 3 represented, none ripe; scored by hand | the undertaking (OR-10480) moves the first; then the kernel's forms | the bible §4 |
-| Maturity | 3 of 6 properties hold, 1 mostly, 1 partly, 1 not yet (the player's contract); 82 of 411 player files import the campaign, from 164 | OR-10374 | 244 (58 P1) in the platform aspect |
+The language, expressivity and maturity tracks are read each night on [the health page](../../health.md), with what moved
+since the night before (`bun scripts/health/tracks.ts` reads them now). What each waits on is declared by row in
+[gates.json](gates.json).
 
 **What the paths still need, by row:** OR-8125, OR-8126 and OR-8127 (the hex); OR-8129 (danger); OR-310 (jobs by
 investigation); OR-149 (conversation); OR-1138 and OR-7850 (the start); OR-9660 (the iPad); OR-8740 (draws keyed by a

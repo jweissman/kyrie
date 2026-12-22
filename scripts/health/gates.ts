@@ -1,7 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PlanningViews } from '../planning-views';
-import { RegisterTickets } from '../register-tickets';
+import { RegisterTickets, type Row } from '../register-tickets';
+import { FeatureCoverage } from '../features/coverage';
 import { MissionExit, type Condition, type Criterion } from './exit';
 import { HealthRead } from './read';
 import type { Gate } from './page';
@@ -14,9 +15,16 @@ import type { Gate } from './page';
 // SRD fidelity census. A gate's readiness is the share of its criteria with a target that are met.
 interface Declared {
   name: string; rows?: string[]; path?: string; field?: string; most?: number; kept?: boolean; packages?: string[];
+  spec?: string; test?: string;
 }
-interface Declaration { id: string; name: string; criteria: Declared[] }
-interface Declarations { language: Declaration[]; platform: Declaration[] }
+export interface Declaration { id: string; name: string; criteria: Declared[] }
+// An expressivity probe: the spec that plays it, the rows it waits on, and what it lacks that no row names.
+export interface Probe { name: string; spec: string; test: string; waits: string[]; unnamed?: string }
+export interface Declarations {
+  language: Declaration[]; platform: Declaration[]; maturity: Declaration[]; extraction: Declaration[];
+  expressivity: Probe[];
+}
+type Rows = Map<string, Row>;
 interface Family { total: number; executable: number; 'play-validated': number }
 interface Coverage {
   orsino: { families: Family[] }; books: Record<string, { title: string; counts: Record<string, number> }>;
@@ -36,9 +44,14 @@ export class MissionGates {
     return { ...named, criteria, met: aimed.length > 0 && met === aimed.length,
       readiness: aimed.length ? Math.round(100 * met / aimed.length) : null };
   }
-  // A declared criterion read: rows closed, a field kept, a count at most its target, packages made.
-  static criterion(d: Declared): Criterion {
-    if (d.rows) { return this.rows(d.name, d.rows); }
+  // A declared criterion read: rows closed, a proof that stands, a field kept, a count at most its
+  // target, packages made.
+  static criterion(d: Declared, rows?: Rows): Criterion {
+    if (d.rows) { return this.rows(d.name, d.rows, rows); }
+    if (d.spec) {
+      const why = this.broken(d.spec, d.test!);
+      return MissionExit.criterion(d.name, why ? `not measured: ${why}` : d.spec, 'its proof stands', why ? null : true);
+    }
     if (d.packages) {
       const made = d.packages.filter(p => existsSync(join(this.root, 'packages', p, 'package.json')));
       return MissionExit.criterion(d.name, `${made.length} (${made.join(', ') || 'none'})`, String(d.packages.length),
@@ -60,16 +73,26 @@ export class MissionGates {
       return Object.entries(ledger).filter(([key, e]) => key.startsWith(`${field}.`) && e.value > 0).length;
     } catch { return undefined; }
   }
-  // Rows closed: none filed is said so and unmet; each open row blocks it.
-  static rows(name: string, ids: string[]): Criterion {
+  // Why a spec is no proof of what it is named for (gone, quarantined, its test not declared as a plain one), or
+  // undefined where it stands. CI runs it; this reads that there is something to run.
+  static broken(spec: string, test: string): string | undefined {
+    return FeatureCoverage.broken(this.root, { title: test, tags: [], line: 0, deferred: false, spec, test, within: [],
+      fields: {} }, { quarantine: FeatureCoverage.quarantined(this.root), runs: new Map() });
+  }
+  // A row done: closed on what it asked for, never one let go (bankrupt, dropped, superseded) or a duplicate.
+  static done(r: Row | undefined): boolean {
+    return r?.state === 'closed' && !/^\W*(bankrupt|dropped|superseded)/i.test(r.status);
+  }
+  // Rows closed: none filed is said so and unmet; each row not done blocks it.
+  static rows(name: string, ids: string[], rows: Rows = PlanningViews.rows()): Criterion {
     if (!ids.length) { return MissionExit.criterion(name, 'no row filed', 'a row filed and closed', false); }
-    const rows = PlanningViews.rows(), open = ids.filter(id => !rows.has(id) || PlanningViews.live(rows.get(id)));
+    const open = ids.filter(id => !this.done(rows.get(id)));
     return MissionExit.blocked(MissionExit.criterion(name, `${ids.length - open.length} of ${ids.length} rows closed`,
       `${ids.join(', ')} closed`, open.length === 0), open);
   }
-  static declared(track: string, ds: Declaration[]): Gate[] {
+  static declared(track: string, ds: Declaration[], rows?: Rows): Gate[] {
     return ds.map(d => this.gate({ id: d.id, name: d.name, track, source: this.file },
-      d.criteria.map(c => this.criterion(c))));
+      d.criteria.map(c => this.criterion(c, rows))));
   }
   // The content's standing against the SRD, with no target: the handbooks' entries the game plays faithfully or
   // adapted, Orsino's entries executable or better, and the fidelity census's spells passing in resolution.

@@ -728,10 +728,16 @@ Feature: Testing instruments
 
   @OR-10484 @P2 @requirement
   Scenario: The language, expressivity and maturity tracks are read each night like the rest
+    Spec: test/small/health-tracks.test.ts
+    In: the three tracks
+    Test: are read from the gates, the registers and the censuses, each figure with its source
     Wanted: One generated reading of the three tracks beside the health page's: the language gates met, the expressivity
       probes by ripeness, the maturity properties and the extraction gate's counts (word reads, the player's imports of
       the runtime), and each track's open rows; read by hand until then, on the sprint's page | the owner, 28 December:
       "please make sure we're tracking the language/expressivity/maturity tracks"
       (asks/2026-12-28-land-the-rules-and-pace.md; DR-356)
-    Status: open (28 Dec)
+    Status: closed (28 Dec, tracks-1228): scripts/health/tracks.ts, written into the health page by the nightly, with what
+      moved since its last reading. gates.json declares the six properties, the extraction gate's six conditions and the
+      20 probes, each by the rows it waits on or the spec that proves it; a probe is ripe when its rows are done and it
+      lacks nothing that no row names. What nothing measures is said not measured. A report, never a gate
     When: M22-beta r5, Instruments

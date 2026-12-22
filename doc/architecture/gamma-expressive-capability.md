@@ -69,6 +69,9 @@ The total is orientation, not acceptance. The **bottleneck axis** is more import
 | Deem varies a route and hazard | 2 | 2 | 2 | 1 | 1 | **8, green, assembly-level** | direct Kyr invocation and generated provenance are missing |
 | Coordinate-free local and strategic topology | 2 | 2 | 2 | 2 | 2 | **10, near-ripe** | authored chart geometry still has no declarative qualitative layout vocabulary |
 
+The scores above are this study's, by hand. Which probes are ripe is read each night on [the health page](health.md) from
+the rows each one waits on ([gates.json](mission-22/beta/gates.json)).
+
 This is deliberately harsher than “works in one scenario.” A conventional stateful IF system can score well at declaration, inventory gating and bounded recipes. Kyrie's maturity test adds canonical knowledge, typed consequences, deterministic state, transactional commands, replay, multiple clients and setting separation. Its opportunity is not a parser trick; it is whether fiction becomes durable simulation semantics without becoming opaque.
 
 ### Ordinary IF floor and Kyr maturity threshold

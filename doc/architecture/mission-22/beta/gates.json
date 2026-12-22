@@ -1,5 +1,5 @@
 {
- "about": "The gates the health page reads (scripts/health/gates.ts), besides M22-beta's exit conditions (scripts/health/exit.ts): the language track's gates 0 to 6 (the external architecture review of 5 December; reconciled with the code on 8 December by OR-7951, what has landed gate by gate in doc/architecture/mission-22/beta/language-gates.md (archived: docs-prune-2026-12-28)), and the platform's. Each criterion names where its reading is kept; nothing is counted here. A criterion of rows is met when each row is closed; a gate without a row filed says so, unmet.",
+ "about": "The gates the health page reads (scripts/health/gates.ts), besides M22-beta's exit conditions (scripts/health/exit.ts): the language track's gates 0 to 6 (the external architecture review of 5 December; reconciled with the code on 8 December by OR-7951, what has landed gate by gate in doc/architecture/mission-22/beta/language-gates.md (archived: docs-prune-2026-12-28)), and the platform's. Each criterion names where its reading is kept; nothing is counted here. A criterion of rows is met when each row is closed; a gate without a row filed says so, unmet. Beside them, what the three tracks' reading takes (scripts/health/tracks.ts, OR-10484): the six maturity properties (the bible, §5) and the extraction gate's six conditions (DR-247), a criterion of a spec met while that spec stands and declares its test; and the 20 expressivity probes (doc/architecture/gamma-expressive-capability.md), each with the spec that plays it, the rows it waits on, and what it lacks that no row names. A probe is ripe when its rows are all closed and nothing it lacks is unnamed; a row closed as bankrupt, dropped, superseded or a duplicate is not done.",
  "language": [
   { "id": "language-0", "name": "Gate 0: one action system and one attention lifecycle, the binding budget held",
    "criteria": [
@@ -42,5 +42,116 @@
     { "name": "edges in folder cycles", "path": "ratchets.json", "field": "cycles", "most": 0 },
     { "name": "packages made of the three (kyr-lang, kyrie-runtime, kyrie-player)", "packages": ["kyr-lang", "kyrie-runtime", "kyrie-player"] }
    ] }
+ ],
+ "maturity": [
+  { "id": "property-1", "name": "Property 1: the language testable without Westernesse",
+   "criteria": [
+    { "name": "the language's specs import nothing of Kyrie", "spec": "packages/kyr-lang/test/language-alone.test.ts",
+     "test": "is proved by specs and tools that import nothing of Kyrie" }
+   ] },
+  { "id": "property-2", "name": "Property 2: the runtime runs a minimal domain with no client or setting",
+   "criteria": [
+    { "name": "the allotment society played to its end on the platform alone", "spec": "test/small/boundary-allotment.test.ts",
+     "test": "is played by talk and a vote to its end, its receipts kept, saved and taken up again as it was" }
+   ] },
+  { "id": "property-3", "name": "Property 3: the player has an authoritative participation contract",
+   "criteria": [
+    { "name": "a process read from the contract alone", "spec": "test/small/process-contract.test.ts",
+     "test": "is what it is about, waits on and is brought on by, and closes when the vote is taken" },
+    { "name": "offers, time and results by the contract too", "rows": ["OR-10487"] }
+   ] },
+  { "id": "property-4", "name": "Property 4: clients determine no meaning",
+   "criteria": [
+    { "name": "no client gains a decision of its own", "spec": "test/small/client-decisions.test.ts",
+     "test": "gains none" },
+    { "name": "what the page and the terminal still decide", "rows": ["OR-8714", "OR-2801"] }
+   ] },
+  { "id": "property-5", "name": "Property 5: setting concepts do not become universal",
+   "criteria": [
+    { "name": "nothing of the canon's in a world without it", "spec": "test/small/boundary-leaks.test.ts",
+     "test": "holds nothing of the canon's in a world without it" },
+    { "name": "the kernel declares nothing of a fight", "rows": ["OR-1580"] }
+   ] },
+  { "id": "property-6", "name": "Property 6: no installation leaks into another",
+   "criteria": [
+    { "name": "two campaigns interleaved in one process", "spec": "test/campaign-boundary.test.ts",
+     "test": "each sees only its own catalog and rules, played interleaved, saved and resumed" },
+    { "name": "a scenario of its own beside a Westernesse life", "spec": "test/boundary-coexist.test.ts",
+     "test": "keeps each to itself: each, played among the other, is the game it is alone" }
+   ] }
+ ],
+ "extraction": [
+  { "id": "extraction", "name": "The extraction gate",
+   "criteria": [
+    { "name": "Commanded the public lifecycle", "rows": ["OR-9503"] },
+    { "name": "a structured delta", "rows": ["OR-9505"] },
+    { "name": "word reads near zero", "rows": ["OR-9547"] },
+    { "name": "player tests off the campaign's internals", "rows": ["OR-8471"] },
+    { "name": "narrow public imports", "rows": ["OR-10487"] },
+    { "name": "a real scenario through the lifecycle", "spec": "test/boundary-coexist.test.ts",
+     "test": "is begun, played, kept and taken up again as the same game, with no canon installed" }
+   ] }
+ ],
+ "expressivity": [
+  { "name": "Component facts on a compound", "spec": "test/small/gamma-expressive-capability.test.ts",
+   "test": "keeps a compound's authored component facts, but not component ownership",
+   "waits": [], "unnamed": "a whole that owns its parts" },
+  { "name": "Item state change", "spec": "test/small/gamma-expressive-capability.test.ts",
+   "test": "changes one item state while its catalog identity remains unchanged",
+   "waits": [], "unnamed": "a state that changes what the item does" },
+  { "name": "Two-input catalog recipe", "spec": "test/small/gamma-expressive-capability.test.ts",
+   "test": "mixes two distinct materials into an item with a catalog effect",
+   "waits": ["AU-57", "OR-2330"] },
+  { "name": "Observations unlock inquiry", "spec": "test/small/gamma-expressive-capability.test.ts",
+   "test": "deduces a new inquiry from two learned observations",
+   "waits": ["OR-424", "OR-2331"] },
+  { "name": "Named two-role collective", "spec": "test/small/gamma-expressive-capability.test.ts",
+   "test": "executes a named two-role collective act as one action",
+   "waits": [], "unnamed": "what each one taking part gives and pays" },
+  { "name": "One item becomes generated pieces", "spec": "test/small/gamma-expressive-capability.test.ts",
+   "test": "makes new pieces from a kind without preserving which whole they came from",
+   "waits": ["OR-2330"] },
+  { "name": "Evidence revises knowledge", "spec": "test/small/gamma-expressive-capability.test.ts",
+   "test": "revises a conclusion through an explicit witnessed correction act",
+   "waits": ["OR-2331"] },
+  { "name": "Timed form and grant", "spec": "test/small/gamma-expressive-capability.test.ts",
+   "test": "expires a temporary capability without expiring the authored form that named it",
+   "waits": ["OR-1205", "OR-1331"] },
+  { "name": "Polymorph-like body change", "spec": "test/small/gamma-expressive-capability.test.ts",
+   "test": "authors a changed form and its acts without changing the live creature body",
+   "waits": ["OR-1205", "OR-9878"] },
+  { "name": "Aggregate participation", "spec": "test/small/gamma-expressive-capability.test.ts",
+   "test": "admits an aggregate collective without naming the members who contributed",
+   "waits": [], "unnamed": "a set of contributors, not a count" },
+  { "name": "Eleven typed terrains to a floating city", "spec": "test/small/gamma-unusual-scenarios.test.ts",
+   "test": "crosses every terrain Kyr currently declares before reaching a floating city",
+   "waits": ["OR-4014"], "unnamed": "terrain's bearing on weather and materials" },
+  { "name": "Three social approaches by fact and skill", "spec": "test/small/gamma-unusual-scenarios.test.ts",
+   "test": "offers persuasion, intimidation and reasoning only with the relevant facts and skills",
+   "waits": [], "unnamed": "the terms and authority of speech in the language" },
+  { "name": "Gather thoughts to a same-command inference", "spec": "test/small/gamma-unusual-scenarios.test.ts",
+   "test": "gathers thoughts, foresees a deduction and learns it in the same command",
+   "waits": ["OR-424"] },
+  { "name": "One-way waterfall and released cargo", "spec": "test/small/gamma-sky-laws.test.ts",
+   "test": "lets gravity take a released object down the waterfall, never back by that passage",
+   "waits": [], "unnamed": "a law of a kind of place, not of one passage" },
+  { "name": "A state-gated updraft exception", "spec": "test/small/gamma-sky-laws.test.ts",
+   "test": "allows an authored updraft route while gravity alone has no return",
+   "waits": [], "unnamed": "a force of a kind of place, not of one route" },
+  { "name": "Participatory sky-ferry engagement", "spec": "test/small/gamma-sky-laws.test.ts",
+   "test": "models a sky ferry as real participation, stakes, narrow moves and withdrawal",
+   "waits": ["OR-173"] },
+  { "name": "Three independent trials lead through one road", "spec": "test/small/gamma-dramaturgy.test.ts",
+   "test": "coordinates three independent trials into one causal road without local coordinates",
+   "waits": ["OR-2220"] },
+  { "name": "A Situation masquerades as a campaign", "spec": "test/small/gamma-dramaturgy.test.ts",
+   "test": "retains situation predicates but not a cross-situation causal declaration",
+   "waits": ["OR-2220"] },
+  { "name": "Deem varies a route and hazard", "spec": "test/small/gamma-dramaturgy.test.ts",
+   "test": "uses Deem variations as ordinary Kyr availability conditions",
+   "waits": ["AB-12", "OR-9515"] },
+  { "name": "Coordinate-free local and strategic topology", "spec": "test/small/gamma-dramaturgy.test.ts",
+   "test": "reconstructs strategic placement as a coordinate-free topology the assembler already understands",
+   "waits": ["OR-7960"] }
  ]
 }

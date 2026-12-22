@@ -218,6 +218,8 @@ export class HealthPageWriter {
     const { MissionGates } = await import('./gates');
     doc.gates = MissionGates.all();
     doc.gatesAt = doc.written;
+    const { Tracks } = await import('./tracks');
+    doc.tracks = Tracks.all(doc.written, was?.tracks);
     writeFileSync(join(root, HealthPage.json), `${JSON.stringify(doc, null, 1)}\n`);
     writeFileSync(join(root, HealthPage.md), HealthPage.markdown(doc));
     StatusBlock.write(root, doc);

@@ -474,6 +474,7 @@ bun scripts/planning-views.ts                       # registers, the slice's gat
 bun scripts/planning-instruments.ts defects|atlas|roadmap|trend|next|exit|dividend|health [--no-record]
 bun scripts/haystack.ts verify                      # planning · proofs · census · ratchets (in check:fast)
 scripts/support health                              # the health page, instant
+bun scripts/health/tracks.ts                        # the language, expressivity and maturity tracks, read now
 ```
 
 A row's kind (defect, requirement or direction) comes from its register. A reclassification goes in

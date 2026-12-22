@@ -29,8 +29,13 @@ export interface Gate {
   id: string; name: string; track: string; source: string; criteria: GateCriterion[]; met: boolean;
   readiness: number | null; proved?: boolean;
 }
+// One of the three tracks (language, expressivity, maturity; scripts/health/tracks.ts): its figures, a sentence each
+// with its source; its marks by name, which the next reading is told apart from; and what moved since the last.
+export interface Track {
+  id: string; name: string; at: string; lines: string[]; marks: Record<string, string | number>; moved: string;
+}
 export interface HealthDoc {
-  written: string; by: string; readings: Record<string, Reading>; gates?: Gate[]; gatesAt?: string;
+  written: string; by: string; readings: Record<string, Reading>; gates?: Gate[]; gatesAt?: string; tracks?: Track[];
 }
 
 export class HealthPage {
@@ -77,7 +82,7 @@ export class HealthPage {
       `Written ${this.when(doc.written)} by ${doc.by} (scripts/health/page-write.ts; the gates by scripts/health/gates.ts, `
         + 'declared in doc/architecture/mission-22/beta/gates.json and BRIEF.md §11). `scripts/support health` prints '
         + 'it again from health.json; `--gate <id>` gives readiness for one gate.', '',
-      `**${this.headline(doc)}**`, '', ...this.gates(doc),
+      `**${this.headline(doc)}**`, '', ...this.trackSections(doc, now), ...this.gates(doc),
       '## Readings', '', 'Each line is one reading, when and whence it was read; a stale one is said as not measured.',
       '', ...this.render(doc, now).map(l => `- ${l}`), ...also.length ? ['', `Also read: ${also.join(' · ')}.`] : [],
       ''].join('\n');
@@ -135,10 +140,29 @@ export class HealthPage {
     }
     return reported;
   }
+  // The three tracks (OR-10484): on the page each its figures and what moved; in the terminal the first figure and what
+  // moved (--detail, all). One read more than a nightly's two days ago says so, never its figures.
+  static track(t: Track, now: Date): string[] {
+    const old = this.stale({ said: '', at: t.at, from: '', fresh: 2 }, now);
+    return old ? [`Not measured since ${this.when(t.at)}.`] : [...t.lines, t.moved];
+  }
+  static trackSections(doc: HealthDoc, now: Date): string[] {
+    const body = doc.tracks?.length ? doc.tracks.flatMap(t => [`### ${t.name}`, '',
+      ...this.track(t, now).map(l => `- ${l}`), '']) : ['Not measured.', ''];
+    return ['## The three tracks', '', ...body];
+  }
+  static trackReport(doc: HealthDoc, detail: boolean, now = new Date()): string[] {
+    if (!doc.tracks?.length) { return ['', 'The three tracks: not measured.']; }
+    return ['', 'The three tracks', ...doc.tracks.flatMap(t => {
+      const said = this.track(t, now), shown = detail ? said : [...new Set([said[0]!, said.at(-1)!])];
+      return shown.map((l, i) => i ? `    ${l}` : `  ${t.name}: ${l}`);
+    })];
+  }
   // The terminal's report: the headline, then each track's gates a line each (with --detail, their criteria).
   static report(doc: HealthDoc | null, detail = false): string[] {
     if (!doc?.gates?.length) { return ['No gates read yet: `bun scripts/health/page-write.ts` reads them.']; }
-    const out = [this.headline(doc), `Gates read ${this.when(doc.gatesAt ?? doc.written)}.`];
+    const out = [this.headline(doc), `Gates read ${this.when(doc.gatesAt ?? doc.written)}.`,
+      ...this.trackReport(doc, detail)];
     for (const [track, title] of this.tracks) {
       out.push('', `${title}`, ...doc.gates.filter(g => g.track === track).flatMap(g => [`  ${this.brief(g)}`,
         ...detail ? g.criteria.map(c => `    ${this.criterion(c)}`) : []]));
