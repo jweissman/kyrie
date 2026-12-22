@@ -226,3 +226,44 @@ same pixels in all eight pairs. A press held dims its row on the painted page an
 A world drawn in the page, run 50971203141: 9442 ms, of it 5574 in the set-out (texts waited for 2988, people placed
 2245, the first screen 240, the telling 104), after the country's reply at 1202 and the life's at 3798. The texts' reading
 and the people's placing are its two largest levers.
+
+## The first press before the work that can wait (press-1228, 28 December, OR-7110)
+
+The worker's own marks, eight runs on the ways before (run 50982813121), from the start's answer to the press heard:
+
+| What ran | ms |
+| --- | ---: |
+| What the world held through its first frame taken up (take-up:raiders) | 302 to 472 |
+| What the next frame would read of it, worked out ahead | 140 to 178 |
+| The game written out for the first time (PlaySession.checkpoint) | 143 to 208 |
+
+None of it let a message in, so a press made on the first frame waited for all three; its act then took 60 ms.
+
+1. The site's build takes up what was held before it keeps the start (SiteSnapshots.making), by the step every client
+   takes before a first command. The first frame, the digest after the step and the saved state are the same.
+2. In the worker the press is heard after a take-up and before the other two, which wait until it is done
+   (EngineTakeUp.clear, warmed). A game never kept nor pressed waits 50 ms for a press on its way across from the page.
+
+The specs of the page, four contexts a case, before, after, after, before on one runner (run 50984646863, medians in ms):
+
+| From Play | Before | After | After | Before |
+| --- | ---: | ---: | ---: | ---: |
+| The first frame drawn | 141 | 127 | 114 | 121 |
+| A press made at once, answered | 2254 | 1351 | 1335 | 2046 |
+| The same, no first frame kept | 2252 | 1717 | 1693 | 2191 |
+| The opening gone on from | 1910 | 1233 | 1223 | 1956 |
+| The set-out answered | 1281 | 1201 | 1191 | 1182 |
+
+Every reading of a press made at once, each a median of four on a runner of its own unless said:
+
+| Run | Before | After |
+| --- | ---: | ---: |
+| 50982813121 (a first version; one runner) | 1702, 1719 | 1121, 1295 |
+| 50984646863 (the next; one runner) | 2254, 2046 | 1351, 1335 |
+| 50990879630 (the final code; a runner each) | 2977 | 1053 |
+| 50990896359 (the same) | 1784 | 1113 |
+| 50990911225 (the same) | 2405 | 1373 |
+
+Runners differ by half as much again, so the band keeps the slowest of the final code's three, 1373 (from 2877).
+
+test/kept-at-receipt holds the game the same, step for step and digest for digest, whenever the press is made.

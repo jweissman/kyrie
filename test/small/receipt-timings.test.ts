@@ -40,9 +40,12 @@ describe('a receipt\'s timings', () => {
     expect(sum(t)).toBeLessThanOrEqual(whole + 0.01);
     // The act, as the world's own stage counts it, is within what it was executed in.
     expect(t.execute + 0.01).toBeGreaterThanOrEqual(costs.act?.ms ?? 0);
-    // The game kept once its frame has gone, charged to the same receipt.
+    // The game kept once its frame has gone, charged to the same receipt: a few turns of the loop after it, any press
+    // made meanwhile going first (EngineTakeUp.clear), so waited for and not timed.
     const kept = t.checkpoint;
-    await new Promise(resolve => setTimeout(resolve, 5));
+    for (let i = 0; i < 400 && s.receipts.at(-1)!.timings.checkpoint <= kept; i++) {
+      await new Promise(resolve => setTimeout(resolve, 5));
+    }
     expect(s.receipts.at(-1)!.timings.checkpoint).toBeGreaterThan(kept);
   });
   it('say what the runner\'s frame and the fights reckoned ahead took, after the command', async () => {

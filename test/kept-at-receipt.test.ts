@@ -1,9 +1,15 @@
-import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
+import { afterAll, beforeAll, describe, expect, it, spyOn } from 'bun:test';
+import type { Frame, Message, Request } from '../src/creation/protocol';
 import { EngineHost } from '../web/engine/engine-host';
-import type { Message } from '../src/creation/protocol';
 import { Undertakings } from '../src/presentation/undertakings';
 import { EngineTakeUp } from '../web/engine/engine-take-up';
-import { PlaySession } from '../src/session/play-session';
+import { Digest } from '../src/session/digest';
+import { Creation } from '../web/engine/creation';
+import { EngineCreation } from '../web/engine/engine-creation';
+import { EngineStarts } from '../web/engine/engine-starts';
+import { FirstKept } from '../web/engine/first-kept';
+import { FirstWalk } from './support/first-walk';
+import { PlaySession, type SessionCheckpoint } from '../src/session/play-session';
 
 // The game kept at a receipt (MT-24, command-receipt.md's second step): the page's host keeps a game once for each
 // command committed (its receipt written), and once as it begins, never again for a message that commits nothing (a
@@ -60,4 +66,112 @@ describe('a game kept by the page\'s host', () => {
     await host.handle({ kind: 'perform', command: 'wait' }); await Kept.settle(6);
     expect(host.played!.last!.phases).toEqual(['resolved', 'executed', 'expanded', 'told', 'settled', 'committed']);
   }, 120000);
+});
+
+// The first press of a new life goes before the work that can wait (OR-7110): once what the world held through its
+// first frame is taken up, a press is heard before what the next frame would read is worked out and before the game is
+// first written out. Whenever it is made, the game is the same, step for step and digest for digest; the game is kept
+// after it; and whatever was last kept when the page is closed opens as a state the game had committed.
+type Saved = Extract<Message, { kind: 'saved' }>;
+interface Played { frame: string; steps: string; digest: string; saved: Saved[]; before: number; waited: number }
+const until = async (done: () => boolean) => {
+  for (let i = 0; i < 400 && !done(); i++) { await Bun.sleep(25); }
+  expect(done()).toBe(true);
+};
+describe('the first press of a new life', () => {
+  const keeps = EngineHost.keeps, grace = EngineTakeUp.grace;
+  let start = '';
+  beforeAll(async () => {
+    EngineHost.keeps = true; EngineTakeUp.grace = 1e9;
+    const creation = new Creation(), made = new EngineCreation(), starts = new EngineStarts(creation, () => undefined);
+    made.begun(await creation.generate('pufopude'), { campaign: Creation.generated, seed: 'pufopude' });
+    const session = await starts.made(made.rolled());
+    expect(session.holding()).toBe(true);
+    start = JSON.stringify(session.checkpoint(true));
+  }, 120000);
+  afterAll(() => { EngineHost.keeps = keeps; EngineTakeUp.grace = grace; });
+  const begun = () => {
+    const saved: Saved[] = [], host = new EngineHost(m => { if (m.kind === 'saved') { saved.push(m); } });
+    const first = host.adopt(PlaySession.resume(JSON.parse(start) as SessionCheckpoint,
+      { owned: true, trusted: true, settled: true }));
+    return { host, saved, first, press: FirstWalk.press(first) };
+  };
+  // The life begun, and its first press made when it is said to be; then its game, once kept.
+  const played = async (when: (saved: Saved[]) => Promise<unknown>, twice = false): Promise<Played> => {
+    const { host, saved, press } = begun();
+    await when(saved);
+    const before = saved.length, from = performance.now();
+    const [frame] = await Promise.all([host.handle(press), ...twice ? [host.handle(press)] : []]) as Frame[];
+    const waited = performance.now() - from, session = host.played!;
+    await until(() => saved.length > before);
+    const out = { frame: FirstKept.said(frame!), steps: JSON.stringify(session.transcript.steps),
+      digest: Digest.of(session.campaign), saved, before, waited };
+    await host.letGo();
+    return out;
+  };
+  const opened = async (saved: Saved[]): Promise<string> => {
+    const host = new EngineHost(() => undefined), last = saved.at(-1)!;
+    const world = saved.findLast(s => s.world)!.world!.text;
+    await host.handle({ kind: 'resume', saved: last.save, world } satisfies Request);
+    const digest = Digest.of(host.played!.campaign);
+    await host.letGo();
+    return digest;
+  };
+  it('gives the same game whenever it is made, and one kept that opens as it stands', async () => {
+    const at = [() => Promise.resolve(), () => Bun.sleep(1), () => Bun.sleep(30), () => Bun.sleep(300),
+      (saved: Saved[]) => until(() => saved.length > 0)];
+    const runs: Played[] = [];
+    for (const when of at) { runs.push(await played(when)); }
+    const [one] = runs;
+    for (const r of runs) {
+      expect([r.frame, r.steps, r.digest]).toEqual([one!.frame, one!.steps, one!.digest]);
+      expect(await opened(r.saved)).toBe(r.digest);
+    }
+    expect(runs.map(r => r.before)).toEqual([0, 0, expect.any(Number), expect.any(Number), 1]);
+  }, 120000);
+  it.each([0, 10])('goes before the game is first written out, made %i ms after the frame', async ms => {
+    const written = spyOn(PlaySession.prototype, 'checkpoint'), read = spyOn(EngineTakeUp, 'read');
+    try {
+      const { host, saved, press } = begun();
+      // Asked in the turn after the take-up's, as a message come during it is.
+      await new Promise(resolve => { setTimeout(resolve, ms); });
+      await host.handle(press);
+      // This host's alone: a spec's before it may still be keeping its own.
+      const wrote = written.mock.contexts.filter(s => s === host.played).length;
+      const looked = read.mock.calls.filter(([s]) => s === host.played).length;
+      expect([wrote, looked, saved.length]).toEqual([0, 0, 0]);
+      await until(() => saved.length > 0);
+      expect(await opened(saved)).toBe(Digest.of(host.played!.campaign));
+      await host.letGo();
+    } finally { written.mockRestore(); read.mockRestore(); }
+  }, 60000);
+  it('leaves the page closed at any moment a game that had been committed', async () => {
+    const { host, saved, press } = begun();
+    await until(() => saved.length > 0);
+    await host.handle(press); await until(() => saved.length > 1);
+    const committed = (host.played!.transcript.steps as { digest?: string }[]).map(s => s.digest);
+    for (let n = 1; n <= saved.length; n++) { expect(committed).toContain(await opened(saved.slice(0, n))); }
+    await host.letGo();
+  }, 60000);
+  it('waits on no timer in a tab put away, whose timers the browser slows', async () => {
+    const real = globalThis.setTimeout, slow = spyOn(globalThis, 'setTimeout').mockImplementation(((go: () => void,
+      ms = 0) => real(go, ms + 1500)) as typeof setTimeout);
+    try {
+      const { host, saved, press } = begun();
+      // The start's own timer come round, what was held taken up, and the turn after it a slow one.
+      await new Promise(resolve => { real(resolve, 2200); });
+      const from = performance.now();
+      await host.handle(press);
+      expect(performance.now() - from).toBeLessThan(1200);
+      // Come back to, the game is kept.
+      slow.mockRestore();
+      await until(() => saved.length > 0);
+      expect(await opened(saved)).toBe(Digest.of(host.played!.campaign));
+      await host.letGo();
+    } finally { slow.mockRestore(); }
+  }, 90000);
+  it('is done once, a second press made during it answered by what it came to', async () => {
+    const one = await played(() => Bun.sleep(1)), two = await played(() => Bun.sleep(1), true);
+    expect([two.steps, two.digest, two.frame]).toEqual([one.steps, one.digest, one.frame]);
+  }, 60000);
 });

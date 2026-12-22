@@ -751,7 +751,7 @@
     "test/journey-stopped-town.test.ts": 13231,
     "test/journey-test-aids.test.ts": 3334,
     "test/journey.test.ts": 2450,
-    "test/kept-at-receipt.test.ts": 40306,
+    "test/kept-at-receipt.test.ts": 56470,
     "test/kept-browser.test.ts": 452,
     "test/kept-game.test.ts": 37581,
     "test/kept-journey.test.ts": 2660,

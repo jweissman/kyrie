@@ -1,4 +1,5 @@
 import type { Expander, PlaySession } from '../../src/session/play-session';
+import { CommandCarrier } from '../../src/session/command-carrier';
 import type { Frontier } from '../../src/world/frontier';
 import type { Campaign } from '../../src/campaign/campaign';
 import type { Screen } from '../../src/presentation/screen-types';
@@ -6,6 +7,7 @@ import { AttentionReads } from '../../src/presentation/attention-reads';
 import { Narrator } from '../../src/presentation/narrator';
 import { ScreenModel } from '../../src/ui/screen-model';
 import type { DangerAhead } from './danger-ahead';
+import { WorldKeying } from './world-keying';
 
 // What the world held back that the company has come within reach of, taken up between frames (OR-6680), while the
 // player reads: once the game is kept after a frame, and the player has been reading for a moment (grace: a hand
@@ -76,15 +78,46 @@ export class EngineTakeUp {
       .finally(() => { this.preparing = undefined; charged(); });
   }
   // What the world held through the first frame (PlaySession.soon), taken up at once after it, as what is being taken
-  // up: a command pressed, a keep or a grant waits for it (settled), and it is never given up for one.
+  // up: a command pressed, a keep or a grant waits for it (settled), and it is never given up for one. What the next
+  // frame would read of it is worked out after a turn in which a press is heard, and left to the press where one was
+  // (OR-7110: the first press of a life had waited a fifth of a second behind it).
   soon(session: PlaySession): Promise<boolean> {
     if (this.taking) { return this.taking; }
     const charged = session.charging('background');
+    this.yielding = false;
     const taking: Promise<boolean> = this.taking = session.soon()
-      .then(() => { EngineTakeUp.read(session); return true; }, () => false)
+      .then(() => this.warmed(session), () => false)
       .finally(() => { if (this.taking === taking) { this.taking = undefined; } charged(); });
     return taking;
   }
+  private async warmed(session: PlaySession): Promise<boolean> {
+    await this.heard();
+    if (!this.yielding) { EngineTakeUp.read(session); }
+    return true;
+  }
+  // The way clear for the game to be kept (EngineHost.saving): what the world held through the first frame taken up,
+  // and any press made meanwhile done, its game the one kept: a new life's first writing out is a third of a second.
+  // A game new to keep, and not yet pressed, waits a moment longer: its first press may be on its way across from the
+  // page (crossing: made on a first frame already drawn, it is sent as the start's answer comes, 1 to 10 ms after it
+  // on CI's runner).
+  async clear(host: { readonly played: PlaySession | undefined }, acting: () => Promise<unknown> | false):
+    Promise<void> {
+    await WorldKeying.turn();
+    const session = host.played;
+    const fresh = session !== this.cleared && !session?.transcript.steps.some(s => !CommandCarrier.taking(s.command));
+    this.cleared = session;
+    await this.first(session); await this.heard(fresh ? EngineTakeUp.crossing : 0);
+    for (let act = acting(); act; act = acting()) { await act; await this.heard(); }
+  }
+  private cleared?: PlaySession;
+  // A turn of the worker's loop, for a press made during a long step to be heard before the next; over at once
+  // where one is (yieldTo), so that no press waits on a timer, which a browser may slow in a tab put away.
+  heard(ms = 0): Promise<void> {
+    return new Promise(resolve => { this.wakes.push(resolve); setTimeout(resolve, ms); });
+  }
+  private wakes: (() => void)[] = [];
+  private wake() { for (const go of this.wakes.splice(0)) { go(); } }
+  static readonly crossing = 50;
   // What the world held through the first frame, taken up now where nothing holds it off (EngineHost.saving).
   first(session: PlaySession | undefined): Promise<unknown> {
     return !this.still && session?.holding() ? this.soon(session) : Promise.resolve();
@@ -93,12 +126,15 @@ export class EngineTakeUp {
   settled(): Promise<unknown> { return this.taking ?? Promise.resolve(); }
   // A command pressed: what is being taken up is given up at its next module and put back (the command that then
   // comes near takes it up as before), so that no press waits on more than one module's install.
-  yieldTo(): Promise<unknown> { this.asked++; this.yielding = !!this.taking; return this.settled(); }
+  yieldTo(): Promise<unknown> {
+    this.asked++; this.yielding = !!this.taking; this.wake();
+    return this.settled();
+  }
   // Let go (EngineHost.letGo): nothing more armed while the player reads (taken up, prepared, its danger reckoned)
   // until the host is asked again (still), and what is under way finished.
   still = false;
   async letGo(danger: DangerAhead): Promise<void> {
-    this.still = true; clearTimeout(this.timer); this.asked++; danger.stop();
+    this.still = true; clearTimeout(this.timer); this.asked++; danger.stop(); this.wake();
     await this.settled(); await danger.done; await this.preparing;
   }
 }

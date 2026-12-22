@@ -25,7 +25,11 @@ export class AheadWalk {
     await host.handle({ kind: 'world', seed });
     await host.handle({ kind: 'creation' });
     let frame = await host.handle({ kind: 'set-out', rolled: true }) as Frame;
-    const ms = Math.round(performance.now() - t0), took = !Costs.since(mark).world, frames = [this.said(frame)];
+    const ms = Math.round(performance.now() - t0), took = !Costs.since(mark).world;
+    // What the world held through its first frame, taken up by the session's own first step: before that frame where
+    // the world was made ahead (SiteSnapshots), after it where it is drawn. The frame is the same, and the game after.
+    await host.played!.soon();
+    const frames = [this.said({ ...frame, transcript: host.played!.transcript })];
     for (let n = 0; n < acts && frame.screen.running; n++) {
       const offered = PlayerView.choices(host.played!.campaign), row = offered[(n * 7) % Math.max(1, offered.length)];
       if (!row) { break; }

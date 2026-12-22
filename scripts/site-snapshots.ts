@@ -70,6 +70,9 @@ export class SiteSnapshots {
     const r = made.rolled(), session = await starts.made(r);
     await starts.countries.written();
     if (census) { return undefined; }
+    // What the world holds only through a first frame, which here is told ahead, taken up now by the step every client
+    // takes before the first command (PlaySession.soon): the same game, its first press not waiting on it (OR-7110).
+    await session.soon();
     const key = (await StartSnapshots.keep(EngineAhead.ask(EngineStarts.key(r)), session, store))!;
     const id = StockOpenings.chosen(seed);
     const told = id && StockOpenings.told(await StockOpenings.load(Scenarios.source(), id));

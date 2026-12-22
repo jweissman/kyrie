@@ -411,7 +411,8 @@ export class EngineHost {
   // What the world held through the first frame is taken up first, as soon as the frame has gone, and the game kept
   // with it: taken up only once the world new to keep was keyed (rest), the page's first press had come before it and
   // paid for it within its act (take-up:factors,den and go, OR-8825).
-  private saving() { setTimeout(() => { void this.up.first(this.session).then(() => this.keep()); }, 0); }
+  // And a press made meanwhile goes before the keep, which waits for its command (EngineTakeUp.clear, OR-7110).
+  private saving() { void this.up.clear(this, () => this.busy === this.game && this.working).then(() => this.keep()); }
   // What changed is kept; the world it happened in, only when it is new.
   private async keep() {
     if (!this.session || this.turn) { return; } if (!EngineHost.keeps) { this.rest(); return; }
