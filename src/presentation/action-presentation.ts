@@ -8,6 +8,9 @@ export interface PublicChoice {
   description?: string; speaker?: string; category?: string; targets?: string[]; movement?: ExitDefinition;
   // What doing it takes from the purse (ChoiceWording.costs): a talk opened never says it as it opens (OR-9890).
   fee?: number;
+  // Whether it rules out others said to the same person, offered now (Alternatives.said): a talk opened never says it
+  // as it opens either, the words left for the player to choose among (OR-10432).
+  decides?: true;
 }
 // Author label templates name the parameters a player may see; the rest stay implied by the situation.
 export class ActionPresentation {

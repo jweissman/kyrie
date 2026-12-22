@@ -34,7 +34,8 @@ export class FourAsks {
     const kids = c.children ?? Attending.all(scene?.subjects.flatMap(s => s.choices) ?? [])
       .find(k => k.id === c.id)?.children ?? [];
     const kid = Attending.all(kids).find(k => k.command === led && !k.children?.length);
-    // Never a word that costs coin (OR-9890): a talk opened is no payment, by whatever row opened it.
-    return kid && !kid.disabled && !kid.costs ? kid : undefined;
+    // Never a word that costs coin (OR-9890): a talk opened is no payment, by whatever row opened it. Nor one that
+    // decides, ruling out others there (OR-10432): it is chosen with them before the player.
+    return kid && !kid.disabled && !kid.costs && !kid.decides ? kid : undefined;
   }
 }

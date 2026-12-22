@@ -22,6 +22,14 @@ export class Alternatives {
     }
     return out;
   }
+  // The ways of a choice said to one person: each of those rules out another said to them (hold the poacher's boy for
+  // the keeper, buy his hare, or leave him to it).
+  static said(rows: readonly { choice: { id: string }; action: Pick<Operator, 'requires' | 'success' | 'speaker'> }[]):
+    Set<string> {
+    const words = rows.filter(r => r.action.speaker), to = new Map(words.map(r => [r.choice.id, r.action.speaker]));
+    return new Set([...this.of(words)].filter(([id, others]) => others.some(o => to.get(o) === to.get(id)))
+      .map(([id]) => id));
+  }
   private static key(c: Call): string { return `${c.name}(${c.args.join(',')})`; }
   private static asserted(changes: readonly Change[]): string[] {
     return changes.flatMap(c => c.kind === 'assert' ? [this.key(c.call)] : []);

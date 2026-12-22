@@ -347,12 +347,13 @@ export class Doable {
     // A talk led for a question or an act of theirs is called by what it does (TB-01: it does that act), in the world's
     // whole words (LedWords), a stranger's by both, the talk first (CL-45): the act's words from within the talk, else
     // the scene's (MT-18: the runner had said them, the engine nothing).
-    // Never by a word that costs coin (OR-9890): the talk is called a talk, and the payment is its own row within it.
+    // Never by a word that costs coin (OR-9890), nor by one that decides (OR-10432: "Talk to the boy — hold the boy for
+    // the keeper" at one press): the talk is called a talk, and the word is its own row within it.
     const inner = led && at.led !== false && c && (act?.unmet || (!!c.command && c.does === 'talk_to'))
       ? Attending.all(c.children ?? []).find(k => k.command === led)
         ?? [...at.tree.values()].find(k => k.command === led)
       : undefined;
-    const within = inner && !inner.costs ? inner.label : undefined;
+    const within = inner && !inner.costs && !inner.decides ? inner.label : undefined;
     const asked = within && (act?.unmet ? within : act?.words?.[led!] ?? within);
     const full = c?.alone || label, under = c ?? at.commands?.get(act?.command ?? at.command ?? id);
     const offered = act?.command ?? at.command, journey = offered?.startsWith('travel:') ? offered : undefined;
@@ -360,7 +361,7 @@ export class Doable {
     const short = [under?.label, does && at.packed?.get(does)].find(w => w && w !== full && full.length > w.length);
     const base = { id, label: full, ...short ? { short } : {},
       witnesses, ...at.lens ? { lens: at.lens } : {},
-      ...at.led ? { led: true as const } : {}, ...led && at.led !== false ? { for: led } : {},
+      ...at.led ? { led: true as const } : {}, ...led && at.led !== false && !inner?.decides ? { for: led } : {},
       ...asked ? { called: this.titled(c?.alone || (c?.label ?? label), asked, !!act?.unmet) } : {},
       ...c?.disabled ? { shut: c.disabled } : {}, ...c?.note ? { note: c.note } : {},
       ...at.parents?.get(id) && !at.opening

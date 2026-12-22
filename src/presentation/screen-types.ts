@@ -62,6 +62,8 @@ export interface Act {
   // What doing it takes from the purse, whatever its words say (ChoiceWording.costs): a talk opened never says such a
   // word as it opens (OR-9890).
   costs?: number;
+  // Whether it rules out others said to the same person (Alternatives.said): never said as the talk opens (OR-10432).
+  decides?: true;
   // A question asked once more (the language's copy of a topic, its `again`: WorldConstructs.recall), which tells only
   // what was told: drawn spent, never led with (AR-05: it had been known by its command's spelling).
   again?: true;

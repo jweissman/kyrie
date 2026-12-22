@@ -1,3 +1,4 @@
+import { Alternatives } from './alternatives';
 import { CommandRefused } from '../campaign/command-refused';
 import type { Names } from './known-names';
 import { PresentedNames } from './presented-names';
@@ -162,6 +163,8 @@ export class PlayerView {
       if (fee > 0) { row.choice.fee = fee; }
       return [row];
     }, 'word', row.action.id) ?? []);
+    const deciding = Alternatives.said(rows);
+    for (const r of rows) { if (deciding.has(r.choice.id)) { r.choice.decides = true; } }
     // The same thing done with either of two things alike (one torch of three, a candle of the two on the shelf), or by
     // either of two members, is one choice; done to two different things worded alike (a granary plate and a song
     // plate, each drawn with a stylus: The Patient Star's P4, the audit's F7) it is two.
