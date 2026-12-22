@@ -68,8 +68,9 @@ describe('the first town’s neighbours', () => {
   }, 180000);
 
   // The dead man's count is on a wax tablet, not a second tally-stick in a town where Bran's is (CL-29).
+  // Drawn by the town (OR-310): iscoed's has it, kahitude's does not.
   it('has a death with three readings: the bruise, the wax tablet, and what is told to whom', async () => {
-    const j = await start();
+    const j = await start('warrior', 'iscoed');
     Placed.at(j, r('s1_shrine'));
     await j.play('Look under the cloth');
     expect(Placed.holds(j, 'knows', 'party', r('s1_death_bruise'))).toBe(true);

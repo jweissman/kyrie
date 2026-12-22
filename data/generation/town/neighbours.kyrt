@@ -13,6 +13,7 @@
 //   Hesper Lowe, a boat-wright's apprentice at the landing: wants to cast a bell. Needs a pattern worth casting.
 // Nothing here is an aim. Everyone is met by walking into the first town's heart or its inn.
 --- base
+  Relation {t}_death_accident(group). Relation {t}_death_oak(group). Relation {t}_death_told(group).
   Relation {t}_iv_asked(group). Relation {t}_iv_stays(group). Relation {t}_an_insists(group).
   Relation {t}_hesper_told(group). Relation {t}_bell_cast(group). Relation {t}_fenn_truth(group). Relation {t}_fenn_kind(group).
   Relation {t}_spoon_told(group).
@@ -179,47 +180,6 @@
     Says "{{t}_manor_steward} does not look up from the book. 'Before my time: it is in the old steward's hand. If you see the reeve before I do, tell him I did not know, and that it is not an excuse.'".
   }
   Observe {t}_fenn_after at {t}_green when {t}_fenn_truth(party) and {t}_roadwood_shared(party) "The reeve has had a stone cut for the well-curb, small and plain: FENN, WOOD-WARDEN, WHO READ THE PAPER. Nobody asked him to. Nobody has asked what it means.".
-  // ---- A death at the landing: a wood-warden's scaler laid out in the shrine, and three ways to read it.
-  Relation {t}_death_accident(group). Relation {t}_death_oak(group). Relation {t}_death_told(group).
-  Thing {t}_dead "the laid-out man" at {t}_shrine {
-    State covered "A man lies on the shrine's bier under a grey cloth, his boots still on. A wood-warden's mark is tied at his belt.".
-    State seen "Under the cloth: Joss Hatherly, the wardens' scaler, a bruise the size of a hand over one ear, river-silt in the seams of his boots, and in the boot-heel, hobnails of a pattern the Hall's keeper does not wear.".
-    Change look "Look under the cloth" from covered to seen.
-  }
-  Observe {t}_dead_learned at {t}_shrine of {t}_dead as reading when state({t}_dead, seen) "He was hit, or fell against something hard, before he went in the water; and he had walked a long way on wet ground." teaches {t}_death_bruise.
-  // What the body and the tablet say is something to find out, as an aim: they had made none (cold play 6, CL-56).
-  Objective {t}_death_aim when knows(party, {t}_death_bruise) and not knows(party, {t}_death_oak_fact) and not {t}_death_told(party) toward {t}_innkeeper "Find out where Joss Hatherly was the night he drowned. He had walked a long way on wet ground.".
-  Objective {t}_death_oak_aim when knows(party, {t}_death_oak_fact) and not {t}_death_told(party) toward {t}_reeve "Tell the reeve what Joss Hatherly's tablet says of the oak cut behind the Hall's chain.".
-  Entity {t}_death_bruise: fact "Joss Hatherly, a wood-warden's scaler, was found drowned at the landing with a bruise over one ear and silt in his boots: he had walked from further up the river than the landing.".
-  // The tablet is the innkeeper's to hand over, to one who has heard of the dead man or seen him: the oak's aim is
-  // uncovered by asking, not lying open behind the bar for anyone (OR-370: the quantity gate's first-town aims handed
-  // out, Porthalen's read off the bar by a company that knew nothing of a death).
-  Thing {t}_tally "a wax tablet in a wooden case" at {t}_taproom {
-    State shut "A wax tablet in a wooden case lies behind the bar where the innkeeper put it, its wax scratched with strokes in rows, marks beside them in the wardens' hand.".
-  }
-  Topic {t}_keeper_tablet with {t}_innkeeper "Ask {{t}_innkeeper} to let you see the dead man's tablet" when knows(party, {t}_death_sober) or knows(party, {t}_death_bruise) once {
-    Says "{{t}_innkeeper} sets the wax tablet on the bar: rows of notches, so many oaks felled in the road-wood and carried by night to a buyer. At the head of each row is the same pierced circle, the merchant's trade-mark.".
-    On discuss { Assert knows(actor, {t}_death_oak_fact). }
-  }
-  Entity {t}_death_oak_fact: fact "Joss Hatherly's wax tablet records oak felled by night in the road-wood and sold under the merchant's pierced-circle mark: somebody was cutting behind the chain, and selling.".
-  Topic {t}_keeper_last with {t}_innkeeper "Ask {{t}_innkeeper} about the dead man's last night" when toldMatter({t}_innkeeper, actor) or knows(actor, {t}_death_bruise) once {
-    Says "'Hatherly drank two ales,' says {{t}_innkeeper}, 'put his tablet down on the bar, and said he would be back for it before the dawn bell. He was sober. Whatever they say, he was sober.'".
-    On discuss { Assert knows(actor, {t}_death_sober). }
-  }
-  Entity {t}_death_sober: fact "The innkeeper says Hatherly was sober the night he died, and meant to come back for his tablet before dawn.".
-  Topic {t}_merchant_oak_ask with {t}_merchant "Ask {{t}_merchant} about Hatherly's wax tablet" when knows(party, {t}_death_oak_fact) once {
-    Says "{{t}_merchant} does not look at the stick. 'Anyone can cut a mark. I bought oak, and was told the wardens had a licence.'".
-  }
-  Topic {t}_priest_accident with {t}_priest "Tell {{t}_priest} that it was a drunkard's fall" when state({t}_dead, seen) and not {t}_death_told(party) once {
-    Says "{{t}_priest} closes the book. 'If that is what you say, it is what will be said at the grave, and a mercy to his daughter. I hope you are right.'".
-    On discuss { Assert {t}_death_accident(party). Assert {t}_death_told(party). }
-  }
-  Topic {t}_reeve_oak_told with {t}_reeve "Show {{t}_reeve} the dead man's tablet" when knows(party, {t}_death_oak_fact) and not {t}_death_told(party) once {
-    Says "{{t}_reeve} takes the stick as if it were hot. 'The *Hall's* oak, felled by night and sold under a mark the whole river knows. I will ask the merchant to my table.'".
-    On discuss { Assert {t}_death_oak(party). Assert {t}_death_told(party). Increase quantity(actor, gold) by 15. }
-  }
-  Observe {t}_death_after_accident at {t}_shrine when {t}_death_accident(party) "The man is buried: a small grey stone in the churchyard, a daughter at the head of it, and nobody saying anything.".
-  Observe {t}_death_after_oak at {t}_green when {t}_death_oak(party) "The merchant's shutters were down at noon, and nobody has been in or out of the back. The reeve sits on the well-curb with a hazel stick across his knees, and does not look at the shop.".
   // ---- The family answers, some days after a quarrel is settled: a letter, and a door left open in the capital.
   Measure {t}_settled(group). Relation {t}_stamped(group). Relation {t}_family_wrote(group).
   Rule {t}_stamp when {t}_roadwood_shared(party) and not {t}_stamped(party) { Set {t}_settled(party) to watch(clock). Assert {t}_stamped(party). }
@@ -310,6 +270,49 @@
     Says "'Under the hill,' says {{t}_anselm}, very quietly. 'I should like to see what the dead keep. I will come, if you will have a clerk who prays badly when he is frightened.'".
     On discuss { Assert willing({t}_anselm, actor). Set hire({t}_anselm) to 0. }
   }
+--- death laidout 1
+  // One town in two has this death, drawn by the town (OR-310): it had been met in the first hour of every world.
+  // ---- A death at the landing: a wood-warden's scaler laid out in the shrine, and three ways to read it.
+  Thing {t}_dead "the laid-out man" at {t}_shrine {
+    State covered "A man lies on the shrine's bier under a grey cloth, his boots still on. A wood-warden's mark is tied at his belt.".
+    State seen "Under the cloth: Joss Hatherly, the wardens' scaler, a bruise the size of a hand over one ear, river-silt in the seams of his boots, and in the boot-heel, hobnails of a pattern the Hall's keeper does not wear.".
+    Change look "Look under the cloth" from covered to seen.
+  }
+  Observe {t}_dead_learned at {t}_shrine of {t}_dead as reading when state({t}_dead, seen) "He was hit, or fell against something hard, before he went in the water; and he had walked a long way on wet ground." teaches {t}_death_bruise.
+  // What the body and the tablet say is something to find out, as an aim: they had made none (cold play 6, CL-56).
+  Objective {t}_death_aim when knows(party, {t}_death_bruise) and not knows(party, {t}_death_oak_fact) and not {t}_death_told(party) toward {t}_innkeeper "Find out where Joss Hatherly was the night he drowned. He had walked a long way on wet ground.".
+  Objective {t}_death_oak_aim when knows(party, {t}_death_oak_fact) and not {t}_death_told(party) toward {t}_reeve "Tell the reeve what Joss Hatherly's tablet says of the oak cut behind the Hall's chain.".
+  Entity {t}_death_bruise: fact "Joss Hatherly, a wood-warden's scaler, was found drowned at the landing with a bruise over one ear and silt in his boots: he had walked from further up the river than the landing.".
+  // The tablet is the innkeeper's to hand over, to one who has heard of the dead man or seen him: the oak's aim is
+  // uncovered by asking, not lying open behind the bar for anyone (OR-370: the quantity gate's first-town aims handed
+  // out, Porthalen's read off the bar by a company that knew nothing of a death).
+  Thing {t}_tally "a wax tablet in a wooden case" at {t}_taproom {
+    State shut "A wax tablet in a wooden case lies behind the bar where the innkeeper put it, its wax scratched with strokes in rows, marks beside them in the wardens' hand.".
+  }
+  Topic {t}_keeper_tablet with {t}_innkeeper "Ask {{t}_innkeeper} to let you see the dead man's tablet" when knows(party, {t}_death_sober) or knows(party, {t}_death_bruise) once {
+    Says "{{t}_innkeeper} sets the wax tablet on the bar: rows of notches, so many oaks felled in the road-wood and carried by night to a buyer. At the head of each row is the same pierced circle, the merchant's trade-mark.".
+    On discuss { Assert knows(actor, {t}_death_oak_fact). }
+  }
+  Entity {t}_death_oak_fact: fact "Joss Hatherly's wax tablet records oak felled by night in the road-wood and sold under the merchant's pierced-circle mark: somebody was cutting behind the chain, and selling.".
+  Topic {t}_keeper_last with {t}_innkeeper "Ask {{t}_innkeeper} about the dead man's last night" when toldMatter({t}_innkeeper, actor) or knows(actor, {t}_death_bruise) once {
+    Says "'Hatherly drank two ales,' says {{t}_innkeeper}, 'put his tablet down on the bar, and said he would be back for it before the dawn bell. He was sober. Whatever they say, he was sober.'".
+    On discuss { Assert knows(actor, {t}_death_sober). }
+  }
+  Entity {t}_death_sober: fact "The innkeeper says Hatherly was sober the night he died, and meant to come back for his tablet before dawn.".
+  Topic {t}_merchant_oak_ask with {t}_merchant "Ask {{t}_merchant} about Hatherly's wax tablet" when knows(party, {t}_death_oak_fact) once {
+    Says "{{t}_merchant} does not look at the stick. 'Anyone can cut a mark. I bought oak, and was told the wardens had a licence.'".
+  }
+  Topic {t}_priest_accident with {t}_priest "Tell {{t}_priest} that it was a drunkard's fall" when state({t}_dead, seen) and not {t}_death_told(party) once {
+    Says "{{t}_priest} closes the book. 'If that is what you say, it is what will be said at the grave, and a mercy to his daughter. I hope you are right.'".
+    On discuss { Assert {t}_death_accident(party). Assert {t}_death_told(party). }
+  }
+  Topic {t}_reeve_oak_told with {t}_reeve "Show {{t}_reeve} the dead man's tablet" when knows(party, {t}_death_oak_fact) and not {t}_death_told(party) once {
+    Says "{{t}_reeve} takes the stick as if it were hot. 'The *Hall's* oak, felled by night and sold under a mark the whole river knows. I will ask the merchant to my table.'".
+    On discuss { Assert {t}_death_oak(party). Assert {t}_death_told(party). Increase quantity(actor, gold) by 15. }
+  }
+  Observe {t}_death_after_accident at {t}_shrine when {t}_death_accident(party) "The man is buried: a small grey stone in the churchyard, a daughter at the head of it, and nobody saying anything.".
+  Observe {t}_death_after_oak at {t}_green when {t}_death_oak(party) "The merchant's shutters were down at noon, and nobody has been in or out of the back. The reeve sits on the well-curb with a hazel stick across his knees, and does not look at the shop.".
+--- death none 1
 --- friction
   Topic {t}_anselm_cup with {t}_anselm "Ask {{t}_anselm} about the bronze cup" when travelsWith({t}_anselm, party) and holding(party, {t}_stones_cup_kind) once {
     Says "{{t}_anselm} has not taken his eyes from your pack since the undercroft. 'You will put it back,' he says. It is not quite a question.".
