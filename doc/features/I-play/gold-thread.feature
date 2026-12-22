@@ -493,3 +493,16 @@ Feature: Aims and the gold thread
     Spec: test/features/world/gold-to-help.pin.test.ts
     In: World › The banner said true, back at the shrine
     Test: says the way the aim goes on by, and says so when none of the ways from here is it
+
+  @OR-10378 @P1 @defect
+  Scenario: With no aim to lead, the page does not lead round between the green and the store
+    Wanted: Where the page leads on by a way alone, it leads somewhere that has something for the company, and not back
+      to a keeper with nothing new; a company that has seen both is told that nothing presses, or led to rest, a lead
+      or the deep | the trust floor, 28 December: masked by the walks' own player, which on a keeper led for being
+      there takes the first line of their talk and so buys the first of the shelf over and over (eight torches, six
+      candles and six flasks of oil on talirawe), each purchase counted as something having happened
+    How: HonestPlayer made to leave such a keeper by the way out (kept off OR-10361's landing) showed it on five lives
+      of test/gold-rounds and test/gold-rounds-b (commoner heirs, a prince), green to store to green, in CI run
+      50952566175. Mend the lead first, then teach the player to leave, so that the walks read it
+    Status: open (28 Dec)
+    When: M22-beta r5, trust floor
