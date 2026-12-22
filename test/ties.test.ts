@@ -39,8 +39,10 @@ describe('a settlement and its nearest place', () => {
     expect(new Set(kinds).size).toBe(5);
     const j = Journey.of(await DrawnWorld.start('kahitude', { origin: 'debt',
       party: [{ name: 'Ralf', raceId: 'human', classId: 'warrior' }] }, NodeBundleSource.shared));
+    // Re-pinned (OR-10361: the threads dealt to the towns by their ids): kahitude's s2 holds the preacher's thread
+    // on its green now, not the merchant's coin.
     Placed.at(j, 'region__s2_green');
-    await j.play('about the coin on the cord');
-    expect(Placed.holds(j, 'knows', 'party', 'region__s2_th_coin')).toBe(true);
+    await j.play('what the Keepers of the Road believe');
+    expect(Placed.holds(j, 'knows', 'party', 'region__s2_th_preacher_fact')).toBe(true);
   }, 180000);
 });
