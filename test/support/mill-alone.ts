@@ -19,7 +19,7 @@ export class MillAlone {
       .replace(/(Entity |teaches |, )shut\b/g, '$1shut_out');
     const placed = MillAlone.rooms.reduce((text, id, x) => text.replace(new RegExp(`(Place ${id} "[^"]+" is room)\\.`),
       `$1 at ${x}, 0 ${x < 2 ? 'underground' : 'outdoors'}.`), filled);
-    return Tiny.start(placed, { rules: ['world', 'bonds'], seed });
+    return Tiny.start(placed, { horizon: ['inhabitants', 'probing', 'belongings', 'bonds'], seed });
   }
   // Lit at the first match, Kell taken off his ladder, the rats beaten and both the Hales free.
   static async freed(): Promise<Tiny> {
