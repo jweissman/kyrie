@@ -1,5 +1,5 @@
 {
- "version": "0.5.1",
+ "version": "0.5.2",
  "world": {
   "Arithmetic": "interface { kind, left, op, right }",
   "Asked": "interface { every?, ids, names, of? }",
