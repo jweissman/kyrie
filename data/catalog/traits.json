@@ -183,6 +183,7 @@
         "kyr": true
       }
     },
+    "first_blood": {"name": "First blood", "category": "calling", "description": "Is not seen until the first blow: every fight begins with them hidden.", "modifiers": {}, "perks": [{"name": "First blood", "description": "Hidden as a fight begins.", "modifiers": {}, "triggers": {"onCombatStart": [{"kind": "apply", "status": "hidden", "duration": 2, "target": "self"}]}}], "source": {"kyr": true, "srd35": "class-feature:sneak-attack", "conversion": "srd35-westernesse-v1", "notes": "The SRD's rogue strikes anyone flat-footed, who has not yet acted, as from hiding (28 December, OR-10499)."}},
     "killing_eye": {
       "name": "Killing eye",
       "category": "calling",

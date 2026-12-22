@@ -1,0 +1,43 @@
+import { describe, expect, it } from 'bun:test';
+import { Duels } from '../../scripts/balance/duels';
+import { Canon } from '../../src/canon/canon';
+import { Progression } from '../../src/handbook/progression';
+import { Callings } from '../../src/ports/callings';
+
+// The loops among who beats whom (the owner, 28 December: "can we have longer, ideally 5-node graphs of rps-like
+// loops"; OR-10499): no calling's path is the best of all, since each of these five is beaten by another of them. The
+// instrument is scripts/balance/duels.ts; here only the links of the kept loop are fought, not the whole table.
+describe('a loop of five paths at the sixth level', () => {
+  const loop = ['brave', 'enchanter', 'oceanist', 'toughness', 'shadowmancer'];
+  const by = new Map(Duels.contenders('paths', 6, 'warrior').map(c => [c.id, c]));
+  it.each(loop.map((id, i) => [id, loop[(i + 1) % loop.length]!]))('%s beats %s more often than not', (a, b) => {
+    const won = Duels.table([by.get(a)!, by.get(b)!], 24).get(a)!.get(b)!;
+    expect(won).toBeGreaterThan(0.5);
+  });
+});
+describe('what armour turns', () => {
+  it('is one kind of wound for each kind of armour, so that no weapon is the best against all', () => {
+    const turned = Object.values(Canon.conditions).filter(c => c.turnedBy).map(c => [c.trigger, c.turnedBy]);
+    expect(new Map(turned as [string, string][])).toEqual(new Map([['piercing', 'metal'], ['bludgeoning', 'leather'],
+      ['slashing', 'cloth']]));
+  });
+});
+describe('a calling\'s trail', () => {
+  it('begins with no more than four techniques beside its guard, and gains something at least every three levels', () => {
+    const heavy = Object.entries(Callings.table()).filter(([, c]) => c.playable
+      && c.abilities.filter(a => a !== 'defend').length > 4).map(([id]) => id);
+    expect(heavy).toEqual([]);
+    expect(Progression.problems()).toEqual([]);
+  });
+});
+describe('great staves', () => {
+  const beats = (as: string, level: number, a: string, b: string) => {
+    const borne = new Map(Duels.contenders('weapons', level, as).map(c => [c.id, c]));
+    return Duels.table([borne.get(a)!, borne.get(b)!], 24).get(a)!.get(b)!;
+  };
+  it('are each the best for somebody: the Long Hour for a mage, the Closed Circle for a young cleric, Power for a mystic', () => {
+    expect(beats('mage', 6, 'staff_of_the_long_hour', 'staff_of_power')).toBeGreaterThan(0.5);
+    expect(beats('cleric', 3, 'staff_of_the_closed_circle', 'staff_of_power')).toBeGreaterThan(0.5);
+    expect(beats('mystic', 6, 'staff_of_power', 'staff_of_the_long_hour')).toBeGreaterThan(0.5);
+  });
+});

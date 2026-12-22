@@ -116,7 +116,8 @@ export class Tactics {
           // cleric had blessed and cloaked herself, two apiece, rather than smite the glass men).
           if (Effects.skips(effect.status)) { score += 18; }
           else if (!target.statuses.some(s => s.id === effect.status) && !(effect.target === 'self' && kept)) {
-            score += 6; kept ||= effect.target === 'self';
+            score += 6 + (target === actor ? Tactics.opens(actor, effect.status) : 0);
+            kept ||= effect.target === 'self' || effect.target === 'party';
           }
           // A foe's own power (a ghoul's touch) falls on whom its kind goes for, as its blows do.
           if (actor.team !== 'fighters' && target.team !== actor.team && Quarry.of(state, actor) === target.id) { score += 8; }
@@ -125,6 +126,12 @@ export class Tactics {
       }
     }
     return score + Tactics.surer(ability, actor, target) - (ability.cost ?? 0);
+  }
+  // A condition that one of the actor's own techniques waits for is taken before a blow: a thief had hidden and struck
+  // from hiding in none of its fights, since hiding alone does no harm (OR-10499).
+  private static opens(actor: Fighter, status: string): number {
+    return actor.abilities.some(id => Content.ability(id)?.requires?.status === status
+      && !(actor.cooldowns?.[id] ?? 0)) ? 14 : 0;
   }
   // How much surer a power's harm is to fell the one it is aimed at than the actor's own blow would be, in the
   // score's tens: the chance that it lands (a blow's d20 against what the SRD's to-hit needs; a touch's own odds; a

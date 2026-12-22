@@ -23,13 +23,8 @@
         "defend",
         "guard",
         "taunt",
-        "vigor_up",
         "cleave",
-        "prepare_charge",
-        "charge",
-        "set_spear",
-        "second_wind",
-        "sweep"
+        "second_wind"
       ],
       "playable": true,
       "specializations": [
@@ -48,9 +43,34 @@
       ],
       "features": [
         {
+          "level": 2,
+          "abilities": [
+            "set_spear"
+          ]
+        },
+        {
           "level": 3,
           "abilities": [
             "dig_in"
+          ]
+        },
+        {
+          "level": 4,
+          "abilities": [
+            "sweep"
+          ]
+        },
+        {
+          "level": 5,
+          "abilities": [
+            "vigor_up"
+          ]
+        },
+        {
+          "level": 6,
+          "abilities": [
+            "prepare_charge",
+            "charge"
           ]
         },
         {
@@ -122,7 +142,9 @@
     "mage": {
       "name": "Mage",
       "mystical": true,
-      "difficult": { "necromancer": "necromancy" },
+      "difficult": {
+        "necromancer": "necromancy"
+      },
       "description": "Mages are masters of arcane magic, wielding powerful spells to manipulate the forces of the world.",
       "life": "A mage learns from a master, or from the books a master left, over years of copying, reading and failing. Most villages have none; a city has a few, each of a school. People ask them for small things, and fear them for large ones.",
       "defined": "A mage works magic by learning it. Spells are copied out and fixed in the memory each morning, then cast by the reasoning mind. The art is old and narrow, and each school of it keeps its own books.",
@@ -384,9 +406,7 @@
       "gold": 20,
       "abilities": [
         "defend",
-        "dodge",
-        "poison_weapon",
-        "smoke_screen",
+        "hide",
         "backstab",
         "dirty_trick"
       ],
@@ -415,9 +435,27 @@
       ],
       "features": [
         {
+          "level": 2,
+          "traits": [
+            "first_blood"
+          ]
+        },
+        {
           "level": 3,
           "abilities": [
-            "hide"
+            "dodge"
+          ]
+        },
+        {
+          "level": 4,
+          "abilities": [
+            "smoke_screen"
+          ]
+        },
+        {
+          "level": 5,
+          "abilities": [
+            "poison_weapon"
           ]
         },
         {
@@ -427,7 +465,7 @@
           ]
         },
         {
-          "level": 11,
+          "level": 10,
           "abilities": [
             "rapid_strike"
           ]
@@ -491,7 +529,12 @@
     },
     "cleric": {
       "name": "Cleric",
-      "difficult": { "deathspeaker": "service of death", "shadowmancer": "service of darkness", "chaotician": "service of chaos", "veneficium": "service of poison" },
+      "difficult": {
+        "deathspeaker": "service of death",
+        "shadowmancer": "service of darkness",
+        "chaotician": "service of chaos",
+        "veneficium": "service of poison"
+      },
       "description": "Clerics are divine spellcasters who draw power from their faith to heal allies and smite foes.",
       "life": "A cleric serves a god at a shrine or a temple, trained by its priests to pray, to heal and to keep the rites. The folk of a village bring them their sick, their dead and their quarrels.",
       "defined": "A cleric keeps a god's rites where mortal need meets divine power. Prayer is their craft, but tending the sick, burying the dead and judging an oath are most of the daily work.",
@@ -773,11 +816,8 @@
       "gold": 25,
       "abilities": [
         "defend",
-        "cure",
         "inspire",
-        "charm",
-        "taunt",
-        "riposte"
+        "cure"
       ],
       "playable": true,
       "weapons": [
@@ -792,9 +832,39 @@
       ],
       "features": [
         {
+          "level": 2,
+          "abilities": [
+            "charm"
+          ]
+        },
+        {
+          "level": 3,
+          "abilities": [
+            "taunt"
+          ]
+        },
+        {
+          "level": 5,
+          "abilities": [
+            "riposte"
+          ]
+        },
+        {
+          "level": 7,
+          "traits": [
+            "slippery"
+          ]
+        },
+        {
           "level": 9,
           "abilities": [
             "major_inspire"
+          ]
+        },
+        {
+          "level": 12,
+          "traits": [
+            "held_mind"
           ]
         }
       ],
@@ -1005,8 +1075,6 @@
       "gold": 30,
       "abilities": [
         "defend",
-        "summon_animal",
-        "set_spear",
         "hunters_mark",
         "ensnare"
       ],
@@ -1035,9 +1103,21 @@
       ],
       "features": [
         {
+          "level": 2,
+          "abilities": [
+            "set_spear"
+          ]
+        },
+        {
           "level": 3,
           "abilities": [
             "hide"
+          ]
+        },
+        {
+          "level": 4,
+          "abilities": [
+            "summon_animal"
           ]
         },
         {
@@ -1128,11 +1208,8 @@
       "gold": 10,
       "abilities": [
         "defend",
-        "roundhouse",
         "flurry_of_blows",
-        "meditate",
-        "dodge",
-        "second_wind"
+        "meditate"
       ],
       "playable": true,
       "skills": [
@@ -1160,9 +1237,27 @@
       ],
       "features": [
         {
+          "level": 2,
+          "abilities": [
+            "dodge"
+          ]
+        },
+        {
           "level": 3,
           "traits": [
             "fleet"
+          ]
+        },
+        {
+          "level": 4,
+          "abilities": [
+            "roundhouse"
+          ]
+        },
+        {
+          "level": 5,
+          "abilities": [
+            "second_wind"
           ]
         },
         {
@@ -1172,7 +1267,7 @@
           ]
         },
         {
-          "level": 11,
+          "level": 10,
           "traits": [
             "diamond_body"
           ]
@@ -1380,12 +1475,42 @@
         "defend"
       ],
       "features": [
-        { "level": 3, "traits": ["fleet"] },
-        { "level": 6, "traits": ["held_mind"] },
-        { "level": 9, "traits": ["slippery"] },
-        { "level": 12, "traits": ["veteran"] },
-        { "level": 15, "traits": ["unbroken"] },
-        { "level": 18, "traits": ["weapon_master"] }
+        {
+          "level": 3,
+          "traits": [
+            "fleet"
+          ]
+        },
+        {
+          "level": 6,
+          "traits": [
+            "held_mind"
+          ]
+        },
+        {
+          "level": 9,
+          "traits": [
+            "slippery"
+          ]
+        },
+        {
+          "level": 12,
+          "traits": [
+            "veteran"
+          ]
+        },
+        {
+          "level": 15,
+          "traits": [
+            "unbroken"
+          ]
+        },
+        {
+          "level": 18,
+          "traits": [
+            "weapon_master"
+          ]
+        }
       ],
       "playable": true,
       "adventuring": false,
@@ -1458,12 +1583,42 @@
         "defend"
       ],
       "features": [
-        { "level": 3, "abilities": ["feint"] },
-        { "level": 6, "abilities": ["guard"] },
-        { "level": 9, "traits": ["held_mind"] },
-        { "level": 12, "traits": ["veteran"] },
-        { "level": 15, "traits": ["weapon_master"] },
-        { "level": 18, "traits": ["unbroken"] }
+        {
+          "level": 3,
+          "abilities": [
+            "feint"
+          ]
+        },
+        {
+          "level": 6,
+          "abilities": [
+            "guard"
+          ]
+        },
+        {
+          "level": 9,
+          "traits": [
+            "held_mind"
+          ]
+        },
+        {
+          "level": 12,
+          "traits": [
+            "veteran"
+          ]
+        },
+        {
+          "level": 15,
+          "traits": [
+            "weapon_master"
+          ]
+        },
+        {
+          "level": 18,
+          "traits": [
+            "unbroken"
+          ]
+        }
       ],
       "playable": true,
       "adventuring": false,

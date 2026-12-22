@@ -1,0 +1,15 @@
+import { Canon } from './canon';
+import type { Condition } from '../rules/catalog-schema';
+
+// What is wrong with a condition as its author wrote it (CanonValidation): a lifetime, a kind of harm, an armour or an
+// ability it names that there is none of.
+export class ConditionValidation {
+  static of(c: Condition): string[] {
+    const armours = Object.values(Canon.items).map(i => i.armor?.type);
+    return [['persistent', 'encounter'].includes(c.lifetime) ? '' : `unknown lifetime ${c.lifetime}`,
+      !c.trigger || Canon.rules.damageTypes.includes(c.trigger) ? '' : `unknown trigger ${c.trigger}`,
+      !c.turnedBy || (c.trigger && armours.includes(c.turnedBy)) ? ''
+        : `turned by ${c.turnedBy}: no trigger to turn, or no armour of the kind`,
+      !c.compel || Canon.abilities[c.compel] ? '' : `compels unknown ability ${c.compel}`].filter(Boolean);
+  }
+}

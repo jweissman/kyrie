@@ -50,7 +50,7 @@ export class Effects {
   static modifiers(fighter: Fighter): Modifiers { return GatheredModifiers.of(fighter); }
   static hooks(fighter: Fighter, key: HookKey): Effect[] {
     return [...[...new Set(fighter.statuses.map(s => s.id))].flatMap(id => Effects.status(id).hooks?.[key] ?? []),
-      ...fighter.equipment?.hooks?.[key] ?? []];
+      ...fighter.equipment?.hooks?.[key] ?? [], ...key === 'onCombatStart' ? Perks.triggers(fighter.traits, key) : []];
   }
   // Orsino's effectiveStats: scores with attribute modifiers added.
   static scores(fighter: Fighter): Record<Attribute, number> {
@@ -227,7 +227,8 @@ export class Effects {
     // until the next fight ends (A Winter in Carth's friction 4: a bard who knelt a night on the Steps froze, died).
     for (const [id, status] of (wounded ? HarmTriggers.of(type) : [])
       // Only a blow that wounds (Orsino's damage of the kind): a bite for nothing had left its target bleeding (R9-06).
-      .filter(([id, c]) => !context.applies?.has(id) && !(context.field && c.lifetime === 'encounter'))) {
+      .filter(([id, c]) => !context.applies?.has(id) && !(c.turnedBy && target.equipment?.armor?.type === c.turnedBy)
+        && !(context.field && c.lifetime === 'encounter'))) {
       if (target.hp === 0) { continue; }
       const saved = Effects.save(target, status.saveKind ?? 'magic', RuleConstants.combat.triggerSave, context);
       const roll = context.events.at(-1);

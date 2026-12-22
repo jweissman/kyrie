@@ -1818,6 +1818,12 @@ The owner's thoughts of 28 December, and the calls taken on them. The sheet's gr
 
 Source: asks/2026-12-28-sheet-encyclopedia-loops.md. Capability: I-play/sheet-kinds.feature. Rows: OR-10495, OR-10496, OR-10497, OR-10498, OR-10499.
 
+### DR-365 · Techniques along the levels; what armour turns; a loop of five · 2026-12-28 · active
+
+The lead's calls, each of which can be taken back. No calling begins with more than four techniques beside its guard; the rest come one or two a level. Orsino's figures gave way where the duels showed one choice always best: a charge is a blow that can miss, Second Wind is had once until a rest, a sweep and a gust cost one turn and not three, backstab grows with the thief as the SRD's sneak attack does, and a thief opens a fight hidden, as the SRD's rogue strikes the flat-footed. Each kind of armour turns the wound of one kind of weapon (metal a point, leather a bludgeon, cloth has no armour to shred), which is Kyrie's own and not the SRD's. The game's own fighters now take a condition that one of their techniques waits for. The trade is that every fight, forecast and kept walk moves a little; what it buys is that a player choosing a path, a weapon or a staff is choosing among real answers. The measure is loops among paths, not an even share for each calling: a warrior is still the best in a plain duel.
+
+Source: asks/2026-12-28-sheet-encyclopedia-loops.md. Capability: I-play/fights.feature. Rows: OR-10497, OR-10498, OR-10499, OR-10520.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

@@ -831,12 +831,25 @@ Feature: Fights that cost
 
   @OR-10499 @P2 @requirement
   Scenario: Who beats whom goes round, by calling first
-    Wanted: Loops of advantage as in rock, paper, scissors: three callings, then five; then weapons, armour, abilities,
-      things of power and ancestries | the owner, 28 December (asks/2026-12-28-sheet-encyclopedia-loops.md)
-    Status: open (28 Dec). Read by scripts/balance/duels.ts, sixty duels a pair, both sides by the game's own tactics, at
-      levels 1, 3, 6 and 10: no loop of three, four or five at any (a link counted at 55 in a hundred). The callings are
-      a ladder: warrior (wins 89 to 94 in a hundred), cleric (80 to 86), ranger (61 to 67), then the rest. Of "cleric
-      beats thief beats fighter beats cleric", the first holds (82 to 97) and the last (61 to 68); thief beats fighter
-      0 to 10. The nearest five: warrior, cleric, thief, mage, and round to warrior, which lacks thief over mage (33 to
-      43) and mage over warrior (3 to 18). First lever: the warrior's ten beginning techniques (OR-10497)
+    Wanted: Loops of advantage as in rock, paper, scissors, ideally of five | the owner, 28 December
+      (asks/2026-12-28-sheet-encyclopedia-loops.md)
+    Spec: test/small/duel-loops.test.ts
+    In: a loop of five paths at the sixth level
+    Test: brave beats enchanter more often than not
+    Status: closed (28 Dec): a loop of five at the sixth level, by a calling and its path: a brave warrior beats an
+      enchanter, who beats a cleric of the ocean, who beats a tough warrior, who beats a cleric of darkness, who beats
+      the brave warrior, the weakest link at 68 in a hundred (scripts/balance/duels.ts --of=paths, 40 duels a pair). At
+      the first level three loops of five hold at 55. By calling alone there is still a ladder, warrior first: a
+      warrior's charge could not miss and Second Wind came back every three turns, both mended; a thief never used
+      what it knew. The rest is OR-10520
+    When: M22-beta, Game
+
+  @OR-10520 @P2 @requirement
+  Scenario: Advantage goes round among weapons, armour and peoples, and at the third level
+    Wanted: Loops of three and of five among things borne and peoples too, as among the paths | the owner, 28 December
+      (asks/2026-12-28-sheet-encyclopedia-loops.md)
+    Status: open (28 Dec). Each kind of armour turns the wound of one kind of weapon now (metal a point's bleeding,
+      leather a bludgeon's stunning, cloth has nothing to shred), and a bludgeon stuns for one turn, not three; so a
+      quarterstaff no longer beats a greatsword three times in four, but armour's class still settles most duels, and
+      no loop holds at 55 (--of=arms, 60 duels a pair at levels 1, 4 and 8). At the third level no loop of paths holds
     When: M22-beta, Game

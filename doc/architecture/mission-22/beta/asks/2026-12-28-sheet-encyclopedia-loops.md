@@ -13,7 +13,7 @@ Verbatim (the message ended where it is cut here):
 |---|---|---|
 | The attributes as a little story, tagged by sentiment | Built | OR-10495, closed |
 | Popups show the effects; story first, then effects, everywhere; Staff of Power under magic items | Built | OR-10496, closed |
-| Feats spread over the levels, clusters made a trail | Open, next | OR-10497 |
-| Strong items as inspiration; new staves that rival the Staff of Power | Open | OR-10498 |
-| Loops of advantage, ideally of five | Read (none yet); open | OR-10499 |
+| Feats spread over the levels, clusters made a trail | Built | OR-10497, closed |
+| Strong items as inspiration; new staves that rival the Staff of Power | Built: three, and the Staff of Power itself mended | OR-10498, closed |
+| Loops of advantage, ideally of five | A loop of five by calling and path; among things borne, open | OR-10499, closed; OR-10520 |
 | "In" | The message ends there; nothing taken from it | |

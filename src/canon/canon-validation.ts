@@ -10,7 +10,7 @@ import consumablePaintings from '../../data/paintings/consumables.json';
 import pcPaintings from '../../data/paintings/pcs.json';
 import geology from '../../data/catalog/geology.json';
 import weather from '../../data/generation/tables/weather.json';
-import { Canon } from './canon'; import { CastingLevel } from '../rules/casting-level';
+import { Canon } from './canon'; import { ConditionValidation } from './condition-validation'; import { CastingLevel } from '../rules/casting-level';
 import type { Modifiers, Species } from '../rules/catalog-schema';
 import { Amounts } from '../rules/amounts';
 import { StatExpressions } from '../rules/stat-expressions';
@@ -208,11 +208,11 @@ export class CanonValidation {
       for (const e of effects.filter(e => e.target !== 'enemy')) { this.fail(where, `a rider on ${weapon} lands on ${e.target}`); }
     }
   }
-  // A calling's features come at distinct levels from 2 to 20, in order, with executable techniques and calling traits.
+  // A calling's features come at distinct levels from 2 to 20, in order, with techniques or spells and calling traits.
   private features(where: string, features: { level: number; abilities?: string[]; traits?: string[] }[]) {
     features.forEach((f, i) => {
       if (f.level < 2 || f.level > 20 || (i && f.level <= features[i - 1]!.level)) { this.fail(where, `feature at level ${f.level}`); }
-      (f.abilities ?? []).forEach(a => this.ability(where, a, ['technique']));
+      (f.abilities ?? []).forEach(a => this.ability(where, a, ['technique', 'spell']));
       for (const a of (f.abilities ?? []).filter(a => Canon.abilities[a] && !CanonRuntime.playable(a))) {
         this.fail(where, `${a} cannot be played`);
       }
@@ -286,9 +286,7 @@ export class CanonValidation {
   }
   private conditions() {
     for (const [id, c] of Object.entries(Canon.conditions)) {
-      if (!['persistent', 'encounter'].includes(c.lifetime)) { this.fail(`condition ${id}`, `unknown lifetime ${c.lifetime}`); }
-      if (c.trigger && !Canon.rules.damageTypes.includes(c.trigger)) { this.fail(`condition ${id}`, `unknown trigger ${c.trigger}`); }
-      if (c.compel && !Canon.abilities[c.compel]) { this.fail(`condition ${id}`, `compels unknown ability ${c.compel}`); }
+      for (const problem of ConditionValidation.of(c)) { this.fail(`condition ${id}`, problem); }
       this.modifiers(`condition ${id}`, { ...c.perAmount, ...c.modifiers });
       for (const k of ModifierSet.uncounted(c.perAmount)) { this.fail(`condition ${id}`, `perAmount cannot count ${k}`); }
     }

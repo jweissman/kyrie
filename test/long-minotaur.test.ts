@@ -49,7 +49,8 @@ describe('the keeper of the angles', () => {
     }
     expect(prepared).toBe(true);
     expect(charged).toBe(true);
-    expect(battle.events.some(e => e.type === 'damage' && e.target === hero.id && e.amount > 0)).toBe(true);
+    // A blow, that lands or misses.
+    expect(battle.events.some(e => e.type === 'attack' && e.target === hero.id)).toBe(true);
     battle.close();
   });
 

@@ -1,5 +1,6 @@
 import { Battle } from '../../src/battle';
 import { Callings } from '../../src/ports/callings';
+import { Canon } from '../../src/canon/canon';
 import { Content } from '../../src/content';
 import { CreatureStore } from '../../src/creature-store';
 import { ItemCatalog } from '../../src/item-catalog';
@@ -10,7 +11,8 @@ import type { Creature } from '../../src/creature';
 // asks/2026-12-28-sheet-encyclopedia-loops.md). Every pair of contenders fights the same seeds, each side of the field
 // half the time, both by the game's own tactics; a draw is half a win. A loop is contenders each of whom beats the next
 // more often than not, the last the first; its strength is its weakest link.
-//   bun scripts/balance/duels.ts [--level=3] [--fights=24] [--least=0.55]
+//   bun scripts/balance/duels.ts [--of=callings] [--as=warrior] [--only=a,b] [--level=3] [--fights=24]
+//     [--least=0.55]
 export interface Contender { id: string; asked: Parameters<Content['createCreature']>[2] }
 export interface Loop { who: string[]; links: number[] }
 export type Won = Map<string, Map<string, number>>;
@@ -19,6 +21,31 @@ export class Duels {
   static callings(level: number): Contender[] {
     return Object.entries(Callings.table()).filter(([, c]) => c.playable)
       .map(([classId]) => ({ id: classId, asked: { raceId: 'human', classId, level } }));
+  }
+  private static items(category: string) {
+    return Object.entries(Canon.items).filter(([, i]) => i.category === category);
+  }
+  // What may be set against itself, one difference at a time: the callings; their paths (a mage's school, a cleric's
+  // domain); and, borne by one calling (as), the weapons, the armours, the two together (arms), the peoples and the
+  // things worn or carried.
+  static contenders(of: string, level: number, as: string): Contender[] {
+    const base = { raceId: 'human', classId: as, level };
+    switch (of) {
+      case 'callings': return this.callings(level);
+      case 'paths': return this.callings(level).flatMap(c => {
+        const paths = Callings.table()[c.id]!.specializations ?? [];
+        return paths.length ? paths.map(id => ({ id, asked: { ...c.asked, traits: [id] } })) : [c];
+      });
+      case 'weapons': return this.items('weapon').map(([weapon]) => ({ id: weapon, asked: { ...base, weapon } }));
+      case 'armours': return this.items('armor').map(([armor]) => ({ id: armor, asked: { ...base, armor } }));
+      // A weapon of each kind of wound, in each kind of armour that turns one (Condition.turnedBy).
+      case 'arms': return ['heavy_mace', 'rapier', 'longsword'].flatMap(weapon => ['chainmail', 'studded', 'cloth']
+        .map(armor => ({ id: `${weapon} in ${armor}`, asked: { ...base, weapon, armor } })));
+      case 'peoples': return Object.entries(Canon.ancestries).filter(([, a]) => a.classes.includes(as))
+        .map(([raceId]) => ({ id: raceId, asked: { ...base, raceId } }));
+      case 'things': return this.items('equipment').map(([id]) => ({ id, asked: { ...base, gear: [id] } }));
+      default: throw new Error(`No contenders called ${of}: callings, paths, weapons, armours, arms, peoples or things`);
+    }
   }
   // One fight: 1 where the first wins, 0 where the second does, a half where neither has by the turns' end.
   static fought(a: Contender, b: Contender, seed: string, swapped: boolean): number {
@@ -75,6 +102,7 @@ export class Duels {
 
 if (import.meta.main) {
   const said = Object.fromEntries(process.argv.slice(2).map(a => a.replace(/^--/, '').split('=')));
-  const all = Duels.callings(Number(said.level ?? 3));
+  const all = Duels.contenders(said.of ?? 'callings', Number(said.level ?? 3), said.as ?? 'warrior')
+    .filter(c => !said.only || said.only.split(',').includes(c.id));
   console.log(Duels.report(all, Number(said.fights ?? 24), Number(said.least ?? 0.55)));
 }

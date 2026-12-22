@@ -1,6 +1,73 @@
 {
   "about": "Abilities: what a creature can choose to do. Orsino skills and spells are generated into data/catalog/orsino/abilities.json; this file holds Kyr's own abilities and adaptations. kind is technique, spell (with tradition, level and school or domain; a spell spends one slot) or natural. effect is written in the Kyr effect language; effects is the typed form.",
   "abilities": {
+    "shadow_mote": {
+      "name": "Shadow Mote",
+      "kind": "spell",
+      "description": "Hurl a mote of shadow at an enemy, cold and wasting.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "1d2"}, "damageType": "necrotic", "target": "enemy"},
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "1d2"}, "damageType": "cold", "target": "enemy"}
+      ],
+      "cost": 1,
+      "spell": {"tradition": "divine", "level": 0, "domain": "darkness"},
+      "source": {"orsino": "divineSpell:shadow_mote", "fidelity": "adapted", "notes": "Orsino's three dice, sure to land, were more than any blow of a first-level cleric's; the SRD's cantrips do 1d3 (28 December, OR-10499)."}
+    },
+    "gust": {
+      "name": "Gust",
+      "kind": "spell",
+      "description": "Raise a gust of wind that beats at an enemy and may take them off their feet.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "1d4"}, "damageType": "bludgeoning", "target": "enemy", "onResist": "half"},
+        {"kind": "apply", "status": "prone", "duration": 1, "target": "enemy", "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "12 + #level + #bonusSpellDC"}}}
+      ],
+      "cost": 1,
+      "spell": {"tradition": "divine", "level": 0, "domain": "storm"},
+      "resist": {"kind": "magic", "difficulty": "15 + #bonusSpellDC"},
+      "source": {"orsino": "divineSpell:gust", "fidelity": "adapted", "notes": "Orsino's grew by two points a level and laid whoever failed down for three turns, at no slot's cost; the SRD's gust of wind does no harm and knocks down for as long as it takes to rise (28 December, OR-10499)."}
+    },
+    "charge": {
+      "name": "Charge",
+      "kind": "technique",
+      "description": "Run at an enemy with all your weight behind the blow. What makes you hard to stop makes you sure to hit; but a blow it is, and it can miss.",
+      "effects": [
+        {"kind": "attack", "target": "enemy"},
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "1d8 + #level"}, "damageType": "bludgeoning", "target": "enemy"}
+      ],
+      "requires": {"status": "preparing_to_charge"},
+      "source": {"orsino": "ability:charge", "srd35": "combat:charge", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Orsino's 3d8+1 and the level never missed; the SRD's charge is a blow at +2 to hit, which readying it gives (28 December, OR-10499)."}
+    },
+    "second_wind": {
+      "name": "Second Wind",
+      "kind": "technique",
+      "description": "Draw on what you have left. It is had once, until you have rested.",
+      "effects": [{"kind": "heal", "amount": {"kind": "deem", "expression": "1d10 + #level"}, "target": "self"}],
+      "uses": 1, "recharges": "rest",
+      "source": {"orsino": "ability:second_wind", "fidelity": "adapted", "notes": "Orsino's was ready again after three turns, which undid a third of all a warrior was dealt (28 December, OR-10499)."}
+    },
+    "sweep": {
+      "name": "Sweeping Strike",
+      "kind": "technique",
+      "description": "Swing low at an enemy's legs. If they do not keep their feet, they lose their next turn getting up.",
+      "effects": [
+        {"kind": "attack", "target": "enemy"},
+        {"kind": "apply", "status": "prone", "duration": 1, "target": "enemy",
+          "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "15 + #level + #bonusSpellDC"}}}
+      ],
+      "source": {"orsino": "ability:sweep", "fidelity": "adapted", "notes": "Orsino's three turns down, ready again after three, held a foe who failed until they fell; the SRD's trip costs whoever is tripped the turn they rise in (28 December, OR-10499)."}
+    },
+    "backstab": {
+      "name": "Backstab",
+      "kind": "technique",
+      "description": "Strike from hiding at an enemy who has lost sight of you: a die more harm at the first level, and another every two levels.",
+      "effects": [
+        {"kind": "remove", "status": "", "pattern": "Hidden", "target": "self"},
+        {"kind": "attack", "target": "enemy"},
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "roll(ceil(#level / 2), 6)"}, "damageType": "piercing", "target": "enemy"}
+      ],
+      "requires": {"status": "hidden"},
+      "source": {"orsino": "ability:backstab", "srd35": "class-feature:sneak-attack", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Orsino's one die at every level; the SRD's sneak attack is 1d6 at the first rogue level and 1d6 more every two (28 December, OR-10499)."}
+    },
     "cure_minor": {
       "name": "Cure Minor Wounds",
       "kind": "spell",

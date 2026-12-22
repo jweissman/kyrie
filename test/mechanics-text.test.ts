@@ -34,7 +34,8 @@ describe('ability text comes from the typed mechanics', () => {
   // could be nothing but the charge, so the company found itself unable to guard or flee.
   it('says what a condition binds its holder to, as well as what it gives', () => {
     expect(MechanicsText.condition('preparing_to_charge'))
-      .toBe('Preparing to Charge: +2 to hit, +2 damage; and the next turn can only be Charge, nothing else.');
+      .toBe('Preparing to Charge: +2 to hit, +2 damage; and the next turn can only be Charge, nothing else; '
+        + 'and after an attack, it ends.');
     expect(MechanicsText.condition('taunted')).toBe('Taunted: whoever has it can strike at nobody but whoever gave it.');
   });
   // What a condition does that no figure said: the M16 sheet gave "Inspired: +2 to hit" without its hit points,

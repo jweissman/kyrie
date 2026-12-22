@@ -11,7 +11,7 @@ import type { Fighter } from '../../src/model';
 // had gone with the blow unsaid, and Backstab stood refused "only while hidden" under a note that the company was still
 // hidden.
 const fight = (seed: string) => {
-  const made = new Content(seed).createCreature(ItemCatalog.canon, 'Sable', { raceId: 'human', classId: 'thief', level: 3 });
+  const made = new Content(seed).createCreature(ItemCatalog.canon, 'Sable', { raceId: 'human', classId: 'thief', level: 4 });
   const sable: Fighter = { ...CombatProjection.fighter(ItemCatalog.canon, made, 'fighters'), id: 'sable', name: 'Sable' };
   const wolf = { ...new Content(seed).creature('wolf', 'wolf', 'goblins'), hp: 90, maxHp: 90 };
   return new Battle({ id: 'f', combatants: [sable, wolf], abilities: Content.abilities }, seed);

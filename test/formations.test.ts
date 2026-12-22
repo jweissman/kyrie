@@ -142,7 +142,8 @@ describe('perks at a level and on a kill', () => {
 describe('preparation', () => {
   it('keeps Charge out of reach until a warrior has prepared it, and then it is the only thing to do', () => {
     const content = new Content('charge');
-    const warrior = content.character('warrior', 'w', 'fighters'), wolf = content.creature('wolf', 'g', 'goblins');
+    const warrior = CombatProjection.fighter(ItemCatalog.canon, content.createCreature(ItemCatalog.canon, 'w',
+      { raceId: 'human', classId: 'warrior', level: 6 }), 'fighters'), wolf = content.creature('wolf', 'g', 'goblins');
     const battle = new Battle({ id: 'charge', combatants: [warrior, wolf], abilities: Content.abilities }, 'charge');
     const usable = (f: typeof warrior) => battle.usable(f).map(a => a.id);
     expect(usable(warrior)).toContain('prepare_charge');

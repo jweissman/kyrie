@@ -60,8 +60,8 @@ export class MechanicsText {
     const costs = [elsewhere.kind ? '' : level ? `Takes ${level === 8 ? 'an' : 'a'} ${Spellcasting.ordinal(level)}-level slot.`
       : ability.spell ? `${/^[aeiou]/.test(ability.spell.tradition) ? 'An' : 'A'} ${ability.spell.tradition} cantrip, cast at will.`
         : ability.cost ? `Costs ${MechanicsText.points(ability.cost)}.` : '',
-    ability.cooldown && !elsewhere.again ? `${this.capitalize(this.again(ability.cooldown))}.` : '',
-    ability.uses ? `${ability.uses === 1 ? 'Once' : ability.uses === 2 ? 'Twice' : `${ability.uses} times`} a day, until a night's rest.` : '']
+    this.waits(ability) && !elsewhere.again ? `${this.capitalize(this.waits(ability))}.` : '',
+    ability.uses && !this.rested(ability) ? `${this.capitalize(this.times(ability.uses))} a day, until a night's rest.` : '']
       .filter(Boolean);
     const details = [...new Set(ability.effects.flatMap(e => e.kind === 'apply' ? [e.status]
       : this.triggered(e).map(([id]) => id)))].filter(id => !told?.link(id)).map(id => this.condition(id, actor))
@@ -81,6 +81,16 @@ export class MechanicsText {
     cone: 'everyone between you and where it is aimed, friend or foe',
     line: 'the one it is aimed at, and the first in each place its line crosses before and beyond, friend or foe',
   };
+  private static times(uses: number): string { return uses === 1 ? 'once' : uses === 2 ? 'twice' : `${uses} times`; }
+  // Whether what is spent of it comes back with any rest, as its author says (Second Wind).
+  private static rested(ability: ArenaAbility): boolean {
+    return !!ability.uses && Abilities.of(ability.id)?.recharges === 'rest';
+  }
+  // How long before it can be done again: its turns, or a rest where it is spent.
+  private static waits(ability: ArenaAbility): string {
+    if (this.rested(ability)) { return `${this.times(ability.uses!)}, until a rest`; }
+    return ability.cooldown ? this.again(ability.cooldown) : '';
+  }
   static again(cooldown: number): string { return `again after ${cooldown === 1 ? 'a turn' : `${cooldown} turns`}`; }
   // What an ability does besides the blow its card's odds tell, in a few words for the fight card: "it is prone for
   // 3 turns · again after 3 turns", "heal yourself for 1d10 + 1 (2–11) · again after 3 turns". The cards had said
@@ -89,7 +99,7 @@ export class MechanicsText {
     const struck = ability.effects.some(e => e.kind === 'attack');
     const parts = ability.effects.filter(e => e.kind !== 'attack' || e.spillover).map(e => e.kind === 'attack'
       ? 'a killing blow carries on to another' : this.effect(e, actor, struck && e.target === 'enemy' ? 'it' : false));
-    return [...parts, ability.cooldown ? this.again(ability.cooldown) : ''].filter(Boolean).join(' · ');
+    return [...parts, this.waits(ability)].filter(Boolean).join(' · ');
   }
   // What using an ability spends, in a few words: "1st-level slot", "cantrip", "2 power points", or nothing.
   static price(ability: ArenaAbility): string {
@@ -178,7 +188,8 @@ export class MechanicsText {
   }
   // How a condition a damage type sets off is warded off (Orsino's status triggers: one save, against 15).
   static setOff(id: string): string {
-    return `${this.an(this.quality(Content.statuses[id]?.saveKind ?? 'magic'))} save against 15 avoids it`;
+    const { saveKind = 'magic', turnedBy } = Content.statuses[id] ?? {};
+    return `${this.an(this.quality(saveKind))} save against 15 avoids it${turnedBy ? `; ${turnedBy} armour turns it` : ''}`;
   }
   // A condition by name, or by its link where a book holds its entry.
   private static named(id: string, told?: Told): string { return told?.link(id) ?? this.conditionName(id); }

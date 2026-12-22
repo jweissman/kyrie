@@ -44,6 +44,7 @@ export class PerkText {
     for (const c of t.onOffensiveCasting ?? []) {
       out.push(`each spell cast against enemies also does ${c.amount} ${c.damageType} damage to all of them`);
     }
+    for (const line of MechanicsText.hooks({ onCombatStart: t.onCombatStart ?? [] }, 'them')) { out.push(line); }
     return out;
   }
 }

@@ -16,7 +16,7 @@ class Rested {
   static readonly ability = (id: string) => Content.abilities.find(a => a.id === id)!;
   static fight(seed: string) {
     const content = new Content(seed);
-    const hero = content.createCreature(ItemCatalog.canon, 'hero', { raceId: 'human', classId: 'warrior' });
+    const hero = content.createCreature(ItemCatalog.canon, 'hero', { raceId: 'human', classId: 'warrior', level: 4 });
     const foe = content.createCreature(ItemCatalog.canon, 'foe', { raceId: 'human', classId: 'warrior' });
     const store = new CreatureStore(ItemCatalog.canon, [hero, foe]);
     return Battle.encounter(store, [{ creatureId: 'hero', team: 'fighters' }, { creatureId: 'foe', team: 'goblins' }],
@@ -47,12 +47,12 @@ describe('a technique rests after use as Orsino rests it', () => {
   it('is not offered again until its rest is over', () => {
     const battle = Rested.fight('rested');
     Rested.toHero(battle);
-    battle.step({ actor: 'hero', ability: 'second_wind', target: 'hero' });
+    battle.step(battle.legalCommands().find(c => c.ability === 'taunt')!);
     const offered: boolean[] = [];
     for (let turn = 0; turn < 4 && !battle.state.outcome; turn++) {
       Rested.toHero(battle);
       if (battle.state.outcome) { break; }
-      offered.push(battle.legalCommands().some(c => c.ability === 'second_wind'));
+      offered.push(battle.legalCommands().some(c => c.ability === 'taunt'));
       battle.step(battle.legalCommands().find(c => c.ability === 'melee')!);
     }
     expect(offered).toEqual([false, false, false, true].slice(0, offered.length));
@@ -60,12 +60,12 @@ describe('a technique rests after use as Orsino rests it', () => {
 });
 
 describe('a technique\'s card says what it does', () => {
-  it('Second Wind its healing, Sweep the fall, Cleave the blow carried on, each when it can be used again', () => {
+  it('Second Wind its healing, Sweep the fall, Cleave the blow carried on, each when it can be used again (Second Wind after a rest: OR-10499)', () => {
     const battle = Rested.fight('cards');
     Rested.toHero(battle);
     expect(Rested.card(battle, 'second_wind')?.note)
-      .toMatch(/^heal yourself for 1d10 \+ 1 \(2–11\) · again after 3 turns$/);
-    expect(Rested.card(battle, 'sweep')?.note).toMatch(/prone for 3 turns.* · again after 3 turns$/);
+      .toMatch(/^heal yourself for 1d10 \+ 4 \(5–14\) · once, until a rest$/);
+    expect(Rested.card(battle, 'sweep')?.note).toMatch(/prone for a turn.* · again after 3 turns$/);
     expect(Rested.card(battle, 'cleave')?.note).toMatch(/a killing blow carries on to another · again after 3 turns$/);
     // A plain blow is told by its odds alone; running by its odds, and that it ends the fight for all.
     expect(Rested.card(battle, 'melee')?.note).toMatch(/^\d in \d+$|^almost (always|never)$/);

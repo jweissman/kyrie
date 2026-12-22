@@ -15,7 +15,7 @@ const fields = {
     'attacks', 'strikes', 'growth', 'riders', 'damage', 'armorBonus', 'saves', 'attackBonus', 'hide'],
   ability: ['name', 'kind', 'description', 'effect', 'effects', 'cost', 'recharge', 'windup', 'spell', 'level',
     'resist', 'requires', 'uses', 'area', 'unsupported', 'source', 'recharges', 'world'],
-  condition: ['name', 'description', 'lifetime', 'modifiers', 'hooks', 'trigger', 'duration', 'saveKind', 'law',
+  condition: ['name', 'description', 'lifetime', 'modifiers', 'hooks', 'trigger', 'turnedBy', 'duration', 'saveKind', 'law',
     'compel', 'forceTarget', 'guard', 'drains', 'stacking', 'omits', 'unsupported', 'source', 'grants', 'begins',
     'ends', 'unheld', 'perAmount'],
   trait: ['name', 'category', 'description', 'modifiers', 'requires', 'perks', 'excludes', 'spellAccess', 'grants',

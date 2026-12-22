@@ -35,7 +35,7 @@ describe('progression to twentieth level', () => {
   it('brings every calling something in kind at least every three levels', () => {
     expect(Progression.problems()).toEqual([]);
     const warrior = Progression.levels('warrior').filter(l => l.gains.length).map(l => l.level);
-    expect(warrior).toEqual([3, 5, 7, 9, 10, 13, 17]);
+    expect(warrior).toEqual([2, 3, 4, 5, 6, 7, 9, 10, 13, 17]);
     expect(Progression.levels('mage').at(16)!.gains).toEqual(['level 9 spells']);
   });
   it('gives a caster of seventeenth level ninth-level slots, and never offers a spell it has no slot for', () => {
@@ -66,7 +66,7 @@ describe('progression to twentieth level', () => {
     next.state.experience = Advancement.threshold(13);
     const events = Advancement.train(next, 'seed');
     expect(events.filter(e => e.type === 'learn').map(e => 'detail' in e && e.detail))
-      .toEqual(['Dig In', 'Rapid Strike', 'Weapon master', 'Veteran']);
+      .toEqual(['Set Spear', 'Dig In', 'Sweeping Strike', 'Steel Yourself', 'Prepare Charge', 'Charge', 'Rapid Strike', 'Weapon master', 'Veteran']);
     lease.commit([next], { advancement: true });
     lease.release();
     expect(store.get('bran').traits).toContain('veteran');

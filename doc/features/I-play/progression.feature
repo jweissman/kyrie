@@ -102,5 +102,10 @@ Feature: Levels and growth
       mystic. Accepted where no playable calling begins with more than four beside its guard, and none goes more than
       three levels without something new to the twelfth | the owner, 28 December
       (asks/2026-12-28-sheet-encyclopedia-loops.md)
-    Status: open (28 Dec)
+    Spec: test/small/duel-loops.test.ts
+    In: a calling's trail
+    Test: begins with no more than four techniques beside its guard, and gains something at least every three levels
+    Status: closed (28 Dec): a warrior begins with four (Guard, Taunt, Cleave, Second Wind) and comes to Sweep at the
+      fourth level and the charge at the sixth; a thief opens every fight hidden from the second; a bard begins with
+      Inspire and Cure, and comes to Charm at the second, Taunt at the third, Riposte at the fifth
     When: M22-beta, Game

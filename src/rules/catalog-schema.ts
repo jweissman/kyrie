@@ -29,6 +29,10 @@ export interface Condition {
   name: string; description: string; lifetime: 'persistent' | 'encounter'; modifiers: Modifiers; hooks?: Hooks;
   // Orsino's trigger: non-lethal damage of this kind makes the target save (DC 15) or gain the condition.
   trigger?: string;
+  // The armour that turns it from its wearer, by what it is made of (metal turns a point, padding a bludgeon's shock):
+  // a blow of the kind that sets it off still wounds, and never sets it off there. So each kind of weapon meets one
+  // kind of armour it does no more to than harm (OR-10499: Duels).
+  turnedBy?: string;
   // The duration a triggered condition lasts (Orsino's status-level duration; abilities name their own).
   duration?: number;
   // The save category a debuff applying this condition uses when the ability names none.
@@ -61,6 +65,8 @@ export interface Triggers {
   onKill?: { gold?: string; experience?: string; status?: string }[];
   onLevelUp?: { maxHp: number }[];
   onOffensiveCasting?: { amount: string; damageType: string }[];
+  // What the holder does as a fight begins, as a thing worn may (Hooks.onCombatStart).
+  onCombatStart?: Effect[];
 }
 // Standing bonuses a perk gives outside the modifier vocabulary: longer statuses the holder applies, more gold from
 // every source, extra finds when searching, more damage from one ability, sharper searching, and the hours longer a
