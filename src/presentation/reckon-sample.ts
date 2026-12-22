@@ -30,6 +30,18 @@ export class ReckonSample {
     const n = played.length, won = played.filter(t => t.won).length;
     return this.bound(won, n, 1) < line ? true : this.bound(won, n, -1) >= line ? false : undefined;
   }
+  // Whether a fight asks before it is begun: it could be lost (the odds under the line) or end the one who plays (they
+  // fall in one in ten or more), by as few fights as settle it: yes at the first of the two that the bounds put past
+  // doubt, no once both are; undefined until then, and at the most by what the fights played say, as the whole
+  // reckoning's words do. Where a reckoning is settled (settled), this is settled too, at its count or before.
+  static asks(played: readonly { won: boolean; lead: boolean }[], line: number, mortality = this.mortality):
+    boolean | undefined {
+    const n = played.length, fell = played.filter(t => t.lead).length, lost = this.side(played, line);
+    if (lost || this.bound(fell, n, -1) >= mortality) { return true; }
+    if (lost === false && this.bound(fell, n, 1) < mortality) { return false; }
+    return n < this.most ? undefined
+      : played.filter(t => t.won).length < line * n || this.mortal(played, mortality);
+  }
   // Whether the one who plays fell in one fight in ten or more of those played (or the bar given: an assault's).
   static mortal(played: readonly { lead: boolean }[], mortality = this.mortality): boolean {
     return played.filter(t => t.lead).length >= mortality * played.length;

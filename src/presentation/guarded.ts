@@ -52,13 +52,13 @@ export class Guarded {
   // to (Glance.onward). From the barrow's forecourt the way back in had led toward the south recess, whose robbers'
   // captain held it at the cross-chamber, and from there the way out led back to the forecourt (OR-2430).
   static dreaded(campaign: CampaignView, place: string): boolean {
-    return Guarded.bands(campaign, place).some(g => Guarded.asks(DangerSense.there(campaign, g)));
+    return Guarded.bands(campaign, place).some(g => DangerSense.asks(campaign, g));
   }
   // As dreaded, of those there who would fall on the company: not a band that lets it be (tolerates it: the hobs
   // parleyed with at the hold's mouth, whose cavern is the way on to the bell and the captives).
   static hostile(campaign: CampaignView, place: string): boolean {
     return Guarded.bands(campaign, place).some(g => !Knowing.tolerates(campaign, g)
-      && Guarded.asks(DangerSense.there(campaign, g)));
+      && DangerSense.asks(campaign, g));
   }
   // Whether any there would fall on the company, however the fight would go: dwellers not peaceable that do not let
   // it be (the goblins at the adit's crossing, a fight that should be won). What the aim's lead weighs before an act
@@ -70,12 +70,7 @@ export class Guarded {
   // (as hostile; a door's dreaded mark), by id: no room to carry one of the company down into (AimCare.past, OR-10022).
   static dreading(campaign: CampaignView, place: string): string | undefined {
     return Guarded.bands(campaign, place).find(g => !Knowing.tolerates(campaign, g)
-      && Guarded.asks(DangerSense.there(campaign, g)));
-  }
-  // A fight asked before it is begun, as Marks.asks reads one at a way's door: one that could be lost, or end the one
-  // who plays.
-  private static asks(r: { danger: string; mortal?: boolean } | undefined): boolean {
-    return !!r && (DangerSense.grave.has(r.danger as never) || !!r.mortal);
+      && DangerSense.asks(campaign, g));
   }
   // Whether an act of the author's names it, in what it asks or does (as Engaged knows an act that answers a threat),
   // and the company knows what that act asks it to know: the keeper of the vault's rite of the door, read in the book

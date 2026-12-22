@@ -13,31 +13,32 @@ export class Expressions {
   static extend(functions: Record<string, DeemFunc>): void { this.functions = { ...this.functions, ...functions }; }
   // The kernel's functions and those given, as one table (a Deem runtime's stdlib).
   static get stdlib(): Readonly<Record<string, DeemFunc>> { return this.functions; }
-  private runtime: Deem;
-  private readonly base: string;
-  // A stream of draws for each key it is asked under (see keyed), made when first asked.
+  // A stream of draws for each key it is asked under (see keyed), made when first drawn from: a fight turns to a stream
+  // every turn, and most turns' are never drawn from (OR-10391).
   private readonly streams = new Map<string, Deem>();
-  static seed(seed: string): number {
-    let hash = 2166136261;
+  private key = '';
+  // What a seed comes to, or a seed and what is written after it (from: what the first part came to), so that a long
+  // seed is read through once for all its streams.
+  static seed(seed: string, from = 2166136261): number {
+    let hash = from;
     for (const char of seed) { hash = Math.imul(hash ^ char.charCodeAt(0), 16777619); }
     return hash >>> 0;
   }
-  constructor(seed: string) {
-    this.base = seed;
-    this.runtime = new Deem({ seed: Expressions.seed(seed), stdlib: Expressions.functions });
-    this.streams.set('', this.runtime);
-  }
+  private keys?: number;
+  constructor(private readonly base: string) {}
   // Draws from here on from the stream of a key (a fight's round and whose turn it is: Battle), each key its own,
   // seeded by the seed and the key: random draws keyed by stable identity, not one sequential stream (AGENTS.md), so
   // that what one drawer does never moves another's dice (OR-6302). The empty key is the seed's own stream.
-  keyed(key: string): this {
-    let stream = this.streams.get(key);
+  keyed(key: string): this { this.key = key; return this; }
+  private get runtime(): Deem {
+    let stream = this.streams.get(this.key);
     if (!stream) {
-      stream = new Deem({ seed: Expressions.seed(`${this.base}|${key}`), stdlib: Expressions.functions });
-      this.streams.set(key, stream);
+      const seed = this.key ? Expressions.seed(this.key, this.keys ??= Expressions.seed(`${this.base}|`))
+        : Expressions.seed(this.base);
+      stream = new Deem({ seed, stdlib: Expressions.functions });
+      this.streams.set(this.key, stream);
     }
-    this.runtime = stream;
-    return this;
+    return stream;
   }
   integer(expression: string, context: Record<string, number> = {}): number {
     const value = this.runtime.evaluate(CastingLevel.expand(expression), context);

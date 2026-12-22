@@ -18,7 +18,7 @@ export class PlainBlows {
   }
   // The plain blow of whoever acts now, where they strike plainly (none for one who casts: the tactics' turn).
   static turn(battle: Battle, legal: readonly Command[]): Command | undefined {
-    const f = battle.view.combatants.find(c => c.id === battle.view.actor);
+    const view = battle.view, f = view.combatants.find(c => c.id === view.actor);
     return f && PlainBlows.casts(f) ? undefined : PlainBlows.of(legal);
   }
   static casts(f: { maxMana?: number; maxSlots?: number[] }): boolean {
@@ -27,10 +27,11 @@ export class PlainBlows {
   // A fight played out until nothing is left to do: the company's every turn its plain blow (plain), else as the game's
   // tactics choose; the foes each by the blow it has shown it means (Battle.chosen).
   static fight(battle: Battle, company: ReadonlySet<string>, plain?: boolean): void {
-    for (let legal = battle.legalCommands(); legal.length; legal = battle.legalCommands()) {
-      const own = company.has(battle.view.actor);
-      const blow = own && plain ? PlainBlows.turn(battle, legal) : undefined;
-      battle.step(own ? blow ?? Tactics.choose(battle.view, battle.plain(legal)) : battle.chosen());
+    for (let actor = battle.acting; actor; actor = battle.acting) {
+      // A foe's blow is the one it means, most turns: what else it could do is not worked out to strike it.
+      if (!company.has(actor)) { battle.step(battle.chosen()); continue; }
+      const legal = battle.legalCommands(), blow = plain ? PlainBlows.turn(battle, legal) : undefined;
+      battle.step(blow ?? Tactics.choose(battle.view, battle.plain(legal)));
     }
   }
 }

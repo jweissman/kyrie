@@ -1,7 +1,9 @@
-import { describe, expect, it } from 'bun:test';
+import { afterEach, describe, expect, it } from 'bun:test';
 import { PlayTool } from '../src/cli/play-tool';
 import { DangerSense } from '../src/presentation/danger-sense';
 import { EntityIndex } from 'kyr-lang';
+import { GoldRounds } from './support/gold-rounds';
+import { HonestPlayer } from './support/honest-player';
 
 // Whether a fight is beyond the company, by as few fights as settle it (DangerSense.beyond, OR-145 (b)), is what the
 // whole reckoning says of it (grave or deadly): the same fights, keyed alike, stopped only where the rest could not
@@ -18,5 +20,28 @@ describe('a fight beyond the company', () => {
     expect(said.every(([beyond, danger]) => beyond === DangerSense.grave.has(danger as never) || danger === undefined))
       .toBe(true);
     expect(said.some(([beyond]) => beyond)).toBe(true);
+  }, 240000);
+});
+
+// Whether a fight asks before it is begun, by the fewest fights that settle it (DangerSense.asks, OR-10391), held to
+// the whole reckoning of the same band at every asking of a walk that goes down into the barrow (s0's life 13): the
+// robbers, the stair's spirits and the recess's dead, met whole, hurt and with a hand more (test/small/forecast-asks
+// holds the rest). Read in passing: the whole is reckoned beside each answer, and changes nothing it is asked of.
+const asks = DangerSense.asks;
+afterEach(() => { DangerSense.asks = asks; });
+describe('a fight asked of on the way down', () => {
+  it('is said as the whole reckoning says it, band by band', async () => {
+    const said: { band: string; asked: boolean; whole: boolean }[] = [], bands = new Set<string>();
+    DangerSense.asks = (campaign, group) => {
+      const asked = asks.call(DangerSense, campaign, group), r = DangerSense.there(campaign, group);
+      said.push({ band: group, asked, whole: !!r && (DangerSense.grave.has(r.danger) || !!r.mortal) });
+      bands.add(group);
+      return asked;
+    };
+    const { host } = await GoldRounds.begun(13), h = new HonestPlayer(host.played!);
+    for (let n = 0; n < 50 && await h.step(); n++) { /* the page's lead, followed */ }
+    expect(said.filter(s => s.asked !== s.whole)).toEqual([]);
+    expect(bands.size).toBeGreaterThan(3);
+    expect(new Set(said.map(s => s.asked)).size).toBe(2);
   }, 240000);
 });

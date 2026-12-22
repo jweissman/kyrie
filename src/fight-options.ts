@@ -1,0 +1,82 @@
+import type { ArenaAbility, Target } from 'kyr-lang';
+import type { ItemCatalog } from './item-catalog';
+import type { Command, Fighter } from './model';
+import type { BattleAbilities } from './battle-abilities';
+import { Effects } from './effects';
+import { Parley } from './parley';
+import { Fighting } from './rules/fighting';
+import { HitDicePool } from './rules/hit-dice-pool';
+import { Positions } from './rules/positions';
+import { Spellcasting } from './rules/spellcasting';
+import { Targeting } from './rules/targeting';
+
+// A fight as it stands, to read what anyone in it could do: who stands in it, how many have left it, whether it is a
+// bout, and the kinds of thing it is fought with.
+export interface Standing { fighters: Fighter[]; catalog: ItemCatalog; departed: number; bout: boolean }
+// What a creature could do in a fight as it stands, and whether one thing in particular is among it. A fight asks the
+// second far more often than the first (whether each blow meant still can be struck, after every act), and had worked
+// out all a creature could do each time to answer it: a quarter of a forecast's fights (OR-10391).
+export class FightOptions {
+  constructor(private readonly kit: BattleAbilities) {}
+  // What a creature may do: the abilities it knows plus melee or ranged from its weapon (Orsino's validActions),
+  // except a spell or levelled skill above ⌈level / 2⌉, a spell without a slot or under noSpellcasting, an ability on
+  // cooldown, one whose condition (a status, an intercepting weapon) is unmet, or a power whose doing is the world's
+  // (Empathy: Ability.world), which does nothing in a fight. A compelled creature must use its
+  // compelled ability; a taunted one must target its taunter.
+  usable(actor: Fighter, at: Standing): ArenaAbility[] {
+    // Orsino's pcTurn also offers every player-side combatant Wait and Flee.
+    const known = [...actor.abilities, FightOptions.armed(actor),
+      ...actor.team === 'fighters' ? ['wait', 'flee', ...Parley.heard(at.catalog, at.fighters, at.departed, at.bout)
+        ? [Parley.id] : []] : []];
+    const usable = this.kit.listed(known).filter(a => FightOptions.ready(actor, a));
+    const compel = actor.statuses.map(s => Effects.status(s.id).compel).find(c => c && usable.some(a => a.id === c));
+    return compel ? usable.filter(a => a.id === compel) : usable;
+  }
+  // Its plain blow, by the weapon in hand.
+  private static armed(actor: Fighter): string { return actor.equipment?.weapon?.missile ? 'ranged' : 'melee'; }
+  private static ready(actor: Fighter, a: ArenaAbility): boolean {
+    return !a.world && Spellcasting.affordable(actor, a)
+      && !(actor.cooldowns[a.id] ?? 0)
+      && (a.spell?.level ?? a.level ?? 0) <= Fighting.maxSpellLevel(actor.level)
+      && !(a.spell && Effects.modifiers(actor).noSpellcasting)
+      && (!a.requires?.status || actor.statuses.some(s => s.id === a.requires!.status))
+      && (!a.requires?.notStatus || !actor.statuses.some(s => s.id === a.requires!.notStatus))
+      && (!a.requires?.interceptWeapon || actor.equipment?.weapon?.intercept === true)
+      && (!actor.stock?.[a.id] || actor.stock[a.id]!.length > 0);
+  }
+  commands(actor: Fighter, at: Standing): Command[] {
+    const taunters = actor.statuses.filter(s => Effects.status(s.id).forceTarget && s.by)
+      .map(s => s.by!).filter(id => at.fighters.some(f => f.id === id && f.hp > 0));
+    const reached = new Map<Target, Fighter[]>();
+    const commands = this.usable(actor, at).flatMap(ability => FightOptions.aimed(ability, actor, at.fighters, reached)
+      .map(target => ({ actor: actor.id, ability: ability.id, target: target.id })));
+    const forced = commands.filter(c => taunters.includes(c.target));
+    // One who can do nothing it would (charmed by the only foe there is, and set to charge at it) lets its turn go.
+    return forced.length ? forced : commands.length ? commands : [{ actor: actor.id, ability: 'wait', target: actor.id }];
+  }
+  // Where an ability can be aimed. reached: whom each kind of target comes to for this actor as the fight stands,
+  // worked out once for all it could do (none, for one ability alone).
+  private static aimed(ability: ArenaAbility, actor: Fighter, fighters: Fighter[], reached?: Map<Target, Fighter[]>):
+    Fighter[] {
+    const selected = ability.effects.filter(effect => Targeting.selected(effect.target));
+    // Whom each effect reaches, of the kind it needs (see Targeting.reach).
+    const reach = Targeting.reach(ability.effects, actor, fighters, reached);
+    if (!reach) { return []; }
+    // An area is aimed at a place a foe stands in, by the first foe there (see Positions).
+    const targets = selected.length ? fighters.filter(t => selected.every(e => reach.get(e)!.has(t.id)))
+      : Positions.aims(actor, fighters, ability);
+    return HitDicePool.aims(ability, actor, targets, fighters);
+  }
+  // Whether a command is among those its actor could give now, read of that command alone where nothing the actor is
+  // under turns what it could do on the rest (compelled to one act, or taunted onto one foe): true says it is one of
+  // commands, always; undefined, that only the whole list can say.
+  stands(command: Command, actor: Fighter, at: Standing): true | undefined {
+    const a = this.kit.get(command.ability);
+    if (!a || !(actor.abilities.includes(a.id) || a.id === FightOptions.armed(actor))
+      || actor.statuses.some(s => { const held = Effects.status(s.id); return !!held.compel || !!held.forceTarget; })) {
+      return undefined;
+    }
+    return FightOptions.ready(actor, a) && FightOptions.aimed(a, actor, at.fighters).some(t => t.id === command.target)
+      ? true : undefined;
+  }
+}

@@ -5,6 +5,7 @@ import type { Encounter } from '../campaign/encounters';
 import type { Creature } from '../creature';
 import type { ItemCatalog } from '../item-catalog';
 import { DangerSense, type Reckoning } from '../presentation/danger-sense';
+import { Rehearsed } from '../presentation/rehearsed';
 import { ReckonSample } from '../presentation/reckon-sample';
 import { PlainBlows } from '../presentation/plain-blows';
 
@@ -38,21 +39,22 @@ export class ForecastCalibration {
   // The position made into a fight: the encounter on a seed of its own, from a copy of its fighters.
   // Played as "Whole fight" plays it (whole), or by plain blows: the company's every turn its first weapon's attack,
   // as a player who only ever presses Attack plays it (the careful readers at Morrow's yard, careful-reader-v3-6).
+  // Nothing of it is written back: a rehearsal, fought blow for blow as the fight itself is (test/small/forecast-asks).
   static fight(p: Pick<Position, 'encounter' | 'creatures' | 'catalog'>, seed: string, play: Play = 'whole'): Fought {
     const store = new CreatureStore(p.catalog, p.creatures);
-    const battle = Battle.encounter(store, p.encounter.participants, { ...p.encounter.options, seed });
+    const battle = Battle.encounter(store, p.encounter.participants, { ...p.encounter.options, seed, rehearsed: true });
     if (play === 'whole') { Campaign.autofight(battle); } else { this.plain(battle, p.encounter); }
     const ours = battle.view.combatants.filter(f => f.team === 'fighters'), lead = p.encounter.participants[0]?.creatureId;
-    return { won: DangerSense.won(battle), lead: (ours.find(f => f.id === lead)?.hp ?? 0) === 0,
+    return { won: Rehearsed.won(battle), lead: (ours.find(f => f.id === lead)?.hp ?? 0) === 0,
       fell: ours.filter(f => f.hp === 0).length };
   }
   // Its blows found by what the fight offers (PlainBlows: melee or ranged): asked for an "attack" no fight offers, the
   // plain play had fallen to the game's tactics on every turn, and read as the whole fight did (OR-10211).
   private static plain(battle: Battle, encounter: Encounter): void {
     const ours = new Set(encounter.participants.filter(x => x.team === 'fighters').map(x => x.creatureId));
-    while (!battle.state.outcome) {
-      const legal = battle.legalCommands();
-      battle.step(ours.has(battle.view.actor) ? PlainBlows.turn(battle, legal) ?? battle.chosen() : battle.chosen());
+    for (let actor = battle.acting; actor; actor = battle.acting) {
+      const blow = ours.has(actor) ? PlainBlows.turn(battle, battle.legalCommands()) : undefined;
+      battle.step(blow ?? battle.chosen());
     }
   }
   // Held to its words as it reckons them (mixed); each way of playing it alone, never more hopeful than either: a

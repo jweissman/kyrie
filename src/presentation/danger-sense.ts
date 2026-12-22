@@ -6,11 +6,10 @@ import { Beside } from '../campaign/beside';
 import { ArrivingBeside } from '../campaign/arriving-beside';
 import { CombatProjection } from '../combat-projection';
 import { CreatureStore } from '../creature-store';
-import { Effects } from '../effects';
 import { Environment } from '../campaign/environment';
-import { Conditions as ConditionSense } from '../ports/conditions';
 import { FightOdds } from './fight-odds';
 import { ReckonSample } from './reckon-sample'; import { PlainBlows } from './plain-blows';
+import { Rehearsed, type Trial } from './rehearsed';
 import { ForecastKeys, type ForecastKey } from './forecast-key';
 import { ForecastKept } from './forecast-kept';
 import { ForecastCause, type Memo } from './forecast-cause';
@@ -18,7 +17,7 @@ import { Engagement } from '../campaign/engagement';
 import type { Encounter } from '../campaign/encounters';
 import type { CampaignView } from '../campaign-view';
 import type { Creature } from '../creature';
-import type { CombatEvent, Fighter, Moment } from '../model';
+import type { Fighter, Moment } from '../model';
 
 export type Danger = 'slight' | 'fair' | 'hard' | 'grave' | 'deadly';
 // mortal: the one who plays fell in a fight played out (OR-322: a fight that can end a life asks before it is begun).
@@ -41,19 +40,15 @@ interface Sides { ours: Creature[]; foes: Creature[]; key: ForecastKey; id: stri
 // its seed), so that nothing one game reckoned is read in another (campaign isolation), and let go with it. A copy of
 // the game played beside it (a what-if: PlaySession.copy) is the same game, and reads what the game has made ahead.
 interface Scope { owner?: string; reckoned: ForecastKept<Reckoning>; verdicts: ForecastKept<boolean>;
+  asked: ForecastKept<boolean>;
   under: ForecastKept<Trial[]>; tried: ForecastKept<Trial>; foreseen: Map<string, Reckoning>;
   braced: ForecastKept<Sides>; causes: Map<string, Memo>;
   last?: { seen: string; catalog: ItemCatalog; store: CreatureStore } }
 
 // How a fight with a group would likely go, as the company reckons it before it starts: the fight played out a few
 // times from where everyone stands now, both sides fighting as the game's own tactics would. It decides nothing; it
-// is what a seasoned eye makes of the odds, said by the most seasoned member in words, not numbers.
-// A fight won is held when the foes lost more turns than they took, and by what was laid on them most (prone). The
-// company's blows that landed on the foes, and how many of them the foes mostly shrugged off, and what the foes are
-// hurt by, tell a fight that will be a grind before it is begun (PT-23).
-// mended: how much of their strength the foes won back in it (a captain's Second Wind), of what they came in with.
-interface Trial { won: boolean; fell: string[]; hurt: number; held?: string; blows: number; blunted: number;
-  hurtBy: string[]; harmed?: boolean; lead: boolean; mended?: number }
+// is what a seasoned eye makes of the odds, said by the most seasoned member in words, not numbers. Each fight played
+// is read as Rehearsed reads it.
 // worst: the most any fight won took; harmed: whether any left someone poisoned, or otherwise hurt past its end.
 // sure: whether the fights won bear out an easy win, at a confidence the reckoning can be acted on (FightOdds).
 // mortal: whether the one who plays (the first of the company) fell in any fight played, won or lost.
@@ -106,6 +101,26 @@ export class DangerSense {
     const set = this.setup(campaign, group);
     return set && this.forecast(set);
   }
+  // Whether a fight there asks before it is begun (grave, deadly, or one that could end the one who plays), as there
+  // would say, by as few of the same fights as settle that alone (ReckonSample.asks; OR-10391: a page of the first
+  // dungeon had played up to 192 fights a band to settle every word of a forecast it says nowhere, only to lead no
+  // one into it). Always read of the fights in their order, never of a whole reckoning made before it, so that it is
+  // the same whatever was reckoned first. It is the whole reckoning's answer (test/small/forecast-asks) but where the
+  // first few fights put past doubt what the later ones undo: none of the 355 bands of fourteen lives.
+  static asks(campaign: CampaignView, group: string): boolean {
+    const set = this.setup(campaign, group);
+    if (!set) { return false; }
+    const { id, canon } = set, line = this.lost(set), asked = this.scope.asked;
+    let said = asked.get(id, canon);
+    for (const played: Trial[] = []; said === undefined;) {
+      for (let n = 0; n < this.trials; n++) { played.push(this.trial(set, played.length)); }
+      said = ReckonSample.asks(played, line);
+      if (said !== undefined) { asked.set(id, canon, said); }
+    }
+    return said;
+  }
+  // The odds under which a fight is said it could be lost: three in four alone, three in five together (see judge).
+  private static lost(set: Sides): number { return set.ours.length === 1 ? 0.75 : 0.6; }
   // Whether a fight is beyond the company (grave or deadly: Outmatched), as reckon would say, by as few of the same
   // fights as settle it (OR-145 (b): a quest given that names a band elsewhere had played up to eighteen fights before
   // its giver's answer, 0.8 s of a1's "Ask Eamon about the king-barrow"). The same fights, keyed as reckon keys them,
@@ -124,7 +139,7 @@ export class DangerSense {
   static advance(campaign: CampaignView, group: string): boolean | undefined {
     const set = this.setup(campaign, group);
     if (!set) { return false; }
-    const { ours, id, canon } = set, line = ours.length === 1 ? 0.75 : 0.6, scope = this.scope;
+    const { id, canon } = set, line = this.lost(set), scope = this.scope;
     const made = scope.reckoned.get(id, canon) ?? scope.verdicts.get(id, canon);
     if (made !== undefined) { return typeof made === 'boolean' ? made : DangerSense.grave.has(made.danger); }
     // The next of the fights reckon would play, in its order, until they settle which side of the grave line the odds
@@ -189,7 +204,8 @@ export class DangerSense {
   private static scope: Scope = DangerSense.fresh();
   private static fresh(owner?: string): Scope {
     return { ...owner ? { owner } : {}, reckoned: new ForecastKept(200),
-      verdicts: new ForecastKept(200), under: new ForecastKept(200), tried: new ForecastKept(2000), foreseen: new Map(),
+      verdicts: new ForecastKept(200), asked: new ForecastKept(200),
+      under: new ForecastKept(200), tried: new ForecastKept(2000), foreseen: new Map(),
       braced: new ForecastKept(200), causes: new Map() };
   }
   private static within(campaign: CampaignView): void {
@@ -278,7 +294,9 @@ export class DangerSense {
   // The fight played out: how often the company wins, and in a win, how many of it fall, how hurt it is, and who fell
   // most often.
   private static play(set: Sides, mortality = ReckonSample.mortality): Fight {
-    const played: Trial[] = [], line = set.ours.length === 1 ? 0.75 : 0.6;
+    // What it asks (asks) is known on the way, and kept.
+    const played: Trial[] = [], line = this.lost(set), asked = this.scope.asked;
+    let asks = asked.get(set.id, set.canon);
     // Played six at a time until what it says is settled, as many as that takes and no more (OR-6803): its odds clear
     // of every line a word turns on, and whether it could end the one who plays clear of one fight in ten
     // (ReckonSample). A fight that sits near a line is played to the most; one far from all of them is said after a
@@ -290,6 +308,10 @@ export class DangerSense {
     while (played.length < ReckonSample.most) {
       for (let trial = 0; trial < this.trials; trial++) {
         played.push(this.trial(set, played.length));
+      }
+      if (asks === undefined && mortality === ReckonSample.mortality) {
+        asks = ReckonSample.asks(played, line);
+        if (asks !== undefined) { asked.set(set.id, set.canon, asks); }
       }
       if (ReckonSample.settled(played, line, mortality)) { break; }
     }
@@ -327,19 +349,6 @@ export class DangerSense {
     for (const h of held) { counts.set(h, (counts.get(h) ?? 0) + 1); }
     return [...counts].sort((a, b) => b[1] - a[1])[0]![0];
   }
-  // Whether the foes lost more turns than they took in a fight, and to what was laid on them most often.
-  private static held(events: readonly CombatEvent[], foes: Set<string>): Pick<Trial, 'held'> {
-    const lost = events.filter(e => e.type === 'skip' && foes.has(e.actor)).length;
-    const taken = events.filter(e => e.type === 'action' && foes.has(e.command.actor)).length;
-    if (lost <= taken) { return {}; }
-    const laid = new Map<string, number>();
-    for (const e of events) {
-      if (e.type === 'status' && foes.has(e.target) && !foes.has(e.actor) && Effects.skips(e.detail)) {
-        laid.set(e.detail, (laid.get(e.detail) ?? 0) + 1);
-      }
-    }
-    return { held: [...laid].sort((a, b) => b[1] - a[1])[0]?.[0] ?? 'held' };
-  }
   // Each fight played out, kept by its seed (which names the fighters as they stand: see setup), so that a fight
   // played ahead while the player reads (step, advance) is not played again when the reckoning is asked at the act.
   // How many fights not yet played may be played now (step's one; none counted otherwise).
@@ -370,8 +379,8 @@ export class DangerSense {
   // fights a foe first met had cost a still turn 60 to 120 ms).
   // Its forecast is kept once all are played, so that the screen of its room reads it by its key; and then the fight
   // the band would draw the company into on its coming (braced), so that the fight it joins reads its own kept.
-  static step(campaign: CampaignView, group: string): boolean {
-    this.budget = 1;
+  static step(campaign: CampaignView, group: string, fights = 1): boolean {
+    this.budget = fights;
     try {
       const set = this.setup(campaign, group);
       if (set) { this.forecast(set); this.braced(campaign, group, set); }
@@ -408,36 +417,13 @@ export class DangerSense {
     const set = this.setup(campaign, group);
     return set && this.caused(campaign, `${group}:assault`, set, this.braced(campaign, group, set) ?? this.forecast(set));
   }
-  // Those the company could meet a step on (Beside.near): a band with a temper one way from here.
-  static near(campaign: CampaignView): string[] {
-    return Beside.near(campaign.world, campaign.playerActor, campaign.readout);
+  // Those the company could meet a step on, or two (Beside.near): a band with a temper so many ways from here.
+  static near(campaign: CampaignView, ways: 1 | 2 = 1): string[] {
+    return Beside.near(campaign.world, campaign.playerActor, campaign.readout, ways);
   }
   // One fight played out: whether the company won it, who of it fell, and how hurt it came out.
   private static fought(ours: Creature[], foes: Creature[], at: Played, place: Place): Trial {
-    const battle = this.foughtOut(ours, foes, at, place);
-    // Read as it ended, uncopied (view, record): each read a copy had been a tenth of a reckoning's fights.
-    const bite = this.blows(battle, new Set(ours.map(c => c.id)), new Set(foes.map(f => f.id)));
-    const view = battle.view, side = view.combatants.filter(f => f.team === 'fighters');
-    const lead = (side.find(f => f.id === ours[0]?.id)?.hp ?? 0) === 0, mended = this.mended(battle, foes);
-    if (!DangerSense.won(battle)) { return { won: false, fell: [], hurt: 1, lead, ...bite, ...mended }; }
-    return { won: true, fell: side.filter(f => f.hp === 0).map(f => f.id), lead, ...mended,
-      harmed: side.some(f => f.statuses.some(c => ConditionSense.tone(c.id) === 'hurt')),
-      hurt: 1 - side.reduce((sum, f) => sum + f.hp, 0) / ours.reduce((sum, c) => sum + c.state.hp, 0),
-      ...this.held(battle.record, new Set(foes.map(f => f.id))), ...bite };
-  }
-  // Whether the company won a fight ended: the foes beaten, or the last of them running off, which is the company's
-  // fight won, not lost (three rats with a flee in them, beaten in play, had been reckoned "more than you can take":
-  // a1's corn-store, 3 November). Read alike of a fight played out and of one fought (ForecastCalibration).
-  static won(battle: Battle): boolean {
-    const end = battle.record.findLast(e => e.type === 'end');
-    return battle.view.outcome === 'fighters' || (battle.view.outcome === 'escaped' && end?.type === 'end'
-      && !!end.fled && end.fled.team !== 'fighters');
-  }
-  // What the foes won back in a fight, of the strength they came in with (none: nothing kept).
-  private static mended(battle: Battle, foes: Creature[]): Pick<Trial, 'mended'> {
-    const ids = new Set(foes.map(f => f.id)), whole = foes.reduce((n, f) => n + f.state.hp, 0);
-    const won = battle.record.reduce((n, e) => n + (e.type === 'heal' && ids.has(e.target) ? e.amount : 0), 0);
-    return won && whole ? { mended: won / whole } : {};
+    return Rehearsed.read(this.foughtOut(ours, foes, at, place), ours, foes);
   }
   private static foughtOut(ours: Creature[], foes: Creature[], { seed, plain }: Played, place: Place): Battle {
     // (The store copies what it is given.)
@@ -476,15 +462,6 @@ export class DangerSense {
     const store = new CreatureStore(catalog, [...ours, ...foes]);
     this.scope.last = { seen, catalog, store };
     return store;
-  }
-  // The company's blows that landed on the foes in a fight, those half or more shrugged off, and the kinds of harm
-  // any foe is the worse for.
-  private static blows(battle: Battle, ours: Set<string>, foes: Set<string>): Pick<Trial, 'blows' | 'blunted' | 'hurtBy'> {
-    const landed = battle.record.flatMap(e => e.type === 'damage' && ours.has(e.actor ?? '') && foes.has(e.target)
-      ? [e.modifiers?.resistance ?? 0] : []);
-    const hurtBy = new Set(battle.view.combatants.filter(f => foes.has(f.id))
-      .flatMap(f => Object.entries(Effects.modifiers(f).resistances ?? {}).filter(([, v]) => v < 0).map(([k]) => k)));
-    return { blows: landed.length, blunted: landed.filter(r => r >= 0.5).length, hurtBy: [...hurtBy].sort() };
   }
   // How many of a company fall, on the mean, in the fights it wins before it is told one of them could (see judge):
   // the fight hard at a fifth, and one said to go down in a fight still fair at a tenth (ForecastCalibration.downed).

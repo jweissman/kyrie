@@ -118,7 +118,6 @@ export class Content {
   private static groups(table: string): Record<string, unknown> {
     return (Generation.tables[table] as { groups: Record<string, unknown> }).groups;
   }
-  private runtime;
   static settingWith(tables: Parameters<typeof buildSetting>[0], templates: Parameters<typeof buildSetting>[1]) {
     const extra = buildSetting(tables, templates);
     for (const name of Object.keys(extra)) {
@@ -127,9 +126,17 @@ export class Content {
     return { ...Content.setting, ...extra };
   }
   constructor(private readonly seed: string, private readonly setting = Content.setting) {
-    this.runtime = Template.bootstrapDeem({ seed: Expressions.seed(seed) }, this.setting);
-    Object.assign(this.runtime.stdlib, Expressions.stdlib);
     Content.validate();
+  }
+  // Its draws, begun when first drawn from: every fight has one by it for whoever may be summoned, and most summon no
+  // one (OR-10391).
+  private made?: ReturnType<typeof Template.bootstrapDeem>;
+  private get runtime() {
+    if (!this.made) {
+      this.made = Template.bootstrapDeem({ seed: Expressions.seed(this.seed) }, this.setting);
+      Object.assign(this.made.stdlib, Expressions.stdlib);
+    }
+    return this.made;
   }
   private static checked = false;
   static validate() {

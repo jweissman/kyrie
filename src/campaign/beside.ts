@@ -41,11 +41,17 @@ export class Beside {
   }
   // The bands a company could meet a step on: one with a temper of its own in a place one way from where it stands,
   // not letting it be (their fight reckoned ahead while the player reads: DangerSense.step, OR-4540).
-  static near(world: World, actor: string | undefined, read: Pick<Read, 'inhabitants'>): string[] {
+  // ways: how many ways on (two: whom a room a step on hears past its own ways, asked by its screen as it is come
+  // into: OR-10391), the nearer first.
+  static near(world: World, actor: string | undefined, read: Pick<Read, 'inhabitants'>, ways: 1 | 2 = 1): string[] {
     const here = actor && world.one('at', actor);
     if (!here || !world.relates('connects') || !world.relates('temperament')) { return []; }
-    const tolerates = world.relates('tolerates');
-    const beyond = new Set(world.related('connects').filter(c => c.args[1] === here).map(c => c.args[2]!));
+    const tolerates = world.relates('tolerates'), joined = world.related('connects');
+    const beyond = new Set(joined.filter(c => c.args[1] === here).map(c => c.args[2]!));
+    if (ways === 2) {
+      const next = new Set(beyond);
+      for (const c of joined) { if (next.has(c.args[1]!) && c.args[2] !== here) { beyond.add(c.args[2]!); } }
+    }
     return [...beyond].flatMap(p => world.relatedTo('at', p).map(r => r.args[0]!))
       .filter(g => g !== actor && !!read.inhabitants[g]?.length && world.related('temperament', g).length > 0
         && !(tolerates && world.related('tolerates', g).some(r => r.args[1] === actor)));

@@ -1,14 +1,14 @@
 import { FightEnd } from './fight-end'; import { Flight } from './rules/flight';
-import { Spellcasting } from './rules/spellcasting'; import { Conditions } from './ports/conditions';
+import { FightOptions, type Standing } from './fight-options'; import { Conditions } from './ports/conditions';
 import { AttackRoutine } from './attack-routine'; import { AbilityUse } from './ability-use';
 import { CreatureStore, type CreatureLease } from './creature-store'; import type { Creature } from './creature';
 import { CombatProjection } from './combat-projection';
 import { Content } from './content'; import { Expressions } from './rules/expressions';
 import { Effects, type EffectContext } from './effects';
-import { Targeting } from './rules/targeting'; import { Fighting } from './rules/fighting';
+import { Fighting } from './rules/fighting';
 import { Morale } from './rules/morale'; import { ShakingOff } from './rules/shaking-off';
 import { Tactics } from './tactics'; import { Parley } from './parley'; import { BattleRoll } from './battle-roll';
-import { Quarry } from './quarry'; import { Positions } from './rules/positions'; import { HitDicePool } from './rules/hit-dice-pool';
+import { Quarry } from './quarry'; 
 import { ItemCatalog } from './item-catalog'; import type { ArenaAbility } from 'kyr-lang';
 import { BattleAbilities } from './battle-abilities'; import { BattleDraws } from './battle-draws';
 import { Telegraph } from './telegraph'; import { FighterBody } from './rules/fighter-body';
@@ -22,6 +22,7 @@ export class Battle {
   // Foes that fled the fight: gone from it, but still themselves when it is over.
   private departed: Fighter[] = [];
   private abilities: ArenaAbility[]; private expressions: Expressions; private kit: BattleAbilities;
+  private readonly options: FightOptions;
   private content: Content; private order: string[] = []; private draws: BattleDraws;
   private cursor = 0; private turn = 1;
   private outcome: Outcome | null = null; private history: CombatEvent[] = [];
@@ -47,7 +48,8 @@ export class Battle {
   constructor(scenario: Scenario, seed: string, private maxTurns = 500, private lease?: CreatureLease) {
     if (!Number.isSafeInteger(maxTurns) || maxTurns < 1) { throw new Error('Invalid turn limit'); }
     this.moment = scenario.moment; this.rehearsed = !!scenario.rehearsed;
-    this.fighters = structuredClone(scenario.combatants);
+    // A rehearsal's are made for it alone (Battle.encounter), and need no copy.
+    this.fighters = scenario.rehearsed ? [...scenario.combatants] : structuredClone(scenario.combatants);
     this.terms = scenario.terms ?? {}; this.upright = new Set(this.fighters.filter(f => f.hp > 0).map(f => f.id));
     // The catalog's abilities are never changed, so a fight over them reads them as they are; others are copied. What
     // the company carries to use up is fought with as abilities of this fight's own (see ItemCatalog.stock).
@@ -58,6 +60,7 @@ export class Battle {
       .map(id => [id, f] as const)))].filter(([id]) => !base.some(a => a.id === id))
       .map(([id, f]) => structuredClone(ItemCatalog.fought(f, id)!));
     this.abilities = carried.length ? [...base, ...carried] : base; this.kit = new BattleAbilities(this.abilities);
+    this.options = new FightOptions(this.kit);
     try { BattleRoll.validate(this.fighters, this.abilities); } catch (error) { this.lease?.release(); throw error; }
     // One of no campaign's (an arena's) is of the catalog's kinds alone; a campaign's is leased from its store.
     if (!this.lease) {
@@ -137,9 +140,11 @@ export class Battle {
   // The fight as it stands, uncopied, to be read only (tactics choosing, here and in DangerSense's rehearsals): a copy
   // for every choice had been a fifth of a reckoning (OR-145 (b): a1's "Ask Eamon about the king-barrow", 1.2 s).
   get view(): Readonly<BattleState> { return this.read(this.fighters); }
+  // Whose turn it is, by id; none once the fight has ended.
+  get acting(): string { return this.outcome ? '' : this.order[this.cursor]!; }
   private read(combatants: Fighter[]): BattleState {
     return { combatants, turn: this.turn, ...this.terms.yields ? { bout: true as const } : {},
-      actor: this.outcome ? '' : this.order[this.cursor]!, outcome: this.outcome,
+      actor: this.acting, outcome: this.outcome,
       ...(this.intents.size ? { intents: Object.fromEntries([...this.intents].map(([id, c]) => [id, { ...c }])) } : {}),
       order: this.order.slice(this.cursor), ...this.barked.length ? { barked: [...this.barked] } : {},
       ...this.departed.length ? { departed: this.departed.map(f => ({ id: f.id, name: f.name })) } : {} }; }
@@ -153,27 +158,11 @@ export class Battle {
   // What happened, uncopied, to be read only (three copies of a rehearsal's events had been a tenth of its cost).
   get record(): readonly CombatEvent[] { return this.history; }
   private actor(): Fighter { return this.fighters.find(f => f.id === this.order[this.cursor])!; }
-  // What a creature may do: the abilities it knows plus melee or ranged from its weapon (Orsino's validActions),
-  // except a spell or levelled skill above ⌈level / 2⌉, a spell without a slot or under noSpellcasting, an ability on
-  // cooldown, one whose condition (a status, an intercepting weapon) is unmet, or a power whose doing is the world's
-  // (Empathy: Ability.world), which does nothing in a fight. A compelled creature must use its
-  // compelled ability; a taunted one must target its taunter.
-  usable(actor: Fighter): ArenaAbility[] {
-    // Orsino's pcTurn also offers every player-side combatant Wait and Flee.
-    const known = [...actor.abilities, actor.equipment?.weapon?.missile ? 'ranged' : 'melee',
-      ...actor.team === 'fighters' ? ['wait', 'flee', ...Parley.heard(this.catalog, this.fighters, this.departed.length,
-        !!this.terms.yields) ? [Parley.id] : []] : []];
-    const m = Effects.modifiers(actor);
-    const usable = this.kit.listed(known).filter(a => !a.world && Spellcasting.affordable(actor, a)
-      && !(actor.cooldowns[a.id] ?? 0)
-      && (a.spell?.level ?? a.level ?? 0) <= Fighting.maxSpellLevel(actor.level)
-      && !(a.spell && m.noSpellcasting)
-      && (!a.requires?.status || actor.statuses.some(s => s.id === a.requires!.status))
-      && (!a.requires?.notStatus || !actor.statuses.some(s => s.id === a.requires!.notStatus))
-      && (!a.requires?.interceptWeapon || actor.equipment?.weapon?.intercept === true)
-      && (!actor.stock?.[a.id] || actor.stock[a.id]!.length > 0));
-    const compel = actor.statuses.map(s => Effects.status(s.id).compel).find(c => c && usable.some(a => a.id === c));
-    return compel ? usable.filter(a => a.id === compel) : usable;
+  // What a creature may do as the fight stands (see FightOptions).
+  usable(actor: Fighter): ArenaAbility[] { return this.options.usable(actor, this.standing()); }
+  private standing(): Standing {
+    return { fighters: this.fighters, catalog: this.catalog, departed: this.departed.length,
+      bout: !!this.terms.yields };
   }
   // The chance a call to yield is made by whoever acts now.
   parley(): number { return Parley.odds(this.actor(), this.fighters, this.refused); }
@@ -203,9 +192,8 @@ export class Battle {
   // The automatic choice for whoever acts now: a creature carries out the intent it declared when the round began
   // if it still can (its target may have fallen, or it may be compelled), and otherwise does the best it can.
   chosen(): Command {
-    const legal = this.legalCommands(), intent = this.intents.get(this.actor().id);
-    if (intent && legal.some(c => c.ability === intent.ability && c.target === intent.target)) { return { ...intent }; }
-    return Tactics.choose(this.view, this.plain(legal));
+    const intent = this.intents.get(this.actor().id);
+    return intent && this.could(intent) ? { ...intent } : Tactics.choose(this.view, this.plain(this.legalCommands()));
   }
   // The commands that use up nothing carried. What is chosen for anyone rather than by the company itself (a turn
   // left to the game's tactics, "auto", the laboratory's players) leaves what it carries to the company's own call.
@@ -239,30 +227,18 @@ export class Battle {
   }
   private commandsFor(actor: Fighter): Command[] {
     return this.kit.commands(actor.id, `${this.history.length}:${this.cursor}:${this.rounds}:${this.actions}:`
-      + `${actor.hp}:${actor.mana}`, () => this.worked(actor));
+      + `${actor.hp}:${actor.mana}`, () => this.options.commands(actor, this.standing()));
   }
-  private worked(actor: Fighter): Command[] {
-    const taunters = actor.statuses.filter(s => Effects.status(s.id).forceTarget && s.by)
-      .map(s => s.by!).filter(id => this.fighters.some(f => f.id === id && f.hp > 0));
-    const commands = this.usable(actor).flatMap(ability => {
-      const selected = ability.effects.filter(effect => Targeting.selected(effect.target));
-      // Whom each effect reaches, of the kind it needs (see Targeting.reach).
-      const reach = Targeting.reach(ability.effects, actor, this.fighters);
-      if (!reach) { return []; }
-      // An area is aimed at a place a foe stands in, by the first foe there (see Positions).
-      const targets = selected.length ? this.fighters.filter(t => selected.every(e => reach.get(e)!.has(t.id)))
-        : Positions.aims(actor, this.fighters, ability);
-      const aimed = HitDicePool.aims(ability, actor, targets, this.fighters);
-      return aimed.map(target => ({ actor: actor.id, ability: ability.id, target: target.id }));
-    });
-    const forced = commands.filter(c => taunters.includes(c.target));
-    // One who can do nothing it would (charmed by the only foe there is, and set to charge at it) lets its turn go.
-    return forced.length ? forced : commands.length ? commands : [{ actor: actor.id, ability: 'wait', target: actor.id }];
+  // Whether an act is one whoever acts now could do: read of it alone where that can say so (FightOptions.stands), else
+  // of all they could do.
+  private could(command: Command): boolean {
+    if (!this.outcome && command.actor === this.acting && this.impulse?.actor !== command.actor
+      && this.options.stands(command, this.actor(), this.standing())) { return true; }
+    return this.legalCommands().some(c =>
+      c.actor === command.actor && c.ability === command.ability && c.target === command.target);
   }
   step(command: Command): CombatEvent[] {
-    const valid = this.legalCommands().some(c =>
-      c.actor === command.actor && c.ability === command.ability && c.target === command.target);
-    if (!valid) { throw new Error('Illegal combat command'); }
+    if (!this.could(command)) { throw new Error('Illegal combat command'); }
     const actor = this.actor();
     const ability = this.kit.take(command.ability)!; this.expressions.keyed(`${this.rounds}:${this.draws.of(actor.id)}`);
     const start = this.history.length;
@@ -322,7 +298,9 @@ export class Battle {
   // taunted by a drover still "meant to use claws on Maren").
   private redeclare() {
     for (const [id, intent] of this.intents) {
-      const f = this.fighters.find(x => x.id === id), legal = f && f.hp > 0 ? this.commandsFor(f) : [];
+      const f = this.fighters.find(x => x.id === id);
+      if (f && f.hp > 0 && this.options.stands(intent, f, this.standing())) { continue; }
+      const legal = f && f.hp > 0 ? this.commandsFor(f) : [];
       if (legal.some(c => c.ability === intent.ability && c.target === intent.target)) { continue; }
       if (!legal.length) { this.intents.delete(id); continue; }
       this.intents.set(id, Tactics.choose({ ...this.view, actor: id }, this.plain(legal)));

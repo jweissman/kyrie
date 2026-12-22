@@ -1278,5 +1278,38 @@ Feature: Incremental computation
     How: read by Costs in a turn (the glance 1 call, no fight reckoned under its name). Not the aim's weighing of the ways
       (AimLeading.weighed), which was turned off and changed nothing. Guarded.hostile over every way (glance.ts, the
       dwellers beyond each reckoned by DangerSense, up to 192 fights a band) is the first to profile
-    Status: open (28 Dec)
+    Status: closed (28 Dec, danger-1228): test/small/forecast-asks. The glance asks only whether a band's fight could be
+      lost or end the one who plays, and that is settled by fewer of the same fights (DangerSense.asks): on life 13's
+      36 turns in the barrow and the halls its median 26 ms and its longest 142, where it had been 1553. The page had
+      felt all of it, only bands one way on having been reckoned while the player reads: two ways on now
+      (ReckonedAhead), and there the screen and the glance together are 57 ms at the median, 187 at the most (1727
+      before). What a walk with no time between acts still pays is OR-10430
     When: M22-beta r5, Instruments
+
+  @OR-10430 @P2 @requirement
+  Scenario: A band's whole forecast, first asked at the act, costs a turn no more than a tenth of a second
+    Wanted: Where nothing was reckoned ahead (a walk, CI, the terminal, an act pressed at once, or a band whose fighters
+      a fight has just changed), a screen that says a band's forecast plays it whole at the act: on s0's life 13 the
+      barrow's mouth takes 591 and 705 ms, its back stone 432 and 644, for 66 to 264 fights of some 3 ms each. The words
+      need those fights (OR-10211); a fight costs 2.1 ms warm where it cost 3.0, and is spread thin now (what each could
+      do 15%, their choosing 14%, their blows 28%, the making of the fight 16%) | OR-10391's remainder (danger-1228)
+    Status: open (28 Dec)
+    When: M22-beta, Instruments
+
+  Scenario: Whether a fight asks before it is begun is the whole reckoning's answer, by fewer of its fights
+    Spec: test/small/forecast-asks.test.ts
+    In: whether a fight asks before it is begun
+    Test: is the whole reckoning's answer, by fewer of its fights, whichever is asked first
+    Sources: OR-10391; danger-1228, 28 Dec
+
+  Scenario: Whether a fight asks before it is begun, held to the whole reckoning on a walk into the barrow
+    Spec: test/danger-verdict.test.ts
+    In: a fight asked of on the way down
+    Test: is said as the whole reckoning says it, band by band
+    Sources: OR-10391; danger-1228, 28 Dec
+
+  Scenario: A fight played out only to be reckoned is the fight itself, event for event
+    Spec: test/small/forecast-asks.test.ts
+    In: a rehearsal
+    Test: is the fight itself, event for event
+    Sources: OR-10391; danger-1228, 28 Dec

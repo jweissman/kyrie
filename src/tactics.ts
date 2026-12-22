@@ -34,6 +34,7 @@ export class Tactics {
   // radiance loose in the press at three glass men and burned the warrior beside them to death. But a burst that
   // holds three glass men still while it scorches two hale warriors is a trade a company makes.
   private static friendly(ability: ArenaAbility, actor: Fighter, ours: Fighter[]): number {
+    if (!ours.length) { return 0; }
     const worst = Tactics.worst(ability, actor);
     return ours.reduce((n, f) => n - (f.hp <= worst ? 100 : 15), 0);
   }

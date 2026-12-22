@@ -10,6 +10,7 @@ export class Targeting {
     const own = Effecting.given.modifiers(actor), turned = !!own.changeAllegiance, sees = !!own.seeInvisible;
     // What the act names and the place (it, here) are no one in a fight: an ability aimed only so is not offered there.
     if (target === 'it' || target === 'here') { return []; }
+    const enemy = target === 'enemy' || target === 'enemies' || target === 'random enemy' || target === 'random enemies';
     return fighters.filter(f => {
       const friend = (f.team === actor.team) !== turned;
       if (target === 'dead ally') { return f.hp === 0 && friend; }
@@ -19,7 +20,6 @@ export class Targeting {
       // Orsino lets whoever aims at it save to reach it after all; Kyr's is beyond reach while it lasts.
       if (f.id !== actor.id && Effecting.given.modifiers(f).untargetable) { return false; }
       if (target === 'all') { return true; }
-      const enemy = ['enemy', 'enemies', 'random enemy', 'random enemies'].includes(target);
       // The one foe gone for is never one unseen (Orsino's invisible), unless the invisible are seen; what falls on
       // every foe falls on them too.
       if (target === 'enemy' && !friend && !sees && Effecting.given.modifiers(f).invisible) {
@@ -31,13 +31,15 @@ export class Targeting {
   // Whom each of an ability's effects can be aimed at, of the kind it needs when the whole ability needs one (charm on
   // people, turn undead on the dead), by id; none if any reaches no one, when the ability is not offered at all.
   // Reckoned once an ability: it had been reckoned again for every fighter weighed as a target, most of the time a
-  // forecast's trials spent (OR-114).
-  static reach(effects: ArenaAbility['effects'], actor: Fighter, fighters: Fighter[]):
-    Map<ArenaAbility['effects'][number], Set<string>> | undefined {
+  // forecast's trials spent (OR-114). known: whom each kind of target comes to for this actor as the fight stands,
+  // for one who asks of ability after ability (FightOptions), so that each is worked out once for them all.
+  static reach(effects: ArenaAbility['effects'], actor: Fighter, fighters: Fighter[],
+    known = new Map<Target, Fighter[]>()): Map<ArenaAbility['effects'][number], Set<string>> | undefined {
     const kind = effects.every(effect => effect.targetTrait), reach = new Map<ArenaAbility['effects'][number], Set<string>>();
     for (const effect of effects) {
-      const ids = new Set(Targeting.candidates(effect.target, actor, fighters)
-        .filter(f => !kind || Targeting.bears(f, effect.targetTrait!)).map(f => f.id));
+      let whom = known.get(effect.target);
+      if (!whom) { whom = Targeting.candidates(effect.target, actor, fighters); known.set(effect.target, whom); }
+      const ids = new Set((kind ? whom.filter(f => Targeting.bears(f, effect.targetTrait!)) : whom).map(f => f.id));
       if (!ids.size) { return undefined; }
       reach.set(effect, ids);
     }
