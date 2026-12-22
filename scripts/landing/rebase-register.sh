@@ -9,8 +9,7 @@ owner=$(git worktree list --porcelain | awk 'NR == 1 { print $2 }')
   && { echo "REFUSED: a rebase in the owner's checkout"; exit 9; }
 # The branch as it was and where it forked, for the ledger's keys both sides moved (below, after the measurement).
 git fetch -q origin && orig=$(git rev-parse HEAD) && fork=$(git merge-base origin/main HEAD) \
-  && git -c 'merge.ratchets.driver=bun scripts/ratchets.ts merge %O %A %B' \
-  -c 'merge.features.driver=bun scripts/landing/features-merge.ts %O %A %B' rebase origin/main > /dev/null 2>&1
+  && "$L/merge-drivers.sh" . && git rebase origin/main > /dev/null 2>&1
 for i in $(seq 1 80); do
   [ -d "$(git rev-parse --git-path rebase-merge)" ] || [ -d "$(git rev-parse --git-path rebase-apply)" ] || break
   files=$(git diff --name-only --diff-filter=U)
@@ -25,7 +24,8 @@ for i in $(seq 1 80); do
       # refused a key (a ratchet weakened, a direction changed): run again here so that the stop names the key
       # (OR-8609: four stops of 14 December said "STOP: ratchets.json" alone, and were resolved to main's file).
       ratchets.json) d=$(mktemp -d); { git show ":1:$f" 2> /dev/null || echo '{}'; } > "$d/b"
-        git show ":2:$f" > "$d/o" && git show ":3:$f" > "$d/t" && bun scripts/ratchets.ts merge "$d/b" "$d/o" "$d/t" \
+        git show ":2:$f" > "$d/o" && git show ":3:$f" > "$d/t" \
+          && bun --config=/dev/null "$L/ledger-merge.ts" ratchets "$d/b" "$d/o" "$d/t" \
           2> "$d/e" && cp "$d/o" "$f" && git add "$f" \
           || { echo "STOP: $f: $(sed -n 's/^error: //p' "$d/e" | head -1)"; git rebase --abort; exit 2; } ;;
       doc/architecture/feature-map.json) python3 "$L/feature-map-merge.py" || { git rebase --abort; exit 2; } ;;
@@ -55,16 +55,24 @@ for i in $(seq 1 80); do
     if echo "$files" | grep -qx doc/architecture/features.json; then
       bun scripts/features-format.ts --write || { git rebase --abort; exit 2; }
     fi
-    bash scripts/bootstrap-artifacts.sh > /dev/null 2>&1
+    # The generated files where something written here reads them; else once, when the rebase is through (11 s each time,
+    # a commit at a time, until OR-8706).
+    [ -z "${regen:-}${features:-}${digest:-}" ] || bash scripts/bootstrap-artifacts.sh > /dev/null 2>&1
     [ -z "${regen:-}" ] || bun -e "import { AssetCatalog } from './src/cli/asset-catalog'; await AssetCatalog.write(process.cwd());"
     [ -z "${features:-}" ] || bun scripts/features.ts census --write > /dev/null 2>&1
     [ -z "${digest:-}" ] || { bun scripts/kyr-corpus-digest.ts --write > /dev/null 2>&1 && git add test/fixtures/kyr-corpus-digest.json; }
-    git add doc/architecture/record.md doc/architecture/bugs.md doc/architecture/features.json doc/architecture/register-kinds.json doc/features test/timings.json ratchets.json 2> /dev/null; regen=; features=; digest=
+    # What is still in conflict, by its name: one path of a list that a tree lacked had added none of them.
+    git diff --name-only --diff-filter=U | xargs -r git add --; regen=; features=; digest=
   fi
-  GIT_EDITOR=true git -c 'merge.ratchets.driver=bun scripts/ratchets.ts merge %O %A %B' \
-    -c 'merge.features.driver=bun scripts/landing/features-merge.ts %O %A %B' rebase --continue > /dev/null 2>&1 || true
+  GIT_EDITOR=true git rebase --continue > /dev/null 2>&1 || true
 done
+# A rebase still open after so many rounds stands on main too, with some of the branch's commits not yet applied: it had
+# been read as rebased, and what was left of the branch gone from the landing (found by replay, OR-8706).
+[ ! -d "$(git rev-parse --git-path rebase-merge)" ] && [ ! -d "$(git rev-parse --git-path rebase-apply)" ] \
+  || { echo "STOP: the rebase does not finish at $(git rev-parse --short REBASE_HEAD): $(git diff --name-only --diff-filter=U | tr '\n' ' ')"
+    git rebase --abort; exit 2; }
 git merge-base --is-ancestor origin/main HEAD || { echo "NOT REBASED (a dirty tree, or a stop)"; exit 4; }
+bash scripts/bootstrap-artifacts.sh > /dev/null 2>&1
 # Each trace whose checksums both sides moved (the conflict above), or either side since the fork (main's re-pin under
 # a branch that moved the world too), played again here and re-pinned where it comes where it came.
 moved=$(git diff --name-only "${fork:-HEAD}" HEAD -- 'test/fixtures/traces/*.transcript.json' | xargs -r -n1 basename \
@@ -76,6 +84,8 @@ if [ -f ratchets.json ]; then
   # the knowledge door …) written again from the tree as rebased, so a key both sides lowered holds the code's reading.
   bun scripts/ratchets.ts update || { echo "RATCHET MEASUREMENT WENT BACK"; exit 5; }
   git diff --quiet ratchets.json || git commit -q -m "Measure ratchets after the rebase" ratchets.json
+  # What the branch holds weaker than main: told, never a bar (a branch rebased by hand meets no merge to read it).
+  bun scripts/ratchets.ts loosened origin/main
   # Those it cannot (the walks: quality, quantity …), where both sides moved a key: the command, for a person or CI.
   if [ -n "${fork:-}" ] && git cat-file -e "$fork:ratchets.json" 2> /dev/null \
     && git cat-file -e "$orig:ratchets.json" 2> /dev/null; then
@@ -85,9 +95,10 @@ if [ -f ratchets.json ]; then
 fi
 # Rows filed in the record since the two registers (doc/architecture/registers.md) moved to them: the buglist, a
 # feature file, or the bankrupt batch (scripts/features/migrate.ts, re-runnable), committed on their own.
-bun scripts/features.ts migrate --apply > /dev/null 2>&1 && bash scripts/bootstrap-artifacts.sh > /dev/null 2>&1
+bun scripts/features.ts migrate --apply > /dev/null 2>&1
 git add doc/architecture/record.md doc/architecture/bugs.md doc/architecture/features.json doc/architecture/register-kinds.json doc/features 2> /dev/null
-git diff --cached --quiet || git commit -q -m "The rows filed in the record since moved to the two registers (bun scripts/features.ts migrate --apply)"
+git diff --cached --quiet || { git commit -q -m "The rows filed in the record since moved to the two registers (bun scripts/features.ts migrate --apply)"
+  bash scripts/bootstrap-artifacts.sh > /dev/null 2>&1; }
 d=$(cat doc/architecture/record.md doc/architecture/bugs.md 2> /dev/null | grep -o "^| [A-Z0-9]*-[0-9]* |" | sort | uniq -d)
 [ -z "$d" ] || { echo "DUPLICATE ROWS: $d"; exit 3; }
 echo "rebased onto $(git rev-parse --short origin/main)"

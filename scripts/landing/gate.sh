@@ -43,8 +43,11 @@ for g in check:fast test:small; do
   "$L/../machine/cache-seed.sh" out "$G" >> "$S/${TAG}-run.log" 2>&1
 done
 # Main may have moved while the gates ran: rebased again with the register's resolver, so land.sh's own rebase meets
-# nothing (and land.sh runs check:fast again when main moved).
-"$L/rebase-register.sh" >> "$S/${TAG}-run.log" 2>&1 || { echo "rebase exit $?" >> "$S/${TAG}-run.log"; done_ 1; }
+# nothing (and land.sh runs check:fast again when main moved). Where main stands as it did, there is nothing to do: the
+# tree was rebased, measured and gated on it (19 s of a landing's median, OR-8706).
+git fetch -q origin
+git merge-base --is-ancestor origin/main HEAD || "$L/rebase-register.sh" >> "$S/${TAG}-run.log" 2>&1 \
+  || { echo "rebase exit $?" >> "$S/${TAG}-run.log"; done_ 1; }
 KYRIE_LAND_FF=$R scripts/landing/land.sh "$(git rev-parse HEAD)" > "$S/${TAG}-land.log" 2>&1; r=$?
 echo "land exit $r" >> "$S/${TAG}-run.log"
 done_ $r

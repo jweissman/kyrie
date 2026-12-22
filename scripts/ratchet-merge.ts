@@ -1,5 +1,8 @@
 export type Ratchet = { direction: 'min' | 'max'; value: number };
 export type RatchetLedger = Record<string, Ratchet>;
+// What a weakening is read against beside its ancestor: main's own value, where main's ledger is given, and whether the
+// key is half of an exact count on every side.
+export interface Against { main?: Ratchet; given?: boolean; recount?: boolean }
 
 // The ledger's three-way merge: git's merge driver for ratchets.json (.gitattributes; rebase-register.sh, land.sh and
 // worktree.sh name it) and Ratchets.update's write-back of a measurement. Key by key:
@@ -14,29 +17,44 @@ export type RatchetLedger = Record<string, Ratchet>;
 //   (a file moved: knowledge-door.["src/ui/services.ts","facts"], gone from main, stopped every one of those rebases).
 //   Removed on one side and tightened on the other, the tightened kept: a limit stays where one was asked;
 // - weakened on either side against the ancestor (a `min` raised, a `max` lowered), or a direction changed: refused
-//   by the key's name, for a person to resolve. In a rebase the ancestor is the branch's own parent, so a loosening
-//   the owner ruled on main also stops a branch forked before it that touches the ledger: resolved once, by hand.
+//   by the key's name, for a person to resolve; every refused key is named at once.
+// Three weakenings are none against main, and pass (OR-8706: nine of the forty-four rebases that stopped in December
+// had stopped on one of the kind, each resolved by hand to what is taken here). The ancestor in a rebase is the
+// branch's own parent, never main; so main's own ledger may be given beside the three, as the bar:
+// - a branch's later commit takes back part of what its earlier one had tightened, and stands no weaker than main: a
+//   fall against main still (corpus.read, 1,582,856 then 1,582,860, main's far above both);
+// - main itself holds the weaker value, ruled and landed since the fork, and the branch left the key alone: main's;
+// - an exact count, kept as an equal `.min` and `.max` (reads-census.held), moved on one side alone: a recount, held
+//   by its spec's equality on either side of it. Moved to two different counts, it is refused, to be measured.
+// A value weaker than main's is refused as it was, whoever wrote it.
 export class RatchetMerge {
-  static merge(base: RatchetLedger, ours: RatchetLedger, theirs: RatchetLedger): RatchetLedger {
-    const merged: RatchetLedger = {};
+  static merge(base: RatchetLedger, ours: RatchetLedger, theirs: RatchetLedger, bar?: RatchetLedger): RatchetLedger {
+    const merged: RatchetLedger = {}, refused: string[] = [];
     for (const key of [...new Set([...Object.keys(base), ...Object.keys(ours), ...Object.keys(theirs)])].sort()) {
-      const kept = this.key(key, base[key], [ours[key], theirs[key]]);
-      if (kept) { merged[key] = kept; }
+      const recount = this.exact(key, base) && this.exact(key, ours) && this.exact(key, theirs);
+      try {
+        const kept = this.key(key, base[key], [ours[key], theirs[key]], { main: bar?.[key], given: !!bar, recount });
+        if (kept) { merged[key] = kept; }
+      } catch (error) { refused.push((error as Error).message); }
     }
+    if (refused.length) { throw new Error(refused.join('; ')); }
     return merged;
   }
-  static key(key: string, ancestor: Ratchet | undefined,
-    [left, right]: [Ratchet | undefined, Ratchet | undefined]): Ratchet | undefined {
+  static key(key: string, ancestor: Ratchet | undefined, [left, right]: [Ratchet | undefined, Ratchet | undefined],
+    against: Against = {}): Ratchet | undefined {
     const sides = [ancestor, left, right].filter((side): side is Ratchet => side !== undefined);
     for (const side of sides) { this.valid(key, side); }
     if (new Set(sides.map(side => side.direction)).size > 1) {
       throw new Error(`Incompatible ratchet: ${key} (its direction differs between the sides)`);
     }
-    if (ancestor) { this.held(key, ancestor, left, 'ours'); this.held(key, ancestor, right, 'theirs'); }
+    if (ancestor) { this.held(key, ancestor, [left, right], against); }
     if (!left || !right) {
       const one = left ?? right;
       return !one || (ancestor && one.value === ancestor.value) ? undefined : one;
     }
+    // One side alone moved it: that side's value, which the bars above may have let be the weaker.
+    if (ancestor && left.value === ancestor.value) { return right; }
+    if (ancestor && right.value === ancestor.value) { return left; }
     const choose = left.direction === 'min' ? Math.min : Math.max;
     return { direction: left.direction, value: choose(left.value, right.value) };
   }
@@ -45,11 +63,40 @@ export class RatchetMerge {
       throw new Error(`Invalid ratchet: ${key}`);
     }
   }
-  static held(key: string, ancestor: Ratchet, side: Ratchet | undefined, name: string): void {
-    if (side && (side.direction === 'min' ? side.value > ancestor.value : side.value < ancestor.value)) {
-      throw new Error(`Weakened ratchet: ${key} (${name} ${ancestor.value} -> ${side.value}, a ${ancestor.direction}`
-        + '); a ratchet only tightens, and a loosening is resolved by a person');
+  static weaker(side: Ratchet, than: Ratchet): boolean {
+    return side.direction === 'min' ? side.value > than.value : side.value < than.value;
+  }
+  // Half of an exact count: a key ending .min or .max whose other half holds the same value.
+  static exact(key: string, ledger: RatchetLedger): boolean {
+    const [, stem, end] = /^(.*)\.(min|max)$/.exec(key) ?? [];
+    const own = ledger[key], other = stem && ledger[`${stem}.${end === 'min' ? 'max' : 'min'}`];
+    return !!own && !!other && own.direction === end && own.direction !== other.direction && own.value === other.value;
+  }
+  private static held(key: string, ancestor: Ratchet, [left, right]: [Ratchet | undefined, Ratchet | undefined],
+    { main, given, recount }: Against): void {
+    const [stood, stands] = [left?.value === ancestor.value, right?.value === ancestor.value];
+    if (recount && left && right && !stood && !stands && left.value !== right.value) {
+      throw new Error(`Exact count moved on both sides: ${key} (${ancestor.value} -> ${left.value} and ${right.value})`
+        + ['', ...this.remeasure([key])].join('; measure it again: '));
     }
+    if (left && this.weaker(left, ancestor) && !(stands && (recount || main?.value === left.value))) {
+      this.refuse(key, ancestor, left, 'ours');
+    }
+    // No weaker than main's; or a key main never had, which the branch brought (its own earlier commit is in ours).
+    const within = right && (main ? !this.weaker(right, main) : given && left);
+    if (right && this.weaker(right, ancestor) && !within && !(recount && stood)) {
+      this.refuse(key, ancestor, right, 'theirs');
+    }
+  }
+  private static refuse(key: string, ancestor: Ratchet, side: Ratchet, name: string): never {
+    throw new Error(`Weakened ratchet: ${key} (${name} ${ancestor.value} -> ${side.value}, a ${ancestor.direction}`
+      + '); a ratchet only tightens, and a loosening is resolved by a person');
+  }
+  // What a ledger holds weaker than another's (main's): said by the gate of a branch rebased by hand, whose loosenings
+  // no merge reads (OR-8706: thirty-eight in December, each found only by whoever read the commit).
+  static loosened(main: RatchetLedger, now: RatchetLedger): string[] {
+    return Object.entries(now).filter(([key, side]) => main[key] && main[key].direction === side.direction
+      && this.weaker(side, main[key])).map(([key, side]) => `${key} ${main[key]!.value} -> ${side.value}`);
   }
   // The keys both sides moved from the ancestor: their merged value is the stricter of two readings, not a reading of
   // the code put together.

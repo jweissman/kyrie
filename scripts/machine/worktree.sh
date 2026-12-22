@@ -29,11 +29,8 @@ if [ -z "${FULL:-}" ]; then
   mkdir -p "$(dirname "$f")" && printf '/*\n!/assets/\n' > "$f"
 fi
 git -C "$P" read-tree -mu HEAD
-git -C "$P" config --worktree merge.ratchets.name 'direction-aware ratchet ledger'
-git -C "$P" config --worktree merge.ratchets.driver 'bun scripts/ratchets.ts merge %O %A %B'
-# features.json's keyed placements merged by key, main's value kept on a clash (scripts/landing/features-merge.ts).
-git -C "$P" config --worktree merge.features.name 'features.json keyed placements by key'
-git -C "$P" config --worktree merge.features.driver 'bun scripts/landing/features-merge.ts %O %A %B'
+# The ledgers and the registers, merged by key or by row (.gitattributes), for a rebase by hand too.
+"$here/../landing/merge-drivers.sh" "$P"
 (cd "$P" && bun install --frozen-lockfile > /dev/null)
 # The generated files: bun install skips the postinstall bootstrap when nothing changed (OR-7780).
 (cd "$P" && bash scripts/bootstrap-artifacts.sh > /dev/null)

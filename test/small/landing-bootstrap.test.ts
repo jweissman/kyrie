@@ -24,10 +24,13 @@ describe('the landing scripts bootstrap their generated files', () => {
     expect(at).toBeGreaterThan(text.indexOf('rebase -q origin/main'));
     expect(at).toBeLessThan(text.indexOf('bun run check:fast'));
   });
-  test('the merge driver is declared and passed wherever a tree is rebased or stacked', () => {
-    expect(read('.gitattributes')).toContain('doc/architecture/features.json merge=features');
+  test('every merge driver asked for is named to git, wherever a tree is made, rebased or stacked', () => {
+    const drivers = read('scripts/landing/merge-drivers.sh');
+    const asked = [...read('.gitattributes').matchAll(/merge=(\w+)/g)].map(m => m[1]!);
+    expect(asked).toContain('features');
+    expect(asked.filter(name => !drivers.includes(`name ${name} `))).toEqual([]);
     for (const path of ['scripts/machine/worktree.sh', 'scripts/landing/land.sh', 'scripts/landing/stack.sh',
-      'scripts/landing/rebase-register.sh']) { expect(read(path)).toContain('merge.features.driver'); }
+      'scripts/landing/rebase-register.sh']) { expect(read(path)).toContain('/merge-drivers.sh"'); }
   });
 });
 

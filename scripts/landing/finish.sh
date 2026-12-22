@@ -9,6 +9,10 @@ owner=$(git worktree list --porcelain | awk 'NR == 1 { print $2 }')
 br=$(git rev-parse --abbrev-ref HEAD); log=${TMPDIR:-/tmp}/kyrie-finish-$br.log
 bash scripts/bootstrap-artifacts.sh > /dev/null 2>&1
 bun run web:build > /dev/null 2>&1
+# The censuses the branch moved for the better, written and committed as the gate would write them; one it moved for the
+# worse stops here, by its name, before the lanes (OR-8706).
+bun scripts/ratchets.ts update || { echo "$br RATCHETS WENT BACK"; exit 1; }
+git diff --quiet ratchets.json || git commit -q -m "Ratchets measured where they fell" ratchets.json
 scripts/machine/heavy.sh bun run check:fast > "$log" 2>&1 || { echo "$br FAST FAILED ($log)"; exit 1; }
 scripts/machine/heavy.sh bun run test:small >> "$log" 2>&1 || { echo "$br SMALL FAILED ($log)"; grep "(fail)" "$log" | head -5; exit 1; }
 git push -q -f origin "HEAD:$br"

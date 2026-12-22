@@ -1,2 +1,8 @@
 ratchets.json merge=ratchets
+test/timings.json merge=timings
 doc/architecture/features.json merge=features
+doc/architecture/bugs.md merge=register
+doc/architecture/record.md merge=register
+doc/architecture/register-kinds.json merge=register
+doc/architecture/registers-migration.json merge=register
+doc/features/**/*.feature merge=register

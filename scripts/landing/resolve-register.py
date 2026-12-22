@@ -27,26 +27,20 @@ def merge3(base, ours, theirs):
 HUNK = re.compile(r'<<<<<<< [^\n]*\n(.*?)=======\n(.*?)>>>>>>> [^\n]*\n', re.S)
 ROW = lambda l: (re.match(r'\s*\|\s*([A-Z]+-\d+)\s*\|', l) or [None, l])[1]
 PAIR = re.compile(r'"([A-Z]+-\d+)"\s*:\s*"([^"]*)"')
-bad = 0
-for p in sys.argv[1:]:
+# A file with its conflicts resolved, from its text with their marks in it and its three versions; raises where it cannot.
+def resolved(p, s, was, ours, theirs):
     if p.endswith('test/timings.json'):
         # Each spec's kept time: the union, the commit being applied winning where both changed (indent 2, its form).
-        try:
-            m = merge3(json.loads(stage(1, p) or '{}'), json.loads(stage(2, p)), json.loads(stage(3, p)))
-            open(p, 'w').write(json.dumps(m, indent=2) + '\n'); continue
-        except Exception as e: print(f'unresolved {p}: {e}'); bad = 1; continue
+        return json.dumps(merge3(json.loads(was or '{}'), json.loads(ours), json.loads(theirs)), indent=2) + '\n'
     if p.endswith('register-kinds.json'):
-        try:
-            m = merge3(json.loads(stage(1, p) or '{}'), json.loads(stage(2, p)), json.loads(stage(3, p)))
-            open(p, 'w').write(json.dumps(m, indent=1, ensure_ascii=False) + '\n'); continue
-        except Exception as e: print(f'unresolved {p}: {e}'); bad = 1; continue
-    s = open(p).read()
+        return json.dumps(merge3(json.loads(was or '{}'), json.loads(ours), json.loads(theirs)), indent=1,
+            ensure_ascii=False) + '\n'
     if p.endswith('.feature'):
         # Scenarios added at a file's end on both sides: both kept, ours first, a blank line between.
         both = lambda m: m.group(1) + ('\n' if m.group(1).strip() and m.group(2).strip() and not m.group(1).endswith('\n\n') else '') + m.group(2)
-        open(p, 'w').write(HUNK.sub(both, s)); continue
+        return HUNK.sub(both, s)
     if p.endswith('.md'):
-        base = {ROW(l): l for l in stage(1, p).split('\n') if l}
+        base = {ROW(l): l for l in was.split('\n') if l}
         def res(m):
             o = [l for l in m.group(1).split('\n') if l]; t = [l for l in m.group(2).split('\n') if l]
             od = {ROW(l): l for l in o}; td = {ROW(l): l for l in t}
@@ -54,7 +48,7 @@ for p in sys.argv[1:]:
             out = [pick(ROW(l), base, od, td) for l in o if not gone(ROW(l))] + [l for l in t if ROW(l) not in od and not gone(ROW(l))]
             return '\n'.join(out) + '\n'
     else:
-        base = dict(PAIR.findall(stage(1, p)))
+        base = dict(PAIR.findall(was))
         def res(m):
             od = dict(PAIR.findall(m.group(1))); td = dict(PAIR.findall(m.group(2)))
             ks = list(od) + [k for k in td if k not in od]
@@ -69,7 +63,38 @@ for p in sys.argv[1:]:
     if p.endswith('.json'):
         # A hunk's pairs are written each with its comma: where the hunk closed an object, drop the last.
         s = re.sub(r',(\s*\n\s*[}\]])', r'\1', s)
-        try: json.loads(s)
-        except Exception as e: print(f'unresolved {p}: {e}'); bad = 1; continue
+        json.loads(s)
+    return s
+# As git's merge driver (.gitattributes: merge=register; merge-drivers.sh), so that a plain rebase, a cherry-pick and a
+# stack resolve them too, in a worktree of anyone's: %O %A %B %P, the result written to %A. Nobody reads what a driver
+# has merged, so it takes only what cannot be read two ways, and leaves the rest a conflict (for rebase-register.sh, or
+# a person): in a table, hunks of rows alone, no row of them changed on both sides; in a feature file, scenarios both
+# sides added at one place.
+def driver(o, a, b, p):
+    def merged(*how): return subprocess.run(['git', 'merge-file', '-p', *how, a, o, b], capture_output=True, text=True)
+    r = merged()
+    if r.returncode < 0 or r.returncode > 127: return 1
+    s, was, ours, theirs = r.stdout, *(open(f).read() for f in (o, a, b))
+    if r.returncode:
+        lines = [l for m in HUNK.finditer(s) for l in (m.group(1) + m.group(2)).split('\n') if l.strip()]
+        of = lambda text: {ROW(l): l for l in text.split('\n') if ROW(l) != l}
+        was_, a_, b_ = of(was), of(ours), of(theirs)
+        rows = p.endswith('.md') and all(ROW(l) != l for l in lines) \
+            and not any(k in b_ and b_[k] != l and was_.get(k) not in (l, b_[k]) for k, l in a_.items())
+        added = p.endswith('.feature') and not re.search(r'^\|{7}[^\n]*\n(?!=======\n)', merged('--diff3').stdout, re.M)
+        if not (rows or added or p.endswith('.json')):
+            open(a, 'w').write(s)
+            return 1
+        try: s = resolved(p, s, was, ours, theirs)
+        except Exception:
+            open(a, 'w').write(s)
+            return 1
+    open(a, 'w').write(s)
+    return 0
+if sys.argv[1:2] == ['--driver']: sys.exit(driver(*sys.argv[2:6]))
+bad = 0
+for p in sys.argv[1:]:
+    try: s = resolved(p, open(p).read(), *(stage(n, p) for n in (1, 2, 3)))
+    except Exception as e: print(f'unresolved {p}: {e}'); bad = 1; continue
     open(p, 'w').write(s)
 sys.exit(2 if bad else 0)

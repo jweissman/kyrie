@@ -63,6 +63,31 @@ describe('ratchet ledger merge', () => {
     expect(RatchetMerge.merge(fork, { kept: min(5) }, { kept: min(5) })).toEqual({ kept: min(5) });
     expect(() => RatchetMerge.merge(fork, { kept: min(5) }, { ...fork, [moved]: min(3) })).toThrow();
   });
+  // OR-8706: December's stops on a weakening that was none against main (scripts/ratchet-merge.ts, the bar).
+  it('reads a weakening against main\'s own ledger where it is given', () => {
+    const at = (value: number) => ({ words: min(value) });
+    expect(RatchetMerge.merge(at(80), at(80), at(84), at(100))).toEqual(at(84));
+    expect(() => RatchetMerge.merge(at(80), at(80), at(84))).toThrow('Weakened ratchet: words (theirs 80 -> 84');
+    expect(() => RatchetMerge.merge(at(80), at(80), at(101), at(100))).toThrow('Weakened ratchet: words');
+    expect(RatchetMerge.merge(at(100), at(120), at(100), at(120))).toEqual(at(120));
+    expect(() => RatchetMerge.merge(at(100), at(120), at(90), at(120))).toThrow('Weakened ratchet: words (ours');
+    // A key the branch brought and main never had; one main removed is not the branch's to weaken.
+    expect(RatchetMerge.merge(at(80), at(80), at(84), {})).toEqual(at(84));
+    expect(() => RatchetMerge.merge(at(80), {}, at(84), {})).toThrow('Weakened ratchet: words');
+  });
+  it('takes an exact count moved on one side as a recount, and refuses one moved two ways', () => {
+    const at = (value: number) => ({ 'reads-census.held.max': max(value), 'reads-census.held.min': min(value) });
+    expect(RatchetMerge.merge(at(585), at(585), at(584))).toEqual(at(584));
+    expect(RatchetMerge.merge(at(585), at(586), at(585))).toEqual(at(586));
+    expect(() => RatchetMerge.merge(at(585), at(584), at(583))).toThrow('Exact count moved on both sides');
+    const band = { 'x.max': max(3), 'x.min': min(9) };
+    expect(() => RatchetMerge.merge(band, band, { ...band, 'x.max': max(2) })).toThrow('Weakened ratchet: x.max');
+  });
+  it('names every key it refuses, and what a ledger holds weaker than main\'s', () => {
+    const main = { a: min(1), b: max(5), c: min(3) }, now = { a: min(2), b: max(4), c: min(2), d: min(9) };
+    expect(() => RatchetMerge.merge(main, main, now)).toThrow(/ a \(.*; .* b \(/);
+    expect(RatchetMerge.loosened(main, now)).toEqual(['a 1 -> 2', 'b 5 -> 4']);
+  });
   it('never raises a falling limit or lowers a rising limit', () => {
     const ledger = Ratchets.read('ratchets.json');
     for (const [key, ratchet] of Object.entries(ledger)) {

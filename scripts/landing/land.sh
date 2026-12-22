@@ -10,7 +10,7 @@
 # (default /var/tmp/kyrie/land.lock), KYRIE_LAND_LOGS (default /var/tmp/kyrie), KYRIE_LAND_FF (a checkout to
 # fast-forward once it has landed, e.g. the owner's; none by default).
 set -u
-from=$(git rev-parse --show-toplevel)
+from=$(git rev-parse --show-toplevel) H=$(cd "$(dirname "$0")" && pwd)
 L=${KYRIE_LAND_TREE:-/var/tmp/kyrie/wt-land} logs=${KYRIE_LAND_LOGS:-/var/tmp/kyrie}
 [ -d "$L" ] || git -C "$from" worktree add -q --detach "$L" origin/main || exit 1
 exec 9>"${KYRIE_LAND_LOCK:-/var/tmp/kyrie/land.lock}"
@@ -22,8 +22,7 @@ for i in $(seq 1 40); do
   if [ "$busy" = "0" ]; then
     git fetch -q
     if ! git merge-base --is-ancestor origin/main HEAD; then
-      git -c "merge.features.driver=bun scripts/landing/features-merge.ts %O %A %B" \
-        -c "merge.ratchets.driver=bun scripts/ratchets.ts merge %O %A %B" rebase -q origin/main \
+      "$H/merge-drivers.sh" . && git rebase -q origin/main \
         || { echo "REBASE CONFLICT"; git rebase --abort; exit 1; }
       # The generated files, which bun install does not write again when nothing changed (OR-7780).
       bash scripts/bootstrap-artifacts.sh > "$logs/land-bootstrap.log" 2>&1 || { echo "BOOTSTRAP RED"; exit 1; }

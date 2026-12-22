@@ -38,8 +38,8 @@ following:
 - It makes a sparse checkout without `assets/`, the owner's 1.7 GB of paintings. The setting is made for that
   worktree alone, never in the shared `.git/config`. `FULL=1` makes a full checkout, which you need for painting work
   and the images lane.
-- It sets the two merge drivers for this worktree: `ratchets.json` merged key by key, and `features.json` merged by
-  key.
+- It sets the merge drivers for this worktree ([merge-drivers.sh](../../scripts/landing/merge-drivers.sh)): the
+  ratchets, the kept times and `features.json` merged by key, the registers by row. A plain `git rebase` uses them.
 - It runs `bun install --frozen-lockfile`, then `bash scripts/bootstrap-artifacts.sh`, then seeds tsc's and the Kyr
   parse store's caches from `/var/tmp/kyrie/cache-seed` ([cache-seed.sh](../../scripts/machine/cache-seed.sh)).
 
@@ -226,10 +226,10 @@ fall and a `max` may only rise. Census specs in `test/small` read the ledger and
   only gains. It fails if a measure went back.
 - `bun scripts/ratchet-census.ts [--each]` lists every ratchet by family, with its gap to zero.
 - The merge driver ([scripts/ratchet-merge.ts](../../scripts/ratchet-merge.ts)) keeps the stricter value of a key
-  that both sides moved. It refuses a key that either side weakened, naming it. rebase-register.sh then measures again
+  that both sides moved, and refuses one weaker than main's, naming it. rebase-register.sh then measures again
   and prints the commands for keys it cannot measure (the quality and quantity walks).
 - Ratchets may move on a branch. On main they only ever fall. The merge driver catches a loosening only when both
-  sides touched the file; a hand-raised value on one branch is caught by review alone.
+  sides touched the file; the rebase says every key held weaker than main's (`LOOSENED AGAINST`), for a person.
 
 ### The experience gate: `bun run quality`
 
@@ -315,7 +315,7 @@ holds no deploy.
 |---|---|
 | [rebase-register.sh](../../scripts/landing/rebase-register.sh) (`scripts/support rebase`) | Rebases the worktree onto origin/main. It resolves the register's conflicts by row (`resolve-register.py`), `planning.json` (`planning-merge.py`), `feature-map.json`, the ratchets (by key), timings, the corpus digest and kept traces (re-pinned). It runs `ratchets.ts update`, `features.ts migrate --apply` and a duplicate-id check. Any other conflict aborts with `STOP: <file>`. It refuses the owner's checkout. |
 | [reverts-guard.sh](../../scripts/landing/reverts-guard.sh) | Refuses a stack that deletes a file main touched in the last three days. `REVERTS_OK=1` passes it knowingly. Delete a spec only by judgment, never to hide a red. |
-| [gate.sh](../../scripts/landing/gate.sh) (`WT= TAG= SHA=`) | Works in a throwaway worktree (`/var/tmp/kyrie/wt-gate`) at the sha. It rebases, installs, runs the reverts guard, then check:fast and test:small under heavy.sh, each retried once on failure. It rebases again and calls land.sh with `KYRIE_LAND_FF` set to the owner's checkout. Logs are in `/var/tmp/kyrie/logs/<tag>-*.log`. |
+| [gate.sh](../../scripts/landing/gate.sh) (`WT= TAG= SHA=`) | Works in a throwaway worktree (`/var/tmp/kyrie/wt-gate`) at the sha. It rebases, installs, runs the reverts guard, then check:fast and test:small under heavy.sh, each retried once on failure. If main moved it rebases again; it calls land.sh with `KYRIE_LAND_FF` set to the owner's checkout. Logs are in `/var/tmp/kyrie/logs/<tag>-*.log`. |
 | [land.sh](../../scripts/landing/land.sh) `<sha>` | Under a lock, in `/var/tmp/kyrie/wt-land`, it waits until main's push and Pages runs are idle. If main moved, it rebases with the merge drivers, re-bootstraps and runs check:fast. It runs the full `bun run lint`, then lists the register rows that cite a changed spec (`READ AGAIN:`). It pushes and watches its own CI run by head sha, printing `CI GREEN` or `CI RED`. It fast-forwards `KYRIE_LAND_FF` only to a green main. |
 | [stack.sh](../../scripts/landing/stack.sh) `<sha>…` | Cherry-picks a batch onto the current worktree's HEAD, resolving the register's files as the rebase does. Any other conflict stops with `STOP at <sha>: <file>` (exit 2). It refuses the owner's checkout. |
 | [queue.sh](../../scripts/landing/queue.sh) `[--watch] <file>` | Lands a queue file's lines in order (below). |
@@ -561,14 +561,14 @@ as words only. The written rows are the next revision's work.
 | 8 | Never edit, stash or rebase in the owner's checkout | **Partly** | rebase-register.sh, stack.sh and finish.sh refuse it. Edits and `git stash` are stopped by AGENTS.md alone. |
 | 9 | No test over ten seconds on the push lane | **Enforced** | test-lane.ts picks files by kept time; `test/small/push-lane` |
 | 10 | Every new spec lands with a kept time | **Enforced** | the `untimed-specs` ratchet, `test/small/untimed-held` (outside test/small). Not raising that ceiling by hand is written only (AGENTS.md). |
-| 11 | Ratchets only fall on main | **Partly** | The census specs fail above the ledger. The merge driver refuses a weakened key. `ratchets.ts update` in the rebase fails a regression. A value raised by hand on one branch passes unless review catches it. |
+| 11 | Ratchets only fall on main | **Partly** | The census specs fail above the ledger. The merge driver refuses a weakened key. `ratchets.ts update` in the rebase fails a regression. A value raised by hand on one branch is said by the rebase (`LOOSENED AGAINST`) and stopped by nothing. |
 | 12 | Never widen a quality or quantity band to pass | **Written** | AGENTS.md. The nightly fails on a breach, but a widened band in baseline.json is not detected. |
 | 13 | Gate on the exit status, never a grep of the output | **Partly** | gate.sh and queue.sh use exit statuses. Commands run by hand rely on AGENTS.md. |
 | 14 | Guard spec paths: a bare `bun test` runs the whole suite | **Partly** | CI fails on an empty lane. By hand: handover-2026-12-07.md and AGENTS.md. |
 | 15 | Heavy runs go through heavy.sh | **Partly** | check:fast, gate.sh and finish.sh use it. `bun run test:small` and `bun test` do not. |
 | 16 | Flaky specs are quarantined with why and a lower replacement | **Partly** | test-lane.ts and test-small.sh hold quarantined specs out, and test-lane.ts fails on a quarantined spec that is not there. Nothing checks that `why` and `lower` are filled. |
 | 17 | A stack must not delete what main touched lately | **Enforced** | reverts-guard.sh in gate.sh (`REVERTS_OK=1` to pass knowingly). Deleting a spec only by judgment is written only. |
-| 18 | The register's conflicts are resolved by row, never by taking one side | **Enforced** | rebase-register.sh, stack.sh, resolve-register.py, planning-merge.py, features-merge.ts |
+| 18 | The register's conflicts are resolved by row, never by taking one side | **Enforced** | merge-drivers.sh, rebase-register.sh, stack.sh, resolve-register.py, planning-merge.py |
 | 19 | A kept trace is re-pinned only where play comes where it came | **Enforced** | trace-repin.ts; traces-repin.sh in the rebase and the stack |
 | 20 | A new live P0/P1 is declared in or out of the slice | **Enforced** | `PlanningViews.faults` in haystack (check:fast) |
 | 21 | Every row is placed on a real feature, and features.json stays in key order | **Enforced** | `test/small/register-tickets` |

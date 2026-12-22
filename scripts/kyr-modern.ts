@@ -42,11 +42,10 @@ export class KyrModern {
   }
   static improvements(now: Counted): RatchetLedger {
     const kept = this.kept();
-    if (this.kinds.some(kind => now.kinds[kind].all > kept.kinds[kind].all
-      || now.kinds[kind].ready > kept.kinds[kind].ready)
-      || Object.entries(now.files).some(([file, value]) => value > (kept.files[file] ?? 0))) {
-      throw new Error('Kyr modernity counts increased');
-    }
+    const more = [...this.kinds.filter(kind => now.kinds[kind].all > kept.kinds[kind].all
+      || now.kinds[kind].ready > kept.kinds[kind].ready),
+    ...Object.entries(now.files).filter(([file, value]) => value > (kept.files[file] ?? 0)).map(([file]) => file)];
+    if (more.length) { throw new Error(`Kyr modernity counts increased: ${more.join(', ')}`); }
     const kinds = Object.fromEntries(this.kinds.flatMap(kind => [
       [`kyr-modern.kinds.${kind}.all`, { direction: 'min' as const, value: now.kinds[kind].all }],
       [`kyr-modern.kinds.${kind}.ready`, { direction: 'min' as const, value: now.kinds[kind].ready }],

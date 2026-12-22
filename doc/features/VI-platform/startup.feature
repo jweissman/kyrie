@@ -975,5 +975,6 @@ Feature: Start-up and loading
       OR-7494 raised to it | the owner, 18 December (asks/2026-12-18-packages-and-inner-loop.md (archived: docs-decisions-2026-12-28))
     Status: open (18 Dec; 19 Dec: test/small's one-process outlier, 20 s for a spec of 1 s, halved and found to be
       the corpus's cold lowering, not anything earlier in the process; the worktree seed now keeps it
-      (doc/architecture/perf/inner-loop-2026-12-18.md))
+      (doc/architecture/perf/inner-loop-2026-12-18.md); 28 Dec: the ledgers, kept times and registers merge
+      themselves in any rebase (test/small/ledger-merge))
     When: M22-beta, Instruments

@@ -1,6 +1,7 @@
 import { SpecHorizons } from './spec-horizons';
 import { RatchetMerge, type RatchetLedger } from './ratchet-merge';
 import { Ratchets } from './ratchet-ledger';
+import { LedgerMerge } from './landing/ledger-merge';
 import { WorldStarters } from './world-starters';
 import { PagesUnread } from './pages-unread';
 import { CreationPresses } from './census/creation-presses';
@@ -38,8 +39,12 @@ import { ScriptKyr } from './census/script-kyr';
 if (import.meta.main) {
   const [command, ...args] = process.argv.slice(2);
   if (command === 'merge' && args.length === 3) {
-    const [base, ours, theirs] = args as [string, string, string];
-    Ratchets.write(ours, RatchetMerge.merge(Ratchets.read(base), Ratchets.read(ours), Ratchets.read(theirs)));
+    // As the trees made before scripts/landing/merge-drivers.sh name their driver.
+    process.exit(LedgerMerge.main(['ratchets', ...args]));
+  } else if (command === 'loosened' && args.length === 1) {
+    const main = Bun.spawnSync(['git', 'show', `${args[0]}:ratchets.json`]).stdout.toString();
+    const weaker = RatchetMerge.loosened(JSON.parse(main) as RatchetLedger, Ratchets.read('ratchets.json'));
+    if (weaker.length) { console.log(`LOOSENED AGAINST ${args[0]}, read by a person:\n  ${weaker.join('\n  ')}`); }
   } else if (command === 'remeasure' && args.length === 3) {
     // After a rebase (rebase-register.sh): the keys both sides moved whose census this file's update does not write.
     const [base, ours, theirs] = args.map(file => Ratchets.read(file)) as [RatchetLedger, RatchetLedger, RatchetLedger];
@@ -53,8 +58,9 @@ if (import.meta.main) {
     PerkForms.reread();
     const sheet = SheetCensus.count(SheetCensus.census()), perks = PerkMap.coverage();
     const writers = KyrWriters.census(), writersKept = KyrWriters.kept();
-    if (writers.templates > writersKept.templates || Object.entries(writers.files)
-      .some(([file, value]) => value > (writersKept.files[file] ?? 0))) { throw new Error('Kyr writers increased'); }
+    const more = Object.entries({ ...writers.files, templates: writers.templates })
+      .filter(([file, value]) => value > ({ ...writersKept.files, templates: writersKept.templates }[file] ?? 0));
+    if (more.length) { throw new Error(`Kyr writers increased: ${more.map(([file]) => file).join(', ')}`); }
     const measured: RatchetLedger = { ...Ratchets.falling('canon-ports', CanonPorts.count()),
       ...Ratchets.falling('canon-reads', CanonReads.count()),
       ...Ratchets.falling('presenter-reads', PresenterReads.count()),
@@ -93,6 +99,6 @@ if (import.meta.main) {
     await QuantityBaseline.write();
   } else {
     throw new Error('Usage: bun scripts/ratchets.ts merge <base> <ours> <theirs> | remeasure <base> <ours> <theirs>'
-      + ' | update');
+      + ' | loosened <revision> | update');
   }
 }
