@@ -16,7 +16,8 @@ class Route {
   // (by its number, from one), as the run's player would have played them. instead: where the protagonist now sets
   // out otherwise than the run's did, the act the run's player would have played in place of the recording's line.
   // played: where the game now plays the recording's line itself, the line kept in its place by what the act before it
-  // said (a led talk asks what it is led for: the reeve's talk, led in the four, asks the sea-gate at once).
+  // said (a led talk asks what it is led for: the reeve's talk, led in the four, asks the sea-gate at once), or where
+  // the world no longer holds what the line asked of (a thread dealt to another town), the line passed over in place.
   static async played(as: string, file: string, upto: number,
     { after = {}, instead = {}, played = [] }:
     { after?: Record<number, string[]>; instead?: Record<number, string>; played?: number[] } = {}):
@@ -120,9 +121,12 @@ describe('the road home, on the mage\'s route', () => {
   // catalog (b40e30950, OR-1099), the other spell of the school, which wins that draw; every other spell she knows is
   // as it was. Her step 33 prepares Siphon Life in place of her divination, which is Comprehend Languages now.
   const prepared = 'prepare_spell(region__member_party_1,siphon_life,comprehend_languages,circle_1)';
+  // Her step 29 asked the merchant of Gatesend's thread, the coin on the cord; the country's threads are dealt to
+  // its towns by their ids now (OR-10361), and Gatesend's is the levy, the innkeeper's to tell: the merchant has no
+  // coin to ask of, so the line is passed over, kept in its place, and the talk goes on to the store as before.
   beforeAll(async () => {
     ({ at, c } = await Route.played('elf/mage/Ilse/scholar', 'mage-lines.txt', 51,
-      { instead: { 33: JSON.stringify({ act: prepared }) } }));
+      { instead: { 33: JSON.stringify({ act: prepared }) }, played: [29] }));
   }, 180000);
   it('says why the journey home stopped short', () => {
     expect([at[49]!.at, at[49]!.scene.lines]).toEqual(['region__s5_s2_way',
