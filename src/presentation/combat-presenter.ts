@@ -56,7 +56,7 @@ export class CombatPresenter {
     switch (this.gotten(event)) {
       case 'none': return `${target}: ${what}.`;
       case 'level': return `${target} reaches ${what} (+${event.amount} HP).`;
-      case 'taken': return `${target} takes ${what}.`;
+      case 'taken': return `${target} takes ${this.theirs(what)}.`;
       case 'one': return `${target} takes ${Words.article(what.toLowerCase())}.`;
       default: return `${target} gains ${event.amount} ${this.counted(event)}.`;
     }
@@ -74,10 +74,15 @@ export class CombatPresenter {
   static update(event: CombatEvent): boolean {
     return event.type === 'gain' && ['level', 'count'].includes(this.gotten(event));
   }
-  // One thing taken into the hands, by its name's article or owner ("the deeds of the held", "Davy's red coat").
+  // A thing by its name's article or owner ("the deeds of the held", "Davy's red coat", "your shortbow").
+  private static readonly owned = /^(the|a|an|your) |\w['’]s /i;
+  // Of one of the company named, a thing called "your" is "the" ("Gytha gains 1 your shortbow": OR-9902), as where
+  // several are told together (ToldConsequences.owned).
+  private static theirs(what: string): string { return what.replace(/^your /i, 'the '); }
+  // One thing taken into the hands.
   private static taken(event: { detail?: string; amount?: number }): boolean {
     const what = event.detail ?? '';
-    return event.amount === 1 && what !== 'experience' && /^(the|a|an) |\w['’]s /i.test(what);
+    return event.amount === 1 && what !== 'experience' && this.owned.test(what);
   }
   // Experience gained, as its line says it (gained: "Elen gains 10 experience: the fever, seen through."): who, how
   // much, and what for, from the event itself (Narration.gain; OR-5203), never read back from the line.
@@ -94,7 +99,7 @@ export class CombatPresenter {
   static got(event: { detail?: string; amount?: number }, target: string): { who: string; what: string } | undefined {
     const what = event.detail ?? '';
     if (event.amount !== 1 || what.startsWith('level ')) { return undefined; }
-    if (what !== 'experience' && /^(the|a|an) |\w['’]s /i.test(what)) { return { who: target, what }; }
+    if (this.taken(event)) { return { who: target, what: this.theirs(what) }; }
     if (/^[A-Z][a-z]+( [a-z]+)*$/.test(what)) { return { who: target, what: Words.article(what.toLowerCase()) }; }
     return { who: target, what: this.counted(event) };
   }

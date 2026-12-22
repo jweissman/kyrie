@@ -17,4 +17,8 @@ describe('what is gained, told', () => {
     expect(CombatPresenter.format(gain('experience', 1), state)).toBe('Ilse gains 1 experience.');
     expect(CombatPresenter.format(gain("Davy's red coat", 1), state)).toBe("Ilse takes Davy's red coat.");
   });
+  it('says a thing called yours as theirs who take it, never "1 your shortbow" (OR-9902)', () => {
+    expect(CombatPresenter.format(gain('your shortbow', 1), state)).toBe('Ilse takes the shortbow.');
+    expect(CombatPresenter.update(gain('your shortbow', 1))).toBe(false);
+  });
 });
