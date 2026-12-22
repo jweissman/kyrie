@@ -1,6 +1,6 @@
 {
   "name": "kyr-lang",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Kyr, a language for worlds: its grammars, parser, compiler and the World it solves",
   "type": "module",
   "private": true,
@@ -13,6 +13,14 @@
     "ohm-js": "^17.5.0"
   },
   "scripts": {
-    "test": "bun test test/"
+    "test": "bun test",
+    "typecheck": "tsgo --noEmit -p .",
+    "check": "bun run typecheck && bun run test",
+    "timings": "bun test --timings=test/timings.json --update-timings",
+    "exports": "bun scripts/public-exports.ts",
+    "grammars": "bun scripts/grammar-recipes.ts"
+  },
+  "devDependencies": {
+    "typescript": "^5"
   }
 }

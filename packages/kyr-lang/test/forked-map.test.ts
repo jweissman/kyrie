@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { ForkedMap } from 'kyr-lang';
+import { ForkedMap } from '../src/forked-map';
 
 // A map forked often and written little between forks (a world's facts by name, its stamps: OR-4881) reads as the map
 // copied at every fork would: the same entries, in the same order, whatever is set or deleted on either side of a

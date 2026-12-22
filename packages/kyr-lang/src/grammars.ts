@@ -3,11 +3,11 @@ import kyr from './Kyr.recipe.json';
 import effect from './KyrEffect.recipe.json';
 import quick from './KyrQuick.recipe.json';
 
-// The Kyr grammars, loaded from the recipes ohm made of their sources (scripts/grammar-recipes.ts), not compiled from
-// the sources in every process: 7 ms where compiling Kyr.ohm and the effect grammar had been 0.22 s of every start. A
-// recipe kept apart from its source fails test/small/grammar-recipes. They stand base first (OR-2156), each on the one
-// below and naming none above: KyrCore (names, literals, Deem slots, typed parameters), KyrEffect (what an ability
-// does), Kyr (World: modules and their declarations), and KyrQuick, Kyr read faster.
+// The Kyr grammars, loaded from the recipes ohm made of their sources (scripts/grammar-recipes.ts, the package's), not
+// compiled from the sources in every process: 7 ms where compiling Kyr.ohm and the effect grammar had been 0.22 s of
+// every start. A recipe kept apart from its source fails test/grammar-recipes. They stand base first (OR-2156), each
+// on the one below and naming none above: KyrCore (names, literals, Deem slots, typed parameters), KyrEffect (what an
+// ability does), Kyr (World: modules and their declarations), and KyrQuick, Kyr read faster.
 export class Grammars {
   // ohm makes a grammar from its recipe; its typings do not declare it.
   private static readonly make = (ohm as unknown as { makeRecipe(recipe: unknown): ohm.Grammar }).makeRecipe;

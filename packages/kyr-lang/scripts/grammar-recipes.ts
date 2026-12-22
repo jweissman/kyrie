@@ -1,16 +1,17 @@
 #!/usr/bin/env bun
-// The Kyr grammars kept as ohm's recipes (packages/kyr-lang/src/*.recipe.json), for the parser to load rather than
+// The Kyr grammars kept as ohm's recipes (src/*.recipe.json), for the parser to load rather than
 // compile from their source in every process: compiling Kyr.ohm and the effect grammar had been 0.22 s of every
 // worker's, every command's and the page's start, and a recipe loads in 7 ms (the loading boundaries, 14 November). The
 // grammars stand base first (OR-2156), each on the one below: KyrCore, KyrEffect, Kyr (World), KyrQuick, and Mercy on
 // World; read as one namespace, and each recipe holds those beneath it. Run after any change to a .ohm file;
-// test/small/grammar-recipes fails while a recipe and its source differ.
-//   bun scripts/grammar-recipes.ts
+// test/grammar-recipes fails while a recipe and its source differ.
+//   bun packages/kyr-lang/scripts/grammar-recipes.ts
 import * as ohm from 'ohm-js';
 import { readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 export class GrammarRecipes {
-  static readonly dir = 'packages/kyr-lang/src';
+  static readonly dir = join(import.meta.dir, '../src');
   // The grammars, base first: each extends the one before it and names none after it.
   static readonly layers = ['KyrCore', 'KyrEffect', 'Kyr', 'KyrQuick', 'Mercy'] as const;
   // Beside them, a grammar of its own that names none of theirs: the scene script (Scene.ohm), lowered to World Kyr.

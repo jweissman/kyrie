@@ -1,0 +1,7 @@
+# What changed in the language's contract
+
+One line for each version of the package's public surface (exports.json, held by test/public-exports), newest first. A
+minor version took something away or changed it; a patch only added.
+
+- 0.2.0: the entry names each export (a file's `export` is no longer public by itself), and 18 that nothing outside the package used, nor any type in use named, are the package's own: AdventureSpecs, BoundVerbs, FactLineage, ForkedMap, KeptFiles, KyrD20, KyrRest, Line, PartyMemberType, PartyName, PartyNames, PartyUnbound, PartyUse, Resource, SharedFacts, SymbolReferences, WorldPlacing, sections.
+- 0.1.0: the package as it stood on 28 December, its entry re-exporting 345 names.

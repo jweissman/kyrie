@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
-import { MercyPhrases, ModuleParser, PartyNames, PersonaBinding, SceneLowering, SceneScript, SymbolTable,
+import { PartyNames } from '../src/party-names';
+import { MercyPhrases, ModuleParser, PersonaBinding, SceneLowering, SceneScript, SymbolTable,
   VocabularyContext } from 'kyr-lang';
 
 // The protagonist and the sidekick (the owner, 5 December;

@@ -1,0 +1,4 @@
+# The language's own specs run from this folder (`bun run test:lang` at the root), where nothing is preloaded: the
+# root's bunfig boots Kyrie before every spec, and these need nothing of it (test/language-alone).
+[test]
+root = "test"

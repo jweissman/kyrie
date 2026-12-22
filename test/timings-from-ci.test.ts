@@ -14,5 +14,7 @@ describe('timings from a CI run', () => {
     const kept = { version: 1, files: { 'test/a.test.ts': 9000 } }, times = TimingsFromCi.times(xml);
     expect(TimingsFromCi.merge(kept, times, false).timings.files).toEqual({ 'test/a.test.ts': 9000, 'test/b.test.ts': 500 });
     expect(TimingsFromCi.merge(kept, times, true).timings.files['test/a.test.ts']).toBe(6301);
+    // A package's are kept beside its own specs.
+    expect(TimingsFromCi.merge(kept, new Map([['packages/kyr-lang/test/a.test.ts', 9]]), true).changed).toBe(0);
   });
 });

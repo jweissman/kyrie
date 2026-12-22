@@ -55,6 +55,9 @@ describe('first-class world declarations lower to ordinary facts', () => {
       ['ladder__braced', 'beside', 'shaft'], ['ladder__broken', 'beside', 'shaft']]);
     expect(m.entities.find(e => e.id === 'ladder_brace')?.name).toBe('Brace {ladder}');
   });
+});
+
+describe('first-class world declarations, scenery, round trips and events', () => {
   // Scenery is not handled, but it can be looked at closely where its author says so (Hessel's friction 20, HSL-19:
   // `is scenery` took away the choice to examine even with `Tries looking`).
   it('lets scenery be tried only in the ways its author offers', () => {

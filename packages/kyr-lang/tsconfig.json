@@ -1,0 +1,5 @@
+{
+  // The package typechecked alone: its sources, its tools and its specs.
+  "extends": "../../tsconfig.json",
+  "include": ["src", "test", "scripts"]
+}

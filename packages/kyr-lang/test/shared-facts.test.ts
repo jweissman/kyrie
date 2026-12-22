@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { SharedFacts } from 'kyr-lang';
+import { SharedFacts } from '../src/shared-facts';
 
 // One relation's facts in a world, shared with the world it was forked from and written without copying what it
 // shares (OR-8437), read and iterated as the map copied at every fork would be: the same entries, in the same order (a

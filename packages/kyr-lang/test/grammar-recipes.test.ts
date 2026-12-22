@@ -1,17 +1,18 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
-import { GrammarRecipes } from '../../scripts/grammar-recipes';
+import { join } from 'node:path';
+import { GrammarRecipes } from '../scripts/grammar-recipes';
 import { Grammars, ModuleParser, parseAbility } from 'kyr-lang';
 
 // The Kyr grammars the parser loads are its sources' (see Grammars): each recipe kept is the one its .ohm source makes
-// now, so a grammar edited and not made again fails here, not at play (run `bun scripts/grammar-recipes.ts`); and Kyr
-// is read by the recipe as it was by the source. They stand base first (the three Kyrs, OR-2156): KyrCore, KyrEffect
-// on it, Kyr (World) on KyrEffect, KyrQuick on Kyr; a lower grammar has none of the rules of one above it, and each
-// starts from its own whole text.
+// now, so a grammar edited and not made again fails here, not at play (run
+// `bun packages/kyr-lang/scripts/grammar-recipes.ts`); and Kyr is read by the recipe as it was by the source. They
+// stand base first (the three Kyrs, OR-2156): KyrCore, KyrEffect on it, Kyr (World) on KyrEffect, KyrQuick on Kyr; a
+// lower grammar has none of the rules of one above it, and each starts from its own whole text.
 describe('the grammars loaded from their recipes', () => {
   it('are the recipes their sources make now', () => {
     for (const [file, recipe] of Object.entries(GrammarRecipes.built())) {
-      expect([file, readFileSync(`packages/kyr-lang/src/${file}`, 'utf8').trim() === recipe]).toEqual([file, true]);
+      expect([file, readFileSync(join(GrammarRecipes.dir, file), 'utf8').trim() === recipe]).toEqual([file, true]);
     }
   });
   it('read Kyr as the sources did', () => {
@@ -26,9 +27,9 @@ describe('the grammars loaded from their recipes', () => {
     expect(chain).toEqual(['KyrQuick', 'Kyr', 'KyrEffect', 'KyrCore']);
     expect([Grammars.kyr.superGrammar.name, Grammars.effect.superGrammar.name, Grammars.core.name])
       .toEqual(['KyrEffect', 'KyrCore', 'KyrCore']);
-    const has = (g: typeof Grammars.kyr, rule: string) => rule in g.rules;
-    expect([has(Grammars.core, 'ident'), has(Grammars.core, 'Program'), has(Grammars.effect, 'Program'),
-      has(Grammars.effect, 'Module'), has(Grammars.effect, 'Predicate'), has(Grammars.kyr, 'Program')])
+    const { core, effect, kyr } = Grammars;
+    expect(['ident' in core.rules, 'Program' in core.rules, 'Program' in effect.rules, 'Module' in effect.rules,
+      'Predicate' in effect.rules, 'Program' in kyr.rules])
       .toEqual([true, false, true, false, false, true]);
     expect([Grammars.effect.match('Flee.').succeeded(), Grammars.kyr.match('Module m "M" { }').succeeded()])
       .toEqual([true, true]);

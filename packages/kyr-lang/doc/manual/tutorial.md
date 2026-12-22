@@ -2,7 +2,7 @@
 
 This chapter grows Kyr's hello-world, a room, a key and a door, into a small story with a choice in it. It needs
 nothing of Kyrie. Each piece of Kyr below is a piece of one file, packages/kyr-lang/src/examples/cell.kyr, and each run
-is that file run by the reference interpreter. test/small/kyr-tutorial holds the page to both, and
+is that file run by the reference interpreter. test/kyr-tutorial holds the page to both, and
 test/small/kyr-reference holds Kyrie's runtime to the same file, both ways through it. What each construct means
 exactly is on the semantics page ([semantics.md](../reference/semantics.md)).
 

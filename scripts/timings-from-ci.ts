@@ -29,6 +29,8 @@ export class TimingsFromCi {
     const files = { ...kept.files };
     let changed = 0;
     for (const [file, ms] of times) {
+      // A package keeps its own specs' times beside them (packages/kyr-lang/test/timings.json; OR-10369).
+      if (file.startsWith('packages/')) { continue; }
       if (all || files[file] === undefined) { files[file] = ms; changed++; }
     }
     return { timings: { ...kept, files }, changed };

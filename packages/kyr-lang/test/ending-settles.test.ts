@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
-import { Endings, KyrRest, ModuleParser, World } from 'kyr-lang';
+import { Endings, ModuleParser, World } from 'kyr-lang';
+import { KyrRest } from '../src/kyr-rest';
 
 // An ending reads the world as its watch leaves it, wherever it is written among the module's rules (OR-8614): the
 // Light on Scarth Holm's crossing, raised to a scene and so written after its endings, had come a watch after them,
