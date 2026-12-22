@@ -23,7 +23,6 @@
         "defend",
         "guard",
         "taunt",
-        "cleave",
         "second_wind"
       ],
       "playable": true,
@@ -45,12 +44,13 @@
         {
           "level": 2,
           "abilities": [
-            "set_spear"
+            "cleave"
           ]
         },
         {
           "level": 3,
           "abilities": [
+            "set_spear",
             "dig_in"
           ]
         },
@@ -406,8 +406,7 @@
       "gold": 20,
       "abilities": [
         "defend",
-        "hide",
-        "backstab",
+        "dodge",
         "dirty_trick"
       ],
       "playable": true,
@@ -438,12 +437,15 @@
           "level": 2,
           "traits": [
             "first_blood"
+          ],
+          "abilities": [
+            "backstab"
           ]
         },
         {
           "level": 3,
           "abilities": [
-            "dodge"
+            "hide"
           ]
         },
         {

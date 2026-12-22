@@ -107,6 +107,8 @@ export class Creation {
   }
   private static calling(id: string): Catalog['callings'][number] {
     const c = Canon.classes[Canon.resolve('classes', id)];
+    const braces = c?.abilities.includes('set_spear') ? 1
+      : c?.features?.find(f => f.abilities?.includes('set_spear'))?.level;
     return { id, name: c?.name ?? id, text: c?.practice ?? c?.description ?? '', line: CardLines.line(id),
       ...c?.mystical ? { mystical: true as const } : {},
       ...CardLines.trades[id] ? { trade: CardLines.trades[id] } : {},
@@ -115,7 +117,7 @@ export class Creation {
       hitDie: c?.hitDie ?? 4, armour: this.armour(id),
       skills: (c?.skills ?? []).map(k => Canon.skills[k]?.name ?? k),
       ...c?.spellcasting ? { casts: c.spellcasting.attribute } : {},
-      ...c?.abilities.includes('set_spear') ? { braces: true } : {},
+      ...braces ? { braces } : {},
       entry: ReferenceCatalog.entry(`class:${id}`), weapons: this.arms(id), ...this.figure(id) };
   }
   // A calling's small figure and its emblem, where the setting draws them (data/origins/making.json's figures and

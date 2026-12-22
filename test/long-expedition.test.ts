@@ -33,7 +33,7 @@ class Expedition {
     'Attack the goblins', 'Gather up the coins', 'Collect a string of star-iron beads for Wenna',
     'Look closely at the wire across the way', 'Hook the wire with the pole', 'to the old stope',
     'Collect a lump of star-iron', 'Search the old stope', 'Light a torch', 'Search the old stope',
-    "Push the switch in with the pole's end", 'gap behind the rubble', 'Unstrap the notebook', 'Gather up the coins',
+    'Look closely at the carved wall', "Push the switch in with the pole's end", 'gap behind the rubble', 'Unstrap the notebook', 'Gather up the coins',
     'Collect a coil of rope', 'Collect a torch for Wenna', 'gap behind the rubble to the old stope',
     'drift to the shaft head', 'Collect a lump of star-iron for Wenna', 'Gather up the coins',
     'Collect a large heart-cut tanzanite for Wenna', 'drift to the ore pass', 'Light a torch',

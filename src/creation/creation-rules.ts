@@ -80,8 +80,8 @@ export class CreationRules {
     return { harm: `${w.damage} ${w.type}, ${this.round(avg)} a blow on average with your ${by}`,
       struck: w.missile ? `Shot: by Dexterity, ${this.signed(mod)} to hit and ${this.signed(Math.max(0, mod))} harm.`
         : `In the hand: by Strength, ${this.signed(mod)} to hit and ${this.signed(Math.max(0, mod))} harm.`,
-      ...w.intercept && calling?.braces ? { also: 'Braced against a charge (Set Spear): 3d8 and +4 to hit against a foe'
-        + ' that charges you.' } : {} };
+      ...w.intercept && calling?.braces ? { also: `Braced against a charge (Set Spear${calling.braces > 1
+        ? `, from level ${calling.braces}` : ''}): 3d8 and +4 to hit against a foe that charges you.` } : {} };
   }
   private static round(n: number): string { return Number.isInteger(n) ? String(n) : n.toFixed(1); }
   // The weapon struck with best, by the harm it does on average at your scores; the calling's own first, so that the

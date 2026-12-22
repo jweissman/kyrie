@@ -40,7 +40,7 @@ describe('creation, by the rules', () => {
     }
     // A calling's own weapon is offered though its training would not reach it (a mage's staff is no light weapon).
     expect(arms('mage')).toEqual(expect.arrayContaining(['staff', 'dagger']));
-    expect(catalog.callings.find(c => c.id === 'ranger')!.braces).toBe(true);
+    expect(catalog.callings.find(c => c.id === 'ranger')!.braces).toBe(2);
   });
   it('suggests the weapon struck best with, and counts what a trade adds to the qualities', () => {
     const ranger = catalog.callings.find(c => c.id === 'ranger')!.weapons;

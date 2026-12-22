@@ -117,8 +117,8 @@ export interface Catalog {
       first?: { count: number; school: string[]; open: FirstSpell[] }; entry?: CatalogEntry }[];
     qualities: Record<string, number>;
     // Its hit die, the armour it may wear and the skills it brings, in words; the quality its spells rest on, if it
-    // casts; and whether it can brace a weapon against a charge (Set Spear).
-    hitDie: number; armour: string; skills: string[]; casts?: string; braces?: boolean; entry?: CatalogEntry;
+    // casts; and the level at which it learns to brace a weapon against a charge (Set Spear).
+    hitDie: number; armour: string; skills: string[]; casts?: string; braces?: number; entry?: CatalogEntry;
     // Its small figure, where the setting draws one (Figure); and its emblem, the owner's picture of it (a path among
     // the paintings), where there is one.
     figure?: Figure; art?: string;
