@@ -695,7 +695,7 @@ Feature: Narration
       None in the openings and templates. That a thing so named has a row where it is told is the walk's, not this
     When: M22-beta r5, Instruments
 
-  @OR-10382 @P2 @requirement
+  @OR-10388 @P2 @requirement
   Scenario: A script says which of several things is so, in one answer, one shut way, one state
     Wanted: The scene dialect has no way to say part of a talk's answer only while it holds (a guarded line there is
       refused, "told whatever holds": the whole choice must wait, so what Wenna knows of Morrow goes unasked once he is
