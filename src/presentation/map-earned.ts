@@ -29,11 +29,26 @@ export class MapEarned {
     // too little coin to buy (the census's gold walk, three coin to the map's five).
     const places = CompanySenses.mapSources(campaign, screen.purse.coin >= this.price(campaign));
     if (places.has(screen.place.id)) { return undefined; }
-    const next = places.size ? first(id => places.has(id)) : undefined;
+    const next = places.size ? first(id => places.has(id)) ?? this.told(campaign, places, first) : undefined;
     const ways = new Map(screen.exits.map(e => [e.id, e.destination.id]));
     // With no known way to one, finding out where one is (sought, OR-8852: the first town's surveyor, asked after).
     return next ? open.find(c => (!!c.exit && ways.get(c.exit) === next) || c.choice === `travel:${next}`)
       : this.sought(campaign, screen, open, first);
+  }
+  // Toward one who draws maps that the company was told of where it began (surveyor_told), the stair up to them seen
+  // only from the town's heart: a step at a time, as it was told (KnownWays.told). On the causeway into the town the
+  // first aim of a life whose reason lies across the country had led nowhere, the map one door on. Never while where
+  // one is had is still to be found out (sought's), nor to a library not yet come to.
+  private static told(campaign: CampaignView, places: Set<string>,
+    first: (to: (id: string) => boolean) => string | undefined): string | undefined {
+    if (CompanySenses.mapTellings(campaign).length) { return undefined; }
+    const kept = CompanySenses.mapSources(campaign, false);
+    for (const place of places) {
+      const next = kept.has(place) ? undefined : KnownWays.told(campaign, place);
+      const step = next && first(id => id === next);
+      if (step) { return step; }
+    }
+    return undefined;
   }
   // The coin a map is bought for: buy_survey's own price, as its precondition asks it of the company's purse.
   static price(campaign: CampaignView): number {

@@ -30,7 +30,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the menu while an act is taken', ()
 
   for (const size of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
     it(`stands still at ${size.width}×${size.height}`, async () => {
-      const { page, errors, driver: d } = await MonoBrowser.page(browser, size, { site, query: '?world=a1' });
+      const { page, errors, driver: d } = await MonoBrowser.page(browser, size, { site, query: '?world=a1&origin=lost' });
       // A scripted life, which meets the wagoner and his cart on the causeway (MonoBrowser.scripted).
       await MonoBrowser.scripted(page, 'a1', 'kin'); await d.settle(); await d.enter();
       await page.waitForTimeout(800);

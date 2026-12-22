@@ -20,13 +20,23 @@ async function begun(seed: string, asText: boolean) {
   ModuleSource.asText = asText;
   try { return await DrawnWorld.start(seed, party, NodeBundleSource.shared); } finally { ModuleSource.asText = false; }
 }
+// Where a staging was written, its line and each name it binds, which the text's has and a value's has not (a
+// template's line is no line of the country's: TemplateShapes.unplaced); everything else of it is held.
+function unplaced(m: Module): Module {
+  for (const r of m.semantic ?? []) {
+    if (r.input?.kind !== 'staging') { continue; }
+    delete r.span; delete r.input.spec.span; delete r.input.spec.written;
+  }
+  for (const s of m.stagings ?? []) { delete s.span; delete s.written; }
+  return m;
+}
 describe('a drawn country\'s declarations made as values', () => {
   it('makes the module and the game the text makes, in every country of the corpus', async () => {
     const differ: string[] = [];
     let moved = 0, topics = 0, ways = 0;
     for (const seed of seeds) {
       const text = await begun(seed, true), ir = await begun(seed, false);
-      const [a, b] = [text.campaign.module, ir.campaign.module];
+      const [a, b] = [unplaced(text.campaign.module), unplaced(ir.campaign.module)];
       if (JSON.stringify(a) !== JSON.stringify(b)) { differ.push(`${seed}: module`); }
       if (Bun.hash(text.canonical()) !== Bun.hash(ir.canonical())) { differ.push(`${seed}: game`); }
       const own = /_(day|night|tap|life|shop_scene|shrine_view_seen)$/, tract = /^region__(tw|tl_|tr)\d*/;

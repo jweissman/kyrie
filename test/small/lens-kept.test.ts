@@ -4,13 +4,15 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { Tiny } from '../support/tiny';
 import { QuestionMenu } from '../../src/frame/question-menu';
 import type { Frame } from '../../src/creation/protocol';
-import type { Lens } from '../../src/presentation/glance-types';
+import type { Lens, Promoted } from '../../src/presentation/glance-types';
 import type { ReaderApp } from '../../web/reader/reader-app';
 import { Act } from '../../web/reader/stage/act';
 import { GlanceStage } from '../../web/reader/stage/glance';
 import { Paging } from '../../src/frame/paging';
 import { MenuTree } from '../../src/frame/menu-tree';
 import { ToldWalk } from '../support/told-walk';
+import { LensKept } from '../../src/presentation/lens-kept';
+import type { Candidate } from '../../src/presentation/promotion';
 
 // A lens opened never puts a led act a lens away (OR-240: the first blind cold play of the page, P72-73 and P85-86:
 // the badger's Attack gone with Look, lifting the prop with Dai only once Talk was put away). What the resting scene
@@ -115,5 +117,17 @@ describe('a lens over a scene with one way on', () => {
     expect(others('To the shrine').map(kept).every(k => k.includes('To the shrine'))).toBe(true);
     expect(kept('people')).toContain('To the shrine');
     expect(walk.breaches).toEqual([]);
+  });
+  // The one way led, its rune risked: the people's lens of an empty passage had drawn no row at all (s0's prince's
+  // mage, the quality gate's told walk, 28 December).
+  it('keeps the way out that is gone by at a hazard\'s risk', () => {
+    const at = { exit: 'exit:chamber', why: 'unvisited', tier: 4 };
+    const risk = { ...at, choice: 'exit:chamber/0:Risk the rune', command: 'risk(rune,rose)', label: 'To the chamber' };
+    const look = { ...at, choice: 'exit:chamber/0:Look closely', command: 'look_closely(rune)', label: 'Look closely' };
+    const cands = new Map([[risk, 'risk'], [look, 'look_closely']].map(([a, does]) => [(a as typeof risk).choice,
+      { ...a as typeof risk, does, kind: 'way' } as unknown as Candidate]));
+    const kept = (...led: (typeof risk)[]) => LensKept.of(led as unknown as Promoted[], [], cands).map(a => a.choice);
+    expect(kept(look, risk)).toEqual([risk.choice]);
+    expect(kept(look)).toEqual([]);
   });
 });

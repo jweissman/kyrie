@@ -388,7 +388,7 @@
     "test/features/choice/a-telling-moves.pin.test.ts": 1976,
     "test/features/choice/asked-in-turn.pin.test.ts": 3374,
     "test/features/choice/consequence.pin.test.ts": 1560,
-    "test/features/choice/first-aims-followed.pin.test.ts": 22043,
+    "test/features/choice/first-aims-followed.pin.test.ts": 37000,
     "test/features/choice/first-aims.pin.test.ts": 17438,
     "test/features/choice/grounded-questions.pin.test.ts": 2673,
     "test/features/choice/offered-afforded.pin.test.ts": 17488,

@@ -21,7 +21,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a row\'s second look at a touch', (
   it('opens at a tap beside a row and takes nothing, closes at a second tap or one elsewhere, and the row is taken at a '
     + 'tap of its own', async () => {
     const { page, errors, driver: d } = await MonoBrowser.page(browser, { width: 390, height: 844 },
-      { site, pointer: true, query: '?world=a1' });
+      { site, pointer: true, query: '?world=a1&origin=lost' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     await page.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });

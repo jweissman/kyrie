@@ -37,7 +37,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the fight\'s hand has room for its 
 
   it.each([[1280, 800, 4], [820, 1180, 4], [390, 844, 3]] as const)('at %ix%i, %i rows whole at least',
     async (width, height, least) => {
-      const { page, driver: d, errors } = await MonoBrowser.page(browser, { width, height }, { site, query: '?world=a1' });
+      const { page, driver: d, errors } = await MonoBrowser.page(browser, { width, height },
+        { site, query: '?world=a1&origin=lost' });
       page.setDefaultTimeout(30000);
       const seen: number[] = [];
       // The camera of the sheets' walk, the rows counted when the fight is pictured (and its pictures kept apart).

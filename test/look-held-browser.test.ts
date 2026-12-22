@@ -51,7 +51,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the menu\'s note held with attentio
   afterAll(async () => { await browser?.close(); if (built) { await rm(site, { recursive: true, force: true }); } });
 
   it('stays said off the rows and through a press, and says nothing the still hand was not brought to', async () => {
-    const { page, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 }, { site, query: '?world=a1' });
+    const { page, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 }, { site, query: '?world=a1&origin=lost' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     await page.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });

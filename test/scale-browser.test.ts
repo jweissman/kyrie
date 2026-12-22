@@ -51,7 +51,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the page in proportion', () => {
   // cost: three had been begun for one place), on the earned stage, its lenses unfolded behind their diamond.
   it('the resting scene, its rows and its rail at 1280, 820 and 390', async () => {
     const sizes = [[1280, 800], [820, 1180], [390, 844]] as const;
-    const { page, driver } = await MonoBrowser.page(browser, { width: 1280, height: 800 }, { site, query: '?world=a1' });
+    const { page, driver } = await MonoBrowser.page(browser, { width: 1280, height: 800 }, { site, query: '?world=a1&origin=lost' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     await page.click('[data-action="start"]'); await driver.settle();
     // The lenses are earned (OR-1245); folded, at rest, behind the diamond (OR-1084).

@@ -74,7 +74,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a long press on creation\'s pages',
 
   it.each([[1280, 800], [390, 844]] as const)('at %ix%i commits the sign and the calling at the first hold',
     async (width, height) => {
-      const { page, errors } = await MonoBrowser.page(browser, { width, height }, { site, query: '?world=a1' });
+      const { page, errors } = await MonoBrowser.page(browser, { width, height }, { site, query: '?world=a1&origin=lost' });
       await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
       const held: Held[] = [];
       // The sign and the calling (no drawn country asks the life before since d39fec89d: making.json's unasked).

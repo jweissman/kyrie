@@ -50,7 +50,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a toast on the page', () => {
   afterAll(async () => { await browser?.close(); await rm(site, { recursive: true, force: true }); });
   for (const size of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
     it(`moves no row at ${size.width}×${size.height}, in a place or a talk`, async () => {
-      const { page, errors, driver: d } = await MonoBrowser.page(browser, size, { site, query: '?world=a1' });
+      const { page, errors, driver: d } = await MonoBrowser.page(browser, size, { site, query: '?world=a1&origin=lost' });
       await MonoBrowser.scripted(page, 'a1', 'kin'); await d.settle(); await d.enter();
       await page.waitForTimeout(800);
       await Lines.still(page, '.glance [data-menu] .choice-row', `place-${size.width}`);

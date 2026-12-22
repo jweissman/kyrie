@@ -26,7 +26,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the ways in, and back to the title 
         await page.waitForSelector('.title-menu .way-in', { timeout: 120000 });
         expect(await ways(page)).toEqual(['begin', ...apart]);
         const base = page.url().split('?')[0]!;
-        await page.goto(`${base}?world=a1&render=painted`);
+        await page.goto(`${base}?world=a1&origin=lost&render=painted`);
         await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
         await page.click('[data-action="start"]');
         await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });

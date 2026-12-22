@@ -26,7 +26,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the backstage tabs', () => {
   const sizes = [[1280, 800], [390, 844]] as const;
   it('are cycled by left and right, fixed at the top, at 1280×800 and 390×844', async () => {
     const { page, driver, errors } = await MonoBrowser.page(browser, { width: sizes[0][0], height: sizes[0][1] },
-      { site, pointer: false, query: '?world=a1' });
+      { site, pointer: false, query: '?world=a1&origin=lost' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     await page.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });

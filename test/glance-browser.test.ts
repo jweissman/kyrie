@@ -9,6 +9,7 @@ import { HexBoundary } from '../src/hex-boundary';
 import { Journey } from '../src/session/journey';
 import { MonoBrowser } from './support/mono-browser';
 import type { MonoDriver } from './support/mono-driver';
+import { BoundSite } from './support/bound-site';
 import { Glanced } from './support/glanced';
 import { Pellam } from './support/pellam';
 import { LensPages } from './support/lens-pages';
@@ -66,7 +67,9 @@ class Glancing {
   // Thorn Hole met with what can be done about it, and the fells with their own (their own act led, with the beasts
   // that rove onto them gone, is test/glance-kite's, headless, as are the den's danger and the way back).
   static async thornHole(page: Page, d: MonoDriver) {
-    for (const step of await Glancing.way((await d.inspect()).place!.id, 'region__w11')) { await Glancing.act(page, d, step); }
+    // Where the den was bound, asked of the world: its site's id is its key's, which a redrawn country gives anew.
+    const hole = await BoundSite.of('kite', 'den', 'den');
+    for (const step of await Glancing.way((await d.inspect()).place!.id, hole)) { await Glancing.act(page, d, step); }
     await Glancing.enter(page, d);
     const den = (await d.inspect()).glance!;
     // The way back is led only from a fight that could be lost (the owner, 4 November: led from every fight, it had
@@ -81,7 +84,7 @@ class Glancing {
     expect(await page.locator('[data-region="glance"] .threat').count()).toBe(1);
     expect(await Glancing.quiet(page)).toEqual({ scroll: false, panes: 0, led: true });
     await Glancing.shot(page, 'thorn-hole');
-    await Glancing.act(page, d, (await Glancing.way('region__w11', 'region__t2'))[0]!);
+    await Glancing.act(page, d, (await Glancing.way(hole, 'region__t2'))[0]!);
     // And no step across the country on the page: that is the map's alone (the owner, 4 November).
     expect(await page.locator('[data-region="glance"] .glance-row li.step').count()).toBe(0);
     await Glancing.shot(page, 'fells');
