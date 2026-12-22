@@ -37,8 +37,9 @@ export class SheetLake {
     await cam.step('lakeside', 'The lakeside', () => SheetLake.to(d, SheetLake.ways[2]!));
     await cam.step('hut', 'The fishing-hut, the ring over its door', () => SheetLake.to(d, SheetLake.ways[3]!));
     await cam.step('fisher', 'Its fisher, talked to', () => d.pick(c => /^Talk to /.test(c.label), 'the fisher'));
+    // Out of the talk by its own way, not Escape, which opens the game's page once the talk is left.
     await d.back().catch(() => undefined);
-    await cam.step('map', 'The map, the hut on it', async () => { await page.keyboard.press('Escape'); await d.key('m'); });
+    await cam.step('map', 'The map, the hut on it', () => d.key('m'));
     await page.close();
   }
 }
