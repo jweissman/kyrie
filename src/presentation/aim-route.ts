@@ -25,6 +25,12 @@ export class AimRoute {
       aimed = new Set(lead.next.flatMap(id => [id, CompanyRecall.whereabouts(campaign, screen, id)
         ?? CompanyRecall.shop(campaign, id) ?? id]));
     }
+    // The lead's step apart from every place the aim names (what it waits on the company to have been to, or where what
+    // furthers it can be done now: AimLeading.lead): that, and none of those it names.
+    const def = Undertakings.followed(campaign), names = def ? Stakes.named(campaign, def) : new Set<string>();
+    if (lead?.source === 'toward' && !lead.next.some(id => names.has(id))) {
+      aimed = new Set([...[...aimed].filter(id => !names.has(id)), ...lead.next]);
+    }
     const by = AimLeading.route(campaign, AimLeading.stand(campaign, screen))?.next ?? [];
     // Out of an enclosed place toward what it names, or where its author says it is gone to by (the courier's town).
     const toward = by.length ? new Set([...aimed, ...by]) : aimed, out = this.outward(campaign, screen, toward);

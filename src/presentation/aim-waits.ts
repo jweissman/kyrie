@@ -1,6 +1,8 @@
 import type { CampaignView } from '../campaign-view';
-import { type Call, type Objective, type Operator, type Predicate, ModuleWriter } from 'kyr-lang';
+import { type Objective, type Operator, type Predicate, EntityIndex, ModuleWriter } from 'kyr-lang';
 import { AimAdvances } from './aim-advances';
+import { AimLeads } from './aim-leads';
+import { CompanyRecall } from './company-recall';
 import { Undertakings } from './undertakings';
 import { Knowing } from './knowing';
 import { Promotion, type Candidate } from './promotion';
@@ -14,34 +16,70 @@ import type { Screen } from './screen-types';
 // salt-house four times after the second job ("Nobody will take you on again until you have slept"), and nothing was
 // to be had there. Read of the acts' requirements, never of their words: a requirement that names only the one who
 // acts, or nothing (the hour), and not where anyone is, holds or fails the same wherever the act is offered.
-// weary: what lifts it is sleep, so a bed leads (OR-7537); else the light, or nothing the company can do.
-export interface AimWait { said: string; weary?: true }
+// sleep: what lifts it is a night's sleep, weary or waiting for the light, so a bed leads (OR-7537, OR-10378), or, for
+// the light, the wait for it; else nothing the company can do.
+export interface AimWait { said: string; sleep?: true }
 export class AimWaits {
   static readonly slept = 'Your aim waits until you have slept.';
   static readonly light = 'Your aim waits for the light.';
   static readonly now = 'Your aim waits: nothing that would further it can be done now.';
+  // Read of the acts that could be done but for that: one done only at a place it names, where it could not be done now
+  // for some other want (the house's keeper has no coin to pay with), is none of them.
   static of(campaign: CampaignView, def: Objective | undefined = Undertakings.followed(campaign)): AimWait | undefined {
     if (!def) { return undefined; }
     const ids = AimAdvances.schemas(campaign, def), acts = campaign.module.actions.filter(a => ids.has(a.id));
     if (!acts.length || acts.length !== ids.size) { return undefined; }
-    const actor = campaign.playerActor ?? 'party', bars: Call[] = [];
+    const actor = campaign.playerActor ?? 'party', bars: string[][] = [];
     for (const act of acts) {
-      const bar = this.bar(campaign, act, actor);
-      if (!bar) { return undefined; }
-      bars.push(bar);
+      const bar = this.bars(campaign, act, actor), at = this.place(act);
+      if (bar.length) { bars.push(bar); }
+      else if (at === undefined || AimLeads.offered(campaign, at, new Set([act.id])).length) { return undefined; }
     }
-    // Weary bars one of them: sleep lifts it (a bed leads); else, all of them dark, the light; else said plainly.
-    if (bars.some(b => b.name === 'weary')) { return { said: this.slept, weary: true }; }
-    return { said: bars.every(b => b.name === 'dark') ? this.light : this.now };
+    // Weary bars one of them: sleep lifts it (a bed leads); else, the hour alone bars one, the light; else said
+    // plainly, where nothing else keeps one of them from being done (AimFrontier says who is away).
+    if (bars.some(b => b.includes('weary'))) { return { said: this.slept, sleep: true }; }
+    if (bars.some(b => b.every(x => x === 'dark'))) { return { said: this.light, sleep: true }; }
+    return bars.length === acts.length ? { said: this.now } : undefined;
   }
-  // The aim waiting: the bed, weary, gold, said with why; else what stands said, and nothing toward the aim's place
-  // led, since nothing is to be had there now (Holgar's salt-house, four times).
+  // Where what would further the aim can be done now, each act of it done only at a place it names, and not at the
+  // place the aim names (OR-10378: "hire on at the store, or split wood at the house"; the store takes no one on after
+  // dark, and the gold had led there from the green and back out of it all evening, the wood at the house unsplit):
+  // those places; none where one of its acts is done anywhere, or the aim's own place will do.
+  static elsewhere(campaign: CampaignView, def: Objective, named: ReadonlySet<string>): string[] {
+    const kept = this.places(campaign, def);
+    if (kept.length < 2 || !kept.some(x => named.has(x.at))) { return []; }
+    const able = kept.filter(x => !this.bars(campaign, x.act, campaign.playerActor ?? 'party').length
+      && AimLeads.offered(campaign, x.at, new Set([x.act.id])).length > 0).map(x => x.at);
+    return able.some(at => named.has(at)) ? [] : able;
+  }
+  // The acts that would further the aim, each with the one place it is done at; none where any is done anywhere.
+  private static places(campaign: CampaignView, def: Objective): { act: Operator; at: string }[] {
+    const ids = AimAdvances.schemas(campaign, def), acts = campaign.module.actions.filter(a => ids.has(a.id));
+    const placed = acts.flatMap(act => { const at = this.place(act); return at === undefined ? [] : [{ act, at }]; });
+    return placed.length === acts.length && acts.length === ids.size ? placed : [];
+  }
+  // The place an act wants the one who does it at, by name.
+  private static place(act: Operator): string | undefined {
+    const [who, ...rest] = (act.parameters ?? []).map(p => p.name);
+    return this.conjuncts(act.requires).flatMap(p => p.kind === 'call' && p.name === 'at' && p.args[0] === who
+      && !rest.includes(p.args[1]!) && !p.args[1]!.startsWith('?') ? [p.args[1]!] : [])[0];
+  }
+  // Whoever an act done here for the aim wants here, and who is not: seen to be gone, never where they are.
+  static away(campaign: CampaignView, def: Objective, here: string): string | undefined {
+    return this.places(campaign, def).filter(x => x.at === here).flatMap(({ act }) => this.conjuncts(act.requires))
+      .flatMap(p => p.kind === 'call' && p.name === 'at' && p.args[1] === here ? [p.args[0]!] : [])
+      .find(id => EntityIndex.of(campaign.module.entities).byId.has(id) && CompanyRecall.where(campaign, id) !== here);
+  }
+  // The aim waiting: the bed, or the wait for the light, gold, said with why; else what stands said, and nothing
+  // toward the aim's place led, since nothing is to be had there now (Holgar's salt-house, four times).
   static led(campaign: CampaignView, at: { acts: Promoted[]; cands: Candidate[] }):
     { acts: Promoted[]; continuance: Continuance } | undefined {
     const wait = this.of(campaign);
     if (!wait) { return undefined; }
     const off = at.acts.filter(a => !a.continues && !Promotion.continuing.includes(a.why));
-    const bed = wait.weary ? at.cands.find(c => !c.barred && !c.held && c.whys.includes('night')) : undefined;
+    const open = wait.sleep ? at.cands.filter(c => !c.barred && !c.held) : [];
+    const bed = open.find(c => c.whys.includes('night'))
+      ?? (wait.said === this.light ? open.find(c => c.does === 'wait_for_light') : undefined);
     if (!bed) { return { acts: off, continuance: { kind: 'frontier', said: wait.said, need: true } }; }
     const rest = off.filter(a => a.choice !== bed.choice);
     return { acts: Promotion.continued([Promotion.gild(bed), ...rest].slice(0, Promotion.all)),
@@ -56,7 +94,7 @@ export class AimWaits {
   // Where weariness bars every act the aim wants, its wait says so instead (led: until you have slept).
   static rested(campaign: CampaignView, screen: Pick<Screen, 'expedition'>, at: { acts: Promoted[]; cands: Candidate[] }):
     { acts: Promoted[]; continuance: Continuance } | undefined {
-    if (!screen.expedition.weary || this.of(campaign)?.weary) { return undefined; }
+    if (!screen.expedition.weary || this.of(campaign)?.sleep) { return undefined; }
     const bed = at.cands.find(c => !c.barred && !c.held && c.whys.includes('night'));
     const gold = at.acts.find(a => a.continues), step = gold && at.cands.find(c => c.choice === gold.choice);
     if (!bed || (step && !['way', 'travel', 'step'].includes(step.kind)) || gold?.choice === bed.choice) {
@@ -69,7 +107,7 @@ export class AimWaits {
   // What bars an act wherever it is done: a requirement on the one who acts alone, or on nothing, that fails now; only
   // one that something must not be (not weary, not dark), never one that must come about, which going there and
   // waiting may bring (the cellar watched after dark is gone to by day, and waited in).
-  private static bar(campaign: CampaignView, act: Operator, actor: string): Call | undefined {
+  private static bars(campaign: CampaignView, act: Operator, actor: string): string[] {
     const who = act.parameters?.[0]?.name, own = this.done(act);
     return this.conjuncts(act.requires).flatMap(p => {
       const call = p.kind === 'not' ? p.value : undefined;
@@ -77,8 +115,8 @@ export class AimWaits {
         return [];
       }
       const grounded = ModuleWriter.call(call.name, ...call.args.map(() => actor));
-      return Knowing.ownState(campaign, grounded) ? [grounded] : [];
-    })[0];
+      return Knowing.ownState(campaign, grounded) ? [call.name] : [];
+    });
   }
   // What an act makes so of itself: a guard against doing it again (asked once: lead_led), which done means the act is
   // spent, not waited for; the lead asked on the green had read as waiting, and nothing led to the map (CI, 7 Dec).

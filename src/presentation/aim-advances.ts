@@ -4,6 +4,7 @@ import type { CampaignView } from '../campaign-view';
 import { type Call, type Module, type Objective, type Operator, type Predicate, ModuleWriter } from 'kyr-lang';
 import { Undertakings } from './undertakings';
 import { AimLeads } from './aim-leads';
+import { AimDue } from './aim-due';
 import { CampaignReading } from './campaign-reading';
 import { ChoiceWording } from './choice-wording';
 import { Unread } from './unread';
@@ -74,7 +75,7 @@ export class AimAdvances {
     return CampaignReading.derived(campaign, 'aim wanted', [def], () => {
       const waited = this.waits(campaign.module, def);
       return { calls: [...waited, ...this.hidden(campaign, waited), ...this.taught(campaign, waited)],
-        coin: this.short(def) };
+        coin: this.short(campaign, def) };
     });
   }
   // The schemas whose rows of could be among of's (OR-5412: what the attention grounds for the aim, not every act):
@@ -232,12 +233,13 @@ export class AimAdvances {
   // Affordances, opened).
   static wants(campaign: CampaignView): boolean {
     const def = Undertakings.followed(campaign);
-    return !!def && this.short(def);
+    return !!def && this.short(campaign, def);
   }
-  private static short(def: Objective): boolean {
+  // Or by the day it ends on (the heir's creditor: AimDue), while the purse has not come to what it wants then.
+  private static short(campaign: CampaignView, def: Objective): boolean {
     const read: Call[] = [];
     this.reads(def.when, read);
-    return read.some(c => c.name === 'quantity' && c.args[1] === 'gold');
+    return read.some(c => c.name === 'quantity' && c.args[1] === 'gold') || AimDue.short(campaign, def);
   }
   // What an aim waits on, call by call, and a rule away what makes it so (the herbs given the fever's mother are
   // kept, and a rule doses the child); never where the company is, nor what is in the purse, which every way and

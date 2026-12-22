@@ -9,13 +9,13 @@ import { Unread } from './unread';
 import { Shut } from './shut';
 import { AimMeans } from './aim-means';
 import { KnownWays } from './known-ways';
+import { MapEarned } from './map-earned';
 import { Guarded } from './guarded';
 import { Outmatched } from './outmatched';
 import { SiteOutsides } from './site-outsides';
 import { Undertakings } from './undertakings';
 import { CompanyRecall } from './company-recall';
-import { CompanySenses } from './company-senses';
-import { Stakes } from './stakes';
+import { AimTold } from './aim-told';
 import { Itineraries } from './itinerary';
 import { AimDemand } from './aim-demand';
 import { AimStand, type Standing } from './aim-stand';
@@ -121,7 +121,7 @@ export class AimAside {
     return this.of(campaign, at, false)?.said ?? this.shut(campaign, stand, lead) ?? this.spent(campaign, stand, lead)
       ?? (guard ? Guarded.said(byId.get(guard.room)?.name ?? guard.room, guard.keeper,
         Guarded.many(campaign, guard.keeper)) : undefined)
-      ?? (across ? AimAside.unmapped : undefined);
+      ?? (across ? this.mapless(campaign) : undefined);
   }
   // In the site the aim followed names whole, its lead's step here (AimContinuity's within, OR-7351).
   private static within(campaign: CampaignView, stand: Stand, lead: AimLead): boolean {
@@ -129,9 +129,12 @@ export class AimAside {
     const def = Undertakings.followed(campaign);
     return lead.source === 'here' && !!site && !!def && Undertakings.names(campaign, def).has(site);
   }
-  // Nothing here known to hold what the aim waits on, said by the site here or a way on goes into.
-  private static deeper(campaign: CampaignView, stand: Stand): string {
-    const byId = EntityIndex.of(campaign.module.entities).byId;
+  // Nothing here known to hold what the aim waits on, said by the site here or a way on goes into; or, the way on held
+  // by dwellers the company reckons could end it, that (OR-10378: at the back-stone, the bone hounds at the stair's
+  // foot, the barrow had been "still to be explored").
+  private static deeper(campaign: CampaignView, stand: Stand, lead: AimLead): string {
+    const byId = EntityIndex.of(campaign.module.entities).byId, on = lead.source === 'deeper' ? lead.next[0]! : undefined;
+    if (on && Guarded.hostile(campaign, on)) { return AimLeading.held(byId.get(on)?.name ?? on); }
     const site = [stand.here, ...stand.ways.map(w => w.to)].flatMap(id => Spatial.ancestry(byId, id))
       .find(e => e.space?.kind === 'site');
     return `Nothing here is known to hold what your aim waits on: ${site?.name ?? 'this place'} is still to be explored.`;
@@ -150,11 +153,16 @@ export class AimAside {
       case 'across': return this.across(campaign, stand, lead);
       case 'lies': return AimLeading.lies(campaign, stand);
       case 'within': return this.within(campaign, stand, lead);
-      case 'deeper': return this.deeper(campaign, stand);
+      case 'deeper': return this.deeper(campaign, stand, lead);
       default: return this.help(campaign, stand, true);
     }
   }
   static readonly unmapped = 'That lies across the country, and you carry no map of the land to find the way by.';
+  // And what a map costs, where one is sold that the purse does not come to (MapEarned.way leads to no surveyor then).
+  static mapless(campaign: CampaignView): string {
+    const short = MapEarned.short(campaign);
+    return short ? `${this.unmapped} One costs ${short.price} coin, and you have ${short.have}.` : this.unmapped;
+  }
   // The first place of the known way on to the lead's step, or a place a way from here where the company knows what
   // the aim names to be (the dead of the crypt's job, in the ossuary past the crypt, the lead's step the yard's
   // locked door), where a keeper met there is beyond the company (Guarded): that place, its keeper by name, and whether
@@ -180,17 +188,13 @@ export class AimAside {
     return undefined;
   }
   // Whether the lead's step lies across the hex with no map carried (KnownWays.unmapped), the lead's ruling on OR-8741
-  // (19 December: mapless is the lead's step's, never a row the aims pass by): someone it names where the company knows
-  // them to be, else where the aim's words say they are found (CompanySenses.toldAt), else the first place its words
-  // name, never seen ("Tell the reeve at {town}", as Stakes.addresses reads it), or where its author says it is gone
-  // to by (AimLeading.route).
+  // (19 December: mapless is the lead's step's, never a row the aims pass by), where the company was told it lies
+  // (AimTold.places), or where its author says it is gone to by (AimLeading.route).
+  // Every place it lies, where there are several: one of them within the hex is gone to without a map.
   static across(campaign: CampaignView, stand: Stand, lead: AimLead): boolean {
-    const aim = Undertakings.held(campaign).find(o => o.id === lead.aim);
-    const byId = EntityIndex.of(campaign.module.entities).byId;
-    const said = aim && [...Stakes.said(campaign, aim)].find(p => byId.get(p)?.space);
-    const next = lead.next.map(id => CompanyRecall.where(campaign, id)
-      ?? (aim && CompanySenses.toldAt(campaign, aim, id)) ?? said ?? id);
-    return KnownWays.unmapped(campaign, stand.here, [...next, ...AimLeading.route(campaign, stand)?.next ?? []]);
+    const at = AimTold.places(campaign, lead), by = AimLeading.route(campaign, stand)?.next ?? [];
+    return (at.length > 0 && at.every(id => KnownWays.unmapped(campaign, stand.here, [id])))
+      || KnownWays.unmapped(campaign, stand.here, by);
   }
   // Help to be had for the aim followed (Outmatched.needed), where a known way reaches them. Or, near (the lead's
   // ruling on OR-8741, 19 December), help at hand as the rows draw it: its fight beyond the company, or a keeper met
@@ -233,8 +237,12 @@ export class AimAside {
   // The site the aim's step goes to, or is in, with nothing of it left open to the company as it stands
   // (AimLeading.rest): said so. Never where the step is something within it (hidden, to be learned, barred, the
   // author's route).
+  // Nor where the step is here, but in the site the aim names whole (within): its dead ends had said that what it
+  // waits on was still to be found, with the rest of the barrow past more than the company could take (OR-10378).
   static spent(campaign: CampaignView, stand: Stand, lead: AimLead): string | undefined {
-    if (!['toward', 'deeper'].includes(lead.source) || !lead.next[0]) { return undefined; }
+    if (!lead.next[0] || !(['toward', 'deeper'].includes(lead.source) || this.within(campaign, stand, lead))) {
+      return undefined;
+    }
     const byId = EntityIndex.of(campaign.module.entities).byId, site = SiteOutsides.siteOf(byId, lead.next[0]);
     if (!site || !AimLeading.goneInto(campaign, site) || !AimLeading.dreadedRest(campaign, stand.here, site)) {
       return undefined;

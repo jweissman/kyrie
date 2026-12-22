@@ -230,7 +230,7 @@
   "knowledge-door.[\"src/presentation/aim-lead.ts\",\"facts\"]": {"direction":"min","value":1},
   "knowledge-door.[\"src/presentation/aim-lead.ts\",\"rules\"]": {"direction":"min","value":0},
   "knowledge-door.[\"src/presentation/aim-lead.ts\",\"world\"]": {"direction":"min","value":2},
-  "knowledge-door.[\"src/presentation/aim-leads.ts\",\"facts\"]": {"direction":"min","value":24},
+  "knowledge-door.[\"src/presentation/aim-leads.ts\",\"facts\"]": {"direction":"min","value":23},
   "knowledge-door.[\"src/presentation/aim-leads.ts\",\"world\"]": {"direction":"min","value":9},
   "knowledge-door.[\"src/presentation/aim-means.ts\",\"facts\"]": {"direction":"min","value":1},
   "knowledge-door.[\"src/presentation/aim-means.ts\",\"world\"]": {"direction":"min","value":1},

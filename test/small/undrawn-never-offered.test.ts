@@ -66,7 +66,8 @@ describe('a row no client draws', () => {
   it('leads to no surveyor the company cannot pay, and says why it goes no further', async () => {
     const t = await start(3);
     expect(gold(t)).toBeUndefined();
-    expect(t.glance.continuance).toMatchObject({ kind: 'frontier', said: AimContinuity.unmapped });
+    expect(t.glance.continuance).toMatchObject({ kind: 'frontier',
+      said: `${AimContinuity.unmapped} One costs 5 coin, and you have 3.` });
   });
   it('leads in gold to the map once the map is carried', async () => {
     const t = await start();

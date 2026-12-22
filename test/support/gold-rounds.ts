@@ -59,6 +59,7 @@ export class GoldRounds {
     let stopped: string | undefined;
     const breaches: string[] = [], frontiers: (string | undefined)[] = [];
     const contract = new ToldContract(), told: Rounds['told'] = [];
+    let was: ReturnType<typeof GoldBreach.led> | undefined;
     for (let n = 0; n < moves && c.running; n++) {
       places.push(c.world.one('at', 'party') ?? ''); marks.push(LedAgain.of(c).mark);
       const from = c.history.length, snapshot = PlayerView.observe(c);
@@ -66,7 +67,9 @@ export class GoldRounds {
       const k = h.glanced.glance.continuance;
       frontiers.push(k?.kind === 'frontier' ? k.said ?? '' : undefined);
       const broke = this.breach(c, h.glanced.glance, h.glanced.screen);
-      if (broke) { breaches.push(`move ${n} at ${places.at(-1)}: ${broke}`); }
+      const denied = was && GoldBreach.denied(c, was, h.glanced.glance);
+      breaches.push(...[broke, denied].flatMap(b => b ? [`move ${n} at ${places.at(-1)}: ${b}`] : []));
+      was = GoldBreach.led(c, h.glanced.glance);
       try {
         // Nothing led, with no frontier said (what stands, what is needed): a silent stop, never a truthful one.
         const going = await h.step();

@@ -10,11 +10,13 @@ import { BannerClaims } from './banner-claims';
 // warrior of the lost sister), replayed headless on its way into the old workings and back to the shrine, as the run
 // pressed it (test/features/world/gold-to-help.pin): what the banner claimed there, held to the world (BannerClaims).
 // - OR-10191: back in town, "more hands, or more seasoning" had been said of the old workings where no way from here
-//   went into them, the goblins left there reckoned "should be won": now nothing is claimed of them (unfound);
+//   went into them, the goblins left there reckoned "should be won": now nothing is claimed of them but the way there
+//   (known; OR-10378: a place the aim names, never "still to be found");
 // - OR-10190: Wenna down and her binding failed, "no way to a bed or a healer is known from here" had been said at the
 //   shrine whose priestess sells both: now she is the step (tended).
 export class ImpatientWalk {
-  static readonly unfound = 'Nothing here bears on your aim now: what it waits on is still to be found.';
+  static readonly known = 'The way toward the old workings under the beeches is known, '
+    + 'but nothing here goes on along it now.';
   static readonly tended = 'Wenna Hale is down, and Dayereth here can tend them.';
   static async tam(): Promise<Journey> {
     return (await PlayTool.start(PlayTool.parse(['--world', 'talirawe', '--origin', 'lost', '--as', 'human/warrior/Tam',

@@ -7,21 +7,21 @@ import { GoldRounds, type Life } from '../test/support/gold-rounds';
 import { HonestPlayer } from '../test/support/honest-player';
 import { AimLeading } from '../src/presentation/aim-lead';
 import { Undertakings } from '../src/presentation/undertakings';
-import { AimContinuity } from '../src/presentation/aim-continuity';
+import { AimFrontier } from '../src/presentation/aim-frontier';
 
-interface Turn { life: string; move: number; at: string; aim: string; lead: string; said: string; state: string; next: string }
+interface Turn { move: number; at: string; aim: string; lead: string; said: string; state: string; next: string }
 
 export class AimCensus {
   static async life(i: number | Life, moves: number): Promise<{ turns: Turn[]; walked: number; end: string }> {
-    const { host, life } = await GoldRounds.begun(i), s = host.played!, c = s.campaign, h = new HonestPlayer(s);
+    const { host } = await GoldRounds.begun(i), s = host.played!, c = s.campaign, h = new HonestPlayer(s);
     const turns: Turn[] = [];
     let move = 0, end = 'walked';
     for (; move < moves && c.running; move++) {
       const { glance, screen } = h.glanced, k = glance.continuance, def = Undertakings.followed(c);
       if (def && k?.kind === 'frontier') {
-        const lead = AimLeading.at(c, screen), state = ['dark', 'weary'].filter(x => c.world.relates(x)
-          && c.world.related(x).length > 0 || (x === 'dark' && c.world.test({ kind: 'call', name: 'dark', args: [] })));
-        turns.push({ life, move, at: screen.place.id, aim: def.id, lead: `${lead?.source} ${lead?.next.join(',')}`,
+        const lead = AimLeading.at(c, screen), night = screen.expedition.daylight === 'night';
+        const state = [...night ? ['dark'] : [], ...screen.expedition.weary ? ['weary'] : []];
+        turns.push({ move, at: screen.place.id, aim: def.id, lead: `${lead?.source} ${lead?.next.join(',')}`,
           said: k.said, state: state.join('+'), next: glance.acts[0]?.label ?? '(nothing)' });
       }
       try { if (!await h.step()) { end = `stopped at ${screen.place.id}`; break; } }
@@ -47,7 +47,7 @@ export class AimCensus {
         for (const t of r.turns) { console.log(`  ${t.move} @${t.at} [${t.state}] ${t.aim} <${t.lead}> ${t.said} -> ${t.next}`); }
       }
     }
-    const generic = all.filter(t => t.said === AimContinuity.unfound).length, by = new Map<string, number>();
+    const generic = all.filter(t => t.said === AimFrontier.unfound).length, by = new Map<string, number>();
     for (const t of all) { by.set(`${t.aim}: ${t.said}`, (by.get(`${t.aim}: ${t.said}`) ?? 0) + 1); }
     console.log(`${walked} turns, ${all.length} at a frontier, ${generic} saying the generic line`);
     for (const [k, n] of [...by].toSorted((a, b) => b[1] - a[1])) { console.log(`${n}\t${k}`); }

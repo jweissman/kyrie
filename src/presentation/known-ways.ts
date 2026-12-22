@@ -3,6 +3,7 @@ import type { CampaignView } from '../campaign-view';
 import { MercyCommands, type Entity, type Module, type World, ObservationText, EntityIndex, Spatial, WorldMemo,
   Earned, ModuleWriter } from 'kyr-lang';
 import { VisitedPlaces } from './visited-places';
+import { WaysInto } from './ways-into';
 import { KeptParts } from './kept-parts';
 import { ChartModel } from './chart-model';
 import { LandModel } from './land-model';
@@ -195,6 +196,33 @@ export class KnownWays {
     const on = KnownWays.way(campaign, from, id => !been.has(id) && !LandModel.tract.test(id)
       && !Passages.leaves(m, from, [id]), { able: true })?.legs.map(l => l.to) ?? [];
     return Passages.leaves(m, from, on) ? [] : on;
+  }
+  // Toward a place the company was told of that no way it knows comes to: the place one way on from the nearest it has
+  // been in, back from that place by the fewest ways (AimTold), never across the open country, which is the map's.
+  static told(campaign: CampaignView, place: string): string | undefined {
+    const w = campaign.world, been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party');
+    const byId = EntityIndex.of(campaign.module.entities).byId, seen = new Set([place]);
+    for (const queue = [place]; queue.length;) {
+      const to = queue.shift()!;
+      for (const way of WaysInto.of(w.related('connects'), byId, to)) {
+        for (const [, from, end] of w.related('connects', way).map(c => c.args)) {
+          if (!this.within(byId, end!, to) || this.within(byId, from!, to)
+            || !this.shows(campaign, way, from!)) { continue; }
+          if (been.has(from!)) { return end; }
+          if (!seen.has(from!) && !LandModel.tract.test(from!)) { seen.add(from!); queue.push(from!); }
+        }
+      }
+    }
+    return undefined;
+  }
+  // Whether a way shows to whoever stands where it starts: hidden from no one, or hidden till a fact is known that the
+  // sight of that place teaches (the steps down between the fallen stones), for no skill of the company's.
+  private static shows(campaign: CampaignView, way: string, from: string): boolean {
+    const w = campaign.world;
+    if (w.test(ModuleWriter.call('visibleTo', way, campaign.playerActor ?? 'party'))) { return true; }
+    const facts = w.relates('revealedBy') ? w.related('revealedBy', way).map(r => r.args[1]!) : [];
+    return (campaign.module.observations ?? []).some(o => o.place === from && !!o.teaches && facts.includes(o.teaches)
+      && !o.by && w.test(o.when));
   }
   // The places on the way from one place to another, the first first (both ends), or none.
   static places(campaign: CampaignView, from: string, to: string, over: Over = {}): string[] {

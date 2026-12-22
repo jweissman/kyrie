@@ -3,6 +3,8 @@ import type { Screen } from './screen-types';
 import type { Candidate } from './promotion';
 import { EntityIndex, Spatial, type Predicate } from 'kyr-lang';
 import { PlayerFrame } from './player-frame';
+import { Knowing } from './knowing';
+import { KnownWays } from './known-ways';
 import { CompanySenses, type MapTelling } from './company-senses';
 
 // The acts that earn the map of the land (the owner, 2 December: "you could earn a map quickly hopefully — l. 3 should
@@ -37,6 +39,15 @@ export class MapEarned {
   static price(campaign: CampaignView): number {
     const op = campaign.module.actions.find(a => a.id === 'buy_survey');
     return (op && this.coin(op.requires)) ?? 0;
+  }
+  // Where a map is had only for coin, of one the company knows the way to, and the purse does not come to its price:
+  // the price, and what is in the purse.
+  static short(campaign: CampaignView): { price: number; have: number } | undefined {
+    const price = this.price(campaign), have = Knowing.coin(campaign, campaign.playerActor ?? 'party') ?? 0;
+    if (have >= price || CompanySenses.mapSources(campaign, false).size) { return undefined; }
+    const sold = CompanySenses.mapSources(campaign, true), here = Knowing.here(campaign);
+    const known = here && (sold.has(here) || KnownWays.first(campaign, here, id => sold.has(id)));
+    return known ? { price, have } : undefined;
   }
   private static coin(p: Predicate): number | undefined {
     if (p.kind === 'and') { return this.coin(p.left) ?? this.coin(p.right); }

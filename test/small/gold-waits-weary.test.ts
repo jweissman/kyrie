@@ -44,10 +44,12 @@ describe('an aim whose every act is refused now', () => {
     await t.play('To the inn');
     expect(t.gold.map(a => a.label)).toEqual(['Talk to Branwen']);
   }, 30000);
-  it('says it waits for the light in the dark, and leads nothing toward the store', async () => {
+  // To a bed, the night slept through till the hire can be had again (OR-10378; before, the reason was said and
+  // nothing led to what would meet it).
+  it('says it waits for the light in the dark, and leads to a bed till then, never to the store', async () => {
     const t = assert(await living(), 'dark');
-    expect(t.glance.continuance).toEqual({ kind: 'frontier', said: AimWaits.light, need: true });
-    expect(t.gold).toEqual([]);
+    expect(t.glance.continuance).toMatchObject({ kind: 'gilded', said: AimWaits.light, need: true });
+    expect(t.gold.map(a => a.label)).toEqual(['To the inn']);
     expect(t.glance.need).toContain(AimWaits.light);
   }, 30000);
 // An aim weariness does not bar (OR-7537: at Finnan's, weary, the gold led on to the debt's expedition and passed the

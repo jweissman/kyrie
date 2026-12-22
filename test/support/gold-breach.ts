@@ -8,7 +8,10 @@ import { Knowing } from '../../src/presentation/knowing';
 import { Stakes } from '../../src/presentation/stakes';
 import { DangerSense } from '../../src/presentation/danger-sense';
 import type { Campaign } from '../../src/campaign/campaign';
-import { ModuleWriter } from 'kyr-lang';
+import { AimAdvances } from '../../src/presentation/aim-advances';
+import { AimAside } from '../../src/presentation/aim-aside';
+import { AimFrontier } from '../../src/presentation/aim-frontier';
+import { type Objective, EntityIndex, ModuleWriter } from 'kyr-lang';
 
 // The gold's contract read at one turn, apart from GoldRounds (which begins whole lives), so that a fragment's spec on
 // a declared horizon reads it at every move (the hole's knot, OR-7913).
@@ -30,11 +33,34 @@ export class GoldBreach {
     if (trust) { return trust; }
     if (!followed) { return k && !owed ? `no aim followed nor held, yet ${k.kind}` : undefined; }
     if (!k) { return `${followed.id} followed, and no step, lead nor frontier`; }
-    if (k.kind === 'frontier') { return k.said?.trim() ? undefined : 'a frontier that says nothing'; }
+    if (k.kind === 'frontier') { return k.said?.trim() ? this.blank(c, k.said, followed) : 'a frontier that says nothing'; }
     if (!drawn) { return `${k.kind} by ${k.witness}, which is not drawn`; }
     if (k.kind === 'led') { return gold.length ? `led by ${k.witness}, yet ${gold.length} gold` : undefined; }
     return gold.length === 1 && gold[0]!.choice === k.witness ? undefined
       : `${k.kind} by ${k.witness}, gold ${gold.map(a => a.choice).join(', ') || 'none'}`;
+  }
+  // "What it waits on is still to be found" is true only where nothing the company knows bears on the aim (OR-10378):
+  // never of one that names a place, or waits on the company to have been to one, whose own reason is the frontier's.
+  private static blank(c: Campaign, said: string, followed: Objective): string | undefined {
+    if (said !== AimFrontier.unfound) { return undefined; }
+    const byId = EntityIndex.of(c.module.entities).byId;
+    const at = [...Stakes.named(c, followed), ...AimAdvances.unreached(c)]
+      .find(id => ['room', 'site', 'level', 'settlement'].includes(byId.get(id)?.space?.kind ?? ''));
+    return at && `${followed.id} names ${at}, and the page says only that what it waits on is still to be found`;
+  }
+  // The gold led in by a way, and the place it came to denies the aim (OR-10378: gold to the store from the green, and
+  // in the store nothing for it; gold out to the green, and there no map to go on by): what stands there stood when it
+  // was led. before: the turn before, its gold a way or a journey; now: what the page says where the company came.
+  static denied(c: Campaign, before: { gold?: string; aim?: string; at: string }, g: Glance): string | undefined {
+    const k = g.continuance, aim = Undertakings.followed(c)?.id, at = Knowing.here(c);
+    if (!before.gold || k?.kind !== 'frontier' || aim !== before.aim || at === before.at) { return undefined; }
+    const denies = [AimFrontier.unfound, AimFrontier.idled].includes(k.said) || k.said.startsWith(AimAside.unmapped);
+    return denies ? `gold on ${before.gold} from ${before.at}, and at ${at} the page denies it: ${k.said}` : undefined;
+  }
+  // The way the gold leads by now, as denied reads it at the next turn.
+  static led(c: Campaign, g: Glance): { gold?: string; aim?: string; at: string } {
+    const gold = g.acts.find(a => a.continues && /^(go\(|enter\(|travel:)/.test(a.command ?? '')), aim = Undertakings.followed(c)?.id;
+    return { at: Knowing.here(c) ?? '', ...gold ? { gold: gold.label } : {}, ...aim ? { aim } : {} };
   }
   // The marks the gold never carries: a trap risked, what cannot be undone, a way with no coming back; and a fight
   // asked again before it is taken (it could be lost, or could fell the one who plays: Marks.asks).

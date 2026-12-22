@@ -239,13 +239,17 @@ export class AimLeads {
     return this.answered.of(campaign.world, key, () => this.reckoned(campaign, place));
   }
   private static reckoned(campaign: CampaignView, place: string): boolean {
-    const w = campaign.world, actor = campaign.playerActor ?? 'party', here = w.one('at', actor);
-    const def = Undertakings.followed(campaign);
+    const here = Knowing.here(campaign), def = Undertakings.followed(campaign);
     if (!here || here === place || !def) { return true; }
-    const moved = w.apply([{ kind: 'retract', call: ModuleWriter.call('at', actor, here) },
-      { kind: 'assert', call: ModuleWriter.call('at', actor, place) }]);
-    const rows = campaign.operators.applicable(moved, actor, this.could(campaign, def))
+    const rows = this.offered(campaign, place, this.could(campaign, def))
       .map((action: Operator) => ({ action, choice: { id: action.id } }));
     return AimAdvances.of(campaign, rows).size > 0;
+  }
+  // The acts of these kinds the company could do at a place, were it standing there as it is now (AimWaits asks too).
+  static offered(campaign: CampaignView, place: string, kinds: Set<string>): Operator[] {
+    const w = campaign.world, actor = campaign.playerActor ?? 'party', here = Knowing.here(campaign);
+    const moved = !here || here === place ? w : w.apply([{ kind: 'retract', call: ModuleWriter.call('at', actor, here) },
+      { kind: 'assert', call: ModuleWriter.call('at', actor, place) }]);
+    return campaign.operators.applicable(moved, actor, kinds);
   }
 }
