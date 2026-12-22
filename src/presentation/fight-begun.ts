@@ -1,4 +1,4 @@
-import type { Campaign, CampaignEvent } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
 import type { BattleState } from '../model';
 import { CombatPresenter } from './combat-presenter';
 
@@ -10,7 +10,7 @@ import { CombatPresenter } from './combat-presenter';
 // opened on a line of hit points, the ghouls drawn out of the bone hall unsaid (cold play 4, CL-42).
 // since: how long the story was when the command under way began; doing: that command's words.
 export class FightBegun {
-  static lines(campaign: Campaign, since: number, doing?: string): string[] {
+  static lines(campaign: CampaignView, since: number, doing?: string): string[] {
     const history = campaign.history, last = history.length > since ? history.at(-1) : undefined;
     // A try that failed into the fight is said by its roll first, as a word said is (Spoken.rolled): "Tell Morrow he
     // has no right · likely" had opened on his laugh and his axe, no roll said (careful-reader-v3-3, OR-10120).
@@ -27,7 +27,7 @@ export class FightBegun {
     return doing && !/^(Attack|Fight)\b/.test(doing) ? [`You ${doing.charAt(0).toLowerCase()}${doing.slice(1)}.`] : [];
   }
   // The checks an act made before any fight of its own, each as its roll is told (CombatPresenter's check).
-  static rolls(campaign: Campaign, event: CampaignEvent): string[] {
+  static rolls(campaign: CampaignView, event: CampaignEvent): string[] {
     const combat = event.combat ?? [], fought = combat.findIndex(e => e.type === 'initiative');
     const checks = combat.slice(0, fought < 0 ? combat.length : fought).filter(e => e.type === 'check');
     if (!checks.length) { return []; }
@@ -36,7 +36,7 @@ export class FightBegun {
     // A sentence, as the narrator draws it: "the pedlar makes …" opens one with "The" (OR-10120).
     return checks.map(e => CombatPresenter.format(e, state)).map(l => `${l.charAt(0).toUpperCase()}${l.slice(1)}`);
   }
-  private static named(campaign: Campaign, id: string): string {
+  private static named(campaign: CampaignView, id: string): string {
     return campaign.readout?.creatures.find(c => c.id === id)?.name
       ?? campaign.module?.entities.find(e => e.id === id)?.name.split(', ')[0] ?? id;
   }

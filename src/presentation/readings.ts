@@ -1,4 +1,4 @@
-import type { Campaign, CampaignEvent } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
 import type { Told } from './narrator';
 import { FictionalTime } from '../campaign/fictional-time';
 import { FeedbackSights } from './feedback-sights';
@@ -13,7 +13,7 @@ import { RuleWords } from '../narrative/rule-words';
 // observation of that aspect, perceived by the act.
 export class Readings {
   // The texts of what the act read, as perceived.
-  static of(campaign: Campaign, event: CampaignEvent): Set<string> {
+  static of(campaign: CampaignView, event: CampaignEvent): Set<string> {
     const readings = new Set((campaign.module.observations ?? []).filter(o => o.aspect === 'reading').map(o => o.id));
     return new Set((event.perceptions ?? []).filter(p => p.kind === 'observation' && readings.has(p.id.split('@')[0]!))
       .map(p => FictionalTime.prose(p.text)));
@@ -21,7 +21,7 @@ export class Readings {
   // What was seen where the company stayed, what was read in a thing changed last; and the act's result, unless it is
   // only what was read (told there).
   // here: where the company stands.
-  static last<R extends { text: string }>(campaign: Campaign, told: Told, { changing, here }: { changing: boolean;
+  static last<R extends { text: string }>(campaign: CampaignView, told: Told, { changing, here }: { changing: boolean;
     here: string }, result: R[]): { seen: { text: string; kind: 'change'; sight?: SightPart; source?: string }[];
     result: R[] } {
     const seen = told.moved ? [] : this.again(campaign, told, here, this.sourced(told,
@@ -46,7 +46,7 @@ export class Readings {
   // Wenna's torch lit in the bone hall told the hall, its casket and riddle, the spent switch, the scratched stone and
   // the frieze again, every word told before, under the fight the light fell into (OR-8570). Its own scene among what
   // was seen, told before, says it is seen again; a thing changed seen anew (a door shut, opened again) is told.
-  private static again<S extends { text: string }>(campaign: Campaign, told: Told, here: string, seen: S[]): S[] {
+  private static again<S extends { text: string }>(campaign: CampaignView, told: Told, here: string, seen: S[]): S[] {
     const recall = CompanyRecall.of(campaign), defs = CompanySenses.observations(campaign);
     const said = new Map((told.event.perceptions ?? []).map(p => [FictionalTime.prose(p.text), p]));
     const before = seen.map(l => !!said.get(l.text) && recall.told(said.get(l.text)!.text));

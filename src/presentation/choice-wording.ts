@@ -3,7 +3,7 @@ import { ModuleWriter, EntityIndex, ObservationText, type Call, type Module, typ
 import { Knowing } from './knowing';
 import { Checks, type Odds } from '../rules/checks';
 import { Harm } from '../rules/harm';
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { OutOf } from './out-of';
 import type { Operator } from '../campaign/planner';
 
@@ -13,12 +13,12 @@ export class ChoiceWording {
   static readonly chances: Record<Odds, string> = { sure: 'sure', likely: 'likely', even: 'an even chance',
     unlikely: 'unlikely', beyond: 'beyond you' };
   // Where the company stands, as it knows the place.
-  static here(campaign: Campaign): string | undefined {
+  static here(campaign: CampaignView): string | undefined {
     const world = campaign.world, at = Knowing.here(campaign);
     const place = at && EntityIndex.of(world.module.entities).byId.get(at);
     return place ? ObservationText.known(world, place) : undefined;
   }
-  static word(campaign: Campaign, action: Operator, at: { name: string; here?: string }): string {
+  static word(campaign: CampaignView, action: Operator, at: { name: string; here?: string }): string {
     // A way named for where it goes is not told twice: "Take the track to Obscurusport", not "… to Obscurusport";
     // nor is it named for here when taken from here: "Take the track to the foot of the fell".
     // Nor is a way told as going to itself: "Take the sealed stair", not "… to the sealed stair".
@@ -71,7 +71,7 @@ export class ChoiceWording {
   }
   // Whether the spell a preparation replaces is no longer ready in its slot (Spellcasting.prepare: ready at once only
   // in place of one still ready).
-  private static spent(campaign: Campaign, prepare: Call): boolean {
+  private static spent(campaign: CampaignView, prepare: Call): boolean {
     const [caster, tier, outgoing] = prepare.args, index = Number(tier?.split('_')[1]) - 1;
     const member = campaign.world.module.entities.find(e => e.id === caster) as { creatureId?: string } | undefined;
     const c = campaign.readout.creatures.find(x => x.id === (member?.creatureId ?? caster));
@@ -87,7 +87,7 @@ export class ChoiceWording {
   private static plain(words: string): string { return words.replace(/^the /i, '').toLowerCase(); }
   // A trap that has a workings to learn (looked at closely) says how bad it is once the company knows it; anything
   // else (a ford in spate) at once. Its harm on an average roll, against the one who goes first as they are now.
-  private static hurt(campaign: Campaign, action: Operator, expose: Call): string | undefined {
+  private static hurt(campaign: CampaignView, action: Operator, expose: Call): string | undefined {
     const world = campaign.world, known = `${action.bindings?.trap ?? ''}_known`, entities = world.module.entities;
     if (entities.some(e => e.id === known) && !world.test(ModuleWriter.call('knows', campaign.playerActor ?? '', known))) {
       return undefined;
@@ -120,29 +120,31 @@ export class ChoiceWording {
   }
   // None where its difficulty is the module's own and its rules have not yet set it (see Checks.known).
   // Whether a check is beyond the one who would make it, as its row says.
-  static beyond(campaign: Campaign, check: Call): boolean { return this.odds(campaign, check) === this.chances.beyond; }
-  private static odds(campaign: Campaign, check: Call): string | undefined {
+  static beyond(campaign: CampaignView, check: Call): boolean {
+    return this.odds(campaign, check) === this.chances.beyond;
+  }
+  private static odds(campaign: CampaignView, check: Call): string | undefined {
     const odds = this.chance(campaign, check);
     return odds && this.chances[odds];
   }
   // The odds of an act's check as its row says them, the value itself (ChoiceFight.risky reads it, never the words).
-  static of(campaign: Campaign, action: Operator): Odds | undefined {
+  static of(campaign: CampaignView, action: Operator): Odds | undefined {
     return action.resolve?.name === 'check' ? this.chance(campaign, action.resolve) : undefined;
   }
-  private static chance(campaign: Campaign, check: Call): Odds | undefined {
+  private static chance(campaign: CampaignView, check: Call): Odds | undefined {
     const at = this.made(campaign, check);
     return at && Checks.odds(campaign.catalog, at.company, at.skill, { difficulty: at.difficulty, rests: at.rests });
   }
   // Who of the company would make the check (Checks.maker, as the roll finds them), by the first of their names, where
   // it is not the one who plays and the company is more than one.
-  private static maker(campaign: Campaign, check: Call): string | undefined {
+  private static maker(campaign: CampaignView, check: Call): string | undefined {
     const at = this.made(campaign, check), player = campaign.readout.partyIds[0];
     if (!at || at.company.length < 2) { return undefined; }
     const c = Checks.maker(campaign.catalog, at.company, at.skill, { difficulty: at.difficulty, rests: at.rests });
     return c && c.id !== player ? c.name.split(/[ ,]/)[0] : undefined;
   }
   // What a check is made by and against, as it stands: the company, its skill, how hard, and what it rests on.
-  private static made(campaign: Campaign, check: Call) {
+  private static made(campaign: CampaignView, check: Call) {
     const read = campaign.readout, company = read.creatures.filter(c => read.partyIds.includes(c.id));
     const hard = Checks.known(check.args[2]!, id => Checks.measured(id,
       { world: campaign.world, catalog: campaign.catalog, creatures: read.creatures, actors: campaign.actors }));

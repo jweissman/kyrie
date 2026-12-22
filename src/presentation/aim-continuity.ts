@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { Knowing } from './knowing';
 import type { Screen } from './screen-types';
 import type { Candidate, Situation } from './promotion';
@@ -49,15 +49,16 @@ export type Continuance = { kind: 'step' | 'gilded' | 'led'; witness: string; sa
 // out: the ways out of what the aim is about (Threshold.leaving), each a retreat.
 type Led = { acts: Promoted[]; cands: Candidate[]; s: Situation; aside?: string; out?: Set<string> };
 
+interface Aimed { acts: Promoted[]; continuance?: Continuance }
 export class AimContinuity {
   static readonly grave = ['grave', 'fight', 'trap', 'one-way'];
   static readonly dark = 'Your aim\'s way goes into the dark, and you have nothing to see by.';
   // A light to kindle in the dark is the step before the lead is read: where it is dark the way on is not seen, so no
   // lead is had (AimKindle).
-  static of(campaign: Campaign, screen: Screen, at: Led): { acts: Promoted[]; continuance?: Continuance } {
+  static of(campaign: CampaignView, screen: Screen, at: Led): { acts: Promoted[]; continuance?: Continuance } {
     return AimKindle.led(campaign, screen, at) || this.aimed(campaign, screen, at);
   }
-  private static aimed(campaign: Campaign, screen: Screen, at: Led): { acts: Promoted[]; continuance?: Continuance } {
+  private static aimed(campaign: CampaignView, screen: Screen, at: Led): Aimed {
     const { acts, cands } = at, lead = AimLeading.at(campaign, screen);
     if (!Undertakings.followed(campaign) || !lead) { return this.unaimed(campaign, screen, at) ?? { acts }; }
     // Where the aim's fight would end the one who goes alone (Outmatched's help), the aim's way is no step: someone to
@@ -152,7 +153,7 @@ export class AimContinuity {
   }
   // A keeper beyond the company on the aim's way (AimAside.guarded): the gold into it taken off (guarded), else what
   // leads besides the aim; said by the way into it where that is the gold, else by its place.
-  private static kept(campaign: Campaign, at: Led & { screen: Screen; guard: { room: string; keeper: string };
+  private static kept(campaign: CampaignView, at: Led & { screen: Screen; guard: { room: string; keeper: string };
     gold?: Promoted; back?: Screen['exits'][number] }): { acts: Promoted[]; continuance: Continuance } {
     const { screen, guard, gold, back } = at;
     const name = EntityIndex.of(campaign.module.entities).byId.get(guard.room)?.name;
@@ -178,7 +179,7 @@ export class AimContinuity {
   // shut (thorn's walk, the vault's keeper beyond the company: the way toward the vault had led on, plain, the
   // undercroft and the charnel passage to and fro, nothing marked: OR-411). With nothing else, the way out toward the
   // town, where the next lead is.
-  private static besides(campaign: Campaign, at: Pick<Led, 'acts' | 'cands' | 'out'>): Promoted[] {
+  private static besides(campaign: CampaignView, at: Pick<Led, 'acts' | 'cands' | 'out'>): Promoted[] {
     const own = at.acts.filter(a => !a.continues && a.why !== 'way' && !Promotion.continuing.includes(a.why));
     if (own.length) { return own; }
     // Never the aim's ways after all, where the way toward the town is not to be had here (taken already, nothing
@@ -188,7 +189,7 @@ export class AimContinuity {
   }
   // In the dark with nothing to see by and nothing to light, no way on into the dark is the aim's step: the way toward
   // the nearest light is (OR-590: on c3 the aim's gold had gone on from room to room under the town, the candle out).
-  private static lightward(campaign: Campaign, screen: Screen, at: Led):
+  private static lightward(campaign: CampaignView, screen: Screen, at: Led):
     { acts: Promoted[]; continuance: Continuance } | undefined {
     const lit = !at.cands.some(c => c.kind === 'light') && CompanyLight.of(campaign, screen,
       to => KnownWays.first(campaign, screen.place.id, to, { able: true })).lit;
@@ -201,7 +202,7 @@ export class AimContinuity {
   }
   // Before all else: a threat standing the company off (AimStandoff), one of it down (AimCare), help, the way toward
   // a light, or a demand met.
-  private static first(campaign: Campaign, screen: Screen, at: Led & { lead: AimLead; world: AimStand },
+  private static first(campaign: CampaignView, screen: Screen, at: Led & { lead: AimLead; world: AimStand },
     demand: ReturnType<typeof AimContinuity.demand>): { acts: Promoted[]; continuance: Continuance } | undefined {
     const cands = at.cands.filter(c => !c.held);
     const stand = AimStandoff.of(screen, { acts: at.acts, cands, grave: this.grave,
@@ -232,12 +233,12 @@ export class AimContinuity {
   // the walkers walked). Where an act here earns the map (MapEarned: the surveyor's, a library's), that is the step,
   // gold; else what stands is said.
   static readonly unmapped = AimAside.unmapped;
-  private static mapless(campaign: Campaign, screen: Screen, acts: Promoted[], cands: Candidate[]):
+  private static mapless(campaign: CampaignView, screen: Screen, acts: Promoted[], cands: Candidate[]):
     { acts: Promoted[]; continuance: Continuance } {
     const earn = MapEarned.way(campaign, screen, cands, to => this.nearest(campaign, screen, to));
     return earn ? this.mapped(acts, earn) : { acts, continuance: { kind: 'frontier', need: true, said: this.unmapped } };
   }
-  private static nearest(campaign: Campaign, screen: Screen, to: (id: string) => boolean): string | undefined {
+  private static nearest(campaign: CampaignView, screen: Screen, to: (id: string) => boolean): string | undefined {
     return KnownWays.first(campaign, screen.place.id, to, { able: true });
   }
   private static mapped(acts: Promoted[], earn: Candidate): { acts: Promoted[]; continuance: Continuance } {
@@ -253,7 +254,7 @@ export class AimContinuity {
   // Else, with an aim held and none followed, offered to be taken up (HeldActs.follow), that is what stands, said,
   // and never gold (the owner, 12 November: gold comes only with an aim chosen): a life whose errand was seen through
   // (the sister's cloak-pin taken up at the wood's top) had been led nothing gold and told nothing (OR-9649).
-  private static unaimed(campaign: Campaign, screen: Screen, at: Led):
+  private static unaimed(campaign: CampaignView, screen: Screen, at: Led):
     { acts: Promoted[]; continuance: Continuance } | undefined {
     const care = at.s.down ? this.care(campaign, screen, at) : undefined;
     if (care) { return care; }
@@ -261,7 +262,7 @@ export class AimContinuity {
       : undefined;
   }
   static readonly unfollowed = 'No aim is followed. One you hold is yours to take up.';
-  private static care(campaign: Campaign, screen: Screen, at: Led):
+  private static care(campaign: CampaignView, screen: Screen, at: Led):
     { acts: Promoted[]; continuance: Continuance } | undefined {
     const cands = at.cands.filter(c => !c.held);
     const care = AimCare.of(campaign, screen, { cands, ...this.bed(campaign, screen, cands) });
@@ -274,7 +275,7 @@ export class AimContinuity {
   // Never by a way at a risk (a trap risked, a way with no coming back: the grave marks), which the gold never carries:
   // the way round it, else what stands said (impatient-presser-v3-3, P73: Wenna down and Tam at four, the way to a
   // healer had been gold on "Risk the humming thing … it could kill").
-  private static bed(campaign: Campaign, screen: Screen, cands: Candidate[]): { bed?: Candidate; past?: string } {
+  private static bed(campaign: CampaignView, screen: Screen, cands: Candidate[]): { bed?: Candidate; past?: string } {
     const healer = CompanyBed.way(campaign, screen, cands), bed = healer ?? this.homeward(campaign, cands);
     const town = this.townly(campaign), risky = AimCare.risky(bed, screen, this.grave);
     const past = risky ?? (bed && AimCare.past(campaign, screen, bed, healer ? undefined : town));
@@ -283,7 +284,7 @@ export class AimContinuity {
     return around ? { bed: around } : past ? { past } : bed ? { bed } : {};
   }
   // A demand on the aim's way met first (AimDemand, OR-5903: the toll before the road on past it).
-  private static demand(campaign: Campaign, screen: Screen, at: Led & { lead: AimLead; world: AimStand }):
+  private static demand(campaign: CampaignView, screen: Screen, at: Led & { lead: AimLead; world: AimStand }):
     { acts: Promoted[]; continuance: Continuance } | undefined {
     const cands = at.cands.filter(c => !c.held);
     const met = AimDemand.of(campaign, { acts: at.acts, cands, acting: this.acting(campaign, screen, at.lead, cands),
@@ -300,7 +301,7 @@ export class AimContinuity {
   // Help at hand leads first, as the world has it (AimAside.help, the lead's ruling on OR-8741: Outmatched, or a
   // keeper met with someone to go along, a way from here or at a known journey's end); else, set aside while a keeper
   // met bars its way (AimAside): no step, and the need says why.
-  private static early(campaign: Campaign, at: Led & { world: AimStand }):
+  private static early(campaign: CampaignView, at: Led & { world: AimStand }):
     { acts: Promoted[]; continuance: Continuance } | undefined {
     const help = at.world.help;
     if (help) { return this.helped(campaign, at, help.who); }
@@ -314,13 +315,13 @@ export class AimContinuity {
   // ossuary, under the town and so within it, the nearest of the town had been the charnel passage next door. Led as
   // the way out (OR-411): somewhere true to go, where the notice, the pay owed or the next lead is, and said so by its
   // icon; plain, on thorn's walk the way back up had been one of the fifteen turns with nothing marked.
-  static townward(campaign: Campaign, at: Pick<Led, 'acts' | 'cands' | 'out'>): Promoted[] {
+  static townward(campaign: CampaignView, at: Pick<Led, 'acts' | 'cands' | 'out'>): Promoted[] {
     // Never a retreat drawn as worth a look (test/small/frontier): the way out of what the aim is about is led plain.
     const way = this.homeward(campaign, at.cands);
     const back = !!way && (way.whys.includes('retreat') || !!at.out?.has(way.exit ?? ''));
     return way ? [back ? Promotion.wayOn(way) : Promotion.wayOut(way)] : at.acts;
   }
-  private static homeward(campaign: Campaign, cands: Candidate[]): Candidate | undefined {
+  private static homeward(campaign: CampaignView, cands: Candidate[]): Candidate | undefined {
     const here = Knowing.here(campaign), town = this.townly(campaign);
     // In the town already, no way of it is the way to it (OR-2430: the green and the store had each led to the other).
     const first = here && !town(here) ? KnownWays.first(campaign, here, town, { able: true }) : undefined;
@@ -330,7 +331,7 @@ export class AimContinuity {
   // where the notice on the well-post is, before any other, where the company has seen it (OR-881), else of any
   // settlement; on the ground, not under it; and of the town, not of a site about it (OR-8094: the root cellar of the
   // glasshouse in the old woods had stood for the town on seed owner10).
-  static townly(campaign: Campaign, byId = EntityIndex.of(campaign.module.entities).byId): (id: string) => boolean {
+  static townly(campaign: CampaignView, byId = EntityIndex.of(campaign.module.entities).byId): (id: string) => boolean {
     return this.town.bind(this, byId, CompanyBed.home(campaign, byId, false));
   }
   private static town(byId: Map<string, Entity>, home: string | undefined, id: string): boolean {
@@ -341,7 +342,7 @@ export class AimContinuity {
   // The aim's next step is then the help: the way to whoever would go along, or the talk with them, drawn in the aim's
   // gold, and said (the owner's play, 3 December: the gold had ended at the fallen stones, the way down to Alma at the
   // stair drawn plain, and its successor was nowhere; OR-7350).
-  private static helped(campaign: Campaign, at: Pick<Led, 'acts' | 'cands' | 'out'>, who: string):
+  private static helped(campaign: CampaignView, at: Pick<Led, 'acts' | 'cands' | 'out'>, who: string):
     { acts: Promoted[]; continuance: Continuance } {
     const said = `Your aim's fight is beyond ${this.alone(campaign) ? 'you alone' : 'the company as it is'}: `
       + Outmatched.asked(campaign, who);
@@ -364,7 +365,7 @@ export class AimContinuity {
       ...ask ? { for: ask.command } : {} };
   }
   // Whether the one who plays goes alone: no one of the company, nor travelling with it, besides.
-  private static alone(campaign: Campaign): boolean {
+  private static alone(campaign: CampaignView): boolean {
     const me = campaign.playerActor;
     const w = campaign.world;
     return campaign.readout.partyIds.length <= 1
@@ -372,17 +373,17 @@ export class AimContinuity {
   }
   // Whether the aim's place is closed to the company from here, for now (a keeper beyond it, a way shut, what it
   // waits on there not to be read): what the first quarter's walker reads as the need says.
-  static closed(campaign: Campaign, from: string, to: string): boolean {
+  static closed(campaign: CampaignView, from: string, to: string): boolean {
     const def = Undertakings.followed(campaign);
     return !!Guarded.beyond(campaign, to) || !!this.shutFrom(campaign, from, to)
       || (!!def && !!Unread.at(campaign, to, def));
   }
   // Whether a place is shut to the company from another (see AimMeans.shutFrom).
-  static shutFrom(campaign: Campaign, from: string, to: string): ReturnType<typeof Shut.of> {
+  static shutFrom(campaign: CampaignView, from: string, to: string): ReturnType<typeof Shut.of> {
     return AimMeans.shutFrom(campaign, from, to);
   }
   // The offered act that was the last thing done, and did not come off: a fresh try at it is still the aim's step.
-  private static retry(campaign: Campaign, cands: Candidate[]): Candidate | undefined {
+  private static retry(campaign: CampaignView, cands: Candidate[]): Candidate | undefined {
     const last = campaign.history.at(-1);
     return last?.result === 'failure' ? cands.find(c => !c.barred && c.command === last.action) : undefined;
   }
@@ -394,7 +395,7 @@ export class AimContinuity {
   private static risks(a: Pick<Promoted, 'marks'> | undefined): boolean {
     return !!a?.marks.some(m => m.kind === 'fight' && !!m.ask);
   }
-  private static aside(campaign: Campaign, screen: Screen,
+  private static aside(campaign: CampaignView, screen: Screen,
     at: { lead: AimLead; gold?: Promoted; back?: Screen['exits'][number]; eligible: Candidate[] }): boolean {
     const { lead, gold, back, eligible } = at;
     if (!gold || !back || ['route', 'toward', 'means'].includes(lead.source)) { return false; }
@@ -405,7 +406,7 @@ export class AimContinuity {
   // A way toward the aim's place gilded by the glance's own reading that is not the first leg of the way the company
   // knows there, where that leg is offered here: the known way's, by the ways themselves (OR-2036, the Atlas census: on
   // the old ride, the stair known by the slope up to the stones, the gold had gone round by the burners' clearing).
-  private static astray(campaign: Campaign, screen: Screen,
+  private static astray(campaign: CampaignView, screen: Screen,
     at: { lead: AimLead; gold?: Promoted; back?: Screen['exits'][number]; eligible: Candidate[] }): boolean {
     const { lead, back, eligible } = at;
     // Only a way gilded as toward the aim's place: never one led for what the step needs (the chandler's, for a light).
@@ -416,7 +417,7 @@ export class AimContinuity {
     return eligible.some(c => !!c.exit && ways.get(c.exit) === first);
   }
   // What stands, where nothing offered acts on the step.
-  private static frontier(campaign: Campaign, lead: AimLead, tried: boolean): string {
+  private static frontier(campaign: CampaignView, lead: AimLead, tried: boolean): string {
     const bar = lead.next[0]!, name = EntityIndex.of(campaign.module.entities).byId.get(bar)?.name ?? bar;
     if (lead.source === 'barred') {
       return `${this.upper(name)} bars the way, and ${tried ? 'what opens it is still to be worked out' : 'nothing here opens it yet'}.`;
@@ -432,7 +433,7 @@ export class AimContinuity {
   // the debt's gold had ended at the forecourt, and twenty acts went by with nothing gold; OR-7351, OR-7352. It had
   // been exploration alone, PL-23, the debt's gold walked into an empty spy-crack: the frontier still says that nothing
   // within is known to hold it).
-  private static inward(campaign: Campaign, screen: Screen,
+  private static inward(campaign: CampaignView, screen: Screen,
     at: { acts: Promoted[]; eligible: Candidate[]; lead: AimLead; cands: Candidate[]; world: AimStand }):
     { acts: Promoted[]; continuance: Continuance } {
     const said = at.world.deeper, unlit = CompanyLight.of(campaign, screen).dark;
@@ -465,7 +466,7 @@ export class AimContinuity {
   // With no room not been to a step from here but one past a danger (the robbers' camp past its glyph), the way back
   // through rooms been to toward one not been to by the ways the company knows (come back into the forecourt, the
   // passage on toward the recesses not yet seen).
-  private static onward(campaign: Campaign, screen: Screen, eligible: Candidate[], next?: string):
+  private static onward(campaign: CampaignView, screen: Screen, eligible: Candidate[], next?: string):
     Candidate | undefined {
     const byId = EntityIndex.of(campaign.module.entities).byId, recall = CompanyRecall.of(campaign);
     const site = SiteOutsides.siteOf(byId, screen.place.id);
@@ -491,7 +492,7 @@ export class AimContinuity {
   // glance reads and the lead may not (a1's cross under the door-stone, outside the site gone into past it:
   // test/gold-thread; a hold's rooms each to be been in, in the glance's order: test/small/aim-lead's survey).
   // And where one the aim names stands (the rats of a job to clear them, back in their runs: test/small/idle-aim).
-  private static sought(campaign: Campaign, screen: Screen, to: string, aim: string): boolean {
+  private static sought(campaign: CampaignView, screen: Screen, to: string, aim: string): boolean {
     const named = campaign.module.objectives?.find(o => o.id === aim)?.toward ?? [];
     const there = new Set([...AimAdvances.sought(campaign), ...AimAdvances.taughtAt(campaign),
       ...AimAdvances.unreached(campaign),
@@ -507,13 +508,13 @@ export class AimContinuity {
   }
   // The offered acts that act on the lead's step: done to or with what it names, a way to where it is, a journey to
   // the town or site it lies in (as RunnerLed reads the four).
-  private static planned(campaign: Campaign, here: string, lead: AimLead): string | undefined {
+  private static planned(campaign: CampaignView, here: string, lead: AimLead): string | undefined {
     const plan = lead.source === 'toward' && lead.next[0] ? Itineraries.plan(campaign, lead.next[0]) : undefined;
     // Never a way that leaves the hex, which is the map's (KnownWays.unmapped; the owner, 25 November).
     const leg = plan && !Passages.leaves(campaign.module, here, [plan.to]) ? plan.legs[0] : undefined;
     return leg?.from === here ? leg.to : undefined;
   }
-  static acting(campaign: Campaign, screen: Screen, lead: AimLead, cands: Candidate[]): Candidate[] {
+  static acting(campaign: CampaignView, screen: Screen, lead: AimLead, cands: Candidate[]): Candidate[] {
     if (!lead.next.length) { return []; }
     const byId = EntityIndex.of(campaign.module.entities).byId;
     const def = Undertakings.followed(campaign);

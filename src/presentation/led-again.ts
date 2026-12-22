@@ -1,6 +1,6 @@
 import { EventDelta } from '../campaign/event-delta';
 import { CreatureDelta } from '../campaign/creature-delta';
-import type { Campaign, CampaignEvent } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
 import { Delta, type Changed } from 'kyr-lang';
 import type { Candidate } from './promotion';
 import type { Promoted, Why } from './glance-types';
@@ -59,7 +59,7 @@ export class LedAgain {
   private constructor(private readonly r: Read, private readonly aim = '') {}
   // What the page leads with now, kept against the next command (see Glance): each act, what it is led for, and every
   // reason its candidate had.
-  static led(campaign: Campaign, acts: readonly Promoted[], cands: readonly Candidate[]) {
+  static led(campaign: CampaignView, acts: readonly Promoted[], cands: readonly Candidate[]) {
     const log = campaign.history, by = this.leads.get(log) ?? this.leads.set(log, new Map()).get(log)!;
     // Every candidate's reasons for one choice: a keeper's warning is answered by an act that is a candidate of its own
     // too (OR-482: the word to the man with the black candle, led for the danger and for the warning, kept only one).
@@ -69,11 +69,11 @@ export class LedAgain {
     by.set(log.length, new Map(acts.flatMap(a => [a.for, a.command].filter((c): c is string => !!c)
       .map(c => [c, new Set([a.why, ...whys.get(a.choice) ?? []])] as const))));
   }
-  private static following(campaign: Campaign): string {
+  private static following(campaign: CampaignView): string {
     const f = campaign.tickState.current.following;
     return f?.chosen ? f.id : '';
   }
-  static of(campaign: Campaign): LedAgain {
+  static of(campaign: CampaignView): LedAgain {
     const actor = campaign.playerActor ?? 'party', log = campaign.history;
     let r = this.logs.get(log);
     if (!r || r.actor !== actor || log.length < r.read || (r.read > 0 && log[r.read - 1] !== r.last)) {
@@ -121,7 +121,7 @@ export class LedAgain {
   // A step from one place to another by a way of the place, not a journey (travel:): a journey's legs pass hours, and
   // what waits at its end may be open by then (Gatesend's merchant, met on a third walk from the march-stone of
   // Brynach: test/porthalen-hall), so that it goes round as an act does.
-  static step(campaign: Campaign, event: CampaignEvent): boolean {
+  static step(campaign: CampaignView, event: CampaignEvent): boolean {
     return (event.act?.declaration ?? campaign.operator(event.action)?.schema) === 'go';
   }
   // Whether a candidate has gone round here: what it is led for, or a talk, itself or all that it could be led for.
@@ -134,12 +134,12 @@ export class LedAgain {
   }
   // The candidates, those led round held: never led, not even bare, though each is still where it is drawn (Go…, the
   // lenses). What a talk is led for is what is done again, not the talk: held when all it could be led for is.
-  static hold(campaign: Campaign, place: string, cands: Candidate[]): Candidate[] {
+  static hold(campaign: CampaignView, place: string, cands: Candidate[]): Candidate[] {
     if (!campaign.history.length) { return cands; }
     const led = this.of(campaign);
     return cands.map(c => led.round(place, c) && !this.timed.has(c.kind) ? { ...c, held: true } : c);
   }
-  private static company(campaign: Campaign, actor: string): Set<string> {
+  private static company(campaign: CampaignView, actor: string): Set<string> {
     const w = campaign.world;
     return new Set([actor, ...['memberOf', 'travelsWith'].flatMap(n => w.related(n)
       .filter(f => f.args[1] === actor).map(f => f.args[0]!))]);

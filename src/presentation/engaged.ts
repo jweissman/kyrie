@@ -1,7 +1,7 @@
 import type { Act, Screen, TargetRow } from './screen-types';
 import type { Operator } from 'kyr-lang';
 import type { Row } from './doable';
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { Danger } from './danger-sense';
 import { CompanySenses } from './company-senses';
 
@@ -23,7 +23,7 @@ import { CompanySenses } from './company-senses';
 interface At { threats: ReadonlySet<string>; here: ReadonlySet<string>; about: ReadonlySet<string> }
 export class Engaged {
   // A card table the company is engaged at says its hand as it stands (CompanySenses.table), for a client to draw.
-  static tabled(campaign: Campaign, screen: Screen): Screen {
+  static tabled(campaign: CampaignView, screen: Screen): Screen {
     const table = screen.engaged && CompanySenses.table(campaign, screen.engaged.id);
     return table ? { ...screen, engaged: { ...screen.engaged!, table } } : screen;
   }

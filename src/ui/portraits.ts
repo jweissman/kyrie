@@ -1,5 +1,5 @@
 import { PresentationResources, type Face, type Portrait } from '../ports/presentation-resources';
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { TargetRow } from '../presentation/screen-types';
 import type { MemberRow } from '../presentation/screen-types';
 import { LikenessFrames } from '../presentation/likeness-frame';
@@ -9,7 +9,7 @@ import { LikenessFrames } from '../presentation/likeness-frame';
 export class Portraits {
   // In a fight, each foe who is someone (a person of the world, painted where they are met) by their own likeness, as
   // the company is by theirs (M19-78: a person fought had been a creature's painting, or none). Keyed by member.
-  static foes(campaign: Campaign): Map<string, Face> {
+  static foes(campaign: CampaignView): Map<string, Face> {
     const out = new Map<string, Face>(), sittings = PresentationResources.sittings();
     const likeness = PresentationResources.likeness();
     for (const actor of campaign.actors.filter(a => !a.player)) {
@@ -31,20 +31,20 @@ export class Portraits {
   }
   // A member's likeness chosen at creation, and the portrait of their calling: none of the canon's for a setting of
   // its own (OR-9209, as Sittings.painted: Tethys's company had been the old masters' aristocrat).
-  static own(campaign: Campaign, likeness: string | undefined): string | undefined {
+  static own(campaign: CampaignView, likeness: string | undefined): string | undefined {
     return campaign.canonless ? undefined : likeness;
   }
-  static face(campaign: Campaign, m: Parameters<ReturnType<typeof PresentationResources.companyPortraits>['member']>[0],
+  static face(campaign: CampaignView, m: Parameters<ReturnType<typeof PresentationResources.companyPortraits>['member']>[0],
     { pronoun, likeness }: { pronoun?: string; likeness?: string }, taken: Set<string>): Face | undefined {
     return campaign.canonless ? undefined : PresentationResources.companyPortraits()
       .member(m, { ...pronoun ? { pronoun } : {}, ...likeness ? { likeness } : {} }, taken);
   }
-  static met(campaign: Campaign, ref: string | undefined): string | undefined {
+  static met(campaign: CampaignView, ref: string | undefined): string | undefined {
     const world = campaign.world, joined = ref && world.relates('joinedAs') ? world.one('joinedAs', ref) : undefined;
     const sittings = PresentationResources.sittings();
     return joined && sittings.painted(campaign, joined) ? sittings.of(campaign, joined) : undefined;
   }
-  static of(campaign: Campaign, id: string): TargetRow['portrait'] {
+  static of(campaign: CampaignView, id: string): TargetRow['portrait'] {
     const sittings = PresentationResources.sittings();
     const painting = sittings.painted(campaign, id) ? sittings.of(campaign, id) : undefined;
     return painting ? PresentationResources.likeness().portrait(painting) : undefined;
@@ -65,7 +65,7 @@ export class Portraits {
   // scene, his people's emblem in the taproom, and the ascetic's painting on his page and in a fight). One who follows
   // and has not joined (one in custody, a child brought home) keeps the face they are met in.
   // emblemed: whether a people has an emblem of its own (Emblems.has).
-  static joined(rows: TargetRow[], campaign: Campaign, party: readonly MemberRow[],
+  static joined(rows: TargetRow[], campaign: CampaignView, party: readonly MemberRow[],
     emblemed: (raceId: string) => boolean): TargetRow[] {
     const read = campaign.readout;
     return rows.map(row => {

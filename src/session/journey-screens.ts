@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { Screen } from '../presentation/screen-types';
 import { Itineraries } from '../presentation/itinerary';
 import { ScreenModel } from '../ui/screen-model';
@@ -11,7 +11,7 @@ import { StepPage, type Moment } from './step-page';
 export class JourneyScreens {
   private built?: { moment: Moment; screen: Screen };
   private bare?: { moment: Moment; screen: Screen };
-  constructor(private readonly journey: { readonly campaign: Campaign; moment(): Moment }) {}
+  constructor(private readonly journey: { readonly campaign: CampaignView; moment(): Moment }) {}
   whole(): Screen {
     const now = this.journey.moment(), b = this.built, campaign = this.journey.campaign;
     if (b && StepPage.same(b.moment, now)) { return b.screen; }

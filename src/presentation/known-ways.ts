@@ -1,5 +1,5 @@
 import { PlayerFrame } from './player-frame';
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { MercyCommands, type Entity, type Module, type World, ObservationText, EntityIndex, Spatial, WorldMemo,
   Earned, ModuleWriter } from 'kyr-lang';
 import { VisitedPlaces } from './visited-places';
@@ -49,7 +49,7 @@ export class KnownWays {
   // Read once a world (and what they read noted wherever they are asked again: see WorldMemo).
   private static readonly read = new WorldMemo<WayInfo[]>();
   // The known ways from each place (see Itineraries.graph).
-  static graph(campaign: Campaign, clear = false, roam = false, barred = false): Map<string, WayInfo[]> {
+  static graph(campaign: CampaignView, clear = false, roam = false, barred = false): Map<string, WayInfo[]> {
     return this.grouped(this.known(campaign, roam), { clear, roam, barred });
   }
   private static grouped(ways: readonly WayInfo[], flags: Flags): Map<string, WayInfo[]> {
@@ -61,7 +61,7 @@ export class KnownWays {
     return graph;
   }
   // Every way the company knows, as the chart reads them (and across the country not yet seen, roaming).
-  private static known(campaign: Campaign, roam: boolean): WayInfo[] {
+  private static known(campaign: CampaignView, roam: boolean): WayInfo[] {
     const actor = campaign.playerActor!, at = `${actor}:${campaign.history.length}:${roam}`;
     const been = this.been.bind(this, campaign, actor);
     return this.read.of(campaign.world, at, () => roam ? [...this.chart(campaign).ways(been(), true),
@@ -81,7 +81,7 @@ export class KnownWays {
   }
   // The way to take first for a step written to a place of the town in another quarter (Itineraries.byQuarter): one of
   // the choices that goes to a quarter's heart from which a way of that name, or to a place of that name, goes.
-  static quarterWay<O extends { command: string }>(campaign: Campaign, step: string, choices: O[]): O | undefined {
+  static quarterWay<O extends { command: string }>(campaign: CampaignView, step: string, choices: O[]): O | undefined {
     const way = /^\^?(?:To|Into|Take) (.+)$/.exec(step)?.[1], world = campaign.world;
     if (!world.relates('heartOf')) { return undefined; }
     let named: RegExp;
@@ -111,7 +111,7 @@ export class KnownWays {
   // A written way (`go(<passage>,<place>)`, a script's or a kept walk's) as the town's ways lie now that they follow
   // its quarters (OR-8098): from where the passage no longer opens, the way to the quarter's heart it opens off first;
   // a way out that now comes out at that heart, to there; else the act as written.
-  static quarterFirst(campaign: Campaign, act: string): string[] {
+  static quarterFirst(campaign: CampaignView, act: string): string[] {
     const way = this.recordedWay(act);
     if (!way) { return [act]; }
     const w = campaign.world, { passage: p, destination: to } = way;
@@ -132,7 +132,7 @@ export class KnownWays {
     return step ? [`go(${step.args[0]},${near})`, act] : [act];
   }
   // Where the company has been, and the streets of a town it has stood in (Quarters.known).
-  private static been(campaign: Campaign, actor: string): Set<string> {
+  private static been(campaign: CampaignView, actor: string): Set<string> {
     return this.streets(campaign.world, VisitedPlaces.of(campaign, actor));
   }
   // The ways a search goes by, each by where it is from, its passage and where it comes to, as first listed.
@@ -152,7 +152,7 @@ export class KnownWays {
   }
   // The plan of the rooms about the company, as it knows their ways (ChartModel.rooms, the page's view: ScreenViews);
   // whole, the chart drawn afresh, nothing kept but what the asker keeps (the view's oracle).
-  static rooms(campaign: Campaign, at: { visited: Set<string>; here: string }, whole = false): { chart?: Chart } {
+  static rooms(campaign: CampaignView, at: { visited: Set<string>; here: string }, whole = false): { chart?: Chart } {
     const actor = campaign.playerActor, world = campaign.world;
     if (!actor) { return {}; }
     const entities = ObservationText.presented(world);
@@ -161,43 +161,43 @@ export class KnownWays {
     return chart ? { chart } : {};
   }
   // Each way by the name the company knows it by, as the page names it.
-  private static chart(campaign: Campaign): ChartModel {
+  private static chart(campaign: CampaignView): ChartModel {
     return new ChartModel(campaign.world, campaign.playerActor!, ObservationText.presented(campaign.world));
   }
   // The nearest way from a place to the first place settled that satisfies `to` (not the place itself), or none.
-  static way(campaign: Campaign, from: string, to: (id: string) => boolean, over: Over = {}): Way | undefined {
+  static way(campaign: CampaignView, from: string, to: (id: string) => boolean, over: Over = {}): Way | undefined {
     const tree = this.tree(campaign, from, over), at = tree.order.find(id => id !== from && to(id));
     return at === undefined ? undefined : tree.best.get(at);
   }
   // Whether the places an aim's next step is about lie across the hex while no map of the land is carried, so that
   // no client draws a way there (DoableJourneys.undrawn) and the map is first to be earned (MapEarned, OR-7280).
-  static across(campaign: Campaign, screen: Pick<Screen, 'place' | 'surfaces' | 'region'>, next: readonly string[]):
+  static across(campaign: CampaignView, screen: Pick<Screen, 'place' | 'surfaces' | 'region'>, next: readonly string[]):
     boolean {
     return !!screen.region?.land?.tracts && !Earned.has(screen.surfaces, 'the_map')
       && Passages.leaves(campaign.module, screen.place.id, next);
   }
   // The same from where the company stands, read from the world (AimAside.stands): no map of the land carried, and a
   // way to those places leaving the hex.
-  static unmapped(campaign: Campaign, here: string, next: readonly string[]): boolean {
+  static unmapped(campaign: CampaignView, here: string, next: readonly string[]): boolean {
     return !Earned.has(Earned.of(campaign.world, campaign.playerActor), 'the_map')
       && Passages.leaves(campaign.module, here, next);
   }
   // The first place on that way.
-  static first(campaign: Campaign, from: string, to: (id: string) => boolean, over: Over = {}): string | undefined {
+  static first(campaign: CampaignView, from: string, to: (id: string) => boolean, over: Over = {}): string | undefined {
     return this.way(campaign, from, to, over)?.legs[0]?.to;
   }
   // The places on the way to the nearest place of the hex the company knows of and has not been to, by the ways it can
   // take, the first first and that place last; none where the way leaves the hex, which is the map's (Passages.leaves;
   // the owner, 25 November). A tract of open country is no such place: what a way leads on to (see LeadsOn, OR-1502).
   // By its class, never this, so that it is handed on as it is (Glance hands it to LeadsOn).
-  static unseen(campaign: Campaign, from: string): string[] {
+  static unseen(campaign: CampaignView, from: string): string[] {
     const been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party'), m = campaign.module;
     const on = KnownWays.way(campaign, from, id => !been.has(id) && !LandModel.tract.test(id)
       && !Passages.leaves(m, from, [id]), { able: true })?.legs.map(l => l.to) ?? [];
     return Passages.leaves(m, from, on) ? [] : on;
   }
   // The places on the way from one place to another, the first first (both ends), or none.
-  static places(campaign: Campaign, from: string, to: string, over: Over = {}): string[] {
+  static places(campaign: CampaignView, from: string, to: string, over: Over = {}): string[] {
     if (from === to) { return [from]; }
     const legs = this.way(campaign, from, id => id === to, over)?.legs;
     return legs ? [from, ...legs.map(l => l.to)] : [];
@@ -211,7 +211,7 @@ export class KnownWays {
   // And kept on where the company has been somewhere new since, if what that added to the ways the search goes over
   // changes nothing it found (see grown): a step into a shop off the green had searched the whole country again, from
   // every place a journey was planned from, for every frame the page charts (still-1201: most of the map's time).
-  static tree(campaign: Campaign, from: string, over: Over = {}): Tree {
+  static tree(campaign: CampaignView, from: string, over: Over = {}): Tree {
     const actor = campaign.playerActor ?? '', visited = [...VisitedPlaces.of(campaign, actor)].sort();
     const key = `ways:${actor}:${from}:${this.key(over)}`, been = visited.join('\u0000');
     const token = KeptParts.keeping ? this.grown(campaign, key, been, { from, over }) : been;
@@ -236,7 +236,7 @@ export class KnownWays {
     const ways = new ChartModel(world, at.actor, ObservationText.presented(world)).ways(been);
     return KnownWays.searchOver(world, ways, at.from, at.over);
   }
-  private static asked(campaign: Campaign, at: SearchAt): Tree {
+  private static asked(campaign: CampaignView, at: SearchAt): Tree {
     const tree = this.searchNode.of(campaign.world, at), kept = this.searches(campaign.module);
     if (kept.get(at.key)?.tree !== tree) {
       kept.set(at.key, { token: at.token, ways: this.known(campaign, false), tree });
@@ -255,7 +255,7 @@ export class KnownWays {
   // since leaves it as it was (see unchanged), wherever the company has been since; else anew. Asked whenever the
   // ways differ, not only where the company has been somewhere new: a search kept is held by what it read, and a way
   // added since was not among that.
-  private static grown(campaign: Campaign, key: string, been: string, at: { from: string; over: Over }): string {
+  private static grown(campaign: CampaignView, key: string, been: string, at: { from: string; over: Over }): string {
     const kept = this.searched.get(campaign.module), was = kept?.get(key);
     if (!was) { return been; }
     kept!.delete(key); kept!.set(key, was);
@@ -271,7 +271,7 @@ export class KnownWays {
   // and each way added leads from a place it settled to one it had settled no later. A way so goes nowhere sooner (the
   // places are settled soonest first, and a way adds a leg), so it is passed over where it is come to, as if it were
   // not there: a shop's door back onto the green, the green settled before the shop.
-  private static unchanged(campaign: Campaign, was: Searched, ways: readonly WayInfo[],
+  private static unchanged(campaign: CampaignView, was: Searched, ways: readonly WayInfo[],
     at: { from: string; over: Over }): boolean {
     const { from, over } = at, flags = { clear: !!over.clear, roam: !!over.roam, barred: !!over.barred };
     const old = this.edges(was.ways, flags), now = this.edges(ways, flags);
@@ -296,7 +296,7 @@ export class KnownWays {
     return [o.clear, o.roam, o.barred, o.able].map(x => Number(!!x)).join('') + `|${o.area ?? ''}|${o.legs ?? ''}|`
       + (o.first ? `[${[...o.first].sort().join(',')}]` : '');
   }
-  private static search(campaign: Campaign, from: string, over: Over): Tree {
+  private static search(campaign: CampaignView, from: string, over: Over): Tree {
     return this.searchOver(campaign.world, this.known(campaign, !!over.roam), from, over);
   }
   // The search over these ways (see tree), of the world alone.
@@ -370,7 +370,7 @@ export class KnownWays {
   // its exits (Passages.exits): the open first, the nearest kind, by name.
   private static readonly stood = new PresenterNode<{ actor: string; here: string }, Stand>('ways from here',
     { read: KnownWays.standing });
-  static stand(campaign: Campaign, here: string): Stand {
+  static stand(campaign: CampaignView, here: string): Stand {
     return this.stood.of(campaign.world, { actor: campaign.playerActor ?? 'party', here });
   }
   private static standing(this: void, w: World, { actor, here }: { actor: string; here: string }): Stand {
@@ -389,7 +389,7 @@ export class KnownWays {
   }
   private static readonly order = ['walk', 'enter', 'leave', 'level', 'ascend', 'descend', 'travel', 'cross_plane'];
   // What stands on the way from one place to the next and bars it now (the speaking door, sealed).
-  static bar(campaign: Campaign, from: string, to: string): string | undefined {
+  static bar(campaign: CampaignView, from: string, to: string): string | undefined {
     return this.barAt(campaign.world, from, to);
   }
   private static barAt(w: World, from: string, to: string): string | undefined {

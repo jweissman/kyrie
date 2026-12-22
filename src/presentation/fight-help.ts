@@ -1,5 +1,5 @@
 import { PresentationResources } from '../ports/presentation-resources';
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { Act, Screen, TargetRow } from './screen-types';
 import { ObservationText, ModuleWriter } from 'kyr-lang';
 import { DangerSense } from './danger-sense';
@@ -14,7 +14,7 @@ import { Outmatched } from './outmatched';
 export class FightHelp {
   // A group the company could attack is weighed up before it does; not one that has let it be (the hobs at the gate,
   // parleyed with and asking it in, had been led with as a danger to attack, "easily won": OWN-57's play).
-  static reckoning(campaign: Campaign, id: string, targets: Map<string, Act[]>): Pick<TargetRow, 'reckoning'> {
+  static reckoning(campaign: CampaignView, id: string, targets: Map<string, Act[]>): Pick<TargetRow, 'reckoning'> {
     if (!(targets.get(id) ?? []).some(a => a.label === 'Attack')) { return {}; }
     const world = campaign.world, company = campaign.playerActor;
     if (company && world.relates('tolerates') && world.test(ModuleWriter.call('tolerates', id, company))) { return {}; }
@@ -22,14 +22,14 @@ export class FightHelp {
     return reckoning ? { reckoning } : {};
   }
   // The rows of those the company reckons it could lose to, with the help to be had for it.
-  static on(campaign: Campaign, screen: Screen): TargetRow[] {
+  static on(campaign: CampaignView, screen: Screen): TargetRow[] {
     const losing = screen.people.filter(p => p.reckoning && Outmatched.beyond.has(p.reckoning.danger));
     const help = losing.length ? this.said(campaign, screen) : undefined;
     return help ? screen.people.map(p => losing.includes(p) ? { ...p, reckoning: { ...p.reckoning!, help } } : p)
       : screen.people;
   }
   // What would help, in words; none where nothing is known to.
-  static said(campaign: Campaign, screen: Screen): string | undefined {
+  static said(campaign: CampaignView, screen: Screen): string | undefined {
     // Someone who would go along, where the company knows to find them (OR-881).
     const world = campaign.world, help = Outmatched.helper(campaign), who = help?.who, where = help?.at;
     const back = CompanyRecall.of(campaign).back(screen, true).back;

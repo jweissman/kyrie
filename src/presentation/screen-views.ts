@@ -1,5 +1,5 @@
 import { WorldMemo } from 'kyr-lang';
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { Costs } from '../costs';
 import type { Focus } from '../session/focus';
 import { Services } from './services';
@@ -11,7 +11,8 @@ import type { Screen } from './screen-types';
 type Laid = Partial<Screen>;
 // A view of the screen a client draws only in some turns: what it lays on the screen, worked out from the campaign
 // and the screen as built (whole: afresh, nothing kept, for the oracle).
-interface View { lay(campaign: Campaign, screen: Screen): Laid; whole(campaign: Campaign, screen: Screen): Laid }
+interface View { lay(campaign: CampaignView, screen: Screen): Laid;
+  whole(campaign: CampaignView, screen: Screen): Laid }
 export type ViewName = 'chart' | 'trade' | 'services';
 
 // The page's views worked out when drawn (OR-8587;
@@ -41,7 +42,7 @@ export class ScreenViews {
   static readonly names = Object.keys(this.views) as ViewName[];
   // The screen with the views the page draws on every frame it is given laid on it (the page's host:
   // EngineHost.frame), whatever its step: the rooms' plan.
-  static paged(campaign: Campaign, screen: Screen): Screen { return this.drawn(campaign, screen, ['chart']); }
+  static paged(campaign: CampaignView, screen: Screen): Screen { return this.drawn(campaign, screen, ['chart']); }
   // The views the step asked draws, for every client (the engine's, never a client's own): a talk, the counters
   // where it is held (the wares bought and sold in it); the place's page, none.
   static drawing(focus: Focus): ViewName[] { return focus.kind === 'talk' ? ['trade'] : []; }
@@ -52,7 +53,7 @@ export class ScreenViews {
   // The screen with the views named laid on it (every view, where none is named): a new screen, each view's part the
   // one kept while nothing it read was written (the rooms' plan the same object: ChartHere.same). A screen that has
   // every view named laid on it already is given back as it is.
-  static drawn(campaign: Campaign, screen: Screen, names: readonly ViewName[] = this.names): Screen {
+  static drawn(campaign: CampaignView, screen: Screen, names: readonly ViewName[] = this.names): Screen {
     const wanted = names.filter(n => screen[this.lays[n]] === undefined);
     if (!wanted.length) { return screen; }
     const parts = wanted.map(n => Costs.time('view', () => campaign.within(() => this.views[n].lay(campaign, screen)),
@@ -61,7 +62,7 @@ export class ScreenViews {
     return Object.assign({ ...screen }, ...parts) as Screen;
   }
   // The view kept is the view worked out whole, nothing kept (see oracle).
-  private static held(name: ViewName, laid: Laid, campaign: Campaign, screen: Screen): void {
+  private static held(name: ViewName, laid: Laid, campaign: CampaignView, screen: Screen): void {
     const whole = this.afresh(() => campaign.within(() => this.views[name].whole(campaign, screen)));
     const [a, b] = [JSON.stringify(laid), JSON.stringify(whole)];
     if (a !== b) { throw new Error(`the ${name} view kept is not the view worked out whole:\n${a}\n${b}`); }
@@ -74,18 +75,18 @@ export class ScreenViews {
   // The rooms' plan, from where the screen says the company stands and has been (Screen.place, Screen.map); whole,
   // the chart drawn afresh as the screen had drawn it every turn, its rooms alone.
   // Asked of the knowledge door's known ways (KnownWays.rooms), never of the world here.
-  private static chart(whole: boolean, campaign: Campaign, screen: Screen): Laid {
+  private static chart(whole: boolean, campaign: CampaignView, screen: Screen): Laid {
     const visited = new Set(screen.map.filter(p => p.visited).map(p => p.id));
     return KnownWays.rooms(campaign, { visited, here: screen.place.id }, whole);
   }
   // The counters where the company stands (none where it stands nowhere), kept from one world to the next while
   // nothing they read is written and every name they word is as it was (KeptParts); whole, read afresh.
-  private static trade(whole: boolean, campaign: Campaign, screen: Screen): Laid {
+  private static trade(whole: boolean, campaign: CampaignView, screen: Screen): Laid {
     const here = screen.place.id;
     return { trade: here ? Services.counters(campaign, here, new KnownNames(campaign), whole) : [] };
   }
   // Where in the town what anyone needs is found (Services: kept, and read afresh where nothing is kept).
-  private static services(this: void, campaign: Campaign): Laid {
+  private static services(this: void, campaign: CampaignView): Laid {
     return { services: Services.of(campaign, new KnownNames(campaign)) };
   }
 }

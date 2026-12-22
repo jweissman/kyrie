@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 import { PlayerContract } from '../../scripts/player-contract';
 import { Ratchets } from '../../scripts/ratchet-ledger';
+import { Tiny } from '../support/tiny';
+import type { Campaign } from '../../src/campaign/campaign';
+import type { CampaignView } from '../../src/campaign-view';
 
 // The player reaches the runtime through a narrow contract (OR-10374; DR-350): the files of the player layer that
 // import src/campaign, by folder, may only fall, and a fall is written back (`bun scripts/ratchets.ts update`).
@@ -15,5 +18,45 @@ describe('the player\'s imports of the campaign', () => {
     expect(read('import { FictionalTime } from \'../campaign/fictional-time\';')).toEqual(['src/campaign/fictional-time']);
     expect(read('let x: import(\'../campaign/planner\').Plan;')).toEqual(['src/campaign/planner']);
     expect(read('import { World } from \'kyr-lang\'; import { Content } from \'../content\';')).toEqual([]);
+  });
+});
+
+// What the player's readers take (CampaignView): a Campaign is one, and what changes a Campaign is not named in it.
+// Held by the typecheck (a name let in, or a part made writable, makes its line an error), and by the source: the
+// contract names the campaign's types alone, never the Campaign itself under another name.
+describe('the campaign as the player reads it', () => {
+  type Named<K extends string> = Extract<K, keyof CampaignView>;
+  type Changes = 'execute' | 'executeAsync' | 'result' | 'closeCommand' | 'undo' | 'mark' | 'commitWorld' | 'applyAction'
+    | 'amend' | 'refreshProjection' | 'recordObservations' | 'advanceWatch' | 'settleWatch' | 'install' | 'conflict'
+    | 'save' | 'copy' | 'forced' | 'vocabulary' | 'joins' | 'crossing' | 'encounterBattle';
+  // Every name given is the Campaign's own still, so that one renamed there is not refused here in vain.
+  const refused: [Changes] extends [keyof Campaign] ? [Named<Changes>] extends [never] ? true : never : never = true;
+  it('names nothing that changes one, and is never taken for one', async () => {
+    expect(refused).toBe(true);
+    const t = await Tiny.start(`Place yard "The yard" is room.
+      Company party "You" of 1 at yard. Goal false.`, { horizon: [] });
+    const view: CampaignView = t.campaign;
+    // Never called: only read by the typecheck.
+    const changing = [(): void => {
+      // @ts-expect-error A view is no Campaign: what executes, saves or installs one cannot be given it.
+      const back: Campaign = view;
+      // @ts-expect-error Its world is read, never set.
+      view.world = back.world;
+      // @ts-expect-error Its record is read, never added to.
+      view.history.push(...back.history);
+      // @ts-expect-error The aim followed is read, never changed.
+      view.tickState.current.following = undefined;
+      // @ts-expect-error The clock is read, never moved.
+      view.readout.elapsed = 0;
+      // @ts-expect-error The creatures are read, never put in.
+      view.tickState.creatures.insert(back.readout.creatures[0]!);
+    }];
+    expect(changing).toHaveLength(1);
+    expect(view.world.one('at', view.playerActor!)).toBe('t__yard');
+  });
+  it('is declared in its own words, of types alone', async () => {
+    const text = await Bun.file('src/campaign-view.ts').text();
+    expect(PlayerContract.reached('src/campaign-view.ts', text)).not.toContain('src/campaign/campaign');
+    expect(text.match(/^(?:import|export) (?!type |interface CampaignView )/gm)).toBeNull();
   });
 });

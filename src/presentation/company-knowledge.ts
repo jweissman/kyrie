@@ -2,7 +2,7 @@ import type { Names } from './known-names';
 import { EventDelta } from '../campaign/event-delta';
 import { KeptParts } from './kept-parts';
 import { type Observation, EntityIndex, ModuleWriter, ObservationText, type World, QueryIndex, Delta } from 'kyr-lang';
-import type { Campaign, CampaignEvent } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
 import type { PlayerSnapshot } from './player-view';
 import { VisitedPlaces } from './visited-places';
 import { Outcome } from './outcome';
@@ -17,7 +17,7 @@ interface Sources {
 // What the company knows, and how: seen with its own eyes, found in a source, read, or heard from someone; and when
 // it learned it.
 export class CompanyKnowledge {
-  private static sources(campaign: Campaign): Sources {
+  private static sources(campaign: CampaignView): Sources {
     const lines = campaign.module.observations ?? [], kept = KeptParts.keeping && this.learnt.get(campaign.history);
     const was = kept && kept.sources;
     if (was && was.lines.deref() === lines && was.count === lines.length) { return was; }
@@ -33,7 +33,7 @@ export class CompanyKnowledge {
     if (kept) { kept.sources = sources; }
     return sources;
   }
-  static of(campaign: Campaign, actor: string, labels: Names): PlayerSnapshot['knowledge'] {
+  static of(campaign: CampaignView, actor: string, labels: Names): PlayerSnapshot['knowledge'] {
     const world = campaign.world, learned = this.learned(campaign, actor), reached = this.reached(campaign, actor);
     // A fact with no words is a mark an author keeps (the brother knelt by the cart), not something to be told.
     // Nor what is over (stale: what was so and is no longer), let go from the Notes as the aims it gave are: a lead
@@ -70,7 +70,7 @@ export class CompanyKnowledge {
   // filed as known before the company set out (NAR-12: notes knowing what nobody said), and a deed done for someone
   // as their telling ("the wagoner told you" that you got him out of the ditch: NP-03). And heard, where what taught it
   // is a sound (Perceptions.how): a whisper in the dark is never "seen for yourself" (OR-10046).
-  private static own(campaign: Campaign, action: string, fact: string, sources: Sources)
+  private static own(campaign: CampaignView, action: string, fact: string, sources: Sources)
     : { source: 'did' | 'heard' | 'seen'; from?: string } {
     const op = campaign.operator(action), speaker = op?.speaker ?? op?.bindings?.informant;
     const did = (op?.success ?? []).some(c => c.kind === 'assert' && !Outcome.learnt.has(c.call.name)
@@ -87,7 +87,7 @@ export class CompanyKnowledge {
   private static readonly learnt = new WeakMap<readonly CampaignEvent[],
     { actor: string; read: number; last?: CampaignEvent; learned: Map<string, { at: number; action: string }>;
       sources?: Sources }>();
-  private static learned(campaign: Campaign, actor: string): Map<string, { at: number; action: string }> {
+  private static learned(campaign: CampaignView, actor: string): Map<string, { at: number; action: string }> {
     const log = campaign.history;
     let kept = KeptParts.keeping ? this.learnt.get(log) : undefined;
     if (!kept || kept.actor !== actor || kept.read > log.length || log[kept.read - 1] !== kept.last) {
@@ -117,7 +117,7 @@ export class CompanyKnowledge {
   // The facts that lead somewhere the company has since been (leadsTo): heard of a grassed mound north of the fells,
   // and come to it, it is borne out, not "heard, not yet seen" (Friday's surprise, as you were told). Where it has
   // been is read from the log, so a place come to counts and a place only put on the map does not.
-  private static reached(campaign: Campaign, actor: string): Set<string> {
+  private static reached(campaign: CampaignView, actor: string): Set<string> {
     const world = campaign.world;
     if (!world.relates('leadsTo')) { return new Set(); }
     const been = VisitedPlaces.of(campaign, actor);

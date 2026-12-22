@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { type Operator, type Predicate, ModuleWriter, EntityIndex } from 'kyr-lang';
 import type { PublicChoice } from './action-presentation';
 import { PlayerView } from './player-view';
@@ -26,7 +26,7 @@ export class RefusalReading {
   // And why each one refuses (RefusalReasons), found with them.
   private static readonly gating = new WeakMap<readonly Operator[], { length: number; gated: Set<string>;
     reasons: Map<string, string[]> }>();
-  private static gated(module: Campaign['module']): { gated: Set<string>; reasons: Map<string, string[]> } {
+  private static gated(module: CampaignView['module']): { gated: Set<string>; reasons: Map<string, string[]> } {
     const actions = module.actions, had = this.gating.get(actions), length = actions.length;
     if (had?.length === length) { return had; }
     const gated = new Set(actions.filter(a => this.hosts(a.requires).length).map(a => a.id));
@@ -35,10 +35,10 @@ export class RefusalReading {
     return kept;
   }
   // Kept for the player's revision it was read in.
-  static read(campaign: Campaign): Refused[] {
+  static read(campaign: CampaignView): Refused[] {
     return PlayerRevision.of(campaign).reading('refused', () => this.refused(campaign));
   }
-  private static refused(campaign: Campaign): Refused[] {
+  private static refused(campaign: CampaignView): Refused[] {
     const world = campaign.world, actor = campaign.playerActor;
     const refusals = actor ? world.related('refusesService').filter(r => r.args[1] === actor) : [];
     const { gated, reasons } = this.gated(campaign.module);
@@ -59,7 +59,7 @@ export class RefusalReading {
   // Why it cannot be had, in the world's terms where the company knows them (OR-9899: Myriil's store had said only
   // "Myriil will not serve you" while the journal said why): a fact taught by whatever set the refusal, known; else
   // "Mother Jago will not serve you."
-  static why(campaign: Campaign, r: Refused): string {
+  static why(campaign: CampaignView, r: Refused): string {
     if (r.reason) { return r.reason; }
     // By the name they go by, not with what they are ("Joan", not "Joan, the landlady of the Bell").
     const name = (EntityIndex.of(campaign.module.entities).byId.get(r.host)?.name ?? r.host).split(', ')[0]!;

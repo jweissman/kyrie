@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { Screen } from './screen-types';
 import { type Entity, EntityIndex, Spatial, ItemNames } from 'kyr-lang';
 import { AimAdvances } from './aim-advances';
@@ -13,7 +13,7 @@ export class Threshold {
   // curtain wall climbing or rope, said nowhere (the terminal's human session, 15 November).
   // With who sells what it needs, where the world says (Means): "…: needs climbing or a coil of rope; Orm Ashby
   // sells a coil of rope".
-  static barred(screen: Screen, named: Set<string>, campaign?: Campaign): string[] {
+  static barred(screen: Screen, named: Set<string>, campaign?: CampaignView): string[] {
     const ways = this.ways(screen, named, campaign);
     const leads = campaign && ways.length ? Means.leads(campaign, screen, new Set(ways.map(e => e.id))) : [];
     const byId = campaign && EntityIndex.of(campaign.module.entities).byId;
@@ -27,7 +27,7 @@ export class Threshold {
     });
   }
   // The same, typed, for every client and pin: each barred way on, what it needs, and who has it (Glance's leads).
-  static leads(campaign: Campaign, screen: Screen, named: Set<string>): { leads?: Lead[] } {
+  static leads(campaign: CampaignView, screen: Screen, named: Set<string>): { leads?: Lead[] } {
     const ways = this.ways(screen, named, campaign);
     const leads = ways.length ? Means.leads(campaign, screen, new Set(ways.map(e => e.id))) : [];
     return leads.length ? { leads } : {};
@@ -35,7 +35,7 @@ export class Threshold {
   // In a town, a barred way at the place the aim names is the aim's only where it goes toward something the aim names
   // (the corn-store's padlock, said at Porthalen's landing as the need of the reeve's claim, which names the landing
   // and nothing behind that door: S3-0, GR-11); in a site every way on not yet taken is.
-  private static ways(screen: Screen, named: Set<string>, campaign?: Campaign): Screen['exits'] {
+  private static ways(screen: Screen, named: Set<string>, campaign?: CampaignView): Screen['exits'] {
     const site = screen.path.some(p => p.kind === 'site'), at = named.has(screen.place.id);
     if (!at && !site && !campaign) { return []; }
     return screen.exits.filter(e => !e.visited && !e.crosses && !e.acts.some(a => a.moves && !a.disabled)
@@ -45,7 +45,7 @@ export class Threshold {
   }
   // Whether a way goes to a place the aim names, or to where the company knows something it names to lie or stand
   // (OR-881: never where it stands unseen).
-  private static toward(campaign: Campaign, screen: Screen, named: Set<string>, to: string): boolean {
+  private static toward(campaign: CampaignView, screen: Screen, named: Set<string>, to: string): boolean {
     const byId = EntityIndex.of(campaign.module.entities).byId;
     return named.has(to) || [...named].some(id => id !== screen.place.id
       && [id, CompanyRecall.where(campaign, id) ?? ''].some(at => Spatial.ancestry(byId, at).some(a => a.id === to)));
@@ -53,7 +53,7 @@ export class Threshold {
   // Or, wherever the company stands, a way into the site of a place the aim is to come to or find something in
   // (OR-8980: at Cloudtower's foot the broken stair to the door, wanting climbing or a coil of rope, is the only way
   // toward the ring-room above, and was said nowhere; the lead there is whoever sells what opens it, AimMeans).
-  private static into(campaign: Campaign, to: string): boolean {
+  private static into(campaign: CampaignView, to: string): boolean {
     const byId = EntityIndex.of(campaign.module.entities).byId, site = this.site(byId, to);
     return !!site && AimAdvances.ahead(campaign).some(p => this.site(byId, p) === site);
   }
@@ -70,7 +70,7 @@ export class Threshold {
   // with its grave mark and no gold, and the way back out is not gilded: gold is the next step of what is followed, and
   // leaving is not that (the lead's ruling, 15 November, on Mistlake's speaking door: push, pull and listen spent, the
   // four had been the way out to the woods, a wait and a spell, the riddle's words buried in the rest).
-  static leaving(campaign: Campaign, screen: Screen, named: Set<string>): Set<string> | undefined {
+  static leaving(campaign: CampaignView, screen: Screen, named: Set<string>): Set<string> | undefined {
     const byId = EntityIndex.of(campaign.module.entities).byId, here = screen.place.id;
     const sites = new Set([...named].flatMap(id => {
       const at = CompanyRecall.where(campaign, id);

@@ -1,5 +1,5 @@
 import { EventDelta } from '../campaign/event-delta';
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { CampaignEvent } from '../campaign/campaign-types';
 import { Happenings, type Happening } from './happening';
 import { Voice, type VoiceLine } from './voice';
@@ -22,7 +22,7 @@ export class Telling {
   static readonly turns = '{Actor} turns to you.';
   static readonly authored: Record<string, string> = { join: 'joining', part: 'parting', greet: 'greeting',
     address: 'greeting', farewell: 'farewelling' };
-  static tell(campaign: Campaign, event: CampaignEvent): Voiced[] {
+  static tell(campaign: CampaignView, event: CampaignEvent): Voiced[] {
     const company = campaign.playerActor ?? 'party', past = campaign.history.filter(e => e !== event)
       .flatMap(e => e.voiced ?? []);
     const used = Editor.recency(past.map(v => v.id)), pairs = new Set(past.map(v => `${v.kind}:${v.actor ?? ''}`));
@@ -66,16 +66,17 @@ export class Telling {
     }
     return told;
   }
-  private static talking(campaign: Campaign, action: string): boolean {
+  private static talking(campaign: CampaignView, action: string): boolean {
     const op = campaign.operator(action);
     return !!op?.topic || op?.schema === 'talk_to';
   }
-  private static spokenTo(campaign: Campaign, event: CampaignEvent): string | undefined {
+  private static spokenTo(campaign: CampaignView, event: CampaignEvent): string | undefined {
     const op = campaign.operator(event.action);
     return op?.topic ? event.speaker : op?.bindings?.person;
   }
   // What greeted the company while it was talking and was held for after: from the conversation's acts just before.
-  private static deferred(campaign: Campaign, event: CampaignEvent, company: string, petted: Set<string>): Happening[] {
+  private static deferred(campaign: CampaignView, event: CampaignEvent, company: string, petted: Set<string>):
+    Happening[] {
     // The history as it was before this command (it may hold a copy of it already).
     const past = campaign.history.filter(e => e !== event
       && !(e.action === event.action && e.elapsed === event.elapsed));
@@ -89,7 +90,7 @@ export class Telling {
   }
   // A thing changed by a skill (Change … needing lockwork): the act told as it is, before what it came to (the blind
   // playtest, 13 November: BP-06). Which skill, of those it needs, is the first that is one.
-  private static feat(campaign: Campaign, event: CampaignEvent): Happening[] {
+  private static feat(campaign: CampaignView, event: CampaignEvent): Happening[] {
     const how = event.lineage?.bound?.how;
     const w = campaign.world;
     if (!how || event.result !== 'success' || !w.declares('needs')) { return []; }
@@ -112,7 +113,7 @@ export class Telling {
   // Only the company's own: anyone in the world may bring a skill (a hand waiting on a ledge to be hired), and the
   // first who did had been told as the one who heaved ("Samwise sets their shoulder to it": cold plays 1 and 3, 25
   // November).
-  private static featBy(campaign: Campaign, skill: string): string | undefined {
+  private static featBy(campaign: CampaignView, skill: string): string | undefined {
     if (!campaign.world.relates('brings')) { return undefined; }
     const company = campaign.playerActor ?? 'party', world = campaign.world;
     const bringing = world.related('brings').filter(r => r.args[1] === skill).map(r => r.args[0]!)
@@ -123,7 +124,7 @@ export class Telling {
   // Whoever the company has had to do with before: followed by, travelled with, spoken to or greeted. Someone met
   // again is greeted as one met again (Hern, who had walked a day with the company, greeted it as a stranger: A Winter
   // in Carth's friction 7).
-  private static met(campaign: Campaign, event: CampaignEvent, company: string, actors: string[]): string[] {
+  private static met(campaign: CampaignView, event: CampaignEvent, company: string, actors: string[]): string[] {
     const ties = new Set(['following', 'travelsWith', 'addressed', 'greeted']), whom = new Set(actors);
     // The command being told is the last in the history (a copy of it, not the event itself).
     const before = campaign.history.at(-1)?.action === event.action ? campaign.history.slice(0, -1) : campaign.history;
@@ -137,18 +138,18 @@ export class Telling {
   }
   // Whoever has nobody in them still standing (a sergeant cut down, a band all fallen). Not a group gone into the
   // company: a recruit's own band is done with when they join, and they say so.
-  private static silent(campaign: Campaign, actor: string): boolean {
+  private static silent(campaign: CampaignView, actor: string): boolean {
     const ids = campaign.readout.inhabitants?.[actor] ?? [];
     return ids.length > 0 && ids.every(id => (campaign.readout.creatures.find(c => c.id === id)?.state.hp ?? 1) <= 0);
   }
   // Someone's own words with whoever they name in them as the company would call them ("'Evening,' says {tibb}." had
   // been said with the id in it: the Book of Faces' BOF-35); the voice's own words ({Name}, {they}) are left to it.
-  private static filled(campaign: Campaign, words: string): string {
+  private static filled(campaign: CampaignView, words: string): string {
     const ids = EntityIndex.of(campaign.world.module.entities).byId;
     return words.replace(/\{([a-z][a-z0-9_]*)\}/g, (all, id: string) => ids.has(id)
       ? ObservationText.label(campaign.world, id) : all);
   }
-  private static say(campaign: Campaign, h: Happening,
+  private static say(campaign: CampaignView, h: Happening,
     memory: { used: Set<string>; pairs: Set<string>; key: string; asking?: ReadonlySet<string> }): Voiced | undefined {
     const actor = h.actor ?? '', context = VoiceContext.of(campaign, h, memory.pairs);
     const speaking = { actor: this.called(campaign, actor), pronoun: context.pronoun,
@@ -193,11 +194,11 @@ export class Telling {
       text: Voice.render(line.text, speaking) };
   }
   // Someone's own words of a kind (greeting, regreeting, parting …), in the order written, and the first that holds.
-  private static words(campaign: Campaign, relation: string, actor: string): string[] {
+  private static words(campaign: CampaignView, relation: string, actor: string): string[] {
     return campaign.world.module.relations.some(r => r.name === relation)
       ? campaign.world.related(relation).filter(r => r.args[0] === actor).map(r => r.args[1]!) : [];
   }
-  private static holding(campaign: Campaign, words: string[]): string | undefined {
+  private static holding(campaign: CampaignView, words: string[]): string | undefined {
     return words.find(w => !campaign.world.module.queries.some(q => q.name === `${w}_when`)
       || campaign.world.test(ModuleWriter.call(`${w}_when`)));
   }
@@ -210,11 +211,11 @@ export class Telling {
   // its thanks or its parting is theirs, and the voice's is not said beside it (the oubliette's yard had Aled's "You
   // know where to find me" and "will not forget" told before the fight that freed his mill, the scene's "Aled cuts
   // the noose down … and stays by his mill" after it: the owner, 13 December).
-  private static named(campaign: Campaign, said: string, id: string): boolean {
+  private static named(campaign: CampaignView, said: string, id: string): boolean {
     const name = this.called(campaign, id), first = name.split(' ')[0] ?? '';
     return !!name && (said.includes(name) || (/^[A-Z]\w{2,}$/.test(first) && new RegExp(`\\b${first}\\b`).test(said)));
   }
-  static called(campaign: Campaign, id: string): string {
+  static called(campaign: CampaignView, id: string): string {
     const w = campaign.world, kin = w.relates('kinship') ? w.one('kinship', id) : undefined;
     const word = kin && campaign.module.entities.find(e => e.id === kin)?.name;
     return word && /\b(mother|father|grandmother|grandfather)$/.test(word) ? word : Editor.called(campaign, id);

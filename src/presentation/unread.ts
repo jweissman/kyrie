@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { type Call, type Objective, type Observation, type Operator, type Predicate, EntityIndex, ItemNames,
   ModuleWriter } from 'kyr-lang';
 import { AimAdvances } from './aim-advances';
@@ -11,9 +11,9 @@ import { CompanyRecall } from './company-recall';
 // lore: OR-175). Gone in, a warrior with the press-door open had read the steward's papers and gone back to the town,
 // and the gold had led back in, again and again. As a shut way is (Shut), no step, and the need says so.
 export interface Unreadable { thing: string; name: string; needs: string[] }
-type World = Campaign['world'];
+type World = CampaignView['world'];
 export class Unread {
-  static at(campaign: Campaign, place: string, def: Objective): Unreadable | undefined {
+  static at(campaign: CampaignView, place: string, def: Objective): Unreadable | undefined {
     // Not a fact another would teach the company as the world stands (the steward reads the grant aloud: OR-8840).
     const { w, facts: unknown } = AimAdvances.unknown(campaign, def);
     const facts = new Set(unknown.filter(f => !Unread.teaching(w, campaign, f).length));
@@ -32,7 +32,7 @@ export class Unread {
   }
   // Where the company knows one to be who would teach a fact it waits on, where that fact is seen only in what it
   // cannot read (shown: where each is seen), for the gold to go to (the steward, a question's speaker: OR-8840).
-  static teachers(campaign: Campaign, at: { w: World; facts: string[]; shown: Observation[] }): string[] {
+  static teachers(campaign: CampaignView, at: { w: World; facts: string[]; shown: Observation[] }): string[] {
     return at.facts.filter(f => {
       const seen = at.shown.filter(o => o.teaches === f);
       return seen.length > 0 && seen.every(o => Unread.closed(at.w, campaign, o));
@@ -41,7 +41,7 @@ export class Unread {
   }
   // The acts and questions whose own change is that the fact is known, each condition of theirs on the world that
   // names no one of the company holding now (a question once asked, a press shut, say otherwise).
-  private static teaching(w: World, campaign: Campaign, fact: string): Operator[] {
+  private static teaching(w: World, campaign: CampaignView, fact: string): Operator[] {
     return (campaign.module.actions ?? []).filter(a => a.success.some(c => c.kind === 'assert'
       && c.call?.name === 'knows' && c.call.args[1] === fact)
       && Unread.ground(a).every(([held, call]) => w.test(call) === held));
@@ -49,7 +49,7 @@ export class Unread {
   // What keeps the company from seeing what an observation teaches: the states of things it waits on, not so, each
   // brought about only by changes that ask what the company has not got (reading the grant wants lore: OR-175).
   // Nothing, where it would see it, or could bring it about.
-  private static closed(w: World, campaign: Campaign, o: Observation): Omit<Unreadable, 'name'>[] | undefined {
+  private static closed(w: World, campaign: CampaignView, o: Observation): Omit<Unreadable, 'name'>[] | undefined {
     const party = campaign.playerActor ?? 'party';
     const wanting = Unread.leaves(o.when).flatMap(l => l.kind === 'call' && l.name === 'state'
       && !w.test(l) ? [l.args as [string, string]] : []);
@@ -74,7 +74,7 @@ export class Unread {
   }
   private static free(c: Call, named: Set<string>): boolean { return c.args.every(x => !named.has(x) && !x.startsWith('?')); }
   // "The road-grant in the press: it wants lore, and the company has none of it."
-  static said(campaign: Campaign, u: Unreadable): string {
+  static said(campaign: CampaignView, u: Unreadable): string {
     const byId = EntityIndex.of(campaign.module.entities).byId;
     const named = u.needs.map(n => Means.item(campaign.catalog, n)
       ? ItemNames.called(Means.item(campaign.catalog, n)!)

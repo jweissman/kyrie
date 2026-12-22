@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { ObservationText } from 'kyr-lang';
 import { Itineraries } from './itinerary';
 import { KnownWays } from './known-ways';
@@ -20,7 +20,7 @@ import { DoableJourneys } from './doable-journeys';
 // The way out is offered as any act is, a row of the engine's own offer (OR-188, the owner, 24 November: the page had
 // drawn it as a row of its own making, an arrow where the indicator stands, beside the menu and not of it).
 export class Compass {
-  static of(campaign: Campaign, screen: Screen, glance: Pick<Glance, 'lenses' | 'offer'>):
+  static of(campaign: CampaignView, screen: Screen, glance: Pick<Glance, 'lenses' | 'offer'>):
     Pick<Glance, 'enclosed' | 'compass' | 'offer'> {
     const here = screen.place.id;
     if (!campaign.running || !Itineraries.enclosed(campaign, here)) { return {}; }
@@ -56,7 +56,7 @@ export class Compass {
   }
   // The nearest place not enclosed, by the known ways, and the route there; where none is open, by the ways something
   // bars too, and what bars the first of them (the crypt's stone door, locked, between the ossuary and the churchyard).
-  private static out(campaign: Campaign, screen: Screen): Route | undefined {
+  private static out(campaign: CampaignView, screen: Screen): Route | undefined {
     const open = this.nearest(campaign, screen.place.id, false);
     if (open) { return this.route(campaign, open.to); }
     const shut = this.nearest(campaign, screen.place.id, true);
@@ -66,14 +66,14 @@ export class Compass {
       minutes: 0, barred: bar.reason ?? bar.name };
   }
   // By the one way-finder (KnownWays), the ways as the graph searched has them (their status and what bars them).
-  private static nearest(campaign: Campaign, here: string, barred: boolean):
+  private static nearest(campaign: CampaignView, here: string, barred: boolean):
     { to: string; ways: WayInfo[] } | undefined {
     const legs = KnownWays.way(campaign, here, id => !Itineraries.enclosed(campaign, id), { barred })?.legs;
     const graph = Itineraries.graph(campaign, false, false, barred);
     return legs?.length ? { to: legs.at(-1)!.to, ways: legs.map(l => (graph.get(l.from) ?? [])
       .find(w => w.passage === l.passage && w.to === l.to)!) } : undefined;
   }
-  private static route(campaign: Campaign, to: string): Route | undefined {
+  private static route(campaign: CampaignView, to: string): Route | undefined {
     const plan = Itineraries.plan(campaign, to);
     if (!plan) { return undefined; }
     const graph = Itineraries.graph(campaign);
@@ -85,7 +85,7 @@ export class Compass {
   }
   private static readonly aimed = ['advance', 'named', 'toward', 'about', 'bound', 'kin'];
   // The first way the glance's places lens leads with that goes further in (not back out), and where it comes to.
-  private static next(campaign: Campaign, screen: Screen, glance: Pick<Glance, 'lenses'>): Route | undefined {
+  private static next(campaign: CampaignView, screen: Screen, glance: Pick<Glance, 'lenses'>): Route | undefined {
     for (const a of glance.lenses.places.promoted) {
       if (['retreat', 'way'].includes(a.why)) { continue; }
       const exit = screen.exits.find(e => e.id === a.exit || e.id === a.choice);

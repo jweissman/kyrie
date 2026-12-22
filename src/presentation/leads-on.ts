@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { Screen } from './screen-types';
 import { EntityIndex } from 'kyr-lang';
 import { Passages } from './passages';
@@ -21,7 +21,7 @@ import { VisitedPlaces } from './visited-places';
 export class LeadsOn {
   // ways: the way-finder's (KnownWays.unseen); named: what the aim names; inward: Glance.inward's, where a way into a
   // site not yet taken is worth a look already.
-  static of(campaign: Campaign, screen: Screen, at: { ways: (c: Campaign, from: string) => string[];
+  static of(campaign: CampaignView, screen: Screen, at: { ways: (c: CampaignView, from: string) => string[];
     named: Set<string>; inward: Set<string> }): { on?: Map<string, string> } {
     if ([...at.inward].some(id => !/^[~^]/.test(id))) { return {}; }
     const been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party');
@@ -53,7 +53,7 @@ export class LeadsOn {
   // told before it came where it stands, so that the four do not move under an act that tells of a way (Pointed leads
   // the rest with that one): the words said the place is there, so the way there leads on, saying who told of it. Near
   // alone: a walk about the town to it, or a way out of here straight to it; never across the hex (the map's).
-  static told(campaign: Campaign, screen: Screen): Map<string, string> {
+  static told(campaign: CampaignView, screen: Screen): Map<string, string> {
     const out = new Map<string, string>(), here = screen.place.id;
     const { visited: been, told } = VisitedPlaces.account(campaign, campaign.playerActor ?? 'party');
     const around = new Set((screen.around ?? []).map(d => d.id));
@@ -70,8 +70,8 @@ export class LeadsOn {
   // `~`), on toward that rest (AimLeading.rest), not the nearest place unseen: the south recess of the barrow under
   // Oakhythe, its robbers' captain reckoned beyond the company, was the nearest from every room about it, and the way
   // on was held for it from each, so that nothing was marked there but the gold (OR-2017).
-  private static ways(campaign: Campaign, screen: Screen,
-    at: { ways: (c: Campaign, from: string) => string[]; inward: Set<string> }): string[] {
+  private static ways(campaign: CampaignView, screen: Screen,
+    at: { ways: (c: CampaignView, from: string) => string[]; inward: Set<string> }): string[] {
     const here = screen.place.id, site = [...at.inward].some(id => id[0] === '~')
       ? SiteOutsides.siteOf(EntityIndex.of(campaign.module.entities).byId, here) : undefined;
     return site ? AimLeading.restWay(campaign, here, site) ?? [] : at.ways(campaign, here);

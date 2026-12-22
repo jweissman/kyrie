@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { Operator } from '../campaign/planner';
 import { AimAdvances } from './aim-advances';
 import type { Promoted } from './glance-types';
@@ -17,7 +17,7 @@ type Stepping = Pick<Candidate, 'command' | 'for' | 'subject' | 'does'> & { insi
 // Only where the aim is said in that act's own words, as the two rows were: an aim said otherwise ("The cart is in the
 // ditch") is no name for heaving it out, and the aim and the act stay two rows.
 export class HeldLead {
-  static of(campaign: Campaign, aim: string, said: string): string | undefined {
+  static of(campaign: CampaignView, aim: string, said: string): string | undefined {
     const held = Undertakings.held(campaign), def = held.find(o => o.id === aim);
     if (!def || Undertakings.followed(campaign, held)) { return undefined; }
     const rows = PlayerFrame.of(campaign).rows, moving = AimAdvances.of(campaign, rows, def);
@@ -34,7 +34,7 @@ export class HeldLead {
   // The aim the command (a choice's id) takes up, where it is the step of the aim to follow, as the glance drew it.
   // The screen's aims are read only where the command moves some aim held on: most acts move none.
   // A way is no aim's step (AimAdvances leads no way), so a leg of a journey asks no rows of the frame here.
-  static taken(campaign: Campaign, command: string, action?: Operator): string | undefined {
+  static taken(campaign: CampaignView, command: string, action?: Operator): string | undefined {
     if (action?.movement) { return undefined; }
     const held = Undertakings.held(campaign);
     if (Undertakings.followed(campaign, held)) { return undefined; }
@@ -47,7 +47,7 @@ export class HeldLead {
   // The command's own row, where its schema says which (a journey's leg, its way: PlayerView.only), else every row:
   // whether a row moves an aim on is read of that row alone (AimAdvances.of), so the frame is not built to ask it of
   // one act a leg told by its receipt never shows (OR-1361).
-  private static own(campaign: Campaign, command: string) {
+  private static own(campaign: CampaignView, command: string) {
     const schema = /^([a-z0-9_]+)\(/.exec(command)?.[1];
     return schema && schema !== 'ask' && campaign.module.actions.some(a => a.id === schema)
       ? PlayerView.only(campaign, new Set([schema])).filter(r => r.choice.id === command)
@@ -57,7 +57,7 @@ export class HeldLead {
   // talk the four fill in, Offers.scene): the act keeps its doing, and is placed, said, marked and noted as the aim to
   // follow was. A talk is its step where the step is a question put to whoever it is with.
   // Matched by the aim's act as AimSaid reads it (HeldActs.saidOf), the row itself saying it as a decision.
-  static fold(campaign: Campaign, at: { acts: Promoted[]; cands: Candidate[] }, pull?: Promoted,
+  static fold(campaign: CampaignView, at: { acts: Promoted[]; cands: Candidate[] }, pull?: Promoted,
     screen?: Pick<Screen, 'aims' | 'map'>): { acts: Promoted[]; pull?: Promoted } {
     const said = screen && HeldActs.saidOf(screen, pull?.aim);
     const lead = pull?.aim && said && HeldLead.of(campaign, pull.aim, said);

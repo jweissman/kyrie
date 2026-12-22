@@ -19,7 +19,7 @@ import { PlaceFacets } from '../presentation/place-facets';
 import { PlayerRevision } from '../presentation/player-revision';
 import { Costs } from '../costs';
 import type { Focus, Conversation } from '../session/focus';
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { ScreenViews } from '../presentation/screen-views';
 import { LensQuestion, type LensAsked } from './lens-question';
 import { FightHand } from './fight-hand';
@@ -98,7 +98,7 @@ export class MenuTree {
   // and never the fight, and the act hung on the fight's controller, every press after it refused). The focus is kept,
   // and asked again once the fight is over (its last frame, the outcome told, asks it: the page goes on from there).
   // rest: false, the question asked without the resting scene's menu (the runner's talk: Runner.asking).
-  static question(frame: Told & { rest?: false }, focus: Focus, conversation?: Conversation, campaign?: Campaign):
+  static question(frame: Told & { rest?: false }, focus: Focus, conversation?: Conversation, campaign?: CampaignView):
     Question {
     const menu = frame.rest === false ? undefined : this.kept(frame);
     const fighting = frame.combat && !frame.combat.outcome;
@@ -119,7 +119,8 @@ export class MenuTree {
     return { marks, ways, resting, ...books ? { books } : {} };
   }
   private static ofFocus(frame: Told, menu: MenuNode | undefined,
-    { focus, conversation, campaign }: { focus: Focus; conversation?: Conversation; campaign?: Campaign }): Question {
+    { focus, conversation, campaign }: { focus: Focus; conversation?: Conversation; campaign?: CampaignView }):
+    Question {
     if (focus.kind === 'opening') { return { focus, opening: OpeningQuestion.of(focus) }; }
     const asked = TalkQuestion.of(frame, focus, conversation, campaign);
     // Each row with its three depths (OR-2223: RowDepths), for every client alike; at the place, what a speaker still

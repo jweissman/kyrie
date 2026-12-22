@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { type Operator, ModuleWriter, World, Discovery, ObservationText } from 'kyr-lang';
 import { PlayerFrame } from './player-frame';
 
@@ -13,16 +13,16 @@ export interface InformationSnapshot {
 }
 // The player's (MT-16): what the company knows, read from the player's view of its choices.
 export class InformationView {
-  static supported(campaign: Campaign): boolean { return Discovery.supported(campaign.module); }
+  static supported(campaign: CampaignView): boolean { return Discovery.supported(campaign.module); }
   private static test(world: World, name: string, ...args: string[]): boolean {
     return world.test(ModuleWriter.call(name, ...args));
   }
   // The choices as the page offers them: what the company sees, named as it would name them.
-  private static choices(campaign: Campaign): { public: InformationChoice; action: Operator }[] {
+  private static choices(campaign: CampaignView): { public: InformationChoice; action: Operator }[] {
     return PlayerFrame.of(campaign).rows
       .map(({ choice, action }) => ({ public: { id: choice.id, name: choice.name, time: choice.time }, action }));
   }
-  static observe(campaign: Campaign): InformationSnapshot {
+  static observe(campaign: CampaignView): InformationSnapshot {
     if (!this.supported(campaign) || !campaign.playerActor) { throw new Error('No discovery view for this campaign'); }
     const world = campaign.world, actor = campaign.playerActor;
     const entities = campaign.module.entities;
@@ -41,7 +41,7 @@ export class InformationView {
       assumptions: entities.filter(e => e.type === 'fact' && this.test(world, 'assumesFalse', actor, e.id))
         .map(e => ({ id: e.id, text: e.name, value: false })), choices };
   }
-  static resolve(campaign: Campaign, command: string): string {
+  static resolve(campaign: CampaignView, command: string): string {
     const matches = this.choices(campaign).filter(choice => choice.public.id === command);
     if (matches.length !== 1) { throw new Error('Unavailable information command'); }
     return matches[0]!.action.id;

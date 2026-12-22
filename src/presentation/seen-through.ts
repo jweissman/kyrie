@@ -1,11 +1,11 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { FictionalTime } from '../campaign/fictional-time';
 
 // What the company has seen through, in the order it did, and when: the follow-up review finished a family's story
 // and found nothing of it in the notes but "Nothing is asked of you yet". Whatever was worth experience when it was
 // done is kept by its name ("The drover who did not come home").
 export class SeenThrough {
-  static of(campaign: Campaign): string[] {
+  static of(campaign: CampaignView): string[] {
     const done = new Map<string, number>();
     for (const e of campaign.history) {
       for (const c of e.combat) {

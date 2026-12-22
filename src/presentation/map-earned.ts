@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { Screen } from './screen-types';
 import type { Candidate } from './promotion';
 import { EntityIndex, Spatial, type Predicate } from 'kyr-lang';
@@ -19,7 +19,7 @@ export class MapEarned {
   }
   // The act here that earns the map, else the row of the first way toward a place known where one is earned (first:
   // the first place on the known way to the nearest such place, KnownWays.first).
-  static way(campaign: Campaign, screen: Screen, cands: Candidate[],
+  static way(campaign: CampaignView, screen: Screen, cands: Candidate[],
     first: (to: (id: string) => boolean) => string | undefined): Candidate | undefined {
     const open = cands.filter(c => !c.barred && !c.held), here = this.here(campaign, open);
     if (here) { return here; }
@@ -34,7 +34,7 @@ export class MapEarned {
       : this.sought(campaign, screen, open, first);
   }
   // The coin a map is bought for: buy_survey's own price, as its precondition asks it of the company's purse.
-  static price(campaign: Campaign): number {
+  static price(campaign: CampaignView): number {
     const op = campaign.module.actions.find(a => a.id === 'buy_survey');
     return (op && this.coin(op.requires)) ?? 0;
   }
@@ -45,7 +45,7 @@ export class MapEarned {
   }
   // The act here that earns it: its own row (a library's copy), or the talk with one who draws maps, led for the map
   // bought of them (held within their talk, as a lodging is: Promoted.for), where the company can buy it now.
-  static here(campaign: Campaign, cands: Candidate[]): Candidate | undefined {
+  static here(campaign: CampaignView, cands: Candidate[]): Candidate | undefined {
     const open = cands.filter(c => !c.barred && !c.held);
     const own = open.find(c => this.earns(c.command) || this.earns(c.for));
     if (own) { return own; }
@@ -62,7 +62,7 @@ export class MapEarned {
   // where the way there is not yet known, toward the town it is in.
   // The candidate here that finds out where a map is had, or the way toward where it is found out; none where the
   // world tells nothing of it, or the company knows it all already.
-  static sought(campaign: Campaign, screen: Screen, cands: Candidate[],
+  static sought(campaign: CampaignView, screen: Screen, cands: Candidate[],
     first: (to: (id: string) => boolean) => string | undefined): Candidate | undefined {
     const tellings = CompanySenses.mapTellings(campaign);
     if (!tellings.length) { return undefined; }
@@ -76,7 +76,7 @@ export class MapEarned {
     return next ? open.find(c => (!!c.exit && ways.get(c.exit) === next) || c.choice === `travel:${next}`) : undefined;
   }
   // The talk here with the one who tells it, led for the telling, where it can be asked now.
-  private static telling(campaign: Campaign, open: Candidate[], tellings: MapTelling[]): Candidate | undefined {
+  private static telling(campaign: CampaignView, open: Candidate[], tellings: MapTelling[]): Candidate | undefined {
     const by = new Map(tellings.map(t => [t.act, t]));
     for (const r of PlayerFrame.of(campaign).rows.filter(x => by.has(x.action.schema ?? x.action.id))) {
       const own = open.find(c => c.choice === r.choice.id || c.command === r.choice.id);
@@ -87,10 +87,10 @@ export class MapEarned {
     }
     return undefined;
   }
-  private static towns(campaign: Campaign, places: Set<string>): Set<string> {
+  private static towns(campaign: CampaignView, places: Set<string>): Set<string> {
     return new Set([...places].flatMap(p => this.town(campaign, p) ?? []));
   }
-  private static town(campaign: Campaign, place: string): string | undefined {
+  private static town(campaign: CampaignView, place: string): string | undefined {
     const byId = EntityIndex.of(campaign.module.entities).byId;
     return Spatial.ancestry(byId, place).find(e => e.space?.kind === 'settlement')?.id;
   }

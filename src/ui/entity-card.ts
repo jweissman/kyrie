@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { type Entity, ObservationText, World } from 'kyr-lang';
 import { PlayerView } from '../presentation/player-view';
 import { PlayerFrame } from '../presentation/player-frame';
@@ -37,7 +37,7 @@ export interface Card {
 }
 
 export class EntityCard {
-  static of(campaign: Campaign, id: string, mode: 'player' | 'author' = 'player'): Card | undefined {
+  static of(campaign: CampaignView, id: string, mode: 'player' | 'author' = 'player'): Card | undefined {
     const world = campaign.world, entity = campaign.module.entities.find(e => e.id === id);
     if (!entity) { return undefined; }
     const company = campaign.playerActor ?? 'party';
@@ -58,7 +58,7 @@ export class EntityCard {
   }
   // Every fact the company knows whose words name this entity, or which leads to it or is shown by it: by reference,
   // never by searching the words.
-  private static known(campaign: Campaign, entity: Entity): CardFact[] {
+  private static known(campaign: CampaignView, entity: Entity): CardFact[] {
     const world = campaign.world, byId = new Map(campaign.module.entities.map(e => [e.id, e]));
     return PlayerView.observe(campaign).knowledge
       .filter(k => this.references(byId.get(k.id)?.name ?? '').has(entity.id) || this.linked(world, k.id, entity.id))
@@ -83,7 +83,7 @@ export class EntityCard {
   }
   // What the company could do with it now: each offered action bound to it, with the page's reasons where it leads
   // with it, and what it would change.
-  private static acts(campaign: Campaign, screen: ReturnType<typeof ScreenModel.build>, id: string,
+  private static acts(campaign: CampaignView, screen: ReturnType<typeof ScreenModel.build>, id: string,
     author: boolean): CardAct[] {
     const led = Narrator.leaf(campaign, screen).glance?.acts ?? [];
     return PlayerFrame.of(campaign).rows

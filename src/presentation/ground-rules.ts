@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { Call, Operator, Predicate } from 'kyr-lang';
 import type { Screen } from './screen-types';
 import { Knowing } from './knowing';
@@ -19,15 +19,16 @@ export interface Claim {
 }
 // What the rules read; the projection (Knowing, PlayerView, each kept for the revision) asked only when a claim needs
 // it: a fight's frame needs none of it.
-export interface GroundsAt { readonly campaign: Campaign; readonly screen: Screen; readonly ops: Map<string, Operator> }
+export interface GroundsAt { readonly campaign: CampaignView; readonly screen: Screen;
+  readonly ops: Map<string, Operator> }
 type Made = Omit<Ground, 'aspect'>;
 type Known = PlayerSnapshot['knowledge'][number]['source'];
 export class GroundRules {
-  static at(campaign: Campaign, screen: Screen): GroundsAt {
+  static at(campaign: CampaignView, screen: Screen): GroundsAt {
     return { campaign, screen, ops: this.operators(campaign) };
   }
   private static readonly kept = new WeakMap<object, Map<string, Operator>>();
-  private static operators(campaign: Campaign): Map<string, Operator> {
+  private static operators(campaign: CampaignView): Map<string, Operator> {
     const m = campaign.module, had = this.kept.get(m);
     if (had) { return had; }
     const out = new Map(m.actions.map(o => [o.id, o]));

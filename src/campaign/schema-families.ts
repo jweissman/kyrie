@@ -1,6 +1,6 @@
 import { ModuleLine } from 'kyr-lang';
 import { type Call, type Module, type Operator, type Predicate, EntityIndex } from 'kyr-lang';
-import type { Campaign } from './campaign';
+import type { CampaignView } from '../campaign-view';
 
 // Which of a campaign's schemas could have an act offered on a thing (OR-5412): what a reader of a few rows grounds,
 // not every act the company could take (the attention where a leg comes: AttentionReads). Each answer is a superset
@@ -46,7 +46,7 @@ export class SchemaFamilies {
   // a parameter its type admits, where what the schema requires of that parameter alone (each positive fact of its
   // condition that reads no other parameter but the actor) holds of it. The company itself is what every act is done
   // by: all of them.
-  on(campaign: Campaign, ids: readonly string[]): Set<string> {
+  on(campaign: CampaignView, ids: readonly string[]): Set<string> {
     const types = EntityIndex.of(this.module.entities).byId, out = new Set<string>();
     if (ids.includes(campaign.playerActor ?? '')) { return new Set(this.module.actions.map(a => a.id)); }
     for (const id of ids.filter(x => x)) {
@@ -59,7 +59,7 @@ export class SchemaFamilies {
     return out;
   }
   // The marvels of the world (`Marvel.`: marvel(thing)), wherever they are.
-  marvels(campaign: Campaign): string[] {
+  marvels(campaign: CampaignView): string[] {
     const w = campaign.world;
     return w.relates('marvel') ? w.related('marvel').map(r => r.args[0]!) : [];
   }
@@ -108,7 +108,7 @@ export class SchemaFamilies {
     for (const a of this.module.actions) { this.type(typed, a); }
     return this.typing = typed;
   }
-  private bindable(campaign: Campaign, schema: Operator, { id, type }: { id: string; type: string }): boolean {
+  private bindable(campaign: CampaignView, schema: Operator, { id, type }: { id: string; type: string }): boolean {
     const names = new Set((schema.parameters ?? []).map(p => p.name)), actor = campaign.playerActor ?? '';
     const atoms = this.atoms(schema), world = campaign.world;
     return (schema.parameters ?? []).some(p => p.name !== 'actor' && (p.type === 'entity' || p.type === type)

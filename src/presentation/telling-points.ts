@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { Screen } from './screen-types';
 import type { Told } from './narrator';
 import { GlanceLines } from './glance-lines';
@@ -9,11 +9,11 @@ import { GlanceLines } from './glance-lines';
 // place's question leads its ways with them (PlaceQuestion.standing); the four are the offer's, as ever.
 export class TellingPoints {
   // As the glance holds them: none said where there are none.
-  static said(campaign: Campaign, screen: Screen, told: Told | undefined): { pointed?: string[] } {
+  static said(campaign: CampaignView, screen: Screen, told: Told | undefined): { pointed?: string[] } {
     const pointed = this.of(campaign, screen, told);
     return pointed.length ? { pointed } : {};
   }
-  static of(campaign: Campaign, screen: Screen, told: Told | undefined): string[] {
+  static of(campaign: CampaignView, screen: Screen, told: Told | undefined): string[] {
     if (!told || told.moved || told.event.result !== 'success') { return []; }
     const report = campaign.operator(told.event.action)?.report;
     const named = new Set(report ? GlanceLines.named(report) : []);

@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { PersonWords } from '../ports/person-words';
 import { Knowing } from './knowing';
 
@@ -12,11 +12,11 @@ export interface BondRow { id: string; name: string; word: string; step: string;
   line: string }
 export class BondsShown {
   // The screen's (Screen.bonds), where the company holds any.
-  static shown(campaign: Campaign): { bonds?: BondRow[] } {
+  static shown(campaign: CampaignView): { bonds?: BondRow[] } {
     const bonds = this.of(campaign);
     return bonds.length ? { bonds } : {};
   }
-  static of(campaign: Campaign): BondRow[] {
+  static of(campaign: CampaignView): BondRow[] {
     const company = campaign.playerActor;
     if (!company) { return []; }
     return Knowing.standingWith(campaign, company).map(m => {
@@ -26,7 +26,7 @@ export class BondsShown {
     });
   }
   // The one word someone is said by, from what the world holds of them now.
-  static word(campaign: Campaign, id: string): string {
+  static word(campaign: CampaignView, id: string): string {
     const grades = Knowing.grades(campaign, id), coin = Knowing.coin(campaign, id);
     return PersonWords.said(grades, coin);
   }

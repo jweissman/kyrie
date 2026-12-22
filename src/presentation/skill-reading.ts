@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { EntityIndex, type Operator, type Predicate, ModuleWriter, ItemNames } from 'kyr-lang';
 import { PartyCapabilities } from '../rules/party-capabilities';
 import { ActionPresentation, type PublicChoice } from './action-presentation';
@@ -36,14 +36,14 @@ export class SkillReading {
   }
   // Read once for a module's actions (and again if they grow), not for every screen.
   private static readonly shapes = new WeakMap<readonly Operator[], { length: number; shape: Shape }>();
-  private static shape(campaign: Campaign): Shape {
+  private static shape(campaign: CampaignView): Shape {
     const actions = campaign.module.actions, kept = this.shapes.get(actions);
     if (kept?.length === actions.length) { return kept.shape; }
     const shape = this.shaped(campaign);
     this.shapes.set(actions, { length: actions.length, shape });
     return shape;
   }
-  private static shaped(campaign: Campaign): Shape {
+  private static shaped(campaign: CampaignView): Shape {
     const named = new Map<string, Set<string>>(), needing = new Set<string>();
     for (const a of campaign.module.actions) {
       const params = new Set((a.parameters ?? []).map(p => p.name));
@@ -58,13 +58,13 @@ export class SkillReading {
   }
   // The module's skills, by its entities' index: every entity of the world had been gone through for them, three times
   // a screen (OR-863).
-  private static capabilities(campaign: Campaign) { return EntityIndex.of(campaign.module.entities).typed('capability'); }
-  private static has(campaign: Campaign, actor: string, skill: string): boolean {
+  private static capabilities(campaign: CampaignView) { return EntityIndex.of(campaign.module.entities).typed('capability'); }
+  private static has(campaign: CampaignView, actor: string, skill: string): boolean {
     return campaign.world.test(ModuleWriter.call('capable', actor, skill));
   }
   // The things at the company's place, the ways out of it and what is on or guards them, and their changes.
   // Read by each relation's index, not by going through every fact the world holds.
-  private static near(campaign: Campaign, actor: string): Set<string> {
+  private static near(campaign: CampaignView, actor: string): Set<string> {
     const world = campaign.world, here = world.one('at', actor);
     if (here === undefined) { return new Set(); }
     const ways = new Set(this.firsts(world, 'connects', here));
@@ -74,15 +74,15 @@ export class SkillReading {
     return new Set([...ways, ...things, ...changes]);
   }
   // Whatever stands in a relation to this one (on(?, way)).
-  private static firsts(world: Campaign['world'], name: string, second: string): string[] {
+  private static firsts(world: CampaignView['world'], name: string, second: string): string[] {
     return world.relatedTo(name, second).map(r => r.args[0]!);
   }
   // Kept for the player's revision it was read in (PlayerRevision; a content key of the world, which sorts every fact,
   // had cost a screen tens of milliseconds).
-  static read(campaign: Campaign): Read {
+  static read(campaign: CampaignView): Read {
     return PlayerRevision.of(campaign).reading('skills', () => this.reading(campaign));
   }
-  private static reading(campaign: Campaign): Read {
+  private static reading(campaign: CampaignView): Read {
     const world = campaign.world, actor = campaign.playerActor;
     const uses = new Map<string, string[]>(), wanting: Wanting[] = [];
     if (!actor) { return { uses, wanting }; }
@@ -132,18 +132,18 @@ export class SkillReading {
     return { uses, wanting: once };
   }
   // The kinds of thing what is here needs that nobody in the company is carrying, as one of each (a ten-foot pole).
-  private static things(campaign: Campaign, actor: string, near: readonly { args: readonly string[] }[]) {
+  private static things(campaign: CampaignView, actor: string, near: readonly { args: readonly string[] }[]) {
     const skills = new Set(this.capabilities(campaign).map(e => e.id));
     return [...new Set(near.map(r => r.args[1]!))].filter(k => !skills.has(k)
       && !campaign.world.test(ModuleWriter.call('meets', actor, k)))
       .map(k => ({ id: k, name: this.called(campaign, k), thing: true }));
   }
-  private static called(campaign: Campaign, k: string): string {
+  private static called(campaign: CampaignView, k: string): string {
     return ItemNames.called(campaign.catalog.find(k)?.name ?? EntityIndex.of(campaign.module.entities).byId.get(k)?.name
       ?? k.replace(/_/g, ' '));
   }
   // What else a choice's thing or way would take, besides a skill: the kinds of thing that would do.
-  private static instead(campaign: Campaign, action: Operator,
+  private static instead(campaign: CampaignView, action: Operator,
     needs: readonly { args: readonly string[] }[]): string[] {
     const bound = Object.values(action.bindings ?? {}), skills = new Set(this.capabilities(campaign).map(e => e.id));
     return [...new Set(needs.filter(r => bound.includes(r.args[0]!) && !skills.has(r.args[1]!)).map(r => r.args[1]!))]

@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { CampaignEvent } from '../campaign/campaign-types';
 import { FictionalTime } from '../campaign/fictional-time';
 import type { Voiced } from './telling';
@@ -20,7 +20,7 @@ type QuestionLine = Omit<Line, 'kind'> & { kind: 'speech'; by: string };
 // that broke off what the company was doing, which are what it is told of why.
 export class RuleWords {
   static readonly rested = 3 * 24 * 60 / FictionalTime.minutesPerTick;
-  static tell(campaign: Campaign, event: CampaignEvent): { told: Voiced[]; unsaid: string[] } {
+  static tell(campaign: CampaignView, event: CampaignEvent): { told: Voiced[]; unsaid: string[] } {
     const rules = new Map((campaign.module.rules ?? []).filter(r => r.say && !r.again).map(r => [r.id, r]));
     const heard = (event.perceptions ?? []).filter(p => p.kind === 'event' && rules.has(p.id.split('@')[0]!));
     if (!heard.length) { return { told: [], unsaid: [] }; }
@@ -35,7 +35,7 @@ export class RuleWords {
     return { told, unsaid };
   }
   // The rules whose words teach something (an event that teaches: a wonder met), by id.
-  static teaching(campaign: Campaign): Set<string> { return this.taught(campaign.module).teaching; }
+  static teaching(campaign: CampaignView): Set<string> { return this.taught(campaign.module).teaching; }
   // Of them, those whose words are the very note they teach and which write nothing (a level's way through known:
   // DeepKnown, "You know this level now…"), by id: said, they are a note taken, the log's and the Book's and never the
   // flow's (ScreenEconomy). Known by the rule's declaration (its words are the fact's own, and it writes nothing),
@@ -55,7 +55,7 @@ export class RuleWords {
   // The rules whose words come with what the company has changing (its coin, its rations: quantity), by id: what came
   // to the purse is said with it, never held back for room (OR-696, cold play 3: six coin picked up where rats warned,
   // the purse 6 → 12 with no line).
-  static paying(campaign: Campaign): Set<string> {
+  static paying(campaign: CampaignView): Set<string> {
     const module = campaign.module, kept = this.paid.get(module);
     if (kept) { return kept; }
     const made = new Set((module.rules ?? []).filter(r => r.say && r.effects.some(c => c.call.name === 'quantity'))

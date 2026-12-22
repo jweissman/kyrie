@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { CampaignEvent } from '../campaign/campaign-types';
 import { FictionalTime } from '../campaign/fictional-time';
 import { Voice } from './voice';
@@ -12,7 +12,7 @@ import type { Voiced } from './telling';
 // Hulda's work). An answer that has changed (a larder's days, counted again) is told as it is.
 export class Answers {
   static readonly rested = 24 * 60 / FictionalTime.minutesPerTick;
-  static tell(campaign: Campaign, event: CampaignEvent, used: Set<string>): Voiced[] {
+  static tell(campaign: CampaignView, event: CampaignEvent, used: Set<string>): Voiced[] {
     const speaker = event.speaker, text = event.response;
     if (!speaker || !text || event.result !== 'success' || event.combat.length) { return []; }
     const id = `answer.${speaker}`, before = campaign.history.findLast(e => e !== event && e.elapsed <= event.elapsed

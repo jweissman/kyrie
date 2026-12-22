@@ -4,7 +4,7 @@ import { ModuleWriter } from 'kyr-lang';
 import { PlaceShelter } from '../campaign/place-shelter';
 import { Interruption } from '../campaign/interruption';
 import { Owed } from './owed';
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { Happening } from './happening';
 
 // The circumstances a happening is told in, as the voice tables name them (see data/voice): who the actor is to the
@@ -15,7 +15,7 @@ export class VoiceContext {
   // Domestic kinds a local species may be like ("the hall dog", like dog): it is spoken of as its kind is.
   static readonly kinds = ['dog', 'cat', 'horse', 'goat', 'sheep', 'hen', 'pig', 'cow', 'pony', 'ram'];
   // pairs: each kind of happening already told of each actor ("pet:o__bolt").
-  static of(campaign: Campaign, h: Happening, pairs: Set<string>): Record<string, string> {
+  static of(campaign: CampaignView, h: Happening, pairs: Set<string>): Record<string, string> {
     const actor = h.actor ?? '', world = campaign.world, company = campaign.playerActor ?? 'party';
     const species = this.species(campaign, actor), kind = species ? Bestiary.creature(species).kind ?? 'creature' : 'person';
     const place = world.one('at', company), shelter = (place && PlaceShelter.of(campaign, place)) ?? 'outdoors';
@@ -45,7 +45,7 @@ export class VoiceContext {
   // someone they owe, someone they have done a good turn, someone paid to come, someone being seen home, a traveller
   // of the country who would come for nothing, someone of the place they grew up in, or a stranger. An animal is
   // never family, expected, a creditor, a friend or a neighbour, however glad of you it is: those are said in words.
-  static bond(campaign: Campaign, actor: string, company: string): string {
+  static bond(campaign: CampaignView, actor: string, company: string): string {
     const person = !this.species(campaign, actor);
     if (person && (this.holds(campaign, 'kin', company, actor) || this.holds(campaign, 'kin', actor, company))) { return 'kin'; }
     if (person && this.holds(campaign, 'expects', actor, company)) { return 'expected'; }
@@ -62,7 +62,7 @@ export class VoiceContext {
     return person && this.neighbour(campaign, actor, company) ? 'neighbour' : 'stranger';
   }
   // Someone of the settlement the one who plays grew up in, met there.
-  private static neighbour(campaign: Campaign, actor: string, company: string): boolean {
+  private static neighbour(campaign: CampaignView, actor: string, company: string): boolean {
     const home = campaign.world.module.relations.some(r => r.name === 'homeOf')
       && campaign.world.related('homeOf').find(r => r.args[0] === company)?.args[1];
     const entities = campaign.module.entities;
@@ -71,18 +71,18 @@ export class VoiceContext {
     }
     return false;
   }
-  private static holds(campaign: Campaign, name: string, ...args: string[]): boolean {
+  private static holds(campaign: CampaignView, name: string, ...args: string[]): boolean {
     return campaign.world.module.relations.some(r => r.name === name)
       && campaign.world.test(ModuleWriter.call(name, ...args));
   }
   // Whether they have something for the company now (see Owed): the job it was sent on done, the wagoner's two coin.
   // Spoken to, they take it as that, not as a stranger with a question: after the solemn reckoning in the catacombs,
   // Leif had grinned "before you have said anything at all" (cold play 3, CL-22). Asked only of a greeting.
-  private static owing(campaign: Campaign, h: Happening): { owing?: string } {
+  private static owing(campaign: CampaignView, h: Happening): { owing?: string } {
     return h.actor && ['greet', 'address'].includes(h.kind) && Owed.of(campaign).has(h.actor) ? { owing: 'yes' } : {};
   }
   // The temper a group has of its own (a place's dwellers: wary, territorial), which colours how it takes anything.
-  private static temper(campaign: Campaign, actor: string): { temper?: string } {
+  private static temper(campaign: CampaignView, actor: string): { temper?: string } {
     const temper = campaign.world.relates('temperament') ? campaign.world.one('temperament', actor) : undefined;
     return temper ? { temper: temper.replace(/^(.*__)?temper_/, '') } : {};
   }
@@ -96,13 +96,13 @@ export class VoiceContext {
     shackled: 'troubled', caged: 'troubled',
     grieving: 'grieving', mourning: 'grieving', weeping: 'grieving', angry: 'angry', bitter: 'angry',
     brooding: 'angry' };
-  private static mood(campaign: Campaign, actor: string): { mood?: string } {
+  private static mood(campaign: CampaignView, actor: string): { mood?: string } {
     const state = campaign.world.relates('state') ? campaign.world.one('state', actor) : undefined;
     const mood = state && this.moods[state.replace(/^.*__/, '')];
     return mood ? { mood } : {};
   }
   // Their manner as the world says it; or one of Orsino's seven, the same one each time for the same person.
-  static manner(campaign: Campaign, actor: string): string {
+  static manner(campaign: CampaignView, actor: string): string {
     const given = campaign.world.one('manner', actor)?.replace(/^manner_/, '');
     if (given) { return given; }
     let hash = 0;
@@ -112,7 +112,7 @@ export class VoiceContext {
   // The words someone is spoken of in: their own, as the world says them; else they, for a group of more than one or
   // a person, and it. The company's own are those of the one who came alone, as creation chose (CompanyChoices): with
   // anyone else in it, it is many, and they (a company of two, Wren and a recruit, had been "she").
-  static pronoun(campaign: Campaign, actor: string, kind: string): string {
+  static pronoun(campaign: CampaignView, actor: string, kind: string): string {
     const many = (campaign.readout.inhabitants?.[actor]?.length ?? 1) > 1;
     if (many && actor === campaign.playerActor) { return 'they'; }
     const given = campaign.world.one('pronouns', actor)?.replace(/^pron_/, '');
@@ -121,7 +121,7 @@ export class VoiceContext {
     return kind === 'person' ? 'they' : 'it';
   }
   // The species a group is of, when it is a species rather than people with an ancestry and calling.
-  static species(campaign: Campaign, actor: string): string | undefined {
+  static species(campaign: CampaignView, actor: string): string | undefined {
     const readout = campaign.readout, member = readout.inhabitants?.[actor]?.[0];
     const id = member ? readout.creatures.find(c => c.id === member)?.raceId : undefined;
     return id && Bestiary.isSpecies(id) ? id : undefined;

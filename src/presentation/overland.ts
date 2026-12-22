@@ -1,5 +1,5 @@
 import { PresentationResources } from '../ports/presentation-resources';
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { type LandChart, ObservationText, Spatial, WorldMemo } from 'kyr-lang';
 import { ActionTime } from '../campaign/action-time';
 import { VisitedPlaces } from './visited-places';
@@ -27,11 +27,11 @@ export class Overland {
   private static readonly read = new WorldMemo<Reckoned | undefined>();
   // The company's country, read once for each state of the world and of where the company has been (and what it read
   // noted wherever it is asked again: see WorldMemo).
-  static of(campaign: Campaign): Reckoned | undefined {
+  static of(campaign: CampaignView): Reckoned | undefined {
     const at = `${campaign.playerActor!}:${campaign.history.length}`;
     return this.read.of(campaign.world, at, () => this.reckon(campaign));
   }
-  private static reckon(campaign: Campaign): Reckoned | undefined {
+  private static reckon(campaign: CampaignView): Reckoned | undefined {
     const actor = campaign.playerActor!, chart = new ChartModel(campaign.world, actor,
       ObservationText.presented(campaign.world)).land(VisitedPlaces.of(campaign, actor));
     const tracts = new Map(Object.entries(chart?.chart.places ?? {}).filter(([id]) => LandModel.tract.test(id))
@@ -41,7 +41,7 @@ export class Overland {
   }
   // Whether a place is drawn on the company's country: it stands at a cell of it, or along a road on it, or something
   // within it does (the edge of a province, at its way in).
-  static placed(campaign: Campaign, id: string): boolean {
+  static placed(campaign: CampaignView, id: string): boolean {
     const land = this.of(campaign);
     if (!land) { return false; }
     const entities = ObservationText.presented(campaign.world);
@@ -52,7 +52,7 @@ export class Overland {
   // The stretches not yet known that are no place (the water of a lake or the sea, unseen), reckoned land: a way
   // across country into each from every stretch about it, and between them. Never the first way of a journey (the
   // stretches about where the company stands are known), so never a way it is sent along unseen.
-  static unseen(campaign: Campaign): WayInfo[] {
+  static unseen(campaign: CampaignView): WayInfo[] {
     const land = this.of(campaign);
     if (!land) { return []; }
     const { chart, known, tracts, prefix } = land, ways: WayInfo[] = [];
@@ -71,7 +71,7 @@ export class Overland {
   static reckoned(passage: string): boolean { return passage.startsWith(this.mark); }
   // Whether a way reckoned across country not yet seen (see unseen) is now seen to be no way: the stretch it was
   // reckoned over is known, and is no place (the water of a lake).
-  static found(campaign: Campaign, way: Pick<WayInfo, 'passage' | 'from' | 'to'>): boolean {
+  static found(campaign: CampaignView, way: Pick<WayInfo, 'passage' | 'from' | 'to'>): boolean {
     const land = this.reckoned(way.passage) ? this.of(campaign) : undefined;
     return !!land && [way.from, way.to].some(id => {
       const cell = Number(/\d+$/.exec(id)?.[0] ?? NaN);
@@ -79,7 +79,7 @@ export class Overland {
     });
   }
   // How long a way is reckoned to take: across water not yet seen, as open ground; else as it takes.
-  static minutes(campaign: Pick<Campaign, 'world'>, way: Pick<WayInfo, 'passage'>): number {
+  static minutes(campaign: Pick<CampaignView, 'world'>, way: Pick<WayInfo, 'passage'>): number {
     return this.reckoned(way.passage) ? this.ordinary : ActionTime.passage(campaign.world, way.passage);
   }
 }

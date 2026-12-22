@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { type Entity, type Operator, ModuleWriter, EntityIndex, ObservationText, Spatial } from 'kyr-lang';
 import { Itineraries } from './itinerary';
 import type { Screen } from './screen-types';
@@ -20,11 +20,11 @@ import { CompanyRecall } from './company-recall';
 // are seen through, a site something known leads to before another of the town's jobs (T24-18's larger adventure).
 export class Succession {
   // The glance's part: after an act, what pulls next, where anything does.
-  static next(campaign: Campaign, screen: Screen, told?: Told): { next?: Successor } {
+  static next(campaign: CampaignView, screen: Screen, told?: Told): { next?: Successor } {
     const next = told && this.of(campaign, screen, told);
     return next ? { next } : {};
   }
-  static of(campaign: Campaign, screen: Screen, told: Told): Successor | undefined {
+  static of(campaign: CampaignView, screen: Screen, told: Told): Successor | undefined {
     if (told.feedback.closed) { return this.consequence(campaign, screen) ?? this.lead(campaign, screen); }
     // And the thing that consequence is for, just taken with no aim followed: where it is to be taken now, once.
     const done = campaign.operator(told.event.action);
@@ -35,7 +35,7 @@ export class Succession {
   // An act written for one thing (Requires … ownedItem(yoke, …)), the thing carried or lying here, someone the act
   // asks for standing where it would be done: done there, it is offered as the place to take it; lying here, the
   // taking of it.
-  private static consequence(campaign: Campaign, screen: Screen, only?: string): Successor | undefined {
+  private static consequence(campaign: CampaignView, screen: Screen, only?: string): Successor | undefined {
     const w = campaign.world, actor = campaign.playerActor ?? 'party', rows = PlayerFrame.of(campaign).rows;
     const byId = EntityIndex.of(campaign.module.entities).byId;
     const taking = new Map(rows.filter(r => this.takes.includes(r.action.schema ?? ''))
@@ -63,7 +63,7 @@ export class Succession {
   }
   // Whether the act would be offered were the company standing there with the thing: carried already, or as if it
   // were taken (by the first of the company).
-  private static would(campaign: Campaign, a: Operator, at: { place: string; thing: string }): boolean {
+  private static would(campaign: CampaignView, a: Operator, at: { place: string; thing: string }): boolean {
     const w = campaign.world, actor = campaign.playerActor ?? 'party', here = w.one('at', actor);
     const member = w.related('memberOf').find(r => r.args[1] === actor)?.args[0];
     if (!here || !member) { return false; }
@@ -88,7 +88,7 @@ export class Succession {
   // in the country round"); else the nearest site on the company's map not yet been to. Once two aims have been seen
   // through, a site something known leads to comes before another of the town's jobs, so that the first hour bends
   // toward one larger place (round 12's T24-18: after each job it moved on to the next notice, and then nothing).
-  private static lead(campaign: Campaign, screen: Screen): Successor | undefined {
+  private static lead(campaign: CampaignView, screen: Screen): Successor | undefined {
     const aim = screen.aims?.find(a => !a.followed);
     const larger = SeenThrough.of(campaign).length >= 2 ? this.known(campaign, screen, true) : undefined;
     if (larger) { return larger; }
@@ -100,7 +100,7 @@ export class Succession {
   // A new verb within reach, once a deed has earned it: a mentor who would teach one of the company now, for a fee it
   // can pay, before the company has taken any lesson (the progression gap of BX-01: the yard's lessons were never
   // where an aim led). Set out for where they teach.
-  private static lesson(campaign: Campaign, screen: Screen): Successor | undefined {
+  private static lesson(campaign: CampaignView, screen: Screen): Successor | undefined {
     const w = campaign.world, actor = campaign.playerActor ?? 'party', read = campaign.readout;
     if (!w.relates('teaches') || !w.relates('canTrain') || read.creatures.some(c => read.partyIds.includes(c.id)
       && c.state.learnedAbilities.length)) { return undefined; }
@@ -115,7 +115,7 @@ export class Succession {
       label: `To ${there}` };
   }
   // Where something the company knows leads, not yet been to, the nearest (a site only, where sites is asked).
-  private static known(campaign: Campaign, screen: Screen, sites: boolean): Successor | undefined {
+  private static known(campaign: CampaignView, screen: Screen, sites: boolean): Successor | undefined {
     const w = campaign.world;
     if (!w.relates('leadsTo')) { return undefined; }
     const been = this.been(screen), byId = EntityIndex.of(campaign.module.entities).byId;
@@ -132,7 +132,7 @@ export class Succession {
       label: `To ${name}` };
   }
   // An act here that would tell the company of a place it has not been to (a question whose answer leads there).
-  private static telling(campaign: Campaign, screen: Screen): Successor | undefined {
+  private static telling(campaign: CampaignView, screen: Screen): Successor | undefined {
     const w = campaign.world, been = this.been(screen);
     const leads = new Set(w.related('leadsTo').filter(l => !been.has(l.args[1]!)).map(l => l.args[0]!));
     const known = new Set(PlayerView.observe(campaign).knowledge.map(k => k.id));
@@ -141,7 +141,7 @@ export class Succession {
     return row && { kind: 'lead', text: row.choice.name, command: row.choice.id, label: row.choice.name };
   }
   // The nearest site on the company's map it has not been to, that it can set out for.
-  private static site(campaign: Campaign, screen: Screen): Successor | undefined {
+  private static site(campaign: CampaignView, screen: Screen): Successor | undefined {
     const byId = EntityIndex.of(campaign.module.entities).byId;
     const best = screen.map.filter(p => !p.visited && !p.here && byId.get(p.id)?.space?.kind === 'site')
       .flatMap(p => { const plan = Itineraries.plan(campaign, p.id);

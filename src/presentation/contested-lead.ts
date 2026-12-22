@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { Objective } from 'kyr-lang';
 import { Outmatched } from './outmatched';
 
@@ -8,7 +8,7 @@ import { Outmatched } from './outmatched';
 // there, and the ford road out was the walk-out OR-8022 gated; the wheel-slot, at its cost, leads instead). Reckoned
 // only where the opening holds more than one aim at once, which its author wrote to be the choice.
 export class ContestedLead {
-  static followed(campaign: Campaign, held: Objective[]): Objective | undefined {
+  static followed(campaign: CampaignView, held: Objective[]): Objective | undefined {
     if (held.length < 2) { return held[0]; }
     return held.find(o => !Outmatched.outmatches(campaign, o)) ?? held[0];
   }

@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { DangerSense } from './danger-sense';
 import { Outmatched } from './outmatched';
 
@@ -9,11 +9,11 @@ export interface Ahead { verdicts: string[]; near: string[] }
 // (DangerSense.near). The same fights, keyed and in their order, whenever they are played: what is told is the same
 // whether they were reckoned ahead or at the act.
 export class ReckonedAhead {
-  static of(campaign: Campaign): Ahead {
+  static of(campaign: CampaignView): Ahead {
     return { verdicts: Outmatched.ahead(campaign), near: DangerSense.near(campaign) };
   }
   // One fight of what is left to reckon; false once nothing is.
-  static next(campaign: Campaign, ahead: Ahead): boolean {
+  static next(campaign: CampaignView, ahead: Ahead): boolean {
     return ahead.verdicts.some(b => DangerSense.advance(campaign, b) === undefined)
       || ahead.near.some(b => !DangerSense.step(campaign, b));
   }

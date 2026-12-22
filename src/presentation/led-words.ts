@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { Promoted } from './glance-types';
 import { PlayerFrame } from './player-frame';
 
@@ -6,7 +6,7 @@ import { PlayerFrame } from './player-frame';
 // talk's row says "Ask for a lesson"): the engine's to say, so that every client calls a talk led for it by what it
 // does (TB-01, Doable.called), not the runner by the world's names and the page by its own (MT-18).
 export class LedWords {
-  static with(campaign: Campaign, acts: Promoted[]): Promoted[] {
+  static with(campaign: CampaignView, acts: Promoted[]): Promoted[] {
     if (!acts.some(a => a.for || a.inside?.length)) { return acts; }
     const names = PlayerFrame.of(campaign).names;
     return acts.map(a => {

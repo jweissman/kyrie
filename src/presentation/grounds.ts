@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { Screen } from './screen-types';
 import type { Scene } from './scene';
 import type { Choice } from './choice-list';
@@ -27,8 +27,8 @@ export class Grounds {
   // (Campaign.grounds, OR-8435), which holds for that campaign alone: set here, one strict walk had left every
   // campaign after it in the process strict (the undercroft's pin, the contested opening's after it).
   static mode: GroundsMode = 'production';
-  static of(campaign: Campaign): GroundsMode { return campaign.grounds ?? this.mode; }
-  static apply(campaign: Campaign, screen: Screen, scene: Scene, view: Glance): Glance {
+  static of(campaign: CampaignView): GroundsMode { return campaign.grounds ?? this.mode; }
+  static apply(campaign: CampaignView, screen: Screen, scene: Scene, view: Glance): Glance {
     const mode = this.of(campaign);
     const at = GroundRules.at(campaign, screen), grounds: Record<string, Ground[]> = {}, out: Unjustified[] = [];
     const k: Kept = { at, grounds, out, sensed: view.sensed };

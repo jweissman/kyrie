@@ -16,7 +16,7 @@ import { ForecastKept } from './forecast-kept';
 import { ForecastCause, type Memo } from './forecast-cause';
 import { Engagement } from '../campaign/engagement';
 import type { Encounter } from '../campaign/encounters';
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { Creature } from '../creature';
 import type { CombatEvent, Fighter, Moment } from '../model';
 
@@ -68,7 +68,7 @@ export class DangerSense {
   // How a foe is kept from fighting back, by what keeps it so; anything else, from fighting back.
   private static readonly keeping: Record<string, string> = { prone: 'down', asleep: 'asleep' };
   // As the band would fall on the company coming in to it (assault), where it would; why it changed said (OR-10211).
-  static reckon(campaign: Campaign, group: string, assault = false): Reckoning | undefined {
+  static reckon(campaign: CampaignView, group: string, assault = false): Reckoning | undefined {
     if (assault) { return this.assault(campaign, group); }
     const set = this.setup(campaign, group);
     if (!set) { return undefined; }
@@ -78,7 +78,7 @@ export class DangerSense {
     return this.caused(campaign, `${group}:attack`, set, reckoning);
   }
   // With why it changed told, by band and question (ForecastCause), kept with the game's forecasts.
-  private static caused(campaign: Campaign, band: string, set: Sides, reckoning: Reckoning): Reckoning {
+  private static caused(campaign: CampaignView, band: string, set: Sides, reckoning: Reckoning): Reckoning {
     const party = this.standing(campaign, campaign.readout.partyIds, true);
     return ForecastCause.on(this.scope.causes, band, set, { reckoning, party });
   }
@@ -102,7 +102,7 @@ export class DangerSense {
   // reckons it ahead): the same from wherever the company stands, as a band's own room is (OR-2430: the band come
   // to the foot of the stair, reckoned grave there in the dark and fair from the lit forecourt, had sent the company
   // down to it and back up again).
-  static there(campaign: Campaign, group: string): Reckoning | undefined {
+  static there(campaign: CampaignView, group: string): Reckoning | undefined {
     const set = this.setup(campaign, group);
     return set && this.forecast(set);
   }
@@ -111,7 +111,7 @@ export class DangerSense {
   // its giver's answer, 0.8 s of a1's "Ask Eamon about the king-barrow"). The same fights, keyed as reckon keys them,
   // in its order and to its count, stopped once the rest could not change which side of the line the odds fall on;
   // reckon itself where it has been made, or where its count is open (every fight won, played on until sure).
-  static beyond(campaign: Campaign, group: string): boolean {
+  static beyond(campaign: CampaignView, group: string): boolean {
     for (;;) {
       const said = this.advance(campaign, group);
       if (said !== undefined) { return said; }
@@ -121,7 +121,7 @@ export class DangerSense {
   // reads (the host's idle: OR-145 (b)) and the act that needs it reads it kept: the verdict once settled; 'reckon'
   // where only the whole reckoning can say (every fight of the first six won); else none yet. The same fights in the
   // same order whenever they are played, so a verdict made ahead is the one made at the act.
-  static advance(campaign: Campaign, group: string): boolean | undefined {
+  static advance(campaign: CampaignView, group: string): boolean | undefined {
     const set = this.setup(campaign, group);
     if (!set) { return false; }
     const { ours, id, canon } = set, line = ours.length === 1 ? 0.75 : 0.6, scope = this.scope;
@@ -152,7 +152,7 @@ export class DangerSense {
   // wherever the company stands (OR-7320: a band elsewhere had been reckoned by where the company stood, the first
   // place it was asked from kept for every other; keyed by its place, the first town's census reckoned each band
   // again from each room it was asked in).
-  private static setup(campaign: Campaign, group: string): Sides | undefined {
+  private static setup(campaign: CampaignView, group: string): Sides | undefined {
     this.within(campaign);
     const read = campaign.readout;
     // And those who would come to stand beside it were the company there (ArrivingBeside: OR-7763).
@@ -192,7 +192,7 @@ export class DangerSense {
       verdicts: new ForecastKept(200), under: new ForecastKept(200), tried: new ForecastKept(2000), foreseen: new Map(),
       braced: new ForecastKept(200), causes: new Map() };
   }
-  private static within(campaign: Campaign): void {
+  private static within(campaign: CampaignView): void {
     const owner = JSON.stringify([campaign.module.id, campaign.readout.seed, ForecastKeys.rules(campaign.catalog)]);
     if (this.scope.owner !== owner) { this.scope = this.fresh(owner); }
   }
@@ -271,7 +271,7 @@ export class DangerSense {
     return reckoned.get(set.id, set.canon) ?? reckoned.set(set.id, set.canon, reckon());
   }
   // (Or all of them, down or standing.)
-  private static standing(campaign: Campaign, ids: readonly string[], all = false): Creature[] {
+  private static standing(campaign: CampaignView, ids: readonly string[], all = false): Creature[] {
     const creatures = campaign.readout.creatures;
     return ids.map(id => creatures.find(c => c.id === id)).filter((c): c is Creature => !!c && (all || c.state.hp > 0));
   }
@@ -370,7 +370,7 @@ export class DangerSense {
   // fights a foe first met had cost a still turn 60 to 120 ms).
   // Its forecast is kept once all are played, so that the screen of its room reads it by its key; and then the fight
   // the band would draw the company into on its coming (braced), so that the fight it joins reads its own kept.
-  static step(campaign: Campaign, group: string): boolean {
+  static step(campaign: CampaignView, group: string): boolean {
     this.budget = 1;
     try {
       const set = this.setup(campaign, group);
@@ -386,7 +386,7 @@ export class DangerSense {
   // joined would play it (of): the same key, so the fight joined reads it kept, and none other is changed by it. Where
   // the company comes otherwise than foreseen (hurt on the way, its light gone out), the fight joined has another key
   // and is reckoned there, as it would have been.
-  private static braced(campaign: Campaign, group: string, set: Sides): Reckoning | undefined {
+  private static braced(campaign: CampaignView, group: string, set: Sides): Reckoning | undefined {
     const moment = Engagement.moment(campaign, group), braced = this.scope.braced;
     if (!moment) { return undefined; }
     let joined = braced.get(set.id, set.canon);
@@ -404,12 +404,12 @@ export class DangerSense {
   // (braced): what a way into a band heard from here, that falls on whoever comes in, is reckoned by (ChoiceFight's
   // arrival). Reckoned as though met at the door had read a commoner's way into the pump-room's spiders as a fight she
   // should win, and they fell on her and ended her (OR-8981).
-  static assault(campaign: Campaign, group: string): Reckoning | undefined {
+  static assault(campaign: CampaignView, group: string): Reckoning | undefined {
     const set = this.setup(campaign, group);
     return set && this.caused(campaign, `${group}:assault`, set, this.braced(campaign, group, set) ?? this.forecast(set));
   }
   // Those the company could meet a step on (Beside.near): a band with a temper one way from here.
-  static near(campaign: Campaign): string[] {
+  static near(campaign: CampaignView): string[] {
     return Beside.near(campaign.world, campaign.playerActor, campaign.readout);
   }
   // One fight played out: whether the company won it, who of it fell, and how hurt it came out.
@@ -456,7 +456,8 @@ export class DangerSense {
   // The rounds a fight with a group would take, played out as the reckoning plays it (the same fighters as they stand,
   // where the group is, both sides by the game's own tactics) over so many keyed draws, and who it is against: what
   // the fight is, not one throw of it (the world gate's swarm reading, OR-7114). Nothing is kept or written back.
-  static rounds(campaign: Campaign, group: string, trials: number): { foes: Creature[]; rounds: number[] } | undefined {
+  static rounds(campaign: CampaignView, group: string, trials: number):
+    { foes: Creature[]; rounds: number[] } | undefined {
     const set = this.setup(campaign, group);
     if (!set) { return undefined; }
     const rounds = Array.from({ length: trials }, (_, n) => this.foughtOut(set.ours, set.foes,

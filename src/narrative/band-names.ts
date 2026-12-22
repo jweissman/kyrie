@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { EntityIndex } from 'kyr-lang';
 import { Content } from '../content';
 
@@ -8,10 +8,9 @@ import { Content } from '../content';
 // Beetle'… for most player-facing things we should avoid naming them"): only where the player must tell two of a kind
 // apart, choosing whom to strike, is one "Beetle 2" (CombatModel.told, its targets).
 export class BandNames {
-  static of(campaign: Campaign): Map<string, string> {
+  static of(campaign: CampaignView): Map<string, string> {
     const party = new Set(campaign.readout.partyIds);
-    type Actors = { tickState?: { definition: { actors: { id: string; members: string[] }[] } } };
-    const actors = (campaign as unknown as Actors).tickState?.definition.actors ?? [];
+    const actors = (campaign as Partial<CampaignView>).tickState?.definition.actors ?? [];
     // Each creature's band, the first that has it among its members; each band's name, by the entities' index.
     const bands = new Map<string, { id: string; members: string[] }>();
     const entities = EntityIndex.of(campaign.module.entities);
@@ -46,7 +45,7 @@ export class BandNames {
       : /(ches|shes|sses|xes)$/.test(last) ? last.slice(0, -2) : /[^s]s$/.test(last) ? last.slice(0, -1) : undefined;
     return single ? [...words.slice(0, -1), single].join(' ') : undefined;
   }
-  private static kind(catalog: Campaign['catalog'], creatures: Map<string, { raceId?: string }>,
+  private static kind(catalog: CampaignView['catalog'], creatures: Map<string, { raceId?: string }>,
     members: string[]): string | undefined {
     const kinds = new Set(members.map(id => creatures.get(id)?.raceId));
     const [race] = kinds;

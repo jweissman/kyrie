@@ -1,4 +1,4 @@
-import type { Campaign, CampaignEvent } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
 import type { Operator } from '../campaign/planner';
 import { WorldReads } from 'kyr-lang';
 
@@ -17,12 +17,12 @@ import { WorldReads } from 'kyr-lang';
 // everything is (WorldReads.all), so that nothing kept holds it past a change it cannot see. Worked out inside one, it
 // is read there as it is worked out. (None is used again so on the golden walk: test/small/world-caches.)
 export class CampaignReading {
-  private static readonly kept = new WeakMap<Campaign, CampaignReading>();
+  private static readonly kept = new WeakMap<CampaignView, CampaignReading>();
   private readonly readings = new Map<string, unknown>();
-  private constructor(readonly campaign: Campaign, readonly world: Campaign['world'], readonly offered: readonly Operator[],
+  private constructor(readonly campaign: CampaignView, readonly world: CampaignView['world'], readonly offered: readonly Operator[],
     readonly parts: readonly unknown[]) {}
   // The reading of the campaign as it is now: the one kept while none of its parts has changed, else a new one.
-  static of(campaign: Campaign, keeping: boolean): CampaignReading {
+  static of(campaign: CampaignView, keeping: boolean): CampaignReading {
     const world = campaign.world, parts = this.parts(campaign), kept = this.kept.get(campaign);
     if (kept && keeping && !campaign.command && !campaign.fighting && kept.world === world
       && CampaignReading.same(kept.parts, parts)) { return kept; }
@@ -37,7 +37,7 @@ export class CampaignReading {
   }
   // The reading kept, where it still holds without asking what is on offer (a reading worked out for this world
   // already), else none.
-  static held(campaign: Campaign): CampaignReading | undefined {
+  static held(campaign: CampaignView): CampaignReading | undefined {
     const kept = this.kept.get(campaign);
     return kept && !campaign.command && !campaign.fighting && kept.world === campaign.world
       && CampaignReading.same(kept.parts, this.parts(campaign)) ? kept : undefined;
@@ -45,7 +45,7 @@ export class CampaignReading {
   // What a reader derives from the campaign as it is now without asking what is on offer (a journey's leg: OR-5412),
   // the last kept for each name while its world (held weakly: a world kept had kept every memo of it, a turn's heap
   // more) and the reading's parts (and what else it names) are the same.
-  static derived<T>(campaign: Campaign, name: string, by: readonly unknown[], derive: () => T): T {
+  static derived<T>(campaign: CampaignView, name: string, by: readonly unknown[], derive: () => T): T {
     const world = campaign.world, parts = [...this.parts(campaign), ...by];
     let at = this.deriving.get(campaign);
     if (!at) { at = new Map(); this.deriving.set(campaign, at); }
@@ -58,9 +58,9 @@ export class CampaignReading {
     at.set(name, { world: new WeakRef(world), parts, value });
     return value;
   }
-  private static readonly deriving = new WeakMap<Campaign, Map<string, { world: WeakRef<object>;
+  private static readonly deriving = new WeakMap<CampaignView, Map<string, { world: WeakRef<object>;
     parts: readonly unknown[]; value: unknown }>>();
-  private static parts(campaign: Campaign): unknown[] {
+  private static parts(campaign: CampaignView): unknown[] {
     const { current, creatures } = campaign.tickState, log = campaign.history;
     return [campaign.installations.length, current.elapsed, current.minutes ?? 0, campaign.running,
       current.following?.id ?? '', log.length, log.at(-1) as CampaignEvent | undefined, creatures, creatures.version];

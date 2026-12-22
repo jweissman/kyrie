@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { Objective, Predicate } from 'kyr-lang';
 import { Undertakings } from './undertakings';
 import type { CompanyRecall } from './company-recall';
@@ -9,7 +9,7 @@ import type { CompanyRecall } from './company-recall';
 // aim led back, and round four times, a torch bought each time. An act whose own changes increase what the followed
 // aim's condition counts toward a number is never done for the aim while the aim holds: doing it again is the step.
 export class AimRepeats {
-  static of(campaign: Campaign, command: string): boolean {
+  static of(campaign: CampaignView, command: string): boolean {
     const def: Objective | undefined = Undertakings.followed(campaign);
     if (!def) { return false; }
     const counted = this.counted(def.when);
@@ -19,7 +19,7 @@ export class AimRepeats {
   }
   // Whether an act done here for the aim is still its step: tried and not come off (CompanyRecall.missed, OR-241), or
   // one the aim counts on doing again.
-  static again(campaign: Campaign, recall: CompanyRecall, here: string, command: string): boolean {
+  static again(campaign: CampaignView, recall: CompanyRecall, here: string, command: string): boolean {
     return recall.missed(here, command) || this.of(campaign, command);
   }
   // What the condition counts toward a number while it holds (a measure < n, or <= n), under its ands.

@@ -18,7 +18,7 @@ import type { ItemCatalog } from '../item-catalog';
 import { FictionalTime } from '../campaign/fictional-time';
 import { Calendar } from '../campaign/calendar';
 import { PlayerView, type PlayerSnapshot } from '../presentation/player-view'; import { PlayerFrame } from '../presentation/player-frame';
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { Withheld } from './withheld'; import { LightLeft } from './light-left'; import { Wandering } from './wandering';
 import { DangerSense } from '../presentation/danger-sense';
 import { FightHelp } from '../presentation/fight-help';
@@ -41,7 +41,7 @@ import { ChoiceWording } from '../presentation/choice-wording';
 // Builds the renderer-independent game screen from the authoritative campaign. Pure: same campaign, same screen.
 export class ScreenModel {
   // The date by the campaign's calendar, and the weather by the sky of the region the company is in.
-  private static when(campaign: Campaign, elapsed: number, daylight: string): Pick<Screen, 'date' | 'weather'> {
+  private static when(campaign: CampaignView, elapsed: number, daylight: string): Pick<Screen, 'date' | 'weather'> {
     const start = campaign.readout.calendar, sky = Skies.over(campaign.world, campaign.playerActor);
     return { ...start ? { date: { short: Calendar.short(start, elapsed), long: Calendar.long(start, elapsed) } } : {},
       ...sky ? { weather: Words.sky(daylight, sky.replace(/^.*__/, '').replace(/^weather_/, '')) } : {} };
@@ -54,7 +54,7 @@ export class ScreenModel {
   // player reads it and read by every client (the page's host, the terminal, the runners) as the one object, kept
   // across a question changed alone (a page turned, someone turned to), since nothing of it turns on the question.
   // Never changed by a reader (a client's own, the map's journeys laid on it, is a new object: Itineraries.charted).
-  static build(c: Campaign): Screen {
+  static build(c: CampaignView): Screen {
     if (c.command && !c.fighting) { return this.refused(c); }
     return this.of(PlayerFrame.of(c));
   }
@@ -68,17 +68,17 @@ export class ScreenModel {
   }
   // The screen's rows alone (a journey's matching of a step to its row, OR-9567): what is drawn beside them left out,
   // each part of it a field that throws when read (ScreenBeside), so that a reader needing it builds the whole screen.
-  static rows(c: Campaign): Screen {
+  static rows(c: CampaignView): Screen {
     if (c.command && !c.fighting) { return this.refused(c); }
     const frame = PlayerFrame.of(c);
     return frame.revision.reading(`rows ${c.command ?? ''}`,
       () => Costs.time('screen', () => c.within(() => this.built(c, frame, true))));
   }
-  private static refused(c: Campaign): never {
+  private static refused(c: CampaignView): never {
     throw new Error(c.command ? `Frame only between commands (${c.command} is under way)`
       : 'A frame is screened only while the campaign stands as it read it');
   }
-  private static built(campaign: Campaign, frame = PlayerFrame.of(campaign), bare = false): Screen {
+  private static built(campaign: CampaignView, frame = PlayerFrame.of(campaign), bare = false): Screen {
     const view = PlayerView.observe(campaign), world = campaign.world, entities = ObservationText.presented(world);
     const names = new KnownNames(campaign), prices = ScreenPrices.items(world), knowing = frame.knowing;
     const present = new Set(view.present.map(p => p.id)), foresight = knowing.foresight;
@@ -157,13 +157,13 @@ export class ScreenModel {
   // Whoever travels with the company is with it, not met where it is.
   // Who is with the company: whoever has joined it, and whoever follows it (one in custody, a child brought home),
   // who goes where it goes and is not announced in every room it comes to (the Liberty of the Ice's friction 14).
-  private static along(world: Campaign['world'], actor?: string): Set<string> {
+  private static along(world: CampaignView['world'], actor?: string): Set<string> {
     return new Set(actor ? ['travelsWith', 'following'].filter(name => world.relates(name))
       .flatMap(name => world.related(name).filter(r => r.args[1] === actor).map(r => r.args[0]!)) : []);
   }
   // Family are named as what they are to you: "Ion, your brother", not "Ion, the drover's son".
   // What a role names said by name ("the fuel boatman of Tolleth", not "of {region__s5}": the cold pans, 19 November).
-  private static called(w: Campaign['world'], id: string, raw: string): string {
+  private static called(w: CampaignView['world'], id: string, raw: string): string {
     const name = raw.includes('{') ? ObservationText.render(raw, w, false) : raw;
     const kinship = w.module.relations.some(r => r.name === 'kinship') ? w.one('kinship', id) : undefined;
     const word = kinship && EntityIndex.of(w.module.entities).byId.get(kinship)?.name;
@@ -173,7 +173,7 @@ export class ScreenModel {
   // say: the follow-up review found companions gone from the page once their questions were asked. Their choices
   // are theirs, not left over among the company's own. They keep the face they were met with (the same review saw
   // a brother's portrait become an initial as he joined).
-  private static companions(campaign: Campaign, actor: string | undefined,
+  private static companions(campaign: CampaignView, actor: string | undefined,
     at: { unclaimed: Map<string, Act[]>; present: Set<string> }): TargetRow[] {
     const world = campaign.world;
     if (!actor || !world.module.relations.some(r => r.name === 'travelsWith')) { return []; }
@@ -197,7 +197,7 @@ export class ScreenModel {
   }
   // The scene's lines: what the place is like (and what is going on in it), and what each person or thing here looks
   // like now, told with them. Lines the company has not seen before at a place it has seen before are fresh.
-  private static scene(campaign: Campaign, view: PlayerSnapshot, present: Set<string>) {
+  private static scene(campaign: CampaignView, view: PlayerSnapshot, present: Set<string>) {
     const defs = new Map((campaign.module.observations ?? []).map(o => [o.id, o]));
     const events = campaign.history, last = events.at(-1);
     const before = new Set(events.slice(0, -1).flatMap(e => (e.perceptions ?? []).map(p => p.id)));
@@ -239,7 +239,7 @@ export class ScreenModel {
     return [prose, MechanicsText.full(ability)].filter(Boolean).join(' ');
   }
   // Things standing on a passage from here (a door, a ladder) are acted on from that exit.
-  private static passageOf(world: Campaign['world'], here: string): Map<string, string> {
+  private static passageOf(world: CampaignView['world'], here: string): Map<string, string> {
     const result = new Map<string, string>();
     if (!world.module.relations.some(r => r.name === 'on')) { return result; }
     for (const on of world.related('on')) {
@@ -249,7 +249,7 @@ export class ScreenModel {
     return result;
   }
   // What a provisioning party plans around: the hour, whether it is light, food in hand, and when they next must eat.
-  private static expedition(world: Campaign['world'], view: PlayerSnapshot, items: ItemRow[], unlit: boolean) {
+  private static expedition(world: CampaignView['world'], view: PlayerSnapshot, items: ItemRow[], unlit: boolean) {
     // Light as the world has it (dark), and the evening as the one clock says it: two formulas disagreed by an hour
     // (the review's H5).
     const actor = view.actor, elapsed = view.elapsed, part = FictionalTime.part(elapsed);
@@ -298,8 +298,8 @@ export class ScreenModel {
     return `${[...kinds].map(([k, n]) => n > 1 ? `${k} ×${n}` : k).join(', ')}; level ${levels.join('–')}`
       + `; ${low === high ? low : `${low}–${high}`} HP${standing.length > 1 ? ' each' : ''}; ${hurt ? `${hurt} wounded` : 'unhurt'}.`;
   }
-  private static target(p: PlayerSnapshot['present'][number], grouped: Grouped, w: Campaign['world'],
-    at: { dark?: boolean; campaign: Campaign }): TargetRow {
+  private static target(p: PlayerSnapshot['present'][number], grouped: Grouped, w: CampaignView['world'],
+    at: { dark?: boolean; campaign: CampaignView }): TargetRow {
     const dark = !!at.dark, acts = grouped.targets.get(p.id) ?? [];
     const catalog = at.campaign.catalog;
     if (p.type === 'group') {
@@ -367,7 +367,7 @@ export class ScreenModel {
       ? undefined : told.description; }
   private static bare(s: string): string { return s.toLowerCase().replace(/^(an?|the) /, ''); }
   // The formations the company was formed as: every member holds them, so the first living one says.
-  private static formations(campaign: Campaign): Screen['formations'] {
+  private static formations(campaign: CampaignView): Screen['formations'] {
     const ids = campaign.readout.partyIds, member = campaign.readout.creatures.find(c => ids.includes(c.id));
     return (member?.traits ?? []).map(id => Traits.table()[Identities.given.resolve('traits', id)]).filter(t => t?.category === 'party')
       .map(t => ({ name: t!.name, perks: (t!.perks ?? []).map(p => PerkText.of(p)) }));
@@ -375,7 +375,7 @@ export class ScreenModel {
   // Where they stand is unlit or not: a flame borne burns there, and is put out and carried elsewhere (OR-8008).
   // Of the rows alone (see rows), no member's sheet (MemberSheets) is worked out (OR-9570): a list of the rows reads
   // only what each can be told to do (ScreenBeside.sheeted).
-  private static party(view: PlayerSnapshot, campaign: Campaign, grouped: Grouped,
+  private static party(view: PlayerSnapshot, campaign: CampaignView, grouped: Grouped,
     at: { unlit: boolean; bare: boolean }): MemberRow[] {
     const entities = campaign.module.entities, taken = new Set<string>(), { unlit, bare } = at;
     return view.party.map(m => {
@@ -413,14 +413,14 @@ export class ScreenModel {
     }).map(row => bare ? ScreenBeside.sheeted(row) : row as MemberRow);
   }
   // Whether a member of the company (by their member id) bears a lasting ward already (see Wards).
-  private static warded(view: PlayerSnapshot, campaign: Campaign, member: string): boolean {
+  private static warded(view: PlayerSnapshot, campaign: CampaignView, member: string): boolean {
     const id = campaign.module.entities.find(e => e.id === member)?.creatureId, laid = Wards.laid();
     return !!view.party.find(p => p.id === id)?.conditions.some(c => laid.has(c));
   }
   // The member as the rules have them, and what a development would change, each with its command if offered.
   // What can be told to someone who has joined, from their own sheet (stay here): the act is the engine's, offered for
   // the retainer they joined as, which is not a member of the company's own (see Membership.enlist).
-  private static orders(campaign: Campaign, ref: string, grouped: Grouped): Act[] {
+  private static orders(campaign: CampaignView, ref: string, grouped: Grouped): Act[] {
     const as = campaign.world.related('joinedAs').find(f => f.args[0] === ref)?.args[1];
     return as ? grouped.targets.get(as) ?? [] : [];
   }
@@ -451,7 +451,7 @@ export class ScreenModel {
     const status = use && /^Apply (\w+) to/.exec(use)?.[1];
     return !!status && !!ConditionSense.of(status)?.grants?.includes('light');
   }
-  private static items(campaign: Campaign, grouped: Grouped, entities: Map<string, Entity>): ItemRow[] {
+  private static items(campaign: CampaignView, grouped: Grouped, entities: Map<string, Entity>): ItemRow[] {
     const state = campaign.readout;
     const party = state.creatures.filter(c => state.partyIds.includes(c.id)), carried = ItemUses.carried(party);
     return party.flatMap(c => (c.state.inventory ?? []).map(i => {

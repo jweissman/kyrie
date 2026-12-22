@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { PresenterNode } from './presenter-graph';
 import { ModuleWriter, type World } from 'kyr-lang';
 import type { Screen } from './screen-types';
@@ -10,7 +10,7 @@ import { CompanyRecall } from './company-recall';
 // the laboratory's lost turns).
 export class CompanyLight {
   // way: the first of the known way from here to the nearest place that answers (KnownWays.first), for lit.
-  static of(campaign: Campaign, screen: Screen, way?: (to: (id: string) => boolean) => string | undefined):
+  static of(campaign: CampaignView, screen: Screen, way?: (to: (id: string) => boolean) => string | undefined):
     { unlit?: Set<string>; dark?: Set<string>; sellers?: Set<string>; shops?: Set<string>; lit?: string } {
     const w = campaign.world, party = campaign.playerActor;
     if (!party || !w.relates('lightsUp') || !w.relates('ownedItem')) { return {}; }
@@ -34,7 +34,7 @@ export class CompanyLight {
     return { unlit: lights, ...dark.size ? { dark } : {}, ...sellers?.size ? { sellers, shops } : {},
       ...toward ? { lit: toward } : {} };
   }
-  private static unlit(w: Campaign['world'], place: string): boolean { return w.test(ModuleWriter.call('unlit', place)); }
+  private static unlit(w: CampaignView['world'], place: string): boolean { return w.test(ModuleWriter.call('unlit', place)); }
   // A flame, a light-bearing charm, or a lamp and its fuel in any two packs.
   // Ownership and membership are read by owner. The price or stock of a shop
   // can change the way to a light without changing whether one is in hand.

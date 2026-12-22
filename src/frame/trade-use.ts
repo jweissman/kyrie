@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { Choice } from '../presentation/choice-list';
 import { Attending } from '../presentation/attending';
 import type { Ware } from './wares';
@@ -13,7 +13,7 @@ import type { Screen } from '../presentation/screen-types';
 // in; with no campaign to read (a client's own fixture), Trade leads as before.
 export class TradeUse {
   static readonly needs = ['light', 'rations'] as const;
-  static of(campaign: Campaign | undefined, wares: readonly Ware[], sales: readonly Choice[]):
+  static of(campaign: CampaignView | undefined, wares: readonly Ware[], sales: readonly Choice[]):
     { useful: boolean; wanted: Choice[] } {
     if (!campaign) { return { useful: true, wanted: [] }; }
     const world = campaign.world, actor = campaign.playerActor ?? 'party';

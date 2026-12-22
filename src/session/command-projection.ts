@@ -1,4 +1,4 @@
-import type { Campaign, CampaignEvent } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
 import { PlayerFrame } from '../presentation/player-frame';
 import { CommandTelling, type Before } from './command-telling';
 
@@ -10,7 +10,7 @@ import { CommandTelling, type Before } from './command-telling';
 export class CommandProjection {
   private frame?: PlayerFrame;
   private telling?: CommandTelling;
-  constructor(private readonly campaign: Campaign, private readonly event: CampaignEvent,
+  constructor(private readonly campaign: CampaignView, private readonly event: CampaignEvent,
     private readonly before?: Before, private readonly still?: () => boolean) {}
   of(): PlayerFrame {
     if (!this.frame) { this.kept('frame'); this.frame = PlayerFrame.of(this.campaign); }

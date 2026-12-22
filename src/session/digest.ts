@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 
 // What a game is after a command, in a word: its facts and measures (the world's key, the same in whatever order they
 // were written), its hour, and each creature's health, level and experience, which no build's way of keeping them
@@ -6,7 +6,7 @@ import type { Campaign } from '../campaign/campaign';
 // not what its own record says, is said and not played on (the architecture review's H6: determinism asserted, not
 // verified).
 export class Digest {
-  static of(campaign: Campaign): string {
+  static of(campaign: CampaignView): string {
     const read = campaign.readout;
     let hash = 2166136261;
     for (const c of read.creatures) {

@@ -1,5 +1,5 @@
 import { EventDelta } from '../campaign/event-delta';
-import type { Campaign, CampaignEvent } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
 import { Delta } from 'kyr-lang';
 import type { Candidate, Situation } from './promotion';
 import type { Why } from './glance-types';
@@ -50,7 +50,7 @@ export class LedUnchosen {
   }
   // The first way normally stays, even on a return. If it has been shown through a whole run of other
   // choices without leaving, let another lead for a run. Never leave the player without a lead.
-  static hold(campaign: Campaign, cands: Candidate[], s: Pick<Situation, 'aimed'> & { here: string },
+  static hold(campaign: CampaignView, cands: Candidate[], s: Pick<Situation, 'aimed'> & { here: string },
     first: (cands: Candidate[]) => string | undefined): Candidate[] {
     const log = campaign.history, by = this.logs.get(log);
     if (!by || log.length < this.after) { return cands; }
@@ -91,7 +91,7 @@ export class LedUnchosen {
     return cands.find(c => c.choice === choice)!.order;
   }
   // The four the page offers now, what this rule gave way, and every row drawn, kept against the next command.
-  static led(campaign: Campaign, here: string, four: readonly Row[], cands: readonly Candidate[]) {
+  static led(campaign: CampaignView, here: string, four: readonly Row[], cands: readonly Candidate[]) {
     const log = campaign.history, by = this.logs.get(log) ?? this.logs.set(log, new Map()).get(log)!;
     const shown = new Set(four.map(a => this.key(a)));
     const led = [...shown, ...cands.filter(c => c.passed).map(c => this.key(c))];

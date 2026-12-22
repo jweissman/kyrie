@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { ModuleWriter } from 'kyr-lang';
 import type { Screen } from './screen-types';
 import type { Candidate } from './promotion';
@@ -10,7 +10,7 @@ import type { Candidate } from './promotion';
 export class CompanyLodging {
   // Where a bed is to be had from here, in a settlement at night, weary or hurt, when no one here offers one: whoever
   // offers lodging, where they are, through a door or across the town (RL1, T176: OR-7534).
-  static bed(campaign: Campaign, screen: Screen, schema: Map<string, string>): { bed?: string } {
+  static bed(campaign: CampaignView, screen: Screen, schema: Map<string, string>): { bed?: string } {
     const w = campaign.world;
     const hurt = screen.party.some(m => m.hp < m.maxHp / 2);
     if (!(screen.expedition.daylight === 'night' || screen.expedition.weary || hurt) || !w.relates('offers')

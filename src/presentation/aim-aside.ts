@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { EntityIndex, ModuleWriter, Spatial } from 'kyr-lang';
 import { PlayerRevision } from './player-revision';
 import type { Screen } from './screen-types';
@@ -27,7 +27,7 @@ import { AimStand, type Standing } from './aim-stand';
 // help can be hired, the help leads first (Outmatched), and the aim is not set aside.
 export class AimAside {
   // What bars the followed aim's way, said as a need; none where nothing does, or where help is to be had.
-  static of(campaign: Campaign, screen: { place: { id: string } }, help: boolean):
+  static of(campaign: CampaignView, screen: { place: { id: string } }, help: boolean):
     { said: string; room: string } | undefined {
     const lead = AimLeading.at(campaign, screen), next = lead?.next[0], party = campaign.playerActor;
     const o = Undertakings.followed(campaign);
@@ -68,14 +68,14 @@ export class AimAside {
     return !!way?.on && room !== way.to && room !== way.here && !way.on.includes(room);
   }
   // The way on from here its bar the lead's step: here, and the room beyond that way.
-  private static barred(campaign: Campaign, screen: { place: { id: string } }, bar: string):
+  private static barred(campaign: CampaignView, screen: { place: { id: string } }, bar: string):
     { here: string; to: string; on: string[] } {
     const here = screen.place.id, ways = AimLeading.stand(campaign, screen).ways;
     const on = ways.filter(w => (w.bars ?? KnownWays.bar(campaign, here, w.to)) === bar).map(w => w.to);
     return { here, to: here, on };
   }
   // Where the lead's next step is, and the rooms of the known way there from here (none known: undefined).
-  private static way(campaign: Campaign, screen: { place: { id: string } }, next: string):
+  private static way(campaign: CampaignView, screen: { place: { id: string } }, next: string):
     { here: string; to: string; on?: string[] } | undefined {
     const to = CompanyRecall.where(campaign, next), here = screen.place.id;
     if (!to) { return undefined; }
@@ -87,7 +87,7 @@ export class AimAside {
   // gate-well under Gatesend's gatehouse beyond Ilse at 4 hp, and the sea-gate's aim had led back to the gatehouse from
   // the weir, the gate-yard and the sea-bank, round four times). Never a keeper the aim is itself about, whose fight is
   // the aim's own (the old buck rat of the nest the rats' job sends the company to clear: Outmatched, Threshold).
-  private static room(campaign: Campaign, rooms: Set<string>, names: Set<string>):
+  private static room(campaign: CampaignView, rooms: Set<string>, names: Set<string>):
     { said: string; room: string } | undefined {
     const byId = EntityIndex.of(campaign.module.entities).byId;
     for (const room of rooms) {
@@ -110,7 +110,7 @@ export class AimAside {
   // step across the hex with no map. Never the company's own state (dark, someone down, weary), which is what to do
   // first, not a step beyond it: the session goes back to a set-aside aim by it (Pursuit.resume), as the page's
   // frontier says it (AimContinuity).
-  static stands(campaign: Campaign, stand: Stand): string | undefined {
+  static stands(campaign: CampaignView, stand: Stand): string | undefined {
     const lead = AimLeading.of(campaign, stand), at = { place: { id: stand.here } }, next = lead?.next[0];
     if (!lead || !next) { return undefined; }
     if (this.help(campaign, stand)) { return undefined; }
@@ -124,23 +124,23 @@ export class AimAside {
       ?? (across ? AimAside.unmapped : undefined);
   }
   // In the site the aim followed names whole, its lead's step here (AimContinuity's within, OR-7351).
-  private static within(campaign: Campaign, stand: Stand, lead: AimLead): boolean {
+  private static within(campaign: CampaignView, stand: Stand, lead: AimLead): boolean {
     const site = SiteOutsides.siteOf(EntityIndex.of(campaign.module.entities).byId, stand.here);
     const def = Undertakings.followed(campaign);
     return lead.source === 'here' && !!site && !!def && Undertakings.names(campaign, def).has(site);
   }
   // Nothing here known to hold what the aim waits on, said by the site here or a way on goes into.
-  private static deeper(campaign: Campaign, stand: Stand): string {
+  private static deeper(campaign: CampaignView, stand: Stand): string {
     const byId = EntityIndex.of(campaign.module.entities).byId;
     const site = [stand.here, ...stand.ways.map(w => w.to)].flatMap(id => Spatial.ancestry(byId, id))
       .find(e => e.space?.kind === 'site');
     return `Nothing here is known to hold what your aim waits on: ${site?.name ?? 'this place'} is still to be explored.`;
   }
   // The aim's Stand where the company stands (AimStand, OR-8751), each of its readings this class's, made when asked.
-  static standing(campaign: Campaign, screen: { place: { id: string } }, lead: AimLead): AimStand {
+  static standing(campaign: CampaignView, screen: { place: { id: string } }, lead: AimLead): AimStand {
     return new AimStand(AimLeading.stand(campaign, screen), lead, AimAside.standingOf.bind(AimAside, campaign));
   }
-  private static standingOf(campaign: Campaign, kind: keyof Standing, stand: Stand, lead: AimLead):
+  private static standingOf(campaign: CampaignView, kind: keyof Standing, stand: Stand, lead: AimLead):
     Standing[keyof Standing] {
     switch (kind) {
       case 'guard': return this.guarded(campaign, stand, lead);
@@ -162,7 +162,7 @@ export class AimAside {
   // where to go in is to meet its keeper (the charnel passage's old rat, between the ossuary and the undercroft); open
   // ground is walked across past those who warn there (the bailiff's men on a town's green, on the golden walk's way
   // back to Holgar's).
-  static guarded(campaign: Campaign, stand: Stand, lead: AimLead):
+  static guarded(campaign: CampaignView, stand: Stand, lead: AimLead):
     { room: string; keeper: string; step: boolean } | undefined {
     const byId = EntityIndex.of(campaign.module.entities).byId, here = stand.here, o = Undertakings.followed(campaign);
     const step = new Set(lead.next.map(id => CompanyRecall.where(campaign, id) ?? id));
@@ -184,7 +184,7 @@ export class AimAside {
   // them to be, else where the aim's words say they are found (CompanySenses.toldAt), else the first place its words
   // name, never seen ("Tell the reeve at {town}", as Stakes.addresses reads it), or where its author says it is gone
   // to by (AimLeading.route).
-  static across(campaign: Campaign, stand: Stand, lead: AimLead): boolean {
+  static across(campaign: CampaignView, stand: Stand, lead: AimLead): boolean {
     const aim = Undertakings.held(campaign).find(o => o.id === lead.aim);
     const byId = EntityIndex.of(campaign.module.entities).byId;
     const said = aim && [...Stakes.said(campaign, aim)].find(p => byId.get(p)?.space);
@@ -196,13 +196,13 @@ export class AimAside {
   // ruling on OR-8741, 19 December), help at hand as the rows draw it: its fight beyond the company, or a keeper met
   // barring its way with someone who would go along (reading), here, one way from here (the first place of the known
   // way theirs, or holding them), or at a known journey's end (Itineraries.destinations: travel to the taproom).
-  static help(campaign: Campaign, stand: Stand, near = false): { who: string; at: string } | undefined {
+  static help(campaign: CampaignView, stand: Stand, near = false): { who: string; at: string } | undefined {
     // Read once for each of the player's revisions (PlayerRevision.reading), aim followed and place (the glance and
     // AimContinuity both ask it: glance-kite).
     const key = `aim help|${Undertakings.followed(campaign)?.id ?? ''}|${stand.here}|${near}`;
     return PlayerRevision.of(campaign).reading(key, () => this.helping(campaign, stand, near));
   }
-  private static helping(campaign: Campaign, stand: Stand, near: boolean): { who: string; at: string } | undefined {
+  private static helping(campaign: CampaignView, stand: Stand, near: boolean): { who: string; at: string } | undefined {
     const here = stand.here, needed = Outmatched.needed(campaign, here).help;
     if (!near) {
       return needed && (needed.at === here || KnownWays.first(campaign, here, id => id === needed.at))
@@ -217,7 +217,7 @@ export class AimAside {
   }
   // The aim's place shut to the company from here (Shut), unread, or a keeper beyond the company there: not where
   // the bar itself is the step, or the means.
-  static shut(campaign: Campaign, stand: Stand, lead: AimLead): string | undefined {
+  static shut(campaign: CampaignView, stand: Stand, lead: AimLead): string | undefined {
     if (['barred', 'means', 'placed', 'route'].includes(lead.source) || !lead.next[0]) { return undefined; }
     const byId = EntityIndex.of(campaign.module.entities).byId, next = lead.next[0];
     // Where the company knows the one it names to be, never where they went unseen (OR-880).
@@ -233,7 +233,7 @@ export class AimAside {
   // The site the aim's step goes to, or is in, with nothing of it left open to the company as it stands
   // (AimLeading.rest): said so. Never where the step is something within it (hidden, to be learned, barred, the
   // author's route).
-  static spent(campaign: Campaign, stand: Stand, lead: AimLead): string | undefined {
+  static spent(campaign: CampaignView, stand: Stand, lead: AimLead): string | undefined {
     if (!['toward', 'deeper'].includes(lead.source) || !lead.next[0]) { return undefined; }
     const byId = EntityIndex.of(campaign.module.entities).byId, site = SiteOutsides.siteOf(byId, lead.next[0]);
     if (!site || !AimLeading.goneInto(campaign, site) || !AimLeading.dreadedRest(campaign, stand.here, site)) {
@@ -246,7 +246,7 @@ export class AimAside {
     const on = stand.ways.some(w => !w.barred && !recall.been(w.to) && SiteOutsides.siteOf(byId, w.to) === site);
     return on ? AimLeading.past(name) : AimLeading.spent(name);
   }
-  static reading(campaign: Campaign, screen: Screen): { help?: { who: string; at: string } } {
+  static reading(campaign: CampaignView, screen: Screen): { help?: { who: string; at: string } } {
     const out = Outmatched.reading(campaign, screen);
     if (out.help) { return out; }
     // Where the company knows them to be (Outmatched.helper: OR-881).

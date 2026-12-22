@@ -1,4 +1,4 @@
-import type { Campaign, CampaignEvent } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
 
 interface Counted { log: readonly CampaignEvent[]; n: number; last?: CampaignEvent; counts: Map<string, number> }
 
@@ -8,8 +8,8 @@ interface Counted { log: readonly CampaignEvent[]; n: number; last?: CampaignEve
 // the log only grows; read again whole where it does not (a command undone, a game restored: the last event counted
 // is no longer where it was).
 export class SeenPerceptions {
-  private static readonly kept = new WeakMap<Campaign, Counted>();
-  static of(campaign: Campaign): ReadonlyMap<string, number> {
+  private static readonly kept = new WeakMap<CampaignView, Counted>();
+  static of(campaign: CampaignView): ReadonlyMap<string, number> {
     const log = campaign.history, kept = this.kept.get(campaign);
     const grows = kept && kept.log === log && kept.n <= log.length && (!kept.n || log[kept.n - 1] === kept.last);
     const at: Counted = grows ? kept : { log, n: 0, counts: new Map() };

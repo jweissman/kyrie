@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { type Entity, type Objective, EntityIndex, Spatial } from 'kyr-lang';
 import { KnownWays } from './known-ways';
 import { VisitedPlaces } from './visited-places';
@@ -25,19 +25,20 @@ import { AimLeading } from './aim-lead';
 // in a town it has been in (CompanyRecall.shop, OR-881: Streamvillage's iron spikes, its shop passed by and not
 // entered, for Cloudtower's broken stair a hex off, OR-8980); and not while a way it knows and can take goes on in.
 export class AimMeans {
-  static lead(campaign: Campaign, def: Objective, named: Set<string>): AimLead | undefined {
+  static lead(campaign: CampaignView, def: Objective, named: Set<string>): AimLead | undefined {
     const seller = this.sources(campaign, def, named)[0]?.seller;
     return seller ? { aim: def.id, source: 'means', next: [seller] } : undefined;
   }
   // The kinds of thing that seller sells that would open the way: what is bought of them for it (Glance's kit).
-  static kinds(campaign: Campaign, def: Objective, named: Set<string>): Set<string> {
+  static kinds(campaign: CampaignView, def: Objective, named: Set<string>): Set<string> {
     const from = this.sources(campaign, def, named), seller = from[0]?.seller;
     return new Set(from.filter(s => s.seller === seller).map(s => s.kind));
   }
   // The buys offered here of what would open the aim's way, while whoever sells it is the aim's step (the lead's
   // means): each by its choice (Affordances' means, inside the talk with them, so that the talk is led for it). At
   // Streamvillage's store, for Cloudtower's broken stair, Cedric's talk had been gold and the torch bought (OR-8980).
-  static kit(campaign: Campaign, screen: Screen, rows: FrameRows, args: Map<string, string[]>): { kit?: Set<string> } {
+  static kit(campaign: CampaignView, screen: Screen, rows: FrameRows, args: Map<string, string[]>):
+    { kit?: Set<string> } {
     const def = Undertakings.followed(campaign);
     if (!def || AimLeading.at(campaign, screen)?.source !== 'means') { return {}; }
     const kinds = this.kinds(campaign, def, Stakes.named(campaign, def));
@@ -46,7 +47,7 @@ export class AimMeans {
     return kit.size ? { kit } : {};
   }
   // Each seller and kind that would open a way in, the nearest seller first.
-  private static sources(campaign: Campaign, def: Objective, named: Set<string>): Lead['from'] {
+  private static sources(campaign: CampaignView, def: Objective, named: Set<string>): Lead['from'] {
     const byId = EntityIndex.of(campaign.module.entities).byId, actor = campaign.playerActor ?? 'party';
     const been = VisitedPlaces.of(campaign, actor), graph = KnownWays.graph(campaign);
     // The places of the site the aim names that the company has stood in, and the site.
@@ -68,7 +69,7 @@ export class AimMeans {
   // The aim's place shut to the company (Shut) and a thing it wants to be had in the world: whoever tells where it is,
   // or the thing where it lies, is the step (OR-172: Orla Pennick, who knows where the old press key hangs, once the
   // cellar's rats are seen to; the need had named only a crowbar's seller).
-  static unshut(campaign: Campaign, stand: Stand, def: Objective, named: Set<string>): AimLead | undefined {
+  static unshut(campaign: CampaignView, stand: Stand, def: Objective, named: Set<string>): AimLead | undefined {
     // Where the company knows what it names to be (OR-881).
     for (const id of named) {
       const place = CompanyRecall.where(campaign, id), here = stand.here;
@@ -86,7 +87,7 @@ export class AimMeans {
   }
   // The acts here that open the aim's shut place (see unshut): the telling of where the thing is, and what that
   // waits on, a step or two back (Waits.acts), as the rows offer them.
-  static opening(campaign: Campaign, here: string, def: Objective, named: Set<string>): Set<string> {
+  static opening(campaign: CampaignView, here: string, def: Objective, named: Set<string>): Set<string> {
     if (!Shut.told(campaign)) { return new Set(); }
     for (const id of named) {
       const place = CompanyRecall.where(campaign, id);
@@ -97,10 +98,10 @@ export class AimMeans {
     return new Set();
   }
   // Whether a place is shut to the company from another (Shut), by the ways it knows.
-  static shutFrom(campaign: Campaign, from: string, to: string): ReturnType<typeof Shut.of> {
+  static shutFrom(campaign: CampaignView, from: string, to: string): ReturnType<typeof Shut.of> {
     return from === to || !Shut.barring(campaign) ? undefined : Shut.of(campaign, from, this.ways(campaign, from, to));
   }
-  private static ways(campaign: Campaign, from: string, to: string): { able: boolean; legs: string[] } {
+  private static ways(campaign: CampaignView, from: string, to: string): { able: boolean; legs: string[] } {
     const able = !!KnownWays.way(campaign, from, id => id === to, { able: true });
     const legs = able ? []
       : KnownWays.way(campaign, from, id => id === to, { barred: true })?.legs.map(l => l.to) ?? [];
@@ -110,7 +111,7 @@ export class AimMeans {
   private static untried(at: { byId: Map<string, Entity>; site: string; been: Set<string> }, id: string): boolean {
     return this.siteOf(at.byId, id) === at.site && !at.been.has(id);
   }
-  private static needs(campaign: Campaign, passage: string): string[] {
+  private static needs(campaign: CampaignView, passage: string): string[] {
     return campaign.world.related('needs').filter(r => r.args[0] === passage).map(r => r.args[1]!);
   }
   // The site a place is in, or the one its ways go into (a site's mouth, outside it: Ironkeep's gate-front).

@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { ItemNames, EntityIndex } from 'kyr-lang';
 
 // Where a skill the company lacks is to be had: someone who sells a thing that gives it to whoever carries it (a
@@ -6,7 +6,7 @@ import { ItemNames, EntityIndex } from 'kyr-lang';
 // "Needs lore" had said nothing of where lore was to be had, so the singing hall's door of notes was a wall (the
 // expedition diagnosis).
 export class SkillSources {
-  static where(campaign: Campaign, skill: string): string | undefined {
+  static where(campaign: CampaignView, skill: string): string | undefined {
     const kinds = new Set(campaign.catalog.ids.filter(id => {
       const item = campaign.catalog.find(id);
       return item?.capability === skill || item?.aids?.includes(skill);

@@ -7,7 +7,7 @@ import { Conditions } from '../ports/conditions';
 import { Undertakings } from './undertakings';
 import { Sentences } from './sentences';
 import { BandNames } from '../narrative/band-names';
-import type { Campaign, CampaignEvent } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
 import { PlayerView, type PlayerSnapshot } from './player-view';
 import { CombatPresenter } from './combat-presenter';
 import { CombatProjection } from '../combat-projection';
@@ -19,7 +19,7 @@ import { type Operator, type Predicate, ObservationText, Delta } from 'kyr-lang'
 import { Itineraries } from './itinerary';
 import { Telling } from '../narrative/telling'; import { Days } from '../narrative/days'; import { Answers } from '../narrative/answers';
 import { RuleWords } from '../narrative/rule-words';
-type Observed = NonNullable<Campaign['module']['observations']>[number];
+type Observed = NonNullable<CampaignView['module']['observations']>[number];
 
 // A line of what happened, made from its event: what it is (a roll, a level, something seen through:
 // LineMoments.moment), what it gained (Narration.gain), and whether it tells a roll made outside a fight (a check:
@@ -119,13 +119,13 @@ export class ActionFeedbackView {
   // the act answered a lead (its knowing let go by asking the one it named: the reeve asked about the sea-gate the
   // well-post's notice told of), every aim that arose of it: that was asked for (HP-01: seen, a story is a lead with
   // who to ask; asked, it begins). Gek, asked what the old workings are worth, answered no lead (OR-248).
-  static errands(campaign: Campaign, before?: PlayerSnapshot, after?: PlayerSnapshot): Set<string> {
+  static errands(campaign: CampaignView, before?: PlayerSnapshot, after?: PlayerSnapshot): Set<string> {
     const own = (campaign.module.objectives ?? []).filter(o => Undertakings.errand(campaign, o)).map(o => o.id);
     return new Set([...own, ...before && after && this.answered(campaign, before, after)
       ? (after.objectives ?? []).map(o => o.id) : []]);
   }
   // Whether an act let go of a lead the company knew (Undertakings.leads): it asked the one the lead names.
-  private static answered(campaign: Campaign, before: PlayerSnapshot, after: PlayerSnapshot): boolean {
+  private static answered(campaign: CampaignView, before: PlayerSnapshot, after: PlayerSnapshot): boolean {
     const w = campaign.world;
     if (!w.relates('askedOf')) { return false; }
     const leads = new Set(w.related('askedOf').map(r => r.args[0]!)), now = new Set(after.knowledge.map(k => k.id));
@@ -133,7 +133,7 @@ export class ActionFeedbackView {
   }
   // A story begun by it: an aim taken up of a story none of whose aims was held before, told as the story's beginning
   // (the owner, 18 November, OR-74: onboarding to an adventure proper made plain, not a seventh aim among six).
-  static begun(campaign: Campaign, before: PlayerSnapshot, taken: { id: string; text: string; now?: true }[]) {
+  static begun(campaign: CampaignView, before: PlayerSnapshot, taken: { id: string; text: string; now?: true }[]) {
     const had = new Set((before.objectives ?? []).map(o => Stories.of(campaign, o.id)?.id));
     return taken.map(t => {
       const story = t.now ? undefined : Stories.of(campaign, t.id);
@@ -165,7 +165,7 @@ export class ActionFeedbackView {
     burn: 'It does not take the flame.' };
   // Where something learned leads, when nothing said where it is: somewhere to set out for now, and how far (the lone
   // tower joined the journeys unsaid, after the opened graves: play 7, M17-42).
-  private static leads(campaign: Campaign, learned: { id: string; text: string; placed?: true }[],
+  private static leads(campaign: CampaignView, learned: { id: string; text: string; placed?: true }[],
     known: Set<string>): { leads?: string[] } {
     const world = campaign.world;
     if (!learned.length || !world.relates('leadsTo')) { return {}; }
@@ -187,7 +187,7 @@ export class ActionFeedbackView {
   // was already come to is borne out as it is learned, and is noted as learned, not as borne out).
   // Of several borne out by coming to one place (a site's name, and the way to it, both told by the innkeeper), the
   // first is said for it.
-  private static borne(campaign: Campaign, before: PlayerSnapshot, after: PlayerSnapshot):
+  private static borne(campaign: CampaignView, before: PlayerSnapshot, after: PlayerSnapshot):
     Pick<ActionFeedback, 'borne'> {
     const heard = new Set(before.knowledge.filter(k => k.source === 'heard' && !k.confirmed).map(k => k.id));
     const world = campaign.world, leads = world.relates('leadsTo') ? world.related('leadsTo') : [];
@@ -205,7 +205,7 @@ export class ActionFeedbackView {
     const member = before.party.find(p => p.id === target);
     return !!member && !member.conditions.includes(status);
   }
-  private static taught(campaign: Campaign, event: CampaignEvent): Taught[] {
+  private static taught(campaign: CampaignView, event: CampaignEvent): Taught[] {
     // Whatever the command taught, a mark with no words included (the brother kneeling by the cart, seen once).
     const learned = new Set(Delta.facts(EventDelta.of(event), 'knows').flatMap(a => a.length === 2 ? [a[1]!] : []));
     return (event.perceptions ?? []).filter(p => p.kind === 'observation').flatMap(p => {
@@ -218,7 +218,7 @@ export class ActionFeedbackView {
   // An observation by the id a perception of it has (its own, or `id@where`), the module's first of that id: found by
   // an index made once for the module's list, not by going through every observation of the world for every one
   // perceived (still-1201: the feedback's largest own time on a still turn).
-  private static observation(campaign: Campaign, perceived: string): Observed | undefined {
+  private static observation(campaign: CampaignView, perceived: string): Observed | undefined {
     const all = campaign.module.observations ?? [];
     let kept = this.observed.get(all);
     if (kept?.length !== all.length) {
@@ -234,7 +234,8 @@ export class ActionFeedbackView {
   // noted in the margin, not said before them as well (see PlayTranscript). Of those, a fact learned in the very words
   // that taught it (a sight from a tower, "To the north, not far off: …") is said once, as it was seen: not noted
   // again by the name it goes by once learned.
-  private static shown(campaign: Campaign, taught: { id: string; text: string }[]): Map<string, string | undefined> {
+  private static shown(campaign: CampaignView, taught: { id: string; text: string }[]):
+    Map<string, string | undefined> {
     const entities = campaign.module.entities;
     return new Map(taught.flatMap(t => {
       const o = this.observation(campaign, t.id);
@@ -244,7 +245,7 @@ export class ActionFeedbackView {
   }
   // Whether an observation shows because the company has come to know something it knows now: its condition holds
   // that the company knows it (not that it does not).
-  private static follows(campaign: Campaign, id: string, known: Set<string>): boolean {
+  private static follows(campaign: CampaignView, id: string, known: Set<string>): boolean {
     const o = this.observation(campaign, id);
     return !!o && this.knowing(o.when).some(f => known.has(f));
   }
@@ -256,7 +257,7 @@ export class ActionFeedbackView {
   // What shows only because of what was just learned is the short of what was just said ("Her coat is stiff with
   // ditch-mud"): the place shows it from now on, and it is not told again; nor is what was seen, by the name the
   // seeing taught (the doorway a ruin known for what it is).
-  private static changed(campaign: Campaign, event: CampaignEvent, { before, after, taught, known }: { before:
+  private static changed(campaign: CampaignView, event: CampaignEvent, { before, after, taught, known }: { before:
     PlayerSnapshot; after: PlayerSnapshot; taught: Taught[]; known: Set<string> }) {
     const fresh = after.observations.filter(o => !taught.some(t => t.text === o.text || t.id === o.id)
       && !before.observations.some(b => b.id === o.id && b.text === o.text) && !this.follows(campaign, o.id, known));
@@ -338,7 +339,7 @@ export class ActionFeedbackView {
       && next.damageType === e.damageType && !next.stoppedBy;
   }
   // What lasting conditions ran out in an event, in the words they are told by (a leg of a journey: see Travel).
-  static lapses(campaign: Campaign, event: CampaignEvent): string[] {
+  static lapses(campaign: CampaignView, event: CampaignEvent): string[] {
     if (!event.combat.length) { return []; }
     const names = CombatProjection.told(campaign.catalog, Fought.of(campaign, [event]), campaign.readout.partyIds,
       BandNames.of(campaign));
@@ -346,7 +347,7 @@ export class ActionFeedbackView {
   }
   // What ran out in it, and what a journey's legs before it brought, where it is a journey's last (see Travel.way).
   // What of the world's words came with the purse changing (see RuleWords.paying).
-  private static paid(campaign: Campaign, event: CampaignEvent): Pick<ActionFeedback, 'paid'> {
+  private static paid(campaign: CampaignView, event: CampaignEvent): Pick<ActionFeedback, 'paid'> {
     const paying = RuleWords.paying(campaign), paid = RuleWords.said(event)
       .filter(p => paying.has(p.id.split('@')[0]!)).map(p => p.id);
     return paid.length ? { paid } : {};
@@ -388,7 +389,7 @@ export class ActionFeedbackView {
   }
   // What was learned from words said in the moment (a rule that says and teaches): those words stand for it, and the
   // fact's own text is the journal's (the page read the fact before the rule's words: the register's NAR-10).
-  private static spoken(campaign: Campaign, event: CampaignEvent): Set<string> {
+  private static spoken(campaign: CampaignView, event: CampaignEvent): Set<string> {
     const heard = new Set((event.perceptions ?? []).filter(p => p.kind === 'event').map(p => p.id.split('@')[0]!));
     return new Set((campaign.module.rules ?? []).filter(r => r.teaches && heard.has(r.id)).map(r => r.teaches!));
   }
@@ -421,13 +422,13 @@ export class ActionFeedbackView {
   }
   // A fight told after it names a band's members by the band (see BandNames), not by their numbers in it: drawn only
   // where something of a fight is told (every creature the world holds had been drawn as a fighter for each act).
-  private static named(campaign: Campaign, event: CampaignEvent): Parameters<typeof CombatPresenter.format>[1] {
+  private static named(campaign: CampaignView, event: CampaignEvent): Parameters<typeof CombatPresenter.format>[1] {
     const fought = event.combat.length > 0;
     return CombatProjection.told(campaign.catalog, Fought.of(campaign, [event]), campaign.readout.partyIds,
       fought ? BandNames.of(campaign) : undefined);
   }
   // after: what is perceived now, as the one who asks has it read (a journey's leg, PlayerView.glimpse).
-  static read(campaign: Campaign, event: CampaignEvent, before: PlayerSnapshot,
+  static read(campaign: CampaignView, event: CampaignEvent, before: PlayerSnapshot,
     after = PlayerView.observe(campaign)): ActionFeedback {
     const action = campaign.operator(event.action);
     // A command of the session that is no act of the world (an aim chosen to follow): said as it was.
@@ -499,7 +500,7 @@ export class ActionFeedbackView {
   // the offer was one; several offered under one id (buy it for one of the company or another) say it as done. One's
   // own mother or father is "your mother" in it, as in what is said of her (see Telling.called): talked to as "your
   // mother", she had been left with "You take your leave of Jassin Galanodel" (M17-93).
-  private static attempt(campaign: Campaign, event: CampaignEvent, before: PlayerSnapshot): string {
+  private static attempt(campaign: CampaignView, event: CampaignEvent, before: PlayerSnapshot): string {
     const action = campaign.operator(event.action)!, offered = before.choices.filter(c => c.id === event.action);
     const world = campaign.world, said = offered.length === 1 ? offered[0]!.name : PlayerView.aliased(world,
       PlayerView.measured(world, action.name, action.bindings), new Set(before.knowledge.map(k => k.id)));
@@ -512,7 +513,7 @@ export class ActionFeedbackView {
   // Done by one who came alone, what is done for them is not said to be for them: the one the act is for, bound by
   // name, is the only one there is (the cold playtest's "You collect a garnet for Hild", Hild being the one
   // collecting it: CO-10).
-  private static own(campaign: Campaign, action: Operator, said: string): string {
+  private static own(campaign: CampaignView, action: Operator, said: string): string {
     const w = campaign.world, actor = campaign.playerActor ?? 'party';
     const members = w.related('memberOf').filter(r => r.args[1] === actor).map(r => r.args[0]!);
     const self = members.length === 1 && Object.values(action.bindings ?? {}).includes(members[0]!)

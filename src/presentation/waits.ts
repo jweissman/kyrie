@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { type Operator, type Predicate, ModuleWriter } from 'kyr-lang';
 
 // What an act the company cannot do yet waits on, a step or two back: a fact of the company's it does not hold yet,
@@ -8,7 +8,7 @@ import { type Operator, type Predicate, ModuleWriter } from 'kyr-lang';
 // first such one found.
 // What of the campaign is read: its world, its module and the company (a node of the presenter graph asks it of a
 // world alone: Shut).
-type Reading = Pick<Campaign, 'world' | 'module' | 'playerActor'>;
+type Reading = Pick<CampaignView, 'world' | 'module' | 'playerActor'>;
 export class Waits {
   static on(campaign: Reading, op: Operator, depth = 2): string | undefined {
     const w = campaign.world, party = campaign.playerActor ?? 'party';
@@ -31,7 +31,7 @@ export class Waits {
   }
   // The acts that bring it about, itself first: each act that asserts a fact of the company's it asks for and does not
   // hold yet, a few steps back (asking Orla about the press; telling her the cellar is clear first).
-  static acts(campaign: Campaign, op: Operator, depth = 2): string[] {
+  static acts(campaign: CampaignView, op: Operator, depth = 2): string[] {
     const w = campaign.world, party = campaign.playerActor ?? 'party', out = [op.id];
     for (const leaf of Waits.leaves(op.requires)) {
       if (leaf.kind !== 'call' || depth < 1 || !leaf.args.every(a => a === 'actor' || Waits.constant(a))) { continue; }

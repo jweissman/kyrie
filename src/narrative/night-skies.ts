@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { CampaignEvent } from '../campaign/campaign-types';
 import { NightSky } from '../campaign/night-sky';
 import { Voice } from './voice';
@@ -17,7 +17,7 @@ import type { Voiced } from './telling';
 // same line twice running while another fits (see Days).
 export class NightSkies {
   static readonly kind = 'sky';
-  static tell(campaign: Campaign, event: CampaignEvent, used: Set<string>): Voiced[] {
+  static tell(campaign: CampaignView, event: CampaignEvent, used: Set<string>): Voiced[] {
     if (campaign.operator(event.action)?.schema !== 'watch_sky' || event.result !== 'success') { return []; }
     // Watched only in the dark (watch_sky asks it), and read mid-act, where no frame is built (MT-24).
     const at = campaign.world.one('at', campaign.playerActor ?? 'party') ?? '';

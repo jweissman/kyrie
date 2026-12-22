@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { CampaignEvent } from '../campaign/campaign-types';
 import { SeenThrough } from './seen-through';
 import type { Screen } from './screen-types';
@@ -23,7 +23,7 @@ export class Deeds {
     { id: 'fellowship', title: 'Fellowship', text: 'Three of you go together.', of: 'party', atLeast: 3 },
     { id: 'well_found', title: 'Well found', text: 'You hold a hundred coin.', of: 'coin', atLeast: 100 }];
   // What has been seen through, and the deeds, as the screen carries them.
-  static seen(campaign: Campaign, view: PlayerSnapshot): Pick<Screen, 'done' | 'deeds'> {
+  static seen(campaign: CampaignView, view: PlayerSnapshot): Pick<Screen, 'done' | 'deeds'> {
     const done = SeenThrough.of(campaign), { won, camps } = this.counts(campaign);
     const coin = view.resources?.find(r => r.id === 'gold')?.amount ?? 0;
     return { done, deeds: this.earned({ won, camps, done: done.length, coin,
@@ -34,7 +34,7 @@ export class Deeds {
   }
   // What the log says: fights won (a combat that ended for the company's side) and camps made, counted from where
   // the last reading stopped.
-  static counts(campaign: Campaign): { won: number; camps: number } {
+  static counts(campaign: CampaignView): { won: number; camps: number } {
     const log = campaign.history;
     let t = this.read.get(log);
     if (!t || log.length < t.at || (t.at > 0 && log[t.at - 1] !== t.last)) {

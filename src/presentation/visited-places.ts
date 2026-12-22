@@ -1,7 +1,7 @@
 import { PlayerRevision } from './player-revision';
 import { ToldNames } from '../campaign/told-names';
 import { EventDelta } from '../campaign/event-delta';
-import type { Campaign, CampaignEvent } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
 import { EntityIndex, Spatial, Delta, type WorldDelta } from 'kyr-lang';
 
 interface Deck { vessel: string; site: string }
@@ -12,12 +12,12 @@ export class VisitedPlaces {
   private static readonly travels = new WeakMap<readonly CampaignEvent[],
     { actor: string; read: number; last?: CampaignEvent; at: Map<string, string>; visited: Set<string>;
       came: number; told: Map<string, string | undefined> }>();
-  static of(campaign: Campaign, actor: string): Set<string> {
+  static of(campaign: CampaignView, actor: string): Set<string> {
     return new Set(this.account(campaign, actor).visited);
   }
   // Directions become leads on the next move. A command's places are recorded after
   // it is committed, so consume only completed visits, never the command just added.
-  static account(campaign: Campaign, actor: string): {
+  static account(campaign: CampaignView, actor: string): {
     visited: ReadonlySet<string>; told: ReadonlyMap<string, string | undefined>
   } {
     const log = campaign.history;
@@ -51,11 +51,11 @@ export class VisitedPlaces {
   }
   // A ship's decks (decks(vessel, place)): while the company stands on them, wherever she goes it has been (the
   // stations of the Dorothea's passage, each found on the Reach's chart as she makes it: see ChartModel.afloat).
-  private static decks(campaign: Campaign): Deck[] {
+  private static decks(campaign: CampaignView): Deck[] {
     const w = campaign.world;
     return w.relates('decks') ? w.related('decks').map(r => ({ vessel: r.args[0]!, site: r.args[1]! })) : [];
   }
-  private static aboard(campaign: Campaign, decks: Deck[], place: string): string | undefined {
+  private static aboard(campaign: CampaignView, decks: Deck[], place: string): string | undefined {
     const line = Spatial.ancestry(EntityIndex.of(campaign.module.entities).byId, place).map(e => e.id);
     return decks.find(d => line.includes(d.site))?.vessel;
   }

@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { Screen } from './screen-types';
 import { Promotion, type Candidate } from './promotion';
 import type { Promoted } from './glance-types';
@@ -13,7 +13,7 @@ import { EntityIndex, Spatial } from 'kyr-lang';
 // the company sees) says whether to light it.
 export class AimKindle {
   static readonly said = 'Your aim’s way goes on into the dark: light what you carry.';
-  static led(campaign: Campaign, screen: Screen, at: { acts: Promoted[]; cands: readonly Candidate[] }):
+  static led(campaign: CampaignView, screen: Screen, at: { acts: Promoted[]; cands: readonly Candidate[] }):
     { acts: Promoted[]; continuance: Continuance } | undefined {
     // Where an aim is held and none followed (the gold that led down the stair was a held aim's): a followed aim's way
     // into the dark has its light gilded already, by the glance's reading (why 'dark': test/small/dark-first).
@@ -27,7 +27,7 @@ export class AimKindle {
   // Whether the dark stands within a place a held aim names (its site, its room), never the country it is all in:
   // only there does the aim's way go on into it. An opening's confinement (the hole, the ravine's scree, the
   // undercroft) is no part of the errand the life holds, and its light is the senses' to find, not the errand's gold.
-  private static within(campaign: Campaign, here: string): boolean {
+  private static within(campaign: CampaignView, here: string): boolean {
     const held = new Set(Undertakings.aimed(campaign).held), byId = EntityIndex.of(campaign.module.entities).byId;
     return Spatial.ancestry(byId, here).some(e => !['plane', 'region'].includes(e.space?.kind ?? '') && held.has(e.id));
   }

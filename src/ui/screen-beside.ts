@@ -1,5 +1,5 @@
 import type { Entity, World } from 'kyr-lang';
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { MemberRow, Screen } from '../presentation/screen-types';
 import type { PlayerSnapshot } from '../presentation/player-view';
 import type { PlayerFrame } from '../presentation/player-frame';
@@ -17,10 +17,10 @@ import { ScreenPurse } from './screen-purse';
 import { TownPlan } from './town-plan';
 
 export interface BesideAt {
-  campaign: Campaign; view: PlayerSnapshot; frame: PlayerFrame; world: World; entities: Map<string, Entity>;
+  campaign: CampaignView; view: PlayerSnapshot; frame: PlayerFrame; world: World; entities: Map<string, Entity>;
   names: KnownNames; here: string; visited: Set<string>;
   knowledge: (view: PlayerSnapshot, world: World, names: KnownNames) => Screen['knowledge'];
-  formations: (campaign: Campaign) => Screen['formations'];
+  formations: (campaign: CampaignView) => Screen['formations'];
 }
 // What a screen draws beside its rows (OR-9567): the purse, what the company knows and has done, its aims, whom it
 // owes, what talk weighs, the chart and its journeys, the quarters, and the town's plan. A list of the rows (a

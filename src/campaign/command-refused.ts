@@ -1,5 +1,5 @@
 import type { ActionIdentity, Predicate, World } from 'kyr-lang';
-import type { Campaign } from './campaign';
+import type { CampaignView } from '../campaign-view';
 
 // OR-10218. An act can have fallen off the offer since its row was drawn. Keep the failed requirement
 // and the declaration it belonged to before the world changes again. A missing public key alone is
@@ -12,7 +12,7 @@ export class CommandRefused extends Error {
     super(`Unavailable ${at}: ${action}`);
     this.name = 'CommandRefused';
   }
-  static of(campaign: Campaign, id: string, at: 'command' | 'campaign action'): CommandRefused {
+  static of(campaign: CampaignView, id: string, at: 'command' | 'campaign action'): CommandRefused {
     if (!campaign.running) { return new CommandRefused(id, at, { kind: 'ended' }); }
     const op = campaign.operator(id);
     const unmet = op && this.unmet(campaign.world, op.requires);

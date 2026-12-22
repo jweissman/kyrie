@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { ExitRow, Screen } from './screen-types';
 import { Undertakings } from './undertakings';
 import { Stakes } from './stakes';
@@ -16,7 +16,7 @@ export class AimRoute {
   // is in it, at what the aim is toward, or on the way from the one to the other: the churchyard lit from the shrine,
   // and nothing lit back out of the crypt between it and the ossuary the dead are in.
   // Where what the aim waits on lies here to be found or learned, here is all it names (AimLeading.lies).
-  static routed(campaign: Campaign, screen: Screen, aimed: Set<string>): Set<string> {
+  static routed(campaign: CampaignView, screen: Screen, aimed: Set<string>): Set<string> {
     if (AimLeading.lies(campaign, AimLeading.stand(campaign, screen))) { return new Set([screen.place.id]); }
     // The way in shut for want of something, whoever sells it, where they are: the aim's, and nothing else it names.
     const lead = AimLeading.at(campaign, screen);
@@ -34,7 +34,7 @@ export class AimRoute {
   // From an enclosed place, where what the aim names lies outside it, the first place outside on the way there: no
   // journey is set out on from inside (CN-02), so the way out is the aim's (from the Lucky Phoenix's taproom, the
   // door to the landing, on the way to Ísencepan).
-  private static outward(campaign: Campaign, screen: Screen, named: Set<string>): string | undefined {
+  private static outward(campaign: CampaignView, screen: Screen, named: Set<string>): string | undefined {
     const here = screen.place.id;
     if (!named.size || !Itineraries.enclosed(campaign, here)) { return undefined; }
     // Not where a way or a walk from here goes to it itself (from the chandlery, the walk to the churchyard).
@@ -58,7 +58,7 @@ export class AimRoute {
   // it, the landing a minute off leading with Reedbridge (AT-12). Only a journey already known to the company is
   // taken, so that no town is told of by the way out that it was not told of before; and one inside the company's own
   // town leads nowhere out (a shop beside the target).
-  private static holding(campaign: Campaign, screen: Screen, named: Set<string>): string | undefined {
+  private static holding(campaign: CampaignView, screen: Screen, named: Set<string>): string | undefined {
     const byId = EntityIndex.of(campaign.module.entities).byId;
     const mine = new Set([screen.place.id, ...Spatial.ancestry(byId, screen.place.id).map(e => e.id)]);
     // The towns and sites holding what the aim names, in its order: the candidates.
@@ -88,7 +88,7 @@ export class AimRoute {
   // own words say they are found: the followed aim says a stranger by who they are and where ("Find Ianto, the fuel
   // boatman at Reedbridge": AimWords), so the town it tells of is led toward, as the words lead (OR-950). Nowhere
   // the words do not say, as before (Glen never seen, his forge unsaid: test/small/gold-last-seen).
-  private static known(campaign: Campaign, screen: Screen, id: string): string | undefined {
+  private static known(campaign: CampaignView, screen: Screen, id: string): string | undefined {
     const seen = CompanyRecall.whereabouts(campaign, screen, id);
     const aim = seen ? undefined : Undertakings.followed(campaign);
     return seen ?? (aim && CompanySenses.toldAt(campaign, aim, id));
@@ -96,7 +96,7 @@ export class AimRoute {
   // Deeper in than a step or two, the first step of the way out toward what the aim names outside (see outward): in
   // Ironkeep's lord's chamber, following the brothers' errand to Mistlake, the way out by the great hall had been led
   // only as "back out", three legs from the door, and nothing was gold (EX-01's navigational confusion).
-  static door(campaign: Campaign, screen: Screen, named: Set<string>): string | undefined {
+  static door(campaign: CampaignView, screen: Screen, named: Set<string>): string | undefined {
     const out = this.outward(campaign, screen, named);
     if (!out || screen.exits.some(e => e.destination.id === out)) { return undefined; }
     const first = Itineraries.plan(campaign, out)?.legs[0]?.to;
@@ -107,7 +107,8 @@ export class AimRoute {
   // pit, toward a gallery no known way reached, the way had been the green it came from, and from the green the pit
   // again (the first quarter hour's census, 19 November). Nothing else here is put by (the hobs' ledge, its bell and
   // the boy, before the toll-hall).
-  static join(campaign: Campaign, screen: Screen, toward: Map<string, string>, at: { open: boolean; within: boolean }) {
+  static join(campaign: CampaignView, screen: Screen, toward: Map<string, string>,
+    at: { open: boolean; within: boolean }) {
     const came = CompanyRecall.of(campaign).came, back = screen.exits.find(e => e.destination.id === came)?.id;
     const only = !!back && toward.size === 1 && toward.has(back);
     const on = at.open && (at.within || only) ? this.onward(campaign, screen) : [];
@@ -120,7 +121,7 @@ export class AimRoute {
   // Not into the houses round a place in a town the aim is about itself: a fevered child on Gothgiba's bailey has no
   // way on through a door, and every door off the green had been gold (M21's PL-12). A site's front is another thing:
   // an aim at a hold is gone into by it.
-  static onward(campaign: Campaign, screen: Screen): string[] {
+  static onward(campaign: CampaignView, screen: Screen): string[] {
     const def = Undertakings.followed(campaign), t = def && Stakes.target(campaign, def);
     if (!t?.routeTo || t.routeTo !== screen.place.id) { return []; }
     const own = t.routeTo === t.actionAt && AimRoute.town(screen);

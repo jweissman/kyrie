@@ -14,7 +14,7 @@ import { Paging } from './paging';
 import { TradeUse } from './trade-use';
 import type { TalkLine } from './talk-lines';
 import type { Menu } from './menu-model';
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { PlayerFrame } from '../presentation/player-frame';
 import { SpeechOwed } from '../presentation/speech-owed';
 import type { PlaceAsked } from './place-question';
@@ -102,7 +102,7 @@ export class TalkQuestion {
       title: t.talk.subject.name, tone: 'person', glyph: '☺', choices: t.rows }] };
   }
   static of(frame: Pick<Frame, 'screen' | 'leaf'>, focus: Focus, conversation?: Conversation,
-    campaign?: Campaign): Question {
+    campaign?: CampaignView): Question {
     if (focus.kind !== 'talk') { return { focus }; }
     const talk = this.talk(frame, focus);
     return talk ? { focus, talk: this.asked(frame, focus, { talk, conversation, campaign }) }
@@ -117,7 +117,7 @@ export class TalkQuestion {
   }
   private static asked(frame: Pick<Frame, 'screen' | 'leaf'>,
     focus: Extract<Focus, { kind: 'talk' }>,
-    context: { talk: Talk; conversation?: Conversation; campaign?: Campaign }): TalkAsked {
+    context: { talk: Talk; conversation?: Conversation; campaign?: CampaignView }): TalkAsked {
     const { talk, conversation, campaign } = context;
     const screen = frame.screen, g = frame.leaf.glance, who = talk.subject.id;
     const counter = screen.trade?.find(c => c.id === who), { wares, rest } = Wares.of(counter, talk.replies);

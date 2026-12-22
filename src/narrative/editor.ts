@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { ObservationText } from 'kyr-lang';
 import type { VoiceLine } from './voice';
 
@@ -27,5 +27,5 @@ export class Editor {
   // Someone as a sentence names them: "Tobu", not "Tobu, Kezu's sister's boy"; "the hall dog".
   // As the company would name it: what a place looks like until the fact naming it is known ("You leave Grimwater
   // Keep" was told of a keep the company knew as a ruined tower: the architecture review's A13).
-  static called(campaign: Campaign, id: string): string { return ObservationText.label(campaign.world, id); }
+  static called(campaign: CampaignView, id: string): string { return ObservationText.label(campaign.world, id); }
 }

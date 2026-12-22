@@ -3,7 +3,7 @@ import { Transitions } from 'kyr-lang';
 import { Headings } from './headings';
 import { PerkAsked } from './perk-asked';
 import { Promotion, type Candidate, type Kind } from './promotion';
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { Screen } from './screen-types';
 import { Patience } from './patience';
 import { PlayerFrame } from './player-frame';
@@ -77,7 +77,7 @@ export class Offers {
   // screen: where the company stands; in a site or under the ground, each way is told by its bearing (frontier,
   // retreat, return).
   static scene(acts: Promoted[], ways: string[], cands: Candidate[],
-    { campaign, out, screen, aside = [] }: { campaign?: Campaign; out?: Set<string>; screen?: Screen;
+    { campaign, out, screen, aside = [] }: { campaign?: CampaignView; out?: Set<string>; screen?: Screen;
       aside?: readonly Promoted[] } = {}): Offer {
     const beside = new Set(aside.map(a => a.choice));
     const live = [...cands.filter(c => !c.barred), ...this.besides(cands, campaign, screen)];
@@ -177,7 +177,7 @@ export class Offers {
   // Greenwood, north-east"): a cold player had met three such ways out of one stretch of wild country and could not
   // choose between them (CL-01; a census of three worlds found 28 labels said twice in one offer).
   private static told(o: Offered, c: { twice: Set<string>; byChoice: Map<string, Candidate>;
-    at: { site: boolean; out?: Set<string> }; land?: { screen: Screen; campaign: Campaign } }): Offered {
+    at: { site: boolean; out?: Set<string> }; land?: { screen: Screen; campaign: CampaignView } }): Offered {
     return this.borne(this.borneWay(o, c.twice.has(o.label) ? c.land : undefined), c.byChoice.get(o.choice), c.at);
   }
   // Each place gone to once: a journey to where a way from here already goes ("Set out for the shore of the Eastern
@@ -196,7 +196,7 @@ export class Offers {
     return new Set(labels.filter((l, i) => labels.indexOf(l) !== i));
   }
   // A way said with which way it lies, where another is worded as it is (see twice).
-  private static borneWay(o: Offered, at?: { screen: Screen; campaign: Campaign }): Offered {
+  private static borneWay(o: Offered, at?: { screen: Screen; campaign: CampaignView }): Offered {
     const to = at && DoableJourneys.step(o);
     const bearing = to && at ? Headings.bearing(at.campaign.module, at.screen.path, at.screen.place.id, to) : undefined;
     return bearing ? { ...o, label: `${o.label}, ${bearing}` } : o;
@@ -219,7 +219,7 @@ export class Offers {
   // act (talking to whoever is here, setting a thing down, lighting a torch by day): kept in the rest, by the kind of
   // its action, so that nothing the company can do is out of reach (and the terminal, which draws no likeness, can
   // offer talk among the four).
-  private static besides(cands: Candidate[], campaign?: Campaign, screen?: Pick<Screen, 'warned' | 'exits'>): Candidate[] {
+  private static besides(cands: Candidate[], campaign?: CampaignView, screen?: Pick<Screen, 'warned' | 'exits'>): Candidate[] {
     if (!campaign) { return []; }
     const warned = screen?.warned;
     const had = new Set(cands.flatMap(c => [c.choice, c.command, ...Object.values(c.leaves ?? {})]));

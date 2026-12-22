@@ -1,9 +1,9 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { EntityIndex } from 'kyr-lang';
 import type { Itinerary } from './itinerary';
 import type { KnownCountry } from './known-country';
 
-type Plan = (campaign: Campaign, place: string) => Itinerary | undefined;
+type Plan = (campaign: CampaignView, place: string) => Itinerary | undefined;
 // The way down a company has made sure, gone in one act (the cold-play review's Wave 2, "compress the secured descent":
 // doc/history/design/cold-play-8-to-8-5-2026-11-27.md (archived: docs-archive-2026-12-28)). Five expeditions on the
 // reference seed spent most of their
@@ -18,7 +18,7 @@ type Plan = (campaign: Campaign, place: string) => Itinerary | undefined;
 // the place is kept. What the company knows of it is read through the knowledge door (KnownCountry).
 export class Descents {
   // plan: the one planner (Itineraries.plan), which the walks about the town are laid by too.
-  static of(campaign: Campaign, plan: Plan, country: KnownCountry): Itinerary[] {
+  static of(campaign: CampaignView, plan: Plan, country: KnownCountry): Itinerary[] {
     const here = country.here;
     if (!here || this.under(campaign, here)) { return []; }
     return country.secured().filter(p => p !== here).flatMap(p => this.way(campaign, p, plan, country))
@@ -32,11 +32,11 @@ export class Descents {
       && plan.legs.every(l => country.been(l.to));
   }
   // The way down, by the ways the company knows and can take now, its every room one it has been in.
-  private static way(campaign: Campaign, place: string, laid: Plan, country: KnownCountry): Itinerary[] {
+  private static way(campaign: CampaignView, place: string, laid: Plan, country: KnownCountry): Itinerary[] {
     const plan = laid(campaign, place);
     return plan && plan.to === place && plan.legs.length > 1 && plan.legs.every(l => country.been(l.to)) ? [plan] : [];
   }
-  private static under(campaign: Campaign, place: string): boolean {
+  private static under(campaign: CampaignView, place: string): boolean {
     return EntityIndex.of(campaign.module.entities).byId.get(place)?.space?.shelter === 'underground';
   }
 }

@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { Screen } from './screen-types';
 import type { CompanyRecall } from './company-recall';
 
@@ -7,14 +7,15 @@ import type { CompanyRecall } from './company-recall';
 // the question after it (see Doable.called; the lead's ruling on cold plays 4 and 5, CL-45 and CL-36).
 export class Acquainted {
   // Those spoken with (talked), and those known (known).
-  static of(campaign: Campaign, screen: Screen, recall: CompanyRecall): { talked: Set<string>; known: Set<string> } {
+  static of(campaign: CampaignView, screen: Screen, recall: CompanyRecall):
+    { talked: Set<string>; known: Set<string> } {
     const aims = (screen.aims ?? []).map(a => a.text).join(' '), kin = this.kin(campaign);
     const talked = new Set(screen.people.map(p => p.id).filter(id => recall.talkedTo(id)));
     return { talked, known: new Set(screen.people.filter(p => talked.has(p.id) || kin.has(p.id)
       || this.calls(aims, p.name.split(',')[0]!)).map(p => p.id)) };
   }
   // The company's family (kin(company, someone); kinship(someone, how)), as Stakes reads it.
-  private static kin(campaign: Campaign): Set<string> {
+  private static kin(campaign: CampaignView): Set<string> {
     const w = campaign.world;
     return new Set(['kinship', 'kin'].filter(n => w.relates(n))
       .flatMap(n => w.related(n).map(r => n === 'kin' ? r.args[1]! : r.args[0]!)));
