@@ -6,6 +6,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { ScenarioWord } from '../src/world/scenario-word';
 import { Glanced } from './support/glanced';
 import { Played } from './support/played';
+import { BoundSite } from './support/bound-site';
 
 // A site whose way in is hidden says, where that way starts, that the place would bear searching, and the page leads
 // with searching it (the owner, 10 November: ruins led to stood closed, with no way in and nothing said of one).
@@ -15,7 +16,7 @@ describe('a hidden way in', () => {
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }, NodeBundleSource.shared);
     const c = s.campaign, was = c.world.one('at', 'party')!;
     c.commitWorld(c.world.apply([{ kind: 'retract', call: ModuleWriter.call('at', 'party', was) },
-      { kind: 'assert', call: ModuleWriter.call('at', 'party', 'region__w10') }]));
+      { kind: 'assert', call: ModuleWriter.call('at', 'party', await BoundSite.of('kite', 'brood-hollow', 'approach')) }]));
     const g = Glanced.of(s);
     expect(g.leaf.situation.join(' ')).toContain(ScenarioWord.sign);
     expect(g.glance.acts.map(a => [a.why, a.label])).toContainEqual(['sign', 'Search here']);
