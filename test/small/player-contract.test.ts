@@ -27,7 +27,7 @@ describe('the player\'s imports of the campaign', () => {
 describe('the campaign as the player reads it', () => {
   type Named<K extends string> = Extract<K, keyof CampaignView>;
   type Changes = 'execute' | 'executeAsync' | 'result' | 'closeCommand' | 'undo' | 'mark' | 'commitWorld' | 'applyAction'
-    | 'amend' | 'refreshProjection' | 'recordObservations' | 'advanceWatch' | 'settleWatch' | 'install' | 'conflict'
+    | 'refreshProjection' | 'recordObservations' | 'advanceWatch' | 'settleWatch' | 'install' | 'conflict'
     | 'save' | 'copy' | 'forced' | 'vocabulary' | 'joins' | 'crossing' | 'encounterBattle';
   // Every name given is the Campaign's own still, so that one renamed there is not refused here in vain.
   const refused: [Changes] extends [keyof Campaign] ? [Named<Changes>] extends [never] ? true : never : never = true;
