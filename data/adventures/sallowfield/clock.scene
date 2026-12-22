@@ -92,7 +92,7 @@ EVENT farm_burns when farmRaided(party) and not greenhalghSaved(party)
 (farmBurned)
 ---
 EVENT greenhalgh_hurt when farmBurned(party) and not evacuatedFarm(party) and not greenhalghDead(party)
-(Slay greenhalgh.) (Assert felled(greenhalgh).) (greenhalghDead)
+(Slay greenhalgh.) (Assert laidLow(greenhalgh).) (greenhalghDead)
 ---
 SITUATION farm-gone at lower_farm
 [if farmBurned] *The long house is a roofless black shape and the barn is gone to its walls. The yard is empty of cattle. The dog sits where it sat, with its chin on its paws.*

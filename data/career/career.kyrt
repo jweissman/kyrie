@@ -45,7 +45,7 @@ Module career_lair "The Rì's dragon" {
   Entity party: group "You".
   Place den "the den" is room.
   Entity slain: fact "The dragon slain".
-  Relation felled(group, group). Measure taken(group). Measure lastRaid(group).
+  Measure taken(group). Measure lastRaid(group).
   Person dragon "{name}" at den { Role "the dragon the Rì has put a price on". Species dragon. Temperament territorial. Lair den. }
   Rule raids when able(dragon) and day(clock) > lastRaid(dragon) {
     Increase taken(dragon) by 1. Set lastRaid(dragon) to day(clock).

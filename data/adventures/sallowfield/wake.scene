@@ -55,7 +55,7 @@ ENDING walked_on_ending: The Road South when walkedOn(party) and not battleOn() 
 ENDING coach_goes: The Coach Goes On when walkedOn(party) and coachMended(party) and not coachGone(party) and watch(clock) >= 288
 *Teasdale's axle holds. By noon the coach is a dot on the south road, and nobody on it says a word about the village, or the smith who mended the strap, or the boy at the ford who waved. There are eleven passengers. They arrive. In the spring one of them reads a notice in a market town, with a list of the dead, and does not finish it.*
 ---
-ENDING alone_ending: Nobody Left when morning(party) and not pact(party) and count(villager(?v) and not felled(?v) and not travelsWith(?v, party)) == 0
+ENDING alone_ending: Nobody Left when morning(party) and not pact(party) and count(villager(?v) and not laidLow(?v) and not travelsWith(?v, party)) == 0
 *You are alive, and so are the ones who came with you. Of the village there is nobody, and the morning is fine. The river runs, and the geese have come back, and are cropping the green round the dead as if they had always been there.*
 ---
 ENDING bought_peace_broken: Sixty Coin, and the Mill when pact(party) and not fothergillTurned(party)

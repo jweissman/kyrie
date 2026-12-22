@@ -20,10 +20,10 @@ EVENT pinn_does_it when pinnRoof(party) and travelsWith(pinn, party) and watch(c
 (pinnBrave) (Increase defence(nave) by 3.) (Increase defence(bridge) by 2.)
 ---
 EVENT pinn_roof_falls when pinnRoof(party) and overrun(nave) and not pinnHome(party) and dice(pinn) <= 50
-(pinnHome) (Slay pinn.) (Assert felled(pinn).)
+(pinnHome) (Slay pinn.) (Assert laidLow(pinn).)
 ---
 EVENT pinn_runs_out when pinnRisk(party) and not pinnRoof(party) and travelsWith(pinn, party) and watch(clock) >= assaultAt(wyre) + 12 and not pinnHome(party) and dice(pinn) <= 60
-(pinnHome) (Slay pinn.) (Assert felled(pinn).)
+(pinnHome) (Slay pinn.) (Assert laidLow(pinn).)
 ---
 EVENT pinn_lucky when pinnRisk(party) and not pinnRoof(party) and travelsWith(pinn, party) and watch(clock) >= assaultAt(wyre) + 12 and not pinnHome(party) and dice(pinn) > 60
 (pinnHome) (pinnBrave)

@@ -146,7 +146,7 @@ describe("Three Nights at Sallowfield", () => {
     it('holds a post to the last, and its people do not come back', async () => {
       const j = await toFirstReport();
       await j.play('Hold the ford stones to the last', 'Wait an hour');
-      expect(held(j, 'felled', 'ashworth')).toBe(true);
+      expect(held(j, 'laidLow', 'ashworth')).toBe(true);
     }, 300000);
   });
 

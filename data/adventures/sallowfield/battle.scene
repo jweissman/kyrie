@@ -97,35 +97,35 @@ EVENT count_overrun when overrun(?p) and not counted(?p)
 // The dead, by name. The first wave takes some of a post that held and many of a post that fell; the second takes
 // more; a post held to the last takes all of its people.
 EVENT cas1_lost when overrun1(?p) and posted(?v, ?p) and able(?v) and not cas1(?v) and dice(?v) <= 40
-(Slay ?v.) (Assert felled(?v).) (Assert cas1(?v).)
+(Slay ?v.) (Assert laidLow(?v).) (Assert cas1(?v).)
 ---
 EVENT cas1_lost_spared when overrun1(?p) and posted(?v, ?p) and able(?v) and not cas1(?v) and dice(?v) > 40
 (Assert cas1(?v).)
 ---
 EVENT cas1_held when stands1(?p) and posted(?v, ?p) and able(?v) and not cas1(?v) and dice(?v) <= 8
-(Slay ?v.) (Assert felled(?v).) (Assert cas1(?v).)
+(Slay ?v.) (Assert laidLow(?v).) (Assert cas1(?v).)
 ---
 EVENT cas1_held_spared when stands1(?p) and posted(?v, ?p) and able(?v) and not cas1(?v) and dice(?v) > 8
 (Assert cas1(?v).)
 ---
 EVENT cas2_sacrificed when sacrificed(?p) and w2done(?p) and posted(?v, ?p) and able(?v) and not casualtyDone(?v)
-(Slay ?v.) (Assert felled(?v).) (Assert casualtyDone(?v).)
+(Slay ?v.) (Assert laidLow(?v).) (Assert casualtyDone(?v).)
 ---
 EVENT cas2_lost when overrun2(?p) and not abandoned(?p) and posted(?v, ?p) and able(?v) and not casualtyDone(?v) and dice(?v) <= 55
-(Slay ?v.) (Assert felled(?v).) (Assert casualtyDone(?v).)
+(Slay ?v.) (Assert laidLow(?v).) (Assert casualtyDone(?v).)
 ---
 EVENT cas2_held when stands2(?p) and posted(?v, ?p) and able(?v) and not casualtyDone(?v) and dice(?v) <= 12
-(Slay ?v.) (Assert felled(?v).) (Assert casualtyDone(?v).)
+(Slay ?v.) (Assert laidLow(?v).) (Assert casualtyDone(?v).)
 ---
 EVENT cas2_company_sacrificed when sacrificed(?p) and w2done(?p) and at(party, ?p) and travelsWith(?v, party) and able(?v) and not casualtyDone(?v)
-(Slay ?v.) (Assert felled(?v).) (Assert casualtyDone(?v).)
+(Slay ?v.) (Assert laidLow(?v).) (Assert casualtyDone(?v).)
 ---
 EVENT cas2_done when w2done(?p) and posted(?v, ?p) and not casualtyDone(?v)
 (Assert casualtyDone(?v).)
 ---
 // The company's own: those who fight beside the fall of a post may not come out of it.
 EVENT cas_company_lost when overrun(?p) and at(party, ?p) and travelsWith(?v, party) and able(?v) and not casualtyDone(?v) and dice(?v) <= 35
-(Slay ?v.) (Assert felled(?v).) (Assert casualtyDone(?v).)
+(Slay ?v.) (Assert laidLow(?v).) (Assert casualtyDone(?v).)
 ---
 EVENT cas_company_lost_spared when overrun(?p) and at(party, ?p) and travelsWith(?v, party) and able(?v) and not casualtyDone(?v) and dice(?v) > 35
 (Assert casualtyDone(?v).)

@@ -14,7 +14,7 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // Hollow Ford, a dragon on the Crag above it, wolves at the fold whose bounty arises from what they take, and the
 // royal game-warden at Dun Rìerdan (test/fixtures/career/career.kyr). The four things the brief asks tested. The
 // fixture's Scathe is a dragon; where a fight with it is to be won here, it is a wyrmling, for a deed is proved by
-// the fight that did it, whatever the odds (the engine's felled, kept for a module that declares it).
+// the fight that did it, whatever the odds (the shared rules' felled, kept by the engine).
 const kyr = readFileSync(join(import.meta.dir, '../fixtures/career/career.kyr'), 'utf8');
 class Career {
   static start(winnable = false) {
@@ -50,8 +50,8 @@ describe('the hunter\'s career', () => {
     const other = await Career.start(true);
     await other.play('Read the royal proclamation', 'To the sheepfold', 'To the warm stones');
     await Career.attack(other, 'adder');
-    expect(other.journey.holds('t__felled', 'party', 't__adder')).toBe(true);
-    expect(other.journey.holds('t__felled', 'party', 't__scathe')).toBe(false);
+    expect(other.journey.holds('felled', 'party', 't__adder')).toBe(true);
+    expect(other.journey.holds('felled', 'party', 't__scathe')).toBe(false);
     // Struck dead by something else (a Slay), Scathe lies dead, and nobody's deed is recorded: no head to take.
     other.journey.assert('struckDead', 't__scathe');
     Consequences.slay(other.campaign as unknown as TickHost);
@@ -61,7 +61,7 @@ describe('the hunter\'s career', () => {
     const t = await Career.start(true);
     await t.play('Read the royal proclamation', 'To the sheepfold', 'To the Crag');
     await Career.attack(t, 'scathe');
-    expect(t.journey.holds('t__felled', 'party', 't__scathe')).toBe(true);
+    expect(t.journey.holds('felled', 'party', 't__scathe')).toBe(true);
     expect(t.journey.holds('knows', 'party', 't__head_seen')).toBe(true);
   });
   it('pays a claim once, and knights the one whose deed it is', async () => {

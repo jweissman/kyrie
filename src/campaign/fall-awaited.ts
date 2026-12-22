@@ -16,7 +16,7 @@ interface Walk { depth: number; not?: boolean }
 // The bands a module names in their fall, and in their rout.
 interface Read { named: Set<string>; routed: Set<string> }
 export class FallAwaited {
-  private static readonly read = ['dead', 'able'];
+  private static readonly read = ['dead', 'able', 'felled'];
   private static readonly kept = new WeakMap<Parts, Read>();
   static of(module: Parts, band: string): boolean {
     let read = this.kept.get(module);
@@ -79,6 +79,6 @@ export class FallAwaited {
     for (const v of Object.values(value)) { this.walk(v, read, under); }
   }
   private static reads(name: string): boolean {
-    return this.read.includes(name) || name === 'felled' || name.endsWith('__felled');
+    return this.read.includes(name);
   }
 }

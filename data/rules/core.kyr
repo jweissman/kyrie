@@ -88,6 +88,9 @@ Module world_core "Bodies, places, time and the shared catalog" {
   // routed (the band stays able), and gives it a refuge to go to (Fair Weather's FWR-17, the Quiet in the Sky's
   // QIS-04, the cold review's REV-16). Any other band fights to the death.
   Relation yields(group). Relation breaks(group). Relation yielded(group, group).
+  // Who brought a band down, the last of it in a fight of theirs: the deed itself, whatever else it died of
+  // (Aftermath.felled). The fight's own lines tell it.
+  Relation felled(group, group) private.
   // A company told of a band before it goes to meet it (the deep's newcomers, as a town has it) meets it ready, as one
   // that drew it out and waited for it does (inhabitants.kyr's awaits; Environment), for as long as the band stands.
   Relation forewarned(group, group).

@@ -3,7 +3,7 @@
   // royal proclamation on its post and wolves at its fold, a dragon on the crag above it, and the royal game-warden's
   // office at Dun Rìerdan down the road. Nothing here is a framework: a posting is a thing read, a commission an aim, a
   // bounty a rule that arises from what the wolves have done, a deed the world's own record of the fight that did it
-  // (felled, kept by the engine for a module that declares it), and knighthood a fact the court reads.
+  // (felled, the shared rules', kept by the engine), and knighthood a fact the court reads.
   Place ford "the green at Hollow Ford" is room at 0, 0 outdoors.
   Place fold "the sheepfold below the crag" is room at 1, 0 outdoors.
   Place crag "the Crag" is room at 2, 0 outdoors.
@@ -14,7 +14,7 @@
   Passage sheep_track "the sheep track" is path between fold and stones.
   Passage kings_road "the King's Road" is road between ford and office taking 2 hours.
   Company party "You" of 1 at ford.
-  Relation felled(group, group). Relation posted(entity). Relation claimed(entity). Relation knighted(group).
+  Relation posted(entity). Relation claimed(entity). Relation knighted(group).
   Relation spared(place). Measure lost(place). Measure lastRaid(group).
 
   // The proclamation: a real lead (the Crag, above Hollow Ford), not a road drawn to the lair.

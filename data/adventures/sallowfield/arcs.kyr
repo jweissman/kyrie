@@ -60,10 +60,10 @@ Module sallowfield "Three Nights at Sallowfield" {
     On discuss { Assert plateKept(actor). }
   }
   Action mowbray_raises(actor: group, site: place, v: group) "Ask Father Mowbray to say the rite over {v}, who fell" {
-    Requires company(actor) and at(actor, site) and travelsWith(mowbray, actor) and mowbrayPeace(actor) and not mowbrayRaised(actor) and felled(v) and villager(v) and watch(clock) >= assaultAt(wyre) + 12 and watch(clock) < assaultAt(wyre) + 42.
+    Requires company(actor) and at(actor, site) and travelsWith(mowbray, actor) and mowbrayPeace(actor) and not mowbrayRaised(actor) and laidLow(v) and villager(v) and watch(clock) >= assaultAt(wyre) + 12 and watch(clock) < assaultAt(wyre) + 42.
     Time 2.
     Resolve check(actor, rites, dc_hard).
-    On success { Restore v. Retract felled(v). Assert mowbrayRaised(actor). }
+    On success { Restore v. Retract laidLow(v). Assert mowbrayRaised(actor). }
     On failure { Assert mowbrayRaised(actor). }
     Result "Mowbray kneels in the blood, swearing steadily, and puts both hands on the body. The words are not elegant. They are, you understand, in the vulgar tongue, and they are an argument. At the end of it {v} coughs.".
     Otherwise "He says the rite to the end. Then he says it again, with the swearing left out, which is worse. {v} does not stir.".
