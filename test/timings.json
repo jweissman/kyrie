@@ -50,6 +50,7 @@
     "test/adventures-played-census-4.test.ts": 750000,
     "test/adventures.test.ts": 428,
     "test/after-by-way.test.ts": 201,
+    "test/aim-after-opening.test.ts": 29000,
     "test/aim-continuation.test.ts": 9,
     "test/aim-inside-site.test.ts": 9458,
     "test/aim-now.test.ts": 1127,
