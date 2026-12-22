@@ -3,10 +3,10 @@ import { ReckonedAhead, type Ahead } from '../../src/presentation/reckoned-ahead
 
 // The danger of the fights an act here could lead to, reckoned while the player reads (OR-145 (b), the owner's 1.5 s
 // two acts in: "Ask Eamon about the king-barrow" gave an aim whose giver warned of its band, and the warning played
-// the band's fights before the answer): one fight a turn of the host's loop, each a few tens of milliseconds, so that
+// the band's fights before the answer): a few fights a turn of the host's loop, some ten milliseconds, so that
 // an input that comes meanwhile is answered next (stop), and the act that needs a verdict reads it kept. Deterministic:
 // the same fights, keyed and in their order (DangerSense.advance), whenever they are played; what is told is the same
-// whether they were reckoned ahead or at the act. And the whole reckoning of a band a step on, which the screen of
+// whether they were reckoned ahead or at the act. And the whole reckoning of a band a step or two on, which the screen of
 // its room tells: the same fights, kept by their seeds (DangerSense.step), so that its mark is the one it would be.
 export class DangerAhead {
   private turn = 0;
