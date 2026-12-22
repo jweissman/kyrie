@@ -13,6 +13,7 @@ import { Herbals } from './herbals';
 import { RegionMarket } from './region-market';
 import { Outfitters } from './outfitters';
 import { GeneralStores } from './general-stores';
+import { RegionNews } from './region-news';
 import { TownMatters } from './town-matters';
 import { TownMerchant } from './town-merchant';
 import { ReferenceSettlement } from './reference-settlement';
@@ -94,7 +95,8 @@ export class SettlementWriter {
       ...this.keeper(s, f, region),
       ...this.priest(s, f, region),
       ...this.merchant(s, f, region),
-      ...TownMatters.lines(s), ...TownMerchant.lines(s, true),
+      ...TownMatters.lines(s, i || region.at?.some(n => n) ? RegionNews.own(region, s) : undefined),
+      ...TownMerchant.lines(s, true),
       ...RegionRecruits.traveller(s, i, region, has.taproom ? `${s.id}_taproom` : `${s.id}_green`),
       this.observe(`${s.id}_day`, `${s.id}_green`, { aspect: 'fixture', when: 'not dark()',
         text: SettlementScenes.green(region, i, cult.name), teaches: `${s.id}_why` }),

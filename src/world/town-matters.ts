@@ -10,15 +10,22 @@ import { ModuleSource } from './kyr-values';
 // broad questions besides (what is out in the country round, a room, news) stay open from the first.
 export class TownMatters {
   static readonly q = JSON.stringify;
-  static lines(s: Settlement): string[] {
+  // The first town's have the undertown and its lodgers to speak of; every other's, what there is of a place of its
+  // kind (own: RegionNews.own).
+  static lines(s: Settlement, own?: { innkeeper: string; merchant: string }): string[] {
     const town = s.name, keeper = `${s.id}_innkeeper`, merchant = `${s.id}_merchant`, priest = `${s.id}_priest`;
     return [
-      ...TownMatters.topic(keeper, `Ask {${keeper}} what the matter is in ${town}`, `'Who owes the house, who lodges `
-        + `upstairs, and what is under the town that nobody goes near,' says {${keeper}}. 'Ask me.'`),
-      ...TownMatters.topic(merchant, `Ask {${merchant}} what the matter is in ${town}`, `'Trade is poor,' says `
-        + `{${merchant}}. 'Folk talk of the old places out in the country, and of trouble under the town.'`),
+      ...TownMatters.topic(keeper, `Ask {${keeper}} what the matter is in ${town}`, own ? this.said(own.innkeeper, keeper)
+        : `'Who owes the house, who lodges upstairs, and what is under the town that nobody goes near,' says {${keeper}}. 'Ask me.'`),
+      ...TownMatters.topic(merchant, `Ask {${merchant}} what the matter is in ${town}`, own ? this.said(own.merchant, merchant)
+        : `'Trade is poor,' says {${merchant}}. 'Folk talk of the old places out in the country, and of trouble under the town.'`),
       ...TownMatters.topic(priest, `Ask {${priest}} what the matter is in ${town}`, `'The dead do not all lie quiet here,' `
         + `says {${priest}}, 'and the living bring me their quarrels.'`)];
+  }
+  // A piece of news said by somebody: its first sentence, who says it, and the rest.
+  private static said(news: string, who: string): string {
+    const [, first, end, rest] = /^(.*?)([.?!])(?:\s+(.*))?$/.exec(news)!;
+    return `'${first}${end === '.' ? ',' : end}' says {${who}}.${rest ? ` '${rest}'` : ''}`;
   }
   // In the reference game's town, thin and mundane (the owner, 26 November: "extremely simple and mostly mundane, and
   // very thin for the first town, so that plot hooks stand out as you uncover them"): there is no lodger, debt or
