@@ -749,6 +749,11 @@ Feature: Narration
       derived before the append; the freeze at append; one value downstream. Re-keying draws by part is OR-8743's own
       ruling and moves assault fights. Measured on a scratch freeze pin (second-assault's world, 3.5 s): the first
       write after append is CommandResult.tell, from the coordinator, on the second command
-    Toward: test/small/record-frozen.test.ts (it.failing until the freeze holds)
-    Status: open (28 Dec)
+    Toward: test/small/record-frozen.test.ts, test/small/command-ledger.test.ts
+    Status: open (28 Dec) · measured: the ledger's seeds equal the old formula's for every act done and offered, over
+      a command of two fights, undone, copied and restored; receipts by command and part; no part in the record while
+      a fight of its command is played; heard, voiced, unsaid and places derived before the one append; every entry
+      frozen, a later write throwing; the receipt, its inert mark, the projection and the telling read from the
+      record's own entry. What remains: the step's digest is still read from the campaign as it stands after the aims
+      settle (Digest.of), not from the result
     When: M22-beta r5, Instruments

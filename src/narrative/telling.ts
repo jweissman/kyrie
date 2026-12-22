@@ -126,8 +126,7 @@ export class Telling {
   // in Carth's friction 7).
   private static met(campaign: CampaignView, event: CampaignEvent, company: string, actors: string[]): string[] {
     const ties = new Set(['following', 'travelsWith', 'addressed', 'greeted']), whom = new Set(actors);
-    // The command being told is the last in the history (a copy of it, not the event itself).
-    const before = campaign.history.at(-1)?.action === event.action ? campaign.history.slice(0, -1) : campaign.history;
+    const before = campaign.history.filter(e => e !== event);
     const met = new Set(before.flatMap(e => EventDelta.of(e).changes.flatMap(c => c.sign === '+'
       && ties.has(c.name) && c.value === undefined && c.args.length === 2 && c.args[1] === company
       && whom.has(c.args[0]!) ? [c.args[0]!] : [])));

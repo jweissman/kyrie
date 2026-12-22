@@ -94,7 +94,8 @@ along[^packages].
   `src/rules/` (checks, defences, harm, spellcasting, morale, `random-streams.ts`).
 
 Randomness is keyed by identity, not by one sequential stream: `RandomStreams.command` derives a seed from the
-campaign seed, a domain (`'field'`, `'combat'`) and the action's identity.
+campaign seed, a domain (`'field'`, `'combat'`), the action's identity and how many parts done before were that
+action's, which `CommandLedger` (`src/campaign/command-ledger.ts`) counts beside the record as they are done.
 
 ## 2. From Kyr source to a running campaign
 
@@ -263,7 +264,8 @@ assault after it (`Engagement`), each further fight is a further part. Any throw
 ### 3.4 What a command result holds
 
 `CampaignEvent` (`src/campaign/campaign-types.ts`) is the history entry, and `CommandResult`
-(`src/campaign/command-result.ts`) builds it once per part and writes it to the log once:
+(`src/campaign/command-result.ts`) builds it once per part, holds the parts while the command is open, and closes them
+with the telling: `CommandRecord.append` then keeps them together, each frozen, so nothing writes an entry after:
 
 | Part | Type and file | What it is |
 |---|---|---|
