@@ -9,6 +9,8 @@ import { RuleWords } from '../narrative/rule-words';
 import { ArrivalAttention, type Attention, type AttentionReason } from '../presentation/arrival-attention';
 import { ActionFeedbackView } from '../presentation/action-feedback';
 import { SeenPerceptions } from './seen-perceptions';
+import { ToldConsequences } from '../presentation/told-consequences';
+import { LastingTold } from '../presentation/lasting-told';
 
 // A journey made: each leg as it was done (its command and what came of it), and why it stopped where it did.
 // passed: what came on a leg that asked nothing of the player and so did not stop it, in the words a stop would
@@ -19,7 +21,8 @@ export interface Journeyed {
   arrived: boolean; stopped?: string;
 }
 // at: where on the way the world's words were said, for a telling of a leg passed (GR-07).
-export interface Brought { text: string; own?: true; at?: string }
+// kept: what the leg did to the company (a light burnt out, a ration eaten), said whatever the room.
+export interface Brought { text: string; own?: true; at?: string; kept?: true }
 // How the company stands before a leg and after it: its hurts, and whether it is weary, hungry or out at night.
 // unlit: under the ground with no light to see by (benighted), where what lies in wait is not seen.
 export interface Condition { hp: number; weary: boolean; hungry: boolean; dark: boolean; unlit: boolean }
@@ -117,17 +120,25 @@ export class Travel {
   // (cold play 5's 19, CL-38), nor the pedlar seen far off on a fourth (TR-01).
   // What the world said on a leg passed is said with where it was said: Gatesend's thanks, told as the journey ended on
   // the Reedbridge road, had read as if said there (GR-07, S3-0's warrior step 50).
-  static way(done: Journeyed): string[] {
+  static way(done: Journeyed): NonNullable<CampaignEvent['way']> {
     return done.legs.flatMap((l, i) => i < done.legs.length - 1
-      ? (l.told ?? []).map(b => b.at ? `At ${b.at}: ${b.text}` : b.text) : this.found(l));
+      ? (l.told ?? []).map(b => ({ text: b.at ? `At ${b.at}: ${b.text}` : b.text, ...b.kept ? { kept: true as const } : {} }))
+      : this.found(l).map(text => ({ text })));
   }
   // What a leg brought that its own telling does not tell (water gone round): for a telling of every leg's own.
   static found(leg: Journeyed['legs'][number]): string[] { return (leg.told ?? []).filter(b => !b.own).map(b => b.text); }
-  // What a leg's own telling tells that it brought: what ran out on it, then the world's words said on it.
+  // What a leg's own telling tells that it brought: what ran out on it, then the world's words said on it, then what
+  // the engine tells of it (a ration eaten, hunger or weariness come on, a condition gone: ToldConsequences,
+  // LastingTold), never an update of the log's. A journey told by its last leg alone had eaten two rations of three
+  // without a word.
   private static brought(campaign: Campaign, event: CampaignEvent, to: string): { told?: Brought[] } {
     const at = this.named(campaign, to);
-    const told = [...ActionFeedbackView.lapses(campaign, event).map(text => ({ text, own: true as const })),
-      ...RuleWords.said(event).map(p => ({ text: p.text, own: true as const, ...at ? { at } : {} }))];
+    const told = [...ActionFeedbackView.lapses(campaign, event)
+      .map(text => ({ text, own: true as const, kept: true as const })),
+      ...RuleWords.said(event).map(p => ({ text: p.text, own: true as const, ...at ? { at } : {} })),
+      ...[...ToldConsequences.of(campaign, event), ...LastingTold.lines(event, campaign.playerActor,
+        campaign.readout.partyIds.length === 1)].filter(l => !('update' in l && l.update))
+        .map(l => ({ text: l.text, own: true as const, kept: true as const }))];
     return told.length ? { told } : {};
   }
   // Water seen across the way ahead, where open country had been reckoned, and no way round it known.

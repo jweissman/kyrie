@@ -58,6 +58,8 @@ export class ActionParts {
     const fits = action.told?.find(t => !t.failed === success && world.test(t.when));
     const plain = Senses.reach(action.perceived, dark) ? (success ? action.report : action.otherwise) : undefined;
     const told = fits?.text ?? plain;
-    return { response: told ? ObservationText.read(told, world, {}, { places }) : undefined, places };
+    // names: the entities the words said refer to ({find}), so that what they tell of is known by them.
+    return { response: told ? ObservationText.read(told, world, {}, { places }) : undefined, places,
+      names: told ? ObservationText.names(told) : [] };
   }
 }

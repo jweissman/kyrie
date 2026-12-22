@@ -1,5 +1,5 @@
 {
- "about": "What a condition's beginning and ending are told as, where the condition says nothing of its own (data/catalog/conditions.json's own `begins` and `ends` come first): one short sentence each, an image or a fact, never the mechanic's name and duration ('Hild gains inspired for 3h', 'is under migraine': the cold playtest, CO-10). {target} is who it falls on. Read by CombatPresenter.told.",
+ "about": "What a condition's beginning and ending are told as, where the condition says nothing of its own (data/catalog/conditions.json's own `begins` and `ends` come first), and, of a light, `out`: put out with some of it left (another lit in its place), not burnt down: one short sentence each, an image or a fact, never the mechanic's name and duration ('Hild gains inspired for 3h', 'is under migraine': the cold playtest, CO-10). {target} is who it falls on. Read by CombatPresenter.told.",
  "conditions": {
   "inspired": {
    "begins": "{target}'s blood is up.",
@@ -771,6 +771,15 @@
   },
   "drained": {
    "ends": "What was drained out of {target} comes back."
+  },
+  "torchlit": {
+   "out": "{target}'s torch is put out."
+  },
+  "candlelit": {
+   "out": "{target}'s candle is put out."
+  },
+  "lamplit": {
+   "out": "{target}'s lantern is put out."
   }
  }
 }

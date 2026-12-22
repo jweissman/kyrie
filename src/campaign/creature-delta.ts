@@ -15,16 +15,17 @@ import type { CreatureStore } from '../creature-store';
 // - creatureCondition(creature, condition): a condition come on it (+) or gone (-);
 // - creatureCarries(creature, item, kind): a thing it holds, come or gone, by the thing's id and its kind;
 // - creatureWears(creature, item): a thing it holds put on (+) or taken off (-);
-// and, as measures (OR-10221): creatureXp(creature), its experience; creatureMana(creature), its mana (a psion's
-// power points among them); creatureGold(creature), the coin in its own purse (the company's count, quantity(actor,
-// gold), is the world's, projected from these); creatureUses(creature, use), what it has used today of what it can do
-// only so often a day (DailyUses: cast, its kind's own spells; else the ability by its id), 0 where none.
+// and, as measures (OR-10221): creatureLevel(creature), its level; creatureXp(creature), its experience;
+// creatureMana(creature), its mana (a psion's power points among them); creatureGold(creature), the coin in its own
+// purse (the company's count, quantity(actor, gold), is the world's, projected from these);
+// creatureUses(creature, use), what it has used today of what it can do only so often a day (DailyUses: cast, its
+// kind's own spells; else the ability by its id), 0 where none.
 // A creature come into the store during the command (a module installed, a band drawn) is not among them: its coming
 // is the world's (its facts projected), and it has no before.
 export interface Moved { before: number; after: number }
 export class CreatureDelta {
   static readonly names: readonly string[] = ['creatureHp', 'creatureSlots', 'creatureCondition', 'creatureCarries',
-    'creatureWears', 'creatureXp', 'creatureMana', 'creatureGold', 'creatureUses'];
+    'creatureWears', 'creatureLevel', 'creatureXp', 'creatureMana', 'creatureGold', 'creatureUses'];
   static readonly named: ReadonlySet<string> = new Set(CreatureDelta.names);
   // Whether a change is a creature's (one of names), not the world's.
   static is(c: Changed): boolean { return CreatureDelta.named.has(c.name); }
@@ -44,6 +45,7 @@ export class CreatureDelta {
       this.set('creatureCondition', id, this.conditions(before), this.conditions(after)),
       this.set('creatureCarries', id, this.carried(before), this.carried(after)),
       this.set('creatureWears', id, this.worn(before), this.worn(after)),
+      this.measure('creatureLevel', [id], before.base?.level ?? 0, after.base?.level ?? 0),
       this.measure('creatureXp', [id], before.state.experience, after.state.experience),
       this.measure('creatureMana', [id], before.state.mana, after.state.mana),
       this.measure('creatureGold', [id], before.state.gold, after.state.gold),

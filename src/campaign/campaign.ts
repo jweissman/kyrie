@@ -348,7 +348,7 @@ export class Campaign implements WatchHost {
     this.commit(Aftermath.record(before, this.world, action, combat));
     this.resolutions(combat, true);
     // Told where the senses it is perceived by reach the company as it stands after it (dark, nothing seen: OR-4920).
-    const told = ToldNames.act(this, action, success); let response = told.response;
+    const told = ToldNames.act(this, action, success); let response = told.response, said = !!response;
     const pass = WatchLoop.pass(this, action,
       { before, combat, ...leg ? { journey: { leg, arrive: Journey.arrive.bind(Journey, this, action, leg) } } : {} });
     const { npc, happenings, interrupted } = pass;
@@ -356,16 +356,18 @@ export class Campaign implements WatchHost {
     if (leg) { success &&= Journey.landed(this, action, leg, 'turned' in pass); }
     // Cut short, an activity's own words are not said; an act done at once was done, and is told before who fell on the
     // company for it (a warning-off failed had been only "The footpads come at you!": CL-10).
-    if (interrupted) { response = !deferred && response ? `${response} ${interrupted}` : Interruption.cutShort(action, interrupted); }
-    if (!interrupted && !this.shelter(action, combat, success)) { success = false; response = 'Your shelter becomes unsafe before recovery is complete. Time and the shared ration are spent, but health and mana are not restored.'; }
+    // said: whether its own words are among what is told of it, to cover a consequence of it (ActConsequences.done).
+    if (interrupted) { said &&= !deferred; response = said ? `${response} ${interrupted}` : Interruption.cutShort(action, interrupted); }
+    if (!interrupted && !this.shelter(action, combat, success)) { success = said = false; response = 'Your shelter becomes unsafe before recovery is complete. Time and the shared ration are spent, but health and mana are not restored.'; }
     const standing = CommandResolutions.survived(action, this.creatures.live, this.definition && this.live,
       this.module.entities);
-    if (success && !standing) { success = false; response = 'The company can no longer act. Injuries and deaths remain; the attempt has failed.'; }
+    if (success && !standing) { success = said = false; response = 'The company can no longer act. Injuries and deaths remain; the attempt has failed.'; }
     this.resolutions(combat, false);
-    // What the command changed, once (OR-9505): its consequences read from it (OR-9912) and its record written from it.
+    // What the command changed, once (OR-9505): its record written from it, and its consequences read from it
+    // (OR-9912) with what the rules did in answer to what was learned.
     const after = this.world, delta = after.delta(before);
     if (action.resolve) { this.encounter++; } this.updateOutcome();
-    const done: CampaignEvent = { action: action.id, ...action.identity ? { act: action.identity } : {}, elapsed: this.current.elapsed, result: success ? 'success' : 'failure', ...ActConsequences.on(this.playerActor, before, after, { combat, delta, ...ActConsequences.words(action, success) }),
+    const done: CampaignEvent = { action: action.id, ...action.identity ? { act: action.identity } : {}, elapsed: this.current.elapsed, result: success ? 'success' : 'failure',
       changes: EventDelta.written(delta), combat: combat.filter(e => e.visibility !== 'private'),
       ...ToldNames.response(response, told.places, !!interrupted, deferred),
       ...(this.definition ? { npc } : {}), ...HostTransitions.spoken(action) };
@@ -375,10 +377,10 @@ export class Campaign implements WatchHost {
       { events: combat, success, part: this.record.ledger.next(!checkpoint.was) }) : undefined;
     const seen = Perceptions.settle(this, { before, after, happenings });
     // What the rules did in answer to what was learned (CampaignTick.answer): someone sent home, a milestone (OR-8577).
-    const answered = seen.answered ? this.resolutions(combat, false) : [];
-    if (seen.answered) { this.updateOutcome(); }
+    const answered = seen.answered ? this.resolutions(combat, false) : []; if (seen.answered) { this.updateOutcome(); }
     // The act's part, made whole once; the record is written by the command's result (see execute).
     return CommandResult.act(done, { ...seen, answered, ...resolution ? { resolution } : {},
+      consequences: ActConsequences.done(this, { before, delta, seen, combat, action, success, words: said && told }),
       creatures: [checkpoint.was ?? checkpoint.creatures, this.creatures], party: this.current.partyIds,
       lineage: CommandLineage.of(this.module, action, before, this.world) }, this.module);
   }

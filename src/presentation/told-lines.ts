@@ -24,10 +24,12 @@ export class ToldLines {
     let left = Math.max(1, room - counted), first = true;
     return shown.flatMap(l => {
       if (ToldLines.kept.includes(l.kind)) { return [l]; }
-      if (left <= 0) { return []; }
+      // A line that is the word of something the act did (its consequences) is said, and said whole.
+      const owed = !!l.consequences?.length;
+      if (left <= 0 && !owed) { return []; }
       // The first line of it whole, however little room: a gauge's reading after a gate wound up is the line's second
       // sentence (Low Water on a phone had lost it).
-      const parts = Sentences.split(l.text), kept = first ? parts : parts.slice(0, left);
+      const parts = Sentences.split(l.text), kept = first || owed ? parts : parts.slice(0, left);
       left -= kept.length; first = false;
       return [kept.length === parts.length ? l : { ...l, text: kept.join(' ') }];
     });

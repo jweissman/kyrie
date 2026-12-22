@@ -13,7 +13,7 @@ describe('a journey told', () => {
         at: 'woodland south of Reedbridge' }] },
       { command: 'go(b,c)', said: 'To the landing', event, told: [{ text: 'The tide is out.', own: true, at: 'the landing' },
         { text: 'Your torch burns out.' }] }] } as Journeyed;
-    expect(Travel.way(done)).toEqual(['At woodland south of Reedbridge: A pedlar is coming the other way.',
+    expect(Travel.way(done).map(w => w.text)).toEqual(['At woodland south of Reedbridge: A pedlar is coming the other way.',
       'Your torch burns out.']);
   });
 });

@@ -14,7 +14,7 @@ export class ToldNames {
   static act(campaign: Campaign, action: Operator, success: boolean) {
     const { world, playerActor } = campaign;
     if (!success && action.resolve?.name === 'expose' && !action.otherwise) {
-      return { response: CommandResolutions.downed(action, world), places: [] };
+      return { response: CommandResolutions.downed(action, world), places: [], names: [] };
     }
     return ActionParts.account(action, success, world, Interruption.dark(world, playerActor));
   }
