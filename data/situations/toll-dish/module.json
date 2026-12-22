@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "about": "The toll-dish (a picayune, 28 December, written for the land's second chain: OR-10482): the farms bring no corn to a mill whose toll-dish takes too much, and the one who keeps it does not know that a second rim was soldered on. Shown it, they cut it off and the carts come back; told the dish is fair, they pay for the lie and the yard stays empty. Either way the yard shows it from then on. Its people and places are roles bound to what it attaches to: who has the trouble (keeper) and where they live (home). Dealt to a generated country's millers (data/generation/wild/chains.kyrt).",
+  "unclocked": "the farms have ground elsewhere for years, and will until somebody looks at the dish",
+  "source": "situation.kyr",
+  "rules": [
+    "core"
+  ],
+  "globals": [
+    "party"
+  ],
+  "imports": [
+    "party",
+    "home",
+    "keeper"
+  ],
+  "at": "home",
+  "roles": {
+    "party": {
+      "type": "group"
+    },
+    "home": {
+      "type": "place"
+    },
+    "keeper": {
+      "type": "group"
+    }
+  }
+}

@@ -28,7 +28,7 @@ import { Played } from './support/played';
 // first time it comes to it.
 class Wild {
   static readonly seeds = Array.from({ length: 30 }, (_, i) => `lake${i}`);
-  // What is done of each lake's story, and what is seen or said after it.
+  // What is done of each story of somebody the land grew, and what is seen or said after it.
   static readonly plays: Record<string, { acts: string[]; after: RegExp }> = {
     lamp: { acts: ['Ask {who} about the empty ring', 'To the lakeside', 'Dive for the lamp', 'To the fishing-hut',
       'Hang the lamp'], after: /the lamp burns green/ },
@@ -36,33 +36,36 @@ class Wild {
       'To the fishing-hut', 'Give {who} the bell'], after: /wears a brass bell/ },
     lines: { acts: ['Ask {who} about the fishing', 'To the lakeside', 'Talk to the woman in the other boat',
       'Ask the woman in the other boat about the lines', 'Drive a stake', 'To the fishing-hut', 'Talk to {who}',
-      'Tell {who} about the stake'], after: /I was too angry/ } };
+      'Tell {who} about the stake'], after: /I was too angry/ },
+    dish: { acts: ['Ask {who} why the yard is empty', 'Look over the toll-dish', 'Show {who} the second rim'],
+      after: /a cart has come into the yard/ } };
   // The first of the seeds whose country has the story, and who has it.
-  static first(story: string): { seed: string; fisher: string; cell: number; name: string } {
+  static first(story: string): { seed: string; keeper: string; cell: number; home: string } {
     for (const seed of this.seeds) {
       const region = WorldAssembler.region(seed, [0, 0]);
-      const [fisher] = [...RegionElements.stories(region)].find(([, s]) => s.name === story) ?? [];
-      const at = RegionElements.of(region).find(e => e.id === fisher);
-      if (fisher && at) { return { seed, fisher, cell: at.cell, name: `${at.values.hut}` }; }
+      const [keeper] = [...RegionElements.stories(region)].find(([, s]) => s.name === story) ?? [];
+      const at = RegionElements.of(region).find(e => e.id === keeper);
+      // They are at home: what they grew from.
+      if (keeper && at) { return { seed, keeper, cell: at.cell, home: keeper.replace(/_[a-z]+$/, '') }; }
     }
     throw new Error(`No country of the pool has the ${story}`);
   }
-  // Come to from the open country by the lake, asked, and helped, in the first country to have the story.
-  static async helped(story: string): Promise<void> {
-    const { seed, fisher, cell, name: hut } = Wild.first(story), play = Wild.plays[story]!;
+  // Come to from the open country by the ways to it, asked, and helped, in the first country to have the story.
+  static async helped(story: string, ways: string[], life = 'living out here'): Promise<void> {
+    const { seed, keeper, cell, home } = Wild.first(story), play = Wild.plays[story]!;
     const w = await WorldAssembler.assemble(seed, NodeBundleSource.shared, { origin: 'wanderer' });
     const s = await PlaySession.start(w.path, seed, w.source), t = Journey.of(s, true);
     GeneratedWorld.put(s, RegionTracts.id(cell));
-    await t.play('Wait a while', 'the lakeside of', 'the fishing-hut');
-    expect(s.campaign.world.one('at', 'party')).toBe(`region__${hut}`);
+    await t.play('Wait a while', ...ways);
+    expect(s.campaign.world.one('at', 'party')).toBe(`region__${home}`);
     // Painted out of doors, by a painting its sky does not deny; and on the map as itself.
     const screen = ScreenModel.build(s.campaign);
     expect(Scenery.indoor(screen)).toBe(false);
     expect(PaintedSky.judge(screen).fault).toBeUndefined();
-    expect(screen.region!.land!.marks.find(m => m.id === `region__${hut}`)).toMatchObject({ sign: 'camp', state: 'visited' });
+    expect(screen.region!.land!.marks.find(m => m.id === `region__${home}`)).toMatchObject({ sign: 'camp', state: 'visited' });
     // Asked by name, of the life there and of what is the matter.
-    const who = s.campaign.module.entities.find(e => e.id === `region__${fisher}`)!.name.split(',')[0]!;
-    await t.play(`Talk to ${who}`, `Ask ${who} about living out here`);
+    const who = s.campaign.module.entities.find(e => e.id === `region__${keeper}`)!.name.split(',')[0]!;
+    await t.play(`Talk to ${who}`, `Ask ${who} about ${life}`);
     await t.play(...play.acts.map(a => a.replace('{who}', who)));
     expect(`${t.latest} ${t.seen()}`).toMatch(play.after);
   }
@@ -178,7 +181,13 @@ describe('the open country\'s meetings', () => {
 // each story, the first of a pool of seeds to have it; walked to from the open country by the lake, asked about, played
 // to its end where it is found, and seen after.
 describe('somebody living by a lake', () => {
-  it('is come to, asked, and helped: the lamp', () => Wild.helped('lamp'), 30000);
-  it('is come to, asked, and helped: the bell', () => Wild.helped('bell'), 30000);
-  it('is come to, asked, and helped: the lines', () => Wild.helped('lines'), 30000);
+  const hut = ['the lakeside of', 'the fishing-hut'];
+  it('is come to, asked, and helped: the lamp', () => Wild.helped('lamp', hut), 30000);
+  it('is come to, asked, and helped: the bell', () => Wild.helped('bell', hut), 30000);
+  it('is come to, asked, and helped: the lines', () => Wild.helped('lines', hut), 30000);
+});
+
+// The land's second chain, written as data alone (OR-10482): a mill on a river, come to the same way.
+describe('somebody living at a mill', () => {
+  it('is come to, asked, and helped: the toll-dish', () => Wild.helped('dish', ['the mill on the'], 'the mill'), 30000);
 });

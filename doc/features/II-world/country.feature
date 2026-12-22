@@ -458,6 +458,26 @@ Feature: Countries and regions
     In: somebody living by a lake
     Test: is come to, asked, and helped: the lamp
 
+  Scenario: A mill on a river grows a miller, and the miller a story, written in data alone (OR-10482)
+    Spec: test/wild-meetings.test.ts
+    In: somebody living at a mill
+    Test: is come to, asked, and helped: the toll-dish
+
+  Scenario: A chain added to the land's moves nothing of another's (OR-10482)
+    Spec: test/lake-elements.test.ts
+    In: the chains the land grows
+    Test: move nothing of one another's: with any one taken out, the rest stand and are told and seen as they were
+
+  Scenario: Another chain is added by writing it, on another ground, with nothing else touched (OR-10482)
+    Spec: test/lake-elements.test.ts
+    In: the chains the land grows
+    Test: are added to by writing one, on another ground, with nothing else touched
+
+  Scenario: A mistake in any of the land's chains is refused at its line, and the lint says it there (OR-10482, OR-8707)
+    Spec: test/small/element-template.test.ts
+    In: the land's own chains
+    Test: are linted by their file, what is wrong said at its own line (OR-8707)
+
   @OR-10420 @P3 @requirement
   Scenario: A painting of a fishing hut's own
     Wanted: the fishing-hut by a lake (OR-10375) is painted by stand-ins, the hermitage by the lake when dry and the reed

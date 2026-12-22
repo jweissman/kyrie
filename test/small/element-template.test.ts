@@ -1,8 +1,12 @@
 import { describe, expect, it } from 'bun:test';
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { ModuleParser, ModuleSource, type Parts } from 'kyr-lang';
 import picayunes from '../../data/generation/wild/picayunes.json';
 import type { BundleManifest } from '../../src/campaign/module-bundle';
 import { StagedSituations } from '../../src/campaign/staged-situations';
+import { KyrLint } from '../../src/cli/kyr-lint';
 import { ElementLowering } from '../../src/world/element-lowering';
 import { RegionElements } from '../../src/world/region-elements';
 
@@ -131,6 +135,33 @@ describe('a chain of elements read as data', () => {
 });
 
 describe('the land\'s own chains', () => {
+  it('are refused at the line of a mistake in any of them, as the file has it', async () => {
+    // Every chain of the file, however many: what its root stands on, its last spawn, and its story's first role.
+    const file = RegionElements.file, text = await Bun.file(file).text(), lines = text.split('\n');
+    const wrong = (n: number, from: string | RegExp, to: string): string =>
+      Chain.read(lines.map((l, i) => i === n ? l.replace(from, to) : l).join('\n'));
+    let roots = 0, spawns = 0, roles = 0;
+    lines.forEach((l, n) => {
+      const at = `${file}:${n + 1}: `;
+      if (l.startsWith('>> stands')) { roots++; expect(wrong(n, /stands \w+/, 'stands moat')).toStartWith(`${at}moat is no ground`); }
+      if (l.startsWith('>> spawns')) { spawns++; expect(wrong(n, /spawns \w+/, 'spawns nobody')).toStartWith(`${at}nobody is no kind`); }
+      if (/^\s*keeper bound to/.test(l)) { roles++; expect(wrong(n, 'keeper', 'warden')).toStartWith(`${at}Stage {e}_`); }
+    });
+    expect([roots, spawns > roots, roles >= roots]).toEqual([RegionElements.template.roots().length, true, true]);
+    const miller = lines.findIndex(l => l.includes('a miller sweeping'));
+    expect(wrong(miller, '{mill}', '{lakeside}')).toStartWith(`${file}:${miller + 1}: {lakeside} is no hole of a miller`);
+  });
+  it('are linted by their file, what is wrong said at its own line (OR-8707)', async () => {
+    expect(await KyrLint.run([RegionElements.file])).toEqual({ [RegionElements.file]: [] });
+    const text = await Bun.file(RegionElements.file).text(), line = text.split('\n').indexOf('>> spawns miller 80') + 1;
+    const copy = `${mkdtempSync(join(tmpdir(), 'chains-'))}/mine.kyrt`;
+    await Bun.write(copy, text.replace('spawns miller 80', 'spawns millar 80'));
+    const [wrong, ...more] = (await KyrLint.run([copy]))[copy]!;
+    expect([wrong, more]).toEqual([{ level: 'error', check: 'template', where: copy,
+      message: `${copy}:${line}: millar is no kind of element here` }, []]);
+    const [untyped] = KyrLint.template('data/generation/wild/astray.kyrt');
+    expect(untyped!.message).toContain('its holes have no types');
+  });
   it('makes of each declaration, filled, what its own Kyr parses to', () => {
     const t = RegionElements.template, kinds = t.kinds();
     const ids = Object.fromEntries(kinds.map(k => [k, `lk7_${k}`]));

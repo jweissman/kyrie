@@ -3,6 +3,7 @@
   "stages": {
     "lent-lamp": { "at": "home", "roles": { "home": "place", "keeper": "group", "water": "place" } },
     "cats-bell": { "at": "home", "roles": { "home": "place", "keeper": "group", "water": "place" } },
-    "crossed-lines": { "at": "home", "roles": { "home": "place", "keeper": "group", "water": "place" } }
+    "crossed-lines": { "at": "home", "roles": { "home": "place", "keeper": "group", "water": "place" } },
+    "toll-dish": { "at": "home", "roles": { "home": "place", "keeper": "group" } }
   }
 }

@@ -1678,7 +1678,15 @@ Feature: Architecture and layers
     Status: open (28 Dec: tried on world-spike-1228, a keep of storeys, rooms, openings and stairs built from slots and
       tables, sound over 200 seeds, taken by the runtime with nothing parsed, and a room added to it in play as the act's
       own delta. The verdict is to adapt what there is, not to extract a package: the solver reads five members of a
-      module (entities, relations, measures, queries, seen), so the tie is a type's; what is missing is OR-10483)
+      module (entities, relations, measures, queries, seen), so the tie is a type's; what is missing is OR-10483.
+      28 Dec, chain-1228: the second chain is in, a mill on a river, its miller and the toll-dish, in
+      data/generation/wild/chains.kyrt and a situation of the library, with no TypeScript of its own. It could not be
+      written so at first: the chain's root, its ground, its {water}, the place the country leads into and the
+      situations a story may stage were in the code. They are the file's now, and a third chain (a fold on a heath) is
+      added as text by a spec (test/lake-elements). What a chain still cannot say without TypeScript: a ground that is
+      not a lake, a river, a wood, a fen, a heath or a fell (the open meadow, a road, a town); and a declaration of a
+      shape no chain has yet (ElementLowering.shapes). The rest of this row is not begun: the narrow schema, and the
+      chain grown by the planner)
     How: the solver's narrow type goes in with OR-10369. Then the lake's chain (OR-8707) is grown by the planner, and a
       second chain added as data alone; if that one still needs TypeScript, the line stops there. Relations stay the one
       authority, stored by relation (of 1,607, 247 hold facts; an indexed query under a microsecond)

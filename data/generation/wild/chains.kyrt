@@ -17,8 +17,9 @@
 // nobody else in the country. Each hole has a type (an id, a number, a word, words in a string) and is read with it.
 //
 // A story (picayunes: the owner, 28 December, move (c)) is a staging of a situation of the library, its roles bound to
-// the element ({e}) and what it grew from; none is met twice in a country. A situation is staged here once its roles are
-// said in picayunes.json, as its own module.json has them.
+// the element ({e}) and what it grew from; none of a kind's is met twice in a country (two kinds that stage one situation
+// may each tell it). A situation is staged here once its roles are said in picayunes.json, as its own module.json has
+// them.
 //
 // What is wrong here is refused at its own line, before a world is drawn (src/world/element-template.ts). Every draw is
 // keyed by the element's own id, never by the order of anything (OR-10361): a chain, a kind, an option or a story added
@@ -80,4 +81,24 @@
   Stage {e}_lines "the crossed lines" of crossed-lines at {hut} {
     keeper bound to {e}.
     water bound to {lakeside}.
+  }
+//
+// A mill on a river, and its miller (OR-10482): the second chain, added here and in data alone.
+--- mill
+  Place {e} "the mill on the {water}" is room within {within} at {x}, {y} outdoors.
+  Observe {e}_scene at {e} as fixture when true "A small mill stands over its race, with a worn stone set by the door.".
+>> stands river 30 water
+>> spawns miller 80
+>> sign camp
+>> afar a mill by the river
+--- miller
+  Person {e} "{name}" at {mill} { Role "a miller sweeping a clean floor". Ancestry {folk}. Background laborer. Peaceable. Pronouns {he}. Manner proud. }
+  Topic {e}_life with {e} "Ask {name} about the mill" when true once {
+    Says "'Nine farms used to grind here,' says {name}. 'I can still tell you which sack was whose.'".
+  }
+>> storied 75
+--- miller_story dish
+  // The farms bring no corn: the dish the toll is taken in has a second rim, which its miller has never seen.
+  Stage {e}_dish "the toll-dish" of toll-dish at {mill} {
+    keeper bound to {e}.
   }

@@ -1,0 +1,35 @@
+Module tolldish "The toll-dish" {
+  Entity party: group "You".
+  Place home "the house" is room.
+  Entity keeper: group "the keeper".
+  Relation rimFound(entity). Relation rimCut(entity). Relation dishPraised(entity).
+  Entity dish_told: fact "{keeper} keeps one dish from every sack ground. The farms say it is too much.".
+  Observe idle at home as feature when not rimCut(keeper) and not dishPraised(keeper) "The wheel stands still, and grass has come up in the yard.".
+  Observe turning at home as feature when rimCut(keeper) "The wheel turns, and a cart has come into the yard.".
+  Observe praised at home as feature when dishPraised(keeper) "The wheel stands still. A new board on the door says FULL MEASURE.".
+  Topic ask_yard with keeper "Ask {keeper} why the yard is empty" when not knows(actor, dish_told) once {
+    Says "'They say my toll-dish is greedy,' says {keeper}. 'One dish from each sack, as my grandfather took. Look at it yourself.'".
+    On discuss { Assert knows(actor, dish_told). }
+  }
+  Action look "Look over the toll-dish" at home {
+    Requires knows(actor, dish_told) and not rimFound(keeper).
+    Time 10 minutes.
+    On success { Assert rimFound(keeper). }
+    Result "Under the flour your thumb finds a seam. Someone has soldered on a second rim, two fingers deep.".
+  }
+  Topic show_rim with keeper "Show {keeper} the second rim" when rimFound(keeper) and not rimCut(keeper) and not dishPraised(keeper) {
+    Says "'My grandfather said the farms were mean,' says {keeper}, and files the rim off, then gives you two loaves.".
+    On discuss { Assert rimCut(keeper). Give 2 rations to actor. }
+  }
+  Topic praise with keeper "Tell {keeper} the dish is fair" when rimFound(keeper) and not rimCut(keeper) and not dishPraised(keeper) {
+    Says "'I knew it,' says {keeper}, and counts four coins into your hand. 'Let them grind elsewhere.'".
+    On discuss { Assert dishPraised(keeper). Increase quantity(actor, gold) by 4. }
+  }
+  Situation dish "The toll-dish" at home {
+    Incident rim "the second rim" of keeper resolved when rimFound(keeper).
+    Core word "word about the dish" of keeper after rim resolved when rimCut(keeper) or dishPraised(keeper).
+    Turn "the rim is found" when rimFound(keeper).
+    Done when rimCut(keeper) or dishPraised(keeper).
+  }
+  Goal false.
+}

@@ -4,12 +4,12 @@ import { Tiny } from '../support/tiny';
 // The small stories a generated element may have (data/generation/wild/chains.kyrt; OR-10375), each staged in a tiny
 // world on somebody by some water and played to its end, where it is found: what was done is there to see after.
 class Picayune {
-  static start(situation: string): Promise<Tiny> {
+  static start(situation: string, roles = 'keeper bound to fisher. water bound to shore.'): Promise<Tiny> {
     return Tiny.start(`Place shore "the lakeside" is room at 0, 0 outdoors.
   Place hut "the hut" is room at 1, 0 outdoors.
   Passage shore_way "the shore path" is path between shore and hut taking 5 minutes.
   Person fisher "Abel" at hut { Role "a fisher". Peaceable. }
-  Stage story "a small story" of ${situation} at hut { keeper bound to fisher. water bound to shore. }
+  Stage story "a small story" of ${situation} at hut { ${roles} }
   Company party "You" of 1 at hut.`, { horizon: [], seed: 'picayune' });
   }
 }
@@ -49,5 +49,24 @@ describe('a picayune', () => {
     expect(t.journey.offers('Talk to the woman')).toBe(false);
     await t.play('To the hut', 'Talk to Abel', 'Tell Abel the lines are cut');
     expect(t.journey.latest).toContain('two children');
+  });
+  it('has a toll-dish looked over and its second rim shown, and the carts back from then on', async () => {
+    const t = await Picayune.start('toll-dish', 'keeper bound to fisher.');
+    expect(t.journey.seen()).toContain('grass has come up in the yard');
+    expect(t.journey.offers('Look over the toll-dish')).toBe(false);
+    await t.play('Talk to Abel', 'Ask Abel why the yard is empty', 'Look over the toll-dish');
+    expect(t.journey.latest).toContain('a second rim');
+    await t.play('Show Abel the second rim');
+    expect(t.journey.latest).toContain('files the rim off');
+    expect(t.journey.seen()).toContain('a cart has come into the yard');
+    expect(t.journey.seen()).not.toContain('grass has come up');
+  });
+  it('or called fair, and the yard empty from then on', async () => {
+    const t = await Picayune.start('toll-dish', 'keeper bound to fisher.');
+    await t.play('Talk to Abel', 'Ask Abel why the yard is empty', 'Look over the toll-dish',
+      'Tell Abel the dish is fair');
+    expect(t.journey.latest).toContain('four coins');
+    expect(t.journey.seen()).toContain('FULL MEASURE');
+    expect(t.journey.offers('Show Abel the second rim')).toBe(false);
   });
 });

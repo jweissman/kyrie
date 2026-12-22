@@ -13,7 +13,9 @@ import type { Region } from '../src/world/region-writer';
 
 // What a country's lakes grow (OR-10375; the owner, 28 December: a lake, a fishing-hut, its fisher, a story of theirs),
 // read from forty countries' drawings: each draw by the element's own id (OR-10361), each place reached, mapped, and
-// no more stories than a start can carry. Properties of a pool of seeds, never one seed's names.
+// no more stories than a start can carry. Properties of a pool of seeds, never one seed's names. And what every chain
+// of the land's holds to (OR-10482), whichever chains the file has: another added there is held with them, and nothing
+// here is written for it.
 class Lakes {
   // Forty, and one with an islet between two lakes, which no way comes to.
   static readonly seeds = [...Array.from({ length: 40 }, (_, i) => `lake${i}`), 'lake242'];
@@ -43,6 +45,27 @@ class Lakes {
     for (const p of seen) { for (const next of ways.get(p) ?? []) { seen.add(next); } }
     return seen;
   }
+  // The chains of the file, each by its root, and the file without one: its groups, but those only that root grows.
+  static readonly roots = RegionElements.template.roots().map(r => r.kind);
+  static kinds(root: string): Set<string> {
+    const kinds = new Set([root]);
+    for (const k of kinds) {
+      for (const { kind } of RegionElements.template.of(k).flatMap(o => o.spawns)) { kinds.add(kind); }
+    }
+    return kinds;
+  }
+  static unrooted(root: string): ElementTemplate {
+    const others = new Set(this.roots.filter(r => r !== root).flatMap(r => [...this.kinds(r)]));
+    return RegionElements.read(text.split(/^(?=--- )/m).filter((group, i) => !i
+      || others.has(/^--- (\w+?)(?:_story)?\b/.exec(group)![1]!)).join(''));
+  }
+  // Everything a country has of the chains but one, as its files say it.
+  static whole(region: Region, but: string, by = RegionElements.template) {
+    const all = RegionElements.of(region, by), stories = RegionElements.stories(region, all, by);
+    const people = RegionElements.people(region, all), kept = all.filter(e => e.root !== but);
+    return { elements: kept.map(e => [Lakes.said(e), e.values, stories.get(e.id)?.name, people.get(e.id)]),
+      seen: RegionElements.views(region, by).flat().filter(s => kept.some(e => e.id === s.room)) };
+  }
 }
 const text = await Bun.file('data/generation/wild/chains.kyrt').text();
 const rows = RegionElements.template.stories('fisherman');
@@ -55,10 +78,11 @@ describe('what a country\'s lakes grow', () => {
     expect(count('hut')).toBeLessThan(count('lake'));
     expect(count('fisherman')).toBeGreaterThan(0);
     expect(count('fisherman')).toBeLessThan(count('hut'));
-    const stories = Lakes.seeds.flatMap(s => [...Lakes.stories(Lakes.region(s)).values()]);
+    const stories = Lakes.seeds.flatMap(s => [...Lakes.stories(Lakes.region(s))])
+      .flatMap(([id, name]) => id.endsWith('_fisherman') ? [name] : []);
     expect(stories.length).toBeLessThan(count('fisherman'));
     expect(new Set(stories)).toEqual(new Set(rows.map(s => s.name)));
-  });
+  }, 20000);
   it('is drawn by each element\'s own id: a kind, an option or a lake added moves nothing else', () => {
     // A jetty, written before the hut; and another kind of fisher.
     const hermit = text.split('\n').find(l => l.startsWith('  Person {e}'))!;
@@ -94,7 +118,8 @@ describe('what a country\'s lakes grow', () => {
       // None moves where nobody took it.
       if (!eels) { expect(now).toEqual(was); }
       // And none is met twice in a country.
-      expect(new Set(was.values()).size).toBe(was.size);
+      const told = [...RegionElements.stories(region).values()];
+      expect(new Set(told).size).toBe(told.length);
     }
     expect(taken).toBeGreaterThan(0);
   });
@@ -111,19 +136,20 @@ describe('what a country\'s lakes grow', () => {
       const region = Lakes.region(s), all = RegionElements.of(region), land = RegionGeography.atlas(region).land;
       const chart = RegionChart.of(region, RegionGeography.roads(region)) as { places: Record<string, number>;
         signs: Record<string, string> };
+      const ways = new Map<string, Set<string>>();
       const known = new Set(StoryPeople.country(region)), people = RegionElements.people(region, all);
-      for (const e of all.filter(x => x.kind === 'hut')) {
+      for (const e of all.filter(x => x.option.is === 'place')) {
         const town = region.settlements.filter(t => t.cell !== undefined)
           .sort((a, b) => Terrain.distance(land, a.cell!, e.cell) - Terrain.distance(land, b.cell!, e.cell))[0]!;
-        const reached = Lakes.reached(region, `${town.id}_green`);
+        const reached = ways.get(town.id) ?? Lakes.reached(region, `${town.id}_green`);
+        ways.set(town.id, reached);
         expect([s, e.id, reached.has(e.id)]).toEqual([s, e.id, true]);
-        expect(chart.places[e.id]).toBe(e.cell);
-        expect(chart.signs[e.id]).toBe('camp');
+        expect([chart.places[e.id], chart.signs[e.id]]).toEqual(e.option.sign ? [e.cell, e.option.sign] : []);
       }
       expect([...people.values()].filter(p => known.has(p.name!))).toEqual([]);
       expect(new Set([...people.values()].map(p => p.name)).size).toBe(people.size);
     }
-  });
+  }, 20000);
   it('asks a start for no more stories than it can carry', () => {
     const most = Math.max(...Lakes.seeds.map(s => Lakes.stories(Lakes.region(s)).size));
     expect(most).toBeLessThanOrEqual(RegionElements.most);
@@ -139,5 +165,71 @@ describe('what a country\'s lakes grow', () => {
     const more = RegionElements.read(text + Array.from({ length: 20 }, (_, i) => `--- fisherman_story more${i}\n${
       `  Stage {e}_more${i} "more" of lent-lamp at {hut} { keeper bound to {e}. water bound to {lakeside}. }`}\n`).join(''));
     expect(RegionElements.stories(wet, RegionElements.of(wet, more), more).size).toBe(RegionElements.most);
+  });
+});
+
+describe('the chains the land grows', () => {
+  it('are each on the land in some countries of the pool and not in others, and each of its kinds is met', () => {
+    expect(Lakes.roots.length).toBeGreaterThan(1);
+    for (const root of Lakes.roots) {
+      const met = Lakes.seeds.map(s => RegionElements.of(Lakes.region(s)).filter(e => e.root === root));
+      const { on, odds } = RegionElements.template.roots().find(r => r.kind === root)!.stands;
+      expect([root, met.filter(m => m.length).length > 5]).toEqual([root, true]);
+      if (odds < 100) { expect([root, met.some(m => !m.length)]).toEqual([root, true]); }
+      expect([root, new Set(met.flat().map(e => e.kind))]).toEqual([root, Lakes.kinds(root)]);
+      // Each story of its kinds is somebody's, and none is met twice in a country.
+      const told = Lakes.seeds.map(s => [...RegionElements.stories(Lakes.region(s))].map(([, r]) => r)
+        .filter(r => Lakes.kinds(root).has(r.kind)));
+      const stories = [...Lakes.kinds(root)].flatMap(k => RegionElements.template.stories(k));
+      expect(new Set(told.flat())).toEqual(new Set(stories));
+      expect(told.every(t => new Set(t).size === t.length)).toBe(true);
+      // It stands on the ground it says.
+      if (on === 'river') {
+        for (const [i, m] of met.entries()) {
+          const cells = new Set(RegionGeography.atlas(Lakes.region(Lakes.seeds[i]!)).rivers.flatMap(r => r.cells));
+          expect(m.every(e => cells.has(e.cell))).toBe(true);
+        }
+      }
+    }
+  });
+  it('are added to by writing one, on another ground, with nothing else touched', () => {
+    const more = RegionElements.read(`${text}--- fold
+  Place {e} "the stone fold on {moor}" is room within {within} at {x}, {y} outdoors.
+>> stands heath 60 moor
+>> spawns shepherd 90
+>> sign ruin
+>> afar a ring of stone
+--- shepherd
+  Person {e} "{name}" at {fold} { Role "a shepherd". Ancestry {folk}. Background laborer. Peaceable. Pronouns {he}. Manner stoic. }
+>> storied 100
+--- shepherd_story dish
+  Stage {e}_dish "a dish" of toll-dish at {fold} { keeper bound to {e}. }
+`);
+    let folds = 0, told = 0;
+    for (const s of Lakes.seeds) {
+      const region = Lakes.region(s), all = RegionElements.of(region, more), own = all.filter(e => e.root === 'fold');
+      expect([s, Lakes.whole(region, 'fold', more)]).toEqual([s, Lakes.whole(region, 'fold')]);
+      const heaths = RegionGeography.atlas(region).zones.filter(z => z.wild === 'heath');
+      const kyr = ModuleSource.text(RegionElements.lines(region, more)).join('\n');
+      for (const e of own.filter(x => x.kind === 'fold')) {
+        const on = heaths.find(z => z.cells.includes(e.cell))!;
+        expect(kyr).toContain(`Place ${e.id} "the stone fold on ${on.naming.name}" is room within ${on.id} at`);
+        expect(RegionElements.views(region, more).at(-1)).toContainEqual({ id: e.id, room: e.id, cell: e.cell,
+          afar: 'a ring of stone' });
+        folds++;
+      }
+      told += [...RegionElements.stories(region, all, more).keys()].filter(id => id.endsWith('_shepherd')).length;
+    }
+    expect([folds > 5, told > 3]).toEqual([true, true]);
+  });
+  it('move nothing of one another\'s: with any one taken out, the rest stand and are told and seen as they were', () => {
+    for (const root of Lakes.roots) {
+      const without = Lakes.unrooted(root);
+      expect(without.roots().map(r => r.kind)).toEqual(Lakes.roots.filter(r => r !== root));
+      for (const s of Lakes.seeds) {
+        const region = Lakes.region(s);
+        expect([s, Lakes.whole(region, root)]).toEqual([s, Lakes.whole(region, root, without)]);
+      }
+    }
   });
 });

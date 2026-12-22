@@ -40,8 +40,8 @@ export class RegionElements {
   static readonly file = 'data/generation/wild/chains.kyrt';
   static get template(): ElementTemplate { return this.made ??= this.read(text); }
   // The file's text read, or another's in its place (a chain, a kind, an option or a story added).
-  static read(written: string): ElementTemplate {
-    return ElementTemplate.read(written, { file: this.file, grounds: ['lake', 'river', ...Object.keys(Zones.kinds)],
+  static read(written: string, file = this.file): ElementTemplate {
+    return ElementTemplate.read(written, { file, grounds: ['lake', 'river', ...Object.keys(Zones.kinds)],
       holes: { x: 'number', y: 'number', within: 'id' }, person: { name: 'text', folk: 'word', he: 'word' },
       stages: picayunes.stages as Stages });
   }
@@ -122,8 +122,8 @@ export class RegionElements {
     return option && { ...at, option, values: { ...at.values, [at.kind]: at.id, e: at.id } };
   }
   // The story each of a country's elements has, by the element's id: whether it has one by its own draw, and which by a
-  // deal, none twice in a country. At most as many as may be (most), each chain's after those of the chains written
-  // before it, so that a chain added takes none of theirs.
+  // deal, none of its rows twice in a country. At most as many as may be (most), each chain's after those of the chains
+  // written before it, so that a chain added takes none of theirs.
   static stories(region: Region, elements = this.of(region), by = this.template): Map<string, ElementStory> {
     const key = `${RegionKey.of(region)}:picayune`, out = new Map<string, ElementStory>();
     for (const { kind: root } of by.roots()) {
@@ -154,8 +154,9 @@ export class RegionElements {
   static places(region: Region): { id: string; cell: number; sign?: string }[] {
     return this.of(region).flatMap(e => e.option.sign ? [{ id: e.id, cell: e.cell, sign: e.option.sign }] : []);
   }
-  static lines(region: Region): string[] {
-    const elements = this.of(region), stories = this.stories(region, elements), people = this.people(region, elements);
+  static lines(region: Region, by = this.template): string[] {
+    const elements = this.of(region, by), stories = this.stories(region, elements, by);
+    const people = this.people(region, elements);
     return elements.flatMap(e => {
       const values = { ...e.values, ...people.get(e.id) };
       const declares = [...e.option.declares, ...stories.get(e.id)?.declares ?? []];
