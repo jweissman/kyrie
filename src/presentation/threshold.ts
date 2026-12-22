@@ -1,7 +1,7 @@
 import type { CampaignView } from '../campaign-view';
 import type { Screen } from './screen-types';
 import { type Entity, EntityIndex, Spatial, ItemNames } from 'kyr-lang';
-import { AimAdvances } from './aim-advances';
+import { Undertakings } from './undertakings';
 import { Means, type Lead } from './means';
 import { CompanyRecall } from './company-recall';
 
@@ -55,7 +55,8 @@ export class Threshold {
   // toward the ring-room above, and was said nowhere; the lead there is whoever sells what opens it, AimMeans).
   private static into(campaign: CampaignView, to: string): boolean {
     const byId = EntityIndex.of(campaign.module.entities).byId, site = this.site(byId, to);
-    return !!site && AimAdvances.ahead(campaign).some(p => this.site(byId, p) === site);
+    const { searched, reached } = Undertakings.waits(campaign);
+    return !!site && [...searched, ...reached].some(p => this.site(byId, p) === site);
   }
   private static site(byId: Map<string, Entity>, id: string): string | undefined {
     return Spatial.ancestry(byId, id).find(e => e.space?.kind === 'site')?.id;

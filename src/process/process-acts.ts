@@ -1,0 +1,71 @@
+import { type Call, type Module, type Operator, type World, ModuleLine, ModuleWriter } from 'kyr-lang';
+import { ProcessMemo } from './process-memo';
+import { ProcessNeeds } from './process-needs';
+
+// Which acts bring about what a process waits on: by their schemas (any act of the kind could), and one as offered.
+export class ProcessActs {
+  // The schemas whose changes, or what their resolution makes so (brings), touch a relation it waits on; and, short of
+  // coin, selling and what puts coin in the purse (OR-5412: what the attention grounds for an aim, not every act).
+  // Found for each set of what is waited on (and whether short of coin), for each module: worked out as first asked,
+  // over every schema, and nothing else kept (an index of every schema's changes had been a turn's heap more).
+  static schemas(module: Module, calls: readonly Call[], coin: boolean): ReadonlySet<string> {
+    if (!calls.length && !coin) { return new Set(); }
+    const key = `acts|${coin}|${calls.map(c => `${c.name}(${c.args.join(',')})`).sort().join(' ')}`;
+    return ProcessMemo.of(module, key, () => this.finding(module, calls, coin, key));
+  }
+  private static finding(module: Module, calls: readonly Call[], coin: boolean, key: string): ReadonlySet<string> {
+    // Found for a module this one was joined from, with the acts the join appended (ModuleLine; OR-4881: the first
+    // telling leg after a join had gone through every act of the world again for it).
+    const near = ModuleLine.nearest(module, m => ProcessMemo.had<ReadonlySet<string>>(m, key));
+    const added = near && ModuleLine.added(near.from.actions, module.actions);
+    return new Set([...near && added ? near.was : [],
+      ...(near && added ? added : module.actions).filter(a => this.could(a, calls) || (coin && (/^sell/.test(a.id)
+        || (a.success ?? []).some(c => c.kind === 'increase' && c.call?.name === 'quantity')))).map(a => a.id)]);
+  }
+  // Whether an act of this schema could bring about one of these, as match has it of what it brings: a call of the
+  // same relation whose every argument is one of its parameters (bound to anything) or meets.
+  private static could(schema: Operator, calls: readonly Call[]): boolean {
+    const params = new Set((schema.parameters ?? []).map(p => p.name));
+    return this.brings(schema).some(c => calls.some(x => x.name === c.call.name
+      && ProcessNeeds.meets({ ...c.call, args: c.call.args.map(a => params.has(a) ? '?' : a) }, x)));
+  }
+  // Whether an act as offered brings about one of these. Matched call by call, not by a relation's name: knows(party,
+  // told) is made so by being told what is out in the country round, not by everything that teaches the company
+  // anything (a bed at the inn, its talk overheard, had been drawn as the debt's); a rule's own unknowns (?i) stand
+  // for anything. Not what the world holds already (more herbs for a mother keeping feverwort, led as the aim's: round
+  // 7, L 25): an assert advances what does not hold yet, a retract what does (the letter given to the priest is the
+  // brothers' expecting no longer, and the filter on what holds had lost the order's thread at the shrine: the owner,
+  // 12 November).
+  static advance(world: World, calls: readonly Call[], action: Operator): boolean {
+    return this.brings(action).some(c => calls.some(x => this.match(c, x)
+      && this.held(world, x) === (c.kind === 'retract')));
+  }
+  // A thing taken is what is waited on only where the process names that thing: an aim that reads whatever is carried
+  // (the debt, worth selling or not) was advanced by every flower gathered on a green.
+  // Nor is what is waited on through a rule's pattern of unknowns alone (inside(?x, ?y), read by the debt's
+  // worthSelling): every flower gathered had matched it.
+  private static match(c: { call: Call; thing?: string }, x: Call): boolean {
+    if (!x.args.some(a => !a.startsWith('?'))) { return false; }
+    return c.thing ? x.name === c.call.name && x.args.at(-1) === c.thing : ProcessNeeds.meets(c.call, x);
+  }
+  // What an act brings about: its own changes, and what its resolution makes so. A thing taken is carried, which its
+  // changes do not say (they take it from where it lay): the dead man's box, found, had not been led as the aim's next
+  // step, and the gold went on into the cave and was lost there (the owner's player report, 12 November).
+  private static brings(action: Operator): { kind: string; call: Call; thing?: string }[] {
+    const made = (action.success ?? []).flatMap(c => c.call ? [{ kind: c.kind, call: c.call }] : []);
+    // Grounded, the resolution names the thing itself.
+    const find = action.resolve?.name === 'acquire' ? action.resolve.args[0] : undefined;
+    // A fight won leaves the foe unable, and dead: the rats the corn-store job waits on (`Rule … when not
+    // able(rats)`), fought in front of the company, had not been the aim's, and the gold went back out to the empty
+    // cellar the aim's words name (M21's playability list, PL-11).
+    const foe = action.resolve?.name === 'combat' ? action.resolve.args[0] : undefined;
+    return [...made, ...find ? [{ kind: 'assert', thing: find,
+      call: ModuleWriter.call('carries', action.actor ?? action.bindings?.actor ?? '?a', find) }] : [],
+    ...foe ? [{ kind: 'retract', call: ModuleWriter.call('able', foe) }, { kind: 'assert', call: ModuleWriter.call('dead', foe) }]
+      : []];
+  }
+  // Whether the world holds a call, an unknown of it standing for anything.
+  static held(world: World, c: Call): boolean {
+    return world.relates(c.name) && world.related(c.name).some(r => ProcessNeeds.meets(r, c));
+  }
+}

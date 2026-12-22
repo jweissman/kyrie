@@ -10,10 +10,10 @@ import { Waits } from './waits';
 import { CompanyRecall } from './company-recall';
 import { Knowing } from './knowing';
 import { Undertakings } from './undertakings';
-import { Stakes } from './stakes';
 import type { FrameRows } from './player-frame';
 import type { Screen } from './screen-types';
 import { AimLeading } from './aim-lead';
+import { Processes } from '../process';
 
 // What the aim followed waits on lies in a site the company has come to and found shut to it: every way in it knows
 // asks for something it has not got (a climb, without climbing or a rope; a portcullis to heave, without the brawn),
@@ -25,12 +25,12 @@ import { AimLeading } from './aim-lead';
 // in a town it has been in (CompanyRecall.shop, OR-881: Streamvillage's iron spikes, its shop passed by and not
 // entered, for Cloudtower's broken stair a hex off, OR-8980); and not while a way it knows and can take goes on in.
 export class AimMeans {
-  static lead(campaign: CampaignView, def: Objective, named: Set<string>): AimLead | undefined {
+  static lead(campaign: CampaignView, def: Objective, named: ReadonlySet<string>): AimLead | undefined {
     const seller = this.sources(campaign, def, named)[0]?.seller;
     return seller ? { aim: def.id, source: 'means', next: [seller] } : undefined;
   }
   // The kinds of thing that seller sells that would open the way: what is bought of them for it (Glance's kit).
-  static kinds(campaign: CampaignView, def: Objective, named: Set<string>): Set<string> {
+  static kinds(campaign: CampaignView, def: Objective, named: ReadonlySet<string>): Set<string> {
     const from = this.sources(campaign, def, named), seller = from[0]?.seller;
     return new Set(from.filter(s => s.seller === seller).map(s => s.kind));
   }
@@ -41,13 +41,13 @@ export class AimMeans {
     { kit?: Set<string> } {
     const def = Undertakings.followed(campaign);
     if (!def || AimLeading.at(campaign, screen)?.source !== 'means') { return {}; }
-    const kinds = this.kinds(campaign, def, Stakes.named(campaign, def));
+    const kinds = this.kinds(campaign, def, Processes.of(campaign, def).about);
     const kit = new Set(rows.filter(r => (r.action.schema ?? r.action.id) === 'buy_item'
       && kinds.has(Knowing.kind(campaign, args.get(r.choice.id)?.[0] ?? '') ?? '')).map(r => r.choice.id));
     return kit.size ? { kit } : {};
   }
   // Each seller and kind that would open a way in, the nearest seller first.
-  private static sources(campaign: CampaignView, def: Objective, named: Set<string>): Lead['from'] {
+  private static sources(campaign: CampaignView, def: Objective, named: ReadonlySet<string>): Lead['from'] {
     const byId = EntityIndex.of(campaign.module.entities).byId, actor = campaign.playerActor ?? 'party';
     const been = VisitedPlaces.of(campaign, actor), graph = KnownWays.graph(campaign);
     // The places of the site the aim names that the company has stood in, and the site.
@@ -69,7 +69,7 @@ export class AimMeans {
   // The aim's place shut to the company (Shut) and a thing it wants to be had in the world: whoever tells where it is,
   // or the thing where it lies, is the step (OR-172: Orla Pennick, who knows where the old press key hangs, once the
   // cellar's rats are seen to; the need had named only a crowbar's seller).
-  static unshut(campaign: CampaignView, stand: Stand, def: Objective, named: Set<string>): AimLead | undefined {
+  static unshut(campaign: CampaignView, stand: Stand, def: Objective, named: ReadonlySet<string>): AimLead | undefined {
     // Where the company knows what it names to be (OR-881).
     for (const id of named) {
       const place = CompanyRecall.where(campaign, id), here = stand.here;
@@ -87,7 +87,7 @@ export class AimMeans {
   }
   // The acts here that open the aim's shut place (see unshut): the telling of where the thing is, and what that
   // waits on, a step or two back (Waits.acts), as the rows offer them.
-  static opening(campaign: CampaignView, here: string, def: Objective, named: Set<string>): Set<string> {
+  static opening(campaign: CampaignView, here: string, def: Objective, named: ReadonlySet<string>): Set<string> {
     if (!Shut.told(campaign)) { return new Set(); }
     for (const id of named) {
       const place = CompanyRecall.where(campaign, id);

@@ -17,11 +17,11 @@ import { Guarded } from '../src/presentation/guarded';
 import { AimContinuity } from '../src/presentation/aim-continuity';
 import { EntityIndex, Spatial, type Objective } from 'kyr-lang';
 import { KnownWays } from '../src/presentation/known-ways';
-import { Stakes } from '../src/presentation/stakes';
 import { Itineraries } from '../src/presentation/itinerary';
 import type { PlaySession } from '../src/session/play-session';
 import { Pursuit } from '../src/session/pursuit';
 import { Played } from '../test/support/played';
+import { Processes } from '../src/process';
 
 interface Step { step: number; command: string; place: string; minute: number; fight: boolean; taken: string[];
   done: string[]; under: boolean }
@@ -147,7 +147,7 @@ export class FirstQuarter {
     return aims.map(o => ({ o, m: this.far(s, o) })).sort((a, b) => a.m - b.m)[0]!.o;
   }
   static far(s: PlaySession, o: Objective): number {
-    const c = s.campaign, here = c.world.one('at', c.playerActor ?? 'party'), t = Stakes.target(c, o);
+    const c = s.campaign, here = c.world.one('at', c.playerActor ?? 'party'), t = Processes.of(c, o).target;
     const to = t.routeTo ?? t.actionAt ?? (t.subject && c.world.one('at', t.subject));
     return !to ? Infinity : to === here ? 0 : Itineraries.plan(c, to)?.minutes ?? Infinity;
   }

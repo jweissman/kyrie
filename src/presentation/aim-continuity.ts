@@ -8,7 +8,6 @@ import { EntityIndex, Spatial, type Entity } from 'kyr-lang';
 import { SiteOutsides } from './site-outsides';
 import { Itineraries } from './itinerary';
 import { Undertakings } from './undertakings';
-import { Stakes } from './stakes';
 import { CompanyLight } from './company-light';
 import { AimLeading, type AimLead } from './aim-lead'; import { AimAside } from './aim-aside'; import type { Promoted } from './glance-types';
 import { KnownWays } from './known-ways';
@@ -29,11 +28,12 @@ import { AimWaits } from './aim-waits';
 import { AimKindle } from './aim-kindle';
 import { HeldActs } from './held-acts';
 import type { AimStand } from './aim-stand';
+import { Processes } from '../process';
 
 // How the aim followed goes on from here (the owner's trust contracts, 18 November, B: "Gold must not vanish silently
 // because the route planner and local opportunity projection interpret an objective differently"). Gold had been an
 // act's reasons (what the aim names, as the route planner reads it) and the lead (AimLeading, the resolved
-// objective-target) said the step apart; where they parted (inside a site the aim names whole, at a bar nothing here
+// ProcessView.target) said the step apart; where they parted (inside a site the aim names whole, at a bar nothing here
 // opens, where a search found nothing) the lead named a step and nothing was gold. Now the lead decides, and one of
 // four is always so, said with the glance (Glance.continuance):
 //   step:     an act of the four is the step, gold (Promotion.continued);
@@ -495,8 +495,8 @@ export class AimContinuity {
   // And where one the aim names stands (the rats of a job to clear them, back in their runs: test/small/idle-aim).
   private static sought(campaign: CampaignView, screen: Screen, to: string, aim: string): boolean {
     const named = campaign.module.objectives?.find(o => o.id === aim)?.toward ?? [];
-    const there = new Set([...AimAdvances.sought(campaign), ...AimAdvances.taughtAt(campaign),
-      ...AimAdvances.unreached(campaign),
+    const there = new Set([...Undertakings.waits(campaign).searched, ...AimAdvances.taughtAt(campaign),
+      ...Undertakings.waits(campaign).reached,
       ...named.flatMap(id => CompanyRecall.whereabouts(campaign, screen, id) ?? [])]);
     return there.has(to) || (there.size > 0
       && KnownWays.first(campaign, screen.place.id, id => there.has(id), { able: true }) === to);
@@ -522,7 +522,7 @@ export class AimContinuity {
     // At the place the aim names, what its words are about is the step too: the pawl the aim is to bring up out of the
     // gate-well, found there, is taken for it (cold play 5, CL-33: "Collect the sea-gate's pawl" unmarked, the
     // frontier saying nothing here bore on the aim).
-    const about = lead.source === 'here' && def ? [...Stakes.read(campaign, def)].filter(id => !byId.get(id)?.space) : [];
+    const about = lead.source === 'here' && def ? Processes.of(campaign, def).words.participants : [];
     // Where what it waits on lies here to be found, the search of here acts on it (the drain's letters).
     const search = AimLeading.lies(campaign, AimLeading.stand(campaign, screen));
     // Whoever sells what opens the aim's way (the means), where the company knows they keep shop, never seen there yet

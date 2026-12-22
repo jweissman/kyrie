@@ -1,0 +1,73 @@
+import type { Call, Operator, SemanticKind } from 'kyr-lang';
+import type { CampaignView } from '../campaign-view';
+
+// What a process is read of: the campaign's world, its module and installations, who plays, and its record.
+export type ProcessSource = Pick<CampaignView, 'world' | 'module' | 'installations' | 'playerActor' | 'history'>;
+// What it is by the declaration that made it (a Promise, a Situation); an aim declared as itself, an undertaking.
+export type ProcessKind = SemanticKind | 'undertaking';
+// Those named, apart: whoever and whatever it is about, and the places, each in its author's order.
+export interface ProcessNames { readonly participants: readonly string[]; readonly places: readonly string[] }
+// What it is pursued toward, resolved once for everything that shows it (the quest-intent and travel-contract review,
+// 9 November: the journal, the map, the ways lit, the likenesses and the topics had each worked out the aim's meaning
+// anew, from its words and its condition, and did not agree):
+//   subject  whom or what it concerns, drawn as the aim's where it is seen (the innkeeper to ask; Garret);
+//   actionAt where what it asks is done (the cellar, not the corn-store over it);
+//   routeTo  where a way or a journey toward it leads; actionAt unless said otherwise.
+// Its author says it (Objective … toward keeper "…"); one that does not is read from what its words name less what
+// they name only as an address, said to be a reading (legacy), and ambiguous where it names places neither of which
+// holds the other. A target is never itself knowledge: where any of it is shown is the player's to decide by what the
+// company knows.
+export interface ProcessTarget {
+  subject?: string; actionAt?: string; routeTo?: string;
+  source: 'authored' | 'legacy'; ambiguous?: true;
+}
+// The first day a rule ends it by, and the most coin any that does so asks for.
+export interface ProcessDue { readonly watch: number; readonly coin?: number }
+// A place where a fact it waits on is to be seen only once a thing is as it is not, and what the changes that would
+// make it so want, which the company has not got.
+export interface ProcessBar { readonly at: string; readonly thing: string; readonly needs: readonly string[] }
+// What it waits on, as the world stands.
+export interface ProcessWaits {
+  // The facts, its own and those a rule or an act away that would bring one about; never where anyone is, nor what is
+  // in the purse, which every way and every torch changes.
+  readonly calls: readonly Call[];
+  // Of those, what is to be known and the company does not know yet.
+  readonly facts: readonly string[];
+  // Where something it waits on lies hidden, to be searched for; where one of its facts is to be seen, heard or read;
+  // and where the company is to have been and has not.
+  readonly searched: readonly string[]; readonly learned: readonly string[]; readonly reached: readonly string[];
+  // What bars one of its facts from being seen; and who would teach one that is so barred everywhere it is seen.
+  readonly barred: readonly ProcessBar[]; readonly teachers: readonly string[];
+  // Whether it is short of coin, now or by the day it ends on; and that day, where only a day ends it.
+  readonly coin: boolean; readonly due?: ProcessDue;
+}
+// Something open in a situation it is part of: the situation's record, the incident and its words, whether it is of
+// the situation's core, and who or what it is of.
+export interface ProcessIncident {
+  readonly record: string; readonly id: string; readonly said: string; readonly core: boolean;
+  readonly of: readonly string[];
+}
+// A command that bore on it (the record's lineage: CommandLineage): the incidents of its situations it served and
+// resolved, and each phase it moved.
+export interface ProcessEntry {
+  readonly command: string; readonly elapsed: number; readonly served: readonly string[];
+  readonly resolved: readonly string[]; readonly moved: readonly { readonly from: string; readonly to: string }[];
+}
+// A process as it stands: a value of one world, worked out as it is asked for. Truth, never knowledge: what of it the
+// company has seen or been told, and whether any of it is shown, is the player's to say.
+export interface ProcessView {
+  readonly id: string; readonly kind: ProcessKind;
+  // The phase its declaration says it is in, by its authored id; an undertaking's own, open while its condition holds.
+  readonly phase: string;
+  // What it is about, whoever, whatever and wherever, at its most particular; the same apart; and all its words name.
+  readonly about: ReadonlySet<string>;
+  readonly participants: readonly string[]; readonly places: readonly string[]; readonly words: ProcessNames;
+  readonly target: ProcessTarget;
+  readonly waitsOn: ProcessWaits;
+  // The acts, by their schemas' ids, any of which could bring about what it waits on; and whether one of them, as it
+  // is offered, would.
+  readonly advancesBy: ReadonlySet<string>; advancedBy(action: Operator): boolean;
+  // What is open in the situations of the story it was written in (a situation's own, for a situation).
+  readonly openIncidents: readonly ProcessIncident[];
+  readonly history: readonly ProcessEntry[];
+}

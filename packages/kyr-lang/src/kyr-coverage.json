@@ -113,7 +113,7 @@
     "when": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-objectives.ts", "src/campaign/module-namespace.ts", "src/campaign/venturing-surveys.ts"]},
     "text": {"tier": "projection", "by": ["src/campaign/module-namespace.ts", "src/campaign/venturing-surveys.ts"]},
     "toward": {"tier": "host-only", "by": ["src/campaign/module-namespace.ts", "src/campaign/venturing-surveys.ts"]},
-    "route": {"tier": "host-only", "by": ["src/campaign/module-namespace.ts", "src/presentation/objective-target.ts"]}
+    "route": {"tier": "host-only", "by": ["src/campaign/module-namespace.ts", "src/process/process-names.ts"]}
   },
   "Person": {
     "role": {"tier": "host-only", "by": ["src/campaign/cast.ts", "src/campaign/module-assembly.ts"]},

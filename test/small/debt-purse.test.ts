@@ -7,7 +7,7 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // A debt is not advanced by whatever some rule pays a coin for (M21's playability list, PL-21): at the Stormy Horn
 // the debt's gold had gone to "Ask Osmund Pyle to come with you", the old man with a bad hip, because a rule pays a
 // coin for bringing anyone home, and every rule touching the purse had made its condition the debt's. The purse is
-// waited on by selling (AimAdvances.short), never by every reward. An inn, an old man who would be walked home, a road.
+// waited on by selling (ProcessWaits.coin), never by every reward. An inn, an old man who would be walked home, a road.
 const inn = `
   Place vale "the vale" is settlement.
   Place inn "the taproom" is room within vale at 0, 0 indoors.

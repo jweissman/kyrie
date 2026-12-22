@@ -1,8 +1,8 @@
 import type { Campaign } from '../campaign/campaign';
 import type { Screen } from '../presentation/screen-types';
 import { Undertakings } from '../presentation/undertakings';
-import { Stakes } from '../presentation/stakes';
 import { EntityIndex, Spatial } from 'kyr-lang';
+import { Processes } from '../process';
 
 // Whether the company stands in, or at the door of, the site its followed aim is about: what the aim names, or where
 // it is pursued, lies in that site. There, with no gold, the site's rooms not yet seen are what serves the aim, and a
@@ -15,8 +15,8 @@ export class RunnerAmid {
     // Where the company stands and the places a step off, each with all it lies within.
     const near = new Set([screen.place.id, ...screen.exits.map(e => e.destination.id)]
       .flatMap(id => Spatial.ancestry(byId, id).map(e => e.id)));
-    const t = Stakes.target(campaign, def);
-    const named = [...Stakes.named(campaign, def), ...t.actionAt ? [t.actionAt] : []];
+    const t = Processes.of(campaign, def).target;
+    const named = [...Processes.of(campaign, def).about, ...t.actionAt ? [t.actionAt] : []];
     // The site what it names lies in, or, out of any site (a work standing alone in the wild, Mistlake), the place it
     // is at itself.
     return named.some(id => {

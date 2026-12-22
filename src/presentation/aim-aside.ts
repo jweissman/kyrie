@@ -17,11 +17,11 @@ import { Undertakings } from './undertakings';
 import { CompanyRecall } from './company-recall';
 import { AimWaits } from './aim-waits';
 import { CompanySenses } from './company-senses';
-import { Stakes } from './stakes';
 import { VisitedPlaces } from './visited-places';
 import { Itineraries } from './itinerary';
 import { AimDemand } from './aim-demand';
 import { AimStand, type Standing } from './aim-stand';
+import { Processes } from '../process';
 
 // An aim set aside, from anywhere, while its way is barred by a keeper the company has met there and reckons beyond
 // it, and no help is to be had (the coordinator's call, 24 November, on OR-411 with OR-412): its ways lead no more,
@@ -42,7 +42,7 @@ export class AimAside {
     // The site the aim goes into, or whose outside it goes to (Windtower's door, the way into its guard-floor); or
     // that it names, from further off (OR-417: from Brockminster the son had been led out toward Windtower again, its
     // lookouts beyond him, and back, round and round).
-    const names = Undertakings.names(campaign, o), sites = new Set<string>(), rooms = new Set<string>();
+    const names = Processes.of(campaign, o).about, sites = new Set<string>(), rooms = new Set<string>();
     // Where the company knows them to be, never where they stand unseen (OR-881).
     for (const id of [next, ...names]) {
       const to = CompanyRecall.where(campaign, id);
@@ -90,7 +90,7 @@ export class AimAside {
   // gate-well under Gatesend's gatehouse beyond Ilse at 4 hp, and the sea-gate's aim had led back to the gatehouse from
   // the weir, the gate-yard and the sea-bank, round four times). Never a keeper the aim is itself about, whose fight is
   // the aim's own (the old buck rat of the nest the rats' job sends the company to clear: Outmatched, Threshold).
-  private static room(campaign: CampaignView, rooms: Set<string>, names: Set<string>):
+  private static room(campaign: CampaignView, rooms: Set<string>, names: ReadonlySet<string>):
     { said: string; room: string } | undefined {
     const byId = EntityIndex.of(campaign.module.entities).byId;
     for (const room of rooms) {
@@ -130,7 +130,7 @@ export class AimAside {
   private static within(campaign: CampaignView, stand: Stand, lead: AimLead): boolean {
     const site = SiteOutsides.siteOf(EntityIndex.of(campaign.module.entities).byId, stand.here);
     const def = Undertakings.followed(campaign);
-    return lead.source === 'here' && !!site && !!def && Undertakings.names(campaign, def).has(site);
+    return lead.source === 'here' && !!site && !!def && Processes.of(campaign, def).about.has(site);
   }
   // Nothing here known to hold what the aim waits on, said by the site here or a way on goes into; or, the way on held
   // by dwellers the company reckons could end it, that (OR-10378: at the back-stone, the bone hounds at the stair's
@@ -177,7 +177,7 @@ export class AimAside {
     { room: string; keeper: string; step: boolean } | undefined {
     const byId = EntityIndex.of(campaign.module.entities).byId, here = stand.here, o = Undertakings.followed(campaign);
     const step = new Set(lead.next.map(id => CompanyRecall.where(campaign, id) ?? id));
-    const named = new Set([...o ? Undertakings.names(campaign, o) : []]
+    const named = new Set([...o ? Processes.of(campaign, o).about : []]
       .flatMap(id => CompanyRecall.where(campaign, id) ?? []));
     const first = KnownWays.first(campaign, here, id => id !== here && step.has(id), { able: true });
     const near = [...named].filter(id => id !== here && KnownWays.first(campaign, here, x => x === id) === id);
@@ -319,7 +319,7 @@ export class AimAside {
     if (away) { return `Your aim waits for ${CompanySenses.label(campaign, away)}, who is not here now.`; }
     const byId = EntityIndex.of(campaign.module.entities).byId;
     const line = new Set(Spatial.ancestry(byId, here).map(e => e.id));
-    return [...Stakes.named(campaign, def)].some(id => line.has(id)) ? this.idled : undefined;
+    return [...Processes.of(campaign, def).about].some(id => line.has(id)) ? this.idled : undefined;
   }
   private static upper(s: string): string { return s.charAt(0).toUpperCase() + s.slice(1); }
 }

@@ -7,6 +7,7 @@ import { CompanySenses } from './company-senses';
 import { PlayerView, type PlayerSnapshot } from './player-view';
 import { PlayerFrame } from './player-frame';
 import type { Aspect, Ground, Mark, Signal, Source, Why } from './glance-types';
+import { Processes } from '../process';
 
 // What one claim of an indicator stands on (the Atlas epistemology census, 28 November): for each aspect an act is
 // drawn with, the knowledge the company has of it and how it came by it, read of the projection (what it perceives,
@@ -214,9 +215,9 @@ export class GroundRules {
       did: 'memory' };
     return { source: (s && by[s]) ?? 'background' };
   }
-  // An aim the company holds that names someone (by id: Undertakings.names, its toward or its words).
+  // An aim the company holds that names someone (by id: ProcessView.about, its toward or its words).
   static aimFor(at: GroundsAt, who: string): { text: string } | undefined {
-    const o = Undertakings.held(at.campaign).find(x => Undertakings.names(at.campaign, x).has(who));
+    const o = Undertakings.held(at.campaign).find(x => Processes.of(at.campaign, x).about.has(who));
     return o && (at.screen.aims?.find(a => a.id === o.id) ?? { text: o.text });
   }
   static name(at: GroundsAt, who: string): string {

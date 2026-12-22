@@ -1,5 +1,4 @@
 import { ActionSchemas } from '../campaign/action-schemas';
-import { Stakes } from '../presentation/stakes';
 import { PlaySession } from '../session/play-session';
 import { ItemCatalog } from '../item-catalog';
 import { Canon } from '../canon/canon';
@@ -12,6 +11,7 @@ import { CommitmentLint } from './commitment-lint';
 import { LintSource } from './lint-source';
 import { ModuleShadow } from '../campaign/module-shadow';
 import { PlaceShelter } from '../campaign/place-shelter';
+import { Processes } from '../process';
 
 // One campaign's findings, gathered by named checks over its loaded world.
 export class CampaignLint {
@@ -45,7 +45,7 @@ export class CampaignLint {
         : s);
     }
   }
-  // An aim its author gave no target is read from its words (see ObjectiveTarget); where they name places neither of
+  // An aim its author gave no target is read from its words (see ProcessTarget); where they name places neither of
   // which holds the other, the page cannot tell which is meant, and where they name nothing to go to or speak with it
   // can lead nowhere: say it with `toward … by …` (the quest-intent and travel-contract review, 9 November).
   // A warning, so that no recommended campaign ships with one (the obligations audit, 15 November: about 56 aims in
@@ -53,13 +53,13 @@ export class CampaignLint {
   targets() {
     for (const o of this.module.objectives ?? []) {
       if (o.toward?.length) { continue; }
-      const t = Stakes.target(this.session.campaign, o);
+      const t = Processes.of(this.session.campaign, o).target;
       if (t.ambiguous) { this.add('warning', 'target', `${o.id} names more than one place and none holds the others: say which it is toward`); }
       else if (!t.subject && !t.actionAt) { this.add('warning', 'target', `${o.id} names no one and nowhere: say what it is toward`); }
       // Nor only a fact, or someone or something that is nowhere: Follow this leads only to a place, or to whoever and
       // whatever stands in one (The Lull's first aim had named the inn and the stone in words alone, and Sixways had
       // nothing gold: M21's playability list, PL-14).
-      else if (![t.actionAt, t.subject, ...Stakes.named(this.session.campaign, o)]
+      else if (![t.actionAt, t.subject, ...Processes.of(this.session.campaign, o).about]
         .some(id => id !== this.session.campaign.playerActor && id !== 'party' && this.leadable(id))) {
         this.add('warning', 'target', `${o.id} is about ${t.subject ?? t.actionAt}, which is neither somewhere nor`
           + ' someone the page can lead to: say what it is toward');

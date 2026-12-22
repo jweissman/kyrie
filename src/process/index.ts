@@ -1,0 +1,6 @@
+// The runtime's processes as the player reads them (OR-10374; DR-350): the contract, and all of it. What the player's
+// files may import of src/process is this file alone, and what it exports is listed by name in scripts/player-
+// contract.ts (test/small/player-contract): a fact is let in there on purpose, with the player's own working out of
+// it taken away. Who is followed, which row leads, how a thing is worded and what is gold are the player's, never here.
+export { Processes } from './processes';
+export type { ProcessTarget, ProcessView, ProcessWaits } from './process-view';

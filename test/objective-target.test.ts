@@ -4,7 +4,7 @@ import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { ScreenModel } from '../src/ui/screen-model';
-import { Stakes } from '../src/presentation/stakes';
+import { Processes } from '../src/process';
 
 // An aim's target, said by its author and resolved once (the quest-intent and travel-contract review, 9 November): its
 // subject, where what it asks is done, and where a way toward it leads; an aim with none read as before, said to be a
@@ -29,14 +29,14 @@ describe('an aim’s target', () => {
     const s = await PlaySession.start(w.path, 'kahitude', w.source), c = s.campaign;
     const def = (id: string) => c.module.objectives!.find(o => o.id === id)!;
     // The courier's letter: toward whoever it is for, installed as the town's own merchant, gone to by their town.
-    const carry = Stakes.target(c, def('origin__carry'));
+    const carry = Processes.of(c, def('origin__carry')).target;
     expect(carry).toEqual({ subject: 'region__s3_merchant', routeTo: 'region__s3', source: 'authored' });
     // The first town's rats: done in the cellar, gone to by the corn-store over it (toward cellar by store).
-    const rats = Stakes.target(c, def('region__s1_u_rats_job_aim'));
+    const rats = Processes.of(c, def('region__s1_u_rats_job_aim')).target;
     expect([rats.actionAt, rats.routeTo, rats.source]).toEqual(['region__s1_u_cellar', 'region__s1_u_store', 'authored']);
     // One its author gave none is read from its words, and says so.
     const legacy = c.module.objectives!.find(o => !o.toward && /\{/.test(o.text))!;
-    expect(Stakes.target(c, legacy).source).toBe('legacy');
+    expect(Processes.of(c, legacy).target.source).toBe('legacy');
     // The map is given Elmham, where the letter goes, and not the room its addressee keeps.
     const aim = ScreenModel.build(c).aims!.find(a => a.id === 'origin__carry')!;
     expect(aim.places).toContain('region__s3');

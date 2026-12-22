@@ -1,8 +1,6 @@
 import type { CampaignView } from '../campaign-view';
 import { type Entity, type Objective, EntityIndex, Spatial, WorldMemo } from 'kyr-lang';
 import type { Stand, StandWay } from './stand';
-import { Stakes } from './stakes';
-import type { ResolvedTarget } from './objective-target';
 import { AimAdvances } from './aim-advances';
 import { Undertakings } from './undertakings';
 import { CompanyRecall } from './company-recall';
@@ -16,6 +14,7 @@ import { AimWaits } from './aim-waits';
 import { Guarded } from './guarded';
 import { SiteOutsides } from './site-outsides';
 import { VisitedPlaces } from './visited-places';
+import { Processes, type ProcessTarget } from '../process';
 
 // Where the next step of the aim followed was learned (US-07, PD-08): the way its author says it is gone to by, not
 // yet taken (route); what it is toward, not yet come to (toward); at it, where what it waits on is hidden (hidden) or
@@ -58,13 +57,13 @@ export class AimLeading {
   }
   // The way its author says the aim is gone to by, while it is still to be taken (see AimRoute.routed).
   static route(campaign: CampaignView, stand: Stand): AimLead | undefined {
-    const def = Undertakings.followed(campaign), t = def && Stakes.target(campaign, def);
+    const def = Undertakings.followed(campaign), t = def && Processes.of(campaign, def).target;
     return t?.routeTo && t.routeTo !== t.actionAt && !this.there(campaign, stand, t)
       ? { aim: def!.id, source: 'route', next: [t.routeTo] } : undefined;
   }
   // Unkept: the aim's lead from a Stand given (the oracle's, scripts/aim-stand-oracle.ts).
   static lead(campaign: CampaignView, stand: Stand, def: Objective): AimLead {
-    const route = this.route(campaign, stand), named = Stakes.named(campaign, def), aim = def.id;
+    const route = this.route(campaign, stand), named = Processes.of(campaign, def).about, aim = def.id;
     if (route) { return route; }
     const placed = AimPlaced.of(campaign, def);
     if (placed) { return { aim, source: 'placed', next: [placed.place] }; }
@@ -99,7 +98,7 @@ export class AimLeading {
   private static unreached(campaign: CampaignView, stand: Stand, def: Objective): AimLead | undefined {
     if (def.toward?.length) { return undefined; }
     const byId = EntityIndex.of(campaign.module.entities).byId, mine = this.site(byId, stand.here);
-    const next = AimAdvances.unreached(campaign).filter(id => id !== stand.here
+    const next = Undertakings.waits(campaign).reached.filter(id => id !== stand.here
       && (!mine || this.site(byId, id) !== mine));
     return next.length ? { aim: def.id, source: 'toward', next } : undefined;
   }
@@ -120,7 +119,8 @@ export class AimLeading {
   // stones, the landing and the old woods round and round: the debt's second trip down, every place it names already
   // been, read the aim as here at the woods' edge and lit nothing, and the landing led back out): a place it names that
   // the company has been to, with a known way on, where none is still unseen.
-  private static ahead(campaign: CampaignView, stand: Stand, named: Set<string>, aim: string): AimLead | undefined {
+  private static ahead(campaign: CampaignView, stand: Stand, named: ReadonlySet<string>, aim: string):
+    AimLead | undefined {
     const recall = CompanyRecall.of(campaign), here = stand.here;
     const onward = [...named].filter(id => id !== here), unbeen = new Set(onward.filter(id => !recall.been(id)));
     if (unbeen.size && KnownWays.way(campaign, here, id => unbeen.has(id))) { return { aim, source: 'toward', next: [...unbeen] }; }
@@ -205,7 +205,7 @@ export class AimLeading {
   }
   // Inside a site gone into from a place the aim names (Ironkeep's gate-passage, from the room before its gate): on
   // the aim's ground still, never led back out to the mouth (the gold had gone in and straight out again).
-  private static entered(campaign: CampaignView, stand: Stand, named: Set<string>): boolean {
+  private static entered(campaign: CampaignView, stand: Stand, named: ReadonlySet<string>): boolean {
     const byId = EntityIndex.of(campaign.module.entities).byId;
     const site = this.siteOf(byId, stand.here), joins = this.joins(campaign);
     return !!site && [...named].some(n => (joins.get(n) ?? []).some(p => this.siteOf(byId, p) === site));
@@ -216,7 +216,8 @@ export class AimLeading {
   // At the mouth of a site the aim names whole (Ironkeep, "what is in such places could pay it"), or in it, with
   // nothing known inside that it waits on: the rooms not yet been to (the owner's trust contracts, B: the gold had
   // said "Set out for Ironkeep" and gone out at its gate, saying nothing).
-  private static deeper(campaign: CampaignView, stand: Stand, named: Set<string>, aim: string): AimLead | undefined {
+  private static deeper(campaign: CampaignView, stand: Stand, named: ReadonlySet<string>, aim: string):
+    AimLead | undefined {
     // The aim names the site, or its mouth (a1's Ironkeep is named by the room before its gate): the way in is to a
     // room within a site, from a place the aim names.
     const byId = EntityIndex.of(campaign.module.entities).byId, recall = CompanyRecall.of(campaign);
@@ -260,7 +261,8 @@ export class AimLeading {
   // there, barred ways and all, its first room the step (AT-15: from the barrow's cross-chamber, the back-stone seen
   // and the stair down from it, the lead had pointed into a side recess, the first room not visited, and the gold
   // went round between them).
-  private static level(campaign: CampaignView, stand: Stand, named: Set<string>, aim: string): AimLead | undefined {
+  private static level(campaign: CampaignView, stand: Stand, named: ReadonlySet<string>, aim: string):
+    AimLead | undefined {
     const byId = EntityIndex.of(campaign.module.entities).byId, here = stand.here;
     const mine = this.levelOf(byId, here), site = this.siteOf(byId, here);
     const levels = new Set([...named].flatMap(id => {
@@ -287,7 +289,7 @@ export class AimLeading {
   }
   // In the place it is gone to by, at what it is toward (where the company knows it to be: OR-881), or on the way
   // from the one to the other.
-  static there(campaign: CampaignView, stand: Stand, t: ResolvedTarget): boolean {
+  static there(campaign: CampaignView, stand: Stand, t: ProcessTarget): boolean {
     const byId = EntityIndex.of(campaign.module.entities).byId, line = Spatial.ancestry(byId, stand.here);
     const at = t.actionAt ?? (t.subject ? CompanyRecall.where(campaign, t.subject) : undefined);
     return line.some(e => e.id === t.routeTo || e.id === at) || (!!at && this.between(campaign, t.routeTo!, at)
@@ -296,16 +298,17 @@ export class AimLeading {
   // What the aim names, and, for someone or something it names that the company has never seen, the place its words
   // say they are in ("the old writing in {hold}": Stakes.addresses): the company is at the aim there (OR-881). Not a
   // room, where what is not seen standing in it is not there ("the dead under {yard}" are on beyond it).
-  private static addressed(campaign: CampaignView, def: Objective, named: Set<string>): Set<string> {
+  private static addressed(campaign: CampaignView, def: Objective, named: ReadonlySet<string>):
+    ReadonlySet<string> {
     if (![...named].some(id => !CompanyRecall.where(campaign, id))) { return named; }
     const byId = EntityIndex.of(campaign.module.entities).byId;
-    const said = [...Stakes.said(campaign, def)].find(id => byId.get(id)?.space && !named.has(id)
+    const said = Processes.of(campaign, def).words.places.find(id => !named.has(id)
       && byId.get(id)?.space?.kind !== 'room');
     return said ? new Set([...named, said]) : named;
   }
   // Whether the company stands in a place the aim names, or where it knows someone or something it names to be:
   // never where they stand unseen (OR-881).
-  private static among(campaign: CampaignView, stand: Stand, named: Set<string>): boolean {
+  private static among(campaign: CampaignView, stand: Stand, named: ReadonlySet<string>): boolean {
     const byId = EntityIndex.of(campaign.module.entities).byId;
     const places = new Set([...named].flatMap(id => CompanyRecall.where(campaign, id) ?? []));
     return Spatial.ancestry(byId, stand.here).some(e => places.has(e.id));
@@ -315,9 +318,9 @@ export class AimLeading {
   private static within(campaign: CampaignView, stand: Stand, def: Objective): AimLead | undefined {
     const byId = EntityIndex.of(campaign.module.entities).byId, here = stand.here;
     const sites = new Set([here, ...stand.ways.map(e => e.to)].flatMap(id => this.site(byId, id) ?? []));
-    const found = [...AimAdvances.sought(campaign).map(p => ['hidden', p] as const),
+    const found = [...Undertakings.waits(campaign).searched.map(p => ['hidden', p] as const),
       ...AimAdvances.taughtAt(campaign).map(p => ['taught', p] as const),
-      ...AimAdvances.unreached(campaign).map(p => ['beyond', p] as const)]
+      ...Undertakings.waits(campaign).reached.map(p => ['beyond', p] as const)]
       .filter(([, p]) => sites.has(this.site(byId, p) ?? ''));
     // Where it lies here, here is the step (the search of this place), never the next place it lies in: in the drain,
     // its letters unfound, the lead had been the ossuary's, and in the undercroft between them the drain's again (the
@@ -333,7 +336,7 @@ export class AimLeading {
     // door, wanting climbing or a coil of rope): whoever sells what would open it is the step, where the company knows
     // of one (AimMeans.lead), never the ring-room beyond, which nothing here goes on toward (OR-8980: the gold had said
     // nothing bore on the aim at the tower's foot, and wandered).
-    const means = exit?.barred ? AimMeans.lead(campaign, def, Stakes.named(campaign, def)) : undefined;
+    const means = exit?.barred ? AimMeans.lead(campaign, def, Processes.of(campaign, def).about) : undefined;
     return means ?? { aim: def.id, source: near.source, next: [near.p] };
   }
   // The site a place is in; or, under the ground with no site over it, the ground under the place it is within: the
@@ -385,12 +388,12 @@ export class AimLeading {
   // in the town or the woods, though the stair under the fallen stones was known and been down (the owner,
   // 3 December: "the quests both petered out and I'm just wandering around town with nothing to do").
   // Or, where no way it knows comes to the aim's place nor into its site, the first step it was told (told).
-  static mouth(campaign: CampaignView, stand: Stand, named: Set<string>): string | undefined {
+  static mouth(campaign: CampaignView, stand: Stand, named: ReadonlySet<string>): string | undefined {
     const lead = this.of(campaign, stand);
     return this.known(campaign, stand, named)
       ?? (lead?.source === 'toward' ? this.told(campaign, stand.here, lead.next) : undefined);
   }
-  private static known(campaign: CampaignView, stand: Stand, named: Set<string>): string | undefined {
+  private static known(campaign: CampaignView, stand: Stand, named: ReadonlySet<string>): string | undefined {
     const byId = EntityIndex.of(campaign.module.entities).byId, here = stand.here;
     const mine = SiteOutsides.siteOf(byId, here);
     const rooms = new Set([...named].filter(id => byId.get(id)?.space?.kind === 'room'
@@ -409,8 +412,7 @@ export class AimLeading {
   // (CompanySenses.toldAt), else the first place they name, never seen ("Tell the reeve at {town}": Stakes.addresses).
   static lying(campaign: CampaignView, lead: AimLead): string[] {
     const aim = Undertakings.held(campaign).find(o => o.id === lead.aim);
-    const byId = EntityIndex.of(campaign.module.entities).byId;
-    const said = aim && [...Stakes.said(campaign, aim)].find(p => byId.get(p)?.space);
+    const said = aim && Processes.of(campaign, aim).words.places[0];
     return lead.next.map(id => CompanyRecall.where(campaign, id)
       ?? (aim && CompanySenses.toldAt(campaign, aim, id)) ?? said ?? id);
   }

@@ -1,13 +1,13 @@
 import type { CampaignView } from '../campaign-view';
 import type { ExitRow, Screen } from './screen-types';
 import { Undertakings } from './undertakings';
-import { Stakes } from './stakes';
 import { Itineraries } from './itinerary';
 import { EntityIndex, Spatial } from 'kyr-lang';
 import { AimLeading } from './aim-lead';
 import { CompanyRecall } from './company-recall';
 import { VisitedPlaces } from './visited-places';
 import { CompanySenses } from './company-senses';
+import { Processes } from '../process';
 
 // The way an aim is gone to by, where its author says (Objective … toward … by …): part of what it names until the
 // company is past it (see Glance's reading).
@@ -27,7 +27,7 @@ export class AimRoute {
     }
     // The lead's step apart from every place the aim names (what it waits on the company to have been to, or where what
     // furthers it can be done now: AimLeading.lead): that, and none of those it names.
-    const def = Undertakings.followed(campaign), names = def ? Stakes.named(campaign, def) : new Set<string>();
+    const def = Undertakings.followed(campaign), names = def ? Processes.of(campaign, def).about : new Set<string>();
     if (lead?.source === 'toward' && !lead.next.some(id => names.has(id))) {
       aimed = new Set([...[...aimed].filter(id => !names.has(id)), ...lead.next]);
     }
@@ -128,7 +128,7 @@ export class AimRoute {
   // way on through a door, and every door off the green had been gold (M21's PL-12). A site's front is another thing:
   // an aim at a hold is gone into by it.
   static onward(campaign: CampaignView, screen: Screen): string[] {
-    const def = Undertakings.followed(campaign), t = def && Stakes.target(campaign, def);
+    const def = Undertakings.followed(campaign), t = def && Processes.of(campaign, def).target;
     if (!t?.routeTo || t.routeTo !== screen.place.id) { return []; }
     const own = t.routeTo === t.actionAt && AimRoute.town(screen);
     return screen.exits.filter(e => !e.visited && (AimRoute.down(e) || (e.transition === 'enter' && !own)))

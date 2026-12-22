@@ -1954,6 +1954,7 @@
     "test/small/press-on.test.ts": 1036,
     "test/small/prestige-classes.test.ts": 1224,
     "test/small/price-typed.test.ts": 1121,
+    "test/small/process-contract.test.ts": 1400,
     "test/small/process-wide.test.ts": 400,
     "test/small/project-health.test.ts": 950,
     "test/small/projection-joined.test.ts": 1973,

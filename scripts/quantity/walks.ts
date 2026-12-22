@@ -18,6 +18,7 @@ import { NoviceCountry } from '../novice-country';
 import { QuantityPlaces, type Grounds } from './places';
 import { QuantityDays, type Lived } from './days';
 import type { CampaignEvent } from '../../src/campaign/campaign';
+import { Processes } from '../../src/process';
 
 // A turn as the Atlas drew it: its rows' colours by tone (the runner's rows, each by the one indicator its aspects
 // make: Indicator), whether none was coloured, and the coloured rows the glance attests nothing for (Attest). A turn in
@@ -121,7 +122,7 @@ export class QuantityWalks {
     const origin = st.s.transcript.drawn?.origin;
     for (const o of held.filter(x => !st.aims.has(x.id))) {
       const own = Stakes.own(o) || (!!origin && o.id.startsWith(`${origin}__`));
-      const anchor = Stakes.target(c, o).subject;
+      const anchor = Processes.of(c, o).target.subject;
       const line = this.come(o.id, own, finished, () => !!events && this.investigated(c, events));
       st.aims.set(o.id, { id: o.id, key: DifferenceCensus.key(o.id), kind: this.kind(o.when), text: o.text,
         travelled: 0, done: false, arrived: false, ...anchor ? { anchor } : {}, ...events ? { line } : {},

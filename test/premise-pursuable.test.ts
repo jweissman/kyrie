@@ -6,9 +6,9 @@ import { Undertakings } from '../src/presentation/undertakings';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Itineraries } from '../src/presentation/itinerary';
 import { Narrator } from '../src/presentation/narrator';
-import { Stakes } from '../src/presentation/stakes';
 import { EntityIndex, Spatial } from 'kyr-lang';
 import { Pursuit } from '../src/session/pursuit';
+import { Processes } from '../src/process';
 
 // Every origin's premise is pursuable from the first page (the blind playtest, 13 November: BP-05). "A dead man's
 // map" named Greyhold, the map drew it, and nothing routed to it. On a1, each origin's own errand: where it sends the
@@ -34,7 +34,7 @@ describe('the first page of each of the eight original origins', () => {
       // wanderer's first trouble), the first aim it is held by.
       const c = s.campaign, held = Undertakings.held(c), aim = held.find(o => Undertakings.errand(c, o)) ?? held[0];
       if (!aim) { out.push(`${origin}: no aim held on the first page`); continue; }
-      const byId = EntityIndex.of(c.module.entities).byId, t = Stakes.target(c, aim);
+      const byId = EntityIndex.of(c.module.entities).byId, t = Processes.of(c, aim).target;
       const named = [...aim.toward ?? [], t.actionAt, t.subject].filter((x): x is string => !!x)
         .map(id => byId.get(id)?.space ? id : c.world.one('at', id) ?? id);
       const reach = new Set(named.flatMap(id => Spatial.ancestry(byId, id).map(e => e.id)));

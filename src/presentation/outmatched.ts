@@ -4,7 +4,6 @@ import { type Call, type Objective, type Predicate, World, EntityIndex, ModuleWr
   ObservationText } from 'kyr-lang';
 import { Undertakings } from './undertakings';
 import type { Screen } from './screen-types';
-import { Stakes } from './stakes';
 import { Companions } from './companions';
 import { DangerSense } from './danger-sense';
 import { CompanyRecall } from './company-recall';
@@ -12,8 +11,8 @@ import { PlayerView } from './player-view';
 import { CharacterSheets } from './character-sheet';
 import { AimLeading } from './aim-lead';
 import { SiteOutsides } from './site-outsides';
-import { SituationCores } from '../campaign/situation-cores';
 import { PlayerRevision } from './player-revision';
+import { Processes } from '../process';
 
 // A fight an aim leads to that is beyond the company, as the company itself reckons it (DangerSense: grave or
 // deadly), for a company going alone (OR-64, the owner, 17 November: "way too easy for a starting mage to die …
@@ -35,7 +34,7 @@ export class Outmatched {
     if (!actor || alone && (read.partyIds.length > 1 || (w.relates('travelsWith') && w.related('travelsWith').length))) {
       return [];
     }
-    const byId = EntityIndex.of(campaign.module.entities).byId, named = [...Stakes.named(campaign, o)];
+    const byId = EntityIndex.of(campaign.module.entities).byId, named = [...Processes.of(campaign, o).about];
     return [...new Set(named.flatMap(id => byId.get(id)?.space ? w.related('at').filter(r => r.args[1] === id)
       .map(r => r.args[0]!) : [id]).filter(id => id !== actor && byId.get(id)?.type === 'group'
       && w.test(ModuleWriter.call('able', id))
@@ -81,7 +80,7 @@ export class Outmatched {
   // take the gear back, the gold had led first to Aled cut loose, the aim shown and the act led at odds; the chain's
   // own aim for him, o_miller, says it when it is his turn).
   static culmination(campaign: CampaignView, o: Objective): string | undefined {
-    const cores = SituationCores.open(campaign, o.id);
+    const cores = Processes.of(campaign, o).openIncidents.filter(i => i.core).flatMap(i => i.of);
     const facing = new Set(cores.length ? this.bands(campaign, o, false) : []);
     return cores.find(id => id !== campaign.playerActor && facing.has(id)
       && !this.settled.has(DangerSense.there(campaign, id)?.danger ?? 'slight'));

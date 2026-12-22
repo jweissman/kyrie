@@ -52,7 +52,7 @@ Four units, each importing only from those beneath it, with the clients over all
 | Unit | Rank | Directories (as `Layers.of` reads them) | May import |
 |---|---|---|---|
 | **lang** | 0 | `packages/kyr-lang/src` | ohm-js and Deem only, nothing of Kyrie |
-| **runtime** | 1 | `src/campaign`, `src/rules`, `src/ports`, `src/kept`, and every file directly in `src/` (`battle.ts`, `creature-store.ts`, `costs.ts`…) | lang |
+| **runtime** | 1 | `src/campaign`, `src/process` (its processes as values, the named contract the player reads: `scripts/player-contract.ts`), `src/rules`, `src/ports`, `src/kept`, and every file directly in `src/` (`battle.ts`, `creature-store.ts`, `costs.ts`…) | lang |
 | **player** | 2 | `src/session`, `src/presentation`, `src/ui`, `src/frame`, `src/narrative`, `src/creation` | lang, runtime |
 | **setting** | 3 | `src/world`, `src/canon`, `src/paintings`, `src/registry`, `data/` | lang, runtime (never the player) |
 | **client** | 4 | `src/cli`, `src/autoplay`, `src/handbook`, `src/composition`, `src/boot`, `src/Kyrie.ts`, `web/` | anything |

@@ -3,7 +3,7 @@ import { Threshold } from './threshold'; import { HeldActs, type Host } from './
 import { LedWords } from './led-words'; import { HeldLead } from './held-lead';
 export type { Host };
 import { type Call, type Entity, type Module, type Objective, type Predicate, Spatial, ModuleWriter, EntityIndex } from 'kyr-lang';
-import { AimAdvances } from './aim-advances'; import { AimLeads } from './aim-leads';
+import { AimLeads } from './aim-leads';
 import { Affordances, type Reading } from './affordances';
 import { Knowing } from './knowing';
 import { Attending } from './attending';
@@ -28,7 +28,7 @@ import { LeadsOn } from './leads-on';
 import type { Arrival, Glance as View, Promoted, Sensed } from './glance-types';
 import { PlayerFrame } from './player-frame'; import { TalkingWith } from './talking-with';
 import type { Told } from './narrator'; import { ArrivalAttention } from './arrival-attention';
-import { AimRepeats } from './aim-repeats'; import { TellingPoints } from './telling-points'; import { GoldSaid } from './gold-said';
+import { AimRepeats } from './aim-repeats'; import { TellingPoints } from './telling-points'; import { GoldSaid } from './gold-said'; import { Processes } from '../process';
 
 // What the narrator hands the glance: the lines it tells of the place now, whether the company has been here before,
 // and what has changed since it was.
@@ -43,7 +43,7 @@ export interface Telling { kept: { id: string; text: string }[]; known: boolean;
 // draws and does not guess; everything else stays where it was, a deliberate look away (Look about, Every way, More).
 export class Glance {
   // What each aim names, a site's every room among them, read once for a module.
-  private static readonly namings = new WeakMap<Module, Map<string, Set<string>>>();
+  private static readonly namings = new WeakMap<Module, Map<string, ReadonlySet<string>>>();
   static of(campaign: CampaignView, screen: Screen, told: Told | undefined, telling: Telling): View {
     const recall = CompanyRecall.of(campaign), here = screen.place.id, asks = ArrivalAttention.asks(campaign);
     const arrival: Arrival = !told ? 'opening' : !told.moved ? 'stay'
@@ -230,7 +230,7 @@ export class Glance {
     const authored = new Set(rows.filter(r => this.changes.includes(r.action.schema ?? '')).map(r => r.choice.id));
     const aim = screen.aims?.find(a => a.followed)?.text, advances = AimLeads.advances(campaign, rows);
     const alternatives = Alternatives.of(rows), seen = [...screen.people, ...screen.things].map(t => t.id);
-    const coin = AimAdvances.wants(campaign), holding = this.holding(campaign, screen, named);
+    const coin = Undertakings.waits(campaign).coin, holding = this.holding(campaign, screen, named);
     return { ...aim ? { aim } : {}, ...advances.size ? { advances } : {}, ...coin ? { coin } : {}, holding, schema,
       ...alternatives.size ? { alternatives } : {}, ...AimMeans.kit(campaign, screen, rows, args),
       args, touches, authored, serves: Undertakings.serving(campaign, rows),
@@ -343,12 +343,12 @@ export class Glance {
   // to the den, and the gold had gone back up to the pit: OR-326).
   private static saidHere(campaign: CampaignView, screen: Screen): string[] {
     const def = Undertakings.followed(campaign), here = screen.place.id;
-    return def && Stakes.said(campaign, def).has(here) ? [here] : [];
+    return def && Processes.of(campaign, def).words.places.includes(here) ? [here] : [];
   }
   private static names(campaign: CampaignView, def: Objective): Set<string> {
     let kept = this.namings.get(campaign.module);
     if (!kept) { kept = new Map(); this.namings.set(campaign.module, kept); }
-    if (!kept.has(def.id)) { kept.set(def.id, Stakes.named(campaign, def)); }
+    if (!kept.has(def.id)) { kept.set(def.id, Processes.of(campaign, def).about); }
     return new Set([...kept.get(def.id)!, ...AimLeads.sellers(campaign, def)]);
   }
   // The way from here toward a place an aim names (the first leg of the known way there), for the first two places the
@@ -440,13 +440,14 @@ export class Glance {
     const told = LeadsOn.told(campaign, screen);
     return { toward, inward, within, ...on.on || told.size ? { on: new Map([...told, ...on.on ?? []]) } : {} };
   }
-  // The first way toward the nearest place where something the aim waits on lies hidden (see AimAdvances.sought), from
+  // The first way toward the nearest place where something the aim waits on lies hidden (ProcessWaits.searched), from
   // anywhere but there, by the ways the world joins: a site's way back out included, which is otherwise never led.
   // Or a place it waits on having been in, by the ways known (a side room of a hold gone into, its well-room still to
   // come to, had led nowhere: PB-16, EX-03).
   private static sought(campaign: CampaignView, screen: Screen): string | undefined {
-    const here = screen.place.id, places = AimAdvances.ahead(campaign).filter(p => p !== here);
-    if (!places.length || AimAdvances.sought(campaign).includes(here)) { return undefined; }
+    const here = screen.place.id, { searched, reached } = Undertakings.waits(campaign);
+    const places = [...searched, ...reached].filter(p => p !== here);
+    if (!places.length || searched.includes(here)) { return undefined; }
     // The nearest by the known ways (KnownWays), its first step by a way open now (the bailey's breach down to the door
     // is barred).
     const open = new Map(screen.exits.filter(e => !e.blocked).map(e => [e.destination.id, e.id]));

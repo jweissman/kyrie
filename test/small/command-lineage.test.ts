@@ -1,5 +1,5 @@
 import { CommandRefused } from '../../src/campaign/command-refused';
-import { SituationCores } from '../../src/campaign/situation-cores';
+import { Processes } from '../../src/process';
 import { RecordBinding } from '../../src/campaign/record-binding';
 import { ModuleParser } from 'kyr-lang';
 import { SavedDeclarations } from '../../src/campaign/saved-declarations';
@@ -49,10 +49,12 @@ describe('a command\'s lineage', () => {
     const resumed = PlaySession.resume(JSON.parse(JSON.stringify(t.session.checkpoint())));
     const c = resumed.campaign, record = c.module.semantic!.find(r => r.name === 'leaving')!;
     for (const phase of record.phases) { phase.said = phase.id === 'dog' ? 'core: a decoy' : 'no label'; }
-    expect(SituationCores.open(c, 'other__aim')).toEqual([]);
-    expect(SituationCores.open(c, 't__aim')).toEqual(['party']);
+    const cores = (aim: string) => Processes.of(c, { id: aim, text: '', when: record.requires[0]! }).openIncidents
+      .filter(i => i.core).flatMap(i => i.of);
+    expect(cores('other__aim')).toEqual([]);
+    expect(cores('t__aim')).toEqual(['party']);
     await Journey.of(resumed, true).play('Lift the latch');
-    expect(SituationCores.open(c, 't__aim')).toEqual([]);
+    expect(cores('t__aim')).toEqual([]);
   });
   it('restores routes, promises, occasions and stagings with each installation’s own names', () => {
     const m = ModuleParser.parse(`Module road "the road" {

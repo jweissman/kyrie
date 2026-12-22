@@ -1,6 +1,6 @@
 import type { CampaignView } from '../campaign-view';
 import type { Screen } from './screen-types';
-import { type Entity, type Objective, type Operator, EntityIndex, Spatial, ObservationText, Chapters, WorldMemo }
+import { type Entity, type Objective, type Operator, EntityIndex, Spatial, ObservationText, Chapters }
   from 'kyr-lang';
 import { AimAdvances } from './aim-advances';
 import { Stakes } from './stakes';
@@ -12,7 +12,7 @@ import { AimParts } from './aim-parts';
 import { CompanyRecall } from './company-recall';
 import { ContestedOpening } from '../campaign/contested-opening';
 import { ContestedLead } from './contested-lead';
-import { KeptParts } from './kept-parts';
+import { Processes, type ProcessWaits } from '../process';
 
 // The aim the player follows (the owner's "a clearer currently selected quest"; Mission 19, journal and intentions):
 // one of the aims the company holds, by its id, kept with the game in its save, and the one every page's "your aim"
@@ -26,18 +26,18 @@ import { KeptParts } from './kept-parts';
 // same story's next part (asking Bask for the key, then going down for the rats): never a rumour that happened to
 // arise as it ended.
 export class Undertakings {
-  // Worked out once for a world and its aims (asked some thirty times a turn on the golden walk, by the screen, the
-  // glance and the talk alike): each asker gets its own list. What it read (each aim's condition) noted again wherever
-  // it is used again (WorldMemo): a journey's part kept by the aims held had read none of them.
-  private static readonly holding = new WorldMemo<readonly Objective[]>();
+  // The aims held (Processes.held), as their authors declared them: each asker gets its own list.
   static held(campaign: CampaignView): Objective[] {
-    const w = campaign.world, of = campaign.module.objectives ?? [];
-    return [...this.holding.of(w, KeptParts.token(of), () => {
-      // In a contested opening only its own aims, its drama (ContestedOpening): the origin's errand waits for the town.
-      const own = ContestedOpening.installed(campaign)?.id;
-      return of.filter(o => (!own || o.id.startsWith(`${own}__`)) && w.test(o.when));
-    })];
+    const held = new Set(Processes.held(campaign).map(p => p.id));
+    return (campaign.module.objectives ?? []).filter(o => held.has(o.id));
   }
+  // What the aim followed waits on; nothing, where none is followed.
+  static waits(campaign: CampaignView): ProcessWaits {
+    const def = this.followed(campaign);
+    return def ? Processes.of(campaign, def).waitsOn : this.none;
+  }
+  private static readonly none: ProcessWaits
+    = { calls: [], facts: [], searched: [], learned: [], reached: [], barred: [], teachers: [], coin: false };
   // The chapter an event opens, none in a contested opening: its drama heads the page, not the origin's errand.
   static chapter(campaign: CampaignView, perceptions: Parameters<typeof Chapters.opened>[1]) {
     return ContestedOpening.holds(campaign) ? undefined : Chapters.opened(campaign.module, perceptions);
@@ -85,8 +85,6 @@ export class Undertakings {
     const within = Spatial.ancestry(byId, destination).map(e => e.id);
     return def && this.places(campaign, def).some(p => within.includes(p)) ? followed.id : undefined;
   }
-  // What an aim names: its places, people and things (Stakes.named).
-  static names(campaign: CampaignView, o: Objective): Set<string> { return Stakes.named(campaign, o); }
   // The aims as the page shows them: the one followed first, then as they bear on where the company stands (see
   // Stakes.here); in words, and by id.
 // The places of the aims held, and of the one followed: what a list of journeys leads with (TP-06: the a1 camp had
@@ -177,7 +175,7 @@ export class Undertakings {
     if (!acts.some(a => a.why === 'held')) { return acts; }
     const byId = EntityIndex.of(campaign.module.entities).byId, w = campaign.world;
     const places = this.held(campaign).filter(o => o.id !== this.followed(campaign)?.id)
-      .map(o => ({ id: o.id, at: new Set([...this.places(campaign, o), ...Stakes.named(campaign, o),
+      .map(o => ({ id: o.id, at: new Set([...this.places(campaign, o), ...Processes.of(campaign, o).about,
         ...Stakes.addresses(campaign, o, id => CompanyRecall.whereabouts(campaign, screen, id))]) }));
     return acts.map(a => {
       if (a.why !== 'held') { return a; }
@@ -195,7 +193,7 @@ export class Undertakings {
     const w = campaign.world, followed = this.followed(campaign)?.id;
     const aims = this.held(campaign).filter(o => o.id !== followed);
     if (!aims.length) { return new Set(); }
-    const waited = new Set(aims.flatMap(o => AimAdvances.waits(campaign.module, o))
+    const waited = new Set(aims.flatMap(o => Processes.of(campaign, o).waitsOn.calls)
       .filter(c => c.name === 'knows').map(c => c.args.at(-1)!));
     const places = new Set(aims.flatMap(o => this.places(campaign, o)));
     const leading = new Set(w.relates('leadsTo') ? w.related('leadsTo').filter(l => places.has(l.args[1]!))
@@ -213,7 +211,7 @@ export class Undertakings {
   // (the owner, 4 November).
   private static places(campaign: CampaignView, o: Objective): string[] {
     const byId = EntityIndex.of(campaign.module.entities).byId, w = campaign.world;
-    const named = [...Stakes.named(campaign, o)].filter(id => byId.get(id)?.space);
+    const { places: named, target, words } = Processes.of(campaign, o);
     // A site's outside: a place outside the site a way joins to one of its rooms.
     const inside = new Map(named.flatMap(id => { const s = this.site(byId, id); return s ? [[id, s] as const] : []; }));
     const joined = SiteOutsides.joins(w, byId).flatMap(([a, b]) => inside.has(a) ? [b] : []);
@@ -224,14 +222,12 @@ export class Undertakings {
     // Toward someone its author names, the town or site the company knows them to be in (Naillil at Elmham, where it
     // last saw her): not the room, which the map has no business knowing before the company does, nor a town it has
     // not seen them in (OR-881).
-    const target = Stakes.target(campaign, o);
     const at = target.subject ? CompanyRecall.where(campaign, target.subject) : undefined;
     const addressed = at ? Spatial.ancestry(byId, at).slice(1)
       .filter(e => ['settlement', 'site'].includes(e.space?.kind ?? '')).map(e => e.id) : [];
     // And the places its words say, which the company has been told ("the child at the market-place").
-    const told = [...Stakes.said(campaign, o)].filter(id => byId.get(id)?.space);
     const all = [...new Set([...target.routeTo ? [target.routeTo] : [], ...named, ...joined, ...around, ...sought,
-      ...addressed, ...told])];
+      ...addressed, ...words.places])];
     // A contested opening's aim lies in its own rooms, never the town they stand within: the town's ways had taken
     // the oubliette's gold out by the yard, past the rats and the captain.
     const own = /^(\w+?)__/.exec(o.id)?.[1], opening = own && ContestedOpening.installed(campaign)?.id === own;
@@ -245,7 +241,7 @@ export class Undertakings {
     const w = campaign.world, byId = EntityIndex.of(campaign.module.entities).byId;
     if (!w.relates('pronouns')) { return []; }
     const placed = new Set(AimWords.strangers(w, o));
-    return [...Stakes.named(campaign, o)].filter(id => byId.get(id)?.type === 'group' && id !== campaign.playerActor
+    return Processes.of(campaign, o).participants.filter(id => byId.get(id)?.type === 'group' && id !== campaign.playerActor
       && !!w.one('pronouns', id) && !placed.has(id)).map(id => ObservationText.label(w, id));
   }
   private static site(byId: Map<string, Entity>, id: string): string | undefined {

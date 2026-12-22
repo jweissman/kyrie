@@ -12,6 +12,19 @@ describe('the player\'s imports of the campaign', () => {
     const now = PlayerContract.count(), kept = Ratchets.group('player-contract');
     expect(Object.fromEntries(Object.entries(kept).filter(([, n]) => n))).toEqual(now);
   });
+  // The runtime's named contract (src/process): read by its index alone, what it exports said by name, and never
+  // counted for the campaign's nor taken off it.
+  it('are apart from its processes, read by their index alone, each name it exports listed', () => {
+    const readers = PlayerContract.readers();
+    expect(Object.entries(readers).filter(([, to]) => to.some(t => t !== PlayerContract.contract))).toEqual([]);
+    expect(Object.keys(readers).length).toBeGreaterThan(0);
+    expect(PlayerContract.exported()).toEqual(PlayerContract.exports);
+    const read = (spec: string) => [PlayerContract.contracted('src/ui/a.ts', `import { A } from '${spec}';`),
+      PlayerContract.reached('src/ui/a.ts', `import { A } from '${spec}';`)];
+    expect(read('../process')).toEqual([['src/process'], []]);
+    expect(read('../process/index')).toEqual([['src/process'], []]);
+    expect(read('../process/process-needs')).toEqual([['src/process/process-needs'], []]);
+  });
   it('are read from the source: a type, a value, an import made when wanted; nothing beside the campaign', () => {
     const read = (text: string) => PlayerContract.reached('src/ui/a.ts', text);
     expect(read('import type { Campaign } from \'../campaign/campaign\';')).toEqual(['src/campaign/campaign']);

@@ -1,0 +1,95 @@
+import { type Call, type Objective, ModuleWriter } from 'kyr-lang';
+import { ProcessActs } from './process-acts';
+import { ProcessBars } from './process-bars';
+import { ProcessDues } from './process-due';
+import { ProcessMemo } from './process-memo';
+import { ProcessNeeds, type Waited } from './process-needs';
+import type { ProcessBar, ProcessDue, ProcessSource, ProcessWaits } from './process-view';
+
+// What a process waits on as one world stands, each part worked out once for that world as it is first asked, and what
+// it read noted again wherever it is used again (WorldMemo).
+export class ProcessWaiting implements ProcessWaits {
+  private readonly needs: Waited;
+  constructor(private readonly at: ProcessSource, private readonly of: Objective) {
+    this.needs = ProcessNeeds.of(at.module, of.id, of.when);
+  }
+  private get player(): string { return this.at.playerActor ?? 'party'; }
+  private once<T>(part: string, read: () => T): T {
+    return ProcessMemo.once(this.at, `${this.of.id}|${this.player}|${part}`, read);
+  }
+  get calls(): readonly Call[] { return this.needs.calls; }
+  // Those, with where the things among them lie hidden, and what would bring its facts about: what an act is held
+  // against (ProcessActs).
+  get wanted(): readonly Call[] {
+    return this.once('wanted', () => [...this.calls, ...this.hidden(), ...this.shown()]);
+  }
+  get searched(): readonly string[] { return this.once('searched', () => this.hidden().map(c => c.args[1]!)); }
+  // A thing it waits on that is hidden until something is found is first searched for where it is found: the
+  // dead man's box, under the stone at the keep's door, had left the gold to go on into the keep and be lost there
+  // (round 9, P).
+  private hidden(): Call[] {
+    const { world: w, module } = this.at;
+    const things = this.calls.filter(c => c.name === 'carries' && !c.args.at(-1)!.startsWith('?'))
+      .map(c => c.args.at(-1)!);
+    const facts = w.related('revealedBy').filter(r => things.includes(r.args[0]!)).map(r => r.args[1]!)
+      .filter(f => !w.test(ModuleWriter.call('knows', 'party', f)));
+    return (module.observations ?? []).filter(o => o.teaches && facts.includes(o.teaches) && o.place)
+      .map(o => ModuleWriter.call('searched', '?g', o.place!));
+  }
+  // A fact it waits on that is learned by seeing something come about (the marks on Neblalac's pillar read, and
+  // so the Water-Wardens' history known: an observation whose condition is the pillar's state) is waited on through
+  // what brings that about: reading the marks had been left unmarked, and the gold gone on to an empty sluice-niche
+  // (round 11, T).
+  private shown(): Call[] {
+    const { world: w, module } = this.at, facts = this.unknown('party');
+    return (module.observations ?? []).filter(o => o.teaches && facts.includes(o.teaches) && o.when)
+      .flatMap(o => ProcessNeeds.atoms(o.when!)).filter(c => c.name !== 'knows' && !w.test(c));
+  }
+  private unknown(who: string): string[] {
+    return this.calls.filter(c => c.name === 'knows' && !c.args.at(-1)!.startsWith('?')).map(c => c.args.at(-1)!)
+      .filter(f => !this.at.world.test(ModuleWriter.call('knows', who, f)));
+  }
+  get facts(): readonly string[] { return this.once('facts', () => this.unknown(this.player)); }
+  // Seen by an observation, told by a rule where it is heard, or read in a writing that reveals it.
+  get learned(): readonly string[] {
+    return this.once('learned', () => {
+      const { world: w, module } = this.at, facts = this.facts;
+      const taught = [...module.observations ?? [], ...module.rules ?? []]
+        .flatMap(o => o.teaches && facts.includes(o.teaches) && o.place ? [o.place] : []);
+      const read = w.relates('reveals') ? w.related('reveals').filter(r => facts.includes(r.args[1]!))
+        .flatMap(r => w.one('at', r.args[0]!) ?? []) : [];
+      return [...taught, ...read];
+    });
+  }
+  get barred(): readonly ProcessBar[] { return this.once('barred', () => ProcessBars.of(this.at, this.facts)); }
+  get teachers(): readonly string[] {
+    return this.once('teachers', () => ProcessBars.teachers(this.at, this.facts));
+  }
+  // Where the company is to have been, not yet come to: a1's cistern, sought down to its spring-head, named only the
+  // cistern, and at its door nothing said the way in under the speaking door was the step (PB-16: the gold walker
+  // stood there, its four the door's, unguided).
+  get reached(): readonly string[] {
+    return this.once('reached', () => this.calls.filter(c => c.name === 'been' && c.args.length === 2
+      && !c.args[1]!.startsWith('?') && !this.done(c)
+      && !this.at.world.test(ModuleWriter.call('been', c.args[0]!.startsWith('?') ? 'party' : c.args[0]!, c.args[1]!)))
+      .map(c => c.args[1]!));
+  }
+  // For each call it waits on a rule or an act away: what of its own that would bring about. Done already, it
+  // is no step: the workings found by the pit, the rooms that would have found them too (the cellar, the crypt) had
+  // drawn the gold down into dens, from the way back up to the green the aim names.
+  private done(c: Call): boolean {
+    const brought = this.needs.toward.get(c);
+    return !!brought?.length && brought.every(x => ProcessActs.held(this.at.world, x));
+  }
+  // Short of coin: it reads the purse; or, by the day it ends on (the heir's creditor), the purse has not come to what
+  // it wants then.
+  get coin(): boolean {
+    return this.once('coin', () => ProcessNeeds.reads(this.of.when).some(c => c.name === 'quantity' && c.args[1] === 'gold')
+      || (this.due?.coin !== undefined && this.purse() < this.due.coin));
+  }
+  private purse(): number {
+    const w = this.at.world;
+    return w.measures('quantity') ? w.number(ModuleWriter.call('quantity', this.player, 'gold')) : 0;
+  }
+  get due(): ProcessDue | undefined { return ProcessDues.of(this.at.module, this.of.id, this.of.when); }
+}

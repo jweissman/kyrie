@@ -5,12 +5,11 @@ import { AimCare } from '../../src/presentation/aim-care';
 import { GoldSaid } from '../../src/presentation/gold-said';
 import { Guarded } from '../../src/presentation/guarded';
 import { Knowing } from '../../src/presentation/knowing';
-import { Stakes } from '../../src/presentation/stakes';
 import { DangerSense } from '../../src/presentation/danger-sense';
 import type { Campaign } from '../../src/campaign/campaign';
-import { AimAdvances } from '../../src/presentation/aim-advances';
 import { AimAside } from '../../src/presentation/aim-aside';
 import { type Objective, EntityIndex, ModuleWriter } from 'kyr-lang';
+import { Processes } from '../../src/process';
 
 // The gold's contract read at one turn, apart from GoldRounds (which begins whole lives), so that a fragment's spec on
 // a declared horizon reads it at every move (the hole's knot, OR-7913).
@@ -27,7 +26,7 @@ export class GoldBreach {
     const k = g.continuance, followed = Undertakings.followed(c), gold = g.acts.filter(a => a.continues);
     const drawn = k && 'witness' in k && g.acts.some(a => a.choice === k.witness);
     const owed = Undertakings.held(c).length > 0 || AimCare.down(c, screen).length > 0;
-    const named = followed ? new Set(Stakes.named(c, followed)) : new Set<string>();
+    const named = followed ? new Set(Processes.of(c, followed).about) : new Set<string>();
     const trust = this.fatal(gold) ?? this.barred(c, gold, { screen, named }) ?? this.unsaid(g);
     if (trust) { return trust; }
     if (!followed) { return k && !owed ? `no aim followed nor held, yet ${k.kind}` : undefined; }
@@ -43,7 +42,7 @@ export class GoldBreach {
   private static blank(c: Campaign, said: string, followed: Objective): string | undefined {
     if (said !== AimAside.unfound) { return undefined; }
     const byId = EntityIndex.of(c.module.entities).byId;
-    const at = [...Stakes.named(c, followed), ...AimAdvances.unreached(c)]
+    const at = [...Processes.of(c, followed).about, ...Undertakings.waits(c).reached]
       .find(id => ['room', 'site', 'level', 'settlement'].includes(byId.get(id)?.space?.kind ?? ''));
     return at && `${followed.id} names ${at}, and the page says only that what it waits on is still to be found`;
   }

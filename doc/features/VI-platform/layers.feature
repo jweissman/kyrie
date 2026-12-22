@@ -1623,8 +1623,13 @@ Feature: Architecture and layers
       action-feedback) through CommandTelling, which the coordinator makes without it (after OR-10373); the rest read
       the record's entries, or run before the Commanded is made. An offer is
       submitted with its frame's revision, and one the game has moved on from is refused, on the page as in a Tiny
-      world (PlaySession.revision, StaleOffer; test/small/stale-offer). Left: the process views; Commanded as the finalized result; the helpers of offers and time (the 82); a Tiny world
-      importing the contract alone)
+      world (PlaySession.revision, StaleOffer; test/small/stale-offer). The first process views are the runtime's
+      (src/process, read by its index alone, counted apart from the 82, which did not fall): what a process is
+      about, its target, what it waits on and what bars that, the acts that bring it on, its open incidents, phase
+      and history, on the allotment and a Tiny yard importing the contract alone (test/small/process-contract).
+      Left: where a process's acts are to be done and what keeps the company from there (aim-waits.ts), its story's
+      places and the ways on from a place with their bars (the stand); Commanded as the finalized result; the helpers
+      of offers and time (the 82))
     Note: The count reads imports of src/campaign alone: a runtime file moved to src's root would lower it with nothing
       uncoupled, so a fall is claimed only with what it took off (reviewed 28 December).
     When: M22-beta r5, Instruments
