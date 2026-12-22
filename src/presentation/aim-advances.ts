@@ -9,6 +9,9 @@ import { CampaignReading } from './campaign-reading';
 import { ChoiceWording } from './choice-wording';
 import { Unread } from './unread';
 
+// What an aim waits on; and, for each call a rule or an act away, what of the aim's own it would bring about.
+interface Waited { calls: Call[]; toward: Map<Call, Call[]> }
+
 // Which of the acts offered now advance the aim followed (see Glance): what it waits on, made so or unmade by them.
 export class AimAdvances {
   // What, done, changes what the aim followed waits on: its effects assert or retract, or change a measure, of a
@@ -136,8 +139,9 @@ export class AimAdvances {
   static unreached(campaign: CampaignView): string[] {
     const def = Undertakings.followed(campaign), w = campaign.world;
     if (!def) { return []; }
-    return this.waits(campaign.module, def).filter(c => c.name === 'been' && c.args.length === 2
-      && !c.args[1]!.startsWith('?')
+    const waited = this.waited(campaign.module, def);
+    return waited.calls.filter(c => c.name === 'been' && c.args.length === 2
+      && !c.args[1]!.startsWith('?') && !this.done(campaign, waited, c)
       && !w.test(ModuleWriter.call('been', c.args[0]!.startsWith('?') ? 'party' : c.args[0]!, c.args[1]!)))
       .map(c => c.args[1]!);
   }
@@ -244,11 +248,12 @@ export class AimAdvances {
   // What an aim waits on, call by call, and a rule away what makes it so (the herbs given the fever's mother are
   // kept, and a rule doses the child); never where the company is, nor what is in the purse, which every way and
   // every torch changes. Read once for each aim of a module.
-  private static readonly waiting = new WeakMap<Module, Map<string, Call[]>>();
-  static waits(module: Module, def: Objective): Call[] {
+  private static readonly waiting = new WeakMap<Module, Map<string, Waited>>();
+  static waits(module: Module, def: Objective): Call[] { return this.waited(module, def).calls; }
+  private static waited(module: Module, def: Objective): Waited {
     const kept = this.waiting.get(module) ?? this.waiting.set(module, new Map()).get(module)!;
     if (kept.has(def.id)) { return kept.get(def.id)!; }
-    const wanted: Call[] = [], made: Call[] = [];
+    const wanted: Call[] = [], toward = new Map<Call, Call[]>();
     this.reads(def.when, wanted);
     // A rule makes so what it asserts, and what it teaches: the ruts followed, a rule tells the cart found (what the
     // father's aim waits on), and following them had been the aim's only by being a thing at the road it names.
@@ -259,30 +264,50 @@ export class AimAdvances {
     for (const rule of module.rules ?? []) {
       const taught = rule.teaches ? [ModuleWriter.call('knows', '?k', rule.teaches)] : [];
       const brought = [...rule.effects.flatMap(c => c.call ? [c.call] : []), ...taught];
-      if (brought.some(c => read.some(w => this.meets(c, w)))) { this.reads(rule.when, made); }
+      const met = read.filter(w => brought.some(c => this.meets(c, w)));
+      if (met.length) {
+        const needs: Call[] = [];
+        this.reads(rule.when, needs);
+        this.step(toward, needs, met);
+      }
     }
-    // And an act that brings it about, for what it needs to be known, been to or held first: the lettered flag
-    // pressed lifts it, and pressing it wants the letters known, which are found by searching where they are cut; the
-    // gold had had nothing to go by under the flag but rooms not yet been to (the first quarter hour's census, 19
-    // November). One step back, and only those: what any act needs besides (to be awake, here, able) is no lead.
-    // A fact seen or told somewhere is waited on there (taughtAt), never by the act's other way round to it.
+    this.byActs(module, read, toward);
+    const calls = [...wanted, ...toward.keys()].filter(c => !['at', 'quantity'].includes(c.name));
+    const waited = { calls, toward };
+    kept.set(def.id, waited);
+    return waited;
+  }
+  // And an act that brings it about, for what it needs to be known, been to or held first: the lettered flag
+  // pressed lifts it, and pressing it wants the letters known, which are found by searching where they are cut; the
+  // gold had had nothing to go by under the flag but rooms not yet been to (the first quarter hour's census, 19
+  // November). One step back, and only those: what any act needs besides (to be awake, here, able) is no lead.
+  // A fact seen or told somewhere is waited on there (taughtAt), never by the act's other way round to it.
+  private static byActs(module: Module, read: Call[], toward: Map<Call, Call[]>) {
     const taught = new Set([...module.observations ?? [], ...module.rules ?? []].flatMap(o => o.teaches ?? []));
     const direct = read.filter(w => !(w.name === 'knows' && taught.has(w.args.at(-1) ?? '')));
     for (const act of module.actions ?? []) {
       const free = this.free.bind(this, new Set((act.parameters ?? []).map(x => x.name)));
       // Only an act that brings about this very thing (a fact, a place, a thing named), never one that tells anyone
       // anything ("knows(?actor, ?statement)"), which had made every fact a priest could tell the aim's.
-      const brings = act.success.some(c => c.call && this.named(free(c.call))
-        && direct.some(w => this.meets(free(c.call!), w)));
-      if (brings) {
+      const met = direct.filter(w => act.success.some(c => c.call && this.named(free(c.call))
+        && this.meets(free(c.call), w)));
+      if (met.length) {
         const needs: Call[] = [];
         this.reads(act.requires, needs);
-        made.push(...needs.filter(c => ['knows', 'been', 'carries'].includes(c.name)).map(free).filter(c => this.named(c)));
+        this.step(toward, needs.filter(c => ['knows', 'been', 'carries'].includes(c.name)).map(free)
+          .filter(c => this.named(c)), met);
       }
     }
-    const calls = [...wanted, ...made].filter(c => !['at', 'quantity'].includes(c.name));
-    kept.set(def.id, calls);
-    return calls;
+  }
+  private static step(toward: Map<Call, Call[]>, needs: Call[], brought: Call[]) {
+    for (const c of needs) { toward.set(c, [...toward.get(c) ?? [], ...brought]); }
+  }
+  // For each call an aim waits on a rule or an act away: what of the aim's own it would bring about. Done already, it
+  // is no step: the workings found by the pit, the rooms that would have found them too (the cellar, the crypt) had
+  // drawn the gold down into dens, from the way back up to the green the aim names.
+  private static done(campaign: CampaignView, waited: Waited, c: Call): boolean {
+    const brought = waited.toward.get(c);
+    return !!brought?.length && brought.every(x => this.held(campaign, x));
   }
   // Whether a call names what it is of (its last argument), not only who.
   private static named(c: Call): boolean { return !(c.args.at(-1) ?? '?').startsWith('?'); }

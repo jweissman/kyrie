@@ -61,7 +61,30 @@ const survey = `
   Objective survey when not (been(party, well) and been(party, store)) toward porch "Go through the old hold.".
   Goal false.`;
 
+// Works found by either of two ways in: found by one, the other is no step of an aim held once they are found.
+const found = `
+  Place green "the green" is room at 0, 0 outdoors.
+  Place lane "the back lane" is room at 0, 1 outdoors.
+  Place works "the old workings" is site at 0, 2.
+  Place pit "the pit" is room within works at 0, 2 indoors.
+  Place den "the den" is room within works at 0, 3 indoors.
+  Passage street "the street" is path between green and lane.
+  Passage mouth "the mouth" is door between lane and pit.
+  Passage crack "the crack" is door between pit and den.
+  Company party "You" of 1 at green.
+  Entity news: fact "The news".
+  Milestone works_found "found the old workings" worth 25 when been(party, pit) or been(party, den).
+  Observe post at green when achieved(works_found) "The news is posted here." teaches news.
+  Objective far when achieved(works_found) and not knows(party, news) toward green "Learn the news on {green}.".
+  Goal false.`;
+
 describe('the aim followed and its next step', () => {
+  it('is never a room that would only bring about what is done already', async () => {
+    const t = await start(found);
+    await t.play('To the back lane', 'Into the old workings');
+    t.follow('far');
+    expect(t.glance.lead).toEqual({ aim: 't__far', source: 'toward', next: ['t__green'] });
+  });
   it('goes room by room through a place the aim waits on having been in, and back through the hall', async () => {
     const t = await start(survey);
     t.follow('survey');
