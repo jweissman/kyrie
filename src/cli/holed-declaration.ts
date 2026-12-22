@@ -36,7 +36,8 @@ export class HoledDeclaration {
   private search(chosen: ReadonlyMap<string, string>, rest: readonly string[]): boolean {
     const [hole, ...others] = rest;
     if (hole === undefined) { return false; }
-    const next = Math.min(...others.map(n => this.holes.find(h => h.name === n && !h.joined)!.from), this.text.length);
+    const next = others.reduce((at, n) => Math.min(at, this.holes.find(h => h.name === n && !h.joined)!.from),
+      this.text.length);
     const tried = HoledDeclaration.stands.map(v => new Map(chosen).set(hole, v)).map(c => ({ c, ...this.read(c) }));
     this.left -= tried.length;
     for (const t of tried) { if (t.to > this.best.to) { this.best = t; } }
