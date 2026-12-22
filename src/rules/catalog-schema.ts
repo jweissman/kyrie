@@ -114,7 +114,10 @@ export interface Ability {
   // A big blow a creature must wind up for a turn first ("rears up on its hind legs"); stun it and it is lost.
   windup?: string;
   // resistance: it allows spell resistance (the SRD's "Spell Resistance: Yes", not harmless: see SpellResistance).
-  spell?: { tradition: 'arcane' | 'divine'; level: number; school?: string; domain?: string; subschool?: string; resistance?: boolean };
+  // like: the spell this one is but another naming of (Protection from Law, of Protection from Evil): a first hand is
+  // offered the one (FirstSpells.plan).
+  spell?: { tradition: 'arcane' | 'divine'; level: number; school?: string; domain?: string; subschool?: string;
+    resistance?: boolean; like?: string };
   // Orsino's ability level gate for a technique (a level-2 skill such as Meditate).
   level?: number;
   // Orsino's spell save: offensive spells whose damage halves or negates give each target a save first.

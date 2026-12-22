@@ -4,7 +4,7 @@ import { Traits } from '../ports/traits';
 import { Abilities } from '../ports/abilities';
 import { Identities } from '../rules/identities';
 import type { Trait } from '../rules/catalog-schema';
-import { SpellSelection } from '../rules/spell-selection';
+import { SpellSelection, type SpellPlan } from '../rules/spell-selection';
 import { SpellKinds } from '../presentation/spell-kinds';
 import { SpellLines } from '../presentation/spell-lines';
 import { Expressions } from '../rules/expressions';
@@ -26,7 +26,7 @@ export class FirstSpells {
   }
   // The picks a specialist of the calling sets out with: legal by SpellSelection, or this throws.
   static picks(id: string, own: string[]): string[] {
-    const plan = SpellSelection.plan(this.trait(id)), out: string[] = [];
+    const plan = this.plan(id), out: string[] = [];
     for (const l of plan.levels) {
       const school = l.restricted.filter(p => !own.includes(p)), rest = l.open.filter(p => !own.includes(p));
       for (const pool of [school.length ? school : l.restricted, rest]) {
@@ -37,13 +37,13 @@ export class FirstSpells {
         }
       }
     }
-    SpellSelection.validate(plan, out, id);
+    SpellSelection.validate(SpellSelection.plan(this.trait(id)), out, id);
     return out;
   }
   // The first-level spells a specialist chooses among (the owner, 3 November: a way of choosing spells): how many,
   // those of the school or domain one of them must be, and every one open to it that the calling does not teach.
   static first(id: string, own: string[]): { count: number; school: string[]; open: FirstSpell[] } | undefined {
-    const l = SpellSelection.plan(this.trait(id)).levels.find(x => x.level === 1);
+    const l = this.plan(id).levels.find(x => x.level === 1);
     if (!l?.count) { return undefined; }
     return { count: l.count, school: l.restricted, open: l.open.filter(p => !own.includes(p)).map(p => this.spell(p)) };
   }
@@ -52,6 +52,21 @@ export class FirstSpells {
     const cantrips = SpellSelection.plan(this.trait(id)).cantrips;
     // Each once: a calling's own its way also gives (the cleric's Cure Minor Wounds, a cantrip of Life) is its own.
     return [...new Set([...cantrips, ...own, ...picks])].map(s => this.spell(s, own.includes(s)));
+  }
+  // What a way's hand is chosen from: its plan, each spell offered under one name. The SRD's four protections had made
+  // the mage's page twenty-five spells and the cleric's twenty-eight, three rows of each the same ward again, the last
+  // below the window's foot (nightly 51141138104). A like is offered where it is all its art has of the spell (Chaos's
+  // Protection from Law).
+  private static plan(id: string): SpellPlan {
+    const plan = SpellSelection.plan(this.trait(id));
+    return { ...plan, levels: plan.levels.map(l => ({ ...l, restricted: this.named(l.restricted, l.restricted),
+      open: this.named(l.open, l.restricted) })) };
+  }
+  private static named(spells: string[], art: string[]): string[] {
+    return spells.filter(p => {
+      const like = Abilities.of(p)?.spell?.like;
+      return !like || (art.includes(p) && !art.includes(like));
+    });
   }
   private static trait(id: string): Trait {
     const t = Traits.table()[id];

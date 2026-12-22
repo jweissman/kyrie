@@ -76,6 +76,10 @@ describe('the reference game\'s settlement', () => {
     expect(Math.max(...on[0]!)).toBeLessThanOrEqual(25);
     expect([Math.max(...on[1]!), Math.min(...on[2]!), Math.max(...on[2]!), Math.min(...on[3]!)])
       .toEqual([250, 300, 1200, 2500]);
+    // And no stretch of it bare: from the first rung to the ring of protection, a ware within a third again of the
+    // last, so that a purse grown by a trip finds something new (nothing had stood between 150 and 250).
+    const climb = [...new Set(wares.map(w => w[1]))].filter(fee => fee >= 30 && fee <= 300).sort((x, y) => x - y);
+    expect(climb.filter((fee, k) => k > 0 && fee > climb[k - 1]! * 1.34)).toEqual([]);
     expect(text).toContain(`Initially Assert buysValuables(${t}_merchant).`);
     expect(person(`${t}_innkeeper`)).toMatch(/Buys herbs for \d+ coin/);
     // Trader 2 buys back the wonders the chest holds, at half their worth, as far as the purse goes (OR-1621).
