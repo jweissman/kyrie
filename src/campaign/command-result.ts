@@ -69,7 +69,6 @@ export class CommandResult {
   // held back as told lately (RuleWords), and the places its telling named (ToldNames), the leads it gave.
   close(told: Told = {}): CampaignEvent {
     this.keep({ ...this.kept, ...told }); this.count(); this.closed = true;
-    this.record.append(this.parts.map(p => EventDelta.copied(p)));
-    return this.record.entries.at(-1)!;
+    return this.record.append(this.parts);
   }
 }

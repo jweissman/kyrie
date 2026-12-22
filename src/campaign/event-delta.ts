@@ -26,7 +26,7 @@ export class EventDelta {
     if (!delta) { delta = WorldChange.delta(lines); this.hold(lines, delta); this.restored++; }
     return delta;
   }
-  // A copy of an event to keep (the record's own: CommandResult.written), its delta and its NPCs'
+  // A copy of an event to keep (the record's own: CommandRecord.append), its delta and its NPCs'
   // decisions' carried with it: a copy within the engine is not a history restored.
   static copied<T extends { changes: string[]; npc?: { changes?: string[] }[] }>(event: T): T {
     const copy = structuredClone(event);

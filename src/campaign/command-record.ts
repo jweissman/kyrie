@@ -1,4 +1,6 @@
+import { Frozen } from '../frozen';
 import type { CampaignEvent } from './campaign-types';
+import { EventDelta } from './event-delta';
 import { CommandLedger } from './command-ledger';
 
 // The campaign's record: its entries, and beside them the ledger of what was done (CommandLedger), counted as each
@@ -23,17 +25,23 @@ export class CommandRecord {
   }
   // The last part done, not yet kept, made otherwise (CommandResult.keep).
   amend(part: CampaignEvent): void { this.history[this.history.length - 1] = part; }
-  // A command's parts kept, all together, in the place of those done.
-  append(parts: readonly CampaignEvent[]): void {
-    this.history.splice(this.entries.length, parts.length, ...parts); this.entries.push(...parts);
+  // A command's parts kept, all together, in the place of those done: the record's own copies, each frozen whole, so
+  // that an entry is final before it is kept and a later write of it throws. The last, as kept.
+  append(parts: readonly CampaignEvent[]): CampaignEvent {
+    this.history.length = this.entries.length;
+    for (const part of parts) {
+      const kept = Frozen.deep(EventDelta.copied(part));
+      this.entries.push(kept); this.history.push(kept);
+    }
+    return this.entries.at(-1)!;
   }
   // Back to so many entries: a command undone, its parts done or kept.
   back(length: number): void {
     this.entries.length = length; this.history.length = length; this.counted?.back(length);
   }
-  // For a copy of the campaign, its entries its own.
+  // For a copy of the campaign: a record of its own, of the same entries, which nothing writes.
   fork(host: CommandRecord['host']): CommandRecord {
-    const copy = new CommandRecord(host, structuredClone(this.entries));
+    const copy = new CommandRecord(host, [...this.entries]);
     copy.counted = this.counted?.copy();
     return copy;
   }
