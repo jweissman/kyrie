@@ -286,7 +286,7 @@ THE ROAD: The road below the mill
 ---
 ## Ways
 the ford-keepers' ladder, up through the grate: a stair from the pit to the cellar, open when the grate is forced and you are not caged
-    shut: The way up is shut to you.
+    shut: The grate overhead is beyond your reach.
 the stone steps up into the yard: a stair from the cellar to the yard
 the ford road down into {town}: a road from the yard to the road, 20 minutes, open when the mill is free of Morrow or the ford lets you pass
     shut: Morrow keeps the ford gate.
