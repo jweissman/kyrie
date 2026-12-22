@@ -187,7 +187,9 @@
    "srd": "rat"
   },
   "rat/great": {
-   "srd": "dire-rat"
+   "srd": "dire-rat",
+   "carries": { "disease": "rider:filth_fever" },
+   "notes": "The Great Rat is the fixed Dire Rat profile; Filth Fever is carried by its gnaw."
   },
   "rat/midden": {
    "srd": "dire-rat",
@@ -452,6 +454,7 @@
   "delayed_blast_fireball": "test/burning-hands-fireball.test.ts",
   "haste": "test/spellcasting.test.ts",
   "magic_circle_chaos": "test/spellcasting.test.ts",
+  "rat/great": "test/midden-rat.test.ts",
   "rat/midden": "test/midden-rat.test.ts",
   "centipede/long": "test/long-centipede.test.ts",
   "rat/cellar": "test/fixed-stat-block.test.ts",

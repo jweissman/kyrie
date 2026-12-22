@@ -1361,7 +1361,7 @@
       ],
       "support": "executable",
       "fidelity": "adapted",
-      "note": "Orsino requires a mage or bard; Kyr maps mage to magic_user. Orsino abjuration spells (armor, ward, minor_ward, dispel_magic, magebane) are catalogued but not yet executable."
+      "note": "Orsino requires a mage or bard; Kyr maps mage to magic_user. Mage Armor, Ward, Minor Ward and Magebane execute through typed conditions. Dispel Magic checks ongoing spell conditions by their cast-time caster levels on one selected creature; area dispel, counterspell and magic-item suppression remain omitted."
     },
     {
       "orsino": "trait:piety",

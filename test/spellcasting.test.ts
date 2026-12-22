@@ -139,6 +139,27 @@ describe('prepared spells', () => {
     expect(saves.map(kind => Effects.saveModifier(one('bran'), kind))).toEqual(before.map(value => value + 1));
     expect(one('dori').slots).toBeUndefined();
   });
+  it('Dispel Magic lifts an ongoing spell from an ally in the field', () => {
+    const content = new Content('field-dispel');
+    const caster = content.createCreature(ItemCatalog.canon, 'dori', { raceId: 'human', classId: 'warrior', level: 7 });
+    caster.base.abilities.push('dispel_magic');
+    caster.base.maxSlots = [0, 0, 1]; caster.state.slots = [0, 0, 1];
+    caster.state.prepared = [[], [], ['dispel_magic']]; caster.state.ready = [[], [], ['dispel_magic']];
+    const ally = content.createCreature(ItemCatalog.canon, 'bran', { raceId: 'human', classId: 'warrior' });
+    ally.state.conditions.push({ id: 'srd_splendid', remaining: 60, clock: 'world-time',
+      source: 'eagles_splendor', by: caster.id, dispellable: true, casterLevel: 5 });
+    ally.state.conditions.push({ id: 'poisoned', remaining: 60, clock: 'world-time' });
+    const store = new CreatureStore(ItemCatalog.canon, [caster, ally]);
+    const slots = [...store.get(caster.id).state.slots!];
+
+    const events = FieldUse.perform(store, [caster.id, ally.id], {
+      ability: 'dispel_magic', caster: caster.id, target: ally.id, seed: 'field-dispel'
+    });
+
+    expect(store.get(ally.id).state.conditions.map(s => s.id)).toEqual(['poisoned']);
+    expect(store.get(caster.id).state.slots).not.toEqual(slots);
+    expect(events.some(e => e.type === 'remove' && e.detail === 'srd_splendid')).toBe(true);
+  });
   it('a level-17 cleric learns and casts True Resurrection on a dead companion in the field', () => {
     const caster = Casters.cleric(17);
     caster.state.advances = { qualities: 0, spells: 1 };

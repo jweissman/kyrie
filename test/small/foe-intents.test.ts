@@ -59,12 +59,12 @@ describe("the other side's intents", () => {
   });
 });
 
-// Five rats at a hurt warrior: their bites at their worst, crits and all, reach her hit points, but they land one in
-// three for two or three, and the chance they bring her down is long. It is not said as a likelihood beside an offer
-// that called them no match (cold round A1, OR-1851); pressing on still halts, and says it as the long chance it is.
+// Five SRD rats at a five-HP warrior: their one-point bites can reach her hit points only if every blow lands. The
+// chance they bring her down is long, so it is not said as a likelihood beside an offer that called them no match;
+// pressing on still halts, and says it as the long chance it is (cold round A1, OR-1851).
 describe('a killing blow said only where it is a chance worth weighing', () => {
   // Unarmoured, so that the rats can land a bite at all (in mail they cannot).
-  const swarm = (hp = 10) => {
+  const swarm = (hp = 5) => {
     const hero = new Content('w').character('warrior', 'w', 'fighters', 'human');
     hero.hp = hp;
     hero.equipment.armorAc = 0;
@@ -75,7 +75,7 @@ describe('a killing blow said only where it is a chance worth weighing', () => {
     expect((battle.state.order ?? []).filter(id => id !== 'w').length).toBeGreaterThan(1);
     return battle;
   };
-  it('is not said of five rats at a warrior of ten', () => {
+  it('is not said of five rats at a five-HP warrior', () => {
     const battle = swarm(), w = battle.state.combatants.find(f => f.id === 'w')!;
     expect(PressOn.threat(battle).get('w')!.harm).toBeGreaterThanOrEqual(w.hp);
     const chance = Peril.chance(battle, w, Peril.aimed(battle, w));

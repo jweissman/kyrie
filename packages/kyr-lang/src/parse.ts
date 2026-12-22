@@ -6,7 +6,7 @@ import type { Change } from './module';
 // it: the thing, way or person the act names; here: the place it is done in (the effect language's world targets, L1:
 // doc/design/research-abilities-and-the-world-2026-11-26.md (archived: docs-prune-2026-12-28) §3.3).
 export type Target = 'enemy' | 'ally' | 'self' | 'dead ally' | 'enemies' | 'allies' | 'party' | 'all' | 'random enemy'
-  | 'random enemies' | 'it' | 'here';
+  | 'random enemies' | 'creature' | 'it' | 'here';
 export type Amount = { kind: 'literal'; value: number } | { kind: 'deem'; expression: string };
 export type Resource = 'gold' | 'experience' | 'mana' | 'slots' | 'uses';
 type EffectBody =
@@ -31,9 +31,9 @@ type EffectBody =
   // duration: turns, or an expression its caster's values settle as it is laid (see Lasting).
   // amount: what it is laid with, thrown by its caster's values (see ConditionAmount).
   | { kind: 'apply'; status: string; duration: number | Amount; clock?: 'owner-turn' | 'world-time' | 'until-removed';
-    target: Target; amount?: Amount }
+    target: Target; amount?: Amount; dispellable?: boolean }
   // pattern: Orsino's removeStatus, a case-insensitive pattern over condition names ("hidden|invisible", ".*").
-  | { kind: 'remove'; status: string; target: Target; pattern?: string }
+  | { kind: 'remove'; status: string; target: Target; pattern?: string; dispel?: true }
   | { kind: 'kill'; target: Target }
   | { kind: 'gain'; amount: Amount; resource: Resource; target: Target }
   | { kind: 'learn'; ability: string; target: Target }
@@ -106,6 +106,7 @@ export class AbilityParser {
     Apply: AbilityParser.Apply,
     Remove_one: AbilityParser.Remove,
     Remove_any: AbilityParser.RemoveAny,
+    Dispel: AbilityParser.Dispel,
     Drain: AbilityParser.Drain,
     DrainLevel: AbilityParser.DrainLevel,
     Revive: AbilityParser.Revive,
@@ -184,6 +185,9 @@ export class AbilityParser {
     _from: ohm.Node, target: ohm.Node): Effect {
     const names = [first, ...rest.children].map(n => JSON.parse(n.sourceString) as string);
     return { kind: 'remove', status: '', target: target.sourceString as Target, pattern: names.join('|') };
+  }
+  static Dispel(_dispel: ohm.Node, _spells: ohm.Node, _from: ohm.Node, target: ohm.Node): Effect {
+    return { kind: 'remove', status: '', target: target.sourceString as Target, pattern: '.*', dispel: true };
   }
   static Drain(_drain: ohm.Node, amount: ohm.Node, _health: ohm.Node, _from: ohm.Node, target: ohm.Node): Effect {
     return { kind: 'drain', amount: (amount as AstNode).ast() as Amount, target: target.sourceString as Target };
