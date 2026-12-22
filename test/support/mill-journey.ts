@@ -2,6 +2,9 @@ import { WorldReceipts, ModuleWriter, type World } from 'kyr-lang';
 import { EventDelta } from '../../src/campaign/event-delta';
 import { expect } from 'bun:test';
 import type { Journey } from '../../src/session/journey';
+import { Processes } from '../../src/process';
+import { Pursuit } from '../../src/session/pursuit';
+import { Glanced } from './glanced';
 
 // The two ways through the mill grate and the company the player takes up to the yard.
 export const beaten = (w: World) => w.test(ModuleWriter.call('routed', 'oubliette__captain'))
@@ -85,4 +88,32 @@ export const payMorrow = async (j: Journey) => {
   expect(j.holds('carries', 'party', 'oubliette__tollsack')).toBe(false);
   expect(j.holds('knows', 'party', 'oubliette__freed_mill')).toBe(true);
   expect(j.holds('carries', 'oubliette__captain', 'oubliette__tollsack')).toBe(true);
+};
+
+// Got out of with Morrow still in the yard, the mill is left and not over (OR-10480): one undertaking, from its
+// declaration in the script (`left:`) to what the player follows. It stands as an aim, which taken up leads back there;
+// it is met by putting him out; and its history is the situation's, across both visits.
+const left = 'oubliette__mill_held_left', yard = 'region__s1_oubliette_yard';
+export const millLeft = (j: Journey) => {
+  expect((j.screen().aims ?? []).filter(a => a.id.startsWith('oubliette__')).map(a => a.id)).toEqual([left]);
+  const mill = Processes.find(j.campaign, left)!;
+  expect([mill.kind, mill.phase, mill.target.actionAt]).toEqual(['situation', 'left', yard]);
+  Pursuit.follow(j.campaign, left);
+  expect(Glanced.of(j.session).glance.following).toContain(`exit:${yard}`);
+};
+export const millRetaken = async (j: Journey) => {
+  await j.play('To the mill yard');
+  await rolled(j, 'pass', 'Tell Morrow the silver lies in the toll-pit');
+  expect(j.holds('holds', 'oubliette__captain', yard)).toBe(false);
+  expect(Processes.held(j.campaign).some(p => p.id === left)).toBe(false);
+  const moved = Processes.find(j.campaign, left)!.history.flatMap(h => h.moved);
+  expect([moved.some(m => m.to === 'left'), moved.at(-1)!.from]).toEqual([true, 'left']);
+};
+// Shut by day to one caught and warned off, the ford road is open to them by night.
+export const millByNight = async (j: Journey) => {
+  millLeft(j);
+  const open = () => j.choices().some(c => c.label.startsWith('To the mill yard'));
+  expect([j.holds('dark'), open()]).toEqual([false, false]);
+  for (let n = 0; n < 100 && !j.holds('dark'); n++) { await j.play('Wait a while'); }
+  expect([j.holds('dark'), open()]).toEqual([true, true]);
 };

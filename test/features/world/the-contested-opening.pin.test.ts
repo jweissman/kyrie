@@ -12,7 +12,8 @@ import { Marks } from '../../../src/presentation/marks';
 import type { Campaign } from '../../../src/campaign/campaign';
 import type { CreatureStore } from '../../../src/creature-store';
 import { ModuleWriter } from 'kyr-lang';
-import { beaten, escapeMill, ambush, payMorrow, spent, pit, grate, aledFree, has, rolled, dark, lit, freed, below, armed } from '../../support/mill-journey';
+import { beaten, escapeMill, ambush, payMorrow, spent, pit, grate, aledFree, has, rolled, dark, lit, freed, below,
+  armed, millLeft, millRetaken, millByNight } from '../../support/mill-journey';
 import { Walked } from '../../support/walked';
 import { Runner } from '../../../src/cli/runner';
 import { ChoiceList } from '../../../src/presentation/choice-list';
@@ -448,14 +449,15 @@ describe('the contested opening, the oubliette under the mill', () => {
       await escapeMill(j, true);
       expect(j.holds('travelsWith', 'oubliette__wenna', 'party')).toBe(true);
       // Released: the drama is no longer the aim, and the origin's errand is the company's again.
-      expect((j.screen().aims ?? []).some(a => a.id.startsWith('oubliette__'))).toBe(false);
+      // The mill it left Morrow in stays an aim to be taken up (OR-10480).
+      millLeft(j);
       expect(j.holds('dead', 'oubliette__miller')).toBe(false);
       while (watch(j) < 24) { await j.play('Wait an hour'); }
-      expect(j.holds('dead', 'oubliette__miller')).toBe(true);
-      expect(holds(j)).toBe(true);
+      expect([j.holds('dead', 'oubliette__miller'), holds(j)]).toEqual([true, true]);
       expect(j.holds('toldBy', 'party', 'oubliette__wenna', 'oubliette__hanged')).toBe(true);
       expect(j.holds('travelsWith', 'oubliette__wenna', 'party')).toBe(false);
       expect(j.holds('knows', 'party', 'oubliette__hanged')).toBe(true);
+      await millRetaken(j);
     }, 60000);
   // The toll-silver used (OR-7759): the charter known from Wenna, the wheel-pit floor dug in the cellar, the sack given
   // Morrow in the yard. He rides; Aled lives; no chest is shared; the ford road opens.
@@ -596,7 +598,7 @@ describe('the contested opening, the oubliette under the mill', () => {
     await escapeMill(j, false);
     expect(/oubliette_(pit|cellar|yard)$/.test(whereAt(j))).toBe(false);
     expect(j.latest).toContain('Rats in my wheel');
-    expect((j.screen().aims ?? []).some(a => a.id.startsWith('oubliette__'))).toBe(false);
+    await millByNight(j);
   }, 300000);
   // A bout lost in the yard puts the company back in the pit (OR-8532, the owner, 13 December: it had been pitched into
   // the ford, the town walked into at once), and the attack on Morrow is offered no more (OR-7771: a company at 1 HP
