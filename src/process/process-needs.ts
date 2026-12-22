@@ -70,6 +70,10 @@ export class ProcessNeeds {
     ModuleWriter.conditionCalls(p, call => { into.push(call); return call; });
     return into;
   }
+  // A condition's parts under its ands.
+  static conjuncts(p: Predicate | undefined): Predicate[] {
+    return !p ? [] : p.kind === 'and' ? [...this.conjuncts(p.left), ...this.conjuncts(p.right)] : [p];
+  }
   // The calls a condition needs to hold, not under a "not".
   static atoms(e: Predicate): Call[] {
     if (e.kind === 'call') { return [e]; }

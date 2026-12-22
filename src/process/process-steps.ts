@@ -1,0 +1,39 @@
+import { type Call, type Module, type Operator, ModuleWriter } from 'kyr-lang';
+import { ProcessMemo } from './process-memo';
+import { ProcessNeeds } from './process-needs';
+import type { ProcessSource, ProcessStep } from './process-view';
+
+// The acts that would further a process, each with where it is done, whom it wants there, and what keeps it from being
+// done wherever it would be: read of the acts' own requirements, never of their words (OR-7986: "Earn your living" is
+// toward the store, and hiring on there wants the company not weary and the day not dark).
+export class ProcessSteps {
+  static of(from: ProcessSource, schemas: ReadonlySet<string>): ProcessStep[] {
+    const actor = from.playerActor ?? 'party';
+    return from.module.actions.filter(a => schemas.has(a.id)).map(act => {
+      const { never, ...step } = this.written(from.module, act);
+      return { ...step, bars: never.filter(c => from.world.test(ModuleWriter.call(c.name, ...c.args.map(() => actor))))
+        .map(c => c.name) };
+    });
+  }
+  // As it is written, for as long as its module is held; and what it wants not to be so of the one who does it.
+  private static written(module: Module, act: Operator): Omit<ProcessStep, 'bars'> & { never: Call[] } {
+    return ProcessMemo.of(module, `step|${act.id}`, () => {
+      const params = (act.parameters ?? []).map(p => p.name), [who] = params;
+      const placed = ProcessNeeds.atoms(act.requires).filter(c => c.name === 'at' && this.named(c.args[1]!, params));
+      const at = placed.find(c => c.args[0] === who)?.args[1];
+      return { act: act.id, ...at === undefined ? {} : { at }, never: this.never(act, who),
+        wants: placed.filter(c => c.args[1] === at && this.named(c.args[0]!, params)).map(c => c.args[0]!) };
+    });
+  }
+  private static named(id: string, params: readonly string[]): boolean { return !params.includes(id) && !id.startsWith('?'); }
+  // What bars an act wherever it is done: a requirement on the one who acts alone, or on nothing (the hour), that
+  // something not be so (not weary, not dark); never one that must come about, which going there and waiting may bring
+  // (the cellar watched after dark is gone to by day, and waited in). Nor what the act makes so of itself, a guard
+  // against doing it again: that act done is spent, not waited for (the lead asked on the green had read as waiting,
+  // and nothing led to the map: CI, 7 December).
+  private static never(act: Operator, who: string | undefined): Call[] {
+    const own = new Set([...act.success, ...act.failure].flatMap(c => c.kind === 'assert' ? [c.call.name] : []));
+    return ProcessNeeds.conjuncts(act.requires).flatMap(p => p.kind === 'not' && p.value.kind === 'call' ? [p.value] : [])
+      .filter(c => c.name !== 'at' && !own.has(c.name) && c.args.every(a => a === who));
+  }
+}

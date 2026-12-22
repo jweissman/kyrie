@@ -26,6 +26,12 @@ export interface ProcessDue { readonly watch: number; readonly coin?: number }
 // A place where a fact it waits on is to be seen only once a thing is as it is not, and what the changes that would
 // make it so want, which the company has not got.
 export interface ProcessBar { readonly at: string; readonly thing: string; readonly needs: readonly string[] }
+// An act that would further it, by its schema's id: the one place it is done at, where it names one, and whoever it
+// wants there; and what bars it now wherever it is done, by the name of what is so and must not be, of the one who acts
+// or of the hour (weary, dark).
+export interface ProcessStep {
+  readonly act: string; readonly at?: string; readonly wants: readonly string[]; readonly bars: readonly string[];
+}
 // What it waits on, as the world stands.
 export interface ProcessWaits {
   // The facts, its own and those a rule or an act away that would bring one about; never where anyone is, nor what is
@@ -67,6 +73,8 @@ export interface ProcessView {
   // The acts, by their schemas' ids, any of which could bring about what it waits on; and whether one of them, as it
   // is offered, would.
   readonly advancesBy: ReadonlySet<string>; advancedBy(action: Operator): boolean;
+  // Those acts, each with where it is done and what bars it.
+  readonly steps: readonly ProcessStep[];
   // What is open in the situations of the story it was written in (a situation's own, for a situation).
   readonly openIncidents: readonly ProcessIncident[];
   readonly history: readonly ProcessEntry[];

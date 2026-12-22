@@ -27,7 +27,7 @@ export class PlayerContract {
   }
   // The contract, and the names it exports.
   static readonly contract = 'src/process';
-  static readonly exports = ['ProcessTarget', 'ProcessView', 'ProcessWaits', 'Processes'];
+  static readonly exports = ['ProcessStep', 'ProcessTarget', 'ProcessView', 'ProcessWaits', 'Processes'];
   static exported(text = readFileSync(join(Layers.root, this.contract, 'index.ts'), 'utf8')): string[] {
     return [...text.matchAll(/^export (?:type )?\{([^}]*)\} from/gm)]
       .flatMap(m => m[1]!.split(',').map(n => n.trim()).filter(Boolean)).sort();

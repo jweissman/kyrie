@@ -1,7 +1,6 @@
 import type { CampaignView } from '../campaign-view';
-import { type Objective, type Operator, type Predicate, EntityIndex, ModuleWriter } from 'kyr-lang';
-import { Processes } from '../process';
-import { AimAdvances } from './aim-advances';
+import { type Objective, EntityIndex } from 'kyr-lang';
+import { type ProcessStep, Processes } from '../process';
 import { AimLeads } from './aim-leads';
 import { CompanyRecall } from './company-recall';
 import { Undertakings } from './undertakings';
@@ -28,19 +27,15 @@ export class AimWaits {
   // for some other want (the house's keeper has no coin to pay with), is none of them.
   static of(campaign: CampaignView, def: Objective | undefined = Undertakings.followed(campaign)): AimWait | undefined {
     if (!def) { return undefined; }
-    const ids = AimAdvances.schemas(campaign, def), acts = campaign.module.actions.filter(a => ids.has(a.id));
-    if (!acts.length || acts.length !== ids.size) { return undefined; }
-    const actor = campaign.playerActor ?? 'party', bars: string[][] = [];
-    for (const act of acts) {
-      const bar = this.bars(campaign, act, actor), at = this.place(act);
-      if (bar.length) { bars.push(bar); }
-      else if (at === undefined || AimLeads.offered(campaign, at, new Set([act.id])).length) { return undefined; }
+    const steps = this.steps(campaign, def), bars = steps.flatMap(s => s.bars.length ? [s.bars] : []);
+    if (!steps.length || steps.some(s => !s.bars.length && (s.at === undefined || this.offered(campaign, s, s.at)))) {
+      return undefined;
     }
     // Weary bars one of them: sleep lifts it (a bed leads); else, the hour alone bars one, the light; else said
     // plainly, where nothing else keeps one of them from being done (AimAside.frontier says who is away).
     if (bars.some(b => b.includes('weary'))) { return { said: this.slept, sleep: true }; }
     if (bars.some(b => b.every(x => x === 'dark'))) { return { said: this.light, sleep: true }; }
-    return bars.length === acts.length ? { said: this.now } : undefined;
+    return bars.length === steps.length ? { said: this.now } : undefined;
   }
   // Where what would further the aim can be done now, each act of it done only at a place it names, and not at the
   // place the aim names (OR-10378: "hire on at the store, or split wood at the house"; the store takes no one on after
@@ -49,26 +44,26 @@ export class AimWaits {
   static elsewhere(campaign: CampaignView, def: Objective, named: ReadonlySet<string>): string[] {
     const kept = this.places(campaign, def);
     if (kept.length < 2 || !kept.some(x => named.has(x.at))) { return []; }
-    const able = kept.filter(x => !this.bars(campaign, x.act, campaign.playerActor ?? 'party').length
-      && AimLeads.offered(campaign, x.at, new Set([x.act.id])).length > 0).map(x => x.at);
+    const able = kept.filter(x => !x.bars.length && this.offered(campaign, x, x.at)).map(x => x.at);
     return able.some(at => named.has(at)) ? [] : able;
   }
-  // The acts that would further the aim, each with the one place it is done at; none where any is done anywhere.
-  private static places(campaign: CampaignView, def: Objective): { act: Operator; at: string }[] {
-    const ids = AimAdvances.schemas(campaign, def), acts = campaign.module.actions.filter(a => ids.has(a.id));
-    const placed = acts.flatMap(act => { const at = this.place(act); return at === undefined ? [] : [{ act, at }]; });
-    return placed.length === acts.length && acts.length === ids.size ? placed : [];
+  // The acts that would further the aim, as its process says them (ProcessView.steps); none where a thing bought would
+  // further it too (AimAdvances.schemas), which is done wherever it is sold and never waits.
+  private static steps(campaign: CampaignView, def: Objective): readonly ProcessStep[] {
+    return AimLeads.sellers(campaign, def).length ? [] : Processes.of(campaign, def).steps;
   }
-  // The place an act wants the one who does it at, by name.
-  private static place(act: Operator): string | undefined {
-    const [who, ...rest] = (act.parameters ?? []).map(p => p.name);
-    return this.conjuncts(act.requires).flatMap(p => p.kind === 'call' && p.name === 'at' && p.args[0] === who
-      && !rest.includes(p.args[1]!) && !p.args[1]!.startsWith('?') ? [p.args[1]!] : [])[0];
+  // Those, each done at one place it names; none where any is done anywhere.
+  private static places(campaign: CampaignView, def: Objective): (ProcessStep & { at: string })[] {
+    const steps = this.steps(campaign, def);
+    const placed = steps.flatMap(s => s.at === undefined ? [] : [{ ...s, at: s.at }]);
+    return placed.length === steps.length ? placed : [];
+  }
+  private static offered(campaign: CampaignView, step: ProcessStep, at: string): boolean {
+    return AimLeads.offered(campaign, at, new Set([step.act])).length > 0;
   }
   // Whoever an act done here for the aim wants here, and who is not: seen to be gone, never where they are.
   static away(campaign: CampaignView, def: Objective, here: string): string | undefined {
-    return this.places(campaign, def).filter(x => x.at === here).flatMap(({ act }) => this.conjuncts(act.requires))
-      .flatMap(p => p.kind === 'call' && p.name === 'at' && p.args[1] === here ? [p.args[0]!] : [])
+    return this.places(campaign, def).filter(x => x.at === here).flatMap(x => x.wants)
       .find(id => EntityIndex.of(campaign.module.entities).byId.has(id) && CompanyRecall.where(campaign, id) !== here);
   }
   // The aim waiting: the bed, or the wait for the light, gold, said with why; else what stands said, and nothing
@@ -104,28 +99,6 @@ export class AimWaits {
     const rest = at.acts.filter(a => a.choice !== bed.choice && !a.continues && !Promotion.continuing.includes(a.why));
     return { acts: Promotion.continued([Promotion.gild(bed), ...rest].slice(0, Promotion.all)),
       continuance: { kind: 'gilded', witness: bed.choice, said: this.rest, need: true } };
-  }
-  // What bars an act wherever it is done: a requirement on the one who acts alone, or on nothing, that fails now; only
-  // one that something must not be (not weary, not dark), never one that must come about, which going there and
-  // waiting may bring (the cellar watched after dark is gone to by day, and waited in).
-  private static bars(campaign: CampaignView, act: Operator, actor: string): string[] {
-    const who = act.parameters?.[0]?.name, own = this.done(act);
-    return this.conjuncts(act.requires).flatMap(p => {
-      const call = p.kind === 'not' ? p.value : undefined;
-      if (call?.kind !== 'call' || call.name === 'at' || own.has(call.name) || !call.args.every(a => a === who)) {
-        return [];
-      }
-      const grounded = ModuleWriter.call(call.name, ...call.args.map(() => actor));
-      return Knowing.ownState(campaign, grounded) ? [call.name] : [];
-    });
-  }
-  // What an act makes so of itself: a guard against doing it again (asked once: lead_led), which done means the act is
-  // spent, not waited for; the lead asked on the green had read as waiting, and nothing led to the map (CI, 7 Dec).
-  private static done(act: Operator): Set<string> {
-    return new Set([...act.success, ...act.failure].flatMap(c => c.kind === 'assert' ? [c.call.name] : []));
-  }
-  private static conjuncts(p: Predicate): Predicate[] {
-    return p.kind === 'and' ? [...this.conjuncts(p.left), ...this.conjuncts(p.right)] : [p];
   }
   // Whether the aim waits for a day at all: with no place its words or its rules name, no room is explored for it.
   static dated(campaign: CampaignView, def: Objective): boolean { return !!Processes.of(campaign, def).waitsOn.due; }

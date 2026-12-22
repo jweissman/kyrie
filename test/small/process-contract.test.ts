@@ -7,8 +7,8 @@ import { Tiny } from '../support/tiny';
 // that about, what is open in it and what has been done to it, on a world with no canon and no fight as on any.
 // Every fact the contract gives is named here: one added or taken away fails to typecheck until it is said.
 const facts: Record<keyof ProcessView, true> = { id: true, kind: true, phase: true, about: true, participants: true,
-  places: true, words: true, target: true, waitsOn: true, advancesBy: true, advancedBy: true, openIncidents: true,
-  history: true };
+  places: true, words: true, target: true, waitsOn: true, advancesBy: true, advancedBy: true, steps: true,
+  openIncidents: true, history: true };
 const waits: Record<keyof ProcessWaits, true> = { calls: true, facts: true, searched: true, learned: true,
   reached: true, barred: true, teachers: true, coin: true, due: true };
 const called = (p: ProcessView) => p.waitsOn.calls.map(c => `${c.name}(${c.args.join(', ')})`);
@@ -118,5 +118,32 @@ describe('a fact seen only in what the company cannot read', () => {
     const taught = await waits(press), alone = await waits(press.replace(/ {2}Topic reads[^]*?\n {2}\}\n/, ''));
     expect([taught.teachers, taught.barred]).toEqual([['t__clerk'], []]);
     expect([alone.teachers, alone.barred]).toEqual([[], [{ at: 't__store', thing: 't__deed', needs: ['lore'] }]]);
+  });
+});
+
+// Work for hire at a mill, wanted neither tired nor by night, the miller by; and wood to be split at the house at any
+// hour, once.
+const work = `Place mill "the mill" is room at 0, 0 indoors. Place house "the house" is room at 1, 0 indoors.
+  Passage door "the lane" is door between mill and house.
+  Company party "You" of 1 at mill.
+  Person miller "the miller" at mill { Role "the miller". Ancestry human. Peaceable. }
+  Relation tired(group). Relation late(). Relation paid(group). Relation split(group).
+  Action hire(actor: group) "Hire on" { Requires at(actor, mill) and at(miller, mill) and not tired(actor) and not late().
+    On success { Assert paid(actor). } }
+  Action chop(actor: group) "Split wood" { Requires at(actor, house) and not split(actor).
+    On success { Assert paid(actor). Assert split(actor). } }
+  Action nightfall(actor: group) "Wait for night" { Requires not late(). On success { Assert late(). } }
+  Action wear(actor: group) "Tire yourself" { Requires not tired(actor). On success { Assert tired(actor). } }
+  Objective earn when not paid(party) toward mill "Earn your living.".
+  Goal false.`;
+describe('the acts that would further an aim', () => {
+  it('are each said with where it is done, whom it wants there, and what bars it now wherever it is done', async () => {
+    const t = await Tiny.start(work, { horizon: [] });
+    const steps = () => Processes.find(t.campaign, 't__earn')!.steps.map(s => [s.act, s.at, s.wants, s.bars]);
+    expect(steps()).toEqual([['t__hire', 't__mill', ['t__miller'], []], ['t__chop', 't__house', [], []]]);
+    await t.play('Tire yourself', 'Wait for night');
+    // Barred by both; the wood's own guard against being split twice is no bar.
+    expect(steps()).toEqual([['t__hire', 't__mill', ['t__miller'], ['t__tired', 't__late']],
+      ['t__chop', 't__house', [], []]]);
   });
 });

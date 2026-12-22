@@ -1,4 +1,5 @@
-import { type Call, type Observation, type Operator, type Predicate, ModuleWriter } from 'kyr-lang';
+import { type Call, type Observation, type Operator, ModuleWriter } from 'kyr-lang';
+import { ProcessNeeds } from './process-needs';
 import type { ProcessBar, ProcessSource } from './process-view';
 
 // What bars a process from a fact it waits on: the fact is seen only once a thing is so (the reeve's receipt held up
@@ -34,7 +35,7 @@ export class ProcessBars {
   // The states of things an observation waits on, not so, each brought about only by changes that ask what the company
   // has not got. Nothing, where it would see it, or could bring it about.
   private static closed({ world: w, playerActor }: ProcessSource, o: Observation): Omit<ProcessBar, 'at'>[] | undefined {
-    const wanting = this.leaves(o.when).flatMap(l => l.kind === 'call' && l.name === 'state'
+    const wanting = ProcessNeeds.conjuncts(o.when).flatMap(l => l.kind === 'call' && l.name === 'state'
       && !w.test(l) ? [l.args as [string, string]] : []);
     if (!wanting.length) { return undefined; }
     const out: Omit<ProcessBar, 'at'>[] = [];
@@ -53,15 +54,11 @@ export class ProcessBars {
   // must hold: those at the top of its conditions alone, never what lies under an "or".
   private static ground(a: Operator): [boolean, Call][] {
     const named = new Set([...(a.parameters ?? []).map(p => p.name), 'actor']);
-    return this.leaves(a.requires).flatMap((l): [boolean, Call][] => l.kind === 'call'
+    return ProcessNeeds.conjuncts(a.requires).flatMap((l): [boolean, Call][] => l.kind === 'call'
       ? this.free(l, named) ? [[true, l]] : []
       : l.kind === 'not' && l.value.kind === 'call' && this.free(l.value, named) ? [[false, l.value]] : []);
   }
   private static free(c: Call, named: Set<string>): boolean {
     return c.args.every(x => !named.has(x) && !x.startsWith('?'));
-  }
-  private static leaves(p: Predicate | undefined): Predicate[] {
-    if (!p) { return []; }
-    return p.kind === 'and' ? [...this.leaves(p.left), ...this.leaves(p.right)] : [p];
   }
 }

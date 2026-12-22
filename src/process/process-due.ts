@@ -1,5 +1,6 @@
 import { type Call, type Change, type Module, type Predicate, type WorldRule } from 'kyr-lang';
 import { ProcessMemo } from './process-memo';
+import { ProcessNeeds } from './process-needs';
 import type { ProcessDue } from './process-view';
 
 // What a process that ends on a day wants by then, read of the rules that end it (OR-10378): "Keep 100 coin for your
@@ -13,7 +14,7 @@ export class ProcessDues {
     return ProcessMemo.of(module, `due|${id}`, () => this.read(module, when));
   }
   private static read(module: Module, when: Predicate): ProcessDue | undefined {
-    const ends = this.conjuncts(when).flatMap(p => p.kind === 'not' && p.value.kind === 'call' ? [p.value] : []);
+    const ends = ProcessNeeds.conjuncts(when).flatMap(p => p.kind === 'not' && p.value.kind === 'call' ? [p.value] : []);
     const by = ends.map(c => this.making(module, c));
     if (!by.length || by.some(rules => !rules?.every(r => this.least(r.when, 'watch', 'clock').length))) {
       return undefined;
@@ -39,8 +40,5 @@ export class ProcessDues {
   private static makes(e: Change, wanted: Call): boolean {
     return e.kind === 'assert' && e.call.name === wanted.name
       && e.call.args.every((x, i) => x === wanted.args[i] || !wanted.args.includes(x));
-  }
-  private static conjuncts(p: Predicate): Predicate[] {
-    return p.kind === 'and' ? [...this.conjuncts(p.left), ...this.conjuncts(p.right)] : [p];
   }
 }
