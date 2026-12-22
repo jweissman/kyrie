@@ -163,7 +163,7 @@ carry.
   hole in them, closed by a spec.
 - With node 4 of Path 1 this is the most direct route from 39 to 50 and above: a lie caps a round at 50.
 
-**2. The start in the page (M; r5's third aim).**
+**2. The start in the page (M; beside r5's gaps, OR-7850).**
 - A prepared world restored from a snapshot (OR-7850's line), measured in the page, where it is two to four times the
   headless start (OR-1138, OR-7110).
 - It is the first thing a player feels.
@@ -222,7 +222,7 @@ sequence of nodes above it where they differ. Keyed draws (OR-10361), the first 
 | 3 | The one real chain typed (OR-8707) | the lake's chain is data and not text, and a mistake in it refused at its own line | nothing |
 | 4 | A change that brings an entity in (OR-10483) | one owner of entities; what a command builds or installs is in its delta, saved, resumed and undone | 1 |
 | 5 | One undertaking (OR-10480, then OR-10481) | the oubliette, then a drawn picayune, by the same object, and a reason to go out a second time | 1, 4 |
-| 5b | A second chain, as data alone (OR-10482) | a mill or a ruin added with no TypeScript; if it needs some, the line stops | 3 |
+| 5b | A role that binds a condition (OR-10450), and a second chain as data alone (OR-10482) | a mill or a ruin added with no TypeScript; if it needs some, the line stops | 3 |
 | 6 | Threads, then beats | each asked for by a story that needs it | 5 |
 | 7 | The packages: runtime, player, setting | the move of files settles nothing: every question of design was answered by then | 1, 2, 5 |
 
@@ -231,7 +231,9 @@ country before, 0.3 to 0.5 after; its worlds identical). What a drawn story cost
 start's next lever is a story installed when it is neared (OR-7850), so further families are typed only where their
 authors need the faults said.
 
-**The demo's path beside it is unchanged:** the hex worth walking (OR-8125), danger that costs (OR-8129), a return that
+**Steps 1 to 5b are r5's gaps** (DR-360; [r5.md](r5.md)), with words read for meaning (OR-9547); 6 and 7 are gamma's.
+
+**The demo's path follows it:** the hex worth walking (OR-8125), danger that costs (OR-8129), a return that
 shows something, and the undertaking that joins town, woods and deep.
 
 ## The components

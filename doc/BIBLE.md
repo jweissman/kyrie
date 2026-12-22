@@ -32,7 +32,7 @@ page is corrected. Written 28 December 2026, at the close of M22-beta's fourth r
   into a library the world rolls on.
 - **The product's question stands over it all:** would a player willingly make a fifth expedition? Not yet (cold play's
   median 39 of 100; the start 5 s against a 1 s direction).
-- **Next:** r5, about a week, lays gamma's ground. Then gamma builds with Kyrie, not Kyrie.
+- **Next:** r5 closes the maturity gaps that hold back expressivity. Then gamma builds with Kyrie, not Kyrie.
 
 ## 2. The map
 
@@ -509,9 +509,9 @@ component's "next" above belongs to one of them.**
 
   Proved by contract suites with no Westernesse and by the oubliette authored whole through the spine (OR-10218).
   Unlocks the packages `kyrie-runtime` and `kyrie-player`. **All are unmet today; the second and third are begun.**
-- **B. Generation typed and keyed** (r5 and gamma's ground): keyed choice, typed holes, a typed call into Deem,
+- **B. Generation typed and keyed** (r5; the other families gamma's): keyed choice, typed holes, a typed call into Deem,
   element kinds, generic growth. Proved by the first generative chain across seeds, nothing else moving.
-- **C. The undertaking and the story layer** (gamma's first language work): one runtime object lifted from the
+- **C. The undertaking and the story layer** (the undertaking r5's, the rest gamma's): one runtime object lifted from the
   semantic records, then beats, shapes and sagas.
   - Proved by the oubliette as an undertaking, then one frame story.
   - Unlocks the woven adventures dissolved, institutions and foes with intent, and the standing commitments the owner
@@ -596,8 +596,8 @@ proved first on one town, one wood and one deep.**
 
 ## 8. Where we are
 
-**Bottom line: four of beta's seven exit conditions are proved; Stage A is beta's remaining architecture; r5 lays
-Stage B's ground; gamma is C and D.**
+**Bottom line: four of beta's seven exit conditions are proved; r5 closes the gaps of Stages A and B that stop an
+author, and C's undertaking; gamma is the rest of C, and D.**
 
 | Column | Reading |
 |---|---|
@@ -613,11 +613,8 @@ Stage B's ground; gamma is C and D.**
 | Responsiveness | 0 of 6 targets met; a new life's first frame 3.5 s; one made ahead shown in 0.16 s, its first press in 1.8 |
 | The corpus | 1.58M words against a 500k budget; adventures 84% |
 
-- **r5** ([r5.md](architecture/mission-22/beta/r5.md)) runs about a week and ends on readings. Its four aims:
-  1. the ground: properties in specs, the full-lane rule enforced, keyed choice;
-  2. the first generative chain;
-  3. the start under a snapshot;
-  4. triage.
+- **r5** ([r5.md](architecture/mission-22/beta/r5.md)) closes the maturity gaps that hold back expressivity (DR-360), and ends on
+  readings: seven gaps closed, and an author adding three new things with no file of `src` touched.
 - **Gamma** ([gamma/COMMISSION.md](architecture/mission-22/gamma/COMMISSION.md)) is maximal creative expansion
   through the machinery: Stages C and D, the adventures decomposed, the atlas's proving cases, and the marginal cost
   of content falling.

@@ -1784,10 +1784,15 @@ Source: asks/2026-12-28-independent-world.md (the owner's words and brief, and a
 9. **Set works:** two may stay whole, Book of Faces and Hessel, each still installed through the shared machinery. Every other adventure dissolves.
 10. **Exit 3** is met by every target measured and said unmet, the start under a snapshot (DR-286: a direction).
 11. **Beta ends on its readings,** judged at each sprint's close; no date.
-12. **r5 is gamma's ground alone;** feel takes what play finds broken, and leads the round after.
+12. ~~r5 is gamma's ground alone; feel takes what play finds broken, and leads the round after.~~ Superseded by DR-360.
 13. **Register bankruptcy:** at the sprint's close, by the sweep's rule C, each row's text kept at the archive tag. Not before: the sprint's readings count those rows.
 
 Source: asks/2026-12-28-best-judgment.md. Supersedes: DR-243. Capability: VI-platform/layers.feature. Rows: OR-9547, OR-10420.
+
+### DR-360 · r5 closes the maturity gaps that hold back expressivity · 2026-12-28 · active
+
+"I would r5's scope is closing the longstanding maturity gaps that have been hindering expressivity and higher levels of creative development". A gap is r5's if it stops an author, or makes them write TypeScript to say a thing; seven are named in r5.md, each with its row and the reading that closes it. The builder's calls on it: a thing brought into the world in play, the drawn picayune, the second chain and a role that binds a condition come forward from gamma; beats, shapes, sagas, the kernel's new forms, the packages' move and the fight as a protocol stay out. The trade-off: r5 is longer than its week, and the demo's feel waits on it, except where play finds a break in trust.
+Source: asks/2026-12-28-r5-scope.md. Supersedes: DR-359's twelfth. Capability: VI-platform/layers.feature. Rows: OR-10374, OR-10480, OR-10481, OR-10482, OR-10483, OR-8707, OR-10450, OR-9547, OR-7850.
 
 ## Done
 

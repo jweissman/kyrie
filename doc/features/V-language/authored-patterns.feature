@@ -255,7 +255,7 @@ Feature: Generated stories that play authored patterns with local people, places
     Status: open (28 Dec)
     How: Stagings and StagingRoles in packages/kyr-lang. Threads and beats, the fourth and fifth, are OR-2220's; a role
       cast by calling is OR-8870
-    When: M22-gamma, Instruments
+    When: M22-beta r5, Instruments
 
   @OR-10451 @P3 @requirement
   Scenario: The language's parser shows a caller how to read Kyr, not its grammar's actions

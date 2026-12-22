@@ -1653,7 +1653,7 @@ Feature: Architecture and layers
       lines at the lake), so that an undertaking is not the opening's quest under another name | the owner, 28 December,
       passing on a review (asks/2026-12-28-process-views-first.md; DR-357)
     Status: open (28 Dec)
-    When: gamma
+    When: M22-beta r5
 
   @OR-10482 @P2 @direction
   Scenario: A world is built, asked and changed with no source in the language
@@ -1669,7 +1669,7 @@ Feature: Architecture and layers
     How: the solver's narrow type goes in with OR-10369. Then the lake's chain (OR-8707) is grown by the planner, and a
       second chain added as data alone; if that one still needs TypeScript, the line stops there. Relations stay the one
       authority, stored by relation (of 1,607, 247 hold facts; an indexed query under a microsecond)
-    When: gamma
+    When: M22-beta r5
 
   @OR-10483 @P2 @requirement
   Scenario: A thing, a household or a place comes into the world by an ordinary change
@@ -1682,4 +1682,4 @@ Feature: Architecture and layers
     How: entities have two owners, World.module and Campaign.compiled, kept in step by installation alone: one owner
       first. By the spike's reading, what installation brings in is in no command's delta; that mended here too. After
       OR-10374 and before the undertaking (OR-10480), whose history is read from the deltas
-    When: gamma
+    When: M22-beta r5
