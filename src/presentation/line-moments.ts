@@ -35,9 +35,9 @@ export interface Typed {
   down?: string[];
   // won: the end of a fight the company won, how many it was won over and whether unhurt (Narration.felled).
   won?: { over: number; unhurt?: true };
-  // bout: of a command of several fights (OR-8700), which one an end's line ends, its end's place among the command's
-  // ends; given only where there are several, so that each fight's end is its own, never one fight's said for all
-  // because their words are alike (OR-8701).
+  // bout: of a command of several fights (OR-8700), which one an end's line ends or a gain's came of, its end's place
+  // among the command's; given only where there are several, so that each fight's end is its own, never one fight's
+  // said for all because their words are alike (OR-8701).
   bout?: number;
   // got: one thing got, who and the thing in its line's words (CombatPresenter.got): said already, not said again.
   got?: { who: string; what: string };
@@ -67,6 +67,16 @@ export interface Typed {
   used?: string;
 }
 export class LineMoments {
+  // Of several fights in one command, which one each end ends and each gain came of (Typed: bout), so that two alike in
+  // what they gave are each told (OR-10309); none where there was one fight or none.
+  static bouts(events: readonly CombatEvent[]): ReadonlyMap<CombatEvent, number> {
+    const bouts = new Map<CombatEvent, number>();
+    let ended = 0;
+    for (const e of events) {
+      if (e.type === 'end') { bouts.set(e, ended++); } else if (e.type === 'gain' && ended) { bouts.set(e, ended - 1); }
+    }
+    return ended > 1 ? bouts : new Map<CombatEvent, number>();
+  }
   // How far off, in words.
   static readonly reaches: Record<Reach, string> = { near: 'not far off', off: 'some way off', far: 'a long way off',
     glass: 'far off, through the glass' };

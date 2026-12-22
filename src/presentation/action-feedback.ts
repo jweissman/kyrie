@@ -35,10 +35,11 @@ type Observed = NonNullable<CampaignView['module']['observations']>[number];
 export type FeedbackLine = Tidied & { rolled?: true; witnessed?: string; source?: string };
 type Told = { text: string; turning?: true; parted?: { told: string; logged: string } };
 type Taught = { id: string; text: string; credit?: true };
-// How a fight's lines are made: who is named how, whether it is a fight, and, of a command of several fights, their
-// ends in order, each fight's end known by its own (OR-8701).
+// How a fight's lines are made: who is named how, whether it is a fight, and, of a command of several fights, which of
+// them each end and gain is of (OR-8701, OR-10309).
 // used: of each event a thing's use brought about (an act whose source is a thing: a torch lit), the thing.
-type At = { names: Parameters<typeof CombatPresenter.format>[1]; fight: boolean; ends?: CampaignEvent['combat'];
+type At = { names: Parameters<typeof CombatPresenter.format>[1]; fight: boolean;
+  bouts: ReadonlyMap<CampaignEvent['combat'][number], number>;
   used?: ReadonlyMap<CampaignEvent['combat'][number], string> };
 // A count the act moved (coin, rations): what it is called, what there was and what there is (OR-5201: kept by its
 // fields where it is made, never written as words and read back).
@@ -283,8 +284,7 @@ export class ActionFeedbackView {
     // Set upon in the midst of something done with no fight of its own (a firebomb thrown through a crack), what came
     // of it is told before the fight, not lost (two cold players learned the brood was burned only from the reward).
     const split = event.prelude?.fought ?? 0, onset = event.prelude?.response;
-    const ends = event.combat.filter(e => e.type === 'end');
-    const at = { names, fight: event.combat.some(e => e.type === 'initiative'), ...ends.length > 1 ? { ends } : {} };
+    const at = { names, fight: event.combat.some(e => e.type === 'initiative'), bouts: LineMoments.bouts(event.combat) };
     if (!event.prelude) { return this.blows(event.combat, before, at); }
     // And the roll of what was done, before what came of it: a warning-off failed into a fight told no roll (CL-10).
     const rolled = event.combat.slice(0, split).filter(e => e.type === 'check').map(e => this.line(e, at));
@@ -300,7 +300,7 @@ export class ActionFeedbackView {
     const text = CombatPresenter.format(e, at.names, dice);
     return { text, ...ToldWitness.line(e), ...LineMoments.moment(e, at.names), ...Narration.gain(e, at.names),
       ...e.type === 'gain' && e.item ? { item: e.item } : {},
-      ...e.type === 'end' && at.ends ? { bout: at.ends.indexOf(e) } : {},
+      ...at.bouts.has(e) ? { bout: at.bouts.get(e)! } : {},
       ...e.type === 'status' && at.used?.get(e) ? { used: at.used.get(e)! } : {},
       ...e.type === 'check' || (e.type === 'save' && !at.fight) ? { rolled: true as const } : {} };
   }

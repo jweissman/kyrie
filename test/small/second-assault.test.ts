@@ -3,6 +3,10 @@ import { ModuleWriter } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
 import { ActionFeedbackView } from '../../src/presentation/action-feedback';
 import { PlayerView } from '../../src/presentation/player-view';
+import { PlayTranscript } from '../../src/session/play-transcript';
+import { CombatModel } from '../../src/ui/combat-model';
+import type { CombatEvent } from '../../src/model';
+import { Gauntlet } from '../support/gauntlet';
 
 // A band that comes at the company while it fights another is met in the same command, as the first was, and told
 // coming between the two fights (OR-8700): on the mage's first hour, as the corpse-lights' fight in the bone hall
@@ -70,7 +74,8 @@ describe('a command of several fights', () => {
     await t.perform('light_item(t__party_1__candle)');
     const said = (t.leaf.exchange?.lines ?? []).map(l => l.text);
     const ended = (t.leaf.exchange?.lines ?? []).flatMap(l => l.concluded ? [l.text] : []);
-    return { said, ended, feedback: ActionFeedbackView.read(t.campaign, t.campaign.history.at(-1)!, before) };
+    const event = t.campaign.history.at(-1)!;
+    return { said, ended, event, feedback: ActionFeedbackView.read(t.campaign, event, before) };
   };
   it('tells a fight won and the next lost each in its place, and is lost', async () => {
     const { said, ended, feedback } = await lit(12);
@@ -84,7 +89,7 @@ describe('a command of several fights', () => {
     expect(feedback.result).toStartWith('The fight is lost.');
   });
   it('tells two fights won each with its own end', async () => {
-    const { said, ended, feedback } = await lit();
+    const { said, ended, event, feedback } = await lit();
     // Each in its own words, over whom it was won (FightEnd); never "without a wound", Ama cut by each and mended in it
     // (OR-10181: the fight's record has the wound).
     expect(ended).toEqual(['The fight is won: the barrow-king has fallen.', 'The fight is won: the barrow-thane has fallen.']);
@@ -92,5 +97,21 @@ describe('a command of several fights', () => {
     expect(said.indexOf('The fight is won: the barrow-king has fallen.')).toBeLessThan(thane);
     expect(last).toBeGreaterThan(thane);
     expect(feedback.result).toBe('The fight is won over the barrow-thane.');
+    // And what each gave, though it gave the same (OR-10309), in the story's entry as on the page.
+    expect(said.filter(l => l === 'Ama gains 165 experience.')).toHaveLength(2);
+    const story = PlayTranscript.entry(event, feedback, { id: 1, said: 'Light', move: false, moved: false, place: 't__throne',
+      placeName: 'the high chamber', elapsed: 0 });
+    expect(story.lines.filter(l => l === 'Ama gains 165 experience.')).toHaveLength(2);
+  });
+  // On the fight's own page, both fights' ends, each with its own gain (OR-10309: "The fight is won over the slump" and
+  // "Tam, Wenna Hale, Tam and Wenna Hale each gain 165 experience", the blasting charge's end told nowhere).
+  it('ends each on the last fight\'s page, a company\'s gain in each said once', () => {
+    const battle = Gauntlet.encounter({ calling: 'warrior', mates: ['warrior'], foe: 'goblin', count: 1 }, 'ends');
+    const fight = [{ type: 'initiative', turn: 1, detail: '' }, { type: 'end', turn: 2, outcome: 'fighters', reason: 'elimination' },
+      ...['pc0', 'pc1'].map(target => ({ type: 'gain', turn: 2, actor: target, target, amount: 165, detail: 'experience' }))];
+    const after = CombatModel.ended(battle, [...fight, ...fight] as unknown as CombatEvent[]).after!;
+    expect(after).toHaveLength(4);
+    expect(after.slice(2)).toEqual(after.slice(0, 2));
+    expect(after[1]).toMatch(/^\S[^,]* and [^,]* each gain 165 experience\.$/);
   });
 });

@@ -185,13 +185,14 @@ export class Narration {
     let names: string[] = [];
     for (const line of lines) {
       const m = line.gained, prior = m ? out.at(-1)?.gained : undefined;
-      if (m && prior && prior.amount === m.amount && prior.what === m.what) {
+      if (m && prior && prior.amount === m.amount && prior.what === m.what && out.at(-1)!.bout === line.bout) {
         // A name was capitalised as the start of its own sentence ("The Ninth Assessor gains…"); inside a list it is
         // not.
         names = [...names, m.who.replace(/^(The|A|An) /, w => w.toLowerCase())];
         const was = out.at(-1)!.ended, who = `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
         out[out.length - 1] = this.other(`${who} each gain ${m.amount} experience${m.what}.`,
-          { gained: { ...m, who }, update: true, ...was && line.ended ? { ended: { ...was, who, gain: 'each gain' } } : {} });
+          { gained: { ...m, who }, update: true, ...line.bout === undefined ? {} : { bout: line.bout },
+            ...was && line.ended ? { ended: { ...was, who, gain: 'each gain' } } : {} });
       } else { out.push(line); names = m ? [m.who] : []; }
     }
     return out;

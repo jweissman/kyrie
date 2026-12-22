@@ -160,15 +160,19 @@ export class CombatModel {
   // command told after each of its fights ended, before another began (the end, and the experience gained).
   static ended(battle: Battle, told: CombatEvent[], { called, faces, said }: { called?: ReadonlyMap<string, string>;
     faces?: ReadonlyMap<string, Face>; said?: ReadonlyMap<string, string> } = {}): CombatScreen {
-    const lines: Tidied[] = [], state = this.called(battle.state, called);
+    const fights: Tidied[][] = [], state = this.called(battle.state, called);
     let over = false;
     for (const e of told) {
+      if (e.type === 'end') { fights.push([]); }
       over = e.type === 'end' || (over && e.type !== 'initiative');
       const line = over && e.type !== 'action' ? CombatPresenter.format(e, state) : '';
       // Each with what it gained, so that several who each gain the same are said once (Narration.gain).
-      if (line) { lines.push({ text: line, ...LineMoments.moment(e, state), ...Narration.gain(e, state) }); }
+      if (line) { fights.at(-1)!.push({ text: line, ...LineMoments.moment(e, state), ...Narration.gain(e, state) }); }
     }
-    const after = [...new Set(Narration.tidy(lines))], built = this.build(battle, called, faces, { said });
+    // Each fight's told apart: two in one command had been told by the first's end alone, and their gains joined as one
+    // ("Tam, Wenna Hale, Tam and Wenna Hale each gain 165 experience", OR-10309).
+    const after = fights.flatMap(lines => [...new Set(Narration.tidy(lines))]);
+    const built = this.build(battle, called, faces, { said });
     // What it cost is what the command's fights cost (told: each fight's record, the one fought last among them), as
     // it ends (impatient-presser-v3-3, P100-P106: Wenna's second wind against the slump, 7 to 13, said "unhurt" at the
     // end of the blasting charge's fight that followed it; OR-10301).
