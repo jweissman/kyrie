@@ -34,9 +34,12 @@ describe('World › The opening dungeon, unmistakable', () => {
         if (way) { s = way.said; }
         const found = way?.o;
         if (step !== 'through') { expect([step, found?.label]).toEqual([step, expect.any(String)]); }
-        const said = await AsMeant.ask(r, JSON.stringify({ act: found?.id ?? RunnerFight.through }));
-        expect([step, 'error' in said ? said.error : '']).toEqual([step, '']);
-        s = said as Said;
+        // Fought through, and through again where it halts to say it goes hard (the buck keeps his strength a while).
+        for (let n = 0; n < (step === 'through' ? 4 : 1) && (n === 0 || s.moment === 'fight'); n++) {
+          const said = await AsMeant.ask(r, JSON.stringify({ act: found?.id ?? RunnerFight.through }));
+          expect([step, 'error' in said ? said.error : '']).toEqual([step, '']);
+          s = said as Said;
+        }
         expect([step, !!s.end || rows(s).length > 0]).toEqual([step, true]);
         if (step === 'through') { fights++; }
       }
