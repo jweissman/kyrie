@@ -118,7 +118,8 @@ describe('Pleasure › The antler tavern (a Fun Friday)', () => {
     expect(c.world.one('state', 'region__s1_ant_room')).toMatch(/greenwood$/);
     // No hunt before the morning after (re-premised 6 December, town-1210: asked of Oswy in the taproom from first
     // light, no rule moving him to the woods' edge, which the golden walk's reads had paid for on every turn).
-    s = await RunnerFind.act(r, s, /^Out to Finnan's house/);
+    // "Out to" as it is led among the four; "To" as it stands beyond them, the life's own aim before it.
+    s = await RunnerFind.act(r, s, /^(?:Out t|T)o Finnan's house/);
     expect(rows(s).some(l => /^Go after the elk/.test(l))).toBe(false);
     s = await RunnerFind.act(r, s, /^Wait until dark/);
     s = await RunnerFind.act(r, s, /^Wait until first light/);

@@ -409,6 +409,7 @@ export class Origins {
     if (!SettlementWriter.rooms(region, s).taproom) { return { ...bound, values: { ...bound.values, incident: '' } }; }
     const told = RegionUndertown.noticed(region, s), keeper = this.said(s.innkeeper);
     return { ...bound, imports: { ...bound.imports, inn: this.inn(s),
+      keeper: [`region.${s.id}_innkeeper`, 'group'],
       ...told ? { notice: [`region.${s.id}_u_notice`, 'fact'] as [string, string] } : {} }, values: { ...bound.values,
       incident: this.incident('unhired', { host: keeper, ...told ? { told: '1' } : {} }) } };
   }
