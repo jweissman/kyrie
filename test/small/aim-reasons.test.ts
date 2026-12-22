@@ -2,7 +2,6 @@ import { describe, expect, it } from 'bun:test';
 import { ModuleWriter } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
 import { GoldBreach } from '../support/gold-breach';
-import { AimFrontier } from '../../src/presentation/aim-frontier';
 import { AimAside } from '../../src/presentation/aim-aside';
 import { AimLeading } from '../../src/presentation/aim-lead';
 import { AimWaits } from '../../src/presentation/aim-waits';
@@ -167,7 +166,7 @@ describe('the gold\'s contract, of reasons', () => {
     const t = (await Tiny.start(woods(), { horizon: ['probing'] })).follow('aim'), g = t.glance;
     const plain = g.acts.map(a => ({ ...a, continues: undefined }));
     const said = (x: string) => ({ ...g, acts: plain, need: [x], continuance: { kind: 'frontier' as const, said: x } });
-    expect(GoldBreach.of(t.campaign, said(AimFrontier.unfound), t.screen)).toMatch(/names t__back/);
+    expect(GoldBreach.of(t.campaign, said(AimAside.unfound), t.screen)).toMatch(/names t__back/);
     expect(GoldBreach.of(t.campaign, said('You do not know the way to the back-stone yet.'), t.screen)).toBeUndefined();
     const led = GoldBreach.led(t.campaign, g);
     expect(led).toMatchObject({ gold: 'To the edge of the woods', at: 't__green' });

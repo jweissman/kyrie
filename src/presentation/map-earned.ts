@@ -44,10 +44,12 @@ export class MapEarned {
   // the price, and what is in the purse.
   static short(campaign: CampaignView): { price: number; have: number } | undefined {
     const price = this.price(campaign), have = Knowing.coin(campaign, campaign.playerActor ?? 'party') ?? 0;
-    if (have >= price || CompanySenses.mapSources(campaign, false).size) { return undefined; }
-    const sold = CompanySenses.mapSources(campaign, true), here = Knowing.here(campaign);
-    const known = here && (sold.has(here) || KnownWays.first(campaign, here, id => sold.has(id)));
-    return known ? { price, have } : undefined;
+    if (have >= price || this.known(campaign, CompanySenses.mapSources(campaign, false))) { return undefined; }
+    return this.known(campaign, CompanySenses.mapSources(campaign, true)) ? { price, have } : undefined;
+  }
+  private static known(campaign: CampaignView, places: Set<string>): boolean {
+    const here = Knowing.here(campaign);
+    return !!here && places.size > 0 && (places.has(here) || !!KnownWays.first(campaign, here, id => places.has(id)));
   }
   private static coin(p: Predicate): number | undefined {
     if (p.kind === 'and') { return this.coin(p.left) ?? this.coin(p.right); }

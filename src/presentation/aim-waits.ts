@@ -1,7 +1,9 @@
 import type { CampaignView } from '../campaign-view';
-import { type Objective, type Operator, type Predicate, EntityIndex, ModuleWriter } from 'kyr-lang';
+import { type Call, type Objective, type Operator, type Predicate, EntityIndex, ModuleWriter } from 'kyr-lang';
 import { AimAdvances } from './aim-advances';
 import { AimLeads } from './aim-leads';
+import { CampaignReading } from './campaign-reading';
+import { CompanySenses } from './company-senses';
 import { CompanyRecall } from './company-recall';
 import { Undertakings } from './undertakings';
 import { Knowing } from './knowing';
@@ -18,6 +20,7 @@ import type { Screen } from './screen-types';
 // acts, or nothing (the hour), and not where anyone is, holds or fails the same wherever the act is offered.
 // sleep: what lifts it is a night's sleep, weary or waiting for the light, so a bed leads (OR-7537, OR-10378), or, for
 // the light, the wait for it; else nothing the company can do.
+interface Due { watch: number; coin?: number }
 export interface AimWait { said: string; sleep?: true }
 export class AimWaits {
   static readonly slept = 'Your aim waits until you have slept.';
@@ -36,7 +39,7 @@ export class AimWaits {
       else if (at === undefined || AimLeads.offered(campaign, at, new Set([act.id])).length) { return undefined; }
     }
     // Weary bars one of them: sleep lifts it (a bed leads); else, the hour alone bars one, the light; else said
-    // plainly, where nothing else keeps one of them from being done (AimFrontier says who is away).
+    // plainly, where nothing else keeps one of them from being done (AimAside.frontier says who is away).
     if (bars.some(b => b.includes('weary'))) { return { said: this.slept, sleep: true }; }
     if (bars.some(b => b.every(x => x === 'dark'))) { return { said: this.light, sleep: true }; }
     return bars.length === acts.length ? { said: this.now } : undefined;
@@ -125,5 +128,45 @@ export class AimWaits {
   }
   private static conjuncts(p: Predicate): Predicate[] {
     return p.kind === 'and' ? [...this.conjuncts(p.left), ...this.conjuncts(p.right)] : [p];
+  }
+  // What an aim that ends on a day wants by then, read of the rules that end it (OR-10378): "Keep 100 coin for your
+  // house's creditor. His man comes on the fifth day" is met by no act, only by the day (watch(clock) >= 576) and the
+  // coin in the purse then (quantity(party, gold) >= 100). The page had said that what it waits on was still to be
+  // found, at every place, for the whole of an heir's first days.
+  // The first day a rule ends the aim by, and the coin any that does so asks for; none where no clock ends it.
+  private static due(campaign: CampaignView, def: Objective): Due | undefined {
+    return CampaignReading.derived(campaign, 'aim due', [def], () => {
+      const waits: Call[] = [];
+      ModuleWriter.conditionCalls(def.when, c => { waits.push(c); return c; });
+      const by = CompanySenses.making(campaign.module, waits);
+      const [watch] = by.flatMap(r => this.least(r.when, 'watch', 'clock')).toSorted((a, b) => a - b);
+      const [coin] = by.flatMap(r => this.least(r.when, 'quantity', 'gold')).toSorted((a, b) => b - a);
+      return watch === undefined ? undefined : { watch, ...coin === undefined ? {} : { coin } };
+    });
+  }
+  // Whether the aim waits for a day at all: with no place its words or its rules name, no room is explored for it.
+  static dated(campaign: CampaignView, def: Objective): boolean { return !!this.due(campaign, def); }
+  // The numbers a condition wants a measure of its last argument to come to, under its ands.
+  private static least(p: Predicate, name: string, last: string): number[] {
+    if (p.kind === 'and') { return [...this.least(p.left, name, last), ...this.least(p.right, name, last)]; }
+    return p.kind === 'compare' && p.operator === '>=' && p.left.kind === 'call' && p.left.name === name
+      && p.left.args.at(-1) === last && p.right.kind === 'number' ? [p.right.value] : [];
+  }
+  // Whether the coin it wants by its day is not in the purse yet: what raises coin is its step (AimAdvances).
+  static short(campaign: CampaignView, def: Objective): boolean {
+    const coin = this.due(campaign, def)?.coin;
+    return coin !== undefined && this.purse(campaign) < coin;
+  }
+  // What stands, said: how long until its day, and the coin it wants then.
+  static dueSaid(campaign: CampaignView, def: Objective): string | undefined {
+    const due = this.due(campaign, def);
+    if (!due || due.watch <= campaign.elapsed) { return undefined; }
+    const when = Undertakings.until(campaign, due.watch), have = this.purse(campaign);
+    return due.coin === undefined ? `Your aim waits for its day, ${when}.`
+      : have < due.coin ? `Your aim wants ${due.coin} coin ${when}. You have ${have}.`
+        : `Your aim waits for its day, ${when}. You have the ${due.coin} coin it wants.`;
+  }
+  private static purse(campaign: CampaignView): number {
+    return Knowing.coin(campaign, campaign.playerActor ?? 'party') ?? 0;
   }
 }

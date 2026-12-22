@@ -13,7 +13,7 @@ import { CompanyLight } from './company-light';
 import { AimLeading, type AimLead } from './aim-lead'; import { AimAside } from './aim-aside'; import type { Promoted } from './glance-types';
 import { KnownWays } from './known-ways';
 import { Passages } from './passages';
-import { AimAdvances } from './aim-advances'; import { AimFrontier } from './aim-frontier';
+import { AimAdvances } from './aim-advances';
 import { Outmatched } from './outmatched';
 import { Guarded } from './guarded';
 import { Shut } from './shut';
@@ -133,7 +133,7 @@ export class AimContinuity {
     }
     const grave = acting[0];
     if (grave) {
-      return { acts, continuance: { kind: 'led', witness: grave.choice, said: AimFrontier.risky(grave.label) } };
+      return { acts, continuance: { kind: 'led', witness: grave.choice, said: AimAside.risky(grave.label) } };
     }
     const within = world.within ? this.inward(campaign, screen, { acts, eligible, lead, cands, world }) : undefined;
     if (within?.continuance.kind === 'gilded') { return within; }
@@ -158,7 +158,7 @@ export class AimContinuity {
     // With nothing led here but the bare ways on, the way out toward the town (OR-411: in the ossuary, the crypt's
     // stair up barred and dark, the gold had gone to the crypt and back nine times, nothing marked).
     const bare = acts.length > 0 && acts.every(a => a.why === 'way');
-    const said = AimFrontier.said(campaign, screen.place.id, lead, tried);
+    const said = AimAside.frontier(campaign, screen.place.id, lead, tried);
     return { acts: bare ? this.townward(campaign, at) : acts, continuance: { kind: 'frontier', said } };
   }
   // A keeper beyond the company on the aim's way (AimAside.guarded): the gold into it taken off (guarded), else what
@@ -445,7 +445,7 @@ export class AimContinuity {
     const way = into[0] ?? this.sprung(at, { to, unlit }) ?? this.onward(campaign, screen,
       at.eligible.filter(c => !unlit?.has(to.get(c.exit ?? '')?.destination.id ?? '')), next);
     if (!way) {
-      const risky = AimFrontier.on(at.cands, this.grave, c => to.get(c.exit ?? '')?.destination.id === next);
+      const risky = AimAside.risked(at.cands, this.grave, c => to.get(c.exit ?? '')?.destination.id === next);
       return { acts: at.acts, continuance: { kind: 'frontier', said: risky ?? said } };
     }
     const rest = at.acts.filter(a => a.choice !== way.choice).map(a => this.plain(a));
@@ -542,7 +542,7 @@ export class AimContinuity {
     // its own had acted on it, so the gold went round by the green and the store (OR-8860).
     const first = KnownWays.first(campaign, here, id => id !== here && step.has(id), { able: true })
       ?? this.planned(campaign, here, lead)
-      ?? AimLeading.mouth(campaign, AimLeading.stand(campaign, screen), new Set(lead.next));
+      ?? AimLeading.onward(campaign, AimLeading.stand(campaign, screen), lead);
     // Where the step is to stand here until the day (AimPlaced), the wait for first light acts on it.
     const dawn = lead.source === 'placed' && lead.next[0] === screen.place.id;
     return cands.filter(c => {

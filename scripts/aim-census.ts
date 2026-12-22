@@ -7,7 +7,7 @@ import { GoldRounds, type Life } from '../test/support/gold-rounds';
 import { HonestPlayer } from '../test/support/honest-player';
 import { AimLeading } from '../src/presentation/aim-lead';
 import { Undertakings } from '../src/presentation/undertakings';
-import { AimFrontier } from '../src/presentation/aim-frontier';
+import { AimAside } from '../src/presentation/aim-aside';
 
 interface Turn { move: number; at: string; aim: string; lead: string; said: string; state: string; next: string }
 
@@ -47,7 +47,7 @@ export class AimCensus {
         for (const t of r.turns) { console.log(`  ${t.move} @${t.at} [${t.state}] ${t.aim} <${t.lead}> ${t.said} -> ${t.next}`); }
       }
     }
-    const generic = all.filter(t => t.said === AimFrontier.unfound).length, by = new Map<string, number>();
+    const generic = all.filter(t => t.said === AimAside.unfound).length, by = new Map<string, number>();
     for (const t of all) { by.set(`${t.aim}: ${t.said}`, (by.get(`${t.aim}: ${t.said}`) ?? 0) + 1); }
     console.log(`${walked} turns, ${all.length} at a frontier, ${generic} saying the generic line`);
     for (const [k, n] of [...by].toSorted((a, b) => b[1] - a[1])) { console.log(`${n}\t${k}`); }

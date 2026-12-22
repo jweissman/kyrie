@@ -1303,7 +1303,7 @@
     "test/small/aim-by-known-ways.test.ts": 900,
     "test/small/aim-continuity.test.ts": 1135,
     "test/small/aim-lead.test.ts": 1292,
-    "test/small/aim-reasons.test.ts": 3600,
+    "test/small/aim-reasons.test.ts": 2100,
     "test/small/aim-row-act.test.ts": 1392,
     "test/small/aim-row-resolve.test.ts": 1770,
     "test/small/aim-said-where-it-bears.test.ts": 574,

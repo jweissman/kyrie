@@ -193,6 +193,8 @@ import kept from '../../ratchets.json';
 // OR-10066).
 // +1: one of the company down never carried into a band that would fall on it, on the care and the inhabitants
 // (run2c-1225, OR-10022).
+// +1: an aim's reasons, each class of what stands said and led by, on the probing, services, belongings and inhabitants
+// (round-1228, OR-10378).
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {

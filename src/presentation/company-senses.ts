@@ -1,6 +1,6 @@
 import type { CampaignView } from '../campaign-view';
-import { ModuleWriter, ObservationText, World, type Entity, type Module, type Objective, type Observation,
-  type Predicate, type WorldRule } from 'kyr-lang';
+import { ModuleWriter, ObservationText, type Call, type Entity, type Module, type Objective, type Observation,
+  type Predicate, type World, type WorldRule } from 'kyr-lang';
 import type { PassageModel } from './passage-model';
 import { AimWords } from './aim-words';
 import type { CardTable } from './screen-types';
@@ -114,9 +114,10 @@ export class CompanySenses {
     return AimWords.strangers(campaign.world, o).includes(who) ? AimWords.whereabouts(campaign.world, who)[0]
       : undefined;
   }
-  // The rules that make one of these come about, each by its key (World.key): what ends an aim by its day (AimDue).
-  static making(module: Module, wanted: ReadonlySet<string>): WorldRule[] {
-    return (module.rules ?? []).filter(r => r.effects.some(e => e.kind === 'assert' && wanted.has(World.key(e.call))));
+  // The rules that make one of these come about: what ends an aim by its day (AimWaits.due).
+  static making(module: Module, wanted: readonly Call[]): WorldRule[] {
+    return (module.rules ?? []).filter(r => r.effects.some(e => e.kind === 'assert' && wanted.some(c =>
+      c.name === e.call.name && c.args.length === e.call.args.length && c.args.every((x, i) => x === e.call.args[i]))));
   }
   // Whether someone is the company's own family (kin: the drover's son's mother), known before the life's first day.
   static family(campaign: CampaignView, who: string): boolean {

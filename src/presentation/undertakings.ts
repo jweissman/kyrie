@@ -260,4 +260,9 @@ export class Undertakings {
     const a = id.split('_'), b = of.split('_');
     return a.length === b.length && a.length > 2 && a.slice(0, -1).join('_') === b.slice(0, -1).join('_');
   }
+  // How long until a day an aim waits for, in days.
+  static until(campaign: CampaignView, watch: number): string {
+    const days = FictionalTime.day(watch) - FictionalTime.day(campaign.elapsed);
+    return days > 1 ? `in ${days} days` : days ? 'tomorrow' : 'today';
+  }
 }

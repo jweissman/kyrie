@@ -198,7 +198,7 @@ export class KnownWays {
     return Passages.leaves(m, from, on) ? [] : on;
   }
   // Toward a place the company was told of that no way it knows comes to: the place one way on from the nearest it has
-  // been in, back from that place by the fewest ways (AimTold), never across the open country, which is the map's.
+  // been in, back from that place by the fewest ways (AimLeading.told), never across the open country: the map's.
   static told(campaign: CampaignView, place: string): string | undefined {
     const w = campaign.world, been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party');
     const byId = EntityIndex.of(campaign.module.entities).byId, seen = new Set([place]);

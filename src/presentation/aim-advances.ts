@@ -4,7 +4,7 @@ import type { CampaignView } from '../campaign-view';
 import { type Call, type Module, type Objective, type Operator, type Predicate, ModuleWriter } from 'kyr-lang';
 import { Undertakings } from './undertakings';
 import { AimLeads } from './aim-leads';
-import { AimDue } from './aim-due';
+import { AimWaits } from './aim-waits';
 import { CampaignReading } from './campaign-reading';
 import { ChoiceWording } from './choice-wording';
 import { Unread } from './unread';
@@ -235,11 +235,11 @@ export class AimAdvances {
     const def = Undertakings.followed(campaign);
     return !!def && this.short(campaign, def);
   }
-  // Or by the day it ends on (the heir's creditor: AimDue), while the purse has not come to what it wants then.
+  // Or by the day it ends on (the heir's creditor: AimWaits.short), while the purse has not come to what it wants then.
   private static short(campaign: CampaignView, def: Objective): boolean {
     const read: Call[] = [];
     this.reads(def.when, read);
-    return read.some(c => c.name === 'quantity' && c.args[1] === 'gold') || AimDue.short(campaign, def);
+    return read.some(c => c.name === 'quantity' && c.args[1] === 'gold') || AimWaits.short(campaign, def);
   }
   // What an aim waits on, call by call, and a rule away what makes it so (the herbs given the fever's mother are
   // kept, and a rule doses the child); never where the company is, nor what is in the purse, which every way and

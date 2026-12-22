@@ -10,7 +10,6 @@ import { DangerSense } from '../../src/presentation/danger-sense';
 import type { Campaign } from '../../src/campaign/campaign';
 import { AimAdvances } from '../../src/presentation/aim-advances';
 import { AimAside } from '../../src/presentation/aim-aside';
-import { AimFrontier } from '../../src/presentation/aim-frontier';
 import { type Objective, EntityIndex, ModuleWriter } from 'kyr-lang';
 
 // The gold's contract read at one turn, apart from GoldRounds (which begins whole lives), so that a fragment's spec on
@@ -42,7 +41,7 @@ export class GoldBreach {
   // "What it waits on is still to be found" is true only where nothing the company knows bears on the aim (OR-10378):
   // never of one that names a place, or waits on the company to have been to one, whose own reason is the frontier's.
   private static blank(c: Campaign, said: string, followed: Objective): string | undefined {
-    if (said !== AimFrontier.unfound) { return undefined; }
+    if (said !== AimAside.unfound) { return undefined; }
     const byId = EntityIndex.of(c.module.entities).byId;
     const at = [...Stakes.named(c, followed), ...AimAdvances.unreached(c)]
       .find(id => ['room', 'site', 'level', 'settlement'].includes(byId.get(id)?.space?.kind ?? ''));
@@ -54,7 +53,7 @@ export class GoldBreach {
   static denied(c: Campaign, before: { gold?: string; aim?: string; at: string }, g: Glance): string | undefined {
     const k = g.continuance, aim = Undertakings.followed(c)?.id, at = Knowing.here(c);
     if (!before.gold || k?.kind !== 'frontier' || aim !== before.aim || at === before.at) { return undefined; }
-    const denies = [AimFrontier.unfound, AimFrontier.idled].includes(k.said) || k.said.startsWith(AimAside.unmapped);
+    const denies = [AimAside.unfound, AimAside.idled].includes(k.said) || k.said.startsWith(AimAside.unmapped);
     return denies ? `gold on ${before.gold} from ${before.at}, and at ${at} the page denies it: ${k.said}` : undefined;
   }
   // The way the gold leads by now, as denied reads it at the next turn.
