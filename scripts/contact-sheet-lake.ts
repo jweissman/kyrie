@@ -28,7 +28,7 @@ export class SheetLake {
       for (const place of SheetLake.ways.slice(0, 2)) { await SheetLake.to(d, place); }
       // The next stretch is a step on the map, not a row of the four: walked by its command.
       await page.evaluate(() => (window as unknown as { kyrieMono: { act(c: string, s: string): void } })
-        .kyrieMono.act('go(region__tw188_209,region__t209)', 'Across country'));
+        .kyrieMono.act('travel:region__t209', 'Across country'));
       await d.settle();
     });
     await cam.step('lakeside', 'The lakeside', () => SheetLake.to(d, SheetLake.ways[3]!));
