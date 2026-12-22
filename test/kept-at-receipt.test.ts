@@ -37,8 +37,9 @@ describe('a game kept by the page\'s host', () => {
     await host.handle({ kind: 'creation' });
     await host.handle({ kind: 'set-out', rolled: true, apart: true });
     // What the world held through the first frame (wren's factors, brood-hollow and drover) is taken up as the frame
-    // goes, before the game is kept: the receipts read a moment after it have it, so that the page's first press, waiting for it as
-    // they do, is its act alone (OR-8825: taken up only once the new world was keyed, the press had paid for it).
+    // goes, before the game is kept: the receipts read a moment after it have it, so that the page's first press,
+    // waiting for it as they do, is its act alone (OR-8825: taken up only once the new world was keyed, the press had
+    // paid for it).
     await new Promise(resolve => setTimeout(resolve, 0));
     const first = await host.handle({ kind: 'receipts' }) as { id: string }[];
     expect(first.length).toBeGreaterThan(0);
