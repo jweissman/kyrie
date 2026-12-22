@@ -7,10 +7,11 @@ import { SheetWalks, type SheetRun } from './contact-sheet-walks';
 // lake's shore, the fishing-hut on it, its fisher asked, and the map with the hut on it.
 //   bun scripts/contact-sheets.ts --walks lake --sizes 1280x800,390x844
 export class SheetLake {
-  // A country whose lake lies a stretch from its first town, its hut's fisher with the cat's bell (test/lake-elements holds
-  // that such countries are; this one is only pictured).
-  static readonly world = 'lake67';
-  static readonly ways = ['s1_green', 't187', 't186', 'lk207_lakeside', 'lk207_lakeside_hut'];
+  // A country whose lake lies three stretches from its first town, its hut's fisher with the lamp: this one is only
+  // pictured (test/lake-elements holds that such countries are).
+  static readonly world = 'c3';
+  static readonly ways = ['s1_green', 't188', 'lk210_lakeside', 'lk210_lakeside_hut'];
+  static readonly across = ['t208', 't227', 't248'];
   private static to(d: MonoDriver, place: string): Promise<void> {
     return d.pick(c => c.id === `exit:region__${place}`, `the way to ${place}`);
   }
@@ -26,13 +27,15 @@ export class SheetLake {
     });
     await cam.step('country', 'The country beside the lake', async () => {
       for (const place of SheetLake.ways.slice(0, 2)) { await SheetLake.to(d, place); }
-      // The next stretch is a step on the map, not a row of the four: walked by its command.
-      await page.evaluate(() => (window as unknown as { kyrieMono: { act(c: string, s: string): void } })
-        .kyrieMono.act('travel:region__t186', 'Across country'));
-      await d.settle();
+      // The stretches between are steps on the map, not rows of the four: set out for as the map does.
+      for (const place of SheetLake.across) {
+        await page.evaluate(c => (window as unknown as { kyrieMono: { act(c: string, s: string): void } })
+          .kyrieMono.act(c, 'Across country'), `travel:region__${place}`);
+        await d.settle();
+      }
     });
-    await cam.step('lakeside', 'The lakeside', () => SheetLake.to(d, SheetLake.ways[3]!));
-    await cam.step('hut', 'The fishing-hut, the cat on its nets', () => SheetLake.to(d, SheetLake.ways[4]!));
+    await cam.step('lakeside', 'The lakeside', () => SheetLake.to(d, SheetLake.ways[2]!));
+    await cam.step('hut', 'The fishing-hut, the ring over its door', () => SheetLake.to(d, SheetLake.ways[3]!));
     await cam.step('fisher', 'Its fisher, talked to', () => d.pick(c => /^Talk to /.test(c.label), 'the fisher'));
     await d.back().catch(() => undefined);
     await cam.step('map', 'The map, the hut on it', async () => { await page.keyboard.press('Escape'); await d.key('m'); });
