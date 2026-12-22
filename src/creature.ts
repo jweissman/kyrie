@@ -30,6 +30,7 @@ export interface ItemInstance {
 }
 // raceId is what the creature is: an ancestry (a person, who has a class) or a species (which has none).
 export interface Creature {
+  alignment?: import('./rules/catalog-schema').Alignment;
   id: string; name: string; raceId: string; classId?: string; backgroundId?: string; professionId?: string;
   traits?: string[]; generation?: { trace: string[] };
   // A painting chosen to be them, by its id in the collection: the protagonist's, chosen at creation.
@@ -88,6 +89,10 @@ export class CreatureSchema {
   static readonly attributes: Attribute[] = ActorValues.attributes;
   // What was chosen to be them: a likeness, a painting's id; a sign, one of Imbar's sky's.
   private static marks(creature: Creature) {
+    if (creature.alignment !== undefined
+      && !['lawful good', 'neutral good', 'chaotic good', 'lawful neutral', 'neutral', 'chaotic neutral', 'lawful evil', 'neutral evil', 'chaotic evil'].includes(creature.alignment)) {
+      throw new Error(`${creature.id}: unknown alignment ${creature.alignment}`);
+    }
     if (creature.likeness !== undefined && (typeof creature.likeness !== 'string' || !creature.likeness)) {
       throw new Error(`${creature.id}: a likeness is a painting's id`);
     }

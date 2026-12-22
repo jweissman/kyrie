@@ -3,6 +3,7 @@
   "ancestries": {
     "human": {
       "name": "Human",
+      "combatRoles": ["fighter", "skirmisher", "healer"],
       "description": "Humans of the settled riverlands: farmers, carters, clerks and soldiers, quick to take up a new trade and to turn a hand to whatever is wanted.",
       "account": [
         "Humans are the most numerous of the peoples and the greater part of most countries. Their skin runs from the pale of the north to the brown of the river country, their hair from flax to black, and they age quickly beside elves and dwarves.",
@@ -37,7 +38,7 @@
       "traits": [
         "humanoid",
         "adaptable",
-        "versatile"
+        "lineage_versatile"
       ],
       "source": {
         "orsino": "ancestry:human",
@@ -47,6 +48,7 @@
     },
     "elf": {
       "name": "Elf",
+      "combatRoles": ["skirmisher", "blaster", "controller"],
       "description": "Elves of the frontier woods, long-lived and light on their feet: little escapes their eyes, and magic finds them hard to hold.",
       "account": [
         "Elves are few, and fewer in the open country. Pale or nut-brown, with pointed ears, fine features and no beard, they look out of large eyes, often of a colour humans do not have: green-gold, violet, the grey of rain.",
@@ -77,7 +79,7 @@
       },
       "traits": [
         "humanoid",
-        "agile",
+        "lineage_nimble",
         "perceptive"
       ],
       "forbiddenTraits": [
@@ -91,6 +93,7 @@
     },
     "dwarf": {
       "name": "Dwarf",
+      "combatRoles": ["tank", "healer"],
       "description": "Dwarves of the frontier hills, slow to anger and slower to die: poison, sickness and hardship take a long time to wear them down.",
       "account": [
         "Dwarves are the folk of the mountains, the frost country and the desert saltworks. Their skin is weathered, their eyes deep-set, and their hands hard from stone; women as well as men may wear the beard, braided long.",
@@ -118,8 +121,8 @@
       },
       "traits": [
         "humanoid",
-        "sturdy",
-        "tough"
+        "lineage_sturdy",
+        "lineage_sturdy"
       ],
       "source": {
         "orsino": "ancestry:dwarf",
@@ -166,6 +169,7 @@
     },
     "gnoll": {
       "name": "Gnoll",
+      "combatRoles": ["skirmisher", "fighter"],
       "difficult": "gnoll blood",
       "description": "A hyena-featured person of the plains' edge, strong and enduring, who hunts in packs.",
       "account": [
@@ -240,6 +244,7 @@
     },
     "halfling": {
       "name": "Halfling",
+      "combatRoles": ["skirmisher"],
       "description": "A small, lucky person of the low plains.",
       "account": [
         "Halflings are the most comfortable people in the land, and they mean to stay that way. Curly-haired and ruddy-cheeked, they go on broad bare feet that seldom need boots, dress well when they can, and eat six meals a day.",
@@ -268,8 +273,8 @@
       },
       "traits": [
         "humanoid",
-        "nimble",
-        "lucky"
+        "lineage_nimble",
+        "lineage_lucky"
       ],
       "source": {
         "orsino": "ancestry:halfling",
@@ -367,6 +372,7 @@
     },
     "half_orc": {
       "name": "Half-orc",
+      "combatRoles": ["fighter", "tank"],
       "description": "A person of orcish and human blood, strong and hardy, and often met with prejudice among humans.",
       "account": [
         "Half-orcs have grey-green skin, a heavy brow and lower teeth that push forward like small tusks. Many carry scars, and not all of them from fighting.",
@@ -393,8 +399,8 @@
       },
       "traits": [
         "humanoid",
-        "versatile",
-        "fierce"
+        "lineage_versatile",
+        "lineage_fierce"
       ],
       "source": {
         "orsino": "ancestry:half_orc",
@@ -404,6 +410,7 @@
     },
     "lizardfolk": {
       "name": "Lizardfolk",
+      "combatRoles": ["skirmisher", "tank", "fighter"],
       "description": "Lizardfolk of the marshes: strong, hardy and at home in the water, patient hunters who keep a bargain to the letter.",
       "account": [
         "Lizardfolk are a reptilian people of the swamps and the water's edge, scaled in greens and browns, blunt-snouted, with a crest along the skull. They keep still a long time, and then are quick.",
@@ -437,7 +444,7 @@
       },
       "traits": [
         "humanoid",
-        "nimble",
+        "lineage_nimble",
         "curious"
       ],
       "source": {
@@ -661,6 +668,7 @@
     },
     "minotaur": {
       "name": "Minotaur",
+      "combatRoles": ["tank", "fighter"],
       "difficult": "minotaur blood",
       "description": "A bull-headed person, powerful and patient, a keeper of difficult ways.",
       "account": [
@@ -700,6 +708,7 @@
     },
     "ogre": {
       "name": "Ogre",
+      "combatRoles": ["tank", "fighter"],
       "difficult": "ogre blood",
       "description": "A huge, idle person of the waste, quick to anger and slow to forget.",
       "account": [
@@ -825,6 +834,7 @@
     },
     "kobold": {
       "name": "Kobold",
+      "combatRoles": ["skirmisher", "controller"],
       "difficult": "kobold blood",
       "description": "A small, cowardly reptile person of the dark places, cruel and a maker of traps.",
       "account": [

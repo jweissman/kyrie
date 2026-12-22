@@ -18,6 +18,7 @@ export class CombatProjection {
         ? { traits: [...new Set([...original?.traits ?? [], ...fighter.traits ?? []])] } : {}),
       ...(original?.backgroundId ? { backgroundId: original.backgroundId } : {}),
       ...(original?.likeness ? { likeness: original.likeness } : {}),
+      ...(fighter.alignment ? { alignment: fighter.alignment } : {}),
       ...(original?.persona ? { persona: original.persona } : {}),
       id: fighter.id, name: fighter.name, raceId: fighter.raceId,
       ...fighter.classId ? { classId: fighter.classId } : {},
@@ -72,7 +73,9 @@ export class CombatProjection {
         name: catalog.get(id.slice(5)).name, use: catalog.get(id.slice(5)).use!,
         ...catalog.get(id.slice(5)).casterLevel !== undefined
           ? { casterLevel: catalog.get(id.slice(5)).casterLevel } : {} }])) };
+    const alignment = creature.alignment ?? catalog.bodyOf(creature.raceId)?.alignment;
     return { id: creature.id, name: creature.name, raceId: creature.raceId,
+      ...alignment ? { alignment } : {},
       ...creature.classId ? { classId: creature.classId } : {},
       ...structuredClone(creature.base), hp: creature.state.hp, mana: creature.state.mana,
       ...(creature.state.slots ? { slots: [...creature.state.slots] } : {}),

@@ -32,7 +32,7 @@
   "petrified": {"name":"Petrified","grade":"faithful","difference":"The executable local state captures immobility and broad bodily immunity.","mapped":[{"catalog":"orsino","id":"petrified"}]},
   "pinned": {"name":"Pinned","grade":"absent","difference":"The holding ladder has no pinned state.","mapped":[]},
   "prone": {"name":"Prone","grade":"divergent","difference":"The local condition forbids all actions instead of applying melee and ranged attack/AC modifiers and allowing standing.","mapped":[{"catalog":"orsino","id":"prone"}]},
-  "shaken": {"name":"Shaken","grade":"divergent","difference":"One generic fear condition does not model the SRD penalty or escalation ladder.","mapped":[{"catalog":"orsino","id":"fear"}]},
+  "shaken": {"name":"Shaken","grade":"divergent","difference":"The SRD shaken condition lacks skill and ability check penalties and escalation; the older generic fear condition also differs.","mapped":[{"catalog":"orsino","id":"fear"},{"catalog":"hand","id":"srd_shaken"}]},
   "sickened": {"name":"Sickened","grade":"absent","difference":"There is no minus two penalty to attacks, damage, saves, skills and ability checks.","mapped":[]},
   "stable": {"name":"Stable","grade":"divergent","difference":"Stabilization is a runtime fall outcome, not a catalogued condition with the SRD recovery contract.","mapped":[]},
   "staggered": {"name":"Staggered","grade":"absent","difference":"There is no one-action-per-turn state.","mapped":[]},

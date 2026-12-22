@@ -440,6 +440,75 @@
         "notes": "The SRD's Magic Missile (doc/architecture/mission-21/rules/magic-missile.md (archived: docs-prune-2026-12-28)): first level, a missile at the first casting level and one more for every two past it, to five at the ninth (by #castingLevel), each 1d4+1 force dealt on its own, no roll and no save. Converted: every missile goes to the one foe chosen, passing to the next foe standing as it falls (the SRD lets the caster split them). Omitted: Shield, which Westernesse has not yet. Before, Orsino's 1d4 + floor(#level/3) at a count of distinct foes drawn at random. Spell resistance answers it (SpellResistance, srd-proving-cases.md case 43)."
       }
     },
+    "gravity_press": {
+      "name": "Gravity Press",
+      "kind": "spell",
+      "description": "Press one foe with sudden weight, dealing 1d4 force damage and possibly knocking them prone.",
+      "effects": [
+        { "kind": "damage", "amount": { "kind": "deem", "expression": "1d4" }, "damageType": "force",
+          "target": "enemy", "triggers": false },
+        { "kind": "apply", "status": "prone", "duration": 1, "target": "enemy",
+          "save": { "kind": "fortitude", "difficulty": { "kind": "deem",
+            "expression": "11 + floor((#castingScore - 10) / 2) + floor(#castingLevel / 2) + #bonusSpellDC" } } }
+      ],
+      "cost": 1,
+      "spell": { "tradition": "arcane", "level": 1, "school": "evocation", "resistance": true },
+      "source": { "kyr": true, "notes": "A first-level pressure spell for an evoker: one foe takes 1d4 force and saves against falling prone. It does not move the target between places." }
+    },
+    "gravity_well": {
+      "name": "Gravity Well",
+      "kind": "spell",
+      "description": "Crush the place you choose with sudden weight: 3d6 force damage, halved by a Fortitude save, and a fall for those who fail.",
+      "area": "burst",
+      "effects": [
+        { "kind": "damage", "amount": { "kind": "deem", "expression": "3d6" }, "damageType": "force",
+          "target": "all", "onResist": "half", "triggers": false },
+        { "kind": "apply", "status": "prone", "duration": 1, "target": "all", "onResist": "negate" }
+      ],
+      "resist": { "kind": "fortitude", "difficulty": "13 + floor((#castingScore - 10) / 2) + floor(#castingLevel / 2) + #bonusSpellDC" },
+      "cost": 1,
+      "spell": { "tradition": "arcane", "level": 3, "school": "evocation", "resistance": true },
+      "source": { "kyr": true, "notes": "A third-level pressure burst: a single Fortitude save per creature halves 3d6 force and prevents falling prone. It catches allies in the burst and does not pull creatures between positions." }
+    },
+    "scorching_ray": {
+      "name": "Scorching Ray",
+      "kind": "spell",
+      "description": "Fire one ray at a foe, and another at the seventh and eleventh casting levels; each must strike on its own.",
+      "effects": [{ "kind": "damage", "amount": { "kind": "deem", "expression": "4d6" }, "damageType": "fire",
+        "target": "enemy", "touch": "ranged", "triggers": false,
+        "count": { "kind": "deem", "expression": "min(3, 1 + floor(max(0, #castingLevel - 3) / 4))" } }],
+      "cost": 1,
+      "spell": { "tradition": "arcane", "level": 2, "school": "evocation", "resistance": true },
+      "source": {
+        "kyr": true,
+        "srd35": "spell:scorching-ray",
+        "conversion": "srd35-westernesse-v1",
+        "fidelity": "adapted",
+        "notes": "The SRD's Scorching Ray fires one 4d6 fire ray, a second at caster level seven and a third at eleven; each is a ranged touch attack and spell resistance applies. Kyr aims every ray at one chosen foe, passing any remaining rays to the next foe if that one falls; the SRD lets the caster choose each target. Range and distance between targets are abstracted."
+      }
+    },
+    "sound_burst": {
+      "name": "Sound Burst",
+      "kind": "spell",
+      "description": "A burst of sound harms everyone in its reach and can stun those who can hear it.",
+      "area": "burst",
+      "effects": [
+        { "kind": "damage", "amount": { "kind": "deem", "expression": "1d8" }, "damageType": "sonic",
+          "target": "all", "triggers": false },
+        { "kind": "apply", "status": "stun", "duration": 1, "target": "all", "targetWithoutStatus": "deafened",
+          "save": { "kind": "fortitude", "difficulty": { "kind": "deem",
+            "expression": "12 + floor((#castingScore - 10) / 2) + floor(#castingLevel / 2) + #bonusSpellDC" } } }
+      ],
+      "cost": 1,
+      "spell": { "tradition": "divine", "level": 2, "school": "evocation", "resistance": true },
+      "source": {
+        "kyr": true,
+        "srd35": "spell:sound-burst",
+        "conversion": "srd35-westernesse-v1",
+        "fidelity": "adapted",
+        "notes": "The SRD's Sound Burst deals 1d8 sonic damage in a burst and stuns hearing creatures for one round unless they make a Fortitude save. Kyr's existing deafened condition halves sonic damage, unlike the SRD; natural deafness and precise distances are not modeled. The save DC includes half the caster level under Kyr's save conversion. The Bard list is not distinct from Kyr's divine tradition."
+      }
+    },
     "sleep": {
       "name": "Sleep",
       "kind": "spell",
@@ -468,6 +537,37 @@
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
         "notes": "The SRD's Sleep (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 14): first level, a burst (the rules' areas: everyone in the place it falls on, friend or foe), four Hit Dice of them, fewest first, none of five or more (HitDicePool; a Kyr creature's Hit Dice are its level), a Will save to negate (the sleep save, made with Wisdom, which the undead are proof against), at case 7's difficulty for a first-level spell. A blow that wounds wakes the sleeper (the asleep condition's own). It lasts a minute a casting level (Lasting). Outside a fight FieldUse keeps the same countdown on the world's clock. Omitted: the sleeper helpless (a blow at one is an ordinary blow); the nearest first among equals (the fight's order). Before, Orsino's third level, every foe, three rounds, against 16 + the caster's level; Kyr had then kept ten rounds at every casting level. Spell resistance answers it (SpellResistance, srd-proving-cases.md case 43)."
+      }
+    },
+    "deep_slumber": {
+      "name": "Deep Slumber",
+      "kind": "spell",
+      "description": "A deep drowsiness falls on the place you aim it at, laying up to ten Hit Dice of creatures asleep, the least first.",
+      "area": "burst",
+      "effects": [
+        {
+          "kind": "apply",
+          "status": "asleep",
+          "duration": { "kind": "deem", "expression": "10 * #castingLevel" },
+          "target": "enemies",
+          "hitDice": 10,
+          "save": {
+            "kind": "sleep",
+            "difficulty": {
+              "kind": "deem",
+              "expression": "13 + floor((#castingScore - 10) / 2) + floor(#castingLevel / 2) + #bonusSpellDC"
+            }
+          }
+        }
+      ],
+      "cost": 1,
+      "spell": { "tradition": "arcane", "level": 3, "school": "enchantment", "resistance": true },
+      "source": {
+        "kyr": true,
+        "srd35": "spell:deep-slumber",
+        "conversion": "srd35-westernesse-v1",
+        "fidelity": "adapted",
+        "notes": "The SRD's Deep Slumber: Sleep at third level, holding ten Hit Dice in a burst for a minute per caster level. The sleep save uses the SRD difficulty plus half the casting level. As with Sleep, nearest-first ties and helpless sleepers are not represented."
       }
     },
     "chain_lightning": {
@@ -519,6 +619,24 @@
         "notes": "The SRD's Remove Disease (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 42): third level, its school conjuration beside Life, on the caster or one ally (the creature touched), every disease on them ended (every condition whose harm is disease: the Diseased, the Infected), and nothing else; at once, in a fight or out of one. Its save is the SRD's harmless one. Kept: Orsino's name (the dens' Scroll of Cure Disease is named for it, though the scroll's own use ends the Diseased alone). Omitted: the parasites and green slime it kills; the diseases the SRD says it may not counter, which Kyr has none of. Before, Orsino's the same removal, without the SRD's school."
       }
     },
+    "remove_blindness_deafness": {
+      "name": "Remove Blindness/Deafness",
+      "kind": "spell",
+      "description": "Restore an ally's sight and hearing.",
+      "effects": [
+        { "kind": "remove", "status": "blinded", "target": "ally" },
+        { "kind": "remove", "status": "deafened", "target": "ally" }
+      ],
+      "cost": 1,
+      "spell": { "tradition": "divine", "level": 3, "school": "conjuration" },
+      "source": {
+        "kyr": true,
+        "srd35": "spell:remove-blindness-deafness",
+        "conversion": "srd35-westernesse-v1",
+        "fidelity": "adapted",
+        "notes": "The SRD's third-level Remove Blindness/Deafness ends blindness and deafness on a creature touched. Kyr selects a company ally and ends both represented conditions; range, harmless saves, spell resistance, and afflictions not represented as those conditions are omitted."
+      }
+    },
     "cure": {
       "name": "Cure Light Wounds",
       "kind": "spell",
@@ -562,6 +680,81 @@
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
         "notes": "The SRD's Cure Serious Wounds (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 16): third level, 3d8 and a point a casting level, to 15 (by #castingLevel), on one ally; its school the SRD's conjuration, beside its domain. Omitted: the harm a cure does the undead (the SRD's touch and its Will save for half), and spell resistance. Before, Orsino's fourth level and 3d8, the same at every level."
+      }
+    },
+    "inflict_minor_wounds": {
+      "name": "Inflict Minor Wounds",
+      "kind": "spell",
+      "description": "Deal a point of harm with a touch.",
+      "effect": "Deal (1) physical damage to enemy.",
+      "cost": 1,
+      "spell": { "tradition": "divine", "level": 0, "domain": "death", "school": "necromancy" },
+      "source": {
+        "kyr": true,
+        "srd35": "spell:inflict-minor-wounds",
+        "conversion": "srd35-westernesse-v1",
+        "fidelity": "adapted",
+        "notes": "The SRD's Inflict Minor Wounds: a necromancy cantrip touching one creature for 1 point of damage. Adapted as ordinary physical damage; the SRD's healing effects on undead and touch save are not represented."
+      }
+    },
+    "inflict_light_wounds": {
+      "name": "Inflict Light Wounds",
+      "kind": "spell",
+      "description": "Deal 1d8 harm, and a point for every level you have, to five.",
+      "effect": "Deal (1d8 + cappedLevel(5)) physical damage to enemy.",
+      "cost": 1,
+      "spell": { "tradition": "divine", "level": 1, "domain": "death", "school": "necromancy" },
+      "source": {
+        "kyr": true,
+        "srd35": "spell:inflict-light-wounds",
+        "conversion": "srd35-westernesse-v1",
+        "fidelity": "adapted",
+        "notes": "The SRD's Inflict Light Wounds: 1d8 plus one point per caster level, to five, on a touched creature. Adapted as typed physical damage; undead healing and touch save behavior are not represented."
+      }
+    },
+    "inflict_moderate_wounds": {
+      "name": "Inflict Moderate Wounds",
+      "kind": "spell",
+      "description": "Deal 2d8 harm, and a point for every level you have, to ten.",
+      "effect": "Deal (2d8 + cappedLevel(10)) physical damage to enemy.",
+      "cost": 1,
+      "spell": { "tradition": "divine", "level": 2, "domain": "death", "school": "necromancy" },
+      "source": {
+        "kyr": true,
+        "srd35": "spell:inflict-moderate-wounds",
+        "conversion": "srd35-westernesse-v1",
+        "fidelity": "adapted",
+        "notes": "The SRD's Inflict Moderate Wounds: 2d8 plus one point per caster level, to ten, on a touched creature. Adapted as typed physical damage; undead healing and touch save behavior are not represented."
+      }
+    },
+    "inflict_serious_wounds": {
+      "name": "Inflict Serious Wounds",
+      "kind": "spell",
+      "description": "Deal 3d8 harm, and a point for every level you have, to fifteen.",
+      "effect": "Deal (3d8 + cappedLevel(15)) physical damage to enemy.",
+      "cost": 1,
+      "spell": { "tradition": "divine", "level": 3, "domain": "death", "school": "necromancy" },
+      "source": {
+        "kyr": true,
+        "srd35": "spell:inflict-serious-wounds",
+        "conversion": "srd35-westernesse-v1",
+        "fidelity": "adapted",
+        "notes": "The SRD's Inflict Serious Wounds: 3d8 plus one point per caster level, to fifteen, on a touched creature. Adapted as typed physical damage; undead healing and touch save behavior are not represented."
+      }
+    },
+    "inflict_critical_wounds": {
+      "name": "Inflict Critical Wounds",
+      "kind": "spell",
+      "description": "Deal 4d8 harm, and a point for every level you have, to twenty.",
+      "effect": "Deal (4d8 + cappedLevel(20)) physical damage to enemy.",
+      "cost": 1,
+      "spell": { "tradition": "divine", "level": 4, "domain": "death", "school": "necromancy" },
+      "source": {
+        "kyr": true,
+        "srd35": "spell:inflict-critical-wounds",
+        "conversion": "srd35-westernesse-v1",
+        "fidelity": "adapted",
+        "notes": "The SRD's Inflict Critical Wounds: 4d8 plus one point per caster level, to twenty, on a touched creature. Adapted as typed physical damage; undead healing and touch save behavior are not represented."
       }
     },
     "cure_critical": {
@@ -709,6 +902,21 @@
         "notes": "The SRD's Barkskin (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 50): second level (the SRD's druid's; Orsino's first), its school transmutation beside Nature, on the caster or one ally (the creature touched), Orsino's barkskin (two harder to hit, added to worn armour: the SRD's natural armour +2) for ten minutes a casting level, a hundred rounds (Lasting). And a point more each three casting levels past the third, to +5 at the twelfth (exact since case 59: an amount its caster throws, ConditionAmount); it lasts the fight. Before, Orsino's first level, on the caster alone, three rounds."
       }
     },
+    "invisibility_greater": {
+      "name": "Greater Invisibility",
+      "kind": "spell",
+      "description": "Make an ally unseen for one round per level, even when they attack.",
+      "effects": [{ "kind": "apply", "status": "greater_invisible", "duration": { "kind": "deem", "expression": "#castingLevel" }, "target": "ally" }],
+      "cost": 1,
+      "spell": { "tradition": "arcane", "level": 4, "school": "illusion" },
+      "source": {
+        "kyr": true,
+        "srd35": "spell:invisibility-greater",
+        "conversion": "srd35-westernesse-v1",
+        "fidelity": "adapted",
+        "notes": "The SRD's Greater Invisibility: fourth-level illusion, on one willing ally for one round per caster level; attacking does not end it. Kyr uses its existing invisibility targeting, not the SRD's locating unseen creatures and attack bonuses. Harmless saves and spell resistance on willing allies are omitted; the condition ends with the fight."
+      }
+    },
     "bless": {
       "name": "Bless",
       "kind": "spell",
@@ -799,6 +1007,23 @@
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
         "notes": "The SRD's Cause Fear (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 20): first level, its school necromancy beside Death, one foe of five Hit Dice or fewer (a pool of five on one: HitDicePool), a save against fear (made with Wisdom, the SRD's Will) at case 7's difficulty for a first-level spell; whoever fails is afraid three rounds, whoever saves one (the save's lesser hold: the SRD's partial). Converted: three rounds for the SRD's 1d4 (its mean, 2.5, rounded up: Kyr's durations are not rolled). Kept: Orsino's fear (−2 to hit, −2 to every save, −1 to every roll, slower), the same for the failed and the saved, where the SRD's frightened flees and its shaken does not (Kyr's afraid do not flee; their penalties are near the shaken's). Omitted: the living only (Kyr's undead are not proof against fear). Before, Orsino's second level, any one foe, three rounds against 15 + the caster's level, or none for whoever saved. Spell resistance answers it (SpellResistance, srd-proving-cases.md case 43)."
+      }
+    },
+    "doom": {
+      "name": "Doom",
+      "kind": "spell",
+      "description": "Fill one living foe with dread, making their attacks and saves less certain.",
+      "effects": [{ "kind": "apply", "status": "srd_shaken", "duration": { "kind": "deem", "expression": "10 * #castingLevel" },
+        "target": "enemy", "targetTrait": "living", "save": { "kind": "fear", "difficulty": { "kind": "deem",
+          "expression": "11 + floor((#castingScore - 10) / 2) + floor(#castingLevel / 2) + #bonusSpellDC" } } }],
+      "cost": 1,
+      "spell": { "tradition": "divine", "level": 1, "school": "necromancy", "resistance": true },
+      "source": {
+        "kyr": true,
+        "srd35": "spell:doom",
+        "conversion": "srd35-westernesse-v1",
+        "fidelity": "adapted",
+        "notes": "The SRD's first-level Doom shakes one living creature for a minute per caster level unless it succeeds on a Will save. Kyr's fear save adds half the caster level to the difficulty, and its shaken condition omits the penalties to skill and ability checks. Range is abstracted and the condition ends with the fight."
       }
     },
     "shield": {
@@ -931,6 +1156,92 @@
         "fidelity": "adapted",
         "notes": "The SRD's Protection from Evil (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 32): first level, its school abjuration beside Law, on the caster or one ally (the creature touched), warded (the warded_from_evil condition): two harder to hit by a deflection that adds to worn armour, +2 to every save, and proof against charm (the SRD's mental control). A minute, ten rounds, a casting level (exact since case 46: Lasting). Adapted: against every foe, where the SRD's is against the evil (Kyr's fight does not ask a foe's alignment). Omitted: the summoned creatures' touch it keeps off. Its save is the SRD's harmless one, made by none who takes it willingly. Before, Orsino's protected and courage for three rounds: proof against charm and fear, half of necrotic harm, +2 to saves, and no ward against blows."
       }
+    },
+    "color_spray": {
+      "name": "Color Spray", "kind": "spell",
+      "description": "A cone of colours overwhelms living creatures, with stronger effects on those of fewer Hit Dice.",
+      "area": "cone",
+      "effects": [
+        { "kind": "apply", "status": "color_unconscious", "duration": { "kind": "deem", "expression": "2d4" }, "target": "all", "targetTrait": "living", "targetWithoutStatus": "blinded", "targetHitDice": { "max": 2 }, "onResist": "negate" },
+        { "kind": "apply", "status": "color_blinded", "duration": { "kind": "deem", "expression": "1d4" }, "target": "all", "targetTrait": "living", "targetWithoutStatus": "blinded", "targetHitDice": { "min": 3, "max": 4 }, "onResist": "negate" },
+        { "kind": "apply", "status": "stun", "duration": 1, "target": "all", "targetTrait": "living", "targetWithoutStatus": "blinded", "targetHitDice": { "min": 5 }, "onResist": "negate" }
+      ],
+      "resist": { "kind": "will", "difficulty": "11 + floor((#castingScore - 10) / 2) + floor(#castingLevel / 2) + #bonusSpellDC" },
+      "cost": 1, "spell": { "tradition": "arcane", "level": 1, "school": "illusion", "resistance": true },
+      "source": { "kyr": true, "srd35": "spell:color-spray", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
+        "notes": "The SRD's Color Spray affects creatures in a cone after one Will save: up to two Hit Dice are unconscious, blinded and stunned for 2d4 rounds, then blinded and stunned for 1d4, then stunned for one; three or four are blinded and stunned for 1d4, then stunned for one; five or more are stunned for one. Kyr excludes undead, constructs and creatures with the blinded condition; natural sightlessness and other mind-affecting immunities, helplessness, and exact distances are not fully represented. The save DC includes half the caster level under Kyr's save conversion." }
+    },
+    "true_strike": {
+      "name": "True Strike", "kind": "spell",
+      "description": "See where to strike: your next attack gains +20 to hit and ignores concealment.",
+      "effects": [{ "kind": "apply", "status": "true_strike_focus", "duration": 2, "target": "self" }],
+      "cost": 1, "spell": { "tradition": "arcane", "level": 1, "school": "divination" },
+      "source": { "kyr": true, "srd35": "spell:true-strike", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
+        "notes": "The SRD's True Strike grants +20 to the caster's next attack roll, ignoring concealment. Kyr holds the insight through the next round and consumes it on the next weapon or touch attack, hit or miss; encounter end and its round boundary limit the duration." }
+    },
+    "entropic_shield": {
+      "name": "Entropic Shield", "kind": "spell",
+      "description": "A shifting field turns aside one in five ranged attacks aimed at you for a minute per level.",
+      "effects": [{ "kind": "apply", "status": "entropic_ward", "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "self" }],
+      "cost": 1, "spell": { "tradition": "divine", "level": 1, "school": "abjuration" },
+      "source": { "kyr": true, "srd35": "spell:entropic-shield", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
+        "notes": "The SRD's Entropic Shield gives the caster a 20 percent miss chance against ranged attacks requiring attack rolls for one minute per caster level. The SRD Luck domain is not a Kyr spell domain; the spell is available to divine specialists. The condition ends with the fight." }
+    },
+    "protection_from_chaos": {
+      "name": "Protection from Chaos", "kind": "spell",
+      "description": "Ward one ally against harm and mental control for a minute per level.",
+      "effects": [{ "kind": "apply", "status": "warded_from_chaos", "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "ally" }],
+      "cost": 1, "spell": { "tradition": "divine", "level": 1, "domain": "law", "school": "abjuration" },
+      "source": { "kyr": true, "srd35": "spell:protection-from-chaos", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
+        "notes": "The SRD's Protection from Chaos on one ally for a minute per caster level. Kyr's AC and save bonuses apply against all foes, not only chaotic ones; the summoned-creature barrier, harmless saves, touch range and typed nonstacking are omitted." }
+    },
+    "protection_from_law": {
+      "name": "Protection from Law", "kind": "spell",
+      "description": "Ward one ally against harm and mental control for a minute per level.",
+      "effects": [{ "kind": "apply", "status": "warded_from_law", "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "ally" }],
+      "cost": 1, "spell": { "tradition": "divine", "level": 1, "domain": "chaos", "school": "abjuration" },
+      "source": { "kyr": true, "srd35": "spell:protection-from-law", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
+        "notes": "The SRD's Protection from Law on one ally for a minute per caster level. Kyr's AC and save bonuses apply against all foes, not only lawful ones; the summoned-creature barrier, harmless saves, touch range and typed nonstacking are omitted." }
+    },
+    "protection_from_good": {
+      "name": "Protection from Good", "kind": "spell",
+      "description": "Ward one ally against harm and mental control for a minute per level.",
+      "effects": [{ "kind": "apply", "status": "warded_from_good", "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "ally" }],
+      "cost": 1, "spell": { "tradition": "divine", "level": 1, "school": "abjuration" },
+      "source": { "kyr": true, "srd35": "spell:protection-from-good", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
+        "notes": "The SRD's Protection from Good on one ally for a minute per caster level. Kyr's AC and save bonuses apply against all foes, not only good ones; the summoned-creature barrier, harmless saves, touch range and typed nonstacking are omitted." }
+    },
+    "protection_from_evil_arcane": {
+      "name": "Protection from Evil", "kind": "spell",
+      "description": "Ward one ally against harm and mental control for a minute per level.",
+      "effects": [{ "kind": "apply", "status": "warded_from_evil", "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "ally" }],
+      "cost": 1, "spell": { "tradition": "arcane", "level": 1, "school": "abjuration" },
+      "source": { "kyr": true, "srd35": "spell:protection-from-evil", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
+        "notes": "The arcane SRD Protection from Evil, on one ally for a minute per caster level. Kyr's AC and save bonuses apply against all foes, not only evil ones; the summoned-creature barrier, harmless saves, touch range and typed nonstacking are omitted." }
+    },
+    "protection_from_chaos_arcane": {
+      "name": "Protection from Chaos", "kind": "spell",
+      "description": "Ward one ally against harm and mental control for a minute per level.",
+      "effects": [{ "kind": "apply", "status": "warded_from_chaos", "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "ally" }],
+      "cost": 1, "spell": { "tradition": "arcane", "level": 1, "school": "abjuration" },
+      "source": { "kyr": true, "srd35": "spell:protection-from-chaos", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
+        "notes": "The arcane SRD Protection from Chaos, on one ally for a minute per caster level. Kyr's AC and save bonuses apply against all foes, not only chaotic ones; the summoned-creature barrier, harmless saves, touch range and typed nonstacking are omitted." }
+    },
+    "protection_from_good_arcane": {
+      "name": "Protection from Good", "kind": "spell",
+      "description": "Ward one ally against harm and mental control for a minute per level.",
+      "effects": [{ "kind": "apply", "status": "warded_from_good", "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "ally" }],
+      "cost": 1, "spell": { "tradition": "arcane", "level": 1, "school": "abjuration" },
+      "source": { "kyr": true, "srd35": "spell:protection-from-good", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
+        "notes": "The arcane SRD Protection from Good, on one ally for a minute per caster level. Kyr's AC and save bonuses apply against all foes, not only good ones; the summoned-creature barrier, harmless saves, touch range and typed nonstacking are omitted." }
+    },
+    "protection_from_law_arcane": {
+      "name": "Protection from Law", "kind": "spell",
+      "description": "Ward one ally against harm and mental control for a minute per level.",
+      "effects": [{ "kind": "apply", "status": "warded_from_law", "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "ally" }],
+      "cost": 1, "spell": { "tradition": "arcane", "level": 1, "school": "abjuration" },
+      "source": { "kyr": true, "srd35": "spell:protection-from-law", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
+        "notes": "The arcane SRD Protection from Law, on one ally for a minute per caster level. Kyr's AC and save bonuses apply against all foes, not only lawful ones; the summoned-creature barrier, harmless saves, touch range and typed nonstacking are omitted." }
     },
     "magic_circle_chaos": {
       "name": "Magic Circle Against Chaos",
@@ -1980,6 +2291,10 @@
     "true_resurrection": {"name":"True Resurrection","kind":"spell","description":"Call a dead ally back to life, fully restored and without loss of level.","effects":[{"kind":"revive","amount":{"kind":"literal","value":1},"target":"dead ally","percent":100}],"cost":1,"spell":{"tradition":"divine","level":9,"school":"conjuration","domain":"life"},"source":{"kyr":true,"srd35":"spell:true-resurrection","conversion":"srd35-westernesse-v1","fidelity":"adapted","notes":"The SRD's ninth-level True Resurrection restores full hit points without level or Constitution loss. Kyr restores a represented dead ally at full health. Omitted: the 25,000 gp material component, ten-minute casting time, death-age limit, recreating a destroyed body, and restrictions on constructs, undead and death by old age."}},
     "haste": {"name":"Haste","kind":"spell","description":"The one you touch moves and strikes more surely for a round per level.","effects":[{"kind":"apply","status":"srd_hastened","duration":{"kind":"deem","expression":"#castingLevel"},"target":"ally"}],"cost":1,"spell":{"tradition":"arcane","level":3,"school":"transmutation"},"source":{"orsino":"arcaneSpell:haste","srd35":"spell:haste","conversion":"srd35-westernesse-v1","fidelity":"adapted","notes":"The SRD's Haste: transmutation 3, +1 attack, dodge AC and Reflex for one round per caster level. Kyr uses a separate status so Orsino's Dex and initiative bonuses do not leak into this spell. Omitted: doubled movement and the additional attack during a full attack; Kyr's extra action could also cast another spell, so it is not used as a substitute. Its Will-less harmless target, range and one-creature-per-level breadth are reduced to one willing ally."}},
     "delayed_blast_fireball": {"name":"Delayed Blast Fireball","kind":"spell","description":"A bead of fire bursts where you aim it, dealing 1d6 per caster level up to 20d6 to every foe; a quick dodge halves the blast.","effects":[{"kind":"damage","amount":{"kind":"deem","expression":"roll(cappedLevel(20), 6)"},"damageType":"fire","triggers":false,"target":"enemies","save":{"kind":"reflex","difficulty":{"kind":"deem","expression":"17 + floor((#castingScore - 10) / 2) + floor(#castingLevel / 2) + #bonusSpellDC"},"success":"half"}}],"cost":1,"area":"burst","spell":{"tradition":"arcane","level":7,"school":"evocation","resistance":true},"source":{"kyr":true,"srd35":"spell:delayed-blast-fireball","conversion":"srd35-westernesse-v1","fidelity":"adapted","notes":"The SRD's Delayed Blast Fireball: seventh-level evocation, 1d6 fire per caster level to 20d6, burst, Reflex half, Spell Resistance. Kyr uses the Fireball burst and damage pipeline. Omitted: the optional one-to-five round delay, long range, and setting objects alight."}},
+    "horrid_wilting": {"name":"Horrid Wilting","kind":"spell","description":"Desiccate up to one foe per caster level for 1d6 damage per level, to 20d6; a Fortitude save halves it.","effects":[{"kind":"damage","amount":{"kind":"deem","expression":"roll(cappedLevel(20), 6)"},"damageType":"untyped","target":"random enemies","count":{"kind":"deem","expression":"cappedLevel(20)"},"save":{"kind":"fortitude","difficulty":{"kind":"deem","expression":"18 + floor((#castingScore - 10) / 2) + floor(#castingLevel / 2) + #bonusSpellDC"},"success":"half"}}],"cost":1,"spell":{"tradition":"arcane","level":8,"school":"necromancy","resistance":true},"source":{"kyr":true,"srd35":"spell:horrid-wilting","conversion":"srd35-westernesse-v1","fidelity":"adapted","notes":"The SRD's Horrid Wilting: Sor/Wiz 8 and Water 8, mapped to Kyr's Ocean domain, with 1d6 damage per caster level to 20d6, Fortitude half and spell resistance. Omitted: the 60-foot spacing and long range; Kyr's enemy targets do not distinguish living creatures from undead or constructs."}},
+    "horrid_wilting_ocean": {"name":"Horrid Wilting","kind":"spell","description":"Desiccate up to one foe per caster level for 1d6 damage per level, to 20d6; a Fortitude save halves it.","effects":[{"kind":"damage","amount":{"kind":"deem","expression":"roll(cappedLevel(20), 6)"},"damageType":"untyped","target":"random enemies","count":{"kind":"deem","expression":"cappedLevel(20)"},"save":{"kind":"fortitude","difficulty":{"kind":"deem","expression":"18 + floor((#castingScore - 10) / 2) + floor(#castingLevel / 2) + #bonusSpellDC"},"success":"half"}}],"cost":1,"spell":{"tradition":"divine","level":8,"school":"necromancy","domain":"ocean","resistance":true},"source":{"kyr":true,"srd35":"spell:horrid-wilting","conversion":"srd35-westernesse-v1","fidelity":"adapted","notes":"The SRD's Water 8 listing is available to Kyr's Ocean-domain clerics. Its 60-foot spacing and long range are omitted; Kyr's enemy targets do not distinguish living creatures from undead or constructs."}},
+    "wail_of_the_banshee": {"name":"Wail of the Banshee","kind":"spell","description":"Slay up to one foe per caster level with a piercing wail; a Fortitude save negates it.","effects":[{"kind":"kill","target":"random enemies","count":{"kind":"deem","expression":"cappedLevel(20)"},"save":{"kind":"fortitude","difficulty":{"kind":"deem","expression":"19 + floor((#castingScore - 10) / 2) + floor(#castingLevel / 2) + #bonusSpellDC"}}}],"cost":1,"spell":{"tradition":"arcane","level":9,"school":"necromancy","resistance":true},"source":{"kyr":true,"srd35":"spell:wail-of-the-banshee","conversion":"srd35-westernesse-v1","fidelity":"adapted","notes":"The SRD's Wail of the Banshee: Sor/Wiz 9 and Death 9, represented by the engine's save-negated kill effect. Omitted: its close range, 40-foot spread, living-only restriction and exact creature-per-level selection; Kyr selects from the enemy group."}},
+    "wail_of_the_banshee_death": {"name":"Wail of the Banshee","kind":"spell","description":"Slay up to one foe per caster level with a piercing wail; a Fortitude save negates it.","effects":[{"kind":"kill","target":"random enemies","count":{"kind":"deem","expression":"cappedLevel(20)"},"save":{"kind":"fortitude","difficulty":{"kind":"deem","expression":"19 + floor((#castingScore - 10) / 2) + floor(#castingLevel / 2) + #bonusSpellDC"}}}],"cost":1,"spell":{"tradition":"divine","level":9,"school":"necromancy","domain":"death","resistance":true},"source":{"kyr":true,"srd35":"spell:wail-of-the-banshee","conversion":"srd35-westernesse-v1","fidelity":"adapted","notes":"The SRD's Death 9 listing is available to Kyr's Death-domain clerics. The close range, 40-foot spread and living-only restriction are not modeled; Kyr selects from the enemy group."}},
     "mass_heal": {"name":"Mass Heal","kind":"spell","description":"Restore each ally by ten points per caster level, to 250, and clear the afflictions a Heal can end.","effects":[{"kind":"heal","amount":{"kind":"deem","expression":"min(250, 10 * #castingLevel)"},"target":"allies"},{"kind":"remove","status":"","pattern":"blinded|confused|dazzled|deafened|disease|diseased|exhausted|fatigue|fatigued|fevered|insane|nauseated|numbed|poison|sickened|stun|stunned","target":"allies"}],"cost":1,"spell":{"tradition":"divine","level":9,"school":"conjuration","domain":"life"},"source":{"orsino":"divineSpell:mass_heal","srd35":"spell:heal-mass","conversion":"srd35-westernesse-v1","fidelity":"adapted","notes":"The SRD's ninth-level Heal, Mass: ten hit points per caster level to 250, and Heal's removals for each target. Kyr rolls the heal independently for every ally in the encounter, without the SRD's close range or target-count limit. Only represented afflictions are removed; ability damage is limited to Numbed and Fevered; undead harm and the willing target's spell-resistance waiver are omitted. The extracted spell row has no heal field, so the source text's 10-per-level formula is retained here."}},
     "meteor_swarm": {"name": "Meteor Swarm", "kind": "spell", "description": "Produces a swarm of meteors that strike multiple enemies, causing massive fire and bludgeoning damage.", "effects": [{"kind": "damage", "amount": {"kind": "deem", "expression": "8d6"}, "damageType": "fire", "target": "random enemies", "onResist": "half", "count": {"kind": "deem", "expression": "5 + floor(#level / 2)"}}, {"kind": "damage", "amount": {"kind": "deem", "expression": "2d6"}, "damageType": "bludgeoning", "target": "random enemies", "onResist": "half", "count": {"kind": "deem", "expression": "5 + floor(#level / 2)"}}], "cost": 1, "spell": {"tradition": "arcane", "level": 9, "school": "evocation"}, "resist": {"kind": "magic", "difficulty": "15 + #bonusSpellDC"}, "source": {"orsino": "arcaneSpell:meteor_swarm", "srd35": "spell:meteor-swarm", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Meteor Swarm by its structure (doc/architecture/mission-22/beta/spells-orsino.md (archived: docs-prune-2026-12-28), the pass of 24 December; OR-9874): ninth level (Orsino's seventh). What it does is Orsino's still; doc/architecture/mission-21/rules/srd-fidelity.md says how far from the SRD's. No creature casts it, and no caster meets it before a slot of the seventh level, after every draw a life begins with."}},
     "polar_ray": {"name": "Polar Ray", "kind": "spell", "description": "Fire a beam of intense cold that can freeze enemies in place.", "effects": [{"kind": "damage", "amount": {"kind": "deem", "expression": "6d8"}, "damageType": "cold", "target": "enemy", "onResist": "half"}], "cost": 1, "spell": {"tradition": "arcane", "level": 8, "school": "evocation"}, "resist": {"kind": "magic", "difficulty": "15 + #bonusSpellDC"}, "source": {"orsino": "arcaneSpell:polar_ray", "srd35": "spell:polar-ray", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Polar Ray by its structure (doc/architecture/mission-22/beta/spells-orsino.md (archived: docs-prune-2026-12-28), the pass of 24 December; OR-9874): eighth level (Orsino's sixth). What it does is Orsino's still; doc/architecture/mission-21/rules/srd-fidelity.md says how far from the SRD's. No creature casts it, and no caster meets it before a slot of the sixth level, after every draw a life begins with."}},

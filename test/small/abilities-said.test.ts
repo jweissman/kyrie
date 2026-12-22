@@ -15,8 +15,9 @@ describe('every catalog ability as an effect sentence', () => {
     // with the SRD's Flare and its Dazzled condition (OR-8484); 464 with the spells' structure pass, 38 hand entries
     // standing for Orsino's at the SRD's level or school (OR-9874); 465 with Dispel Magic, 475 with the ten SRD
     // ability-score enhancements, 479 with the four mass cures, 480 with True Resurrection, 481 with Resistance,
-    // 482 with Daze, 483 with Magic Circle, 484 with Displacement, 485 with Haste, 486 with Delayed Blast Fireball.
-    expect(census.total).toBe(486);
+    // 482 with Daze, 483 with Magic Circle, 484 with Displacement, 485 with Haste, 486 with Delayed Blast Fireball,
+    // 490 with Horrid Wilting and Wail of the Banshee as separate arcane and divine-domain entries.
+    expect(census.total).toBe(513);
     expect(census.equal).toBeGreaterThanOrEqual(329);
   });
   it('never prints a sentence that fails to parse or comes back different', () => {

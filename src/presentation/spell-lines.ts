@@ -46,16 +46,25 @@ export class SpellLines {
     const named = new Set<string>(), clauses: string[] = [];
     if (harms.length) { clauses.push(this.harm(harms, named)); }
     for (const target of [...new Set(laid.map(e => e.target))]) {
-      clauses.push(this.lays(laid.filter(e => e.target === target), named, whole || !clauses.length));
+      const group = laid.filter(e => e.target === target);
+      if (group.some(effect => effect.targetHitDice)) {
+        clauses.push(...group.map(effect => `${this.lays([effect], new Set(), true)} ${this.hitDice(effect)}`));
+      } else { clauses.push(this.lays(group, named, whole || !clauses.length)); }
     }
     clauses.push(...rest.map(e => this.other(e, named)));
     const said = clauses.filter(Boolean).join(', and ');
     return said.charAt(0).toUpperCase() + said.slice(1);
   }
+  private static hitDice(effect: Effect): string {
+    const range = effect.targetHitDice;
+    if (!range) { return ''; }
+    if (range.min && range.max) { return `with ${range.min} to ${range.max} Hit Dice`; }
+    return range.max ? `with at most ${range.max} Hit Dice` : `with at least ${range.min} Hit Dice`;
+  }
   // The rules behind the line: what each condition laid does, and the save that resists the spell, if one does.
   static rules(spell: ArenaAbility): string[] {
     const laid = [...new Set(spell.effects.flatMap(e => e.kind === 'apply' ? [e.status] : []))];
-    const save = spell.effects.find(e => e.save)?.save;
+    const save = spell.effects.find(e => e.save)?.save ?? spell.resist;
     return [...laid.map(id => MechanicsText.condition(id, this.actor)).filter((c): c is string => !!c),
       ...save ? [`${this.upper(MechanicsText.save(save, this.actor))}.`] : []];
   }
@@ -105,7 +114,10 @@ export class SpellLines {
       : verbs.map((v, i) => v.replace('{o}', i ? it : noun).replace('{p}', this.possessive(i ? it : noun)))
         .join(' and ');
     const spans = [...new Set(laid.map(e => MechanicsText.duration(e.duration, e.clock)))];
-    return timed && spans.length === 1 ? `${said} ${this.lasting(spans[0]!)}` : said;
+    const excluded = laid[0]!.targetWithoutStatus;
+    const except = excluded && laid.every(effect => effect.targetWithoutStatus === excluded)
+      ? ` unless ${MechanicsText.conditionName(excluded)}` : '';
+    return `${timed && spans.length === 1 ? `${said} ${this.lasting(spans[0]!)}` : said}${except}`;
   }
   private static other(e: Effect, named: Set<string>): string {
     const to = named.has(e.target) ? this.pronoun(e.target) : this.who(e);

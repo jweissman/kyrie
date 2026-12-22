@@ -9,6 +9,21 @@ Feature: Belongings with a history
     In: a thing given
     Test: keeps the oil ready in daylight and burns it when the company enters the dark
 
+  Scenario: Legendary staves and elite weapons can be found and equipped
+    Spec: test/item-gaps.test.ts
+    In: what the item audit found the runtime left undone
+    Test: lets characters equip distinct legendary staves and higher-value elite weapons
+
+  Scenario: New legendary weapon effects resolve on a hit
+    Spec: test/item-gaps.test.ts
+    In: what the item audit found the runtime left undone
+    Test: executes each new weapon hook when a real attack hits
+
+  Scenario: Staff of Mercy strengthens a cleric's healing
+    Spec: test/item-gaps.test.ts
+    In: what the item audit found the runtime left undone
+    Test: lets the Staff of Mercy strengthen a cleric's actual healing
+
   Scenario: is taken from in the pack, not the scene, for every client
     Spec: test/features/interface/fallen-pack.pin.test.ts
     In: a fallen companion's pack

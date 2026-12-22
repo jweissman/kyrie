@@ -4,6 +4,26 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Fights that cost
 
+  Scenario: Tactical estimates do not let an earlier fight alter a seeded encounter
+    Spec: test/combat-archetype-sim.test.ts
+    In: combat archetype and ancestry tournament
+    Test: estimates dynamic dice without random draws or leaking one trial into another
+
+  Scenario: A gauntlet carries wounds and spell slots into the next fight
+    Spec: test/combat-archetype-sim.test.ts
+    In: combat archetype and ancestry tournament
+    Test: carries wounds and spent spells through a replayable, legal gravity gauntlet
+
+  Scenario: party compositions fight with their actual formations on mirrored sides
+    Spec: test/combat-archetype-sim.test.ts
+    In: combat archetype and ancestry tournament
+    Test: fights real parties on either side and grants each the formation its composition earns
+
+  Scenario: perks, abilities, gear and other specials run separate and complete championships
+    Spec: test/championship-sim.test.ts
+    In: separate and complete championship arenas
+    Test: builds a complete top-ranked loadout from all four arena categories
+
   Scenario: in a fight, no blow is offered at the warded one
     Spec: test/features/conflict/out-of-reach.pin.test.ts
     In: Conflict › Out of reach

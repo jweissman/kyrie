@@ -8,7 +8,7 @@ import type { Homeland } from '../rules/catalog-schema';
 // refuses it.
 const source = ['orsino', 'kyr', 'fidelity', 'notes', 'srd35', 'conversion'];
 const fields = {
-  species: ['name', 'description', 'variantOf', 'type', 'kind', 'looks', 'material', 'requires', 'abundance', 'alone',
+  species: ['name', 'description', 'variantOf', 'type', 'kind', 'alignment', 'looks', 'material', 'requires', 'abundance', 'alone',
     'statistics', 'abilities', 'traits', 'defenses', 'resistances', 'temperament', 'habitats', 'variations',
     'portrait', 'worth', 'omits', 'source', 'tongues'],
   statistics: ['attributes', 'hitPoints', 'hitDie', 'hitDice', 'level', 'weapon', 'armor', 'primary', 'actions',
@@ -29,10 +29,10 @@ const fields = {
   armor: ['ac', 'weight', 'type'],
   ancestry: ['name', 'description', 'nameGroup', 'classes', 'playable', 'attributes', 'traits', 'forbiddenTraits',
     'techniques', 'feature', 'source', 'account', 'build', 'ages',
-    'homeland', 'size', 'hide', 'natural', 'portrait', 'tongues', 'difficult'],
+    'homeland', 'size', 'hide', 'natural', 'portrait', 'tongues', 'difficult', 'combatRoles'],
   class: ['name', 'description', 'life', 'defined', 'becomes', 'regard', 'gather', 'paid', 'hitDie', 'attributes',
     'gold', 'abilities', 'playable', 'adventuring', 'standing', 'skills', 'learns', 'practice', 'specializations', 'weapons', 'armor',
-    'startingGear', 'features', 'proficiencies', 'slots',
+    'startingGear', 'features', 'proficiencies', 'slots', 'combatRoles',
     'spellcasting', 'powers', 'drawn', 'rank', 'omits', 'source', 'mystical', 'difficult'],
   skill: ['name', 'description', 'source', 'rests', 'means'],
   plant: ['name', 'looks', 'habitats', 'source', 'portrait', 'uses', 'abundance', 'stand', 'yields', 'gathered',

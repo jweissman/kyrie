@@ -3,6 +3,7 @@
   "classes": {
     "warrior": {
       "name": "Warrior",
+      "combatRoles": ["tank", "fighter"],
       "description": "Warriors are skilled combatants, excelling in melee and ranged combat with a variety of weapons and armor.",
       "life": "Most warriors learned the trade in a lord's levy, a town's watch or a caravan's guard; some learned it alone, in a hard place. They are hired by the day or by the season. In a company, a warrior is the one the others stand behind.",
       "defined": "A warrior fights for a living. Any farmhand can swing an axe; a warrior has been paid to swing it at folk who swung back, and has lived.",
@@ -121,6 +122,7 @@
     },
     "mage": {
       "name": "Mage",
+      "combatRoles": ["blaster", "controller"],
       "mystical": true,
       "difficult": { "necromancer": "necromancy" },
       "description": "Mages are masters of arcane magic, wielding powerful spells to manipulate the forces of the world.",
@@ -365,6 +367,7 @@
     },
     "thief": {
       "name": "Thief",
+      "combatRoles": ["skirmisher", "controller"],
       "description": "Thieves are stealthy and cunning, adept at sneaking, lockpicking, and dealing precise strikes.",
       "life": "A thief learns from another thief, in a city's alleys or a market's crowd: locks, pockets, how to walk unseen. Not every thief steals. The same hands open a sealed door for a reeve as for a burglar.",
       "defined": "A thief lives by the quiet hand: the lock opened without its key, the room crossed without a sound. The name is older than the trade's honesty, and not every thief steals.",
@@ -491,6 +494,7 @@
     },
     "cleric": {
       "name": "Cleric",
+      "combatRoles": ["healer", "tank"],
       "difficult": { "deathspeaker": "service of death", "shadowmancer": "service of darkness", "chaotician": "service of chaos", "veneficium": "service of poison" },
       "description": "Clerics are divine spellcasters who draw power from their faith to heal allies and smite foes.",
       "life": "A cleric serves a god at a shrine or a temple, trained by its priests to pray, to heal and to keep the rites. The folk of a village bring them their sick, their dead and their quarrels.",
@@ -755,6 +759,7 @@
     },
     "bard": {
       "name": "Bard",
+      "combatRoles": ["controller", "healer"],
       "mystical": true,
       "description": "Bards are charismatic performers who inspire allies and confound enemies through music and magic.",
       "life": "A bard learns songs, stories and instruments on the road, from other bards and from the rooms that listen. They carry the news from town to town. A good one is welcome at any inn, and is paid in supper.",
@@ -987,6 +992,7 @@
     },
     "ranger": {
       "name": "Ranger",
+      "combatRoles": ["skirmisher", "controller"],
       "description": "Rangers are skilled hunters and trackers, proficient with bows and survival in the wilderness.",
       "life": "A ranger learns the wild from a forester, a hunter or a warden of the marches: tracks, weather, the ways through. They guide travellers, hunt for the table, and keep watch on the edges of the settled land.",
       "defined": "A ranger knows the wild country well enough to live in it and to bring others through it. The craft is reading the ground and the weather, with a bow for whatever the safe way does not avoid.",
@@ -1111,6 +1117,7 @@
     },
     "monk": {
       "name": "Monk",
+      "combatRoles": ["skirmisher", "healer"],
       "description": "Monks are disciplined martial artists who harness their inner energy to perform extraordinary feats.",
       "life": "A monk is trained in a house of their order, by hard discipline, to fight with empty hands and to master the body. They leave the house to wander, to serve, or because they were sent.",
       "defined": "A monk is trained to fight with empty hands and to keep the body as a discipline. The orders hold that a mind made still can take a blow and give one back without anger.",
@@ -1231,6 +1238,7 @@
     },
     "mystic": {
       "name": "Mystic",
+      "combatRoles": ["controller", "blaster"],
       "mystical": true,
       "description": "Mystics are psions: their arts are of the mind alone, a thrust of the will that wounds, a feeling read under the words, a blow seen before it falls.",
       "life": "A mystic is taught by another, one to one, over years of stillness, in a hermitage or a back room or on the road. There are few of them, and they do not say much of what they do. People take them for diviners, or for mad, and are not wholly wrong either way.",
@@ -1366,6 +1374,7 @@
     },
     "commoner": {
       "name": "Commoner",
+      "combatRoles": ["fighter"],
       "description": "Untrained work, travel, and basic self-defense.",
       "life": "Most people are commoners: farmers, carters, servants, apprentices. They have no training to fight or to cast, but they know a trade and their own country, and the world is mostly made of them.",
       "defined": "Commoner names an ordinary life, not an adventuring calling: the work that feeds a household and keeps a settlement alive.",
@@ -1444,6 +1453,7 @@
     },
     "noble": {
       "name": "Noble",
+      "combatRoles": ["fighter", "controller"],
       "description": "Birth rather than a calling: a house's name, its learning, and a blade worn more than used.",
       "life": "A noble is born to a house, not trained to a calling. They were taught to read, to be obeyed and to pay; others fight and delve for them, for coin.",
       "defined": "Noble is a standing rather than an adventuring profession: a house's claims, duties and inherited enemies carried by one of its members.",

@@ -8,6 +8,13 @@ import { Effects } from '../src/effects';
 import { Fighting } from '../src/rules/fighting';
 import { Advancement } from '../src/rules/advancement';
 import { Spellcasting } from '../src/rules/spellcasting';
+import { Creation } from '../src/rules/creation';
+import { Targeting } from '../src/rules/targeting';
+import { Summoning } from '../src/summoning';
+import { Expressions } from '../src/rules/expressions';
+import { Canon } from '../src/canon/canon';
+import { CombatProjection } from '../src/combat-projection';
+import type { EffectContext } from '../src/effect-context';
 
 const spells = ['cure', 'bless', 'anoint', 'prayer', 'resist_fire', 'cure_serious'];
 class Casters {
@@ -20,7 +27,70 @@ class Casters {
   }
 }
 
+describe('Gravity Press, a Kyr evocation', () => {
+  it('lets an evoker learn and cast Gravity Press as a first-level spell', () => {
+    const content = new Content('gravity-press');
+    const caster = content.createCreature(ItemCatalog.canon, 'mage', { raceId: 'human', classId: 'mage',
+      traits: ['evoker'], spells: ['magic_missile', 'burning_hands', 'shocking_grasp', 'acid_arrow', 'scorching_ray', 'fireball'] });
+    caster.state.experience = Advancement.threshold(2);
+    Advancement.train(caster, 'gravity-press');
+    expect(Advancement.learnable(caster)).toContain('gravity_press');
+    Advancement.learn(caster, 'gravity_press');
+    const fighter = CombatProjection.fighter(ItemCatalog.canon, caster, 'fighters');
+    fighter.hp = fighter.maxHp = 300; fighter.intelligence = 30;
+    const enemy = content.character('warrior', 'enemy', 'goblins');
+    enemy.hp = enemy.maxHp = 300; enemy.constitution = 1; enemy.abilities = ['wait'];
+    const battle = new Battle({ id: 'gravity-press', combatants: [fighter, enemy], abilities: Content.abilities },
+      'gravity-press', 100);
+    for (let turn = 0; turn < 30 && battle.state.actor !== 'mage'; turn++) {
+      battle.step(battle.legalCommands().find(command => command.ability === 'wait') ?? battle.chosen());
+    }
+    const before = battle.state.combatants.find(member => member.id === 'mage')!.slots![0]!;
+    const events = battle.step({ actor: 'mage', ability: 'gravity_press', target: 'enemy' });
+    const damage = events.find(event => event.type === 'damage' && event.target === 'enemy');
+    expect(damage?.type === 'damage' && [damage.damageType, damage.rolled >= 1, damage.rolled <= 4])
+      .toEqual(['force', true, true]);
+    expect(events.some(event => event.type === 'save' && event.kind === 'fortitude' && event.target === 'enemy')).toBe(true);
+    expect(battle.state.combatants.find(member => member.id === 'mage')!.slots![0]).toBe(before - 1);
+  });
+});
+
 describe('prepared spells', () => {
+  it('lets a cleric learn Remove Blindness/Deafness and restore an ally in the field', () => {
+    const caster = Casters.cleric(5);
+    caster.state.advances = { qualities: 0, spells: 1 };
+    expect(Advancement.learnable(caster)).toContain('remove_blindness_deafness');
+    Advancement.learn(caster, 'remove_blindness_deafness');
+    const ally = new Content('remove-blindness').createCreature(ItemCatalog.canon, 'bran', {
+      raceId: 'human', classId: 'warrior'
+    });
+    ally.state.conditions.push(...['blinded', 'deafened', 'poisoned'].map(id =>
+      ({ id, remaining: 60, clock: 'world-time' as const })));
+    const store = new CreatureStore(ItemCatalog.canon, [caster, ally]);
+    const before = store.get('dori').state.slots![2]!;
+    const events = FieldUse.perform(store, ['dori', 'bran'], {
+      ability: 'remove_blindness_deafness', caster: 'dori', target: 'bran', seed: 'remove-blindness'
+    });
+    expect(store.get('bran').state.conditions.map(condition => condition.id)).toEqual(['poisoned']);
+    expect(events.flatMap(event => event.type === 'remove' ? [event.detail] : []).sort())
+      .toEqual(['blinded', 'deafened']);
+    expect(store.get('dori').state.slots![2]).toBe(before - 1);
+  });
+  it('the inflict-wounds family keeps its SRD identities and divine levels', () => {
+    const expected = [
+      ['inflict_minor_wounds', 0],
+      ['inflict_light_wounds', 1],
+      ['inflict_moderate_wounds', 2],
+      ['inflict_serious_wounds', 3],
+      ['inflict_critical_wounds', 4]
+    ] as const;
+    for (const [id, level] of expected) {
+      const ability = Content.abilities.find(a => a.id === id)!;
+      expect(ability.spell?.level).toBe(level);
+      expect(ability.spell?.school).toBe('necromancy');
+      expect(Canon.abilities[id]!.source?.srd35).toBeTruthy();
+    }
+  });
   it('a cleric has slots by spell level from its table, plus one for wisdom 14, each holding a prayer it knows', () => {
     const dori = Casters.cleric(3);
     expect(dori.base.maxSlots).toEqual([3, 1]);
@@ -233,5 +303,116 @@ describe('SRD school and domain spells', () => {
       (modifiers.saves?.reflex ?? 0) - (before.saves?.reflex ?? 0), modifiers.extraAttacksPerTurn])
       .toEqual([1, -1, 1, before.extraAttacksPerTurn]);
     expect(one('merlin').slots).toEqual([0, 0, 0]);
+  });
+});
+
+describe('SRD alignment and signature spells', () => {
+  it('detects alignment dimensions and targets them as creature traits', () => {
+    const content = new Content('srd-alignment');
+    const balor = content.creature('balor', 'balor', 'goblins');
+    const archon = content.creature('archon', 'archon', 'goblins');
+    const human = content.character('warrior', 'human', 'fighters');
+    expect(Targeting.bears(balor, 'evil')).toBe(true);
+    expect(Targeting.bears(balor, 'chaotic')).toBe(true);
+    expect(Targeting.bears(archon, 'good')).toBe(true);
+    expect(Targeting.bears(archon, 'lawful')).toBe(true);
+    expect(Targeting.bears(human, 'evil')).toBe(false);
+
+    const listed = new Content('srd-alignment-list');
+    const evil = listed.creature('balor', 'evil-target', 'goblins');
+    const good = listed.creature('archon', 'good-target', 'goblins');
+    expect([evil, good].filter(fighter => Targeting.bears(fighter, 'evil'))
+      .map(fighter => fighter.id)).toEqual(['evil-target']);
+    expect([evil, good].filter(fighter => Targeting.bears(fighter, 'good'))
+      .map(fighter => fighter.id)).toEqual(['good-target']);
+  });
+  it('pins signature Meteor Swarm impacts across distinct seeded enemies', () => {
+    const spell = Content.abilities.find(ability => ability.id === 'meteor_swarm')!;
+    expect(spell.spell).toEqual({ tradition: 'arcane', level: 9, school: 'evocation' });
+    expect(spell.effects.map(effect => effect.kind === 'damage' ? {
+      amount: effect.amount, damageType: effect.damageType, target: effect.target,
+      count: effect.count,
+    } : null)).toEqual([
+      expect.objectContaining({ damageType: 'fire', target: 'random enemies' }),
+      expect.objectContaining({ damageType: 'bludgeoning', target: 'random enemies' }),
+    ]);
+  });
+  it('pins a grouped summon as side-owned high-level creatures', () => {
+    const content = new Content('srd-gate-summon');
+    const caster = content.character('mage', 'caster', 'fighters');
+    caster.level = 17;
+    const context: EffectContext = { actor: caster, fighters: [caster], turn: 1, events: [],
+      content, abilities: [], retreat: false, location: null, expressions: new Expressions('srd-gate-summon') };
+    Summoning.call({ kind: 'summon', creature: 'solar', target: 'self',
+      amount: { kind: 'literal', value: 3 }, level: 17 }, caster, context);
+    const summoned = context.fighters.filter(fighter => fighter.summoner === 'caster');
+    expect(summoned).toHaveLength(3);
+    expect(summoned.every(fighter => fighter.team === 'fighters' && fighter.level === 17)).toBe(true);
+  });
+});
+
+describe('SRD high-level necromancy', () => {
+  it('Horrid Wilting and Wail of the Banshee fill their eighth- and ninth-level school and domain cells', () => {
+    const content = new Content('srd-high-necromancy');
+    const cast = (id: string, level: number, tier: number, calling: 'mage' | 'cleric' = 'mage') => {
+      const casterId = calling === 'mage' ? 'merlin' : 'dori';
+      const caster = content.character(calling, casterId, 'fighters');
+      caster.level = level; caster.intelligence = 16; caster.wisdom = 16; caster.hp = 500; caster.maxHp = 500;
+      caster.abilities.push(id);
+      const slots = Array.from({ length: tier }, (_, index) => Number(index === tier - 1));
+      caster.maxSlots = slots; caster.slots = [...slots]; caster.prepared = slots.map(n => n ? [id] : []);
+      caster.ready = slots.map(n => n ? [id] : []);
+      const foes = ['g1', 'g2', 'g3'].map(name => {
+        const foe = content.character('warrior', name, 'goblins');
+        foe.hp = 900; foe.maxHp = 900;
+        return foe;
+      });
+      const battle = new Battle({ id: 'srd-high-necromancy', combatants: [caster, ...foes],
+        abilities: Content.abilities }, id, 200);
+      for (let turn = 0; turn < 40 && battle.state.actor !== casterId; turn++) {
+        battle.step(battle.legalCommands().find(command => command.ability === 'wait') ?? battle.chosen());
+      }
+      const command = battle.legalCommands().find(option => option.ability === id);
+      expect(command).toBeDefined();
+      const events = battle.step(command!);
+      return { battle, events, casterId };
+    };
+    const wilting = Content.abilities.find(ability => ability.id === 'horrid_wilting')!;
+    const oceanWilting = Content.abilities.find(ability => ability.id === 'horrid_wilting_ocean')!;
+    const wail = Content.abilities.find(ability => ability.id === 'wail_of_the_banshee')!;
+    const deathWail = Content.abilities.find(ability => ability.id === 'wail_of_the_banshee_death')!;
+    expect(wilting.spell).toEqual({ tradition: 'arcane', level: 8, school: 'necromancy', resistance: true });
+    expect(oceanWilting.spell).toEqual({ tradition: 'divine', level: 8, school: 'necromancy', domain: 'ocean', resistance: true });
+    expect(wail.spell).toEqual({ tradition: 'arcane', level: 9, school: 'necromancy', resistance: true });
+    expect(deathWail.spell).toEqual({ tradition: 'divine', level: 9, school: 'necromancy', domain: 'death', resistance: true });
+    expect(Creation.spellbook('arcane', 8, 'necromancy')).toContain('horrid_wilting');
+    expect(Creation.spellbook('divine', 8, 'ocean')).toContain('horrid_wilting_ocean');
+    expect(Creation.spellbook('arcane', 9, 'necromancy')).toContain('wail_of_the_banshee');
+    expect(Creation.spellbook('divine', 9, 'death')).toContain('wail_of_the_banshee_death');
+
+    for (const withering of [cast('horrid_wilting', 15, 8), cast('horrid_wilting_ocean', 15, 8, 'cleric')]) {
+      const hits = withering.events.filter(event => event.type === 'damage' && event.damageType === 'untyped');
+      const saves = withering.events.filter(event => event.type === 'save' && !event.against);
+      expect(hits.map(event => event.type === 'damage' && event.target).sort()).toEqual(['g1', 'g2', 'g3']);
+      expect(saves.length).toBe(3);
+      expect(saves.every(event => event.type === 'save' && event.kind === 'fortitude'
+        && event.difficulty === 28)).toBe(true);
+      expect(withering.battle.state.combatants
+        .find(fighter => fighter.id === withering.casterId)!.slots!.at(-1)).toBe(0);
+    }
+
+    for (const banshee of [cast('wail_of_the_banshee', 17, 9),
+      cast('wail_of_the_banshee_death', 17, 9, 'cleric')]) {
+      const deathSaves = banshee.events.filter(event => event.type === 'save' && !event.against);
+      expect(deathSaves.length).toBe(3);
+      expect(deathSaves.every(event => event.type === 'save' && event.kind === 'fortitude'
+        && event.difficulty === 30)).toBe(true);
+      for (const event of deathSaves) {
+        if (event.type !== 'save') { continue; }
+        const target = banshee.battle.state.combatants.find(fighter => fighter.id === event.target)!;
+        expect(target.hp > 0).toBe(event.success);
+      }
+      expect(banshee.battle.state.combatants.find(fighter => fighter.id === banshee.casterId)!.slots!.at(-1)).toBe(0);
+    }
   });
 });

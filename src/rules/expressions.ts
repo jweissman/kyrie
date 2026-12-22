@@ -22,9 +22,9 @@ export class Expressions {
     for (const char of seed) { hash = Math.imul(hash ^ char.charCodeAt(0), 16777619); }
     return hash >>> 0;
   }
-  constructor(seed: string) {
+  constructor(seed: string, private readonly overrides: Record<string, DeemFunc> = {}) {
     this.base = seed;
-    this.runtime = new Deem({ seed: Expressions.seed(seed), stdlib: Expressions.functions });
+    this.runtime = new Deem({ seed: Expressions.seed(seed), stdlib: { ...Expressions.functions, ...this.overrides } });
     this.streams.set('', this.runtime);
   }
   // Draws from here on from the stream of a key (a fight's round and whose turn it is: Battle), each key its own,
@@ -33,7 +33,8 @@ export class Expressions {
   keyed(key: string): this {
     let stream = this.streams.get(key);
     if (!stream) {
-      stream = new Deem({ seed: Expressions.seed(`${this.base}|${key}`), stdlib: Expressions.functions });
+      stream = new Deem({ seed: Expressions.seed(`${this.base}|${key}`),
+        stdlib: { ...Expressions.functions, ...this.overrides } });
       this.streams.set(key, stream);
     }
     this.runtime = stream;

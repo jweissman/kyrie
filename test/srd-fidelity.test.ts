@@ -11,12 +11,42 @@ import { AtomicFile } from '../src/cli/atomic-file';
 import { SrdManifest } from '../scripts/srd-manifest';
 import { SrdCreatureManifest } from '../scripts/srd-creature-manifest';
 import { SrdFeatManifest } from '../scripts/srd-feat-manifest';
+import { SrdFirstLevel } from '../scripts/srd-first-level';
+import { SrdSchool } from '../scripts/srd-school';
 
 // The SRD fidelity census (doc/architecture/mission-21/rules/srd-fidelity.md) read from the catalog alone: the page is
 // what scripts/srd-fidelity.ts writes from it (regenerate it after a catalog edit), its verdicts are the catalog's,
 // and the concordance names only what there is. The encounters are kept (scripts/srd-fidelity.ts --encounters).
 const kept = JSON.parse(readFileSync('data/sources/srd35/encounters.json', 'utf8')) as Encounters;
 describe('the SRD fidelity census', () => {
+  it('reports all evocations with every mapped variant and its unresolved fidelity fields', () => {
+    const report = SrdSchool.report('evocation');
+    expect(report.total).toBe(81);
+    expect(Object.values(report.counts).reduce((sum, count) => sum + count, 0)).toBe(report.total);
+    expect(report.entries.find(entry => entry.id === 'sound-burst')).toMatchObject({ grade: 'E3' });
+    expect(report.entries.find(entry => entry.id === 'scorching-ray')).toMatchObject({ grade: 'E1',
+      variants: [{ id: 'scorching_ray', executable: true, differences: [{ field: 'target' }] }] });
+    expect(report.entries.find(entry => entry.id === 'wall-of-force')?.missing).toContain('effect.create');
+    expect(() => SrdSchool.report('not-a-school')).toThrow('Unknown or empty SRD school');
+  });
+  it('separates first-level source schools and domains from their executable local variants', () => {
+    const report = SrdFirstLevel.report();
+    const illusion = report.schools.find(school => school.name === 'illusion')!;
+    expect(illusion.entries.find(entry => entry.id === 'color-spray')?.variants)
+      .toContainEqual({ id: 'color_spray', tradition: 'arcane', school: 'illusion' });
+    const divination = report.schools.find(school => school.name === 'divination')!;
+    expect(divination.entries.find(entry => entry.id === 'true-strike')?.variants)
+      .toContainEqual({ id: 'true_strike', tradition: 'arcane', school: 'divination' });
+    const law = report.domains.find(domain => domain.name === 'Law')!;
+    expect(law.localDomain).toBe('law');
+    expect(law.domainVariants).toContain('protection_from_chaos');
+    expect(law.entries[0]!.variants).toContainEqual({ id: 'protection_from_chaos', tradition: 'divine',
+      school: 'abjuration', domain: 'law' });
+    expect(report.domains.find(domain => domain.name === 'Luck')?.localDomain).toBeUndefined();
+    expect(report.domains.find(domain => domain.name === 'Luck')?.domainVariants).toEqual([]);
+    expect(report.domains.find(domain => domain.name === 'Luck')!.entries[0]!.variants)
+      .toContainEqual({ id: 'entropic_shield', tradition: 'divine', school: 'abjuration' });
+  });
   it('keeps every extracted SRD creature visible, mapped or not', () => {
     expect(SrdCreatureManifest.main([])).toBe(0);
     const records = JSON.parse(readFileSync('doc/architecture/mission-21/rules/srd-creature-manifest.json', 'utf8')) as
@@ -35,6 +65,12 @@ describe('the SRD fidelity census', () => {
     expect(readFileSync('doc/architecture/mission-21/rules/srd-manifest.md', 'utf8')).toContain('# The SRD spell manifest');
     expect(records.find(r => r.id === 'dispel-magic'))
       .toMatchObject({ grade: 'E1', mapped: 'dispel_magic', missing: [] });
+    expect(records.find(r => r.id === 'protection-from-evil'))
+      .toMatchObject({ grade: 'E3', mapped: 'protection_from_evil' });
+    expect(records.find(r => r.id === 'color-spray'))
+      .toMatchObject({ grade: 'E3', mapped: 'color_spray', missing: [] });
+    expect(records.find(r => r.id === 'scorching-ray')).toMatchObject({ grade: 'E1', mapped: 'scorching_ray' });
+    expect(records.find(r => r.id === 'sound-burst')).toMatchObject({ grade: 'E3', mapped: 'sound_burst' });
     expect(records.find(r => r.id === 'dispel-magic-greater')?.missing).toEqual(['effect.dispel.greater']);
     expect(records.find(r => r.id === 'antimagic-field')?.missing).toContain('effect.dispel.area');
     expect(records.find(r => r.id === 'true-resurrection'))
@@ -172,9 +208,11 @@ describe('SRD fidelity rows', () => {
     // 50, 52, 55 and 58.
     expect(rows.filter(r => r.grades.identity === 'proved').map(r => r.id).sort()).toEqual(['acid_arrow', 'acid_splash', 'armor', 'barkskin', 'bless', 'blur',
       'burning_hands',
-      'calm_emotions', 'centipede/long', 'chain_lightning', 'command', 'comprehend_languages', 'cone_of_cold', 'cure', 'cure_critical', 'cure_disease', 'cure_moderate', 'cure_serious', 'daze', 'delayed_blast_fireball', 'displacement', 'disrupt_undead', 'divine_favor',
-      'entangle', 'fireball', 'flesh_to_stone', 'haste', 'hold_animal', 'hold_person', 'life_drain', 'lightning_bolt', 'magic_circle_chaos', 'magic_missile', 'mass_curse', 'mirror_image', 'paralyzing_touch', 'protection_from_evil', 'rat/cellar', 'rat/great', 'rat/midden', 'ray_of_frost', 'remove_fear', 'resist_fire', 'shield',
-      'shocking_grasp', 'sleep', 'terror', 'true_resurrection', 'weakness']);
+      'calm_emotions', 'centipede/long', 'chain_lightning', 'color_spray', 'command', 'comprehend_languages', 'cone_of_cold', 'cure', 'cure_critical', 'cure_disease', 'cure_moderate', 'cure_serious', 'daze', 'deep_slumber', 'delayed_blast_fireball', 'displacement', 'disrupt_undead', 'divine_favor', 'doom',
+      'entangle', 'entropic_shield', 'fireball', 'flesh_to_stone', 'haste', 'hold_animal', 'hold_person', 'horrid_wilting',
+      'horrid_wilting_ocean', 'invisibility_greater', 'life_drain', 'lightning_bolt', 'magic_circle_chaos', 'magic_missile', 'mass_curse', 'mirror_image', 'paralyzing_touch', 'protection_from_chaos', 'protection_from_chaos_arcane', 'protection_from_evil', 'protection_from_evil_arcane', 'protection_from_good', 'protection_from_good_arcane', 'protection_from_law', 'protection_from_law_arcane', 'rat/cellar', 'rat/great', 'rat/midden', 'ray_of_frost', 'remove_blindness_deafness', 'remove_fear', 'resist_fire',
+      'scorching_ray', 'shield', 'shocking_grasp', 'sleep', 'sound_burst', 'terror', 'true_resurrection', 'true_strike', 'wail_of_the_banshee',
+      'wail_of_the_banshee_death', 'weakness']);
     expect(SpellFidelity.row('cloudkill', 'cloudkill').grades).toEqual({ structural: 'fail', resolution: 'fail',
       identity: 'unassessed' });
     expect(SpellFidelity.row('fireball', 'fireball').grades).toEqual({ structural: 'pass', resolution: 'pass',

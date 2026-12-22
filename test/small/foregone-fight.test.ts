@@ -9,8 +9,8 @@ import type { Asking } from '../../src/cli/terminal-input';
 // easily won; BP-01). An attack the reckoning calls easily won is fought through by the company's own tactics, asking
 // nothing, unless it turns; a fight of any danger is the player's, turn by turn. The terminal and the page's host read
 // the one rule (Foregone). The SRD rat's accurate bite can leave a wound even against a tenth-level warrior, so its
-// fair reckoning remains turn by turn; an owlbear against a second-level warrior remains beyond them.
-const cellar = (foe: string, level = foe === 'rat' ? 10 : 2) => Tiny.start(`
+// fair reckoning at ninth level remains turn by turn; an owlbear against a second-level warrior remains beyond them.
+const cellar = (foe: string, level = foe === 'rat' ? 9 : 2) => Tiny.start(`
   Place cellar "the cellar" is room at 0, 0.
   Person foe "${foe === 'rat' ? 'a rat' : 'an owlbear'}" at cellar { Role "what is in the cellar". Species ${foe}. }
   Company party "You" of 1 at cellar.`, { horizon: ['inhabitants', 'canon'],

@@ -4,6 +4,51 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Spellcasting
 
+  Scenario: An evoker can learn and cast Gravity Press
+    Spec: test/spellcasting.test.ts
+    In: Gravity Press, a Kyr evocation
+    Test: lets an evoker learn and cast Gravity Press as a first-level spell
+
+  Scenario: Gravity Well catches the press and makes one save per creature
+    Spec: test/burning-hands-fireball.test.ts
+    In: Gravity Well, a Kyr evocation
+    Test: Gravity Well catches allies and foes, using one save for harm and falling
+
+  Scenario: Scorching Ray rolls each ray's ranged touch separately
+    Spec: test/magic-missile.test.ts
+    In: Magic Missile
+    Test: Scorching Ray rolls a separate ranged touch for each ray and spends one slot
+
+  Scenario: Sound Burst harms its burst without stunning the deafened
+    Spec: test/area-positions.test.ts
+    In: where everyone stands
+    Test: Sound Burst harms everyone in its burst but does not stun the deafened
+
+  Scenario: Color Spray affects creatures by their Hit Dice after one save
+    Spec: test/sleep.test.ts
+    In: Color Spray
+    Test: Color Spray gives each Hit Dice tier its staged effect after a single save
+
+  Scenario: True Strike guides one attack and is spent on a miss
+    Spec: test/shocking-grasp.test.ts
+    In: the touch
+    Test: True Strike guides one weapon or touch attack and is spent even on a miss
+
+  Scenario: Entropic Shield turns ranged attacks without turning melee
+    Spec: test/concealment.test.ts
+    In: concealment
+    Test: Entropic Shield protects against ranged attacks and ranged touches, not melee
+
+  Scenario: Doom affects living foes only when they fail their fear save
+    Spec: test/cause-fear.test.ts
+    In: Cause Fear, by the SRD's numbers
+    Test: Doom affects living foes of any Hit Dice only when they fail their fear save
+
+  Scenario: arcane and divine casters can use first-level alignment protections
+    Spec: test/protection-from-evil.test.ts
+    In: Protection from Evil, by the SRD's numbers
+    Test: lets arcane and divine casters cast the first-level protection family
+
   Scenario: Static Shock strikes the one aimed at, then leaps one and a foe each two levels, never twice
     Spec: test/features/conflict/the-storm-leaps.pin.test.ts
     In: Conflict › The storm leaps
@@ -83,6 +128,30 @@ Feature: Spellcasting
     Spec: test/burning-hands-fireball.test.ts
     In: Delayed Blast Fireball, by the SRD's numbers
     Test: is a seventh-level evocation with a 20d6 cap and the SRD saving difficulty
+
+  Scenario: Horrid Wilting fills Necromancy 8 and Ocean 8; Wail fills Necromancy 9 and Death 9
+    Spec: test/spellcasting.test.ts
+    In: SRD high-level necromancy
+    Test: Horrid Wilting and Wail of the Banshee fill their eighth- and ninth-level school and domain cells
+
+  Scenario: creature alignment projects into typed targeting
+    Spec: test/spellcasting.test.ts
+    In: SRD alignment and signature spells
+    Test: detects alignment dimensions and targets them as creature traits
+
+  Scenario: signature Meteor Swarm impacts exercise scale and area
+    Spec: test/spellcasting.test.ts
+    In: SRD alignment and signature spells
+    Test: pins signature Meteor Swarm impacts across distinct seeded enemies
+
+  Scenario: signature group summon exercises side-owned high-level creatures
+    Spec: test/spellcasting.test.ts
+    In: SRD alignment and signature spells
+    Test: pins a grouped summon as side-owned high-level creatures
+
+  @OR-9889 @P3 @requirement
+  Scenario: Gate is a ninth-level signature portal and army summon
+    Wanted: Gate is indexed in the SRD manifest but not executable until concentration and summon-capable celestial, fiend or army composition are real. The smallest proof must summon more than one high-level creature, hold the portal for concentration, dismiss or expire it, and keep the caster and summoned creatures replayable.
 
   @OR-11000 @P1 @requirement
   Scenario: Every SRD school and current domain has a spell at each level

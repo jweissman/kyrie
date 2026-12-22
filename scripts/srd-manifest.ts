@@ -10,7 +10,7 @@
 //   bun scripts/srd-manifest.ts [--check]
 import { readFileSync } from 'node:fs';
 import srd from '../data/sources/srd35/spells.json';
-import { SpellFidelity, type SrdSpell } from '../src/cli/srd-spell-fidelity';
+import { SpellFidelity, type SpellRow, type SrdSpell } from '../src/cli/srd-spell-fidelity';
 import { AtomicFile } from '../src/cli/atomic-file';
 
 type Grade = 'E0' | 'E1' | 'E2' | 'E3';
@@ -31,7 +31,7 @@ export class SrdManifest {
   static readonly named: [string, RegExp][] = [
     ['healing', /^heal|cure minor|raise dead|resurrection|reincarnate|heroes' feast|goodberry/i],
     ['damage', /^harm$|inflict minor|circle of death|power word kill|wail of the banshee|energy drain|enervation|undeath to death|blasphemy|holy word|dictum|word of chaos|flare|prismatic spray|fire seeds|creeping doom|insect plague/i],
-    ['control', /confusion|feeblemind|insanity|power word (stun|blind)|ray of enfeeblement|touch of idiocy|waves of (fatigue|exhaustion)|^rage$|contagion|^poison$|grease|reverse gravity|time stop|imprisonment|^maze$|trap the soul|banishment|dismissal|dimensional (anchor|lock)|death knell|good hope|glibness/i],
+    ['control', /color spray|confusion|feeblemind|insanity|power word (stun|blind)|ray of enfeeblement|touch of idiocy|waves of (fatigue|exhaustion)|^rage$|contagion|^poison$|grease|reverse gravity|time stop|imprisonment|^maze$|trap the soul|banishment|dismissal|dimensional (anchor|lock)|death knell|good hope|glibness/i],
     ['environment', /light|darkness|dancing lights|continual flame|faerie fire|fog|obscuring mist|sleet storm|wind wall|control (water|weather)|plant growth|diminish plants|consecrate|desecrate|hallow|unhallow|curse water|antilife shell|antiplant shell|prismatic sphere/i],
     ['object', /animate (objects|rope)|arcane (lock|mark)|mage hand|make whole|mending|open\/close|^knock$|^erase$|secret (page|chest)|(stone|wood) shape|warp wood|transmute|soften earth|move earth|ironwood|purify food|hold portal|keen edge|align weapon|disrupting weapon|repel (metal|wood)|prestidigitation/i],
     ['summoning', /summon|nature's ally|planar ally|planar binding|^gate$|animate dead|create (greater )?undead/i],
@@ -85,16 +85,22 @@ export class SrdManifest {
     return [...out].sort();
   }
   static entries(): SrdManifestEntry[] {
-    const mapped = new Map(Object.entries(SpellFidelity.map).map(([ours, key]) => [key, ours]));
-    const rows = new Map(SpellFidelity.rows().map(r => [r.srd, r]));
+    const rows = new Map<string, SpellRow>();
+    for (const row of SpellFidelity.rows()) {
+      const previous = rows.get(row.srd);
+      if (!previous || this.rank(row) > this.rank(previous)) { rows.set(row.srd, row); }
+    }
     return Object.entries(this.spells).map(([id, s]) => {
       const family = this.family(s), needs = this.needs(s, family);
-      const missing = needs.filter(n => !this.present.has(n)), ours = mapped.get(id), row = rows.get(id);
+      const missing = needs.filter(n => !this.present.has(n)), row = rows.get(id), ours = row?.id;
       const passes = row?.grades.resolution === 'pass';
       const grade: Grade = !row ? 'E0' : passes && row.grades.identity === 'proved' ? 'E3' : passes ? 'E2' : 'E1';
       return { id, name: s.name, school: s.school, family, needs, missing, grade,
         levels: Object.entries(s.levels).map(([list, n]) => `${list} ${n}`).join(', '), ...ours ? { mapped: ours } : {} };
     }).sort((a, b) => a.id.localeCompare(b.id));
+  }
+  static rank(row: SpellRow): number {
+    return row.grades.resolution !== 'pass' ? 1 : row.grades.identity === 'proved' ? 3 : 2;
   }
   private static counter(es: SrdManifestEntry[]): (f: (e: SrdManifestEntry) => boolean) => number {
     return SrdManifest.tally.bind(undefined, es);

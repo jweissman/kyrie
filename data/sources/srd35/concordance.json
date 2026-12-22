@@ -299,6 +299,7 @@
   "charm": "charm-person",
   "cloudkill": "cloudkill",
   "command": "command",
+  "color_spray": "color-spray",
   "comprehend_languages": "comprehend-languages",
   "cone_of_cold": "cone-of-cold",
   "confuse": "confusion-lesser",
@@ -317,6 +318,13 @@
   "cure_moderate_mass": "cure-moderate-wounds-mass",
   "cure_serious": "cure-serious-wounds",
   "cure_serious_mass": "cure-serious-wounds-mass",
+  "remove_blindness_deafness": "remove-blindness-deafness",
+  "inflict_minor_wounds": "inflict-minor-wounds",
+  "inflict_light_wounds": "inflict-light-wounds",
+  "inflict_moderate_wounds": "inflict-moderate-wounds",
+  "inflict_serious_wounds": "inflict-serious-wounds",
+  "inflict_critical_wounds": "inflict-critical-wounds",
+  "invisibility_greater": "invisibility-greater",
   "curse": "bestow-curse",
   "dancing_lights": "dancing-lights",
   "daylight": "daylight",
@@ -324,10 +332,12 @@
   "daze": "daze",
   "death": "power-word-kill",
   "death_ward": "death-ward",
+  "deep_slumber": "deep-slumber",
   "delayed_blast_fireball": "delayed-blast-fireball",
   "disintegrate": "disintegrate",
   "dispel_magic": "dispel-magic",
   "divine_favor": "divine-favor",
+  "doom": "doom",
   "disrupt_undead": "disrupt-undead",
   "divine_power": "divine-power",
   "dominate_person": "dominate-person",
@@ -337,6 +347,7 @@
   "eagles_splendor_mass": "eagles-splendor-mass",
   "enlarge": "enlarge-person",
   "entangle": "entangle",
+  "entropic_shield": "entropic-shield",
   "false_life": "false-life",
   "finger_of_death": "finger-of-death",
   "fire_storm": "fire-storm",
@@ -351,6 +362,8 @@
   "harm": "harm",
   "haste": "haste",
   "heal": "heal",
+  "horrid_wilting": "horrid-wilting",
+  "horrid_wilting_ocean": "horrid-wilting",
   "hold_animal": "hold-animal",
   "hold_person": "hold-person",
   "holy_wrath": "holy-smite",
@@ -387,6 +400,13 @@
   "prayer": "prayer",
   "prismatic_spray": "prismatic-spray",
   "protection_from_evil": "protection-from-evil",
+  "protection_from_chaos": "protection-from-chaos",
+  "protection_from_law": "protection-from-law",
+  "protection_from_good": "protection-from-good",
+  "protection_from_evil_arcane": "protection-from-evil",
+  "protection_from_chaos_arcane": "protection-from-chaos",
+  "protection_from_good_arcane": "protection-from-good",
+  "protection_from_law_arcane": "protection-from-law",
   "protection_from_fire": "protection-from-energy",
   "raise_dead": "raise-dead",
   "ray_of_frost": "ray-of-frost",
@@ -398,6 +418,8 @@
   "shapechange": "shapechange",
   "shield": "shield-of-faith",
   "shocking_grasp": "shocking-grasp",
+  "scorching_ray": "scorching-ray",
+  "sound_burst": "sound-burst",
   "silence": "silence",
   "sleep": "sleep",
   "slow": "slow",
@@ -419,12 +441,16 @@
   "time_stop": "time-stop",
   "true_sight": "true-seeing",
   "true_resurrection": "true-resurrection",
+  "true_strike": "true-strike",
+  "wail_of_the_banshee": "wail-of-the-banshee",
+  "wail_of_the_banshee_death": "wail-of-the-banshee",
   "weakness": "ray-of-enfeeblement",
   "weird": "weird"
  },
  "identities": {
   "boar/wild": "test/wild-boar.test.ts",
   "daze": "test/spellcasting.test.ts",
+  "color_spray": "test/sleep.test.ts",
   "delayed_blast_fireball": "test/burning-hands-fireball.test.ts",
   "haste": "test/spellcasting.test.ts",
   "magic_circle_chaos": "test/spellcasting.test.ts",
@@ -434,6 +460,11 @@
   "rat/cellar": "test/fixed-stat-block.test.ts",
   "magic_missile": "test/magic-missile.test.ts",
   "divine_favor": "test/divine-favor.test.ts",
+  "doom": "test/cause-fear.test.ts",
+  "entropic_shield": "test/concealment.test.ts",
+  "true_strike": "test/shocking-grasp.test.ts",
+  "scorching_ray": "test/magic-missile.test.ts",
+  "sound_burst": "test/area-positions.test.ts",
   "shocking_grasp": "test/shocking-grasp.test.ts",
   "acid_arrow": "test/acid-arrow.test.ts",
   "comprehend_languages": "test/features/world/reading-by-art.pin.test.ts",
@@ -453,12 +484,19 @@
   "burning_hands": "test/burning-hands-fireball.test.ts",
   "fireball": "test/burning-hands-fireball.test.ts",
   "sleep": "test/sleep.test.ts",
+  "deep_slumber": "test/sleep.test.ts",
+  "invisibility_greater": "test/reflection-and-invisibility.test.ts",
+  "remove_blindness_deafness": "test/spellcasting.test.ts",
   "chain_lightning": "test/chain-lightning.test.ts",
   "cure": "test/cure-wounds.test.ts",
   "cure_moderate": "test/cure-wounds.test.ts",
   "cure_serious": "test/cure-wounds.test.ts",
   "cure_critical": "test/cure-wounds.test.ts",
   "true_resurrection": "test/spellcasting.test.ts",
+  "horrid_wilting": "test/spellcasting.test.ts",
+  "horrid_wilting_ocean": "test/spellcasting.test.ts",
+  "wail_of_the_banshee": "test/spellcasting.test.ts",
+  "wail_of_the_banshee_death": "test/spellcasting.test.ts",
   "bless": "test/bless.test.ts",
   "hold_person": "test/hold-person.test.ts",
   "shield": "test/shield-of-faith.test.ts",
@@ -467,6 +505,13 @@
   "calm_emotions": "test/calm-emotions.test.ts",
   "entangle": "test/entangle.test.ts",
   "protection_from_evil": "test/protection-from-evil.test.ts",
+  "protection_from_chaos": "test/protection-from-evil.test.ts",
+  "protection_from_law": "test/protection-from-evil.test.ts",
+  "protection_from_good": "test/protection-from-evil.test.ts",
+  "protection_from_evil_arcane": "test/protection-from-evil.test.ts",
+  "protection_from_chaos_arcane": "test/protection-from-evil.test.ts",
+  "protection_from_good_arcane": "test/protection-from-evil.test.ts",
+  "protection_from_law_arcane": "test/protection-from-evil.test.ts",
   "command": "test/command-fall.test.ts",
   "hold_animal": "test/hold-animal.test.ts",
   "blur": "test/blur.test.ts",
@@ -475,6 +520,13 @@
   "life_drain": "test/vampiric-touch.test.ts"
  },
  "conversions": {
+  "sound_burst": {
+   "dc": "The SRD's difficulty plus half the casting level, matching Kyr's saves that add the saver's level.",
+   "duration": "The instantaneous burst leaves a one-round stun on a hearing creature that fails its save."
+  },
+  "color_spray": {
+   "duration": "The SRD's instantaneous spray causes staged 2d4, 1d4 and one-round conditions by the target's Hit Dice; Kyr records those effects as timed conditions."
+  },
   "flare": {
    "duration": "The SRD header's instantaneous light leaves its target dazzled for one minute; Kyr records those ten rounds on the applied condition."
   },
@@ -482,6 +534,18 @@
    "save": "the harmless Fortitude save is omitted because Kyr targets a willing ally",
    "dc": "the harmless save's difficulty is omitted with the save",
    "target": "the one-creature-per-level range is reduced to one willing ally"
+  },
+  "horrid_wilting": {
+   "target": "the 60-foot spacing and living-only restriction are not modeled; Kyr chooses from the enemy group"
+  },
+  "horrid_wilting_ocean": {
+   "target": "the 60-foot spacing and living-only restriction are not modeled; Kyr chooses from the enemy group"
+  },
+  "wail_of_the_banshee": {
+   "target": "the close range, 40-foot spread and living-only restriction are not modeled; Kyr chooses from the enemy group"
+  },
+  "wail_of_the_banshee_death": {
+   "target": "the close range, 40-foot spread and living-only restriction are not modeled; Kyr chooses from the enemy group"
   },
   "magic_circle_chaos": {
    "save": "the harmless save is omitted because Kyr targets a willing ally",
@@ -656,6 +720,9 @@
    "dc": "the SRD's and half the casting level, a Westernesse save adding the saver's whole level (srd-proving-cases.md, case 7)"
   },
   "sleep": {
+   "dc": "the SRD's and half the casting level, a Westernesse save adding the saver's whole level (srd-proving-cases.md, case 7)"
+  },
+  "deep_slumber": {
    "dc": "the SRD's and half the casting level, a Westernesse save adding the saver's whole level (srd-proving-cases.md, case 7)"
   },
   "hold_animal": {

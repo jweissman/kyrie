@@ -27,6 +27,44 @@
         "notes": "The SRD's dazzled condition: -1 on attack rolls. Sight-based checks are omitted until checks carry their senses."
       }
     },
+    "color_unconscious": {
+      "name": "Unconscious, blinded and stunned",
+      "description": "The spray leaves the creature unconscious, blinded and stunned.",
+      "lifetime": "encounter",
+      "modifiers": { "noActions": true, "toHit": -4, "evasion": -10, "allRolls": -2 },
+      "hooks": { "onExpire": [{ "kind": "apply", "status": "color_blinded", "duration": { "kind": "deem", "expression": "1d4" }, "target": "self" }] },
+      "begins": "{target} falls beneath the colours.",
+      "ends": "{target} stirs, still blinded and stunned.",
+      "source": { "kyr": true, "srd35": "spell:color-spray", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
+        "notes": "The low-Hit-Dice stage of Color Spray. Kyr represents unconsciousness as no actions, but does not model helplessness." }
+    },
+    "color_blinded": {
+      "name": "Blinded and stunned",
+      "description": "The creature is blinded and stunned by the spray.",
+      "lifetime": "encounter",
+      "modifiers": { "noActions": true, "toHit": -4, "evasion": -10, "allRolls": -2 },
+      "hooks": { "onExpire": [{ "kind": "apply", "status": "stun", "duration": 1, "target": "self" }] },
+      "begins": "{target} is blinded and stunned by the colours.",
+      "ends": "The colours fade from {target}'s sight.",
+      "source": { "kyr": true, "srd35": "spell:color-spray", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
+        "notes": "The middle stage of Color Spray lasts 1d4 rounds, followed by one round stunned. Blindness uses Kyr's represented combat penalties." }
+    },
+    "srd_shaken": {
+      "name": "Shaken",
+      "description": "Fear makes attacks and saves less certain.",
+      "lifetime": "encounter",
+      "modifiers": { "toHit": -2, "saveVersusAll": -2 },
+      "saveKind": "fear",
+      "begins": "{target} falters as fear takes hold.",
+      "ends": "{target} masters their fear.",
+      "source": {
+        "kyr": true,
+        "srd35": "condition:shaken",
+        "conversion": "srd35-westernesse-v1",
+        "fidelity": "adapted",
+        "notes": "The SRD's shaken condition applies -2 to attacks and saves. Its penalties to skill and ability checks are omitted."
+      }
+    },
     "poisoned": {
       "name": "Poisoned",
       "description": "Poison works through the body, hurting a little at a time until it is cured.",
@@ -603,6 +641,26 @@
       "source": { "kyr": true, "srd35": "spell:magic-circle-against-chaos", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
         "notes": "The SRD's Magic Circle Against Chaos ward: +2 deflection to AC, +2 saves, and protection from mental control. Kyr applies the ward against all foes; alignment and the barrier against summoned creatures are not modeled." }
     },
+    "warded_from_good": {
+      "name": "Warded from good",
+      "description": "A ward turns blows aside, steadies saves, and guards the mind.",
+      "lifetime": "encounter",
+      "modifiers": { "ac": -2, "saveVersusAll": 2, "immune": ["charm"] },
+      "begins": "A ward forms around {target}.",
+      "ends": "The ward around {target} fades.",
+      "source": { "kyr": true, "srd35": "spell:protection-from-good", "conversion": "srd35-westernesse-v1",
+        "fidelity": "adapted", "notes": "Kyr's ward grants its deflection and saves against all foes, not only good foes; summoned-creature barriers and typed nonstacking are omitted." }
+    },
+    "warded_from_law": {
+      "name": "Warded from law",
+      "description": "A ward turns blows aside, steadies saves, and guards the mind.",
+      "lifetime": "encounter",
+      "modifiers": { "ac": -2, "saveVersusAll": 2, "immune": ["charm"] },
+      "begins": "A ward forms around {target}.",
+      "ends": "The ward around {target} fades.",
+      "source": { "kyr": true, "srd35": "spell:protection-from-law", "conversion": "srd35-westernesse-v1",
+        "fidelity": "adapted", "notes": "Kyr's ward grants its deflection and saves against all foes, not only lawful foes; summoned-creature barriers and typed nonstacking are omitted." }
+    },
     "baned": {
       "name": "Baned",
       "description": "A dread is on them: their blows go wider, and fear finds them easier.",
@@ -700,6 +758,27 @@
         "notes": "The SRD's concealment (srd-proving-cases.md, cases 49 and 57), as Blur lays it: a 20 % miss chance, thrown on d100 after a blow lands (exact; it had been Westernesse's evasion of 3, four hits in twenty turned)."
       }
     },
+    "true_strike_focus": {
+      "name": "True Strike",
+      "description": "The next attack is guided and ignores ordinary concealment.",
+      "lifetime": "encounter",
+      "modifiers": { "toHit": 20, "ignoreConcealment": true },
+      "hooks": { "onAttackResolved": [{ "kind": "remove", "status": "true_strike_focus", "target": "self" }] },
+      "begins": "{target} sees where the next blow must fall.",
+      "ends": "The guiding sight leaves {target}.",
+      "source": { "kyr": true, "srd35": "spell:true-strike", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
+        "notes": "True Strike guides the next attack roll and ignores concealment; it ends after that attack or at the end of the next round. Kyr's encounter clock ends it at the next round boundary after that turn." }
+    },
+    "entropic_ward": {
+      "name": "Entropic Ward",
+      "description": "A shifting field turns aside some ranged attacks.",
+      "lifetime": "encounter",
+      "modifiers": { "rangedConcealment": 20 },
+      "begins": "A shifting field gathers around {target}.",
+      "ends": "The shifting field around {target} fades.",
+      "source": { "kyr": true, "srd35": "spell:entropic-shield", "conversion": "srd35-westernesse-v1",
+        "fidelity": "adapted", "notes": "The SRD's Entropic Shield turns one in five ranged attacks that require an attack roll, including ranged touches. The better of this and ordinary concealment applies; visual concealment is not otherwise implied." }
+    },
     "displaced": {
       "name": "Displaced",
       "description": "An illusory double shifts aside from the true creature: half the blows meant for them go astray.",
@@ -709,6 +788,21 @@
       "ends": "The image around {target} fades.",
       "source": { "kyr": true, "srd35": "spell:displacement", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
         "notes": "The SRD's Displacement: 50% concealment, the chance a blow that lands misses after all."
+      }
+    },
+    "greater_invisible": {
+      "name": "Greater Invisible",
+      "description": "Unseen even when attacking.",
+      "lifetime": "encounter",
+      "modifiers": { "invisible": true },
+      "begins": "{target} vanishes from sight.",
+      "ends": "{target} comes into view again.",
+      "source": {
+        "kyr": true,
+        "srd35": "spell:invisibility-greater",
+        "conversion": "srd35-westernesse-v1",
+        "fidelity": "adapted",
+        "notes": "Greater Invisibility remains after attacks. Kyr's invisibility prevents individual enemy targeting unless the enemy sees invisible; it does not model locating an unseen creature or the SRD's attack bonuses."
       }
     },
     "fire_resistant": {

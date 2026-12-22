@@ -41,6 +41,29 @@ const burns = (events: CombatEvent[]) => events.flatMap(e => e.type === 'damage'
 const fire = (events: CombatEvent[]) => burns(events).map(e => e.target);
 const saves = (events: CombatEvent[]) => events.flatMap(e => e.type === 'save' && !e.against ? [[e.kind, e.difficulty]] : []);
 const saved = (events: CombatEvent[]) => new Map(events.flatMap(e => e.type === 'save' && !e.against ? [[e.target, e.success]] : []));
+describe('Gravity Well, a Kyr evocation', () => {
+  it('Gravity Well catches allies and foes, using one save for harm and falling', () => {
+    expect(Creation.spellbook('arcane', 3, 'evocation')).toContain('gravity_well');
+    const seen = new Set<boolean>();
+    for (const seed of ['gravity-a', 'gravity-b', 'gravity-c', 'gravity-d']) {
+      const { events, slots } = cast('gravity_well', 3, seed);
+      const savesMade = events.flatMap(event => event.type === 'save' && event.kind === 'fortitude' ? [event] : []);
+      expect(savesMade.map(event => event.target).sort()).toEqual(['g1', 'g2', 'warrior']);
+      const damage = events.flatMap(event => event.type === 'damage' && event.damageType === 'force' ? [event] : []);
+      expect(damage.map(event => event.target).sort()).toEqual(['g1', 'g2', 'warrior']);
+      for (const save of savesMade) {
+        const hit = damage.find(event => event.target === save.target)!;
+        expect(!!hit.modifiers?.halfSave).toBe(save.success);
+        expect(events.some(event => event.type === 'status' && event.detail === 'prone' && event.target === save.target))
+          .toBe(!save.success);
+        seen.add(save.success);
+      }
+      expect(slots![2]).toBe(0);
+    }
+    expect(seen).toEqual(new Set([false, true]));
+  });
+});
+
 describe('Burning Hands and Fireball, by the SRD\'s numbers', () => {
   it('stand at the SRD\'s levels, Lightning Bolt with Fireball, in the pools a mage draws from', () => {
     expect(['burning_hands', 'fireball', 'lightning_bolt'].map(id => spell(id).spell!.level)).toEqual([1, 3, 3]);

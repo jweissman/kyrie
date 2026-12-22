@@ -48,6 +48,7 @@ describe('wonders and traps', () => {
     for (const [, t] of RegionMarvels.traps) {
       expect(RegionMarvels.harm(t.effect!)).toBeLessThanOrEqual(10.5);
       expect(Object.keys(snares.mechanisms)).toContain(t.mechanism);
+      expect(t.dc).toEqual({ alert: 15, disable: 13 });
     }
     // An hour of agony is six watches of it: more than a trap in a work may do.
     expect(RegionMarvels.harm('Apply agony to ally for 1 hour.')).toBeGreaterThan(10.5);

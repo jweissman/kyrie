@@ -4,6 +4,11 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Each calling with something of its own
 
+  Scenario: calling and ancestry combat roles form a measurable rock-paper-scissors cycle
+    Spec: test/combat-archetype-sim.test.ts
+    In: combat archetype and ancestry tournament
+    Test: keeps a six-role rock-paper-scissors cycle and measures complete matches
+
   Scenario: as a warrior: down under the stones, sweeping and cleaving
     Spec: test/features/character/first-hour.pin.test.ts
     In: Character › Each calling's first hour

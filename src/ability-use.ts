@@ -68,9 +68,10 @@ export class AbilityUse {
       : effect.target === 'random enemy' || effect.target === 'random enemies'
       ? context.drawn ??= AbilityUse.draw(effect, candidates, expressions, context)
       : Targeting.selected(effect.target) ? candidates.filter(f => f.id === targetId) : candidates;
-    const kind = effect.targetTrait, chained = actor && effect.chain
+    const chained = actor && effect.chain
       ? Chain.targets(effect, chosen, { actor, context, expressions }) : chosen;
-    return HitDicePool.held(effect, kind ? chained.filter(f => Targeting.bears(f, kind)) : chained);
+    const eligible = chained.filter(f => Targeting.eligible(effect, f));
+    return HitDicePool.held(effect, eligible);
   }
   // Orsino's randomEnemies: distinct living enemies, as many as the count (one for a random enemy), from the seed.
   private static draw(effect: Effect, candidates: Fighter[], expressions: Expressions,
@@ -140,7 +141,7 @@ export class AbilityUse {
       // What follows a blow that missed is not done, unless it is a blow of the body's own (a bite after the blade:
       // the SRD's full attack, each blow its own roll).
       const next = effects[i + 1];
-      if (!success && !(next?.kind === 'attack' && next.with)) { break; }
+      if (!success && !this.independent(effect, next)) { break; }
     }
     if (applied) { PerkTriggers.after(ability, actor, alive, context); }
     context.spell = priorSpell; context.spellCastId = priorCastId;
@@ -150,6 +151,9 @@ export class AbilityUse {
     return { outcome: applied ? failed ? 'partial' as const : 'success' as const : 'failure' as const,
       actor: actor?.id, source: context.source?.id ?? actor!.id, targets: [...touched], mana: ability.cost ?? 0 };
   }
+  private static independent(effect: Effect, next?: Effect): boolean {
+    return !!(effect.targetHitDice || effect.targetWithoutStatus || (next?.kind === 'attack' && next.with));
+  }
   private static resisted(options: { ability: ArenaAbility; effects: Effect[]; targetId: string;
     expressions: Expressions; context: EffectContext; area: boolean }): Set<string> {
     const { ability, effects, targetId, expressions, context, area } = options;
@@ -158,6 +162,7 @@ export class AbilityUse {
       const dc = expressions.amount(ability.resist.difficulty, Effects.context(actor, context.castingLevel));
       const touched = new Set(effects.flatMap(e => AbilityUse.targets(e, targetId, expressions, context)));
       for (const target of [...touched].filter(t => area || t.team !== actor.team)) {
+        if (!SpellResistance.overcomes(target, context)) { continue; }
         if (Effects.save(target, ability.resist.kind, dc, context)) { resisted.add(target.id); }
       }
     }
@@ -260,16 +265,21 @@ export class AbilityUse {
     if (actor.hp === 0 || target.hp === 0) { return false; }
     const attacker = AbilityUse.striking(Effects.combatant(actor), actor, effect);
     if (!attacker) { return false; }
-    if (Images.intercepted(actor, target, context, attacker.weapon.missile === true)) { return false; }
+    if (Images.intercepted(actor, target, context, attacker.weapon.missile === true)) {
+      AbilityUse.hooks(actor, 'onAttackResolved', target, context);
+      return false;
+    }
     const roll = Fighting.attack(attacker, Effects.combatant(target), () => expressions.number('1d20'),
       () => expressions.number('1d100'));
     context.events.push({ type: 'attack', turn: context.turn, actor: actor.id, target: target.id, die: roll.die,
       need: roll.need, toHit: roll.toHit, armorClass: roll.armorClass, weapon: attacker.weapon.id,
       weaponName: attacker.weapon.name, natural: attacker.weapon.natural ?? false,
       success: roll.success, critical: roll.critical, ...roll.evasion?.evaded ? { evaded: true } : {},
-      ...roll.concealment?.missed ? { concealed: true } : {} });
+      ...roll.concealment?.missed ? { concealed: true,
+        ...roll.concealment.rangedWard ? { deflected: true } : {} } : {} });
     if (!roll.success) {
       AbilityUse.hooks(target, 'onMissReceived', actor, context);
+      AbilityUse.hooks(actor, 'onAttackResolved', target, context);
       return false;
     }
     const rolled = expressions.number(attacker.weapon.damage, Effects.context(actor, context.castingLevel));
@@ -283,6 +293,7 @@ export class AbilityUse {
       { ...context, actor, applies: AbilityUse.lays(attacker.weapon.onHit ?? []) });
     AbilityUse.hooks(actor, 'onAttackHit', target, context);
     AbilityUse.ride(actor, target, attacker.weapon.onHit, context);
+    AbilityUse.hooks(actor, 'onAttackResolved', target, context);
     if (spillover && target.hp === 0 && damage.amount > before) {
       AbilityUse.spill(actor, damage.amount - before, attacker.weapon.type, context);
     }

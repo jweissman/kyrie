@@ -20,14 +20,11 @@ import { CanonRuntime } from './canon-runtime';
 import { ModifierSet } from '../rules/modifiers';
 import variationsData from '../../data/catalog/variations.json'; import type { Variation } from '../creature-variants';
 import { CreatureConcepts } from './creature-concepts';
-
-// Category and reference checks over the canonical catalogs. A creature species cannot be a class, a natural attack
-// cannot be a class technique, a specialization must belong to a real class and open a real school or domain, a
-// variant must name a species, and so on. Run when content loads and by `kyrie lint`.
+import { CombatRoleValidation } from './combat-role-validation';
+// Canonical catalog category and reference checks.
 export class CanonValidation {
   // The variations as the catalog writes them (CreatureVariants.variations reads the same file).
-  static readonly variationTable = variationsData.variations as Record<string, Variation>;
-  static readonly creatureTypes = ['beast', 'humanoid', 'undead', 'construct', 'dragon', 'giant', 'demon', 'elemental',
+  static readonly variationTable = variationsData.variations as Record<string, Variation>;  static readonly creatureTypes = ['beast', 'humanoid', 'undead', 'construct', 'dragon', 'giant', 'demon', 'elemental',
     'aberration', 'celestial', 'fey', 'spirit'];
   static readonly deviceTypes = ['engine', 'ward', 'barrier', 'charge', 'vessel'];
   // A creature is painted by one of the collection's creature concepts.
@@ -51,9 +48,9 @@ export class CanonValidation {
     v.identities(); v.ancestries(); v.species(); v.variations(); v.classes(); v.traits(); v.abilities();
     v.conditions(); v.items();
     v.backgrounds(); v.religion(); v.plants(); v.sources(); v.materials();
-    return [...Canon.conflicts, ...CatalogFields.problems(), ...v.problems];
+    return [...Canon.conflicts, ...CatalogFields.problems(), ...CombatRoleValidation.problems(), ...v.problems];
   }
-  // What is not wrong but not yet finished: a plant written ahead of its plate (it is shown without one until the plate
+// What is not wrong but not yet finished: a plant written ahead of its plate (it is shown without one until the plate
   // is cut). Said by lint, never refused at load (the owner writes plants before their sheet is drawn).
   static warnings(): string[] {
     return Object.entries(Canon.plants).filter(([, o]) => o.portrait && !CanonValidation.paintings.has(o.portrait))
@@ -114,8 +111,6 @@ export class CanonValidation {
       for (const k of Object.keys(a.attributes).filter(k => !Canon.rules.attributes.includes(k))) { this.fail(where, `modifies unknown attribute ${k}`); }
     }
   }
-  // Every body the chassis makes (a creature's, a device's): its record whole, its painting a painting of the
-  // collection, its material a material.
   private species() {
     for (const [id, own] of [...Object.entries(Canon.species), ...Object.entries(Canon.devices)]) {
       const where = `${Canon.isDevice(id) ? 'device' : 'species'} ${id}`;
