@@ -101,7 +101,7 @@ Module calamy "A Parliament of Books" {
   Topic fenwick_density with fenwick "Tell Dr. Fenwick what the Two Books say" when knows(actor, fenwick_met) and knows(actor, density_known) once {
     Says "Fenwick takes down a plan and looks at it as if new. 'Nearness. Then it isn't a building; it is a crowd. I have been drawing a crowd as if it were a cathedral.' He almost smiles. 'I'll tell Quarles. She will have always known.'".
   }
-  Topic fenwick_hask with fenwick "Ask Dr. Fenwick about the binder who came down the spiral" when knows(actor, fenwick_met) once only {
+  Topic fenwick_hask with fenwick "Ask Dr. Fenwick about the binder who came down the spiral" when knows(actor, fenwick_met) once {
     Says "'Hask,' says Fenwick with distaste. 'He asked if I'd found the centre. I said I drew the edges, and he said there are none, only the Author. He's at the Rotunda past the mirrors, at a lectern.' He looks unhappy. 'It's the best light in the Stacks. That's all it is.'".
     On discuss { Assert knows(actor, hask_known). }
   }

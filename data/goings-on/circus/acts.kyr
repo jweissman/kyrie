@@ -133,7 +133,7 @@ Module circus "Wapshott's Peregrine Circus" {
   Topic mum_back_bench with mumchance "Tell Mumchance about Mrs Pruett on the back bench" when knows(actor, susan_pruett) once {
     Says "Mumchance puts down his brush. 'My father sat at the back,' he says. 'Every year, at the Midsummer Fair at Dunmere, for twenty-two years. Never once came round. I never once went out to him. I'd see the shape of him against the lamps at the flap and I'd do the ladder for him, the whole act, for one man at the back who'd sent me to the sword.' He picks the brush up again. 'Then one year the shape wasn't there.' He goes on painting. 'Somebody should walk that girl down the lane.'".
   }
-  Topic mum_colonel_fall with mumchance "Ask Mumchance about the way the Colonel falls over the ring boards every night" when true once only {
+  Topic mum_colonel_fall with mumchance "Ask Mumchance about the way the Colonel falls over the ring boards every night" when true once {
     Says "Mumchance smiles, which takes some time to arrive. 'Nineteen years,' he says, 'and he has never once meant it. He backs out bowing, and the boards are where they always are, and down he goes, and the house thinks it is the best joke of the night, and he gets up red to the ears and furious.' He blots his lip. 'The day he means it, he'll be a clown. I've been waiting for that day since he was a young man in Hob's Field with one horse and a borrowed ladder.'".
   }
   Topic priest_c_bone with priest_c "Ask {priest_c} about the great bone kept in the shrine" when true once {

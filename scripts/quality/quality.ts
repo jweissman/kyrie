@@ -80,12 +80,13 @@ import { SimplicityCensus } from './simplicity-census';
 import { GeneratedText } from './generated-text';
 import { StagedInstalls } from './staged-installs';
 import { type Fought, FightTimings } from './fight-timings';
+import { SteadyReckoning } from './steady-reckoning';
 import { type Journeyed, JourneyTimings } from './journey-timings';
 import { QualityBaseline } from './baseline';
 import { Ratchets } from '../ratchet-ledger';
 
 type Measure = 'slice' | Walked | Cased | Fought | Journeyed | Worded | Screened | Held | 'breaches' | 'tabled' | 'told' | 'ci' | 'text' | 'staged'
-  | 'startRatio' | 'wordsOnly';
+  | 'startSteady' | 'wordsOnly';
 type Worded = 'words' | 'answer';
 type Screened = typeof ScreenCensus.measures[number];
 type Held = typeof SimplicityCensus.measures[number];
@@ -205,19 +206,18 @@ export class Quality {
       read.tabled = this.tabled();
       read.told = await this.told();
     }
-    if (read.start && read.fight) { read.startRatio = this.ratio(read.start, read.fight); }
+    if (read.start) { read.startSteady = this.ratio(read.start, SteadyReckoning.read()); }
     if (this.want(only, 'ci')) { read.ci = this.ci(); }
     if (this.want(only, 'text')) { read.text = await GeneratedText.read(); }
     if (this.want(only, 'staged')) { read.staged = await StagedInstalls.read(); }
     return read;
   }
-  // The start against a reckoning it does not touch, read in the same job (OR-8672): a runner slower one night moves
-  // both, and the start's own reading was taken for a slower start (4,698 to 7,667 ms over four nights, while the
-  // rehearsed fight, three against three, rose 37% with it and the start at three of those commits, on one machine,
-  // did not rise). The start's own band stands beside it.
-  static ratio(start: Reading, fight: Reading): Reading {
-    const value = start.value && fight.value ? Math.round(start.value / fight.value) : null;
-    return { value, note: `the start ${start.value ?? '—'} ms over the rehearsed fight ${fight.value ?? '—'} ms, read in the same job` };
+  // The start against a reckoning no change to the game touches, read in the same job (OR-8672): a runner slower one
+  // night moves both, and the start's own reading was taken for a slower start (4,698 to 7,667 ms over four nights).
+  // The start's own band stands beside it. SteadyReckoning says why the reckoning is no longer a rehearsed fight.
+  static ratio(start: Reading, steady: number): Reading {
+    const value = start.value ? Math.round(start.value / steady) : null;
+    return { value, note: `the start ${start.value ?? '—'} ms over a fixed reckoning's ${steady} ms, read in the same job` };
   }
   // The readings a CI run printed (see said), from its quality job's log.
   static ran(run: string): Partial<Record<Measure, Reading>> {

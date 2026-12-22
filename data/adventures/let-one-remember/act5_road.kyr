@@ -24,7 +24,7 @@ Module corrow "The Road the Star Came Down" {
     Says "It does not speak in words. The ground under you speaks, the stuff of it, and you understand it the way you understand cold. YOU ARE FROM THE PLACE THAT FORGETS. I WAS LEFT BLIND IN A HOLE. I HAVE IT AGAIN. THE JEWEL IS MINE. THERE ARE EIGHT MORE, AND MY KIN ARE COMING FOR THEM. GIVE IT TO ME AND I WILL GO HOME.".
   }
   Observe wenna_ringed at wennas_stop when bandRead(corrow) and state(wenna, keeping) "Round her, at a distance, the Unfolded kneel in a ring with their heads bowed, waiting. They cannot come nearer than she lets them. She has not noticed them.".
-  Topic wenna_who with wenna "Ask the old woman who she is" when state(wenna, keeping) once only {
+  Topic wenna_who with wenna "Ask the old woman who she is" when state(wenna, keeping) once {
     Says "She does not look at you. 'Elsewhere,' she says. 'Elsewhere. Elsewhere.' Then, as if the word had caught on something: 'I was keeping something. I put everything else down so I could carry it. My name was the last thing.' Her hands tighten. 'Elsewhere.'".
   }
   Action give_lens(actor: group, site: place) "Put Wenna's lens in the old woman's hands" before wenna {

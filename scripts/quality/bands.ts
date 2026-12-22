@@ -34,7 +34,7 @@ export class QualityBands {
     start: 'New life to first frame (headless ms)',
     packless: 'New life to first frame, no parses shipped or kept (headless ms; reported, never a gate)',
     packlessFirst: 'New life to first act, no parses shipped or kept (headless ms; reported, never a gate)',
-    startRatio: 'New life to first frame, over the rehearsed fight read beside it (times)', first: 'New life to first act answered (headless ms)',
+    startSteady: 'New life to first frame, over a fixed reckoning read beside it (times)', first: 'New life to first act answered (headless ms)',
     atOnce: 'New life to first act pressed at once, what was held through the first frame taken up first (headless ms)',
     ahead: 'New life to first frame, its world made ahead (headless ms)',
     aheadFirst: 'New life to first act, its world made ahead (headless ms)',

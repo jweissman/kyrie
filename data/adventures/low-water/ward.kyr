@@ -62,7 +62,7 @@ Module lowwater "Low Water" {
   }
   Initially Assert serves(basset, quill).
   Relation digBought(entity).
-  Topic basset_buying with basset "Ask Basset what he is doing in the Ward" when true once only {
+  Topic basset_buying with basset "Ask Basset what he is doing in the Ward" when true once {
     Says "'Buying,' says Basset, who has a ledger under his arm and very clean boots. 'At a fair price, in silver, to people who would like to have silver. Nobody is made to sell. Nobody is ever made to sell.' He smiles. 'Their wells are failing, of course. That isn't me.'".
     On discuss { Assert knows(actor, ward_bought). }
   }

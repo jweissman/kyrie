@@ -288,7 +288,7 @@ Module ombra "The Book of Faces" {
   Topic hl_lisbet_cold with lisbet "Say good morning to the sempstress at the window" when not masked(actor) and publicHours() once {
     Says "She does not look up. 'The Bare don't buy,' says the girl at the window table, to the hem. 'It's a rule of the loft, not mine.' The needle goes in and comes out. It is the whole of what she says, and she says it as though she had been saying it all morning, to everybody, as a kindness, so that they will go.".
   }
-  Topic hl_lisbet_customer with lisbet "Ask the sempstress about a hem, as a customer" when masked(actor) and publicHours() once only {
+  Topic hl_lisbet_customer with lisbet "Ask the sempstress about a hem, as a customer" when masked(actor) and publicHours() once {
     Says "'Oh, it is you,' she says, to your mask, in the voice of the Drip for any domino, 'the Gull, the Moth, who has not got round to it. Sit, if you want it taken in. Sixpence the hour, and a penny for the thread.' Her thimble clicks on the hem as she measures: a plain silver one, bright with wear, with three small keys stamped on its crown in a pattern, worn nearly smooth. 'Mind the pins.'".
     On discuss { Assert knows(actor, hl_thimble). }
   }

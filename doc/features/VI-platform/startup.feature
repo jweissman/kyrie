@@ -464,9 +464,6 @@ Feature: Start-up and loading
 
   @OR-7850 @P1 @requirement
   Scenario: A life set out into a kept country to its first frame under a second
-    Spec: test/small/awaited-stagings.test.ts
-    In: a story staged until something happens
-    Test: is no part of the world until the command that brings it in, and that command says so
     Wanted: Into a country kept on disk the golden walk's life reaches its first frame in about 1.97 s (asking where
       it begins 138 ms, the country's drawing and writing taken up 390, composed 1059: the country restored and
       copied about 115, the company's part installed about 340, the last kit and settling about 220, the joined check
@@ -474,11 +471,15 @@ Feature: Start-up and loading
       Amended by the owner's ruling of 18 December (asks/2026-12-18-performance-direction.md (archived: docs-decisions-2026-12-28)): under 1 s stays the
       target, a direction and a forcing function, not this row's close; accepted when the dominant stage is deferred
       (what the one hex does not yet need, installed when it is), the start's fall measured on an equivalent workload
-      (the quality gate's startRatio on CI, 1363 at the open) and the next target set from it. Exit condition 3 reads
+      (the quality gate's startSteady on CI, from 28 December; startRatio, 1363 at the open, before it) and the next target set from it. Exit condition 3 reads
       this row
-    Status: closed (28 Dec) by its amended terms: what the one hex does not need is held back or comes in when it is come
-      to, and the start's fall is measured on CI (startRatio 665 to 724 over seven runs, mean 704, 1363 at the open; the
-      baseline 750 now, above what the same code reads from one run to the next). The next target, a kept country's first frame under 1 s from 1.46, is OR-10491's. (8 Dec, kept-1214:
+    Status: open (28 Dec, opened again the day it was closed). What the one hex does not need is held back or comes in
+      when it is come to, but the fall it was closed on was not the start's: startRatio, the start over a rehearsed
+      fight, went from 1363 to about 704 as the fight grew slower with the SRD's spells (2.8 to 3.84 ms before noon of
+      22 December, 3.6 to 7.46 after; OR-10492), while the start itself read 3353 to 3752 ms before and 3202 to 4959
+      after, 42 to 46 of its own turns before and 43 to 54 after. The start is now read over a fixed reckoning the game
+      cannot change (startSteady, scripts/quality/steady-reckoning.ts), its fall to be shown there. A kept country's
+      first frame under 1 s is OR-10491's. (8 Dec, kept-1214:
       where it stands by stage, start-stages --countries, three runs a side, p50, main and the branch alternated at load 4.9-5.2: to the first frame 2411/2452 -> 1941/1929 ms). Done: the drawing kept
       beside the country (asking where it begins 156-161 -> 6-7); its kits' placing kept beside it (RegionHeld, the
       ledger made again in one pass: placed 249 -> 42-45); the country checked as it is kept, and who comes checked for

@@ -121,7 +121,7 @@ Module pentrice "Gosse's Company" {
   Topic name_fallow with hepzibah "Tell Hepzibah that Corin Fallow wrote it, to ruin the company" when suspecting() once only {
     Says "Hepzibah considers it, which is generous of her. 'Corin has never written a word he could not sell,' she says, 'and this he could not sell to anyone but us.' She taps the book. 'And he would have cut the bear.'".
   }
-  Topic tunstall_tallymen with tunstall "Ask Tunstall what the jar of sticks is for" when not tallyman(actor) once only {
+  Topic tunstall_tallymen with tunstall "Ask Tunstall what the jar of sticks is for" when not tallyman(actor) once {
     Says "'Tallies,' says Tunstall. 'In Trial week the Office sits at the Wheel, on its own bench, by charter. A tallyman sits with a stick and a knife and cuts a notch for every word spoken that is not in the licensed book. The company is fined at the end of the night, a crown a line.' He looks at you over the ledger. 'We are short. The Trial has three nights and the Office has four tallymen, one of whom has a tremor. A coin a night and a stick of your own. Can you count?'".
   }
   Topic tunstall_sign with tunstall "Sign on with Tunstall as a tallyman for the week" when not tallyman(actor) once {

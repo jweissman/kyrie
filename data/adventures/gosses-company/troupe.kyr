@@ -59,7 +59,7 @@ Module pentrice "Gosse's Company" {
     Says "Gosse looks at you as one player looks at another across a green: the hands, the feet, the way you stand when you are not standing for anyone. 'So you are,' he says. 'So you are. Then you know what this is,' and he spreads his arms as if to take in every company that ever was. 'You know what four days are. God help you, you know.'".
   }
   // ── Gosse ───────────────────────────────────────────────────────────────────────────────────────────────────────
-  Topic gosse_patent with gosse "Ask Gosse about the Patent" when not knows(actor, freed) once only {
+  Topic gosse_patent with gosse "Ask Gosse about the Patent" when not knows(actor, freed) once {
     Says "'A roof,' says Gosse. 'Forty-one years I have played under the sky, on greens and in barns and in the yards of inns, and I have been rained on in every country of Imbar. The Patent is the Wheel, my friend, the Wheel itself, for us, every night, for as long as there is a company called Gosse's. A house. No more roads.' He looks at the window. 'Hepzibah thinks I am too old to stop walking. Hepzibah thinks a great many things she does not say, which is why I have kept her thirty-four years.'".
   }
   Topic gosse_riot with gosse "Ask Gosse about the last time he played in Pentrice" when true once {

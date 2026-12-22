@@ -430,7 +430,7 @@ Module ombra "The Book of Faces" {
   Topic lc_sweet_cold with sweet "Say good morning to the tallyman" when not masked(actor) and publicHours() and not lcSweetLost(party) once {
     Says "'We are not acquainted,' says the tallyman, to the coffee-house, brightly, as one speaks to a room which has been told to be nobody's witness. A pause. 'I should be.' This is, you realise, a joke, of the sort that can only be made by someone who has no idea how soon it will be true.".
   }
-  Topic lc_sweet_wager_t with sweet "Ask the tallyman what he has on at the Deepening" when masked(actor) and not lcSweetLost(party) and not lcSweetBack(party) once only {
+  Topic lc_sweet_wager_t with sweet "Ask the tallyman what he has on at the Deepening" when masked(actor) and not lcSweetLost(party) and not lcSweetBack(party) once {
     Says "'The eel.' He taps the lacquer by his eye. 'Gudge's champion, against my silver. A fair stake: his best eel, my best face. I have raised her from an elver, on the Coffee-house's leavings, and she is a thing of beauty and speed.' He laughs, a little too long. 'I owe the house twelve. If she goes, I am clear, and the Magpie's still on my head. If she does not, I will tell you what I shall do, which is nothing. I shall be a man with a very short future.'".
     On discuss { Assert knows(actor, lc_sweet_wager). }
   }
@@ -647,7 +647,7 @@ Module ombra "The Book of Faces" {
   Topic lc_key_cold with lc_keyman "Say good morning to the man in the key-grey" when not masked(actor) and publicHours() once {
     Says "The man in the key-grey has been told that a Bare does not occur. He does not look at you. He looks, with great steadiness, at a crow's-foot of ink on the stall, and his hand tightens on the writ, once, and then lets it go, as a man does who is, underneath it all, rather a nice man and rather glad to have been ordered not to speak.".
   }
-  Topic lc_key_writ with lc_keyman "Ask the man in the key-grey what the writ is for" when masked(actor) and publicHours() once only {
+  Topic lc_key_writ with lc_keyman "Ask the man in the key-grey what the writ is for" when masked(actor) and publicHours() once {
     Says "'To find a person,' he says, and then, as if hearing himself, 'to find whoever has been writing, through a hand in this arcade, to the Chapel of the Bare Face, regarding the Warden's Lock-tax. Somebody has put in the Warden's possession that the Chapel has been written to. It was a hand in the arcade; the hand has a client list. I am not told what it says.' A very small, very civil cough. 'I was told: four hundred pages, and a lot of Crows. I believe it to be, in the usual way of the Key, an inconvenient task given to a man who has not been consulted.'".
     On discuss { Assert knows(actor, lc_demand_known). }
   }
@@ -824,7 +824,7 @@ Module ombra "The Book of Faces" {
   Topic lc_cos_cold with cosimo "Say good morning to the clerk at the counter" when not masked(actor) and publicHours() once {
     Says "The Third Clerk of the Weights goes on entering a figure. It is a long figure, and requires, evidently, the whole of him; you have seen men use a sum like that, as another man uses a door, to be on the other side of it. A bare face is a thing a Heron is not trained for. He is, you see, extremely embarrassed on your behalf.".
   }
-  Topic lc_cos_colleague with cosimo "Ask the clerk at the next desk how his morning has been" when wears(actor, face_heron) and publicHours() once only {
+  Topic lc_cos_colleague with cosimo "Ask the clerk at the next desk how his morning has been" when wears(actor, face_heron) and publicHours() once {
     Says "'Atrocious.' He does not look up from the register. 'The ferry. There is a person who rows it, a Gull, whose views on the Ferrymen's Twelfth I should call, in any other trade, an interpretation. I pay for myself. I pay for my umbrella, which she counts as a passenger, since it is open, which it is because it is raining.' He enters something. 'I have never in my life been charged for a thing that did not eat.' The pen pauses. 'I do not like her. I mention it only because you are a Heron, and a Heron will not repeat it.'".
     On discuss { Assert knows(actor, lc_ferry_quarrel). }
   }

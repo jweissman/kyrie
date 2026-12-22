@@ -21,9 +21,9 @@ describe('what comes down of a country seen through', () => {
     standing.mockRestore();
     expect(lines).toContain('Entity gate_larum_beyond_loud: fact');
     const quiet = new RegExp('Topic gate_larum_beyond_back_s1 with .* when stale\\(gate_larum_beyond\\)'
-      + ' and not stale\\(gate_larum_beyond_loud\\) once \\{\n\\s+Says "They say it is quiet\\."');
+      + ' and not stale\\(gate_larum_beyond_loud\\) once only \\{\n\\s+Says "They say it is quiet\\."');
     const loud = new RegExp('Topic gate_larum_beyond_back_s1_loud with .* when stale\\(gate_larum_beyond\\)'
-      + ' and stale\\(gate_larum_beyond_loud\\) once \\{\n\\s+Says "They say it is loud\\."');
+      + ' and stale\\(gate_larum_beyond_loud\\) once only \\{\n\\s+Says "They say it is loud\\."');
     expect(lines).toMatch(quiet);
     expect(lines).toMatch(loud);
   });

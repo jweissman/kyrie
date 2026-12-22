@@ -90,7 +90,7 @@ Module season "The Patient Star" {
   Topic amaru_year with amaru "Tell the king what year it is" when amaruRate(amaru) <= 3 once only {
     Says "You tell him: the three hundred and eightieth since the Unlidding; sixteen hundred and forty since the Covering. Amaru looks at you a long time. 'Some weeks,' he says. 'It has been some weeks.' He does not believe you, and you can see him deciding not to.".
   }
-  Topic amaru_hour with amaru "Ask the king whether the hour was given" when true once only {
+  Topic amaru_hour with amaru "Ask the king whether the hour was given" when true once {
     Says "'It was given,' says Amaru, as slowly as he has said anything. 'The lake asked for an hour and the hour came down. It speaks to the keepers, one sound in each moon.' His eyes are steady. 'My daughter says it fell. My daughter is a clerk.'".
   }
   Topic amaru_stone with amaru "Ask the king about a stone that sings" when amaruRate(amaru) <= 3 once {

@@ -48,7 +48,7 @@ Module hessel "The Banns at Hessel" {
   Topic twiss_household_refused with twiss "Ask Mr Twiss to take your subscription" when legs(actor) and householdBarred(cherrett) and not admitted(actor) once {
     Says "Mr Twiss looks at you with real regret. 'You are Mrs Cherrett's,' he says. 'Everyone in Hessel knows it; you were seen catching her, or not catching her, which is the same as far as reputation goes.' He spreads his hands. 'Her household is barred. I cannot take your money. I can only wish, for your sake, that she would express a little regret.'".
   }
-  Topic fitch_door with fitch "Ask the footman who is let in at the Rooms" when true once only {
+  Topic fitch_door with fitch "Ask the footman who is let in at the Rooms" when true once {
     Says "'Subscribers,' says Pocklington, to the far wall. 'Their names in Mr Twiss's book, their tickets in their hands. Strangers, by subscription, three coin, the last week of the Season, at Mr Twiss's pleasure.' A pause of exactly one breath. 'Persons Mr Twiss has barred, never. Not by the front door, and not by the side door, which there is not, and which is locked at half past seven.'".
   }
   Topic fitch_seasons with fitch "Ask the footman what he has seen in eleven Seasons" when true once {

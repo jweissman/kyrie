@@ -225,7 +225,7 @@ Module season "Hold One Season" {
   Topic garret_month with garret "Tell Garret how long he stood there" when not asleep(garret) once only {
     Says "'Eleven months,' Garret says after you, as if trying the words for size. 'It was Harvest. I had my hand out.' He looks at his hand. 'Ness said the light would not reach past the door. Ness said a lot of things.'".
   }
-  Topic garret_ness with garret travelling "Ask Garret about Ness" when not asleep(garret) once only {
+  Topic garret_ness with garret travelling "Ask Garret about Ness" when not asleep(garret) once {
     Says "'She wanted the jars,' says Garret. 'Three crowns a jar in Sorne, and there's forty in that vault. I said the light was moving, I'd seen it on the floor. She said go on then, if you're frightened.' He laughs, not much. 'So I went on.'".
   }
   // Pulled out by hand: whoever does it stands in the beam to do it.

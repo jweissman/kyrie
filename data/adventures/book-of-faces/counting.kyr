@@ -107,7 +107,7 @@ Module ombra "The Book of Faces" {
     Says "The clocks tick on the other side of the door. After a time the voice says, with immense weariness, 'You will take your mask off, or you will go away. It is quite simple. I have a window and I am not above it.'".
   }
   // The night register.
-  Topic ct_lacke_clocks with lacke "Ask him about the clocks" when ctNight(actor) and at(lacke, ct_locks_parlour) once only {
+  Topic ct_lacke_clocks with lacke "Ask him about the clocks" when ctNight(actor) and at(lacke, ct_locks_parlour) once {
     Says "'Forty-one,' he says, 'if you count the one in my pocket, which I do not.' He lifts the candle toward the nearest. 'The Sleeves keep each their own hour, you know. The Concord has no common noon; a common noon would be a common face. So the Row's clocks say one thing, the Drip's another, the Hill's a third, and I have bought, in nineteen years, every honest estimate of the time in Ombra.' He winds one a quarter-turn. 'It is the only form of collecting that has never made me feel clever. I should like to know what hour it is. Only that.'".
     On discuss { Assert knows(actor, ct_clocks_fact). }
   }

@@ -48,7 +48,7 @@ Module hume "Half the Hive" {
   Topic nell_named with nell "Tell Nell Quarrie that Elspet Garnock will scent her" when nellNamed(nell) once {
     Says "She does not believe you, and then she does, and then she sits down on the stool behind her counter very suddenly, like a much older woman. 'Properly,' she says. 'Up the stair in daylight, like anybody.' She puts her hands over her face. When she takes them away she is smiling, which you have not seen her do. 'I shall go up tomorrow,' she says, 'and sit with him in the afternoon. In the afternoon! With the light coming down the arch.'".
   }
-  Topic nell_barred with nell "Ask Nell Quarrie for the oil" when nellBarred(nell) once only {
+  Topic nell_barred with nell "Ask Nell Quarrie for the oil" when nellBarred(nell) once {
     Says "'There is no oil.' Her face is closed like a door. 'Elspet Garnock came down the gorge yesterday with two of the Hum-keepers and poured it in the stream, every phial, and put a mark on my door that the Comb reads, and told me that if I am found on the stair again the Sisters will be told what I am.' She looks at you without any expression at all. 'Somebody told her. I wonder who.'".
   }
   Topic penhallow_price with penhallow "Ask Crispin Polglaze what he pays" when true once {
