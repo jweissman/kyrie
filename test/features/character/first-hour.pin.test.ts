@@ -50,8 +50,10 @@ describe('Character › Each calling\'s first hour', () => {
   // Sixty moves since 19 December (OR-8733): the oubliette's yard is talked round now where the gold leads, and the
   // monk comes out with Wenna, ten coin and no fight in it; at forty moves the hour sold the barrow's first finds in
   // town and had met no fight yet, at sixty it meets the robbers' camp and the back-stone's beetles.
+  // Fifty since OR-10361's keyed draw: s0 redrawn, she fights in the halls by then, and at sixty the walk is past the
+  // barrow's first rooms and three levels down, where two bands come along the passage to one fight (OR-10377).
   it('as a monk: down under the stones, in flurries and kicks', async () => {
-    const h = await made('monk', 60, true);
+    const h = await made('monk', 50, true);
     begun(h);
     expect(unled(h)).toEqual([]);
     expect(['flurry_of_blows', 'roundhouse'].some(a => h.used.has(a))).toBe(true);

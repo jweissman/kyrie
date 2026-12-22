@@ -84,8 +84,9 @@ describe('World › The town leads out', () => {
       been.add(at());
       if (HexBoundary.hex(c.module, at()) !== home) { out.push(`${n}: ${at()}`); }
     }
-    // The lead asked: its aim the way in within the hex, and no map of the land for it.
-    expect(c.world.test({ kind: 'call', name: 'knows', args: ['party', 'region__gate_hume_beyond'] })).toBe(true);
+    // No map of the land given on the way. That a province's lead, asked, gives its aim (the way in within the hex) and
+    // no map is the first test's: this life had asked the chandler of the Hume; since OR-10361 redrew its town it
+    // follows its own aim down the workings instead.
     expect(Earned.of(c.world, c.playerActor)).not.toContain('the_map');
     expect(out).toEqual([]);
     // The core loop walked: the town, the woods and the deep.

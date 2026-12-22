@@ -804,3 +804,18 @@ Feature: Fights that cost
     Status: open (26 Dec)
     How: a direction; the call made and written down, then the budget read again by calling
     When: M22-beta, Game
+
+  @OR-10377 @P1 @requirement
+  Scenario: An attack says when a fight there may bring others
+    Wanted: A level's savage and territorial go about it (data/generation/deep/sites.kyrt's wanders), and up to four bands
+      come at the company one after another in the one command that began a fight (Engagement.next); the row says the
+      odds of the first alone. What the company has heard or seen on the level, and what stands within reach of the
+      noise, said on the attack's row and weighed in its odds; and a band come after a fight met with the choice to
+      withdraw before its first blow, never carried straight on by "Whole fight" where the company reckons it beyond
+      them | the trust floor, 28 December: on s0 a monk of five hit points pressed "Attack the alpha render", told "you
+      would likely beat it" (won 99 in 100 of 100 fights fought again), and died to the mouther come along the passage
+      two fights later, reckoned deadly and won 11 in 100
+    How: measured with src/autoplay/forecast-calibration.ts over the encounters the act began. The careful cold runs'
+      lost "likely" fights (v3-2, v3-6, v3-7) to be read for a second band before any other cause
+    Status: open (28 Dec)
+    When: M22-beta r5, trust floor

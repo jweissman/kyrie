@@ -59,6 +59,12 @@ export class HonestPlayer {
         weighty: g.screen.weighty ?? [] }).salient;
       const pick = gold[0] ?? shown[0];
       if (!pick?.command) { this.log.push('  nothing to say'); return false; }
+      // A keeper led for no more than being there, with nothing but goods to talk of, is left by the way out: one who
+      // follows the page buys what they want, not the first of the shelf for ever (talirawe's life had bought eight
+      // torches, six candles and six flasks of oil of Myriil, its aim said to wait on more hands: OR-10361's redraw).
+      const out = lead.why === 'keeper' && !want && /^Buy /.test(pick.label)
+        ? PlayerView.choices(this.s.campaign).find(r => r.choice.id.startsWith('go(')) : undefined;
+      if (out) { this.log.push(`  leaves: ${out.choice.name}`); await this.perform(out.choice.id); return true; }
       this.log.push(`  says: ${pick.label}`);
       await this.perform(pick.command);
     } else if (lead.command?.startsWith('travel:')) {

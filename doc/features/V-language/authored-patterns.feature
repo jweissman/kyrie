@@ -172,7 +172,10 @@ Feature: Generated stories that play authored patterns with local people, places
       gone, its wild sites renumbered. Placement draws are keyed by stable identity (AGENTS.md's standing ruling),
       so one entry added moves only where it is itself placed | the authoring guide's walk-through, 28 December
       (doc/dev/authoring.md; gamma's evidence)
-    Status: open (28 Dec); built on keyed-1228 (test/small/keyed-choice), landing on a green full lane.
+    Spec: test/small/keyed-choice.test.ts
+    In: the library drawn by identity
+    Test: moves no country where a scenario added is not placed, and in one where it is, takes one story's slot
+    Status: closed (28 Dec): test/small/keyed-choice, the full lane green on keyed-1228
     Evidence: Main, 24 seeds, one adventure copied under a new id: reversing the library moved 24 of 24 countries; an
       entry added and not placed moved 5 of 24. Keyed-1228 ranks the library once a country by each scenario's id and
       instance (the experiment 0d4f59eb2 still keyed each round), numbers a generated site by its own key (by count,
