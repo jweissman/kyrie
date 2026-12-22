@@ -584,5 +584,11 @@ Feature: Spellcasting
       last two no part of it | the owner, 28 December: "seems lopsided to me"
     How: measured: a first-level cleric under it wins 94 in 100 even fights, from 46. The SRD figures are from memory:
       check the source text before the change. Its cost and level stay as they are
-    Status: open (28 Dec)
+    Spec: test/small/divine-power.test.ts
+    In: Divine Power
+    Test: strikes as a fighter does for the caster's level, and lasts and shields by it
+    Status: closed (28 Dec): a condition of its own, the four gone. A first-level cleric under it at the first caster level
+      wins 54 even fights in 100, from 94. The effects read from the SRD's War domain and a discussion of the spell, its
+      own page not to be had; its rounds from the repository's fidelity report. How strong it is at the seventh level is
+      OR-10410's to say: the trial's fighters were all of the first
     When: M22-beta r5, Game

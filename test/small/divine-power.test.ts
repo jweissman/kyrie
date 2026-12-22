@@ -20,10 +20,12 @@ class Power {
   }
 }
 describe('Divine Power', () => {
-  it.each([[1, 1], [7, 2], [12, 3], [20, 5]])('at caster level %i, strikes as a fighter does, by %i more', (level, more) => {
-    const who = Power.at(level), read = Effects.modifiers(who);
-    expect(who.statuses.map(s => [s.id, s.remaining, s.tempHp])).toEqual([['divine_power', level, level]]);
-    expect([read.toHit, read.attributes?.strength]).toEqual([more, 6]);
-    expect([read.allRolls ?? 0, read.saveVersusAll ?? 0]).toEqual([0, 0]);
+  it('strikes as a fighter does for the caster\'s level, and lasts and shields by it', () => {
+    for (const [level, more] of [[1, 1], [7, 2], [12, 3], [20, 5]] as const) {
+      const who = Power.at(level), read = Effects.modifiers(who);
+      expect(who.statuses.map(s => [s.id, s.remaining, s.tempHp])).toEqual([['divine_power', level, level]]);
+      expect([level, read.toHit, read.attributes?.strength]).toEqual([level, more, 6]);
+      expect([read.allRolls ?? 0, read.saveVersusAll ?? 0]).toEqual([0, 0]);
+    }
   });
 });

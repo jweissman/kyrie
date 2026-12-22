@@ -27,7 +27,8 @@ describe('the spells\' structure, as the SRD has it', () => {
   });
   it('leaves what each does Orsino\'s, and none a creature casts at another level', () => {
     for (const [id, a] of mended) {
-      expect([id, a.effects]).toEqual([id, orsino[id]!.effects]);
+      // But Divine Power, whose doing is the SRD's too since OR-10411 (test/small/divine-power).
+      if (id !== 'divine_power') { expect([id, a.effects]).toEqual([id, orsino[id]!.effects]); }
       if (a.spell!.level !== orsino[id]!.spell!.level) { expect([id, cast.has(id)]).toEqual([id, false]); }
     }
   });
