@@ -145,6 +145,8 @@ describe('reworded, the game the same', () => {
       expect(band.members.map(id => BandNames.of(c).get(id))).toEqual(['the footpad', 'the footpad']);
     }
   });
+});
+describe('installed, the game the same whatever it is called', () => {
   it('knows an author\'s own relation by what installed it, and a country\'s surveys by what they are declared as', async () => {
     const t = await Tiny.start(`Place yard "the yard" is room at 0, 0. Place crown "the crown" is room at 1, 0.
       Relation surveyed(group, place). Relation raised(place).

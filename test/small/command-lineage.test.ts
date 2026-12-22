@@ -49,12 +49,12 @@ describe('a command\'s lineage', () => {
     const resumed = PlaySession.resume(JSON.parse(JSON.stringify(t.session.checkpoint())));
     const c = resumed.campaign, record = c.module.semantic!.find(r => r.name === 'leaving')!;
     for (const phase of record.phases) { phase.said = phase.id === 'dog' ? 'core: a decoy' : 'no label'; }
-    const cores = (aim: string) => Processes.of(c, { id: aim, text: '', when: record.requires[0]! }).openIncidents
-      .filter(i => i.core).flatMap(i => i.of);
-    expect(cores('other__aim')).toEqual([]);
-    expect(cores('t__aim')).toEqual(['party']);
+    const cores = (installation: string) => Processes.of(c, Object.assign({ id: 'aim', text: '',
+      when: record.requires[0]! }, { installation })).openIncidents.filter(i => i.core).flatMap(i => i.of);
+    expect(cores('other')).toEqual([]);
+    expect(cores('t')).toEqual(['party']);
     await Journey.of(resumed, true).play('Lift the latch');
-    expect(cores('t__aim')).toEqual([]);
+    expect(cores('t')).toEqual([]);
   });
   it('restores routes, promises, occasions and stagings with each installation’s own names', () => {
     const m = ModuleParser.parse(`Module road "the road" {

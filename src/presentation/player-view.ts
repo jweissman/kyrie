@@ -377,7 +377,8 @@ export class PlayerView {
     if (e.type === 'group') {
       const ids = ReadoutReads.inhabitants(campaign, e.id) ?? [], activity = this.activity(campaign, world, e.id);
       const condition = this.condition(world, e.id, campaign.playerActor);
-      return { id: e.id, name: e.name, type: e.type, ...e.role ? { role: e.role } : {}, ...(activity ? { activity } : {}),
+      return { id: e.id, name: e.name, type: e.type, ...e.role ? { role: e.role } : {},
+        ...(activity ? { activity } : {}),
         ...(condition ? { condition } : {}),
         members: ids.map(id => ReadoutReads.creature(campaign, id)!).map(c => ({ name: c.name, raceId: c.raceId,
           classId: c.classId, level: c.base.level, hp: c.state.hp, maxHp: c.base.maxHp,

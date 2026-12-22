@@ -27,7 +27,7 @@ export class RegionChart {
       glosses: Object.fromEntries([...region.settlements, ...region.sites].filter(x => x.gloss && x.tongue)
         .map(x => [x.id, `${x.tongue}${x.tongue === 'Aenean' ? ', the old tongue,' : ''} for “${x.gloss}”`])),
       kinds: Object.fromEntries(region.sites.map(w => [w.id, w.kind])),
-      // A site gone into (its works, its deep) is written as <its ground>_site (data/generation/works, deep/sites.kyrt).
+      // A site gone into (its works, its deep) is written as <its ground>_site (generation/works, deep/sites.kyrt).
       grounds: Object.fromEntries(region.sites.map(w => [`${w.id}_site`, w.id])),
       signs: this.signs(region), forms: this.forms(region),
       places: Object.fromEntries([...region.settlements.map(s => [s.id, s.cell]),

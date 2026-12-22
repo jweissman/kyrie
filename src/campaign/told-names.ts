@@ -18,8 +18,10 @@ export class ToldNames {
     }
     return ActionParts.account(action, success, world, Interruption.dark(world, playerActor));
   }
-  static response(response: string | undefined, places: string[], interrupted: BrokenBy | undefined, deferred: boolean) {
-    return { ...response ? { response } : {}, ...interrupted?.quotes ? { quotes: interrupted.quotes } : {}, ...interrupted ? { cut: true as const } : {},
+  static response(response: string | undefined, places: string[], interrupted: BrokenBy | undefined,
+    deferred: boolean) {
+    return { ...response ? { response } : {}, ...interrupted?.quotes ? { quotes: interrupted.quotes } : {},
+      ...interrupted ? { cut: true as const } : {},
       ...response && places.length && !(deferred && interrupted) ? { places } : {} };
   }
   // A rule can name a place through a binding, or say different words on a second hearing.

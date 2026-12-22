@@ -213,7 +213,8 @@ export class ModuleNamespace {
         .map(([id, p]) => [this.entities[id] ?? id, this.predicate(p, ['?viewer'])])) } : {},
       kinds: original.kinds.map(k => this.kinds[k]!),
       entities: original.entities.map(e => this.entity(e)),
-      relations: original.relations.map(s => this.signature(s)), measures: original.measures.map(s => this.signature(s)),
+      relations: original.relations.map(s => this.signature(s)),
+      measures: original.measures.map(s => this.signature(s)),
       queries: original.queries.map(q => this.query(q)),
       ...original.verbs ? { verbs: original.verbs.map(v => this.verb(v)) } : {},
       pursuits: original.pursuits?.map(p => ({ ...p, actor: this.entities[p.actor]!,
@@ -276,7 +277,8 @@ export class ModuleNamespace {
   }
   private entity(e: Module['entities'][number]): Module['entities'][number] & Declared {
     const id = this.entities[e.id]!, own = id !== e.id && !this.bindings.imports[e.id];
-    return { ...e, ...this.lines(e), id, ...own ? { installation: this.bindings.id } : {}, type: this.kinds[e.type] ?? e.type,
+    return { ...e, ...this.lines(e), id, ...own ? { installation: this.bindings.id } : {},
+      type: this.kinds[e.type] ?? e.type,
       ...(e.name.includes('{') ? { name: this.text(e.name) } : {}),
       ...(e.creatureId ? { creatureId: `${this.bindings.id}__${e.creatureId}` } : {}),
       ...(e.space ? { space: { ...e.space,

@@ -166,6 +166,7 @@
     "exit": {"tier": "host-only", "by": ["src/campaign/module-namespace.ts", "src/presentation/company-map.ts"]},
     "effect": {"tier": "host-only", "by": ["src/campaign/items.ts", "src/presentation/choice-wording.ts"]},
     "alias": {"tier": "reference", "by": ["packages/kyr-lang/src/observation-text.ts"]},
+    "role": {"tier": "reference", "by": ["packages/kyr-lang/src/observation-text.ts"]},
     "roles": {"tier": "reference", "by": ["packages/kyr-lang/src/observation-text.ts"]}
   },
   "PlaceDefinition": {

@@ -28,8 +28,10 @@ describe('the opening\'s meeting', () => {
     const pedlar = { id: 'origin__pedlar', name: 'the pedlar', emblem: 'elf', portrait: { src: 'paintings/pedlar.webp',
       focus: 40 }, acts: [{ label: 'Stand up to the robbers', command: 'origin__pedlar_stand',
       does: 'origin__pedlar_stand' }] };
-    const campaign = { module: { observations: [{ id: Prologue.meetingId, place: 'origin__pedlar' }],
-      actions: [{ id: 'origin__pedlar_stand' }] } };
+    const campaign = { module: { observations: [{ id: Prologue.meetingId, place: 'origin__pedlar',
+      when: { kind: 'not', value: { kind: 'call', name: 'answered', args: ['party'] } } }],
+      actions: [{ id: 'origin__pedlar_stand', success: [{ kind: 'assert', call: { kind: 'call', name: 'answered',
+        args: ['actor'] } }] }] } };
     const met = (Prologue as unknown as { meeting(c: unknown, s: unknown, seen: Map<string, string>): Meeting })
       .meeting(campaign, { people: [pedlar], things: [], unplaced: [] },
         new Map([[Prologue.meetingId, 'Two men are robbing a pedlar.']]));

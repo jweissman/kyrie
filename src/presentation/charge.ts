@@ -121,8 +121,8 @@ export class Charge {
   // One way among them, the first the charge names (the customs-house, not the pens as well): the rest of the town's
   // ways are the second turn's. What the incident puts in the company's hands (the tally-stick at your feet) is named
   // by it, and led with as what the charge names, though nothing else would lead with it.
-  static acts(cands: Candidate[], at: { campaign: At; screen: Screen }, opening: boolean): Candidate[] {
-    const charge = opening ? Charge.at(at.campaign, at.screen) : undefined;
+  static acts(cands: Candidate[], at: { campaign: At; screen: Screen; arrival: string }): Candidate[] {
+    const charge = Charge.stands(at.arrival, at.campaign) ? Charge.at(at.campaign, at.screen) : undefined;
     if (!charge) { return cands; }
     const ours = cands.filter(c => charge.row(c));
     const way = ours.find(c => c.exit);
