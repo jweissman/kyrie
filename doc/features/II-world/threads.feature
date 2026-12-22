@@ -27,5 +27,8 @@ Feature: Threads tying a town to its country
       as it ended, and keeps it: 13 stories in s0, s1, s2, a1 and iscoed, heard of by nobody before and 11 of the 13
       now; 88 of 101 over the five with the 40 lake seeds, each a country by itself. A country's first town hears none,
       by design (OR-1074, OR-9746). An author adds it in the story's own block (doc/dev/authoring.md, §7). Held by
-      test/lake-elements, test/wild-meetings and test/small/picayunes. Open: two stories sharing one thing or person;
+      test/lake-elements, test/wild-meetings and test/small/picayunes. What was done travels (28 Dec): an ending an
+      author has noised abroad is known a day after in the two towns nearest, to whoever hears such talk, in words of its
+      own (discovery.kyr: noised; RegionWord): the 44 stories of the land, bounties and town ties and troubles of the
+      five countries, of which no other town had spoken; held by test/small/word-goes. Open: two stories sharing one thing or person;
       word of them on the road and between towns; the hook table rolled in play

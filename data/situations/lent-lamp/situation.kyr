@@ -25,10 +25,12 @@ Module lentlamp "The lamp the water took" {
     On success { Assert lampHung(keeper). Increase quantity(actor, gold) by 3. }
     Result "{keeper} lights it, stands under it a while, then presses three coins on you.".
   }
-  Entity lamp_burns: fact "The lamp burns over {home} again.".
-  Topic tell_lamp with near "Tell {near} the lamp is hung" when lampHung(keeper) and not knows(near, lamp_burns) {
+  // How it ended, as it is told in the next towns.
+  Entity lamp_burns: fact "The green lamp burns over {keeper}'s door again, and boats steer by it.".
+  Rule lamp_burns_out when lampHung(keeper) { Assert noised(lamp_burns, home, inn_talk). Assert ownWords(near, lamp_burns). }
+  Topic tell_lamp with near "Tell {near} the lamp is hung" when lampHung(keeper) and not toldBy(near, actor, lamp_burns) {
     Says "'Lit?' says {near}. 'My mother steered home by that lamp. I will walk out and look.'".
-    On discuss { Assert knows(near, lamp_burns). }
+    On discuss { Assert heardOf(near, lamp_burns). Assert toldBy(near, actor, lamp_burns). }
   }
   // Walked away from once told of it, it stands as they left it, theirs to come back to.
   Rule lamp_left when knows(party, lamp_lent) and not at(party, home) and not at(party, water) and not lampHung(keeper) and not lampLeft(keeper) { Assert lampLeft(keeper). }

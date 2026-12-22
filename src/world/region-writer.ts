@@ -55,6 +55,7 @@ import { RegionQuarters } from './region-quarters';
 import { GeneralStores } from './general-stores';
 import { StoryPeople } from './story-people';
 import { RegionMeetings } from './region-meetings'; import { RegionElements } from './region-elements';
+import { RegionWord } from './region-word';
 import { ModuleCanon } from '../campaign/module-canon';
 import { StrategicAtlas } from './strategic-atlas';
 import { StockOpenings, type Opened } from './stock-openings';
@@ -294,8 +295,7 @@ export class RegionWriter {
     // Each road runs through its own stretch of country, where travellers can be met or waylaid; the land decides
     // how long it takes and what it asks (see RegionGeography).
     lines.push(...RegionRoads.lines(region), ...RegionZones.lines(region), ...RegionSights.lines(region),
-      ...RegionGrowth.lines(region),
-      ...RegionMarvels.lines(region),
+      ...RegionGrowth.lines(region), ...RegionMarvels.lines(region),
       ...RegionBorders.lines(region), ...RegionGates.lines(region),
       ...RegionSites.lines(region, taken));
     return lines;
@@ -312,7 +312,7 @@ export class RegionWriter {
       ...region.calendar ? RegionWeather.lines(region, region.calendar) : [], ...RegionTracts.lines(region),
       // What is met with in the open country (the owner's OWN-27), and what its lakes grew (RegionElements).
       ...RegionMeetings.lines(region), ...RegionAnimals.lines(region), ...RegionRovers.lines(region),
-      ...RegionElements.lines(region), ...StrategicAtlas.lines(region));
+      ...RegionElements.lines(region), ...RegionWord.lines(region), ...StrategicAtlas.lines(region));
     region.settlements.forEach(s => lines.push(...this.economy(s, region)));
     // Where its ordinary gear and clothing are bought, kept by people named apart from everyone the country has.
     lines.push(...GeneralStores.lines(region, new Set(StoryPeople.country(region))));

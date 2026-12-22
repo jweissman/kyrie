@@ -40,14 +40,18 @@ Module crossedlines "The crossed lines" {
     Says "{keeper} counts four coins into your hand, and looks at the water. 'She has two children over there,' says {keeper}.".
     On discuss { Assert answered(keeper). Increase quantity(actor, gold) by 4. }
   }
-  Entity lines_known: fact "The quarrel over the lines off {water} is ended.".
-  Topic tell_near with near "Tell {near} the lines are parted" when staked(keeper) and not knows(near, lines_known) {
+  // How it ended, as it is told in the next towns.
+  Entity lines_parted: fact "There is a stake between {keeper}'s lines and the other boat's, and no more shouting.".
+  Entity lines_cut: fact "Somebody cut the other boat's lines. Now {keeper} sells all the fish, and asks more for it.".
+  Rule lines_parted_out when staked(keeper) { Assert noised(lines_parted, home, shop_talk). Assert ownWords(near, lines_parted). }
+  Rule lines_cut_out when cut(keeper) { Assert noised(lines_cut, home, shop_talk). Assert ownWords(near, lines_cut). }
+  Topic tell_near with near "Tell {near} the lines are parted" when staked(keeper) and not toldBy(near, actor, lines_parted) {
     Says "'By a stake?' says {near}. 'I have sold the two of them cord for two years, and it wanted a stake.'".
-    On discuss { Assert knows(near, lines_known). }
+    On discuss { Assert heardOf(near, lines_parted). Assert toldBy(near, actor, lines_parted). }
   }
-  Topic tell_gone with near "Tell {near} the other boat is gone" when cut(keeper) and not knows(near, lines_known) {
+  Topic tell_gone with near "Tell {near} the other boat is gone" when cut(keeper) and not toldBy(near, actor, lines_cut) {
     Says "'She owed me for cord,' says {near}. 'So one boat sets the price now.'".
-    On discuss { Assert knows(near, lines_known). }
+    On discuss { Assert heardOf(near, lines_cut). Assert toldBy(near, actor, lines_cut). }
   }
   // Walked away from once told of it, it stands as they left it, theirs to come back to.
   Rule lines_left when knows(party, lines_told) and not at(party, home) and not at(party, water) and not answered(keeper) and not linesLeft(keeper) { Assert linesLeft(keeper). }

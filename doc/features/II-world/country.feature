@@ -498,6 +498,11 @@ Feature: Countries and regions
     In: a picayune
     Test: is told of to somebody of the town as it ended, and not before
 
+  Scenario: What was done is heard of a day after in the next towns, by whoever deals in such talk, as it ended (OR-8127)
+    Spec: test/small/word-goes.test.ts
+    In: word of a thing done
+    Test: is known in the next town a day after, by whoever hears such talk, and told as it ended
+
   Scenario: What the matter is in a town is something of a place of its kind (CO-03)
     Spec: test/small/town-matters.test.ts
     In: what the matter is in a town

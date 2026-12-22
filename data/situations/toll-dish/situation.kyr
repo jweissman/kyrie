@@ -27,14 +27,18 @@ Module tolldish "The toll-dish" {
     Says "'I knew it,' says {keeper}, and counts four coins into your hand. 'Let them grind elsewhere.'".
     On discuss { Assert dishPraised(keeper). Increase quantity(actor, gold) by 4. }
   }
-  Entity dish_known: fact "The dish at {home} has been looked over.".
-  Topic tell_rim with near "Tell {near} the second rim is off" when rimCut(keeper) and not knows(near, dish_known) {
+  // How it ended, as it is told in the next towns.
+  Entity rim_off: fact "{keeper}'s dish had a second rim on it. It is off, and the carts are going back.".
+  Entity dish_fair: fact "Strangers looked over {keeper}'s dish and called it fair. No cart has gone there since.".
+  Rule rim_off_out when rimCut(keeper) { Assert noised(rim_off, home, shop_talk). Assert ownWords(near, rim_off). }
+  Rule dish_fair_out when dishPraised(keeper) { Assert noised(dish_fair, home, shop_talk). Assert ownWords(near, dish_fair). }
+  Topic tell_rim with near "Tell {near} the second rim is off" when rimCut(keeper) and not toldBy(near, actor, rim_off) {
     Says "'Then I can sell {keeper}'s flour again,' says {near}, and gives you a loaf of the old.".
-    On discuss { Assert knows(near, dish_known). Give 1 rations to actor. }
+    On discuss { Assert heardOf(near, rim_off). Assert toldBy(near, actor, rim_off). Give 1 rations to actor. }
   }
-  Topic tell_fair with near "Tell {near} the dish is fair" when dishPraised(keeper) and not knows(near, dish_known) {
+  Topic tell_fair with near "Tell {near} the dish is fair" when dishPraised(keeper) and not toldBy(near, actor, dish_fair) {
     Says "'I weigh for a living,' says {near}. 'What did {keeper} pay you to say so?'".
-    On discuss { Assert knows(near, dish_known). }
+    On discuss { Assert heardOf(near, dish_fair). Assert toldBy(near, actor, dish_fair). }
   }
   // Walked away from once told of it, it stands as they left it, theirs to come back to.
   Rule dish_left when knows(party, dish_told) and not at(party, home) and not rimCut(keeper) and not dishPraised(keeper) and not dishLeft(keeper) { Assert dishLeft(keeper). }

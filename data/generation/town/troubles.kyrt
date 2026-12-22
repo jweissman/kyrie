@@ -32,6 +32,13 @@
   }
   Rule {t}_hesper_home when {t}_hesper_found(party) and at({t}_hesper, {t}_stones_under) { Retract at({t}_hesper, {t}_stones_under). Assert at({t}_hesper, {t}_green). }
   Observe {t}_hesper_after at {t}_green when {t}_hesper_found(party) "A girl on a crutch sits on an upturned hull at the sheds, a bell-mould in her lap.".
+  // How these ended, as they are told in the next towns.
+  Entity {t}_hesper_word: fact "A girl went missing at {town} and was carried home with a broken leg.".
+  Entity {t}_theft_right: fact "It is known who robbed the shrine at {town}.".
+  Entity {t}_theft_blamed: fact "The shrine at {town} was robbed, and half the town says the wrong one was blamed for it.".
+  Rule {t}_hesper_out when {t}_hesper_found(party) { Assert noised({t}_hesper_word, {t}, inn_talk). }
+  Rule {t}_theft_right_out when {t}_theft_solved(party) { Assert noised({t}_theft_right, {t}, shrine_talk). }
+  Rule {t}_theft_blamed_out when {t}_theft_wrong(party) { Assert noised({t}_theft_blamed, {t}, shrine_talk). }
   // ---- Escort: an old pilgrim who will walk to the place of his wife's coin whatever anyone says.
   Person {t}_pilgrim "Osmund Pyle" at {t}_taproom {
     Role "an old man with a stick and a bad hip, who means to walk to the place his wife used to leave a coin, and has been told by everyone that he will not get there". Ancestry human. Peaceable. Manner stoic. Pronouns he.

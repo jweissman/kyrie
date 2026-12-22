@@ -36,6 +36,10 @@ Module elders_patron "The elders' price" {
   Relation met(entity).
   Objective band_price when knows(party, price) and not thanked(elders) toward lair "The elders will pay twenty-five crowns to see the raiders' band broken.".
   Rule band_broken when (not able(band) or routed(band)) and not met(price) { Assert met(price). }
+  // How it ended, as it is told in the next towns.
+  Entity band_fell: fact "The raiders at {lair} are finished, every one. Carts go by there after dark.".
+  Entity band_ran: fact "The raiders ran from {lair}, and nobody knows which road they took.".
+  Rule price_out when met(price) once { If routed(band), Assert noised(band_ran, lair, inn_talk). If not routed(band), Assert noised(band_fell, lair, inn_talk). }
   Topic claim with elders "Tell the elders the band is broken" when met(price) and knows(actor, price) once {
     Says "The elders count out the coins on the well's lid, slowly, arguing about one of them. Then the oldest shakes your hand and says you will not pay for a meal here again.".
     On discuss { Increase quantity(actor, gold) by 25. Assert thanked(elders). Retract refusesService(elders, actor). }

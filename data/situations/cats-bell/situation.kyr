@@ -25,10 +25,12 @@ Module catsbell "The cat's bell" {
     On success { Assert bellGiven(keeper). Give 3 rations to actor. }
     Result "'He bought it at the fair. It was a dreadful bell,' says {keeper}. 'All these years I have told myself it was the cat he went after. It was the bell.' You are given what is on the smoke-rack.".
   }
-  Entity bell_known: fact "The bell {keeper}'s brother went back for is found.".
-  Topic tell_bell with near "Tell {near} the bell is found" when bellGiven(keeper) and not knows(near, bell_known) {
+  // How it ended, as it is told in the next towns.
+  Entity bell_known: fact "The bell {keeper}'s brother went back for is found. The cat wears it.".
+  Rule bell_known_out when bellGiven(keeper) { Assert noised(bell_known, home, shrine_talk). Assert ownWords(near, bell_known). }
+  Topic tell_bell with near "Tell {near} the bell is found" when bellGiven(keeper) and not toldBy(near, actor, bell_known) {
     Says "'It rang through every prayer I said that year,' says {near}. 'I would not mind it now.'".
-    On discuss { Assert knows(near, bell_known). }
+    On discuss { Assert heardOf(near, bell_known). Assert toldBy(near, actor, bell_known). }
   }
   // Walked away from once told of it, it stands as they left it, theirs to come back to.
   Rule bell_left when knows(party, brother_lost) and not at(party, home) and not at(party, water) and not bellGiven(keeper) and not bellLeft(keeper) { Assert bellLeft(keeper). }

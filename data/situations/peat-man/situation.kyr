@@ -36,14 +36,20 @@ Module peatman "The man in the peat" {
     On success { Assert sackLaidBack(keeper). }
     Result "You set the spades back on the sack. {keeper} watches you do it, asks nothing, and marks out a trench on the other side.".
   }
-  Entity peat_known: fact "A dead man was found in the peat by {home}.".
-  Topic tell_near with near "Tell {near} the man in the peat is a stranger" when calledStranger(keeper) and not knows(near, peat_known) {
+  // How it ended, as it is told in the next towns.
+  Entity peat_stranger: fact "The dead man in the peat was nobody anyone knew. {keeper} keeps the lamp lit.".
+  Entity peat_father: fact "{keeper}'s father is found, and has a stone. The lamp is out.".
+  Entity peat_covered: fact "{keeper} has left the old trench and cut a new one, and will not say why.".
+  Rule peat_stranger_out when calledStranger(keeper) { Assert noised(peat_stranger, home, shrine_talk). Assert ownWords(near, peat_stranger). }
+  Rule peat_father_out when calledFather(keeper) { Assert noised(peat_father, home, shrine_talk). Assert ownWords(near, peat_father). }
+  Rule peat_covered_out when sackLaidBack(keeper) { Assert noised(peat_covered, home, shrine_talk). }
+  Topic tell_near with near "Tell {near} the man in the peat is a stranger" when calledStranger(keeper) and not toldBy(near, actor, peat_stranger) {
     Says "'Then I have two to pray for,' says {near}, 'and the place by the wall is still kept.'".
-    On discuss { Assert knows(near, peat_known). }
+    On discuss { Assert heardOf(near, peat_stranger). Assert toldBy(near, actor, peat_stranger). }
   }
-  Topic tell_found with near "Tell {near} the father is found" when calledFather(keeper) and not knows(near, peat_known) {
+  Topic tell_found with near "Tell {near} the father is found" when calledFather(keeper) and not toldBy(near, actor, peat_father) {
     Says "'After so long?' says {near}. 'What did he look like?' You are watched while you answer.".
-    On discuss { Assert knows(near, peat_known). }
+    On discuss { Assert heardOf(near, peat_father). Assert toldBy(near, actor, peat_father). }
   }
   // Walked away from once told of it, it stands as they left it, theirs to come back to.
   Rule peat_left when knows(party, sack_told) and not at(party, home) and not peatAnswered() and not peatLeft(keeper) { Assert peatLeft(keeper). }

@@ -35,6 +35,10 @@ Module widow_patron "A widow's price" {
   Relation met(entity).
   Objective chief_price when knows(party, price) and not knows(party, paid_out) toward lair "A widow will pay her savings to see the raiders' chief dead or run off.".
   Rule chief_gone when (not able(chief) or routed(chief)) and not met(price) { Assert met(price). }
+  // How it ended, as it is told in the next towns.
+  Entity chief_fell: fact "{chief} is put down for good, and nobody is sorry.".
+  Entity chief_ran: fact "{chief} ran, and is alive somewhere. People still look behind them on the road.".
+  Rule price_out when met(price) once { If routed(chief), Assert noised(chief_ran, lair, inn_talk). If not routed(chief), Assert noised(chief_fell, lair, inn_talk). }
   Item ring "her son's ring" is grave_rings at town hidden until paid_out.
   Entity paid_out: fact "The widow has paid the company her savings and her son's ring.".
   Initially Assert established(paid_out).

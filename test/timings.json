@@ -2656,6 +2656,7 @@
     "test/small/act-asleep.test.ts": 893,
     "test/small/mill-alone.test.ts": 6500,
     "test/small/made-in-play.test.ts": 1800,
-    "test/small/town-matters.test.ts": 2850
+    "test/small/town-matters.test.ts": 2850,
+    "test/small/word-goes.test.ts": 4400
   }
 }

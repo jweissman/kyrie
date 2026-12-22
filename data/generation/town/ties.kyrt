@@ -65,6 +65,11 @@
   Observe {t}_tie_after at {t}_green when {t}_tie_done(party) and not {t}_tie_lost(party) and not {t}_tie_nan_first(party) "The lamp in the window burns with the door open now, and the innkeeper has been seen to carry a stool out to the door and sit there, which nobody has seen in years. In the doorway an old woman holds a grey pouch in her lap and is telling the carters what she has been given.".
   Observe {t}_tie_after_nan at {t}_green when {t}_tie_done(party) and not {t}_tie_lost(party) and {t}_tie_nan_first(party) "The old woman sits in the doorway with a grey pouch flat in her lap. The innkeeper has said nothing to you since you went to her first, and has twice brought out more tea than she can drink.".
   Observe {t}_tie_after_hope at {t}_green when {t}_tie_hope(party) and not {t}_tie_lost(party) "The old woman in the doorway asks every cart, 'Have you seen a lad on the road?', and every carter, who has been told what to answer, says, 'Not yet, mother.'".
+  // How it ended, as it is told in the next towns.
+  Entity {t}_tie_given: fact "An old woman in {town} has her son's pouch in her lap at last.".
+  Entity {t}_tie_too_late: fact "An old woman died in {town} with a lamp lit for her son. His pouch came home after.".
+  Rule {t}_tie_given_out when {t}_tie_done(party) and not {t}_tie_lost(party) { Assert noised({t}_tie_given, {t}, inn_talk). }
+  Rule {t}_tie_late_out when {t}_tie_done(party) and {t}_tie_lost(party) { Assert noised({t}_tie_too_late, {t}, inn_talk). }
 --- shape debt 3
   Relation {t}_tie_gone(group) private. Relation {t}_tie_back(group) private.
   Kind {t}_tie_kind "a brass-bound measure" is treasure worth 6 weighing 2 described "A brass-bound dry measure with the merchant's pierced mark struck in the rim and a dent on the side: lent to somebody who needed to know how much a thing was worth, and not brought back.".
@@ -117,6 +122,10 @@
   Observe {t}_tie_lost_after at {t}_green when {t}_tie_lost(party) and not {t}_tie_done(party) "The merchant's stall stays shuttered now, by day as by night. The surveyor's son has the head of the market, and the brass-bound measure, and a following, and a way of saying 'mine' that has gone from a claim to a custom.".
   Observe {t}_tie_after at {t}_green when {t}_tie_done(party) and not {t}_tie_lost(party) "At the stalls the weights are being set out again, matched by eye to a brass-bound measure on the merchant's counter, and people are checking them with the faces of folk who have been given something back. A young man in a good coat has been seen leaving by the east road, rather earlier than he meant to.".
   Observe {t}_tie_late_after at {t}_green when {t}_tie_done(party) and {t}_tie_lost(party) "The brass-bound measure is back on the merchant's counter, and the weights are matched to it again, and customers weigh them twice, quietly, and say nothing. It will take a season to be believed.".
+  Entity {t}_tie_fair: fact "The merchant in {town} has the town's old measure back, and the weights are true.".
+  Entity {t}_tie_doubted: fact "The merchant in {town} has the old measure back, and customers still weigh everything twice.".
+  Rule {t}_tie_fair_out when {t}_tie_done(party) and not {t}_tie_lost(party) { Assert noised({t}_tie_fair, {t}, shop_talk). }
+  Rule {t}_tie_doubted_out when {t}_tie_done(party) and {t}_tie_lost(party) { Assert noised({t}_tie_doubted, {t}, shop_talk). }
 --- shape custom 2
   Relation {t}_tie_cleared(group).
   Thing {t}_tie_cairn "the cairn of offerings" at {site} {
@@ -151,3 +160,7 @@
   }
   Observe {t}_tie_cleared_after at {t}_green when {t}_tie_cleared(party) "The drover has been seen driving his beasts down the hill road on foot behind them, with a sack of loaves on his back and a face like a man who has been spoken to by a priest. The boy sits on the well-curb eating one.".
   Observe {t}_tie_after at {t}_green when {t}_tie_done(party) and not {t}_tie_cleared(party) "Somebody has chalked a small clay-bird on the well-curb, and under it, in a child's hand, a date in the spring. The drover's boy is gone from the curb; nobody remembers being sorry.".
+  Entity {t}_tie_built: fact "The children's cairn above {town} is built up again, and they let a drover's boy go.".
+  Entity {t}_tie_hoofed: fact "It was cattle broke the cairn above {town}. The boy they blamed is let go, and the drover pays.".
+  Rule {t}_tie_built_out when {t}_tie_done(party) and not {t}_tie_cleared(party) { Assert noised({t}_tie_built, {t}, shrine_talk). }
+  Rule {t}_tie_hoofed_out when {t}_tie_cleared(party) { Assert noised({t}_tie_hoofed, {t}, shrine_talk). }

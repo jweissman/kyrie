@@ -4,7 +4,7 @@ Module poundheifer "The heifer in the pound" {
   Entity keeper: group "the keeper".
   // Somebody of the town who knows of them, told how it ended, where there is one.
   Entity near: group "somebody in the town".
-  Relation finePaid(entity). Relation fineForgiven(entity). Relation pleaRefused(entity). Relation gateLifted(entity). Relation poundLeft(entity).
+  Relation finePaid(entity). Relation fineForgiven(entity). Relation pleaRefused(entity). Relation gateLifted(entity). Relation poundLeft(entity). Relation heiferTold(entity).
   Query heiferOut() means finePaid(keeper) or fineForgiven(keeper) or gateLifted(keeper).
   Entity fine_told: fact "{keeper} holds a farm's heifer until the fine is paid: four coins.".
   Person girl "the girl on the wall" at home { Role "a farm girl sitting on the wall with a halter in her lap". Peaceable. Pronouns she. Manner stoic. Seen when not heiferOut(). }
@@ -41,10 +41,16 @@ Module poundheifer "The heifer in the pound" {
   Topic ask_chain with keeper "Ask {keeper} about the chain" when gateLifted(keeper) once {
     Says "'Somebody had one out in the night,' says {keeper}. 'It is six coins now, whoever's beast it is.'".
   }
-  Entity heifer_known: fact "The heifer is out of {home}.".
-  Topic tell_near with near "Tell {near} the heifer is out" when heiferOut() and not knows(near, heifer_known) {
+  // How it ended, as it is told in the next towns.
+  Entity fine_paid: fact "A stranger paid a farm girl's fine, and she has told everyone.".
+  Entity fine_forgiven: fact "{keeper} let a beast out for nothing. Nobody believes it.".
+  Entity beast_taken: fact "Somebody had a beast out of the pound by night. The fine is six coins now.".
+  Rule fine_paid_out when finePaid(keeper) { Assert noised(fine_paid, home, inn_talk). }
+  Rule fine_forgiven_out when fineForgiven(keeper) { Assert noised(fine_forgiven, home, inn_talk). }
+  Rule beast_taken_out when gateLifted(keeper) { Assert noised(beast_taken, home, inn_talk). }
+  Topic tell_near with near "Tell {near} the heifer is out" when heiferOut() and not heiferTold(near) {
     Says "'Paid for, or forgiven?' says {near}. 'No, do not tell me. I have to pass that way.'".
-    On discuss { Assert knows(near, heifer_known). }
+    On discuss { Assert heiferTold(near). }
   }
   // Walked away from once told of it, it stands as they left it, theirs to come back to.
   Rule pound_left when knows(party, fine_told) and not at(party, home) and not heiferOut() and not poundLeft(keeper) { Assert poundLeft(keeper). }

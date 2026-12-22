@@ -41,6 +41,24 @@ Module discovery_rules "Reliable discovery and trusted reports" {
   // What was so and is no longer (a child's fever, once it has broken or the child has died): still known to whoever
   // knew it, but no longer passed on as news.
   Relation stale(fact).
+  // Whoever is told of something has heard of it: a town's people, not the company (what it is told, it knows).
+  Relation heardOf(group, entity).
+  // What was done in one place is heard of in the next. An author says a thing done is noised abroad: the fact of it, as
+  // people tell it; the place it was done in, which it is asked after by; and whose talk it is (the inn's, the
+  // counter's, the shrine's). A day after, whoever hears that talk where word goes to from there has heard of it: the
+  // country says where that is (RegionWord), the two towns nearest. Asked, they tell it, but one with words of their
+  // own for it (ownWords: a topic of the author's), who says those.
+  Kind commontalk. Entity inn_talk: commontalk "what is said at the inn".
+  Entity shop_talk: commontalk "what is said over the counter".
+  Entity shrine_talk: commontalk "what is said at the shrine".
+  Relation noised(fact, place, commontalk). Relation wordGoes(place, place).
+  Relation hearsTalk(group, place, commontalk).
+  Relation ownWords(group, fact). Measure noisedBy(fact) private.
+  Rule noised_out when noised(?f, ?p, ?t) and noisedBy(?f) == 0 { Set noisedBy(?f) to watch(clock) + 144. }
+  Rule noised_heard when noised(?f, ?p, ?t) and noisedBy(?f) > 0 and watch(clock) >= noisedBy(?f)
+    and wordGoes(?p, ?town) and hearsTalk(?g, ?town, ?t) and not heardOf(?g, ?f) {
+    Assert heardOf(?g, ?f).
+  }
   Goal false.
   // What a source tells is read in it (a notice, a ledger, notches cut in stone), and is said so.
   Action examine(actor: group, witness: source, statement: fact, site: place) "Read {witness}" {
@@ -80,6 +98,15 @@ Module discovery_rules "Reliable discovery and trusted reports" {
       Assert knows(actor, statement). Retract assumesFalse(actor, statement).
       Assert toldBy(actor, informant, statement).
     }
+  }
+  Action hear_word_of(actor: group, informant: group, statement: fact, told_of: place, told_as: commontalk, site: place) "Ask {informant} what is said of {told_of}" {
+    Speaker informant.
+    Time 5 minutes.
+    Result "{informant} has had it from the road. '{statement}'".
+    Requires able(actor) and able(informant) and at(actor, site) and at(informant, site) and not unseen(informant, actor)
+      and noised(statement, told_of, told_as) and heardOf(informant, statement) and not knows(actor, statement)
+      and not ownWords(informant, statement).
+    On success { Assert knows(actor, statement). Assert toldBy(actor, informant, statement). }
   }
   // Searched indoors, or wherever something reads a search of the place (LookAnswers.searches, the engine's): out of
   // doors a search had found nothing nearly everywhere, and was offered everywhere (the owner, 6 November).
