@@ -79,14 +79,26 @@ describe('the ledger of what was done', () => {
     expect(fights).toBe(2);
     expect(Occurrence.held(c)).toBe(2);
   });
+  // Its receipt known by its command and its part, never by how long the record is: two fights in one command had put
+  // every later command's number out by two.
+  it('numbers each receipt by its command and its part', async () => {
+    const t = await warned(), c = t.campaign, ids = () => c.history.map(e => e.resolution?.id);
+    await t.perform('light_item(t__party_1__candle)');
+    await t.perform('wait');
+    const all = ['command:0:0', 'command:1:0', 'command:2:0', 'command:2:1', 'command:2:2', 'command:3:0'];
+    expect(ids()).toEqual(all);
+    const restored = Campaign.restore(c.save());
+    restored.execute(restored.offered().find(o => o.schema === 'wait')!.id);
+    expect(restored.history.map(e => e.resolution?.id)).toEqual([...all, 'command:4:0']);
+  });
   it('counts parts by their act and commands by their acts, and takes them back out', () => {
     const ledger = new CommandLedger();
     ledger.enter('a', true); ledger.enter('b', false); ledger.enter('b', false);
     const copy = ledger.copy();
     ledger.enter('a', true); ledger.enter(undefined, true);
-    expect([ledger.length, ledger.commands, ledger.times('a'), ledger.times('b')]).toEqual([5, 3, 2, 2]);
+    expect([ledger.length, ledger.next(true), ledger.times('a'), ledger.times('b')]).toEqual([5, { command: 3, index: 0 }, 2, 2]);
     ledger.back(2);
-    expect([ledger.length, ledger.commands, ledger.times('a'), ledger.times('b')]).toEqual([2, 1, 1, 1]);
-    expect([copy.length, copy.commands, copy.times('a'), copy.times('b')]).toEqual([3, 1, 1, 2]);
+    expect([ledger.length, ledger.next(true), ledger.times('a'), ledger.times('b')]).toEqual([2, { command: 1, index: 0 }, 1, 1]);
+    expect([copy.length, copy.next(false), copy.times('a'), copy.times('b')]).toEqual([3, { command: 0, index: 3 }, 1, 2]);
   });
 });
