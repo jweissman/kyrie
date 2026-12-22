@@ -289,7 +289,7 @@ export class AimAside {
     if (['hidden', 'taught', 'beyond'].includes(lead.source) && bar !== here) {
       return this.deeper(campaign, KnownWays.stand(campaign, here), lead);
     }
-    if (lead.source !== 'toward') { return due ?? (def && this.idle(campaign, here, def)) ?? this.unfound; }
+    if (!['toward', 'route'].includes(lead.source)) { return due ?? (def && this.idle(campaign, here, def)) ?? this.unfound; }
     // Known where a journey there is planned (OR-6020: said with Thea down, the way to Skelder Moor's gate planned), or
     // the company has been there; else, where no way it knows comes there, not.
     if (!Itineraries.plan(campaign, bar) && !this.been(campaign, bar)) {

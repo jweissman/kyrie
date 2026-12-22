@@ -509,7 +509,19 @@ Feature: Aims and the gold thread
       found". Life 13, region__s1_job1_aim (the beetles in the back-stone, down a stair the company knows): the same
       line at every place above ground, and the page leads by doors alone for nineteen turns. A rule that never leads to
       a place twice was tried and dropped: it hid both
-    Status: open (28 Dec)
+    Spec: test/small/aim-reasons.test.ts
+    In: the gold's contract, of reasons
+    Test: is broken by the generic line where the aim names a place, and by gold into a place that denies the aim
+    Status: closed (28 Dec): test/small/aim-reasons, a class to a describe; test/gold-rounds and -b hold the contract
+    Evidence: scripts/aim-census.ts, the twenty lives and iscoed, talirawe and a1, eighty moves each by the page's
+      leads: 1706 turns, 514 at a frontier, 351 saying the generic line, before; 1716, 277 and 2 after, the two
+      an aim that names no place (the dragon beyond the march).
+      Life 13's stair was not known at all: the work was taken in a room of the barrow by one who had never been under
+      the stones, no known way came to it, and nothing said so (209 of the 351, in five of the twenty); it is led to now
+      a step at a time, as it was told of (AimLeading.told, KnownWays.told). The rest: the heir's debt, which only its
+      day ends (47: said, with the coin it wants), a site's rest held by dwellers beyond the company (39), the prince's
+      deed below the town, read as here (30: led to), work shut to hands after dark, the house's wood to be split all
+      the while (22: led there, else to a bed till the light), someone never met (2).
     When: M22-beta r5, trust floor
 
   Scenario: A journey's later legs are not counted as decisions the player made (OR-10390)

@@ -1,5 +1,5 @@
 import type { CampaignView } from '../campaign-view';
-import { type Call, type Objective, type Operator, type Predicate, EntityIndex, ModuleWriter } from 'kyr-lang';
+import { type Objective, type Operator, type Predicate, EntityIndex, ModuleWriter } from 'kyr-lang';
 import { AimAdvances } from './aim-advances';
 import { AimLeads } from './aim-leads';
 import { CampaignReading } from './campaign-reading';
@@ -133,14 +133,16 @@ export class AimWaits {
   // house's creditor. His man comes on the fifth day" is met by no act, only by the day (watch(clock) >= 576) and the
   // coin in the purse then (quantity(party, gold) >= 100). The page had said that what it waits on was still to be
   // found, at every place, for the whole of an heir's first days.
-  // The first day a rule ends the aim by, and the coin any that does so asks for; none where no clock ends it.
+  // The first day a rule ends the aim by, and the coin any that does so asks for; none where anything else would end it
+  // (the sea-gate to be mended before the spring tide: the tide is no day to wait for).
   private static due(campaign: CampaignView, def: Objective): Due | undefined {
     return CampaignReading.derived(campaign, 'aim due', [def], () => {
-      const waits: Call[] = [];
-      ModuleWriter.conditionCalls(def.when, c => { waits.push(c); return c; });
-      const by = CompanySenses.making(campaign.module, waits);
-      const [watch] = by.flatMap(r => this.least(r.when, 'watch', 'clock')).toSorted((a, b) => a - b);
-      const [coin] = by.flatMap(r => this.least(r.when, 'quantity', 'gold')).toSorted((a, b) => b - a);
+      const ends = this.conjuncts(def.when).flatMap(p => p.kind === 'not' && p.value.kind === 'call' ? [p.value] : []);
+      const by = ends.map(c => CompanySenses.making(campaign.module, c));
+      if (!by.length || by.some(rules => !rules?.every(r => this.least(r.when, 'watch', 'clock').length))) { return undefined; }
+      const rules = by.flatMap(r => r ?? []);
+      const [watch] = rules.flatMap(r => this.least(r.when, 'watch', 'clock')).toSorted((x, y) => x - y);
+      const [coin] = rules.flatMap(r => this.least(r.when, 'quantity', 'gold')).toSorted((x, y) => y - x);
       return watch === undefined ? undefined : { watch, ...coin === undefined ? {} : { coin } };
     });
   }

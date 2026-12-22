@@ -1,6 +1,6 @@
 import type { CampaignView } from '../campaign-view';
-import { ModuleWriter, ObservationText, type Call, type Entity, type Module, type Objective, type Observation,
-  type Predicate, type World, type WorldRule } from 'kyr-lang';
+import { ModuleWriter, ObservationText, type Call, type Change, type Entity, type Module, type Objective,
+  type Observation, type Predicate, type World, type WorldRule } from 'kyr-lang';
 import type { PassageModel } from './passage-model';
 import { AimWords } from './aim-words';
 import type { CardTable } from './screen-types';
@@ -114,10 +114,16 @@ export class CompanySenses {
     return AimWords.strangers(campaign.world, o).includes(who) ? AimWords.whereabouts(campaign.world, who)[0]
       : undefined;
   }
-  // The rules that make one of these come about: what ends an aim by its day (AimWaits.due).
-  static making(module: Module, wanted: readonly Call[]): WorldRule[] {
-    return (module.rules ?? []).filter(r => r.effects.some(e => e.kind === 'assert' && wanted.some(c =>
-      c.name === e.call.name && c.args.length === e.call.args.length && c.args.every((x, i) => x === e.call.args[i]))));
+  // The rules that make this come about, where nothing else does: none where an act would (AimWaits.due).
+  static making(module: Module, wanted: Call): WorldRule[] | undefined {
+    if (module.actions.some(a => a.success.some(e => this.makes(e, wanted)))) { return undefined; }
+    const rules = (module.rules ?? []).filter(r => r.effects.some(e => this.makes(e, wanted)));
+    return rules.length ? rules : undefined;
+  }
+  // Whether a change asserts it, a name of the change's own (its actor, its unknowns) standing for anyone.
+  private static makes(e: Change, wanted: Call): boolean {
+    return e.kind === 'assert' && e.call.name === wanted.name
+      && e.call.args.every((x, i) => x === wanted.args[i] || !wanted.args.includes(x));
   }
   // Whether someone is the company's own family (kin: the drover's son's mother), known before the life's first day.
   static family(campaign: CampaignView, who: string): boolean {

@@ -398,11 +398,6 @@ export class AimLeading {
   private static into(byId: Map<string, Entity>, sites: Set<string>, id: string): boolean {
     return sites.has(SiteOutsides.siteOf(byId, id) ?? '');
   }
-  // The way toward a place the aim followed names that no way the company knows comes to (OR-10378): whoever told of
-  // the place told how it is gone to, and the company finds each stretch of it as it comes to it. Work taken in the
-  // barrow's back-stone, the stair under the fallen stones not yet been down, had led nowhere: at every place above
-  // ground the page said that nothing bore on the aim, in fourteen lives of twenty, for more than half their turns
-  // after. Told one step at a time, never the whole way (KnownWays.told), nor off the hex, which is the map's.
   // The first place on from here toward the lead's step, where no way the company knows goes all the way: toward a
   // room further into the site here as far as its ways are known (toward), else as it was told (mouth).
   static onward(campaign: CampaignView, stand: Stand, lead: AimLead): string | undefined {
@@ -418,6 +413,11 @@ export class AimLeading {
     return lead.next.map(id => CompanyRecall.where(campaign, id)
       ?? (aim && CompanySenses.toldAt(campaign, aim, id)) ?? said ?? id);
   }
+  // The way toward a place the aim followed names that no way the company knows comes to (OR-10378): whoever told of
+  // the place told how it is gone to, and the company finds each stretch of it as it comes to it. Work taken in the
+  // barrow's back-stone, the stair under the fallen stones not yet been down, had led nowhere: at every place above
+  // ground the page said that nothing bore on the aim, in five lives of twenty, about forty turns of eighty in each.
+  // Told one step at a time, never the whole way (KnownWays.told), nor off the hex, which is the map's.
   // The first step, by the ways the company knows, toward the nearest place on the way there that it has not been to;
   // none where a way it knows goes there, or into the site it lies in (AimLeading.mouth), or in that site already.
   // Of the places themselves alone: where someone it names keeps, only their words told ("at Reedbridge"), is led

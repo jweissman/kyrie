@@ -68,7 +68,7 @@ describe('work to be had at certain hours', () => {
 });
 
 // Work taken in a room of the barrow under the woods, the stair to it never been down, and hidden till the stones over
-// it are seen: fourteen lives of twenty had stood in the town saying nothing bore on it.
+// it are seen: five lives of twenty had stood about the town, some forty turns each, told that nothing bore on it.
 const woods = (hidden = '', aim = 'Objective aim when not been(party, back) toward back "Clear the beetles out of the back-stone.".') => `
   Place green "the green" is room at 0, 0 outdoors.
   Place edge "the edge of the woods" is room at 1, 0 outdoors.
@@ -131,6 +131,18 @@ describe('an aim that ends on a day', () => {
     expect(await said(40)).toContain('Your aim wants 100 coin in 4 days. You have 40.');
   }, 30000);
 });
+
+// A thing to be mended before a day is no wait for that day: the sea-gate of Iscoed, before the spring tide.
+it('says no day to wait for where something else would end the aim', async () => {
+  const t = (await Tiny.start(`Place yard "the yard" is room at 0, 0 outdoors. Place gate "the sea-gate" is room at 1, 0 outdoors.
+    Company party "You" of 1 at yard. Relation mended(group). Relation flooded(group).
+    Action mend(actor: group, site: place) "Mend the gate" {
+      Requires able(actor) and at(actor, site) and at(actor, gate). On success { Assert mended(actor). } }
+    Rule floods when watch(clock) >= 864 and not flooded(party) { Assert flooded(party). }
+    Objective aim when not mended(party) and not flooded(party) "Mend the sea-gate before the spring tide.".
+    Goal false.`, { horizon: ['belongings'] })).follow('aim');
+  expect(t.glance.need ?? []).not.toContainEqual(expect.stringMatching(/its day/));
+}, 30000);
 
 // What is left of the site the aim names held by dwellers beyond the company: said at the room before them, and from a
 // dead end of it, where the page had said the site was still to be explored, or nothing at all.
