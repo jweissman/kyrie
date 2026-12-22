@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { JourneyLedger, type Charge } from '../../scripts/performance/journey-ledger';
+import { JourneyParts } from '../../scripts/performance/journey-parts';
 
 // The ledger OR-8443's benchmarks take a journey leg apart by (scripts/performance/journey-parts.ts): each method's own
 // time alone, a method called within another charged to itself, so that the parts add up to the leg (its whole, the
@@ -57,5 +58,11 @@ describe('a journey leg taken apart by the ledger', () => {
   });
   test('says a method it is asked to time that is not there', () => {
     expect(() => new JourneyLedger().wrap([{ on: Spins.made(), method: 'gone', part: 'one' }])).toThrow('No method gone');
+  });
+  // The names the quality gate times a leg by are the code's own: one renamed had been found by the nightly alone
+  // (ActConsequences.on, become done: 51003655881).
+  test('finds every method the quality gate times a leg by', () => {
+    const gone = JourneyParts.timed.filter(t => typeof (t.on as Record<string, unknown>)[t.method] !== 'function');
+    expect(gone.map(t => `${t.method} (${t.part})`)).toEqual([]);
   });
 });

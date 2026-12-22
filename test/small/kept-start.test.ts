@@ -156,3 +156,21 @@ describe('Set out now on a world whose first frame is kept', () => {
     }
   });
 });
+// The page's start (ReaderApp.booted), which whoever asks the engine whether it is idle waits on first: over only once
+// the country a new life begins in has been asked for, or idle was said with nothing yet begun and Set out now pressed
+// on it waited the whole drawing (nightly 51003655881: 7.7 s in WebKit, where 0.3 had stood).
+describe('the page\'s start', () => {
+  it('is over once the country a new life begins in is asked for', async () => {
+    const { worker, client } = desk();
+    const app = { state: { phase: 'title' } as AppState, props: { query: new URLSearchParams() }, engine: client,
+      setState(patch: Partial<AppState>) { this.state = { ...this.state, ...patch }; } };
+    let over = false;
+    void new ReaderOpening(app as unknown as ReaderApp).boot().then(() => { over = true; });
+    worker.answer('catalog', { value: { campaigns: [] } });
+    for (let i = 0; i < 5; i++) { await turn(); }
+    expect([worker.kinds, over]).toEqual([['catalog', 'seed'], false]);
+    worker.answer('seed', { value: 'moor' });
+    for (let i = 0; i < 5; i++) { await turn(); }
+    expect([worker.kinds, over]).toEqual([['catalog', 'seed', 'ahead'], true]);
+  });
+});
