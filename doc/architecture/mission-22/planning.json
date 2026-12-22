@@ -497,29 +497,24 @@
    },
    {
     "id": "OR-7110",
-    "owner": "The lead, by a helper of 28 December (start-1228)",
+    "owner": "The lead",
     "accept": "Play to the first screen drawn, and to the first press answered, each measured on CI and the first under 1 s for a world made ahead"
    },
    {
     "id": "OR-8672",
     "owner": "The lead: the nightly read each morning",
     "accept": "main's nightly green, or each spec still red named with its row and moved out of the gating jobs with why"
-   },
-   {
-    "id": "OR-10391",
-    "owner": "The lead",
-    "accept": "the glance in the barrow's rooms under 100 ms at the median on s0's life 13"
    }
   ],
   "platform": [
    {
     "id": "OR-10373",
-    "owner": "The lead, by a helper of 28 December (ledger-1228)",
+    "owner": "The lead (its digest clause is what is left)",
     "accept": "a command's result final before it is kept; test/journey-receipt green on the redrawn worlds"
    },
    {
     "id": "OR-10374",
-    "owner": "The lead, after OR-10373 and OR-10378",
+    "owner": "The lead",
     "accept": "a stale offer refused; the aim's stand supplied by the runtime"
    },
    {
