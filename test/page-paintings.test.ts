@@ -36,8 +36,8 @@ class Census {
   static twice(held: Map<string, string[]>): [string, string[]][] {
     return [...held].filter(([, ids]) => ids.length > 1);
   }
-  static async generated(seed: string, origin = 'kin') {
-    const w = await WorldAssembler.assemble(seed, NodeBundleSource.shared, { origin });
+  static async generated(seed: string, origin = 'kin', library?: string) {
+    const w = await WorldAssembler.assemble(seed, NodeBundleSource.shared, { origin, ...library ? { library } : {} });
     return PlaySession.start(w.path, seed, w.source);
   }
 }
@@ -67,7 +67,9 @@ describe('the people on a page', () => {
   // son in another town's shepherd's; Carth's Joby and Cuthbert, Low Water's Dov and Basset and Wrayford's Jennet
   // and Honoria were one painting each.
   it('are each in a painting no one else of their country is in', async () => {
-    const cov11 = await Census.generated('cov11'), held = Census.take(cov11);
+    // Both women's stories drawn, from a library that holds them (OR-10361: cov11's own rank draws no fever now).
+    const cov11 = await Census.generated('cov11', 'kin', 'test/fixtures/fever-and-drover/library.json');
+    const held = Census.take(cov11);
     expect(Census.twice(held)).toEqual([]);
     expect([...held.values()].flat().length).toBeGreaterThan(45);
     // The child's mother and the drover's wife are still painted, as women of their years: by the old masters, or

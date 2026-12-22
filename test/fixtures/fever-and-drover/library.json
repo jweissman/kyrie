@@ -1,0 +1,10 @@
+{
+  "about": "The adventures, the drover and the fever, so that a spec of the people of both stories has both drawn whatever the town's other goings-on rank (OR-10361).",
+  "scenarios": [
+    "../../../data/scenarios/brood-hollow.scenario.json",
+    "../../../data/scenarios/den.scenario.json",
+    "../../../data/scenarios/unquiet-tower.scenario.json",
+    "../../../data/scenarios/drover.scenario.json",
+    "../../../data/scenarios/fever.scenario.json"
+  ]
+}

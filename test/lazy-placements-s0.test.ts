@@ -10,7 +10,7 @@ import { Played } from './support/played';
 
 // s0 begun eagerly and lazily (PendingPlacements, lazy-provinces.md's proof on a world): the lazy life installs none of
 // the first country's placements its scenarios let wait (the factors, the players, the brood, the tower, the
-// disputation, the arcology, the howe, the keep, the fellowship and the walk, their words anchored by OR-1821, all two
+// arcology, the howe, the keep, the fellowship and the walk, their words anchored by OR-1821, all two
 // hexes or more from the first inn; the circus, the den and the drover, marked too, are near enough or imported, and
 // installed), each of them fit to wait (PendingPlacements.unfit: no one of theirs acting on goals that ask after the
 // company, no pressure, nothing said wherever the company is); two hundred hours in the first town are the same to the
@@ -40,8 +40,8 @@ describe('s0, its far placements held back', () => {
   it('installs none of them, is the same to the company meanwhile, and each is, taken up, what it would have been', async () => {
     const eager = await LazyS0.start(false), lazy = await LazyS0.start(true);
     const held = PendingPlacements.held(lazy.campaign).map(p => p.id);
-    expect(held).toEqual(['factors', 'players', 'broodhollow', 'unquiettower', 'disputation', 'arcology', 'boundhowe',
-      'silentlord', 'fellowship', 'walking', 'raidersWord1Teller1', 'raidersWord1Teller2']);
+    expect(held).toEqual(['factors', 'players', 'broodhollow', 'unquiettower', 'arcology', 'boundhowe', 'silentlord',
+      'fellowship', 'walking', 'raidersWord1Teller1', 'raidersWord1Teller2']);
     expect(lazy.campaign.installed.filter(id => LazyProof.pending(lazy.campaign).includes(id))).toEqual([]);
     for (const p of PendingPlacements.held(lazy.campaign)) {
       expect([p.id, PendingPlacements.unfit(eager.campaign, p.requests.map(r => r.id))]).toEqual([p.id, []]);

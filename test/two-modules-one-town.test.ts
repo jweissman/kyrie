@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
-import { DrawnWorld } from '../src/composition/drawn-world';
+import { WorldAssembler } from '../src/world/world-assembler';
+import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlayerView } from '../src/presentation/player-view';
 import { ModuleWriter } from 'kyr-lang';
@@ -37,8 +38,10 @@ class Offered {
 
 describe('two modules in one town', () => {
   it('offers neither\'s actions at the other\'s places', async () => {
-    const c = (await DrawnWorld.start('a1', { origin: 'wanderer',
-      party: [{ name: 'Wenna', raceId: 'human', classId: 'ranger' }] }, NodeBundleSource.shared)).campaign;
+    // The quarrel drawn from a library that holds it (OR-10361: a1's own rank draws the fever now).
+    const w = await WorldAssembler.assemble('a1', NodeBundleSource.shared, { library: 'test/fixtures/quarrel/library.json',
+      origin: 'wanderer', party: [{ name: 'Wenna', raceId: 'human', classId: 'ranger' }] });
+    const c = (await PlaySession.start(w.path, 'a1', w.source)).campaign;
     // Re-pinned on purpose: OR-8722's rename in the library's Common (Lowmouth is Riverview).
     const party = c.playerActor ?? 'party', town = c.module.entities.find(e => e.name === 'Riverview')!;
     const rooms = c.module.entities.filter(e => e.type === 'place' && e.space?.kind === 'room' && e.space.parent === town.id);
