@@ -22,7 +22,7 @@ import { Spoils } from './spoils'; import { CampaignTick } from './campaign-tick
 import { WatchLoop, type WatchHost } from './watch-loop'; import { Encounters, type Encounter } from './encounters';
 import { Interruption } from './interruption'; import { HostTransitions } from './host-transitions';
 import { Journey } from './journey'; import type { ItemCatalog } from '../item-catalog';
-import { ActionTime } from './action-time'; import { Engagement } from './engagement'; import { CommandResult } from './command-result'; import { CommandRefused } from './command-refused'; import { CommandLineage } from './command-lineage'; import { OwnInstallation } from './own-installation'; import { JoinOrder } from './join-order'; import { EventDelta } from './event-delta';
+import { ActionTime } from './action-time'; import { Engagement } from './engagement'; import { CommandResult } from './command-result'; import { CommandRecord } from './command-record'; import { CommandRefused } from './command-refused'; import { CommandLineage } from './command-lineage'; import { OwnInstallation } from './own-installation'; import { JoinOrder } from './join-order'; import { EventDelta } from './event-delta';
 
 export type { ModuleStatus, CampaignState, NpcDecision, CampaignSave, CampaignEvent } from './campaign-types'; import type { CampaignState, CampaignSave, CampaignEvent, Dated, Restored } from './campaign-types';
 import { Crossing, type ExecutionContext } from './crossing'; import { KeptShape } from '../kept/kept-shape';
@@ -32,7 +32,7 @@ export class Campaign implements WatchHost {
   // Its kinds of thing, the catalog's and its modules' own (see ItemCatalog), held by its creatures' store.
   get module(): Module { return this.compiled; } get catalog(): ItemCatalog { return this.creatures.catalog; }
   private current: Omit<CampaignState, 'party' | 'creatures'>;
-  private creatures: CreatureStore; private log: CampaignEvent[] = []; private encounter = 0;
+  private creatures: CreatureStore; private record = new CommandRecord(this); private encounter = 0;
   // A check made to come out so, for a test (see Checks.make; Journey.roll).
   forced?: 'pass' | 'fail'; private definition?: CampaignDefinition;
   // command: the command a session has open here, from resolved to committed (what came of it drawn, told, its step
@@ -55,7 +55,7 @@ export class Campaign implements WatchHost {
       this.vocabulary.install(saved.module.catalog); this.compiled = SavedDeclarations.read(saved.module);
       this.definition = SavedSchemas.read(saved);
       this.creatures = CreatureStore.fromKinds(saved.module.catalog, saved.creatures);
-      this.current = saved.state; this.log = saved.events; this.encounter = saved.encounter;
+      this.current = saved.state; this.record = new CommandRecord(this, saved.events); this.encounter = saved.encounter;
       this.observations = saved.observations;
       // A save from before demand grounding holds grounded actions; its schemas are in the definition.
       if (saved.actionFormat !== 'schemas' && this.definition?.schemas) {
@@ -111,7 +111,7 @@ export class Campaign implements WatchHost {
       { world: committed.share(current, compiled, world), store: creatures });
     Object.assign(copy, {
       compiled, definition: this.definition && arrays(this.definition), current, creatures,
-      log: structuredClone(this.log), encounter: this.encounter, observations: structuredClone(this.observations),
+      record: this.record.fork(copy), encounter: this.encounter, observations: structuredClone(this.observations),
       executing: false, held: OwnInstallation.hold(this.held.base), committed, grounding: new CampaignGrounding(),
       projection, grounds: this.grounds, vocabulary: this.vocabulary.fork(), joins: this.joins.fork() });
     return copy;
@@ -184,7 +184,7 @@ export class Campaign implements WatchHost {
     // Its schemas are its module's actions, written once (SavedSchemas: MT-27).
     const save: CampaignSave = { version: 1, actionFormat: 'schemas', module: (this.inputs ??= new SavedDeclarations())
       .of(this.module), ...SavedSchemas.of(this.definition, this.module), state: this.current,
-      creatures: live ? this.creatures.live as Creature[] : this.creatures.snapshot, events: this.log,
+      creatures: live ? this.creatures.live as Creature[] : this.creatures.snapshot, events: this.record.entries,
       encounter: this.encounter, observations: this.observations, ...JoinOrder.keptOf(this) };
     return live ? save : structuredClone(save);
   }
@@ -211,11 +211,11 @@ export class Campaign implements WatchHost {
   get partyIds(): readonly string[] { return this.current.partyIds; }
   get readWorld() { return KeptReading.memo.bind(KeptReading, this.world); }
   // The log, the action schemas and the company as it would fight, likewise without copies. Never change them.
-  get history() { return this.log; } get schemaList() { return this.definition?.schemas ?? []; }
+  get history() { return this.record.entries; } get schemaList() { return this.definition?.schemas ?? []; }
   // Play sees a province once its whole joins. Assembly and saves keep every reservation in installations.
   get installed(): string[] { return this.installations.filter(m => !m.head).map(m => m.id); }
   get fighters(): Fighter[] { return this.current.partyIds.map(id => CombatProjection.fighter(this.catalog, this.creatures.get(id), 'fighters')); }
-  get events() { return structuredClone(this.log); }
+  get events() { return structuredClone(this.history); }
   // The result of the command a session has open, until it closes: what comes after the act is kept by its hand.
   get result(): CommandResult | undefined { return this.opened; } private opened?: CommandResult;
   private open(result: CommandResult) { if (this.command) { this.opened = result; } return result.written(); }
@@ -270,7 +270,7 @@ export class Campaign implements WatchHost {
       try {
         battle = action.resolve?.name === 'combat' ? this.encounterBattle(id) : undefined;
         if (battle) { play(battle); }
-        const result = new CommandResult(this.log, this.complete(action, checkpoint, battle)); let met = 0;
+        const result = new CommandResult(this.record, this.complete(action, checkpoint, battle)); let met = 0;
         for (let a = Engagement.assault(this, result); a; a = Engagement.next(this, result, battle, ++met)) {
           const was = this.creatures.held(); play(battle = Engagement.battle(this, a, result, battle));
           result.fought(Engagement.after(this, result, this.complete(a, { ...this.checkpoint(), was }, battle), a)); }
@@ -284,7 +284,7 @@ export class Campaign implements WatchHost {
       try {
         battle = action.resolve?.name === 'combat' ? this.encounterBattle(id) : undefined;
         if (battle) { await play(battle); }
-        const result = new CommandResult(this.log, this.complete(action, checkpoint, battle)); let met = 0;
+        const result = new CommandResult(this.record, this.complete(action, checkpoint, battle)); let met = 0;
         for (let a = Engagement.assault(this, result); a; a = Engagement.next(this, result, battle, ++met)) {
           const was = this.creatures.held(); await play(battle = Engagement.battle(this, a, result, battle));
           result.fought(Engagement.after(this, result, this.complete(a, { ...this.checkpoint(), was }, battle), a)); }
@@ -303,7 +303,7 @@ export class Campaign implements WatchHost {
     return { creatures: this.creatures.with(this.catalog, []), world: this.world, compiled: this.compiled,
       current: Membership.kept({ ...this.current, world: undefined }), definition: this.definition,
       vocabulary: this.vocabulary.fork(), observations: structuredClone(this.observations),
-      events: this.log.length, encounter: this.encounter, was: undefined as CreatureStore | undefined };
+      events: this.record.entries.length, encounter: this.encounter, was: undefined as CreatureStore | undefined };
   }
   // The last command undone, with all that came of it: a session whose command failed after the campaign had carried
   // it out (drawing the country beyond) keeps nothing of it (Mission 15's independent audit, F3).
@@ -321,7 +321,7 @@ export class Campaign implements WatchHost {
     this.vocabulary = checkpoint.vocabulary;
     this.compiled = checkpoint.compiled; this.definition = checkpoint.definition;
     this.creatures = checkpoint.creatures; this.current = { ...checkpoint.current, world: this.current.world };
-    this.observations = checkpoint.observations; this.log.length = checkpoint.events;
+    this.observations = checkpoint.observations; this.record.back(checkpoint.events);
     this.encounter = checkpoint.encounter; this.commit(checkpoint.world);
   }
   // checkpoint.was: the creatures as the part began (CreatureDelta), where not as the command began: a fight that falls
@@ -369,7 +369,7 @@ export class Campaign implements WatchHost {
     const resolution = causal ? CommandResolutions.receipt(action,
       { creatures: checkpoint.creatures.live, world: checkpoint.world, elapsed: checkpoint.current.elapsed },
       { creatures: this.creatures.live, world: this.world, elapsed: this.current.elapsed },
-      { events: combat, success, sequence: this.log.length }) : undefined;
+      { events: combat, success, sequence: this.record.entries.length }) : undefined;
     const seen = Perceptions.settle(this, { before, after, happenings });
     // What the rules did in answer to what was learned (CampaignTick.answer): someone sent home, a milestone (OR-8577).
     const answered = seen.answered ? this.resolutions(combat, false) : [];
@@ -415,9 +415,11 @@ export class Campaign implements WatchHost {
     return safe;
   }
   private randomSeed(action: Operator, domain: string): string {
-    return RandomStreams.command(this.current.seed, domain, { installations: this.definition?.installations,
-      operator: this.operator.bind(this), history: this.log }, action);
+    const key = RandomStreams.action(this.installations, action);
+    return RandomStreams.command(this.current.seed, domain, key, this.record.ledger);
   }
+  // What an act's draws are keyed by, if it is one of the world as it stands (CommandRecord).
+  actKey(id: string) { const op = this.operator(id); return op && RandomStreams.action(this.installations, op); }
   private field(action: Operator): CombatEvent[] {
     return FieldResolver.resolve(action, { module: this.module, creatures: this.creatures, world: this.world,
       actors: this.live, seed: this.randomSeed(action, 'field'), forced: this.forced });
@@ -429,7 +431,7 @@ export class Campaign implements WatchHost {
   // canonless: of a setting of its own, without the canon (CanonInstall.dated), whose people none of the canon's
   // likenesses are of (Sittings.painted).
   commitWorld(world: World) { this.commit(world); } get canonless(): boolean { return !!this.current.canonless; }
-  amend(event: CampaignEvent) { this.log[this.log.length - 1] = EventDelta.copied(event); }
+  amend(event: CampaignEvent) { this.history[this.history.length - 1] = EventDelta.copied(event); }
   advanceWatch(combat: CombatEvent[], asleep = false) { return Installed.within(this.installation, () => {
       const elapsed = ++this.current.elapsed;
       const scene = { world: this.world, actors: this.live, player: this.playerActor, asleep, seed: this.current.seed };

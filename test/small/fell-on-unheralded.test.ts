@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { Engagement, type EngagementHost } from '../../src/campaign/engagement';
+import { CommandRecord } from '../../src/campaign/command-record';
 import { CommandResult } from '../../src/campaign/command-result';
 import type { CampaignEvent } from '../../src/campaign/campaign-types';
 
@@ -17,6 +18,7 @@ const yard = `
     Comes "Rook comes at you across the cobbles.". }
   Company party "You" of 1 at yard.
   Goal false.`;
+const record = () => new CommandRecord({ actKey: id => id });
 const comes = 'Rook comes at you across the cobbles.';
 describe('a band the company fell on', () => {
   it('is not told to come at it, whatever its words name it', async () => {
@@ -30,11 +32,11 @@ describe('a band the company fell on', () => {
     // The company's own attack, its warning run out in the same command: the onslaught is no line of it.
     const attack = { action: 'attack(party,t__sentry,t__yard)', result: 'success', combat: [{ type: 'end' }],
       perceptions: [said, { id: 'yard_1', text: 'The yard is swept.', kind: 'observation' }] } as unknown as CampaignEvent;
-    const result = new CommandResult([], attack);
+    const result = new CommandResult(record(), attack);
     Engagement.assault(c as unknown as EngagementHost, result);
     expect(result.kept!.perceptions!.map(p => p.text)).toEqual(['The yard is swept.']);
     // Fallen on by the band, the company is told it came.
-    const assailed = { ...attack, action: 'wait(party,t__yard)' } as CampaignEvent, fallen = new CommandResult([], assailed);
+    const assailed = { ...attack, action: 'wait(party,t__yard)' } as CampaignEvent, fallen = new CommandResult(record(), assailed);
     Engagement.assault(c as unknown as EngagementHost, fallen);
     expect(fallen.kept!.perceptions!.map(p => p.text)).toContain(comes);
   });
