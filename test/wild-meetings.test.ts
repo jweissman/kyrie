@@ -206,8 +206,9 @@ describe('somebody living at a mill', () => {
   it('is come to, asked, and helped: the toll-dish', () => Wild.helped('dish', ['the mill on the'], 'the mill'), 30000);
 });
 
-// The third, on a fen, and a fourth for a kind of place the library had not had, each written by an author from the guide.
+// The third, on a fen, and a fourth for a kind of place the library had not had.
 describe('somebody living at a turf-hut, or keeping a pinfold', () => {
-  it('is come to, asked, and answered: the man in the peat', () => Wild.helped('peat', ['the turf-hut on'], 'cutting turf'), 30000);
+  it('is come to, asked, and answered: the man in the peat',
+    () => Wild.helped('peat', ['the turf-hut on'], 'cutting turf'), 30000);
   it('is come to, asked, and helped: the heifer', () => Wild.helped('heifer', ['the pinfold on'], 'the pinfold'), 30000);
 });
