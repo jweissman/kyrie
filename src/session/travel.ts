@@ -199,17 +199,12 @@ export class Travel {
   }
   // Whether the company saw something here it had not seen before: a drover's cattle at a ford stopped one journey four
   // times, the last after the cattle had gone.
-  // The event is the campaign's copy of its own record, never the record itself, so it is told from the others by
-  // when it was and what it did: compared as the same object, every perception had been seen already, in the leg's
-  // own record, and nothing staged ever stopped a journey (found by the wild's meetings: OWN-27).
-  // Seen in another event of the log: counted as the log grows (SeenPerceptions), less the leg's own (OR-1361: every
-  // event of the log had been read again on every leg).
+  // Seen in another event of the log: counted as the log grows (SeenPerceptions), the leg's own among them (OR-1361:
+  // every event of the log had been read again on every leg; OWN-27: its own counted as another's, nothing staged ever
+  // stopped a journey).
   private static fresh(campaign: Campaign, event: CampaignEvent): boolean {
-    const own = campaign.history.findLastIndex(e => e.action === event.action && e.elapsed === event.elapsed);
-    const mine = new Set((campaign.history[own]?.perceptions ?? []).map(p => p.id));
     const seen = SeenPerceptions.of(campaign);
-    return (event.perceptions ?? [])
-      .some(p => p.kind !== 'discovery' && (seen.get(p.id) ?? 0) - Number(mine.has(p.id)) < 1);
+    return (event.perceptions ?? []).some(p => p.kind !== 'discovery' && (seen.get(p.id) ?? 0) < 2);
   }
   // Whether something said is said by one who goes with the company: an Event near them.
   private static aside(campaign: Campaign, id: string): boolean {
