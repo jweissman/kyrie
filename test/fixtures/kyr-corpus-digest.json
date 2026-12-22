@@ -82,12 +82,12 @@
    "made": "3ni50k060es88"
   },
   "data/adventures/book-of-faces/hill.kyr": {
-   "text": "25uugiwwl2v99",
-   "made": "1syt614r8xvym"
+   "text": "vsikqv1j64ru",
+   "made": "3diyq9qh0y554"
   },
   "data/adventures/book-of-faces/local.kyr": {
-   "text": "2ydrd7vka5pts",
-   "made": "orh8vfmjqcmd"
+   "text": "1fjkhvcsdrca3",
+   "made": "2xdv8u6slhqh"
   },
   "data/adventures/book-of-faces/mage.kyr": {
    "text": "2l8yr6621kw3b",
@@ -1906,8 +1906,8 @@
    "made": "2hmm3dpio6qo6"
   },
   "data/adventures/quittance/q_wake.kyr": {
-   "text": "2mrtqyzln12b4",
-   "made": "wid9no8fn2re"
+   "text": "2syvb8g6ypa23",
+   "made": "361h5uj5fstx6"
   },
   "data/adventures/quittance/slate.kyr": {
    "text": "n8weluhq1ale",
@@ -2006,8 +2006,8 @@
    "made": "1vrb8by2h6p3o"
   },
   "data/adventures/quittance/specs/wake.kyr": {
-   "text": "1ojatqqfolldm",
-   "made": "1bmon4et9q37o"
+   "text": "1zh3gdcspmrhv",
+   "made": "2963jt978f2yz"
   },
   "data/adventures/raingourd/company.kyr": {
    "text": "2ccyhw2lkq9as",
@@ -3907,7 +3907,7 @@
   },
   "data/origins/debt/origin.kyr": {
    "text": "1ejxi03cg3e6v",
-   "made": "refused 2042l604xqsf8"
+   "made": "refused 3robqi8bcp2go"
   },
   "data/origins/drove/origin.kyr": {
    "text": "9eh2zfzo8vhm",
@@ -3923,15 +3923,15 @@
   },
   "data/origins/lost/origin.kyr": {
    "text": "34ypd4khcvt2h",
-   "made": "refused qp1ftw98hdee"
+   "made": "refused 2cqe5oritglrq"
   },
   "data/origins/map/origin.kyr": {
    "text": "1mdddjnfzgx3b",
-   "made": "refused 31ny0g7pbvms"
+   "made": "refused 1uxqdczhc65wj"
   },
   "data/origins/order/origin.kyr": {
    "text": "2um6vqw062xvw",
-   "made": "refused z6d3k9o8zd09"
+   "made": "refused 31ckgism411kl"
   },
   "data/origins/pans/origin.kyr": {
    "text": "2pkyctqgmdodt",
@@ -3939,7 +3939,7 @@
   },
   "data/origins/wanderer/origin.kyr": {
    "text": "14rfc34qxmvvt",
-   "made": "refused 21jk42bjyhz77"
+   "made": "refused poyski0gpfp0"
   },
   "data/origins/weir/origin.kyr": {
    "text": "2pvp3ojd6nyiv",
@@ -4122,16 +4122,16 @@
    "made": "52igjszxwu4u"
   },
   "data/situations/cats-bell/situation.kyr": {
-   "text": "1icz5t9hx4z17",
-   "made": "26tir5wr25cr2"
+   "text": "175zncsthgz2r",
+   "made": "1uknf8osm0tq7"
   },
   "data/situations/caught-below/situation.kyr": {
    "text": "2fnqkm96sovyv",
    "made": "2mo87q70jpu6b"
   },
   "data/situations/crossed-lines/situation.kyr": {
-   "text": "39rr5ibknvwg8",
-   "made": "2k8bspmk7z1l7"
+   "text": "jss9js6lx34v",
+   "made": "zo4uam9r6nx3"
   },
   "data/situations/debt-due/situation.kyr": {
    "text": "2xnwzu3dd1fdu",
@@ -4158,8 +4158,16 @@
    "made": "3vhtw43ljjaye"
   },
   "data/situations/lent-lamp/situation.kyr": {
-   "text": "3o768s7rs6xvt",
-   "made": "usm8zp643to8"
+   "text": "2m05n8nh7uwbp",
+   "made": "22x7e5e6a8ysx"
+  },
+  "data/situations/peat-man/situation.kyr": {
+   "text": "31y2vlsckyerp",
+   "made": "2lq8mvg2bhsts"
+  },
+  "data/situations/pound-heifer/situation.kyr": {
+   "text": "3astvy9505sfk",
+   "made": "14q1j344kq72w"
   },
   "data/situations/ravine/situation.kyr": {
    "text": "tzf37uiyonp7",
@@ -4214,8 +4222,8 @@
    "made": "4q5gorlyb6b0"
   },
   "data/situations/toll-dish/situation.kyr": {
-   "text": "33bx6mdhvnstb",
-   "made": "wu1w6cuhhdvq"
+   "text": "q05msz49yx0s",
+   "made": "1zsx432zthuqd"
   },
   "data/situations/toll/situation.kyr": {
    "text": "qkpie08o2d2t",
@@ -4238,8 +4246,8 @@
    "made": "187s4uvbi1kwp"
   },
   "data/situations/walk/gathering.kyr": {
-   "text": "2hhbp2zt6sfoy",
-   "made": "fbccn32emkmh"
+   "text": "dyp72qq7e54e",
+   "made": "2khclceib20ll"
   },
   "data/situations/walk/people.kyr": {
    "text": "12zasw6tlpgg0",
@@ -4250,8 +4258,8 @@
    "made": "85ye8wvgj309"
   },
   "data/situations/walk/towns.kyr": {
-   "text": "1wg43y49wfxol",
-   "made": "fk32a628v99t"
+   "text": "2de3z42fz28sp",
+   "made": "3qgmne3mtii5t"
   },
   "data/situations/walk/walk.kyr": {
    "text": "3gz50qbqr4sm2",

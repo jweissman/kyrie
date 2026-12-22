@@ -229,8 +229,7 @@ Module quittance "Quittance" {
     Result "You watch for twenty minutes. The Admiral takes condolences like a bill of lading: signed, and stowed. Miss Harbottle takes them with her hands in her lap, palms up, and is touched by none of them. The one has a house. The other has a trunk, a hundred yards behind her eyes.".
     Otherwise "You watch for twenty minutes. Two women in black accept sympathy and sherry. You could not swear to a thing.".
   }
-  Inference wk_meant from wk_tea, wk_trunk and wk_hands "Put the tea, the trunk and the hands together"
-    says "The tea nobody drank, the trunk nobody unpacked, and the hands: they say the same thing, and it is not what the sherry says. He meant the lodger.".
+  Inference wk_meant from wk_tea, wk_trunk and wk_hands "Put the tea, the trunk and the hands together" says "The tea nobody drank, the trunk nobody unpacked, and the hands: they say the same thing, and it is not what the sherry says. He meant the lodger.".
   Action wk_argue_lodger(actor: group, site: place) "Put it to Mr Fettiplace that Mr Teague meant the lodger, and why" with wk_fettiplace {
     Requires knows(actor, wk_meant) and not wk_closed(actor) and not wk_argued(actor).
     Time 15 minutes.
