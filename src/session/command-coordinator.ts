@@ -28,7 +28,10 @@ export type Movement = 'local' | 'kept' | { leg: string };
 // and how it is carried (Movement). quiet: a client that tells nothing of it (an automated player, a replay, a spec):
 // nothing is perceived before it, and it has no telling. unsealed: one that reads its frame, if at all, before its next
 // command (see CommandProjection): nothing is worked out for it unasked.
-export interface Given { key: string; act?: string; movement?: Movement; quiet?: true; unsealed?: true }
+// at: the revision of the game the row was offered at (PlaySession.revision, Frame.revision), where the client says it:
+// an offer of a frame the game has moved on from is refused (StaleOffer), though the act be still a legal
+// one (OR-10374).
+export interface Given { key: string; act?: string; at?: number; movement?: Movement; quiet?: true; unsealed?: true }
 // digest: what the game was after it (see Digest).
 export interface TranscriptStep { command: string; combat?: Command[]; digest?: string }
 // A command done: what it meant (the event), its receipt, its step in the transcript, and the projection after it,

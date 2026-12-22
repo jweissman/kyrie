@@ -114,9 +114,10 @@ export class EngineHost {
       case 'resume': return this.resume(request.saved, { world: request.world, apart: request.apart });
       // A grave move of a fight chosen once (OR-2802), within the battle's turn: armed, and the frame told again.
       case 'perform': return this.turn && EngineAside.arms(this.session!, request.command) ? this.frame()
-        : this.command(() => this.repeats.pressed(request) ?? this.whole(request.command));
+        : this.command(() => this.repeats.stale(request) ?? this.repeats.pressed(request)
+          ?? this.whole(request.command));
       case 'fight': this.pressing = !!request.through; this.fight(request.choice); return null;
-      case 'travel': return this.command(() => this.travel(request.destination));
+      case 'travel': return this.command(() => this.repeats.stale(request) ?? this.travel(request.destination));
       case 'plan': this.sought = request.destination; this.ahead();
         return Itineraries.plan(this.session!.campaign, request.destination)?.legs.map(l => l.to) ?? null;
       // A journey given up: it is no longer held, nor shown.

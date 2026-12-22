@@ -2149,6 +2149,7 @@
     "test/small/spoken-deed.test.ts": 644,
     "test/small/srd-condition-manifest.test.ts": 442,
     "test/small/stagings.test.ts": 3264,
+    "test/small/stale-offer.test.ts": 640,
     "test/small/stand-witness.test.ts": 2590,
     "test/small/standing-words.test.ts": 850,
     "test/small/start-crossings.test.ts": 265,

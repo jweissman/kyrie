@@ -16,8 +16,9 @@ import type { Question } from './talk-question';
 // first, for every client alike, and the question asked of it (OR-8587: worked out only where a step draws them).
 export class QuestionAsked {
   static settle(session: PlaySession, frame: Told): Question { return this.drawn(session, frame).question; }
-  // The frame with the views its step draws laid on its screen, and the question asked of it.
-  static drawn<F extends Told>(session: PlaySession, told: F): F & { question: Question } {
+  // The frame with the views its step draws laid on its screen, the question asked of it, and the revision of the game
+  // its rows are offered at, which a client sends back with the one chosen (Given.at).
+  static drawn<F extends Told>(session: PlaySession, told: F): F & { question: Question; revision: number } {
     const screen = ScreenViews.drawn(session.campaign, told.screen, ScreenViews.drawing(session.focus));
     const frame: F = screen === told.screen ? told : { ...told, screen }, asked: Told = frame;
     const c = session.conversation, untold = c?.untold;
@@ -36,7 +37,7 @@ export class QuestionAsked {
     session.owe(frame.leaf.exchange);
     const question = MenuTree.question(frame, session.focus, session.conversation, session.campaign);
     session.questioned({ screen: frame.screen, glance: frame.leaf.glance, question });
-    return { ...frame, question };
+    return { ...frame, question, revision: session.revision };
   }
   // A line with words (the company's own, where nothing was said by it, is none).
   private static said(l: TalkLine): boolean { return l.kind !== 'you' || !!l.text; }

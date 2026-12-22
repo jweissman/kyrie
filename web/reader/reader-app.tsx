@@ -352,7 +352,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   private async arm(command: string) {
     if (this.arming) { return; }
     this.arming = true;
-    try { this.setState({ frame: await this.engine.request<Frame>({ kind: 'perform', command }) }); }
+    try { this.setState({ frame: await this.engine.request<Frame>(MenuModel.request(command, undefined, this.state.frame?.revision)) }); }
     catch (error) { this.failed(error); } finally { this.arming = false; }
   }
   // Attention turned to a thing, or back from it to the place.
@@ -407,7 +407,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   private async perform(choice: Choice, said: string, hand?: { again: boolean }, toward?: string) {
     performance.mark('page:perform');
     // What the row asks of the engine (MenuModel.request): a journey set out on, or anything else.
-    const frame = this.state.frame!, travel = MenuModel.travel(choice, frame), asked = MenuModel.request(choice.command!, hand);
+    const frame = this.state.frame!, travel = MenuModel.travel(choice, frame), asked = MenuModel.request(choice.command!, hand, frame.revision);
     const going = asked.kind === 'travel';
     // A command of the focus (the talk's page, its wares, turning to someone) is not said: nothing is said by it.
     const focus = Focusing.is(choice.command!);

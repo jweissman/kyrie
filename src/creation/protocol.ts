@@ -179,6 +179,8 @@ export interface Frame {
   // out by the engine for every client (MenuTree.question); the resting scene's menu, its marks, its ways and the
   // books with it, whatever the focus (OR-2803: the frame's one question, no menu of its own).
   question?: Question;
+  // The revision of the game its rows are offered at (PlaySession.revision), sent back with the one chosen (at).
+  revision?: number;
   combat?: CombatScreen;
   // How a fight began, as it was seen: the moment that started it.
   opening: string[];
@@ -252,7 +254,9 @@ export type Request =
   // words had been kept as the story: the architecture review's H2).
   // hand: pressed by a player's hand, so refused when it repeats the act just answered, back to back, unless again: a
   // repeat meant, sent by the hold the frame asks for it (Frame.repeat, OR-2226).
-  | { kind: 'perform'; command: string; hand?: boolean; again?: boolean }
+  // at: the revision of the frame it was chosen in (Frame.revision): one the game has moved on from is not done, and is
+  // answered with the frame as it is now (OR-10374).
+  | { kind: 'perform'; command: string; at?: number; hand?: boolean; again?: boolean }
   // What the hand or the keys attend to among the rows offered (OR-8430): told to the session's attention, which every
   // client draws; answered with it as it stands. offered: the rows on the screen, by their ids.
   | { kind: 'attention'; event: import('../presentation/attention').AttentionEvent
@@ -261,7 +265,7 @@ export type Request =
   | { kind: 'fight'; choice?: string; through?: boolean }
   // Travel along known ways to a place the company knows (see Travel): leg after leg, until it arrives or something
   // wants a decision.
-  | { kind: 'travel'; destination: string }
+  | { kind: 'travel'; destination: string; at?: number }
   // The stops a journey set out for now would go by (see Itineraries.plan), as Travel goes them: what the map lays for
   // a hex chosen, which no itinerary of the screen's is for (none, where no way there is known).
   | { kind: 'plan'; destination: string }

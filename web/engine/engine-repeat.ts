@@ -16,6 +16,11 @@ export class EngineRepeat {
     const frame = this.settled();
     return Promise.resolve(frame.repeat ? { ...frame, repeat: { ...frame.repeat, refused: true } } : frame);
   }
+  // The frame as it is now, in place of an offer the game has moved on from since the frame it was chosen in
+  // (PlaySession.stale, OR-10374): nothing is done, though the act be still a legal one; nothing, where it is now's.
+  stale(r: { at?: number }): Promise<Frame> | undefined {
+    return this.session()?.stale(r.at) ? Promise.resolve(this.settled()) : undefined;
+  }
   // What a frame says of the act just done: held to be done again, where it is offered again.
   hint(frame: Frame) {
     const command = this.session()?.repeats.again(c => EngineRepeat.offers(frame.question?.resting?.choices ?? [], c));

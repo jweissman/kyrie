@@ -1617,8 +1617,9 @@ Feature: Architecture and layers
       compared, an objective followed, led by, kept through a resume and gone once met (test/small/boundary-allotment).
       Of the 29 EventDelta.of calls none has a Commanded.delta to hand: 6 are told of one command (narrator 4, glance,
       action-feedback) through CommandTelling, which the coordinator makes without it (after OR-10373); the rest read
-      the record's entries, or run before the Commanded is made. Left: the offer's revision and a stale offer refused;
-      the process views; Commanded as the finalized result; the helpers of offers and time (the 82); a Tiny world
+      the record's entries, or run before the Commanded is made. An offer is
+      submitted with its frame's revision, and one the game has moved on from is refused, on the page as in a Tiny
+      world (PlaySession.revision, StaleOffer; test/small/stale-offer). Left: the process views; Commanded as the finalized result; the helpers of offers and time (the 82); a Tiny world
       importing the contract alone)
     Note: The count reads imports of src/campaign alone: a runtime file moved to src's root would lower it with nothing
       uncoupled, so a fall is claimed only with what it took off (reviewed 28 December).

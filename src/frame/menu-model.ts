@@ -241,10 +241,11 @@ export class MenuModel {
   }
   // What a row's command asks of the engine, for every client that plays the rows (the page, the health walk: OR-7100):
   // a journey (travel:place) set out on leg by leg, a journey given up, else the act performed. hand: see Request.
-  static request(command: string, hand?: { again: boolean }): Request {
-    const journey = ChoiceIds.journey(command);
-    return journey ? { kind: 'travel', destination: journey } : command === this.unbind ? { kind: 'unbind' }
-      : { kind: 'perform', command, ...hand ? { hand: true, ...hand.again ? { again: true } : {} } : {} };
+  // at: the revision of the frame the row was chosen in (Frame.revision), where the client has it.
+  static request(command: string, hand?: { again: boolean }, at?: number): Request {
+    const journey = ChoiceIds.journey(command), of = at === undefined ? {} : { at };
+    return journey ? { kind: 'travel', destination: journey, ...of } : command === this.unbind ? { kind: 'unbind' }
+      : { kind: 'perform', command, ...of, ...hand ? { hand: true, ...hand.again ? { again: true } : {} } : {} };
   }
   // An aim held and none followed, offered to be followed as any act is (the glance leads with it: Glance.held).
   static following(frame: Told): Choice[] {

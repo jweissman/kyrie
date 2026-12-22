@@ -29,6 +29,7 @@ import type { Owed } from '../presentation/speech-turns';
 import type { TalkLine } from '../frame/talk-lines';
 import { Pursuit } from './pursuit';
 import { CommandCoordinator, type Given, type Commanded, type Hands, type TranscriptStep } from './command-coordinator';
+import { StaleOffer } from './stale-offer';
 import { CommandCarrier, type Carrying, type CombatController, type Known } from './command-carrier';
 
 export type { TranscriptStep } from './command-coordinator';
@@ -209,6 +210,12 @@ export class PlaySession {
       complete: this.complete };
   }
   get acting(): boolean { return this.busy; }
+  // Where the game stands, by what has been done in it: one more for every command kept, an act or the session's own
+  // (the focus, an aim followed), and the same in a game taken up again; never for what the world held back taken up
+  // between frames (take-up:), which no one did and which leaves what was offered offered.
+  get revision(): number { return this.steps.filter(s => !PlaySession.taking(s.command)).length; }
+  // Whether an offer made at a revision is one the game has moved on from (Given.at); none said, it is taken as now's.
+  stale(at: number | undefined): boolean { return at !== undefined && at !== this.revision; }
   extend(expander: Expander): this { this.expander = expander; return this; }
   drawnFor(drawn: Drawn): this { this.drawn = structuredClone(drawn); return this; }
   // live: to be written out at once, so not copied (see Campaign.save).
@@ -259,6 +266,7 @@ export class PlaySession {
   // client acts: a row of the scene, a journey's leg, a journey set out on from the map, an aim followed, the focus.
   // What was perceived before it is read before anything of it is done (what the world held taken up included).
   async command(given: Given, controller = PlaySession.auto): Promise<Commanded> {
+    if (this.stale(given.at)) { throw new StaleOffer(given.at!, this.revision); }
     const leg = typeof given.movement === 'object';
     const before = given.quiet || this.busy ? undefined : { seen: PlayerView.seen(this.campaign, leg), leg };
     const result = await CommandCarrier.carried(this.carrying, given, controller);
