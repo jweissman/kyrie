@@ -4,7 +4,8 @@ import type { MonoDriver } from '../test/support/mono-driver';
 import { SheetWalks, type SheetRun } from './contact-sheet-walks';
 
 // A lake in a generated country and somebody living by it (OR-10375): out from the first town across country to the
-// lake's shore, the fishing-hut on it, its fisher asked, and the map with the hut on it.
+// lake's shore, the fishing-hut on it, and its fisher asked (the hut's mark on the map is
+// test/wild-meetings').
 //   bun scripts/contact-sheets.ts --walks lake --sizes 1280x800,390x844
 export class SheetLake {
   // A country whose lake lies three stretches from its first town, its hut's fisher with the lamp: this one is only
@@ -37,9 +38,6 @@ export class SheetLake {
     await cam.step('lakeside', 'The lakeside', () => SheetLake.to(d, SheetLake.ways[2]!));
     await cam.step('hut', 'The fishing-hut, the ring over its door', () => SheetLake.to(d, SheetLake.ways[3]!));
     await cam.step('fisher', 'Its fisher, talked to', () => d.pick(c => /^Talk to /.test(c.label), 'the fisher'));
-    // Out of the talk by its own way, not Escape, which opens the game's page once the talk is left.
-    await d.back().catch(() => undefined);
-    await cam.step('map', 'The map, the hut on it', () => d.key('m'));
     await page.close();
   }
 }
