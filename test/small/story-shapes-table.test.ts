@@ -6,11 +6,12 @@ import { WhyProcess } from '../../src/cli/why-process';
 // A prototype of the owner's move (a) (28 December; doc/architecture/mission-22/beta/story-shapes-findings.md): a
 // light scene of Fair Weather (Constance Ferrar's, constance.kyr, which reads three facts of its siblings) made a
 // scenario table's row: a library situation whose people and places are roles (kin, landing, shore), whose shared
-// facts are relations its host binds (due: the kin is come; returned: the water has given back its dead), whose words
+// facts are conditions its host binds (due: the kin is come; returned: the water has given back its dead), whose words
 // are drawn by terrain from its tables or given, and whose state is its situation's phases. Rolled twice in one world
 // with different bindings: a merchant's daughter at a quay on the marsh, and a carter at a ford in the hills. The
 // second is a beat after the first (move (b)'s chaining, as the language allows it today): the first's eased role
-// bound to the host's relation, and a rule of the host's own opening the second's due on it.
+// bound to the host's relation, and the second's due to a condition that reads it (OR-10450: a rule of the host's
+// own had asserted it).
 const base = AssemblyChain.library('kin-come');
 const world = `Place quay "the quay" is room at 0, 0 outdoors.
   Place slip "the Slip" is room at 1, 0 outdoors.
@@ -23,19 +24,17 @@ const world = `Place quay "the quay" is room at 0, 0 outdoors.
   Person constance "Constance Ferrar" at elsewhere { Role "a merchant's daughter". Peaceable. }
   Person hobb "Ezra Hobb" at elsewhere { Role "a carter". Peaceable. }
   Company party "You" of 1 at quay.
-  Relation packetIn(group). Relation drownedIn(place). Relation walkedDown(group). Relation spate(place).
-  Relation buried(group). Relation mourned(group).
+  Relation packetIn(group). Relation drownedIn(place). Relation spate(place).
+  Relation buried(group).
   Action watch_channel "Watch the channel for the packet" at quay { Requires not packetIn(constance). On success { Assert packetIn(constance). } Result "A sail shows at the mouth of the channel.". }
   Action third_ebb "Wait for the third ebb" at slip { Requires not drownedIn(slip). On success { Assert drownedIn(slip). } Result "The tide goes out a long way.". }
-  Rule carter_comes when buried(constance) and not walkedDown(hobb) { Assert walkedDown(hobb). }
   Action spate_falls "Wait for the river to fall" at reeds { Requires not spate(reeds). On success { Assert spate(reeds). } Result "The brown water drops a foot by noon.". }
   Stage ferrar "Constance comes for her brother" of kin-come at quay {
-    kin bound to constance. shore bound to slip. due bound to packetIn. returned bound to drownedIn.
+    kin bound to constance. shore bound to slip. due bound to packetIn(constance). returned bound to drownedIn(slip).
     eased bound to buried.
   }
   Stage hobbs "the carter comes for his son" of kin-come at ford {
-    kin bound to hobb. shore bound to reeds. due bound to walkedDown. returned bound to spate.
-    eased bound to mourned.
+    kin bound to hobb. shore bound to reeds. due bound to buried(constance). returned bound to spate(reeds).
     Given terrain "hills".
     Given drowned "Wat Hobb, the carter's son".
   }`;
@@ -70,7 +69,7 @@ describe('a light scene as a scenario table\'s row', () => {
     expect(phase('ferrar')).toBe('turned');
     await t.play('To the quay', 'Talk to Constance Ferrar', 'Tell Constance Ferrar where');
     expect([phase('ferrar'), phase('hobbs')]).toEqual(['done', 'before']);
-    expect([t.journey.holds('t__buried', 't__constance'), t.journey.holds('t__walkedDown', 't__hobb')])
+    expect([t.journey.holds('t__buried', 't__constance'), t.journey.holds('thobbs__come', 't__hobb')])
       .toEqual([true, true]);
     expect(t.journey.at('t__constance')).toBe('t__slip');
     // The second roll, at the ford, by its own bindings.

@@ -3,20 +3,20 @@ Module kincome "Come for the drowned" {
   Place landing "the landing" is room.
   Place shore "the shore" is room.
   Entity kin: group "the kin".
-  Relation due(group). Relation returned(place). Relation eased(group).
+  Query due() means true. Query returned() means true. Relation eased(group).
   Relation come(group). Relation found(group). Relation mourned(group).
   Entity drowned: fact "the drowned".
   Entity arrival: fact "Someone comes to the landing.".
   Entity errand: fact "'I have come for my dead,' they say.".
   Entity errand_known: fact "{kin} has come for {drowned}, whom the water took.".
-  Rule arrive when due(kin) and not come(kin) { Assert come(kin). Assert at(kin, landing). }
+  Rule arrive when due() and not come(kin) { Assert come(kin). Assert at(kin, landing). }
   Observe arrived at landing as sign when come(kin) and not found(kin) "{arrival}".
   Topic ask_kin with kin "Ask {kin} who they have come for" when come(kin) once {
     Says "{errand}".
     On discuss { Assert knows(actor, errand_known). }
   }
   Action find_dead "Look among the drowned for {drowned}" at shore {
-    Requires knows(actor, errand_known) and returned(shore) and not found(kin).
+    Requires knows(actor, errand_known) and returned() and not found(kin).
     Time 2.
     On success { Assert found(kin). }
     Result "You go along the wrack line with a lantern. They are only men, very tired, a long way from home. The seventh is {drowned}.".
