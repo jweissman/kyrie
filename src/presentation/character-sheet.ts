@@ -24,6 +24,7 @@ import { QualityWords } from './quality-words';
 import { SettingPort } from '../ports/setting-port';
 import { Persona } from '../ports/persona';
 import { PersonaStory } from './persona-story';
+import { CampaignReading } from './campaign-reading';
 import { CompanySenses } from './company-senses';
 import { BattleLines, type BattleLine } from './battle-line';
 import { DoesRows, type DoesRow, type SpellSlots } from './does-rows';
@@ -127,17 +128,14 @@ export class CharacterSheets {
     return { sheet: persona ? { ...sheet, persona } : sheet, ...development ? { development } : {} };
   }
   // A member's persona as the world holds it (the company's own knowledge of itself: CompanySenses), told as their
-  // story (PersonaStory), never its figures: doc/design/character-page-2026-12-11.md (archived:
-  // docs-prune-2026-12-28); none where the world holds none of it. The words that grade a quality's faculty
+  // story (PersonaStory), never its figures: doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28).
+  // None where the world holds none of it. The words that grade a quality's faculty
   // (QualityWords.faculty: intellect, might) are left to the quality's own word, which the sheet says from the score
   // the rules read (the cold rounds' "INTELLIGENCE dense" beside "Mental incisive": OR-7999).
   static persona(campaign: CampaignView, ref: string, c: Creature): string | undefined {
     const held = CompanySenses.persona(campaign, ref, Persona.order);
     if (!held) { return undefined; }
-    // Their own, or the company's where they are all of it (VoiceContext.pronoun: creation says the hero's of it).
-    const world = campaign.world, alone = campaign.readout.partyIds.length === 1, said = world.relates('pronouns')
-      ? world.one('pronouns', ref) ?? (alone && campaign.playerActor ? world.one('pronouns', campaign.playerActor) : undefined) : undefined;
-    return PersonaStory.of(c.name, said?.replace(/^pron_/, ''), held);
+    return PersonaStory.of(c.name, CampaignReading.pronoun(campaign, ref), held);
   }
   // The module's skills, found once for its entities (again where they grow), not by going through every entity for
   // every member's sheet on every page (OR-863).

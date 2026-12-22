@@ -366,6 +366,7 @@
   "quality.ci.resources": {"direction":"min","value":2},
   "quality.ci.slice": {"direction":"min","value":18},
   "quality.ci.start": {"direction":"min","value":4728},
+  "quality.ci.startSteady": {"direction":"min","value":221},
   "quality.ci.still": {"direction":"min","value":63},
   "quality.ci.still95": {"direction":"min","value":119},
   "quality.ci.surfaces": {"direction":"min","value":4},

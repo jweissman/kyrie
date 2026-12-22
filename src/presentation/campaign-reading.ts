@@ -1,6 +1,7 @@
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
 import type { Operator } from '../campaign/planner';
 import { WorldReads } from 'kyr-lang';
+import { ReadoutReads } from '../campaign/readout-reads';
 
 // The campaign as a player's reading of it turns on (OR-740; platform-separation.md, the fifth review's step 1), one
 // immutable value for as long as none of it changes, from which the rows, what is perceived and what is withheld are
@@ -72,6 +73,14 @@ export class CampaignReading {
   }
   static same(a: readonly unknown[], b: readonly unknown[]): boolean {
     return a.length === b.length && a.every((x, i) => x === b[i]);
+  }
+  // A member's pronouns as the world gives them: their own, or the company's where they are all of it, as creation says
+  // the hero's of it (VoiceContext.pronoun). The company is read by its list, so that a sheet kept is kept (OR-10282).
+  static pronoun(campaign: CampaignView, member: string): string | undefined {
+    const world = campaign.world, company = campaign.playerActor;
+    if (!world.relates('pronouns')) { return undefined; }
+    const alone = company && ReadoutReads.inhabitants(campaign, company)?.length === 1;
+    return (world.one('pronouns', member) ?? (alone ? world.one('pronouns', company) : undefined))?.replace(/^pron_/, '');
   }
   // Whether the campaign still stands as this reading read it (its world and parts the same): a reading kept past a
   // command (Commanded.projection) is read only while it does (ScreenModel.of).

@@ -17,12 +17,14 @@ export class QualityBands {
   // The first act pressed at once (atOnce, OR-9361) is the start with the take-up and one act after it: the start's.
   // A start from a world made ahead (ahead, aheadFirst) is a new process's too: three local runs at load spread 1.53
   // (29 November: 482-738 ms to the frame, 826-1138 to the act), so the start's.
+  // The start over a fixed reckoning (startSteady): three runs of one commit read 218, 221 and 250 (28 December, runs
+  // 51180728527, 51180734441 and 51180721631), the highest on the fastest runner; so its median, and 15% over it.
   // A journey's parts (OR-8443) are a leg's, so its slack; the microsecond readings (move, commitment) twice, a
   // median of thousands of runs that a collection moves.
   static readonly slack: Readonly<Record<string, number>> = { legMove: 2, legRules: 2, legSchedule: 2, legWorld: 2,
     legDerived: 2, headless: 2, move: 2, commitment: 2, start: 1.75, atOnce: 1.75, ahead: 1.75, aheadFirst: 1.75,
     leg: 2, still95: 2, decision95: 2, leg95: 2, page: 2, page95: 2, begun: 1.1, plateau: 1.1, compile: 1.75, bind: 2,
-    country: 1.75, compose: 1.75 };
+    country: 1.75, compose: 1.75, startSteady: 1.15 };
   static readonly slackOf = 1.5;
   static readonly walked = ['start', 'first', 'ahead', 'aheadFirst', 'turn', 'still', 'still95', 'decision', 'decision95', 'leg', 'leg95',
     'page', 'page95', 'heap', 'wide', 'begun', 'plateau', 'toFight', 'compile', 'bind', 'country', 'compose', 'readings',
@@ -84,7 +86,7 @@ export class QualityBands {
   // still turn asks of the world (OR-8587), which may not rise.
   static readonly counted: ReadonlySet<string> = new Set<string>(['wide', 'readings']);
   static readonly timed: ReadonlySet<string> = new Set<string>([...this.walked.filter(m => !this.counted.has(m)),
-    ...this.journeyed, 'case', 'case80', 'fight', 'duel', 'ci']);
+    ...this.journeyed, 'case', 'case80', 'fight', 'duel', 'ci', 'startSteady']);
   // Readings reported beside the gate and never held by it, nor kept in its baseline: the start with no parses shipped
   // or kept, which no player's start is (scripts/quality/shipped-parses.ts says why); and the words a first hour reads,
   // which no longer stop a change from adding to it (the owner, 21 December: "I'm not sure the ratchet should prevent

@@ -15,7 +15,6 @@ export class EngineWordWide {
     ['src/presentation/arrival-attention.ts', /\(attack\|go\)|\(take_item/, 'act-by-spelling'],
     ['src/presentation/attending.ts', /startsWith\('your '\)/, 'own-words-back'],
     ['src/presentation/book-feats.ts', /species/, 'catalog-words'],
-    ['src/presentation/book-peek.ts', /sentence/, 'shaping'],
     ['src/presentation/carriers.ts', /for \{recipient\}/, 'shaping'],
     ['src/presentation/character-sheet.ts', /startsWith\(`\$\{name\}: `\)/, 'shaping'],
     ['src/presentation/choice-ids.ts', /startsWith/, 'requests'],
