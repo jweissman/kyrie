@@ -6,6 +6,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { ModuleWriter, type Entity, Spatial } from 'kyr-lang';
 import { Played } from './support/played';
+import { BoundSite } from './support/bound-site';
 
 // How big a place set out for is, said before the journey: one that goes down level under level (or up), a large
 // place or a small one (NAV-09: a minor cave could be taken for the reward of a long journey).
@@ -65,13 +66,14 @@ describe('a site set out for', () => {
     const put = (place: string) => held.commit(held.world.apply([{ kind: 'retract',
       call: ModuleWriter.call('at', 'party', held.world.one('at', 'party')) },
     { kind: 'assert', call: ModuleWriter.call('at', 'party', place) }]));
-    held.commit(held.world.apply([{ kind: 'assert', call: ModuleWriter.call('knows', 'party', 'region__w9_named') }]));
+    const foot = await BoundSite.of('kite', 'unquiet-tower', 'spire');
+    held.commit(held.world.apply([{ kind: 'assert', call: ModuleWriter.call('knows', 'party', `${foot}_named`) }]));
     put('tower__bailey');
     await Played.leg(s, 'go(tower__chapel_arch,tower__chapel)');
     put('region__s1_green');
     await Played.leg(s, 'wait');
     const going = Charted.screen(c).destinations ?? [];
-    expect(going.find(d => d.id === 'region__w9')?.scale).toBe('level upon level');
+    expect(going.find(d => d.id === foot)?.scale).toBe('level upon level');
     expect(going.map(d => d.id)).not.toContain('tower__tower');
   }, 120000);
   // Nor is a ruin offered to set out for from inside it (the cold evaluation: "SET OUT FOR Sanhtusrecs", from its own

@@ -10,6 +10,7 @@ import { Itineraries } from '../src/presentation/itinerary';
 import type { Frame } from '../src/creation/protocol';
 import { AutoplayRun } from '../src/autoplay/run';
 import { Played } from './support/played';
+import { BoundSite } from './support/bound-site';
 
 // The way the map draws before setting out is the way the journey goes (the owner, 10 November: the journey had not
 // followed the route shown): the map had drawn its own shortest way over the hexes, and the journey went by the
@@ -39,7 +40,8 @@ describe('a way drawn on the map', () => {
   it('goes along a road from where it is joined, never back over it', async () => {
     const s = await AutoplayRun.start({ seed: 'a1', origin: 'debt', policy: 'gold', steps: 1,
       protagonist: { name: 'Wenna', raceId: 'human', classId: 'warrior' } });
-    const screen = Charted.screen(s.campaign), course = JourneyCourse.planned(screen, 'region__w9')!;
+    const tower = await BoundSite.of('a1', 'unquiet-tower', 'spire');
+    const screen = Charted.screen(s.campaign), course = JourneyCourse.planned(screen, tower)!;
     // Off the road at 109 and along the tower's track a hex at a time to it at 118 (OR-162: it had jumped the nine).
     const off = course.indexOf(109);
     expect([course[off - 1], course.at(-1)]).toEqual([129, 118]);
