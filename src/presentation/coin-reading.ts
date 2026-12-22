@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { type Operator, type Predicate, type Value, ModuleWriter } from 'kyr-lang';
 import type { PublicChoice } from './action-presentation';
 import { PlayerView } from './player-view';
@@ -23,11 +23,11 @@ export class CoinReading {
   // Kept for the player's revision it was read in. schemas: the kinds of act asked for (a counter's wares), the rest
   // never grounded: grounding every priced act in a world rich enough for each had cost a still turn 1.8 ms, for rows
   // only the counter's were kept of. None named, every priced act.
-  static read(campaign: Campaign, schemas?: ReadonlySet<string>): Short[] {
+  static read(campaign: CampaignView, schemas?: ReadonlySet<string>): Short[] {
     return PlayerRevision.of(campaign).reading(`coin short ${schemas ? [...schemas].join(' ') : '*'}`,
       () => this.short(campaign, schemas));
   }
-  private static short(campaign: Campaign, schemas?: ReadonlySet<string>): Short[] {
+  private static short(campaign: CampaignView, schemas?: ReadonlySet<string>): Short[] {
     const world = campaign.world, actor = campaign.playerActor;
     const priced = this.priced(campaign.module.actions, schemas);
     if (!actor || !priced.size || !world.module.measures.some(m => m.name === 'quantity')) { return []; }

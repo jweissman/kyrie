@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { Screen } from './screen-types';
 import { ModuleWriter, ObservationText } from 'kyr-lang';
 import { Engagement } from './engagement';
@@ -9,11 +9,11 @@ import { Engagement } from './engagement';
 export class Patience {
   // also: the others warning it off there too (three dangers at one door), each a threat the company answers (OR-163).
   // With it, what the company is engaged in that is not a threat (see Engagement): both hold it where it stands.
-  static of(campaign: Campaign, minutes = 0): Pick<Screen, 'engaged'> & { warned?: { by: string; left: number;
+  static of(campaign: CampaignView, minutes = 0): Pick<Screen, 'engaged'> & { warned?: { by: string; left: number;
     id: string; also?: string[]; }; } {
     return { ...this.warning(campaign, minutes), ...Engagement.of(campaign) };
   }
-  private static warning(campaign: Campaign, minutes: number): { warned?: { by: string; left: number; id: string;
+  private static warning(campaign: CampaignView, minutes: number): { warned?: { by: string; left: number; id: string;
     also?: string[]; }; } {
     const world = campaign.world, company = campaign.playerActor, here = company && world.one('at', company);
     // None to a company that has fallen: the barrow-king had given a dead warrior ten minutes (AB-04).
@@ -33,17 +33,17 @@ export class Patience {
   // Nor one who now lets the company be (the old drain's centipede, kept to the cold side of: tolerates), as the
   // rules' warning closes only on one it does not tolerate (temper_closes), and no engagement stands (OR-163).
   // Nor one made peaceable (the gallery's eels, stranded at the ebb), who comes on at no one (temper_closes).
-  private static standing(world: Campaign['world'], g: string, company: string): boolean {
+  private static standing(world: CampaignView['world'], g: string, company: string): boolean {
     return this.holds(world, 'able', g) && !this.holds(world, 'routed', g) && !this.holds(world, 'peaceable', g)
       && !(world.relates('tolerates') && world.test(ModuleWriter.call('tolerates', g, company)));
   }
   // Nor a defensive one away from its lair, which comes on only there (temper_defends): the Patient Star's Delver,
   // drilling under the Tip's floor with no lair, had held the company from a word with the Masons over it.
-  private static closes(world: Campaign['world'], g: string, here: string): boolean {
+  private static closes(world: CampaignView['world'], g: string, here: string): boolean {
     const defensive = world.relates('temperament') && world.test(ModuleWriter.call('temperament', g, 'temper_defensive'));
     return !defensive || (world.relates('lair') && world.test(ModuleWriter.call('lair', g, here)));
   }
-  private static holds(world: Campaign['world'], name: string, g: string): boolean {
+  private static holds(world: CampaignView['world'], name: string, g: string): boolean {
     return world.relates(name) && world.test(ModuleWriter.call(name, g));
   }
   // Whether an act spends the patience of whoever warns the company, the one reading every client's mark of it ("will

@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign'; import { Offers } from './offer'; import { CompanyLight } from './company-light'; import { EventDelta } from '../campaign/event-delta';
+import type { CampaignView } from '../campaign-view'; import { Offers } from './offer'; import { CompanyLight } from './company-light'; import { EventDelta } from '../campaign/event-delta';
 import { Threshold } from './threshold'; import { HeldActs, type Host } from './held-acts';
 import { LedWords } from './led-words'; import { HeldLead } from './held-lead';
 export type { Host };
@@ -44,7 +44,7 @@ export interface Telling { kept: { id: string; text: string }[]; known: boolean;
 export class Glance {
   // What each aim names, a site's every room among them, read once for a module.
   private static readonly namings = new WeakMap<Module, Map<string, Set<string>>>();
-  static of(campaign: Campaign, screen: Screen, told: Told | undefined, telling: Telling): View {
+  static of(campaign: CampaignView, screen: Screen, told: Told | undefined, telling: Telling): View {
     const recall = CompanyRecall.of(campaign), here = screen.place.id, asks = ArrivalAttention.asks(campaign);
     const arrival: Arrival = !told ? 'opening' : !told.moved ? 'stay'
       : recall.been(here) || telling.known ? 'return' : 'first';
@@ -118,7 +118,7 @@ export class Glance {
       rail: Surfaces.rail(screen, lenses, offer) });
   }
   // What came of the act just done, and what it made relevant (REV-05; see DecisionFrame).
-  private static after(campaign: Campaign, told: Told, at: { screen: Screen; acts: Promoted[]; scene: Scene }) {
+  private static after(campaign: CampaignView, told: Told, at: { screen: Screen; acts: Promoted[]; scene: Scene }) {
     const choices = PlayerFrame.of(campaign).rows.map(r => ({ command: r.choice.id, label: r.choice.name,
       ...r.action.schema ? { schema: r.action.schema } : {} }));
     return DecisionFrame.after({ feedback: told.feedback, moved: told.moved, failed: told.event.result === 'failure',
@@ -179,7 +179,7 @@ export class Glance {
   // the ways on toward the fight as well: from the woods' edge, following the spider in the pump-room, the way back
   // to Thamior at the inn had been gold and the way on into the woods gold beside it, and the owner went round
   // (OR-7700).
-  private static aimed(campaign: Campaign, screen: Screen, r: Reading,
+  private static aimed(campaign: CampaignView, screen: Screen, r: Reading,
     { continuance, helped }: { continuance?: View['continuance']; helped: boolean }):
     Pick<View, 'aimed' | 'following' | 'lead' | 'continuance'> {
     const byId = EntityIndex.of(campaign.module.entities).byId, lead = AimLeading.at(campaign, screen);
@@ -198,7 +198,7 @@ export class Glance {
       ...journeys.filter(d => aims.has(d.id) || [...aims].some(id => Itineraries.within(byId, id, d.id)))
         .map(d => `travel:${d.id}`)];
   }
-  private static reading(campaign: Campaign, screen: Screen,
+  private static reading(campaign: CampaignView, screen: Screen,
     at: { recall: CompanyRecall; life?: string; pointed: Set<string>; sensed: Sensed[]; told?: Told }): Reading {
     const here = screen.place.id, recall = at.recall, frame = PlayerFrame.of(campaign), rows = frame.rows;
     const schema = new Map(rows.map(r => [r.choice.id, r.action.searchPlace ? 'search' : r.action.schema ?? r.action.id]));
@@ -262,16 +262,16 @@ export class Glance {
   // What the company has done here: not the aim's step only tried and not come off, whose fresh try is still the step
   // (OR-241; see CompanyRecall.missed).
   // Nor one the aim counts on doing again (AimRepeats: a day's hire toward the living's twenty wages, OR-8094).
-  private static done(campaign: Campaign, commands: string[],
+  private static done(campaign: CampaignView, commands: string[],
     at: { recall: CompanyRecall; here: string; advances: Set<string> }): Set<string> {
     const { recall: r, here, advances: a } = at;
     return new Set(commands.filter(c => r.did(here, c) && !(a.has(c) && AimRepeats.again(campaign, r, here, c))));
   }
-  private static sells(campaign: Campaign, place: string, sellers: Set<string> | undefined): boolean { // OR-881
+  private static sells(campaign: CampaignView, place: string, sellers: Set<string> | undefined): boolean { // OR-881
     return !!sellers && [...sellers].some(p => CompanyRecall.shop(campaign, p) === place);
   }
   // What the aim followed names (see Undertakings): "your aim" is that one's, and no other's.
-  private static named(campaign: Campaign): Set<string> {
+  private static named(campaign: CampaignView): Set<string> {
     const def = Undertakings.followed(campaign);
     // Not the company itself, which an aim's condition names as whoever must get somewhere.
     return new Set([...def ? this.names(campaign, def) : []].filter(id => id !== campaign.playerActor));
@@ -282,7 +282,7 @@ export class Glance {
   // Not where the aim names a place of its own: "ask at the inn" of a debt is the inn, and the creditor named in it had
   // led back to the shop just left with nothing to pay (the owner, 7 November). Where the aim gives their address
   // ("Lothar at Brockfield"), they are sought there until they are seen.
-  private static whereabouts(campaign: Campaign, screen: Screen, ids: Set<string>, addresses: Set<string>):
+  private static whereabouts(campaign: CampaignView, screen: Screen, ids: Set<string>, addresses: Set<string>):
     Set<string> {
     const byId = EntityIndex.of(campaign.module.entities).byId;
     if ([...ids].some(id => byId.get(id)?.space?.kind === 'room')) { return ids; }
@@ -299,7 +299,7 @@ export class Glance {
   // An aim at the place a site stands at (the heath the lone tower stands on) is, to a company inside the site, an aim
   // at the site itself: what it asks is in there, not out by the way in. In the crypt under the tower, following
   // "Something is wrong at Lapisspira", the page had led out by the postern (the fresh playtest of 7 November).
-  private static inside(campaign: Campaign, screen: Screen, ids: Set<string>): Set<string> {
+  private static inside(campaign: CampaignView, screen: Screen, ids: Set<string>): Set<string> {
     const byId = EntityIndex.of(campaign.module.entities).byId, site = this.siteOf(byId, screen.place.id);
     if (!site || ids.has(site)) { return ids; }
     const fronts = new Set<string>();
@@ -313,7 +313,7 @@ export class Glance {
   // The places that hold what the aim names (its town, its site), and the outside a site it names is entered from (the
   // ground before Lunalac's door, set out for to bring its reading-glass up): a journey to any of them is toward it.
   // Where the company knows them to be (OR-880).
-  private static holding(campaign: Campaign, screen: Screen, named: Set<string>): Set<string> {
+  private static holding(campaign: CampaignView, screen: Screen, named: Set<string>): Set<string> {
     const byId = EntityIndex.of(campaign.module.entities).byId;
     const held = new Set([...named].flatMap(id => {
       const at = CompanyRecall.whereabouts(campaign, screen, id);
@@ -334,18 +334,18 @@ export class Glance {
   private static reads(p: Predicate, into: Call[]) {
     ModuleWriter.conditionCalls(p, call => { into.push(call); return call; });
   }
-  private static addressed(campaign: Campaign, screen: Screen): Set<string> {
+  private static addressed(campaign: CampaignView, screen: Screen): Set<string> {
     const def = Undertakings.followed(campaign);
     return def ? Stakes.addresses(campaign, def, id => CompanyRecall.whereabouts(campaign, screen, id)) : new Set();
   }
   // Where the company stands, where the words of the aim followed say it: "the den in the quarry adit under the old
   // quarry pit", the adit reached, is the aim's place, and its ways on its way (down in thorn's adit nothing had led on
   // to the den, and the gold had gone back up to the pit: OR-326).
-  private static saidHere(campaign: Campaign, screen: Screen): string[] {
+  private static saidHere(campaign: CampaignView, screen: Screen): string[] {
     const def = Undertakings.followed(campaign), here = screen.place.id;
     return def && Stakes.said(campaign, def).has(here) ? [here] : [];
   }
-  private static names(campaign: Campaign, def: Objective): Set<string> {
+  private static names(campaign: CampaignView, def: Objective): Set<string> {
     let kept = this.namings.get(campaign.module);
     if (!kept) { kept = new Map(); this.namings.set(campaign.module, kept); }
     if (!kept.has(def.id)) { kept.set(def.id, Stakes.named(campaign, def)); }
@@ -356,7 +356,7 @@ export class Glance {
   // Itineraries.graph), the fewest legs first, never further afield than that. Where the aim shown names the place the
   // company stands in, no way is pointed off toward another aim held: what that aim asks is here (at the bridge the
   // father went out by, the ruts off the road, not the road to the hobs' hold: OWN-28).
-  private static toward(campaign: Campaign, screen: Screen,
+  private static toward(campaign: CampaignView, screen: Screen,
     aims: { named: Set<string>; held: Set<string>; idle: Set<string> }): Reading['toward'] {
     const out = new Map<string, 'toward' | 'held'>(), byId = EntityIndex.of(campaign.module.entities).byId;
     const here = screen.place.id, around = new Set(Spatial.ancestry(byId, here).map(e => e.id));
@@ -420,7 +420,7 @@ export class Glance {
   }
   // The ways toward the aims, and into a site: no step across the country toward an aim while there is a way into a
   // site here (the barrow's door beside the company, and the page had led with the map "toward your aim").
-  private static ways(campaign: Campaign, screen: Screen,
+  private static ways(campaign: CampaignView, screen: Screen,
     aims: { named: Set<string>; held: Set<string>; idle: Set<string> }): Pick<Reading, 'toward' | 'inward' | 'within' | 'on'> {
     const inward = this.inward(campaign, screen), sought = this.sought(campaign, screen);
     const within = AimLeads.within(campaign, screen, aims.named);
@@ -444,7 +444,7 @@ export class Glance {
   // anywhere but there, by the ways the world joins: a site's way back out included, which is otherwise never led.
   // Or a place it waits on having been in, by the ways known (a side room of a hold gone into, its well-room still to
   // come to, had led nowhere: PB-16, EX-03).
-  private static sought(campaign: Campaign, screen: Screen): string | undefined {
+  private static sought(campaign: CampaignView, screen: Screen): string | undefined {
     const here = screen.place.id, places = AimAdvances.ahead(campaign).filter(p => p !== here);
     if (!places.length || AimAdvances.sought(campaign).includes(here)) { return undefined; }
     // The nearest by the known ways (KnownWays), its first step by a way open now (the bailey's breach down to the door
@@ -458,7 +458,7 @@ export class Glance {
   // beyond. Not out of one site into another. In a town, only a way straight into a site (the cellar under it), not
   // out to the ground a site stands in: the landing at Thornhaven had led a newcomer out to Lapisrecs' mound, "further
   // in", where its mummy waits (register M19-233; Mission 20).
-  private static inward(campaign: Campaign, screen: Screen): Set<string> {
+  private static inward(campaign: CampaignView, screen: Screen): Set<string> {
     const byId = EntityIndex.of(campaign.module.entities).byId, here = this.siteOf(byId, screen.place.id);
     const town = screen.path.some(p => p.kind === 'settlement');
     // A site's outside (the mound a barrow's door is in) is the way into it too: a place outside any site a way joins
@@ -480,7 +480,7 @@ export class Glance {
   // From a room of a site with no way on from it not yet taken (a side recess), the way toward the nearest room of
   // the site known of and not yet entered, by the known ways: the rest of the site, not the way out of it; none it
   // reckons beyond it, nor past them (AimLeading.rest).
-  private static onward(campaign: Campaign, screen: Screen, at: { byId: Map<string, Entity>; site: string }):
+  private static onward(campaign: CampaignView, screen: Screen, at: { byId: Map<string, Entity>; site: string }):
     Set<string> {
     const first = AimLeading.rest(campaign, screen.place.id, at.site);
     const exit = first && screen.exits.find(e => e.destination.id === first && !e.blocked);
@@ -489,7 +489,7 @@ export class Glance {
   // Nothing in it left to go into: the way back out of it, toward the town where the way there is known (as Aim
   // Continuity.townward), else the nearest place outside it (the hobs' hold walked to its last room, and the page had
   // led with nothing at all: Mission 20's honest play; OR-8094: the root cellar's way out down the seam to the stair).
-  private static outward(campaign: Campaign, screen: Screen,
+  private static outward(campaign: CampaignView, screen: Screen,
     at: { byId: Map<string, Entity>; site: string }): Set<string> {
     const first = KnownWays.first(campaign, screen.place.id, AimContinuity.townly(campaign, at.byId), { able: true })
       ?? KnownWays.first(campaign, screen.place.id, id => this.siteOf(at.byId, id) !== at.site, { able: true });
@@ -497,7 +497,7 @@ export class Glance {
     return new Set(exit ? [`^${exit.id}`] : []);
   }
   // The first place on the way out of the site the company is in, by a way open now; none outside a site.
-  private static outOf(campaign: Campaign, screen: Screen): string | undefined {
+  private static outOf(campaign: CampaignView, screen: Screen): string | undefined {
     const byId = EntityIndex.of(campaign.module.entities).byId, site = this.siteOf(byId, screen.place.id);
     if (!site) { return undefined; }
     const first = KnownWays.first(campaign, screen.place.id, id => this.siteOf(byId, id) !== site, { able: true });
@@ -508,13 +508,13 @@ export class Glance {
   }
   // The first place on the way to a place: within the area when it lies in it, two legs away at most when not; by the
   // known ways (KnownWays), the quickest first, or only those the company can take now (able).
-  private static leading(campaign: Campaign,
+  private static leading(campaign: CampaignView,
     at: { here: string; id: string; byId: Map<string, Entity>; area?: string; able?: boolean }): string | undefined {
     return KnownWays.first(campaign, at.here, id => Itineraries.within(at.byId, id, at.id),
       { ...at.area ? { area: at.area } : { legs: 2 }, ...at.able ? { able: true } : {} });
   }
   // The signs perceived here not seen before, by whom or what each is of ('' for the place's own).
-  private static signs(campaign: Campaign, screen: Screen, recall: CompanyRecall): Map<string, string> {
+  private static signs(campaign: CampaignView, screen: Screen, recall: CompanyRecall): Map<string, string> {
     const defs = GlanceLines.defs(campaign.module), out = new Map<string, string>();
     for (const o of screen.observed) {
       const def = defs.get(o.id.split('@')[0]!);

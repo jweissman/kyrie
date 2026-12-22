@@ -1,5 +1,5 @@
 import { PresentationResources } from '../ports/presentation-resources';
-import type { Campaign, CampaignEvent } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
 import { type Call, type Objective, type Predicate, World, EntityIndex, ModuleWriter,
   ObservationText } from 'kyr-lang';
 import { Undertakings } from './undertakings';
@@ -23,14 +23,14 @@ export class Outmatched {
   static readonly beyond = new Set(['grave', 'deadly']);
   // The first band the aim names, or that stands where it names, which the company reckons beyond it; none for a
   // company that is more than one already.
-  static band(campaign: Campaign, o: Objective): string | undefined {
+  static band(campaign: CampaignView, o: Objective): string | undefined {
     // Beyond it or not, by as few fights as settle it (DangerSense.beyond: OR-145 (b)); or one that could fell the one
     // who goes alone, whose lead is then someone to take along, never the attack (OR-412).
     return this.bands(campaign, o).find(id => DangerSense.beyond(campaign, id)
       || !!DangerSense.reckon(campaign, id)?.mortal);
   }
   // The bands an aim names, or that stand where it names, that could be beyond a company going alone.
-  private static bands(campaign: Campaign, o: Objective, alone = true): string[] {
+  private static bands(campaign: CampaignView, o: Objective, alone = true): string[] {
     const w = campaign.world, actor = campaign.playerActor, read = campaign.readout;
     if (!actor || alone && (read.partyIds.length > 1 || (w.relates('travelsWith') && w.related('travelsWith').length))) {
       return [];
@@ -43,13 +43,13 @@ export class Outmatched {
   }
   // Whether a band the aim names, or that stands where it names, is beyond the company as it stands, allies and all
   // (a contested opening's lead: ContestedLead).
-  static outmatches(campaign: Campaign, o: Objective): boolean {
+  static outmatches(campaign: CampaignView, o: Objective): boolean {
     return this.bands(campaign, o, false).some(id => DangerSense.beyond(campaign, id));
   }
   // The bands of the aims an act offered here would give (an act asserting what the aim holds by), whose warning the
   // giver says as it is given: reckoned ahead while the player reads (DangerAhead, OR-145 (b)), so that the act reads
   // its verdict kept. A guess at what is worth reckoning, never at what is said: the verdict is the same either way.
-  static ahead(campaign: Campaign): string[] {
+  static ahead(campaign: CampaignView): string[] {
     const asserted = new Set(PlayerRevision.of(campaign).offered.flatMap(a => (a.success ?? [])
       .flatMap(c => c.kind === 'assert' ? [World.format(c.call)] : [])));
     const held = new Set(Undertakings.held(campaign).map(o => o.id));
@@ -62,11 +62,11 @@ export class Outmatched {
   }
   // Whoever would go along, and where, while the aim followed leads into a fight the company reckons beyond it alone:
   // the place then leads with the help as it leads with the aim (OR-64; see Affordances' help).
-  static reading(campaign: Campaign, screen: Screen): { help?: { who: string; at: string } } {
+  static reading(campaign: CampaignView, screen: Screen): { help?: { who: string; at: string } } {
     return screen.aims?.some(a => a.followed) ? this.needed(campaign, screen.place.id) : {};
   }
   // The same of the aim followed from where the company stands, read from the world alone (AimAside.stands).
-  static needed(campaign: Campaign, here: string): { help?: { who: string; at: string } } {
+  static needed(campaign: CampaignView, here: string): { help?: { who: string; at: string } } {
     const o = Undertakings.followed(campaign);
     const help = o && (this.band(campaign, o) || this.culmination(campaign, o) || this.spent(campaign, here))
       ? this.helper(campaign) : undefined;
@@ -80,7 +80,7 @@ export class Outmatched {
   // Only of an aim that goes into that fight, naming the band or where it stands (OR-9180: on s0, under the aim to
   // take the gear back, the gold had led first to Aled cut loose, the aim shown and the act led at odds; the chain's
   // own aim for him, o_miller, says it when it is his turn).
-  static culmination(campaign: Campaign, o: Objective): string | undefined {
+  static culmination(campaign: CampaignView, o: Objective): string | undefined {
     const cores = SituationCores.open(campaign, o.id);
     const facing = new Set(cores.length ? this.bands(campaign, o, false) : []);
     return cores.find(id => id !== campaign.playerActor && facing.has(id)
@@ -95,7 +95,7 @@ export class Outmatched {
   // the help (OR-7363: at the cisterns' doorway, the gate-hall's band beyond a lone warrior, the need had been said
   // for eleven acts with nothing gold, Alma waiting at the stair behind). Taken out once for going round with the
   // stair while the vent was read apart (OR-7353), and back since one fact opens the vent from either side.
-  private static spent(campaign: Campaign, here: string): boolean {
+  private static spent(campaign: CampaignView, here: string): boolean {
     if (campaign.readout.partyIds.length > 1) { return false; }
     const lead = AimLeading.at(campaign, { place: { id: here } }), next = lead?.next[0];
     if (!lead || !next || !['toward', 'deeper', 'here'].includes(lead.source)) { return false; }
@@ -104,18 +104,18 @@ export class Outmatched {
   }
   // Who to take along, and where, said as a need ("ask Arlen, at the taproom of the Laughing Flame, to go with you"):
   // where the company knows them to be (OR-881).
-  static asked(campaign: Campaign, who: string): string {
+  static asked(campaign: CampaignView, who: string): string {
     const w = campaign.world, at = CompanyRecall.where(campaign, who);
     return `ask ${ObservationText.label(w, who)}${at ? `, at ${ObservationText.label(w, at)},` : ''} to go with you.`;
   }
   // Someone who could go with the company: of those who could join it, the first.
-  static help(campaign: Campaign): string | undefined { return [...Companions.possible(campaign)][0]; }
+  static help(campaign: CampaignView): string | undefined { return [...Companions.possible(campaign)][0]; }
   // And where: of those who could join it, the first the company knows where to find (where it last saw them). The
   // world's truth of where they stood had been read, and the way led to someone never met (OR-881).
   // Nor one whose hire the company cannot pay (OR-2430: a commoner mage outmatched in the barrow had been led to
   // Lambert at the stair, willing at a fee she had not got, and from the stair the help was not led, nothing having
   // changed, and the page led nothing at all).
-  static helper(campaign: Campaign): { who: string; at: string } | undefined {
+  static helper(campaign: CampaignView): { who: string; at: string } | undefined {
     const purse = PlayerView.observe(campaign).resources?.find(r => r.id === 'gold')?.amount ?? 0;
     for (const who of Companions.possible(campaign)) {
       const at = CompanyRecall.where(campaign, who);
@@ -124,7 +124,7 @@ export class Outmatched {
     return undefined;
   }
   // What the one who gave an aim says of it, where its fight is beyond the company: by those aims just taken.
-  static warning(campaign: Campaign, event: CampaignEvent, taken: { id: string }[]): string | undefined {
+  static warning(campaign: CampaignView, event: CampaignEvent, taken: { id: string }[]): string | undefined {
     const giver = campaign.operator(event.action)?.speaker, ids = new Set(taken.map(t => t.id));
     const given = (campaign.module.objectives ?? []).filter(o => ids.has(o.id));
     if (!giver || !given.some(o => this.band(campaign, o))) { return undefined; }

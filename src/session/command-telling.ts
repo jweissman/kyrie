@@ -1,4 +1,4 @@
-import type { Campaign, CampaignEvent } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
 import { PlayerView, type PlayerSnapshot } from '../presentation/player-view';
 import { ActionFeedbackView, type ActionFeedback } from '../presentation/action-feedback';
 import type { Told } from '../presentation/narrator';
@@ -17,7 +17,7 @@ export interface Before { seen: PlayerSnapshot; leg: boolean }
 export class CommandTelling {
   private constructor(readonly event: CampaignEvent, readonly before: PlayerSnapshot, readonly after: PlayerSnapshot,
     readonly feedback: ActionFeedback) {}
-  static of(campaign: Campaign, event: CampaignEvent, before: Before): CommandTelling {
+  static of(campaign: CampaignView, event: CampaignEvent, before: Before): CommandTelling {
     const after = PlayerView.seen(campaign, before.leg);
     const feedback = ActionFeedbackView.read(campaign, event, before.seen, after);
     CommandTelling.filled([feedback.attempt, feedback.result], event.action);

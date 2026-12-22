@@ -1,5 +1,5 @@
 import type { Observation, Predicate } from 'kyr-lang';
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { PartyCapabilities } from '../rules/party-capabilities';
 import { LineMoments, type SightPart } from './line-moments';
 import { CompanySenses } from './company-senses';
@@ -13,7 +13,8 @@ export class FeedbackSights {
   // scribe's lore, and nothing said so): "It is Hild's lore that makes it out." One who has come alone is told it is
   // theirs (see SecondPerson).
   // named: a skill by its name (the canon's).
-  static credit(campaign: Campaign, when: Predicate, named: (skill: string) => string | undefined): string | undefined {
+  static credit(campaign: CampaignView, when: Predicate, named: (skill: string) => string | undefined):
+    string | undefined {
     const skills = this.capabilities(when), live = campaign.readout;
     const members = live.creatures.filter(c => live.partyIds.includes(c.id));
     for (const skill of skills) {
@@ -32,8 +33,8 @@ export class FeedbackSights {
   }
   // What part of a view each line seen is, in step with them (observation: the module's, by a perception's id); given
   // only where one is.
-  static viewed(campaign: Campaign, seen: { id: string; credit?: true }[],
-    observation: (campaign: Campaign, id: string) => Observation | undefined): Pick<ActionFeedback, 'viewed'> {
+  static viewed(campaign: CampaignView, seen: { id: string; credit?: true }[],
+    observation: (campaign: CampaignView, id: string) => Observation | undefined): Pick<ActionFeedback, 'viewed'> {
     const viewed = seen.map((o): SightPart | null => {
       if (o.credit) { return { part: 'credit' }; }
       const view = observation(campaign, o.id)?.view;

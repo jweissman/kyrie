@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { type Objective, EntityIndex, Spatial } from 'kyr-lang';
 
 // What an aim is pursued toward, resolved once for everything that shows it (the quest-intent and travel-contract
@@ -16,7 +16,7 @@ export interface ResolvedTarget {
   source: 'authored' | 'legacy'; ambiguous?: true;
 }
 export class ObjectiveTarget {
-  static of(campaign: Campaign, o: Objective, legacy: () => Set<string>): ResolvedTarget {
+  static of(campaign: CampaignView, o: Objective, legacy: () => Set<string>): ResolvedTarget {
     const byId = EntityIndex.of(campaign.module.entities).byId;
     const ids = o.toward?.length ? o.toward : [...legacy()];
     const places = ids.filter(id => byId.get(id)?.space), others = ids.filter(id => !byId.get(id)?.space);

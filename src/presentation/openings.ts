@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { ObservationText, type Entity, ModuleWriter } from 'kyr-lang';
 import { VisitedPlaces } from './visited-places';
 import { KeptParts } from './kept-parts';
@@ -10,14 +10,14 @@ import { KeptParts } from './kept-parts';
 // Kept from one world to the next while nothing it read has been written and the company has been where it had been
 // (see KeptParts): read for every member's sheet on every page, it was the sheets' whole cost (OR-91).
 export class Openings {
-  static of(campaign: Campaign): Map<string, string[]> {
+  static of(campaign: CampaignView): Map<string, string[]> {
     const actor = campaign.playerActor;
     if (!actor) { return new Map(); }
     const visited = VisitedPlaces.of(campaign, actor);
     return KeptParts.of(campaign.world, `openings:${actor}`, [...visited].join('\u0000'),
       () => this.read(campaign, actor, visited));
   }
-  private static read(campaign: Campaign, actor: string, visited: Set<string>): Map<string, string[]> {
+  private static read(campaign: CampaignView, actor: string, visited: Set<string>): Map<string, string[]> {
     const world = campaign.world, out = new Map<string, string[]>();
     if (!world.relates('needs')) { return out; }
     const entities = new Map(campaign.module.entities.map(e => [e.id, e]));
@@ -30,7 +30,7 @@ export class Openings {
     return out;
   }
   // A way, by its name and where it goes from where the company has been; a change, by what it does.
-  private static said(campaign: Campaign, entities: Map<string, Entity>, x: string, visited: Set<string>) {
+  private static said(campaign: CampaignView, entities: Map<string, Entity>, x: string, visited: Set<string>) {
     const world = campaign.world, actor = campaign.playerActor!, e = entities.get(x);
     if (e?.type === 'passage') {
       const from = world.related('connects').find(r => r.args[0] === x && visited.has(r.args[1]!));

@@ -32,7 +32,7 @@ export class Engagement {
   // most bands fell on a company with no turn to back away): seen as it moves, the company acts first; sprung on it
   // from hiding, it acts after the first blows; one that warned it first and was not heeded (territorial, defensive,
   // proud) gives none.
-  static moment(host: TickHost, foe: string): Moment | undefined {
+  static moment(host: Pick<TickHost, 'world'>, foe: string): Moment | undefined {
     const world = host.world, temper = world.relates('temperament') ? world.one('temperament', foe) : undefined;
     if (temper && world.relates('warnsFirst') && world.test(ModuleWriter.call('warnsFirst', temper))) { return undefined; }
     return temper === 'temper_ambush' ? 'sprung' : 'seen';

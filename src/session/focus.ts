@@ -1,4 +1,4 @@
-import type { Campaign, CampaignEvent } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
 import type { Operator } from 'kyr-lang';
 import type { TalkLine } from '../frame/talk-lines';
 import type { Owed } from '../presentation/speech-turns';
@@ -86,11 +86,11 @@ export class Focusing {
   }
   // Whether there is anything to be said to or done with someone here now: no act of theirs is offered once they have
   // gone.
-  static there(campaign: Campaign, person: string): boolean {
+  static there(campaign: CampaignView, person: string): boolean {
     return campaign.offered().some(op => this.theirs(op, person));
   }
   // Where the company stands, as the world has it.
-  static where(campaign: Campaign): string | undefined {
+  static where(campaign: CampaignView): string | undefined {
     return campaign.world.one('at', campaign.playerActor ?? 'party');
   }
   // The focus after an act of the world, by its kind (Choice.does: the act's schema, never its words): talking to
@@ -98,7 +98,7 @@ export class Focusing {
   // a fight, the end, or the long silence closes it; an act that is the one talked with's goes on with it (asked); an
   // act done aside (from the pack, the company's page) returns to the place.
   static after(at: { focus: Focus; conversation?: Conversation; op?: Operator; command: string; event: CampaignEvent;
-    moved: boolean; fought: boolean; campaign: Campaign; asked?: string; before: number; turned: string[];
+    moved: boolean; fought: boolean; campaign: CampaignView; asked?: string; before: number; turned: string[];
     heard?: string[] }):
     { focus: Focus; conversation?: Conversation } {
     const { focus, conversation: was, op, event, campaign } = at, schema = op?.schema;
@@ -128,7 +128,7 @@ export class Focusing {
   }
   // The focus after a command of its own: turned to someone (no time), back to the place, a page of the talk, the
   // wares open or shut. A talk with someone not here, or a page or the wares outside a talk, is refused.
-  static turned(at: { focus: Focus; conversation?: Conversation; command: FocusCommand; campaign: Campaign;
+  static turned(at: { focus: Focus; conversation?: Conversation; command: FocusCommand; campaign: CampaignView;
     turned: string[] }): { focus: Focus; conversation?: Conversation } {
     const { command: c, campaign } = at, focus = this.unarmed(at.focus);
     if (c.kind === 'place') { return { focus: focus.kind === 'opening' ? this.opened(focus) : this.place }; }

@@ -1,5 +1,5 @@
 import { EntityIndex, ModuleWriter, type World } from 'kyr-lang';
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { KeptParts } from '../presentation/kept-parts';
 
 // What the screen's rows are priced at (ScreenModel's), each map kept while no read it rests on is written.
@@ -13,7 +13,7 @@ export class ScreenPrices {
   }
   // What things cost: a service's fee, goods by the measure, and what a sale fetches (what a buyer pays for a kind, and
   // what a valuable is worth).
-  static fees(campaign: Campaign): Map<string, number> {
+  static fees(campaign: CampaignView): Map<string, number> {
     const world = campaign.world, measures = world.module.measures;
     return KeptParts.of(world, 'fees', `${KeptParts.token(measures)}.${measures.length}`, () => new Map([
       ...EntityIndex.of(campaign.module.entities).typed('service').map(e => [e.id, world.number(ModuleWriter.call('fee', e.id))] as const),

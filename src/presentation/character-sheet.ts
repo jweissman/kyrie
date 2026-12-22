@@ -14,7 +14,7 @@ import { Advancement } from '../rules/advancement';
 import { PartyCapabilities } from '../rules/party-capabilities';
 import { Overlays } from '../overlays';
 import { CreatureSchema, type Attribute, type Creature } from '../creature';
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { ModuleWriter } from 'kyr-lang';
 import { Openings } from './openings';
 import { MechanicsText } from './mechanics-text';
@@ -111,7 +111,7 @@ export class CharacterSheets {
     charisma: 'talking people round, or down; a lie that holds; a bard\'s songs' };
   // A member of a campaign's company: their sheet, and their development with what the world offers of it now.
   // Where the member stands is unlit or not (at.unlit): a flame borne is lit there, or put out and carried.
-  static of(campaign: Campaign, c: Creature, at: { ref?: string; offered: Set<string>; unlit?: boolean }) {
+  static of(campaign: CampaignView, c: Creature, at: { ref?: string; offered: Set<string>; unlit?: boolean }) {
     const world = campaign.world;
     const named = this.capabilities(campaign.module.entities);
     const asleep = !!at.ref && world.relates('awake') && !world.test(ModuleWriter.call('awake', at.ref));
@@ -132,7 +132,7 @@ export class CharacterSheets {
   // them. One word per faculty: the words that grade a quality's faculty (QualityWords.faculty: intellect under
   // mental, might under physical) are left to the quality's own word, which the sheet says from the score the rules
   // read (the cold rounds' "INTELLIGENCE dense" beside "Mental incisive": OR-7999).
-  static persona(campaign: Campaign, ref: string): PersonaQuarter[] | undefined {
+  static persona(campaign: CampaignView, ref: string): PersonaQuarter[] | undefined {
     const held = CompanySenses.persona(campaign, ref, Persona.order);
     const faculties = new Set(Object.values(QualityWords.faculty));
     return held && Persona.quarters.map(q => ({ id: q, name: q.replace(/^./, x => x.toUpperCase()),
@@ -141,18 +141,18 @@ export class CharacterSheets {
   }
   // The module's skills, found once for its entities (again where they grow), not by going through every entity for
   // every member's sheet on every page (OR-863).
-  private static capabilities(entities: Campaign['module']['entities']): ReadonlySet<string> {
+  private static capabilities(entities: CampaignView['module']['entities']): ReadonlySet<string> {
     const had = this.named.get(entities);
     if (had?.length === entities.length) { return had.ids; }
     const ids = new Set(entities.filter(e => e.type === 'capability').map(e => e.id));
     this.named.set(entities, { length: entities.length, ids });
     return ids;
   }
-  private static readonly named = new WeakMap<Campaign['module']['entities'],
+  private static readonly named = new WeakMap<CampaignView['module']['entities'],
     { length: number; ids: ReadonlySet<string> }>();
   // Someone the company could ask to join, seen before it asks: the cold playtest could not see what a recruit could
   // do until they had joined, and paid for it.
-  static recruit(campaign: Campaign, group: string, acts: { command?: string; children?: unknown[] }[]):
+  static recruit(campaign: CampaignView, group: string, acts: { command?: string; children?: unknown[] }[]):
     { recruit?: Recruit } {
     const id = campaign.readout.inhabitants[group]?.[0], c = campaign.readout.creatures.find(x => x.id === id);
     if (!c || !this.asks(acts)) { return {}; }
@@ -167,7 +167,7 @@ export class CharacterSheets {
   }
   // Whether among what can be done with someone is asking them to join.
   // What someone who would join asks to be paid for it (none where no one asks).
-  static hire(campaign: Campaign, group: string): number {
+  static hire(campaign: CampaignView, group: string): number {
     const world = campaign.world;
     return world.relates('willing') ? world.number(ModuleWriter.call('hire', group)) : 0;
   }

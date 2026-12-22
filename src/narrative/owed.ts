@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { Change, Module, Operator, World } from 'kyr-lang';
 import { Valuable } from '../campaign/valuable';
 import type { ItemCatalog } from '../item-catalog';
@@ -9,32 +9,32 @@ import type { ItemCatalog } from '../item-catalog';
 // would do if it were said, never a guess from its words ("Walk on", said to the wagoner, is no one's payment);
 // and not the tools of an errand (the key to a quarry an innkeeper hands over with the job is no reward).
 export class Owed {
-  static of(campaign: Campaign): Set<string> {
+  static of(campaign: CampaignView): Set<string> {
     return new Set(Owed.paying(campaign).map(o => o.speaker!));
   }
   // And what is to be said to them that pays: the talk leads with it, marked as the likeness is, so that the mark on
   // someone is a thing that can be said (the owner's play of 10 November: a likeness marked green, and nothing in the
   // talk that answered it).
-  static topics(campaign: Campaign): string[] {
+  static topics(campaign: CampaignView): string[] {
     return [...new Set(Owed.paying(campaign).map(o => o.id.replace(/\(.*$/, '')))];
   }
-  static shown(campaign: Campaign): { paying?: string[] } {
+  static shown(campaign: CampaignView): { paying?: string[] } {
     const paying = Owed.topics(campaign);
     return paying.length ? { paying } : {};
   }
-  private static paying(campaign: Campaign) {
+  private static paying(campaign: CampaignView) {
     const actor = campaign.playerActor, world = campaign.world;
     if (!actor) { return []; }
     const paying = Owed.paid(campaign, campaign.offeredOf(Owed.spoken(campaign.module)) ?? [], actor, world);
     if (Owed.checking) { Owed.check(paying, Owed.paid(campaign, Owed.checking(campaign), actor, world)); }
     return paying;
   }
-  private static paid(campaign: Campaign, offered: readonly Operator[], actor: string, world: World): Operator[] {
+  private static paid(campaign: CampaignView, offered: readonly Operator[], actor: string, world: World): Operator[] {
     return offered.filter(o => o.topic && o.speaker && Owed.pays(o, actor, world, campaign.catalog));
   }
   // The oracle (a spec's): what pays, of the topics alone, held to what pays of every act on offer, as the spec gives
   // them (PlayerRevision's offered: the presentation it is of stands above this reading).
-  static checking: ((campaign: Campaign) => readonly Operator[]) | undefined;
+  static checking: ((campaign: CampaignView) => readonly Operator[]) | undefined;
   static readonly checked = { asked: 0, differ: [] as string[] };
   private static check(some: readonly Operator[], whole: readonly Operator[]) {
     this.checked.asked++;

@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { Screen } from '../presentation/screen-types';
 import { Narrator } from '../presentation/narrator';
 import { Narration } from '../presentation/narration';
@@ -10,7 +10,7 @@ export interface Paged { page: string; chapter?: string }
 // The journey a page is told on, and the step: its command's own telling (Commanded.telling: what the company
 // perceived before it and after, what came of it), and its label.
 export interface Telling {
-  journey: { readonly campaign: Campaign; screen(): Screen; at(who: string): string | undefined; moment(): Moment };
+  journey: { readonly campaign: CampaignView; screen(): Screen; at(who: string): string | undefined; moment(): Moment };
   telling: () => CommandTelling; label: string;
 }
 type Step = Omit<Taken, 'page' | 'chapter'>;

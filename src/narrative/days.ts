@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { CampaignEvent } from '../campaign/campaign-types';
 import { Voice } from './voice';
 import { Editor } from './editor';
@@ -12,7 +12,7 @@ import type { Voiced } from './telling';
 // history: see Telling) is the record; the line told stands for the wait's own result (see ActionFeedbackView).
 export class Days {
   static readonly kinds: Record<string, string> = { wait_for_light: 'day-dawn', wait_for_dark: 'day-dusk' };
-  static tell(campaign: Campaign, event: CampaignEvent, used: Set<string>): Voiced[] {
+  static tell(campaign: CampaignView, event: CampaignEvent, used: Set<string>): Voiced[] {
     const kind = this.kinds[campaign.operator(event.action)?.schema ?? ''];
     if (!kind || event.result !== 'success' || event.cut) { return []; }
     const at = campaign.world.one('at', campaign.playerActor ?? 'party');

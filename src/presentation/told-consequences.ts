@@ -1,4 +1,4 @@
-import type { Campaign, CampaignEvent } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
 import { ActConsequences, type ActConsequence, type Held, type Thing } from '../campaign/act-consequences';
 import { Words } from './words';
 import { ToldBodies } from './told-bodies';
@@ -17,7 +17,7 @@ export interface ToldLine { text: string; told: ActConsequence[]; folds: string[
 export class ToldConsequences {
   // A command is told by its last part (a fight met after the act or after another fight: Engagement.after), so what
   // the parts before it came to is told with it (its prelude's consequences, OR-10300).
-  static of(campaign: Campaign, event: CampaignEvent): ToldLine[] {
+  static of(campaign: CampaignView, event: CampaignEvent): ToldLine[] {
     const all = [...event.prelude?.consequences ?? [], ...event.consequences ?? []];
     const left = ActConsequences.untold(all, event.combat);
     const taken = new Set(event.combat.flatMap(e => e.type === 'gain' && e.item ? [e.item] : []));
@@ -44,7 +44,7 @@ export class ToldConsequences {
         update: true as const }] : [], ...bodies.updates];
   }
   // As lines of the act's telling, after its own (Narrator.exchange): events, with what each tells and folds.
-  static lines(campaign: Campaign, event: CampaignEvent):
+  static lines(campaign: CampaignView, event: CampaignEvent):
     { text: string; kind: 'event'; consequences: ActConsequence[]; folds: string[]; update?: true }[] {
     return this.of(campaign, event).map(({ told, ...l }) => ({ ...l, kind: 'event' as const, consequences: told }));
   }
@@ -53,7 +53,7 @@ export class ToldConsequences {
     return `${text.charAt(0).toUpperCase()}${text.slice(1)}.`;
   }
   // Things by who has them now (or had them), each said once with its count ("two bone combs").
-  private static owned(campaign: Campaign, things: readonly Thing[], verbs: [string, string], solo: boolean) {
+  private static owned(campaign: CampaignView, things: readonly Thing[], verbs: [string, string], solo: boolean) {
     const by = new Map<string, { owner: string; names: string[] }>();
     for (const c of things) { by.set(c.by, { owner: c.owner, names: [...by.get(c.by)?.names ?? [], c.name] }); }
     return [...by].map(([who, { owner, names }]) => {
@@ -78,7 +78,7 @@ export class ToldConsequences {
       ...parted.length ? [`${Words.listed(parted)} ${parted.length === 1 ? 'leaves' : 'leave'} you`] : []];
   }
   // A spell or art no line said was learned, by whoever has it now: "you learn Meteor Swarm" (OR-8575).
-  private static learned(campaign: Campaign, left: readonly ActConsequence[], solo: boolean): string[] {
+  private static learned(campaign: CampaignView, left: readonly ActConsequence[], solo: boolean): string[] {
     const by = new Map<string, { owner: string; names: string[] }>();
     for (const c of left) {
       if (c.kind === 'learned') { by.set(c.who, { owner: c.owner ?? c.who, names: [...by.get(c.who)?.names ?? [], c.name ?? c.what] }); }
@@ -92,7 +92,7 @@ export class ToldConsequences {
   // A ration eaten is the flow's, not the purse's count (the owner's update, ScreenEconomy): it is the company's meal,
   // and the last of them eaten unremarked had left it with nothing for a rest (impatient-presser-v3-1, P68, P134,
   // OR-10184). Eaten: rations gone by anything but their sale or gift.
-  static eaten(campaign: Campaign, event: CampaignEvent, held: readonly Held[]): Held[] {
+  static eaten(campaign: CampaignView, event: CampaignEvent, held: readonly Held[]): Held[] {
     const given = ['realize', 'drop', 'transfer_item', 'give'].includes(campaign.operator(event.action)?.resolve?.name ?? '');
     return given ? [] : held.filter(c => c.kind === 'spent' && /(^|__)rations$/.test(c.of));
   }

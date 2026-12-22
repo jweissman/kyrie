@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { ContestedOpening } from '../campaign/contested-opening';
 import type { Act, Screen } from './screen-types';
 import { FictionalTime } from '../campaign/fictional-time';
@@ -48,7 +48,7 @@ export class Prologue {
   // How the log notes the first goal.
   static readonly goal = 'Your first goal: ';
   // The opening's heading: the chapter its origin names ("Coming home"), or the country's name.
-  static title(campaign: Campaign, screen: Screen): string {
+  static title(campaign: CampaignView, screen: Screen): string {
     return ContestedOpening.title(campaign) ?? campaign.module.entities.find(e => /(^|__)chapter$/.test(e.type))?.name ?? screen.title.split(' — ')[0]!;
   }
   // What the wait while the world was drawn told over the dark (a stock opening's own first lines, StockOpenings.told,
@@ -72,7 +72,7 @@ export class Prologue {
     opening: this.dark(screen, told.beats) ?? { apart: new Set() } };
   }
   private static plain(t: string): string { return Typography.curl(FictionalTime.prose(t)).trim(); }
-  static of(campaign: Campaign, screen: Screen, title: string): { told: Told; opening: Opening } | undefined {
+  static of(campaign: CampaignView, screen: Screen, title: string): { told: Told; opening: Opening } | undefined {
     const seen = new Map(screen.observed.map(o => [o.id, o.text]));
     // Why: the first of the origin's features where it begins, but the arrival (one over the hills may see the town's
     // trouble after it, which is the place's, happening as the company comes in) and the meeting on the road.
@@ -94,7 +94,7 @@ export class Prologue {
   // A page by how many acts it offers: none is no act, one is one act that matters, more is a choice among several.
   static page(acts: number): Page { return acts <= 0 ? 'none' : acts === 1 ? 'one' : 'several'; }
   // Whoever the meeting is said near, and what can be done about them now.
-  private static meeting(campaign: Campaign, screen: Screen, seen: Map<string, string>): Meeting | undefined {
+  private static meeting(campaign: CampaignView, screen: Screen, seen: Map<string, string>): Meeting | undefined {
     const said = (campaign.module.observations ?? []).find(o => o.id === this.meetingId && seen.has(o.id));
     const who = said && screen.people.find(p => p.id === said.place);
     if (!said || !who) { return undefined; }

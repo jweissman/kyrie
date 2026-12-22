@@ -1,5 +1,5 @@
 import type { CardPicture } from './card-picture';
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { ItemCatalog } from '../item-catalog';
 import type { LandChart, Module, World } from 'kyr-lang';
 import { Installed } from './installed';
@@ -32,8 +32,8 @@ export interface CreaturePortraitResources {
   of(catalog: ItemCatalog, raceId: string): Portrait | undefined;
 }
 export interface SittingResources {
-  painted(campaign: Campaign, id: string): boolean;
-  of(campaign: Campaign, id: string): string | undefined;
+  painted(campaign: CampaignView, id: string): boolean;
+  of(campaign: CampaignView, id: string): string | undefined;
 }
 export interface ItemPlateResources {
   of(world: World, item: string, catalog: ItemCatalog): Portrait | undefined;

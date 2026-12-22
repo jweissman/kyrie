@@ -1,6 +1,6 @@
 import { ModuleLine } from 'kyr-lang';
 import { Carriers } from './carriers';
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { type Call, type Module, type Objective, type Operator, type Predicate, ModuleWriter } from 'kyr-lang';
 import { Undertakings } from './undertakings';
 import { AimLeads } from './aim-leads';
@@ -17,14 +17,14 @@ export class AimAdvances {
   // country round, not by everything that teaches the company anything (a bed at the inn, its talk overheard, had
   // been drawn as the debt's); a rule's own unknowns (?i) stand for anything.
   // (Of another aim held, where one is given: what the talk sets apart as weighty, see TalkWeight.)
-  static of(campaign: Campaign, rows: readonly { choice: { id: string }; action: Operator }[],
+  static of(campaign: CampaignView, rows: readonly { choice: { id: string }; action: Operator }[],
     def = Undertakings.followed(campaign)): Set<string> {
     return this.possible(campaign, rows, this.advancing(campaign, rows, def));
   }
   // Never a check the engine reads beyond the company, where an act offered beside it changes what it must beat (the
   // oubliette's last match "beyond you", gold, and the back turned to the draught that brings it within reach plain:
   // OR-7924): that act is the step, and the check after it.
-  private static possible(campaign: Campaign, rows: readonly { choice: { id: string }; action: Operator }[],
+  private static possible(campaign: CampaignView, rows: readonly { choice: { id: string }; action: Operator }[],
     led: Set<string>): Set<string> {
     const out = new Set(led);
     for (const r of rows.filter(x => led.has(x.choice.id))) {
@@ -38,7 +38,7 @@ export class AimAdvances {
     }
     return out;
   }
-  private static advancing(campaign: Campaign, rows: readonly { choice: { id: string }; action: Operator }[],
+  private static advancing(campaign: CampaignView, rows: readonly { choice: { id: string }; action: Operator }[],
     def: Objective | undefined): Set<string> {
     if (!def) { return new Set(); }
     // Not what the world holds already (more herbs for a mother keeping feverwort, led as the aim's: round 7, L 25).
@@ -70,7 +70,7 @@ export class AimAdvances {
   // What the aim waits on, call by call, and whether it is short of coin.
   // Worked out once for each reading of the campaign (CampaignReading.derived: its world and log) and aim: of and
   // schemas both ask it.
-  private static wanted(campaign: Campaign, def: Objective): { calls: Call[]; coin: boolean } {
+  private static wanted(campaign: CampaignView, def: Objective): { calls: Call[]; coin: boolean } {
     return CampaignReading.derived(campaign, 'aim wanted', [def], () => {
       const waited = this.waits(campaign.module, def);
       return { calls: [...waited, ...this.hidden(campaign, waited), ...this.taught(campaign, waited)],
@@ -80,7 +80,7 @@ export class AimAdvances {
   // The schemas whose rows of could be among of's (OR-5412: what the attention grounds for the aim, not every act):
   // those whose changes, or what their resolution makes so (brings), touch a relation the aim waits on; and, short of
   // coin, selling and what puts coin in the purse.
-  static schemas(campaign: Campaign, def = Undertakings.followed(campaign)): Set<string> {
+  static schemas(campaign: CampaignView, def = Undertakings.followed(campaign)): Set<string> {
     if (!def) { return new Set(); }
     const { calls, coin } = this.wanted(campaign, def);
     if (!calls.length && !coin) { return new Set(); }
@@ -114,7 +114,7 @@ export class AimAdvances {
   // pole and the candle for a coin each, then to buy a torch for the dark and sell it again, sixteen times, and had
   // gone up to the stones with no light (OR-1504).
   static readonly worthy = 5;
-  private static raises(campaign: Campaign, action: Operator, actor: string): boolean {
+  private static raises(campaign: CampaignView, action: Operator, actor: string): boolean {
     if (!/^sell/.test(action.schema ?? '')) { return this.pays(action, actor); }
     // Its worth as the catalog says it, by the kind the sale names (its form): a kind the catalog does not price is
     // the module's own, and sells.
@@ -124,7 +124,7 @@ export class AimAdvances {
   // Where what the aim followed waits on lies hidden, to be searched for: the places, while it is still to be found.
   // From anywhere else the way there is the aim's (see Glance.ways): inside Murkweard, the cross at its door still to
   // be found outside, the gold had gone up onto the wall-walk (round 10, S).
-  static sought(campaign: Campaign): string[] {
+  static sought(campaign: CampaignView): string[] {
     const def = Undertakings.followed(campaign);
     if (!def) { return []; }
     return this.hidden(campaign, this.waits(campaign.module, def)).map(c => c.args[1]!);
@@ -132,7 +132,7 @@ export class AimAdvances {
   // Where the aim followed waits on the company having been, not yet come to: a1's cistern, sought down to its
   // spring-head, named only the cistern, and at its door nothing said the way in under the speaking door was the step
   // (PB-16: the gold walker stood there, its four the door's, unguided).
-  static unreached(campaign: Campaign): string[] {
+  static unreached(campaign: CampaignView): string[] {
     const def = Undertakings.followed(campaign), w = campaign.world;
     if (!def) { return []; }
     return this.waits(campaign.module, def).filter(c => c.name === 'been' && c.args.length === 2
@@ -141,11 +141,11 @@ export class AimAdvances {
       .map(c => c.args[1]!);
   }
   // Both: where the aim followed is gone on to, hidden there or to be come to.
-  static ahead(campaign: Campaign): string[] { return [...this.sought(campaign), ...this.unreached(campaign)]; }
+  static ahead(campaign: CampaignView): string[] { return [...this.sought(campaign), ...this.unreached(campaign)]; }
   // A thing the aim waits on that is hidden until something is found is first searched for where it is found: the
   // dead man's box, under the stone at the keep's door, had left the gold to go on into the keep and be lost there
   // (round 9, P).
-  private static hidden(campaign: Campaign, calls: Call[]): Call[] {
+  private static hidden(campaign: CampaignView, calls: Call[]): Call[] {
     const w = campaign.world, things = calls.filter(c => c.name === 'carries' && !c.args.at(-1)!.startsWith('?'))
       .map(c => c.args.at(-1)!);
     const facts = w.related('revealedBy').filter(r => things.includes(r.args[0]!)).map(r => r.args[1]!)
@@ -157,7 +157,7 @@ export class AimAdvances {
   // so the Water-Wardens' history known: an observation whose condition is the pillar's state) is waited on through
   // what brings that about: reading the marks had been left unmarked, and the gold gone on to an empty sluice-niche
   // (round 11, T).
-  private static taught(campaign: Campaign, calls: Call[]): Call[] {
+  private static taught(campaign: CampaignView, calls: Call[]): Call[] {
     const w = campaign.world, facts = calls.filter(c => c.name === 'knows' && !c.args.at(-1)!.startsWith('?'))
       .map(c => c.args.at(-1)!).filter(f => !w.test(ModuleWriter.call('knows', 'party', f)));
     return (campaign.module.observations ?? []).filter(o => o.teaches && facts.includes(o.teaches) && o.when)
@@ -165,14 +165,14 @@ export class AimAdvances {
   }
   // Where what the aim followed waits on to be known is seen, not yet known (the pillar whose marks tell the
   // Water-Wardens' history): somewhere in a site, it is known to lie within it (see AimLeads.within).
-  static taughtAt(campaign: Campaign): string[] {
+  static taughtAt(campaign: CampaignView): string[] {
     const { places, teachers } = this.learned(campaign);
     return [...places, ...teachers];
   }
   // Where one is who would teach what the aim followed waits on to be known, where it is seen only in what the company
   // cannot read: the steward, who reads the grant in the press aloud, for a warrior without the lore (OR-8840).
-  static teachers(campaign: Campaign): string[] { return this.learned(campaign).teachers; }
-  private static learned(campaign: Campaign): { places: string[]; teachers: string[] } {
+  static teachers(campaign: CampaignView): string[] { return this.learned(campaign).teachers; }
+  private static learned(campaign: CampaignView): { places: string[]; teachers: string[] } {
     const def = Undertakings.followed(campaign);
     if (!def) { return { places: [], teachers: [] }; }
     const { w, facts } = this.unknown(campaign, def);
@@ -186,7 +186,7 @@ export class AimAdvances {
       teachers: Unread.teachers(campaign, { w, facts, shown }) };
   }
   // What the aim waits on to be known that the company does not know yet, and the world it is read in.
-  static unknown(campaign: Campaign, def: Objective): { w: Campaign['world']; facts: string[] } {
+  static unknown(campaign: CampaignView, def: Objective): { w: CampaignView['world']; facts: string[] } {
     const w = campaign.world;
     return { w, facts: this.waits(campaign.module, def).filter(c => c.name === 'knows' && !c.args.at(-1)!.startsWith('?'))
       .map(c => c.args.at(-1)!).filter(f => !w.test(ModuleWriter.call('knows', campaign.playerActor ?? 'party', f))) };
@@ -230,7 +230,7 @@ export class AimAdvances {
   }
   // Whether the aim followed is short of coin: a find that is spoils (valuable, and nobody's) then pays toward it (see
   // Affordances, opened).
-  static wants(campaign: Campaign): boolean {
+  static wants(campaign: CampaignView): boolean {
     const def = Undertakings.followed(campaign);
     return !!def && this.short(def);
   }
@@ -295,7 +295,7 @@ export class AimAdvances {
   private static reads(p: Predicate, into: Call[]) {
     ModuleWriter.conditionCalls(p, call => { into.push(call); return call; });
   }
-  private static held(campaign: Campaign, c: Call): boolean {
+  private static held(campaign: CampaignView, c: Call): boolean {
     const w = campaign.world;
     return w.relates(c.name) && w.related(c.name).some(r => this.meets(r, c));
   }

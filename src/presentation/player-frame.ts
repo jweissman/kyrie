@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { Operator } from '../campaign/planner';
 import { PlayerView, type ChoiceRows } from './player-view';
 import { Knowing } from './knowing';
@@ -23,20 +23,20 @@ export type FrameRows = ChoiceRows;
 export class PlayerFrame {
   private readonly readings = new Map<string, unknown>();
   private constructor(readonly revision: PlayerRevision, readonly rows: FrameRows) {}
-  get campaign(): Campaign { return this.revision.campaign; }
-  get world(): Campaign['world'] { return this.revision.world; }
+  get campaign(): CampaignView { return this.revision.campaign; }
+  get world(): CampaignView['world'] { return this.revision.world; }
   get offered(): readonly Operator[] { return this.revision.offered; }
   // Whether the campaign still stands as this frame read it (a command's projection, read after: ScreenModel.of).
   get current(): boolean { return this.revision.read.holds; }
   // The frame of the campaign as it is now: its revision's.
-  static of(campaign: Campaign): PlayerFrame {
+  static of(campaign: CampaignView): PlayerFrame {
     const revision = PlayerRevision.of(campaign);
     // Worked out under the campaign's own rules (its installation, OR-520), for this revision and its question: the
     // rows are the campaign's reading's, kept across the question (PlayerView.frameRows).
     return revision.asked('frame', () => new PlayerFrame(revision, this.keptRows(campaign)));
   }
   // The canonical immutable rows, without constructing the frame or any of its derived readings.
-  static keptRows(campaign: Campaign): FrameRows { return PlayerView.frameRows(campaign); }
+  static keptRows(campaign: CampaignView): FrameRows { return PlayerView.frameRows(campaign); }
   // What the company knows and perceives in this revision (the projection the rows are worded and marked by: the
   // knowledge boundary's door, OR-527), for the consumers that read the frame.
   get knowing(): Knowing { return Knowing.of(this.campaign); }
@@ -61,7 +61,7 @@ export class PlayerFrame {
   static readonly doer: readonly string[] = ['actor', 'site'];
   // The rows of a few schemas alone, as the frame would hold them, without building it (PlayerView.only): for a reader
   // that asks for those and nothing else, a journey's leg.
-  static only(campaign: Campaign, schemas: ReadonlySet<string>): FrameRows {
+  static only(campaign: CampaignView, schemas: ReadonlySet<string>): FrameRows {
     return PlayerView.only(campaign, schemas);
   }
   // What a consumer derives from the rows, worked out once for this revision: its name says what it is and whose.

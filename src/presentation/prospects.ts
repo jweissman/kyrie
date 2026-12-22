@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { type Operator, type World, ModuleWriter } from 'kyr-lang';
 import { PlayerRevision } from './player-revision';
 
@@ -16,7 +16,7 @@ export interface Prospect {
 export class Prospects {
   // What counts as coming to something, by the act's kind: a thing to be taken that cannot be taken now.
   static readonly gains = new Set(['take_item']);
-  static of(campaign: Campaign, depth = 3, budget = 400): Prospect[] {
+  static of(campaign: CampaignView, depth = 3, budget = 400): Prospect[] {
     const actor = campaign.playerActor!, start = campaign.world;
     const now = new Set(PlayerRevision.of(campaign).offered.filter(a => this.gains.has(a.schema ?? '')).map(a => a.id));
     const seen = new Set([start.key()]), found: Prospect[] = [];
@@ -43,7 +43,7 @@ export class Prospects {
   // did not before fires (a gate's opening, which is a rule's, not the act's), twice over at most. It is an
   // approximation of the campaign's tick (CampaignTick.answer): no clock, no creatures, no perceptions, and no rule
   // whose effects need a binding of its own; what it leaves out is the record's finding, not a contract.
-  private static step(campaign: Campaign, world: World, move: Operator): World {
+  private static step(campaign: CampaignView, world: World, move: Operator): World {
     const rules = (campaign.module.rules ?? []).filter(r => !JSON.stringify(r.effects).includes('"?'));
     let before = world, after = world.apply(move.success ?? []);
     for (let pass = 0; pass < 2; pass++) {
@@ -56,10 +56,10 @@ export class Prospects {
   }
   // The company's own moves in a world, as the campaign's planner takes them: no fight or other resolution but the
   // taking of a thing, which is what is looked for.
-  private static moves(campaign: Campaign, world: World, actor: string): Operator[] {
+  private static moves(campaign: CampaignView, world: World, actor: string): Operator[] {
     return campaign.operators.applicable(world, actor).filter(a => !a.resolve || this.gains.has(a.schema ?? ''));
   }
-  private static prospect(campaign: Campaign, chain: Operator[], gain: Operator): Prospect {
+  private static prospect(campaign: CampaignView, chain: Operator[], gain: Operator): Prospect {
     const item = gain.bindings?.find ?? '', place = gain.bindings?.site ?? '', world = campaign.world;
     const actor = campaign.playerActor!, facts = world.related('knows', actor).map(r => r.args[1]!);
     const leads = world.relates('leadsTo') && world.related('leadsTo')
@@ -68,7 +68,7 @@ export class Prospects {
     return { first: chain[0]!.id, chain: chain.map(a => a.id), gain: gain.id, item, place, known: !!(leads || seen) };
   }
   // What the page may say of it: only what the company knows of (the record's knowledge-safety line).
-  static told(campaign: Campaign, depth = 3): Prospect[] {
+  static told(campaign: CampaignView, depth = 3): Prospect[] {
     return this.of(campaign, depth).filter(p => p.known);
   }
 }

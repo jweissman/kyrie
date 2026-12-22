@@ -1,6 +1,6 @@
 import { ReadoutReads } from '../campaign/readout-reads';
 import { KeptParts } from '../presentation/kept-parts';
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { CharacterSheets } from '../presentation/character-sheet';
 import type { PlayerSnapshot } from '../presentation/player-view';
 import type { Grouped } from '../presentation/grouping-types';
@@ -14,7 +14,7 @@ import type { Creature } from '../creature';
 // out, each part a field that throws when read (ScreenBeside.sheeted, OR-9570).
 export class MemberSheets {
   // creature: the member as the readout has them (ScreenModel.party reads it for their likeness).
-  static of(m: PlayerSnapshot['party'][number], campaign: Campaign, grouped: Grouped,
+  static of(m: PlayerSnapshot['party'][number], campaign: CampaignView, grouped: Grouped,
     at: { unlit: boolean; ref?: string; creature?: Creature }): Pick<MemberRow, 'abilities' | 'overlays'>
     & { sheeted: Pick<MemberRow, 'sheet' | 'development'> } {
     const { creature, ...rest } = at;
@@ -27,7 +27,7 @@ export class MemberSheets {
     const keep = !developing && CharacterSheets.keeping && KeptParts.keeping;
     return { abilities: AbilityRows.of(m), ...keep ? ReadoutReads.memo(campaign, key, read) : read() };
   }
-  private static parts(campaign: Campaign, id: string, at: { ref?: string; unlit: boolean }, acts: Act[]) {
+  private static parts(campaign: CampaignView, id: string, at: { ref?: string; unlit: boolean }, acts: Act[]) {
     const record = ReadoutReads.creature(campaign, id);
     const offered = new Set(this.offered(acts));
     return { overlays: record ? this.overlays(campaign, record) : [],
@@ -36,13 +36,13 @@ export class MemberSheets {
   private static offered(acts: Act[]): string[] {
     return acts.flatMap(a => [...a.command ? [a.command] : [], ...this.offered(a.children ?? [])]);
   }
-  private static overlays(campaign: Campaign, c: Creature) {
+  private static overlays(campaign: CampaignView, c: Creature) {
     const all = Overlays.contributions(c);
     return Overlays.of(c).map(([oid, o]) => ({ id: oid, name: o.name, role: o.role,
       grants: all.filter(x => x.source === oid).map(x => x.kind === 'skill' ? `${this.named(campaign, x.value)} (skill)`
         : x.kind === 'gear' ? campaign.catalog.get(x.value).name : x.kind === 'gold' ? `+${x.value} coin` : x.value) }));
   }
-  private static named(campaign: Campaign, id: string): string {
+  private static named(campaign: CampaignView, id: string): string {
     return campaign.module.entities.find(e => e.id === id)?.name ?? id;
   }
 }

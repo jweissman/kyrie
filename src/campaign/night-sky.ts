@@ -2,7 +2,7 @@ import { ModuleWriter } from 'kyr-lang';
 import { SettingPort } from '../ports/setting-port';
 import { Calendar } from './calendar';
 import { PartyCapabilities } from '../rules/party-capabilities';
-import type { Campaign } from './campaign';
+import type { CampaignView } from '../campaign-view';
 import { PlaceShelter } from './place-shelter';
 
 // A month of Imbar is a moon: thirty days from new to new.
@@ -27,7 +27,7 @@ export class NightSky {
   // OR-13), one who came alone told of their own.
   // Of a place and the hour as the screen says them, never the screen itself: the night's telling reads it in the
   // middle of the act that watches the sky, when no frame may be built (MT-24).
-  static of(campaign: Campaign, at: { place: string; daylight: string }): Night | undefined {
+  static of(campaign: CampaignView, at: { place: string; daylight: string }): Night | undefined {
     const start = campaign.readout.calendar;
     // Under the sky as the narrator reckons it (PlaceShelter): a town's green declares no shelter and is out of
     // doors (the instrument had read only places that declare themselves open: Porthalen's green had no sky at night).
@@ -43,7 +43,7 @@ export class NightSky {
       ...own ? { own } : {} };
   }
   // Whose sign it is, of the company's, if one was born under it: by name, and whether they came alone.
-  private static born(campaign: Campaign, sign: string): Night['own'] {
+  private static born(campaign: CampaignView, sign: string): Night['own'] {
     const ids = campaign.readout.partyIds;
     const under = campaign.readout.creatures.find(c => ids.includes(c.id) && c.sign === sign);
     return under && { name: under.name, alone: ids.length === 1 };
@@ -51,7 +51,7 @@ export class NightSky {
   // Whether anyone of the company reads the stars: trained in Astronomy (or the wayfinding and lore that read them
   // too), or granted the capability by the world (the old orrery turned: the company's, where training is one's own).
   private static readonly readers = ['astronomy', 'wayfinding', 'lore'];
-  private static reader(campaign: Campaign): boolean {
+  private static reader(campaign: CampaignView): boolean {
     const ids = new Set(campaign.readout.partyIds), who = campaign.playerActor ?? 'party', w = campaign.world;
     return (w.relates('capable') && w.test(ModuleWriter.call('capable', who, 'astronomy')))
       || campaign.readout.creatures.filter(c => ids.has(c.id))

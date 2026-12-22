@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { type Entity, Spatial, type World, EntityIndex } from 'kyr-lang';
 import { TradeModel, type Counter } from './trade-model';
 import type { Screen } from './screen-types';
@@ -26,14 +26,14 @@ export class Services {
   }
   // Kept from one world to the next while nothing it read has been written and every name it words is as it was
   // (see KeptParts): every counter of the town read for every page, a seventh of it (OR-91).
-  static of(campaign: Campaign, names: Names): NonNullable<Screen['services']> {
+  static of(campaign: CampaignView, names: Names): NonNullable<Screen['services']> {
     const world = campaign.world;
     return KeptParts.named(world, `services:${campaign.playerActor ?? 'party'}`, { from: '', names },
       asked => this.read(campaign, world, asked));
   }
   // The counters where the company stands (the trade view: ScreenViews), kept from one world to the next while
   // nothing they read is written and every name they word is as it was; whole, read afresh (its oracle's).
-  static counters(campaign: Campaign, here: string, names: Names, whole = false): Counter[] {
+  static counters(campaign: CampaignView, here: string, names: Names, whole = false): Counter[] {
     const world = campaign.world, read = this.sold.bind(this, world, { here, catalog: campaign.catalog });
     return whole ? read(names)
       : KeptParts.named(world, `trade:${campaign.playerActor ?? 'party'}`, { from: here, names }, read);
@@ -41,7 +41,7 @@ export class Services {
   private static sold(world: World, at: { here: string; catalog: ItemCatalog }, names: Names): Counter[] {
     return TradeModel.at(world, at.here, names, at.catalog);
   }
-  private static read(campaign: Campaign, world: World, names: Names): NonNullable<Screen['services']> {
+  private static read(campaign: CampaignView, world: World, names: Names): NonNullable<Screen['services']> {
     const here = world.one('at', campaign.playerActor ?? 'party');
     const byId = EntityIndex.of(campaign.module.entities).byId;
     const town = here && Spatial.ancestry(byId, here).find(e => e.space?.kind === 'settlement');

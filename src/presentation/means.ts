@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { Screen } from './screen-types';
 import type { ItemCatalog } from '../item-catalog';
 import type { Change } from 'kyr-lang';
@@ -13,7 +13,7 @@ import { CompanyRecall } from './company-recall';
 export interface Lead { way: string; needs: string[]; from: { seller: string; at?: string; kind: string }[] }
 export class Means {
   // For each barred way on (see Threshold), what it needs and who has it.
-  static leads(campaign: Campaign, screen: Screen, barred: Set<string>): Lead[] {
+  static leads(campaign: CampaignView, screen: Screen, barred: Set<string>): Lead[] {
     const w = campaign.world, here = screen.place.id, wanting = SkillReading.read(campaign).wanting;
     return screen.exits.filter(e => barred.has(e.id)).map(e => {
       const passage = w.related('connects').find(r => r.args[1] === here && r.args[2] === e.destination.id)?.args[0];
@@ -27,7 +27,7 @@ export class Means {
   static item(catalog: ItemCatalog, kind: string): string | undefined { return catalog.find(kind)?.name; }
   // Who sells a kind it needs, or a kind that gives a skill it needs (a kind of the catalog kept on a shelf, or a
   // good of the module's own, sold).
-  static sources(campaign: Campaign, needs: string[]): Lead['from'] {
+  static sources(campaign: CampaignView, needs: string[]): Lead['from'] {
     const w = campaign.world, kinds = this.kinds(campaign.catalog, needs);
     const sold = [...this.shelves(campaign.module.initial).filter(([, kind]) => kinds.has(kind)),
     ...w.relates('sells') ? w.related('sells').filter(r => kinds.has(r.args[1]!))

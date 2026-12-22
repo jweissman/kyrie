@@ -1,6 +1,6 @@
 import { Words } from './words';
 import { Sentences } from './sentences';
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { type Module, type Observation, type Predicate, ModuleWriter, EntityIndex, ObservationText, Senses, Delta,
   type WorldDelta } from 'kyr-lang';
 import { FictionalTime } from '../campaign/fictional-time';
@@ -27,7 +27,7 @@ export class GlanceLines {
   // as what happened (see here).
   // apart: what an opening told just before (Telling.apart), said again in no line here; where it met someone on the
   // road, what lies about them is its telling's, and no list of what is here follows it (OR-1687).
-  static of(campaign: Campaign, screen: Screen, at: { arrival: Arrival; recall: CompanyRecall; kept: Line[];
+  static of(campaign: CampaignView, screen: Screen, at: { arrival: Arrival; recall: CompanyRecall; kept: Line[];
     changed: string[]; delta?: WorldDelta; apart?: { texts: ReadonlySet<string>; met: boolean } }): Lines {
     const defs = this.defs(campaign.module), present = this.present(screen);
     // The place's own; else, where no line is its own (an opening's, an origin's), one set at it about nothing.
@@ -71,7 +71,7 @@ export class GlanceLines {
   // first word of either (cold play 4, CL-42). Not what is for sale, someone's, inside something, or a way's own
   // works (a portal stone's counterweight, said with the way), nor what is told already.
   static readonly listed = 3;
-  private static contents(campaign: Campaign, screen: Screen, at: { defs: Map<string, Observation>;
+  private static contents(campaign: CampaignView, screen: Screen, at: { defs: Map<string, Observation>;
     told: (string | undefined)[]; charge?: ReadonlySet<string> }): Glance['contents'] {
     const byId = EntityIndex.of(campaign.module.entities).byId, works = this.works(campaign.module);
     const lined = new Set(screen.observed.flatMap(o => {
@@ -91,7 +91,7 @@ export class GlanceLines {
   // What the company itself left changed here (a chest it opened), as it stands now: come back to, the place had been
   // told by its first sentence only, and what was done in it went unsaid (Quittance's QTC-10). By the world's record
   // of who changed what (changedBy), and the line's own subject, never the words.
-  private static left(campaign: Campaign, screen: Screen, defs: Map<string, Observation>): string[] {
+  private static left(campaign: CampaignView, screen: Screen, defs: Map<string, Observation>): string[] {
     const ours = new Set(['party', campaign.playerActor ?? '']);
     const w = campaign.world, changed = new Set(w.related('changedBy').filter(r => ours.has(r.args[1]!)).map(r => r.args[0]!));
     // Not whoever goes with the company: a shepherd's boy untied and following "rubs his wrists" had been news at

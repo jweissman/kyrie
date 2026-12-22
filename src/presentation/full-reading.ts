@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { Operator } from 'kyr-lang';
 import { Membership } from '../campaign/membership';
 import type { PublicChoice } from './action-presentation';
@@ -11,15 +11,15 @@ import { PlayerRevision } from './player-revision';
 // never dropping anyone already in the company.
 export interface Crowded { choice: PublicChoice; action: Operator }
 export class FullReading {
-  static read(campaign: Campaign): Crowded[] {
+  static read(campaign: CampaignView): Crowded[] {
     return PlayerRevision.of(campaign).reading('company full', () => this.crowded(campaign));
   }
-  private static crowded(campaign: Campaign): Crowded[] {
+  private static crowded(campaign: CampaignView): Crowded[] {
     return PlayerView.offer(campaign, Membership.crowded(campaign));
   }
   static readonly why = 'The company is full: you and three companions. Someone must stay behind first.';
   // Why this one cannot be taken: the company full, or with room for fewer than would join it (OR-8095).
-  static said(campaign: Campaign): string {
+  static said(campaign: CampaignView): string {
     const room = Math.max(0, Membership.most - campaign.readout.partyIds.length);
     return room === 0 ? this.why : `The company has room for ${room === 1 ? 'one more' : `${room} more`}: you and three`
       + ' companions at most. Someone must stay behind first.';

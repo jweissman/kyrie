@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { Screen } from './screen-types';
 import { type Entity, type Objective, type Operator, EntityIndex, Spatial, ObservationText, Chapters, WorldMemo }
   from 'kyr-lang';
@@ -30,7 +30,7 @@ export class Undertakings {
   // glance and the talk alike): each asker gets its own list. What it read (each aim's condition) noted again wherever
   // it is used again (WorldMemo): a journey's part kept by the aims held had read none of them.
   private static readonly holding = new WorldMemo<readonly Objective[]>();
-  static held(campaign: Campaign): Objective[] {
+  static held(campaign: CampaignView): Objective[] {
     const w = campaign.world, of = campaign.module.objectives ?? [];
     return [...this.holding.of(w, KeptParts.token(of), () => {
       // In a contested opening only its own aims, its drama (ContestedOpening): the origin's errand waits for the town.
@@ -39,19 +39,19 @@ export class Undertakings {
     })];
   }
   // The chapter an event opens, none in a contested opening: its drama heads the page, not the origin's errand.
-  static chapter(campaign: Campaign, perceptions: Parameters<typeof Chapters.opened>[1]) {
+  static chapter(campaign: CampaignView, perceptions: Parameters<typeof Chapters.opened>[1]) {
     return ContestedOpening.holds(campaign) ? undefined : Chapters.opened(campaign.module, perceptions);
   }
   // Only what the player chose to follow (the owner, 12 November: gold only after Follow this; with none followed, no
   // gold at all). The company's own errand is no longer followed for them: it is held, and offered to be followed.
-  static followed(campaign: Campaign, held = this.held(campaign)): Objective | undefined {
+  static followed(campaign: CampaignView, held = this.held(campaign)): Objective | undefined {
     const kept = campaign.tickState.current.following;
     // A contested opening's aim is followed without being taken up: its drama leads by gold, never "Take up this aim".
     if (ContestedOpening.holds(campaign)) { return ContestedLead.followed(campaign, held); }
     return kept?.chosen ? held.find(o => o.id === kept.id) : undefined;
   }
   // The company's own errand: the aim its origin sets (see Stakes.own); in an adventure with no origin, any it holds.
-  static errand(campaign: Campaign, o: Objective): boolean {
+  static errand(campaign: CampaignView, o: Objective): boolean {
     return Stakes.own(o) || !this.originated(campaign);
   }
   // The errand the life itself sets, in the background of whatever it takes on: its origin's or its kin's (Stakes.own),
@@ -62,7 +62,7 @@ export class Undertakings {
   // time (an eighth of a golden-walk turn, the performance map's profile of 24 November), and a module is not changed
   // only by what play adds (an item found, a recipe), never an origin's part, which are there from the install.
   private static readonly origins = new WeakMap<object, boolean>();
-  private static originated(campaign: Campaign): boolean {
+  private static originated(campaign: CampaignView): boolean {
     const m = campaign.module, known = this.origins.get(m);
     if (known !== undefined) { return known; }
     const is = [...m.objectives ?? [], ...m.observations ?? [], ...m.entities].some(x => /^origin__/.test(x.id));
@@ -70,14 +70,14 @@ export class Undertakings {
     return is;
   }
   // Whether the player chose it (in the notes), not the game for them.
-  static chosen(campaign: Campaign): boolean {
+  static chosen(campaign: CampaignView): boolean {
     const kept = campaign.tickState.current.following;
     return !!kept?.chosen && this.held(campaign).some(o => o.id === kept.id);
   }
   // The aim followed, where a journey set out for is a place it names (or within one): only such a journey ends when
   // the aim changes. One of the player's own (a march-stone on the map) had been dropped on the road when the debt
   // went on from "you owe" to "ask at the inn", and could not be gone on with.
-  static aimedAt(campaign: Campaign, destination: string): string | undefined {
+  static aimedAt(campaign: CampaignView, destination: string): string | undefined {
     const followed = this.followed(campaign);
     if (!followed) { return undefined; }
     const def = (campaign.module.objectives ?? []).find(o => o.id === followed.id);
@@ -86,23 +86,23 @@ export class Undertakings {
     return def && this.places(campaign, def).some(p => within.includes(p)) ? followed.id : undefined;
   }
   // What an aim names: its places, people and things (Stakes.named).
-  static names(campaign: Campaign, o: Objective): Set<string> { return Stakes.named(campaign, o); }
+  static names(campaign: CampaignView, o: Objective): Set<string> { return Stakes.named(campaign, o); }
   // The aims as the page shows them: the one followed first, then as they bear on where the company stands (see
   // Stakes.here); in words, and by id.
 // The places of the aims held, and of the one followed: what a list of journeys leads with (TP-06: the a1 camp had
   // offered 36 set-outs by distance alone).
 // Whether a place come to is one the aim followed names, or lies within one (said there on arriving: Glance).
-  static bears(campaign: Campaign, screen: Pick<Screen, 'aims'>, here: string): boolean {
+  static bears(campaign: CampaignView, screen: Pick<Screen, 'aims'>, here: string): boolean {
     const byId = EntityIndex.of(campaign.module.entities).byId;
     const around = new Set([here, ...Spatial.ancestry(byId, here).map(e => e.id)]);
     return (screen.aims?.find(a => a.followed)?.places ?? []).some(p => around.has(p));
   }
-    static aimed(campaign: Campaign): { followed: string[]; held: string[] } {
+    static aimed(campaign: CampaignView): { followed: string[]; held: string[] } {
     const held = this.held(campaign), followed = this.followed(campaign, held);
     return { followed: followed ? this.places(campaign, followed) : [],
       held: held.flatMap(o => this.places(campaign, o)) };
   }
-    static shown(campaign: Campaign, held: { id: string; text: string }[], here: string) {
+    static shown(campaign: CampaignView, held: { id: string; text: string }[], here: string) {
     const followed = this.followed(campaign)?.id, chosen = this.chosen(campaign);
     const defs = new Map((campaign.module.objectives ?? []).map(o => [o.id, o]));
     // The aim followed first, the company's own errand, then the stories' aims, then the rest (see Stories): the
@@ -122,12 +122,12 @@ export class Undertakings {
       ...leads.length ? { leads } : {} };
   }
   // Which parts of it are done, where it is made of parts (AimParts: the Notes tell them under it, OR-468).
-  private static parts(campaign: Campaign, def: Objective | undefined) {
+  private static parts(campaign: CampaignView, def: Objective | undefined) {
     const parts = def ? AimParts.of(campaign, def, t => ObservationText.render(t, campaign.world)) : [];
     return parts.length ? { parts } : {};
   }
   // The leads spent: stale, nothing left to ask of them (every job on the notice paid).
-  static spent(w: Campaign['world']): Set<string> {
+  static spent(w: CampaignView['world']): Set<string> {
     if (!w.relates('askedOf') || !w.relates('stale')) { return new Set(); }
     const stale = new Set(w.related('stale').map(r => r.args[0]!));
     return new Set(w.related('askedOf').map(r => r.args[0]!).filter(f => stale.has(f)));
@@ -135,7 +135,7 @@ export class Undertakings {
   // The leads, a record apart from the aims (US-07, HP-01): each fact the company knows that names someone to ask of
   // it (askedOf: the notice on the well-post, the one chimney smoking), with who. A lead is not held: asking gives the
   // aim, and the lead's knowing is let go then, or it is spent once every job it tells of is paid.
-  static leads(campaign: Campaign): { id: string; text: string; ask: string[] }[] {
+  static leads(campaign: CampaignView): { id: string; text: string; ask: string[] }[] {
     const w = campaign.world;
     if (!w.relates('askedOf')) { return []; }
     const byId = EntityIndex.of(campaign.module.entities).byId, asked = new Map<string, string[]>();
@@ -145,7 +145,7 @@ export class Undertakings {
       .map(([fact, who]) => ({ id: fact, text: ObservationText.render(byId.get(fact)!.name!, w),
         ask: who.map(g => ObservationText.label(w, g)) }));
   }
-  private static rank(campaign: Campaign, def: Objective | undefined, id: string, followed?: string): number {
+  private static rank(campaign: CampaignView, def: Objective | undefined, id: string, followed?: string): number {
     return id === followed ? 0 : def && Stakes.own(def) ? 1 : Stories.of(campaign, id) ? 2 : 3;
   }
   // A work's own aim (somewhere named, to be gone into: its _sought) is part of another aim held for the same site,
@@ -153,7 +153,7 @@ export class Undertakings {
   // had stood as two quests for one place, neither saying what the other was to it (the owner's play of 10 November).
   // It is told under that aim as what is known of the place; followed, it stands alone.
   private static folded<T extends { id: string; text: string; followed?: true; places?: string[] }>(
-    campaign: Campaign, aims: T[]): (T & { about?: string[]; folds?: string[] })[] {
+    campaign: CampaignView, aims: T[]): (T & { about?: string[]; folds?: string[] })[] {
     const byId = EntityIndex.of(campaign.module.entities).byId, into = new Map<string, string>();
     for (const b of aims.filter(x => /_sought$/.test(x.id) && !x.followed)) {
       // The work itself: the first, most particular place its aim names (its outside, or its site).
@@ -173,7 +173,7 @@ export class Undertakings {
   // Of the acts led, each drawn for an aim held and not followed, with which aim that is: the held aim whose places
   // hold what it is done to or where it goes (the first, where more than one does). A held act had not said whose it
   // was, so no client nor pin could tell whether it brought that aim on (the lead's ruling on PF-03).
-  static heldFor(campaign: Campaign, screen: Screen, acts: Promoted[]): Promoted[] {
+  static heldFor(campaign: CampaignView, screen: Screen, acts: Promoted[]): Promoted[] {
     if (!acts.some(a => a.why === 'held')) { return acts; }
     const byId = EntityIndex.of(campaign.module.entities).byId, w = campaign.world;
     const places = this.held(campaign).filter(o => o.id !== this.followed(campaign)?.id)
@@ -191,7 +191,7 @@ export class Undertakings {
   // The choices that would teach the company something an aim held and not followed waits on, or where it lies (a
   // fact that leads to one of its places): only for those is someone it names led as worth a look. Taklinn, whom the
   // spiders job names, had been led nineteen turns running for the next rumour of the lands beyond (b2's walk).
-  static serving(campaign: Campaign, rows: readonly { choice: { id: string }; action: Operator }[]): Set<string> {
+  static serving(campaign: CampaignView, rows: readonly { choice: { id: string }; action: Operator }[]): Set<string> {
     const w = campaign.world, followed = this.followed(campaign)?.id;
     const aims = this.held(campaign).filter(o => o.id !== followed);
     if (!aims.length) { return new Set(); }
@@ -211,7 +211,7 @@ export class Undertakings {
   // a site among them (the barrow's outside, where the map has it); then what they lie in (the inn's town). For the
   // page to find the aim on the map and among the journeys by id, not by matching the aim's words against place names
   // (the owner, 4 November).
-  private static places(campaign: Campaign, o: Objective): string[] {
+  private static places(campaign: CampaignView, o: Objective): string[] {
     const byId = EntityIndex.of(campaign.module.entities).byId, w = campaign.world;
     const named = [...Stakes.named(campaign, o)].filter(id => byId.get(id)?.space);
     // A site's outside: a place outside the site a way joins to one of its rooms.
@@ -241,7 +241,7 @@ export class Undertakings {
   // might know where it is, when the map cannot show it (the product-design review's PD-12).
   // Not one the aim says where to find (see AimWords): "Kellen may know where" had been said of Kellen, whom the aim
   // was to find.
-  private static who(campaign: Campaign, o: Objective): string[] {
+  private static who(campaign: CampaignView, o: Objective): string[] {
     const w = campaign.world, byId = EntityIndex.of(campaign.module.entities).byId;
     if (!w.relates('pronouns')) { return []; }
     const placed = new Set(AimWords.strangers(w, o));

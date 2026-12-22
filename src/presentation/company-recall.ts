@@ -1,5 +1,5 @@
 import { EventDelta } from '../campaign/event-delta';
-import type { Campaign, CampaignEvent } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
 import { VisitedPlaces } from './visited-places';
 import { EntityIndex, Spatial, type Entity, Delta } from 'kyr-lang';
 import { CompanySenses } from './company-senses';
@@ -51,7 +51,7 @@ export class CompanyRecall {
       ? screen.exits.find(e => e.destination.id === came && !e.blocked) : undefined;
     return exit ? { back: exit.id } : {};
   }
-  static of(campaign: Campaign): CompanyRecall {
+  static of(campaign: CampaignView): CompanyRecall {
     const actor = campaign.playerActor ?? 'party', log = campaign.history;
     let r = this.logs.get(log);
     if (!r || r.actor !== actor || log.length - 1 < r.read || (r.read > 0 && log[r.read - 1] !== r.last)) {
@@ -81,7 +81,7 @@ export class CompanyRecall {
       ...last && this.eased(campaign, last) ? { eased: true } : {} });
   }
   // One command: what it was done to, where, and what it showed; and where it left the company.
-  private static take(campaign: Campaign, r: Read, event: CampaignEvent) {
+  private static take(campaign: CampaignView, r: Read, event: CampaignEvent) {
     const here = r.at.get(r.actor), whom = this.whom(campaign, event);
     if (whom) { r.talked.add(whom); }
     if (whom && here) { r.spoke.set(whom, here); r.saw.set(whom, here); }
@@ -145,7 +145,7 @@ export class CompanyRecall {
     return out;
   }
   // Whom a command spoke with: talking to them, asking them something, or one of the things written to be asked them.
-  static whom(campaign: Campaign, event: CampaignEvent): string | undefined {
+  static whom(campaign: CampaignView, event: CampaignEvent): string | undefined {
     if (event.speaker) { return event.speaker; }
     const op = campaign.operator(event.action), b = op?.bindings ?? {};
     return op?.schema === 'talk_to' ? b.person : op?.schema === 'ask' ? b.informant : undefined;
@@ -159,7 +159,7 @@ export class CompanyRecall {
   // than it was", two easier at each pull that fails). The next try is a fresh one, at a check the world has changed:
   // never a try done twice with nothing changed (OR-8094: owner10's commoner, the grate pulled twice at a likely chance
   // and failed, had been told nothing in the pit bore on the aim, the wrench out of the four).
-  private static eased(campaign: Campaign, event: CampaignEvent): boolean {
+  private static eased(campaign: CampaignView, event: CampaignEvent): boolean {
     if (event.result !== 'failure') { return false; }
     const act = campaign.module.actions.find(a => a.id === event.action.split('(')[0]);
     const dc = act?.resolve?.name === 'check' ? act.resolve.args[2] : undefined;
@@ -207,20 +207,20 @@ export class CompanyRecall {
   // Where the company knows what an aim names to be: a place is where it is; someone or something, here where it is
   // seen now, else where the company last saw it (sawAt). Where it has never seen them, nowhere: the aim's other words
   // (the town it names, who is to be asked) lead instead, never the world's truth (OR-880).
-  static whereabouts(campaign: Campaign, screen: Screen, id: string): string | undefined {
+  static whereabouts(campaign: CampaignView, screen: Screen, id: string): string | undefined {
     if (EntityIndex.of(campaign.module.entities).byId.get(id)?.space) { return id; }
     if ([...screen.people, ...screen.things].some(t => t.id === id)) { return screen.place.id; }
     return CompanyRecall.of(campaign).sawAt(id) ?? this.home(campaign, id);
   }
   // Never seen in this life, the company's own family where they keep: a son knows the inn his mother cooks at before
   // he sets out (the kin opening's way home to tell her had been lost with OR-880, test/honest-start; OR-951).
-  private static home(campaign: Campaign, id: string): string | undefined {
+  private static home(campaign: CampaignView, id: string): string | undefined {
     return CompanySenses.family(campaign, id) ? CompanySenses.kept(campaign.module, id) : undefined;
   }
   // The same without a screen, for the gold's parts that read an aim apart from any one place drawn (AimLeading,
   // Threshold, Outmatched and the rest: OR-881): someone or something standing where the company stands now is seen
   // there (as coming to a place sees what is in it: see met), else where the company last saw them.
-  static where(campaign: Campaign, id: string): string | undefined {
+  static where(campaign: CampaignView, id: string): string | undefined {
     if (EntityIndex.of(campaign.module.entities).byId.get(id)?.space) { return id; }
     const actor = campaign.playerActor ?? 'party', at = CompanySenses.standing(campaign, [actor, id]);
     const here = [...at].find(([, who]) => who.includes(actor))?.[0];
@@ -229,7 +229,7 @@ export class CompanyRecall {
   // A trader, or a thing for sale, where the company knows it to be (where), or, never seen, at the shop it keeps in a
   // town the company has been in: a town's shops are known by their signs (the herb-shop a door off the green, as the
   // walks about a town are offered), never by whoever stands in them now (OR-881).
-  static shop(campaign: Campaign, id: string): string | undefined {
+  static shop(campaign: CampaignView, id: string): string | undefined {
     const at = this.where(campaign, id), kept = at ? undefined : CompanySenses.kept(campaign.module, id);
     if (at || !kept) { return at; }
     const byId = EntityIndex.of(campaign.module.entities).byId, town = this.town(byId, kept);
@@ -239,7 +239,7 @@ export class CompanyRecall {
     return Spatial.ancestry(byId, place).find(e => e.space?.kind === 'settlement')?.id;
   }
   // Each where the company knows it to be (see whereabouts), or itself where it knows nowhere.
-  static placed(campaign: Campaign, screen: Screen, ids: Iterable<string>): string[] {
+  static placed(campaign: CampaignView, screen: Screen, ids: Iterable<string>): string[] {
     return [...ids].map(id => this.whereabouts(campaign, screen, id) ?? id);
   }
   read(text: string): boolean { return this.r.texts.has(text); }

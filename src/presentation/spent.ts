@@ -1,5 +1,5 @@
 import { EventDelta } from '../campaign/event-delta';
-import type { Campaign, CampaignEvent } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
 import { type Changed } from 'kyr-lang';
 import type { Candidate } from './promotion';
 import type { Screen } from './screen-types';
@@ -39,7 +39,7 @@ export class Spent {
     return this.tried.has(schema) || /^[a-z0-9]+__/.test(schema);
   }
   // The commands spent where the company stands, now (the turn: Screen.elapsed).
-  static here(campaign: Campaign, now: number): Set<string> {
+  static here(campaign: CampaignView, now: number): Set<string> {
     const r = this.of(campaign), here = r.at.get(r.actor);
     if (!here) { return new Set(); }
     const mark = r.marks.get(here) ?? 0;
@@ -48,7 +48,7 @@ export class Spent {
   }
   // The candidates, those spent marked: an act done here with nothing new (its command, or what it is led for), and a
   // way to a place with nothing new for now (Glance.idle); never what cannot wait, nor the followed aim's own step.
-  static mark(campaign: Campaign, screen: Pick<Screen, 'elapsed'>, at: { idle?: ReadonlySet<string>; aimed: boolean },
+  static mark(campaign: CampaignView, screen: Pick<Screen, 'elapsed'>, at: { idle?: ReadonlySet<string>; aimed: boolean },
     cands: Candidate[]): Candidate[] {
     const spent = this.here(campaign, screen.elapsed);
     return cands.map(c => this.is(c, spent, at) ? { ...c, spent: true as const } : c);
@@ -68,7 +68,7 @@ export class Spent {
     const ids = cands.filter(c => c.spent).flatMap(c => [c.choice, ...c.command ? [c.command] : []]);
     return ids.length ? { spent: [...new Set(ids)] } : {};
   }
-  private static of(campaign: Campaign): Read {
+  private static of(campaign: CampaignView): Read {
     const actor = campaign.playerActor ?? 'party', log = campaign.history;
     let r = this.logs.get(log);
     if (!r || r.actor !== actor || log.length < r.read || (r.read > 0 && log[r.read - 1] !== r.last)) {

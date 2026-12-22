@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { Operator } from '../campaign/planner';
 import type { Focus, Conversation } from '../session/focus';
 import { CampaignReading } from './campaign-reading';
@@ -23,22 +23,22 @@ export interface SessionHolder { readonly state: SessionViewState }
 // question (reading); what turns on the question too is kept with the revision (asked). Which fold is visibly open is
 // the renderer's; what question is active and what belongs to it is the engine's.
 export class PlayerRevision {
-  private static readonly kept = new WeakMap<Campaign, PlayerRevision>();
-  private static readonly held = new WeakMap<Campaign, SessionHolder>();
+  private static readonly kept = new WeakMap<CampaignView, PlayerRevision>();
+  private static readonly held = new WeakMap<CampaignView, SessionHolder>();
   // Off (a spec's oracle): every reading worked out afresh, as if no revision were kept.
   static keeping = true;
   private static readonly placed: SessionViewState = Object.freeze({ focus: Object.freeze({ kind: 'place' as const }) });
   private readonly asks = new Map<string, unknown>();
   private constructor(readonly read: CampaignReading, readonly question: EngineQuestion,
     readonly session: SessionViewState) {}
-  get campaign(): Campaign { return this.read.campaign; }
-  get world(): Campaign['world'] { return this.read.world; }
+  get campaign(): CampaignView { return this.read.campaign; }
+  get world(): CampaignView['world'] { return this.read.world; }
   get offered(): readonly Operator[] { return this.read.offered; }
   // The session whose view of this campaign a revision reads (PlaySession): one a campaign.
-  static attend(campaign: Campaign, holder: SessionHolder): void { this.held.set(campaign, holder); }
+  static attend(campaign: CampaignView, holder: SessionHolder): void { this.held.set(campaign, holder); }
   // The revision of the campaign as it is now: the one kept while neither its campaign's reading nor the question nor
   // the session's view has changed, else a new one.
-  static of(campaign: Campaign): PlayerRevision {
+  static of(campaign: CampaignView): PlayerRevision {
     const read = CampaignReading.of(campaign, this.keeping);
     const session = this.held.get(campaign)?.state ?? this.placed, kept = this.kept.get(campaign);
     const kind = this.kind(campaign, session.focus);
@@ -49,7 +49,7 @@ export class PlayerRevision {
     this.kept.set(campaign, now);
     return now;
   }
-  private static kind(campaign: Campaign, focus: Focus): EngineQuestion['kind'] {
+  private static kind(campaign: CampaignView, focus: Focus): EngineQuestion['kind'] {
     return !campaign.running ? 'ended' : campaign.fighting ? 'fight' : focus.kind;
   }
   // What a reader derives from the campaign as this revision reads it, worked out once for its campaign's reading

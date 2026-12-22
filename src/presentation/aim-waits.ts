@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { type Call, type Objective, type Operator, type Predicate, ModuleWriter } from 'kyr-lang';
 import { AimAdvances } from './aim-advances';
 import { Undertakings } from './undertakings';
@@ -20,7 +20,7 @@ export class AimWaits {
   static readonly slept = 'Your aim waits until you have slept.';
   static readonly light = 'Your aim waits for the light.';
   static readonly now = 'Your aim waits: nothing that would further it can be done now.';
-  static of(campaign: Campaign, def: Objective | undefined = Undertakings.followed(campaign)): AimWait | undefined {
+  static of(campaign: CampaignView, def: Objective | undefined = Undertakings.followed(campaign)): AimWait | undefined {
     if (!def) { return undefined; }
     const ids = AimAdvances.schemas(campaign, def), acts = campaign.module.actions.filter(a => ids.has(a.id));
     if (!acts.length || acts.length !== ids.size) { return undefined; }
@@ -36,7 +36,7 @@ export class AimWaits {
   }
   // The aim waiting: the bed, weary, gold, said with why; else what stands said, and nothing toward the aim's place
   // led, since nothing is to be had there now (Holgar's salt-house, four times).
-  static led(campaign: Campaign, at: { acts: Promoted[]; cands: Candidate[] }):
+  static led(campaign: CampaignView, at: { acts: Promoted[]; cands: Candidate[] }):
     { acts: Promoted[]; continuance: Continuance } | undefined {
     const wait = this.of(campaign);
     if (!wait) { return undefined; }
@@ -54,7 +54,7 @@ export class AimWaits {
   // spend a development is led as ever, for that wants no sleep.
   static readonly rest = 'You are weary: rest before you go on.';
   // Where weariness bars every act the aim wants, its wait says so instead (led: until you have slept).
-  static rested(campaign: Campaign, screen: Pick<Screen, 'expedition'>, at: { acts: Promoted[]; cands: Candidate[] }):
+  static rested(campaign: CampaignView, screen: Pick<Screen, 'expedition'>, at: { acts: Promoted[]; cands: Candidate[] }):
     { acts: Promoted[]; continuance: Continuance } | undefined {
     if (!screen.expedition.weary || this.of(campaign)?.weary) { return undefined; }
     const bed = at.cands.find(c => !c.barred && !c.held && c.whys.includes('night'));
@@ -69,7 +69,7 @@ export class AimWaits {
   // What bars an act wherever it is done: a requirement on the one who acts alone, or on nothing, that fails now; only
   // one that something must not be (not weary, not dark), never one that must come about, which going there and
   // waiting may bring (the cellar watched after dark is gone to by day, and waited in).
-  private static bar(campaign: Campaign, act: Operator, actor: string): Call | undefined {
+  private static bar(campaign: CampaignView, act: Operator, actor: string): Call | undefined {
     const who = act.parameters?.[0]?.name, own = this.done(act);
     return this.conjuncts(act.requires).flatMap(p => {
       const call = p.kind === 'not' ? p.value : undefined;

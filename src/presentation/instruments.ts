@@ -1,5 +1,5 @@
 import { PresentationResources } from '../ports/presentation-resources';
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { Screen } from './screen-types';
 import { NightSky } from '../campaign/night-sky';
 
@@ -19,7 +19,7 @@ export interface Instrument { id: 'sky' | 'provisions'; label: string; gloss: st
 // The provisions are known exactly, for the company can count its own pack; they bear on the moment when they run
 // short, or when night or the dark comes on.
 export class Instruments {
-  static of(campaign: Campaign, screen: Screen): Instrument[] {
+  static of(campaign: CampaignView, screen: Screen): Instrument[] {
     return [...this.sky(campaign, screen), this.provisions(screen)];
   }
   private static named(id: Instrument['id'], extra?: string): Pick<Instrument, 'label' | 'gloss'> {
@@ -27,7 +27,7 @@ export class Instruments {
     const v = voice?.instruments[id] ?? { label: id === 'sky' ? 'Sky' : 'Provisions', gloss: '' };
     return { label: v.label, gloss: extra ? `${v.gloss} ${extra}`.trim() : v.gloss };
   }
-  private static sky(campaign: Campaign, screen: Screen): Instrument[] {
+  private static sky(campaign: CampaignView, screen: Screen): Instrument[] {
     const n = NightSky.of(campaign, { place: screen.place.id, daylight: screen.expedition.daylight });
     if (!n) { return []; }
     const whose = n.own && (n.own.alone ? 'your own sign' : `${n.own.name}'s own sign`);
@@ -41,7 +41,7 @@ export class Instruments {
       ...n.dark && this.watched(campaign) ? { open: true as const, phase: n.phase } : {} }];
   }
   // Whether the act just done was lying back to watch the sky: it opens the instrument.
-  private static watched(campaign: Campaign): boolean {
+  private static watched(campaign: CampaignView): boolean {
     const last = campaign.history.at(-1);
     return !!last && last.result === 'success' && campaign.operator(last.action)?.schema === 'watch_sky';
   }

@@ -3,7 +3,7 @@ import { Guarded } from './guarded';
 import { KnownWays } from './known-ways';
 import { Knowing } from './knowing';
 import { EntityIndex } from 'kyr-lang';
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { Screen } from './screen-types';
 import type { Candidate } from './promotion';
 
@@ -19,16 +19,16 @@ import type { Candidate } from './promotion';
 export type Care = { step?: Candidate; said: string };
 export class AimCare {
   // Who of the company lies senseless and not dead, and whether their wounds are bound (care.kyr's woundsBound).
-  static down(campaign: Campaign, screen: Pick<Screen, 'party'>): { m: Screen['party'][number]; bound: boolean }[] {
+  static down(campaign: CampaignView, screen: Pick<Screen, 'party'>): { m: Screen['party'][number]; bound: boolean }[] {
     return screen.party.filter(m => m.hp <= 0 && !m.conditions.includes('slain'))
       .map(m => ({ m, bound: !!m.ref && CompanySenses.bound(campaign, m.ref) }));
   }
   // Whether a rest could still kill one of them: someone down whose wounds are not bound.
-  static dying(campaign: Campaign, screen: Pick<Screen, 'party'>): boolean {
+  static dying(campaign: CampaignView, screen: Pick<Screen, 'party'>): boolean {
     return this.down(campaign, screen).some(d => !d.bound);
   }
   // bed: the way toward a bed from here (AimContinuity.bed), if one is known.
-  static of(campaign: Campaign, screen: Screen, at: { cands: Candidate[]; bed?: Candidate; past?: string }):
+  static of(campaign: CampaignView, screen: Screen, at: { cands: Candidate[]; bed?: Candidate; past?: string }):
     Care | undefined {
     const down = this.down(campaign, screen);
     if (!down.length) { return undefined; }
@@ -60,7 +60,8 @@ export class AimCare {
   // The careful reader's second run (OR-10022): Aled down and bound in the mill's cellar, the way to a healer went up
   // into the yard to Captain Morrow, "A fight: beyond you", and back, and up again; read a room out too, or the gold
   // goes round a room further off. town: where the way goes on to; none for a healer's own room, the way's end.
-  static past(campaign: Campaign, screen: Screen, bed: Candidate, town?: (id: string) => boolean): string | undefined {
+  static past(campaign: CampaignView, screen: Screen, bed: Candidate, town?: (id: string) => boolean):
+    string | undefined {
     const to = bed.exit ? screen.exits.find(e => e.id === bed.exit)?.destination.id : undefined;
     if (!to) { return undefined; }
     const on = !town || town(to) ? [] : KnownWays.way(campaign, to, town, { able: true })?.legs.map(l => l.to) ?? [];
@@ -72,7 +73,7 @@ export class AimCare {
   // A way toward the town past no such band, taken where the nearest goes past one: its first room's way from here,
   // by the fewest legs, or none.
   // avoid: the places a way from here goes to only at a risk (risks).
-  static around(campaign: Campaign, cands: Candidate[], town: (id: string) => boolean,
+  static around(campaign: CampaignView, cands: Candidate[], town: (id: string) => boolean,
     avoid: ReadonlySet<string> = new Set()): Candidate | undefined {
     const here = Knowing.here(campaign);
     if (!here) { return undefined; }

@@ -3,7 +3,7 @@ import { HexBoundary } from '../hex-boundary';
 import type { ItemCatalog } from '../item-catalog';
 import { ItemKnown } from './item-known';
 import { Valuable } from '../campaign/valuable';
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { DeclaredReads, type Predicate, type Call, type Operator, ModuleWriter, ObservationText, WorldReceipts, type World } from 'kyr-lang';
 import { Outcome } from './outcome';
 import { Telling, type Moved } from './telling';
@@ -26,10 +26,10 @@ import { PlayerRevision } from './player-revision';
 export class Knowing {
   private readonly sights: { inView?: ReadonlySet<string>; present?: ReadonlySet<string>;
     visited?: ReadonlySet<string> } = {};
-  private constructor(readonly campaign: Campaign, readonly world: Campaign['world'],
+  private constructor(readonly campaign: CampaignView, readonly world: CampaignView['world'],
     readonly perceived: PlayerSnapshot) {}
   // The projection of the campaign's player revision, kept with it.
-  static of(campaign: Campaign): Knowing {
+  static of(campaign: CampaignView): Knowing {
     return PlayerRevision.of(campaign).reading('knowing', () =>
       new Knowing(campaign, campaign.world, PlayerView.observe(campaign)));
   }
@@ -42,33 +42,33 @@ export class Knowing {
     const id = this.campaign.module.entities.find(e => e.id === member)?.creatureId ?? member;
     return this.campaign.readout.creatures.find(c => c.id === id)?.state.hp ?? 0;
   }
-  static here(campaign: Campaign): string | undefined {
+  static here(campaign: CampaignView): string | undefined {
     return campaign.playerActor ? campaign.world.one('at', campaign.playerActor) : undefined;
   }
   // The kind of a thing the company is offered or sees (a ware on a counter: Streamvillage's iron spikes,
   // AimMeans.kit).
-  static kind(campaign: Campaign, id: string): string | undefined { return this.kindIn(campaign.world, id); }
+  static kind(campaign: CampaignView, id: string): string | undefined { return this.kindIn(campaign.world, id); }
   private static kindIn(w: World, id: string): string | undefined {
     return w.relates('itemKind') ? w.one('itemKind', id) : undefined;
   }
-  static standingWith(campaign: Campaign, company: string) {
+  static standingWith(campaign: CampaignView, company: string) {
     const world = campaign.world;
     return world.measures('standingWith')
       ? world.measured('standingWith').filter(m => m.call.args[1] === company && m.value > 0) : [];
   }
-  static grades(campaign: Campaign, id: string): Partial<Record<string, number>> {
+  static grades(campaign: CampaignView, id: string): Partial<Record<string, number>> {
     const world = campaign.world;
     return world.measures('grade') ? Object.fromEntries(world.measured('grade')
       .filter(m => m.call.args[0] === id && m.value > 0)
       .map(m => [/feature_(\w+)$/.exec(m.call.args[1] ?? '')?.[1] ?? '', m.value])) : {};
   }
-  static coin(campaign: Campaign, id: string): number | undefined {
+  static coin(campaign: CampaignView, id: string): number | undefined {
     const world = campaign.world;
     return world.measures('quantity') ? world.number(ModuleWriter.call('quantity', id, 'gold')) : undefined;
   }
   // Whether something holds of the company itself, or of the hour (a call on the company alone, or on nothing): weary,
   // dark. What it feels and sees of itself, never of anyone else (AimWaits: what bars the acts its aim wants).
-  static ownState(campaign: Campaign, call: Call): boolean {
+  static ownState(campaign: CampaignView, call: Call): boolean {
     const actor = campaign.playerActor ?? 'party';
     return call.args.every(a => a === actor) && campaign.world.test(call);
   }
@@ -76,13 +76,13 @@ export class Knowing {
   get present(): ReadonlySet<string> { return this.sights.present ??= new Set(this.perceived.present.map(e => e.id)); }
   // The marvels among what is in view (`Marvel.`: marvel(thing)), by id: the Atlas's uncanny, of what the company sees
   // (the screen's people and things, for the glance, which has them without asking the perception again).
-  static marvels(campaign: Campaign, inView: Iterable<string>): ReadonlySet<string> {
+  static marvels(campaign: CampaignView, inView: Iterable<string>): ReadonlySet<string> {
     const w = campaign.world;
     return new Set(w.relates('marvel') ? [...inView].filter(id => w.test(ModuleWriter.call('marvel', id))) : []);
   }
   // The room the company stands in, where it keeps it (the rules' keepsRoom: see Home), with the things standing in it
   // and those of the company left waiting there (waitsHere), of the people and things in view.
-  static kept(campaign: Campaign, at: { here: string; people: string[]; things: string[] }):
+  static kept(campaign: CampaignView, at: { here: string; people: string[]; things: string[] }):
     { fixtures: Set<string>; waiting: Set<string> } | undefined {
     const w = campaign.world, company = campaign.playerActor ?? 'party';
     if (!w.relates('keepsRoom') || !w.test(ModuleWriter.call('keepsRoom', company, at.here))) { return undefined; }
@@ -178,24 +178,24 @@ export class Knowing {
   }
   // The same opponents hold up a journey and an aim. The public choice id may be shortened or
   // disambiguated, while the grounded schema and the opponent it binds are stable.
-  static threats(campaign: Campaign, rows: readonly { action: Operator }[]): string[] {
+  static threats(campaign: CampaignView, rows: readonly { action: Operator }[]): string[] {
     return rows.filter(r => r.action.schema === 'attack').map(r => r.action.bindings?.opponent ?? '')
       .filter(g => g && !this.tolerates(campaign, g));
   }
   // Whether one who could be fought here lets the company be, as it shows (tolerates the company): no threat to it.
   // Read of the world as it stands, without working out what is perceived (so a leg's reading costs no perception).
-  static tolerates(campaign: Campaign, group: string): boolean {
+  static tolerates(campaign: CampaignView, group: string): boolean {
     const w = campaign.world, actor = campaign.playerActor ?? 'party';
     return w.relates('tolerates') && w.test(ModuleWriter.call('tolerates', group, actor));
   }
   // Whether one here warns the company off (warned: data/rules/inhabitants.kyr; how long they wait is Patience's).
-  static warns(campaign: Campaign, group: string): boolean {
+  static warns(campaign: CampaignView, group: string): boolean {
     const w = campaign.world, actor = campaign.playerActor ?? 'party';
     return w.relates('warned') && w.test(ModuleWriter.call('warned', group, actor));
   }
   // Who gives care where the company stands, able, and what (services.kyr's offers: a dressing, a bed): for
   // CompanyBed.here.
-  static caring(campaign: Campaign): { who: string; service: string; kind: 'healing' | 'lodging' }[] {
+  static caring(campaign: CampaignView): { who: string; service: string; kind: 'healing' | 'lodging' }[] {
     const w = campaign.world, call = ModuleWriter.call, at = Knowing.here(campaign);
     if (!at || !w.relates('offers') || !w.relates('serviceOf')) { return []; }
     return w.related('offers').flatMap(f => {
@@ -207,12 +207,12 @@ export class Knowing {
   // Whether a thing lying here is spoils to the company: of a valuable kind, and no one else's.
   // Whether a thing lies loose where the company stands, to be gathered up with the rest of what lies there (the
   // rules' loose: seen, no one's, not for sale, not in an unfriendly keeper's lair; OR-1870's pile).
-  static loose(campaign: Campaign, item: string): boolean {
+  static loose(campaign: CampaignView, item: string): boolean {
     const w = campaign.world, actor = campaign.playerActor ?? 'party', here = Knowing.here(campaign);
     return !!here && w.module.queries.some(q => q.name === 'loose')
       && w.test(ModuleWriter.call('loose', item, actor, here));
   }
-  static spoils(campaign: Campaign, item: string): boolean {
+  static spoils(campaign: CampaignView, item: string): boolean {
     const w = campaign.world;
     return Knowing.valuable(w, item) && !Knowing.theirs(w, item, campaign.playerActor ?? 'party');
   }
@@ -236,7 +236,7 @@ export class Knowing {
     const routed = !!owner && w.relates('routed') && w.test(ModuleWriter.call('routed', owner));
     return owner && !routed ? ObservationText.label(w, owner) : undefined;
   }
-  static postedLeads(campaign: Campaign): readonly string[] {
+  static postedLeads(campaign: CampaignView): readonly string[] {
     return this.posts.of(campaign.world, campaign.playerActor ?? 'party');
   }
   // Keep the declared posts while the same facts name their givers. The company's

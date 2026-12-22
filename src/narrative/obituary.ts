@@ -1,5 +1,5 @@
 import { EventDelta } from '../campaign/event-delta';
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { ObservationText, Endings, Delta } from 'kyr-lang';
 import type { CampaignEvent } from '../campaign/campaign-types';
 import type { CombatEvent } from '../model';
@@ -21,10 +21,10 @@ export class Obituary {
   // How the story ended, as every telling of it says it (the page's last page, the terminal, the runner): an ending the
   // world reached, else how the company fell. The terminal and the runner had said only that it had ended, the
   // barrow-king's minutes still counted over the dead (AB-04).
-  static ending(campaign: Campaign): { title: string; lines: string[]; memorial?: Memorial } {
+  static ending(campaign: CampaignView): { title: string; lines: string[]; memorial?: Memorial } {
     return Endings.reached(campaign.world, campaign.installations) ?? this.of(campaign);
   }
-  static of(campaign: Campaign): { title: string; lines: string[]; memorial?: Memorial } {
+  static of(campaign: CampaignView): { title: string; lines: string[]; memorial?: Memorial } {
     const unrisen = this.unrisen(campaign);
     if (unrisen) { return unrisen; }
     const events = campaign.history, last = [...events].reverse().find(e => e.combat.some(c => c.type === 'death'));
@@ -69,7 +69,7 @@ export class Obituary {
   }
   // The one who plays, fallen and not come round at a rest (Orsino's system shock: FieldUse.shock), with someone of the
   // company still standing over them (OR-683): where they fell, and when they died.
-  private static unrisen(campaign: Campaign): { title: string; lines: string[]; memorial: Memorial } | undefined {
+  private static unrisen(campaign: CampaignView): { title: string; lines: string[]; memorial: Memorial } | undefined {
     const first = campaign.readout.partyIds[0], history = campaign.history;
     const ref = campaign.module.entities.find(e => e.creatureId === first)?.id, dies = [ref ?? ''];
     const died = ref ? [...history].reverse().find(e => !e.combat.some(c => c.type === 'initiative')
@@ -88,7 +88,7 @@ export class Obituary {
     ], memorial: { name: who, place: where ?? '', how: `${who} fell, and did not come round.` } };
   }
   // What began it: being fallen on while doing something, or the company's own command.
-  private static began(campaign: Campaign, event: CampaignEvent, names: Map<string, string>): string {
+  private static began(campaign: CampaignView, event: CampaignEvent, names: Map<string, string>): string {
     const action = campaign.operator(event.prelude?.action ?? event.action);
     const words = action ? action.name.replace(/\{(\w+)\}/g, (_, k: string) => names.get(action.bindings?.[k] ?? '')
       ?? Telling.called(campaign, action.bindings?.[k] ?? k)) : '';
@@ -109,21 +109,21 @@ export class Obituary {
   }
   // Whom the company stood its ground against: a short wait, after which one who had warned it off came on, its warning
   // spent (data/rules/inhabitants.kyr: temper_closes, temper_defends, temper_keeps_post, temper_seizes).
-  private static stood(action: NonNullable<ReturnType<Campaign['operator']>>, event: CampaignEvent): string | undefined {
+  private static stood(action: NonNullable<ReturnType<CampaignView['operator']>>, event: CampaignEvent): string | undefined {
     if ((action.schema ?? action.id.split('(')[0]) !== 'wait' || !event.prelude) { return undefined; }
     return event.prelude.perceptions?.find(p => p.warningSpent)?.warningSpent;
   }
   // Who each creature is, as the company knew them (see BandNames).
-  private static names(campaign: Campaign): Map<string, string> { return BandNames.of(campaign); }
+  private static names(campaign: CampaignView): Map<string, string> { return BandNames.of(campaign); }
   // A wound that struck it by its condition's name ("Bleeding"), not its id: Orsino's bleed had been told as "Bleed".
-  private static thing(campaign: Campaign, id: string): string {
+  private static thing(campaign: CampaignView, id: string): string {
     const bare = id.replace(/^.*?:/, '');
     const condition = Object.hasOwn(Content.statuses, bare) ? Content.statuses[bare] : undefined;
     return condition?.name ?? Telling.called(campaign, bare);
   }
   // Where the company was when it happened: where the last move up to then had taken it (it may have gone on since,
   // carrying whoever fell).
-  private static scene(campaign: Campaign, event: CampaignEvent): string | undefined {
+  private static scene(campaign: CampaignView, event: CampaignEvent): string | undefined {
     const who = campaign.playerActor ?? 'party', history = campaign.history;
     for (const e of history.slice(0, history.indexOf(event) + 1).reverse()) {
       const at = Delta.facts(EventDelta.of(e), 'at').find(a => a.length === 2 && a[0] === who)?.[1];
@@ -132,7 +132,7 @@ export class Obituary {
     return undefined;
   }
   // What the blow was struck with: a weapon, or its own (its mandibles), or an ability.
-  private static weapon(campaign: Campaign, combat: CombatEvent[], blow: Harm): string {
+  private static weapon(campaign: CampaignView, combat: CombatEvent[], blow: Harm): string {
     const attack = [...combat].reverse().find((c): c is Of<'attack'> => c.type === 'attack' && c.target === blow.target
       && c.actor === blow.actor);
     const striker = campaign.readout.creatures.find(c => c.id === blow.actor);

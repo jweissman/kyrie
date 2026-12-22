@@ -1,4 +1,4 @@
-import type { Campaign, CampaignEvent } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
 import type { Frame } from '../creation/protocol';
 import type { Question } from '../frame/talk-question';
 import type { TalkLine } from '../frame/talk-lines';
@@ -50,7 +50,7 @@ export class SessionFocus {
     this.now = { ...this.now, conversation: { ...c, untold: { ...c.untold, greeted: lines } } };
   }
   // A command of its own (focus:…): no time, no world fact. Asked to go on, the turn said (SpeechOwed).
-  command(command: string, campaign: Campaign): string | undefined {
+  command(command: string, campaign: CampaignView): string | undefined {
     const parsed = Focusing.parse(command);
     if (!parsed) { throw new Error(`Unknown focus: ${command}`); }
     if (parsed.kind === 'on') { return this.on(); }
@@ -114,7 +114,7 @@ export class SessionFocus {
   }
   // What the act about to be done is, as the focus reads it after: the act, where the company stands, how long since,
   // and (in a talk) what could be said to them as the question last asked had it.
-  ahead(campaign: Campaign, id: string): Ahead {
+  ahead(campaign: CampaignView, id: string): Ahead {
     const heard = this.now.focus.kind === 'talk' ? this.seen?.question.talk?.rows.flatMap(r => r.command ?? [])
       : undefined;
     const op = campaign.operator(id) ?? campaign.offered().find(o => o.id === id);
@@ -123,7 +123,7 @@ export class SessionFocus {
   }
   // After an act of the world: the focus its kind sets, and its words, for the lines. fought: whether a fight was
   // fought in it.
-  after(campaign: Campaign, act: { command: string; event: CampaignEvent; ahead: Ahead; fought: boolean }): void {
+  after(campaign: CampaignView, act: { command: string; event: CampaignEvent; ahead: Ahead; fought: boolean }): void {
     const { op, at, elapsed, heard } = act.ahead, moved = at !== Focusing.where(campaign);
     const person = op?.schema === 'talk_to' ? Focusing.whom(op) : undefined;
     const row = this.seen?.question.talk?.rows.find(r => r.command === act.command), said = row?.label;

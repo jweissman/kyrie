@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { CompanySenses } from './company-senses';
 import { PresenterNode } from './presenter-graph';
 import { ModuleWriter, type Operator, type Predicate, type World } from 'kyr-lang';
@@ -11,7 +11,7 @@ export class Companions {
   private static readonly making = new WeakMap<object, Operator[]>();
   // Only those the company could pay to join it (CompanySenses.affordable; OR-8851: on pufopude a would-be companion
   // had been marked as one who might join, and no row asked them, the company short of their price).
-  static possible(campaign: Campaign): Set<string> {
+  static possible(campaign: CampaignView): Set<string> {
     const actor = campaign.playerActor, world = campaign.world;
     if (!actor || !world.relates('willing')) { return new Set(); }
     return this.seen.of(world, actor);

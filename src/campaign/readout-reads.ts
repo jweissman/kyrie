@@ -1,7 +1,7 @@
 import { Caches, KeptReading, type Kept, type Module, WorldReads } from 'kyr-lang';
 import type { Creature } from '../creature';
 import { Equality } from '../equality';
-import type { Campaign } from './campaign';
+import type { CampaignView } from '../campaign-view';
 
 // What a reading read of a campaign's readout beyond its world, each part by its stamp (the presenter graph's first
 // prerequisite, presenter-graph-2026-12-15.md: `campaign.readout` reads everything, WorldReads.all(), so nothing that
@@ -37,25 +37,25 @@ export class ReadoutReads {
   // The module the readings kept were read of.
   private static of?: WeakRef<Module>;
   // A creature as it stands now (the readout's own record: never change it), read by its stamp.
-  static creature(campaign: Campaign, id: string): Creature | undefined {
+  static creature(campaign: CampaignView, id: string): Creature | undefined {
     const store = campaign.tickState.creatures;
     this.saw({ part: 'creature', id, stamp: store.versionOf(id) });
     return store.has(id) ? store.peek(id) : undefined;
   }
   // Every creature, read by the list of them (any change to any is a change to it).
-  static creatures(campaign: Campaign): readonly Creature[] {
+  static creatures(campaign: CampaignView): readonly Creature[] {
     const all = this.readout(campaign).creatures;
     this.saw({ part: 'creatures', id: '', stamp: all });
     return all;
   }
   // Who is of a group, by its list.
-  static inhabitants(campaign: Campaign, group: string): readonly string[] | undefined {
+  static inhabitants(campaign: CampaignView, group: string): readonly string[] | undefined {
     const ids = this.readout(campaign).inhabitants[group];
     this.saw({ part: 'inhabitants', id: group, stamp: ids });
     return ids;
   }
   // The planners' waiting (see Agency.explain), by its words.
-  static waiting(campaign: Campaign): Readonly<Record<string, number>> | undefined {
+  static waiting(campaign: CampaignView): Readonly<Record<string, number>> | undefined {
     const waiting = this.readout(campaign).waiting;
     this.saw({ part: 'waiting', id: '', stamp: JSON.stringify(waiting ?? {}) });
     return waiting;
@@ -63,7 +63,7 @@ export class ReadoutReads {
 
   // A reading of the world and the readout kept for this campaign's module and key, while nothing it read of either has
   // been written (KeptReading.holds, and each part's stamp the same): the value kept, else read afresh.
-  static memo<T>(campaign: Campaign, key: string, read: () => T): T {
+  static memo<T>(campaign: CampaignView, key: string, read: () => T): T {
     if (!this.keeping) { return read(); }
     const module = campaign.world.module;
     // Read of another module now (an install, a placement taken up): every reading kept is let go, since none can hold
@@ -85,7 +85,7 @@ export class ReadoutReads {
   // A reading done afresh, with what it read of the readout; kept where it read the world by name (none where it read
   // everything). What it read of the world is noted in the reading it was within (KeptReading.read), and so is what
   // it read of the readout (saw).
-  static read<T>(campaign: Campaign, read: () => T): { value: T; kept?: ReadoutKept<T> } {
+  static read<T>(campaign: CampaignView, read: () => T): { value: T; kept?: ReadoutKept<T> } {
     const open: Open = { reads: new Map(), depth: WorldReads.depth + 1 };
     this.open.push(open);
     let now: { value: T; kept?: Kept<T> };
@@ -96,14 +96,14 @@ export class ReadoutReads {
   }
   // Whether a reading kept holds now: each part of the readout the same as it read it, and what it read of the world
   // (KeptReading.holds, which notes it where it holds); each part noted in turn.
-  static holds<T>(campaign: Campaign, kept: ReadoutKept<T>): boolean {
+  static holds<T>(campaign: CampaignView, kept: ReadoutKept<T>): boolean {
     if (!kept.readout.every(r => this.now(campaign, r) === r.stamp)) { return false; }
     if (!KeptReading.holds(campaign.world, kept.world)) { return false; }
     for (const r of kept.readout) { this.saw(r); }
     return true;
   }
   // A part's stamp as it is now.
-  private static now(campaign: Campaign, r: Read): unknown {
+  private static now(campaign: CampaignView, r: Read): unknown {
     if (r.part === 'creature') { return campaign.tickState.creatures.versionOf(r.id); }
     const readout = this.readout(campaign);
     return r.part === 'creatures' ? readout.creatures
@@ -116,7 +116,7 @@ export class ReadoutReads {
     WorldReads.all();
   }
   // The readout, its reading of everything noted nowhere: what of it is read is noted by its part (saw).
-  private static readout(campaign: Campaign): Campaign['readout'] { return WorldReads.apart(() => campaign.readout).value; }
+  private static readout(campaign: CampaignView): CampaignView['readout'] { return WorldReads.apart(() => campaign.readout).value; }
   // The oracle: the reading worked out whole, nothing kept, beside the value held.
   private static whole<T>(key: string, held: T, read: () => T): void {
     const keeping = this.keeping;

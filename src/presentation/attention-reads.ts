@@ -1,6 +1,6 @@
 // Layer: the generic player (presentation). Knows no setting; reads the module's schemas and what is perceived.
 import { ModuleLine } from 'kyr-lang';
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { Module, Operator } from 'kyr-lang';
 import { AimLeads } from './aim-leads';
 import { CompanyRecall } from './company-recall';
@@ -23,7 +23,7 @@ export class AttentionReads {
   private static readonly fixing = new WeakMap<Module, ReadonlySet<string>>();
   private static readonly payoffs = ['sell_valuable', 'train_member', 'learn_spell', 'take_item', 'take_out'];
   // The schemas to ground for the attention here, but for whoever could be fought (on, once attack's rows are in).
-  static schemas(campaign: Campaign, signs: readonly string[]): Set<string> {
+  static schemas(campaign: CampaignView, signs: readonly string[]): Set<string> {
     const families = campaign.operators.families, marvels = families.marvels(campaign);
     const want = new Set([...this.fixed(campaign.module), ...AimLeads.schemas(campaign),
       ...families.on(campaign, [...marvels, ...signs])]);
@@ -34,13 +34,13 @@ export class AttentionReads {
   // take-up's slot, EngineTakeUp; the runner's idle): what is fixed by the schemas' shape, the acts that teach
   // (AimLeads.teaching), the families' typing, searching and what names the world's marvels. Each is kept by module
   // and carried to one joined from it, so that the first telling leg of a life, or after a join, reads them kept.
-  static ready(campaign: Campaign): void {
+  static ready(campaign: CampaignView): void {
     const families = campaign.operators.families;
     this.fixed(campaign.module); AimLeads.teaching(campaign.module); families.ready(families.marvels(campaign));
   }
   // The signs perceived here and not seen before, by whom or what they are of ('' for the place's own), as the whole
   // perception has them (ArrivalAttention.signs), from what is sensed and what is in view alone.
-  static signs(campaign: Campaign): string[] {
+  static signs(campaign: CampaignView): string[] {
     const defs = GlanceLines.defs(campaign.module);
     if (![...defs.values()].some(d => d.aspect === 'sign')) { return []; }
     const recall = CompanyRecall.of(campaign);

@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { PresentationResources } from '../ports/presentation-resources';
 import type { Screen } from './screen-types';
 import type { Aspect, Sensed } from './glance-types';
@@ -17,7 +17,7 @@ import { CompanySenses } from './company-senses';
 export class Perception {
   // How far the company perceives a kind of thing: the farthest of the Atlas's reaches for it that the company has,
   // each for anyone or by a capability; none, nothing.
-  static range(campaign: Campaign, aspect: Aspect): number {
+  static range(campaign: CampaignView, aspect: Aspect): number {
     const actor = campaign.playerActor;
     if (!actor) { return 0; }
     return Math.max(0, ...AtlasRead.of(PresentationResources.atlas()).reach
@@ -26,7 +26,7 @@ export class Perception {
   }
   // By each way the company can see from here: what kind of thing lies along it within reach, and how many places
   // off the nearest is.
-  static sensed(campaign: Campaign, screen: Screen): Sensed[] {
+  static sensed(campaign: CampaignView, screen: Screen): Sensed[] {
     const range = this.range(campaign, 'companionship'), who = Companions.possible(campaign);
     if (!range || !who.size) { return []; }
     // Where each who could join stands: a few lookups, not every fact of where everyone is.
@@ -63,12 +63,12 @@ export class Perception {
   // What a way's row says of whoever is perceived along it (the owner, 17 November: a companion's icon on the Go lens
   // and no one on its rows broke its promise): them by name where the company knows them (has met them and been told
   // their name), else someone; and further on where they are past the way's own end.
-  static notes(campaign: Campaign, sensed: Sensed[]): Map<string, string> {
+  static notes(campaign: CampaignView, sensed: Sensed[]): Map<string, string> {
     return new Map(sensed.map(x => [x.to, x.who && CompanySenses.acquainted(campaign, x.who)
       ? `${CompanySenses.label(campaign, x.who)}${x.far > 1 ? ', further on,' : ','} who might go with you`
       : `someone${x.far > 1 ? ' further on' : ''} who might go with you`]));
   }
-  static shown(campaign: Campaign, screen: Screen): { sensed?: Sensed[] } {
+  static shown(campaign: CampaignView, screen: Screen): { sensed?: Sensed[] } {
     const sensed = this.sensed(campaign, screen);
     return sensed.length ? { sensed } : {};
   }

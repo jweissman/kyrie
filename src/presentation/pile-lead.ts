@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { Knowing } from './knowing';
 import type { Candidate } from './promotion';
 import type { Offered } from './offer';
@@ -11,7 +11,7 @@ import type { Offered } from './offer';
 // keeps its row.
 export class PileLead {
   static readonly take = /^take_item\(([^,)]+)/;
-  static of(promoted: Offered[], live: readonly Candidate[], campaign: Campaign | undefined,
+  static of(promoted: Offered[], live: readonly Candidate[], campaign: CampaignView | undefined,
     told: (c: Candidate) => Offered): { promoted: Offered[]; held: string[] } {
     const pile = live.find(c => c.does === 'take_pile');
     if (!pile || !campaign) { return { promoted, held: [] }; }
@@ -28,7 +28,7 @@ export class PileLead {
     return { promoted: promoted.flatMap(o => o === takes[0] ? [led] : takes.includes(o) ? [] : [o]), held };
   }
   // Whether an offered row takes up one thing lying loose where the company stands (data/rules/belongings.kyr).
-  private static loose(campaign: Campaign, command?: string): boolean {
+  private static loose(campaign: CampaignView, command?: string): boolean {
     const find = this.take.exec(command ?? '')?.[1];
     return !!find && Knowing.loose(campaign, find);
   }

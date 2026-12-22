@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { Candidate } from './promotion';
 import { EntityIndex, type Change } from 'kyr-lang';
 import type { Promoted } from './glance-types';
@@ -25,7 +25,7 @@ export class AimDemand {
   // or, where nothing here would meet the demand, what is said and the way on that is no step. Whether a demand holds
   // the aim is the world's (stands); which row meets it, or is the way on it holds, the glance's.
   // held: whether a demand holds the aim here, the world's (stands, as AimStand reads it).
-  static of(campaign: Campaign, at: { acts: Promoted[]; cands: Candidate[]; acting: Candidate[];
+  static of(campaign: CampaignView, at: { acts: Promoted[]; cands: Candidate[]; acting: Candidate[];
     held: ReturnType<typeof AimDemand.stands> }): { step: Candidate } | { said: string; on: string } | undefined {
     const { acts, cands, held } = at;
     const on = this.going(acts, cands, at.acting);
@@ -41,7 +41,7 @@ export class AimDemand {
   // whose standing some act of the world's changes, and the lead's step leaving this place, by a known way not back
   // the way the company came. Where the step is here (the drain, where what the aim waits on is taught), nothing holds
   // it. said: where no act the company can take now would meet it.
-  static stands(campaign: Campaign, stand: Stand, lead: AimLead): { keepers: string[]; said?: string } | undefined {
+  static stands(campaign: CampaignView, stand: Stand, lead: AimLead): { keepers: string[]; said?: string } | undefined {
     const frame = PlayerFrame.of(campaign), here = stand.here;
     const keepers = this.keepers(campaign, frame).filter(g => !lead.next.includes(g) && this.demands(campaign, g));
     const step = new Set(lead.next.map(id => CompanyRecall.where(campaign, id) ?? id));
@@ -60,11 +60,11 @@ export class AimDemand {
     return c && this.way(c) && !c.whys.includes('retreat') ? c : undefined;
   }
   private static way(c: Candidate): boolean { return !!c.exit || c.kind === 'travel' || c.choice.startsWith('travel:'); }
-  static keepers(campaign: Campaign, frame: PlayerFrame): string[] {
+  static keepers(campaign: CampaignView, frame: PlayerFrame): string[] {
     return [...new Set(Knowing.threats(campaign, frame.rows))];
   }
   // Whether any act of the world's would have them tolerate whoever does it, offered here or not.
-  private static demands(campaign: Campaign, keeper: string): boolean {
+  private static demands(campaign: CampaignView, keeper: string): boolean {
     return campaign.module.actions.some(a => this.tolerated(a.success ?? [], [keeper]));
   }
   // Whether an act's success has one of them tolerate the company.

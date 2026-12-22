@@ -1,0 +1,56 @@
+import type { Module, Operator, World } from 'kyr-lang';
+import type { CampaignDefinition, CampaignActor, InstalledModule } from './campaign/definition';
+import type { CampaignEvent, CampaignState } from './campaign/campaign-types';
+import type { Operators } from './campaign/operators';
+import type { CreatureStore } from './creature-store';
+import type { ItemCatalog } from './item-catalog';
+import type { Fighter } from './model';
+
+// A campaign as the player reads it (OR-10374; DR-350): what stands now, what has been done and what may be done, each
+// to be read and none of it changed. The player's readers (src/presentation, ui, frame, narrative, and the session's
+// that only read) take this, never the Campaign, which is one of these. What it has no name for is refused by the
+// type: the command and its end (execute, executeAsync, result, closeCommand, undo, mark), the world's writing
+// (commitWorld, applyAction, amend, refreshProjection, advanceWatch, settleWatch), installing, saving, copying, a
+// check's forced roll, and its own mutable parts (the clock's record and the creatures' store are here to read alone).
+// Its worlds are immutable values. Its module, its record's entries and its creatures are the runtime's own, given
+// uncopied: their lists and names are read-only here, but not what lies deeper in them. Never change them.
+export interface CampaignView {
+  // What stands.
+  readonly world: World;
+  readonly module: Readonly<Module>;
+  readonly catalog: ItemCatalog;
+  readonly installations: readonly InstalledModule[];
+  readonly installed: readonly string[];
+  readonly actors: readonly CampaignActor[];
+  readonly playerActor: string | undefined;
+  readonly partyIds: readonly string[];
+  readonly fighters: readonly Fighter[];
+  readonly elapsed: number;
+  readonly minutes: number | undefined;
+  readonly canonless: boolean;
+  readonly persistent: boolean;
+  readonly running: boolean;
+  // Read whole, noted as a reading of everything; and by its parts, noted nowhere (ReadoutReads stamps them).
+  readonly readout: Readonly<Omit<CampaignState, 'party' | 'creatures'>>
+    & { readonly creatures: CreatureStore['live'] };
+  readonly tickState: {
+    readonly definition: Readonly<Pick<CampaignDefinition, 'actors'>>;
+    readonly creatures: Pick<CreatureStore, 'version' | 'versionOf' | 'has' | 'peek' | 'live'>;
+    readonly current: Readonly<Omit<CampaignState, 'party' | 'creatures'>>;
+  };
+  // A reading kept while nothing it read of the world is written (KeptReading.memo).
+  readonly readWorld: (key: object, read: () => unknown, options?: { keep?: boolean; scope?: object }) => unknown;
+  // What has been done: its record, and whether a command is open on it or a fight of one waits on the player.
+  readonly history: readonly CampaignEvent[];
+  readonly command?: string;
+  readonly fighting: boolean;
+  // What may be done now.
+  readonly schemaList: readonly Operator[];
+  readonly operators: Operators;
+  operator(id: string): Operator | undefined;
+  offered(): readonly Operator[];
+  offeredOf(schemas: ReadonlySet<string>): readonly Operator[] | undefined;
+  // The rules it is played under, a reading made within them; and the mode its glances' grounds are drawn in.
+  within<T>(run: () => T): T;
+  readonly grounds?: 'production' | 'census' | 'strict';
+}

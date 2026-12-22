@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { type Objective, type Predicate, ModuleWriter, ObservationText, EntityIndex, Spatial } from 'kyr-lang';
 import { ObjectiveTarget, type ResolvedTarget } from './objective-target';
 
@@ -7,7 +7,7 @@ import { ObjectiveTarget, type ResolvedTarget } from './objective-target';
 // father went out by). In a gate-yard of a chandler, a herb-wife, a whaler and the protagonist's brother, the brother
 // had been fourth of four alike, and the bridge one of twelve ways (Mission 17, the place by salience).
 export class Stakes {
-  static of(campaign: Campaign): Set<string> {
+  static of(campaign: CampaignView): Set<string> {
     const w = campaign.world, ids = new Set<string>();
     for (const name of ['kinship', 'kin'].filter(n => w.relates(n))) {
       for (const r of w.related(name)) { ids.add(name === 'kin' ? r.args[1]! : r.args[0]!); }
@@ -26,16 +26,16 @@ export class Stakes {
   // aim" after it was packed).
   // Where its author says what it is pursued toward (Objective … toward keeper), that, and nothing else it names: "You
   // owe Tuck … ask Aiden at the inn" is Aiden's, not the creditor's whose yard the page had led back to.
-  static named(campaign: Campaign, o: Objective): Set<string> {
+  static named(campaign: CampaignView, o: Objective): Set<string> {
     if (o.toward?.length) { return new Set(o.toward); }
     return Stakes.read(campaign, o);
   }
   // The aim's target, resolved once (see ObjectiveTarget).
-  static target(campaign: Campaign, o: Objective): ResolvedTarget {
+  static target(campaign: CampaignView, o: Objective): ResolvedTarget {
     return ObjectiveTarget.of(campaign, o, () => Stakes.read(campaign, o));
   }
   // An aim its author gave no target, read from its words (see named).
-  static read(campaign: Campaign, o: Objective): Set<string> {
+  static read(campaign: CampaignView, o: Objective): Set<string> {
     const ids = Stakes.said(campaign, o), addresses = Stakes.addresses(campaign, o);
     return new Set([...ids].filter(id => !addresses.has(id)));
   }
@@ -45,7 +45,7 @@ export class Stakes {
   // company's knowledge, passed in by the player's parts: CompanyRecall.whereabouts). The world's truth had been read
   // here, so that an aim written toward someone never seen said where they stood, and the gold went there (OR-881).
   // Without it, only a place's own and the aim's words: nothing of where anyone stands.
-  static addresses(campaign: Campaign, o: Objective, where?: (id: string) => string | undefined): Set<string> {
+  static addresses(campaign: CampaignView, o: Objective, where?: (id: string) => string | undefined): Set<string> {
     const byId = EntityIndex.of(campaign.module.entities).byId;
     if (o.toward?.length) {
       // Never seen, where the aim's words say ("the old writing in {hold}"): the first place they name, which the
@@ -66,7 +66,7 @@ export class Stakes {
   // What an aim's words name (or its condition, when its words name nothing): what the company has been told.
   // Read once for each aim of a module: the page asks it at every glance.
   private static readonly sayings = new WeakMap<object, Map<string, Set<string>>>();
-  static said(campaign: Campaign, o: Objective): Set<string> {
+  static said(campaign: CampaignView, o: Objective): Set<string> {
     const module = campaign.module, kept = this.sayings.get(module) ?? this.sayings.set(module, new Map()).get(module)!;
     if (!kept.has(o.id)) { kept.set(o.id, this.reading(o)); }
     return kept.get(o.id)!;
@@ -83,12 +83,12 @@ export class Stakes {
   // that sent it there (play 13). Then the company's own errand, before whatever the country has told it of since: at
   // the bridge-foot of Brightbridge the father's cart, not the hobs' hold the innkeeper spoke of (the bell had come to
   // lead the page as soon as it was heard of: OWN-28). Otherwise as they were.
-  static here<A extends { id: string }>(campaign: Campaign, aims: A[], place?: string): A[] {
+  static here<A extends { id: string }>(campaign: CampaignView, aims: A[], place?: string): A[] {
     const defs = new Map((campaign.module.objectives ?? []).map(o => [o.id, o]));
     return aims.map(a => [Stakes.rank(campaign, defs.get(a.id), place), a] as const)
       .toSorted((x, y) => x[0] - y[0]).map(([, a]) => a);
   }
-  private static rank(campaign: Campaign, def: Objective | undefined, place?: string): number {
+  private static rank(campaign: CampaignView, def: Objective | undefined, place?: string): number {
     if (def && place && Stakes.named(campaign, def).has(place)) { return 0; }
     return def && Stakes.own(def) ? 1 : 2;
   }

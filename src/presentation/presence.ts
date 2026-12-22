@@ -1,7 +1,7 @@
 // Layer: the generic player (presentation). Knows no setting; reads the world as the company stands in it.
 import { type Entity, type World, Discovery, EntityIndex, KyrObservations, ModuleWriter, ObservationText, QueryIndex,
   Spatial } from 'kyr-lang';
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { Nearby, type There } from '../campaign/nearby';
 
 type Observations = ReturnType<typeof KyrObservations.read>;
@@ -14,7 +14,7 @@ export interface Standing { actor: string; world: World; location?: Entity; perc
 // new, and whose it is (AttentionReads, OR-5412), and the whole perception had worked out the whole frame to say it.
 export class Presence {
   static readonly darkness = { id: 'darkness', text: 'It is pitch dark. Without a light you can see nothing.' };
-  static stand(campaign: Campaign, actor: string): Standing {
+  static stand(campaign: CampaignView, actor: string): Standing {
     const world = campaign.world, at = world.one('at', actor);
     const place = at === undefined ? undefined : ObservationText.entity(world, at);
     const location = place?.type === 'place' ? place : undefined;
@@ -30,7 +30,7 @@ export class Presence {
   // Which of these are in view, as the whole perception has it (Knowing.inView): the company, where it is and what
   // that is within, whoever is here, its members and what they carry. Each asked alone, not everyone who could be
   // here worked out.
-  static viewed(campaign: Campaign, ids: readonly string[]): Set<string> {
+  static viewed(campaign: CampaignView, ids: readonly string[]): Set<string> {
     const s = this.stand(campaign, campaign.playerActor!), { actor, location } = s, read = campaign.readout;
     const byId = EntityIndex.of(campaign.module.entities).byId;
     // Where it is within, by the module's own entities: what the world presents of each is its words, not its space.
@@ -45,7 +45,7 @@ export class Presence {
       && this.at(campaign, byId.get(id)!, { actor, here: location!.id, dark: s.dark, there }))));
   }
   // Whoever and whatever is here to be looked at more closely, in the module's order: not every entity there is.
-  static here(campaign: Campaign, actor: string, here: string, dark: boolean): Entity[] {
+  static here(campaign: CampaignView, actor: string, here: string, dark: boolean): Entity[] {
     const at = { actor, here, dark, discovery: Discovery.supported(campaign.module),
       there: Nearby.there(campaign.world, here) };
     return EntityIndex.of(campaign.module.entities).ordered(this.nearby(campaign.world, here))
@@ -55,7 +55,7 @@ export class Presence {
   // world's query of each, every door and every thing inside something of the world among them (some 500 a turn).
   // What stands at the place, and what is inside what is open there, read once for all of them (there), not asked of
   // each and of what each is inside (OR-8596: some 940 questions a still turn of the golden walk).
-  private static at(campaign: Campaign, e: Entity, { actor, here, dark, discovery, there }: { actor: string;
+  private static at(campaign: CampaignView, e: Entity, { actor, here, dark, discovery, there }: { actor: string;
     here: string; dark: boolean; discovery?: boolean; there?: There }): boolean {
     const world = campaign.world;
     return e.id !== actor

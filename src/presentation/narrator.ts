@@ -5,7 +5,7 @@ import { Undertakings } from './undertakings';
 import { NarratorWords } from './narrator-words';
 import { FightSeen } from './fight-seen';
 import { Costs } from '../costs'; import { RuleWords } from '../narrative/rule-words';
-import type { Campaign, CampaignEvent } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
 import { LastingTold } from './lasting-told';
 import { SecondPerson } from './second-person';
 import type { Observation, Shelter } from 'kyr-lang';
@@ -109,7 +109,7 @@ export class Narrator {
   private static told(...a: Parameters<typeof Narrator.leafed>): Leaf {
     return Costs.time('leaf', () => a[0].within(() => Narrator.leafed(...a)));
   }
-  private static leafed(campaign: Campaign, screen: Screen, told?: Told, opening?: Opening): Leaf {
+  private static leafed(campaign: CampaignView, screen: Screen, told?: Told, opening?: Opening): Leaf {
     const { defs, shelter, known, kept, exchange } = this.came(campaign, screen, told, opening);
     // What has changed since the company was last here is told under that, not twice.
     const changed = known && told?.moved ? screen.fresh : [];
@@ -178,7 +178,7 @@ export class Narrator {
   }
   // What came of a command and what the place come to says, as the leaf's telling begins: read by the leaf, and by a
   // journey's leg passed, told by what came of it alone (see passed).
-  private static came(campaign: Campaign, screen: Pick<Screen, 'place' | 'observed'>, told?: Told, opening?: Opening) {
+  private static came(campaign: CampaignView, screen: Pick<Screen, 'place' | 'observed'>, told?: Told, opening?: Opening) {
     const defs = this.defs(campaign), shelter = PlaceShelter.of(campaign, screen.place.id);
     const seenBefore = this.seenBefore(campaign), turned = this.skyTurned(told?.event);
     const known = [...seenBefore].some(id => Narrator.def(defs, id)?.place === screen.place.id);
@@ -209,7 +209,7 @@ export class Narrator {
   }
   // A journey's leg passed, as the page tells it under the leg (Frame.travel's legs' lines): what came of it there, as
   // the leaf's exchange says it, read without the place's screen (see LegTold, which says when a screen is wanted).
-  static passed(campaign: Campaign, screen: Pick<Screen, 'place' | 'observed'>, told: Told): string[] {
+  static passed(campaign: CampaignView, screen: Pick<Screen, 'place' | 'observed'>, told: Told): string[] {
     return (this.came(campaign, screen, told).exchange?.lines ?? []).map(l => Typography.curl(l.text));
   }
   // Whether what is seen is a thing's state that the command itself set.
@@ -231,7 +231,7 @@ export class Narrator {
   // with its sky and passing life as they are now, and what has changed since told under it (What Tessary Owes' W2
   // and Low Water's 10: every return told as if for the first time). Anything else in it not told before, and it is
   // told in full.
-  private static recalled<T extends { id: string; text: string }>(campaign: Campaign, lines: T[],
+  private static recalled<T extends { id: string; text: string }>(campaign: CampaignView, lines: T[],
     defs: Map<string, Observation>): T[] | undefined {
     const before = new Set(campaign.history.slice(0, -1).flatMap(e => (e.perceptions ?? []).map(p => p.text)));
     const lasting = lines.filter(l => !this.passing(Narrator.def(defs, l.id)));
@@ -265,7 +265,7 @@ export class Narrator {
   }
   // An observation's definition, by its id; one near a variable is told by its own (id@entity).
   private static def(defs: Map<string, Observation>, id: string): Observation | undefined { return defs.get(id.split('@')[0]!); }
-  private static defs(campaign: Campaign): Map<string, Observation> { return CompanySenses.observations(campaign); }
+  private static defs(campaign: CampaignView): Map<string, Observation> { return CompanySenses.observations(campaign); }
   // What the place's description holds now. Lines about someone or something here are told with them; an event is
   // told as part of what happened; ambience (the place's passing life) the first time each line of it is seen: in a
   // place not known yet, or a line come to hold in a place known (GR-26: the second stage of what is afoot in a town,
@@ -306,7 +306,7 @@ export class Narrator {
   // companion who noticed it (a fellow traveller, a recruit of an adventure's, a hireling: see companion in
   // data/rules/care.kyr); what the one who plays notices is simply told. Only one in the company: a traveller of the
   // country before joining is not (the follow-up review was told "Immeral sees it first" of someone it had never met).
-  private static noticed(campaign: Campaign, def: Observation | undefined, text: string): string {
+  private static noticed(campaign: CampaignView, def: Observation | undefined, text: string): string {
     const by = def?.by && CompanySenses.noticer(campaign, def.by);
     const name = by && campaign.module.entities.find(e => e.id === by)?.name;
     return name ? `${name} sees it first. ${text}` : text;
@@ -316,16 +316,16 @@ export class Narrator {
   // Nor, come back to a place, what a thing in it says of itself that was told before, unchanged (OR-5444: the king's
   // door "stands open" at every return to the antechamber): a thing changed says so anew, and a look tells it whole.
   // Said on a return once, as what changed, it is not said on the next (CompanyRecall.cameTo, as GlanceLines.left).
-  private static familiar(campaign: Campaign, screen: Screen, back = false): Set<string> {
+  private static familiar(campaign: CampaignView, screen: Screen, back = false): Set<string> {
     const grows = CompanySenses.growing(campaign, screen.things.map(t => t.id)), r = CompanyRecall.of(campaign);
     return new Set(screen.things.flatMap(t => (t.says ?? []).filter(text => grows.has(t.id) ? r.told(text)
       : back && !['person', 'creature'].includes(t.kind) && r.cameTo(text))));
   }
-  private static seenBefore(campaign: Campaign): Set<string> {
+  private static seenBefore(campaign: CampaignView): Set<string> {
     return new Set(campaign.history.slice(0, -1).flatMap(e => (e.perceptions ?? []).map(p => p.id)));
   }
   // Whether the company has just come out from under a roof (or the ground): where it was before the command.
-  private static cameOut(campaign: Campaign, event: CampaignEvent): boolean {
+  private static cameOut(campaign: CampaignView, event: CampaignEvent): boolean {
     const player = campaign.playerActor, left = Delta.facts(EventDelta.of(event), 'at', '-')
       .find(a => a.length >= 2 && a[0] === player)?.slice(1).join(', ');
     return !left || PlaceShelter.of(campaign, left) !== 'outdoors';
@@ -337,7 +337,7 @@ export class Narrator {
   // Who and what is here: as they can be seen now, or simply who they are.
   // Whoever fell in the fight just told: told dead by it, not again as lying dead above its telling ("The rats lie
   // dead." before "Wynn hits the first rat": M21's PL-04; the owner, 11 November, the rats' end said three ways).
-  private static fought(campaign: Campaign, told?: Told): Set<string> {
+  private static fought(campaign: CampaignView, told?: Told): Set<string> {
     const fell = new Set((told?.event.combat ?? []).filter(e => e.type === 'death').map(e => 'actor' in e ? e.actor : ''));
     if (!fell.size) { return new Set(); }
     return new Set(campaign.tickState.definition.actors.filter(a => a.members.some(m => fell.has(m))).map(a => a.id));
@@ -439,7 +439,7 @@ export class Narrator {
   private static upper(s: string): string { return s.charAt(0).toUpperCase() + s.slice(1); }
   // What came of the command. Something learned by asking is said in the words of whoever told it, where they told
   // it: the journal keeps it, but the page does not send the player there to find out what was said.
-  private static exchange(campaign: Campaign, told: Told, here: string): Exchange {
+  private static exchange(campaign: CampaignView, told: Told, here: string): Exchange {
     const { event } = told, action = campaign.operator(event.action), feedback = Spoken.kept(campaign, action, told);
     const informant = action?.schema === 'ask' ? action.bindings?.informant : undefined;
     const speaker = informant ? this.nameOf(campaign, informant) : undefined;
@@ -535,7 +535,7 @@ export class Narrator {
   // as one, set apart from what else happened, not in the run of it (NAR-14).
   // So with an event that teaches (a wonder met, OR-440 and OR-463): what it teaches is a clue, never held back behind
   // the arrival's three sentences, in the terminal as on the page.
-  private static revealed(campaign: Campaign, event: CampaignEvent): Set<string> {
+  private static revealed(campaign: CampaignView, event: CampaignEvent): Set<string> {
     const defs = this.defs(campaign), teaching = RuleWords.teaching(campaign);
     return new Set((event.perceptions ?? []).filter(p => this.def(defs, p.id)?.aspect === 'revelation'
       || (p.kind === 'event' && teaching.has(p.id.split('@')[0]!))).map(p => NarratorWords.plain(FictionalTime.prose(p.text))));
@@ -544,7 +544,7 @@ export class Narrator {
   // first light"), and what broke it off follows. "You wait until first light" was told at night, the wait cut short
   // by the storm.
   static begun(name: string): string { return `Begin to ${name.charAt(0).toLowerCase()}${name.slice(1)}`; }
-  private static spoken(campaign: Campaign, lines: ExchangeLine[],
+  private static spoken(campaign: CampaignView, lines: ExchangeLine[],
     at: { informant?: string; fight: boolean; speaker?: string }):
     ReturnType<typeof SpeechOwed.told> {
     // (Given the event whole, for its speaker.)
@@ -554,7 +554,7 @@ export class Narrator {
     // Each engine update marked as one (ExchangeLine.update), for the flow to leave to the log, a sentence at a time.
     return { ...told, lines: told.lines.flatMap(l => ScreenEconomy.parted(l)) };
   }
-  private static nameOf(campaign: Campaign, id: string): string {
+  private static nameOf(campaign: CampaignView, id: string): string {
     return this.short(campaign.module.entities.find(e => e.id === id)?.name ?? id);
   }
   // "A drover went out and did not come home. His dog did." told by Eamon is

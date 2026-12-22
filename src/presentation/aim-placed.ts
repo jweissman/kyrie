@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { type Module, type Objective, type WorldRule, ModuleWriter } from 'kyr-lang';
 import { KnownWays } from './known-ways';
 
@@ -32,7 +32,7 @@ export class AimPlaced {
     return placed;
   }
   // The place, or here (to be waited at, for the day), or none: where no such rule is, or none would hold anywhere.
-  static of(campaign: Campaign, def: Objective): { place: string; day: boolean } | undefined {
+  static of(campaign: CampaignView, def: Objective): { place: string; day: boolean } | undefined {
     const actor = campaign.playerActor ?? 'party', w = campaign.world, here = w.one('at', actor);
     const rules = this.rules(campaign.module, def, actor);
     if (!here || !rules.length) { return undefined; }
@@ -48,7 +48,7 @@ export class AimPlaced {
     return undefined;
   }
   // Whether one of the rules would hold, the company moved to a place (and, for the day, the night lifted).
-  private static holds(campaign: Campaign, at: { rules: WorldRule[]; actor: string; here: string }, place: string,
+  private static holds(campaign: CampaignView, at: { rules: WorldRule[]; actor: string; here: string }, place: string,
     day: boolean): boolean {
     const moved = campaign.world.apply([{ kind: 'retract', call: ModuleWriter.call('at', at.actor, at.here) },
       { kind: 'assert', call: ModuleWriter.call('at', at.actor, place) },

@@ -4,7 +4,7 @@ import { Burden } from '../rules/burden';
 import { ItemUses } from './item-uses';
 import type { Filling, Row } from './grouping-types';
 import type { Act } from './screen-types';
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { Creature } from '../creature';
 import { OwnGear } from '../campaign/own-gear';
 
@@ -14,15 +14,15 @@ import { OwnGear } from '../campaign/own-gear';
 // sword just joined took every find and every purchase, and players asked why (Mission 20's cold rounds).
 export class Carriers {
   // What the company has on or in hand, by item id (see ChoiceGrouping: selling it is asked about first).
-  static worn(campaign: Campaign): Set<string> {
+  static worn(campaign: CampaignView): Set<string> {
     return new Set(this.company(campaign)
       .flatMap(c => (c.state.inventory ?? []).filter(i => i.equipped).map(i => i.id)));
   }
   // Who of the company holds a thing, by its id (a weapon in hand, weighed against one for sale: PurchaseCompare).
-  static holder(campaign: Campaign, item: string): Creature | undefined {
+  static holder(campaign: CampaignView, item: string): Creature | undefined {
     return this.company(campaign).find(c => (c.state.inventory ?? []).some(i => i.id === item));
   }
-  private static company(campaign: Campaign): Creature[] {
+  private static company(campaign: CampaignView): Creature[] {
     const party = new Set(campaign.readout.partyIds);
     return campaign.readout.creatures.filter(c => party.has(c.id));
   }

@@ -9,7 +9,7 @@ import { OwnWords } from './own-words';
 import { Spatial, type Call, type Entity, type MovementMode, ModuleWriter, World, ObservationText, EntityIndex,
   KyrObservations, WorldReads, Delta } from 'kyr-lang';
 import type { Creature } from '../creature';
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { Operator } from '../campaign/planner';
 import { ActionPresentation, type PublicChoice } from './action-presentation';
 import { PlayCensus } from './play-census';
@@ -93,26 +93,26 @@ interface Observed { snapshot?: PlayerSnapshot }
 export class PlayerView {
   private static readonly ownHidden = ['at', 'distinct', 'within', 'knows', 'assumesFalse', 'mayExamine', 'operates', 'able', 'unladen', 'capable'];
   static readonly darkness = Presence.darkness;
-  static supported(campaign: Campaign): boolean { return campaign.persistent && !!campaign.playerActor; }
-  private static actor(campaign: Campaign): string {
+  static supported(campaign: CampaignView): boolean { return campaign.persistent && !!campaign.playerActor; }
+  private static actor(campaign: CampaignView): string {
     if (!this.supported(campaign)) { throw new Error('No player view for this campaign'); }
     return campaign.playerActor!;
   }
-  private static labels(campaign: Campaign): Names {
+  private static labels(campaign: CampaignView): Names {
     return new PresentedNames(ObservationText.presented(campaign.world));
   }
   private static test(world: World, name: string, ...args: string[]): boolean {
     return world.relates(name) && world.test(ModuleWriter.call(name, ...args));
   }
   // Rows reuse their WorldReads only while those reads hold; readout-dependent rows stay within a player revision.
-  static choices(campaign: Campaign): ReturnType<typeof PlayerView.list> {
+  static choices(campaign: CampaignView): ReturnType<typeof PlayerView.list> {
     return Costs.time('rows asked', () => this.frameRows(campaign)
       .map(row => ({ ...row, choice: { ...row.choice } })));
   }
   // The session whose view of a campaign its player's revision reads (PlayerRevision.attend), registered by the session
   // through the projection it reads already.
-  static attend(campaign: Campaign, holder: SessionHolder): void { PlayerRevision.attend(campaign, holder); }
-  static frameRows(campaign: Campaign): ChoiceRows {
+  static attend(campaign: CampaignView, holder: SessionHolder): void { PlayerRevision.attend(campaign, holder); }
+  static frameRows(campaign: CampaignView): ChoiceRows {
     const revision = PlayerRevision.of(campaign);
     return revision.reading('frameRows', () => campaign.within(() => campaign.readWorld(revision.offered, () => {
       const rows = Costs.time('rows', () => this.list(campaign, revision.offered));
@@ -122,11 +122,11 @@ export class PlayerView {
   }
   // Actions as the page offers them: what the company sees, named as it would name them, worded, alike ones as one
   // (also what the company could do with more coin: CoinReading).
-  static offer(campaign: Campaign, offered: readonly Operator[]) { return this.list(campaign, offered); }
+  static offer(campaign: CampaignView, offered: readonly Operator[]) { return this.list(campaign, offered); }
   // The rows of these schemas alone, as the frame holds them, the rest of what is on offer not grounded nor worded:
   // a journey's leg wants only its way, and whether anyone here would fight (test/small/rows-of-schemas holds them to
   // the frame's). Not an ask: whether one is asked turns on everyone else on offer (OwnWords.unasked).
-  static only(campaign: Campaign, schemas: ReadonlySet<string>): ReturnType<typeof PlayerView.list> {
+  static only(campaign: CampaignView, schemas: ReadonlySet<string>): ReturnType<typeof PlayerView.list> {
     if (schemas.has('ask')) { throw new Error('An ask is worded by all that is on offer'); }
     if (!campaign.running) { return []; }
     const world = campaign.world, actor = campaign.playerActor;
@@ -137,11 +137,11 @@ export class PlayerView {
   // The rows of these schemas alone, as the frame holds them, grounded through the line the frame's are
   // (Campaign.offeredOf), so that the frame asked after shares their grounding (OR-5412). An ask only with every act
   // its informants speak, which word it (OwnWords.unasked: AttentionReads.worded).
-  static some(campaign: Campaign, schemas: ReadonlySet<string>): ReturnType<typeof PlayerView.list> {
+  static some(campaign: CampaignView, schemas: ReadonlySet<string>): ReturnType<typeof PlayerView.list> {
     if (!campaign.running) { return []; }
     return campaign.within(() => this.list(campaign, campaign.offeredOf(schemas) ?? []));
   }
-  private static list(campaign: Campaign, offered: readonly Operator[]) {
+  private static list(campaign: CampaignView, offered: readonly Operator[]) {
     const world = campaign.world, unnamed = Masked.unnamed(world), actor = campaign.playerActor ?? '';
     const here = ChoiceWording.here(campaign);
     // Nothing can be done to someone the company does not see.
@@ -189,7 +189,7 @@ export class PlayerView {
   // The places whose names the company has not learned, by name, with what they are called until it does.
   // Something said in the words the company had for things before it learned what they are called: what it knew
   // then (the facts it knew, by id) decides, not what it knows now.
-  static aliased(world: Campaign['world'], text: string, knew: Set<string>): string {
+  static aliased(world: CampaignView['world'], text: string, knew: Set<string>): string {
     return EntityIndex.of(world.module.entities).aliased.filter(e => !knew.has(e.alias!.until))
       .reduce((t, e) => Masked.said(t, e.name, e.alias!.name), text);
   }
@@ -197,7 +197,7 @@ export class PlayerView {
   // an action it folded into another (the same done with either of two alike things) is no less legal for that (the
   // architecture review's H2: a legal action the page folded away could not be done, and a game kept by one build's
   // wording could fail to play again by another's).
-  static resolve(campaign: Campaign, command: string): string {
+  static resolve(campaign: CampaignView, command: string): string {
     // A row's id begins with its schema's: found among that schema's rows, it is found without the rest worded (a
     // journey's leg, its way). Any other is looked for among all the rows, as before.
     const schema = /^([a-z0-9_]+)(?:\(|$)/.exec(command)?.[1];
@@ -223,7 +223,7 @@ export class PlayerView {
   // no reader may change what the next is given. And what has happened, as the company has it (see chronicle), turns
   // on no more, and is kept with it: read again from the whole log, by the command's feedback and again for the page,
   // every act (OR-91).
-  static observe(campaign: Campaign): PlayerSnapshot {
+  static observe(campaign: CampaignView): PlayerSnapshot {
     return this.kept(campaign).snapshot ??= Costs.time('observe', () => {
       const parts = this.perceive(campaign);
       if (PerceivedParts.oracle) { PerceivedParts.whole(parts, () => this.perceive(campaign)); }
@@ -233,7 +233,7 @@ export class PlayerView {
   // Kept by what it is read from (the world, the log, the installation, the creatures and who the company is), not by
   // the revision, which asks for every act on offer: a journey's leg reads it for what it saw on the way, and builds no
   // frame (OR-1361).
-  static chronicle(campaign: Campaign): readonly ChronicleEntry[] {
+  static chronicle(campaign: CampaignView): readonly ChronicleEntry[] {
     const actor = this.actor(campaign), log = campaign.history, { creatures } = campaign.tickState;
     const key = [log.length, log.at(-1), campaign.installations.length, creatures, creatures.version, actor];
     const kept = PlayerRevision.keeping ? this.chronicled.get(campaign) : undefined;
@@ -248,7 +248,7 @@ export class PlayerView {
   // Kept by the world it was read of held weakly: a placement taken up joins the world to a new module, and the world
   // before it, held here, had kept its whole module until the next chronicle was read (OR-9569: 20 MB on the golden
   // walk, a turn after each take-up).
-  private static readonly chronicled = new WeakMap<Campaign,
+  private static readonly chronicled = new WeakMap<CampaignView,
     { world: WeakRef<World>; key: unknown[]; entries: readonly ChronicleEntry[] }>();
   // What the company perceives as a journey's leg is told by its receipt (OR-1361; LegTold): its rows only the ways
   // (as Travel reads them), and who is here not read (what they are about is a planner's reading), so that neither the
@@ -256,16 +256,16 @@ export class PlayerView {
   // leg the page tells without its frame. A leg's feedback reads no more of it (ActionFeedbackView.read: the act's own
   // row, and the rest of the rows only where the company stayed, where a journey stops and its frame is built whole).
   // Not kept, and so not frozen against a later reader: it is the leg's alone.
-  static glimpse(campaign: Campaign): PlayerSnapshot {
+  static glimpse(campaign: CampaignView): PlayerSnapshot {
     return Costs.time('observe', () => this.perceive(campaign, this.only(campaign, this.ways)));
   }
   private static readonly ways: ReadonlySet<string> = new Set(['go', 'lie_still']);
   // What is perceived, for a journey's leg (glimpse) or anything else (observe).
-  static seen(campaign: Campaign, leg = false): PlayerSnapshot {
+  static seen(campaign: CampaignView, leg = false): PlayerSnapshot {
     return leg ? this.glimpse(campaign) : this.observe(campaign);
   }
-  private static kept(campaign: Campaign): Observed { return PlayerRevision.of(campaign).reading('observed', () => ({})); }
-  private static perceive(campaign: Campaign, narrow?: ReturnType<typeof PlayerView.only>): PlayerSnapshot {
+  private static kept(campaign: CampaignView): Observed { return PlayerRevision.of(campaign).reading('observed', () => ({})); }
+  private static perceive(campaign: CampaignView, narrow?: ReturnType<typeof PlayerView.only>): PlayerSnapshot {
     const actor = this.actor(campaign), world = campaign.world, labels = this.labels(campaign);
     // The clock and who the company is read by themselves, and its members' records by theirs (ReadoutReads), each
     // part kept by what it read (PerceivedParts, OR-8596): readout read everything.
@@ -304,7 +304,7 @@ export class PlayerView {
   // What the company holds and is, by the world's measures and facts of it, each said by the names it labels by. Not
   // kept: it changes nearly every turn (where it arrived and lingered, the clock's measures, the ways it took: read so
   // over the golden walk, 19 December).
-  private static owned(campaign: Campaign, actor: string, labels: Names):
+  private static owned(campaign: CampaignView, actor: string, labels: Names):
     Pick<PlayerSnapshot, 'resources' | 'holdings' | 'facts' | 'assumptions'> {
     const world = campaign.world;
     return {
@@ -324,7 +324,7 @@ export class PlayerView {
   // tower, then the cisterns, while the brothers' errand was under way: play 7).
   private static own(id: string): number { return /^origin__/.test(id) ? 0 : 1; }
   // The company as the page shows it: each member's standing, spells, conditions, abilities and qualities.
-  private static members(campaign: Campaign, creatures: readonly Creature[]): PlayerSnapshot['party'] {
+  private static members(campaign: CampaignView, creatures: readonly Creature[]): PlayerSnapshot['party'] {
     return campaign.fighters.map(f => ({ id: f.id, name: f.name, raceId: f.raceId, classId: f.classId, level: f.level,
       backgroundId: creatures.find(c => c.id === f.id)?.backgroundId,
       hp: f.hp, maxHp: f.maxHp, mana: f.mana, maxMana: f.maxMana, gold: f.gold, experience: f.experience,
@@ -337,7 +337,7 @@ export class PlayerView {
   // Whoever and whatever is here to be looked at more closely, in the module's order: not every entity there is. Kept
   // while nothing it read of the world, nor of the creatures, the groups' members and the planners' waiting, has
   // changed (ReadoutReads: the readout had read everything, and nothing that asked it could be kept).
-  private static present(campaign: Campaign, actor: string, here: string, dark: boolean): PresentEntity[] {
+  private static present(campaign: CampaignView, actor: string, here: string, dark: boolean): PresentEntity[] {
     // Someone whose role turns on what holds is who they are now (see ObservationText.presented).
     return ReadoutReads.memo(campaign, `present\u0000${actor}\u0000${here}\u0000${dark}\u0000${campaign.playerActor}`, () => {
       const world = campaign.world, now = ObservationText.presented(world);
@@ -345,7 +345,7 @@ export class PlayerView {
         .map(e => this.entity(campaign, world, e.roles ? now.get(e.id) ?? e : e));
     });
   }
-  private static spatial(campaign: Campaign, actor: string, location: Entity,
+  private static spatial(campaign: CampaignView, actor: string, location: Entity,
     choices: FrameRows): SpatialScene {
     const world = campaign.world, entities = ObservationText.presented(world);
     const ancestry = Spatial.ancestry(entities, location.id).reverse()
@@ -368,7 +368,7 @@ export class PlayerView {
     return { ancestry, exits, ...(movement ? { enteredFrom: { id: movement.origin,
       name: entities.get(movement.origin)?.name ?? movement.origin, mode: movement.mode } } : {}) };
   }
-  private static entity(campaign: Campaign, world: World, e: Entity): PresentEntity {
+  private static entity(campaign: CampaignView, world: World, e: Entity): PresentEntity {
     if (e.type === 'group') {
       const ids = ReadoutReads.inhabitants(campaign, e.id) ?? [], activity = this.activity(campaign, world, e.id);
       const condition = this.condition(world, e.id, campaign.playerActor);
@@ -413,7 +413,7 @@ export class PlayerView {
     return ids;
   }
   // What a person in view is evidently trying to do: the label of the goal their next choice would serve.
-  private static activity(campaign: Campaign, world: World, id: string): string | undefined {
+  private static activity(campaign: CampaignView, world: World, id: string): string | undefined {
     const actor = campaign.actors.find(a => a.id === id && !a.player);
     if (!actor || !world.module.relations.some(r => r.name === 'at') || !this.test(world, 'able', id)) { return undefined; }
     const explained = Agency.explain(world, actor, campaign.operators, ReadoutReads.waiting(campaign));

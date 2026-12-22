@@ -1,6 +1,6 @@
 import { EntityIndex, Spatial, type Entity } from 'kyr-lang';
 import { Knowing } from './knowing';
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { CompanyRecall } from './company-recall';
 import { CompanySenses } from './company-senses';
 import type { Candidate } from './promotion';
@@ -13,7 +13,7 @@ import { VisitedPlaces } from './visited-places';
 // leads by it (AimCare).
 export class CompanyBed {
   // been: else the first town the company has been in (s0's first town has no well-post by that name).
-  static home(campaign: Campaign, byId: Map<string, Entity> = EntityIndex.of(campaign.module.entities).byId,
+  static home(campaign: CampaignView, byId: Map<string, Entity> = EntityIndex.of(campaign.module.entities).byId,
     been = true): string | undefined {
     for (const post of Knowing.postedLeads(campaign)) {
       const where = CompanyRecall.where(campaign, post), town = where && this.town(byId, where);
@@ -28,14 +28,14 @@ export class CompanyBed {
   // Who gives care where the company stands (services.kyr's offers: a healer's dressing, a host's bed), and what: the
   // world's one answer to where the company can be healed or rest here, which the banner's care (AimCare), the gold
   // (way) and the talk's rows (TradeUse.care) agree with (CareClaims, OR-10190).
-  static here(campaign: Campaign): { who: string; service: string; kind: 'healing' | 'lodging' }[] {
+  static here(campaign: CampaignView): { who: string; service: string; kind: 'healing' | 'lodging' }[] {
     return Knowing.caring(campaign);
   }
   // The way toward help from here: a healer's dressing (services.kyr's take_healing, asked within the talk with them,
   // as for one hurt); else a way or journey to where a healer is; else the journey into the first town, the scene's own
   // where it lays one (Itineraries.aimed lays it while one is down), though no reason of the aim's makes it a candidate
   // (Affordances.journeys: only to where the aim names).
-  static way(campaign: Campaign, screen: Screen, cands: Candidate[]): Candidate | undefined {
+  static way(campaign: CampaignView, screen: Screen, cands: Candidate[]): Candidate | undefined {
     const open = cands.filter(c => !c.barred), home = this.home(campaign), healers = CompanySenses.healers(campaign);
     const ways = new Map(screen.exits.map(e => [e.id, e.destination.id]));
     const laid = home ? (screen.destinations ?? []).find(d => d.id === home) : undefined;

@@ -1,7 +1,7 @@
 // Layer: the generic player (presentation). Reads the language's types through packages/kyr-lang/src only (its values
 // come in by the caller, so that no import of the language's is added within the folders' cycle); knows no setting. An
 // aim's parts as the Notes tell them (OR-468).
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { Objective, Predicate } from 'kyr-lang';
 
 export interface AimPart { text: string; done: boolean }
@@ -12,7 +12,7 @@ export interface AimPart { text: string; done: boolean }
 // with, Dun Rìerdan learnt of). Read from the rules as written, never a list kept beside them; an aim with no such
 // milestone has no parts.
 export class AimParts {
-  static of(campaign: Campaign, aim: Objective, render: (text: string) => string): AimPart[] {
+  static of(campaign: CampaignView, aim: Objective, render: (text: string) => string): AimPart[] {
     const rules = campaign.module.rules ?? [];
     for (const m of this.negated(aim.when)) {
       const rule = rules.find(r => r.effects.some(e => e.kind === 'assert' && e.call.name === 'achieved'
@@ -23,13 +23,13 @@ export class AimParts {
     }
     return [];
   }
-  private static part(campaign: Campaign, id: string, at: { done: Set<string>; render: (text: string) => string })
+  private static part(campaign: CampaignView, id: string, at: { done: Set<string>; render: (text: string) => string })
     : AimPart {
     const name = campaign.module.entities.find(e => e.id === id)?.name ?? id;
     return { text: at.render(name), done: at.done.has(id) };
   }
   // The milestones achieved (Milestones.achieved, read as the world has them).
-  private static done(campaign: Campaign): Set<string> {
+  private static done(campaign: CampaignView): Set<string> {
     const w = campaign.world;
     return new Set(w.relates('achieved') ? w.related('achieved').map(r => r.args[0]!) : []);
   }

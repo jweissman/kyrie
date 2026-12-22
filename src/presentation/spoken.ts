@@ -3,7 +3,7 @@ import type { Names } from './known-names';
 import { EventDelta } from '../campaign/event-delta';
 import { LineMoments, type Typed } from './line-moments';
 import { Sentences } from './sentences';
-import type { Campaign, CampaignEvent } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
 import { ObservationText, type Operator, Delta } from 'kyr-lang';
 import type { ActionFeedback } from './action-feedback';
 import { RuleWords } from '../narrative/rule-words';
@@ -27,7 +27,8 @@ export class Spoken {
   // (OR-5201). A talk tells no lead somewhere to set out for: the words of one never began with a fact's name, so none
   // had been told, the same on all 132 talks of the golden walk, cold play 6, four page-lead lives and the repetition
   // census's walk.
-  static kept(_campaign: Campaign, operator: Operator | undefined, told: { feedback: ActionFeedback }): ActionFeedback {
+  static kept(_campaign: CampaignView, operator: Operator | undefined, told: { feedback: ActionFeedback }):
+    ActionFeedback {
     const feedback = told.feedback;
     if (!operator || !Spoken.talking(operator)) { return feedback; }
     const taught = new Set(operator.success.flatMap(c => c.kind === 'assert' && c.call.name === 'knows'
@@ -57,19 +58,19 @@ export class Spoken {
   // A topic or a person's authored greeting gives the owner of a passage of Kyr prose. Its direct
   // quotations belong to that person. A passage consisting entirely of stage directions stays narration.
   // A voice table, on the other hand, can give a spoken line without any quotation marks at all.
-  private static delivery(campaign: Campaign, actor: string | undefined, text: string, form?: Voiced['delivery']) {
+  private static delivery(campaign: CampaignView, actor: string | undefined, text: string, form?: Voiced['delivery']) {
     if (!actor || !form || (form === 'prose' && !SpeechTurns.spans(Typography.curl(text)).some(s => s.quoted))) {
       return { kind: 'telling' as const };
     }
     const name = campaign.module.entities.find(e => e.id === actor)?.name ?? actor;
     return { kind: 'speech' as const, by: name.split(', ')[0]! };
   }
-  static voiced(campaign: Campaign, v: Voiced) {
+  static voiced(campaign: CampaignView, v: Voiced) {
     return v.delivery ? { text: v.text, ...this.delivery(campaign, v.actor, v.text, v.delivery) } : RuleWords.voiced(v);
   }
   // Only the response belongs to a topic's speaker. A greeting, an interruption or a bystander's
   // words in the same exchange keep their own speaker. A repeated answer may be a narrated reminder.
-  static reply(campaign: Campaign, action: Operator | undefined, event: CampaignEvent, text: string) {
+  static reply(campaign: CampaignView, action: Operator | undefined, event: CampaignEvent, text: string) {
     const again = event.voiced?.find(v => v.kind === 'answer-again');
     if (again) { return this.delivery(campaign, again.actor, text, again.delivery); }
     return this.delivery(campaign, event.speaker, text, action?.topic && event.response ? 'prose' : undefined);
@@ -81,11 +82,11 @@ export class Spoken {
   }
   // What came of a command, as the Story keeps it: what a question asked of someone taught the company, in their
   // words, by what it came to know; or, for anything else, what came of it.
-  static told(campaign: Campaign, event: CampaignEvent, names: Names): string[] {
+  static told(campaign: CampaignView, event: CampaignEvent, names: Names): string[] {
     const answers = this.answer(campaign, event, names);
     return answers.length ? answers : event.response ? [event.response] : [];
   }
-  private static answer(campaign: Campaign, event: CampaignEvent, names: Names): string[] {
+  private static answer(campaign: CampaignView, event: CampaignEvent, names: Names): string[] {
     const action = campaign.operator(event.action), informant = action?.schema === 'ask' ? action.bindings?.informant : '';
     if (!informant || event.result !== 'success') { return []; }
     const speaker = (names.get(informant) ?? informant).split(', ')[0]!;

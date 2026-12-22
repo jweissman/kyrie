@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { Row } from '../presentation/grouping-types';
 import { SkillReading, type Wanting } from '../presentation/skill-reading';
 import { CoinReading } from '../presentation/coin-reading';
@@ -14,7 +14,7 @@ export class Withheld {
   // ones shut and quiet among them (the trade's page, TradeQuestion), as goods on a shelf are seen, never led with.
   static readonly browsed = new Set(['buy_item', 'buy_goods']);
   // rows: the player's frame's (PlayerFrame), which the screen reads.
-  static rows(campaign: Campaign, rows: readonly Row[]): Row[] {
+  static rows(campaign: CampaignView, rows: readonly Row[]): Row[] {
     const reading = SkillReading.read(campaign);
     return [...rows.map(r => ({ ...r, choice: { ...r.choice },
       ...(reading.uses.has(r.action.id) ? { by: reading.uses.get(r.action.id)! } : {}) })),

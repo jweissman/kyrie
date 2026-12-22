@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { Caches, EntityIndex, ItemNames, ModuleWriter, type Operator, type World, WorldMemo } from 'kyr-lang';
 import { KeptParts } from './kept-parts';
 import { Means } from './means';
@@ -26,7 +26,7 @@ interface Barring { needs: string[]; finds: Finding[] }
 export class Shut {
   // ways: whether a way the company can take reaches the aim's place, and the places on the known way there, barred
   // ways and all (KnownWays, as AimContinuity.shut reads them).
-  static of(campaign: Campaign, from: string, ways: { able: boolean; legs: string[] }): Shutting | undefined {
+  static of(campaign: CampaignView, from: string, ways: { able: boolean; legs: string[] }): Shutting | undefined {
     const party = campaign.playerActor;
     if (!party || ways.able) { return undefined; }
     const been = VisitedPlaces.of(campaign, party);
@@ -40,7 +40,7 @@ export class Shut {
   }
   // The thing that bars the known way, and the place before it, where the company has what opens it (the old press
   // key in hand, OR-172): that place, and then the thing, are the aim's step.
-  static opens(campaign: Campaign, from: string, ways: { able: boolean; legs: string[] }):
+  static opens(campaign: CampaignView, from: string, ways: { able: boolean; legs: string[] }):
     { bar: string; before: string } | undefined {
     const party = campaign.playerActor, w = campaign.world;
     if (!party || ways.able) { return undefined; }
@@ -59,7 +59,7 @@ export class Shut {
   }
   // What the company would need to change it, where it has none: its changes from the state it is in, each asking
   // something the company does not meet.
-  private static wanting(campaign: Campaign, party: string, bar: string): Shutting | undefined {
+  private static wanting(campaign: CampaignView, party: string, bar: string): Shutting | undefined {
     const barring = Shut.barred.of(campaign.world, { party, bar });
     if (!barring) { return undefined; }
     const { needs } = barring, name = EntityIndex.of(campaign.module.entities).byId.get(bar)?.name ?? bar;
@@ -85,7 +85,7 @@ export class Shut {
   // The first thing of a kind it wants found somewhere the company has been: where it lies, seen, or whoever tells
   // where (OR-172), and what telling waits on (worked out for that one alone, and only where it is asked: Shut.told
   // asks only whether there is one). Never one with neither.
-  private static found(campaign: Campaign, barring: Barring, been: ReadonlySet<string>, waiting = true):
+  private static found(campaign: CampaignView, barring: Barring, been: ReadonlySet<string>, waiting = true):
     Found | undefined {
     const first = barring.finds.find(f => been.has(f.at));
     if (!first?.teller) { return first && { item: first.item, at: first.at }; }
@@ -142,11 +142,11 @@ export class Shut {
   // Whether anything stands on a way in a state that blocks it, anywhere: where nothing does, no way is shut (of,
   // opens), and the ways need not be searched to find so (OR-4881: two searches of the known ways from where a leg
   // comes, at every leg where something is said, for an aim's place the company could not be barred from).
-  static barring(campaign: Campaign): boolean { return Shut.blocks(campaign).things.size > 0; }
+  static barring(campaign: CampaignView): boolean { return Shut.blocks(campaign).things.size > 0; }
   // Whether a thing barring a way now wants what the company has not got, and someone it has met knows where that
   // lies (what Shut.of finds, telling and all, for whatever place it bars): where none does, no place is shut so,
   // and the ways need not be searched to find so (AimMeans.opening, at every leg where something is said).
-  static told(campaign: Campaign): boolean {
+  static told(campaign: CampaignView): boolean {
     const party = campaign.playerActor;
     if (!party) { return false; }
     const been = VisitedPlaces.of(campaign, party);
@@ -158,13 +158,13 @@ export class Shut {
   // The world, and the things in it in a state that blocks a way they are on, once a world: what it read noted again
   // wherever it is used again (WorldMemo), or a keeper that found it kept would hold past a door opened.
   private static readonly blocking = new WorldMemo<ReadonlySet<string>>();
-  private static blocks(campaign: Campaign): { w: World; things: ReadonlySet<string> } {
+  private static blocks(campaign: CampaignView): { w: World; things: ReadonlySet<string> } {
     const w = campaign.world;
     return { w, things: Shut.blocking.of(w, 'blocking', () => new Set(w.relates('blocksWhen') ? w.related('blocksWhen')
       .filter(b => w.test(ModuleWriter.call('state', b.args[0]!, b.args[1]!))).map(b => b.args[0]!) : [])) };
   }
   // A thing on a way between two places, in a state that blocks it.
-  private static bar(campaign: Campaign, from: string, to: string): string | undefined {
+  private static bar(campaign: CampaignView, from: string, to: string): string | undefined {
     const { w, things } = Shut.blocks(campaign);
     if (!things.size) { return undefined; }
     const ways = new Set(w.related('connects').filter(l => l.args[1] === from && l.args[2] === to)
@@ -174,7 +174,7 @@ export class Shut {
   }
   // Said as a need: "The muniment-press door bars the way: it wants the old press key, lockwork or a crowbar, and
   // the company has none of them."
-  static said(campaign: Campaign, s: Shutting): string {
+  static said(campaign: CampaignView, s: Shutting): string {
     const byId = EntityIndex.of(campaign.module.entities).byId;
     const named = s.needs.map(n => Means.item(campaign.catalog, n)
       ? ItemNames.called(Means.item(campaign.catalog, n)!)

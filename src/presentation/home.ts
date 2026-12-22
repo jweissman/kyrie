@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { Screen } from './screen-types';
 import type { Candidate } from './promotion';
 import { Knowing } from './knowing';
@@ -10,7 +10,7 @@ import { Knowing } from './knowing';
 // chest, the shelf and the friend waiting up there under "Something else…".
 export interface HomeReading { home: string; fixtures: Set<string>; waiting: Set<string> }
 export class Home {
-  static reading(campaign: Campaign, screen: Screen): { home?: HomeReading } {
+  static reading(campaign: CampaignView, screen: Screen): { home?: HomeReading } {
     const here = screen.place.id, kept = Knowing.kept(campaign, { here, people: screen.people.map(p => p.id),
       things: screen.things.map(t => t.id) });
     return kept ? { home: { home: here, ...kept } } : {};

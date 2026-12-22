@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { DeclaredReads, type Operator, ModuleWriter } from 'kyr-lang';
 import { DangerSense } from './danger-sense';
 import { Knowing } from './knowing';
@@ -12,12 +12,12 @@ import { Nearby } from '../campaign/nearby';
 // (Threshold): in the vault itself, engaged, the answer to the keeper is what is offered, the attack among it.
 export class Guarded {
   // The keeper beyond a way, by name, where the company has been there, it warns, and it is beyond the company.
-  static beyond(campaign: Campaign, place: string): string | undefined {
+  static beyond(campaign: CampaignView, place: string): string | undefined {
     const keeper = Guarded.keeper(campaign, place);
     return keeper && Guarded.named(campaign, keeper);
   }
   // The keeper itself, by id (see beyond).
-  static keeper(campaign: Campaign, place: string): string | undefined {
+  static keeper(campaign: CampaignView, place: string): string | undefined {
     const w = campaign.world, party = campaign.playerActor;
     if (!party || !w.test(ModuleWriter.call('been', party, place))) { return undefined; }
     // warning is the inhabitants' relation: a world without them has no keepers (DeclaredReads.optional).
@@ -30,18 +30,18 @@ export class Guarded {
       ?? Guarded.felling(campaign, place);
   }
   // By its name alone ("the keeper of the vault"), not the role said after it.
-  static named(campaign: Campaign, keeper: string): string {
+  static named(campaign: CampaignView, keeper: string): string {
     return (campaign.module.entities.find(e => e.id === keeper)?.name ?? keeper).split(', ')[0]!;
   }
   // Or any band met there whose fights would fell the one who plays as the company stands (OR-412): the page leads
   // into none, and the aim's way back in to it had been led again at once, the weir route's buck rat to and fro.
-  private static felling(campaign: Campaign, place: string): string | undefined {
+  private static felling(campaign: CampaignView, place: string): string | undefined {
     return Guarded.bands(campaign, place).find(g => !!DangerSense.reckon(campaign, g)?.mortal);
   }
   // The bands standing able at a place, none of the company's own, nor peaceable: where each is asked only of those
   // standing there (Nearby.standing; every band of the world had been asked after for every place weighed, some 440
   // questions a still turn of the golden walk: OR-8596).
-  static bands(campaign: Campaign, place: string): string[] {
+  static bands(campaign: CampaignView, place: string): string[] {
     const w = campaign.world, ours = new Set([campaign.playerActor, ...campaign.readout.partyIds]);
     const there = Nearby.standing(w, place);
     return Object.keys(campaign.readout.inhabitants).filter(g => !ours.has(g) && there.has(g) && w.one('at', g) === place
@@ -51,24 +51,24 @@ export class Guarded {
   // page leads into none (Marks.dreaded at the door; OR-412, OR-2092), so none is the rest of a site still to be gone
   // to (Glance.onward). From the barrow's forecourt the way back in had led toward the south recess, whose robbers'
   // captain held it at the cross-chamber, and from there the way out led back to the forecourt (OR-2430).
-  static dreaded(campaign: Campaign, place: string): boolean {
+  static dreaded(campaign: CampaignView, place: string): boolean {
     return Guarded.bands(campaign, place).some(g => Guarded.asks(DangerSense.there(campaign, g)));
   }
   // As dreaded, of those there who would fall on the company: not a band that lets it be (tolerates it: the hobs
   // parleyed with at the hold's mouth, whose cavern is the way on to the bell and the captives).
-  static hostile(campaign: Campaign, place: string): boolean {
+  static hostile(campaign: CampaignView, place: string): boolean {
     return Guarded.bands(campaign, place).some(g => !Knowing.tolerates(campaign, g)
       && Guarded.asks(DangerSense.there(campaign, g)));
   }
   // Whether any there would fall on the company, however the fight would go: dwellers not peaceable that do not let
   // it be (the goblins at the adit's crossing, a fight that should be won). What the aim's lead weighs before an act
   // done in place there (AimLeading.weighed).
-  static fallOn(campaign: Campaign, place: string): boolean {
+  static fallOn(campaign: CampaignView, place: string): boolean {
     return Guarded.bands(campaign, place).some(g => !Knowing.tolerates(campaign, g));
   }
   // The first band there that would fall on the company in a fight it could lose or that could end the one who plays
   // (as hostile; a door's dreaded mark), by id: no room to carry one of the company down into (AimCare.past, OR-10022).
-  static dreading(campaign: Campaign, place: string): string | undefined {
+  static dreading(campaign: CampaignView, place: string): string | undefined {
     return Guarded.bands(campaign, place).find(g => !Knowing.tolerates(campaign, g)
       && Guarded.asks(DangerSense.there(campaign, g)));
   }
@@ -81,7 +81,7 @@ export class Guarded {
   // and the company knows what that act asks it to know: the keeper of the vault's rite of the door, read in the book
   // of the dead, is no answer to one who has not read it (it had made the keeper answered for every company, and the
   // way back in to it the aim's again: the gold walk to and fro between the vault and the undercroft).
-  private static answered(campaign: Campaign, g: string): boolean {
+  private static answered(campaign: CampaignView, g: string): boolean {
     return [...campaign.schemaList, ...campaign.module.actions].some(o => Guarded.words(o).includes(`"${g}"`)
       && Guarded.knowing(campaign, o.requires));
   }
@@ -93,7 +93,7 @@ export class Guarded {
     if (words === undefined) { words = JSON.stringify([o.requires, o.success, o.failure]); this.written.set(o, words); }
     return words;
   }
-  private static knowing(campaign: Campaign, requires: unknown): boolean {
+  private static knowing(campaign: CampaignView, requires: unknown): boolean {
     const party = campaign.playerActor ?? 'party';
     return Guarded.asked(requires).every(f => campaign.world.test(ModuleWriter.call('knows', party, f)));
   }
@@ -111,7 +111,7 @@ export class Guarded {
     return `${Guarded.upper(way)}: ${keeper} ${many ? 'are' : 'is'} beyond it, and beyond the company as it is; ${Guarded.tail}`;
   }
   // Whether the keeper so named is a band of more than one (its members as the world counts them).
-  static many(campaign: Campaign, keeper: string): boolean {
+  static many(campaign: CampaignView, keeper: string): boolean {
     const ids = Object.keys(campaign.readout.inhabitants).filter(g => Guarded.named(campaign, g) === keeper);
     return ids.some(g => (campaign.readout.inhabitants[g]?.length ?? 0) > 1);
   }

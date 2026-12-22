@@ -1,12 +1,12 @@
 import { EntityIndex, ModuleWriter, Spatial } from 'kyr-lang';
 import { VisitedPlaces } from './visited-places';
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import type { PlayerSnapshot } from './player-view';
 
 // The company's map: the places it has been and the ways it knows of from them, each said available from here,
 // blocked from here, or known and to be checked from there.
 export class CompanyMap {
-  static of(campaign: Campaign, actor: string, routes: { bindings?: Record<string, string> }[]): PlayerSnapshot['map'] {
+  static of(campaign: CampaignView, actor: string, routes: { bindings?: Record<string, string> }[]): PlayerSnapshot['map'] {
     const visited = VisitedPlaces.of(campaign, actor), world = campaign.world;
     // The exits it knows from where it has been. (The relations ways were written with before passages, route, gate and
     // the rest, are no module's any longer, and are not read: Mission 17, the architecture review's H3.)

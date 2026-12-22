@@ -1,4 +1,4 @@
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { CanonInstall } from '../campaign/canon-install';
 import type { Screen } from '../presentation/screen-types';
 
@@ -12,7 +12,7 @@ export class ScreenPurse {
   // A purse of this order is a prince's: half the world's uncounted purse (src/world/wealth.ts, Wealth.uncounted, which
   // the screen may not import; test/features/world/the-purse-by-standing holds the two together).
   static readonly uncounted = 500_000;
-  static of(campaign: Campaign, resources: Resource[] | undefined): Screen['purse'] {
+  static of(campaign: CampaignView, resources: Resource[] | undefined): Screen['purse'] {
     return { coin: this.amount(resources, 'gold'), rations: this.amount(resources, 'rations'),
       other: (resources ?? []).filter(r => !['gold', 'rations'].includes(r.id) && r.amount > 0)
         .map(r => `${r.amount} ${r.name}`), ...CanonInstall.currency(campaign.module),
