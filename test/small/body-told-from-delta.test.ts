@@ -97,7 +97,8 @@ describe('hit points moved outside a fight', () => {
     const event = c.history.at(-1)!, hp = CreatureDelta.hp(EventDelta.of(event)).get(me)!;
     expect(hp.before).toBe(1);
     expect((event.consequences ?? []).filter(o => o.kind === 'health')).toEqual([{ kind: 'health', who: me,
-      name: 'Sibyl', amount: hp.after - 1, left: hp.after, most: 12, handled: 'covered' }]);
+      name: 'Sibyl', amount: hp.after - 1, left: hp.after, most: 12, handled: 'covered',
+      witness: `fight:hp:${me}:${hp.after}` }]);
     expect(walk.breaches).toEqual([]);
   }, 20000);
   it('are told with the amount where nothing of the part told them, and untold breaks the contract', async () => {

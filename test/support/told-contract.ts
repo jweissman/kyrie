@@ -1,6 +1,8 @@
 import { Delta, ModuleWriter, type World } from 'kyr-lang';
 import { EventDelta } from '../../src/campaign/event-delta';
-import { ActConsequences, type ActConsequence } from '../../src/campaign/act-consequences';
+import type { ActConsequence } from '../../src/campaign/act-consequences';
+import { ToldWitness } from '../../src/campaign/told-witness';
+import { WitnessedLines } from '../../src/presentation/witnessed-lines';
 import { ConsequencePolicy } from '../../src/campaign/consequence-policy';
 import type { Campaign, CampaignEvent } from '../../src/campaign/campaign';
 import type { Act, Screen } from '../../src/presentation/screen-types';
@@ -30,9 +32,10 @@ import { ToldDrawn } from './told-drawn';
 //   the relevance policy says an authored telling covers (ConsequencePolicy's witness: the act's own words, act:<id>;
 //   a rule's, rule:<id>; an observation's, observation:<id>) is told only where a line drawn was made from that
 //   telling (ExchangeLine.source), its words heard lately (the event's unsaid: a declared silence) or the
-//   observation on the page now; and each of the act's consequences (ActConsequences) by the line that tells it, the
-//   engine's (its consequences), the thing's own gain (item) or the act's words that name it (act:<id>). The engine's
-//   told consequences are the continuity census's own invariant (told), not counted twice here.
+//   observation on the page now; each of the act's consequences (ActConsequences) by the line that tells it, the
+//   engine's (its consequences), the thing's own gain (item) or the line its witness names (ToldWitness: a cover the
+//   command's result does not hold, or that no line drawn was made from, is a breach); and each change the player is
+//   owed a word of has its consequence (ConsequencePolicy.unclassified).
 // - false: the page says present what the world no longer has: someone or something drawn here that the world has
 //   elsewhere, or standing (a member's line above nothing, a person marked neither down nor dead) whom the world has
 //   dead, no body of theirs standing.
@@ -85,9 +88,9 @@ export class ToldContract {
   // One event of the turn: its telling's lines, the page after it, and the facts come into the journal with it, each
   // told by its note (noted).
   event(c: Campaign, event: CampaignEvent, told: { lines: readonly ExchangeLine[]; screen: Screen;
-    noted?: ReadonlySet<string>; held?: ReadonlySet<string> }): ToldBreach[] {
-    const { lines, screen, noted = new Set<string>(), held } = told;
-    const untold = ToldContract.untold(c, event, { lines, observed: screen.observed, noted, ...held ? { held } : {} });
+    noted?: ReadonlySet<string> }): ToldBreach[] {
+    const { lines, screen, noted = new Set<string>() } = told;
+    const untold = ToldContract.untold(c, event, { lines, observed: screen.observed, noted });
     return [...untold, ...ToldContract.bargains(c, event, screen), ...this.lies(c, event, lines),
       ...ToldIdentity.inert(event), ...this.identity.retold(c, event), ...ToldIdentity.unreached(c, event),
       ...ToldContract.wounds(event, lines), ...BlowContract.breaches(event)];
@@ -106,8 +109,8 @@ export class ToldContract {
     const moved = !!at.snapshot.location && at.snapshot.location.id !== screen.place.id;
     return [...c.history.slice(at.from).flatMap((event, i) => {
       const feedback = ActionFeedbackView.read(c, event, at.snapshot);
-      const { lines, held } = ToldContract.glanced(Narrator.leaf(c, screen, { event, feedback, moved }));
-      return [...this.event(c, event, { lines, screen, noted, held }), ...ToldContract.rested(c, event, lines),
+      const lines = ToldContract.glanced(Narrator.leaf(c, screen, { event, feedback, moved }));
+      return [...this.event(c, event, { lines, screen, noted }), ...ToldContract.rested(c, event, lines),
         ...ToldFight.breaches(c, event, lines), ...BodyContract.breaches(c, event, lines),
         ...ToldContract.unrolled(c, event, { at: at.from + i, screen, feedback, lines })];
     }), ...this.after(c, screen), ...ToldContract.cared(c, screen),
@@ -122,10 +125,9 @@ export class ToldContract {
   }
   // The lines a leaf draws: its exchange's, but those its glance holds for a deliberate look (careful-reader-v3-4,
   // P105: Wenna's parting, held behind the store come to, had been counted told).
-  static glanced(leaf: ReturnType<typeof Narrator.leaf>): { lines: ExchangeLine[]; held: Set<string> } {
+  static glanced(leaf: ReturnType<typeof Narrator.leaf>): ExchangeLine[] {
     const unsaid = new Set((leaf.glanced?.unsaid ?? []).map(t => Typography.curl(t))), all = leaf.exchange?.lines ?? [];
-    const lines = all.filter(l => !unsaid.has(Typography.curl(l.text)));
-    return { lines, held: new Set(all.filter(l => !lines.includes(l)).flatMap(l => l.source ? [l.source] : [])) };
+    return all.filter(l => !unsaid.has(Typography.curl(l.text)));
   }
   // A rest broken off says so (Interruption.unrested), for what it did not mend (careful-reader-v3-4, P104: broken by
   // the hanging, a rest had left one hit point, and no word why).
@@ -167,7 +169,10 @@ export class ToldContract {
     const telling = lines.map(l => l.text);
     return [...told].flatMap(([id, left]) => {
       const after = hp.get(id)?.after;
-      return after === undefined || left === 0 || after === left ? [] : [{ kind: 'lie' as const, act: event.action,
+      // Left otherwise by what came after it, told: the engine's word of it, or the level that gave more.
+      const c = event.consequences?.find(o => o.kind === 'health' && o.who === id), known = c && (c.handled === 'told'
+        || c.witness === `fight:hp:${id}:${left}`);
+      return after === undefined || left === 0 || after === left || known ? [] : [{ kind: 'lie' as const, act: event.action,
         change: `a blow told left ${id} at ${left} hp; the command left them at ${after}`, telling }];
     });
   }
@@ -191,8 +196,8 @@ export class ToldContract {
   // (unsaid), the observation is on the page now, or it is a naming, which teaches a word and says nothing (Narrator
   // .naming: a declared silence); a fact come into the journal, by its note.
   static untold(c: Campaign, event: CampaignEvent, told: { lines: readonly ExchangeLine[];
-    observed: Screen['observed']; noted: ReadonlySet<string>; held?: ReadonlySet<string> }): ToldBreach[] {
-    const { lines, noted, held = new Set<string>() } = told, consequences = event.consequences ?? [], company = c.playerActor ?? '';
+    observed: Screen['observed']; noted: ReadonlySet<string> }): ToldBreach[] {
+    const { lines, noted } = told, consequences = event.consequences ?? [], company = c.playerActor ?? '';
     const drawn = this.drawn(event, told), telling = lines.map(l => l.text), out: string[] = [];
     const authored = ConsequencePolicy.authored(c.module, event);
     for (const change of EventDelta.of(event).changes) {
@@ -202,7 +207,7 @@ export class ToldContract {
         out.push(`${line}: covered by ${w.witness}, not drawn`);
       }
     }
-    out.push(...this.consequences(event, lines, { drawn, held }));
+    out.push(...this.consequences(event, lines, drawn), ...this.unclassified(c, event));
     return out.map(change => ({ kind: 'untold' as const, act: event.action, change, telling }));
   }
   // What the lines drawn were made from (ExchangeLine.source), with what is told already or by declaration.
@@ -216,27 +221,35 @@ export class ToldContract {
     }
     return drawn;
   }
-  // Each of the act's consequences the engine does not tell itself (those are the census's told): a thing by its
-  // gain's own line (item) or folded into the engine's sentence of what came at once (ToldConsequences' folds); a
-  // thing or someone covered by the act's own words, by a line made from them or from a rule's.
-  // One who joins or leaves the company by the world's words (a rule's) is told only where those are drawn, not held
-  // for a look behind a place come to (careful-reader-v3-4, P105: Wenna's parting at the mill).
-  private static consequences(event: CampaignEvent, lines: readonly ExchangeLine[],
-    at: { drawn: ReadonlySet<string>; held: ReadonlySet<string> }): string[] {
-    const { drawn, held } = at, all = event.consequences ?? [];
-    const engine = new Set(ActConsequences.untold(all, event.combat));
-    const kept = [...held].some(x => x.startsWith('rule:'));
-    const items = new Set(lines.flatMap(l => [...this.item(l),
-      ...(l.consequences ?? []).flatMap(o => 'item' in o ? [o.item] : [])]));
-    const act = `act:${event.action.split('(')[0]!}`, worded = [...drawn].some(x => x === act || x.startsWith('rule:'));
-    return all.filter(o => !engine.has(o)).flatMap(o => {
-      const thing = 'item' in o ? o.item : undefined;
-      if (o.handled === 'told') { return thing && !items.has(thing) ? [`${this.named(o)}: its gain's line not drawn`] : []; }
-      const words = thing || o.kind === 'joined' || o.kind === 'parted';
-      if (!thing && words && kept) { return [`${this.named(o)}: the world's words held for a look`]; }
-      return words && !worded && !(thing && items.has(thing)) ? [`${this.named(o)}: covered by the act's words, none drawn`]
-        : [];
+  // Each of the command's consequences (its last part's, and those of the parts before it told with it) by the line
+  // that tells it, which carries it (ExchangeLine.consequences): one told, by the engine's, or by the thing's own gain
+  // (item); one covered, by the line its witness names (ToldWitness), which the closed result holds. A fight's own page
+  // tells what its record holds before its end. One who joins or leaves the company by the world's words (a rule's) is
+  // told only where those are drawn, not held for a look behind a place come to (careful-reader-v3-4, P105: Wenna's
+  // parting at the mill).
+  private static consequences(event: CampaignEvent, lines: readonly ExchangeLine[], drawn: ReadonlySet<string>):
+    string[] {
+    const all = [...event.prelude?.consequences ?? [], ...event.consequences ?? []];
+    const carried = new Set(lines.flatMap(l => (l.consequences ?? []).map(o => JSON.stringify(o))));
+    const items = new Set(lines.flatMap(l => this.item(l))), owed = new Set(WitnessedLines.owed(event));
+    const page = new Set(event.combat.slice(0, event.combat.findLastIndex(e => e.type === 'end') + 1)
+      .flatMap(e => ToldWitness.fight(e)));
+    return all.flatMap(o => {
+      const said = carried.has(JSON.stringify(o)) || ('item' in o && items.has(o.item));
+      if (o.handled === 'told') { return said ? [] : [`${this.named(o)}: the engine's to tell, no line drawn telling it`]; }
+      if (!ToldWitness.holds(event, o.witness)) { return [`${this.named(o)}: covered by ${o.witness}, not in the result`]; }
+      return !owed.has(o) || said || page.has(o.witness) || drawn.has(ToldWitness.source(o.witness)) ? []
+        : [`${this.named(o)}: covered by ${o.witness}, not drawn`];
     });
+  }
+  // What the command changed that the player is owed a word of, and nothing typed (ConsequencePolicy.unclassified; the
+  // body's measures by BodyContract).
+  private static unclassified(c: Campaign, event: CampaignEvent): string[] {
+    const company = c.playerActor ?? '', of = { company: new Set([company, ...this.with(c.world, company)]),
+      bodies: new Set(c.readout.partyIds) };
+    return ConsequencePolicy.unclassified(EventDelta.of(event).changes, event.consequences ?? [], of)
+      .filter(x => !['creatureXp', 'creatureMana', 'creatureHp'].includes(x.name))
+      .map(x => `${Delta.line(x)}: unclassified, no consequence of the command`);
   }
   // The thing a line was made from a gain of (FeedbackLine's item), carried on the line as it is told.
   private static item(l: ExchangeLine): string[] {

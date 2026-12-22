@@ -3,12 +3,13 @@ import { CreatureDelta } from './creature-delta';
 import type { CreatureStore } from '../creature-store';
 import { Delta, type Module, type WorldDelta } from 'kyr-lang';
 import type { CombatEvent } from '../model';
-import { ActConsequences } from './act-consequences';
+import { ActConsequences, type ActConsequence } from './act-consequences';
 import { BodyConsequences } from './body-consequences';
 import type { CampaignEvent } from './campaign-types';
 import type { CommandRecord } from './command-record';
 import type { CommandResolution } from './command-resolution';
 import type { Lineage } from './command-lineage';
+import { ToldWitness } from './told-witness';
 
 // What a command's telling adds to its result.
 export type Told = Pick<CampaignEvent, 'places' | 'voiced' | 'unsaid'>;
@@ -28,16 +29,17 @@ export class CommandResult {
   // The act's part, built once: what it did, then what was perceived after it and learned (noted among its changes),
   // what the rules did in answer (a milestone's experience among its combat: OR-8577), and its causal receipt; and
   // what it changed of the creatures (CreatureDelta, OR-10214), after the world's: from the store as the part began to
-  // the store now; and what that did to the company's bodies (party: its creatures), among its consequences
-  // (BodyConsequences, OR-10210).
+  // the store now; and what the whole of it did to the company (consequences) and to its bodies (party: its creatures:
+  // BodyConsequences, OR-10210).
   static act(done: CampaignEvent, after: { noted: WorldDelta; perceptions: CampaignEvent['perceptions'];
-    answered: CombatEvent[]; resolution?: CommandResolution; creatures?: readonly [CreatureStore, CreatureStore];
-    lineage?: Lineage; party?: readonly string[] }, module: Module): CampaignEvent {
+    answered: CombatEvent[]; consequences: ActConsequence[]; resolution?: CommandResolution;
+    creatures?: readonly [CreatureStore, CreatureStore]; lineage?: Lineage; party?: readonly string[] },
+  module: Module): CampaignEvent {
     const bodies = after.creatures ? CreatureDelta.between(...after.creatures) : Delta.none;
     const combat = [...done.combat, ...after.answered];
     const body = after.creatures ? BodyConsequences.of(bodies, after.creatures[1], after.party ?? [],
       combat.filter(e => e.visibility !== 'private')) : [];
-    const consequences = [...done.consequences ?? [], ...body];
+    const consequences = [...after.consequences, ...ActConsequences.doused(done, body, module)];
     const event: CampaignEvent = { ...done, changes: EventDelta.joined(EventDelta.of(done), after.noted, bodies),
       combat, ...after.resolution ? { resolution: after.resolution } : {},
       ...consequences.length ? { consequences } : {}, ...after.lineage ? { lineage: after.lineage } : {} };
@@ -68,7 +70,11 @@ export class CommandResult {
   // told with it (Told), what the company was told of it, so that it is not said again, what the world said that was
   // held back as told lately (RuleWords), and the places its telling named (ToldNames), the leads it gave.
   close(told: Told = {}): CampaignEvent {
-    this.keep({ ...this.kept, ...told }); this.count(); this.closed = true;
+    this.keep({ ...this.kept, ...told });
+    // Each covered consequence's witness checked against the whole of what is kept: one it does not hold (never said,
+    // or held back as told lately) is the engine's to tell.
+    this.parts.forEach((p, i) => { this.parts[i] = ToldWitness.settled(p); });
+    this.count(); this.closed = true;
     return this.record.append(this.parts);
   }
 }

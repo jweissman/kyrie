@@ -757,3 +757,30 @@ Feature: Narration
       record's own entry. What remains: the step's digest is still read from the campaign as it stands after the aims
       settle (Digest.of), not from the result
     When: M22-beta r5, Instruments
+
+  @OR-10395 @P1 @requirement
+  Scenario: A consequence said to be covered names what tells it, and is told by the engine where that was not said
+    Spec: test/small/covers-witnessed.test.ts
+    In: a cover the result does not hold
+    Test: is the engine's to tell: the words never perceived, or held back as told lately
+    Wanted: Each covered consequence carries its witness, by identity and never by words (ToldWitness: the act's own
+      words, a rule's or an observation's perception, an event of the fight's record, the journal, the arrival), checked
+      as the command's result closes (CommandResult.close): one the result does not hold is told by the engine's line.
+      What the company is owed a word of and nothing typed is typed: weariness and hunger gone and come, a creature's
+      conditions (a light burnt out or put out, a fever), a level taken, hit points in a fight as out of one, and what
+      the rules did in answer to what was learned. A line that is the only word of a change is held behind no arrival
+      and cut for no room, and a journey told by its last leg tells what the legs before it did. The telling's contract
+      reads the witness, and an unwitnessed cover or an unclassified change is a breach | the lead, 28 December (ten
+      blind cold plays: a change nobody tells, about a quarter of what they found, the contract reading none)
+    Status: closed (28 Dec, witness-1228)
+    When: M22-beta r5, Instruments
+
+  @OR-10396 @P2 @requirement
+  Scenario: A count got or paid is said where the player reads it, not in the log alone
+    Wanted: Coin gained or paid, rations got and experience gained are typed and told by a line that carries them, but
+      the line is an update, the log's (the owner, 29 November: engine updates leave the flow), and no client draws it:
+      over the gate's walks and lives 45 changes of coin, two of rations and 82 of experience, which the cold players
+      report as gained with no sum. DR-320's toasts (OR-9681) are where they would be said | the lead's census, 28
+      December
+    Status: open (28 Dec): for a ruling, since the flow is closed to them by the owner's word
+    When: M22-beta r5, Game

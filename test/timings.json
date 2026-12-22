@@ -1450,6 +1450,7 @@
     "test/small/counting-glass.test.ts": 2616,
     "test/small/country-checked.test.ts": 2390,
     "test/small/country-split.test.ts": 2850,
+    "test/small/covers-witnessed.test.ts": 2990,
     "test/small/creation-armed.test.ts": 823,
     "test/small/creation-entries.test.ts": 923,
     "test/small/creation-flow.test.ts": 3254,

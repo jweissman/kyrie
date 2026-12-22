@@ -111,6 +111,7 @@ export interface CampaignEvent {
   unsaid?: string[];
   // The places its telling named (ToldNames, OR-10202): the leads it gave, kept as told.
   places?: string[];
-  // Of a journey's last leg as the journey returns it, never kept: what its legs before brought (see Travel.way).
-  way?: string[];
+  // Of a journey's last leg as the journey returns it, never kept: what its legs before brought (see Travel.way);
+  // kept: what a leg did to the company, never held for a look.
+  way?: { text: string; kept?: true }[];
 }

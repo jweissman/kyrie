@@ -17,7 +17,7 @@ import { Typography } from './typography';
 import { Narration } from './narration';
 import { ScreenEconomy } from './screen-economy';
 import type { Typed } from './line-moments'; import { ToldConsequences } from './told-consequences';
-import { ActConsequences } from '../campaign/act-consequences';
+import { ActConsequences } from '../campaign/act-consequences'; import { WitnessedLines } from './witnessed-lines';
 import { Spoken } from './spoken'; import { SpeechOwed } from './speech-owed'; import type { Owed } from './speech-turns';
 import { Prologue, type Opening, type Told as Opened } from './prologue';
 import { Succession } from './succession'; import { Readings } from './readings';
@@ -453,7 +453,7 @@ export class Narrator {
     const { fromFacts: facts } = feedback, bare = voiced.length && (/^You do /.test(feedback.result ?? '')
       || (facts && !facts.warning && facts.ids.length === feedback.discoveries.length));
     // The act's own words, with the things they name as its author wrote them (names: a thing got said already).
-    const own = this.unstopped(event, feedback), names = action ? ActConsequences.said(action, event.result === 'success') : [];
+    const own = this.unstopped(event, feedback), names = action ? ActConsequences.named(action, event) : [];
     const telling = spoken.length || bare || !own ? [] : [{ text: own, ...Spoken.reply(campaign, action, event, own),
       ...feedback.fallback === 'wait' ? { passageOfTime: true as const } : {},
       ...names.length ? { names } : {}, source: `act:${event.action.split('(')[0]!}` }];
@@ -480,7 +480,7 @@ export class Narrator {
     const opened = chapter ? [{ text: chapter.text, kind: 'opening' as const }] : [], first = told.moved || waiting;
     const rolled = Spoken.rolled(event.speaker, fight, feedback), consequent = ToldConsequences.lines(campaign, event);
     const lines: ExchangeLine[] = [
-      ...first ? opened : [], ...(feedback.way ?? []).map(text => ({ text, kind: 'event' as const })),
+      ...first ? opened : [], ...(feedback.way ?? []).map(({ text, kept }) => ({ text, kind: kept ? 'change' as const : 'event' as const })),
       ...waiting ? seen.filter(l => l.text !== feedback.result) : [], ...feat, ...changing ? events : [],
       ...rolled, ...done, ...first ? [] : opened, ...spoken.map(text => ({ text, kind: 'speech' as const, by: speaker! })),
       ...changing || fight ? [] : events, ...voiced, ...put,
@@ -491,9 +491,9 @@ export class Narrator {
       // saying "You'll live" before the blow that felled the footpad (its friction 3).
       ...fight && !changing ? events : [], ...waiting ? [] : seen,
       // Weariness come on is told after the rest, not in the middle of a scene; and the map earned (LastingTold).
-      ...LastingTold.of(EventDelta.of(event), campaign.playerActor, campaign.readout.partyIds.length === 1),
+      ...LastingTold.lines(event, campaign.playerActor, campaign.readout.partyIds.length === 1),
     ];
-    const unique = Narration.once(lines);
+    const unique = Narration.once(WitnessedLines.of(event, lines));
     // What was learned is noted, unless it has just been said.
     const said = new Set(unique.map(l => l.text));
     // Nor what a new aim says again ("You know now: Clear the rats out of the cellar" over the aim to).

@@ -1,28 +1,51 @@
-import type { ActConsequence, Bodily, Health } from '../campaign/act-consequences';
+import type { ActConsequence, Bodily, Condition, Health } from '../campaign/act-consequences';
+import { Conditions } from '../ports/conditions';
+import { CombatPresenter } from './combat-presenter';
 import { FieldUse } from '../campaign/field-use';
 import type { ToldLine } from './told-consequences';
+import { LastingTold } from './lasting-told';
 
-type Ready = Extract<ActConsequence, { kind: 'level-ready' }>;
+type Level = Extract<ActConsequence, { kind: 'level-ready' | 'level' }>;
 // What a command did to the company's bodies, told by the engine (BodyConsequences, OR-10210): a level earned, in the
-// flow where it is earned ("Tam is ready for level 2, taken at the next sheltered rest."), each its own line; and
-// experience or mana risen or fallen that no line of the part told whole, as the purse's count is told, an update of
-// the log's: "You gain 40 experience.", "Wenna spends 3 mana (4 left)."; and hit points risen or fallen by an act
-// outside a fight, in the flow, each its own line with the amount and where it leaves them (OR-10271: "Sibyl recovers
-// 3 hit points (4 of 12)."). Each line carries what it tells.
+// flow where it is earned ("Tam is ready for level 2, taken at the next sheltered rest."), and one taken, where it is
+// taken ("Tam reaches level 2."), each its own line; a condition come or gone that no event of the part told, in the
+// words the condition has for it (CombatPresenter.told); experience or mana risen or fallen that no line of the part
+// told whole, as the purse's count is told, an update of the log's: "You gain 40 experience.", "Wenna spends 3 mana (4
+// left)."; and hit points risen or fallen that no blow or heal of the part told, in the flow, each its own line with
+// the amount and where it leaves them (OR-10271: "Sibyl recovers 3 hit points (4 of 12)."). Each line carries what it
+// tells.
 export class ToldBodies {
-  static is(this: void, c: ActConsequence): c is Bodily | Ready | Health {
-    return c.kind === 'experience' || c.kind === 'mana' || c.kind === 'level-ready' || c.kind === 'health';
+  static is(this: void, c: ActConsequence): c is Bodily | Level | Health | Condition {
+    return ['experience', 'mana', 'level-ready', 'level', 'health', 'condition'].includes(c.kind);
   }
   // party: the company's creatures, the player's first. ready: in the flow (a level earned, hit points moved).
   static of(party: readonly string[], left: readonly ActConsequence[]): { ready: ToldLine[]; updates: ToldLine[] } {
-    const ready = left.flatMap((c): ToldLine[] => c.kind === 'level-ready' ? [{ text: this.sentence(
-      `${this.you(party, c.who) ? 'you are' : `${c.name} is`} ${FieldUse.ready(c.level)}`), told: [c], folds: [] }]
-      : c.kind === 'health' ? [{ text: this.sentence(this.health(c, this.you(party, c.who))), told: [c], folds: [] }]
-      : []);
+    const ready = left.flatMap((c): ToldLine[] => {
+      const text = this.flow(c, party);
+      return text ? [{ text: this.sentence(text), told: [c], folds: [] }] : [];
+    });
     const moved = left.filter((c): c is Bodily => c.kind === 'experience' || c.kind === 'mana');
     const updates = moved.map(c => ({ text: this.sentence(this.said(c, this.you(party, c.who))), told: [c],
       folds: [], update: true as const }));
     return { ready, updates };
+  }
+  private static flow(c: ActConsequence, party: readonly string[]): string | undefined {
+    switch (c.kind) {
+      case 'level-ready': return `${this.you(party, c.who) ? 'you are' : `${c.name} is`} ${FieldUse.ready(c.level)}`;
+      case 'level': return `${this.you(party, c.who) ? 'you reach' : `${c.name} reaches`} level ${c.level}`;
+      case 'health': return this.health(c, this.you(party, c.who));
+      case 'condition': return this.condition(c);
+      default: return undefined;
+    }
+  }
+  // Weariness and hunger are the company's, told with what lasts (LastingTold).
+  private static condition(c: Condition): string | undefined {
+    if (LastingTold.lasts(c)) { return undefined; }
+    // One gone with no end of its own did not run its course: a light put out as another was lit is not burnt down.
+    const words = (c.gained ? undefined : CombatPresenter.told(c.condition, 'out'))
+      ?? CombatPresenter.told(c.condition, c.gained ? 'begins' : 'ends'), who = c.name ?? c.who;
+    return words?.replaceAll('{target}', who).replace(/\.$/, '')
+      ?? `${who} is ${c.gained ? '' : 'no longer '}${Conditions.name(c.condition).toLowerCase()}`;
   }
   private static said(c: Bodily, you: boolean): string {
     const verb = c.amount > 0 ? c.kind === 'mana' ? 'recover' : 'gain' : 'spend', n = Math.abs(c.amount);

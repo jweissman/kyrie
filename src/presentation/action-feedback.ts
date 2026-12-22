@@ -18,7 +18,7 @@ import { FictionalTime } from '../campaign/fictional-time';
 import { type Operator, type Predicate, ObservationText, Delta } from 'kyr-lang';
 import { Itineraries } from './itinerary';
 import { Telling } from '../narrative/telling'; import { Days } from '../narrative/days'; import { Answers } from '../narrative/answers';
-import { RuleWords } from '../narrative/rule-words';
+import { RuleWords } from '../narrative/rule-words'; import { ToldWitness } from '../campaign/told-witness';
 type Observed = NonNullable<CampaignView['module']['observations']>[number];
 
 // A line of what happened, made from its event: what it is (a roll, a level, something seen through:
@@ -31,7 +31,8 @@ type Observed = NonNullable<CampaignView['module']['observations']>[number];
 // parted: of a line of the fight's own telling told with the harm it did apart from the blow, what the flow says and
 // what the log keeps (CombatTelling: Typed's parted).
 // witnessed keeps the chronicle's original words beside the labelled feedback shown in isolation.
-export type FeedbackLine = Tidied & { rolled?: true; witnessed?: string };
+// source: the event of the record it was made from, by its identity (ToldWitness), for what the line tells.
+export type FeedbackLine = Tidied & { rolled?: true; witnessed?: string; source?: string };
 type Told = { text: string; turning?: true; parted?: { told: string; logged: string } };
 type Taught = { id: string; text: string; credit?: true };
 // How a fight's lines are made: who is named how, whether it is a fight, and, of a command of several fights, their
@@ -66,7 +67,7 @@ export interface ActionFeedback {
   // search): told as what happened, not as a blow of a fight it fell beside (round 7: "the torch died silently").
   lapsed?: string[];
   // What the legs of a journey before its last brought, one line each, told before where it came (see Travel.way).
-  way?: string[];
+  way?: NonNullable<CampaignEvent['way']>;
   // Aims taken up or come to by it: reading the makers' marks made the brothers' errand "You have copied the old
   // writing at Riwustagn. Ruven at Faennsīe should see it.", and only the notes said so (play 7).
   aims?: string[];
@@ -297,7 +298,7 @@ export class ActionFeedbackView {
   // made outside a fight (a check; a save where the act was no fight) is marked as one.
   private static line(e: CampaignEvent['combat'][number], at: At, dice = true): FeedbackLine {
     const text = CombatPresenter.format(e, at.names, dice);
-    return { text, ...LineMoments.moment(e, at.names), ...Narration.gain(e, at.names),
+    return { text, ...ToldWitness.line(e), ...LineMoments.moment(e, at.names), ...Narration.gain(e, at.names),
       ...e.type === 'gain' && e.item ? { item: e.item } : {},
       ...e.type === 'end' && at.ends ? { bout: at.ends.indexOf(e) } : {},
       ...e.type === 'status' && at.used?.get(e) ? { used: at.used.get(e)! } : {},
@@ -322,12 +323,12 @@ export class ActionFeedbackView {
       const e = events[i]!, run = [e];
       while (this.felt(e, events[i + run.length])) { run.push(events[i + run.length]!); }
       i += run.length - 1;
-      const last = run.at(-1)!;
+      const last = run.at(-1)!, told = ToldWitness.line(last);
       if (run.length < 2 || (last.type !== 'damage' && last.type !== 'heal')) {
         lines.push(this.line(e, at, false)); continue;
       }
       const sum = run.reduce((n, x) => n + (x.type === 'damage' || x.type === 'heal' ? x.amount : 0), 0);
-      lines.push({ text: CombatPresenter.format({ ...last, amount: sum, rolled: sum }, names, false)
+      lines.push({ ...told, text: CombatPresenter.format({ ...last, amount: sum, rolled: sum }, names, false)
         .replace(/; roll \d+\)\.$/, ').').replace(/ (damage|HP) \(/, ' $1 in all, a watch at a time (') });
     }
     return lines;

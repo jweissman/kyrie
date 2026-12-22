@@ -1,4 +1,4 @@
-import type { Module, Predicate } from 'kyr-lang';
+import type { Changed, Module, Predicate } from 'kyr-lang';
 import { ActConsequences, type ActConsequence } from './act-consequences';
 import { CreatureDelta } from './creature-delta';
 
@@ -75,7 +75,7 @@ const silent = ['canTrain', 'relieves', 'untilTurn', 'dice', 'watch', 'untilDark
   // The ways a thing can be tried (passages.kyr, written by figments.kyr and probing.kyr, OR-9563): what it answers
   // to, suits and can be probed by, the rules' reckoning of the acts offered on it, as capable and swappable are.
   'answers', 'suits', 'probeable'] as const;
-const covered = ['knows', 'learned', 'weary', 'fallen', 'dead', 'yielded', 'routed', 'willing', 'grateful',
+const covered = ['knows', 'learned', 'weary', 'hungry', 'fallen', 'dead', 'yielded', 'routed', 'willing', 'grateful',
   'achieved', 'keyholder', 'hire'] as const;
 const merged = ['forSale', 'shelf', 'travelsWith'] as const;
 const deferred = ['engaged_in', 'tricksHers'] as const;
@@ -172,19 +172,54 @@ export class ConsequencePolicy {
   }
   // The creature measures its body's consequences tell, by the consequence's kind.
   private static readonly bodies: Readonly<Record<string, ActConsequence['kind']>> = { creatureXp: 'experience',
-    creatureMana: 'mana', creatureHp: 'health' };
-  // A creature's own state (CreatureDelta, OR-10214): its experience, mana and hit points moved out of a fight
-  // (OR-10271), of one of the company, as its body's consequences tell them (BodyConsequences: told by the engine, or
-  // covered by the part's own events), else a foe's or the world elsewhere (silent); the rest told within another, as
-  // the creature's side of a change told already (merged): its hit points in a fight, slots, conditions and uses by
-  // the fight's lines and the condition's words (held by
-  // ToldContract.wounds), its coin by the purse's count (quantity(actor, gold)), a thing it holds or wears by the
-  // thing's own (ownedItem).
-  private static bodily(name: string, who: string, consequences: readonly ActConsequence[]): ChangeClass {
+    creatureMana: 'mana', creatureHp: 'health', creatureLevel: 'level', creatureCondition: 'condition' };
+  // A creature's own state (CreatureDelta, OR-10214): its experience, mana, level, hit points and conditions, of one of
+  // the company, as its body's consequences tell them (BodyConsequences: told by the engine, or covered by the part's
+  // own events), else a foe's or the world elsewhere (silent); the rest told within another, as the creature's side of
+  // a change told already (merged): its slots and uses by the cast that spent them or the rest that gave them back,
+  // its coin by the purse's count (quantity(actor, gold)), a thing it holds or wears by the thing's own (ownedItem).
+  private static bodily(name: string, args: readonly string[], consequences: readonly ActConsequence[]): ChangeClass {
     const kind = ConsequencePolicy.bodies[name];
     if (!kind) { return 'merged'; }
-    const told = consequences.some(c => c.kind === kind && 'who' in c && c.who === who);
+    const told = consequences.some(c => c.kind === kind && 'who' in c && c.who === args[0]
+      && (c.kind !== 'condition' || c.condition === args[1]));
     return told ? 'told' : kind === 'health' ? 'merged' : 'silent';
+  }
+  // What a command changed that the player is owed a word of, and that nothing typed (DR-248's fifth class, rejected as
+  // unclassified): the company's own things and counts, who goes with it, what its members learned, its weariness and
+  // hunger, and its creatures' measures and conditions, each by the consequence that would be its own. company: the
+  // company and its members, as the world names them; bodies: its creatures.
+  static unclassified(changes: readonly Changed[], consequences: readonly ActConsequence[],
+    of: { company: ReadonlySet<string>; bodies: ReadonlySet<string> }): Changed[] {
+    return changes.filter(c => {
+      const [a, b = ''] = c.args as [string, string?], owned = of.company.has(b), ours = of.company.has(a);
+      if (this.bodies[c.name]) {
+        return of.bodies.has(a) && (c.name === 'creatureCondition' || c.sign === '+')
+          && !this.grown(c, consequences) && this.bodily(c.name, c.args, consequences) !== 'told';
+      }
+      switch (c.name) {
+        case 'quantity': return ours && this.counted(changes, b, of.company) !== 0
+          && !consequences.some(o => ActConsequences.held(o) && o.of === b);
+        // Passed from one of the company to another is neither come nor gone.
+        case 'ownedItem': return owned && !changes.some(x => x.sign !== c.sign && x.name === c.name && x.args[0] === a
+          && of.company.has(x.args[1] ?? '')) && !consequences.some(o => 'item' in o && o.item === a);
+        case 'travelsWith': return owned && !consequences.some(o => 'who' in o && o.who === a);
+        case 'learned': return ours && c.sign === '+'
+          && !consequences.some(o => o.kind === 'learned' && o.who === a && o.what === b);
+        case 'weary': case 'hungry': return ours
+          && !consequences.some(o => o.kind === 'condition' && o.who === a && o.condition === c.name);
+        default: return false;
+      }
+    });
+  }
+  // How far what the company holds of a kind moved.
+  private static counted(changes: readonly Changed[], kind: string, company: ReadonlySet<string>): number {
+    return changes.reduce((n, c) => c.name === 'quantity' && c.args[1] === kind && company.has(c.args[0]!)
+      ? n + (c.sign === '+' ? 1 : -1) * (c.value ?? 0) : n, 0);
+  }
+  // Hit points a level gave are the level's to tell.
+  private static grown(c: Changed, consequences: readonly ActConsequence[]): boolean {
+    return c.name === 'creatureHp' && consequences.some(o => o.kind === 'level' && o.who === c.args[0]);
   }
   // The relations the engine tells, as the act's consequences say: a thing, a count, someone, a way, the company's
   // place; of the company's, told (or covered, or merged into a thing taken); of the world elsewhere, silent.
@@ -202,9 +237,12 @@ export class ConsequencePolicy {
       // A spell or art the engine tells (no lesson's line said it), else the kernel's, witnessed by that line.
       case 'learned': return consequences.some(c => c.kind === 'learned' && c.handled === 'told' && c.who === args[0]
         && c.what === args[1]) ? 'told' : undefined;
+      // Weariness and hunger, the company's, the engine's to tell (LastingTold).
+      case 'weary': case 'hungry': return consequences.some(c => c.kind === 'condition' && c.condition === name)
+        ? 'told' : undefined;
       case 'state': return consequences.some(c => c.kind === 'opened') ? 'told' : 'covered';
       case 'at': return args[0] === company ? 'covered' : things.some(c => c.item === args[0]) ? 'merged' : 'silent';
-      default: return CreatureDelta.named.has(name) ? this.bodily(name, args[0]!, consequences) : undefined;
+      default: return CreatureDelta.named.has(name) ? this.bodily(name, args, consequences) : undefined;
     }
   }
 }

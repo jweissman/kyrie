@@ -24,7 +24,8 @@ describe('every committed change classified (ConsequencePolicy)', () => {
   // A creature's own state in the delta (CreatureDelta, OR-10214, OR-10221): experience and mana of the company's by
   // its body's consequence (OR-10210), a foe's silent; the rest merged into what tells it already.
   it('tells a member\'s experience by its body\'s consequence, and merges a creature\'s other changes', () => {
-    const xp: ActConsequence = { kind: 'experience', who: 'tam', name: 'Tam', amount: 40, left: 90, handled: 'covered' };
+    const xp: ActConsequence = { kind: 'experience', who: 'tam', name: 'Tam', amount: 40, left: 90, handled: 'covered',
+      witness: 'fight:gain:tam:experience' };
     expect(ConsequencePolicy.classify('+ creatureXp(tam) = 90', [xp], 'party')).toBe('told');
     expect(ConsequencePolicy.classify('+ creatureXp(rat) = 5', [xp], 'party')).toBe('silent');
     expect(['+ creatureHp(tam) = 3', '+ creatureGold(tam) = 4', '+ creatureUses(tam, cast) = 1']

@@ -14,12 +14,13 @@ export class CombatPresenter {
   // A condition's own words for starting or running out ("{target} holds up a light."), if it has them.
   // In the condition's own words, else the voice table's (data/voice/conditions.json): never its name and duration
   // ("Hild gains inspired for 3h": the cold playtest, CO-10).
+  // out: of a light, put out before it burnt down.
   // held: what is said where a save held it off ("{target}'s armour is cut, but holds."), where the voice has it.
-  static told(id: string, when: 'begins' | 'ends' | 'held'): string | undefined {
+  static told(id: string, when: 'begins' | 'ends' | 'held' | 'out'): string | undefined {
     const resolved = Conditions.resolve(id);
     const voice = PresentationResources.voice<{ conditions: Record<string, Record<string, string>> }>('conditions')
       ?.conditions ?? {};
-    const own = when === 'held' ? undefined : Conditions.exact(resolved)?.[when];
+    const own = when === 'held' || when === 'out' ? undefined : Conditions.exact(resolved)?.[when];
     return own ?? voice[resolved]?.[when] ?? voice[id]?.[when];
   }
   // The dice behind a blow, for the chronicle: the roll, then each adjustment. A foe's hit points are not said: how it

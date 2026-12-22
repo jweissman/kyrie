@@ -31,7 +31,7 @@ describe('whoever joins the company, told once (OR-8574)', () => {
   it('leaves a joining or a parting to the act\'s own words where it has them', async () => {
     const t = await act(await act(await act(await Tiny.start(inn, { horizon: [] }), 'recruit'), 'hold_here'), 'call_on');
     expect(t.campaign.history.at(-1)?.consequences).toEqual([{ kind: 'joined', who: 't__cyril', name: 'Cyril',
-      handled: 'covered' }]);
+      handled: 'covered', witness: 'act:call_on' }]);
     expect(lines(t)[0]).toBe('Cyril takes up a place beside you again.');
     expect(lines(t).filter(l => /joins you/.test(l))).toEqual([]);
   });
@@ -62,7 +62,8 @@ describe('a spell learned, told by its lesson or by the engine (OR-8575)', () =>
   it('leaves a wonder\'s lesson to its own line, by the lesson\'s typed identity', async () => {
     const t = await act(await Tiny.start(hall, { horizon: ['fantasy'] }), 'change_thing');
     expect(t.campaign.history.at(-1)?.consequences).toEqual([{ kind: 'learned', who: 't__member_party_1',
-      what: 'meteor_swarm', handled: 'covered' }]);
+      what: 'meteor_swarm', name: 'Meteor Swarm', owner: expect.any(String), handled: 'covered',
+      witness: 'fight:learn:t__party_1:meteor_swarm' }]);
     expect(lines(t).filter(l => /learn Meteor Swarm/.test(l))).toEqual(['You learn Meteor Swarm.']);
   });
   it('tells a spell come with no line of its lesson', async () => {
