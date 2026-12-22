@@ -219,7 +219,9 @@ export class CompanyChapters {
         ...i.aids ? [`Used for ${CompanyChapters.named(i.aids)}: whoever carries it can do what needs it, and does a little better at its checks (+${Checks.toolBonus}), trained or not.`] : [],
         ...i.grants?.ability ? [`Lets its bearer use ${HandbookText.ability(i.grants.ability)}.`] : [],
         ...i.use ? [`Used: ${HandbookText.use(i.use)}.`] : [], ...[...MechanicsText.modifiers(i.modifiers ?? {}),
-          ...MechanicsText.hooks(i.hooks, 'its bearer')].map(m => `${m.charAt(0).toUpperCase()}${m.slice(1)}.`)],
+          // A condition its harm may set off is named, its save told by the condition's own entry (OR-9872).
+          ...MechanicsText.hooks(i.hooks, 'its bearer', undefined, { link: MechanicsText.conditionName.bind(MechanicsText) })]
+          .map(m => `${m.charAt(0).toUpperCase()}${m.slice(1)}.`)],
       ...CompanyChapters.plate(i), text: [i.description], notes: HandbookStatus.notes(i) };
   }
   private static usedAbilities(item: ItemKind): string[] {

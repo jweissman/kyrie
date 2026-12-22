@@ -240,12 +240,12 @@ export class MechanicsText {
     onAttacked: 'the attacker', onMissReceived: 'the attacker', onOffensiveCasting: 'the enemy' };
   // The holder is whoever has the condition, or whoever bears the thing (an item's hooks, as the Staff of Power's); as
   // a fight begins there is no other yet, and whatever a thing does falls on its holder (Battle's setting out).
-  static hooks(hooks: Hooks = {}, holder = 'whoever has it', actor?: Record<string, number>): string[] {
+  static hooks(hooks: Hooks = {}, holder = 'whoever has it', actor?: Record<string, number>, told?: Told): string[] {
     const { reactions, ...own } = hooks;
     return Object.entries({ ...own, ...reactions }).flatMap(([when, effects]) => this.moments[when] && effects?.length
       ? [`${this.moments[when]}, ${effects.map(e => e.kind === 'remove' && !e.status ? 'it ends'
         : this.effect(e, actor, e.target === 'self' || when === 'onCombatStart' ? holder
-          : this.others[when] ?? 'that enemy'))
+          : this.others[when] ?? 'that enemy', told))
         .join(', and ')}`] : []);
   }
   // What a modifier does to being seen, struck at from afar and struck back from.
@@ -289,7 +289,7 @@ export class MechanicsText {
     for (const line of this.seen(m)) { out.push(line); }
     if (m.extraAttacksPerTurn) { out.push(`${m.extraAttacksPerTurn} more ${m.extraAttacksPerTurn === 1 ? 'blow' : 'blows'} a turn`); }
     if (m.criticalRangeIncrease) { out.push(`a telling blow on ${20 - m.criticalRangeIncrease} or more`); }
-    if (m.bonusSpellDC) { out.push(`spells ${m.bonusSpellDC} harder to resist`); }
+    if (m.bonusSpellDC) { out.push(`${signed(m.bonusSpellDC)} to spells' difficulty`); }
     if (m.bonusSpellDamage) { out.push(`spells do ${m.bonusSpellDamage} more harm`); }
     for (const [type, r] of Object.entries(m.resistances ?? {})) {
       out.push(r >= 1 ? `immune to ${type}` : r > 0 ? `resists ${Math.round(r * 100)}% of ${type}`
