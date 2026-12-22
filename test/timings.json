@@ -2531,6 +2531,7 @@
     "test/small/idle-after-wait.test.ts": 745,
     "test/gold-rounds-c.test.ts": 117878,
     "test/small/ledger-merge.test.ts": 1500,
-    "test/small/test-for.test.ts": 1800
+    "test/small/test-for.test.ts": 1800,
+    "test/small/combat-alone.test.ts": 2600
   }
 }

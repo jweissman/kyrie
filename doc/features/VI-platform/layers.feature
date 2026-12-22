@@ -1404,7 +1404,8 @@ Feature: Architecture and layers
       sake). Each package's specs import that package and those beneath it alone, start nothing above it, and run only
       when it or what it depends on changes; the share of specs that start a world falls. OR-8583 and OR-8593 are its
       first steps | the owner, 18 December (asks/2026-12-18-packages-and-inner-loop.md (archived: docs-decisions-2026-12-28))
-    Status: open (18 Dec)
+    Status: open (18 Dec; 28 Dec: the rules and the fights compile and are proved with no campaign, `bun run
+      test:combat`, 102 of their 231 specs; test/small/combat-alone)
     When: M22-beta, Instruments
 
   @OR-9750 @P2 @requirement

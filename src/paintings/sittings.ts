@@ -1,9 +1,9 @@
 import { EntityIndex, type Entity } from 'kyr-lang';
 import { Likeness, type Asked } from './likeness';
 import { CompanyPortraits } from './company-portraits';
-import type { CampaignView } from '../campaign-view';
+import type { Peopled } from '../ports/presentation-resources';
 
-type Creature = CampaignView['readout']['creatures'][number];
+type Creature = Peopled['readout']['creatures'][number];
 // What painting the world's people goes by (Sittings.sitting): who is given what, and in what country, so far.
 interface Painting {
   chosen: Map<string, string | undefined>; given: Map<string, string>; taken: Set<string>[]; of: Map<string, number>;
@@ -27,7 +27,7 @@ export class Sittings {
     asked: Map<string, string | undefined> }>();
   // The painting someone is met in, if any; someone the world's people are not (one asked of by name alone) is given
   // one none of them hangs in.
-  static of(campaign: CampaignView, id: string): string | undefined {
+  static of(campaign: Peopled, id: string): string | undefined {
     const { chosen, asked } = this.sat(campaign);
     if (chosen.has(id)) { return chosen.get(id); }
     if (!asked.has(id)) {
@@ -38,10 +38,10 @@ export class Sittings {
   }
   // Every painting the world's people hang in: what the world holds, not whom a page has asked after, so the same
   // commands draw the same country beyond the march (see Frontier).
-  static held(campaign: CampaignView): string[] {
+  static held(campaign: Peopled): string[] {
     return [...new Set([...this.sat(campaign).chosen.values()].filter((p): p is string => !!p))].sort();
   }
-  private static sat(campaign: CampaignView) {
+  private static sat(campaign: Peopled) {
     let sat = this.cast.get(campaign.module);
     if (!sat) {
       sat = { chosen: this.sitting(campaign), asked: new Map() };
@@ -60,7 +60,7 @@ export class Sittings {
   // in the first taproom had changed face when the tinkers far off were taken up (OR-8742). A country drawn beyond the
   // march is painted after these too, so that its coming changes none of theirs (a1's tower's necromancer had lost
   // his scholar's painting to it).
-  private static sitting(campaign: CampaignView): Map<string, string | undefined> {
+  private static sitting(campaign: Peopled): Map<string, string | undefined> {
     const chosen = new Map<string, string | undefined>(), given = new Map<string, string>();
     const creatures = new Map(campaign.readout.creatures.map(c => [c.id, c]));
     const late = this.late(campaign), countries = this.countries(campaign, creatures), of = new Map<string, number>();
@@ -86,7 +86,7 @@ export class Sittings {
   // Where its share has nothing that fits, any none holds; where none is left, they are met by their emblem, as a
   // country beyond the march's people are, never in a painting another holds. What they are given the country beyond
   // avoids.
-  private static waited(campaign: CampaignView, ids: readonly string[], late: Map<string, string>, at: Painting) {
+  private static waited(campaign: Peopled, ids: readonly string[], late: Map<string, string>, at: Painting) {
     const left = at.taken.map(t => new Set(t)), kept = new Map(at.given), units = new Map<string, string[]>();
     for (const id of ids) {
       const unit = late.get(this.module(id))!;
@@ -109,20 +109,20 @@ export class Sittings {
   // Every painting but those of one placement's share: each painting (the old masters' and the peoples' portraits)
   // the share of one of the placements that may wait, by a hash of the world's seed and its id, the same whichever
   // of them the world holds yet.
-  private static shares(campaign: CampaignView, units: readonly string[], unit: string): Set<string> {
+  private static shares(campaign: Peopled, units: readonly string[], unit: string): Set<string> {
     const seed = campaign.readout.seed;
     const every = [...Likeness.ids, ...CompanyPortraits.all.map(p => `${CompanyPortraits.prefix}${p.id}`)];
     return new Set(every.filter(p => units[this.hash(`${seed}\u0000${p}`) % units.length] !== unit));
   }
   // The module someone is of, by their id (tinker2Apprentice__tomos), and the placements that may wait by module.
   private static module(id: string): string { return id.slice(0, Math.max(0, id.indexOf('__'))); }
-  private static late(campaign: CampaignView): Map<string, string> {
+  private static late(campaign: Peopled): Map<string, string> {
     return new Map((campaign.tickState.current.waits ?? []).flatMap(u => u.modules.map(m => [m, u.id] as const)));
   }
   // Each in turn given the best left that fits their country, apart from what was given before them elsewhere.
   // One that may wait (shun: the paintings of the others' shares) is given one of its share none holds, else any
   // none holds, else none: met by their emblem, as the country beyond's are (see waited).
-  private static paint(campaign: CampaignView, ids: readonly string[], at: Painting) {
+  private static paint(campaign: Peopled, ids: readonly string[], at: Painting) {
     const { chosen, given, taken, of, placed, creatures, sole, shun } = at;
     for (const id of ids) {
       const n = of.get(id)!, held = new Set([...given].filter(([, c]) => c !== String(n)).map(([p]) => p));
@@ -160,7 +160,7 @@ export class Sittings {
   private static beyond(id: string): boolean { return /^x[mp]\d+y[mp]?\d+__/.test(id); }
   // The people of each country, as the world holds them: a country by the first of its people, and its people in
   // turn, so that whoever the world comes to hold later is painted after everyone it held before.
-  private static countries(campaign: CampaignView, creatures: Map<string, Creature>): string[][] {
+  private static countries(campaign: Peopled, creatures: Map<string, Creature>): string[][] {
     const entities = campaign.module.entities, parent = new Map(entities.map(e => [e.id, e.space?.parent]));
     const kind = new Map(entities.map(e => [e.id, e.space?.kind]));
     const start = new Map<string, string>(), by = new Map<string, string[]>(), groups = campaign.readout.inhabitants;
@@ -183,7 +183,7 @@ export class Sittings {
   }
   // The one person a painting would be of: of a people the paintings are of (not a band, not a goblin), and not the
   // company itself. Whoever has joined the company is still the person they were met as.
-  private static member(campaign: CampaignView, id: string, creatures?: Map<string, Creature>): Creature | undefined {
+  private static member(campaign: Peopled, id: string, creatures?: Map<string, Creature>): Creature | undefined {
     const members = campaign.readout.inhabitants[id];
     if (!members || members.length > 1 || id === campaign.playerActor) { return undefined; }
     const body = members[0] ?? `${id}_person`;
@@ -198,7 +198,7 @@ export class Sittings {
   // Whether someone is painted in a portrait of their own people (see masters): where their people's sheets paint
   // their calling at all; where none does, by the old masters by their work, as one of the folk the masters painted
   // is, never by their emblem alone.
-  private static portrayed(campaign: CampaignView, id: string, creatures?: Map<string, Creature>): boolean {
+  private static portrayed(campaign: Peopled, id: string, creatures?: Map<string, Creature>): boolean {
     const member = this.member(campaign, id, creatures);
     return !!member && !this.masters.has(member.raceId) && !this.own(campaign, id) && CompanyPortraits.covers(member);
   }
@@ -206,7 +206,7 @@ export class Sittings {
   // station, how the world says they present (else drawn from who they are), one none of their country hangs in
   // (pcs/<id>: see CompanyPortraits.prefix). Where every one of them is taken, none here (two elves of one green had
   // been one face): they are painted by the old masters by their work instead (see fit).
-  private static portrait(campaign: CampaignView, id: string, at: { key: string; taken: Set<string>;
+  private static portrait(campaign: Peopled, id: string, at: { key: string; taken: Set<string>;
     creatures?: Map<string, Creature> }): string | undefined {
     const member = this.member(campaign, id, at.creatures)!, sex = this.asked(campaign, id, at.creatures).sex;
     const prefix = CompanyPortraits.prefix, taken = new Set([...at.taken].filter(p => p.startsWith(prefix))
@@ -216,20 +216,20 @@ export class Sittings {
       key: at.key }, taken, true);
     return face && `${prefix}${face.id}`;
   }
-  private static own(campaign: CampaignView, id: string): string | undefined {
+  private static own(campaign: Peopled, id: string): string | undefined {
     const w = campaign.world, own = w.relates('likeness') ? w.one('likeness', id) : undefined;
     return own ? this.entities(campaign).get(own)?.name ?? own : undefined;
   }
   // A world's entities by id (EntityIndex), for the readings above, each of which had gone through all of them for each
   // person (a world's thousands, for each of its hundreds of people: a third of the first look at a new life's world).
-  private static entities(campaign: CampaignView): ReadonlyMap<string, Entity> {
+  private static entities(campaign: Peopled): ReadonlyMap<string, Entity> {
     return EntityIndex.of(campaign.module.entities).byId;
   }
   // Who of each work with a painting of its own is painted in it (CO-03): one worker in a world, the first in the
   // order the world holds them whom the world's seed favours (a hash of it and their id, one in four), so that it is
   // not the first town's innkeeper in every world, and those the world comes to hold later (a country drawn beyond
   // the march) change no one's held before. The first town's innkeeper had been the tavernkeeper's in every world.
-  private static sole(campaign: CampaignView, ids: string[], creatures: Map<string, Creature>): Map<string, string> {
+  private static sole(campaign: Peopled, ids: string[], creatures: Map<string, Creature>): Map<string, string> {
     const first = new Map<string, string>(), seed = campaign.readout.seed;
     for (const id of ids) {
       const work = Likeness.work(this.asked(campaign, id, creatures));
@@ -242,7 +242,7 @@ export class Sittings {
     for (let i = 0; i < text.length; i++) { h = Math.imul(h ^ text.charCodeAt(i), 16777619); }
     return h >>> 0;
   }
-  private static fit(campaign: CampaignView, id: string, at: { taken: Set<string>; held?: Set<string>;
+  private static fit(campaign: Peopled, id: string, at: { taken: Set<string>; held?: Set<string>;
     creatures?: Map<string, Creature>; sole?: Map<string, string> }): string | undefined {
     const asked = this.asked(campaign, id, at.creatures);
     const sole = !at.sole || !Likeness.work(asked) ? undefined : at.sole.has(id);
@@ -260,7 +260,7 @@ export class Sittings {
     }
     return Likeness.of(masters);
   }
-  private static asked(campaign: CampaignView, id: string, creatures?: Map<string, Creature>): Asked {
+  private static asked(campaign: Peopled, id: string, creatures?: Map<string, Creature>): Asked {
     const w = campaign.world, entities = this.entities(campaign), member = this.member(campaign, id, creatures);
     const [name, ...rest] = entities.get(id)?.name.split(', ') ?? [];
     const kinship = w.relates('kinship') ? w.one('kinship', id) : undefined;
@@ -279,7 +279,7 @@ export class Sittings {
   // ascetic's painting on his page and in a fight, and a bare glyph on the scene once he joined (OR-1070).
   // Nor anyone of a setting of its own (OR-9209): the old masters are the canon's people, never a panhuman future's
   // (Tethys's captain and station chief had been a squire and a lutenist); none, until its own are commissioned.
-  static painted(campaign: CampaignView, id: string): boolean {
+  static painted(campaign: Peopled, id: string): boolean {
     return !campaign.canonless && !!this.member(campaign, id);
   }
 

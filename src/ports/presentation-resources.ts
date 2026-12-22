@@ -1,5 +1,5 @@
 import type { CardPicture } from './card-picture';
-import type { CampaignView } from '../campaign-view';
+import type { CreatureStore } from '../creature-store';
 import type { ItemCatalog } from '../item-catalog';
 import type { LandChart, Module, World } from 'kyr-lang';
 import { Installed } from './installed';
@@ -31,9 +31,21 @@ export interface CreaturePortraitResources {
   face(catalog: ItemCatalog, raceId: string): Face | undefined;
   of(catalog: ItemCatalog, raceId: string): Portrait | undefined;
 }
+// What the paintings read of a world to know who its people are: named here, so that the port, which the rules and the
+// fights stand over, reaches no campaign (OR-8703). A CampaignView has it all.
+export interface Peopled {
+  readonly world: World;
+  readonly module: Readonly<Module>;
+  readonly canonless: boolean;
+  readonly playerActor: string | undefined;
+  readonly readout: { readonly seed: string; readonly inhabitants: Readonly<Record<string, readonly string[]>>;
+    readonly creatures: CreatureStore['live'] };
+  // The placements that may wait, each with its modules (PendingPlacements).
+  readonly tickState: { readonly current: { readonly waits?: readonly { id: string; modules: string[] }[] } };
+}
 export interface SittingResources {
-  painted(campaign: CampaignView, id: string): boolean;
-  of(campaign: CampaignView, id: string): string | undefined;
+  painted(campaign: Peopled, id: string): boolean;
+  of(campaign: Peopled, id: string): string | undefined;
 }
 export interface ItemPlateResources {
   of(world: World, item: string, catalog: ItemCatalog): Portrait | undefined;

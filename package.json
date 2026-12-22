@@ -47,6 +47,7 @@
     "test:timings": "bun test --parallel --timings=test/timings.json --update-timings",
     "test:changed": "bun scripts/test-changed.ts",
     "test:for": "bun --config=/dev/null scripts/test-for.ts",
+    "test:combat": "bun --config=/dev/null scripts/combat-alone.ts",
     "test:canary": "bun scripts/test-changed.ts --canary",
     "quality": "bun scripts/quality/quality.ts",
     "performance": "bun scripts/performance/map.ts --write",

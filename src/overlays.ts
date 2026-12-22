@@ -8,13 +8,17 @@ import { ItemCatalog, type ItemDefinition } from './item-catalog';
 import { ItemTraits } from './item-traits';
 import { PartyCapabilities } from './rules/party-capabilities';
 import type { Attribute, Creature } from './creature';
-import type { CampaignInstance } from './campaign/definition';
+import type { CreatureGenerationContext } from './content';
 
 export interface Overlay {
   role: 'background' | 'profession'; name: string;
   attributes: Partial<Record<Attribute, number>>; gold: number; requiredClass?: string;
   skills?: string[]; gear?: string[]; offers?: { kind: string; text: string; fee: number }[]; routine?: string;
   contact?: { channel: 'tavern' | 'temple' | 'market' | 'road'; text: string };
+}
+// A compiled module with the creatures it makes, whose gear is declared in it (a campaign's instance is one).
+export interface Geared extends Instance {
+  campaign?: { creatures: readonly { id: string; context: CreatureGenerationContext }[] };
 }
 export interface Contribution { kind: 'skill' | 'gear' | 'gold' | 'attribute' | 'offer'; value: string; source: string }
 
@@ -170,7 +174,7 @@ export class Overlays {
     return [...own ? [own] : [], ...wonder ? ['trade_rare'] : []];
   }
   // Among its campaign's kinds (see ItemCatalog.among).
-  static declareGear(instance: CampaignInstance, catalog: ItemCatalog) {
+  static declareGear(instance: Geared, catalog: ItemCatalog) {
     // What the module declares already, kept as entities are added (a scan of every entity for each kind of each
     // creature's gear had been quadratic in a world's people: the lead's profile of 27 November).
     const module = instance.module, declared = new Set(module.entities.map(e => e.id));

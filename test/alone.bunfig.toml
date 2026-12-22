@@ -1,0 +1,5 @@
+# The specs of the rules and the fights that need no campaign, run with none loaded (`bun run test:combat`,
+# scripts/combat-alone.ts; OR-8703).
+[test]
+smol = true
+preload = ["./test/support/alone-boot.ts", "./test/support/declared-strict.ts"]
