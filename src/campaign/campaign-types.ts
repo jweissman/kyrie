@@ -89,6 +89,9 @@ export interface CampaignEvent {
   consequences?: import('./act-consequences').ActConsequence[];
   result: 'success' | 'failure'; combat: CombatEvent[]; npc?: NpcDecision[];
   response?: string;
+  // The perception whose words its response ends with, what broke it off or fell on the company (BrokenBy), by its id:
+  // told in the response, it is not told again (Engagement.after).
+  quotes?: string;
   // Who said the words after it: its transition's (Transitions.speaker), kept with what was told so that every
   // client reads it from the record (OR-2501's durable telling), never from the act looked up again.
   speaker?: string;

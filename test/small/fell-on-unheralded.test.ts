@@ -26,9 +26,9 @@ describe('a band the company fell on', () => {
       party: [{ name: 'Odile', raceId: 'human', classId: 'warrior' }] });
     const c = t.campaign;
     const said = { id: 'a_charge', text: comes, kind: 'event' as const, assailants: ['t__sentry'] };
-    const rumor = { text: 'Captain Rook watches the ford.', assailants: ['another'] };
-    expect(Engagement.announced(c, 't__sentry', [rumor, said])).toBe(comes);
-    expect(Engagement.announced(c, 't__sentry', [rumor])).toBe('Captain Rook comes at you!');
+    const rumor = { id: 'a_rumor', text: 'Captain Rook watches the ford.', assailants: ['another'] };
+    expect(Engagement.announced(c, 't__sentry', [rumor, said])).toEqual({ text: comes, quotes: 'a_charge' });
+    expect(Engagement.announced(c, 't__sentry', [rumor])).toEqual({ text: 'Captain Rook comes at you!' });
     // The company's own attack, its warning run out in the same command: the onslaught is no line of it.
     const attack = { action: 'attack(party,t__sentry,t__yard)', result: 'success', combat: [{ type: 'end' }],
       perceptions: [said, { id: 'yard_1', text: 'The yard is swept.', kind: 'observation' }] } as unknown as CampaignEvent;

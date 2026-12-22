@@ -2,7 +2,7 @@ import { ActionTime } from './action-time';
 import { CampaignTick, type Happening, type TickDecision, type TickHost } from './campaign-tick';
 import { Consequences } from './consequences';
 import { Engagement } from './engagement';
-import { Interruption } from './interruption';
+import { Interruption, type BrokenBy } from './interruption';
 import { Arrivals } from './arrivals';
 import { Journey, type Leg } from './journey';
 import { QuietWatches } from './quiet-watches';
@@ -43,6 +43,9 @@ export class WatchLoop {
     const meanwhile = Transitions.watch(action)?.meanwhile;
     if (meanwhile && host.persistent) { host.commitWorld(host.world.apply(meanwhile.map(call => ({ kind, call })))); }
   }
+  private static stopped(warned: Happening | undefined, text: string): BrokenBy {
+    return warned ? Interruption.quoting(warned) : { text };
+  }
   private static fallen(host: WatchHost): boolean {
     const { definition, creatures } = host.tickState;
     const members = definition.actors.find(a => a.id === host.playerActor)?.members ?? [];
@@ -53,7 +56,7 @@ export class WatchLoop {
     const npc: TickDecision[] = [], happenings: Happening[] = [];
     const player = host.playerActor, watches = WatchLoop.spend(host, ActionTime.minutes(action, before));
     const watch = Interruption.begin(host.world, action, player, host.tickState.current.elapsed);
-    let why: string | undefined, present = Arrivals.present(host.world, player);
+    let why: BrokenBy | undefined, present = Arrivals.present(host.world, player);
     // Something done in no time at all, or in a few minutes (a word, a pat on the head, a lid lifted), takes no watch,
     // but the world still answers it: its rules, and whatever it sets off.
     if (!watches && host.persistent) {
@@ -86,10 +89,10 @@ export class WatchLoop {
         if (foe) { return { npc, happenings, interrupted: Engagement.announced(host, foe, happenings.slice(said)) }; }
         // What stopped it is told once, among what happened; the response says only that it was stopped.
         // A warning given as the company is stopped is what stopped it: it is told once, not 'X stops you' as well.
-        if (halted) { return { npc, happenings, interrupted: happenings.at(-1)?.text ?? halted }; }
+        if (halted) { return { npc, happenings, interrupted: this.stopped(happenings.at(-1), halted) }; }
         if (journey && tick < watches - 1 && !Journey.open(host.world, journey.leg)) {
           host.commitWorld(Journey.back(host.world, journey.leg));
-          return { npc, happenings, interrupted: Journey.told(host.world, journey.leg), turned: true };
+          return { npc, happenings, interrupted: { text: Journey.told(host.world, journey.leg) }, turned: true };
         }
       }
       // What is said in its last watch does not break it off: it has run its course, and what was said is told among

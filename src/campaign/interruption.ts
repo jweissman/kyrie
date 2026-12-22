@@ -1,6 +1,8 @@
 import { type Operator, type Predicate, type World, ModuleWriter, KyrObservations, Transitions } from 'kyr-lang';
 import { Nearby } from './nearby';
 
+// What broke an act off, as it is told, and the perception whose words those are, where they are one's (its id).
+export interface BrokenBy { text: string; quotes?: string }
 export interface Watch {
   predicate?: Predicate; held: boolean; present: Set<string>; heard: number; started: number;
   // For a watchful activity: what the company saw where it is as it began, by observation.
@@ -27,8 +29,14 @@ export class Interruption {
       ...kept?.watchful ? { seen: this.lines(world, player).map(o => o.id) } : {} };
   }
   // Why the activity stops after this watch, if it does.
-  static check(watch: Watch, world: World, player: string, happenings: { text: string }[]): string | undefined {
-    if (happenings.length > watch.heard) { return happenings.at(-1)!.text; }
+  static check(watch: Watch, world: World, player: string, happenings: { id: string; text: string }[]):
+    BrokenBy | undefined {
+    if (happenings.length > watch.heard) { return Interruption.quoting(happenings.at(-1)!); }
+    const text = this.changes(watch, world, player);
+    return text === undefined ? undefined : { text };
+  }
+  static quoting(told: { id: string; text: string }): BrokenBy { return { text: told.text, quotes: told.id }; }
+  private static changes(watch: Watch, world: World, player: string): string | undefined {
     const changed = watch.seen && this.changed(watch, world, player);
     if (changed) { return changed; }
     if (!watch.predicate || watch.held || !world.test(watch.predicate)) { return undefined; }
@@ -86,7 +94,7 @@ export class Interruption {
     return action.resolve?.name === 'recover' ? `${this.unrested} ${why}` : why;
   }
   // What broke off a long activity is what is told; the time it ran is the clock's to say.
-  static told(_watch: Watch, why: string, _elapsed: number): string { return why; }
+  static told(_watch: Watch, why: BrokenBy, _elapsed: number): BrokenBy { return why; }
   // The other groups where the company is.
   private static present(world: World, player: string): Set<string> {
     const rel = world.view.relations, here = world.one('at', player);

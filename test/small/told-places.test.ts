@@ -36,8 +36,8 @@ describe('a place told of', () => {
     const act = { ...topic, report: 'Try {t__lane}.', otherwise: 'Back to {t__court}.', told: undefined };
     const tried = ToldNames.act(campaign, act, false);
     expect(tried.places).toEqual(['t__court']);
-    expect(ToldNames.response('Interrupted.', tried.places, true, true)).not.toHaveProperty('places');
-    expect(ToldNames.response(tried.response, tried.places, true, false).places).toEqual(['t__court']);
+    expect(ToldNames.response('Interrupted.', tried.places, { text: 'Interrupted.' }, true)).not.toHaveProperty('places');
+    expect(ToldNames.response(tried.response, tried.places, { text: 'Interrupted.' }, false).places).toEqual(['t__court']);
     expect(ToldNames.act(campaign, act, true).places).toEqual(['t__lane']);
   });
   it('keeps a bound direction and the voice that gave it when an event answers an act', async () => {

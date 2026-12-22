@@ -1,5 +1,6 @@
 import { EventDelta } from './event-delta';
 import { CreatureFacts } from './creature-facts';
+import { Interruption, type BrokenBy } from './interruption';
 import { Delta, ModuleWriter, type Change, type Operator } from 'kyr-lang';
 import type { CampaignEvent } from './campaign-types';
 import type { Moment } from '../model';
@@ -50,8 +51,10 @@ export class Engagement {
   }
   // How the company learns it is set upon: in the assailant's own words, if they were just told ("The Wet comes down
   // the gallery at you"), or plainly.
-  static announced(host: TickHost, foe: string, told: readonly { text: string; assailants?: string[] }[]): string {
-    return told.find(h => h.assailants?.includes(foe))?.text ?? this.told(host, foe);
+  static announced(host: TickHost, foe: string, told: readonly { id: string; text: string; assailants?: string[] }[]):
+    BrokenBy {
+    const own = told.find(h => h.assailants?.includes(foe));
+    return own ? Interruption.quoting(own) : { text: this.told(host, foe) };
   }
   // The company that fell on a band is not told that the band came at it: the fight's page says how it began ("You
   // fall on Captain Morrow"), and the band's own onslaught, said by its warning running out in the same command, had
@@ -62,9 +65,14 @@ export class Engagement {
     if (!event.combat.length || !player || op?.schema !== 'attack' || op.bindings?.actor !== player || !foe) { return; }
     const line = event.perceptions?.find(p => p.assailants?.includes(foe));
     if (!line) { return; }
-    const { response, ...rest } = event;
-    result.keep({ ...rest, ...response && response !== line.text ? { response } : {},
+    const { response, quotes, ...rest } = event;
+    result.keep({ ...rest, ...this.response(response, quotes, new Set([line.text])),
       perceptions: event.perceptions!.filter(p => p !== line) });
+  }
+  // The response and what it quotes, but for one that is only what is told no more.
+  private static response(response: string | undefined, quotes: string | undefined, gone: ReadonlySet<string>):
+    Pick<CampaignEvent, 'response' | 'quotes'> {
+    return response && !gone.has(response) ? { response, ...quotes ? { quotes } : {} } : {};
   }
   // "The gate sentry comes at you!": the name without its role, and the verb for how many they are.
   static told(host: TickHost, foe: string): string {
@@ -116,7 +124,7 @@ export class Engagement {
     // and not said to (OR-10185).
     const others = ran ? this.foes(host).filter(f => f !== foe) : [];
     // Its own coming, told as the fight opened, is not said again over the place the company ran to.
-    const gone = new Set([...others.map(f => this.announced(host, f, (fight.perceptions ?? []).filter(p => p.kind === 'event'))),
+    const gone = new Set([...others.map(f => this.announced(host, f, (fight.perceptions ?? []).filter(p => p.kind === 'event')).text),
       ...ran ? [this.told(host, foe)] : []]);
     for (const f of others) { changes.push({ kind: 'retract', call: ModuleWriter.call('assails', f, player) }); }
     const here = world.one('at', player);
@@ -133,10 +141,10 @@ export class Engagement {
     // come at you."), and had been told again after the fight was won, the one compared with the whole response.
     // Met after another fight, who came at the company is told between the two, with their coming (see onset).
     const { came, lines } = this.arrival(first, foe);
-    const before = (first.perceptions ?? []).filter(p => p.kind === 'event' && !first.response?.includes(p.text)
+    const before = (first.perceptions ?? []).filter(p => p.kind === 'event' && p.id !== first.quotes
       && !came.includes(p));
-    const { response, ...kept } = fight;
-    const told: CampaignEvent = { ...kept, ...response && !gone.has(response) ? { response } : {},
+    const { response, quotes, ...kept } = fight;
+    const told: CampaignEvent = { ...kept, ...this.response(response, quotes, gone),
       combat: [...first.combat, ...fight.combat],
       perceptions: [...before, ...(fight.perceptions ?? []).filter(p => !p.assailants?.some(f => others.includes(f)))],
       changes: EventDelta.joined(EventDelta.of(fight), after.delta(world)),
@@ -179,13 +187,13 @@ export class Engagement {
     // them: of two that fell on it as it ran (the hollow-stalker and the bear at the foot of the winze), the second's
     // charge had been told over the place it ran to, and nothing came of it (impatient-presser-v3-1, P141, OR-10185).
     const foes = this.foes(host), heard = (event.perceptions ?? []).filter(p => p.kind === 'event');
-    const gone = new Set(foes.map(foe => this.announced(host, foe, heard)));
+    const gone = new Set(foes.map(foe => this.announced(host, foe, heard).text));
     const after = world.apply([{ kind: 'retract', call: ModuleWriter.call('at', player, here) },
       { kind: 'assert', call: ModuleWriter.call('at', player, back) },
       ...foes.map(foe => ({ kind: 'retract' as const, call: ModuleWriter.call('assails', foe, player) }))]);
     host.commitWorld(after);
-    const { response, ...rest } = event;
-    result.keep({ ...rest, ...response && !gone.has(response) ? { response } : {},
+    const { response, quotes, ...rest } = event;
+    result.keep({ ...rest, ...this.response(response, quotes, gone),
       perceptions: event.perceptions?.filter(p => !p.assailants?.some(f => foes.includes(f))),
       changes: EventDelta.joined(EventDelta.of(event), after.delta(world)), fledTo: back });
   }

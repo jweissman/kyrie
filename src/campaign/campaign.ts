@@ -352,17 +352,17 @@ export class Campaign implements WatchHost {
     const told = ToldNames.act(this, action, success); let response = told.response, said = !!response;
     const pass = WatchLoop.pass(this, action,
       { before, combat, ...leg ? { journey: { leg, arrive: Journey.arrive.bind(Journey, this, action, leg) } } : {} });
-    const { npc, happenings, interrupted } = pass;
+    const { npc, happenings } = pass; let { interrupted } = pass;
     if (deferred && !leg) { success &&= !interrupted; this.apply(action, success); }
     if (leg) { success &&= Journey.landed(this, action, leg, 'turned' in pass); }
     // Cut short, an activity's own words are not said; an act done at once was done, and is told before who fell on the
     // company for it (a warning-off failed had been only "The footpads come at you!": CL-10).
     // said: whether its own words are among what is told of it, to cover a consequence of it (ActConsequences.done).
-    if (interrupted) { said &&= !deferred; response = said ? `${response} ${interrupted}` : Interruption.cutShort(action, interrupted); }
+    if (interrupted) { said &&= !deferred; response = said ? `${response} ${interrupted.text}` : Interruption.cutShort(action, interrupted.text); }
     if (!interrupted && !this.shelter(action, combat, success)) { success = said = false; response = 'Your shelter becomes unsafe before recovery is complete. Time and the shared ration are spent, but health and mana are not restored.'; }
     const standing = CommandResolutions.survived(action, this.creatures.live, this.definition && this.live,
       this.module.entities);
-    if (success && !standing) { success = said = false; response = 'The company can no longer act. Injuries and deaths remain; the attempt has failed.'; }
+    if (success && !standing) { success = said = false; interrupted &&= { text: interrupted.text }; response = 'The company can no longer act. Injuries and deaths remain; the attempt has failed.'; }
     this.resolutions(combat, false);
     // What the command changed, once (OR-9505): its record written from it, and its consequences read from it
     // (OR-9912) with what the rules did in answer to what was learned.
@@ -370,7 +370,7 @@ export class Campaign implements WatchHost {
     if (action.resolve) { this.encounter++; } this.updateOutcome();
     const done: CampaignEvent = { action: action.id, ...action.identity ? { act: action.identity } : {}, elapsed: this.current.elapsed, result: success ? 'success' : 'failure',
       changes: EventDelta.written(delta), combat: combat.filter(e => e.visibility !== 'private'),
-      ...ToldNames.response(response, told.places, !!interrupted, deferred),
+      ...ToldNames.response(response, told.places, interrupted, deferred),
       ...(this.definition ? { npc } : {}), ...HostTransitions.spoken(action) };
     const resolution = causal ? CommandResolutions.receipt(action,
       { creatures: checkpoint.creatures.live, world: checkpoint.world, elapsed: checkpoint.current.elapsed },
