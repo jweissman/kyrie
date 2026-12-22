@@ -7,6 +7,7 @@ import { CreationPresses } from './census/creation-presses';
 import { CanonPorts } from './canon-ports';
 import { CanonReads } from './canon-reads';
 import { PresenterReads } from './presenter-reads';
+import { PlayerContract } from './player-contract';
 import { EngineWordReads } from './engine-word-reads';
 import { Layers } from './layers';
 import { Cycles } from './cycles';
@@ -57,6 +58,7 @@ if (import.meta.main) {
     const measured: RatchetLedger = { ...Ratchets.falling('canon-ports', CanonPorts.count()),
       ...Ratchets.falling('canon-reads', CanonReads.count()),
       ...Ratchets.falling('presenter-reads', PresenterReads.count()),
+      ...Ratchets.falling('player-contract', PlayerContract.count()),
       ...Ratchets.falling('speech.corpus', speech.corpus), ...Ratchets.falling('speech.firstHour', speech.firstHour),
       ...Ratchets.falling('empty-words', { indeterminate: empty.indeterminate.length, similes: empty.similes.length,
         stock: empty.stock.length }),

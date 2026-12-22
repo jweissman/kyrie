@@ -1954,6 +1954,7 @@
     "test/small/play-press-takes.test.ts": 1493,
     "test/small/played-no-prefix.test.ts": 715,
     "test/small/player-choice-rows.test.ts": 1390,
+    "test/small/player-contract.test.ts": 357,
     "test/small/player-revision.test.ts": 3583,
     "test/small/players-leave.test.ts": 1200,
     "test/small/players-told-by-gosse.test.ts": 1909,
