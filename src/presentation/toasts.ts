@@ -51,17 +51,20 @@ export class Toasts {
       && event.combat.some(e => e.type === 'initiative');
   }
   private static signed(n: number): string { return `${n < 0 ? '−' : '+'}${Math.abs(n)}`; }
+  // Got and paid alike in one act comes to nothing, and is still said: it changed hands, and no line drawn has it.
   private static held(of: readonly Come[]): Toast[] {
-    const by = new Map<string, { name: string; n: number; of: Come[] }>();
+    const by = new Map<string, { name: string; n: number; got: number; of: Come[] }>();
     for (const c of of) {
       if (!('of' in c)) { continue; }
-      const was = by.get(c.of) ?? { name: c.name, n: 0, of: [] };
-      by.set(c.of, { ...was, n: was.n + (c.kind === 'acquired' ? c.quantity : -c.quantity), of: [...was.of, c] });
+      const was = by.get(c.of) ?? { name: c.name, n: 0, got: 0, of: [] };
+      const got = c.kind === 'acquired' ? c.quantity : 0;
+      by.set(c.of, { ...was, n: was.n + (got || -c.quantity), got: was.got + got, of: [...was.of, c] });
     }
-    return [...by].filter(([, x]) => x.n !== 0).map(([id, x]) => {
-      const coin = /(^|__)gold$/.test(id), name = coin || Math.abs(x.n) === 1 ? x.name : Words.plural(x.name);
-      return { id: coin ? 'coin' : `goods:${id}`, kind: coin ? 'coin' : 'goods', text: `${this.signed(x.n)} ${name}`,
-        of: x.of };
+    return [...by].map(([id, x]) => {
+      const coin = /(^|__)gold$/.test(id), many = Math.abs(x.n) || x.got;
+      const name = coin || many === 1 ? x.name : Words.plural(x.name);
+      return { id: coin ? 'coin' : `goods:${id}`, kind: coin ? 'coin' : 'goods', of: x.of,
+        text: x.n ? `${this.signed(x.n)} ${name}` : `${many} ${name} got and ${coin ? 'paid' : 'spent'}` };
     });
   }
   private static things(of: readonly Come[], drawn: ReadonlySet<string>): Toast[] {
@@ -80,7 +83,10 @@ export class Toasts {
       const mine = of.flatMap(c => c.kind === kind ? [c] : []), by = new Map<string, { name: string; n: number }>();
       for (const c of mine) { by.set(c.who, { name: c.name, n: (by.get(c.who)?.n ?? 0) + c.amount }); }
       const all = [...by.values()].filter(x => x.n), [first] = all;
-      if (!first) { return []; }
+      if (!first) {
+        const back = mine.reduce((n, c) => n + Math.max(0, c.amount), 0);
+        return back ? [{ id: kind, kind: 'growth', of: mine, text: `${back} ${kind} spent and regained` }] : [];
+      }
       const alike = all.length === party.length && all.every(x => x.n === first.n);
       const text = alike ? `${this.signed(first.n)} ${kind}${all.length > 1 ? ' each' : ''}`
         : `${all.map(x => `${x.name} ${this.signed(x.n)}`).join(', ')} ${kind}`;

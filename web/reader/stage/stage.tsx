@@ -133,7 +133,7 @@ export class Stage {
   static Toasts({ frame }: { frame: Frame }) {
     const said = Toasts.line(frame.leaf);
     return <p className="stage-toasts" data-id="toasts" role="status">
-      {said && <span key={`${frame.screen.elapsed}:${frame.entries.length}`}>{Typography.curl(said)}</span>}</p>;
+      {said && <span key={frame.entries.at(-1)?.id ?? 0}>{Typography.curl(said)}</span>}</p>;
   }
   static Purse({ screen }: { screen: Screen }) {
     const p = screen.purse;

@@ -9,12 +9,12 @@ import { ToldContract } from '../support/told-contract';
 import { Travel } from '../../src/session/travel';
 import { TerminalScene } from '../../src/cli/terminal-scene';
 import { Runner } from '../../src/cli/runner';
+import { JourneyLeg } from '../../src/campaign/journey-leg';
 import { Toasts, type Toast } from '../../src/presentation/toasts';
 import type { Leaf } from '../../src/presentation/narrator';
 import type { CampaignEvent } from '../../src/campaign/campaign';
 import type { ActConsequence } from '../../src/campaign/act-consequences';
 import type { Frame } from '../../src/creation/protocol';
-import type { ReaderApp } from '../../web/reader/reader-app';
 import { Told } from '../../web/reader/stage/told';
 import { ZxPlay } from '../../web/reader/spectrum/zx-play';
 
@@ -38,6 +38,8 @@ const market = `
   }
   Topic comb with ama "Ask Ama what she found" when true once { Says "'Have it,' says Ama.". On discuss { Give bone_comb to actor. } }
   Topic word with ama "Ask Ama about the seam" when true once { Says "'Under the mill.'". On discuss { Assert knows(actor, seam). } }
+  Topic toll with ama "Pay Ama the toll" when true once { Says "'Go on, then.'". On discuss { Decrease quantity(actor, gold) by 3. } }
+  Action plead(actor: group) "Plead with the carter" { Requires at(actor, green). Resolve check(actor, persuasion, dc_fair) once. }
   Observe scene at green when true "Grass, and a pump.".
   Goal false.`;
 const start = () => Tiny.start(market, { horizon: ['belongings', 'needs'], party });
@@ -72,6 +74,15 @@ describe('what an act came to', () => {
   it('is that something was noted, the note the Book\'s', async () => {
     expect(said((await ask(await start(), 'word')).leaf)).toEqual(['noted: Noted in the Book']);
   });
+  // The row's own acceptance: each told once, from the result alone, whether by its toast or by the telling's line.
+  it('is said once an act over one walk: coin spent, a check rolled, a fact learnt, a thing taken', async () => {
+    const t = await start(), told: string[][] = [];
+    for (const topic of ['toll', 'word', 'comb']) { told.push(said((await ask(t, topic)).leaf)); }
+    await t.perform('t__plead');
+    told.push(said(t.leaf).map(x => x.replace(/[\d]+ against [\d]+, (made|missed)$/, 'N against N')));
+    expect(told).toEqual([['coin: −3 coin'], ['noted: Noted in the Book'], [],
+      ['check:0:0:persuasion: Persuasion N against N']]);
+  });
   it('is each kind, by what the result has of it', () => {
     expect(of(part([
       { kind: 'spent', of: 'gold', name: 'coin', quantity: 6, left: 4, ...engine },
@@ -94,6 +105,23 @@ describe('what an act came to', () => {
     expect(of(part([comb(1), comb(2), xp('a', 22), xp('b', 22)]), ['a', 'b']))
       .toEqual(['thing:spent: Gave up two bone combs', 'experience: +22 experience each']);
     expect(of(part([xp('a', 50), xp('b', 55)]), ['a', 'b'])).toEqual(['experience: A +50, B +55 experience']);
+  });
+  // What came and went alike comes to nothing in the purse, and is still said: each has the toast for its witness.
+  it('is what was got and paid alike, said as that and carried', () => {
+    const coin = (kind: 'acquired' | 'spent', quantity: number): ActConsequence => ({ kind, of: 'gold', name: 'coin',
+      quantity, left: 10, ...engine });
+    const ration = (kind: 'acquired' | 'spent'): ActConsequence => ({ kind, of: 'rations', name: 'ration', quantity: 1,
+      left: 3, ...engine });
+    const mana = (amount: number): ActConsequence => ({ kind: 'mana', who: 'tam', name: 'Tam', amount, left: 5,
+      ...engine });
+    const all = [coin('acquired', 14), coin('spent', 6), coin('spent', 8), ration('acquired'), ration('spent'),
+      mana(-3), mana(3)], event = part(all);
+    expect(of(event)).toEqual(['coin: 14 coin got and paid', 'goods:rations: 1 ration got and spent',
+      'mana: 3 mana spent and regained']);
+    expect(Toasts.of(view(['tam']), event, {} as Leaf).flatMap(x => x.of)).toEqual(all);
+    // Over a journey's legs, the same.
+    const legs = [part([coin('acquired', 14)]), JourneyLeg.mark(part([coin('spent', 14)]))];
+    expect(Toasts.of(view(['tam'], legs), legs[1]!, {} as Leaf).map(x => x.text)).toEqual(['14 coin got and paid']);
   });
   it('is nothing a line drawn carries, and is what one held for a look, or an update, carries', () => {
     const c: ActConsequence = { kind: 'joined', who: 'ama', name: 'Ama', ...engine };
@@ -142,7 +170,7 @@ describe('every client', () => {
     const page = renderToStaticMarkup(createElement(Told.Heading, { frame }));
     expect(page).toContain(`data-id="toasts" role="status"><span>${line}</span></p>`);
     expect(page.split(line)).toHaveLength(2);
-    expect(ZxPlay.status(frame).status).toBe(line.toUpperCase());
+    expect(ZxPlay.toast(frame).toast).toBe(line);
   });
   it('and the runner, as the terminal does', async () => {
     const r = new Runner((await start()).session);
@@ -173,10 +201,11 @@ describe('a toast', () => {
     expect(rule).toContain('color: var(--ivory)');
     expect(rule).not.toMatch(/animation|transition|position|background/);
   });
-  it('moves no row of the Spectrum\'s: the status line is there with nothing in it', () => {
-    const app = { state: { frame: frame() } } as unknown as ReaderApp;
-    expect(app && ZxPlay.status(frame()).status).toBe('');
-    expect(ZxPlay.status(frame([toast('−6 coin')]), '4 COIN').status).toBe('4 COIN · −6 COIN');
+  it('is whole on the Spectrum, in a line of its own over the rows, there with nothing in it', () => {
+    expect(ZxPlay.toast(frame()).toast).toBe('');
+    const css = readFileSync('web/reader/spectrum.css', 'utf8'), rule = /\.zx-toast \{([^}]*)\}/.exec(css)![1]!;
+    expect(rule).toContain('overflow-wrap: anywhere');
+    expect(rule).not.toMatch(/ellipsis|nowrap|animation|transition/);
   });
   it('asks for nothing: no control, and nothing to put away', () => {
     expect(html([toast('−6 coin')])).not.toMatch(/<button|<a |aria-live="assertive"|role="alert"/);

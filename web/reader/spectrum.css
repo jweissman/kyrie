@@ -59,6 +59,13 @@
 .zx-title { font: inherit; color: var(--zx-bright); margin: 0 0 1em; text-transform: uppercase; }
 .zx-line { margin: 0 0 1em; line-height: 1.25; overflow-wrap: anywhere; }
 .zx-line:last-child { margin-bottom: 0; }
+/* What the last act came to, over the rows (ZxParts.toast): the bright ink, still, wrapped and never cut; with nothing
+   to say, no room of its own. */
+.zx-toast { flex: none; margin: 0; line-height: 1.25; color: var(--zx-bright); overflow-wrap: anywhere; }
+.zx-toast:empty { margin-top: -1em; }
+/* Its box's words stand on the box's foot, so that what is left of its last cell is over them, and no row stirs. */
+.zx-box:has(.zx-toast) { display: flex; flex-direction: column; justify-content: flex-end; }
+.zx-box:has(.zx-toast) > .zx-inner { flex: none; }
 .zx-line.zx-k-goal, .zx-line.zx-k-speech, .zx-line.zx-k-revelation { color: var(--zx-bright); }
 .zx-line.zx-k-line, .zx-line.zx-k-how, .zx-line.zx-k-you, .zx-line.zx-k-presence, .zx-line.zx-k-buys,
 .zx-line.zx-k-short { color: var(--zx-dim); }

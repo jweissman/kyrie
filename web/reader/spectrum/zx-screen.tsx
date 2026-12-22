@@ -47,6 +47,9 @@ export interface ZxParts {
   picture?: ZxPicture;
   head?: string[]; emblem?: string; status?: string; diamond?: { tone?: string; words: string[] };
   title?: string; lines: ZxLine[]; rows: ZxRow[];
+  // What the last act came to, between the words and the rows: whole, on as many lines as it takes, and no row moved by
+  // it, since the box stands on the screen's foot and grows upward (ZxGrids.place); never scrolled away with the words.
+  toast?: string;
   // What a template lays out under the words (a spread of cards, a table): its own, drawn in the box.
   body?: ReactNode;
   // Lines of names and bars (the fighters, the character's qualities), drawn under the words.
@@ -115,11 +118,12 @@ export class ZxScreen {
         {parts.emblem && ZxScreen.udg[parts.emblem] && <svg className="zx-emblem" viewBox="0 0 8 8" aria-hidden="true"
           focusable="false" shapeRendering="crispEdges"><path d={ZxScreen.cells(ZxScreen.udg[parts.emblem]!)} /></svg>}
         <span className="zx-where">{(parts.head ?? []).join(' · ')}</span>
-        {parts.status !== undefined && <span className="zx-status" data-region="status" role="status">{parts.status}</span>}
+        {parts.status && <span className="zx-status" data-region="status">{parts.status}</span>}
       </header>
       {parts.field
         ? <ZxField.View grid={grid} field={parts.field} {...aimed ? { aimed } : {}}>{text}{menu}</ZxField.View>
-        : <ZxScreen.Box grid={grid} pictured={!!parts.picture}>{text}{menu}</ZxScreen.Box>}
+        : <ZxScreen.Box grid={grid} pictured={!!parts.picture}>{text}
+          {parts.toast !== undefined && <p className="zx-toast" data-id="toasts" role="status">{parts.toast}</p>}{menu}</ZxScreen.Box>}
       <p className="zx-console" data-region="console"><span className="zx-console-line">{useContext(ZxConsole.Line)}</span>
         {parts.rail?.map(m => <ZxScreen.Mark key={m.id} mark={m} />)}
         <ZxScreen.Game phone={grid.phone} /></p>

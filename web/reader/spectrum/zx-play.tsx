@@ -52,11 +52,8 @@ export class ZxPlay {
     return { head: [ZxPages.plain(Words.upper(place.name)), ...place.depth ? [Depth.said(place.depth)] : []],
       diamond: held && lit ? { words: held.words, tone: held.tones[0]! } : { words: [] } };
   }
-  // What the last act came to (Leaf.toasts), in the status line's right, the machine's one line that never moves: after
-  // what a template keeps there (a trade's purse).
-  static status(frame: Frame, kept?: string): Pick<ZxParts, 'status'> {
-    return { status: [kept, ZxPages.plain(Toasts.line(frame.leaf)).toUpperCase()].filter(Boolean).join(' · ') };
-  }
+  // What the last act came to (Leaf.toasts), in a line of its own over the rows (ZxParts.toast).
+  static toast(frame: Frame): Pick<ZxParts, 'toast'> { return { toast: ZxPages.plain(Toasts.line(frame.leaf)) }; }
   static picture(frame: Frame): Pick<ZxParts, 'picture'> {
     const plate = frame.screen.dark ? undefined : Scenery.seen(frame.screen);
     return plate ? { picture: { src: Shell.url(plate) } } : {};
@@ -72,7 +69,7 @@ export class ZxPlay {
     // never paged again.
     return { kind: 'scene', id: `scene:${frame.screen.elapsed}:${frame.screen.place.id}:${asked?.page.at ?? 0}`,
       ...asked ? { paged: true } : {},
-      ...ZxPlay.head(app, frame), ...ZxPlay.status(frame), ...ZxPlay.picture(frame), rows, lit,
+      ...ZxPlay.head(app, frame), ...ZxPlay.toast(frame), ...ZxPlay.picture(frame), rows, lit,
       lines: ZxPlay.told(app, frame), ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} };
   }
   static busy(said: string): string { return `${ZxPages.plain(Words.echo(Words.lastSaid(said)))}…`; }
@@ -114,7 +111,7 @@ export class ZxPlay {
     const lines = t.lines.slice(-ZxPlay.heard).map(l => ({ text: ZxPages.plain(l.kind === 'you' ? `> ${l.text}` : l.text),
       kind: l.kind }));
     return { kind: 'talk', id: `talk:${subject.id}:${frame.screen.elapsed}:${t.page.at}:${t.trading}:${t.lines.length}`,
-      ...ZxPlay.head(app, frame), ...ZxPlay.status(frame), title: ZxPages.plain(subject.name),
+      ...ZxPlay.head(app, frame), ...ZxPlay.toast(frame), title: ZxPages.plain(subject.name),
       ...face ? { picture: ZxPainting.sitter(ZxPainting.sitting(subject.id, face.large, s.seed), face) } : ZxPlay.picture(frame),
       lines, rows: t.rows.map(c => ZxPlay.row(app, c, { marks: t.marks, depths })), paged: true, lit: 0, back: app.back,
       ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} };
@@ -125,7 +122,7 @@ export class ZxPlay {
     const s = app.state, frame = s.frame!, ex = app.menu.examined!;
     const choices = [...ex.groups.flatMap(g => g.choices), ex.back];
     return { kind: 'scene', id: `thing:${ex.subject.id}:${frame.screen.elapsed}`, ...ZxPlay.head(app, frame),
-      ...ZxPlay.status(frame),
+      ...ZxPlay.toast(frame),
       ...ZxPlay.picture(frame), title: ZxPages.plain(ex.subject.name),
       lines: (ex.subject.says ?? []).map(t => ({ text: ZxPages.plain(t) })),
       rows: choices.map(c => ZxPlay.row(app, c, { marks: frame.question?.marks?.rows ?? {}, depths: undefined })), lit: 0,

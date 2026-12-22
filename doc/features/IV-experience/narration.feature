@@ -438,9 +438,10 @@ Feature: Narration
     Toward: test/small/toasts.test.ts, test/toasts-still-browser.test.ts
     Status: open (28 Dec) · built (Toasts, Leaf.toasts): one derivation and one wording for every client from the closed
       result, merged by kind, a journey's legs together; a bracketed line in the terminal and the runner, a line kept in
-      the page's head and the Spectrum's status line, nothing moved by it. What remains of the Wanted: a thing taken has
-      no toast where the telling's own line says it ("You take a bone comb."), since nothing shown is said twice (the
-      lead, 28 December); whether that line should leave the flow for the toast is to be ruled
+      the page's head (in a talk, over the replies) and one over the Spectrum's rows, no row moved by it. Decided (the lead, 28 December): a thing
+      taken has no toast where the telling's own line says it ("You take a bone comb."), since nothing shown is said
+      twice; the line stays. What remains of the Wanted: relationships. One who joins or leaves is toasted, but a
+      person's regard or goodwill risen or fallen is no typed consequence of the closed result, so nothing says it
     How: the session's receipt (Receipt, OR-7634) typed by kind, one derivation for every client; OR-5140's lesson kept
       (a notice is not narration): nothing fades in as if it were the story; no Atlas colour on a toast (text is just
       text)
