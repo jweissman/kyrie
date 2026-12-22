@@ -9,7 +9,7 @@ Module poundheifer "The heifer in the pound" {
   Observe penned at home as feature when not heiferOut() "A red heifer stands inside, bawling over the wall.".
   Observe empty at home as feature when finePaid(keeper) or fineForgiven(keeper) "The gate is tied back, and there is nothing inside.".
   Observe chained at home as feature when gateLifted(keeper) "There is nothing inside. The gate has a new chain on it.".
-  // The keeper sleeps by night, in the world and not only in the telling: nobody asleep is talked to.
+  // The keeper sleeps by night, in the world and not only in the telling: nobody asleep is talked to, or paid.
   Rule keeper_sleeps when (hour(clock) >= 21 or hour(clock) < 5) and not heiferOut() and not asleep(keeper) { Assert asleep(keeper). }
   Rule keeper_wakes when asleep(keeper) and (heiferOut() or hour(clock) >= 5 and hour(clock) < 21) { Retract asleep(keeper). }
   Observe sleeping at home as sign when asleep(keeper) "{keeper} is asleep against the wall.".
@@ -18,12 +18,12 @@ Module poundheifer "The heifer in the pound" {
     On discuss { Assert knows(actor, fine_told). }
   }
   Action pay "Pay the heifer's fine" with keeper for 4 gold {
-    Requires knows(actor, fine_told) and not heiferOut() and not asleep(keeper).
+    Requires knows(actor, fine_told) and not heiferOut().
     On success { Assert finePaid(keeper). }
     Result "{keeper} writes it in the book and opens the gate. The girl has the halter on before the ink is dry.".
   }
   Action plead "Ask {keeper} to forgive the fine" with keeper {
-    Requires knows(actor, fine_told) and not heiferOut() and not pleaRefused(keeper) and not asleep(keeper).
+    Requires knows(actor, fine_told) and not heiferOut() and not pleaRefused(keeper).
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert fineForgiven(keeper). }
     On failure { Assert pleaRefused(keeper). }

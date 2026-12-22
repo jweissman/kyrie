@@ -169,7 +169,8 @@ Action heave "Put your shoulder to the wheel" at road before cart {
   `(actor: group, site: place)` parameters are supplied for you.
 - `with carter` means the person must be there and is who the act is spoken with (its `Speaker`). `before cart` means
   they or it must be there, but nobody speaks. An act is `with` one or `before` one, never both.
-  Somebody asleep is there, and is still offered it: say `not asleep(carter)`. Only talk asks that by itself.
+  Nobody asleep is spoken with, so an act `with` them is not offered while they sleep, as talk is not; what is done to
+  a sleeper (a pocket picked, a watch kept, a shaking awake) is done `before` them.
 - `once` offers it until it succeeds; `done(heave)` reads that receipt anywhere. It is written straight after the label
   (`Action lift "Lift the trap" once at weir`); a Topic's comes last, after its `when`.
 - `for 12 gold` sets a price, paid to the one it is `with`, or spent.

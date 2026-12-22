@@ -34,22 +34,40 @@ export class ModuleDeclarations {
     module.initial.push(...lowered.initial); module.actions.push(lowered.action);
   }
   // What someone says (Speaker priest) is said only while they can speak, as a topic is: able and where the company
-  // is, or travelling with it and awake (the audit's F6: a dead priest heard the company out and agreed).
+  // is, or travelling with it and awake (the audit's F6: a dead priest heard the company out and agreed). Awake too
+  // where they are met, as for talk (OR-10490: a sleeping keeper had taken a fine): what is done to a sleeper is done
+  // `before` them, and spoken with no one.
   private static spoken(action: Operator, s: string) {
     const { call, and } = ModuleDeclarations;
-    const here = and(call('able', s), and(call('at', s, '?here'), call('at', 'actor', '?here')));
+    const here = and(call('able', s), and(ModuleDeclarations.awake(s),
+      and(call('at', s, '?here'), call('at', 'actor', '?here'))));
     const along = and(call('travelsWith', s, 'actor'),
       { kind: 'not', value: and(call('joinedAs', '?m', s), { kind: 'not', value: call('awake', '?m') }) });
     action.requires = and(action.requires, { kind: 'or', left: here, right: along });
   }
   // Said to a parameter (`Speaker recruit.`: a word of the rules, said to whoever it binds, OR-9500): its grounding's
-  // speaker, never the schema's; its presence is its own Requires', as the rules write it.
+  // speaker, never the schema's; its presence is its own Requires', as the rules write it, and that they are awake the
+  // form's (OR-10490).
   private static speaking(action: Operator): boolean {
+    ModuleDeclarations.heard(action);
     const said = action.parameters?.find(p => p.name === action.speaker);
     if (!said) { return !!action.speaker; }
     if (said.type !== 'group') { throw new Error(`Action ${action.id} is said to ${said.name}, who is no one`); }
+    action.requires = ModuleDeclarations.and(action.requires, ModuleDeclarations.awake(said.name));
     action.addressee = said.name; delete action.speaker; return false;
   }
+  // Asked of a sleeper by its own condition, it could never be offered (Garret, held in the light, never spoken to).
+  private static heard(action: Operator): void {
+    if (action.speaker && ModuleDeclarations.sleeping(action.requires, action.speaker)) {
+      throw new Error(`${action.topic ? 'Topic' : 'Action'} ${action.id} is said to ${action.speaker} asleep, who `
+        + `cannot hear it: an act done to a sleeper is \`before ${action.speaker}\``);
+    }
+  }
+  private static sleeping(p: Predicate, who: string): boolean {
+    return p.kind === 'and' ? ModuleDeclarations.sleeping(p.left, who) || ModuleDeclarations.sleeping(p.right, who)
+      : p.kind === 'call' && p.name === 'asleep' && p.args[0] === who;
+  }
+  private static awake(who: string): Predicate { return { kind: 'not', value: ModuleDeclarations.call('asleep', who) }; }
   private static call(name: string, ...args: string[]): Predicate { return { kind: 'call', name, args }; }
   // A Rule written `once` happens the first time its condition holds, and never again: it keeps its own latch (262 of
   // 731 rules asserted a fact their own condition denied, a latch each wrote by hand: the architecture review's M2).

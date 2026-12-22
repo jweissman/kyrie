@@ -1203,7 +1203,8 @@ Every rule that reads a calling (a company's choices, a life's making, a level g
 A condition laid on someone outside a fight for hours (`Apply asleep to ally for 1 hour`) takes, and wears off with
 the clock; while asleep a body can do nothing but lie as it is. `asleep(x)` and `alert(x)` are facts a rule reads,
 and `perceives(watcher, place)` is whether someone awake and able is there to see: a sleeping owner does not see her
-cup taken (`probes/sleep-hours`, `probes/owner-asleep`).
+cup taken (`probes/sleep-hours`, `probes/owner-asleep`). Nor is anything said to a sleeper: a topic, an act `with`
+them or one with their `Speaker` is offered while they are awake, and what is done to them asleep is done `before` them.
 
 Every rule runs at every watch of a long act. What the act says holds while it runs, `Meanwhile`, holds for its
 watches and not after: a night slept through is `Meanwhile asleep(actor).`, and a rule for a company awake at

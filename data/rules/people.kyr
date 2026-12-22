@@ -125,8 +125,8 @@ Module world_people "Company and intention" {
   // that reads it (an Action with their Speaker that Requires asks(them, actor)) answers it too, however it goes.
   Relation asks(person: group, company: group).
   Rule conversation_ends when addressed(?p, ?c) and not together(?p, ?c) { Retract addressed(?p, ?c). }
-  // Nor does a conversation outlast whoever it was with falling, nor their turning on the company: nobody dead says
-  // goodbye.
-  Rule conversation_falls when addressed(?p, ?c) and not able(?p) { Retract addressed(?p, ?c). }
+  // Nor does a conversation outlast whoever it was with falling, or falling asleep, nor their turning on the company:
+  // nobody dead says goodbye.
+  Rule conversation_falls when addressed(?p, ?c) and not alert(?p) { Retract addressed(?p, ?c). }
   Rule conversation_breaks when addressed(?p, ?c) and hostile(?p, ?c) { Retract addressed(?p, ?c). }
 }
