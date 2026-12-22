@@ -46,7 +46,7 @@ Module sennet "The Grand Tour" {
   Initially Assert allowed(sabe).
   Observe quartermaster_scene at hours_quay when not faceGiven(party) "At the head of the gangway stands a tall grey figure with its long arms at its sides and a smooth blank oval where a face should be. It does not move. It has been waiting a very long time and gives no sign of having minded.".
   Topic sabe_slack with sabe "Ask Captain Sabe where the ship is" when secondBell(actor) once {
-    Says "Sabe does not answer at once. He gets up, which takes him a while, and walks you to the lee rail, and stands with you looking at the low place in the sky where the ruling thins. At the dishes the old woman draws her line a third time in the first heap. 'She carries what would not divide,' he says at last. 'That is all of it that can be said in a sentence.' He nods at the sky, and lets you look.".
+    Says "Sabe does not answer at once. He gets up, which takes him a while, and walks you to the lee rail, and stands with you looking at the low place in the sky where the ruling thins. 'She carries what would not divide,' he says at last. 'That is all of it that can be said in a sentence.' He nods at the sky, and lets you look.".
     On discuss { Assert counted(actor). }
   }
   Topic sabe_roll with sabe "Ask Captain Sabe about the names on the ship's roll" when counted(actor) once {
@@ -165,7 +165,7 @@ Module sennet "The Grand Tour" {
   // The hour with nobody to ask: the Watch is at its work, and the company sees something of the ship and is not told.
   Relation railSeen(group).
   Rule rail_unasked at rem_deck when onboard(party) and not secondBell(party) and watch(clock) >= boardedAt(party) + 2 and not railSeen(party)
-    says "Along the lee rail someone has set out a row of shallow dishes, and in each a heap of something grey and fine as flour. A woman goes down the row with a feather, drawing in every heap a short straight line, and when she has done the last she stands back to wait. The first heap is smoothing itself flat again, slowly, from the edges in. She draws her line in it a second time. At the hatch a man has a hand lifted to his brow, as if for a sail, and is looking at the low place in the sky where the ruling thins. You ask him. He lowers his hand and goes below." {
+    says "Along the lee rail someone has set out a row of shallow dishes, and in each a heap of something grey and fine as flour. A woman goes down the row with a feather, drawing in every heap a short straight line, and when she has done the last she stands back to wait. The first heap is smoothing itself flat again, slowly, from the edges in. She draws her line in it a second time. At the hatch a man has a hand lifted to his brow, as if for a sail, and is looking at the low place in the sky where the ruling thins. You ask him. He lowers his hand and goes below. Whatever it is, you will have to look at it without being told." {
     Assert railSeen(party).
   }
   Rule second_bell at rem_deck when onboard(party) and secondBell(party) and not belled(party)

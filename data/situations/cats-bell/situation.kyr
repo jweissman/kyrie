@@ -18,7 +18,7 @@ Module catsbell "The cat's bell" {
     On success { Assert bellFound(keeper). }
     Result "Under the grey crust of old reed you find a collar gone to leather-dust, and on it a brass bell no bigger than a thimble.".
   }
-  Action give "Give {keeper} the bell" at home before keeper {
+  Action give_bell "Give {keeper} the bell" at home before keeper {
     Requires bellFound(keeper) and not bellGiven(keeper).
     On success { Assert bellGiven(keeper). Give 3 rations to actor. }
     Result "'He bought it at the fair. It was a dreadful bell,' says {keeper}. 'All these years I have told myself it was the cat he went after. It was the bell.' You are given what is on the smoke-rack.".
