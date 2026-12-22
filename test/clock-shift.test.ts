@@ -57,7 +57,8 @@ class Late {
 }
 describe('a module installed late', () => {
   it('counts a fever\'s days from when it was installed', async () => {
-    const s = await Late.beyond('b2', 'west');
+    // A country west whose draw holds the fever (b1's since OR-10361's keyed draw; b2's before).
+    const s = await Late.beyond('b1', 'west');
     const timed = (s.campaign.module.rules ?? []).filter(r => r.id.startsWith('xm1y0fever')
       && Late.fixed.test(JSON.stringify(r.when)));
     expect(timed.length).toBeGreaterThan(0);
