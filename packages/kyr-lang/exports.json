@@ -1,5 +1,5 @@
 {
- "version": "0.5.0",
+ "version": "0.4.0",
  "world": {
   "Arithmetic": "interface { kind, left, op, right }",
   "Asked": "interface { every?, ids, names, of? }",
@@ -42,7 +42,6 @@
   "Value": "type NumberValue | Call | Arithmetic | Count",
   "World": "class { admits, agrees, apply, changes, changesSince, declares, delta, describe, differing, due, held, holds, key, measured, measures, measuresOf, module, number, of, one, placed, related, relatedTo, relates, relationNames, sameAs, sameLine, snapshot, solve, stamp, stamped, stamping, static format, static hash, static key, static literal, static named, static variables, test, view, withModule }",
   "WorldChange": "class { static delta, static of, static read }",
-  "WorldDefinition": "interface { entities, measures, queries, relations, seen? }",
   "WorldDelta": "interface { changes, entities, installed?, measures, relations }",
   "WorldMemo": "class { of, static carrying, static lately }",
   "WorldNamed": "type readonly [ Named<Call>, Named<{ call: Call; value: number; }> ]",
@@ -337,7 +336,7 @@
    "why": "a module, the state of a world begun from it, and its budget"
   },
   "Module": {
-   "is": "interface  extends WorldDefinition { actions, bound?, budget, catalog?, charts?, company?, description, goal, id, initial, kinds, name, objectives?, observations?, openings?, people?, pursuits?, rules?, semantic?, settles?, sites?, specs?, stagings?, verbs? }",
+   "is": "interface { actions, bound?, budget, catalog?, charts?, company?, description, entities, goal, id, initial, kinds, measures, name, objectives?, observations?, openings?, people?, pursuits?, queries, relations, rules?, seen?, semantic?, settles?, sites?, specs?, stagings?, verbs? }",
    "why": "what a World runs on (its relations, measures, queries, entities and first facts) and every other declaration an author made, in one value"
   },
   "ObservationText": {
