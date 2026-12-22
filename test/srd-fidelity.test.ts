@@ -63,7 +63,8 @@ describe('the SRD fidelity census', () => {
       id: string; grade: string; missing: string[]; mapped?: string }[];
     expect(records.length).toBeGreaterThan(0);
     expect(readFileSync('doc/architecture/mission-21/rules/srd-manifest.md', 'utf8')).toContain('# The SRD spell manifest');
-    expect(records.find(r => r.id === 'dispel-magic')?.missing).toEqual(['effect.dispel.targeted']);
+    expect(records.find(r => r.id === 'dispel-magic'))
+      .toMatchObject({ grade: 'E1', mapped: 'dispel_magic', missing: [] });
     expect(records.find(r => r.id === 'protection-from-evil'))
       .toMatchObject({ grade: 'E3', mapped: 'protection_from_evil' });
     expect(records.find(r => r.id === 'color-spray'))
@@ -132,7 +133,11 @@ describe('SRD fidelity rows', () => {
     expect(ghoul.hitDice).toEqual({ verdict: 'exact', ours: '2d12', theirs: '2d12' });
     expect(ghoul.attacks).toEqual({ verdict: 'exact', ours: '1d3 1d3 1d6', theirs: '1d3 1d3 1d6' });
     expect(CreatureFidelity.row('ghoul').attacks).toEqual({ verdict: 'differs', ours: '1d4', theirs: '1d3 1d3 1d6' });
-    expect(CreatureFidelity.row('rat').hitDice.verdict).toBe('orsino');
+    const rat = CreatureFidelity.row('rat');
+    expect(rat.hitDice).toEqual({ verdict: 'exact', ours: '1d8/4', theirs: '1d8/4' });
+    expect(rat.attacks).toEqual({ verdict: 'exact', ours: '1d3', theirs: '1d3' });
+    expect(rat.hit).toEqual({ verdict: 'exact', ours: '50%', theirs: '50%' });
+    expect(rat.damage).toEqual({ verdict: 'exact', ours: '1d3-4', theirs: '1d3-4' });
     expect(CreatureFidelity.row('golem/flesh').defences.verdict).toBe('exact');
   });
   it('reads a spell field by field, and a fault put back is seen', () => {
@@ -195,9 +200,8 @@ describe('SRD fidelity rows', () => {
     expect(SpellFidelity.row('cloudkill', 'cloudkill', coned).target.verdict).toBe('differs');
   });
   it('measures a blow\'s chance to hit SRD AC 15, and grades a row in structure, resolution and play identity', () => {
-    // 40 %, where it had been 20 %: a beast strikes at its proficiency and the better of its Strength and Dexterity
-    // (FixedStatBlock.natural), nearer the SRD's rat.
-    expect(CreatureFidelity.row('rat').hit).toEqual({ verdict: 'differs', ours: '40%', theirs: '50%' });
+    // The base rat's fixed attack bonus now matches the SRD's 50% chance against AC 15.
+    expect(CreatureFidelity.row('rat').hit).toEqual({ verdict: 'exact', ours: '50%', theirs: '50%' });
     const rows = [...SpellFidelity.rows(), ...CreatureFidelity.rows()];
     // Proved only where the concordance names a focused test: the SRD rat's, the long centipede's and the midden rat's
     // (cases 63, 64), and the spells moved by cases 7, 9, 12, 14 to 24, 31 to 33, 35, 36, 38 to 40, 42, 44, 45, 48 to
@@ -206,7 +210,7 @@ describe('SRD fidelity rows', () => {
       'burning_hands',
       'calm_emotions', 'centipede/long', 'chain_lightning', 'color_spray', 'command', 'comprehend_languages', 'cone_of_cold', 'cure', 'cure_critical', 'cure_disease', 'cure_moderate', 'cure_serious', 'daze', 'deep_slumber', 'delayed_blast_fireball', 'displacement', 'disrupt_undead', 'divine_favor', 'doom',
       'entangle', 'entropic_shield', 'fireball', 'flesh_to_stone', 'haste', 'hold_animal', 'hold_person', 'horrid_wilting',
-      'horrid_wilting_ocean', 'invisibility_greater', 'life_drain', 'lightning_bolt', 'magic_circle_chaos', 'magic_missile', 'mass_curse', 'mirror_image', 'paralyzing_touch', 'protection_from_chaos', 'protection_from_chaos_arcane', 'protection_from_evil', 'protection_from_evil_arcane', 'protection_from_good', 'protection_from_good_arcane', 'protection_from_law', 'protection_from_law_arcane', 'rat/cellar', 'rat/midden', 'ray_of_frost', 'remove_blindness_deafness', 'remove_fear', 'resist_fire',
+      'horrid_wilting_ocean', 'invisibility_greater', 'life_drain', 'lightning_bolt', 'magic_circle_chaos', 'magic_missile', 'mass_curse', 'mirror_image', 'paralyzing_touch', 'protection_from_chaos', 'protection_from_chaos_arcane', 'protection_from_evil', 'protection_from_evil_arcane', 'protection_from_good', 'protection_from_good_arcane', 'protection_from_law', 'protection_from_law_arcane', 'rat/cellar', 'rat/great', 'rat/midden', 'ray_of_frost', 'remove_blindness_deafness', 'remove_fear', 'resist_fire',
       'scorching_ray', 'shield', 'shocking_grasp', 'sleep', 'sound_burst', 'terror', 'true_resurrection', 'true_strike', 'wail_of_the_banshee',
       'wail_of_the_banshee_death', 'weakness']);
     expect(SpellFidelity.row('cloudkill', 'cloudkill').grades).toEqual({ structural: 'fail', resolution: 'fail',

@@ -176,10 +176,11 @@ export class Fighting {
   // creature damages itself or there is no attacker).
   static mitigate(amount: number, type: string, options: {
     bonus: number; defender: Modifiers; physical: string[]; defenses?: readonly Defense[]; tags?: string[];
-    evaluate?: (amount: string) => number;
+    least?: boolean; evaluate?: (amount: string) => number;
   }): Mitigated {
     return Defenses.mitigate({ amount, bonus: options.bonus, type, physical: options.physical,
-      ...options.tags ? { tags: options.tags } : {}, ...options.evaluate ? { evaluate: options.evaluate } : {} },
+      ...options.tags ? { tags: options.tags } : {}, ...options.least ? { least: true } : {},
+      ...options.evaluate ? { evaluate: options.evaluate } : {} },
     options.defender, options.defenses);
   }
 }

@@ -24,6 +24,7 @@ import { Lasting } from './rules/lasting'; import { HitDicePool } from './rules/
 import { Images } from './rules/images';
 import { ConditionAmount } from './rules/condition-amount';
 import { Effecting } from './rules/effecting';
+import { Dispel } from './rules/dispel';
 import type { Attribute } from './creature';
 
 const ATTRIBUTES: Attribute[] = ['strength', 'dexterity', 'constitution', 'intelligence', 'wisdom', 'charisma'];
@@ -88,7 +89,7 @@ export class Effects {
       'learn', 'summon', 'travel', 'random', 'cycle', 'cast', 'try'].includes(effect.kind)) { throw new Error('Unknown typed effect'); }
     if (effect.kind === 'random' || effect.kind === 'cycle') { effect.effects.forEach(e => Effects.validate(e, abilities)); }
     if (!['enemy', 'ally', 'self', 'dead ally', 'enemies', 'allies', 'party', 'all', 'random enemy', 'random enemies', 'it',
-      'here'].includes(effect.target)) { throw new Error('Unknown effect target'); }
+      'creature', 'here'].includes(effect.target)) { throw new Error('Unknown effect target'); }
     if (effect.kind === 'cast' && effect.castingLevel !== undefined
       && (!Number.isSafeInteger(effect.castingLevel) || effect.castingLevel < 1)) {
       throw new Error('A cast has a positive whole-number caster level');
@@ -356,7 +357,8 @@ export class Effects {
         // Removing what a creature does not have is not news. A pattern removes every condition it names: by its id,
         // its kind of harm (poison, disease, fear) or its name. By name alone, "cure disease" lifted nothing from the
         // Diseased, nor the restorations Kyr's lasting Poisoned (the review's A5).
-        const removed = target.statuses.filter(s => Effects.removes(effect, s.id));
+        const removed = effect.dispel ? Dispel.conditions(target.statuses, context)
+          : target.statuses.filter(s => Effects.removes(effect, s.id));
         LevelDrain.without(target, removed);
         for (const s of removed) { Effects.detail(context, target, { type: 'remove', detail: s.id }); }
         break;
@@ -428,6 +430,7 @@ export class Effects {
     target.statuses.push({ id: effect.status, remaining: rounds + longer, ...effect.clock ? { clock: effect.clock }: {},
       ...!effect.clock && context.actor && context.actor.id !== target.id ? { waits: true } : {},
       ...context.source ? { source: context.source.id } : {}, ...context.actor ? { by: context.actor.id } : {},
+      ...Dispel.metadata(effect, context),
       ...pool ? { tempHp: pool } : {}, ...images ? { images } : {}, ...ConditionAmount.held(amount, prior) });
     Effects.detail(context, target, { type: 'status', detail: effect.status, amount: rounds,
       ...effect.clock ? { clock: effect.clock } : {} });

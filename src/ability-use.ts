@@ -94,7 +94,7 @@ export class AbilityUse {
   static perform(ability: ArenaAbility, chosenId: string, expressions: Expressions, context: EffectContext) {
     AbilityUse.validate(ability, context);
     const actor = context.actor, outer = context.drawn, aimed = context.aim, area = actor && Positions.area(ability);
-    const priorSpell = context.spell;
+    const priorSpell = context.spell, priorCastId = context.spellCastId;
     const laid = context.applies, resisting = context.resisting; context.applies = AbilityUse.lays(ability.effects);
     context.drawn = undefined; context.aim = area ? { area, at: chosenId } : undefined;
     const targetId = AbilityUse.guarded(ability, chosenId, context);
@@ -114,6 +114,9 @@ export class AbilityUse {
       }
     }
     context.spell = !!ability.spell;
+    context.spellCastId = ability.spell
+      ? `${priorCastId ?? context.turn}:${actor?.id ?? context.source?.id ?? 'source'}:${ability.id}:${context.events.length}`
+      : undefined;
     context.resisting = ability.spell?.resistance ? new Map() : undefined;
     context.events.push({ type: 'action', turn: context.turn,
       command: { actor: actor?.id ?? Effects.sourceId(context), ability: ability.id, target: chosenId },
@@ -141,9 +144,10 @@ export class AbilityUse {
       if (!success && !this.independent(effect, next)) { break; }
     }
     if (applied) { PerkTriggers.after(ability, actor, alive, context); }
-    context.spell = priorSpell;
+    context.spell = priorSpell; context.spellCastId = priorCastId;
     Reactions.cast(ability, actor, context);
-    context.drawn = outer; context.aim = aimed; context.applies = laid; context.resisting = resisting;
+    context.drawn = outer; context.aim = aimed; context.applies = laid;
+    context.spell = priorSpell; context.spellCastId = priorCastId; context.resisting = resisting;
     return { outcome: applied ? failed ? 'partial' as const : 'success' as const : 'failure' as const,
       actor: actor?.id, source: context.source?.id ?? actor!.id, targets: [...touched], mana: ability.cost ?? 0 };
   }
@@ -285,6 +289,7 @@ export class AbilityUse {
     // What the blow carries for a defense to be passed by: its weapon's tags, and a body's or a made thing's.
     const tags = [...attacker.weapon.tags ?? [], attacker.weapon.natural ? 'natural' : 'manufactured'];
     Effects.damage(target, { amount: damage.amount, type: attacker.weapon.type, critical: damage.critical, tags,
+      ...attacker.weapon.damageBonus !== undefined ? { least: true } : {},
       ...attacker.weapon.triggers === false ? { triggers: false as const } : {} },
       { ...context, actor, applies: AbilityUse.lays(attacker.weapon.onHit ?? []) });
     AbilityUse.hooks(actor, 'onAttackHit', target, context);

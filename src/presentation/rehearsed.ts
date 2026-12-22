@@ -19,7 +19,8 @@ export class Rehearsed {
     const lead = (side.find(f => f.id === ours[0]?.id)?.hp ?? 0) === 0, mended = this.mended(battle, foes);
     if (!Rehearsed.won(battle)) { return { won: false, fell: [], hurt: 1, lead, ...bite, ...mended }; }
     return { won: true, fell: side.filter(f => f.hp === 0).map(f => f.id), lead, ...mended,
-      harmed: side.some(f => f.statuses.some(c => ConditionSense.tone(c.id) === 'hurt')),
+      // Hurt past its end alone: what ends with the fight (a bite's bleeding) is no harm come out of it.
+      harmed: side.some(f => f.statuses.some(c => Effects.lasting(c) && ConditionSense.tone(c.id) === 'hurt')),
       hurt: 1 - side.reduce((sum, f) => sum + f.hp, 0) / ours.reduce((sum, c) => sum + c.state.hp, 0),
       ...this.held(battle.record, new Set(foes.map(f => f.id))), ...bite };
   }

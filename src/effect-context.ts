@@ -21,6 +21,7 @@ export interface EffectContext {
   hooking?: boolean;
   // Whether what is being done is a spell, whose harm its caster's bonusSpellDamage adds to.
   spell?: boolean;
+  spellCastId?: string;
   // The conditions what is being done lays on by itself (a venomous bite's poison): its harm's kind does not also
   // trigger them, so it has one chance to, not two (CB-14, the lead's ruling).
   applies?: ReadonlySet<string>;

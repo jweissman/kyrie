@@ -38,7 +38,8 @@ describe('the bestiary', () => {
     const base = (id: string) => [Canon.creature(id).variantOf, Canon.creature(id).variations ?? []];
     // Each a base with what varies it, and never a record of its own (the owner, 6 November: great is a variation);
     // the old names are aliases, so content and saves that name them read as before.
-    for (const [old, kind] of [['great_rat', 'rat/great'], ['great_centipede', 'centipede/great'],
+    for (const [old, kind] of [['great_rat', 'rat/dire'], ['rat/great', 'rat/dire'],
+      ['great_centipede', 'centipede/great'],
       ['great_snake', 'snake/great'], ['great_pike', 'pike/great/elder'], ['frost_wolf', 'wolf/frost/great'],
       ['cave_spider', 'spider/great/cave'], ['cave_hound', 'hound/cave'], ['bone_hound', 'hound/skeletal'],
       ['stag', 'deer/male'], ['bronze_construct', 'golem/bronze/custodian']] as const) {

@@ -16,6 +16,21 @@
         "notes": "The SRD's Cure Minor Wounds (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 51): a cantrip, one point on one ally, its school the SRD's conjuration beside its domain. Out of a fight it mends each member once between rests, as every healing cantrip (Tended). Omitted: the harm a cure does the undead (the SRD's touch and its Will save for half). Before, Orsino's 1d4."
       }
     },
+    "dispel_magic": {
+      "name": "Dispel Magic",
+      "kind": "spell",
+      "description": "Dispel ongoing spells affecting one creature.",
+      "effect": "Dispel spells from creature.",
+      "cost": 1,
+      "spell": { "tradition": "arcane", "level": 3, "school": "abjuration" },
+      "source": {
+        "orsino": "arcaneSpell:dispel_magic",
+        "srd35": "spell:dispel-magic",
+        "conversion": "srd35-westernesse-v1",
+        "fidelity": "adapted",
+        "notes": "The SRD's targeted Dispel Magic: one living creature; check each spell casting with 1d20 + caster level (maximum +10) against 11 + that spell's caster level, ending all conditions from that casting together. In the field, only company members can be targeted. Omitted: area dispel, counterspell and magic-item suppression."
+      }
+    },
     "bulls_strength": {
       "name": "Bull's Strength",
       "kind": "spell",

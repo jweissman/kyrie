@@ -54,6 +54,11 @@ export class Expressions {
     }
     return value;
   }
+  // One draw from a key's own stream, the stream being drawn from left where it was (a dispel's check, by its casting).
+  numberAt(key: string, expression: string, context: Record<string, number> = {}): number {
+    const prior = this.key;
+    try { return this.keyed(key).number(expression, context); } finally { this.key = prior; }
+  }
   condition(expression: string, context: Record<string, number>): boolean {
     const result = this.runtime.evaluate(CastingLevel.expand(expression), context);
     if (typeof result !== 'boolean') { throw new Error(`Expected boolean from (${expression})`); }

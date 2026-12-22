@@ -1,9 +1,13 @@
 import { describe, expect, it } from 'bun:test';
 import { Battle, createArena } from '../src/arena';
+import { AbilityUse } from '../src/ability-use';
 import { Content } from '../src/content';
 import { parseAbility } from 'kyr-lang';
 import { FantasyVerbs } from '../src/canon/fantasy-verbs';
 import { Effects } from '../src/effects';
+import { Expressions } from '../src/rules/expressions';
+import { Targeting } from '../src/rules/targeting';
+import type { EffectContext } from '../src/effect-context';
 import type { Fighter, Scenario } from '../src/model';
 
 // Turn order is Orsino's initiative (d20 + DEX modifier + initiative bonus, rolled each round); the fixture fixes it
@@ -70,6 +74,51 @@ describe('controlled English effect resolution', () => {
     Fixture.use(damage, 'goblins-1');
     expect(damage.state.combatants.find(f => f.id === 'goblins-1')!.hp).toBe(25);
   });
+  it('tracks dispellable spell effects at their cast level without dispelling ordinary conditions', () => {
+    const fighters = createArena('dispel').combatants;
+    const [caster, target] = fighters as [Fighter, Fighter];
+    expect(Targeting.candidates('creature', caster, fighters).map(f => f.id)).toEqual(fighters.map(f => f.id));
+    expect(parseAbility('test', 'Test', 'Dispel spells from creature.', FantasyVerbs.resolve).effects)
+      .toEqual([{ kind: 'remove', status: '', target: 'creature', pattern: '.*', dispel: true }]);
+    const context: EffectContext = {
+      actor: caster, source: { id: 'test_spell', kind: 'ability' }, castingLevel: 7, spell: true,
+      fighters, turn: 0, events: [], content: new Content('dispel'), abilities: Content.abilities.map(a => a.id),
+      retreat: false, location: null, expressions: new Expressions('dispel')
+    };
+    Effects.apply({ kind: 'apply', status: 'blessed', duration: 3, target: 'enemy' }, target, 0, context);
+    Effects.apply({ kind: 'apply', status: 'poisoned', duration: 3, target: 'enemy' }, target, 0,
+      { ...context, source: { id: 'ordinary', kind: 'ability' }, spell: false });
+
+    expect(target.statuses.find(s => s.id === 'blessed')).toMatchObject({ dispellable: true, casterLevel: 7 });
+    Effects.apply({ kind: 'remove', status: '', pattern: '.*', target: 'enemy', dispel: true }, target, 0, context);
+    expect(target.statuses.map(s => s.id)).toEqual(['poisoned']);
+    Effects.apply({ kind: 'apply', status: 'blessed', duration: 3, target: 'enemy' }, target, 0,
+      { ...context, castingLevel: 20 });
+    Effects.apply({ kind: 'remove', status: '', pattern: '.*', target: 'creature', dispel: true }, target, 0,
+      { ...context, actor: target, castingLevel: 1, expressions: new Expressions('failed-dispel') });
+    expect(target.statuses.map(s => s.id)).toEqual(['poisoned', 'blessed']);
+    expect(Content.abilities.find(a => a.id === 'dispel_magic')?.spell).toEqual({
+      tradition: 'arcane', level: 3, school: 'abjuration'
+    });
+  });
+  it('casts Dispel Magic at a selected ally or foe and spends a spell slot', () => {
+    const scenario = Fixture.scenario('Defend.');
+    const caster = scenario.combatants[0]!;
+    caster.level = 10;
+    caster.abilities.push('dispel_magic');
+    caster.maxSlots = [0, 0, 1]; caster.slots = [0, 0, 1];
+    caster.prepared = [[], [], ['dispel_magic']]; caster.ready = [[], [], ['dispel_magic']];
+    const ally = scenario.combatants[1]!;
+    ally.statuses.push({ id: 'blessed', remaining: 3, by: caster.id, dispellable: true, casterLevel: 10 });
+    ally.statuses.push({ id: 'poisoned', remaining: 3 });
+    const battle = new Battle(scenario, 'dispel-magic');
+    const targets = battle.legalCommands().filter(c => c.ability === 'dispel_magic').map(c => c.target).sort();
+    expect(targets).toEqual(scenario.combatants.filter(f => f.hp > 0).map(f => f.id).sort());
+
+    battle.step({ actor: caster.id, ability: 'dispel_magic', target: ally.id });
+    expect(battle.state.combatants.find(f => f.id === ally.id)!.statuses.map(s => s.id)).toEqual(['poisoned']);
+    expect(battle.state.combatants.find(f => f.id === caster.id)!.slots).toEqual([0, 0, 0]);
+  });
   it('casts Bull\'s Strength, raises the ally\'s score by four, and spends a spell slot', () => {
     const scenario = Fixture.scenario('Defend.');
     const caster = scenario.combatants[0]!;
@@ -86,7 +135,7 @@ describe('controlled English effect resolution', () => {
     const affected = battle.state.combatants.find(f => f.id === ally.id)!;
     expect(Effects.scores(affected).strength).toBe(strength + 4);
     expect(affected.statuses.find(s => s.id === 'strengthened')).toMatchObject({
-      amount: 4, remaining: 70
+      amount: 4, remaining: 70, dispellable: true, casterLevel: 7
     });
     expect(battle.state.combatants.find(f => f.id === caster.id)!.slots).toEqual([0, 0]);
   });
@@ -182,11 +231,46 @@ describe('SRD ability-score enhancement spells', () => {
         const affected = battle.state.combatants.find(f => f.id === recipient.id)!;
         expect(Effects.scores(affected)[spell.attribute]).toBe(scores.get(recipient.id)! + 4);
         expect(affected.statuses.find(s => s.id === spell.status)).toMatchObject({
-          amount: 4, remaining: 120
+          amount: 4, remaining: 120, dispellable: true, casterLevel: 12
         });
       }
       expect(battle.state.combatants.find(f => f.id === caster.id)!.slots?.[spell.level - 1]).toBe(0);
     }
+  });
+});
+
+describe('SRD dispel casting identity', () => {
+  it('rolls once for a multi-effect spell and removes the whole casting together', () => {
+    const stream = new Expressions('dispel-stream'), comparison = new Expressions('dispel-stream');
+    stream.numberAt('dispel:one', '1d20');
+    expect(stream.number('1d20')).toBe(comparison.number('1d20'));
+    const fighters = createArena('paired-dispel').combatants;
+    const [caster, dispeller, target] = fighters as [Fighter, Fighter, Fighter];
+    const paired = {
+      id: 'paired_spell', name: 'Paired Spell',
+      effects: [
+        { kind: 'apply' as const, status: 'blessed', duration: 3, target: 'enemy' as const },
+        { kind: 'apply' as const, status: 'srd_splendid', duration: 3, target: 'enemy' as const }
+      ],
+      spell: { tradition: 'arcane' as const, level: 1 }
+    };
+    caster.abilities.push(paired.id);
+    caster.maxSlots = [1]; caster.slots = [1]; caster.prepared = [[paired.id]]; caster.ready = [[paired.id]];
+    const context: EffectContext = {
+      actor: caster, fighters, turn: 0, events: [], content: new Content('paired-dispel'),
+      abilities: [...Content.abilities.map(a => a.id), paired.id], retreat: false, location: null
+    };
+    AbilityUse.perform(paired, target.id, new Expressions('paired-dispel'), context);
+    expect(target.statuses.map(s => s.dispelGroup)).toEqual([expect.any(String), expect.any(String)]);
+    expect(target.statuses[0]!.dispelGroup).toBe(target.statuses[1]!.dispelGroup);
+
+    let checks = 0;
+    const expressions = { numberAt: () => { checks++; return 20; } } as unknown as Expressions;
+    Effects.apply({ kind: 'remove', status: '', pattern: '.*', target: 'enemy', dispel: true }, target, 0, {
+      ...context, actor: dispeller, events: [], expressions
+    });
+    expect(checks).toBe(1);
+    expect(target.statuses).toEqual([]);
   });
 });
 

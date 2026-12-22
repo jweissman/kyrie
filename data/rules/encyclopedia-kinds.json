@@ -4,7 +4,7 @@
   "instrument": ["arcane_clock", "celestial_map", "celestial_observatory", "magical_sundial", "living_book",
    "enchanted_mirror", "enchanted_flute", "arcane_lantern", "magical_lantern"],
   "engine": ["floating_disk", "levitating_objects", "shifting_walls", "arcane_symbols", "glowing_runes",
-   "enchanted_tapestry", "living_mural", "enchanted_statues", "enchanted_statue_garden", "whispering_voices",
+   "enchanted_tapestry", "living_mural", "enchanted_statues", "enchanted_statue_garden", "arcane_sculpture", "whispering_voices",
    "singing_crystal", "celestial_fountain", "ethereal_fountain", "magical_fountain", "eternal_candle", "phantom_flame",
    "glowing_crystals"],
   "phenomenon": ["ancient_trees", "arcane_well", "celestial_glow", "color_shifts", "dancing_lights", "eerie_chimes",

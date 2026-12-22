@@ -49,7 +49,10 @@ export class CanonRuntime {
   // a fixed stat block's own count (2d12+3 is two), else one a level, never reconstructed from its hit points.
   static hitDice({ raceId, level }: { raceId: string; level: number }): number {
     const hd = Canon.isBody(raceId) ? Canon.creature(raceId).statistics?.hitDice : undefined;
-    return hd ? Amounts.dice(hd).reduce((n, d) => n + d.count, 0) || level : level;
+    if (!hd) { return level; }
+    const count = Amounts.dice(hd).reduce((n, d) => n + d.count, 0);
+    const divisor = Number(/\/\s*(\d+)\s*$/.exec(hd)?.[1] ?? 1);
+    return count ? count / divisor : level;
   }
   static ability(id: string, a: Ability): ArenaAbility {
     const common = { cost: a.cost ?? 0, cooldown: this.recharge(id, a), ...a.spell ? { spell: a.spell } : {},
