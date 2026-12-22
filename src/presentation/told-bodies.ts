@@ -39,10 +39,10 @@ export class ToldBodies {
     }
   }
   // Weariness and hunger are the company's, told with what lasts (LastingTold).
-  private static condition(c: Condition): string | undefined {
+  static condition(c: Condition): string | undefined {
     if (LastingTold.lasts(c.condition)) { return undefined; }
     // One gone with no end of its own did not run its course: a light put out as another was lit is not burnt down.
-    const words = (c.gained ? undefined : CombatPresenter.told(c.condition, 'out'))
+    const words = (c.gained || c.handled === 'covered' ? undefined : CombatPresenter.told(c.condition, 'out'))
       ?? CombatPresenter.told(c.condition, c.gained ? 'begins' : 'ends'), who = c.name ?? c.who;
     return words?.replaceAll('{target}', who).replace(/\.$/, '')
       ?? `${who} is ${c.gained ? '' : 'no longer '}${Conditions.name(c.condition).toLowerCase()}`;

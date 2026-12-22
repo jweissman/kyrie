@@ -21,7 +21,9 @@ export interface Journeyed {
 }
 // at: where on the way the world's words were said, for a telling of a leg passed (GR-07).
 // kept: what the leg did to the company (a light burnt out, a ration eaten), said whatever the room.
-export interface Brought { text: string; own?: true; at?: string; kept?: true }
+// consequences: what of the leg's the line tells, so that no toast says it again (Toasts).
+export interface Brought { text: string; own?: true; at?: string; kept?: true;
+  consequences?: CampaignEvent['consequences'] }
 // How the company stands before a leg and after it: its hurts, and whether it is weary, hungry or out at night.
 // unlit: under the ground with no light to see by (benighted), where what lies in wait is not seen.
 export interface Condition { hp: number; weary: boolean; hungry: boolean; dark: boolean; unlit: boolean }
@@ -121,7 +123,8 @@ export class Travel {
   // the Reedbridge road, had read as if said there (GR-07, S3-0's warrior step 50).
   static way(done: Journeyed): NonNullable<CampaignEvent['way']> {
     return done.legs.flatMap((l, i) => i < done.legs.length - 1
-      ? (l.told ?? []).map(b => ({ text: b.at ? `At ${b.at}: ${b.text}` : b.text, ...b.kept ? { kept: true as const } : {} }))
+      ? (l.told ?? []).map(b => ({ text: b.at ? `At ${b.at}: ${b.text}` : b.text, ...b.kept
+        ? { kept: true as const } : {}, ...b.consequences ? { consequences: b.consequences } : {} }))
       : this.found(l).map(text => ({ text })));
   }
   // What a leg brought that its own telling does not tell (water gone round): for a telling of every leg's own.
@@ -132,12 +135,14 @@ export class Travel {
   // without a word.
   private static brought(campaign: Campaign, event: CampaignEvent, to: string): { told?: Brought[] } {
     const at = this.named(campaign, to);
+    const ended = ToldConsequences.owed(event).filter(c => c.kind === 'condition' && !c.gained);
     const told = [...ActionFeedbackView.lapses(campaign, event)
-      .map(text => ({ text, own: true as const, kept: true as const })),
+      .map(text => ({ text, own: true as const, kept: true as const, consequences: ended })),
       ...RuleWords.said(event).map(p => ({ text: p.text, own: true as const, ...at ? { at } : {} })),
       ...[...ToldConsequences.of(campaign, event), ...ToldConsequences.lasting(campaign, event)]
         .filter(l => !('update' in l && l.update))
-        .map(l => ({ text: l.text, own: true as const, kept: true as const }))];
+        .map(l => ({ text: l.text, own: true as const, kept: true as const,
+          consequences: 'told' in l ? l.told : l.consequences ?? [] }))];
     return told.length ? { told } : {};
   }
   // Water seen across the way ahead, where open country had been reckoned, and no way round it known.

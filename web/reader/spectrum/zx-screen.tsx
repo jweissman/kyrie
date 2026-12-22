@@ -115,7 +115,7 @@ export class ZxScreen {
         {parts.emblem && ZxScreen.udg[parts.emblem] && <svg className="zx-emblem" viewBox="0 0 8 8" aria-hidden="true"
           focusable="false" shapeRendering="crispEdges"><path d={ZxScreen.cells(ZxScreen.udg[parts.emblem]!)} /></svg>}
         <span className="zx-where">{(parts.head ?? []).join(' · ')}</span>
-        {parts.status && <span className="zx-status" data-region="status">{parts.status}</span>}
+        {parts.status !== undefined && <span className="zx-status" data-region="status" role="status">{parts.status}</span>}
       </header>
       {parts.field
         ? <ZxField.View grid={grid} field={parts.field} {...aimed ? { aimed } : {}}>{text}{menu}</ZxField.View>

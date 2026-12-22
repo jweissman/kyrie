@@ -7,6 +7,7 @@ import type { ReaderApp } from '../reader-app';
 import { FictionalTime } from '../../../src/campaign/fictional-time';
 import { Typography } from '../../../src/presentation/typography';
 import { Words } from '../../../src/presentation/words';
+import { Toasts } from '../../../src/presentation/toasts';
 import { PlanView } from '../plan-view';
 import { WorldStage } from './world-stage';
 import { TalkStage } from './talk-stage';
@@ -124,6 +125,15 @@ export class Stage {
   static Aim({ screen }: { screen: Screen }) {
     const said = AimSaid.resting(screen);
     return said ? <p className="stage-aim" data-id="aim">{Typography.curl(said)}</p> : null;
+  }
+  // What the last act came to that the telling does not say (Leaf.toasts: DR-320), in a line of its own under the head,
+  // kept whether there is anything to say or not, so that nothing about it moves (stage.css). Words in the quiet ink of
+  // the purse beside them, never a hue, still, and there until the next act: nothing to put away. Said once by a screen
+  // reader, as it changes: each act's its own, though its words be the last act's again.
+  static Toasts({ frame }: { frame: Frame }) {
+    const said = Toasts.line(frame.leaf);
+    return <p className="stage-toasts" data-id="toasts" role="status">
+      {said && <span key={`${frame.screen.elapsed}:${frame.entries.length}`}>{Typography.curl(said)}</span>}</p>;
   }
   static Purse({ screen }: { screen: Screen }) {
     const p = screen.purse;

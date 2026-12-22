@@ -1,0 +1,184 @@
+import { describe, expect, it } from 'bun:test';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { readFileSync } from 'node:fs';
+import { ModuleWriter } from 'kyr-lang';
+import { Tiny } from '../support/tiny';
+import { ToldWalk } from '../support/told-walk';
+import { ToldContract } from '../support/told-contract';
+import { Travel } from '../../src/session/travel';
+import { TerminalScene } from '../../src/cli/terminal-scene';
+import { Runner } from '../../src/cli/runner';
+import { Toasts, type Toast } from '../../src/presentation/toasts';
+import type { Leaf } from '../../src/presentation/narrator';
+import type { CampaignEvent } from '../../src/campaign/campaign';
+import type { ActConsequence } from '../../src/campaign/act-consequences';
+import type { Frame } from '../../src/creation/protocol';
+import type { ReaderApp } from '../../web/reader/reader-app';
+import { Told } from '../../web/reader/stage/told';
+import { ZxPlay } from '../../web/reader/spectrum/zx-play';
+
+// What an act came to, reported apart from the story (OR-9681, OR-10396; DR-320): derived once, from the command's
+// closed result, for every client; merged by kind; never what a line drawn told already; and drawn in a line kept for
+// it, so that no row moves.
+const party = [{ name: 'Tam', raceId: 'human', classId: 'warrior' }];
+const market = `
+  Place green "the green" is room at 0, 0 outdoors.
+  Place lane "the lane" is room at 1, 0 outdoors.
+  Place mill "the mill" is room at 2, 0 outdoors.
+  Passage gate "the gate" is path between green and lane taking 1 hour.
+  Passage track "the track" is path between lane and mill taking 1 hour.
+  Company party "You" of 1 at green.
+  Initially Set quantity(party, gold) to 10. Initially Set quantity(party, rations) to 3.
+  Kind bone_comb "a bone comb" is treasure worth 2 weighing 1.
+  Entity seam: fact "The seam runs under the mill.".
+  Person ama "Ama" at green { Role "a carter". Peaceable. Pronouns she. }
+  Topic wage with ama "Ask Ama for your wage" when true once {
+    Says "'Here,' says Ama.". On discuss { Increase quantity(actor, gold) by 14. Increase quantity(actor, rations) by 2. }
+  }
+  Topic comb with ama "Ask Ama what she found" when true once { Says "'Have it,' says Ama.". On discuss { Give bone_comb to actor. } }
+  Topic word with ama "Ask Ama about the seam" when true once { Says "'Under the mill.'". On discuss { Assert knows(actor, seam). } }
+  Observe scene at green when true "Grass, and a pump.".
+  Goal false.`;
+const start = () => Tiny.start(market, { horizon: ['belongings', 'needs'], party });
+const ask = async (t: Tiny, topic: string) => {
+  const offered = (id: string) => t.campaign.offered().find(o => o.id.startsWith(id))?.id;
+  if (!offered(`t__${topic}`)) { await t.perform(offered('talk_to(party,t__ama')!); }
+  const walk = new ToldWalk(t.journey);
+  await walk.turn(() => t.perform(offered(`t__${topic}`)!), topic);
+  expect(walk.breaches).toEqual([]);
+  return t;
+};
+const said = (leaf: Leaf) => (leaf.toasts ?? []).map(x => `${x.id}: ${x.text}`);
+// A result of the kinds named, as a command closes it, told of a leaf with no line drawn for any.
+const part = (consequences: ActConsequence[], more: Partial<CampaignEvent> = {}) => ({ action: 'deed(party)',
+  result: 'success', elapsed: 1, changes: [], combat: [], consequences, ...more }) as CampaignEvent;
+const view = (ids: string[], history: CampaignEvent[] = []) => ({ readout: { partyIds: ids }, history }) as unknown as
+  Parameters<typeof Toasts.of>[0];
+const of = (event: CampaignEvent, ids = ['tam'], leaf: Partial<Leaf> = {}) => Toasts.of(view(ids), event, leaf as Leaf)
+  .map(x => `${x.id}: ${x.text}`);
+const engine = { handled: 'told' as const };
+
+describe('what an act came to', () => {
+  it('is its coin and its goods, each a sum, where the telling has none', async () => {
+    const t = await ask(await start(), 'wage');
+    expect(said(t.leaf)).toEqual(['coin: +14 coin', 'goods:rations: +2 rations']);
+  });
+  it('is no thing the telling\'s own line said', async () => {
+    const t = await ask(await start(), 'comb');
+    expect(t.leaf.exchange?.lines.map(l => l.text)).toContain('You take a bone comb.');
+    expect(said(t.leaf)).toEqual([]);
+  });
+  it('is that something was noted, the note the Book\'s', async () => {
+    expect(said((await ask(await start(), 'word')).leaf)).toEqual(['noted: Noted in the Book']);
+  });
+  it('is each kind, by what the result has of it', () => {
+    expect(of(part([
+      { kind: 'spent', of: 'gold', name: 'coin', quantity: 6, left: 4, ...engine },
+      { kind: 'acquired', item: 'lamp', name: 'a lantern', by: 'tam', owner: 'Tam', ...engine },
+      { kind: 'experience', who: 'tam', name: 'Tam', amount: 22, left: 30, handled: 'covered',
+        witness: 'fight:gain:tam:experience' },
+      { kind: 'level', who: 'tam', name: 'Tam', level: 2, ...engine },
+      { kind: 'condition', who: 'tam', name: 'Tam', condition: 'poisoned', gained: false, ...engine },
+      { kind: 'joined', who: 'ama', name: 'Ama', ...engine }, { kind: 'parted', who: 'bryn', name: 'Bryn', ...engine }],
+    { combat: [{ type: 'check', turn: 0, actor: 'tam', skill: 'persuasion', rolled: 22, die: 20, difficulty: 13,
+      success: true }] }))).toEqual(['coin: −6 coin', 'thing:acquired: Got a lantern', 'experience: +22 experience',
+      'level:tam: Tam: level 2', 'condition:tam:poisoned: The poison passes out of Tam', 'joined:ama: Ama joined',
+      'parted:bryn: Bryn left', 'check:0:0:persuasion: Persuasion 22 against 13, made']);
+  });
+  it('is one of each kind: things alike counted, experience alike said once, unlike by whom', () => {
+    const comb = (n: number): ActConsequence => ({ kind: 'spent', item: `comb${n}`, name: 'a bone comb', by: 'tam',
+      owner: 'Tam', ...engine });
+    const xp = (who: string, amount: number): ActConsequence => ({ kind: 'experience', who, name: who.toUpperCase(),
+      amount, left: 90, handled: 'covered', witness: `fight:gain:${who}:experience` });
+    expect(of(part([comb(1), comb(2), xp('a', 22), xp('b', 22)]), ['a', 'b']))
+      .toEqual(['thing:spent: Gave up two bone combs', 'experience: +22 experience each']);
+    expect(of(part([xp('a', 50), xp('b', 55)]), ['a', 'b'])).toEqual(['experience: A +50, B +55 experience']);
+  });
+  it('is nothing a line drawn carries, and is what one held for a look, or an update, carries', () => {
+    const c: ActConsequence = { kind: 'joined', who: 'ama', name: 'Ama', ...engine };
+    const exchange = (l: object) => ({ exchange: { lines: [{ text: 'Ama joins you.', kind: 'event', consequences: [c],
+      ...l }], notes: [], tone: 'act' } }) as unknown as Partial<Leaf>;
+    expect(of(part([c]), ['tam'], exchange({}))).toEqual([]);
+    expect(of(part([c]), ['tam'], exchange({ update: true }))).toEqual(['joined:ama: Ama joined']);
+    expect(of(part([c]), ['tam'], { ...exchange({}), glanced: { situation: [], presence: [], held: [],
+      unsaid: ['Ama joins you.'] } })).toEqual(['joined:ama: Ama joined']);
+  });
+  // The telling's contract reads a toast drawn as the word of what it carries, and an update of the log's as none.
+  it('is what the contract holds an update to: coin in the log alone is untold', async () => {
+    const t = await ask(await start(), 'wage'), event = t.campaign.history.at(-1)!, lines = t.leaf.exchange!.lines;
+    const untold = (toasts: Toast[]) => ToldContract.untold(t.campaign, event, { lines, observed: [], noted: new Set(),
+      toasts }).map(b => b.change);
+    expect(untold(t.leaf.toasts!)).toEqual([]);
+    expect(untold([])).toHaveLength(2);
+  });
+  // A journey is one act of the player's: what each leg did is counted, whichever client carried it.
+  it('is all of a journey\'s legs', async () => {
+    const t = await start(), c = t.campaign;
+    await t.play('the lane', 'the mill', 'the lane', 'the green');
+    c.commitWorld(c.world.apply([{ kind: 'set', call: ModuleWriter.call('nextMeal', 'party'),
+      value: ModuleWriter.number(c.world.number(ModuleWriter.call('watch', 'clock')) + 2) }]));
+    const from = c.history.length;
+    await t.session.command({ key: 'travel:t__mill', quiet: true, unsealed: true });
+    expect(c.history.length - from).toBe(2);
+    expect(c.history[from]!.consequences?.some(o => 'of' in o && o.of === 'rations')).toBe(true);
+    // Told by its last leg alone (the page's one line of it), it is said; told with what its legs brought (the
+    // terminal's: Travel.way), the line that says it is enough.
+    expect(Toasts.of(c, c.history.at(-1)!, {} as Leaf).map(x => x.text)).toEqual(['−1 ration']);
+    const way = Travel.way(t.session.journeyed!).map(l => ({ ...l, kind: 'change' as const }));
+    expect(way.map(l => l.text)).toEqual(['You eat a ration (2 left).']);
+    expect(Toasts.of(c, c.history.at(-1)!, { exchange: { lines: way, notes: [], tone: 'act' } })).toEqual([]);
+  });
+});
+
+describe('every client', () => {
+  it('draws the same toasts from the same result, in a line of their own', async () => {
+    const t = await ask(await start(), 'wage'), leaf = t.leaf, line = '+14 coin · +2 rations';
+    expect(Toasts.line(leaf)).toBe(line);
+    expect(new TerminalScene().lines(t.screen, leaf, 'act').at(-1)).toBe(`[${line}]`);
+    // Looked at again, the place is told and the act is not.
+    expect(new TerminalScene().lines(t.screen, leaf, 'look').join('\n')).not.toContain(line);
+    const frame = { title: 'T', leaf, screen: t.screen, entries: [] } as unknown as Frame;
+    const page = renderToStaticMarkup(createElement(Told.Heading, { frame }));
+    expect(page).toContain(`data-id="toasts" role="status"><span>${line}</span></p>`);
+    expect(page.split(line)).toHaveLength(2);
+    expect(ZxPlay.status(frame).status).toBe(line.toUpperCase());
+  });
+  it('and the runner, as the terminal does', async () => {
+    const r = new Runner((await start()).session);
+    let asked = r.said();
+    for (let n = 0; n < 3 && !asked.scene.lines.some(l => l.startsWith('[')); n++) {
+      const rows = [...asked.offer.primary, ...asked.offer.rest];
+      const next = await r.ask(JSON.stringify({ act: (rows.find(o => /wage/.test(o.label))
+        ?? rows.find(o => /Ama/.test(o.label)))!.id }));
+      if ('error' in next) { throw new Error(next.error); }
+      asked = next;
+    }
+    expect(asked.scene.lines).toContain('[+14 coin · +2 rations]');
+  });
+});
+
+describe('a toast', () => {
+  const toast = (text: string): Toast => ({ id: 'coin', kind: 'coin', text, of: [] });
+  const frame = (toasts?: Toast[]) => ({ title: 'T', entries: [], leaf: toasts ? { toasts } : {}, screen: { place:
+    { id: 'green', name: 'the green' }, path: [], elapsed: 6, weather: 'fair', purse: { coin: 1, rations: 0, other: [] } },
+  }) as unknown as Frame;
+  const html = (toasts?: Toast[]) => renderToStaticMarkup(createElement(Told.Heading, { frame: frame(toasts) }));
+  it('moves nothing: its line is there with nothing in it, as tall, and all else is as it was', () => {
+    expect(html()).toContain('data-id="toasts" role="status"></p>');
+    expect(html([toast('−6 coin')]).replace('<span>−6 coin</span>', '')).toBe(html());
+    const css = readFileSync('web/reader/stage.css', 'utf8'), rule = /\.stage-toasts \{([^}]*)\}/.exec(css)![1]!;
+    expect(rule).toContain('min-height: 1.5em');
+    // Plain ink, still, and nothing over the words.
+    expect(rule).toContain('color: var(--ivory)');
+    expect(rule).not.toMatch(/animation|transition|position|background/);
+  });
+  it('moves no row of the Spectrum\'s: the status line is there with nothing in it', () => {
+    const app = { state: { frame: frame() } } as unknown as ReaderApp;
+    expect(app && ZxPlay.status(frame()).status).toBe('');
+    expect(ZxPlay.status(frame([toast('−6 coin')]), '4 COIN').status).toBe('4 COIN · −6 COIN');
+  });
+  it('asks for nothing: no control, and nothing to put away', () => {
+    expect(html([toast('−6 coin')])).not.toMatch(/<button|<a |aria-live="assertive"|role="alert"/);
+  });
+});

@@ -1,7 +1,7 @@
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
 import { ActConsequences, type ActConsequence, type Held, type Thing } from '../campaign/act-consequences';
 import { ToldWitness } from '../campaign/told-witness'; import { EventDelta } from '../campaign/event-delta';
-import { Delta } from 'kyr-lang';
+import { JourneyLeg } from '../campaign/journey-leg'; import { Delta } from 'kyr-lang';
 import type { ExchangeLine } from './narrator';
 import { LastingTold } from './lasting-told';
 import { Words } from './words';
@@ -22,7 +22,7 @@ export class ToldConsequences {
   // A command is told by its last part (a fight met after the act or after another fight: Engagement.after), so what
   // the parts before it came to is told with it (its prelude's consequences, OR-10300).
   static of(campaign: CampaignView, event: CampaignEvent): ToldLine[] {
-    const all = [...event.prelude?.consequences ?? [], ...event.consequences ?? []];
+    const all = this.all(event);
     const left = ActConsequences.untold(all, event.combat);
     const taken = new Set(event.combat.flatMap(e => e.type === 'gain' && e.item ? [e.item] : []));
     const gathered = all.filter(ActConsequences.thing).filter(c => c.kind === 'acquired' && taken.has(c.item));
@@ -57,7 +57,7 @@ export class ToldConsequences {
   static lasting(campaign: CampaignView, event: CampaignEvent):
     { text: string; kind: 'event'; consequences?: ActConsequence[] }[] {
     const who = campaign.playerActor ?? '', one = campaign.readout.partyIds.length === 1, kind = 'event' as const;
-    const of = [...event.prelude?.consequences ?? [], ...event.consequences ?? []];
+    const of = this.all(event);
     const all = of.flatMap(c => c.kind === 'condition' && LastingTold.lasts(c.condition) && c.who === who ? [c] : []);
     const round = of.flatMap(c => c.kind === 'health' && c.handled === 'told' && ToldBodies.round(c) ? [c] : []);
     const gone = all.filter(c => !c.gained);
@@ -67,11 +67,26 @@ export class ToldConsequences {
       ...gone.length ? [{ text: LastingTold.gone(gone.map(c => c.condition), one), kind, consequences: gone }] : [],
       ...Delta.has(EventDelta.of(event), '+', 'earned', [who, 'the_map']) ? [{ text: LastingTold.mapped, kind }] : []];
   }
+  // All a command came to: its last part's and those of the parts before it, told with it (CampaignEvent.prelude).
+  static all(event: Pick<CampaignEvent, 'consequences' | 'prelude'>): ActConsequence[] {
+    return [...event.prelude?.consequences ?? [], ...event.consequences ?? []];
+  }
+  // The commands an act of the player's was: the one, or a journey's legs in order, each by its last part, as the
+  // record has them (JourneyLeg).
+  static units(campaign: CampaignView, event: CampaignEvent): CampaignEvent[] {
+    const log = campaign.history, out = [event];
+    let i = log.findLastIndex(e => e === event || (e.action === event.action && e.elapsed === event.elapsed));
+    while (i >= 0 && JourneyLeg.is(log[i]!)) {
+      while (i > 0 && log[i]!.prelude) { i--; }
+      if (--i >= 0) { out.unshift(log[i]!); }
+    }
+    return out;
+  }
   // The covered consequences a line of the telling owes: what the place come to, the fight's end and the journal tell
   // are their own (at, fight:end, note), and what is the log's (experience, mana) is the log's.
   private static readonly own: ReadonlySet<ActConsequence['kind']> = new Set(['moved', 'fight-ended', 'experience', 'mana']);
   static owed(event: Pick<CampaignEvent, 'consequences' | 'prelude'>): ActConsequence[] {
-    return [...event.prelude?.consequences ?? [], ...event.consequences ?? []].filter(c => c.handled === 'covered'
+    return this.all(event).filter(c => c.handled === 'covered'
       && !this.own.has(c.kind) && !c.witness.startsWith('note:'));
   }
   // The lines of an act's telling that tell its covered consequences, each made to carry what it tells, as the

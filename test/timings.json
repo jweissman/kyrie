@@ -2218,6 +2218,7 @@
     "test/small/tiny-costs.test.ts": 743,
     "test/small/tiny-horizon.test.ts": 2013,
     "test/small/title-ways.test.ts": 21,
+    "test/small/toasts.test.ts": 2550,
     "test/small/told-budget.test.ts": 729,
     "test/small/told-contract.test.ts": 1300,
     "test/small/told-fight.test.ts": 1660,

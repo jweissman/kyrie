@@ -1,5 +1,6 @@
 import { FictionalTime } from '../campaign/fictional-time';
 import { Sure } from '../presentation/sure';
+import { Toasts } from '../presentation/toasts';
 import { Typography } from '../presentation/typography';
 import { AimSaid } from '../presentation/aim-said';
 import { Signs } from '../presentation/signs';
@@ -84,8 +85,10 @@ export class TerminalScene {
     // The opening's aim is the aim the place would have said (the glance leaves it to the opening: Glance.of).
     const reference = [...this.aim(screen, g?.aim ?? leaf.prologue?.aim, whole), ...this.recruits(screen, whole),
       ...this.need(leaf, whole), ...this.instruments(leaf, whole)];
+    // What the act came to that the telling does not say, in one quiet line of its own after it, once (Toasts).
+    const came = whole ? '' : Toasts.line(leaf), toasts = came ? [TerminalColour.ink('dim', `[${came}]`, this.depth)] : [];
     this.told.push({ turned, lines: prose, reference });
-    return [...this.prologue(leaf), ...header ? ['', header, ...rule] : [], ...prose, ...reference];
+    return [...this.prologue(leaf), ...header ? ['', header, ...rule] : [], ...prose, ...toasts, ...reference];
   }
   // A line told plain, and marked where the company is sure of it (Sure: its sign beside the words, in the Atlas's
   // deep blue; the words the ink of every line).

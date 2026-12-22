@@ -31,6 +31,7 @@ export class ThingStage {
           <p className="kicker">Looking at</p>
           <h1 className="n">{Typography.curl(Words.upper(thing.name))}</h1>
           <Stage.When frame={frame} extra={frame.screen.place.name} />
+          <Stage.Toasts frame={frame} />
           {thing.note && <p className="r">{Typography.curl(thing.note)}</p>}
           {/* Its entry in the encyclopedia once that is earned, by a library stood in (OR-1243). */}
           {thing.entry && Surfaces.has(frame.screen, 'the_encyclopedia') && <p className="entry"><a className="quiet-word" href={EncyclopediaEntry.href(thing.entry)}

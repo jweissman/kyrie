@@ -113,5 +113,5 @@ export interface CampaignEvent {
   places?: string[];
   // Of a journey's last leg as the journey returns it, never kept: what its legs before brought (see Travel.way);
   // kept: what a leg did to the company, never held for a look.
-  way?: { text: string; kept?: true }[];
+  way?: { text: string; kept?: true; consequences?: import('./act-consequences').ActConsequence[] }[];
 }

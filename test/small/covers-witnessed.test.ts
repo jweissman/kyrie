@@ -194,7 +194,7 @@ describe('a journey', () => {
     const done = await Travel.go({ campaign: t.campaign, perform }, 't__mill');
     expect(done.legs).toHaveLength(2);
     const way = Travel.way(done);
-    expect(way).toEqual([{ text: 'You eat a ration (1 left).', kept: true }]);
+    expect(way).toMatchObject([{ text: 'You eat a ration (1 left).', kept: true, consequences: [{ of: 'rations' }] }]);
     const feedback = { attempt: '', result: '', resources: [], time: '', immediate: [], discoveries: [],
       observations: [], available: [], unavailable: [], events: [], way };
     const leaf = Narrator.leaf(t.campaign, t.look().screen, { event: done.legs.at(-1)!.event, feedback, moved: true });

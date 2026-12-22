@@ -22,7 +22,7 @@ import { Prologue, type Opening, type Told as Opened } from './prologue';
 import { Succession } from './succession'; import { Readings } from './readings';
 import { Compass } from './compass'; import { Noted, type Note } from './noted';
 import { Likenesses } from './likenesses'; import { LensSubjects } from './lens-subjects';
-import { ToldOnce } from './told-once'; import { CompanyRecall } from './company-recall';
+import { ToldOnce } from './told-once'; import { Toasts, type Toast } from './toasts'; import { CompanyRecall } from './company-recall';
 import { Glance } from './glance'; import { PlayerRevision } from './player-revision'; import { Grounds } from './grounds'; import { CompanySenses } from './company-senses'; import { Instruments } from './instruments'; import { Introduced } from './introduced';
 import { SceneBudget } from './scene-budget'; import { Voice } from '../narrative/voice';
 import { GlanceLines } from './glance-lines';
@@ -45,6 +45,8 @@ export interface ExchangeLine extends Typed {
   // (act:<id>), a rule's (rule:<id>) or an observation's (observation:<id>), so that a change covered by them is known
   // told by the lines drawn (ToldContract, OR-10066), never by their words.
   source?: string;
+  // The thing a line was made from a gain of (FeedbackLine's item).
+  item?: string;
   passageOfTime?: true;
   // Harm done, the line made from a damage event (Narration.made), so that hurt on the way in is told first.
   harm?: true;
@@ -71,6 +73,8 @@ export interface Leaf {
   // stayed: what was told is of something done where the company stands, so nothing of the place is told again over
   // it (its life, its first goal), only held (the owner, 17 November).
   glanced?: { situation: string[]; presence: string[]; held: string[]; unsaid?: string[]; stayed?: true };
+  // What the last act came to that no line of the telling said, reported apart from it (see Toasts).
+  toasts?: Toast[];
   // The company's instruments of observation, as it may read them now (see Instruments).
   instruments?: import('./instruments').Instrument[];
   // Whether the last command brought the company here from somewhere else, and the way, told as it went.
@@ -172,7 +176,8 @@ export class Narrator {
       { kept, known, changed: fresh, opened: !!opening, ...opening ? { apart: this.apart(screen, opening) } : {} }));
     const whole = { ...ToldOnce.changed(glance, leaf), ...Succession.next(campaign, screen, told),
       ...Compass.of(campaign, screen, glance) };
-    return { ...Introduced.said(leaf, glance, screen), instruments: Instruments.of(campaign, screen),
+    return { ...Introduced.said(leaf, glance, screen), ...Toasts.on(campaign, told?.event, leaf),
+      instruments: Instruments.of(campaign, screen),
       glance: Likenesses.with(LensSubjects.with(campaign, screen, whole), screen) };
   }
   // What came of a command and what the place come to says, as the leaf's telling begins: read by the leaf, and by a
@@ -479,7 +484,7 @@ export class Narrator {
     const opened = chapter ? [{ text: chapter.text, kind: 'opening' as const }] : [], first = told.moved || waiting;
     const rolled = Spoken.rolled(event.speaker, fight, feedback), consequent = ToldConsequences.lines(campaign, event);
     const lines: ExchangeLine[] = [
-      ...first ? opened : [], ...(feedback.way ?? []).map(({ text, kept }) => ({ text, kind: kept ? 'change' as const : 'event' as const })),
+      ...first ? opened : [], ...(feedback.way ?? []).map(({ kept, ...l }) => ({ ...l, kind: kept ? 'change' as const : 'event' as const })),
       ...waiting ? seen.filter(l => l.text !== feedback.result) : [], ...feat, ...changing ? events : [],
       ...rolled, ...done, ...first ? [] : opened, ...spoken.map(text => ({ text, kind: 'speech' as const, by: speaker! })),
       ...changing || fight ? [] : events, ...voiced, ...put,

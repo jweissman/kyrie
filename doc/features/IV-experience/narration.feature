@@ -435,7 +435,12 @@ Feature: Narration
       pay 3 coin". Acceptance: a coin spent, a thing taken, a check rolled and a fact learnt in one walk each produce
       one toast from the receipt alone, the same on every client, no author line naming the mechanic; the rows'
       positions unmoved (OR-9680) | the owner, 23 December (asks/2026-12-23-design-threads.md)
-    Status: open (23 Dec): Beta-adjacent, outside the exit's scope
+    Toward: test/small/toasts.test.ts, test/toasts-still-browser.test.ts
+    Status: open (28 Dec) · built (Toasts, Leaf.toasts): one derivation and one wording for every client from the closed
+      result, merged by kind, a journey's legs together; a bracketed line in the terminal and the runner, a line kept in
+      the page's head and the Spectrum's status line, nothing moved by it. What remains of the Wanted: a thing taken has
+      no toast where the telling's own line says it ("You take a bone comb."), since nothing shown is said twice (the
+      lead, 28 December); whether that line should leave the flow for the toast is to be ruled
     How: the session's receipt (Receipt, OR-7634) typed by kind, one derivation for every client; OR-5140's lesson kept
       (a notice is not narration): nothing fades in as if it were the story; no Atlas colour on a toast (text is just
       text)
@@ -777,10 +782,14 @@ Feature: Narration
 
   @OR-10396 @P2 @requirement
   Scenario: A count got or paid is said where the player reads it, not in the log alone
+    Spec: test/small/toasts.test.ts
+    In: what an act came to
+    Test: is what the contract holds an update to: coin in the log alone is untold
     Wanted: Coin gained or paid, rations got and experience gained are typed and told by a line that carries them, but
       the line is an update, the log's (the owner, 29 November: engine updates leave the flow), and no client draws it:
       over the gate's walks and lives 43 changes of coin, two of rations and 80 of experience, which the cold players
       report as gained with no sum. DR-320's toasts (OR-9681) are where they would be said | the lead's census, 28
       December
-    Status: open (28 Dec): for a ruling, since the flow is closed to them by the owner's word
+    Status: closed (28 Dec, toasts-1228): each a toast of the act's (OR-9681), read by the telling's contract as its
+      witness; an update with neither a line drawn nor a toast is a breach
     When: M22-beta r5, Game

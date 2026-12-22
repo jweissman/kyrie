@@ -77,7 +77,7 @@ export class TalkStage {
       <PageFrame.View kind="talk" className="talk" body="dialogue"
         background={<TalkStage.Sitter app={app} />}
         header={<TalkStage.Speaker app={app} name={name!} role={role.join(' · ')}>
-          <Stage.When frame={frame} extra={frame.screen.place.name} /></TalkStage.Speaker>}
+          <Stage.When frame={frame} extra={frame.screen.place.name} /><Stage.Toasts frame={frame} /></TalkStage.Speaker>}
         narrative={<TalkStage.Lines lines={q.lines} pending={s.pending?.said} ready={Moments.ready(frame.screen)} app={app} />}
         menu={<div className="answer" {...SecondLook.considering(app)}>
             <div className="choosing">
