@@ -464,6 +464,9 @@ Feature: Start-up and loading
 
   @OR-7850 @P1 @requirement
   Scenario: A life set out into a kept country to its first frame under a second
+    Spec: test/small/awaited-stagings.test.ts
+    In: a story staged until something happens
+    Test: is no part of the world until the command that brings it in, and that command says so
     Wanted: Into a country kept on disk the golden walk's life reaches its first frame in about 1.97 s (asking where
       it begins 138 ms, the country's drawing and writing taken up 390, composed 1059: the country restored and
       copied about 115, the company's part installed about 340, the last kit and settling about 220, the joined check
@@ -473,8 +476,10 @@ Feature: Start-up and loading
       (what the one hex does not yet need, installed when it is), the start's fall measured on an equivalent workload
       (the quality gate's startRatio on CI, 1363 at the open) and the next target set from it. Exit condition 3 reads
       this row
-    Status: open (8 Dec, kept-1214: where it stands by stage, start-stages --countries, three runs a side, p50, main
-      and the branch alternated at load 4.9-5.2: to the first frame 2411/2452 -> 1941/1929 ms). Done: the drawing kept
+    Status: closed (28 Dec) by its amended terms: what the one hex does not need is held back or comes in when it is come
+      to, and the start's fall is measured on CI (startRatio 699, 704 and 718 over three runs, 1363 at the open; the
+      baseline 718 now). The next target, a kept country's first frame under 1 s from 1.46, is OR-10491's. (8 Dec, kept-1214:
+      where it stands by stage, start-stages --countries, three runs a side, p50, main and the branch alternated at load 4.9-5.2: to the first frame 2411/2452 -> 1941/1929 ms). Done: the drawing kept
       beside the country (asking where it begins 156-161 -> 6-7); its kits' placing kept beside it (RegionHeld, the
       ledger made again in one pass: placed 249 -> 42-45); the country checked as it is kept, and who comes checked for
       what it adds where it is set among the country's (the joined check 153-217 -> 24). Remains, against the review's
@@ -597,6 +602,15 @@ Feature: Start-up and loading
       slot arrays from 801,043 to 349,932 on the golden start. Job 156756061628, test/start-snapshot-world
       and test/lazy-placements. See design-lazy-activation.md for the timing and limits.
     When: M22-beta, Instruments
+
+  @OR-10491 @P2 @requirement
+  Scenario: A life set out into a kept country reaches its first frame in a second
+    Wanted: Into a country kept on disk a life reaches its first frame in 1464 to 1489 ms on CI (28 December, runs
+      51132170739 and 51141138104); the target is 1000. What is left of it is said by stage in OR-7850's status, the
+      largest who comes installed (their modules compiled, their creatures made, every actor projected again) | split
+      from OR-7850, 28 December
+    Status: open (28 Dec)
+    When: M22-beta, after r5
 
   @OR-9360 @P2 @requirement
   Scenario: A near placement waits past the first act to the day its first hook may fire, its record the same
