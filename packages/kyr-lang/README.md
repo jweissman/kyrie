@@ -22,6 +22,31 @@ The one port a process fills is where parses are kept between runs, `ParseCache.
 parses are kept in memory only. Kyrie's node processes give it a directory of parses (src/campaign/parse-store.ts),
 and the browser gives it IndexedDB (web/engine/parse-keep.ts). The package itself touches no file system.
 
+## The contract
+
+What the entry exports is kept in `exports.json`: each name, its kind and its public members, at the version
+`package.json` says. It is in three sections: the world's (facts, measures, the predicates asked of them, changes,
+deltas, stamps, slots), the language's (syntax, parsing, checking, lowering, declarations), and the few that are both,
+each with why. `test/public-exports` fails when the two differ. To change the surface on purpose:
+
+1. raise `version` in `package.json` (a minor where something was taken away or changed, a patch where it only grew);
+2. say it in one line at the top of `CHANGELOG.md`'s list;
+3. `bun packages/kyr-lang/scripts/public-exports.ts --write`, which refuses without the first two, and asks whose a
+   new name is (`--world=Name` or `--language=Name`). Without `--write` it says what differs.
+
+The types of a member's arguments are not kept: Kyrie's typecheck reads every use of them.
+
+## Proving a change
+
+| Run, at the root | What it proves |
+|---|---|
+| `bun run test:lang` | the package alone, in seconds: its types, and its specs from its own folder, where nothing of Kyrie is loaded |
+| `bun scripts/kyr-corpus-digest.ts` | every module of `data/` makes what it made before (half a minute) |
+| `bun run test:lang:corpus` | that, and the whole corpus linted (`bin/kyrie lint`, some three minutes): the contract Kyrie holds the language to |
+
+CI's job "the language" runs the first and the last. A spec whose subject is the language belongs in `test/`, importing
+nothing of Kyrie; its time is kept in `test/timings.json` (`bun run timings` in this folder).
+
 ## The grammars, base first
 
 Five Ohm grammars, each standing on the one below it and never naming one above it (OR-2156):
@@ -35,7 +60,7 @@ Five Ohm grammars, each standing on the one below it and never naming one above 
 | `Mercy` | `src/Mercy.ohm` | on World: the commands a client sends, an ontology's forms, macros |
 
 The parser loads each grammar from its recipe (`src/*.recipe.json`). After editing a `.ohm` file, write the recipes
-again with `bun scripts/grammar-recipes.ts`; test/small/grammar-recipes fails while a recipe and its source differ.
+again with `bun packages/kyr-lang/scripts/grammar-recipes.ts`; test/grammar-recipes fails while a recipe and its source differ.
 
 ## Parsing and compiling a module
 
@@ -73,6 +98,19 @@ a key and a door), `src/examples/lamps.kyr` and `src/examples/cell.kyr` (the doo
 `bin/kyrie kyr run <file.kyr> [<act> ...]`. Kyrie's runtime is held to it: each example played on the runtime by the
 same acts comes to the same facts (test/small/kyr-reference), and the fragment corpus is compared with it as an
 oracle (scripts/kyr-oracle.ts).
+
+## What is wanted next
+
+Rows already filed, none begun by the contract's work; the register is where each stands.
+
+- **Roles:** a role that binds a condition, has a default and can be spoken of (OR-10450); one cast by a calling
+  (OR-8870).
+- **Typed holes:** a template that declares its placeholders' kinds (OR-8707); a script's phrases read by the type of
+  what fills them (OR-7450); generators handing over values, never text (OR-7970).
+- **Threads and beats:** bound once and carried through a story, a beat checked by what it does (OR-2220, a direction
+  to be proved on one story before it is designed). An exclusive status needs phases as one form (OR-6501), and a
+  Thing's Change that serves an incident (OR-10363).
+- **Effects that reach the world:** OR-1097. **One scenario authored whole:** OR-10218, which is Kyrie's to prove.
 
 ## More
 

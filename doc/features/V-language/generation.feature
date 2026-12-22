@@ -304,7 +304,7 @@ Feature: Generation and tables
     When: M22-beta, Instruments
 
   Scenario: Kyr's manual begins with a chapter that grows the door into a small story, every piece of it tested
-    Spec: test/small/kyr-tutorial.test.ts
+    Spec: packages/kyr-lang/test/kyr-tutorial.test.ts
     In: the first chapter of Kyr's manual
     Test: shows only Kyr that is the cell's, as it is written there
 

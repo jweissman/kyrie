@@ -74,6 +74,7 @@ place.
 | `bun run check:fast` | all at once, under heavy.sh: `haystack verify`, `tsgo` over `.` and over `web`, `lint:fast` (eslint over the files changed against origin/main), and the ultrafast specs | 16 s warm |
 | `scripts/machine/heavy.sh bun run test:small` | every spec in `test/small/` and `packages/*/test/`, minus the quarantine, in three `--no-isolate` shards ([test-small.sh](../../scripts/test-small.sh)) | 5 min, beside another suite |
 | `bun test test/small/gold-contract.test.ts` | one spec | 1.7 s |
+| `bun run test:lang` | the language alone: `packages/kyr-lang` typechecked and its specs run from its own folder, nothing of Kyrie loaded ([its README](../../packages/kyr-lang/README.md)) | 4 s |
 | `bun run test:changed` | the quick specs whose imports reach what you changed since HEAD, plus the world canary when the change can move every world ([test-changed.ts](../../scripts/test-changed.ts)) | varies |
 | `bun run lint` | the full type-aware eslint, as CI's check job and land.sh run it | about 2 minutes cold |
 
@@ -149,6 +150,7 @@ It runs on a push to main (except a push touching `assets/bg/**` alone), on a pu
 |---|---|---|
 | lint and types (`bun run lint`, `bun run typecheck`) | yes | yes |
 | player contracts (`test:intent`, `test:honest`), and the small worlds in two parts (`test:small`) | yes | yes |
+| the language (`test:lang`, then `test:lang:corpus`: the corpus's digest and `bin/kyrie lint`) | yes | yes |
 | the images (full checkout, `KYRIE_IMAGES=1`) | yes | yes |
 | the page boots (Chromium, `frame-browser` at 820 × 1180) | yes | **no** (push or pull request only) |
 | suite | the `push` lane in 8 shards | the `branch` lane in 16 shards |

@@ -729,7 +729,7 @@ Feature: Architecture and layers
       the generators (the scene lowering keeps ModuleSource.initially). A kept country keeps the same line
       (CountryWritings stores lines): the fact line is its serialized form, so it needs no value store of its own.
       The module from values equals the text's, fact for fact and game for game, on kite, s0, a1 and iscoed (the
-      generated-ir harness's way); test/small/asserted-facts. A warm fresh start's fourth life (s0 after kite, thorn,
+      generated-ir harness's way); packages/kyr-lang/test/asserted-facts. A warm fresh start's fourth life (s0 after kite, thorn,
       wren, one process; scripts/performance/warm-start.ts, two alternating runs each): JSON.parse 54,788 calls to
       46,126, the files written (RegionWriter.files, whole) 1,066/675 ms to 716/588 ms. Quality's `text` count is
       unchanged (3,741 here, as on main): the facts were values already, and this slice moves their transport, not
@@ -1579,16 +1579,20 @@ Feature: Architecture and layers
 
   @OR-10369 @P2 @requirement
   Scenario: kyr-lang worked as its own stream, behind a contract
+    Spec: packages/kyr-lang/test/public-exports.test.ts
+    In: the language's public exports
+    Test: are the ones the contract keeps
     Wanted: kyr-lang worked by an agent of its own, its changes reaching the app only through a contract, as Deem's do
       through a pin: a snapshot of the package's public exports that a change to them bumps (its version and a line of
       its changelog), the corpus's lint (`bin/kyrie lint` over data/) as its contract test, its own lane and CI job
       on packages/kyr-lang, its timings kept in the package, its defects in the language aspect's feature files | the
       owner, 28 December (asks/2026-12-28-gamma-ground.md: "an agent _just_ living in kyr-lang and working its issues
       down")
-    Status: open (28 Dec)
-    How: a workspace package cannot be pinned at a version, so the contract is enforced where kyr-lang changes; the
-      agent's backlog is the language aspect's wanted scenarios and the story-shapes blockers (condition and default
-      roles, threads, beats). A second builder amends the one-builder ruling of 26 December: the owner's to grant
+    Status: closed (28 Dec, lang-1228): the entry names its 327 exports, kept in exports.json and changed only at a
+      raised version with its changelog line; `bun run test:lang` typechecks the package and runs its specs from its
+      own folder, nothing of Kyrie loaded (packages/kyr-lang/test/language-alone); its times are beside its specs; CI's
+      job "the language" runs that and the corpus's digest and lint. Its backlog is in the package's README
+    How: a workspace package cannot be pinned at a version, so the contract is enforced where kyr-lang changes
     When: M22-beta r5, Instruments
 
   @OR-10374 @P1 @requirement

@@ -91,7 +91,8 @@ One line each; the rest are in [doc/DECISIONS.md](doc/DECISIONS.md), by area, ea
 ## Testing
 
 - **Timing every spec:** a new or moved timing-bearing spec lands with its kept time in `test/timings.json` in the same
-  commit; untimed specs are measured, never covered by raising the `untimed-specs` ceiling.
+  commit (a package's in its own `test/timings.json`); untimed specs are measured, never covered by raising the
+  `untimed-specs` ceiling.
 - **The experience gate:** `bun run quality` (scripts/quality/) holds by ratchet (scripts/quality/baseline.json, CI and
   local apart) the slice's P0/P1 defects, a turn's heap, the continuity census, main's CI minutes and the golden walk's
   timings (first frame and act, turns, decisions, journey legs, medians and p95). Slack is Quality.slack's, justified

@@ -213,10 +213,10 @@ Feature: Authoring forms and their lint
       each on the one below and naming none above: KyrCore (names, literals, the Deem slot, typed parameters:
       packages/kyr-lang/src/KyrCore.ohm), KyrEffect on it (once Abilities.ohm, `KyrAbilities <: Kyr`), Kyr (World) on
       KyrEffect, KyrQuick on Kyr at parity (test/small/kyr-quick), Mercy on World; the recipes made as one namespace,
-      each holding those beneath it and starting from its own whole text (scripts/grammar-recipes.ts); every module of
+      each holding those beneath it and starting from its own whole text (packages/kyr-lang/scripts/grammar-recipes.ts); every module of
       data/ and every effect sentence of the catalogs, 961 texts, makes what it made on main before
       (test/kyr-corpus-digest, scripts/kyr-corpus-digest.ts)
-    Spec: test/small/grammar-recipes.test.ts
+    Spec: packages/kyr-lang/test/grammar-recipes.test.ts
     In: the grammars loaded from their recipes
     Test: stand base first, each on the one below and knowing none above
 
@@ -521,7 +521,7 @@ Feature: Authoring forms and their lint
     When: M23, language
 
   Scenario: Graduated depth: the manual's first chapter grows the hello-world's door into a cell with a choice, each command running as it says
-    Spec: test/small/kyr-tutorial.test.ts
+    Spec: packages/kyr-lang/test/kyr-tutorial.test.ts
     Test: gives commands that run as it says: the door and the cell out, each to its goal
     Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
       Platform › Authoring (Writing

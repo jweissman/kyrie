@@ -244,3 +244,23 @@ Feature: Generated stories that play authored patterns with local people, places
       guide's walk-through, 28 December (doc/dev/authoring.md; gamma's evidence)
     Status: open (28 Dec)
     When: M22-beta, r5
+
+  @OR-10450 @P2 @requirement
+  Scenario: A situation's role binds a condition, may be left to its default, and can be spoken of
+    Wanted: A staging's role binds a condition as it binds a name (`due bound to secondDay() and hour(clock) >= 17`, or
+      a Query's name), where today it binds an entity, a relation or a measure and the host writes a rule that asserts
+      a relation for it; a role left unbound takes the situation's own default; a role's pronoun and calling are read
+      in its strings; and a role named as shared vocabulary is refused at its own line, not at the host's | the
+      story-shapes prototypes' third blocker, 28 December (mission-22/beta/story-shapes-findings.md)
+    Status: open (28 Dec)
+    How: Stagings and StagingRoles in packages/kyr-lang. Threads and beats, the fourth and fifth, are OR-2220's; a role
+      cast by calling is OR-8870
+    When: M22-gamma, Instruments
+
+  @OR-10451 @P3 @requirement
+  Scenario: The language's parser shows a caller how to read Kyr, not its grammar's actions
+    Wanted: ModuleParser's public members are what a caller reads by (parse, parseWithin, predicate and the like); some
+      sixty of them are one grammar rule's action each (Anchor, BuysPart, ThingKind), public because the other parsers
+      in the package share them | the language's contract as first kept (packages/kyr-lang/exports.json), 28 December
+    Status: open (28 Dec)
+    When: M22-beta, Instruments
