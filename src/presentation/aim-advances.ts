@@ -1,7 +1,7 @@
 import { Carriers } from './carriers';
 import type { CampaignView } from '../campaign-view';
 import type { Objective, Operator } from 'kyr-lang';
-import { Processes } from '../process';
+import { Acts, Processes } from '../process';
 import { Undertakings } from './undertakings';
 import { AimLeads } from './aim-leads';
 import { ChoiceWording } from './choice-wording';
@@ -52,7 +52,7 @@ export class AimAdvances {
     // Read only where a thing could be bought here: who sells it is what the company recalls, a whole perception (a
     // journey's leg asks of its way alone, and builds none: OR-1361).
     const wanted = rows.some(r => r.action.schema === 'buy_item') && AimLeads.sellers(campaign, def).length
-      ? AimLeads.wanted(campaign, def) : new Set<string>();
+      ? process.waitsOn.supply.kinds : new Set<string>();
     // Save a thing bought that someone the aim waits on keeping wants (feverwort for the fevered child: PL-28).
     // Nor an order given to one who has joined (stay, come on): what it does to who travels is not the aim's step.
     return new Set(rows.filter(r => !r.action.movement && !/^(hold_here|call_on)$/.test(r.action.schema ?? '') && ((r.action.schema === 'buy_item'
@@ -74,7 +74,7 @@ export class AimAdvances {
   // gone up to the stones with no light (OR-1504).
   static readonly worthy = 5;
   private static raises(campaign: CampaignView, action: Operator, actor: string): boolean {
-    if (!/^sell/.test(action.schema ?? '')) { return this.pays(action, actor); }
+    if (!/^sell/.test(action.schema ?? '')) { return Acts.pays(action, actor); }
     // Its worth as the catalog says it, by the kind the sale names (its form): a kind the catalog does not price is
     // the module's own, and sells.
     const value = campaign.catalog.find(action.bindings?.form ?? '')?.value;
@@ -90,12 +90,5 @@ export class AimAdvances {
   // (OR-8840).
   static teachers(campaign: CampaignView): string[] {
     return Undertakings.waits(campaign).teachers.flatMap(who => CompanyRecall.where(campaign, who) ?? []);
-  }
-  // Whether an act's own changes put coin in the company's purse, and take none out of it: not a service had of
-  // someone (a bed, a song for supper), nor a reckoning paid to them, which the a1 debt's gold at the inn had been.
-  private static pays(action: Operator, actor: string): boolean {
-    const purse = (action.success ?? []).filter(c => c.call?.name === 'quantity' && c.call.args[0] === actor
-      && c.call.args[1] === 'gold').map(c => c.kind);
-    return !action.bindings?.service && purse.includes('increase') && !purse.includes('decrease');
   }
 }

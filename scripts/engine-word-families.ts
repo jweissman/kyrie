@@ -111,7 +111,6 @@ export class EngineWordFamilies {
     ['src/presentation/tending.ts', /includes\(': '\)|\\bthem\\b/, 'shaping'],
     ['src/presentation/tending.ts', /\(The\|A\|An\|Some\)/, 'articles'],
     ['src/presentation/undertakings.ts', /__`\)|standing__|origin__/, 'kind-by-name'],
-    ['src/presentation/waits.ts', /ModuleWriter\.call/, 'world-query'],
     ['src/presentation/worded.ts', /\\p\{L\}/, 'word-review'],
     ['src/presentation/words.ts', /\.(exec|test)\((label|said)\)/, 'shaping'],
     ['src/narrative/band-names.ts', /\(the\|a\|an\)/, 'articles'],

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 // The parser first: Kyr's entry, loaded first, meets the language's inner cycle half-made (OR-542).
 import { Caches, ModuleParser, KeptReading, ModuleWriter, World } from 'kyr-lang';
 import { KeptParts } from '../../src/presentation/kept-parts';
-import { Shut } from '../../src/presentation/shut';
+import { Acts } from '../../src/process';
 
 // What a step of play keeps (25 November: a walk had kept some 1.5 MB a step, 195 → 347 MB over 100 steps of iscoed).
 // A reading kept from one world to the next holds what it read of the world, never the world: two thousand groundings
@@ -61,20 +61,18 @@ describe('the caches\' registry', () => {
   // A registered cache holds its keys strongly, and every memo keyed weakly by a module (the presenter graph's entries,
   // a module's indices) lives as long as the module does: the tellers of a fact, kept by module, had held the last four
   // of them and all that hung on them, 1.1 MB a turn of the experience gate's walk (OR-10140: 921 -> 2109 KB).
-  it('keys nothing by a module or a world, the tellers of a fact by its acts', () => {
+  it('keys nothing by a module or a world, and the tellers of a fact are no part of it', () => {
     const tells = (n: number) => ModuleParser.parse(`Module t${n} "T" { Kind thing. Relation knows(thing, thing).
       Relation toldBy(thing, thing, thing). Entity reeve: thing "the reeve". Entity mill: thing "the mill".
       Action ask "Ask the reeve" { Requires true. On success { Assert toldBy(actor, reeve, mill). } } }`);
-    const tellings = (m: World['module']) => (Shut as unknown as Record<'tellings', (m: World['module']) => unknown>)
-      .tellings(m);
-    const modules = [1, 2, 3].map(tells), found = modules.map(tellings);
-    expect(found.every(f => f instanceof Map && f.has('mill'))).toBe(true);
-    // The same acts, the same tellers.
-    expect(tellings(modules[0]!)).toBe(found[0]);
+    const modules = [1, 2, 3].map(tells), found = modules.map(m => Acts.tellings(m));
+    expect(found.every(f => f.has('mill'))).toBe(true);
+    // The same module, the same tellers, held by it alone (ProcessMemo).
+    expect(Acts.tellings(modules[0]!)).toBe(found[0]!);
     const holder = (key: unknown) => key instanceof World
       || !!key && typeof key === 'object' && 'actions' in key && 'entities' in key;
     const holding = Caches.each().filter(c => [...c.keys()].some(holder)).map(c => c.name);
-    expect(Caches.each().some(c => c.name === 'tellers' && c.size > 0)).toBe(true);
+    expect(Caches.each().some(c => c.name === 'tellers')).toBe(false);
     expect(holding).toEqual([]);
   });
 });

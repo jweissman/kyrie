@@ -4,7 +4,8 @@ import { ProcessBars } from './process-bars';
 import { ProcessDues } from './process-due';
 import { ProcessMemo } from './process-memo';
 import { ProcessNeeds, type Waited } from './process-needs';
-import type { ProcessBar, ProcessDue, ProcessSource, ProcessWaits } from './process-view';
+import { ProcessSupplies } from './process-supplies';
+import type { ProcessBar, ProcessDue, ProcessSource, ProcessSupply, ProcessWaits } from './process-view';
 
 // What a process waits on as one world stands, each part worked out once for that world as it is first asked, and what
 // it read noted again wherever it is used again (WorldMemo).
@@ -64,6 +65,7 @@ export class ProcessWaiting implements ProcessWaits {
   get teachers(): readonly string[] {
     return this.once('teachers', () => ProcessBars.teachers(this.at, this.facts));
   }
+  get supply(): ProcessSupply { return ProcessSupplies.of(this.at, this.of.id, this.calls); }
   // Where the company is to have been, not yet come to: a1's cistern, sought down to its spring-head, named only the
   // cistern, and at its door nothing said the way in under the speaking door was the step (PB-16: the gold walker
   // stood there, its four the door's, unguided).

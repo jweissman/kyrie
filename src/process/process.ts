@@ -4,6 +4,7 @@ import { ProcessMemo } from './process-memo';
 import { ProcessNaming } from './process-names';
 import { ProcessRecords } from './process-records';
 import { ProcessSteps } from './process-steps';
+import { ProcessSupplies } from './process-supplies';
 import type { ProcessEntry, ProcessIncident, ProcessKind, ProcessNames, ProcessSource, ProcessStep,
   ProcessTarget, ProcessView } from './process-view';
 import { ProcessWaiting } from './process-waiting';
@@ -49,6 +50,13 @@ export class Process implements ProcessView {
   }
   advancedBy(action: Operator): boolean {
     return ProcessActs.advance(this.at.world, this.waitsOn.wanted, action);
+  }
+  get mightBy(): ReadonlySet<string> {
+    return ProcessActs.might(this.at.module, this.of.id, this.waitsOn.calls, this.waitsOn.coin);
+  }
+  get leads(): readonly string[] {
+    return ProcessMemo.once(this.at, `${this.of.id}|${this.at.playerActor ?? 'party'}|leads`,
+      () => ProcessSupplies.leads(this.at, [...this.about, ...this.waitsOn.supply.grown]));
   }
   get steps(): readonly ProcessStep[] {
     return ProcessMemo.once(this.at, `${this.of.id}|${this.at.playerActor ?? 'party'}|steps`,

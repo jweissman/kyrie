@@ -6,14 +6,13 @@ import { Means, type Lead } from './means';
 import type { AimLead } from './aim-lead';
 import type { Stand } from './stand';
 import { Shut } from './shut';
-import { Waits } from './waits';
 import { CompanyRecall } from './company-recall';
 import { Knowing } from './knowing';
 import { Undertakings } from './undertakings';
 import type { FrameRows } from './player-frame';
 import type { Screen } from './screen-types';
 import { AimLeading } from './aim-lead';
-import { Processes } from '../process';
+import { Acts, Processes } from '../process';
 
 // What the aim followed waits on lies in a site the company has come to and found shut to it: every way in it knows
 // asks for something it has not got (a climb, without climbing or a rope; a portcullis to heave, without the brawn),
@@ -86,14 +85,14 @@ export class AimMeans {
     return undefined;
   }
   // The acts here that open the aim's shut place (see unshut): the telling of where the thing is, and what that
-  // waits on, a step or two back (Waits.acts), as the rows offer them.
+  // waits on, a step or two back (Acts.before), as the rows offer them.
   static opening(campaign: CampaignView, here: string, def: Objective, named: ReadonlySet<string>): Set<string> {
     if (!Shut.told(campaign)) { return new Set(); }
     for (const id of named) {
       const place = CompanyRecall.where(campaign, id);
       const telling = place && this.shutFrom(campaign, here, place)?.found?.telling;
       const op = telling && campaign.module.actions.find(o => o.id === telling);
-      if (op) { return new Set(Waits.acts(campaign, op)); }
+      if (op) { return new Set(Acts.before(campaign, op)); }
     }
     return new Set();
   }

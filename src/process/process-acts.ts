@@ -22,6 +22,17 @@ export class ProcessActs {
       ...(near && added ? added : module.actions).filter(a => this.could(a, calls) || (coin && (/^sell/.test(a.id)
         || (a.success ?? []).some(c => c.kind === 'increase' && c.call?.name === 'quantity')))).map(a => a.id)]);
   }
+  // Those that might by any way at all (ProcessView.mightBy). A search too: what it waits on may be found by searching
+  // (the boundary stones' old holes, under the grass of the inn's back garden: left unsearched, the garden had been
+  // idle, and nothing led back to it).
+  static might(module: Module, id: string, calls: readonly Call[], coin: boolean): ReadonlySet<string> {
+    return ProcessMemo.of(module, `might|${coin}|${id}`, () => {
+      const names = new Set([...calls.map(c => c.name), 'searched']);
+      return new Set(module.actions.filter(a => ['combat', 'acquire'].includes(a.resolve?.name ?? '')
+        || (coin && !!a.parameters?.some(p => p.name === 'buyer'))
+        || (a.success ?? []).some(c => c.call && names.has(c.call.name))).map(a => a.id));
+    });
+  }
   // Whether an act of this schema could bring about one of these, as match has it of what it brings: a call of the
   // same relation whose every argument is one of its parameters (bound to anything) or meets.
   private static could(schema: Operator, calls: readonly Call[]): boolean {

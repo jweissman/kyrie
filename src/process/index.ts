@@ -2,9 +2,12 @@
 // files may import of src/process is this file alone, and what it exports is listed by name in scripts/player-
 // contract.ts (test/small/player-contract): a fact is let in there on purpose, with the player's own working out of
 // it taken away. Who is followed, which row leads, how a thing is worded and what is gold are the player's, never here.
+export { Acts } from './acts';
 export { Processes } from './processes';
 export { WayBars } from './way-bars';
+export { WayFinds } from './way-finds';
 export { Ways } from './ways';
 export type { WayOpening } from './way-bars';
+export type { WayFind } from './way-finds';
 export type { WayInfo, WayOn, WayStatus } from './ways';
-export type { ProcessStep, ProcessTarget, ProcessView, ProcessWaits } from './process-view';
+export type { ProcessStep, ProcessSupply, ProcessTarget, ProcessView, ProcessWaits } from './process-view';

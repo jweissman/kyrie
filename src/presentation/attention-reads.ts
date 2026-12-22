@@ -2,6 +2,7 @@
 import { ModuleLine } from 'kyr-lang';
 import type { CampaignView } from '../campaign-view';
 import type { Module, Operator } from 'kyr-lang';
+import { Acts } from '../process';
 import { AimLeads } from './aim-leads';
 import { CompanyRecall } from './company-recall';
 import { GlanceLines } from './glance-lines';
@@ -32,11 +33,11 @@ export class AttentionReads {
   }
   // What the attention reads of every act of the module, worked out while the player reads (the host's idle: the
   // take-up's slot, EngineTakeUp; the runner's idle): what is fixed by the schemas' shape, the acts that teach
-  // (AimLeads.teaching), the families' typing, searching and what names the world's marvels. Each is kept by module
+  // (Acts.teaching), the families' typing, searching and what names the world's marvels. Each is kept by module
   // and carried to one joined from it, so that the first telling leg of a life, or after a join, reads them kept.
   static ready(campaign: CampaignView): void {
     const families = campaign.operators.families;
-    this.fixed(campaign.module); AimLeads.teaching(campaign.module); families.ready(families.marvels(campaign));
+    this.fixed(campaign.module); Acts.teaching(campaign.module); families.ready(families.marvels(campaign));
   }
   // The signs perceived here and not seen before, by whom or what they are of ('' for the place's own), as the whole
   // perception has them (ArrivalAttention.signs), from what is sensed and what is in view alone.

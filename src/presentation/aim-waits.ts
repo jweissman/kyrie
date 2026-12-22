@@ -1,6 +1,6 @@
 import type { CampaignView } from '../campaign-view';
 import { type Objective, EntityIndex } from 'kyr-lang';
-import { type ProcessStep, Processes } from '../process';
+import { Acts, type ProcessStep, Processes } from '../process';
 import { AimLeads } from './aim-leads';
 import { CompanyRecall } from './company-recall';
 import { Undertakings } from './undertakings';
@@ -59,7 +59,7 @@ export class AimWaits {
     return placed.length === steps.length ? placed : [];
   }
   private static offered(campaign: CampaignView, step: ProcessStep, at: string): boolean {
-    return AimLeads.offered(campaign, at, new Set([step.act])).length > 0;
+    return Acts.at(campaign, at, new Set([step.act])).length > 0;
   }
   // Whoever an act done here for the aim wants here, and who is not: seen to be gone, never where they are.
   static away(campaign: CampaignView, def: Objective, here: string): string | undefined {

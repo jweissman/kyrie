@@ -62,7 +62,7 @@ export class Operators {
   // Operators whose preconditions hold, in schema order and then binding order. With an actor, only actions that
   // actor performs: schemas whose actor parameter it may bind.
   // Of every schema, only those that read what was written since asked again (see KeptGroundings.all).
-  applicable(world: World, actor?: string, only?: Set<string>): Operator[] {
+  applicable(world: World, actor?: string, only?: ReadonlySet<string>): Operator[] {
     if (!only) { return this.legal(world, actor, this.performed(actor)); }
     return this.performed(actor, only)
       .flatMap(s => this.groundings.of(world, s, actor, this.schemaOps.bind(this, world, s, actor)));

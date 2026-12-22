@@ -1,11 +1,9 @@
 import type { CampaignView } from '../campaign-view';
-import { Caches, EntityIndex, ItemNames, ModuleWriter, type Operator, type World } from 'kyr-lang';
-import { WayBars } from '../process';
-import { KeptParts } from './kept-parts';
+import { EntityIndex, ItemNames, type World } from 'kyr-lang';
+import { Acts, WayBars, type WayFind, WayFinds } from '../process';
 import { Means } from './means';
 import { PresenterNode } from './presenter-graph';
 import { VisitedPlaces } from './visited-places';
-import { Waits } from './waits';
 
 // What shuts the company out of where its aim goes, met there already: a thing on the only known way that bars it
 // (the muniment-press door, locked), that the company has stood before and has nothing to open (not one of its
@@ -20,10 +18,8 @@ export interface Shutting {
   bar: string; name: string; needs: string[]; from: { seller: string; kind: string }[]; found?: Found;
 }
 // A thing that bars a way as the world has it, apart from where the company has been: what it needs, and in order each
-// thing of a kind it wants the world holds where the company might find it (`at`: where it lies, or where its teller
-// stands), the first of them somewhere been being the one found (see found).
-interface Finding { item: string; at: string; teller?: string; telling?: string; fact?: string }
-interface Barring { needs: string[]; finds: Finding[] }
+// thing of a kind it wants (WayFinds), the first of them somewhere been being the one found (see found).
+interface Barring { needs: string[]; finds: readonly WayFind[] }
 export class Shut {
   // ways: whether a way the company can take reaches the aim's place, and the places on the known way there, barred
   // ways and all (KnownWays, as AimContinuity.shut reads them).
@@ -74,7 +70,7 @@ export class Shut {
     const opening = WayBars.opening({ world: w }, party, bar);
     if (!opening || opening.able) { return undefined; }
     const needs = [...opening.needs];
-    return { needs, finds: Shut.finds(w, party, needs) };
+    return { needs, finds: WayFinds.of({ world: w }, party, needs) };
   }
   // The first thing of a kind it wants found somewhere the company has been: where it lies, seen, or whoever tells
   // where (OR-172), and what telling waits on (worked out for that one alone, and only where it is asked: Shut.told
@@ -83,55 +79,9 @@ export class Shut {
     Found | undefined {
     const first = barring.finds.find(f => been.has(f.at));
     if (!first?.teller) { return first && { item: first.item, at: first.at }; }
-    const op = waiting ? Shut.tellings(campaign.module).get(first.fact!) : undefined;
-    const waits = op && Waits.on(campaign, op);
+    const op = waiting ? Acts.tellings(campaign.module).get(first.fact!) : undefined;
+    const waits = op && Acts.waiting(campaign, op);
     return { item: first.item, teller: first.teller, telling: first.telling!, ...waits ? { waits } : {} };
-  }
-  // Each thing of a kind it wants that the world holds, not the company's, in order: where it lies, seen; or, hidden
-  // until a fact is known, whoever tells that fact (an act that asserts toldBy: a topic of theirs), and where they
-  // stand.
-  private static finds(w: World, party: string, kinds: string[]): Finding[] {
-    const items = w.relates('itemKind') ? w.related('itemKind')
-      .filter(r => kinds.includes(r.args[1]!)).map(r => r.args[0]!) : [];
-    // Not one on a shelf for sale (who sells it is said apart), nor anywhere the company has not been (AR-21: found).
-    const out: Finding[] = [], tellings = Shut.tellings(w.module);
-    for (const item of items.filter(i => !w.test(ModuleWriter.call('forSale', i)))) {
-      const fact = w.relates('revealedBy') ? w.one('revealedBy', item) : undefined, at = w.one('at', item);
-      if (!at || at === party) { continue; }
-      if (!fact || w.test(ModuleWriter.call('knows', party, fact))) { out.push({ item, at }); continue; }
-      const telling = tellings.get(fact);
-      const teller = telling?.success?.flatMap(c => c.call?.name === 'toldBy' ? [c.call.args[1]!] : [])[0];
-      const stands = teller && w.one('at', teller);
-      if (stands) { out.push({ item, at: stands, teller, telling: telling!.id, fact }); }
-    }
-    return out;
-  }
-  // The first act of a module that tells each fact (asserts toldBy of someone named), found once a module: each
-  // working out of a bar had gone through every act of the module for each thing hidden.
-  // (In the caches' registry: a module's few, the last lives' modules let go.) Keyed by a token of the module's acts,
-  // which are all it reads, never by the module: a registered cache holds its keys strongly, and four modules held
-  // kept every memo keyed weakly by them (the presenter graph's entries, the indices), 1.1 MB a turn of the golden
-  // walk (OR-10140).
-  private static readonly tellers = Caches.make<string, ReadonlyMap<string, Operator>>({ name: 'tellers',
-    layer: 'player', scope: 'life', weigh: Shut.weigh, most: 4 });
-  private static weigh(this: void, _acts: string, by: ReadonlyMap<string, Operator>): number {
-    return 64 + 64 * by.size;
-  }
-  private static tellings(module: World['module']): ReadonlyMap<string, Operator> {
-    const acts = KeptParts.token(module.actions);
-    let kept = Shut.tellers.get(acts);
-    if (!kept) {
-      const by = new Map<string, Operator>();
-      for (const o of module.actions) {
-        for (const c of o.success ?? []) {
-          const fact = c.call?.name === 'toldBy' && !c.call.args[1]!.startsWith('?') ? c.call.args[2] : undefined;
-          if (fact !== undefined && !by.has(fact)) { by.set(fact, o); }
-        }
-      }
-      kept = by;
-      Shut.tellers.set(acts, kept);
-    }
-    return kept;
   }
   // Whether anything stands on a way in a state that blocks it, anywhere: where nothing does, no way is shut (of,
   // opens), and the ways need not be searched to find so (OR-4881: two searches of the known ways from where a leg

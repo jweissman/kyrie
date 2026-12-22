@@ -5,7 +5,7 @@ import { FirstQuarter } from '../scripts/first-quarter';
 // the road-grant wants): the press-door to the Hall's muniment room is locked, and the need had named only a
 // crowbar's seller. Orla Pennick, the cook, knows where the key hangs, once she is told her cellar's rats are seen to:
 // the lead goes to the rats, then to her, then to the key, then back to the press-door, and the grant is read there
-// (Shut.found, Waits, AimMeans.unshut). And the walker never waits about with the way on offered (no idling).
+// (Shut.found, Acts.waiting, AimMeans.unshut). And the walker never waits about with the way on offered (no idling).
 // The rats are beyond the mage and the hand together, so the page leads first to someone to take along (OR-417, the
 // owner's call on OR-411: help to be had leads): Carlin is hired in the taproom, and the chain goes on; four steps
 // more than it took before, when the gold had led the two of them straight down to the rats.

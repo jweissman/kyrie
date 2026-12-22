@@ -4,7 +4,7 @@ import { ModuleBundle } from '../../src/campaign/module-bundle';
 import { PlaySession } from '../../src/session/play-session';
 import { Content } from '../../src/content';
 import { AttentionReads } from '../../src/presentation/attention-reads';
-import { AimLeads } from '../../src/presentation/aim-leads';
+import { Acts } from '../../src/process';
 
 // What the attention reads of every act of the module, worked out while the player reads (AttentionReads.ready: the
 // host's idle slot, the runner's idle; OR-4881's first telling leg) changes nothing it reads: the schemas a leg grounds
@@ -28,7 +28,7 @@ describe('the attention readied while the player reads', () => {
     }
     expect(read(a, signs)).toEqual(read(b, signs));
     const acts = a.campaign.module.actions;
-    expect(AimLeads.teaching(a.campaign.module)).toEqual(acts
+    expect(Acts.teaching(a.campaign.module)).toEqual(acts
       .filter(x => x.success.some(c => c.kind === 'assert' && c.call.name === 'knows')).map(x => x.id));
   }, 30000);
 });

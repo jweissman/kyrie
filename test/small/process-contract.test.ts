@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { Processes, type ProcessView, type ProcessWaits } from '../../src/process';
+import { Acts, Processes, type ProcessView, type ProcessWaits, WayFinds } from '../../src/process';
 import { Tiny } from '../support/tiny';
 
 // A campaign's processes read from the runtime's contract alone (OR-10374; DR-350), which is all this spec imports
@@ -8,9 +8,9 @@ import { Tiny } from '../support/tiny';
 // Every fact the contract gives is named here: one added or taken away fails to typecheck until it is said.
 const facts: Record<keyof ProcessView, true> = { id: true, kind: true, phase: true, about: true, participants: true,
   places: true, words: true, target: true, waitsOn: true, advancesBy: true, advancedBy: true, steps: true,
-  openIncidents: true, history: true };
+  openIncidents: true, history: true, mightBy: true, leads: true };
 const waits: Record<keyof ProcessWaits, true> = { calls: true, facts: true, searched: true, learned: true,
-  reached: true, barred: true, teachers: true, coin: true, due: true };
+  reached: true, barred: true, teachers: true, coin: true, due: true, supply: true };
 const called = (p: ProcessView) => p.waitsOn.calls.map(c => `${c.name}(${c.args.join(', ')})`);
 const offered = (t: Tiny, p: ProcessView) => t.campaign.offered().filter(a => p.advancedBy(a))
   .map(a => a.schema ?? a.id);
@@ -40,7 +40,7 @@ describe('the allotment\'s aim, its world\'s one process', () => {
     expect(Processes.find(t.campaign, 't__keep')?.phase).toBe('closed');
     // A process is of the world it was read of, and stays as it was.
     expect(keep!.phase).toBe('open');
-    expect(Object.keys(facts).every(f => f in keep!) && Object.keys(waits).length === 9).toBe(true);
+    expect(Object.keys(facts).every(f => f in keep!) && Object.keys(waits).length === 10).toBe(true);
   });
 });
 
@@ -145,5 +145,52 @@ describe('the acts that would further an aim', () => {
     // Barred by both; the wood's own guard against being split twice is no bar.
     expect(steps()).toEqual([['t__hire', 't__mill', ['t__miller'], ['t__tired', 't__late']],
       ['t__chop', 't__house', [], []]]);
+  });
+});
+
+// A sexton who wants a shovel: one is on a shelf, and others are left at the ford, which no one has yet said. And a
+// coil of rope hidden until the porter tells of it, who will not while a dog is up.
+const spade = `Place cot "the cot" is room at 0, 0 indoors. Place ford "the ford" is room at 1, 0 outdoors.
+  Place shop "the shop" is room at 0, 1 indoors.
+  Passage lane "the lane" is path between cot and ford. Passage step "the step" is door between cot and shop.
+  Company party "You" of 1 at cot.
+  Person sexton "the sexton" at cot { Role "a sexton". Ancestry human. Peaceable. Wants shovel. }
+  Person grocer "the grocer" at shop { Role "a grocer". Ancestry human. Peaceable. }
+  Person porter "the porter" at cot { Role "a porter". Ancestry human. Peaceable. }
+  Person dog "the dog" at cot { Role "a dog". Ancestry human. Peaceable. }
+  Entity spare: item "a shovel".
+  Entity coil: item "the coil of rope". Entity bank: fact "Shovels are left at the ford.".
+  Entity nail: fact "The rope is on a nail.". Relation penned(group). Relation browsed(group).
+  Initially Assert itemKind(spare, shovel). Initially Assert forSale(spare). Initially Assert soldBy(spare, grocer).
+  Initially Assert at(spare, shop). Initially Assert leadsTo(bank, ford). Initially Assert itemKind(coil, rope).
+  Initially Assert at(coil, shop). Initially Assert revealedBy(coil, nail).
+  Action pen(actor: group) "Pen the dog" { Requires at(actor, cot) and not able(dog). On success { Assert penned(actor). } }
+  Action quiz(actor: group) "Ask the porter" { Requires at(actor, cot) and penned(actor).
+    On success { Assert toldBy(actor, porter, nail). Assert knows(actor, nail). } }
+  Action browse(actor: group) "Look along the shelves" { Requires at(actor, shop).
+    On success { Assert browsed(actor). } }
+  Objective dig when not keeps(sexton, spare) toward ford "Find the sexton a shovel.".
+  Goal false.`;
+describe('what would further an aim, had elsewhere', () => {
+  it('is the kind wanted, who sells it, the fact that leads to it, and the acts it might come by', async () => {
+    const t = await Tiny.start(spade, { horizon: ['probing', 'inhabitants', 'belongings'] });
+    const dig = Processes.find(t.campaign, 't__dig')!, { supply } = dig.waitsOn;
+    expect([[...supply.kinds], supply.grown, supply.sold]).toEqual([['shovel'], [],
+      [{ thing: 't__spare', by: 't__grocer' }]]);
+    expect(dig.leads).toEqual(['t__bank']);
+    // An act that gives a thing to be kept might, of whomever; penning a dog could not.
+    expect([dig.mightBy.has('give'), dig.mightBy.has('t__pen')]).toEqual([true, false]);
+  });
+  it('is a thing hidden until it is told of, by whom, and what the telling waits on', async () => {
+    const t = await Tiny.start(spade, { horizon: ['probing', 'inhabitants', 'belongings'] }), { campaign: c } = t;
+    const [find, ...rest] = WayFinds.of(c, 'party', ['rope']), ask = Acts.tellings(c.module).get('t__nail')!;
+    expect(rest).toEqual([]);
+    expect(find).toEqual({ item: 't__coil', at: 't__cot', teller: 't__porter', telling: 't__quiz', fact: 't__nail' });
+    expect([Acts.waiting(c, ask), Acts.before(c, ask)]).toEqual(['t__dog', ['t__quiz', 't__pen']]);
+    expect(Acts.teaching(c.module)).toContain('t__quiz');
+    // What could be done somewhere, were the company there: nothing is changed by asking.
+    const could = (place: string) => Acts.at(c, place, new Set(['t__pen', 't__browse'])).map(a => a.schema ?? a.id);
+    expect([could('t__cot'), could('t__shop')]).toEqual([[], ['t__browse']]);
+    expect(c.world.one('at', 'party')).toBe('t__cot');
   });
 });

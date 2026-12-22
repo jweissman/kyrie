@@ -2,7 +2,7 @@ import { type Module, WorldMemo } from 'kyr-lang';
 import type { ProcessSource } from './process-view';
 
 // What is worked out of processes, kept in this one place: what a module's declarations alone say, for as long as the
-// module is held (never in the caches' registry, which would hold the module by its key: see Shut.tellers), and each
+// module is held (never in the caches' registry, which would hold the module by its key: OR-10140), and each
 // part that turns on the world, for that world. No process keeps a part of itself, which would be read by a later
 // reader as nothing.
 export class ProcessMemo {

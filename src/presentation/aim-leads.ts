@@ -1,6 +1,6 @@
 import type { CampaignView } from '../campaign-view';
 import { Knowing } from './knowing';
-import { type Entity, type Module, type Operator, ModuleLine, ModuleWriter, EntityIndex, Spatial, WorldMemo }
+import { type Entity, ModuleWriter, EntityIndex, Spatial, WorldMemo }
   from 'kyr-lang';
 import { Itineraries } from './itinerary';
 import { AimAdvances } from './aim-advances';
@@ -12,7 +12,7 @@ import { AimLeading } from './aim-lead';
 import { CompanyRecall } from './company-recall';
 import { CampaignReading } from './campaign-reading';
 import { KnownWays } from './known-ways';
-import { Processes } from '../process';
+import { Acts, Processes } from '../process';
 
 // The aim followed is a destination, leads and a route (review-mitigations U1; the lead's ruling, 13 November, PL-13):
 // a place it names, been to already, is the aim's only while something there would now bring about what it waits on,
@@ -30,25 +30,11 @@ export class AimLeads {
     const def = Undertakings.followed(campaign), here = Knowing.here(campaign);
     if (!def) { return new Set(); }
     const out = AimAdvances.schemas(campaign, def);
-    if (this.leading(campaign, def).size) {
-      for (const s of this.teaching(campaign.module)) { out.add(s); }
+    if (Processes.of(campaign, def).leads.length) {
+      for (const s of Acts.teaching(campaign.module)) { out.add(s); }
     }
     if (here) { for (const s of this.opens(campaign, here, def)) { out.add(s); } }
     return out;
-  }
-  // The schemas that teach (assert knows), kept by module and carried to one joined from it, the join's appended read
-  // alone (ModuleLine); worked out while the player reads (AttentionReads.ready), not at a telling leg's every ask.
-  private static readonly taught = new WeakMap<Module, readonly string[]>();
-  static teaching(module: Module): readonly string[] {
-    let kept = this.taught.get(module);
-    if (!kept) {
-      const near = ModuleLine.nearest(module, m => this.taught.get(m));
-      const added = near && ModuleLine.added(near.from.actions, module.actions);
-      kept = [...near && added ? near.was : [], ...(near && added ? added : module.actions)
-        .filter(a => a.success.some(c => c.kind === 'assert' && c.call.name === 'knows')).map(a => a.id)];
-      this.taught.set(module, kept);
-    }
-    return kept;
   }
   // What opens the aim's place (AimMeans.opening), kept for the reading of the campaign (CampaignReading.derived: its
   // world and log), the aim and where the company is, so
@@ -69,19 +55,10 @@ export class AimLeads {
   // The acts that tell where a place the aim names lies, or where what it waits on someone keeping (the herbs or
   // willow bark the child's mother wants) grows to be gathered: their facts lead there (leadsTo), not yet known.
   static of(campaign: CampaignView, rows: FrameRows): Set<string> {
-    const def = Undertakings.followed(campaign), facts = this.leading(campaign, def);
+    const def = Undertakings.followed(campaign), facts = new Set(def ? Processes.of(campaign, def).leads : []);
     if (!facts.size) { return new Set(); }
     return new Set(rows.filter(r => (r.action.success ?? []).some(c => c.kind === 'assert' && c.call.name === 'knows'
       && facts.has(c.call.args[1] ?? ''))).map(r => r.choice.id));
-  }
-  // The facts that lead to where the aim followed's places lie, not yet known.
-  private static leading(campaign: CampaignView, def = Undertakings.followed(campaign)): Set<string> {
-    const w = campaign.world;
-    if (!def || !w.relates('leadsTo')) { return new Set(); }
-    const places = new Set([...Processes.of(campaign, def).about, ...this.supplies(campaign, def)]);
-    const actor = campaign.playerActor ?? 'party';
-    return new Set([...places].flatMap(place => w.relatedTo('leadsTo', place).map(l => l.args[0]!))
-      .filter(f => !w.test(ModuleWriter.call('knows', actor, f))));
   }
   // The places the aim followed names, been to, where nothing would now bring it about: nothing new there for now
   // (drawn as idle places are, and never the aim's way).
@@ -121,21 +98,6 @@ export class AimLeads {
     graph: ReturnType<typeof KnownWays.graph> }, id: string): boolean {
     return (at.graph.get(id) ?? []).some(w => w.status === 'open' && !at.recall.been(w.to)
       && at.sites.has(this.site(at.byId, w.to) ?? ''));
-  }
-  private static readonly kinds = new WeakMap<object, Map<string, Set<string>>>();
-  private static could(campaign: CampaignView, def: NonNullable<ReturnType<typeof Undertakings.followed>>):
-    Set<string> {
-    const kept = this.kinds.get(campaign.module) ?? this.kinds.set(campaign.module, new Map()).get(campaign.module)!;
-    if (!kept.has(def.id)) {
-      const coin = Undertakings.waits(campaign).coin;
-      // And a search, where what it waits on is found by searching (the boundary stones' old holes, under the grass of
-      // the inn's back garden): left unsearched, the garden had been idle, and nothing led back to it.
-      const names = new Set([...Processes.of(campaign, def).waitsOn.calls.map(c => c.name), 'searched']);
-      kept.set(def.id, new Set(campaign.module.actions.filter(a => ['combat', 'acquire'].includes(a.resolve?.name ?? '')
-        || (coin && !!a.parameters?.some(p => p.name === 'buyer')) || (a.success ?? []).some(c => c.call && names.has(c.call.name)))
-        .map(a => a.id)));
-    }
-    return kept.get(def.id)!;
   }
   // Whether what the aim followed waits on is known to lie within the site the company is in, or at the door of: it
   // names someone or something there, or a place in it, or what it waits on is hidden or to be learned there, or a lead
@@ -177,36 +139,18 @@ export class AimLeads {
   private static in(at: { byId: Map<string, Entity>; sites: Set<string> }, place: string): boolean {
     return Spatial.ancestry(at.byId, place).some(e => at.sites.has(e.id));
   }
-  // Where what the aim waits on someone keeping grows: each place a stand of a kind they want stands in, and the
-  // places round it.
-  private static supplies(campaign: CampaignView, def: NonNullable<ReturnType<typeof Undertakings.followed>>):
-    string[] {
-    const w = campaign.world, wanted = this.wanted(campaign, def);
-    if (!wanted.size || !w.relates('crop')) { return []; }
-    const byId = EntityIndex.of(campaign.module.entities).byId;
-    return w.related('crop').filter(r => wanted.has(w.one('itemKind', r.args[0]!) ?? ''))
-      .flatMap(r => Spatial.ancestry(byId, w.one('at', r.args[1]!) ?? '').map(e => e.id));
-  }
   // Where what the aim waits on someone keeping is sold, while the company has none of it: whoever sells it there
   // (the herbs on Falkor's shelves at Newmeet, a door off the market-place where the fevered child's mother stood:
   // after she was asked, nothing was gold, M21's PL-28). Only a kind they want.
-  private static keepers(campaign: CampaignView, def: NonNullable<ReturnType<typeof Undertakings.followed>>): string[] {
-    return [...new Set(Processes.of(campaign, def).waitsOn.calls.filter(c => c.name === 'keeps' && !c.args[0]!.startsWith('?'))
-      .map(c => c.args[0]!))];
-  }
   static sellers(campaign: CampaignView, def: NonNullable<ReturnType<typeof Undertakings.followed>>): string[] {
-    const w = campaign.world, wanted = this.wanted(campaign, def), actor = campaign.playerActor ?? 'party';
-    if (!wanted.size || !w.relates('forSale')) { return []; }
-    const carried = w.related('ownedItem').some(r => wanted.has(w.one('itemKind', r.args[0]!) ?? '')
-      && w.test(ModuleWriter.call('memberOf', r.args[1]!, actor)));
-    if (carried) { return []; }
-    const sold = w.related('forSale').map(r => r.args[0]!).filter(i => wanted.has(w.one('itemKind', i) ?? ''));
+    const { sold } = Processes.of(campaign, def).waitsOn.supply;
+    if (!sold.length) { return []; }
     // Those in the town the company is in, where there are any: Windscar's had been led as well as Newmeet's own.
     // Only what the company knows to be for sale: seen, or in a shop of a town it has been in (CompanyRecall.shop:
     // OR-881). The sellers, and the shop each thing lies in for sale.
     const byId = EntityIndex.of(campaign.module.entities).byId, town = this.town(byId, Knowing.here(campaign) ?? '');
-    const shelf = sold.flatMap(i => {
-      const by = w.one('soldBy', i), at = CompanyRecall.shop(campaign, i) ?? (by && CompanyRecall.shop(campaign, by));
+    const shelf = sold.flatMap(({ thing, by }) => {
+      const at = CompanyRecall.shop(campaign, thing) ?? (by && CompanyRecall.shop(campaign, by));
       return at ? [{ at, by }] : [];
     });
     const near = shelf.filter(s => town && this.town(byId, s.at) === town);
@@ -214,12 +158,6 @@ export class AimLeads {
   }
   private static town(byId: Map<string, Entity>, place: string): string | undefined {
     return Spatial.ancestry(byId, place).find(e => e.space?.kind === 'settlement')?.id;
-  }
-  // The kinds of thing whoever the aim waits on keeping something wants (Wants herbs, willow bark, feverwort).
-  static wanted(campaign: CampaignView, def: NonNullable<ReturnType<typeof Undertakings.followed>>): Set<string> {
-    const w = campaign.world, keepers = this.keepers(campaign, def);
-    return new Set(keepers.length && w.relates('wants')
-      ? w.related('wants').filter(r => keepers.includes(r.args[0]!)).map(r => r.args[1]!) : []);
   }
   // Whether anything the company could do at a place, were it standing there as it is now, would bring about what
   // the aim followed waits on (see AimAdvances): its acts there grounded on the world with the company moved.
@@ -241,15 +179,8 @@ export class AimLeads {
   private static reckoned(campaign: CampaignView, place: string): boolean {
     const here = Knowing.here(campaign), def = Undertakings.followed(campaign);
     if (!here || here === place || !def) { return true; }
-    const rows = this.offered(campaign, place, this.could(campaign, def))
-      .map((action: Operator) => ({ action, choice: { id: action.id } }));
+    const rows = Acts.at(campaign, place, Processes.of(campaign, def).mightBy)
+      .map(action => ({ action, choice: { id: action.id } }));
     return AimAdvances.of(campaign, rows).size > 0;
-  }
-  // The acts of these kinds the company could do at a place, were it standing there as it is now (AimWaits asks too).
-  static offered(campaign: CampaignView, place: string, kinds: Set<string>): Operator[] {
-    const w = campaign.world, actor = campaign.playerActor ?? 'party', here = Knowing.here(campaign);
-    const moved = !here || here === place ? w : w.apply([{ kind: 'retract', call: ModuleWriter.call('at', actor, here) },
-      { kind: 'assert', call: ModuleWriter.call('at', actor, place) }]);
-    return campaign.operators.applicable(moved, actor, kinds);
   }
 }

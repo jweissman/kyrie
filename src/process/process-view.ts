@@ -32,6 +32,12 @@ export interface ProcessBar { readonly at: string; readonly thing: string; reado
 export interface ProcessStep {
   readonly act: string; readonly at?: string; readonly wants: readonly string[]; readonly bars: readonly string[];
 }
+// What it waits on someone keeping: the kinds of thing they want; each place one grows, with the places round it; and
+// each on a shelf for sale, with who sells it, while the company has none of any of them.
+export interface ProcessSupply {
+  readonly kinds: ReadonlySet<string>; readonly grown: readonly string[];
+  readonly sold: readonly { readonly thing: string; readonly by?: string }[];
+}
 // What it waits on, as the world stands.
 export interface ProcessWaits {
   // The facts, its own and those a rule or an act away that would bring one about; never where anyone is, nor what is
@@ -44,6 +50,7 @@ export interface ProcessWaits {
   readonly searched: readonly string[]; readonly learned: readonly string[]; readonly reached: readonly string[];
   // What bars one of its facts from being seen; and who would teach one that is so barred everywhere it is seen.
   readonly barred: readonly ProcessBar[]; readonly teachers: readonly string[];
+  readonly supply: ProcessSupply;
   // Whether it is short of coin, now or by the day it ends on; and that day, where only a day ends it.
   readonly coin: boolean; readonly due?: ProcessDue;
 }
@@ -73,7 +80,12 @@ export interface ProcessView {
   // The acts, by their schemas' ids, any of which could bring about what it waits on; and whether one of them, as it
   // is offered, would.
   readonly advancesBy: ReadonlySet<string>; advancedBy(action: Operator): boolean;
-  // Those acts, each with where it is done and what bars it.
+  // Those that might by any way at all: any that changes a relation it waits on, whoever it is of, a fight, a find, a
+  // search, and, short of coin, a sale.
+  readonly mightBy: ReadonlySet<string>;
+  // The facts that lead to a place it is about, or where what it wants grows, that the company does not know yet.
+  readonly leads: readonly string[];
+  // The acts that advance it, each with where it is done and what bars it.
   readonly steps: readonly ProcessStep[];
   // What is open in the situations of the story it was written in (a situation's own, for a situation).
   readonly openIncidents: readonly ProcessIncident[];
