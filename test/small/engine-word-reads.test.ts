@@ -111,6 +111,12 @@ describe('a value the engine made, read as the value, never back from its words'
       }
     }
   });
+  it('hears a hard fight as likely won only where the same fight met would be said so (OR-10431)', () => {
+    const heard = (odds: [number, number]) => ChoiceFight.of({ id: 'draw_out', schema: 'draw_out' } as never,
+      { foe: 'band' }, () => ({ danger: 'hard', text: 'as met', odds }))?.text;
+    expect(heard([0.75, 1])).toBe('By the sound of it, you would likely beat what is in there, but you could fall.');
+    expect(heard([0.6, 0.75])).toBe('By the sound of it, you could beat what is in there, but it could go against you.');
+  });
   it('counts identical wares on a shelf as they are stacked', () => {
     const ware = (name: string, note?: string) => ({ id: name, name, kind: 'thing', ...note ? { note } : {} }) as
       unknown as TargetRow;

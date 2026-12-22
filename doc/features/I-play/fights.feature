@@ -820,14 +820,10 @@ Feature: Fights that cost
     Status: open (28 Dec)
     When: M22-beta r5, trust floor
 
-  @OR-10431 @P2 @defect
-  Scenario: A band heard and hard is not said to be likely beaten where a band met is not
-    Wanted: A fight drawn out of the next room, or a band heard past a way, is told by its danger alone (ChoiceFight.heard),
-      and a hard one always says "you would likely beat what is in there, but you could fall", though the company wins it
-      only three times in five; met, the same forecast says "you could beat them, but it could go against you" under three
-      in four (OR-10020, OR-10211). Read by code, not met in play | reviewing OR-10391 (danger-1228)
-    Status: open (28 Dec)
-    When: M22-beta, Game
+  Scenario: A band heard and hard is not said to be likely beaten where a band met is not (OR-10431)
+    Spec: test/small/engine-word-reads.test.ts
+    In: a value the engine made, read as the value, never back from its words
+    Test: hears a hard fight as likely won only where the same fight met would be said so (OR-10431)
 
   @OR-10499 @P2 @requirement
   Scenario: Who beats whom goes round, by calling first
