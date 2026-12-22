@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
-import { DrawnWorld } from '../src/composition/drawn-world';
+import { WorldAssembler } from '../src/world/world-assembler';
+import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Journey } from '../src/session/journey';
 import { ModuleWriter } from 'kyr-lang';
@@ -10,8 +11,10 @@ import { Glanced } from './support/glanced';
 // stones are, and the priest who knows where they stood can be talked round to say so to the merchant's face.
 describe('the boundary stones', () => {
   it('lead to the garden, and are settled by talking the priest round', async () => {
-    const j = Journey.of(await DrawnWorld.start('a1', { origin: 'wanderer',
-      party: [{ name: 'Wynn', raceId: 'human', classId: 'bard' }] }, NodeBundleSource.shared));
+    // The quarrel drawn from a library that holds it (OR-10361: a1's town draws the fever now).
+    const w = await WorldAssembler.assemble('a1', NodeBundleSource.shared, { library: 'test/fixtures/quarrel/library.json',
+      origin: 'wanderer', party: [{ name: 'Wynn', raceId: 'human', classId: 'bard' }] });
+    const j = Journey.of(await PlaySession.start(w.path, 'a1', w.source));
     const aim = Glanced.of(j.session).screen.aims?.find(a => /boundary stones/.test(a.text));
     expect(aim?.text).toMatch(/inn's back garden/);
     await j.play('>region__s1_shrine', 'what the matter is', 'about the stones');

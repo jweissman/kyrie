@@ -19,7 +19,9 @@ import { Played } from './support/played';
 class Settled {
   static async start(origin = 'wanderer') {
     const w = await WorldAssembler.assemble('thorn', NodeBundleSource.shared,
-      { origin, party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
+      { origin, party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }],
+        // The kin life comes home to the drover, drawn from a library that holds it (OR-10361).
+        ...origin === 'kin' ? { library: 'test/fixtures/drover/library.json' } : {} });
     return { w, s: await PlaySession.start(w.path, 'thorn', w.source) };
   }
   // A choice by its words, or by its command (the way to a settlement's heart is go(…, …_green), whatever the heart is

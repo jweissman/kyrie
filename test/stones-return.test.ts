@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'bun:test';
-import { DrawnWorld } from '../src/composition/drawn-world';
+import { WorldAssembler } from '../src/world/world-assembler';
+import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Undertakings } from '../src/presentation/undertakings';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Narrator } from '../src/presentation/narrator';
-import type { PlaySession } from '../src/session/play-session';
 import { Pursuit } from '../src/session/pursuit';
 import { Played } from './support/played';
 
@@ -20,8 +20,10 @@ class Offered {
 }
 describe('the boundary stones', () => {
   it('lead back to the garden from the shrine, the garden left unsearched', async () => {
-    const s = await DrawnWorld.start('a1', { origin: 'wanderer', party: [{ name: 'Wynn', raceId: 'human',
-      classId: 'bard' }] }, NodeBundleSource.shared);
+    // The quarrel drawn from a library that holds it (OR-10361: a1's town draws the fever now).
+    const w = await WorldAssembler.assemble('a1', NodeBundleSource.shared, { library: 'test/fixtures/quarrel/library.json',
+      origin: 'wanderer', party: [{ name: 'Wynn', raceId: 'human', classId: 'bard' }] });
+    const s = await PlaySession.start(w.path, 'a1', w.source);
     const c = s.campaign;
     Pursuit.follow(c, Undertakings.held(c).find(o => /boundary stones/.test(o.text))!.id);
     for (const to of [/^To the landing/, /^Into the Lucky Phoenix/, /^Out to the inn's back garden/,

@@ -20,9 +20,12 @@ import { Played } from './support/played';
 // and they say other things to one of their own. A protagonist may instead owe a merchant fifty coin by market day,
 // and be refused when the day passes; or carry a letter to a priest.
 class Opening {
+  static readonly fever = 'test/fixtures/fever/library.json';
   static readonly wenna = { name: 'Wenna', raceId: 'human' as const, classId: 'warrior' as const };
-  static async start(origin: string, seed = 'a1') {
-    const w = await WorldAssembler.assemble(seed, NodeBundleSource.shared, { origin, party: [this.wenna] });
+  // library: where a test is of one going-on, a library that holds it (test/fixtures; OR-10361).
+  static async start(origin: string, seed = 'a1', library?: string) {
+    const w = await WorldAssembler.assemble(seed, NodeBundleSource.shared,
+      { origin, party: [this.wenna], ...library ? { library } : {} });
     return PlaySession.start(w.path, seed, w.source);
   }
   static async world(origin: string, backgroundId: string): Promise<[string, string, NodeBundleSource]> {
@@ -61,7 +64,8 @@ describe('an origin', () => {
     const w = await WorldAssembler.assemble('a1', NodeBundleSource.shared);
     const offered = Origins.choices(await Origins.load(NodeBundleSource.shared), w.report.region, w.report.placements,
       CanonVocabulary.context());
-    expect(offered.map(o => o.id)).toEqual(['kin', 'order', 'debt', 'wanderer', 'map', 'lost', 'courier']);
+    // a1 holds the fever since OR-10361's keyed draw (the quarrel before it), and so the herb-wife's errand.
+    expect(offered.map(o => o.id)).toEqual(['kin', 'order', 'debt', 'herbs', 'wanderer', 'map', 'lost', 'courier']);
     // The drover's family lives where the drover's story is set: a settlement with an inn to mourn him in.
     const home = w.report.region.settlements.find(t => t.id === w.report.placements.find(p => p.scenario === 'drover')!.bindings.town)!;
     expect(offered[0]!.choice).toContain(`Your father, a drover of ${home.name}`);
@@ -77,8 +81,8 @@ describe('an origin', () => {
     const offered = Origins.choices(await Origins.load(NodeBundleSource.shared), w.report.region, w.report.placements,
       CanonVocabulary.context());
     expect(Object.fromEntries(offered.map(o => [o.id, o.background]))).toEqual(
-      { kin: 'herdsman', order: 'scribe', debt: 'trader', wanderer: undefined, map: 'drifter', lost: 'prospector',
-        courier: 'messenger' });
+      { kin: 'herdsman', order: 'scribe', debt: 'trader', herbs: 'apothecary', wanderer: undefined, map: 'drifter',
+        lost: 'prospector', courier: 'messenger' });
     const as = async (origin: string) => {
       const s = await PlaySession.start(...await Opening.world(origin, 'mercenary'));
       return s.campaign.readout.creatures.find(c => s.campaign.readout.partyIds.includes(c.id))!.backgroundId;
@@ -86,7 +90,7 @@ describe('an origin', () => {
     expect([await as('order'), await as('wanderer')]).toEqual(['mercenary', 'mercenary']);
   }, 60000);
   it('over the hills, arrives as the town\'s own trouble is happening, and so knows of it', async () => {
-    const s = await Opening.start('wanderer', 'wren'), first = PlayerView.observe(s.campaign).observations.map(o => o.text);
+    const s = await Opening.start('wanderer', 'wren', Opening.fever), first = PlayerView.observe(s.campaign).observations.map(o => o.text);
     expect(first.some(t => /has anyone on the road herbs\? The child has had a fever/.test(t))).toBe(true);
     expect(s.campaign.world.test(ModuleWriter.call('knows', 'party', 'fever__sick'))).toBe(true);
     // It is the arrival, and is not there once the company is about its business.
@@ -95,7 +99,7 @@ describe('an origin', () => {
   }, 60000);
   // The herb-wife's feverwort is feverwort, not "healing herbs" (NAR-15), and the sick child's mother takes it.
   it('brings the feverwort as itself, and it breaks the fever', async () => {
-    const s = await Opening.start('herbs', 'wren'), c = s.campaign;
+    const s = await Opening.start('herbs', 'wren', Opening.fever), c = s.campaign;
     const carried = ScreenModel.build(c).items.map(i => i.name);
     expect(carried.some(n => /feverwort/i.test(n))).toBe(true);
     await Opening.take(s, /green/i);
@@ -117,7 +121,7 @@ describe('an origin', () => {
   // Left to the mother, who falls asleep, the feverwort is spent and the fever comes back; what an apothecary carries
   // of their own is what is left to give.
   it('has the apothecary\'s own herbs to give when the feverwort is spent', async () => {
-    const s = await Opening.start('herbs', 'wren'), c = s.campaign;
+    const s = await Opening.start('herbs', 'wren', Opening.fever), c = s.campaign;
     await Opening.take(s, /green/i);
     await Opening.take(s, /^Give .*feverwort/i);
     // Given, it is not awaited: she does not see it in your hands again, nor is the aim to bring it (OWN-54).
