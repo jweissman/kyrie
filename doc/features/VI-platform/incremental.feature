@@ -1269,3 +1269,14 @@ Feature: Incremental computation
       (chart-1226)
     Status: open (26 Dec)
     When: M22-beta, Instruments
+
+  @OR-10391 @P1 @defect
+  Scenario: A page inside the first dungeon is worked out as quickly as one in the town
+    Wanted: The glance in the barrow's rooms takes as long as any other's. On s0's life 13 the glance takes 1.27 s in the
+      chamber, 1.59 s in the recess after a fight and 0.6 s at the north recess, against 10 to 70 ms in the town; coming
+      into the barrow, the screen takes 0.8 to 1.0 s | reviewing OR-10378, 28 December: the walks had not gone there
+    How: read by Costs in a turn (the glance 1 call, no fight reckoned under its name). Not the aim's weighing of the ways
+      (AimLeading.weighed), which was turned off and changed nothing. Guarded.hostile over every way (glance.ts, the
+      dwellers beyond each reckoned by DangerSense, up to 192 fights a band) is the first to profile
+    Status: open (28 Dec)
+    When: M22-beta r5, Instruments

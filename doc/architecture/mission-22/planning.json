@@ -397,7 +397,8 @@
    "OR-10341",
    "OR-10346",
    "OR-10347",
-   "OR-10378"
+   "OR-10378",
+   "OR-10391"
   ],
   "outside": {
    "OR-9601": "the frame's geometry census misreading a closed fold: an Instruments measure, not a failure a first-hour player meets",
@@ -495,11 +496,6 @@
     "accept": "the owner's record from the device names the boundary the hang stops at, and the mend at that boundary is proved by the cheapest rung that reproduces it; the flight recorder and watchdog (OR-9661) are its instruments"
    },
    {
-    "id": "OR-10378",
-    "owner": "The lead, by a helper of 28 December (round-1228)",
-    "accept": "an aim that cannot lead says its true reason; test/gold-rounds and gold-rounds-b green with the player who leaves a shop"
-   },
-   {
     "id": "OR-7110",
     "owner": "The lead, by a helper of 28 December (start-1228)",
     "accept": "Play to the first screen drawn, and to the first press answered, each measured on CI and the first under 1 s for a world made ahead"
@@ -508,6 +504,11 @@
     "id": "OR-8672",
     "owner": "The lead: the nightly read each morning",
     "accept": "main's nightly green, or each spec still red named with its row and moved out of the gating jobs with why"
+   },
+   {
+    "id": "OR-10391",
+    "owner": "The lead",
+    "accept": "the glance in the barrow's rooms under 100 ms at the median on s0's life 13"
    }
   ],
   "platform": [

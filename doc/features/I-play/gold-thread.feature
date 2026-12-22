@@ -526,3 +526,25 @@ Feature: Aims and the gold thread
     Spec: test/small/record-read-midway.test.ts
     In: a journey's legs in the record
     Test: are marked after the first, by a session's own journey, and are not written
+
+  @OR-10392 @P2 @requirement
+  Scenario: An heir who holds what is owed is not told only to wait
+    Wanted: With the debt's hundred coin in hand and the day not come, the page says it is held ready and leads to what
+      else the life has, not to waiting (89 turns over the twenty lives of scripts/aim-census.ts) | OR-10378's census
+    Status: open (28 Dec)
+    When: M22-beta r5, Game
+
+  @OR-10393 @P2 @requirement
+  Scenario: An aim that wants a map the company cannot pay for leads to earning it
+    Wanted: The price is said and nothing leads to the coin (25 turns): the board's work, a sale, the store's hire |
+      OR-10378's census
+    Status: open (28 Dec)
+    When: M22-beta r5, Game
+
+  @OR-10394 @P2 @defect
+  Scenario: The menu offers no journey out of the hex with the map shut
+    Wanted: "Set out for Gatesend" was offered across the hex on the one-menu census's walk as a version of OR-10378's
+      branch sent it (DR-033: ways to another hex only on the map); the walk no longer goes there, so no spec holds it |
+      the builder of OR-10378, 28 December, not reproduced since
+    Status: open (28 Dec)
+    When: M22-beta r5, Game
