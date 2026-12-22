@@ -12,7 +12,7 @@ import { Played } from './support/played';
 describe('a hidden way in', () => {
   it('is found by searching where it starts, without hearing of the trouble', async () => {
     const w = await WorldAssembler.assemble('cov7', NodeBundleSource.shared,
-      { origin: 'wanderer', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
+      { library: 'test/fixtures/brood-hollow/library.json', origin: 'wanderer', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
     const brood = w.report.placements.find(p => p.scenario === 'brood-hollow')!;
     const s = await PlaySession.start(w.path, 'cov7', w.source);
     GeneratedWorld.put(s, brood.bindings.approach!);

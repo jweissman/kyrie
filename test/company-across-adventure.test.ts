@@ -14,6 +14,7 @@ import { Played } from './support/played';
 describe('a company made in play', () => {
   it('goes from the first town to an authored adventure and survives a save', async () => {
     const w = await WorldAssembler.assemble('thorn', NodeBundleSource.shared, { origin: 'kin',
+      library: 'test/fixtures/drover/library.json',
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }], region: { terrain: 'mountain' } });
     const s = await PlaySession.start(w.path, 'thorn', w.source), c = s.campaign;
     expect(c.readout.partyIds).toHaveLength(1);

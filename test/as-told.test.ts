@@ -7,6 +7,7 @@ import { Tactics } from '../src/tactics';
 import { ItemNames, ModuleWriter, type Change } from 'kyr-lang';
 import { Voice } from '../src/narrative/voice';
 import { Played } from './support/played';
+import traffic from '../data/generation/scenes/traffic.json';
 
 // People and things as the company would speak of them, found playing thorn with a ranger. The widow who sits on her
 // step is "the woman in black" in every choice, as she is on the page, not a name nobody has told the company. A
@@ -43,9 +44,15 @@ describe('as the company would tell it', () => {
     // (Whoever the traveller is drawn as: the town's people are many, and the names drawn shift with them.)
     expect(Thorn.names(s).some(n => /^Ask \w+ for news of Swampland$/.test(n))).toBe(true);
     expect(Thorn.names(s).some(n => /^Ask \w+ for news of Riverview$/.test(n))).toBe(false);
-    // Eight in the morning is not the night: he is making ready for the road, at the inn, where he is.
-    expect(Thorn.seen(s)).toMatch(/\w+ the drover is at the window, counting the cattle in the pens before the road/);
-    expect(Thorn.seen(s)).not.toContain('penned for the night');
+    // Eight in the morning is not the night: whoever rests there is making ready for the road, at the inn. Which of the
+    // road's kinds rests at the first town is dealt by the roads' ids (OR-10361: it was the drover, now the messenger).
+    const seen = Thorn.seen(s), kinds = Object.values(traffic.kinds) as { morning: string; rest: string[] }[];
+    const said = (line: string) => {
+      const cut = line.slice(12).search(/[,:{[]/);
+      return seen.includes(line.slice(0, cut < 0 ? undefined : cut + 12).replace('{Name}', '').trim());
+    };
+    expect(kinds.filter(k => said(k.morning)).length).toBe(1);
+    expect(kinds.filter(k => k.rest.some(said)).length).toBe(0);
   }, 60000);
   // In wren's mine (thorn's cisterns have nothing lying in wait since the ooze went down to the deepest level).
   it('lets someone who reads sign see what lies in wait, and nobody else', async () => {
