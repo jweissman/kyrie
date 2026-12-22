@@ -6,7 +6,7 @@ import { Delta, WorldChange, type WorldDelta } from 'kyr-lang';
 // reads the delta (of), never the text. Only a history restored (a game kept and taken up again, a checkpoint put
 // back) has text with no delta beside it, read back once (WorldChange.delta), at that boundary, and held thereafter.
 // The delta is held on the text itself, by a key no copy, save or JSON carries (as a journey's leg is marked:
-// LedUnchosen.leg), so that no memo outside the caches' registry holds it (test/small/memo-census).
+// JourneyLeg), so that no memo outside the caches' registry holds it (test/small/memo-census).
 type Held = readonly string[] & { [EventDelta.key]?: WorldDelta };
 export class EventDelta {
   static readonly key: unique symbol = Symbol('kyrie.event-delta');

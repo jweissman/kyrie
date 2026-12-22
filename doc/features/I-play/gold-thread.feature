@@ -507,13 +507,7 @@ Feature: Aims and the gold thread
     Status: open (28 Dec)
     When: M22-beta r5, trust floor
 
-  @OR-10390 @P2 @defect
-  Scenario: A journey's later legs are not counted as decisions the player made
-    Wanted: LedUnchosen passes over a lead the player has not chosen for so many decisions, a journey being one; it looks
-      for a leg's mark (CampaignEvent.leg) on the record's entries, and the mark has only ever been set on the event
-      given back (Travel.step), so each later leg counts as a decision and a lead gives way too soon | found building
-      OR-10373, 28 December, by reading; not yet shown by a walk
-    How: the leg known as its command is closed, into the record's entry. It moves which leads give way, so it lands
-      with a green full lane and the walks' pins read
-    Status: open (28 Dec)
-    When: M22-beta r5, Game
+  Scenario: A journey's later legs are not counted as decisions the player made (OR-10390)
+    Spec: test/small/record-read-midway.test.ts
+    In: a journey's legs in the record
+    Test: are marked after the first, by a session's own journey, and are not written

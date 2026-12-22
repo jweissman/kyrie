@@ -59,11 +59,12 @@ export class Crossing {
   }
   // The leg of a journey being taken (its destination), for as long as the journey takes it: what Travel.go confers
   // on the one command it plans, never what a command says of itself.
-  private leg?: string;
-  async travelling<T>(destination: string, take: () => Promise<T>): Promise<T> {
-    const was = this.leg;
-    this.leg = destination;
-    try { return await take(); } finally { this.leg = was; }
+  private leg?: string; onward = false;
+  // onward: a leg after the journey's first (JourneyLeg), which a command carried within it is too.
+  async travelling<T>(destination: string, take: () => Promise<T>, onward = this.onward): Promise<T> {
+    const was = { leg: this.leg, onward: this.onward };
+    this.leg = destination; this.onward = onward;
+    try { return await take(); } finally { this.leg = was.leg; this.onward = was.onward; }
   }
   bound(at: At, action: Operator, context: ExecutionContext) {
     const carried = Crossing.carried(at, action);

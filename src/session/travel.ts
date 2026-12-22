@@ -105,12 +105,8 @@ export class Travel {
     }
     const before = this.condition(t.campaign);
     // The leg is the journey's: it may cross into the next hex, as no command of the page's may (Campaign.bounded).
-    const taken = await t.campaign.crossing.travelling(leg.to, () => t.perform(choice.choice.id, choice.choice.name,
-      choice.action.id, leg.to));
-    // A leg after the first is the journey's, not a command of the player's: marked by a symbol, never written or sent,
-    // on the journey's copy of the event, the record's own being final (LedUnchosen.leg reads it; no import between the
-    // folders' cycle).
-    const event = done.legs.length ? { ...taken, [Symbol.for('kyrie.journey-leg')]: true } : taken;
+    const event = await t.campaign.crossing.travelling(leg.to, () => t.perform(choice.choice.id, choice.choice.name,
+      choice.action.id, leg.to), done.legs.length > 0);
     const made: Journeyed['legs'][number] = { command: choice.choice.id, said: choice.choice.name, event,
       ...this.brought(t.campaign, event, leg.to) };
     done.legs.push(made);
