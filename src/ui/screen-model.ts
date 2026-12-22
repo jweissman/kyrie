@@ -35,7 +35,7 @@ import type { Act, ItemRow, MemberRow, Screen, TargetRow } from '../presentation
 import { ScreenKnowledge } from './screen-knowledge';
 import { ScreenPrices } from './screen-prices';
 import { TopicGrounds } from './topic-grounds';
-import { WaresStacked } from './wares-stacked';
+import { WaresStacked } from './wares-stacked'; import { InstalledBy } from '../installed-by';
 import { ChoiceWording } from '../presentation/choice-wording';
 
 // Builds the renderer-independent game screen from the authoritative campaign. Pure: same campaign, same screen.
@@ -216,7 +216,7 @@ export class ScreenModel {
       if (def?.anchor === 'near' && present.has(place)) { says.set(place, [...says.get(place) ?? [], text]); continue; }
       // Only what describes the place itself runs on; a thing or person seen from here keeps its own paragraph.
       const own = def && (!def.anchor || def.anchor === 'at') && def.place === here;
-      const by = own && o.id.includes('__') ? o.id.split('__')[0]! : '', from = teller.get(by) ?? by;
+      const by = (own && InstalledBy.of(def)) || '', from = teller.get(by) ?? by;
       const prior = paragraphs.at(-1), isFresh = fresh.includes(text);
       if (prior && from && prior.from === from && !prior.fresh && !isFresh) { prior.text = `${prior.text} ${text}`; }
       else { paragraphs.push({ text, from, fresh: isFresh }); }

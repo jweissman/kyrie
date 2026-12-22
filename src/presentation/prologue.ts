@@ -3,6 +3,7 @@ import { ContestedOpening } from '../campaign/contested-opening';
 import type { Act, Screen } from './screen-types';
 import { FictionalTime } from '../campaign/fictional-time';
 import { Typography } from './typography';
+import { InstalledBy } from '../installed-by';
 
 // What an opening told before the first place, by id: the place's telling then leaves it out (see Narrator.leaf).
 export interface Opening { apart: ReadonlySet<string> }
@@ -76,8 +77,8 @@ export class Prologue {
     const seen = new Map(screen.observed.map(o => [o.id, o.text]));
     // Why: the first of the origin's features where it begins, but the arrival (one over the hills may see the town's
     // trouble after it, which is the place's, happening as the company comes in) and the meeting on the road.
-    const why = (campaign.module.observations ?? []).find(o => o.id.startsWith('origin__') && o.id !== this.arrival
-      && o.id !== this.meetingId && o.aspect === 'feature' && o.anchor !== 'near' && seen.has(o.id));
+    const why = (campaign.module.observations ?? []).find(o => InstalledBy.of(o) === InstalledBy.origin
+      && o.id !== this.arrival && o.id !== this.meetingId && o.aspect === 'feature' && o.anchor !== 'near' && seen.has(o.id));
     if (!why) { return undefined; }
     const way = seen.get(this.arrival), beats = [seen.get(why.id)!, ...way ? [way] : []]
       .map(t => this.said(t));

@@ -35,14 +35,14 @@ export class Atmospheres {
   // The sky's words as the world has them (weather.json's climateWeather), by what is drawn of them.
   static readonly kinds: Record<string, Weather> = { rainy: 'rain', stormy: 'storm', foggy: 'fog', smoky: 'fog',
     snowy: 'snow', ashfall: 'snow' };
-  static readonly windy = /windy|stormy/;
+  static readonly windy: ReadonlySet<string> = new Set(['windy', 'stormy']);
   // The region's terrain is the projection's own (the region's chart, Screen.region), never read from the world here
   // (the knowledge boundary's one door).
   // indoor: whether the scene is shown from within (Scenery.indoor, the painting's judgement), which the engine gives.
   static of(screen: Pick<Screen, 'weather' | 'dark' | 'place' | 'path' | 'expedition' | 'region'>, indoor?: boolean): Atmosphere {
     const terrain = screen.region?.terrain, sky = Atmospheres.sky(screen, indoor), said = screen.weather ?? '';
     const weather = sky === 'under' ? 'clear' : Atmospheres.kinds[said] ?? 'clear';
-    const wind = sky !== 'under' && Atmospheres.windy.test(said);
+    const wind = sky !== 'under' && Atmospheres.windy.has(said);
     const hour = screen.expedition?.daylight ?? 'day';
     const light: Light = screen.dark ? 'pitch' : hour === 'night' ? 'night' : hour === 'evening' ? 'dusk' : 'day';
     const words = [...weather !== 'clear' ? [said === 'ashfall' ? 'ash' : said === 'smoky' ? 'smoke' : weather]

@@ -12,7 +12,7 @@ export class BandNames {
     const party = new Set(campaign.readout.partyIds);
     const actors = (campaign as Partial<CampaignView>).tickState?.definition.actors ?? [];
     // Each creature's band, the first that has it among its members; each band's name, by the entities' index.
-    const bands = new Map<string, { id: string; members: string[] }>();
+    const bands = new Map<string, { id: string; members: string[]; called?: string }>();
     const entities = EntityIndex.of(campaign.module.entities);
     for (const a of actors) { for (const id of a.members) { if (!bands.has(id)) { bands.set(id, a); } } }
     // Each creature by its id, and each band's kind, once (every creature had searched every other: a waited hour's
@@ -29,7 +29,7 @@ export class BandNames {
       if (!kinds.has(band.id)) { kinds.set(band.id, this.kind(campaign.catalog, creatures, band.members)); }
       // A band of persons by the role it was numbered by ("Footpad 2": the footpad, never the human), else by its kind.
       const person = Content.playableRaces.includes(c.raceId ?? '');
-      const numbered = person ? /^(.+?) \d+$/.exec(c.name ?? '')?.[1]?.toLowerCase() : undefined;
+      const numbered = person ? band.called : undefined;
       // Numbered by its people where its role named the whole band ("cask-haulers"): one of them, by the band's name.
       const race = Content.race(campaign.catalog, c.raceId ?? '')?.name.toLowerCase();
       const role = numbered && numbered === race ? this.one(label) ?? numbered : numbered;

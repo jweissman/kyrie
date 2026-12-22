@@ -98,7 +98,7 @@ and travel: (MapRows: Doable's rows carry their command as does), and the bark's
 
 | class | reads |
 |---|---|
-| semantic | 39 |
+| semantic | 21 |
 | formatting | 52 |
 | diagnostics | 17 |
 | catalog | 7 |
@@ -113,47 +113,31 @@ whether words name someone, by a name found in them (Acquainted, GroundRules, Te
 - src/presentation/ground-rules.ts:157: `const k = first.length > 2 ? this.view(at).knowledge.find(x => named.test(x.text)) : undefined;`
 - src/narrative/telling.ts:215: `return !!name && (said.includes(name) || (/^[A-Z]\w{2,}$/.test(first) && new RegExp('\\b${first}\\b').test(sai`
 
-### semantic: kind-by-name (29)
+### semantic: kind-by-name (15)
 
-a kind read from a name or an id's naming convention (an installed relation's <module>__, origin__, standing__, __opens, __shut, _traveller, a numbered band member, a tract's id, an epithet after a comma, inn and shrine, a spell of light, a level that rises): wants the kind declared where it is made
+a kind read from a name or an id's naming convention (an installed relation's <module>__, __shut, a tract's id, an epithet after a comma, inn and shrine, a level that rises): wants the kind declared where it is made
 
-- src/presentation/atmosphere.ts:45: `const wind = sky !== 'under' && Atmospheres.windy.test(said);`
 - src/presentation/charge.ts:36: `const first = (screen.aims ?? []).filter(a => a.id.includes('__')).map(a => a.id.split('__')[0]!)`
 - src/presentation/charge.ts:46: `|| !(screen.observed.some(o => o.id.startsWith('${Charge.origin}__')) || opening);`
 - src/presentation/known-country.ts:129: `if (!names) { names = relations.filter(r => r.name.endsWith('__${end}')).map(r => r.name); had.by.set(end, nam`
 - src/presentation/map-rows.ts:39: `return !!tracts && screen.place.id.startsWith(tracts) && /^\d+$/.test(screen.place.id.slice(tracts.length));`
 - src/presentation/moods.ts:35: `if (/inn\b|tavern|taproom|alehouse/.test(words)) { return people.some(p => p.kind === 'person') ? 'inn' : 'hea`
 - src/presentation/moods.ts:36: `if (/shrine|temple|chapel|church|sanctuary/.test(words)) { return 'shrine'; }`
-- src/presentation/narrator.ts:200: `&& !(/__shut$/.test(o.id) && seenBefore.has(o.id)) && !altered.includes(o)), opening);`
-- src/presentation/narrator.ts:300: `const from = runs && line.id.includes('__') ? line.id.split('__')[0]! : '';`
-- src/presentation/player-view.ts:328: `private static own(id: string): number { return /^origin__/.test(id) ? 0 : 1; }`
-- src/presentation/prologue.ts:79: `const why = (campaign.module.observations ?? []).find(o => o.id.startsWith('origin__') && o.id !== this.arriva`
-- src/presentation/prologue.ts:115: `if (a.command && !a.disabled && a.does?.startsWith(own) && !into.some(c => c.command === a.command)) {`
+- src/presentation/prologue.ts:116: `if (a.command && !a.disabled && a.does?.startsWith(own) && !into.some(c => c.command === a.command)) {`
+- src/presentation/shut-ways.ts:11: `static once(id: string, o: Observation | undefined): boolean { return this.why(o) || /__shut$/.test(id); }`
 - src/presentation/site-scale.ts:43: `if (e.space!.kind === 'level') { size.levels++; size.up ||= this.rising.test(e.name); }`
-- src/presentation/spell-kinds.ts:25: `if (/^(dancing )?lights?$/i.test(spell.name)) { return 'light'; }`
-- src/presentation/stakes.ts:54: `static own(o: Objective): boolean { return /^origin__/.test(o.id) || Stakes.kin(o.when); }`
-- src/presentation/undertakings.ts:59: `static background(o: Objective): boolean { return Stakes.own(o) || /^standing__/.test(o.id); }`
-- src/presentation/undertakings.ts:68: `const is = [...m.objectives ?? [], ...m.observations ?? [], ...m.entities].some(x => /^origin__/.test(x.id));`
-- src/narrative/band-names.ts:32: `const numbered = person ? /^(.+?) \d+$/.exec(c.name ?? '')?.[1]?.toLowerCase() : undefined;`
 - src/ui/scene-kinds.ts:58: `const mark = screen.region?.land?.marks.find(m => site.id.startsWith('${m.id}_'));`
-- src/ui/screen-model.ts:219: `const by = own && o.id.includes('__') ? o.id.split('__')[0]! : '', from = teller.get(by) ?? by;`
 - src/ui/screen-model.ts:321: `&& !p.name.includes(', ') ? '${Content.race(catalog, member.raceId)?.name ?? member.raceId}' : undefined);`
 - src/campaign/aftermath.ts:24: `const kept = world.module.relations.filter(r => (r.name === 'felled' || r.name.endsWith('__felled'))`
-- src/campaign/arriving-beside.ts:14: `return (module.rules ?? []).filter(r => r.id.endsWith('_arrives_from_nowhere')).flatMap(r => {`
-- src/campaign/begun-rules.ts:11: `return !rule.say && !rule.effects.some(c => c.kind === 'assert' && /(^|__)companyCameHere$/.test(c.call.name))`
-- src/campaign/provocation.ts:48: `return (world.module.observations ?? []).some(o => o.place === here && o.id.startsWith('${band}_heard_')`
 - src/process/process-records.ts:18: `: r.name.startsWith(own) || r.participants.some(p => p.id.startsWith(own)))));`
 - src/process/process-standing.ts:20: `&& e.call.name.includes('__')) && this.stands(r, actor));`
 - src/process/processes.ts:25: `return (campaign.module.objectives ?? []).filter(o => (!own || o.id.startsWith('${own}__'))`
-- src/process/way-bars.ts:53: `for (const r of (module.rules ?? []).filter(x => x.id.endsWith(end))) {`
 
-### semantic: row-by-label (3)
+### semantic: row-by-label (1)
 
 SceneModel decides whether to keep the addressee in a short label by matching the words of the choice.
 
 - src/presentation/scene.ts:117: `const asked = whom.test(c.label) ? c.label`
-- src/session/journey.ts:388: `hour = /^Wait an hour/.test(c.label) ? c : undefined;`
-- src/session/play-transcript.ts:44: `const said = told.join(' '), echo = c.named || c.said.includes(' › ') ? f.attempt : c.said;`
 
 ### semantic: speech-by-words (1)
 
@@ -161,18 +145,11 @@ quotation marks in mixed prose still decide the delivery of a response (OR-5203)
 
 - src/presentation/spoken.ts:62: `if (!actor || !form || (form === 'prose' && !SpeechTurns.spans(Typography.curl(text)).some(s => s.quoted))) {`
 
-### semantic: said-by-words (2)
+### semantic: said-by-words (1)
 
 a line told or left out by the words of another, or by its own: wants what the line is of carried with it (OR-5203)
 
 - src/campaign/engagement.ts:136: `const before = (first.perceptions ?? []).filter(p => p.kind === 'event' && !first.response?.includes(p.text)`
-- src/session/play-transcript.ts:35: `.filter(l => !/^[^:]+: set down /.test(l.text)),`
-
-### semantic: act-by-spelling (1)
-
-an act's kind read from its command: wants its schema (does)
-
-- src/session/travel.ts:200: `return PlayerFrame.only(campaign, this.fights).filter(c => /^attack\(/.test(c.choice.id))`
 
 ### formatting: shaping (36)
 
@@ -427,6 +404,31 @@ scripts/engine-word-families.ts:
 - **kyr-syntax** (protocol): a variable's `?`, a template's brace, a module's head in its source.
 - **typed-in** (protocol): a form checked on the way in: a save's name, a number in a catalog.
 - **script-steps** (diagnostics): Journey matching a script's step with the row it names.
+
+Then 39 to 21 the same day, each read replaced by what the thing is made of, its spec
+test/small/reworded (words, names or ids changed, the game the same):
+
+- **Whose a line or an aim is**: `installation`, written on each as it is installed
+  (ModuleNamespace, read by src/installed-by.ts), as an act's identity is; seven reads of an id's
+  front (`origin__`, `standing__`, the part before `__`).
+- **What a rule or a line is of**: a way's opening by `unopened` taken away (WayBars.opened), a coming by
+  asking that one stands nowhere, a band heard by a sound or a sign told while it is where it is
+  (Conjuncts), the company's latch by a mark set where it is composed.
+- **Carried from the maker**: a waited hour and an attack by the act; a band's one by the role it
+  was numbered by (Cast.called); a spell and a windy sky by exact id.
+- **Dead**: two filters of the Story's lines that nothing reached.
+
+One was wrong as it stood: a way's second reason for being shut was told again on every coming. The
+new rules were compared with the old over 62 campaigns and two generated worlds (17,956 aims and
+lines, 1,527 pages, 956 members of bands). Two first drafts changed play there and no spec had said
+so: a band known only by a sign was no longer heard, and a thing in a state named `shut` was told
+again. The first was mended; the second read is kept, for ShutWays to drop once told by blocksWhen.
+
+The 21 left are in the list above. Eight ask who installed a relation, a place or an act (ProcessStanding,
+Charge, KnownCountry, MapRows, Prologue, the processes' two); the rest want a fact the authors do
+not yet declare: what a place is (Moods, SiteScale), whom an aim, a fact or a line names
+(Acquainted, GroundRules, Telling), a name's epithet, the ground a site stands on, a fight's
+`felled`.
 
 The census finds what its patterns catch, and no more. A test of a variable with another name, as
 `/sing/.test(along)` in Moods, is a read of words it does not count.

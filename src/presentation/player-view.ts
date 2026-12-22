@@ -8,7 +8,7 @@ import { Crossing } from '../campaign/crossing';
 import { ContestedOpening } from '../campaign/contested-opening';
 import { OwnWords } from './own-words';
 import { Spatial, type Call, type Entity, type MovementMode, ModuleWriter, World, ObservationText, EntityIndex,
-  KyrObservations, WorldReads, Delta } from 'kyr-lang';
+  KyrObservations, WorldReads, Delta, type Objective } from 'kyr-lang';
 import type { Creature } from '../creature';
 import type { CampaignView } from '../campaign-view';
 import type { Operator } from '../campaign/planner';
@@ -27,6 +27,7 @@ import { PlayerFrame, type FrameRows } from './player-frame';
 import { PlayerRevision, type SessionHolder } from './player-revision';
 import { Presence } from './presence';
 import { PerceivedParts } from './perceived-parts';
+import { InstalledBy } from '../installed-by';
 
 export interface SpatialScene {
   ancestry: { id: string; name: string; kind: string }[];
@@ -300,8 +301,8 @@ export class PlayerView {
       choices: publicChoices.map(c => c.choice), followed: aiming ? Undertakings.followed(campaign)?.id : undefined,
       // The aims held by the one test every client counts by (Undertakings.held), each in its words.
       ...(campaign.module.objectives?.length ? { objectives: aiming ? Undertakings.held(campaign)
-        .map(o => ({ id: o.id, text: AimWords.render(world, o) }))
-        .toSorted((a, b) => PlayerView.own(a.id) - PlayerView.own(b.id)) : [] } : {}),
+        .toSorted((a, b) => PlayerView.own(a) - PlayerView.own(b))
+        .map(o => ({ id: o.id, text: AimWords.render(world, o) })) : [] } : {}),
       map: CompanyMap.of(campaign, actor, publicChoices.filter(c => c.choice.category === 'travel').map(c => c.action)) };
   }
   // What the company holds and is, by the world's measures and facts of it, each said by the names it labels by. Not
@@ -325,7 +326,7 @@ export class PlayerView {
   }
   // Your own errand before what the country holds (the page's aim had wandered to whatever was heard of last: the lone
   // tower, then the cisterns, while the brothers' errand was under way: play 7).
-  private static own(id: string): number { return /^origin__/.test(id) ? 0 : 1; }
+  private static own(o: Objective): number { return InstalledBy.of(o) === InstalledBy.origin ? 0 : 1; }
   // The company as the page shows it: each member's standing, spells, conditions, abilities and qualities.
   private static members(campaign: CampaignView, creatures: readonly Creature[]): PlayerSnapshot['party'] {
     return campaign.fighters.map(f => ({ id: f.id, name: f.name, raceId: f.raceId, classId: f.classId, level: f.level,

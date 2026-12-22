@@ -5,7 +5,7 @@ import { Spatial, Discovery, type DiscoveryBinding, type DiscoveryDefinition, Wo
 import { Traits } from '../ports/traits';
 import { RuntimeCapabilities } from './runtime-capabilities';
 import { ItemCatalog } from '../item-catalog';
-import { FieldUse } from './field-use';
+import { FieldUse } from './field-use'; import type { PresenceRule } from './begun-rules';
 import { Exposure } from './exposure';
 import { Content, type CreatureGenerationContext } from '../content';
 import { Expressions } from '../rules/expressions';
@@ -138,8 +138,11 @@ export class ModuleAssembly {
       catalog, p, manifest.casting?.[p.id] as Record<string, unknown> | undefined, conflicts,
     ));
     const company = Cast.company(module);
-    const actors = people.map((p, i) => ({ id: p.id, members: groups[i]!.map(m => m.id),
-      horizon: p.horizon ?? 4, actions: p.actions, goals: [] }));
+    const actors = people.map((p, i) => {
+      const called = Cast.called(catalog, p, manifest.casting?.[p.id] as Record<string, unknown> | undefined);
+      return { id: p.id, members: groups[i]!.map(m => m.id), ...called ? { called } : {},
+        horizon: p.horizon ?? 4, actions: p.actions, goals: [] };
+    });
     // Each person's place among the entities, found once (OR-5320).
     const places = new Map<string, number>();
     module.entities.forEach((e, i) => { if (!places.has(e.id)) { places.set(e.id, i); } });
@@ -294,8 +297,9 @@ export class ModuleAssembly {
     module.initial.push(...places.map(p => ({ kind: 'assert' as const, call: call('placeHere', p) })));
     const among: Predicate = { kind: 'and', left: call('company', '?c'),
       right: { kind: 'and', left: call('at', '?c', '?p'), right: call('placeHere', '?p') } };
-    module.rules!.unshift({ id: 'company_came_here', when: { kind: 'and', left: { kind: 'not', value: came }, right: among },
-      effects: [{ kind: 'assert', call: came }] });
+    const latch: PresenceRule = { id: 'company_came_here', presence: true,
+      when: { kind: 'and', left: { kind: 'not', value: came }, right: among }, effects: [{ kind: 'assert', call: came }] };
+    module.rules!.unshift(latch);
     // Each a rule of the composed module's own: the rule read is the compiled module's, kept and shared with every
     // load of it, and guarded where it lay, a second load (the browser's beside the files', test/play-session) had
     // guarded it again (companyCameHere twice).

@@ -12,6 +12,7 @@ import { CompanyRecall } from './company-recall';
 import { ContestedOpening } from '../campaign/contested-opening';
 import { ContestedLead } from './contested-lead';
 import { Processes, type ProcessWaits } from '../process';
+import { InstalledBy } from '../installed-by';
 
 // The aim the player follows (the owner's "a clearer currently selected quest"; Mission 19, journal and intentions):
 // one of the aims the company holds, by its id, kept with the game in its save, and the one every page's "your aim"
@@ -56,18 +57,10 @@ export class Undertakings {
   }
   // The errand the life itself sets, in the background of whatever it takes on: its origin's or its kin's (Stakes.own),
   // or its standing's (Earn your living: data/standing).
-  static background(o: Objective): boolean { return Stakes.own(o) || /^standing__/.test(o.id); }
-  // Whether the company came into the country by an origin, a life chosen at the start (its parts are origin__'s).
-  // Kept by the module it was read of: asked for each aim several times a turn, it had scanned the whole module each
-  // time (an eighth of a golden-walk turn, the performance map's profile of 24 November), and a module is not changed
-  // only by what play adds (an item found, a recipe), never an origin's part, which are there from the install.
-  private static readonly origins = new WeakMap<object, boolean>();
+  static background(o: Objective): boolean { return Stakes.own(o) || InstalledBy.of(o) === InstalledBy.standing; }
+  // Whether the company came into the country by an origin, a life chosen at the start: an installation of its own.
   private static originated(campaign: CampaignView): boolean {
-    const m = campaign.module, known = this.origins.get(m);
-    if (known !== undefined) { return known; }
-    const is = [...m.objectives ?? [], ...m.observations ?? [], ...m.entities].some(x => /^origin__/.test(x.id));
-    this.origins.set(m, is);
-    return is;
+    return campaign.installations.some(i => i.id === InstalledBy.origin);
   }
   // Whether the player chose it (in the notes), not the game for them.
   static chosen(campaign: CampaignView): boolean {

@@ -1,6 +1,7 @@
 import type { CampaignView } from '../campaign-view';
 import { type Objective, type Predicate, EntityIndex, Spatial } from 'kyr-lang';
 import { Processes } from '../process';
+import { InstalledBy } from '../installed-by';
 
 // Whom and what the company has a stake in, met first wherever they are: its own family, and whoever and wherever an
 // aim it holds now turns on, as the aim's condition or its words name them (Garret held in the vault; the bridge the
@@ -51,7 +52,7 @@ export class Stakes {
   // origin's errand is the drover's going-on, asked of the drover's wife as the company's mother), or while someone
   // is waiting on the company (expects(mother, party): the herb-wife's feverwort, carried to the fever's mother, had
   // been one aim among the town's, and the page had led to the rats).
-  static own(o: Objective): boolean { return /^origin__/.test(o.id) || Stakes.kin(o.when); }
+  static own(o: Objective): boolean { return InstalledBy.of(o) === InstalledBy.origin || Stakes.kin(o.when); }
   private static kin(p: Predicate): boolean {
     switch (p.kind) {
       case 'call': return p.name === 'kin' || p.name === 'kinship' || (p.name === 'expects' && p.args[1] === 'party');

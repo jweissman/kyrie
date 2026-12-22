@@ -1,20 +1,23 @@
 import type { Module, Predicate, World } from 'kyr-lang';
+import { Conjuncts } from './conjuncts';
 
 // Those not yet there who would come to stand beside a band were the company to come to it (a Person's `Arrives at …
 // when …`, beside the band: the oubliette's rider, woken by the bell while its rope is uncut): by their coming's own
 // condition, the company's being there aside, as the world stands now. A fight reckoned ahead is reckoned with them,
 // so that a knot left untied reads in the forecast (OR-7763: the yard had been reckoned with Morrow alone, the rider
-// the bell would bring left out, and the forecast read kinder than the fight).
+// the bell would bring left out, and the forecast read kinder than the fight). A coming is known by what its rule does:
+// it puts one in a place who, it asks, stands nowhere (OR-9547: never by the rule's name).
 export class ArrivingBeside {
   static of(campaign: { module: Module; world: World }, group: string): string[] {
     const { module, world } = campaign, place = world.one('at', group);
     if (!place || !world.relates('beside')) { return []; }
     const beside = new Set(world.related('beside').flatMap(r => r.args[0] === group ? [r.args[1]!]
       : r.args[1] === group ? [r.args[0]!] : []));
-    return (module.rules ?? []).filter(r => r.id.endsWith('_arrives_from_nowhere')).flatMap(r => {
+    return (module.rules ?? []).flatMap(r => {
       const to = r.effects.find(e => e.kind === 'assert' && e.call.name === 'at')?.call.args;
       const who = to?.[0];
-      if (!who || to[1] !== place || !beside.has(who) || world.one('at', who)) { return []; }
+      if (!who || to[1] !== place || !beside.has(who) || !Conjuncts.nowhere(r.when, who, place)
+        || world.one('at', who)) { return []; }
       return world.test(this.there(r.when, who, place)) ? [who] : [];
     });
   }

@@ -7,6 +7,8 @@ export interface CampaignGoal {
 }
 export interface CampaignActor {
   id: string; members: string[]; player?: boolean; allActions?: boolean;
+  // What each member is numbered by ("Footpad 2": footpad), where the band's are (Cast.called).
+  called?: string;
   actions: string[]; horizon: number; goals: CampaignGoal[];
 }
 export interface InstalledModule {

@@ -26,7 +26,7 @@ import { ToldOnce } from './told-once'; import { Toasts, type Toast } from './to
 import { Glance } from './glance'; import { PlayerRevision } from './player-revision'; import { Grounds } from './grounds'; import { CompanySenses } from './company-senses'; import { Instruments } from './instruments'; import { Introduced } from './introduced';
 import { SceneBudget } from './scene-budget'; import { Voice } from '../narrative/voice';
 import { GlanceLines } from './glance-lines';
-import { TaughtSigns } from './taught-signs'; import { Charge } from './charge';
+import { TaughtSigns } from './taught-signs'; import { Charge } from './charge'; import { ShutWays } from './shut-ways'; import { InstalledBy } from '../installed-by';
 import type { Glance as GlanceView } from './glance-types'; import type { Asked } from './travel-question';
 
 // One line of what came of a command: someone's words, the telling of what happened, an event that broke in, a
@@ -197,7 +197,7 @@ export class Narrator {
     const altered = told?.moved ? screen.observed.filter(o => this.altered(this.def(defs, o.id), told.event)) : [];
     const kept = this.unsaid(screen.observed.filter(o => this.tells(this.def(defs, o.id), { shelter, known,
       arrived: under, turned, here: screen.place.id, seen: seenBefore.has(o.id) })
-      && !(/__shut$/.test(o.id) && seenBefore.has(o.id)) && !altered.includes(o)), opening);
+      && !(seenBefore.has(o.id) && ShutWays.once(o.id, this.def(defs, o.id))) && !altered.includes(o)), opening);
     const exchange = told && this.exchange(campaign, told, screen.place.id);
     // What the last command did to the place (a trap sprung, a wonder gone quiet) is told as what happened, not again
     // in the place's telling under it. What looking closely, prodding or listening found is the answer to it, and told
@@ -297,7 +297,7 @@ export class Narrator {
       const def = Narrator.def(defs, line.id), text = FictionalTime.prose(line.text);
       const runs = !certain.has(line.id)
         && (!def?.aspect || def.aspect === 'fixture' || def.aspect === 'weather' || def.aspect === 'ambience');
-      const from = runs && line.id.includes('__') ? line.id.split('__')[0]! : '';
+      const from = (runs && InstalledBy.of(def)) || '';
       const prior = out.at(-1);
       const part = { text, ...def?.teaches ? { teaches: def.teaches } : {},
         ...def?.aspect ? { aspect: def.aspect } : {} };

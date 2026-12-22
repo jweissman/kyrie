@@ -12,12 +12,12 @@ import { Played } from './support/played';
 // each time the company came into the Close).
 class Shut {
   static readonly words = 'The gaol door is shut. Visitors between ten and four.';
-  static async start() {
+  static async start(first = '') {
     const kyr = `Module p "Shut" { Place field "Field" is wilderness.
         Place yard "the yard" is room within field at 0, 0. Place close "the Close" is room within field at 1, 0.
         Place gaol "the gaol" is room within field at 2, 0.
         Passage gate "the Close gate" is door between yard and close.
-        Passage gaol_door "the gaol door" is door between close and gaol opening when false ${JSON.stringify(Shut.words)}.
+        Passage gaol_door "the gaol door" is door between close and gaol ${first}opening when false ${JSON.stringify(Shut.words)}.
         Company party "You" of 1 at yard. }`;
     return Tiny.start(kyr, { seed: 'st', horizon: [] }).then(t => t.session);
   }
@@ -37,5 +37,12 @@ describe('a way shut', () => {
     await Shut.through(s, 'p__yard');
     expect((await Shut.through(s, 'p__close')).join(' ')).not.toContain(Shut.words);
     expect(JSON.stringify(ScreenModel.build(s.campaign).exits)).toContain('Visitors between ten and four');
+  }, 60000);
+  // Any reason of several: the second, whose line's id is numbered, had been told again on every coming.
+  it('says a second reason once too', async () => {
+    const s = await Shut.start('opening when true "The porter is away. " ');
+    expect((await Shut.through(s, 'p__close')).join(' ')).toContain(Shut.words);
+    await Shut.through(s, 'p__yard');
+    expect((await Shut.through(s, 'p__close')).join(' ')).not.toContain(Shut.words);
   }, 60000);
 });

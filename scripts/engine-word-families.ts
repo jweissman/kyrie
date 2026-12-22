@@ -9,9 +9,8 @@ export interface Family { class: WordReadClass; why: string }
 export class EngineWordFamilies {
   static readonly families: Record<string, Family> = {
     'kind-by-name': { class: 'semantic', why: 'a kind read from a name or an id\'s naming convention (an installed '
-      + 'relation\'s <module>__, origin__, standing__, __opens, __shut, '
-      + '_traveller, a numbered band member, a tract\'s id, an epithet after a comma, inn '
-      + 'and shrine, a spell of light, a level that rises): wants the kind declared where it is made' },
+      + 'relation\'s <module>__, __shut, a tract\'s id, '
+      + 'an epithet after a comma, inn and shrine, a level that rises): wants the kind declared where it is made' },
     'speech-by-words': { class: 'semantic', why: 'quotation marks in mixed prose still decide '
       + 'the delivery of a response (OR-5203)' },
     'row-by-label': { class: 'semantic', why: 'SceneModel decides whether to keep the addressee in a short '
@@ -60,7 +59,6 @@ export class EngineWordFamilies {
     ['src/presentation/aim-demand.ts', /travel:/, 'requests'],
     ['src/presentation/aim-said.ts', /exec\(title\)/, 'shaping'],
     ['src/presentation/aim-words.ts', /indexOf\(`\{\$\{id\}\}`\)|o\.text\.slice/, 'shaping'],
-    ['src/presentation/atmosphere.ts', /windy\.test/, 'kind-by-name'],
     ['src/presentation/charge.ts', /includes\('__'\)|Charge\.origin/, 'kind-by-name'],
     ['src/presentation/charge.ts', /follow:/, 'requests'],
     ['src/presentation/choice-ids.ts', /this\.fold/, 'requests'],
@@ -96,7 +94,7 @@ export class EngineWordFamilies {
     ['src/presentation/marks.ts', /startsWith\(`\$\{e\.id\}\/`\)/, 'row-ids'],
     ['src/presentation/mechanics-text.ts', /'s\\s|\[aeiou\]/, 'articles'],
     ['src/presentation/moods.ts', /inn\\b|shrine/, 'kind-by-name'],
-    ['src/presentation/narrator.ts', /__shut|includes\('__'\)/, 'kind-by-name'],
+    ['src/presentation/shut-ways.ts', /__shut/, 'kind-by-name'],
     ['src/presentation/offer.ts', /travel:|follow:/, 'requests'],
     ['src/presentation/out-of.ts', / out of /, 'shaping'],
     ['src/presentation/outcome.ts', /ModuleWriter\.call/, 'world-query'],
@@ -105,10 +103,9 @@ export class EngineWordFamilies {
     ['src/presentation/player-view.ts', /ModuleWriter\.call/, 'world-query'],
     ['src/presentation/player-view.ts', /\\\{\[\^\}\]\*\\\(/, 'shaping'],
     ['src/presentation/player-view.ts', /PlayerView\.slot\.test/, 'word-review'],
-    ['src/presentation/player-view.ts', /origin__/, 'kind-by-name'],
     ['src/presentation/player-view.ts', /\[a-z0-9_\]\+\$/, 'shaping'],
     ['src/presentation/presence.ts', /this\.test\(world|ModuleWriter\.call/, 'world-query'],
-    ['src/presentation/prologue.ts', /origin__|startsWith\(own\)/, 'kind-by-name'],
+    ['src/presentation/prologue.ts', /startsWith\(own\)/, 'kind-by-name'],
     ['src/presentation/prologue.ts', /endsWith\(this\.mark\)/, 'row-ids'],
     ['src/presentation/prose-lint.ts', /re\.exec\(text\)/, 'word-review'],
     ['src/presentation/spoken.ts', /SpeechTurns\.spans/, 'speech-by-words'],
@@ -116,15 +113,11 @@ export class EngineWordFamilies {
     ['src/presentation/scene.ts', /whom\.test\(c\.label\)/, 'row-by-label'],
     ['src/presentation/site-scale.ts', /rising\.test/, 'kind-by-name'],
     ['src/presentation/speech-turns.ts', /\[\\s\(\[\{—–\]/, 'shaping'],
-    ['src/presentation/spell-kinds.ts', /lights\?/, 'kind-by-name'],
-    ['src/presentation/stakes.ts', /origin__/, 'kind-by-name'],
     ['src/presentation/tending.ts', /includes\(': '\)|\\bthem\\b/, 'shaping'],
     ['src/presentation/tending.ts', /\(The\|A\|An\|Some\)/, 'articles'],
-    ['src/presentation/undertakings.ts', /__`\)|standing__|origin__/, 'kind-by-name'],
     ['src/presentation/worded.ts', /\\p\{L\}/, 'word-review'],
     ['src/presentation/words.ts', /\.(exec|test)\((label|said)\)/, 'shaping'],
     ['src/narrative/band-names.ts', /\(the\|a\|an\)/, 'articles'],
-    ['src/narrative/band-names.ts', /\\d\+\$/, 'kind-by-name'],
     ['src/narrative/telling.ts', /said\.includes\(name\)/, 'name-in-words'],
     ['src/narrative/voice-context.ts', /ModuleWriter\.call/, 'world-query'],
     ['src/narrative/voice-coverage.ts', /startsWith\(`\$\{kind\}\.`\)/, 'catalog-words'],
@@ -153,15 +146,13 @@ export class EngineWordFamilies {
     ['src/ui/scene-kinds.ts', /startsWith\(`\$\{m\.id\}_`\)/, 'kind-by-name'],
     ['src/ui/scene-kinds.ts', /k\.words\.includes/, 'catalog-words'],
     ['src/ui/scenery.ts', /words\.indexOf/, 'catalog-words'],
-    ['src/ui/screen-model.ts', /includes\('__'\)|includes\(', '\)/, 'kind-by-name'],
+    ['src/ui/screen-model.ts', /includes\(', '\)/, 'kind-by-name'],
     ['src/campaign/aftermath.ts', /__felled/, 'kind-by-name'],
     ['src/campaign/anchoring.ts', /ModuleWriter\.call|KeptPredicates/, 'world-query'],
-    ['src/campaign/arriving-beside.ts', /_arrives_from_nowhere/, 'kind-by-name'],
     ['src/campaign/arriving-beside.ts', /this\.there/, 'world-query'],
-    ['src/campaign/begun-rules.ts', /companyCameHere/, 'kind-by-name'],
     ['src/campaign/campaign-tick.ts', /ModuleWriter\.call/, 'world-query'],
     ['src/campaign/campaign-tick.ts', /startsWith\('\?'\)/, 'kyr-syntax'],
-    ['src/campaign/cast.ts', /Cast\.ordinals/, 'shaping'],
+    ['src/campaign/cast.ts', /p\.name/, 'shaping'],
     ['src/campaign/clock-shift.ts', /startsWith\(prefix\)|includes\('__'\)/, 'namespace'],
     ['src/campaign/company-choices.ts', /context\.name/, 'typed-in'],
     ['src/campaign/company-first.ts', /startsWith\(this\.scope\)/, 'namespace'],
@@ -174,7 +165,6 @@ export class EngineWordFamilies {
     ['src/campaign/parse-store.ts', /ts\|ohm\|json/, 'typed-in'],
     ['src/campaign/pending-placements.ts', /startsWith\(p\)|includes\('__'\)/, 'namespace'],
     ['src/campaign/progression.ts', /\$\{m\.id\}__/, 'namespace'],
-    ['src/campaign/provocation.ts', /_heard_/, 'kind-by-name'],
     ['src/campaign/provocation.ts', /kind: 'call'/, 'world-query'],
     ['src/campaign/schema-families.ts', /world\.test\(a, /, 'world-query'],
     ['src/campaign/single-module.ts', /Module\\s/, 'kyr-syntax'],
@@ -193,7 +183,6 @@ export class EngineWordFamilies {
     ['src/process/process-standing.ts', /includes\('__'\)/, 'kind-by-name'],
     ['src/process/process-steps.ts', /ModuleWriter\.call/, 'world-query'],
     ['src/process/processes.ts', /__`\)/, 'kind-by-name'],
-    ['src/process/way-bars.ts', /endsWith\(end\)/, 'kind-by-name'],
     ['src/process/ways.ts', /siuo/, 'agreement'],
   ];
   static named(file: string, line: string): { family: string; class: WordReadClass } | undefined {

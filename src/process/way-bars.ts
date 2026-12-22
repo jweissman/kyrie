@@ -1,4 +1,4 @@
-import { type Module, type World, ModuleWriter } from 'kyr-lang';
+import { type Module, type World, type WorldRule, ModuleWriter } from 'kyr-lang';
 import { ProcessMemo } from './process-memo';
 import type { ProcessSource } from './process-view';
 
@@ -28,7 +28,7 @@ export class WayBars {
   static at(at: At, from: string, to: string): string | undefined {
     const w = at.world;
     return this.thing(at, from, to) ?? this.ways(w, from, to)
-      .flatMap(way => w.test(ModuleWriter.call('unopened', way)) ? this.turning(w.module).get(way) ?? [] : [])[0];
+      .flatMap(way => w.test(ModuleWriter.call(this.shut, way)) ? this.turning(w.module).get(way) ?? [] : [])[0];
   }
   // What every way of the module's that opens so turns on (a winch's wheel, a lever).
   static works(module: Module): ReadonlySet<string> {
@@ -43,17 +43,25 @@ export class WayBars {
     return { able: changes.some(c => w.test(ModuleWriter.call('equippedFor', party, c))),
       needs: [...new Set(changes.flatMap(c => w.related('needs', c).map(r => r.args[1]!)))] };
   }
+  // The way a rule opens, where it is one that does: a way that opens only while something holds (Passage … opening
+  // when …) is kept shut by a fact, unopened(way), and what opens it takes that fact away (WorldConstructs.opening;
+  // OR-9547: never known by how the rule's id is spelled).
+  static opened(rule: WorldRule): string | undefined {
+    return rule.effects.find(c => c.kind === 'retract' && c.call.name === this.shut)?.call.args[0];
+  }
+  static readonly shut = 'unopened';
   private static ways(w: World, from: string, to: string): string[] {
     return w.relatedTo('connects', from).filter(l => l.args[2] === to).map(l => l.args[0]!);
   }
-  // Each way that opens only while a thing is so, with the things its rule asks the state of (<way>__opens).
+  // Each way that opens only while a thing is so, with the things its rule asks the state of.
   private static turning(module: Module): ReadonlyMap<string, string[]> {
     return ProcessMemo.of(module, 'turning', () => {
-      const out = new Map<string, string[]>(), end = '__opens';
-      for (const r of (module.rules ?? []).filter(x => x.id.endsWith(end))) {
-        const gears: string[] = [];
+      const out = new Map<string, string[]>();
+      for (const r of module.rules ?? []) {
+        const way = this.opened(r), gears: string[] = [];
+        if (!way) { continue; }
         ModuleWriter.conditionCalls(r.when, c => { if (c.name === 'state') { gears.push(c.args[0]!); } return c; });
-        out.set(r.id.slice(0, -end.length), gears);
+        out.set(way, gears);
       }
       return out;
     });

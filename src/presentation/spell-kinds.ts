@@ -20,11 +20,12 @@ export class SpellKinds {
     lit: 'light', flight: 'move', unbarring: 'craft', luminous_blade: 'craft', keen: 'craft', ghost_touch: 'harm',
     augured: 'sight', insight: 'sight', charmed: 'charm', distracted: 'charm', mocked: 'charm', confused: 'charm',
     calm: 'sleep', asleep: 'sleep', paralyzed: 'sleep', stun: 'sleep', fear: 'fear', fleeing: 'fear', despair: 'fear' };
+  // One whose effect is not what it is for: Orsino's dancing lights are cast to be seen by, and distract besides.
+  private static readonly chosen: Record<string, SpellKind> = { dancing_lights: 'light' };
   private static readonly friends: Target[] = ['self', 'ally', 'allies', 'party', 'dead ally'];
   static of(spell: ArenaAbility): SpellKind {
-    if (/^(dancing )?lights?$/i.test(spell.name)) { return 'light'; }
     const first = spell.effects[0];
-    return first ? this.effect(first) : 'craft';
+    return this.chosen[spell.id] ?? (first ? this.effect(first) : 'craft');
   }
   static emblem(spell: ArenaAbility): SpellEmblem {
     const kind = this.of(spell), hurt = spell.effects.find(e => e.kind === 'damage' || e.kind === 'drain');

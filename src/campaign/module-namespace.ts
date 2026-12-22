@@ -6,6 +6,7 @@ import { ModuleKinds } from '../rules/module-kinds';
 import type { BoundRole } from './role-requirements';
 import type { CampaignDefinition, CampaignInstance, InstalledModule } from './definition';
 import { ModuleExports, type ExportRole } from './module-exports';
+import type { Declared } from '../installed-by';
 
 export interface ModuleDraft {
   id: string; seed: string; instance: CampaignInstance; imports: string[]; exports: Record<string, string>;
@@ -178,15 +179,17 @@ export class ModuleNamespace {
       ...this.lines(r),
       ...(r.teaches ? { teaches: this.entities[r.teaches]! } : {}) }, r, this.names);
   }
-  // An aim, its condition, words and target in the installation's own names.
-  private objective(o: NonNullable<Module['objectives']>[number]): NonNullable<Module['objectives']>[number] {
-    return { ...o, id: `${this.bindings.id}__${o.id}`, when: this.predicate(o.when), text: this.text(o.text),
+  // An aim, its condition, words and target in the installation's own names, and whose it is (InstalledBy).
+  private objective(o: NonNullable<Module['objectives']>[number]): NonNullable<Module['objectives']>[number] & Declared {
+    return { ...o, id: `${this.bindings.id}__${o.id}`, installation: this.bindings.id,
+      when: this.predicate(o.when), text: this.text(o.text),
       ...o.toward ? { toward: o.toward.map(t => this.entities[t] ?? t) } : {},
       ...o.route ? { route: this.entities[o.route] ?? o.route } : {} };
   }
-  // A thing to notice, its place, words and what it teaches in the installation's own names.
-  private observation(o: NonNullable<Module['observations']>[number]): NonNullable<Module['observations']>[number] {
-    return CheckedActions.derived({ ...o, id: `${this.bindings.id}__${o.id}`,
+  // A thing to notice, its place, words and what it teaches in the installation's own names, and whose it is.
+  private observation(o: NonNullable<Module['observations']>[number]): NonNullable<Module['observations']>[number]
+    & Declared {
+    return CheckedActions.derived({ ...o, id: `${this.bindings.id}__${o.id}`, installation: this.bindings.id,
       place: o.place.startsWith('?') ? o.place : this.entities[o.place]!, when: this.predicate(o.when),
       ...o.from ? { from: this.entities[o.from] ?? o.from } : {},
       text: this.text(o.text), ...(o.teaches ? { teaches: this.entities[o.teaches]! } : {}),

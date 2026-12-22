@@ -6,6 +6,19 @@ import { Tiny } from '../support/tiny';
 import { PlayTranscript } from '../../src/session/play-transcript';
 import type { ActionFeedback } from '../../src/presentation/action-feedback';
 import type { CampaignEvent } from '../../src/campaign/campaign';
+import { WayBars } from '../../src/process';
+import { ShutWays } from '../../src/presentation/shut-ways';
+import { ArrivingBeside } from '../../src/campaign/arriving-beside';
+import { BegunRules } from '../../src/campaign/begun-rules';
+import { Provocation } from '../../src/campaign/provocation';
+import { ModuleParser, type Objective } from 'kyr-lang';
+import { Stakes } from '../../src/presentation/stakes';
+import { Undertakings } from '../../src/presentation/undertakings';
+import { SpellKinds } from '../../src/presentation/spell-kinds';
+import { Atmospheres } from '../../src/presentation/atmosphere';
+import { BandNames } from '../../src/narrative/band-names';
+import { InstalledBy } from '../../src/installed-by';
+import { Content } from '../../src/content';
 
 // Words changed, the game the same (OR-9547): each case rewords a line, a name or an id the engine once read something
 // from, and finds what it decides unchanged; or gives something else the words it once went by, and finds it not taken
@@ -20,6 +33,21 @@ describe('reworded, the game the same', () => {
   it('keeps a line of the Story whatever it says was set down', () => {
     expect(entry('Bran: set down in the book as a thief.', 'Read it').lines)
       .toEqual(['Bran: set down in the book as a thief.']);
+  });
+  it('knows what opens a way, and why it is shut, by what they are of', () => {
+    const m = ModuleParser.parse(`Module c "C" { Kind place. Kind passage. Relation state(passage, place). Relation sung(place).
+      Relation unopened(passage). Relation connects(passage, place, place). Relation within(place, place).
+      Place town "the town" is settlement. Place green "the green" is room within town at 0, 0.
+      Place vault "the vault" is room within town at 1, 0.
+      Passage flap "the flap" between green and vault opening when sung(vault) "It is laced." opening when sung(green) "It is late.".
+      Rule bell__opens when sung(green) { Assert sung(vault). }
+      Observe cat__shut beside flap when sung(green) "A cat sits by it.". }`);
+    const named = (rename: (id: string) => string) => ({ rules: m.rules!.map(r => ({ ...r, id: rename(r.id) })),
+      said: m.observations!.map(o => ({ ...o, id: rename(o.id) })) });
+    for (const { rules, said } of [named(id => id), named(id => `x${id.length}`)]) {
+      expect(rules.map(r => WayBars.opened(r))).toEqual(['flap', undefined, undefined]);
+      expect(said.filter(o => ShutWays.why(o)).map(o => o.text)).toEqual(['It is laced.', 'It is late.']);
+    }
   });
   it('echoes a way in its own words, whatever mark is in them', () => {
     expect(entry('A gull calls.', 'To the pier › the far end').said).toBe('To the pier › the far end');
@@ -43,5 +71,71 @@ describe('reworded, the game the same', () => {
     };
     expect(await waited(core)).toEqual([false, true, true, false].map(untold => ['wait_hour', untold]));
     expect(await waited(closed)).toEqual([0, 1, 2, 3].map(() => ['t__linger', false]));
+  });
+  // A band beyond the way, savage, and a rider who comes to stand beside it once the bell is rung.
+  const mine = `Place yard "the yard" is room at 0, 0 underground.
+    Place haulage "the haulage" is room at 1, 0 underground.
+    Passage run "the haulage way" is passage between yard and haulage.
+    Person pumpers "the pump's dwellers" at haulage { Role "what lives by the pump". Species rat. Numbers 2. Level 1. Temperament savage. }
+    Person rider "The rider" nowhere { Role "a rider". Ancestry human. Level 1. Arrives at haulage when rung(yard). }
+    Relation rung(place). Relation reckoned(group).
+    Initially Assert drawable(pumpers). Initially Assert beside(rider, pumpers). Initially Assert rung(haulage).
+    Observe scrape at yard as sound when able(pumpers) and at(pumpers, haulage) "Something scrapes, past the arch.".
+    Observe pumpers_heard_smell at yard when able(pumpers) and at(pumpers, haulage) "The air is rank.".
+    Rule reckon when company(?c) and not reckoned(?c) { Assert reckoned(?c). }
+    Company party "You" of 1 at yard.
+    Ending dry "Dry" when rung(yard) "The bell has rung.".
+    Goal false.`;
+  it('hears a band beyond a way by the sound told of it, and a rider coming by what brings them', async () => {
+    const start = (kyr: string) => Tiny.start(kyr, { horizon: ['inhabitants', 'canon'],
+      party: [{ name: 'Odile', raceId: 'human', classId: 'warrior' }] });
+    const met = (w: Tiny) => Provocation.arrival(
+      w.campaign.offered().find(a => a.bindings?.destination === 't__haulage')!, w.world);
+    // Told as a sound or a sign; what only names it, told as neither, is no hearing of it.
+    const t = await start(mine), { module } = t.campaign;
+    expect(met(t)).toBe('t__pumpers');
+    expect(met(await start(mine.replace('as sound', 'as sign')))).toBe('t__pumpers');
+    expect(met(await start(mine.replace('as sound', '')))).toBeUndefined();
+    const rung = t.world.apply([{ kind: 'assert', call: { kind: 'call', name: 't__rung', args: ['t__yard'] } }]);
+    const renamed = { ...module, rules: module.rules!.map((x, i) => ({ ...x, id: `r${i}` })) };
+    for (const m of [module, renamed]) {
+      expect(ArrivingBeside.of({ module: m, world: t.world }, 't__pumpers')).toEqual([]);
+      expect(ArrivingBeside.of({ module: m, world: rung }, 't__pumpers')).toEqual(['t__rider']);
+    }
+    // A game begun runs every rule that says nothing but the host's own latch, by what it is and not what it is called.
+    const latch = module.rules!.filter(x => !x.say && !BegunRules.fires(x));
+    expect(latch.map(x => x.effects.map(e => e.call.name))).toEqual([['t__companyCameHere']]);
+    expect(renamed.rules.filter(x => !x.say && !BegunRules.fires(x))).toHaveLength(1);
+  });
+  it('knows whose an aim and a line are by what installed them, not the front of their ids', async () => {
+    const t = await Tiny.start(`Place yard "the yard" is room at 0, 0. Company party "You" of 1 at yard.
+      Observe gull at yard when true "A gull stands on the wall.".
+      Objective home when true "Get home.". Goal false.`, { horizon: [] });
+    const { objectives, observations } = t.campaign.module;
+    expect([...objectives!, ...observations!].map(x => InstalledBy.of(x))).toEqual(['t', 't']);
+    const aim = (id: string, installation: string) => ({ ...objectives![0]!, id, installation }) as Objective;
+    expect(Stakes.own(aim('home', 'origin'))).toBe(true);
+    expect(Stakes.own(aim('origin__home', 'region'))).toBe(false);
+    expect(Undertakings.background(aim('living', 'standing'))).toBe(true);
+    expect(Undertakings.background(aim('standing__living', 'region'))).toBe(false);
+  });
+  it('tells what a spell is for, and the wind, by what they are', async () => {
+    await Tiny.start('Place yard "the yard" is room. Company party "You" of 1 at yard. Goal false.', { horizon: [] });
+    const spell = (id: string, name: string) => ({ ...Content.abilities.find(a => a.id === id)!, name });
+    for (const id of ['dancing_lights', 'conjure_light']) { expect(SpellKinds.of(spell(id, 'Motes'))).toBe('light'); }
+    expect(SpellKinds.of(spell('fireball', 'Light'))).toBe('harm');
+    const wind = (weather: string) => Atmospheres.of({ weather, dark: false, path: [], expedition: undefined,
+      region: undefined, place: { id: 'moor', name: 'the moor' } } as unknown as Parameters<typeof Atmospheres.of>[0]).wind;
+    expect(['windy', 'stormy', 'unwindy', 'sunny'].map(wind)).toEqual([true, true, false, false]);
+  });
+  it('names one of a band by the role it was numbered by, whatever each is called', async () => {
+    const t = await Tiny.start(`Place yard "the yard" is room. Company party "You" of 1 at yard. Goal false.
+      Person toll "the men at the bar" at yard { Role "a footpad". Ancestry human. Level 1. Numbers 2. }`, { horizon: [] });
+    const { campaign } = t, band = campaign.tickState.definition.actors.find(a => a.id === 't__toll')!;
+    const renamed = Object.create(campaign, { readout: { value: { ...campaign.readout,
+      creatures: campaign.readout.creatures.map((c, i) => ({ ...c, name: `One of them, ${i}` })) } } }) as typeof campaign;
+    for (const c of [campaign, renamed]) {
+      expect(band.members.map(id => BandNames.of(c).get(id))).toEqual(['the footpad', 'the footpad']);
+    }
   });
 });

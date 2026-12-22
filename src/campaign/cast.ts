@@ -100,15 +100,28 @@ export class Cast {
   // role describes the whole group ("a sow bear and her grown cub", "goblins who have made a home of the upper
   // galleries"), by their kind ("Bear 2", "Goblin 2").
   private static numbered(catalog: ItemCatalog, p: Person, generated: Record<string, unknown>, i: number): string {
+    const bare = this.one(catalog, p, generated);
+    // A group its author named as someone's ("Skell's sons") is told by that name, one by one ("The second of Skell's
+    // sons"), not by its kind: the barge's fight had been "Human 1", "Human 2" (CO-14).
+    if (bare.of && i < Cast.ordinals.length) { return `The ${Cast.ordinals[i]} of ${p.name}`; }
+    return `${bare.word.charAt(0).toUpperCase()}${bare.word.slice(1)} ${i + 1}`;
+  }
+  // What a band's members are numbered by, for whoever tells of one of them (BandNames): none where they are not.
+  static called(catalog: ItemCatalog, p: Person, generated: Record<string, unknown> = {}): string | undefined {
+    const count = p.count ?? (typeof generated.count === 'number' ? generated.count : 1);
+    if (count === 1 || p.names) { return undefined; }
+    const { of, word } = this.one(catalog, p, generated);
+    return of ? undefined : word.toLowerCase();
+  }
+  // The word for one of them: the role, or, where it says more than one can be called by, their kind; and whether the
+  // group is named as someone's.
+  private static one(catalog: ItemCatalog, p: Person, generated: Record<string, unknown>):
+    { word: string; of: boolean } {
     const role = typeof generated.role === 'string' ? generated.role : p.role;
     const species = Content.race(catalog, p.raceId ?? '')?.name;
     const unusable = !role || / and |,/.test(role) || role.split(' ').length > 3;
-    // A group its author named as someone's ("Skell's sons") is told by that name, one by one ("The second of Skell's
-    // sons"), not by its kind: the barge's fight had been "Human 1", "Human 2" (CO-14).
-    if (unusable && /\w['’]s /.test(p.name) && i < Cast.ordinals.length) { return `The ${Cast.ordinals[i]} of ${p.name}`; }
     const kind = unusable ? species ?? p.name : role!;
-    const bare = kind.replace(/^(a|an|the) /i, '');
-    return `${bare.charAt(0).toUpperCase()}${bare.slice(1)} ${i + 1}`;
+    return { word: kind.replace(/^(a|an|the) /i, ''), of: unusable && /\w['’]s /.test(p.name) };
   }
   private static readonly ordinals = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'];
   // What a profession means for a person in the world: what they offer, and where they spend their day.

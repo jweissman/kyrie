@@ -1,4 +1,5 @@
 import type { Operator, World } from 'kyr-lang';
+import { Conjuncts } from './conjuncts';
 
 // The one an action's success sets on whoever does it (a challenge to single combat sets the knight on the one who
 // calls it out; what is drawn out of the next room comes to be met where the company waits for it): the fight the
@@ -43,10 +44,11 @@ export class Provocation {
       && this.holds(world, 'temperament', band, 'temper_ambush') && !this.holds(world, 'capable', actor, 'perception')
       && !this.holds(world, 'warned', band, actor));
   }
-  // Whether the band's sound is told where the company stands (its heard observation there holds).
+  // Whether the band is told of where the company stands: a sound or a sign there while the band is where it is
+  // (DeepSounds' heard, or an author's own; OR-9547: never known by the observation's name).
   private static heard(world: World, band: string, here: string): boolean {
-    return (world.module.observations ?? []).some(o => o.place === here && o.id.startsWith(`${band}_heard_`)
-      && world.test(o.when));
+    return (world.module.observations ?? []).some(o => o.place === here && (o.aspect === 'sound' || o.aspect === 'sign')
+      && Conjuncts.asks(o.when, 'at', band) && world.test(o.when));
   }
   private static holds(world: World, name: string, ...args: string[]): boolean {
     return world.test({ kind: 'call', name, args });
