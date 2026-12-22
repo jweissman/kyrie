@@ -43,4 +43,17 @@ describe('the charge at the opening', () => {
     expect(charge(['oubliette o_dark'], dark, 'oubliette pit')).toBeUndefined();
     expect(charge(['oubliette o_dark'], [], 'region oubliette_pit')).toBeUndefined();
   });
+  // Its acts are known by what declared them, though a row says no more of one than its name (the match struck in the
+  // dark, whose command binds nobody: the oubliette's gold had been lost with it).
+  it('leads with an act its situation declares, whatever the row binds', () => {
+    const at = { campaign: { history: [], module: { observations: [], entities: [{ id: 'pit', installation: 'region' }],
+      objectives: [{ id: 'dark', installation: 'gate' }], actions: [
+        { id: 'strike', identity: { installation: 'gate', declaration: 'strike' } }, { id: 'search' }] } },
+    screen: { aims: [{ id: 'dark' }], place: { id: 'pit' }, observed: [{ id: 'cold' }] }, arrival: 'opening' };
+    (at.campaign.module.observations as object[]).push({ id: 'cold', installation: 'gate' });
+    const rows = ['search', 'strike'].map(does => ({ choice: `company/0:${does}`, command: does, does, whys: [] }));
+    const led = Charge.acts(rows as unknown as Parameters<typeof Charge.acts>[0],
+      at as unknown as Parameters<typeof Charge.acts>[1]);
+    expect(led.map(c => c.does)).toEqual(['strike']);
+  });
 });

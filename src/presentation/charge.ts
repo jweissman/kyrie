@@ -1,4 +1,4 @@
-import type { Module, Operator } from 'kyr-lang';
+import type { Module } from 'kyr-lang';
 import { InstalledBy } from '../installed-by';
 import { ChoiceIds } from './choice-ids';
 import { GlanceLines } from './glance-lines';
@@ -14,8 +14,8 @@ import type { Screen } from './screen-types';
 // Everything else on the first place (the town's notices, its salter, the boat-builder, the tinker, the pump) is the
 // place's, kept for the second turn or a deliberate look. Cold play 9's first turn had told 27 lines and led with the
 // tinker's daughter beside Owain; cold play 4's "the opening hides its own situation".
-// What it asks of the campaign: what is declared, what has been done, and an act by its command.
-type At = { module: Module; history: readonly { action: string }[]; operator(id: string): Operator | undefined };
+// What it asks of the campaign: what is declared, and what has been done.
+type At = { module: Module; history: readonly { action: string }[] };
 export class Charge {
   static readonly origin = InstalledBy.origin; static readonly arrival = 'origin__arrival';
   static readonly meeting = 'origin__meeting';
@@ -68,12 +68,13 @@ export class Charge {
   line(id: string): boolean { return this.has(Charge.lineOf(this.campaign, id)); }
   thing(id: string | undefined): boolean { return this.has(Charge.whose(this.campaign, id)); }
   private has(whose: string | undefined): boolean { return !!whose && this.of.has(whose); }
-  // Whether a row is the charge's: whom or what it is of, where it sets out for, or the act it does, its own or done
-  // to something of the charge's.
+  // Whether a row is the charge's: whom or what it is of, where it sets out for, or the act it does, its own
+  // or done to something of the charge's. The act is asked of its declaration (does): a row's command may name
+  // the act alone (a match struck), with nobody bound in it.
   private row(c: Candidate): boolean {
-    const act = c.command ? this.campaign.operator(c.command) : undefined;
-    return this.thing(c.subject) || this.thing(ChoiceIds.journey(c.choice)) || this.has(act?.identity?.installation)
-      || Object.values(act?.bindings ?? {}).some(id => this.thing(id));
+    const act = c.does && this.campaign.module.actions.find(a => a.id === c.does);
+    return this.thing(c.subject) || this.thing(ChoiceIds.journey(c.choice))
+      || !!act && this.has(act.identity?.installation) || Object.values(c.binds ?? {}).some(id => this.thing(id));
   }
   // What the opening tells and what it keeps for later, in order; all of it where none is the charge's (an authored
   // campaign with no origin), so a place is never told empty.
