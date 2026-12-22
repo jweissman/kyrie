@@ -43,7 +43,7 @@ SCENE marchbank-lights with principal
 JOSSELIN (he says). A lit coast needs no pilot. No assurance. No salvage. A free light is a hole in a market, and I have been filling it for thirty-one years.
 *He turns the seal on its chain, once round, as another man turns a ring.*
 JOSSELIN. I have never wrecked a ship. Put that in your copy, if you must have a line of mine.
-> [id marchbank_offer] [once] Hear what Josselin Marchbank offers for the copy
+> [id marchbank_offer] [once only] Hear what Josselin Marchbank offers for the copy
 JOSSELIN (he says). Forty crowns. Or the Dorothea's note struck off. Or a clerkship at Orsett for whichever of you writes the fairest hand.
 *He does not raise his voice for any of the three.*
 JOSSELIN. Choose before the tide turns.

@@ -48,7 +48,7 @@ SITUATION pipe-cloudy at green
 [when shelfShort()] *The trough has gone from cloudy to brown, and the horses will not drink at it.*
 ---
 SCENE hester-report-kind with hester
-> [id hester_report_kind] [once] [if calx_gate is raised] [when ticked(party) and not sold_out(party)] Tell Lowen the old road is open
+> [id hester_report_kind] [once only] [if calx_gate is raised] [when ticked(party) and not sold_out(party)] Tell Lowen the old road is open
 *Lowen Pook listens, and is a long time with the pot. 'He asked me,' she says at last, 'not to tell you. Cador. He said you would see it for yourself, or you would not.' She wipes the pot. 'I will not be the one. It's his father's grave he's been carrying brandy over, and he has paid the parish a tithe every year for it, which I did not understand till now.' She looks at the beam. 'Tell him yourself.'*
 ---
 EVENT gnaw_starts when hungry(party) and gnawAt(party) == 0

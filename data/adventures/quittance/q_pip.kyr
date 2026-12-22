@@ -25,7 +25,7 @@ Module quittance "Quittance" {
   Topic pip_tin with pt_pip "Say please, and ask Pip about the tin" when true once {
     Says "Pip considers the please, and finds it genuine. 'It's Gran's,' she says. 'It was her mam's. I'm to keep it. It has to be kept in a tin because the stair is draughty, and you have to talk to it, only not much, because it gets embarrassed.' She looks at the tin. 'It's gone a bit small.'".
   }
-  Topic pip_dinner with pt_pip "Ask Pip what she does when she is not minding the coal" when true once {
+  Topic pip_dinner with pt_pip "Ask Pip what she does when she is not minding the coal" when true once only {
     Says "'I carry dinner,' says Pip. 'Mr Larkworth gives me a farthing a day to take him his pie at the rent-office and I'm not to look in the book. I don't. I look at the pump instead, in Candlewick, on the way. Somebody chalked a number on it on Tuesday, and Mr Larkworth was standing by it with the chalk. He said it was for the water-board.' She considers. 'There isn't a water-board.'".
     On discuss { Assert knows(actor, pt_pump_seen). }
   }

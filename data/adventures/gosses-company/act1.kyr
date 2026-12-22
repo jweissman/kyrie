@@ -12,7 +12,7 @@ Module pentrice "Gosse's Company" {
   Relation realMasquers(place). Relation auditioned(place). Relation provisional(place).
   Measure auditionScore(place).
   // The gate: the sergeant puts one question, and the answer is a life.
-  Topic gate_ask with tallis "Say who you are, since the sergeant has not asked" when not gateTruth(party) and not posing(party) and not gateHonest(party) once {
+  Topic gate_ask with tallis "Say who you are, since the sergeant has not asked" when not gateTruth(party) and not posing(party) and not gateHonest(party) once only {
     Says "'Marchant's men,' says Sergeant Peverell, making a tick. 'Now. I have eight and a bear on my list and the Chancellor's steward has told me twice that the one with the voices is to be treated as if he were a bishop.' He looks you over with the flat patience of a customs shed. 'You're the masquers. Aren't you.'".
   }
   Topic gate_masquers with tallis "We are. The Marchants' masquers, and we are late" answering gate_ask when true {
@@ -39,7 +39,7 @@ Module pentrice "Gosse's Company" {
   Rule kit_received at marchant_hall when at(party, marchant_hall) and following(kit, party) and not kitTaken(party) and not kitProved(party)
     says "The steward drops a tray. It is a large tray, and the noise goes up the stair. 'My lady,' says Beadle Simm, in a voice that has not been used since the Chancellor's wife died. 'My lady Oriel.' He is on his knees on the tiles. Kit has gone the colour of whey. 'Beadle Simm,' Kit says. 'I am Kit. Kit Arden. I play the girls.' From the stair a short stout man in a robe of office is saying, gently, 'My daughter,' and coming down." {
     Assert kitTaken(party). }
-  Topic marchant_ask with marchant "Answer the Chancellor, who has put a hand on Kit's shoulder" when kitTaken(party) and not kitProved(party) and not kitLied(party) once {
+  Topic marchant_ask with marchant "Answer the Chancellor, who has put a hand on Kit's shoulder" when kitTaken(party) and not kitProved(party) and not kitLied(party) once only {
     Says "'Six weeks,' says Lord Marchant. 'I have had the Watch turn over the city for six weeks. I was told you were dead, and I was told you were in a convent, and I was told by your brother that you were happy. I had not been told you had taken to the stage.' He looks round at you. 'This person is my daughter. I ask you, since you appear to be her friends. Is she not?'".
   }
   Topic marchant_yes with marchant "She is, my lord, and she is a good deal improved by it" answering marchant_ask when true {
@@ -65,7 +65,7 @@ Module pentrice "Gosse's Company" {
   Topic cyprian_talk with cyprian "Tell Lieutenant Marchant what the Chancellor believes" when kitTaken(party) and not twinsMet(party) once {
     Says "Cyprian listens, white. 'He believes it is Oriel,' he says. 'He believes his daughter has come back as a boy who plays girls.' He passes a hand over his face. 'It was always going to be some such thing. We look alike. We have looked alike since the cradle. I have never in my life wished I looked less like her than I did when I was twelve and wanted to join the Watch, and she wanted to go on the stage, and our father wanted neither.' He lowers his hand. 'Where is she?'".
   }
-  Topic oriel_ask with oriel "Ask the page Orrin why a Rotunda boy has such a look" when not knows(party, oriel_unmasked) once {
+  Topic oriel_ask with oriel "Ask the page Orrin why a Rotunda boy has such a look" when not knows(party, oriel_unmasked) once only {
     Says "The page puts the prompt-copy behind his back, a thing real pages never do. 'Look at what?' says Orrin, in the carrying clear voice of someone who has been rehearsing to be someone else. 'I'm Orrin. I run errands for Master Fallow. I have done nothing wrong.' He looks at you. 'If I told you I was running away from a marriage,' he says, much lower, 'would you tell my father?'".
   }
   Topic oriel_sworn with oriel "No. Not a word, on my word" answering oriel_ask when true {

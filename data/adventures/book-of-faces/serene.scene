@@ -26,10 +26,10 @@ SERENE (says the cooper) (to the stave). The Serene hears.
 ---
 // Public register: the Serene speaks as an Office. A bare company is told nothing at all.
 SCENE hobb-bare-cold with hobb
-> [id hobb_bare_cold] [once] [unless masked] [unless hobbOpen] [when publicHours()] Speak to the cooper
+> [id hobb_bare_cold] [once only] [unless masked] [unless hobbOpen] [when publicHours()] Speak to the cooper
 SERENE (says the cooper) (and the adze goes on, and goes on, and does not at any point stop for you). The Serene hears.
 *After a while you understand that you are being heard in the way a wall hears a draught.*
-> [id hobb_masked] [once] [if masked] [unless hobbOpen] [when publicHours()] Speak to the cooper as a face
+> [id hobb_masked] [once only] [if masked] [unless hobbOpen] [when publicHours()] Speak to the cooper as a face
 SERENE (says the cooper). The Serene hears every trade in Ombra. The Serene has heard the Gulls, and the Cockles, and the Owls. The Serene has nothing to say to any of them that is not in the Concord.
 *He adzes.*
 SERENE. The Serene is not accepting petitions.

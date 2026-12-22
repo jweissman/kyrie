@@ -58,7 +58,7 @@ Species shoulder_giant. Level 1. Peaceable. Pronouns she. Manner jovial.
 WENNA (she says) (with deep satisfaction). You are the right size.
 ---
 SCENE morrach-seat with morrach
-> [id morrach_seat] [once] [if you know morrach_weeps] [if morrach is presiding] Tell Thane Mórrach that Wenna says the seat hums back
+> [id morrach_seat] [once only] [if you know morrach_weeps] [if morrach is presiding] Tell Thane Mórrach that Wenna says the seat hums back
 *For a long time he does not answer. The great hand on his knee opens and closes once. 'She is eight,' he says at last. 'She tells everything. It is the best thing about her.' He looks at the stone arm of the seat. 'It hums when he turns over. It has hummed since the red salt came up. I sit here at night because it is the only place in the hold where I can hear whether he is still asleep.' A pause as long as a tide. 'Do not say so to Skarn.'*
 ---
 SCENE skarn-why with skarn

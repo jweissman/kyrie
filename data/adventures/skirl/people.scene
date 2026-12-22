@@ -92,7 +92,7 @@ CORRIE. The washing-up song. It's flat. Cantor says. She's been telling me for t
 *She wrings out a cloth.*
 CORRIE. I don't mean it to be. It's the way it comes.
 (learn corrie_flat)
-> [id c_match] [once] [if you know wind_note] [unless you know old_tuning] Hum the low note from the sounding-hole to Corrie
+> [id c_match] [once only] [if you know wind_note] [unless you know old_tuning] Hum the low note from the sounding-hole to Corrie
 *You hum it. Corrie stops with the cloth in her hand.*
 CORRIE. That's my song. That's the washing-up song. How do you know my song?
 *You do not say that the gorge sang it first. She has gone white.*

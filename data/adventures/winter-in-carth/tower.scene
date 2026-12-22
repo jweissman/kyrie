@@ -66,7 +66,7 @@ CANON. And now he says the Commerce of Merit is a fraud, on the Minster steps, t
 CANON. That. Faith made stone. If nobody pays for penance, nobody pays for the tower.
 *He lowers his voice.*
 CANON. I shall prosecute him myself. Very gently. And he will be put out, gently, at the Gate of Ash, and the tower will go on.
-> [id pellow_tell] [once] [if you know unbuilding] [when not pellowExposed(pellow) and not pellowBargain(pellow)] Tell Canon Laverock you have seen his men take the tower down by night
+> [id pellow_tell] [once only] [if you know unbuilding] [when not pellowExposed(pellow) and not pellowBargain(pellow)] Tell Canon Laverock you have seen his men take the tower down by night
 *Canon Laverock does not stop smiling, which is a terrible thing to watch. He takes your arm and walks you across the lawn, out of anyone's hearing.*
 CANON. The frost. And if it were not the frost, what then? A finished tower is a finished tithe. Two hundred clerks, sixty masons, the Stand, the Row: it all hangs on the north tower not being finished.
 *He pats your arm.*

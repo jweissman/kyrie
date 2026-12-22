@@ -20,7 +20,7 @@ Module calamy "A Parliament of Books" {
     or (knows(a, ambery_variant) or knows(a, ambery_exemplar)) and (knows(a, sewing_words) or knows(a, almanack_woke))
     or knows(a, sewing_words) and knows(a, almanack_woke).
   Discovery quarles_account "Ottoline Quarles says the city owes its books three things by the Colophon: no burning but by leave, a reading every generation, and one willing book to the fire each Kindling.".
-  Topic quarles_whole with quarles "Tell the Archivist what you have found in the city, and ask her what it means" when piecesFound(actor) and not knows(actor, quarles_account) once {
+  Topic quarles_whole with quarles "Tell the Archivist what you have found in the city, and ask her what it means" when piecesFound(actor) and not knows(actor, quarles_account) once only {
     Says "She hears you out, white eyes on the sea: a rhyme, a Plea, a beam, a voice on a nail. 'Two you found on your own.' Then, as told to herself many times: the Year of Voices, the books that besought Ambery, the Colophon, the Sewing that sends them home. 'And each Kindling one book into the fire, of its own will. Now it's three thousand almanacks that never agreed to anything.' She lifts a hand toward her eyes. 'I went there once, by reading. That is how I came by these.'".
     On discuss { Assert knows(actor, quarles_account). }
   }
@@ -32,7 +32,7 @@ Module calamy "A Parliament of Books" {
     Says "'You'll do.' Quarles teaches you all afternoon in a voice like a pen: write your entry at the foot of the Catalogue of the Founders in Calam-ink, small and true, and read aloud from the Founders down, every line, until it reads you back. She grips your wrist with a hand like twigs. 'A reader who skips is lost. Come back when you are called, and not before.'".
     On discuss { Assert readingTaught(actor). }
   }
-  Topic quarles_judge with quarles "Ask the Archivist to teach you the Inward Reading" when knows(actor, quarles_account) and not readToSomeone(actor) and not capable(actor, lore) and not primerReturned(quarles) and not readingTaught(actor) once {
+  Topic quarles_judge with quarles "Ask the Archivist to teach you the Inward Reading" when knows(actor, quarles_account) and not readToSomeone(actor) and not capable(actor, lore) and not primerReturned(quarles) and not readingTaught(actor) once only {
     Says "'One question first. Have you ever read aloud to one who could not read?' You have not. 'Then you don't know what reading is for, and the Catalogue will know you don't.' She turns to the window. 'There are children on the bridge with no school. Go and read to them, then come back.'".
   }
   Event primer_home near quarles when keeps(quarles, dame_primer) and not primerReturned(quarles) "Quarles runs her thumbs over the primer's horn. 'Dame Tibbet's. I learned on this very one.' She holds it to her chest a long while. 'You'll do. Take it back to the school; a child will need it.'" then {

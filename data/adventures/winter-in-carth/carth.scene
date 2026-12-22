@@ -103,7 +103,7 @@ ANNIS. He'll be back tonight. And the next. You've a city to go to.
 ANNIS. If you see the man that's sorry, in Gaunt, you might tell him it's cold.
 ---
 SCENE will-morning with will
-> [id will_morning] [once] [when morningDue(carth_vigil)] Speak to Will Scaife
+> [id will_morning] [once only] [when morningDue(carth_vigil)] Speak to Will Scaife
 *Will Scaife leans on his shovel in the yard and looks at the fell, where the road is, under the snow.*
 WILL (to the fell). Two years behind. My father farmed it fifty years and never was behind. Then the Fabric put the rent up for the tower.
 *He looks at you.*

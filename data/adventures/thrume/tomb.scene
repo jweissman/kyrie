@@ -201,7 +201,7 @@ EVENT ardath_rises when state(decoy, taken) and not hostile(ardath, party)
 (Assert strikes(ceiling_fall, party).) (Assert hostile(ardath, party).) (Assert assails(ardath, party).) (Increase stirring(fells) by 1.)
 ---
 SCENE ardath-doctrine with ardath
-> [id ardath_doctrine] [once] [if you know doctrine_known] [when not hostile(ardath, actor)] Say the doctrine of the Hollow Smiths to the crowned figure
+> [id ardath_doctrine] [once only] [if you know doctrine_known] [when not hostile(ardath, actor)] Say the doctrine of the Hollow Smiths to the crowned figure
 YOU. What wakes, kills.
 *The crowned figure answers, in a voice like old iron:*
 YOU. What kills, wakes.

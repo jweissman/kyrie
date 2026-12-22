@@ -74,7 +74,7 @@ Module sennet "The Grand Tour" {
   }
   Hazard chest_cold "The cold of a boxed winter" means { Deal (2d6) cold damage to ally unless constitution save against (14). }
   Relation chestBit(group).
-  Topic tern_listen with tern "Listen to the tern, and write down what it says" when true once {
+  Topic tern_listen with tern "Listen to the tern, and write down what it says" when true once only {
     Says "The tern says it again. And again, ending each time on a rising sound, like a question. You write it down phonetically on the back of your hand. It is the only remainder on the ship that can be taken away by a person with a pen.".
     On discuss { Assert knows(actor, tern_sentence). }
   }

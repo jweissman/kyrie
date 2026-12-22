@@ -31,10 +31,10 @@ Module ombra "The Book of Faces" {
   Topic hl_tarn_bare with tarn "Say you are a stranger, and no one" when not masked(actor) and publicHours() once {
     Says "'Splendid.' The Contessa looks at your bare face for some time, as at a piece of music. 'Do you know, I had forgotten that they came that way. On the Hill we are known to each other from the cradle, and the rest of the city goes about under a bag.' She leans a little. 'You will have been told that nobody will speak to you. I shall. I am the only person in Ombra who has no use for a mask and no fear of a stranger, and I am eighty-three, and I have a great deal of conversation put by.'".
   }
-  Topic hl_tarn_masked with tarn "Say that you are a Gull, a Heron, a Moth" when masked(actor) and publicHours() once {
+  Topic hl_tarn_masked with tarn "Say that you are a Gull, a Heron, a Moth" when masked(actor) and publicHours() once only {
     Says "'And I am, I suppose, the Contessa.' She looks at the mask with distaste, and not at all unkindly. 'Do take it off. You are the first in a year to come in at my door in one; it is quite like being visited by a lampshade. We keep no masks on the Hill, so you may have no need of one, and if you must be somebody to be spoken to, I find I can speak to nobody perfectly well.'".
   }
-  Topic hl_tarn_night_masked with tarn "Say that you have come to the Contessa's study, in the dark, in a mask" when masked(actor) and privateHours() once {
+  Topic hl_tarn_night_masked with tarn "Say that you have come to the Contessa's study, in the dark, in a mask" when masked(actor) and privateHours() once only {
     Says "'A face,' says the Contessa. She has not moved, but her hand has found a bell-pull. 'At midnight, in my study, on my carpet. We have a word for that on the Hill, and it is not *caller*.' The bell somewhere in the house rings once, and a pair of boots begin to come down a corridor. She regards you. 'I should take it off, my dear. I am very old and very slow and I always ring.'".
     On discuss { Increase heat(actor) by 1. }
   }
@@ -106,7 +106,7 @@ Module ombra "The Book of Faces" {
     On success { Assert hl_ladle_ruled(actor). Increase hl_trust(actor) by 1. }
     Result "She reads it twice, with her finger, and once aloud. 'The Ladle,' says the Contessa Tarn. 'Of course. *Whoever eats of one ladle sits equal, and is served in the order that he came in.* Venn. The Dowager Venn. It was repealed the next year.' She turns the page, and her mouth goes thin. 'And may be called only by a voice of that House. There is no House.' She shuts the book. 'There is, I should say, a House with a servant. That is the whole of what it needs, and it is what Gaspar has been dusting for. Who is to call it?'".
   }
-  Topic hl_tarn_voice with tarn "Say that Gaspar may call the Ladle, being the House's only voice" when hl_ladle_ruled(actor) and not hl_voice(actor) and not hl_lisbet_told(actor) once {
+  Topic hl_tarn_voice with tarn "Say that Gaspar may call the Ladle, being the House's only voice" when hl_ladle_ruled(actor) and not hl_voice(actor) and not hl_lisbet_told(actor) once only {
     Says "She considers it; it takes her some time. 'A servant calling a House's ruling. It has not been done.' Then: 'It has not been *forbidden*. We have an ancient rule that the steward of a vacant House speaks for it in all that it holds. He has to say it himself, at the table, and he has to say it loud, and he is seventy-eight, and has not spoken at table in fourteen years. If he will do it, it is called. If he will not, I shall sit there like a woman with a very large tureen.' She taps the book. 'Go and ask him. Not as a favour to me. As the Venn.'".
     On discuss { Assert knows(actor, hl_voice_rule). }
   }
@@ -288,12 +288,12 @@ Module ombra "The Book of Faces" {
   Topic hl_lisbet_cold with lisbet "Say good morning to the sempstress at the window" when not masked(actor) and publicHours() once {
     Says "She does not look up. 'The Bare don't buy,' says the girl at the window table, to the hem. 'It's a rule of the loft, not mine.' The needle goes in and comes out. It is the whole of what she says, and she says it as though she had been saying it all morning, to everybody, as a kindness, so that they will go.".
   }
-  Topic hl_lisbet_customer with lisbet "Ask the sempstress about a hem, as a customer" when masked(actor) and publicHours() once {
+  Topic hl_lisbet_customer with lisbet "Ask the sempstress about a hem, as a customer" when masked(actor) and publicHours() once only {
     Says "'Oh, it is you,' she says, to your mask, in the voice of the Drip for any domino, 'the Gull, the Moth, who has not got round to it. Sit, if you want it taken in. Sixpence the hour, and a penny for the thread.' Her thimble clicks on the hem as she measures: a plain silver one, bright with wear, with three small keys stamped on its crown in a pattern, worn nearly smooth. 'Mind the pins.'".
     On discuss { Assert knows(actor, hl_thimble). }
   }
   Discovery hl_thimble "Lisbet the sempstress wears a plain silver thimble with three small keys stamped on its crown, worn nearly smooth.".
-  Topic hl_lisbet_night with lisbet "Knock, bare, and say that you are not selling anything" when not masked(actor) and privateHours() once {
+  Topic hl_lisbet_night with lisbet "Knock, bare, and say that you are not selling anything" when not masked(actor) and privateHours() once only {
     Says "'Not at this hour,' says the voice at the crack of the door, and then, as it opens: 'Oh, you have no face. Come in out of the wet.' She is twenty-six, with a sempstress's stoop, and a lamp in one hand, and the thimble on her thumb, on a ribbon she has not taken off. 'It is quiet. I do the Moths' linings at night, they pay by the hour.' She puts the kettle on. 'You can sit on the cloaks. I do not know what I am being asked, and I am too tired to mind.' You sit on a pile of gull-wings. The thimble, in the lamplight, has three small keys on its crown.".
     On discuss { Assert knows(actor, hl_thimble). }
   }
@@ -369,7 +369,7 @@ Module ombra "The Book of Faces" {
     says "Gaspar has served her tea twice a day for two days, in the second-best cups, and she has not once asked who he is. On the third afternoon she stands on the steps with the last of the curtain over her arm and a pin in her mouth, and he looks up at her from below, quite suddenly, and says, with no idea why, 'You hold your head like Miss Orla.' She takes the pin out. 'Do I?' says Lisbet. 'Who was she?' And he tells her, all of it, over the tea, as one tells a stranger, and she listens, and it does not occur to either of them what has been said." {
     Assert hl_end_curtains(party). Assert hl_curtains_hung(party). }
   // Fourth: the paper. The Contessa holds it; she may take it up, and keep him, and the Venn place laid.
-  Topic hl_tarn_paper with tarn "Say that the Palazzo Venn has a servant and a debt and nobody to sign for either" when hl_trust(actor) >= 1 and knows(actor, hl_orla) and not hl_lisbet_told(actor) and not hl_gaspar_at_peace() once {
+  Topic hl_tarn_paper with tarn "Say that the Palazzo Venn has a servant and a debt and nobody to sign for either" when hl_trust(actor) >= 1 and knows(actor, hl_orla) and not hl_lisbet_told(actor) and not hl_gaspar_at_peace() once only {
     Says "'Venn.' She says it as though she had stepped on the word. 'I hold the paper. I have held it fourteen years, as one holds a tooth that has come out.' She regards you with great acuity. 'You are asking me to foreclose. It is a thing nobody has asked of me before: they ask me not to.' A silence. 'I could. I should keep Gaspar, in the Palazzo, as its caretaker, and lay the Venn place at every dinner I give, and nobody would have to be sent for.' She closes her mouth on something else. 'It would be a kindness, and a theft, and I should have the house. I shall do it, if you ask it plainly. Do you?'".
     On discuss { Assert knows(actor, hl_paper_offered). }
   }

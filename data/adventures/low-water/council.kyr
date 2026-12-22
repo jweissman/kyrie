@@ -3,7 +3,7 @@ Module lowwater "Low Water" {
   Topic fenn_claim with fenn "Tell the Registrar the count is an account, owed to someone" when knows(actor, auditor_known) once {
     Says "Registrar Fenn hears it all without a word, her pen still. Then she sets the pen down square to the edge of the blotter. 'Then it's a claim,' she says. 'Against the Bowl. By a party not resident.' She looks at the brown plan of the Stair on her wall as if it might have a column for it. 'The Office hears claims. That is what the Office is for. If you can lay it before the Council, Assessor, I will see that it is heard, and I will see that it is minuted, and I will not see anything else, because I do not want to.'".
   }
-  Topic quill_creditor with quill "Tell Quill there is a creditor under the Mere" when knows(actor, auditor_known) once {
+  Topic quill_creditor with quill "Tell Quill there is a creditor under the Mere" when knows(actor, auditor_known) once only {
     Says "Quill does not laugh. He pours himself a glass, looks at it, and does not drink it. 'A creditor,' he says. 'Well. That's the first thing anybody's told me about this business that I understand.' He turns the glass. 'Every creditor can be dealt with, Assessor. That's what a creditor is: somebody who would rather have something than nothing. Find out what it would take instead of the whole.' He looks out of the good window at the Bowl, the terraces, the Ward at the bottom. 'You won't like where that arithmetic goes. I don't. But I'll do it in front of the Council if you won't, because somebody should.'".
   }
   // What can be laid before the Council of the thing that reads the count.

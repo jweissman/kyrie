@@ -138,7 +138,7 @@ PRIOR (says the Prior simply). To serve her. We kept her clock. Two hundred year
 *He smiles, and it is a young man's smile on an old face.*
 PRIOR. I don't need her to thank us. I'd only like her to know.
 (learn tobit_wants)
-> [id tobit_told] [once] [when tobitHonored(tobit)] Tell Prior Tobit what the Lady said about her clock
+> [id tobit_told] [once only] [when tobitHonored(tobit)] Tell Prior Tobit what the Lady said about her clock
 *The Prior listens with his eyes shut. It is today. When you have finished he sits on his bench under the swinging brass sun until the pendulum has gone over twice.*
 PRIOR. Two hundred years, (beat) we said it was still the day. And she says it is today.
 *He opens his eyes.*

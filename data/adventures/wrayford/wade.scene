@@ -170,7 +170,7 @@ SITUATION kit-hands at carters_yards
 [if kit is at carters_yards] [unless you know kit_driving] [when not dark()] *Kit's hands on the grease-brush are scrubbed raw, but there is black in the creases of the knuckles that will not come out. Grease, or something else.*
 ---
 SCENE maudie-hymn with maudie
-> [id maudie_hymn] [once] [if homecomer] [if you know wade_hymn] Tell your mother that he sang on the road
+> [id maudie_hymn] [once only] [if homecomer] [if you know wade_hymn] Tell your mother that he sang on the road
 *Her hands stop in the dough.*
 MAUDIE (she says). Carry me over.
 *It is not a question.*

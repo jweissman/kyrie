@@ -264,7 +264,7 @@
     On discuss { Assert {t}_kit(actor). Assert {t}_blessed(actor). }
   }
   // The one not taken, closed, and said so where it is asked.
-  Topic {t}_bless_spent with {priest} "Ask {{priest}} to bless you against the dead" when {t}_kit_hand(actor) once {
+  Topic {t}_bless_spent with {priest} "Ask {{priest}} to bless you against the dead" when {t}_kit_hand(actor) once only {
     Says "'The Company spent its offering on {handname},' says {{priest}}.".
   }
   Topic {t}_hand_spent with {hand} "Ask {{hand}} to come down with you" when {t}_blessed(actor) and not willing({hand}, actor) once {

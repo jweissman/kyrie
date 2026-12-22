@@ -268,7 +268,7 @@ IMKE. Skellet. It is a lake. They say there is a steeple under it, and there is 
 *She sets her stick across her knees.*
 IMKE. I was forty when it came. I came here with a kettle on my back. You do not forget the road a kettle walks.
 (imkeSkellet)
-> [id imke_pot] [once] [when imkeOpen(party) and imkeSkellet(party) and knows(party, skellet_pot) and not knows(party, ash_known)] Tell Imke about the Captain and her pot
+> [id imke_pot] [once only] [when imkeOpen(party) and imkeSkellet(party) and knows(party, skellet_pot) and not knows(party, ash_known)] Tell Imke about the Captain and her pot
 *Imke is quiet so long that you think she has not heard.*
 IMKE. In the hungry year, (beat) I kept the ash-kitchen at the relief camp. Two hundred a day, out of one kettle. The camp's own was whatever the fen gave: a grain, a fish, a green, a salt, and I will not tell you which, because you will taste it wrong and learn more. Sorrel, from the dyke, is the one I will give.
 *A pause.*

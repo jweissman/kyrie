@@ -38,6 +38,25 @@ describe('the names a scene script reads', () => {
     expect(names.thing('heron')).toBe('heron');
     expect(names.thing('lectern')).toBe('exemplar');
   });
+  // Who speaks where a word names two of the cast (OR-9547): the first of them had, whatever was being told.
+  it('takes a word two are called by for whoever is in view, and says no one\'s title alone', () => {
+    const names = new SceneNames();
+    names.cast.push({ id: 'voss', name: 'Master Ilbrand Voss', also: [], roles: [] },
+      { id: 'children', name: 'the gap boys', also: [], roles: ['three children with a rope'] },
+      { id: 'orlick', name: 'Master Orlick', also: [], roles: [] },
+      { id: 'wardens', name: 'the wardens', also: [], roles: ['three wardens with staves'] });
+    expect(names.speaker('MASTER', true, ['orlick'])?.id).toBe('orlick');
+    expect(names.speaker('THREE', true, ['wardens'])?.id).toBe('wardens');
+    expect(names.speaker('MASTER')).toEqual({ id: 'voss', tag: 'Master Ilbrand Voss' });
+    expect(names.speaker('VOSS')?.tag).toBe('Voss');
+    expect(names.speaker('MASTER VOSS', true, ['orlick'])?.id).toBe(undefined);
+  });
+  it('names in a passage whoever is named by the most of it', () => {
+    const names = new SceneNames();
+    names.cast.push({ id: 'prest', name: 'Mr Prest', also: [], roles: [] }, { id: 'pyne', name: 'Mr Pyne', also: [], roles: [] },
+      { id: 'joan', name: 'Mistress Joan Pickersgill', also: [], roles: [] });
+    expect(names.mentions('Mr Pyne wraps a loaf for Mistress Pickersgill.')).toEqual(['pyne', 'joan']);
+  });
   // The module's own Kyr beside its scripts (OR-8636): the scene raise had left Hal Brewin, declared in quell.kyr, no
   // pronoun, and every line of his tagged "they say".
   it('reads whom the module\'s own Kyr declares, with their pronouns', () => {

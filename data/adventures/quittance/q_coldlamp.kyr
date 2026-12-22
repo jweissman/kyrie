@@ -221,7 +221,7 @@ Module quittance "Quittance" {
     Says "'The men,' says Lord Gaunt-Halloran, 'are a matter for Mr Gudgeon.' He turns the page of nothing. 'We were speaking of the future.'".
   }
   // ── The steward ─────────────────────────────────────────────────────────────────────────────────────────
-  Topic cl_t_grievance with threlfall "Ask Threlfall what ails the stokers" when not cl_stewardSide(wynne) once {
+  Topic cl_t_grievance with threlfall "Ask Threlfall what ails the stokers" when not cl_stewardSide(wynne) once only {
     Says "'Half a day,' says Threlfall. 'Docked. A pilot goes out on a man's shift, it goes down against him. Pilot-neglect. Six a month, the Company reckons.' He holds up a thumb and finger a hair apart. 'They do go out. All the lamps, yard and street, in one breath, and back in the next, and the man minding them is down for neglect, because there has to be a man.' He taps the ledger. 'Six half-days a month, a man. I'll not make a speech. Prove it wasn't us and I'll buy the tea.'".
   }
   Topic cl_t_side with threlfall "Tell Threlfall the pilots go out in step across the whole Quarter, and you have seen it" when knows(party, d_pilots_step) and not cl_stewardSide(wynne) {

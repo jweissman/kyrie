@@ -1,6 +1,6 @@
 Module wrongboat "The Wrong Boat" {
   // ── Bess, face to face ──────────────────────────────────────────────────────────────────────────────────────────
-  Topic bess_where with bess "Hear what Bess has to say" when confronted(party) and not bessMet(party) and not bessTook(party) once {
+  Topic bess_where with bess "Hear what Bess has to say" when confronted(party) and not bessMet(party) and not bessTook(party) once only {
     Says "'You have a hamper,' says Bess. 'Or you had. Mother Cobbold gave it you.' She wipes her hands on her sleeves. 'Tom made the thing inside for our wedding. Everyone sings his tune. That box is the bit he made for me. Brill wants the verse under the comb. Don't give it him. Where is it?'".
   }
   Topic bess_give with bess "Put the box in her hands" answering bess_where when holding(actor, music_box) and not bessMet(party) {
@@ -50,7 +50,7 @@ Module wrongboat "The Wrong Boat" {
     Greets "A small, brown, upright woman of sixty with a boathook for a stick looks at you. 'Yes,' she says.".
     Greets again "Una Rendle's boathook comes down once on the ferry-stage, like a gavel. 'Yes,' she says. It is, you gather, a complete sentence, and a different one from last time.".
   }
-  Topic una_cross with una "Ask Una to put you across" when true once {
+  Topic una_cross with una "Ask Una to put you across" when true once only {
     Says "'Carrying?' says Una.".
   }
   Topic una_refuse with una "Ask Una again, with the stage as it is" answering una_cross when stageHot() {

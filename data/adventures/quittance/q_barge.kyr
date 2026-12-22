@@ -159,7 +159,7 @@ Module quittance "Quittance" {
   Topic bg_veasey_ask with bg_veasey "Ask Mistress Veasey about the Margaret" when true once {
     Says "'She was a good barge,' says Mistress Veasey. 'Eleven years. A sound hull, a sound master, a sound cargo. Nothing in her was not sound.' The needles continue. 'She went down at her moorings on a still night, which is what barges do. I am insured. I am told it is in hand.'".
   }
-  Topic bg_veasey_papers with bg_veasey "Lay the manifest and the count before Mistress Veasey" when knows(actor, bg_count_short) once {
+  Topic bg_veasey_papers with bg_veasey "Lay the manifest and the count before Mistress Veasey" when knows(actor, bg_count_short) once only {
     Says "Mistress Veasey looks at the figures as one looks at weather. 'I do not doubt your arithmetic,' she says. 'I have kept barges for twenty years. I know what is in my hold.' She counts a row. 'I do not understand why you have brought me numbers. Numbers are Mr Orpwood's.'".
   }
   Action bg_veasey_hands(actor: group) "Watch Mistress Veasey's needles while you ask who lay in the hold" {

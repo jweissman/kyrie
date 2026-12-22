@@ -124,7 +124,7 @@ Module caught_below "Someone caught below" {
   Topic plans_lame with guest "Ask {guest} what they mean to do" when freedBy(guest, party) and state(guest, lame) {
     Says "'I can't walk on it,' says {guest}. 'Not alone. Give me an arm and I'll hop the whole way if I have to.'".
   }
-  Topic home_thanks with guest "Speak with {guest}" when returned(guest) once {
+  Topic home_thanks with guest "Speak with {guest}" when returned(guest) once only {
     Says "'I owe you,' says {guest}. 'Next time I'll leave the old workings to the rats.'".
   }
 

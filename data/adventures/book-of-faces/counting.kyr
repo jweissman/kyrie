@@ -95,7 +95,7 @@ Module ombra "The Book of Faces" {
   Topic ct_lacke_registrar with lacke "Ask the Warden whether he knew the Registrar" when ctDay(actor) and at(lacke, locks_office) and knows(actor, marrick_dead) once {
     Says "The keyhole of the mask does not move. 'The Office of Locks holds the Registrar's memory in the highest regard. I was of her last congregation, but not, I think, a conspicuous member.' It is a very clean sentence. It has been washed more than once. 'Her loss is a sorrow to every door in Ombra.'".
   }
-  Topic ct_lacke_book_warrant with lacke "Show the Warrant, and ask to see the strongroom's book" when ctDay(actor) and at(lacke, locks_office) and warrantLive() and not ct_lacke_burned(lacke) once {
+  Topic ct_lacke_book_warrant with lacke "Show the Warrant, and ask to see the strongroom's book" when ctDay(actor) and at(lacke, locks_office) and warrantLive() and not ct_lacke_burned(lacke) once only {
     Says "He reads it twice, which takes him no time at all. 'The Stranger's Warrant. How very rare.' He rises, goes through the small door, and is gone for as long as it takes to wind a clock. When he returns he lays on the desk a ledger so spotless that it looks laundered: every column in a single hand, every total exact. 'The Office is, I think, in order.' You turn the pages. It is the loveliest book you have ever seen, and nothing in it is out of place, which is itself a place.".
     On discuss { Assert knows(actor, ct_book_clean). }
   }
@@ -103,11 +103,11 @@ Module ombra "The Book of Faces" {
   Topic ct_lacke_cold with lacke "Say something to the Key" when ctBare(actor) and at(lacke, locks_office) once {
     Says "'The Office does not receive,' says the Key to the wall at your left, 'what has not been issued a face.' It rings a small brass bell for a clerk, who looks at you, and does not.".
   }
-  Topic ct_lacke_burglar with lacke "Knock again" when ctBurglar(actor) and at(lacke, ct_locks_parlour) once {
+  Topic ct_lacke_burglar with lacke "Knock again" when ctBurglar(actor) and at(lacke, ct_locks_parlour) once only {
     Says "The clocks tick on the other side of the door. After a time the voice says, with immense weariness, 'You will take your mask off, or you will go away. It is quite simple. I have a window and I am not above it.'".
   }
   // The night register.
-  Topic ct_lacke_clocks with lacke "Ask him about the clocks" when ctNight(actor) and at(lacke, ct_locks_parlour) once {
+  Topic ct_lacke_clocks with lacke "Ask him about the clocks" when ctNight(actor) and at(lacke, ct_locks_parlour) once only {
     Says "'Forty-one,' he says, 'if you count the one in my pocket, which I do not.' He lifts the candle toward the nearest. 'The Sleeves keep each their own hour, you know. The Concord has no common noon; a common noon would be a common face. So the Row's clocks say one thing, the Drip's another, the Hill's a third, and I have bought, in nineteen years, every honest estimate of the time in Ombra.' He winds one a quarter-turn. 'It is the only form of collecting that has never made me feel clever. I should like to know what hour it is. Only that.'".
     On discuss { Assert knows(actor, ct_clocks_fact). }
   }
@@ -237,7 +237,7 @@ Module ombra "The Book of Faces" {
   Topic ct_assessor_cold with assessor "Say something to the Assessor" when ctBare(actor) once {
     Says "'The Hall weighs things,' says the Assessor, to the beam, and sets a cheese on it with great gentleness. 'It is not an instrument for what is not entered.'".
   }
-  Topic ct_assessor_cockle with assessor "Speak to the Assessor as a baker speaks to one" when ctDay(actor) and wears(actor, face_cockle) and not ct_assessor_warm(assessor) once {
+  Topic ct_assessor_cockle with assessor "Speak to the Assessor as a baker speaks to one" when ctDay(actor) and wears(actor, face_cockle) and not ct_assessor_warm(assessor) once only {
     Says "The bronze tilts. 'A Cockle,' she says, and for the first time the voice has a slope in it, as a floor has toward the oven. 'Which oven?' You say the Drip. 'My husband baked in the Drip, in Weaver's Alley, twenty-six years, sixteen ounces to the pound or he said he was robbing God. He died the spring before I drew. The Registrar read my name off a card, you know. She did not look at the Urn.' She looks at her hands on the beam. 'I thought it was a mistake. I am told the Offices sometimes are.'".
     On discuss { Assert ct_assessor_warm(assessor). Assert knows(actor, ct_widow_story). }
   }
@@ -319,7 +319,7 @@ Module ombra "The Book of Faces" {
   Observe ct_cob_shamed_now near ct_cob when ct_cob_shamed(party) and publicHours() "Cob weighs without a word. He has stopped patting the drum on its hook; it has been wiped; and he looks at it, now and then, as at a relation who has been in prison.".
   Observe ct_assessor_form near assessor when ct_pound_exposed(party) and publicHours() "On the Assessor's rail, pinned under the cheese, is a form in her hand with a very small tick at the foot of it, which is the first thing on that rail in a year that anybody has seen her write for herself.".
   Observe ct_tebbit_polite near ct_marl when (ct_marl_squeezed(party) or ct_marl_bluffed(party)) and publicHours() "The stout Magpie has risen, half an inch, as you come in. It is the courtesy of a man who has decided to be exactly as polite to you as he would be to the weather.".
-  Topic ct_cob_cold with ct_cob "Say something to the beam-keeper" when ctBare(actor) once {
+  Topic ct_cob_cold with ct_cob "Say something to the beam-keeper" when ctBare(actor) once only {
     Says "'The beam weighs the Faced,' says Cob, kindly, to his bench. 'I'm that sorry. It's the rule.' He weighs a loaf for no one, to be doing.".
   }
   Action ct_borrow_pound(actor: group, site: place) "Ask Cob to lend the market's pound, for the Assessor's annual assay" with ct_cob {
@@ -399,7 +399,7 @@ Module ombra "The Book of Faces" {
   Topic ct_marl_bread with ct_marl "Ask the stout tallyman what moves the price of bread" when ctDay(actor) once {
     Says "'Weather,' says the Magpie warmly, 'and custom. Never underrate custom. A thing nobody remembers starting is the only thing nobody can stop.' He eats a corner of the cake. 'The Drip likes a cheap loaf; the Row likes a cheap flour; the Hall likes a tidy beam. The three of them, in my experience, never meet.' He appears to find this restful. 'You are not from here. You will find the rain is the only thing in Ombra that has to be accounted for.'".
   }
-  Topic ct_marl_cold with ct_marl "Say something to the Magpie" when ctBare(actor) once {
+  Topic ct_marl_cold with ct_marl "Say something to the Magpie" when ctBare(actor) once only {
     Says "He looks, with great politeness, at a place four feet to your left, and eats his cake.".
   }
   Action ct_squeeze_marl(actor: group, site: place) "Tell Tebbit by name what an ounce a pound comes to in ten years" with ct_marl {
@@ -450,7 +450,7 @@ Module ombra "The Book of Faces" {
     Says "He does not answer you. He leans across, with the unhurried courtesy of a man who has found a use for an audience, to the table behind, where a colleague is nursing a long face. 'Seventeen short,' he says aloud, to the whole room, 'in the Candlemakers' till, at the quarter. The books are seventeen short, Master Magpie, and the last page is where one would look.' The colleague goes white. Nobody in the room turns a head. 'By whom?' says the tallyman gently, over his shoulder, to you. 'A sum has no face.' He writes 17 on the wall, where it will be wiped out by the boy by noon. 'It is the only sort of statement the Concord has never been able to find a rule against. Arithmetic. They tried once, I'm told. It came out even.'".
     On discuss { Assert knows(actor, ct_reckoning). }
   }
-  Topic ct_tally_cold with ct_tally "Say something to the tallyman" when ctBare(actor) once {
+  Topic ct_tally_cold with ct_tally "Say something to the tallyman" when ctBare(actor) once only {
     Says "'Seventeen,' says the tallyman, to the street, in a voice of such neutrality that you are not sure whether it is a price, a remark about the weather, or the cold thing he has to say to the Bare.".
   }
   // The hawker of clocks on the Exchange floor, who answers anyone, having never had the luxury of a rule.
@@ -503,7 +503,7 @@ Module ombra "The Book of Faces" {
     Says "'By Warrant,' she says, 'or the Board's order.' Then, very quickly, so that it is hardly a sentence: 'Not at noon. At noon the Warden walks the Floor, and the clerk eats at her desk, and a clerk at her desk cannot be said to have been anywhere else.' She turns a page. 'I have said nothing about noon.'".
     On discuss { Assert knows(actor, ct_noon_hint). }
   }
-  Topic ct_fenn_cold with fenn "Say something to the clerk" when ctBare(actor) once {
+  Topic ct_fenn_cold with fenn "Say something to the clerk" when ctBare(actor) once only {
     Says "The Heron's cowl moves a quarter of an inch toward you and returns. 'The Office is not open to the unfaced,' she says, to the desk, with something that, in a person less afraid, might be apology.".
   }
   // Insight: watch what she does with her sleeve. A failure spoils the day.

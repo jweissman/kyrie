@@ -33,7 +33,7 @@ Module pentrice "Gosse's Company" {
   // ── Coming to the company ───────────────────────────────────────────────────────────────────────────────────────
   // Said wherever he is (the loft by day, the taproom of an evening); what he has to tell depends on whether the play has
   // come yet, or is still in the ostler's keeping.
-  Topic gosse_back with gosse "Tell Gosse you have come, as you said on the green" when knows(actor, joined) and not toldGosseCame(actor) and bookCome(pentrice) once {
+  Topic gosse_back with gosse "Tell Gosse you have come, as you said on the green" when knows(actor, joined) and not toldGosseCame(actor) and bookCome(pentrice) once only {
     Says "Gosse gets up and embraces you, which is like being embraced by a feather bed with opinions. 'Faithful!' he says. 'Hepzibah, the faithful one has come.' Hepzibah, without looking up, writes something in the book. 'You lodge here, in the loft, for nothing, because nothing is what we have. You will carry, you will hold the book, you will very possibly act.' He holds you off at arm's length. 'And something has happened, my friend. A play has come to us. Out of the air.'".
     On discuss { Assert toldGosseCame(actor). }
   }
@@ -55,11 +55,11 @@ Module pentrice "Gosse's Company" {
   Topic gosse_tally with gosse "Tell Gosse you are signed on as a tallyman with the Office for the week" when tallyman(actor) once {
     Says "Gosse stares at you, and then laughs until he has to sit down on a hamper. 'A tallyman!' he says. 'The Office pays you sixpence a night to sit in the front row and count my sins! My friend, I will give you sins worth counting.' He wipes his eyes. 'Stay a tallyman. Sit on the grey bench. A friend in the front row is worth two in the wings.'".
   }
-  Topic gosse_profession with gosse "Tell Gosse you are of the profession yourself" when craft(actor, craft_stage) and not knows(actor, freed) once {
+  Topic gosse_profession with gosse "Tell Gosse you are of the profession yourself" when craft(actor, craft_stage) and not knows(actor, freed) once only {
     Says "Gosse looks at you as one player looks at another across a green: the hands, the feet, the way you stand when you are not standing for anyone. 'So you are,' he says. 'So you are. Then you know what this is,' and he spreads his arms as if to take in every company that ever was. 'You know what four days are. God help you, you know.'".
   }
   // ── Gosse ───────────────────────────────────────────────────────────────────────────────────────────────────────
-  Topic gosse_patent with gosse "Ask Gosse about the Patent" when not knows(actor, freed) once {
+  Topic gosse_patent with gosse "Ask Gosse about the Patent" when not knows(actor, freed) once only {
     Says "'A roof,' says Gosse. 'Forty-one years I have played under the sky, on greens and in barns and in the yards of inns, and I have been rained on in every country of Imbar. The Patent is the Wheel, my friend, the Wheel itself, for us, every night, for as long as there is a company called Gosse's. A house. No more roads.' He looks at the window. 'Hepzibah thinks I am too old to stop walking. Hepzibah thinks a great many things she does not say, which is why I have kept her thirty-four years.'".
   }
   Topic gosse_riot with gosse "Ask Gosse about the last time he played in Pentrice" when true once {
@@ -143,7 +143,7 @@ Module pentrice "Gosse's Company" {
   Topic hepz_letters with hepzibah "Tell Hepzibah you have read the letters in the chest" when knows(actor, letters_read) once {
     Says "Hepzibah goes on writing for a while. 'Eleven years,' she says. 'I found them looking for a skull.' She blots the line. 'I put them back. He doesn't know I know. I'd thank you not to tell him, and not to tell me any more about them, and to remember that I am fifty-nine and have prompted that man through four thousand nights and could prompt him through this one.' She looks at you over her spectacles. 'He has to say it himself. Somewhere he can't take it back.'".
   }
-  Topic gosse_hepz with gosse "Ask Gosse about Hepzibah" when bookCome(pentrice) and not gosseMeans(gosse) once {
+  Topic gosse_hepz with gosse "Ask Gosse about Hepzibah" when bookCome(pentrice) and not gosseMeans(gosse) once only {
     Says "Gosse is a long time answering. 'You have read the epilogue,' he says. 'Who walks first. The Ghost walks first, and then Pomfret, and then everybody, and at the end Pomfret turns to the house and asks their pardon, and asks a lady for her hand, because it is a comedy.' He looks across the room at Hepzibah, who has her back to him. 'I shall not ask the house. I shall turn to the wing, where she is, with the book, and ask her. On the stage, in front of the City, so that I cannot take it back.' He clears his throat. 'Will you see that she is there? In the wing, at the end. It is the one thing I ask.'".
     On discuss { Assert gosseMeans(gosse). }
   }

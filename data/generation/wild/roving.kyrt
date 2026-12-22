@@ -35,7 +35,7 @@
 >> lead
   // And once that is known, the time of day: someone met on the road can always be spoken to (the cold playtest, 14
   // November: a pedlar who lifted his staff from a long way off could not be talked to at all; CO-07).
-  Topic {r}_road with {r} "Pass the time of day with the pedlar" when knows(actor, {site}_found) once {
+  Topic {r}_road with {r} "Pass the time of day with the pedlar" when knows(actor, {site}_found) once only {
     Says "'Mind how you go: the dogs are close this year,' says the pedlar. 'I'm for {town}, if the weather holds.' And {he} goes on along the track, the staff going before.".
   }
 --- any shepherd 3

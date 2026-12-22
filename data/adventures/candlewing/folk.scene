@@ -114,7 +114,7 @@ DAMMARY. A village afraid of its own wood. Two hundred years sitting in the dark
 *She turns the taper over in her hand.*
 DAMMARY. I mean to have one evening in the year when Wennock is looked at.
 (learn reeve_hush)
-> [once] [when knows(party, pale_known)] Tell Dammary the moths steer by white light
+> [once only] [when knows(party, pale_known)] Tell Dammary the moths steer by white light
 DAMMARY. By Pennet's say-so. She has also said they steer by a star.
 *She does not look at the lanterns.*
 DAMMARY. And if they come down, they come down. It is a moth.
@@ -153,7 +153,7 @@ OSWIN. Soda, ash, and a trick with the sand that I will take to the grave. It is
 OSWIN. Never. I came for the lanterns. Nobody said what they were lit for. I thought a fair.
 *He puts the lantern down, quite gently.*
 (learn oswin_never)
-> [once] [when knows(party, pale_known)] Tell Oswin the moths steer by white light
+> [once only] [when knows(party, pale_known)] Tell Oswin the moths steer by white light
 OSWIN. Ah.
 *For a long moment he says nothing. Then he takes off the apron, and folds it, and puts it on the bench.*
 OSWIN. I can blow amber. Iron and a little manganese. I would want sand from the mere: mine is too clean. Two hours at the furnace. Eight in coin, for the iron is dear. I would have done it if anyone had said.

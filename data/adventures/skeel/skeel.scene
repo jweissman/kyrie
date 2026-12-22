@@ -108,7 +108,7 @@ CUDDY. Only the withies were wrong, after. Three of them out by Scarth Bank, pul
 *He rings the bell, very softly.*
 CUDDY. You don't, in Skeel.
 (learn withies_moved)
-> [id cuddy_wet] [once] [if caughtByFlood] Tell Cuddy Pascoe the sea caught you on the Strand
+> [id cuddy_wet] [once only] [if caughtByFlood] Tell Cuddy Pascoe the sea caught you on the Strand
 *He stops smiling and looks at you properly, up and down, the way you look at someone to count their legs.*
 CUDDY (he says). Four hours. And the fifth is the sea's.
 *Then he rings his little bell at you, softly, twice, which you understand is what he does instead of saying he is glad you are alive.*

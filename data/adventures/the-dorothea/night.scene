@@ -11,7 +11,7 @@ HESTER. Foreign, I'm told. My mother thought it was Aenean and my father thought
 (learn receipt_seen)
 ---
 SCENE quint-receipt with quint
-> [id quint_receipt] [once] [if you know receipt_seen] Ask Odile Quint to read the paper on the Gull's wall
+> [id quint_receipt] [once only] [if you know receipt_seen] Ask Odile Quint to read the paper on the Gull's wall
 *She stands in front of it with her hands behind her back for a time that Hester Gull plainly finds improper, and then she reads it aloud, a line at a time, in a language the kitchen has not heard since the frame was bought. Hester Gull sits down. When Quint has finished she is quiet.*
 HESTER. It is not a lease. It is not a charter either. I will not give you a translation, because I would be improving it, and the one thing I am sure of is that it was not written to be improved.
 *She looks a moment longer at the small device in the corner.*

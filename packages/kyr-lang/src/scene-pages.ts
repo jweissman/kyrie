@@ -240,7 +240,7 @@ export class ScenePages {
   }
   private static firstSpeaker(beats: readonly Beat[], at: PageWhere): string | undefined {
     for (const b of beats) {
-      if (b.kind === 'speech' && !/^(PROTAGONIST|YOU)$/.test(b.speaker)) { return at.names.speaker(b.speaker)?.id; }
+      if (b.kind === 'speech' && !/^(PROTAGONIST|YOU)$/.test(b.speaker)) { return at.names.speaker(b.speaker, true, [at.own, at.with])?.id; }
     }
     return undefined;
   }
@@ -354,7 +354,7 @@ export class ScenePages {
     }
     for (const [word, beats] of sections.filter(([, beats]) => beats.length)) {
       const lines: import('./module').EventLine[] = [];
-      const told = SceneTold.told(beats, { ...at, who: 'party' }, lines).text;
+      const told = SceneTold.told(beats, { ...at, who: 'party', own: page.id }, lines).text;
       const cry = ['Warns', 'Comes', 'Pleads'].includes(word) && lines.some(l => l.by) ? lines : undefined;
       parts.push(`${word} ${cry ? ModuleWriter.passage(cry) : this.quoted(told)}.`);
       fields = fields && [...fields, PersonFields.words(word === 'Greets again' ? 'GreetsAgain' : word, told, undefined, cry)];

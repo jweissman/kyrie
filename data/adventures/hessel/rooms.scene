@@ -305,7 +305,7 @@ DR. I gave her quiet nights. I would have married her granddaughter, and been ki
 *He smiles, and it does not quite arrive.*
 DR. Hope is the cheapest physic. I never charge for it. I could not afford to.
 (hartoppFaced) (hartoppOffered)
-> [id hartopp_son] [once] [if hartoppFaced] [if you know hartopp_pumpers_son] [when not hartoppRuined(hartopp)] Tell Dr Hartopp the pumper says good morning
+> [id hartopp_son] [once only] [if hartoppFaced] [if you know hartopp_pumpers_son] [when not hartoppRuined(hartopp)] Tell Dr Hartopp the pumper says good morning
 *For a moment Dr Hartopp's face is a boy's, under a counter, washing glasses. Then it is a physician's again.*
 DR. Does he.
 *He stands, and goes to the window, which looks down Doctors' Walk to the Abbey Yard and the steam and, below it, the Old Town's roofs.*

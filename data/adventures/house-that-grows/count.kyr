@@ -49,7 +49,7 @@ Module hhg "The House That Grows" {
     On success { Assert htgGlassGone(actor). Retract at(htg_sabine, barley). Retract at(htg_panes, barley). Assert befell(glass_mage_served). Increase quantity(actor, gold) by 8. }
     Result "Sabine gives you eight marks from her case. The wardens lift their board into the room and follow her through.".
   }
-  Topic htg_ri_oath with haddo "Tell Haddo your company is sworn to the Rì" when befell(company_sworn_ri) and not knows(actor, htg_ri_word) once {
+  Topic htg_ri_oath with haddo "Tell Haddo your company is sworn to the Rì" when befell(company_sworn_ri) and not knows(actor, htg_ri_word) once only {
     Says "Haddo points out the old path through the barley. 'The watchers have enough to watch,' he says. 'You can pass without their mark.'".
     On discuss { Assert knows(actor, htg_ri_word). }
   }
@@ -59,7 +59,7 @@ Module hhg "The House That Grows" {
     On success { Assert htgRiAid(actor). Increase quantity(actor, gold) by 2. }
     Result "Haddo walks you past the watchers. He slips two marks into your hand for the west road.".
   }
-  Topic htg_ash_oath with haddo "Tell Haddo your company is sworn to the Ash" when befell(company_sworn_ash) and not knows(actor, htg_ash_word) once {
+  Topic htg_ash_oath with haddo "Tell Haddo your company is sworn to the Ash" when befell(company_sworn_ash) and not knows(actor, htg_ash_word) once only {
     Says "Haddo puts his bucket over the well. 'Not while that name is on your board,' he says. 'Go to the pond for water.'".
     On discuss { Assert knows(actor, htg_ash_word). }
   }

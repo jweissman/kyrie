@@ -8,7 +8,7 @@ SITUATION lore-registry-perrin at counting_house
 [when befell(perrin_lives)] *A clerk has pinned a slip to the end of a row, in a southern hand that is not the Registry's: PERRIN HALYARD, ENTERED AMONG THE DEAD, IS ALIVE. STRIKE. The head clerk reads it twice. 'We do not strike the dead,' he says. 'We have no mark for it.' The slip stays on the board all week.*
 ---
 SCENE lore-finder-letter with finder
-> [id lore_finder_letter] [once] [if you hold collegium_letter] Show the Finder the letter of the Lesser Instruments
+> [id lore_finder_letter] [once only] [if you hold collegium_letter] Show the Finder the letter of the Lesser Instruments
 *Pannick holds the letter at arm's length, as if it might be contagious.*
 ODO. Corran. Collects. They collect brass off me every year and pay in thanks. I hold it for its owner, you understand. It is on the label.
 *He taps one of his eleven pockets.*

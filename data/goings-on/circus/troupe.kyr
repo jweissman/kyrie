@@ -140,7 +140,7 @@ Module circus "Wapshott's Peregrine Circus" {
   Topic wap_money with wapshott "Ask the Colonel how the circus is doing for money" when true once {
     Says "'Splendidly,' says the Colonel. 'Brilliantly. The houses are full, the public is enraptured, and the money comes in like the tide.' A pause. 'And goes out like it. Ask Ada. No, don't ask Ada; she will show you the book, and the book is a pessimist.'".
   }
-  Topic wap_honest with wapshott "Tell the Colonel that some of his bills are not true" when knows(actor, wapshott_dreams) once {
+  Topic wap_honest with wapshott "Tell the Colonel that some of his bills are not true" when knows(actor, wapshott_dreams) once only {
     Says "The Colonel looks genuinely hurt. 'Not true? My friend. A bill is not a sworn statement. A bill is a promise of wonder. If I put THE SYLPH OF THE WIRE, A LADY OF THE AIR FROM THE COURTS OF THE EAST, I promise you a lady of the air, and she is one, I have seen her up there, and as for the courts of the East, everybody comes from the east of somewhere.' He puts a hand on your shoulder. 'Nobody ever came out of Wapshott's feeling they had been cheated. Some of them came out feeling they had been magnificently cheated. That is a different thing. That is art.'".
   }
 

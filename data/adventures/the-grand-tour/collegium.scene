@@ -174,7 +174,7 @@ SCENE tolley-chapter with tolley
 > [id tolley_chapter] [once] [when tolleyFriend(tolley) and heardFall()] Ask Mr. Tolley what the Rector has dictated about the night Perrin Halyard fell
 *He looks round, though there is nobody to see. 'She's done it four times.' He gets out his pad and turns back through it. 'Chapter Thirty-One, The Halyards' Reception. The first time, the morning after: I came down on the eleven o'clock basket, shaken by the height, and could not sleep. The second time she struck out shaken by the height. The third time it was the ten o'clock. The fourth time, and that's the one going to the Courant, it was the nine o'clock, with the rest of the House, and she was in her bed by ten.' He shuts the pad. 'I don't know what it means. I know she doesn't change things. She never changes anything. She says it's vulgar to revise.'*
 (learn chapter_rewritten)
-> [id tolley_bell] [once] [when knows(actor, bell_borrowing) and knows(actor, bell_road) and knows(actor, tolley_line)] Show Tolley Cavel's rubbing beside the line over the House gate
+> [id tolley_bell] [once only] [when knows(actor, bell_borrowing) and knows(actor, bell_road) and knows(actor, tolley_line)] Show Tolley Cavel's rubbing beside the line over the House gate
 EDWIN. A promise has a side beyond the speaker. I thought that side was a person.
 *He turns the rubbing so that the missing tooth faces the House.*
 EDWIN. It can be a thing they are owed. A debt. A bell. A gate.
@@ -232,7 +232,7 @@ EVENT glass_heard once when state(cabinet, broken) and openHours()
 ---
 // Given by a word of the Rector's, if she owes the company two.
 SCENE quance-ember with quance
-> [id quance_ember] [once] [if you know ember_alive] [when not emberFreed(museum)] Ask the Rector to let the ember in Cabinet Fourteen go home
+> [id quance_ember] [once only] [if you know ember_alive] [when not emberFreed(museum)] Ask the Rector to let the ember in Cabinet Fourteen go home
 MAGISTRA (CONT'D). The ember.
 *She sighs.*
 MAGISTRA. Evander's been at you. He's been at me for years.

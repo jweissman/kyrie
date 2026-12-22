@@ -40,9 +40,9 @@ PERSON crew: Brannoc's crew, at cutting_face
 Role "miners, cutting". Ancestry human. Calling commoner. Numbers 6. Peaceable.
 ---
 SCENE brannoc-quota with brannoc
-> [id brannoc_quota] [once] [when cutting(brannoc)] Ask Overseer Brannoc to stop cutting
+> [id brannoc_quota] [once only] [when cutting(brannoc)] Ask Overseer Brannoc to stop cutting
 *Brannoc looks at you as if you were a fall of rock he had not planned for. 'I have a quota,' he says. 'The Margravine has a war. Harle has a host. When the quota is met, I stop. When the seal says stop, I stop.' He turns back to his tally board. 'Not before.'*
-> [id brannoc_blood] [once] [if you know salt_is_blood] [when cutting(brannoc) and stirring(fells) < 6] Tell Overseer Brannoc what he is cutting
+> [id brannoc_blood] [once only] [if you know salt_is_blood] [when cutting(brannoc) and stirring(fells) < 6] Tell Overseer Brannoc what he is cutting
 *Brannoc hears you out. 'Blood,' he says. 'Salt is salt. A mountain is a mountain. I've cut through ghosts before, in Ebb, and the ghosts were miners' wives with lanterns.' He chalks a new line on the tally board. 'Go home.'*
 > [id brannoc_shaken] [if you know salt_is_blood] [when cutting(brannoc) and shaken(fells)] Tell Overseer Brannoc what moved under the face
 *Brannoc does not answer for a long time. There is salt-dust in his beard from the roof, from when the mountain turned over. 'I felt it,' he says at last. 'Under my hand. Like a horse under you when it's going to bolt.' He picks up the chalk, and looks at the tally board, and puts the chalk down. 'Crew,' he shouts down the drift. 'Down tools.'*
@@ -140,7 +140,7 @@ PERSON dream_boy: the dreamed shepherd, at dream_field
 Role "a boy asleep against a stone". Ancestry human. Peaceable. Seen when dreamt(viewer).
 ---
 SCENE dream-boy-talk with dream_boy
-> [id dream_boy_talk] [once] Wake the dreamed shepherd
+> [id dream_boy_talk] [once only] Wake the dreamed shepherd
 *The boy opens his eyes. They are the colour of red salt. 'He was happy here,' he says. 'Before. The sky was close and the grass was warm and we walked.' He looks up the meadow, to where the grass ends in grey, like ash. 'They eat it,' he says. 'From the edges. Every night there is less of it.' He shuts his eyes again.*
 (learn court_feeds)
 ---

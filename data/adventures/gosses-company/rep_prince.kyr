@@ -144,7 +144,7 @@ Module pentrice "Gosse's Company" {
     Says "The Prince is silent. 'That,' he says at last, 'is the one I could not do. Not because I am brave. Because I do not know where I would be if I were not here.' He glances at the skull. 'Everyone thinks I stay for revenge. I stay because I haven't got anywhere else I am a prince.'".
     On discuss { Assert tiernanLonely(actor). }
   }
-  Topic swale_prince with swale "Ask Swale to speak the Prince's lines to him as a player would" when e3On(rierdan) and at(swale, hm_hall) once {
+  Topic swale_prince with swale "Ask Swale to speak the Prince's lines to him as a player would" when e3On(rierdan) and at(swale, hm_hall) once only {
     Says "Swale rolls up a sleeve. 'The Prince has written a speech,' he says, 'and asked that I show him how to say it.' He turns to the empty hall. 'To be or not to be,' he begins, and stops. 'No. He writes better than that. It is, I regret to say, better.' He looks at you, stricken. 'Do I tell him it wants cutting?'".
   }
   Topic swale_cut with swale "Tell him it wants no cutting; he is the better writer" answering swale_prince when true {

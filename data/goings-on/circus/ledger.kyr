@@ -169,7 +169,7 @@ Module circus "Wapshott's Peregrine Circus" {
   Topic pruett_circus with pruett "Ask Mrs Pruett whether she goes to the circus" when true once {
     Says "'Every night they're here,' says Mrs Pruett, scraping. 'Back bench. It's a penny well spent.' A pause. 'I like the wire-walker. She has my mother's ankles. My mother could stand on a gate.' The knife stops. 'That's all.' It starts again.".
   }
-  Topic pruett_susan with pruett "Tell Mrs Pruett you know who the Sylph of the Wire is" when knows(actor, susan_pruett) and not reunited(pruett) once {
+  Topic pruett_susan with pruett "Tell Mrs Pruett you know who the Sylph of the Wire is" when knows(actor, susan_pruett) and not reunited(pruett) once only {
     Says "Mrs Pruett puts down the knife. She wipes her hands on her apron, very thoroughly, one finger at a time. 'She went off at fifteen,' she says, 'with my good knife and a rope I'd had for the washing. Left a note. YOU WILL HEAR OF ME.' She almost laughs. 'And I did. On the bills. MADEMOISELLE.' She picks the knife up again and does not use it. 'She's never once come down the lane. Eight years. I'll not go up there to her. I'll not stand in a field like a tinker's dog and be told she has a headache.' Her voice does not change at all. 'You tell her, if she wants her mother, her mother's where she left her.'".
     On discuss { Assert knows(actor, pruett_waits). }
   }

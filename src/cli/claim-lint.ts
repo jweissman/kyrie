@@ -50,7 +50,7 @@ export class ClaimLint {
       failure: a.failure.filter(c => c.call.name !== 'acquainted') }));
     const inert = new Set(Consequence.census({ ...module, actions: withoutTopicMemory }).map(x => x.id));
     const readers = this.readers(module);
-    return module.actions.filter(a => Consequence.own(a.id) && !a.movement && !a.searchPlace).flatMap(a => [
+    return module.actions.filter(a => Consequence.own(a.id) && !a.recalls && !a.movement && !a.searchPlace).flatMap(a => [
       ...this.learning(a, module, readers) ? [] : [{ claim: 'learning' as const, id: a.id, topic: !!a.topic }],
       ...this.will(a, inert) ? [] : [{ claim: 'will' as const, id: a.id, topic: !!a.topic }]]);
   }

@@ -97,7 +97,7 @@ Module circus "Wapshott's Peregrine Circus" {
     On discuss { Assert knows(actor, bishop_identified). Increase regard(jabez) by 2. }
   }
   Entity bishop_identified: fact "Wapshott's giant tortoise is the Bishop of the Menagerie Royal, a tortoise of Ascension given to the King by the Admiral, who strayed at the third town's ford on the last day of the last Progress, three hundred years ago.".
-  Topic jabez_bears with jabez "Tell Jabez about Bramble, the owlbear from the fair town's orchards" when knows(actor, margins_known) and (exhibit(bramble) or brambleLost(wapshotts)) once {
+  Topic jabez_bears with jabez "Tell Jabez about Bramble, the owlbear from the fair town's orchards" when knows(actor, margins_known) and (exhibit(bramble) or brambleLost(wapshotts)) once only {
     Says "'Grandchildren of the two that went over the wall!' Jabez is delighted. 'Grandchildren of grandchildren. Eating bees, Grandfather said. He was right.' He finds the line and taps it. 'Two Beares of the Owle Kind, very savage. Is she very savage?' You tell him about the honey and the net and the face. He laughs till he has to hold the table. 'That's the Orme in her,' he says. 'We always fed them honey on feast days. It's in the Book.'".
   }
 
@@ -213,7 +213,7 @@ Module circus "Wapshott's Peregrine Circus" {
   // Whose tortoise is he? Once the Household knows him, it may claim him; the company may give him back (and so,
   // if the Warrant comes, keep him after all), sell him to Fenwick, or ask the Colonel to keep him.
   Relation bishopHome(group). Relation bishopSold(group). Relation bishopKept(group).
-  Topic tobias_bishop with tobias "Tell Tobias that the tortoise in the menagerie is the Bishop of the Inventory" when knows(actor, bishop_identified) and exhibit(methuselah) and not bishopHome(methuselah) and not bishopSold(methuselah) once {
+  Topic tobias_bishop with tobias "Tell Tobias that the tortoise in the menagerie is the Bishop of the Inventory" when knows(actor, bishop_identified) and exhibit(methuselah) and not bishopHome(methuselah) and not bishopSold(methuselah) once only {
     Says "Tobias goes to the menagerie and kneels in the straw, in his good coat, and reads the shell with his finger as Hench did, and his lips move. 'He is the Crown's,' he says at last, unhappily. 'I mean, legally. He is the property of the Household, strayed, never sold, never given. My great-aunt will have to claim him. She will hate it; she hates claiming things.' He looks up at you. 'Unless the Colonel gives him back. Then it is a gift, not a claim, and gifts are recorded in the Book in red.'".
     On discuss { Assert knows(actor, bishop_claim). }
   }

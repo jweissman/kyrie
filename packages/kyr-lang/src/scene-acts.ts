@@ -13,7 +13,9 @@ import type { Change } from './module';
 export interface SceneWhere { file: string; names: SceneNames; phrases: MercyPhrases; seams: Seam[];
   declared: Map<string, string>; who: string; here?: string; page: string;
   // Whom the page is with: in view from its first line (SceneVoice).
-  with?: string }
+  with?: string;
+  // Whose own part it is (a PERSON's sections): who speaks there, where a name could be another's.
+  own?: string }
 // changes: the statements as the parser's own changes (OR-8392: a phrase's, MercyPhrases.changes; a glossary
 // phrase made so), where every one of them is one; none where any is Kyr the author wrote in place.
 // partAt: the line of the act that gave the first part, where a page that has no line for one says so (OR-8402).

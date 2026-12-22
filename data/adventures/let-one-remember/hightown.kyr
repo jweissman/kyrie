@@ -143,7 +143,7 @@ Module corrow "Let One Remember" {
     Source cassen_book "Cassen Vane's notebook of 2602" at archive_outer readable by party.
   }
   Observe cassen_and_drag near party when knows(party, cassen_notes) and knows(party, chart_seen) and not knows(party, origin_known) "Cassen's notebook and the Socket chart sit side by side in your head: the lake at the massif's foot; the underside; four metres for one man knowing. The lake is the mountain's place." teaches origin_known.
-  Topic keepers_door with keepers "Speak to the charge-holders by the sealed door" when state(unasked_lock, shut) once {
+  Topic keepers_door with keepers "Speak to the charge-holders by the sealed door" when state(unasked_lock, shut) once only {
     Says "One of them opens an eye, sees that you are not on fire, and shuts it again. The other says, without properly waking: 'Archive's shut. Nobody goes through that door. Nobody's asked to.' He turns over toward the wall and pulls the blanket up. 'That's the point of it.'".
   }
   Action read_unasked_lock "Ask Teshen to read the sealed door's lock in the dark while the charge-holders sleep" at archive_outer {

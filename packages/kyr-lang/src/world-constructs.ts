@@ -378,28 +378,30 @@ export class WorldConstructs {
     ...e.lines ? { lines: e.lines } : {},
     ...(e.teaches ? { teaches: e.teaches } : {}) });
   }
-  // A topic asked once ("Ask {gizon} about the opened graves"), once it has been asked: the same answer again, with
-  // nothing it did done again ("Ask {gizon} again about the opened graves"). Only a question that did nothing but
-  // teach is asked again: a letter given is not given twice, nor a key asked for. What it taught is no bar to asking
-  // again (a topic offered while its fact was unknown had a copy that could never be offered: the architecture
-  // review's A19, 10 of Tessary's 82 and 12 of a generated country's 101).
+  // A topic put once, once it has been put: the same answer again, with nothing it did done again ("Ask {gizon} again
+  // about the opened graves"). Whether it can be is its declaration's, never its words' (OR-9547: a question of other
+  // words, "Ask Hetty whose hat that is", was lost once asked): a topic that did nothing but teach is put again, since
+  // a letter given is not given twice, nor a key asked for; one its author puts `once only` never is, as a telling, a
+  // deed or a request. What it taught is no bar to asking again (a topic offered while its fact was unknown had a copy
+  // that could never be offered: the architecture review's A19).
   // One that says something else again (`Says "…" again "…"`: R60, a person asked the same thing three days later had
-  // only one answer) is asked again for that, whatever it did; it must be a question, to be asked again.
+  // only one answer) is put again for that, whatever it did.
   static recall(module: string, action: Module['actions'][number], says?: string): Module['actions'][number][] {
-    const name = typeof action.name === 'string' ? action.name : '';
-    const asked = /^(Ask .+?) (about|what|where|who|whom|why|how|whether|if|for|after) /;
-    if (says !== undefined && !asked.test(name)) {
-      throw new Error(`Topic ${action.id} says again, but "${name}" is not a question (Ask … about, what, why …)`);
-    }
     const taught = action.success.every(c => c.kind === 'assert' && WorldConstructs.learnt.has(c.call.name));
-    if (!asked.test(name) || (says === undefined && !taught)) { return []; }
+    if (says === undefined && !taught) { return []; }
     return [{ ...structuredClone(action), ...says === undefined ? {} : { report: says },
-      id: `${action.id}_again`, recalls: action.id, name: name.replace(asked, '$1 again $2 '),
+      id: `${action.id}_again`, recalls: action.id, name: WorldConstructs.again(action.name),
       // A topic of its own: its identity its own name's, in the installation of the one it asks again (OR-7968).
       ...action.identity ? { identity: { installation: action.identity.installation,
         declaration: `${action.identity.declaration}_again` } } : {},
       requires: { kind: 'and', left: WorldConstructs.taught(structuredClone(action.requires), action.success),
         right: WorldReceipts.call(module, action.id) }, success: [], failure: [] }];
+  }
+  // The name of a topic put again: `again` before what is asked, or after the whole where nothing says where that is.
+  private static again(name: Module['actions'][number]['name']): string {
+    const words = typeof name === 'string' ? name : '';
+    const asks = /^(Ask(?: .+?)??) ((?:about|what|where|who|whom|whose|which|why|how|whether|when|if|for|after)\b)/;
+    return asks.test(words) ? words.replace(asks, '$1 again $2') : `${words}, again`;
   }
   // What asking teaches, and nothing else.
   private static readonly learnt = new Set(['knows', 'toldBy', 'heard']);

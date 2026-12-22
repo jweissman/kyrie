@@ -255,7 +255,7 @@ Module ombra "The Book of Faces" {
     On discuss { Assert ch_buried(actor). Spend ch_body from actor. Set ch_burial_way(actor) to 3. Increase goodwill(face_gull) by 1. Assert ch_rill_carried(actor). }
   }
   Relation ch_rill_carried(group).
-  Topic ch_tibb_cellar with tibb "Ask Mother Tibb to keep the dead man in the Hospice cellar until he can be buried" when knows(actor, ch_boot_hint) and not ch_buried(actor) and ch_body_here(actor) once {
+  Topic ch_tibb_cellar with tibb "Ask Mother Tibb to keep the dead man in the Hospice cellar until he can be buried" when knows(actor, ch_boot_hint) and not ch_buried(actor) and ch_body_here(actor) once only {
     Says "'A sheet is not a bed.' She does not raise her voice; she has never needed to. 'The Hospice has nine beds and eleven Strangers and a rule, and the rule says the dead go to the Chapel steps by the third bell after, so that the beds may be turned. If I keep him I must turn a living man out, and I will not have a living man in the rain for a dead one. He has had his bed.' A pause. 'He had it nine nights. It was the best I had.'".
   }
   // The name cried: the request in the boot, and the thing the city fears done kindly. A Bare may Name, so it costs the

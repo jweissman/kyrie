@@ -39,7 +39,7 @@ SITUATION square-reading at measures_square
 [when verdictInestimable(ammerlin) and hour(clock) == 12] *At noon a clerk of the Office stands on the fountain's rim and reads, in a voice that never goes up or down, from a ledger held open in both hands: 'Against the claim of the party not resident: the Ward of Ammerlin. Inestimable.' Then the next entry, and the next, every right in the Bowl. Nobody stops to listen. The fountain, behind him, is perfectly still.*
 ---
 SCENE auditor-heard-verdict with auditor
-> [id auditor_heard_verdict] [once] [when verdictInestimable(ammerlin)] Tell the Auditor what the Council entered in the ledger
+> [id auditor_heard_verdict] [once only] [when verdictInestimable(ammerlin)] Tell the Auditor what the Council entered in the ledger
 *'I heard,' says the voice. 'At noon. A young man on the rim of your fountain, reading.' The rings in the water widen, very slowly, and settle, and widen. 'Thirty days, the order says. The ell and the hour and the name.' A long silence. 'It is the second time. I did not think I would hear it again.' The cold in the room is less, as if a window had been opened somewhere far off. 'Inestimable is not a figure I can close. Your Office knew that when it wrote it.' Another silence. 'Tell them it is received.'*
 ---
 EVENT ward_taken when verdictSettle(ammerlin) and hour(clock) == 0 and not wardGiven(ammerlin)

@@ -58,11 +58,14 @@ describe('counted conversation', () => {
     expect(w.module.queries.some(q => q.name === `${again[1]}_when`)).toBe(false);
     expect(w.module.entities.find(e => e.id === again[0])?.name).toContain('It is lit now');
   }, 60000);
-  it('fails at the load where again cannot be said: not a question, or put once only', () => {
+  it('is put again whatever its words, and fails at the load only where it is put once only', () => {
     const topic = (title: string, once = '') => `Module m "m" { Place yard "the yard" is room.
       Person rai "Raistrick" at yard { Peaceable. }
       Topic t with rai "${title}" when true ${once} { Says "a" again "b". } Goal false. }`;
-    expect(() => ModuleParser.parse(topic('Tell Raistrick the news'))).toThrow(/is not a question/);
+    const again = (title: string) => ModuleParser.parse(topic(title)).actions.find(a => a.id === 't_again')?.name;
+    expect(['Tell Raistrick the news', 'Ask whose book it is', 'Ask Raistrick whose book it is', 'Ask Raistrick his name']
+      .map(again)).toEqual(['Tell Raistrick the news, again', 'Ask again whose book it is',
+      'Ask Raistrick again whose book it is', 'Ask Raistrick his name, again']);
     expect(() => ModuleParser.parse(topic('Ask Raistrick about the book', 'once only'))).toThrow(/once only/);
     expect(ModuleParser.parse(topic('Ask Raistrick about the book')).actions.find(a => a.id === 't_again')?.report)
       .toBe('b');

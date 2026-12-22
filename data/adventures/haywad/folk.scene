@@ -98,10 +98,10 @@ BARTLE. A village that lives on a beast should hold it. Skerry Quay moors three 
 *He stops, the only time he does.*
 BARTLE (CONT'D). A scarf-splice is weak by design. It holds four tons and no more. Nobody asks for one.
 (learn splice_known)
-> [id moult_wrong] [once] [if you know moult_plan] Tell Moult he is wrong to tether her
+> [id moult_wrong] [once only] [if you know moult_plan] Tell Moult he is wrong to tether her
 MOULT. I've laid a hawser round an iceberg that wanted to be elsewhere. She is a cliff on a moor.
 (learn moult_unmoved)
-> [id moult_alive] [once] [if you know alive_known] [if you know moult_plan] Tell Moult the Dowager is alive
+> [id moult_alive] [once only] [if you know alive_known] [if you know moult_plan] Tell Moult the Dowager is alive
 *He sets the strand down on the ground, which in thirty years he has not done. He goes up the moor to the tail in his stockings and is gone a quarter of an hour. 'Rope is for what does not stare back,' he says when he returns.*
 (learn moult_shaken)
 > [id moult_weak] [once] [if you know moult_shaken] [if you know splice_known] [if hawsers is coiled] Ask Moult whether a rope could hold a cloud and let go of a whale
@@ -190,7 +190,7 @@ SCENE led-lamps with ledbetter
 *He glances at the lamps through the window, and quickly away.*
 CYPRIAN (CONT'D). Handsome, aren't they. At my age a fellow wants a fixed point.
 (learn ledbetter_shy)
-> [id led_susannah] [once] [if you know susannah_known] Tell {ledbetter} you know the name Susannah
+> [id led_susannah] [once only] [if you know susannah_known] Tell {ledbetter} you know the name Susannah
 *He is quiet so long that Hesper stops drying the pot.*
 HESPER (CONT'D). Sky-whaler, of Skerry Quay. Eleven years back, in a hailstorm, I put the iron in her. The line parted, and we left her.
 *He glances at the lamps.*

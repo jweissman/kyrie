@@ -47,7 +47,7 @@ SCENE crake-ask-trust with crake
 > [id crake_threat] [once] [if you know bookplate_found] [if you know collection_emigrated] [when not ribbonOffered(crake)] Tell Absalom Crake you will take what you know to the Imprimatur unless he gives you his ribbon
 *Crake sighs all the way down the waistcoat and drops a ribbon of red silk on the counter like a bad coin. 'Through the back; keep walking; hold that. Don't tell them over there I sent you.' He does not look up again.*
 (Assert ribbonOffered(crake).) (Assert lends(crake, place_ribbon, actor).) (Assert crakeCoerced(crake).)
-> [id crake_come] [once] [when crakeGuides(crake) and not travelsWith(crake, actor)] Ask Absalom Crake to come with you through the stacks
+> [id crake_come] [once only] [when crakeGuides(crake) and not travelsWith(crake, actor)] Ask Absalom Crake to come with you through the stacks
 *'Me? I'm far too fat for adventures.' He is already putting on his coat. 'The Remainder Market will sell you unless a friend vouches for you. And the Canto owes me a great deal of money.'*
 ---
 // At night the shop is locked; a careful hand can open it, and the ribbon is on the parlour table while Crake sleeps.

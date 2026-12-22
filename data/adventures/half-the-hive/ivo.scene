@@ -79,7 +79,7 @@ KESTREL. He walked to the Far Brow when he was nine, did he tell you? On his own
 *She looks at you, and then away, and goes rather red under the brown.*
 KESTREL. Don't tell him that.
 // Kestrel and the shepherds' drove: told by a stranger, she scoffs; told with Ivo there to say it, she listens.
-> [id kestrel_drove] [once] [if you know drove_known] [when not kestrelTurned(kestrel) and not travelsWith(ivo, actor)] Tell Kestrel about the shepherds' drove round the moor
+> [id kestrel_drove] [once only] [if you know drove_known] [when not kestrelTurned(kestrel) and not travelsWith(ivo, actor)] Tell Kestrel about the shepherds' drove round the moor
 KESTREL (CONT'D). There's no way round the moor.
 *She does not even look up.*
 KESTREL. I've crossed it forty times. You go by the crag, fast, with smoke, and hope.

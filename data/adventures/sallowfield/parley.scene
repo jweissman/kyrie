@@ -57,7 +57,7 @@ WYRE. Grain.
 *He says it flatly, a thing he has stopped being ashamed of.*
 CAPTAIN. Ninety sacks, and the use of the mill till spring. I have forty men and twenty with them who have not been paid since the Margrave decided I was a debt. We do not want your women. We do not want your bell. Sergeant Voll will tell you I have flogged for less.
 (wyreMet)
-> [id wyre_q] [once] [if wyreMet] Wait for what the captain asks
+> [id wyre_q] [once only] [if wyreMet] Wait for what the captain asks
 *He takes off a glove, finger by finger.*
 CAPTAIN (he says). Let me ask the one thing. What is it worth to you, to be left alone? I mean in what you would do. Not what you would say.
 ---

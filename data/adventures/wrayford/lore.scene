@@ -4,7 +4,7 @@ title: The Third Night
 description: Links outward from the vale of the Wray: Corbin shown a lamplighter's seal from another town, a rumour of the Tolleth coast, and the almanack woman, who paid the penny twice.
 ---
 SCENE lore-corbin-seal-show with corbin
-> [id lore_corbin_seal_show] [once] [if you hold lamplighter_seal] Show Corbin the lamplighters' seal
+> [id lore_corbin_seal_show] [once only] [if you hold lamplighter_seal] Show Corbin the lamplighters' seal
 *Corbin turns the seal over on its chain, brass, a lamp with a hand closed around it, and the hand shakes.*
 CORBIN. My father had one. Went in the flood. I thought it was ours.
 *He gives it back as if it were hot.*

@@ -35,7 +35,7 @@ GRIMBOLD. The Margrave's men came through when I was fifteen and took every lad 
 GRIMBOLD. I've not touched dough in five hundred years. I don't believe it'll work. I do it every morning anyway.
 *He shrugs, enormously.*
 GRIMBOLD. Somebody has to try first.
-> [id grimbold_why] [once] [if you know mother_alive] [if you know grimbold_flat] [when not breadRisen(grimbold) and not crockTaken(grimbold)] Tell Grimbold Ure why his bread will not rise
+> [id grimbold_why] [once only] [if you know mother_alive] [if you know grimbold_flat] [when not breadRisen(grimbold) and not crockTaken(grimbold)] Tell Grimbold Ure why his bread will not rise
 *Grimbold listens, very still, with his hands on his knees.*
 GRIMBOLD. Alive. The thing in the dough that does it. And nothing alive keeps up here.
 *He looks at the old dough in its bowl, grey and quiet.*

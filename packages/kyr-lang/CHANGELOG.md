@@ -3,6 +3,7 @@
 One line for each version of the package's public surface (exports.json, held by test/public-exports), newest first. A
 minor version took something away or changed it; a patch only added.
 
+- 0.4.1: what is put once and only teaches can be put again whatever its words (`once only` where it never is), named `…, again` where its label is no `Ask … about`; a scene's line is said by whoever is in view where its speaker's word names two of the cast, and no one is tagged by a title alone.
 - 0.4.0: a conclusion drawn from what is known is an act of the player's (`Inference drain from clay and tide "…" says "…"`; `InferenceSpec`, the semantic kind `inference`).
 - 0.3.5: a person's entity says who they are apart from their name (`Entity.role`, and `role` of each of `Entity.roles`), and a land's chart the ground each of its sites stands on (`LandChart.grounds`).
 - 0.3.4: a staging may say when it comes into the world (`Stage … at green when been(party, green)`; `StagingSpec.when`, kept as a Query, `Stagings.begins`).

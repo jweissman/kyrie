@@ -75,7 +75,7 @@ SCENE ruan-voice with ruan
 RUAN (and his voice drops, as in a church). For the answer. Teodar wrote in 71 that the name was finished. What comes after is not more name. It is the thing named.
 *He spreads his hands.*
 RUAN. The Office has closed the Hour to us. My people go down anyway, and are not sorry.
-> [id ruan_tone] [once] [if you know tone_below] Tell Ruan Haldane about the tone below
+> [id ruan_tone] [once only] [if you know tone_below] Tell Ruan Haldane about the tone below
 *Ruan sits down.*
 RUAN. Once an hour. And they did not tell me.
 *After a while he laughs, very quietly.*

@@ -185,11 +185,11 @@ Module players "The players on the green" {
   Topic gosse_thanks with gosse "Ask Gosse what he will do now" when reckoned(gosse) and not gone(gosse) and not knows(actor, joined) once {
     Says "'Go west,' says Gosse, 'at first light, over the march to Pentrice, where three companies will play three nights before the city in the Trial of the Wheel, and the Bench of four will give one of them the Patent: a house of its own, for ever. A roof, my friend. Forty-one years I have played under the sky.' He considers you. 'I have lost a chain-man and found a better one. A season's work, a share of the house, and the honour of the profession, which is worth precisely nothing and which I would not sell for a crown. We lodge at the Painted Moon by the Westgate. Think about it.'".
   }
-  Topic gosse_join with gosse "Tell Gosse you will take service with his company for the season" when reckoned(gosse) and not gone(gosse) and not knows(actor, joined) once {
+  Topic gosse_join with gosse "Tell Gosse you will take service with his company for the season" when reckoned(gosse) and not gone(gosse) and not knows(actor, joined) once only {
     Says "Gosse takes your hand in both of his. 'Done,' he says. 'Before witnesses: Hepzibah, write it down.' Hepzibah writes it down. 'You will walk faster than Patience,' Gosse says. 'Go by your own road; but be at the Painted Moon by the Westgate before the Trial, and ask for the loft. We shall want you for everything.' Pudding, from the ground, says: 'He means we shall want you to carry everything.'".
     On discuss { Assert knows(actor, joined). }
   }
-  Topic gosse_profession with gosse "Tell Gosse you are of the profession yourself" when craft(actor, craft_stage) and not gone(gosse) once {
+  Topic gosse_profession with gosse "Tell Gosse you are of the profession yourself" when craft(actor, craft_stage) and not gone(gosse) once only {
     Says "Gosse looks at you again, properly, the way one player looks at another across a crowd: the hands, the feet, the voice. 'So you are,' he says softly. 'So you are. Then you know what it is to be stuck in a strange town with a bear and no hat.' He laughs, enormously. 'Hepzibah, here is somebody who knows.'".
   }
 

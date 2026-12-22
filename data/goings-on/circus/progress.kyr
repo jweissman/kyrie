@@ -140,7 +140,7 @@ Module circus "Wapshott's Peregrine Circus" {
     Assert fundsFound(wapshotts). Increase strongbox(wapshotts) by 32. Assert fenwickRefused(wapshotts). }
   Rule subscription_thin near ada when subscribed(keeper_a) and day(clock) > subscribedDay(keeper_a) and not fundsFound(wapshotts) and not fenwickSigned(wapshotts) and standing(tober_a) < 4 once
     says "Word comes up from {town_a}: the box on the bar at the inn holds eleven coin and a button. The fair town is fond of the circus, but not that fond." { Increase strongbox(wapshotts) by 11. }
-  Topic tell_wap_refuse with wapshott "Tell the Colonel the money is found without Sir Gervase, and he need not sign" when fundsFound(wapshotts) and not fenwickSigned(wapshotts) and not merged(wapshotts) once {
+  Topic tell_wap_refuse with wapshott "Tell the Colonel the money is found without Sir Gervase, and he need not sign" when fundsFound(wapshotts) and not fenwickSigned(wapshotts) and not merged(wapshotts) once only {
     Says "The Colonel looks at the contract in his hand, and at you, and at the strongbox. 'Without the small print,' he says. 'I have never in my life been offered money without small print.' He gives the contract back to Sir Gervase with a bow. Sir Gervase takes it without the least offence. 'Then I shall come as a guest,' he says, 'and look at everything for nothing, which is better.'".
   }
 

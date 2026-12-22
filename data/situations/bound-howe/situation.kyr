@@ -595,7 +595,7 @@ Module bound_howe "The Bound Howe" {
   Topic clerk_howe with clerk "Ask {clerk} what he knows of the howe" when knows(actor, levy_told) once {
     Says "'Less than I'd like,' says {clerk}. 'The Spade-Company holds a licence signed in my office. I did not read the small print. The howe is older than the county. There is a stone in its flank, on the south side, squared like a mason's work, with the shire-reeve's own predecessor's mark on it, and some other mark beneath that I cannot read. I am told it is a shepherd's cairn. It is not a shepherd's cairn.'".
   }
-  Topic clerk_cairn with clerk "Show {clerk} the plate from the survey cairn" when knows(actor, plate_read) once {
+  Topic clerk_cairn with clerk "Show {clerk} the plate from the survey cairn" when knows(actor, plate_read) once only {
     Says "{clerk} turns the plate over twice and sets it down on his board as if it were hot. 'I have seen that wheel,' he says. 'On a milestone, and on the seal of a bailiff who is not what he says. Whether it is the road's mark or the Kin's, I would not put it in a report. I would put it in a drawer.' He pushes it back across the board. 'Do not show it to the shire-reeve. He will build something.'".
   }
   Action hand_king_torc(actor: group, site: place) "Hand {clerk} the king's torc" {

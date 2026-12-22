@@ -16,7 +16,7 @@ Module lowwater "Low Water" {
   // How many of them there are: Isaura counts them, of course.
   Measure reflectedSeen(place).
   Rule reflected_counted when approach(bowl) * 3 != reflectedSeen(bowl) { Set reflectedSeen(bowl) to approach(bowl) * 3. }
-  Topic reflected_spoken with reflected "Speak to the figures of water" when not reflectedStilled(bowl) once {
+  Topic reflected_spoken with reflected "Speak to the figures of water" when not reflectedStilled(bowl) once only {
     Says "None of them answers. The nearest turns its clear face toward you, and its lips move with yours a breath behind, the wrong way round: what you said, said backwards, without a sound. Then it turns back to face the Sounding and goes on singing, as if you were a thing it had already counted.".
   }
   Hazard reflected_cold "The cold of the Reflected" means { Deal (1d6) necrotic damage to ally unless wisdom save against (12). }
@@ -95,7 +95,7 @@ Module lowwater "Low Water" {
     On discuss { Assert knows(actor, pell_letters). }
   }
   Discovery pell_cipher "The footnote numbers in Pell's letters to Halm are a tally, and read as one they spell: WHEN THE COUNT IS WHOLE LET IT THROUGH. THE LOCK IS CUT. THE READER IS NEAR. MERROW NEXT.".
-  Topic isaura_footnotes with isaura travelling "Ask Isaura to look at the footnotes in Pell's letter" when knows(actor, pell_letters) and not knows(actor, pell_cipher) once {
+  Topic isaura_footnotes with isaura travelling "Ask Isaura to look at the footnotes in Pell's letter" when knows(actor, pell_letters) and not knows(actor, pell_cipher) once only {
     Says "Isaura reads the letter once, as anyone would, and then a second time, only the little numbers. Then she gets her graphite out. 'They don't go in order,' she says. 'Footnotes go in order. These go three, nineteen, five, two... and the notes they point to don't say anything a footnote would.' She writes on her knee, fast, in figures the size of seeds. 'It's a tally. Every number is a letter's place. Whoever wrote this thinks in columns, the way I do.' She turns the page round so you can read what she has written, and her hand is not quite steady. WHEN THE COUNT IS WHOLE LET IT THROUGH. THE LOCK IS CUT. THE READER IS NEAR. MERROW NEXT.".
     On discuss { Assert knows(actor, pell_cipher). }
   }

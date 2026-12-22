@@ -65,7 +65,7 @@ Module circus "Wapshott's Peregrine Circus" {
     On discuss { Assert knows(actor, pell_and_fell). }
   }
   Entity pell_and_fell: fact "Forty years ago at the Midsummer Fair at Dunmere, Mumchance and Mother Pell were a double act, Pell and Fell: he did the falls and she did all the voices; they parted when she went indoors to the Theatre Royal and he would not.".
-  Topic mum_pell with mumchance "Tell Mumchance that Mother Pell is with Pell's Comedians, and remembers Pell and Fell" when knows(actor, pell_and_fell) once {
+  Topic mum_pell with mumchance "Tell Mumchance that Mother Pell is with Pell's Comedians, and remembers Pell and Fell" when knows(actor, pell_and_fell) once only {
     Says "Mumchance's brush stops halfway across his mouth. He sits quite still on his bucket for long enough that a hen walks past him and looks back. 'Polly Pell,' he says at last. 'She did my voice better than I did.' He finishes the line of his mouth, very carefully. 'Is she well? Does she still do the Lord Mayor?' You say she does it at the dog. Something happens to the white face that, in anyone else, would be laughing. 'Tell her,' he says, and stops. 'No. Don't tell her anything. I'll,' and stops again. 'Forty years,' he says. 'I never once knew what to say to her. She always said it for me.'".
     On discuss { Assert knows(actor, mum_pell_known). }
   }

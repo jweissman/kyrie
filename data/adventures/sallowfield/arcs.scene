@@ -47,7 +47,7 @@ SCENE mowbray-talk with mowbray
 MOWBRAY. Damn your eyes. In his own church!
 *He sits down hard on the pew. Then, flat:*
 FATHER. I have buried a good many who knew. None of them was the better for it.
-> [id mowbray_plate] [once] [if you know reeve_would_pay] [unless plateGiven] [unless plateKept] [when travelsWith(mowbray, actor)] The reeve wants the plate for Wyre. What do you say?
+> [id mowbray_plate] [once only] [if you know reeve_would_pay] [unless plateGiven] [unless plateKept] [when travelsWith(mowbray, actor)] The reeve wants the plate for Wyre. What do you say?
 MOWBRAY. What do I say.
 *He sits down on the plate-chest.*
 FATHER. I say it was given to Saint Eadred by a woman who sold her bed for it, in the year of the sweating sickness, and I say I would melt it into spurs for Wyre myself if it would save one child.
@@ -65,7 +65,7 @@ QUARMBY (wiping flour off his forehead with a floury hand and making it worse). 
 GIL. The gate. Drown the meadow. That's Greenhalgh's hay, and Greenhalgh would burn my wheel for it and I'd not blame him. You'd drown your own hay?
 ---
 SCENE greenhalgh-go with greenhalgh
-> [id greenhalgh_go] [once] Tell Ned Greenhalgh to take his cows to the fold
+> [id greenhalgh_go] [once only] Tell Ned Greenhalgh to take his cows to the fold
 GREENHALGH. And leave the barn? My father built that barn.
 *He leans on the gate.*
 NED. Tell me one thing that is not a lie. Will they come here first?

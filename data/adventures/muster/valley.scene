@@ -59,7 +59,7 @@ SCENE veldt-march with veldt
 URSA VELDT. The March. Thirty-three days from the capital to the Eagle, the places and the pay. They learn it at five and it is the first thing they can say.
 *She shrugs.*
 URSA. They like the places with long names.
-> [id veldt_rufus] [once] [if you know rufus_3] [if you know rufus_4] Tell the schoolmistress that Rufus's scratches say they waited
+> [id veldt_rufus] [once only] [if you know rufus_3] [if you know rufus_4] Tell the schoolmistress that Rufus's scratches say they waited
 *She lowers the tablet, and the forty children go quiet in a way they have not been taught.*
 URSA (she says). We say, the Sixth Cohort lay in the hall. We say nothing of the rest. I have taught for thirty years the hundred and forty days and never what the hundred and forty were for.
 URSA (she says). I'll add a day.

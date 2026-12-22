@@ -38,7 +38,7 @@ Module lull "The Lull" {
     On success { Assert lulAelethGone(actor). Retract at(lul_aeleth, strike_post). Retract at(lul_stone_guard, strike_post). Assert befell(stone_elf_served). Increase quantity(actor, gold) by 8. }
     Result "Aeleth takes eight marks from the Ash's purse. She sets a grey board against the strike-post and watches the road.".
   }
-  Topic lul_ri_oath with piran "Tell Piran your company is sworn to the Rì" when befell(company_sworn_ri) and not knows(actor, lul_ri_word) once {
+  Topic lul_ri_oath with piran "Tell Piran your company is sworn to the Rì" when befell(company_sworn_ri) and not knows(actor, lul_ri_word) once only {
     Says "Piran checks the wheel's spokes. 'The west road runs straight through my shop,' he says. 'I can make it turn for you.'".
     On discuss { Assert knows(actor, lul_ri_word). }
   }
@@ -48,7 +48,7 @@ Module lull "The Lull" {
     On success { Assert lulRiAid(actor). Increase quantity(actor, gold) by 2. }
     Result "Piran gives you two marks from the mill purse. 'The west road can buy its own axle grease.'".
   }
-  Topic lul_ash_oath with piran "Tell Piran your company is sworn to the Ash" when befell(company_sworn_ash) and not knows(actor, lul_ash_word) once {
+  Topic lul_ash_oath with piran "Tell Piran your company is sworn to the Ash" when befell(company_sworn_ash) and not knows(actor, lul_ash_word) once only {
     Says "Piran stops turning the spoke. 'I won't mend a wheel for a board,' he says, and keeps the shop door shut.".
     On discuss { Assert knows(actor, lul_ash_word). }
   }

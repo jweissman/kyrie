@@ -133,7 +133,7 @@ Module hume "Half the Hive" {
   }
   Rule moss_brought_back at dancing_hall when mossHurt(moss) and mossWent(moss) and not spread(moss_back) says "There is shouting on the foot stair. They are carrying Moss Ashdown up out of the gorge on a hurdle, grey as wax, with his spear broken and his side opened from the ribs to the hip. He went into the Dell alone at first light. The brocks were not sleepy." { Assert spread(moss_back). }
   Entity moss_back: fact "Moss carried back".
-  Topic moss_hurt with moss "Sit with Moss a while" when mossHurt(moss) once {
+  Topic moss_hurt with moss "Sit with Moss a while" when mossHurt(moss) once only {
     Says "He is lying in the Mellors' cell because it was nearest, with Agnes Mellor sponging his side, and he is not grinning. 'There's no song,' he says. 'Is there. There's no song about the one who got carried home.' He can't go with the Leaving now; he can't walk. He knows. He turns his face to the wax.".
   }
   // ── When she goes ─────────────────────────────────────────────────────────────────────────────────────────────────

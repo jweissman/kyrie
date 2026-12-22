@@ -74,7 +74,7 @@ SITUATION quarle-men at freezeland_low
 ---
 // What he says afterwards, and to whoever bought a share: he is sincere, and the page should let him go on being so.
 SCENE quarle-share-held with quarle
-> [id quarle_share_held] [once] [if shareBought] [when not quarleRuined(quarle) and not quarleCream(quarle)] Show Mr. Quarle your share
+> [id quarle_share_held] [once only] [if shareBought] [when not quarleRuined(quarle) and not quarleCream(quarle)] Show Mr. Quarle your share
 *He takes the certificate in both hands and holds it away from his chest, as one holds a baby that is going to be sick.*
 AMBROSE (says Mr). Number four hundred and nine.
 *Quarle, with love.*

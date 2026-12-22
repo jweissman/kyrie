@@ -35,7 +35,7 @@ MARTA. I knew where he was. I sent the letter myself, to say he need not come. I
 *She looks up the Stair, toward a cairn she cannot see from here.*
 MARTA. Forty-one years. Twenty, since. You would think one of us would have been up there with a pot of something.
 (martaKnows)
-> [id marta_cut] [once] [if stops is plugged] Tell Marta you mean to have the pipes silenced
+> [id marta_cut] [once only] [if stops is plugged] Tell Marta you mean to have the pipes silenced
 *Marta does not look up from the hoof for a long moment.*
 MARTA. Then you had better be right about the fog. And there had better not be any.
 (learn fog_known)

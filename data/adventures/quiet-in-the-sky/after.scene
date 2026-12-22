@@ -53,7 +53,7 @@ SITUATION edith-in-hall at even_hall
 ---
 // Larum afterwards.
 SCENE bet-after-quiet with bet
-> [id bet_after_quiet] [once] [when afterAll() and not skyLoud()] Tell Bet Garside what became of the Field
+> [id bet_after_quiet] [once only] [when afterAll() and not skyLoud()] Tell Bet Garside what became of the Field
 *Bet hears you out with her chin on her fist and the two pans on the nail behind her. When you have done she is quiet a while.*
 BET. So they'll not start again. Not ever, maybe.
 *She looks at the pans.*
@@ -62,7 +62,7 @@ BET. I'll get used to it. You get used to anything.
 BET. I'll tell old Habakkuk at the press. There'll be a ballad.
 *She shakes her head.*
 BET. I don't know what you'd rhyme with bread.
-> [id bet_after_loud] [once] [when afterAll() and skyLoud()] Tell Bet Garside what became of the Field
+> [id bet_after_loud] [once only] [when afterAll() and skyLoud()] Tell Bet Garside what became of the Field
 *Bet listens, and outside the window, far off up the Pass, the iron noise goes on and on.*
 BET (when you've done, a little guiltily). I slept. Last night. Ten hours.
 *She looks at the window.*

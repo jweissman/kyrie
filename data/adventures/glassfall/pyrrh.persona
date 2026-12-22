@@ -45,7 +45,7 @@ DAME (CONT'D). Haskel Doveton's Stand. Forty seats sold to visitors in good coat
 *She eyes the planks as a lump in a pillow.*
 DAME. If he will not take it down, it wants felt. I am short of hands and long on opinions.
 (learn stand_known)
-> [once] [when standCut(party) and afterFall()] Tell Dame Isaut of the thirty cut on the Stand
+> [once only] [when standCut(party) and afterFall()] Tell Dame Isaut of the thirty cut on the Stand
 *She listens. When you have finished, she goes on listening a while.*
 DAME (she says). Eleven. I have counted. They will be at the alehouse for a week, telling it.
 *She puts the broom against the stone.*

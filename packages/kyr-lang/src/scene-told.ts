@@ -38,7 +38,7 @@ export class SceneTold {
   private static said(speaker: string, parentheticals: readonly string[], words: string,
     by: { at: SceneWhere; voice: SceneVoice; line: number }): EventLine {
     const { at, voice, line } = by, you = /^(PROTAGONIST|YOU)$/.test(speaker);
-    const who = you ? { id: 'you', tag: 'you' } : at.names.speaker(speaker);
+    const who = you ? { id: 'you', tag: 'you' } : at.names.speaker(speaker, true, [at.own, ...voice.likely]);
     if (!who) {
       const cast = at.names.cast.map(c => c.id).join(', ') || 'none';
       throw new Error(`${at.file}:${line}: ${speaker} is no one the cast names (cast: ${cast})`);

@@ -97,7 +97,7 @@ AUBREY. The cellar stair. Go down, and go to the end of the racks, and feel alon
 *He sits down again.*
 AUBREY. That's what he found. That's what he was going to give away.
 (learn keel_ladder_known) (Assert keyholder(party, cellar_lock).)
-> [id aubrey_alive_told] [once] [if you know perrin_alive] [when not aubreyFreed(aubrey) and not carries(actor, brother_letter)] Tell Aubrey Halyard that his brother is alive
+> [id aubrey_alive_told] [once only] [if you know perrin_alive] [when not aubreyFreed(aubrey) and not carries(actor, brother_letter)] Tell Aubrey Halyard that his brother is alive
 *He looks at you with something close to hatred.*
 AUBREY (CONT'D). Don't.
 *He gets up off the sofa.*

@@ -87,7 +87,7 @@ Module calamy "A Parliament of Books" {
     Says "'A law,' says the Index at once; it has waited to be asked. 'Carry that the Censors may burn as they judge, on Thursdays, in public, by a hand that keeps a list, and I need never come up the smoke. I only want the work done.'".
     On discuss { Assert knows(actor, index_bargain). }
   }
-  Topic index_seventeen with index "Tell the Index that it was right about the seventeenth chapter, and that Hester Rhule has kept it cut" when knows(actor, index_known) and knows(actor, orme_cut) once {
+  Topic index_seventeen with index "Tell the Index that it was right about the seventeenth chapter, and that Hester Rhule has kept it cut" when knows(actor, index_known) and knows(actor, orme_cut) once only {
     Says "The grey hand stops. 'She kept it?' For once the voice is not reasonable. 'She reads them every night; hers is the only light I have.' It writes slowly, and crosses it out. 'Bring her. She is the only reader I ever had.'".
   }
   // Ended by being read whole: every cut, with its reason, aloud, until the list is a history.

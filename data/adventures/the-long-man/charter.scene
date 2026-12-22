@@ -30,7 +30,7 @@ GAMMER. It was never the Mower I ought to have been watching on the crest. It wa
 *She looks at you sharply.*
 GAMMER. Does it say what the reeve does if the Hall will not be watched?
 (Assert reeveRoused(nell).)
-> [id nell_remedy] [once] [if you know charter_read] [when reeveRoused(nell)] Tell Gammer Coller the charter lets the dale choose another House
+> [id nell_remedy] [once only] [if you know charter_read] [when reeveRoused(nell)] Tell Gammer Coller the charter lets the dale choose another House
 GAMMER (she says) (tasting it). Another House. There is no other House. There is Dunnet, who has not been paid since Lammas and is the only man at the Hall who goes into the hill when the Mower walks, and there is me, and I am seventy-one.
 *She turns the rod over.*
 GAMMER. A reeve may not choose a House. A parish may choose a man to hold the key.

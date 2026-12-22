@@ -104,7 +104,7 @@ FAREWELL:
 ROGOT. MIND THE WICK.
 ---
 SCENE rogot-lamps with rogot
-> [id rogot_lamps] [once] "Write to Rogot: do the lamps keep the wood off?"
+> [id rogot_lamps] [once only] "Write to Rogot: do the lamps keep the wood off?"
 *'THE LAMP HOLDS THE WOOD OFF,' says Rogot, and then, because you have the sort of face that does not believe it: 'NO IT DOES NOT.' He lowers his voice, which means he shouts a little less. 'THE WOOD CANNOT SEE A LAMP. IT IS FOR YOUR HANDS. A PERSON STANDING STILL WANTS A THING TO HOLD, OR THEY SCRATCH.' He looks at his prices. 'ELEVEN CROWNS. HANDS ARE DEAR.'*
 (learn lamp_truth)
 > [id rogot_last] [once] [when knows(party, orrin_ran)] "Write to Rogot: did Orrin Wendle run?"
@@ -117,7 +117,7 @@ ROGOT. I HAVE TOLD NOBODY. I WAS TOLD NOBODY WOULD LISTEN, AND THAT WAS BEFORE I
 *He puts a lantern in your hand.*
 ROGOT. HE IS NOT HERE TO TAKE IT. YOU TAKE IT.
 (learn walks_known) (+1 lantern)
-> [id rogot_edda] [once] [when knows(party, walks_known)] "Write to Rogot: why did he never tell Edda?"
+> [id rogot_edda] [once only] [when knows(party, walks_known)] "Write to Rogot: why did he never tell Edda?"
 *'TELL HER WHAT?' says Rogot, and then, less loud: 'SHE WAS IN HER DOORWAY WHEN HE WENT. SHE SAW IT BETTER THAN I DID. I THOUGHT SHE KNEW.' He turns a lamp in his fists. 'I DO THAT. I ASSUME FOLK KNOW.'*
 (learn rogot_assumed)
 ---

@@ -94,7 +94,7 @@ Module lull "The Lull" {
   Topic haskett_shift with haskett "Show Mercer Haskett the grey cloth you wove in the Mill" when carries(party, shift_bolt) once {
     Says "Haskett takes the bolt to the window and says nothing for as long as it takes to count to twenty, which for him is a great deal of not saying. He rubs it, smells it, holds it to the light. 'Perfect,' he says at last. 'Perfect, and the colour of nothing.' He gives it back to you, not quite at once. 'I'll give you twenty for it. I'll give you twenty and I'll put it at the back of the rack where I don't have to look at it.' He wipes his hands on his waistcoat. 'Who wove that? No. Don't tell me.'".
   }
-  Topic haskett_trade with haskett "Ask Mercer Haskett how he comes by Lull-cloth" when true once {
+  Topic haskett_trade with haskett "Ask Mercer Haskett how he comes by Lull-cloth" when true once only {
     Says "'Gifts,' says Haskett. 'Every scrap of it. A Lull weaver weaves a length for her sister in Sixways because she loves her sister and loves the loom, and the sister, who has a roof to mend, brings it to me. Forty years my father did it and thirty I have.' He strokes the bolt. 'Do you know what it would be worth, if they wove for wages and it held? They have four hundred people in there who have done nothing for fifty years but get good at things they love.' He sighs like a man looking at an orchard over a wall. 'And they won't take a penny. Their law, they say. Their custom, I say.'".
     On discuss { Assert knows(actor, haskett_wants). }
   }

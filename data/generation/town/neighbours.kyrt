@@ -289,7 +289,7 @@
   Thing {t}_tally "a wax tablet in a wooden case" at {t}_taproom {
     State shut "A wax tablet in a wooden case lies behind the bar where the innkeeper put it, its wax scratched with strokes in rows, marks beside them in the wardens' hand.".
   }
-  Topic {t}_keeper_tablet with {t}_innkeeper "Ask {{t}_innkeeper} to let you see the dead man's tablet" when knows(party, {t}_death_sober) or knows(party, {t}_death_bruise) once {
+  Topic {t}_keeper_tablet with {t}_innkeeper "Ask {{t}_innkeeper} to let you see the dead man's tablet" when knows(party, {t}_death_sober) or knows(party, {t}_death_bruise) once only {
     Says "{{t}_innkeeper} sets the wax tablet on the bar: rows of notches, so many oaks felled in the road-wood and carried by night to a buyer. At the head of each row is the same pierced circle, the merchant's trade-mark.".
     On discuss { Assert knows(actor, {t}_death_oak_fact). }
   }

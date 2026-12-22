@@ -22,7 +22,7 @@ EVENT heron_goes when hour(clock) == 11 and at(heron, quay)
 (heron to quad)
 ---
 SCENE bet-heron with bet
-> [id bet_heron] [once] [if you know heron_seen] [when not heronSettled(bet)] Tell Bet Kettering it is a heron that takes her fish
+> [id bet_heron] [once only] [if you know heron_seen] [when not heronSettled(bet)] Tell Bet Kettering it is a heron that takes her fish
 *Bet looks up at the customs-house roof a long moment.*
 BET. A heron, with a ring on. Herons don't wear rings. Gentlemen ring herons.
 BET (and unties her apron). Mind the basket.

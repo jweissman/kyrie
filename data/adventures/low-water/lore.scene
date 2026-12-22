@@ -16,7 +16,7 @@ TEODOR. Dun Rì has always said the Aeneans built its engines. It is the Collegi
 *He puts the letters down.*
 TEODOR. I should like to go. I will not. I have a Reckoner.
 (learn lore_halm_square)
-> [id lore_halm_writ] [once] [if you hold prefects_writ] Show Halm the fair copy of the Prefect's writ
+> [id lore_halm_writ] [once only] [if you hold prefects_writ] Show Halm the fair copy of the Prefect's writ
 *Halm reads it standing, which he never does, and then sits down on the dig's wet edge.*
 TEODOR. Servandam. Servandam, servandam. Not debendam.
 *He looks up with the wild patience of a man who has found his own mistake in someone else's handwriting.*
@@ -37,7 +37,7 @@ RUAN. The rubbing was off a bench in a church by the sea, wax on rag, with notch
 (learn lore_cattermole_bowl)
 ---
 SCENE lore-halm-rubbing with halm
-> [id lore_halm_rubbing] [once] [if you hold tally_rubbing] Show Halm the wax rubbing of a keeper's tally
+> [id lore_halm_rubbing] [once only] [if you hold tally_rubbing] Show Halm the wax rubbing of a keeper's tally
 *Halm takes it by the corners, because he knows better than to touch a rubbing, and lays it on his knee.*
 TEODOR. Three notations. The old, the ruled, and these.
 *His finger hovers over the stroke and the ring.*
@@ -49,7 +49,7 @@ TEODOR. Where did you get this, and have they got more?
 (learn lore_rubbing_halm)
 ---
 SCENE lore-fenn-surety with fenn
-> [id lore_fenn_surety] [once] [if you hold surety_terms] Show the Registrar the Ninth Valuer's note on a surety
+> [id lore_fenn_surety] [once only] [if you hold surety_terms] Show the Registrar the Ninth Valuer's note on a surety
 *Registrar Fenn reads it twice and puts the second reading in her face where you can see it.*
 REGISTRAR. Answers for the keeping named, (beat) and where none is named, for all.
 *She takes a pen and a half-sheet and copies the last clause out in her own hand.*

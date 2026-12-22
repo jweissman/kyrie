@@ -53,7 +53,7 @@ MAG. Sump water's grey. One hand of it in a vat and the dye's dead, the whole se
 MAG. Early blue's thin. But I suppose thin's better than none, which is what I'll get if you're going to stand there all morning.
 *She goes to the yard wall and hauls the sluice. A mark of the basin comes off into the vats in a blue rush.*
 (Decrease level(dyers) by 1.) (Assert drawnToday(vat_yard).) (Assert toldDraw(vat_yard).) (askedEarly)
-> [id mag_after] [once] [when vatsDrowned(vat_yard)] Say something to Mag Torrin about her vats
+> [id mag_after] [once only] [when vatsDrowned(vat_yard)] Say something to Mag Torrin about her vats
 MAG (she says). Don't. You wanted the floor of my basin and you got it. I hope there was something on it worth a season.
 *She wades to the nearest vat and starts bailing it with her hands. Over her shoulder:*
 MAG. I'll be at the Council. I'll say what you did. I'll say it in a good clear voice.
@@ -107,7 +107,7 @@ ABEL. Well. So it is.
 ABEL. The fountains. Now you ask. When I was a boy the fountains hummed of an evening, after the Seventh, at the Fifth. You'd put your hand on the square fountain and feel it go. We called it the Bowl purring.
 *He frowns.*
 ABEL. It stopped the same winter. I thought I'd gone a bit deaf. Everybody my age thought they'd gone a bit deaf.
-> [id abel_arch] [once] [when carries(actor, rubbing)] Show Abel Tarrant the rubbing of the Dyers' arch
+> [id abel_arch] [once only] [when carries(actor, rubbing)] Show Abel Tarrant the rubbing of the Dyers' arch
 *Abel holds the cloth to the window a long time.*
 ABEL (CONT'D). Four mouths. Shut, a bit, open, wide.
 *He traces the marks beside them.*

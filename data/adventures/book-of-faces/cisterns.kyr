@@ -275,7 +275,7 @@ Module ombra "The Book of Faces" {
   Topic ci_pip_evidence with pip "Tell him it cannot have been seeing her that killed her" when ci_heard(actor) and knows(actor, ci_pip_fear) and not ci_pip_taken(actor) once {
     Says "'You weren't there,' says Pip. He says it kindly, and it is the kindness of a child with a better case than yours. 'Everybody says it. Nell says it. The cooper's lad down the Drip says his da says. Said it's her heart.' He turns the stub over. 'It ain't a *reason*, though, is it? It's only what you say when it's already happened.'".
   }
-  Topic ci_pip_ask_want with pip "Ask him what he wants" when ci_heard(actor) and ci_found(actor) and not ci_asked(actor) and not ci_pip_taken(actor) once {
+  Topic ci_pip_ask_want with pip "Ask him what he wants" when ci_heard(actor) and ci_found(actor) and not ci_asked(actor) and not ci_pip_taken(actor) once only {
     Says "He does not answer at once. You see him go through the things people have said to him, the things he has been told he must do, the Watch, the steward, the Chapel, and then back to the question, which is not in that list and which he turns over like a coin he cannot place. 'Nobody asked,' says Pip, slowly. 'Nobody asked me that. Not ever.' The stub comes down against his knee. 'A candle. A whole one. Not a stub. That nobody's counted, that the steward don't have in his book. That's mine to keep.' He seems astonished to have said it, and then to be unable to stop. 'That's all. That's all I want.'".
     On discuss { Assert ci_asked(actor). Increase ci_trust(pip) by 2. Assert knows(actor, ci_pip_wish). }
   }

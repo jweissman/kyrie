@@ -35,7 +35,7 @@ DREWE. One drop a slow breath. A barrel an hour, near enough. Six hundred souls 
 TAPWARDEN. Tapwardens have counted it since the first drip. My mother's mother's mother. We know what the Wainscot drinks to a thimble, and we keep it fair, and nobody's died of thirst since the Drought of Ninety-eight, when the washer perished in the tap and it stopped for a week.
 *Another mark.*
 TAPWARDEN. Fair is the whole of it. Everybody a thimble. No more for the Court, no less for the grate.
-> [id drewe_colliers] [once] [when hearthBurned(hollins) and not refugeesWatered(hollins)] Ask Tapwarden Drewe to give the burned-out colliers water
+> [id drewe_colliers] [once only] [when hearthBurned(hollins) and not refugeesWatered(hollins)] Ask Tapwarden Drewe to give the burned-out colliers water
 DREWE. They've names in the register? Then they've thimbles.
 *She looks at her slate.*
 TAPWARDEN. They want more. Burns want water. Eighty souls on the Skirting wanting four thimbles each.
@@ -179,7 +179,7 @@ SITUATION pantry-mourning at pantry
 [when watDead(wat)] [as sign] *The Jarmen sit on the lowest shelf in silence, round something laid on a board under a sack. Hasp Tallowby sits on his cheese throne with his pin across his knees, not eating, looking at nothing.*
 ---
 SCENE hasp-wat with hasp
-> [id hasp_wat] [once] [when watDead(wat)] Speak to Hasp Tallowby about his son
+> [id hasp_wat] [once only] [when watDead(wat)] Speak to Hasp Tallowby about his son
 *Hasp does not look at you.*
 HASP. Her trap. On my run. Her woman put it there and her woman goes about in her pocket.
 *He turns the pin over on his knees.*

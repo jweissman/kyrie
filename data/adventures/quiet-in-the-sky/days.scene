@@ -52,7 +52,7 @@ ANSEL. And sing, a little. My mother taught me the forms of courtesy and a great
 *Ansel considers the question with great seriousness, as if it were a point of courtesy he had not been taught. 'I think so,' he says. 'I do not know the form.' He watches Mab across the lane arguing with a crossbowwoman about a spoon. 'She snores,' he says, wonderingly. 'Nobody told me that people snore. We never slept, on the Field; we got up.' He bows slightly to nobody, out of habit. 'I am going to have to learn everything,' he says, 'from the beginning,' and he does not sound sorry about it at all.*
 ---
 SCENE mab-ansel-young with mab
-> [id mab_ansel_young] [once] [if you know ansel_young] [when paired(mab)] Tell Mab Treloar how Ansel Haverlock died
+> [id mab_ansel_young] [once only] [if you know ansel_young] [when paired(mab)] Tell Mab Treloar how Ansel Haverlock died
 *Mab listens with her arms folded.*
 MAB. Knighted that morning. In the rain.
 *She snorts, and then does not.*

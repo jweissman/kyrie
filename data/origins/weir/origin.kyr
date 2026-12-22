@@ -51,7 +51,7 @@ Module origin "Your aunt's weir" {
     Says "'Sawn,' says Nest. 'A boat goes up the sluice-cut at night with no lantern on it. Eel-men don't saw iron.'".
   }
   // Told at once, on coming down from the bank, it was held behind the hamlet's own answer (the gate's).
-  Topic nest_shut with nest "Tell Nest the sea-gate shuts" when knows(actor, shut) once {
+  Topic nest_shut with nest "Tell Nest the sea-gate shuts" when knows(actor, shut) once only {
     Says "'I heard it stop,' says Nest. 'Half the lane came out to listen to nothing.' She does not thank you, and goes back to her nets.".
     On discuss { Assert nestHeard(actor). }
   }
@@ -60,10 +60,10 @@ Module origin "Your aunt's weir" {
   Topic nest_let with nest "Tell Nest about Ifan Rhys's boat" when letThrough(actor) and not named(actor) once {
     Says "'He was in at my door with a sack of flour,' says Nest. 'Tegwen let him through once. She said the gate was the Rì's and the children were the lane's.'".
   }
-  Topic nest_turned with nest "Tell Nest about Ifan Rhys's boat" when turnedBack(actor) and not named(actor) once {
+  Topic nest_turned with nest "Tell Nest about Ifan Rhys's boat" when turnedBack(actor) and not named(actor) once only {
     Says "'I heard him go back down,' says Nest. 'It is the Rì's gate, and you did what the paper says. It will be a long winter on this lane all the same.'".
   }
-  Topic nest_named with nest "Tell Nest about Ifan Rhys's boat" when named(actor) once {
+  Topic nest_named with nest "Tell Nest about Ifan Rhys's boat" when named(actor) once only {
     Says "Nest does not look up from the net. 'The reeve's men have chalked his boat, and the whole lane knows who went to {town}. I'd not have done it from outside.'".
   }
   // The life's own errand (OR-247: the lease was in the pack and never an aim, and the sea-gate's story took the life

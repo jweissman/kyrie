@@ -12,7 +12,7 @@ SCENE inchbald-ship with inchbald
 (learn ship_bill)
 ---
 SCENE pudding-ship with pudding
-> [id pudding_ship] [once] [if you know ship_bill] [if inCompany] Show Pudding the bill for The Ship That Came Late
+> [id pudding_ship] [once only] [if you know ship_bill] [if inCompany] Show Pudding the bill for The Ship That Came Late
 *Pudding reads it standing on one foot, and then the other.*
 JEM. A ship in a cellar. Full of ghosts who can't get home.
 *He lowers the paper.*

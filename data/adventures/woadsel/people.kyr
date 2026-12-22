@@ -7,7 +7,7 @@ Module woadsel "The Blue Hour at Woadsel" {
     Says "'Then she is not taking it *from* us. She is taking it *in*.' He wipes his hands. 'What does she do with it?'".
     On discuss { Assert wdLudoAsked(actor). }
   }
-  Topic fust_where with fustian "Tell Fustian where the light has gone" when knows(party, f_mirrors) and not knows(party, f_west) once {
+  Topic fust_where with fustian "Tell Fustian where the light has gone" when knows(party, f_mirrors) and not knows(party, f_west) once only {
     Says "'A *woman*.' He lays a purse on the table. 'I wish her no harm; I wish nobody to have it. Forty crowns to turn her mirrors to the empty west.'".
     On discuss { Assert knows(actor, f_west). }
   }

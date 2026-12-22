@@ -51,11 +51,11 @@ SITUATION ice-ri-weighed at counting_house
 [if iceRiAid] *The public scale is free for one weighing. Harker has put the brass weights away.*
 ---
 SCENE ice-ri-oath with harker
-> [id ice_ri_oath] [once] [unless you know ice_ri_word] [when befell(company_sworn_ri)] Tell Harker your company is sworn to the Rì
+> [id ice_ri_oath] [once only] [unless you know ice_ri_word] [when befell(company_sworn_ri)] Tell Harker your company is sworn to the Rì
 *Harker takes the brass weights down from the public scale.*
 MASTER (CONT'D). The Rì can use these. No fee.
 (learn ice_ri_word)
-> [id ice_ash_oath] [once] [unless you know ice_ash_word] [when befell(company_sworn_ash)] Tell Harker your company is sworn to the Ash
+> [id ice_ash_oath] [once only] [unless you know ice_ash_word] [when befell(company_sworn_ash)] Tell Harker your company is sworn to the Ash
 *Harker covers the public scale with a cloth.*
 MASTER. I weigh wool, not people. Your board can go elsewhere.
 (learn ice_ash_word)

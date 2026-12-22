@@ -43,7 +43,7 @@ Module lowwater "Low Water" {
     Says "He considers it seriously, which is the worst thing about him. 'The Mere is a great deal of water, and water comes again; it rains. The Reckoner is the only one in the world.' He sees your face. 'I know. I know how that sounds. There are people at the bottom of the Bowl, and I've eaten their fish, and Dov Vant would take my head off and he'd be right to.' He looks at the stone in his hands. 'I'm not saying it's right. I'm saying it's what I'd do. You should know that about me before you tell me anything useful.'".
     On discuss { Assert knows(actor, halm_risk). }
   }
-  Topic halm_keystone with halm "Ask Halm to read the letters under the keystone in the Listening Hall" when knows(actor, keystone_seen) and not knows(actor, keystone_read) once {
+  Topic halm_keystone with halm "Ask Halm to read the letters under the keystone in the Listening Hall" when knows(actor, keystone_seen) and not knows(actor, keystone_read) once only {
     Says "'You found the keystone. Of course you did; I've been sitting on it for a month.' He takes your arm and walks you through it as if at a lecture. 'The Aenean line says THE FIRST VOICE NAMES; THE VOICE AFTER SAYS HOW MUCH. A grammar, you see: two words to a sentence. And under it, older, in the marks, which I can read about as well as a child reads a gravestone: THE HIGH VOICE IS NOT SUNG BRIGHT. THAT IS THE END OF THE SONG.' He lets go of your arm. 'They wrote a grammar on the wall and a warning underneath it in a language they couldn't read themselves. They copied it because it was holy. That's the Aeneans all over. And your keepers, I'll bet, have it as never sing the high voice at all, which is a warning worn smooth by handling.'".
     On discuss { Assert knows(actor, keystone_read). }
   }
@@ -51,12 +51,12 @@ Module lowwater "Low Water" {
     Says "'There is, and I have it, and I'll sell it you, because I know it by heart and I'm short.' He produces from his coat a fat book in wooden boards. 'The Collegium's glossary of the old script. Brothers of a dead order wrote the marks beside their own letters. It won't make a scholar of you. It'll make a reader, which is better than most scholars manage.' Thirty coin, he says, and looks embarrassed to.".
     On discuss { Assert knows(actor, glossary_offered). }
   }
-  Topic halm_lintel with halm "Ask Halm to read the letters the Reckoner lit over the long stair" when knows(actor, question_heard) once {
+  Topic halm_lintel with halm "Ask Halm to read the letters the Reckoner lit over the long stair" when knows(actor, question_heard) once only {
     Says "Halm goes white, and then red, and then he sits down on the floor where he is. 'It answered you. In the First Remainder. It sang you its question.' He reads the lintel in a whisper, with his finger moving. 'IT COUNTS WHAT IS BOUND.' He reads it again. 'What is bound.' He tries it three other ways, and puts each down. 'Body. Breath. The binding.' He laughs, helplessly, and stops. 'Somebody left a census running under a pond.'".
     On discuss { Assert knows(actor, census_read). }
   }
   Discovery census_read "Halm reads the lintel the Reckoner lit: IT COUNTS WHAT IS BOUND. The Reckoner is a census of everything that is, was or will be bound, body and soul, by the prima materium.".
-  Topic halm_door with halm "Ask Halm to read the words over the last door" when knows(actor, door_words) once {
+  Topic halm_door with halm "Ask Halm to read the words over the last door" when knows(actor, door_words) once only {
     Says "Halm has you describe the two lines over the round door mark by mark, and draws them on the back of his hand as you talk, with his tongue between his teeth. 'WHAT IS COUNTED IS GIVEN,' he reads. 'WHAT IS GIVEN IS KEPT.' He touches the round door. 'Given to whom? Kept by whom?' He looks at you as if you might know. 'When it's finished, this opens, and the count goes through. Somebody is meant to receive it.' A long pause. 'I would very much like to know who.'".
     On discuss { Assert knows(actor, door_read). }
   }
@@ -75,7 +75,7 @@ Module lowwater "Low Water" {
   Topic halm_dont with halm "Ask Halm not to sound the high voice" when at(halm, column_room) and not complete(reckoner) and not halmStopped(halm) once {
     Says "'Why not?' He genuinely wants to know. 'It's nearly done. It's been nearly done for three thousand years. If I sound the end it finishes now, with what it has, instead of drinking the rest of the Mere to get there.' He holds the striker. 'Isn't that kinder? Give me a reason. A real one. I'll listen; I'm not a monster. I'm just the only person in this city who wants to know the answer more than he wants anything else.'".
   }
-  Topic halm_reason_ward with halm "Tell Halm that ending it now takes the Ward's last water in one breath" when at(halm, column_room) and not complete(reckoner) and not halmStopped(halm) and (knows(actor, door_read) or knows(actor, census_read)) once {
+  Topic halm_reason_ward with halm "Tell Halm that ending it now takes the Ward's last water in one breath" when at(halm, column_room) and not complete(reckoner) and not halmStopped(halm) and (knows(actor, door_read) or knows(actor, census_read)) once only {
     Says "'One last breath,' he says. 'Yes. Six spans, by the look of the slot.' He looks at the striker a long time. 'And then nothing more, ever. Against six spans a night for a hundred nights.' He holds it out to you, handle first. 'Then you decide. You're the Assessor. That's the whole point of you, isn't it.' He sounds, for the first time, very tired. 'Somebody who isn't me.'".
     On discuss { Assert halmStopped(halm). }
   }

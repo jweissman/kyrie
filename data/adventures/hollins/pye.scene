@@ -73,7 +73,7 @@ MRS (she says). No sulphur. I'll write to the Concern tonight. I had not liked i
 (Spend sovereign from actor.) (Assert pyeTurned(pye).) (Assert trapGivenUp(pye).)
 ---
 SCENE pye-understand with pye
-> [id pye_understand] [once] [if you know pye_reasons] [when pyeConfronted(pye) and not pyeTurned(pye) and not pyeCowed(pye)] "Tell Mrs Pyecroft that you would ask her, if no one else will: what does she want?"
+> [id pye_understand] [once only] [if you know pye_reasons] [when pyeConfronted(pye) and not pyeTurned(pye) and not pyeCowed(pye)] "Tell Mrs Pyecroft that you would ask her, if no one else will: what does she want?"
 *Mrs Pyecroft stares at you. Then she laughs, short and hard, and then she is not laughing.*
 MRS. A cottage. With a door my size. A garden I can see the end of. Somebody to say good morning to who is not up in the air.
 *She wipes her eyes with the back of her wrist, fiercely, as if they had done it on purpose.*

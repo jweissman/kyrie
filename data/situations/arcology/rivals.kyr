@@ -135,7 +135,7 @@ Module arcology "The Numbered House" {
     Says "{quill} stops with the pencil lifted. 'I count five answers,' she says, 'and the hum at five. I thought it was the House being appreciative.' She listens, and her face changes. 'It is not the House being appreciative.' She shuts the notebook. 'Five is enough to be going on with. I shall copy the rest from the plates when it has gone quiet. Thank you for telling me the building was upset.'".
     On discuss { Assert quillHushed(house). }
   }
-  Topic quill_copy with quill "Ask {quill} to read you her notes on the Hall" when quillAlly(party) and rivalStage(house) >= 4 and not knows(party, purpose_known) once {
+  Topic quill_copy with quill "Ask {quill} to read you her notes on the Hall" when quillAlly(party) and rivalStage(house) >= 4 and not knows(party, purpose_known) once only {
     Says "She turns the notebook round. 'Five tablets, five answers, each one marked with the device it was under. The doors tablet is the one I cannot stop reading. It says the House is a dwelling, and in the same breath that it is an engine of answers, and then it says, which I cannot get round, that which came first is not recorded.' She looks up. 'A house that does not know why it was built. Do you know how many people I could tell that to?'".
     On discuss { Assert knows(actor, purpose_known). }
   }

@@ -42,7 +42,7 @@ CORRIE. Tolleth. Ketches. One of them takes forty fathom a voyage and sails to a
 CORRIE. I have never been paid so quickly by a man who looked so well. I stopped asking the price of a clean conscience when I found I could afford it.
 ---
 SCENE orrin-pharos-lit with orrin
-> [id orrin_pharos_lit] [once] [when befell(pharos_lit)] Tell Seddon the lamp on Skerrow was left burning
+> [id orrin_pharos_lit] [once only] [when befell(pharos_lit)] Tell Seddon the lamp on Skerrow was left burning
 SEDDON. Lit.
 *He looks at the window, which has nothing in it.*
 EDMUND. My father wrote to theirs at Michaelmas. One word. Then I did. Their answer was always one word, too.
@@ -50,13 +50,13 @@ EDMUND. My father wrote to theirs at Michaelmas. One word. Then I did. Their ans
 EDMUND. I have never known whose hand it was in. I have never asked.
 *He puts it back.*
 EDMUND. Boots by the range.
-> [id orrin_pharos_dark] [once] [when befell(pharos_dark)] Tell Seddon the lamp on Skerrow went dark
+> [id orrin_pharos_dark] [once only] [when befell(pharos_dark)] Tell Seddon the lamp on Skerrow went dark
 *Seddon says nothing for the length of the tea.*
 EDMUND (when it is cold). Dark. That is a word.
 *He puts the pencil away unused.*
 EDMUND. There were two on the coast that kept the old hours. Now there is one, and it is on a rock, and it has a bell.
 *He stands up and checks the wick, which does not need it.*
-> [id orrin_pharos_fed] [once] [when befell(pharos_fed)] Tell Seddon a green light shows on the Reach at night
+> [id orrin_pharos_fed] [once only] [when befell(pharos_fed)] Tell Seddon a green light shows on the Reach at night
 SEDDON. Green.
 *He goes to the window that looks at nothing and stands there.*
 EDMUND (he says). The glass has hummed forty years. There is something under the hum I took for the sea.

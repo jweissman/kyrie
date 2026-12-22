@@ -157,11 +157,11 @@
     Says "'I have stood here six years,' says {{t}_manor_keeper}. 'A man comes to cut, I say not today. The reeve's father was my corporal.'".
     On discuss { Assert {t}_roadwood_open(party). }
   }
-  Topic {t}_steward_reads with {t}_manor_steward "Ask {{t}_manor_steward} to read the parchment in the press" when state({t}_manor_press, open) and not knows(party, {t}_roadwood_grant) once {
+  Topic {t}_steward_reads with {t}_manor_steward "Ask {{t}_manor_steward} to read the parchment in the press" when state({t}_manor_press, open) and not knows(party, {t}_roadwood_grant) once only {
     Says "{{t}_manor_steward} comes back from the press with a parchment, and reads it with a finger under each line, going grey. 'That is the Emperor's hand.' She reads it aloud to the end, and sits down.".
     On discuss { Assert knows(actor, {t}_roadwood_grant). }
   }
-  Topic {t}_steward_reads_broken with {t}_manor_steward "Ask {{t}_manor_steward} to read the parchment in the press" when state({t}_manor_press, broken) and not knows(party, {t}_roadwood_grant) once {
+  Topic {t}_steward_reads_broken with {t}_manor_steward "Ask {{t}_manor_steward} to read the parchment in the press" when state({t}_manor_press, broken) and not knows(party, {t}_roadwood_grant) once only {
     Says "{{t}_manor_steward} looks at the cracked press-door and says nothing. She reads the parchment, going grey. 'That is the Emperor's hand.'".
     On discuss { Assert knows(actor, {t}_roadwood_grant). }
   }

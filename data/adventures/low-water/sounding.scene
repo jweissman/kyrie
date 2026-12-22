@@ -131,11 +131,11 @@ CANTOR. Every night, then. The Seventh and nothing else; the Fourth and Fifth ca
 *And then, sharp, because she is who she is:*
 CANTOR. They'll sing it. You watch. Not because it's beautiful. Because it's for something. That's the thing I forgot. A building everybody stands in, yes, but somebody built it for a reason, and the reason was holding the roof up.
 (Assert seventhRestored(bowl).) (Assert restoredForGood(bowl).)
-> [id orr_restore_unseen] [once] [unless you know gate_falls_seen] [when orrKnows(orr) and not restoredForGood(bowl) and not trialSung(bowl)] Ask Cantor Orr to sing the Seventh every night from now on
+> [id orr_restore_unseen] [once only] [unless you know gate_falls_seen] [when orrKnows(orr) and not restoredForGood(bowl) and not trialSung(bowl)] Ask Cantor Orr to sing the Seventh every night from now on
 CANTOR (CONT'D). On your word?
 *She is not unkind.*
 CANTOR. Child, I cut it on my word, and look. I'll not put it back on yours. Show me. Let me sing it once and you go and watch that gate with your own eyes, and then come back and tell me, and I'll sing it till I die.
-> [id orr_rubbing] [once] [when carries(actor, rubbing)] Show Cantor Orr the rubbing of the Dyers' arch
+> [id orr_rubbing] [once only] [when carries(actor, rubbing)] Show Cantor Orr the rubbing of the Dyers' arch
 *She takes the cloth to the window.*
 CANTOR (CONT'D). These are the four voices.
 *She touches the note-marks one by one, deep to bright.*
@@ -187,7 +187,7 @@ CANTOR. Then I'll put it back for that. For nothing. Because it sings.
 *She almost smiles.*
 CANTOR. That's the first good reason I've had for anything this week.
 (Assert fifthRestored(bowl).)
-> [id orr_fourth] [once] [if you know grammar_known] [when restoredForGood(bowl) and not fourthRestored(bowl) and not complete(reckoner)] "Tell Cantor Orr what the Fourth Remainder said: high and deep, the last door, least: keep it shut"
+> [id orr_fourth] [once only] [if you know grammar_known] [when restoredForGood(bowl) and not fourthRestored(bowl) and not complete(reckoner)] "Tell Cantor Orr what the Fourth Remainder said: high and deep, the last door, least: keep it shut"
 *She hears it out with her hands flat on the clavichord's lid. 'So when the count is done,' she says slowly, 'the door would open, and the count go through, whatever is on the other side of it. And the Fourth kept it shut. Every night. For three thousand years.' She looks at you. 'Somebody didn't want it given. Or didn't want it given yet.' A long silence. 'I'll not decide that on my own a second time. If you tell me to sing the Fourth, I'll sing it. If you don't, I won't. You're the Assessor.'*
 > [id orr_fourth_sing] [if you know grammar_known] [when restoredForGood(bowl) and not fourthRestored(bowl) and not complete(reckoner)] Ask Cantor Orr to sing the Fourth every night, and keep the last door shut
 CANTOR (CONT'D). Then it stays shut.

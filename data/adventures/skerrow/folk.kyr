@@ -10,7 +10,7 @@ Module skerrow "The Light on Scarth Holm" {
   // Dib: asks, does not wait. Lowrie: speaks as if a question had been put to him from far off. Corrie: prices.
   // The dog: is right.
   Measure love(entity).
-  Topic orrin_asks with orrin "Answer Seddon's question about the night" when true once {
+  Topic orrin_asks with orrin "Answer Seddon's question about the night" when true once only {
     Says "'Can you stay awake?' says Seddon. 'All of you. Till it's light.' He does not say what for. 'I'll not have the lamp touched by anyone who'd sooner sleep.' The window has fog on it.".
   }
   Topic orrin_yes with orrin "We can. Say what we're to do" answering orrin_asks when true {
@@ -26,7 +26,7 @@ Module skerrow "The Light on Scarth Holm" {
   Relation readTried(group). Relation orrinTamAsked(group). Relation orrinSpoke(group). Relation orrinDeclared(group). Relation orrinTried(group). Relation hettieUpTried(group). Relation holdTried(group).
   Relation hettieSecret(group). Relation hettieKept(group). Relation hettieTaken(group). Relation hettieWalking(group). Relation hettieHeld(group).
   Relation orrinTaken(group). Relation dibTaken(group). Relation gaffTaken(group). Relation piersLost(group). Relation lowrieGone(group). Relation corrieLost(group).
-  Topic hettie_ask with hettie "Hear what Hettie asks you over the tea" when true once {
+  Topic hettie_ask with hettie "Hear what Hettie asks you over the tea" when true once only {
     Says "Hettie pours. 'May I ask you a thing?' she says. 'It's tonight, you see. Eleven years. I come every year and bring the loaf. Do you think the drowned can be spoken to?'".
   }
   Topic hettie_no with hettie "No. They are gone" answering hettie_ask when true {
@@ -46,7 +46,7 @@ Module skerrow "The Light on Scarth Holm" {
     Says "'Because it's here,' says Hettie. 'Tam went into the sea off that causeway tonight, eleven years since, at ten past nine. Mr Seddon was keeping the light. They were friends.' She smooths the cloth. 'I come to be near the last place he was. And I come to hear him. I think he calls me. I've never answered. I wonder if this year I shall.'".
     On discuss { Assert hettieSecret(party). }
   }
-  Topic gaff_asks with gaff "Take Gaff's question" when true once {
+  Topic gaff_asks with gaff "Take Gaff's question" when true once only {
     Says "'Here's a thing,' says Gaff, loudly. 'Last time I came this way a fellow at the slipway told me the rock likes a loud man. Likes him, he said. Ha! What d'you make of that? You've the look of folk who've been about.'".
   }
   Topic gaff_hush with gaff "Tell him to keep his voice down tonight, and mean it" answering gaff_asks when true {
@@ -61,7 +61,7 @@ Module skerrow "The Light on Scarth Holm" {
   Observe sprat_door near sprat when hunting() and at(caller, cistern) "Sprat is at the cistern door with her nose to the crack, and her whole body is pointed at it like a needle. She makes no sound.".
   Observe sprat_here near sprat when hunting() and at(caller, kitchen) "Sprat has crawled under the table and will not come out. She is looking at the cistern door, which is open.".
   Observe sprat_stair near sprat when hunting() and at(caller, keeper_room) "Sprat has left the cistern door and gone to the foot of the iron stair. Her hackles are up, and she is looking at the ceiling.".
-  Topic piers_asks with piers "Hear what Piers has to say in confidence" when true once {
+  Topic piers_asks with piers "Hear what Piers has to say in confidence" when true once only {
     Says "Piers looks round the kitchen twice. 'In confidence,' he says. 'I am to give notice, you see. I have it here. The Board has resolved to discontinue the Scarth light on the first of next month, as the traffic no longer warrants it, and I am to hand it to the keeper personally and I have been here two hours and I have not.' He swallows. 'What would you do?'".
   }
   Topic piers_tell with piers "Tell the keeper tonight, and be there when he reads it" answering piers_asks when true {
@@ -83,7 +83,7 @@ Module skerrow "The Light on Scarth Holm" {
     Says "'Two crowns,' says Corrie, and does not haggle. She weighs a coil in her hand and puts it in yours. 'And the other thing is the price. If you hear her tonight, you come and tell me it was her.' She shuts her ledger. 'Then I shall stay in my seat and let her come to me.'".
     On discuss { Assert corrieSold(party). Decrease quantity(actor, gold) by 2. Give corrie_line to actor. }
   }
-  Topic dib_asks with dib "Let Dib show you what he found" when true once {
+  Topic dib_asks with dib "Let Dib show you what he found" when true once only {
     Says "Dib drags you to the store and hauls up the hatch by its iron ring. Black water, a ladder going down, the smell of an old cellar. 'Cistern,' he says. 'Mr Seddon says never. But you can hear the sea in it. And sometimes you hear my dad.' He says it as he says everything. 'Would you? If it was your dad?'".
   }
   Topic dib_no with dib "No. It isn't him" answering dib_asks when true {

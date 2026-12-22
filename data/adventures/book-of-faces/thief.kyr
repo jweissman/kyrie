@@ -34,7 +34,7 @@ Module ombra "The Book of Faces" {
     Says "'Faces,' says Slee. 'Second-hand ones, mostly; the best faces have been worn.' He sets a Gull on one pan and a brass weight on the other, and the Gull goes up. 'I weigh other things, if the face is right: a thing you would rather not have said, say, or not have seen. Silence is sold by weight in this lane. A pound of it costs about what the thing costs.' Under the Magpie's domino his eyes weigh you without the scale. 'Come when the Lane has gone home, if you have such a thing.'".
     On discuss { Assert knows(actor, th_slee_name). }
   }
-  Topic th_slee_hello with th_slee "Climb the ladder to the loft, bare, and say you were told to come" when not masked(actor) and privateHours() and at(th_slee, mk_loft) once {
+  Topic th_slee_hello with th_slee "Climb the ladder to the loft, bare, and say you were told to come" when not masked(actor) and privateHours() and at(th_slee, mk_loft) once only {
     Says "'Faces off at the stair,' says Slee. 'You've done that. Good. A masked man in my loft at night is a burglar, and I am a respectable house of crime.' He taps the scale. 'Obadiah Slee, of the Hands. You have a thing in the Fitter's cellar, I think. You look it. Everyone who comes up that ladder after dark has a thing in somebody's cellar.' He moves a weight a quarter inch. 'Sit. Mind the Heron on your left. He drips.'".
     On discuss { Assert knows(actor, th_slee_name). }
   }

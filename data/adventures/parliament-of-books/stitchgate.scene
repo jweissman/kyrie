@@ -46,7 +46,7 @@ WARDEN. The Company does not break presses, whatever else it does. Thank you. I'
 (Assert awlsStopped(saul).)
 ---
 SCENE saul-face with saul
-> [id saul_face] [once] [if you know awls_plan] [when not awlsStopped(saul)] Tell Saul Vetch you know about the fourth night
+> [id saul_face] [once only] [if you know awls_plan] [when not awlsStopped(saul)] Tell Saul Vetch you know about the fourth night
 SAUL (and puts down his knife). Do you.
 SAUL. It's Doble's machine, and it's killing this street, and my mother sewed forty years on Needle Street and can't get work.
 SAUL (and picks the knife up). Tell the Warden or don't. Either way, mind yourself in Newmarket after dark.

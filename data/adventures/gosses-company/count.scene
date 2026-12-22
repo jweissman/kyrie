@@ -12,7 +12,7 @@ SITUATION gc-ii-road at road_end
 ---
 PERSON gc_sergeant: Sergeant Avren Ock, nowhere
 Role "an Ash press-sergeant sent to take Pentrice's players for the levy". Ancestry human. Calling warrior.
-Level 4. Manner proud. Carries spear.
+Level 4. Pronouns he. Manner proud. Carries spear.
 Arrives at westgate when befell(ash_count_begun) and not gcBailiffWay(party).
 *Sergeant Avren Ock stands at the Westgate with a slate.*
 SERGEANT. Players are already assembled. The Ash need only give them a direction.

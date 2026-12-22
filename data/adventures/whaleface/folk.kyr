@@ -15,7 +15,7 @@ Module whaleface "A Face for the Whale" {
     Says "Carys is quiet for as long as the whale takes to sing its phrase through. 'Not me,' she says. 'I don't look at me. Nan says a netter who looks at her own face too long casts for it by accident.' She nods at the water under the skiff. 'I look at that. It's the only face on the mere that doesn't look sorry.'".
     On discuss { Assert knows(actor, carys_fear_known). }
   }
-  Topic carys_asks with carys "Carys asks whether this is her fault" when addressed(carys, actor) and knows(party, carys_cast_known) once {
+  Topic carys_asks with carys "Carys asks whether this is her fault" when addressed(carys, actor) and knows(party, carys_cast_known) once only {
     Says "'Was it me?' Carys asks. 'Say it straight. Everybody on the quay is being kind, and it's worse.'".
   }
   Topic carys_yes with carys "Tell her it was her cast, and hers to undo" answering carys_asks when true {

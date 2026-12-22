@@ -108,20 +108,20 @@ Module pentrice "Gosse's Company" {
   // The company has seen enough to say who wrote it; saying it is the company's to do, to someone who knows the book.
   Observe author_near near party when clueCount(pentrice) >= 2 and not knows(party, author_known) "You have seen enough now, you think, to say who wrote The Alderman's Ghost, if you said it to somebody who knows the book as well as its author does.".
   Query suspecting() means bookCome(pentrice) and not knows(party, author_known) and (knows(party, wm_seen) or knows(party, margins_seen) or knows(party, drawing_seen) or knows(party, hooded_lady)).
-  Topic name_master with hepzibah "Tell Hepzibah that the Master of Plain Speech wrote The Alderman's Ghost" when suspecting() and clueCount(pentrice) >= 2 once {
+  Topic name_master with hepzibah "Tell Hepzibah that the Master of Plain Speech wrote The Alderman's Ghost" when suspecting() and clueCount(pentrice) >= 2 once only {
     Says "Hepzibah hears you out without a word, and when you have finished she puts her pencil down, which she does about once a year. 'The hand,' she says. 'I have seen that hand on every licence in this city since I first came through the Westgate, and never once looked at it.' She opens the fair copy on her knee and looks at it as if it had changed while she was not watching. 'Clemency Orde. Ezra's girl. She wrote her father into a comedy, and could not license it, and could not burn it, and sent it to the fool who made him make the Office.' She picks the pencil up again. 'Tell nobody,' she says. 'Least of all Absalom. He would put it on the bills.'".
     On discuss { Assert knows(actor, author_known). }
   }
   Topic name_master_early with hepzibah "Tell Hepzibah that the Master of Plain Speech wrote The Alderman's Ghost" when suspecting() and clueCount(pentrice) < 2 once {
     Says "'The Master,' says Hepzibah, turning a page. 'Of Plain Speech. Who has struck more lines than you have had dinners.' She turns a page. 'Perhaps. Bring me something I can put my finger on, and I will put my finger on it.'".
   }
-  Topic name_callow with hepzibah "Tell Hepzibah that Nym Carrow of the Owl wrote it" when suspecting() once {
+  Topic name_callow with hepzibah "Tell Hepzibah that Nym Carrow of the Owl wrote it" when suspecting() once only {
     Says "'Nym Carrow,' says Hepzibah, 'has written about us four times, and spelled Absalom three different ways, and Ghost once without the h.' She sniffs. 'Whoever wrote this can spell.'".
   }
-  Topic name_fallow with hepzibah "Tell Hepzibah that Corin Fallow wrote it, to ruin the company" when suspecting() once {
+  Topic name_fallow with hepzibah "Tell Hepzibah that Corin Fallow wrote it, to ruin the company" when suspecting() once only {
     Says "Hepzibah considers it, which is generous of her. 'Corin has never written a word he could not sell,' she says, 'and this he could not sell to anyone but us.' She taps the book. 'And he would have cut the bear.'".
   }
-  Topic tunstall_tallymen with tunstall "Ask Tunstall what the jar of sticks is for" when not tallyman(actor) once {
+  Topic tunstall_tallymen with tunstall "Ask Tunstall what the jar of sticks is for" when not tallyman(actor) once only {
     Says "'Tallies,' says Tunstall. 'In Trial week the Office sits at the Wheel, on its own bench, by charter. A tallyman sits with a stick and a knife and cuts a notch for every word spoken that is not in the licensed book. The company is fined at the end of the night, a crown a line.' He looks at you over the ledger. 'We are short. The Trial has three nights and the Office has four tallymen, one of whom has a tremor. A coin a night and a stick of your own. Can you count?'".
   }
   Topic tunstall_sign with tunstall "Sign on with Tunstall as a tallyman for the week" when not tallyman(actor) once {

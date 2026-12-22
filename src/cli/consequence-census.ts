@@ -70,7 +70,7 @@ export class ConsequenceCensus {
       .map(x => x.id));
     const ids = new Set(module.actions.map(a => a.id)), kept = new Set([...module.relations, ...module.measures]
       .filter(r => r.private).map(r => r.name));
-    return module.actions.filter(a => this.authored(a.id) && !a.movement && !a.searchPlace && !this.again(a.id, ids))
+    return module.actions.filter(a => this.authored(a.id) && !a.movement && !a.searchPlace && !a.recalls)
       .flatMap(a => {
       const kinds = this.claims(a);
       if (!kinds.length) { return []; }
@@ -131,10 +131,6 @@ export class ConsequenceCensus {
   // A write of the act's own module (its namespace), not the shared rules'.
   private static own(a: Operator, written: string): boolean {
     return [...a.success, ...a.failure].some(c => this.base(c.call.name) === written && c.call.name.includes('__'));
-  }
-  // A topic asked again answers in other words what it answered once: the census reads the first.
-  private static again(id: string, ids: ReadonlySet<string>): boolean {
-    return id.endsWith('_again') && ids.has(id.slice(0, -'_again'.length));
   }
   // An authored act, an adventure's or a drawn country's (never the shared rules').
   private static authored(id: string): boolean { return id.includes('__'); }

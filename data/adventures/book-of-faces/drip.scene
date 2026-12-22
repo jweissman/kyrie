@@ -142,7 +142,7 @@ EVENT dr_fate_jory_dark once when newsHour() and dr_dark(party) and not dr_strik
 // ── More of the Drip's people, in their two registers ──────────────────────────────────────────────────────────────────
 // Jory by night, bare, in the lamp-house: the oath, and the brother.
 SCENE dr-jory-night with steward
-> [id dr_jory_night] [once] [unless masked] [when privateHours() and not dr_strike_on(party)] Knock at the lamp-house door, bare, and ask to sit by the stove
+> [id dr_jory_night] [once only] [unless masked] [when privateHours() and not dr_strike_on(party)] Knock at the lamp-house door, bare, and ask to sit by the stove
 *The lamp-house is one room, hot as an oven, and eleven men in their shirts round a stove with their boots off and their dominoes hung on pegs. Nobody in it is an owl. {steward} sits at the head of them with the key-ring in his lap, turning it, and he does not get up.*
 JORY (he says) (quite mildly). Bare. Then you may sit. It is not often a stranger comes to the Owls at night.
 *A man passes you a tin cup of something hot.*

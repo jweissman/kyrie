@@ -122,7 +122,7 @@ Module ombra "The Book of Faces" {
   Discovery lc_ostler_face "The stout umbrella-maker in the Cockle is Maud Orrell, sixty-one, a widow, an Orrell by the register and an Ostler by her shop (on the Row a person is called by the shop that fed them), of Ostler's on Umbrella Row, who has not spoken a civil word to Penhallow's since the year her husband died.".
   Rule ostler_shop_day when hour(clock) >= 8 and hour(clock) < 20 and not (day(clock) == 3 and hour(clock) >= 14 and hour(clock) < 19 and not lcWarOver() and not lcDuelled(party)) and not at(ostler, ostler_shop) { Assert at(ostler, ostler_shop). }
   Rule ostler_row_trial when day(clock) == 3 and hour(clock) >= 14 and hour(clock) < 19 and not lcWarOver() and not lcDuelled(party) and not at(ostler, umbrella_row) { Assert at(ostler, umbrella_row). }
-  Topic lc_ost_cold with ostler "Say good morning to Maud Orrell" when not masked(actor) and publicHours() once {
+  Topic lc_ost_cold with ostler "Say good morning to Maud Orrell" when not masked(actor) and publicHours() once only {
     Says "{ostler} goes on oiling. She does not say that she has not heard you; that would be to admit that there was something to hear. A bare face is an unoccupied space, and one does not apologise to a space for walking through it.".
   }
   Topic lc_ost_first with ostler "Ask Maud Orrell about the board over her door" when masked(actor) and publicHours() once {
@@ -140,7 +140,7 @@ Module ombra "The Book of Faces" {
     Says "She takes a long time to answer. 'Margery. My great-grandmother's sister. The Ostlers had the idea and the Penhallows the money, I always said, and she married into the money.' She stops. 'She married a Penhallow. Josiah.' She looks across the Row at the board, and at the cartwheel over it, and says, quite softly, in the voice of a woman reading a stranger's will: 'Well. That is a great deal of forty years.'".
     On discuss { Assert knows(actor, lc_margery). }
   }
-  Topic lc_ost_night with ostler "Knock on the stair, and ask Maud Orrell to say what she wants of the Row" when not masked(actor) and privateHours() and at(ostler, ostler_shop) once {
+  Topic lc_ost_night with ostler "Knock on the stair, and ask Maud Orrell to say what she wants of the Row" when not masked(actor) and privateHours() and at(ostler, ostler_shop) once only {
     Says "A lamp comes down the stair ahead of a woman in a nightgown and a shawl, with her face bare and her hair in a plait, which is how you can tell that a bare knock at night is a thing the Drip still receives. 'What I want?' says {ostler}. 'I want my husband to have lived to see her face when the Row says Ostler's was first.' She sets the lamp on the bench. 'He never did think much of it. He said an umbrella was an umbrella.' A silence. 'He was right, and I could have killed him.'".
   }
   // ── Silas Haskew ───────────────────────────────────────────────────────────────────────────────────────────────
@@ -154,7 +154,7 @@ Module ombra "The Book of Faces" {
   Discovery lc_penhallow_face "The long grey umbrella-maker in the Cockle is Silas Haskew, sixty-four, a widower, a Haskew by the register and a Penhallow by his shop, of Penhallow's on Umbrella Row, who keeps a register of everything and has never entered a kindness in it.".
   Rule penhallow_shop_day when hour(clock) >= 8 and hour(clock) < 20 and not (day(clock) == 3 and hour(clock) >= 14 and hour(clock) < 19 and not lcWarOver() and not lcDuelled(party)) and not at(penhallow, penhallow_shop) { Assert at(penhallow, penhallow_shop). }
   Rule penhallow_row_trial when day(clock) == 3 and hour(clock) >= 14 and hour(clock) < 19 and not lcWarOver() and not lcDuelled(party) and not at(penhallow, umbrella_row) { Assert at(penhallow, umbrella_row). }
-  Topic lc_pen_cold with penhallow "Say good morning to Silas Haskew" when not masked(actor) and publicHours() once {
+  Topic lc_pen_cold with penhallow "Say good morning to Silas Haskew" when not masked(actor) and publicHours() once only {
     Says "The rule in {penhallow}'s hand goes on along the length of cane to the mark and stops there. A bare face is not on the register. He writes something down, in any case, in a column on the counter. You do not see what.".
   }
   Topic lc_pen_first with penhallow "Ask Silas Haskew about the board over his door" when masked(actor) and publicHours() once {
@@ -164,7 +164,7 @@ Module ombra "The Book of Faces" {
   Topic lc_pen_cousin with penhallow "Ask Silas Haskew about the man with the ferrule" when masked(actor) and knows(actor, lc_war_known) and not lcRowQuiet() once {
     Says "'Kit. My late wife's nephew.' He does not stop measuring. 'The Concord abolished the Feud. It left the Usages, because the Usages were older, and nobody thought to look at the fourth.' A length of cane is set aside. 'If the Row will not put it to a Trial, it will put it to a cousin. I did not frame the alternative.' He glances, once, at the window, where a candle burns in a room over the shop by day. 'I would have preferred a judge.'".
   }
-  Topic lc_pen_night with penhallow "Knock on the stair, and ask Silas Haskew what he is doing up" when not masked(actor) and privateHours() and at(penhallow, penhallow_shop) once {
+  Topic lc_pen_night with penhallow "Knock on the stair, and ask Silas Haskew what he is doing up" when not masked(actor) and privateHours() and at(penhallow, penhallow_shop) once only {
     Says "He comes down in his shirt with a rule in his hand, as another man might come down with a poker, and sees a bare face, and puts the rule down. 'Sleeping,' says {penhallow}. 'I am doing a great deal of sleeping.' He sits on the counter. 'My wife used to say that a quarrel is a thing you keep warm for somebody who has gone. She said it of her father. She meant me.'".
   }
   // ── Wyn Orrell and Tam Haskew ──────────────────────────────────────────────────────────────────────────────────
@@ -204,7 +204,7 @@ Module ombra "The Book of Faces" {
   Topic lc_wyn_cold with lc_wyn "Say good evening to the girl in the hood" when not masked(actor) and publicHours() once {
     Says "The girl in the hood turns, and sees a bare face, and for a moment looks as scared as if she had seen a hole. Then she looks down at her rib again, and says nothing, with great firmness, as she has been taught.".
   }
-  Topic lc_tam_cold with lc_tam "Say good evening to the boy with the cane" when not masked(actor) and publicHours() once {
+  Topic lc_tam_cold with lc_tam "Say good evening to the boy with the cane" when not masked(actor) and publicHours() once only {
     Says "The boy with the cane has been told that a Bare is not there, and he is a boy who does as he is told, and he tries, hard. It takes some effort. He is looking at the pavement as though it had a figure in it.".
   }
   // ── The cousins ───────────────────────────────────────────────────────────────────────────────────────────────────
@@ -430,7 +430,7 @@ Module ombra "The Book of Faces" {
   Topic lc_sweet_cold with sweet "Say good morning to the tallyman" when not masked(actor) and publicHours() and not lcSweetLost(party) once {
     Says "'We are not acquainted,' says the tallyman, to the coffee-house, brightly, as one speaks to a room which has been told to be nobody's witness. A pause. 'I should be.' This is, you realise, a joke, of the sort that can only be made by someone who has no idea how soon it will be true.".
   }
-  Topic lc_sweet_wager_t with sweet "Ask the tallyman what he has on at the Deepening" when masked(actor) and not lcSweetLost(party) and not lcSweetBack(party) once {
+  Topic lc_sweet_wager_t with sweet "Ask the tallyman what he has on at the Deepening" when masked(actor) and not lcSweetLost(party) and not lcSweetBack(party) once only {
     Says "'The eel.' He taps the lacquer by his eye. 'Gudge's champion, against my silver. A fair stake: his best eel, my best face. I have raised her from an elver, on the Coffee-house's leavings, and she is a thing of beauty and speed.' He laughs, a little too long. 'I owe the house twelve. If she goes, I am clear, and the Magpie's still on my head. If she does not, I will tell you what I shall do, which is nothing. I shall be a man with a very short future.'".
     On discuss { Assert knows(actor, lc_sweet_wager). }
   }
@@ -455,7 +455,7 @@ Module ombra "The Book of Faces" {
   }
   Initially Assert unmaskTeaches(lc_gudge, lc_gudge_face).
   Discovery lc_gudge_face "The old man on the tub is Hosea Gudge, seventy, who has kept the eel-pond forty years and has not been asked his Christian name by anyone who was not trying to bet him.".
-  Topic lc_gudge_cold with lc_gudge "Say good evening to the old man on the tub" when not masked(actor) and publicHours() and not lcGudgeAngry(party) once {
+  Topic lc_gudge_cold with lc_gudge "Say good evening to the old man on the tub" when not masked(actor) and publicHours() and not lcGudgeAngry(party) once only {
     Says "'There is a rule at this pond,' says the old man, to the water, at the end of a long silence. 'The Ninth. Nailed on the shed. It was written by a man who had been Bare, I have always supposed, and was not sorry to have been.' He moves the net. 'I am only mentioning it. A Bare reads the shed. Nobody has asked me what the Ninth says in thirty years.'".
     On discuss { Assert knows(actor, lc_pond_usage). }
   }
@@ -647,12 +647,12 @@ Module ombra "The Book of Faces" {
   Topic lc_key_cold with lc_keyman "Say good morning to the man in the key-grey" when not masked(actor) and publicHours() once {
     Says "The man in the key-grey has been told that a Bare does not occur. He does not look at you. He looks, with great steadiness, at a crow's-foot of ink on the stall, and his hand tightens on the writ, once, and then lets it go, as a man does who is, underneath it all, rather a nice man and rather glad to have been ordered not to speak.".
   }
-  Topic lc_key_writ with lc_keyman "Ask the man in the key-grey what the writ is for" when masked(actor) and publicHours() once {
+  Topic lc_key_writ with lc_keyman "Ask the man in the key-grey what the writ is for" when masked(actor) and publicHours() once only {
     Says "'To find a person,' he says, and then, as if hearing himself, 'to find whoever has been writing, through a hand in this arcade, to the Chapel of the Bare Face, regarding the Warden's Lock-tax. Somebody has put in the Warden's possession that the Chapel has been written to. It was a hand in the arcade; the hand has a client list. I am not told what it says.' A very small, very civil cough. 'I was told: four hundred pages, and a lot of Crows. I believe it to be, in the usual way of the Key, an inconvenient task given to a man who has not been consulted.'".
     On discuss { Assert knows(actor, lc_demand_known). }
   }
   // Her register by day: she does not write for the bare; for a customer she is a trade; for a Crow she is a colleague.
-  Topic lc_lamb_cold with lamb "Say good morning to the Crow at the last stall" when not masked(actor) and publicHours() once {
+  Topic lc_lamb_cold with lamb "Say good morning to the Crow at the last stall" when not masked(actor) and publicHours() once only {
     Says "'A Crow does not take dictation from a bare face,' says {lamb}, and the pen does not stop; it is, you see, writing for somebody else, one clean line after another, in a hand you could have set a ruler by. 'My pen is a mask's. It writes for what is said by somebody, and a bare face is nobody.' She dips it. 'I say it kindly. It is the kindest thing that anyone will say to you today.'".
   }
   Topic lc_lamb_trade with lamb "Ask the Crow what it costs to have a letter written" when masked(actor) and not wears(actor, face_crow) and publicHours() once {
@@ -824,7 +824,7 @@ Module ombra "The Book of Faces" {
   Topic lc_cos_cold with cosimo "Say good morning to the clerk at the counter" when not masked(actor) and publicHours() once {
     Says "The Third Clerk of the Weights goes on entering a figure. It is a long figure, and requires, evidently, the whole of him; you have seen men use a sum like that, as another man uses a door, to be on the other side of it. A bare face is a thing a Heron is not trained for. He is, you see, extremely embarrassed on your behalf.".
   }
-  Topic lc_cos_colleague with cosimo "Ask the clerk at the next desk how his morning has been" when wears(actor, face_heron) and publicHours() once {
+  Topic lc_cos_colleague with cosimo "Ask the clerk at the next desk how his morning has been" when wears(actor, face_heron) and publicHours() once only {
     Says "'Atrocious.' He does not look up from the register. 'The ferry. There is a person who rows it, a Gull, whose views on the Ferrymen's Twelfth I should call, in any other trade, an interpretation. I pay for myself. I pay for my umbrella, which she counts as a passenger, since it is open, which it is because it is raining.' He enters something. 'I have never in my life been charged for a thing that did not eat.' The pen pauses. 'I do not like her. I mention it only because you are a Heron, and a Heron will not repeat it.'".
     On discuss { Assert knows(actor, lc_ferry_quarrel). }
   }
@@ -917,7 +917,7 @@ Module ombra "The Book of Faces" {
   Rule lc_cos_to_landing when lcCosEscorted(party) and day(clock) == 5 and hour(clock) >= 19 and not lcOutcome(party) and not at(cosimo, drip_landing) { Assert at(cosimo, drip_landing). }
   // ── Rill's side ───────────────────────────────────────────────────────────────────────────────────────────────────
   // She is declared in drip.kyr; what she says of the Heron, and of the Lamp, is said here.
-  Topic lc_rill_cold with rill "Say good morning to the ferrywoman" when not masked(actor) and publicHours() once {
+  Topic lc_rill_cold with rill "Say good morning to the ferrywoman" when not masked(actor) and publicHours() once only {
     Says "{rill} takes your coin without looking at your face. It is, you discover, the most courteous thing anyone has done for you since you came down the road: she is the only person in the Drip who has ever made not being looked at feel like manners. 'Fare's two,' she says, to the Cuff.".
   }
   Topic lc_rill_gull with rill "Ask the Gull at the oars about her morning" when wears(actor, face_gull) and publicHours() once {

@@ -518,7 +518,7 @@ Module ombra "The Book of Faces" {
     Says "'Keeps it,' says the clerk. 'A year. Forty sacks, and eleven thousand pieces by the last count; I counted twice. Then on the ninth day, at noon, Mistress Dunnage burns it.' He squares a form. 'It is the one day in Ombra when something is allowed to be finished.'".
     On discuss { Assert knows(actor, ps_nobodies). }
   }
-  Topic ps_pell_crow with pell "Speak to him as one Crow to another" when wears(actor, face_crow) and publicHours() and ps_pell_home() and not ps_sacksMoved() once {
+  Topic ps_pell_crow with pell "Speak to him as one Crow to another" when wears(actor, face_crow) and publicHours() and ps_pell_home() and not ps_sacksMoved() once only {
     Says "'Colleague,' he says, and for the first time he looks at the beak of your mask and not at the middle of the counter. 'There is a shelf behind my head. Unclaimed. A parcel, nearly a year, directed to whoever wore the Cockle at the fifth bell on Michaelmas Eve. Every Cockle on the Wet Post has held it and put it down. A kind Crow might take it round.' He looks at the forms. 'I find that I cannot. I do not go round.'".
     On discuss { Assert knows(actor, ps_parcel_known). }
   }

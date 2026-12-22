@@ -84,13 +84,13 @@ Module season "The Patient Star" {
   Topic amaru_first with amaru "Speak to the king" when amaruRate(amaru) == 6 once {
     Says "It takes him half a minute to say what would take you five seconds, and you wait for every word. 'You are not of my household.' A long time. 'Where is my daughter? Where is the honey? Tell the granary-keepers to come to me.' His eyes close and open, slowly. 'Is the Voice still speaking?'".
   }
-  Topic amaru_hungry with amaru "Speak to the king" when amaruRate(amaru) == 3 once {
+  Topic amaru_hungry with amaru "Speak to the king" when amaruRate(amaru) == 3 once only {
     Says "'The honey is gone,' says Amaru, as if you had taken it. 'The household is hungry. Kesset is too thin.' His eyes go to the empty couch. 'Halu went up for bread. She has not come back.' He grips the arm of the chair. 'What year is it, above?'".
   }
-  Topic amaru_year with amaru "Tell the king what year it is" when amaruRate(amaru) <= 3 once {
+  Topic amaru_year with amaru "Tell the king what year it is" when amaruRate(amaru) <= 3 once only {
     Says "You tell him: the three hundred and eightieth since the Unlidding; sixteen hundred and forty since the Covering. Amaru looks at you a long time. 'Some weeks,' he says. 'It has been some weeks.' He does not believe you, and you can see him deciding not to.".
   }
-  Topic amaru_hour with amaru "Ask the king whether the hour was given" when true once {
+  Topic amaru_hour with amaru "Ask the king whether the hour was given" when true once only {
     Says "'It was given,' says Amaru, as slowly as he has said anything. 'The lake asked for an hour and the hour came down. It speaks to the keepers, one sound in each moon.' His eyes are steady. 'My daughter says it fell. My daughter is a clerk.'".
   }
   Topic amaru_stone with amaru "Ask the king about a stone that sings" when amaruRate(amaru) <= 3 once {

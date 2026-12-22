@@ -130,7 +130,7 @@ SIMEON. Dying. In there, nobody dies quick. She'll have been dying for years of 
 *He gets up.*
 SIMEON. I should like to see her. I should very much like to see her. And I can't get past the Tump.
 (Assert simeonToldHester(simeon).) (Assert acceptsEscort(simeon, actor).)
-> [id simeon_join_offer] [once] [if you know simeon_banned] [when not simeonToldHester(simeon) and not acceptsEscort(simeon, actor)] Ask Simeon Eddowes to come into the Lull with you
+> [id simeon_join_offer] [once only] [if you know simeon_banned] [when not simeonToldHester(simeon) and not acceptsEscort(simeon, actor)] Ask Simeon Eddowes to come into the Lull with you
 *Simeon looks at you over his spectacles.*
 SIMEON. The wardens would turn me back at the Tump. And I would stand there and let them, because I am old and I have nothing in there worth the shame of it.
 *He goes back to his pen.*

@@ -80,7 +80,7 @@ Module lowwater "Low Water" {
   Topic isaura_drowned with isaura travelling "Say something to Isaura about the diggers who drowned" when drowned(diggers) once {
     Says "'Hob Kettle,' says Isaura. 'Annet Kettle. Jory Pale.' She says it the way her brother said it, and you realise they must have learned that from the same person. 'I had the figure. Three spans under. I had it in my book.' She does not cry; her voice gets more exact. 'I should have taken the book down to him myself. I should have stood in the hole and read it out to him in a loud voice until he believed it.' She closes the book. 'I didn't, because he'd have shouted at me. Three people. Against being shouted at.'".
   }
-  Topic isaura_quill_deal with isaura travelling "Ask Isaura what she thinks of your bargain with Quill" when quillDeal(quill) once {
+  Topic isaura_quill_deal with isaura travelling "Ask Isaura what she thinks of your bargain with Quill" when quillDeal(quill) once only {
     Says "She does not answer until the ell-rod has been turned over twice in her hands. 'It's a good bargain,' she says at last. 'For the Mere. For the mills, even. The Reckoner gets its water and the Ward keeps its water.' She looks down the terraces, toward the Ward. 'And the Ward doesn't keep its ground. The dig and the temples and everything under them go to the Guild, sealed by the Office. My brother will never speak to me again. I'd like you to know I've worked that out. I'm not asking you to undo it. I'm noting it.'".
   }
   Topic isaura_chain with isaura travelling "Ask Isaura what she thought of breaking the Guild's chain" when state(guild_chain, cut) and not quillDeal(quill) once {
@@ -95,7 +95,7 @@ Module lowwater "Low Water" {
   Topic isaura_dov_listened with isaura travelling "Tell Isaura that Dov listened to her figures" when warnedDov(dov) once {
     Says "Isaura stops where she is, and stands there. 'He said that?' Yes. 'He said Measure's figures?' Yes. She looks down toward the Ward, where somewhere her brother is shouting at people about sandbags. 'Huh,' says Isaura Vant, Clerk-Measurer, Third Grade, and does not write it down.".
   }
-  Topic isaura_broken with isaura travelling "Ask Isaura how she feels about the Reckoner stopping" when broken(reckoner) once {
+  Topic isaura_broken with isaura travelling "Ask Isaura how she feels about the Reckoner stopping" when broken(reckoner) once only {
     Says "'The Mere will stand,' she says. 'The figures will close. The forty ells will come to the Mere, and I'll be able to put them somewhere.' She is very quiet. 'And I'll never know what it was counting.' She tucks the ledger into her coat. 'I'm glad. I'm glad about the Mere. I want that recorded first. The other thing I'll keep in the tally, where it belongs.'".
   }
   Topic isaura_complete with isaura travelling "Ask Isaura how she feels about the count being finished" when complete(reckoner) once {

@@ -339,7 +339,7 @@ barks-hurt, said-by and act-speaker.
 The original patterns count 47 semantic reads here, down from 53. The expanded
 census counts 50. It includes three decisions in mixed prose that still depend on
 quotation marks in Spoken, SaidBy and SceneTold. SpeechProse uses spans for lint.
-OR-9547 remains open. The tables above include the later migrations. Run
+OR-9547 closed on 28 December by test/reworded-corpus. The tables above include the later migrations. Run
 `bun scripts/engine-word-reads.ts --doc` for the current inventory.
 
 ## Escaped command patterns (OR-10293)

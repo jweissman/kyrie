@@ -22,7 +22,7 @@ Module lull "The Lull" {
     Says "Linnet does not say anything for a while. She plays four notes, the ones that are you, slowly, and then four more after them that you have not heard before, that answer them. 'There,' she says. 'Now it's about something.' She does not look at you. 'Don't say it again till you mean it at sunset. I couldn't stand it if it ravelled.' Then she does look at you, and laughs, because she cannot help it. 'Oh, I'm so glad. I'm so glad you came back.'".
     On discuss { Assert linnetLoves(linnet). Assert cares(party, linnet). }
   }
-  Topic linnet_play with linnet "Ask Linnet Gale to play you something" when lullOpen() and not linnetLoves(linnet) once {
+  Topic linnet_play with linnet "Ask Linnet Gale to play you something" when lullOpen() and not linnetLoves(linnet) once only {
     Says "She plays you yesterday's tune, she says, from memory, which she is not sure of: a slow thing like water going over a weir, that turns at the end into a dance and stops before the dance is finished. 'That's the trouble with them,' she says. 'They stop. There's never a next bit.'".
   }
   Topic linnet_play_love with linnet "Ask Linnet Gale to play you something" when lullOpen() and linnetLoves(linnet) and not linnetTune(linnet) {

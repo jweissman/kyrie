@@ -47,7 +47,7 @@ ILIS. Ask me something else.
 ILIS. Seri amar ka, dane tamaun eth. Seri amar ka, ithel sonne.
 *She does not say what it means.*
 (learn prayer_heard)
-> [id ilis_jars] [once] [if you know prayer_heard] [unless you know prayer_label] [when (knows(actor, jars_painted) or knows(actor, tally_words))] Tell Ilis about the words on the granary jars
+> [id ilis_jars] [once only] [if you know prayer_heard] [unless you know prayer_label] [when (knows(actor, jars_painted) or knows(actor, tally_words))] Tell Ilis about the words on the granary jars
 *Ilis puts down what she is holding.*
 ILIS. So you have seen the jars. The prior at Stairhead read them for me forty years ago. Hold one season, then issue. A grain jar's label.
 *She looks at the old cloak by the door.*

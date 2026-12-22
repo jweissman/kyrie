@@ -52,7 +52,7 @@ Module circus "Wapshott's Peregrine Circus" {
     Result "He is listening to the Colonel the way a man listens to the sea. The Colonel says a great thing, and Mumchance's mouth moves a hair's breadth. He is saying it with him, for the tenth thousand time, with no sound. He would, you think, give a year of his life to hear someone say something to him that he had not already known.".
     Otherwise "Mumchance meets your eye with the look he keeps for the house, which gives away nothing, and is kind.".
   }
-  Topic mum_slate with mumchance "Take the slate Mumchance holds out to you" when herdSeen(party) and not mumYes(wapshotts) and not mumNo(wapshotts) and not mumMatters(wapshotts) once {
+  Topic mum_slate with mumchance "Take the slate Mumchance holds out to you" when herdSeen(party) and not mumYes(wapshotts) and not mumNo(wapshotts) and not mumMatters(wapshotts) once only {
     Says "He has written, in a clerk's round hand: DO THEY KNOW WE ARE HERE. He holds the slate up, and the herd goes on drinking behind him.".
   }
   Topic mum_a1 with mumchance "Write: yes, and they do not mind" answering mum_slate when true {

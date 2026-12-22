@@ -22,8 +22,8 @@ export class Consequence {
   // The adventure's own acts that change nothing anything else asks after.
   static census(module: Module, scope: Scope = 'adventure'): Inert[] {
     const reads = this.reads(module), entities = new Set(module.entities.map(e => e.id));
-    const ids = new Set(module.actions.map(a => a.id));
-    return module.actions.filter(a => this.mine(a.id, scope) && !this.again(a.id, ids)).flatMap(a => {
+    // A topic put again is the language's copy (recalls), not another act.
+    return module.actions.filter(a => this.mine(a.id, scope) && !a.recalls).flatMap(a => {
       const why = this.inertia(a, { reads, entities, scope });
       return why ? [{ id: a.id, topic: !!a.topic, why, writes: this.written(a).map(c => c.name) }] : [];
     });
@@ -32,10 +32,6 @@ export class Consequence {
   static own(name: string): boolean { return name.includes('__') && !name.startsWith('region__'); }
   private static mine(name: string, scope: Scope): boolean {
     return scope === 'region' ? name.startsWith('region__') : this.own(name);
-  }
-  // A topic asked once is answered again in other words (its `again`): the language's, not another act.
-  private static again(id: string, ids: Set<string>): boolean {
-    return id.endsWith('_again') && ids.has(id.slice(0, -'_again'.length));
   }
   // A latch alone is not a consequence, but one that opens an answer or changes a later act is. Nor is the memory the
   // language gives every topic of its speaker (acquainted(speaker, actor), PutQuestions): written whatever was said,
@@ -78,8 +74,7 @@ export class Consequence {
   private static reads(module: Module): Map<string, Read[]> {
     const out = new Map<string, Read[]>();
     const { actions, ...rest } = module;
-    const ids = new Set(actions.map(a => a.id));
-    for (const a of actions) { this.walk(a, this.again(a.id, ids) ? a.id.slice(0, -'_again'.length) : a.id, out); }
+    for (const a of actions) { this.walk(a, a.recalls ? a.id.slice(0, -'_again'.length) : a.id, out); }
     this.walk(rest, '*', out);
     return out;
   }

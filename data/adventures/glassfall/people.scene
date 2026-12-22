@@ -26,7 +26,7 @@ ALDERMAN (CONT'D). I was nineteen. I held a lamp for a — for a woman who was c
 *He smiles, far off.*
 ALDERMAN. There is nothing at the tenth stone but a lamp-boy's breath. Do not catch it.
 (learn tenth_known)
-> [once] [when heardVail(party) and not maughHeard(party)] Tell Haskel the ninth stone's bead says his name
+> [once only] [when heardVail(party) and not maughHeard(party)] Tell Haskel the ninth stone's bead says his name
 *He is silent for so long that the pump drips twice.*
 ALDERMAN (he says) (to nobody, in a voice you know from a bead). Tomorrow.
 *He sits down on the rim of the pump.*

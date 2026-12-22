@@ -41,6 +41,9 @@ export class SceneVoice {
     if (this.subject && this.pronoun(this.subject) === pronoun) { return this.subject; }
     return [this.withWho, ...this.seen].findLast(id => id && this.pronoun(id) === pronoun);
   }
+  // Who a name that could be another's is likeliest to be: whom the narration just named, the last to speak, whom the
+  // page is with.
+  get likely(): (string | undefined)[] { return [this.subject, this.last, this.withWho]; }
   get speaking(): string | undefined { return this.last; }
   // Who an untagged line is: whom the narration just named, else the last to speak, else whom the page is with.
   get unnamed(): string | undefined { return this.subject ?? this.last ?? this.withWho; }

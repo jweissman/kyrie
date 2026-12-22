@@ -163,7 +163,7 @@ Module hessel "The Banns at Hessel" {
     Result "The label is dated eleven days ago; the bottle held two hundred drops when it was filled, by the apothecary's mark; there are not eighty left in it. Forty a night, every night, since it came up the hill. Whoever wrote TWENTY and scratched it out meant it once.".
   }
   Discovery cherrett_knows_drops "Mrs Cherrett knows her drops are laudanum. She takes them because her nights are bad, and she will not stop for being told what is in them.".
-  Topic ask_stop_drops with cherrett "Ask Mrs Cherrett to stop taking Dr Hartopp's drops" when not gone(cherrett) and dosed(cherrett) and (knows(actor, drops_label) or knows(actor, drops_doubled)) once {
+  Topic ask_stop_drops with cherrett "Ask Mrs Cherrett to stop taking Dr Hartopp's drops" when not gone(cherrett) and dosed(cherrett) and (knows(actor, drops_label) or knows(actor, drops_doubled)) once only {
     Says "'The drops?' Mrs Cherrett laughs. 'I know what's in them, child. Poppy. I'm not a fool. I take them because at three in the morning my heart goes like a man knocking to be let in, and with them I sleep through it.' She pats your hand. 'Dr Hartopp is a fool and a fop and he'll have a hundred pounds of me when I'm gone, and I don't grudge it. He makes the nights short.' You start to say something about the dose, and she has already turned to ask for her shawl.".
     On discuss { Assert knows(actor, cherrett_knows_drops). }
   }

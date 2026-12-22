@@ -30,7 +30,7 @@
     Result "The old makers marked a way down with a door drawn shut, to keep the living out. You say so. 'Then you know,' says {{t}_priest}. 'Between two of the stones a stair goes down, into {site}. Take more light than you think you need.'".
     Otherwise "You try to call it to mind, and it won't come. 'Then go up and look,' says {{t}_priest}. 'Come back when you have.'".
   }
-  Topic {t}_rite_again with {t}_priest "Tell {{t}_priest} a shut door is cut on the stones" when (({t}_rite_doubted(actor) and been(actor, {t}_wood_stones)) or knows(actor, {t}_wood_mark)) and not knows(actor, {w}_named) once {
+  Topic {t}_rite_again with {t}_priest "Tell {{t}_priest} a shut door is cut on the stones" when (({t}_rite_doubted(actor) and been(actor, {t}_wood_stones)) or knows(actor, {t}_wood_mark)) and not knows(actor, {w}_named) once only {
     Says "'So it is,' says {{t}_priest}. 'Between two of the stones a stair goes down, into {site}. Take more light than you think you need.'".
     On discuss { Assert knows(actor, {t}_wood_door). Assert knows(actor, {w}_named). }
   }

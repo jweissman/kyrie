@@ -8,7 +8,7 @@ SITUATION lore-shift-ship at almshouse
 [when befell(remainder_kept)] *One of the Old Shift has been moved to the window and sits looking out at nothing, with her hands going. 'There is a ship,' she says, to no one, 'that has been left on the other side of a door, and they are sailing on, and nobody has relieved the watch.' The warden says she has said it since Tuesday. 'It is only the Shift,' he says. 'They do get a feeling when somebody else is still on.'*
 ---
 SCENE lore-aldith-glossary with aldith
-> [id lore_aldith_glossary] [once] [if you hold old_glossary] Show Aldith Mote the Collegium's glossary
+> [id lore_aldith_glossary] [once only] [if you hold old_glossary] Show Aldith Mote the Collegium's glossary
 *Aldith turns the book over, weighs it in her palm like a loaf, and says nothing for long enough that you wonder whether she heard. Then she crosses to the shelf behind her and takes down a thin volume, bound in the grey of the almshouse, and lays the two side by side.*
 ALDITH. The marks in the margin of our Rule, (beat) and the marks in your column. The same. Not the same words. The same hand: look how it makes the descender.
 *Her mouth works.*

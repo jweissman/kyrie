@@ -1,4 +1,6 @@
 import type { SceneFile } from './scene-types';
+// What comes before a name and is none itself.
+const titles = /^(?:Mr|Mrs|Miss|Ms|Dr|Doctor|Master|Mistress|Lord|Lady|Sir|Dame|Old|Young|Canon|Father|Mother|Brother|Sister|Prior|Abbess|Sergeant|Captain|Alderman|Parson|Widow|Goody|Gammer|Gaffer|Cantor|Overseer|A|An|The)$/;
 
 // Who and what a scene script names, read from every file of its module at once (SceneLowering): the cast (the front
 // matter's `cast:`, each PERSON page, each Person a fence declares), the sets (each Place) and the things (each Thing).
@@ -146,13 +148,19 @@ export class SceneNames {
   }
   // How a speaker is tagged ("says Ysmay"): the cast's own name where the capitals are it or a part of it, else the
   // capitals as words. Undefined where the cast knows no one by them. byRole: found by a word of their role too.
-  speaker(caps: string, byRole = true): { id: string; tag: string } | undefined {
-    const who = SceneNames.find(this.cast, caps, byRole);
+  // A word two of the cast are called by is whoever is in view (likely, the likeliest first), before the first of the
+  // cast's: the Phoenix's THREE wardens had pleaded as "three children with a rope", and MASTER, said as Master Orlick
+  // is told of, was another master (OR-9547).
+  speaker(caps: string, byRole = true, likely: readonly (string | undefined)[] = []): { id: string; tag: string } | undefined {
+    const inView = likely.flatMap(id => this.cast.filter(n => n.id === id));
+    const who = SceneNames.whole(this.cast, caps) ?? SceneNames.part(inView, caps, byRole) ?? SceneNames.part(this.cast, caps, byRole);
     if (!who) { return undefined; }
     // One the world names (`bound:`): tagged by the name it gives them, filled in as it tells the line.
     if (/^\{\w+\}$/.test(who.name)) { return { id: who.id, tag: who.name }; }
     const words = caps.toLowerCase().split(/\s+/), parts = who.name.split(/[\s,]+/);
     const own = words.map(w => parts.find(p => p.toLowerCase() === w));
+    // Written by a title alone (`MR. The west road is long.`): their whole name, since no one is spoken of as "Mr".
+    if (own.every(w => w && titles.test(w)) && parts.length > own.length) { return { id: who.id, tag: who.name }; }
     return { id: who.id, tag: own.every(Boolean) ? own.join(' ')
       : words.map((w, i) => i && ['the', 'of', 'a'].includes(w) ? w : w.charAt(0).toUpperCase() + w.slice(1))
         .join(' ').replace(/^The /, 'the ') };
@@ -160,16 +168,21 @@ export class SceneNames {
   // The first of the cast a passage names by a part of their name (`Avert is looking at the Weatherwife`: Avert): who
   // a narration is about, so that their next line is tagged by their pronoun (SceneVoice).
   named(text: string): string | undefined { return this.mentions(text)[0]; }
-  // Every one of the cast a passage names, in the order it names them.
+  // Every one of the cast a passage names, in the order it names them: where one name begins as another's does, whoever
+  // is named by the most of it ("Mr Pyne wraps a loaf" is Pyne, never the first of the cast who is a Mr).
   mentions(text: string): string[] {
-    const found: { id: string; at: number }[] = [];
+    const found: { id: string; at: number; words: number }[] = [];
     for (const n of this.cast) {
-      const at = n.name.split(/[\s,]+/).filter(p => /^[A-Z][a-z'’-]+$/.test(p))
-        .map(part => new RegExp(`\\b${part}\\b`).exec(text)?.index ?? Infinity);
-      const first = Math.min(Infinity, ...at);
-      if (first < Infinity) { found.push({ id: n.id, at: first }); }
+      const parts = n.name.split(/[\s,]+/).filter(p => /^[A-Z][a-z'’-]+$/.test(p));
+      const at = parts.map(part => new RegExp(`\\b${part}\\b`).exec(text)?.index ?? Infinity);
+      const first = at.reduce((least, i) => Math.min(least, i), Infinity);
+      if (first < Infinity) {
+        // How many words on from there are of the name, its middle ones left out or not ("Mistress Pickersgill").
+        const run = text.slice(first).split(/[\s,]+/).findIndex(w => !parts.includes(w.replace(/['’]s$|[^\w'’-]+$/g, '')));
+        found.push({ id: n.id, at: first, words: run < 0 ? parts.length : run });
+      }
     }
-    return found.sort((a, b) => a.at - b.at).map(f => f.id);
+    return found.filter(f => !found.some(o => o.at === f.at && o.words > f.words)).sort((x, y) => x.at - y.at).map(f => f.id);
   }
   // A cast member named in capitals at the start of a direction (`DIEGO, the crime boss, lumbers …`): by their name,
   // or their role said whole, never by a word inside their role (the Banns at Hessel's chapter `SUNDAY: the third time

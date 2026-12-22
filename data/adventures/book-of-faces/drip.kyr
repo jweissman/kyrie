@@ -136,7 +136,7 @@ Module ombra "The Book of Faces" {
   Topic dr_rill_fare with rill "Ask {rill} for a crossing" when masked(actor) and not wears(actor, face_gull) and publicHours() and not dr_rill_insulted(party) {
     Says "'Row quay, two coin, and you sit forward of the thwart where the water is,' says {rill}, not stopping. 'She is slow today. She is slow every day; she will float. Do not lean on the starboard side and do not ask whether she is safe, because I will answer.'".
   }
-  Topic dr_rill_boat with rill "Speak to {rill} as one Gull to another" when wears(actor, face_gull) and publicHours() once {
+  Topic dr_rill_boat with rill "Speak to {rill} as one Gull to another" when wears(actor, face_gull) and publicHours() once only {
     Says "{rill} looks up for the first time, and at the domino, and at your hands, and decides about both. 'A Gull.' She says it as a person says the name of the town they were born in. 'Whose boat?' She does not wait. 'Nobody's, by those hands. Mine is the Patience. She takes a bucket an hour and has done since March, when the surveyor put new strakes in her to the Guild's measure.' The cup goes in. 'He says it is her age. She is eleven. I have seen a boat of eleven. It is not her age.'".
     On discuss { Assert knows(actor, dr_boat_leaks). }
   }
@@ -145,7 +145,7 @@ Module ombra "The Book of Faces" {
     On discuss { Assert knows(actor, dr_white_lady). }
   }
   // By night: a bare knock is received. The first night's talk is only a door, and a custom, and a cup.
-  Topic dr_rill_night with rill "Say you are bare, and ask if you may sit in the Patience" when privateHours() and not masked(actor) once {
+  Topic dr_rill_night with rill "Say you are bare, and ask if you may sit in the Patience" when privateHours() and not masked(actor) once only {
     Says "'Bare,' says {rill}. It is not an accusation. It is an entry in a book. 'Then sit, and mind the bilge. It is nine inches deep and the one honest thing aboard.' The lantern is trimmed so that her face is a shape and not a person. 'I do not talk about my boat to anyone who has not bailed her. That is not pride. It is only the rule, and the rule is a hundred years old, and so is the cup.' She holds it out, handle first.".
   }
   Action dr_bail_with_rill(actor: group, site: place) "Take the cup, and bail the Patience with {rill} through the night" with rill {
@@ -379,7 +379,7 @@ Module ombra "The Book of Faces" {
     Says "She sits on a Hospice bed with her hands open on her knees, bare-faced, and does not answer. She has been called by her name in a square, and it is not hers any more; it is everybody's. She looks at you for as long as it takes to understand that you are one of those who did it, and then she looks at the wall.".
   }
   // By night, bare, at the back door: the Saint takes her mask off and is a tired woman at a table.
-  Topic dr_nobody_night with nobody "Knock at the kitchen's back door, bare-faced, and ask to sit" when privateHours() and not masked(actor) and not dr_kitchen_shut(party) and not dr_nobody_unhooded(party) once {
+  Topic dr_nobody_night with nobody "Knock at the kitchen's back door, bare-faced, and ask to sit" when privateHours() and not masked(actor) and not dr_kitchen_shut(party) and not dr_nobody_unhooded(party) once only {
     Says "She takes a long time to come to the door, and when she does she has taken the cloth off and holds it in her hand as one holds a dead bird. Under it a woman of sixty-two with a face the colour of porridge and very clear tired eyes looks at you without any interest. 'Bare,' she says. 'Then come in, if you are going to be quiet. I do not have a name, and I do not have a bed to offer. I have the stool, and the fire.' She does not sit herself. 'Say what you came for, and I will say whether I can.'".
   }
   Action dr_feed_sitting(actor: group, site: place) "Put a hot supper in the Saint's hands and ask her to sit down and eat it" with nobody {
@@ -520,7 +520,7 @@ Module ombra "The Book of Faces" {
   Topic dr_pallet_night with rainmother "Knock at the hall's night-door, bare, and ask whether the cloth may be read" when privateHours() and not masked(actor) and dr_petition_asked(party) and not dr_hesper_told(party) once {
     Says "The door is opened by a woman with her feet in a tub and her domino hanging on a nail. 'Bare,' says Goody Pallet, from the end of the room, in her own face, which is small and brown and not at all what the mask said. 'Come in out of it. The Wives are talking, and when they are talking they are not afraid.' Forty women look at you, unmasked. Nobody says anything for a while. 'Have you read it?' she asks. 'Say nothing. Come and sit. I will tell you what I should not tell the cloth.'".
   }
-  Topic dr_pallet_hesper_night with rainmother "Sit by Goody Pallet's tub, and ask her who Hesper was" when privateHours() and not masked(actor) and dr_petition_asked(party) and not dr_hesper_told(party) and not dr_pallet_asked(party) once {
+  Topic dr_pallet_hesper_night with rainmother "Sit by Goody Pallet's tub, and ask her who Hesper was" when privateHours() and not masked(actor) and dr_petition_asked(party) and not dr_hesper_told(party) and not dr_pallet_asked(party) once only {
     Says "'Hesper Wain,' says Goody Pallet, to the water. 'A dyer's girl from the third house of my street, the nineteenth foot, pink. They drew her Assessor of Weights and she was honest, and I was so proud I could not sleep, because the Drip had never once had an Office, and a jar had picked one of ours. A jar. That is the word I have kept, nineteen years, like a coin.' She looks at you. 'If the cloth says what the Wives say it says, then it was not a jar. It was somebody who knew her. Who knew a dyer's girl in the third house of my street. Who has been looking at us.' She is quite still. 'I had rather it were luck. Tell me, Bare, because you have no stake: would you have had her drawn out of a jar, and maybe a fool, or chosen out of the street by someone who knew her?'".
     On discuss { Assert dr_hesper_told(party). Assert dr_pallet_asked(party). Assert knows(actor, dr_hesper_known). }
   }
@@ -604,7 +604,7 @@ Module ombra "The Book of Faces" {
     Says "'Ninety-one,' says {steward}. 'Lit at the Eighth Bell, trimmed at the Third, filled on Thursdays. Only an Owl touches a street lamp: the Articles of the Lamp, which is older than the Concord and a good deal more sensible.' He watches the rain come down on his poles. 'We have not been paid since the quarter-day. Sixty coin of arrears, in a wage-box, from the Hall of Weights. I have sworn on my key-ring that it will be in the lamp-house by the Eighth Day. After the Eighth, the Owls walk.' A pause. 'It is not a threat. A threat is when you hope it works.'".
     On discuss { Assert knows(actor, dr_arrears_known). Assert knows(actor, dr_jory_name). }
   }
-  Topic dr_jory_owl with steward "Speak to {steward} as one Owl to another" when wears(actor, face_owl) and publicHours() and not dr_strike_on(party) once {
+  Topic dr_jory_owl with steward "Speak to {steward} as one Owl to another" when wears(actor, face_owl) and publicHours() and not dr_strike_on(party) once only {
     Says "'An Owl.' {steward} looks at the domino and, for a moment, at your face under it, where he has not been invited. 'Then you will know what an unpaid week is. The box went to the Hall of Weights on the quarter-day and came back on the road with my half-brother Hal, who says he never saw it. Sixty coin. I believe him: he is the best of us.' He does not sound as if he were quite certain what he believed. 'He has not been well. I am the steward, and I swore the wage by the Eighth.'".
     On discuss { Assert knows(actor, dr_arrears_known). Assert knows(actor, dr_jory_name). Assert knows(actor, dr_hal_name). }
   }
@@ -615,7 +615,7 @@ Module ombra "The Book of Faces" {
   Topic dr_hal_cold with dr_hal "Speak to the young man in the corner" when masked(actor) and privateHours() {
     Says "He looks at the mask, and puts down the jug quite carefully, and it is not a gesture of friendship. 'No,' says Hal Dunne, in an altered voice, 'I have nothing for the Watch. I do not know a thing. Ask my brother.'".
   }
-  Topic dr_hal_sit with dr_hal "Sit down by Hal Dunne, bare, and share the jug" when privateHours() and not masked(actor) and at(dr_hal, lamp_yard) once {
+  Topic dr_hal_sit with dr_hal "Sit down by Hal Dunne, bare, and share the jug" when privateHours() and not masked(actor) and at(dr_hal, lamp_yard) once only {
     Says "'Sit! Sit.' Hal Dunne moves the jug to make room, and then moves it back, and then pours you a cup you did not ask for with a hand that is not quite steady. 'A stranger. You are bare, so you are a stranger, and strangers are the only people I can bear. My brother is the steward. He is a good man. I am a runner for the Hall of Weights. Did I say that? I run.' He laughs, and it falls over. 'It is quite all right. I shall be all right by the Eighth Day.'".
   }
   Action dr_hal_read(actor: group, site: place) "Watch Hal Dunne's hands, and the peg with the missing key, and say what you see" with dr_hal {

@@ -179,7 +179,7 @@ WINK. You warm one in your hands. Quickest to crack wins. Mostly it's a ha'penny
 *He opens his shirt.*
 WINK. Do you want to see?
 (learn race_known)
-> [id wink_show] [once] Ask Wink to show you the one that cracked
+> [id wink_show] [once only] Ask Wink to show you the one that cracked
 *He crouches on the shell, shielding it with his body, and takes a pearl from inside his shirt. There is a split down it like a spilled crust. Inside is something that was wet and is now less so: clear as a boiled sweet, no longer than your thumbnail, with a dark seed of a head and four flippers like the petals of a daisy. It lifts its face to the sky and looks at nothing. Wink lights a stub of candle and holds it out to the left. The thing turns left. He holds it to the right. It turns right.*
 WINK (says Wink) (with enormous pride). It does that. It's why it's the best bet at the fair.
 (learn pearls_known) (learn light_known)

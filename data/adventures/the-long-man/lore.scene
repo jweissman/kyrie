@@ -9,7 +9,7 @@ SITUATION lore-ox-south at taproom
 [id lore_ox_ship] [when befell(remainder_harboured)] *The talk at the Drowned Ox has moved from the Long Man to a ship. 'Out of a cellar,' a drover is saying, 'and her people came ashore in the wrong clothes, and some old fellow gave them a bed in his own house.' Hob Teller's cousin, who has come over from the mill for the beer, says he would not give a bed to anyone who had not asked for one. The drover says that is exactly what the old fellow said.*
 ---
 SCENE lore-ysolt-rubbing with ysolt
-> [id lore_ysolt_rubbing] [once] [if you hold tally_rubbing] Show Mother Ysolt the wax rubbing of a keeper's bench
+> [id lore_ysolt_rubbing] [once only] [if you hold tally_rubbing] Show Mother Ysolt the wax rubbing of a keeper's bench
 *Mother Ysolt takes the wax in both hands, and for a time she does not look at it; she looks at you.*
 MOTHER (CONT'D). From a church, you said? By the sea?
 *She carries it to the chapel window.*

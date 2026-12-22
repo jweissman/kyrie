@@ -11,7 +11,7 @@ CADOR. You never saw me do it. And my lads will be on the bend for your coming a
 (60 gold more) (Assert paid_by_joss(party).) (Assert tolerates(bend_watch, party).)
 ---
 SCENE hester-report with hester
-> [id hester_report] [once] [if calx_gate is raised] [when not ticked(party) and not paid_by_joss(party) and not sold_out(party)] Tell Lowen the old road is open
+> [id hester_report] [once only] [if calx_gate is raised] [when not ticked(party) and not paid_by_joss(party) and not sold_out(party)] Tell Lowen the old road is open
 *Lowen Pook sets the pot down.*
 LOWEN. The Tallymen's cellar, (beat) and that road. Well.
 *She is quiet.*

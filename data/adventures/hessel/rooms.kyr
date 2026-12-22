@@ -16,7 +16,7 @@ Module hessel "The Banns at Hessel" {
     Says "Mr Twiss's face closes like a snuff-box. 'Mrs Cherrett laughed,' he says, 'aloud, during the Countess of Arne's minuet. In the second figure. The Countess has danced the minuet in these Rooms for forty-one years; she is seventy; she dances it like a heron with the gout, and she knows it, and she does it because it is the last thing in the world she is good at.' He looks at you. 'Mrs Cherrett has a great deal of money and a very loud laugh. She may use neither in my Rooms until she has expressed her regret. In form.'".
   }
   Discovery cherrett_will_regret "Mrs Cherrett will let her regret be expressed to Mr Twiss on her behalf, though she will not choke on the word herself.".
-  Topic cherrett_regret with cherrett "Tell Mrs Cherrett that Ismay will never stand up at a ball in Hessel unless she makes her peace with Mr Twiss" when householdBarred(cherrett) and not gone(cherrett) and not knows(actor, cherrett_will_regret) once {
+  Topic cherrett_regret with cherrett "Tell Mrs Cherrett that Ismay will never stand up at a ball in Hessel unless she makes her peace with Mr Twiss" when householdBarred(cherrett) and not gone(cherrett) and not knows(actor, cherrett_will_regret) once only {
     Says "'Peace!' Mrs Cherrett's stick comes down on the floor. 'With that pink-heeled dancing-master! I laughed because the old heron was funny, and so she was.' She glares at the stuffed pike. Then she looks at Ismay, at her ledger by the window, and something in her face gives. 'Oh, very well,' she says. 'Go and tell him I regret it. I don't. But you can tell him so. I'll not choke on the word myself, mind.'".
     On discuss { Assert knows(actor, cherrett_will_regret). }
   }
@@ -48,7 +48,7 @@ Module hessel "The Banns at Hessel" {
   Topic twiss_household_refused with twiss "Ask Mr Twiss to take your subscription" when legs(actor) and householdBarred(cherrett) and not admitted(actor) once {
     Says "Mr Twiss looks at you with real regret. 'You are Mrs Cherrett's,' he says. 'Everyone in Hessel knows it; you were seen catching her, or not catching her, which is the same as far as reputation goes.' He spreads his hands. 'Her household is barred. I cannot take your money. I can only wish, for your sake, that she would express a little regret.'".
   }
-  Topic fitch_door with fitch "Ask the footman who is let in at the Rooms" when true once {
+  Topic fitch_door with fitch "Ask the footman who is let in at the Rooms" when true once only {
     Says "'Subscribers,' says Pocklington, to the far wall. 'Their names in Mr Twiss's book, their tickets in their hands. Strangers, by subscription, three coin, the last week of the Season, at Mr Twiss's pleasure.' A pause of exactly one breath. 'Persons Mr Twiss has barred, never. Not by the front door, and not by the side door, which there is not, and which is locked at half past seven.'".
   }
   Topic fitch_seasons with fitch "Ask the footman what he has seen in eleven Seasons" when true once {

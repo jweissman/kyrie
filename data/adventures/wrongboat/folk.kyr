@@ -5,7 +5,7 @@ Module wrongboat "The Wrong Boat" {
   Relation unaSung(group). Relation hobMet(group). Relation hobKnown(group). Relation teagueSaw(group). Relation bessPitied(group).
   Relation galleyDuty(group). Relation shimGoesOn(group).
   Observe lockup_scene at lockup when true "A whitewashed cell with a barred hatch onto the Magpie's yard, a bucket, a bench, and a man lying on the bench with his boots off and his hat over his face, singing the second verse of something to the ceiling.".
-  Topic cobbold_which with cobbold "Say which barge you paid for" when true once {
+  Topic cobbold_which with cobbold "Say which barge you paid for" when true once only {
     Says "'Hurry up,' says Mother Cobbold. 'I've a kitchen on fire and a man hiding from his own nephew, and he has left me a hamper for a cook who is on the Maud and will not eat it cold.'".
   }
   Topic cobbold_maud with cobbold "The Maud, which has gone" answering cobbold_which when true {
@@ -51,7 +51,7 @@ Module wrongboat "The Wrong Boat" {
   Topic dolly_hamper with dolly "Tell Dolly there is a hamper for the Maud's cook" when holding(actor, hamper_kind) or hamperOpened(actor) {
     Says "'The Maud's cook is a man with a wooden leg called Pegleg,' says Dolly. 'He has not got a hamper. He's got an opinion. Give it to Mrs Brabant. She'll eat it.' She looks at the water, and at you. 'This river,' she says, 'thinks everything is a parcel.'".
   }
-  Topic hands_bet with hands "Take a hand at their cards" when not teagueSaw(party) once {
+  Topic hands_bet with hands "Take a hand at their cards" when not teagueSaw(party) once only {
     Says "You lose four shillings' worth of attention and gain a good deal of news, shouted. 'The toll-clerk's on the old fen road!' 'She's on the Maud!' 'She's NOT on the Maud, you ox, the Maud's at Pelham by now!' 'A bet! A bet! Twopence says she's at the fen before we are!' The bet is never settled. You gather that the Mary's hands have been laying odds on Bess Lowther since Staithe.".
   }
   Topic hands_where_fen with hands "Ask the hands where Bess is now" when at(bess, fen_landing) or at(bess, causeway) {

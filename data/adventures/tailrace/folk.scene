@@ -75,7 +75,7 @@ MABET. He is off his food. Three good meals before the tide, or he will not have
 > [id mabet_dam] [once] Ask Mabet about the noise at night
 MABET. That is his mother. She is out past the bar. She calls and he answers, and then the wall hums, and then Aunt Agnel says a word. I have asked him not to answer, in case someone hears. He is very poor at being told.
 (learn dam_known)
-> [id mabet_asks] [once] [when knows(party, law_known)] Speak to Mabet about the boilers
+> [id mabet_asks] [once only] [when knows(party, law_known)] Speak to Mabet about the boilers
 *Mabet shuts the list on her finger.*
 MABET. Are you the boiling kind, (beat) or the other kind?
 (learn kind_asked)

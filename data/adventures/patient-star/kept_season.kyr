@@ -62,10 +62,10 @@ Module season "Hold One Season" {
   Topic bren_after with bren "Speak to Bren after his father is home" when twelfthSaid(ennick) and not doranGone(ennick) once {
     Says "Bren does not turn round. 'I said a held man cannot give his word,' he says. 'I have said it for thirty years so that I need not find out if he could.' His hands tighten on the chair. 'Do not say it to anyone. Not to Mirel. Not to the carriers. There are a hundred and forty on that glass, and I know which of them I would say it over, and I will not.' A pause. 'Not yet.' He says it as if it were a very large number.".
   }
-  Topic ilis_after with ilis "Speak to Ilis in the doorway" when twelfthSaid(ennick) and not doranGone(ennick) once {
+  Topic ilis_after with ilis "Speak to Ilis in the doorway" when twelfthSaid(ennick) and not doranGone(ennick) once only {
     Says "'The prior at Stairhead told me the line, forty years ago,' says Ilis. 'He said the last word was the clerk's. I took that for the Office's. I said eleven and stopped, as I was taught, and I kept the fire.' She looks into the kitchen. 'He asked me if the fire was kept. Do you know I did not know what to say? It was.' She wipes her hands on her apron, which is clean. 'Tonight I am going to sit by him and not be sensible.'".
   }
-  Topic ilis_kept with ilis "Tell Ilis what the clerk said after the eleventh word" when twelfthKept(ennick) and knows(actor, twelfth_word) once {
+  Topic ilis_kept with ilis "Tell Ilis what the clerk said after the eleventh word" when twelfthKept(ennick) and knows(actor, twelfth_word) once only {
     Says "She does not move for a time. 'So it had a last word.' She sits down, which she does not do in front of guests. 'I have said that line over half this village. I have never once said anything to the other half.' Her hand goes to the old cloak by the door. 'Do not tell Bren. Not now. Tell him when I am laid, and let him decide whether to say it over me.'".
   }
   // ── The cairn lamp ───────────────────────────────────────────────────────────

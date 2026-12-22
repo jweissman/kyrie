@@ -74,7 +74,7 @@ Module ombra "The Book of Faces" {
   Topic mk_p_appraise with pavane "Ask the Fitter what she makes of the face you are wearing" when masked(actor) and publicHours() and not wears(actor, face_moth) once {
     Says "She takes your chin in two plaster fingers and turns your head to the grey light, quite without ceremony, and looks at the mask and not at you. 'An Annex face. Maule's, by the gross. It fits you well enough to be wrong.' She lets go. 'Come to me by night with your own face on, and I will show you the difference. It is not a thing one does by day. By day I am a pair of hands.'".
   }
-  Topic mk_p_moth with pavane "Show the Fitter that you wear the Moth" when wears(actor, face_moth) and publicHours() once {
+  Topic mk_p_moth with pavane "Show the Fitter that you wear the Moth" when wears(actor, face_moth) and publicHours() once only {
     Says "'The Moth.' She says it as she might say the name of a disease. 'Players. You want your faces by the dozen and your Fits by Friday, and you wear them out in a night and call it art.' Then, because she cannot help it: 'The lacquer on the Wet Stage's Lamp is mine. Whoever cut its eyes cut them an eighth too wide. Tell him I know.'".
   }
   Topic mk_p_burglar with pavane "Say you have come to talk" when masked(actor) and privateHours() {
@@ -105,7 +105,7 @@ Module ombra "The Book of Faces" {
   Topic mk_p_night with pavane "Sit at the Fitter's stove, bare, and say you came to talk" when not masked(actor) and privateHours() once {
     Says "She looks at your bare face for a long moment, as a farmer looks at a field he has been told is his. 'Sit. Not the chair; the chair is for work.' She pours something from the kettle that is not tea. 'It is the rule of the house that at night we are two people and not two faces. I am Pavane. It is the house's. The woman who lives in it is not to be asked.' Her hand, round the cup, is not quite steady, and she is pleased with you for not noticing.".
   }
-  Topic mk_p_wall_ask with pavane "Ask Madame Pavane about the Wall under her house" when not masked(actor) and privateHours() and knows(actor, mk_wall_known) and not mk_wall_refused(actor) and not mk_pavane_trust(actor) and not mk_commissioned(actor) and not castTaken(actor) once {
+  Topic mk_p_wall_ask with pavane "Ask Madame Pavane about the Wall under her house" when not masked(actor) and privateHours() and knows(actor, mk_wall_known) and not mk_wall_refused(actor) and not mk_pavane_trust(actor) and not mk_commissioned(actor) and not castTaken(actor) once only {
     Says "'The Wall is the Guild's, and the Guild's is the city's, and the city has never once asked to see it. That is why it has stayed so tidy.' She turns her cup a quarter turn on the cloth. 'It is shown to the sitter, and the sitter is shown the shelf that is his, and nobody else. Ask me again in the morning. I shall have forgotten the question; I am sixty-one.'".
     On discuss { Assert mk_wall_refused(actor). }
   }
@@ -252,7 +252,7 @@ Module ombra "The Book of Faces" {
   Topic mk_dov_bare with dov "Say good day to the apprentice" when not masked(actor) and publicHours() and not mk_dov_dismissed(actor) {
     Says "The broom does not break its rhythm. A bare face is not a person, and the boy has been well taught: he addresses the floor. 'We are not at home to the Bare. The chair is through there, if it is a face you want.' Then, lower, and not to the floor: 'It is a good deal easier by dark.'".
   }
-  Topic mk_dov_hello with dov "Say you only came up for the air" when not masked(actor) and at(dov, maskers_roof) once {
+  Topic mk_dov_hello with dov "Say you only came up for the air" when not masked(actor) and at(dov, maskers_roof) once only {
     Says "'The air.' He almost laughs. 'It is raining. It is always raining. Nobody comes up for the air.' He looks at your bare face, and the fear goes out of his shoulders and something sadder comes in: it is the look of someone who has been waiting for the Watch, and got a stranger. 'You're the Bare. Everyone knows. I'm Dov.' He tells you his name as one gives away a coin that is no good to anyone. 'I sweep.' Under the oilcape, as he says it, something moves in his arms, and he holds it closer.".
     On discuss { Assert knows(actor, mk_dov_name). Assert knows(actor, mk_dov_hiding). }
   }
@@ -387,7 +387,7 @@ Module ombra "The Book of Faces" {
     Says "He puts down the paste-brush. 'Turned out.' He looks at nothing for a time. 'For a key. Or for a mask. Whichever it was, she's wrong, and she knows she's wrong, and she'll never say.' He wipes his hands, slowly. 'Send him round at the Third Bell. I shall pretend I have been wanting an apprentice for years, and the Guild will pretend to believe it, and we shall all be very well bred.'".
     On discuss { Assert mk_maule_took_dov(actor). }
   }
-  Topic mk_maule_squeeze with mk_maule "Say good day to the master of the shop, whose bench you have seen" when masked(actor) and publicHours() and mk_maule_has(actor) and not knows(actor, mk_maule_squeeze_known) once {
+  Topic mk_maule_squeeze with mk_maule "Say good day to the master of the shop, whose bench you have seen" when masked(actor) and publicHours() and mk_maule_has(actor) and not knows(actor, mk_maule_squeeze_known) once only {
     Says "'The nose,' says Maule, looking at the mask and through it with enormous benevolence. 'The Fitter sells her sitters at a coin the squeeze to anyone who asks, and I am anyone. Don't look at me so. It is perfectly legal, and it isn't nice.' He turns a cast of your face on the bench. 'I could cut you a Fit of an Office from this, for twelve coin. Rough. A bad Fit has a tell, and a good Fitter can spot it from across a room. But it would go on. That is what a bad Fit is for.'".
     On discuss { Assert knows(actor, mk_maule_squeeze_known). }
   }

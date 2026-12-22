@@ -254,7 +254,7 @@
   Topic {w}_scholar_talks with {w}_scholar "Ask {{w}_scholar} what they are doing here" when able({w}_scholar) once {
     Says "'Copying the road,' says {{w}_scholar}, looking up. 'The Posts painted every stage on one road, in order. Copy them all, and I can tell where the road went.'".
   }
-  Topic {w}_scholar_reads with {w}_scholar "Ask {{w}_scholar} to read the day-book aloud" when able({w}_scholar) and state({w}_daybook, unread) once {
+  Topic {w}_scholar_reads with {w}_scholar "Ask {{w}_scholar} to read the day-book aloud" when able({w}_scholar) and state({w}_daybook, unread) once only {
     Says "'Yes! Sit.' {{w}_scholar} reads it aloud, firm and light, with the stress where a clerk would put it. 'I should like to know who he was writing it for.'".
     On discuss { Assert knows(actor, {w}_posts). }
   }

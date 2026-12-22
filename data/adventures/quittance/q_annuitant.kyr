@@ -112,7 +112,7 @@ Module quittance "Quittance" {
     On success { Assert an_win(actor). Increase regard(sovereign) by 1. }
     Result "Cray reads it standing. He reads it again, with his lips moving, which nobody has seen. 'In her name,' he says. 'It is a very handsome clause. I could not have drafted it better, and I am paid to dislike drafting.' He puts the form he was holding into the stove. 'On my reading the instrument is satisfied. On the Board's reading it will be satisfied by Friday, once I have explained what satisfied means.' He gives the policy back by its corners. 'I should like to know,' he says, 'who wrote it. It has the air of someone who was not afraid of being taken advantage of.'".
   }
-  Topic an_tarbuck_read with an_tarbuck "Hand Mr Tarbuck the policy, and ask whether he can make anything of the sixth line" when holding(actor, an_policy_k) and an_read_failed(actor) and not knows(actor, an_wording) once {
+  Topic an_tarbuck_read with an_tarbuck "Hand Mr Tarbuck the policy, and ask whether he can make anything of the sixth line" when holding(actor, an_policy_k) and an_read_failed(actor) and not knows(actor, an_wording) once only {
     Says "Mr Tarbuck holds it at arm's length, and then very close. 'IN HER NAME,' he says, to the room, which jumps. 'It's not a hundred and thirty-one, you fool, it's a NAME. My sister had a name for forty years and no one asked HER how old she was.' He hands it back, delighted. 'That's Miss Quill's writing, that is. She never wrote a sentence that wanted to catch you out.'".
     On discuss { Assert knows(actor, an_wording). Assert knows(actor, d_wording_style). }
   }

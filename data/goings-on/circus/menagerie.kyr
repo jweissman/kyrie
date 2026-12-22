@@ -114,7 +114,7 @@ Module circus "Wapshott's Peregrine Circus" {
     Assert roderickOut(roderick). }
   Relation roderickOut(group).
   Rule roderick_in when roderickOut(roderick) and away(roderick) { Retract away(roderick). Retract offstage(roderick). Assert travels(roderick). Assert post(roderick, rk_beasts). }
-  Topic wap_basilisk with wapshott "Tell the Colonel his basilisk is a bantam cockerel with a dyed comb" when knows(actor, roderick_known) and not basiliskDecided(wapshotts) once {
+  Topic wap_basilisk with wapshott "Tell the Colonel his basilisk is a bantam cockerel with a dyed comb" when knows(actor, roderick_known) and not basiliskDecided(wapshotts) once only {
     Says "The Colonel looks at you for a long time. Then he goes to the menagerie and looks at Sir Roderick, who looks back. 'He cost me my watch,' he says quietly. 'It was my father's watch.' A pause. Then, slowly, magnificently, the Colonel's chest begins to swell. 'But who,' he says, 'is to SAY, my friend, that a basilisk does not look, to the uninstructed eye, very like a cockerel? Who has SEEN one? I put it to you.' He spreads his hands. 'THE BASILISK. LIVING. A penny. It is not a lie. It is a theory.'".
     On discuss { Assert knows(actor, basilisk_theory). }
   }
@@ -233,7 +233,7 @@ Module circus "Wapshott's Peregrine Circus" {
     Says "Ninepence holds up one long finger. 'Cream, nightly, from the Ox, who knows how.' Another. 'No box. No cage. No curtain. A corner of my own, somewhere with a hearth, that I sweep, and nobody else sweeps.' Another. 'Work. I'll not be looked at like a turnip in a show. Give me something to do, and I'll do it, in the dark, as I always have, and better than you've ever seen it done.' The fourth finger. 'And my name on the bills. An inch high. Spelled right.' He folds his hands. 'Those are the terms. Take them to your Colonel. I'll not haggle. I've been haggled at by better.'".
     On discuss { Assert hobTerms(actor). }
   }
-  Topic wap_hob with wapshott "Put Ninepence's terms to the Colonel" when hobTerms(actor) and not hobJoined(ninepence) and not hobAtInn(ninepence) once {
+  Topic wap_hob with wapshott "Put Ninepence's terms to the Colonel" when hobTerms(actor) and not hobJoined(ninepence) and not hobAtInn(ninepence) once only {
     Says "'No CAGE?' says the Colonel. 'A hob without a cage is a man with a beard. Who will pay a penny to look at a man with a beard? I can get men with beards for nothing; half the canvasmen are men with beards.' He paces. 'His name on the bills, very well. Cream, very well, Honoria makes it out of nothing. But a hob must be SEEN. Exhibited. In a gilded cage, with a velvet cushion.'".
     On discuss { Assert knows(actor, wap_wants_cage). }
   }
@@ -485,7 +485,7 @@ Module circus "Wapshott's Peregrine Circus" {
     On discuss { Assert knows(actor, serpent_muddle). }
   }
   Entity serpent_muddle: fact "The Colonel thinks Fipps wants a live serpent for the menagerie; Fipps wants a serpent, the bass horn, for the band.".
-  Topic fipps_muddle with fipps "Tell Fipps the Colonel has put A SERPENT on his list of wild beasts" when knows(actor, serpent_muddle) once {
+  Topic fipps_muddle with fipps "Tell Fipps the Colonel has put A SERPENT on his list of wild beasts" when knows(actor, serpent_muddle) once only {
     Says "Fipps looks at you. Then he looks at the serpent wound round his body. Then he sits down on the cookhouse steps and laughs until the serpent makes a noise. 'Eleven times,' he says, wiping his eyes. 'Eleven times I have said to him, Colonel, I need a new serpent. And eleven times he has said, Corny, a serpent, my word, and gone very thoughtful.' He sobers. 'There's an old church band serpent in half the shrines in the country, from when they had bands. If one of the shrines round here had one in its loft and would part with it, I'd play the low G at the Fair if it killed me.'".
     On discuss { Assert knows(actor, church_serpent). }
   }

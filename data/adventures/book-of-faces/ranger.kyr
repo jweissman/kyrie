@@ -93,7 +93,7 @@ Module ombra "The Book of Faces" {
   }
   Kind rg_gift_kind "a heron's feather, given" is gear worth 12 weighing 0 granting woodcraft described "A heron's scapular, cream at the barb with twenty-two years in Mistress Withy's tin, wrapped in oiled paper. It was given. It makes you better at reading what is not there to be read, and at waiting for it.".
   Item rg_gift_feather "a heron's feather, given" is rg_gift_kind at offstage.
-  Topic rg_reed_taken with withy "Tell Mistress Withy about the feather you took" when rg_feather_taken(actor) and hr_decided(actor) once {
+  Topic rg_reed_taken with withy "Tell Mistress Withy about the feather you took" when rg_feather_taken(actor) and hr_decided(actor) once only {
     Says "Mistress Withy does not look at the feather. 'He'll not come to you, now,' she says, without anger. 'Not for a long while. He'd have given it you, if you'd waited. That's all.' She turns the bucket over. 'It's not a thing I'd say to a person twice.'".
   }
   Relation rg_vigil_kept(group).

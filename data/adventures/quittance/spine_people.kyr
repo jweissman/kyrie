@@ -34,7 +34,7 @@ Module quittance "Quittance" {
     Result "'Not tonight,' says Ottoline, 'and not here.' She goes up the stair to the Chief Underwriter's room with a ledger under her arm, as she has gone every morning for four years. The door closes. You wait on the counting-floor among the hundred clerks, who go on writing. Some while later the door opens, and she comes out, and her face is quite blank and her eyes are quite wet, and she does not say what he said, only: 'He asked whether I'd eaten.' Then she sits down at her desk and begins, very quietly, to work.".
   }
   // ── Sedley Prewitt ──────────────────────────────────────────────────────────────────────────────────────
-  Topic prewitt_hello with prewitt "Give your names, and say who sent you" when true once {
+  Topic prewitt_hello with prewitt "Give your names, and say who sent you" when true once only {
     Says "'The Arch sent you,' says Prewitt, 'and Ottoline wrote to me. It comes to the same thing.' He looks at each of you in turn, without hurry, and you have the feeling of being quietly priced. 'I do not need an explanation of why you are here. I should like to know whether you are the sort of person who answers questions that were not asked.'".
     On discuss { Assert knows(actor, d_prewitt_met). }
   }
@@ -44,7 +44,7 @@ Module quittance "Quittance" {
   Topic prewitt_tables with prewitt "Ask whether the Tables could be wrong" when knows(actor, d_prewitt_met) and not knows(actor, d_tables_paradox) once {
     Says "'They are ninety-four years of arithmetic,' says Prewitt. 'Arithmetic is the one thing I have never found to be wrong. It has been, on occasion, unwelcome.'".
   }
-  Topic prewitt_tables_paradox with prewitt "Put the paradox to him: the Wards, unmarked, burn least" when knows(actor, d_tables_paradox) once {
+  Topic prewitt_tables_paradox with prewitt "Put the paradox to him: the Wards, unmarked, burn least" when knows(actor, d_tables_paradox) once only {
     Says "For the first time, Prewitt looks away: at the lamp, at the window, at the shawl on the chair. 'Yes,' he says. 'You have found the one curve in the Tables I have never been able to explain to a Board.' He is quiet. 'I should be very grateful if you would stop looking.'".
   }
   Action ask_shawl(actor: group, site: place) "Ask whose shawl it is, on the other chair" with prewitt {

@@ -171,7 +171,7 @@ WENU (and tucks a blanket tighter than it needs). Dregs. Sleep where nobody's sa
 *She does not say what hers was.*
 WENU. The reed-growers bury them under the beds, they say it keeps the reeds sweet. The polishers pay by the weight. I say that is selling somebody's childhood by the pound, and I take their money for the bed all the same.
 (learn dreg_custom)
-> [id wenu_north] [once] Tell Wenu how the towns you come from keep their sleepers
+> [id wenu_north] [once only] Tell Wenu how the towns you come from keep their sleepers
 *Wenu stops with a blanket half folded.*
 WENU (CONT'D). Nobody sits up?
 *She waits for you to say you are joking.*

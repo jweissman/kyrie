@@ -362,7 +362,7 @@ Module ombra "The Book of Faces" {
     Says "'Three beats,' says Tarrow. 'The set-up, which is true. The doubt, which is where the house leans in and the amateur runs on. And the knife.' He pulls the paper nose down over his own. 'Nobody laughs at the knife. They laugh at the doubt, once the knife is in. Don't rush the doubt, and don't lie in the set-up, because you can lie in the knife but not before it.' He thinks. 'A good lie is only a truth that has been given a better coat.'".
     On discuss { Assert bd_quist_beats(actor). Increase bd_craft(actor) by 1. }
   }
-  Topic bd_quist_night with bd_quist "Sit with him in the green room, in the dark" when not masked(actor) and privateHours() and at(bd_quist, stage_green_room) once {
+  Topic bd_quist_night with bd_quist "Sit with him in the green room, in the dark" when not masked(actor) and privateHours() and at(bd_quist, stage_green_room) once only {
     Says "He has taken the nose off, and without it he is only an old man with a large face that has been told what to do for a very long time. 'Thirty-eight years,' he says. 'I fall, I get up, they clap. Since the Dark Year they clap. They do not laugh; they clap, like people at a funeral for somebody they didn't know. I should like.' He looks at the stove. 'I should like to hear the house forget itself once more, before I can't get up. Only once. I know the Walnut. I have the Walnut. I haven't a house.'".
     On discuss { Assert knows(actor, bd_quist_name). }
   }

@@ -94,7 +94,7 @@ Module theemptyseat "The Empty Seat" {
     On discuss { Assert knows(actor, instrument_lead). }
   }
   Topic mared_records with mared "Compare the retained royal survey with Mared's platform" when befell(ri_evidence_kept)
-    and knows(actor, instrument_lead) once {
+    and knows(actor, instrument_lead) once only {
     Says "{iv_kept}".
     On discuss { Assert knows(actor, old_survey). }
   }

@@ -33,7 +33,7 @@ Module pentrice "Gosse's Company" {
     Says "'My son is on duty at the Dust Gate,' says Verrall. 'He asked me last night, in the same voice you are using now, whether I would hear the girl. I said I would hear anyone who came by the door of the Seats.' He puts the pen down. 'She has not come by the door of the Seats. She is in the Bells. She is on her knees. I understand she has been there since the Edict.' He covers his eyes with one hand. 'I wish she would come by the door.'".
   }
   // The acolyte. She asks one thing, and means it.
-  Topic ysolt_ask with ysolt "Speak to the acolyte of the Bells, who is on her knees" when edictOn(rierdan) and not actIIIDone(rierdan) once {
+  Topic ysolt_ask with ysolt "Speak to the acolyte of the Bells, who is on her knees" when edictOn(rierdan) and not actIIIDone(rierdan) once only {
     Says "Ysolt Marrick does not look round. 'They tell me it is wrong,' she says, to the rope. 'To weep. They tell me the dead may not be wept for in public, and I have not wept in public. I have wept in the Bells, which is not public, because nobody comes.' Her voice is steady. 'He was my father. He was also a murderer, I think, and I think he was a good father. I do not need anyone to tell me those can be true together.' She turns. 'I am going to bury him. You may help me, or you may watch, or you may stop me. Which would you do?'".
   }
   Topic ysolt_help with ysolt "Help you, if I can" answering ysolt_ask when true {
@@ -81,7 +81,7 @@ Module pentrice "Gosse's Company" {
     On discuss { Assert wardenFact(actor). }
   }
   // The Warden's son, who asks something of the player that nobody should have to be asked.
-  Topic lucan_ask with lucan "Speak to Lucan Verrall at the Dust Gate" when edictOn(rierdan) and not actIIIDone(rierdan) once {
+  Topic lucan_ask with lucan "Speak to Lucan Verrall at the Dust Gate" when edictOn(rierdan) and not actIIIDone(rierdan) once only {
     Says "Lucan is on the gate and has been two nights, and has not slept, and has stopped pretending he has. 'He gave me this post himself,' he says. 'Himself! I think he thought it was a kindness.' He kicks the pillar. 'She'll come. She'll come over that wall at midnight with a spade, and I'll have to put my hand on her, and I swear to you I can feel it already.' He wipes his face with his sleeve. 'You. You're not anybody. What would you do?'".
   }
   Topic lucan_stop with lucan "Yes. And you'd have to live with it" answering lucan_ask when true {

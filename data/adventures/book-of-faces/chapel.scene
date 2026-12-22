@@ -115,7 +115,7 @@ SITUATION ch-ansel-warm at nave
 [if chaplain is at nave] [if ch_ansel_trusts] [when publicHours()] *Father Ansel, when he sees you come in under the arch, inclines his veil to you, which is an honour: he does it to the lamps.*
 ---
 SCENE ch-ansel-thanks with chaplain
-> [id ch_ansel_thanks] [once] [if masked] [when publicHours() and ch_burial_way(actor) == 1] Thank Father Ansel for the stole
+> [id ch_ansel_thanks] [once only] [if masked] [when publicHours() and ch_burial_way(actor) == 1] Thank Father Ansel for the stole
 FATHER (CONT'D). There is nothing to thank.
 *He lowers his voice below the nave's.*
 FATHER. I should like it entered somewhere, in a hand that is not mine, that for one hour on the ninth day of the Novena a man called Edric Salt was buried with an office read over him by someone who knew his name. The ledger is for the Chapel's own. I shall put it in the margin, in pencil. A margin is a thing the Concord does not regulate.

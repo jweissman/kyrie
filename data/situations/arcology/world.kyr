@@ -80,7 +80,7 @@ Module arcology "The Numbered House" {
     Says "{keeper} takes the chain in both hands, as one takes a child, and runs a thumb over the lead tag. 'I thought the sexton,' {keeper} says, and sits down on the nearest thing. 'I was going to accuse the sexton.' {keeper} looks at you. 'Where?' You tell {keeper}. {keeper} is quiet a long time. 'A man in a cage,' {keeper} says. 'Well. That is a kind of penance.' The alms box is opened, and its contents pressed into your hands.".
     On discuss { Decrease quantity(alms, gold) by 8. Increase quantity(party, gold) by 8. Assert paid_chain(party). Spend chain from party. }
   }
-  Topic keeper_home with keeper "Tell {keeper} the salvager is home" when state(salvager, safe_home) once {
+  Topic keeper_home with keeper "Tell {keeper} the salvager is home" when state(salvager, safe_home) once only {
     Says "{keeper} nods slowly. 'He will want feeding,' {keeper} says. 'And a hard word. And then feeding.'".
   }
 

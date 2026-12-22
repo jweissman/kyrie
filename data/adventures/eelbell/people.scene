@@ -57,7 +57,7 @@ PERPETUA. They tell me that is how the old one went.
 (learn tide_known)
 > [id sount_shoulder] Ask Sount what goes on the bell's shoulder
 PERPETUA (CONT'D). Whatever you like, so long as I know before the pour. A line, no longer than my arm. Names, a text, a joke. The gentry like a text. Widows like a name. Children like a name too, but not the same one.
-> [id sount_crack] [once] [when cracked(bell)] Tell Sount the bell has cracked
+> [id sount_crack] [once only] [when cracked(bell)] Tell Sount the bell has cracked
 *'I thought so,' says Sount. 'I felt it come up through my feet like a tooth going.' She sits down on the edge of the pit. After a while she says, to the bell, 'I am sorry,' and then, to you, 'We have not time to cast another. I think the Warden will know what to do with it.'*
 > [id sount_told_both] [once] [if bell is hung] [when strike(bell) == 2 and hum(bell) == 2 and not brittle(bell) and not toldSount(party)] Tell Sount what the bell sounds like
 *You tell her the strike is clear, and goes out; that the hum under it has a floor. Sount puts her palm flat on the tower stone for a long time.*
@@ -140,7 +140,7 @@ ANSGAR (CONT'D). Melt it. Or ring it once more, badly.
 (learn rasp_failures)
 ---
 SCENE dyce-grandam with dyce
-> [id dyce_grandam] [once] [if grandam is pieces] [when eveOffered(party)] Ask Dyce to keep the Grandam out of Eve Rasp's crate
+> [id dyce_grandam] [once only] [if grandam is pieces] [when eveOffered(party)] Ask Dyce to keep the Grandam out of Eve Rasp's crate
 *Dyce keeps his hand on the gate.*
 ANSGAR (CONT'D). She is not wrong that it is not metal. She is wrong about who gets to say.
 *He points to the old test cradle under the loft shelf.*
@@ -224,7 +224,7 @@ POSY. I will not forgive him.
 *She sits down again.*
 POSY. But I do not mind about the hum. I will do it. Only once, and not loud, and only you.
 (posyTrusts)
-> [id posy_hum_given] [once] [when posyTrusts(party)] Ask Posy to hum the Grandam's hum
+> [id posy_hum_given] [once only] [when posyTrusts(party)] Ask Posy to hum the Grandam's hum
 *She hums it with her eyes shut and her hands flat on her knees: a low note, and under it a floor you could stand on, like a boat settling on a hard. She hums it three times, to be sure, and the third time you are humming too.*
 POSY (she says). That is it. Do not tell Granda I did it for you.
 (learn hum_known)

@@ -46,7 +46,7 @@ PRUE. Ten years I've had that heat. You can't blow glass on wanting to.
 (learn prue_complaint)
 ---
 SCENE bassett-stamp with bassett
-> [id bassett_stamp] [once] [if bassett is at glasshouse] [when prueTrouble(prue) and not prueSaved(prue)] Show Sergeant Bassett what is stamped on the back of the petals
+> [id bassett_stamp] [once only] [if bassett is at glasshouse] [when prueTrouble(prue) and not prueSaved(prue)] Show Sergeant Bassett what is stamped on the back of the petals
 *The sergeant puts his spectacles on and turns the petal to the furnace light, and reads A PRESENT FROM SENNET aloud, in a voice that makes it sound like a confession. He turns it over again.*
 SERGEANT (he says). It's not my place to say what's a forgery and what's a present. It's the House's complaint. If the House takes it back, I've nothing to do.
 *He puts his hat on.*

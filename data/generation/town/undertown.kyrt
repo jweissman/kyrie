@@ -241,7 +241,7 @@
   Topic {t}_u_apprentice_hushed with {t}_innkeeper "Ask {{t}_innkeeper} what is said of the corn-store" when {t}_u_apprentice_kept({t}_u_apprentice_job) once {
     Says "{{t}_innkeeper} looks at you. 'The rats just stopped, they say. And the boat with the ring on its bow has not been in since.'".
   }
-  Topic {t}_u_apprentice_factor_asked with {t}_innkeeper "Show {{t}_innkeeper} the factor's brass tally from the corn-store" when holding(actor, factor_tally) and not knows(actor, {t}_u_apprentice_factor) once {
+  Topic {t}_u_apprentice_factor_asked with {t}_innkeeper "Show {{t}_innkeeper} the factor's brass tally from the corn-store" when holding(actor, factor_tally) and not knows(actor, {t}_u_apprentice_factor) once only {
     Says "{{t}_innkeeper} turns the tally once. 'Eastwater factors, they say. I have never seen their office.'".
     On discuss { Assert knows(actor, {t}_u_apprentice_factor). }
   }
@@ -652,7 +652,7 @@
   Discovery {t}_u_crypt_token "By the coffins, a brass token stamped with the inn's sign: a lodger's, for the back stair." {
     Found by searching {t}_u_crypt "In the dust by the pushed coffins, a small brass token.".
   }
-  Topic {t}_u_crypt_token_asked with {t}_innkeeper "Show {{t}_innkeeper} the brass token from the crypt" when knows(actor, {t}_u_crypt_token) and not knows(actor, {t}_u_dead_lodger) once {
+  Topic {t}_u_crypt_token_asked with {t}_innkeeper "Show {{t}_innkeeper} the brass token from the crypt" when knows(actor, {t}_u_crypt_token) and not knows(actor, {t}_u_dead_lodger) once only {
     Says "{{t}_innkeeper} turns the token over. 'My back-stair token. The man in the back room has it: a fortnight here, paying in old money, out after dark and in before light with grave-dirt on his boots.'".
     On discuss { Assert knows(actor, {t}_u_dead_lodger). }
   }

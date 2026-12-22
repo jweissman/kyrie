@@ -142,7 +142,7 @@ Module bound_howe "The Bound Howe" {
     On discuss { Assert knows(actor, chest_quarrel). }
   }
   Discovery chest_quarrel "The Lantern Company's captain and the Spade-Company's foreman kept one company for eleven years, and split over a pay-chest.".
-  Topic rcap_bond with rcaptain "Tell {rcaptain} you know what the patron's bond is" when able(rcaptain) and knows(actor, reeve_double) once {
+  Topic rcap_bond with rcaptain "Tell {rcaptain} you know what the patron's bond is" when able(rcaptain) and knows(actor, reeve_double) once only {
     Says "{rcaptain} sits a long while with her hat in her hands. 'Then you know,' she says, 'that I have been paid by the same hand that pays the people I am here to beat.' She looks at the camp: the dozen hats, the neat tents. 'I would be ashamed to tell them. I have been ashamed since Thursday.'".
     On discuss { Assert knows(actor, captain_ashamed). }
   }

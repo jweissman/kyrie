@@ -157,7 +157,7 @@ Module tessary "What Tessary Owes" {
   Event broker_suspended near comptroller when keeps(comptroller, sault_letter) "The Comptroller reads the Factor's letter once, and lays it on the black glass, and the glass takes it, the way still water takes a dropped page. 'The Broker of the Fourth Pan is suspended,' he says. 'If the Factor wants the note, she will come to the Weighing Chamber on the night of the Settlement and pledge in person.' He looks at you. 'Thank you. The ledger is in your debt. I do not say that often.'" then {
     Assert brokerSuspended(ossel). }
   Relation durranceSpared(place). Relation promisedLetter(group).
-  Topic comptroller_spare with comptroller "Ask the Comptroller to strike Sergeant Durrance from the next page" when knows(actor, durrance_next) and night(ossel) < 8 and not durranceSpared(ossel) and not heldNow(durrance) once {
+  Topic comptroller_spare with comptroller "Ask the Comptroller to strike Sergeant Durrance from the next page" when knows(actor, durrance_next) and night(ossel) < 8 and not durranceSpared(ossel) and not heldNow(durrance) once only {
     Says "'The page will be read,' says the Comptroller. 'Twelve oaths. The weight is the weight.' He considers you. 'But the order of the roll is a convenience, not a term. I can have the sergeant passed over. Elcock, who is next, will go in her place, and the one after Jessup in his.' He lets that sit. 'I will do it for a promise, made here, where it is held: that you will bring me, before the Settlement, the Factor's bid in her own hand.'".
   }
   Action promise_comptroller(actor: group, site: place) "Promise the Comptroller the Factor's letter before the Settlement, so that Durrance is passed over" with comptroller {

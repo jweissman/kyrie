@@ -131,7 +131,7 @@ SCENE ms-tapley-plate with ms_tapley
 > [id ms_tapley_plate] [once] [when ms_open()] Ask Mr Tapley about the plate
 *'There were two bags,' says Mr Tapley, to the cobbles. 'One of birds and one of fish. They were in the dark, by the door, and I was, I admit, a little merry. I took a bird. I took it with great confidence. Nobody has ever said that I lacked confidence.' He puts a hand to his eyes. 'The Lamprey's policy was on the schedule. I read the schedule. I simply did not let it detain me.'*
 (learn ms_nailed_wrong)
-> [id ms_tapley_swear] [once] [if you know ms_nailed_wrong] [if ms_house is ms_alight] Ask Mr Tapley to say so to the captains
+> [id ms_tapley_swear] [once only] [if you know ms_nailed_wrong] [if ms_house is ms_alight] Ask Mr Tapley to say so to the captains
 *Mr Tapley rises, with dignity, goes four steps toward the captains, hears the word 'Guild' used in the sense of a pit, and sits down. 'Not,' he says, 'for any sum.'*
 ---
 SCENE ms-ruddle-cover with ms_mate
@@ -155,7 +155,7 @@ MRS PUDSEY. There's always something happening in the Brickfields. It's what the
 ---
 // ── Captain Garrity: asked, and not argued with ─────────────────────────────────────────────────────────
 SCENE ms-g-argue with garrity
-> [id ms_g_argue] [once] [if ms_house is ms_alight] Put it to Captain Garrity that a plate is only as good as the man who nailed it
+> [id ms_g_argue] [once only] [if ms_house is ms_alight] Put it to Captain Garrity that a plate is only as good as the man who nailed it
 CAPTAIN GARRITY. A plate, (beat) is a plate. If it says Phoenix then the Phoenix has the house, and if I start taking the word of a householder over the word of the door, I shall be putting out fires by appointment for the rest of my life. I hear you. I have heard you. You can say it again if you like. It is not going to be any different.
 > [id ms_g_bribe] [once] [if ms_house is ms_alight] [when quantity(actor, gold) >= 10 and not ms_g_insulted(party)] Slip Captain Garrity ten coin to let the Lamprey's hose in
 *Captain Garrity looks at the hand and then at the coin and then at the hand.*

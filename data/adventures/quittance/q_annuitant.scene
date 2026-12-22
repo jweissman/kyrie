@@ -97,7 +97,7 @@ AGAIN:
 *'EH?' says Mrs Oakes, and the second cup, at her elbow, rattles in its saucer.*
 ---
 SCENE an-shout with an_oakes
-> [id an_shout] [once] [unless an_trust] Shout a greeting into the ear-trumpet
+> [id an_shout] [once only] [unless an_trust] Shout a greeting into the ear-trumpet
 *'THE EARL OF CHESTERFIELD DIED OF IT,' says Mrs Oakes, with great satisfaction, to a question you did not put. 'MY FATHER SAID SO. MY FATHER WAS A CHANDLER. I HAD HIM IN THE FIRE.' A pause. 'I MEAN THE FIRE HAD HIM. I AM VERY OLD.' This is delivered a little too quickly, as one says a line learnt.*
 > [id an_cup] [once] [unless an_trust] Ask whom the second cup is for
 *'THE VICAR,' says Mrs Oakes. She moves the tray, a little, so that the cup is behind the teapot. It is not the movement of a woman of a hundred and thirty-one; it is the movement of a girl moving a cup.*

@@ -4,7 +4,7 @@ id: sennet
 title: The Grand Tour
 ---
 SCENE bethan-register with bethan
-> [id bethan_register] [once] [if you know register_known] [when bethanFriend(bethan)] Tell Old Bethan about the names in the register on the drowned lectern
+> [id bethan_register] [once only] [if you know register_known] [when bethanFriend(bethan)] Tell Old Bethan about the names in the register on the drowned lectern
 OLD (CONT'D). Forty-one.
 *She does not ask whether Jinny is among them.*
 OLD. Saltash is Ned's name. They say there was a Saltash in the church that night, and that's why we've always been on the water and never up the chain, any of us.

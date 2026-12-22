@@ -84,7 +84,7 @@ Module quittance "Quittance" {
     Says "'We would have done,' says Keturah Trendle. 'Without being asked. It's what the hearth is for.' She puts her hand on the mantel, flat, as on the back of a horse. 'There will be someone sitting up in this room from dusk on the night of Reckoning to the following dusk, with the door open and the fire lit and a pie in the oven. Write that I said so.'".
     On discuss { Assert keeper(wards). Assert pm_keeper_asked(actor). }
   }
-  Topic trendle_keeper_ashamed with pm_trendle "Ask the Mutual to keep its hearth lit through the Night" when pm_ashamed(actor) and not pm_keeper_asked(actor) once {
+  Topic trendle_keeper_ashamed with pm_trendle "Ask the Mutual to keep its hearth lit through the Night" when pm_ashamed(actor) and not pm_keeper_asked(actor) once only {
     Says "Keturah Trendle looks at the cloth on the box. 'We are not in a position,' she says, 'to be asked for things.' It is not a refusal. It is the shape of one that has not been made yet.".
   }
   // ── The trail, and the other ways to her ────────────────────────────────────────────────────────────────
@@ -201,7 +201,7 @@ Module quittance "Quittance" {
   }
   Rule pm_boat at pm_garret when watch(clock) >= 216 and at(pm_ouseley, pm_garret) says "The garret over the oven-yard is empty. The bed is stripped, the kettle gone, and the stair scrubbed within the hour. Down at the river a boat that was to go at eight has gone." { Retract at(pm_ouseley, pm_garret). Assert pm_gone(party). }
   // ── Home, and what is told ──────────────────────────────────────────────────────────────────────────────
-  Topic trendle_ouseley_q with pm_trendle "Tell Mrs Trendle that Prudence Ouseley is at the door, with what she carried off" when pm_found(party) and at(pm_ouseley, penny_hall) and not pm_resolved(party) once {
+  Topic trendle_ouseley_q with pm_trendle "Tell Mrs Trendle that Prudence Ouseley is at the door, with what she carried off" when pm_found(party) and at(pm_ouseley, penny_hall) and not pm_resolved(party) once only {
     Says "Prudence Ouseley has come in at the door behind you and stood just inside it, in her good grey dress, with her hands folded, like a woman at her own trial. The club has stopped. 'Prudence,' says Keturah Trendle. 'It is fourteen coin.' 'It is,' says Prudence Ouseley. 'Fourteen. I have not spent a farthing.' There is a pause. 'The club has forgiven you,' Mrs Trendle says. 'Forty-one to one. Is there something that the club does not know?'".
   }
   Topic trendle_tell with pm_trendle "Tell the club what she was paid to keep quiet about, and by whom, and put the notice on the table" answering trendle_ouseley_q when pm_stamp_seen(actor) and holding(actor, pm_paper) {

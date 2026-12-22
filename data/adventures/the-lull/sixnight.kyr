@@ -40,7 +40,7 @@ Module lull "The Lull" {
   Discovery sixnight_known "Whoever is awake in the Lull at its midnight is in the six days it does not keep: a dark without stars, the people asleep and not to be woken, and the Mill working.".
   Observe green_sound at green as sound when folded() "From up the leat, very faint, comes a sound like rain on a roof that does not stop.".
   Observe sixnight_shoulder at tump_shoulder as feature when folded() and inSixnightNow(party) "The road you came by goes up into the dark and does not come down anywhere. There is no stone at the end of it. There is no end of it.".
-  Topic sleeper_wake with folk "Try to wake the people of Linger" when folded() once {
+  Topic sleeper_wake with folk "Try to wake the people of Linger" when folded() once only {
     Says "You shake a shoulder; you shout; you hold a light to a face. They sleep on with their hands open, breathing very slowly, a breath to your ten, and do not wake.".
   }
   // The Hands.

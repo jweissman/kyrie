@@ -8,7 +8,7 @@ SITUATION lore-queue-ship at seals_hall
 [when befell(remainder_harboured)] *The queue has a new rumour, which it is passing back along itself like a bucket: a ship's company, given harbour in the south, who have kept their own accounts for eleven generations and cannot say to whom they owe the first page. The queue's view is that this is the most terrible thing it has ever heard, and the queue would like to know whether they have a number.*
 ---
 SCENE lore-valuer-writ with tally
-> [id lore_valuer_writ] [once] [if you hold prefects_writ] Show the Ninth Valuer the fair copy of the Prefect's writ
+> [id lore_valuer_writ] [once only] [if you hold prefects_writ] Show the Ninth Valuer the fair copy of the Prefect's writ
 *The Valuer reads with a finger, as the faintly ruled do. 'Servandam,' they say, 'to be kept. Not oath-bound, not collateral. There is no mark for this in my book.' They turn a page and show you the columns, owed and paid and in arrears, each ruled to the edge. 'Centuries of Tessarine accounting and this word is not in it. An oath may be pledged, bought, sold, discounted. A thing that is kept may not be.' A pause like a ruler laid down. 'I will not copy this. I will remember it. It is the first thing in a long time I have not known how to enter.'*
 (learn lore_valuer_kept)
 ---
@@ -29,12 +29,12 @@ HANNELORE. He has gone north with a boy to carry the stake. He wants the Lull, a
 (learn lore_pym_tessary)
 ---
 SCENE lore-valuer-rubbing with tally
-> [id lore_valuer_rubbing] [once] [if you hold tally_rubbing] Show the Ninth Valuer the rubbing of a keeper's tally
+> [id lore_valuer_rubbing] [once only] [if you hold tally_rubbing] Show the Ninth Valuer the rubbing of a keeper's tally
 *The Valuer follows the rows with one ruled finger, top to bottom, as the faintly ruled do. 'A stroke for a ship, a mark for whatever the sea gave back,' they say. 'And here, nothing owed.' They stop at the oldest rows and do not go on. 'I have no category for these. They are not receipts. They are not debts. They are the other thing, the one that is not in the ledger.' They take out their pen. 'May I enter them as unruled? It is not an honour I give lightly.'*
 (learn lore_rubbing_valuer)
 ---
 SCENE lore-deckle-letter with deckle
-> [id lore_deckle_letter] [once] [if you hold collegium_letter] Show the Keeper the letter of the Collegium of Lesser Instruments
+> [id lore_deckle_letter] [once only] [if you hold collegium_letter] Show the Keeper the letter of the Collegium of Lesser Instruments
 *Deckle takes the letter and does not read a word of it. He looks at the seal, a cog in a ring, for a long, professional minute.*
 ULRIC. Pressed from the left. Wax too cool when it was struck, so the ring has a seam. A good seal, honestly made, by a hand that does not care how it looks.
 ULRIC. Nobody has ever forged a seal as plain as that; there is nothing to be got by it.
@@ -42,7 +42,7 @@ ULRIC. Nobody has ever forged a seal as plain as that; there is nothing to be go
 (learn lore_letter_deckle)
 ---
 SCENE lore-pitch-teeth with pitch
-> [id lore_pitch_teeth] [once] [if you hold bell_teeth] Show Lemuel Pitch the bell-teeth
+> [id lore_pitch_teeth] [once only] [if you hold bell_teeth] Show Lemuel Pitch the bell-teeth
 *Pitch takes one tooth between a thumb and a finger and holds it to the lamp, and then bites it, which he never does.*
 LEMUEL. Bronze. But not tin and copper as my father mixed it. This has something in it besides, and it has been struck, not cast.
 *He rings it on the counter. The note goes on a very long time.*

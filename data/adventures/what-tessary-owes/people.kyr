@@ -154,7 +154,7 @@ Module tessary "What Tessary Owes" {
     Says "Factor Sault listens with her chin on her fist and does not interrupt once. When you have done she counts twenty coin onto the ledger and pushes them across. 'Pledged,' she says. 'Their oaths. As collateral.' She is not surprised, you notice; she is checking it against something. 'Well. You've earned it.' She looks out of the window toward the Muster hall. 'Ten years I've carried—' She stops. 'Never mind what I've carried. Go and have your supper.'".
     On discuss { Assert saultInformed(sault). Decrease quantity(sault, gold) by 20. Increase quantity(actor, gold) by 20. }
   }
-  Topic sault_confronted with sault "Tell the Factor you have read her letter to the Broker of the Fourth Pan" when knows(actor, sault_bid) and not saultExposed(ossel) and not voted(ossel) once {
+  Topic sault_confronted with sault "Tell the Factor you have read her letter to the Broker of the Fourth Pan" when knows(actor, sault_bid) and not saultExposed(ossel) and not voted(ossel) once only {
     Says "Factor Sault puts her pen down. 'Bettany,' she says, not as a question. 'Well. Every word of it's true.' She leans back. 'So what will you do with it? Take it to the Board, and they'll read it, and be frightened of me, and vote no anyway because there's no money, and I'll have the note at the Feast and you'll have been right. Or take it under the sea to the old man, and he'll stop my broker, and I'll go down and bid in person.' She shrugs. 'Or put me terms, if you can find anything I want more than the Muster. Nobody has yet.' She picks up the pen. 'I'm not your enemy. Ask the Board who has been paying attention.'".
   }
   // The grey clerk's inventory, copied.

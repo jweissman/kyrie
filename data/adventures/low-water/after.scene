@@ -20,7 +20,7 @@ DOV (CONT'D). The Guild has the dig. And the Hall. And half Tench Row, sealed by
 DOV. The water's coming back, they tell me. Good. We'll be able to see it from the Guild's fence.
 *He turns away.*
 DOV. You did right by the Mere, Assessor. You did right by everything but us. That's what the Ward always gets: right by everything but us.
-> [id dov_engine] [once] [if you know engine_seen] Tell Dov what is under the Ward
+> [id dov_engine] [once only] [if you know engine_seen] Tell Dov what is under the Ward
 *Dov listens to all of it with his arms folded. 'Under us,' he says at the end. 'All the time. Drinking the Mere through a hole in the floor, counting.' He laughs, short. 'My grandfather used to say the Mere had a bottom made of ears. To listen to the fishermen lie. I thought it was a joke.' He spits, thoughtfully. 'What's it counting?' You tell him what Halm thinks. 'Souls,' says Dov. 'Huh. Well, it's had a few of ours. It can count those.'*
 > [id dov_dam_after] [once] [when cofferdam(dig) and breached(dig) and not drowned(diggers)] Ask Dov how it went at the breach
 DOV (CONT'D). Dry as a sermon.

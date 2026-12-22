@@ -32,7 +32,7 @@
 // it went ({key}, {!when}: not the other ways' words) before it says its own part; where its notice {notice} hangs at
 // {place}, the notice comes down.
 --- back
-  Topic {topic} with {sid}_innkeeper {!title} when stale({id}){!when} once {
+  Topic {topic} with {sid}_innkeeper {!title} when stale({id}){!when} once only {
     Says {!says}.
 --- back if notice
     On discuss { Retract intact({notice}). Retract at({notice}, {place}). }

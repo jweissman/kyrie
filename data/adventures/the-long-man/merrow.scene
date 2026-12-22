@@ -19,7 +19,7 @@ SCENE folk-water with folk
 // The wax rubbing from the sea-church has a hand the chapel cannot read; the miller's family can, and does not know
 // that it can. (Told in Mother Ysolt's version at the chapel; this is the other end of the same thread.)
 SCENE hob-grandmother with hob
-> [id hob_grandmother] [once] [if you know lore_rubbing_notches] Show Hob Teller the stroke-and-ring on the wax rubbing
+> [id hob_grandmother] [once only] [if you know lore_rubbing_notches] Show Hob Teller the stroke-and-ring on the wax rubbing
 *Hob holds the wax to the window with a floury thumb and a forefinger, the way you hold a coin you suspect.*
 HOB. That's sheep. That's how my gran counted sheep: a stroke each, and a ring when you'd done a score. She'd do it on the gate with a nail.
 *He turns it over, and his voice has gone a little hoarse.*

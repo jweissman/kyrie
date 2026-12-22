@@ -52,7 +52,7 @@ LUDO (CONT'D). I have never seen it.
 *He shrugs.*
 LUDO. Blue is cool on the inside of the wrist.
 (learn f_ludo_blue)
-> [id ludo_faces] [once] [when knows(party, f_empty) and wdLudoAsked(party)] Tell Ludo that every picture she has painted is of an empty ladder
+> [id ludo_faces] [once only] [when knows(party, f_empty) and wdLudoAsked(party)] Tell Ludo that every picture she has painted is of an empty ladder
 *Ludo is silent a long while.*
 LUDO (CONT'D). She has never had blue with anyone in the room.
 *He turns his face to you.*
@@ -155,7 +155,7 @@ ISAURE (CONT'D). They go from the edges in. Red went in the spring, green by mid
 *She turns her cup.*
 ISAURE. Sixty minutes, then milk.
 (learn f_blind)
-> [id isa_town] [once] [when knows(party, f_blind)] Tell her what the grey has done to Woadsel
+> [id isa_town] [once only] [when knows(party, f_blind)] Tell her what the grey has done to Woadsel
 ISAURE (CONT'D). I know. On a good wind I hear them go quiet at the hour, and then start again.
 *Her mouth is a line.*
 (learn f_she_hears)

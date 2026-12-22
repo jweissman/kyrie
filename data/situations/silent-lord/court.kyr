@@ -45,7 +45,7 @@ Module silent_lord "The silent lord" {
   }
 
   // ---- The herald, and the court he claims to speak for.
-  Topic herald_writ with herald "Ask {herald} to show you the king's writ" when true once {
+  Topic herald_writ with herald "Ask {herald} to show you the king's writ" when true once only {
     Says "{herald} unrolls it with the air of a man who has done it forty times and enjoys it every one. 'The king's hand,' he says, 'and the king's seal.' A plain crown in red wax, struck from a good die. 'Twenty spears and a hundred bushels by the twelfth, or the heir in person, and the lord at court for the feast. The lord is unwell, I am told. That is a pity. The king will hear of it.'".
     On discuss { Assert knows(actor, seal_plain). }
   }

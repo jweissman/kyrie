@@ -27,9 +27,9 @@ JAGO. I have never been so well paid in my life. Do not tell Mr Rune. He has a s
 ---
 // What a company that has crossed the Scarth causeway can tell Marren Kestle, Quillon and Tarn, each in their own trade.
 SCENE kestle-scarth-kept with kestle
-> [id kestle_scarth_kept] [once] [when befell(scarth_kept)] Tell Marren Kestle about the keeper on the Scarth rock
+> [id kestle_scarth_kept] [once only] [when befell(scarth_kept)] Tell Marren Kestle about the keeper on the Scarth rock
 *She puts the rag down, which she does for nothing. 'A keeper, on a rock, with a bell,' she says. 'And the tide comes in under his floor, and he gives people tea.' She looks at the lamp as at someone in the same trade. 'My grandfather's grandfather wrote of a fifth light, down the coast, that was not ours to keep and was kept all the same, by people who did not know what it was for. I did not believe him.' She takes the rag up. 'Tell him-' She stops. 'No. Keepers do not send word. They send oil.'*
-> [id kestle_scarth_lost] [once] [when befell(scarth_lost)] Tell Marren Kestle about the Scarth rock, and who did not come off it
+> [id kestle_scarth_lost] [once only] [when befell(scarth_lost)] Tell Marren Kestle about the Scarth rock, and who did not come off it
 *She hears you out and goes on polishing, and it is a moment before you see that she is polishing the same inch.*
 MARREN (she says). Then it will be lit by whoever comes next. It always is. Somebody walks out on the noon tide with a can of oil and a face like yours.
 *She holds the rag up to the window and looks through it, not at it.*
@@ -42,7 +42,7 @@ SILAS QUILLON (and for the first time he seems to look for the page). The Scarth
 SILAS. I do not buy lamps that someone is still sitting up with. I find I buy fewer, this year, than I did.
 ---
 SCENE oswin-scarth with oswin
-> [id oswin_scarth] [once] [when befell(scarth_kept) or befell(scarth_lost)] Tell Oswin Tarn what comes up the cistern on the Scarth rock with the tide
+> [id oswin_scarth] [once only] [when befell(scarth_kept) or befell(scarth_lost)] Tell Oswin Tarn what comes up the cistern on the Scarth rock with the tide
 *Tarn writes for some time, and underlines, and stops.*
 OSWIN. Names. A tank under a tower, in the tide, saying names.
 *He puts the pencil down very carefully.*

@@ -112,7 +112,7 @@ TEGWEN (CONT'D). In a boat. With his *feet* wet.
 *For a moment she looks twelve.*
 TEGWEN. Eluned may come for me at nine. I shall want the fringed shawl, and no conversation.
 (tegwenComes)
-> [id tegwen_idris_not] [once] [unless idrisComes] [unless tegwenComes] Ask Tegwen to come down to the water tonight
+> [id tegwen_idris_not] [once only] [unless idrisComes] [unless tegwenComes] Ask Tegwen to come down to the water tonight
 TEGWEN (CONT'D). To the quay, to watch my own window? No. Ask me when the stair is worth it.
 (learn tegwen_waits)
 ---

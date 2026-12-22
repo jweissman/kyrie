@@ -59,7 +59,7 @@ Module ombra "The Book of Faces" {
     Result "She considers you for the first time as a thing with an inside. 'None,' she says. 'At the Mother's discretion. I have used it four times in twenty-six years, and I have been right three.' She writes it very small. 'Second.'".
     Otherwise "'The discretion is mine,' says Mother Tibb, 'and I have not been moved to it. Choose again.' She does not look up again for an hour.".
   }
-  Topic gt_tibb_q2 with tibb "Say you are ready for the second question" when gt_reason(actor) and not gt_q2_done(actor) once {
+  Topic gt_tibb_q2 with tibb "Say you are ready for the second question" when gt_reason(actor) and not gt_q2_done(actor) once only {
     Says "'Second.' She does not look up. 'How long do you propose to stay? The law gives the Bare nine days from the first Bell, and then the Hospice has no beds for Residents. I have to ask. I have asked it of a woman who was ninety.'".
   }
   Topic gt_a2_drawing with tibb "Say you will stay until the Drawing" answering gt_tibb_q2 when not gt_q2_done(actor) {
@@ -70,7 +70,7 @@ Module ombra "The Book of Faces" {
     Says "'Undecided.' She writes it, and a second word beside it which you cannot read upside down, and it looks to be a longer word. 'It is not a column. I have made it a column. Third.'".
     On discuss { Assert gt_q2_done(actor). }
   }
-  Topic gt_tibb_q3 with tibb "Say you are ready for the third question" when gt_q2_done(actor) and not gt_q3_done(actor) once {
+  Topic gt_tibb_q3 with tibb "Say you are ready for the third question" when gt_q2_done(actor) and not gt_q3_done(actor) once only {
     Says "'Third.' The pen is quite still. 'If you die under this roof, and some do, whom am I to write to?' She looks up, and the grey half-mask is the colour of the room. 'I do not ask it to be unkind. I ask it because there is a space in the ledger and I do not like to leave a space.'".
   }
   Topic gt_a3_name with tibb "Give her a name to write to" answering gt_tibb_q3 when not gt_q3_done(actor) {

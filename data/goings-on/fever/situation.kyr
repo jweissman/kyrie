@@ -74,7 +74,7 @@ Module fever "A fever on the green" {
     Says "'She is eating,' says {sister}, as if she does not believe it. 'You went when nobody else would. If you are going on, I will come. I can pull my weight.'".
     On discuss { Assert offered(sister). Assert willing(sister, actor). }
   }
-  Topic sister_lost with sister "Speak with {sister}" when lost(mother) once {
+  Topic sister_lost with sister "Speak with {sister}" when lost(mother) once only {
     Says "{sister} does not look up. 'You came through here,' she says. 'Everybody comes through here.'".
   }
 

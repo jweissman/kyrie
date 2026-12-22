@@ -185,7 +185,7 @@ Module ombra "The Book of Faces" {
     Says "'What a man does with a thing he has not earned,' says Vask, to the page. 'That is all the Ledger has ever asked. I put it that way because it is how the Guild puts it, and because it is a very civil way to say that a Second may be bought. It is known that a Second may be bought. The Stair has a column for it.' His finger has not moved. 'A champion is put to me, and he fights me, or he does not, and the book records which.'".
   }
   Discovery wr_paid_to_lose "Second Corin Vask, on the fourth landing of the Duelling Stair, has been paid forty coin to lose to the next champion who comes up; the receipt in his ledger is in a hand he will not name.".
-  Topic wr_vask_ledger with wr_vask "Ask to see the line his finger is on" when true once {
+  Topic wr_vask_ledger with wr_vask "Ask to see the line his finger is on" when true once only {
     Says "He takes the finger away. The line says, in a small square clerk's hand: *Received of R., in advance, forty coin, to fall to the next to come up the Stair, as the Guild may see fit.* And under it, *Corin Vask*, signed, as a Second signs his blows. 'It is a custom,' says Vask, in the voice of a man who has been over it a great many nights. 'A champion ought to win something. It is the custom of the Stair to see to it that one does, once, and it is the Guild's own coin, in its way. I will not say whose way.' He looks at you for the first time. 'You are the next to come up, as it happens.'".
     On discuss { Assert knows(actor, wr_paid_to_lose). }
   }
@@ -396,7 +396,7 @@ Module ombra "The Book of Faces" {
   Query wr_bladed_up() means capable(party, brawn) and wr_height(party) >= 8.
   // The Captain's question, put once; the three answers are the three creeds, each available to a company that has
   // earned it by what it did on the landings (twice, at the least).
-  Topic wr_reeve_asks with reeve "Tell the Captain you will answer her question" when wr_bladed_up() and not wr_blooded(party) once {
+  Topic wr_reeve_asks with reeve "Tell the Captain you will answer her question" when wr_bladed_up() and not wr_blooded(party) once only {
     Says "She turns the ledger round so that you can read it. 'The first,' says Reeve, 'laid his steel on the rack, or took your coin, or drew. The second held a door or fought two. The third was a clown with a daughter. The fourth was paid to fall to you, and was, or was not. The fifth held out a sword. The sixth wore a mask. The seventh is my brother.' Her voice does not change on it. 'The eighth was a child. And I have a column of what you did. Say what it is that you refuse.'".
   }
   Topic wr_say_hire with reeve "Say that you refuse nothing that is fairly paid for" answering wr_reeve_asks when wr_hire(party) >= 2 {

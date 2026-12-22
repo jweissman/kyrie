@@ -145,7 +145,7 @@ Module quittance "Quittance" {
   Topic sd_i_cold with ianthe "Show Ianthe the Hargreave Rider" when knows(party, sd_example) and sd_warmth(ianthe) == 0 and not sd_rider_offered(party) once {
     Says "'Hargreave is dead,' says Ianthe, 'and the Rider is a trick for people who want to be kind in the margin.' She hands it back. 'Why are you showing me this?' She is watching your face, and you have nothing to say that will not sound like a reason.".
   }
-  Topic sd_i_example with ianthe "Show Ianthe the Hargreave Rider, and the pump-house that is still standing" when knows(party, sd_example) and sd_warmth(ianthe) >= 1 and not sd_rider_offered(party) and arc(ianthe) == 0 once {
+  Topic sd_i_example with ianthe "Show Ianthe the Hargreave Rider, and the pump-house that is still standing" when knows(party, sd_example) and sd_warmth(ianthe) >= 1 and not sd_rider_offered(party) and arc(ianthe) == 0 once only {
     Says "Ianthe reads it standing, twice, and puts the apple down. 'Passed, subject to repair,' she says. 'It was always there. I had the Rule by heart and I had not read the drawer.' She turns the form over. 'It is not kind. It is the opposite: it puts the flue in the verdict. If the flue is mended, I will sign it. If it is not, I will Decline, and it will be Declined on a day when I could have said otherwise.' She looks at you. 'Mend it. Then ask me.'".
     On discuss { Assert sd_rider_offered(actor). }
   }

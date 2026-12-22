@@ -15,7 +15,7 @@ Module pentrice "Gosse's Company" {
   Hazard ghost_chill "The Duke's hand" means { Deal (2d6) necrotic damage to ally unless constitution save against (14). }
   Hazard crossbow_bolt "A bolt from the flies" means { Deal (3d6) physical damage to ally unless dexterity save against (15). }
   // The Prince on the terrace: he puts the question to the one who answers.
-  Topic lothar_ghost with lothar "Go out on the terrace and stand where the Prince can say it" when auditioned(rierdan) and not mousetrapAsked(rierdan) once {
+  Topic lothar_ghost with lothar "Go out on the terrace and stand where the Prince can say it" when auditioned(rierdan) and not mousetrapAsked(rierdan) once only {
     Says "'You are the players,' says Prince Lothar again, as if you had not said it back. 'You can lie in public. It is the only honest trade in this city.' He looks at the Lamps. 'My great-uncle fell off that roof in the winter. There is a new rail. I have seen him on it, at night, with his cap in his hand, looking down at the Concourse, and I do not see things.' He turns round. 'Do you believe in ghosts?'".
   }
   Topic lothar_yes with lothar "Yes. I've met two" answering lothar_ghost when true {
@@ -120,7 +120,7 @@ Module pentrice "Gosse's Company" {
   }
   Relation ghostSatisfied(place).
   // The play: the Mousetrap. Hepzibah asks whose name goes in the poison scene.
-  Topic hepzibah_trap with hepzibah "Ask Hepzibah to prompt the Mousetrap" when nightOn(rierdan) and at(party, rot_wings) and not playDone(rierdan) once {
+  Topic hepzibah_trap with hepzibah "Ask Hepzibah to prompt the Mousetrap" when nightOn(rierdan) and at(party, rot_wings) and not playDone(rierdan) once only {
     Says "Hepzibah has the book open on her knee and the pencil in her hand. 'I have been prompting thirty-four years,' she says, 'and I do not put a living man's name in a villain's mouth. It gets people killed. It is not a rule. It is an observation.' She looks at you. 'Whose name goes in the poison scene?'".
   }
   Topic trap_point with hepzibah "The Marshal's. Plainly" answering hepzibah_trap when true {

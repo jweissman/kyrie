@@ -68,7 +68,7 @@ Module pentrice "Gosse's Company" {
   }
   Discovery three_paid_known "A lady's path runs from Cairnholt's kitchen to the cairns; under the third stone, a purse bound with a green ribbon, sealed M.".
   // The report: the company's word, and what the Lord does with it. Three answers, each acted on.
-  Topic valtry_report with valtry "Report to Lord Valtry what you found on the moor" when e2On(rierdan) and not e2Reported(rierdan) once {
+  Topic valtry_report with valtry "Report to Lord Valtry what you found on the moor" when e2On(rierdan) and not e2Reported(rierdan) once only {
     Says "He listens with his arms folded and his eyes on the fire. 'Straight,' he says. 'As you would tell a man what is in his coat. Are they what they say?'".
   }
   Topic rep_genuine with valtry "They are genuine, my lord: they see" answering valtry_report when true {

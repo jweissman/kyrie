@@ -30,7 +30,7 @@ CANTOR (CONT'D). The Lector's.
 CANTOR. The first Cantor before there were Cantors. Nobody sits there. Dunstan says it is the damp in the oak; the oak has not been damp in forty years. The young ones touch it for luck.
 *She smiles slightly.*
 CANTOR. I did, when I was in the choir. I stopped when I became Cantor. It seemed presumptuous.
-> [id orr_aun] [once] [when knows(actor, lector_words) or knows(actor, long_silence)] Tell Cantor Orr who the Lector was, and what she did at the column
+> [id orr_aun] [once only] [when knows(actor, lector_words) or knows(actor, long_silence)] Tell Cantor Orr who the Lector was, and what she did at the column
 *You tell her: Aun, Lector of the Ear; the year the young Cantors left out the Fourth, and the Mere stood up; forty nights at the column, singing it shut; and that she did not come up. Orr does not move. The half-hour strikes somewhere in the Sounding and she lets it. Then she gets up and goes out into the nave, and you follow her, and she stands in front of the empty bench with the carved face over it.*
 CANTOR. I cut it. Her verse. The one she went down for. Because the young ones found it dreary.
 *Her voice is perfectly steady and her hands are not.*
@@ -39,7 +39,7 @@ CANTOR. Somebody marked my hymnal so I would. And I did. I thought it was my own
 CANTOR. She was right, you know. It is dreary. It's supposed to be. You don't sing a lock for pleasure.
 ---
 SCENE halm-auditor with halm
-> [id halm_auditor] [once] [if you know auditor_heard] [when halmTurned(halm)] Tell Halm what the Second Reader has been writing to
+> [id halm_auditor] [once only] [if you know auditor_heard] [when halmTurned(halm)] Tell Halm what the Second Reader has been writing to
 *Halm listens with his hands folded, the way he listens to a stone being read. When you have done he says nothing for a while. 'Twenty years,' he says at last. 'I carried his letters to the Rim post myself. I thought I was his correspondent. I was his postman.' He takes off his spectacles. 'He'll write again at midwinter. He always does. He'll want to know whether the count is whole.' He puts them back on. 'I could answer him. In his own footnotes. A wrong date, a wrong ninth, a Lector's verse misread; he would believe me, because he taught me the cipher and he knows I am too vain to make a mistake in it.' He looks at you over the spectacles. 'It would be the only dishonest thing I have ever published. Shall I?'*
 > [id halm_footnote] [once] [if you know auditor_heard] [when halmTurned(halm) and not halmFootnote(halm)] Ask Halm to answer the Second Reader with a false footnote
 TEODOR (CONT'D). Then I'll do it properly.

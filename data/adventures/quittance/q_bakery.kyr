@@ -70,7 +70,7 @@ Module quittance "Quittance" {
   Topic bk_g_tell_cold with bk_gwen "Tell Gwen Tolliver what the line over her oven says" when knows(actor, d_oven_coal) and bk_lives() and not bk_helped(party) and not bk_gwen_told(party) once {
     Says "Gwen Tolliver looks at you for a long moment over the peel. 'Is that what it says,' she says. 'And what is it you'd like for telling me?' It is not a question she expects to be answered with a clear conscience, and you find you cannot supply one yet.".
   }
-  Topic bk_g_tell_dead with bk_gwen "Tell Gwen Tolliver what the line over her oven says" when knows(actor, d_oven_coal) and bk_coal_dead(bk_bakery) and not bk_coal_known_dead(party) once {
+  Topic bk_g_tell_dead with bk_gwen "Tell Gwen Tolliver what the line over her oven says" when knows(actor, d_oven_coal) and bk_coal_dead(bk_bakery) and not bk_coal_known_dead(party) once only {
     Says "Gwen Tolliver stands with the peel across her knees. She does not shout. 'Lent,' she says. 'It was lent.' She sits down on the flour-bin, which she has never done in front of anyone. 'And I let a man put a plate in it,' she says. 'For a certificate.' She looks at the oven. It is a good oven. It draws exactly as it should. 'Go on,' she says, gently. 'There's bread for you in the front.'".
     On discuss { Assert bk_coal_known_dead(party). }
   }

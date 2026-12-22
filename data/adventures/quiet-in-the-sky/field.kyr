@@ -37,7 +37,7 @@ Module larum "The Quiet in the Sky" {
   }
   Relation cutToday(group).
   // What the finds have seen: told by the dead who were there.
-  Topic saltash_crossbow with saltash "Show Old Saltash the crossbow with the running fox" when holding(actor, crossbow_find) once {
+  Topic saltash_crossbow with saltash "Show Old Saltash the crossbow with the running fox" when holding(actor, crossbow_find) once only {
     Says "Saltash takes it and runs his thumb down the notches. 'Fox of Harrowby,' he says. 'Even's crossbows, a hundred year back. That's Wat Fenner's, I'd know it anywhere: forty-one notches and every one of them got up and came after him the next morning.' He hands it back. 'He's in the Truce most nights. Show him. He'll cry.'".
   }
   Discovery halvard_cut "On the cairn on the highest Tooth, where the dead come to look down at the living world, Halvard Eld cut his letters, H. E., and after them a word, deep, gone over more than once: WENDMERE.".

@@ -51,11 +51,11 @@ EVENT lea_drey_broken when at(lea_drey, camp) and assails(lea_drey_guards, party
 (leaDreyGone) (Retract at(lea_drey, camp).) (Retract at(lea_drey_guards, camp).) (Assert befell(turncoat_broken).)
 ---
 SCENE lea-ri-oath with gannick
-> [id lea_ri_oath] [once] [unless you know lea_ri_word] [when befell(company_sworn_ri)] Tell Gannick your company is sworn to the Rì
+> [id lea_ri_oath] [once only] [unless you know lea_ri_word] [when befell(company_sworn_ri)] Tell Gannick your company is sworn to the Rì
 *Gannick puts an extra bowl beside the fire.*
 CAPTAIN. The Rì's runners eat here before they ride.
 (learn lea_ri_word)
-> [id lea_ash_oath] [once] [unless you know lea_ash_word] [when befell(company_sworn_ash)] Tell Gannick your company is sworn to the Ash
+> [id lea_ash_oath] [once only] [unless you know lea_ash_word] [when befell(company_sworn_ash)] Tell Gannick your company is sworn to the Ash
 *Gannick lifts the supper bell from the grey board.*
 CAPTAIN. No Ash board at my table.
 *She keeps the bell.*

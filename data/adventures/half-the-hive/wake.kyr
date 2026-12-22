@@ -67,10 +67,10 @@ Module hume "Half the Hive" {
   Topic hannet_merrit_unsaid with hannet "Tell Hannet that Merrit was capped, and that nobody said anything over her" when merritUnsaid(party) and hannetHasBee(hannet) once {
     Says "Hannet turns the two bees over on their cord. 'Nobody said it,' she says. 'No.' She looks at your hands. 'You did it with those.' She is quiet for a time. 'My aunt capped forty-one of them and I do not suppose any of them was done with words, either, at the end.'".
   }
-  Topic hannet_merrit_white with hannet "Tell Hannet that Merrit was capped in the white comb" when merritWhite(party) and not merritUnsaid(party) and hannetHasBee(hannet) once {
+  Topic hannet_merrit_white with hannet "Tell Hannet that Merrit was capped in the white comb" when merritWhite(party) and not merritUnsaid(party) and hannetHasBee(hannet) once only {
     Says "Hannet turns the two bees over on their cord. 'The white,' she says. 'The first comb. She drew that, you know, with her own hands, the first week, before they knew about the damp; she told me it was the cleanest wax in the world, and I was four.' She sits a while. 'She'd have chosen that. She never had a thing that was the Brow's.'".
   }
-  Topic hannet_merrit_brow with hannet "Tell Hannet that Merrit was capped in Brow wax" when merritBrow(party) and not merritUnsaid(party) and hannetHasBee(hannet) once {
+  Topic hannet_merrit_brow with hannet "Tell Hannet that Merrit was capped in Brow wax" when merritBrow(party) and not merritUnsaid(party) and hannetHasBee(hannet) once only {
     Says "Hannet turns the two bees over on their cord. 'Brow wax,' she says, and her mouth does something. 'Well. The Brow never sent for her, and it's capped her anyway. That's the Brow.' She is quiet. 'It's more than it did for the other forty.' She does not say whether she is glad.".
   }
   Rule fate_merrit_w within hume_wold when accounting() and merritWhite(party) and not merritUnsaid(party) and not spread(fate_merrit) says "By the door of the Gallowtree a woman stands in white wax with her hands folded, clear as milk, where the whole tree can see her. Nobody in the Brow has been told, and Hannet Coke knows, and says nothing, and keeps two bees on a cord." { Assert spread(fate_merrit). }

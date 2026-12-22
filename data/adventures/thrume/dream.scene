@@ -24,7 +24,7 @@ PERSON old_ones: the old ones, at feast_hall
 Role "the titans of Before, as Thrume remembers them". Species titan. Numbers 3. Peaceable.
 ---
 SCENE old-ones-talk with old_ones
-> [id old_ones_talk] [once] Speak to the old ones at the feast
+> [id old_ones_talk] [once only] Speak to the old ones at the feast
 *The nearest turns its great head toward you, slowly, as weather turns. 'Little one,' it says, and the cloud under you shakes. 'He was the youngest. He dreams us, now we are gone. When he stops dreaming, we stop.' It looks down the hall, past the youngest, to where a tower stands at the end of a bridge. 'Something is eating his sleep. Go and tell it no.'*
 ---
 SITUATION tower-dream at eye_tower
@@ -34,5 +34,5 @@ PERSON dream_abbess: "the Abbess, dreaming", at eye_tower
 Role "as she is in his dream: tall, grey, crowned with sleep". Species court_kin. Level 14. Peaceable.
 ---
 SCENE abbess-offer with dream_abbess
-> [id abbess_offer] [once] Speak to the Abbess at the bridge
+> [id abbess_offer] [once only] Speak to the Abbess at the bridge
 *She speaks aloud. In the dream, the Court can. Her voice is patient; it has never once been in a hurry. 'Go back,' she says. 'Sit by the heart and let him sleep, and I will give you a dream of your own, the best one, for ever. Your father alive. Your home not burned. Whatever you lost.' Her long hand opens toward the bridge. 'Or go down there, and meet what I serve, and be forgotten.' She steps aside. She does not need to stop you.*

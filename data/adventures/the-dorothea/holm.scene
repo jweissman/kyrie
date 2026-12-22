@@ -39,7 +39,7 @@ MARIT. People claim a lot, near the Wrack Road.
 MARIT. It would take a clean oil to light it. Not tallow; there's a reason this one went out. The Dorothea carries a white oil up from Skerrow, or used to.
 ---
 SCENE quint-holm with quint
-> [id quint_holm] [once] [if you are at holm_stump] Ask Odile Quint to read the device on the lamp-stand
+> [id quint_holm] [once only] [if you are at holm_stump] Ask Odile Quint to read the device on the lamp-stand
 *Quint kneels with her ell-rod across her knees and wipes the rust with a thumb.*
 ODILE. The same mark. As the Pharos keystone. As the Gull's paper. A fish, and a flame over it.
 *She is quiet for a moment.*

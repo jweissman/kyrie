@@ -22,7 +22,7 @@ EVENT cairn_gutters when cairnLit(party) and not dark()
 // ── Kerra's book: a contrast ────────────────────────────────────────────────────────────────────────────────────
 // The Lower Inn keeps a book for the Office. It is, by the evidence, the funniest document in the Uplands.
 SCENE kerra-book with kerra
-> [id kerra_book] [once] Ask Kerra Lowe to show you the Office's book
+> [id kerra_book] [once only] Ask Kerra Lowe to show you the Office's book
 *Kerra Lowe opens the book on the walnut bar with the air of a woman bringing out a sick relative. Forty years of travellers, in a clean round hand, and every one of them, without exception, a turnip merchant.*
 KERRA. The Office paid by the merchant, (beat) in 340, and nothing for anyone else, so.
 *A Veyra schoolmaster on his way to the Corbel in 361: turnips, northern. A man from the Lesser Instruments at Corran, who collects brass and keeps his own scales: turnips, Corran. An Arbitral sister who stayed three nights and was sick in the yard: turnips, devout.*

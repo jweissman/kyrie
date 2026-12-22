@@ -130,7 +130,7 @@ SCENE rememberer-keeps with rememberer
 > [id rememberer_truth] [once] [when saltReturned(rememberer)] Ask the Rememberer who is warm
 *She turns her face to you and takes her hand from the pillar for the first time. 'Sit, small ones. Your Margravine thinks she is mining a mountain. There is no mountain. Thrume is the last of the old ones, and he is asleep, and the hills are the shape he sleeps in. We keep him. Your miners have cut him to the blood, and he is beginning to dream.' Her hand finds the pillar beside her. 'When he dreams, things walk. You have one in our cellar.'*
 (learn thrume_known)
-> [id rememberer_song] [once] [if you know thrume_known] [when (dreamt(actor) or knows(actor, mouth_known))] Ask the Rememberer to teach you the song
+> [id rememberer_song] [once only] [if you know thrume_known] [when (dreamt(actor) or knows(actor, mouth_known))] Ask the Rememberer to teach you the song
 *She is silent while the fire settles twice. Then she leans close and breathes in, as if smelling your hair. 'You have been in his dream,' she says. 'I can smell the sky on you.' A pause. 'The song is not for small ones. But the small ones are going where we cannot.' She sings. It is long, and very low, and your teeth ache with it, and it is only names: the old ones, one by one, the hills that walked, and last of all Thrume's. When she stops, you find you can sing it back to her, every name. 'Do not lose it,' she says. 'Down there it is the one thing that cannot be eaten, while one of us remembers.'*
 (learn song_known)
 > [id rememberer_cage] [once] [if you know thrume_known] Ask the Rememberer about the thing in the cellar

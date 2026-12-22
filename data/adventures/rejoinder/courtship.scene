@@ -29,12 +29,12 @@ TOBE. Not to the sender, not to the cairn, not to the Warden, not to his mother.
 *He looks at the bell on the nail as at a child.*
 TOBE. Thirty years.
 (learn caller_silence)
-> [id tobe_cord_no] [once] [when not tobeFed(party)] Ask Tobe to show you his cord
+> [id tobe_cord_no] [once only] [when not tobeFed(party)] Ask Tobe to show you his cord
 TOBE (from under the hat, with the dignity of a sober Caller). The cord is not seen. It is our one rule. Thirty years I've held to it.
 *He licks dry lips.*
 TOBE. Sober, I hold to it till dinner.
 (learn tobe_beer)
-> [id tobe_cord] [once] [unless you know cord_seen] [when tobeFed(party)] Ask Tobe to show you his cord
+> [id tobe_cord] [once only] [unless you know cord_seen] [when tobeFed(party)] Ask Tobe to show you his cord
 TOBE (CONT'D). Nobody sees it. It is a rule.
 *He studies the beer.*
 TOBE. But a rule is only what we do for nothing.
@@ -110,7 +110,7 @@ DACEY. To hear it back. And not to.
 *He looks at his hands.*
 DACEY. It's not mine to say what I shouted. It's forestalling. I'll say I wrote it out beforehand. Four days. I'll say I meant it, every word, to the ploughshare.
 (learn dacey_meant)
-> [id dacey_say] [once] [if you know dacey_meant] Ask Dacey to say it to her face
+> [id dacey_say] [once only] [if you know dacey_meant] Ask Dacey to say it to her face
 *He goes the colour of the horse's blanket.*
 DACEY (CONT'D). That is not what it is for. It is for sending. If I said it, she would be looking at me.
 *He gives the plough a look, as if it might help.*

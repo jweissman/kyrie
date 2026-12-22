@@ -101,7 +101,7 @@ PERSON dreamers: the dreamers, at smoke_room
 Role "sleepers on the pallets". Ancestry human. Numbers 4. Peaceable.
 ---
 SCENE dreamers-dream with dreamers
-> [id dreamers_dream] [once] Listen to what the sleepers are saying
+> [id dreamers_dream] [once only] Listen to what the sleepers are saying
 *You lean close. They are all saying it, the girl in the good dress and the old man and the miners, in the same breath: 'The sky is so close. The floor is beating. The sky is so close. The floor is beating.' One of the miners opens his eyes, looks at you without seeing you, and says, quite clearly, 'He is turning over,' and sleeps again.*
 (learn dream_shared)
 ---
@@ -117,7 +117,7 @@ Role "something grey and soft-faced, standing where her shadow should be". Ances
 Seen when dreamt(viewer).
 ---
 SCENE watcher-speaks with watcher
-> [id watcher_speaks] [once] Look the grey thing in its soft face
+> [id watcher_speaks] [once only] Look the grey thing in its soft face
 *It has no mouth. It speaks anyway, inside your head, in a voice as warm as a bed: 'You slept so well. Come down and sleep with us. It is so quiet in Hush.' Mother Quietly, in front of it, smiles a little wider, as if she had said it.*
 (learn hush_named)
 > [id watcher_hush] [once] [if you know hush_named] Ask the grey thing what Hush is

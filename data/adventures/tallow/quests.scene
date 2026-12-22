@@ -4,7 +4,7 @@ title: Tallow Deep
 ---
 // Lowen asks the one question: why go up.
 SCENE hester-why with hester
-> [id hester_why] [once] Say why you are going up the hill
+> [id hester_why] [once only] Say why you are going up the hill
 *Lowen Pook looks at you across the bar for a time.*
 LOWEN. Everyone says they are going up for something. Coin, mostly. I should like to know what you are going up for. It is the only thing I am any good at, telling which of them will come down.
 ---
@@ -34,7 +34,7 @@ SITUATION drowned-man at settling
 [unless sibExposed] *A pair of good boots stands out of the silt-bank at the weir's foot, toes up, with a Customs button on the left.*
 ---
 SCENE sib-letter with sib
-> [id sib_letter] [once] [if you hold excise_letter] [if you know sib_informer_known] [when not sibExposed(party) and not sibKept(party) and not sibBurned(party)] Show Sib the letter from the drowned man
+> [id sib_letter] [once only] [if you hold excise_letter] [if you know sib_informer_known] [when not sibExposed(party) and not sibKept(party) and not sibBurned(party)] Show Sib the letter from the drowned man
 *Sib reads it as if it were in a tongue she had once had.*
 SIB. He was meant to meet me at the weir. He was twenty-two. He said he'd bring a writ.
 *She gives it back with a steady hand.*
@@ -52,7 +52,7 @@ SITUATION sib-joss-fallout at tally_room
 ---
 // Usk, who will come if he is promised something.
 SCENE osk-offer with osk
-> [id osk_offer] [once] [if you know cap_known] [unless oskPromised] Ask Usk to come and look at the Cap
+> [id osk_offer] [once only] [if you know cap_known] [unless oskPromised] Ask Usk to come and look at the Cap
 *Usk sets down the trowel he is not using.*
 USK. The Cap. Aenean?
 *You say it is, and something under it is not. He looks at the shelf above the counter for some time.*
@@ -65,7 +65,7 @@ SCENE nib-cat with nib
 NIB. Biscuit went in. Three weeks, on a Tuesday. She does, she likes the bats. Treve went up the stair after her.
 *He looks up.*
 NIB. If you see her, you tell her I said come home. Don't tell Cador I asked.
-> [id nib_collar] [once] [if you hold bell] [unless nibTold] Give Nib the cat's collar
+> [id nib_collar] [once only] [if you hold bell] [unless nibTold] Give Nib the cat's collar
 *He takes it. The bell is stopped with a bit of web. He picks the web out with a fingernail, careful, and it gives a small dull note.*
 NIB (he says) (not looking at you). Was it quick?
 ---

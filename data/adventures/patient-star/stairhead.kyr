@@ -182,7 +182,7 @@ Module season "The Patient Star" {
   Topic remembrancer_help with remembrancer "Ask the Remembrancer to help keep Imbar" when true once {
     Says "'It is yours to keep,' says the Remembrancer, courteously and at length. 'The planes were parted so that each could keep itself. We tend what is kept. We do not fight for it.' It inclines its head toward the jewel. 'A living hand on Ithmar walks the Keeping. Whoever touches the hand goes with it.'".
   }
-  Topic remembrancer_quarry with remembrancer "Ask the Remembrancer what the Tally shows" when true once {
+  Topic remembrancer_quarry with remembrancer "Ask the Remembrancer what the Tally shows" when true once only {
     Says "'How much of the Keeping has been cut away,' says the Remembrancer. 'Since your year 371, thirty-one hollows, most of them in your last years. Each is a season nobody can remember, and claims that rested on it are loose.'".
     On discuss { Assert knows(actor, quarrying). }
   }

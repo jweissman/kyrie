@@ -85,7 +85,7 @@ Module skeel "Fair Weather" {
   Kind mailbag_kind "the Constancy's mailbag" is gear worth 0 weighing 4
     described "A canvas bag with a brass lock, sodden and salt-white, stencilled FERRAR'S PACKET: MAILS. Inside, letters going north and south, some swollen to pulp and some still legible.".
   Item mailbag "the Constancy's mailbag" is mailbag_kind at wreck_house owned by hender.
-  Topic ask_mailbag with hender "Ask Hender Brask for the Constancy's mailbag, for the families of the drowned" when true once {
+  Topic ask_mailbag with hender "Ask Hender Brask for the Constancy's mailbag, for the families of the drowned" when true once only {
     Says "He looks at the bag on its hook. 'The mails are not wreck,' he says, almost to himself. 'The charter does not reach to letters. They are nobody's.' He gets up and takes it down and holds it a moment. 'I read them, you know. Everybody's letters, all my life, for those who can't. I have not opened this one.' He holds it out. 'Take it. Do what is right with them. I find I cannot.'".
     On discuss { Assert lends(hender, mailbag, actor). Give mailbag to actor. Assert mailbagGiven(hender). }
   }

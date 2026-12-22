@@ -1806,6 +1806,12 @@ A conclusion worth the pleasure of drawing is an act (`Inference … from … sa
 
 Source: the owner's playtest of 25 November (OR-424); the builder, under asks/2026-12-28-best-judgment.md. Capability: I-play/talk-focus.feature. Rows: OR-424.
 
+### DR-363 · The world made a substrate, one operation and one generator at a time · 2026-12-28 · active
+
+The review's order is taken for OR-10482: the planner sound, the world of a narrow definition, a delta that may introduce an entity, then one real chain grown by the planner, then something made in play that lasts; the package question only once two consumers stand on the definition. "Adapt, do not extract" (DR-358) holds of the package and is no reason to leave the world tied to a whole module. The trade: OR-10483's ruling that no act alone makes an entity is reopened, for the steps that ask for one, and each step shares the lead's time with the start, the fights and the first hour's friction rather than displacing them.
+
+Source: asks/2026-12-28-world-substrate.md. Capability: VI-platform/layers.feature. Rows: OR-10482, OR-10485, OR-10483.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

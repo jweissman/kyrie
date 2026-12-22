@@ -41,7 +41,7 @@ Module circus "Wapshott's Peregrine Circus" {
 
   // The Sylph's Ascension: a wire from the gatehouse tower across the Long Court, at the Revels.
   Relation ascensionRigged(concern). Relation triedRig(group).
-  Topic zeph_tower with zephyrine "Tell Zéphyrine about the gatehouse tower at the King's Rest" when letterCome(wapshotts) and knows(actor, ascension_known) once {
+  Topic zeph_tower with zephyrine "Tell Zéphyrine about the gatehouse tower at the King's Rest" when letterCome(wapshotts) and knows(actor, ascension_known) once only {
     Says "The Sylph goes very still. 'How high?' You tell her. 'And the court below. Half a furlong of court, and the Household of the Progress looking up.' She stands, and her accent is gone entirely; she is Susan Pruett of {town_c}, and she wants something so much she is shaking. 'The Ascension. From a tower. My mother underneath.' She takes your hands. 'Lusk will have to anchor it. And somebody will have to go up that tower with the end of the rope. I can't carry the rope; I have to carry myself.'".
     On discuss { Assert knows(actor, ascension_plan). }
   }

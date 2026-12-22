@@ -28,7 +28,7 @@ Role "Dame Orsa's boy, who sorts the herbs". Ancestry human. Pronouns he. Manner
 JORY. Salve. Can I help? We have a very little of everything.
 ---
 SCENE marra-found with marra
-> [id marra_found] [once] [when travelsWith(marra, party) and been(party, apothecary)] Show Marra the boy who sorts Dame Orsa's herbs
+> [id marra_found] [once only] [when travelsWith(marra, party) and been(party, apothecary)] Show Marra the boy who sorts Dame Orsa's herbs
 *She does not go to him. She stands in the doorway of the herb-shop with her crook in her fist and says the name of a Ferrar goat. He turns. The pestle goes down on the counter. 'Marra?' he says. She crosses the room in two strides and hits him, hard, on the arm. 'Nine years,' she says. 'Nine years, you daft heap.' After a while he says: 'Do I come home?' She says: 'You tell me.' And then, to you, over his shoulder, quietly: 'Do I stay?'*
 ---
 SCENE fenn-nerve with fenn_hallam
@@ -50,7 +50,7 @@ SCENE fenn-note with fenn_hallam
 FENN (he says) (in a small voice). I could put my name to this. No one has seen it for eleven hundred years. It's a better idea than any I've had. It would be called Thorley's Crossing.
 *He looks up.*
 FENN. What would you do?
-> [id fenn_survey] [once] [when travelsWith(fenn_hallam, party) and been(party, archive) and (fennCredit(party) or fennTook(party)) and not fennPushed(party)] Tell Fenn the Archivist will print the survey, and ask whose name goes on it
+> [id fenn_survey] [once only] [when travelsWith(fenn_hallam, party) and been(party, archive) and (fennCredit(party) or fennTook(party)) and not fennPushed(party)] Tell Fenn the Archivist will print the survey, and ask whose name goes on it
 *Ostrander, who has been listening, puts down his pen.*
 TIBERIN. My press prints the Annals of a people who do not know they are in a story. I can print Thorley. I can print the Engineers. I cannot print a lie, because the Annals would remember it for eleven hundred years. Choose.
 *Fenn looks at the schola's pupils, who are tracing his map on the wall with chalk, and at Livia Veldt, who has drawn the Viaduct's fifth arch better than he did.*

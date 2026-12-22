@@ -73,7 +73,7 @@ EVENT settler_named when namedStrays(keld) and settling(saska_hearth)
 ---
 // After Teshen has gone, and what the settled chair says to a house that cannot forget anyone.
 SCENE saska-teshen-gone with saska
-> [id saska_teshen_gone] [once] [when travelsWith(teshen, actor)] Tell Mother Saska that Teshen is travelling with you
+> [id saska_teshen_gone] [once only] [when travelsWith(teshen, actor)] Tell Mother Saska that Teshen is travelling with you
 *'I know,' says Mother Saska. 'The dogs told me; they had gone to the gate before she said a word.' The chair-arms creak. 'I gave her the book. It has nothing in it. She will fill it, and write down every face, and bring it back, and I shall read it by this fire and it will not be a stranger's.' She turns her head toward the empty hearthstone. 'You are to keep her from being forgotten, you know. No. The other thing. You are to let her.'*
 ---
 SCENE bede-apprentice with bede

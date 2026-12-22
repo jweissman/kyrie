@@ -35,7 +35,7 @@ MUCKLE (quickly). Eighty crowns. Which I could not afford, and which I have paid
 *He looks at the sky.*
 HANNIBAL. I feel I should be more confident in a man who says the pressure is propitious.
 (learn third_dusk)
-> [id muckle_fires] [once] [if you know smoke_known] Tell the Reeve about the fires on the east ridge
+> [id muckle_fires] [once only] [if you know smoke_known] Tell the Reeve about the fires on the east ridge
 HANNIBAL (says Muckle at once). The pans. Skewes.
 *He rubs his face.*
 HANNIBAL. She has done the sum, you see. She is not a wicked woman. If it rains, forty tons of salt go to brine, and nineteen families with it, and I cannot say she is wrong. I cannot say she is right either.
@@ -162,7 +162,7 @@ DORCAS. I have been late three years running, and it was not the road. If I walk
 (learn widow_old)
 ---
 SCENE nettle-whistle with nettle
-> [id nettle_whistle] [once] Ask Nettle to whistle the drove-call
+> [id nettle_whistle] [once only] Ask Nettle to whistle the drove-call
 *Nettle sits up and puts the whistle to her lip. Three notes, rising, clear as water; and then she stops, with her head on one side, like a girl at a door she cannot open.*
 NETTLE. That's the Calling. It makes her look up. Grandad taught me. There's more, Gran has some. But it's no good till somebody's got all of it.
 (learn nettle_calling)

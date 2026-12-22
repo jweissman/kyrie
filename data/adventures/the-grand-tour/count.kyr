@@ -49,7 +49,7 @@ Module sennet "The Grand Tour" {
     On success { Assert tourSpymasterGone(actor). Retract at(tour_spymaster, pumphrey_office). Retract at(tour_couriers, pumphrey_office). Assert befell(spymaster_served). Increase quantity(actor, gold) by 8. }
     Result "The spymaster pays eight marks from the Ash's purse. The couriers take every letter from the office.".
   }
-  Topic tour_ri_oath with pumphrey "Tell Pumphrey your company is sworn to the Rì" when befell(company_sworn_ri) and not knows(actor, tour_ri_word) once {
+  Topic tour_ri_oath with pumphrey "Tell Pumphrey your company is sworn to the Rì" when befell(company_sworn_ri) and not knows(actor, tour_ri_word) once only {
     Says "Pumphrey crosses a berth off his board. 'No fee for the Rì's ship,' he says. 'Sennet has enough cargo.'".
     On discuss { Assert knows(actor, tour_ri_word). }
   }
@@ -59,7 +59,7 @@ Module sennet "The Grand Tour" {
     On success { Assert tourRiAid(actor). Increase quantity(actor, gold) by 2. }
     Result "Pumphrey gives you two marks from the berth fee. He clears the quay.".
   }
-  Topic tour_ash_oath with pumphrey "Tell Pumphrey your company is sworn to the Ash" when befell(company_sworn_ash) and not knows(actor, tour_ash_word) once {
+  Topic tour_ash_oath with pumphrey "Tell Pumphrey your company is sworn to the Ash" when befell(company_sworn_ash) and not knows(actor, tour_ash_word) once only {
     Says "Pumphrey closes the harbour ledger. 'No berth under that board,' he says. 'Take your ship elsewhere.'".
     On discuss { Assert knows(actor, tour_ash_word). }
   }

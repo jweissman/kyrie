@@ -345,7 +345,7 @@ Module lab "The undercroft at Lowmouth" {
   Discovery low_u_crypt_token "By the coffins, a brass token stamped with the inn's sign: a lodger's, for the back stair." {
     Found by searching low_u_crypt "In the dust by the pushed coffins, a small brass token.".
   }
-  Topic low_u_crypt_token_asked with low_innkeeper "Show {low_innkeeper} the brass token from the crypt" when knows(actor, low_u_crypt_token) and not knows(actor, low_u_dead_lodger) once {
+  Topic low_u_crypt_token_asked with low_innkeeper "Show {low_innkeeper} the brass token from the crypt" when knows(actor, low_u_crypt_token) and not knows(actor, low_u_dead_lodger) once only {
     Says "{low_innkeeper} turns the token over. 'My back-stair token. The man in the back room has it: a fortnight here, paying in old money, out after dark and in before light with grave-dirt on his boots.'".
     On discuss { Assert knows(actor, low_u_dead_lodger). }
   }

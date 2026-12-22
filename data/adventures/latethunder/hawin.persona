@@ -28,10 +28,10 @@ HAWIN (CONT'D). Great Tuesday. Cast for a flood, rung for a funeral, hung for go
 *He lays his palm on the wall.*
 HAWIN. She doesn't stop a sound, mind. She takes it in. A struck bell is a sound asked indoors. If a thunder came to her, she would hold it.
 (learn bell_takes)
-> [once] [if you know bell_takes] [unless you know laugh_known] [when not hawinWilling(party)] Ask Hawin to ring Great Tuesday when the thunder comes
+> [once only] [if you know bell_takes] [unless you know laugh_known] [when not hawinWilling(party)] Ask Hawin to ring Great Tuesday when the thunder comes
 HAWIN. I ring no bell at a thing I've not seen the face of. Go and put your ear to it. Then tell me what it is.
 (learn hawin_asks)
-> [once] [if you know bell_takes] [if you know laugh_known] [when not hawinWilling(party)] Ask Hawin to ring Great Tuesday when the thunder comes
+> [once only] [if you know bell_takes] [if you know laugh_known] [when not hawinWilling(party)] Ask Hawin to ring Great Tuesday when the thunder comes
 HAWIN (CONT'D). A girl.
 *He watches your mouth a second time.*
 HAWIN. Then I'll take the sack off her myself. I shall have to be quick. The bell that takes a thing knocks the ringer down.
