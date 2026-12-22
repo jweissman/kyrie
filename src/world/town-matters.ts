@@ -1,5 +1,6 @@
 import type { Settlement } from './region-writer';
 import { ModuleSource } from './kyr-values';
+import type { Asked } from './region-news';
 
 // What is the matter here: the broad question a stranger can put to whoever keeps a town's travellers, its merchant
 // and its priest (the owner, OR-423: "the player knows too much";
@@ -12,15 +13,15 @@ export class TownMatters {
   static readonly q = JSON.stringify;
   // The first town's have the undertown and its lodgers to speak of; every other's, what there is of a place of its
   // kind (own: RegionNews.own).
-  static lines(s: Settlement, own?: { innkeeper: string; merchant: string }): string[] {
+  static lines(s: Settlement, own?: Record<Asked, string>): string[] {
     const town = s.name, keeper = `${s.id}_innkeeper`, merchant = `${s.id}_merchant`, priest = `${s.id}_priest`;
     return [
       ...TownMatters.topic(keeper, `Ask {${keeper}} what the matter is in ${town}`, own ? this.said(own.innkeeper, keeper)
         : `'Who owes the house, who lodges upstairs, and what is under the town that nobody goes near,' says {${keeper}}. 'Ask me.'`),
       ...TownMatters.topic(merchant, `Ask {${merchant}} what the matter is in ${town}`, own ? this.said(own.merchant, merchant)
         : `'Trade is poor,' says {${merchant}}. 'Folk talk of the old places out in the country, and of trouble under the town.'`),
-      ...TownMatters.topic(priest, `Ask {${priest}} what the matter is in ${town}`, `'The dead do not all lie quiet here,' `
-        + `says {${priest}}, 'and the living bring me their quarrels.'`)];
+      ...TownMatters.topic(priest, `Ask {${priest}} what the matter is in ${town}`, own ? this.said(own.priest, priest)
+        : `'The dead do not all lie quiet here,' says {${priest}}, 'and the living bring me their quarrels.'`)];
   }
   // A piece of news said by somebody: its first sentence, who says it, and the rest.
   private static said(news: string, who: string): string {

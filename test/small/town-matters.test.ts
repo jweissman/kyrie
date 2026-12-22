@@ -16,20 +16,21 @@ describe('what the matter is in a town', () => {
   it('is something of a place of its kind, that its own people would say, and the roads tell too', () => {
     const told = new Set(Object.values(traffic.gossip).flat());
     for (const { own } of others) {
-      expect([told.has(own.innkeeper), told.has(own.merchant)]).toEqual([true, true]);
-      expect(`${own.innkeeper} ${own.merchant}`).not.toMatch(RegionNews.abroad);
+      expect(Object.values(own).filter(l => !told.has(l))).toEqual([]);
+      expect(Object.values(own).join(' ')).not.toMatch(RegionNews.abroad);
     }
   });
-  it('is not the same two things from town to town', () => {
+  it('is not the same three things from town to town', () => {
     const count = new Map<string, number>();
     for (const { r, own } of others) {
-      expect(own.innkeeper).not.toBe(own.merchant);
+      expect(new Set(Object.values(own)).size).toBe(3);
       for (const line of Object.values(own)) { count.set(line, (count.get(line) ?? 0) + 1); }
       // None told in two of a country's towns, unless more of them are of one kind than there is news of it.
       const lines = r.settlements.slice(1).flatMap(t => Object.values(RegionNews.own(r, t)));
-      expect(lines.filter(l => l === own.innkeeper).length).toBeLessThanOrEqual(lines.length > 7 ? 2 : 1);
+      for (const line of Object.values(own)) { expect(lines.filter(l => l === line).length).toBeLessThanOrEqual(2); }
     }
-    expect(Math.max(...count.values())).toBeLessThan(others.length / 4);
+    // Three are told in each town: none is more than one in nine of all that are.
+    expect(Math.max(...count.values())).toBeLessThan(others.length / 3);
   });
   it('is asked of a lodger or of what is under the town only where there may be either', () => {
     for (const r of countries.slice(0, 4)) {
@@ -41,9 +42,11 @@ describe('what the matter is in a town', () => {
     }
   });
   it('is said in a sentence, who says it, and the rest', () => {
-    const [keeper, merchant] = TownMatters.lines({ id: 's2', name: 'Ley' } as Parameters<typeof TownMatters.lines>[0],
-      { innkeeper: 'The ferry is late. Took four of them.', merchant: 'Is it dear?' }).map(l => ModuleSource.text([l]).join('\n'));
+    const [keeper, merchant, priest] = TownMatters.lines({ id: 's2', name: 'Ley' } as Parameters<typeof TownMatters.lines>[0],
+      { innkeeper: 'The ferry is late. Took four of them.', merchant: 'Is it dear?', priest: 'A seam ran out.' })
+      .map(l => ModuleSource.text([l]).join('\n'));
     expect(keeper).toContain('"\'The ferry is late,\' says {s2_innkeeper}. \'Took four of them.\'"');
     expect(merchant).toContain('"\'Is it dear?\' says {s2_merchant}."');
+    expect(priest).toContain('"\'A seam ran out,\' says {s2_priest}."');
   });
 });

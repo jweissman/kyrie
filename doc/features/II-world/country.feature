@@ -501,7 +501,7 @@ Feature: Countries and regions
   Scenario: What the matter is in a town is something of a place of its kind (CO-03)
     Spec: test/small/town-matters.test.ts
     In: what the matter is in a town
-    Test: is not the same two things from town to town
+    Test: is not the same three things from town to town
 
   Scenario: A mistake in any of the land's chains is refused at its line, and the lint says it there (OR-10482, OR-8707)
     Spec: test/small/element-template.test.ts

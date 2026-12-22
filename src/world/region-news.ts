@@ -9,6 +9,8 @@ import tables from '../../data/generation/scenes/traffic.json';
 // The news of a place, as those who go about the country tell it: how life goes there, and the gossip of a place of
 // its kind. A traveller on the road tells it of where they came from; someone whose work takes them round the roads
 // (a tinker crying "news for nothing") tells it of a neighbouring place.
+// Whom a stranger asks what the matter is.
+export type Asked = 'innkeeper' | 'merchant' | 'priest';
 export class RegionNews {
   // The gossip is the teller's own, drawn for them, and while a country is written (see writing), none that anyone in
   // it has told already, of that place or another of its kind, while there are others: two travellers come from one
@@ -27,17 +29,18 @@ export class RegionNews {
     told?.set(key, gossip);
     return { from: s.name, life: SettlementScenes.life(region, i) ?? '', gossip };
   }
-  // What is the matter in a place, as its own keeper and its merchant say it: what the roads tell of a place of its
+  // What is the matter in a place, as its keeper, its merchant and its priest say it: what the roads tell of one of its
   // kind, each a different piece of it, and none told in two places of a kind while there are others (CO-03: every town
-  // but the first had said the same two things, of a lodger and a cellar it had not). Not what only a stranger to the
+  // but the first had said the same three things, of a lodger and a cellar it had not). Not what only a stranger to the
   // place would say of it.
   static readonly abroad = /up there|newcomers|\btheirs\b|^Their|^They bake/;
-  static own(region: Region, s: Settlement): Record<'innkeeper' | 'merchant', string> {
+  static own(region: Region, s: Settlement): Record<Asked, string> {
     const { kind, lines } = this.home(region, s);
     const alike = region.settlements.filter(t => this.home(region, t).kind === kind);
     const dealt = Draw.deal(`${RegionKey.of(region)}:matters:${kind}`, lines,
-      alike.flatMap(t => [`${t.id}_innkeeper`, `${t.id}_merchant`]));
-    return { innkeeper: dealt.get(`${s.id}_innkeeper`)!, merchant: dealt.get(`${s.id}_merchant`)! };
+      alike.flatMap(t => [`${t.id}_innkeeper`, `${t.id}_merchant`, `${t.id}_priest`]));
+    return { innkeeper: dealt.get(`${s.id}_innkeeper`)!, merchant: dealt.get(`${s.id}_merchant`)!,
+      priest: dealt.get(`${s.id}_priest`)! };
   }
   // What the roads tell of a place's kind that its own people would say too; a kind with none of its own as a farm.
   private static home(region: Region, s: Settlement): { kind: string; lines: string[] } {
