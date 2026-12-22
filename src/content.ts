@@ -5,6 +5,7 @@ import { Callings } from './ports/callings';
 import { Costs } from './costs';
 import { buildSetting, Generator, Template } from 'deem';
 import type { DeemValue } from 'deem';
+import { AbilityIndex } from './rules/ability-index';
 import { Expressions } from './rules/expressions';
 import { Effects } from './effects';
 import type { ArenaAbility, VocabularyContext } from 'kyr-lang';
@@ -94,15 +95,8 @@ export class Content {
   // One of them by id, the first of it, as find would give it: indexed once (a fight's tactics had searched the four
   // hundred for every command they weighed).
   static ability(id: string): ArenaAbility | undefined {
-    const all = Content.abilities;
-    if (Content.index?.of !== all || Content.index.length !== all.length) {
-      const byId = new Map<string, ArenaAbility>();
-      for (const a of all) { if (!byId.has(a.id)) { byId.set(a.id, a); } }
-      Content.index = { of: all, length: all.length, byId };
-    }
-    return Content.index.byId.get(id);
+    return AbilityIndex.find(Content.abilities, id);
   }
-  private static index?: { of: ArenaAbility[]; length: number; byId: Map<string, ArenaAbility> };
   // The generation setting the installation gives (its tables and templates), built again only when its tables differ
   // from the last built's.
   private static built?: { of: object; setting: Setting };

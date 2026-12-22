@@ -1,4 +1,4 @@
-import type { ArenaAbility, Target } from 'kyr-lang';
+import type { ArenaAbility } from 'kyr-lang';
 import type { ItemCatalog } from './item-catalog';
 import type { Command, Fighter } from './model';
 import type { BattleAbilities } from './battle-abilities';
@@ -8,7 +8,7 @@ import { Fighting } from './rules/fighting';
 import { HitDicePool } from './rules/hit-dice-pool';
 import { Positions } from './rules/positions';
 import { Spellcasting } from './rules/spellcasting';
-import { Targeting } from './rules/targeting';
+import { Targeting, type Reached } from './rules/targeting';
 
 // A fight as it stands, to read what anyone in it could do: who stands in it, how many have left it, whether it is a
 // bout, and the kinds of thing it is fought with.
@@ -47,17 +47,16 @@ export class FightOptions {
   commands(actor: Fighter, at: Standing): Command[] {
     const taunters = actor.statuses.filter(s => Effects.status(s.id).forceTarget && s.by)
       .map(s => s.by!).filter(id => at.fighters.some(f => f.id === id && f.hp > 0));
-    const reached = new Map<Target, Fighter[]>();
+    const reached: Reached = new Map();
     const commands = this.usable(actor, at).flatMap(ability => FightOptions.aimed(ability, actor, at.fighters, reached)
       .map(target => ({ actor: actor.id, ability: ability.id, target: target.id })));
-    const forced = commands.filter(c => taunters.includes(c.target));
+    const forced = taunters.length ? commands.filter(c => taunters.includes(c.target)) : [];
     // One who can do nothing it would (charmed by the only foe there is, and set to charge at it) lets its turn go.
     return forced.length ? forced : commands.length ? commands : [{ actor: actor.id, ability: 'wait', target: actor.id }];
   }
   // Where an ability can be aimed. reached: whom each kind of target comes to for this actor as the fight stands,
   // worked out once for all it could do (none, for one ability alone).
-  private static aimed(ability: ArenaAbility, actor: Fighter, fighters: Fighter[], reached?: Map<Target, Fighter[]>):
-    Fighter[] {
+  private static aimed(ability: ArenaAbility, actor: Fighter, fighters: Fighter[], reached?: Reached): Fighter[] {
     const selected = ability.effects.filter(effect => Targeting.selected(effect.target));
     // Whom each effect reaches, of the kind it needs (see Targeting.reach).
     const reach = Targeting.reach(ability.effects, actor, fighters, reached);

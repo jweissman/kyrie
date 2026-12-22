@@ -1,4 +1,4 @@
-import { parseAbility, type Amount, type Area, type ArenaAbility } from 'kyr-lang';
+import { Caches, parseAbility, type Amount, type Area, type ArenaAbility } from 'kyr-lang';
 import { Canon, type Family } from './canon';
 import { ItemOverlays } from './item-overlays';
 import { FantasyVerbs } from './fantasy-verbs';
@@ -50,10 +50,18 @@ export class CanonRuntime {
   static hitDice({ raceId, level }: { raceId: string; level: number }): number {
     const hd = Canon.isBody(raceId) ? Canon.creature(raceId).statistics?.hitDice : undefined;
     if (!hd) { return level; }
-    const count = Amounts.dice(hd).reduce((n, d) => n + d.count, 0);
-    const divisor = Number(/\/\s*(\d+)\s*$/.exec(hd)?.[1] ?? 1);
-    return count ? count / divisor : level;
+    let dice = this.blocks.get(hd);
+    if (dice === undefined) {
+      const count = Amounts.dice(hd).reduce((n, d) => n + d.count, 0);
+      this.blocks.set(hd, dice = count / Number(/\/\s*(\d+)\s*$/.exec(hd)?.[1] ?? 1));
+    }
+    return dice || level;
   }
+  // What a stat block's Hit Dice come to, by how it writes them: read for every amount a creature of one throws, and
+  // parsed again each time (OR-10492).
+  private static readonly blocks = Caches.make<string, number>({ name: 'stat blocks\' Hit Dice', layer: 'setting',
+    scope: 'process', weigh: CanonRuntime.weighed, most: 500 });
+  private static weighed(key: string): number { return Caches.text(key) + 8; }
   static ability(id: string, a: Ability): ArenaAbility {
     const common = { cost: a.cost ?? 0, cooldown: this.recharge(id, a), ...a.spell ? { spell: a.spell } : {},
       ...a.level !== undefined ? { level: a.level } : {}, ...a.requires ? { requires: a.requires } : {},

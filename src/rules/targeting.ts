@@ -5,6 +5,8 @@ import { FighterBody } from './fighter-body';
 import { ActorValues } from './actor-values';
 import { Conditions } from '../ports/conditions';
 
+// Whom each kind of target comes to for one actor as the fight stands, and their ids.
+export type Reached = Map<Target, { all: Fighter[]; ids: ReadonlySet<string> }>;
 export class Targeting {
   // A creature whose allegiance has changed (Orsino's charm) sees its own side as the enemy and the other as friends;
   // to everyone else it is still on the side it began on.
@@ -13,11 +15,12 @@ export class Targeting {
     // What the act names and the place (it, here) are no one in a fight: an ability aimed only so is not offered there.
     if (target === 'it' || target === 'here') { return []; }
     const enemy = target === 'enemy' || target === 'enemies' || target === 'random enemy' || target === 'random enemies';
+    // Itself is itself, whatever it is under: looked for first, and no one else's conditions read.
+    if (target === 'self') { return fighters.filter(f => f.id === actor.id && f.hp !== 0); }
     return fighters.filter(f => {
       const friend = (f.team === actor.team) !== turned;
       if (target === 'dead ally') { return f.hp === 0 && friend; }
       if (f.hp === 0) { return false; }
-      if (target === 'self') { return f.id === actor.id; }
       // One out of reach (Orsino's untargetable: invulnerable, mazed, time-walking) is aimed at by no one but itself.
       // Orsino lets whoever aims at it save to reach it after all; Kyr's is beyond reach while it lasts.
       if (f.id !== actor.id && Effecting.given.modifiers(f).untargetable) { return false; }
@@ -37,12 +40,16 @@ export class Targeting {
   // forecast's trials spent (OR-114). known: whom each kind of target comes to for this actor as the fight stands,
   // for one who asks of ability after ability (FightOptions), so that each is worked out once for them all.
   static reach(effects: ArenaAbility['effects'], actor: Fighter, fighters: Fighter[],
-    known = new Map<Target, Fighter[]>()): Map<ArenaAbility['effects'][number], Set<string>> | undefined {
-    const kind = effects.every(effect => effect.targetTrait), reach = new Map<ArenaAbility['effects'][number], Set<string>>();
+    known: Reached = new Map()): Map<ArenaAbility['effects'][number], ReadonlySet<string>> | undefined {
+    const kind = effects.every(effect => effect.targetTrait), reach = new Map<ArenaAbility['effects'][number], ReadonlySet<string>>();
     for (const effect of effects) {
       let whom = known.get(effect.target);
-      if (!whom) { whom = Targeting.candidates(effect.target, actor, fighters); known.set(effect.target, whom); }
-      const ids = new Set((kind ? whom.filter(f => Targeting.bears(f, effect.targetTrait!)) : whom).map(f => f.id));
+      if (!whom) {
+        const all = Targeting.candidates(effect.target, actor, fighters);
+        known.set(effect.target, whom = { all, ids: new Set(all.map(f => f.id)) });
+      }
+      const ids = !kind ? whom.ids
+        : new Set(whom.all.filter(f => Targeting.bears(f, effect.targetTrait!)).map(f => f.id));
       if (!ids.size) { return undefined; }
       reach.set(effect, ids);
     }
@@ -74,5 +81,6 @@ export class Targeting {
     if (effect.targetWithoutStatus !== undefined && (typeof effect.targetWithoutStatus !== 'string'
       || !Conditions.of(effect.targetWithoutStatus))) { throw new Error('Unknown excluded target status'); }
   }
-  static selected(target: Target): boolean { return ['enemy', 'ally', 'dead ally', 'creature'].includes(target); }
+  private static readonly chosen: ReadonlySet<Target> = new Set(['enemy', 'ally', 'dead ally', 'creature']);
+  static selected(target: Target): boolean { return this.chosen.has(target); }
 }

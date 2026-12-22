@@ -201,7 +201,7 @@ export class AbilityUse {
     const { expressions, context } = options, actor = context.actor;
     if (target.hp === 0 && effect.kind !== 'revive') { return false; }
     if (actor && !context.hooking && target.team !== actor.team) {
-      Reactions.provoke(actor, Reactions.keys(options.ability, effect), context);
+      Reactions.provoke(actor, () => Reactions.keys(options.ability, effect), context);
       if (actor.hp === 0) { return false; }
     }
     if (effect.kind === 'attack') { return AbilityUse.attack(actor!, target, context, effect) && 'full'; }

@@ -7,8 +7,8 @@ import { ItemCatalog } from './item-catalog';
 import type { BattleState, CombatEvent, Command, Fighter } from './model';
 import { FightTurn } from './fight-turn';
 import { Quarry } from './quarry';
-import { Expressions } from './rules/expressions';
-import type { Amount, ArenaAbility } from 'kyr-lang';
+import { Reckoned } from './reckoned';
+import type { ArenaAbility } from 'kyr-lang';
 import { Positions } from './rules/positions';
 import { Targeting } from './rules/targeting';
 
@@ -34,49 +34,32 @@ export class Tactics {
   // than a foe for it; one it could fell, at the worst its dice can do, rules it out: a cleric had let a burst of
   // radiance loose in the press at three glass men and burned the warrior beside them to death. But a burst that
   // holds three glass men still while it scorches two hale warriors is a trade a company makes.
-  private static friendly(ability: ArenaAbility, actor: Fighter, ours: Fighter[]): number {
+  private static friendly(ability: ArenaAbility, known: Reckoned, ours: Fighter[]): number {
     if (!ours.length) { return 0; }
-    const worst = Tactics.worst(ability, actor);
+    const worst = Tactics.worst(ability, known.actor, known);
     return ours.reduce((n, f) => n - (f.hp <= worst ? 100 : 15), 0);
   }
-  private static maximumRoll(count: number, sides: number): number { return count * sides; }
-  private static averageRoll(count: number, sides: number): number { return count * (sides + 1) / 2; }
-  private static readonly maximum = new Expressions('tactics-maximum', { roll: Tactics.maximumRoll });
-  private static readonly average = new Expressions('tactics-average', { roll: Tactics.averageRoll });
   // The most an ability's harm comes to on one it falls on: its dice at their highest (3d6 is eighteen).
-  static worst(ability: ArenaAbility, actor: Fighter): number {
+  static worst(ability: ArenaAbility, actor: Fighter, known = new Reckoned(actor)): number {
     return ability.effects.reduce((n, e) => n + (e.kind !== 'damage' && e.kind !== 'drain' || !e.amount ? 0
-      : Tactics.maximum.harm(Tactics.highest(e.amount), Effects.context(actor))), 0);
+      : known.highest(e.amount)), 0);
   }
   // The most one blow of the actor's weapon comes to (a kind's routine, each of its weapons in turn): its dice at
   // their highest, a critical's addition and the strength or dexterity behind it (Fighting.weaponDamage), before the
   // defences of whoever it falls on.
   static heaviest(actor: Fighter): number {
     const routine = actor.equipment?.routine?.length ? actor.equipment.routine : [undefined];
+    const known = new Reckoned(actor);
     return routine.reduce((n, weapon) => {
       const armed = weapon ? { ...actor, equipment: { ...actor.equipment, weapon } } : actor;
-      const rolled = Tactics.maximum.harm(Tactics.highest({ kind: 'deem',
-        expression: Effects.combatant(armed).weapon.damage }), Effects.context(actor));
+      const rolled = known.highest({ kind: 'deem', expression: Effects.combatant(armed).weapon.damage });
       return n + AbilityUse.heaviest(armed, rolled);
     }, 0);
   }
-  // What a heal mends on the average, its dice at their mean at the actor's values (a cure of one point mends one: a
-  // hurt vitalist had spent every turn on its one-point cantrip, srd-proving-cases.md case 51).
-  private static mends(amount: Amount, actor: Fighter): number {
-    return Tactics.average.harm(Tactics.mean(amount), Effects.context(actor));
-  }
-  private static mean(amount: Amount): Amount {
-    if (amount.kind === 'literal') { return amount; }
-    const means = amount.expression.replace(/(\d*)d(\d+)/g,
-      (_, n: string, d: string) => `(${Number(n || 1) * (Number(d) + 1) / 2})`);
-    return { kind: 'deem', expression: `round(${means})` };
-  }
-  private static highest(amount: Amount): Amount {
-    return amount.kind === 'literal' ? amount : { kind: 'deem', expression:
-      amount.expression.replace(/(\d*)d(\d+)/g, (_, n: string, d: string) => `(${Number(n || 1) * Number(d)})`) };
-  }
-  static score(state: BattleState, command: Command): number {
-    const actor = state.combatants.find(f => f.id === command.actor)!;
+  // known: what the actor's amounts come to, for one who weighs many of its commands together (choose).
+  static score(state: BattleState, command: Command, known?: Reckoned): number {
+    const actor = known?.actor ?? state.combatants.find(f => f.id === command.actor)!;
+    known ??= new Reckoned(actor);
     const target = state.combatants.find(f => f.id === command.target)!;
     // A thing carried to use up is scored as what using it does, as it was carried in (see ItemCatalog.fought).
     // Words (Parley) are no blow, and score nothing.
@@ -85,7 +68,7 @@ export class Tactics {
     const area = Positions.area(ability);
     const caught = area ? Positions.caught(actor, command.target, area, state.combatants) : undefined;
     const ours = caught?.filter(f => f.team === actor.team) ?? [], friends = ours.length;
-    let score = Tactics.friendly(ability, actor, ours), kept = false;
+    let score = Tactics.friendly(ability, known, ours), kept = false;
     for (const effect of ability.effects) {
       // What could not touch them counts for nothing (Color Spray's three effects, one for each band of Hit Dice, had
       // been counted all three at a rat).
@@ -106,7 +89,7 @@ export class Tactics {
           break;
         }
         case 'enervate': score += target.team !== actor.team ? 15 : 0; break;
-        case 'heal': score += Math.min(target.maxHp - target.hp, Tactics.mends(effect.amount, actor), 10) * 3; break;
+        case 'heal': score += Math.min(target.maxHp - target.hp, known.mean(effect.amount), 10) * 3; break;
         case 'revive': score += 40; break;
         case 'remove': score += target.statuses.some(s => s.id === effect.status) ? 20 : 0; break;
         case 'apply':
@@ -125,7 +108,7 @@ export class Tactics {
         default: break;
       }
     }
-    return score + Tactics.surer(ability, actor, target) - (ability.cost ?? 0);
+    return score + Tactics.surer(ability, known, target) - (ability.cost ?? 0);
   }
   // A condition that one of the actor's own techniques waits for is taken before a blow: a thief had hidden and struck
   // from hiding in none of its fights, since hiding alone does no harm (OR-10499).
@@ -142,26 +125,20 @@ export class Tactics {
   // to them, the blow and the spell scoring alike before the slot's cost, so that the spell lost by one). Only whole
   // tenths surer count, and never less than nothing: a raiser's 1d4 cantrip at a warrior of 33 had come out a tenth
   // surer than its knife by rounding, tied its slot, and was cast every turn its scald was not (test/interior-walk).
-  private static surer(ability: ArenaAbility, actor: Fighter, target: Fighter): number {
+  private static surer(ability: ArenaAbility, known: Reckoned, target: Fighter): number {
+    const actor = known.actor;
     if (actor.team === target.team || target.hp <= 0) { return 0; }
     const harm = ability.effects.filter(e => e.kind === 'damage' || e.kind === 'drain');
     if (!harm.length || ability.effects.some(e => e.kind === 'attack')) { return 0; }
-    const power = Math.min(1, harm.reduce((n, e) => n + Tactics.fells(ability, e, actor, target.hp)
+    const power = Math.min(1, harm.reduce((n, e) => n + Tactics.fells(ability, e, known, target.hp)
       * AbilityUse.touchChance(e, actor, target), 0));
-    return Math.max(0, Math.floor(10 * (power - Tactics.blow(actor, target))));
+    return Math.max(0, Math.floor(10 * (power - known.blow(target))));
   }
   // How much of what one has left a power's harm takes on the average, its save weighed in.
-  private static fells(ability: ArenaAbility, e: ArenaAbility['effects'][number], actor: Fighter, hp: number): number {
-    const mean = 'amount' in e && e.amount ? Tactics.average.harm(Tactics.mean(e.amount), Effects.context(actor)) : 0;
+  private static fells(ability: ArenaAbility, e: ArenaAbility['effects'][number], known: Reckoned, hp: number): number {
+    const mean = 'amount' in e && e.amount ? known.mean(e.amount) : 0;
     const of = Math.min(1, mean / hp), half = Math.min(1, mean / 2 / hp), saved = !!ability.resist;
     return e.onResist === 'half' && saved ? (of + half) / 2 : e.onResist === 'negate' && saved ? of / 2 : of;
-  }
-  // The actor's own blow at them, as surer reads a power: the chance it lands by how much of them its mean harm takes.
-  private static blow(actor: Fighter, target: Fighter): number {
-    const dice = Effects.combatant(actor).weapon.damage;
-    const rolled = Tactics.average.harm(Tactics.mean({ kind: 'deem', expression: dice }), Effects.context(actor));
-    const odds = AbilityUse.odds(actor, target, rolled);
-    return odds.lands * Math.min(1, odds.harm / target.hp);
   }
   private static rank(order: string[], command: Command): number {
     const i = order.indexOf(command.ability);
@@ -191,8 +168,9 @@ export class Tactics {
     const order = [...actor.abilities.filter(a => a !== 'flee'), 'melee', 'ranged', 'flee'];
     // A creature's own powers (a ghoul's paralysing touch, a vampire's charm) are what makes it what it is: used when
     // they are ready, before a plain blow; their rest keeps them from every turn (see AbilityUse).
+    const known = new Reckoned(actor);
     const ranked = legal.map(command => ({ command,
-      score: Tactics.score(state, command) + Tactics.own(actor, command) }))
+      score: Tactics.score(state, command, known) + Tactics.own(actor, command) }))
       .sort((a, b) => b.score - a.score || Tactics.rank(order, a.command) - Tactics.rank(order, b.command)
         || Tactics.order(a.command.target, b.command.target));
     if (!ranked[0]) { throw new Error('No legal tactical command'); }

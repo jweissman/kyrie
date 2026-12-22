@@ -428,6 +428,7 @@ export class Battle {
   // A guard stands over a companion until the guard's own next turn.
   private standDown(guard: Fighter) {
     for (const f of this.fighters) {
+      if (!f.statuses.some(s => Battle.guarding(s, guard))) { continue; }
       f.statuses.filter(s => Battle.guarding(s, guard)).forEach(s => { s.remaining = 0; });
       Effects.expire(f, s => Battle.guarding(s, guard), this.context());
     }

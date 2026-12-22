@@ -55,8 +55,9 @@ export class Effects {
   // Orsino's effectiveStats: scores with attribute modifiers added.
   static scores(fighter: Fighter): Record<Attribute, number> {
     const m = Effects.modifiers(fighter).attributes ?? {};
-    return Object.fromEntries(ATTRIBUTES.map(a => [a, Math.max(1, fighter[a] + (m[a] ?? 0))])) as
-      Record<Attribute, number>;
+    const out = {} as Record<Attribute, number>;
+    for (const a of ATTRIBUTES) { out[a] = Math.max(1, fighter[a] + (m[a] ?? 0)); }
+    return out;
   }
   static combatant(fighter: Fighter): Combatant {
     const scores = Effects.scores(fighter), fixedToHit = FixedStatBlock.toHit(fighter, scores);

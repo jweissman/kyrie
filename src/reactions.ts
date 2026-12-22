@@ -16,8 +16,12 @@ export class Reactions {
       cast: 'Cast', revive: 'Resurrect', remove: 'RemoveStatus', apply: effect.save ? 'Debuff' : 'Buff' }[effect.kind as string];
     return [...named, ...type ? [`onEnemy${type}`] : []];
   }
-  static provoke(actor: Fighter, keys: string[], context: EffectContext) {
-    if (context.hooking) { return; }
+  // asked: the keys, made only where someone here holds a condition that answers anything (most fights have none).
+  static provoke(actor: Fighter, asked: () => string[], context: EffectContext) {
+    if (context.hooking || !context.fighters.some(f => f.statuses.some(s => Effects.status(s.id).hooks?.reactions))) {
+      return;
+    }
+    const keys = asked();
     for (const reactor of Targeting.candidates('enemies', actor, context.fighters)) {
       for (const key of keys) {
         const effects = Reactions.of(reactor, key);
@@ -46,9 +50,9 @@ export class Reactions {
     const offensive = ability.effects.some(e => ['enemy', 'enemies', 'random enemy', 'random enemies'].includes(e.target));
     if (offensive) {
       AbilityUse.hooks(actor, 'onOffensiveCasting', actor, context);
-      Reactions.provoke(actor, ['onEnemyOffensiveCasting'], context);
+      Reactions.provoke(actor, () => ['onEnemyOffensiveCasting'], context);
     }
-    Reactions.provoke(actor, ['onEnemyCasting'], context);
+    Reactions.provoke(actor, () => ['onEnemyCasting'], context);
   }
   // Whether a condition is one that answers this.
   static answers(status: string, key: string): boolean { return !!Effects.status(status).hooks?.reactions?.[key]; }

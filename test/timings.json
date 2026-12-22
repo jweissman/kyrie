@@ -1290,6 +1290,7 @@
     "test/small/alone-echo.test.ts": 846,
     "test/small/alone-set.test.ts": 400,
     "test/small/ambush-marked.test.ts": 688,
+    "test/small/amounts-once.test.ts": 700,
     "test/small/answer-length.test.ts": 296,
     "test/small/answers-again.test.ts": 1604,
     "test/small/antique-books.test.ts": 2620,
