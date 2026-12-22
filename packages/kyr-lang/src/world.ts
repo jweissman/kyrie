@@ -1,4 +1,4 @@
-import type { Call, Change, Module, NumberValue, Predicate, Signature, Value, WorldState } from './module'; import { Arithmetic } from './arithmetic';
+import type { Call, Change, Module, NumberValue, Predicate, Signature, Value, WorldSchema, WorldState } from './module'; import { Arithmetic } from './arithmetic';
 import { ComputedRelations } from './computed-relations'; import { RelationViews } from './relation-views';
 import { Asking } from './asking'; import { QueryModes } from './query-modes'; import { Counts } from './counts';
 import { Displaced } from './displaced'; import { FactLineage } from './fact-lineage'; import { Stamps } from './stamps'; import { WorldReads } from './world-reads'; import { DeclaredReads } from './declared-reads';
@@ -31,7 +31,7 @@ export class World {
   // telling two worlds apart (a planner's visited states) never sorts every fact (see key).
   private sums: [number, number] = [0, 0];
   private memoSnapshot?: WorldState;
-  private static readonly signatures = new WeakMap<Module, Signatures>();
+  private static readonly signatures = new WeakMap<WorldSchema, Signatures>();
   constructor(readonly module: Module, state: WorldState = { relations: [], measures: [] }) {
     this.byName = new ForkedMap(); this.measuresByName = new ForkedMap();
     for (const call of state.relations) { this.add(World.key(call), World.copy(call)); }
@@ -133,7 +133,7 @@ export class World {
   held(name: string) { return [this.byName.get(name), this.measuresByName.get(name)] as const; }
   static key(call: Call): string { return JSON.stringify([call.name, ...call.args]); }
   static format(call: Call): string { return `${call.name}(${call.args.join(', ')})`; }
-  private static index(module: Module): Signatures {
+  private static index(module: WorldSchema): Signatures {
     const cached = World.signatures.get(module);
     if (cached && cached.source[0] === module.relations && cached.source[1] === module.measures
       && cached.source[2] === module.queries && cached.lengths[0] === module.relations.length

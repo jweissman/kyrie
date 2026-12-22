@@ -266,6 +266,9 @@ export interface LandChart {
   // on the road is at.
   rooms?: Record<string, number>;
 }
+// What a world needs declared to hold and solve facts (the world spike, 28 December): the five members of a Module that
+// World and its solver read, and nothing else of the language's.
+export type WorldSchema = Pick<Module, 'entities' | 'relations' | 'measures' | 'queries' | 'seen'>;
 export interface WorldState {
   relations: Call[];
   measures: { call: Call; value: number }[];
