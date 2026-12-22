@@ -3,7 +3,8 @@ import type { BundleSource } from '../../campaign/bundle-source';
 
 // A slot is a place (or power) a kit must be given. `is` names what can fill it, as a Kyr predicate over the slot's
 // own variable (?road for the slot road); `requires` are hard constraints that may also name earlier slots;
-// `prefers` add their weight to a candidate that meets them. Nothing outside these is consulted.
+// `prefers` add their weight to a candidate that meets them. Nothing outside these is consulted. Any other name
+// (?home) is one thing in all three of them, and nothing outside the slot (Binder).
 export interface SlotSpec {
   is: string; requires?: string[]; prefers?: { when: string; weight: number }[];
 }

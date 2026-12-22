@@ -438,7 +438,10 @@ can move. Prefer, in order of cost: a module played in a probe campaign; a new g
 nothing else); a `when` on an existing option; a library entry, landed with its re-pinned traces.
 
 **Kits** (`data/kits/<id>/kit.json`) fit to a region by slots with `is`, `requires`, `prefers`, draw from `proposals`
-tables, and state what they `provides` and `claims`. **Adventures** are installed as provinces of the first country
+tables, and state what they `provides` and `claims`. A slot's three are asked together: a name that is no slot's
+(`?home`) is one thing throughout them, and nothing to the next slot, so what a later slot needs is bound by a slot of
+its own; a slot may name only those before it (OR-10485).
+**Adventures** are installed as provinces of the first country
 (`data/adventures/countries.json`; `bin/kyrie countries --diff` shows what a change moves). The reference game itself
 (the first town, its woods and the first deep) is mostly generated: `src/world/reference-settlement.ts`,
 `data/generation/town/` and `deep/`, and `data/origins/reference.kyrt` for what each reason opens there.

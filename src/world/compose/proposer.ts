@@ -1,6 +1,6 @@
 import type { DeemValue } from 'deem';
 import { Content } from '../../content';
-import { ModuleParser } from 'kyr-lang';
+import { Conditions } from './conditions';
 import type { Ledger } from './ledger';
 import type { Kit, ProposalSpec, SlotSpec } from './kit';
 import type { Trace } from './trace';
@@ -12,7 +12,8 @@ interface Ask { kit: Kit; dimension: string; spec: ProposalSpec; context: Record
 // proposal whose requirements fail against what is already committed is refused and the draw is made again without
 // it, so at most every row is considered once; if none fits, the dimension cannot be filled here.
 export class Proposer {
-  constructor(private readonly ledger: Ledger, private readonly trace: Trace) {}
+  private readonly conditions: Conditions;
+  constructor(ledger: Ledger, private readonly trace: Trace) { this.conditions = new Conditions(ledger); }
   // implied: what a row's implications need, bound against the ledger, or why they cannot be.
   propose(ask: Ask, at: { bindings: Record<string, string>; step: string; seed: string; fixed?: string;
     implied: (slots: Record<string, SlotSpec>) => string | undefined }): { key: string } | { refused: string } {
@@ -36,10 +37,10 @@ export class Proposer {
     }
     return { refused: `no ${dimension} Deem proposes fits here (${refused.join(', ') || 'none for this context'})` };
   }
-  // What rules a row out: a requirement that does not hold, or an implication nothing can meet.
+  // What rules a row out: a requirement that does not hold with those before it, or an implication nothing can meet.
   private failure(row: Row, at: { bindings: Record<string, string>;
     implied: (slots: Record<string, SlotSpec>) => string | undefined }): string | undefined {
-    return (row._requires ?? []).find(r => !this.ledger.test(ModuleParser.predicate(r), at.bindings))
+    return this.conditions.failed(this.conditions.joined(row._requires ?? []), at.bindings)
       ?? (row._implies ? at.implied(row._implies) : undefined);
   }
   // The rows the context selects: the table's group for the context value, else its default group.

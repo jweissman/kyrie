@@ -308,6 +308,11 @@ Feature: Generation and tables
     In: the first chapter of Kyr's manual
     Test: shows only Kyr that is the cell's, as it is written there
 
+  Scenario: What a kit's slot asks of the land is asked together, of one set of things (OR-10485)
+    Spec: test/small/slot-conditions.test.ts
+    In: what a slot asks, asked together
+    Test: joins a stair only to the storey its requirements are all true of, and says which ruled the others out
+
   @AU-08 @P2 @requirement
   Scenario: Things and kinds: a lend lint; flame and chart kinds; `_gathered` naming; scenery initial state;…
     Wanted: Things and kinds: a lend lint; flame and chart kinds; `_gathered` naming; scenery initial state; abilities
