@@ -1599,7 +1599,7 @@ Feature: Architecture and layers
   @OR-10374 @P1 @requirement
   Scenario: The player reaches the runtime through a narrow contract, proved on Tiny and a canonless world
     Spec: test/small/process-contract.test.ts
-    In: the allotment's aim
+    In: the allotment and its one process
     Test: is what it is about, waits on and is brought on by, and closes when the vote is taken
     Wanted: A logical runtime-to-player contract before the undertaking widens the surface: install, start and resume;
       the frame and its grounded offers; an offer submitted with its revision, a stale one refused (Given has none

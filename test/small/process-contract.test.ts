@@ -16,7 +16,7 @@ const called = (p: ProcessView) => p.waitsOn.calls.map(c => `${c.name}(${c.args.
 const offered = (t: Tiny, p: ProcessView) => t.campaign.offered().filter(a => p.advancedBy(a))
   .map(a => a.schema ?? a.id);
 
-describe('the allotment\'s aim, its world\'s one process', () => {
+describe('the allotment and its one process', () => {
   // The boundary's own fixture (test/small/boundary-allotment): pounds, a vote, no canon.
   const start = async () => Tiny.start(await Bun.file('test/fixtures/boundary/allotment.kyr').text(), { own: true,
     currency: 'pound', night: 'none', horizon: [],
