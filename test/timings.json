@@ -2650,6 +2650,7 @@
     "data/adventures/gosses-company/specs": 5611,
     "test/small/health-tracks.test.ts": 900,
     "test/small/slot-conditions.test.ts": 1000,
-    "test/small/act-asleep.test.ts": 893
+    "test/small/act-asleep.test.ts": 893,
+    "test/small/mill-alone.test.ts": 6500
   }
 }
