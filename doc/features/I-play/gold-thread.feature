@@ -507,7 +507,7 @@ Feature: Aims and the gold thread
     Status: open (28 Dec)
     When: M22-beta r5, trust floor
 
-  @OR-10382 @P2 @defect
+  @OR-10390 @P2 @defect
   Scenario: A journey's later legs are not counted as decisions the player made
     Wanted: LedUnchosen passes over a lead the player has not chosen for so many decisions, a journey being one; it looks
       for a leg's mark (CampaignEvent.leg) on the record's entries, and the mark has only ever been set on the event
