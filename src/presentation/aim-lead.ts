@@ -268,16 +268,16 @@ export class AimLeading {
       return level && level !== mine && site && this.siteOf(byId, at) === site ? [level] : [];
     }));
     if (!levels.size) { return undefined; }
-    const first = KnownWays.way(campaign, here, id => levels.has(this.levelOf(byId, id) ?? ''), { barred: true })
-      ?.legs[0]?.to;
+    const legs = KnownWays.way(campaign, here, id => levels.has(this.levelOf(byId, id) ?? ''), { barred: true })?.legs;
+    const first = legs?.[0]?.to;
     if (!first) { return undefined; }
     // The first way there barred (the stair under the back-stone, its wheel jammed): what bars it is the step.
     const exit = stand.ways.find(e => e.to === first), bar = exit?.barred ? exit.bars : undefined;
     if (bar) { return { aim, source: 'barred', next: [bar] }; }
-    // Been there, and nothing of that level left it can go to (the drowned gallery past the stair's foot, full to its
+    // The room of it come to been in, and nothing of that level left it can go to (the drowned gallery past the stair's foot, full to its
     // roof): not the step, which had led down to the foot, and from there back up to the rest of the site, in a round.
     const recall = CompanyRecall.of(campaign), about = new Set([...named].map(id => CompanyRecall.where(campaign, id)));
-    const open = !recall.been(first) || !!KnownWays.first(campaign, here,
+    const open = !recall.been(legs!.at(-1)!.to) || !!KnownWays.first(campaign, here,
       id => levels.has(this.levelOf(byId, id) ?? '') && (!recall.been(id) || about.has(id)), { able: true });
     return open ? { aim, source: 'beyond', next: [first] } : undefined;
   }

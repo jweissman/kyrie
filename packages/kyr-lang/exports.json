@@ -1,5 +1,5 @@
 {
- "version": "0.2.0",
+ "version": "0.3.0",
  "world": {
   "Arithmetic": "interface { kind, left, op, right }",
   "Asked": "interface { every?, ids, names, of? }",
@@ -50,7 +50,7 @@
   "WorldState": "interface { measures, relations }"
  },
  "language": {
-  "AbilityParser": "class { static Apply, static Cast, static Conditional, static Defend, static Drain, static DrainLevel, static Flee, static Program, static Remove, static RemoveAny, static Revive, static Statement, static Summon, static Travel, static VerbCall, static expression, static integer, static parse, static syntax }",
+  "AbilityParser": "class { static Apply, static Cast, static Conditional, static Defend, static Dispel, static Drain, static DrainLevel, static Flee, static Program, static Remove, static RemoveAny, static Revive, static Statement, static Summon, static Travel, static VerbCall, static expression, static integer, static parse, static syntax }",
   "ActionIdentities": "class { static declare, static key, static references, static same, static where }",
   "ActionIdentity": "interface { declaration, installation }",
   "ActionParts": "class { static account, static actions, static at, static called, static hours, static otherwise, static result, static told, static until }",
@@ -103,7 +103,7 @@
   "DiscoveryDefinition": "interface { deniedBy?, found?, id, knownBy?, sources, text }",
   "Earned": "class { static act, static every, static grant, static has, static lenses, static maps, static now, static of, static perks, static surfaces }",
   "Earning": "interface { learning, level?, mapped, perks? }",
-  "Effect": "type EffectBody & { when?: string; save?: Save; onResist?: 'half' | 'negate'; targetTrait?: string; lowering?: Change; count?: Amount; hitDice?: number; chain?: { count: Amount; ratio: number; }; touch?: 'melee' | 'ranged'; triggers?: false; }",
+  "Effect": "type EffectBody & { when?: string; save?: Save; onResist?: 'half' | 'negate'; targetTrait?: string; lowering?: Change; count?: Amount; hitDice?: number; targetHitDice?: { min?: number; max?: number; }; targetWithoutStatus?: string; chain?: { count: Amount; ratio: number; }; touch?: 'melee' | 'ranged'; triggers?: false; }",
   "EndingOrder": "class { static asks, static contest, static rank, static rivals, static shuts, static within }",
   "EndingSpec": "interface { id, over?, text, title, when }",
   "Endings": "class { static actions, static concluded, static lower, static over, static parse, static rank, static reached, static tail, static when }",
@@ -294,7 +294,7 @@
   "SymbolTable": "class { act, declarations, lookup, references, referencesTo, resolve, shadowing, static of, unresolved }",
   "SymbolWithin": "type { namespace: SymbolNamespace; name: string; } | { fact: number; }",
   "Takes": "interface { cost, duration?, minutes?, until?, watches }",
-  "Target": "type 'enemy' | 'ally' | 'self' | 'dead ally' | 'enemies' | 'allies' | 'party' | 'all' | 'random enemy' | 'random enemies' | 'it' | 'here'",
+  "Target": "type 'enemy' | 'ally' | 'self' | 'dead ally' | 'enemies' | 'allies' | 'party' | 'all' | 'random enemy' | 'random enemies' | 'creature' | 'it' | 'here'",
   "TemplatedPredicates": "class { static of, static stand, static topic }",
   "Term": "type { ref: string; } | { number: number; } | { roll: string; }",
   "TextHash": "class { static of }",
