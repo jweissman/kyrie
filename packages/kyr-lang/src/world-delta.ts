@@ -13,6 +13,8 @@ export interface WorldDelta {
   // The relations whose facts came or went, the measures whose values moved, and every entity named among them.
   readonly relations: ReadonlySet<string>; readonly entities: ReadonlySet<string>;
   readonly measures: ReadonlySet<string>;
+  // The installations that came into the world with it, where any did: whose entities, facts and ways are their own.
+  readonly installed?: readonly string[];
 }
 export class Delta {
   static made(changes: readonly Changed[]): WorldDelta {

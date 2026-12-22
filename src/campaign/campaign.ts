@@ -28,9 +28,9 @@ export type { ModuleStatus, CampaignState, NpcDecision, CampaignSave, CampaignEv
 import { Crossing, type ExecutionContext } from './crossing'; import { KeptShape } from '../kept/kept-shape';
 import { SavedSchemas } from './saved-schemas'; import { JoinedCheck } from './joined-check'; import { LifeLost } from './life-lost'; import { CampaignCopies } from './campaign-copies';
 export class Campaign implements WatchHost {
-  private compiled: Module; private inputs?: SavedDeclarations;
+  private inputs?: SavedDeclarations;
   // Its kinds of thing, the catalog's and its modules' own (see ItemCatalog), held by its creatures' store.
-  get module(): Module { return this.compiled; } get catalog(): ItemCatalog { return this.creatures.catalog; }
+  get module(): Module { return this.committed.module; } get catalog(): ItemCatalog { return this.creatures.catalog; }
   private current: Omit<CampaignState, 'party' | 'creatures'>;
   private creatures: CreatureStore; private record = new CommandRecord(this); private encounter = 0;
   // A check made to come out so, for a test (see Checks.make; Journey.roll).
@@ -42,7 +42,7 @@ export class Campaign implements WatchHost {
   private observations: Record<string, number> = {}; private executing = false; command?: string; fighting = false;
   // The rules it is played under (OR-520), made or restored within them: its modules' callings laid over (OR-8713).
   private held = OwnInstallation.hold(Installed.current()); vocabulary: VocabularyContext;
-  get installation(): InstalledDomain { return OwnInstallation.held(this.held, this.compiled.catalog); }
+  get installation(): InstalledDomain { return OwnInstallation.held(this.held, this.module.catalog); }
   within<T>(run: () => T): T { return Installed.within(this.installation, run); }
   // A campaign owns its composed instance. Restore copies and validates a save unless ownership is handed over or
   // trusted.
@@ -52,14 +52,14 @@ export class Campaign implements WatchHost {
     const saved = restored && (restored.owned ? restored.save : structuredClone(restored.save));
     if (saved) {
       // Its own kinds first: the company carries things of them, in a page that may have played nothing yet.
-      this.vocabulary.install(saved.module.catalog); this.compiled = SavedDeclarations.read(saved.module);
-      this.definition = SavedSchemas.read(saved);
+      this.vocabulary.install(saved.module.catalog); this.definition = SavedSchemas.read(saved);
+      this.committed = new CommittedWorld(SavedDeclarations.read(saved.module));
       this.creatures = CreatureStore.fromKinds(saved.module.catalog, saved.creatures);
       this.current = saved.state; this.record = new CommandRecord(this, saved.events); this.encounter = saved.encounter;
       this.observations = saved.observations;
       // A save from before demand grounding holds grounded actions; its schemas are in the definition.
       if (saved.actionFormat !== 'schemas' && this.definition?.schemas) {
-        this.compiled.actions = this.definition.schemas;
+        this.module.actions = this.definition.schemas;
       }
       if (!restored.trusted) { new ModuleCompiler(RuntimeCapabilities.signatures, true).validate(this.module); }
       // One this engine kept whole (settled) holds its facts as this engine projects them: it kept them before it was
@@ -73,10 +73,10 @@ export class Campaign implements WatchHost {
     }
     if (!instance.campaign) { throw new Error('A campaign is a composition of installed modules'); }
     this.definition = instance.campaign; const content = new Content(`${seed}:campaign`);
-    this.compiled = instance.module; this.creatures = CreatureStore.fromKinds(instance.module.catalog);
-    for (const entry of this.definition.creatures) {
-      this.creatures.insert(ModuleInstallations.creature(this.catalog, entry, content));
-    }
+    this.committed = new CommittedWorld(instance.module);
+    this.creatures = CreatureStore.fromKinds(instance.module.catalog);
+    for (const c of this.definition.creatures) {
+      this.creatures.insert(ModuleInstallations.creature(this.catalog, c, content)); }
     // A country made ahead has no company until its part is installed (ModuleExtension, OR-4544): none plays it yet.
     const player = this.definition.actors.find(a => a.player);
     const inhabitants = Object.fromEntries(this.definition.actors.map(a => [a.id, [...a.members]]));
@@ -105,12 +105,12 @@ export class Campaign implements WatchHost {
   private fork(): Campaign {
     this.keepFacts();
     const copy = Object.create(Campaign.prototype) as Campaign, arrays = CampaignCopies.arrays, world = this.world;
-    const compiled = JoinedCheck.copied(this.compiled, arrays(this.compiled)), current = structuredClone(this.current);
-    const creatures = new CreatureStore(this.catalog, this.creatures.snapshot), committed = new CommittedWorld();
+    const module = JoinedCheck.copied(this.module, arrays(this.module)), current = structuredClone(this.current);
+    const creatures = new CreatureStore(this.catalog, this.creatures.snapshot), committed = new CommittedWorld(module);
     const projection = this.projection.forked(world, this.creatures,
-      { world: committed.share(current, compiled, world), store: creatures });
+      { world: committed.share(current, world), store: creatures });
     Object.assign(copy, {
-      compiled, definition: this.definition && arrays(this.definition), current, creatures,
+      definition: this.definition && arrays(this.definition), current, creatures,
       record: this.record.fork(copy), encounter: this.encounter, observations: structuredClone(this.observations),
       executing: false, held: OwnInstallation.hold(this.held.base), committed, grounding: new CampaignGrounding(),
       projection, grounds: this.grounds, vocabulary: this.vocabulary.fork(), joins: this.joins.fork() });
@@ -127,7 +127,7 @@ export class Campaign implements WatchHost {
       const { seed, elapsed, canonless } = this.current, vocabulary = this.vocabulary.fork();
       const draft = await ModuleBundle.load(request, { seed, elapsed: request.begun ?? elapsed,
         installed: this.definition.installations, names: this.definition.names, canonless,
-        kinds: this.compiled.catalog, vocabulary, ...request.under ? { host: this.module } : {} }, source);
+        kinds: this.module.catalog, vocabulary, ...request.under ? { host: this.module } : {} }, source);
       this.vocabulary = vocabulary; this.installBoundary();
       if (this.current.elapsed !== startedAt) { throw new Error('Campaign advanced while loading module; retry installation'); }
       ModuleInstallations.declared(draft, this.module.catalog, { party: request.chosen, canonless: !!canonless });
@@ -136,10 +136,12 @@ export class Campaign implements WatchHost {
       const { actors, ...populated } = ModuleInstallations.populate(next, this.creatures, this.current,
         { part: !!draft.part, prior: this.definition, draft }), was = JoinOrder.joined(this);
       // Taken up after the world was assembled, set where the world installed whole holds it (JoinOrder).
-      const { module, definition, world, store } = Costs.time('join', () => this.joins.place(request.id, was, populated,
+      const { definition, world, store } = Costs.time('join', () => this.joins.place(request.id, was, populated,
         { ...next, own: draft.instance.module }));
-      this.compiled = module; this.definition = definition; this.creatures = store;
+      this.definition = definition; this.creatures = store;
       this.commit(world); this.current.deadline = next.budget;
+      // What a command brought in, its result says; not what the world held back and had from its start (begun).
+      if (request.begun === undefined) { this.opened?.brought(request.id); }
       for (const actor of actors) { this.current.inhabitants[actor.id] = [...actor.members]; }
       // The company come into a country made without it: who plays it from now (Campaign: a country made ahead).
       if (!this.current.partyIds.length) { this.current.partyIds = [...actors.find(a => a.player)?.members ?? []]; }
@@ -223,10 +225,9 @@ export class Campaign implements WatchHost {
   private acted(...a: Parameters<Campaign['complete']>) { return new CommandResult(this.record, this.complete(...a)); }
   private open(r: CommandResult) { if (this.command) { this.opened = r; return r.ended(); } return r.close(); }
   // The world as last committed (see CommittedWorld): its facts are written into the state only when it is read whole.
-  private committed = new CommittedWorld();
-  private commit(world: World) { this.committed.commit(this.current, this.module, world); }
-  private keepFacts() { this.committed.keep(this.current); }
-  get world(): World { return this.committed.of(this.current, this.module); }
+  private commit(world: World) { this.committed.commit(this.current, world); }
+  private committed: CommittedWorld; private keepFacts() { this.committed.keep(this.current); }
+  get world(): World { return this.committed.of(this.current); }
   // Actions are grounded on demand against the current module and controllers (see CampaignGrounding).
   private grounding = new CampaignGrounding();
   get operators(): Operators { return this.grounding.operators(this.module, this.definition?.actors); }
@@ -303,7 +304,7 @@ export class Campaign implements WatchHost {
   // It holds the module and definition too, so that what came of a command after it (the country beyond it drew,
   // installed) is undone with it (see undo). Its lists of who is in each group shared (Membership.kept).
   private checkpoint() {
-    return { creatures: this.creatures.with(this.catalog, []), world: this.world, compiled: this.compiled,
+    return { creatures: this.creatures.with(this.catalog, []), world: this.world,
       current: Membership.kept({ ...this.current, world: undefined }), definition: this.definition,
       vocabulary: this.vocabulary.fork(), observations: structuredClone(this.observations),
       events: this.record.entries.length, encounter: this.encounter, was: undefined as CreatureStore | undefined };
@@ -322,7 +323,7 @@ export class Campaign implements WatchHost {
   private rollback(battle: Battle | undefined, checkpoint: ReturnType<Campaign['checkpoint']>) {
     battle?.close();
     this.vocabulary = checkpoint.vocabulary;
-    this.compiled = checkpoint.compiled; this.definition = checkpoint.definition;
+    this.definition = checkpoint.definition;
     this.creatures = checkpoint.creatures; this.current = { ...checkpoint.current, world: this.current.world };
     this.observations = checkpoint.observations; this.record.back(checkpoint.events);
     this.encounter = checkpoint.encounter; this.commit(checkpoint.world);

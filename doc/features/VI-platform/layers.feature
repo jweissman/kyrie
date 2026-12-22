@@ -1658,7 +1658,8 @@ Feature: Architecture and layers
   @OR-10481 @P2 @requirement
   Scenario: A generated picayune is an undertaking by the same means
     Wanted: OR-10480's object, with nothing added for it, carries a picayune the world drew (the lent lamp, or the crossed
-      lines at the lake), so that an undertaking is not the opening's quest under another name | the owner, 28 December,
+      lines at the lake), begun in play by something that happens and said by that command to have come in (OR-10483), so
+      that an undertaking is not the opening's quest under another name | the owner, 28 December,
       passing on a review (asks/2026-12-28-process-views-first.md; DR-357)
     Status: open (28 Dec)
     When: M22-beta r5
@@ -1681,12 +1682,20 @@ Feature: Architecture and layers
 
   @OR-10483 @P2 @requirement
   Scenario: A thing, a household or a place comes into the world by an ordinary change
+    Spec: test/command-atomicity.test.ts
+    In: a command and what comes of it
+    Test: say what came into the world by it, kept, taken up again and undone with it (OR-10483)
     Wanted: A world's delta says who or what came to be or is gone, its properties, and a way opened or closed, with its
       identity and what brought it about, in the persistence and stamps facts have; today a delta says facts and measures
       alone, everything in the world having been declared before play | the owner, 28 December
       (asks/2026-12-28-independent-world.md; DR-358)
-    Status: open (28 Dec: the spike's (b), some thirty lines and a port, on a tiny campaign: `introduced` in the delta,
-      saved, resumed and undone. Kept history would still lose it, and nothing retires an entity through a campaign)
+    Status: closed (28 Dec, entities-1228): the committed world's module is the one owner of who and what there is
+      (CommittedWorld; Campaign.compiled is gone, and a command's undoing puts the world back and nothing beside it).
+      What a command brings in is in its result and its delta by its installation (installed), kept in the history,
+      resumed and undone. By its installation, not each entity: a country drawn in play holds 4,837, 237 KB a command.
+      What the world held back and had from its start is not said to come. Two things ruled out: an entity made by an
+      act alone (nothing asks for one; a thing made is a fact and a creature's record), and one retired (who is gone is
+      said by facts, and stays someone a story can name). A story begun by what happens is OR-10481's
     How: entities have two owners, World.module and Campaign.compiled, kept in step by installation alone: one owner
       first. By the spike's reading, what installation brings in is in no command's delta; that mended here too. After
       OR-10374 and before the undertaking (OR-10480), whose history is read from the deltas

@@ -3,6 +3,7 @@ import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
 import type { Campaign } from '../src/campaign/campaign';
+import { EventDelta } from '../src/campaign/event-delta';
 import { Played } from './support/played';
 
 // A command is one with what comes of it after it (the country beyond drawn and installed) and its step in the
@@ -45,4 +46,20 @@ describe('a command and what comes of it', () => {
       expect(s.canonical()).toBe(plain.canonical());
     }, 60000);
   }
+  it('say what came into the world by it, kept, taken up again and undone with it (OR-10483)', async () => {
+    const s = await PlaySession.start(ordinary, 'atomic', source), mark = s.campaign.mark();
+    s.extend({ expand: c => c.installed.includes('nook') ? Promise.resolve(undefined)
+      : c.install({ id: 'nook', bundle: nook.resolve('atomic/nook/module.json') }, nook) });
+    const wait = () => s.command({ key: 'wait', quiet: true, unsealed: true }), first = await wait(), then = await wait();
+    expect([first.delta.installed, then.delta.installed]).toEqual([['nook'], undefined]);
+    // The world and the campaign declare the same: there is one owner of who and what there is.
+    expect(s.campaign.world.module).toBe(s.campaign.module);
+    expect(s.campaign.module.entities.map(e => e.id)).toContain('nook__nook');
+    const again = PlaySession.resume(JSON.parse(JSON.stringify(s.checkpoint())));
+    expect(again.campaign.history.map(e => EventDelta.of(e).installed)).toEqual([['nook'], undefined]);
+    expect(again.canonical()).toBe(s.canonical());
+    s.campaign.undo(mark);
+    expect(s.campaign.module.entities.map(e => e.id)).not.toContain('nook__nook');
+    expect(s.campaign.world.module).toBe(s.campaign.module);
+  }, 60000);
 });

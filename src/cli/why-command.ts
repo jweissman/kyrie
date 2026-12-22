@@ -44,7 +44,7 @@ export class WhyCommand {
         return `  advanced: ${r?.name ?? a.record} ${a.from} -> ${a.to}`
           + (at ? `, written at ${at}` : '');
       }),
-      ...e.changes.map(c => `  changed: ${c}`),
+      ...e.changes.map(c => `  changed: ${c}`), ...(e.installed ?? []).map(i => `  came into the world: ${i}`),
       ...e.response ? [`  told: ${e.response}`] : [],
       ...(e.perceptions ?? []).map(p => `  perceived: ${p.id}: ${p.text}`)];
   }

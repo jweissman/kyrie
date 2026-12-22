@@ -19,8 +19,11 @@ export class EventDelta {
     if (lines.length) { this.hold(lines, delta); }
     return lines;
   }
-  static of(event: { readonly changes?: readonly string[] }): WorldDelta {
-    const lines = event.changes;
+  static of(event: { readonly changes?: readonly string[]; readonly installed?: readonly string[] }): WorldDelta {
+    const facts = this.facts(event.changes), { installed } = event;
+    return installed?.length ? { ...facts, installed } : facts;
+  }
+  private static facts(lines?: readonly string[]): WorldDelta {
     if (!lines?.length) { return Delta.none; }
     let delta = (lines as Held)[this.key];
     if (!delta) { delta = WorldChange.delta(lines); this.hold(lines, delta); this.restored++; }

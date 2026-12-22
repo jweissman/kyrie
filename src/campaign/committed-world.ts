@@ -4,11 +4,16 @@ import { World, type Module, type WorldState, ModuleWriter } from 'kyr-lang';
 // the state is read whole (a save, the state, an install), not at every commit: Mission 15's profile found the list
 // of every fact built again at every commit. Worlds are immutable; one is built per distinct state object (and
 // module) rather than per access, and the state kept is the world's own view of itself, not a copy.
+// And what the campaign declares is the committed world's module, held here alone (OR-10483): who and what there
+// is had had two owners, the world's module and the campaign's, kept in step by installation.
 export class CommittedWorld {
   private viewed?: { state: WorldState; module: Module; world: World };
   private stale = false;
-  commit(current: { world: WorldState }, module: Module, world: World) {
-    this.viewed = { state: current.world, module, world: CommittedWorld.been(world) }; this.stale = true;
+  constructor(private declared?: Module) {}
+  get module(): Module { return this.declared!; }
+  commit(current: { world: WorldState }, world: World) {
+    this.declared = world.module;
+    this.viewed = { state: current.world, module: world.module, world: CommittedWorld.been(world) }; this.stale = true;
   }
   // Where a company has stood, the engine writes as it comes to stand there, however it came: a rule's pass had
   // recorded it only where one found the company standing, so a door that opens on anywhere the company has stood
@@ -23,7 +28,8 @@ export class CommittedWorld {
   }
   // Another campaign's world, for a copy of it (Campaign.fork) whose state is a copy of that one's, under the copy's
   // module: held as it is until the copy commits another.
-  share(current: { world: WorldState }, module: Module, world: World): World {
+  share(current: { world: WorldState }, world: World): World {
+    const module = this.module;
     this.viewed = { state: current.world, module, world: world.withModule(module) }; this.stale = false;
     return this.viewed.world;
   }
@@ -32,8 +38,8 @@ export class CommittedWorld {
     if (!this.stale || !this.viewed) { return; }
     current.world = this.viewed.world.view as WorldState; this.viewed.state = current.world; this.stale = false;
   }
-  of(current: { world: WorldState }, module: Module): World {
-    const v = this.viewed;
+  of(current: { world: WorldState }): World {
+    const v = this.viewed, module = this.module;
     if (v && v.module === module && (this.stale || v.state === current.world)) { return v.world; }
     this.keep(current);
     const world = new World(module, current.world);

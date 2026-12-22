@@ -58,6 +58,8 @@ export class CommandResult {
     this.parts[this.parts.length - 1] = part;
     if (this.done === this.parts.length) { this.record.amend(part); }
   }
+  // An installation the command brought into the world (a country drawn, a story begun), said with its last part.
+  brought(id: string) { this.keep({ ...this.kept, installed: [...this.kept.installed ?? [], id] }); }
   // A fight met after the act, told with all before it: the next part.
   fought(told: CampaignEvent) { this.told = told; this.parts.push(told); }
   // Its parts so far done: before the fight that falls on the company is drawn, whose draws and receipt are numbered

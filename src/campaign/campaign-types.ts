@@ -75,6 +75,8 @@ export interface Restored { save: CampaignSave; owned?: boolean; trusted?: boole
 export interface CampaignEvent {
   resolution?: CommandResolution;
   action: string; elapsed: number; changes: string[];
+  // What came into the world by it, by its installation (OR-10483): who and what each holds is the module's to say.
+  installed?: string[];
   // The act committed, by its one identity (OR-7968): read off the act carried out, never looked up by its name; the
   // same act under whatever name its installation stores it by (action).
   act?: ActionIdentity;
