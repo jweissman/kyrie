@@ -5,7 +5,8 @@ import { Journey } from '../src/session/journey';
 
 // The Book of Faces' hill 12 (BOF-18): a fight lost on the Duelling Stair, and the company carried down it by a rule
 // in the same command, had the rule's "Come again" in what was told and not on the page. It is on the page, after the
-// fight and before the stair-foot it was carried to.
+// fight and before the stair-foot it was carried to; and that she came round of it, taken and not killed (Mercy), which
+// nothing had said (OR-10395).
 describe('what a rule says in the command that carries the company elsewhere', () => {
   it('is on the page, between the fight and where the company comes to', async () => {
     const source = new OverlayBundleSource(NodeBundleSource.shared, {
@@ -27,6 +28,6 @@ describe('what a rule says in the command that carries the company elsewhere', (
     const page = j.taken.at(-1)!.page;
     expect(j.at('party')).toBe('p__foot');
     expect(page).toMatch(new RegExp('The fight is lost\\. ‘Come again,’ says the Second, and they carry you down\\. '
-      + 'The foot of the stair'));
+      + 'You come round, with 1 hit point \\(1 of 12\\)\\. The foot of the stair'));
   }, 60000);
 });

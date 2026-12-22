@@ -6,7 +6,6 @@ import { NarratorWords } from './narrator-words';
 import { FightSeen } from './fight-seen';
 import { Costs } from '../costs'; import { RuleWords } from '../narrative/rule-words';
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
-import { LastingTold } from './lasting-told';
 import { SecondPerson } from './second-person';
 import type { Observation, Shelter } from 'kyr-lang';
 import { PlaceShelter } from '../campaign/place-shelter';
@@ -17,7 +16,7 @@ import { Typography } from './typography';
 import { Narration } from './narration';
 import { ScreenEconomy } from './screen-economy';
 import type { Typed } from './line-moments'; import { ToldConsequences } from './told-consequences';
-import { ActConsequences } from '../campaign/act-consequences'; import { WitnessedLines } from './witnessed-lines';
+import { ActConsequences } from '../campaign/act-consequences';
 import { Spoken } from './spoken'; import { SpeechOwed } from './speech-owed'; import type { Owed } from './speech-turns';
 import { Prologue, type Opening, type Told as Opened } from './prologue';
 import { Succession } from './succession'; import { Readings } from './readings';
@@ -491,9 +490,9 @@ export class Narrator {
       // saying "You'll live" before the blow that felled the footpad (its friction 3).
       ...fight && !changing ? events : [], ...waiting ? [] : seen,
       // Weariness come on is told after the rest, not in the middle of a scene; and the map earned (LastingTold).
-      ...LastingTold.lines(event, campaign.playerActor, campaign.readout.partyIds.length === 1),
+      ...ToldConsequences.lasting(campaign, event),
     ];
-    const unique = Narration.once(WitnessedLines.of(event, lines));
+    const unique = Narration.once(ToldConsequences.witnessed(event, lines));
     // What was learned is noted, unless it has just been said.
     const said = new Set(unique.map(l => l.text));
     // Nor what a new aim says again ("You know now: Clear the rats out of the cellar" over the aim to).
