@@ -483,7 +483,7 @@ component's "next" above belongs to one of them.**
 |---|---|
 | 1. The language testable without Westernesse | holds, narrowly (its own specs run alone in about 2 s; most proofs still on adventures) |
 | 2. The runtime runs a minimal domain with no client or setting | holds at the lifecycle |
-| 3. The player has an authoritative participation contract | not yet (3.6, 3.7) |
+| 3. The player has an authoritative participation contract | begun: what an aim waits on is the runtime's to say (OR-10374); offers, time and results not yet (3.6, 3.7) |
 | 4. Clients determine no meaning | mostly |
 | 5. Setting concepts do not become universal | partly (the fight, 3.5) |
 | 6. No installation leaks into another | holds by construction |
@@ -505,9 +505,10 @@ component's "next" above belongs to one of them.**
   - the result complete before it is read;
   - no meaning from words, the runtime counted;
   - the player behind a lifecycle.
+  - a command's delta says who and what came into the world (OR-10483), before the undertaking reads it.
 
   Proved by contract suites with no Westernesse and by the oubliette authored whole through the spine (OR-10218).
-  Unlocks the packages `kyrie-runtime` and `kyrie-player`. **All three conditions are unmet today.**
+  Unlocks the packages `kyrie-runtime` and `kyrie-player`. **All are unmet today; the second and third are begun.**
 - **B. Generation typed and keyed** (r5 and gamma's ground): keyed choice, typed holes, a typed call into Deem,
   element kinds, generic growth. Proved by the first generative chain across seeds, nothing else moving.
 - **C. The undertaking and the story layer** (gamma's first language work): one runtime object lifted from the
@@ -517,8 +518,9 @@ component's "next" above belongs to one of them.**
     called the most important investment (9 December).
 - **D. The kernel's expressivity** (gamma): transitions, overlays, inference, participant sets, lineage, the place
   tree. Proved by the ripeness meter moving probes to ripe.
-- **E. Independent streams:** kyr-lang behind a contract first (OR-10369), then the runtime and the player as
-  packages.
+- **E. Independent streams:** kyr-lang behind its contract (done, 28 December: OR-10369), then the runtime and the
+  player as packages. The plan by component, with each one's gate, is
+  [the critical paths](architecture/mission-22/beta/critical-paths-2026-12-28.md).
 
 ## 6. Stories and generation: gamma's content model
 
@@ -600,15 +602,15 @@ Stage B's ground; gamma is C and D.**
 | Column | Reading |
 |---|---|
 | Exit | 4 of 7 conditions structurally proved, none accepted by a human |
-| Defects | the slice's P0/P1: 11 (the iPad P0 waits on a device record) |
+| Defects | the slice's P0/P1: 9 (the iPad P0 waits on a device record) |
 | Trust | told breaches, gold breaches, client parity: all 0 |
 | Maturity | properties 1, 2, 6 hold; 4 mostly; 5 partly; 3 not yet; language gates 6 of 7 |
 | Expressivity | of 20 probes: 4 near-ripe, 13 green, 3 represented, none ripe |
-| Spine | the extraction gate's 3 conditions unmet; 30 word reads; 164 player imports of the campaign |
-| Generation | 74 world files writing untyped templates; choice not keyed everywhere |
+| Spine | the extraction gate's 3 conditions unmet; 28 word reads; 82 player files import the campaign, of 164 |
+| Generation | choice keyed everywhere (OR-10361); one chain typed (OR-8707), the other templates not |
 | Features | 144 of 322 capabilities done |
 | Played quality | cold play median 39 of 100, none above 60 |
-| Responsiveness | 0 of 6 targets met; first frame about 5 s |
+| Responsiveness | 0 of 6 targets met; a new life's first frame 3.5 s; one made ahead shown in 0.16 s, its first press in 1.8 |
 | The corpus | 1.58M words against a 500k budget; adventures 84% |
 
 - **r5** ([r5.md](architecture/mission-22/beta/r5.md)) runs about a week and ends on readings. Its four aims:
@@ -626,14 +628,15 @@ Stage B's ground; gamma is C and D.**
 
 Waiting on the owner:
 
-1. **The undertaking** as gamma's first language work and the extraction gate's real scenario.
+1. **The ledger of ratchets by component:** its 190 zeros made plain rules, the bookkeeping written by the landing, two
+   groups (speech, presences) only reported. The lead recommends all three; the table is in the critical paths.
 2. **The extraction gate stated once,** and whether runtime and player contract suites may be cut before it.
 3. **The package roster:** kyr-interpreter retired into kyr-lang; kyr-rules in beta or gamma.
 4. **The word-read census widened** to the runtime. The lead recommends yes.
 5. **The installed domain** (Kyr as the ontology's authority): gamma's, or retired.
-6. **kyr-lang as its own stream:** an exception to the one-builder rule.
+6. **kyr-lang as its own stream,** its contract in place: a builder of its own from here, or as helpers are wanted.
 7. **The count:** literal adventure words budgeted, a table's prose counted once.
-8. **The first chain:** the lake, the hut, the fisherman, or another; and which painting a fishing hut takes (none of its own today: OR-10375).
+8. **Which painting a fishing hut takes** (none of its own today: OR-10420).
 9. **Set works:** may one or two woven mysteries stay whole?
 10. **Exit 3:** is "measured and said unmet, the start under a snapshot" enough?
 11. **Beta's end:** a date, or these readings.

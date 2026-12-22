@@ -201,74 +201,82 @@ That is Path 1's node 5 seen from the player's side.
 - the median from 39 toward 60 (exit 4's bar);
 - then the owner plays once, as design, not as a gate.
 
-## One builder: the sequence
+## The sequence from here (revised 28 December, at night)
 
-Under the one-builder ruling, the two paths are one sequence, shared nodes first:
+The owner, 28 December: "claw back the ability to move quickly"; "refocus our ceremonies around the specific
+components"; "a bunch of small sharp tools"; "a careful plan" (DR-356, DR-357, DR-358). This section replaces the
+sequence of nodes above it where they differ. Keyed draws (OR-10361), the first chain (OR-10375) and the frozen command
+(OR-10373) are done: invariants, no longer steps.
 
-| | Node | Paths | Size | When |
+```
+ process views, the stand ──► a delta that brings an entity in ──► one undertaking: the oubliette (OR-10480)
+ (OR-10374)                    (OR-10483)                             └─► a generated picayune (OR-10481)
+ kyr-lang's contract (OR-10369)                                                └─► threads ─► beats ─► the packages
+ the lake's chain typed (OR-8707) ──► a second chain as data alone (OR-10482)
+```
+
+| | Step | Done when | Waits on |
+|---|---|---|---|
+| 1 | The runtime's contract with the player (OR-10374) | presentation reads what a process is from a view, and works none out; the allotment and Tiny import the contract alone | nothing |
+| 2 | kyr-lang behind its contract (OR-10369) | its exports held by a snapshot, its own specs, timings and job | nothing |
+| 3 | The one real chain typed (OR-8707) | the lake's chain is data and not text, and a mistake in it refused at its own line | nothing |
+| 4 | A change that brings an entity in (OR-10483) | one owner of entities; what a command builds or installs is in its delta, saved, resumed and undone | 1 |
+| 5 | One undertaking (OR-10480, then OR-10481) | the oubliette, then a drawn picayune, by the same object, and a reason to go out a second time | 1, 4 |
+| 5b | A second chain, as data alone (OR-10482) | a mill or a ruin added with no TypeScript; if it needs some, the line stops | 3 |
+| 6 | Threads, then beats | each asked for by a story that needs it | 5 |
+| 7 | The packages: runtime, player, setting | the move of files settles nothing: every question of design was answered by then | 1, 2, 5 |
+
+**Typing the generators does not make the start faster** (measured, 28 December: the chain's own growing 0.6 to 1.0 ms a
+country before, 0.3 to 0.5 after; its worlds identical). What a drawn story costs is its installing, 8 to 10 ms each. The
+start's next lever is a story installed when it is neared (OR-7850), so further families are typed only where their
+authors need the faults said.
+
+**The demo's path beside it is unchanged:** the hex worth walking (OR-8125), danger that costs (OR-8129), a return that
+shows something, and the undertaking that joins town, woods and deep.
+
+## The components
+
+**The rule:** a component is separated when it can be changed and proved alone, and not by moving its files. In order:
+1. what it offers is written down and held (a snapshot of its exports, or a contract's census);
+2. its own specs prove it, with no Westernesse in them;
+3. its gates run alone for a change that touches nothing else, and the whole's gates run at the landing;
+4. only then is it a package.
+
+| Component | Holds | Stands at | Its gate, alone | Next |
 |---|---|---|---|---|
-| 1 | Keyed choice everywhere (OR-10361) | both | S | r5 |
-| 2 | The trust floor: the last six rounds' caps as lower-rung tests, mended | demo | S | r5, then continuous |
-| 3 | Property specs for the adventures lifted first (Phase 0, scoped) | both | M | r5 |
-| 4 | The start in the page under a snapshot | demo | M | r5 |
-| 5 | `RegionElements` and the first chain; one picayune table | both | S–M | r5's close |
-| 6 | The hex present (OR-8125's census as a ratchet) | demo | M | gamma's first week |
-| 7 | Words told from the delta (OR-10210, OR-10216, the response after the delta) | both | M | gamma's first weeks |
-| 8 | Danger with teeth (OR-8129) | demo | M | gamma |
-| 9 | Typed generation (OR-8707, element kinds, a typed generate) | expressivity | M–L | gamma |
-| 10 | The undertaking; the oubliette as its first case (OR-10218) | both | L | gamma |
-| 11 | Beats; quests that connect the town to the deep | both | L | gamma |
+| kyr-lang | `packages/kyr-lang` | 1, 2 and 3: a package, its exports held (OR-10369) | `bun run test:lang`, 4 s in CI; its own CI job | a smaller surface (OR-10451); a role that binds a condition (OR-10450) |
+| combat and rules | 85 files of `src` and `src/rules` | 2 and 3: compiled and proved with the campaign refused to it (OR-8703) | `bun run test:combat`: 394 specs, about a minute | its files in one folder, once nothing else is open over them |
+| the runtime | `src/campaign`, `src/process` | 1 in part: processes read as values (OR-10374) | none of its own | what bars a process, the stand, then entities by a delta (OR-10483) |
+| the player | `src/session`, `src/presentation`, `src/ui` and the rest | none: 82 files import the campaign | `player-contract` | the offer's and time's helpers, a slice apart from the views |
+| the setting | `src/world`, `src/canon`, `data` | 1 in part: one chain typed (OR-8707) | the world gate, nightly | a second chain as data alone (OR-10482) |
 
-**With a second stream,** if the owner grants it (OR-10369): kyr-lang's builder takes the undertaking's language half
-(roles with conditions, defaults and pronouns; the record kept live) and typed holes from node 5 on. The engine builder
-keeps the sequence. The undertaking then arrives weeks sooner.
+**Not a component yet: the world.** The language's exports are marked now, 47 the world's, 275 the language's and 5 both,
+so that a later split is seen coming; the evidence is against making it (OR-10482).
 
-## What this asks of r5
+**The inner loop:** `bun run test:for <component or file>` runs the nearest specs first, to 90 s of kept time. It is for the
+work in hand and no gate: of 105 failed CI runs it would have shown a failure in 27.
 
-**r5's four aims stand, reordered by this:**
-1. **The ground:** nodes 1 and 3.
-2. **The trust floor and the first chain:** nodes 2 and 5. Decomposition's phases 0–1, scoped.
-3. **The start in the page:** node 4.
-4. **Triage against the two paths:** each of the asks' 441 rows and the sweep's candidates said on-path (which node),
-   gamma's, or dropped.
+**The ledger of ratchets, by component** (762 entries, 51 groups, read against what each has caught):
+- **About 190 stand at zero** and could be plain rules: nothing loosened, and fewer lines for branches to conflict on.
+- **Each group goes to its component** (the language's, the rules', the runtime's, the player's), run in that component's
+  gate and at the landing.
+- **The world's and play's** (quality, quantity, the adventure, repetition and thread censuses) are the nightly's.
+- **The bookkeeping is a machine's:** spec horizons, untimed specs, the corpus, and falls of the reads census written by the
+  landing and never by hand.
+- **Two are only reports** (speech, presences): neither is known to have caught anything.
 
-**Its scoreboard adds two columns:**
-- **effort on-path:** the share of landed commits that touch a path's node;
-- **cold play's caps:** rounds capped, and by what.
+No group is retired or moved until the owner rules (bible §9).
 
-## The rows the paths need
+## The tracks
 
-**The ground:**
-- OR-10361;
-- decomposition Phase 0 (filed with r5);
-- OR-10369 (kyr-lang's contract).
+Read by hand until OR-10484 reads them each night; the sprint's page carries the readings.
 
-**Generation:**
-- OR-8707;
-- OR-8740 (draws keyed by a town's name);
-- OR-8125;
-- OR-8126 and OR-8127 (Explore as a keyed lottery; feature → keeper → hook);
-- the first chain (filed with r5).
+| Track | Reading, 28 December | Next | Rows open |
+|---|---|---|---|
+| Language | 6 of 7 gates met; gate 2 waits on words read for meaning (OR-9547) | the contract (OR-10369), then typed holes (OR-8707) | 141 (8 P1) in the language aspect |
+| Expressivity | of 20 probes 4 near ripe, 13 green, 3 represented, none ripe; scored by hand | the undertaking (OR-10480) moves the first; then the kernel's forms | the bible §4 |
+| Maturity | 3 of 6 properties hold, 1 mostly, 1 partly, 1 not yet (the player's contract); 82 of 411 player files import the campaign, from 164 | OR-10374 | 244 (58 P1) in the platform aspect |
 
-**The spine:**
-- OR-10210, OR-10216;
-- OR-10212, OR-10213 (the told identity and places);
-- OR-10218 (the oubliette through the spine).
-
-**The undertaking and the story layer:**
-- the story-shapes findings' blockers 3–5 (roles binding conditions, threads, beats), to be filed as rows with the
-  undertaking;
-- OR-8124 (the character told in play, the oubliette first).
-
-**The demo:**
-- the trust floor's rows from the last six judged rounds;
-- OR-1138, OR-7110, OR-7850 (the start in the page);
-- OR-8129 (combat);
-- OR-310 (jobs by investigation);
-- OR-149 (conversation, after node 8);
-- OR-9660 (the iPad).
-
-**After the paths:**
-- OR-8696, OR-8712, OR-9547 (census-wide);
-- the contract suites;
-- the packages.
+**What the paths still need, by row:** OR-8125, OR-8126 and OR-8127 (the hex); OR-8129 (danger); OR-310 (jobs by
+investigation); OR-149 (conversation); OR-1138 and OR-7850 (the start); OR-9660 (the iPad); OR-8740 (draws keyed by a
+town's name); after the packages' questions, OR-8696, OR-8712 and OR-9547 census-wide.
