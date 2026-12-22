@@ -75,6 +75,7 @@ place.
 | `scripts/machine/heavy.sh bun run test:small` | every spec in `test/small/` and `packages/*/test/`, minus the quarantine, in three `--no-isolate` shards ([test-small.sh](../../scripts/test-small.sh)) | 5 min, beside another suite |
 | `bun test test/small/gold-contract.test.ts` | one spec | 1.7 s |
 | `bun run test:lang` | the language alone: `packages/kyr-lang` typechecked and its specs run from its own folder, nothing of Kyrie loaded ([its README](../../packages/kyr-lang/README.md)) | 4 s |
+| `bun run test:for [component or file]` | the specs nearest what differs from origin/main, or a component's ([test-for.ts](../../scripts/test-for.ts)): 90 s of kept time, nearest first; it replaces nothing in the gate | about a minute |
 | `bun run test:changed` | the quick specs whose imports reach what you changed since HEAD, plus the world canary when the change can move every world ([test-changed.ts](../../scripts/test-changed.ts)) | varies |
 | `bun run lint` | the full type-aware eslint, as CI's check job and land.sh run it | about 2 minutes cold |
 

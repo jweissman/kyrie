@@ -976,5 +976,6 @@ Feature: Start-up and loading
     Status: open (18 Dec; 19 Dec: test/small's one-process outlier, 20 s for a spec of 1 s, halved and found to be
       the corpus's cold lowering, not anything earlier in the process; the worktree seed now keeps it
       (doc/architecture/perf/inner-loop-2026-12-18.md); 28 Dec: the ledgers, kept times and registers merge
-      themselves in any rebase (test/small/ledger-merge))
+      themselves in any rebase (test/small/ledger-merge), and `bun run test:for` runs the specs nearest a change
+      (test/small/test-for))
     When: M22-beta, Instruments
