@@ -15,7 +15,9 @@ engine is built, see [architecture.md](architecture.md).
 told lines) is counted by `bun scripts/corpus-words.ts`. The budget is 500,000 words, and the corpus holds about
 1,580,000. `test/small/corpus-words.test.ts` fails any change that adds words while the corpus is over budget. So
 **new words need room made first**: prune or decompose a story that is not working into reusable situations and kits
-(never delete it), write the fall back with `bun scripts/corpus-words.ts --write`, then add. The owner's ruling is in
+(never delete it), write the fall back with `bun scripts/corpus-words.ts --write`, then add. The cheapest room is a line
+written out once for each of several places: a relation says which they are, and one line tells it of any
+(`Observe camp_view at ?p as feature when walkCamp(?p) "…"`, data/situations/walk/towns.kyr). The owner's ruling is in
 [asks/2026-12-21-word-budget.md](../architecture/mission-22/beta/asks/2026-12-21-word-budget.md) (OR-9211).
 
 ## 1. Which language for which part
@@ -83,6 +85,9 @@ Every situation, site, going-on, opening and adventure is a folder with a `modul
 
 - `source` may mix `.kyr`, `.scene` and `.persona` files; they are one module (`data/goings-on/factors/module.json`
   mixes all three kinds).
+- `rules` are the packages of `data/rules` it reads (packages.json). `core` gives coin and `rations`; to `Give` any other
+  kind (`lamp_oil`) name `belongings` too, and in its Tiny spec's `horizon`.
+- `unclocked` says why nothing of it goes by the clock, where nothing does (test/goings-on-clocks asks one or the other).
 - `imports` are placeholders the module declares (`Place road "the road" is room.`) and a campaign or scenario binds to
   another module's export. `roles` gives each import's type.
 - `exports` name what later modules may bind to.
@@ -164,7 +169,9 @@ Action heave "Put your shoulder to the wheel" at road before cart {
   `(actor: group, site: place)` parameters are supplied for you.
 - `with carter` means the person must be there and is who the act is spoken with (its `Speaker`). `before cart` means
   they or it must be there, but nobody speaks. An act is `with` one or `before` one, never both.
-- `once` offers it until it succeeds; `done(heave)` reads that receipt anywhere.
+  Somebody asleep is there, and is still offered it: say `not asleep(carter)`. Only talk asks that by itself.
+- `once` offers it until it succeeds; `done(heave)` reads that receipt anywhere. It is written straight after the label
+  (`Action lift "Lift the trap" once at weir`); a Topic's comes last, after its `when`.
 - `for 12 gold` sets a price, paid to the one it is `with`, or spent.
 - `Resolve check(actor, persuasion, dc_fair).` makes it a check; `On failure { … }` and `Otherwise "…"` say what a
   failure does and tells.
@@ -380,6 +387,17 @@ or template, `bin/kyrie lint <file>.kyrt` (it tells a line that is not Kyr where
 (it compiles every template; a mistake fails here), then `bin/kyrie play --world <seed> --as human/thief/Wat "<label>"
 zzqqxx` to see it offered (an unmatched label lists every choice). `bin/kyrie deem browse|sample|compare` is the Deem
 workbench.
+
+**The land's chains** (`data/generation/wild/chains.kyrt`; its head says every word it takes) grow a place on a ground of
+the country, somebody there, and a story of the library as theirs. To add one: the situation, its roles in
+`picayunes.json`, and the chain, written after the rest. `bin/kyrie lint data/generation/wild/chains.kyrt` says what is
+wrong at its line.
+
+- An element's own Kyr is a few plain shapes (a Person has no hours, a place no things). What changes, or goes by the
+  clock, belongs in the situation it stages, which is ordinary Kyr (data/situations/pound-heifer).
+- Its specs: the story in a Tiny world (test/small/picayunes), its line in `Wild.plays` (test/wild-meetings), and
+  test/lake-elements, which holds every chain to the same.
+- It moves nothing drawn before it, but a country that has it is another world: a kept trace there is re-pinned (§10).
 
 **Names** are drawn, not invented: `bin/kyrie suggest names [--kind given|family|place] [--people p] [--like
 <adventure>]` draws free names in a people's manner, and `bin/kyrie names <Surname> <Place> …` says whether each is
