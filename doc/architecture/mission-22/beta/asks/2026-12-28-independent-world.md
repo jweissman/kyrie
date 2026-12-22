@@ -263,10 +263,12 @@ Verbatim (its links to files made relative):
 > ```
 
 **The builder's calls:**
-- **An investigation and a spike beside the path,** never on it until its proof holds: OR-10482, on a branch that does
-  not land as it is. The process view goes first either way, since building during play needs a command's delta to
-  commit through.
-- **If it holds, it stands between the runtime's contract and the packages,** as the review places it; typed
-  generation's declarations are kept free of the language's shapes meanwhile, so that they could be its input.
-- **People and places brought in during play** (OR-10483) is the part no delta says today.
-- **World assembly and story stay apart** until code shows what they share.
+- **An investigation and a spike beside the path** (world-spike-1228, which does not land as it is). Its proof held: a
+  building made by plan, taken by the runtime with nothing parsed, and a room added to it in play.
+- **Its verdict is adopted: adapt, do not extract.** The world's tie to the language is a type's and small. What is
+  missing is a change that brings an entity in and says so (OR-10483): that goes after the process view (OR-10374), since
+  it is committed through a command, and before the undertaking, whose history is read from the deltas.
+- **Where the review and the evidence part:** the review puts this ground before every generator; the lake's chain, the
+  first real generator, is to shape it, and a second chain added as data alone is the test of it (OR-10482).
+- **World assembly and story stay apart,** sharing the binder and its trace alone.
+- **Two faults it found:** OR-10485, OR-10486.

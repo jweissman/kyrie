@@ -1662,9 +1662,13 @@ Feature: Architecture and layers
       boundaries and passages drawn from slots, tables and constraints, whose world the runtime takes as it is, and to
       which a room is added in play by the same planner and an ordinary delta | the owner, 28 December
       (asks/2026-12-28-independent-world.md; DR-358)
-    Status: open (28 Dec: investigated beside the path)
-    How: relations stay the one authority, their sharing, stamps and deltas as they are. It joins the path between the
-      runtime's contract and the packages only if the proof holds and costs play nothing measured
+    Status: open (28 Dec: tried on world-spike-1228, a keep of storeys, rooms, openings and stairs built from slots and
+      tables, sound over 200 seeds, taken by the runtime with nothing parsed, and a room added to it in play as the act's
+      own delta. The verdict is to adapt what there is, not to extract a package: the solver reads five members of a
+      module (entities, relations, measures, queries, seen), so the tie is a type's; what is missing is OR-10483)
+    How: the solver's narrow type goes in with OR-10369. Then the lake's chain (OR-8707) is grown by the planner, and a
+      second chain added as data alone; if that one still needs TypeScript, the line stops there. Relations stay the one
+      authority, stored by relation (of 1,607, 247 hold facts; an indexed query under a microsecond)
     When: gamma
 
   @OR-10483 @P2 @requirement
@@ -1673,6 +1677,9 @@ Feature: Architecture and layers
       identity and what brought it about, in the persistence and stamps facts have; today a delta says facts and measures
       alone, everything in the world having been declared before play | the owner, 28 December
       (asks/2026-12-28-independent-world.md; DR-358)
-    Status: open (28 Dec)
-    How: with OR-10482; what is staged as a place is neared (WorldSlots) is the nearest thing there is
+    Status: open (28 Dec: the spike's (b), some thirty lines and a port, on a tiny campaign: `introduced` in the delta,
+      saved, resumed and undone. Kept history would still lose it, and nothing retires an entity through a campaign)
+    How: entities have two owners, World.module and Campaign.compiled, kept in step by installation alone: one owner
+      first. By the spike's reading, what installation brings in is in no command's delta; that mended here too. After
+      OR-10374 and before the undertaking (OR-10480), whose history is read from the deltas
     When: gamma
