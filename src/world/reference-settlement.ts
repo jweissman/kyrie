@@ -120,7 +120,9 @@ export class ReferenceSettlement {
   static readonly chest: [string, number, number][] = [['silvered_bracers', 80, 1],
     ['cloak_of_protection', 100, 1], ['major_healing_potion', 120, 1],
     // A second return can buy the strength to bring out a heavier load (OR-7390).
-    ['ring_of_strength', 150, 1], ['wand_of_magic_missile', 250, 1], ['ring_of_protection', 300, 1],
+    ['ring_of_strength', 150, 1],
+    // And between it and the wand, where a purse of 160 to 249 had found nothing new (nightly 51141138104).
+    ['boots_of_swiftness', 200, 1], ['wand_of_magic_missile', 250, 1], ['ring_of_protection', 300, 1],
     ['wand_of_wonder', 500, 1], ['ring_of_regeneration', 800, 1], ['ring_of_spell_turning', 1200, 1],
     ['belt_of_giant_strength', 2500, 1]];
   // Trader 2's: what the country gives (the settlement's own trade's stock) and the woods' remedies.

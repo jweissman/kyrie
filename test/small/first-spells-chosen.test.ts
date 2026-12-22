@@ -46,6 +46,17 @@ describe('a caster\'s first spells, chosen', () => {
     expect(done.entry!.groups!.flatMap(g => g.rows.map(r => r.id))).toEqual(expect.arrayContaining(picks.slice(0, 3)));
   });
 
+  it('offers a spell under one name, so that a hand is chosen from no more than its page holds whole', () => {
+    const asked = Creation.catalog().callings.flatMap(c => c.specializations.map(w => ({ c: c.id, way: w.id,
+      open: (w.first?.open ?? []).map(p => p.id) })));
+    const protections = (way: string) => asked.find(a => a.way === way)!.open.filter(p => /^protection_from/.test(p));
+    expect([protections('evoker'), protections('abjurer'), protections('oathkeeper')])
+      .toEqual([['protection_from_evil_arcane'], ['protection_from_evil_arcane'], ['protection_from_evil']]);
+    // Chaos has no other first-level spell of its own, and must be asked for one.
+    expect(protections('chaotician')).toEqual(['protection_from_evil', 'protection_from_law']);
+    expect(Math.max(...asked.filter(a => a.c === 'mage').map(a => a.open.length))).toBeLessThanOrEqual(22);
+  });
+
   it('takes and lets go, shuts the learning without one of the art, and goes on only when learned', () => {
     const flow = made('mage', 'evoker'), rest = flow.member.spells!.slice(3);
     const [a, b, c] = flow.member.spells!.slice(0, 3);

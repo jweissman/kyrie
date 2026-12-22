@@ -1191,7 +1191,7 @@
       "name": "Protection from Chaos", "kind": "spell",
       "description": "A protective ward.",
       "effects": [{ "kind": "apply", "status": "warded_from_chaos", "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "ally" }],
-      "cost": 1, "spell": { "tradition": "divine", "level": 1, "domain": "law", "school": "abjuration" },
+      "cost": 1, "spell": { "tradition": "divine", "level": 1, "domain": "law", "school": "abjuration", "like": "protection_from_evil" },
       "source": { "kyr": true, "srd35": "spell:protection-from-chaos", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
         "notes": "The SRD's Protection from Chaos on one ally for a minute per caster level. Kyr's AC and save bonuses apply against all foes, not only chaotic ones; the summoned-creature barrier, harmless saves, touch range and typed nonstacking are omitted." }
     },
@@ -1199,7 +1199,7 @@
       "name": "Protection from Law", "kind": "spell",
       "description": "A protective ward.",
       "effects": [{ "kind": "apply", "status": "warded_from_law", "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "ally" }],
-      "cost": 1, "spell": { "tradition": "divine", "level": 1, "domain": "chaos", "school": "abjuration" },
+      "cost": 1, "spell": { "tradition": "divine", "level": 1, "domain": "chaos", "school": "abjuration", "like": "protection_from_evil" },
       "source": { "kyr": true, "srd35": "spell:protection-from-law", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
         "notes": "The SRD's Protection from Law on one ally for a minute per caster level. Kyr's AC and save bonuses apply against all foes, not only lawful ones; the summoned-creature barrier, harmless saves, touch range and typed nonstacking are omitted." }
     },
@@ -1207,7 +1207,7 @@
       "name": "Protection from Good", "kind": "spell",
       "description": "A protective ward.",
       "effects": [{ "kind": "apply", "status": "warded_from_good", "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "ally" }],
-      "cost": 1, "spell": { "tradition": "divine", "level": 1, "school": "abjuration" },
+      "cost": 1, "spell": { "tradition": "divine", "level": 1, "school": "abjuration", "like": "protection_from_evil" },
       "source": { "kyr": true, "srd35": "spell:protection-from-good", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
         "notes": "The SRD's Protection from Good on one ally for a minute per caster level. Kyr's AC and save bonuses apply against all foes, not only good ones; the summoned-creature barrier, harmless saves, touch range and typed nonstacking are omitted." }
     },
@@ -1223,7 +1223,7 @@
       "name": "Protection from Chaos", "kind": "spell",
       "description": "A protective ward.",
       "effects": [{ "kind": "apply", "status": "warded_from_chaos", "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "ally" }],
-      "cost": 1, "spell": { "tradition": "arcane", "level": 1, "school": "abjuration" },
+      "cost": 1, "spell": { "tradition": "arcane", "level": 1, "school": "abjuration", "like": "protection_from_evil_arcane" },
       "source": { "kyr": true, "srd35": "spell:protection-from-chaos", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
         "notes": "The arcane SRD Protection from Chaos, on one ally for a minute per caster level. Kyr's AC and save bonuses apply against all foes, not only chaotic ones; the summoned-creature barrier, harmless saves, touch range and typed nonstacking are omitted." }
     },
@@ -1231,7 +1231,7 @@
       "name": "Protection from Good", "kind": "spell",
       "description": "A protective ward.",
       "effects": [{ "kind": "apply", "status": "warded_from_good", "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "ally" }],
-      "cost": 1, "spell": { "tradition": "arcane", "level": 1, "school": "abjuration" },
+      "cost": 1, "spell": { "tradition": "arcane", "level": 1, "school": "abjuration", "like": "protection_from_evil_arcane" },
       "source": { "kyr": true, "srd35": "spell:protection-from-good", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
         "notes": "The arcane SRD Protection from Good, on one ally for a minute per caster level. Kyr's AC and save bonuses apply against all foes, not only good ones; the summoned-creature barrier, harmless saves, touch range and typed nonstacking are omitted." }
     },
@@ -1239,7 +1239,7 @@
       "name": "Protection from Law", "kind": "spell",
       "description": "A protective ward.",
       "effects": [{ "kind": "apply", "status": "warded_from_law", "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "ally" }],
-      "cost": 1, "spell": { "tradition": "arcane", "level": 1, "school": "abjuration" },
+      "cost": 1, "spell": { "tradition": "arcane", "level": 1, "school": "abjuration", "like": "protection_from_evil_arcane" },
       "source": { "kyr": true, "srd35": "spell:protection-from-law", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
         "notes": "The arcane SRD Protection from Law, on one ally for a minute per caster level. Kyr's AC and save bonuses apply against all foes, not only lawful ones; the summoned-creature barrier, harmless saves, touch range and typed nonstacking are omitted." }
     },
