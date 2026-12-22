@@ -144,8 +144,9 @@ One line each; the rest are in [doc/DECISIONS.md](doc/DECISIONS.md), by area, ea
 - **Machine load** (the owner, 26 December; DR-343): one builder at a time, working single file; read-only work may
   run beside it. Every heavy run goes through `scripts/machine/heavy.sh` (three 5 GB slots). No edits in a tree while
   its suite runs; no poll loops; never `pkill -f` a pattern in the command itself. Remove a worktree once it lands.
-- **Autonomy:** decide ordinary design calls and report each as a trade-off and a call; never end a turn waiting on
-  the owner; ask only for direction-level or artistic choices.
+- **Autonomy** (the owner, 28 December: "in general don't defer to me; use your best judgment"; DR-359): decide design
+  calls yourself, direction and art among them, and report each as a trade-off and a call that can be taken back; never
+  end a turn waiting on the owner. Ask only before what cannot be undone or goes outward.
 - **Cloud builders** (the owner, 25 November): bounded tasks in copilot-setup-steps.yml's environment, on their own
   branch with a pull request the lead lands; they run check:fast, test:small and touched specs, file rows from OR-700
   up (checking duplicates), write research under doc/, and report what they measured and could not check.

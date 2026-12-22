@@ -219,12 +219,14 @@ A new or moved spec lands with a real kept time in the same commit. In practice:
 
 ### The ratchet ledger
 
-[ratchets.json](../../ratchets.json) holds about 750 keys, each `{direction: "min" | "max", value}`. A `min` may only
+[ratchets.json](../../ratchets.json) holds about 550 keys, each `{direction: "min" | "max", value}`. A `min` may only
 fall and a `max` may only rise. Census specs in `test/small` read the ledger and fail when a measure passes its value.
 
 - `bun scripts/ratchets.ts update` measures the censuses that can be read from code: layers, cycles, canon reads and
   ports, presenter reads, engine word-reads, empty words, Kyr writers, spec horizons, label lint and others. It writes
-  only gains. It fails if a measure went back.
+  only gains. It fails if a measure went back. Every landing runs it, so a branch need not write its own falls.
+- In a census counted by file, edge or chapter (`RatchetMerge.none`), a key the ledger does not hold is held at none.
+  A new one is refused unless the census as a whole has not risen, as when a file is split.
 - `bun scripts/ratchet-census.ts [--each]` lists every ratchet by family, with its gap to zero.
 - The merge driver ([scripts/ratchet-merge.ts](../../scripts/ratchet-merge.ts)) keeps the stricter value of a key
   that both sides moved, and refuses one weaker than main's, naming it. rebase-register.sh then measures again

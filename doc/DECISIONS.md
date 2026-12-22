@@ -1128,14 +1128,14 @@ Source: asks/2026-12-14-cqs-switches.md (archived: docs-decisions-2026-12-28); a
 "It does feel like we're cheating on our perf goals if we're hiding 90% of the content from the engine." Starts are measured with every adventure's hooks placed, and the contradiction census runs over placements realised later, so deferred generation never contradicts what was placed.
 Source: asks/2026-12-14-one-world-simplicity.md (archived: docs-decisions-2026-12-28). Capability: VI-platform/startup.feature. Rows: OR-8563.
 
-### DR-243 · A narrow kyr-interpreter package, once the cycles are at zero · 2026-12-14 · held
+### DR-243 · A narrow kyr-interpreter package, once the cycles are at zero · 2026-12-14 · ~~superseded~~
 
 "Maybe we could think about lifting a narrow `kyr-interpreter` if not the full `kyr-runtime` into packages? But we should probaly wait until cycles-zero."
-Source: asks/2026-12-14-perf-kyr-platform.md (archived: docs-decisions-2026-12-28). Capability: VI-platform/layers.feature. Rows: OR-8583.
+Source: asks/2026-12-14-perf-kyr-platform.md (archived: docs-decisions-2026-12-28). Superseded by: DR-359. Capability: VI-platform/layers.feature. Rows: OR-8583.
 
 ### DR-247 · Packages extracted last, from proved contracts, behind a gate · 2026-12-15 · active
 
-Package extraction is "a consolidation track, not the next blocker"; never by moving directories. Its gate: Commanded the public lifecycle (OR-9503), a structured delta (OR-9505), word reads near zero (OR-9547), player tests off Campaign internals, narrow public imports, and a real scenario through install → begin → frame → submit → receipt → checkpoint. Why: "Extracting before those settle would mostly convert moving internal boundaries into package churn." (The gate stated once is BIBLE §9.2, open)
+Package extraction is "a consolidation track, not the next blocker"; never by moving directories. Its gate: Commanded the public lifecycle (OR-9503), a structured delta (OR-9505), word reads near zero (OR-9547), player tests off Campaign internals, narrow public imports, and a real scenario through install → begin → frame → submit → receipt → checkpoint. Why: "Extracting before those settle would mostly convert moving internal boundaries into package churn." (The gate stated once: DR-359)
 Source: asks/2026-12-15-architecture-review-3.md (archived: docs-decisions-2026-12-28); asks/2026-12-17-architecture-review-4.md (archived: docs-decisions-2026-12-28); asks/2026-12-19-architecture-reframe.md (archived: docs-decisions-2026-12-28); and 3 more. Capability: VI-platform/layers.feature. Rows: OR-9503, OR-9505, OR-9547.
 
 ### DR-248 · The consequence policy allows five classes only · 2026-12-15 · active
@@ -1768,6 +1768,26 @@ Source: asks/2026-12-28-process-views-first.md (the owner's words, and an extern
 
 "it's not clear where the world model or world assembly itself would live … maybe worth a bit of research into what architecture goals come *after* this". A world "independently constructible, queryable, inspectable and transformable without a campaign, player, renderer or necessarily a Kyr source file", relations its one authority. The builder's call: investigated beside the path, and on the evidence adapted, not extracted: what a world lacks is a change that brings an entity in (OR-10483), which stands after the runtime's contract and before the undertaking; the first real generator shapes the rest; no package of it before the others. World assembly and story assembly share the binder and its trace, no more until the undertaking exists.
 Source: asks/2026-12-28-independent-world.md (the owner's words and brief, and an external review). Rows: OR-10482, OR-10483.
+
+### DR-359 · The builder decides; the bible's thirteen open decisions taken · 2026-12-28 · active
+
+"I agree with your recommendations but in general don't defer to me; use your best judgment." Direction-level choices are the builder's too, written down with their trade-off and reversible; what stays the owner's is what cannot be taken back or goes outward. Taken on that word:
+
+1. **The ratchet ledger:** what stands at none is a rule and has no line; the landing writes the falls; speech and presences are only reported. The cost: a fall is held from the landing, not from the commit.
+2. **The extraction gate** is DR-247's six conditions, with contract suites that name no Westernesse. The runtime's and the player's suites may be cut into folders of their own before it; no package is.
+3. **The roster:** kyr-interpreter retired into kyr-lang, where it already is (DR-243 superseded); kyr-rules is gamma's, `test:combat` its beginning.
+4. **The word-read census** is widened to src/campaign and src/rules (OR-9547) before "near zero" is said. Its number will rise once, by the scope alone.
+5. **The installed domain** is gamma's, dormant until the undertaking stands; not retired.
+6. **kyr-lang** gets no standing stream: its contract lets a helper work on it alone when one is wanted (DR-343).
+7. **The count:** literal adventure words are budgeted and fall; a table's prose is counted once and reported.
+8. **A fishing hut** keeps its two stand-ins by day and its land's painting otherwise; one of its own waits for the next batch of paintings (OR-10420).
+9. **Set works:** two may stay whole, Book of Faces and Hessel, each still installed through the shared machinery. Every other adventure dissolves.
+10. **Exit 3** is met by every target measured and said unmet, the start under a snapshot (DR-286: a direction).
+11. **Beta ends on its readings,** judged at each sprint's close; no date.
+12. **r5 is gamma's ground alone;** feel takes what play finds broken, and leads the round after.
+13. **Register bankruptcy:** at the sprint's close, by the sweep's rule C, each row's text kept at the archive tag. Not before: the sprint's readings count those rows.
+
+Source: asks/2026-12-28-best-judgment.md. Supersedes: DR-243. Capability: VI-platform/layers.feature. Rows: OR-9547, OR-10420.
 
 ## Done
 

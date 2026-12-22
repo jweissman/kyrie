@@ -257,7 +257,7 @@ so that a later split is seen coming; the evidence is against making it (OR-1048
 work in hand and no gate: of 105 failed CI runs it would have shown a failure in 27.
 
 **The ledger of ratchets, by component** (762 entries, 51 groups, read against what each has caught):
-- **About 190 stand at zero** and could be plain rules: nothing loosened, and fewer lines for branches to conflict on.
+- **204 stood at zero** and are plain rules now, with no line: nothing loosened, and nothing for branches to conflict on.
 - **Each group goes to its component** (the language's, the rules', the runtime's, the player's), run in that component's
   gate and at the landing.
 - **The world's and play's** (quality, quantity, the adventure, repetition and thread censuses) are the nightly's.
@@ -265,7 +265,8 @@ work in hand and no gate: of 105 failed CI runs it would have shown a failure in
   landing and never by hand.
 - **Two are only reports** (speech, presences): neither is known to have caught anything.
 
-No group is retired or moved until the owner rules (bible §9).
+Ruled 28 December (DR-359): the first, fourth and fifth are built (ratchets-1228, 762 entries to 552); the second and
+third follow as each component gets its gate.
 
 ## The tracks
 

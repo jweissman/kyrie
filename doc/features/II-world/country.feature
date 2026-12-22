@@ -462,8 +462,8 @@ Feature: Countries and regions
   Scenario: A painting of a fishing hut's own
     Wanted: the fishing-hut by a lake (OR-10375) is painted by stand-ins, the hermitage by the lake when dry and the reed
       landing in rain and fog, neither of them a fisher's hut; in snow, at dusk and by night it falls to its land's |
-      the bible's section 9.8: which painting a hut takes is the owner's
-    How: the owner's choice, or a commission; then data/paintings/scenery.json's fishing-hut
+      DR-359: the stand-ins stay until the next batch of paintings brings one of its own
+    How: one commissioned with the next batch; then data/paintings/scenery.json's fishing-hut
     Status: open (28 Dec)
     When: M22-gamma, World
 

@@ -626,22 +626,8 @@ Stage B's ground; gamma is C and D.**
 
 ## 9. Open decisions
 
-Waiting on the owner:
-
-1. **The ledger of ratchets by component:** its 190 zeros made plain rules, the bookkeeping written by the landing, two
-   groups (speech, presences) only reported. The lead recommends all three; the table is in the critical paths.
-2. **The extraction gate stated once,** and whether runtime and player contract suites may be cut before it.
-3. **The package roster:** kyr-interpreter retired into kyr-lang; kyr-rules in beta or gamma.
-4. **The word-read census widened** to the runtime. The lead recommends yes.
-5. **The installed domain** (Kyr as the ontology's authority): gamma's, or retired.
-6. **kyr-lang as its own stream,** its contract in place: a builder of its own from here, or as helpers are wanted.
-7. **The count:** literal adventure words budgeted, a table's prose counted once.
-8. **Which painting a fishing hut takes** (none of its own today: OR-10420).
-9. **Set works:** may one or two woven mysteries stay whole?
-10. **Exit 3:** is "measured and said unmet, the start under a snapshot" enough?
-11. **Beta's end:** a date, or these readings.
-12. **r5's scope:** gamma's ground alone, or half on feel.
-13. **Register bankruptcy:** the sweep's rule C (227 rows) and the record's compaction.
+Nothing waits on the owner. The thirteen decisions that did were taken on 28 December
+([DR-359](DECISIONS.md)), each with its trade-off, and any can be taken back.
 
 ## 10. Where to read more
 
