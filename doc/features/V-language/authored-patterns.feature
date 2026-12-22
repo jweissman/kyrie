@@ -252,9 +252,18 @@ Feature: Generated stories that play authored patterns with local people, places
       a relation for it; a role left unbound takes the situation's own default; a role's pronoun and calling are read
       in its strings; and a role named as shared vocabulary is refused at its own line, not at the host's | the
       story-shapes prototypes' third blocker, 28 December (mission-22/beta/story-shapes-findings.md)
-    Status: open (28 Dec)
-    How: Stagings and StagingRoles in packages/kyr-lang. Threads and beats, the fourth and fifth, are OR-2220's; a role
-      cast by calling is OR-8870
+    Spec: test/small/staged-roles.test.ts
+    In: a situation's role
+    Test: is bound to a condition, which holds and lapses as its host has it
+    Status: closed (28 Dec, roles-1228): a role of type query is bound to a condition written in place, which the host
+      keeps as a Query of its own, or to a Query's name; a role in the manifest's optional, left unbound, keeps the
+      situation's own declaration of it; {their guest} and {calling guest} say a role's pronoun and what their Role says
+      they are, in a line, a label or a drawn name; and a relation, measure or query named as the shared rules' own is
+      refused at the line of the situation that declares it (StagingRoles.misdeclared). packages/kyr-lang's
+      staging-roles and observation-text prove the language's part alone. The kin-come prototype's second roll opens on
+      the first's end with no rule of its host's (test/small/story-shapes-table). A query role is asked of nothing: one
+      asked of someone is a relation's still
+    How: Threads and beats, the fourth and fifth blockers, are OR-2220's; a role cast by calling is OR-8870
     When: M22-beta r5, Instruments
 
   @OR-10451 @P3 @requirement

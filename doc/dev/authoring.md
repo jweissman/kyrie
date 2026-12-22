@@ -247,6 +247,25 @@ it becomes: read this when a script does not do what you meant), and `bin/kyrie 
 
 ## 5. Situations and incidents
 
+**Staging one from Kyr.** A module stages a situation of the library by its name, and binds each of its roles: to a
+person, a place, a relation or a measure of its own, or, where the role is a `query`, to a condition or a Query's name.
+
+```kyr
+Stage call "a caller at the house" of caller at hall {
+  guest bound to hobb.
+  due bound to sentFor(hobb) and hour(clock) >= 17.
+}
+```
+
+- **A condition's role** has `"type": "query"` in the situation's manifest, and the situation declares it as a Query
+  asked of nothing (`Query due() means at(party, door).`) and reads it as `due()`.
+- **A default** is the situation's own declaration of the role. List the role in the manifest's `optional`, and a
+  staging may leave it unbound.
+- **Speaking of a role:** `{guest}` is their name, `{they guest}`, `{them guest}` and `{their guest}` their pronoun,
+  and `{calling guest}` what their Role says they are ("a carter"). A capital is kept (`{Their guest}`).
+- **A role needs a name of its own.** A relation, measure or query named as one of the shared rules' (`settled`) is
+  refused where the situation declares it.
+
 A `Situation` says what a bounded scene *is*: the incidents to deal with, which one is the core, where it turns and
 when it is done. It lowers to a semantic record, not to rules, so declaring one changes no play (but for `Left`, below); it gives the tools,
 the aims and the gold lead something to read. The proving spec is `test/small/situations.test.ts`; the compiler is
