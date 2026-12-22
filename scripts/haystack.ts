@@ -74,8 +74,9 @@ export class Haystack {
     return value;
   }
   static rows(): Row[] { return RegisterTickets.every(); }
+  private static kinds?: ReturnType<typeof RegisterKinds.read>;
   static kind(row: Row): Kind {
-    return row.kind ?? RegisterKinds.kind(row.id, RegisterKinds.read());
+    return row.kind ?? RegisterKinds.kind(row.id, this.kinds ??= RegisterKinds.read());
   }
   static selected(o: Options): Row[] {
     const state = this.value(o, 'state'), kind = this.value(o, 'kind'), cap = this.value(o, 'capability');
