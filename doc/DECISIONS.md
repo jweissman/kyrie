@@ -1734,6 +1734,11 @@ Source: asks/2026-12-28-arch-review-streams.md (the owner's words, and an extern
 "a single test was like 90% of the weight of `check:fast`, we should exclude/quarantine it if you think that's the right move -- casting-audit." The builder's call: a slow, deterministic spec is moved out of test/small to CI's lane with its kept time measured (test/casting-audit: about 15 s with the parse cache cold, 0.65 s warm, kept at a warm 92 ms), never quarantined; quarantine stays for flaky specs with a replacement. And "integrate `agent/srd-breadth-20261220` if you have bandwidth": landed through the gate on its own green full lane.
 Source: asks/2026-12-28-srd-breadth-casting-audit.md.
 
+### DR-352 · Helpers overnight, on debt and the gates; one lander · 2026-12-28 · active
+
+"spin up some background helpers. Try to press overnight and close as much arch and tech debt as you can, and try to make some progress on the major gates!" DR-343 is lifted for the night: helpers build on branches of their own over disjoint files, and the lead alone lands, one at a time.
+Source: asks/2026-12-28-overnight-helpers.md. Rows: OR-10373, OR-10374, OR-10361.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
