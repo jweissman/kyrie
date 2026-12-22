@@ -9,10 +9,9 @@ import type { ProcessBar, ProcessDue, ProcessSource, ProcessWaits } from './proc
 // What a process waits on as one world stands, each part worked out once for that world as it is first asked, and what
 // it read noted again wherever it is used again (WorldMemo).
 export class ProcessWaiting implements ProcessWaits {
-  private readonly needs: Waited;
-  constructor(private readonly at: ProcessSource, private readonly of: Objective) {
-    this.needs = ProcessNeeds.of(at.module, of.id, of.when);
-  }
+  constructor(private readonly at: ProcessSource, private readonly of: Objective) {}
+  // Read as first asked, never as the process is made: every aim held is, only to be asked whether it is open.
+  private get needs(): Waited { return ProcessNeeds.of(this.at.module, this.of.id, this.of.when); }
   private get player(): string { return this.at.playerActor ?? 'party'; }
   private once<T>(part: string, read: () => T): T {
     return ProcessMemo.once(this.at, `${this.of.id}|${this.player}|${part}`, read);
