@@ -56,6 +56,14 @@ class Newest {
       // and its head (the sign that it goes on), or is under it whole.
       const half: string[] = [], box = col?.getBoundingClientRect();
       if (col && box) {
+        // What covers them stands at the column's own edge, over its padding (a sliver of the next line had shown past
+        // it: the contact sheets of 28 December).
+        const own = getComputedStyle(col);
+        for (const [on, band, side, pad] of [['data-more', '::after', 'bottom', own.paddingBottom],
+          ['data-above', '::before', 'top', own.paddingTop]] as const) {
+          const at = getComputedStyle(col, band)[side];
+          if (col.hasAttribute(on) && parseFloat(at) !== -parseFloat(pad)) { half.push(`${band} ${side} ${at}, not -${pad}`); }
+        }
         const px = (side: string, on: string) => col.hasAttribute(on)
           ? parseFloat(col.style.getPropertyValue(side)) || 0 : 0;
         const foot = box.bottom - px('--cut-foot', 'data-more'), head = box.top + px('--cut-head', 'data-above');
