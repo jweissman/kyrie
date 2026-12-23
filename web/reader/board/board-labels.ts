@@ -18,8 +18,11 @@ interface Label {
 // the name it was told by over the mist, where it is said to be (a town, its name); something not made out, a
 // question.
 export class BoardLabels {
-  // Half a sign's plate, by which a sign stands centred over its place, its name to the right of it.
-  private static readonly HALF = 13.5;
+  // Half the room a sign's plate takes across, by which a sign stands centred over its place, its name to the right of
+  // it: 27 px for every sign, a smaller plate (a way's, one only heard of) by its margins (book.css, .board-sign i:
+  // test/small/board-sign-width). It is not the sign's height, a way's 21: read by that, a way held at the edge of the
+  // safe zone had stood 6 px past it.
+  static readonly HALF = 13.5;
   readonly layer = document.createElement('div');
   private readonly labels: Label[] = [];
   private readonly v = new Vector3();
@@ -173,7 +176,7 @@ export class BoardLabels {
       // Within the safe zone: a label at the edge of the view is drawn just inside it, beside its hex, still to be
       // chosen (the owner, 11 November late: never a place made hard to reach by the edge of the screen).
       const drawn = l.town ? new DOMRect(box.left + p[0] - l.w / 2 - 3, box.top + p[1] - l.h - 2, l.w + 6, l.h + 4)
-        : new DOMRect(box.left + p[0] - half, box.top + p[1] - l.h / 2, l.h, l.h);
+        : new DOMRect(box.left + p[0] - half, box.top + p[1] - l.h / 2, half * 2, l.h);
       const at = BoardLabels.inside(drawn, safe);
       const r = at.r, q = [p[0] + at.dx, p[1] + at.dy];
       l.el.style.transform = `translate(${l.town ? '-50%, -100%' : `-${half}px, -50%`}) `
@@ -184,13 +187,16 @@ export class BoardLabels {
       l.el.classList.toggle('away', clash && !kept);
       if (clash && !kept) { continue; }
       taken.push(r);
-      if (l.name && !l.name.hidden && !l.town) { named.push([l, new DOMRect(r.right, r.y, l.w - l.h, l.h), on]); }
+      // The name where it stands in its sign, as wide as it is now it is shown (a sign is measured with its name away).
+      if (l.name && !l.name.hidden && !l.town) {
+        named.push([l, new DOMRect(r.left + l.name.offsetLeft, r.y, l.name.offsetWidth, l.h), on]);
+      }
     }
     // The names beside the signs after every sign: a name that would cover a sign or another label gives way to it,
     // and one that would run past the safe zone, its sign still there to choose (and named on its card when chosen).
     for (const [l, r, on] of named) {
-      const past = r.left + l.name!.offsetWidth + 6 > safe.right;
-      if (past || (!on && BoardLabels.clash(r, taken))) { l.name!.hidden = true; } else { taken.push(r); }
+      const past = r.right > safe.right || (!on && BoardLabels.clash(r, taken));
+      if (past) { l.name!.hidden = true; } else { taken.push(r); }
     }
   }
   // The safe zone as the page lays it out (--safe-* in foundations.css), measured from an element set by it.

@@ -2,6 +2,8 @@
 import type { Page } from 'playwright-core';
 import { MonoBrowser } from '../test/support/mono-browser';
 import type { MonoDriver } from '../test/support/mono-driver';
+import { PlacePages } from '../test/support/place-pages';
+import { Rail } from '../test/support/rail';
 import { SheetHour } from './contact-sheet-hour';
 import { SheetWalks, type SheetRun } from './contact-sheet-walks';
 
@@ -33,7 +35,7 @@ export class SheetRail {
     if (await back.count()) { await back.click(); await d.settle(); }
     // Yourself pressed (the person lens's page): its one glyph lit, its rows, Back to the four.
     await cam.step('yourself', 'Yourself pressed: the person lens\'s page, its glyph on', async () => {
-      await page.locator('.scene-rail [data-choice="place:self"]').first().click(); await d.settle();
+      await SheetRail.yourself(page, d);
     });
     // Look opened over Yourself's page: one lens on, Look's mark pressed and Yourself's not (OR-9216); the diamond lit
     // by the pips of the lenses it folds (OR-9215).
@@ -43,7 +45,7 @@ export class SheetRail {
       if (await look.isVisible()) { await look.click(); await d.settle(); }
     });
     await page.keyboard.press('Escape'); await d.settle();
-    await page.locator('.scene-rail [data-choice="place:self"]').first().click(); await d.settle();
+    await SheetRail.yourself(page, d).catch(SheetHour.none);
     await cam.step('compass', 'The compass taken up: the ways within the hex', () => SheetRail.compass(page, d));
     await page.keyboard.press('Escape'); await d.settle();
     await cam.step('climb', 'The shrine\'s tower climbed: what is seen, told as words', async () => {
@@ -51,12 +53,9 @@ export class SheetRail {
       for (const way of [/^exit:region__s1_green/, /^exit:region__s1_shrine/]) {
         await d.pick(c => way.test(c.id), String(way));
       }
-      // The tower among the things at hand, a page of the place's one menu, and its climb within it.
-      for (const row of [/^Things at hand/, /tower/i, /^Climb/]) {
-        const climb = page.locator('ol.led li', { hasText: /^Climb/ });
-        const at = await climb.count() ? climb : page.locator('ol.led li', { hasText: row });
-        await at.locator('button').first().click(); await d.settle();
-        if (at === climb) { break; }
+      // The tower wherever the place's one menu and its lenses hold it, and its climb on its own page.
+      for (const row of ['ol.led li:has-text("tower") button', 'ol.led li:has-text("Climb") button']) {
+        if (await PlacePages.seek(page, row, () => d.settle())) { await page.locator(row).first().click(); await d.settle(); }
       }
     });
     await cam.step('lenses-had', 'The lenses had: the rail unfolded where one of them holds something', async () => {
@@ -65,6 +64,10 @@ export class SheetRail {
       await hour.to('region__s1_green');
     });
     await page.close();
+  }
+  // Yourself pressed, folded behind the diamond at rest or out on the rail (Rail).
+  private static async yourself(page: Page, d: MonoDriver): Promise<void> {
+    await Rail.click(page, `.scene-rail ${PlacePages.self}`); await d.settle();
   }
   // The compass's mark pressed, where it stands; else the places lens's, as before the compass was a tool of its own.
   private static async compass(page: Page, d: MonoDriver): Promise<void> {

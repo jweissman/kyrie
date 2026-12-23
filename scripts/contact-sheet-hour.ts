@@ -227,5 +227,5 @@ export class SheetHour {
     const mono = (window as unknown as { kyrieMono: { inspect(): { combat?: { ours: boolean } } } }).kyrieMono;
     return !!mono.inspect().combat?.ours;
   }
-  private static none(): void { /* nothing opened to put away */ }
+  static none(): void { /* nothing opened to put away */ }
 }
