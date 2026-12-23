@@ -23,6 +23,8 @@ const m = ModuleParser.parse(`Module t "T" { Kind thing. Kind clock. Entity cloc
 const [meal, bell, dusk] = m.rules!;
 const tick = (w: World, n: number): World => w.apply([{ kind: 'set', call: call('watch', 'clock'),
   value: ModuleWriter.number(n) }, { kind: 'set', call: call('hour', 'clock'), value: ModuleWriter.number(10 - n) }]);
+const tickless = (w: World, n: number): World => w.apply([{ kind: 'set', call: call('watch', 'clock'),
+  value: ModuleWriter.number(n) }]);
 // Whether the pass would ask a rule in this world: woken by what it reads, or its reading come to it.
 const asked = (w: World, rule = meal!) => {
   const wakes = RuleWakes.of(m);
@@ -65,6 +67,20 @@ describe('a rule held to the clock', () => {
     CampaignTick.instances(meal!, w);
     w = w.apply([{ kind: 'set', call: call('nextMeal', 'goat'), value: ModuleWriter.number(2) }]);
     expect(asked(w)).toBe(true);
+  });
+  // The clock's reading comes, whenever it was last written, so a rule another part keeps from holding is held on that
+  // one: guests no one has met were asked again as their hour came round (the golden walk's newcomers, 28 December).
+  it('is held on another part that fails alone before the clock, though the clock was written longer ago', () => {
+    const late = ModuleParser.parse(`Module u "U" { Kind thing. Kind clock. Entity clock: clock "the clock".
+      Measure watch(clock). Relation met(thing). Relation gone(thing). Entity guest: thing "the guest".
+      Rule leaves when watch(clock) >= 5 and met(guest) { Assert gone(guest). }
+      Goal false. }`), leaves = late.rules![0]!;
+    const w = tickless(new World(late), 1).apply([{ kind: 'assert', call: call('met', 'guest') }])
+      .apply([{ kind: 'retract', call: call('met', 'guest') }]);
+    expect(CampaignTick.instances(leaves, w)).toEqual([]);
+    expect(RuleWakes.of(late).why(leaves, w)!.keys.map(k => KeyedReads.said(k))).toEqual(['met(guest, ·)']);
+    const there = tickless(w, 5).apply([{ kind: 'assert', call: call('met', 'guest') }]);
+    expect(CampaignTick.instances(leaves, there)).toHaveLength(1);
   });
   it('holds a closed part to its watch, and a reading that falls to where it waits', () => {
     let w = tick(new World(m).apply([...m.initial, { kind: 'assert', call: call('shut') }]), 1);

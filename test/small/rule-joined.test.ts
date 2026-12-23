@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'bun:test';
 // The campaign's tick first: Kyr's entry, loaded first, meets the language's inner cycle half-made (OR-542).
 import { CampaignTick } from '../../src/campaign/campaign-tick';
-import { ModuleParser, ModuleWriter, World, type Change, type Module } from 'kyr-lang';
+import { ModuleLine, ModuleParser, ModuleWriter, World, type Change, type Module } from 'kyr-lang';
 import { ReadsOracle } from '../../src/campaign/reads-oracle';
 import { RuleWakes } from '../../src/campaign/rule-wakes';
 
@@ -61,13 +61,13 @@ describe('a rule held idle across a module joined to the world', () => {
       for (const rule of yard.rules!) { CampaignTick.instances(rule, w.withModule(other)); }
     } finally { seen.done(); }
     expect(seen.asked).toEqual([]);
-    expect(RuleWakes.descends(other, yard)).toBe(false);
+    expect(RuleWakes.descends(other, ModuleLine.mark(yard))).toBe(false);
   });
   it('is held through joins at any remove, and keeps no module joined from alive', () => {
     const a = joining(yard, []), b = joining(a, []);
     RuleWakes.joined(yard, a); RuleWakes.joined(a, b);
-    expect(RuleWakes.descends(b, yard)).toBe(true);
-    expect(RuleWakes.descends(yard, b)).toBe(false);
+    expect(RuleWakes.descends(b, ModuleLine.mark(yard))).toBe(true);
+    expect(RuleWakes.descends(yard, ModuleLine.mark(b))).toBe(false);
     expect(RuleWakes.descends(b, undefined)).toBe(false);
   });
 });

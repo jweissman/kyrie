@@ -34,6 +34,8 @@ export class Stamps {
   static key(name: string, arg: string, at: 0 | 1 = 0): string {
     return `${name}${at ? Stamps.second : Stamps.mark}${arg}`;
   }
+  // Whether a key is of this first argument, whatever name it is asked of.
+  static of(key: string, arg: string): boolean { return key.endsWith(`${Stamps.mark}${arg}`); }
   fork(): Stamps {
     const next = new Stamps();
     next.names = this.names.fork(); next.by = [this.by[0].fork(), this.by[1].fork()];

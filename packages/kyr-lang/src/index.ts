@@ -82,7 +82,7 @@ export { VocabularyContext, type CallingMade, type KindMade, type KindReads, typ
 } from './vocabulary';
 export { VoiceWords, type Speaking } from './voice-words';
 export { World } from './world';
-export { ModuleLine } from './module-line';
+export { ModuleLine, type LineMark } from './module-line';
 export { WorldConstructs, type ChangeSpec, type EventSpec, type PassageSpec, type StateSpec, type ThingSpec
 } from './world-constructs';
 export { WorldMemo } from './world-memo';

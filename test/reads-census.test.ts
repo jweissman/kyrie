@@ -134,6 +134,10 @@ import kept from '../ratchets.json';
 // serve: groundings 2,588 -> 2,582, nothing 2,141 -> 2,135 and settled unmet 1,698 -> 1,692, the same six fewer.
 // trail-1228 (OR-8127, 28 December): what a company has done is heard of in the two nearest towns, and a story the
 // land grew in the nearest: the shared rules that say who has heard are solved as a day turns, rules 4,021 -> 4,033.
+// parser-1228 (28 December): a campaign begins in the world its modules were joined into, whose stamps are each fact's
+// own (OR-9821), and seven rules were held on the clock where they had been on who is there: 4,031 -> 4,038. A part
+// that reads the clock is held on only where no other fails alone (RuleHolds.stays): 4,038 -> 3,948, the same rules
+// holding. The groundings (2,529), nothing (2,084) and settled unmet (1,730) are main's, not written here as they fell.
 // planner-1228 (OR-10482): who a traveller has at home is bound by the planner, and the first town's traveller no
 // longer has theirs where the walk goes: held 583 -> 582 (region__s1_traveller_homecoming held 1 -> 0), the rest
 // the same.

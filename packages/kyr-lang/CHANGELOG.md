@@ -3,6 +3,7 @@
 One line for each version of the package's public surface (exports.json, held by test/public-exports), newest first. A
 minor version took something away or changed it; a patch only added.
 
+- 0.8.0: whether a module was joined from another is asked by that one's mark in its line (`ModuleLine.mark(module)`, a `LineMark`; `ModuleLine.descends(module, mark)`, which had taken the module), so that the answer is the same once the modules between are collected.
 - 0.7.1: a world may be given changes to hold as they are, their calls its own and not copies of them (`World.apply(changes, held)`), by a caller that writes to them no more.
 - 0.7.0: ModuleParser is how Kyr is read and no more (`parse`, `parseWithin`, `whole`, `chunked`, `predicate` and the like, its `grammar` and `semantics`): the sixty-odd members that are one grammar rule's action each (`Anchor`, `BuysPart`, `ThingKind`), and `ast`, `list`, `text`, `consequences` and `located` beside them, are the package's own ModuleGrammar's, which is not exported.
 - 0.6.1: a staging's role may be bound to a variable of its `when`, and is whoever or whatever that condition finds as the story comes into the world (`guest bound to ?who`; `StagingSpec.found`), refused where the condition does not find it or finds it as another type.

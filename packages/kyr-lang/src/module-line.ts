@@ -1,5 +1,9 @@
 import type { WorldDefinition } from './world-definition';
 
+// Where a module stands in its line, itself held weakly, so that what is held by it (a rule held idle) keeps
+// no module alive, and knows its line still once the modules between are gone.
+export interface LineMark { readonly of: WeakRef<WorldDefinition>; readonly from?: LineMark; readonly depth: number }
+
 // Which module a module was joined from (ModuleInstallations.prepare: an installation's join, which only adds: its
 // entities, relations, rules and queries appended to the lists it was joined to, what was there kept as it was, its
 // facts written into the world as writes; or Introduced's, who and what came into the world as itself, appended the
@@ -7,18 +11,29 @@ import type { WorldDefinition } from './world-definition';
 // CreatureFacts.declared) is carried to the module joined from it, extended by what was added, not worked out over it
 // whole again. Held weakly, so that no module is kept alive by those joined from it.
 export class ModuleLine {
-  private static readonly parents = new WeakMap<WorldDefinition, WeakRef<WorldDefinition>>();
+  private static readonly marks = new WeakMap<WorldDefinition, LineMark>();
   static joined(from: WorldDefinition, to: WorldDefinition): void {
-    if (from !== to) { this.parents.set(to, new WeakRef(from)); }
+    if (from === to) { return; }
+    const mark = this.mark(from);
+    this.marks.set(to, { of: new WeakRef(to), from: mark, depth: mark.depth + 1 });
+  }
+  static mark(module: WorldDefinition): LineMark {
+    let mark = this.marks.get(module);
+    if (!mark) { mark = { of: new WeakRef(module), depth: 0 }; this.marks.set(module, mark); }
+    return mark;
   }
   // The module it was joined from, where that is still held.
   static from<D extends WorldDefinition>(module: D): D | undefined {
-    return this.parents.get(module)?.deref() as D | undefined;
+    return this.marks.get(module)?.from?.of.deref() as D | undefined;
   }
-  // Whether a module was joined, at any remove, from this one.
-  static descends<D extends WorldDefinition>(module: D, from: D | undefined): boolean {
-    for (let m = this.from(module); from && m; m = this.from(m)) { if (m === from) { return true; } }
-    return false;
+  // Whether a module was joined, at any remove, from the one of this mark, held still or not: read by the modules
+  // themselves, a line had ended at the first of them collected, and what was held idle was worked out again or not by
+  // when that was.
+  static descends(module: WorldDefinition, from: LineMark | undefined): boolean {
+    if (!from) { return false; }
+    let at = this.mark(module).from;
+    while (at && at.depth > from.depth) { at = at.from; }
+    return at === from;
   }
   // The nearest module it was joined from, at any remove, of which something is kept (a batch of installs joins each
   // module after the last one read: only the last is projected), and what is kept of it.

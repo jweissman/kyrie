@@ -8,7 +8,7 @@ import { Agency } from './agency';
 import { ActionTime } from './action-time'; import { EventDelta } from './event-delta';
 import { CreatureFacts } from './creature-facts';
 import { Planner } from './planner';
-import { ModuleWriter, World, KeyedReads, Reads, WorldReads, type Call, type Change,
+import { ModuleLine, ModuleWriter, World, KeyedReads, Reads, WorldReads, type Call, type Change, type LineMark,
   type Module, type Operator, type Predicate, type WorldRule, type WorldState, KyrObservations } from 'kyr-lang';
 import { Anchoring } from './anchoring';
 import { Journey } from './journey';
@@ -26,10 +26,12 @@ export interface PendingAction { action: string; until: number }
 // idle by (KeyedReads), and their stamps where it was found so; the part of its condition it is held idle by, where one
 // keeps it from holding alone (RuleHolds); the module it was found idle in, weakly: a rule not asked again since a
 // module was joined (a placement taken up, a country drawn) had kept the module it was found idle in, and every index
-// made of it, alive for the rest of the game (OR-2401).
+// made of it, alive for the rest of the game (OR-2401); and that module's mark in its line, which holds nothing of it
+// and is known still once it is gone (ModuleLine).
 // timer: where it is held to a reading of the clock, when that lets it hold (RuleTimers).
 interface Idle {
-  reads: string[]; held?: string[]; part?: Predicate; stamped?: number[]; module?: WeakRef<Module>; timer?: Timer;
+  reads: string[]; held?: string[]; part?: Predicate; stamped?: number[]; module?: WeakRef<Module>; mark?: LineMark;
+  timer?: Timer;
 }
 export interface TickHost {
   readonly world: World; readonly module: Module; readonly playerActor: string | undefined;
@@ -451,11 +453,9 @@ export class CampaignTick {
     if (this.afresh) { return this.found(rule, world); }
     let idle = this.idle.get(rule);
     if (!idle) { idle = { reads: Reads.names(world.module, [rule.when]) }; this.idle.set(rule, idle); }
-    let same = idle.module?.deref() === world.module;
+    let same = idle.mark === ModuleLine.mark(world.module);
     // Held in a module this one was joined from: held here, on what it was held on (see RuleWakes.joined).
-    if (!same && RuleWakes.descends(world.module, idle.module?.deref())) {
-      this.carried(rule, idle, world); same = true;
-    }
+    if (!same && RuleWakes.descends(world.module, idle.mark)) { this.carried(rule, idle, world); same = true; }
     if (same && world.agrees(idle.held ?? idle.reads, idle.stamped) && !RuleTimers.due(idle.timer, world)) {
       this.oracle?.(rule, world, 'unwritten'); return [];
     }
@@ -477,7 +477,7 @@ export class CampaignTick {
   // A rule held idle in a module this world's was joined from, filed again in this one at the stamps it was held at:
   // asleep where none of its keys has been written since, woken where one has.
   private static carried(rule: WorldRule, idle: Idle, world: World) {
-    idle.module = new WeakRef(world.module);
+    idle.module = new WeakRef(world.module); idle.mark = ModuleLine.mark(world.module);
     if (idle.held) { RuleWakes.of(world.module).file(rule, idle.held, idle.stamped!, world); }
     if (idle.timer) { this.timers(world.module).add(rule); }
   }
@@ -491,7 +491,7 @@ export class CampaignTick {
     const was = idle.module?.deref();
     if (was !== world.module) {
       if (was) { RuleWakes.of(was).free(rule); }
-      idle.module = new WeakRef(world.module);
+      idle.module = new WeakRef(world.module); idle.mark = ModuleLine.mark(world.module);
     }
     const wakes = RuleWakes.of(world.module);
     if (idle.held) { wakes.file(rule, idle.held, idle.stamped!, world); } else { wakes.free(rule); }

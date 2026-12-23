@@ -98,16 +98,12 @@ describe('a placement held back until it is neared', () => {
   }, 30000);
   it('holds the rules idle before it across its join, each held to the full computation', async () => {
     const lazy = await Lazily.start(true), descends = spyOn(RuleWakes, 'descends');
-    // ModuleLine holds parents weakly. Keep the arguments of every join alive for this proof of reuse,
-    // including intermediate modules in the same batch, so collection cannot select the cold path.
-    const joined = spyOn(RuleWakes, 'joined');
     try {
       await ReadsOracle.during(async () => { for (const command of walk) { await Played.perform(lazy, command); } });
       expect(LazyProof.pending(lazy.campaign)).toEqual([]);
-      expect(joined.mock.calls.length).toBeGreaterThan(0);
       expect(descends.mock.results.filter(r => r.value === true).length).toBeGreaterThan(50);
       expect(ReadsOracle.checked.rules).toBeGreaterThan(1000);
-    } finally { joined.mockRestore(); descends.mockRestore(); }
+    } finally { descends.mockRestore(); }
   }, 30000);
   // Taken up between frames (OR-6680): the session's own step, take-up:<ids>, taken where the company comes within two
   // hexes of it (as a page's host takes it while the player reads), so that the command that comes near finds it in

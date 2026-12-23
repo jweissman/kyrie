@@ -1,5 +1,5 @@
 {
- "version": "0.7.1",
+ "version": "0.8.0",
  "world": {
   "Arithmetic": "interface { kind, left, op, right }",
   "Asked": "interface { every?, ids, names, of? }",
@@ -39,7 +39,7 @@
   "Reads": "class { static names }",
   "Signature": "interface { exclusive, most?, name, private?, roles?, types }",
   "SlotReads": "type Map<Map<string, unknown>, [ Map<string, unknown>, KeptRuns ]>",
-  "Stamps": "class { agree, displaced, fork, of, stamp, static few, static key, static mark, static second, write, written }",
+  "Stamps": "class { agree, displaced, fork, of, stamp, static few, static key, static mark, static of, static second, write, written }",
   "Value": "type NumberValue | Call | Arithmetic | Count",
   "World": "class { admits, agrees, apply, changes, changesSince, declares, delta, describe, differing, due, held, holds, introduce, introduced, key, measured, measures, measuresOf, module, number, of, one, placed, related, relatedTo, relates, relationNames, sameAs, sameLine, snapshot, solve, stamp, stamped, stamping, static format, static hash, static key, static literal, static named, static variables, test, view, withModule }",
   "WorldChange": "class { static delta, static of, static read }",
@@ -145,6 +145,7 @@
   "LandChart": "interface { blocks?, cover, falls?, forms?, glosses?, grounds?, height, kinds?, parts, places, rivers, roads, rooms?, signs?, springs?, width }",
   "Lens": "type 'lens_talk' | 'lens_go' | 'lens_look' | 'lens_wait' | 'lens_search'",
   "Lesson": "class { static change }",
+  "LineMark": "interface { depth, from?, of }",
   "LocalCallingSpec": "interface { description?, id, levels, like, name, playable?, qualities, teaches }",
   "LocalKindSpec": "interface { base, description?, grants?, id, mass?, name, slot?, teaches?, use?, worth? }",
   "LocalPeopleSpec": "interface { callings, description?, grants, homeland?, id, name, nameGroup?, never, playable?, qualities, teaches }",
@@ -172,7 +173,7 @@
   "MilestoneSpec": "interface { id, title, when, worth }",
   "Milestones": "class { static achieved, static actions, static lower, static parse, static talk, static talked, static when, static worth }",
   "ModuleCompiler": "class { instantiate, static aspects, static unique, validate }",
-  "ModuleLine": "class { static added, static descends, static from, static joined, static nearest }",
+  "ModuleLine": "class { static added, static descends, static from, static joined, static mark, static nearest }",
   "ModuleParser": "class { static chunked, static chunkedWithin, static grammar, static parse, static parseWithin, static predicate, static reread, static semantics, static valuesWithin, static whole, static wholeWithin }",
   "ModuleSource": "class { static all, static asText, static asserted, static change, static condition, static description, static discovery, static door, static entity, static field, static filled, static follows, static initially, static is, static item, static kyr, static milestone, static mode, static observe, static observed, static ownKind, static parted, static passage, static person, static place, static read, static set, static sharing, static sources, static templated, static text, static thing, static topic, static twin, static value, static whole, static width, static written }",
   "ModuleWriter": "class { static call, static calls, static change, static conditionCalls, static number, static passage, static person, static predicate, static query, static value, static view, static write }",

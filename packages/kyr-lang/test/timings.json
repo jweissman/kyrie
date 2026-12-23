@@ -24,6 +24,7 @@
     "test/counts.test.ts": 13,
     "test/makings.test.ts": 800,
     "test/measure-bounds.test.ts": 11,
+    "test/module-line.test.ts": 20,
     "test/observation-text.test.ts": 11,
     "test/observed-kyr.test.ts": 9,
     "test/rule-writes-bound.test.ts": 8,

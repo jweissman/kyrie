@@ -29,7 +29,7 @@ describe('what a projection reads of a module joined', () => {
     const made = spyOn(DeclaredJoined, 'made');
     try {
       const { modules, catalog } = await joined(() => made.mockClear()), last = modules.at(-1)!;
-      expect(ModuleLine.descends(last, modules[0])).toBe(true);
+      expect(ModuleLine.descends(last, ModuleLine.mark(modules[0]!))).toBe(true);
       // Each join's carried, none read whole.
       expect(made.mock.calls.length).toBe(0);
       made.mockClear();

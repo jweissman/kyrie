@@ -25,7 +25,7 @@ describe('the bands a module joined waits on the fall of', () => {
         await c.install(outlaws.modules.find(m => m.id === id)!, NodeBundleSource.shared, false, true);
         modules.push(c.module); FallAwaited.of(c.module, 'nobody');
       }
-      expect(ModuleLine.descends(modules.at(-1)!, modules[0])).toBe(true);
+      expect(ModuleLine.descends(modules.at(-1)!, ModuleLine.mark(modules[0]!))).toBe(true);
       expect(whole.mock.calls.length).toBe(0);
       whole.mockRestore();
       const named = new Set<string>();

@@ -1,4 +1,4 @@
-import { ComputedRelations, KeyedReads, WorldReads, type Call, type Module, type Predicate, type World,
+import { ComputedRelations, KeyedReads, Stamps, WorldReads, type Call, type Module, type Predicate, type World,
   type WorldRule, type Picks } from 'kyr-lang';
 
 // What a rule found idle is held on (see CampaignTick.instances), in keyed reads (KeyedReads): the part of its
@@ -10,13 +10,14 @@ import { ComputedRelations, KeyedReads, WorldReads, type Call, type Module, type
 export interface Held { reads: string[]; part: Predicate }
 export class RuleHolds {
   // The part of a rule's condition that keeps it from holding, read longest ago, and its keys; none where no part
-  // fails alone (see blocks).
+  // fails alone (see blocks). One that reads the clock only where no other does: its hour comes, whenever it was last
+  // written, and the rest may never (newcomers no one had met, held to the watch, were asked again as it came).
   static stays(rule: WorldRule, world: World): Held | undefined {
     let best: (Held & { at: number }) | undefined;
     for (const part of this.parts(rule)) {
       const reads = this.blocks(world, part);
       if (!reads) { continue; }
-      const at = Math.max(0, ...reads.map(n => world.stamp(n)));
+      const at = reads.some(k => Stamps.of(k, 'clock')) ? Infinity : Math.max(0, ...reads.map(n => world.stamp(n)));
       if (!best || at < best.at) { best = { reads, part, at }; }
     }
     return best && { reads: best.reads, part: best.part };
