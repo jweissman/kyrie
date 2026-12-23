@@ -134,18 +134,19 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the interior walk, in the browser',
     }
     await w.shot('05-a-thing-looked-at');
     if (await w.count('.glance .lens')) { await d.click('.rail-mark.opens-look'); }
-    // The rats fought in one act (a warrior's by a light: Foregone), then the nest's buck on the fight's page, a target
-    // chosen for the blow, and another from one turn to the next where more than one stands.
+    // The rats fought in one act (Foregone), then the nest's buck on the fight's page, struck by
+    // the hand's own Attack: a target chosen for the blow, and another from one turn to the next, where more than one
+    // stands (test/interior-walk changes it headlessly).
     await d.pick(c => c.id === 'region__s2_u_rats/0:Attack', 'the rats');
     expect((await d.inspect()).mode).not.toBe('combat');
     await w.to('region__s2_u_nest');
     await d.pick(c => c.id === 'region__s2_u_buck/0:Attack', 'the buck');
-    const picked: string[] = []; let foes = 0;
+    const picked: string[] = []; let foes = 0, struck = 0;
     for (let guard = 0; guard < 80 && (await d.inspect()).mode === 'combat'; guard++) {
       const state = await d.inspect();
       if (state.combat?.outcome || state.choices.some(c => c.id === 'onward')) { await d.pick(c => c.id === 'onward', 'go on'); break; }
       if (!state.combat?.ours) { await page.waitForTimeout(40); continue; }
-      if (picked.length < 2 && await w.count('.fight .hand-menu [data-action="attack"]')) {
+      if (picked.length + struck < 2 && await w.count('.fight .hand-menu [data-action="attack"]')) {
         // The fight may end between the hand's being counted and its press: what stands is then read again.
         if (!await w.pressed('.fight .hand-menu [data-action="attack"]')) { continue; }
         const targets = page.locator('.fight .foes .fighter.target');
@@ -159,6 +160,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the interior walk, in the browser',
           picked.push(id ?? '');
           continue;
         }
+        // The one foe left is struck at once, and whom is not asked (the buck, alone in its nest).
+        if (state.combat.foes.filter(f => f.hp > 0).length === 1) {
+          struck++; await page.waitForTimeout(500); continue;
+        }
         // No foe to aim at: the hand closed by its own Attack again, not by Escape, which is the way out of play now
         // (the game's own page, e45d964d0) and had left the fight for it.
         if (!await w.pressed('.fight .hand-menu [data-action="attack"]')) { continue; }
@@ -166,7 +171,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the interior walk, in the browser',
       await d.key('t');
     }
     expect((await d.inspect()).mode).not.toBe('combat');
-    expect(picked.length).toBeGreaterThan(0);
+    expect(picked.length + struck).toBeGreaterThan(0);
     if (picked.length > 1 && foes > 1) { expect(new Set(picked).size).toBeGreaterThan(1); steps.push('target changed'); }
     // The place as it was after the fight: still inside, its compass and its lenses.
     await w.to('region__s2_u_warren');
