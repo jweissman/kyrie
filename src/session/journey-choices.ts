@@ -1,7 +1,7 @@
 import { ChoiceList, type Choice } from '../presentation/choice-list';
 import type { Screen } from '../presentation/screen-types';
 import type { Offered } from './journey';
-import type { CampaignEvent } from '../campaign/campaign';
+import type { CampaignEvent } from '../record';
 
 // A choice a journey can take, by its label under the headings it sits in (see Journey.choices).
 export interface Leaf { label: string; command: string; act?: string; does?: string; grave?: string; was?: string }

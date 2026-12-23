@@ -5,7 +5,7 @@ import { Calendar, type CalendarStart } from '../time/calendar';
 import { Expressions } from '../rules/expressions';
 import { RandomStreams } from '../rules/random-streams';
 import { Agency } from './agency';
-import { ActionTime } from '../time/action-time'; import { EventDelta } from './event-delta';
+import { ActionTime } from '../time/action-time'; import { EventDelta } from '../record/event-delta';
 import { CreatureFacts } from './creature-facts';
 import { Planner } from './planner';
 import { ModuleLine, ModuleWriter, World, KeyedReads, Reads, WorldReads, type Call, type Change, type LineMark,

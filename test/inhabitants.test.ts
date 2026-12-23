@@ -3,7 +3,7 @@ import { Campaign } from '../src/campaign/campaign';
 import { MemoryBundleSource } from '../src/campaign/memory-bundle-source';
 import { ModuleBundle } from '../src/campaign/module-bundle';
 import { ModuleWriter } from 'kyr-lang';
-import type { CampaignEvent } from '../src/campaign/campaign-types';
+import type { CampaignEvent } from '../src/record/command-event';
 
 // Creatures that live somewhere answer those who come in by their temperament, through one shared rules module: a
 // defensive bear warns and fights for its den; wary wolves slip away and fight only when cornered; a proud drake names

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { RunnerPayoff } from '../../src/cli/runner-payoff';
-import type { CampaignEvent } from '../../src/campaign/campaign-types';
+import type { CampaignEvent } from '../../src/record/command-event';
 
 // What an act changed, as the runner says it, is the act's doing, not the rules' bookkeeping (cold play 3, CL-15: 68
 // canTrain(…) facts after one act, from breathe_fire to bleat, with no lesson offered).

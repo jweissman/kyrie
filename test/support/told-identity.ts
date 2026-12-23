@@ -1,6 +1,7 @@
-import type { Campaign, CampaignEvent } from '../../src/campaign/campaign';
+import type { Campaign } from '../../src/campaign/campaign';
+import type { CampaignEvent } from '../../src/record/command-event';
 import { InertAct } from '../../src/campaign/inert-act';
-import { ToldNames } from '../../src/campaign/told-names';
+import { ToldPlaces } from '../../src/record/told-places';
 import { Passages } from '../../src/presentation/passages';
 import { EntityIndex, Spatial } from 'kyr-lang';
 
@@ -16,7 +17,7 @@ type Breach = { kind: 'inert' | 'retold' | 'false'; act: string; change: string;
 //   stilled and rung again is told twice, rightly). Narration is durable: what was told is history, and history is
 //   appended to, never told over again as though it were happening now.
 // - a place told of that the company cannot get to (false; OR-10202): a telling that names a place (by the entity its
-//   words were written with, ToldNames) names somewhere the world holds a way to from where the company stands (by
+//   words were written with, ToldPlaces) names somewhere the world holds a way to from where the company stands (by
 //   its passages, known or not), or beyond the hex (the map's), or the line is not said. Words that name a place are
 //   a lead.
 export class ToldIdentity {
@@ -45,7 +46,7 @@ export class ToldIdentity {
   static unreached(c: Campaign, event: CampaignEvent): Breach[] {
     const here = c.world.one('at', c.playerActor ?? 'party');
     if (!here) { return []; }
-    return ToldNames.places(event).filter(p => !ToldIdentity.reached(c, here, p)).map(p => ({ kind: 'false' as const,
+    return ToldPlaces.places(event).filter(p => !ToldIdentity.reached(c, here, p)).map(p => ({ kind: 'false' as const,
       act: event.action, change: `${p} told of, and no way from ${here} reaches it`, telling: [] }));
   }
   // Whether the world joins where the company stands to a place (or a place within it) by its passages (connects), or

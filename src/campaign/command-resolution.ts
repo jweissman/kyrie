@@ -1,16 +1,9 @@
+import type { CommandResolution } from '../record/command-event';
 import type { CommandPart } from './command-ledger';
 import type { CampaignActor } from './definition';
 import type { Creature } from '../creature';
 import type { CombatEvent } from '../model';
 import { type Change, type Entity, type Operator, type World, ObservationText } from 'kyr-lang';
-
-export interface CommandResolution {
-  version: 1; id: string; actor?: string; source: string;
-  bindings: Record<string, string>; elapsed: { start: number; end: number };
-  outcome: 'success' | 'failure' | 'partial' | 'interrupted';
-  bodies: { id: string; before: Creature['state']; after: Creature['state'] }[];
-  world: Change[]; events: CombatEvent[];
-}
 
 // A committed receipt, not an executor. World and CreatureStore remain the only state owners.
 export class CommandResolutions {

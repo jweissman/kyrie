@@ -1,5 +1,5 @@
 import type { PlaySession } from '../session/play-session';
-import type { CampaignEvent } from '../campaign/campaign';
+import type { CampaignEvent } from '../record/command-event';
 import { PlayerView } from '../presentation/player-view';
 import { PlayerFrame } from '../presentation/player-frame';
 import { DangerSense } from '../presentation/danger-sense';

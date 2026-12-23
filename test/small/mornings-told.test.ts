@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { PlaySession } from '../../src/session/play-session';
-import type { CampaignEvent } from '../../src/campaign/campaign';
+import type { CampaignEvent } from '../../src/record/command-event';
 import { Voice } from '../../src/narrative/voice';
 import { Played } from '../support/played';
 

@@ -1,5 +1,5 @@
 import { ModuleWriter, ObservationText, type World, type WorldDelta } from 'kyr-lang';
-import type { ActConsequence, Regard } from './act-consequences';
+import type { ActConsequence, Regard } from '../record/act-consequence';
 
 // How someone thinks of the company, moved by a command, typed from the world's own change (its delta) as experience is
 // (BodyConsequences), never declared by an author nor read from what was said (OR-9681): one consequence for each

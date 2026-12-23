@@ -1,4 +1,5 @@
-import type { Campaign, CampaignEvent } from '../campaign/campaign';
+import type { Campaign } from '../campaign/campaign';
+import type { CampaignEvent } from '../record';
 import { ModuleWriter, ObservationText, EntityIndex } from 'kyr-lang';
 import { FictionalTime } from '../time';
 import { PlayerFrame } from '../presentation/player-frame';

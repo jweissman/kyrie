@@ -1,8 +1,8 @@
-import { EventDelta } from '../campaign/event-delta';
+import { EventDelta } from '../record/event-delta';
 import { CreatureSchema } from '../creature';
 import { PlaySession } from '../session/play-session';
 import { PlayerFrame } from '../presentation/player-frame';
-import type { CampaignEvent } from '../campaign/campaign';
+import type { CampaignEvent } from '../record/command-event';
 import { ScreenModel } from '../ui/screen-model';
 import { CompanyFaces } from './company-faces';
 

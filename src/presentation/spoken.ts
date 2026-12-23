@@ -2,7 +2,7 @@ import { FictionalTime } from '../time';
 import type { Names } from './known-names';
 import { LineMoments, type Typed } from './line-moments';
 import { Sentences } from './sentences';
-import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../record';
 import { ObservationText, type Operator, Delta } from 'kyr-lang';
 import type { ActionFeedback } from './action-feedback';
 import { RuleWords } from '../narrative/rule-words';

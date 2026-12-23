@@ -1,7 +1,7 @@
 import { PlayTool } from '../../src/cli/play-tool';
 import { Journey } from '../../src/session/journey';
 import type { PlaySession } from '../../src/session/play-session';
-import type { CampaignEvent } from '../../src/campaign/campaign';
+import type { CampaignEvent } from '../../src/record/command-event';
 import { HonestPlayer } from '../../test/support/honest-player';
 import { QuantityPlaces } from './places';
 import type { Battle } from '../../src/arena';

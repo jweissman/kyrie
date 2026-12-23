@@ -5,7 +5,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { ModuleWriter } from 'kyr-lang';
 import { Voice } from '../src/narrative/voice';
 import { VoiceReview } from '../src/narrative/voice-review';
-import type { CampaignEvent } from '../src/campaign/campaign-types';
+import type { CampaignEvent } from '../src/record/command-event';
 import { Played } from './support/played';
 
 // The household: you come home to the farm; the dog meets you in the yard; your brother is in the kitchen and will

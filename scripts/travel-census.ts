@@ -20,7 +20,8 @@ import { PlayerView } from '../src/presentation/player-view';
 import { ModuleWriter } from 'kyr-lang';
 import { Itineraries } from '../src/presentation/itinerary';
 import { JourneyCourse } from '../web/reader/journey-course';
-import type { Campaign, CampaignEvent } from '../src/campaign/campaign';
+import type { Campaign } from '../src/campaign/campaign';
+import type { CampaignEvent } from '../src/record/command-event';
 import type { Screen } from '../src/presentation/screen-types';
 import { Played } from '../test/support/played';
 

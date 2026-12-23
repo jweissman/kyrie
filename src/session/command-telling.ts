@@ -1,4 +1,4 @@
-import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../record';
 import { PlayerView, type PlayerSnapshot } from '../presentation/player-view';
 import { ActionFeedbackView, type ActionFeedback } from '../presentation/action-feedback';
 import type { Told } from '../presentation/narrator';

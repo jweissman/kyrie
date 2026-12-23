@@ -1,6 +1,6 @@
 import { isAbsolute, relative } from 'node:path';
 import type { SemanticRecord } from 'kyr-lang';
-import type { CampaignEvent } from '../campaign/campaign-types';
+import type { CampaignEvent } from '../record/command-event';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
 import type { Journey } from '../session/journey';
 import { StockOpenings } from '../world/stock-openings';

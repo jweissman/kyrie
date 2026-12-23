@@ -3,11 +3,11 @@ import { Tiny } from '../support/tiny';
 import { StandingTown as S } from '../support/standing-town';
 import { ToldWalk } from '../support/told-walk';
 import { ConsequencePolicy } from '../../src/campaign/consequence-policy';
-import { JourneyLeg } from '../../src/campaign/journey-leg';
+import { JourneyLeg } from '../../src/record/journey-leg';
 import { TerminalScene } from '../../src/cli/terminal-scene';
 import { Toasts } from '../../src/presentation/toasts';
-import type { ActConsequence } from '../../src/campaign/act-consequences';
-import type { CampaignEvent } from '../../src/campaign/campaign';
+import type { ActConsequence } from '../../src/record/act-consequence';
+import type { CampaignEvent } from '../../src/record/command-event';
 import type { Leaf } from '../../src/presentation/narrator';
 
 // Someone's regard for the company, risen or fallen (OR-9681): a consequence of the command's, read from the world's

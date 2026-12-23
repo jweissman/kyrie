@@ -1,5 +1,5 @@
 import type { Campaign } from '../../src/campaign/campaign';
-import type { CampaignEvent } from '../../src/campaign/campaign';
+import type { CampaignEvent } from '../../src/record/command-event';
 import { EntityIndex, ModuleWriter, Spatial } from 'kyr-lang';
 import { NoviceCountry, type Country } from '../novice-country';
 

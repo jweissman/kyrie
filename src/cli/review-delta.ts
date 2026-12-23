@@ -3,7 +3,8 @@
 // what was learned, who went where, what came into or out of the company's hands, the aims (by the frames' own aims)
 // and the time; and each change by what made it: the act itself (its CommandResolution), a rule (as CampaignTick's
 // witness saw it fire), someone's own act (the event's npc decisions), or not known.
-import type { Campaign, CampaignEvent } from '../campaign/campaign';
+import type { Campaign } from '../campaign/campaign';
+import type { CampaignEvent } from '../record/command-event';
 import { World, type Change } from 'kyr-lang';
 import type { ReviewProvenance } from './review-provenance';
 import type { ReviewDelta as Delta, ReviewFrame, SourceRef } from './review-types';

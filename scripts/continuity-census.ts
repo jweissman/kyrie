@@ -21,7 +21,8 @@ import { RunnerOffer } from '../src/cli/runner-offer';
 import { QuestionMenu } from '../src/frame/question-menu';
 import type { Screen } from '../src/presentation/screen-types';
 import { EngagedRows } from '../test/support/engaged-rows';
-import { ActConsequences, type ActConsequence } from '../src/campaign/act-consequences';
+import { ConsequencesRead } from '../src/record/consequences-read';
+import type { ActConsequence } from '../src/record/act-consequence';
 import type { CombatEvent } from '../src/model';
 import { ConsequencePolicy } from '../src/campaign/consequence-policy';
 import { ActionFeedbackView } from '../src/presentation/action-feedback';
@@ -225,7 +226,7 @@ export class ContinuityCensus {
       const out: Breach[] = [...unclassified.map(line => ({ ...where, invariant: 'classified',
         what: `unclassified: ${event.action}: ${line}` })), ...tabled.map(name => ({ ...where, invariant: 'witnessed',
         what: `covered by the kernel's table alone: ${event.action}: ${name}` }))];
-      const owed = ActConsequences.untold(event.consequences ?? [], event.combat);
+      const owed = ConsequencesRead.untold(event.consequences ?? [], event.combat);
       const ended = (event.consequences ?? []).some(o => o.kind === 'fight-ended');
       if (!owed.length && !ended) { return out; }
       const feedback = ActionFeedbackView.read(c, event, at.snapshot);

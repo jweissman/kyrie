@@ -5,7 +5,7 @@ import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { ActionFeedbackView } from '../src/presentation/action-feedback';
 import { ModuleWriter } from 'kyr-lang';
-import { EventDelta } from '../src/campaign/event-delta';
+import { EventDelta } from '../src/record/event-delta';
 import { Travel } from '../src/session/travel';
 import { Terrain } from '../src/world/land/terrain';
 import { RegionGeography } from '../src/world/region-geography';

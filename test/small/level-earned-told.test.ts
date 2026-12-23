@@ -4,7 +4,7 @@ import { CreatureStore } from '../../src/creature-store';
 import { ItemCatalog } from '../../src/item-catalog';
 import { FieldUse } from '../../src/campaign/field-use';
 import { Advancement } from '../../src/rules/advancement';
-import { CreatureDelta } from '../../src/campaign/creature-delta';
+import { CreatureDelta } from '../../src/record/creature-delta';
 import { BodyConsequences } from '../../src/campaign/body-consequences';
 import type { CombatEvent } from '../../src/model';
 

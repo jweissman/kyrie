@@ -1,4 +1,4 @@
-import type { CampaignEvent } from '../../src/campaign/campaign';
+import type { CampaignEvent } from '../../src/record/command-event';
 import type { CombatEvent } from '../../src/model';
 import { BlowRecords, type BlowRecord } from '../../src/blows/blow-record';
 import type { ToldBreach } from './told-contract';

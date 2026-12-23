@@ -1,9 +1,10 @@
-import { EventDelta } from '../../src/campaign/event-delta';
-import { CreatureDelta, type Moved } from '../../src/campaign/creature-delta';
-import type { Campaign, CampaignEvent } from '../../src/campaign/campaign';
-import type { ActConsequence } from '../../src/campaign/act-consequences';
+import { EventDelta } from '../../src/record/event-delta';
+import { CreatureDelta, type Moved } from '../../src/record/creature-delta';
+import type { Campaign } from '../../src/campaign/campaign';
+import type { CampaignEvent } from '../../src/record/command-event';
+import type { ActConsequence } from '../../src/record/act-consequence';
 import type { ExchangeLine } from '../../src/presentation/narrator';
-import { ToldWitness } from '../../src/campaign/told-witness';
+import { ToldWitness } from '../../src/record/told-witness';
 import { Advancement } from '../../src/rules/advancement';
 import type { ToldBreach } from './told-contract';
 

@@ -6,7 +6,7 @@ import { Reckon } from '../../scripts/quantity/reckon';
 import type { Walked } from '../../scripts/quantity/walks';
 import type { Trip } from '../../scripts/quantity/expeditions';
 import type { Said, Offered } from '../../src/cli/runner';
-import type { CampaignEvent } from '../../src/campaign/campaign';
+import type { CampaignEvent } from '../../src/record/command-event';
 
 // A life's days as the world gate reads them (the owner, 1 December; scripts/quantity/days.ts, OR-6121 to OR-6123):
 // combats a game day off the core loop, the Atlas's colours offered and taken, and the words never seen before, hour

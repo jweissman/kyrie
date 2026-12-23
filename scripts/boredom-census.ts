@@ -19,7 +19,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { VisitedPlaces } from '../src/presentation/visited-places';
 import { WorldAssembler } from '../src/world/world-assembler';
 import type { PlaySession } from '../src/session/play-session';
-import type { CampaignEvent } from '../src/campaign/campaign';
+import type { CampaignEvent } from '../src/record/command-event';
 
 export interface Act {
   step: number; command: string; kind: string; place: string; minute: number; took: number;

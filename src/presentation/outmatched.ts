@@ -1,5 +1,5 @@
 import { PresentationResources } from '../ports/presentation-resources';
-import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../record';
 import { type Call, type Objective, type Predicate, World, EntityIndex, ModuleWriter,
   ObservationText } from 'kyr-lang';
 import { Undertakings } from './undertakings';

@@ -1,7 +1,7 @@
 import type { Operator } from 'kyr-lang';
 import type { PlaySession } from '../session/play-session';
 import { ActAnswers, type ActAnswer, type AnswersAt } from '../campaign/act-answers';
-import type { CampaignEvent } from '../campaign/campaign-types';
+import type { CampaignEvent } from '../record/command-event';
 import { PresentationResources } from '../ports/presentation-resources';
 import { AtlasRead } from '../presentation/atlas-read';
 import { Companions } from '../presentation/companions';

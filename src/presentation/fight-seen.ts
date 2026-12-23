@@ -1,4 +1,4 @@
-import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../record';
 
 // Whether the one who plays acted in a fight: took a turn, not only lost one. A fight is told by how it ended only
 // where they did, having seen it blow by blow (see Narrator.tidy; cold play 6, CL-51: paralysed by the first blow of

@@ -1,6 +1,6 @@
 import { PresentationResources } from '../ports/presentation-resources';
 import type { CampaignView } from '../campaign-view';
-import type { CampaignEvent } from '../campaign/campaign-types';
+import type { CampaignEvent } from '../record';
 import { type LandChart, ModuleWriter } from 'kyr-lang';
 import { FictionalTime, Calendar } from '../time';
 import { Voice } from './voice';

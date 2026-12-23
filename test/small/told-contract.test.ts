@@ -12,7 +12,7 @@ import type { Frame } from '../../src/creation/protocol';
 import { PlayTranscript } from '../../src/session/play-transcript';
 import { Spoken } from '../../src/presentation/spoken';
 import { Narrator } from '../../src/presentation/narrator';
-import type { CampaignEvent } from '../../src/campaign/campaign';
+import type { CampaignEvent } from '../../src/record/command-event';
 import type { Screen } from '../../src/presentation/screen-types';
 import type { CreatureStore } from '../../src/creature-store';
 

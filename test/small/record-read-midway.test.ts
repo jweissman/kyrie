@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { ModuleWriter } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
-import { JourneyLeg } from '../../src/campaign/journey-leg';
+import { JourneyLeg } from '../../src/record/journey-leg';
 import type { Campaign } from '../../src/campaign/campaign';
 import { CompanyRecall } from '../../src/presentation/company-recall';
 import { Itineraries } from '../../src/presentation/itinerary';

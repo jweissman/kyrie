@@ -4,7 +4,7 @@ import { Undertakings } from './undertakings';
 import { NarratorWords } from './narrator-words';
 import { FightSeen } from './fight-seen';
 import { Costs } from '../costs'; import { RuleWords } from '../narrative/rule-words';
-import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view'; import { ConsequencesRead, type CampaignEvent } from '../record';
 import { SecondPerson } from './second-person';
 import type { Observation, Shelter, WorldDelta } from 'kyr-lang';
 import { PlaceShelter } from '../campaign/place-shelter';
@@ -15,7 +15,6 @@ import { Typography } from './typography';
 import { Narration } from './narration';
 import { ScreenEconomy } from './screen-economy';
 import type { Typed } from './line-moments'; import { ToldConsequences } from './told-consequences';
-import { ActConsequences } from '../campaign/act-consequences';
 import { Spoken } from './spoken'; import { SpeechOwed } from './speech-owed'; import type { Owed } from './speech-turns';
 import { Prologue, type Opening, type Told as Opened } from './prologue';
 import { Succession } from './succession'; import { Readings } from './readings';
@@ -39,7 +38,7 @@ export interface ExchangeLine extends Typed {
   // line was made as): the log's and the Book's, never said in the flow (the owner, 29 November), kept here for what
   // reads the moment (a level's news).
   // The consequences of the act it tells (ToldConsequences, OR-8131), for the census to hold none untold.
-  update?: true; consequences?: import('../campaign/act-consequences').ActConsequence[];
+  update?: true; consequences?: import('../record').ActConsequence[];
   // What the line was made from, as the relevance policy names a witness (ConsequencePolicy): the act's own words
   // (act:<id>), a rule's (rule:<id>) or an observation's (observation:<id>), so that a change covered by them is known
   // told by the lines drawn (ToldContract, OR-10066), never by their words.
@@ -459,7 +458,7 @@ export class Narrator {
     const { fromFacts: facts } = feedback, bare = voiced.length && (/^You do /.test(feedback.result ?? '')
       || (facts && !facts.warning && facts.ids.length === feedback.discoveries.length));
     // The act's own words, with the things they name as its author wrote them (names: a thing got said already).
-    const own = this.unstopped(event, feedback), names = action ? ActConsequences.named(action, event) : [];
+    const own = this.unstopped(event, feedback), names = action ? ConsequencesRead.named(action, event) : [];
     const telling = spoken.length || bare || !own ? [] : [{ text: own, ...Spoken.reply(campaign, action, event, own),
       ...feedback.fallback === 'wait' ? { passageOfTime: true as const } : {},
       ...names.length ? { names } : {}, source: `act:${event.action.split('(')[0]!}` }];

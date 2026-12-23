@@ -1,4 +1,5 @@
-import type { Campaign, CampaignEvent } from '../campaign/campaign';
+import type { Campaign } from '../campaign/campaign';
+import type { CampaignEvent } from '../record';
 import type { Battle } from '../battle';
 import type { Command } from '../model';
 import { Crossing } from '../campaign/crossing';

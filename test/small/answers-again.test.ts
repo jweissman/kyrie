@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { PlaySession } from '../../src/session/play-session';
-import type { CampaignEvent } from '../../src/campaign/campaign';
+import type { CampaignEvent } from '../../src/record/command-event';
 import { Played } from '../support/played';
 
 // An answer asked for again is told as given again, not word for word, while nothing it bears on has changed and it

@@ -1,7 +1,7 @@
 import { Narration, type Tidied } from '../presentation/narration';
 import { Narrator } from '../presentation/narrator';
 import type { ActionFeedback } from '../presentation/action-feedback';
-import type { CampaignEvent } from '../campaign/campaign';
+import type { CampaignEvent } from '../record';
 import type { Entry } from '../creation/protocol';
 import { FightBegun } from '../presentation/fight-begun';
 import { Voice } from '../narrative/voice';

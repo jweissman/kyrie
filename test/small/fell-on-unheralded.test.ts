@@ -3,7 +3,7 @@ import { Tiny } from '../support/tiny';
 import { Engagement, type EngagementHost } from '../../src/campaign/engagement';
 import { CommandRecord } from '../../src/campaign/command-record';
 import { CommandResult } from '../../src/campaign/command-result';
-import type { CampaignEvent } from '../../src/campaign/campaign-types';
+import type { CampaignEvent } from '../../src/record/command-event';
 
 // The company that falls on a band is not told the band came at it (OR-10024; the careful reader's second run, P93):
 // Morrow warned the company in the yard, the company attacked him, his warning ran out in the same command, and his

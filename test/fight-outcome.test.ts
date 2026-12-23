@@ -3,7 +3,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Narrator } from '../src/presentation/narrator';
-import type { CampaignEvent } from '../src/campaign/campaign';
+import type { CampaignEvent } from '../src/record/command-event';
 import type { ActionFeedback } from '../src/presentation/action-feedback';
 
 // How a fight ended is told after the blows that ended it, not before them (What Tessary Owes' cold playtest, W23:

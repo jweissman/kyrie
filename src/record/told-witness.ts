@@ -1,6 +1,6 @@
 import type { CombatEvent } from '../model';
-import type { ActConsequence } from './act-consequences';
-import type { CampaignEvent } from './campaign-types';
+import type { ActConsequence } from './act-consequence';
+import type { CampaignEvent } from './command-event';
 
 // What tells a covered consequence, by its identity in the command's closed result (DR-248's second class, "typed and
 // covered by a witnessed event"), never by its words:

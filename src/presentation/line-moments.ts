@@ -60,7 +60,7 @@ export interface Typed {
   // from the blow: CombatTelling), as it was made: made, its words; told, what the flow says of it; logged, the
   // update's own sentences. Parted by these (ScreenEconomy.parted), never by its sentences read again (OR-6306).
   parted?: { made: string; told: string; logged: string };
-  // names: the things its words name as its author wrote them (the act's own telling: ActConsequences.said), so that a
+  // names: the things its words name as its author wrote them (the act's own telling: ConsequencesRead.said), so that a
   // thing got that it names is said already, never matched in its words (OR-5203).
   names?: readonly string[];
   // used: of a condition begun by using up a thing (a torch lit: Items.consume), the thing, so that the act's own words

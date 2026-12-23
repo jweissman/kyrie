@@ -1,0 +1,54 @@
+import type { Witness } from './told-witness';
+
+// What an act did to the company, typed, from its committed change set and its events (OR-8131, OR-5203; the owner, 9
+// December: "we can't tell the consequences or outcome of an action very clearly"; the critical path review of 9
+// December: one spine, committed event, typed consequences, relevance, narration, every client). The one vocabulary of
+// what came of an act, defined here once:
+// - acquired, spent: a thing come into the company or gone out of it (ownedItem of a member; one passed between two of
+//   them is neither), or what it holds of a kind (quantity: coin and goods) risen or fallen, by so much;
+// - joined, parted: someone come into the company or gone (travelsWith, the act's own write, of whoever joined it;
+//   memberOf, of a member's body, where nothing of theirs travelling says it already);
+// - condition: a condition come on one of the company, or gone: weariness and hunger, the company's, from the world;
+//   the rest, a creature's (a torch's light, a fever), read as experience is (BodyConsequences);
+// - opened: a way the company could not pass before and can now;
+// - learned: something the company knows now (knows), or a spell or art one of them has (learned), by its typed
+//   identity: told by the engine unless its lesson's line (a learn event, "Wenna learns Meteor Swarm.") or the act's
+//   own words naming it say it already;
+// - moved: the company come somewhere (at);
+// - fight-ended: a fight over, and how (its end event);
+// - experience, mana: one of the company's risen or fallen (amount, signed), and a level earned by it, not yet taken
+//   (level-ready), or one taken (level): read from what the command changed of its creatures (BodyConsequences,
+//   OR-10210), by its creature;
+// - health: one of the company's hit points risen or fallen (amount, signed; left of most), read the same way
+//   (OR-10271);
+// - regard: how someone the company could see think it thinks of it now: their standing with it risen or fallen
+//   (amount, signed), or their gratitude come or gone (RegardConsequences, OR-9681).
+// Each carries how it is told (handled, see ConsequencePolicy): told by the engine's sentence after the act's own
+// (ToldConsequences), or covered by a line that tells it already, which it names (witness, ToldWitness: the fight's
+// record, the arrival, the act's own words naming the thing or the one who joins, a rule's that wrote it, what is seen
+// of a way opened). The witness is checked as the command's result closes (CommandResult.close), and one the result
+// does not hold leaves the engine to tell it: a cover is never a silence. The census holds that nothing told goes
+// untold (scripts/continuity-census.ts). name: as the world calls it now (or, of what has gone, as it did); owner: the
+// member's, the same; left: what the company holds of a count after it.
+export type Handling = { handled: 'told' } | { handled: 'covered'; witness: Witness };
+export type ActConsequence = (
+  | { kind: 'acquired' | 'spent'; item: string; name: string; by: string; owner: string }
+  | { kind: 'acquired' | 'spent'; of: string; name: string; quantity: number; left: number }
+  | { kind: 'joined' | 'parted'; who: string; name: string }
+  | { kind: 'opened'; way: string; name: string; through?: string[] }
+  | { kind: 'condition'; who: string; name?: string; condition: string; gained: boolean }
+  | { kind: 'learned'; who: string; what: string; name?: string; owner?: string }
+  | { kind: 'moved'; to: string }
+  | { kind: 'fight-ended'; outcome: string }
+  | { kind: 'experience' | 'mana'; who: string; name: string; amount: number; left: number }
+  | { kind: 'health'; who: string; name: string; amount: number; left: number; most: number }
+  | { kind: 'level-ready' | 'level'; who: string; name: string; level: number }
+  | { kind: 'regard'; who: string; name: string; amount: number; grateful?: boolean }) & Handling;
+export type ActConsequenceKind = ActConsequence['kind'];
+export type Thing = Extract<ActConsequence, { item: string }>;
+export type Person = Extract<ActConsequence, { kind: 'joined' | 'parted' }>;
+export type Held = Extract<ActConsequence, { of: string }>;
+export type Bodily = Extract<ActConsequence, { kind: 'experience' | 'mana' }>;
+export type Health = Extract<ActConsequence, { kind: 'health' }>;
+export type Regard = Extract<ActConsequence, { kind: 'regard' }>;
+export type Condition = Extract<ActConsequence, { kind: 'condition' }>;

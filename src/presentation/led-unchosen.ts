@@ -1,5 +1,5 @@
-import { JourneyLeg } from '../campaign/journey-leg';
-import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
+import { JourneyLeg, type CampaignEvent } from '../record';
+import type { CampaignView } from '../campaign-view';
 import { Delta } from 'kyr-lang';
 import type { Candidate, Situation } from './promotion';
 import type { Why } from './glance-types';

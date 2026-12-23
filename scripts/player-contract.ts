@@ -3,8 +3,9 @@
 // ui, frame, narrative, creation) that imports anything of src/campaign, a type or a value, counted by its folder. The
 // layers allow it (the runtime is beneath the player: scripts/layers.ts), so nothing else holds how wide it is; each
 // folder's count only falls (ratchets.json, test/small/player-contract), as its files come to read the contract.
-// The runtime's named contracts are counted apart (contracts): its processes (src/process) and the time it keeps
-// (src/time): a file that reads one is no file of the campaign's, nor one fewer. The player imports a contract by its
+// The runtime's named contracts are counted apart (contracts): its processes (src/process), the record of
+// each command (src/record) and the time it keeps (src/time): a file that reads one is no file of the campaign's, nor
+// one fewer. The player imports a contract by its
 // index alone, and what each exports is the list here, so that nothing is let out through it unsaid. A module moved
 // out of src/campaign takes its importers off the count only where nothing it is made of is the campaign's: those
 // folders (beneath) import none of it, in themselves nor through what they import (above), so that a fall is a
@@ -33,10 +34,12 @@ export class PlayerContract {
     'src/process': ['Acts', 'Coming', 'Comings', 'ProcessStep', 'ProcessSupply', 'ProcessTarget', 'ProcessView',
       'ProcessWait', 'ProcessWaits', 'Processes', 'WayBars', 'WayFind', 'WayFinds', 'WayInfo', 'WayOn', 'WayOpening',
       'WayStatus', 'Ways'],
+    'src/record': ['ActConsequence', 'Bodily', 'CampaignEvent', 'Condition', 'ConsequencesRead', 'CreatureDelta',
+      'Health', 'Held', 'JourneyLeg', 'Thing', 'ToldPlaces', 'ToldWitness'],
     'src/time': ['ActionTime', 'Calendar', 'CalendarStart', 'FictionalTime', 'Night'],
   };
   // Those that stand beneath the campaign (src/process reads the campaign's view, so it is not one).
-  static readonly beneath: readonly string[] = ['src/time'];
+  static readonly beneath: readonly string[] = ['src/record', 'src/time'];
   static exported(contract: string, text = readFileSync(join(Layers.root, contract, 'index.ts'), 'utf8')): string[] {
     return [...text.matchAll(/^export (?:type )?\{([^}]*)\} from/gm)]
       .flatMap(m => m[1]!.split(',').map(n => n.trim()).filter(Boolean)).sort();

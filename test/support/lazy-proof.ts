@@ -1,5 +1,5 @@
 import type { Campaign } from '../../src/campaign/campaign';
-import type { CampaignEvent } from '../../src/campaign/campaign-types';
+import type { CampaignEvent } from '../../src/record/command-event';
 import type { PlaySession } from '../../src/session/play-session';
 import { PendingPlacements } from '../../src/campaign/pending-placements';
 

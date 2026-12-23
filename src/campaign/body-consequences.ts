@@ -3,9 +3,10 @@ import type { CombatEvent } from '../model';
 import type { CreatureStore } from '../creature-store';
 import { Advancement } from '../rules/advancement';
 import { Conditions } from '../ports/conditions';
-import { CreatureDelta, type Moved } from './creature-delta';
-import { ToldWitness, type Witness } from './told-witness';
-import { ActConsequences, type ActConsequence } from './act-consequences';
+import { CreatureDelta, type Moved } from '../record/creature-delta';
+import { ToldWitness, type Witness } from '../record/told-witness';
+import { ActConsequences } from './act-consequences';
+import type { ActConsequence } from '../record/act-consequence';
 
 // One of the company, as the part left them, and what the part's own record holds.
 interface Body { who: string; name: string; most: number; combat: readonly CombatEvent[] }

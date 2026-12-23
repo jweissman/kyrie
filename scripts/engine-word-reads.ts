@@ -28,7 +28,7 @@ export interface WordRead { at: string; line: string; family?: string; class?: W
 
 export class EngineWordReads {
   static readonly folders = ['src/presentation', 'src/narrative', 'src/frame', 'src/ui',
-    'src/campaign', 'src/rules', 'src/session', 'src/process', 'src/time'];
+    'src/campaign', 'src/rules', 'src/session', 'src/process', 'src/record', 'src/time'];
   // The page's census's patterns (test/small/text-inference-ratchet), the same: a read of words, or an id's spelling.
   private static readonly field = '(label|text|note|notes|said|name|title|about|alone|aside|says|words|response|line'
     + '|stage|progress|told|seen|place)';

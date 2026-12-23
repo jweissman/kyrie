@@ -1,5 +1,6 @@
 import { ModuleWriter } from 'kyr-lang';
-import type { Campaign, CampaignEvent } from '../../src/campaign/campaign';
+import type { Campaign } from '../../src/campaign/campaign';
+import type { CampaignEvent } from '../../src/record/command-event';
 import type { ExchangeLine } from '../../src/presentation/narrator';
 import { FightChange } from '../../src/fight-change';
 import type { ToldBreach } from './told-contract';

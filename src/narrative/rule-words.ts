@@ -1,5 +1,5 @@
 import type { CampaignView } from '../campaign-view';
-import type { CampaignEvent } from '../campaign/campaign-types';
+import type { CampaignEvent } from '../record';
 import { FictionalTime } from '../time';
 import type { Voiced } from './telling';
 import { EntityIndex, type Module } from 'kyr-lang';

@@ -4,7 +4,7 @@ import { Tiny } from '../support/tiny';
 import { CommandResult } from '../../src/campaign/command-result';
 import { CommandRecord } from '../../src/campaign/command-record';
 import { Digest } from '../../src/session/digest';
-import type { CampaignEvent } from '../../src/campaign/campaign-types';
+import type { CampaignEvent } from '../../src/record/command-event';
 
 // A command's result is final before it is kept, and kept once (OR-10373): every entry is frozen whole as it is
 // appended to the campaign's record, so that a phase that writes it afterwards throws (what a placement heard, what

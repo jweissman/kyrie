@@ -1,5 +1,5 @@
 import type { Names } from './known-names';
-import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../record';
 import { type Change, ModuleWriter, ObservationText } from 'kyr-lang';
 import { CombatPresenter } from './combat-presenter';
 import { CombatProjection } from '../combat-projection';

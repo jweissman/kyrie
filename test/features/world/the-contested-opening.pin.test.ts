@@ -1,4 +1,4 @@
-import { EventDelta } from '../../../src/campaign/event-delta';
+import { EventDelta } from '../../../src/record/event-delta';
 import { describe, expect, it } from 'bun:test';
 import { PlayTool } from '../../../src/cli/play-tool';
 import { StockOpenings } from '../../../src/world/stock-openings';

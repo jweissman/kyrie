@@ -2,7 +2,7 @@ import type { Said, Offered } from '../../src/cli/runner';
 import { RunnerOffer } from '../../src/cli/runner-offer';
 import { Indicator } from '../../src/presentation/indicator';
 import type { Aspect } from '../../src/presentation/glance-types';
-import type { CampaignEvent } from '../../src/campaign/campaign';
+import type { CampaignEvent } from '../../src/record/command-event';
 import type { Reading, Readings } from './measures';
 import type { PlaySession } from '../../src/session/play-session';
 import { BoredomCensus } from '../boredom-census';

@@ -17,7 +17,7 @@ import { DifferenceCensus } from '../difference-census';
 import { NoviceCountry } from '../novice-country';
 import { QuantityPlaces, type Grounds } from './places';
 import { QuantityDays, type Lived } from './days';
-import type { CampaignEvent } from '../../src/campaign/campaign';
+import type { CampaignEvent } from '../../src/record/command-event';
 import { Processes } from '../../src/process';
 
 // A turn as the Atlas drew it: its rows' colours by tone (the runner's rows, each by the one indicator its aspects

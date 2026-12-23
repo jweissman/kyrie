@@ -1,7 +1,5 @@
-import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
-import { ActConsequences, type ActConsequence, type Held, type Thing } from '../campaign/act-consequences';
-import { ToldWitness } from '../campaign/told-witness';
-import { JourneyLeg } from '../campaign/journey-leg'; import { Delta } from 'kyr-lang';
+import type { CampaignView } from '../campaign-view'; import { ConsequencesRead, ToldWitness, JourneyLeg, type CampaignEvent, type ActConsequence, type Held, type Thing } from '../record';
+ import { Delta } from 'kyr-lang';
 import type { ExchangeLine } from './narrator';
 import { LastingTold } from './lasting-told';
 import { Words } from './words';
@@ -25,22 +23,22 @@ export class ToldConsequences {
   // the parts before it came to is told with it (its prelude's consequences, OR-10300).
   static of(campaign: CampaignView, event: CampaignEvent): ToldLine[] {
     const all = this.all(event);
-    const left = ActConsequences.untold(all, event.combat);
+    const left = ConsequencesRead.untold(all, event.combat);
     const taken = new Set(event.combat.flatMap(e => e.type === 'gain' && e.item ? [e.item] : []));
-    const gathered = all.filter(ActConsequences.thing).filter(c => c.kind === 'acquired' && taken.has(c.item));
+    const gathered = all.filter(ConsequencesRead.thing).filter(c => c.kind === 'acquired' && taken.has(c.item));
     const folded = gathered.length > 1 ? gathered : [];
     if (!left.length && !folded.length) { return []; }
     const solo = campaign.readout.partyIds.length === 1, verb = event.act?.declaration === 'take_pile' ? 'gather' : 'take';
     // What came at once is told together, whichever way it came (a resolution's gain, or the act's own write), each
     // thing once, counted by its name and whose it is: "Ilse takes a lantern and two flasks of lamp oil".
-    const things = left.filter(ActConsequences.thing), came = things.filter(c => c.kind === 'acquired');
+    const things = left.filter(ConsequencesRead.thing), came = things.filter(c => c.kind === 'acquired');
     const parts = [...folded.length ? this.owned(campaign, [...folded, ...came], [verb, `${verb}s`], solo)
       : this.owned(campaign, came, ['now carry', 'now carries'], solo),
       ...this.owned(campaign, things.filter(c => c.kind === 'spent'), ['no longer carry', 'no longer carries'], solo),
       ...this.people(left), ...this.learned(campaign, left, solo), ...this.ways(left)];
-    const counts = left.filter(ActConsequences.held), eaten = ToldConsequences.eaten(campaign, event, counts);
+    const counts = left.filter(ConsequencesRead.held), eaten = ToldConsequences.eaten(campaign, event, counts);
     const held = counts.filter(c => !eaten.includes(c)), bodies = ToldBodies.of(campaign.readout.partyIds, left);
-    const rest = left.filter(c => !ActConsequences.held(c) && !ToldBodies.is(c) && !ToldRegard.is(c));
+    const rest = left.filter(c => !ConsequencesRead.held(c) && !ToldBodies.is(c) && !ToldRegard.is(c));
     const told = { told: [...folded, ...rest], folds: folded.map(c => c.item) };
     return [...parts.length ? [{ text: this.sentence(parts), ...told }] : [],
       ...eaten.map(c => ({ text: this.sentence([`you eat ${c.quantity === 1 ? 'a ration' : Words.many(c.quantity, 'ration')} (${

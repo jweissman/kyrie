@@ -1,5 +1,5 @@
 import type { CampaignView } from '../campaign-view';
-import type { CampaignEvent } from '../campaign/campaign-types';
+import type { CampaignEvent } from '../record';
 import { SeenThrough } from './seen-through';
 import type { Screen } from './screen-types';
 import type { PlayerSnapshot } from './player-view';

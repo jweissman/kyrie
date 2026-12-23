@@ -1,6 +1,6 @@
 import { EndingOrder, ObservationText, type WorldRule, type Change, type EventLine, type World } from 'kyr-lang';
+import type { Direction } from '../record/command-event';
 
-export interface Direction { place: string; by?: string }
 export type Happening = { id: string; text: string; kind: 'event';
   directions?: Direction[]; lines?: EventLine[]; assailants?: string[]; warningSpent?: string; rivals?: string[] };
 

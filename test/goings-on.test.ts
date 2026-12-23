@@ -4,7 +4,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { ModuleWriter, ObservationText } from 'kyr-lang';
-import type { CampaignEvent } from '../src/campaign/campaign-types';
+import type { CampaignEvent } from '../src/record/command-event';
 import { GeneratedWorld } from './support/generated';
 import { ActionFeedbackView } from '../src/presentation/action-feedback';
 import { Played } from './support/played';

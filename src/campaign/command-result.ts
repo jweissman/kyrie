@@ -1,15 +1,14 @@
-import { EventDelta } from './event-delta';
-import { CreatureDelta } from './creature-delta';
+import { EventDelta } from '../record/event-delta';
+import { CreatureDelta } from '../record/creature-delta';
 import type { CreatureStore } from '../creature-store';
 import { Delta, type Module, type WorldDelta } from 'kyr-lang';
 import type { CombatEvent } from '../model';
-import { ActConsequences, type ActConsequence } from './act-consequences';
+import { ActConsequences } from './act-consequences';
+import type { ActConsequence } from '../record/act-consequence';
 import { BodyConsequences } from './body-consequences';
-import type { CampaignEvent } from './campaign-types';
+import type { CampaignEvent, CommandResolution, Lineage } from '../record/command-event';
 import type { CommandRecord } from './command-record';
-import type { CommandResolution } from './command-resolution';
-import type { Lineage } from './command-lineage';
-import { ToldWitness } from './told-witness';
+import { ToldWitness } from '../record/told-witness';
 
 // What a command's telling adds to its result.
 export type Told = Pick<CampaignEvent, 'places' | 'voiced' | 'unsaid'>;
