@@ -7,6 +7,7 @@ import { Emphasis } from './emphasis';
 import { Obligations, type Weighed } from './obligations';
 import { FourWhys } from './four-why';
 import { LensKept } from './lens-kept';
+import { MarkedFirst } from './marked-first';
 
 // What a choice is, as far as leading with it goes: talking to someone, an act on someone or something, an attack, a
 // way (a step across the open country apart), a journey about the town, lighting a light, waiting, studying (preparing
@@ -101,19 +102,20 @@ export class Promotion {
   };
   static pick(cands: Candidate[], s: Situation): Promoted[] {
     const fit = this.fits(cands, s), lone = new Set(fit.map(x => x.c.subject ?? x.c.choice)).size === 1;
-    const picked = this.obliged(this.marked(fit, s, lone), fit, s).map(x => this.promoted(x.c, x.best, x.all));
+    const picked = this.obliged(this.marked(fit, cands, s, lone), fit, s).map(x => this.promoted(x.c, x.best, x.all));
     return this.continued(this.lit(picked.length ? picked : this.bare(cands), s));
   }
   // What may be led here, ranked.
   private static fits(cands: Candidate[], s: Situation): Fit[] {
     // Someone perceived along a way is the places lens's to rank (Go…), not a reason to lead the place with going to
-    // look (the scene's four keep what is here: the notice, the dog's sign); a town entered from its country keeps it.
+    // look (the scene's four keep what is here: the notice), but for a plain act's place (see along); a town entered
+    // from its country keeps it.
     // But a way led with for another reason still bears whoever is perceived along it (the owner, 19 November: a way
     // led with in Explore, a companion there, and no companion on its row): all, the reasons it is drawn by.
     const eligible = cands.filter(c => !c.barred && !c.held && !c.spent).map(c => ({ c, all: this.allowed(c, s) }))
       .map(x => ({ ...x, whys: x.all.filter(w => w !== 'companion' || !this.way(x.c) || x.c.whys.includes('entry')) }))
       .filter(x => x.whys.length).map(x => ({ ...x, best: this.best(x.whys) }))
-      .map(x => ({ ...x, marked: this.bears(x) }));
+      .map(x => ({ ...x, marked: MarkedFirst.standing(x) > 0 }));
     // A risk of the place's own (skittles) is led with only when there is nothing else.
     const choices = new Set(eligible.map(x => x.c.choice));
     const fit = eligible.filter(x => !(x.c.own && x.c.risk && x.best === 'own' && choices.size > 1));
@@ -121,6 +123,12 @@ export class Promotion {
     // seal's receipt): the town's offer to everyone first (the integration of the adventure branch).
     return fit.sort((a, b) => this.ranked(a) - this.ranked(b) || Number(a.c.kind === 'attack')
       - Number(b.c.kind === 'attack') || this.found(a) - this.found(b) || a.c.order - b.c.order);
+  }
+  // The ways led with for no more than someone perceived along them (see fits): a marked act's place in a plain one's.
+  private static along(cands: Candidate[], s: Situation): Fit[] {
+    return cands.filter(c => !c.barred && !c.held && !c.spent && this.way(c) && !c.whys.includes('entry'))
+      .map(c => ({ c, all: this.allowed(c, s) })).filter(x => x.all.includes('companion'))
+      .map(x => ({ ...x, whys: x.all, best: 'companion' as const, marked: true }));
   }
   // Someone to talk to is led with as well, two at most, and they take none of the three places (after the notice at
   // Millholm the three job-givers had taken them all, and only the map was led: M19-24); four in all, never padded
@@ -187,22 +195,11 @@ export class Promotion {
     picked.push(...ways);
     return true;
   }
-  // What the Atlas marks outweighs what it does not (the owner, 19 November, AT-11: "a matching opportunity beneath a
-  // lens … should outweigh at least non-atlas-indicated items"): of what is here to be done (below the urgent and the
-  // aim; the company's needs among it, see opportunity), a marked act left out takes an unmarked one's place where
-  // the four lose nothing for it, never fewer rows nor fewer marked (a first try ranked marked first, and at kite's
-  // road "Help him" shut out both the wagoner's talk and his cart by the one-a-person and one-own rules).
-  private static marked(fit: Fit[], s: Situation, lone: boolean): Fit[] {
-    let pool = fit, out = this.fill(pool, s, lone);
-    for (const m of fit.filter(x => this.opportunity(x) && this.bears(x))) {
-      if (out.includes(m)) { continue; }
-      for (const u of [...out].reverse().filter(x => this.opportunity(x) && !this.bears(x))) {
-        const tried = this.fill(pool.filter(x => x !== u), s, lone);
-        if (tried.includes(m) && tried.length >= out.length && this.borne(tried) > this.borne(out)) {
-          pool = pool.filter(x => x !== u); out = tried; break;
-        }
-      }
-    }
+  // What the Atlas marks before what it does not (MarkedFirst), of what is here to be done (below the urgent and the
+  // aim; the company's needs among it, see opportunity).
+  private static marked(fit: Fit[], cands: Candidate[], s: Situation, lone: boolean): Fit[] {
+    const out = MarkedFirst.of(fit, { along: this.along(cands, s), s, lone, fill: this.fill.bind(this),
+      here: this.opportunity.bind(this) });
     // And among what is here to be done, the marked first; the urgent, the aim and need where they rank.
     return out.map((x, i) => ({ x, i })).sort((a, b) => this.weight(a.x) - this.weight(b.x) || a.i - b.i).map(o => o.x);
   }
@@ -224,7 +221,9 @@ export class Promotion {
   }
   // Whom the place is about after the marked and before the bare, so that a later step that puts the last out (the
   // aim's gold come back: AimContinuity) puts the keeper out before any marked act (the lead's ruling, 3 December).
-  private static weight(x: Fit): number { return x.best === 'keeper' ? 1.5 : !this.opportunity(x) ? 0 : this.bears(x) ? 1 : 2; }
+  private static weight(x: Fit): number {
+    return x.best === 'keeper' ? 1.5 : this.opportunity(x) ? 2 - MarkedFirst.standing(x) / MarkedFirst.outweighs : 0;
+  }
   // What is here to be done: below the urgent and the aim, and not whoever the company is speaking with, whose talk
   // leads while it is had (CL-49; the golden route's Gwil Pryce, his boats, the scratch full run of 20 November). The
   // company's needs are among it (the owner, 1 December: "atlas-indicated items should be preferred for recommended
@@ -235,13 +234,6 @@ export class Promotion {
   private static opportunity(x: Fit): boolean {
     return this.tiers[x.best][0] >= 2 && x.best !== 'talking' && x.best !== 'keeper';
   }
-  // Marked as its row will show it: by every reason it is drawn by (all), as promoted draws its aspects, so that a way
-  // to a bed bearing who is perceived along it (kite's taproom at nightfall, companionship on its row) is not weighed
-  // bare and given up for a padlock.
-  private static bears({ c, all }: Pick<Fit, 'c' | 'all'>): boolean {
-    return Aspects.of({ ...c, whys: all }).length > 0 || Aspects.weighs({ ...c, whys: all });
-  }
-  private static borne(xs: Fit[]): number { return xs.filter(x => this.bears(x)).length; }
   // In the dark with an aim followed, the light is the aim's next step: nothing else can be done until it is made, and
   // the gold had gone out on every dark threshold the aim led over (the laboratory's blind walks: 89 turns of 2,520
   // with an aim followed and nothing leading to it, most of them in a cellar or a crypt before the candle).

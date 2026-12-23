@@ -41,11 +41,34 @@ describe('the four, by what the Atlas marks', () => {
     expect(Promotion.pick(cands, calm).map(p => p.choice).slice(0, 3).sort()).toEqual(['answer', 'bread', 'brother']);
   });
   // A way led with for another reason bears whoever is perceived along it (the owner, 19 November: a way in Explore
-  // with a companion there, and no companion on its row), though a companion is never its reason to lead.
+  // with a companion there, and no companion on its row), though a companion is no reason of its own to lead
+  // (but for a plain act's place: below).
   it('mark a way led with for another reason with whoever might join along it', () => {
     const picked = Promotion.pick([made('door', ['unlooked', 'companion'], { kind: 'way' })], calm);
     expect(picked.map(p => [p.choice, p.why])).toEqual([['door', 'unlooked']]);
     expect(picked[0]!.aspects).toContain('companionship');
+  });
+  // As the page is seen (OR-10746): the taproom's fiddle, the place's own and plain, had led sixteen turns while the
+  // notice to learn from stood under its lens, for with it withdrawn the cards came in, plain for plain.
+  it('give a plain act\'s place, the place\'s own, to one with a mark drawn on it, whatever other plain acts wait', () => {
+    const picked = Promotion.pick([made('pens', ['named'], { kind: 'way' }),
+      made('carlin', ['companion'], { kind: 'talk' }),
+      made('kynes', ['owed'], { kind: 'talk' }), made('fiddle', ['own']), made('cards', ['own']),
+      made('notice', ['asked'])], calm);
+    expect(picked.map(p => p.choice).toSorted()).toEqual(['carlin', 'kynes', 'notice', 'pens']);
+  });
+  // Someone perceived along a way leads no place with going to look, nor fills a place left; but the way is marked, and
+  // takes a plain act's place.
+  it('give a plain act\'s place, last, to a way someone who might join is perceived along, and no other', () => {
+    const way = made('landing', ['companion'], { kind: 'way' }), pens = made('pens', ['named'], { kind: 'way' });
+    const four = (...cs: Candidate[]) => Promotion.pick([way, pens, ...cs], calm).map(p => p.choice).toSorted();
+    const fiddle = made('fiddle', ['own']), notice = made('notice', ['asked']);
+    expect(four(fiddle, notice)).toEqual(['landing', 'notice', 'pens']);
+    expect(four(notice)).toEqual(['notice', 'pens']);
+    // Somewhere not yet been is as good a reason to go, however far (a journey about the town).
+    expect(four(made('churchyard', ['unvisited'], { kind: 'travel', to: 'churchyard' }))).toEqual(['churchyard', 'pens']);
+    // What will not wait, and the talk under way, are no plain act's place.
+    expect(four(made('wat', ['talking'], { kind: 'talk' }), notice)).toEqual(['notice', 'pens', 'wat']);
   });
   // Never at the cost of the four (kite's road, where a first try had led with "Help him" and lost the wagoner's
   // talk and his cart to the one-a-person and one-own rules): a marked act takes an unmarked one's place only where
