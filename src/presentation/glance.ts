@@ -113,7 +113,8 @@ export class Glance {
       ...this.aimed(campaign, screen, reading, { continuance, helped }), ...TellingPoints.said(campaign, screen, told),
       ...Threshold.leads(campaign, screen, reading.named),
       ...recall.back(screen, Itineraries.enclosed(campaign, here)), lenses,
-      ...reading.idle?.size ? { idle: [...reading.idle] } : {}, ...Spent.said(cands),
+      ...reading.idle?.size ? { idle: [...reading.idle] } : {}, ...reading.legs ? { legs: reading.legs } : {},
+      ...Spent.said(cands),
       ...sensed.length ? { sensed } : {}, why: Promotion.why(leadable, s, offer.primary),
       ...said ? { aim } : {}, ...goal ? { goal } : {}, ...need.length ? { need } : {}, ...after ? { after } : {},
       rail: Surfaces.rail(screen, lenses, offer) });
@@ -416,7 +417,8 @@ export class Glance {
   // The ways toward the aims, and into a site: no step across the country toward an aim while there is a way into a
   // site here (the barrow's door beside the company, and the page had led with the map "toward your aim").
   private static ways(campaign: CampaignView, screen: Screen,
-    aims: { named: Set<string>; held: Set<string>; idle: Set<string> }): Pick<Reading, 'toward' | 'inward' | 'within' | 'on'> {
+    aims: { named: Set<string>; held: Set<string>; idle: Set<string> }): 
+    Pick<Reading, 'toward' | 'inward' | 'within' | 'on' | 'legs'> {
     const inward = this.inward(campaign, screen), sought = this.sought(campaign, screen);
     const within = AimLeads.within(campaign, screen, aims.named);
     // Where what the aim waits on is hidden elsewhere and the way there is known, that way is the aim's, and no other.
@@ -433,7 +435,8 @@ export class Glance {
     // And the way to each place the company was told of and has not been (LeadsOn.told, OR-10202): the words said it
     // is there, so the way there leads on.
     const told = LeadsOn.told(campaign, screen);
-    return { toward, inward, within, ...on.on || told.size ? { on: new Map([...told, ...on.on ?? []]) } : {} };
+    return { toward, inward, within, ...on.legs ? { legs: on.legs } : {},
+      ...on.on || told.size ? { on: new Map([...told, ...on.on ?? []]) } : {} };
   }
   // The first way toward the nearest place where something the aim waits on lies hidden (ProcessWaits.searched), from
   // anywhere but there, by the ways the world joins: a site's way back out included, which is otherwise never led.

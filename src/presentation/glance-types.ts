@@ -228,6 +228,8 @@ export interface Glance {
   // Why the company is justified in seeing each aspect it is shown (see Grounds), by the witness's id: the knowledge
   // and how it came by it. An id named here with an aspect it does not ground is drawn without that aspect.
   grounds?: Record<string, Ground[]>;
+  // How many legs off the place a way been along leads on to is, by the way's choice (LeadsOn): its witness's (Attest).
+  legs?: Record<string, number>;
   // What the engine knows of an opportunity and the company does not (Grounds, its census and strict modes): each
   // claim left undrawn, and why.
   unjustified?: Unjustified[];

@@ -11,11 +11,11 @@ import { Fold, type Leaf } from './fold';
 // its town's too, as the map draws a town by its name alone. The map's marks and its menu are drawn from this one
 // reading, so the map, its rows and the scene's agree.
 // Each is a fold of steps (Fold.step): a place is marked only through a way or a journey from here that goes toward
-// it, by a directional witness on that first step (AT-07 §4 I7), never by an aim's naming it alone.
+// it, by a witness kept toward it on that first step (AT-07 §4 I7), never by an aim's naming it alone.
 export class PlaceFacets {
   static get order(): readonly Aspect[] { return Emphasis.order; }
   private static readonly read = new WeakMap<object, WeakMap<object, Map<string, Leaf[]>>>();
-  // Each place's leaves: the first steps toward it, each with its directional witness, never a thing to do there.
+  // Each place's leaves: the first steps toward it, each with its own witness (toward), never a thing to do there.
   static of(screen: Screen, glance?: Projected): Map<string, Leaf[]> {
     const key = glance ?? screen, kept = this.read.get(key)?.get(screen);
     if (kept) { return kept; }

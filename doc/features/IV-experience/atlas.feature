@@ -300,20 +300,37 @@ Feature: The Atlas: marks and their witnesses
       of src/cli/runner-fidelity.ts go. Coin spent keeps no gain; a wonder is kept by its own thing's answer, not by
       any thing's change; a new kind needs a declaration and no TypeScript table | the owner, 28 December
       (asks/2026-12-28-atlas-ontology.md), DR-369
-    Status: closed (28 Dec, atlas-1228): test/small/atlas-keeps. data/rules/atlas.mercy declares what keeps each aspect
-      (Keeps), in the kinds src/campaign/act-answers.ts names: the engine's typed consequences, and what the thing
-      acted on answers with, read by relation from the act's own change. RunnerFidelity reads that and holds no
+    Status: closed (28 Dec, atlas-1228): test/small/atlas-keeps. data/rules/atlas.mercy declares what keeps each
+      aspect (Keeps), in the kinds src/campaign/act-answers.ts names: the engine's typed consequences, and what the
+      thing acted on answers with, read by relation from the act's own change. RunnerFidelity reads that and holds no
       expression of its own
     When: M22-beta, Game
 
+  Scenario: is as many legs off as the way been along leads on, and kept by coming nearer
+    Spec: test/small/atlas-reach.test.ts
+    In: where a mark is kept
+    Test: is as many legs off as the way been along leads on, and kept by coming nearer
+
+  Scenario: is the nearest of its leaves, and a leaf of another row is inside this one
+    Spec: test/small/atlas-reach.test.ts
+    In: where a mark is kept
+    Test: is the nearest of its leaves, and a leaf of another row is inside this one
+
   @OR-10741 @P2 @requirement
   Scenario: A mark says how far off its promise is, and is checked as that on every surface
+    Spec: test/small/atlas-reach.test.ts
+    In: where a mark is kept
+    Test: is now for the act that does it, inside for the row that opens onto it, toward for a way
     Wanted: A witness names its reach: now, inside, or toward and how many legs. One census reads every surface that
       draws a mark (rows, openers, lenses, the closed diamond, places, ways) and reports by reach how many are
       witnessed and how many are kept as that reach promises: an opener by a row in it, a way by what it leads to. No
       other type is added beside Claim, Witness, Leaf and Attested; one may go | the owner, 28 December
       (asks/2026-12-28-atlas-ontology.md), DR-369
-    Status: open (28 Dec)
+    Status: closed (28 Dec, atlas-1228): test/small/atlas-reach. A witness names the reach of each aspect it bears
+      (Attest: now, inside, toward) and, toward, how many legs off, in place of direct and directional; Fold.reach
+      reads a row's of its leaves. RunnerFidelity judges by it (toward, by coming nearer), and scripts/atlas-
+      honesty.ts reads every surface that draws a mark (scripts/atlas-surfaces.ts) and reports by surface, aspect and
+      reach
     When: M22-beta, Game
 
   @OR-10742 @P2 @requirement
