@@ -54,11 +54,20 @@ describe('speech in turns', () => {
     expect(turns.map(t => [SpeechTurns.said(t), SpeechMeasure.drawn(t)])).toEqual([[1, 4], [1, 4]]);
     expect(SpeechMeasure.drawn(`‘${long} ${long}’`)).toBe(7);
   });
+  // Eamon of Riverview (a1), of the players, had ended on "for seven and a bear,’ says Eamon," (OR-10826).
+  it('ends a turn cut between the halves of a sentence with a stop, and begins the next as one', () => {
+    const line = '‘Four nights’ bed and board for seven and a bear,’ says Eamon, ‘and the bear eats for three. Eight coin. '
+      + 'They had it, too. The whole town went to see them.’';
+    expect(SpeechTurns.turns(line)).toEqual(['‘Four nights’ bed and board for seven and a bear,’ says Eamon.',
+      '‘And the bear eats for three. Eight coin. They had it, too.’', '‘The whole town went to see them.’']);
+  });
   it('says every first-hour speech in turns within the bounds, every word of it once', () => {
     const all = SpeechCorpus.lines(true).map(l => l.text);
     expect(all.length).toBeGreaterThan(900);
     const over = all.filter(s => SpeechTurns.turns(s).some(t => SpeechTurns.over(t) && SpeechTurns.spoken(t) > 1));
     expect(over).toEqual([]);
-    expect(all.filter(s => bare(SpeechTurns.turns(s).join(' ')) !== bare(s))).toEqual([]);
+    // Its words, whatever stop a turn's end puts for a comma and the capital after it (OR-10826).
+    const words = (x: string) => bare(x).replace(/[.,]/g, '').toLowerCase();
+    expect(all.filter(s => words(SpeechTurns.turns(s).join(' ')) !== words(s))).toEqual([]);
   });
 });
