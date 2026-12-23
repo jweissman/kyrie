@@ -4,19 +4,25 @@ import { join } from 'node:path';
 import { Countries } from '../src/world/countries';
 import { Provinces } from '../src/world/provinces';
 import { AdventureHeads } from '../src/world/adventure-heads';
-import { ParseCache, SceneModules, type Module, type ParseStorage } from 'kyr-lang';
+import { Earned, ParseCache, SceneModules, type Module, type ParseStorage } from 'kyr-lang';
 import type { Campaign } from '../src/campaign/campaign';
 import { HeadDrafts } from '../src/campaign/head-drafts';
+import { HeadsText } from '../src/campaign/heads-text';
 import { ModuleBundle } from '../src/campaign/module-bundle';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
 import { Content } from '../src/content';
 import type { Region } from '../src/world/region-writer';
+import { AssetCatalog } from '../src/cli/asset-catalog';
 import { PlayTool } from '../src/cli/play-tool';
 import { ConsequenceCensus, type Class, type Counted } from '../src/cli/consequence-census';
 import { SpeechCensus } from '../src/cli/speech-census';
+import { Itineraries } from '../src/presentation/itinerary';
 import { KnownWays } from '../src/presentation/known-ways';
+import { Narrator } from '../src/presentation/narrator';
 import { PlayerView } from '../src/presentation/player-view';
+import { ScreenViews } from '../src/presentation/screen-views';
+import { RegionIds } from '../src/region-ids';
 import { ScreenModel } from '../src/ui/screen-model';
 
 // The consequence census over the reference country (OR-2352; the critical path's fourth gate): every act of the
@@ -108,6 +114,64 @@ describe('an adventure installed by its head, then its whole', () => {
       expect(b.lists).toEqual(a.lists);
     }, 30000);
   }
+});
+
+// All of them in the world from its start, as a life's world is drawn (that each is there: test/aims-across-the-hex):
+// nothing of one is told, offered, listed or led to because its head stands there. Read of the page and of everything
+// a client may ask of it (the map's journeys, what is known, the acts), as the life begins and with the company stood
+// at each of the ways in, before its adventure is come to: it is the page of the same world without them, and holds
+// no head's name. They are joined to a copy of the reference country as a start joins them.
+const begun = async () => {
+  const without = (await reference).journey.session.campaign.copy(), given = without.copy();
+  AdventureHeads.drawing = true;
+  const provinces = Countries.provinces.map(c => ({ country: c.id })), files: Record<string, string> = {};
+  const heads = await AdventureHeads.drawn(base, { provinces } as unknown as Region, files);
+  AdventureHeads.drawing = false;
+  await given.install(HeadDrafts.request(heads), new OverlayBundleSource(base, files), false);
+  return [without, given].map(mapped) as [Campaign, Campaign];
+};
+const page = (c: Campaign): string => {
+  const screen = ScreenModel.build(c);
+  return JSON.stringify({ screen, known: PlayerView.observe(c), leaf: Narrator.leaf(c, screen),
+    map: Itineraries.charted(c, screen), drawn: ScreenViews.drawn(c, screen) });
+};
+// With the map carried, which leads farther than a page without one.
+const mapped = (c: Campaign): Campaign => { Earned.grant(c); c.refreshProjection(); return c; };
+const stood = (c: Campaign, place: string): Campaign => {
+  const at = c.world.one('at', c.playerActor!)!, call = (to: string) => ({ kind: 'call' as const, name: 'at',
+    args: [c.playerActor!, to] });
+  c.commitWorld(c.world.apply([{ kind: 'retract', call: call(at) }, { kind: 'assert', call: call(place) }]));
+  c.refreshProjection();
+  return c;
+};
+describe('the heads of every adventure in the world', () => {
+  it('are nowhere on the page, nor at any way in', async () => {
+    const [without, given] = await begun();
+    expect(given.installations.filter(m => m.head).length).toBe(Countries.provinces.length);
+    expect(page(given)).toBe(page(without));
+    const names = new RegExp(`\\bp(${Countries.provinces.map(c => c.id).join('|')})__\\w+`);
+    const seen = Countries.provinces.flatMap(c => {
+      const m = names.exec(JSON.stringify(ScreenModel.build(stood(given, `region__${RegionIds.room(c.id)}`))));
+      return m ? [`${c.id}: ${m[0]}`] : [];
+    });
+    expect(seen).toEqual([]);
+  }, 60000);
+  // A head made ahead is left out of a world that has one of its kinds of thing as something else (HeadDrafts.of), so
+  // no kind of theirs may have the name of one the country, its stories or another adventure declares. (An origin's,
+  // which joins the world after them, is its installation's own where they have it: ModuleNamespace.renamed.)
+  it('declare no kind of thing by a name of the country\'s or of another\'s', async () => {
+    const heads = HeadsText.read(HeadDrafts.built!.read()!), of = new Map(Object.entries(heads).flatMap(([id, p]) =>
+      Object.keys(p.catalog?.items ?? {}).map(k => [k, id] as const)));
+    expect(of.size).toBeGreaterThan(0);
+    const dirs = new Map(Countries.provinces.map(c => [`data/adventures/${c.bundle!.split('/')[0]}`, c.id]));
+    const word = new RegExp(`\\b(${[...of.keys()].join('|')})\\b`, 'g');
+    const elsewhere = Object.entries(await AssetCatalog.files(NodeBundleSource.root)).flatMap(([file, text]) => {
+      const mine = RegionIds.install(dirs.get(file.split('/').slice(0, 3).join('/')) ?? '');
+      const named = file.startsWith('data/origins/') ? [] : [...new Set(text.match(word))];
+      return named.filter(k => of.get(k) !== mine).map(k => `${k}: ${file}`);
+    });
+    expect(elsewhere).toEqual([]);
+  });
 });
 
 // And many heads at once (HeadDrafts, OR-9821): what a start would install, made once and kept by its texts.

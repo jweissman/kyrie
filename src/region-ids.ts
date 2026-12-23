@@ -5,9 +5,6 @@
 export class RegionIds {
   // The drawn country's own module.
   static readonly region = 'region';
-  // The room a province is entered by, in its country; the module installed for it.
-  static room(id: string): string { return `gate_${id}`; }
-  static install(id: string): string { return `p${id}`; }
   // Whether something of a world (by its id) is a province's own, its head's or its whole's: its module is the one
   // installed for a room the country is left by. Asked by what is ordered as the world holds it, for what an adventure
   // declared from the start (AdventureHeads) to stand where it did when it came as its country was come to: after.
@@ -15,6 +12,9 @@ export class RegionIds {
     const at = id.indexOf('__');
     return at > 1 && id.startsWith('p') && has(`${this.region}__${this.room(id.slice(1, at))}`);
   }
+  // The room a province is entered by, in its country; the module installed for it.
+  static room(id: string): string { return `gate_${id}`; }
+  static install(id: string): string { return `p${id}`; }
   // A province's way in within the first town's own hex (OR-8125), apart from its gate out on the country's land.
   static way(id: string): string { return `way_${id}`; }
 }

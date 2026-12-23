@@ -60,7 +60,7 @@ export class HeadDrafts {
       this.built?.write?.(HeadsText.of(parts));
     }
     // One whose own kind of thing the world has as something else (ModuleNamespace.renamed) is left out, its province
-    // as it was before heads were drawn: come to, it is installed whole. No kit's is today (test/heads-unseen).
+    // as it was before heads were drawn: come to, it is installed whole. No kit's is today (test/consequence-census).
     const taken = world.module.catalog?.items ?? {};
     const mine = requests.map(r => parts[r.id]!).filter(p => !Object.entries(p.catalog?.items ?? {})
       .some(([id, kind]) => taken[id] && ModuleKinds.differs(taken[id], kind)));

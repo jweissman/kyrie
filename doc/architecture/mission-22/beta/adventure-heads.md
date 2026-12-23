@@ -56,7 +56,7 @@ would have, and are mended where they are decided:
 - *The order of the adventures begun.* An adventure whose whole joins its head is the last installed, wherever its head
   stood.
 
-test/heads-unseen holds the rest: on s0, with all 59 heads, the page is the page without them, and at each of the 59
+test/consequence-census holds the rest: on s0, with all 59 heads, the page is the page without them, and at each of the 59
 ways in nothing of the adventure is on it. It holds too that no head's kind of thing has a name the country, its stories or
 another adventure uses, since a head that had one would be left out of the world.
 

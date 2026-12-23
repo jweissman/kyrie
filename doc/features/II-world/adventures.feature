@@ -1536,13 +1536,13 @@ Feature: Adventures and their endings
     Test: leaves no more absent than it did
 
   Scenario: an adventure's head in the world, and nothing of it on the page before it is come to
-    Spec: test/heads-unseen.test.ts
-    In: the heads of the reference world's adventures
+    Spec: test/consequence-census.test.ts
+    In: the heads of every adventure in the world
     Test: are nowhere on the page, nor at any way in
 
   Scenario: no head's kind of thing named as another's, for which it would be left out
-    Spec: test/heads-unseen.test.ts
-    In: the heads of the reference world's adventures
+    Spec: test/consequence-census.test.ts
+    In: the heads of every adventure in the world
     Test: declare no kind of thing by a name of the country's or of another's
 
   @OR-9820 @P1 @requirement
