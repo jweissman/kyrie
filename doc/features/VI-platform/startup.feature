@@ -484,6 +484,8 @@ Feature: Start-up and loading
       be shown there. What the one hex does not need is
 
       undertown written (test/small/first-aims-rooms; 33 ms a town, now under 1). What the one hex does not need is
+
+      checked by the specs and `kyrie validate`, not again as each life begins (test/small/content-valid; about 70 ms). What the one hex does not need is
       held back or comes in when it is come to, but the fall it was closed on was not the start's: startRatio, the start over a rehearsed
       fight, went from 1363 to about 704 as the fight grew slower with the SRD's spells (2.8 to 3.84 ms before noon of
       22 December, 3.6 to 7.46 after; OR-10492), while the start itself read 3353 to 3752 ms before and 3202 to 4959
