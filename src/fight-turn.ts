@@ -36,7 +36,10 @@ export class FightTurn {
     // One of a people is named, as the reckoning names them (DangerSense.judge), never "it".
     const one = standing.length === 1 && CharacterFacts.given.ancestries()[standing[0]!.raceId]
       ? standing[0]!.name.split(', ')[0] : undefined;
-    const told = standing.length > 1 ? 'Your blows barely bite them, and they keep most of their strength'
+    // None landed at all, it says so: "Your blows barely bite Captain Morrow" had stood over four rounds of misses
+    // (careful-reader-v3-8, #73-#81: OR-10880).
+    const told = !landed.length ? `You have yet to land a blow on ${standing.length > 1 ? 'them' : one ?? 'it'}`
+      : standing.length > 1 ? 'Your blows barely bite them, and they keep most of their strength'
       : one ? `Your blows barely bite ${one}` : 'Your blows barely bite it, and it keeps most of its strength';
     return `${told}${this.dire.includes(danger) ? ': you could fall back.' : '.'}`;
   }
