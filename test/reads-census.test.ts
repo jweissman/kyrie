@@ -145,8 +145,8 @@ import kept from '../ratchets.json';
 // whether the company has been in at the site's mouth (two askings, one a site); and whether the company is below, a
 // question of no variable the rules of going hungry there ask, asked again alone as it moves: rules 3,948 -> 3,848,
 // the same holding.
-// word-1228 (OR-10604): a word given binds whoever serves the giver, eight rules asked once each for the two there were,
-// rules 3,835 -> 3,845 under the ceiling. The howe's clerk gives his leave as he tells of the howe, so that his telling
+// word-1228 (OR-10604): a word given binds whoever serves the giver, eight rules asked once each for the two there
+// were, rules 3,835 -> 3,845 under the ceiling. The howe's clerk gives his leave as he tells of the howe, so that his telling
 // does something and is not offered to be heard again: groundings 2,529 -> 2,528, nothing 2,084 -> 2,083 and settled
 // unmet 1,730 -> 1,729, the same one, settled unmet before and no longer asked at all.
 describe('the rules and groundings asked again over the golden walk', () => {
