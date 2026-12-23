@@ -2672,6 +2672,7 @@
     "test/small/found-roles.test.ts": 2600,
     "test/small/walked-then-scene.test.ts": 751,
     "test/small/empty-below.test.ts": 2400,
-    "test/small/deep-second-way.test.ts": 4400
+    "test/small/deep-second-way.test.ts": 4400,
+    "test/small/deep-homeward.test.ts": 6000
   }
 }
