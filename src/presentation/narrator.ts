@@ -22,6 +22,7 @@ import { Compass } from './compass'; import { Noted, type Note } from './noted';
 import { Likenesses } from './likenesses'; import { LensSubjects } from './lens-subjects';
 import { ToldOnce } from './told-once'; import { Toasts, type Toast } from './toasts'; import { CompanyRecall } from './company-recall';
 import { Glance } from './glance'; import { PlayerRevision } from './player-revision'; import { Grounds } from './grounds'; import { CompanySenses } from './company-senses'; import { Instruments } from './instruments'; import { Introduced } from './introduced';
+import { AskedAbout } from './asked-about';
 import { SceneBudget } from './scene-budget'; import { Voice } from '../narrative/voice';
 import { GlanceLines } from './glance-lines';
 import { TaughtSigns } from './taught-signs'; import { Charge } from './charge'; import { ShutWays } from './shut-ways'; import { InstalledBy } from '../installed-by';
@@ -158,7 +159,7 @@ export class Narrator {
     // at the opening only the company's charge, the rest of the place held (see Charge).
     const arrival = told?.moved ? SceneBudget.arriving(told.event, exchange?.lines ?? []) : [];
     const first = Charge.first({ campaign, told, screen }, credited, presence, l => this.paragraphs(l, defs)),
-      budget = first?.budget ?? SceneBudget.typed(paragraphs, presence, gone, arrival);
+      budget = first?.budget ?? SceneBudget.typed(AskedAbout.marked(campaign, paragraphs), presence, gone, arrival);
     // Something done where the company stands is told alone: the place, said when the company came, is not said again
     // over it, only held for a deliberate look (the owner, 17 November: "we shouldn't redescribe something we've
     // already said"; the telling had grown by the place's three sentences at every act and scrolled). The terminal

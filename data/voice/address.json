@@ -772,6 +772,9 @@
         "moment": "again"
       },
       "speech": true, "text": "{Actor} [stand|stands] when {they} [see|sees] you. ‘You’re back. Tell me.’"
-    }
+    },
+    { "id": "address.bound.1", "when": { "held": "bound", "kind": "person" }, "text": "{Actor} [turn|turns] to you, as far as {they} can." },
+    { "id": "address.bound.2", "when": { "held": "bound", "kind": "person" }, "speech": true, "text": "‘Well?’ [say|says] {actor}. ‘I’m going nowhere.’" },
+    { "id": "address.lame", "when": { "held": "lame", "kind": "person" }, "text": "{Actor} [look|looks] up at you, and [do|does] not try to stand." }
   ]
 }

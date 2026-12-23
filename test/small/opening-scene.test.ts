@@ -152,7 +152,7 @@ describe('an opening in scene form', () => {
     expect(existsSync('data/openings/oubliette/opening.kyr')).toBe(false);
     expect(source).toContain('Entity party: group "You".');
     expect(source).toMatch(new RegExp(String.raw`Action lever_up_the_race_grating[^]*?On success `
-      + String.raw`\{ Assert travelsWith\(wenna, actor\)\. Retract at\(wenna, pit\)\. \}`));
+      + String.raw`\{ Assert travelsWith\(wenna, actor\)\. Retract at\(wenna, pit\)\. Retract captured\(captain, wenna\)\. \}`));
     expect(source).toMatch(new RegExp(String.raw`Rule \w+ when \(state\(pitgrate, raised\)\) and \(not restful\(pit\)\) `
       + String.raw`\{ Assert restful\(pit\)\. \}`));
     expect(source).not.toMatch(/hangsAt|noon\(\)|Goal /);

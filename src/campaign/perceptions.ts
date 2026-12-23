@@ -42,7 +42,9 @@ export class Perceptions {
     const read = new Set(module.relations.some(r => r.name === 'readIn')
       ? observed.filter(o => o.aspect === 'reading').map(o => o.teaches!) : []);
     const told = module.relations.some(r => r.name === 'toldBy');
+    // A sound of someone (`as sound of wenna`) is their word: "Morrow hangs my father at noon", heard in the dark.
     const from = new Map(told ? [...said.flatMap(r => r.by ? [[r.teaches!, r.by] as const] : []),
+      ...observed.filter(o => o.aspect === 'sound' && o.about && !o.about.startsWith('?')).map(o => [o.teaches!, o.about!] as const),
       ...observed.filter(o => o.aspect === 'hearsay').map(o => [o.teaches!, o.place] as const)] : []);
     const seen = new Set([...observed.filter(o => o.aspect !== 'sound'), ...said.filter(r => !r.by)].map(o => o.teaches!));
     return { read, from, heard: new Set(observed.filter(o => o.aspect === 'sound' && !seen.has(o.teaches!))
@@ -53,12 +55,17 @@ export class Perceptions {
   // read, an ending on that: see CampaignTick.answer); all that is seen, learned and answered in the same moment, a few
   // times over at most. Each thing perceived is told once; what is learned, and what the rules then do, is committed
   // to the host, and noted among the command's changes; answered says whether the rules did anything.
-  static settle(host: TickHost, seen: { before: World; after: World; happenings: Happening[] }):
+  static settle(host: TickHost, seen: { before: World; after: World; happenings: Happening[]; first?: boolean }):
     { perceptions: CampaignEvent['perceptions']; noted: WorldDelta; answered: boolean } {
     // Its module read as it stands (host.module): the rules' answer may bring something into the world.
     const player = host.playerActor;
-    let world = seen.after, perceived = this.after(host.module, { ...seen, player }), answered = false;
-    const all = [...perceived ?? []], noted: Changed[] = [];
+    // What a life's first page showed is known from it, though its first act has changed what stands there: Wenna's
+    // word in the dark, told over the first match, had been "seen for yourself" by the light of the second (OR-10877).
+    const opened = seen.first ? this.witness(host.module, seen.before, player,
+      this.after(host.module, { before: seen.before, after: seen.before, player, happenings: [] })) : undefined;
+    if (opened?.changes.length) { host.commitWorld(host.world.apply(opened.changes)); }
+    let world = host.world, perceived = this.after(host.module, { ...seen, player }), answered = false;
+    const all = [...opened?.told ?? [], ...perceived ?? []], noted: Changed[] = [...opened?.noted ?? []];
     let came: readonly Entity[] = [];
     for (let pass = 0; perceived && pass < 3; pass++) {
       const learned = this.witness(host.module, world, player, perceived);

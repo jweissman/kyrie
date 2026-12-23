@@ -17,6 +17,13 @@
     { "id": "farewell.kin", "when": { "bond": "kin" }, "speech": true, "text": "‘Be careful,’ [say|says] {actor}. ‘I know you won’t.’" },
     { "id": "farewell.friend", "when": { "bond": "friend" }, "speech": true, "text": "{Actor} claps you on the shoulder. ‘You know where I am.’" },
     { "id": "farewell.creditor", "when": { "bond": "creditor" }, "speech": true, "text": "‘Market day,’ [say|says] {actor}, to your back." },
-    { "id": "farewell.neighbour", "when": { "bond": "neighbour" }, "speech": true, "text": "‘Don’t be a stranger,’ [say|says] {actor}, ‘now you’re back.’" }
+    { "id": "farewell.neighbour", "when": { "bond": "neighbour" }, "speech": true, "text": "‘Don’t be a stranger,’ [say|says] {actor}, ‘now you’re back.’" },
+    { "id": "farewell.with.1", "when": { "going": "with", "kind": "person" }, "speech": true, "text": "‘Lead on,’ [say|says] {actor}." },
+    { "id": "farewell.with.2", "when": { "going": "with", "kind": "person" }, "text": "{Actor} [fall|falls] in behind you." },
+    { "id": "farewell.with.3", "when": { "going": "with", "kind": "person" }, "speech": true, "text": "‘After you,’ [say|says] {actor}." },
+    { "id": "farewell.with.4", "when": { "going": "with", "kind": "person" }, "text": "{Actor} [nod|nods] you on." },
+    { "id": "farewell.bound.1", "when": { "held": "bound", "kind": "person" }, "speech": true, "text": "‘I’ll be here,’ [say|says] {actor}." },
+    { "id": "farewell.bound.2", "when": { "held": "bound", "kind": "person" }, "text": "{Actor} [watch|watches] you go. {They} can do nothing else." },
+    { "id": "farewell.lame", "when": { "held": "lame", "kind": "person" }, "speech": true, "text": "‘Don’t be long,’ [say|says] {actor}." }
   ]
 }
