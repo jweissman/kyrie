@@ -117,14 +117,16 @@ describe('the rail\'s marks on the page', () => {
     expect(mark({ lenses: ['look', 'wait'], diamond: ['knowledge'] })).toContain('lenses-mark dim');
   });
   // The owner's play of 28 November (OR-2108): "Rail items with no active pips … shouldn't have an on-hover action
-  // that highlights them."
+  // that highlights them." Its name said under it is no highlight (the owner, 13 December, DR-228: "at the least a
+  // hover names the kind of thing it marks"): the words alone, the mark itself unchanged.
   it('gives a hover only to a mark with an active pip', () => {
     const css = ['web/reader/rest.css', 'web/reader/row.css', 'web/reader/frame.css']
       .map(f => readFileSync(f, 'utf8')).join('\n');
     const hovers = [...css.matchAll(/([^{}]*\.rail-mark[^{}]*):hover[^{}]*\{/g)].map(m => m[0]);
     expect(hovers.length).toBeGreaterThan(0);
     for (const h of hovers) {
-      const each = h.split(',').filter(x => x.includes('.rail-mark') && x.includes(':hover'));
+      const each = h.split(',').filter(x => x.includes('.rail-mark') && x.includes(':hover')
+        && !x.includes('[data-names]:hover::after'));
       for (const x of each) { expect(x).toMatch(/\.rail-mark:is\(\.lit, \.glinting, :has\(/); }
     }
   });

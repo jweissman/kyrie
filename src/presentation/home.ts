@@ -2,6 +2,8 @@ import type { CampaignView } from '../campaign-view';
 import type { Screen } from './screen-types';
 import type { Candidate } from './promotion';
 import { Knowing } from './knowing';
+import type { Choice } from './choice-list';
+import { ChoicePrice } from './choice-price';
 
 // The company's own place (OR-7794): a room the world holds the company keeps (the rules' keepsRoom: a room let by the
 // week, a loft bought outright). Standing in it, the place's own acts lead, read from the world and never from an
@@ -22,6 +24,17 @@ export class Home {
     if (!home) { return cands; }
     return cands.map(c => c.kind === 'search' ? { ...c, whys: c.whys.filter(w => w !== 'sign') }
       : this.is(home, args, c) && !c.whys.includes('home') ? { ...c, whys: [...c.whys, 'home'] } : c);
+  }
+  // A room someone lets, or a house they would sell: a place of the company's own, which their talk is led for
+  // (OR-8543: Finnan's loft had stood on the seventh page of his talk, and nothing had said it was to be had).
+  static offered(leaves: Choice[], r: { homing?: ReadonlySet<string>; done: ReadonlySet<string> }):
+    { why: 'home'; note: string; choice: Choice }[] {
+    const to = leaves.find(c => r.homing?.has(c.command!) && !r.done.has(c.command!));
+    return to ? [{ why: 'home', note: ChoicePrice.priced(to), choice: to }] : [];
+  }
+  // The bed of its own room, at night, weary or hurt: the first of what is done there.
+  static abed(c: Choice, r: { schema: ReadonlyMap<string, string>; needs: { abed?: boolean } }): boolean {
+    return !!r.needs.abed && r.schema.get(c.command ?? '') === 'sleep_own_room';
   }
   private static is(home: HomeReading, args: Map<string, string[]>, c: Candidate): boolean {
     if (['way', 'step', 'travel', 'wait', 'search', 'attack'].includes(c.kind)) { return false; }

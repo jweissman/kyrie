@@ -3,6 +3,7 @@
 One line for each version of the package's public surface (exports.json, held by test/public-exports), newest first. A
 minor version took something away or changed it; a patch only added.
 
+- 0.8.6: whether so many minutes at a place go into the dark with something about there that comes only by night, by its own rule (`Goers.abroad`), its fortune for the night never told.
 - 0.8.5: words are said to the one who plays by who stands in each of their places (`SecondPerson`: a mark where they stand, worded once as "you", "your" and "yourself", the verb with it; `ObservationText.read` and `ActionParts.account` take `you`, an entity's id), and an entity is found by whose body it has (`EntityIndex.bodied`).
 - 0.8.4: a parse is copied as plain data (`PlainCopy.of`), what structuredClone gives of it in a third of the time or less.
 - 0.8.3: a law may say what the ways of every place under it are, in a Passage's own words (`Entity open_sky: law "the open sky" one way down unless updraft(?place).`; `Entity.law`, a `LawSpec`), lowered by `WayLaws` into what each way would have said once a module's files are joined; an opening's two halves are asked for apart (`WorldConstructs.opens`, `WorldConstructs.shut`).

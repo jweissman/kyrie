@@ -415,9 +415,9 @@
    of the page, with nothing told under it to float over; at the top of a phone, whose finger does not hover, it is the
    mark's name to a reader. */
 @media (min-width: 900px) and (orientation: landscape) {
-  .rail-mark[data-names]:is(:hover, :focus-visible)::after { content: attr(data-names); position: absolute; right: 0;
-    top: calc(100% + 9px); padding: 1px 8px; border-radius: 8px; background: rgba(12, 13, 17, .86); color: var(--ivory);
-    font: 500 var(--fs-caption)/1.45 var(--do); white-space: nowrap; pointer-events: none; }
+  .rail-mark[data-names]::after { content: attr(data-names); position: absolute; right: 0; top: calc(100% + 9px); padding: 1px 8px; border-radius: 8px; background: rgba(12, 13, 17, .86); color: var(--ivory);
+    font: 500 var(--fs-caption)/1.45 var(--do); white-space: nowrap; pointer-events: none; opacity: 0; }
+  .rail-mark[data-names]:hover::after, .rail-mark[data-names]:focus-visible::after { opacity: 1; }
 }
 /* Lit: something new in it, or the aim's (where the way is shown), in that tone, with its dot. */
 /* Lit: the icon stays neutral, brighter; its small dot alone carries the tone (one indicator). */
