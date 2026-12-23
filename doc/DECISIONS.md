@@ -1830,6 +1830,12 @@ A night taken as somebody's service, a pallet or an inn's bed, brings round whoe
 
 Source: the lead, under asks/2026-12-28-best-judgment.md. Capability: I-play/lodging.feature. Rows: OR-8846.
 
+### DR-367 · A first-level body is the SRD's, and the first hour is measured against it · 2026-12-28 · active
+
+A score's modifier is rounded down, a first-level character has the die and the modifier and never less than 1, a warrior's die is d10 and a ranger's d8, and the mage's and the cleric's spell slots are the SRD's table (the bard keeps the setting's: OR-10671). What that made deadlier is mended where it was wrong, never by a looser gate: every kind's challenge measured again, so that the budget weighs a band against the body it meets; a drawn mage puts a better score in Constitution; a wary band of beasts tests its morale at 15, a band that thinks at 10; a first-level barrow stands two zombies and not three, and a cave one spider; the ravine's spider is the cat-sized one its words describe. A thief's Backstab lands on the blind and the helpless as well as from hiding, at the SRD's +2, with no rest between (OR-10606); flanking is left out, as a duel has none and a company's thief is well served already. The builder's calls, under DR-022 and DR-359. The trade: a lone warrior loses two or three hit points and wins fewer of her first fights, and persons above first level keep the old formula until OR-10672. Taken back a part at a time: the slots in classes.json, the morale in Morale, the thief in abilities.json.
+
+Source: the lead, under asks/2026-12-28-best-judgment.md. Capability: II-world/creatures.feature. Rows: OR-1396, OR-10654, OR-10655, OR-10606, OR-10670, OR-10671, OR-10672.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

@@ -2673,6 +2673,7 @@
     "test/small/walked-then-scene.test.ts": 751,
     "test/small/empty-below.test.ts": 2400,
     "test/small/deep-second-way.test.ts": 4400,
-    "test/small/deep-homeward.test.ts": 6000
+    "test/small/deep-homeward.test.ts": 6000,
+    "test/small/backstab-openings.test.ts": 420
   }
 }
