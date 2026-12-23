@@ -30,7 +30,7 @@ Module origin "Gone under" {
   // Found, it is said and seen through, as the dead man's map's cross is: the pin taken up had ended the origin with
   // nothing said. The aim asks for a sign of her, which the pin is, not for what became of her, which it does not tell
   // (the second blind playtest, BL-11: seen through "without saying what became of her").
-  Rule pin_taken when carries(party, pin) once says "Her mark is scratched on the back of the pin, with the day: midsummer. You can take it home to your mother." { }
+  Rule pin_taken when carries(party, pin) once says "On the back of the pin are her mark and the day: midsummer. You can take it home to your mother." { }
 {then}  Milestone m_pin "found your sister's cloak-pin" worth 100 when carries(party, pin).
   Goal carries(party, pin).
 }
