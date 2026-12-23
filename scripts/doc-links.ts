@@ -58,8 +58,11 @@ export class DocLinks {
   private static output(file: string, link: string): boolean {
     return this.generated(link) || file.startsWith('scripts/') && !/\.\w+$/.test(link) && existsSync(dirname(link));
   }
+  // One made on demand, named whole, by its folder, or without its ending (a report written as both .md and .json).
   private static generated(path: string): boolean {
-    return generated.outputs.some(output => output.when === 'on-demand' && output.path === path && existsSync(output.producer));
+    const named = path.replace(/\/$/, '');
+    return generated.outputs.some(output => output.when === 'on-demand' && existsSync(output.producer)
+      && (output.path === named || output.path.startsWith(`${named}/`) || output.path.startsWith(`${named}.`)));
   }
   static main(args: string[]): number {
     const broken = [...this.broken(), ...this.uncited(), ...this.unarchived()];
