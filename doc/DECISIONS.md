@@ -1842,6 +1842,24 @@ The review's order is taken. The seven gaps stand closed unless the confirming r
 
 Source: asks/2026-12-28-arch-review-payoff.md. Capability: VI-platform/layers.feature. Rows: OR-8125, OR-7850, OR-10601, OR-10604, OR-10641.
 
+### DR-369 · An Atlas indicator says one thing: press this, and something of this kind comes · 2026-12-28 · active
+
+An indicator is a promise about a press, true of what the act does, and never a description of the world. It says that
+there is something and of what kind; the row's words say how far off, how likely, and what the company knows of it. So:
+
+- each kind is declared once, in the setting's Atlas, with the consequences that keep it, and every reader asks that;
+- a mark says whether it is kept now, inside the row, or toward somewhere, as its witness does, and is checked as that;
+- a thing that would answer with nothing more bears no mark, however strange it is;
+- exploration means one thing, a way toward somewhere not yet been; what is only led for a look bears nothing;
+- why a row is led and what it promises are two things, and the first stops deciding the second;
+- gold is not a kind of thing found but the player's own aim, and is held by the gold's own contract (DR-010).
+
+The colours and their look stay as they are. No new look is given to "may", "inside" or "toward" unless a cold player is
+shown to misread them. The trade: a mark goes on telling the player that something is there when the company could only
+guess, said openly as the Atlas's courtesy and counted apart, for hiding it would hide most of what there is to ask.
+
+Source: asks/2026-12-28-atlas-ontology.md. Capability: IV-experience/atlas.feature. Rows: OR-10740, OR-10741, OR-10742, OR-10743, OR-10744, OR-8305, OR-2431, OR-1134.
+
 ### DR-370 · A house of the company's own grows by what stands · 2026-12-28 · active
 
 Once the loft is the company's, its keeper will have a still-room built on for forty coin or a cellar dug for twenty-five, a day's work each; the still-room has a healing draught ready each week and the cellar six days' food, found on going in. So the first expedition's coin buys something that a second is the better for. What a house takes, and where, is said by kinds of room (what each brings, needs and takes), and a new kind is a few lines of data. The lead's calls, under DR-359. The trade: the coin might have gone on arms, and the weekly draught makes a long life a little safer; the prices are set above what a week's yield would cost at the counter, so that it pays from the third week. Walls, storeys and stairs are not things in the world yet, and nothing is drawn of a house but what it is built against. Taken back by its file, data/rules/houses.kyr, and the three lines of the loft that name it.

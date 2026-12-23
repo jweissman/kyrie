@@ -279,3 +279,47 @@ Feature: The Atlas: marks and their witnesses
       reader sees each breach. Over five page-lead walks (399 glances) none broke it. Left: the owner's route through
       every frontier kind, and the same Stand giving the same gold in the page, the terminal and the runner)
     When: M22-beta, Game
+
+  @OR-10740 @P1 @requirement
+  Scenario: Each kind of mark is declared once, with what keeps it
+    Wanted: The setting's Atlas (data/rules/atlas.mercy) says of each kind which consequences keep it, in the engine's
+      own typed consequences (ActConsequence), and every judge of a kept promise reads that: the regular expressions
+      of src/cli/runner-fidelity.ts go. Coin spent keeps no gain; a wonder is kept by its own thing's answer, not by
+      any thing's change; a new kind needs a declaration and no TypeScript table | the owner, 28 December
+      (asks/2026-12-28-atlas-ontology.md), DR-369
+    Status: open (28 Dec)
+    When: M22-beta, Game
+
+  @OR-10741 @P2 @requirement
+  Scenario: A mark says how far off its promise is, and is checked as that on every surface
+    Wanted: A witness names its reach: now, inside, or toward and how many legs. One census reads every surface that
+      draws a mark (rows, openers, lenses, the closed diamond, places, ways) and reports by reach how many are
+      witnessed and how many are kept as that reach promises: an opener by a row in it, a way by what it leads to. No
+      other type is added beside Claim, Witness, Leaf and Attested; one may go | the owner, 28 December
+      (asks/2026-12-28-atlas-ontology.md), DR-369
+    Status: open (28 Dec)
+    When: M22-beta, Game
+
+  @OR-10742 @P2 @requirement
+  Scenario: Exploration means a way toward somewhere not yet been
+    Wanted: A row bears it only where following it brings the company somewhere it has not been, or nearer to it. What
+      is led for a look, a sign, a hold on another aim or the way back out is led as before and bears nothing. Closes
+      OR-8305 with it | the owner, 28 December (asks/2026-12-28-atlas-ontology.md), DR-369
+    Status: open (28 Dec)
+    When: M22-beta, Game
+
+  @OR-10743 @P2 @direction
+  Scenario: Why a row is led does not decide what it promises
+    Wanted: Aspects.by reads a kind from the reason a row was promoted. The kind comes instead of what the act would
+      do, as teaching already does (Choice.teaches), gain and company next; the reasons go on ranking and no more |
+      the owner, 28 December (asks/2026-12-28-atlas-ontology.md), DR-369
+    Status: open (28 Dec)
+    When: M22-beta, Game
+
+  @OR-10744 @P2 @requirement
+  Scenario: A ground that cannot refuse is counted as the Atlas's courtesy
+    Wanted: Four grounds never refuse (anything uncanny; whoever may pay, tell or come along). Each is named a
+      courtesy, told apart in the census from what the company knows, and its count read | the owner, 28 December
+      (asks/2026-12-28-atlas-ontology.md), DR-369
+    Status: open (28 Dec)
+    When: M22-beta, Game
