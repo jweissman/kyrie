@@ -1,5 +1,5 @@
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../record';
-import { type Operator, WorldReads } from 'kyr-lang';
+import { type Operator, WorldReads, EntityIndex } from 'kyr-lang';
 import { ReadoutReads } from '../campaign/readout-reads';
 
 // The campaign as a player's reading of it turns on (OR-740; platform-separation.md, the fifth review's step 1), one
@@ -73,13 +73,17 @@ export class CampaignReading {
   static same(a: readonly unknown[], b: readonly unknown[]): boolean {
     return a.length === b.length && a.every((x, i) => x === b[i]);
   }
-  // A member's pronouns as the world gives them: their own, or the company's where they are all of it, as creation says
-  // the hero's of it (VoiceContext.pronoun). The company is read by its list, so that a sheet kept is kept (OR-10282).
+  // A member's pronouns as the world gives them: their own; the ones they had before they joined (joinedAs); or the
+  // company's, for whoever began it, as creation says the hero's of it (VoiceContext.pronoun). With Aled or Wenna along,
+  // "she, her" had been "they" on the hero's own sheet (careful-reader-v3-8, #44, #45, #90: OR-10879).
   static pronoun(campaign: CampaignView, member: string): string | undefined {
     const world = campaign.world, company = campaign.playerActor;
     if (!world.relates('pronouns')) { return undefined; }
-    const alone = company && ReadoutReads.inhabitants(campaign, company)?.length === 1;
-    return (world.one('pronouns', member) ?? (alone ? world.one('pronouns', company) : undefined))?.replace(/^pron_/, '');
+    const joined = world.relates('joinedAs') ? world.one('joinedAs', member) : undefined;
+    const first = company && ReadoutReads.inhabitants(campaign, company)?.[0];
+    const began = !joined && !!first && EntityIndex.of(campaign.module.entities).byId.get(member)?.creatureId === first;
+    return (world.one('pronouns', member) ?? (joined ? world.one('pronouns', joined) : undefined)
+      ?? (began ? world.one('pronouns', company!) : undefined))?.replace(/^pron_/, '');
   }
   // Whether the campaign still stands as this reading read it (its world and parts the same): a reading kept past a
   // command (Commanded.projection) is read only while it does (ScreenModel.of).
