@@ -12,7 +12,8 @@ import { Tiny } from '../support/tiny';
 // every company comes and goes by (three at once on s10). At the first dawn the company is off the level it is in its
 // own lair again. The rule itself, as every deep site is written it, over a level of three rooms; and, over eighty
 // sites of each purpose, that whoever goes about a level has a lair on it to go home to.
-const homeward = KyrTemplates.group(DeepSites.template, 'homeward', { site: 'mound' }, 'deep homeward').join('\n');
+const homeward = KyrTemplates.group(DeepSites.template, 'homeward', { site: 'mound', mouth: 'top' }, 'deep homeward')
+  .join('\n');
 const world = (rest = '') => `
   Place mound "the mound" is site at 0, 0.
   Place halls "the long halls" is level within mound.
