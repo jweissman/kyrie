@@ -63,11 +63,8 @@ Keeps marvel_told aspect wonder by "learned".
 Keeps marvel_gave aspect wonder by "acquired".
 Keeps comrade_joined aspect companionship by "joined".
 Keeps comrade_willing aspect companionship by "willing".
+// Somewhere it had not been is come to; or, further off, come nearer (a witness's legs: src/cli/runner-fidelity.ts).
 Keeps country_seen aspect exploration by "arrived".
-Keeps country_learned aspect exploration by "learned".
-Keeps country_met aspect exploration by "confronted".
-Keeps country_tried aspect exploration by "tried".
-Keeps country_changed aspect exploration by "answered".
 // A possible companion one place off, for anyone; a Gregarious company (a perk or a bard's gift, not yet in the game)
 // three.
 Reach companion aspect companionship places 1.

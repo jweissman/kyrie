@@ -25,10 +25,11 @@ describe('one place, two pairs of eyes', () => {
     const [ranger, mage] = [await Two.at('_smoke', 'human', 'ranger'), await Two.at('_smoke', 'elf', 'mage')];
     expect([ranger.signs, mage.signs]).toEqual([0, 1]);
     const [r, m] = [await Two.at('_trodden', 'human', 'ranger'), await Two.at('_trodden', 'elf', 'mage')];
-    expect(m.leads.join(' | ')).toMatch(/bound-marks on the seal-stone \[exploration,knowledge\]/);
+    expect(m.leads.join(' | ')).toMatch(/bound-marks on the seal-stone \[knowledge\]/);
     expect(r.leads.join(' | ')).not.toMatch(/bound-marks/);
-    // A try that teaches nothing is exploration, not knowledge (AT-01: blue only for what teaches): the first of the
-    // stone's tries, a row of its own since PB-29.
-    expect(r.leads.join(' | ')).toMatch(/Push and pull at the seal-stone \[exploration\]/);
+    // A try that teaches nothing is not knowledge (AT-01: blue only for what teaches), nor exploration, which only a
+    // way somewhere not yet been is (OR-10742): the first of the stone's tries, a row of its own since PB-29, is led to
+    // still and bears nothing.
+    expect(r.leads.join(' | ')).toMatch(/Push and pull at the seal-stone \[\]/);
   }, 240000);
 });

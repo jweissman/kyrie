@@ -70,7 +70,7 @@ export class Leaves {
   static tries(c: Choice, whys: Why[], r: Pick<Reading, 'done'>): { leaves?: Candidate['leaves'] } {
     const first = c.command ? undefined : Attending.all(c.children ?? [])
       .find(k => k.command && !k.disabled && !k.grave && !k.risk && !r.done.has(k.command))?.command;
-    return first ? { leaves: Object.fromEntries(whys.filter(w => Aspects.by[w]).map(w => [w, first])) } : {};
+    return first ? { leaves: Object.fromEntries(whys.filter(w => Aspects.draws(w)).map(w => [w, first])) } : {};
   }
   // An opener's candidates (its own first), or, where the place's own act within it is one way of a choice (see
   // Alternatives), the ways led side by side, a row each, in place of the opener led for one of them (OR-242); the

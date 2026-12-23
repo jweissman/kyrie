@@ -1,5 +1,6 @@
 import { Indicator, type Icon } from './indicator';
 import type { Aspect, Glance, Ground, Promoted, Sensed } from './glance-types';
+import { Aspects } from './aspects';
 import type { Choice } from './choice-list';
 import { Emphasis } from './emphasis';
 
@@ -25,6 +26,8 @@ export interface Witness {
   readonly sensed?: true;
   // How the company knows each of its aspects (Grounds): what the interface is entitled to say of it.
   readonly grounds?: readonly Ground[];
+  // Of an act led for a reason that promises nothing (Promoted.weighs): it ranks as the marked do, and draws nothing.
+  readonly weighs?: boolean;
   readonly [issued]: true;
 }
 export interface Attested {
@@ -43,7 +46,10 @@ export interface Attested {
 export type Projected = Partial<Pick<Glance, 'acts' | 'lenses' | 'likenesses' | 'sensed' | 'following' | 'aimed' | 'lead'
   | 'offer' | 'continuance' | 'grounds' | 'legs'>>;
 // An act a glance leads with, holds in a lens or offers, as its witness is issued of it.
-type Led = Pick<Promoted, 'choice' | 'command' | 'inside' | 'aspects'>;
+type Led = Pick<Promoted, 'choice' | 'command' | 'inside' | 'aspects' | 'weighs' | 'to'>;
+type Held = NonNullable<Promoted['inside']>[number];
+// How a witness is kept, apart from what it bears.
+type Kept = Pick<Witness, 'legs' | 'sensed' | 'weighs'>;
 
 export class Attest {
   // Read once for each glance (a glance is drawn again whenever the world, what the company knows or the aim followed
@@ -51,16 +57,17 @@ export class Attest {
   private static readonly issued = new WeakMap<object, Map<string, Witness>>();
   // reach: one for them all, or each its own.
   private static make(id: string, aspects: readonly Aspect[], reach: Reach | Reaches,
-    at: Pick<Witness, 'legs' | 'sensed' | 'grounds'> = {}): Witness {
+    at: Kept & Pick<Witness, 'grounds'> = {}): Witness {
     const all = [...new Set(aspects)], held = at.grounds?.filter(g => all.includes(g.aspect));
     return { id, aspects: all, reach: Object.fromEntries(all.map(a => [a, typeof reach === 'string' ? reach : reach[a]])),
       ...at.legs !== undefined ? { legs: at.legs } : {}, ...at.sensed ? { sensed: true } : {},
+      ...at.weighs ? { weighs: true } : {},
       ...held?.length ? { grounds: held } : {} } as unknown as Witness;
   }
   // A glance's witness of an id: of the aspects the company has grounds for, where the glance grounds that id
   // (Glance.grounds); an id it names no grounds for is witnessed as projected.
   private static grounded(g: Projected, id: string, aspects: readonly Aspect[],
-    at: Reach | Pick<Witness, 'reach' | 'legs' | 'sensed'>): Witness {
+    at: Reach | Kept & Pick<Witness, 'reach'>): Witness {
     const grounds = g.grounds?.[id], { reach, ...off } = typeof at === 'string' ? { reach: at } : at;
     return this.make(id, grounds ? aspects.filter(a => grounds.some(x => x.aspect === a)) : aspects, reach,
       { ...off, ...grounds ? { grounds } : {} });
@@ -68,11 +75,17 @@ export class Attest {
   // An act's, by what it does: a way gone by or a journey set out on keeps what it bears toward where it goes, as many
   // legs off as it leads on (Glance.legs), else the next; an opener, inside, what an act within it bears.
   private static act(g: Projected, a: Led): Witness {
-    const goes = /^(?:go\(|travel:)/.test(a.command ?? a.choice);
+    const goes = Aspects.goes({ command: a.choice, ...a });
     const inside = new Set(a.inside?.filter(i => i.command !== a.command).flatMap(i => i.aspects));
     const reach: Reaches = Object.fromEntries(a.aspects.map(x =>
       [x, goes ? 'toward' as const : inside.has(x) ? 'inside' as const : 'now' as const]));
-    return this.grounded(g, a.choice, a.aspects, { reach, ...goes ? { legs: g.legs?.[a.choice] ?? 1 } : {} });
+    return this.grounded(g, a.choice, a.aspects, { reach, ...goes ? { legs: g.legs?.[a.choice] ?? 1 } : {},
+      ...a.weighs ? { weighs: true } : {} });
+  }
+  // An act within an opener, by what of it the opener is led for.
+  private static held(g: Projected, i: Held): Witness {
+    return this.grounded(g, i.command, i.aspects, { reach: Object.fromEntries(i.aspects.map(a => [a, 'now' as const])),
+      ...i.weighs ? { weighs: true } : {} });
   }
   static index(g: Projected): Map<string, Witness> {
     const kept = this.issued.get(g);
@@ -82,14 +95,14 @@ export class Attest {
     for (const a of [...g.acts ?? [], ...Object.values(g.lenses ?? {}).flatMap(l => l.promoted)]) {
       add(act(a));
       // An opener (a talk) attests each act inside it that it is led for.
-      for (const i of a.inside ?? []) { add(make(i.command, i.aspects, 'now')); }
+      for (const i of a.inside ?? []) { add(this.held(g, i)); }
     }
     // Every other row the scene offers (Offers.scene: a four filled from the rest, and the rest), by what the offer
     // finds it is to the company: one owner of a rest row's colour, which the terminal had drawn and the page had not
     // (AT-07 §1.2: 123 rows at the drove road). An act the glance leads with keeps its own.
     for (const o of [...g.offer?.primary ?? [], ...g.offer?.rest ?? []]) {
       if (!out.has(o.choice)) { add(act(o)); }
-      for (const i of o.inside ?? []) { if (!out.has(i.command)) { add(make(i.command, i.aspects, 'now')); } }
+      for (const i of o.inside ?? []) { if (!out.has(i.command)) { add(this.held(g, i)); } }
     }
     // A likeness is attested by the engine's one value for it (Likenesses, M21's PL-32), never composed again from
     // the acts about them; kept inside what taking them up opens.
@@ -118,6 +131,7 @@ export class Attest {
     out.set(w.id, this.make(w.id, aspects, Object.fromEntries(aspects.map(a => [a,
       this.nearest([had.reach[a], w.reach[a]])])), { ...legs !== undefined ? { legs } : {},
       ...had.sensed && w.sensed ? { sensed: true as const } : {},
+      ...had.weighs || w.weighs ? { weighs: true as const } : {},
       grounds: [...had.grounds ?? [], ...(w.grounds ?? []).filter(x => !had.grounds?.includes(x))] }));
   }
   // The nearest of several, as a press meets them.
@@ -126,7 +140,9 @@ export class Attest {
   }
   // A step toward somewhere, as what is known says it (an aim's place, a way led with): the place's own witness on the
   // map (PlaceFacets), never a thing to do there.
-  static toward(id: string, aspects: readonly Aspect[]): Witness { return this.make(id, aspects, 'toward'); }
+  static toward(id: string, aspects: readonly Aspect[], weighs = false): Witness {
+    return this.make(id, aspects, 'toward', weighs ? { weighs } : {});
+  }
   // What a choice drawn inside something (a question under a talk, an act under a thing) is witnessed by: the act the
   // glance leads with that is it, what the glance found inside an opener that it does, and the aim's next step where
   // it is that (as Emphasis.within reads them).

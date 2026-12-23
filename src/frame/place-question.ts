@@ -387,8 +387,8 @@ export class PlaceQuestion {
   }
   // Each row's standing on the page after the four, first first: its tier (a way an aim names or the act just done
   // told of by name, Glance.pointed: the hill-path after Look up at the hill, OR-8006; a row whose mark bears
-  // an opportunity, a way to somewhere not yet been, the rest), and within a tier above the rest the order the
-  // glance's offer ranks it in.
+  // an opportunity, or one led for a look or as the place's own act; a way to somewhere not yet been; the rest), and
+  // within a tier above the rest the order the glance's offer ranks it in.
   private static worth(frame: Pick<Frame, 'screen' | 'leaf'>, menu: MenuNode, rest: Choice[]): Worth {
     const g = frame.leaf.glance;
     return { marked: this.marks(menu, rest), aimed: new Set([...g?.aimed ?? [], ...g?.pointed ?? []]),
@@ -398,7 +398,8 @@ export class PlaceQuestion {
   private static standing(w: Worth, c: Choice): [number, number] {
     // A way's own acts (a padlock on the corn-store's door) by the way the aim names (exit:<place>/0:…).
     const tier = w.aimed.has(c.id.split('/')[0]!) || (!!c.command && w.aimed.has(c.command)) ? 0
-      : (w.marked[c.id] ?? []).some(l => l.witnesses.some(x => x.aspects.length > 0)) ? 1 : w.unseen.has(c.id) ? 2 : 3;
+      : (w.marked[c.id] ?? []).some(l => l.witnesses.some(x => x.aspects.length > 0 || x.weighs)) ? 1
+        : w.unseen.has(c.id) ? 2 : 3;
     return [tier, tier < 3 ? this.at(w.ranked, c) : Number.MAX_SAFE_INTEGER];
   }
   private static at(ranked: Map<string, number>, c: Choice): number {

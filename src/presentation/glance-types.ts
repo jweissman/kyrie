@@ -97,13 +97,19 @@ export interface Promoted {
   // Within an opener, the act each of its aspects is for, best first (see Promotion.inside): the page draws each where
   // the player finds it, the topic that teaches in blue, the asking to come along in rose.
   // borne: an act that bears what the opener is drawn as, and nothing it is led for (Promotion.inside).
-  inside?: { command: string; aspects: Aspect[]; whys?: Why[]; borne?: true }[];
+  // weighs: as weighs, below, of the act within.
+  inside?: { command: string; aspects: Aspect[]; whys?: Why[]; borne?: true; weighs?: true }[];
   label: string;
   why: Why; facets: Facet[]; tier: Tier;
   // Drawn for an aim held and not followed (why held): which aim, by id (see Undertakings.heldFor).
   aim?: string;
   // What it is to the company, chiefly first (see Aspects); none for a need or the way back.
   aspects: Aspect[];
+  // Led for a reason that promises nothing (a look, a sign, the way out: Aspects.weighs): it ranks among the marked,
+  // and bears no mark for it.
+  weighs?: true;
+  // Where doing it takes the company, by its action's movement (Choice.to).
+  to?: string;
   // Every reason it is worth doing, best first (why among them): what each aspect stands on (see Grounds).
   whys?: Why[];
   // The one led act that is the followed aim's known next step, where one is known (see Promotion.continued): the

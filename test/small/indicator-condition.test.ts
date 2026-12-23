@@ -23,8 +23,9 @@ describe('the opportunity indicator', () => {
     expect(kind(['knowledge', 'danger', 'companionship']).tone).toBe('red');
   });
   it('draws red on a way with something heard in there, a perceived danger, and nothing on a way with nothing heard', () => {
-    expect([Aspects.of(['unvisited'], [{ kind: 'heard', said: 'Something is in there.' }]),
-      Aspects.of(['unvisited'], [])]).toEqual([['exploration', 'danger'], ['exploration']]);
+    expect([Aspects.of({ whys: ['unvisited'], to: 'mill',
+      marks: [{ kind: 'heard', said: 'Something is in there.' }] }),
+      Aspects.of({ whys: ['unvisited'], to: 'mill', marks: [] })]).toEqual([['exploration', 'danger'], ['exploration']]);
   });
   it('draws nothing for what the company does not know: a clue still hidden carries no aspect, so no indicator', () => {
     expect(Indicator.of({})).toEqual({ icons: [], detail: [] });

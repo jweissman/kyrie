@@ -1302,6 +1302,7 @@
     "test/small/asked-answered.test.ts": 541,
     "test/small/asked-once.test.ts": 1298,
     "test/small/aspect-truth.test.ts": 3081,
+    "test/small/atlas-exploration.test.ts": 1100,
     "test/small/atlas-grounds.test.ts": 4049,
     "test/small/atlas-honesty.test.ts": 371,
     "test/small/atlas-keeps.test.ts": 1100,

@@ -55,7 +55,7 @@ describe('where a mark is kept', () => {
   });
   it('is the nearest of its leaves, and a leaf of another row is inside this one', () => {
     const g = { acts: [{ choice: 'read(a)', command: 'read(a)', aspects: ['knowledge'] },
-      { choice: 'exit:b', command: 'go(b)', aspects: ['knowledge', 'danger'] }] } as unknown as Parameters<typeof Attest.witness>[0];
+      { choice: 'exit:b', command: 'go(b)', to: 'b', aspects: ['knowledge', 'danger'] }] } as unknown as Parameters<typeof Attest.witness>[0];
     const leaves = ['read(a)', 'exit:b'].map(id => Fold.leaf({ id }, [Attest.witness(g, id)]));
     expect([Fold.reach('read(a)', leaves, 'knowledge'), Fold.reach('more', leaves, 'knowledge'),
       Fold.reach('more', leaves, 'danger'), Fold.reach('more', leaves, 'wonder')])
