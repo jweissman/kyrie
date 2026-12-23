@@ -79,7 +79,7 @@ Two registers and a record ([architecture/registers.md](architecture/registers.m
 - **the record:** the closed rows.
 
 The work runs in week-long sprints; the current one is
-[the sprint of 28 December – 4 January](architecture/mission-22/beta/sprint-2026-12-28.md).
+[beta closed out, 28 December – 4 January](architecture/mission-22/beta/sprint-2026-12-28-beta.md).
 
 The generated views say what is current:
 - `bun scripts/planning-views.ts`: the registers, the slice's P0/P1 gate, and the active queue;

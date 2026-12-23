@@ -1,0 +1,57 @@
+# Sprint of 28 December – 4 January: beta closed out
+
+Opened 28 December by the lead, on the owner's word ("fill up a sprint, get several workstreams going, do our best to
+close out beta cleanly"; DR-374). It closes on **4 January** whatever its state, with its close-out below.
+`scripts/support status` counts its rows.
+
+## What closes beta
+
+BRIEF.md §11 has seven conditions. Three hold (2, trust; 5, authorial leverage; 6, a portable platform). This sprint is
+the other four, and nothing else:
+
+| Condition | What is short of it at the open |
+|---|---|
+| 1. No P0, and no P1 that blocks trust or play, in the first fifteen minutes | six rows: four of speed and the start, the adventures no led life enters, the iPad's hang |
+| 3. Responsive play, each budget measured and an unmet one said to be | an act settles in time on a usual runner and not on a slow one; a world not made ahead takes 6 s against 1.5 |
+| 4. Played quality | no blind run above 60 of 100; conversation has moved least since alpha |
+| 7. Independent acceptance | the last ten blind runs all failed; none played since 26 December |
+
+**Beta closes** when 1 and 3 are met or say honestly what is unmet and why, and three blind runs in a row pass and score
+above 60 (OR-9867; `scripts/health/exit.ts`). If the 4th comes and they have not, the close-out says so, and beta is not
+called closed.
+
+## The rules
+
+- **Fixed intake.** A row is here because an unmet condition waits on it. Anything else is filed.
+- **Done means landed,** on main with its proving spec.
+- **Helpers build on branches of their own; the lead alone lands** (DR-352), in batches where several are ready.
+- **A failed blind run is mended by the cause its failures share** (DR-353), and the same run is played again.
+
+## The rows
+
+| Row | Condition | Stream | Acceptance | State |
+|---|---|---|---|---|
+| OR-7614 | 1, 3 | speed | An ordinary act's settled p95 under 300 ms at both sizes, asserted on CI | open |
+| OR-5350 | 1, 3 | speed | The first and second ways of a new life each settle under 300 ms at both sizes | open |
+| OR-23 | 1, 3 | speed | From Play to a first frame with no machinery between, for a life made as for one at once | open |
+| OR-1138 | 1, 3 | speed | The two largest parts of a world drawn in the page cut; what is left said against 1.5 s | open |
+| OR-9665 | 1 | speed | The engine's held heap under a budget, or its largest holders named | open |
+| OR-8125 | 1 | adventures | A life that follows the page enters an adventure by its second or third expedition, on three seeds | open |
+| OR-149 | 4 | conversation | One excellent conversation in the first town, by play and by reading aloud | open |
+| OR-9867 | 4, 7 | blind play | Three runs in a row pass on version 3, each above 60 | open |
+| OR-9660 | 1 | the lead, with the owner's record | The hang's boundary read from the owner's iPad, and mended there | open |
+
+Whatever a blind run finds at P0 or P1 comes in as a row of the blind-play stream, named here.
+
+**Held:** the architecture no unmet condition waits on (OR-10602, OR-10785, OR-2801, OR-8714, the planner's building);
+the Atlas's remainders (OR-10743, OR-10745, OR-10747); the first hex's ideas (DR-372).
+
+## Readings at the open
+
+Those at the close of [the sprint before](sprint-2026-12-28.md), with these: 59 of 59 adventures in the first hex and
+findable, and none entered by a led life on s0, s4 or s7 (ratchets.json, adventure-census); of the 27 scored blind runs
+in the window the median 39, none above 60 (exit.md).
+
+## The close-out
+
+Written on 4 January: each condition met or not, on what evidence; what did not land and why; and gamma's scope.

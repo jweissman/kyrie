@@ -492,8 +492,38 @@
   "blockers": [
    {
     "id": "OR-9660",
-    "owner": "The lead, with the defects helper (hang-1223): the owner's P0 of 23 December",
+    "owner": "The lead: the owner's P0 of 23 December, waiting on the record from the device",
     "accept": "the owner's record from the device names the boundary the hang stops at, and the mend at that boundary is proved by the cheapest rung that reproduces it; the flight recorder and watchdog (OR-9661) are its instruments"
+   },
+   {
+    "id": "OR-7614",
+    "owner": "The speed stream (speed-1228)",
+    "accept": "an ordinary act's settled p95 under 300 ms at 1280 and 390, asserted by test/input-answered-browser on CI; a new life's first and second ways (OR-5350) among them"
+   },
+   {
+    "id": "OR-23",
+    "owner": "The speed stream (speed-1228)",
+    "accept": "from Play to a first frame with no machinery between, for a life made as for one at once"
+   },
+   {
+    "id": "OR-1138",
+    "owner": "The speed stream (speed-1228)",
+    "accept": "the two largest parts of a world drawn in the page cut, what is left said against 1.5 s"
+   },
+   {
+    "id": "OR-9665",
+    "owner": "The speed stream (speed-1228)",
+    "accept": "the engine's held heap through the first hour under a budget, or its largest holders named"
+   },
+   {
+    "id": "OR-8125",
+    "owner": "The adventures stream (enter-1228)",
+    "accept": "a life that follows the page enters an adventure by its second or third expedition, on s0, s4 and s7"
+   },
+   {
+    "id": "OR-149",
+    "owner": "The conversation stream (speak-1228)",
+    "accept": "one excellent conversation in the first town, by play and by reading aloud"
    }
   ],
   "platform": [
@@ -501,6 +531,11 @@
     "id": "OR-7850",
     "owner": "The lead",
     "accept": "the start over a fixed reckoning (startSteady) read lower on CI by more than its spread between runs of one commit, from its dominant stage cut: who comes installed"
+   },
+   {
+    "id": "OR-9867",
+    "owner": "The lead, with blind players and a judge",
+    "accept": "three runs in a row pass on version 3 of the reference loop, each above 60 of 100"
    }
   ],
   "urgent": [

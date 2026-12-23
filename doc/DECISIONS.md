@@ -1884,6 +1884,12 @@ Source: asks/2026-12-28-first-hex.md. Capability: I-play/wayfinding.feature; I-p
 
 Source: asks/2026-12-28-found-in-transcripts.md. Capability: IV-experience/narration.feature.
 
+### DR-374 · A sprint cut from beta's unmet exit conditions, several streams at once · 2026-12-28 · active
+
+"fill up a sprint, get several workstreams going, do our best to close out beta cleanly". The sprint's rows are BRIEF.md §11's conditions not yet met, and a row that closes none of them waits: responsive play and its defects (1, 3), conversation (4), an adventure entered by a life that follows the page (1), and blind play until three runs in a row pass and score above 60 (4, 7; OR-9867). The lead's calls, each of which can be taken back: blind play begins at the sprint's open and not at its close, since the last ten runs failed and one run on the last day would leave no time to act on it (DR-353 stands in what is mended: the cause a family of failures shares, never the case); helpers build side by side and the lead alone lands (DR-352); no architecture is opened that no unmet condition waits on, so OR-10602, OR-10785 and the planner's building wait.
+
+Source: asks/2026-12-28-close-beta.md. Capability: VI-platform/testing.feature. Rows: OR-7614, OR-5350, OR-23, OR-1138, OR-9665, OR-9660, OR-8125, OR-149, OR-9867.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
