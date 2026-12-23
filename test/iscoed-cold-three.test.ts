@@ -68,23 +68,27 @@ describe('the first reference-loop cold round', () => {
       for (let i = 0; i < 40 && fighting && !blow; i++) { await ask(JSON.stringify({ act: RunnerFight.through })); }
       const s = await ask(line);
       if (!('error' in s)) { at.set(n + 1, s); }
+      // Re-pinned 28 December (OR-10660): the captain, drawn out of his recess on the first visit and lied to, had
+      // stood in the chamber ever after; he has gone home overnight, and is drawn out again as he was then (line 65).
+      if (n + 1 === 251) { at.set(251, said(await ask(lines[64]!))); }
     }
-    const said = (n: number) => at.get(n)!;
+    const turn = (n: number) => at.get(n)!;
     // OR-7532: the bounty claimed at the board is the standing bounty on bands put down, said so, beside the job just
     // taken (the tally-stick, not yet found), which it had read as.
-    expect(rlRows(said(124)).map(o => o.label)).toContain('Claim from Finnan the bounty on the bands you put down');
+    expect(rlRows(turn(124)).map(o => o.label)).toContain('Claim from Finnan the bounty on the bands you put down');
     // OR-7530: at Levan's, his talk is a talk; what the company would sell is inside it, never done by talking.
-    const levan = rlRows(said(125)).find(o => o.id === 'region__s1_merchant#talk')!;
+    const levan = rlRows(turn(125)).find(o => o.id === 'region__s1_merchant#talk')!;
     expect([levan.label, levan.does ?? '']).toEqual(['Talk to Levan', expect.not.stringMatching(/^sell_/)]);
     // OR-7534: weary in town, the shrine's pallet is led with, and taken it ends the weariness. Led as itself, its
     // price said, never as a talk titled by it (OR-9890: a talk opened pays nothing).
-    const shrine = said(235);
+    const shrine = turn(235);
     expect(shrine.offer.primary.map(o => o.label)).toContain(
       "Take a pallet by the shrine's fire, and a bowl of what is in the pot from Samwise · 1 coin");
-    // OR-7535: the way through the barrow shut says why.
-    expect(said(246).scene.lines.join(' ')).toContain('dwellers on it now will not let you by');
+    // OR-7535: the way through the barrow, shut, says why (the known-way pin). Here it had been shut by the captain
+    // alone; he is at home again off it, and it is open.
+    expect(turn(246).scene.lines.join(' ')).not.toContain('dwellers on it now will not let you by');
     // OR-7531: the captain lied to at T51 falls on the company a day later, and the break is told with its cause.
-    expect(said(251).scene.lines.join(' ')).toContain("since you told the robbers' captain you were after the same thing");
+    expect(turn(251).scene.lines.join(' ')).toContain("since you told the robbers' captain you were after the same thing");
     // OR-7533: the chest's bosses say before a press what a wrong order does, and a wrong press what it cost; a gift of
     // wisdom ending reads as that, not as a penalty.
     const told = [...at.values()].flatMap(x => x.scene.lines).join(' ');

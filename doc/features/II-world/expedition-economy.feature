@@ -209,9 +209,11 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       six (OR-1124): unmet. The fifth brings home 48, against 26 (OR-1622): met. The rung is one of prices, its first
       ware at 300 coin, and not a level of experience: the 1,000 experience of the second level comes at a median third
       trip (two to five). With a night slept where the page says so (OR-10570) and a way round the second level's first
-      room (OR-10610) the median purse is 252 and the rung reads six, by the three coins between; no trip fights
-      nothing, the fifth brings home 40, falls are three of eleven, and the eleven purses sum to 4,846 for 3,637. To close: a median that holds
-      with room to spare, and what each level holds; the world gate holds the two readings by ratchet until then
+      room (OR-10610) the median purse was 252 and the rung read six, by three coins. With each band gone home to its
+      lair by the next dawn (OR-10660) the median purse is 508 and the rung reads five, and still five with any one of
+      the eleven lives ruined; no trip fights nothing, the fifth brings home 152, falls are two of eleven, and the
+      eleven purses sum to 5,411. To close: the world gate's own reading on main within three to six; it holds the two
+      readings by ratchet until then
       | the lead, 28 December
     Status: open (28 Dec)
     When: M22-beta, Game

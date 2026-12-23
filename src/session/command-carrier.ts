@@ -14,12 +14,12 @@ export type CombatController = (battle: Battle) => Promise<Command>;
 export type Known = string | { act: string };
 // What the carrier works with of the session (PlaySession), given to it rather than reached for: its campaign, what the
 // world held through the first frame taken up first (soon), the one way it does a command once resolved (performed),
-// and where it keeps the journey last set out on (journeyed).
+// and where it keeps the journey last set out on (journeyed; given none, that journey is over).
 export interface Carrying {
   campaign: Campaign;
   soon(): Promise<void>;
   performed(command: string, controller: CombatController, id?: Known): Promise<CampaignEvent>;
-  journeyed(done: Journeyed): void;
+  journeyed(done?: Journeyed): void;
 }
 
 // A command carried as it is given (Given.movement, OR-9503): a journey set out on from the map (travel:place) leg by
@@ -34,6 +34,10 @@ export class CommandCarrier {
     if (command.startsWith('follow:') || Focusing.is(command) || CommandCarrier.taking(command)) {
       return s.performed(command, controller);
     }
+    // An act of the world after a journey: why the journey stopped is no longer how the company came to be here. Kept,
+    // it was told again as the arrival by whatever read the session afresh ("The gnolls stand their ground and watch
+    // you" at the foot of a stair, long after they were met a level above: OR-10661).
+    s.journeyed();
     if (typeof movement === 'object') {
       const way = given.act ?? CommandCoordinator.act(s.campaign, command);
       return s.campaign.crossing.travelling(movement.leg, () => s.performed(command, controller, way));
