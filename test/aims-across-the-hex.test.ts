@@ -138,4 +138,22 @@ describe('an adventure heard of in the first town', () => {
     expect(Glanced.of(s).glance.acts.map(a => HeldActs.to(a)).filter(x => x?.startsWith(`${install}__`)).length)
       .toBeGreaterThan(0);
   }, 60000);
+  // Never as news of where the company has been (OR-10720): stood at either way in of one nobody has told it of yet
+  // (its gate on the land, here), that one is asked of nobody.
+  it('is told by nobody once the company has stood at a way in to it', async () => {
+    const { journey } = await begun, s = journey.session, c = s.campaign, town = 'region__s1', me = c.playerActor!;
+    const at = c.world.one('at', me)!, been = (to: string) => ModuleWriter.call('been', me, to);
+    c.commitWorld(c.world.apply([{ kind: 'retract', call: ModuleWriter.call('at', me, at) },
+      { kind: 'assert', call: ModuleWriter.call('at', me, `${town}_taproom`) }]));
+    c.refreshProjection();
+    const asked = () => c.offered().filter(o => o.schema === 'ask').map(o => o.bindings!.statement!)
+      .filter(f => f.startsWith('hearsay__'));
+    const [first] = asked();
+    expect(first).toBeDefined();
+    const id = first!.replace(/^hearsay__|_told$/g, '');
+    c.commitWorld(c.world.apply([{ kind: 'assert', call: been(`region__${RegionIds.room(id)}`) }]));
+    await new Runner(s).ask('{"act":"wait"}');
+    expect(c.world.test(ModuleWriter.call('stale', first!))).toBe(true);
+    expect(asked()).not.toContain(first!);
+  }, 60000);
 });
