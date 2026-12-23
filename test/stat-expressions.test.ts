@@ -54,7 +54,8 @@ describe('a stat block read over its context', () => {
   // dire rat's, case 64; the wild boar's natural 4, case 65; the drove dog's bite, case 67; the grey wolf's bite,
   // the fire beetle's mandibles and natural 2 and the mound zombie's slam and natural 1, OR-8129;
   // srd-proving-cases.md case 25; the royal mummy's slam, case 30) and its hide's bonus as a number (the royal
-  // mummy's natural armour), which no context moves; none reads its context.
+  // mummy's natural armour), which no context moves; none reads its context. The bonuses of 1 and the fire beetle's
+  // 3 are the SRD's natural armour stated where a floored Dexterity gives a breed one less (OR-1396).
   it('is declared by no record a world places', () => {
     const records: { hitDice?: string; damage?: Record<string, string>; armorBonus?: string }[] = [
       ...Object.values(Canon.species).map(s => s.statistics ?? {}),
@@ -64,6 +65,7 @@ describe('a stat block read over its context', () => {
     expect(records.filter(r => r.damage).map(r => r.damage)).toEqual([{ bite: '1d4' }, { claws: '1d3' }, { slam: '1d6+3' },
       { claws: '1d6', bite: '1d8' }, { bite: '1d6' },
       { gnaw: '1d4' }, { bite: '1d6' }, { mandibles: '2d4' }, { slam: '1d6' }, { gnaw: '1d4' }]);
-    expect(records.filter(r => r.armorBonus).map(r => r.armorBonus)).toEqual(['9', '2', '4', '2', '1']);
+    expect(records.filter(r => r.armorBonus).map(r => r.armorBonus)).toEqual(['1', '1', '9', '2', '1', '1', '4',
+      '1', '1', '3', '1', '1', '1']);
   });
 });

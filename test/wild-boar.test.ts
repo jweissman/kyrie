@@ -46,9 +46,12 @@ describe('the wild boar by the SRD\'s numbers', () => {
       expect(StatBlockCheck.refused(wrong)).toContain('scores are the six, each a whole number of one or more, beside Hit Dice and no attributes');
     }
   });
-  it('is a fight a lone warrior of the first level mostly loses, and one of the second mostly wins', () => {
+  it('is a fight a lone warrior of the first level mostly loses, and one of the fourth mostly wins', () => {
     expect(BestiaryTool.won('boar/wild', 1, { warrior: 1, foes: 1 }, BestiaryTool.measured)).toBeLessThan(0.5);
-    expect(BestiaryTool.won('boar/wild', 1, { warrior: 2, foes: 1 }, BestiaryTool.measured)).toBeGreaterThanOrEqual(0.5);
+    // By the SRD's hit die and modifiers a lone warrior of the second wins 0.41 of two hundred (0.58 with Orsino's d12
+    // and rounding: OR-1396, OR-10655), one of the third half of them.
+    expect(BestiaryTool.won('boar/wild', 1, { warrior: 2, foes: 1 }, BestiaryTool.measured)).toBeLessThan(0.5);
+    expect(BestiaryTool.won('boar/wild', 1, { warrior: 4, foes: 1 }, BestiaryTool.measured)).toBeGreaterThanOrEqual(0.5);
     expect(BestiaryTool.won('boar', 1, { warrior: 1, foes: 1 }, BestiaryTool.measured)).toBeGreaterThanOrEqual(0.9);
   }, 60000);
   it('passes the census in structure and resolution; ferocity is the one special it lacks', () => {

@@ -97,7 +97,7 @@ describe('hit points moved outside a fight', () => {
     const event = c.history.at(-1)!, hp = CreatureDelta.hp(EventDelta.of(event)).get(me)!;
     expect(hp.before).toBe(1);
     expect((event.consequences ?? []).filter(o => o.kind === 'health')).toEqual([{ kind: 'health', who: me,
-      name: 'Sibyl', amount: hp.after - 1, left: hp.after, most: 12, handled: 'covered',
+      name: 'Sibyl', amount: hp.after - 1, left: hp.after, most: 10, handled: 'covered',
       witness: `fight:hp:${me}:${hp.after}` }]);
     expect(walk.breaches).toEqual([]);
   }, 20000);
@@ -109,9 +109,9 @@ describe('hit points moved outside a fight', () => {
       '+ creatureHp(' + me + ') = 4'] } as unknown as CampaignEvent;
     event.consequences = BodyConsequences.of(EventDelta.of(event), storeOf(c), [me], []);
     expect(event.consequences).toEqual([{ kind: 'health', who: me, name: 'Sibyl', amount: 3, left: 4,
-      most: 12, handled: 'told' }]);
+      most: 10, handled: 'told' }]);
     const lines = ToldConsequences.lines(c, event);
-    expect(lines.map(l => l.text)).toEqual(['You recover 3 hit points (4 of 12).']);
+    expect(lines.map(l => l.text)).toEqual(['You recover 3 hit points (4 of 10).']);
     expect(BodyContract.health(event, lines, [me])).toEqual([]);
     expect(BodyContract.health(event, [], [me])).toEqual([`${me}'s hit points 1 to 4, told by no line with its amount`]);
     expect(BodyContract.health({ ...event, consequences: [] }, [], [me]))

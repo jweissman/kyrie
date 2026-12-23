@@ -6,12 +6,11 @@ type Weapon = Calling['weapons'][number];
 
 // What a choice at creation is by the rules, said exactly rather than as "+2 in a fight": what a quality's score adds
 // to a blow and to a check, and what else rests on it; what a weapon does, what it is struck with, and what that
-// comes to at the score you have. Fighting adds round((score − 10) / 2) (Orsino's), a check ⌊(score − 10) / 2⌋, so a
-// score can add one to a blow and nothing to a roll (see Fighting, Checks). The player's (MT-16): creation's own
-// arithmetic, imported by the engine's creation and the page alike, so not the page's.
+// comes to at the score you have. A fight and a check add the one modifier, the SRD's ⌊(score − 10) / 2⌋ (see
+// Fighting, Checks; OR-1396). The player's (MT-16): creation's own arithmetic, imported by the engine's creation and
+// the page alike, so not the page's.
 export class CreationRules {
-  static fight(score: number): number { return Math.round((score - 10) / 2) || 0; }
-  static check(score: number): number { return Math.floor((score - 10) / 2); }
+  static modifier(score: number): number { return Math.floor((score - 10) / 2); }
   static signed(n: number): string { return n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '+0'; }
   // A quality's score with what the people and the background add to the roll; the calling places the dice (its
   // best where it wants them) and adds nothing again (see Content.createCreature).
@@ -40,23 +39,23 @@ export class CreationRules {
       .filter(Boolean);
   }
   private static does(id: string, score: number, calling?: Calling): string[] {
-    const f = this.signed(this.fight(score)), harm = this.signed(Math.max(0, this.fight(score)));
-    const k = this.signed(this.check(score)), spells = calling?.casts === id ? [this.casting(calling)] : [];
-    const save = `${this.signed(this.fight(score) + 1)} and the die`;
+    const mod = this.modifier(score), f = this.signed(mod), harm = this.signed(Math.max(0, mod));
+    const spells = calling?.casts === id ? [this.casting(calling)] : [];
+    const save = `${this.signed(mod + 1)} and the die`;
     switch (id) {
       case 'strength': return [`A blow with a weapon in the hand: ${f} to hit, ${harm} to the harm it does.`,
-        `Climbing, and lifting or forcing what is stuck: ${k} to the roll. Against paralysis: ${save}.`];
-      case 'dexterity': return [this.dodge(this.fight(score)),
+        `Climbing, and lifting or forcing what is stuck: ${f} to the roll. Against paralysis: ${save}.`];
+      case 'dexterity': return [this.dodge(mod),
         `A shot with a bow, a sling or a dart: ${f} to hit, ${harm} to the harm it does.`,
-        `Going unseen, locks and traps: ${k} to the roll. Getting out of the way of a blast: ${save}.`];
+        `Going unseen, locks and traps: ${f} to the roll. Getting out of the way of a blast: ${save}.`];
       case 'constitution': return [`Hit points: your calling's die${calling ? ` (${calling.hitDie})` : ''} at first level`
-        + `${this.fight(score) > 0 ? `, and ${this.fight(score)} more` : ''}; a roll of the die at each level after, ${f}.`,
-      `Against poison, disease, bleeding, stunning, breath and the cold: ${save}. Digging: ${k} to the roll.`];
-      case 'intelligence': return [`Old histories, scripts and the workings of magic: ${k} to the roll. Against`
+        + `${mod > 0 ? `, and ${mod} more` : mod < 0 ? `, less ${-mod}` : ''}; a roll of the die at each level after, ${f}.`,
+      `Against poison, disease, bleeding, stunning, breath and the cold: ${save}. Digging: ${f} to the roll.`];
+      case 'intelligence': return [`Old histories, scripts and the workings of magic: ${f} to the roll. Against`
         + ` madness: ${save}.`, ...spells];
       case 'wisdom': return [`Searching a place: ${f}. Reading people and country, tending wounds, the rites, and the`
-        + ` way across country: ${k} to the roll. Against magic, charms, fear and sleep: ${save}.`, ...spells];
-      case 'charisma': return [`Talking people round, a lie that holds, or frightening someone: ${k} to the roll.`, ...spells];
+        + ` way across country: ${f} to the roll. Against magic, charms, fear and sleep: ${save}.`, ...spells];
+      case 'charisma': return [`Talking people round, a lie that holds, or frightening someone: ${f} to the roll.`, ...spells];
       default: return [];
     }
   }
@@ -67,7 +66,8 @@ export class CreationRules {
   }
   private static casting(calling: Calling): string {
     const of = { mage: 'spells', cleric: 'prayers', bard: 'songs' }[calling.id] ?? 'spells';
-    return `A ${calling.name.toLowerCase()}'s ${of}: at 14 or more, one more first-level ${of.slice(0, -1)} a day.`;
+    return `A ${calling.name.toLowerCase()}'s ${of}: at 12 or more, one more first-level ${of.slice(0, -1)} a day;`
+      + ' at 14, 16 and 18, one more of the second, third and fourth levels, once you have them.';
   }
   // A weapon as the rules have it: its die and what it averages, the harm it does, and how it is struck with.
   static average(damage: string): number {
@@ -76,7 +76,7 @@ export class CreationRules {
   }
   static weapon(w: Weapon, member: Member, catalog: Catalog): { harm: string; struck: string; also?: string } {
     const calling = catalog.callings.find(c => c.id === member.classId), by = w.missile ? 'dexterity' : 'strength';
-    const mod = this.fight(this.score(member, catalog, by)), avg = this.average(w.damage) + Math.max(0, mod);
+    const mod = this.modifier(this.score(member, catalog, by)), avg = this.average(w.damage) + Math.max(0, mod);
     return { harm: `${w.damage} ${w.type}, ${this.round(avg)} a blow on average with your ${by}`,
       struck: w.missile ? `Shot: by Dexterity, ${this.signed(mod)} to hit and ${this.signed(Math.max(0, mod))} harm.`
         : `In the hand: by Strength, ${this.signed(mod)} to hit and ${this.signed(Math.max(0, mod))} harm.`,
@@ -91,7 +91,7 @@ export class CreationRules {
       catalog) ? w : b, undefined);
   }
   private static worth(w: Weapon, member: Member, catalog: Catalog): number {
-    return this.average(w.damage) + this.fight(this.score(member, catalog, w.missile ? 'dexterity' : 'strength')) * 1.5
+    return this.average(w.damage) + this.modifier(this.score(member, catalog, w.missile ? 'dexterity' : 'strength')) * 1.5
       + (w.own ? 3 : 0);
   }
   // The kinds weapons come in, as the page groups them.

@@ -22,8 +22,13 @@ export class Spellcasting {
     const casting = Creation.classOf(classId)?.spellcasting;
     if (!casting) { return []; }
     const row = casting.slots[Math.min(Math.max(level, 1), casting.slots.length) - 1] ?? [];
-    const bonus = Fighting.statMod(scores[casting.attribute] ?? 10) >= 2 ? 1 : 0;
-    return row.map((n, i) => (i === 0 ? n + bonus : n));
+    const mod = Fighting.statMod(scores[casting.attribute] ?? 10);
+    return row.map((n, i) => n + this.bonus(mod, i + 1));
+  }
+  // The SRD's bonus spells for a high casting score: one of each spell level up to the modifier, and one more for each
+  // four the modifier is above that level (12 gives a first-level slot, 14 a second-level one too, 20 two first-level).
+  static bonus(modifier: number, spellLevel: number): number {
+    return modifier < spellLevel ? 0 : 1 + Math.floor((modifier - spellLevel) / 4);
   }
   // A psion's power points (the calling's powers): the table's at its level, its key attribute's modifier added, never
   // less than the table's; none for a calling without powers. The one pool (mana) its powers spend (see spend).

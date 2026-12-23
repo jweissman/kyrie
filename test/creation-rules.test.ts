@@ -19,11 +19,14 @@ describe('creation, by the rules', () => {
     for (let score = 1; score <= 30; score++) {
       const c = { base: { intelligence: score, level: 1 }, traits: [],
         state: { hp: 0, conditions: [], inventory: [] } } as unknown as Creature;
-      expect([CreationRules.fight(score), CreationRules.check(score)])
-        .toEqual([Fighting.statMod(score), Checks.bonus(ItemCatalog.canon, c, 'lore').modifier]);
+      const said = CreationRules.modifier(score);
+      expect([said, said]).toEqual([Fighting.statMod(score), Checks.bonus(ItemCatalog.canon, c, 'lore').modifier]);
     }
-    expect(CreationRules.quality('strength', 13)).toEqual(['A blow with a weapon in the hand: +2 to hit, +2 to the harm it'
-      + ' does.', 'Climbing, and lifting or forcing what is stuck: +1 to the roll. Against paralysis: +3 and the die.']);
+    // One modifier for all of them, the SRD's (OR-1396): 13 had added two to a blow and one to a check.
+    expect(CreationRules.quality('strength', 13)).toEqual(['A blow with a weapon in the hand: +1 to hit, +1 to the harm it'
+      + ' does.', 'Climbing, and lifting or forcing what is stuck: +1 to the roll. Against paralysis: +2 and the die.']);
+    expect(CreationRules.quality('constitution', 7)[0]).toBe('Hit points: your calling\'s die at first level, less 2; a'
+      + ' roll of the die at each level after, −2.');
     // The sheet says its saves on their own, with what is worn counted, and its qualities without them.
     expect(CreationRules.quality('wisdom', 10, undefined, false)).toEqual(['Searching a place: +0. Reading people and'
       + ' country, tending wounds, the rites, and the way across country: +0 to the roll.']);

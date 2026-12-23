@@ -20,8 +20,8 @@ class AttributesTest {
 }
 
 describe('score-only attributes and derived statMod', () => {
-  it('uses Orsino\'s statMod, round((score − 10) / 2), in both hosts', () => {
-    const expected = [-3, -3, -2, -2, -1, -1, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4];
+  it('uses the SRD\'s modifier, ⌊(score − 10) / 2⌋, in both hosts (OR-1396)', () => {
+    const expected = [-4, -3, -3, -2, -2, -1, -1, 0, 0, 1, 1, 2, 2, 3, 3, 4];
     const expressions = new Expressions('modifiers');
     for (let score = 3; score <= 18; score++) {
       expect(FantasyFunctions.statMod(score)).toBe(expected[score - 3]!);
@@ -37,7 +37,7 @@ describe('score-only attributes and derived statMod', () => {
     });
     const runtime = Template.bootstrapDeem({ seed: 'registered' }, setting);
     Object.assign(runtime.stdlib, FantasyFunctions.functions);
-    expect(Generator.gen('probe', { __setting: setting, __deemRuntime: runtime })).toEqual({ low: -3, high: 4 });
+    expect(Generator.gen('probe', { __setting: setting, __deemRuntime: runtime })).toEqual({ low: -4, high: 4 });
   });
   it('emits exactly six scores, omitting internal context and redundant score/modifier fields', () => {
     const context = { _intermediate: 99 };
@@ -73,6 +73,15 @@ describe('score-only attributes and derived statMod', () => {
     expect(values.filter(value => value < 10).length / values.length).toBeGreaterThan(0.3);
     expect(values.filter(value => value >= 15).length / values.length).toBeGreaterThan(0.07);
   });
+  // The SRD's first level: the calling's die at its most and the Constitution modifier, a penalty taken as a bonus is
+  // given (OR-10654), and never less than one; the fighter's die a d10 and the ranger's a d8 (OR-10655).
+  it('gives a first-level body its die and its modifier, never less than one', () => {
+    const hp = (classId: string, constitution: number) => new Content('first').createCreature(ItemCatalog.canon, 'first',
+      { raceId: 'human', classId, constitution }).base.maxHp;
+    expect([hp('warrior', 10), hp('warrior', 7), hp('warrior', 14)]).toEqual([10, 8, 12]);
+    expect([hp('ranger', 10), hp('ranger', 9)]).toEqual([8, 7]);
+    expect([hp('mage', 7), hp('mage', 3)]).toEqual([2, 1]);
+  });
   it('rolls straight 3d6 and adds the ancestry\'s, class\'s and background\'s modifiers, as Orsino\'s overlays do', () => {
     for (const [raceId, classId, backgroundId] of [['human', 'warrior', 'locksmith'], ['elf', 'ranger', 'hunter'],
       ['dwarf', 'cleric', 'medic']] as const) {
@@ -91,7 +100,7 @@ describe('score-only attributes and derived statMod', () => {
     const creature = new Content('overrides').createCreature(ItemCatalog.canon, 'hero', { ...chosen, raceId: 'human', classId: 'warrior' });
     for (const key of CreatureSchema.attributes) { expect(creature.base[key]).toBe(chosen[key]); }
     expect(creature.base).not.toHaveProperty('scores');
-    expect(creature.base.maxHp).toBe(12 + 3); // the warrior's hit die plus CON 15's modifier, round(2.5) = 3
+    expect(creature.base.maxHp).toBe(10 + 2); // the SRD fighter's hit die (OR-10655) and CON 15's modifier
     expect(() => CreatureSchema.validate({ ...creature, base: { ...creature.base, scores: chosen } } as never,
       ItemCatalog.canon))
       .toThrow('requires migration');
