@@ -204,7 +204,7 @@
     On success { Assert state({id}, made_safe). }
     On failure { Assert state({id}, gone_off). Assert strikes({id}_blast, actor). }
     Result "The fuse comes out a finger's breadth at a time, and nothing happens. You take {the} apart and leave the halves on the floor.".
-    Otherwise "Something in it catches. There is time to turn away and no more, and {the} goes off.".
+    Otherwise "The fuse catches. There is time to turn away and no more, and {the} goes off.".
   }
   Action {id}_fire(actor: group) "Set {the} off from outside the room" {
     Requires able(actor) and at(actor, {room}) and state({id}, primed) and not benighted(actor).

@@ -325,8 +325,8 @@ describe('the contested opening, the oubliette under the mill', () => {
 // A lost yard (OR-8531, OR-8532, the owner, 13 December): a thief who frees Aled and cuts the bell-rope, two of the
 // three down before Morrow, and the company yields; never one fall. Back in the pit, Aled roped in the
 // cellar again; noon heard from below and Aled hanged; Kell, loosed as the company is
-// thrown back past him, lets it out on the road (OR-8902, OR-10876), and Wenna stays to cut her father down. Never the town walked into at once, and never
-// Aled said hanged while he stands in the company.
+// thrown back past him, lets it out on the road (OR-8902, OR-10876), and Wenna stays to cut her father down. Never the
+// town walked into at once, and never Aled said hanged while he stands in the company.
 describe('the contested opening, the oubliette under the mill', () => {
   it('drops a company that loses the yard back in the pit, to hear the noon hanging and be let out', async () => {
     const j = (await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/thief/Cecily',
@@ -342,7 +342,8 @@ describe('the contested opening, the oubliette under the mill', () => {
     expect([pit(j), j.holds('captured', 'oubliette__captain', 'party'), j.holds('travelsWith', 'oubliette__miller', 'party')]).toEqual([true, true, false]);
     // Searched, it has nothing left on it, and Kell, bound with his own belt on the way out, is loosed as it is thrown
     // back past him: it is he who lets it out (OR-10876; a bound man walks no one out, OR-8902).
-    const has = () => j.campaign.readout.creatures.find(c => c.id === j.campaign.readout.partyIds[0])!.state.inventory!.length;
+    const read = j.campaign.readout;
+    const has = () => j.campaign.readout.creatures.find(c => c.id === read.partyIds[0])!.state.inventory!.length;
     expect([has(), j.holds('captured', 'party', 'oubliette__kell')]).toEqual([0, false]);
     expect(j.latest).toMatch(/cut his own belt off his wrists/);
     const out = 'Climb out past Kell';
