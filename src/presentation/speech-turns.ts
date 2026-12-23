@@ -147,8 +147,12 @@ export class SpeechTurns {
     const line = Typography.curl(turn), last = this.spans(line).filter(s => s.quoted).at(-1);
     return SpeechMeasure.over(this.said(turn), last ? line.slice(0, last.to + 1) : line);
   }
+  // Cut between the two halves of a sentence somebody says ("‘For seven and a bear,’ says Eamon, ‘and the bear eats for
+  // three.’"), each half is a sentence of its own: the first had ended on "says Eamon," (OR-10826).
   private static parted(line: string, said: string, rest: string): Cut {
-    const r = rest.trim();
-    return r ? { said: said.trim(), rest: r } : { said: line };
+    const s = said.trim(), r = rest.trim();
+    if (!r) { return { said: line }; }
+    return s.endsWith(',') ? { said: `${s.slice(0, -1)}.`, rest: r.slice(0, 1) + r.charAt(1).toUpperCase() + r.slice(2) }
+      : { said: s, rest: r };
   }
 }
