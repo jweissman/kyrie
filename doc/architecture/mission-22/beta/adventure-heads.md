@@ -11,8 +11,61 @@ this branch** (seven small changes in src/campaign, below). A head for every one
 its own files, installs at the start and takes the census's `absent` from 59 to 0 on s0. Its whole joins it later and
 leaves the same world as the whole installed alone, for all 59. **The heads are not yet drawn into the world**: at
 today's footprint they would add 3 s to a warm start and about 47 MB to the heap the world keeps. Two maturity rows
-shrink that first (OR-9820, OR-9821). The wiring is three lines (below). (28 December: a start is now cheap enough,
-and a decision and the heap are what stop it: the next section.)
+shrink that first (OR-9820, OR-9821). The wiring is three lines (below). (28 December: a start and a decision are
+now cheap enough, and the heap is what stops it: the next two sections.)
+
+## 28 December · A decision with the heads drawn (OR-10620)
+
+**A decision now costs about the same with the heads as without. The heap is still 6 to 7 MB more, over the 5 MB
+allowed, so the heads are still not wired.**
+
+`scripts/machine/heavy.sh bun scripts/performance/heads-start.ts --runs 4` on s0, warm, medians. "Before" is the same
+script on this branch's base, two runs of each. *A decision* is the first act on copies of the game: each copy is a
+world nothing has read yet, as after a restore. *A turn* is thirty acts played one after another on one game, as a
+player plays them: the same thirty with the heads and without.
+
+| s0, warm | before: without → with | more | now: without → with | more |
+|---|---:|---:|---:|---:|
+| a decision, ms | 196 → 316 | 120 | 202 → 221 | **19** (9%) |
+| a turn, median ms | 72 → 111 | 40 | 72 → 74 | **2** (3%) |
+| the thirty turns, ms | 2,589 → 4,521 | 1,931 | 2,285 → 2,372 | **87** (4%) |
+| start, ms | 3,667 → 4,004 | 336 | 3,584 → 3,841 | 257 |
+| heap at the start, caches let go, MB | 140.3 → 152.4 | 12.1 | 140.1 → 146.2 | **6.1** |
+| heap after the thirty turns, MB | 203.5 → 231.0 | 27.5 | 200.0 → 207.2 | **7.2** |
+
+A world without heads gains too: the thirty turns take 12% less, most of it in waits (a watch waited had taken 331 ms
+and takes 99), and it holds 3.5 MB less after them. With the heads, a world in play now holds 3.7 MB more than one
+without them held before.
+
+**Where the 120 ms went, by reader:**
+
+- **The known ways and the journeys, the most of it.** Of the 567 ways the page took as known, 412 were the heads'
+  roads. They were read again whenever an hour opened or shut anything. A head no longer brings what a journey reads of
+  a way (`passageKind`, its hours and the like: `ModuleDrafts.walked`). Its whole brings them. Where the ways lead stays
+  the head's.
+- **The rules at each hour of a wait.** The heads' declarations had made 362 rules that open and shut their ways. A head
+  now carries no rule, act or observation, as its description always said.
+- **What could break a wait off** (`Interruption`) listed every fact of the world twice a watch. It now reads who
+  stands where the company is. This was a third of a wait in every world.
+- **The ways into a place** (`WaysInto`), and **a town's plan**, walked up from both ends of every way of the world. Each
+  now begins from the place asked about.
+- **Smaller:** how the story ended, and the outsides of sites an aim names, are worked out only where there are any.
+
+**Where the heap went.** Four readers kept five more indexes of every entity of the world by its id. They now read the
+one there is (`EntityIndex`). What is left is what the heads declare, some 1 KB for each place and way. Their 3,919 facts
+of where ways lead are the largest part: in one trial, leaving them out took 3.4 of 7.0 MB off, some of that indexes
+that start then did not build. Those facts are what the owner asked a head for, so they stay.
+
+**The page is what it was.** Every page of four walks (234 pages on s0, s1 and a1: the player's view, the screen, the
+leaf, the chart and what is drawn) was the same, byte for byte, on this branch as on its base, without heads. With the heads
+drawn against without, the same acts were offered at every step and three things differed:
+
+- some people's paintings, on 11 pages of the 234: the heads' people are cast with the rest, and take some faces;
+- the order of what the company knows, in one walk (a1);
+- the list of adventures begun, which named all 59. This was a fault and is mended: it leaves out a head.
+
+**What is left before wiring:** the lead's call on the heap (6 to 7 MB where about 5 was allowed); the draft's key at
+each root (3, below); the first cold start of each edition, 17.5 s more; and which kept traces move, not yet listed.
 
 ## 28 December · Heads made once and joined at once (OR-9821)
 
@@ -58,10 +111,10 @@ engine and its data. The cold heap is 158 MB without and 211 MB with, most of it
 
 **What stops the wiring:**
 
-1. **A decision** (OR-10620). The page reads places and ways far beyond the company. In a profile of the added time,
+1. **A decision** (OR-10620, since mended: the section above). The page read places and ways far beyond the company. In a profile of the added time,
    the larger parts were the region's chart (the ways of the country's roads, and the walk up from each place to what
    holds it), the walks about the town, and the ways into each place told of.
-2. **The heap.** 12 MB is more than OR-9665 allows. It is the heads' own facts, entities and lists in the world.
+2. **The heap.** 12 MB (6 to 7 since) is more than OR-9665 allows. It is the heads' own facts, entities and lists in the world.
 3. **The page.** Nothing gives `HeadDrafts.content` in the browser, so each start there would make the draft again. When
    heads are wired, each root gives it: `StartSnapshotFiles.hash` on disk, `KYRIE_CONTENT` in the page.
 

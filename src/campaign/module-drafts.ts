@@ -17,12 +17,25 @@ export class ModuleDrafts {
     if (manifest.experience) { draft.experience = manifest.experience; }
     if (request.anchor) { draft.anchor = request.anchor; }
     if (request.chapter) { draft.chapter = true; }
-    if (request.head) { draft.head = true; }
+    if (request.head) { this.still(draft); }
     if (request.stagedBy) { draft.stagedBy = request.stagedBy; }
     // Staged by the installation it joins: a whole's, by its head's (ModuleExtension), as the whole installed alone.
     if (staged.length) { draft.staged = StagedSituations.requests(staged, by); }
     return draft;
   }
+  // A head declares, and does nothing (AdventureHeads): what its declarations made of themselves that would (a way's
+  // hours, opened and shut by rules each hour of the world's, and what is told where it is shut) is its whole's, which
+  // brings it. No one is where it would be seen before the whole is come to.
+  private static still(draft: ModuleDraft): void {
+    const module = draft.instance.module;
+    draft.head = true;
+    Object.assign(module, { rules: [], actions: [], observations: [], objectives: [], pursuits: [],
+      initial: module.initial.filter(c => !this.walked.has(c.call.name)) });
+    draft.instance.campaign!.schemas = module.actions;
+  }
+  // What a journey reads of a way, made of what declares it: the whole's to bring, so that a road no one has been told
+  // of is not gone through at every page as one the company might take. Where the ways lead (connects) is the head's.
+  private static readonly walked = new Set(['passageKind', 'travelTime', 'travelMinutes', 'settled', 'indoors', 'roadway']);
   // A chart's places, roads and parts named as the installed module names them.
   private static chart(chart: LandChart, id: string): LandChart {
     return { ...chart, roads: this.scoped(chart.roads, id), parts: this.scoped(chart.parts, id),

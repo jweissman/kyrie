@@ -14,6 +14,9 @@ import type { Region } from '../src/world/region-writer';
 import { PlayTool } from '../src/cli/play-tool';
 import { ConsequenceCensus, type Class, type Counted } from '../src/cli/consequence-census';
 import { SpeechCensus } from '../src/cli/speech-census';
+import { KnownWays } from '../src/presentation/known-ways';
+import { PlayerView } from '../src/presentation/player-view';
+import { ScreenModel } from '../src/ui/screen-model';
 
 // The consequence census over the reference country (OR-2352; the critical path's fourth gate): every act of the
 // player's in s0 whose words claim a change now, classed by what it writes (shared, local, private, opaque, absent:
@@ -131,6 +134,23 @@ describe('the heads of a world\'s adventures', () => {
     one.refreshProjection(); all.refreshProjection();
     expect(read(all)).toEqual(read(one));
     expect(all.tickState.creatures.snapshot).toEqual(one.tickState.creatures.snapshot);
+  }, 30000);
+  // OR-10620: what a decision reads is what is near the company or what it knows of. Heads had made one take over half
+  // as long again: their ways had rules read at every hour, and stood among the roads the company might take.
+  it('give a decision nothing to go through: no rule or act, no road to take, and the page as it was', async () => {
+    const { requests, source } = await drawn(), { campaign } = (await reference).journey.session;
+    const without = campaign.copy(), given = campaign.copy();
+    await given.install(HeadDrafts.request(requests), source, false, false);
+    without.refreshProjection(); given.refreshProjection();
+    expect(given.module.entities.length).toBeGreaterThan(without.module.entities.length);
+    const acting = (c: Campaign) => [c.module.rules, c.module.actions, c.module.observations, c.module.objectives]
+      .map(list => list?.length);
+    expect(acting(given)).toEqual(acting(without));
+    const roads = (c: Campaign) => KnownWays.graph(c, false, true);
+    expect(roads(without).size).toBeGreaterThan(0);
+    expect(roads(given)).toEqual(roads(without));
+    expect(ScreenModel.build(given)).toEqual(ScreenModel.build(without));
+    expect(PlayerView.observe(given).situations).toEqual(PlayerView.observe(without).situations);
   }, 30000);
   it('are read and lowered once: found again by their texts, and given each world\'s seed', async () => {
     ParseCache.store = store(); HeadDrafts.content = () => 'spec';
