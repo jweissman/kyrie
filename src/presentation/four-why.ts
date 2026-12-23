@@ -38,7 +38,11 @@ export class FourWhys {
     const x = at.weighed.get(c.choice), own = at.held.find(h => h.c.choice === c.choice);
     const duty = x ?? own ? Obligations.duty((x ?? own)!, at.down) : 'relevance';
     const base = { choice: c.choice, label: c.label, duty, ...x ? { why: x.best } : {} };
-    if (own) { return { ...base, led: true, said: x ? `led: ${duty}` : 'led: filling the four, of a kind not yet shown' }; }
+    if (own) {
+      return { ...base, led: true, said: x ? `led: ${duty}` : c.whys.includes('companion')
+        ? 'led: someone who might join is that way, in a plain act\'s place'
+        : 'led: filling the four, of a kind not yet shown' };
+    }
     const said = this.out(c, x, at.passed);
     // The led rows owed more than it, or as much and ranked above it.
     const over = x ? at.held.filter(h => this.above(h, x, at)).map(h => h.c.choice) : [];

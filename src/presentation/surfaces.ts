@@ -15,8 +15,6 @@ export class Surfaces {
   // The glance's lens each rail lens draws (the search glass turns the scene to what can be looked at: Look's).
   static readonly drawn: Readonly<Record<RailLens, Lens>> = { talk: 'people', go: 'places', look: 'things',
     wait: 'time', search: 'things' };
-  // What lights the diamond: a coloured opportunity, or someone who might join (an icon, never a colour).
-  static get lights(): readonly Aspect[] { return [...Emphasis.precedence, 'companionship']; }
   static has(screen: Pick<Screen, 'surfaces'> | undefined, surface: Surface): boolean {
     return Earned.has(screen?.surfaces, surface);
   }
@@ -39,7 +37,7 @@ export class Surfaces {
     // In the pitch dark none, as nothing else is drawn the company cannot perceive (OR-2321).
     const lenses = screen.dark ? [] : Surfaces.lenses.filter(l => l !== 'go');
     const held = new Set(lenses.flatMap(l => Surfaces.added(lensed?.[Surfaces.drawn[l]], offer)));
-    const diamond = Surfaces.lights.filter(a => held.has(a));
+    const diamond = Emphasis.lights.filter(a => held.has(a));
     const drawn = lenses.some(l => Surfaces.adds(lensed?.[Surfaces.drawn[l]], offer));
     const shut = !!screen.exits?.length && screen.exits.every(e => e.blocked);
     const tools = screen.dark ? [] : Surfaces.tools().filter(t => t !== 'compass' || !shut);

@@ -45,6 +45,9 @@ export class Emphasis {
     const drawn = this.drawn(aspects, gilded);
     return this.precedence.filter(a => drawn.includes(a));
   }
+  // What is a mark on the page, and lights the diamond: a coloured opportunity, or someone who might join (an icon,
+  // never a colour). Somewhere not yet been, by itself, is drawn by nothing.
+  static get lights(): readonly Aspect[] { return [...this.precedence, 'companionship']; }
   // The aspects as drawn: the aim's only on the one choice that carries it on, and only where the page shows the way
   // (see Guidance); elsewhere such a choice is drawn as what else it is (somewhere worth exploring), or neutral.
   static drawn(aspects: readonly Aspect[] | undefined, gilded = false): Aspect[] {

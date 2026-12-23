@@ -119,8 +119,10 @@ describe('marked acts left out of a full four', () => {
     console.log('marked left out of a full four', JSON.stringify({ breaches, plain, walks: Object.fromEntries(marked) }));
     expect(breaches).toBeLessThanOrEqual(kept['marked-left.breaches'].value);
     // As the page is seen, an act led for what it is plain beside them: 21 on 28 December, when it stopped bearing an
-    // exploration nothing drew (OR-10742); its falling is OR-10746's.
+    // exploration nothing drew (OR-10742), and 4 once a plain act gives its place to a marked one (OR-10746).
     expect(plain).toBeLessThanOrEqual(kept['marked-left.plain'].value);
+    // Those left lead for a reason that outweighs a mark: the talk under way, and the player's own held aim.
+    expect(held.flatMap(r => Object.keys(r.by)).filter(why => why !== 'talking' && why !== 'held')).toEqual([]);
   });
 });
 // And the town's ways themselves (OR-8098, ways follow topology): see TownCensus. The heart's ways within the town
