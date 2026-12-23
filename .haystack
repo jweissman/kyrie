@@ -31,3 +31,19 @@ stricter = "hs holds the authored scenario-id census; Kyrie's native gate checks
 [adopt.mutations.missing_capability]
 declared = { file = "doc/architecture/feature-map.json", locator = '"id": "access",', json = true }
 stricter = "hs holds the feature-map capability census; Kyrie's native gate checks representation, not every capability's continued identity"
+
+# Builder queries. Each uses Kyrie's existing reader and can be discovered with hs support list.
+[support.kyrie_status]
+description = "What the lead is working toward, with sprint and exit counts"
+command = "scripts/support status"
+permissions = ["repository:read"]
+
+[support.kyrie_health]
+description = "The latest readings of Kyrie's gates"
+command = "scripts/support health"
+permissions = ["repository:read"]
+
+[support.kyrie_plan]
+description = "The declared slice and the lead's active queues, with owners and acceptance"
+command = "bun scripts/planning-views.ts"
+permissions = ["repository:read"]
