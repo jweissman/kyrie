@@ -48,6 +48,8 @@ describe('why a forecast changed', () => {
       .toBe('Now that you are hurt, they are more than you can take.');
     expect(ForecastCause.told('Tam reckons you should beat them.', 'you have a light'))
       .toBe('Now that you have a light, Tam reckons you should beat them.');
+    expect(ForecastCause.told('A fight you should win.', 'you are mended'))
+      .toBe('Now that you are mended, a fight you should win.');
   });
 });
 describe('what a fight cost', () => {
