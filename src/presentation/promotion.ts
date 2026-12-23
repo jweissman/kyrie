@@ -380,13 +380,14 @@ export class Promotion {
     const rest = Object.fromEntries(Object.entries(p).filter(([k]) => k !== 'continues')) as Promoted;
     return { ...rest, aspects: aspects.length || !p.aspects.length ? aspects : ['exploration'] };
   }
+  // The way out toward where the next true lead is, said as that (see AimContinuity.townward; OR-411).
+  static wayOut(c: Candidate): Promoted { return this.promoted(c, 'out', ['out']); }
+  // Led plain for one reason: that it is the way on (AimContinuity.townward), a bed (EmptyBelow), a snare's safe act
+  // (SnareRound).
+  static ledFor(c: Candidate, why: Why): Promoted { return this.promoted(c, why, [why]); }
   // Where nothing is led with, the ways on, two at most, by the order the quiet row keeps (the way the aim goes, a way
   // the lines name, one not yet taken, then the rest): a gallery with nothing more to do in it had shown nothing at
   // all, and the way up was only under Go… (round 7, both players).
-  // A way led plain, for no reason but that it is the way on (see AimContinuity.townward).
-  static wayOn(c: Candidate): Promoted { return this.promoted(c, 'way', ['way']); }
-  // The way out toward where the next true lead is, said as that (see AimContinuity.townward; OR-411).
-  static wayOut(c: Candidate): Promoted { return this.promoted(c, 'out', ['out']); }
   private static bare(cands: Candidate[]): Promoted[] {
     return cands.filter(c => !c.barred && !c.held && (c.kind === 'way' || c.kind === 'travel'))
       .sort((a, b) => this.placed(a) - this.placed(b) || a.order - b.order).slice(0, 2)

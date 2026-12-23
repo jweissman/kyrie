@@ -6,7 +6,7 @@ import { AimRoute } from './aim-route';
 import { Leaves } from './leaves'; import { Keeper } from './keeper'; import { Home, type HomeReading } from './home';
 import type { Candidate, Kind } from './promotion';
 import { Marks } from './marks';
-import { ChoicePrice } from './choice-price';
+import { ChoicePrice } from './choice-price'; import { CompanyLodging } from './company-lodging';
 import { SceneModel, type Scene, type SceneSubject } from './scene';
 import type { ExitRow, Screen } from './screen-types';
 
@@ -63,7 +63,8 @@ export interface Reading {
   // Where someone or something the aim names stands, still able (see Glance.occupied).
   occupied?: Set<string>;
   needs: { hungry: boolean; rations: number; hurt: Set<string>; night: boolean; weary: boolean; settled: boolean;
-    open: boolean; abed?: boolean;
+    // emptied: a site emptied, others to come into it at first light, and nothing else on (EmptyBelow): what leads.
+    open: boolean; abed?: boolean; emptied?: 'bed' | 'dusk';
     // Where in the settlement a bed is to be had, a step from here, when there is none here.
     bed?: string;
     // When the company carries nothing to make light by: the kinds of thing that light, any of them worth buying.
@@ -354,7 +355,7 @@ export class Affordances {
     const hand = r.needs.alone && this.offered(leaves, r, ['recruit']);
     const kit = r.kit && leaves.find(c => r.kit!.has(c.command!));
     const sale = this.offered(leaves, r, ['sell_valuable']), lesson = this.offered(leaves, r, ['train_member', 'learn_spell']);
-    return [...bed ? [{ why: 'night' as const, note: `${r.needs.night ? 'for the night' : 'a rest for the weary'}: ${ChoicePrice.priced(bed)}`, choice: bed }] : [],
+    return [...bed ? [{ why: 'night' as const, note: `${CompanyLodging.abed(r.needs)}: ${ChoicePrice.priced(bed)}`, choice: bed }] : [],
       // Before the aim: going on with nothing to see by is going on into the dark.
       ...light ? [{ why: 'dark' as const, note: `a light: ${ChoicePrice.priced(light)}`, choice: light }] : [],
       ...hand ? [{ why: 'companion' as const, note: `would join you${ChoicePrice.fee(hand)}`, choice: hand }] : [],
@@ -449,7 +450,7 @@ export class Affordances {
       notes: { retreat: dest === r.back ? 'the way you came' : 'up, toward the light', named: 'your aim', toward: 'toward your aim', held: this.held(r),
         help: 'someone who would go with you', ...r.sensed?.has(dest) ? { companion: r.sensed.get(dest)! } : {},
         deeper: 'further in', onward: 'toward the rest of it', out: 'back out', leads: r.on?.get(exit.id) ?? '',
-        night: (r.needs.night ? 'a bed for the night' : 'a bed, against weariness'), unlooked: exit.blocked ?? '' }, visited: exit.visited,
+        night: CompanyLodging.toBed(r.needs), unlooked: exit.blocked ?? '' }, visited: exit.visited,
       pointed: r.pointed.has(dest) }), ...Marks.dreaded(exit.acts) ? { held: true as const } : {} }];
   }
   // Someone who could join: a companion, and the help the aim's fight wants (see Outmatched).
@@ -492,7 +493,7 @@ export class Affordances {
         ? ['named' as const] : [], ...r.toward.has(`travel:${d.id}`) ? [r.toward.get(`travel:${d.id}`)!] : [],
         ...r.held.has(d.id) && !r.idle?.has(d.id) ? ['held' as const] : [], ...visited.has(d.id) ? [] : ['unvisited' as const],
         // And to whoever would go along, across the town (OR-417); or on to the unseen (OR-1502: see LeadsOn).
-        ...r.help?.at === d.id ? ['help' as const] : [], ...r.on?.has(`travel:${d.id}`) ? ['leads' as const] : [], ...d.id === r.needs.bed ? ['night' as const] : []], notes: { named: 'your aim', held: this.held(r), toward: 'toward your aim', help: 'someone who would go with you', leads: r.on?.get(`travel:${d.id}`) ?? '', night: (r.needs.night ? 'a bed for the night' : 'a bed, against weariness') } }));
+        ...r.help?.at === d.id ? ['help' as const] : [], ...r.on?.has(`travel:${d.id}`) ? ['leads' as const] : [], ...d.id === r.needs.bed ? ['night' as const] : []], notes: { named: 'your aim', held: this.held(r), toward: 'toward your aim', help: 'someone who would go with you', leads: r.on?.get(`travel:${d.id}`) ?? '', night: CompanyLodging.toBed(r.needs) } }));
   }
   // A journey to where the aim shown is, further than the ways from here, by the way the company knows (as far as it
   // is known), unless it goes only as far as here: a far aim had been set out for from the map alone (the owner, 31
@@ -539,7 +540,7 @@ export class Affordances {
     const mended = kind === 'tend' && [...n.hurt].some(id => c.id === `mend:${id}`);
     const whys: Why[] = [...kind === 'light' ? ['dark' as const] : [], ...lit ? ['dark' as const] : [],
       ...mended ? ['hurt' as const] : [], ...c.id.startsWith('ward:') ? ['ward' as const] : [], ...kind === 'eat' && n.hungry && n.rations > 0 ? ['hungry' as const] : [],
-      ...kind === 'camp' && ((n.night && !n.settled) || n.weary) ? ['exposed' as const] : [],
+      ...n.emptied === 'dusk' && r.schema.get(c.command ?? '') === 'wait_for_dark' ? ['night' as const] : [], ...kind === 'camp' && ((n.night && !n.settled) || n.weary) ? ['exposed' as const] : [],
       // Not a rest with nothing to eat, which mends nothing ("you would get up no better"): a hungry company had been
       // led to lie down and get up again, over and over (the laboratory's lost turns).
       ...kind === 'rest' && n.hurt.size > 0 && !at.threat && r.schema.get(c.command ?? '') !== 'rest_unfed'
@@ -551,7 +552,7 @@ export class Affordances {
       ...this.ownWhy([c], r), ...this.answers(c, at) ? ['danger' as const] : [],
       ...r.schema.get(c.command ?? '') === 'lie_still' ? ['helpless' as const] : []];
     // A light lit in the dark says nothing more: the page says there is no light above it (M19-57).
-    return [this.candidate(c, { kind, whys, r, notes: { ...lit ? { dark: 'until first light' } : {},
+    return [this.candidate(c, { kind, whys, r, notes: { ...lit ? { dark: 'until first light' } : {}, night: 'then a bed until first light',
       helpless: 'you cannot move', ward: 'before going on', hungry: 'you are hungry', exposed: n.weary ? 'you are weary' : 'night in the open', named: 'where your aim is',
       hurt: kind === 'tend' ? c.note ?? '' : 'you are hurt' }, ...lit?.command ? { command: lit.command } : {} })];
   }

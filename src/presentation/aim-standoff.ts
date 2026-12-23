@@ -15,9 +15,11 @@ import type { Promoted } from './glance-types';
 // What leads: the answer made the aim's step, gold, and what is said; or, with none, only what bars the way (a need).
 export type Standoff = { step?: Candidate; said: string };
 export class AimStandoff {
-  // acting: the offered acts that act on the aim's step (AimContinuity.acting); grave: the marks never led in gold.
+  // acting: the offered acts that act on the aim's step (AimContinuity.acting); grave: the marks never led in gold;
+  // past: the act that makes the way on past the threat safe, where there is one (SnareRound).
   static of(screen: Screen,
-    at: { acts: Promoted[]; cands: Candidate[]; acting: Candidate[]; grave: readonly string[] }): Standoff | undefined {
+    at: { acts: Promoted[]; cands: Candidate[]; acting: Candidate[]; grave: readonly string[];
+      past?: () => Candidate | undefined }): Standoff | undefined {
     const threat = Engaged.threat(screen);
     if (!threat || !screen.warned) { return undefined; }
     const gold = at.acts.find(a => a.continues), own = gold && at.cands.find(c => c.choice === gold.choice);
@@ -25,7 +27,7 @@ export class AimStandoff {
     const by = screen.warned.by, who = `${by.charAt(0).toUpperCase()}${by.slice(1)}`, many = CreatureFacts.plural(by);
     const subjects = new Set(Engaged.subjects(screen));
     const safe = at.cands.find(c => this.answers(c) && c.kind !== 'wait' && (this.round(c) || this.at(c, subjects))
-      && !c.marks.some(m => at.grave.includes(m.kind)));
+      && !c.marks.some(m => at.grave.includes(m.kind))) ?? at.past?.();
     // Met safely, it does not stand in the aim's way, and is not said to (impatient-presser-v3-3, P143: "The sacred
     // beetles stands in your aim's way", said of them and of the hound while the way on went by them, gold).
     return safe ? { step: safe, said: `${who} ${many ? 'warn' : 'warns'} you off.` }

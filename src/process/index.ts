@@ -3,10 +3,12 @@
 // contract.ts (test/small/player-contract): a fact is let in there on purpose, with the player's own working out of
 // it taken away. Who is followed, which row leads, how a thing is worded and what is gold are the player's, never here.
 export { Acts } from './acts';
+export { Comings } from './comings';
 export { Processes } from './processes';
 export { WayBars } from './way-bars';
 export { WayFinds } from './way-finds';
 export { Ways } from './ways';
+export type { Coming } from './comings';
 export type { WayOpening } from './way-bars';
 export type { WayFind } from './way-finds';
 export type { WayInfo, WayOn, WayStatus } from './ways';
