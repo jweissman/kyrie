@@ -6,7 +6,7 @@ export class ReadsRatchets {
       throw new Error('The rules held changed');
     }
     const out: RatchetLedger = {};
-    for (const name of ['rules', 'groundings', 'nothing', 'unmet', 'attackUnmet']) {
+    for (const name of ['rules', 'groundings', 'nothing', 'whole', 'attackUnmet']) {
       const key = `reads-census.${name}`, entry = kept[key], value = now[name];
       if (!entry || value === undefined || !Number.isFinite(value)) { throw new Error(`Missing census value ${name}`); }
       if (entry.direction === 'min' ? value < entry.value : value > entry.value) {

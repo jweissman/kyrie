@@ -145,6 +145,14 @@ import kept from '../ratchets.json';
 // whether the company has been in at the site's mouth (two askings, one a site); and whether the company is below, a
 // question of no variable the rules of going hungry there ask, asked again alone as it moves: rules 3,948 -> 3,848,
 // the same holding.
+// word-1228 (OR-10604): a word given binds whoever serves the giver, eight rules asked once each for the two there
+// were: rules 3,835 -> 3,845, under the ceiling. The howe's clerk gives his leave as he tells of the howe, so that his
+// telling does something and is not offered to be heard again: groundings 2,529 -> 2,528, nothing 2,084 -> 2,083 and
+// settled unmet 1,730 -> 1,729, the same one, settled unmet before and no longer asked at all.
+// What is held of them is now what is grounded whole, the groundings asked again less those settled unmet: 799, and
+// no more. Settled unmet had been held from below, and fell whenever a question was no longer asked at all, which is
+// less work and not more (2,439 -> 2,438, 2,438 -> 2,363, 2,388 -> 1,993, 1,888 -> 1,701 and four more above, each
+// written back by hand). A need that stops settling what it settled is still caught: it is grounded whole again.
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();
@@ -155,7 +163,7 @@ describe('the rules and groundings asked again over the golden walk', () => {
     expect(now.rules).toBeLessThanOrEqual(kept['reads-census.rules'].value);
     expect(now.groundings).toBeLessThanOrEqual(kept['reads-census.groundings'].value);
     expect(now.nothing).toBeLessThanOrEqual(kept['reads-census.nothing'].value);
-    expect(now.unmet).toBeGreaterThanOrEqual(kept['reads-census.unmet'].value);
+    expect(now.whole).toBeLessThanOrEqual(kept['reads-census.whole'].value);
     expect(now.attackUnmet).toBeGreaterThanOrEqual(kept['reads-census.attackUnmet'].value);
   }, 300000);
 });

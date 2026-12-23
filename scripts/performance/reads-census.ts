@@ -118,10 +118,10 @@ export class ReadsCensus {
     return n;
   }
   static counts(): Record<string, number> {
-    const r = this.rules, s = this.schemas;
+    const r = this.rules, s = this.schemas, unmet = [...this.unmet.values()].reduce((a, b) => a + b, 0);
     return { rules: this.sum(r, t => t.asked), held: this.sum(r, t => t.held), retested: this.retested,
       groundings: this.sum(s, t => t.asked), nothing: this.sum(s, t => t.asked - t.held),
-      unmet: [...this.unmet.values()].reduce((a, b) => a + b, 0), attackUnmet: this.unmet.get('attack') ?? 0 };
+      unmet, whole: this.sum(s, t => t.asked) - unmet, attackUnmet: this.unmet.get('attack') ?? 0 };
   }
   static report(turns: number, top: number): void {
     const c = this.counts();
@@ -130,7 +130,7 @@ export class ReadsCensus {
       + `(wrapped); woken and asked again only the part held on: ${c.retested}`);
     console.log(`groundings asked again: ${c.groundings}, gave nothing: ${c.nothing}, `
       + `${Math.round(this.sum(this.schemas, t => t.ms))} ms (wrapped); settled unmet, never grounded: ${c.unmet} `
-      + `(attack ${c.attackUnmet})`);
+      + `(attack ${c.attackUnmet}), grounded whole: ${c.whole}`);
     this.table('Rule', this.rules, this.ruleWakes, top);
     this.table('Schema', this.schemas, this.schemaWakes, top);
     console.log(`READS-CENSUS ${JSON.stringify(c)}`);

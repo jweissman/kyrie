@@ -123,10 +123,10 @@ describe('ratchet ledger merge', () => {
     // Read from the ledger as it is kept, so that a census written back does not move what this asks.
     const kept = (name: string) => ledger[`reads-census.${name}`]!.value;
     const now = { held: kept('held.min'), rules: kept('rules') - 45, groundings: kept('groundings'),
-      nothing: kept('nothing') + 1, unmet: kept('unmet') + 2, attackUnmet: kept('attackUnmet') };
+      nothing: kept('nothing') + 1, whole: kept('whole') - 2, attackUnmet: kept('attackUnmet') };
     expect(ReadsRatchets.improvements(ledger, now)).toEqual({
       'reads-census.rules': { direction: 'min', value: now.rules },
-      'reads-census.unmet': { direction: 'max', value: now.unmet },
+      'reads-census.whole': { direction: 'min', value: now.whole },
     });
     expect(() => ReadsRatchets.improvements(ledger, { ...now, held: now.held + 1 })).toThrow();
   });
