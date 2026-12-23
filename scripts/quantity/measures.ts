@@ -47,7 +47,7 @@ export type Reckoned = 'fights' | 'places' | 'roads' | 'returned' | 'again' | 'b
   | 'identity' | 'mouth' | 'strayed' | 'colours' | 'connected' | 'aimless' | 'rungs' | 'rung1' | 'rung2' | 'bought'
   | 'take1' | 'take2' | 'takeBelow' | 'fifth' | 'callings' | 'unpainted' | 'forebode' | 'swift' | 'forced' | 'origins' | 'unfound'
   | 'entered' | 'daily' | 'exposure' | 'novelty' | 'earned' | 'fresh' | 'owed' | 'purse' | 'texts' | 'words'
-  | 'terrains' | 'openings' | 'inhex' | 'basics' | 'unusual' | 'apart' | 'sites' | 'staged' | 'deepkinds' | 'bosses'
+  | 'terrains' | 'beginnings' | 'inhex' | 'basics' | 'unusual' | 'apart' | 'sites' | 'staged' | 'deepkinds' | 'bosses'
   | 'caches' | 'trivial' | 'costs';
 
 // The measures, each with its kind and why it is held so (doc/architecture/quantity.md says them at length). A band's
@@ -292,9 +292,9 @@ export class QuantityMeasures {
     { id: 'terrains', label: '12. Terrains a new life begins in, of the first country\'s four', kind: 'up',
       why: '"you should have starts in every terrain" (the owner, 19 December): a terrain is begun in once a first town '
         + 'is written for it (SettlementArchetypes); may only rise', read: 'terrains' },
-    { id: 'openings', label: '12. Openings a new life begins in, of the library\'s', kind: 'up',
-      why: '"once we have more openings you should hit every opening type" (the owner, 19 December); may only rise',
-      read: 'openings' },
+    { id: 'beginnings', label: '12. Ways a new life begins, by its reason and whom it meets first', kind: 'up',
+      why: '"once we have more openings you should hit every opening type" (the owner, 19 December); each begins on the '
+        + 'way into its town since the 28th (DR-376); may only rise', read: 'beginnings' },
     { id: 'inhex', label: '12. Starts with the first dungeon in the town\'s hex (%)', kind: 'band', floor: 100,
       why: '"There\'s a dungeon in your hex" (the owner, 19 December; AGENTS.md: in its hex, or within two): two '
         + 'levels held, its way in within two hours\' walk of the town\'s heart, every start', read: 'inhex' },

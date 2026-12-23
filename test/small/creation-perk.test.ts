@@ -20,7 +20,8 @@ describe('a perk chosen at creation', () => {
     const flow = new CreationFlow(setting, Creation.catalog());
     const ids = flow.steps().map(s => s.id), perk = flow.steps().find(s => s.id === 'perk')!;
     expect(perk.cards.map(c => c.id).sort()).toEqual(CreationPerks.offered.map(([id]) => id).sort());
-    expect(Creation.catalog().perks.map(p => p.family).sort()).toEqual(['blue', 'gold', 'green', 'red', 'violet']);
+    expect([...new Set(Creation.catalog().perks.map(p => p.family))].sort())
+      .toEqual(['blue', 'gold', 'green', 'red', 'violet']);
     expect(ids.indexOf('perk')).toBe(ids.indexOf('name') - 1);
     for (const c of perk.cards) { expect(Traits.of(c.id)?.category).toBe('perk'); }
   });

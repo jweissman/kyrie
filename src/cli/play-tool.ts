@@ -104,7 +104,7 @@ export class PlayTool {
     const one = { name, raceId, classId, rolled: Creation.rolled(o.world, classId),
       ...backgroundId ? { backgroundId } : {}, ...o.standing ? { standing: o.standing } : {} };
     // A life made by creation begins in its country's opening; one scripted --as, only in one asked for by name.
-    const opening = made || o.opening ? StockOpenings.chosen(o.world, o.opening) : undefined;
+    const opening = made || o.opening ? StockOpenings.chosen(o.world, o.opening, made?.perk) : undefined;
     // Its far placements held back until neared or shown, as every client begins a life (PendingPlacements, OR-1822):
     // kept in its transcript as Drawn.lazy, so that a replay draws it so again, and one kept before draws it whole.
     // --whole: the world installed whole, for an instrument that reads the world's truth rather than plays a life (the

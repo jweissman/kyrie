@@ -1,6 +1,5 @@
 import type { SnapshotStore } from '../../src/session/start-snapshots';
 import type { Frame, Request, Setting } from '../../src/creation/protocol';
-import type { OriginOpening } from '../../src/world/origin-opening';
 import type { CreationState } from './engine-creation';
 
 // What the site was built with ahead (see EngineAhead.index): its content, and for each seed made ahead, its country as
@@ -11,7 +10,7 @@ import type { CreationState } from './engine-creation';
 // first: the keys of the engine's own answers to Set out now on the seed (FirstKept), its opening told apart or not.
 export interface AheadIndex { content: string;
   seeds: Record<string, { setting: string; starts: string[]; countries?: string[];
-    opening?: { id: string; told: OriginOpening }; first?: Record<'apart' | 'plain', string> }>; parses?: string }
+    first?: Record<'apart' | 'plain', string> }>; parses?: string }
 // What a first frame was told for: the seed, and whether the page tells its opening apart (Request set-out's apart).
 export interface FirstAsk { seed: string; apart: boolean }
 // The engine's three answers to it, in the order they are asked.

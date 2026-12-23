@@ -228,8 +228,8 @@ export class Reckon {
   static terrains(r: Readings): Reading {
     return r.starts ? QuantityStarts.terrainsMet(r.starts) : { value: null, note: 'not read' };
   }
-  static openings(r: Readings): Reading {
-    return r.starts ? QuantityStarts.openingsMet(r.starts) : { value: null, note: 'not read' };
+  static beginnings(r: Readings): Reading {
+    return r.starts ? QuantityStarts.beginningsMet(r.starts) : { value: null, note: 'not read' };
   }
   static inhex(r: Readings): Reading { return QuantityStarts.share(r.starts, s => s.inHex, 'none in the hex'); }
   static basics(r: Readings): Reading {

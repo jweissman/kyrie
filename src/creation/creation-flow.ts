@@ -161,7 +161,8 @@ export class CreationFlow {
     // Born under a sign until another is chosen: one of the sky's, drawn by the country and the name.
     const signs = catalog.signs, drawn = [...`${setting.title}${member.name ?? ''}`].reduce((n, ch) => n + ch.charCodeAt(0), 0);
     if (signs.length && !this.member.sign) { this.member.sign = signs[drawn % signs.length]!.id; }
-    const perks = this.catalog.perks.map(p => p.id);
+    // Never one that begins the life somewhere of its own: that is chosen, not dealt (OR-10895).
+    const perks = this.catalog.perks.filter(p => !p.begins).map(p => p.id);
     if (perks.length && !this.member.perk) { this.member.perk = CreationPerks.drawn(`${setting.title}${member.name ?? ''}`, perks); }
     this.drawnSign = this.member.sign;
     this.key = `${setting.title}|${member.name ?? ''}`;

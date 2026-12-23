@@ -42,14 +42,24 @@ export class EngineForesight {
     const drawing = kept ?? this.draw(seed, terrain), drawn = await drawing.setting;
     const stock = StockOpenings.chosen(seed, opening);
     // In their place, the stock opening's own first lines, told over the dark while the world is drawn (OR-8078).
-    const own = stock ? await EngineAhead.opening(seed, stock)
-      ?? StockOpenings.told(await StockOpenings.load(Scenarios.source(), stock)) : undefined;
-    const told = drawn.origins && Origins.told(drawn.origins, stock, own);
-    const setting = told ? { ...drawn, origins: told } : drawn;
+    const own = stock ? StockOpenings.told(await StockOpenings.load(Scenarios.source(), stock)) : undefined;
+    const told = drawn.origins && Origins.told(drawn.origins, stock, own), begun = await EngineForesight.begun(drawn);
+    const setting = told ? { ...drawn, origins: told, ...begun ? { begun } : {} } : drawn;
     if (this.drawing !== drawing) { return setting; }
     this.made.begun(setting, EngineForesight.at(seed, terrain));
     if (!drawing.foreseen) { this.starts.readying(this.made.starting(), 'read'); }
     return setting;
+  }
+  // What a life is told that takes a perk with an opening of its own (StockOpenings.perks), where the country offers
+  // that perk; none where it offers none (the reference game asks for no perk).
+  private static async begun({ origins, offers }: Setting): Promise<Setting['begun']> {
+    const open = Object.entries(StockOpenings.perks)
+      .filter(([perk]) => origins && (offers?.perks?.includes(perk) ?? true));
+    const told = await Promise.all(open.map(async ([perk, id]) => {
+      const own = StockOpenings.told(await StockOpenings.load(Scenarios.source(), id));
+      return [perk, Origins.told(origins!, id, own)] as const;
+    }));
+    return told.length ? Object.fromEntries(told) : undefined;
   }
   // A new life's seed: one made ahead where the site has them (EngineAhead: its world taken up, not drawn), else drawn;
   // a people asked for (`?people=lizardfolk`) is always drawn, its first country that people's own.

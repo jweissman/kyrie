@@ -1,1 +1,2 @@
-{ "openings": ["adit/opening.json", "undercroft/opening.json", "hole/opening.json", "ravine/opening.json", "oubliette/opening.json"] }
+{ "openings": ["adit/opening.json", "undercroft/opening.json", "hole/opening.json", "ravine/opening.json", "oubliette/opening.json"],
+  "perks": { "condemned": "oubliette" } }

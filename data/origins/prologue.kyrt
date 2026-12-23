@@ -223,3 +223,122 @@
     On discuss { Retract hungry(actor). }
   }
   Observe pedlar_tells near pedlar when at(pedlar, {inn}) and wayIn(pack_shared) "The pedlar from the road is at a table by the door. He sees you come in, and says something to the people with him. They all turn and look at you.".
+--- road gatherer 2
+  // A gatherer kept up a tree by two starved dogs: face the dogs down, throw them the day's food, go off with her basket,
+  // or walk on. The dogs are nobody's and hungry, and there to be fought if it comes to it: a bout, over at the first
+  // fall, as the pedlar's robbers are.
+  Person gatherer "the gatherer" at {approach} {
+    Role "a woman in the fork of an ash tree, two dogs under her". Ancestry {folk}. Peaceable. Pronouns she. Manner acerbic.
+    Greets "'If you have a stick, use it,' says the gatherer. 'If you have a sausage, use that.'" when at(dogs, {approach}).
+  }
+  Person dogs "the two dogs" at {approach} {
+    Role "two lean dogs with no collars, going round and round an ash tree". Species dog. Numbers 2. Level 1. Peaceable. Pronouns they.
+    Called "the yellow dog", "the black dog".
+    Comes "The yellow dog comes at you low and fast, and the black one goes round behind.".
+  }
+  Initially Assert yields(dogs).
+  Observe meeting near gatherer when not answered(party) "A gatherer is sitting in the fork of an ash tree by the road. Two thin dogs with no collars go round and round the trunk. Her basket has tipped over in the grass. 'They have been at this since it got light,' she says. One of the dogs stops and looks at you.".
+  Entity dogs_faced: fact "On the way into {home} you drove two starved dogs off from under a gatherer's tree.".
+  Entity dogs_fed: fact "On the way into {home} you gave two starved dogs your food, and a gatherer got down from her tree.".
+  Entity basket_taken: fact "On the way into {home} you took a gatherer's basket while two dogs kept her up a tree.".
+  Entity tree_left: fact "On the way into {home} you left a gatherer up a tree with two dogs under it.".
+  Action gatherer_drive(actor: group, site: place) "Face the dogs down" {
+    Speaker gatherer.
+    Requires able(actor) and company(actor) and at(actor, site) and at(gatherer, site) and at(dogs, site) and not answered(actor).
+    Time 2 minutes.
+    Resolve check(actor, intimidation, dc_fair).
+    On success { Assert answered(actor). Assert wayIn(dogs_faced). Assert knows(actor, dogs_faced). Give herbs to actor. Retract at(dogs, {approach}). }
+    On failure { Assert answered(actor). Assert wayIn(dogs_faced). Assert knows(actor, dogs_faced). Retract peaceable(dogs). Assert assails(dogs, actor). }
+    Result "You walk straight at them with your arms out, and shout. The black one goes first. The other follows it over the bank, looking back twice. The gatherer climbs down, picks up a bunch of her herbs, and puts it in your hand.".
+    Otherwise "You walk at them and shout. The yellow one puts its ears flat and does not move.".
+  }
+  Rule dogs_run when routed(dogs) and at(dogs, {approach}) says "The two of them break off and run, one on three legs. The gatherer climbs down, picks up a bunch of her herbs, and puts it in your hand. 'Put that on whatever they bit,' she says." {
+    Retract at(dogs, {approach}). Give herbs to party.
+  }
+  Rule dogs_win when yielded(party, dogs) and at(dogs, {approach}) says "You are down in the road with your arms over your face. Then they let go. They have found the food in your pack, and they are off over the bank with it. The gatherer comes down and pulls you up by the coat." {
+    Retract at(dogs, {approach}). Decrease quantity(party, rations) by 1 or to nothing.
+  }
+  Action gatherer_feed(actor: group, site: place) "Throw the dogs a day's food" {
+    Speaker gatherer.
+    Requires able(actor) and company(actor) and at(actor, site) and at(gatherer, site) and at(dogs, site) and not answered(actor) and quantity(actor, rations) >= 1.
+    Time 2 minutes.
+    On success { Assert answered(actor). Assert wayIn(dogs_fed). Assert knows(actor, dogs_fed). Decrease quantity(actor, rations) by 1. Increase quantity(actor, gold) by 1. Retract at(dogs, {approach}). }
+    Result "You throw it well up the bank, and they are on it before it stops rolling. The gatherer gets down with her eyes on them the whole way. She gives you a coin for the food. 'It was the only sensible thing anybody has done this morning,' she says, 'and I count myself.'".
+  }
+  Topic gatherer_basket with gatherer "Take her basket and go" when not answered(actor) once {
+    Says "The dogs let you, since you are not the one in the tree. You fill your hands with herbs from the grass. 'I know your face now,' the gatherer calls after you.".
+    On discuss { Assert answered(actor). Assert wayIn(basket_taken). Assert knows(actor, basket_taken). Give herbs to actor. }
+  }
+  Topic gatherer_leave with gatherer "Leave her up the tree" when not answered(actor) once {
+    Says "'Mind how you go,' says the gatherer. A little way on, you can still hear the dogs.".
+    On discuss { Assert answered(actor). Assert wayIn(tree_left). Assert knows(actor, tree_left). }
+  }
+  // Left to it, the dogs tire of the tree by the time the company is in {home}, and she comes down.
+  Rule dogs_go when answered(party) and peaceable(dogs) and at(dogs, {approach}) and not at(party, {approach}) { Retract at(dogs, {approach}). }
+  Rule gatherer_goes_on when answered(party) and at(gatherer, {approach}) and not at(party, {approach}) {
+    Retract at(gatherer, {approach}). Assert at(gatherer, {inn}).
+  }
+  Topic gatherer_come with gatherer "Ask the gatherer whether she would come with you" when at(gatherer, {inn}) and (wayIn(dogs_faced) or wayIn(dogs_fed)) and not willing(gatherer, actor) and not travelsWith(gatherer, actor) once {
+    Says "'I spent the morning up a tree,' says the gatherer. 'Whatever you are going to do, it will be better than that. I'll come.'".
+    On discuss { Assert willing(gatherer, actor). Set hire(gatherer) to 0. }
+  }
+  Topic gatherer_inn with gatherer "Sit with the gatherer" when at(gatherer, {inn}) and (wayIn(dogs_faced) or wayIn(dogs_fed)) once {
+    Says "She has paid for your supper before you sit down. 'They were somebody's dogs once,' says the gatherer. 'You could see where the collars had been.'".
+    On discuss { Retract hungry(actor). }
+  }
+  Observe gatherer_tells near gatherer when at(gatherer, {inn}) and wayIn(basket_taken) "The gatherer from the road is by the fire, picking bark out of her sleeves. She looks at the herbs in your pack, and says nothing.".
+--- road woodcutter 2
+  // A woodcutter pulling her brother home on a door: take an end, see to the wound, ask a coin for it, or walk on. What
+  // he was hurt by is under the ground, as the first town's dark is; he says no more of it than that.
+  Person woodcutter "the woodcutter" at {approach} {
+    Role "a woman pulling a door along the road by a rope". Ancestry {folk}. Peaceable. Pronouns she. Manner grim.
+    Greets "'Take the other end or mind out of the way,' says the woodcutter." when not answered(party).
+  }
+  Person brother "the woodcutter's brother" at {approach} {
+    Role "a young man lying on a door under two coats". Ancestry {folk}. Peaceable. Pronouns he. Manner jovial.
+    State hurt "His leg is tied up in a shirt, and the shirt is red.". State bandaged "His leg is properly bandaged.".
+    Greets "'It was a very good bet,' says the woodcutter's brother, and shuts his eyes.".
+  }
+  Rule brother_bound when at(brother, {inn}) and state(brother, hurt) { Assert state(brother, bandaged). }
+  Observe meeting near woodcutter when not answered(party) "A woodcutter is pulling a door along the road by a rope over her shoulder. Her brother is lying on the door under two coats, with a shirt tied round his leg. 'He went down underground for a bet,' she says. 'Something down there had hold of him, and he left his boot with it.' She sets the rope down and flexes her fingers. {home} is still a mile off.".
+  Entity brother_carried: fact "On the way into {home} you took one end of a door, and helped a woodcutter carry her brother in.".
+  Entity brother_tended: fact "On the way into {home} you saw to the wound of a woodcutter's brother.".
+  Entity brother_hired: fact "On the way into {home} you had a coin of a woodcutter for helping to carry her brother.".
+  Entity brother_left: fact "On the way into {home} you left a woodcutter to pull her brother home by herself.".
+  Action woodcutter_carry(actor: group, site: place) "Take an end of the door" {
+    Speaker woodcutter.
+    Requires able(actor) and company(actor) and at(actor, site) and at(woodcutter, site) and not answered(actor).
+    Time 20 minutes.
+    On success { Assert answered(actor). Assert wayIn(brother_carried). Assert knows(actor, brother_carried). }
+    Result "You take the foot of the door and she takes the head. He is heavier than he looks. He tells you about the bet twice on the way, and it is a worse bet the second time. At the first houses two men come out and take the door from you.".
+  }
+  Action woodcutter_tend(actor: group, site: place) "See to his leg first" {
+    Speaker woodcutter.
+    Requires able(actor) and company(actor) and at(actor, site) and at(woodcutter, site) and not answered(actor).
+    Time 10 minutes.
+    Resolve check(actor, mending, dc_fair).
+    On success { Assert answered(actor). Assert wayIn(brother_tended). Assert knows(actor, brother_tended). Assert state(brother, bandaged). Give lantern to actor. }
+    On failure { Assert answered(actor). Assert wayIn(brother_tended). Assert knows(actor, brother_tended). }
+    Result "The teeth went in on both sides and came out clean. You wash it and bind it tight, and his colour comes back. 'He won't be wanting this again,' says the woodcutter, and gives you the lantern he took down with him.".
+    Otherwise "You do what you can. It is still bleeding when you have done, though not as much. The woodcutter picks up her rope. 'Well, you stopped,' she says.".
+  }
+  Topic woodcutter_price with woodcutter "Ask a coin to help carry him" when not answered(actor) once {
+    Says "The woodcutter looks at you for some time. Then she finds a coin and holds it out. You carry one end of the door as far as the first houses, and nobody says anything on the way but him.".
+    On discuss { Assert answered(actor). Assert wayIn(brother_hired). Assert knows(actor, brother_hired). Increase quantity(actor, gold) by 1. }
+  }
+  Topic woodcutter_leave with woodcutter "Leave her to pull him" when not answered(actor) once {
+    Says "She puts the rope back over her shoulder. The door scrapes along the road behind you for a while, and then you are out of hearing.".
+    On discuss { Assert answered(actor). Assert wayIn(brother_left). Assert knows(actor, brother_left). }
+  }
+  Rule woodcutter_goes_on when answered(party) and at(woodcutter, {approach}) and not at(party, {approach}) {
+    Retract at(woodcutter, {approach}). Assert at(woodcutter, {inn}). Retract at(brother, {approach}). Assert at(brother, {inn}).
+  }
+  Topic woodcutter_come with woodcutter "Ask the woodcutter whether she would come with you" when at(woodcutter, {inn}) and (wayIn(brother_carried) or wayIn(brother_tended)) and not willing(woodcutter, actor) and not travelsWith(woodcutter, actor) once {
+    Says "The woodcutter turns her axe over on her knees. 'He'll be a month in bed, and he'll talk the whole of it,' she says. 'I'd like to see what has his boot. I'll come.'".
+    On discuss { Assert willing(woodcutter, actor). Set hire(woodcutter) to 0. }
+  }
+  Topic woodcutter_inn with woodcutter "Sit with the woodcutter" when at(woodcutter, {inn}) and (wayIn(brother_carried) or wayIn(brother_tended)) once {
+    Says "'Eat,' says the woodcutter, and cuts the loaf in three. 'He'll keep the leg. He is already telling them it was bigger.'".
+    On discuss { Retract hungry(actor). }
+  }
+  Observe woodcutter_tells near woodcutter when at(woodcutter, {inn}) and wayIn(brother_hired) "The woodcutter is counting out coin for her brother's bed. She comes to the end of it one short, looks up, and sees you.".

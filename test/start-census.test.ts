@@ -10,12 +10,12 @@ import { SettlementArchetypes } from '../src/world/settlement-archetypes';
 const firsts = [...SettlementArchetypes.terrains].sort().map(t => QuantityStarts.seeds(100)
   .find(s => QuantityStarts.drawn(s).terrain === t)!);
 describe('a start of each terrain, begun', () => {
-  it('has a town with its basics and an unusual site, a dungeon in the hex, an opening and situations', async () => {
+  it('has a town with its basics and an unusual site, a dungeon in the hex, a reason for coming and situations', async () => {
     for (const seed of firsts) {
       const s = await QuantityStarts.one(seed);
       expect([seed, s.basics, s.unusual.length > 0]).toEqual([seed, { bed: true, trader: true, healer: true }, true]);
       expect([seed, s.inHex, (s.dungeon?.held ?? 0) >= 2]).toEqual([seed, true, true]);
-      expect([seed, !!s.opening, s.situations.length > 0]).toEqual([seed, true, true]);
+      expect([seed, !!s.origin && !s.opening, s.situations.length > 0]).toEqual([seed, true, true]);
     }
   }, 120_000);
 });
