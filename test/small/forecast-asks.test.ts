@@ -34,7 +34,10 @@ describe('whether a fight asks before it is begun', () => {
   beforeEach(() => { DangerSense.forget(); });
   it('is the whole reckoning\'s answer, by fewer of its fights, whichever is asked first', async () => {
     const cost = { asked: 0, whole: 0 }, seen = new Set<boolean>();
-    for (const company of [party, party.map(p => ({ ...p, classId: 'mage' }))]) {
+    // Two clerics and two rangers: the owlbear's odds lie near a line of theirs, where a whole reckoning plays on and
+    // the question alone need not. Two warriors, or two mages, are clear of it since a foe holds all it can reach
+    // (OR-10500), and have little to save.
+    for (const company of ['cleric', 'ranger'].map(classId => party.map(p => ({ ...p, classId })))) {
       const campaign = await begun(company), bands = ForecastTool.bands(campaign);
       DangerSense.forget();
       const count = <T>(of: 'asked' | 'whole', make: () => T): T => {

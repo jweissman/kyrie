@@ -26,7 +26,7 @@ export class Holding {
       ? { kind: 'literal', value: effect.duration } : effect.duration));
     if (effect.target === 'self') { return -this.turn * lasts; }
     return HitDicePool.held(effect, [...of]).reduce((n, target) => {
-      const held = Math.max(0, ...target.statuses.map(s => (Effects.skips(s.id) ? s.remaining : 0)));
+      const held = target.statuses.reduce((most, s) => (Effects.skips(s.id) ? Math.max(most, s.remaining) : most), 0);
       return lasts <= held ? n : n + this.turn * (lasts - held) * this.takes(ability, effect, known, target);
     }, 0);
   }
