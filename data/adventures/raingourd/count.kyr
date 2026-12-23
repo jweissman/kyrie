@@ -12,11 +12,11 @@ Module raingourd "The Rain-Gourd" {
     Result "You come out of the roar with a bronze disc in your fist, green as weed. One face has eleven strokes; the other was worn blank by water long before Palla had a name.".
     Otherwise "Your fingers close on wet moss. The glint is still there, a hand further in than you can reach.".
   }
-  Initially Assert serves(rg_hands, rg_factor).
+  Initially Assert serves(rg_hands, rg_factor). Initially Assert tolerates(rg_hands, party).
   Action rg_fight "Keep the gourd out of Coss's casks" at waterfront before rg_factor {
     Requires not rgSeized(actor).
     Time 1 minute.
-    On success { Assert rgSeized(actor). Assert assails(rg_factor, actor). Assert assails(rg_hands, actor). }
+    On success { Assert rgSeized(actor). Retract tolerates(rg_hands, actor). Assert assails(rg_factor, actor). Assert assails(rg_hands, actor). }
     Result "You put yourself between the casks and the women with the jugs. Coss sighs, puts his slate face down and takes out a short knife.".
   }
   Rule rg_sails at waterfront when state(sky, rain_sky) and at(rg_factor, waterfront) and not rgFactorGone(party)

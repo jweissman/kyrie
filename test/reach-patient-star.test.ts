@@ -32,6 +32,12 @@ describe('The Patient Star, under the count', () => {
     j.put('party', 'season__watch_room');
     await j.play('=+1');
     expect(j.latest).toMatch(/Licensed/);
+    // They show the way out before they come on: whoever takes it is not followed.
+    expect(j.holds('warned', 'season__ps_cutters', 'party')).toBe(true);
+    expect(j.holds('assails', 'season__ps_cutters', 'party')).toBe(false);
+    j.put('party', 'season__weighing');
+    await j.play('=+3');
+    expect(j.holds('assails', 'season__ps_cutters', 'party')).toBe(false);
   }, 9000);
 
   it('lets Pike sort the drum when shown the slips are in one hand', async () => {

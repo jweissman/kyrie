@@ -62,9 +62,7 @@ Module longman "The Long Man" {
   Discovery mower_keeps "The Mower keeps the Long Man: it cuts every sapling on the crest before its roots can crack the wall, and it goes after bronze taken from its wheels.".
   // Given back its bronze, it fits the teeth to the leak gate's wheel that night, and closes the gate. The company
   // that gave them sees it go into the hill (near the company, since it is the Mower that goes).
-  Event mower_mends near party when keeps(mower, teeth) and not state(leak_gate, mended) "The Mower takes the sack of teeth in both hands, turns, and walks away into the hill. Some time later, deep inside the Long Man, something heavy closes, and the note comes up through the dale, and every dog in Merrow lifts its head." then {
-    Assert state(leak_gate, mended). Assert at(mower, leak).
-  }
+  Event mower_mends near party when keeps(mower, teeth) and not state(leak_gate, mended) "The Mower takes the sack of teeth in both hands, turns, and walks away into the hill. Some time later, deep inside the Long Man, something heavy closes, and the note comes up through the dale, and every dog in Merrow lifts its head." then { Assert state(leak_gate, mended). Assert at(mower, leak). }
   Item mask "the Mower's mask" is keeper_mask at core.
   Rule mower_falls when dead(mower) and at(mower, ?p) and at(mask, core) { Assert at(mask, ?p). }
   // By day it stands still in its niche, and its face is a mask that a bar can lever off. That lays it, as Venn wants
@@ -95,7 +93,10 @@ Module longman "The Long Man" {
   Observe sluice_looked near bottom_sluice when tried(bottom_sluice, looking) "A shutter of grey stone in a groove, worked by the small wheel. The groove is worn as smooth as the font: it has gone up and down ten thousand times, and the last time not long ago.".
   Rule culvert_fills when state(bottom_sluice, open) and state(culvert_water, low) says "Somewhere below, the water changes its voice." { Assert state(culvert_water, high). }
   Rule culvert_drains when state(bottom_sluice, shut) and state(culvert_water, high) { Assert state(culvert_water, low). }
-  Rule mower_guards_sluice when state(bottom_sluice, open) and together(mower, party) and able(mower) says "The Mower turns its blank face toward the open sluice, and then toward you." { Assert assails(mower, party). }
+  // It turns to the company first, then comes at it: whoever goes from it, or shuts the sluice, is not followed.
+  Rule mower_guards_sluice when state(bottom_sluice, open) and together(mower, party) and able(mower) and not sluiceMinded(party) says "The Mower turns its blank face toward the open sluice, and then toward you." { Assert sluiceMinded(party). Assert warned(mower, party). Assert halts(mower, party). Set patience(mower) to watch(clock) + 1. }
+  Rule mower_guards_wall when sluiceMinded(party) and state(bottom_sluice, open) and warned(mower, party) and together(mower, party) and able(mower) and patience(mower) <= watch(clock) says "The Mower's long arm comes round, with the blade at the end of it." { Retract warned(mower, party). Assert assails(mower, party). }
+  Rule mower_lets_be when sluiceMinded(party) and (not state(bottom_sluice, open) or not together(mower, party)) { Retract sluiceMinded(party). Retract warned(mower, party). }
   // The gauge shaft and its notches.
   Discovery notches_known "The notches on the font are water heights, like the notches down the gauge shaft: the same cuts, the same spacing. The highest notch on the font is level with the chapel's roof-beam." {
     Source shaft_notches "the notches down the gauge shaft" at shaft_foot readable by party.

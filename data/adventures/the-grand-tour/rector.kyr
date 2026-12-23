@@ -22,14 +22,16 @@ Module sennet "The Grand Tour" {
     On discuss { Assert whelmWarned(admittance). }
   }
   Rule raid_down when day(clock) == 6 and hour(clock) >= 5 and rectorFree() and not petalTaken(water_petal) and not raided(quance) and at(party, guildhall) and not whelmWarned(admittance) {
-    Assert at(house_divers, guildhall). Assert assails(house_divers, party). Assert raided(quance). Assert raidFought(party). }
+    Assert at(house_divers, guildhall). Assert raided(quance). Assert raidFought(party). }
+  // They show a stranger the door before they come on (three of the third level had fallen at once on a bard alone, who
+  // won no fight of two hundred). Let by, or left to it, they have the petal; warned off, they have nothing.
   Relation raidFought(group).
-  Rule raid_beaten when raidFought(party) and not able(house_divers) and not raidRepulsed(quance) says "The last of the divers goes up toward the light kicking, without his harpoon. The merfolk come out of the doors of Chandlers' Row, slowly, and look at you." {
+  Rule raid_beaten when raidFought(party) and (not able(house_divers) or warnedOff(house_divers, party)) and not raidRepulsed(quance) and not petalTaken(water_petal) says "The last of the divers goes up toward the light kicking, without his harpoon. The merfolk come out of the doors of Chandlers' Row, slowly, and look at you." {
     Assert raidRepulsed(quance). Assert admittanceTrusts(admittance). Assert at(house_divers, offstage). }
-  Rule raid_won when raidFought(party) and not able(party) and able(house_divers) and not petalTaken(water_petal) {
-    Assert petalTaken(water_petal). Assert rectorHas(water_petal). Assert keeps(quance, water_petal). Increase rectorPetals(sennet_bay) by 1. Assert whelmRaided(admittance). }
-  Rule raid_unseen when day(clock) == 6 and hour(clock) >= 5 and rectorFree() and not petalTaken(water_petal) and not raided(quance) and not at(party, guildhall) {
-    Assert raided(quance). }
+  Rule raid_let_by at guildhall when raidFought(party) and able(house_divers) and at(house_divers, guildhall) and tolerates(house_divers, party) and not warnedOff(house_divers, party) and not petalTaken(water_petal) says "The divers go past you to the mayor's chair, and away up the drowned street with something green in a glass jar." { }
+  Rule raid_won when raidFought(party) and able(house_divers) and at(house_divers, guildhall) and not warnedOff(house_divers, party) and (not able(party) or not at(party, guildhall) or tolerates(house_divers, party)) and not petalTaken(water_petal) {
+    Assert petalTaken(water_petal). Assert rectorHas(water_petal). Assert keeps(quance, water_petal). Increase rectorPetals(sennet_bay) by 1. Assert whelmRaided(admittance). Assert at(house_divers, offstage). }
+  Rule raid_unseen when day(clock) == 6 and hour(clock) >= 5 and rectorFree() and not petalTaken(water_petal) and not raided(quance) and not at(party, guildhall) { Assert raided(quance). }
   Rule raid_repulsed when raided(quance) and whelmWarned(admittance) and not raidFought(party) and not raidRepulsed(quance) { Assert raidRepulsed(quance). }
   Rule raid_takes when raided(quance) and not whelmWarned(admittance) and not raidFought(party) and not petalTaken(water_petal) {
     Assert petalTaken(water_petal). Assert rectorHas(water_petal). Assert keeps(quance, water_petal). Increase rectorPetals(sennet_bay) by 1. Assert whelmRaided(admittance). }

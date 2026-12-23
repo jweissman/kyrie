@@ -18,9 +18,11 @@ AGAIN:
 FACTOR (CONT'D). Everyone pays in the end. The thirsty sooner.
 ---
 PERSON rg_hands: Coss's boat hands, nowhere
-Role "two deck hands off the Ash coaster, paid by the cask". Ancestry human. Calling warrior. Level 2.
-Numbers 2. Temperament obedient. Uses go, assail. Plans 3 steps.
+Role "two deck hands off the Ash coaster, paid by the cask". Ancestry human. Calling commoner. Level 1.
+Numbers 2. Temperament territorial. Uses go, assail. Plans 3 steps.
 Arrives at waterfront when befell(ash_count_begun) and state(sky, hot_sky) and not rgFactorGone(party).
+COMES:
+*'He said now,' says the nearer hand, and they come for the gourd together.*
 ---
 SITUATION rg-casks at waterfront
 [if rg_factor is at waterfront] *Six casks stand chained at the head of the slipway, by the dry rain-stone. A line of women with jugs waits for them.*
@@ -29,8 +31,12 @@ SITUATION rg-casks at waterfront
 // said she will come down to see it poured, Palla is out on the slipway waiting for her, and he will not be seen to
 // stand in her way; a company on the Ash's board is let by.
 EVENT rg_seize when holding(party, full_kind) and at(party, waterfront) and at(rg_factor, waterfront) and not comesDown(party) and not befell(company_sworn_ash) and not rgSeized(party)
-*Coss gets off his cask. 'Water poured on a stone is water thrown away,' he says. 'The board buys it. Two coppers, since it is cold.' His hands come up the slipway either side of you.*
-(rgSeized) (Assert assails(rg_hands, party).)
+*Coss gets off his cask. 'Water poured on a stone is water thrown away,' he says. 'The board buys it. Two coppers, since it is cold.' His hands come up the slipway either side of you, and wait. The way back is clear, and the rain-stone is four steps in front.*
+(rgSeized) (Retract tolerates(rg_hands, party).) (Assert warned(rg_hands, party).) (Assert halts(rg_hands, party).) (Set patience(rg_hands) to watch(clock) + 2.)
+---
+// It is the water they were sent for: poured out, or carried off, there is nothing left to take.
+EVENT rg_hands_done when rgSeized(party) and able(rg_hands) and not tolerates(rg_hands, party) and not assails(rg_hands, party) and (not holding(party, full_kind) or comesDown(party))
+(Assert tolerates(rg_hands, party).) (Retract warned(rg_hands, party).)
 ---
 SITUATION rg-crowd-waits at waterfront
 [id rg_crowd_waits] [if you hold full_kind] [if comesDown] [unless oyelle is at waterfront] [if rg_factor is at waterfront] *Coss looks at the full gourd, then at the crowd on the slipway, then up at the hill. He sits back down on his cask.*
