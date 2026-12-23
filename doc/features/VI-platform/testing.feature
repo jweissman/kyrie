@@ -741,3 +741,12 @@ Feature: Testing instruments
       20 probes, each by the rows it waits on or the spec that proves it; a probe is ripe when its rows are done and it
       lacks nothing that no row names. What nothing measures is said not measured. A report, never a gate
     When: M22-beta r5, Instruments
+
+  @OR-10795 @P3 @direction
+  Scenario: A wall of lives being played
+    Wanted: Lives played without a person go on in many worlds and stations: any can be taken up as it stands,
+      and a page shows them side by side as they are at that moment. The long lives are played already, and kept
+      by no page | the owner, 29 November: "a row of squares with their screens projected at that moment"; found
+      in the transcripts and never filed (asks/2026-12-28-found-in-transcripts.md)
+    Status: open (28 Dec)
+    When: M23, Game

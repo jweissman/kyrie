@@ -185,3 +185,12 @@ Feature: Each calling with something of its own
       SRD-accurate where the reference has one | books-1224, read from the callings' pages (24 December)
     Status: open (24 Dec)
     When: M22-beta, World
+
+  @OR-10792 @P3 @direction
+  Scenario: A background has a chain of its own
+    Wanted: Each background or profession has a perk of its own, a chain of quests that brings two or three
+      more, and at its end an ability found nowhere else; and its trade is work without end. The profession's
+      small perks and acts are OR-6097's | the owner, 29 November; found in the transcripts and never filed
+      (asks/2026-12-28-found-in-transcripts.md)
+    Status: open (28 Dec)
+    When: M23, Game

@@ -64,3 +64,12 @@ Feature: Voices and dialogue
     Wanted: The voicing made general: a joke as a form with holes (a structure, a register, a butt), filled by Deem by the teller's culture and its regional rivals, its tone by the moment (and mood whiplash where the scene is grave); a library of puzzle forms beyond riddles (ciphers, weights, ferrying, locks of words, codes in a place's own things), each generated with its answer checked; both drawn in talk and in places. Acceptance: a census of distinct jokes and puzzles over the reference seeds, a floor that only rises, and none repeated in a first hour | the owner, 12 December (asks/2026-12-12-voice-and-generativity.md (archived: docs-decisions-2026-12-28))
     Status: open (12 Dec)
     When: M23, World
+
+  @OR-10793 @P3 @direction
+  Scenario: Every die a player throws goes by one door
+    Wanted: A roll of the player's is asked for in one place, which a client may listen at, for its sound, its
+      movement and its touch, and a rare gift may add to. The gift is filed with the spells; the one door is not
+      | the owner, 3 December: "any time a player rolled the die, it could go through a custom function"; found
+      in the transcripts and never filed (asks/2026-12-28-found-in-transcripts.md)
+    Status: open (28 Dec)
+    When: M23, Game

@@ -37,3 +37,12 @@ Feature: Land, workshops, houses, ships and other holdings got and kept
       December (asks/2026-12-21-archaeology.md, F01, C08).
     Status: open (15 Dec)
     When: after M22-beta
+
+  @OR-10791 @P3 @direction
+  Scenario: Coin put into a temple
+    Wanted: A person can invest in a temple or a shrine as in a house: coin given to a purpose, and what it does
+      seen there afterwards. Today an offering's coin only lies at the shrine (OR-2523) | the owner, 29
+      November, of Orym: "I wish I could invest in her temple"; found in the transcripts and never filed
+      (asks/2026-12-28-found-in-transcripts.md)
+    Status: open (28 Dec)
+    When: M23, Game

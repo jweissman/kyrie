@@ -117,3 +117,12 @@ Feature: Playing in the terminal
     Spec: test/features/interface/terminal-draws-the-question.pin.test.ts
     In: the page and the terminal draw one question
     Test: on the page after the four, the engine's headings over the same rows
+
+  @OR-10794 @P3 @direction
+  Scenario: The instruments drawn in letters
+    Wanted: The sky and the other wondrous instruments are drawn on the terminal in letters, from the same rows
+      the page draws. Today they are told there in words | the owner, 29 November: "even on terminal should have
+      ascii art". The Spectrum's are OR-9791; found in the transcripts and never filed
+      (asks/2026-12-28-found-in-transcripts.md)
+    Status: open (28 Dec)
+    When: M23, Game
