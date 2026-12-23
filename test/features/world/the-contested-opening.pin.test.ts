@@ -366,6 +366,8 @@ describe('the contested opening, the oubliette under the mill', () => {
     expect(j.holds('at', 'party', 'region__s1_oubliette_pit')).toBe(false);
     expect(j.latest).toMatch(/cut him down/);
     expect(j.campaign.readout.partyIds.length).toBe(1);
+    // Let out into a country where the mill is Morrow's still (OR-8532), with somewhere to go: never a softlock.
+    expect([holds(j), j.choices().some(c => /^(go|travel)\b/.test(c.command))]).toEqual([true, true]);
   }, 120000);
 });
 
