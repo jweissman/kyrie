@@ -13,6 +13,13 @@ export class Counted {
       : /[^aeiou]y$/.test(head!) ? `${head!.slice(0, -1)}ies` : `${head}s`;
     return [plural, ...of].join(' of ');
   }
+  // A name whose head word, before any preposition, is plural ("the rats under the corn-store", "the hounds", "the
+  // barrow-dead").
+  static several(name: string): boolean {
+    const head = name.toLowerCase().split(/\s+(?:under|in|of|at|from|by|on|beneath|behind|near)\s+/)[0]!
+      .split(/\s+/).at(-1)?.split('-').at(-1) ?? '';
+    return /[^su]s$/.test(head) || ['men', 'folk', 'people', 'mice', 'geese', 'children', 'dead'].includes(head);
+  }
   static readonly irregular: Record<string, string> = { thief: 'thieves', wolf: 'wolves', elf: 'elves',
     dwarf: 'dwarves', knife: 'knives', loaf: 'loaves', leaf: 'leaves', sheaf: 'sheaves', half: 'halves',
     wife: 'wives', life: 'lives', shelf: 'shelves', calf: 'calves', scarf: 'scarves', man: 'men', woman: 'women' };

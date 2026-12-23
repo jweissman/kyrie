@@ -1,5 +1,5 @@
 import { EventDelta } from '../record/event-delta';
-import { CreatureFacts } from './creature-facts';
+import { Counted } from '../counted';
 import { Interruption, type BrokenBy } from './interruption';
 import { Delta, ModuleWriter, type Change, type Operator } from 'kyr-lang';
 import type { CampaignEvent } from '../record/command-event';
@@ -78,7 +78,7 @@ export class Engagement {
   static told(host: TickHost, foe: string): string {
     const name = (host.world.module.entities.find(e => e.id === foe)?.name ?? foe).split(', ')[0]!;
     const many = (host.tickState.definition.actors.find(a => a.id === foe)?.members.length ?? 1) > 1
-      || CreatureFacts.plural(name);
+      || Counted.several(name);
     return `${name.charAt(0).toUpperCase()}${name.slice(1)} ${many ? 'come' : 'comes'} at you!`;
   }
   // The attack the company is drawn into: the standard attack, against the assailant, where they stand. A company

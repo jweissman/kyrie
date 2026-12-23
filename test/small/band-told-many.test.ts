@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
-import { CreatureFacts } from '../../src/campaign/creature-facts';
+import { Counted } from '../../src/counted';
 
 // A band a generated place is written with is told as many, however many it numbers (OR-692, cold plays 2 and 3:
 // "The rats come up into the working face stands its ground and watches you"). A band of one drawn for a company of
@@ -16,7 +16,7 @@ describe('a band a generated place is written with', () => {
     // A name its number chooses ("{wolves}": the wolf, or the wolves) and a body of many ("the king's household")
     // are told as they are named.
     const chosen = (n: string) => /^\{\w+\}/.test(n) || /\b(household|crew|pack|swarm|brood)$/.test(n);
-    expect(bands.filter(b => !chosen(b.name) && !CreatureFacts.plural(b.name)).map(b => `${b.at} "${b.name}"`)).toEqual([]);
+    expect(bands.filter(b => !chosen(b.name) && !Counted.several(b.name)).map(b => `${b.at} "${b.name}"`)).toEqual([]);
   });
   it('is given words of many where one is given a verb of one', () => {
     const words = new Map([...readFileSync('data/rules/inhabitants.kyr', 'utf8')
