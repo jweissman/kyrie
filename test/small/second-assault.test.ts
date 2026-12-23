@@ -97,11 +97,12 @@ describe('a command of several fights', () => {
     expect(said.indexOf('The fight is won: the barrow-king has fallen.')).toBeLessThan(thane);
     expect(last).toBeGreaterThan(thane);
     expect(feedback.result).toBe('The fight is won over the barrow-thane.');
-    // And what each gave, though it gave the same (OR-10309), in the story's entry as on the page.
-    expect(said.filter(l => l === 'Ama gains 165 experience.')).toHaveLength(2);
+    // And what each gave, though it gave the same (OR-10309), in the story's entry as on the page. What a thing gives
+    // is by its measured challenge, and a revenant is a lone warrior's match since her body is the SRD's (OR-1396).
+    expect(said.filter(l => l === 'Ama gains 330 experience.')).toHaveLength(2);
     const story = PlayTranscript.entry(event, feedback, { id: 1, said: 'Light', move: false, moved: false, place: 't__throne',
       placeName: 'the high chamber', elapsed: 0 });
-    expect(story.lines.filter(l => l === 'Ama gains 165 experience.')).toHaveLength(2);
+    expect(story.lines.filter(l => l === 'Ama gains 330 experience.')).toHaveLength(2);
   });
   // Who came at the company as it lit a candle is the act's last words and the world's own event too: the story's entry
   // told it twice, once in each (OR-10531).

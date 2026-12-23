@@ -7,8 +7,9 @@ import { Callings } from '../../src/ports/callings';
 // The loops among who beats whom (the owner, 28 December: "can we have longer, ideally 5-node graphs of rps-like
 // loops"; OR-10499): no calling's path is the best of all, since each of these five is beaten by another of them. The
 // instrument is scripts/balance/duels.ts; here only the links of the kept loop are fought, not the whole table. These
-// five since a hold is weighed by its chance and its length (OR-10500): over 200 fights each beats the next 60 times in
-// 100 or more.
+// five since a body is the SRD's and a thief strikes the blind as from hiding (OR-1396, OR-10606): over 200 fights each
+// beats the next 71, 64, 83, 62 and 55 times in 100. So a thief alone beats a mage who beats a cleric who beats a
+// warrior.
 const unbeaten = (level: number, loop: string[]) => {
   const by = new Map(Duels.contenders('paths', level, 'warrior').map(c => [c.id, c]));
   return loop.filter((a, i) => {
@@ -18,7 +19,7 @@ const unbeaten = (level: number, loop: string[]) => {
 };
 describe('a loop of five paths at the sixth level', () => {
   it('has each beat the next more often than not', () => {
-    expect(unbeaten(6, ['enchanter', 'oceanist', 'toughness', 'shadowmancer', 'strong_willed'])).toEqual([]);
+    expect(unbeaten(6, ['lightbringer', 'strong_willed', 'wildcaller', 'thief', 'conjurer'])).toEqual([]);
   });
 });
 // Over two hundred fights a pair, 70, 74 and 75 times in 100. The warrior is the tough one and not the brave since the

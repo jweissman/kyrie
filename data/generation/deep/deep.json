@@ -542,9 +542,9 @@
         },
         {
           "species": "spider/great/cave",
-          "count": 2,
-          "label": "the cave spiders",
-          "role": "spiders as big as a cat, nesting in the props",
+          "count": 1,
+          "label": "the cave spider",
+          "role": "a spider as big as a cat, nesting in the props",
           "temperament": "ambush"
         },
         {
