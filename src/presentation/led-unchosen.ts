@@ -19,8 +19,9 @@ import { CompanyRecall } from './company-recall';
 // destination); and never where it would leave the four with nothing to lead.
 // A row as the four hold it, or a candidate.
 interface Row { for?: string; command?: string; choice: string }
-// Before one command: the rows led in the four (or given way by this rule), and every row drawn.
-interface Drawn { here: string; shown: Set<string>; led: Set<string>; drawn: Set<string> }
+// Before one command: the rows led in the four (or given way by this rule), and every row drawn; owed: the
+// word a talk of the four's is owed, by its act, drawn as a row of its own ("Promise Maudlin that Edric's name …").
+interface Drawn { here: string; shown: Set<string>; led: Set<string>; drawn: Set<string>; owed: Set<string> }
 export class LedUnchosen {
   static readonly after = 6;
   static readonly reach = 400;
@@ -95,7 +96,9 @@ export class LedUnchosen {
     const log = campaign.history, by = this.logs.get(log) ?? this.logs.set(log, new Map()).get(log)!;
     const shown = new Set(four.map(a => this.key(a)));
     const led = [...shown, ...cands.filter(c => c.passed).map(c => this.key(c))];
-    by.set(log.length, { here, shown, led: new Set(led), drawn: new Set([...led, ...cands.map(c => this.key(c))]) });
+    const owed = new Set(cands.flatMap(c => shown.has(this.key(c)) ? c.leaves?.owed ?? [] : []));
+    by.set(log.length, { here, shown, owed, led: new Set(led),
+      drawn: new Set([...led, ...cands.map(c => this.key(c))]) });
   }
   // How many commands running it was led before, and not chosen: a command it was not drawn before at all (the company
   // elsewhere, a journey's later legs, a fight's blows) is passed over, so that a row passed over in the kitchen is
@@ -107,10 +110,11 @@ export class LedUnchosen {
     for (let i = log.length - 1; i >= Math.max(0, log.length - this.reach); i--) {
       // A journey's legs after its first are one decision (test/journey-receipt); and what was said in a talk was
       // chosen from the talk's own page, the place's four not on it (OR-10273: "To Myriil's store" passed over for
-      // the questions put to Dayereth).
-      if (JourneyLeg.is(log[i]!) || this.talked(log[i]!)) { continue; }
-      if (this.chosen(campaign, log[i]!, key)) { return n; }
+      // the questions put to Dayereth). But the first word to someone the four led with, and one owed them, was
+      // chosen from the four: in Quillet the church green was passed over for each of three people.
       const at = by.get(i);
+      if (JourneyLeg.is(log[i]!) || (this.talked(log[i]!) && !this.turned(log, i, at))) { continue; }
+      if (this.chosen(campaign, log[i]!, key)) { return n; }
       if (!at?.drawn.has(key)) { continue; }
       if (!at.led.has(key)) { return n; }
       n++;
@@ -119,6 +123,12 @@ export class LedUnchosen {
   }
   // A command chosen from a talk's page: a word put to someone (its speaker), or the leave taken of them.
   static talked(event: CampaignEvent): boolean { return !!event.speaker || event.action.startsWith('take_leave('); }
+  // The first word to someone the four led with, or one owed them; never what else is said to the same one.
+  private static turned(log: readonly CampaignEvent[], i: number, at: Drawn | undefined): boolean {
+    const who = log[i]!.speaker;
+    if (!who || !at?.shown.has(`talk_to(${who})`)) { return false; }
+    return log[i - 1]?.speaker !== who || at.owed.has(log[i]!.action.replace(/\(.*$/, ''));
+  }
   // Whether a command was this row's: the act itself, or a way taken to where it leads.
   private static chosen(campaign: Pick<CampaignView, 'changed'>, event: CampaignEvent, key: string): boolean {
     if (CompanyRecall.same(key, event.action)) { return true; }

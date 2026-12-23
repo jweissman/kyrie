@@ -186,9 +186,9 @@ export class TalkQuestion {
   // last plain row before it, never what pays (s0's gold-follower at Finnan's, rl1fix-1205: the bounty and his plain
   // question about the matter on the page, the blue question of who drew the map past it, his talk's row blue at the
   // place). A colour already on the page leaves the order as it was (the rats the notice sent the company to Holgar
-  // about, plain, before the first of his blue questions). Never news of whatever they have heard: the More… bears it.
+  // about, plain, before the first of his blue questions).
   private static hues(replies: Record<string, Leaf[]>, c: Choice | 'trade'): string[] {
-    return c === 'trade' || c.news ? [] : Emphasis.ranked((replies[c.id] ?? []).flatMap(l => l.witnesses.flatMap(w => w.aspects)), true);
+    return c === 'trade' ? [] : Emphasis.ranked((replies[c.id] ?? []).flatMap(l => l.witnesses.flatMap(w => w.aspects)), true);
   }
   private static spread<T>(order: readonly T[], room: number, hues: (c: T) => string[], kept: (c: T) => boolean): T[] {
     if (order.length <= room) { return [...order]; }

@@ -66,7 +66,11 @@ export class NewsFold {
       const label = own ? far.act.label : `Ask ${(names.get(who) ?? who).split(', ')[0]} for news`;
       if (far) { far.in.splice(far.in.indexOf(far.act), 1); }
       const kept = acts.filter(a => !asks.includes(a));
-      targets.set(who, [...kept, { ...pick, key: ChoiceIds.key(kept, label), label,
+      // Whatever they have heard promises nothing of its own, so it bears no colour: everyone in the first town has
+      // some each day (AdventureHearsay), and their rows had all been blue for a question on their second page.
+      const { teaches, ...told } = pick;
+      const taught = reason && teaches ? { teaches } : {};
+      targets.set(who, [...kept, { ...told, ...taught, key: ChoiceIds.key(kept, label), label,
         folds: this.commands(far ? [...asks, far.act] : asks), ...reason ? {} : { news: true },
         alone: own ? far.act.alone ?? label : label, about: 'They tell you what they have heard lately.' }]);
     }

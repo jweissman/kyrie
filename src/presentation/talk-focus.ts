@@ -82,10 +82,9 @@ export class TalkFocus {
     const sales = services.filter(c => !!c.does && /^(sell|appraise)(_|$)/.test(c.does));
     return { sales, rest: services.filter(c => !sales.includes(c)) };
   }
-  // Whether it bears a colour of the Atlas, by the ids of what does (itself, or a row it holds), and is put first for
-  // it: never news of whatever they have heard.
+  // Whether it bears a colour of the Atlas, by the ids of what does (itself, or a row it holds).
   static marked(coloured: ReadonlySet<string>, c: Choice): boolean {
-    return !c.news && (coloured.has(c.id) || !!c.children?.some(k => coloured.has(k.id)));
+    return coloured.has(c.id) || !!c.children?.some(k => coloured.has(k.id));
   }
   // Whether saying it pays the company (see Owed).
   static pays(c: Choice, paying?: string[]): boolean {

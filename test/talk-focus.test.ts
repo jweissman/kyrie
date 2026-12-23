@@ -118,11 +118,11 @@ describe('what is said, as attention holds it', () => {
     const f = TalkFocus.of([said('ask'), { ...said('stay'), does: 'hold_here' }, said('home')], { asked: [] });
     expect([...f.salient, ...f.more].map(c => c.id)).toEqual(['ask', 'home']);
   });
-  // Whatever someone has heard is asked for after all else there is to say to them, whatever colour it bears: the first
+  // Whatever someone has heard is asked for after all else there is to say to them: the first
   // town's news of the country round had put the old folk's hall on the talk's second page (OR-8125).
-  it('puts news of whatever they have heard last, though it bears a colour', () => {
+  it('puts news of whatever they have heard last', () => {
     const news = said('news', 'ask(inn,word1)', { news: true });
-    const f = TalkFocus.of([news, said('old folk'), said('matter'), said('home')], { asked: [], coloured: ['news'] });
+    const f = TalkFocus.of([news, said('old folk'), said('matter'), said('home')], { asked: [] });
     expect([f.salient, f.more].map(x => x.map(c => c.id))).toEqual([['old folk', 'matter', 'home'], ['news']]);
   });
   // What is refused stands after what can be taken.
