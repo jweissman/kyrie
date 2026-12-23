@@ -53,7 +53,9 @@ describe('talking to Owain on the green', () => {
     expect(asked[0]).toEqual({ kind: 'you', text: 'You ask Owain how many head came down.' });
     const speech = asked.find(l => l.kind === 'speech')!;
     expect(speech.text).toContain('Will they hang him?');
-    expect(opened.filter(l => l.kind === 'speech')).toHaveLength(1);
+    // What he says as they turn to him is his speech, as a talk opened by itself tells it (OR-10820); his answer is one.
+    expect(greeted.filter(l => l.kind === 'speech').map(l => l.text)).toEqual(['‘What do we do?’ he asks.']);
+    expect(asked.filter(l => l.kind === 'speech')).toHaveLength(1);
     for (const l of [...greeted, ...asked]) {
       expect(l.text).not.toMatch(/salter|notice is nailed|caulking|Gwil Pryce|Boats put in/);
     }

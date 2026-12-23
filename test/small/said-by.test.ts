@@ -30,6 +30,13 @@ describe('speech said by a declared speaker', () => {
       { kind: 'speech' as const, by: 'Nell', text: 'Come in.' }];
     expect(SpeechOwed.told(lines, { id: 'nell', name: 'Nell' }).lines).toEqual(lines);
   });
+  // While a question stands, its answers are the rows: nothing would offer asking them to go on (OR-10820).
+  it('says whole a question put, and the answer before it', () => {
+    const answer = { kind: 'speech' as const, by: 'Nell', text: '‘One. Two. Three. Four. Five.’' };
+    const asks = { kind: 'speech' as const, by: 'Nell', text: '‘And you?’', asks: true as const };
+    expect(SpeechOwed.told([answer, asks], { id: 'nell', name: 'Nell' })).toEqual({ lines: [answer, asks] });
+    expect(SpeechOwed.told([answer], { id: 'nell', name: 'Nell' }).owed?.turns).toEqual(['‘Four. Five.’']);
+  });
   it('keeps the speaker on the warning alone when another fact has identical words', () => {
     const book = ModuleParser.parse(`Module m "M" {
       Entity party: group "You".

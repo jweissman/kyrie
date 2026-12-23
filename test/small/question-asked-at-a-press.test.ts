@@ -5,6 +5,8 @@ import { QuestionAsked } from '../../src/frame/question-asked';
 import { FourWords } from '../../src/frame/four-words';
 import type { Frame } from '../../src/creation/protocol';
 import { Fold } from '../../src/presentation/fold';
+import { Narrator } from '../../src/presentation/narrator';
+import { ScreenModel } from '../../src/ui/screen-model';
 
 // A row of the four titled by a question asks it (OR-2324, P1): "Ask Owain how many head came down" had only opened
 // Owain's talk, which offered the same question again, gold, so that every led talk took two presses (a blind cold
@@ -46,6 +48,27 @@ const green = `
     On discuss { Assert willing(wenna, actor). }
   }
   Goal false.`;
+// Someone who looks the company over as it comes up, and has a question of her own for it.
+const porch = `
+  Place porch "the porch" is room at 0, 0 outdoors.
+  Company party "You" of 1 at porch.
+  Person nell "Nell" at porch { Role "your aunt". Ancestry human. Peaceable. Pronouns she. }
+  Relation looked(group).
+  Rule nell_looks when addressed(nell, party) and not looked(party) says "Nell looks at your boots." {
+    Assert looked(party).
+  }
+  Initially Assert kin(party, nell).
+  Topic nell_weather with nell "Ask Nell about the weather" when true { Says "'Rain by dark,' says Nell.". }
+  Topic nell_asks with nell "Nell asks what brings you up here" when addressed(nell, actor) once {
+    Says "'What brings you up here?' Nell asks.".
+  }
+  Topic nell_herbs with nell "Say you have come for herbs" answering nell_asks when true {
+    Says "'Then mind the holly,' says Nell.".
+  }
+  Topic nell_none with nell "Say you would rather not say" answering nell_asks when true {
+    Says "'As you like,' says Nell.".
+  }
+  Goal false.`;
 describe('a row of the four titled by a question', () => {
   it('asks it at one press: the talk opens on its answer, and does not offer it again', async () => {
     const t = await Tiny.start(kitchen, { horizon: [] });
@@ -80,5 +103,27 @@ describe('a row of the four titled by a question', () => {
     expect(Fold.mark(question.marks!.led[choice]!, true)).toEqual(Fold.mark(place.marks[row.id]!, true));
     await t.perform(row.command!);
     expect(t.session.transcript.steps.map(s => s.command)).toEqual(['talk_to(t__wenna)', 't__wenna_come']);
+  });
+  // The talk's opening is told with the answer it led to (OR-10820): someone with a question of their own puts it as
+  // they are greeted, and the talk had shown its answers ("Your answer") under a question no one had told. The
+  // company's word, their answer, then what they ask, by one telling in every client.
+  it('tells what the one spoken with asks, after answering what the company asked', async () => {
+    const t = await Tiny.start(porch, { horizon: [] }), place = asked(t).question.place!;
+    const row = place.rows.find(r => r.command === 'talk_to(t__nell)')!;
+    const done = await t.session.command({ key: row.command! }), telling = done.telling();
+    expect(t.session.transcript.steps.map(s => s.command)).toEqual(['talk_to(t__nell)', 't__nell_weather']);
+    const screen = ScreenModel.of(t.session.framed(done));
+    const leaf = Narrator.leaf(t.campaign, screen, telling.told('Ask Nell about the weather'));
+    const said = ['Nell looks at your boots.', '‘Rain by dark,’ says Nell.', '‘What brings you up here?’ Nell asks.'];
+    // The terminal and the runner tell the exchange; the page, the talk's lines with the company's own among them.
+    expect(leaf.exchange!.lines.map(l => l.text)).toEqual(said);
+    const talk = QuestionAsked.settle(t.session, { screen, leaf } as Frame).talk!;
+    expect(talk.lines.map(l => `${l.kind}: ${l.text}`)).toEqual([`event: ${said[0]}`,
+      'you: You ask Nell about the weather.', `speech: ${said[1]}`, `speech: ${said[2]}`]);
+    expect(talk.rows.filter(r => r.answer).map(r => r.label)).toEqual(['Say you have come for herbs',
+      'Say you would rather not say']);
+    // And the Story keeps it as it was told.
+    const kept = telling.entry({ id: 1, said: 'Ask Nell about the weather', move: false }).lines.join(' ');
+    expect(kept).toMatch(/boots\..*Rain by dark.*What brings you up here/);
   });
 });

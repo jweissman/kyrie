@@ -54,6 +54,9 @@ export interface CampaignEvent {
   // Of a journey's last leg as the journey returns it, never kept: what its legs before brought (see Travel.way);
   // kept: what a leg did to the company, never held for a look.
   way?: { text: string; kept?: true; consequences?: ActConsequence[] }[];
+  // Of a word said as its talk opened, at one press (FourAsks), as the session returns it, never kept: what the talk's
+  // opening told, a greeting, or the question the one spoken with put (OR-10820; see Spoken.greeted).
+  greeted?: Pick<CampaignEvent, 'voiced' | 'perceptions' | 'unsaid'>;
 }
 // What one of the world's people did meanwhile.
 export interface NpcDecision {

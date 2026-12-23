@@ -48,6 +48,9 @@ export interface ExchangeLine extends Typed {
   passageOfTime?: true;
   // Harm done, the line made from a damage event (Narration.made), so that hurt on the way in is told first.
   harm?: true;
+  // Of a word said as its talk opened: told before the company's word (their greeting; Spoken.greeted). And a question
+  // the one spoken with puts, its answers offered under it (RuleWords.askers).
+  before?: true; asks?: true;
 }
 // notes: in the narration's words, for the terminal; noted: the same by kind, for the page (AR-05).
 // aims: the aims it took up, by id with their words (the notes say them too, in the narration's words).
@@ -474,8 +477,9 @@ export class Narrator {
     const chapter = Undertakings.chapter(campaign, event.perceptions);
     // A question someone puts as they are greeted is told after the greeting, as they would say it (RuleWords.askers),
     // and what came to the purse with the world's words is a change, said whatever the room (OR-696).
+    // And what the talk's opening told, where this was said as it opened (Spoken.greeted).
     const [put, events] = RuleWords.parted(campaign.module, feedback.events,
-      { besides: chapter?.text, paid: feedback.paid });
+      { besides: chapter?.text, paid: feedback.paid }), { before = [], asks = [] } = feedback.greeted ?? {};
     // A thing changed is told by what came of it (the water going down) before how it is now (the well dry); a wait,
     // by how the place has become (night on the crest) before what broke it off (the Mower come up onto it).
     const changing = /^change_thing/.test(action?.schema ?? ''), waiting = /^wait/.test(action?.schema ?? '');
@@ -484,11 +488,11 @@ export class Narrator {
     // Grand Tour's "Sennet wakes to the winch-gang's horn" was told before the night's bed and supper: GTR-X05).
     const opened = chapter ? [{ text: chapter.text, kind: 'opening' as const }] : [], first = told.moved || waiting;
     const rolled = Spoken.rolled(event.speaker, fight, feedback), consequent = ToldConsequences.lines(campaign, event);
-    const lines: ExchangeLine[] = [
+    const lines: ExchangeLine[] = [...before,
       ...first ? opened : [], ...(feedback.way ?? []).map(({ kept, ...l }) => ({ ...l, kind: kept ? 'change' as const : 'event' as const })),
       ...waiting ? seen.filter(l => l.text !== feedback.result) : [], ...feat, ...changing ? events : [],
       ...rolled, ...done, ...first ? [] : opened, ...spoken.map(text => ({ text, kind: 'speech' as const, by: speaker! })),
-      ...changing || fight ? [] : events, ...voiced, ...put,
+      ...changing || fight ? [] : events, ...voiced, ...put, ...asks,
       ...feedback.immediate.filter(l => !rolled.some(r => r.text === l.text) && !consequent.some(c => c.folds.includes(l.item ?? ''))).map(l => ({ ...l, text: l.witnessed ?? l.text, kind: feedback.lapsed?.includes(l.text)
         ? 'event' as const : fight ? 'fight' as const : l.rolled ? 'roll' as const : 'event' as const })),
       ...outcome, ...consequent,
