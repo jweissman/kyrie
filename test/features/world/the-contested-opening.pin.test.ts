@@ -324,8 +324,8 @@ describe('the contested opening, the oubliette under the mill', () => {
 
 // A lost yard (OR-8531, OR-8532, the owner, 13 December): a thief who frees Aled and cuts the bell-rope, two of the
 // three down before Morrow, and the company yields; never one fall. Back in the pit, Aled roped in the
-// cellar again; noon heard from below and Aled hanged; a rider lets the company out on the road (Kell, bound on the
-// way out, never: OR-8902), and Wenna stays to cut her father down. Never the town walked into at once, and never
+// cellar again; noon heard from below and Aled hanged; Kell, loosed as the company is
+// thrown back past him, lets it out on the road (OR-8902, OR-10876), and Wenna stays to cut her father down. Never the town walked into at once, and never
 // Aled said hanged while he stands in the company.
 describe('the contested opening, the oubliette under the mill', () => {
   it('drops a company that loses the yard back in the pit, to hear the noon hanging and be let out', async () => {
@@ -340,8 +340,12 @@ describe('the contested opening, the oubliette under the mill', () => {
     // Two of the three down, the thief come up from the rats' bout with a little life among them (OR-8733).
     expect(j.latest).toMatch(/falls\.[\s\S]*falls\.[\s\S]*You are beaten, and yield/);
     expect([pit(j), j.holds('captured', 'oubliette__captain', 'party'), j.holds('travelsWith', 'oubliette__miller', 'party')]).toEqual([true, true, false]);
-    // Kell, taken and bound with his own belt on the way out, lets no one out: one of Morrow's riders does (OR-8902).
-    const out = 'Climb out past Morrow\'s rider';
+    // Searched, it has nothing left on it, and Kell, bound with his own belt on the way out, is loosed as it is thrown
+    // back past him: it is he who lets it out (OR-10876; a bound man walks no one out, OR-8902).
+    const has = () => j.campaign.readout.creatures.find(c => c.id === j.campaign.readout.partyIds[0])!.state.inventory!.length;
+    expect([has(), j.holds('captured', 'party', 'oubliette__kell')]).toEqual([0, false]);
+    expect(j.latest).toMatch(/cut his own belt off his wrists/);
+    const out = 'Climb out past Kell';
     // Sat in the straw, the company waits until something comes of it, told as what broke the wait off: noon, and
     // Aled dragged up to the wheel; again, the hanging and the grate opened. Never an hour gone by untold, nothing
     // changed (careful-reader-v3-5, P102, OR-10200), and never noon told again as new (OR-10201).
@@ -352,17 +356,13 @@ describe('the contested opening, the oubliette under the mill', () => {
     expect(j.latest).toMatch(/creaks once under a weight[\s\S]*The bolt scrapes back/);
     expect(j.latest).not.toMatch(/Noon!/);
     expect([grate(j, 'raised'), grate(j, 'rebolted')]).toEqual([true, false]);
-    // Kell, bound, comes down for no one: the rider who walks the company out does (OR-10203).
-    expect(j.latest).toMatch(/one of Morrow.s riders comes down the ladder/);
-    expect(j.latest).not.toMatch(/Kell climbs down/);
+    expect(j.latest).toMatch(/Kell climbs down/);
     expect(j.session.receipts.some(r => r.inert)).toBe(false);
     for (let n = 0; n < 8 && !j.offers(out); n++) { await j.play('Sit in the straw and wait'); }
     expect(j.campaign.world.test(ModuleWriter.call('dead', 'oubliette__miller'))).toBe(true);
-    expect(j.offers('Climb out past Kell')).toBe(false);
     await j.play(out);
     expect(j.holds('captured', 'oubliette__captain', 'party')).toBe(false);
-    expect(j.latest).toMatch(/rubbing his wrists/);
-    expect(j.holds('captured', 'party', 'oubliette__kell')).toBe(false);
+    expect([has() > 2, /You have your own things back/.test(j.latest)]).toEqual([true, true]);
     expect(j.holds('at', 'party', 'region__s1_oubliette_pit')).toBe(false);
     expect(j.latest).toMatch(/cut him down/);
     expect(j.campaign.readout.partyIds.length).toBe(1);
