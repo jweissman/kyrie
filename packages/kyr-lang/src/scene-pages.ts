@@ -182,7 +182,9 @@ export class ScenePages {
       // [id <name>] keeps an observation's stable id (a raise, OR-7875); else the page's, numbered among several.
       const id = h.id ?? `${at.page}${runs.length > 1 ? `_${i + 1}` : ''}`;
       at.origins[id] = { file: at.file, line: first.line };
-      this.emit(at, first.line, SceneValues.observe({ id, place: head.at!, when,
+      // What is only heard, and teaches, is the word of whoever says it: `as sound of wenna` (OR-10877).
+      const by = h.aspect === 'sound' && h.teaches ? this.firstSpeaker(run, at) : undefined;
+      this.emit(at, first.line, SceneValues.observe({ id, place: head.at!, when, ...by ? { about: by } : {},
         text: told.text, ...h.aspect ? { aspect: h.aspect } : {}, ...h.sense ? { sense: h.sense } : {},
         ...h.teaches ? { teaches: h.teaches } : {} }));
     }

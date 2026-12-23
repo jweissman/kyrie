@@ -376,7 +376,7 @@ export class Campaign implements WatchHost {
       { creatures: checkpoint.creatures.live, world: checkpoint.world, elapsed: checkpoint.current.elapsed },
       { creatures: this.creatures.live, world: this.world, elapsed: this.current.elapsed },
       { events: combat, success, part: this.record.ledger.next(!checkpoint.was) }) : undefined;
-    const seen = Perceptions.settle(this, { before, after, happenings });
+    const seen = Perceptions.settle(this, { before, after, happenings, first: !this.history.length });
     // What the rules did in answer to what was learned (CampaignTick.answer): someone sent home, a milestone (OR-8577).
     const answered = seen.answered ? this.resolutions(combat, false) : []; if (seen.answered) { this.updateOutcome(); }
     // The act's part, made whole once; the record is written by the command's result (see execute).

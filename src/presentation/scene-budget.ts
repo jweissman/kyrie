@@ -83,21 +83,22 @@ export class SceneBudget {
   // The narrator's telling, typed by what each observation is (never by its words), one observation at a time though
   // several run on as a paragraph: one that is a sign, a revelation, a reading or hearsay, or that teaches something
   // and is not the place's own standing look (a fixture, a feature, its weather or ambience: a town's history, which
-  // a deliberate look keeps), bears on what the company may come to know and is told whole; what was seen on coming
+  // a deliberate look keeps), or that a question rests on (asked: AskedAbout), bears on what the company may come to
+  // know and is told whole; what was seen on coming
   // here and is gone already is told as what changed; who and what is about is the place's life. arrival: the
   // sentences what came of coming here has told already, which the place's own telling gives way to (never below its
   // first sentence).
   static readonly bearing: ReadonlySet<string> = new Set(['sign', 'revelation', 'reading', 'hearsay']);
   static readonly standing: ReadonlySet<string> = new Set(['fixture', 'feature', 'weather', 'ambience']);
-  static bears(f: { teaches?: string; aspect?: string }): boolean {
-    return SceneBudget.bearing.has(f.aspect ?? '') || (!!f.teaches && !SceneBudget.standing.has(f.aspect ?? ''));
+  static bears(f: { teaches?: string; aspect?: string; asked?: true }): boolean {
+    return !!f.asked || SceneBudget.bearing.has(f.aspect ?? '') || (!!f.teaches && !SceneBudget.standing.has(f.aspect ?? ''));
   }
   // arrival: what came of coming here (what was said and done there, a line each), which is the moment's news and comes
   // before the place's further words: its first line always, the rest as the three allow; what it leaves is held
   // with the place's own (the camp at Millholm had told eight sentences: the place's three and then five of the
   // brother's greeting and the dog's).
   static readonly heldable: ReadonlySet<string> = new Set(['telling', 'event', 'speech']);
-  static typed(paragraphs: { parts: { text: string; teaches?: string; aspect?: string }[] }[], presence: string[],
+  static typed(paragraphs: { parts: { text: string; teaches?: string; aspect?: string; asked?: true }[] }[], presence: string[],
     gone: string[], arrival: { text: string; kind: string }[] = []): Budgeted {
     const lines: BudgetLine[] = [...paragraphs.flatMap((p, group) => p.parts.map((part, j): BudgetLine => ({
       text: part.text, group, kind: SceneBudget.bears(part) ? 'bearing' : group === 0 && j === 0 ? 'lead' : 'standing' }))),

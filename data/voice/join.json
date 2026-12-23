@@ -23,6 +23,8 @@
     { "id": "join.animal.1", "when": { "kind": "animal" }, "text": "{Actor} lets you take the end of {their} tether, and comes, complaining all the way." },
     { "id": "join.animal.2", "when": { "kind": "animal" }, "text": "{Actor} decides you are worth following, for now." },
     { "id": "join.stranger.1", "when": { "bond": "stranger" }, "speech": true, "text": "{Actor} thinks about it, then nods. 'For a while, then.'" },
-    { "id": "join.stranger.2", "when": { "bond": "stranger" }, "speech": true, "text": "'Why not,' [say|says] {actor}. 'It's not as if anything is keeping me here.'" }
+    { "id": "join.stranger.2", "when": { "bond": "stranger" }, "speech": true, "text": "'Why not,' [say|says] {actor}. 'It's not as if anything is keeping me here.'" },
+    { "id": "join.lame.1", "when": { "held": "lame", "kind": "person" }, "text": "You get a shoulder under {actor} and lift. {Actor} [come|comes] with you, leaning hard." },
+    { "id": "join.lame.2", "when": { "held": "lame", "kind": "person" }, "speech": true, "text": "{Actor} [get|gets] up against you, on one leg. ‘Slowly,’ [say|says] {actor}." }
   ]
 }
