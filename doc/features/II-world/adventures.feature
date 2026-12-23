@@ -1544,12 +1544,22 @@ Feature: Adventures and their endings
 
   @OR-9821 @P1 @requirement
   Scenario: An adventure's head compiled ahead, not lowered at each drawing
-    Wanted: AdventureHeads reads each adventure's files and lowers its scripts as the world is drawn: 35 s of a cold s0
-      drawing for the 59, and SceneModules' lowering cache (an unbounded Map, 27 million characters, 29 MB of the heap)
-      kept after. Acceptance: one compiled head module per adventure kept by its texts in the parse store, as compiled
-      modules are; the lowering cache bounded under Caches; the heads' cost to a warm start under a second | the
-      World/maturity helper, 24 December (heads-1224)
-    Status: open (24 Dec)
+    Spec: test/consequence-census.test.ts
+    In: the heads of a world's adventures
+    Test: are read and lowered once: found again by their texts, and given each world's seed
+    Status: closed (28 December, heads-1228). Each head's files are kept in the parse store by its adventure's texts, and
+      the heads' compiled draft beside them, one for them all and not one an adventure (HeadDrafts). With 59 heads a
+      warm s0 start takes 445 ms more, from 2,764 (scripts/performance/heads-start). The lowering cache is under Caches
+      (KeptLowerings). No world is drawn with heads yet: OR-10620 and the heap (OR-9541), adventure-heads.md
+    When: M22-beta, Instruments
+
+  @OR-10620 @P1 @requirement
+  Scenario: A decision that costs no more for the places of adventures the company has not come near
+    Wanted: With the 59 adventure heads in the world a decision on s0 takes 299 ms against 186 without them (28 December,
+      scripts/performance/heads-start, medians of four starts): the page's chart, its walks about the town and the ways
+      told of read places and ways far beyond the company. Acceptance: with the heads drawn, that decision within 10%
+      of the one without | the heads builder, 28 December (heads-1228, adventure-heads.md)
+    Status: open (28 Dec)
     When: M22-beta, Instruments
 
   @OR-9822 @P1 @requirement

@@ -21,7 +21,7 @@ export class ParseStore implements ParseStorage {
   // And what a module's own files are compiled by, kept beside their parses (see CompiledModules).
   static readonly sources = ['packages/kyr-lang/src', 'src/information', 'src/canon', 'data/catalog',
     'src/campaign/module-bundle.ts', 'src/campaign/module-shadow.ts', 'src/campaign/compiled-modules.ts',
-    'src/campaign/parse-store.ts'];
+    'src/campaign/parse-store.ts', 'src/world/adventure-heads.ts'];
   static open(root = process.cwd()): ParseStore | undefined {
     if (!Config.current.parseStore || !existsSync(join(root, 'packages/kyr-lang/src/Kyr.ohm'))) {
       return undefined;

@@ -1,6 +1,6 @@
 {
   "name": "kyr-lang",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Kyr, a language for worlds: its grammars, parser, compiler and the World it solves",
   "type": "module",
   "private": true,

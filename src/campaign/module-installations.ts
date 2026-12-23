@@ -112,7 +112,7 @@ export class ModuleInstallations {
   static entity(module: Module, id: string) { return this.keyed.entities.index(module.entities).get(id); }
   // An installation brings its own entities (an import must match its type; only rule or catalog entries may be
   // declared twice, identically) and may not reset imported or campaign-owned state.
-  private static admit(existing: Module['entities'], incoming: Module, draft: ModuleDraft) {
+  static admit(existing: Module['entities'], incoming: Module, draft: ModuleDraft) {
     const known = this.keyed.entities.index(existing), imports = new Set(draft.imports);
     for (const entity of incoming.entities) {
       const previous = known.get(entity.id);
@@ -126,6 +126,7 @@ export class ModuleInstallations {
         }
       }
     }
+    if (draft.heads) { return; }
     // What a module says of an imported entity by a name of its own (The Patient Star's breath and memories of the
     // company) resets nothing the campaign had.
     const relations = new Map(incoming.relations.map(r => [r.name, r]));
@@ -152,6 +153,7 @@ export class ModuleInstallations {
   // written into the one that declares it (CompanyChoices).
   static declared(draft: ModuleDraft, kinds: Module['catalog'], at: { party?: CreatureGenerationContext[];
     canonless: boolean }) {
+    if (draft.heads) { return; }
     const catalog = CreatureStore.catalogAmong(kinds, draft.instance.module.catalog);
     if (at.party && draft.instance.campaign!.actors.some(a => a.player)) {
       CompanyChoices.apply(draft, at.party, at.canonless, catalog);
@@ -247,9 +249,8 @@ export class ModuleInstallations {
     const incoming = draft.instance, addition = incoming.campaign!;
     ClockShift.apply(incoming.module, addition, draft.id, elapsed);
     const prior = base?.campaign;
-    if (!draft.part && prior?.installations?.some(m => m.id === draft.id)) {
-      throw new Error('Module already installed');
-    }
+    const records = draft.heads ?? [ModuleNamespace.record(draft, elapsed)], adding = new Set(records.map(m => m.id));
+    if (!draft.part && prior?.installations?.some(m => adding.has(m.id))) { throw new Error('Module already installed'); }
     this.admit(base?.module.entities ?? [], incoming.module, draft);
     const schemas = this.keyed.schemas.union(prior?.schemas ?? [], addition.schemas!);
     const company = new CompanyFirst(draft, prior?.creatures ?? []);
@@ -261,7 +262,7 @@ export class ModuleInstallations {
     const definition: CampaignDefinition = { schemas: module.actions, ...(conflicts.length ? { conflicts } : {}),
       ...(shadows.length ? { shadows } : {}), ...(prior?.names ? { names: prior.names } : {}),
       installations: draft.part ? this.joinedTo(prior?.installations ?? [], draft, elapsed)
-        : [...(prior?.installations ?? []), ModuleNamespace.record(draft, elapsed)],
+        : [...(prior?.installations ?? []), ...records],
       actors: this.extended(company.actors(company.among(this.completed(prior?.actors ?? [], addition.actors, draft),
         new Set(addition.actors.map(a => a.id)), a => a.id)), addition.extensions ?? []),
       creatures: company.creatures(company.among(this.completed(prior?.creatures ?? [], addition.creatures, draft),
@@ -287,7 +288,7 @@ export class ModuleInstallations {
       || !module.entities.some(e => e.id === 'clock' && e.type === 'clock')) {
       throw new Error('Campaign rules require shared gold and clock entities');
     }
-    const installed = VenturingSurveys.add(module, joining.apply(incoming.module.initial));
+    const installed = VenturingSurveys.add(module, joining.apply(incoming.module.initial, true));
     if (checked) { this.check(module, installed); }
     return new InstalledInstance(module, installed, definition,
       Math.max(0, ...definition.installations!.flatMap(m => m.deadline === undefined ? [] : [m.deadline])));

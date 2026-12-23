@@ -28,7 +28,7 @@ import { Histories } from './history/histories';
 import { WorldGrid } from './world-grid'; import { ReferenceSettlement } from './reference-settlement';
 import { StrategicAtlas } from './strategic-atlas'; import { ScenarioWord } from './scenario-word';
 import { Livelihoods } from './livelihoods'; import type { LazyUnit } from '../campaign/pending-placements';
-import { RegionWorks } from './region-works';
+import { RegionWorks } from './region-works'; import { AdventureHeads } from './adventure-heads';
 import { WorldDrawings } from './world-drawings';
 
 // A scenario a generated region may include: where it belongs, the places it needs, its modules and bindings, the
@@ -119,6 +119,8 @@ export class WorldAssembler {
     const lazy: LazyUnit[] = [];
     this.spread(placements, { library: [...library, ...heralds, ...standing], base, region, contacts, context, files,
       root, modules, family, lazy });
+    // Every province's head, its key places and faces there from the start, where heads are drawn (AdventureHeads).
+    for (const head of await AdventureHeads.drawn(base, region, files)) { modules.push(head); }
     // Where the life begins: its origin, a stock opening chosen ahead of it, and what comes with them (WorldStart).
     const told = await WorldStart.begun(base, origin, options.opening, { seed, region, placements, party, contacts,
       root, files, modules: life });

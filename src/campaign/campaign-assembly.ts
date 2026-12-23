@@ -1,3 +1,4 @@
+import { HeadDrafts } from './head-drafts';
 import type { BundleSource } from './bundle-source';
 import { Campaign } from './campaign';
 import { CanonInstall } from './canon-install';
@@ -56,6 +57,11 @@ export class CampaignAssembly {
       if (held.has(request.id) || (kept && i < made)) { continue; }
       if (key && i === made && !kept) { this.checked(campaign!); countries!.keep(key, campaign!); }
       await step?.(i, modules.length);
+      // The heads of its adventures, at the first of them, at once (HeadDrafts).
+      if (campaign && request.head) {
+        if (!modules[i - 1]?.head) { await campaign.install(HeadDrafts.request(modules), source, false, false); }
+        continue;
+      }
       if (campaign) {
         await Costs.timed('company', () => campaign!.install({ ...request, ...party ? { chosen: party } : {} }, source,
           false, i === last));

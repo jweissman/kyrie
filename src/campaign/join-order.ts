@@ -1,4 +1,4 @@
-import { WorldSlots, type Module, type Placing, type World } from 'kyr-lang';
+import { WorldSlots, type Module, type Placing, World } from 'kyr-lang';
 import type { Campaign } from './campaign';
 import type { CampaignDefinition } from './definition';
 import { CreatureStore } from '../creature-store';
@@ -47,8 +47,19 @@ export class JoinOrder {
   }
   // Kept as the world is assembled, for a module held back: where it would have been installed.
   slot(id: string, rank: number, at: Joined) {
-    this.slots.set(id, { module: at.module, definition: at.definition, world: at.world,
+    this.slots.set(id, { module: this.stood(at.module), definition: at.definition, world: World.named(at.world),
       creatures: JoinOrder.ids(at.store), rank });
+  }
+  // A module's lists as they stood, lists of their own, and nothing else of it: held as itself, everything worked out
+  // of the module and of each of its lists (kept by them, weakly) was held for as long as the slot was. Two held back
+  // one after the other stand at one module: a world being assembled only adds to its lists, so it is the same where
+  // none has grown.
+  private stood(m: Module): Module {
+    const lists = Object.keys(JoinOrder.module), was = [...this.slots.values()].at(-1)?.module;
+    if (was && was.catalog === m.catalog
+      && lists.every(l => JoinOrder.read(was, l).length === JoinOrder.read(m, l).length)) { return was; }
+    return { ...Object.fromEntries(lists.map(l => [l, [...JoinOrder.read(m, l)]])),
+      ...m.catalog ? { catalog: m.catalog } : {} } as unknown as Module;
   }
   // Kept with a game, while it holds a slot (see KeptJoins): by what each list and each name of the world holds still.
   kept(now: Joined): KeptJoinOrder | undefined {

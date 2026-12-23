@@ -11,7 +11,63 @@ this branch** (seven small changes in src/campaign, below). A head for every one
 its own files, installs at the start and takes the census's `absent` from 59 to 0 on s0. Its whole joins it later and
 leaves the same world as the whole installed alone, for all 59. **The heads are not yet drawn into the world**: at
 today's footprint they would add 3 s to a warm start and about 47 MB to the heap the world keeps. Two maturity rows
-shrink that first (OR-9820, OR-9821). The wiring is three lines (below).
+shrink that first (OR-9820, OR-9821). The wiring is three lines (below). (28 December: a start is now cheap enough,
+and a decision and the heap are what stop it: the next section.)
+
+## 28 December · Heads made once and joined at once (OR-9821)
+
+**The heads are cheap to start with now, and are still not wired.** They add 0.45 s to a warm start, against 2.8 s
+before on this tree. Two costs stop the wiring: 12 MB of heap, and 113 ms more for a decision, which is 60% more.
+
+`scripts/machine/heavy.sh bun scripts/performance/heads-start.ts --runs 4` starts a human warrior on s0 with the heads
+and without them, turn about, a process each. The numbers are medians of four. The heap is read after a full
+collection. "Before" is the same script on this branch's base, with section 4's wiring. Its decision was read apart,
+in two runs of each: the same act, the median of nine copies of the game.
+
+| s0, warm | before: without → with | more | now: without → with | more |
+|---|---:|---:|---:|---:|
+| start, ms | 5,371 → 8,134 | 2,764 | 3,476 → 3,921 | **445** |
+| · drawing the world | 2,020 → 2,776 | 756 | 1,293 → 1,424 | 130 |
+| · loading modules | 1,204 → 2,067 | 863 | 771 → 830 | 59 |
+| · preparing the join | 248 → 579 | 332 | 158 → 189 | 31 |
+| · populating | 112 → 272 | 160 | 68 → 105 | 38 |
+| heap, MB | 144.8 → 187.6 | 42.8 | 140.6 → 152.2 | 11.7 |
+| heap with the caches let go, MB | 139.3 → 181.8 | 42.5 | 135.1 → 147.3 | **12.2** |
+| entities | 7,961 → 13,498 | 5,537 | the same | |
+| a decision, ms | 193–218 → 380–400 | some 185 | 186 → 299 | **113** |
+
+The machine was busier for the "before" runs, so compare each column's "more" and not the two starts. Cold (`--cold`,
+an empty parse store, one run of each), a start takes 7.4 s without the heads and 24.9 s with them: 14.7 s more in the
+drawing, which lowers the 59 adventures' scripts, and 4.4 s more in loading. That is paid once for each edition of the
+engine and its data. The cold heap is 158 MB without and 211 MB with, most of it the lowerings.
+
+**What changed:**
+
+- **Each head's files are kept** in the parse store by the content of the adventure's own texts, its mends and the
+  language's edition (`AdventureHeads.kept`). A later drawing reads the 59 adventures' 1,365 files and lowers none.
+  About 26 of the 43 MB had been those lowered scripts, held by the process.
+- **The heads are one installation's work** (`HeadDrafts`, `BundleRequest.heads`). They are loaded once, joined into one
+  draft without the shared rules' declarations, and kept by their texts and the engine's content. Each is still an
+  installation by its own record. The draft is the same for s0, s4 and s7 but for the seeds, which are put in as it is
+  taken. The row had asked for one compiled module for each adventure. One for them all saves 59 joins as well.
+- **A start holds its facts once.** A campaign now begins in the world its modules were joined into, a copy shares the
+  list of its facts, a module's first facts are the world's own calls, and a slot (`JoinOrder`) holds lists and not
+  whole modules. This is some 4 to 6 MB less for every start, with heads or without (OR-9665).
+- **Two readers no longer go through the whole world for each room or way.** `Ways.shut` matched every observation
+  against each way that was shut, and `Itineraries.entrance` went through every way for each room of a site in a town.
+
+**What stops the wiring:**
+
+1. **A decision** (OR-10620). The page reads places and ways far beyond the company. In a profile of the added time,
+   the larger parts were the region's chart (the ways of the country's roads, and the walk up from each place to what
+   holds it), the walks about the town, and the ways into each place told of.
+2. **The heap.** 12 MB is more than OR-9665 allows. It is the heads' own facts, entities and lists in the world.
+3. **The page.** Nothing gives `HeadDrafts.content` in the browser, so each start there would make the draft again. When
+   heads are wired, each root gives it: `StartSnapshotFiles.hash` on disk, `KYRIE_CONTENT` in the page.
+
+The wiring is in `WorldAssembler.built`, behind `AdventureHeads.drawing`, which is off and which only the measuring
+script and test/consequence-census turn on. Turning it on changes every generated world. No kept trace has been
+moved or listed.
 
 ## R5 experiment · the carter's conversation
 

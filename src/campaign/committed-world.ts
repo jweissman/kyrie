@@ -1,4 +1,6 @@
 import { World, type Module, type WorldState, ModuleWriter } from 'kyr-lang';
+import type { CampaignInstance } from './definition';
+import { InstalledInstance } from './installed-instance';
 import { ModuleInstallations } from './module-installations';
 
 // A campaign's world as last committed, kept as itself. It is written into the campaign's state as its facts only when
@@ -11,6 +13,14 @@ export class CommittedWorld {
   private viewed?: { state: WorldState; module: Module; world: World };
   private stale = false;
   constructor(private declared?: Module) {}
+  // A campaign's first facts: the world its modules were joined into, begun in as it is and not in a copy of its every
+  // fact (OR-9821); or, of an instance that is only a list of facts, those.
+  begin(instance: CampaignInstance): WorldState {
+    if (!(instance instanceof InstalledInstance)) { return instance.world; }
+    const world = instance.live.view as WorldState;
+    this.share({ world }, instance.live);
+    return world;
+  }
   get module(): Module { return this.declared!; }
   // A world with someone or something in it that came as itself (World.introduce) brings the module that declares them,
   // checked before it is the campaign's; an installation's is checked as it is joined (ModuleInstallations), and one

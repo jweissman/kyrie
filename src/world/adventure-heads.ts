@@ -1,4 +1,5 @@
-import { DeclarationParses, DeclaredLines, ModuleSource, SceneModules } from 'kyr-lang';
+import { DeclarationParses, DeclaredLines, type Module, ModuleSource, ParseCache, SceneModules, TextHash }
+  from 'kyr-lang';
 import type { BundleSource } from '../campaign/bundle-source';
 import type { BundleManifest, BundleRequest } from '../campaign/module-bundle';
 import { OverlayBundleSource } from '../campaign/overlay-bundle-source';
@@ -110,14 +111,39 @@ export class AdventureHeads {
       chart: undefined });
     return { bundle: `${dir}head/module.json`, files, read: lines };
   }
-  // Under the fitting (scripts/adventure-heads.ts), a world drawn without them, to fit each against: an instrument's
-  // switch, as Frontier.oneByOne is, that no life is begun with.
-  static fitting = false;
+  // The head's files as they were derived before, kept where the process keeps its parses by the content of what they
+  // are derived from (the adventure's own texts, its mends, and what lowers its scripts), so that a world drawn reads
+  // the adventures and lowers none (OR-9821: 35 s of a cold drawing, and the lowerings held after). Its lines (read)
+  // are the fitting's alone, and are not kept.
+  private static async kept(base: BundleSource, country: Country): Promise<{ bundle: string;
+    files: Record<string, string> }> {
+    const store = ParseCache.store;
+    if (!store) { return this.files(base, country); }
+    const path = base.resolve(`data/adventures/${country.bundle}`), manifest = await base.read(path);
+    const own = [(JSON.parse(manifest) as BundleManifest).source].flat().map(s => base.resolve(s, path));
+    const shared = [SceneModules.phrasesPath, SceneModules.namesPath].map(p => base.resolve(p));
+    const texts = await Promise.all([...own, ...shared].map(p => base.read(p)));
+    const from = [country.marker, JSON.stringify(this.fitted[country.id]), manifest, ...texts];
+    const key = `\u0006head:${store.edition ?? ''}:${TextHash.of(from.join('\u0001'))}`;
+    // Kept under each file's name alone, wherever the adventure lies (KeptFiles: every checkout reads the one kept).
+    const dir = `${path.replace(/[^/]*$/, '')}head/`;
+    let files = store.get(key) as unknown as Record<string, string> | undefined;
+    if (!files) {
+      const made = await this.files(base, country);
+      files = Object.fromEntries(Object.entries(made.files).map(([f, text]) => [f.slice(dir.length), text]));
+      store.set(key, files as unknown as Module);
+    }
+    return { bundle: `${dir}module.json`,
+      files: Object.fromEntries(Object.entries(files).map(([f, text]) => [`${dir}${f}`, text])) };
+  }
+  // Whether a world is drawn with them: off, for what they cost a start's heap and each decision
+  // (doc/architecture/mission-22/beta/adventure-heads.md); on where that is measured (scripts/performance/heads-start).
+  static drawing = false;
   // The heads of a country's provinces, its files written among the world's (files): their requests, in its order.
   static async drawn(base: BundleSource, region: Region, files: Record<string, string>): Promise<BundleRequest[]> {
-    if (this.fitting) { return []; }
+    if (!this.drawing) { return []; }
     return Promise.all((region.provinces ?? []).map(async p => {
-      const country = Provinces.country(p.country), head = await this.files(base, country);
+      const country = Provinces.country(p.country), head = await this.kept(base, country);
       Object.assign(files, head.files);
       return this.request(country, head.bundle);
     }));
