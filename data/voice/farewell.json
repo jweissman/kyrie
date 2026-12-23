@@ -19,7 +19,7 @@
     { "id": "farewell.creditor", "when": { "bond": "creditor" }, "speech": true, "text": "‘Market day,’ [say|says] {actor}, to your back." },
     { "id": "farewell.neighbour", "when": { "bond": "neighbour" }, "speech": true, "text": "‘Don’t be a stranger,’ [say|says] {actor}, ‘now you’re back.’" },
     { "id": "farewell.asking.1", "when": { "asking": "yes" }, "speech": true, "text": "‘Keep it to yourself, then,’ [say|says] {actor}." },
-    { "id": "farewell.asking.2", "when": { "asking": "yes" }, "speech": true, "text": "‘Another time, then,’ [say|says] {actor}, and [let|lets] you go." },
+    { "id": "farewell.asking.2", "when": { "asking": "yes" }, "speech": true, "text": "‘Another time,’ [say|says] {actor}." },
     { "id": "farewell.asking.3", "when": { "asking": "yes", "manner": ["grim", "acerbic", "proud"] }, "speech": true, "text": "‘That’s an answer too,’ [say|says] {actor}." }
   ]
 }
