@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, it, mock, spyOn } from 'bun:test';
 import { EngineHost } from '../web/engine/engine-host';
 import type { Request } from '../src/creation/protocol';
-import { StockOpenings } from '../src/world/stock-openings';
 import { ReaderOpening } from '../web/reader/reader-opening';
 import type { ReaderApp, AppState } from '../web/reader/reader-app';
 import { Shell } from '../web/reader/shell';
@@ -10,9 +9,9 @@ import { Typography } from '../src/presentation/typography';
 
 // OR-8021 (the owner's play, 8 December: "I briefly got a flash of forest; but then everything flickered to black"):
 // from Set out now to the first scene, headless, the page drawing only what the engine says the life is in. A life of
-// the reference country begins in the oubliette under the mill (StockOpenings.chosen), in the dark; the country had
-// told the page its origin's opening while the world was made (Setting.origins), so that the page raised the
-// country's forest behind words the life is never told ("Inside your shirt is the map you won off a drover"), then
+// the reference country began in the oubliette under the mill, in the dark (asked for by name here: ?stock); the
+// country had told the page its origin's opening while the world was made (Setting.origins), so that the page raised
+// the country's forest behind words the life is never told ("Inside your shirt is the map you won off a drover"), then
 // cut to the oubliette's dark. Each state the page is set to is read as the shell paints it (Shell.plate) and as the
 // setting-out page tells it (LoadingPage.opening): no painting but the first scene's own (none, in the dark), and no
 // opening told before it. The page object is the reader's own opening (ReaderOpening), the engine in process. The
@@ -21,7 +20,7 @@ import { Typography } from '../src/presentation/typography';
 class Page {
   state = { phase: 'title', options: {}, campaign: '', seed: '', party: [], editing: -1, view: 'here', cursor: 0,
     open: [], member: '', stage: '', error: '' } as unknown as AppState;
-  readonly props = { query: new URLSearchParams('opening') };
+  readonly props = { query: new URLSearchParams('opening&stock=oubliette') };
   readonly host = new EngineHost(() => undefined);
   readonly engine = { request: this.request.bind(this) };
   readonly opening = new ReaderOpening(this as unknown as ReaderApp);
@@ -48,7 +47,6 @@ describe('the way from Set out now to the first scene', () => {
     async () => {
       spyOn(Shell, 'had').mockResolvedValue(undefined);
       const page = new Page(), seed = 'wacikuri';
-      expect(StockOpenings.chosen(seed)).toBe('oubliette');
       page.opening.anew(seed);
       page.opening.beginAs('set-out-now');
       await page.until('play');

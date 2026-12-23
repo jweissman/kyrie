@@ -242,6 +242,11 @@ export class ReaderOpening {
     if (asked && s.setting?.origins?.some(o => o.id === asked)) { return asked; }
     return s.creation?.origin ?? s.origin;
   }
+  // What a life is told as it sets out: its origin's opening, or, where a perk of its own begins it elsewhere, that
+  // one's (OR-10895: the oubliette's dark, for the condemned).
+  static told(setting: Setting | undefined, origin?: string, perk?: string) {
+    return (setting?.begun?.[perk ?? ''] ?? setting?.origins)?.find(o => o.id === origin)?.opening;
+  }
   // In a generated region a company may set out as one, and find the rest on the road.
   readonly alone = () => { this.preset(this.app.state.party.slice(0, 1)); };
   readonly begin = () => { void this.setOut(); };
@@ -314,7 +319,7 @@ export class ReaderOpening {
   // that the opening's words stood on the dark and its painting came up under them afterwards (OR-1123).
   private async rising(now: { setting?: Setting; origin?: string; seed: string } = this.app.state) {
     const origin = now === this.app.state ? this.origin() : now.origin;
-    const told = now.setting?.origins?.find(o => o.id === origin)?.opening;
+    const told = ReaderOpening.told(now.setting, origin, this.app.state.party[0]?.perk);
     // Over the dark where the life begins in it (a stock opening's own lines, OR-8078): no painting raised.
     if (!told || told.dark || !this.apart()) { return; }
     const plate = Scenery.country(now.setting?.terrain, now.seed);

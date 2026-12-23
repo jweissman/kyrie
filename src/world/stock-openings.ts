@@ -4,12 +4,12 @@ import type { BundleRequest } from '../campaign/module-bundle';
 import type { Company, Region } from './region-writer';
 import { KyrTemplates } from './kyr-template';
 import { StrategicAtlas } from './strategic-atlas';
-import { FreshSeeds } from './fresh-seeds';
 import { RegionUndertown } from './region-undertown';
 import { RegionKey } from './region-key';
 import { StoryPeople } from './story-people';
 import type { Placement } from './world-assembler';
 import type { OriginOpening } from './origin-opening';
+import library from '../../data/openings/library.json';
 
 // A stock opening (BRIEF §3.1; the owner, 23 November: two rooms, one person, one ration, one fight, a small hazard,
 // then the open world): a short situation a new life begins in, ahead of where its origin begins, chosen at creation
@@ -64,28 +64,18 @@ type Start = NonNullable<Company['start']>;
 
 export class StockOpenings {
   static readonly library = 'data/openings/library.json';
-  // What a new life is begun in: the opening asked for by name; none, asked "none"; else, the opening its country
-  // keeps for every new life there (the strategic atlas's, by the world's first country: Iscoed's adit). Creation
-  // asks this for a new life (EngineStarts); a world drawn again for a kept play takes what it was drawn for, and one
-  // that never chose an opening has none.
+  // What a new life is begun in: the opening asked for by name; none, asked "none"; else, the one a perk of its own
+  // begins it in (perk; the library's perks), or the one its country keeps for every new life there (the strategic
+  // atlas's, by the world's first country: Iscoed's adit); else none, and the life begins where its origin does, on the
+  // way into its town. Creation asks this for a new life (EngineStarts); a world drawn again for a kept play takes what
+  // it was drawn for, and one that never chose an opening has none.
+  // Every new life of the reference game had been drawn into the oubliette from 6 to 28 December (DR-092, DR-295); the
+  // owner, 28 December: "Get rid of oubliette opening (ideally: it stays but is gated by perks)" (DR-376, OR-10895).
   static readonly none = 'none';
-  static chosen(seed: string, asked?: string): string | undefined {
+  static readonly perks: Readonly<Record<string, string>> = library.perks;
+  static chosen(seed: string, asked?: string, perk?: string): string | undefined {
     if (asked) { return asked === this.none ? undefined : asked; }
-    return StrategicAtlas.at(seed, 0, 0)?.opening ?? this.drawn(seed);
-  }
-  // The contested openings a new life in the reference game is drawn among, keyed by the seed alone. None is no
-  // longer a draw (the owner, 6 December: "these debt openings have got to go. It needs to be all the constrained
-  // situation"): every new life there begins constrained, and its origin's errand waits for the town. The oubliette
-  // alone again (the owner, 19 December, after playing a drawn one: "I'm not sure about the other openings, the one I
-  // got was very unclear and chaotic and it felt like I eventually just walked out? Let's keep to one until we're sure
-  // we understand what beats are needed and then can work out the variances"): the hole, the undercroft, the ravine
-  // and the adit keep their knots in the library, begun by name (chosen's asked, the page's ?stock=), never drawn.
-  static readonly drawable: readonly (string | undefined)[] = ['oubliette'];
-  static drawn(seed: string): string | undefined {
-    if (!FreshSeeds.referenced(seed)) { return undefined; }
-    let h = 0;
-    for (const c of `opening:${seed}`) { h = (h * 31 + c.charCodeAt(0)) >>> 0; }
-    return this.drawable[h % this.drawable.length];
+    return this.perks[perk ?? ''] ?? StrategicAtlas.at(seed, 0, 0)?.opening;
   }
   // The opening's own first lines as its source says them (manifest.told), under its title, over the dark: none where
   // it names none, or a line it names is not in its source.

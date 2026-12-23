@@ -35,6 +35,7 @@ import { CardLines } from '../../src/creation/card-lines';
 import { ReferenceCatalog } from './reference-catalog';
 import { ReferenceSettlement } from '../../src/world/reference-settlement';
 import { CreationArcana } from './creation-arcana';
+import { StockOpenings } from '../../src/world/stock-openings';
 import { ParsePack } from './parse-pack';
 
 // The catalog as the site's build computed it (SiteBuild.engine), where it was built with one: what there is to choose
@@ -74,7 +75,8 @@ export class Creation {
       perks: CreationPerks.offered.map(([id, family]) => ({ id, name: Traits.of(id)?.name ?? id,
         line: Traits.of(id)?.description ?? '', family, buys: Creation.buys(Traits.of(id)),
         gives: Creation.gives(Traits.of(id)),
-        ...Creation.difficult((Traits.of(id) as { difficult?: string } | undefined)?.difficult) })),
+        ...Creation.difficult((Traits.of(id) as { difficult?: string } | undefined)?.difficult),
+        ...StockOpenings.perks[id] ? { begins: StockOpenings.perks[id] } : {} })),
       cards: CreationArcana.cards(),
       // The standings a life may begin in (Standings), as the setting offers them.
       standings: Standings.all.map(x => ({ id: x.id, name: x.name, line: x.line, say: x.say,

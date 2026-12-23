@@ -29,12 +29,9 @@ describe('the hole, opened in the reference country', () => {
     expect(b.beats.chain?.said).toBe('wayfinding');
     expect(b.beats.chain!.acts).toBeLessThanOrEqual(12);
   }, 120000);
-  it('is begun by name, never drawn: every new life draws the oubliette alone', () => {
-    // The oubliette alone is drawn for a new life (the owner, 19 December: "Let's keep to one until we're sure we
-    // understand what beats are needed"); asked by name, the hole is begun anywhere, its knot kept.
-    expect([...StockOpenings.drawable]).toEqual(['oubliette']);
-    expect(StockOpenings.chosen('s0')).toBe('oubliette');
-    expect(StockOpenings.chosen('subotegi')).toBe('oubliette');
+  it('is begun by name, never drawn', () => {
+    // No opening is drawn for a new life (DR-376); asked by name, the hole is begun anywhere, its knot kept.
+    expect(StockOpenings.chosen('subotegi')).toBeUndefined();
     expect(StockOpenings.chosen('s0', 'hole')).toBe('hole');
     expect(PlayTool.parse(['--world', 's0', '--opening', 'hole']).opening).toBe('hole');
   });

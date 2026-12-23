@@ -43,6 +43,8 @@ export interface Setting {
   origins?: { id: string; title: string; choice: string; background?: string; gear?: string[]; otherwise?: string[];
     kinds?: string[];
     fits?: { callings?: string[]; standings?: string[] }; opening?: { title: string; beats: string[]; dark?: true } }[];
+  // The same, as a life that takes a perk with an opening of its own is told them, by the perk (Origins.told).
+  begun?: Record<string, Setting['origins']>;
   // In a generated country, the given names a protagonist of each people may have as they present (she, he, they), in
   // the order they are offered: of the people's own names, none a name someone of the country already has (see
   // ProtagonistNames).
@@ -149,8 +151,9 @@ export interface Catalog {
   // The perks a life may begin with, one of each of the Atlas's five families (see CreationPerks), each as the
   // reference says it.
   // buys: what it buys in play, in the rule's own terms (Creation.buys).
+  // begins: the opening a life that takes it begins in, in place of its origin's (StockOpenings.perks).
   perks: { id: string; name: string; line: string; family: string; buys?: string; gives?: string;
-    difficult?: string }[];
+    difficult?: string; begins?: string }[];
   // The black cards a life may begin with (the arcana), each by its name, what it is in a line, its gift, its battle
   // technique, its price and its perk in plain words (Charm.told), and its face, a cell of the cards' sheet.
   // A card of the Major Arcana besides (arcanum): its numeral, its face (a painting of the corpus and the card's crop

@@ -162,7 +162,7 @@ Feature: Openings
   Scenario: The hole begun by name, never drawn: every new life draws the oubliette alone (OR-7913)
     Spec: test/features/world/the-hole-opening.pin.test.ts
     In: the hole, opened in the reference country
-    Test: is begun by name, never drawn: every new life draws the oubliette alone
+    Test: is begun by name, never drawn
 
   Scenario: The hole begun by name, talked out of by its own words (OR-7913)
     Spec: test/features/world/the-hole-opening.pin.test.ts
@@ -325,11 +325,29 @@ Feature: Openings
       budget); the verb count stays as the prose's signal of acts that could be one
     When: M22-beta, Game
 
+  @OR-10895
+  Scenario: A new life begins on the way into its town, never on the debt, and never dealt the oubliette (OR-10895; OR-7910 before)
+    Spec: test/small/condemned.test.ts
+    In: how a new life of the reference game begins
+    Test: is on the way into its town, whatever its calling and its name, never on the debt
+
   @OR-7910
-  Scenario: Every new life in the reference game begins constrained, never on the debt or no opening (OR-7910)
-    Spec: test/features/world/the-contested-opening.pin.test.ts
-    In: the contested opening, the oubliette under the mill
-    Test: is drawn among the openings for a new life in the reference game, never for a kept or named world
+  Scenario: The oubliette is for a life that takes the perk that means it, told its first dark as it sets out (OR-10895)
+    Spec: test/small/condemned.test.ts
+    In: the condemned
+    Test: is chosen, never dealt, and begins and is told in the oubliette
+
+  @OR-10898
+  Scenario: A wager taken in the first town goes in, comes home by the gold with the proof, and is paid (OR-10898)
+    Spec: test/the-wager.test.ts
+    In: the wager, followed by the page
+    Test: goes down for the bell, is led home with it, and is paid at the counter
+
+  @OR-10897
+  Scenario: Someone never met, whom the aim's words place, is led to where they place them (OR-10897)
+    Spec: test/the-wager.test.ts
+    In: the wager, followed by the page
+    Test: goes down for the bell, is led home with it, and is paid at the counter
 
   @OR-7911
   Scenario: The light orchestrated: three matches against the draught, and Wenna's whisper when all fail (OR-7911)
@@ -369,7 +387,7 @@ Feature: Openings
       that lives begin in more than one constrained situation | the owner, 6 December (open-1210)
     Spec: test/features/world/the-hole-opening.pin.test.ts
     In: the hole, opened in the reference country
-    Test: is begun by name, never drawn: every new life draws the oubliette alone
+    Test: is begun by name, never drawn
     Status: closed (19 Dec, open-1219): the hole (the morning of the army), its knot brought to the oubliette's
       standard (OR-8733), drawn beside it for every new life in the reference game (StockOpenings.drawable: the hole, the
       oubliette; s0 keeps the oubliette). Why the company is held is a fact said at the hurdle: a dead horse on it, and
@@ -488,10 +506,10 @@ Feature: Openings
     In: the contested opening, the oubliette under the mill
     Test: changes the yard by the bell-rope: cut, the captain stands alone
 
-  Scenario: is drawn among the openings for a new life in the reference game, never for a kept or named world
+  Scenario: is begun by the perk that means it, and by no other new life
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
-    Test: is drawn among the openings for a new life in the reference game, never for a kept or named world
+    Test: is begun by the perk that means it, and by no other new life
 
   @OR-8022 @P1 @requirement
   Scenario: holds its premise as facts, the threat said in the dark before any press (OR-8022)
@@ -1030,15 +1048,15 @@ Feature: Openings
     In: a hundred starts, drawn
     Test: begins in the reference game every time, in every terrain a first town is written for
 
-  Scenario: The terrains and openings a hundred starts begin in, held by a ratchet that only rises (OR-8735)
+  Scenario: The terrains a hundred starts begin in, held by a ratchet that only rises (OR-8735)
     Spec: test/small/start-census.test.ts
     In: a hundred starts, drawn
-    Test: holds the terrains and openings begun in, never fewer
+    Test: holds the terrains begun in, never fewer
 
   Scenario: A start of each terrain: a town's basics, an unusual site, a dungeon in the hex, situations (OR-8735)
     Spec: test/start-census.test.ts
     In: a start of each terrain, begun
-    Test: has a town with its basics and an unusual site, a dungeon in the hex, an opening and situations
+    Test: has a town with its basics and an unusual site, a dungeon in the hex, a reason for coming and situations
 
   Scenario: says why the company is held, and leads first to the talk: Hob talked off the horse goes home
     Spec: test/features/world/the-hole.pin.test.ts
@@ -1065,10 +1083,10 @@ Feature: Openings
     In: the hole's knot
     Test: lost to in the yard: Hob takes the drummer back over the ridge
 
-  Scenario: is begun by name, never drawn: every new life draws the oubliette alone
+  Scenario: is begun by name, never drawn
     Spec: test/features/world/the-hole-opening.pin.test.ts
     In: the hole, opened in the reference country
-    Test: is begun by name, never drawn: every new life draws the oubliette alone
+    Test: is begun by name, never drawn
 
   Scenario: begins a life in it, asked by name, and is talked out of by its own words
     Spec: test/features/world/the-hole-opening.pin.test.ts

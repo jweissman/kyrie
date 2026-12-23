@@ -1,4 +1,3 @@
-import type { OriginOpening } from '../../src/world/origin-opening';
 import type { PlaySession } from '../../src/session/play-session';
 import { StartSnapshots, type SnapshotStore } from '../../src/session/start-snapshots';
 import type { Setting } from '../../src/creation/protocol';
@@ -29,15 +28,6 @@ export class EngineAhead {
   }
   // The seeds made ahead, for the title to name one of.
   static async seeds(): Promise<string[]> { return Object.keys((await this.index())?.seeds ?? {}); }
-  // The opening's first lines are the same for every life in this country. An explicitly
-  // different opening or a site of another edition must read its own source.
-  static async opening(seed: string, id: string, store = this.store): Promise<OriginOpening | undefined> {
-    const entry = (await this.index(store))?.seeds?.[seed]?.opening;
-    const told = entry?.told;
-    return entry?.id === id && told?.dark === true && typeof told.title === 'string'
-      && Array.isArray(told.beats) && told.beats.length && told.beats.every(b => typeof b === 'string' && b)
-      ? told : undefined;
-  }
   // The country creation reads for a seed made ahead; none for another.
   static async setting(seed: string, terrain?: string): Promise<Setting | undefined> {
     const store = this.store, ahead = (await this.index())?.seeds[seed];

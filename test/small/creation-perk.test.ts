@@ -27,7 +27,8 @@ describe('a perk chosen at creation', () => {
     const steps = flow.steps(), perk = steps.at(-1)!;
     expect([steps.at(-2)!.id, perk.id]).toEqual(['name', 'perk']);
     expect(perk.cards.map(c => c.id).sort()).toEqual(CreationPerks.offered.map(([id]) => id).sort());
-    expect(Creation.catalog().perks.map(p => p.family).sort()).toEqual(['blue', 'gold', 'green', 'red', 'violet']);
+    expect([...new Set(Creation.catalog().perks.map(p => p.family))].sort())
+      .toEqual(['blue', 'gold', 'green', 'red', 'violet']);
     for (const c of perk.cards) { expect(Traits.of(c.id)?.category).toBe('perk'); }
   });
   // The owner, 28 December: "Still no perks page during creation" (DR-383). The reference game asks it as every

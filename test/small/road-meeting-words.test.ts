@@ -27,7 +27,7 @@ const meetings = (): Meeting[] => template.split(/^--- road /m).slice(1).map(sec
 describe('the meetings on the road in, before the choice', () => {
   it('are each told whole, naming whom the company meets', () => {
     const all = meetings();
-    expect(all.map(m => m.who).sort()).toEqual(['carter', 'pedlar', 'poacher']);
+    expect(all.map(m => m.who).sort()).toEqual(['carter', 'gatherer', 'pedlar', 'poacher', 'woodcutter']);
     for (const m of all) {
       expect([m.who, /…|\.\.\./.test(m.text)]).toEqual([m.who, false]);
       expect(m.text.toLowerCase()).toContain(m.name.replace(/^the /, ''));
