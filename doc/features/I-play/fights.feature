@@ -836,22 +836,43 @@ Feature: Fights that cost
     Spec: test/small/duel-loops.test.ts
     In: a loop of five paths at the sixth level
     Test: has each beat the next more often than not
-    Status: closed (28 Dec): a loop of five at the sixth level, by a calling and its path: an enchanter beats a cleric
-      of the ocean, who beats a tough warrior, who beats a cleric of darkness, who beats a strong-willed warrior, who
-      beats the enchanter, the weakest link at 60 in a hundred over 200 duels a pair (scripts/balance/duels.ts
-      --of=paths); the loop kept first, through a brave warrior, went with the tactics that held on with a hold
-      seldom worth it (OR-10500). By calling alone there is still a ladder, warrior first: a warrior's charge could
+    Status: closed (28 Dec): a loop of five at the sixth level, by a calling and its path: a cleric of light beats a
+      strong-willed warrior, who beats a cleric of the wild, who beats a thief, who beats a conjurer, who beats the
+      cleric of light, the weakest link at 55 in a hundred over 200 duels a pair (scripts/balance/duels.ts
+      --of=paths); the loops kept before went with the tactics that held on with a hold seldom worth it (OR-10500) and
+      with Orsino's modifiers (OR-1396: a strong-willed warrior beats an enchanter 13 times in 100 now). By calling alone there is still a ladder, warrior first: a warrior's charge could
       not miss and Second Wind came back every three turns, both mended; a thief never used what it knew. The rest is
       OR-10520
     When: M22-beta, Game
 
   @OR-10606 @P2 @requirement
   Scenario: A thief can beat somebody's better alone
-    Wanted: Among ten strong paths the thief wins 16 duels in 100 at the third level and 12 at the fifth, the monk's
-      discipline 22 and 18, and neither beats one of the seven of a warrior or a cleric; among all thirty-three
-      the thief wins 40. No loop of advantage passes through either, and the owner's own example (cleric over thief over
-      fighter) is far off | the lead, 28 December (scripts/balance/duels.ts --of=paths, 80 duels a pair)
-    Status: open (28 Dec)
+    Wanted: Among ten strong paths the thief wins 16 duels in 100 at the third level and 12 at the fifth, and beats none
+      of the seven of a warrior or a cleric; among all thirty-three the thief wins 40. No loop of advantage passes
+      through the thief | the lead, 28 December (scripts/balance/duels.ts --of=paths, 80 duels a pair)
+    Spec: test/small/duel-loops.test.ts
+    In: a loop of five paths at the sixth level
+    Test: has each beat the next more often than not
+    Status: closed (28 Dec, body-1228): the thief is one of the kept loop of five: beats a conjurer, who beats a cleric of
+      light, who beats a strong-willed warrior. The mend is the SRD's sneak attack (the scenario below). Over all the paths
+      the thief wins 48 at the third level and at the fifth (40 and 35), and against the three warriors 31 and 33 (5 and
+      4); a warrior or a cleric still beats a thief. The monk's half is OR-10670
+    When: M22-beta, Game
+
+  Scenario: A thief's Backstab lands on the blind and the helpless, as from hiding (OR-10606)
+    Spec: test/small/backstab-openings.test.ts
+    In: a thief's Backstab
+    Test: is had at a foe the thief has blinded, turn after turn while it lasts, and not at one who sees it coming
+
+  @OR-10670 @P2 @requirement
+  Scenario: A monk can beat somebody's better alone
+    Wanted: A loop of advantage passes through the monk's discipline, or it beats a path of a warrior or a cleric. Of all
+      the paths it wins 40 duels in 100 at the third level and 39 at the fifth (47 and 46 before a body was the SRD's:
+      its mean modifiers fall by half a point in each of the three scores it fights by), and its nearest loop is broken
+      at 53 in 100 over 200 duels (discipline over conjurer over lightbringer) | body-1228, 28 December (split from
+      OR-10606; scripts/balance/duels.ts --of=paths)
+    Status: open (28 Dec): the SRD's monk adds Wisdom to armour class, stuns with a fist and strikes for more as it rises:
+      what ours lacks of these is the place to look
     When: M22-beta, Game
 
   @OR-10520 @P2 @requirement
