@@ -104,7 +104,8 @@ Module gaunt "A Winter in Carth" {
   Relation barsOut(group). Relation hernRefusedWindow(group).
   Discovery hal_plan "Hal Metcalfe means to be under the gaol window at eleven on Fastens' Eve with a ladder and a file, to get Hern out.".
   Discovery prudence_informs "Prudence Garth has been offered the informer's fee, six shillings, the price of her mother's three years of unpaid pains, to tell the gaol's serjeants when Hal Metcalfe comes for Hern; she will tell them at eight on Fastens' Eve.".
-  Initially Assert informs(prudence).
+  // (The serjeants' staves, on Fastens' Eve: over at the first fall, and whoever fell gets up.)
+  Initially Assert informs(prudence). Initially Assert yields(serjeants).
   Topic hal_plan_topic with hal "Ask Hal Metcalfe what he means to do" when true once {
     Says "'Get him out.' Hal is delighted to be asked. 'Fastens' Eve, eleven, everyone drunk and masked and the serjeants at the Fat Lamb. I've a ladder at the printer's, and a file, and Pru's to keep watch at the lane end.' He beams. 'Pru's one of us. She's at every sermon. She cried when he said nobody's sorry.' He leans in. 'I've not told anyone but Pru.'".
     On discuss { Assert knows(actor, hal_plan). }
