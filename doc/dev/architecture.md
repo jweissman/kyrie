@@ -302,7 +302,9 @@ The **told contract** is a spec harness, not engine code: `test/support/told-con
 `test/small/told-contract.test.ts`. It holds that every consequence marked `told` is told by a line made from what
 covers it (never matched by words), that no one is drawn who is elsewhere or dead, and that a row's promise (a
 bout, a forecast, a thing taken) matches what its act did. `scripts/continuity-census.ts` runs the same check over
-walks.
+walks. Three contracts beside it hold what a turn leaves: whoever goes with the company goes on with it, or is said
+not to (`company-contract.ts`); a company taken has nothing left on it, or a line says what it was left
+(`capture-contract.ts`); and each turn of a fight is told, the company's own act first (`turn-contract.ts`).
 
 ## 4. The projection
 
