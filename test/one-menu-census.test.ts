@@ -41,7 +41,7 @@ describe('every resting page of the census walks', () => {
       const turns = w.lines ? ContinuityCensus.lines(w.lines) : Array.from({ length: w.steps ?? 0 }, () => '');
       const pages: Counted[] = [], paged: { of: number; top: number }[] = [];
       let across = 0;
-      const left: (string[] | undefined)[] = [];
+      const left: ReturnType<typeof MarkedLeft.page>[] = [];
       for (const [turn, line] of turns.entries()) {
         if (w.lines) { await AsMeant.ask(r, line); } else if (!await honest.step()) { break; }
         if (!w.lines) { r.said(); }
@@ -115,9 +115,12 @@ describe('marked acts left out of a full four', () => {
     // Held over the walks played by their lines: test/marked-left had read the gold-follower's walk off a runner
     // never asked, its leaf none, so that walk had never counted. Read now, it is printed and not yet held (OR-9564).
     const held = ContinuityCensus.walks.filter(w => w.lines).map(w => marked.get(w.name)!);
-    const breaches = held.reduce((n, r) => n + r.breaches, 0);
-    console.log('marked left out of a full four', JSON.stringify({ breaches, walks: Object.fromEntries(marked) }));
+    const breaches = held.reduce((n, r) => n + r.breaches, 0), plain = held.reduce((n, r) => n + r.plain, 0);
+    console.log('marked left out of a full four', JSON.stringify({ breaches, plain, walks: Object.fromEntries(marked) }));
     expect(breaches).toBeLessThanOrEqual(kept['marked-left.breaches'].value);
+    // As the page is seen, an act led for what it is plain beside them: 21 on 28 December, when it stopped bearing an
+    // exploration nothing drew (OR-10742); its falling is OR-10746's.
+    expect(plain).toBeLessThanOrEqual(kept['marked-left.plain'].value);
   });
 });
 // And the town's ways themselves (OR-8098, ways follow topology): see TownCensus. The heart's ways within the town
