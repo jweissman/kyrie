@@ -116,6 +116,11 @@ Feature: Dungeons and sites
     In: a level emptied until first light
     Test: is said where a bed is let, and the bed leads, plain, among four rows at most
 
+  Scenario: leaves half of its rooms or more open, whichever one is shut
+    Spec: test/small/deep-second-way.test.ts
+    In: the second level of a deep site
+    Test: leaves half of its rooms or more open, whichever one is shut
+
   Scenario: leaves the aim's own step its gold where the one it goes on by lets the bed
     Spec: test/small/empty-below.test.ts
     In: a level emptied until first light

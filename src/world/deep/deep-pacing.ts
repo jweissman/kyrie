@@ -166,14 +166,15 @@ export class DeepPacing {
     if (at > 0) { groups.unshift(...groups.splice(at, 1)); }
   }
   // The rooms of a level in the order they are reached from where it is entered (the first room a connector from
-  // above arrives in, or the first of its spine), each with the way it is first reached by.
+  // above arrives in, or the first of its spine), each with the way it is first reached by: by its own ways, never the
+  // longer way round (DeepLayouts.round), by which no room is first come to in its run.
   static order(layout: DeepLayout, level: DeepLevel): { room: DeepRoom; way?: DeepLink }[] {
     const ids = new Set(level.rooms.map(r => r.id));
     const arrival = layout.links.find(l => l.between && ids.has(l.b) && !ids.has(l.a))?.b ?? level.rooms[0]!.id;
     const seen = new Map<string, DeepLink | undefined>([[arrival, undefined]]);
     for (const queue = [arrival]; queue.length;) {
       const here = queue.shift()!;
-      for (const l of layout.links.filter(x => !x.between && (x.a === here || x.b === here))) {
+      for (const l of layout.links.filter(x => !x.between && !x.round && (x.a === here || x.b === here))) {
         const there = l.a === here ? l.b : l.a;
         if (!seen.has(there)) { seen.set(there, l); queue.push(there); }
       }

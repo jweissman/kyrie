@@ -101,8 +101,15 @@ describe('World › Gold past the snare', () => {
       f = await host.handle(MenuModel.request(c)) as Frame;
     }
     expect(f.screen.place.name).toBe('the foot of the stair');
-    const gold = GoldFollower.rows(f).filter(x => x.tone === 'gold').map(x => x.row.command ?? '');
-    expect(gold).toEqual([expect.stringMatching(/^look_closely\(region__s1_ud_choir_choir_hall_snare/)]);
+    // Re-pinned 28 December (OR-10610): a passage round behind the choir now leaves the stair's foot, with no snare on
+    // it, and the gold takes that first. Walked and come back from, the choir's wall is the way left: the look leads.
+    const gold = () => GoldFollower.rows(f).filter(x => x.tone === 'gold').map(x => x.row.command ?? '');
+    const round = 'region__s1_ud_choir_stair_foot__s1_ud_choir_tuning';
+    expect(gold()).toEqual([`go(${round},region__s1_ud_choir_tuning)`]);
+    for (const to of ['region__s1_ud_choir_tuning', 'region__s1_ud_choir_stair_foot']) {
+      f = await host.handle(MenuModel.request(`go(${round},${to})`)) as Frame;
+    }
+    expect(gold()).toEqual([expect.stringMatching(/^look_closely\(region__s1_ud_choir_choir_hall_snare/)]);
   }, 120000);
 });
 

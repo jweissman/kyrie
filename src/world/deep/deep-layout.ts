@@ -12,6 +12,8 @@ export interface DeepRoom {
 export interface DeepLink {
   id: string; a: string; b: string; kind: string; name: string; minutes: number;
   oneWay?: boolean; needs?: string[]; mechanism?: string; between?: boolean;
+  // The longer way round a level's first room (DeepLayouts.round): not one of those the level is paced or crossed by.
+  round?: boolean;
 }
 export interface DeepLevel { id: string; index: number; name: string; flooded: boolean; rooms: DeepRoom[] }
 export interface DeepLayout { site: string; levels: DeepLevel[]; links: DeepLink[] }
@@ -25,7 +27,8 @@ export class DeepLayouts {
     const draw = new Draw(`${key}:layout`), links: DeepLink[] = [];
     const levels = purpose.levels.map((spec, index) => this.level({ purpose, spec, index, site }, draw, links));
     for (const c of purpose.connectors) { this.connect({ levels, links, c, site }); }
-    return { site, levels, links };
+    const rounds = levels.flatMap((level, n) => this.round(level, purpose.levels[n]!, key));
+    return { site, levels, links: [...links, ...rounds] };
   }
   private static level(at: { purpose: DeepPurpose; spec: DeepLevelSpec; index: number; site: string }, draw: Draw,
     links: DeepLink[]): DeepLevel {
@@ -57,6 +60,16 @@ export class DeepLayouts {
       links.push({ id: `${a.id}__${b.id}`, a: a.id, b: b.id, kind: loop.kind, name: draw.pick(loop.names), minutes: 6 });
     }
     return { id: `${site}_${spec.id}`, index, name: draw.pick(spec.names), flooded: !!spec.flooded, rooms };
+  }
+  // A second way on (OR-10610): every further room of the second level had lain behind one room, and a company that
+  // would not fight whoever held it had only the first level left to it (three wolves in the choir on s9). By the
+  // longer way it goes round them, at half an hour in the dark, in which what wanders there may come on it. Drawn by a
+  // key of its own, and left out of the order the level is paced in (DeepPacing.order), so that all else is as it was.
+  private static round(level: DeepLevel, { round }: DeepLevelSpec, key: string): DeepLink[] {
+    const a = level.rooms.find(r => r.role === round?.from), b = level.rooms.find(r => r.role === round?.to);
+    if (!round || !a || !b) { return []; }
+    return [{ id: `${a.id}__${b.id}`, a: a.id, b: b.id, kind: round.kind, minutes: round.minutes, round: true,
+      name: new Draw(`${key}:round:${level.index}`).pick(round.names) }];
   }
   // "?forge" is there one time in two.
   private static drawn(token: string, draw: Draw): string | undefined {
