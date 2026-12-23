@@ -3,6 +3,7 @@ import { Narrator } from '../presentation/narrator';
 import type { ActionFeedback } from '../presentation/action-feedback';
 import type { CampaignEvent } from '../campaign/campaign';
 import type { Entry } from '../creation/protocol';
+import { FightBegun } from '../presentation/fight-begun';
 import { Voice } from '../narrative/voice';
 
 export interface Said {
@@ -21,8 +22,8 @@ export class PlayTranscript {
     const fight = event.combat.some(e => e.type === 'end');
     const plain = c.move && c.moved && event.result === 'success' && !event.prelude;
     // Fallen on: what was seen and said as it happened comes before how the fight went.
-    const ambush = event.prelude ? [...(event.prelude.perceptions ?? []).filter(p => p.kind === 'event').map(p => p.text),
-      event.prelude.response ?? ''] : [];
+    const ambush = FightBegun.once(event.prelude ? [...(event.prelude.perceptions ?? []).filter(p => p.kind === 'event')
+      .map(p => p.text), event.prelude.response ?? ''] : []);
     // What the voice tables told of it (a greeting, someone joining) is the story's as it was the page's.
     const voiced = (event.voiced ?? []).filter(v => !Voice.apart(v.kind)).map(v => v.text);
     // How a fight ended is told after its blows, as the fight's page told it: the Story had "The fight is won." before

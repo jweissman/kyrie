@@ -17,14 +17,18 @@ export class FightBegun {
     const seen = [...last ? this.rolls(campaign, last) : [],
       ...(last?.perceptions ?? []).filter(p => p.kind === 'event').map(p => p.text),
       ...(last?.response ? [last.response] : [])];
-    // A line said within another is said once, in the other: a band drawn out came "at you without a sound" as the
-    // world's event, and again as the last words of the draw-out's result under it (OR-2965: cold rounds D1 and D2).
-    if (seen.length) { return [...new Set(seen)].filter((l, _, all) => !all.some(o => o !== l && o.includes(l))); }
+    if (seen.length) { return this.once(seen); }
     // A fight the company began by its own Attack opens on that ("You fall on the footpads."), where it had opened on
     // a line of hit points (OR-749: the footpads at the fen of Addermoss, the ossuary's adders).
     const fell = doing && /^(?:Attack|Fight) (.+)$/.exec(doing)?.[1];
     if (fell) { return [`You fall on ${fell.replace(/^(?:a|an) /, 'the ')}.`]; }
     return doing && !/^(Attack|Fight)\b/.test(doing) ? [`You ${doing.charAt(0).toLowerCase()}${doing.slice(1)}.`] : [];
+  }
+  // A line said within another is said once, in the other: a band drawn out came "at you without a sound" as the
+  // world's event, and again as the last words of the draw-out's result under it (OR-2965: cold rounds D1 and D2); and
+  // so in the story's entry of it (OR-10531).
+  static once(seen: readonly string[]): string[] {
+    return [...new Set(seen)].filter((l, _, all) => !all.some(o => o !== l && o.includes(l)));
   }
   // The checks an act made before any fight of its own, each as its roll is told (CombatPresenter's check).
   static rolls(campaign: CampaignView, event: CampaignEvent): string[] {

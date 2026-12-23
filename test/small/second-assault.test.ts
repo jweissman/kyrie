@@ -103,6 +103,15 @@ describe('a command of several fights', () => {
       placeName: 'the high chamber', elapsed: 0 });
     expect(story.lines.filter(l => l === 'Ama gains 165 experience.')).toHaveLength(2);
   });
+  // Who came at the company as it lit a candle is the act's last words and the world's own event too: the story's entry
+  // told it twice, once in each (OR-10531).
+  it('tells in the story who came at the company once', async () => {
+    const { event, feedback } = await lit();
+    const story = PlayTranscript.entry(event, feedback, { id: 1, said: 'Light', move: false, moved: false, place: 't__throne',
+      placeName: 'the high chamber', elapsed: 0 });
+    expect(story.lines.join(' ').match(/The barrow-king comes at you\./g)).toHaveLength(1);
+    expect(story.lines.join(' ').match(/The barrow-thane comes at you\./g)).toHaveLength(1);
+  });
   // On the fight's own page, both fights' ends, each with its own gain (OR-10309: "The fight is won over the slump" and
   // "Tam, Wenna Hale, Tam and Wenna Hale each gain 165 experience", the blasting charge's end told nowhere).
   it('ends each on the last fight\'s page, a company\'s gain in each said once', () => {
