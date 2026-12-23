@@ -2,7 +2,7 @@ import { TerminalPlace } from './terminal-place';
 import { TerminalLens } from './terminal-lens'; import { Config } from '../ports/config';
 import { RailMarks } from '../frame/rail-marks';
 import { TerminalInput, type Asking, type Picking } from './terminal-input';
-import { TerminalFight } from './terminal-fight';
+import { TerminalFight } from './terminal-fight'; import { FightStopped } from '../ui/fight-stopped';
 import { TerminalBooks } from './terminal-books';
 import { TerminalWidth } from './terminal-width';
 import { TerminalSlots } from './terminal-slots';
@@ -446,7 +446,7 @@ export class Terminal {
       const done = turn.commanded = await session.command({ key: choice.id }, async battle => {
         const press = pressed.next(battle, pressing, BandNames.of(session.campaign));
         if (press.command) { return press.command; }
-        if (press.halted) { console.log(`${press.halted} Choose again.`); pressing = false; }
+        if (press.halted) { console.log(`${FightStopped.why(pressed, battle)} Choose again.`); pressing = false; }
         const called = BandNames.of(session.campaign);
         TerminalFight.told(battle, { told, rounds, called });
         const command = await Terminal.command(battle.state, battle.legalCommands(), input, () => {

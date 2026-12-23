@@ -824,6 +824,10 @@ Feature: Fights that cost
     In: a value the engine made, read as the value, never back from its words
     Test: hears a hard fight as likely won only where the same fight met would be said so (OR-10431)
 
+  Scenario: The fight's turn says to fall back only where the fight's standing is hard or worse (OR-3302)
+    Spec: test/features/conflict/fights-turn.pin.test.ts
+    Test: says the company could fall back only where the fight's standing is hard or worse
+
   Scenario: The game's own fighters hold a foe only where the turns it costs are worth a blow (OR-10500)
     Spec: test/small/a-hold-weighed.test.ts
     In: a hold, weighed by the tactics

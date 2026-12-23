@@ -24,6 +24,8 @@ type ArenaAbility = Battle['repertoire'][number];
 // stood so when pressing on was first asked for was there to be seen, and is not said.
 export class PressOn {
   private readonly said = new Set<string>();
+  // Whether it last stopped for the fight's turn (FightTurn), which each client says as the fight stands.
+  turn = false;
   private constructor(state: Readonly<BattleState>, events?: Battle['events']) {
     for (const f of state.combatants) {
       if (f.team !== 'fighters') { this.said.add(`come:${f.id}`); }
@@ -41,6 +43,7 @@ export class PressOn {
     const reason = this.reasons(battle, called).find(([key]) => !this.said.has(key));
     if (!reason) { return undefined; }
     this.said.add(reason[0]);
+    this.turn = reason[0] === 'grind';
     return reason[1];
   }
   private reasons(battle: Battle, called?: ReadonlyMap<string, string>): [string, string][] {

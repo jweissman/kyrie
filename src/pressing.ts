@@ -9,10 +9,14 @@ export class Pressing {
   private readonly rules = new WeakMap<Battle, PressOn>();
   // Why the last turn asked of it was handed back, if it was.
   halted?: string;
+  // Whether that was the fight's turn, whose words are the fight's as it stands (FightTurn.grind by its danger).
+  turned = false;
   halt(battle: Battle, called?: ReadonlyMap<string, string>): string | undefined {
     const rule = this.rules.get(battle) ?? PressOn.from(battle.view, battle.events);
     this.rules.set(battle, rule);
-    return rule.halt(battle, called);
+    this.halted = rule.halt(battle, called);
+    this.turned = !!this.halted && rule.turn;
+    return this.halted;
   }
   // This turn of the company's, pressing on: fought by its own tactics with what uses up nothing carried, or handed
   // back with why. Not pressing on, it is the player's.

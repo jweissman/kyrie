@@ -75,7 +75,7 @@ export class CombatModel {
       ...moment ? { moment: battle.opening, reckoned: moment.text } : {},
       ...(moment ?? standing) ? { danger: (moment ?? standing)!.danger } : {},
       ...standing ? { standing } : {},
-      ...this.grind(battle, ours),
+      ...this.grind(battle, ours, standing?.danger),
       ...this.lore(battle),
       // Who is still to act this round: not those who have fallen since it began (play 8's "then the second of the
       // risen dead", down).
@@ -116,8 +116,9 @@ export class CombatModel {
     });
   }
   // A fight the company's blows barely bite, said in its own turn (see FightTurn).
-  private static grind(battle: Battle, ours: boolean): Pick<CombatScreen, 'grind'> {
-    const grind = ours && !battle.state.outcome ? Tactics.turned(battle.events, battle.state.combatants) : undefined;
+  private static grind(battle: Battle, ours: boolean, danger?: string): Pick<CombatScreen, 'grind'> {
+    const grind = ours && !battle.state.outcome ? Tactics.turned(battle.events, battle.state.combatants, danger)
+      : undefined;
     return grind ? { grind } : {};
   }
   // In the fight's first round, what the company's skills tell of the kinds it faces (OR-1432: FoeLore).

@@ -17,9 +17,9 @@ const band = (kind: string, n: number): Fighter[] => Array.from({ length: n }, (
   .creature(kind, `${kind}${i}`, 'goblins', 1));
 // Two warriors hard to kill, fought by the company's own tactics until it is the first's turn in the fourth round
 // (three rounds of blows behind it), or the fight ends.
-const third = (kind: string, seed: string) => {
+const third = (kind: string, seed: string, hp = 300) => {
   const company = [warrior(), warrior('r')];
-  for (const w of company) { w.hp = w.maxHp = 300; }
+  for (const w of company) { w.hp = w.maxHp = hp; }
   const b = new Battle({ id: kind, combatants: [...company, ...band(kind, 3)], abilities: Content.abilities }, seed);
   const round = () => b.events.filter(e => e.type === 'initiative').length;
   for (let i = 0; i < 400 && !b.state.outcome && !(round() >= 4 && b.state.actor === 'w'); i++) {
@@ -27,6 +27,7 @@ const third = (kind: string, seed: string) => {
   }
   return b;
 };
+const dire = (danger?: string) => ['hard', 'grave', 'deadly'].includes(danger ?? '');
 const seeds = Array.from({ length: 16 }, (_, i) => `turn${i}`);
 
 describe('Conflict › A fight blows cannot win has a turn in it', () => {
@@ -43,12 +44,23 @@ describe('Conflict › A fight blows cannot win has a turn in it', () => {
     const turned = seeds.map(s => third('banshee', s)).filter(b => !b.state.outcome && strong(b) && landed(b) >= 2);
     expect(turned.length).toBeGreaterThanOrEqual(seeds.length / 2);
     for (const b of turned) {
-      const screen = CombatModel.build(b, undefined, undefined, { quick: true });
-      expect(screen.grind).toBe('Your blows barely bite them, and they keep most of their strength: you could fall back.');
+      const screen = CombatModel.build(b);
+      // That it could fall back, only where the fight's own standing is hard or worse (OR-3302, below).
+      expect(screen.grind).toBe(`Your blows barely bite them, and they keep most of their strength${
+        dire(screen.danger) ? ': you could fall back.' : '.'}`);
       const away = ChoiceList.combat(screen).find(s => s.id === 'away');
       expect(away?.choices.map(c => c.id)).toEqual(['ability:flee']);
       expect(away?.choices[0]?.about).toContain(screen.grind);
     }
+  });
+  // The same fight by a company that will outlast it and by one that will not: "You should beat them, though not
+  // unhurt" had stood in the head over a turn that said to go (OR-3302).
+  it('says the company could fall back only where the fight\'s standing is hard or worse', () => {
+    const read = (hp: number) => seeds.slice(0, 5).map(s => third('banshee', s, hp)).filter(b => !b.state.outcome)
+      .map(b => CombatModel.build(b)).filter(s => s.grind);
+    const [easy, hard] = [read(300), read(20)];
+    for (const s of [...easy, ...hard]) { expect([s.danger, s.grind!.includes('fall back')]).toEqual([s.danger, dire(s.danger)]); }
+    expect([easy.some(s => !dire(s.danger)), hard.some(s => dire(s.danger))]).toEqual([true, true]);
   });
   it('counts a blow missed where it was likelier to miss as one that does not bite (OR-1971: cold round F6)', () => {
     const w = warrior(), foes = band('zombie', 2), [z] = foes;
@@ -61,7 +73,7 @@ describe('Conflict › A fight blows cannot win has a turn in it', () => {
     const rounds = [round(0), round(1), round(2)];
     expect(FightTurn.grind([...rounds, swing(0, false), swing(1, false), swing(1, false), swing(2, true), bite(2)],
       [w, ...foes]))
-      .toBe('Your blows barely bite them, and they keep most of their strength: you could fall back.');
+      .toBe('Your blows barely bite them, and they keep most of their strength.');
     expect(FightTurn.grind([...rounds, swing(0, true), bite(0), swing(1, false), swing(1, true), bite(1),
       swing(2, true), bite(2)], [w, ...foes])).toBeUndefined();
     // Misses against the odds are ill luck, not the foe: not counted.
@@ -84,7 +96,7 @@ describe('Conflict › A fight blows cannot win has a turn in it', () => {
     expect(FightTurn.grind([...rounds, swing(0, true), bite(0), swing(1, false), swing(1, true), bite(1),
       swing(2, false), swing(2, false)], [w, morrow])).toBeUndefined();
     expect(FightTurn.grind([...rounds, swing(0, true), bite(0, 0.5), swing(1, true), bite(1, 0.5), swing(2, false)],
-      [w, morrow])).toBe(`Your blows barely bite ${morrow.name}: you could fall back.`);
+      [w, morrow])).toBe(`Your blows barely bite ${morrow.name}.`);
   });
   it('says nothing of it where the blows bite (zombies), nor before the third round', () => {
     for (const s of seeds) {

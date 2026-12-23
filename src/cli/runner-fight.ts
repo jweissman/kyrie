@@ -9,7 +9,7 @@ import { ItemNames } from 'kyr-lang';
 import { CombatChoices } from '../ui/combat-choices';
 import { CombatTelling, type Telling } from '../ui/combat-telling';
 import { ChoiceList } from '../presentation/choice-list';
-import { FightTurn } from '../fight-turn';
+import { FightStopped } from '../ui/fight-stopped';
 import type { ActType } from '../presentation/offer';
 import { ActionFeedbackView, type ActionFeedback } from '../presentation/action-feedback';
 
@@ -48,7 +48,7 @@ export class RunnerFight {
     if (this.battle !== battle) { this.left = this.left.concat(RoundsTold.onset(battle)); }
     this.battle = battle;
     if (this.rest) {
-      this.halted = this.pressed.halt(battle);
+      this.halted = this.pressed.halt(battle) && FightStopped.why(this.pressed, battle);
       if (!this.halted) { return Promise.resolve(Tactics.choose(battle.state, battle.legalCommands())); }
       this.rest = false;
     }
@@ -96,7 +96,7 @@ export class RunnerFight {
     const halted = this.halted ? [`${this.halted} Choose again.`] : [], coming = FoeIntents.lines(b);
     // A fight the company's blows barely bite, said once as it is seen (see FightTurn), and not again where pressing
     // on stopped for it.
-    const grind = this.ground ? undefined : FightTurn.grind(b.events, b.state.combatants);
+    const grind = this.ground ? undefined : FightStopped.turn(b);
     if (grind) { this.ground = true; }
     const turned = grind && grind !== this.halted ? [grind] : [];
     this.halted = undefined;

@@ -28,8 +28,8 @@ export class Tactics {
   // And a fight whose blows have stopped telling, by the third round, in words (see FightTurn): the company's own
   // reading of its blows, which the page's model reads here as pressing on does, through the runtime's door it already
   // has (the folders' cycles held: test/small/cycles).
-  static turned(events: readonly CombatEvent[], fighters: readonly Fighter[]): string | undefined {
-    return FightTurn.grind(events, fighters);
+  static turned(events: readonly CombatEvent[], fighters: readonly Fighter[], danger?: string): string | undefined {
+    return FightTurn.grind(events, fighters, danger);
   }
   // An area catches whoever stands where it is aimed (see Positions). Each friend it catches weighs against it more
   // than a foe for it; one it could fell, at the worst its dice can do, rules it out: a cleric had let a burst of

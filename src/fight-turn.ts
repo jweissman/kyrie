@@ -17,7 +17,11 @@ export class FightTurn {
   // rat, five hit points, had read "you could fall back" after two).
   static readonly landed = 2;
   static readonly blows = 4;
-  static grind(events: readonly CombatEvent[], fighters: readonly Fighter[]): string | undefined {
+  // That the company could fall back is said only where the fight's own standing is hard or worse: "You should beat
+  // them, though not unhurt" had stood in the head over a turn that said to go (OR-3302). danger: that standing, by its
+  // word, where one is reckoned.
+  private static readonly dire: readonly (string | undefined)[] = ['hard', 'grave', 'deadly'];
+  static grind(events: readonly CombatEvent[], fighters: readonly Fighter[], danger?: string): string | undefined {
     if (events.filter(e => e.type === 'initiative').length < this.rounds) { return undefined; }
     const ours = new Set(fighters.filter(f => f.team === 'fighters').map(f => f.id));
     const foes = fighters.filter(f => f.team !== 'fighters' && !f.summoner), against = new Set(foes.map(f => f.id));
@@ -32,10 +36,9 @@ export class FightTurn {
     // One of a people is named, as the reckoning names them (DangerSense.judge), never "it".
     const one = standing.length === 1 && CharacterFacts.given.ancestries()[standing[0]!.raceId]
       ? standing[0]!.name.split(', ')[0] : undefined;
-    return standing.length > 1
-      ? 'Your blows barely bite them, and they keep most of their strength: you could fall back.'
-      : one ? `Your blows barely bite ${one}: you could fall back.`
-        : 'Your blows barely bite it, and it keeps most of its strength: you could fall back.';
+    const told = standing.length > 1 ? 'Your blows barely bite them, and they keep most of their strength'
+      : one ? `Your blows barely bite ${one}` : 'Your blows barely bite it, and it keeps most of its strength';
+    return `${told}${this.dire.includes(danger) ? ': you could fall back.' : '.'}`;
   }
   // Each blow of the company's on its foes, by how little of it told: one landed, the share of it shrugged off (a blow
   // that lands is its damage); one turned by the foe's evasion, concealment or an image, nothing; one missed where it

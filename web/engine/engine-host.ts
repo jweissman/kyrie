@@ -8,7 +8,7 @@ import { ActionFeedbackView } from '../../src/presentation/action-feedback';
 import { FictionalTime } from '../../src/campaign/fictional-time';
 import { Undertakings } from '../../src/presentation/undertakings';
 import { ScreenModel } from '../../src/ui/screen-model'; import { CombatModel } from '../../src/ui/combat-model';
-import { Tactics } from '../../src/tactics'; import { Pressing } from '../../src/pressing'; import { FoeIntents } from '../../src/foe-intents';
+import { Tactics } from '../../src/tactics'; import { Pressing } from '../../src/pressing'; import { FightStopped } from '../../src/ui/fight-stopped';
 import type { Battle } from '../../src/battle'; import { Travel } from '../../src/session/travel';
 import type { Command } from '../../src/model';
 import type { Screen } from '../../src/presentation/screen-types';
@@ -525,10 +525,8 @@ export class EngineHost {
       entries: this.log.slice(-120), leaf,
       // A fight that ended the story is held too, ahead of the end: the last act chosen in it had gone unseen, the
       // page turning to the end as it was struck (the cold playtest's "my last strike's result never shown": CMB-02).
-      ...this.turn ? { combat: { ...CombatModel.build(this.turn.battle, BandNames.of(campaign), faces,
-        { said, quick: true }),
-        ...this.pressed.halted ? { halted: this.pressed.halted } : {},
-        coming: FoeIntents.lines(this.turn.battle, BandNames.of(campaign)) } }
+      ...this.turn ? { combat: FightStopped.waits(CombatModel.build(this.turn.battle, BandNames.of(campaign), faces,
+        { said, quick: true }), this.turn.battle, this.pressed, BandNames.of(campaign)) }
         : this.fought && this.told
           ? { combat: CombatModel.ended(this.fought, this.told.event.combat,
             { called: BandNames.of(campaign), faces, said }) } : {},
