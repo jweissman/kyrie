@@ -9,6 +9,7 @@ import { QuantityStarts } from './starts';
 import { QuantityDays } from './days';
 import { QuantityEarnings } from './earnings';
 import { QuantityBudget } from './budget';
+import { FirstAims } from '../../src/world/first-aims';
 
 // How each quantity is worked out from what was read (see QuantityMeasures for what each is held to).
 export class Reckon {
@@ -105,12 +106,17 @@ export class Reckon {
     return { value: kinds.size, each: this.each(r.gold, w => w.seed, w => new Set(w.aims.map(a => a.kind)).size),
       note: [...kinds].sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join(', ') };
   }
+  // The situations a world is told in: the First Aims (OR-443) are apart, one chapter written for every life's first
+  // country, so that a walk which gets as far as taking them up says nothing of sameness. They are said, not counted.
+  private static written(key: string): boolean { return key.startsWith(`${FirstAims.id}__`); }
   static recurrence(r: Readings): Reading {
     if (r.gold.length < 2) { return { value: null, note: 'fewer than two seeds' }; }
-    const sets = r.gold.map(w => new Set(w.aims.map(a => a.key))), all = new Set(sets.flatMap(s => [...s]));
-    const everywhere = [...all].filter(k => sets.every(s => s.has(k)));
-    return { value: this.pct(everywhere.length, all.size), note: `${everywhere.length} of ${all.size}`
-      + `${everywhere.length ? `: ${everywhere.slice(0, 5).join(', ')}` : ''}` };
+    const sets = r.gold.map(w => new Set(w.aims.map(a => a.key))), met = [...new Set(sets.flatMap(s => [...s]))];
+    const all = met.filter(k => !this.written(k)), shared = met.filter(k => sets.every(s => s.has(k)));
+    const everywhere = shared.filter(k => !this.written(k)), chapter = shared.filter(k => this.written(k));
+    return { value: this.pct(everywhere.length, all.length), note: `${everywhere.length} of ${all.length}`
+      + `${everywhere.length ? `: ${everywhere.slice(0, 5).join(', ')}` : ''}`
+      + `${chapter.length ? `; written for every life: ${chapter.join(', ')}` : ''}` };
   }
   static errand(r: Readings): Reading {
     const ws = this.walks(r), done = ws.flatMap(w => w.aims.filter(a => a.done));
