@@ -25,7 +25,11 @@ export class LensKept {
     const ids = new Set(drawn.flatMap(a => [a.choice, ...a.command ? [a.command] : []]));
     const undrawn = led.filter(a => !ids.has(a.choice) && !(a.command && ids.has(a.command))
       && !(a.for && ids.has(a.for)));
-    const out = drawn.some(a => this.way(a, cands)) ? undefined : undrawn.find(a => this.way(a, cands));
+    // A way of the lens's own at a hazard's risk stands for no way led with that has none (OR-10554: "To the air
+    // shaft — risk the humming thing" had stood for "To the old stope").
+    const way = undrawn.find(a => this.way(a, cands));
+    const out = drawn.some(a => this.way(a, cands) && (!way || this.risked(way, cands) || !this.risked(a, cands)))
+      ? undefined : way;
     const kept = undrawn.filter(a => a !== out && this.keeps(a, cands.get(a.choice)));
     // The way out has a place among them, the last where they are more: the rest stand above it in the four's order.
     const room = this.most - (out ? 1 : 0), chosen = new Set([...kept.slice(0, room), ...out ? [out] : []]);
@@ -37,6 +41,9 @@ export class LensKept {
   // A way gone by at a hazard's risk is a going (risk: "To the cross-chamber — risk the magical rune", s0's prince's
   // mage, whose people's lens had drawn nothing at all).
   private static readonly going: ReadonlySet<string> = new Set(['go', 'risk']);
+  private static risked(a: { choice: string }, cands: ReadonlyMap<string, Candidate>): boolean {
+    return cands.get(a.choice)?.does === 'risk';
+  }
   private static way(a: { choice: string }, cands: ReadonlyMap<string, Candidate>): boolean {
     const c = cands.get(a.choice);
     return !!c && this.ways.has(c.kind) && (!c.exit || c.choice === c.exit || c.kind === 'travel'

@@ -1,4 +1,7 @@
 import { ItemCatalog } from '../src/item-catalog';
+import { World } from 'kyr-lang';
+import { CreatureFacts } from '../src/campaign/creature-facts';
+import { CreatureStore } from '../src/creature-store';
 import { describe, expect, it } from 'bun:test';
 import { Battle } from '../src/battle';
 import { Content } from '../src/content';
@@ -60,7 +63,13 @@ describe('what is offered', () => {
     expect(Legal.targets(charmer, [wolf, bandit], 'charm')).toEqual(['bandit']);
   });
   it('ends with the fight what lasts a fight: a taunt is not carried away', async () => {
-    const s = await PlaySession.start('test/fixtures/wolf-yard/campaign.json', 'legality', NodeBundleSource.shared);
+    const yard = await PlaySession.start('test/fixtures/wolf-yard/campaign.json', 'legality', NodeBundleSource.shared);
+    // Hal knows the taunt a warrior learns at the second level (OR-10497).
+    const kept = yard.checkpoint(), save = kept.save, hal = save.creatures.find(c => c.name === 'Hal')!;
+    hal.state.learnedAbilities = [...hal.state.learnedAbilities ?? [], 'taunt'];
+    save.state.world = CreatureFacts.project(new World(save.module, save.state.world), save.definition!.actors,
+      new CreatureStore(ItemCatalog.of(save.module.catalog), save.creatures)).snapshot;
+    const s = PlaySession.resume(kept);
     let prepared = false;
     await Played.leg(s, 'attack(world__grey)', battle => {
       const legal = battle.legalCommands(), prepare = legal.find(c => c.ability === 'taunt');

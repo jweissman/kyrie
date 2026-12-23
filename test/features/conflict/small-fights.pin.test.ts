@@ -18,7 +18,10 @@ const company = () => {
 const rats = (n: number): Fighter[] => Array.from({ length: n }, (_, i) => new Content(`f${i}`).creature('rat', `f${i}`,
   'goblins', 1));
 const fought = (seed: string, morale: boolean) => {
-  const b = new Battle({ id: 'rats', combatants: [...company(), ...rats(5)], abilities: Content.abilities,
+  // Without Cleave, a warrior's from the first level (OR-10497), which ends most such bands in a blow or two, before
+  // they could break (4 of the 24 broke with it, two rounds either way).
+  const plain = company().map(c => ({ ...c!, abilities: c!.abilities.filter(a => a !== 'cleave') }));
+  const b = new Battle({ id: 'rats', combatants: [...plain, ...rats(5)], abilities: Content.abilities,
     ...morale ? { terms: { morale: true, skittish: true } } : {} }, seed);
   for (let legal = b.legalCommands(); legal.length; legal = b.legalCommands()) {
     b.step(Tactics.choose(b.view, b.plain(legal)));

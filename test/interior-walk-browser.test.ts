@@ -137,7 +137,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the interior walk, in the browser',
     const picked: string[] = []; let foes = 0;
     for (let guard = 0; guard < 80 && (await d.inspect()).mode === 'combat'; guard++) {
       const state = await d.inspect();
-      if (state.combat?.outcome) { await d.pick(c => c.id === 'onward', 'go on'); break; }
+      if (state.combat?.outcome || await w.count('.fight [data-choice="onward"]')) { await d.pick(c => c.id === 'onward', 'go on'); break; }
       if (!state.combat?.ours) { await page.waitForTimeout(40); continue; }
       if (picked.length < 2 && await w.count('.fight .hand-menu [data-action="attack"]')) {
         await d.click('.fight .hand-menu [data-action="attack"]');
@@ -147,6 +147,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the interior walk, in the browser',
           const at = picked.length % n, id = await targets.nth(at).getAttribute('data-fighter');
           if (picked.length === 1) { await w.shot('06-the-target-changed'); }
           await targets.nth(at).locator('.pick').first().click(); await d.settle();
+          // The blow told, and with it, it may be, the fight's end, before the next is asked for.
+          await page.waitForTimeout(500);
           picked.push(id ?? '');
           continue;
         }

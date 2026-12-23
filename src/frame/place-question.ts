@@ -206,7 +206,7 @@ export class PlaceQuestion {
     const offer = frame.leaf.glance?.offer, menu = frame.menu;
     if (!offer || !menu || frame.combat) { return undefined; }
     const all = [...Attending.all(menu.choices), ...Attending.all(menu.scene.subjects.flatMap(x => x.choices))];
-    const offered = offer.primary.map(o => this.alone(frame, menu, this.chosen(all, o), o));
+    const offered = offer.primary.map(o => this.alone(frame, menu, this.chosen(frame, all, o), o));
     const led = new Set(offered.flatMap(c => [c.id, c.command ?? '']));
     // The way the company came takes the fourth place (OR-8724), but where the four lead with that way themselves.
     const came = this.came(frame, menu), room = this.room - reserved
@@ -475,10 +475,13 @@ export class PlaceQuestion {
   private static rank(c: Choice): number {
     return c.tone === 'way' ? 0 : ['person', 'creature'].includes(c.tone) ? 1 : c.tone === 'thing' ? 2 : 3;
   }
-  // The row one of the four is: the menu's own choice that does it, else the act as offered, done by its command.
-  private static chosen(all: Choice[], o: Offered): Choice {
-    return all.find(c => c.id === o.choice) ?? all.find(c => !!o.command && c.command === o.command)
-      ?? { id: o.choice, label: o.label, tone: 'way', command: o.command ?? o.choice };
+  // The row one of the four is: the menu's own choice that does it, else the act as offered, done by its command, or by
+  // the map where it is a journey beyond the hex (Doable's chart: from the middle of a road, OR-10553).
+  private static chosen(frame: Pick<Frame, 'screen' | 'leaf'>, all: Choice[], o: Offered): Choice {
+    const held = all.find(c => c.id === o.choice) ?? all.find(c => !!o.command && c.command === o.command);
+    if (held) { return held; }
+    const row = frame.leaf.glance && Doable.one(frame.leaf.glance, frame.screen, o.choice, o.command);
+    return { id: o.choice, label: o.label, tone: 'way', command: row?.chart ? row.does! : o.command ?? o.choice };
   }
   // A thing at hand that holds one act is that act, in its words and by its command, as the page draws it (Doable's
   // only: "Lead the horse while he heaves", never "the cart" with the act a press under it), so that every client

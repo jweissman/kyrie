@@ -289,7 +289,8 @@ export class Reckon {
   // rats, 11 rounds on the delve's draw, are 3 at their median); the rounds as fought, and of all fights, said.
   static swift(r: Readings): Reading {
     const ds = (r.delved ?? []).filter(d => d.swarms?.length);
-    const each = this.each(ds, d => d.seed, d => this.median(d.swarms!));
+    // Of an even number, the middle of the two: a seed's two fights had been read as the longer of them.
+    const each = this.each(ds, d => d.seed, d => (this.median(d.swarms!) - this.median(d.swarms!.map(x => -x))) / 2);
     return this.of(each, this.median(Object.values(each)), ds.map(d => `${d.seed} ${d.swarms!.length} fights, rounds `
       + `${d.swarms!.join(' ')} at their median (${(d.beasts ?? []).join(' ')} as fought); all fights `
       + `${this.median(d.rounds ?? [])}`).join('; '));

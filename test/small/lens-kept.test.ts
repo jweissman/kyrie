@@ -130,4 +130,14 @@ describe('a lens over a scene with one way on', () => {
     expect(kept(look, risk)).toEqual([risk.choice]);
     expect(kept(look)).toEqual([]);
   });
+  // The adit's crossing: "To the air shaft — risk the humming thing", the things lens's own, had stood for the way out
+  // the scene led with, "To the old stope" (OR-10554).
+  it('keeps the way led with that has no hazard beside one of its own at a risk, and no second way at a risk', () => {
+    const act = (choice: string, does: string) => ({ choice, does, exit: choice.split('/')[0]!, why: 'deeper', tier: 4,
+      kind: 'way', label: choice });
+    const stope = act('exit:stope', 'go'), shaft = act('exit:shaft/0:Risk it', 'risk'), rune = act('exit:hall/0:Risk it', 'risk');
+    const cands = new Map([stope, shaft, rune].map(a => [a.choice, a as unknown as Candidate]));
+    const kept = (led: typeof stope) => LensKept.of([led] as unknown as Promoted[], [shaft], cands).map(a => a.choice);
+    expect([kept(stope), kept(rune)]).toEqual([[stope.choice], []]);
+  });
 });

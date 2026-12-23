@@ -7,7 +7,7 @@ import { CreatureStore } from '../src/creature-store';
 class Fight {
   static make(seed: string) {
     const content = new Content(seed);
-    const bran = content.createCreature(ItemCatalog.canon, 'bran', { raceId: 'human', classId: 'warrior', name: 'Bran' });
+    const bran = content.createCreature(ItemCatalog.canon, 'bran', { raceId: 'human', classId: 'warrior', name: 'Bran', level: 2 });
     const dori = content.createCreature(ItemCatalog.canon, 'dori', { raceId: 'dwarf', classId: 'cleric', name: 'Dori' });
     const bear = content.createCreature(ItemCatalog.canon, 'bear', { raceId: 'bear', name: 'Bear' });
     const store = new CreatureStore(ItemCatalog.canon, [bran, dori, bear]);

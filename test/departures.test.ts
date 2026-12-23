@@ -70,10 +70,10 @@ describe('a return to the first town', () => {
   });
   it('from deeper than the board has chalked, sets the next out to it in one act', () => {
     // A later departure has a place below made sure that the second (the first return's chalk) had not: on s0
-    // 0, 2, 2, 2, 2 before.
-    for (const l of lives) {
-      const routes = l.departures.map(d => d.secured.size);
-      expect([l.seed, Math.max(...routes) > (routes[1] ?? 0)]).toEqual([l.seed, true]);
-    }
+    // 0, 2, 2, 2, 2 before. A life that never goes deeper than its first return's chalk (s4's, since its warrior
+    // cleaves: 0, 1, 1, 1, 1, the second level's stair head on its first) has that alone.
+    const routes = lives.map(l => l.departures.map(d => d.secured.size));
+    expect(routes.map(r => Math.max(...r) > r[0]!)).toEqual(lives.map(() => true));
+    expect(routes.some(r => Math.max(...r) > (r[1] ?? 0))).toBe(true);
   });
 });

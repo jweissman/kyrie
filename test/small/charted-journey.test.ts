@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { DoableJourneys } from '../../src/presentation/doable-journeys';
-import type { Row } from '../../src/presentation/doable';
+import { Doable, type Row } from '../../src/presentation/doable';
+import { PlaceQuestion } from '../../src/frame/place-question';
 import type { Witness } from '../../src/presentation/attest';
 import type { Screen } from '../../src/presentation/screen-types';
 
@@ -49,6 +50,18 @@ describe('a journey across the country', () => {
       .toEqual([['travel:shrine', 'travel:shrine'], ['view:map', 'view:map']]);
     expect(DoableJourneys.mapped([row('travel:shrine', 'travel:shrine', true, true)], away).map(r => [r.id, r.does]))
       .toEqual([['map:shrine', 'view:map:shrine'], ['travel:shrine', 'travel:shrine']]);
+  });
+  // From the middle of a road, whose own ways reach the town the aim leads to, the menu holds no journey there: the row
+  // made for the lead is the map's all the same (OR-10553: it had set out by itself, the map never opened).
+  it('led with where the menu holds no row for it, opens the map', () => {
+    const lead = { choice: 'travel:gatesend', command: 'travel:gatesend', label: 'Set out for Gatesend' };
+    const one = Doable.one.bind(Doable), question = PlaceQuestion as unknown as { chosen(f: object, all: object[],
+      o: typeof lead): { command: string } };
+    const charted = { id: 'map:gatesend', chart: 'gatesend', does: 'view:map:gatesend' } as unknown as Row;
+    Doable.one = () => charted;
+    try {
+      expect(question.chosen({ leaf: { glance: {} }, screen }, [], lead).command).toBe('view:map:gatesend');
+    } finally { Doable.one = one; }
   });
   it('to where an aim names, is on the map, not in the rest', () => {
     const rows = DoableJourneys.mapped([row('travel:gatesend', 'travel:gatesend'),
