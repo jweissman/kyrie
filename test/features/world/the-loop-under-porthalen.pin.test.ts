@@ -240,10 +240,13 @@ describe('the reference journey under Porthalen', () => {
       // riddle, the seized wheel freed, the cage let down to the shaft bottom, below where the first went.
       await walk.play(again);
       expect(walk.session.campaign.world.one('at', 'party')).toBe('region__s1_ud_haulage_shaft_bottom');
-      // Home from below the first level, the inn's keeper, who said nobody goes below it, hears that the company has.
+      // Home from below the first level, the inn's keeper, who said nobody goes below it, is told that the company has.
       await walk.play(['~Up to the shaft head|To the shaft head', '~Out to the churchyard', '~landing at Porthalen',
         '~^Into the Stone Horn']);
-      expect(walk.said()).toMatch(/Down the cage\?.* says Kynes/);
+      // Told by the company, and in words that name no way it may not have gone by (OR-10874).
+      expect(walk.said()).not.toMatch(/Below the first level\?/);
+      await walk.play(['~you have been below the first level']);
+      expect(walk.said()).toMatch(/Below the first level\?.* says Kynes/);
       expect(walk.holds('onTheHouse', 'region__s1_innkeeper', 'party')).toBe(true);
       // And with the spiders gone, the Hobb boy is let out to the quarry again.
       expect(walk.session.campaign.world.one('at', 'region__s1_u_hobb')).toBe('region__s1_u_pit');

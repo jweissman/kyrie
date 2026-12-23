@@ -613,11 +613,15 @@ describe("the careful reader's fourth run, replayed", () => {
     await walk.played('Up to the mill yard'); await walk.fought('Tell Morrow he has no right', ToldWalk.idle, 'fail');
     // Dropped back in the pit: the one aim says the frontier (OR-10156).
     saw(j.holds('captured', 'oubliette__captain', 'party'), /^The bolt is shot over the pit[^|]*$/.test(j.screen().aims!.map(a => a.text).join('|')));
-    await walk.played('Ask Wenna what now', 'Wait and watch', 'Rest six hours', "Climb out past Morrow's rider");
-    // Wenna's word and grief, the rest said broken and no hour the clock denies (OR-10156, OR-10157, OR-10159); set
+    // Searched as it is thrown back, it has nothing left on it; Kell, thrown back past, is loosed (OR-10876).
+    const has = () => j.campaign.readout.creatures.find(x => x.id === j.campaign.readout.partyIds[0])!.state.inventory!.map(i => i.id);
+    saw(/All you were carrying is taken from you/, /cut his own belt off his wrists/, !has().length);
+    await walk.played('Ask Wenna what now', 'Wait and watch', 'Sit in the straw and wait', 'Climb out past Kell');
+    saw(/You have your own things back/, has().length > 3, !has().some(i => /bar$/.test(i)));
+    // Wenna's word and grief and no hour the clock denies (OR-10156, OR-10159; a rest wants the food Morrow took); set
     // down where the line says, the debt told as it binds, the hanging's word (OR-10154).
-    saw(/Nothing\. We listen\./, /Father!/, /Your rest is broken\./, /Wenna turns her face/, !/Late in the day/
-      .test(j.page), /leaves you at Myriil.s store/, /You owe Myriil fifty coin/, /I paid for silver/,
+    saw(/Nothing\. We listen\./, /Father!/, /Wenna turns her face/, !/Late in the day/
+      .test(j.page), /marches you to Myriil.s store/, /You owe Myriil fifty coin/, /They hanged Aled Hale/,
       j.at('party') === 'region__s1_shop', !j.takes('To the mill yard'));
     // And the fifth run's (careful-reader-v3-5, OR-10202): Myriil names only the house where work is heard of, and come
     // into the market the way there is among the four, beside the aim to take up; no act did nothing (OR-10200).
@@ -630,7 +634,7 @@ describe("the careful reader's fourth run, replayed", () => {
     // Told not to come back, the company is turned back at the ford (OR-10152); Wenna is never in the water there.
     j.put('party', 'oubliette__yard');
     saw(!/black water/.test(j.seen()));
-    expect([walk.seen.length, walk.seen.every(Boolean) || walk.seen.join(), walk.breaches]).toEqual([22, true, []]);
+    expect([walk.seen.length, walk.seen.every(Boolean) || walk.seen.join(), walk.breaches]).toEqual([27, true, []]);
   }, 120000);
 });
 

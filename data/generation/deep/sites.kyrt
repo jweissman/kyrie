@@ -139,9 +139,13 @@
   // What the town sold out of it, shown where the buyer keeps it while he does.
   Observe {w}_ore_shown near {merchant} as sign when keeps({merchant}, ?o) and ({!sold}) {!shown}.
 --- below
-  // The keeper of the inn hearing, once, that the company has been below the first level.
-  Relation {w}_below_told().
-  Rule {w}_below_talk when been(party, {below}) and at(party, {at}) and at({keeper}, {at}) and not {w}_below_told() says {!said} said by {keeper} { Assert {w}_below_told(). Assert onTheHouse({keeper}, party). }
+  // The keeper of the inn told, once, by the company itself, that it has been below the first level. The answer names no
+  // way down: a company that went by the ladders had been met with "Down the cage?", unasked and untold
+  // (impatient-presser-v3-4, P104; OR-10874).
+  Topic {w}_below_told with {keeper} "Tell {{keeper}} you have been below the first level" when been(actor, {below}) and at(actor, {at}) once {
+    Says {!said}.
+    On discuss { Assert onTheHouse({keeper}, actor). }
+  }
 --- blight
   // The land round it, while what keeps its bottom is there and after.
   Observe {site}_blight at {site} as sign when able({keeper}) {!text}.

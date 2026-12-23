@@ -13,6 +13,13 @@ Module belongings "What the company carries" {
   // actor."), from whichever of it carries one, or a particular thing it gives up by its own name ("Spend nan_ribbon
   // from party.": the Lull's friction F5). Each is done once, and forgotten.
   Relation handed(entity, group). Relation usesUp(group, entity).
+  // A company taken is searched by whoever took it (OR-10876; careful-reader-v3-8, #89-#97: beaten and thrown back in
+  // the pit, it had kept its bow, its armour, the iron bar and the sack of silver the whole quarrel was over). Said by a
+  // scene, done by the engine and forgotten (Searches), as a thing handed is: frisked, all the company has on it goes to
+  // them, each thing with whose it was (takenOff), and its purse (pursed) and food; givesBack, each thing goes to its
+  // owner again, worn as it was, but what they keep (dominion's keeps) and the purse; yieldsUp, those as well.
+  Relation frisked(group, group). Relation takenOff(item, member). Relation pursed(group, group).
+  Relation givesBack(group, group). Relation yieldsUp(group, group).
   // As many of a kind given at once (Give 2 lamp_oil to actor): counted, and made, and the count cleared.
   Measure gifts(entity, group).
   Relation canTrain(member, ability). Relation teaches(group, ability).
