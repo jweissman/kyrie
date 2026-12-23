@@ -56,7 +56,8 @@ class Night {
     let state = { frame: Glanced.of(s).frame(), view: 'here', open: [], cursor: 0, member: '' } as unknown as AppState;
     // The page, its state changed as setState would, and its menu made from what is open.
     const app = { get state() { return state; }, get menu() { return QuestionMenu.drawn(state.frame, 'here', state.open); },
-      setState(patch: Partial<AppState>) { state = { ...state, ...patch }; } } as unknown as ReaderApp;
+      setState(patch: Partial<AppState>) { state = { ...state, ...patch }; },
+      engine: { request: () => Promise.resolve(undefined) } } as unknown as ReaderApp;
     Explorer.open(app, 'wait');
     return renderToStaticMarkup(createElement(Pastime.View, { app, draw: Act.draw(app) }));
   }
