@@ -98,7 +98,7 @@ describe('the SRD fidelity census', () => {
       entries: { id: string; grade: string; mapped: { source: string; id: string; fidelity: string }[] }[];
       locals: { source: string; id: string; srd: string[] }[] };
     expect(manifest.entries).toHaveLength(110);
-    expect(manifest.locals.filter(local => local.source === 'mercy')).toHaveLength(30);
+    expect(manifest.locals.filter(local => local.source === 'mercy')).toHaveLength(31);
     expect(manifest.locals.filter(local => local.source === 'orsino')).toHaveLength(10);
     for (const [id, local] of Object.entries({ 'great-fortitude': 'great_fortitude', 'iron-will': 'iron_will',
       'lightning-reflexes': 'lightning_reflexes', 'greater-weapon-focus': 'greater_focus_?w' })) {

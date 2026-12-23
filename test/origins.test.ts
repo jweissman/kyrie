@@ -65,7 +65,7 @@ describe('an origin', () => {
     const offered = Origins.choices(await Origins.load(NodeBundleSource.shared), w.report.region, w.report.placements,
       CanonVocabulary.context());
     // a1 holds the fever since OR-10361's keyed draw (the quarrel before it), and so the herb-wife's errand.
-    expect(offered.map(o => o.id)).toEqual(['kin', 'order', 'debt', 'herbs', 'wanderer', 'map', 'lost', 'courier']);
+    expect(offered.map(o => o.id)).toEqual(['kin', 'order', 'debt', 'herbs', 'wanderer', 'map', 'lost', 'wager', 'courier']);
     // The drover's family lives where the drover's story is set: a settlement with an inn to mourn him in.
     const home = w.report.region.settlements.find(t => t.id === w.report.placements.find(p => p.scenario === 'drover')!.bindings.town)!;
     expect(offered[0]!.choice).toContain(`Your father, a drover of ${home.name}`);
@@ -82,7 +82,7 @@ describe('an origin', () => {
       CanonVocabulary.context());
     expect(Object.fromEntries(offered.map(o => [o.id, o.background]))).toEqual(
       { kin: 'herdsman', order: 'scribe', debt: 'trader', herbs: 'apothecary', wanderer: undefined, map: 'drifter',
-        lost: 'prospector', courier: 'messenger' });
+        lost: 'prospector', wager: 'drifter', courier: 'messenger' });
     const as = async (origin: string) => {
       const s = await PlaySession.start(...await Opening.world(origin, 'mercenary'));
       return s.campaign.readout.creatures.find(c => s.campaign.readout.partyIds.includes(c.id))!.backgroundId;

@@ -215,3 +215,9 @@ Feature: A standing chosen at the start: commoner, hero, aristocrat, prince
       owner, 25 December (asks/2026-12-25-letter-of-credit.md)
     Status: open (25 Dec)
     When: M22-beta, Game
+
+  @OR-10931
+  Scenario: A house's heir, sent to the inn for a crew, is led to whoever there would come along (OR-10931)
+    Spec: test/small/process-contract.test.ts
+    In: an aim that waits on a companion
+    Test: is furthered by asking one along who is not yet willing, and then by taking them on

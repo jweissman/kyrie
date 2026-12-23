@@ -339,13 +339,13 @@ Feature: Openings
 
   @OR-10898
   Scenario: A wager taken in the first town goes in, comes home by the gold with the proof, and is paid (OR-10898)
-    Spec: test/the-wager.test.ts
+    Spec: test/road-meeting.test.ts
     In: the wager, followed by the page
     Test: goes down for the bell, is led home with it, and is paid at the counter
 
   @OR-10897
   Scenario: Someone never met, whom the aim's words place, is led to where they place them (OR-10897)
-    Spec: test/the-wager.test.ts
+    Spec: test/road-meeting.test.ts
     In: the wager, followed by the page
     Test: goes down for the bell, is led home with it, and is paid at the counter
 

@@ -250,3 +250,22 @@ describe('a room\'s keeper', () => {
       expect([Keepers.answered(c, 't__conger'), Keepers.answered(c, 't__hand')]).toEqual([true, false]);
     });
 });
+
+// An aim met by someone's coming along (OR-10931): a house's heir, sent to the inn to hire a crew, was told there that
+// nothing would further it, beside a traveller who would have come for the asking.
+describe('an aim that waits on a companion', () => {
+  it('is furthered by asking one along who is not yet willing, and then by taking them on', async () => {
+    const t = await Tiny.start(`Place yard "the yard" is room at 0, 0 outdoors.
+      Person thea "Thea" at yard { Role "a traveller". Ancestry human. Calling warrior. Peaceable. Pronouns she. }
+      Initially Set hire(thea) to 0.
+      Topic brings with thea "Ask {thea} whether she would come along" when true once {
+        Says "'I would,' says Thea.". On discuss { Assert willing(thea, actor). } }
+      Company party "You" of 1 at yard.
+      Objective crew when not travelsWith(?r, party) "Hire a crew.". Goal false.`);
+    const crew = Processes.find(t.campaign, 't__crew')!;
+    expect([...crew.advancesBy]).toEqual(expect.arrayContaining(['t__brings', 'recruit']));
+    expect(offered(t, crew)).toEqual(['t__brings']);
+    await t.play('Talk to Thea', 'Ask Thea whether she would come along');
+    expect(offered(t, Processes.find(t.campaign, 't__crew')!)).toEqual(['recruit']);
+  });
+});

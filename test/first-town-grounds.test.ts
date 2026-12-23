@@ -31,7 +31,7 @@ describe('a fresh life\'s first town', () => {
   // the five had shared the first life's; together they had come to 94 s on CI's runner against the 90 s bound): the
   // lives in a literal table, so that the feature file's names are read without running the spec (haystack), held to
   // those creation offers.
-  const lives = ['order', 'debt', 'wanderer', 'map', 'lost'] as const;
+  const lives = ['order', 'debt', 'wanderer', 'map', 'lost', 'wager'] as const;
   it('names every life creation offers on the reference seed', async () => {
     expect(await QuantityOrigins.offered('s0')).toEqual([...lives]);
   }, 30000);

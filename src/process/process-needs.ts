@@ -27,6 +27,12 @@ export class ProcessNeeds {
       if (met.length) { this.step(toward, this.reads(rule.when), met); }
     }
     this.byActs(module, read, toward);
+    // One who is to travel with the company is first willing to (people.kyr's recruit): asked along, they are the step.
+    // A house's heir sent to the inn to hire a crew had been told there that nothing would further it, beside a
+    // traveller who would have come for the asking (OR-10931).
+    for (const w of read.filter(x => x.name === 'travelsWith')) {
+      this.step(toward, [ModuleWriter.call('willing', ...w.args)], [w]);
+    }
     const calls = [...wanted, ...toward.keys()].filter(c => !['at', 'quantity'].includes(c.name));
     return { calls, toward };
   }

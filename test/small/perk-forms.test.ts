@@ -52,7 +52,8 @@ describe('the perk form', () => {
     expect(Traits.of('mathematician')).toMatchObject({ skills: ['lockwork', 'mathematics'],
       automaticChecks: ['mathematics'], modifiers: { attributes: { intelligence: 1 } } });
     expect(declared.filter(p => p.offered === 'creation').map(p => [p.id, PerkForms.tone(p)])).toEqual([
-      ['far_seeing', 'gold'], ['keen_eyed', 'blue'], ['tactician', 'red'], ['haggler', 'green'], ['mathematician', 'violet']]);
+      ['far_seeing', 'gold'], ['keen_eyed', 'blue'], ['tactician', 'red'], ['haggler', 'green'], ['mathematician', 'violet'],
+      ['condemned', 'gold']]);
   });
   it('gives every major perk a glyph of the emblems, and no two perks the same one', () => {
     const known = new Set(Object.values(emblems.sets).flatMap(s => Object.keys(s.paths)));

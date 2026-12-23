@@ -71,8 +71,8 @@ describe('one player journey, from no character, in the terminal and as the page
     expect([page.state.member.raceId, page.state.member.classId, page.state.member.name]).toEqual(['elf', 'mage', 'Hild']);
     expect(Conform.seen(terminal.frame)).toEqual(Conform.seen(page.frame));
     // Re-pinned (OR-10361): high30 draws the drover at Fieldrun now, and not the order's errand, so the life begins as
-    // kin, met on the road in by the poacher's boy, and leads with three (the aim, the boy, the keeper kept talking):
-    // fewer than four where fewer have a reason (Offers), alike in both clients.
-    expect(Conform.seen(page.frame).four?.length).toBe(3);
+    // kin. And (OR-10898) with five to be met on the road where there were three, it is the gatherer now, and the
+    // dogs on her: the aim, her, the dogs fed or driven off, four with a reason, alike in both clients.
+    expect(Conform.seen(page.frame).four?.length).toBe(4);
   }, 300000);
 });

@@ -10,7 +10,7 @@ import { RunnerFind } from './support/runner-find';
 // stand as they were.
 class Road {
   static async start(as = 'human/warrior/Aud') {
-    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'mere', '--origin', 'wanderer', '--as', as]));
+    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'fen', '--origin', 'wanderer', '--as', as]));
     return { journey, r: new Runner(journey.session), c: journey.session.campaign };
   }
   static text(s: Said): string { return s.scene.lines.join(' ').replace(/[‘’]/g, "'"); }

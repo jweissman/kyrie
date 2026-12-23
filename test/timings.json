@@ -1157,7 +1157,7 @@
     "test/ring-lamp.test.ts": 8732,
     "test/ring-played.test.ts": 112325,
     "test/ring-responds.test.ts": 122571,
-    "test/road-meeting.test.ts": 95000,
+    "test/road-meeting.test.ts": 104500,
     "test/road-met-joins.test.ts": 22144,
     "test/road-names.test.ts": 155176,
     "test/roadstation.test.ts": 95484,
@@ -2725,7 +2725,6 @@
     "test/small/way-past-a-band.test.ts": 2330,
     "test/small/fight-threshold.test.ts": 1200,
     "test/small/party-aside.test.ts": 1000,
-    "test/small/condemned.test.ts": 2500,
-    "test/the-wager.test.ts": 9500
+    "test/small/condemned.test.ts": 2500
   }
 }
