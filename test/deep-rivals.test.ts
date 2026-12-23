@@ -94,6 +94,10 @@ describe('rivals for a deep site\'s prize', () => {
   it('are broken at the bottom by a keeper still there, while the company is not, and the price goes up', async () => {
     const s = await Rivals.start(), bottom = Rivals.where(s, 'fallen');
     Rivals.stage(s, 5);
+    // Whoever else the draw set there is out of the way (28 December: cave spiders that fall on her, where the band
+    // measured before the SRD's bodies had let her be): the keeper is the subject.
+    const others = s.campaign.world.related('at').filter(r => r.args[1] === bottom && /_dwellers$/.test(r.args[0]!));
+    Rivals.set(s, others.map(r => ({ kind: 'retract', call: ModuleWriter.call('at', ...r.args as [string, string]) })));
     Rivals.put(s, bottom);
     await Played.leg(s, 'wait');
     expect(Rivals.test(s, 'foiled', Rivals.id)).toBe(false);

@@ -55,7 +55,10 @@ export class Offers {
   // The four are four different things to do (doc/design/menu-items.md rule 5; the owner, 15 December: "there
   // shouldn't be three 'light a torch' items unless there's really nothing else to do"): of the lights led, the first
   // alone (the best means at hand, as the reasons rank it), the others the rest's, a lens away, wherever something
-  // other than lighting is to be done here (the dark stair had offered three ways to make light and no way in).
+  // other than lighting is to be done here (the dark stair had offered three ways to make light and no way in). A fight
+  // and a danger on a way risked likewise, whichever band it is and whoever goes first (a lit switch had been risked
+  // twice in the four, by Sibyl and by Brother Benet, and two bands' Attacks stood side by side: 28 December); of two,
+  // the one the aim leads by.
   // The ways into another hex, and the journeys whose way leaves it, the map carried or not (DoableJourneys.beyond,
   // OR-9840).
   private static crossing(live: Candidate[], screen?: Screen): Set<string> {
@@ -64,13 +67,24 @@ export class Offers {
       ...live.filter(c => DoableJourneys.beyond(screen, c)).map(c => c.choice)]);
   }
   private static distinct(led: Offered[], live: Candidate[]): Offered[] {
-    const lit = led.filter(o => o.type === 'light');
-    if (lit.length < 2 || !live.some(c => this.types[c.kind] !== 'light')) { return led; }
-    return led.filter(o => o.type !== 'light' || o === lit[0]);
+    const first = new Map<string, Offered>();
+    for (const o of led) {
+      const k = this.single(o.type, o.does), had = k ? first.get(k) : undefined;
+      if (k && (!had || (o.continues && !had.continues))) { first.set(k, o); }
+    }
+    return led.filter(o => {
+      const k = this.single(o.type, o.does);
+      return !k || first.get(k) === o || !live.some(c => this.single(this.types[c.kind], c.does) !== k);
+    });
   }
-  // A second wait or light where the four hold one already (see scene's fill).
-  private static again(type: ActType, types: Set<ActType>, waitsOnly: boolean): boolean {
-    return types.has(type) && ((type === 'wait' && !waitsOnly) || type === 'light');
+  // What the four hold one row of at most, or none.
+  private static single(type: ActType, does?: string): string | undefined {
+    return does === 'risk' || type === 'light' || type === 'fight' ? does === 'risk' ? 'risk' : type : undefined;
+  }
+  // A second wait, light, fight or risk where the four hold one already (see scene's fill).
+  private static again(c: Candidate, types: Set<ActType>, held: Set<string | undefined>, waitsOnly: boolean): boolean {
+    const type = this.types[c.kind], k = this.single(type, c.does);
+    return (type === 'wait' && types.has(type) && !waitsOnly) || (!!k && held.has(k));
   }
   // out: at the followed aim's place, the ways that leave it (see AimBusiness): with a grave choice there, that choice
   // is promoted after what is urgent, and the way out, never gilded, after it.
@@ -94,13 +108,13 @@ export class Offers {
     const led = this.distinct([...promoted.filter(o => !leaves.has(o.choice)), ...graves.map(c => this.candidate(c)),
       ...promoted.filter(o => leaves.has(o.choice))]
       .filter((o, i, all) => all.findIndex(x => x.choice === o.choice) === i), live);
-    const shown = new Set(led.map(o => o.choice)), types = new Set(led.map(o => o.type));
+    const shown = new Set(led.map(o => o.choice)), types = new Set(led.map(o => o.type)),
+      singles = new Set(led.map(o => this.single(o.type, o.does)));
     // Then the leading way, then the rest in the scene's order: each of a type the four do not yet hold.
     const order = [...ways.flatMap(w => byChoice.get(w) ?? []), ...[...live].sort((a, b) => a.order - b.order)];
     const acted = led.some(o => !['talk', 'go', 'journey'].includes(o.type));
     const fill: Offered[] = [], waitsOnly = live.filter(c => this.types[c.kind] !== 'other' || c.whys.length)
-      .every(c => this.types[c.kind] === 'wait');
-    const bare = !led.length && !live.some(c => c.whys.length);
+      .every(c => this.types[c.kind] === 'wait'), bare = !led.length && !live.some(c => c.whys.length);
     // A way into another hex is the map's (the owner, 25 November): never a filler of the four, which would open the
     // map beside the map's own row ("Open the map" and "Open the world map" on one landing); only what leads there.
     const crossing = this.crossing(live, screen);
@@ -120,7 +134,7 @@ export class Offers {
         // A second wait beside the first is the same choice told twice ("Wait", "Wait an hour": M22's review), its
         // lengths the Wait lens's; only where waiting is all there is to do are the waits the four. A second light
         // likewise (rule 5, see distinct): fewer than four rather than lighting twice.
-        const again = !distinct && this.again(type, types, waitsOnly);
+        const again = this.again(c, types, singles, waitsOnly);
         // Nor, beside an act the place is led with, a way for no more than being untaken, as Promotion holds it: "To
         // the taproom of the Stone Horn" had filled the four at the customs-house, beside Bran's line to read, from
         // the third turn on (cold plays 2 and 3, CL-25).
@@ -140,7 +154,7 @@ export class Offers {
         const choice = this.together(c, byChoice);
         if (!choice || led.length + fill.length + choice.length > this.four) { continue; }
         for (const w of choice) { fill.push(this.candidate(w)); shown.add(w.choice); }
-        types.add(type);
+        types.add(type); singles.add(this.single(type, c.does));
       }
     }
     // What was led past the four is the rest's, not lost: the Guldríce agent's one question, led fifth on the landing

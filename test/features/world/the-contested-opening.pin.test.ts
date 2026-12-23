@@ -308,7 +308,8 @@ describe('the contested opening, the oubliette under the mill', () => {
     await j.play('?Take your leave', ...['ud', 'ud_barrow_mouth', 'ud_barrow_passage'].map(x => `>${P(x)}`), '?Light',
       '?Look closely at the glowing rune', '?pole', `>${P('ud_barrow_chamber')}`,
       `>${P('ud_barrow_back_stone')}`, 'Attack', 'Take', `>${P('room')}`);
-    expect(j.holds('dead', P('ud_barrow_back_stone_dwellers'))).toBe(true);
+    // Dead, or broken when the first of them fell, as a wary band of beasts is (Morale.wary, 28 December).
+    expect(['dead', 'routed'].some(x => j.holds(x, P('ud_barrow_back_stone_dwellers')))).toBe(true);
     expect(j.holds('travelsWith', 'oubliette__wenna', 'party')).toBe(true);
     expect(told()).toMatch(/'We put down the vicious beetles and came up with a broken dagger,' Wenna Hale says/);
     expect([n('returns'), n('foes_home'), n('finds_home')]).toEqual([1, 1, 1]);

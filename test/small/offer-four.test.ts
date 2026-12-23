@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { Offers } from '../../src/presentation/offer';
 import type { Candidate } from '../../src/presentation/promotion';
+import type { Promoted } from '../../src/presentation/glance-types';
 import { TerminalDoable } from '../../src/cli/terminal-doable';
 import { PlayerView } from '../../src/presentation/player-view';
 import { SceneModel } from '../../src/presentation/scene';
@@ -60,6 +61,21 @@ describe('the scene\'s offer', () => {
     const offer = Offers.scene([], [], cands);
     expect(offer.primary.map(o => o.choice)).toEqual(['pull', 'look', 'lane', 'nap']);
     expect(offer.rest.map(o => o.choice)).toEqual(['ask', 'tell', 'drop', 'pack']);
+  });
+  // Rule 5 (doc/design/menu-items.md): one danger risked and one fight among the four, whoever goes first and whichever
+  // band it is, the aim's own of two; the others in the rest (28 December: a lit switch had been risked twice).
+  it('holds one risk and one fight among the four while there is anything else to do', () => {
+    const c = (choice: string, kind: Candidate['kind'], order: number, does?: string): Candidate =>
+      ({ choice, label: choice, command: choice, kind, whys: ['own'], order, marks: [], ...does ? { does } : {} });
+    const cands = [c('hounds', 'attack', 0), c('charge', 'attack', 1), c('risk_sibyl', 'way', 2, 'risk'),
+      c('risk_benet', 'way', 3, 'risk'), c('look', 'act', 4), c('back', 'way', 5)];
+    const filled = Offers.scene([], [], cands);
+    expect(filled.primary.map(o => o.choice)).toEqual(['hounds', 'risk_sibyl', 'look', 'back']);
+    expect(filled.rest.map(o => o.choice).sort()).toEqual(['charge', 'risk_benet']);
+    const led = (choice: string, continues?: true): Promoted => ({ choice, command: choice, label: choice,
+      aspects: [], marks: [], whys: ['own'], ...continues ? { continues } : {} }) as never;
+    const gold = Offers.scene([led('hounds'), led('charge', true)], [], cands).primary.map(o => o.choice);
+    expect(gold.filter(x => ['hounds', 'charge'].includes(x))).toEqual(['charge']);
   });
   // Where there is less, what there is, and nothing made up; one wait among the four while there is anything else to
   // do, its other lengths the Wait lens's ("Wait" beside "Wait an hour" was one choice told twice: M22's review).

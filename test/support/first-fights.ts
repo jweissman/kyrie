@@ -26,7 +26,7 @@ export class FirstFights {
   // The acts that are a rest, whatever gives a Second Wind back (Ability.recharges 'rest': any rest).
   static readonly rest = /^(rest|take_lodging|take_healing|camp|bed|work_keep|take_lodging_guest)/;
   static async walk(seed: string, player: Walked['player'], most = 2): Promise<Walked> {
-    const s = player === 'gold' ? await this.gold(seed, most) : await this.careful(seed);
+    const s = player === 'gold' ? await this.gold(seed, most) : await this.careful(seed, most);
     const history = s.campaign.history, fights = this.fights(history).slice(0, most);
     const talked = history.filter(e => e.action.startsWith('talk_round(') && e.result !== 'failure').length;
     return { seed, player, fights, talked, history };
@@ -42,9 +42,13 @@ export class FirstFights {
     for (let i = 0; i < 6 && s.campaign.running; i++) { if (!await h.step()) { break; } }
     return s;
   }
-  // The careful player's first expedition, from the town down and back.
-  private static async careful(seed: string): Promise<PlaySession> {
-    await QuantityExpeditions.run(1, { grammar: true }, seed);
+  // The careful player's first expedition, from the town down and back; and the second with it, played from the start
+  // again, where the first came home hurt from its one fight (s4's two wolves, 28 December).
+  private static async careful(seed: string, most: number): Promise<PlaySession> {
+    for (const trips of [1, 2]) {
+      await QuantityExpeditions.run(trips, { grammar: true }, seed);
+      if (this.fights(QuantityExpeditions.session!.campaign.history).length >= most) { break; }
+    }
     return QuantityExpeditions.session!;
   }
   static fights(history: readonly CampaignEvent[]): Fight[] {

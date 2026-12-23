@@ -70,10 +70,10 @@ Feature: Aims and the gold thread
     In: World › Gold to the help
     Test: leads one alone from the shrine to the stair and to Alma by gold, and she goes along
 
-  Scenario: gilds one way at a time toward the pump-room spider, by the help, to the stair
+  Scenario: gilds one way at a time toward the job taken, by the help, to the stair
     Spec: test/features/world/gold-to-help.pin.test.ts
     In: World › One thread of gold to the help
-    Test: gilds one way at a time toward the pump-room spider, by the help, to the stair
+    Test: gilds one way at a time toward the job taken, by the help, to the stair
 
   Scenario: leaves Hadrian at the shrine by gold, the aim followed, on pufopude
     Spec: test/features/world/gold-to-help.pin.test.ts
