@@ -6,15 +6,15 @@ import { HeadWatch } from './head-watch';
 // the panel stands under the head (a phone, an upright tablet), the panel is never less tall than what it must hold
 // (--need: the newest paragraph whole, OR-243, and the rows under it with their reserved line); where the head as it
 // is would stand in that room, it is set smaller (compact: its words smaller, its lines closer), then to its name,
-// where and how deep, and the purse (least), then lifted into the band over the safe zone (lifted: it is read, never
-// touched), each as wide as what stands beside it leaves (the rail, the game's mark); and last, should even that not
-// do, cut at its foot rather than drawn under the telling. At 390 by 844 Wenna's eight lines and the four rows had
+// where, when and how deep, and the purse (least), then lifted into the band over the safe zone (lifted: it is read,
+// never touched), each as wide as what stands beside it leaves (the rail, the game's mark); and last, should even that
+// not do, cut at its foot rather than drawn under the telling. At 390 by 844 Wenna's eight lines and the four rows had
 // needed 608 px beside a head of 233, and Strike a match stood past the window's foot, reached by the keys alone. The
 // painting stays whole behind; what the head leaves out is the Book's and the telling's. Beside the panel (a wide
 // screen) the head has its own room and is never set smaller.
-// All that is told has the room too, as far as three tenths of the screen (--told, rest.css; OR-10892, the phone run of
-// 28 December: Morrow's surrender, eleven lines, in a box of a line and a half under a head of 140 px), and gives it
-// back before the head is cut.
+// All that is told has the room too, as far as three tenths of the screen (--told, rest.css; OR-10892, the phone run
+// of 28 December: Morrow's surrender, eleven lines, in a box of a line and a half under a head of 140 px), and gives
+// it back before the head is cut, and wherever it would come up under the rail over it.
 export class HeadYield {
   static readonly steps = ['compact', 'least', 'lifted'] as const;
   // Between the head's foot and the telling's top, and between the head and what stands beside it.
@@ -39,6 +39,7 @@ export class HeadYield {
     Scrolled.newest(told);
     told.style.setProperty('--told', `${Scrolled.all(told)}px`);
     HeadYield.need(el, { focus, told, rows });
+    HeadYield.underRail(el, { focus, told, rows });
     // Beside the panel, not over it (a wide screen): the head keeps its room, and the panel its own measure.
     if (focus.getBoundingClientRect().left >= card.getBoundingClientRect().right) { delete el.dataset.over; return; }
     el.dataset.over = '';
@@ -58,9 +59,7 @@ export class HeadYield {
       if (HeadYield.fits(el, card, focus)) { return; }
     }
     // With the head at its least and still no room, the telling gives back what it takes past its newest paragraph.
-    const over = HeadYield.foot(el, card) - HeadYield.room(focus), least = parseFloat(getComputedStyle(told).minHeight);
-    told.style.setProperty('--told', `${Math.max(0, Math.floor(least - over))}px`);
-    HeadYield.need(el, { focus, told, rows });
+    HeadYield.giveBack(el, { focus, told, rows }, HeadYield.foot(el, card) - HeadYield.room(focus));
     if (HeadYield.fits(el, card, focus)) { return; }
     const room = HeadYield.room(focus) - card.getBoundingClientRect().top;
     el.style.setProperty('--head-h', `${Math.max(0, Math.floor(room))}px`);
@@ -80,6 +79,19 @@ export class HeadYield {
     const f = getComputedStyle(focus);
     el.style.setProperty('--need', `${Math.ceil(parseFloat(getComputedStyle(told).minHeight) + rows.offsetHeight
       + parseFloat(f.paddingTop) + parseFloat(f.paddingBottom))}px`);
+  }
+  // What the telling takes past its newest paragraph given back, as many pixels as it stands over what is above it.
+  private static giveBack(el: HTMLElement, at: Record<'focus' | 'told' | 'rows', HTMLElement>, over: number) {
+    const least = parseFloat(getComputedStyle(at.told).minHeight);
+    at.told.style.setProperty('--told', `${Math.max(0, Math.floor(least - over))}px`);
+    HeadYield.need(el, at);
+  }
+  // Never up under the rail where it stands over the panel (a phone): the first line had lain behind its marks.
+  private static underRail(el: HTMLElement, at: Record<'focus' | 'told' | 'rows', HTMLElement>) {
+    const rail = el.querySelector<HTMLElement>('.scene-rail')?.getBoundingClientRect();
+    if (!rail?.height || rail.top > at.rows.getBoundingClientRect().top) { return; }
+    const over = rail.bottom - HeadYield.room(at.focus);
+    if (over > 0) { HeadYield.giveBack(el, at, over); }
   }
   private static room(focus: HTMLElement): number {
     return focus.getBoundingClientRect().top + parseFloat(getComputedStyle(focus).paddingTop) - HeadYield.clear;
