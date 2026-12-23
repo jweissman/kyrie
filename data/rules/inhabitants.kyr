@@ -314,6 +314,12 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   // Warned off where it has nowhere of its own to fall back to (a deep site's band, DeepParley), it does not stay to be
   // warned again: once the company has gone, it quits the place, and whoever comes by finds where it was empty.
   Relation quit(group).
+  // A band overcome without a killing, for good: talked round, faced down, bought or yielding, it lets the company be (a
+  // lie holds a night, and is no peace); or it has quit the place; or it was put to flight with no refuge to come back
+  // from. The company has the experience of whoever of it still stands, once, as if they had been beaten (Overcome;
+  // OR-10662), and never again if it comes to blows after. One gone round, or stolen by, is not overcome.
+  Query overcome(g: group, c: group) means tolerates(g, c) and not deceived(g, c)
+    and (spokenTo(g, c) or yielded(g, c) or tribute(g) > 0) or quit(g) or routed(g) and not refuge(g, ?r).
   // What changes a deep level's known ground (DeepKnown): a band there that does not let the company be, and a trap set
   // on a way.
   Query stirs(p: place, c: group) means at(?g, p) and able(?g) and not tolerates(?g, c) and not company(?g).

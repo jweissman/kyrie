@@ -1,6 +1,7 @@
 import type { CreatureStore } from '../creature-store';
 import type { CombatEvent } from '../model';
 import { FieldUse } from './field-use';
+import { Overcome } from './overcome';
 import { World, ModuleWriter, type Change, Milestones, ObservationText, type Predicate } from 'kyr-lang';
 import type { CampaignDefinition, InstalledModule } from './definition';
 import type { ModuleStatus } from './campaign-types';
@@ -54,6 +55,7 @@ export class Progression {
         }
       }
     }
+    Overcome.award(world, definition, seen, award);
     // And the milestones achieved since (What Tessary Owes: a company grows by what it resolves, not only by fights).
     Progression.milestones(world, seen, award, { definition, player });
   }
