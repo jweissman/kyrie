@@ -1,5 +1,6 @@
 import type { PlaySession } from '../../src/session/play-session';
 import { ScreenModel } from '../../src/ui/screen-model';
+import { FreshSeeds } from '../../src/world/fresh-seeds';
 
 // The five expeditions' company made ready to go down (OR-1920): what it buys in the town, what it keeps, and the
 // stair below the woods, the secure way in (data/generation/town/below.kyrt), made ready to go on from as a player
@@ -14,6 +15,16 @@ export interface Stager {
   walk(s: PlaySession, to: string): Promise<void>;
 }
 export class QuantityStaging {
+  // The expeditions are made only of a life begun in the reference game's town, as a new life rolled for no people is
+  // (FreshSeeds): elsewhere the deep is no place beside it. s8's first town is a dwarf's in the mountains, its deep
+  // under the vault under the town and past the vault's keeper: the first trip, following the gold, never came there,
+  // and the second threw at the shop's counter for a way the company does not know, and the rules rightly give none
+  // (OR-10544).
+  static begins(seed: string): void {
+    if (!FreshSeeds.referenced(seed)) {
+      throw new Error(`No expeditions are made on ${seed}: its first town is not the reference game's (FreshSeeds)`);
+    }
+  }
   static readonly stair = 'region__s1_ud';
   static readonly waiting = 'region__s1_ud_waiting';
   // The gear the company goes down with, never sold (the jar of noonlight the halls' bane, OR-1620; the cloth, herbs

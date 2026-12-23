@@ -61,3 +61,49 @@ describe('the gold at low health, the way on into somewhere not yet been', () =>
     expect(t.gold.map(a => a.label)).toEqual(["To the barrow's mouth"]);
   }, 30000);
 });
+
+// With no aim followed (OR-10542, 28 December): s4's gold-follower at four of fourteen came out of the workings to the
+// stair, whose two ways, both gone by, led in the order they are listed, the way in first, and went out, in, and
+// stopped. Hurt so, the way toward the bed leads, and at the bed whoever gives it; whole, the ways lead as before.
+// Plain, never gold: gold is an aim's alone.
+const workings = `
+  Place town "Holm" is settlement at 0, 0.
+  Place inn "the inn" is room within town at 0, 0 indoors.
+  Place store "the store" is room within town at 1, 1 indoors.
+  Place yard "the yard" is room within town at 0, 1 outdoors.
+  Place stair "the stair under the stones" is room within town at 0, 2 underground 1 down.
+  Place dig "the old workings" is site within town at 0, 3.
+  Place mouth "the mouth of the workings" is room within dig at 0, 3 underground 1 down.
+  Passage inn_door "the inn's door" is door between inn and yard.
+  Passage store_door "the store's door" is door between yard and store.
+  Passage adit "the way in" is path between stair and mouth.
+  Passage steps "the steps" is stair between yard and stair.
+  Company party "You" of 1 at yard. Initially Set quantity(party, gold) to 5.
+  Person keeper "Branwen" at inn { Profession priest. Peaceable. Offers lodging "a pallet by the fire" for 1 coin. }
+  Goal false.`;
+describe('a company badly hurt, with no aim followed', () => {
+  const walked = async (...steps: string[]) => {
+    const t = await Tiny.start(workings, { horizon: ['services', 'needs', 'discovery'], party: [{ name: 'Tam', raceId: 'human',
+      classId: 'warrior' }] });
+    for (const step of steps) { await t.perform(step); }
+    return t;
+  };
+  const low = (most: number) => Math.floor(most / 2) - 1;
+  const led = (t: Tiny) => t.glance.acts.map(a => a.label);
+  const about = ['go(t__inn_door,t__inn)', 'go(t__inn_door,t__yard)', 'go(t__store_door,t__store)',
+    'go(t__store_door,t__yard)', 'go(t__steps,t__stair)', 'go(t__adit,t__mouth)', 'search(t__mouth)'];
+  it('is led from the stair up toward the bed, not in again, and plain', async () => {
+    const t = Hurt.to(await walked(...about), low);
+    await t.perform('go(t__adit,t__stair)');
+    expect(led(t)[0]).toBe('Up to the yard');
+    expect(t.gold).toEqual([]);
+  }, 30000);
+  it('is led as before, whole', async () => {
+    const t = await walked(...about, 'go(t__adit,t__stair)');
+    expect(led(t)[0]).toBe('Into the old workings');
+  }, 30000);
+  it('is led at the bed to whoever gives it, before the shops not yet seen', async () => {
+    const t = Hurt.to(await walked('go(t__inn_door,t__inn)'), low);
+    expect(led(t)[0]).toBe('Talk to Branwen');
+  }, 30000);
+});

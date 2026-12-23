@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { QuantityExpeditions } from '../../scripts/quantity/expeditions';
+import { QuantityEarnings } from '../../scripts/quantity/earnings';
+import { FreshSeeds } from '../../src/world/fresh-seeds';
 
 // The five expeditions' explicit branches for OR-1392's grammars (scripts/quantity/expeditions.ts): a band that talks
 // is answered with the words the page gives the best odds, talking round before a lie before a warning where they are
@@ -54,4 +56,17 @@ describe('the expeditions\' answers', () => {
       'go(a,b)'].map(id => QuantityExpeditions.answer(id))).toEqual(['fight', 'lie', 'threaten', 'ask', 'listen', 'work',
       undefined]);
   });
+});
+
+// s8 begins in a dwarf's mountain town whose deep lies under the vault under it, and no new life is rolled there: the
+// expeditions had played it one trip, and thrown on the second for a way the company does not know (OR-10544).
+describe('the lives the five expeditions are made on', () => {
+  it('are each begun in the reference game\'s town, those of the wider reading and the page\'s pool too', () => {
+    const lives = [...QuantityExpeditions.seeds, ...QuantityExpeditions.wider, ...QuantityEarnings.seeds];
+    expect(lives.filter(seed => !FreshSeeds.referenced(seed))).toEqual([]);
+  });
+  it('are none other: a life begun elsewhere is refused before it is played, and says why', async () => {
+    await expect(QuantityExpeditions.run(0, { grammar: true }, 's8')).rejects
+      .toThrow('No expeditions are made on s8: its first town is not the reference game\'s');
+  }, 60_000);
 });

@@ -60,7 +60,7 @@ export class AimContinuity {
   }
   private static aimed(campaign: CampaignView, screen: Screen, at: Led): Aimed {
     const { acts, cands } = at, lead = AimLeading.at(campaign, screen);
-    if (!Undertakings.followed(campaign) || !lead) { return this.unaimed(campaign, screen, at) ?? { acts }; }
+    if (!Undertakings.followed(campaign) || !lead) { return this.unaimed(campaign, screen, at); }
     // Where the aim's fight would end the one who goes alone (Outmatched's help), the aim's way is no step: someone to
     // take along is led, and said (OR-412: thorn's lone warrior had been led down to the she-bear and the keeper).
     // A demand met is the step; one nothing here meets is said only where no keeper beyond nor shut place says more
@@ -264,12 +264,13 @@ export class AimContinuity {
   // Else, with an aim held and none followed, offered to be taken up (HeldActs.follow), that is what stands, said,
   // and never gold (the owner, 12 November: gold comes only with an aim chosen): a life whose errand was seen through
   // (the sister's cloak-pin taken up at the wood's top) had been led nothing gold and told nothing (OR-9649).
-  private static unaimed(campaign: CampaignView, screen: Screen, at: Led):
-    { acts: Promoted[]; continuance: Continuance } | undefined {
+  // And the one who plays badly hurt, a way on what leads: the way toward a healer or a bed first (AimHurt.homeward).
+  private static unaimed(campaign: CampaignView, screen: Screen, at: Led): Aimed {
     const care = at.s.down ? this.care(campaign, screen, at) : undefined;
     if (care) { return care; }
-    return HeldActs.follow(screen) ? { acts: at.acts, continuance: { kind: 'frontier', said: this.unfollowed } }
-      : undefined;
+    const acts = AimHurt.homeward(campaign.playerActor, screen, at.acts,
+      () => this.bed(campaign, screen, at.cands.filter(c => !c.held)).bed);
+    return HeldActs.follow(screen) ? { acts, continuance: { kind: 'frontier', said: this.unfollowed } } : { acts };
   }
   static readonly unfollowed = 'No aim is followed. One you hold is yours to take up.';
   private static care(campaign: CampaignView, screen: Screen, at: Led):

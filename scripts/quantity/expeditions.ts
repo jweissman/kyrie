@@ -92,7 +92,7 @@ export class QuantityExpeditions {
   // watch: a long-horizon runner's (scripts/soak), given the life as it begins and asked before each expedition
   // whether to go on (OR-7364: expeditions until the life ends or its cap).
   static async run(trips = 5, policy: Policy = { grammar: true }, seed = this.seed, watch?: Watch): Promise<Trip[]> {
-    this.policy = policy;
+    QuantityStaging.begins(seed); this.policy = policy;
     this.found = new Set();
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', seed, '--as', this.as,
       '--opening', 'none', '--origin', this.origin]));
