@@ -18,6 +18,7 @@ see it in context.
 | Ask a companion's calling | `memberOf(?m, party) and hasCalling(?m, calling_mage)` for one in the company (recruited ones are members); `travelsWith(?h, party) and memberOf(?m, ?h) and hasCalling(?m, calling_mage)` for an escort who only travels with it | Callings are on the member, not the person's own name (M19-183; `test/hired-calling.test.ts`). |
 | Charge for something said | `On discuss { Decrease quantity(actor, gold) by 5. }` in a Topic | As the debt's "Pay" topic does (`data/origins/debt/origin.kyr`). |
 | Say what an aim is about | `Objective x when … toward keeper "…"`; `toward crypt by yard` where it is gone to by somewhere else first | The page leads there and to nothing else its words name; `bin/kyrie lint` advises where an aim without one is ambiguous (M19-225). |
+| Say something of every way in a kind of place | `Entity sheer: law "the hanging links" needing rope.` and `Initially Assert law(ledge, sheer).` | Also `one way down [unless P]` and `opening when P "…"`, `?place` being the place under it. It holds for all within the place. |
 | A thing hidden until found | `Item x "…" is kind at place hidden until fact` with a `Discovery fact "…" { Found by searching place "…". }` | The fact may also be taught by a rule or a topic. |
 
 ## In a journey (a spec played by the page's labels)

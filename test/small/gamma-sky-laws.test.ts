@@ -9,9 +9,12 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 const call = (name: string, ...args: string[]) => ModuleWriter.call(name, ...args);
 const sky = `
   Place upper "Mero, the upper isle" is room at 0, 0 outdoors.
-  Place lower "Nacre, the lower isle" is room at 0, 2 outdoors.
+  Place lower "Nacre, the lower isle" is room at 0, 2 outdoors 1 down.
   Place basin "the receiving basin" is room within lower at 0, 2 outdoors.
-  Passage fall "the waterfall between Mero and Nacre" is drift between upper and basin one way taking 10 minutes.
+  Entity open_sky: law "the open sky" one way down unless updraft(?place).
+  Initially Assert law(upper, open_sky). Initially Assert law(lower, open_sky).
+  Query updraft(p: place) means at(?k, p) and state(?k, caught).
+  Passage fall "the waterfall between Mero and Nacre" is drift between upper and basin taking 10 minutes.
   Company party "You" of 1 at upper.
   Entity sky: terrainkind "sky".
   Kind sky_jar "a sealed jar of green clay" is gear worth 0 weighing 0.
@@ -31,16 +34,14 @@ const sky = `
     On success { Assert falling(jar). Assert at(jar, upper). }
     Result "The jar turns once in the white air, enters the fall, and is gone below.".
   }
-  Rule gravity when falling(?x) and at(?x, upper) {
-    Retract at(?x, upper). Assert at(?x, basin). Retract falling(?x).
+  Rule gravity when falling(?x) and at(?x, ?high) and connects(?way, ?high, ?low) {
+    Retract at(?x, ?high). Assert at(?x, ?low). Retract falling(?x).
   }
   Thing kite "the wind-kite above the basin" at basin {
     State furled "The kite lies spread on the stone, its lift-lines crossed and loose.".
     State caught "The kite fills like a lung and tugs at the line toward Mero.".
     Change raise "Raise the wind-kite in the updraft" from furled to caught.
   }
-  Passage lift "the wind-kite's upward climb" is drift between basin and upper one way
-    opening when state(kite, caught) taking 20 minutes.
   Action lower_jar(actor: group) "Take the jar from the receiving basin" {
     Requires able(actor) and company(actor) and at(actor, basin) and at(jar, basin).
     On success { Give jar to actor. }
@@ -133,13 +134,13 @@ describe('Gamma sky laws', () => {
     expect(t.world.test(call('knows', 'party', 't__falling_bell'))).toBe(true);
   });
 
-  it('allows an authored updraft route while gravity alone has no return', async () => {
+  it('lifts the way up again while an updraft holds, as the law excepts', async () => {
     const t = await start(sky);
     await atBasin(t);
-    expect(t.journey.choices().some(choice => choice.command.includes('t__lift')
+    expect(t.journey.choices().some(choice => choice.command.includes('t__fall')
       && choice.command.includes('t__upper'))).toBe(false);
     await t.play('Raise the wind-kite in the updraft');
-    const lift = t.journey.choices().find(choice => choice.command.includes('t__lift')
+    const lift = t.journey.choices().find(choice => choice.command.includes('t__fall')
       && choice.command.includes('t__upper'));
     expect(lift).toBeDefined();
     await t.perform(lift!.command);

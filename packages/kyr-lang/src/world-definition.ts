@@ -54,6 +54,10 @@ export interface ExitDefinition {
 export interface Entity {
   creatureId?: string; id: string; type: string; name: string; space?: PlaceDefinition; exit?: ExitDefinition;
   effect?: string;
+  // What a law says of every way of the places under it, in a Passage's own words (OR-10605): lowered into those ways
+  // once a module's files are joined (WayLaws), and gone from then on. falls: one way down, but while `unless` holds.
+  law?: { falls?: { unless?: Predicate }; needs?: string[]; openings?: { when: Predicate; shut?: string }[];
+    into?: { needs: string[]; to?: string; kind?: string; id?: string } };
   // A warning, onslaught or plea that carries its voices into a rule through a bound fact.
   lines?: EventLine[];
   // What a place is called by a company that does not know the fact naming it ("a lone tower").

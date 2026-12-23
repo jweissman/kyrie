@@ -66,39 +66,36 @@ Module circus "Wapshott's Peregrine Circus" {
   Place wagons_c "the ring of living-wagons" is room within town_c at 6, 0.
   Place beasts_c "the menagerie tent" is room within town_c at 5, 2 indoors.
 
+  // Each ground's tents and wagons are there only while the circus is: no way of theirs is open till it comes.
+  Query pitchedAt(p: place) means groundOf(p, ?g) and here(?g).
+  Entity showground: law "a showground" opening when pitchedAt(?place).
+  Initially Assert law(ring_a, showground). Initially Assert law(yard_a, showground). Initially Assert law(wagons_a, showground). Initially Assert law(beasts_a, showground).
+  Initially Assert law(ring_b, showground). Initially Assert law(yard_b, showground). Initially Assert law(wagons_b, showground). Initially Assert law(beasts_b, showground).
+  Initially Assert law(ring_c, showground). Initially Assert law(yard_c, showground). Initially Assert law(wagons_c, showground). Initially Assert law(beasts_c, showground).
   Passage tober_lane_a "the field gate" is gate between edge_a and tober_a taking 5 minutes.
   Passage tober_lane_b "the field gate" is gate between edge_b and tober_b taking 5 minutes.
   Passage tober_lane_c "the field gate" is gate between edge_c and tober_c taking 5 minutes.
   Passage flap_a "the flap of the big top" is doorway between tober_a and ring_a
-    opening when here(tober_a) and (not showOn(wapshotts) or admitted(party)).
+    opening when not showOn(wapshotts) or admitted(party).
   Passage flap_b "the flap of the big top" is doorway between tober_b and ring_b
-    opening when here(tober_b) and (not showOn(wapshotts) or admitted(party)).
+    opening when not showOn(wapshotts) or admitted(party).
   Passage flap_c "the flap of the big top" is doorway between tober_c and ring_c
-    opening when here(tober_c) and (not showOn(wapshotts) or admitted(party)).
-  Passage back_a "the way round behind the big top" is path between tober_a and yard_a taking 2 minutes
-    opening when here(tober_a).
-  Passage back_b "the way round behind the big top" is path between tober_b and yard_b taking 2 minutes
-    opening when here(tober_b).
-  Passage back_c "the way round behind the big top" is path between tober_c and yard_c taking 2 minutes
-    opening when here(tober_c).
-  Passage wagon_steps_a "the gap between the wagons" is path between yard_a and wagons_a taking 1 minute
-    opening when here(tober_a) "Nobody lives here when the circus is away.".
-  Passage wagon_steps_b "the gap between the wagons" is path between yard_b and wagons_b taking 1 minute
-    opening when here(tober_b) "Nobody lives here when the circus is away.".
-  Passage wagon_steps_c "the gap between the wagons" is path between yard_c and wagons_c taking 1 minute
-    opening when here(tober_c) "Nobody lives here when the circus is away.".
-  Passage ring_curtain_a "the ring curtain" is doorway between ring_a and yard_a
-    opening when here(tober_a) "There is no ring here now.".
-  Passage ring_curtain_b "the ring curtain" is doorway between ring_b and yard_b
-    opening when here(tober_b) "There is no ring here now.".
-  Passage ring_curtain_c "the ring curtain" is doorway between ring_c and yard_c
-    opening when here(tober_c) "There is no ring here now.".
+    opening when not showOn(wapshotts) or admitted(party).
+  Passage back_a "the way round behind the big top" is path between tober_a and yard_a taking 2 minutes.
+  Passage back_b "the way round behind the big top" is path between tober_b and yard_b taking 2 minutes.
+  Passage back_c "the way round behind the big top" is path between tober_c and yard_c taking 2 minutes.
+  Passage wagon_steps_a "the gap between the wagons" is path between yard_a and wagons_a taking 1 minute.
+  Passage wagon_steps_b "the gap between the wagons" is path between yard_b and wagons_b taking 1 minute.
+  Passage wagon_steps_c "the gap between the wagons" is path between yard_c and wagons_c taking 1 minute.
+  Passage ring_curtain_a "the ring curtain" is doorway between ring_a and yard_a.
+  Passage ring_curtain_b "the ring curtain" is doorway between ring_b and yard_b.
+  Passage ring_curtain_c "the ring curtain" is doorway between ring_c and yard_c.
   Passage beast_flap_a "the menagerie flap" is doorway between tober_a and beasts_a
-    hidden until list_given opening when here(tober_a) and menagerieOpen(wapshotts) "There is no menagerie tent pitched here.".
+    hidden until list_given opening when menagerieOpen(wapshotts) "There is no menagerie tent pitched here.".
   Passage beast_flap_b "the menagerie flap" is doorway between tober_b and beasts_b
-    hidden until list_given opening when here(tober_b) and menagerieOpen(wapshotts) "There is no menagerie tent pitched here.".
+    hidden until list_given opening when menagerieOpen(wapshotts) "There is no menagerie tent pitched here.".
   Passage beast_flap_c "the menagerie flap" is doorway between tober_c and beasts_c
-    hidden until list_given opening when here(tober_c) and menagerieOpen(wapshotts) "There is no menagerie tent pitched here.".
+    hidden until list_given opening when menagerieOpen(wapshotts) "There is no menagerie tent pitched here.".
 
   Initially Assert groundRoom(tober_a, rk_tober, tober_a). Initially Assert groundRoom(tober_a, rk_ring, ring_a).
   Initially Assert groundRoom(tober_a, rk_yard, yard_a). Initially Assert groundRoom(tober_a, rk_wagons, wagons_a).

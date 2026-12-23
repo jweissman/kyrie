@@ -113,7 +113,16 @@ export class ModuleWriter {
       return `  Hazard ${entity.id} ${JSON.stringify(entity.name)} means ${JSON.stringify(entity.effect)}.`;
     }
     const name = entity.lines ? this.passage(entity.lines) : JSON.stringify(entity.name);
-    return `  Entity ${entity.id}: ${entity.type} ${name}${entity.creatureId ? ` bound to ${entity.creatureId}` : ''}.`;
+    return `  Entity ${entity.id}: ${entity.type} ${name}${entity.creatureId ? ` bound to ${entity.creatureId}` : ''}${this.law(entity.law)}.`;
+  }
+  // What a law says of the ways of its places, as it is written (LawPart).
+  private static law(law: Module['entities'][number]['law']): string {
+    if (!law) { return ''; }
+    const { falls, needs, into, openings } = law, end = into?.to ? `going to ${into.to}` : `from ${into?.id}`;
+    return [...falls ? [`one way down${falls.unless ? ` unless ${ModuleWriter.predicate(falls.unless)}` : ''}`] : [],
+      ...needs ? [`needing ${needs.join(' or ')}`] : [], ...into ? [`needing ${into.needs.join(' or ')} ${end}`] : [],
+      ...(openings ?? []).map(o => `opening when ${ModuleWriter.predicate(o.when)}${o.shut ? ` ${JSON.stringify(o.shut)}` : ''}`)]
+      .map(part => ` ${part}`).join('');
   }
   // Write the originating declaration. A generated receipt key is never a Kyr expression.
   private static rules(module: Module): string[] {

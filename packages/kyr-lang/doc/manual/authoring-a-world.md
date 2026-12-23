@@ -69,6 +69,23 @@ to whelm`) or from it (`needing rope from brink`): a company comes up the stairs
 to go down them, and the map draws one way (`test/fixtures/probes/one-way-need`; the Grand Tour's W2 wrote each such
 way as two one-way passages, and a rule to lift a company that could not climb out).
 
+What is true of every way in a kind of place is said once, by a law, in the words a passage says it of itself, and
+holds in each way with an end in a place the law is asserted of, or anywhere within it, whichever of the module's
+files writes the way (OR-10605):
+
+```text
+  Entity open_sky: law "the open sky" one way down unless updraft(?place).
+  Entity showground: law "a showground" opening when pitchedAt(?place) "There is only grass here now.".
+  Entity drowned: law "under the water" needing breath going to drowned.
+  Initially Assert law(ring, showground). Initially Assert law(yard, showground).
+```
+
+`?place` is the place under the law; where both ends are, both are asked. `one way down` goes by how deep each place
+is said to be (`Place eyrie … 1 down`, `Place shelf … 3 down`), and leaves two as deep as each other open both ways;
+what it excepts opens the way up again while it holds. `going to drowned`, the law's own name, is asked only of whoever
+crosses into a place under it. A way's own `needing` stands instead of its law's; its own `opening when` must hold as
+well as its law's. A way joined from another module, or made in play, is not under it.
+
 A way is offered by where it goes ("To the Kept Hall"), which gives a decoy away. One the module marks
 `Initially Assert unmarked(left_way).` is offered by its own name, "By the left-hand passage", until the company has
 been where it goes, or a rule retracts `unmarked(left_way)` (the script over it read): Let One Remember's F6, which

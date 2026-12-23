@@ -1,5 +1,5 @@
 {
- "version": "0.8.2",
+ "version": "0.8.3",
  "world": {
   "Arithmetic": "interface { kind, left, op, right }",
   "Asked": "interface { every?, ids, names, of? }",
@@ -143,6 +143,7 @@
   "KyrSeen": "interface { about?, id, sure?, text }",
   "KyrTrace": "interface { act, came?, changed, fired, identity?, reached, said? }",
   "LandChart": "interface { blocks?, cover, falls?, forms?, glosses?, grounds?, height, kinds?, parts, places, rivers, roads, rooms?, signs?, springs?, width }",
+  "LawSpec": "type NonNullable<Entity['law']>",
   "Lens": "type 'lens_talk' | 'lens_go' | 'lens_look' | 'lens_wait' | 'lens_search'",
   "Lesson": "class { static change }",
   "LineMark": "interface { depth, from?, of }",
@@ -324,16 +325,17 @@
   "VoiceWords": "class { static agreeing, static pronouns, static render }",
   "Voiced": "interface { id, tag }",
   "Watching": "interface { meanwhile?, until?, watchful? }",
+  "WayLaws": "class { static lower, static place }",
   "WikiIndex": "type ReadonlyMap<string, string>",
   "WikiSpan": "interface { link?, text }",
   "Wikilinks": "class { static has, static lines, static pattern, static plain, static resolve, static spans }",
-  "WorldConstructs": "class { static answer, static event, static given, static item, static offers, static passage, static quick, static recall, static states, static thing, static tried, static wayKinds, static wonders }",
+  "WorldConstructs": "class { static answer, static event, static given, static item, static offers, static opens, static passage, static quick, static recall, static shut, static states, static thing, static tried, static wayKinds, static wonders }",
   "WorldRule": "interface { again?, anchor?, by?, effects, heard?, held?, id, late?, lines?, place?, say?, settles?, teaches?, then?, upkeep?, when }",
   "parseAbility": "const"
  },
  "both": {
   "Entity": {
-   "is": "interface { alias?, creatureId?, effect?, exit?, id, lines?, name, role?, roles?, space?, type }",
+   "is": "interface { alias?, creatureId?, effect?, exit?, id, law?, lines?, name, role?, roles?, space?, type }",
    "why": "a thing of the world by its id, type and name, and what an author declared of it (a place's kind and grid, a way, its words and roles)"
   },
   "Instance": {

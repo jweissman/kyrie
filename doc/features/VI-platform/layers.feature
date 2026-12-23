@@ -25,6 +25,16 @@ Feature: Architecture and layers
       save, undone with its act, and shipped as the den's snapped dagger, which a smith makes a dagger for a coin
       (OR-10601)
 
+  Scenario: A kind of place has laws of its own: what its ways are is said once, of the kind, and holds in each of them
+    Spec: test/small/way-laws.test.ts
+    In: A kind of place (OR-10605)
+    Test: opens all its ways while its condition holds of each place, whichever file each way is in
+    Sources: DR-368; "Entity open_sky: law "the open sky" one way down unless updraft(?place)." and every place it is
+      asserted of, with all within it. A law says what a passage says (one way down, needing, opening when), and is
+      made what each way would have said, so nothing that reads a way knows of laws. Not of a way joined from another
+      module, or made in play. Shipped as the circus's grounds, whose twenty ways were each shut by hand while the
+      wagons were elsewhere (OR-10605)
+
   Scenario: Speech has terms and authority: a word given binds everyone who serves the giver, until it runs out or is broken
     Spec: test/small/word-given.test.ts
     In: A word given (OR-10604)
@@ -482,14 +492,6 @@ Feature: Architecture and layers
     Wanted: A terrain declares what it does to weather and to materials carried through it, asked once by every way.
       Today it is a name and a cost | the lead, 28 December, naming what the
       expressivity probes lack (gates.json: Eleven typed terrains to a floating city)
-    Status: open (28 Dec)
-    When: M22-gamma, Instruments
-
-  @OR-10605 @P3 @direction
-  Scenario: A kind of place has laws of its own
-    Wanted: A force or a rule (gravity's one way, an updraft's exception) is declared of a kind of place and holds in
-      all its passages. Today each passage declares it | the lead, 28 December, naming what the
-      expressivity probes lack (gates.json: One-way waterfall and released cargo; A state-gated updraft exception)
     Status: open (28 Dec)
     When: M22-gamma, Instruments
 

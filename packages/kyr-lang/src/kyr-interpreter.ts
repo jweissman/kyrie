@@ -4,6 +4,7 @@ import { ModuleParser } from './module-parser';
 import { ModuleCompiler } from './module-compiler';
 import { World } from './world';
 import { Transitions, type Plan, type Transition } from './transition';
+import { WayLaws } from './way-laws';
 import { KyrRest, type KyrFiring } from './kyr-rest';
 import { ObservationText } from './observation-text';
 import { KyrCoverage } from './kyr-coverage';
@@ -89,7 +90,8 @@ export class KyrInterpreter {
   }
   // A checked module begun: in the world its Initially changes make, or in a world given (a host's, as it begins); its
   // checks made by the dice given, else the reference's own.
-  static start(module: Module, state?: WorldState, dice: KyrDice = KyrD20.own): KyrInterpreter {
+  static start(parsed: Module, state?: WorldState, dice: KyrDice = KyrD20.own): KyrInterpreter {
+    const module = WayLaws.lower(parsed);
     const begun = state ? new World(module, state) : new World(module).apply(module.initial);
     return new KyrInterpreter(module, KyrRest.settle(begun, module.rules ?? []).world, dice);
   }

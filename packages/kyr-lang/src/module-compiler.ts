@@ -18,6 +18,7 @@ import { BoundVariables } from './bound-variables';
 import { ModuleDiagnosticText } from './module-diagnostic-text';
 import { VerbDeclarations } from './verb-declarations';
 import { WorldReceipts } from './world-receipts';
+import { WayLaws } from './way-laws';
 
 // Name lookups for one validation pass; validation reads every action, so linear scans make it quadratic.
 interface Lookup { entities: ReadonlyMap<string, Entity>; relations: Signature[]; predicates: Signature[] }
@@ -247,7 +248,8 @@ export class ModuleCompiler {
   // generated parsing, 20 November, §3; AX-04): the shared rules and a compiled module kept between campaigns are
   // joined into a definition uncopied, and a lowering in place had made each caller copy them whole first (0.18 s and
   // 0.21 s of a new world's install). goals: predicates checked over it in the same pass (see validate).
-  instantiate(definition: Module, seed: string, goals: readonly Predicate[] = []): Instance {
+  instantiate(written: Module, seed: string, goals: readonly Predicate[] = []): Instance {
+    const definition = WayLaws.lower(written);
     this.validate(definition, goals);
     const expressions = this.dice?.(`${seed}:module`), when = Settling.predicate.bind(Settling, expressions);
     const change = Settling.change.bind(Settling, expressions);

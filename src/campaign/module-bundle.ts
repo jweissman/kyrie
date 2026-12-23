@@ -2,8 +2,8 @@ import type { DeemValue } from 'deem';
 import { Costs } from '../costs'; import { Content } from '../content';
 import { RoleRequirements, type RoleContract } from './role-requirements';
 import { WorldConstructs, ModuleParser, KeptParses, TextHash, type VocabularyContext, type ReadAmong, type KindReads,
-  type Module, Diagnostics, type SourceFile, Superseded, Bringing, ModuleSource, type FileSource, SemanticRecords,
-  Routes, Caches, SceneMap, type WorldRule } from 'kyr-lang';
+  type Module, Diagnostics, type SourceFile, Superseded, WayLaws, Bringing, ModuleSource, type FileSource,
+  SemanticRecords, Routes, Caches, SceneMap, type WorldRule } from 'kyr-lang';
 import { ModuleKinds } from '../rules/module-kinds';
 import { RandomStreams } from '../rules/random-streams';
 import { ModuleAssembly, type AdventureManifest } from './module-assembly';
@@ -251,7 +251,7 @@ export class ModuleBundle {
   // for itself as it is read (a way's kind, a thing's state) is declared once; anything else declared twice is still
   // an error.
   private static merge(context: VocabularyContext, modules: Module[], part = false): Module {
-    const merged = this.joined(modules, part);
+    const merged = WayLaws.lower(this.joined(modules, part), part);
     WorldConstructs.given(context, merged); Routes.company(merged);
     return merged;
   }

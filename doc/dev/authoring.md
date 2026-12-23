@@ -134,6 +134,9 @@ Passage track "the track to Hollow Hill" is path between approach and mouth taki
 Passage steps "the steps down" is stair between mouth and hall.
 ```
 
+A rule that every way in a kind of place keeps (a climb that needs a rope, a tent there only while the circus is) is
+said once: `Entity sheer: law "the hanging links" needing rope.`, `Initially Assert law(ledge, sheer).`
+
 Name a place as what it is ("the taproom", "the crypt"): its painting is chosen from those words (§9).
 
 **Persons, things and facts.**

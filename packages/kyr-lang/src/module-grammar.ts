@@ -354,8 +354,9 @@ export class ModuleGrammar {
     return { field: 'verb', value: { name: name.sourceString, parameters: ModuleGrammar.list(parameters),
      phrase: ModuleGrammar.ast(phrase), lowering: ModuleGrammar.ast(change) } };
   }
-  static Entity(_entity: Node, id: Node, _colon: Node, type: Node, passage: Node, binding: Node, _dot: Node): Field {
-    return InformationParser.entity(id, type, passage, binding);
+  static Entity(_entity: Node, id: Node, _colon: Node, type: Node, passage: Node, binding: Node, law: Node,
+    _dot: Node): Field {
+    return InformationParser.entity(id, type, passage, { binding, law });
   }
   static Action(_action: Node, id: Node, parameters: Node, name: Node, once: Node, place: Node, along: Node,
     price: Node, _open: Node, parts: Node, _close: Node): Field {
