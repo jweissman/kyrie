@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
-import type { Choice, Frame } from '../../src/creation/protocol';
+import type { Frame } from '../../src/creation/protocol';
+import type { Choice } from '../../src/presentation/choice-list';
 import { ReaderApp, type AppState } from '../../web/reader/reader-app';
 
 // A journey set out on from the scene is walked on the map, hex by hex to where it came to, and the scene is back at
