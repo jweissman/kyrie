@@ -15,6 +15,11 @@ Ontology atlas "the Atlas" {
   // What an opportunity is to the company, in words, and its colour where it has one. Ordered: the first toned aspect
   // an act has is its colour (the followed aim's gold strictly first, then a danger seen, then the most particular).
   Form Aspect(tone: Tone?, sign: string, plain: string, emblem: string?) named ordered.
+  // What keeps an aspect's promise: a kind of thing that comes of the act it is drawn on (src/campaign/act-answers.ts
+  // names them all: the engine's typed consequences, and what the thing acted on answers with), any one of an aspect's.
+  // Every judge of a promise kept reads this and nothing else (src/cli/runner-fidelity.ts; OR-10740, DR-369). An
+  // aspect with none promises nothing a press is judged by: gold is the player's own aim, held by the gold's contract.
+  Form Keeps(aspect: Aspect, by: string).
   // How many places off, along the ways the company can see from where it stands, it perceives an aspect
   // (src/presentation/perception.ts; the owner, 11 November: perception range is not actionability): for anyone, or
   // by a capability the company has (a perk, a calling's gift). The farthest it has is its reach; none, it perceives
@@ -39,6 +44,30 @@ Aspect knowledge "to learn" tone blue sign "ℹ" plain "i".
 Aspect wonder "uncanny" tone violet sign "✧" plain "~".
 Aspect companionship "a companion" sign "&" plain "&" emblem "companion".
 Aspect exploration "worth a look" sign "◇" plain "+".
+// A danger is met: whoever is there roused, talked round, warned off or fought, or the harm of it taken.
+Keeps danger_met aspect danger by "confronted".
+Keeps danger_fought aspect danger by "fight-ended".
+Keeps danger_taken aspect danger by "health".
+// Something gained is the company's: a thing or coin come to it, never coin spent; a lesson or a spell had; or someone
+// moved to act by what it told them.
+Keeps gain_had aspect payoff by "acquired".
+Keeps gain_taught aspect payoff by "learned".
+Keeps gain_moved aspect payoff by "swayed".
+// Something learned is known; or a try at a thing shows how it works.
+Keeps lesson_known aspect knowledge by "learned".
+Keeps lesson_tried aspect knowledge by "tried".
+// The uncanny answers: the marvel itself changed, its power let loose, or what it had to tell or to give.
+Keeps marvel_changed aspect wonder by "answered".
+Keeps marvel_struck aspect wonder by "struck".
+Keeps marvel_told aspect wonder by "learned".
+Keeps marvel_gave aspect wonder by "acquired".
+Keeps comrade_joined aspect companionship by "joined".
+Keeps comrade_willing aspect companionship by "willing".
+Keeps country_seen aspect exploration by "arrived".
+Keeps country_learned aspect exploration by "learned".
+Keeps country_met aspect exploration by "confronted".
+Keeps country_tried aspect exploration by "tried".
+Keeps country_changed aspect exploration by "answered".
 // A possible companion one place off, for anyone; a Gregarious company (a perk or a bard's gift, not yet in the game)
 // three.
 Reach companion aspect companionship places 1.

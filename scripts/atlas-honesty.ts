@@ -83,7 +83,7 @@ export class AtlasHonesty {
   // An Atlas mark: an aspect drawn in its colour (Emphasis.tones), or someone who might join (an icon); what a row
   // bears with no colour (exploration, a way leading on) is no mark of the Atlas, its promise read and told apart.
   static marked(aspect: Aspect): boolean {
-    return !!RunnerFidelity.brings[aspect] && (!!Emphasis.tones[aspect] || aspect === 'companionship');
+    return !!RunnerFidelity.keeps[aspect] && (!!Emphasis.tones[aspect] || aspect === 'companionship');
   }
   private static breach(where: { route: string; turn: number; at: string }, row: string, aspect: Aspect,
     why: HonestyBreach['why']): HonestyBreach {
