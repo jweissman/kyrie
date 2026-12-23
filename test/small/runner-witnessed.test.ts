@@ -11,7 +11,7 @@ import { QuantityWalks } from '../../scripts/quantity/walks';
 describe('a row witnessed by what its mark was made of', () => {
   const leave: Offered = { id: 'take_leave(wat)', label: 'Take your leave', aspects: [], type: 'other', marks: [] };
   const marks = { of: () => ({ gilded: true, leaves: [{ id: 'go(green,lane)',
-    witnesses: [{ id: 'go(green,lane)', aspects: ['undertaking'], kind: 'direct' }] }] }) } as unknown as TerminalMarks;
+    witnesses: [{ id: 'go(green,lane)', aspects: ['undertaking'], reach: { undertaking: 'now' } }] }] }) } as unknown as TerminalMarks;
   it('carries the step\'s witness on the leave, and the census finds it there', () => {
     type Out = Parameters<typeof RunnerOffer.marked>[0];
     const out = RunnerOffer.marked({ offer: { primary: [leave], rest: [] }, under: [] } as unknown as Out, marks);

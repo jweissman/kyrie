@@ -7,11 +7,15 @@
 // A breach is a mark unwitnessed or unkept, named by its colour and the place it was drawn; a check's promise not
 // brought on the one roll a copy replays is its success's, told apart and not counted. The census measures; its
 // breaches are filed as defects (doc/architecture/bugs.md), and its count held by a ratchet that only falls.
-//   bun scripts/atlas-honesty.ts [routes=golden,cold-2,...] [--json out.json] [--update]
+// And over every surface that draws a mark (AtlasSurfaces, OR-10741: the rows of every page, what openers hold, the
+// lenses and their marks, the closed diamond, the ways, the map, the likenesses), each aspect a row is marked with, by
+// where its mark says it is kept (now, inside, toward) and whether any act it stands for keeps it: one table by
+// surface, aspect and reach. An act is pressed once at a place for an aspect, however many surfaces mark it.
+//   bun scripts/atlas-honesty.ts [routes=golden,cold-2,...] [--turns 40] [--json out.json] [--update]
 import { readFileSync, writeFileSync } from 'node:fs';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
-import { RunnerFidelity } from '../src/cli/runner-fidelity';
+import { RunnerFidelity, type Judged } from '../src/cli/runner-fidelity';
 import { PlaySession } from '../src/session/play-session';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Narrator } from '../src/presentation/narrator';
@@ -22,14 +26,19 @@ import type { Campaign } from '../src/campaign/campaign';
 import { GoldenWalk } from '../test/support/golden-walk';
 import { AsMeant } from '../test/support/as-meant';
 import { PromiseCorpusReplay } from './promise-corpus-replay';
+import { Glanced } from '../test/support/glanced';
+import { AtlasSurfaces, type Drawn } from './atlas-surfaces';
 import { Ratchets } from './ratchet-ledger';
 
 // A breach: the route and turn, where the company stood, the row's words, the mark's aspect and colour, and why.
 export interface HonestyBreach { route: string; turn: number; at: string; row: string; aspect: Aspect; colour: string;
   why: 'unwitnessed' | 'unkept' }
 // quiet: promises unkept by what a row bears with no colour (no Atlas mark), told apart and not counted.
+// surfaces: marks drawn on every surface, by `surface aspect reach verdict`; unkept: each of them unkept, once, by the
+// surface, the row and its aspect (unpressed: no act of the frame's stands for it).
 export interface RouteReading { route: string; turns: number; marks: number; kept: number; chance: number;
-  breaches: HonestyBreach[]; quiet: HonestyBreach[] }
+  breaches: HonestyBreach[]; quiet: HonestyBreach[]; surfaces: Record<string, number>; unkept: string[] }
+type Verdict = Judged['verdict'] | 'unpressed';
 
 export class AtlasHonesty {
   static readonly ratchet = 'atlas-honesty';
@@ -44,15 +53,19 @@ export class AtlasHonesty {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'iscoed', '--as', PromiseCorpusReplay.as[route]!]));
     return { runner: new Runner(journey.session), session: journey.session, lines };
   }
-  static async walk(route: string): Promise<RouteReading> {
+  static async walk(route: string, turns = Infinity): Promise<RouteReading> {
     const { runner, session, lines } = await this.start(route);
-    const reading: RouteReading = { route, turns: 0, marks: 0, kept: 0, chance: 0, breaches: [], quiet: [] };
+    const reading: RouteReading = { route, turns: 0, marks: 0, kept: 0, chance: 0, breaches: [], quiet: [],
+      surfaces: {}, unkept: [] }, judged = new Map<string, Judged>();
     let said: Said = runner.said();
     for (const line of lines) {
-      if (said.end) { break; }
+      if (said.end || reading.turns >= turns) { break; }
       const c = session.campaign;
       const glance = said.moment === 'fight' ? undefined : Narrator.leaf(c, ScreenModel.build(c)).glance;
-      if (glance) { await this.read(reading, glance, c); }
+      if (glance) {
+        await this.read(reading, glance, c);
+        await this.surfaces(reading, session, judged);
+      }
       const after = await AsMeant.ask(runner, line);
       if ('error' in after) { continue; }
       said = after; reading.turns++;
@@ -80,6 +93,42 @@ export class AtlasHonesty {
     }
     reading.kept = reading.marks - reading.breaches.filter(b => b.why === 'unkept').length;
   }
+  // Every mark every surface of the frame draws, tallied by where it is kept and whether it is.
+  private static async surfaces(reading: RouteReading, session: PlaySession, judged: Map<string, Judged>) {
+    const c = session.campaign, save = c.save(), at = c.world.one('at', c.playerActor ?? 'party') ?? '?';
+    for (const d of AtlasSurfaces.of(Glanced.of(session).frame()).filter(x => RunnerFidelity.keeps[x.aspect])) {
+      const verdict = await this.verdict(d, at, { save, judged });
+      const key = `${d.surface} | ${d.aspect} | ${d.reach} | ${verdict}`;
+      reading.surfaces[key] = (reading.surfaces[key] ?? 0) + 1;
+      const said = `${at} ${d.surface} ${d.row} ${d.aspect} (${d.reach}): ${verdict}`;
+      if (verdict !== 'kept' && verdict !== 'chance' && !reading.unkept.includes(said)) { reading.unkept.push(said); }
+    }
+  }
+  // The best any act a mark stands for does by it.
+  private static async verdict(d: Drawn, at: string, { save, judged }: { save: ReturnType<Campaign['save']>;
+    judged: Map<string, Judged> }): Promise<Verdict> {
+    let best: Verdict = 'unpressed';
+    for (const p of d.presses) {
+      const key = [at, p.command, p.leaf, p.aspect, p.reach].join('|');
+      const did = judged.get(key)
+        ?? (await RunnerFidelity.judge([p], () => PlaySession.fromSave(structuredClone(save))))[0]!;
+      judged.set(key, did);
+      if (did.verdict === 'kept') { return 'kept'; }
+      best = best === 'chance' ? best : did.verdict;
+    }
+    return best;
+  }
+  // The table over several routes: each surface, aspect and reach, how many marks and how they were kept.
+  static table(readings: readonly RouteReading[]): string[] {
+    const rows = new Map<string, Partial<Record<Verdict, number>>>();
+    for (const [key, n] of readings.flatMap(r => Object.entries(r.surfaces))) {
+      const [head, verdict] = [key.split(' | ').slice(0, 3).join(' | '), key.split(' | ')[3] as Verdict];
+      const row = rows.get(head) ?? rows.set(head, {}).get(head)!;
+      row[verdict] = (row[verdict] ?? 0) + n;
+    }
+    return [...rows].sort(([a], [b]) => (a < b ? -1 : 1)).map(([head, v]) => `${head} | ${(['kept', 'chance', 'broken',
+      'unpressed'] as const).map(k => `${k} ${v[k] ?? 0}`).join(', ')}`);
+  }
   // An Atlas mark: an aspect drawn in its colour (Emphasis.tones), or someone who might join (an icon); what a row
   // bears with no colour (exploration, a way leading on) is no mark of the Atlas, its promise read and told apart.
   static marked(aspect: Aspect): boolean {
@@ -90,11 +139,12 @@ export class AtlasHonesty {
     return { ...where, row, aspect, colour: Emphasis.tones[aspect] ?? aspect, why };
   }
   static async main(argv: string[]): Promise<number> {
-    const named = argv.find(a => !a.startsWith('--') && !argv[argv.indexOf(a) - 1]?.startsWith('--json'));
+    const named = argv.find((a, i) => !a.startsWith('--') && !/^--(json|turns)$/.test(argv[i - 1] ?? ''));
     const routes = named ? named.split(',') : this.routes(), json = argv[argv.indexOf('--json') + 1];
-    const readings: RouteReading[] = [];
+    const readings: RouteReading[] = [], turns = argv.includes('--turns')
+      ? Number(argv[argv.indexOf('--turns') + 1]) : Infinity;
     for (const route of routes) {
-      const r = await this.walk(route);
+      const r = await this.walk(route, turns);
       readings.push(r);
       console.log(`${route}: ${r.turns} turns, ${r.marks} marks, ${r.breaches.length} breaches, ${r.chance} on a roll, `
         + `${r.quiet.length} uncoloured promises unkept (not counted)`);
@@ -102,9 +152,12 @@ export class AtlasHonesty {
         console.log(`  turn ${b.turn} at ${b.at}: "${b.row}" ${b.colour} (${b.aspect}) ${b.why}`);
       }
     }
+    for (const line of [...new Set(readings.flatMap(r => r.unkept))]) { console.log(`  unkept: ${line}`); }
+    for (const line of this.table(readings)) { console.log(line); }
     const breaches = readings.reduce((n, r) => n + r.breaches.length, 0);
     if (argv.includes('--json') && json) { writeFileSync(json, `${JSON.stringify(readings, null, 1)}\n`); }
-    return this.hold(routes.join(','), breaches, argv.includes('--update'), routes.length === this.routes().length);
+    return this.hold(routes.join(','), breaches, argv.includes('--update'), routes.length === this.routes().length
+      && turns === Infinity);
   }
   static kept(): number | undefined { return Ratchets.group(this.ratchet).all; }
   // The count over every route held to only fall; a run of some routes holds nothing.

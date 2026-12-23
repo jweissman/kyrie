@@ -21,7 +21,7 @@ import { ThreadViews as Views } from './thread-views';
 //   promotion: a container drawn in a colour that the page it opens shows only past its first page, a row of no
 //              colour shown in its place (the heuristic chose apart from the marks);
 //   forecast:  a row coloured by what an act past it does, where the engine labels it no forecast (a witness not of
-//              its own act, direct, grounded as certain).
+//              its own act, kept here, grounded as certain).
 // Pure: it reads the frame's question, and asks the pages and talks it opens of the frame (MenuTree.question), never
 // the world.
 export type ThreadKind = 'holds' | 'fold' | 'views' | 'promotion' | 'forecast';
@@ -117,7 +117,7 @@ export class Threads {
     });
   }
   // A row coloured by what is past it, where the engine grounds none of it as a forecast: a leaf's witness is of its
-  // own act (by its id or its command), or directional (a step along a way), or grounded as less than certain.
+  // own act (by its id or its command), or kept toward somewhere (a step of a way), or grounded as less than certain.
   static forecasts(g: Projected | undefined, q: Question): ThreadBreach[] {
     const out: ThreadBreach[] = [], place = q.place!, scene = q.resting?.scene;
     const commands = new Map(this.all([...scene?.subjects.flatMap(x => x.choices) ?? [], ...scene?.near ?? [],
@@ -125,10 +125,10 @@ export class Threads {
     for (const r of place.rows.filter(x => !this.paging(x.id))) {
       for (const l of place.marks[r.id] ?? []) {
         for (const w of l.witnesses) {
-          if (w.kind !== 'direct' || [l.id, r.id, r.command, commands.get(l.id)].includes(w.id)) { continue; }
+          if ([l.id, r.id, r.command, commands.get(l.id)].includes(w.id)) { continue; }
           const grounds = w.grounds ?? g?.grounds?.[w.id] ?? [];
-          const certain = Emphasis.ranked(w.aspects, true)
-            .filter(a => !grounds.some(x => x.aspect === a && x.signal !== 'immediate'));
+          const certain = Emphasis.ranked(w.aspects, true).filter(a => w.reach[a] !== 'toward'
+            && !grounds.some(x => x.aspect === a && x.signal !== 'immediate'));
           if (certain.length) { out.push({ kind: 'forecast', row: r.id, said: `${certain.join('+')} from ${w.id}` }); }
         }
       }

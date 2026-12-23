@@ -53,7 +53,7 @@ export class PlaceWays {
   // What a way bears, as witnesses the glance gave (Attest): the aim followed's way, gold (where it is the aim's next
   // step, or none is known: never on a way on while the step is here); else what it is led with, its gold the next
   // step's alone; and whoever is perceived along it. As leaves (Fold): the way's own step, with the aim's gold and
-  // whoever is perceived along it (directional, Fold.step), and the leaves of what it is led with.
+  // whoever is perceived along it (kept toward it, Fold.step), and the leaves of what it is led with.
   private static marks(g: Projected | undefined, w: Way,
     { step, chosen }: { step?: string; chosen: (id: string) => Choice | undefined }): WayNode['marks'] {
     const to = this.to(w), aimed = w.aim === 'followed' && (!step || step === w.c.id || step === w.way.id);

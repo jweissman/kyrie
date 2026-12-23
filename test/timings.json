@@ -1307,6 +1307,7 @@
     "test/small/atlas-keeps.test.ts": 1100,
     "test/small/atlas-outweighs.test.ts": 3,
     "test/small/atlas-perception.test.ts": 1960,
+    "test/small/atlas-reach.test.ts": 1300,
     "test/small/atlas-words-neutral.test.ts": 9,
     "test/small/attention-ready.test.ts": 2151,
     "test/small/author-serve.test.ts": 793,

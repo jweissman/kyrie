@@ -17,12 +17,12 @@ import { VisitedPlaces } from './visited-places';
 // light to hand leads first and the way is known. Never out of what the aim is about (Threshold.leaving), nor the way
 // up toward the light with none to hand (Affordances: retreat), each a retreat drawn plain (test/small/frontier).
 // Keyed by the row's choice: an exit's id, or `travel:` and the place for a walk about the town; each with what it
-// leads on to, in words.
+// leads on to, in words, and how many legs off it is.
 export class LeadsOn {
   // ways: the way-finder's (KnownWays.unseen); named: what the aim names; inward: Glance.inward's, where a way into a
   // site not yet taken is worth a look already.
   static of(campaign: CampaignView, screen: Screen, at: { ways: (c: CampaignView, from: string) => string[];
-    named: Set<string>; inward: Set<string> }): { on?: Map<string, string> } {
+    named: Set<string>; inward: Set<string> }): { on?: Map<string, string>; legs?: Record<string, number> } {
     if ([...at.inward].some(id => !/^[~^]/.test(id))) { return {}; }
     const been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party');
     // Any way open here but into the next hex: out of a town to the woods beside it too.
@@ -47,7 +47,8 @@ export class LeadsOn {
     // Nor on past a room on the way there whose dwellers it reckons beyond it (OR-8094: from the fallen stones down
     // past the gate-hall's eels a hurt mage had fled, and up again, round and round).
     const held = (rest.length && !rest.includes(choice ?? '')) || on.some(p => Guarded.dreaded(campaign, p));
-    return choice && !held ? { on: new Map([[choice, said]]) } : {};
+    return choice && !held ? { on: new Map([[choice, said]]),
+      legs: { [choice]: on.length - (walk ? on.indexOf(walk) : 0) } } : {};
   }
   // The way to each place the company was told of and has not been (ToldNames, kept with the history: OR-10202),
   // told before it came where it stands, so that the four do not move under an act that tells of a way (Pointed leads
