@@ -27,6 +27,8 @@ export interface ModuleDraft {
   // of its own; its request's own id, for what is said of it; and the entities it declares itself, as named, the
   // rest of what it was compiled with being its host's.
   part?: string; own?: ReadonlySet<string>; whole?: true; head?: true;
+  // Of many heads joined to the world at once (HeadDrafts): each one's record, admitted as it was joined to the rest.
+  heads?: InstalledModule[];
   // How many dice its lines settled (InstalledModule.rolled).
   rolled?: number;
 }

@@ -49,7 +49,8 @@ export interface BundleRequest {
   // whole: the whole of which the module it is under is the head (AdventureHeads), compiled as itself, with no
   // header, completing what the head declared (ModuleInstallations.completes); head: an adventure's head, standing for
   // its whole until the whole joins it.
-  under?: string; whole?: true; head?: true;
+  // heads: the requests of many heads, installed at once as one (HeadDrafts), each an installation by its own.
+  under?: string; whole?: true; head?: true; heads?: readonly BundleRequest[];
   // The company chosen for the one that declares the company (CompanyChoices), where a campaign assembles it.
   chosen?: import('../content').CreatureGenerationContext[];
 }

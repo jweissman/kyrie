@@ -52,6 +52,7 @@ export class World<D extends WorldDefinition = Module> {
     next.stamps = from.stamps.fork(); next.sums = [...from.sums]; next.lineage = from.lineage; next.came = from.came;
     return next;
   }
+  private static taking(call: Call, own: boolean): Call { WorldDiff.saw(call); return own ? call : World.copy(call); }
   private static copy(call: Call): Call { WorldDiff.saw(call); return { ...call, args: [...call.args] }; }
   // Every fact and measure, as the world holds them: for reading only (`snapshot` is a copy to keep or change).
   get view(): Readonly<WorldState> {
@@ -274,10 +275,11 @@ export class World<D extends WorldDefinition = Module> {
     }
   }
   // A world is never changed once made, so no changes at all give this world itself.
-  apply(changes: readonly Change[]): World<D> {
+  // held: changes nobody writes to after (a module's first facts, as it is joined): their calls are the world's too.
+  apply(changes: readonly Change[], held = false): World<D> {
     const due = this.due(changes); if (!due.length) { return this; }
     const next = World.fork(this), counts = new Counts(), displaced = new Displaced();
-    for (const change of due) { next.change(change, counts, displaced); }
+    for (const change of due) { next.change(change, counts, displaced, held); }
     return WorldMade.come(next, due);
   }
   // Who and what comes into the world as itself, and the changes that come with them (a room, the way to it and the
@@ -372,9 +374,9 @@ export class World<D extends WorldDefinition = Module> {
 
   // Whether two worlds are of one line, so that what each shares with the other is shared (see `differing`).
   sameLine(other: World<WorldDefinition>): boolean { return this.lineage === other.lineage; }
-  private change(change: Change, counts: Counts, displaced: Displaced) {
+  private change(change: Change, counts: Counts, displaced: Displaced, own = false) {
     const key = World.key(change.call);
-    if (change.kind !== 'assert' && change.kind !== 'retract') { this.changeMeasure(change, key, counts); return; }
+    if (change.kind !== 'assert' && change.kind !== 'retract') { this.changeMeasure(change, key, counts, own); return; }
     const relation = World.index(this.module).relations.get(change.call.name);
     if (!relation) { throw new Error(`Cannot write query or unknown relation ${change.call.name}`); }
     // A fact written to what it already is (retracted where it does not hold, asserted where it does) writes nothing,
@@ -393,7 +395,7 @@ export class World<D extends WorldDefinition = Module> {
       for (const k of gone) { if (World.taken(named, k)) { this.sum(k, -1); this.count--; } }
     }
     if (change.kind === 'assert') {
-      const call = World.copy(change.call); World.given(named, key, call); this.sum(key, 1); this.count++;
+      const call = World.taking(change.call, own); World.given(named, key, call); this.sum(key, 1); this.count++;
       displaced.added(call, key);
     } else if (!named.size) { this.byName.delete(change.call.name); this.owned.delete(change.call.name); }
     RelationViews.forget(named);
@@ -409,7 +411,7 @@ export class World<D extends WorldDefinition = Module> {
   }
   // A measure set, raised or lowered; set to what it is, nothing is written and the name keeps its stamp (the clock's
   // hour, day, dark and untilLight, set every watch and mostly unchanged, had stirred every rule reading them: OR-183).
-  private changeMeasure(change: Measured, key: string, counts: Counts) {
+  private changeMeasure(change: Measured, key: string, counts: Counts, own = false) {
     const amount = change.value.kind === 'number' || change.value.kind === 'deem' ? World.literal(change.value)
       : this.number(change.value);
     // A count is what the list does to it in all, stopped at nothing; a quantity set outright may be less (Counts).
@@ -423,7 +425,7 @@ export class World<D extends WorldDefinition = Module> {
     RelationViews.forget(named);
     if (held) { World.taken(named, key); this.sum(`${key}=${held.value}`, -1); this.measureCount--; }
     if (value !== 0) {
-      World.given(named, key, { call: World.copy(change.call), value }); this.sum(`${key}=${value}`, 1);
+      World.given(named, key, { call: World.taking(change.call, own), value }); this.sum(`${key}=${value}`, 1);
       this.measureCount++;
     } else if (!named.size) { this.measuresByName.delete(name); this.ownedMeasures.delete(name); }
     RelationViews.forget(named);

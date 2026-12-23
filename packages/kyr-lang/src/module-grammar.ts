@@ -316,7 +316,7 @@ export class ModuleGrammar {
       ...(by.children.length ? { by: ModuleGrammar.ast(by.children[0]!) } : {}),
       ...(against.children.length ? { against: against.children[0]!.children[1]!.sourceString } : {}),
       ...instead.children.length ? { instead: ModuleGrammar.ast(instead.children[0]!) } : {},
-        ...ObjectParser.view(view),
+      ...ObjectParser.view(view),
       ...(teaches.children.length ? { teaches: teaches.children[0]!.children[1]!.sourceString } : {}) } };
   }
   // A relation's arguments may each be named for the part it plays (`Relation addressed(person: group, company:

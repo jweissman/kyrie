@@ -1,12 +1,16 @@
-import { describe, expect, it } from 'bun:test';
+import { afterEach, describe, expect, it, spyOn } from 'bun:test';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Countries } from '../src/world/countries';
 import { Provinces } from '../src/world/provinces';
 import { AdventureHeads } from '../src/world/adventure-heads';
+import { ParseCache, SceneModules, type Module, type ParseStorage } from 'kyr-lang';
 import type { Campaign } from '../src/campaign/campaign';
+import { HeadDrafts } from '../src/campaign/head-drafts';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
+import { Content } from '../src/content';
+import type { Region } from '../src/world/region-writer';
 import { PlayTool } from '../src/cli/play-tool';
 import { ConsequenceCensus, type Class, type Counted } from '../src/cli/consequence-census';
 import { SpeechCensus } from '../src/cli/speech-census';
@@ -98,4 +102,50 @@ describe('an adventure installed by its head, then its whole', () => {
       expect(b.lists).toEqual(a.lists);
     }, 30000);
   }
+});
+
+// And many heads at once (HeadDrafts, OR-9821): what a start would install, made once and kept by its texts.
+describe('the heads of a world\'s adventures', () => {
+  const provinces = Countries.provinces.filter(c => ['longman', 'wetdrusilla', 'ghessil'].includes(c.id));
+  const region = { provinces: provinces.map(c => ({ country: c.id })) } as unknown as Region;
+  // A store of the spec's own, which gives what it was given, as the disk's does.
+  const store = (): ParseStorage => {
+    const kept = new Map<string, Module>();
+    return { copies: true, edition: 'spec', get: k => structuredClone(kept.get(k)),
+      set: (k, m) => { kept.set(k, structuredClone(m)); } };
+  };
+  const was = ParseCache.store;
+  afterEach(() => { ParseCache.store = was; AdventureHeads.drawing = false; delete HeadDrafts.content; });
+  const drawn = async () => {
+    AdventureHeads.drawing = true;
+    const files: Record<string, string> = {}, requests = await AdventureHeads.drawn(base, region, files);
+    return { files, requests, source: new OverlayBundleSource(base, files) };
+  };
+  it('installed at once are the heads installed one by one', async () => {
+    const { requests, source } = await drawn(), { campaign } = (await reference).journey.session;
+    const one = campaign.copy(), all = campaign.copy();
+    for (const r of requests) { await one.install(r, source, false, false); }
+    await all.install(HeadDrafts.request(requests), source, false, false);
+    expect(all.installations).toEqual(one.installations);
+    expect(requests.map(r => AdventureHeads.headOnly(all.installations, r.id))).toEqual([true, true, true]);
+    one.refreshProjection(); all.refreshProjection();
+    expect(read(all)).toEqual(read(one));
+    expect(all.tickState.creatures.snapshot).toEqual(one.tickState.creatures.snapshot);
+  }, 30000);
+  it('are read and lowered once: found again by their texts, and given each world\'s seed', async () => {
+    ParseCache.store = store(); HeadDrafts.content = () => 'spec';
+    const lower = spyOn(SceneModules, 'lower'), { module, installations } = (await reference).journey.campaign;
+    try {
+      const first = await drawn(), lowered = lower.mock.calls.length;
+      expect(lowered).toBe(provinces.length);
+      const of = (seed: string, at: typeof first) => HeadDrafts.of(at.requests, { seed, module,
+        installed: [...installations], vocabulary: Content.vocabulary() }, at.source);
+      await of('one seed', first);
+      const loaded = lower.mock.calls.length, again = await drawn(), found = await of('another', again);
+      expect(again.files).toEqual(first.files);
+      expect(lower.mock.calls.length).toBe(loaded);
+      delete HeadDrafts.content;
+      expect(JSON.stringify(found)).toBe(JSON.stringify(await of('another', again)));
+    } finally { lower.mockRestore(); }
+  }, 30000);
 });

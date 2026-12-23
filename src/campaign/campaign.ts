@@ -5,7 +5,7 @@ import { Aftermath } from './aftermath'; import { FieldUse } from './field-use';
 import { Guards, KeptReading, ModuleCompiler, WorldReads, ModuleWriter, Endings, type Module, World,
   type VocabularyContext } from 'kyr-lang'; import { Operators } from './operators'; import { Shelter } from './shelter';
 import { FieldResolver } from './field-resolver'; import { Perceptions } from './perceptions'; import { Costs } from '../costs';
-import { ModuleBundle, type BundleRequest } from './module-bundle'; import type { BundleSource } from './bundle-source';
+import { HeadDrafts } from './head-drafts'; import type { BundleRequest } from './module-bundle'; import type { BundleSource } from './bundle-source';
 import { ModuleInstallations } from './module-installations'; import { CanonInstall } from './canon-install';
 import { CreatureFacts } from './creature-facts'; import { Progression } from './progression';
 import type { InstalledModule, CampaignActor, CampaignDefinition, CampaignInstance } from './definition';
@@ -80,8 +80,8 @@ export class Campaign implements WatchHost {
     // A country made ahead has no company until its part is installed (ModuleExtension, OR-4544): none plays it yet.
     const player = this.definition.actors.find(a => a.player);
     const inhabitants = Object.fromEntries(this.definition.actors.map(a => [a.id, [...a.members]]));
-    this.current = { seed, world: instance.world, partyIds: [...player?.members ?? []], inhabitants, elapsed: 0,
-      deadline: instance.budget, outcome: 'active', ...Object.fromEntries(Object.entries(dated ?? {}).filter(([, v]) => v)) };
+    this.current = { seed, world: this.committed.begin(instance), partyIds: [...player?.members ?? []], inhabitants,
+      elapsed: 0, deadline: instance.budget, outcome: 'active', ...Object.fromEntries(Object.entries(dated ?? {}).filter(([, v]) => v)) };
     // The clock reads the hour from the start: how long until dark, until first light, until the day turns.
     this.commit(this.world.apply(CampaignTick.clock(this.world, this.current)));
     CreatureFacts.initialize(this.world, this.definition.actors, this.creatures);
@@ -105,7 +105,7 @@ export class Campaign implements WatchHost {
   private fork(): Campaign {
     this.keepFacts();
     const copy = Object.create(Campaign.prototype) as Campaign, arrays = CampaignCopies.arrays, world = this.world;
-    const module = JoinedCheck.copied(this.module, arrays(this.module)), current = structuredClone(this.current);
+    const module = JoinedCheck.copied(this.module, arrays(this.module)), current = CampaignCopies.state(this.current);
     const creatures = new CreatureStore(this.catalog, this.creatures.snapshot), committed = new CommittedWorld(module);
     const projection = this.projection.forked(world, this.creatures,
       { world: committed.share(current, world), store: creatures });
@@ -125,9 +125,9 @@ export class Campaign implements WatchHost {
       if (!this.definition?.installations) { throw new Error('Install modules into a bundle-based campaign'); }
       await CanonInstall.before(this, request, source); const startedAt = this.current.elapsed;
       const { seed, elapsed, canonless } = this.current, vocabulary = this.vocabulary.fork();
-      const draft = await ModuleBundle.load(request, { seed, elapsed: request.begun ?? elapsed,
+      const draft = await HeadDrafts.load(request, { seed, elapsed: request.begun ?? elapsed,
         installed: this.definition.installations, names: this.definition.names, canonless,
-        kinds: this.module.catalog, vocabulary, ...request.under ? { host: this.module } : {} }, source);
+        kinds: this.module.catalog, vocabulary, ...request.under ? { host: this.module } : {} }, this.module, source);
       this.vocabulary = vocabulary; this.installBoundary();
       if (this.current.elapsed !== startedAt) { throw new Error('Campaign advanced while loading module; retry installation'); }
       ModuleInstallations.declared(draft, this.module.catalog, { party: request.chosen, canonless: !!canonless });
