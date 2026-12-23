@@ -19,14 +19,19 @@ export class ToldApart {
       if (n > 1) { called.set(id, `the ${Words.ordinals[n - 1] ?? 'next'} ${rest}`); }
     }
     if (!called.size) { return { state, names: [] }; }
-    const named = <T extends { id: string; name: string }>(f: T): T => called.has(f.id) ? { ...f, name: called.get(f.id)! } : f;
-    return { state: { ...state, combatants: state.combatants.map(named),
-      ...state.departed ? { departed: state.departed.map(named) } : {} }, names: [...called.values()] };
+    return { state: { ...state, combatants: this.renamed(state.combatants, called),
+      ...state.departed ? { departed: this.renamed(state.departed, called) } : {} }, names: [...called.values()] };
+  }
+  private static renamed<T extends { id: string; name: string }>(all: T[], called: ReadonlyMap<string, string>): T[] {
+    return all.map(f => called.has(f.id) ? { ...f, name: called.get(f.id)! } : f);
   }
   // Each first told as one more of them: "a second bat", and "the second bat" after.
   static introduced(text: string, names: readonly string[]): string {
-    return names.reduce((t, name) => t.replace(new RegExp(`\\bthe ${name.slice(4).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i'),
-      m => `${m.startsWith('T') ? 'A' : 'a'}${/^the eigh/i.test(m) ? 'n' : ''}${m.slice(3)}`), text);
+    return names.reduce((t, name) => {
+      const rest = name.slice(4).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return t.replace(new RegExp(`\\bthe ${rest}\\b`, 'i'),
+        m => `${m.startsWith('T') ? 'A' : 'a'}${/^the eigh/i.test(m) ? 'n' : ''}${m.slice(3)}`);
+    }, text);
   }
   private static among(e: CombatEvent): string[] {
     if (e.type === 'initiative' || e.type === 'end') { return []; }

@@ -93,15 +93,19 @@ export class CombatTelling {
   }
   // What is rolled for, whose numbers say how a blow fell.
   private static readonly rolled = new Set<CombatEvent['type']>(['attack', 'damage', 'save', 'check']);
-  // Several of one name in it are told apart in it (ToldApart): one swing's four bats had been one bat, struck four times.
+  // Several of one name in it are told apart in it (ToldApart): one swing's four bats had been one bat, struck four
+  // times.
   private static tell(g: Group, round: number, all: CombatTelling, bark?: string): Telling {
     const apart = ToldApart.of(g.events, all.state), told = apart.names.length
       ? new CombatTelling(apart.state, all.unsaid) : all;
-    const t = this.telling(g, round, told, bark), as = (text: string) => ToldApart.introduced(text, apart.names);
+    const t = this.telling(g, round, told, bark), names = apart.names, { cause, effect, parted } = t;
     if (told === all) { return t; }
-    return { ...t, text: as(t.text), ...t.cause ? { cause: as(t.cause) } : {},
-      ...t.parted ? { parted: { told: as(t.parted.told), logged: as(t.parted.logged) } } : {},
-      ...t.effect ? { effect: ToldApart.introduced(t.effect, apart.names.filter(n => !RegExp(n, 'i').test(t.cause ?? ''))) } : {} };
+    const after = names.filter(n => !new RegExp(n, 'i').test(cause ?? ''));
+    return { ...t, text: ToldApart.introduced(t.text, names),
+      ...cause ? { cause: ToldApart.introduced(cause, names) } : {},
+      ...parted ? { parted: { told: ToldApart.introduced(parted.told, names),
+        logged: ToldApart.introduced(parted.logged, names) } } : {},
+      ...effect ? { effect: ToldApart.introduced(effect, after) } : {} };
   }
   private static telling(g: Group, round: number, told: CombatTelling, bark?: string): Telling {
     const group = g.events, [first, ...rest] = group;

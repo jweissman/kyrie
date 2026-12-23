@@ -614,7 +614,8 @@ describe("the careful reader's fourth run, replayed", () => {
     // Dropped back in the pit: the one aim says the frontier (OR-10156).
     saw(j.holds('captured', 'oubliette__captain', 'party'), /^The bolt is shot over the pit[^|]*$/.test(j.screen().aims!.map(a => a.text).join('|')));
     // Searched as it is thrown back, it has nothing left on it; Kell, thrown back past, is loosed (OR-10876).
-    const has = () => j.campaign.readout.creatures.find(x => x.id === j.campaign.readout.partyIds[0])!.state.inventory!.map(i => i.id);
+    const [hero] = j.campaign.readout.partyIds;
+    const has = () => j.campaign.readout.creatures.find(x => x.id === hero)!.state.inventory!.map(i => i.id);
     saw(/All you were carrying is taken from you/, /cut his own belt off his wrists/, !has().length);
     await walk.played('Ask Wenna what now', 'Wait and watch', 'Sit in the straw and wait', 'Climb out past Kell');
     saw(/You have your own things back/, has().length > 3, !has().some(i => /bar$/.test(i)));

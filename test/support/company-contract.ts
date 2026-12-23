@@ -13,7 +13,8 @@ export class CompanyContract {
   turn(c: Campaign, told: readonly ExchangeLine[], act: string): ToldBreach[] {
     const was = this.along, now = CompanyContract.with(c.world, c.playerActor ?? '');
     this.along = now;
-    return [...was ?? []].filter(who => !now.has(who) && !this.dead(c.world, who) && !CompanyContract.said(c, who, told))
+    return [...was ?? []]
+      .filter(who => !now.has(who) && !this.dead(c.world, who) && !CompanyContract.said(c, who, told))
       .map(who => ({ kind: 'untold' as const, act, change: `${who} went with the company and does not now, unsaid`,
         telling: told.map(l => l.text) }));
   }

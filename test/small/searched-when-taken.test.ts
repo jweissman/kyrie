@@ -2,9 +2,9 @@ import { describe, expect, it } from 'bun:test';
 import { ModuleWriter } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
 
-// A company taken is searched, and the world keeps it (OR-10876, DR-045; careful-reader-v3-8, #89-#97: beaten and thrown
-// back in the pit, it kept its bow, its armour, the iron bar and the silver, though it had been told once "They took your
-// gear").
+// A company taken is searched, and the world keeps it (OR-10876, DR-045; careful-reader-v3-8, #89-#97: beaten and
+// thrown back in the pit, it kept its bow, its armour, the iron bar and the silver, though it had been told once "They
+// took your gear").
 const world = `
   Place hall "the hall" is room at 0, 0 indoors.
   Company party "You" of 2 at hall.
