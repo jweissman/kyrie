@@ -16,6 +16,7 @@ import { Look } from '../look';
 import { WorldStage } from './world-stage';
 import { PageFrame } from '../page-frame';
 import { Folded } from './folded-rail';
+import { LensHeld } from './lens-held';
 import { Surfaces } from '../../../src/presentation/surfaces';
 import { Act, type Draw } from './act';
 import { RailMarks, type RailMark } from '../../../src/frame/rail-marks';
@@ -107,7 +108,7 @@ export class SceneRail {
     // the glance's aspects; the mark that shows them is a neutral icon.
     return <button type="button" className={`rail-mark opens-talk${on ? ' pressed' : ''}`}
       data-action="lens" data-part="talk" aria-pressed={on} aria-label={said} title={RailMarks.hover(mark)}
-      onClick={() => app.setState({ talking: !on, exploring: undefined })}>
+      onClick={() => { LensHeld.choose(app, on ? undefined : 'people'); app.setState({ talking: !on, exploring: undefined }); }}>
       {/* Anyone here, a hooded head: not the companion's icon, which promises someone who would join (the owner,
           17 November, FM-05: a companion's icon on the mark whose lens then showed no one who would). */}
       <Glyphs.View id="someone" className="rail-glyph" />

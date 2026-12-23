@@ -35,7 +35,8 @@ export class QuestionAsked {
     }
     // What the act's telling owes of what was said, before the question that offers asking for it (SpeechOwed).
     session.owe(frame.leaf.exchange);
-    const question = MenuTree.question(frame, session.focus, session.conversation, session.campaign);
+    const question: Question = { ...MenuTree.question(frame, session.focus, session.conversation, session.campaign),
+      ...session.lens ? { lens: session.lens } : {} };
     session.questioned({ screen: frame.screen, glance: frame.leaf.glance, question });
     return { ...frame, question, revision: session.revision };
   }

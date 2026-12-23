@@ -19,7 +19,7 @@ import { HexBoundary } from '../hex-boundary';
 import { Undertakings } from '../presentation/undertakings'; import { HeldLead } from '../presentation/held-lead';
 import { HeldActs } from '../presentation/held-acts';
 import { Digest } from './digest';
-import { SessionAttention } from './session-attention';
+import { SessionAttention } from './session-attention'; import type { Lens } from '../presentation/glance-types';
 import { RepeatGuard } from './repeat-guard';
 import { KeptRecord } from './kept-record';
 import { SaidRecord, type Said } from './said-record';
@@ -57,7 +57,7 @@ export type { CombatController } from './command-carrier';
 // player was told of each command, by its turn (SaidRecord, OR-2501).
 export interface SessionCheckpoint {
   version: 1 | 2; transcript: Transcript; save: CampaignSave; focus?: Focus; conversation?: Conversation;
-  said?: [number, Said][] }
+  said?: [number, Said][]; lens?: Lens }
 
 // The game between commands, as a host marks it before an act it will tell (see PlaySession.mark).
 export interface SessionMark {
@@ -88,13 +88,16 @@ export class PlaySession {
   readonly repeats = new RepeatGuard();
   // What the player attends to among what is offered, for every client to draw (OR-7613).
   readonly attention = new SessionAttention();
+  // The lens the player holds over the scene (OR-8539; the owner, 13 December: lenses "are part of the HUD, not the
+  // scene"): kept across acts, places and a game taken up again, till they put it away or turn the place's page.
+  lens?: Lens;
   // What the game was last kept at: its receipts and the journey it holds (see keeping).
   private keptAt?: string;
   // Whether there is anything to keep since the game was last kept: a command committed (a receipt), or the journey
   // the host holds, which its save holds, changed (MT-24's second step: the host keeps at a receipt, not after every
   // message it answers). at: what kept marks it kept at.
   keeping(bound: unknown): string | undefined {
-    const at = `${this.receipts.length} ${JSON.stringify(bound ?? null)}`;
+    const at = `${this.receipts.length} ${JSON.stringify(bound ?? null)}${this.lens ? ` ${this.lens}` : ''}`;
     return at === this.keptAt ? undefined : at;
   }
   kept(at: string): void { this.keptAt = at; }
@@ -166,6 +169,7 @@ export class PlaySession {
       ? { focus, ...conversation ? { conversation } : {} } : undefined;
     const t = checkpoint.transcript, campaign = Campaign.restore(checkpoint.save, handed);
     const session = new PlaySession(campaign, t, focused, checkpoint.version === 2 ? checkpoint.said : undefined);
+    if (checkpoint.lens) { session.lens = checkpoint.lens; }
     // Kept by this build, it is what its own record says it was after its last step (see Digest).
     const last = t.steps.at(-1)?.digest;
     if (handed.trusted && last && last !== Digest.of(session.campaign)) {
@@ -229,7 +233,8 @@ export class PlaySession {
     if (this.busy) { throw new Error('Save only between campaign commands'); }
     const { focus, conversation } = this.attending.kept, said = this.record.kept;
     return { version: 2, transcript: this.transcript, save: this.spend('checkpoint', () => this.campaign.save(true, live)),
-      focus, ...conversation ? { conversation } : {}, ...said.length ? { said } : {} };
+      focus, ...conversation ? { conversation } : {}, ...said.length ? { said } : {},
+      ...this.lens ? { lens: this.lens } : {} };
   }
   // The game as it stands between commands, to be taken back to whole (retract): marked by a host before an act whose
   // frame it builds after the session has ended the command (ActWhole, the page's engine), so that an act whose
@@ -474,6 +479,8 @@ export class PlaySession {
   }
   // Asked to go on, what is said is its response (SpeechOwed).
   private focusing(command: string): CampaignEvent {
+    // The place's own page turned to (the person lens's): one lens at a time (OR-9216).
+    if (this.focus.kind === 'place' && Focusing.parse(command)?.kind === 'page') { this.lens = undefined; }
     const owed = this.attending.owing, said = this.attending.command(command, this.campaign);
     // A turn asked for is the words of the command that owed it, kept with it (OR-2501).
     const turn = owed?.turn;

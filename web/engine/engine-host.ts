@@ -97,6 +97,8 @@ export class EngineHost {
     // What is attended, told by a hand moving over the rows (OR-8430): it changes nothing of the world nor of what is
     // reckoned ahead, and is answered at once.
     const attended = SessionAttention.hosted(this.session?.attention, request); if (attended) { return attended; }
+    // The lens turned on or put away (OR-8539): the session's, kept with the game, nothing of the world changed.
+    if (request.kind === 'lens') { if (this.session) { this.session.lens = request.lens; this.saving(); } return null; }
     this.danger.stop();
     switch (request.kind) {
       case 'catalog': return Creation.catalog(); case 'setting': return this.creation.setting(request.campaign);

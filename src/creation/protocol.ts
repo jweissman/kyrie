@@ -263,6 +263,9 @@ export type Request =
   // client draws; answered with it as it stands. offered: the rows on the screen, by their ids.
   | { kind: 'attention'; event: import('../presentation/attention').AttentionEvent
     | { kind: 'offered'; available: readonly string[] } }
+  // The lens the player turned on over the scene, or put away (none): the session's, held across acts, places and a
+  // game taken up again, and said in each frame's question (Question.lens, OR-8539).
+  | { kind: 'lens'; lens?: import('../presentation/glance-types').Lens }
   // A companion's choice in a fight ("ability>target"); none lets them fight this turn on their own.
   | { kind: 'fight'; choice?: string; through?: boolean }
   // Travel along known ways to a place the company knows (see Travel): leg after leg, until it arrives or something

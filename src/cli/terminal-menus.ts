@@ -2,7 +2,7 @@ import { Signs } from '../presentation/signs';
 import { Typography } from '../presentation/typography';
 import { TerminalColour } from './terminal-colour';
 import type { Instrument } from '../presentation/instruments';
-import type { Lens, Rail, RailLens } from '../presentation/glance-types';
+import type { Lens, Rail } from '../presentation/glance-types';
 import { Surfaces } from '../presentation/surfaces';
 import type { RailMark, RailPart } from '../frame/rail-marks';
 import { Earned, type Surface } from 'kyr-lang';
@@ -41,13 +41,12 @@ export class TerminalMenus {
   static readonly lenses: Record<string, Lens> = { t: 'people', g: 'places', l: 'things', w: 'time' };
   private static readonly earns: Record<Lens, Surface> = { people: 'lens_talk', places: 'lens_go', things: 'lens_look',
     time: 'lens_wait' };
-  private static readonly railed: Record<Lens, RailLens> = { people: 'talk', places: 'go', things: 'look', time: 'wait' };
   private static readonly lensSaid: Record<Lens, string> = { people: 'talk', places: 'go', things: 'look',
     time: 'wait' };
   static scene(s: Scene): Menu {
     const shown = new Set(s.first.map(c => c.id));
     const keys = s.marks ? this.marked(s) : Object.fromEntries(Object.entries(this.lenses)
-      .filter(([, lens]) => (s.rail ? Surfaces.lens(s.rail, this.railed[lens])
+      .filter(([, lens]) => (s.rail ? Surfaces.lens(s.rail, Surfaces.railed[lens])
         : Earned.has(s.surfaces, this.earns[lens])))
       .map(([k, lens]) => [k, { command: s.lens === lens ? 'here' : lens, said: this.lensSaid[lens] }]));
     const map: Record<string, { command: string; said: string }> = !s.marks && Earned.has(s.surfaces, 'the_map')

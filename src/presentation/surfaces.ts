@@ -15,6 +15,8 @@ export class Surfaces {
   // The glance's lens each rail lens draws (the search glass turns the scene to what can be looked at: Look's).
   static readonly drawn: Readonly<Record<RailLens, Lens>> = { talk: 'people', go: 'places', look: 'things',
     wait: 'time', search: 'things' };
+  // The rail lens that draws each lens of the glance.
+  static readonly railed: Readonly<Record<Lens, RailLens>> = { people: 'talk', places: 'go', things: 'look', time: 'wait' };
   static has(screen: Pick<Screen, 'surfaces'> | undefined, surface: Surface): boolean {
     return Earned.has(screen?.surfaces, surface);
   }
