@@ -108,6 +108,9 @@ const wentDown = (fought: string[]) => {
   expect(fought.slice(-down.length)).toEqual(down);
   return [...fought];
 };
+// The fights that are this spec's: whoever keeps the king's door is the draw's, and may let the company by (snakes that
+// did, 28 December, the challenges measured again on the SRD's bodies: OR-10654), so a fight there is not counted.
+const told = (fought: string[]) => fought.filter(p => p !== `${halls}_kings_door`);
 const toEmbalmers = (id: string) => id.endsWith(`,${halls}_embalmers)`);
 describe('the king-barrow, walked through its halls', () => {
   it('warned, is led to the jar past the mourners, and the king gives the crown up without a fight', async () => {
@@ -121,13 +124,13 @@ describe('the king-barrow, walked through its halls', () => {
     await w.act('take_item(region__w8_bane_item,region__member_party_1)');
     await w.to(`${halls}_gallery`);
     const hall = await w.on();
-    expect(w.fought).toEqual([...before, `${halls}_kings_door`]);
+    expect(told(w.fought)).toEqual(before);
     expect(hall.scene.lines.join(' ')).toContain('The king sits up on his bier');
     const back = await w.act('equip_item(region__w8_bane_item,region__member_party_1)');
     expect(back.scene.lines.join(' ')).toContain('goes back from it, step by step, into the deep grave');
     const crown = await w.act('take_item(region__w8_heart,region__member_party_1)');
     expect(crown.moment).toBe('outcome');
-    expect(w.fought).toHaveLength(before.length + 1);
+    expect(told(w.fought)).toEqual(before);
     expect(w.holds('ownedItem', 'region__w8_heart', 'region__member_party_1')).toBe(true);
     expect(w.standing).toBe(2);
   }, 120000);
@@ -141,13 +144,13 @@ describe('the king-barrow, walked through its halls', () => {
     expect(gallery.going).toMatchObject({ kind: 'gilded', said: expect.stringMatching(/still to be explored/) });
     expect(gallery.going?.act ?? '').not.toMatch(/embalmers/);
     const hall = await w.on();
-    expect(w.fought).toEqual([...before, `${halls}_kings_door`]);
+    expect(told(w.fought)).toEqual(before);
     expect(w.been).not.toContain(`${halls}_embalmers`);
     expect(hall.scene.lines.join(' ')).toContain('The king sits up on his bier');
     expect(hall.scene.lines.join(' ')).not.toContain('goes back from it');
     expect(offered(hall).some(o => o.id.startsWith('equip_item(region__w8_bane_item'))).toBe(false);
     await w.act('take_item(region__w8_heart,region__member_party_1)');
-    expect(w.fought).toEqual([...before, `${halls}_kings_door`, `${grave}_heart`]);
+    expect(told(w.fought)).toEqual([...before, `${grave}_heart`]);
     expect(w.standing).toBe(0);
   }, 120000);
 });

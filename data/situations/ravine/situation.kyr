@@ -52,7 +52,7 @@ Module ravine "Fallen into the ravine" {
   // ── The spider (to fight): it lives on what falls, and it knows the way up ─────────────────────────────────────────
   Person spider "a cave spider" nowhere {
     Arrives at ravine when not benighted(party).
-    Role "a pale cave spider the size of a cat, that lives on what falls". Species cave_spider. Numbers 1. Level 1. Temperament wary. Lair ravine.
+    Role "a pale cave spider the size of a cat, that lives on what falls". Species spider. Numbers 1. Level 1. Temperament wary. Lair ravine.
     Warns "On the cut wall above the scree a pale spider the size of a cat holds still in the light, its legs drawn in.".
     Comes "The spider drops onto you.".
     Pleads "The spider is gone up the wall, behind the turning wheel.".

@@ -3,7 +3,8 @@ import { PlayTool } from '../src/cli/play-tool';
 import { FirstHourBands, type Banded } from '../scripts/first-hour-bands';
 
 // The weir life's mage against every band her first hour can bring her (CB-31; test/weir-mage-odds does the
-// corn-store's rats alone). Ilse, an elf scholar of the divining school with 4 hit points, begins on Gatesend's green;
+// corn-store's rats alone). Ilse, an elf scholar of the divining school with 3 hit points (4 until 28 December:
+// OR-10654), begins on Gatesend's green;
 // in reach of it (FirstHourBands.reach, by the country's ways) are the town's undertown and the old workings under it
 // (4 to 61 minutes), the woods' beasts and the customs-men on the road, and the Long Ridge and the king-howe (180 to
 // 241). Each fought ten seeded times to the end by the game's own tactics, from where she and they stand, alone and
@@ -21,7 +22,7 @@ describe('the weir life\'s mage against every band of her first hour', () => {
   beforeAll(async () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'iscoed', '--as', 'elf/mage/Ilse/scholar']));
     const c = journey.session.campaign, ilse = c.readout.creatures.find(x => x.id === c.readout.partyIds[0])!;
-    expect([ilse.raceId, ilse.classId, ilse.base.maxHp, !!ilse.traits?.includes('diviner')]).toEqual(['elf', 'mage', 4, true]);
+    expect([ilse.raceId, ilse.classId, ilse.base.maxHp, !!ilse.traits?.includes('diviner')]).toEqual(['elf', 'mage', 3, true]);
     alone = FirstHourBands.bands(c, trials, { who: 'alone', towns: true });
     hired = FirstHourBands.bands(c, trials, { towns: true });
   }, 600000);
@@ -39,7 +40,9 @@ describe('the weir life\'s mage against every band of her first hour', () => {
     expect(alone.filter(b => kills(b) && !warned(b)).map(b => b.name)).toEqual([]);
     expect(hired.filter(b => kills(b) && !warned(b)).map(b => b.name)).toEqual([]);
     const drowned = alone.find(b => b.name === 'the drowned crew')!;
-    expect([drowned.meeting, drowned.said]).toEqual(['warns', 'deadly']);
+    // By their track, no longer her own eyes: a Wisdom of 11 gives no bonus now, where it had been rounded up to one
+    // and spotted them (OR-1396).
+    expect([drowned.meeting, drowned.signed, drowned.said]).toEqual(['at once', true, 'deadly']);
   });
   it('wins what the reckoning calls fair or slight', () => {
     // Ten, where there had been more than ten: a fight whose reckoned fights felled her is at least hard now, and
