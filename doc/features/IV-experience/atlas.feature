@@ -280,14 +280,30 @@ Feature: The Atlas: marks and their witnesses
       every frontier kind, and the same Stand giving the same gold in the page, the terminal and the runner)
     When: M22-beta, Game
 
+  Scenario: coin spent keeps no gain
+    Spec: test/small/atlas-keeps.test.ts
+    In: what keeps a mark's promise
+    Test: coin spent keeps no gain
+
+  Scenario: a wonder is kept by its own thing's answer, never by another thing's change
+    Spec: test/small/atlas-keeps.test.ts
+    In: what keeps a mark's promise
+    Test: a wonder is kept by its own thing's answer, never by another thing's change
+
   @OR-10740 @P1 @requirement
   Scenario: Each kind of mark is declared once, with what keeps it
+    Spec: test/small/atlas-keeps.test.ts
+    In: what keeps a mark's promise
+    Test: is declared in kinds the engine knows, for every aspect but the aim's own gold
     Wanted: The setting's Atlas (data/rules/atlas.mercy) says of each kind which consequences keep it, in the engine's
       own typed consequences (ActConsequence), and every judge of a kept promise reads that: the regular expressions
       of src/cli/runner-fidelity.ts go. Coin spent keeps no gain; a wonder is kept by its own thing's answer, not by
       any thing's change; a new kind needs a declaration and no TypeScript table | the owner, 28 December
       (asks/2026-12-28-atlas-ontology.md), DR-369
-    Status: open (28 Dec)
+    Status: closed (28 Dec, atlas-1228): test/small/atlas-keeps. data/rules/atlas.mercy declares what keeps each aspect
+      (Keeps), in the kinds src/campaign/act-answers.ts names: the engine's typed consequences, and what the thing
+      acted on answers with, read by relation from the act's own change. RunnerFidelity reads that and holds no
+      expression of its own
     When: M22-beta, Game
 
   @OR-10741 @P2 @requirement
