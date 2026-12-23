@@ -4,7 +4,7 @@ import { RunnerFight } from '../../src/cli/runner-fight';
 import { RunnerOffer } from '../../src/cli/runner-offer';
 import { Indicator } from '../../src/presentation/indicator';
 import { Undertakings } from '../../src/presentation/undertakings';
-import type { Aspect } from '../../src/presentation/glance-types';
+import type { Aspect, Glance } from '../../src/presentation/glance-types';
 import type { Module } from 'kyr-lang';
 import type { PlaySession } from '../../src/session/play-session';
 import { HonestPlayer } from '../../test/support/honest-player';
@@ -17,11 +17,15 @@ import { QuantityWalks } from './walks';
 // ways:
 // - by the page's own leads (HonestPlayer, the gold-follower), and
 // - by a curious wanderer who never follows the gold: a way not yet taken first, else an act the page marks, else
-//   back by the way least walked; whoever is met fought through.
+//   back by the way least walked, else, in a talk with nothing left to press, by taking their leave; whoever is met
+//   fought through.
 // Read from each: (a) the moves from a new life to the first dungeon's mouth; (b) the Atlas's colours met, and those
 // met above ground; (c) each aim taken up and seen through, and whether its seeing through opened anything later play
 // reads (another aim, a fact some condition asks or a thing is hidden until, someone joined); (d) the moves made where
-// the page marked nothing in reach worth going to but the aim's own gold (for the wanderer, nothing at all).
+// the page marked nothing in reach worth going to but the aim's own gold (for the wanderer, nothing at all), nor led
+// for anything it leaves unmarked (a look, the place's own act, the way out: Promoted.weighs). Such a row bore an
+// exploration that only the terminal drew until 28 December (OR-10742, DR-369); counted so, the hour's twenty lives
+// read move for move as they had, on the acts they had been read on (OR-10724).
 export interface Job { id: string; text: string; opens: string[] }
 export interface Led {
   name: string; mouth: number | null; wandered: number | null; tones: string[]; above: string[]; jobs: Job[];
@@ -70,7 +74,7 @@ export class QuantityLeads {
       const ok = await h.step().catch(() => false), now = this.step(s), said = r.said();
       const turned = QuantityWalks.turned(r, said);
       for (const t of Object.keys(turned.tones)) { tones.add(t); if (!this.below(s)) { above.add(t); } }
-      if (!turned.fight && !this.besides(said, true)) {
+      if (!turned.fight && !this.besides(said, true, this.weighed(r.leaf?.glance))) {
         blank += now.history - was.history; blanks.push([this.here(s), now.history - was.history]);
       }
       // An aim seen through: what it opened is read over the next two steps (what is said on its heels).
@@ -103,14 +107,16 @@ export class QuantityLeads {
       const got = await r.ask(JSON.stringify({ act: next }));
       if ('error' in got) { tried.add(`${here}|${next}`); said = r.said('look'); continue; }
       said = got as Said;
-      if (said.moment !== 'fight' && !this.besides(said, false)) {
+      if (said.moment !== 'fight' && !this.besides(said, false, this.weighed(r.leaf?.glance))) {
         blank += s.campaign.history.length - from; blanks.push([this.here(s), s.campaign.history.length - from]);
       }
       if (mouth === null && this.below(s)) { mouth = s.campaign.history.length; }
     }
     return { mouth, blank, blanks, moves: s.campaign.history.length };
   }
-  // A way not yet taken, else an act the page marks not yet done here, else the way least walked.
+  // A way not yet taken, else an act the page marks not yet done here, else the way least walked; and where there is no
+  // way at all, a talk with nothing left to press, their leave, marked or not. The leave had been taken for its mark
+  // alone, and once it bore none twelve of the twenty lives ended in the taproom at the seventh move (OR-10724).
   static wander(said: Said, here: string, walked: Map<string, number>, tried: Set<string>): string | undefined {
     const rows = this.rows(said).filter(o => !/^(buy|sell|haggle)/.test(o.does ?? o.id));
     const ways = rows.filter(o => o.id.startsWith('exit:'));
@@ -118,7 +124,8 @@ export class QuantityLeads {
     if (fresh) { return fresh.id; }
     const marked = rows.find(o => !o.id.startsWith('exit:') && !tried.has(`${here}|${o.id}`) && this.marked(o, true));
     if (marked) { return marked.id; }
-    return [...ways].sort((a, b) => (walked.get(a.id) ?? 0) - (walked.get(b.id) ?? 0))[0]?.id;
+    const least = [...ways].sort((a, b) => (walked.get(a.id) ?? 0) - (walked.get(b.id) ?? 0))[0];
+    return (least ?? rows.find(o => /^(take_leave\(|focus:place$)/.test(RunnerOffer.act(o))))?.id;
   }
   private static rows(said: Said): Offered[] {
     return RunnerOffer.flat([...said.offer.primary, ...said.offer.rest]).filter(o => !o.opens?.length);
@@ -129,8 +136,15 @@ export class QuantityLeads {
     const shown = Indicator.of({ aspects: o.aspects as Aspect[] });
     return (!!shown.tone && (gold || shown.tone !== 'gold')) || shown.icons.length > 0;
   }
-  private static besides(said: Said, lead: boolean): boolean {
-    return this.rows(said).some(o => this.marked(o, !lead));
+  static besides(said: Said, lead: boolean, weighed: ReadonlySet<string>): boolean {
+    return this.rows(said).some(o => this.marked(o, !lead) || weighed.has(RunnerOffer.act(o)) || weighed.has(o.id));
+  }
+  // What the page leads for though it bears nothing (Promoted.weighs), by its row and by what it does.
+  static weighed(g: Pick<Glance, 'acts' | 'offer' | 'lenses'> | undefined): Set<string> {
+    const led = [...g?.acts ?? [], ...g?.offer?.primary ?? [], ...g?.offer?.rest ?? [],
+      ...Object.values(g?.lenses ?? {}).flatMap(l => l.promoted)];
+    return new Set([...led.filter(a => a.weighs).flatMap(a => [a.choice, a.command, 'for' in a ? a.for : undefined]),
+      ...led.flatMap(a => a.inside ?? []).filter(i => i.weighs).map(i => i.command)].flatMap(id => id ?? []));
   }
   private static step(s: PlaySession): Step {
     const c = s.campaign, w = c.world;
