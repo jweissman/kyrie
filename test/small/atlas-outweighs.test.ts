@@ -61,14 +61,24 @@ describe('the four, by what the Atlas marks', () => {
   // takes a plain act's place.
   it('give a plain act\'s place, last, to a way someone who might join is perceived along, and no other', () => {
     const way = made('landing', ['companion'], { kind: 'way' }), pens = made('pens', ['named'], { kind: 'way' });
-    const four = (...cs: Candidate[]) => Promotion.pick([way, pens, ...cs], calm).map(p => p.choice).toSorted();
+    const wat = made('wat', ['asked'], { kind: 'talk' });
+    const four = (...cs: Candidate[]) => Promotion.pick([way, pens, wat, ...cs], calm).map(p => p.choice).toSorted();
     const fiddle = made('fiddle', ['own']), notice = made('notice', ['asked']);
-    expect(four(fiddle, notice)).toEqual(['landing', 'notice', 'pens']);
-    expect(four(notice)).toEqual(['notice', 'pens']);
+    expect(four(fiddle, notice)).toEqual(['landing', 'notice', 'pens', 'wat']);
+    expect(four(notice)).toEqual(['notice', 'pens', 'wat']);
     // Somewhere not yet been is as good a reason to go, however far (a journey about the town).
-    expect(four(made('churchyard', ['unvisited'], { kind: 'travel', to: 'churchyard' }))).toEqual(['churchyard', 'pens']);
-    // What will not wait, and the talk under way, are no plain act's place.
-    expect(four(made('wat', ['talking'], { kind: 'talk' }), notice)).toEqual(['notice', 'pens', 'wat']);
+    const ned = made('ned', ['asked'], { kind: 'talk' });
+    expect(four(ned, made('churchyard', ['unvisited'], { kind: 'travel', to: 'churchyard' })))
+      .toEqual(['churchyard', 'ned', 'pens', 'wat']);
+    // The talk under way is no plain act's place.
+    expect(four(made('mair', ['talking'], { kind: 'talk' }), notice)).toEqual(['mair', 'notice', 'pens', 'wat']);
+  });
+  // With room left no mark is kept out by a plain act: at the wanderer's road the cart and "Help him, for a share of
+  // the load" had gone for the way on to the town, someone who might join perceived there.
+  it('leave a plain act where the four are not full', () => {
+    const road = [made('town', ['unvisited', 'companion'], { kind: 'way', to: 'town' }), made('cart', ['own']),
+      made('carter', ['life'], { kind: 'talk' })];
+    expect(Promotion.pick(road, calm).map(p => p.choice).toSorted()).toEqual(['cart', 'carter']);
   });
   // Never at the cost of the four (kite's road, where a first try had led with "Help him" and lost the wagoner's
   // talk and his cart to the one-a-person and one-own rules): a marked act takes an unmarked one's place only where
