@@ -17,7 +17,8 @@ import { ScenarioWord } from './scenario-word';
 // the green (RegionGates.course), so that a company may go and see; it comes to the adventure itself there, as by the
 // town's own lead (Frontier.province). It gives no aim: six in a day would be six errands, where the town leads to one
 // at a time. Which come first, and to whom, is the world's own.
-interface Telling { country: Country; id: string; who: string; way: string; course: string[]; host: string }
+interface Telling { country: Country; id: string; who: string; way: string; gate: string; course: string[];
+  host: string }
 export class AdventureHearsay {
   static readonly tellers = ['innkeeper', 'merchant', 'priest'] as const;
   // How many words are said in one breath (test/small/town-leads holds each to ClauseLoad's bound), and how many each
@@ -56,7 +57,7 @@ export class AdventureHearsay {
     // (Every source is somewhere: the town's green, as a kit's word is, KitWord.)
     imports.square = `${RegionWriter.id}.${town}_green`;
     const country = [...this.tellers.map(t => `${town}_${t}`),
-      ...tellings.flatMap(t => [...t.course, t.host, t.way])];
+      ...tellings.flatMap(t => [...t.course, t.host, t.way, t.gate])];
     for (const id of country) { imports[id] = `${RegionWriter.id}.${id}`; }
     for (const t of tellings) {
       if (!t.country.eponym) { imports[`${t.id}_seat`] = `${Provinces.install(t.id)}.seat`; }
@@ -72,6 +73,8 @@ export class AdventureHearsay {
     return [...ScenarioWord.word('heard', { ...of, said: q(said), local: t.course.at(-1)! }),
       ...ScenarioWord.word('told', { ...of, said: q(t.country.name), room: 'square', ...day > 1 ? { late: 'late' } : {} }),
       ...ScenarioWord.word('leads', { fact, place: t.way }),
+      // Old news once the company has stood at either way in, however it came there (OR-10720): told by nobody.
+      ...ScenarioWord.word('visited', { fact, place: t.way, gate: t.gate }),
       ...t.course.slice(0, -1).flatMap(local => ScenarioWord.word('via', { fact, local })),
       ...day > 1 ? ScenarioWord.word('fresh', { topic, day: `${day}` }) : [],
       // The first of each one's day they tell unasked to a company they know.
@@ -89,11 +92,11 @@ export class AdventureHearsay {
   }
   private static kind(name: string): string {
     return /_track$|_wood_(path|into|burnway)$/.test(name) ? 'passage'
-      : /^way_|_seat$|_wood_|^square$/.test(name) ? 'place' : 'group';
+      : /^way_|^gate_|_seat$|_wood_|^square$/.test(name) ? 'place' : 'group';
   }
   private static telling(country: Country, town: string, who: string): Telling {
     const { id } = country;
-    return { country, id, who: `${town}_${who}`, way: Provinces.way(id), course: RegionGates.course(town, country),
+    return { country, id, who: `${town}_${who}`, way: Provinces.way(id), gate: Provinces.room(id), course: RegionGates.course(town, country),
       host: `${town}_wood_${RegionGates.host(country)}` };
   }
   // As it is said, and as it is kept: what they say of it, then where it is, by its first settlement, by the name its
