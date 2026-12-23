@@ -127,6 +127,7 @@ export class EngineWordFamilies {
     ['src/narrative/band-names.ts', /\(the\|a\|an\)/, 'articles'],
     ['src/narrative/telling.ts', /said\.includes\(name\)/, 'name-in-words'],
     ['src/narrative/voice-context.ts', /ModuleWriter\.call/, 'world-query'],
+    ['src/narrative/rule-words.ts', /exec\(upto\)/, 'shaping'],
     ['src/narrative/voice-coverage.ts', /startsWith\(`\$\{kind\}\.`\)/, 'catalog-words'],
     ['src/narrative/voice-review.ts', /test\(text|exec\(text|\.test\(text/, 'word-review'],
     ['src/narrative/voice.ts', /line\.text/, 'agreement'],

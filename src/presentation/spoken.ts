@@ -85,10 +85,13 @@ export class Spoken {
   }
   // What a talk's opening told, where a word was said in it at the same press (CampaignEvent.greeted, OR-10820): what
   // came before the company's word (what they did as it came up, their greeting), and the question they put, which is
-  // told after they have answered it. The talk had shown a question's answers with the question itself untold.
-  static greeted(campaign: CampaignView, { greeted }: CampaignEvent): { greeted?: Greeted } {
+  // told after they have answered it. The talk had shown a question's answers with the question itself untold. Where
+  // someone warns the company off as it opens, the warning is told and no greeting before it.
+  static greeted(campaign: CampaignView, event: CampaignEvent): { greeted?: Greeted } {
+    const { greeted } = event;
     if (!greeted) { return {}; }
     const [asks, events] = RuleWords.parted(campaign.module, RuleWords.said(greeted));
+    if (Delta.facts(campaign.changed(event), 'warned').length) { return { greeted: { before: [], asks } }; }
     const voiced = (greeted.voiced ?? []).filter(v => !Voice.apart(v.kind)).map(v => this.voiced(campaign, v));
     return { greeted: { before: [...events, ...voiced].map(l => ({ ...l, before: true as const })), asks } };
   }
