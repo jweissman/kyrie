@@ -12,6 +12,7 @@ import { CompanyRecall } from './company-recall';
 import { ContestedOpening, Processes, type ProcessWaits } from '../process';
 import { ContestedLead } from './contested-lead';
 import { InstalledBy } from '../installed-by';
+import { RegionIds } from '../region-ids';
 
 // The aim the player follows (the owner's "a clearer currently selected quest"; Mission 19, journal and intentions):
 // one of the aims the company holds, by its id, kept with the game in its save, and the one every page's "your aim"
@@ -49,6 +50,12 @@ export class Undertakings {
     // A contested opening's aim is followed without being taken up: its drama leads by gold, never "Take up this aim".
     if (ContestedOpening.holds(campaign)) { return ContestedLead.followed(campaign, held); }
     return kept?.chosen ? held.find(o => o.id === kept.id) : undefined;
+  }
+  // The campaign read as if an aim it holds were the one followed: a view of it, by which nothing is written, with
+  // readings of its own (each is kept by its view). What stands in the way of an aim not followed is asked so
+  // (AimAside.open), by the one reading that says it of the aim that is.
+  static as(campaign: CampaignView, id: string): CampaignView {
+    return Object.create(campaign, { following: { value: { id, chosen: true } } }) as CampaignView;
   }
   // The company's own errand: the aim its origin sets (see Stakes.own); in an adventure with no origin, any it holds.
   static errand(campaign: CampaignView, o: Objective): boolean {
@@ -137,8 +144,11 @@ export class Undertakings {
       .map(([fact, who]) => ({ id: fact, text: ObservationText.render(byId.get(fact)!.name!, w),
         ask: who.map(g => ObservationText.label(w, g)) }));
   }
+  // Where the first town leads to an adventure ranks as the story's own aims do, before the town's jobs and the deep's
+  // further aims (OR-8125): sorted among those, it had come after three jobs off the board, and after the jar of day
+  // that a mage come home with four hit points went back down for and died.
   private static rank(campaign: CampaignView, def: Objective | undefined, id: string, followed?: string): number {
-    return id === followed ? 0 : def && Stakes.own(def) ? 1 : Stories.of(campaign, id) ? 2 : 3;
+    return id === followed ? 0 : def && Stakes.own(def) ? 1 : Stories.of(campaign, id) || RegionIds.leadTo(id) ? 2 : 3;
   }
   // A work's own aim (somewhere named, to be gone into: its _sought) is part of another aim held for the same site,
   // not an aim beside it: "Your sister went into Albustagn" and "The springs … were held somewhere under Albustagn"

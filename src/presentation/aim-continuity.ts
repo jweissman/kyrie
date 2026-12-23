@@ -27,7 +27,7 @@ import { AimWaits } from './aim-waits';
 import { WayPast } from './way-past';
 import { AimKindle } from './aim-kindle';
 import { SnareRound } from './snare-round';
-import { HeldActs } from './held-acts';
+import { HeldLead } from './held-lead';
 import type { AimStand } from './aim-stand';
 
 // How the aim followed goes on from here (the owner's trust contracts, 18 November, B: "Gold must not vanish silently
@@ -273,7 +273,7 @@ export class AimContinuity {
   // company down, aim or none (the lead's ruling, 2 December). With no aim, Wenna bound and senseless in the
   // barrow's recess, no way was led while she was down (Promotion.allowed) and none back, and a company that
   // followed the page waited in the dark for twenty turns (the repetition census's s0 gold-follower).
-  // Else, with an aim held and none followed, offered to be taken up (HeldActs.follow), that is what stands, said,
+  // Else, with an aim held and none followed, offered to be taken up (HeldLead.pull), that is what stands, said,
   // and never gold (the owner, 12 November: gold comes only with an aim chosen): a life whose errand was seen through
   // (the sister's cloak-pin taken up at the wood's top) had been led nothing gold and told nothing (OR-9649).
   // And the one who plays badly hurt, a way on what leads: the way toward a healer or a bed first (AimHurt.homeward).
@@ -283,7 +283,7 @@ export class AimContinuity {
     const home = AimHurt.homeward(campaign.playerActor, screen, at.acts,
       () => this.bed(campaign, screen, at.cands.filter(c => !c.held)).bed);
     const acts = SnareRound.led(home, this.round(campaign, screen, at.cands));
-    return HeldActs.follow(screen) ? { acts, continuance: { kind: 'frontier', said: this.unfollowed } } : { acts };
+    return HeldLead.pull(campaign, screen) ? { acts, continuance: { kind: 'frontier', said: this.unfollowed } } : { acts };
   }
   private static round(campaign: CampaignView, screen: Screen, cands: Candidate[]): Candidate | undefined {
     return SnareRound.past(screen, cands, this.grave, Guarded.hostile.bind(Guarded, campaign));

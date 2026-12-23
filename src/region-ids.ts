@@ -21,4 +21,10 @@ export class RegionIds {
   // (RegionGates.leads: data/generation/town/notice.kyrt's returnlead).
   static wayIn(place: string): boolean { return place.startsWith(`${this.region}__${this.way('')}`); }
   static led(place: string): string { return `${place}_known`; }
+  // The adventure an aim of the town's leads to, by its installation: whoever knows of it to be asked (…_asking), then
+  // the way into it to be gone to (…_aim), as RegionGates.leads writes them. None for any other aim.
+  static leadTo(aim: string): string | undefined {
+    const id = new RegExp(`^${this.region}__${this.room('(\\w+)')}_lead_(?:asking|aim)$`).exec(aim)?.[1];
+    return id && this.install(id);
+  }
 }
