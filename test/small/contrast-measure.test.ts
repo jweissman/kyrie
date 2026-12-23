@@ -6,6 +6,16 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { Ratchets } from '../../scripts/ratchet-ledger';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import type { ReaderApp } from '../../web/reader/reader-app';
+import { QuestionMenu } from '../../src/frame/question-menu';
+import { GlanceStage } from '../../web/reader/stage/glance';
+import { Glanced } from '../support/glanced';
+import { Tiny } from '../support/tiny';
+
+// The rule for what a lens says it shows (web/reader/menu.css).
+const lensSaid = '.glance .lens > :is(.lens-said, .lens-seen)';
 
 // The contact sheets' contrast of a line of text against what is behind it (UI-19): WCAG 2's ratio, a line read by the
 // worst tenth of the pixels behind it (not their median), and the text's own alpha laid over each.
@@ -36,13 +46,38 @@ describe('a page\'s heading', () => {
     expect(/li\.asked-heading \{([^}]*)\}/.exec(at('menu.css'))![1]).toContain('color: var(--dim)');
     const dim = /--dim: #(\w\w)(\w\w)(\w\w)/.exec(at('foundations.css'))!.slice(1).map(x => parseInt(x, 16));
     // The compass's bearing too, in brighter words (OR-10666).
-    for (const said of ['li.asked-heading', '> .lens-said']) {
+    for (const said of ['li.asked-heading', lensSaid]) {
       const rule = at('menu.css').split(`${said} {`)[1]!.split('}')[0]!;
       const [r, g, b, a] = /background: rgba\(([^)]*)\)/.exec(rule)![1]!.split(',').map(Number) as
         [number, number, number, number];
       const over = [r, g, b].map(x => x * a + 255 * (1 - a));
       expect(SheetContrast.ratio([...dim, 1], [over])).toBeGreaterThan(4.5);
     }
+  });
+});
+// The rule reaches the line as the lens draws it: named under a parent it does not have, it had passed and left the
+// compass's words on the sky (OR-10666).
+describe('what a lens says it shows', () => {
+  it('is reached by the rule that gives it its glass', async () => {
+    const t = await Tiny.start(`Place lane "the lane" is room at 0, 0 outdoors.
+      Thing well "a well" at lane {
+        State full "A well, its bucket down.".
+        State drawn "The bucket is up.".
+        Change draw "Draw up the bucket" from full to drawn.
+      }
+      Company party "You" of 1 at lane.
+      Goal false.`);
+    const frame = Glanced.of(t.session).frame(), lenses = frame.leaf.glance!.lenses!;
+    const lens = Object.keys(lenses)[0] as keyof typeof lenses;
+    lenses[lens]!.said = 'The compass shows the ways from here.';
+    const app = { state: { frame, view: 'here', open: [], cursor: 0, member: '' },
+      menu: QuestionMenu.drawn(frame, 'here', []) } as unknown as ReaderApp;
+    const drawn = `<div class="glance">${renderToStaticMarkup(createElement(GlanceStage.Lens,
+      { app, draw: undefined as never, lens: lens as never }))}</div>`;
+    let reached = 0;
+    await new HTMLRewriter().on(lensSaid.replace(/:is\((\S+), .*\)/, '$1'), { element() { reached++; } })
+      .transform(new Response(drawn)).text();
+    expect(reached).toBe(1);
   });
 });
 // A place's head held at AA on every page pictured (OR-2485: SheetRatchet.heads), whatever the run's count.
