@@ -7,7 +7,8 @@ import { AimLeading } from './aim-lead';
 import type { Promoted } from './glance-types';
 import type { Screen } from './screen-types';
 import type { Candidate } from './promotion';
-import { HeldActs } from './held-acts';
+import { HeldActs, type Held } from './held-acts';
+import { Stories } from './stories';
 import { PlayerView } from './player-view'; import { PlayerFrame } from './player-frame';
 import { Undertakings } from './undertakings';
 
@@ -104,12 +105,16 @@ export class HeldLead {
   // follow was. A talk is its step where the step is a question put to whoever it is with.
   // Matched by the aim's act as AimSaid reads it (HeldActs.saidOf), the row itself saying it as a decision.
   // Where the aim followed waits, another held, always as a decision of its own (other).
-  static fold(campaign: CampaignView, at: Waiting & { acts: Promoted[]; cands: Candidate[] }, screen: Screen):
-    { acts: Promoted[]; pull?: Promoted } {
+  static fold(campaign: CampaignView, at: Waiting & { acts: Promoted[]; cands: Candidate[] }, screen: Screen): Held {
     const pull = this.pull(campaign, screen) ?? this.other(campaign, screen, at);
+    const story = Stories.at(campaign, screen.place.id), of = pull?.aim && Undertakings.story(pull.aim);
+    return { ...this.folded(campaign, at, screen, pull), elsewhere: !!story && !!of && of !== story };
+  }
+  private static folded(campaign: CampaignView, at: { acts: Promoted[]; cands: Candidate[] }, screen: Screen,
+    pull?: Promoted): Held {
     const said = HeldActs.saidOf(screen, pull?.aim);
     const lead = pull?.aim && said && HeldLead.of(campaign, pull.aim, said);
-    if (!pull || !lead) { return { acts: at.acts, pull }; }
+    if (!pull || !lead) { return { acts: at.acts, ...pull ? { pull } : {} }; }
     const speaker = PlayerFrame.of(campaign).row(lead)?.action.speaker;
     const i = at.acts.findIndex(a => this.steps(a, lead, speaker));
     const act = at.acts[i] ?? at.cands.find(c => !c.barred && this.steps(c, lead, speaker));

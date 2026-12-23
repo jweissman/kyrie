@@ -21,6 +21,15 @@ export class RegionIds {
   // (RegionGates.leads: data/generation/town/notice.kyrt's returnlead).
   static wayIn(place: string): boolean { return place.startsWith(`${this.region}__${this.way('')}`); }
   static led(place: string): string { return `${place}_known`; }
+  // The adventure whose way in within the hex a place is, by its installation; and the one a way goes on into from
+  // there (from, to: places of the world), none back out to the wild.
+  static door(place: string): string | undefined {
+    return this.wayIn(place) ? this.install(place.slice(`${this.region}__${this.way('')}`.length)) : undefined;
+  }
+  static into(from: string, to: string): string | undefined {
+    const id = this.door(from);
+    return id && to.startsWith(`${id}__`) ? id : undefined;
+  }
   // The adventure an aim of the town's leads to, by its installation: whoever knows of it to be asked (…_asking), then
   // the way into it to be gone to (…_aim), as RegionGates.leads writes them. None for any other aim.
   static leadTo(aim: string): string | undefined {

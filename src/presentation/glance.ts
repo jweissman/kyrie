@@ -5,7 +5,7 @@ export type { Host };
 import { type Call, type Entity, type Module, type Objective, type Predicate, Spatial, ModuleWriter, EntityIndex } from 'kyr-lang';
 import { AimLeads } from './aim-leads';
 import { Affordances, type Reading } from './affordances';
-import { Knowing } from './knowing'; import { Attending } from './attending';
+import { Knowing } from './knowing'; import { Attending } from './attending'; import { RegionIds } from '../region-ids';
 import { GlanceSituation } from './glance-situation';
 import { Itineraries } from './itinerary'; import { Headings } from './headings';
 import { KnownWays } from './known-ways'; import { LandModel } from './land-model';
@@ -83,8 +83,8 @@ export class Glance {
         cands => AimContinuity.townward(campaign, { acts: picked, cands, ...out ? { out } : {} })) });
     const held = TalkWeight.heldFor(campaign, Undertakings.heldFor(campaign, screen, on));
     const folded = HeldLead.fold(campaign, { acts: held, cands: led, s, continuance }, screen);
-    const acts = DoableJourneys.within(screen, Charge.once(LedWords.with(campaign, HeldActs.with(folded.acts,
-      folded.pull, screen)), Charge.stands(arrival, campaign) && !!Charge.at(campaign, screen)), true);
+    const acts = DoableJourneys.within(screen, Charge.once(LedWords.with(campaign, HeldActs.with(folded, screen)),
+      Charge.stands(arrival, campaign) && !!Charge.at(campaign, screen)), true);
     const ways = Promotion.ways(cands, acts, s);
     // The aim this place is about, if one is; said on coming somewhere new, at the opening and on resuming, and when
     // the aims have changed, not on every page (the owner, OWN-53: restrained, and only what is truly held).
@@ -458,21 +458,19 @@ export class Glance {
   // beyond. Not out of one site into another. In a town, only a way straight into a site (the cellar under it), not
   // out to the ground a site stands in: the landing at Thornhaven had led a newcomer out to Lapisrecs' mound, "further
   // in", where its mummy waits (register M19-233; Mission 20).
+  // From an adventure's way in within the hex, the way on into it is one (RegionIds.into, OR-8125): led by the town's
+  // word to the vale of the Wray, a life had found there no way on that had a reason to lead, and gone back out. The
+  // wild its way in lies in is a site of its own, and out of one site into another nothing else is led.
   private static inward(campaign: CampaignView, screen: Screen): Set<string> {
     const byId = EntityIndex.of(campaign.module.entities).byId, here = this.siteOf(byId, screen.place.id);
     const town = screen.path.some(p => p.kind === 'settlement');
-    // A site's outside (the mound a barrow's door is in) is the way into it too: a place outside any site a way joins
-    // to one of its rooms (the barrow's mound, beside the wood, had been only under Every way).
-    const outsides = SiteOutsides.of(campaign.world, byId);
-    // From a town's own ground, only a way down into a site under it: the Hall and the old stones on the hill, a walk
-    // from the landing, had been led as "further in" ahead of the town's own people (Mission 20's outskirts).
-    const inward = new Set(screen.exits.filter(e => {
-      const there = !e.visited && !e.blocked && (!town || here || e.destination.underground)
-        && (this.siteOf(byId, e.destination.id) ?? (town ? undefined : outsides.get(e.destination.id)));
+    const into = [here, RegionIds.door(screen.place.id)], inward = new Set(screen.exits.filter(e => {
+      const there = !e.visited && !e.blocked
+        && SiteOutsides.entered({ world: campaign.world, byId, from: screen.place.id, town }, e.destination);
       // Nor into a room whose dwellers would fall on the company and could end it, as onward leads past none (Guarded,
       // OR-412): further in, the debt's lone warrior had been led up to the hobs' high ledge, its Gaffer grave and able
       // to end her, and died there when the dice went against her (OR-6803).
-      return there && (!here || there === here) && e.destination.id !== screen.place.id
+      return there && (!here || into.includes(there)) && e.destination.id !== screen.place.id
         && !CompanySenses.heardOnly(campaign, e.destination.id)
         && !Guarded.hostile(campaign, e.destination.id);
     }).map(e => e.id));
