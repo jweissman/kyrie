@@ -55,7 +55,8 @@ export class SheetRail {
       }
       // The tower wherever the place's one menu and its lenses hold it, and its climb on its own page.
       for (const row of ['ol.led li:has-text("tower") button', 'ol.led li:has-text("Climb") button']) {
-        if (await PlacePages.seek(page, row, () => d.settle())) { await page.locator(row).first().click(); await d.settle(); }
+        if (!await PlacePages.seek(page, row, () => d.settle())) { continue; }
+        await page.locator(row).first().click(); await d.settle();
       }
     });
     await cam.step('lenses-had', 'The lenses had: the rail unfolded where one of them holds something', async () => {
