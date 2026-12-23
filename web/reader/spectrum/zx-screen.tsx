@@ -255,6 +255,7 @@ export class ZxScreen {
     const d = parts.diamond;
     return <button type="button" className={`rail-mark zx-diamond${d?.tone ? ` tone-${d.tone}` : ' dim'}`} data-action="diamond"
       aria-label={d?.words.length ? `What stands out here: ${d.words.join('; ')}` : 'Nothing stands out here'}
+      title={ZxKeys.why(parts)}
       {...d?.tone ? {} : { 'aria-hidden': true, tabIndex: -1 }} onClick={() => say(ZxKeys.why(parts))}>{d?.tone ? '◆' : ''}</button>;
   }
   // The keys, each whole (a key and what it does never parted at a line's end): as many lines as the box's width

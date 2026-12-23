@@ -87,12 +87,12 @@ describe('the page\'s one indicator', () => {
   it('draws the rail\'s pips in it, and a companion among its rows by the icon', () => {
     for (const c of cases.filter(x => !x.gilded)) {
       const mark = Attested_.of(c.aspects, false);
-      const lit = renderToStaticMarkup(createElement(SceneRail.Mark, { app: app([]), part: 'look', glyph: 'look_about',
-        words: 'Look', standing: mark ? { lit: mark } : {} }));
+      const lit = renderToStaticMarkup(createElement(SceneRail.Mark, { app: app([]), part: 'look',
+        mark: { part: 'look', kind: 'lens', glyph: 'look_about', label: 'Look', covers: 'things here' }, standing: mark ? { lit: mark } : {} }));
       expect([c.aspects, drawn(lit, 'pip').tone]).toEqual([c.aspects, expected(c).tone]);
     }
-    const html = renderToStaticMarkup(createElement(SceneRail.Mark, { app: app([]), part: 'go', glyph: 'go_on',
-      words: 'Go', standing: { lit: Attested_.of(['companionship'], false)! } }));
+    const html = renderToStaticMarkup(createElement(SceneRail.Mark, { app: app([]), part: 'go',
+      mark: { part: 'compass', kind: 'tool', glyph: 'go_on', label: 'Go', covers: 'places' }, standing: { lit: Attested_.of(['companionship'], false)! } }));
     expect(drawn(html, 'pip')).toEqual(expected({ aspects: ['companionship'], gilded: false }));
   });
 });
