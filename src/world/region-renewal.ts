@@ -1,5 +1,7 @@
 import { Draw } from './land/draw';
 import { WrittenKyr } from './written-kyr';
+import { RegionDwellers } from './region-dwellers';
+import { Canon } from '../canon/canon';
 import type { VocabularyContext } from 'kyr-lang';
 import { RegionEcology } from './region-ecology';
 import type { WorkPlan } from './history/work-plans';
@@ -35,9 +37,12 @@ export class RegionRenewal {
     // company has been in its den.
     const kyr = WrittenKyr.of(written, vocabulary), held = kyr.people().filter(p => !kyr.peaceable(p));
     const empty = held.length ? held.map(p => `not able(${p})`).join(' and ') : `at(party, ${lair})`;
-    return KyrTemplates.group(this.template, 'work', { w, lair, comers, name: q(beast.label),
+    return [...KyrTemplates.group(this.template, 'work', { w, lair, comers, name: q(beast.label),
       told: beast.label.replace(/^t/, 'T'), role: beast.role, site: site.name, species: beast.species,
       count: String(beast.count), level: String(plan.danger + 1), nights: String(nights), empty, town: values.town!,
-      keeper: values.keeper!, they, are: beast.count > 1 ? 'are' : 'is', thanks: String(thanks) }, 'renewal');
+      keeper: values.keeper!, they, are: beast.count > 1 ? 'are' : 'is', thanks: String(thanks) }, 'renewal'),
+    // Moved in, they are heard from the rooms beside theirs as whoever was there before them was.
+    ...RegionDwellers.lines(kyr, { id: comers, room: lair, temperament: 'territorial',
+      kind: Canon.creature(beast.species).type })];
   }
 }

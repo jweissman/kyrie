@@ -30,6 +30,9 @@ export class Provocation {
   // Or one that lies in wait and would spring on a company with no keen eyes to see it first (inhabitants.kyr's
   // temper_springs): the pump-room's spiders, heard from the haulage way, fell on a commoner and ended her, the way in
   // reckoned by nothing (OR-8981).
+  // Or one that keeps its ground and can be heard there: it warns before it falls on the company, but a way in to a
+  // fight that would end it is said before it is gone in at (OR-10761: a wyvern in its ring-room, up a broken wall it
+  // could not be drawn down).
   static arrival(action: Operator, world: World | undefined): string | undefined {
     const b = action.bindings ?? {}, to = action.movement?.destination ?? b.destination, here = b.origin;
     if (!world?.relates('drawable') || !to || !here || !['go', 'walk'].includes(action.schema ?? action.id)) {
@@ -40,7 +43,8 @@ export class Provocation {
       && this.falls(world, g, b.actor) && !(b.actor && this.holds(world, 'tolerates', g, b.actor)));
   }
   private static falls(world: World, band: string, actor?: string): boolean {
-    return this.holds(world, 'temperament', band, 'temper_savage') || (!!actor
+    return this.holds(world, 'temperament', band, 'temper_savage')
+      || this.holds(world, 'temperament', band, 'temper_territorial') || (!!actor
       && this.holds(world, 'temperament', band, 'temper_ambush') && !this.holds(world, 'capable', actor, 'perception')
       && !this.holds(world, 'warned', band, actor));
   }

@@ -1,5 +1,6 @@
 import type { Frame } from '../../src/creation/protocol';
 import type { RegionChart } from '../../src/presentation/screen-types';
+import { LandWalk } from '../../src/presentation/land-walk';
 import { HexGrid } from './board/hex-grid';
 
 // The way a journey went over the land, hex by hex, as the engine made it: from where the company stood, by each place
@@ -49,7 +50,7 @@ export class JourneyCourse {
   // The way walked a hex at a time (the owner's playtest, 20 November, OR-162: "seemingly overshooting the target and
   // doubling back"): a hex jumped to that the way comes to again by its road is not gone to first (the middle of the
   // vale of the Whitewater, 170, had been jumped to from 174 and the road then walked back to it, 173, 172, 171, 170);
-  // and a jump still left is walked hex by hex towards where it goes, each step the neighbour nearest it. A spur into
+  // and a jump still left is walked hex by hex towards where it goes (LandWalk, as the engine lights it). A spur into
   // a landmark and out again is kept: it is the way the landmark is come to (test/route-weave).
   static unlooped(cells: number[], land: { width: number; height: number }): number[] {
     const grid = new HexGrid(land.width, land.height);
@@ -59,27 +60,13 @@ export class JourneyCourse {
     for (const c of kept) {
       const last = out.at(-1);
       if (last !== undefined && !JourneyCourse.next(grid, last, c)) {
-        out.push(...JourneyCourse.walk(grid, last, c));
+        out.push(...LandWalk.between(land, last, c));
       }
       out.push(c);
     }
     return out;
   }
-  // The hexes between two, a step at a time, each the neighbour nearest the end (the end itself not among them).
-  private static walk(grid: HexGrid, from: number, to: number): number[] {
-    const out: number[] = [];
-    for (let at = from, n = 0; n < 64; n++) {
-      const step = grid.neighbours(at)
-        .reduce((x, y) => JourneyCourse.near(grid, y, to) < JourneyCourse.near(grid, x, to) ? y : x);
-      if (step === to || JourneyCourse.near(grid, step, to) >= JourneyCourse.near(grid, at, to)) { break; }
-      out.push(step); at = step;
-    }
-    return out;
-  }
   private static next(grid: HexGrid, a: number, b: number): boolean { return grid.neighbours(a).includes(b); }
-  private static near(grid: HexGrid, c: number, to: number): number {
-    return grid.centre(c).distanceTo(grid.centre(to));
-  }
   // Where a journey comes to, as the map stands it: the place, or what the map draws it within; a stretch of open
   // country is its own hex. The chart had a stretch within the wide country or wood it lies in, and the walk to the
   // next hex went by that country's middle, hexes away (the owner, 11 November: "the route preview and executed

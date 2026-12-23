@@ -293,6 +293,10 @@ Feature: Openings
       a fight the third; the adversary a set of knots whose untying transforms the culminating fight; then release into
       the world; openings drawn across a range, constrained to expansive | the owner, 6 December
       (doc/design/direction-2026-12-06-contested.md (archived: docs-prune-2026-12-28), contest-1206)
+    Note: asked again, 28 December: "start varying the opening (or just dropping oubliette entirely for now, but ideally
+      it's part of a broader situation)" | the owner (asks/2026-12-28-first-hex.md). Every new life draws the oubliette
+      alone, the others begun by name (stock-openings.ts); what is asked is a second opening drawn beside it, or the
+      oubliette one place in a wider trouble. After m22: §11.4 asks for a character who can begin, not for several ways
     Status: open (7 Dec, register-1207)
     How: the oubliette first (contest-1206, pit-1206), played cold; then further openings
     When: M22-beta, Game

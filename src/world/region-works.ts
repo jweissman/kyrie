@@ -21,6 +21,8 @@ import { RegionSites } from './region-sites';
 import { SettlementWriter } from './settlement-writer';
 import { RegionRenewal } from './region-renewal';
 import { RegionStock } from './region-stock';
+import { RegionDwellers } from './region-dwellers';
+import { WrittenKyr } from './written-kyr';
 import { RegionMarvels } from './region-marvels';
 import { RegionRiddles } from './region-riddles';
 import { Draw } from './land/draw';
@@ -54,6 +56,7 @@ export class RegionWorks {
         .filter(s => s.group === 'outside' || !taken[site.id]);
       const written = sections.flatMap(s => WorkPlans.declared(s.lines, values, work.plan));
       const additions = taken[site.id] ? [] : [
+        ...RegionDwellers.written(WrittenKyr.of(written, vocabulary)),
         ...RegionRenewal.work(region, site, { plan, written, values, vocabulary }),
         ...RegionStock.work(region, site, { great: !!plan.great, written, values, vocabulary }),
         ...RegionMarvels.work(region, site, { plan: work.plan, written, vocabulary }),

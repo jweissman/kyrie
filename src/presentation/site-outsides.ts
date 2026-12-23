@@ -22,7 +22,8 @@ export class SiteOutsides {
   // Each way's ends, both ways round, from a room of a site to a place not in that site, in the ways' order: what an
   // aim's places reach out to from a site it names (Undertakings.places).
   private static readonly joined = new WeakMap<readonly Call[],
-    { byId: Map<string, Entity>; joins: (readonly [string, string])[]; doors: ReadonlySet<string> }>();
+    { byId: Map<string, Entity>; joins: (readonly [string, string])[]; doors: ReadonlySet<string>;
+      inner: ReadonlyMap<string, string[]> }>();
   static joins(world: World, byId: Map<string, Entity>): readonly (readonly [string, string])[] {
     return this.joining(world, byId).joins;
   }
@@ -31,14 +32,32 @@ export class SiteOutsides {
   static door(world: World, byId: Map<string, Entity>, id: string): boolean {
     return this.joining(world, byId).doors.has(id);
   }
+  // Whether a room of a site can be come to from outside it through none but rooms that will do (clear), itself among
+  // them, by the ways as they are built, whatever the company knows of them (Guarded.far). One no way comes to
+  // at all is shut by nobody.
+  static open(at: { world: World; byId: Map<string, Entity> }, room: string,
+    clear: (room: string) => boolean): boolean {
+    if (!clear(room)) { return false; }
+    const { doors, inner } = this.joining(at.world, at.byId), seen = new Set([room]);
+    let kept = false;
+    for (const x of seen) {
+      if (doors.has(x)) { return true; }
+      for (const next of (inner.get(x) ?? []).filter(id => !seen.has(id))) {
+        if (clear(next)) { seen.add(next); } else { kept = true; }
+      }
+    }
+    return !kept;
+  }
   private static joining(world: World, byId: Map<string, Entity>) {
     const ways = world.related('connects'), had = this.joined.get(ways);
     if (had?.byId === byId) { return had; }
-    const joins = ways.flatMap(r => [[r.args[1]!, r.args[2]!], [r.args[2]!, r.args[1]!]] as const).filter(([a, b]) => {
+    const joins: (readonly [string, string])[] = [], inner = new Map<string, string[]>();
+    for (const [a, b] of ways.flatMap(r => [[r.args[1]!, r.args[2]!], [r.args[2]!, r.args[1]!]] as const)) {
       const site = this.siteOf(byId, a);
-      return !!site && this.siteOf(byId, b) !== site;
-    });
-    const now = { byId, joins, doors: new Set(joins.map(([a]) => a)) };
+      if (site && this.siteOf(byId, b) !== site) { joins.push([a, b]); }
+      else if (site) { inner.set(a, [...inner.get(a) ?? [], b]); }
+    }
+    const now = { byId, joins, inner, doors: new Set(joins.map(([a]) => a)) };
     this.joined.set(ways, now);
     return now;
   }

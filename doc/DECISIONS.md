@@ -1872,6 +1872,12 @@ An install makes only what the code reads as it loads: the generated tables, the
 
 Source: asks/2026-12-28-bootstrap-disk.md. Capability: VI-platform/layers.feature. Rows: OR-7780.
 
+### DR-372 · Close m22 first; the first hex's ideas are filed, its two defects mended · 2026-12-28 · active
+
+The owner's playtest of 28 December asks for much of the first hex (varied openings, more pages about the character, service icons, a dungeon that means something, a countryside to wander, the hex seen at once from the start) and says to "stay laser-focused on closing m22 if we can". So the two defects it names are mended now, and the ideas are added to the rows that already asked for them, one new. None is made a condition of the exit; a wander in the first hex that finds something (OR-8560) bears most on §11.4. The lead's calls on the mends, under DR-359. A way both of whose ends the company has been to is known along its whole length, whichever way it went between them. A danger far off that holds an aim's end is told as hearsay before the gold will lead to it, for a company of any size; what is nearer leads, and the map still goes there by the player's own choice. The trade: a new life has fewer far aims gold, and hears that a place is held before it has seen it. Taken back by Guarded.far's one use in AimAside.shut.
+
+Source: asks/2026-12-28-first-hex.md. Capability: I-play/wayfinding.feature; I-play/gold-thread.feature. Rows: OR-10760, OR-10761, OR-10762, OR-8128, OR-8560, OR-8633, OR-7750, OR-9911.
+
 ### DR-373 · No question word stands as an object · 2026-12-04 · active
 
 "[...] using a question word as 'quasi-indirect' direct object which I'd like to forbid from all human facing writing in the project, docs or adventure or comment or anything else". Name the thing: "Deem rolls dice and works out expressions", never "Deem generates what no one wrote by hand". It had been held for the rows of a menu alone. New writing keeps it; the old is mended as it is touched.

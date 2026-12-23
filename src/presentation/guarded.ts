@@ -1,5 +1,9 @@
 import type { CampaignView } from '../campaign-view';
-import { ModuleWriter } from 'kyr-lang';
+import { EntityIndex, ModuleWriter } from 'kyr-lang';
+import { CompanyRecall } from './company-recall';
+import { Passages } from './passages';
+import { PlayerRevision } from './player-revision';
+import { SiteOutsides } from './site-outsides';
 import { DangerSense } from './danger-sense';
 import { Knowing } from './knowing';
 import { Keepers } from '../process';
@@ -18,7 +22,7 @@ export class Guarded {
   }
   // The keeper itself, by id (see beyond).
   static keeper(campaign: CampaignView, place: string): string | undefined {
-    const w = campaign.world, party = campaign.playerActor;
+    const w = Guarded.world(campaign), party = campaign.playerActor;
     if (!party || !w.test(ModuleWriter.call('been', party, place))) { return undefined; }
     // Only where nothing but a fight answers it: one the author gave another answer (the man with the black candle,
     // talked round or his candle put out by the rite) is still the aim's way in, to be answered there (OR-163).
@@ -48,6 +52,29 @@ export class Guarded {
     return Keepers.bands(campaign, place).some(g => !Knowing.tolerates(campaign, g)
       && DangerSense.asks(campaign, g));
   }
+  // Whether a fight beyond the company (DangerSense.beyond, not one it could only be hurt in) holds a place it has not
+  // been to, that no act it knows of answers (far).
+  static over(campaign: CampaignView, place: string): boolean {
+    return Keepers.bands(campaign, place).some(g => !Knowing.tolerates(campaign, g)
+      && DangerSense.beyond(campaign, g) && !Keepers.answered(campaign, g));
+  }
+  // A danger far off (OR-10761; the owner's playtest of 28 December: an aim followed over the map by the gold, and the
+  // wyvern at its end killed the party at once). A place across the hex that the aim ends in, not yet been to, held by
+  // what the company reckons beyond it (over), or with no way in but among such: said before the journey is led, as a
+  // keeper met is, what is nearer leads, and the aim leads again once the company is strong enough. Told as hearsay,
+  // never by what holds it, which nobody has seen. The map still goes there by the player's own choice.
+  static far(campaign: CampaignView, here: string, places: readonly string[]): string | undefined {
+    return PlayerRevision.of(campaign).reading(`far danger|${here}|${places.join()}`, () => {
+      const { byId } = EntityIndex.of(campaign.module.entities), recall = CompanyRecall.of(campaign);
+      const held = [...new Set(places)].filter(p => !!byId.get(p)?.space && !recall.been(p)
+        && Passages.leaves(campaign.module, here, [p]))
+        .find(p => !SiteOutsides.open({ world: Guarded.world(campaign), byId }, p, x => !Guarded.over(campaign, x)));
+      const site = held && (SiteOutsides.siteOf(byId, held) ?? held);
+      return site && `By all they say of ${byId.get(site)?.name ?? site}, what keeps it is more than the company can `
+        + `take as it stands: ${Guarded.tail}`;
+    });
+  }
+  private static world(campaign: CampaignView) { return campaign.world; }
   // Whether any there would fall on the company, however the fight would go: dwellers not peaceable that do not let
   // it be (the goblins at the adit's crossing, a fight that should be won). What the aim's lead weighs before an act
   // done in place there (AimLeading.weighed).

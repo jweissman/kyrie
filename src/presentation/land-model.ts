@@ -1,4 +1,5 @@
 import { LandCrossing } from './land-crossing';
+import { LandWalk } from './land-walk';
 import { Spatial, type Entity, type LandChart } from 'kyr-lang';
 import type { WayInfo } from '../process';
 import type { Knowing, RegionChart } from './screen-types';
@@ -9,8 +10,11 @@ type Land = NonNullable<RegionChart['land']>;
 export interface Surveys { surveyed: string[]; well: string[]; dim: string[] }
 // What the company knows of a country, for its map: where it has been; the places it has been told of, and of those
 // the ones it has seen from afar (from high ground, or looking out over the country); the ways whose course it was
-// told (see ChartModel.routes); and what it has looked out over.
-export interface Seen { visited: Set<string>; told: string[]; sighted?: string[]; routes?: string[]; surveys?: Surveys }
+// told (see ChartModel.routes); what it has looked out over; and the ways it has been to both ends of.
+export interface Seen { visited: Set<string>; told: string[]; sighted?: string[]; routes?: string[]; surveys?: Surveys;
+  walked?: readonly Walked[] }
+// A way the company has been to both ends of.
+export interface Walked { passage: string; from: string; to: string }
 
 // A region's land as the company knows it, for its map: the cells it has seen, where each place it knows of stands on
 // them and how much it knows of it, the wild country it has been into or knows of, and the course each known way
@@ -113,7 +117,9 @@ export class LandModel {
   // every road it has walked. A way it was told the course of (a guide's directions, a country's roads known as from a
   // map) is its route on the map, not the land along it (the owner, 4 November: too much was revealed by hearing of
   // things). What the map draws as known, and what a journey plans over as known (see Overland).
-  known(seen: Pick<Seen, 'visited' | 'sighted' | 'surveys'>): Set<number> {
+  // And along each way it has been to both ends of (tracks), so that what it knows is joined from where it set out to
+  // where it came (OR-10760).
+  known(seen: Pick<Seen, 'visited' | 'sighted' | 'surveys' | 'walked'>): Set<number> {
     const visited = seen.visited, known = this.explored(visited, seen.surveys);
     for (const id of [...visited].filter(v => !LandModel.tract.test(v))) { this.about(id, known); }
     for (const id of this.sighting(seen)) {
@@ -123,7 +129,30 @@ export class LandModel {
     for (const [way, cells] of Object.entries(this.chart.roads)) {
       if (visited.has(way)) { for (const c of cells) { known.add(c); } }
     }
+    this.tracks(seen.walked ?? [], known);
     return this.across(known);
+  }
+  // The hexes a way walked goes over and those either side, as of a road: a trail through a wood goes from landmark to
+  // landmark in one leg, up to seven hexes, and only its two ends had been lit, the country between them dark (the
+  // owner, 28 December: "leaving gaps between the source and destination -- so how did we actually get there?"). Under
+  // the ground, the hexes alone.
+  private tracks(walked: readonly Walked[], known: Set<number>): void {
+    for (const way of walked) {
+      const reach = [way.from, way.to].every(id => this.entities.get(id)?.space?.shelter === 'underground') ? 0 : 1;
+      for (const c of this.over(way)) { this.reveal(c, reach, known); }
+    }
+  }
+  // The hexes of a way, one end to the other: its course, and the hexes between where the course jumps.
+  private over({ passage, from, to }: Walked): number[] {
+    if (!this.footed(from) || !this.footed(to)) { return []; }
+    const { course } = this.course(from, to, passage) ?? { course: [] };
+    return course.flatMap((c, i) => i ? [...LandWalk.between(this.chart, course[i - 1]!, c), c] : [c]);
+  }
+  // Whether a place stands somewhere of its own on the land, or along a road: not a room of wild country with no hex
+  // (cell gives the middle of the wild it lies in).
+  private footed(id: string): boolean {
+    return !!this.chart.roads[id] || this.chart.places[id] !== undefined
+      || (this.cell(id) !== undefined && this.marked(id)?.space?.kind !== 'wilderness');
   }
   // Water is seen across: from its shore, a lake or the sea as far as it goes, two stretches further. A journey that
   // met a lake had found it a stretch at a time, and turned aside at each (c3, the way to the Works: OR-35).

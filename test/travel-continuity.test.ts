@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'bun:test';
+import { EntityIndex, Spatial } from 'kyr-lang';
 import { PlayTool } from '../src/cli/play-tool';
+import { ChartModel } from '../src/presentation/chart-model';
+import { LandModel } from '../src/presentation/land-model';
+import { LandWalk } from '../src/presentation/land-walk';
 import { Travel } from '../src/session/travel';
 import { Itineraries, type Leg } from '../src/presentation/itinerary';
 import { ScreenModel } from '../src/ui/screen-model';
@@ -116,5 +120,35 @@ describe('a journey travelled', () => {
       return event;
     } }, road.id);
     expect(Math.max(...spans)).toBeLessThanOrEqual(1);
+  }, 60000);
+});
+
+// The land gone through on a journey is known from its start to its end (OR-10760; the owner, 28 December: "not all
+// terrain getting illuminated as we travel, leaving gaps between the source and destination -- so how did we actually
+// get there?"). A trail through wild country is one leg of a journey however many hexes it runs, and only the hexes
+// about its two ends had been lit. Held of every long trail of a few countries: both its ends gone to, each hex
+// between them is lit, and the known land joins the one to the other.
+describe('the land of a trail gone along', () => {
+  it.each(['a1', 'kite', 's0'])('is known from end to end, on every trail of %s', async seed => {
+    const { journey } = await PlayTool.start(PlayTool.parse(['--world', seed, '--as', 'human/warrior/Wenna']));
+    const c = journey.session.campaign, w = c.world;
+    const byId = EntityIndex.of(c.module.entities).byId;
+    const model = () => new ChartModel(w, c.playerActor!, byId);
+    const { chart } = model().land(new Set())!;
+    const cell = (id: string) => Spatial.ancestry(byId, id).map(e => chart.places[e.id]).find(x => x !== undefined);
+    const tracks = w.related('passageKind').filter(r => r.args[1] === 'way_track').flatMap(r => w.related('connects')
+      .filter(x => x.args[0] === r.args[0])).map(x => ({ id: x.args[0]!, a: x.args[1]!, b: x.args[2]! }));
+    const span = (from: number, to: number) => TravelCensus.span({ width: chart.width, here: from },
+      { width: chart.width, here: to });
+    const long = tracks.map(t => ({ ...t, from: cell(t.a), to: cell(t.b) }))
+      .filter(t => t.from !== undefined && t.to !== undefined && span(t.from, t.to) > 3);
+    expect(long.length).toBeGreaterThan(0);
+    const broken = long.flatMap(t => {
+      const known = model().land(new Set([t.a, t.b]))!.known, joined = new Set([t.from!]);
+      for (const at of joined) { LandModel.round(chart, at).filter(x => known.has(x)).forEach(x => joined.add(x)); }
+      const dark = LandWalk.between(chart, t.from!, t.to!).filter(x => !known.has(x));
+      return dark.length || !joined.has(t.to!) ? [`${t.id}: dark ${dark.join()}, joined ${joined.has(t.to!)}`] : [];
+    });
+    expect(broken).toEqual([]);
   }, 60000);
 });

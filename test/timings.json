@@ -64,7 +64,7 @@
     "test/aim-targets.test.ts": 19252,
     "test/aim-unasked.test.ts": 20770,
     "test/aim-who.test.ts": 8742,
-    "test/aims-across-the-hex.test.ts": 8175,
+    "test/aims-across-the-hex.test.ts": 8475,
     "test/aims-apart.test.ts": 7847,
     "test/aims.test.ts": 9191,
     "test/alias-names.test.ts": 671,
@@ -2410,7 +2410,7 @@
     "test/trap-answer.test.ts": 19946,
     "test/trap-survived.test.ts": 1130,
     "test/travel-conformance.test.ts": 16304,
-    "test/travel-continuity.test.ts": 27766,
+    "test/travel-continuity.test.ts": 41000,
     "test/travel-ways-oracle.test.ts": 82940,
     "test/travel.test.ts": 49146,
     "test/treasure.test.ts": 23673,
@@ -2693,6 +2693,8 @@
     "test/small/way-laws.test.ts": 2600,
     "test/small/near-ways.test.ts": 1400,
     "test/small/act-lists.test.ts": 900,
-    "test/small/quantity-wander.test.ts": 1100
+    "test/small/quantity-wander.test.ts": 1100,
+    "test/small/dwellers-told.test.ts": 14,
+    "test/small/land-along-the-way.test.ts": 432
   }
 }

@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'bun:test';
-import { Earned, ModuleWriter } from 'kyr-lang';
+import { Earned, EntityIndex, ModuleWriter } from 'kyr-lang';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
 import { Undertakings } from '../src/presentation/undertakings';
+import { Guarded } from '../src/presentation/guarded';
+import { Keepers } from '../src/process';
+import { SiteOutsides } from '../src/presentation/site-outsides';
 import { AdventureCensus } from '../scripts/adventure-census';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Ratchets } from '../scripts/ratchet-ledger';
@@ -59,5 +62,28 @@ describe('an aim across the hex', () => {
     const after = await followed();
     expect(after.filter(f => 'error' in f.said || !live(f.said)).map(f => f.id)).toEqual([]);
     expect(after.filter(f => !('error' in f.said) && /no map of the land/.test(f.said.going?.said ?? ''))).toEqual([]);
+  }, 120000);
+  // Never to a danger far over a new life's strength unsaid (OR-10761; the owner's playtest of 28 December: led by the
+  // map to a wyvern that killed the party at once): what is told of it is said, nothing that goes there is gold, and
+  // with its keeper gone the aim leads again.
+  it('is said, not led, where what keeps its end is beyond the company, and leads again once it is not', async () => {
+    const { journey } = await begun, s = journey.session, c = s.campaign, r = new Runner(s);
+    Earned.grant(c);
+    c.refreshProjection();
+    const held = Undertakings.held(c).filter(o => /_sought$/.test(o.id)).map(o => ({ id: o.id,
+      end: /"name":"been","args":\["[^"]+","([^"]+)"/.exec(JSON.stringify(o.when))?.[1] })).filter(o => o.end);
+    const kept = held.filter(o => Guarded.over(c, o.end!)), beyond = /what keeps it is more than the company can take/;
+    expect(kept.length).toBeGreaterThan(0);
+    for (const o of kept) {
+      const said = await r.ask(JSON.stringify({ follow: o.id })) as Said;
+      expect([o.id, said.going?.said]).toEqual([o.id, expect.stringMatching(beyond)]);
+      expect([o.id, said.going?.act]).toEqual([o.id, undefined]);
+    }
+    const at = { world: c.world, byId: EntityIndex.of(c.module.entities).byId };
+    const one = kept.find(o => SiteOutsides.open(at, o.end!, room => room === o.end || !Guarded.over(c, room)))!;
+    c.commitWorld(c.world.apply(Keepers.bands(c, one.end!).map(g => ({ kind: 'retract' as const,
+      call: ModuleWriter.call('at', g, one.end!) }))));
+    c.refreshProjection();
+    expect((await r.ask(JSON.stringify({ follow: one.id })) as Said).going?.said ?? '').not.toMatch(beyond);
   }, 120000);
 });
