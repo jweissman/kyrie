@@ -20,11 +20,17 @@ export class SheetRail {
       await page.click('[data-action="start"]');
       await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
     });
-    // A page after the four (OR-8724): Back the last of its rows, the rail without it; then back to the four by it.
+    // A page after the four (OR-8724): Back the last of its rows, the rail without it; then back to the four by it. The
+    // four turn on to no page of their own (menu-items.md rule 4), so it is turned to by its command: the walk had looked
+    // for the control since taken away, and nothing after it had been pictured.
     await cam.step('page-turned', 'A page after the four: Back the fourth row, none on the rail', async () => {
-      await page.locator('[data-question="controls"] button').first().click(); await d.settle();
+      await page.evaluate(() => (window as unknown as { kyrieMono: { act(c: string, s: string): void } }).kyrieMono
+        .act('focus:page:1', 'The page after'));
+      await page.waitForSelector('ol.led [data-choice="place:back"]'); await d.settle();
+      await page.locator('ol.led [data-choice="place:back"]').first().scrollIntoViewIfNeeded();
     });
-    await page.locator('ol.led [data-choice="place:back"]').first().click(); await d.settle();
+    const back = page.locator('ol.led [data-choice="place:back"]').first();
+    if (await back.count()) { await back.click(); await d.settle(); }
     // Yourself pressed (the person lens's page): its one glyph lit, its rows, Back to the four.
     await cam.step('yourself', 'Yourself pressed: the person lens\'s page, its glyph on', async () => {
       await page.locator('.scene-rail [data-choice="place:self"]').first().click(); await d.settle();

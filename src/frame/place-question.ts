@@ -240,16 +240,24 @@ export class PlaceQuestion {
     // next.
     const rest = [...bumped, ...kept.filter(c => this.kind(c) !== 'yours')];
     const mine = this.flat(frame, menu, kept.filter(c => this.kind(c) === 'yours'));
-    const selves = this.pagesOf(mine.rows, 'Yourself').map(p => ({ ...p, label: '' }));
     const at = { page, promoted, ...came ? { came } : {}, ...lensed ? { lensed } : {} };
-    // All of it on one page where it fits there; and where it is the search of the place alone that does not, that on
-    // the page after, never a way or a person put off the first for it (OR-10650).
-    const things = four.length + rest.length > room ? rest.filter(c => this.ofPlace(c)) : [];
-    if (four.length + rest.length - things.length <= room) {
-      return this.pager(menu, [{ rows: [...four, ...rest.filter(c => !things.includes(c))], label: '' },
-        ...this.pagesOf(things, this.kinds[2]!.label), ...selves], { ...at, chain: things.length ? 2 : 1 });
-    }
-    return this.turned(frame, menu, { four, rest, bumped, selves }, at);
+    // All of it on one page where it fits there. Where it does not, the search of the place is seated last, so that it
+    // puts no way or person off a page (OR-10650).
+    const searches = four.length + rest.length > room ? kept.filter(c => this.ofPlace(c)) : [];
+    const others = rest.filter(c => !searches.includes(c));
+    const pages = this.seated(four.length + others.length <= room ? [{ rows: [...four, ...others], label: '' }]
+      : this.turned(frame, menu, { four, rest: others, bumped }), searches);
+    return this.pager(menu, [...pages, ...this.pagesOf(mine.rows, 'Yourself')], { ...at, chain: pages.length });
+  }
+  // The searches of the place on the last page after the first with a seat for one, under the things' heading, else on
+  // a page of their own.
+  private static seated(pages: Page[], searches: Choice[]): Page[] {
+    const label = this.kinds[2]!.label, full = this.room - searches.length;
+    const at = pages.findLastIndex((p, i) => i > 0 && p.rows.length < full);
+    if (at < 0 || !searches.length) { return [...pages, ...this.pagesOf(searches, label)]; }
+    const p = pages[at]!, groups = p.groups ?? [];
+    return pages.with(at, { ...p, rows: [...p.rows, ...searches],
+      groups: groups.at(-1)?.label === label ? groups : [...groups, { label, at: p.rows.length }] });
   }
   // The aim's next step among the four (rule 4: "the urgent first, then the aim's next step"): with the rest a lens
   // away and no page turned on to it, a row of the rest that bears the aim's gold, where none of the four does, takes
@@ -303,17 +311,15 @@ export class PlaceQuestion {
   // each in the order the glance's offer ranks its rest, then the rest as the scene has them; yourself the person
   // lens's.
   private static turned(frame: Pick<Frame, 'screen' | 'leaf'>, menu: MenuNode,
-    at: { four: Choice[]; rest: Choice[]; bumped: Choice[]; selves: Page[] }, paging: Paging): PlaceAsked {
+    at: { four: Choice[]; rest: Choice[]; bumped: Choice[] }): Page[] {
     const { rows, groups } = this.flat(frame, menu, at.rest, at.bumped);
     // A page for each kind (the lead's call, 10 December: the four, then ways, people, things, yourself, a kind with
     // more than four paging within itself), each under its heading, the next page named by its kind where it begins.
-    const kinds = groups.map((g, i) => ({ g, rows: rows.slice(g.at, groups[i + 1]?.at ?? rows.length) }));
     const before = rows.slice(0, groups[0]?.at ?? rows.length);
     // Each page after the four keeps its fourth place for the way back (OR-8724).
-    const per = this.room - 1;
-    const pages: Page[] = [{ rows: at.four, label: '' }, ...this.chunk(before, per).map(r => ({ rows: r, label: '' })),
-      ...kinds.flatMap(k => this.pagesOf(k.rows, k.g.label))];
-    return this.pager(menu, [...pages, ...at.selves], { ...paging, chain: pages.length });
+    return [{ rows: at.four, label: '' },
+      ...this.chunk(before, this.room - 1).map(r => ({ rows: r, label: '' })),
+      ...groups.flatMap((g, i) => this.pagesOf(rows.slice(g.at, groups[i + 1]?.at), g.label))];
   }
   // A kind's rows a page at a time under its heading, the first page named by it.
   private static pagesOf(rows: Choice[], label: string): Page[] {
@@ -529,7 +535,8 @@ export class PlaceQuestion {
   // See more, the page turned on: its command and words, as every client offers it apart from the rows (the terminal's
   // next, the runner's page.next), none where no page is after this one.
   static next(place: PlaceAsked): { command: string; label: string; at: number; of: number } | undefined {
-    return this.control(place, this.more);
+    const r = place.controls.find(x => x.id === this.more);
+    return r?.command ? { command: r.command, label: r.label, at: place.page.at, of: place.page.of } : undefined;
   }
   // The way back (PlaceAsked.back), the last of the rows (OR-8724): the terminal's back, the runner's page.back.
   static previous(place: PlaceAsked): { command: string; label: string; at: number; of: number } | undefined {
@@ -560,10 +567,6 @@ export class PlaceQuestion {
       const row = place.rows.slice(g.at, end).find(r => !!r.command && paged.has(r.command));
       return row ? [{ label: g.label, before: row.command! }] : [];
     });
-  }
-  private static control(place: PlaceAsked, id: string) {
-    const r = place.controls.find(x => x.id === id);
-    return r?.command ? { command: r.command, label: r.label, at: place.page.at, of: place.page.of } : undefined;
   }
   private static aspects(place: PlaceAsked, id: string): string[] {
     return [...new Set((place.marks[id] ?? []).flatMap(l => l.witnesses.flatMap(w => w.aspects)))].map(String);
