@@ -119,9 +119,7 @@ export class Content {
     }
     return { ...Content.setting, ...extra };
   }
-  constructor(private readonly seed: string, private readonly setting = Content.setting) {
-    Content.validate();
-  }
+  constructor(private readonly seed: string, private readonly setting = Content.setting) {}
   // Its draws, begun when first drawn from: every fight has one by it for whoever may be summoned, and most summon no
   // one (OR-10391).
   private made?: ReturnType<typeof Template.bootstrapDeem>;
@@ -133,6 +131,9 @@ export class Content {
     return this.made;
   }
   private static checked = false;
+  // The setting's catalogs checked whole, once a process, for lint and the specs (test/small/content-valid), never as a
+  // life begins: they are built into the game, so what passed at the build is what is played, and the check had been
+  // a twentieth of a start (OR-7850).
   static validate() {
     if (Content.checked) { return; }
     Creatures.validate();
