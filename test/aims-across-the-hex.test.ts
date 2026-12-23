@@ -15,6 +15,7 @@ import { Pursuit } from '../src/session/pursuit';
 import { Itineraries } from '../src/presentation/itinerary';
 import { RegionIds } from '../src/region-ids';
 import { ScreenModel } from '../src/ui/screen-model';
+import { Narrator } from '../src/presentation/narrator';
 import { Ratchets } from '../scripts/ratchet-ledger';
 
 // No aim lies dead: the gold leads every live aim, or says what stands (the lead's ruling, 2 December). A way across
@@ -155,5 +156,34 @@ describe('an adventure heard of in the first town', () => {
     await new Runner(s).ask('{"act":"wait"}');
     expect(c.world.test(ModuleWriter.call('stale', first!))).toBe(true);
     expect(asked()).not.toContain(first!);
+  }, 60000);
+  // Nor, warned off such an aim, to an adventure known by hearsay alone in its place (OR-10727): only its head is in
+  // the world until it is come to, so nothing can say whether it is beyond the company too. At the charcoal-burners',
+  // every other way taken, the one told of leads for being untaken beside an aim nothing is warned of, and beside one
+  // that is, it is there to be gone to and leads for nothing.
+  it('is not left for a place known by hearsay alone, whose danger nobody can say', async () => {
+    const { journey } = await begun, s = journey.session, c = s.campaign, me = c.playerActor!, call = ModuleWriter.call;
+    const knows = (f: string) => ({ kind: 'assert' as const, call: call('knows', me, f) });
+    const from = c.world.one('at', me)!, clearing = 'region__s1_wood_burners';
+    const by = new Set(c.world.related('connects').filter(w => w.args.includes(clearing)).flatMap(w => w.args.slice(1)));
+    const [fact, way] = c.world.related('leadsTo').map(l => l.args)
+      .find(([f, to]) => f!.startsWith('hearsay__') && by.has(to!) && !c.world.test(call('been', me, to!)))!;
+    c.commitWorld(c.world.apply([{ kind: 'retract', call: call('at', me, from) },
+      { kind: 'assert', call: call('at', me, clearing) }, knows(fact!), ...(c.module.objectives ?? [])
+        .filter(o => /_sought$/.test(o.id)).map(o => knows(o.id.replace(/_sought$/, '_named')))]));
+    Earned.grant(c);
+    c.refreshProjection();
+    const led = { warned: [] as boolean[], other: [] as boolean[] };
+    for (const { id } of Undertakings.held(c).filter(o => /_sought$/.test(o.id))) {
+      Pursuit.follow(c, id);
+      const drawn = ScreenModel.build(c);
+      const screen = { ...drawn, exits: drawn.exits.map(e => ({ ...e, visited: e.destination.id !== way })) };
+      const glance = Narrator.leaf(c, screen).glance!;
+      const far = /what keeps it is more than the company can take/.test(glance.continuance?.said ?? '');
+      led[far ? 'warned' : 'other'].push(glance.acts.some(a => HeldActs.to(a) === way));
+    }
+    expect(led.other).toContain(true);
+    expect(led.warned.length).toBeGreaterThan(0);
+    expect(led.warned).not.toContain(true);
   }, 60000);
 });
