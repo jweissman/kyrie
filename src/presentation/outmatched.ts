@@ -26,7 +26,7 @@ export class Outmatched {
     // Beyond it or not, by as few fights as settle it (DangerSense.beyond: OR-145 (b)); or one that could fell the one
     // who goes alone, whose lead is then someone to take along, never the attack (OR-412).
     return this.bands(campaign, o).find(id => DangerSense.beyond(campaign, id)
-      || !!DangerSense.reckon(campaign, id)?.mortal);
+      || !!DangerSense.there(campaign, id)?.mortal);
   }
   // The bands an aim names, or that stand where it names, that could be beyond a company going alone.
   private static bands(campaign: CampaignView, o: Objective, alone = true): string[] {

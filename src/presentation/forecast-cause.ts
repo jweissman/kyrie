@@ -79,7 +79,7 @@ export class ForecastCause {
   // says its own words before it: ChoiceFight.)
   static told(text: string, cause: string): string {
     const [first, ...rest] = text.split(' ');
-    const lower = /^(You|It|They|By|There|What)$/.test(first ?? '') ? first!.toLowerCase() : first;
+    const lower = /^(You|It|They|By|There|What|A)$/.test(first ?? '') ? first!.toLowerCase() : first;
     return `Now that ${cause}, ${[lower, ...rest].join(' ')}`;
   }
   // Who of the company joined, fell, came back up, left, was hurt or mended.

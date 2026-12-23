@@ -35,8 +35,9 @@ export class Guarded {
   }
   // Or any band met there whose fights would fell the one who plays as the company stands (OR-412): the page leads
   // into none, and the aim's way back in to it had been led again at once, the weir route's buck rat to and fro.
+  // Weighed, never said: read of the forecast alone (there), so that why it changed is kept for the page that says it.
   private static felling(campaign: CampaignView, place: string): string | undefined {
-    return Guarded.bands(campaign, place).find(g => !!DangerSense.reckon(campaign, g)?.mortal);
+    return Guarded.bands(campaign, place).find(g => !!DangerSense.there(campaign, g)?.mortal);
   }
   // The bands standing able at a place, none of the company's own, nor peaceable: where each is asked only of those
   // standing there (Nearby.standing; every band of the world had been asked after for every place weighed, some 440
