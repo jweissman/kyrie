@@ -7,7 +7,7 @@
   // price ({toll} coin) as well as for words, blows or fear (data/rules/inhabitants.kyr).
   Initially Assert talks({b}).
 --- toll
-  Initially Set tribute({b}) to {toll}.
+  Initially Set tribute({b}) to {toll}. Initially Assert setsPrice({b}).
 --- hidden
   Discovery {told} "{found}" { Found by searching {a}. }
   Passage {way} "{name}" is {!kind} between {a} and {to} taking {!minutes} minutes hidden until {told}.

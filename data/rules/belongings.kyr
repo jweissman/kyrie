@@ -240,10 +240,12 @@ Module belongings "What the company carries" {
     Result "{carrier} hands {cargo} to {recipient}.".
   }
   // What a companion who has fallen, or cannot stir, was carrying, the others can take.
+  // Whether anyone has, asked first of the company alone: while all are up, a thing taken or set down is no question.
+  Query companionDown(c: group) means memberOf(?m, c) and not awake(?m).
   Action take_from(actor: group, cargo: item, carrier: member, recipient: member) "Take {cargo} from {carrier} for {recipient}" {
     Time 1 minute.
-    Requires able(actor) and memberOf(carrier, actor) and memberOf(recipient, actor) and not awake(carrier)
-      and awake(recipient) and ownedItem(cargo, carrier).
+    Requires able(actor) and companionDown(actor) and memberOf(carrier, actor) and memberOf(recipient, actor)
+      and not awake(carrier) and awake(recipient) and ownedItem(cargo, carrier).
     Resolve transfer_item(cargo, carrier, recipient).
     Result "{recipient} takes {cargo} from {carrier}.".
   }

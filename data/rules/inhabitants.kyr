@@ -333,10 +333,14 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   // Said without a pronoun, which a band and one alike agree with ("Give the footpads what it asks": Hessel friction 8).
   // Offered only where a price was set: an unset tribute reads as nothing, and "the price named" had then taken no coin
   // and said it was paid (OR-1480). A proud one without a price is met by talk, a warning off or a fight.
+  // Whether anyone with a price has warned a company, asked from those with one, so that a beast that warns it (priced
+  // by nobody) is no question to paying.
+  Relation setsPrice(group).
+  Query tollNamed(c: group) means setsPrice(?g) and warned(?g, c) or temperament(?g, temper_proud) and warned(?g, c).
   Action pay_tribute(actor: group, lord: group, site: place) "Pay {lord} the price named" before lord {
     Time 2 minutes.
     Description "A price for letting you pass; paid, it is kept to.".
-    Requires warned(lord, actor) and able(lord)
+    Requires tollNamed(actor) and warned(lord, actor) and able(lord)
       and tribute(lord) > 0 and quantity(actor, gold) >= tribute(lord).
     On success {
       Decrease quantity(actor, gold) by tribute(lord). Increase quantity(lord, gold) by tribute(lord).
