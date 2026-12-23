@@ -30,6 +30,8 @@ interface Layers { press: number; queued: number; waited: number; act: number; s
   host: number; back: number; decode: number }
 class Answered {
   static readonly budget = 100;
+  // An ordinary act settled, at p95 (BRIEF.md §4).
+  static readonly settling = 300;
   // The ordinary acts read for the feel of play (OR-5001) after the first: how many, and of what rows (turned to where
   // the rows shown hold none: found).
   static readonly ways = { n: 10, of: '[data-act^="exit:"]:visible' };
@@ -230,9 +232,8 @@ class Answered {
   static async gesture(page: Page, go: () => Promise<void>) {
     const [receipts, sent] = [await Answered.committed(page), await Answered.sent(page)];
     await Answered.reset(page);
-    // Settled: from the press until the page is idle again, the answer drawn (measured from here, so a little over;
-    // logged as a baseline for beta's 300 ms budget, not asserted:
-    // doc/architecture/mission-22/beta/sprint-0-baseline.md (archived: docs-archive-2026-12-28)).
+    // Settled: from the press until the page is idle again, the answer drawn (measured from here, so a little over),
+    // held to beta's 300 ms at its p95 over the feel.
     const began = performance.now();
     await go();
     await Answered.idle(page);
@@ -325,7 +326,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('every input answered at once', () =
       feel.push(await Answered.way(page, touch));
     }
     runner.push(await RunnerSpeed.read(browser));
-    const felt = { ...Answered.felt(feel), runner };
+    const read = Answered.felt(feel), felt = { ...read, runner,
+      steadied: RunnerSpeed.steadied(read.settled.p95, runner) };
     console.log(`FEEL ${width}x${height} ${JSON.stringify(felt)}`);
     const layered = Answered.layered(feel);
     console.log(`LAYERS ${width}x${height} ${JSON.stringify(layered)}`);
@@ -349,6 +351,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('every input answered at once', () =
       expect(felt.layered.queued?.p95).toBeLessThan(Answered.budget);
       // The feel read over the first way and all ten after it, never fewer (OR-5261: two, its p95 a first way's).
       expect(felt.acts).toBe(Answered.ways.n + 1);
+      // And an ordinary act settles within beta's budget at the feel's p95, the runner's own speed read out where it
+      // is slower than CI's usual (OR-7614: 343 to 381 ms on runners where every act took half as long again).
+      expect(felt.steadied).toBeLessThan(Answered.settling);
       // One gesture, one command: the second press and the key while it was answered made none.
       // A talk led for a word in it opens with that word said at the same press (OR-2324): the talk's act and the
       // word's, two receipts of one command (OR-8104); a talk led for nothing, its own alone.
