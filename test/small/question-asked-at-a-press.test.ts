@@ -90,6 +90,22 @@ describe('a row of the four titled by a question', () => {
     // One press, two acts kept: the talk opened, then the question put in it; a replay plays them as kept.
     expect(t.session.transcript.steps.map(s => s.command)).toEqual(['talk_to(t__brother)', 't__father']);
   });
+  // Left unanswered, it is theirs still (OR-10821): remarked on as the company goes, and asked again as it comes back,
+  // over the same answers, which had stood under a greeting that asked nothing.
+  it('is asked again as the company comes back to one it never answered', async () => {
+    const t = await Tiny.start(porch, { horizon: [] });
+    const said = async (label: string) => {
+      await t.perform(t.campaign.offered().find(a => a.name.startsWith(label))!.id);
+      return (t.leaf.exchange?.lines ?? []).map(l => l.text).join(' ');
+    };
+    expect(await said('Talk to Nell')).toContain('‘What brings you up here?’ Nell asks.');
+    expect(await said('Take your leave')).toMatch(/^‘(Keep it to yourself|Another time), then,’/);
+    expect(await said('Talk to Nell')).toMatch(/Nell.* ‘What brings you up here\?’$/);
+    await said('Say you would rather not say');
+    // Answered, it is not asked, and nothing is made of it.
+    expect(await said('Take your leave')).not.toMatch(/then,’|answer/);
+    expect(await said('Talk to Nell')).not.toContain('What brings you up here');
+  });
   // The row is the talk, marked as the talk in every client: the page's four (Question.marks.led, which
   // GlanceStage.marked reads) and the place's question (the terminal's, the runner's) bear the one mark.
   it('bears the one mark on the page\'s four and the place\'s question, and asks at one press', async () => {

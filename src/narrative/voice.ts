@@ -64,7 +64,8 @@ export class Voice {
     return sizes.map(n => lines.filter(l => this.closeness(l) === n));
   }
   // Unseen (sight: dark) counts above all: whoever they are to the company, they cannot be seen to do anything.
-  static readonly weights: Record<string, number> = { bond: 2, temper: 3, mood: 3, owing: 3, sight: 9 };
+  // But a question of theirs left unanswered (asking) more still: its answers are what the company has to say.
+  static readonly weights: Record<string, number> = { bond: 2, temper: 3, mood: 3, owing: 3, sight: 9, asking: 10 };
   private static closeness(line: VoiceLine): number {
     return Object.keys(line.when ?? {}).reduce((n, key) => n + (this.weights[key] ?? 1), 0);
   }
