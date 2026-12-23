@@ -8,7 +8,7 @@ import { ModuleSource, ModuleWriter, type Entity, type ObservationView, type Pre
 export class TractValues {
   private static readonly provenance = (construct: string) => ({ generator: 'region-tracts', construct });
   // `Passage <id> "<name>" is overland between <a> and <b> taking <minutes> minutes.`, as the parser reads it (a way
-  // under ten minutes in minutes, a longer in whole watches: ModuleParser.Taking).
+  // under ten minutes in minutes, a longer in whole watches: ModuleGrammar.Taking).
   static way(id: string, name: string, [a, b]: [string, string], minutes: number): string {
     const kyr = `  Passage ${id} ${JSON.stringify(name)} is overland between ${a} and ${b} taking ${minutes} minutes.`;
     return ModuleSource.passage({ id, name, sides: [a, b], oneWay: false, kind: 'overland',

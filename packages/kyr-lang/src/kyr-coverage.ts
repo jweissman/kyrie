@@ -2,7 +2,7 @@ import type * as ohm from 'ohm-js';
 import type { Module } from './module';
 import table from './kyr-coverage.json';
 import { ModuleActions } from './module-actions';
-import { ModuleParser } from './module-parser';
+import { ModuleGrammar } from './module-grammar';
 
 // Who executes a field of the language's silver
 // (packages/kyr-lang/doc/design/ground-up-kyr.md (archived: docs-prune-2026-12-28), §2.5 and Phase 0):
@@ -67,8 +67,8 @@ export class KyrCoverage {
   // keyword or punctuation, nor a choice of keywords (Race or Ancestry): authored words that would mean nothing. As
   // `Rule.Part`, from the grammar the parser reads with.
   static dropped(): string[] {
-    const rules = ModuleParser.grammar.rules as Record<string, { body: ohm.PExpr } | undefined>;
-    return Object.entries(ModuleActions.of(ModuleParser) as Record<string, (...a: unknown[]) => unknown>)
+    const rules = ModuleGrammar.grammar.rules as Record<string, { body: ohm.PExpr } | undefined>;
+    return Object.entries(ModuleActions.of(ModuleGrammar) as Record<string, (...a: unknown[]) => unknown>)
       .filter(([name]) => /^[A-Z]/.test(name)).flatMap(([name, action]) => {
         const body = (rules[name] ?? rules[name.split('_')[0]!])?.body;
         const parts = body?.constructor.name === 'Seq' ? (body as unknown as { factors: ohm.PExpr[] }).factors : [body];

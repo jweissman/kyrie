@@ -20,7 +20,7 @@ import type { Call } from './module';
 import type { CallSpans } from './reference-spans';
 import { ModulePhases, type ParsedUnit, type BoundUnit, type ConformedModule } from './module-phases';
 
-// A module made of its header and its declarations' fields, as a whole parse makes it (ModuleParser.Module) and a
+// A module made of its header and its declarations' fields, as a whole parse makes it (ModuleGrammar.Module) and a
 // text parsed a declaration at a time does (DeclarationParses): the one way either is made.
 export type Field = {
   field: string; value: unknown; typeSpans?: { at: number; end: number }[]; callSpans?: CallSpans[];

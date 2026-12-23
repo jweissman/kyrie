@@ -1,5 +1,5 @@
 import type * as ohm from 'ohm-js';
-import type { ModuleParser } from './module-parser';
+import type { ModuleGrammar } from './module-grammar';
 import { ActionParts } from './action-parts';
 import { CatalogParser } from './catalog-parser';
 import { Endings } from './endings';
@@ -16,10 +16,10 @@ import { StatementParser } from './statement-parser';
 // The module grammar's actions, read when its semantics are first made, not as the parser loads: each names a parser
 // that imports the module parser, so read at load it could be half-made (OR-542). The module parser is handed in.
 export class ModuleActions {
-  static of(M: typeof ModuleParser): ohm.ActionDict<unknown> {
+  static of(M: typeof ModuleGrammar): ohm.ActionDict<unknown> {
     return { ...this.first(M), ...this.rest(M), ...Riddles.actions(M), ...Inferences.actions(M) };
   }
-  private static first(M: typeof ModuleParser): ohm.ActionDict<unknown> {
+  private static first(M: typeof ModuleGrammar): ohm.ActionDict<unknown> {
     return {
       Place: M.Place, PlaceParent: M.PlaceParent, PlaceGrid: M.PlaceGrid,
       PlaceAlias: M.PlaceAlias, PlaceShelter: M.text, PlaceDepth: M.PlaceDepth,
@@ -60,7 +60,7 @@ export class ModuleActions {
       PersonVariant: PersonParser.PersonVariant, PersonSeen: PersonParser.PersonSeen,
     };
   }
-  private static rest(M: typeof ModuleParser): ohm.ActionDict<unknown> {
+  private static rest(M: typeof ModuleGrammar): ohm.ActionDict<unknown> {
     return {
       PersonCreature: PersonParser.PersonCreature, PersonCount: PersonParser.PersonCount,
       PersonTrait: PersonParser.PersonTrait, PersonCarries: PersonParser.PersonCarries,

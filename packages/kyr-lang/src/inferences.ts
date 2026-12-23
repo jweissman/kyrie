@@ -1,6 +1,6 @@
 import type * as ohm from 'ohm-js';
 import type { Change, Module, Predicate } from './module';
-import type { ModuleParser } from './module-parser';
+import type { ModuleGrammar } from './module-grammar';
 import { SemanticRecords as S, type Span } from './semantic-record';
 
 type Node = ohm.Node;
@@ -21,9 +21,9 @@ export interface InferenceSpec {
 // It lowers to the act a hand would write (`<id>_drawn`), and its record keeps what it rests on, which the act alone
 // had not: what the company would be wrong to believe were one of them untrue.
 export class Inferences {
-  private static M: typeof ModuleParser;
+  private static M: typeof ModuleGrammar;
   private static ast(node: Node): unknown { return Inferences.M.ast(node); }
-  static actions(M: typeof ModuleParser): ohm.ActionDict<unknown> {
+  static actions(M: typeof ModuleGrammar): ohm.ActionDict<unknown> {
     Inferences.M = M;
     const i = Inferences;
     return { Inference: i.Inference, InferenceBody: i.InferenceBody, InferenceFrom: i.InferenceFrom,

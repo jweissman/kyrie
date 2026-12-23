@@ -111,8 +111,8 @@ scene scripts. Each is loaded from a generated `*.recipe.json`; after editing a 
 `bun packages/kyr-lang/scripts/grammar-recipes.ts`. The package README is the reference; this section only gives the
 pipeline.
 
-1. **Parse.** `ModuleParser.parse(text)` (`module-parser.ts`) matches the grammar and lowers the match into a
-   `Module`: entities, relations, measures, actions, rules. Parses are cached by `ParseCache`. A Node process keeps
+1. **Parse.** `ModuleParser.parse(text)` (`module-parser.ts`) matches the grammar and lowers the match, each
+   rule by its action (`module-grammar.ts`), into a `Module`: entities, relations, measures, actions, rules. Parses are cached by `ParseCache`. A Node process keeps
    them on disk (`src/campaign/parse-store.ts`); the browser keeps them in IndexedDB (`web/engine/parse-keep.ts`)
    and is shipped a prebuilt pack of parses (`web/engine/parse-pack.ts`).
 2. **Lower the high-level forms.** Scene scripts (`.scene`) are lowered to World Kyr by `SceneLowering`

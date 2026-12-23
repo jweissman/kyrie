@@ -268,8 +268,13 @@ Feature: Generated stories that play authored patterns with local people, places
 
   @OR-10451 @P3 @requirement
   Scenario: The language's parser shows a caller how to read Kyr, not its grammar's actions
+    Spec: packages/kyr-lang/test/public-exports.test.ts
+    In: the language's public exports
+    Test: show of the parser how Kyr is read, and none of its grammar's actions (OR-10451)
     Wanted: ModuleParser's public members are what a caller reads by (parse, parseWithin, predicate and the like); some
       sixty of them are one grammar rule's action each (Anchor, BuysPart, ThingKind), public because the other parsers
       in the package share them | the language's contract as first kept (packages/kyr-lang/exports.json), 28 December
-    Status: open (28 Dec)
+    Status: closed (28 Dec, parser-1228): kyr-lang 0.7.0. ModuleParser is eleven members, each a way to read Kyr; the
+      actions are ModuleGrammar's, which the package does not export. The table the declarations are lowered by is
+      built on first use, as the grammar's is: read as the file loaded, it had held by the order files were met in
     When: M22-beta, Instruments

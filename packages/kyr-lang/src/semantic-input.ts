@@ -8,7 +8,7 @@ import { Situations, type SituationSpec } from './situations';
 import { Riddles, type RiddleSpec } from './riddles';
 import { Inferences, type InferenceSpec } from './inferences';
 import { MacroUses, type ExpansionSource } from './macro-uses';
-import { ModuleParser } from './module-parser';
+import { ModuleGrammar } from './module-grammar';
 
 // The declaration before lowering, in the author's vocabulary. The saved world may travel without
 // its files. Read these inputs through the same lowering on return, without installing any of its
@@ -32,7 +32,7 @@ export class SemanticInputs {
       case 'expansion': MacroUses.record(m, input.spec); break;
       case 'inference': Inferences.record(m, input.spec); break;
       case 'riddle': {
-        const transitions = Riddles.acts(input.spec, module, ModuleParser).map(a => a.transition);
+        const transitions = Riddles.acts(input.spec, module, ModuleGrammar).map(a => a.transition);
         Riddles.record(m, { ...input.spec, transitions });
         break;
       }

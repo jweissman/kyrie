@@ -1,7 +1,7 @@
 import { WorldReceipts } from './world-receipts';
 import type { Call } from './module';
 import type * as ohm from 'ohm-js';
-import { ModuleParser } from './module-parser';
+import { ModuleGrammar } from './module-grammar';
 import { KyrText } from './kyr-text';
 import { Arithmetic } from './arithmetic';
 import { Bringing } from './bringing';
@@ -13,9 +13,9 @@ type Field = { field: string; value: unknown };
 // Grammar actions for what any declaration is made of: changes, predicates, values, and the small one-line
 // declarations (kinds, entities, initial facts, goals). Ohm calls them through ModuleParser's action table.
 export class StatementParser {
-  static ActionParameters(_open: Node, parameters: Node, _close: Node) { return ModuleParser.list(parameters); }
+  static ActionParameters(_open: Node, parameters: Node, _close: Node) { return ModuleGrammar.list(parameters); }
   static Requires(_requires: Node, predicate: Node, _dot: Node): Field {
-    return { field: 'requires', value: ModuleParser.ast(predicate) };
+    return { field: 'requires', value: ModuleGrammar.ast(predicate) };
   }
   static Cost(_cost: Node, value: Node, _dot: Node): Field {
     return { field: 'cost', value: Number(value.sourceString) };
@@ -29,26 +29,26 @@ export class StatementParser {
   }
   // "Time crossing(way) + 2.": as many watches as a value comes to, read as any value is when the action is begun.
   static Duration(_time: Node, value: Node, _dot: Node): Field {
-    return { field: 'duration', value: ModuleParser.ast(value) };
+    return { field: 'duration', value: ModuleGrammar.ast(value) };
   }
   // A resolve tried once (`… once.`) is said so on its action, which WorldConstructs.tried latches (CB-05).
   static Resolve(_resolve: Node, call: Node, once: Node, _dot: Node): Field {
-    return { field: 'resolve', value: ModuleParser.ast(call), ...once.children.length ? { once: true } : {} };
+    return { field: 'resolve', value: ModuleGrammar.ast(call), ...once.children.length ? { once: true } : {} };
   }
   static Interruption(_interrupted: Node, _when: Node, predicate: Node, _dot: Node): Field {
-    return { field: 'interrupt', value: ModuleParser.ast(predicate) };
+    return { field: 'interrupt', value: ModuleGrammar.ast(predicate) };
   }
   static Watchful(_watchful: Node, _dot: Node): Field { return { field: 'watchful', value: true }; }
   static Meanwhile(_meanwhile: Node, calls: Node, _dot: Node): Field {
-    return { field: 'meanwhile', value: calls.asIteration().children.map(c => ModuleParser.ast(c)) };
+    return { field: 'meanwhile', value: calls.asIteration().children.map(c => ModuleGrammar.ast(c)) };
   }
-  static ChangeStatement(change: Node, _dot: Node) { return ModuleParser.ast(change); }
+  static ChangeStatement(change: Node, _dot: Node) { return ModuleGrammar.ast(change); }
   // "If lit(lamp), Assert seen(actor, door).": the change with its guard (see Change.when).
   static Guarded(_if: Node, when: Node, _comma: Node, change: Node) {
-    return { ...ModuleParser.ast(change) as object, when: ModuleParser.ast(when) };
+    return { ...ModuleGrammar.ast(change) as object, when: ModuleGrammar.ast(when) };
   }
-  static Assert(_assert: Node, call: Node) { return { kind: 'assert', call: ModuleParser.ast(call) }; }
-  static Retract(_retract: Node, call: Node) { return { kind: 'retract', call: ModuleParser.ast(call) }; }
+  static Assert(_assert: Node, call: Node) { return { kind: 'assert', call: ModuleGrammar.ast(call) }; }
+  static Retract(_retract: Node, call: Node) { return { kind: 'retract', call: ModuleGrammar.ast(call) }; }
   // "Give coat to party.": a thing put in the company's hands, by whoever has it, and "Spend weight_stone from actor.":
   // one of a kind it carries, given up. The engine does both (Consequences.hand), and forgets that it was asked to.
   // "Give 2 lamp_oil to actor.": as many of a kind, counted in gifts, since a fact asserted twice is one (a priest's
@@ -57,7 +57,7 @@ export class StatementParser {
   // (Increase quantity(actor, gold) by 8): given as a thing, it gave nothing, and the Hall's cook counted out eight
   // silver and a pie into no one's purse (CL-32).
   static Give(_give: Node, what: Node, _to: Node, group: Node) {
-    const { count, item } = ModuleParser.ast(what) as { count: number; item: string };
+    const { count, item } = ModuleGrammar.ast(what) as { count: number; item: string };
     return StatementParser.given(count, item, group.sourceString);
   }
   // What a Give makes of so many of a thing to a company: what it is and how many decide (a phrase's Give, filled,
@@ -79,9 +79,9 @@ export class StatementParser {
   }
   // "Make { Place shelter … }": what an act makes, in the declarations it is written in (lowered with it: Makings).
   static Make(_make: Node, _open: Node, parts: Node, _close: Node) {
-    return Makings.written(parts.children.map(p => ModuleParser.ast(p) as Field));
+    return Makings.written(parts.children.map(p => ModuleGrammar.ast(p) as Field));
   }
-  static MakeFact(change: Node, _dot: Node): Field { return { field: 'fact', value: ModuleParser.ast(change) }; }
+  static MakeFact(change: Node, _dot: Node): Field { return { field: 'fact', value: ModuleGrammar.ast(change) }; }
   // "Restore ?g.": whoever it names whole again, risen if they had died (see Consequences.restore).
   static Restore(_restore: Node, group: Node) {
     return { kind: 'assert', call: { kind: 'call', name: 'madeWhole', args: [group.sourceString] } };
@@ -96,47 +96,47 @@ export class StatementParser {
     return Bringing.change(who.sourceString, to.children.length ? to.children[0]!.children[1]!.sourceString : 'actor');
   }
   static Set(_set: Node, call: Node, _to: Node, value: Node) {
-    return { kind: 'set', call: ModuleParser.ast(call), value: ModuleParser.ast(value) };
+    return { kind: 'set', call: ModuleGrammar.ast(call), value: ModuleGrammar.ast(value) };
   }
   static Increase(_increase: Node, call: Node, _by: Node, value: Node) {
-    return { kind: 'increase', call: ModuleParser.ast(call), value: ModuleParser.ast(value) };
+    return { kind: 'increase', call: ModuleGrammar.ast(call), value: ModuleGrammar.ast(value) };
   }
   static Decrease(_decrease: Node, call: Node, _by: Node, value: Node) {
-    return { kind: 'decrease', call: ModuleParser.ast(call), value: ModuleParser.ast(value) };
+    return { kind: 'decrease', call: ModuleGrammar.ast(call), value: ModuleGrammar.ast(value) };
   }
   static Lessen(_decrease: Node, call: Node, _by: Node, value: Node) {
-    return { kind: 'decrease', call: ModuleParser.ast(call), value: ModuleParser.ast(value), toNothing: true };
+    return { kind: 'decrease', call: ModuleGrammar.ast(call), value: ModuleGrammar.ast(value), toNothing: true };
   }
-  static ToNothing(value: Node, _tail: Node) { return ModuleParser.ast(value); }
-  static Or(left: Node, _or: Node, right: Node) { return { kind: 'or', left: ModuleParser.ast(left), right: ModuleParser.ast(right) }; }
-  static And(left: Node, _and: Node, right: Node) { return { kind: 'and', left: ModuleParser.ast(left), right: ModuleParser.ast(right) }; }
-  static Not(_not: Node, value: Node) { return { kind: 'not', value: ModuleParser.ast(value) }; }
-  static Group(_open: Node, value: Node, _close: Node) { return ModuleParser.ast(value); }
+  static ToNothing(value: Node, _tail: Node) { return ModuleGrammar.ast(value); }
+  static Or(left: Node, _or: Node, right: Node) { return { kind: 'or', left: ModuleGrammar.ast(left), right: ModuleGrammar.ast(right) }; }
+  static And(left: Node, _and: Node, right: Node) { return { kind: 'and', left: ModuleGrammar.ast(left), right: ModuleGrammar.ast(right) }; }
+  static Not(_not: Node, value: Node) { return { kind: 'not', value: ModuleGrammar.ast(value) }; }
+  static Group(_open: Node, value: Node, _close: Node) { return ModuleGrammar.ast(value); }
   static True(_true: Node) { return { kind: 'boolean', value: true }; }
   static False(_false: Node) { return { kind: 'boolean', value: false }; }
   // Left to right: "a - b - c" is (a - b) - c; so too a product's factors (Product), each taken before the sum.
   static Value(first: Node, tails: Node) {
     return tails.children.reduce((left, tail) => ({ kind: 'arith', op: tail.children[0]!.sourceString,
-      left, right: ModuleParser.ast(tail.children[1]!) }), ModuleParser.ast(first) as object);
+      left, right: ModuleGrammar.ast(tail.children[1]!) }), ModuleGrammar.ast(first) as object);
   }
   // The less or the greater of two (min(fondness(fabian), 10)).
   static Extreme(word: Node, _open: Node, args: Node, _close: Node) {
-    const [left, right] = ModuleParser.ast(args) as [unknown, unknown];
+    const [left, right] = ModuleGrammar.ast(args) as [unknown, unknown];
     return { kind: 'arith', op: word.sourceString, left, right };
   }
   // count(…): how many ways a condition holds (see World.number).
-  static Count(_count: Node, _open: Node, of: Node, _close: Node) { return { kind: 'count', of: ModuleParser.ast(of) }; }
+  static Count(_count: Node, _open: Node, of: Node, _close: Node) { return { kind: 'count', of: ModuleGrammar.ast(of) }; }
   // A name standing alone as a value: the number its query is given (see Arithmetic.given).
   static Given(name: Node) { return { kind: 'call', name: Arithmetic.given, args: [name.sourceString] }; }
   static ExtremeArgs(left: Node, _comma: Node, right: Node) {
-    return [ModuleParser.ast(left), ModuleParser.ast(right)];
+    return [ModuleGrammar.ast(left), ModuleGrammar.ast(right)];
   }
   static Comparison(left: Node, operator: Node, right: Node) {
-    return { kind: 'compare', left: ModuleParser.ast(left), right: ModuleParser.ast(right), operator: operator.sourceString };
+    return { kind: 'compare', left: ModuleGrammar.ast(left), right: ModuleGrammar.ast(right), operator: operator.sourceString };
   }
   static Call(name: Node, _open: Node, args: Node, _close: Node) {
     const children = args.asIteration().children;
-    const written = children.map(ModuleParser.text);
+    const written = children.map(ModuleGrammar.text);
     // done(<act>): the receipt an act written once keeps of its success (WorldReceipts), settled as the module is
     // made: a module that declares a relation done of its own reads that instead.
     const call: Call = { kind: 'call' as const, name: name.sourceString, args: written,
@@ -166,12 +166,12 @@ export class StatementParser {
     return { name: name.sourceString, type: type.sourceString };
   }
   static MemberBinding(_bound: Node, _to: Node, id: Node): string { return id.sourceString; }
-  static Initial(_initial: Node, change: Node, _dot: Node): Field { return { field: 'initial', value: ModuleParser.ast(change) }; }
-  static Goal(_goal: Node, predicate: Node, _dot: Node): Field { return { field: 'goal', value: ModuleParser.ast(predicate) }; }
+  static Initial(_initial: Node, change: Node, _dot: Node): Field { return { field: 'initial', value: ModuleGrammar.ast(change) }; }
+  static Goal(_goal: Node, predicate: Node, _dot: Node): Field { return { field: 'goal', value: ModuleGrammar.ast(predicate) }; }
   // Rules settle: the module's rules come to a fixed point within a watch (OR-7793; see WorldRule.settles).
   static Settle(_rules: Node, _settle: Node, _dot: Node): Field { return { field: 'settle', value: true }; }
-  static Budget(_budget: Node, value: Node, _dot: Node): Field { return { field: 'budget', value: ModuleParser.ast(value) }; }
+  static Budget(_budget: Node, value: Node, _dot: Node): Field { return { field: 'budget', value: ModuleGrammar.ast(value) }; }
   static Description(_description: Node, value: Node, _dot: Node): Field {
-    return { field: 'description', value: ModuleParser.ast(value) };
+    return { field: 'description', value: ModuleGrammar.ast(value) };
   }
 }

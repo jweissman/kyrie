@@ -1,5 +1,5 @@
 import type * as ohm from 'ohm-js';
-import { ModuleParser } from './module-parser';
+import { ModuleGrammar } from './module-grammar';
 import { type KindsMade, type LocalCallingSpec, type LocalKindSpec, type LocalPeopleSpec, type LocalSpeciesSpec,
   type VocabularyContext } from './vocabulary';
 import type { Entity, Module } from './module';
@@ -17,18 +17,18 @@ type Field = { field: string; value: unknown };
 // Read before anything else the module declares, so its items and people may be of them wherever they are written.
 export class CatalogParser {
   static LocalKind(_k: Node, id: Node, name: Node, body: Node): Field {
-    return { field: 'localkind', value: { id: id.sourceString, name: ModuleParser.ast(name) as string,
-      ...ModuleParser.ast(body) as object } as LocalKindSpec };
+    return { field: 'localkind', value: { id: id.sourceString, name: ModuleGrammar.ast(name) as string,
+      ...ModuleGrammar.ast(body) as object } as LocalKindSpec };
   }
   static KindBody(base: Node, parts: Node, _dot: Node) {
-    return Object.assign({ base: ModuleParser.ast(base) as LocalKindSpec['base'] },
-      ...parts.children.map(part => ModuleParser.ast(part) as object)) as Partial<LocalKindSpec>;
+    return Object.assign({ base: ModuleGrammar.ast(base) as LocalKindSpec['base'] },
+      ...parts.children.map(part => ModuleGrammar.ast(part) as object)) as Partial<LocalKindSpec>;
   }
   static KindIs(_is: Node, category: Node) { return { category: category.sourceString }; }
   static KindLike(_like: Node, kind: Node) { return { like: kind.sourceString }; }
   static Worth(_w: Node, n: Node) { return { worth: Number(n.sourceString) }; }
   static Weighing(_w: Node, n: Node) { return { mass: Number(n.sourceString) }; }
-  static Described(_d: Node, text: Node) { return { description: ModuleParser.ast(text) as string }; }
+  static Described(_d: Node, text: Node) { return { description: ModuleGrammar.ast(text) as string }; }
   static Granting(_g: Node, skill: Node) { return { grants: skill.sourceString }; }
   // What reading one teaches (`Kind playbill "a playbill" is document teaching bill_read`): an item read where it is
   // carried, not an action offered everywhere (Quittance's pm 10, QTC-A26).
@@ -38,14 +38,14 @@ export class CatalogParser {
   static Worn(_w: Node, _as: Node, slot: Node) { return { slot: slot.sourceString }; }
   // What using one does, in the effect language (`Kind day_tonic "a day tonic" is consumable using "Heal (2d4) health
   // to ally."`): used up on whoever it is used on, by the shared rules' use_item (OB-07).
-  static Using(_u: Node, effect: Node) { return { use: ModuleParser.ast(effect) as string }; }
+  static Using(_u: Node, effect: Node) { return { use: ModuleGrammar.ast(effect) as string }; }
   static LocalSpecies(_s: Node, id: Node, name: Node, body: Node): Field {
-    return { field: 'localspecies', value: { id: id.sourceString, name: ModuleParser.ast(name) as string,
-      ...ModuleParser.ast(body) as object } as LocalSpeciesSpec };
+    return { field: 'localspecies', value: { id: id.sourceString, name: ModuleGrammar.ast(name) as string,
+      ...ModuleGrammar.ast(body) as object } as LocalSpeciesSpec };
   }
   static SpeciesBody(_like: Node, like: Node, parts: Node, _dot: Node) {
     return Object.assign({ like: like.sourceString },
-      ...parts.children.map(part => ModuleParser.ast(part) as object)) as Partial<LocalSpeciesSpec>;
+      ...parts.children.map(part => ModuleGrammar.ast(part) as object)) as Partial<LocalSpeciesSpec>;
   }
   static Tame(_t: Node) { return { temperament: 'tame' }; }
   static Temperament(_t: Node, id: Node) { return { temperament: id.sourceString }; }
@@ -54,12 +54,12 @@ export class CatalogParser {
   }
   // A people of its own (OR-8713): its head, then each statement of its body joined into one record.
   static LocalPeople(_p: Node, id: Node, name: Node, body: Node): Field {
-    return { field: 'localpeople', value: { id: id.sourceString, name: ModuleParser.ast(name) as string,
-      ...ModuleParser.ast(body) as object } as LocalPeopleSpec };
+    return { field: 'localpeople', value: { id: id.sourceString, name: ModuleGrammar.ast(name) as string,
+      ...ModuleGrammar.ast(body) as object } as LocalPeopleSpec };
   }
   static PeopleBody(heads: Node, _o: Node, parts: Node, _c: Node) {
     const spec: Omit<LocalPeopleSpec, 'id' | 'name'> = { qualities: {}, grants: [], teaches: [], callings: [], never: [] };
-    for (const h of heads.children) { Object.assign(spec, ModuleParser.ast(h)); }
+    for (const h of heads.children) { Object.assign(spec, ModuleGrammar.ast(h)); }
     for (const part of parts.children) {
       const alt = part.children[0]!, kind = alt.ctorName.replace('PeoplePart_', ''), list = CatalogParser.ids(alt);
       if (kind === 'quality') {
@@ -73,13 +73,13 @@ export class CatalogParser {
   }
   // A calling of its own (OR-8713): the one it is like and its head, then each statement of its body.
   static LocalCalling(_c: Node, id: Node, name: Node, body: Node): Field {
-    return { field: 'localcalling', value: { id: id.sourceString, name: ModuleParser.ast(name) as string,
-      ...ModuleParser.ast(body) as object } as LocalCallingSpec };
+    return { field: 'localcalling', value: { id: id.sourceString, name: ModuleGrammar.ast(name) as string,
+      ...ModuleGrammar.ast(body) as object } as LocalCallingSpec };
   }
   static CallingBody(like: Node, heads: Node, parts: Node) {
     const spec: Omit<LocalCallingSpec, 'id' | 'name'> = { like: like.children[1]!.sourceString, qualities: {},
       teaches: [], levels: [] };
-    for (const h of heads.children) { Object.assign(spec, ModuleParser.ast(h)); }
+    for (const h of heads.children) { Object.assign(spec, ModuleGrammar.ast(h)); }
     for (const part of parts.children[1]!.children) {
       const alt = part.children[0]!, kind = alt.ctorName.replace('CallingPart_', ''), list = CatalogParser.ids(alt);
       if (kind === 'quality') {

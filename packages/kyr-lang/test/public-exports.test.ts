@@ -20,6 +20,11 @@ describe('the language\'s public exports', () => {
   it('are kept at the version the package and the first line of its changelog say', () => {
     expect([kept.version, PublicExports.changelog()[0]]).toEqual([PublicExports.version(), PublicExports.version()]);
   });
+  it('show of the parser how Kyr is read, and none of its grammar\'s actions (OR-10451)', () => {
+    const parser = PublicExports.all(kept).ModuleParser!, shown = [...parser.matchAll(/static (\w+)/g)].map(m => m[1]!);
+    expect(shown).toContain('parse');
+    expect(shown.filter(name => /^[A-Z]/.test(name) || ['ast', 'list', 'text'].includes(name))).toEqual([]);
+  });
   it('are kept anew only at a raised version with its line, a minor one where a caller may break', () => {
     const grown = { World: 'class { apply, solve, test }', Goers: 'class { of }' }, lost = { World: 'class { test }' };
     expect(Raised.why({}, '0.2.0')).toBeUndefined();
