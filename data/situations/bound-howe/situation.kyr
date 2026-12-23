@@ -594,11 +594,8 @@ Module bound_howe "The Bound Howe" {
     On discuss { Assert knows(actor, levy_told). }
   }
   Topic clerk_howe with clerk "Ask {clerk} what he knows of the howe" when knows(actor, levy_told) once {
-    Says "'Less than I'd like,' says {clerk}. 'The Spade-Company holds a licence signed in my office. I did not read the small print. The howe is older than the county. There is a stone in its flank, on the south side, squared like a mason's work, with the shire-reeve's own predecessor's mark on it, and some other mark beneath that I cannot read. I am told it is a shepherd's cairn. It is not a shepherd's cairn.'".
-  }
-  // Whose licence it is may say who walks there: his word binds the foreman, and hers her company, for three days.
-  Topic clerk_leave with clerk "Ask {clerk} for leave to walk the Spade-Company's camp" when knows(actor, levy_told) and able(foreman) and not turned(foreman) once {
-    Says "'The licence is my office's,' says {clerk}, writing. 'Three days. She will not like it. She will keep to it.'".
+    Says "'Less than I'd like,' says {clerk}. 'The Spade-Company holds a licence signed in my office. I did not read the small print. The howe is older than the county. There is a stone in its flank, on the south side, squared like a mason's work, with the shire-reeve's own predecessor's mark on it, and some other mark beneath that I cannot read. I am told it is a shepherd's cairn. It is not a shepherd's cairn.' He writes as he talks, and gives you the paper: three days' leave to walk the camp. 'She will not like it. She will keep to it.'".
+    // Whose licence it is says who walks there: his word binds the foreman, and hers her company.
     On discuss { Assert admits(clerk, actor). Set admittedUntil(clerk, actor) to watch(clock) + 432. }
   }
   Topic clerk_cairn with clerk "Show {clerk} the plate from the survey cairn" when knows(actor, plate_read) once only {
