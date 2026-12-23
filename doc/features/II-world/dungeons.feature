@@ -131,6 +131,16 @@ Feature: Dungeons and sites
     In: a band that went about its level
     Test: stays where it is while the company is on the level, or where others hold its lair
 
+  Scenario: pays what beating it pays, talked round or faced down, and nothing more once it has
+    Spec: test/small/overcome-paid.test.ts
+    In: a band overcome without a killing
+    Test: pays what beating it pays, talked round or faced down, and nothing more once it has
+
+  Scenario: pays nothing for a lie, which holds a night, nor for a band left where it stands
+    Spec: test/small/overcome-paid.test.ts
+    In: a band overcome without a killing
+    Test: pays nothing for a lie, which holds a night, nor for a band left where it stands
+
   Scenario: leaves the aim's own step its gold where the one it goes on by lets the bed
     Spec: test/small/empty-below.test.ts
     In: a level emptied until first light
