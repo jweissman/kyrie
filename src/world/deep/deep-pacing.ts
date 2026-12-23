@@ -63,6 +63,7 @@ export class DeepPacing {
     // had given it none); the rest come in their drawn turn.
     let stood = false;
     const path = level.index === 0 ? this.way(layout, level, order[0]?.room.id) : new Set<string>();
+    const feet = this.feet(layout, level);
     return this.assured(spec, this.secured(DeepPlacement.settled(order.map(({ room, way }, i) => {
       const guide = i === 0 ? 'entrance' : sequence[i % sequence.length]!, odds = this.tables.overlays[guide]!;
       const content: DeepContent = { room, guide };
@@ -70,8 +71,8 @@ export class DeepPacing {
         // Drawn by the room (stable identity), so that a fight placed or not leaves the level's traps, riddles and
         // treasure as they were: more fights are not more coin.
         if (!stood && !odds.challenging) { this.standing(groups); }
-        content.dwellers = this.dwellers({ room, groups: odds.challenging ? elites : groups, depth: level.index, i },
-          !!odds.challenging, new Draw(`${room.id}:dwellers`));
+        content.dwellers = this.dwellers({ room, groups: odds.challenging ? elites : groups, depth: level.index,
+          i: feet.has(room.id) ? 0 : i }, !!odds.challenging, new Draw(`${room.id}:dwellers`));
         // The first level under a country it was not written for: the country's own band, by the room (DeepCountries).
         if (level.index === 0) { content.dwellers = DeepCountries.band(content.dwellers, purpose); }
         stood ||= !!odds.challenging || content.dwellers.group.temperament !== 'wary';
@@ -166,6 +167,15 @@ export class DeepPacing {
   private static standing(groups: DeepGroup[]): void {
     const at = groups.findIndex(g => g.temperament !== 'wary');
     if (at > 0) { groups.unshift(...groups.splice(at, 1)); }
+  }
+  // The rooms the ways down from the level above come into, the main one and any other (a winze beside the stair): each
+  // an entrance, whoever holds it of the level's own danger and no more. By its place in the run from the main one, a
+  // second way's foot had held a party a level graver than the stair's, a bear and what lay in wait beside it, met by
+  // a first-level company at the last rung (talirawe's haulage; OR-10700).
+  private static feet(layout: DeepLayout, level: DeepLevel): Set<string> {
+    const ids = new Set(level.rooms.map(r => r.id));
+    const above = new Set(layout.levels.filter(l => l.index < level.index).flatMap(l => l.rooms.map(r => r.id)));
+    return new Set(layout.links.flatMap(l => l.between && ids.has(l.b) && above.has(l.a) ? [l.b] : []));
   }
   // The rooms of a level in the order they are reached from where it is entered (the first room a connector from
   // above arrives in, or the first of its spine), each with the way it is first reached by: by its own ways, never the
