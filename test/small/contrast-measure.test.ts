@@ -33,13 +33,16 @@ describe('a page\'s heading', () => {
   it('is a line the contrast reads, and holds AA on its own ground over the brightest painting', () => {
     expect(SheetContrast.unseen).toContain(':not(.asked-heading)');
     const at = (file: string) => readFileSync(join(import.meta.dir, '../../web/reader', file), 'utf8');
-    const rule = /li\.asked-heading \{([^}]*)\}/.exec(at('menu.css'))![1]!;
-    const [r, g, b, a] = /background: rgba\(([^)]*)\)/.exec(rule)![1]!.split(',').map(Number) as
-      [number, number, number, number];
-    expect(rule).toContain('color: var(--dim)');
+    expect(/li\.asked-heading \{([^}]*)\}/.exec(at('menu.css'))![1]).toContain('color: var(--dim)');
     const dim = /--dim: #(\w\w)(\w\w)(\w\w)/.exec(at('foundations.css'))!.slice(1).map(x => parseInt(x, 16));
-    const over = [r, g, b].map(x => x * a + 255 * (1 - a));
-    expect(SheetContrast.ratio([...dim, 1], [over])).toBeGreaterThan(4.5);
+    // The compass's bearing too, in brighter words (OR-10666).
+    for (const said of ['li.asked-heading', '> .lens-said']) {
+      const rule = at('menu.css').split(`${said} {`)[1]!.split('}')[0]!;
+      const [r, g, b, a] = /background: rgba\(([^)]*)\)/.exec(rule)![1]!.split(',').map(Number) as
+        [number, number, number, number];
+      const over = [r, g, b].map(x => x * a + 255 * (1 - a));
+      expect(SheetContrast.ratio([...dim, 1], [over])).toBeGreaterThan(4.5);
+    }
   });
 });
 // A place's head held at AA on every page pictured (OR-2485: SheetRatchet.heads), whatever the run's count.
