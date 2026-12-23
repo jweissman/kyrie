@@ -411,8 +411,8 @@ the country, somebody there, and a story of the library as theirs. To add one: t
 wrong at its line.
 
 - A story is heard of in the nearest town, beside its `Stage`: the fact as they tell it, `Initially Assert leadsTo(…)`,
-  a Topic with one of the town's people (`{innkeeper}`, `{merchant}`, `{priest}`, `{traveller}`; `{town}` its name) and
-  an Objective. Say what they would know, never what only going there shows. Bind the situation's optional role `near`
+  a Topic with one of the town's people (`{innkeeper}`, `{merchant}`, `{priest}`; `{town}` its name; never its
+  traveller, who may go along with the company) and an Objective. Say what they would know, never what only going there shows. Bind the situation's optional role `near`
   to the same person, and give it a Topic with `near` for each way it ends (see the next: `and not toldBy(near, actor, <fact>)`).
   Where no town is within eight hexes none of it is written; the first town hears of none.
 - What was done is heard of in the next towns, wherever it was done (a story, a bounty, a town's trouble). For each way

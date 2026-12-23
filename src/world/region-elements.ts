@@ -49,8 +49,10 @@ export class RegionElements {
   }
   // The town that knows of an element, the nearest within a long day's walk of it, where there is one: its people, each
   // of whom may have heard of it, and its name. Never the reference game's, which hears of nothing out in the country
-  // but its old woods until the company is back from them (OR-1074; ScenarioWord.towns).
-  static readonly near: Holes = { innkeeper: 'id', merchant: 'id', priest: 'id', traveller: 'id', town: 'text' };
+  // but its old woods until the company is back from them (OR-1074; ScenarioWord.towns). Nor is its traveller one of
+  // them, who may go along with the company, and would then neither say what is heard nor be told how it ended
+  // (OR-10642).
+  static readonly near: Holes = { innkeeper: 'id', merchant: 'id', priest: 'id', town: 'text' };
   static readonly heard = 8;
   private static town(region: Region, cell: number): Values {
     const land = RegionGeography.atlas(region).land;

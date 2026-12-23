@@ -60,7 +60,7 @@ describe('a chain of elements read as data', () => {
   });
   it('refuses a hole of no such name, or where its type cannot go', () => {
     const holes = '{e}, {lake}, {hut}, {water}, {x}, {y}, {within}, {name}, {folk}, {he}, '
-      + '{innkeeper}, {merchant}, {priest}, {traveller}, {town}';
+      + '{innkeeper}, {merchant}, {priest}, {town}';
     expect(Chain.said('the {water}', 'the {watr}')).toBe(Chain.at(9, `{watr} is no hole of a hut: it has ${holes}`));
     expect(Chain.said('within {within}', 'within {water}')).toBe(Chain.at(9, '{water} is words, which go in a string'));
     expect(Chain.said('the {water}', 'the {e}')).toBe(Chain.at(9, '{e} is an id, which nobody is told: a string has words'));
@@ -92,8 +92,7 @@ describe('a chain of elements read as data', () => {
     const { declares } = RegionElements.read(story).stories('fisher')[0]!;
     expect(declares.map(d => d.says.is)).toEqual(['staging', 'fact', 'lead', 'answer', 'aim']);
     const own = { e: 'f', hut: 'h', water: 'the Mere', name: 'Abel' },
-      near = { innkeeper: 's2_innkeeper', merchant: 's2_merchant', priest: 's2_priest', traveller: 's2_traveller',
-        town: 'Riverkeep' };
+      near = { innkeeper: 's2_innkeeper', merchant: 's2_merchant', priest: 's2_priest', town: 'Riverkeep' };
     const said = (values: Record<string, string>) => ElementDeclarations
       .heard([], declares, values, RegionElements.near)
       .flatMap(d => ElementLowering.line('fisher', d, values)).map(l => ModuleSource.read(l).kyr).join('\n');
@@ -181,6 +180,13 @@ describe('the land\'s own chains', () => {
     const miller = lines.findIndex(l => l.includes('a miller sweeping'));
     expect(wrong(miller, '{mill}', '{lakeside}')).toStartWith(`${file}:${miller + 1}: {lakeside} is no hole of a miller`);
   });
+  it('give what is heard and told back to nobody who may have gone along with the company (OR-10642)', async () => {
+    const lines = (await Bun.file(RegionElements.file).text()).split('\n');
+    const pinder = lines.findIndex(l => l.startsWith('--- pinder_story')), n = lines.findIndex((l, i) => i > pinder
+      && l.includes('near bound to {merchant}'));
+    expect(Chain.read(lines.map((l, i) => i === n ? l.replace('{merchant}', '{traveller}') : l).join('\n')))
+      .toStartWith(`${RegionElements.file}:${n + 1}: {traveller} is no hole of a pinder`);
+  });
   it('are linted by their file, what is wrong said at its own line (OR-8707)', async () => {
     expect(await KyrLint.run([RegionElements.file])).toEqual({ [RegionElements.file]: [] });
     const text = await Bun.file(RegionElements.file).text(), line = text.split('\n').indexOf('>> spawns miller 80') + 1;
@@ -197,8 +203,7 @@ describe('the land\'s own chains', () => {
     expect(all.length).toBeGreaterThan(12);
     for (const { k, d } of all) {
       const values = { ...ids, e: ids[k]!, ...Object.fromEntries(t.roots().map(r => [r.stands.named, 'the "Long" Mere'])), x: 12, y: 0, within: 'z3', name: 'Wat Scully',
-        folk: 'elf', he: 'she', innkeeper: 's2_innkeeper', merchant: 's2_merchant', priest: 's2_priest',
-        traveller: 's2_traveller', town: 'Riverkeep' };
+        folk: 'elf', he: 'she', innkeeper: 's2_innkeeper', merchant: 's2_merchant', priest: 's2_priest', town: 'Riverkeep' };
       const [line] = ElementLowering.line(k, d, values), made = ModuleSource.read(line!);
       const match = ModuleParser.grammar.match(`Module t "t" {\n${made.kyr}\n}`);
       expect([made.kyr, match.succeeded()]).toEqual([made.kyr, true]);
