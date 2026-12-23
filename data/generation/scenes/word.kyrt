@@ -36,7 +36,9 @@ Module word_{instance} {!name} {
 --- fresh
   Rule {topic}_fresh when day(clock) >= {day} and not noticeable({topic}) { Assert noticeable({topic}). }
 --- volunteered
-  Observe {fact}_heard near {carrier} as hearsay when acquainted({carrier}, party) and not addressed({carrier}, party) and noticeable({topic}) and not knows(party, {fact}) {!said} teaches {fact}.
+  Observe {fact}_heard near {carrier} as hearsay when acquainted({carrier}, party) and not addressed({carrier}, party) and noticeable({topic}) and not stale({fact}) and not knows(party, {fact}) {!said} teaches {fact}.
+--- visited
+  Rule {fact}_seen_since when (been(party, {place}) or been(party, {gate})) and not knows(party, {fact}) and not stale({fact}) { Assert stale({fact}). }
 --- place
   Place {local} "Where it is" is room.
 --- named
