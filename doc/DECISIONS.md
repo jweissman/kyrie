@@ -184,7 +184,7 @@ Source: asks/2026-12-06-contested-opening.md (archived: docs-decisions-2026-12-2
 ### DR-092 · No debt openings: every life begins constrained, orchestrated and pulp · 2026-12-06 · active
 
 "These debt openings have got to go. It needs to be all the constrained situation. The constraints need to genuinely feel like puzzles." The opening is orchestrated: a dramatic first light, then a talk, a recruitment and a fight, then the puzzle, then open exploration with very obvious points. (OR-7910 to OR-7912 met)
-Source: asks/2026-12-06-opening-orchestrated.md (archived: docs-decisions-2026-12-28). Capability: IV-experience/openings.feature. Rows: OR-7910, OR-7911, OR-7912, OR-7915, OR-7916.
+Source: asks/2026-12-06-opening-orchestrated.md (archived: docs-decisions-2026-12-28). Superseded in part by: DR-376. Capability: IV-experience/openings.feature. Rows: OR-7910, OR-7911, OR-7912, OR-7915, OR-7916.
 
 ### DR-093 · An exhausted conversation is renewed by the world's changes · 2026-12-06 · active
 
@@ -1684,10 +1684,10 @@ Source: asks/2026-12-18-performance-direction.md (archived: docs-decisions-2026-
 Evidence floor; command transaction; semantic closure (OR-5201, OR-5203) before the gold's walk; startup; turn cost; page contract; product loop; OR-8097; packages. Milestone: "One grounded act enters one atomic coordinator, yields one complete semantic result and one engine projection; the player can follow its gold into a dangerous dungeon…"
 Source: asks/2026-12-19-architecture-reframe.md (archived: docs-decisions-2026-12-28) (external review, adopted by the lead). Superseded by: DR-300. Supersedes: DR-275. Rows: OR-8672, OR-8696, OR-8094, OR-7850, OR-8097.
 
-### DR-295 · One opening until its beats are understood · 2026-12-19 · active
+### DR-295 · One opening until its beats are understood · 2026-12-19 · ~~superseded~~
 
 "Let's keep to one until we're sure we understand what beats are needed and then can work out the variances." Every new life draws the oubliette; the other openings stay in the data, reachable by name.
-Source: asks/2026-12-19-play-night.md (archived: docs-decisions-2026-12-28). Supersedes: DR-043, DR-294. Capability: IV-experience/openings.feature.
+Source: asks/2026-12-19-play-night.md (archived: docs-decisions-2026-12-28). Superseded by: DR-376. Supersedes: DR-043, DR-294. Capability: IV-experience/openings.feature.
 
 ### DR-300 · The order of 21 December: the hang first, then closing the contracts · 2026-12-21 · ~~superseded~~
 
@@ -1895,6 +1895,18 @@ Source: asks/2026-12-28-close-beta.md. Capability: VI-platform/testing.feature. 
 The owner's B03 (21 December): "After a meaningful opening decision, commit to letting a fight play out. Autoplay respects exactly the same mechanics, dangers and resource expenditures as manual combat and can interrupt at consequential changes." The lead's call, after both blind runs of 28 December gave a press to every swing: "Fight on, until something changes" stands beside the blow from the company's first act, for the page and the runner by one rule (FightPace), and stops where PressOn has stopped since 25 November: one of the company down or badly hurt, a killing blow possible, a foe come or running, blows that barely bite. One turn left to a fighter's own tactics moves under Other. The trade-off: a player can now pass over most of a fight's choices, as OR-8025's larger design will have to weigh. It can be taken back by offering it again only of a fight as good as won.
 
 Source: asks/2026-12-21-archaeology.md. Capability: I-play/fights.feature. Rows: OR-10893, OR-8025.
+
+### DR-376 · Defects to zero P0 and P1; the oubliette is a perk's opening, no longer every life's · 2026-12-28 · active
+
+"open up a workstream on defects and try to get to zero p0/p1 as rapidly as possible"; "Get rid of oubliette opening (ideally: it stays but is gated by perks)"; "Less wandering/circularity in general". The lead's calls, each of which can be taken back. The P0 and P1 defects no stream held get a builder of their own, and each is played before it is mended, since many were filed two weeks ago and may be gone. A new life begins where its origin begins, in the first town, with its errand and an adventure within a short walk; the oubliette is drawn only for a life that takes the perk that means it. That a life opens in debt stays ruled out (DR-092). Explore as a lottery takes the first builder free, and decomposition (DR-344) the next. The five colours as an economy, fatigue as a budget and a shape drawn by Deem wait for gamma, as no unmet condition of beta waits on them. The trade: the oubliette is the most worked quarter of an hour in the game, and a life begun in the town must be as clear in its first five minutes before this is landed.
+
+Source: asks/2026-12-28-defects-openings-loops.md. Supersedes: DR-295; DR-092 in part (every life constrained). Capability: IV-experience/openings.feature, VI-platform/testing.feature. Rows: OR-10895, OR-10896, OR-8560, OR-8736, OR-1200, OR-9211.
+
+### DR-377 · The hero is shown on a page composed as a talk is; what is changed about them is the backstage's · 2026-12-28 · active
+
+"if we _reuse_ the basic composition from conversation … big left-3/4 portrait of the hero, then almost all details on the right, but again -- stripped down, just the core"; "inventory management doesn't belong there"; "reconceive the backstage around 'reconfiguration' and have a nice presentation or 'display' version of the character". The lead's calls, each of which can be taken back: one component draws the hero in creation's last page and in the Book, from the engine's own sheet; the six attributes are one histogram, in a palette of their own that is the Atlas's nowhere and never on a word (DR-035); the fuller sheet stays whole behind one row until reconfiguration is designed. The trade: the Book's character page takes one press more to reach its slots and its kit.
+
+Source: asks/2026-12-28-hero-page.md. Capability: IV-experience/creation.feature, I-play/companions.feature, I-play/sheet-kinds.feature. Rows: OR-8633, OR-9686, OR-1977, OR-8189.
 
 ## Done
 
