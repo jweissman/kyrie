@@ -908,21 +908,42 @@ Feature: Openings
   @OR-8530 @P1 @defect
   Scenario: The yard tells Aled where he is
     Wanted: Up to the mill yard with Aled cut loose and in the company, the yard says "Aled Hale hangs from the rim of his own wheel". Acceptance: the yard's arrival tells Aled on the wheel only while he is roped there | the owner, 13 December, night (asks/2026-12-13-oubliette-sense.md (archived: docs-decisions-2026-12-28))
-    Status: open (13 Dec)
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: drops a company that loses the yard back in the pit, to hear the noon hanging and be let out
+    Status: closed (28 Dec, defects-1228): mended on 13 December (ecdf488e7) and not closed then. A recruit's group
+      had no members of its own once he joined, so it read dead, and the yard told Aled hanged as he stood in the
+      company; its life is now read by the bodies in the company (JoinedLives, test/small/joined-life-projected),
+      and the line waits on Aled slain (test/small/mill-told). Played again on s0, fresh1 and pufopude: up to the
+      yard with Aled cut loose, nothing of the wheel or the noose is told of him · before: open (13 Dec)
     How: the yard's line conditioned on Aled bound (data/openings/oubliette/opening.scene); a pin over the freed walk
     When: M22-beta, Game
 
   @OR-8531 @P1 @defect
   Scenario: A bout is lost by most of a side, never by one fall
     Wanted: In a bout (Terms.yields) whoever fell first ended it for their side: one companion down, the whole company yielded with two still standing (Morale.yielded). Acceptance: a side yields when more than half of those who stood when it began are down; one who falls before that yields alone and stays down to the end; alone, the first fall is the side's | the owner, 13 December, night (asks/2026-12-13-oubliette-sense.md (archived: docs-decisions-2026-12-28))
-    Status: open (13 Dec)
+    Spec: test/small/a-bout-fall-stands.test.ts
+    In: a fall in a bout
+    Test: is lost by a side once more than half of it is down, one fallen staying down till then
+    Status: closed (28 Dec, defects-1228): mended on 13 December (d3f46c287) and not closed then. A side yields once
+      more than half of those who stood for it when it began are down; one who falls before that stays down to the
+      end; one alone yields at the first fall (the same spec's first test). Played on s0, fresh1 and pufopude, each
+      company of three yielded at the second fall · before: open (13 Dec)
     How: Morale.yielded counting each side's fallen against its upright; test/small/a-bout-fall-stands extended (a company of three, one down, the bout goes on)
     When: M22-beta, Game
 
   @OR-8532 @P1 @defect
   Scenario: A lost yard does not walk the company into town
     Wanted: Lost in the yard, the company was pitched into the ford and walked into the town at once, Aled still in it, while Wenna at noon said he was on the rope. Acceptance: a lost yard puts the company back in the pit and Aled back on the rope; at noon he hangs, the band rides, and only then is the company let out, into a mill that is Morrow's; never a softlock | the owner, 13 December, night (asks/2026-12-13-oubliette-sense.md (archived: docs-decisions-2026-12-28))
-    Status: open (13 Dec)
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: drops a company that loses the yard back in the pit, to hear the noon hanging and be let out
+    Status: closed (28 Dec, defects-1228): mended on 13 December (45522b7e1) and not closed then. Lost in the yard,
+      the company is dropped back in the pit, the grate bolted, and Aled is roped in the cellar; at noon he is
+      dragged to the wheel and hanged; only then does Kell, or one of Morrow's riders where Kell is bound, let the
+      company out on the ford road, the mill still Morrow's and somewhere to go. Never a softlock: played on s0,
+      fresh1 and pufopude, a warrior, a thief and a mage, each was out within three acts of the loss. Morrow stays
+      and holds the mill; his band does not ride off, as the ruling's last clause has it · before: open (13 Dec)
     How: the scene's thrown_out event rewritten; a pin over the lost yard on three seeds, its way out at noon held
     When: M22-beta, Game
 
