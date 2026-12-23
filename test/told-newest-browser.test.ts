@@ -52,7 +52,26 @@ class Newest {
       // holding back words it shows.
       const cut = !!col && col.scrollHeight > col.clientHeight + 4;
       const row = document.querySelector('.focus .do-col [data-act]');
-      return { last: last ? { whole: !clipped(last), words: last.innerText.slice(0, 60) } : undefined,
+      // No line shown in part (OR-10892): each line of words in the column either stands clear of what covers its foot
+      // and its head (the sign that it goes on), or is under it whole.
+      const half: string[] = [], box = col?.getBoundingClientRect();
+      if (col && box) {
+        const px = (side: string, on: string) => col.hasAttribute(on)
+          ? parseFloat(col.style.getPropertyValue(side)) || 0 : 0;
+        const foot = box.bottom - px('--cut-foot', 'data-more'), head = box.top + px('--cut-head', 'data-above');
+        const walk = document.createTreeWalker(col, NodeFilter.SHOW_TEXT), range = document.createRange();
+        while (walk.nextNode()) {
+          range.selectNodeContents(walk.currentNode);
+          for (const r of range.getClientRects()) {
+            if (r.width && ((r.top < foot - 1 && r.bottom > foot + 1) || (r.top < head - 1 && r.bottom > head + 1))) {
+              half.push(`${walk.currentNode.textContent?.slice(0, 40)} ${Math.round(r.top)}-${Math.round(r.bottom)}`);
+            }
+          }
+        }
+      }
+      // All that is told, or three tenths of the screen, on a phone.
+      const room = !col || innerWidth > 899 || !cut || col.clientHeight >= innerHeight * 0.3 - 1;
+      return { half, room, last: last ? { whole: !clipped(last), words: last.innerText.slice(0, 60) } : undefined,
         row: !!row && !clipped(row, false),
         said: !cut || col.hasAttribute('data-above') || col.hasAttribute('data-more') };
     });
@@ -84,6 +103,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the newest telling, whole', () => {
         expect(read.last?.whole).toBe(true);
         expect(read.said).toBe(true);
         expect(read.row).toBe(true);
+        expect(read.half).toEqual([]);
+        expect(read.room).toBe(true);
       }
       expect(errors).toEqual([]);
     }, 400000);

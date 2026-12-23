@@ -49,6 +49,32 @@ export class Scrolled {
   private static mark(el: HTMLElement) {
     el.toggleAttribute('data-more', el.scrollTop + el.clientHeight < el.scrollHeight - 4);
     el.toggleAttribute('data-above', el.scrollTop > 4);
+    Scrolled.whole(el);
+  }
+  // Never cut through a line (OR-10892; both blind runs of 28 December: Morrow's surrender on a phone, the cart and
+  // Arannis's welcome at 1280 by 800, each with half a line showing and nothing to say that it went on): how much of
+  // the column's foot, and of its head, a line shown in part takes, written on it (--cut-foot, --cut-head), for the
+  // stage to cover with the column's own ground and set the sign there that more is to be read (rest.css), the sign's
+  // own height at least.
+  static readonly sign = 14;
+  private static whole(el: HTMLElement) {
+    const box = el.getBoundingClientRect(), cut = { foot: Scrolled.sign, head: Scrolled.sign };
+    for (const r of Scrolled.lines(el)) {
+      if (r.bottom <= box.top || r.top >= box.bottom) { continue; }
+      if (r.bottom > box.bottom - Scrolled.sign) { cut.foot = Math.max(cut.foot, box.bottom - r.top); }
+      if (r.top < box.top + Scrolled.sign) { cut.head = Math.max(cut.head, r.bottom - box.top); }
+    }
+    for (const [side, px] of Object.entries(cut)) { el.style.setProperty(`--cut-${side}`, `${Math.ceil(px)}px`); }
+  }
+  // Each line of words the column holds, as it is drawn.
+  private static lines(el: HTMLElement): DOMRect[] {
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), range = document.createRange();
+    const out: DOMRect[] = [];
+    while (walk.nextNode()) {
+      range.selectNodeContents(walk.currentNode);
+      for (const r of range.getClientRects()) { if (r.width > 0) { out.push(r); } }
+    }
+    return out;
   }
   // The newest of what a column tells, shown whole (OR-243, the lead's call): the column is never less tall than the
   // last paragraph told (--newest, for the stage to hold it so); and where it holds more than it shows, it is kept at
@@ -83,7 +109,8 @@ export class Scrolled {
     if (!state.read && el.scrollHeight > el.clientHeight + 1) {
       // The rows can change height after useNewest ran. Keep the answer in sight through that resize, until
       // the reader takes over (OR-10041). On arrival leave the place's own opening in view as before.
-      const answer = el.querySelector<HTMLElement>('.happened');
+      // What an act asks before it is done is the newest of all, and last (SceneTold.asking).
+      const answer = el.querySelector('[data-id="asked"]') ? null : el.querySelector<HTMLElement>('.happened');
       if (!answer) { el.scrollTop = el.scrollHeight; }
       else if (answer.hasAttribute('data-newest')) { Scrolled.reveal(answer); }
     }
@@ -100,6 +127,14 @@ export class Scrolled {
       + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom) : 0);
     el.style.setProperty('--newest', `${need}px`);
     return need;
+  }
+  // How tall the column would stand to show all it holds.
+  static all(el: HTMLElement): number {
+    const first = el.firstElementChild, last = el.lastElementChild;
+    if (!first || !last) { return 0; }
+    const style = getComputedStyle(el);
+    return Math.ceil(last.getBoundingClientRect().bottom + parseFloat(getComputedStyle(last).marginBottom)
+      - first.getBoundingClientRect().top + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom));
   }
   // A column whose part must be seen whole (a fight's company, each face with its card): the foot of that part is
   // written on it (--held), for the stage to keep it at least so tall, so that what is under it gives way first and

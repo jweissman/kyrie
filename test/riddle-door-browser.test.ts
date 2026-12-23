@@ -39,7 +39,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a riddle on a way', () => {
     await piano.click();
     await driver.settle();
     // Asked, and nothing done yet.
-    expect(await page.locator('.glance .lens .grave-said').innerText()).toContain('a wrong word, and the stone breathes out cold');
+    expect(await page.locator('.told-col [data-id="asked"]').innerText()).toContain('a wrong word, and the stone breathes out cold');
     expect(await page.evaluate(() => document.body.innerText)).not.toContain('The door swings open.');
     await piano.click();
     await driver.settle();

@@ -20,7 +20,8 @@ import { Sure } from '../presentation/sure';
 // setting: the place at rest (the glance's lines, who and what is about, what is held for a deliberate look); place
 // and presence: the place and who is about it where there is no glance, recalled by its first sentence while something
 // is done in it; goal: the first goal, unless the opening said it; changed: what has changed since the company was
-// last here; next: the one thing that pulls next (the glance's own).
+// last here; next: the one thing that pulls next (the glance's own); asked: what a grave act chosen once asks before it
+// is done, whole and last (asking), its row saying only that it is chosen again (Grave.again).
 // rest: drawn only with no lens open (a lens's acts want the room); look: drawn only while the place is looked about
 // (the Look lens), something having been done where the company stands; travel: the journey just made, leg by leg,
 // is the frame's (Frame.travel), drawn as it went.
@@ -37,7 +38,8 @@ export type ToldPart =
   | { kind: 'presence'; lines: string[]; quiet?: true }
   | { kind: 'goal'; text: string; rest?: true }
   | { kind: 'changed'; lines: string[] }
-  | { kind: 'next' };
+  | { kind: 'next' }
+  | { kind: 'asked'; text: string };
 // What it is told of: the frame's screen and leaf, and the place's subjects as the resting scene holds them.
 export interface ToldOf { screen: Screen; leaf: Leaf; subjects: readonly SceneSubject[]; bound?: unknown;
   travel?: unknown }
@@ -80,6 +82,12 @@ export class SceneTold {
   static of(at: ToldOf, focus?: Focus): ToldPart[] {
     if (!at.leaf.situation) { return []; }
     return at.leaf.glance ? this.glanced(at, focus) : this.placed(at);
+  }
+  // The telling with what a grave act chosen once asks, last of all, as the newest thing said (OR-10890: a fight's four
+  // sentences, its odds, its length and what would help, had stood on the act's own row, a phone's cut to "Could be
+  // l…" and "Choose it again to do it" with it, and the press read as answered by nothing).
+  static asking(told: readonly ToldPart[], armed: { said: string } | undefined): ToldPart[] {
+    return armed ? [...told, { kind: 'asked', text: armed.said }] : [...told];
   }
   // Those of a part's lines the company is sure of (Sure.of over the leaf's), where any is.
   private static sure(leaf: Leaf, lines: readonly string[]): { sure?: string[] } {
