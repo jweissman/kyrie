@@ -304,7 +304,7 @@ describe('the contested opening, the oubliette under the mill', () => {
     await j.play('Attack', 'To the road into Streamhold', ...['green', 'wood_edge', 'wood_ride', 'wood_stones'].map(x => `>${P(x)}`),
       '?Wait an hour', `>${P('ud')}`, `>${P('taproom')}`, 'Talk to Finnan', 'Ask Finnan for the loft, by the week',
       'Ask Finnan to sell you the loft outright');
-    expect(j.holds(P('home'), 'party')).toBe(true);
+    expect(j.holds('ownsHome', 'party', P('house'))).toBe(true);
     await j.play('?Take your leave', ...['ud', 'ud_barrow_mouth', 'ud_barrow_passage'].map(x => `>${P(x)}`), '?Light',
       '?Look closely at the glowing rune', '?pole', `>${P('ud_barrow_chamber')}`,
       `>${P('ud_barrow_back_stone')}`, 'Attack', 'Take', `>${P('room')}`);
