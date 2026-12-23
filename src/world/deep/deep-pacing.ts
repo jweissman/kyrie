@@ -112,7 +112,8 @@ export class DeepPacing {
   // furthest in of them, one that stands before one that slinks off, else the least of them (what falls on whoever
   // comes in and wanders goes deepest from the way in: iscoed's and a1's barrow dead to the recess, not beside the
   // passage, where their wandering was asked after more); nothing is weakened or taken away, and every other
-  // room keeps what it drew (as DeepPlacement settles a level). On s7 the barrow's long passage, the first level's one
+  // room keeps what it drew (as DeepPlacement settles a level, whose rule stands here too: nothing that lies in wait
+  // comes to the spine). On s7 the barrow's long passage, the first level's one
   // way on, had held three of the mound's dead, who felled a first-level warrior 24 fights in 84 beside her
   // companion: a company that would not risk her never went past (OR-7113). The wren adit's goblins keep their room.
   private static secured(contents: DeepContent[], path: Set<string>): DeepContent[] {
@@ -121,7 +122,8 @@ export class DeepPacing {
       const g = c.dwellers!.group;
       if (i === 0 ? this.fits(g) : g.temperament !== 'savage') { continue; }
       const off = contents.filter(t => !path.has(t.room.id) && t.dwellers && !t.dwellers.elite && !t.dwellers.beside
-        && this.weight(t.dwellers.group) < this.weight(g));
+        && this.weight(t.dwellers.group) < this.weight(g)
+        && !(c.room.y === 1 && t.dwellers.group.temperament === 'ambush'));
       const fit = off.filter(t => this.fits(t.dwellers!.group));
       const target = fit.findLast(t => t.dwellers!.group.temperament !== 'wary') ?? fit.at(-1)
         ?? off.sort((x, y) => this.weight(x.dwellers!.group) - this.weight(y.dwellers!.group))[0];
