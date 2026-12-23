@@ -6,6 +6,7 @@ import type { ExchangeLine } from './narrator';
 import { LastingTold } from './lasting-told';
 import { Words } from './words';
 import { ToldBodies } from './told-bodies';
+import { ToldRegard } from './told-regard';
 
 // What an act did to the company, told after the act's own words (OR-8131): its typed consequences (ActConsequences,
 // from its committed writes) that no line of the engine's has told already (a thing a resolution took, told by its
@@ -16,7 +17,8 @@ import { ToldBodies } from './told-bodies';
 // told: the consequences the sentence tells, for the census (scripts/continuity-census.ts) to hold none untold.
 // The purse's count got or given up ("You gain 9 coin.", "You give up 50 coin (5 left).") is an engine update, the
 // log's and the Book's, never the flow's (the owner, 29 November: ScreenEconomy), so it is a line of its own marked as
-// one where it is made (update), still told with the act and carrying what it tells (OR-8822).
+// one where it is made (update), still told with the act and carrying what it tells (OR-8822). So is someone's regard
+// for the company risen or fallen (ToldRegard, OR-9681): the toast says it, and no sentence of the story.
 export interface ToldLine { text: string; told: ActConsequence[]; folds: string[]; update?: true }
 export class ToldConsequences {
   // A command is told by its last part (a fight met after the act or after another fight: Engagement.after), so what
@@ -38,14 +40,15 @@ export class ToldConsequences {
       ...this.people(left), ...this.learned(campaign, left, solo), ...this.ways(left)];
     const counts = left.filter(ActConsequences.held), eaten = ToldConsequences.eaten(campaign, event, counts);
     const held = counts.filter(c => !eaten.includes(c)), bodies = ToldBodies.of(campaign.readout.partyIds, left);
-    const rest = left.filter(c => !ActConsequences.held(c) && !ToldBodies.is(c));
+    const rest = left.filter(c => !ActConsequences.held(c) && !ToldBodies.is(c) && !ToldRegard.is(c));
     const told = { told: [...folded, ...rest], folds: folded.map(c => c.item) };
     return [...parts.length ? [{ text: this.sentence(parts), ...told }] : [],
       ...eaten.map(c => ({ text: this.sentence([`you eat ${c.quantity === 1 ? 'a ration' : Words.many(c.quantity, 'ration')} (${
         c.left ? `${c.left} left` : 'none left'})`]),
         told: [c], folds: [] })),
       ...bodies.ready, ...held.length ? [{ text: this.sentence(this.held(held)), told: held, folds: [],
-        update: true as const }] : [], ...bodies.updates];
+        update: true as const }] : [], ...bodies.updates, ...ToldRegard.of(left).map(r => ({ text: `${r.text}.`,
+        told: r.of, folds: [], update: true as const }))];
   }
   // As lines of the act's telling, after its own (Narrator.exchange): events, with what each tells and folds.
   static lines(campaign: CampaignView, event: CampaignEvent):

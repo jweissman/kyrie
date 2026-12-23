@@ -31,6 +31,6 @@ Module muster "The Long Muster's Road" {
     Requires able(mu_general) and befell(company_sworn_ash) and not befell(general_served).
     Time 5 minutes.
     On success { Assert befell(general_served). Retract at(mu_general, green). Retract at(mu_column, green). Increase quantity(actor, gold) by 10. }
-    Result "Hask gives you the column's sealed road warrant and ten gold. 'The west bank is counted,' he says, and turns south.".
+    Result "Hask gives you the column's sealed road warrant. 'The west bank is counted,' he says, and turns south.".
   }
 }

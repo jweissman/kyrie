@@ -46,6 +46,6 @@ Module calamy "A Parliament of Books" {
     Requires able(pb_fell) and befell(company_sworn_ash) and not befell(heretic_served).
     Time 5 minutes.
     On success { Assert befell(heretic_served). Retract at(pb_fell, chamber). Retract at(pb_readers, chamber). Increase quantity(actor, gold) by 10. }
-    Result "Fell gives you ten gold. The Parliament's books go east, copied fair, with every title in its assigned column.".
+    Result "The Parliament's books go east, copied fair, with every title in its assigned column.".
   }
 }

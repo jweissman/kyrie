@@ -75,8 +75,7 @@ const silent = ['canTrain', 'relieves', 'untilTurn', 'dice', 'watch', 'untilDark
   // The ways a thing can be tried (passages.kyr, written by figments.kyr and probing.kyr, OR-9563): what it answers
   // to, suits and can be probed by, the rules' reckoning of the acts offered on it, as capable and swappable are.
   'answers', 'suits', 'probeable'] as const;
-const covered = ['knows', 'learned', 'weary', 'hungry', 'fallen', 'dead', 'yielded', 'routed', 'willing', 'grateful',
-  'achieved', 'keyholder', 'hire'] as const;
+const covered = ['knows', 'learned', 'weary', 'hungry', 'fallen', 'dead', 'yielded', 'routed', 'willing', 'achieved', 'keyholder', 'hire'] as const;
 const merged = ['forSale', 'shelf', 'travelsWith'] as const;
 const deferred = ['engaged_in', 'tricksHers'] as const;
 export interface Tally {
@@ -242,6 +241,10 @@ export class ConsequencePolicy {
         ? 'told' : undefined;
       case 'state': return consequences.some(c => c.kind === 'opened') ? 'told' : 'covered';
       case 'at': return args[0] === company ? 'covered' : things.some(c => c.item === args[0]) ? 'merged' : 'silent';
+      // How someone thinks of the company (RegardConsequences): the engine's to tell of whoever it could see think it,
+      // and of anyone else the world elsewhere.
+      case 'standingWith': case 'grateful': return consequences.some(c => c.kind === 'regard' && c.who === args[0])
+        ? 'told' : 'silent';
       default: return CreatureDelta.named.has(name) ? this.bodily(name, args, consequences) : undefined;
     }
   }

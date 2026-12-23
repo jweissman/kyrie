@@ -4,7 +4,8 @@ import type { CampaignEvent } from '../campaign/campaign-types';
 
 // Something that happened in the world, as the simulation knows it, before anyone has said a word about it: who
 // joined, who turned on the company, what a dog did when it was patted. Read from what a command changed; told by the
-// voice tables (data/voice), which the narrator chooses among.
+// voice tables (data/voice), which the narrator chooses among. Who is grateful is no line of theirs: the engine reports
+// it (RegardConsequences, OR-9681), and any thanks are the author's.
 export interface Happening {
   kind: string; actor?: string; target?: string;
   // What it was about or with: the fact learned, the thing owned, the place reached.
@@ -28,7 +29,6 @@ export class Happenings {
     { sign: '+', relation: 'greeted', kind: 'greet', roles: ['actor', 'company'] },
     { sign: '+', relation: 'petted', kind: 'pet', roles: ['actor', 'company'] },
     { sign: '+', relation: 'hostile', kind: 'turn', roles: ['actor', 'company'] },
-    { sign: '+', relation: 'grateful', kind: 'thank', roles: ['actor', 'company'] },
     { sign: '+', relation: 'objected', kind: 'object', roles: ['actor', 'object'] },
     { sign: '+', relation: 'refusesService', kind: 'refuse', roles: ['actor', 'company'] },
     // Spoken to, and taken leave of (going away from someone mid-word is not a farewell; see Telling).

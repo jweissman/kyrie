@@ -1,5 +1,6 @@
 import { ModuleWriter, ObservationText, type Change, type Module, type Operator, type World, type WorldDelta } from 'kyr-lang';
 import type { CombatEvent } from '../model';
+import { RegardConsequences } from './regard-consequences';
 import { ToldWitness, type Witness } from './told-witness';
 
 // What an act did to the company, typed, from its committed change set and its events (OR-8131, OR-5203; the owner, 9
@@ -22,7 +23,9 @@ import { ToldWitness, type Witness } from './told-witness';
 //   (level-ready), or one taken (level): read from what the command changed of its creatures (BodyConsequences,
 //   OR-10210), by its creature;
 // - health: one of the company's hit points risen or fallen (amount, signed; left of most), read the same way
-//   (OR-10271).
+//   (OR-10271);
+// - regard: how someone the company could see think it thinks of it now: their standing with it risen or fallen
+//   (amount, signed), or their gratitude come or gone (RegardConsequences, OR-9681).
 // Each carries how it is told (handled, see ConsequencePolicy): told by the engine's sentence after the act's own
 // (ToldConsequences), or covered by a line that tells it already, which it names (witness, ToldWitness: the fight's
 // record, the arrival, the act's own words naming the thing or the one who joins, a rule's that wrote it, what is seen
@@ -42,21 +45,24 @@ export type ActConsequence = (
   | { kind: 'fight-ended'; outcome: string }
   | { kind: 'experience' | 'mana'; who: string; name: string; amount: number; left: number }
   | { kind: 'health'; who: string; name: string; amount: number; left: number; most: number }
-  | { kind: 'level-ready' | 'level'; who: string; name: string; level: number }) & Handling;
+  | { kind: 'level-ready' | 'level'; who: string; name: string; level: number }
+  | { kind: 'regard'; who: string; name: string; amount: number; grateful?: boolean }) & Handling;
 export type ActConsequenceKind = ActConsequence['kind'];
 export type Thing = Extract<ActConsequence, { item: string }>;
 export type Person = Extract<ActConsequence, { kind: 'joined' | 'parted' }>;
 export type Held = Extract<ActConsequence, { of: string }>;
 export type Bodily = Extract<ActConsequence, { kind: 'experience' | 'mana' }>;
 export type Health = Extract<ActConsequence, { kind: 'health' }>;
+export type Regard = Extract<ActConsequence, { kind: 'regard' }>;
 export type Condition = Extract<ActConsequence, { kind: 'condition' }>;
 // What of the act is read beside its writes: its events; the act (id); the things its own words, as they were said,
 // name (said), and the relations it wrote where it said words of its own (wrote: a topic's "Sib stays at the tally
 // room" retracting travelsWith).
+// regarded: whose regard for the company its own changes wrote (RegardConsequences), its words said or not.
 // delta: the command's own (World.delta, OR-9505), carried live with it: what the act did is read from it, never from
 // a second comparison of the two worlds (OR-9912).
 export interface Act { combat?: readonly CombatEvent[]; id?: string; said?: readonly string[];
-  wrote?: readonly string[]; delta?: WorldDelta }
+  wrote?: readonly string[]; regarded?: readonly string[]; delta?: WorldDelta }
 // A measure's value before the act and after it, as the delta holds them (its fact gone, its fact come).
 type Measured = Map<string, { before: number; after: number }>;
 export class ActConsequences {
@@ -73,6 +79,7 @@ export class ActConsequences {
       ...this.opened(changes, company, before, after),
       ...this.conditions(changes, members, before, after),
       ...this.learned(changes, members, after, { combat, said, words }),
+      ...RegardConsequences.of(delta, company, { before, after, done: act.regarded }),
       ...this.moved(changes, company), ...this.ended(combat)];
   }
   static covered<C extends ActConsequence>(c: C, witness: Witness): C { return { ...c, handled: 'covered', witness }; }
@@ -116,9 +123,11 @@ export class ActConsequences {
     seen: { noted: WorldDelta }; combat: readonly CombatEvent[]; action: Operator; success: boolean;
     words: false | { names: readonly string[] } }): ActConsequence[] {
     const { before, combat, action, success, words } = by, world = host.world;
+    const written = success ? action.success : action.failure;
     return this.of(host.playerActor, before, world, { combat, id: action.id,
+      regarded: written.flatMap(c => RegardConsequences.relations.has(c.call.name) ? [c.call.args[0]!] : []),
       delta: by.seen.noted.changes.length ? world.delta(before) : by.delta, ...words ? { said: words.names,
-        wrote: (success ? action.success : action.failure).map(c => c.call.name) } : {} });
+        wrote: written.map(c => c.call.name) } : {} });
   }
   // A way opened that the company saw open, by what is seen of it or of what barred it as it is now (an observation
   // about either, perceived as the act was told: "Where the arch was bricked there is a doorway"), is covered by those

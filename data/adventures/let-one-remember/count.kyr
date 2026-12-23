@@ -52,6 +52,6 @@ Module corrow "Let One Remember" {
     Requires able(lr_engineer) and befell(company_sworn_ash) and not befell(engineer_served).
     Time 5 minutes.
     On success { Assert befell(engineer_served). Retract at(lr_engineer, chain). Retract at(lr_riggers, chain). Increase quantity(actor, gold) by 10. }
-    Result "Brann gives you ten gold. Her crew puts the hooks on the horn, and the Chain answers like a cable under sail.".
+    Result "Brann's crew puts the hooks on the horn, and the Chain answers like a cable under sail.".
   }
 }

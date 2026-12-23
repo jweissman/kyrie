@@ -31,6 +31,6 @@ Module goingbank "The Going Bank" {
     Requires able(gb_redhand) and befell(company_sworn_ash) and not befell(redhand_served).
     Time 5 minutes.
     On success { Assert befell(redhand_served). Retract at(gb_redhand, plait_west). Retract at(gb_riders, plait_west). Increase quantity(actor, gold) by 10. }
-    Result "Redhand gives you ten gold. His riders cross the Plait and cut its west rope behind them.".
+    Result "Redhand's riders cross the Plait and cut its west rope behind them.".
   }
 }

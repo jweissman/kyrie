@@ -15,7 +15,9 @@ describe('a scene script played from the terminal', () => {
       l => lines.push(l));
     expect(failed).toBe(0);
     expect(lines[0]).toStartWith('-- at wayworncult__street: You are facing a grave dilemma.');
-    expect(lines).toContain("[It's time to hand them over, Diego.] ‘Fine,’ says Diego. ‘Take them.’ You gain 5 coin.");
+    // What it came to is the log's to say, coin and regard alike (OR-9681: the script raises Sonya's standing).
+    expect(lines).toContain("[It's time to hand them over, Diego.] ‘Fine,’ says Diego. ‘Take them.’ You gain 5 coin. "
+      + 'Sonya thinks better of you.');
     expect(lines).toContain('  Sonya, the fixer: You did well, Sonya.');
   });
   it('plays it again from its head on a save, and says a fault at the script\'s line', async () => {

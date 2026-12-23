@@ -239,7 +239,7 @@ Module quittance "Quittance" {
     Resolve check(actor, persuasion, dc_fair).
     On success { Set bg_ruling(lamprey) to 2. Increase regard(lamprey) by 1. Increase quantity(actor, gold) by 12. Assert bg_veasey_ruined(party). }
     On failure { Assert bg_orp_set(actor). }
-    Result "Mr Orpwood goes down your figures with a ruler and gets to the bottom more slowly than he got to the top. 'A salvage,' he says. 'One half to the Yard. The owner to bear the hull. I shall want it in writing that I did not say why.' He crosses out a word and writes another above it. 'The Lamprey is obliged to you,' he says, in the voice of a man being obliged. You are paid the Slate's twelve coin.".
+    Result "Mr Orpwood goes down your figures with a ruler and gets to the bottom more slowly than he got to the top. 'A salvage,' he says. 'One half to the Yard. The owner to bear the hull. I shall want it in writing that I did not say why.' He crosses out a word and writes another above it. 'The Lamprey is obliged to you,' he says, in the voice of a man being obliged.".
     Otherwise "Mr Orpwood hears you out and signs nothing. 'Total Loss,' he says. 'I have the owner's good name on one side and your arithmetic on the other, and a man with a cuff is paid to prefer the first.' He will not hear the same figures again from you; you will have to bring him something that is not a figure.".
   }
   Relation bg_veasey_ruined(group).
@@ -259,7 +259,7 @@ Module quittance "Quittance" {
       and knows(actor, bg_average_known) and bg_veasey_consents(actor) and arc(dree) >= 1.
     Time 10 minutes.
     On success { Set bg_ruling(lamprey) to 5. Increase regard(lamprey) by 2. Increase quantity(actor, gold) by 10. Assert bg_staying(bg_girl). }
-    Result "Mr Orpwood reads Mistress Veasey's mark, and Captain Dree's, which is a capital D like a man standing on one leg. He does not ask who. 'General Average,' he says, 'on account of the saving of life. Owner, insurer and salvors in their proportions.' He blots it. 'It is the only entry in this book I have made in eleven years,' he says, 'that I would show my mother.' The Yard has half of what it would have had and Skell and Sons nothing, and the owner pays for her barge and is still, in some sense, her own person. You are paid ten coin. The Lamprey writes you down as a friend.".
+    Result "Mr Orpwood reads Mistress Veasey's mark, and Captain Dree's, which is a capital D like a man standing on one leg. He does not ask who. 'General Average,' he says, 'on account of the saving of life. Owner, insurer and salvors in their proportions.' He blots it. 'It is the only entry in this book I have made in eleven years,' he says, 'that I would show my mother.' The Yard has half of what it would have had and Skell and Sons nothing, and the owner pays for her barge and is still, in some sense, her own person. The Lamprey writes you down as a friend.".
   }
   Relation bg_staying(group).
   // ── Captain Dree: out-bargained, and named generous ─────────────────────────────────────────────────────

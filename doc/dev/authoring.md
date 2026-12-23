@@ -204,6 +204,13 @@ The world must keep what the prose claims: a present-tense consequence of the pl
 never only told ([review-2026-11-29-fiction.md](../architecture/mission-22/beta/review-2026-11-29-fiction.md)). Facets
 and Atlas colours are inferred from what an act does (teaches, gives, opens a way); authors never declare indicators.
 
+Nor do they report the mechanics. What an act came to is said by the engine from what it did, in one line apart from
+the story: `−5 coin · Samwise thinks better of you`. So write no "You are paid ten coin", and no line whose only news
+is that someone is grateful. A person's regard for the company is `standingWith(person, actor)` or
+`grateful(person, actor)` (`data/rules/bonds.kyr`, `people.kyr`): written there, it is told, shown on the character's
+page and read by prices and greetings. A measure of your own is told by nobody. It is told only of someone the company
+could see think it. Where they are elsewhere, have them say it when next they meet.
+
 ## 4. The scene script dialect
 
 A scene script (`.scene`) is written to be read aloud like a screenplay and lowers to ordinary Kyr, one line to one

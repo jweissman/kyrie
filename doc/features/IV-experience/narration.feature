@@ -426,6 +426,9 @@ Feature: Narration
 
   @OR-9681 @P2 @requirement
   Scenario: Toasts derived from typed command results, never moving the rows or asking acknowledgment
+    Spec: test/small/toasts.test.ts
+    In: what an act came to
+    Test: is said once an act over one walk: coin spent, a check rolled, a fact learnt, a thing taken
     Wanted: "Separate fictional speech and narration from mechanical reporting. A resource transaction should produce an
       authoritative typed result that can be presented as a restrained, ephemeral indication. Authors should not have to
       narrate routine mechanical consequences manually." A minimal vocabulary of toasts derived from what a command
@@ -435,13 +438,14 @@ Feature: Narration
       pay 3 coin". Acceptance: a coin spent, a thing taken, a check rolled and a fact learnt in one walk each produce
       one toast from the receipt alone, the same on every client, no author line naming the mechanic; the rows'
       positions unmoved (OR-9680) | the owner, 23 December (asks/2026-12-23-design-threads.md)
-    Toward: test/small/toasts.test.ts, test/toasts-still-browser.test.ts
-    Status: open (28 Dec) · built (Toasts, Leaf.toasts): one derivation and one wording for every client from the closed
-      result, merged by kind, a journey's legs together; a bracketed line in the terminal and the runner, a line kept in
-      the page's head (in a talk, over the replies) and one over the Spectrum's rows, no row moved by it. Decided (the lead, 28 December): a thing
-      taken has no toast where the telling's own line says it ("You take a bone comb."), since nothing shown is said
-      twice; the line stays. What remains of the Wanted: relationships. One who joins or leaves is toasted, but a
-      person's regard or goodwill risen or fallen is no typed consequence of the closed result, so nothing says it
+    Status: closed (28 Dec, toasts-1228): one derivation and one wording for every client from the closed result (Toasts,
+      Leaf.toasts), merged by kind, a journey's legs together; a bracketed line in the terminal and the runner, a line
+      kept in the page's head (in a talk, over the replies) and one over the Spectrum's rows, no row moved by it
+      (test/toasts-still-browser). Decided (the lead, 28 December): a thing taken has no toast where the telling's own
+      line says it ("You take a bone comb."), since nothing shown is said twice; the line stays. Relationships last
+      (test/small/regard-toasts): a person's standing with the company, or their gratitude, moved in the world is a
+      consequence of the act's (RegardConsequences), of whoever the company could see think it, and one toast says who
+      and which way ("Samwise thinks better of you"). An adventure's own measures of regard are OR-10580
     How: the session's receipt (Receipt, OR-7634) typed by kind, one derivation for every client; OR-5140's lesson kept
       (a notice is not narration): nothing fades in as if it were the story; no Atlas colour on a toast (text is just
       text)

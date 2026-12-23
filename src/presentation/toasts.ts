@@ -1,5 +1,6 @@
 import { ToldBodies } from './told-bodies';
 import { ToldConsequences } from './told-consequences';
+import { ToldRegard } from './told-regard';
 import { Words } from './words';
 import type { Exchange, ExchangeLine, Leaf, Told } from './narrator';
 
@@ -13,11 +14,11 @@ export interface Toast { id: string; kind: ToastKind; text: string; of: Come[] }
 type Unit = { event: Event; of: Come[] };
 // What an act came to, reported apart from the story (DR-320, OR-9681; the owner, 23 December: "separate fictional
 // speech and narration from mechanical reporting"): coin and goods got or paid, things, experience, conditions, who
-// came or went, what was noted and what was rolled, from the command's closed result alone (its typed consequences,
-// its record), one derivation and one wording for every client (Leaf.toasts). An update of the log's (coin,
-// experience: the owner, 29 November) is said here and nowhere in the flow; what a line of the telling drawn carries
-// already (ExchangeLine.consequences) is not said twice. Merged by kind: five things sold are one sum of coin, a
-// journey's legs one act's.
+// came or went, who thinks better or less of the company, what was noted and what was rolled, from the command's
+// closed result alone (its typed consequences, its record), one derivation and one wording for every client
+// (Leaf.toasts). An update of the log's (coin, experience: the owner, 29 November) is said here and nowhere in the
+// flow; what a line of the telling drawn carries already (ExchangeLine.consequences) is not said twice. Merged by kind:
+// five things sold are one sum of coin, a journey's legs one act's.
 export class Toasts {
   static readonly order: readonly ToastKind[] = ['coin', 'goods', 'thing', 'growth', 'body', 'person', 'knowledge',
     'check'];
@@ -30,7 +31,8 @@ export class Toasts {
       of: ToldConsequences.all(e).filter(c => !drawn.has(JSON.stringify(c)) && !Toasts.fought(e, c)) }));
     const of = units.flatMap(u => u.of);
     const out = [...this.held(of), ...this.things(of, drawn), ...this.grown(of, party),
-      ...this.bodies(of, party.length === 1), ...this.people(of), ...this.noted(units), ...this.rolled(units)];
+      ...this.bodies(of, party.length === 1), ...this.people(of), ...this.regard(of),
+      ...this.noted(units), ...this.rolled(units)];
     return out.sort((a, b) => this.order.indexOf(a.kind) - this.order.indexOf(b.kind));
   }
   // As the leaf carries them: none, where there is nothing to say.
@@ -109,6 +111,10 @@ export class Toasts {
   private static people(of: readonly Come[]): Toast[] {
     return of.flatMap((c): Toast[] => c.kind === 'joined' || c.kind === 'parted' ? [{ id: `${c.kind}:${c.who}`,
       kind: 'person', of: [c], text: `${c.name} ${c.kind === 'joined' ? 'joined' : 'left'}` }] : []);
+  }
+  // Whose regard for the company moved, and which way (ToldRegard): those moved alike said together, once each.
+  private static regard(of: readonly Come[]): Toast[] {
+    return ToldRegard.of(of).map(r => ({ id: `regard:${r.way}`, kind: 'person', text: r.text, of: r.of }));
   }
   // What the Book has of it: that it was noted, the note itself the Book's (News); and a spell or art learned.
   private static noted(units: readonly Unit[]): Toast[] {

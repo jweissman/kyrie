@@ -31,6 +31,6 @@ Module weatherdrove "The Weather Drove" {
     Requires able(wd_tallymen) and befell(company_sworn_ash) and not befell(tallymen_served).
     Time 5 minutes.
     On success { Assert befell(tallymen_served). Retract at(wd_tallymen, heaps). Retract at(wd_coffle, heaps). Increase quantity(actor, gold) by 10. }
-    Result "The clerk gives you ten gold and the salt road's tally. The guard drives the coffle east before the water marks move again.".
+    Result "The clerk gives you the salt road's tally. The guard drives the coffle east before the water marks move again.".
   }
 }

@@ -9,7 +9,6 @@ import voicePart from '../../data/voice/part.json';
 import voiceGreet from '../../data/voice/greet.json';
 import voicePet from '../../data/voice/pet.json';
 import voiceTurn from '../../data/voice/turn.json';
-import voiceThank from '../../data/voice/thank.json';
 import voiceCombat from '../../data/voice/combat.json';
 import voiceJourney from '../../data/voice/journey.json';
 import voiceAddress from '../../data/voice/address.json';
@@ -77,11 +76,11 @@ export class SettingInstall {
   private static voice<T>(this: void, id: string): T | undefined {
     return SettingInstall.voices.get(id) as T | undefined;
   }
-  private static readonly tableIds = ['join', 'part', 'greet', 'pet', 'turn', 'thank', 'combat', 'journey',
-    'address', 'farewell', 'feat', 'day', 'answer'] as const;
+  private static readonly tableIds = ['join', 'part', 'greet', 'pet', 'turn', 'combat', 'journey', 'address',
+    'farewell', 'feat', 'day', 'answer'] as const;
   private static readonly voices = new Map<string, unknown>([
     ['join', voiceJoin], ['part', voicePart], ['greet', voiceGreet], ['pet', voicePet], ['turn', voiceTurn],
-    ['thank', voiceThank], ['combat', voiceCombat], ['journey', voiceJourney], ['address', voiceAddress],
+    ['combat', voiceCombat], ['journey', voiceJourney], ['address', voiceAddress],
     ['farewell', voiceFarewell], ['feat', voiceFeat], ['day', voiceDay], ['answer', voiceAnswer],
     ['fight-help', voiceFightHelp], ['instruments', voiceInstruments], ['outmatched', voiceOutmatched],
     ['conditions', voiceConditions],

@@ -17,7 +17,7 @@ export type Voiced = NonNullable<CampaignEvent['voiced']>[number];
 // the moment (Joins, Leaves, Greets, in Kyr) are said instead, the first time.
 export class Telling {
   static readonly priority: Record<string, number> = { turn: 0, feat: 1, join: 1, part: 1, object: 2, pet: 2, greet: 3,
-    address: 3, thank: 4, farewell: 4 };
+    address: 3, farewell: 4 };
   static readonly most = 3;
   static readonly turns = '{Actor} turns to you.';
   static readonly authored: Record<string, string> = { join: 'joining', part: 'parting', greet: 'greeting',
@@ -27,7 +27,7 @@ export class Telling {
       .flatMap(e => e.voiced ?? []);
     const used = Editor.recency(past.map(v => v.id)), pairs = new Set(past.map(v => `${v.kind}:${v.actor ?? ''}`));
     const petted = new Set(past.filter(v => v.kind === 'pet' || v.kind === 'greet').map(v => v.actor ?? ''));
-    // What the world has already said in its own words (a rule's thanks, a creature's warning) is not said again; and
+    // What the world has already said in its own words (a rule's parting, a creature's warning) is not said again; and
     // someone brought home is not told to have left.
     const said = (event.perceptions ?? []).filter(p => p.kind === 'event').map(p => p.text).join(' ');
     const home = new Set<string | undefined>(Delta.facts(EventDelta.of(event), 'cameHome').map(a => a.join(', ')).filter(Boolean));
@@ -43,8 +43,7 @@ export class Telling {
       .filter(h => h.kind !== 'farewell' || action?.schema === 'take_leave')
       // The dead and the senseless say nothing at all.
       .filter(h => !h.actor || !this.silent(campaign, h.actor))
-      .filter(h => !(['thank', 'turn', 'object', 'part'].includes(h.kind) && this.named(campaign, said, h.actor ?? '')))
-      .filter(h => !(h.kind === 'thank' && VoiceContext.species(campaign, h.actor ?? '')))
+      .filter(h => !(['turn', 'object', 'part'].includes(h.kind) && this.named(campaign, said, h.actor ?? '')))
       // What was held from a conversation is told after what this command brought.
       .sort((a, b) => Number(a.command !== event.action) - Number(b.command !== event.action)
         || this.priority[a.kind]! - this.priority[b.kind]!)
@@ -207,9 +206,9 @@ export class Telling {
   // One's own mother or father is "your mother" in what is said of them, not her name: "'What is it?' says Jassin
   // Galanodel" was said of the mother of one come home (play 10). Choices keep the name ("Talk to Maudie").
   // Whether the world's own words name them, by their name or its first word (a scene says "Aled", not "Aled Hale"):
-  // its thanks or its parting is theirs, and the voice's is not said beside it (the oubliette's yard had Aled's "You
-  // know where to find me" and "will not forget" told before the fight that freed his mill, the scene's "Aled cuts
-  // the noose down … and stays by his mill" after it: the owner, 13 December).
+  // its parting is theirs, and the voice's is not said beside it (the oubliette's yard had Aled's "You know where to
+  // find me" told before the fight that freed his mill, the scene's "Aled cuts the noose down … and stays by his mill"
+  // after it: the owner, 13 December).
   private static named(campaign: CampaignView, said: string, id: string): boolean {
     const name = this.called(campaign, id), first = name.split(' ')[0] ?? '';
     return !!name && (said.includes(name) || (/^[A-Z]\w{2,}$/.test(first) && new RegExp(`\\b${first}\\b`).test(said)));
