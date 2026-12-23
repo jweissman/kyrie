@@ -451,7 +451,7 @@ Feature: Architecture and layers
     Status: open (28 Dec)
     When: M22-gamma, Instruments
 
-  @OR-10601 @P3 @direction
+  @OR-10601 @P2 @direction
   Scenario: A thing's state changes what it does
     Wanted: A state of a thing (lit, wet, cracked) bears on its effects and acts by its kind's own declaration. Today
       the state is a fact and each act that heeds it must ask | the lead, 28 December, naming what the
@@ -475,7 +475,7 @@ Feature: Architecture and layers
     Status: open (28 Dec)
     When: M22-gamma, Instruments
 
-  @OR-10604 @P3 @direction
+  @OR-10604 @P2 @direction
   Scenario: Speech has terms and authority
     Wanted: What is said to someone binds by who says it and on what terms, in the language. Today persuasion,
       intimidation and reasoning are each an act's own check | the lead, 28 December, naming what the

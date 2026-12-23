@@ -1836,6 +1836,12 @@ A score's modifier is rounded down, a first-level character has the die and the 
 
 Source: the lead, under asks/2026-12-28-best-judgment.md. Capability: II-world/creatures.feature. Rows: OR-1396, OR-10654, OR-10655, OR-10606, OR-10670, OR-10671, OR-10672.
 
+### DR-368 · Cash the architecture out: denser hex, second expedition, two capabilities, then the planner's building · 2026-12-28 · active
+
+The review's order is taken. The seven gaps stand closed unless the confirming run, still on 4 January, finds one open. What a player meets comes first: adventures in the hex, and a second expedition worth making; then the start, one performance lane at a time and no broad campaign. Two of the expressivity probes' gaps are built next and no third is begun: a thing's state changing what it does, then speech with terms and authority, each proved in a situation a first hour reaches. Then one building drawn by the planner gains a room in play. The player contract is finished only where one of these is made simpler by it; packages, a general query engine and an entity store wait for two consumers or a measured bottleneck. The trade: participant sets, compounds, terrain and the laws of places wait, and so does OR-10376.
+
+Source: asks/2026-12-28-arch-review-payoff.md. Capability: VI-platform/layers.feature. Rows: OR-8125, OR-7850, OR-10601, OR-10604, OR-10641.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
