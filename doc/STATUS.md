@@ -7,7 +7,7 @@ whether delivery is healthy, all three generated from one reading at one revisio
 ruled now, by area, is [DECISIONS.md](DECISIONS.md); what the documentation holds is
 [INVENTORY.md](INVENTORY.md).
 
-**Last reconciled: 7 December 2026.** The news of the work: [NEWS.md](NEWS.md).
+**Last reconciled: 28 December 2026.** The news of the work: [NEWS.md](NEWS.md).
 
 ## The verdict
 
@@ -52,19 +52,19 @@ The exit conditions are told at four levels (implemented, structurally proved, c
 
 ## The mission
 
-**M22-beta is building**, under the owner's commission
-([mission-22/beta/BRIEF.md](architecture/mission-22/beta/BRIEF.md)).
+**M22-beta is building, at its fifth revision** ([mission-22/beta/r5.md](architecture/mission-22/beta/r5.md)), under
+the owner's commission ([mission-22/beta/BRIEF.md](architecture/mission-22/beta/BRIEF.md)).
 
-**One target governs the work now: a five-expedition life on the reference town, made fun** (the owner's focus
+**r5 closes the maturity gaps that hold back expressivity** (the owner, 28 December; DR-360): whatever stops an author
+from saying a thing, or makes them write TypeScript to say it. Its seven gaps are closed, and an author can add a story,
+a generated chain and a new kind of place in Kyr alone. What is left of it is one confirming cold run at the sprint's
+close; r5.md keeps the readings.
+
+**What the work serves has not changed:** a five-expedition life on the reference town, made fun (the owner's focus
 strike, 29 November). The flagship is the reference game: one small town with its tally-board and the Company, the old
-woods beside it, and one deep below. Every change is asked whether it will be met, understood and enjoyed in the
-next two expeditions. The supported first fifteen minutes carry the defect gate: `bun scripts/planning-views.ts`.
-
-**The owner's order of priority** (1 December, after play): boredom and the economy first; then content, depth and
-variation; then aesthetics and playfeel. **The baseline experience comes before every broader ambition** (2 December,
-after play: the grammar of the interface
-(doc/design/direction-2026-12-02-grammar.md (archived: docs-prune-2026-12-28))): the title, the menu's rhythm, the
-zodiac and class selection repaired first, understood in relation to the grammar they serve.
+woods beside it, and one deep below. The supported first fifteen minutes carry the defect gate:
+`bun scripts/planning-views.ts`. The demo's feel (the hex worth walking, danger that costs) follows r5, except where
+play finds a break in trust.
 
 **What is closed and stable infrastructure:**
 - TB-09: one question on the frame, the frame's marks derived, never composed by a client;
