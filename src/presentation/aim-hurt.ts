@@ -1,3 +1,4 @@
+import { CompanyLodging } from './company-lodging';
 import { Promotion, type Candidate } from './promotion';
 import type { Promoted } from './glance-types';
 import type { Continuance } from './aim-continuity';
@@ -21,7 +22,7 @@ export class AimHurt {
     // The host may offer more than one service. Lead the lodging itself through the talk.
     const host = open.find(c => c.leaves?.night);
     const rest = host ? { ...host, for: host.leaves!.night } : into && !into.visited
-      ? open.find(c => ['rest', 'camp'].includes(c.kind) && c.does !== 'rest_unfed')
+      ? open.find(c => CompanyLodging.mends(c))
         ?? open.find(c => c.whys.includes('night'))
       : undefined;
     if (!rest) { return undefined; }
