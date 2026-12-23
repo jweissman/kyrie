@@ -122,7 +122,8 @@ export class TalkQuestion {
     const screen = frame.screen, g = frame.leaf.glance, who = talk.subject.id;
     const counter = screen.trade?.find(c => c.id === who), { wares, rest } = Wares.of(counter, talk.replies);
     const all = Attending.all(TalkFocus.simple(rest)), asked = this.ids(all, conversation?.asked ?? []);
-    const heard = conversation?.heard && this.ids(all, conversation.heard);
+    // In the order they stood on the page before (TalkFocus.stood).
+    const heard = conversation?.heard?.flatMap(put => this.ids(all, [put]));
     const led = g?.acts.find(a => a.subject === who)?.for;
     // What the place led with about them as they were turned to, or as it leads now.
     const marked = conversation?.turned.length ? conversation.turned

@@ -1,0 +1,48 @@
+import { describe, expect, it } from 'bun:test';
+import { Tiny } from '../support/tiny';
+import { Undertakings } from '../../src/presentation/undertakings';
+
+// An aim met is said to be met, and the aim that what it found opened is followed on into, its way gold (OR-10865). At
+// the old air shaft the sister's cloak-pin was taken up, "She went down for the heart of the vein" was read on it, and
+// the aim was gone with nothing said: another aim had arisen in the same press, so that neither was followed, and there
+// was no gold for ten presses (impatient-presser-v3-4, P113).
+const shaft = `
+  Place lane "the lane" is room at 0, 1 outdoors.
+  Place top "the head of the shaft" is room at 0, 0 outdoors.
+  Place foot "the workings" is room at 1, 0 underground.
+  Passage path "the path" is path between lane and top.
+  Passage rungs "the rungs" is path between top and foot.
+  Entity story: fact "What she went down for".
+  Item pin "your sister's cloak-pin" is cloak_pin at top.
+  Rule pin_story when carries(party, pin) and not knows(party, story) says "She went down for the heart of the vein." teaches story { }
+  Relation raised(group).
+  Objective gone when not carries(party, pin) toward top "Search {top} for any sign of her.".
+  Objective bring when knows(party, story) and not raised(party) toward foot "Bring the heart of the vein up out of {foot}.".
+  Objective tell when carries(party, pin) toward lane "Take the pin down to {lane}.".
+  Milestone m_pin "found your sister's cloak-pin" worth 100 when carries(party, pin).
+  Company party "You" of 1 at top.
+  Goal raised(party).`;
+const taken = async (kyr = shaft, follow = true) => {
+  const t = await Tiny.start(kyr, { horizon: ['belongings'] });
+  if (follow) { t.follow('gone'); }
+  return t.perform('take_item(t__pin,t__member_party_1)');
+};
+const told = (t: Tiny) => (t.leaf.exchange?.lines ?? []).map(l => l.text).filter(l => /aim/i.test(l));
+
+describe('an aim met', () => {
+  it('is said to be met, with the aim it opened, which is followed, its way gold', async () => {
+    const t = await taken();
+    expect(Undertakings.followed(t.campaign)?.id).toBe('t__bring');
+    expect(told(t)).toEqual(['Your aim is met. Your aim now: Bring the heart of the vein up out of the workings.']);
+    expect(t.gold.map(a => a.command)).toEqual(['go(t__rungs,t__foot)']);
+  });
+  it('is said to be met alone where it opened none, and no other is followed for the player', async () => {
+    const t = await taken(shaft.replace(/ {2}Rule pin_story.*\n/, '').replace('knows(party, story) and not raised', 'carries(party, pin) and not raised'));
+    expect(Undertakings.followed(t.campaign)).toBeUndefined();
+    expect(told(t)).toEqual(['Your aim is met.']);
+  });
+  it('is not said where none was followed, nor of one that ends with nothing seen through', async () => {
+    expect(told(await taken(shaft, false))).toEqual([]);
+    expect(told(await taken(shaft.replace(/ {2}Milestone.*\n/, ''))).filter(l => l.startsWith('Your aim is met'))).toEqual([]);
+  });
+});

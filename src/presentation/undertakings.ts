@@ -250,6 +250,12 @@ export class Undertakings {
     const a = id.split('_'), b = of.split('_');
     return a.length === b.length && a.length > 2 && a.slice(0, -1).join('_') === b.slice(0, -1).join('_');
   }
+  // The one of these aims that is known of by what another's own story taught (…teaches story: the sister's pin says
+  // what she went down for, and bringing that up is the country's aim, held from then).
+  static opened(campaign: CampaignView, by: string, arisen: readonly Objective[]): Objective | undefined {
+    const story = this.story(by), of = Processes.taught(campaign, arisen, id => this.story(id) === story);
+    return of.length === 1 ? of[0] : undefined;
+  }
   // How long until a day an aim waits for, in days.
   static until(campaign: CampaignView, watch: number): string {
     const days = FictionalTime.day(watch) - FictionalTime.day(campaign.elapsed);

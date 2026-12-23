@@ -5,6 +5,7 @@ import { AimLeads } from './aim-leads';
 import { AimPlaced } from './aim-placed';
 import { CompanyRecall } from './company-recall';
 import { Undertakings } from './undertakings';
+import { KnownWays } from './known-ways';
 import { Knowing } from './knowing';
 import { Promotion, type Candidate } from './promotion';
 import type { Promoted } from './glance-types';
@@ -100,8 +101,10 @@ export class AimWaits {
     const step = at.cands.find(c => !c.barred && !c.held && wait.acts.has(c.does ?? ''));
     if (!step) { return undefined; }
     const rest = at.acts.filter(a => a.choice !== step.choice && !a.continues && !Promotion.continuing.includes(a.why));
+    // The way on shut by the hour, that said beside the wait, and by what (OR-10860).
+    const said = KnownWays.shut(campaign, Knowing.here(campaign)!, Processes.of(campaign, def!).about);
     return { acts: Promotion.continued([Promotion.gild(step), ...rest].slice(0, Promotion.all)),
-      continuance: { kind: 'gilded', witness: step.choice } };
+      continuance: { kind: 'gilded', witness: step.choice, ...said ? { said, need: true as const } : {} } };
   }
   // Weary, a bed to be had (OR-7537; the review of 9 December: a blocking bodily need outranks an aim whose acts are
   // still possible but unwise now): where the aim's step is a way on (a way gone by, a journey set out on: the debt's

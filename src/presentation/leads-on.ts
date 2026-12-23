@@ -8,6 +8,11 @@ import { SiteOutsides } from './site-outsides';
 import { Guarded } from './guarded';
 import { VisitedPlaces } from './visited-places';
 import { CompanySenses } from './company-senses';
+import type { CompanyRecall } from './company-recall';
+import { Engaged } from './engaged';
+import type { Glance } from './glance-types';
+import { Itineraries } from './itinerary';
+import { KnownWays } from './known-ways';
 
 // A visited way that leads on to the unseen (OR-1502): where every way about the place goes somewhere been, the one row
 // toward the nearest place of the hex the company knows of and has not been to, by the ways it knows and can take
@@ -78,5 +83,31 @@ export class LeadsOn {
     const here = screen.place.id, site = [...at.inward].some(id => id[0] === '~')
       ? SiteOutsides.siteOf(EntityIndex.of(campaign.module.entities).byId, here) : undefined;
     return site ? AimLeading.restWay(campaign, here, site) ?? [] : at.ways(campaign, here);
+  }
+  // The ways of a place in a site: the way the company came (CompanyRecall.back), and each open way on that it has not
+  // taken (OR-10864). The first page's rows were chosen by weight, and a way nothing asked for was on no row until the
+  // compass was pressed: two cold players of 28 December stood at the head of a winze, and at a wall just broken
+  // through, with the way down on neither page. The question gives each its place (OnwardRows).
+  static onward(campaign: CampaignView, screen: Screen, recall: CompanyRecall): Pick<Glance, 'back' | 'onward'> {
+    const enclosed = Itineraries.enclosed(campaign, screen.place.id);
+    const on = this.untaken(campaign, screen, recall, enclosed);
+    const back = enclosed ? recall.back(screen, id => Itineraries.enclosed(campaign, id)) : {};
+    return { ...back, ...on.length ? { onward: on } : {} };
+  }
+  // Never while the company is at a hand of cards or a riddle, whose moves the page is for (Engaged), nor in the dark,
+  // whose first need is a light.
+  private static untaken(campaign: CampaignView, screen: Screen, recall: CompanyRecall, enclosed: boolean): string[] {
+    const here = screen.place.id, byId = EntityIndex.of(campaign.module.entities).byId;
+    if (screen.dark || (Engaged.holds(screen) && !screen.warned)) { return []; }
+    const inside = enclosed && !Itineraries.house(campaign, here), mine = SiteOutsides.siteOf(byId, here);
+    return screen.exits.filter(e => !e.blocked && e.acts.length > 0 && (e.visited
+      ? SiteOutsides.siteOf(byId, e.destination.id) !== mine && this.beyond(campaign, screen, recall, e.destination.id)
+      : inside || !!SiteOutsides.siteOf(byId, e.destination.id))).map(e => e.id);
+  }
+  // A way into another site is one not taken while somewhere in it is known of and not yet been to.
+  private static beyond(campaign: CampaignView, screen: Screen, recall: CompanyRecall, to: string): boolean {
+    const byId = EntityIndex.of(campaign.module.entities).byId, site = SiteOutsides.siteOf(byId, to);
+    return !!site && !!KnownWays.first(campaign, screen.place.id,
+      id => SiteOutsides.siteOf(byId, id) === site && !recall.been(id), { first: new Set([to]) });
   }
 }

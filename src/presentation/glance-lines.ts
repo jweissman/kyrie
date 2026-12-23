@@ -106,7 +106,7 @@ export class GlanceLines {
     const recall = CompanyRecall.of(campaign);
     return screen.observed.filter(o => changed.has(this.def(defs, o.id)?.about ?? '')
       && !along.has(this.def(defs, o.id)?.about ?? '') && !read.has(this.def(defs, o.id)?.about ?? '')
-      && !recall.cameTo(o.text)).map(o => FictionalTime.prose(o.text));
+      && !recall.cameTo(screen.place.id, o.text)).map(o => FictionalTime.prose(o.text));
   }
   // The place's lead line: in the dark, the dark, unless something here is heard or felt, which is told alone (the
   // undercroft's first frame had said "It is pitch dark. Without a light…" over the one sentence heard there, three

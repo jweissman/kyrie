@@ -1,4 +1,4 @@
-import type { Objective } from 'kyr-lang';
+import { type Objective, ModuleWriter } from 'kyr-lang';
 import { ContestedOpening } from './contested-opening';
 import { InstalledBy } from '../installed-by';
 import { Process } from './process';
@@ -25,6 +25,16 @@ export class Processes {
       const own = ContestedOpening.installed(campaign)?.id;
       return (campaign.module.objectives ?? []).filter(o => (!own || InstalledBy.of(o) === own)
         && campaign.world.test(o.when));
+    });
+  }
+  // Those of these aims held for knowing a fact that one of so many rules teaches (OR-10865: the sister's pin tells
+  // that she went down for the heart of the vein, and the country's aim is to bring it up).
+  static taught(campaign: ProcessSource, aims: readonly Objective[], by: (rule: string) => boolean): Objective[] {
+    const facts = new Set((campaign.module.rules ?? []).flatMap(r => r.teaches && by(r.id) ? [r.teaches] : []));
+    return aims.filter(o => {
+      let known = false;
+      ModuleWriter.conditionCalls(o.when, c => { known ||= c.name === 'knows' && facts.has(c.args[1]!); return c; });
+      return known;
     });
   }
   static situations(campaign: ProcessSource): ProcessView[] {

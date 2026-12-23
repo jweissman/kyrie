@@ -84,15 +84,28 @@ export class AimLeading {
     const within = this.within(campaign, stand, def);
     // The aim's place shut to the company, and what would open it to be had: that first (AimMeans.unshut, OR-172).
     const unshut = AimMeans.unshut(campaign, stand, def, named);
-    if (!this.among(campaign, stand, this.addressed(campaign, def, named)) && !this.entered(campaign, stand, named)) {
+    const among = this.among(campaign, stand, this.addressed(campaign, def, named));
+    if (!among && !this.entered(campaign, stand, named)) {
       return unshut ?? within ?? AimMeans.lead(campaign, def, named) ?? { aim, source: 'toward', next: [...named] };
     }
-    return unshut ?? within ?? this.level(campaign, stand, named, aim) ?? this.ahead(campaign, stand, named, aim)
+    return unshut ?? within ?? (among ? undefined : this.passed(campaign, stand, def, named))
+      ?? this.level(campaign, stand, named, aim) ?? this.ahead(campaign, stand, named, aim)
       ?? this.unreached(campaign, stand, def)
       // No room is explored for what only a day will bring (AimWaits.dated).
       ?? (AimWaits.dated(campaign, def) ? undefined : this.deeper(campaign, stand, named, aim))
       ?? AimMeans.lead(campaign, def, named)
       ?? { aim, source: 'here', next: [stand.here] };
+  }
+  // Gone into a site from the place the aim names, with what it waits on lying hidden at that place still: there, by
+  // the known way, never the site's rooms (OR-10863: down in the old workings for the sister lost at the air shaft
+  // above, unsearched, the lead had said deeper in every room while the gold led back up, and where the two parted, a
+  // rune across the way back, the gold went on down).
+  private static passed(campaign: CampaignView, stand: Stand, def: Objective, named: ReadonlySet<string>):
+    AimLead | undefined {
+    const at = new Set(Undertakings.waits(campaign).searched.filter(id => named.has(id) && id !== stand.here));
+    const to = at.size ? KnownWays.way(campaign, stand.here, id => at.has(id), { able: true })?.legs.at(-1)?.to
+      : undefined;
+    return to ? { aim: def.id, source: 'toward', next: [to] } : undefined;
   }
   // Where what it waits on is that the company has been somewhere its words name only by where it lies (the prince's
   // deed "below {home}", the stair under the fallen stones): that place, never here (OR-10378); one in the site it
