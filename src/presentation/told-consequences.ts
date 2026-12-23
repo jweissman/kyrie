@@ -1,6 +1,6 @@
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
 import { ActConsequences, type ActConsequence, type Held, type Thing } from '../campaign/act-consequences';
-import { ToldWitness } from '../campaign/told-witness'; import { EventDelta } from '../campaign/event-delta';
+import { ToldWitness } from '../campaign/told-witness';
 import { JourneyLeg } from '../campaign/journey-leg'; import { Delta } from 'kyr-lang';
 import type { ExchangeLine } from './narrator';
 import { LastingTold } from './lasting-told';
@@ -68,7 +68,7 @@ export class ToldConsequences {
       ...all.filter(c => c.gained)
       .map(c => ({ text: LastingTold.come(c.condition, one), kind, consequences: [c] })),
       ...gone.length ? [{ text: LastingTold.gone(gone.map(c => c.condition), one), kind, consequences: gone }] : [],
-      ...Delta.has(EventDelta.of(event), '+', 'earned', [who, 'the_map']) ? [{ text: LastingTold.mapped, kind }] : []];
+      ...Delta.has(campaign.changed(event), '+', 'earned', [who, 'the_map']) ? [{ text: LastingTold.mapped, kind }] : []];
   }
   // All a command came to: its last part's and those of the parts before it, told with it (CampaignEvent.prelude).
   static all(event: Pick<CampaignEvent, 'consequences' | 'prelude'>): ActConsequence[] {

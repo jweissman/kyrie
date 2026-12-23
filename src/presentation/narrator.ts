@@ -1,4 +1,3 @@
-import { EventDelta } from '../campaign/event-delta';
 import { ContestedOpening } from '../campaign/contested-opening';
 import { Delta } from 'kyr-lang';
 import { Undertakings } from './undertakings';
@@ -7,7 +6,7 @@ import { FightSeen } from './fight-seen';
 import { Costs } from '../costs'; import { RuleWords } from '../narrative/rule-words';
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
 import { SecondPerson } from './second-person';
-import type { Observation, Shelter } from 'kyr-lang';
+import type { Observation, Shelter, WorldDelta } from 'kyr-lang';
 import { PlaceShelter } from '../campaign/place-shelter';
 import type { Screen, TargetRow } from './screen-types';
 import { ActionFeedbackView, type ActionFeedback, type Tally } from './action-feedback';
@@ -186,7 +185,8 @@ export class Narrator {
   // journey's leg passed, told by what came of it alone (see passed).
   private static came(campaign: CampaignView, screen: Pick<Screen, 'place' | 'observed'>, told?: Told, opening?: Opening) {
     const defs = this.defs(campaign), shelter = PlaceShelter.of(campaign, screen.place.id);
-    const seenBefore = this.seenBefore(campaign), turned = this.skyTurned(told?.event);
+    const delta = told && campaign.changed(told.event);
+    const seenBefore = this.seenBefore(campaign), turned = this.skyTurned(delta);
     const known = [...seenBefore].some(id => Narrator.def(defs, id)?.place === screen.place.id);
     // The sky is told when the company comes out under it (from indoors, or at the start), or when it turns; walking on
     // from one place to the next under the same sky, it is not told again.
@@ -196,7 +196,7 @@ export class Narrator {
     // A thing come to as a rule there changes it is told after the rule's words, as what came of them, not with the
     // place or with what is here before them: the Lull's chair was told ravelled before the Watching that ravelled it
     // (its friction 11, LUL-08).
-    const altered = told?.moved ? screen.observed.filter(o => this.altered(this.def(defs, o.id), told.event)) : [];
+    const altered = told?.moved ? screen.observed.filter(o => this.altered(this.def(defs, o.id), delta)) : [];
     const kept = this.unsaid(screen.observed.filter(o => this.tells(this.def(defs, o.id), { shelter, known,
       arrived: under, turned, here: screen.place.id, seen: seenBefore.has(o.id) })
       && !(seenBefore.has(o.id) && ShutWays.once(o.id, this.def(defs, o.id))) && !altered.includes(o)), opening);
@@ -219,9 +219,9 @@ export class Narrator {
     return (this.came(campaign, screen, told).exchange?.lines ?? []).map(l => Typography.curl(l.text));
   }
   // Whether what is seen is a thing's state that the command itself set.
-  private static altered(def: Observation | undefined, event: CampaignEvent): boolean {
+  private static altered(def: Observation | undefined, delta?: WorldDelta): boolean {
     const when = def?.when;
-    return when?.kind === 'call' && when.name === 'state' && Delta.has(EventDelta.of(event), '+', 'state', when.args);
+    return when?.kind === 'call' && when.name === 'state' && !!delta && Delta.has(delta, '+', 'state', when.args);
   }
   // What an opening told, in the words the place would say it in, and whether it met someone on the road.
   private static apart(screen: Pick<Screen, 'observed'>, opening: Opening): { texts: Set<string>; met: boolean } {
@@ -332,12 +332,12 @@ export class Narrator {
   }
   // Whether the company has just come out from under a roof (or the ground): where it was before the command.
   private static cameOut(campaign: CampaignView, event: CampaignEvent): boolean {
-    const player = campaign.playerActor, left = Delta.facts(EventDelta.of(event), 'at', '-')
+    const player = campaign.playerActor, left = Delta.facts(campaign.changed(event), 'at', '-')
       .find(a => a.length >= 2 && a[0] === player)?.slice(1).join(', ');
     return !left || PlaceShelter.of(campaign, left) !== 'outdoors';
   }
-  private static skyTurned(event?: CampaignEvent): boolean {
-    return !!event && Delta.named(EventDelta.of(event), 'state').some(s => s.args.length >= 2
+  private static skyTurned(delta?: WorldDelta): boolean {
+    return !!delta && Delta.named(delta, 'state').some(s => s.args.length >= 2
       && s.args[0]!.endsWith('sky'));
   }
   // Who and what is here: as they can be seen now, or simply who they are.

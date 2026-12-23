@@ -1,4 +1,4 @@
-import type { CampaignView } from '../campaign-view'; import { Offers } from './offer'; import { CompanyLight } from './company-light'; import { EventDelta } from '../campaign/event-delta';
+import type { CampaignView } from '../campaign-view'; import { Offers } from './offer'; import { CompanyLight } from './company-light'; 
 import { Threshold } from './threshold'; import { HeldActs, type Host } from './held-acts';
 import { LedWords } from './led-words'; import { HeldLead } from './held-lead';
 export type { Host };
@@ -49,7 +49,7 @@ export class Glance {
     const arrival: Arrival = !told ? 'opening' : !told.moved ? 'stay'
       : recall.been(here) || telling.known ? 'return' : 'first';
     const lines = GlanceLines.of(campaign, screen, { ...telling, arrival, recall,
-      ...told ? { delta: EventDelta.of(told.event) } : {} }),
+      ...told ? { delta: campaign.changed(told.event) } : {} }),
       scene = Attending.place(SceneModel.build(screen)), sensed = Perception.sensed(campaign, screen);
     const reading = this.reading(campaign, screen, { recall, life: lines.lived, pointed: lines.pointed, sensed, told });
     const s = GlanceSituation.of(screen, scene, reading.needs, AimCare.dying(campaign, screen));

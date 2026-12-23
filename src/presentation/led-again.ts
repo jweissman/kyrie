@@ -1,7 +1,6 @@
-import { EventDelta } from '../campaign/event-delta';
 import { CreatureDelta } from '../campaign/creature-delta';
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
-import { Delta, type Changed } from 'kyr-lang';
+import { Delta, type Changed, type WorldDelta } from 'kyr-lang';
 import type { Candidate } from './promotion';
 import type { Promoted, Why } from './glance-types';
 import { CompanyRecall } from './company-recall';
@@ -86,7 +85,7 @@ export class LedAgain {
     const company = this.company(campaign, actor), leads = this.leads.get(log);
     for (; r.read < log.length; r.read++) {
       const event = log[r.read]!;
-      this.take(r, event, { company, step: this.step(campaign, event),
+      this.take(r, event, { company, delta: campaign.changed(event), step: this.step(campaign, event),
         whom: CompanyRecall.whom(campaign, event), led: leads?.get(r.read),
         aim: this.aims.get(log)?.get(r.read) ?? '' });
     }
@@ -145,10 +144,10 @@ export class LedAgain {
       .filter(f => f.args[1] === actor).map(f => f.args[0]!))]);
   }
   private static take(r: Read, event: CampaignEvent,
-    at: { company: Set<string>; step: boolean; whom?: string; led?: Map<string, Set<Why>>; aim: string }) {
+    at: { company: Set<string>; delta: WorldDelta; step: boolean; whom?: string;
+      led?: Map<string, Set<Why>>; aim: string }) {
     this.onward(r, at.step && !at.led);
-    const here = r.at.get(r.actor);
-    const delta = EventDelta.of(event);
+    const here = r.at.get(r.actor), { delta } = at;
     VisitedPlaces.moves(delta, r.at);
     // A step, or time let pass (a wait, a rest): only what it brought the company is its story, not the world going
     // about its hours meanwhile (a walker waited after each journey, and the town's comings and goings had hidden a

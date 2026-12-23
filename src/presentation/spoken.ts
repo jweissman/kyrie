@@ -1,6 +1,5 @@
 import { FictionalTime } from '../time';
 import type { Names } from './known-names';
-import { EventDelta } from '../campaign/event-delta';
 import { LineMoments, type Typed } from './line-moments';
 import { Sentences } from './sentences';
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
@@ -90,7 +89,7 @@ export class Spoken {
     const action = campaign.operator(event.action), informant = action?.schema === 'ask' ? action.bindings?.informant : '';
     if (!informant || event.result !== 'success') { return []; }
     const speaker = (names.get(informant) ?? informant).split(', ')[0]!;
-    return Delta.facts(EventDelta.of(event), 'knows').map(a => a.length === 2 ? a[1] : undefined)
+    return Delta.facts(campaign.changed(event), 'knows').map(a => a.length === 2 ? a[1] : undefined)
       .map(fact => fact && campaign.module.entities.find(e => e.id === fact)?.name)
       .filter((text): text is string => !!text)
       .map(text => this.speech(ObservationText.render(text, campaign.world), speaker));

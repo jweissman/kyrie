@@ -8,6 +8,9 @@ import type { CampaignEvent } from './campaign-types';
 // back) has text with no delta beside it, read back once (WorldChange.delta), at that boundary, and held thereafter.
 // The delta is held on the text itself, by a key no copy, save or JSON carries (as a journey's leg is marked:
 // JourneyLeg), so that no memo outside the caches' registry holds it (test/small/memo-census).
+// What of an entry says what it changed: a command's, or one of its people's decisions (which bring nobody in).
+export interface Changing { readonly changes?: readonly string[]; readonly installed?: readonly string[];
+  readonly introduced?: readonly Entity[] }
 type Held = readonly string[] & { [EventDelta.key]?: WorldDelta };
 export class EventDelta {
   static readonly key: unique symbol = Symbol('kyrie.event-delta');
@@ -21,8 +24,7 @@ export class EventDelta {
     return lines;
   }
   // Who and what was introduced is no line of the text, but kept beside it as it is (CampaignEvent.introduced).
-  static of(event: { readonly changes?: readonly string[]; readonly installed?: readonly string[];
-    readonly introduced?: readonly Entity[] }): WorldDelta {
+  static of(event: Changing): WorldDelta {
     const facts = this.facts(event.changes, event.introduced), { installed } = event;
     return installed?.length ? { ...facts, installed } : facts;
   }

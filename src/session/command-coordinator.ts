@@ -4,7 +4,6 @@ import type { Campaign, CampaignEvent } from '../campaign/campaign';
 import type { Battle } from '../battle';
 import type { Command } from '../model';
 import { Costs } from '../costs';
-import { EventDelta } from '../campaign/event-delta';
 import type { WorldDelta } from 'kyr-lang';
 import { PlayerView } from '../presentation/player-view';
 import { PlayerFrame } from '../presentation/player-frame';
@@ -82,7 +81,7 @@ export class CommandCoordinator {
   }
   static done(campaign: Campaign, result: CampaignEvent, made: Made = {}): Commanded {
     const { receipt, step, before, still } = made, once = new CommandProjection(campaign, result, before, still);
-    return { result, delta: EventDelta.of(result), receipt, ...step ? { step } : {}, projection: once.of.bind(once),
+    return { result, delta: campaign.changed(result), receipt, ...step ? { step } : {}, projection: once.of.bind(once),
       telling: once.told.bind(once), seal: once.seal.bind(once) };
   }
   // Open from resolved to committed: no save, no frame meanwhile. The caller holds the command open (OpenCommand), for

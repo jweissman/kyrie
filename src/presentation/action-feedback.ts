@@ -1,5 +1,5 @@
 import { FeedbackResources } from './feedback-resources';
-import { EventDelta } from '../campaign/event-delta'; import { FightEnd } from '../fight-end';
+import { FightEnd } from '../fight-end';
 import { LineMoments, type SightPart } from './line-moments'; import { FeedbackSights } from './feedback-sights';
 import { CharacterFacts } from '../rules/character-facts';
 import { Narration, type Tidied } from './narration';
@@ -209,7 +209,7 @@ export class ActionFeedbackView {
   }
   private static taught(campaign: CampaignView, event: CampaignEvent): Taught[] {
     // Whatever the command taught, a mark with no words included (the brother kneeling by the cart, seen once).
-    const learned = new Set(Delta.facts(EventDelta.of(event), 'knows').flatMap(a => a.length === 2 ? [a[1]!] : []));
+    const learned = new Set(Delta.facts(campaign.changed(event), 'knows').flatMap(a => a.length === 2 ? [a[1]!] : []));
     return (event.perceptions ?? []).filter(p => p.kind === 'observation').flatMap(p => {
       const o = this.observation(campaign, p.id);
       if (!o?.teaches || !learned.has(o.teaches)) { return []; }

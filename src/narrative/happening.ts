@@ -1,6 +1,4 @@
 import { Delta, type Operator, type WorldDelta } from 'kyr-lang';
-import { EventDelta } from '../campaign/event-delta';
-import type { CampaignEvent } from '../campaign/campaign-types';
 
 // Something that happened in the world, as the simulation knows it, before anyone has said a word about it: who
 // joined, who turned on the company, what a dog did when it was patted. Read from what a command changed; told by the
@@ -43,9 +41,10 @@ export class Happenings {
     if (effect?.name === 'invoke' && effect.args[2] === actor) { return 'spell'; }
     return undefined;
   }
-  static read(event: Pick<CampaignEvent, 'action' | 'changes'>, company: string, petted: Set<string>, action?: Act): Happening[] {
+  static read(event: { action: string; delta: WorldDelta }, company: string, petted: Set<string>,
+    action?: Act): Happening[] {
     const out: Happening[] = [];
-    const delta = EventDelta.of(event);
+    const { delta } = event;
     for (const c of delta.changes) {
       if (c.value !== undefined) { continue; }
       const { sign, name: relation } = c, args = c.args.length ? c.args : [''];

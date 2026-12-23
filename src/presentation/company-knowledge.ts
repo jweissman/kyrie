@@ -1,5 +1,4 @@
 import type { Names } from './known-names';
-import { EventDelta } from '../campaign/event-delta';
 import { KeptParts } from './kept-parts';
 import { type Observation, EntityIndex, ModuleWriter, ObservationText, type World, QueryIndex, Delta } from 'kyr-lang';
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
@@ -96,7 +95,7 @@ export class CompanyKnowledge {
     }
     for (; kept.read < log.length; kept.read++) {
       const e = log[kept.read]!;
-      for (const [who, fact, ...more] of Delta.facts(EventDelta.of(e), 'knows')) {
+      for (const [who, fact, ...more] of Delta.facts(campaign.changed(e), 'knows')) {
         if (who === actor && fact && !more.length && !kept.learned.has(fact)) {
           kept.learned.set(fact, { at: e.elapsed, action: e.action });
         }

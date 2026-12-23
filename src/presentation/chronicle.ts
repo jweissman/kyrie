@@ -1,5 +1,4 @@
 import type { Names } from './known-names';
-import { EventDelta } from '../campaign/event-delta';
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
 import { type Change, ModuleWriter, ObservationText } from 'kyr-lang';
 import { CombatPresenter } from './combat-presenter';
@@ -31,11 +30,11 @@ export class Chronicle {
     const perceived = new Set<string>();
     for (const event of campaign.history) {
       entries.push(this.playerEntry(campaign, event, previous, { labels, names }));
-      VisitedPlaces.moves(EventDelta.of(event), at, actor);
+      VisitedPlaces.moves(campaign.changed(event), at, actor);
       const here = at.get(actor);
       for (const decision of event.npc ?? []) {
         const before = at.get(decision.actor);
-        VisitedPlaces.moves(EventDelta.of(decision), at);
+        VisitedPlaces.moves(campaign.changed(decision), at);
         // What the company saw as it happened, as the runtime decided then; a game kept before that, by where the
         // company was. An undertaking obstructed is told by what came of it, if its author said, and not as done.
         const seen = decision.seen ?? (!!here && (before === here || at.get(decision.actor) === here));
@@ -49,7 +48,7 @@ export class Chronicle {
         entries.push({ at: decision.elapsed ?? event.elapsed, kind: 'npc',
           text: ObservationText.render(told, campaign.world), detail: [] });
       }
-      VisitedPlaces.moves(EventDelta.of(event), at);
+      VisitedPlaces.moves(campaign.changed(event), at);
       for (const m of deadlines.filter(m => m.deadline! > previous && m.deadline! <= event.elapsed)) {
         entries.push({ at: m.deadline!, kind: 'world', detail: [],
           text: `Deadline reached: ${m.pressures.map(id => labels.get(id) ?? id).join(', ')} (${m.name})` });

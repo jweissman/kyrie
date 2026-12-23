@@ -1,6 +1,5 @@
-import { EventDelta } from '../campaign/event-delta';
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
-import { type Changed } from 'kyr-lang';
+import { type Changed, type WorldDelta } from 'kyr-lang';
 import type { Candidate } from './promotion';
 import type { Screen } from './screen-types';
 import { LedAgain } from './led-again';
@@ -78,14 +77,13 @@ export class Spent {
       }
       this.logs.set(log, r);
     }
-    for (; r.read < log.length; r.read++) { this.take(r, log[r.read]!); }
+    for (; r.read < log.length; r.read++) { this.take(r, log[r.read]!, campaign.changed(log[r.read]!)); }
     r.last = log[r.read - 1];
     return r;
   }
   // One command: the places its changes touched marked, and the act kept where it was done, after its own changes.
-  private static take(r: Read, event: CampaignEvent) {
+  private static take(r: Read, event: CampaignEvent, delta: WorldDelta) {
     const here = r.at.get(r.actor);
-    const delta = EventDelta.of(event);
     VisitedPlaces.moves(delta, r.at);
     const touched = new Set(delta.changes.flatMap(c => this.touched(c, here)));
     for (const p of touched) { r.marks.set(p, (r.marks.get(p) ?? 0) + 1); }

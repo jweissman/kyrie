@@ -55,7 +55,7 @@ describe('a place told of', () => {
   });
   it('reads a direction once on leaving, even if named late, and forgets a discarded visit', async () => {
     const { campaign: c } = await start(), history: CampaignEvent[] = [];
-    const view = { history, module: c.module, world: c.world } as Campaign;
+    const view = { history, module: c.module, world: c.world, changed: c.changed.bind(c) } as unknown as Campaign;
     const leads = () => [...VisitedPlaces.account(view, 'party').told];
     let reads = 0;
     const turn = (changes: string[]): CampaignEvent => ({ action: 'wait', changes, combat: [], elapsed: 1,
