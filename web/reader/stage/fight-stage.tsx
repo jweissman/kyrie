@@ -21,11 +21,6 @@ import { Glyphs } from '../creation/glyphs';
 // a web page's fold: play 7). A word said in the middle of it never hides what happened. Once it has ended, the page stays: the last blows, how it ended and what
 // it was worth, and how each side stands, until the player goes on.
 export class FightStage {
-  // Decided: every foe standing is at half its strength or less, and every one of the company above half.
-  static decided(c: { foes: { hp: number; maxHp: number }[]; allies: { hp: number; maxHp: number }[] }): boolean {
-    const standing = c.foes.filter(f => f.hp > 0);
-    return standing.length > 0 && standing.every(f => f.hp <= f.maxHp / 2) && c.allies.every(f => f.hp > f.maxHp / 2);
-  }
   // The acts and the sides each say when more of them lies below (see Scrolled).
   static View({ app }: { app: ReaderApp }) {
     const [log, show] = useState(false), moves = useRef(null), sides = useRef(null),

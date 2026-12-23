@@ -1,0 +1,35 @@
+import type { Choice, Section } from './choice-list';
+import type { CombatScreen } from './screen-types';
+
+export class FightPace {
+  // The fight's pace, as acts like any other (CN-04, CN-06: they had been the page's own buttons): the one whose turn
+  // it is left to fight it by the company's own tactics, and the fight fought on, each turn so, until something changes
+  // (on). Their commands are the fight's own (fight:auto, fight:through).
+  static of(c: CombatScreen): Section[] {
+    const choices: Choice[] = [{ id: 'fight:auto', label: `Let ${c.actorName} fight this turn`, tone: 'ability',
+      command: 'fight:auto', note: 'by your own tactics' },
+    ...this.on(c, this.opened(c))];
+    return [{ id: 'pace', title: 'The fight\'s pace', tone: 'ability', glyph: '⚔', choices }];
+  }
+  // The fight fought on, offered once the company has made its opening choice (opened): OR-10893, the owner's B03 of 21
+  // December ("after a meaningful opening decision, commit to letting a fight play out"), and both blind runs of 28
+  // December (sixteen turns a press each at Morrow, twelve at a bear). It had been offered only of a fight as good as
+  // won (REV-16), since pressed on from the first round it took a cleric of ten hit points to her death (CL-59); it
+  // stops now before any blow that could bring one of the company down, and at whatever else is new (PressOn, OR-830).
+  // As good as won, it is said so. One rule for the page and the runner.
+  static on(c: Record<'foes' | 'allies', readonly { hp: number; maxHp: number }[]>, opened: boolean): Choice[] {
+    const won = this.decided(c);
+    return won || opened ? [{ id: 'fight:through', label: won ? 'Press on to the end' : 'Fight on', tone: 'ability',
+      command: 'fight:through', note: won ? 'as good as won' : 'until something changes' }] : [];
+  }
+  // Whether one of the company has acted in the fight.
+  private static opened(c: CombatScreen): boolean {
+    const ours = new Set(c.allies.map(a => a.id));
+    return (c.exchanges ?? []).some(e => !!e.actor && ours.has(e.actor));
+  }
+  // As good as won: every foe standing at half or less, every one of the company at more than half.
+  static decided(c: Record<'foes' | 'allies', readonly { hp: number; maxHp: number }[]>): boolean {
+    const standing = c.foes.filter(f => f.hp > 0);
+    return standing.length > 0 && standing.every(f => f.hp <= f.maxHp / 2) && c.allies.every(f => f.hp > f.maxHp / 2);
+  }
+}

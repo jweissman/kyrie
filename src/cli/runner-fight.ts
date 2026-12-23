@@ -8,7 +8,7 @@ import { ItemCatalog } from '../item-catalog';
 import { ItemNames } from 'kyr-lang';
 import { CombatChoices } from '../ui/combat-choices';
 import { CombatTelling, type Telling } from '../ui/combat-telling';
-import { ChoiceList } from '../presentation/choice-list';
+import { FightPace } from '../presentation/fight-pace';
 import { FightStopped } from '../ui/fight-stopped';
 import type { ActType } from '../presentation/offer';
 import { ActionFeedbackView, type ActionFeedback } from '../presentation/action-feedback';
@@ -114,13 +114,12 @@ export class RunnerFight {
         aspects: ['flee', 'demand'].includes(c.ability.id) ? [] : ['danger'],
         label: RunnerFight.called(b, c.ability, m.target, c.requiresTarget) })));
     const actor = RunnerFight.name(b, state.actor);
-    // Pressed on to its end only where it is as good as won, as the page offers it (ChoiceList.decided; cold play 7,
-    // CL-59: offered among the four from the first round, it took a cleric of ten hit points to death in two).
+    // Fought on where the page offers it (FightPace.on): once the company has acted, or as good as won.
     const sides = { foes: state.combatants.filter(f => f.team !== 'fighters'),
-      allies: state.combatants.filter(f => f.team === 'fighters') };
+      allies: state.combatants.filter(f => f.team === 'fighters') }, ours = new Set(sides.allies.map(f => f.id));
     return [...hand, { id: RunnerFight.auto, label: `Let ${actor} fight this turn`, type: 'fight', aspects: [], marks: [] },
-      ...ChoiceList.decided(sides) ? [{ id: RunnerFight.through, label: 'Press on to the end', type: 'fight' as const,
-        aspects: [], marks: [] }] : []];
+      ...FightPace.on(sides, b.events.some(e => e.type === 'action' && ours.has(e.command.actor)))
+        .map(c => ({ id: c.id, label: c.label, type: 'fight' as const, aspects: [], marks: [] }))];
   }
   // The four led with in a fight, as the page's hand leads: the weapon's blow, the way out, this turn, the rest of it.
   offer(): { primary: FightChoice[]; rest: FightChoice[] } { return RunnerFight.four(this.choices()); }
