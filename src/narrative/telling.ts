@@ -18,6 +18,7 @@ export class Telling {
   static readonly priority: Record<string, number> = { turn: 0, feat: 1, join: 1, part: 1, object: 2, pet: 2, greet: 3,
     address: 3, farewell: 4 };
   static readonly most = 3;
+  private static readonly asks: ReadonlySet<string> = new Set(['address', 'farewell']);
   static readonly turns = '{Actor} turns to you.';
   static readonly authored: Record<string, string> = { join: 'joining', part: 'parting', greet: 'greeting',
     address: 'greeting', farewell: 'farewelling' };
@@ -152,13 +153,17 @@ export class Telling {
   }
   private static say(campaign: CampaignView, h: Happening,
     memory: { used: Set<string>; pairs: Set<string>; key: string; asking?: ReadonlySet<string> }): Voiced | undefined {
-    const actor = h.actor ?? '', context = VoiceContext.of(campaign, h, memory.pairs);
-    const speaking = { actor: this.called(campaign, actor), pronoun: context.pronoun,
+    // Someone with a question of theirs unanswered asks it again as the company turns to them again, before any other
+    // greeting, or remarks on it as it takes its leave (OR-10821). Not the one they have just put.
+    const actor = h.actor ?? '', question = Telling.asks.has(h.kind) && !memory.asking?.has(actor)
+      ? RuleWords.asked(campaign, actor) : undefined;
+    const context: Record<string, string> = { ...VoiceContext.of(campaign, h, memory.pairs), ...question ? { asking: 'yes' } : {} };
+    const speaking = { actor: this.called(campaign, actor), pronoun: context.pronoun, values: { question: question ?? '' },
       many: (campaign.readout.inhabitants?.[actor]?.length ?? 1) > 1 };
     // Words said only while something holds (Leaves "…" when …) are not said, nor any others, when they do not; of
     // several, the first that holds (Greets "…" when it is day, Greets "…" when it is night: the Book of Faces'
     // BOF-03).
-    const mine = this.authored[h.kind] ? this.words(campaign, this.authored[h.kind]!, actor) : [];
+    const mine = this.authored[h.kind] && !(question && h.kind !== 'farewell') ? this.words(campaign, this.authored[h.kind]!, actor) : [];
     const own = this.holding(campaign, mine);
     if (mine.length && !own) { return undefined; }
     // One who greets the company with a question of their own (RuleWords.askers) is not given the tables' greeting
@@ -175,7 +180,7 @@ export class Telling {
     // Someone with their own words of greeting is not given the tables' afterwards: Tessary's corporal and its Factor
     // both said "Back for more of my wisdom", seven manners shared by thirty people (W18). Their own for a return
     // (Greets again) are said instead, if they have them: of several, the first whose when holds (R57).
-    if (h.kind === 'greet' || h.kind === 'address') {
+    if (!question && (h.kind === 'greet' || h.kind === 'address')) {
       const again = this.holding(campaign, this.words(campaign, 'regreeting', actor));
       const words = again && campaign.module.entities.find(e => e.id === again)?.name;
       if (words && context.moment !== 'first') {
