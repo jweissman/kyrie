@@ -52,4 +52,12 @@ describe('a fight\'s unavailable acts', () => {
     FightMoves.take(app, cleave, a => { aimed.push(a); }, () => undefined);
     expect(aimed).toEqual([]);
   });
+  // What a move does, said beneath the hand, goes with the turn it was read in: Ensnare's had stood over Wenna's turn
+  // and Aled's, who have no such thing (careful-reader-v3-8, #61-#62; OR-10884).
+  it('say what a move does only while its turn lasts', () => {
+    const move = ChoiceList.combat(fight(0)).flatMap(x => x.choices).find(c => c.note)!;
+    expect(FightHand.noted({ move, turn: '1:Sibyl' }, '1:Sibyl')).toBe(move);
+    expect(FightHand.noted({ move, turn: '1:Sibyl' }, '1:Wenna Hale')).toBeUndefined();
+    expect(FightHand.noted({ move, turn: '1:Sibyl' }, '2:Sibyl')).toBeUndefined();
+  });
 });
