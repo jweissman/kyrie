@@ -21,6 +21,12 @@ Module raingourd_reach "The Rain-Gourd, under the count" {
       "To the waterfront at Palla".
     Expect rgSeized(party).
     Expect told since "Two coppers, since it is cold".
+    Expect warned(rg_hands, party).
+    Expect not assails(rg_hands, party).
+    Play "Pour the gourd out on the rain-stone".
+    Expect state(stone, wet).
+    Expect tolerates(rg_hands, party).
+    Expect not assails(rg_hands, party).
   }
 
   Spec rain_sends "the rain Oyelle brings down sends the Ash factor away" seed "reach-raingourd-oyelle" {

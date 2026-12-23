@@ -23,10 +23,10 @@ Module season "The Patient Star" {
     Greets again "Orrage is writing another slip. He has a good hand, and is proud of it.".
   }
   Person ps_cutters "Orrage's cutters" nowhere {
-    Role "three grey-felted cutters off the eastern road, with hooded lanterns and long saws". Ancestry human. Calling warrior. Level 4. Numbers 3. Temperament obedient. Carries spear. Uses go, assail. Plans 3 steps.
+    Role "three grey-felted cutters off the eastern road, with hooded lanterns and long saws". Ancestry human. Calling warrior. Level 4. Numbers 3. Temperament territorial. Carries spear. Uses go, assail. Plans 3 steps.
     Arrives at weighing when befell(ash_count_begun) and not psFactorGone(party).
   }
-  Initially Assert serves(ps_cutters, ps_factor).
+  Initially Assert serves(ps_cutters, ps_factor). Initially Assert tolerates(ps_cutters, party).
   // The draw is at dawn on the sixth. An hour before, the drum is so full of Orrage's slips that every licence is his:
   // the company's name, if it went in, is not drawn, and his cutters go down the Well.
   Rule ps_crowds when at(ps_factor, weighing) and day(clock) == 6 and hour(clock) >= 7 and not psExposed(party) and not psCrowded(party) {
@@ -34,8 +34,8 @@ Module season "The Patient Star" {
     Retract at(ps_factor, weighing). Retract at(ps_cutters, weighing). Assert at(ps_cutters, watch_room).
   }
   Rule ps_cutters_turn at watch_room when at(party, watch_room) and at(ps_cutters, watch_room) and psCrowded(party) and not befell(company_sworn_ash) and not psFought(party)
-    says "The nearest cutter puts down his saw and picks up his spear. 'Licensed,' he says, and points at himself. Then at you. 'Not.'" {
-    Assert psFought(party). Assert assails(ps_cutters, party).
+    says "The nearest cutter puts down his saw and picks up his spear. 'Licensed,' he says, and points at himself. Then at you. 'Not.' He points at the way out, and waits." {
+    Assert psFought(party). Retract tolerates(ps_cutters, party). Assert warned(ps_cutters, party). Assert halts(ps_cutters, party). Set patience(ps_cutters) to watch(clock) + 1.
   }
   Action ps_show_pike "Show Pike that every slip in Orrage's sheaf is in one hand" at weighing before ps_factor {
     Requires at(pike, weighing) and not psShowTried(actor) and not psCrowded(actor).
@@ -49,7 +49,7 @@ Module season "The Patient Star" {
   Action ps_fight "Take Orrage's sheaf off him in the weighing yard" at weighing before ps_factor {
     Requires not psFought(actor) and not befell(company_sworn_ash).
     Time 1 minute.
-    On success { Assert psFought(actor). Assert assails(ps_cutters, actor). Assert assails(ps_factor, actor). }
+    On success { Assert psFought(actor). Retract tolerates(ps_cutters, actor). Assert assails(ps_cutters, actor). Assert assails(ps_factor, actor). }
     Result "Orrage holds the sheaf above his head like a man keeping a letter from a dog. His cutters close round him with their long saws.".
   }
   Rule ps_factor_dies at weighing when at(party, weighing) and dead(ps_factor) and not psFactorGone(party)

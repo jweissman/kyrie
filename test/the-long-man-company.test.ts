@@ -106,3 +106,27 @@ describe('The Long Man, off the road', () => {
     expect(j.page).toMatch(/feel the Long Man in your back teeth/);
   }, 240000);
 });
+describe('The Long Man, its keeper and the sluice', () => {
+  // The sluice left open, the Mower met on the crest by night: it turns to the company first, and lets be who goes.
+  const open = async (seed: string) => {
+    const j = await Journey.start(home, seed);
+    await j.play('=day 1 23:00');
+    j.put('party', 'crest'); j.assert('state', 'bottom_sluice', 'open');
+    await j.play('=+1');
+    expect(j.holds('warned', 'mower', 'party')).toBe(true);
+    expect(j.holds('assails', 'mower', 'party')).toBe(false);
+    return j;
+  };
+  it('turns to whoever opened it, and does not follow one who goes', async () => {
+    const j = await open('sluice-left');
+    j.put('party', 'yard');
+    await j.play('=+2');
+    expect(j.holds('warned', 'mower', 'party')).toBe(false);
+    expect(j.holds('assails', 'mower', 'party')).toBe(false);
+  }, 60000);
+  it('comes at one who stays by it', async () => {
+    const j = await open('sluice-stayed');
+    await j.play('=+2');
+    expect(told(j)).toMatch(/long arm comes round/);
+  }, 60000);
+});

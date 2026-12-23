@@ -17,4 +17,20 @@ Module tour_reach "The Grand Tour, under the count" {
     Play "Compare the two tide marks in Pumphrey's ledger", "Show Pumphrey the false tide mark".
     Expect befell(spymaster_broken).
   }
+
+  Spec divers_warn "the Rector's divers show a stranger the door before they come on, and have the petal of whoever goes"
+    seed "reach-tour-divers" {
+    Play "=day 6 04:30".
+    Give house_helm to party.
+    Play "=+1".
+    Put party at guildhall.
+    Play "=+1", "=+1", "=+1".
+    Expect at(house_divers, guildhall).
+    Expect warned(house_divers, party).
+    Expect not assails(house_divers, party).
+    Put party at drowned_street.
+    Play "=+1".
+    Expect whelmRaided(admittance).
+    Expect not assails(house_divers, party).
+  }
 }

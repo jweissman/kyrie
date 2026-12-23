@@ -75,7 +75,8 @@ Module raingourd "The Rain-Gourd" {
     Action pour "Pour the gourd out on the rain-stone" at waterfront {
       Requires not at(oyelle, waterfront).
       Time 5 minutes.
-      On success { Spend full_kind from actor. Assert state(stone, wet). Set pouredAt(stone) to watch(clock). }
+      // Coss's hands were sent for the water, and there is none left to take.
+      On success { Spend full_kind from actor. Assert state(stone, wet). Set pouredAt(stone) to watch(clock). Assert tolerates(rg_hands, actor). Retract warned(rg_hands, actor). }
       Result "You pull the stopper and tip the gourd over the stone. The water runs out cold, fills the hollow and spills over, and for a moment the whole black face of the stone shines. Across the waterfront nobody says anything at all.".
     }
     Action pour_with "Hold the gourd for Oyelle while she pours it out on the rain-stone" at waterfront {
