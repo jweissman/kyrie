@@ -7,6 +7,7 @@ import type { WayInfo } from '../process';
 import { VisitedPlaces } from './visited-places';
 import type { RegionChart, Screen } from './screen-types';
 import { SiteScale } from './site-scale';
+import { SiteOutsides } from './site-outsides';
 import { RegionIds } from '../region-ids';
 import { Overland } from './overland';
 import { Costs } from '../costs';
@@ -475,9 +476,7 @@ export class Itineraries {
   // Of a site standing in the town (the Hall), only the way into it: its inner rooms are gone to from within it (the
   // old tree on the hill had been listed among the town's walks).
   private static entrance(campaign: CampaignView, byId: Map<string, Entity>, id: string): boolean {
-    const site = this.area(byId, id);
-    return site?.space?.kind !== 'site' || campaign.world.related('connects').some(c => (c.args[1] === id
-      && this.area(byId, c.args[2]!) !== site) || (c.args[2] === id && this.area(byId, c.args[1]!) !== site));
+    return this.area(byId, id)?.space?.kind !== 'site' || SiteOutsides.door(campaign.world, byId, id);
   }
   // A place set out for, with how big it is where it is a site (see SiteScale).
   private static scaled(campaign: CampaignView, d: Itinerary, names: Map<string, Entity>): NonNullable<Screen['destinations']>[number] {
