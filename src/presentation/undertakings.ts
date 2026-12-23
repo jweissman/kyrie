@@ -209,7 +209,7 @@ export class Undertakings {
     const { places: named, target, words } = Processes.of(campaign, o);
     // A site's outside: a place outside the site a way joins to one of its rooms.
     const inside = new Map(named.flatMap(id => { const s = this.site(byId, id); return s ? [[id, s] as const] : []; }));
-    const joined = SiteOutsides.joins(w, byId).flatMap(([a, b]) => inside.has(a) ? [b] : []);
+    const joined = inside.size ? SiteOutsides.joins(w, byId).flatMap(([a, b]) => inside.has(a) ? [b] : []) : [];
     const around = named.flatMap(id => Spatial.ancestry(byId, id).slice(1)
       .filter(e => !['plane', 'region'].includes(e.space?.kind ?? '')).map(e => e.id));
     // And where whoever it names is found, where its words do not say (see AimWords): tell Kellen the dead are still.

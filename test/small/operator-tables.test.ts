@@ -6,7 +6,7 @@ import { Content } from '../../src/content';
 import { OperatorTables } from '../../src/campaign/operator-tables';
 import type { Operators } from '../../src/campaign/operators';
 
-// What the operators look up by id (labels, schemas, each entity's type and order), carried from the operators made
+// What the operators look up by id (labels and schemas), carried from the operators made
 // before to a module joined from theirs (OR-6681): the fells, then the outlaws' hold and folk joined one by one. Each
 // carried table is, entry for entry (in order, but the labels, which are only looked up), what tables made whole over
 // the module hold.
@@ -16,9 +16,7 @@ const tables = (o: Operators) => (o as unknown as { tables: OperatorTables }).ta
 const same = (a: OperatorTables, b: OperatorTables) => {
   const sorted = (m: Map<string, string>) => [...m.entries()].sort(([x], [y]) => x < y ? -1 : x > y ? 1 : 0);
   expect(sorted(a.labels)).toEqual(sorted(b.labels));
-  for (const k of ['schemas', 'types', 'order'] as const) {
-    expect([k, [...a[k].entries()]]).toEqual([k, [...b[k].entries()]]);
-  }
+  expect([...a.schemas.entries()]).toEqual([...b.schemas.entries()]);
 };
 describe('the operators\' tables carried to a module joined', () => {
   it('hold what tables made whole over the joined module hold', async () => {
@@ -53,6 +51,5 @@ describe('the operators\' tables carried to a module joined', () => {
     OperatorTables.carrying = false;
     try { same(after, OperatorTables.of(joined as never)); } finally { OperatorTables.carrying = true; }
     expect(after.labels.get('c')).toBe('Wenna\'s cup');
-    expect(after.order.get('c')).toBe(1);
   });
 });

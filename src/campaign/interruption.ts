@@ -1,4 +1,4 @@
-import { type Operator, type Predicate, type World, ModuleWriter, KyrObservations, Transitions } from 'kyr-lang';
+import { EntityIndex, type Operator, type Predicate, type World, ModuleWriter, KyrObservations, Transitions } from 'kyr-lang';
 import { Nearby } from './nearby';
 
 // What broke an act off, as it is told, and the perception whose words those are, where they are one's (its id).
@@ -97,10 +97,11 @@ export class Interruption {
   static told(_watch: Watch, why: BrokenBy, _elapsed: number): BrokenBy { return why; }
   // The other groups where the company is.
   private static present(world: World, player: string): Set<string> {
-    const rel = world.view.relations, here = world.one('at', player);
-    const groups = new Set(world.module.entities.filter(e => e.type === 'group').map(e => e.id));
+    const here = world.one('at', player), { byId } = EntityIndex.of(world.module.entities);
     // Only those the company notices: Sister Ysolde, unseen, was said to come where it was (the review's A6).
-    return new Set(rel.filter(r => r.name === 'at' && r.args[1] === here && r.args[0] !== player
-      && groups.has(r.args[0]!) && KyrObservations.noticed(world, r.args[0]!, player)).map(r => r.args[0]!));
+    // Of those that stand there alone: every fact of the world had been listed for it, twice each watch that passed, a
+    // third of what a wait took.
+    return new Set((here ? world.relatedTo('at', here) : []).filter(r => r.args[0] !== player
+      && byId.get(r.args[0]!)?.type === 'group' && KyrObservations.noticed(world, r.args[0]!, player)).map(r => r.args[0]!));
   }
 }

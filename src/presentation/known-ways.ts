@@ -201,10 +201,10 @@ export class KnownWays {
   // been in, back from that place by the fewest ways (AimLeading.told), never across the open country: the map's.
   static told(campaign: CampaignView, place: string): string | undefined {
     const w = campaign.world, been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party');
-    const byId = EntityIndex.of(campaign.module.entities).byId, seen = new Set([place]);
+    const index = EntityIndex.of(campaign.module.entities), { byId } = index, seen = new Set([place]);
     for (const queue = [place]; queue.length;) {
       const to = queue.shift()!;
-      for (const way of WaysInto.of(w.related('connects'), byId, to)) {
+      for (const way of WaysInto.of(w.related('connects'), index, to)) {
         for (const [, from, end] of w.related('connects', way).map(c => c.args)) {
           if (!this.within(byId, end!, to) || this.within(byId, from!, to)
             || !this.shows(campaign, way, from!)) { continue; }

@@ -66,9 +66,8 @@ export class Endings {
   // InstalledModule).
   static reached(world: World, installations: readonly { id: string; chapter?: boolean }[] = []):
     { title: string; lines: string[] } | undefined {
-    const chapters = installations.filter(m => m.chapter).map(m => `${m.id}__`);
-    const id = world.relates('reached') ? world.related('reached').map(r => r.args[0]!)
-      .find(e => !chapters.some(c => e.startsWith(c))) : undefined;
+    const come = world.relates('reached') ? world.related('reached') : [];
+    const id = come.map(r => r.args[0]!).find(e => !installations.some(m => m.chapter && e.startsWith(`${m.id}__`)));
     if (!id) { return undefined; }
     const rule = world.module.rules?.find(r => r.id === id), say = rule?.say;
     const title = world.module.entities.find(e => e.id === id)?.name ?? id;

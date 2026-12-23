@@ -48,11 +48,18 @@ export class EntityIndex {
     }
     return this.children.get(parent) ?? [];
   }
+  // A place and everything within it, however far in.
+  held(place: string): Set<string> {
+    const held = new Set([place]);
+    for (const at of held) { for (const e of this.within(at)) { held.add(e.id); } }
+    return held;
+  }
   private children?: Map<string, Entity[]>;
   // The entities with these ids, in the module's order; an id no entity has is passed over.
   ordered(ids: Iterable<string>): Entity[] {
     const found = [...new Set(ids)].filter(id => this.order.has(id));
-    return found.sort((a, b) => this.at(a) - this.at(b)).map(id => this.byId.get(id)!);
+    return found.sort((a, b) => this.at(a)! - this.at(b)!).map(id => this.byId.get(id)!);
   }
-  private at(id: string): number { return this.order.get(id)!; }
+  // Where an entity stands in the module's order.
+  at(id: string): number | undefined { return this.order.get(id); }
 }
