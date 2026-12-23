@@ -8,6 +8,7 @@ import { Content } from '../content';
 import { Conditions as ConditionSense } from '../ports/conditions';
 import type { Battle } from '../battle';
 import { Fighting } from '../rules/fighting';
+import { AbilityUse } from '../ability-use';
 import { HitDicePool } from '../rules/hit-dice-pool';
 import { Touch } from '../rules/touch';
 import { Images } from '../rules/images';
@@ -235,8 +236,9 @@ export class CombatModel {
     const strongest = (defender ? types.map(t => Fighting.mitigate(0, t, { bonus: 0, defender, physical }).resistance)
       : []).sort((a, b) => Math.abs(b) - Math.abs(a))[0] ?? 0;
     const against = strongest >= 1 ? 'immune' : strongest > 0 ? 'resists' : strongest < 0 ? 'vulnerable' : '';
-    const blow = target && ability.effects.some(e => e.kind === 'attack');
-    const struck = blow ? Fighting.chance(Effects.combatant(actor), Effects.combatant(target))
+    const blow = target && ability.effects.find(e => e.kind === 'attack');
+    const met = blow && AbilityUse.meeting(actor, target, blow);
+    const struck = met?.attacker ? Fighting.chance(met.attacker, met.defender)
       : target && Touch.chance(ability.effects, actor, target);
     // An attack falls on its target, not an image of it, one time in as many as there are and it (see Images).
     const odds = struck === undefined || !target ? struck : struck * Images.share(target);
