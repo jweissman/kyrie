@@ -2691,6 +2691,7 @@
     "test/small/atlas-exploration.test.ts": 1100,
     "test/small/wonder-spent.test.ts": 900,
     "test/small/way-laws.test.ts": 2600,
-    "test/small/near-ways.test.ts": 1400
+    "test/small/near-ways.test.ts": 1400,
+    "test/small/act-lists.test.ts": 900
   }
 }

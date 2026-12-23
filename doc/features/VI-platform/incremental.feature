@@ -212,6 +212,14 @@ Feature: Incremental computation
       and a controller's acts had each been looked for among them all, for each (the country beyond's composing, a later
       life, 0.25 to 0.12 s)
 
+  Scenario: An act goes through the world's lists a few times over, however many rows its page has
+    Spec: test/small/act-lists.test.ts
+    In: what an act goes through of the world
+    Test: is no more for a page of many rows than for one of few
+    Sources: OR-7614 (settle-1228, 28 Dec): each row looked for its schema, each check for what could undo it, each
+      person for their body and each place of a town for its ways, among all the world holds (a first town's green:
+      386,000 elements of the world's lists visited in an act, to 160,000; its taproom, 365,000 to 104,000)
+
   Scenario: A way the ways about here come to first is found without the open country
     Spec: test/small/near-ways.test.ts
     In: a way across the open country, found without it where the ways about here come first

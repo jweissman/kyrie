@@ -36,7 +36,7 @@ import { ScreenKnowledge } from './screen-knowledge';
 import { ScreenPrices } from './screen-prices';
 import { TopicGrounds } from './topic-grounds';
 import { WaresStacked } from './wares-stacked'; import { InstalledBy } from '../installed-by';
-import { ChoiceWording } from '../presentation/choice-wording';
+import { ChoiceWording } from '../presentation/choice-wording'; import { CompanySenses } from '../presentation/company-senses';
 
 // Builds the renderer-independent game screen from the authoritative campaign. Pure: same campaign, same screen.
 export class ScreenModel {
@@ -198,7 +198,7 @@ export class ScreenModel {
   // The scene's lines: what the place is like (and what is going on in it), and what each person or thing here looks
   // like now, told with them. Lines the company has not seen before at a place it has seen before are fresh.
   private static scene(campaign: CampaignView, view: PlayerSnapshot, present: Set<string>) {
-    const defs = new Map((campaign.module.observations ?? []).map(o => [o.id, o]));
+    const defs = CompanySenses.observations(campaign);
     const events = campaign.history, last = events.at(-1);
     const before = new Set(events.slice(0, -1).flatMap(e => (e.perceptions ?? []).map(p => p.id)));
     const here = view.location?.id;

@@ -2,7 +2,7 @@ import type { CampaignView } from '../campaign-view';
 import type { CampaignEvent } from '../campaign/campaign-types';
 import { FictionalTime } from '../campaign/fictional-time';
 import type { Voiced } from './telling';
-import type { Module } from 'kyr-lang';
+import { EntityIndex, type Module } from 'kyr-lang';
 
 // source: what the line was made from, a rule's words (rule:<id>) or an observation's (observation:<id>), as the
 // relevance policy names its witnesses (ConsequencePolicy), so that a change it covers is known told by what was drawn
@@ -45,9 +45,9 @@ export class RuleWords {
     const kept = this.teachers.get(module);
     if (kept) { return kept; }
     const rules = (module.rules ?? []).filter(r => r.teaches && r.say);
-    const facts = new Map(module.entities.map(e => [e.id, e.name]));
+    const facts = EntityIndex.of(module.entities).byId;
     const made = { teaching: new Set(rules.map(r => r.id)),
-      noting: new Set(rules.filter(r => !r.effects.length && facts.get(r.teaches!) === r.say).map(r => r.id)) };
+      noting: new Set(rules.filter(r => !r.effects.length && facts.get(r.teaches!)?.name === r.say).map(r => r.id)) };
     this.teachers.set(module, made);
     return made;
   }

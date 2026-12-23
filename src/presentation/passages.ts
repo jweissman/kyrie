@@ -1,3 +1,4 @@
+import { WaysInto } from './ways-into';
 import { Spatial, type Entity, type Module, type World, EntityIndex } from 'kyr-lang';
 import type { SpatialScene } from './player-view';
 import type { Act, ExitRow, Passage, PlaceRef, Transition } from './screen-types';
@@ -108,17 +109,10 @@ export class Passages {
       .filter(e => !Spatial.ancestry(this.entities, origin).some(o => o.id === e.id));
     return transition === 'enter' ? crossed.at(-1) : crossed[0];
   }
-  // How many ways lead into an enclosure from outside it, of all the world's ways, known or not: read once for a
-  // world's places and ways.
-  private static readonly entered = new WeakMap<readonly Entity[], Map<string, number>>();
+  // How many ways lead into an enclosure from outside it, of all the world's ways, known or not (read once for a
+  // world's places and ways: WaysInto).
   private ways(enclosure: string): number {
-    let counted = Passages.entered.get(this.world.module.entities);
-    if (!counted) { counted = new Map(); Passages.entered.set(this.world.module.entities, counted); }
-    if (!counted.has(enclosure)) {
-      counted.set(enclosure, new Set(this.relations('connects').filter(r => this.inside(r.args[2]!, enclosure)
-        && !this.inside(r.args[1]!, enclosure)).map(r => r.args[0]!)).size);
-    }
-    return counted.get(enclosure)!;
+    return new Set(WaysInto.of(this.relations('connects'), EntityIndex.of(this.world.module.entities), enclosure)).size;
   }
   private inside(id: string, enclosure: string): boolean {
     return Spatial.ancestry(this.entities, id).some(e => e.id === enclosure);

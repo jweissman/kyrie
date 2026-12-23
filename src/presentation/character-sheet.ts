@@ -152,8 +152,9 @@ export class CharacterSheets {
   // do until they had joined, and paid for it.
   static recruit(campaign: CampaignView, group: string, acts: { command?: string; children?: unknown[] }[]):
     { recruit?: Recruit } {
+    if (!this.asks(acts)) { return {}; }
     const id = campaign.readout.inhabitants[group]?.[0], c = campaign.readout.creatures.find(x => x.id === id);
-    if (!c || !this.asks(acts)) { return {}; }
+    if (!c) { return {}; }
     const hire = this.hire(campaign, group);
     const line = `${Content.race(campaign.catalog, c.raceId)?.name ?? c.raceId} `
       + `${Content.classes[c.classId ?? '']?.name ?? ''}`;

@@ -1,6 +1,7 @@
-import { type Entity, type World, Spatial, ObservationText } from 'kyr-lang';
+import { type Call, type Entity, type World, EntityIndex, Spatial, ObservationText } from 'kyr-lang';
 import { PresentationResources } from '../ports/presentation-resources';
 import { KeptParts } from './kept-parts';
+import { WaysInto } from './ways-into';
 
 // One quarter of the town the company is in (see RegionQuarters): its name, the place it is walked to, the places in
 // it, and whether the company is in it now.
@@ -16,15 +17,15 @@ export class Quarters {
   // the home fields, and not a way from there, so no page went to it.
   // A room of a site standing in the town (the Hall, the old stones on the hill) is in the quarter of the place it
   // opens off, if it opens off one: they had stood apart from every quarter, a group of their own at the green.
-  private static placed(world: World, e: Entity, at: { town: string; chain: Entity[]; own: Set<string> }):
+  private static placed(world: World, e: Entity, at: { town: string; chain: Entity[];
+    own: Set<string>; ends: ReadonlyMap<string, readonly Call[]> }):
     string | undefined {
     const sited = at.chain.some(a => a.space?.kind === 'site' && a.space.parent === at.town);
     if ((e.space?.parent !== at.town && !sited) || e.space?.kind === 'settlement' || e.space?.kind === 'site'
       || e.space?.shelter === 'underground') {
       return undefined;
     }
-    const ends = world.related('connects').filter(c => c.args[1] === e.id || c.args[2] === e.id)
-      .map(c => (c.args[1] === e.id ? c.args[2] : c.args[1])!);
+    const ends = (at.ends.get(e.id) ?? []).map(c => (c.args[1] === e.id ? c.args[2] : c.args[1])!);
     const off = ends.map(id => world.one('inQuarter', id)).find(Boolean);
     if (off) { return off; }
     const role = e.id.replace(/_[a-z]$/, '').split(/_+/).at(-1) ?? '';
@@ -50,11 +51,14 @@ export class Quarters {
     // inn), in one pass over the town.
     const quarterOf = new Map<string, string>(facts), places = new Map<string, string[]>();
     const own = new Set(facts.map(([, q]) => q));
-    for (const e of byId.values()) {
-      if (!e.space) { continue; }
+    const ends = WaysInto.ends(world.related('connects')), index = EntityIndex.of(world.module.entities);
+    // Those within the town, in the world's order: no place outside it is in a quarter of it.
+    for (const { id } of index.ordered(index.held(town.id))) {
+      const e = byId.get(id);
+      if (!e?.space) { continue; }
       const chain = Spatial.ancestry(byId, e.id);
       const q = chain.map(a => quarterOf.get(a.id)).find(Boolean)
-        ?? this.placed(world, e, { town: town.id, chain, own });
+        ?? this.placed(world, e, { town: town.id, chain, own, ends });
       if (q) { places.set(q, [...places.get(q) ?? [], e.id]); }
     }
     // Standing in a place another module set here (a garden behind the inn), the quarter it was placed in.

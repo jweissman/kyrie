@@ -275,7 +275,7 @@
   "knowledge-door.[\"src/ui/purchase-compare.ts\",\"facts\"]": {"direction":"min","value":4},
   "knowledge-door.[\"src/ui/screen-model.ts\",\"creatures\"]": {"direction":"min","value":1},
   "knowledge-door.[\"src/ui/screen-model.ts\",\"facts\"]": {"direction":"min","value":20},
-  "knowledge-door.[\"src/ui/screen-model.ts\",\"rules\"]": {"direction":"min","value":7},
+  "knowledge-door.[\"src/ui/screen-model.ts\",\"rules\"]": {"direction":"min","value":6},
   "knowledge-door.[\"src/ui/screen-model.ts\",\"world\"]": {"direction":"min","value":6},
   "knowledge-door.[\"src/ui/screen-prices.ts\",\"facts\"]": {"direction":"min","value":6},
   "knowledge-door.[\"src/ui/screen-prices.ts\",\"world\"]": {"direction":"min","value":1},

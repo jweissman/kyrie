@@ -164,7 +164,7 @@ export class Telling {
     // A farewell of their own is theirs every time; a joining or a parting the first time, and after it, nothing from
     // the tables in another voice (the Grand Tour's 12: a second joining in the tables' words).
     if (own && (context.moment === 'first' || h.kind === 'farewell')) {
-      const words = campaign.module.entities.find(e => e.id === own)?.name ?? '';
+      const words = EntityIndex.of(campaign.module.entities).byId.get(own)?.name ?? '';
       return { id: `own:${own}`, kind: h.kind, actor, delivery: 'prose',
         text: Voice.render(this.filled(campaign, words), speaking) };
     }
