@@ -39,11 +39,18 @@ called closed.
 | OR-8125 | 1 | adventures | A life that follows the page enters an adventure by its second or third expedition, on three seeds | open |
 | OR-149 | 4 | conversation | One excellent conversation in the first town, by play and by reading aloud | open |
 | OR-9867 | 4, 7 | blind play | Three runs in a row pass on version 3, each above 60 | open |
+| The 16 P0 and P1 defects no stream held (of 23 live) | 1, 4 | defects 10, speed 4, ways 2 | Each played first, then mended with its spec or closed as gone with the spec that says so | open |
+| OR-10895 | 1, 4 | the lead | A new life begins at its origin, clear in its first five minutes; the oubliette for the perk that means it | open |
+| OR-8633, OR-9686, OR-1977 in part | 4 | the lead | The hero's page (DR-377): one component in creation's last page and the Book, looked at in both sizes | open |
 | OR-9660 | 1 | the lead, with the owner's record | The hang's boundary read from the owner's iPad, and mended there | open |
 
 Whatever a blind run finds at P0 or P1 comes in as a row of the blind-play stream, named here.
 
-**Held:** the architecture no unmet condition waits on (OR-10602, OR-10785, OR-2801, OR-8714, the planner's building);
+**First builder free:** Explore as a lottery (OR-1200, OR-8560, OR-8736), a loop to choose where the page had wandering.
+**The next:** stories decomposed into tables (DR-344, OR-9211), measured by the words no table holds.
+
+**Held:** the five colours as an economy (OR-7715), fatigue as a budget (OR-8737), a shape drawn by Deem (OR-10896);
+the architecture no unmet condition waits on (OR-10602, OR-10785, OR-2801, OR-8714, the planner's building);
 the Atlas's remainders (OR-10743, OR-10745, OR-10747); the first hex's ideas (DR-372).
 
 ## What the blind runs of 28 December found

@@ -667,3 +667,17 @@ Feature: Dungeons and sites
     How: the integration census's fifth level (OR-9690); the reference dungeon's floors the source of its challenges;
       the encounter-pressure tables (OR-9695)
     When: M22-gamma, Game
+
+  @OR-10896 @P2 @direction
+  Scenario: A deep drawn as a shape by Deem: its order of rooms, its rising threat, and what calls back to what
+    Wanted: "Less wandering/circularity in general -- more structure in how we generate things could be good (it seems
+      like Deem could be well-used here -- Orsino built simple gauntlets with it with different rooms and escalating CR
+      for encounters, but we could also teach Deem a topological strategy or introduce callbacks etc)." Acceptance: a
+      deep whose shape is a Deem template, not only its rooms: a graph kind it is drawn as (a gauntlet, a loop with a
+      short way back, a hub with keys), the threat rising along it, and at least one thing met early that is answered
+      late, declared in the template and checked by a spec on ten seeds; the ways back walked by the one who follows
+      the page no longer than now | the owner, 28 December (asks/2026-12-28-defects-openings-loops.md)
+    Status: open (28 Dec)
+    How: Orsino's gauntlet tables read first; Deem's own language changed only where a table cannot say it (a strategy
+      beside weighted and exhaustive ones, and a name kept from an earlier draw)
+    When: M22-gamma, World
