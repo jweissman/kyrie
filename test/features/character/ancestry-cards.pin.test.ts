@@ -39,6 +39,9 @@ describe('Character › Ancestries as cards beside the menu, each a page of the 
     expect(cards).toMatch(/data-card="elf" data-considered="true"/);
     // Each card read at a press and taken at a hold, as the engine says (CreationStep.press).
     expect([...cards.matchAll(/data-press="hold"/g)].length).toBe(step().cards.length);
+    // Nor named as its row is: a card is its page to a reader and a driver, the row the choice (OR-7996).
+    expect([...cards.matchAll(/data-card="[^>]*aria-label="([^"]*)"/g)].map(m => m[1]))
+      .toEqual(step().cards.map(c => `${c.name}: open its page`));
   });
   it('opens to the encyclopedia\'s page and the way back to the cards, taking nothing itself', () => {
     const page = beside({ ...shut, reading: true }, 'elf');
