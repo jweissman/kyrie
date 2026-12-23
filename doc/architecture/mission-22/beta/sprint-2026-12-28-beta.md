@@ -46,6 +46,20 @@ Whatever a blind run finds at P0 or P1 comes in as a row of the blind-play strea
 **Held:** the architecture no unmet condition waits on (OR-10602, OR-10785, OR-2801, OR-8714, the planner's building);
 the Atlas's remainders (OR-10743, OR-10745, OR-10747); the first hex's ideas (DR-372).
 
+## What the blind runs of 28 December found
+
+Two runs on version 3, world talirawe, main c44f3b41e, both failed: the careful reader at a desk
+([v3-8](cold/results/2026-12-28-careful-reader-v3-8/judge.md); would have scored 46) and the impatient presser on a phone
+([v3-4](cold/results/2026-12-28-impatient-presser-v3-4/judge.md)). Mended by the cause their failures share, then the
+same two runs are played again:
+
+| Cause | Runs | Stream | State |
+|---|---|---|---|
+| The way the story asks for is not on the page: open ways that are no row until the compass is pressed, gold that circles or stops, an aim with no road | both; it ended the careful reader's | ways-1228 (OR-10860 on) | building |
+| What an act did is not told, or what never happened is: a companion gone without a word, a turn spent untold, gear kept after a capture, tags and pronouns not drawn from the one record | both | tell-1228 (OR-10870 on) | building |
+| The story read through a slot, a risk's question cut on its own row | both | phone-1228 (OR-10890, OR-10891, OR-10892) | built |
+| A press for every swing of a long fight | both | phone-1228 (OR-10893, DR-375) | built |
+
 ## Readings at the open
 
 Those at the close of [the sprint before](sprint-2026-12-28.md), with these: 59 of 59 adventures in the first hex and

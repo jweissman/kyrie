@@ -1890,6 +1890,12 @@ Source: asks/2026-12-28-found-in-transcripts.md. Capability: IV-experience/narra
 
 Source: asks/2026-12-28-close-beta.md. Capability: VI-platform/testing.feature. Rows: OR-7614, OR-5350, OR-23, OR-1138, OR-9665, OR-9660, OR-8125, OR-149, OR-9867.
 
+### DR-375 · A fight is fought on once the company has made its opening choice · 2026-12-28 · active
+
+The owner's B03 (21 December): "After a meaningful opening decision, commit to letting a fight play out. Autoplay respects exactly the same mechanics, dangers and resource expenditures as manual combat and can interrupt at consequential changes." The lead's call, after both blind runs of 28 December gave a press to every swing: "Fight on, until something changes" stands beside the blow from the company's first act, for the page and the runner by one rule (FightPace), and stops where PressOn has stopped since 25 November: one of the company down or badly hurt, a killing blow possible, a foe come or running, blows that barely bite. One turn left to a fighter's own tactics moves under Other. The trade-off: a player can now pass over most of a fight's choices, as OR-8025's larger design will have to weigh. It can be taken back by offering it again only of a fight as good as won.
+
+Source: asks/2026-12-21-archaeology.md. Capability: I-play/fights.feature. Rows: OR-10893, OR-8025.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
