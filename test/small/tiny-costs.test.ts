@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { Costs } from '../../src/costs';
+import { SteadyReckoning } from '../../scripts/quality/steady-reckoning';
 
 // Each probe on the kernel and the packages it reads (OR-407).
 const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
@@ -24,22 +25,25 @@ describe('a tiny world', () => {
 
 // And how long it takes (OR-7494; the owner, 4 December: "the headless campaign in millis"): a tiny world begun on the
 // kernel, once the process has begun one (its code imported, the kernel parsed and kept), about 25 ms on the owner's
-// machine (4 December), held under a hundred (on the whole of the shared rules about 60 ms: scripts/load-costs.ts). The
-// slack is a loaded CI runner's, never widened to pass; the first start of a process (its imports and the
-// parse store read, about half a second) is scripts/load-costs.ts's to measure.
+// machine (4 December) and 24 to 48 on CI's (on the whole of the shared rules about 60 ms: scripts/load-costs.ts). The
+// first start of a process (its imports and the parse store read, about half a second) is scripts/load-costs.ts's to
+// measure. Held against a fixed piece of work done between the starts (SteadyReckoning, about 22 ms on a runner), not
+// against the clock: a runner slowed by its neighbours had read 112 ms for the same code (main's night of 28 December),
+// the fastest of five. The bound is the hundred milliseconds it had been, over that work.
 describe('a tiny world, again in a process', () => {
   const yard = 'Place timeyard "the time-yard" is room at 0, 0 outdoors. Company party "You" of 1 at timeyard.';
-  // The fastest of five, not their median (9 December): on a shared CI runner the median read 101 and 113 ms where the
-  // code itself takes about 30, the runner's contention and never the start's; the fastest is what the code costs.
-  const fastest = async (f: () => Promise<unknown>) => {
+  // The fastest of five of each, taken turn about, so that what slows the one slows the other.
+  const timed = async (f: () => unknown) => {
+    const began = performance.now();
     await f();
-    const times: number[] = [];
-    for (let i = 0; i < 5; i++) { const began = performance.now(); await f(); times.push(performance.now() - began); }
-    return Math.min(...times);
+    return performance.now() - began;
   };
   it('starts on the kernel in milliseconds', async () => {
-    const ms = await fastest(() => start(yard));
-    console.log(`  a tiny world on the kernel, again: ${ms.toFixed(1)} ms`);
-    expect(ms).toBeLessThan(100);
+    const work = () => SteadyReckoning.worked(), starts: number[] = [], works: number[] = [];
+    await start(yard); work();
+    for (let i = 0; i < 5; i++) { starts.push(await timed(() => start(yard))); works.push(await timed(work)); }
+    const ms = Math.min(...starts), steady = Math.min(...works);
+    console.log(`  a tiny world on the kernel, again: ${ms.toFixed(1)} ms, over ${steady.toFixed(1)} ms of fixed work`);
+    expect(ms / steady).toBeLessThan(4.5);
   });
 });
