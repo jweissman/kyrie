@@ -128,7 +128,7 @@
     "test/bound-howe-week-people.test.ts": 44000,
     "test/bound-howe-week.test.ts": 60468,
     "test/bound-howe.test.ts": 170614,
-    "test/boundary-coexist.test.ts": 13813,
+    "test/boundary-coexist.test.ts": 14850,
     "test/bounty-lead.test.ts": 21550,
     "test/bout.test.ts": 3088,
     "test/brief-returns.test.ts": 1246,
@@ -2669,6 +2669,7 @@
     "test/small/gold-waits-opening.test.ts": 1300,
     "test/small/expedition-hands.test.ts": 1100,
     "test/small/fellows-planned.test.ts": 3800,
-    "test/small/found-roles.test.ts": 2600
+    "test/small/found-roles.test.ts": 2600,
+    "test/small/walked-then-scene.test.ts": 751
   }
 }
