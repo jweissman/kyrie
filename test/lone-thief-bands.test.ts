@@ -5,7 +5,7 @@ import { NoviceCountry } from '../scripts/novice-country';
 import { NoviceMeeting } from '../scripts/novice-meeting';
 import { NoviceViability } from '../scripts/novice-viability';
 
-// A first-level thief alone against every band met away from a town (CB-32): Wren, a human thief with 8 hit points,
+// A first-level thief alone against every band met away from a town (CB-32): Wren, a human thief with 7 hit points,
 // set out in Iscoed, and each band its ways reach out of town (in a site or the wild; not one held in reserve, like a
 // barrow's newcomers), fought ten seeded times by the game's own tactics: standing to the end, and carefully (running
 // on her own turn once she is down to half, or when the page calls a fight that came at her grave or deadly:
@@ -28,7 +28,7 @@ describe('a first-level thief alone against the bands away from a town', () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'iscoed', '--as', 'human/thief/Wren',
       '--whole']));
     const c = journey.session.campaign, wren = c.readout.creatures.find(x => x.id === c.readout.partyIds[0])!;
-    expect([wren.raceId, wren.classId, wren.base.level, wren.base.maxHp]).toEqual(['human', 'thief', 1, 8]);
+    expect([wren.raceId, wren.classId, wren.base.level, wren.base.maxHp]).toEqual(['human', 'thief', 1, 7]);
     stand = FirstHourBands.bands(c, trials, { who: 'alone', reach: all });
     careful = FirstHourBands.bands(c, trials, { who: 'alone', reach: all, policy: 'careful' });
   }, 600000);

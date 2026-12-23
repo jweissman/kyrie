@@ -27,7 +27,8 @@ Module calamy "A Parliament of Books" {
   Place post_house "the post-house under the ridge" is room within calamies at 1, 1.
   Passage ridge_hatch "the stair under the ridge" is ladder between reed_heart and post_house taking 10 minutes
     opening when deadLow() "The gap in the ridge lies under black water until dead low.".
-  Hazard tide_race "The returning tide" means { Deal (2d6) physical damage to ally unless strength save against (13). }
+  // A bruise, as the page tells it: the SRD's fast water, 1d3, where 2d6 drowned a first-level scholar outright.
+  Hazard tide_race "The returning tide" means { Deal (1d3) physical damage to ally unless strength save against (13). }
   Rule tide_returns at post_house when at(party, post_house) and not deadLow()
     says "The green light in the slit windows goes dark, and the wall draws a long breath through its teeth. The tide comes down the stair in one grey rope, knee-high, waist-high, and shoulders you up the stair onto the mud among the reeds. Behind you the gap is a pool, then nothing." {
     Assert strikes(tide_race, party). Assert at(party, reed_heart).
