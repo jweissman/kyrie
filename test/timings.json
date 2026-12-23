@@ -2682,6 +2682,7 @@
     "test/small/kept-formulas.test.ts": 840,
     "test/small/content-valid.test.ts": 1200,
     "test/small/state-kinds.test.ts": 1700,
-    "test/small/word-given.test.ts": 2900
+    "test/small/word-given.test.ts": 2900,
+    "test/small/house-grows.test.ts": 2300
   }
 }

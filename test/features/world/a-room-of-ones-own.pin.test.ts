@@ -37,7 +37,7 @@ describe('a room of one\'s own at the inn', () => {
     const room = curl(await journey.play('>s1_room'));
     expect(room).toContain('Your room is as you left it, the chest where it stood.');
     expect(kept()).toBe(true);
-    expect(curl(r.said('look').scene.lines.join(' '))).toContain('The bed has been made while you were out');
+    expect(curl(r.said('look').scene.lines.join(' '))).toContain('The bed has been made and the quilt turned down');
     // The room's night: rested longer than a common bed's.
     expect(curl(await journey.play('Sleep in your own room'))).toContain('rested as you have not been since the road');
     expect(n('lastSlept', 'party') - n('watch', 'clock')).toBe(36);

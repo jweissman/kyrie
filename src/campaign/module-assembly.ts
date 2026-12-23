@@ -112,7 +112,7 @@ export class ModuleAssembly {
       kinds: [...rules.kinds, ...situation.kinds], relations: [...rules.relations, ...situation.relations],
       measures: [...rules.measures, ...situation.measures], queries: [...rules.queries, ...situation.queries],
       // A kind of the catalog both name (a recipe's willow bark, and willow bark lying on a bank) is one kind.
-      entities: [...rules.entities, ...situation.entities.filter(e => e.type !== 'itemkind'
+      entities: [...rules.entities, ...situation.entities.filter(e => !['itemkind', 'waykind'].includes(e.type)
         || !rules.entities.some(r => r.id === e.id && r.type === e.type && r.name === e.name)),
       ...information.entities],
       actions: [...rules.actions, ...situation.actions],

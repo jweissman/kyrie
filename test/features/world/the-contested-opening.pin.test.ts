@@ -304,14 +304,14 @@ describe('the contested opening, the oubliette under the mill', () => {
     await j.play('Attack', 'To the road into Streamhold', ...['green', 'wood_edge', 'wood_ride', 'wood_stones'].map(x => `>${P(x)}`),
       '?Wait an hour', `>${P('ud')}`, `>${P('taproom')}`, 'Talk to Finnan', 'Ask Finnan for the loft, by the week',
       'Ask Finnan to sell you the loft outright');
-    expect(j.holds(P('home'), 'party')).toBe(true);
+    expect(j.holds('ownsHome', 'party', P('house'))).toBe(true);
     await j.play('?Take your leave', ...['ud', 'ud_barrow_mouth', 'ud_barrow_passage'].map(x => `>${P(x)}`), '?Light',
       '?Look closely at the glowing rune', '?pole', `>${P('ud_barrow_chamber')}`,
       `>${P('ud_barrow_back_stone')}`, 'Attack', 'Take', `>${P('room')}`);
     // Dead, or broken when the first of them fell, as a wary band of beasts is (Morale.wary, 28 December).
     expect(['dead', 'routed'].some(x => j.holds(x, P('ud_barrow_back_stone_dwellers')))).toBe(true);
     expect(j.holds('travelsWith', 'oubliette__wenna', 'party')).toBe(true);
-    expect(told()).toMatch(/'We put down the vicious beetles and came up with a broken dagger,' Wenna Hale says/);
+    expect(told()).toMatch(/'We put down the vicious beetles and came up with a broken dagger\.'/);
     expect([n('returns'), n('foes_home'), n('finds_home')]).toEqual([1, 1, 1]);
     expect(j.holds(P('home_remembers'), P('ud_barrow_back_stone_find0'))).toBe(true);
     expect(told()).toContain('past the deepest level you have walked');

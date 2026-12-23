@@ -36,8 +36,9 @@ describe('a shared declaration checked beside a module', () => {
       await expect(start(dir, site)).rejects.toThrow(/Parameter shadows entity site/);
     } finally { rmSync(dir, { recursive: true, force: true }); }
   }, 60000);
-  // And the shared rules alone are not valid: what they say of the catalog's kinds (a pole, for prodding) is declared
-  // only as a module is composed with them. Validity alone does not stand for validity beside a module either.
+  // And the shared rules alone are not valid: what they say of the catalog's kinds (a pole, for prodding; the potion a
+  // still-room keeps) is declared only as a module is composed with them. Validity alone does not stand for validity
+  // beside a module either.
   it('is not valid without a module composed beside it', () => {
     const rules = ModuleBundle.world.map(n => ModuleParser.parse(readFileSync(`data/rules/${n}.kyr`, 'utf8')));
     const joined = { ...rules[0]!, entities: rules.flatMap(r => r.entities), kinds: rules.flatMap(r => r.kinds),
@@ -45,6 +46,6 @@ describe('a shared declaration checked beside a module', () => {
       queries: rules.flatMap(r => r.queries), initial: rules.flatMap(r => r.initial), actions: [],
       rules: [], observations: [], objectives: [], pursuits: [] };
     expect(() => new ModuleCompiler(RuntimeCapabilities.signatures).validate(joined))
-      .toThrow(/Invalid argument pole in needs\(prodding, pole\)/);
+      .toThrow(/Invalid argument (pole|minor_healing_potion) in (needs|roomKeeps)\(/);
   });
 });

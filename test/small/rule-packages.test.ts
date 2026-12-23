@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
+import { Glob } from 'bun';
 import { Tiny } from '../support/tiny';
 import { ModuleBundle } from '../../src/campaign/module-bundle';
 import { RulePackages, type RulePackageDeclaration } from '../../src/campaign/rule-packages';
@@ -45,6 +46,17 @@ describe('the shared rules, as packages', () => {
         expect({ name, other, missing: named.filter(n => !declared.has(n)) }).toEqual({ name, other, missing: [] });
       }
     }
+  });
+  it('takes no name an adventure or a situation gives a thing of its own', () => {
+    // Every adventure stands on the world's rules, so a name both declare refuses the adventure's gate (the house's
+    // rafters, OR-10641, and the Stile's). A kind of the catalog both name is one kind, and so left out.
+    const ours = new Set(ModuleBundle.world.flatMap(n =>
+      ModuleParser.parse(readFileSync(`data/rules/${n}.kyr`, 'utf8')).entities
+        .filter(e => !['itemkind', 'waykind'].includes(e.type)).map(e => e.id)));
+    const declares = /^\s*(?:Place|Passage|Thing|Entity|Person|Item|Company|Discovery) (\w+)/gm;
+    const both = [...new Glob('data/{adventures,situations}/**/*.kyr').scanSync('.')].flatMap(file =>
+      [...readFileSync(file, 'utf8').matchAll(declares)].map(m => m[1]!).filter(n => ours.has(n)).map(n => `${file}: ${n}`));
+    expect(both).toEqual([]);
   });
   it('closes the standard set, with its canon and without, under what its packages read', () => {
     const world = new Set(ModuleBundle.world), canonless = ModuleBundle.world.filter(n => n !== 'canon');
