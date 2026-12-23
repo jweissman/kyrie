@@ -63,11 +63,11 @@ describe('an order chest in a deep site', () => {
   });
   it('is read by lore, or forced in an hour at the cost of what it holds', async () => {
     const mage = await start('mage');
-    expect(mage.journey.choices().some(c => /Read the makers' marks/.test(c.label))).toBe(true);
+    expect(mage.journey.choices().some(c => /Make out the makers' marks/.test(c.label))).toBe(true);
     const t = await start('warrior');
-    expect(t.journey.choices().some(c => /Read the makers' marks/.test(c.label))).toBe(false);
+    expect(t.journey.choices().some(c => /Make out the makers' marks/.test(c.label))).toBe(false);
     const watch = t.journey.watch();
-    await t.play('Break the chest');
+    await t.play('Lever the chest');
     expect(open(t)).toBe(true);
     expect(t.journey.watch() - watch).toBeGreaterThanOrEqual(6);
     expect(t.world.test(ModuleWriter.call('inside', `t__${id}_gift`, `t__${id}`))).toBe(false);
