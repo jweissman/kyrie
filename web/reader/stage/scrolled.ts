@@ -67,7 +67,8 @@ export class Scrolled {
     for (const [side, px] of Object.entries(cut)) { el.style.setProperty(`--cut-${side}`, `${Math.ceil(px)}px`); }
     // What covers them reaches the column's edge, over its padding, which a sticky band would else keep within.
     const own = getComputedStyle(el);
-    el.style.setProperty('--pad-foot', own.paddingBottom); el.style.setProperty('--pad-head', own.paddingTop);
+    el.style.setProperty('--pad-foot', `${parseFloat(own.paddingBottom)}px`);
+    el.style.setProperty('--pad-head', `${parseFloat(own.paddingTop)}px`);
   }
   // Each line of words the column holds, as it is drawn.
   private static lines(el: HTMLElement): DOMRect[] {
