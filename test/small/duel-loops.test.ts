@@ -9,15 +9,22 @@ import { Callings } from '../../src/ports/callings';
 // instrument is scripts/balance/duels.ts; here only the links of the kept loop are fought, not the whole table. These
 // five since a hold is weighed by its chance and its length (OR-10500): over 200 fights each beats the next 60 times in
 // 100 or more.
+const unbeaten = (level: number, loop: string[]) => {
+  const by = new Map(Duels.contenders('paths', level, 'warrior').map(c => [c.id, c]));
+  return loop.filter((a, i) => {
+    const b = loop[(i + 1) % loop.length]!;
+    return Duels.table([by.get(a)!, by.get(b)!], 48).get(a)!.get(b)! <= 0.5;
+  });
+};
 describe('a loop of five paths at the sixth level', () => {
-  const loop = ['enchanter', 'oceanist', 'toughness', 'shadowmancer', 'strong_willed'];
-  const by = new Map(Duels.contenders('paths', 6, 'warrior').map(c => [c.id, c]));
   it('has each beat the next more often than not', () => {
-    const lost = loop.filter((a, i) => {
-      const b = loop[(i + 1) % loop.length]!;
-      return Duels.table([by.get(a)!, by.get(b)!], 48).get(a)!.get(b)! <= 0.5;
-    });
-    expect(lost).toEqual([]);
+    expect(unbeaten(6, ['enchanter', 'oceanist', 'toughness', 'shadowmancer', 'strong_willed'])).toEqual([]);
+  });
+});
+// Over eighty fights a pair, 84, 64 and 85 times in 100 at the third level; 84, 78 and 83 at the fifth.
+describe('a warrior, a mage and a cleric at the third level', () => {
+  it('go round: the brave beats the enchanter, the enchanter the lightbringer, the lightbringer the brave', () => {
+    expect(unbeaten(3, ['brave', 'enchanter', 'lightbringer'])).toEqual([]);
   });
 });
 describe('what armour turns', () => {

@@ -849,14 +849,27 @@ Feature: Fights that cost
       OR-10520
     When: M22-beta, Game
 
+  @OR-10606 @P2 @requirement
+  Scenario: A thief can beat somebody's better alone
+    Wanted: Among ten strong paths the thief wins 16 duels in 100 at the third level and 12 at the fifth, the monk's
+      discipline 22 and 18, and neither beats one of the seven of a warrior or a cleric; among all thirty-three
+      the thief wins 40. No loop of advantage passes through either, and the owner's own example (cleric over thief over
+      fighter) is far off | the lead, 28 December (scripts/balance/duels.ts --of=paths, 80 duels a pair)
+    Status: open (28 Dec)
+    When: M22-beta, Game
+
   @OR-10520 @P2 @requirement
-  Scenario: Advantage goes round among weapons, armour and peoples, and at the third level
+  Scenario: Advantage goes round among weapons, armour and peoples
     Wanted: Loops of three and of five among things borne and peoples too, as among the paths | the owner, 28 December
       (asks/2026-12-28-sheet-encyclopedia-loops.md)
     Status: open (28 Dec). Each kind of armour turns the wound of one kind of weapon now (metal a point's bleeding,
       leather a bludgeon's stunning, cloth has nothing to shred), and a bludgeon stuns for one turn, not three; so a
       quarterstaff no longer beats a greatsword three times in four, but armour's class still settles most duels, and
-      no loop holds at 55 (--of=arms, 60 duels a pair at levels 1, 4 and 8). At the third level no loop of paths holds
+      no loop holds at 55 (--of=arms, 60 duels a pair at levels 1, 4 and 8). Among the paths it goes round at the
+      third level now, warrior over mage over cleric over warrior (test/small/duel-loops). A swing of about 25 in 100
+      closes one among arms: a bludgeon in studded leather over a point in mail, which beats a point in leather, which
+      beats the bludgeon; an armour's class worse by two against a bludgeon in mail is the old game's own rule for it.
+      Every fight of the game would move, so it waits for a week whose readings it can have to itself
     When: M22-beta, Game
 
   Scenario: says the company could fall back only where the fight's standing is hard or worse

@@ -1505,6 +1505,7 @@
     "test/small/drop-looked.test.ts": 1007,
     "test/small/drop-stranded.test.ts": 1900,
     "test/small/drove-text-state.test.ts": 1230,
+    "test/small/duel-loops.test.ts": 4160,
     "test/small/during.test.ts": 1607,
     "test/small/eased-try-fresh.test.ts": 1700,
     "test/small/effect-in-place.test.ts": 655,
