@@ -4,8 +4,8 @@ Module world_houses "A house of the company's own" {
   // decides what can be built next, and where. The kit that draws a house as its country is written (data/kits/house)
   // asks this same question of these same facts; a new kind of room is a few lines here.
   Kind homestead. Kind homeroom. Kind footing.
-  Entity hearthside: footing "hearthside". Entity outer_wall: footing "outer wall".
-  Entity dry_ground: footing "dry ground". Entity rafters: footing "rafters".
+  Entity house_hearth: footing "hearthside". Entity house_wall: footing "outer wall".
+  Entity house_ground: footing "dry ground". Entity house_rafters: footing "rafters".
   Relation roomBrings(homeroom, footing). Relation roomNeeds(homeroom, footing). Relation roomTakes(homeroom, footing).
   Relation roomIs(place, homeroom). Relation roomOf(place, homestead). Relation builtOn(place, place).
   Query footingGone(p: place, foot: footing) means builtOn(?r, p) and roomIs(?r, ?k) and roomTakes(?k, foot).
@@ -13,12 +13,12 @@ Module world_houses "A house of the company's own" {
   Query roomLacks(p: place, k: homeroom) means roomNeeds(k, ?f) and not footingAt(p, ?f).
   Entity hearth_room: homeroom "hearth-room". Entity loft_room: homeroom "loft".
   Entity still_room: homeroom "still-room". Entity cellar_room: homeroom "cellar".
-  Initially Assert roomBrings(hearth_room, hearthside). Initially Assert roomBrings(hearth_room, outer_wall).
-  Initially Assert roomBrings(hearth_room, dry_ground). Initially Assert roomBrings(hearth_room, rafters).
-  Initially Assert roomNeeds(loft_room, rafters). Initially Assert roomTakes(loft_room, rafters).
-  Initially Assert roomNeeds(still_room, hearthside). Initially Assert roomNeeds(still_room, outer_wall).
-  Initially Assert roomTakes(still_room, outer_wall). Initially Assert roomBrings(still_room, dry_ground).
-  Initially Assert roomNeeds(cellar_room, dry_ground). Initially Assert roomTakes(cellar_room, dry_ground).
+  Initially Assert roomBrings(hearth_room, house_hearth). Initially Assert roomBrings(hearth_room, house_wall).
+  Initially Assert roomBrings(hearth_room, house_ground). Initially Assert roomBrings(hearth_room, house_rafters).
+  Initially Assert roomNeeds(loft_room, house_rafters). Initially Assert roomTakes(loft_room, house_rafters).
+  Initially Assert roomNeeds(still_room, house_hearth). Initially Assert roomNeeds(still_room, house_wall).
+  Initially Assert roomTakes(still_room, house_wall). Initially Assert roomBrings(still_room, house_ground).
+  Initially Assert roomNeeds(cellar_room, house_ground). Initially Assert roomTakes(cellar_room, house_ground).
   // Whose a house is, who keeps it for them and sees to the building, and the place its rooms stand in.
   Relation ownsHome(group, homestead). Relation keepsHome(group, homestead). Relation homeStands(homestead, place).
   Measure roomPrice(homeroom). Initially Set roomPrice(still_room) to 40. Initially Set roomPrice(cellar_room) to 25.
@@ -26,7 +26,7 @@ Module world_houses "A house of the company's own" {
   Action raise_room(actor: group, homekeeper: group, homeheld: homestead, newroom: homeroom, standing_room: place, homeground: place, site: place)
     "Have a {newroom} built on to {standing_room}, {roomPrice(newroom)} coin" {
     Speaker homekeeper.
-    Called "Have a {newroom} dug under {standing_room}, {roomPrice(newroom)} coin" when roomTakes(newroom, dry_ground).
+    Called "Have a {newroom} dug under {standing_room}, {roomPrice(newroom)} coin" when roomTakes(newroom, house_ground).
     Requires able(actor) and ownsHome(actor, homeheld) and keepsHome(homekeeper, homeheld) and able(homekeeper) and at(actor, site)
       and at(homekeeper, site) and homeStands(homeheld, homeground) and roomPrice(newroom) > 0
       and quantity(actor, gold) >= roomPrice(newroom) and roomOf(standing_room, homeheld) and not homeHas(homeheld, newroom)

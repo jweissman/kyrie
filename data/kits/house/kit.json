@@ -7,7 +7,7 @@
     "host": {
       "is": "roomOf(?host, ?house)",
       "requires": ["not roomLacks(?host, ?room)"],
-      "prefers": [{ "when": "footingAt(?host, hearthside)", "weight": 1 }]
+      "prefers": [{ "when": "footingAt(?host, house_hearth)", "weight": 1 }]
     }
   },
   "provides": ["roomIs(?made, ?room)", "roomOf(?made, ?house)", "builtOn(?made, ?host)"],
