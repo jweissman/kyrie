@@ -1842,6 +1842,24 @@ The review's order is taken. The seven gaps stand closed unless the confirming r
 
 Source: asks/2026-12-28-arch-review-payoff.md. Capability: VI-platform/layers.feature. Rows: OR-8125, OR-7850, OR-10601, OR-10604, OR-10641.
 
+### DR-369 · An Atlas indicator says one thing: press this, and something of this kind comes · 2026-12-28 · active
+
+An indicator is a promise about a press, true of what the act does, and never a description of the world. It says that
+there is something and of what kind; the row's words say how far off, how likely, and what the company knows of it. So:
+
+- each kind is declared once, in the setting's Atlas, with the consequences that keep it, and every reader asks that;
+- a mark says whether it is kept now, inside the row, or toward somewhere, as its witness does, and is checked as that;
+- a thing that would answer with nothing more bears no mark, however strange it is;
+- exploration means one thing, a way toward somewhere not yet been; what is only led for a look bears nothing;
+- why a row is led and what it promises are two things, and the first stops deciding the second;
+- gold is not a kind of thing found but the player's own aim, and is held by the gold's own contract (DR-010).
+
+The colours and their look stay as they are. No new look is given to "may", "inside" or "toward" unless a cold player is
+shown to misread them. The trade: a mark goes on telling the player that something is there when the company could only
+guess, said openly as the Atlas's courtesy and counted apart, for hiding it would hide most of what there is to ask.
+
+Source: asks/2026-12-28-atlas-ontology.md. Capability: IV-experience/atlas.feature. Rows: OR-10740, OR-10741, OR-10742, OR-10743, OR-10744, OR-8305, OR-2431, OR-1134.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
