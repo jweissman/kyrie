@@ -521,7 +521,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     const s = app.state;
     if (s.frame?.combat?.outcome) { app.onward(); }
     else if (s.help) { app.setState({ help: false }); }
-    else if (s.exploring) { LensHeld.choose(app); app.setState({ exploring: undefined }); }
+    else if (s.exploring) { LensHeld.hold(app); app.setState({ exploring: undefined }); }
     else if (s.view !== 'here' && s.view !== 'map') { app.setState({ view: 'here', cursor: 0 }); }
     else if (s.frame?.question?.focus.kind === 'talk' && s.frame.question.focus.trading && app.menu.talk) {
       app.choose(app.menu.choices.find(c => c.id === TalkQuestion.back) ?? app.menu.talk.leave);

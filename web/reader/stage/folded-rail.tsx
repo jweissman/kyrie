@@ -37,7 +37,7 @@ export class Folded {
     const s = app.state, here = s.frame?.screen.place.id;
     if (!Folded.holds(app)) { return; }
     // Folded, the lens on is put away with them.
-    if (Folded.open(app)) { LensHeld.choose(app); }
+    if (Folded.open(app)) { LensHeld.hold(app); }
     app.setState(Folded.open(app) ? { rail: undefined, folded: here, exploring: undefined, talking: false }
       : { rail: here, folded: undefined });
   }

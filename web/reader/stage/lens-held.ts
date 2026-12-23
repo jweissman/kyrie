@@ -16,7 +16,7 @@ export class LensHeld {
     return part && (Object.keys(LensHeld.parts) as Lens[]).find(l => LensHeld.parts[l] === part);
   }
   // Turned on or put away by the hand: the session's from now on.
-  static choose(app: ReaderApp, lens?: Lens) {
+  static hold(app: ReaderApp, lens?: Lens) {
     if (app.lens === lens) { return; }
     app.lens = lens;
     void app.engine.request({ kind: 'lens', ...lens ? { lens } : {} }).catch(() => undefined);

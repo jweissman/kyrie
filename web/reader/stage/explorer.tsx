@@ -41,7 +41,7 @@ export class Explorer {
     return undefined;
   }
   // One opened: what it shows opened in the menu with it (the lengths of a wait, the acts of the thing led with).
-  static open(app: ReaderApp, part?: Part) { LensHeld.choose(app, LensHeld.of(part)); Explorer.show(app, part); }
+  static open(app: ReaderApp, part?: Part) { LensHeld.hold(app, LensHeld.of(part)); Explorer.show(app, part); }
   static show(app: ReaderApp, part?: Part) {
     const held = part === 'look' ? AtHand.led(app, AtHand.of(app)) ?? AtHand.of(app)[0] : undefined;
     // Put away, what was told in it stays told (not said again on the place at rest); opened, it begins afresh. A way
