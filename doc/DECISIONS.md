@@ -1908,6 +1908,12 @@ Source: asks/2026-12-28-defects-openings-loops.md. Supersedes: DR-295; DR-092 in
 
 Source: asks/2026-12-28-hero-page.md. Capability: IV-experience/creation.feature, I-play/companions.feature, I-play/sheet-kinds.feature. Rows: OR-8633, OR-9686, OR-1977, OR-8189.
 
+### DR-378 · A fight opens on a threshold of two, turns its page across, and is tried in active time · 2026-12-28 · active
+
+"the right menu action list becomes very simple: Engage vs Flee"; "The entire page 'slides' to the left, signalling combat has begun … your enemies on the right"; "We really should experiment with 'active time' combat where your party takes their own actions … _party-wide commands_". The lead's calls, each of which can be taken back: the threshold holds Engage and Flee, and a third or fourth row only where a perk or the foes themselves give it; the page turns once, still where motion is unwanted; active time is read first in fights nobody plays, whether an order to the whole company changes who wins and at what cost, before a page shows a clock. The trade: the fight page is made again before the rules under it are settled, so the threshold and the turn must hold for either. It takes DR-225's timer further and stays within DR-140's clarity.
+
+Source: asks/2026-12-28-fight-threshold-active-time.md. Capability: I-play/fights.feature, III-simulation/party-tactics.feature. Rows: OR-10899, OR-10930, OR-8489, OR-8025, OR-7954, OR-7955.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
