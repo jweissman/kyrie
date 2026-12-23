@@ -6,6 +6,7 @@ import type { PluginBuilder } from 'bun';
 import { Handbooks } from '../handbook/handbooks';
 import { HandbookPublisher } from '../handbook/publish';
 import { BuildStamp } from '../session/build-stamp';
+import { HeadsFile } from '../campaign/heads-file';
 import { StartSnapshotFiles } from './start-snapshot-files';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -49,6 +50,7 @@ export class SiteBuild {
   // A build for browser tests also carries the test fixtures, so a test can play one, and an author's preview carries
   // the campaign's own directory; the bundle on disk carries data/ alone.
   static async engine(minify: boolean, dirs: string[] = []): Promise<string> {
+    await SiteBuild.heads();
     await AssetCatalog.write(this.root);
     const files = dirs.length ? await AssetCatalog.files(this.root, ['data', ...dirs]) : undefined;
     const result = await Bun.build({ entrypoints: [join(this.root, 'web/engine/engine-worker.ts')], target: 'browser',
@@ -67,6 +69,13 @@ export class SiteBuild {
     const text = await result.outputs[0]!.text();
     const stamp = new Bun.CryptoHasher('sha256').update(text).digest('hex').slice(0, 16);
     return text.replaceAll(BuildStamp.placeholder, stamp).replaceAll(BuildStamp.committed, SiteBuild.commit());
+  }
+  // The adventures' heads made for this tree, if they are not (scripts/heads-build.ts), for the engine to hold: a page
+  // makes none (OR-9541). In a process of its own, which keeps nothing of what it read in this one.
+  static async heads(): Promise<void> {
+    if (new HeadsFile(this.root).read()) { return; }
+    const run = Bun.spawn(['bun', 'scripts/heads-build.ts'], { cwd: this.root, stdout: 'inherit', stderr: 'inherit' });
+    if (await run.exited) { throw new Error('The adventures\' heads were not made'); }
   }
   // The catalog as the engine's worker would compute it, its setting and presentation installed as the worker's are.
   static async catalog(): Promise<string> {

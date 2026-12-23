@@ -46,6 +46,7 @@ jobs:
       # The parse store (ParseStore: parsed Kyr kept between processes) across runs: cold, the library's 635 files take
       # ~30 s to parse against ~3 s warm, in every worker of every job (engine-names took 65 s on a push runner). Kept
       # by the language's own sources and the data; an older store of the same language is restored and grows.
+      # With it, where worlds are started, the adventures' heads made once for the job (scripts/heads-build.ts).
       - uses: actions/cache@v4
         with:
           path: kyrie/node_modules/.cache/kyrie-parse
@@ -109,8 +110,9 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: kyrie/node_modules/.cache/kyrie-parse
-          key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}
+          key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}-heads
           restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
+      - run: bun scripts/heads-build.ts
       - if: matrix.part == 'contracts'
         run: bun run test:intent
       - if: matrix.part == 'contracts'
@@ -166,8 +168,9 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: kyrie/node_modules/.cache/kyrie-parse
-          key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}
+          key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}-heads
           restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
+      - run: bun scripts/heads-build.ts
       - run: bunx playwright-core install --with-deps chromium
       - run: bun test test/frame-browser.test.ts -t "820 by 1180" --reporter=junit --reporter-outfile=junit.xml
         env: { KYRIE_BROWSER: "1" }
@@ -217,8 +220,9 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: kyrie/node_modules/.cache/kyrie-parse
-          key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}
+          key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}-heads
           restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
+      - run: bun scripts/heads-build.ts
       - name: Run tests
         run: |
           # Quarantined specs (test/quarantine.json) are in neither lane; quarantine.yml runs them, optionally.

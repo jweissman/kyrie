@@ -20,8 +20,6 @@ import { Caches } from 'kyr-lang';
 import { PlayTool } from '../../src/cli/play-tool';
 import { Journey } from '../../src/session/journey';
 import { Costs, type Stage } from '../../src/costs';
-import { HeadDrafts } from '../../src/campaign/head-drafts';
-import { StartSnapshotFiles } from '../../src/cli/start-snapshot-files';
 import { AdventureHeads } from '../../src/world/adventure-heads';
 
 type Reading = Record<string, number>;
@@ -29,12 +27,11 @@ interface Once { reading: Reading; walked: string[] }
 export class HeadsStart {
   static readonly stages: readonly Stage[] = ['world', 'install', 'compiled kept', 'parse', 'parse kept', 'bind',
     'prepare', 'populate', 'settle', 'joined', 'campaign'];
-  private static content(this: void): string { return StartSnapshotFiles.hash(process.cwd()); }
   private static async mb(): Promise<number> {
     await Bun.sleep(1); gcAndSweep(); return heapStats().heapSize / 1024 / 1024;
   }
   static async once(heads: boolean, world: string): Promise<Once> {
-    AdventureHeads.drawing = heads; HeadDrafts.content = HeadsStart.content;
+    AdventureHeads.drawing = heads;
     const mark = Costs.mark(), began = performance.now();
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', world, '--as', 'human/warrior/Wenna']));
     const start = performance.now() - began, spent = Costs.since(mark), held = await this.mb();

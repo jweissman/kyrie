@@ -11,8 +11,71 @@ this branch** (seven small changes in src/campaign, below). A head for every one
 its own files, installs at the start and takes the census's `absent` from 59 to 0 on s0. Its whole joins it later and
 leaves the same world as the whole installed alone, for all 59. **The heads are not yet drawn into the world**: at
 today's footprint they would add 3 s to a warm start and about 47 MB to the heap the world keeps. Two maturity rows
-shrink that first (OR-9820, OR-9821). The wiring is three lines (below). (28 December: a start and a decision are
-now cheap enough, and the heap is what stops it: the next two sections.)
+shrink that first (OR-9820, OR-9821). The wiring is three lines (below). (28 December: **they are drawn**: the
+next section.)
+
+## 28 December · The heads drawn into every world (OR-9541)
+
+Every world a life begins in now holds the heads of its adventures: on s0 none of the 59 is absent, where all were.
+They are made once, as the site and the bundles are built, and no page lowers an adventure.
+
+**Made ahead.** `bun scripts/heads-build.ts` makes them and keeps them for the tree (`HeadsFile`, under
+node_modules/.cache, by the content of the engine and data that made them). `HeadDrafts` reads them at each start and
+gives them the world's own seed. The engine's build makes them if they are not made (`SiteBuild.heads`) and holds them as text
+(web/heads.generated.json, `WorkerHeads`), so that a page opened from a file has them too. A tree changed since makes
+them again at its first world: some 3 s where the adventures' lowerings are kept, 20 to 28 s where nothing is. CI makes
+them in a step of their own, before any spec's clock runs.
+
+| | without | with | more |
+|---|---:|---:|---:|
+| cold start on s0, terminal, ms (2 each) | 8,415 | 8,812 | **397** (it was 17,500) |
+| warm start on s0, terminal, ms (4 each) | 3,579 | 3,757 | 178 |
+| a decision, ms | 213 | 226 | 13 |
+| a turn, ms | 74 | 71 | none |
+| thirty turns, ms | 2,239 | 2,388 | 149 |
+| heap at the start, caches let go, MB | 141.0 | 147.0 | 6.0 (6.7 and 6.9 in two more) |
+| heap after the thirty turns, MB | 200.8 | 208.6 | 7.9 |
+| page's engine under Bun, a new country drawn from the site's parses, best of 3, ms | 9,708 | 9,548 | none seen above the noise |
+| the same, a start made ahead taken up, best of 6, ms | 1,772 | 2,007 | 235 |
+| the same, heap with caches let go, MB | 194.7 | 207.1 | **12.4** |
+| the same, most memory held at once (new country, median), MB | 649 | 666 | 17 |
+| engine.js, MB (gzip) | 26.0 (6.73) | 27.8 (6.96) | 1.8 (0.23) |
+| a start made ahead, MB (gzip) | 14.2 (1.01) | 16.6 (1.25) | 2.4 (0.24) |
+
+A page holds 12 MB more, not 7: a world read back from a kept start has a string of its own for each name in each fact,
+where one made in the page shares them, and the page also keeps the heads' text (1.8 MB).
+
+**What moved.** Nothing on any of 234 pages of four walks (s0, s1 and a1), with the heads against without. Three things
+would have, and are mended where they are decided:
+
+- *Faces.* An adventure's people are painted after everyone of the country's own (`Sittings`), so that they take no face
+  from them. Against the page before, with no heads in either, two people's paintings changed, on 3 pages of a1, by
+  that order: Absalom Gosse, of a story held back, is now painted before the adventure the company had come to, and
+  Warden Sall, of that adventure, after him.
+- *The order of what is known.* What is an adventure's comes after what is the country's, each adventure's in the order
+  they were come to (`CompanyKnowledge`).
+- *The order of the adventures begun.* An adventure whose whole joins its head is the last installed, wherever its head
+  stood.
+
+Two pins moved. The wren trace's step checksums are written again (scripts/trace-repin.ts): the world they are of holds
+the heads now, and the trace comes to the same place, watch and words. test/page-paintings had read every person of the
+world as of one country; with the heads some of an adventure's people hang in a painting someone of the country's hangs
+in, as they did once come to, so it now holds the country's own people apart from each other, and each adventure's in
+theirs.
+
+CI found two readers more. The night sky's words took the first sky the world lists, which was an adventure's once the
+country's had changed; the page's weather and they now ask for it by its country (`SkyOver`). The audit of a world's
+stories asked where an adventure's own people would get what they want, before their adventure was there to sell it;
+it waits for the whole. And `kyrie lint --world` draws its worlds without heads, each adventure being linted as itself.
+
+**A decision, again.** On this branch's base the heads had cost a decision 36 ms, not none: two readers walked up from
+both ends of every way of the world for the site each stands in, and every person of the world was painted before the
+first page. A place's site is found once from what holds it (`HexBoundary.siteOf`), and an adventure's people are painted
+when one of them is first asked after (`Sittings`). A decision takes 13 ms more with the heads, 226 against 213.
+
+test/consequence-census holds the rest: on s0, with all 59 heads, the page is the page without them, and at each of the 59
+ways in nothing of the adventure is on it. It holds too that no head's kind of thing has a name the country, its stories or
+another adventure uses, since a head that had one would be left out of the world.
 
 ## 28 December · A decision with the heads drawn (OR-10620)
 

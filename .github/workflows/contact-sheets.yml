@@ -45,8 +45,9 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: kyrie/node_modules/.cache/kyrie-parse
-          key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/information/**', 'kyrie/src/canon/**', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}
+          key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/information/**', 'kyrie/src/canon/**', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}-heads
           restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/information/**', 'kyrie/src/canon/**', 'kyrie/data/catalog/**') }}-
+      - run: bun scripts/heads-build.ts
       - run: bunx playwright-core install --with-deps chromium
       - run: bun scripts/contact-sheets.ts --out "${{ runner.temp }}/contact-sheets" --sizes "${{ inputs.sizes || '390x844,820x1180' }}" --motion "${{ inputs.motion || 'full' }}" ${{ inputs.walks && format('--walks {0}', inputs.walks) || '' }}
       # The key pages at a large desk's size too, each night (the owner, 13 December: "add 1920x1440 to the contact sheets

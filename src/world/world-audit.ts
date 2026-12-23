@@ -76,7 +76,12 @@ export class WorldAudit {
   // for sale, growing, or lying where the company can reach it.
   private static resources(campaign: Campaign, reach: Set<string>): AuditFinding[] {
     const world = campaign.world, wanting = new Map<string, string[]>();
-    for (const w of world.related('wants')) { wanting.set(w.args[0]!, [...wanting.get(w.args[0]!) ?? [], w.args[1]!]); }
+    // Not one of an adventure's not come to, whose goods are not in the world yet: what it wants comes with it.
+    const away = new Set(campaign.installations.filter(m => m.head).map(m => m.id));
+    for (const w of world.related('wants')) {
+      if (away.has(w.args[0]!.split('__')[0]!)) { continue; }
+      wanting.set(w.args[0]!, [...wanting.get(w.args[0]!) ?? [], w.args[1]!]);
+    }
     return [...wanting].filter(([who, kinds]) => !kinds.some(kind => this.obtainable(campaign, { who, kind }, reach)))
       .map(([who, kinds]) => ({ kind: 'resource' as const, subject: who,
         text: `wants ${kinds.join(' or ')}, and nothing the company can reach sells, grows or holds any` }));
