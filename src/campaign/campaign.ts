@@ -394,7 +394,7 @@ export class Campaign implements WatchHost {
     const opponent = action.resolve?.args[0];
     if (won && action.resolve?.name === 'combat' && opponent) {
       this.commit(Spoils.won(this.world, this.creatures, { opponent, events: combat, party: this.current.partyIds,
-        fallen: Beside.fallen(this.world, this.readout, opponent), company: this.playerActor }));
+        fallen: Beside.fallen(this.world, this.readout, opponent), actor: this.playerActor, seen: this.observations }));
     }
     if (action.resolve && Membership.resolves(action.resolve)) {
       this.commit(Membership.resolve({ current: this.current, company: this.playerActor, module: this.module,
