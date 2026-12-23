@@ -1,8 +1,9 @@
 #!/usr/bin/env bun
 // The engine's reads of meaning from words (OR-9547; the owner's architecture review of 24 December, §4): every place
 // in the folders below (the player's four; the campaign, the rules, the session and the processes since 28 December,
-// DR-359) that the page's census (test/small/text-inference-ratchet: a regex or a startsWith over a label, a name, a
-// text; an id's spelling) catches, or that is a read by its form (wide, below), each classed by what it is:
+// DR-359, and the counting of words, src/counted.ts) that the page's census (test/small/text-inference-ratchet: a
+// regex or a startsWith over a label, a name, a text; an id's spelling) catches, or that is a read by its form (wide,
+// below), each classed by what it is:
 //   semantic     something of play decided from words, a name or an id's spelling, where the layer that knows it could
 //                say it in a field (the reads to migrate, family by family; their count only falls)
 //   formatting   grammatical formatting only: an article, a case, a stop, agreement, the engine's own words cut or
@@ -28,7 +29,8 @@ export interface WordRead { at: string; line: string; family?: string; class?: W
 
 export class EngineWordReads {
   static readonly folders = ['src/presentation', 'src/narrative', 'src/frame', 'src/ui',
-    'src/campaign', 'src/rules', 'src/session', 'src/process', 'src/record', 'src/time'];
+    'src/campaign', 'src/rules', 'src/session', 'src/process', 'src/record', 'src/time',
+    'src/counted.ts'];
   // The page's census's patterns (test/small/text-inference-ratchet), the same: a read of words, or an id's spelling.
   private static readonly field = '(label|text|note|notes|said|name|title|about|alone|aside|says|words|response|line'
     + '|stage|progress|told|seen|place)';
@@ -53,7 +55,7 @@ export class EngineWordReads {
   static reads(root = '.'): WordRead[] {
     const out: WordRead[] = [];
     for (const dir of this.folders) {
-      for (const f of [...new Glob(`${dir}/**/*.ts`).scanSync(root)].sort()) {
+      for (const f of [...new Glob(dir.endsWith('.ts') ? dir : `${dir}/**/*.ts`).scanSync(root)].sort()) {
         readFileSync(join(root, f), 'utf8').split('\n').forEach((text, i) => {
           const line = text.trim();
           if (line.startsWith('//') || !this.caught(line)) { return; }

@@ -1,7 +1,6 @@
 import type { ActConsequence, Bodily, Condition, Health } from '../record';
 import { Conditions } from '../ports/conditions';
 import { CombatPresenter } from './combat-presenter';
-import { FieldUse } from '../campaign/field-use';
 import type { ToldLine } from './told-consequences';
 import { LastingTold } from './lasting-told';
 
@@ -31,7 +30,8 @@ export class ToldBodies {
   }
   private static flow(c: ActConsequence, party: readonly string[]): string | undefined {
     switch (c.kind) {
-      case 'level-ready': return `${this.you(party, c.who) ? 'you are' : `${c.name} is`} ${FieldUse.ready(c.level)}`;
+      case 'level-ready': return `${this.you(party, c.who) ? 'you are' : `${c.name} is`} ready for level ${c.level},`
+        + ' taken at the next sheltered rest';
       case 'level': return `${this.you(party, c.who) ? 'you reach' : `${c.name} reaches`} level ${c.level}`;
       case 'health': return this.round(c) ? undefined : this.health(c, this.you(party, c.who));
       case 'condition': return this.condition(c);

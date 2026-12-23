@@ -1,3 +1,4 @@
+import { Counted } from '../counted';
 import { ModuleLine } from 'kyr-lang';
 import { RuleConstants } from '../ports/rule-constants';
 import { Lasting } from '../rules/lasting';
@@ -123,7 +124,7 @@ export class CreatureFacts {
     const scripted = world.related('state', group).length > 0;
     // Many by number, or by name: one great rat called "the rats under the corn-store" is spoken of as they are named
     // ("the rats … is here … stands its ground": M19-149).
-    const many = members.length > 1 || this.plural(EntityIndex.of(world.module.entities).byId.get(group)?.name ?? '');
+    const many = members.length > 1 || Counted.several(EntityIndex.of(world.module.entities).byId.get(group)?.name ?? '');
     // One who is of a people is someone, not something: not "it stands its ground" (a robbers' captain).
     const person = !many && members.some(c => Object.hasOwn(CharacterFacts.given.ancestries(), c.raceId));
     const said = scripted ? [] : (['warning', 'onslaught', 'flinch', 'withdraw', 'sign'] as const).flatMap(name => {
@@ -136,13 +137,6 @@ export class CreatureFacts {
     });
     return [...given ? [] : [ModuleWriter.call('temperament', group, temper)], ...said]
       .map(call => ({ kind: 'assert' as const, call }));
-  }
-  // A name whose head word, before any preposition, is plural ("the rats under the corn-store", "the hounds", "the
-  // barrow-dead").
-  static plural(name: string): boolean {
-    const head = name.toLowerCase().split(/\s+(?:under|in|of|at|from|by|on|beneath|behind|near)\s+/)[0]!
-      .split(/\s+/).at(-1)?.split('-').at(-1) ?? '';
-    return /[^su]s$/.test(head) || ['men', 'folk', 'people', 'mice', 'geese', 'children', 'dead'].includes(head);
   }
   // The temperaments a module declares, and the plain words of each, by their unprefixed ids.
   private static readonly worded = new WeakMap<Module, Map<string, string>>();

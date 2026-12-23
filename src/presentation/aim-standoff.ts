@@ -1,7 +1,7 @@
 import type { Screen } from './screen-types';
 import type { Candidate } from './promotion';
 import { Engaged } from './engaged';
-import { CreatureFacts } from '../campaign/creature-facts';
+import { Counted } from '../counted';
 import type { Promoted } from './glance-types';
 
 // The aim's step while a threat warns the company off where it stands (OR-6020; the lead's ruling, 2 December: the
@@ -24,7 +24,7 @@ export class AimStandoff {
     if (!threat || !screen.warned) { return undefined; }
     const gold = at.acts.find(a => a.continues), own = gold && at.cands.find(c => c.choice === gold.choice);
     if (own ? this.answers(own) : at.acting.some(c => this.answers(c))) { return undefined; }
-    const by = screen.warned.by, who = `${by.charAt(0).toUpperCase()}${by.slice(1)}`, many = CreatureFacts.plural(by);
+    const by = screen.warned.by, who = `${by.charAt(0).toUpperCase()}${by.slice(1)}`, many = Counted.several(by);
     const subjects = new Set(Engaged.subjects(screen));
     const safe = at.cands.find(c => this.answers(c) && c.kind !== 'wait' && (this.round(c) || this.at(c, subjects))
       && !c.marks.some(m => at.grave.includes(m.kind))) ?? at.past?.();

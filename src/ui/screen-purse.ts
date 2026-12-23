@@ -1,5 +1,4 @@
 import type { CampaignView } from '../campaign-view';
-import { CanonInstall } from '../campaign/canon-install';
 import type { Screen } from '../presentation/screen-types';
 
 type Resource = { id: string; name: string; amount: number };
@@ -15,8 +14,13 @@ export class ScreenPurse {
   static of(campaign: CampaignView, resources: Resource[] | undefined): Screen['purse'] {
     return { coin: this.amount(resources, 'gold'), rations: this.amount(resources, 'rations'),
       other: (resources ?? []).filter(r => !['gold', 'rations'].includes(r.id) && r.amount > 0)
-        .map(r => `${r.amount} ${r.name}`), ...CanonInstall.currency(campaign.module),
+        .map(r => `${r.amount} ${r.name}`), ...this.currency(campaign),
       ...this.amount(resources, 'gold') >= this.uncounted ? { uncounted: true as const } : {} };
+  }
+  // The word for the company's money, where its campaign names its own (CanonInstall.named).
+  private static currency(campaign: CampaignView): { currency?: string } {
+    const word = campaign.module.entities.find(e => e.id === 'gold')?.name;
+    return word && word !== 'coin' ? { currency: word } : {};
   }
   private static amount(resources: Resource[] | undefined, id: string): number {
     return resources?.find(r => r.id === id)?.amount ?? 0;

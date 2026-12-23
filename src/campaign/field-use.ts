@@ -125,8 +125,6 @@ export class FieldUse {
       lease.commit(lease.creatures);
     } finally { lease.release(); }
   }
-  // A level earned, not yet taken: its words (ToldBodies).
-  static ready(level: number): string { return `ready for level ${level}, taken at the next sheltered rest`; }
   // Experience as one learns it: multiplied by what their traits say of their learning (Orsino's xpMultiplier: a
   // human's Fast Learner, a tenth more), rounded as Orsino's reward rounds it.
   static learned(c: Pick<Creature, 'traits'>, amount: number): number {

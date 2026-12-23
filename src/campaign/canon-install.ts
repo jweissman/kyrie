@@ -43,11 +43,6 @@ export class CanonInstall {
     const gold = m.currency ? campaign.module.entities.find(e => e.id === 'gold') : undefined;
     if (gold) { gold.name = m.currency!; }
   }
-  // The word for the company's money, on its purse, where its campaign names its own (see named).
-  static currency(module: Module): { currency?: string } {
-    const word = module.entities.find(e => e.id === 'gold')?.name;
-    return word && word !== 'coin' ? { currency: word } : {};
-  }
   // Before a module is installed into a world without the canon: the canon, if the world will take it.
   static async before(host: Host, request: BundleRequest, source: BundleSource): Promise<void> {
     if (host.tickState?.current.canonless || request.id === ModuleCanon.id || host.installed.includes(ModuleCanon.id)
