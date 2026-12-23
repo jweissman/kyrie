@@ -43,15 +43,17 @@ export class World<D extends WorldDefinition = Module> {
     for (const call of state.relations) { this.add(World.key(call), World.copy(call)); }
     for (const m of state.measures) { this.put(World.key(m.call), { call: World.copy(m.call), value: m.value }); }
   }
-  private static fork<D extends WorldDefinition>(from: World<D>): World<D> {
-    const next = Object.create(World.prototype) as World<D>;
-    (next as { module: D }).module = from.module;
+  private static fork<D extends WorldDefinition>(from: World<D>, begun?: object): World<D> {
+    const next = Object.create(World.prototype) as World<D>; (next as { module: D }).module = from.module;
     next.byName = from.byName.fork(); next.measuresByName = from.measuresByName.fork();
     next.owned = new Set(); next.ownedMeasures = new Set();
     next.count = from.count; next.measureCount = from.measureCount;
     next.stamps = from.stamps.fork(); next.sums = [...from.sums]; next.lineage = from.lineage; next.came = from.came;
-    return next;
+    return Object.assign(next, begun);
   }
+  // This world as one just built of its facts: a line of its own, none of them written since. What a campaign begins in
+  // (CommittedWorld.begin): which of its facts its assembling wrote last says nothing of what was read longest ago.
+  begun(): World<D> { return World.fork(this, { stamps: new Stamps(), lineage: ++World.lines, came: [] }); }
   private static taking(call: Call, own: boolean): Call { WorldDiff.saw(call); return own ? call : World.copy(call); }
   private static copy(call: Call): Call { WorldDiff.saw(call); return { ...call, args: [...call.args] }; }
   // Every fact and measure, as the world holds them: for reading only (`snapshot` is a copy to keep or change).
