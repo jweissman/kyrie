@@ -15,7 +15,7 @@ import { QuantityProvinces } from './provinces';
 import { QuantityDays } from './days';
 import { QuantityWay } from './way';
 import { QuantityReturns } from './returns';
-import { QuantityHands } from './hands';
+import { QuantityHands } from './hands'; import { QuantityWaits } from './waits';
 import { QuantityTrace } from './expedition-trace'; import { Played } from '../../test/support/played';
 
 // Five expeditions on the reference seed (OR-1390, the economy review's Priority 0: doc/reviews/conflict-economy-
@@ -203,6 +203,8 @@ export class QuantityExpeditions {
         await this.act(s, this.ids(s).find(id => id.startsWith(v)));
       }
     }
+    // With no one left below to take on until first light, and the page saying so, a night slept (QuantityWaits).
+    await QuantityWaits.sleep(s, this as unknown as Stager);
     await QuantityStaging.raise(s, this as unknown as Stager);
     // One more taken on where the last trip ended at what the company would not fight (QuantityHands, OR-10543).
     await QuantityHands.take(s, this as unknown as Stager);

@@ -2668,6 +2668,7 @@
     "test/small/regard-toasts.test.ts": 1570,
     "test/small/gold-waits-opening.test.ts": 1300,
     "test/small/expedition-hands.test.ts": 1100,
-    "test/small/fellows-planned.test.ts": 3800
+    "test/small/fellows-planned.test.ts": 3800,
+    "test/small/empty-below.test.ts": 4500
   }
 }

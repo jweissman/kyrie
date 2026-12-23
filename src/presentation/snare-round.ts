@@ -1,0 +1,42 @@
+import type { Candidate } from './promotion';
+import { Promotion } from './promotion';
+import type { Promoted } from './glance-types';
+import type { Screen } from './screen-types';
+
+// A snare on the way on, and the safe act at it (a close look, the pole), never the risk.
+export class SnareRound {
+  // The acts that go by it, or through it at a risk.
+  private static readonly crossing: ReadonlySet<string> = new Set(['go', 'risk']);
+  // On the way on into a room not been to, and nothing else leading there (OR-7363: at the foot of the singing halls'
+  // stair, the carved wall on the way to the choir, nothing was gold, and the way on was the risk alone, red, or a look
+  // nothing led). next: the lead's next place, whose way is first; grave: the marks never led in gold.
+  static safe(at: { eligible: readonly Candidate[]; cands: readonly Candidate[] },
+    on: { to: Map<string, Screen['exits'][number]>; grave: readonly string[]; unlit?: Set<string>; next?: string }):
+    Candidate | undefined {
+    const trapped = new Set(at.cands.filter(c => !!c.exit && c.marks.some(m => m.kind === 'trap')
+      && !c.marks.some(m => m.kind === 'fight')).map(c => c.exit!));
+    return at.eligible.filter(c => !!c.exit && trapped.has(c.exit) && !on.to.get(c.exit)?.visited
+      && !!c.command && !this.crossing.has(c.does ?? '') && !c.marks.some(m => on.grave.includes(m.kind))
+      && !on.unlit?.has(on.to.get(c.exit)?.destination.id ?? ''))
+      .sort((a, b) => Number(on.to.get(b.exit!)?.destination.id === on.next)
+        - Number(on.to.get(a.exit!)?.destination.id === on.next))[0];
+  }
+  // While a band the company refuses warns it off here, the way on past the band's own snare (OR-10570: at the foot of
+  // the same stair the dust stood by a rune the pole sets off from where the company stands, and the choir beyond was
+  // open; the page had led back up the stair three trips running). The act that does it, else what would tell of the
+  // snare, and only one done within the band's patience (Patience's mark, warned): the rest is a fight. Never into a
+  // room held by such a band (hostile: Guarded's).
+  static past(screen: Screen, cands: readonly Candidate[], grave: readonly string[],
+    hostile: (place: string) => boolean): Candidate | undefined {
+    if (!screen.warned || !hostile(screen.place.id)) { return undefined; }
+    const to = new Map(screen.exits.map(e => [e.id, e]));
+    const eligible = cands.filter(c => !c.barred && !c.held && !c.marks.some(m => m.kind === 'warned')
+      && !hostile(to.get(c.exit ?? '')?.destination.id ?? ''));
+    const done = eligible.filter(c => c.does === 'change_thing');
+    return this.safe({ eligible: done, cands }, { to, grave }) ?? this.safe({ eligible, cands }, { to, grave });
+  }
+  // That act led plain, ahead of the way back, with no aim followed; the acts as they were where there is none.
+  static led(acts: Promoted[], way: Candidate | undefined): Promoted[] {
+    return !way ? acts : [Promotion.ledFor(way, 'own'), ...acts.filter(a => a.choice !== way.choice)].slice(0, Promotion.all);
+  }
+}

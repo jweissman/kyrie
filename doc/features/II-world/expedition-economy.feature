@@ -205,9 +205,10 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
   Scenario: The second rung comes within six expeditions, and the fifth is worth making, over eleven lives
     Wanted: The purse was read over three lives, and three are a lottery: s0's after five trips read 295, 119 and 818
       under changes that hardly touched a fight of the first level. Over eleven the median purse is 249 after five
-      (main's 140), the second rung comes after seven expeditions (main's twelve) and the fifth brings home 20 (main's
-      nothing), against the bands of three to six and of 26 (OR-1124, OR-1622). What a life that stands still at the
-      first level can still do (OR-10543), what each level holds, and what the world does while the company is away;
+      (main's 140), and the second rung comes after seven expeditions (main's twelve), against the band of three to
+      six (OR-1124): unmet. The fifth brings home 48, against 26 (OR-1622): met. With others straying in by day and the
+      page's night slept (OR-10570) both read the same, no trip fights nothing, and the eleven purses sum to 3,637 for
+      3,953. What a life held at the second level's first band can still do (OR-10610), and what each level holds;
       the world gate holds the two readings by ratchet until then | the lead, 28 December
     Status: open (28 Dec)
     When: M22-beta, Game

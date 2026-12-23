@@ -69,7 +69,8 @@ describe('World › The deep renewed', () => {
     // Off the level a night: the robbers, the depth's other kind, have moved in, their things still with them beyond.
     await away(t);
     expect(t.where('t__pit_top_newcomers')).toBe('t__hall');
-    const carried = lying(t, 't__pit_top_beyond').filter(x => x.startsWith('t__pit_top_newcomers_'));
+    // (Those who stray in by day wait there too, with their own: DeepStrays, test/small/empty-below.)
+    const carried = lying(t, 't__pit_top_beyond').filter(x => /^t__pit_top_newcomers_(?!by_day)/.test(x));
     expect(carried.length).toBeGreaterThan(0);
     expect(lying(t, 't__hall')).toEqual([]);
     // Beaten, what they brought down is set down where they fell, to be taken.

@@ -26,6 +26,7 @@ import { AimStandoff } from './aim-standoff'; import { AimHurt } from './aim-hur
 import { MapEarned } from './map-earned';
 import { AimWaits } from './aim-waits';
 import { AimKindle } from './aim-kindle';
+import { SnareRound } from './snare-round';
 import { HeldActs } from './held-acts';
 import type { AimStand } from './aim-stand';
 import { Processes } from '../process';
@@ -214,7 +215,8 @@ export class AimContinuity {
     demand: ReturnType<typeof AimContinuity.demand>): { acts: Promoted[]; continuance: Continuance } | undefined {
     const cands = at.cands.filter(c => !c.held);
     const stand = AimStandoff.of(screen, { acts: at.acts, cands, grave: this.grave,
-      acting: this.acting(campaign, screen, at.lead, cands) });
+      acting: this.acting(campaign, screen, at.lead, cands),
+      past: this.round.bind(this, campaign, screen, cands) });
     const bed = at.s.down ? this.bed(campaign, screen, cands) : {};
     const care = stand ?? AimCare.of(campaign, screen, { cands, ...bed });
     // And where the map is earned, the aim's step lying across the hex: earning it (MapEarned, OR-7280).
@@ -266,9 +268,13 @@ export class AimContinuity {
   private static unaimed(campaign: CampaignView, screen: Screen, at: Led): Aimed {
     const care = at.s.down ? this.care(campaign, screen, at) : undefined;
     if (care) { return care; }
-    const acts = AimHurt.homeward(campaign.playerActor, screen, at.acts,
+    const home = AimHurt.homeward(campaign.playerActor, screen, at.acts,
       () => this.bed(campaign, screen, at.cands.filter(c => !c.held)).bed);
+    const acts = SnareRound.led(home, this.round(campaign, screen, at.cands));
     return HeldActs.follow(screen) ? { acts, continuance: { kind: 'frontier', said: this.unfollowed } } : { acts };
+  }
+  private static round(campaign: CampaignView, screen: Screen, cands: Candidate[]): Candidate | undefined {
+    return SnareRound.past(screen, cands, this.grave, Guarded.hostile.bind(Guarded, campaign));
   }
   static readonly unfollowed = 'No aim is followed. One you hold is yours to take up.';
   private static care(campaign: CampaignView, screen: Screen, at: Led):
@@ -328,7 +334,7 @@ export class AimContinuity {
     // Never a retreat drawn as worth a look (test/small/frontier): the way out of what the aim is about is led plain.
     const way = this.homeward(campaign, at.cands);
     const back = !!way && (way.whys.includes('retreat') || !!at.out?.has(way.exit ?? ''));
-    return way ? [back ? Promotion.wayOn(way) : Promotion.wayOut(way)] : at.acts;
+    return way ? [back ? Promotion.ledFor(way, 'way') : Promotion.wayOut(way)] : at.acts;
   }
   private static homeward(campaign: CampaignView, cands: Candidate[]): Candidate | undefined {
     const here = Knowing.here(campaign), town = this.townly(campaign);
@@ -441,8 +447,8 @@ export class AimContinuity {
       && !c.marks.some(m => this.grave.includes(m.kind)))
       .sort((a, b) => Number(to.get(b.exit!)?.destination.id === next)
         - Number(to.get(a.exit!)?.destination.id === next));
-    const way = into[0] ?? this.sprung(at, { to, unlit }) ?? this.onward(campaign, screen,
-      at.eligible.filter(c => !unlit?.has(to.get(c.exit ?? '')?.destination.id ?? '')), next);
+    const way = into[0] ?? SnareRound.safe(at, { to, grave: this.grave, next, ...unlit ? { unlit } : {} })
+      ?? this.onward(campaign, screen, at.eligible.filter(c => !unlit?.has(to.get(c.exit ?? '')?.destination.id ?? '')), next);
     if (!way) {
       const risky = AimAside.risked(at.cands, this.grave, c => to.get(c.exit ?? '')?.destination.id === next);
       return { acts: at.acts, continuance: { kind: 'frontier', said: risky ?? said } };
@@ -450,19 +456,6 @@ export class AimContinuity {
     const rest = at.acts.filter(a => a.choice !== way.choice).map(a => this.plain(a));
     return { acts: Promotion.continued([Promotion.gild(way), ...rest].slice(0, Promotion.all)),
       continuance: { kind: 'gilded', witness: way.choice, said } };
-  }
-  // A snare on the way on into a room not been to, and nothing else leading there: the safe act at it (a close look,
-  // the pole), never the risk (OR-7363: at the foot of the singing halls' stair, the carved wall on the way to the
-  // choir, nothing was gold, and the way on was the risk alone, red, or a look nothing led).
-  private static sprung(at: { eligible: Candidate[]; cands: Candidate[]; lead: AimLead },
-    on: { to: Map<string, Screen['exits'][number]>; unlit?: Set<string> }): Candidate | undefined {
-    const trapped = new Set(at.cands.filter(c => !!c.exit && c.marks.some(m => m.kind === 'trap')
-      && !c.marks.some(m => m.kind === 'fight')).map(c => c.exit!));
-    return at.eligible.filter(c => !!c.exit && trapped.has(c.exit) && !on.to.get(c.exit)?.visited
-      && !!c.command && !/^(go|risk)\(/.test(c.command) && !c.marks.some(m => this.grave.includes(m.kind))
-      && !on.unlit?.has(on.to.get(c.exit)?.destination.id ?? ''))
-      .sort((a, b) => Number(on.to.get(b.exit!)?.destination.id === at.lead.next[0])
-        - Number(on.to.get(a.exit!)?.destination.id === at.lead.next[0]))[0];
   }
   // With no room not been to a step from here but one past a danger (the robbers' camp past its glyph), the way back
   // through rooms been to toward one not been to by the ways the company knows (come back into the forecourt, the
