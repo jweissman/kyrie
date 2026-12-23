@@ -17,12 +17,14 @@ import { PlayerView } from '../presentation/player-view';
 // read as the engine types it (ActAnswers), never from anything said, and held to what the setting's Atlas says keeps
 // that aspect (Keeps, data/rules/atlas.mercy; OR-10740). Instruments only: nothing here is shown.
 // traces: for each promise broken, what the act was drawn for (its why), what it does, and what came of it. chance:
-// what a check that failed did not bring on the one roll a copy of the world replays (its promise is its success's).
+// what the one roll a copy of the world replays did not bring (a check that failed, its promise its success's; a risk
+// run that did not strike, its danger no less for it: the way felt along in the dark, OR-10744's census).
 export interface Fidelity { drawn: Aspect[]; broken: string[]; traces: string[]; chance: string[] }
 export interface Judged { verdict: 'kept' | 'chance' | 'broken'; came: string[]; changes: string[] }
-// An act done in a copy of the world: what came of it, whether it was a check that failed, whether it brought the
-// company nearer the unseen, or to someone who might join; and its changes, for a trace.
-interface Done { came: ReadonlySet<ActAnswer>; failed: boolean; nearer: boolean; met: boolean; changes: string[] }
+// An act done in a copy of the world: what came of it, whether it was a check that failed or put someone at a
+// risk, whether it brought the company nearer the unseen, or to someone who might join; and its changes, for a trace.
+interface Done { came: ReadonlySet<ActAnswer>; failed: boolean; risked: boolean; nearer: boolean; met: boolean;
+  changes: string[] }
 export class RunnerFidelity {
   // The aspects that promise something, each with what keeps it, as the setting's Atlas declares them.
   static get keeps(): Readonly<Record<Aspect, readonly string[]>> {
@@ -56,7 +58,8 @@ export class RunnerFidelity {
     for (const p of presses) {
       const key = `${p.command} ${p.leaf ?? ''}`, did = done.get(key) ?? await this.done(await fork(), p);
       done.set(key, did);
-      out.push({ verdict: this.kept(p, did, keeps[p.aspect] ?? []) ? 'kept' : did.failed ? 'chance' : 'broken',
+      const rolled = did.failed || (did.risked && p.aspect === 'danger');
+      out.push({ verdict: this.kept(p, did, keeps[p.aspect] ?? []) ? 'kept' : rolled ? 'chance' : 'broken',
         came: [...did.came], changes: did.changes });
     }
     return out;
@@ -88,7 +91,7 @@ export class RunnerFidelity {
       await session.command({ key: leaf, quiet: true, unsealed: true });
     }
     const events = log.slice(from), present = Knowing.of(c).present;
-    return { came: ActAnswers.of(events, at), failed: op?.resolve?.name === 'check'
+    return { came: ActAnswers.of(events, at), risked: op?.resolve?.name === 'expose', failed: op?.resolve?.name === 'check'
       && events.some(e => e.result === 'failure'), nearer: on && this.unseen(session) < before,
       met: [...Companions.possible(c)].some(w => present.has(w)), changes: events.flatMap(e => e.changes ?? []) };
   }

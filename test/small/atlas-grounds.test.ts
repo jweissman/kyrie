@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
+import { Glanced } from '../support/glanced';
+import { AtlasSurfaces } from '../../scripts/atlas-surfaces';
 import { Grounds } from '../../src/presentation/grounds';
 import { Attest } from '../../src/presentation/attest';
 import { SceneModel } from '../../src/presentation/scene';
@@ -51,6 +53,17 @@ describe('a coloured claim\'s grounds', () => {
       [{ aspect: 'knowledge', signal: 'uncertain' }]]);
     const reply = (id: string) => Attest.reply(t.glance, { id, command: id, label: id, tone: 'person', teaches: true });
     expect(reply('t__eamon_news')[0]?.grounds?.[0]?.said).toBe('Eamon may tell you something');
+  });
+  // OR-10744, DR-369: the grounds that refuse nothing are named the Atlas's courtesy, and the census counts them apart.
+  it('names a ground that refuses nothing the Atlas\'s courtesy, and one the company holds never', async () => {
+    const free = await start(), held = await start('Initially Assert established(rumour). '
+      + 'Initially Assert knows(party, rumour).');
+    const courtesy = (t: Tiny, id: string) => grounds(t, id).map(g => g.courtesy);
+    expect([courtesy(free, 't__eamon_news'), courtesy(held, 't__eamon_beeches')]).toEqual([[true], [undefined]]);
+    const by = (t: Tiny) => AtlasSurfaces.of(Glanced.of(t.session).frame()).filter(d => d.aspect === 'knowledge')
+      .map(d => `${d.row.replace(/^.*:/, '')} ${d.by}`);
+    expect(by(free)).toContain('Ask Eamon for any news courtesy');
+    expect(by(held)).toContain('Ask Eamon what is under the beeches known');
   });
   it('draws a claim with no ground plain in production, and keeps it in census mode', async () => {
     const t = await start(), scene = SceneModel.build(t.screen);

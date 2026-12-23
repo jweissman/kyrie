@@ -55,8 +55,14 @@ export class GroundRules {
       case 'knowledge': return this.learnt(at, c, whys);
       case 'payoff': return this.gained(at, c, whys);
       case 'companionship': return c.subject ? this.companion(at, c.subject) : undefined;
-      case 'wonder': return { source: 'perception', signal: 'immediate', said: 'something uncanny before you' };
+      case 'wonder': return this.courtesy('perception', 'something uncanny before you', 'immediate');
     }
+  }
+  // The Atlas's courtesy (OR-10744, DR-369): the four grounds that refuse nothing and so prove nothing of what the
+  // company knows (anything uncanny before it; whoever may pay it, tell it something or go with it). Said openly, for
+  // hiding them would hide most of what there is to ask, and counted apart from what it knows (the honesty census).
+  private static courtesy(source: Source, said: string, signal: Signal = 'uncertain'): Made {
+    return { source, signal, said, courtesy: true };
   }
   // The aim followed, the company's own choosing (else its own errand, as the opening's charge leads it, or an aim it
   // holds): its next step here, or a way toward it.
@@ -133,7 +139,7 @@ export class GroundRules {
     const aim = who ? this.aimFor(at, who) : undefined;
     if (aim) { return { source: 'inference', signal: 'inferred', said: `an errand for ${name ?? 'them'}: ${aim.text}` }; }
     // Else what the world would pay is not the company's to know (the wagoner's thanks, a deed's): no more than may.
-    return who ? { source: 'inference', signal: 'uncertain', said: `${name} may have something for you` } : undefined;
+    return who ? this.courtesy('inference', `${name} may have something for you`) : undefined;
   }
   // Someone who might join the company: known from them (acquainted, and willing: they said so), or from something the
   // company knows that names them (the inn's traveller, known before setting out), or before it and able to be asked
@@ -151,15 +157,14 @@ export class GroundRules {
       return { ...this.source(k.source), signal: 'latent', said: k.text, fact: k.id, ...k.from ? { from: k.from } : {} };
     }
     // Before the company, and able to be asked: no more than that they might.
-    return this.knowing(at).present.has(who)
-      ? { source: 'perception', signal: 'uncertain', said: `${name} might go with you` } : undefined;
+    return this.knowing(at).present.has(who) ? this.courtesy('perception', `${name} might go with you`) : undefined;
   }
   // Someone perceived off along a way who might join (Glance.sensed): who the company knows of, as above; else the
   // company's one declared reach (the Atlas's Reach: a possible companion a place off, for anyone), which tells that
   // someone may be found that way and no more, drawn faint.
   static sensed(at: GroundsAt, who: string | undefined, far: number): Made {
-    return (who && this.companion(at, who)) || { source: 'perception', signal: 'uncertain',
-      said: `perhaps someone ${far > 1 ? 'farther on' : 'that way'} who might go with you` };
+    return (who && this.companion(at, who)) || this.courtesy('perception',
+      `perhaps someone ${far > 1 ? 'farther on' : 'that way'} who might go with you`);
   }
   // A topic's knowledge: a question put on grounds the company holds (TopicGrounds: a fact known, a place been; or the
   // one asked has told it what the matter is, or has asked it something), or one an aim it holds puts; else a question
@@ -178,7 +183,7 @@ export class GroundRules {
     // A question anyone may put to whoever is before them, though what it would tell is the engine's to know (a hook,
     // offered for the company's not knowing it, among them): no more than may. Whether its words name more than the
     // company has met is GroundWords's, in the census and strict modes.
-    return who ? { source: 'perception', signal: 'uncertain', said: `${name} may tell you something` } : undefined;
+    return who ? this.courtesy('perception', `${name} may tell you something`) : undefined;
   }
   // The grounds a topic's condition asks of whoever puts it, positively, as TopicGrounds reads them for its row's
   // words: its knowing a fact, its having been somewhere.
