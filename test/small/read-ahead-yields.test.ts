@@ -1,0 +1,36 @@
+import { describe, expect, it, spyOn } from 'bun:test';
+import { Tiny } from '../support/tiny';
+import { EngineTakeUp } from '../../web/engine/engine-take-up';
+import { AttentionReads } from '../../src/presentation/attention-reads';
+import { Narrator } from '../../src/presentation/narrator';
+import { ScreenModel } from '../../src/ui/screen-model';
+import type { PlaySession } from '../../src/session/play-session';
+
+// What the next page reads is worked out while the player reads, a step at a time (OR-7614): in one piece it had kept a
+// press waiting half a second after a country was taken up. A press heard after a step leaves the rest to it; with
+// none, everyone the world holds has their painting before a page shows any of them (OR-5350).
+describe('what the next page reads, worked out ahead', () => {
+  const yard = 'Place aheadyard "the yard" is room at 0, 0 outdoors. Company party "You" of 1 at aheadyard.';
+  // The world's first holdings just taken up (PlaySession.soon), and nothing charged.
+  const taken = (s: PlaySession) => ({ campaign: s.campaign, soon: () => Promise.resolve(true),
+    charging: () => () => undefined }) as unknown as PlaySession;
+  const watched = () => ({ ready: spyOn(AttentionReads, 'ready'), cast: spyOn(EngineTakeUp, 'cast'),
+    built: spyOn(ScreenModel, 'build'), told: spyOn(Narrator, 'leaf') });
+  it('is all read where no one presses, the casting among it', async () => {
+    const t = await Tiny.start(yard, { horizon: [] }), seen = watched();
+    try {
+      await new EngineTakeUp(() => ({ toward: [] }), () => undefined).soon(taken(t.session));
+      expect([seen.ready, seen.cast, seen.built, seen.told].map(x => x.mock.calls.length > 0))
+        .toEqual([true, true, true, true]);
+    } finally { Object.values(seen).forEach(x => { x.mockRestore(); }); }
+  });
+  it('stops after the step under way where one is pressed', async () => {
+    const t = await Tiny.start(yard, { horizon: [] }), seen = watched();
+    try {
+      const up = new EngineTakeUp(() => ({ toward: [] }), () => undefined), reading = up.soon(taken(t.session));
+      while (!seen.ready.mock.calls.length) { await new Promise(r => { setTimeout(r, 0); }); }
+      await up.yieldTo(); await reading;
+      expect(seen.built.mock.calls.length + seen.told.mock.calls.length).toBe(0);
+    } finally { Object.values(seen).forEach(x => { x.mockRestore(); }); }
+  });
+});
