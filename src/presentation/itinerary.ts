@@ -451,7 +451,7 @@ export class Itineraries {
     // Not underground, nor to anywhere underground: a cellar under the corn-store had offered the inn's taproom,
     // thirty minutes off, and the town's walks had offered the ossuary (OWN-57's play).
     if (!town || byId.get(here)?.space?.shelter === 'underground') { return []; }
-    const rooms = this.rooms(byId, town.id);
+    const rooms = this.rooms(campaign, byId, town.id);
     return EntityIndex.of(campaign.module.entities).typed('place').filter(e => rooms.has(e.id) && e.id !== here
       && e.space!.shelter !== 'underground' && this.entrance(campaign, byId, e.id))
       // By the town's own ways, the open country not searched for them: a walk about a town had searched every way of
@@ -461,13 +461,13 @@ export class Itineraries {
   }
   // A town's rooms, found once for the module's places (again where they grow): every room of the world had been
   // walked up through its places for every page in a town, to find the town's (OR-863).
-  private static rooms(byId: Map<string, Entity>, town: string): ReadonlySet<string> {
+  private static rooms(campaign: CampaignView, byId: Map<string, Entity>, town: string): ReadonlySet<string> {
     const towns = this.towns.get(byId) ?? new Map<string, ReadonlySet<string>>();
     this.towns.set(byId, towns);
     let rooms = towns.get(town);
     if (!rooms) {
-      rooms = new Set([...byId.values()].filter(e => e.type === 'place' && e.space?.kind === 'room'
-        && Spatial.ancestry(byId, e.id).some(a => a.id === town)).map(e => e.id));
+      const held = EntityIndex.of(campaign.module.entities).held(town);
+      rooms = new Set([...held].filter(id => byId.get(id)!.type === 'place' && byId.get(id)!.space?.kind === 'room'));
       towns.set(town, rooms);
     }
     return rooms;

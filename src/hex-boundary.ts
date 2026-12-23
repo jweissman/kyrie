@@ -93,8 +93,23 @@ export class HexBoundary {
     }
     return out;
   }
-  private static siteOf(byId: Map<string, Entity>, id: string): string | undefined {
-    return Spatial.ancestry(byId, id).find(e => e.space!.kind === 'site')?.id;
+  // The site a place is, or stands within: found once for each place of a module's (an index of them), by what holds
+  // it. Every reader of the world's ways had walked up from both ends of each, some ten thousand walks for the ways of
+  // the country and its adventures' heads (AdventureHeads).
+  private static readonly sites = new WeakMap<Map<string, Entity>, Map<string, string | undefined>>();
+  static siteOf(byId: Map<string, Entity>, id: string): string | undefined {
+    let sites = this.sites.get(byId);
+    if (!sites) { this.sites.set(byId, sites = new Map()); }
+    const up: string[] = [];
+    let at = byId.get(id), site: string | undefined;
+    while (at?.space && !sites.has(at.id)) {
+      up.push(at.id); sites.set(at.id, undefined);
+      if (at.space.kind === 'site') { site = at.id; break; }
+      at = at.space.parent ? byId.get(at.space.parent) : undefined;
+    }
+    site ??= at?.space ? sites.get(at.id) : undefined;
+    for (const place of up) { sites.set(place, site); }
+    return site;
   }
   // A generated country's land: drawn with it, in tracts of open country.
   private static land(module: Module, region: string) {

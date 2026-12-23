@@ -10,6 +10,10 @@ interface Painting {
   placed: Set<string>; creatures: Map<string, Creature>; sole: Map<string, string>; shun?: Set<string>;
 }
 
+// Those painted, and the painting of the rest (an adventure's people, and a country's beyond), done when one of them is
+// first asked after: they take nothing from anyone painted before them.
+interface Sat { chosen: Map<string, string | undefined>; rest?: () => void }
+
 // Who in a world is painted in what, the same wherever they are met: their own likeness, or one for their work and
 // what they are to others (see Likeness). No two people of one country hang in one painting: a country (all that is
 // within the place its people's places are within: a generated country, an authored world) has its people's own
@@ -22,13 +26,15 @@ interface Painting {
 // whoever else was on the page, so a brother met on the landing among five others was an old man in a window, and a
 // young shepherd once he had joined (play 10). One of the company's own family is painted as what they are to the
 // company (your mother), as well as what the world says of them.
+interface Cast extends Sat { asked: Map<string, string | undefined> }
 export class Sittings {
-  private static readonly cast = new WeakMap<object, { chosen: Map<string, string | undefined>;
-    asked: Map<string, string | undefined> }>();
+  private static readonly cast = new WeakMap<object, Cast>();
   // The painting someone is met in, if any; someone the world's people are not (one asked of by name alone) is given
   // one none of them hangs in.
   static of(campaign: Peopled, id: string): string | undefined {
-    const { chosen, asked } = this.sat(campaign);
+    const sat = this.sat(campaign), { chosen, asked } = sat;
+    if (chosen.has(id)) { return chosen.get(id); }
+    this.whole(sat);
     if (chosen.has(id)) { return chosen.get(id); }
     if (!asked.has(id)) {
       const taken = new Set([...chosen.values(), ...asked.values()].filter((p): p is string => !!p));
@@ -39,14 +45,19 @@ export class Sittings {
   // Every painting the world's people hang in: what the world holds, not whom a page has asked after, so the same
   // commands draw the same country beyond the march (see Frontier).
   static held(campaign: Peopled): string[] {
-    return [...new Set([...this.sat(campaign).chosen.values()].filter((p): p is string => !!p))].sort();
+    return [...new Set([...this.whole(this.sat(campaign)).chosen.values()].filter((p): p is string => !!p))].sort();
   }
   private static sat(campaign: Peopled) {
     let sat = this.cast.get(campaign.module);
     if (!sat) {
-      sat = { chosen: this.sitting(campaign), asked: new Map() };
+      sat = { ...this.sitting(campaign), asked: new Map() };
       this.cast.set(campaign.module, sat);
     }
+    return sat;
+  }
+  private static whole(sat: Cast): Cast {
+    sat.rest?.();
+    delete sat.rest;
     return sat;
   }
   // Everyone the paintings are of, in the order the world came to hold them: each country's own likenesses taken
@@ -60,7 +71,9 @@ export class Sittings {
   // in the first taproom had changed face when the tinkers far off were taken up (OR-8742). A country drawn beyond the
   // march is painted after these too, so that its coming changes none of theirs (a1's tower's necromancer had lost
   // his scholar's painting to it).
-  private static sitting(campaign: Peopled): Map<string, string | undefined> {
+  // An adventure's people after all of these but those beyond: they are in the world from its start (AdventureHeads),
+  // and take nothing the country's own were given before they were.
+  private static sitting(campaign: Peopled): Sat {
     const chosen = new Map<string, string | undefined>(), given = new Map<string, string>();
     const creatures = new Map(campaign.readout.creatures.map(c => [c.id, c]));
     const late = this.late(campaign), countries = this.countries(campaign, creatures), of = new Map<string, number>();
@@ -70,20 +83,26 @@ export class Sittings {
       for (const id of people) { of.set(id, n); }
     });
     const all = campaign.module.entities.map(e => e.id).filter(x => of.has(x));
-    const eager = all.filter(id => !late.has(this.module(id)));
-    const placed = new Set(all.filter(id => this.portrayed(campaign, id, creatures)
-      || Likeness.placed(this.asked(campaign, id, creatures))));
-    // The adventures' people after everyone else of the country, those that may wait among them: they are in the world
-    // from its start (AdventureHeads) and take nothing the country's own were given before they were.
-    const mine = new Set(eager.filter(id => this.adventure(campaign, id)));
-    const sorted = [...eager.filter(id => !mine.has(id)), ...mine];
-    const ids = this.order(sorted, id => placed.has(id)), sole = this.sole(campaign, sorted, creatures);
-    const at = { chosen, given, taken, of, placed, creatures, sole };
-    this.paint(campaign, ids.filter(id => !this.beyond(id) && !mine.has(id)), at);
+    const eager = all.filter(id => !late.has(this.module(id))), mine = eager.filter(id => this.adventure(campaign, id));
+    const adventures = new Set(mine), own = eager.filter(id => !adventures.has(id)), work = new Map<string, string>();
+    const at: Painting = { chosen, given, taken, of, creatures, placed: new Set(all.filter(id => !adventures.has(id)
+      && this.placed(campaign, id, creatures))), sole: this.sole(campaign, own, creatures, work) };
+    const ids = this.order(own, id => at.placed.has(id));
+    this.paint(campaign, ids.filter(id => !this.beyond(id)), at);
     this.waited(campaign, all.filter(x => late.has(this.module(x))), late, at);
-    this.paint(campaign, ids.filter(id => mine.has(id)), at);
-    this.paint(campaign, ids.filter(id => this.beyond(id)), at);
-    return chosen;
+    return { chosen, rest: this.last.bind(this, campaign, { at, mine, work, beyond: ids.filter(this.beyond) }) };
+  }
+  private static last(campaign: Peopled, { at, mine, work, beyond }: { at: Painting; mine: string[];
+    work: Map<string, string>; beyond: string[] }) {
+    const placed = new Set(mine.filter(id => this.placed(campaign, id, at.creatures)));
+    const sole = new Map([...at.sole, ...this.sole(campaign, mine, at.creatures, work)]);
+    const all = { ...at, sole, placed: new Set([...at.placed, ...placed]) };
+    this.paint(campaign, this.order(mine, id => placed.has(id)), all);
+    this.paint(campaign, beyond, all);
+  }
+  // Whether anything says what someone is painted as (see order).
+  private static placed(campaign: Peopled, id: string, creatures: Map<string, Creature>): boolean {
+    return this.portrayed(campaign, id, creatures) || Likeness.placed(this.asked(campaign, id, creatures));
   }
   // Those that may wait, each placement from what the world's first people left, in a share of the paintings of its
   // own (shares), never one another holds: painted from the same leavings in sorted order, the brood's shepherd and a
@@ -166,7 +185,7 @@ export class Sittings {
   private static adventure(campaign: Peopled, id: string): boolean {
     return id.startsWith('p') && this.entities(campaign).has(`region__gate_${this.module(id).slice(1)}`);
   }
-  private static beyond(id: string): boolean { return /^x[mp]\d+y[mp]?\d+__/.test(id); }
+  private static beyond(this: void, id: string): boolean { return /^x[mp]\d+y[mp]?\d+__/.test(id); }
   // The people of each country, as the world holds them: a country by the first of its people, and its people in
   // turn, so that whoever the world comes to hold later is painted after everyone it held before.
   private static countries(campaign: Peopled, creatures: Map<string, Creature>): string[][] {
@@ -238,8 +257,10 @@ export class Sittings {
   // order the world holds them whom the world's seed favours (a hash of it and their id, one in four), so that it is
   // not the first town's innkeeper in every world, and those the world comes to hold later (a country drawn beyond
   // the march) change no one's held before. The first town's innkeeper had been the tavernkeeper's in every world.
-  private static sole(campaign: Peopled, ids: string[], creatures: Map<string, Creature>): Map<string, string> {
-    const first = new Map<string, string>(), seed = campaign.readout.seed;
+  // first: those found already, by their work.
+  private static sole(campaign: Peopled, ids: string[], creatures: Map<string, Creature>, first: Map<string, string>):
+    Map<string, string> {
+    const { seed } = campaign.readout;
     for (const id of ids) {
       const work = Likeness.work(this.asked(campaign, id, creatures));
       if (work && !first.has(work) && Sittings.hash(`${seed}\u0000${id}`) % 4 === 0) { first.set(work, id); }
