@@ -94,9 +94,10 @@ describe.skipIf(!process.env.KYRIE_LONG)('deep sites played to their hearts', ()
   // wheel, the master sluice-gate swung to empty the deep cistern of black water, the plate torn from the deep gate,
   // the drowned hall's band, the uneven flag leant on with the pole, and the archive's keeper, to the Wardens'
   // oath-tablet. (28 December: with techniques dealt along the levels, OR-10497, Arlen falls in the pipe gallery's
-  // fight; his wounds are bound, and the company goes back to the colonnade to rest before it goes on.) The still
-  // water's shore past it ends a company of the first level, and the deep renews at the stair's
-  // foot while it goes home to gain one: the reading-glass is past this record.
+  // fight; his wounds are bound, and the company goes back to the colonnade to rest before it goes on. On the SRD's
+  // bodies, DR-367, the rats at the head of the stair fell him first: he is bound up, and Wenna sells his ewer.) The
+  // still water's shore past it ends a company of the first level, and the deep renews at the stair's foot while it
+  // goes home to gain one: the reading-glass is past this record.
   it('goes down through the drained cisterns to the Wardens\' archive, by a second company in a second world', async () => {
     const s = await Descent.play('thorn', 'ranger');
     expect(s.campaign.world.one('at', 'party')).toBe('region__w8_cistern_archive');
