@@ -151,6 +151,14 @@ export class CombatPresenter {
       ? `${target} is beaten, and yields.` : detail === 'rises again' ? `${target} rises again.`
         : `${target} returns with ${hp} HP.`;
   }
+  // What one of the company learns, told once however much it is ("Edric learns Backstab and First blood."); by the
+  // ability's name, never its id ("Krex learns true_sight": round 11, T).
+  static learnt(events: readonly CombatEvent[], state: BattleState): string {
+    const [first] = events, who = first && 'target' in first ? first.target : '';
+    const name = [...state.combatants, ...state.departed ?? []].find(f => f.id === who)?.name ?? who;
+    return `${name} learns ${Words.listed(events.flatMap(e => e.type === 'learn'
+      ? [Content.abilities.find(a => a.id === e.detail)?.name ?? e.detail] : []))}.`;
+  }
   // A line as the act's telling says it, made from its event as format makes the chronicle's (OR-5203): a blow with
   // what one of the company has left, its dice the chronicle's alone ("Wenna takes 7 slashing damage (8 HP left)."),
   // a foe's with nothing counted; a save said as resisted ("Bran resists (wisdom)."). Undefined where the telling says
@@ -219,8 +227,7 @@ export class CombatPresenter {
       // One beaten in a bout to yielding gets up again, beaten (see Morale).
       case 'revive': return this.revived(event.detail, target, event.amount ?? 0);
       case 'gain': return this.gained(event, target);
-      // By the ability's name, never its id ("Krex learns true_sight": round 11, T).
-      case 'learn': return `${target} learns ${Content.abilities.find(a => a.id === event.detail)?.name ?? event.detail}.`;
+      case 'learn': return this.learnt([event], state);
       case 'summon': return `${actor} calls ${event.detail}.`;
       case 'dismiss': return `${event.detail} goes back whence it came.`;
       case 'react': return `${actor} answers ${target}.`;

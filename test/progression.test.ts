@@ -66,7 +66,7 @@ describe('progression to twentieth level', () => {
     next.state.experience = Advancement.threshold(13);
     const events = Advancement.train(next, 'seed');
     expect(events.filter(e => e.type === 'learn').map(e => 'detail' in e && e.detail))
-      .toEqual(['Taunt', 'Set Spear', 'Dig In', 'Sweeping Strike', 'Steel Yourself', 'Prepare Charge', 'Charge', 'Rapid Strike', 'Weapon master', 'Veteran']);
+      .toEqual(['taunt', 'set_spear', 'dig_in', 'sweep', 'vigor_up', 'prepare_charge', 'charge', 'rapid_strike', 'Weapon master', 'Veteran']);
     lease.commit([next], { advancement: true });
     lease.release();
     expect(store.get('bran').traits).toContain('veteran');

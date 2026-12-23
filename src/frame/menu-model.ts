@@ -192,7 +192,7 @@ export class MenuModel {
   private static developing(c: Choice, screen: Frame['screen']): Choice {
     const id = /^advance:([^/]+)/.exec(c.id)![1]!, m = screen.party.find(x => x.id === id);
     const left = m?.development?.left ?? 1;
-    return { id: c.id, label: `${m?.name ?? c.label}: ${left === 1 ? 'a development' : `${left} developments`} to spend`,
+    return { id: c.id, label: `${m?.name ?? c.label}: take up ${left === 1 ? 'a development' : `${left} developments`}`,
       tone: c.tone, command: `view:company:${id}` };
   }
   // Spells are prepared on the caster's page, each in place of one prepared now: here it is only said that they can

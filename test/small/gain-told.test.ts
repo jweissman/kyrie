@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { CombatPresenter } from '../../src/presentation/combat-presenter';
+import { LineMoments } from '../../src/presentation/line-moments';
 import type { CombatEvent } from '../../src/model';
 
 // What a company member gains is said as the thing it is (S3-0's mage run, step 48, GR-10: "Ilse gains 1 Lantern"
@@ -20,5 +21,12 @@ describe('what is gained, told', () => {
   it('says a thing called yours as theirs who take it, never "1 your shortbow" (OR-9902)', () => {
     expect(CombatPresenter.format(gain('your shortbow', 1), state)).toBe('Ilse takes the shortbow.');
     expect(CombatPresenter.update(gain('your shortbow', 1))).toBe(false);
+  });
+  it('tells what a level teaches in one line, each by its name', () => {
+    const learn = (detail: string) => ({ type: 'learn', turn: 0, actor: 'ilse', target: 'ilse', detail }) as CombatEvent;
+    const at = [learn('backstab'), learn('First blood')];
+    expect(CombatPresenter.learnt(at, state)).toBe('Ilse learns Backstab and First blood.');
+    expect(LineMoments.again(at[0]!, at[1])).toBe(true);
+    expect(LineMoments.again(at[1]!, gain('experience', 1))).toBe(false);
   });
 });

@@ -316,28 +316,23 @@ export class ActionFeedbackView {
   }
   // A place's law felt watch after watch (the Fire's heat, the Positive's mending) is told once for whoever felt it,
   // in all (a change in the telling, not the rules): an hour in the Fire had told "Ama takes 1 fire damage" six times
-  // over.
+  // over. So are the things one of the company learns at once, at a level gained.
   private static laws(events: CampaignEvent['combat'], at: At): FeedbackLine[] {
     const lines: FeedbackLine[] = [], names = at.names;
     for (let i = 0; i < events.length; i++) {
       const e = events[i]!, run = [e];
-      while (this.felt(e, events[i + run.length])) { run.push(events[i + run.length]!); }
+      while (LineMoments.again(e, events[i + run.length])) { run.push(events[i + run.length]!); }
       i += run.length - 1;
       const last = run.at(-1)!, told = ToldWitness.line(last);
       if (run.length < 2 || (last.type !== 'damage' && last.type !== 'heal')) {
-        lines.push(this.line(e, at, false)); continue;
+        const text = run.length > 1 ? { text: CombatPresenter.learnt(run, names) } : {};
+        lines.push({ ...this.line(e, at, false), ...text }); continue;
       }
       const sum = run.reduce((n, x) => n + (x.type === 'damage' || x.type === 'heal' ? x.amount : 0), 0);
       lines.push({ ...told, text: CombatPresenter.format({ ...last, amount: sum, rolled: sum }, names, false)
         .replace(/; roll \d+\)\.$/, ').').replace(/ (damage|HP) \(/, ' $1 in all, a watch at a time (') });
     }
     return lines;
-  }
-  // Whether the next event is the same law felt again by the same one, in the same way.
-  private static felt(e: CampaignEvent['combat'][number], next: CampaignEvent['combat'][number] | undefined): boolean {
-    if (!next || (e.type !== 'damage' && e.type !== 'heal') || next.type !== e.type) { return false; }
-    return !!Conditions.exact(e.actor)?.law && next.actor === e.actor && next.target === e.target
-      && next.damageType === e.damageType && !next.stoppedBy;
   }
   // What lasting conditions ran out in an event, in the words they are told by (a leg of a journey: see Travel).
   static lapses(campaign: CampaignView, event: CampaignEvent): string[] {
