@@ -1,5 +1,5 @@
 {
- "version": "0.8.4",
+ "version": "0.8.5",
  "world": {
   "Arithmetic": "interface { kind, left, op, right }",
   "Asked": "interface { every?, ids, names, of? }",
@@ -116,7 +116,7 @@
   "ExitDefinition": "interface { destination, door?, knowledge?, mode, origin, passage? }",
   "ExpansionSource": "interface { definition, entities, names, objectives, rules, use }",
   "FileSource": "interface { declared, file }",
-  "Goers": "class { static chance, static part, static watch }",
+  "Goers": "class { static abroad, static chance, static part, static watch }",
   "Grammars": "class { static core, static effect, static kyr, static quick, static why }",
   "Guards": "class { static asked, static read, static settled }",
   "IncidentSpec": "interface { after?, core, id, of, resolved, text }",

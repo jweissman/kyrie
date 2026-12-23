@@ -7,7 +7,7 @@
 // the room. Slept in, it is the rules' own room's night (sleep_own_room: data/rules/services.kyr). {t} is the
 // settlement's id, {town} its name; {letterfrom} and {letter} the answer to a letter home (letters.json); the room's
 // name, its way up, its look, what is asked for, its price, the card that says it is to let ({tolet}) and its terms by the house that keeps it (RegionRoom); {under} the room its stair is from; {within}
-// and {roomat} where it is, {!offered} what must hold before it is asked for, {!away} when the company is out.
+// and {roomat} where it is, {!offered} what must hold before it is asked for ({!seen} before it is said to be let), {!away} when the company is out.
 --- room
   Relation {t}_rented(group). Measure {t}_rent_until(group). Relation {t}_room_away(group). Measure {t}_room_left(group).
   Relation {t}_room_kept(group). Relation {t}_keeper_saw(group).
@@ -23,10 +23,10 @@
     On discuss { Decrease quantity(actor, gold) by {price}. Assert {t}_rented(actor). Assert keepsRoom(actor, {t}_room). Set {t}_rent_until(actor) to watch(clock) + 1008. }
   }
   // That it is to be had, and for how much, seen in the house while the company may ask for it and has not taken it.
-  Observe {t}_room_tolet at {t}_taproom when {!offered}not {t}_rented(party) "{tolet}".
+  Observe {t}_room_tolet at {t}_taproom when {!seen}not {t}_rented(party) "{tolet}".
   Rule {t}_rent_lapses when {t}_rented(party) and watch(clock) >= {t}_rent_until(party) { Retract {t}_rented(party). Retract keepsRoom(party, {t}_room). }
   // What the house keeps for the company while it is out: the bed made, a candle after dark, a letter from home.
-  Observe {t}_room_made at {t}_room as sign when {t}_rented(party) and {t}_room_kept(party) "The bed has been made and the quilt turned down.".
+  Observe {t}_room_made at {t}_room as sign when {t}_rented(party) and {t}_room_kept(party) "The bed is made and the quilt turned down.".
   Observe {t}_room_candle at {t}_room as sign when dark() and {t}_rented(party) "{{t}_innkeeper} has lit a candle in the window for you.".
   // Coming back to it after time away (half a day or more out of {town}): the keeper says so, and the room.
   Rule {t}_room_goes when {t}_rented(party) and {!away} and not {t}_room_away(party) { Assert {t}_room_away(party). Set {t}_room_left(party) to watch(clock). Retract {t}_keeper_saw(party). }

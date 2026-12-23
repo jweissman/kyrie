@@ -38,6 +38,7 @@ const wild = [
   ...KyrTemplates.declared(night.lines, { r: 'pack', home: 'den' }, 'roving'),
   'Company party "You" of 1 at heath.', 'Initially Set quantity(party, rations) to 3.', 'Goal false.',
 ].join('\n');
+const packs = ['care', 'needs', 'services', 'belongings', 'houses', 'people', 'inhabitants', 'probing', 'canon'];
 const frame = (t: Tiny): Frame => MenuTree.framed({ screen: t.screen, leaf: t.leaf } as Frame) as Frame;
 // The rows of the scene's own menu, as every client is asked them: never more than four.
 const rows = (t: Tiny): string[] => {
@@ -50,7 +51,7 @@ const gold = (t: Tiny): number => t.screen.purse.coin;
 
 describe('a bed and a place to rest', () => {
   it('is led to at night from the green, and had for its coin', async () => {
-    const t = await Tiny.start(town, { party });
+    const t = await Tiny.start(town, { party, horizon: packs });
     await t.play('=22:00');
     expect(rows(t)[0]).toBe('To the hostel');
     expect(led(t, 'To the hostel')?.note).toBe('a bed for the night');
@@ -62,7 +63,7 @@ describe('a bed and a place to rest', () => {
     expect(t.screen.expedition.daylight).not.toBe('night');
   });
   it('is a camp in the open, which says what goes about there after dark before it is made', async () => {
-    const t = await Tiny.start(wild, { party });
+    const t = await Tiny.start(wild, { party, horizon: packs });
     const camp = () => t.screen.camp.find(a => /^Make camp/.test(a.label));
     await t.play('=19:00', '=21:00');
     expect(rows(t).some(l => /^Make camp/.test(l))).toBe(true);
@@ -74,7 +75,7 @@ describe('a bed and a place to rest', () => {
     expect(camp()?.roused).toBeUndefined();
   });
   it('is a loft of its own: said to be let, its keeper led to for it, and led home to at night', async () => {
-    const t = await Tiny.start(town, { party });
+    const t = await Tiny.start(town, { party, horizon: packs });
     await t.play('>t__n_ud', '>t__n_taproom');
     expect(t.journey.taken.at(-1)?.told).toContain('the loft is to let, eight coin the week');
     expect(rows(t)).toContain('Talk to Finnan');

@@ -38,6 +38,7 @@ describe('a thing at hand', () => {
   it('offers its acts in its own pane, each a row: what to put in a rotted pack, and how to examine it', async () => {
     const t = await Tiny.start(camp);
     const page = new Page({ frame: Glanced.of(t.session).frame(), view: 'here', open: [], cursor: 0, member: '' } as never);
+    Object.assign(page.app, { engine: { request: () => Promise.resolve(undefined) } });
     Explorer.open(page.app, 'look');
     const pack = AtHand.of(page.app).find(h => h.name === 'a rotted pack')!;
     expect(AtHand.of(page.app)[0]!.name).not.toBe('a rotted pack');
