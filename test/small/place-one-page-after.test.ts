@@ -81,6 +81,17 @@ describe('the rest past the four', () => {
     expect(quay < 0 || !ways.slice(quay + 1).some(r => fresh(r.id))).toBe(true);
     expect(ways.filter(r => fresh(r.id)).length).toBeGreaterThan(0);
   });
+  // A search of the place is the place's act, never the company's own (OR-10650): it had stood on Yourself's pages.
+  it('has a search of the place among its things, and never on the pages of the company\'s own', async () => {
+    const t = await Tiny.start(town, { pages: true, horizon: ['discovery', 'probing'] });
+    await t.play('To the shrine');
+    const first = page(t, 0), own = first.page.own ?? first.page.of;
+    const at = Array.from({ length: first.page.of }, (_, n) => n)
+      .filter(n => page(t, n).rows.some(r => r.does === 'search'));
+    expect(at.length).toBeGreaterThan(0);
+    expect(at.filter(n => n >= own)).toEqual([]);
+    expect(first.page.of).toBeGreaterThan(own);
+  });
   // A held aim's way (Glance.aimed) is the page's first way, never folded: the gold-follower's corn-store had been four
   // presses deep, Something else… › Something else… › Other ways from here… › More of… (OR-7989). And a walk of the
   // town's an aim names stays among the ways though it is no step of this place's.
