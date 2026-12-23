@@ -144,10 +144,11 @@ describe('The Kestrel, Jago Pendry and the casks', () => {
     expect(cargo(j)).toBe(hold);
   }, 400000);
 
-  // Over three seeds, not one: the company beats the three in 11 of 12 seeds, and 10 of 12 with two standing on the
-  // dice keyed by who draws them (OR-6302; 9 of 12 on the old stream), and s1 is one where only one stands.
+  // Over six seeds, not one: on the SRD's first-level bodies (OR-1396, OR-10654, OR-10655; 28 December) three thieves
+  // of the second level beat this first-level company 15 nights in 24 (8 before), so the three are of its own level
+  // now, and it beats them 23 in 24, 22 of them with two standing, hurt.
   it('lets a company that is armed and has Tam at the front beat the three, and keeps the casks', async () => {
-    // Three nights in four it is theirs (nine of twelve seeds); lost, the casks go.
+    // Lost, the casks go.
     let won = 0, two = 0;
     for (const seed of ['s1', 's2', 's3', 's4', 's5', 's6']) {
       const j = await handsOnDeck(seed);

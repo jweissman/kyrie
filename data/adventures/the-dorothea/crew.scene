@@ -136,9 +136,10 @@ NIPPER. Tell me what to do.
 ---
 // If the company pushes and cannot push hard enough, Pendry does not argue. He whistles, and his hands come over the rail
 // with belaying-pins. They can be fought; they can be paid; the Captain can be fetched; or the mate, if he is the
-// company's, can say a word, and they are Rune's old friends.
+// company's, can say a word, and they are Rune's old friends. They are of a first-level company's own measure: at the
+// second level, three of them against the SRD's first-level bodies won 15 nights in 24.
 PERSON kestrel_hands: the Kestrel's hands, at nowhere
-Role "three hard men off the cutter with belaying-pins". Ancestry human. Calling thief. Level 2. Numbers 3.
+Role "three hard men off the cutter with belaying-pins". Ancestry human. Calling thief. Level 1. Numbers 3.
 Temperament territorial.
 WARNS:
 *Three men are over the rail and on the deck of the Dorothea before anyone saw the cutter's boat. The nearest hefts a belaying-pin, not as a threat but as a sort of punctuation.*
