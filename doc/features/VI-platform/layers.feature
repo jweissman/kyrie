@@ -1683,11 +1683,35 @@ Feature: Architecture and layers
     When: M22-beta r5, Instruments
 
   @OR-10487 @P2 @requirement
-  Scenario: What the player still reads of the campaign besides its processes comes by the contract
+  Scenario: Time, a command's record and a room's keepers come to the player by the contract
+    Spec: test/small/player-contract.test.ts
+    In: the player's imports of the campaign
+    Test: are fewer only by what stands beneath the campaign and reaches none of it
     Wanted: The rest of OR-10374's contract: a command's telling is passed on and never looked up (EventDelta.of is called
       in presentation and narrative on the record's entries), the helpers of offers and of time (most of the 82 imports),
       the clock's record read by name and not whole (CampaignView.tickState), and the keepers' answers, which are found
       in the acts' own conditions (guarded.ts) | split from OR-10374 as it closed, 28 December
+    Status: closed (28 Dec, contract-1228), all but the offers' helpers, which are OR-10785's. Time is src/time and a
+      command's record is src/record, each read by its index and made of nothing of the campaign, held so by the spec
+      through all they import. What a command changed is asked of the view by its entry (CampaignView.changed), and
+      no player file calls EventDelta. The clock's record is off the view: the actors as they stand, the creatures, the
+      aim followed and the placements that may wait are each a name of their own. Who keeps a room, what answers them,
+      a contested opening and what provokes a fight are src/process's, read from the acts' conditions by their names
+      and not from their text (test/small/process-contract). 21 of 419 player files import src/campaign, from 82
+    When: M22-beta r5, Instruments
+
+  @OR-10785 @P2 @requirement
+  Scenario: Offers, and what a page is kept by, come to the player by the contract
+    Wanted: The rest of OR-10487's, in the 21 player files that import src/campaign still. The offers' helpers: who has
+      room to join, what a crossing withholds and how a command is refused, what someone here is about, whose gear is
+      whose, a label's own names (six files of presentation). The readings a page is kept by (ReadoutReads: five files
+      of presentation and ui), which want a contract of their own and not a move to src's root, where nothing would be
+      uncoupled. What the sky, the dark and the company's bonds are to the teller (three). The fight's reckoning
+      (danger-sense), which is the fight's contract. The session's seven, which hold the Campaign to command, keep and
+      copy it, and want a submission. And a command's change given with its telling, not asked for by its entry |
+      split from OR-10487 as it closed, 28 December
+    Note: The knowledge door counts the player's files alone, so a reading only the page asks is not counted while it
+      stands in the runtime (SkyOver, ArrivingBeside, RefusalReasons): moved to the player it would be, and rightly
     Status: open (28 Dec)
     When: gamma
 
