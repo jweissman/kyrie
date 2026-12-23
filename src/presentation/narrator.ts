@@ -63,7 +63,9 @@ export interface Exchange { said?: string; lines: ExchangeLine[]; notes: string[
 // is here), what has changed since the company was last here, and what came of the last thing it did.
 export interface Leaf {
   heading?: { kind: 'opening' | 'country' | 'chapter'; title: string };
-  situation: string[]; presence: string[]; changed: string[]; exchange?: Exchange; shelter?: Shelter; roll?: string;
+  // gone: of the situation, what was seen on coming here and shows no more, now that seeing it taught what it says (a
+  // waymark, once the track is known): told this once by every client, the terminal's arrival included (OR-10560).
+  situation: string[]; gone?: string[]; presence: string[]; changed: string[]; exchange?: Exchange; shelter?: Shelter;
   // What the company is sure of, as told (a line its watch beats by a wide margin: OR-4913), for every client to mark
   // wherever it tells it (see Sure).
   sure?: string[];
@@ -78,7 +80,7 @@ export interface Leaf {
   // The company's instruments of observation, as it may read them now (see Instruments).
   instruments?: import('./instruments').Instrument[];
   // Whether the last command brought the company here from somewhere else, and the way, told as it went.
-  moved?: boolean; journey?: string[];
+  moved?: boolean; journey?: string[]; roll?: string;
   // Taken up again from a save: what the company is about, and the last thing it did, and when (see EngineHost).
   recap?: { aim?: string; last?: { said: string; told: string; at: string } };
   // A new game's opening, told apart before the first place where the page asks it to be (see Prologue).
@@ -144,8 +146,7 @@ export class Narrator {
       && !screen.observed.some(o => FictionalTime.prose(o.text) === t) && !renamed.has(t)) : [];
     const familiar = this.familiar(campaign, screen, known && !!told?.moved);
     const seen = this.presence(screen, this.fought(campaign, told)), presence = seen.lines
-      .filter(p => !echoed.has(Narration.sentence(p)) && !placed.includes(p)
-      && !familiar.has(p));
+      .filter(p => !echoed.has(Narration.sentence(p)) && !placed.includes(p) && !familiar.has(p));
     // How long a warning will wait follows what was told, the warning first (play 9 read the wait before the warning).
     const wait = screen.warned && exchange ? this.waits(screen.warned, screen) : undefined;
     if (wait) { exchange!.lines.push({ text: wait, kind: 'event' }); }
@@ -167,9 +168,10 @@ export class Narrator {
     const glanced = Charge.held(SceneBudget.glanced(budget, !!told && !told.moved && !!exchange
       && (exchange.lines.length > 0 || exchange.notes.length > 0)), first);
     const leaf = this.set({ ...chapter ? { heading: { kind: 'chapter' as const, title: chapter.title } } : {},
-      situation: [...situation, ...gone], presence, changed: fresh, glanced, ...sure.length ? { sure } : {},
-      ...exchange ? { exchange } : {}, ...shelter ? { shelter } : {}, ...told?.moved ? { moved: true } : {},
-      ...journey.length ? { journey } : {}, ...seen.roll && presence.includes(seen.roll) ? { roll: seen.roll } : {},
+      situation: [...situation, ...gone], ...gone.length ? { gone } : {}, presence, changed: fresh, glanced,
+      ...sure.length ? { sure } : {}, ...exchange ? { exchange } : {}, ...shelter ? { shelter } : {},
+      ...told?.moved ? { moved: true } : {}, ...journey.length ? { journey } : {},
+      ...seen.roll && presence.includes(seen.roll) ? { roll: seen.roll } : {},
     });
     // And, as an aim followed is seen through, what pulls next (see Succession, PL-06).
     const glance = Costs.time('glance', () => Glance.of(campaign, screen, told,
@@ -256,17 +258,17 @@ export class Narrator {
   // Every line as a book would set it.
   private static set(leaf: Leaf): Leaf {
     const e = leaf.exchange;
-    return { ...leaf, situation: leaf.situation.map(t => Typography.curl(t)),
-      ...leaf.glanced ? { glanced: { situation: leaf.glanced.situation.map(t => Typography.curl(t)),
-        presence: leaf.glanced.presence.map(t => Typography.curl(t)),
-        held: leaf.glanced.held.map(t => Typography.curl(t)),
-        ...leaf.glanced.unsaid ? { unsaid: leaf.glanced.unsaid.map(t => Typography.curl(t)) } : {},
+    return { ...leaf, situation: this.curled(leaf.situation), ...leaf.gone ? { gone: this.curled(leaf.gone) } : {},
+      ...leaf.glanced ? { glanced: { situation: this.curled(leaf.glanced.situation),
+        presence: this.curled(leaf.glanced.presence), held: this.curled(leaf.glanced.held),
+        ...leaf.glanced.unsaid ? { unsaid: this.curled(leaf.glanced.unsaid) } : {},
         ...leaf.glanced.stayed ? { stayed: true as const } : {} } } : {},
-      presence: leaf.presence.map(t => Typography.curl(t)), changed: leaf.changed.map(t => Typography.curl(t)),
-      ...leaf.sure ? { sure: leaf.sure.map(t => Typography.curl(t)) } : {},
+      presence: this.curled(leaf.presence), changed: this.curled(leaf.changed),
+      ...leaf.sure ? { sure: this.curled(leaf.sure) } : {},
       ...e ? { exchange: { ...e, lines: e.lines.map(l => ({ ...l, text: Typography.curl(l.text) })),
         ...e.said ? { said: Typography.curl(e.said) } : {} } } : {} };
   }
+  private static curled(lines: readonly string[]): string[] { return lines.map(t => Typography.curl(t)); }
   // An observation's definition, by its id; one near a variable is told by its own (id@entity).
   private static def(defs: Map<string, Observation>, id: string): Observation | undefined { return defs.get(id.split('@')[0]!); }
   private static defs(campaign: CampaignView): Map<string, Observation> { return CompanySenses.observations(campaign); }

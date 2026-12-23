@@ -51,6 +51,18 @@ describe('the town\'s leads', () => {
       expect(text).toContain(`Passage ${way}_track "the ${Provinces.country(p.country).side} track toward ${p.name}" is path `
         + `between ${t}_wood_${RegionGates.host(Provinces.country(p.country))} and ${way} taking 30 minutes hidden until ${way}_known.`);
     }
+    // And each found without its lead (OR-9520): a waymark at the place its track leaves, noticed against a difficulty
+    // after the first return, one at a time a place: each once the way in before it off that same place is reached.
+    const host = (id: string) => RegionGates.host(Provinces.country(id));
+    for (const [i, p] of led.entries()) {
+      const way = Provinces.way(p.country), before = led.slice(0, i).findLast(x => host(x.country) === host(p.country));
+      const reached = (id: string) => `(been(party, ${Provinces.room(id)}) or been(party, ${Provinces.way(id)}))`;
+      expect(text).toContain(`Observe ${way}_mark at ${t}_wood_${host(p.country)} as sign against dc_easy when ${t}_hail(party)`
+        + `${before ? ` and ${reached(before.country)}` : ''} and not ${reached(p.country)} and not knows(party, ${way}_known) `
+        + `"A waymark lies fallen where a track goes off ${Provinces.country(p.country).side}. Its arm reads: ${p.name}." `
+        + `teaches ${way}_known.`);
+    }
+    expect(AdventureCensus.second(text).length).toBe(led.length);
     // Nowhere else, and nothing of it before the first return: every lead line reads the meeting or what it set.
     expect(text.match(/_lead_sign at /g)?.length).toBe(led.length);
     // Each aim says where its way lies: the track from the place it leaves, naming no place but its province (OR-9540).

@@ -67,13 +67,15 @@ export class RegionGates {
     return led.flatMap((p, i) => {
       const country = Provinces.country(p.country), lead = country.lead!, room = Provinces.room(p.country);
       const who = `${t}_${lead.ask}`, prev = led[i - 1], after = prev ? ` and ${this.reached(prev, 'party')}` : '';
-      const way = Provinces.way(p.country), host = `${t}_wood_${this.host(country)}`;
+      const way = Provinces.way(p.country), host = `${t}_wood_${this.host(country)}`, before = this.before(led, i);
       return KyrTemplates.group(TownReturn.template, 'returnlead', { t, id: `${room}_lead`, room, who, beyond: `${room}_beyond`,
-        after, seen: q(lead.seen.replaceAll('{heart}', heart)), title: q(`Ask {${who}} about ${lead.about}`),
+        after, hostafter: before ? ` and ${this.reached(before, 'party')}` : '',
+        seen: q(lead.seen.replaceAll('{heart}', heart)), title: q(`Ask {${who}} about ${lead.about}`),
         says: q(lead.says.replaceAll('{who}', `{${who}}`)), aim: q(this.aim(country, host, p.name)),
         way, host, reached: this.reached(p, 'party'), reachedby: this.reached(p, 'actor'), wayname: q(`the way to ${p.name}`),
         track: q(`the ${country.side} track toward ${p.name}`),
         wayfact: q(`A track goes ${country.side} from {${host}}, toward ${p.name}.`),
+        waymark: q(`A waymark lies fallen where a track goes off ${country.side}. Its arm reads: ${p.name}.`),
         wayscene: q(`The track goes on ${country.side} into ${p.name}.`) },
       'town leads');
     });
@@ -81,6 +83,12 @@ export class RegionGates {
   // The aim a lead gives (OR-9540): its track from the open place it leaves, in the world's own words, never a road
   // across the map.
   static aim(c: Country, host: string, name: string): string { return `Take the ${c.side} track from {${host}} toward ${name}.`; }
+  // The way in before a province's off the same open place of the wild, in the order the town leads: once it is
+  // reached, this one's waymark there can be noticed (OR-9520), so that a dozen tracks never show at once.
+  static before(led: readonly Province[], i: number): Province | undefined {
+    const host = this.host(Provinces.country(led[i]!.country));
+    return led.slice(0, i).findLast(p => this.host(Provinces.country(p.country)) === host);
+  }
   // Whether a province's way in has been reached by the company (who): its gate, or its way within the hex.
   private static reached(p: Province, who: string): string {
     return `(been(${who}, ${Provinces.room(p.country)}) or been(${who}, ${Provinces.way(p.country)}))`;

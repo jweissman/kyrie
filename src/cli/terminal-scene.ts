@@ -76,7 +76,8 @@ export class TerminalScene {
     lines.forEach(l => this.heard.said.add(l.text));
     const happened = lines.map(l => l.kind === 'speech'
       ? TerminalColour.italic(Typography.plain(l.text), this.depth) : Typography.plain(l.text));
-    const g = leaf.glance, seen = [g?.came, g?.sight?.text, g?.life?.text, g?.contents?.text, ...g?.changed ?? []]
+    const g = leaf.glance, seen = [g?.came, g?.sight?.text, ...leaf.gone ?? [], g?.life?.text, g?.contents?.text,
+      ...g?.changed ?? []]
       .filter((l): l is string => !!l).map(l => this.sure(leaf, l));
     // After an act, what happened and what changed; arriving, the glance; looked at, the place whole.
     const placed = [...leaf.situation, ...leaf.presence, ...leaf.changed].map(l => this.sure(leaf, l));

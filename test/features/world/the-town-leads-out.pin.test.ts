@@ -66,6 +66,45 @@ describe('World › The town leads out', () => {
       expect(w.breaches).toEqual([]);
       expect(w.path.breaches).toEqual([]);
     }, 600000);
+  // Found without its lead too (OR-9520): a waymark at the open place its track leaves, noticed by the company's watch
+  // once it is back from the deep, one at a time a place, whichever the town leads to meanwhile. The first trip by the
+  // same ways sees none. Nobody is asked: the old ride's shows, the Lull is gone into by it, and the next off the ride
+  // shows then. The aim is the Lull's own from its way in, and its gold leads on into it. About twenty seconds.
+  it('after the first return, a waymark on the old ride is noticed, nobody asked, and its track leads into the Lull',
+    async () => {
+      const w = await TwoExpeditions.start({ follow: true, census: true });
+      const found = () => w.world.related('knows', 'party').map(r => /__way_(\w+)_known$/.exec(r.args[1]!)?.[1])
+        .filter(x => !!x);
+      const mark = (name: string) => `Its arm reads: ${name}.`;
+      await w.first(); await w.back('main');
+      expect(found()).toEqual([]);
+      expect(w.steps.filter(x => /waymark/.test(x.told.join(' '))).map(x => x.label)).toEqual([]);
+      w.trip = 'waymark';
+      await w.to('green'); await w.to('wood_edge'); await w.to('wood_ride');
+      // Said where it lies, and its way offered under it: the Lull's, and no other of the sixteen off the ride.
+      expect(w.said()).toContain('A waymark lies fallen where a track goes off north. ' + mark('the Lull'));
+      expect(w.rows().filter(x => /^To the way to /.test(x.label)).map(x => [x.id, x.aspects]))
+        .toEqual([['exit:region__way_lull', ['exploration']]]);
+      expect(found()).toEqual(['eelbell', 'lull']);
+      expect(w.holds('region__gate_lull_lead_led', 'party')).toBe(false);
+      await w.say('exit:region__way_lull', 'To the way to the Lull');
+      expect(w.campaign.installed).toContain('plull');
+      // Back on the ride, the next waymark there; and in again.
+      await w.to('wood_ride');
+      expect(w.said()).toContain(mark('the Ossel delta'));
+      await w.say('exit:region__way_lull', 'To the way to the Lull');
+      // The aim true afterwards: the Lull's own, its gold the road on into it, by the way within the hex.
+      for (const place of ['plull__march_road', 'plull__sx_street']) {
+        expect(w.s.aim).toStartWith('The valley opens one day in seven');
+        const gold = w.s.offer.primary.find(o => o.aspects.includes('undertaking'));
+        expect(gold, JSON.stringify(w.s.offer.primary)).toBeDefined();
+        await w.say(gold!.id, gold!.label);
+        expect(w.at()).toBe(place);
+      }
+      expect(w.holds('earned', 'party', 'the_map')).toBe(false);
+      expect(w.breaches).toEqual([]);
+      expect(w.path.breaches).toEqual([]);
+    }, 600000);
   // The slice keeps its hex (the owner's playtest of 24 December, OR-9746: "I kept getting taken to the world map and
   // paths beyond the hex; finally I was actually granted the world map for some reason (a little obscure)"). A life on
   // talirawe, the owner's seed, of the lost origin, followed by the page's leads alone (HonestPlayer): into the old

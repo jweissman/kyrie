@@ -19,7 +19,9 @@ import { ReferenceSettlement } from '../src/world/reference-settlement';
 //   near:     those within two hexes of it (ReferenceSettlement.quiet's reach);
 //   findable: those the first town gives an entry to, a lead asked of one of its three (RegionGates.leads, after the
 //             first return, one at a time);
-//   open:     those of them given at once, with no other province's way in reached first.
+//   open:     those of them given at once, with no other province's way in reached first;
+//   second:   those whose way in can be found without that lead: a waymark at the wild's open place its track leaves,
+//             noticed by the company's watch, teaches the very fact the track is hidden until (OR-9520).
 // And absent (the owner, 14 December: "a ratchet on how many adventures are _not_ fully present … loaded just to the
 // point of 'initial hooks and key places/faces' so that the topological connections within the hex are immutable from
 // the jump"): those not present in the world as it starts, present meaning its key place (countries.json's marker, as
@@ -29,17 +31,25 @@ import { ReferenceSettlement } from '../src/world/reference-settlement';
 // Entered (a led life's), the census's third count, is walked (test/gold-rounds). Held by test/small/adventure-census
 // as ratchets that only rise (ratchets.json, adventure-census.<seed>.<count>).
 //   bun scripts/adventure-census.ts [seed ...]
-export interface Placed { corpus: number; placed: number; inHex: number; near: number; findable: number; open: number }
+export interface Placed { corpus: number; placed: number; inHex: number; near: number; findable: number; open: number;
+  second: number }
 export class AdventureCensus {
   static readonly seeds = ['s0', 's4', 's7'];
-  static readonly counts = ['placed', 'inHex', 'near', 'findable', 'open'] as const;
+  static readonly counts = ['placed', 'inHex', 'near', 'findable', 'open', 'second'] as const;
   static async placed(seed: string, base: BundleSource): Promise<Placed> {
     const { region } = await WorldDrawings.of(seed, base);
     const provinces = region.provinces ?? [], first = region.settlements[0]!;
     const hexes = [...(await this.hexes(seed, base)).values()];
     const led = RegionGates.led(region, first);
     return { corpus: Countries.provinces.length, placed: provinces.length, inHex: hexes.filter(h => h === 0).length,
-      near: hexes.filter(h => h <= 2).length, findable: led.length, open: Math.min(1, led.length) };
+      near: hexes.filter(h => h <= 2).length, findable: led.length, open: Math.min(1, led.length),
+      second: this.second(RegionGates.leads(region, first).join('\n')).length };
+  }
+  // The ways in with a second entry, of the leads as they are written (RegionGates.leads): by their provinces.
+  static second(text: string): string[] {
+    const track = /Passage (way_(\w+))_track "[^"]*" is path between (\w+) and \1 [^.]*hidden until (\w+)\./g;
+    return [...text.matchAll(track)].filter(([, way, , host, known]) => new RegExp(`Observe ${way}_mark at ${host} as sign against \\w+ when `
+        + `[^"]*"[^"]*" teaches ${known}\\.`).test(text)).map(([, , id]) => id!);
   }
   // The adventures not present as the world starts (see above): of the world's entities at its start (ids), those whose
   // key place is not among them, or whose way in is not in the reference hex.

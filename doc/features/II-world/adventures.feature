@@ -58,6 +58,11 @@ Feature: Adventures and their endings
     In: World › The town leads out
     Test: after the first return, a sign on the green is asked of one person, and its aim leads a life into the province
 
+  Scenario: after the first return, a waymark on the old ride is noticed, nobody asked, and its track leads into the Lull
+    Spec: test/features/world/the-town-leads-out.pin.test.ts
+    In: World › The town leads out
+    Test: after the first return, a waymark on the old ride is noticed, nobody asked, and its track leads into the Lull
+
   Scenario: a life on talirawe led by the page through the town, the woods and the deep never leaves the hex
     Spec: test/features/world/the-town-leads-out.pin.test.ts
     In: World › The town leads out

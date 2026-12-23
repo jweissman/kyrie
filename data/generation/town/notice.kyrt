@@ -363,7 +363,9 @@
 // Its way in within the town's own hex (OR-8125), {way}: a place of the town's wild ({!wayname}), off its open place
 // {host} by a track ({!track}) hidden until the lead tells of it ({way}_known, {!wayfact}), where the province is
 // entered as at its gate {room} (Frontier.province); the aim leads there, and either reached ({reached}, {reachedby}
-// as the one who asks) is the lead's way in reached.
+// as the one who asks) is the lead's way in reached. Found without the lead too (OR-9520): a waymark at {host}, noticed
+// by the company's watch, once it is back from the deep and until the track is known. One at a time a place: each once
+// the way in before it off that same place has been reached ({hostafter}), whichever the town leads to meanwhile.
 --- returnlead
   Relation {id}_led(group).
   Entity {id}_seen: fact {!seen}.
@@ -377,6 +379,7 @@
   Passage {way}_track {!track} is path between {host} and {way} taking 30 minutes hidden until {way}_known.
   Entity {way}_known: fact {!wayfact}.
   Observe {way}_scene at {way} as fixture when true {!wayscene}.
+  Observe {way}_mark at {host} as sign against dc_easy when {t}_hail(party){hostafter} and not {reached} and not knows(party, {way}_known) {!waymark} teaches {way}_known.
 // The Pendles' arcs (OR-7452; the owner, 4 December: "always have at least a few stories … a paragon quest that grants
 // a perk, a turn in a personal arc quest, a dramatic death or exit from the stage — although if you intervene they can
 // live a quiet life"). The Company's own are a family: {vetname} the mother, {lostname} the son who was overdue below,
