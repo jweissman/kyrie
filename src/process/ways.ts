@@ -2,7 +2,7 @@ import { ProcessMemo } from './process-memo';
 import { WayBars } from './way-bars';
 import { Harm } from '../rules/harm';
 import { ModuleWriter, KeptPredicates, ObservationText, ItemNames, type Entity, type Module, type Predicate,
-  WorldReads, KeptReading, type Kept, type World, QueryIndex, KyrObservations } from 'kyr-lang';
+  WorldReads, KeptReading, type Kept, type Observation, type World, QueryIndex, KyrObservations } from 'kyr-lang';
 
 // The ways from a place as read, and what they read (nothing where they read everything: see WorldReads).
 type Read = Kept<readonly WayInfo[]>;
@@ -80,9 +80,20 @@ export class Ways {
   }
   private shut(passage: string): string | undefined {
     // Of a way's clauses, the words of the one that keeps it shut now (WorldConstructs.opening).
-    const o = this.world.module.observations?.find(x => new RegExp(`^${passage}__shut\\d*$`).test(x.id)
+    const o = Ways.told(this.world.module).get(passage)?.find(x => new RegExp(`^${passage}__shut\\d*$`).test(x.id)
       && this.world.test(x.when));
     return o ? ObservationText.render(o.text, this.world) : undefined;
+  }
+  // What is told at each place and way, gone through once for a module: every observation of the world had been matched
+  // over again for each way that was shut, for every page.
+  private static told(module: Module): Map<string, Observation[]> {
+    return ProcessMemo.of(module, 'told at', () => {
+      const by = new Map<string, Observation[]>();
+      for (const o of module.observations ?? []) {
+        if (o.place) { by.set(o.place, [...by.get(o.place) ?? [], o]); }
+      }
+      return by;
+    });
   }
   // In the pitch dark what bars a way is felt or heard, not seen as it looks (A Winter in Carth's friction 11).
   private dark(): boolean { return this.benighted ?? Ways.dark(this.world, this.actor); }

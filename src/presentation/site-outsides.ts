@@ -21,16 +21,25 @@ export class SiteOutsides {
   // Each way's ends, both ways round, from a room of a site to a place not in that site, in the ways' order: what an
   // aim's places reach out to from a site it names (Undertakings.places).
   private static readonly joined = new WeakMap<readonly Call[],
-    { byId: Map<string, Entity>; joins: (readonly [string, string])[] }>();
+    { byId: Map<string, Entity>; joins: (readonly [string, string])[]; doors: ReadonlySet<string> }>();
   static joins(world: World, byId: Map<string, Entity>): readonly (readonly [string, string])[] {
+    return this.joining(world, byId).joins;
+  }
+  // Whether a place of a site is a way into it: some way joins it to a place not in that site. Found once with the
+  // joins, not by going through every way of the country for each room of each site in a town, at every page.
+  static door(world: World, byId: Map<string, Entity>, id: string): boolean {
+    return this.joining(world, byId).doors.has(id);
+  }
+  private static joining(world: World, byId: Map<string, Entity>) {
     const ways = world.related('connects'), had = this.joined.get(ways);
-    if (had?.byId === byId) { return had.joins; }
+    if (had?.byId === byId) { return had; }
     const joins = ways.flatMap(r => [[r.args[1]!, r.args[2]!], [r.args[2]!, r.args[1]!]] as const).filter(([a, b]) => {
       const site = this.siteOf(byId, a);
       return !!site && this.siteOf(byId, b) !== site;
     });
-    this.joined.set(ways, { byId, joins });
-    return joins;
+    const now = { byId, joins, doors: new Set(joins.map(([a]) => a)) };
+    this.joined.set(ways, now);
+    return now;
   }
   static siteOf(byId: Map<string, Entity>, id: string): string | undefined {
     return Spatial.ancestry(byId, id).find(a => a.space?.kind === 'site')?.id;
