@@ -9,7 +9,8 @@ Module dryfleet "The Sea Is Late" {
   // In a world that goes on (a province), the Return is the country's from then: the Shell Road, the causeway and the
   // slipway's foot are under the sea, and the Fleet's boats carry whoever is out on it back to the quay.
   Relation swept(group).
-  Hazard the_return "the sea coming in at a gallop" means { Deal (3d6) physical damage to ally unless strength save against (13). }
+  // Its telling puts the company out alive: rolled about, not killed (Tessary's own drowning is the measure: 2d4).
+  Hazard the_return "the sea coming in at a gallop" means { Deal (2d4) physical damage to ally unless strength save against (13). }
   Passage boats_fleet "the Fleet's boats" is ferry between street and quay taking 2 hours opening when returnOn() "".
   Passage boats_rise "a boat off the Tern Rise" is ferry between light_foot and quay taking 2 hours opening when returnOn() "".
   // ── What a company grows by ────────────────────────────────────────────────────────────────────────────────────

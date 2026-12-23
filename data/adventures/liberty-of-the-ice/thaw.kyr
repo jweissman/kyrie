@@ -12,7 +12,8 @@ Module pellam "The Liberty of the Ice" {
   Initially Assert farIce(reach_head). Initially Assert farIce(black_reach). Initially Assert farIce(patience_deck).
   Initially Assert farIce(patience_hold). Initially Assert farIce(sledge_road).
   // Whoever is still on the ice when it goes is struck, and comes ashore how they can.
-  Hazard ice_breaking "The ice going out from under you" means { Deal (2d6) physical damage to ally unless dexterity save against (13). }
+  // Its telling puts the company out alive on the stairs: a hurt that leaves one alone at the first level standing.
+  Hazard ice_breaking "The ice going out from under you" means { Deal (1d4) physical damage to ally unless dexterity save against (13). }
   Relation swept(group).
   Entity ev_gant_cried_off: fact "gant cried off".
 }

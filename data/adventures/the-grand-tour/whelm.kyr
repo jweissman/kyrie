@@ -7,7 +7,8 @@ Module sennet "The Grand Tour" {
   Relation wet(place).
   Initially Assert wet(drowned_stair). Initially Assert wet(drowned_street). Initially Assert wet(drowned_church). Initially Assert wet(belfry).
   Initially Assert wet(guildhall). Initially Assert wet(undercroft). Initially Assert wet(engine_room). Initially Assert wet(shaft_foot).
-  Hazard drowning "Water in the lungs" means { Deal (2d6) physical damage to ally unless constitution save against (12). }
+  // Its telling puts the company out alive on the stairs: a hurt that leaves one alone at the first level standing.
+  Hazard drowning "Water in the lungs" means { Deal (1d4) physical damage to ally unless constitution save against (12). }
   Relation warnedBreath(group).
   Observe dstair_scene at drowned_stair when not visitedBefore(drowned_stair) "Green. Everything is green, and slow, and the light comes down from above in long wavering ropes. The Fish Stairs go down out of the sky into a street: a real street, cobbled, with houses on both sides of it with their doors open and their windows open and weed growing out of their chimneys, and lamps lit in some of the windows, white lamps, burning steady under the sea. A shoal of little silver fish goes up the street like a crowd going home.".
   Observe dstair_again at drowned_stair when visitedBefore(drowned_stair) "The foot of the Fish Stairs, in the green, where the stairs come down out of the light into the drowned street.".
