@@ -77,7 +77,9 @@ export class QuantityDelver {
   // head of the winze in 11 rounds, take 3 at the median of 101, 401 or 1,001 draws and 11 in their last few (OR-7114:
   // the dice's tail). They sit at the line (4 at the median of 200 drawn under other keys), where the warrior's Second
   // Wind, back every turn, is a blow given up (OR-9341: without it, 3 in 142 of 200).
-  static readonly draws = 101;
+  // 401 draws, from 101 (28 December): a1's four bats are gone in one round in 54 fights of 100 (3,201 drawn), and 101
+  // draws read them at two. The bands read the same at 401 as at 101 on the bodies before (OR-1396).
+  static readonly draws = 401;
   private static swarm(s: PlaySession, act: string): number[] {
     const group = /^attack\(([^,)]+)/.exec(act)?.[1], c = s.campaign;
     const read = group ? DangerSense.rounds(c, group, this.draws) : undefined;
