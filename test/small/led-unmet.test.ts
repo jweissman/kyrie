@@ -69,6 +69,12 @@ describe('a question led to someone not yet met', () => {
     expect([row.called, row.label]).toEqual([undefined, 'Talk to Mabel']);
     const offered = new Runner(t.session).said().offer.primary.find(o => o.id === row.id)!;
     expect([offered.label, offered.does]).toEqual([expect.stringMatching(/^Buy a torch/), row.for!]);
+    // Met, it had said "Buy a torch for Ama · 1 coin", and its press opened her talk and bought nothing (OR-10590).
+    await t.perform('talk_to(t__mabel)');
+    await t.perform('take_leave(t__mabel)');
+    const met = Doable.of(t.glance, t.screen).find(r => r.id === row.id)!;
+    expect(t.glance.acts.find(a => a.choice === row.id)?.unmet).toBeUndefined();
+    expect([met.for, met.called, met.label]).toEqual([row.for, undefined, 'Talk to Mabel']);
   });
   it('drops whom the question names where the talk names them already, and keeps other words whole', () => {
     expect(Doable.called('Talk to Bran ap Ifor', 'Ask Bran what happened')).toBe('Talk to Bran ap Ifor — ask what happened');
