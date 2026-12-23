@@ -410,6 +410,15 @@
    press, a square behind it): its ink brightens, and the keys' focus is a ring at its edge. */
 .rail-mark:is(.lit, .glinting, :has(> .pip, > .pip-icon, > .unread)):hover { color: var(--ivory); }
 .rail-mark:focus-visible { color: var(--ivory); outline: 1.5px solid rgba(236, 230, 217, .55); outline-offset: -1.5px; }
+/* What a mark marks, named on the page under it while a hand or the keys are on it (OR-8537: "at the least a hover names
+   the kind of thing it marks"), never by the browser's own hover text (OR-79). Only where the rail stands at the foot
+   of the page, with nothing told under it to float over; at the top of a phone, whose finger does not hover, it is the
+   mark's name to a reader. */
+@media (min-width: 900px) and (orientation: landscape) {
+  .rail-mark[data-names]:is(:hover, :focus-visible)::after { content: attr(data-names); position: absolute; right: 0;
+    top: calc(100% + 9px); padding: 1px 8px; border-radius: 8px; background: rgba(12, 13, 17, .86); color: var(--ivory);
+    font: 500 var(--fs-caption)/1.45 var(--do); white-space: nowrap; pointer-events: none; }
+}
 /* Lit: something new in it, or the aim's (where the way is shown), in that tone, with its dot. */
 /* Lit: the icon stays neutral, brighter; its small dot alone carries the tone (one indicator). */
 .rail-mark.lit { color: var(--ivory); }

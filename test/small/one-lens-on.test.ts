@@ -66,10 +66,11 @@ describe('one lens on at a time', () => {
     expect(await pressed('look')).toEqual(['look']);
     expect(await pressed('wait')).toEqual(['wait']);
   });
-  // Each mark's hover names the kind of thing it marks (OR-8537), as the engine lists it (RailMarks.hover).
+  // Each mark's hover names the kind of thing it marks (OR-8537), as the engine lists it (RailMarks.hover), in the
+  // page's own words under it (rest.css: data-names), never the browser's hover text (test/small/no-hover-text).
   it('names on a hover the kind of thing each mark marks', async () => {
     const marks = (await buttons()).filter(b => !/data-action="lenses"/.test(b));
-    expect(marks.map(b => /title="([^"]*)"/.exec(b)?.[1])).toEqual(['Look: things here', 'Wait: time and rest',
+    expect(marks.map(b => /data-names="([^"]*)"/.exec(b)?.[1])).toEqual(['Look: things here', 'Wait: time and rest',
       'The compass: places and the ways to them']);
   });
 });
