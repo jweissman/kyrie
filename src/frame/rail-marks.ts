@@ -50,7 +50,8 @@ export class RailMarks {
   // scene (the page's), its mark then the way back to where the company is, and the place's own marks put away.
   // open: the lens a client holds open over the scene (the page's Talk, Look, Wait or the compass's places), which
   // takes no time and changes no world: one lens is on at a time (OR-9216; the owner, 21 December: "multiple lenses
-  // can be selected at once").
+  // can be selected at once"), the one open over the scene, said by the client that draws it, else the one the session
+  // holds (OR-8539).
   static of(frame: Framed | undefined, at: { onMap?: boolean; open?: RailLens } = {}): RailList {
     if (!frame) { return { marks: [], gathered: false }; }
     const marks = RailMarks.standing(frame, at).map(RailMarks.covering);
@@ -59,8 +60,8 @@ export class RailMarks {
   private static covering(this: void, m: Bare): RailMark { return { ...m, covers: RailMarks.covered[m.part] }; }
   // Its marks as they stand here, in order.
   private static standing(frame: Framed, at: { onMap?: boolean; open?: RailLens }): Bare[] {
-    const rail = frame.leaf.glance?.rail;
-    const marks: Bare[] = [], open = at.onMap ? undefined : at.open;
+    const rail = frame.leaf.glance?.rail, chosen = 'open' in at ? at.open : RailMarks.held(frame);
+    const marks: Bare[] = [], open = at.onMap ? undefined : chosen;
     if (!at.onMap) {
       marks.push(...RailMarks.lenses(frame).map(m => m.part === open ? { ...m, on: true as const } : m));
     }
@@ -74,13 +75,19 @@ export class RailMarks {
     }
     return marks;
   }
+  // The lens the session holds, where the place offers it.
+  private static held(frame: Framed): RailLens | undefined {
+    const held = frame.question?.lens;
+    return held && frame.leaf.glance?.lenses?.[held] ? Surfaces.railed[held] : undefined;
+  }
   // What was a misfit on the rail and stands in the party's aside instead (OR-9217; the owner, 21 December: the book
   // and Yourself): the person lens where the place's question gives one, by its own constant glyph (OR-8724), and the
   // book, at the notes where the journal is earned, else at the character's own page (Rail.keep, OR-1685). open: the
-  // lens a client holds open over the scene, under which the person lens is not the one on.
+  // lens a client holds open over the scene, or the session's, under which the person lens is not the one on.
   static asided(frame: Framed | undefined, open?: RailLens): RailMark[] {
     if (!frame) { return []; }
-    const rail = frame.leaf.glance?.rail, place = frame.question?.place, self = place?.self, on = !!self?.on && !open;
+    const rail = frame.leaf.glance?.rail, place = frame.question?.place, self = place?.self;
+    const on = !!self?.on && !(open ?? RailMarks.held(frame));
     const keep = rail?.keep ?? Surfaces.keep;
     const held: Bare[] = [...!Surfaces.tool(rail, 'book') ? [] : [Surfaces.has(frame.screen, 'the_journal')
       ? { part: 'book', kind: 'tool', label: 'Your book', glyph: 'the_book', view: 'journal' } as const

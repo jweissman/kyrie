@@ -15,6 +15,8 @@ import { JourneyCourse } from './journey-course';
 import { MenuModel, type Menu, type Travel, type View } from '../../src/frame/menu-model';
 import { WorldStage } from './stage/world-stage';
 import { Explorer, type Part } from './stage/explorer';
+import { LensHeld } from './stage/lens-held';
+import type { Lens } from '../../src/presentation/glance-types';
 import { TalkLines } from '../../src/frame/talk-lines';
 import { TalkQuestion } from '../../src/frame/talk-question';
 import { PlaceQuestion } from '../../src/frame/place-question';
@@ -165,6 +167,8 @@ export interface AppState {
 // The page. The engine decides everything that happens; this keeps what is on show, which choice the keys are on,
 // what is open, and what is under way, and turns keys, clicks and the engine's frames into state.
 export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
+  // The lens the player holds over the scene, as the session last had it (LensHeld, OR-8539).
+  lens?: Lens;
   readonly engine = new EngineClient(this.listen.bind(this));
   readonly keys = new ReaderKeys(this);
   readonly opening = new ReaderOpening(this);
@@ -251,7 +255,8 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
       const news = [...this.state.news ?? [], ...News.of(message.frame, this.state.news)];
       this.setState({ frame: message.frame, pending: undefined, cursor: 0, open: [], hovered: undefined, fight, news,
         examined: undefined, charted: undefined,
-        outdoors: !!message.frame.screen.region?.land && !combat && Surfaces.has(message.frame.screen, 'the_map') });
+        outdoors: !!message.frame.screen.region?.land && !combat && Surfaces.has(message.frame.screen, 'the_map') },
+        () => { LensHeld.told(this); });
       if (this.props.query.has('earned') && message.frame.screen.surfaces?.length !== Earned.surfaces.length) {
         void this.earn();
       }
@@ -399,7 +404,8 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   // On from a fight that has ended, to the place it was fought in.
   private onward() {
     const frame = this.state.frame!;
-    this.setState({ frame: { ...frame, combat: undefined }, fight: undefined, cursor: 0, open: [], hovered: undefined });
+    this.setState({ frame: { ...frame, combat: undefined }, fight: undefined, cursor: 0, open: [], hovered: undefined },
+      () => { LensHeld.settle(this); });
   }
   private static mark(frame: Frame, prev?: FightMark): FightMark {
     const c = frame.combat!, began = prev?.began;
@@ -485,7 +491,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   }
   // The map up, or put away (entering where the company stands, or backing out of it to the map).
   readonly outdoor = (up: boolean) => { this.setState({ outdoors: up, view: 'here', examined: undefined, cursor: 0,
-    open: [], hovered: undefined, exploring: undefined }); };
+    open: [], hovered: undefined, exploring: undefined }, () => { LensHeld.settle(this); }); };
   // The map up with a place on it chosen, brought into view clear of the card that says it: "A lone tower, on the
   // map", in the Notes, had opened the map on the town, the tower neither chosen nor in sight (the fresh playtest of 7
   // November). A country with no land drawn has its own map, the Map in the books.
@@ -519,7 +525,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     const s = app.state;
     if (s.frame?.combat?.outcome) { app.onward(); }
     else if (s.help) { app.setState({ help: false }); }
-    else if (s.exploring) { app.setState({ exploring: undefined }); }
+    else if (s.exploring) { LensHeld.hold(app); app.setState({ exploring: undefined }); }
     else if (s.view !== 'here' && s.view !== 'map') { app.setState({ view: 'here', cursor: 0 }); }
     else if (s.frame?.question?.focus.kind === 'talk' && s.frame.question.focus.trading && app.menu.talk) {
       app.choose(app.menu.choices.find(c => c.id === TalkQuestion.back) ?? app.menu.talk.leave);
