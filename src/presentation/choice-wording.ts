@@ -1,11 +1,12 @@
 import { type Operator, ModuleWriter, EntityIndex, ObservationText, type Call, type Module, type Predicate, type Value,
-  World } from 'kyr-lang';
+  World, Transitions } from 'kyr-lang';
 import { Knowing } from './knowing';
 import { Checks, type Odds } from '../rules/checks';
 import { Harm } from '../rules/harm';
 import type { CampaignView } from '../campaign-view';
 import { OutOf } from './out-of';
 import { ActIndex } from './act-index';
+import { Patience } from './patience';
 
 // The last words on a choice, once it is grounded: a way not named twice, nor for where the company stands; what a
 // thing costs; and how a check looks to the one who would make it.
@@ -40,11 +41,13 @@ export class ChoiceWording {
     // A check says how it looks to the one who would make it: likely, an even chance, beyond you; who of the company
     // makes it, where it is not the one who plays (OR-10164, OR-10272: "Tell Morrow he has no right" had rolled
     // Wenna's persuasion, nothing on the row saying she would speak); and one that cannot be tried again if it fails
-    // says so.
+    // says so. Put to one who warns the company off, and taking the last of their patience, it says what failing brings
+    // (OR-10878).
     if (resolve?.name === 'check') {
       const odds = this.odds(campaign, resolve), by = this.maker(campaign, resolve);
       name += `${by ? ` · ${by} tries it` : ''}${odds ? ` · ${odds}` : ''}`
-        + `${this.final(action, campaign.module) ? ' · one try' : ''}`;
+        + `${Patience.stakes(campaign, action, Transitions.takes(action).minutes) ? ' · fail, and you fight'
+          : this.final(action, campaign.module) ? ' · one try' : ''}`;
     }
     // Risking a hazard says what it would do to whoever goes first, once it is understood.
     const hurt = resolve?.name === 'expose' && action.schema === 'risk' ? this.hurt(campaign, action, resolve) : undefined;

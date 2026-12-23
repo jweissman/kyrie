@@ -1,6 +1,6 @@
 import type { CampaignView } from '../campaign-view';
 import type { Screen } from './screen-types';
-import { ModuleWriter, ObservationText } from 'kyr-lang';
+import { ModuleWriter, ObservationText, type Operator } from 'kyr-lang';
 import { Engagement } from './engagement';
 
 // Who is warning the company off where it stands, and how long they will wait: the rest of this watch, however many
@@ -10,11 +10,11 @@ export class Patience {
   // also: the others warning it off there too (three dangers at one door), each a threat the company answers (OR-163).
   // With it, what the company is engaged in that is not a threat (see Engagement): both hold it where it stands.
   static of(campaign: CampaignView, minutes = 0): Pick<Screen, 'engaged'> & { warned?: { by: string; left: number;
-    id: string; also?: string[]; }; } {
+    id: string; also?: string[]; toward?: string[] }; } {
     return { ...this.warning(campaign, minutes), ...Engagement.of(campaign) };
   }
   private static warning(campaign: CampaignView, minutes: number): { warned?: { by: string; left: number; id: string;
-    also?: string[]; }; } {
+    also?: string[]; toward?: string[] }; } {
     const world = campaign.world, company = campaign.playerActor, here = company && world.one('at', company);
     // None to a company that has fallen: the barrow-king had given a dead warrior ten minutes (AB-04).
     if (!here || !world.relates('warned') || !campaign.running) { return {}; }
@@ -24,10 +24,24 @@ export class Patience {
         && world.number(ModuleWriter.call('patience', g)) > now);
     const by = all[0];
     if (!by) { return {}; }
+    const toward = campaign.module.actions.filter(a => Patience.toward(a, by)).map(a => a.id);
     const watches = world.number(ModuleWriter.call('patience', by)) - now, also = all.slice(1);
     return { warned: { by: ObservationText.label(world, by), left: watches * 10 - minutes, id: by,
-      ...also.length ? { also } : {} } };
+      ...also.length ? { also } : {}, ...toward.length ? { toward } : {} } };
   }
+  // An act put to whoever warns, by what it does and not by its words: theirs to answer (its speaker), or one that
+  // leaves something of theirs changed whichever way it goes (a scene's act names no one it is put to: "Tell Morrow he
+  // has no right to the mill" had read "Captain Morrow will not wait for it", careful-reader-v3-8, #58: OR-10878).
+  private static toward(a: Operator, by: string): boolean {
+    const of = (changes: Operator['success']) => changes.some(c => c.call.args[0] === by);
+    return a.speaker === by || (of(a.success) && of(a.failure));
+  }
+  // Whether a try put to whoever warns, failed, brings them on: it takes the last of their patience.
+  static stakes(campaign: CampaignView, action: Operator, minutes: number): boolean {
+    const warned = action.resolve?.name === 'check' ? this.warning(campaign, 0).warned : undefined;
+    return !!warned?.toward?.includes(Patience.base(action.id)) && Math.max(minutes, 1) >= warned.left;
+  }
+  private static base(command: string): string { return command.split('(')[0]!; }
   // Only one who could still come on: a robbers' captain dead on the floor had gone on giving the company seven
   // minutes (round 5), as the rules' warning stands until it is spent (temper_closes asks able, not routed).
   // Nor one who now lets the company be (the old drain's centipede, kept to the cold side of: tolerates), as the
@@ -54,7 +68,8 @@ export class Patience {
     act: { id: string; command?: string; minutes?: number; does?: string }): boolean {
     const warned = screen.warned;
     if (!warned || !act.command) { return false; }
-    const toward = !!warned.id && new RegExp(`[(,]${warned.id}[,)]`).test(act.command);
+    const toward = !!warned.id && new RegExp(`[(,]${warned.id}[,)]`).test(act.command)
+      || !!warned.toward?.includes(Patience.base(act.command));
     const away = Patience.leaving.has(act.does ?? '') || screen.exits.some(e => act.id === e.id);
     return !toward && !away && Math.max(act.minutes ?? 0, 1) >= warned.left;
   }
