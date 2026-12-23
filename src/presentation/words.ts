@@ -44,13 +44,27 @@ export class Words {
     'study', 'sneak', 'slip', 'risk', 'swim', 'wade', 'cross', 'dig', 'unlock', 'lock', 'cut', 'free', 'warn',
     'collect', 'get', 'untie', 'tie', 'stake', 'heave', 'fit', 'lever', 'draw', 'ring', 'bury', 'claim', 'try', 'mend',
     'raise', 'lower', 'unbar', 'fill', 'cover', 'uncover', 'strike', 'cast', 'prepare', 'learn', 'advance', 'say',
-    'accuse']);
+    'accuse',
+    // And of what is done or said in a talk (OR-8010): "Help him, for a share of the load" had stood there as a label.
+    'accept', 'agree', 'answer', 'argue', 'bargain', 'bid', 'bless', 'carry', 'compare', 'face', 'hang', 'haul', 'have',
+    'hear', 'help', 'hold', 'join', 'keep', 'kneel', 'knock', 'laugh', 'lay', 'lend', 'let', 'mention', 'move', 'name',
+    'order', 'pass', 'play', 'pole', 'present', 'press', 'promise', 'refuse', 'remind', 'report', 'ride', 'send',
+    'settle', 'share', 'side', 'sign', 'sing', 'sit', 'stand', 'stay', 'swear', 'talk', 'thank', 'touch', 'trade',
+    'watch', 'wind', 'work', 'write']);
   // A choice as the page echoes it: "Ask Wren what is wrong" is "You ask Wren what is wrong."
   static echo(label: string): string {
     const first = label.split(/\s/)[0]!.toLowerCase();
     if (!this.verbs.has(first) || label.includes(':')) { return label; }
     const said = `You ${label.charAt(0).toLowerCase()}${label.slice(1)}`;
     return /[.!?]$/.test(said) ? said : `${said}.`;
+  }
+  // A word said to someone, as a talk tells it (OR-149): what the company does in it ("You ask Wren what is wrong."),
+  // or, where its author wrote the company's very words ("We are. The Marchants' masquers, and we are late"), those,
+  // as said.
+  static spoken(label: string): string {
+    const first = label.split(/[\s.,!?]/)[0]!.toLowerCase(), more = /[.!?;] ["'‘“]?[A-Z]/.test(label);
+    if (label.includes(':') || /^["'‘“{]/.test(label) || (this.verbs.has(first) && !more)) { return this.echo(label); }
+    return `‘${label}${/[.!?…]$/.test(label) ? '' : '.'}’`;
   }
   // How hurt someone looks, which is what the company can see at a glance.
   static hurt(hp: number, max: number): string {

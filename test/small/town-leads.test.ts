@@ -1,3 +1,4 @@
+import { NarratorWords } from '../../src/presentation/narrator-words';
 import { describe, expect, it } from 'bun:test';
 import { WorldDrawings } from '../../src/world/world-drawings';
 import { ReferenceSettlement } from '../../src/world/reference-settlement';
@@ -119,6 +120,15 @@ describe('what the town has heard of the country round', () => {
     // One of a day's to each is told unasked, to a company they know.
     for (const told of [first, ...later.slice(0, -1)]) {
       expect(day(told.filter(id => text.includes(`Observe ${id}_told_heard near `)))).toEqual(tellers);
+    }
+    // And says who tells it (OR-10822): "‘They say…’" had come unsigned as the company took its leave.
+    const unasked = [...text.matchAll(/_told_heard near (\w+) as .*? "(.*)" teaches/g)];
+    expect(unasked.length).toBeGreaterThan(3);
+    for (const [, who, said] of unasked) {
+      expect(said).toMatch(new RegExp(`^'They say .+,' says \\{${who}\\}\\. 'That is .+\\.'$`));
+      // And is not noted again under it: what of it is said is the thing learned, whoever says it between.
+      const kept = said!.replace(`,' says {${who}}. '`, '. ').slice(1, -1);
+      expect(NarratorWords.heard(kept, new Set([said!]), [])).toBe(true);
     }
     expect(text).not.toMatch(/Objective |Topic /);
   });
