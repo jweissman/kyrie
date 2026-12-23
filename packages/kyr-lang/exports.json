@@ -1,5 +1,5 @@
 {
- "version": "0.8.0",
+ "version": "0.8.1",
  "world": {
   "Arithmetic": "interface { kind, left, op, right }",
   "Asked": "interface { every?, ids, names, of? }",
@@ -14,7 +14,7 @@
   "Count": "interface { kind, of }",
   "DeclaredReads": "class { static during, static optional, static saw, static told? }",
   "Delta": "class { static facts, static has, static joined, static line, static lines, static made, static named, static none }",
-  "EntityIndex": "class { aliased, byId, exitsFrom, ordered, roled, size, static of, typed, within }",
+  "EntityIndex": "class { aliased, at, byId, exitsFrom, held, ordered, roled, size, static of, typed, within }",
   "FactJoin": "class { static holds, static of, static sized }",
   "JoinedFacts": "interface { parts }",
   "Kept": "interface { picks?, reads, stamped, value, was? }",
