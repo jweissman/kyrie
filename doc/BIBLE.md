@@ -430,7 +430,7 @@ Each stop is one component, in the order a game flows through them. Each ends wi
 ## 4. The language's expressivity
 
 **Bottom line: executable is not mature. Kyr clears the ordinary interactive-fiction floor almost everywhere and its
-own maturity threshold nowhere yet.**
+own maturity threshold in one probe of 20.**
 
 **Two standards:**
 - **A conventional IF system** clears a reasonable floor: rooms, inventory, flags, scripted transformations, recipes
@@ -454,14 +454,18 @@ Of 20 probes ([gamma-expressive-capability.md](architecture/gamma-expressive-cap
 
 | Ripeness | Probes | What holds them back |
 |---|---|---|
-| **Near-ripe** (4) | inference from gathered thoughts; a participatory engagement; three trials on one road; topology without coordinates | reflection kept as a private rule; progress attribution partly in the UI; no declared edge between situations |
+| **Ripe** (1) | inference from gathered thoughts, in the same command | |
+| **Near-ripe** (3) | a participatory engagement; three trials on one road; topology without coordinates | progress attribution partly in the UI; no declared edge between situations |
 | **Green** (13) | an item changed in place; a recipe; one item made several; evidence revising knowledge; a timed form; observations unlocking inquiry; a two-role collective; typed terrains; three social approaches; a waterfall; an updraft; a situation standing in for a campaign; Deem varying a route | state does not alter mechanics; produced things lose lineage; correction and overlays kept by hand; witnessed inference not first-class; laws authored per place; no story identity |
 | **Represented** (3) | a compound whose parts keep their meaning; a body changing form; variable participation | composition not owned by the whole; no form overlay; a count is not a set of contributors |
 
-**What the language needs next,** in order of what it unlocks:
-1. **The undertaking:** roles bound to conditions, with defaults and pronouns (the `{he}` in the chain above is a hole
-   no role fills yet); phases; a lifecycle; a history read from lineage.
-2. **Keyed choice and typed generation:** typed holes, a typed `generate`, element kinds, `spawns` and `attach`.
+What each of the others waits on is a row of its own (OR-10600 to OR-10605).
+
+**What the language needs next,** in order of what it unlocks. The undertaking and a role that binds a condition, first
+on this list until 28 December, are in (OR-10480, OR-10450).
+1. **Undertakings further:** phases, and a history read from lineage.
+2. **Typed generation further:** typed holes, a typed `generate`, and a chain begun in play by the planner that grows
+   the land's (OR-10482); keyed choice and the chain as data are in.
 3. **Beats, shapes and sagas:** staging when reached, `after` and `when`, list roles, a stake checked against deltas.
 4. **Witnessed inference** that derives knowledge with its support and revises it.
 5. **Effects that write the world;** Effect and Change one transition. The transition IR in
@@ -603,19 +607,20 @@ author, and C's undertaking; gamma is the rest of C, and D.**
 | Column | Reading |
 |---|---|
 | Exit | 4 of 7 conditions structurally proved, none accepted by a human |
-| Defects | the slice's P0/P1: 9 (the iPad P0 waits on a device record) |
+| Defects | the slice's P0/P1: 7 (the iPad P0 waits on a device record) |
 | Trust | told breaches, gold breaches, client parity: all 0 |
-| Maturity | properties 1, 2, 6 hold; 4 mostly; 5 partly; 3 not yet; language gates 6 of 7 |
-| Expressivity | of 20 probes: 4 near-ripe, 13 green, 3 represented, none ripe |
-| Spine | the extraction gate's 3 conditions unmet; 28 word reads; 82 player files import the campaign, of 164 |
-| Generation | choice keyed everywhere (OR-10361); two chains typed as data (OR-10482), the other templates not; a mistake in any told at its line (OR-8707) |
+| Maturity | properties 1, 2, 6 hold; 4 mostly; 5 partly; 3 for processes and ways alone; language gates 7 of 7 |
+| Expressivity | of 20 probes: 1 ripe, 3 near-ripe, 13 green, 3 represented |
+| Spine | the extraction gate: 4 of 6 conditions met; 130 word reads, counted over the campaign and the rules as well, none deciding anything (OR-9547); 82 player files of 412 import the campaign |
+| Generation | choice keyed everywhere (OR-10361); four chains typed, three as data alone; the travellers' homes, kin and knowledge bound by the planner (OR-10482); the other templates not; a mistake in any told at its line (OR-8707) |
 | Features | 144 of 322 capabilities done |
 | Played quality | cold play median 39 of 100, none above 60 |
 | Responsiveness | 0 of 6 targets met; a new life's first frame 3.5 s; one made ahead shown in 0.16 s, its first press in 1.8 |
 | The corpus | 1.58M words against a 500k budget; adventures 84% |
 
 - **r5** ([r5.md](architecture/mission-22/beta/r5.md)) closes the maturity gaps that hold back expressivity (DR-360), and ends on
-  readings: seven gaps closed, and an author adding three new things with no file of `src` touched.
+  readings. Four of its five are met: seven gaps closed, an author adding three new things with no file of `src`
+  touched, a probe ripe, trust at 0. The fifth is one confirming cold run at the sprint's close, 4 January.
 - **Gamma** ([gamma/COMMISSION.md](architecture/mission-22/gamma/COMMISSION.md)) is maximal creative expansion
   through the machinery: Stages C and D, the adventures decomposed, the atlas's proving cases, and the marginal cost
   of content falling.
