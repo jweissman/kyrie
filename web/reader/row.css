@@ -70,14 +70,15 @@
 /* Done, seen, exhausted (Spent, OR-6700; a question put already): its words in the neutral dim, never a hue. */
 :root :is(.talk .replies, .asked-page, .led) [data-condition="spent"] .choice-row.choice-row { color: var(--faint); }
 
-/* An emblem beside a row's words (a people's, a calling's, a school's, a spell's school: OR-92), small, in ink: the
-   row's own colour, never a tone. */
-:root :is(.shell, .aside, .world-page, .talk, .fight, .field-map, .composed) .choice-row > .row-label > .row-glyph {
-  width: 20px; height: 20px; margin: 0 10px -4px 0; fill: none; stroke: currentColor; stroke-width: 1.5; opacity: .85; }
+/* An emblem beside a row's words, right of them and never in the label (a people's, a calling's, a school's, a spell's
+   school: OR-92; DR-252, OR-8547), small, in ink: the row's own colour, never a tone. */
+:root :is(.shell, .aside, .world-page, .talk, .fight, .field-map, .composed, .options-page) .choice-row > .row-icons {
+  flex: none; display: flex; align-items: center; }
+:root :is(.shell, .aside, .world-page, .talk, .fight, .field-map, .composed, .options-page) .choice-row > .row-icons > .row-glyph {
+  width: 20px; height: 20px; margin: 0 0 0 8px; fill: none; stroke: currentColor; stroke-width: 1.5; opacity: .85; }
 /* Or a calling's figure, the design system's at its icon size (FigureMark, OR-2512), standing beside the words. */
-:root :is(.shell, .aside, .world-page, .talk, .fight, .field-map, .composed) .choice-row > .row-label:has(> .row-figure) {
-  display: flex; align-items: center; gap: 10px; }
-:root :is(.shell, .aside, .world-page, .talk, .fight, .field-map, .composed) .choice-row > .row-label > .row-figure { margin: -8px 0; }
+:root :is(.shell, .aside, .world-page, .talk, .fight, .field-map, .composed) .choice-row > .row-icons > .row-figure {
+  margin: -8px 0 -8px 8px; }
 
 /* ---- Portraits are true circles (OR-504, the owner's playtest of 24 November), wherever a face is drawn small: a
    square box, round, its picture covering it (a beast's whole figure contained on its parchment within the circle).

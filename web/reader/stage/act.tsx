@@ -68,6 +68,7 @@ export class Act {
     if (!(variant === 'glyph' ? RowWords.said(said ?? words) : RowWords.said(children ?? words))) {
       return RowWords.refuse(c.id, 'Act.View');
     }
+    if (variant === 'row' && RowWords.signed(words)) { RowWords.unsigned(c.id, 'Act.View'); }
     return (
       <button type="button" className={classes} data-action="choice" data-choice={c.id} data-act={c.id} data-index={i}
         data-number={number}

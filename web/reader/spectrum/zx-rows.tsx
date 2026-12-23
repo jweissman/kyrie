@@ -2,6 +2,7 @@ import type { Press } from '../../../src/presentation/press';
 import { Presses } from '../../../src/presentation/press';
 import type { Attested } from '../../../src/presentation/attest';
 import { HeldPress } from '../held-press';
+import { RowWords } from '../stage/row-words';
 import type { Figure } from '../../../src/creation/protocol';
 import { FigureMark } from '../../../src/presentation/figure-mark';
 import { ZxSprite } from './zx-sprite';
@@ -82,6 +83,7 @@ export class ZxRows {
   // taken: how many times the keys have taken it while armed (Enter again), committed as a hold is (HeldPress).
   static Row({ row, n, lit, armed, taken = 0, pressed = false, onLight }: { row: ZxRow; n: number; lit: boolean;
     armed: boolean; taken?: number; pressed?: boolean; onLight: () => void }) {
+    if (RowWords.signed(row.label)) { RowWords.unsigned(row.id, 'ZxRows.Row'); }
     const handlers = HeldPress.use(row.press, { read: () => { onLight(); row.read?.(); }, take: row.go }, taken);
     const many = (row.tones?.length ?? 0) > 1, step = ZxRows.useFlow(many);
     const f = row.figure, inside = <>

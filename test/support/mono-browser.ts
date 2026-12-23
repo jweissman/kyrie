@@ -57,10 +57,11 @@ export class MonoBrowser {
     return modes.flatMap(m => [`[data-mode="${m}"]`, ...zx[m] ? [zx[m]] : []]).join(', ');
   }
   // The address with the painted page asked for, where it asks for no rendering: the Spectrum is the default (the
-  // owner, 29 November), and these specs test the painted dress.
+  // owner, 29 November), and these specs test the painted dress. And strict: a row whose label holds a sign, or says
+  // nothing, throws, so that any walk that meets one fails (DR-218, OR-8547; RowWords.strict).
   static dressed(query: string): string {
-    if (/[?&]render=/.test(query)) { return query; }
-    return query ? `${query}&render=painted` : '?render=painted';
+    const asked = /[?&]render=/.test(query) ? query : query ? `${query}&render=painted` : '?render=painted';
+    return /[?&]strict\b/.test(asked) ? asked : `${asked}&strict`;
   }
   static async metrics(page: Page) {
     return page.evaluate(() => {

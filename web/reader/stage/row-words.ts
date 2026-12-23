@@ -1,4 +1,5 @@
 import { isValidElement, type ReactNode } from 'react';
+import { Worded } from '../../../src/presentation/worded';
 
 // Every row that can be chosen says what it is in words a player can read (the owner, 20 November, P0: "the game
 // displayed a selectable menu action with no visible text … the action for inviting my brother to join the company.
@@ -8,7 +9,8 @@ import { isValidElement, type ReactNode } from 'react';
 // words is not drawn, and is said, by the act it would have done and where it was being drawn; under test it throws.
 export interface Refused { act: string; stage: string }
 export class RowWords {
-  // Under test, a row with no words fails the spec that draws it (set by the specs that render the page).
+  // Under test, a row with no words fails the spec that draws it (set by the specs that render the page), and a build
+  // walked before it ships fails at the first (?strict in the address, which every browser walk asks for: DR-218).
   static strict = false;
   static readonly refused: Refused[] = [];
   // The words a row's label says that can be seen: its text, never what is only for a reader of the page (sr-only),
@@ -29,7 +31,9 @@ export class RowWords {
   // A sign of its own in a row's words: an element that says no letters and is drawn only to be seen (hidden from a
   // reader of the page) or is an icon, an arrow, a sign or a glyph. A row's one icon is its glyph, given as such (the
   // owner, 24 November, OR-188: an arrow had stood in a row's words where its indicator should be).
+  // Or a sign among the letters themselves, as the engine's own check has it (Worded.signed, OR-8547).
   static signed(node: ReactNode): boolean {
+    if (typeof node === 'string') { return Worded.signed(node); }
     if (Array.isArray(node)) { return node.some(n => RowWords.signed(n as ReactNode)); }
     if (!isValidElement(node)) { return false; }
     const props = node.props as { className?: string; children?: ReactNode; 'aria-hidden'?: unknown };
