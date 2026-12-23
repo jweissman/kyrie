@@ -18,9 +18,10 @@ import type { EffectContext } from '../src/effect-context';
 
 const spells = ['cure', 'bless', 'anoint', 'prayer', 'resist_fire', 'cure_serious'];
 class Casters {
-  static cleric(level: number) {
+  // Of Wisdom 12, whose modifier is one bonus slot, of the first level, by the SRD (OR-1396).
+  static cleric(level: number, wisdom = 12) {
     return new Content('slots').createCreature(ItemCatalog.canon, 'dori', { raceId: 'dwarf', classId: 'cleric', traits: ['vitalist'], level,
-      spells, wisdom: 14 });
+      spells, wisdom });
   }
   static cast(store: CreatureStore, ability: string) {
     return FieldUse.perform(store, ['dori'], { ability, caster: 'dori', target: 'dori', seed: ability });
@@ -91,9 +92,13 @@ describe('prepared spells', () => {
       expect(Canon.abilities[id]!.source?.srd35).toBeTruthy();
     }
   });
-  it('a cleric has slots by spell level from its table, plus one for wisdom 14, each holding a prayer it knows', () => {
+  it('a cleric has slots by spell level from its table, plus its bonus slots for wisdom, each holding a prayer it knows', () => {
     const dori = Casters.cleric(3);
     expect(dori.base.maxSlots).toEqual([3, 1]);
+    // The SRD's bonus spells: a modifier's worth of levels, one of each, and another of the first at a modifier of 5.
+    expect([14, 16, 20].map(wisdom => Casters.cleric(3, wisdom).base.maxSlots)).toEqual([[3, 2], [3, 2], [4, 2]]);
+    expect([0, 1, 4, 5].map(m => [1, 2, 3, 4].map(level => Spellcasting.bonus(m, level))))
+      .toEqual([[0, 0, 0, 0], [1, 0, 0, 0], [1, 1, 1, 1], [2, 1, 1, 1]]);
     expect(dori.base.maxMana).toBe(0);
     // A first preparation takes each level's own prayers in turn.
     expect(dori.state.prepared).toEqual([['cure', 'bless', 'anoint'], ['prayer']]);

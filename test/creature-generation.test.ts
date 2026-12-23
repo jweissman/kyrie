@@ -36,9 +36,9 @@ describe('compositional creature generation', () => {
     // A level-1 character: hit die 8 + the SRD's modifier for 15, 2. Above level 1, Orsino's NPC formula:
     // 8 + 3 × 8 / 2 + 2.
     expect([low.base.maxHp, high.base.maxHp]).toEqual([10, 22]);
-    // Slots by spell level from the cleric table (1 at level 1; 2 and 2 at level 4), plus one of each for WIS 14,
-    // whose modifier of 2 is a bonus slot at both by the SRD (OR-1396).
-    expect([low.base.maxSlots, high.base.maxSlots]).toEqual([[2], [3, 3]]);
+    // Slots by spell level from the cleric's table, the SRD's (1 at level 1; 3 and 2 at level 4), and one of each for
+    // WIS 14, whose modifier of 2 is a bonus slot at both (OR-1396).
+    expect([low.base.maxSlots, high.base.maxSlots]).toEqual([[2], [4, 3]]);
     expect(low.state.slots).toEqual([2]);
     expect(high.base.abilities).toEqual(['defend', 'cure_minor', 'sanctify', ...spells]);
     expect(new Content('attributes').generate('attributes', { strength: 18 }).strength).toBe(18);
