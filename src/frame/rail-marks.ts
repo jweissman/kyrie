@@ -20,16 +20,19 @@ export type RailKind = 'lens' | 'tool';
 export type RailPart = Exclude<RailLens, 'go'> | 'person' | 'compass' | 'map' | 'book' | 'keep';
 // One mark: what it is and its words; its picture (a glyph's id); on: shown now (the person lens's page); act: the
 // engine's act it takes, where it is one (the person lens); leaves: what its pip is the fold of, where
-// the engine holds them (the act's marks); view: the page it opens (the book, the keep).
-export interface RailMark { part: RailPart; kind: RailKind; label: string; glyph: string; on?: true; act?: Choice;
-  leaves?: Leaf[]; view?: 'hero' | 'journal' }
+// the engine holds them (the act's marks); view: the page it opens (the book, the keep). covers: the kind of thing it
+// marks, in a word or two ("people", "places"), said on a hover and beside its key (OR-8537; the owner, 13 December).
+export interface RailMark { part: RailPart; kind: RailKind; label: string; glyph: string; covers: string; on?: true;
+  act?: Choice; leaves?: Leaf[]; view?: 'hero' | 'journal' }
+// A mark before its kind is said (RailMarks.covered).
+type Bare = Omit<RailMark, 'covers'>;
 // The rail as every client draws it (OR-8296; the owner, 12 December: "the Rail is a _mess_ now … We seem to have lost
 // the diamond that was supposed to gather up the lenses"): one list, in its order, the lenses, then the tools.
 // gathered: the lenses folded behind the diamond (OR-1084), wherever two or more are offered; one lens stands alone,
 // unfolded.
 export interface RailList { marks: RailMark[]; gathered: boolean }
 // A mark as a client given commands lists it (RailMarks.listed).
-export interface Railed { part: RailPart; kind: RailKind; label: string; on?: true; command?: string }
+export interface Railed { part: RailPart; kind: RailKind; label: string; covers: string; on?: true; command?: string }
 // What a rail is read from: the screen, the glance, the question.
 export interface Framed { screen: Screen; leaf: { glance?: Glance }; question?: Question }
 
@@ -38,6 +41,10 @@ export class RailMarks {
   private static readonly lensed: Record<Exclude<RailLens, 'go'>, { glyph: string; label: string }> = {
     talk: { glyph: 'someone', label: 'Talk: who is here' }, look: { glyph: 'look_about', label: 'Look' },
     wait: { glyph: 'wait', label: 'Wait' }, search: { glyph: 'search', label: 'Search: look closely' } };
+  // The kind of thing each mark marks, one table for every client (OR-8537).
+  private static readonly covered: Record<RailPart, string> = { talk: 'people here', look: 'things here',
+    wait: 'time and rest', search: 'a closer look', person: 'your own acts', compass: 'places and the ways to them',
+    map: 'the country', book: 'your notes and the story so far', keep: 'what you carry, your aims and a save' };
   // The rail of a frame: from the engine's rail hint (Glance.rail) and what the company has earned (Screen.surfaces).
   // onMap: the map is open over the
   // scene (the page's), its mark then the way back to where the company is, and the place's own marks put away.
@@ -46,8 +53,14 @@ export class RailMarks {
   // can be selected at once").
   static of(frame: Framed | undefined, at: { onMap?: boolean; open?: RailLens } = {}): RailList {
     if (!frame) { return { marks: [], gathered: false }; }
+    const marks = RailMarks.standing(frame, at).map(RailMarks.covering);
+    return { marks, gathered: marks.filter(m => m.kind === 'lens').length >= 2 };
+  }
+  private static covering(this: void, m: Bare): RailMark { return { ...m, covers: RailMarks.covered[m.part] }; }
+  // Its marks as they stand here, in order.
+  private static standing(frame: Framed, at: { onMap?: boolean; open?: RailLens }): Bare[] {
     const rail = frame.leaf.glance?.rail;
-    const marks: RailMark[] = [], open = at.onMap ? undefined : at.open;
+    const marks: Bare[] = [], open = at.onMap ? undefined : at.open;
     if (!at.onMap) {
       marks.push(...RailMarks.lenses(frame).map(m => m.part === open ? { ...m, on: true as const } : m));
     }
@@ -59,7 +72,7 @@ export class RailMarks {
       marks.push({ part: 'map', kind: 'tool', label: at.onMap ? 'The map: back to where you are' : 'The map',
         glyph: 'the_map', ...at.onMap ? { on: true } : {} });
     }
-    return { marks, gathered: marks.filter(m => m.kind === 'lens').length >= 2 };
+    return marks;
   }
   // What was a misfit on the rail and stands in the party's aside instead (OR-9217; the owner, 21 December: the book
   // and Yourself): the person lens where the place's question gives one, by its own constant glyph (OR-8724), and the
@@ -69,15 +82,16 @@ export class RailMarks {
     if (!frame) { return []; }
     const rail = frame.leaf.glance?.rail, place = frame.question?.place, self = place?.self, on = !!self?.on && !open;
     const keep = rail?.keep ?? Surfaces.keep;
-    return [...!Surfaces.tool(rail, 'book') ? [] : [Surfaces.has(frame.screen, 'the_journal')
+    const held: Bare[] = [...!Surfaces.tool(rail, 'book') ? [] : [Surfaces.has(frame.screen, 'the_journal')
       ? { part: 'book', kind: 'tool', label: 'Your book', glyph: 'the_book', view: 'journal' } as const
       : { part: 'keep', kind: 'tool', label: keep.label, glyph: 'the_book', view: keep.view } as const],
     ...self ? [{ part: 'person', kind: 'lens', label: on ? `${self.label}: back to the place` : self.label,
       glyph: PlaceQuestion.glyph, act: self, leaves: self.on ? [] : place!.marks[self.id] ?? [],
       ...on ? { on: true as const } : {} } as const] : []];
+    return held.map(RailMarks.covering);
   }
   // The lenses the rail offers here: each had (or every one, with no hint), talk only with someone here to see.
-  private static lenses(frame: Framed): RailMark[] {
+  private static lenses(frame: Framed): Bare[] {
     const rail = frame.leaf.glance?.rail;
     const parts = (['talk', 'look', 'wait', 'search'] as const).filter(l => Surfaces.lens(rail, l));
     const present = parts.includes('talk') && SceneModel.build(frame.screen).subjects
@@ -117,6 +131,8 @@ export class RailMarks {
     return { tones: [...new Set(pips.flatMap(p => p.tone ?? []))],
       words: [...new Set(pips.flatMap(p => p.words || []))], companion: pips.some(p => !!p.companion) };
   }
+  // What a hover over a mark says: its name, and the kind of thing it marks (OR-8537).
+  static hover(m: RailMark): string { return `${m.label.split(':')[0]}: ${m.covers}`; }
   // The lenses of a rail, in its order.
   static folded(list: RailList): RailMark[] { return list.marks.filter(m => m.kind === 'lens'); }
   // The one mark on, of the lenses and the compass that opens the places lens (the map's own is the way back from it).
@@ -128,7 +144,7 @@ export class RailMarks {
     return { ...rail.length ? { rail } : {}, ...aside.length ? { aside } : {} };
   }
   private static said(this: void, m: RailMark): Railed {
-    return { part: m.part, kind: m.kind, label: Typography.plain(m.label),
+    return { part: m.part, kind: m.kind, label: Typography.plain(m.label), covers: m.covers,
       ...m.on ? { on: true as const } : {}, ...m.act?.command ? { command: m.act.command } : {} };
   }
 }

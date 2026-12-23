@@ -69,8 +69,9 @@ export class TerminalMenus {
     return Object.fromEntries((s.marks ?? []).flatMap(m => {
       const key = this.railKeys[m.part];
       if (!key) { return []; }
-      const [k, does] = key, said = does === 'map' || does === 'you' ? m.part === 'person' ? 'yourself' : 'map'
-        : this.lensSaid[does];
+      // Its key says the kind of thing it marks (RailMark.covers), as a hover does on the page (OR-8537).
+      const [k, does] = key;
+      const said = does === 'map' ? 'map' : does === 'you' ? 'yourself' : `${this.lensSaid[does]}: ${m.covers}`;
       return [[k, { command: s.lens === does ? 'here' : does, said: m.on ? `${said} (on)` : said }]];
     }));
   }
