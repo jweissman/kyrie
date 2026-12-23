@@ -125,10 +125,9 @@ describe('what the town has heard of the country round', () => {
     const unasked = [...text.matchAll(/_told_heard near (\w+) as .*? "(.*)" teaches/g)];
     expect(unasked.length).toBeGreaterThan(3);
     for (const [, who, said] of unasked) {
-      expect(said).toMatch(new RegExp(`^'They say .+,' says \\{${who}\\}\\. 'That is .+\\.'$`));
-      // And is not noted again under it: what of it is said is the thing learned, whoever says it between.
-      const kept = said!.replace(`,' says {${who}}. '`, '. ').slice(1, -1);
-      expect(NarratorWords.heard(kept, new Set([said!]), [])).toBe(true);
+      expect(said).toMatch(new RegExp(`^\\{${who}\\} has news for you\\. 'They say .+ That is .+\\.'$`));
+      // And is not noted again under it: the thing learned is said whole in it.
+      expect(NarratorWords.heard(said!.split("'").slice(1, -1).join("'"), new Set([said!]), [])).toBe(true);
     }
     expect(text).not.toMatch(/Objective |Topic /);
   });
