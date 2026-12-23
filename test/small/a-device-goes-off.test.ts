@@ -40,4 +40,19 @@ describe("a device's told time", () => {
     // Held by the telling's contract (ToldContract's ToldTimes): no promise broken, gone and come back.
     expect([...first, ...away, ...kept()]).toEqual([]);
   });
+  // Gone off, it is no bar and said to be none, there or come back to (OR-10564, read once in the deep and not again).
+  it('gone off, is said to stand across no way', async () => {
+    const t = await Tiny.start(crossing, { horizon: ['inhabitants'],
+      party: [{ name: 'Tam', raceId: 'human', classId: 'warrior', level: 14 }] });
+    await t.perform('go(t__arch,t__yard)');
+    await t.play('Stand your ground');
+    expect(t.world.test({ kind: 'call', name: 'dead', args: ['t__charge'] })).toBe(true);
+    const barred = () => [said(t), t.campaign.history.at(-1)!.response ?? '',
+      ...[...t.glance.offer!.primary, ...t.glance.offer!.rest].map(o => o.label)]
+      .filter(x => /across the way|Attack/.test(x));
+    expect(barred()).toEqual([]);
+    await t.perform('go(t__arch,t__lane)');
+    await t.perform('go(t__arch,t__yard)');
+    expect(barred()).toEqual([]);
+  });
 });
