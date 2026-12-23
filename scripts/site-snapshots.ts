@@ -8,6 +8,7 @@
 // The pool: the first seeds FreshSeeds takes of a fixed draw, so that every build makes the same worlds.
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { ParseCache, TextHash } from 'kyr-lang';
+import { HeadsMade } from '../src/cli/heads-made';
 import { ParseRecord } from '../src/cli/parse-record';
 import { join } from 'node:path';
 import { StartSnapshotFiles } from '../src/cli/start-snapshot-files';
@@ -114,6 +115,8 @@ export class SiteSnapshots {
     const i = args.indexOf('--seeds'), seeds = i >= 0 ? args[i + 1]!.split(',') : this.seeds();
     const index: AheadIndex = { content: StartSnapshotFiles.hash(process.cwd()), seeds: {} };
     mkdirSync(dir, { recursive: true });
+    // Before any world: made within the first, they would be part of its start and of its parses.
+    await HeadsMade.sure();
     const census = this.census.filter(s => !seeds.includes(s)).slice(0, Math.max(0, 2 - seeds.length));
     const parsed: string[] = [];
     for (const seed of [...seeds, ...census]) {

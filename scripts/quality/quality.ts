@@ -83,6 +83,7 @@ import { type Fought, FightTimings } from './fight-timings';
 import { SteadyReckoning } from './steady-reckoning';
 import { type Journeyed, JourneyTimings } from './journey-timings';
 import { QualityBaseline } from './baseline';
+import { HeadsMade } from '../../src/cli/heads-made';
 import { Ratchets } from '../ratchet-ledger';
 
 type Measure = 'slice' | Walked | Cased | Fought | Journeyed | Worded | Screened | Held | 'breaches' | 'tabled' | 'told' | 'ci' | 'text' | 'staged'
@@ -166,6 +167,8 @@ export class Quality {
   }
   static want(only: string[] | undefined, m: Measure): boolean { return !only || only.includes(m); }
   static async read(only: string[] | undefined): Promise<Partial<Record<Measure, Reading>>> {
+    // As every player's engine is built with them: no start timed here makes them.
+    await HeadsMade.sure();
     const read: Partial<Record<Measure, Reading>> = {};
     if (this.want(only, 'slice')) { read.slice = this.slice(); }
     if (this.walked.some(m => this.want(only, m))) {
