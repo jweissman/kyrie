@@ -3,6 +3,7 @@ import { Expressions } from '../rules/expressions';
 import { RandomStreams } from '../rules/random-streams';
 import { EntityIndex, ModuleWriter, ItemNames, ObservationText, type Call, type Change, type Entity, type World } from 'kyr-lang';
 import { Items } from './items';
+import { StateKinds } from './state-kinds';
 import { Effects } from '../effects';
 import type { Creature } from '../creature';
 import type { CombatEvent } from '../model';
@@ -77,6 +78,8 @@ export class Consequences {
   // the first of it who carries one, and is gone. Tessary's Nan had to set Davy's coat down to be taken, and Low
   // Water's pan took a weight-stone only by a container and a rule on what was put in it.
   static hand(host: TickHost, combat: CombatEvent[]): boolean {
+    // What a thing is by its state is so before it changes hands (OR-10601).
+    StateKinds.settle(host);
     const world = host.world, handed = Consequences.held(world, 'handed'), spent = Consequences.held(world, 'usesUp');
     const counted = world.module.measures.some(m => m.name === 'gifts')
       ? world.measured('gifts').filter(m => m.value > 0) : [];

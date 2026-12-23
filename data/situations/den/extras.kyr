@@ -18,7 +18,13 @@ Module den "A den in the wild" {
   }
 
   // What lies about: one thing the beasts or the outlaws dragged home, sometimes a better one.
-  Item find_broken_dagger "a dagger snapped at the hilt" is broken_dagger at gone.
+  // Junk till a smith has had it: whole, it is a dagger, and cuts, sells and is worn as one (OR-10601).
+  Item find_broken_dagger "a gnawed dagger" is broken_dagger at gone {
+    State snapped "The gnawed dagger is snapped off at the hilt: a smith might set it right.".
+    State whole "The gnawed dagger has a new hilt, and an edge again." is dagger.
+    Change mend "Have the gnawed dagger set in a new hilt, for a coin" from snapped to whole consuming gold when smithBy().
+  }
+  Query smithBy() means company(?c) and together(?c, ?s) and dealsIn(?s, trade_arms) and able(?s).
   Item find_cloth_pouch "a gnawed pouch" is cloth_pouch at gone.
   Item find_tattered_map "a map chewed to lace" is tattered_map at gone.
   Item find_bronze_bracelet "a bronze bracelet, bent" is bronze_bracelet at gone.

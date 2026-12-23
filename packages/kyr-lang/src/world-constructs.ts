@@ -4,7 +4,8 @@ import { Makings } from './makings';
 import type { Anchor, Call, Change, Module, Predicate } from './module';
 import type { VocabularyContext } from './vocabulary';
 
-export interface StateSpec { id: string; flags: string[]; text: string }
+// kind: what kind of thing it is while in this state, an item's alone (OR-10601); unsaid, its own.
+export interface StateSpec { id: string; flags: string[]; text: string; kind?: string }
 export interface ChangeSpec {
   id: string; label: string; from: string; to: string; needs?: string[]; after?: string; consumes?: string;
   // Where the change can be made from, when only one side reaches it (a bar on the cellar side of a door).
@@ -161,11 +162,24 @@ export class WorldConstructs {
         { kind: 'near', id: i.id });
     }
     this.entity(module, i.kind, 'itemkind', kindName);
-    this.assert(module, 'itemKind', i.id, i.kind);
+    this.assert(module, 'itemKind', i.id, i.states?.[0]?.kind ?? i.kind);
+    this.stateKinds(context, module, i);
     if (i.place) { this.assert(module, i.inside ? 'inside' : 'at', i.id, i.place); }
     if (i.hidden) { this.assert(module, 'revealedBy', i.id, i.hidden); }
     // Whose it is: an owner who sees it in the company's hands, not lent, objects (belongings.kyr).
     if (i.owner) { this.assert(module, 'owns', i.owner, i.id); }
+  }
+  // What kind of thing an item is in each of its states, where any of them names one: a state that names none is of the
+  // item's own kind, so that a blade dulled is again the blade it was. The kind it is follows its state (StateKinds).
+  private static stateKinds(context: VocabularyContext, module: Module,
+    i: { id: string; kind: string; states?: StateSpec[] }) {
+    if (!i.states?.some(s => s.kind)) { return; }
+    for (const s of i.states) {
+      const kind = s.kind ?? i.kind, name = context.kind(kind)?.name;
+      if (!name) { throw new Error(`State ${i.id}.${s.id} names a kind missing from the item catalog: ${kind}`); }
+      this.entity(module, kind, 'itemkind', name);
+      this.assert(module, 'stateKind', i.id, s.id, kind);
+    }
   }
   // A person's offers and wares: services with fees, counted goods, or item instances of catalog kinds for sale.
   static offers(module: Module, p: { id: string; place?: string; offers?: { kind: string; text: string; fee: number }[];
@@ -244,6 +258,8 @@ export class WorldConstructs {
       throw new Error(`Hurts in ${t.id} names an undeclared state`);
     }
     if (!t.states.length) { return; }
+    const kinded = t.type === 'item' ? undefined : t.states.find(s => s.kind);
+    if (kinded) { throw new Error(`State ${t.id}.${kinded.id} names a kind of thing, which only an Item is of`); }
     for (const s of t.states) {
       this.entity(module, s.id, 'condition', s.id);
       if (s.flags.includes('blocking')) { this.assert(module, 'blocksWhen', t.id, s.id); }

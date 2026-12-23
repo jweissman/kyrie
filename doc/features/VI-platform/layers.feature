@@ -16,6 +16,15 @@ Feature: Architecture and layers
     Sources: BRIEF §5C, "a command commits exactly once or fails explicitly without partial mutation of world,
       creature state, time, inventory, history or view" (OR-5031)
 
+  Scenario: A thing's state changes what it does: a state names the kind the thing is while it lasts, and the kind follows it
+    Spec: test/small/state-kinds.test.ts
+    In: What a thing is, by its state (OR-10601)
+    Test: strikes as the keener kind once whetted, and as it did once dulled
+    Sources: DR-368; "State keen "The edge is bright." is longsword/fine." and what reads the kind (a fight, a price, a
+      light, what may be worn) needs no word of its own; a state that names none is of the item's own kind. Kept in a
+      save, undone with its act, and shipped as the den's snapped dagger, which a smith makes a dagger for a coin
+      (OR-10601)
+
   Scenario: A command that throws in a rule of the world or in its own effects commits nothing at the page's engine
     Spec: test/small/fault-boundary.test.ts
     In: a command that throws partway, at the page's engine
@@ -448,19 +457,6 @@ Feature: Architecture and layers
     Wanted: A thing made of others keeps which they are, so that what is done to one is known of the whole. Today a
       compound keeps its authored component facts alone | the lead, 28 December, naming what the
       expressivity probes lack (gates.json: Component facts on a compound)
-    Status: open (28 Dec)
-    When: M22-gamma, Instruments
-
-  @OR-10601 @P2 @direction
-  Scenario: A thing's state changes what it does
-    Wanted: A state of a thing (lit, wet, cracked) bears on its effects and acts by its kind's own declaration. Today
-      the state is a fact and each act that heeds it must ask | the lead, 28 December, naming what the
-      expressivity probes lack (gates.json: Item state change)
-    How: a state may name the kind the thing is while it lasts ("State keen "The edge is bright." is" and a kind of the
-      catalog, a variation of its own kind or another), and the thing's kind follows the state; what reads the kind (a
-      fight, a price, a light, what may be worn) then needs no word of its own. A state that names none leaves the kind
-      as it is. Proved in a first town: a blade whetted at a stone strikes as the keener kind until it is dulled, saved,
-      undone and replayed | DR-368
     Status: open (28 Dec)
     When: M22-gamma, Instruments
 

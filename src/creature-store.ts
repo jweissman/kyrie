@@ -130,9 +130,11 @@ export class CreatureStore {
   }
   // Advancement may change a creature's level, maximum health, spell slots and power points, raise its qualities by
   // the points it spends (and by what a Manual endows, beside them), and add the feats it spends a feat on with the
-  // abilities they grant; nothing else may alter what was generated.
+  // abilities they grant; nothing else may alter what was generated. A thing is of the kind it was, but for those whose
+  // state says they are now another (remade, StateKinds': OR-10601).
   commit(lease: CreatureLease, next: Creature[],
-    options: { advancement?: boolean; endowed?: number; bestowed?: number } = {}) {
+    options: { advancement?: boolean; endowed?: number; bestowed?: number;
+      remade?: ReadonlyMap<string, string> } = {}) {
     const ids = this.leases.get(lease);
     if (!ids) { throw new Error('Encounter lease is closed'); }
     if (next.length !== ids.length || new Set(next.map(c => c.id)).size !== ids.length
@@ -152,7 +154,7 @@ export class CreatureStore {
     const previousItems = new Map([...this.records.values()].flatMap(c =>
       (c.state.inventory ?? []).map(i => [i.id, i.definition] as const)));
     if (all.some(c => c.state.inventory?.some(i => previousItems.has(i.id)
-      && previousItems.get(i.id) !== i.definition))) { throw new Error('Cannot replace instantiated item identity'); }
+      && (options.remade?.get(i.id) ?? previousItems.get(i.id)) !== i.definition))) { throw new Error('Cannot replace instantiated item identity'); }
     const itemIds = all.flatMap(c => (c.state.inventory ?? []).map(i => i.id));
     if (new Set(itemIds).size !== itemIds.length) { throw new Error('Item has multiple owners'); }
     // A record the commit leaves as it was stays where it lies, and so does the revision: a watch's lease of everyone

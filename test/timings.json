@@ -2141,6 +2141,7 @@
     "test/small/start-together.test.ts": 360,
     "test/small/starving-will-not-wait.test.ts": 844,
     "test/small/state-changes.test.ts": 1515,
+    "test/small/state-kinds.test.ts": 1700,
     "test/small/stated-time.test.ts": 1368,
     "test/small/stats-page.test.ts": 2089,
     "test/small/status-page.test.ts": 294,
