@@ -77,6 +77,8 @@ export class ModuleActions {
       WorldRule: M.WorldRule, Pursuit: M.Pursuit, PursuitUsing: M.PursuitUsing,
       Kind: StatementParser.Kind, Relation: M.Relation, Measure: M.Measure, Settle: StatementParser.Settle,
       Query: M.Query, Verb: M.Verb, Parameter: StatementParser.Parameter, Entity: M.Entity,
+      LawPart_falls: InformationParser.Falls, LawPart_needs: M.Needs, LawPart_opening: M.Opening,
+      LawUnless: InformationParser.Unless,
       Initial: StatementParser.Initial, Goal: StatementParser.Goal, Budget: StatementParser.Budget,
       Description: StatementParser.Description, ActionParameters: StatementParser.ActionParameters,
       Action: M.Action, Requires: StatementParser.Requires, Give: StatementParser.Give,

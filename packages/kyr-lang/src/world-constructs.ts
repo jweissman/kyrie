@@ -124,25 +124,34 @@ export class WorldConstructs {
   // circus's flap, laced for the show, said the circus had gone on: WPC-05).
   private static opening(module: Module, id: string, openings: { when: Predicate; shut?: string }[],
     { hidden }: { hidden?: string }) {
+    this.opens(module, id, openings.map(o => o.when).reduce((left, right) => ({ kind: 'and', left, right })), true);
+    this.shut(module, id, openings, { hidden });
+  }
+  // Its rules, open and shut; asked: that it starts unopened is still to be said (WayLaws gives a way another opening).
+  static opens(module: Module, id: string, when: Predicate, asked: boolean) {
     const unopened: Predicate = { kind: 'call', name: 'unopened', args: [id] };
     // Nor does it shut under whoever is crossing it: the sea over the sands had sent a company half across them back
     // onto the flooding sand (Fair Weather's 2, FWR-02). It shuts once they are off it, at either end.
     const crossing: Predicate = { kind: 'not', value: { kind: 'call', name: 'enRoute', args: ['?crosser', id] } };
-    const when = openings.map(o => o.when).reduce((left, right) => ({ kind: 'and', left, right }));
-    this.assert(module, 'unopened', id);
+    if (asked) { this.assert(module, 'unopened', id); }
     (module.rules ??= []).push(
       { id: `${id}__opens`, when: { kind: 'and', left: when, right: unopened },
         effects: [{ kind: 'retract', call: unopened }], upkeep: true },
       { id: `${id}__shuts`, when: { kind: 'and', left: { kind: 'not', value: when },
         right: { kind: 'and', left: { kind: 'not', value: unopened }, right: crossing } },
         effects: [{ kind: 'assert', call: unopened }], upkeep: true });
+  }
+  // How it looks shut, by the first clause that fails. law: a law's clauses (WayLaws), named apart from the way's own.
+  static shut(module: Module, id: string, openings: { when: Predicate; shut?: string }[],
+    { hidden, law }: { hidden?: string; law?: boolean }) {
+    const unopened: Predicate = { kind: 'call', name: 'unopened', args: [id] };
     const known: Predicate = { kind: 'call', name: 'knows', args: ['party', hidden ?? ''] };
     openings.forEach((o, i) => {
       if (!o.shut) { return; }
       const first = [unopened, { kind: 'not' as const, value: o.when }, ...openings.slice(0, i).map(p => p.when),
         ...hidden ? [known] : []].reduce((left, right) => ({ kind: 'and', left, right }));
-      (module.observations ??= []).push({ id: i ? `${id}__shut${i + 1}` : `${id}__shut`, place: id, anchor: 'beside',
-        when: openings.length > 1 ? first : hidden ? { kind: 'and', left: unopened, right: known } : unopened,
+      (module.observations ??= []).push({ id: `${id}__shut${law ? '0' : ''}${i ? i + 1 : ''}`, place: id, anchor: 'beside',
+        when: openings.length > 1 || law ? first : hidden ? { kind: 'and', left: unopened, right: known } : unopened,
         text: o.shut, aspect: 'feature' });
     });
   }

@@ -3,6 +3,7 @@
 One line for each version of the package's public surface (exports.json, held by test/public-exports), newest first. A
 minor version took something away or changed it; a patch only added.
 
+- 0.8.3: a law may say what the ways of every place under it are, in a Passage's own words (`Entity open_sky: law "the open sky" one way down unless updraft(?place).`; `Entity.law`, a `LawSpec`), lowered by `WayLaws` into what each way would have said once a module's files are joined; an opening's two halves are asked for apart (`WorldConstructs.opens`, `WorldConstructs.shut`).
 - 0.8.2: a state of an item may name the kind of thing it is while in that state (`State keen "The edge is bright." is longsword/fine.`; `StateSpec.kind`, lowered to `stateKind`), one that names none being of the item's own; and an item may be of a kind named by its path (`Item sword is longsword/fine at yard`), as a species is.
 - 0.8.1: a module's one index of its entities says where each stands in the module's order (`EntityIndex.at`) and what a place holds however far in (`EntityIndex.held`), so that no reader keeps an index of its own; and a world may be taken as one just built of its facts (`World.begun`).
 - 0.8.0: whether a module was joined from another is asked by that one's mark in its line (`ModuleLine.mark(module)`, a `LineMark`; `ModuleLine.descends(module, mark)`, which had taken the module), so that the answer is the same once the modules between are collected.

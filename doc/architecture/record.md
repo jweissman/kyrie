@@ -1793,6 +1793,7 @@ registers' readers take from it (the views, the gate, the pace, the census, an i
 | OR-10356 | Finnan’s news of the lost party, its return and the welcome home… | closed (r5): test/small/told-typed | P2 | talk |
 | OR-10601 | A thing's state changes what it does: a state names the kind the thing is while it lasts | closed (28 Dec, keen-1228): test/small/state-kinds | P2 | architecture |
 | OR-10604 | Speech has terms and authority: a word given binds whoever serves the giver, for its term | closed (28 Dec, word-1228): test/small/word-given | P2 | architecture |
+| OR-10605 | A kind of place has laws of its own: what its ways are is said once, of the kind | closed (28 Dec, places-1228): test/small/way-laws | P3 | architecture |
 | OR-10641 | A building the planner drew gains a room in play: the company's own house takes a still-room or a cellar, where its kit would put it | closed (28 Dec, house-1228): test/small/house-grows | P3 | architecture |
 | P1 | A promoted choice is a promise: a false-promise corpus | reference: lives in AP-01 (R9) | — |  |
 | P2 | Three-level navigation; never an empty scene with a way out | reference: lives in AP-07, E136 | — |  |

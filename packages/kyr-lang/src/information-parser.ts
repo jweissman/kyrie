@@ -1,4 +1,6 @@
 import type * as ohm from 'ohm-js';
+import type { Predicate } from './module';
+import type { LawSpec } from './way-laws';
 
 type Node = ohm.Node;
 type Field = { field: string; value: unknown };
@@ -22,13 +24,30 @@ export class InformationParser {
   static told(passage: Node) {
     return InformationParser.ast(passage) as ReturnType<typeof InformationParser.passage>;
   }
-  static entity(id: Node, type: Node, passage: Node, binding: Node): Field {
+  static entity(id: Node, type: Node, passage: Node, { binding, law }: { binding: Node; law: Node }): Field {
     const { text, lines } = InformationParser.told(passage);
     if (type.sourceString !== 'fact' && (lines || passage.children[2]!.children.length)) {
       throw new Error('Only a fact can carry a passage');
     }
     return { field: 'entity', value: { id: id.sourceString, type: type.sourceString, name: text, ...lines ? { lines } : {},
-      ...(binding.children.length ? { creatureId: InformationParser.ast(binding.children[0]!) } : {}) } };
+      ...(binding.children.length ? { creatureId: InformationParser.ast(binding.children[0]!) } : {}),
+      ...InformationParser.law(id.sourceString, type.sourceString, law) } };
+  }
+  // What a law says of the ways of its places (WayLaws), each opening one more thing they wait on, as a Passage's are.
+  private static law(id: string, type: string, parts: Node): { law?: LawSpec } {
+    if (!parts.children.length) { return {}; }
+    if (type !== 'law') { throw new Error(`${id} is a ${type}: only a law says what the ways of its places are`); }
+    const law: LawSpec = {};
+    for (const said of parts.children.map(p => InformationParser.ast(p) as LawSpec)) {
+      Object.assign(law, said, said.openings ? { openings: [...law.openings ?? [], ...said.openings] } : {});
+    }
+    const end = law.into && (law.into.to ?? law.into.id);
+    if (end && end !== id) { throw new Error(`Law ${id} needs something going to or from ${end}: say it of ${id}, its own places`); }
+    return { law };
+  }
+  static Unless(_unless: Node, predicate: Node): Predicate { return InformationParser.ast(predicate) as Predicate; }
+  static Falls(_one: Node, _way: Node, _down: Node, unless: Node): LawSpec {
+    return { falls: unless.children.length ? { unless: InformationParser.ast(unless.children[0]!) as Predicate } : {} };
   }
   static readonly actions = {
     ToldPassage: InformationParser.passage,

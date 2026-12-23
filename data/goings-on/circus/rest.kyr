@@ -29,11 +29,12 @@ Module circus "Wapshott's Peregrine Circus" {
   Passage hall_door "the great door of the Revels Hall" is doorway between tober_r and revels_hall.
   Passage lodge_door "the lodge door" is door between rest_gate and keeper_lodge.
   Passage chapel_door "the chapel door" is door between tober_r and rest_chapel.
-  Passage flap_r "the flap of the big top" is doorway between tober_r and ring_r opening when here(tober_r) and (not showOn(wapshotts) or admitted(party)).
-  Passage back_r "the way round behind the big top" is path between tober_r and yard_r taking 2 minutes opening when here(tober_r).
-  Passage wagon_steps_r "the gap between the wagons" is path between yard_r and wagons_r taking 1 minute opening when here(tober_r).
-  Passage ring_curtain_r "the ring curtain" is doorway between ring_r and yard_r opening when here(tober_r).
-  Passage beast_flap_r "the menagerie flap" is doorway between tober_r and beasts_r hidden until list_given opening when here(tober_r) and menagerieOpen(wapshotts).
+  Initially Assert law(ring_r, showground). Initially Assert law(yard_r, showground). Initially Assert law(wagons_r, showground). Initially Assert law(beasts_r, showground).
+  Passage flap_r "the flap of the big top" is doorway between tober_r and ring_r opening when not showOn(wapshotts) or admitted(party).
+  Passage back_r "the way round behind the big top" is path between tober_r and yard_r taking 2 minutes.
+  Passage wagon_steps_r "the gap between the wagons" is path between yard_r and wagons_r taking 1 minute.
+  Passage ring_curtain_r "the ring curtain" is doorway between ring_r and yard_r.
+  Passage beast_flap_r "the menagerie flap" is doorway between tober_r and beasts_r hidden until list_given opening when menagerieOpen(wapshotts).
   Initially Assert groundRoom(tober_r, rk_tober, tober_r). Initially Assert groundRoom(tober_r, rk_ring, ring_r).
   Initially Assert groundRoom(tober_r, rk_yard, yard_r). Initially Assert groundRoom(tober_r, rk_wagons, wagons_r).
   Initially Assert groundRoom(tober_r, rk_beasts, beasts_r).

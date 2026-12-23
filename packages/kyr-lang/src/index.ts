@@ -64,6 +64,7 @@ export { Situations, type IncidentSpec, type SituationSpec } from './situations'
 export { Spatial } from './spatial';
 export { StatementParser } from './statement-parser';
 export { Superseded } from './superseded';
+export { WayLaws, type LawSpec } from './way-laws';
 export type { SymbolOccurrence, SymbolRole, SymbolSought, SymbolWithin } from './symbol-references';
 export { SymbolTable, type SymbolAuthored, type SymbolBinding, type SymbolDeclaration, type SymbolImport,
   type SymbolInstallation, type SymbolOrigin, type SymbolReference, type SymbolSource, type SymbolSpan

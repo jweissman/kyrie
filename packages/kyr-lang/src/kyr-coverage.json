@@ -167,6 +167,7 @@
     "exit": {"tier": "host-only", "by": ["src/campaign/module-namespace.ts", "src/presentation/company-map.ts"]},
     "effect": {"tier": "host-only", "by": ["src/campaign/items.ts", "src/presentation/choice-wording.ts"]},
     "alias": {"tier": "reference", "by": ["packages/kyr-lang/src/observation-text.ts"]},
+    "law": {"tier": "lowered", "by": ["packages/kyr-lang/src/way-laws.ts"], "note": "what a law says of the ways of its places, made each way's own once a module's files are joined, then dropped"},
     "role": {"tier": "reference", "by": ["packages/kyr-lang/src/observation-text.ts"]},
     "roles": {"tier": "reference", "by": ["packages/kyr-lang/src/observation-text.ts"]}
   },

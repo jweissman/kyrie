@@ -136,7 +136,7 @@
    "test": "lets gravity take a released object down the waterfall, never back by that passage",
    "waits": ["OR-10605"] },
   { "name": "A state-gated updraft exception", "spec": "test/small/gamma-sky-laws.test.ts",
-   "test": "allows an authored updraft route while gravity alone has no return",
+   "test": "lifts the way up again while an updraft holds, as the law excepts",
    "waits": ["OR-10605"] },
   { "name": "Participatory sky-ferry engagement", "spec": "test/small/gamma-sky-laws.test.ts",
    "test": "models a sky ferry as real participation, stakes, narrow moves and withdrawal",

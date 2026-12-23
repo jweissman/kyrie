@@ -439,7 +439,15 @@ Kyr <: KyrEffect {
   MeasureMost = "at" "most" integer
   Query = "Query" ident "(" ListOf<Parameter, ","> ")" "means" Predicate "."
   Verb = "Verb" ident "(" ListOf<Parameter, ","> ")" string "lowers" "to" Change "."
-  Entity = "Entity" ident ":" ident ToldPassage MemberBinding? "."
+  Entity = "Entity" ident ":" ident ToldPassage MemberBinding? LawPart* "."
+  // What a law says of all the ways of a place under it (law(ring, showground)), in a Passage's own words (OR-10605):
+  // what they need, both ways or only going to it or from it (by the law's name), and when they open, `?place` the
+  // place under it. One way down: to the lower end alone (Place … 1 down), but while something lifts whoever is there.
+  //   Entity open_sky: law "the open sky" one way down unless updraft(?place).
+  LawPart = "one" "way" "down" LawUnless? -- falls
+          | "needing" ident ("or" ident)* NeedsEnd? -- needs
+          | "opening" "when" Predicate string? -- opening
+  LawUnless = "unless" Predicate
   MemberBinding = "bound" "to" ident
   Initial = "Initially" Change "."
   Goal = "Goal" Predicate "."
