@@ -3,6 +3,7 @@ import { Expressions } from '../rules/expressions';
 import { RandomStreams } from '../rules/random-streams';
 import { EntityIndex, ModuleWriter, ItemNames, ObservationText, type Call, type Change, type Entity, type World } from 'kyr-lang';
 import { Items } from './items';
+import { Searches } from './searches';
 import { StateKinds } from './state-kinds';
 import { Effects } from '../effects';
 import type { Creature } from '../creature';
@@ -80,6 +81,7 @@ export class Consequences {
   static hand(host: TickHost, combat: CombatEvent[]): boolean {
     // What a thing is by its state is so before it changes hands (OR-10601).
     StateKinds.settle(host);
+    Searches.done(host);
     const world = host.world, handed = Consequences.held(world, 'handed'), spent = Consequences.held(world, 'usesUp');
     const counted = world.module.measures.some(m => m.name === 'gifts')
       ? world.measured('gifts').filter(m => m.value > 0) : [];
@@ -94,13 +96,18 @@ export class Consequences {
       // A kind given is a new one of it (Give wonders_list_kind to actor: the circus's friction 13, Half the Hive's 5,
       // the Third Night's 16), with nothing to park in a room first.
       const made = this.made(world, given, creatures, changes), item = made?.id ?? given;
-      const kind = made?.kind ?? world.one('itemKind', item), taker = members.find(id => this.up(creatures.get(id)));
+      const own = this.takenOff(world, item, members.filter(id => this.up(creatures.get(id))));
+      const kind = made?.kind ?? world.one('itemKind', item), taker = own ?? members.find(id => this.up(creatures.get(id)));
       const owner = creatures.live.find(c => c.state.inventory?.some(i => i.id === item))?.id;
       if (!kind || !taker || (owner && members.includes(owner))) { continue; }
       const label = made ? world.module.entities.find(e => e.id === given)?.name ?? given
         : ObservationText.label(world, item);
-      combat.push(...owner ? Items.transfer(creatures, { id: item, label }, owner, taker)
-        : Items.take(creatures, taker, { id: item, definition: kind, label }));
+      const moved = owner ? Items.transfer(creatures, { id: item, label, worn: !!own }, owner, taker)
+        : Items.take(creatures, taker, { id: item, definition: kind, label }, !!own);
+      // Searched or given back, all of it is told at once by what came of it (ToldConsequences), not a thing at a time.
+      const searched = Consequences.held(world, 'takenOff').filter(r => r.args[0] === item);
+      if (!searched.length) { combat.push(...moved); }
+      if (own) { changes.push(...searched.map(r => this.retract(r))); }
       // A thing made as it is given is a thing of the world as a kit's is, of its kind: held, it opens what needs its
       // kind (a key given with a job had opened nothing: the owner's town quests, 3 November). It comes into the world
       // with the facts of it, by the command that gives it, and is gone from it with that command undone (OR-10482).
@@ -136,6 +143,12 @@ export class Consequences {
       if (same?.type === 'gain' && e.type === 'gain') { same.amount = same.amount! + e.amount!; } else { said.push(e); }
     }
     events.push(...said);
+  }
+  // Whose a thing was before it was taken off them, given back to their company: theirs again, and worn (OR-10876).
+  private static takenOff(world: World, item: string, up: readonly string[]): string | undefined {
+    const { byId } = EntityIndex.of(world.module.entities);
+    return Consequences.held(world, 'takenOff').filter(r => r.args[0] === item)
+      .map(r => byId.get(r.args[1]!)?.creatureId ?? r.args[1]!).find(id => up.includes(id));
   }
   private static fact(name: string, ...args: string[]): Change {
     return { kind: 'assert', call: ModuleWriter.call(name, ...args) };

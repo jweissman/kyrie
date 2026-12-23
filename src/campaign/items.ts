@@ -140,8 +140,9 @@ export class Items {
       targetId: options.target, seed: options.seed,
       source: { id: options.source, kind: 'shrine', name: options.name ?? domain.name } });
   }
-  static transfer(store: CreatureStore, moved: ItemRef, owner: string, recipient: string): CombatEvent[] {
-    const { id, label } = moved;
+  // worn: back into its own slot where that is free (a thing taken off someone and given back to them).
+  static transfer(store: CreatureStore, moved: ItemRef & { worn?: boolean }, owner: string, recipient: string): CombatEvent[] {
+    const { id, label, worn } = moved;
     if (owner === recipient) { throw new Error('Choose a different recipient'); }
     const lease = store.acquire([owner, recipient]);
     try {
@@ -149,7 +150,9 @@ export class Items {
       const item = from.state.inventory?.find(i => i.id === id);
       if (!item || !to.state.hp) { throw new Error('Transfer needs an owned item and living recipient'); }
       from.state.inventory = from.state.inventory!.filter(i => i.id !== id);
-      (to.state.inventory ??= []).push({ ...item, equipped: false });
+      const slot = worn ? store.catalog.get(item.definition).slot : undefined;
+      const free = !!slot && !to.state.inventory?.some(i => i.equipped && store.catalog.get(i.definition).slot === slot);
+      (to.state.inventory ??= []).push({ ...item, equipped: free });
       lease.commit(lease.creatures);
       return [{ type: 'gain', turn: 0, actor: owner, target: recipient, detail: label ?? store.catalog.get(item.definition).name }];
     } finally { lease.release(); }
