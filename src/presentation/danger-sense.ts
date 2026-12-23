@@ -51,7 +51,8 @@ interface Scope { owner?: string; game?: string; reckoned: ForecastKept<Reckonin
 // times from where everyone stands now, both sides fighting as the game's own tactics would. It decides nothing; it
 // is what a seasoned eye makes of the odds, said by the most seasoned member in words, not numbers. Each fight played
 // is read as Rehearsed reads it.
-// worst: the most any fight won took; harmed: whether any left someone poisoned, or otherwise hurt past its end.
+// worst: the most a fight won took (ReckonSample.worst); harmed: whether any left someone poisoned, or otherwise hurt
+// past its end.
 // sure: whether the fights won bear out an easy win, at a confidence the reckoning can be acted on (FightOdds).
 // mortal: whether the one who plays (the first of the company) fell in any fight played, won or lost.
 // mended: what the foes won back in a fight played, on the mean, of their strength (see Trial).
@@ -337,7 +338,7 @@ export class DangerSense {
     return { odds: won.length / played.length,
       fallen: won.length ? won.reduce((n, t) => n + t.fell.length, 0) / won.length : ours.length,
       hurt: won.length ? DangerSense.worse(won.map(t => t.hurt)) : 1, ...frail ? { frail } : {},
-      worst: Math.max(0, ...won.map(t => t.hurt)), harmed: won.some(t => t.harmed),
+      worst: ReckonSample.worst(won.map(t => t.hurt)), harmed: won.some(t => t.harmed),
       mortal: ReckonSample.mortal(played, mortality), sure: FightOdds.easy(won.length, played.length),
       ...held ? { held } : {}, ...this.bite(played),
       mended: played.reduce((n, t) => n + (t.mended ?? 0), 0) / (played.length || 1) };

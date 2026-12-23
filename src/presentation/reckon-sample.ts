@@ -55,6 +55,12 @@ export class ReckonSample {
     if (played.length < this.most || this.settled(played, line, mortality)) { return undefined; }
     return this.bound(played.filter(t => t.won).length, played.length, -1);
   }
+  // The most a fight won took, but for the worst one in two dozen: the most of any grows with how many are played, and
+  // two cellar rats of one hit point each, beaten by a first-level warrior 400 fights in 400 for two of his twelve on
+  // the mean, were told "you could fall" for the one fight in a hundred he went on missing them.
+  static worst(took: readonly number[]): number {
+    return [...took].sort((a, b) => b - a)[Math.floor(took.length / 24)] ?? 0;
+  }
   private static bound(k: number, n: number, side: number): number {
     if (!n) { return side < 0 ? 0 : 1; }
     const p = k / n, z2 = this.z * this.z;
