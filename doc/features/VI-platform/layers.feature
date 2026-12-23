@@ -456,6 +456,11 @@ Feature: Architecture and layers
     Wanted: A state of a thing (lit, wet, cracked) bears on its effects and acts by its kind's own declaration. Today
       the state is a fact and each act that heeds it must ask | the lead, 28 December, naming what the
       expressivity probes lack (gates.json: Item state change)
+    How: a state may name the kind the thing is while it lasts ("State keen "The edge is bright." is" and a kind of the
+      catalog, a variation of its own kind or another), and the thing's kind follows the state; what reads the kind (a
+      fight, a price, a light, what may be worn) then needs no word of its own. A state that names none leaves the kind
+      as it is. Proved in a first town: a blade whetted at a stone strikes as the keener kind until it is dulled, saved,
+      undone and replayed | DR-368
     Status: open (28 Dec)
     When: M22-gamma, Instruments
 
