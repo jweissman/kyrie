@@ -5,6 +5,10 @@ import { Runner, type Said } from '../src/cli/runner';
 import { Undertakings } from '../src/presentation/undertakings';
 import { AdventureCensus } from '../scripts/adventure-census';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
+import { AdventureHeads } from '../src/world/adventure-heads';
+import { Itineraries } from '../src/presentation/itinerary';
+import { RegionIds } from '../src/region-ids';
+import { ScreenModel } from '../src/ui/screen-model';
 import { Ratchets } from '../scripts/ratchet-ledger';
 
 // No aim lies dead: the gold leads every live aim, or says what stands (the lead's ruling, 2 December). A way across
@@ -60,4 +64,40 @@ describe('an aim across the hex', () => {
     expect(after.filter(f => 'error' in f.said || !live(f.said)).map(f => f.id)).toEqual([]);
     expect(after.filter(f => !('error' in f.said) && /no map of the land/.test(f.said.going?.said ?? ''))).toEqual([]);
   }, 120000);
+});
+// What a first town has heard of them (OR-8125; the owner, 9 December: "it seems like there's almost none"): asked for
+// news, its people tell of an adventure whose head stands in the world, as hearsay (AdventureHearsay), and a place so
+// heard of is on the map as heard of, its way known from the town; gone to, the adventure is taken up whole.
+describe('an adventure heard of in the first town', () => {
+  it('is told for the asking, stands on the map as heard of, gives no aim, and is come to by its track', async () => {
+    const { journey } = await begun, s = journey.session, c = s.campaign, r = new Runner(s), town = 'region__s1';
+    const at = c.world.one('at', c.playerActor!)!, here = (to: string) => ModuleWriter.call('at', c.playerActor!, to);
+    c.commitWorld(c.world.apply([{ kind: 'retract', call: here(at) }, { kind: 'assert', call: here(`${town}_taproom`) }]));
+    c.refreshProjection();
+    const act = async (id: string) => {
+      const said = await r.ask(JSON.stringify({ act: id }));
+      if ('error' in said) { throw new Error(said.error); }
+      return said;
+    };
+    const known = () => new Set(c.world.related('knows', c.playerActor!).map(k => k.args[1]!));
+    const was = known(), aims = Undertakings.held(c).map(o => o.id);
+    await r.ask('{"look":true}'); await act('wait');
+    let said = await act(`talk:${town}_innkeeper`), page = 0;
+    const news = () => said.offer.primary.find(o => o.label === 'Ask Finnan for news');
+    while (!news() && page < 4) { said = await act(`focus:page:${++page}`); }
+    said = await act(news()!.id);
+    const told = [...known()].filter(k => !was.has(k) && k.startsWith('hearsay__'));
+    expect(told.length).toBe(1);
+    expect(said.scene.lines.join(' ')).toMatch(/They say .+That is (in|at) .+ track off /);
+    expect(Undertakings.held(c).map(o => o.id)).toEqual(aims);
+    const way = c.world.related('leadsTo', told[0])[0]!.args[1]!, install = RegionIds.install(way.replace('region__way_', ''));
+    const mark = ScreenModel.build(c).region?.land?.marks.find(m => m.id === way);
+    expect(mark?.state).toBe('heard');
+    // Its head alone stands there till a company does.
+    expect(AdventureHeads.headOnly(c.installations, install)).toBe(true);
+    await act('focus:place');
+    for (const leg of Itineraries.plan(c, way)!.legs) { await act(`go(${leg.passage},${leg.to})`); }
+    expect(c.world.one('at', c.playerActor!)).toBe(way);
+    expect(AdventureHeads.headOnly(c.installations, install)).toBe(false);
+  }, 60000);
 });

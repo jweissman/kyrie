@@ -1,6 +1,6 @@
 import { ToldNames } from './told-names';
 import { RandomStreams } from '../rules/random-streams'; import { Installed, type InstalledDomain } from '../ports/installed';
-import { SavedDeclarations } from './saved-declarations'; import { CampaignAssembly } from './campaign-assembly'; import { CommandResolutions } from './command-resolution'; import { ActConsequences } from './act-consequences';
+import { SharedStrings } from './shared-strings'; import { SavedDeclarations } from './saved-declarations'; import { CampaignAssembly } from './campaign-assembly'; import { CommandResolutions } from './command-resolution'; import { ActConsequences } from './act-consequences';
 import { Aftermath } from './aftermath'; import { FieldUse } from './field-use'; import { PlaneLaws } from './plane-laws';
 import { type Operator, Guards, KeptReading, ModuleCompiler, WorldReads, ModuleWriter, Endings, type Module, World,
   type VocabularyContext } from 'kyr-lang'; import { Operators } from './operators'; import { Shelter } from './shelter';
@@ -49,11 +49,11 @@ export class Campaign implements WatchHost {
   constructor(seed: string, instance: CampaignInstance, vocabulary: VocabularyContext,
     options: { restored?: Restored; dated?: Dated } = {}) {
     const { restored, dated } = options; this.vocabulary = vocabulary;
-    const saved = restored && (restored.owned ? restored.save : structuredClone(restored.save));
+    const saved = restored && (restored.owned ? SharedStrings.of(restored.save) : structuredClone(restored.save));
     if (saved) {
       // Its own kinds first: the company carries things of them, in a page that may have played nothing yet.
       this.vocabulary.install(saved.module.catalog); this.definition = SavedSchemas.read(saved);
-      this.committed = new CommittedWorld(SavedDeclarations.read(saved.module));
+      this.committed = new CommittedWorld(SavedDeclarations.read(saved.module), true);
       this.creatures = CreatureStore.fromKinds(saved.module.catalog, saved.creatures);
       this.current = saved.state; this.record = new CommandRecord(this, saved.events); this.encounter = saved.encounter;
       this.observations = saved.observations;

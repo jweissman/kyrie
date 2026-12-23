@@ -14,6 +14,65 @@ today's footprint they would add 3 s to a warm start and about 47 MB to the heap
 shrink that first (OR-9820, OR-9821). The wiring is three lines (below). (28 December: **they are drawn**: the
 next section.)
 
+## 28 December · The first town tells of them, and a page's heap (heads-1228: OR-8125, OR-10681)
+
+The heads waited until something a player meets read them. Now the innkeeper, the merchant and the priest of the first
+town tell of the adventures in the country round (`AdventureHearsay`).
+
+**What is told.** One row, the engine's own, "Ask Finnan for news": each asking tells of one adventure, the thing
+everyone says of it (countries.json's `far`), the settlement it is at, and the track to it from the town's wild. "They
+say … That is at Calamy, in …, by the north track off the old woods." It is told as hearsay and kept so (DR-045). Each of the
+three has heard of two adventures on the first day and two more each day after, in the world's own order; one of the
+two they tell unasked, to a company they know, as it leaves them or comes again. There is no new control, menu or
+kind of row.
+
+**What it does.** The way in stands on the map as heard of, in the town's own hex, and the ways to it from the green are
+told with it. Going there takes the adventure up whole, as going by the town's lead does. No aim is given: the town
+goes on leading to one adventure at a time, after the first return.
+
+**A cold first hour.** HonestPlayer, 120 moves, which seeks out nobody for news. Adventures whose way in the company
+has heard of, with this and as main has it:
+
+| | main: warrior, ranger | now: warrior, ranger |
+|---|---:|---:|
+| s0 | 1, 1 | **3, 3** |
+| s4 | 0, 0 | 0, **2** |
+| s7 | 1, 0 (its walk ended at move 32) | **3**, 0 (its walk ended at move 32) |
+
+Three in all on main, eleven now. The s4 warrior never came to know any of the three. A company that asks them hears of
+six on its first day, where main's hears of none before its first return.
+
+**The heap.** A world read back from a kept start held each of its facts three times (the state's list, the world's own,
+the module's first facts), and a string of its own for every name in each. The list is now the world's, the first facts are
+the world's (`CommittedWorld.holdOnce`), and a save read from its text holds each string once (`SharedStrings`). And a
+page held every file of its country twice, as the country was drawn and as the life came into it: 18 MB of the same words.
+A file the two say alike is held once (`CountryWritings.once`).
+
+| a start made ahead taken up, the page's engine under Bun, seed pufopude (one of the site's own) | main | now |
+|---|---:|---:|
+| heap, caches let go, MB | 200.5 | **186.8** |
+| heap with its caches, MB | 215.6 | 202.4 |
+| the first frame, ms (three each) | 1,521 to 1,649 | 1,742 to 1,879 |
+
+Of what is left the heads are some 3 MB, their text held for a country drawn in the page 2 to 4 (as it is counted), and
+the hearsay 1. Without the 18 MB, which main could have too, the page would hold 205.0. Earlier readings here were of the
+seed kite, whose first town is not the reference game's: there is no hearsay in it, and its page is some 6 MB lighter.
+
+**Trade-offs, each of which can be taken back.**
+
+- *The first town had heard of nothing out in the country* (OR-1074; the owner, 1 December, one lead at a time after the
+  first return). The leads are as they were, and so is what the three say first. What is new is the question, open from
+  the first day, and one telling each, unasked, once the company knows them. `each` and the `volunteered` lines are the
+  two settings.
+- *Most of a telling needs no head.* What it takes from one is the named settlement, and that the place told of stands
+  in the world.
+- *Followed from the map or the old woods.* While the map is hidden the town's rows offer no journey to a place heard
+  of (the engine's rule: the aim's alone); the telling names the woods and the track instead.
+- *An adventure already visited is still told as news* until it is heard (OR-10720).
+- *A telling costs its turn some 45 ms, once.* It is the first way there laid over the country (`Itineraries.plan`), as
+  for any place the company is told of. In the thirty acts of heads-start two are tellings, and the median act falls
+  between two steps: 70 to 86 ms. Act by act against the same world without the hearsay, the other acts are 0 to 5 ms more.
+
 ## 28 December · The heads drawn into every world (OR-9541)
 
 Every world a life begins in now holds the heads of its adventures: on s0 none of the 59 is absent, where all were.
@@ -42,7 +101,7 @@ them in a step of their own, before any spec's clock runs.
 | engine.js, MB (gzip) | 26.0 (6.73) | 27.8 (6.96) | 1.8 (0.23) |
 | a start made ahead, MB (gzip) | 14.2 (1.01) | 16.6 (1.25) | 2.4 (0.24) |
 
-A page holds 12 MB more, not 7: a world read back from a kept start has a string of its own for each name in each fact,
+A page held 12 MB more, not 7 (no longer: the section above): a world read back from a kept start has a string of its own for each name in each fact,
 where one made in the page shares them, and the page also keeps the heads' text (1.8 MB).
 
 **What moved.** Nothing on any of 234 pages of four walks (s0, s1 and a1), with the heads against without. Three things

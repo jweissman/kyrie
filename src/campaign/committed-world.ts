@@ -12,7 +12,8 @@ import { ModuleInstallations } from './module-installations';
 export class CommittedWorld {
   private viewed?: { state: WorldState; module: Module; world: World };
   private stale = false;
-  constructor(private declared?: Module) {}
+  // restored: the module of a game read back, the game's own and nobody else's.
+  constructor(private declared?: Module, private restored = false) {}
   // A campaign's first facts: the world its modules were joined into, begun in as it is and not in a copy of its every
   // fact (OR-9821); or, of an instance that is only a list of facts, those.
   begin(instance: CampaignInstance): WorldState {
@@ -59,7 +60,18 @@ export class CommittedWorld {
     if (v && v.module === module && (this.stale || v.state === current.world)) { return v.world; }
     this.keep(current);
     const world = new World(module, current.world);
+    if (this.restored) { this.holdOnce(current, world); }
     this.viewed = { state: current.world, module, world };
     return world;
+  }
+  // A game read back holds each fact once, as the one it was written from does (begin): the state's list is the
+  // world's own view, and what the module first asserted that is still so is the world's fact. It had held three of
+  // most (OR-10681).
+  private holdOnce(current: { world: WorldState }, world: World) {
+    current.world = world.view as WorldState; this.restored = false;
+    const held = new Map(current.world.relations.map(call => [World.key(call), call]));
+    for (const c of this.module.initial) {
+      if (c.kind === 'assert') { c.call = held.get(World.key(c.call)) ?? c.call; }
+    }
   }
 }

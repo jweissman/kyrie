@@ -2,6 +2,7 @@ import { PlaceQuestion, type PlaceAsked } from '../frame/place-question';
 import type { Act, Screen } from '../presentation/screen-types';
 import { TalkFocus } from '../presentation/talk-focus';
 import { TradeModel } from '../presentation/trade-model';
+import { Typography } from '../presentation/typography';
 import type { Offered } from './runner';
 import { Doable, type Row } from '../presentation/doable';
 import type { Question } from '../frame/talk-question';
@@ -68,8 +69,9 @@ export class RunnerTalks {
       const aspects = [...new Set((talk.marks[r.id] ?? []).flatMap(l => l.witnesses.flatMap(w => w.aspects)))]
         .map(String);
       const base = known ?? { id: r.command, label: r.label, type: 'talk' as const, marks: [] };
-      return [{ ...base, does: r.command, aspects, marks: this.marked(base.marks, r),
-        ...r.note && !known ? { note: r.note } : {} }];
+      // One question that stands for many (NewsFold) is asked in its own words, never the one's it asks next.
+      return [{ ...base, ...r.folds ? { label: Typography.plain(r.alone ?? r.label) } : {}, does: r.command, aspects,
+        marks: this.marked(base.marks, r), ...r.note && !known ? { note: r.note } : {} }];
     });
   }
   // A row's marks as the question asks it: what it asks before it is done (Grave) is said on it, as the page asks it,
