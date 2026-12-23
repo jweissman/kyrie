@@ -7,13 +7,15 @@ import type { Candidate } from './promotion';
 // a settlement is never led nothing (hurt counts as night and weariness do; see Affordances.served): where no bed is a
 // step away, a rest it can take here, and else the way out it came by. A mage at two of five hit points, home from the
 // barrow to a store she had talked out, had been led nothing.
+type Abed = { night: boolean; weary: boolean; hurt: ReadonlySet<string>; emptied?: 'bed' | 'dusk' };
 export class CompanyLodging {
   // Where a bed is to be had from here, in a settlement at night, weary or hurt, when no one here offers one: whoever
   // offers lodging, where they are, through a door or across the town (RL1, T176: OR-7534).
-  static bed(campaign: CampaignView, screen: Screen, schema: Map<string, string>): { bed?: string } {
+  // Or by day with nothing else on, a site emptied until first light (emptied: EmptyBelow, OR-10570).
+  static bed(campaign: CampaignView, screen: Screen, schema: Map<string, string>, emptied = false): { bed?: string } {
     const w = campaign.world;
     const hurt = screen.party.some(m => m.hp < m.maxHp / 2);
-    if (!(screen.expedition.daylight === 'night' || screen.expedition.weary || hurt) || !w.relates('offers')
+    if (!(screen.expedition.daylight === 'night' || screen.expedition.weary || hurt || emptied) || !w.relates('offers')
       || !w.relates('serviceOf') || [...schema.values()].some(k => k.startsWith('take_lodging'))) { return {}; }
     // Only a bed the company can pay for: one too dear had been led to as "a bed for the night", and nothing there to
     // take (round 8, M: a hayloft at a hamlet's yard, the purse short).
@@ -23,6 +25,15 @@ export class CompanyLodging {
     const rooms = new Set(hosts.map(r => w.one('at', r.args[0]!)).filter(Boolean));
     const bed = [...screen.exits.filter(e => e.local).map(e => e.destination), ...screen.around ?? []]
       .find(d => rooms.has(d.id))?.id; return bed ? { bed } : {};
+  }
+  // What a bed is led for, in its host's talk (abed) and of the way to it (toBed).
+  static abed(needs: Abed): string { return this.words[this.reason(needs)].abed; }
+  static toBed(needs: Abed): string { return this.words[this.reason(needs)].toBed; }
+  private static readonly words = { night: { abed: 'for the night', toBed: 'a bed for the night' },
+    emptied: { abed: 'until first light', toBed: 'a bed until first light' },
+    weary: { abed: 'a rest for the weary', toBed: 'a bed, against weariness' } };
+  private static reason(needs: Abed): keyof typeof CompanyLodging.words {
+    return needs.night ? 'night' : needs.emptied && !needs.weary && !needs.hurt.size ? 'emptied' : 'weary';
   }
   static rest<P>(cands: Candidate[], needs: { hurt: Set<string>; settled: boolean },
     promote: { gild(c: Candidate): P; wayOut(c: Candidate): P }): P[] {

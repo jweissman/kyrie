@@ -28,7 +28,7 @@ import { LeadsOn } from './leads-on';
 import type { Arrival, Glance as View, Promoted, Sensed } from './glance-types';
 import { PlayerFrame } from './player-frame'; import { TalkingWith } from './talking-with';
 import type { Told } from './narrator'; import { ArrivalAttention } from './arrival-attention';
-import { AimRepeats } from './aim-repeats'; import { TellingPoints } from './telling-points'; import { GoldSaid } from './gold-said'; import { Processes } from '../process'; import { RowSets } from './row-sets';
+import { AimRepeats } from './aim-repeats'; import { TellingPoints } from './telling-points'; import { GoldSaid } from './gold-said'; import { EmptyBelow } from './empty-below'; import { PlayerRevision } from './player-revision'; import { Processes } from '../process'; import { RowSets } from './row-sets';
 
 // What the narrator hands the glance: the lines it tells of the place now, whether the company has been here before,
 // and what has changed since it was.
@@ -77,7 +77,8 @@ export class Glance {
     const { acts: picked, continuance } = AimContinuity.of(campaign, screen, { acts: Promotion.pick(leadable, s),
       cands: led.filter(c => !c.held), s,
       ...aside ? { aside: aside.said } : {}, ...out ? { out } : {} });
-    const on = picked.length ? picked : GlanceSituation.fallback([near, led], reading.needs,
+    const main = EmptyBelow.led(picked, led, !!reading.needs.emptied);
+    const on = main.length ? main : GlanceSituation.fallback([near, led], reading.needs,
       cands => AimContinuity.townward(campaign, { acts: picked, cands, ...out ? { out } : {} }));
     const held = TalkWeight.heldFor(campaign, Undertakings.heldFor(campaign, screen, on));
     const folded = HeldLead.fold(campaign, { acts: held, cands: led }, HeldActs.follow(screen), screen);
@@ -98,7 +99,7 @@ export class Glance {
       && (['opening', 'resume'].includes(arrival) || bearing || turned);
     const need = [...this.need(screen, cands.some(c => c.kind === 'light' && !c.barred), !!reading.needs.dark),
       ...Threshold.barred(screen, reading.named, campaign),
-      ...GoldSaid.drawn(continuance, helped, acts)],
+      ...GoldSaid.drawn(continuance, helped, acts), ...EmptyBelow.said(PlayerRevision.of(campaign), screen, cands)],
       after = told && this.after(campaign, told, { screen, acts, scene });
     // The first page says the company's own errand as its first goal, once, followed or not (round 13, PL-30).
     const goal = arrival === 'opening' && !screen.dark ? screen.aims?.find(a => a.own)?.text : undefined;
@@ -230,6 +231,7 @@ export class Glance {
     const authored = new Set(rows.filter(r => this.changes.includes(r.action.schema ?? '')).map(r => r.choice.id));
     const aim = screen.aims?.find(a => a.followed)?.text, advances = AimLeads.advances(campaign, rows);
     const alternatives = Alternatives.of(rows), seen = [...screen.people, ...screen.things].map(t => t.id);
+    const emptied = EmptyBelow.until(PlayerRevision.of(campaign), screen, schema);
     const coin = Undertakings.waits(campaign).coin, holding = this.holding(campaign, screen, named);
     return { ...aim ? { aim } : {}, ...advances.size ? { advances } : {}, ...coin ? { coin } : {}, holding, schema,
       ...alternatives.size ? { alternatives } : {}, ...AimMeans.kit(campaign, screen, rows, args),
@@ -246,11 +248,11 @@ export class Glance {
       needs: { hungry: screen.expedition.hungry, rations: screen.purse.rations, weary: !!screen.expedition.weary,
         hurt: new Set(screen.party.filter(m => m.hp < m.maxHp / 2).map(m => m.id)),
         abed: screen.expedition.daylight === 'night' || !!screen.expedition.weary
-          || screen.party.some(m => m.hp < m.maxHp / 2),
+          || screen.party.some(m => m.hp < m.maxHp / 2) || emptied === 'bed', ...emptied ? { emptied } : {},
         night: screen.expedition.daylight === 'night',
         settled: screen.path.some(p => ['settlement', 'site'].includes(p.kind)),
         open: screen.exits.some(e => !!e.bearing), alone: screen.party.length === 1,
-        ...CompanyLodging.bed(campaign, screen, schema), ...light } };
+        ...CompanyLodging.bed(campaign, screen, schema, emptied === 'bed'), ...light } };
   }
   // What the company has done here: not the aim's step only tried and not come off, whose fresh try is still the step
   // (OR-241; see CompanyRecall.missed).

@@ -2670,6 +2670,7 @@
     "test/small/expedition-hands.test.ts": 1100,
     "test/small/fellows-planned.test.ts": 3800,
     "test/small/found-roles.test.ts": 2600,
-    "test/small/walked-then-scene.test.ts": 751
+    "test/small/walked-then-scene.test.ts": 751,
+    "test/small/empty-below.test.ts": 4500
   }
 }
