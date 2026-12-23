@@ -43,7 +43,8 @@ export class MapRows {
   private static kind(row: Row): number { return row.does?.startsWith('travel:') ? 0 : 1; }
   private static rank(leaves?: Leaf[]): number {
     const i = PlaceFacets.order.findIndex(a => PlaceFacets.aspects(leaves).includes(a));
-    return i < 0 ? PlaceFacets.order.length : i;
+    // Where another aim goes and the company has been, or a way is led for no more than a look: after what is marked.
+    return i >= 0 ? i : PlaceFacets.order.length - Number(!!leaves?.some(l => l.witnesses.some(w => w.weighs)));
   }
   // Where a journey's row goes: travel:<place> (the engine's own request), or where its action's movement takes it.
   static place(does?: string, to?: string): string | undefined {

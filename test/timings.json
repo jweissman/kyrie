@@ -2684,6 +2684,7 @@
     "test/small/kept-formulas.test.ts": 840,
     "test/small/content-valid.test.ts": 1200,
     "test/small/atlas-keeps.test.ts": 1100,
-    "test/small/atlas-reach.test.ts": 1300
+    "test/small/atlas-reach.test.ts": 1300,
+    "test/small/atlas-exploration.test.ts": 1100
   }
 }

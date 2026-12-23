@@ -1,4 +1,4 @@
-import type { Aspect, Facet, FourWhy, Lens, LensAct, Lensed, Mark, Promoted, Tier, Why } from './glance-types';
+import type { Facet, FourWhy, Lens, LensAct, Lensed, Mark, Promoted, Tier, Why } from './glance-types';
 import type { Scene } from './scene'; import { CompassBearing } from './compass-bearing';
 import type { Choice } from './choice-list';
 import { Attending } from './attending';
@@ -67,6 +67,8 @@ export interface Situation { threat: boolean; warned: boolean; dark: boolean; se
 // (a danger may take two and the way back), two ways, and one of the place's own acts. Pure and deterministic.
 // A candidate as it is weighed: every reason it is drawn by (all), those it may be led with for (whys), the best.
 interface Fit { c: Candidate; all: Why[]; whys: Why[]; best: Why; marked: boolean }
+// An act within an opener, by the reasons it is for (Promoted.inside).
+type Within = NonNullable<Promoted['inside']>[number] & { whys: Why[] };
 // What the four have taken so far: ways, the place's own acts, talks (plates), rows past one of a choice's ways
 // (extra), and places by subject.
 interface Taken { ways: number; own: number; plates: number; extra: number; by: Map<string, number> }
@@ -236,7 +238,9 @@ export class Promotion {
   // Marked as its row will show it: by every reason it is drawn by (all), as promoted draws its aspects, so that a way
   // to a bed bearing who is perceived along it (kite's taproom at nightfall, companionship on its row) is not weighed
   // bare and given up for a padlock.
-  private static bears(x: Pick<Fit, 'c' | 'best' | 'all'>): boolean { return this.aspects(x.c, x.best, x.all).length > 0; }
+  private static bears({ c, all }: Pick<Fit, 'c' | 'all'>): boolean {
+    return Aspects.of({ ...c, whys: all }).length > 0 || Aspects.weighs({ ...c, whys: all });
+  }
   private static borne(xs: Fit[]): number { return xs.filter(x => this.bears(x)).length; }
   // In the dark with an aim followed, the light is the aim's next step: nothing else can be done until it is made, and
   // the gold had gone out on every dark threshold the aim led over (the laboratory's blind walks: 89 turns of 2,520
@@ -378,7 +382,7 @@ export class Promotion {
     if (p.choice === next) { return { ...p, continues: true }; }
     const aspects = p.aspects.filter(a => a !== 'undertaking');
     const rest = Object.fromEntries(Object.entries(p).filter(([k]) => k !== 'continues')) as Promoted;
-    return { ...rest, aspects: aspects.length || !p.aspects.length ? aspects : ['exploration'] };
+    return { ...rest, aspects, ...aspects.length || !p.aspects.length ? {} : { weighs: true as const } };
   }
   // The way out toward where the next true lead is, said as that (see AimContinuity.townward; OR-411).
   static wayOut(c: Candidate): Promoted { return this.promoted(c, 'out', ['out']); }
@@ -419,9 +423,11 @@ export class Promotion {
       if (!a.aspects.includes('undertaking')) { return a.continues ? rest : a; }
       const aspects = a.aspects.filter(x => x !== 'undertaking');
       const inside = rest.inside?.map(x => ({ ...x, aspects: x.aspects.filter(y => y !== 'undertaking') }))
-        .filter(x => x.aspects.length);
-      // The way back is neutral, as a need is (see Aspects): not "worth a look" for having been the aim's way.
-      return { ...rest, aspects: aspects.length || a.why === 'retreat' ? aspects : ['exploration'], ...inside ? { inside } : {} };
+        .filter(x => x.aspects.length || x.weighs);
+      // Another way the aim goes, or another of its own, ranks as it did (Aspects.weighs) and promises what else it
+      // is; the way back is neutral, as a need is (see Aspects).
+      return { ...rest, aspects, ...aspects.length || a.why === 'retreat' ? {} : { weighs: true as const },
+        ...inside ? { inside } : {} };
     }));
   }
   private static goldFirst(acts: Promoted[]): Promoted[] {
@@ -516,44 +522,36 @@ export class Promotion {
     // (the owner, 17 November: a lens's companion icon and no one named on its rows).
     const own = c.notes?.[why], along = why !== 'companion' && this.way(c) ? c.notes?.companion : undefined;
     const note = own && along ? `${own}, and ${along}` : own ?? along;
-    const inside = this.inside(c, [why, ...whys.filter(w => w !== why)]);
+    // What is worth a look that teaches it something (the notice on the well-post, read; the dead man's tablet) is
+    // something to learn, blue (the owner, 12 November: a bare link that "clearly gives you a clue": see Aspects).
+    const all = [why, ...whys.filter(w => w !== why)], inside = this.inside(c, all), drawn = { ...c, whys: all };
     return { choice: c.choice, ...inside.length ? { inside } : {}, ...c.command ? { command: c.command } : {},
       ...c.for ? { for: c.for } : {},
       ...c.subject ? { subject: c.subject } : {}, ...c.unmet ? { unmet: true as const } : {},
       ...c.exit ? { exit: c.exit } : {}, label: c.label, why, facets, tier: this.tiers[why][0],
-      aspects: this.aspects(c, why, whys), whys: [why, ...whys.filter(w => w !== why)], ...note ? { note } : {},
+      aspects: Aspects.of(drawn), ...Aspects.weighs(drawn) ? { weighs: true as const } : {},
+      ...c.to ? { to: c.to } : {}, whys: all, ...note ? { note } : {},
       ...note && Promotion.aimWords.has(note) ? { aimSaid: true as const } : {},
       marks: c.marks,
       ...whys.includes('entry') ? { enters: true as const, afar: true as const } : {},
       ...whys.includes('advance') && why !== 'advance' ? { advances: true as const } : {} };
   }
-  // What it is to the company. What is worth a look that teaches it something (the notice on the well-post, read; the
-  // dead man's tablet) is something to learn, blue, not only something worth a look (the owner, 12 November: a bare
-  // link that "clearly gives you a clue"); nothing else is (see Aspects).
-  private static aspects(c: Candidate, why: Why, whys: Why[]): Aspect[] {
-    const by = [why, ...whys.filter(w => w !== why)].filter(w => !c.chore || w !== 'own');
-    return Aspects.of(by, c.marks, c.visited === true, !!c.teaches);
-  }
   // Of an opener, each act within it a reason is for, with the aspects those reasons give it, best first: so that what
   // its likeness is drawn as is found again within it (the owner, 12 November: a blue pip, and no blue question).
   // borne: an act inside that bears what the opener is drawn as and nothing it is led for (the place's own act: AT-07),
   // so that no client does the opener by it (see Doable.row); and a sale, which a talk is never led for (OR-7530).
-  static inside(c: Candidate, whys: Why[]): { command: string; aspects: Aspect[]; whys: Why[]; borne?: true }[] {
-    const out: { command: string; aspects: Aspect[]; whys: Why[]; borne?: true }[] = [];
+  static inside(c: Candidate, whys: Why[]): Within[] {
+    const out = new Map<string, Within>();
     for (const w of whys) {
-      const command = c.leaves?.[w], aspect = Aspects.by[w], borne = w === 'own' || (w === 'spoils' && command === c.sale);
+      const command = c.leaves?.[w], borne = w === 'own' || (w === 'spoils' && command === c.sale);
       // What is next to ask whoever is spoken to is found inside their talk, drawn by nothing of its own.
-      if (!command || (!aspect && w !== 'talking')) { continue; }
-      const at = out.find(x => x.command === command);
-      if (!at) {
-        out.push({ command, aspects: aspect ? [aspect] : [], whys: [w], ...borne ? { borne: true as const } : {} });
-        continue;
-      }
-      if (aspect && !at.aspects.includes(aspect)) { at.aspects.push(aspect); }
-      if (!at.whys.includes(w)) { at.whys.push(w); }
-      if (!borne) { delete at.borne; }
+      if (!command || (!Aspects.draws(w) && w !== 'talking')) { continue; }
+      const had = out.get(command), drawn = { whys: [w], marks: [] };
+      out.set(command, { command, aspects: [...new Set([...had?.aspects ?? [], ...Aspects.of(drawn)])],
+        whys: [...new Set([...had?.whys ?? [], w])], ...borne && (!had || had.borne) ? { borne: true as const } : {},
+        ...had?.weighs || Aspects.weighs(drawn) ? { weighs: true as const } : {} });
     }
-    return out;
+    return [...out.values()];
   }
   // The quiet row of ways under the acts, none of them led with already: those the aims name, those the lines told now
   // name, those not yet taken (nearest first), then the rest; three at most. In the open country, the compass.

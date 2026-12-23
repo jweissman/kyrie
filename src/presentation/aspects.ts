@@ -5,44 +5,63 @@ import type { Aspect, Mark, Why } from './glance-types';
 // the company knows, notices and reckons (see Affordances): a danger it has not perceived, or a sign it has not the
 // eye for, gives nothing. The page decides how an aspect is drawn (web/reader/atlas.ts); nothing here is a colour.
 // Several may hold at once; the first is the one it is chiefly for.
+// What is read of an act: every reason it is drawn by, best first (see Promotion), and the marks it bears.
+// command, to: where doing it takes the company, if anywhere (goes); visited: that has been gone to; teaches: doing it
+// teaches the company something (Choice.teaches: a notice read, a look that tells what a thing is); chore: its success
+// writes of the company alone, so that being the place's own is no reason to draw it (Affordances.chore).
+export interface Drawing { whys: readonly Why[]; marks: readonly Mark[]; command?: string; to?: string;
+  visited?: boolean; teaches?: boolean; chore?: boolean }
 export class Aspects {
   // By reason. A need (food, light, mending, a bed) and the way back have no aspect: they are urgent, not opportune.
   static readonly by: Partial<Record<Why, Aspect>> = {
     // The aim the player follows: what it names, a way toward it, the journey set out on it, its own people.
-    advance: 'undertaking', named: 'undertaking', toward: 'undertaking', about: 'undertaking', bound: 'undertaking', kin: 'undertaking',
+    advance: 'undertaking', named: 'undertaking', toward: 'undertaking', about: 'undertaking', bound: 'undertaking',
+    kin: 'undertaking',
     danger: 'danger', warned: 'danger',
     // A telling that moves its hearer to act is what the company gains by what it learned (CL-31: see Telling).
     spoils: 'payoff', owed: 'payoff', means: 'payoff', sways: 'payoff', companion: 'companionship', help: 'companionship',
-    // Something to learn is a question whose answer teaches (asked). A sign seen, or a thing not looked at yet, or the
-    // first try at a way barred is worth a look, and something to learn only where the act it is led for teaches (see
-    // of): petting the grey dog for its sign, heaving the portcullis up, had been drawn blue (the atlas study: AT-01).
-    sign: 'exploration', unlooked: 'exploration', asked: 'knowledge',
+    // Something to learn is a question whose answer teaches (asked).
+    asked: 'knowledge',
     // A marvel of the place (a standing stone that hums, a spring that sings): the uncanny, violet.
     wonder: 'wonder',
-    // What is worth going to see: a way not taken, further in, the place's own doings, an aim heard of and not
-    // followed. Not whoever is the life of the place: being someone here is no opportunity, and a person is drawn by
-    // their likeness, neutral, unless there is something to be had of them (the owner, 14 November: CN-07).
-    unvisited: 'exploration', deeper: 'exploration', onward: 'exploration', own: 'exploration', held: 'exploration',
-    // And the way out of a site gone through: no discovery, but somewhere true to go, said by its icon (OR-411: a site
-    // whose rooms were all seen had led back through them unmarked, seven turns of iscoed's walk at Redkeep).
-    out: 'exploration',
-    // And a way been along that leads on to the unseen (OR-1502: the shrine and the first level's recesses had shown
-    // nothing in reach worth going to). Visited by its nature, it promises the place it leads on to, not the next.
-    leads: 'exploration',
+    // A way toward somewhere not yet been, and nothing else (DR-369, OR-10742): a way not taken, further in, onward to
+    // the rest of a site, the way toward an aim held; and a way been along that leads on to the unseen (OR-1502: the
+    // shrine and the first level's recesses had shown nothing in reach worth going to).
+    unvisited: 'exploration', deeper: 'exploration', onward: 'exploration', held: 'exploration', leads: 'exploration',
   };
-  // whys: best first (see Promotion). A fight or a trap the company can see is a danger whatever it is led for, and so
-  // is a way with something heard in there (Marks: a band that can be drawn out): the company has perceived it, so the
-  // way says so in red (M22's sites audit: the way into a band was told only in the room's prose, unmarked); and so
-  // is a way whose mouth shows that something lies in wait in there, to a company that can see it (Marks: lurks).
-  // visited: the place it leads to has been gone to; going further in or onward there is a way, but not a discovery,
-  // which an exploration promises (PB-24: "To the great hall", four turns running, brought nothing new).
-  // teaches: doing it teaches the company something (Choice.teaches: a notice read, a reading's state reached, a look
-  // that tells what a thing is); led for what is worth a look here, it is something to learn instead.
+  // Reasons a row is led for that promise nothing by themselves, whatever doing it would bring: the place's own act, a
+  // sign noticed, a thing not looked at yet or the first try at a way barred, the way out of a site gone through. Each
+  // had been exploration, "worth a look", and Look had opened on a list of looks that brought nothing (OR-8305). They
+  // rank as they always have (weighs).
   static readonly looked: readonly Why[] = ['own', 'sign', 'unlooked'];
-  static of(whys: Why[], marks: Mark[], visited = false, teaches = false): Aspect[] {
-    const learned = teaches && whys.some(w => this.looked.includes(w));
-    const seen = [...learned ? ['knowledge' as const] : [], ...whys.filter(w => !visited || !['deeper', 'onward'].includes(w)).flatMap(w => this.by[w] ?? []),
-      ...marks.some(m => ['fight', 'trap', 'heard', 'lurks'].includes(m.kind)) ? ['danger' as const] : []];
-    return seen.filter((a, i) => seen.indexOf(a) === i && !(learned && a === 'exploration'));
+  private static readonly led: readonly Why[] = [...this.looked, 'out'];
+  // A fight or a trap the company can see is a danger whatever it is led for, and so is a way with something heard in
+  // there (Marks: a band that can be drawn out): the company has perceived it, so the way says so in red (M22's sites
+  // audit: the way into a band was told only in the room's prose, unmarked); and so is a way whose mouth shows that
+  // something lies in wait in there, to a company that can see it (Marks: lurks).
+  // What is worth a look here and teaches is something to learn (the dead man's tablet).
+  static of(c: Drawing): Aspect[] {
+    const whys = this.whys(c), learned = c.teaches && whys.some(w => this.looked.includes(w));
+    return [...new Set([...learned ? ['knowledge' as const] : [], ...whys.flatMap(w => this.kept(c, w) ?? []),
+      ...this.danger(c) ? ['danger' as const] : []])];
   }
+  // What a reason promises of an act: of a way toward somewhere, only where that has not been gone to ("To the great
+  // hall", four turns running, brought nothing new: PB-24), but one that leads on.
+  private static kept(c: Drawing, w: Why): Aspect | undefined {
+    const a = this.by[w];
+    return a !== 'exploration' || (this.goes(c) && (w === 'leads' || !c.visited)) ? a : undefined;
+  }
+  private static whys(c: Drawing): readonly Why[] { return c.chore ? c.whys.filter(w => w !== 'own') : c.whys; }
+  private static danger(c: Drawing): boolean {
+    return c.marks.some(m => ['fight', 'trap', 'heard', 'lurks'].includes(m.kind));
+  }
+  // Whether a reason it is led for promises nothing of it, and it ranks among the marked all the same: why a row is
+  // led is apart from what it says (DR-369), and the order of a page is the reasons' (Promotion, PlaceQuestion).
+  static weighs(c: Drawing): boolean {
+    return this.whys(c).some(w => this.draws(w) && !this.kept(c, w) && !(c.visited && ['deeper', 'onward'].includes(w)));
+  }
+  // Whether a reason draws the eye at all: a need, and the way back, do not.
+  static draws(w: Why): boolean { return !!this.by[w] || this.led.includes(w); }
+  // Whether an act takes the company somewhere: by where its action's movement goes, or a journey set out on.
+  static goes(c: { command?: string; to?: string }): boolean { return !!c.to || !!c.command?.startsWith('travel:'); }
 }

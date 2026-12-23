@@ -25,7 +25,10 @@ const lane = `
     State shut "A wax tablet lies on the step.".
     State read "Rows of notches.".
     Change read "Read the strokes on ${id}" from shut to read.
-  }`).join('\n')}
+  }
+  Entity oak_${id}: fact "The oak of the ${id} yard was cut by night".
+  Observe tablet_${id}_learned at lane of tablet_${id} as reading when state(tablet_${id}, read)
+    "The count of oak cut by night." teaches oak_${id}.`).join('\n')}
   Company party "You" of 1 at lane.
   Goal false.`;
 // The page's menu, as the page draws a row by it.
@@ -43,11 +46,11 @@ describe('a row past the four', () => {
     const t = await Tiny.start(lane, { horizon: ['probing'] });
     const page = Page.of(t), rest = t.glance.offer!.rest.filter(o => o.aspects.length);
     expect(rest.length).toBeGreaterThan(0);
-    // A tablet not looked at, past the four, is worth a look by the reading inside it (Promotion.inside, now the
-    // offer's too): lit alike on both, by that row; it had been lit by its own reason, which no row inside it bore.
+    // A tablet past the four is something to learn by the reading inside it (Promotion.inside, now the offer's too):
+    // lit alike on both, by that row; it had been lit by its own reason, which no row inside it bore.
     const looks = rest.filter(o => /tablet_.#look$/.test(o.choice));
     expect(looks.length).toBeGreaterThan(2);
-    expect(looks.every(o => Doable.borne(t.glance, t.screen, o.choice).includes('exploration'))).toBe(true);
+    expect(looks.every(o => Doable.borne(t.glance, t.screen, o.choice).includes('knowledge'))).toBe(true);
     // The terminal's rows marked by the leaves the page's question holds (TerminalMarks), by what each is listed by.
     const key = TerminalDoable.keyed(t.glance, t.screen), listed = new Map(Terminal.foreground(t.session, t.glance,
       t.screen, { question: page.state.frame!.question! }).all.map(c => [c.id, c]));

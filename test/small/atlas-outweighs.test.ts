@@ -6,7 +6,8 @@ import type { Why } from '../../src/presentation/glance-types';
 // beneath a lens, it should outweigh at least non-atlas-indicated items in the heuristic for promotion"). Below the
 // urgent, the aim and the company's needs, which keep their order, no unmarked act is led with while a marked one is
 // left beneath its lens: the place's gate and two of its people, its life and no opportunity, had taken the three
-// places ahead of the place's own notice and a well not looked at, both worth a look.
+// places ahead of the place's own notice and a well not looked at, both worth a look: they rank so still, though a
+// look bears no mark for being one (weighs: DR-369).
 const calm: Situation = { threat: false, warned: false, dark: false, settled: true, open: false };
 let n = 0;
 const made = (choice: string, whys: Why[], extra: Partial<Candidate> = {}): Candidate =>
@@ -17,10 +18,10 @@ describe('the four, by what the Atlas marks', () => {
     const cands = [made('baker', ['life']), made('smith', ['life']), made('gate', ['entry'], { kind: 'way' }),
       made('notice', ['own']), made('well', ['unlooked'])];
     const picked = Promotion.pick(cands, calm);
-    const marked = picked.filter(p => p.aspects.length), bare = picked.filter(p => !p.aspects.length);
+    const marked = picked.filter(p => p.weighs), bare = picked.filter(p => !p.weighs);
     expect(marked.map(p => p.choice).sort()).toEqual(['notice', 'well']);
     // Every marked act was led with before any bare one.
-    expect(picked.findIndex(p => !p.aspects.length)).toBeGreaterThanOrEqual(marked.length);
+    expect(picked.findIndex(p => !p.weighs)).toBeGreaterThanOrEqual(marked.length);
     expect(bare.map(p => p.choice)).not.toContain('baker');
   });
   // A need is what is here to be done as well (the owner, 1 December: marked acts preferred for the four as a general
