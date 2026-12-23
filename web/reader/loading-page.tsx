@@ -2,6 +2,7 @@ import { useEffect, type CSSProperties } from 'react';
 import type { ReaderApp } from './reader-app';
 import { Toast } from './toast';
 import { TitlePage } from './title-page';
+import { ReaderOpening } from './reader-opening';
 import { PageFrame } from './page-frame';
 import { Typography } from '../../src/presentation/typography';
 import { OpeningPages, type EnginePage } from '../../src/creation/opening-pages';
@@ -58,7 +59,7 @@ export class LoadingPage {
   static opening(app: ReaderApp): { title: string; beats: string[]; dark?: true } | undefined {
     const s = app.state;
     if (s.phase !== 'loading' || !s.leaving || !app.opening.apart()) { return undefined; }
-    const opening = s.setting?.origins?.find(o => o.id === app.opening.origin())?.opening;
+    const opening = ReaderOpening.told(s.setting, app.opening.origin(), s.party[0]?.perk);
     return opening?.beats.length && (opening.dark || s.approach) ? opening : undefined;
   }
   // What the engine is doing while the company sets out, step by step as it reports each beginning (M19-49): no

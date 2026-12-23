@@ -341,7 +341,7 @@
   "page-template.placements": {"direction":"min","value":195},
   "pages-unread": {"direction":"min","value":27},
   "perk-map.boosted": {"direction":"max","value":59},
-  "perk-map.tradedOff": {"direction":"max","value":17},
+  "perk-map.tradedOff": {"direction":"max","value":19},
   "place-shapes.deep.dead-ends": {"direction":"min","value":104},
   "place-shapes.deep.home-again": {"direction":"min","value":231},
   "place-shapes.deep.home-ways": {"direction":"min","value":241},

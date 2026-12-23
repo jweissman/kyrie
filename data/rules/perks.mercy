@@ -30,6 +30,11 @@ Perk mathematician "Mathematician" major grant glyph craft offered at creation
   says "Thinks number and pattern through to proof: +1 intelligence, Lockwork and Mathematics. Mathematical checks succeed by proof; unseen properties and safe operation still require evidence." {
   Teach lockwork. Teach mathematics. Prove mathematics checks. Raise intelligence by 1.
 }
+// Where it begins is its price (data/openings/library.json's perks; OR-10895): chosen, never dealt.
+Perk condemned "Condemned" major trade-off glyph life_margins offered at creation
+  says "Begins at the bottom of a hole under a mill, to be hanged at noon, and is not easily broken: Rites, and +2 to Will saves." {
+  Teach rites. Raise will saves by 2.
+}
 
 // A boost for each of the six qualities, at any level gained (the design's §4).
 Perk ox_shouldered "Ox-Shouldered" minor boost offered when level >= 2

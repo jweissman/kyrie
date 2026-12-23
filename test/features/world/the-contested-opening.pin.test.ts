@@ -371,18 +371,14 @@ describe('the contested opening, the oubliette under the mill', () => {
 });
 
 describe('the contested opening, the oubliette under the mill', () => {
-  it('is drawn among the openings for a new life in the reference game, never for a kept or named world', () => {
-    expect(StockOpenings.drawable).toContain('oubliette');
-    expect(StockOpenings.drawable).not.toContain(undefined);
+  it('is begun by the perk that means it, and by no other new life', () => {
+    expect(StockOpenings.chosen('s0', undefined, 'condemned')).toBe('oubliette');
     expect(StockOpenings.chosen('iscoed')).toBe('adit');
-    expect(StockOpenings.chosen('a1')).toBeUndefined();
-    // Every reference life on the pool is drawn into the oubliette (the owner, 19 December: "Let's keep to one until
-    // we're sure we understand what beats are needed"): none begins unconstrained, on the debt or another errand.
+    // No reference life on the pool is drawn into it (the owner, 28 December: "Get rid of oubliette opening (ideally:
+    // it stays but is gated by perks)"; DR-376): each begins on the way into its town.
     const pool = Array.from({ length: 40 }, (_, i) => `fresh${i}`).filter(s => FreshSeeds.referenced(s));
     expect(pool.length).toBeGreaterThan(10);
-    const drawn = pool.map(s => StockOpenings.chosen(s));
-    expect(drawn.every(o => !!o && StockOpenings.drawable.includes(o))).toBe(true);
-    expect(new Set(drawn)).toEqual(new Set(['oubliette']));
+    expect(pool.filter(s => StockOpenings.chosen(s))).toEqual([]);
   });
 });
 

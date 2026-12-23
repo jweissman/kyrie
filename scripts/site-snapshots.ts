@@ -13,7 +13,6 @@ import { ParseRecord } from '../src/cli/parse-record';
 import { join } from 'node:path';
 import { StartSnapshotFiles } from '../src/cli/start-snapshot-files';
 import { StartSnapshots } from '../src/session/start-snapshots';
-import { StockOpenings } from '../src/world/stock-openings';
 import { FreshSeeds } from '../src/world/fresh-seeds';
 import { Creation } from '../web/engine/creation';
 import { EngineAhead } from '../web/engine/engine-ahead';
@@ -75,10 +74,7 @@ export class SiteSnapshots {
     // takes before the first command (PlaySession.soon): the same game, its first press not waiting on it (OR-7110).
     await session.soon();
     const key = (await StartSnapshots.keep(EngineAhead.ask(EngineStarts.key(r)), session, store))!;
-    const id = StockOpenings.chosen(seed);
-    const told = id && StockOpenings.told(await StockOpenings.load(Scenarios.source(), id));
-    return { setting: settingKey, starts: [key], ...countries.length ? { countries } : {},
-      ...id && told ? { opening: { id, told } } : {} };
+    return { setting: settingKey, starts: [key], ...countries.length ? { countries } : {} };
   }
   // The engine's own answers to Set out now on a seed made ahead, in this process: its start taken up as the page's
   // worker takes it, and its first frame told, for a page that tells its opening apart and one that does not; the keys

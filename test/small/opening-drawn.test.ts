@@ -65,7 +65,7 @@ describe('the opening, drawn', () => {
   // its answers change the same things.
   it('makes every answer of every meeting a choice that later play reads', () => {
     const meetings = OriginPrologue.template.sections.filter(s => s.group !== 'base');
-    expect(meetings.map(m => m.option).sort()).toEqual(['carter', 'pedlar', 'poacher']);
+    expect(meetings.map(m => m.option).sort()).toEqual(['carter', 'gatherer', 'pedlar', 'poacher', 'woodcutter']);
     for (const m of meetings) {
       const statements = m.lines.join('\n').split(/\n(?= {2}(?:Topic|Action|Rule|Observe|Person|Thing|Entity|Initially|\/\/) )/);
       const answers = statements.filter(s => new RegExp(`^  (?:Topic|Action) ${m.option}_`).test(s)

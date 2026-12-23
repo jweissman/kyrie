@@ -21,7 +21,8 @@ class Road {
 }
 
 describe('the meeting on the road in', () => {
-  it.each([['kite', 'origin__carter'], ['mere', 'origin__pedlar'], ['fen', 'origin__poacher']])(
+  it.each([['kite', 'origin__carter'], ['fen', 'origin__pedlar'], ['elm', 'origin__poacher'], ['mere', 'origin__gatherer'],
+    ['s1', 'origin__woodcutter']])(
     'in %s is %s, with answers, and an answer changes what the company knows and holds', async (seed, who) => {
       const { host, f } = await Road.begin(seed);
       const meeting = f.leaf.prologue!.meeting!;
@@ -41,7 +42,7 @@ describe('the meeting on the road in', () => {
       if (who === 'origin__poacher') { expect(after.screen.people.map(p => p.id)).not.toContain(who); }
     }, 120000);
   it('is answered differently by walking on, which the company knows of itself too', async () => {
-    const { host, f } = await Road.begin('mere');
+    const { host, f } = await Road.begin('fen');
     const walk = f.leaf.prologue!.meeting!.choices.at(-1)!;
     expect(walk.label).toMatch(/^Leave /);
     const after = await host.handle({ kind: 'perform', command: walk.command }) as Frame;

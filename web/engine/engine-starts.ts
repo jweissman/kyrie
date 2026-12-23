@@ -82,9 +82,11 @@ export class EngineStarts {
   }
   static readonly moment = 300;
   // What a new life's world is drawn for: what was chosen, and the stock opening creation begins it in (the one asked
-  // for, none if "none", else its country's: StockOpenings.chosen), kept with it so that it is drawn again so.
+  // for, none if "none", else its perk's or its country's: StockOpenings.chosen), kept with it so
+  // that it is drawn again so.
   static at(r: Starting): Parameters<Creation['origin']>[3] {
-    const opening = r.campaign === Creation.generated ? StockOpenings.chosen(r.seed, r.opening) : undefined;
+    const opening = r.campaign === Creation.generated ? StockOpenings.chosen(r.seed, r.opening, r.party[0]?.perk)
+      : undefined;
     return { ...r.terrain ? { terrain: r.terrain } : {}, ...r.origin ? { origin: r.origin } : {},
       ...r.memorial ? { memorial: r.memorial } : {}, ...r.chain ? { chain: r.chain } : {},
       ...opening ? { opening } : {} };
