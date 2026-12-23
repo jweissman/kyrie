@@ -1,0 +1,82 @@
+import type { CampaignView } from '../campaign-view';
+import type { Screen } from './screen-types';
+import type { Candidate } from './promotion';
+import { EntityIndex } from 'kyr-lang';
+import { PlayerFrame } from './player-frame';
+import { Itineraries } from './itinerary';
+import { Undertakings } from './undertakings';
+import { AimLeading, type AimLead } from './aim-lead';
+import { KnownWays } from './known-ways';
+import { Passages } from './passages';
+import { CompanyRecall } from './company-recall';
+import { Processes } from '../process';
+
+// The offered acts that act on the lead's step: done to or with what it names, a way to where it is, a journey to
+// the town or site it lies in (as RunnerLed reads the four).
+export class AimActing {
+  // The first leg of the way to the step that the frontier says is known, where it goes by ways of the hex.
+  private static planned(campaign: CampaignView, here: string, lead: AimLead): string | undefined {
+    const plan = lead.source === 'toward' && lead.next[0] ? Itineraries.plan(campaign, lead.next[0]) : undefined;
+    // Never a way that leaves the hex, which is the map's (KnownWays.unmapped; the owner, 25 November).
+    const leg = plan && !Passages.leaves(campaign.module, here, [plan.to]) ? plan.legs[0] : undefined;
+    return leg?.from === here ? leg.to : undefined;
+  }
+  static of(campaign: CampaignView, screen: Screen, lead: AimLead, cands: Candidate[]): Candidate[] {
+    if (!lead.next.length) { return []; }
+    const byId = EntityIndex.of(campaign.module.entities).byId;
+    const def = Undertakings.followed(campaign);
+    // At the place the aim names, what its words are about is the step too: the pawl the aim is to bring up out of the
+    // gate-well, found there, is taken for it (cold play 5, CL-33: "Collect the sea-gate's pawl" unmarked, the
+    // frontier saying nothing here bore on the aim).
+    const about = lead.source === 'here' && def ? Processes.of(campaign, def).words.participants : [];
+    // Where what it waits on lies here to be found, the search of here acts on it (the drain's letters).
+    const search = AimLeading.lies(campaign, AimLeading.stand(campaign, screen));
+    // Whoever sells what opens the aim's way (the means), where the company knows they keep shop, never seen there yet
+    // (OR-8980: Streamvillage's chandler, for Cloudtower's broken stair, the journey there laid and nothing gold).
+    const step = new Set([...lead.next, ...about,
+      ...lead.next.flatMap(id => byId.get(id)?.space ? [] : CompanyRecall.whereabouts(campaign, screen, id)
+        ?? (lead.source === 'means' ? CompanyRecall.shop(campaign, id) : undefined) ?? [])]);
+    // Where the step is what bars the way, an act whose site is the bar acts on it too (the speaking door's words).
+    const skip = lead.source === 'barred' ? ['actor'] : ['actor', 'site'];
+    const bound = PlayerFrame.of(campaign).bound(skip);
+    const ways = new Map(screen.exits.map(e => [e.id, e.destination.id]));
+    // A way is on the step too where it is the first of the known way there (CL-65: from the barrow's halls the way
+    // out to the daylight is two rooms long, and only a way straight to the step had counted).
+    const here = screen.place.id;
+    // Or the first leg of the way the frontier says is known (Itineraries.plan), where the step is a site and its
+    // known way goes on to a room within it: the wood's edge had said the way toward the barrow known, and no way of
+    // its own had acted on it, so the gold went round by the green and the store (OR-8860).
+    const first = KnownWays.first(campaign, here, id => id !== here && step.has(id), { able: true })
+      ?? this.planned(campaign, here, lead)
+      ?? AimLeading.mouth(campaign, AimLeading.stand(campaign, screen), new Set(lead.next));
+    // Where the step is to stand here until the day (AimPlaced), the wait for first light acts on it.
+    const dawn = lead.source === 'placed' && lead.next[0] === screen.place.id;
+    return cands.filter(c => {
+      // Someone the aim names, spoken with already and with nothing new to say or be asked, is no step of it: the
+      // collector whose library is sought had held the gold with every question put to him (OR-10721). One an act of
+      // the place's own is done with still is (she who has come for the measure, to be paid off or talked round).
+      if (c.kind === 'talk' && !c.unmet && !c.whys.length
+        && !cands.some(o => o.own && o.kind !== 'talk' && o.subject === c.subject)) { return false; }
+      // A way by where it goes; an act at a way (a look at the door on it) by what it is done to.
+      const id = c.command ?? c.choice, way = c.exit && c.kind === 'way' ? ways.get(c.exit) : undefined;
+      const far = c.choice.startsWith('travel:') ? c.choice.slice('travel:'.length) : undefined;
+      return (search && c.kind === 'search') || (!way && !far && (bound.get(id) ?? []).some(x => step.has(x)))
+        || (!!way && (step.has(way) || way === first)) || (dawn && c.does === 'wait_for_light')
+        || (!!far && [...step].some(x => Itineraries.within(byId, x, far)));
+    });
+  }
+  // An act done again and again for an aim that counts (OR-8094; the owner, 9 December: gold paths "in circles"): the
+  // commoner's living holds while wages(party) < 20, and a day's hire adds three; done once, the hire had counted as
+  // done at the store (Glance.done), so the store led nothing for the aim, the page led away toward the headland, the
+  // aim led back, and round four times, a torch bought each time. An act whose own changes increase what the followed
+  // aim's condition counts toward a number is never done for the aim while the aim holds: doing it again is the step.
+  static repeats(campaign: CampaignView, command: string): boolean {
+    const def = Undertakings.followed(campaign);
+    return !!def && Processes.of(campaign, def).repeats(command.split('(')[0]!);
+  }
+  // Whether an act done here for the aim is still its step: tried and not come off (CompanyRecall.missed, OR-241), or
+  // one the aim counts on doing again.
+  static again(campaign: CampaignView, recall: CompanyRecall, here: string, command: string): boolean {
+    return recall.missed(here, command) || this.repeats(campaign, command);
+  }
+}

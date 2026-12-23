@@ -63,6 +63,7 @@ export class EngineWordFamilies {
     ['src/presentation/affordances.ts', /'ward:'|'light:'|'mend:'/, 'requests'],
     ['src/presentation/affordances.ts', /startsWith\(`\$\{e\.id\}\/`\)/, 'row-ids'],
     ['src/presentation/aim-continuity.ts', /travel:/, 'requests'],
+    ['src/presentation/aim-acting.ts', /travel:/, 'requests'],
     ['src/presentation/aim-demand.ts', /travel:/, 'requests'],
     ['src/presentation/aim-said.ts', /exec\(title\)/, 'shaping'],
     ['src/presentation/aim-words.ts', /indexOf\(`\{\$\{id\}\}`\)|o\.text\.slice/, 'shaping'],

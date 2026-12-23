@@ -6,12 +6,11 @@ import { Promotion } from './promotion';
 import { PlayerFrame } from './player-frame';
 import { EntityIndex, Spatial, type Entity } from 'kyr-lang';
 import { SiteOutsides } from './site-outsides';
-import { Itineraries } from './itinerary';
 import { Undertakings } from './undertakings';
 import { CompanyLight } from './company-light';
 import { AimLeading, type AimLead } from './aim-lead'; import { AimAside } from './aim-aside'; import type { Promoted } from './glance-types';
 import { KnownWays } from './known-ways';
-import { Passages } from './passages';
+import { AimActing } from './aim-acting';
 import { AimAdvances } from './aim-advances';
 import { Outmatched } from './outmatched';
 import { Guarded } from './guarded';
@@ -29,7 +28,6 @@ import { AimKindle } from './aim-kindle';
 import { SnareRound } from './snare-round';
 import { HeldActs } from './held-acts';
 import type { AimStand } from './aim-stand';
-import { Processes } from '../process';
 
 // How the aim followed goes on from here (the owner's trust contracts, 18 November, B: "Gold must not vanish silently
 // because the route planner and local opportunity projection interpret an objective differently"). Gold had been an
@@ -124,7 +122,7 @@ export class AimContinuity {
     if (lead.source === 'deeper') { return this.inward(campaign, screen, { acts, eligible, lead, cands, world }); }
     // Never a way into the dark with nothing to see by (CompanyLight): said, the need beside it saying why.
     const unlit = CompanyLight.of(campaign, screen).dark, to = new Map(screen.exits.map(e => [e.id, e.destination.id]));
-    const reached = this.acting(campaign, screen, lead, eligible);
+    const reached = AimActing.of(campaign, screen, lead, eligible);
     const acting = reached.filter(c => !c.exit || !unlit?.has(to.get(c.exit) ?? ''));
     if (!acting.length && reached.length) { return { acts, continuance: { kind: 'frontier', said: this.dark } }; }
     const safe = acting.find(c => !c.marks.some(m => this.grave.includes(m.kind)));
@@ -227,7 +225,7 @@ export class AimContinuity {
     demand: ReturnType<typeof AimContinuity.demand>): { acts: Promoted[]; continuance: Continuance } | undefined {
     const cands = at.cands.filter(c => !c.held);
     const stand = AimStandoff.of(screen, { acts: at.acts, cands, grave: this.grave,
-      acting: this.acting(campaign, screen, at.lead, cands),
+      acting: AimActing.of(campaign, screen, at.lead, cands),
       past: this.round.bind(this, campaign, screen, cands) });
     const bed = at.s.down ? this.bed(campaign, screen, cands) : {};
     const care = stand ?? AimCare.of(campaign, screen, { cands, ...bed });
@@ -315,7 +313,7 @@ export class AimContinuity {
   private static demand(campaign: CampaignView, screen: Screen, at: Led & { lead: AimLead; world: AimStand }):
     { acts: Promoted[]; continuance: Continuance } | undefined {
     const cands = at.cands.filter(c => !c.held);
-    const met = AimDemand.of(campaign, { acts: at.acts, cands, acting: this.acting(campaign, screen, at.lead, cands),
+    const met = AimDemand.of(campaign, { acts: at.acts, cands, acting: AimActing.of(campaign, screen, at.lead, cands),
       held: at.world.demand });
     if (!met) { return undefined; }
     const step = 'step' in met ? met.step.choice : met.on;
@@ -427,7 +425,7 @@ export class AimContinuity {
     at: { lead: AimLead; gold?: Promoted; back?: Screen['exits'][number]; eligible: Candidate[] }): boolean {
     const { lead, gold, back, eligible } = at;
     if (!gold || !back || ['route', 'toward', 'means'].includes(lead.source)) { return false; }
-    const on = this.acting(campaign, screen, lead, eligible);
+    const on = AimActing.of(campaign, screen, lead, eligible);
     return (on.length > 0 || !!back.visited) && !on.some(c => c.choice === gold.choice)
       && !this.sought(campaign, screen, back.destination.id, lead.aim);
   }
@@ -509,57 +507,5 @@ export class AimContinuity {
     const rest = { ...a, aspects: a.aspects.filter(x => x !== 'undertaking') };
     delete rest.continues;
     return rest;
-  }
-  // The offered acts that act on the lead's step: done to or with what it names, a way to where it is, a journey to
-  // the town or site it lies in (as RunnerLed reads the four).
-  private static planned(campaign: CampaignView, here: string, lead: AimLead): string | undefined {
-    const plan = lead.source === 'toward' && lead.next[0] ? Itineraries.plan(campaign, lead.next[0]) : undefined;
-    // Never a way that leaves the hex, which is the map's (KnownWays.unmapped; the owner, 25 November).
-    const leg = plan && !Passages.leaves(campaign.module, here, [plan.to]) ? plan.legs[0] : undefined;
-    return leg?.from === here ? leg.to : undefined;
-  }
-  static acting(campaign: CampaignView, screen: Screen, lead: AimLead, cands: Candidate[]): Candidate[] {
-    if (!lead.next.length) { return []; }
-    const byId = EntityIndex.of(campaign.module.entities).byId;
-    const def = Undertakings.followed(campaign);
-    // At the place the aim names, what its words are about is the step too: the pawl the aim is to bring up out of the
-    // gate-well, found there, is taken for it (cold play 5, CL-33: "Collect the sea-gate's pawl" unmarked, the
-    // frontier saying nothing here bore on the aim).
-    const about = lead.source === 'here' && def ? Processes.of(campaign, def).words.participants : [];
-    // Where what it waits on lies here to be found, the search of here acts on it (the drain's letters).
-    const search = AimLeading.lies(campaign, AimLeading.stand(campaign, screen));
-    // Whoever sells what opens the aim's way (the means), where the company knows they keep shop, never seen there yet
-    // (OR-8980: Streamvillage's chandler, for Cloudtower's broken stair, the journey there laid and nothing gold).
-    const step = new Set([...lead.next, ...about,
-      ...lead.next.flatMap(id => byId.get(id)?.space ? [] : CompanyRecall.whereabouts(campaign, screen, id)
-        ?? (lead.source === 'means' ? CompanyRecall.shop(campaign, id) : undefined) ?? [])]);
-    // Where the step is what bars the way, an act whose site is the bar acts on it too (the speaking door's words).
-    const skip = lead.source === 'barred' ? ['actor'] : ['actor', 'site'];
-    const bound = PlayerFrame.of(campaign).bound(skip);
-    const ways = new Map(screen.exits.map(e => [e.id, e.destination.id]));
-    // A way is on the step too where it is the first of the known way there (CL-65: from the barrow's halls the way
-    // out to the daylight is two rooms long, and only a way straight to the step had counted).
-    const here = screen.place.id;
-    // Or the first leg of the way the frontier says is known (Itineraries.plan), where the step is a site and its
-    // known way goes on to a room within it: the wood's edge had said the way toward the barrow known, and no way of
-    // its own had acted on it, so the gold went round by the green and the store (OR-8860).
-    const first = KnownWays.first(campaign, here, id => id !== here && step.has(id), { able: true })
-      ?? this.planned(campaign, here, lead)
-      ?? AimLeading.mouth(campaign, AimLeading.stand(campaign, screen), new Set(lead.next));
-    // Where the step is to stand here until the day (AimPlaced), the wait for first light acts on it.
-    const dawn = lead.source === 'placed' && lead.next[0] === screen.place.id;
-    return cands.filter(c => {
-      // Someone the aim names, spoken with already and with nothing new to say or be asked, is no step of it: the
-      // collector whose library is sought had held the gold with every question put to him (OR-10721). One an act of
-      // the place's own is done with still is (she who has come for the measure, to be paid off or talked round).
-      if (c.kind === 'talk' && !c.unmet && !c.whys.length
-        && !cands.some(o => o.own && o.kind !== 'talk' && o.subject === c.subject)) { return false; }
-      // A way by where it goes; an act at a way (a look at the door on it) by what it is done to.
-      const id = c.command ?? c.choice, way = c.exit && c.kind === 'way' ? ways.get(c.exit) : undefined;
-      const far = c.choice.startsWith('travel:') ? c.choice.slice('travel:'.length) : undefined;
-      return (search && c.kind === 'search') || (!way && !far && (bound.get(id) ?? []).some(x => step.has(x)))
-        || (!!way && (step.has(way) || way === first)) || (dawn && c.does === 'wait_for_light')
-        || (!!far && [...step].some(x => Itineraries.within(byId, x, far)));
-    });
   }
 }

@@ -75,7 +75,7 @@ describe('an aim weariness does not bar', () => {
 });
 // The gold round the owner met (OR-8094; a commoner's life walked on a fresh seed): the day's hire, done once, had
 // counted as done at the store, so the store led nothing for the aim; the page led away, the aim led back, and round
-// four times, a torch bought at every turn. A hire the living counts on is its step again and again (AimRepeats).
+// four times, a torch bought at every turn. A hire the living counts on is its step again and again (AimActing).
 describe('an act the aim counts on doing again', () => {
   it('is led again at the store once done, toward the twenty wages', async () => {
     const t = await living();

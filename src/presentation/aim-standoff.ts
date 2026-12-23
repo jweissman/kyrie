@@ -15,7 +15,7 @@ import type { Promoted } from './glance-types';
 // What leads: the answer made the aim's step, gold, and what is said; or, with none, only what bars the way (a need).
 export type Standoff = { step?: Candidate; said: string };
 export class AimStandoff {
-  // acting: the offered acts that act on the aim's step (AimContinuity.acting); grave: the marks never led in gold;
+  // acting: the offered acts that act on the aim's step (AimActing.of); grave: the marks never led in gold;
   // past: the act that makes the way on past the threat safe, where there is one (SnareRound).
   static of(screen: Screen,
     at: { acts: Promoted[]; cands: Candidate[]; acting: Candidate[]; grave: readonly string[];

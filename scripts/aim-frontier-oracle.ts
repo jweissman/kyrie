@@ -6,6 +6,7 @@
 //   bun scripts/aim-frontier-oracle.ts [--callings warrior,monk]
 // The gold and aim specs are read the same way by preloading it: bun test --preload ./scripts/aim-frontier-oracle.ts.
 import { appendFileSync } from 'node:fs';
+import { AimActing } from '../src/presentation/aim-acting';
 import { AimContinuity } from '../src/presentation/aim-continuity';
 import { AimLeading, type AimLead } from '../src/presentation/aim-lead';
 import { AimAside } from '../src/presentation/aim-aside';
@@ -64,7 +65,7 @@ export class AimFrontierOracle {
   // a retreat), a keeper here making a demand, nothing offered meeting it; read here without the world's condition.
   private static rowsDemand(c: Campaign, screen: Screen, at: Both): string | undefined {
     const cands = at.cands.filter(x => !x.held), keepers = this.keepers(c, at.lead), frame = PlayerFrame.of(c);
-    const acting = AimContinuity.acting(c, screen, at.lead, cands), gold = at.acts.find(a => a.continues);
+    const acting = AimActing.of(c, screen, at.lead, cands), gold = at.acts.find(a => a.continues);
     const on = gold ? cands.find(x => x.choice === gold.choice) : acting.find(x => this.way(x));
     if (!keepers.length || !on || !this.way(on) || on.whys.includes('retreat')) { return undefined; }
     const meets = cands.some(x => !x.barred

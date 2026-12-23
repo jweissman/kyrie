@@ -28,7 +28,7 @@ import { LeadsOn } from './leads-on';
 import type { Arrival, Glance as View, Promoted, Sensed } from './glance-types';
 import { PlayerFrame } from './player-frame'; import { TalkingWith } from './talking-with';
 import type { Told } from './narrator'; import { ArrivalAttention } from './arrival-attention';
-import { AimRepeats } from './aim-repeats'; import { TellingPoints } from './telling-points'; import { GoldSaid } from './gold-said'; import { EmptyBelow } from './empty-below'; import { PlayerRevision } from './player-revision'; import { Processes } from '../process'; import { RowSets } from './row-sets';
+import { AimActing } from './aim-acting'; import { TellingPoints } from './telling-points'; import { GoldSaid } from './gold-said'; import { EmptyBelow } from './empty-below'; import { PlayerRevision } from './player-revision'; import { Processes } from '../process'; import { RowSets } from './row-sets';
 
 // What the narrator hands the glance: the lines it tells of the place now, whether the company has been here before,
 // and what has changed since it was.
@@ -256,11 +256,11 @@ export class Glance {
   }
   // What the company has done here: not the aim's step only tried and not come off, whose fresh try is still the step
   // (OR-241; see CompanyRecall.missed).
-  // Nor one the aim counts on doing again (AimRepeats: a day's hire toward the living's twenty wages, OR-8094).
+  // Nor one the aim counts on doing again (AimActing.repeats: a day's hire toward the living's twenty wages, OR-8094).
   private static done(campaign: CampaignView, commands: string[],
     at: { recall: CompanyRecall; here: string; advances: Set<string> }): Set<string> {
     const { recall: r, here, advances: a } = at;
-    return new Set(commands.filter(c => r.did(here, c) && !(a.has(c) && AimRepeats.again(campaign, r, here, c))));
+    return new Set(commands.filter(c => r.did(here, c) && !(a.has(c) && AimActing.again(campaign, r, here, c))));
   }
   private static sells(campaign: CampaignView, place: string, sellers: Set<string> | undefined): boolean { // OR-881
     return !!sellers && [...sellers].some(p => CompanyRecall.shop(campaign, p) === place);

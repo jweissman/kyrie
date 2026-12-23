@@ -21,7 +21,7 @@ import { KnownWays } from './known-ways';
 // names them), nor where the aim's way is back the way the company came (a retreat): turning back is
 // never running the bar.
 export class AimDemand {
-  // acting: the offered acts that act on the lead's step (AimContinuity.acting), where none is gold yet. The step,
+  // acting: the offered acts that act on the lead's step (AimActing.of), where none is gold yet. The step,
   // or, where nothing here would meet the demand, what is said and the way on that is no step. Whether a demand holds
   // the aim is the world's (stands); which row meets it, or is the way on it holds, the glance's.
   // held: whether a demand holds the aim here, the world's (stands, as AimStand reads it).
