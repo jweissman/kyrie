@@ -46,9 +46,9 @@ Module den "A den in the wild" {
       and (dead(beasts) or driven(beasts) or laid(beasts)).
     Time 40 minutes.
     On success { Assert drank(actor). Restore party. }
-    Result "The water is warmer than blood and tastes of coins. You sit in the channel with your boots off and your sleeves up for the better part of an hour, and when you stand, the aches have gone where they were put.".
+    Result "The water is warmer than blood and tastes of coins. You sit in it for the better part of an hour, and when you stand, the aches are gone.".
   }
-  Observe marvel_script at den when marvelled(beasts, m_script) "On the inner wall, high enough to be out of reach of a dog on its hind legs, the rock is cut with small deliberate marks in rows: a hand, not a claw, and a patient one.".
+  Observe marvel_script at den when marvelled(beasts, m_script) "On the inner wall the rock is cut with small deliberate marks in rows: a hand, not a claw, and a patient one.".
   Action read_script(actor: group, spot: place) "Read the marks cut in the wall of {den}" {
     Requires able(actor) and at(actor, spot) and at(actor, den) and marvelled(beasts, m_script) and not deciphered(actor)
       and (dead(beasts) or driven(beasts) or laid(beasts)).
@@ -57,7 +57,7 @@ Module den "A den in the wild" {
     On success { Assert deciphered(actor). Increase quantity(actor, gold) by 12. }
     On failure { Assert deciphered(actor). }
     Result "A hermit lived here, and counted his days on the wall; and on the last row, in a hand that has begun to shake, he writes where he put what he had saved. Behind a flat stone at the foot of the wall: twelve coin in a twist of leather, and a line that says only that he hopes they will do someone good.".
-    Otherwise "You trace the rows for an hour and they stay rows: tallies, you think, or prayers, and the same few signs again and again. Whoever cut them is long past minding that you could not read them.".
+    Otherwise "You trace the rows for an hour and they stay rows: tallies, perhaps, or prayers.".
   }
   Observe marvel_moss at den when marvelled(beasts, m_moss) "A bed of pale moss covers the back of {den} from the floor to the height of a man, and gives off a green light you only see once your eyes have stopped looking for another.".
   Action gather_moss(actor: group, spot: place) "Cut the lamp-moss from the wall of {den}, and bind it for the road" {

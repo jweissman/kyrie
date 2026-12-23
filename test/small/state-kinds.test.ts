@@ -7,7 +7,8 @@ import { Journey } from '../../src/session/journey';
 import { Tiny } from '../support/tiny';
 
 // A thing is of the kind its state says it is (OR-10601), in the world and in the hands that hold it.
-const horizon = ['probing', 'belongings', 'making'];
+const start: typeof Tiny.start = (kyr, options = {}) =>
+  Tiny.start(kyr, { horizon: ['probing', 'belongings', 'making'], ...options });
 const yard = (body: string) => `
   Place yard "the yard" is room at 0, 0 outdoors.
   Company party "You" of 1 at yard.
@@ -24,7 +25,7 @@ const sword = yard(`
   }`);
 const id = 't__blade';
 const armed = async () => {
-  const t = await Tiny.start(sword, { horizon });
+  const t = await start(sword);
   for (const act of ['take_item(', 'equip_item(']) {
     await t.perform(t.journey.choices().find(c => c.command.startsWith(act) && c.command.includes(id))!.command);
   }
@@ -71,7 +72,7 @@ describe('What a thing is, by its state (OR-10601)', () => {
     expect(of(t)).toEqual(before);
   });
   it('changes where it lies, before anyone takes it up', async () => {
-    const t = await Tiny.start(sword, { horizon });
+    const t = await start(sword);
     await t.play('Whet the old longsword at the stone');
     expect(t.world.test(ModuleWriter.call('itemKind', id, 'longsword/fine'))).toBe(true);
     await t.perform(t.journey.choices().find(c => c.command.startsWith('take_item(') && c.command.includes(id))!.command);
@@ -80,7 +81,7 @@ describe('What a thing is, by its state (OR-10601)', () => {
   it('makes the den\'s snapped dagger a dagger, for a coin, at a smith\'s and nowhere else', async () => {
     const den = readFileSync('data/situations/den/extras.kyr', 'utf8');
     const words = den.slice(den.indexOf('  Item find_broken_dagger'), den.indexOf('  Item find_cloth_pouch'));
-    const t = await Tiny.start(`
+    const t = await start(`
       Place road "the road" is room at 0, 0 outdoors.
       Place smithy "the smithy" is room at 1, 0 indoors.
       Passage door "the smithy door" is door between road and smithy.
@@ -88,7 +89,7 @@ describe('What a thing is, by its state (OR-10601)', () => {
       Person smith "Aud" at smithy { Role "a smith". Ancestry human. Peaceable. Pronouns she. }
       Initially Assert dealsIn(smith, trade_arms).
       ${words.replace(' at gone ', ' at road ')}
-      Goal false.`, { horizon: [...horizon, 'services'] });
+      Goal false.`, { horizon: ['probing', 'belongings', 'making', 'services'] });
     const dagger = 't__find_broken_dagger', mend = 'Have the gnawed dagger set in a new hilt, for a coin';
     const offered = () => t.journey.choices().some(c => c.label.includes(mend));
     await t.perform(t.journey.choices().find(c => c.command.startsWith('take_item(') && c.command.includes(dagger))!.command);
@@ -103,9 +104,9 @@ describe('What a thing is, by its state (OR-10601)', () => {
     expect(offered()).toBe(false);
   });
   it('refuses a kind there is none of, and a kind for what is no item', () => {
-    expect(Tiny.start(yard('Item cup "a cup" is lantern at yard { State full "Full." is grail_of_nowhere. }'), { horizon }))
+    expect(start(yard('Item cup "a cup" is lantern at yard { State full "Full." is grail_of_nowhere. }')))
       .rejects.toThrow('cup.full names a kind missing from the item catalog');
-    expect(Tiny.start(yard('Thing well "the well" at yard { State full "Full." is lantern. }'), { horizon }))
+    expect(start(yard('Thing well "the well" at yard { State full "Full." is lantern. }')))
       .rejects.toThrow('well.full names a kind of thing, which only an Item is of');
   });
 });
