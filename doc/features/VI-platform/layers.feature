@@ -1817,7 +1817,6 @@ Feature: Architecture and layers
       type, is refused at the staging's line
     When: M22-beta r5
 
-  @OR-10641
   Scenario: A building the planner drew gains a room in play
     Spec: test/small/house-grows.test.ts
     In: a house its kit drew
