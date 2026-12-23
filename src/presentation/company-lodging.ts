@@ -35,10 +35,16 @@ export class CompanyLodging {
   private static reason(needs: Abed): keyof typeof CompanyLodging.words {
     return needs.night ? 'night' : needs.emptied && !needs.weary && !needs.hurt.size ? 'emptied' : 'weary';
   }
+  // A rest that rests: not one with nothing to eat (care.kyr's rest_unfed), which only says that it cannot be had. It
+  // had been led to over and over: at Lugh's shrine, 28 times running (the repetition census's s0 gold-follower), and
+  // in the pit under the mill, once Morrow's men had the company's food (OR-10885).
+  static mends(c: Pick<Candidate, 'kind' | 'does'>): boolean {
+    return (c.kind === 'rest' || c.kind === 'camp') && c.does !== 'rest_unfed';
+  }
   static rest<P>(cands: Candidate[], needs: { hurt: Set<string>; settled: boolean },
     promote: { gild(c: Candidate): P; wayOut(c: Candidate): P }): P[] {
     if (!needs.hurt.size || !needs.settled) { return []; }
-    const rest = cands.find(c => !c.barred && (c.kind === 'rest' || c.kind === 'camp'));
+    const rest = cands.find(c => !c.barred && this.mends(c));
     if (rest) { return [promote.gild(rest)]; }
     const way = cands.find(c => !c.barred && !!c.exit && c.kind === 'way');
     return way ? [promote.wayOut(way)] : [];
