@@ -1,6 +1,6 @@
 import type * as ohm from 'ohm-js';
 import { WorldReceipts } from './world-receipts';
-import { ModuleParser } from './module-parser';
+import { ModuleParser } from './module-parser'; import { ModuleGrammar } from './module-grammar';
 import { InformationParser } from './information-parser';
 import { PersonFields } from './person-fields';
 import { WorldConstructs, type ThingSpec } from './world-constructs';
@@ -34,10 +34,10 @@ export class PersonParser {
   // And what it says when asked again, where it says otherwise (Says "…" again "…": R60).
   static topic(once: Node, graves: Node[], answering: Node, again: Node): { once?: true; only?: true; grave?: string;
     answers?: string; again?: string } {
-    const otherwise = again.children.map(a => ModuleParser.ast(a.children[1]!) as string)[0];
-    const grave = graves.flatMap(o => o.children).map(g => (ModuleParser.ast(g) as Field).value as string)[0];
-    const answers = answering.children.map(a => ModuleParser.ast(a) as string)[0];
-    const put = once.children.map(o => ModuleParser.ast(o) as 'once' | 'only')[0];
+    const otherwise = again.children.map(a => ModuleGrammar.ast(a.children[1]!) as string)[0];
+    const grave = graves.flatMap(o => o.children).map(g => (ModuleGrammar.ast(g) as Field).value as string)[0];
+    const answers = answering.children.map(a => ModuleGrammar.ast(a) as string)[0];
+    const put = once.children.map(o => ModuleGrammar.ast(o) as 'once' | 'only')[0];
     return { ...put ? { once: true } : {}, ...put === 'only' ? { only: true } : {}, ...grave ? { grave } : {},
       ...answers ? { answers } : {}, ...otherwise === undefined ? {} : { again: otherwise } };
   }
@@ -49,8 +49,8 @@ export class PersonParser {
   };
   // Person = "Person" ident string PersonWhere "{" PersonPart* "}"
   static person(id: Node, name: Node, where: Node, parts: Node): Field {
-    return PersonParser.made(id.sourceString, ModuleParser.ast(name) as string, ModuleParser.ast(where) as
-      string | undefined, parts.children.map(n => ModuleParser.ast(n) as Field));
+    return PersonParser.made(id.sourceString, ModuleGrammar.ast(name) as string, ModuleGrammar.ast(where) as
+      string | undefined, parts.children.map(n => ModuleGrammar.ast(n) as Field));
   }
   // A Person of its parts, each the parser's own field (PersonFields: a scene's cast hands them over so, OR-8413).
   static made(id: string, name: string, place: string | undefined, parts: Field[]): Field {
@@ -108,7 +108,7 @@ export class PersonParser {
   // Where and when they come into the story (`Arrives at phoenix_house when hour(clock) >= 17.`): until then nowhere,
   // and warning no one (the Phoenix's wardens, sat in their house from the first minute: Quittance's 29, QTC-29).
   static PersonArrival(_a: Node, at: Node, when: Node, _dot: Node): Field {
-    return PersonFields.arrival(ModuleParser.ast(at) as string, ModuleParser.ast(when) as Predicate);
+    return PersonFields.arrival(ModuleGrammar.ast(at) as string, ModuleGrammar.ast(when) as Predicate);
   }
   static PersonTemperament(_t: Node, id: Node, _dot: Node): Field { return PersonFields.temperament(id.sourceString); }
   // How they carry themselves (proud, grim, cheerful…), and the words they are spoken of in (he, she, they, it).
@@ -117,19 +117,19 @@ export class PersonParser {
   static PersonCry(word: Node, passage: Node, when: Node, _dot: Node): Field {
     const { text, lines } = InformationParser.told(passage);
     return PersonFields.words(word.sourceString, text,
-      when.children[0] ? ModuleParser.ast(when.children[0]) as Predicate : undefined, lines);
+      when.children[0] ? ModuleGrammar.ast(when.children[0]) as Predicate : undefined, lines);
   }
   static PersonWords(word: Node, text: Node, when: Node, _dot: Node): Field {
-    return PersonFields.words(word.sourceString, ModuleParser.ast(text) as string,
-      when.children[0] ? ModuleParser.ast(when.children[0]) as Predicate : undefined);
+    return PersonFields.words(word.sourceString, ModuleGrammar.ast(text) as string,
+      when.children[0] ? ModuleGrammar.ast(when.children[0]) as Predicate : undefined);
   }
   // What someone says to a company that comes back (What Tessary Owes' W18); of several, each with its when, the first
   // that holds (R57: "Raistrick has opened the book, now that you have found the ash").
   static PersonAgain(words: Node, when: Node, _dot: Node): Field {
-    return PersonFields.words('GreetsAgain', ModuleParser.ast(words) as string,
-      when.children[0] ? ModuleParser.ast(when.children[0]) as Predicate : undefined);
+    return PersonFields.words('GreetsAgain', ModuleGrammar.ast(words) as string,
+      when.children[0] ? ModuleGrammar.ast(when.children[0]) as Predicate : undefined);
   }
-  static GreetsAgain(_greets: Node, _again: Node, text: Node): string { return ModuleParser.ast(text) as string; }
+  static GreetsAgain(_greets: Node, _again: Node, text: Node): string { return ModuleGrammar.ast(text) as string; }
   // What a rule says, and what it says each time after the first the company hears it, where that is shorter: a
   // nightly show told in full every night unless the author kept a fact of having seen it, and two rules (Wapshott's
   // Circus friction 26, WPC-26).
@@ -137,25 +137,25 @@ export class PersonParser {
   // Quittance's wk 2, QTC-A35, whose parrot took twenty rules and six measures).
   static RuleSays(_says: Node, text: Node, again: Node): { say: string; by?: string; again?: string; then?: string[] } {
     const after = again.children[0];
-    const then = after?.children[2]?.children.map(t => ModuleParser.ast(t.children[1]!) as string);
-    const line = ModuleParser.ast(text) as import('./module').EventLine;
+    const then = after?.children[2]?.children.map(t => ModuleGrammar.ast(t.children[1]!) as string);
+    const line = ModuleGrammar.ast(text) as import('./module').EventLine;
     return { say: line.text, ...line.by ? { by: line.by } : {},
-      ...after ? { again: ModuleParser.ast(after.children[1]!) as string } : {}, ...then?.length ? { then } : {} };
+      ...after ? { again: ModuleGrammar.ast(after.children[1]!) as string } : {}, ...then?.length ? { then } : {} };
   }
   // What someone with the company says on coming somewhere that matters to them, once (A Winter in Carth's friction
   // 21: Hern came into the fold his whole story points at, and the page said only that he was there).
   static PersonRemarks(_r: Node, place: Node, text: Node, _dot: Node): Field {
-    return { field: 'words', value: { kind: 'Remarks', place: place.sourceString, text: ModuleParser.ast(text) as string } };
+    return { field: 'words', value: { kind: 'Remarks', place: place.sourceString, text: ModuleGrammar.ast(text) as string } };
   }
   // Where someone goes on leaving the company, said with their parting (the Grand Tour's Ha'penny, "gone into the
   // green", was still among those here: its friction X07).
   static PersonLeavesTo(_l: Node, words: Node, when: Node, _dot: Node): Field {
-    const holds = when.children[0] ? { when: ModuleParser.ast(when.children[0]) as Predicate } : {};
-    return { field: 'words', value: { kind: 'Leaves', ...ModuleParser.ast(words) as { text: string; place: string },
+    const holds = when.children[0] ? { when: ModuleGrammar.ast(when.children[0]) as Predicate } : {};
+    return { field: 'words', value: { kind: 'Leaves', ...ModuleGrammar.ast(words) as { text: string; place: string },
       ...holds } };
   }
   static LeavesTo(text: Node, _to: Node, place: Node) {
-    return { text: ModuleParser.ast(text) as string, place: place.sourceString };
+    return { text: ModuleGrammar.ast(text) as string, place: place.sourceString };
   }
   static PersonHaunt(word: Node, id: Node, _dot: Node): Field {
     return PersonFields.haunt(word.sourceString, id.sourceString);
@@ -222,8 +222,8 @@ export class PersonParser {
   // Who someone is, said after their name; or who they are while something holds (Role "a goose, let out" when
   // freed(goose)), said instead while it does: What Tessary Owes' W20, a goose still "in a crate" once let out.
   static PersonRole(_r: Node, text: Node, when: Node, _dot: Node): Field {
-    return PersonFields.role(ModuleParser.ast(text) as string,
-      when.children.length ? ModuleParser.ast(when.children[0]!) as Predicate : undefined);
+    return PersonFields.role(ModuleGrammar.ast(text) as string,
+      when.children.length ? ModuleGrammar.ast(when.children[0]!) as Predicate : undefined);
   }
   // What someone is called while something holds, in place of their name and role: "a woman in a grey shawl" until
   // she has said who she is, "the masked lady" while the mask is on (the Liberty of the Ice's friction 12; A Winter in
@@ -232,10 +232,10 @@ export class PersonParser {
   // comma in it is joined to what follows by a space that does not break, which reads the same (the Book of Faces'
   // BOF-02: "a woman in a grey half-mask, plaster to the elbows" had been two people).
   static PersonKnown(_k: Node, text: Node, when: Node, _dot: Node): Field {
-    const role = (ModuleParser.ast(text) as string).replaceAll(', ', ',\u00a0');
-    return { field: 'roles', value: { role, when: ModuleParser.ast(when) as Predicate, whole: true } };
+    const role = (ModuleGrammar.ast(text) as string).replaceAll(', ', ',\u00a0');
+    return { field: 'roles', value: { role, when: ModuleGrammar.ast(when) as Predicate, whole: true } };
   }
-  static RoleWhen(_w: Node, p: Node) { return ModuleParser.ast(p); }
+  static RoleWhen(_w: Node, p: Node) { return ModuleGrammar.ast(p); }
   static PersonRace(_r: Node, id: Node, _dot: Node): Field { return PersonFields.race(id.sourceString); }
   static PersonClass(_c: Node, id: Node, _dot: Node): Field { return PersonFields.calling(id.sourceString); }
   static PersonLevel(_l: Node, n: Node, _dot: Node): Field { return PersonFields.level(Number(n.sourceString)); }
@@ -245,7 +245,7 @@ export class PersonParser {
   }
   // Whom they are seen by: only a viewer for whom the condition holds (viewer is whoever is looking).
   static PersonSeen(_s: Node, _w: Node, predicate: Node, _dot: Node): Field {
-    return { field: 'seen', value: PersonParser.viewer(ModuleParser.ast(predicate) as Predicate) };
+    return { field: 'seen', value: PersonParser.viewer(ModuleGrammar.ast(predicate) as Predicate) };
   }
   private static viewer(p: Predicate): Predicate {
     switch (p.kind) {
@@ -271,7 +271,7 @@ export class PersonParser {
   static PersonCount(_n: Node, n: Node, _dot: Node): Field { return PersonFields.count(Number(n.sourceString)); }
   // What each member of a numbered group is called, in order: "the sow", "her cub".
   static PersonCalled(_c: Node, list: Node, _dot: Node): Field {
-    return { field: 'names', value: list.asIteration().children.map(c => ModuleParser.ast(c) as string) };
+    return { field: 'names', value: list.asIteration().children.map(c => ModuleGrammar.ast(c) as string) };
   }
   static PersonTrait(_t: Node, id: Node, _dot: Node): Field { return { field: 'traits', value: id.sourceString }; }
   // A kind of thing the person will take when it is given to them (a lost register, a dead ewe).
@@ -301,7 +301,7 @@ export class PersonParser {
   static PersonBackground(_p: Node, id: Node, _dot: Node): Field { return { field: 'backgroundId', value: id.sourceString }; }
   // OffersPart = "Offers" ident string "for" integer "coin" "."
   static offers(kind: Node, text: Node, fee: Node): Field {
-    return { field: 'offers', value: { kind: kind.sourceString, text: ModuleParser.ast(text), fee: Number(fee.sourceString) } };
+    return { field: 'offers', value: { kind: kind.sourceString, text: ModuleGrammar.ast(text), fee: Number(fee.sourceString) } };
   }
   // SellsPart = "Sells" ident "for" integer "coin" "from" integer "."
   static sells(what: Node, fee: Node, stock: Node): Field {
@@ -312,10 +312,10 @@ export class PersonParser {
   // own declaration, and the lovers' schedules became teleporting rules).
   static using(ids: Node, plan: Node): { using: string[]; planning?: number } {
     const steps = plan.children[0]?.children[1]?.sourceString;
-    return { using: ids.asIteration().children.map(ModuleParser.text), ...steps ? { planning: Number(steps) } : {} };
+    return { using: ids.asIteration().children.map(ModuleGrammar.text), ...steps ? { planning: Number(steps) } : {} };
   }
   static PersonUses(_u: Node, ids: Node, _dot: Node): Field {
-    return { field: 'actions', value: ids.asIteration().children.map(ModuleParser.text) };
+    return { field: 'actions', value: ids.asIteration().children.map(ModuleGrammar.text) };
   }
   // A person enters a module as a group where they stand, named for their role, with their states told near them.
   static declare(context: VocabularyContext, module: Module, value: unknown) {

@@ -1,5 +1,5 @@
 {
- "version": "0.6.1",
+ "version": "0.7.0",
  "world": {
   "Arithmetic": "interface { kind, left, op, right }",
   "Asked": "interface { every?, ids, names, of? }",
@@ -173,7 +173,7 @@
   "Milestones": "class { static achieved, static actions, static lower, static parse, static talk, static talked, static when, static worth }",
   "ModuleCompiler": "class { instantiate, static aspects, static unique, validate }",
   "ModuleLine": "class { static added, static descends, static from, static joined, static nearest }",
-  "ModuleParser": "class { static Action, static Anchor, static Block, static BuysPart, static ChangeNeeds, static ChangePart, static Company, static EffectQuoted, static EffectWritten, static Entity, static Event, static EventEffects, static EventPlain, static Exit, static ExitDoor, static ExitKnowledge, static Failure, static FoundBy, static GuardsPart, static HazardDecl, static Heard, static Hidden, static HurtsPart, static Information, static InformationSource, static ItemDecl, static Measure, static Module, static Needs, static NeedsTo, static Objective, static Observation, static OffersPart, static OneWay, static Opening, static Parts, static Passage, static Perceived, static Person, static Place, static PlaceAlias, static PlaceDepth, static PlaceGrid, static PlaceParent, static Pursuit, static PursuitUsing, static Query, static Relation, static Second, static Seen, static SellsPart, static Site, static StatePart, static Success, static Taking, static Thing, static ThingKind, static Third, static Topic, static TopicEffects, static TriesPart, static Verb, static WorldRule, static ast, static chunked, static chunkedWithin, static consequences, static grammar, static list, static located, static locatedByStart, static parse, static parseWithin, static predicate, static reread, static semantics, static text, static valuesWithin, static whole, static wholeWithin }",
+  "ModuleParser": "class { static chunked, static chunkedWithin, static grammar, static parse, static parseWithin, static predicate, static reread, static semantics, static valuesWithin, static whole, static wholeWithin }",
   "ModuleSource": "class { static all, static asText, static asserted, static change, static condition, static description, static discovery, static door, static entity, static field, static filled, static follows, static initially, static is, static item, static kyr, static milestone, static mode, static observe, static observed, static ownKind, static parted, static passage, static person, static place, static read, static set, static sharing, static sources, static templated, static text, static thing, static topic, static twin, static value, static whole, static width, static written }",
   "ModuleWriter": "class { static call, static calls, static change, static conditionCalls, static number, static passage, static person, static predicate, static query, static value, static view, static write }",
   "MovementMode": "type 'walk' | 'enter' | 'leave' | 'ascend' | 'descend' | 'travel' | 'cross_plane'",

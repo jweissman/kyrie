@@ -66,7 +66,7 @@ export class SceneThings {
     }
   }
   // `Item old_bar "an old miner's pinch-bar" is crowbar nowhere.`: the parser's own field for its line
-  // (ModuleParser.ItemDecl), its kind the catalog's, refused as the module is made where the catalog has no such kind.
+  // (ModuleGrammar.ItemDecl), its kind the catalog's, refused as the module is made where the catalog has no such kind.
   private static item(t: Entry, file: SceneFile): string {
     if (t.parts.length) { throw new Error(`${file.file}:${t.line}: ${t.name}: an item's states are not read yet`); }
     const value = { id: t.id, kind: t.kind!, ...t.at ? { place: t.at } : {}, name: t.name };

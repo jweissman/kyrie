@@ -39,7 +39,7 @@ export class SceneRisks {
     if (!at.declared.has(id)) { at.declared.set(id, this.hazard(id, name, effect)); }
     return { member: this.member, role: m[1]!.trim(), hazard: id };
   }
-  // The hazard, the parser's own field for its line (ModuleParser.HazardDecl); its Kyr its twin's words.
+  // The hazard, the parser's own field for its line (ModuleGrammar.HazardDecl); its Kyr its twin's words.
   private static hazard(id: string, name: string, effect: string): string {
     return ModuleSource.field({ field: 'hazard', value: { id, type: 'hazard', name, effect } },
       `Hazard ${id} ${JSON.stringify(name)} means { ${effect} }`, { generator: 'scene', construct: 'Hazard' });

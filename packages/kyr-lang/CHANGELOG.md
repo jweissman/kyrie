@@ -3,6 +3,7 @@
 One line for each version of the package's public surface (exports.json, held by test/public-exports), newest first. A
 minor version took something away or changed it; a patch only added.
 
+- 0.7.0: ModuleParser is how Kyr is read and no more (`parse`, `parseWithin`, `whole`, `chunked`, `predicate` and the like, its `grammar` and `semantics`): the sixty-odd members that are one grammar rule's action each (`Anchor`, `BuysPart`, `ThingKind`), and `ast`, `list`, `text`, `consequences` and `located` beside them, are the package's own ModuleGrammar's, which is not exported.
 - 0.6.1: a staging's role may be bound to a variable of its `when`, and is whoever or whatever that condition finds as the story comes into the world (`guest bound to ?who`; `StagingSpec.found`), refused where the condition does not find it or finds it as another type.
 - 0.6.0: an act may make a place, a way or a thing, in the declarations a module makes them by (`Make { Place shelter "a lean-to" is room within site. … }` in On success, On failure or On discuss; `Making`, `Change.makes`, read by `Makings` and brought in by `WorldMade` as the change is applied); people are not made in play yet.
 - 0.5.2: what is said to someone (`with X`, `Speaker X`, a Speaker the act binds) is offered only while they are awake, and an act or a topic said to someone its own condition has asleep is refused ("… is said to X asleep, who cannot hear it"): what is done to a sleeper is `before X`. Every export is as it was.

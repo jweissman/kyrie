@@ -1,7 +1,7 @@
 import type * as ohm from 'ohm-js';
 import type { Call, Change, Module, Predicate } from './module';
 import { Transitions, type Offer, type Transition } from './transition';
-import type { ModuleParser } from './module-parser';
+import type { ModuleGrammar } from './module-grammar';
 import { TemplatedPredicates } from './templated-predicates';
 import { PersonParser } from './person-parser';
 import { Guards } from './guards';
@@ -43,10 +43,10 @@ export interface RiddleSpec {
 //     Wrong teaches rite_look.
 //     Solved { Assert knows(actor, door). } }
 export class Riddles {
-  private static M: typeof ModuleParser;
+  private static M: typeof ModuleGrammar;
   private static ast(node: Node): unknown { return Riddles.M.ast(node); }
   private static opt(node: Node): unknown { return node.children.length ? Riddles.ast(node.children[0]!) : undefined; }
-  static actions(M: typeof ModuleParser): ohm.ActionDict<unknown> {
+  static actions(M: typeof ModuleGrammar): ohm.ActionDict<unknown> {
     Riddles.M = M;
     const r = Riddles;
     return { Riddle: r.Riddle, RiddleHead: r.RiddleHead, RiddleWho: r.second, RiddleWhen: r.RiddleWhen,
@@ -133,7 +133,7 @@ export class Riddles {
       { field: 'action', value: Transitions.operator(transition, offer) }])];
   }
   // Its acts as transitions, each with its offer: the question put, its answers, the recall and the again.
-  static acts(r: RiddleSpec, module: string, M: typeof ModuleParser = Riddles.M): Act[] {
+  static acts(r: RiddleSpec, module: string, M: typeof ModuleGrammar = Riddles.M): Act[] {
     const { call, and, assert } = Riddles;
     const put = call(`${r.id}_put`, 'actor'), doubted = call(`${r.id}_doubted`, 'actor');
     const open: Predicate = { kind: 'not', value: r.until };

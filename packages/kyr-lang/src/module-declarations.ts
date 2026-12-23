@@ -105,13 +105,15 @@ export class ModuleDeclarations {
     });
   }
   // The high-level declarations, each lowered by its own construct into what it stands for (an ending's rule, a
-  // route's pursuits), its record kept beside them.
-  private static readonly lowered: Record<string, (module: Module, value: never) => void> = {
+  // route's pursuits), its record kept beside them. Built on first use, not as this loads: some of the constructs
+  // import this file by way of the grammar's, and could be half-made then (OR-542, OR-10451).
+  private static made?: Record<string, (module: Module, value: never) => void>;
+  private static get lowered() { return ModuleDeclarations.made ??= {
     ending: Endings.lower.bind(Endings), chapter: Chapters.lower.bind(Chapters),
     promise: Promises.lower.bind(Promises), occasion: Occasions.lower.bind(Occasions),
     situation: Situations.lower.bind(Situations), stage: Stagings.lower.bind(Stagings),
     route: Routes.lower.bind(Routes), milestone: Milestones.lower.bind(Milestones),
-    spec: AdventureSpecs.lower.bind(AdventureSpecs), opening: AdventureSpecs.open.bind(AdventureSpecs) };
+    spec: AdventureSpecs.lower.bind(AdventureSpecs), opening: AdventureSpecs.open.bind(AdventureSpecs) }; }
   // One declaration, joined to the module it is in.
   static declare(context: VocabularyContext, module: Module, { field, value }: Field,
     into: { information: DiscoveryDefinition[]; singleton: Set<string> }) {

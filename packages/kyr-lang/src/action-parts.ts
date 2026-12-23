@@ -1,5 +1,5 @@
 import type * as ohm from 'ohm-js';
-import { ModuleParser } from './module-parser';
+import { ModuleGrammar } from './module-grammar';
 import { ObservationText } from './observation-text';
 import { Senses } from './senses';
 import type { Operator, Predicate } from './module';
@@ -21,7 +21,7 @@ export class ActionParts {
   // reckoned by the engine from the clock as the hours until dark are (Wapshott's Circus friction 10, WPC-10: a
   // measure of its own, set by a rule every watch, for an action that waited until the show).
   static until(_time: Node, _until: Node, at: Node, _dot: Node): Field {
-    return { field: 'until', value: ModuleParser.ast(at) };
+    return { field: 'until', value: ModuleGrammar.ast(at) };
   }
   // TimeUntil = TimeDay? "hour" integer, where TimeDay = "day" integer.
   static at(day: Node, _hour: Node, hour: Node): NonNullable<Operator['until']> {
@@ -38,13 +38,13 @@ export class ActionParts {
   }
   // "Called "Put {cargo} on {box}" when surface(box).": its label while that holds (OR-8203), one of several.
   static called(_c: Node, text: Node, when: Node, _dot: Node): Field {
-    return { field: 'called', value: { text: ModuleParser.ast(text) as string,
-      when: ModuleParser.ast(when.children[1]!) as Predicate } };
+    return { field: 'called', value: { text: ModuleGrammar.ast(text) as string,
+      when: ModuleGrammar.ast(when.children[1]!) as Predicate } };
   }
   private static words(field: 'report' | 'otherwise', text: Node, when: Node): Field {
-    const said = ModuleParser.ast(text) as string;
+    const said = ModuleGrammar.ast(text) as string;
     if (!when.children.length) { return { field, value: said }; }
-    return { field: 'told', value: { text: said, when: ModuleParser.ast(when.children[0]!.children[1]!) as Predicate,
+    return { field: 'told', value: { text: said, when: ModuleGrammar.ast(when.children[0]!.children[1]!) as Predicate,
       ...field === 'otherwise' ? { failed: true } : {} } };
   }
   // What an action tells as it comes off or does not: the first of its words for the moment that holds as it is

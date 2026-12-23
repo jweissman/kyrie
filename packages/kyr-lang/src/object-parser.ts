@@ -1,5 +1,5 @@
 import type * as ohm from 'ohm-js';
-import { ModuleParser } from './module-parser';
+import { ModuleGrammar } from './module-grammar';
 import type { ThingSpec } from './world-constructs';
 import type { Predicate } from './module';
 
@@ -11,18 +11,18 @@ export class ObjectParser {
   // ItemDecl = "Item" ident string? "is" ident ItemPlace Concealed? ItemOwner? ItemEnd
   static item(id: Node, name: Node, kind: Node, where: Record<'place' | 'concealed' | 'owner' | 'end', Node>): Field {
     const { place, concealed, owner, end } = where;
-    const site = ModuleParser.ast(place) as { anchor: string; id: string } | undefined;
-    const parts = end.sourceString === '.' ? undefined : ModuleParser.ast(end) as Pick<ThingSpec, 'states' | 'changes'>;
+    const site = ModuleGrammar.ast(place) as { anchor: string; id: string } | undefined;
+    const parts = end.sourceString === '.' ? undefined : ModuleGrammar.ast(end) as Pick<ThingSpec, 'states' | 'changes'>;
     return { field: 'item', value: { id: id.sourceString, kind: kind.sourceString, ...site ? { place: site.id } : {},
       ...parts, ...(site?.anchor === 'inside' ? { inside: true } : {}),
-      ...(concealed.children.length ? { hidden: ModuleParser.ast(concealed.children[0]!) } : {}),
-      ...(owner.children.length ? { owner: ModuleParser.ast(owner.children[0]!) } : {}),
-      ...(name.children.length ? { name: ModuleParser.ast(name.children[0]!) } : {}) } };
+      ...(concealed.children.length ? { hidden: ModuleGrammar.ast(concealed.children[0]!) } : {}),
+      ...(owner.children.length ? { owner: ModuleGrammar.ast(owner.children[0]!) } : {}),
+      ...(name.children.length ? { name: ModuleGrammar.ast(name.children[0]!) } : {}) } };
   }
   // An item's own states and changes, as a thing's (QTC-A23: a lantern whose little door opens, carried).
   static ItemParts(_open: Node, parts: Node, _close: Node): Pick<ThingSpec, 'states' | 'changes'> {
     const spec = { id: '', name: '', type: 'item', states: [], changes: [] } as ThingSpec;
-    for (const part of parts.children) { ObjectParser.thingPart(spec, ModuleParser.ast(part) as Field); }
+    for (const part of parts.children) { ObjectParser.thingPart(spec, ModuleGrammar.ast(part) as Field); }
     return { states: spec.states, changes: spec.changes };
   }
   static At(_at: Node, id: Node) { return { anchor: 'at', id: id.sourceString }; }
@@ -35,14 +35,14 @@ export class ObjectParser {
     return { ...before ? { present: who } : { payee: who }, gold: this.word(price) };
   }
   // A part of a view from up high (ObservationView).
-  static View(_view: Node, part: Node) { return ModuleParser.ast(part); }
-  static view(view: Node) { return view.children.length ? { view: ModuleParser.ast(view.children[0]!) } : {}; }
+  static View(_view: Node, part: Node) { return ModuleGrammar.ast(part); }
+  static view(view: Node) { return view.children.length ? { view: ModuleGrammar.ast(view.children[0]!) } : {}; }
   static ViewSight(_part: Node, bearing: Node, reach: Node, seen: Node) {
-    return { part: 'sight', bearing: bearing.sourceString, reach: reach.sourceString, seen: ModuleParser.ast(seen) };
+    return { part: 'sight', bearing: bearing.sourceString, reach: reach.sourceString, seen: ModuleGrammar.ast(seen) };
   }
-  static ViewKnown(_part: Node, name: Node) { return { part: 'known', name: ModuleParser.ast(name) }; }
-  static ViewWay(_part: Node, way: Node) { return { part: 'way', way: ModuleParser.ast(way) }; }
-  static ViewBeyond(_part: Node, beyond: Node) { return { part: 'beyond', beyond: ModuleParser.ast(beyond) }; }
+  static ViewKnown(_part: Node, name: Node) { return { part: 'known', name: ModuleGrammar.ast(name) }; }
+  static ViewWay(_part: Node, way: Node) { return { part: 'way', way: ModuleGrammar.ast(way) }; }
+  static ViewBeyond(_part: Node, beyond: Node) { return { part: 'beyond', beyond: ModuleGrammar.ast(beyond) }; }
   static In(_in: Node, id: Node) { return { anchor: 'inside', id: id.sourceString }; }
   // Nowhere: lying in no place, nor inside anything, until something puts it somewhere (a rule, an act, a gift), as a
   // person nowhere is (M19-95: seven adventures had each declared a place of their own called nowhere or offstage).
@@ -50,11 +50,11 @@ export class ObjectParser {
   static Concealed(_hidden: Node, _until: Node, fact: Node) { return fact.sourceString; }
   static thing(id: Node, name: Node, where: { site: Node; kind: Node; concealed: Node }, parts: Node): Field {
     const { site, kind, concealed } = where;
-    const spec: ThingSpec = { id: id.sourceString, name: ModuleParser.ast(name) as string,
-      type: kind.children.length ? ModuleParser.ast(kind.children[0]!) as string : 'thing',
-      site: ModuleParser.ast(site) as ThingSpec['site'], states: [], changes: [],
-      ...(concealed.children.length ? { hidden: ModuleParser.ast(concealed.children[0]!) as string } : {}) };
-    for (const part of parts.children) { ObjectParser.thingPart(spec, ModuleParser.ast(part) as Field); }
+    const spec: ThingSpec = { id: id.sourceString, name: ModuleGrammar.ast(name) as string,
+      type: kind.children.length ? ModuleGrammar.ast(kind.children[0]!) as string : 'thing',
+      site: ModuleGrammar.ast(site) as ThingSpec['site'], states: [], changes: [],
+      ...(concealed.children.length ? { hidden: ModuleGrammar.ast(concealed.children[0]!) as string } : {}) };
+    for (const part of parts.children) { ObjectParser.thingPart(spec, ModuleGrammar.ast(part) as Field); }
     return { field: 'thing', value: spec };
   }
   // One part of a thing (or of a person, who has states and changes too), joined to it.
@@ -75,17 +75,17 @@ export class ObjectParser {
   // ChangeWhen = "when" Predicate string?: made only while that holds, and what is said of it while it does not.
   static withheld(when: Node): { when: Predicate; why?: string } {
     const [, condition, why] = when.children as [Node, Node, Node];
-    return { when: ModuleParser.ast(condition) as Predicate,
-      ...why.children.length ? { why: ModuleParser.ast(why.children[0]!) as string } : {} };
+    return { when: ModuleGrammar.ast(condition) as Predicate,
+      ...why.children.length ? { why: ModuleGrammar.ast(why.children[0]!) as string } : {} };
   }
   static HoldsPart(_holds: Node, _dot: Node): Field { return { field: 'holds', value: true }; }
   static MarvelPart(_marvel: Node, _dot: Node): Field { return { field: 'marvel', value: true }; }
   // WonderPart = "Wonder" WonderKind string ".": whence, how rare and what for (WonderKind), and what meeting it tells.
   static WonderPart(_wonder: Node, kind: Node, text: Node, _dot: Node): Field {
-    return { field: 'wonder', value: { ...ModuleParser.ast(kind) as object, text: ModuleParser.ast(text) as string } };
+    return { field: 'wonder', value: { ...ModuleGrammar.ast(kind) as object, text: ModuleGrammar.ast(text) as string } };
   }
   static WonderKind(from: Node, rarity: Node, why: Node) {
-    return { from: from.sourceString, rarity: rarity.sourceString, for: ModuleParser.ast(why) as string[] };
+    return { from: from.sourceString, rarity: rarity.sourceString, for: ModuleGrammar.ast(why) as string[] };
   }
   static WonderFor(_for: Node, first: Node, _commas: Node, rest: Node): string[] {
     return [first.sourceString, ...rest.children.map(c => c.sourceString)];
@@ -93,16 +93,16 @@ export class ObjectParser {
   // FoundBy = "Found" "by" "searching" ident FoundWith? string? "."
   static found(place: Node, skill: Node, text: Node): Field {
     return { field: 'found', value: { place: place.sourceString,
-      ...(skill.children.length ? { with: ModuleParser.ast(skill.children[0]!) as string } : {}),
-      ...(text.children.length ? { text: ModuleParser.ast(text.children[0]!) as string } : {}) } };
+      ...(skill.children.length ? { with: ModuleGrammar.ast(skill.children[0]!) as string } : {}),
+      ...(text.children.length ? { text: ModuleGrammar.ast(text.children[0]!) as string } : {}) } };
   }
   static FoundWith(_with: Node, skill: Node) { return skill.sourceString; }
   // A thing on a way, or a line beside it, and the end of the way it is told from, if only one (GTR-08, TTN-18).
   static SiteOn(_on: Node, id: Node, end: Node) {
-    return { anchor: 'on', id: id.sourceString, ...end.children.length ? { from: ModuleParser.ast(end.children[0]!) } : {} };
+    return { anchor: 'on', id: id.sourceString, ...end.children.length ? { from: ModuleGrammar.ast(end.children[0]!) } : {} };
   }
   static Beside(_beside: Node, id: Node, end: Node) {
-    return { kind: 'beside', id: id.sourceString, ...end.children.length ? { from: ModuleParser.ast(end.children[0]!) } : {} };
+    return { kind: 'beside', id: id.sourceString, ...end.children.length ? { from: ModuleGrammar.ast(end.children[0]!) } : {} };
   }
   static WayEnd(_from: Node, id: Node) { return id.sourceString; }
 }

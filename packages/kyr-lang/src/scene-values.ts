@@ -79,7 +79,7 @@ export class SceneValues {
       + ` when ${this.words(o.when)} ${JSON.stringify(o.text)}${o.teaches ? ` teaches ${o.teaches}` : ''}.`;
     // A slot the world fills before it is compiled (`{held_lying}`) is no condition yet: its line stays its Kyr.
     if (/\{\w+\}/.test(this.words(o.when))) { return kyr; }
-    // In the parser's order (ModuleParser.Observation): where, when, what is told, of whom, how.
+    // In the parser's order (ModuleGrammar.Observation): where, when, what is told, of whom, how.
     const value = { id: o.id, place: o.place, ...o.near ? { anchor: 'near' } : {}, when: this.condition(o.when),
       text: o.text, ...o.near ? { about: o.place } : {}, ...o.aspect ? { aspect: o.aspect } : {},
       ...o.sense ? { sense: o.sense } : {},
@@ -125,14 +125,14 @@ export class SceneValues {
       requires: { kind: 'and', left: TemplatedPredicates.topic(t.with, false, ModuleParser.predicate),
         right: this.condition(t.when) },
       // What is learnt by asking is told by whom it was asked of (PersonParser.told), its guards read, as the parser
-      // lowers a Topic's discussing (ModuleParser.Topic).
+      // lowers a Topic's discussing (ModuleGrammar.Topic).
       success: PersonParser.told(Guards.read(`Topic ${t.id}`, t.success, new Set(['actor', 'site'])), t.with),
       failure: [], cost: 1, time: 0 } as unknown as Operator & { once: true };
     return DeclaredLines.padded(ModuleSource.value({ ...t.once ? { field: { field: 'action' as const, value } }
       : { action: value }, kyr, provenance: this.of('Topic') }), kyr);
   }
   // A choice of a page's (SceneOptions' act): the parser's own Action, its parts assigned in the order its Kyr writes
-  // them, as ModuleParser.Action assigns them (OR-8394); its Kyr, written here from the same, is its twin's words. Its
+  // them, as ModuleGrammar.Action assigns them (OR-8394); its Kyr, written here from the same, is its twin's words. Its
   // Kyr alone where any of it is not values: a part the dialect's phrases give (parts), a time in hours, or what it
   // does (values: none).
   static action(a: { id: string; label: string; once: boolean; requires: When; parts: string[]; success: string[];
