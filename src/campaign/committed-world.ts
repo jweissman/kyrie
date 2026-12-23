@@ -17,8 +17,8 @@ export class CommittedWorld {
   // fact (OR-9821); or, of an instance that is only a list of facts, those.
   begin(instance: CampaignInstance): WorldState {
     if (!(instance instanceof InstalledInstance)) { return instance.world; }
-    const world = instance.live.view as WorldState;
-    this.share({ world }, instance.live);
+    const begun = instance.live.begun(), world = begun.view as WorldState;
+    this.share({ world }, begun);
     return world;
   }
   get module(): Module { return this.declared!; }

@@ -41,7 +41,7 @@
   "SlotReads": "type Map<Map<string, unknown>, [ Map<string, unknown>, KeptRuns ]>",
   "Stamps": "class { agree, displaced, fork, of, stamp, static few, static key, static mark, static of, static second, write, written }",
   "Value": "type NumberValue | Call | Arithmetic | Count",
-  "World": "class { admits, agrees, apply, changes, changesSince, declares, delta, describe, differing, due, held, holds, introduce, introduced, key, measured, measures, measuresOf, module, number, of, one, placed, related, relatedTo, relates, relationNames, sameAs, sameLine, snapshot, solve, stamp, stamped, stamping, static format, static hash, static key, static literal, static named, static variables, test, view, withModule }",
+  "World": "class { admits, agrees, apply, begun, changes, changesSince, declares, delta, describe, differing, due, held, holds, introduce, introduced, key, measured, measures, measuresOf, module, number, of, one, placed, related, relatedTo, relates, relationNames, sameAs, sameLine, snapshot, solve, stamp, stamped, stamping, static format, static hash, static key, static literal, static named, static variables, test, view, withModule }",
   "WorldChange": "class { static delta, static of, static read }",
   "WorldDefinition": "interface { entities, kinds?, measures, queries, relations, seen? }",
   "WorldDelta": "interface { changes, entities, installed?, introduced?, measures, relations }",

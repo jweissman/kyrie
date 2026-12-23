@@ -1558,8 +1558,8 @@ Feature: Adventures and their endings
     Spec: test/consequence-census.test.ts
     In: the heads of a world's adventures
     Test: give a decision nothing to go through: no rule or act, no road to take, and the page as it was
-    Status: closed (28 December, decide-1228). On s0 a decision takes 221 ms with the 59 heads against 202 without, from
-      316 against 196; a turn in play 74 against 72, from 111 (scripts/performance/heads-start, medians of four). A
+    Status: closed (28 December, decide-1228). On s0 a decision takes 222 ms with the 59 heads against 226 without, from
+      316 against 196; a turn in play 71 against 69, from 111 (scripts/performance/heads-start, medians of four). A
       head brings no rule and no road to take, and a wait, a town's plan and the ways into a place read what is near.
       The heads are still not drawn, for the heap (OR-9541), adventure-heads.md
     When: M22-beta, Instruments
