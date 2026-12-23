@@ -92,7 +92,10 @@ export class AtlasSurfaces {
     }
     const inside = act?.inside?.filter(i => i.aspects.includes(aspect)) ?? [];
     if (inside.length) { return inside.map(i => ({ ...at, command: act!.command ?? i.command, leaf: i.command })); }
-    const command = this.commands.get(w.id) ?? (/^travel:|\(/.test(w.id) || w.id.includes('__') ? w.id : undefined);
+    // A way's id is a row's, and no command: one the page gives no command for (a door shut, the dark past it) cannot
+    // be gone by now, and what is marked by it alone is unpressed (OR-10747).
+    const named = /^travel:|\(/.test(w.id) || (w.id.includes('__') && !w.id.startsWith('exit:'));
+    const command = this.commands.get(w.id) ?? (named ? w.id : undefined);
     return command ? [{ ...at, command }] : [];
   }
   private about(who: string, aspect: Aspect): Pressed[] {
