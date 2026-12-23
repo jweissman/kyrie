@@ -240,12 +240,14 @@ export class PlaceQuestion {
     // next.
     const rest = [...bumped, ...kept.filter(c => this.kind(c) !== 'yours')];
     const mine = this.flat(frame, menu, kept.filter(c => this.kind(c) === 'yours'));
-    const selves = this.chunk(mine.rows, this.room - 1)
-      .map(r => ({ rows: r, label: '', groups: [{ label: 'Yourself', at: 0 }] }));
+    const selves = this.pagesOf(mine.rows, 'Yourself').map(p => ({ ...p, label: '' }));
     const at = { page, promoted, ...came ? { came } : {}, ...lensed ? { lensed } : {} };
-    // All of it on one page where it fits there.
-    if (four.length + rest.length <= room) {
-      return this.pager(menu, [{ rows: [...four, ...rest], label: '' }, ...selves], { ...at, chain: 1 });
+    // All of it on one page where it fits there; and where it is the search of the place alone that does not, that on
+    // the page after, never a way or a person put off the first for it (OR-10650).
+    const things = four.length + rest.length > room ? rest.filter(c => this.ofPlace(c)) : [];
+    if (four.length + rest.length - things.length <= room) {
+      return this.pager(menu, [{ rows: [...four, ...rest.filter(c => !things.includes(c))], label: '' },
+        ...this.pagesOf(things, this.kinds[2]!.label), ...selves], { ...at, chain: things.length ? 2 : 1 });
     }
     return this.turned(frame, menu, { four, rest, bumped, selves }, at);
   }
@@ -310,9 +312,13 @@ export class PlaceQuestion {
     // Each page after the four keeps its fourth place for the way back (OR-8724).
     const per = this.room - 1;
     const pages: Page[] = [{ rows: at.four, label: '' }, ...this.chunk(before, per).map(r => ({ rows: r, label: '' })),
-      ...kinds.flatMap(k => this.chunk(k.rows, per).map((r, i) => ({ rows: r, label: i ? '' : this.short(k.g.label),
-        groups: [{ label: k.g.label, at: 0 }] })))];
+      ...kinds.flatMap(k => this.pagesOf(k.rows, k.g.label))];
     return this.pager(menu, [...pages, ...at.selves], { ...paging, chain: pages.length });
+  }
+  // A kind's rows a page at a time under its heading, the first page named by it.
+  private static pagesOf(rows: Choice[], label: string): Page[] {
+    return this.chunk(rows, this.room - 1).map((r, i) => ({ rows: r, label: i ? '' : this.short(label),
+      groups: [{ label, at: 0 }] }));
   }
   // The question's pages turned by the frame's quiet control (OR-8098; the owner, 9 December: "we should _never_
   // show more than four items, even including 'Back' or 'something else...'"): never a row, and never counted in the
@@ -355,12 +361,6 @@ export class PlaceQuestion {
   private static way(menu: MenuNode, back: Choice): Leaf[] {
     const id = Attending.all(menu.choices).find(c => c.command === back.command)?.id;
     return id ? this.marks(menu, [{ ...back, id }])[id] ?? [] : [];
-  }
-  // The headings of a page cut from the one list: each kind begun on it, and the kind it begins inside of, again.
-  private static within(groups: Group[], from: number, length: number): Group[] {
-    const on = groups.filter(g => g.at >= from && g.at < from + length).map(g => ({ ...g, at: g.at - from }));
-    const open = groups.filter(g => g.at < from).at(-1);
-    return open && !on.some(g => g.at === 0) ? [{ label: open.label, at: 0 }, ...on] : on;
   }
   private static chunk<T>(xs: T[], per: number = this.room): T[][] {
     return Array.from({ length: Math.ceil(xs.length / per) }, (_, i) => xs.slice(i * per, (i + 1) * per));
@@ -472,7 +472,11 @@ export class PlaceQuestion {
       .filter((o, i, all) => all.findIndex(x => x.command === o.command) === i)
       .map(o => ({ id: o.command!, label: o.label, command: o.command!, tone: 'company' as const }));
   }
+  // An act upon the place itself (a search of it) is a thing of the place's, though its tone is the company's, whose
+  // the acts with nothing named to them are (OR-10650: "Search here" had stood on Yourself's pages in every world).
+  private static ofPlace(c: Choice): boolean { return ChoiceKind.places.has(c.does ?? ''); }
   private static rank(c: Choice): number {
+    if (this.ofPlace(c)) { return 2; }
     return c.tone === 'way' ? 0 : ['person', 'creature'].includes(c.tone) ? 1 : c.tone === 'thing' ? 2 : 3;
   }
   // The row one of the four is: the menu's own choice that does it, else the act as offered, done by its command, or by
