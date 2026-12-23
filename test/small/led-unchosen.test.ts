@@ -91,4 +91,27 @@ describe('a row led and passed over', () => {
       await t.perform('wait(party)');
     }
   });
+  // Someone turned to is chosen from the four, once, however much is then asked of them: in Quillet the way to the
+  // church green had stood unchosen in the four eight turns, three people spoken with meanwhile (OR-10723).
+  it('counts turning to someone the four led with, and not the next thing asked of the same one', async () => {
+    const t = await start(`
+      Place green "the green" is room at 0, 0 outdoors.
+      Place chapel "the chapel" is room at 1, 0 indoors.
+      Place barn "the barn" is room at 0, 1 indoors.
+      Passage chapel_door "the chapel door" is door between green and chapel.
+      Passage barn_door "the barn door" is door between green and barn.
+      Company party "You" of 1 at green.
+      Person ann "Ann" at green { Role "a neighbour". Ancestry human. Peaceable. Pronouns she. }
+      Entity bells: fact "The bells were rung.". Entity rope: fact "The rope is new.".
+      Topic one with ann "Ask Ann about the bells" when true once { Says "'Rung.'". On discuss { Assert knows(party, bells). } }
+      Topic two with ann "Ask Ann about the rope" when true once { Says "'New.'". On discuss { Assert knows(party, rope). } }
+      Goal false.`);
+    const ways = () => four(t).filter(l => /chapel|barn/.test(l)).length;
+    expect([four(t).some(l => /Ann/.test(l)), ways()]).toEqual([true, 2]);
+    await t.play('Ask Ann about the bells', 'Ask Ann about the rope');
+    for (let n = 0; n < LedUnchosen.after - 2; n++) { await t.perform('wait(party)'); }
+    expect(ways()).toBe(2);
+    await t.perform('wait(party)');
+    expect(ways()).toBe(1);
+  });
 });

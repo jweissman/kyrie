@@ -35,7 +35,7 @@ export interface Act {
   versus?: string;
   // One question standing for many it folds (NewsFold: someone's news), drawn by its own words, never the act's it
   // does now (CL-67). news: it is for whatever they have heard lately, nothing the company has cause to ask, so that it
-  // stands after what else there is to say to them (TalkFocus).
+  // stands after what else there is to say to them (TalkFocus) and bears no colour.
   folds?: string[]; news?: true;
   // What kind of act it is (its action's schema: talk_to, take_lodging, look_closely…), whether or not it can be done
   // now: what the page goes by, never the command's or the label's words (the architecture review's P0).
