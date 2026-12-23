@@ -44,12 +44,12 @@ Module halcyon "Tethys: The Ship That Answered" {
     Greets "Captain Malvane leans on the clamp he has just had bolted to your hatch. 'Berth fees,' he says. 'Overdue. Funny how paperwork finds a person.' He smiles. 'Or tell me what you know about the Gloriana, and the clamp comes off.'".
   }
   Topic malvane_gloriana with malvane "Ask Malvane what the Gloriana has to do with anything" when true once {
-    Says "'Thirty years dead, and last week she answered a hail. Every salvage crew in the system is fuelling.' He taps the clamp. 'Except you. Bring me what Okafor knows, up in operations, and you can fly too.'".
+    Says "'Thirty years dead, and last week she answered a hail. Every salvage crew in the system is fuelling.' He taps the clamp. 'Except you. Bring me what Okafor knows, and you can fly too.'".
     On discuss { Assert knows(actor, gloriana_hail). Assert asked(actor). }
   }
   // His own bargain kept (OR-8620): the clamp comes off for word of the Gloriana, with no coin and no roll asked.
-  Topic malvane_told with malvane "Tell Malvane the Gloriana's hail is on a timer, not a ghost" when knows(actor, okafor_timers) and state(shuttle, clamped) once {
-    Says "The smile goes. 'Who says so?' He does not wait to hear. He whistles up two of his crew, and the clamp comes off your hatch with a clang that carries round the ring. 'There. A bargain's a bargain,' he says. 'Now fly somewhere else.'".
+  Topic malvane_told with malvane "Tell Malvane the Gloriana's hail is on a timer" when knows(actor, okafor_timers) and state(shuttle, clamped) once {
+    Says "The smile goes. He whistles up two of his crew, and the clamp comes off your hatch with a clang. 'A bargain's a bargain,' he says. 'Now fly somewhere else.'".
     On discuss { Retract state(shuttle, clamped). Assert state(shuttle, free). }
   }
   Action pay_clamp "Pay Malvane's berth fees, ten credits, to have the clamp taken off" at dock for 10 gold {
@@ -84,25 +84,26 @@ Module halcyon "Tethys: The Ship That Answered" {
   // One aim at a time, each led to its next step from the first frame (OR-8620): the outpost's had stood from the start
   // with its way shut by the clamp, and nothing led to lifting it.
   Objective clamped when state(shuttle, clamped) and not knows(party, okafor_timers) and not asked(party) toward malvane "Get Malvane's clamp off your shuttle's hatch.".
-  Objective word when state(shuttle, clamped) and not knows(party, okafor_timers) and asked(party) toward ops "Ask Chief Okafor, in station operations, what she knows of the Gloriana.".
-  Objective bargain when state(shuttle, clamped) and knows(party, okafor_timers) toward malvane "Tell Malvane what Chief Okafor makes of the Gloriana's hail.".
+  Objective word when state(shuttle, clamped) and not knows(party, okafor_timers) and asked(party) toward ops "Ask Chief Okafor, in operations, about the Gloriana.".
+  Objective bargain when state(shuttle, clamped) and knows(party, okafor_timers) toward malvane "Tell Malvane what Okafor told you.".
   Objective outpost when knows(party, outpost_dark) and not state(shuttle, clamped) and not knows(party, relay_found) toward lab "Find out why the survey outpost on Tethys IV went silent.".
-  Objective report when knows(party, relay_found) and not reported(party) toward ops "Tell Chief Okafor, in station operations, who is making the Gloriana talk.".
+  Objective report when knows(party, relay_found) and not reported(party) toward ops "Tell Okafor, in operations, who is making the Gloriana talk.".
   Observe lab_dark at lab when not powered(lab) "The lab is dark but for the red standby light on the core, and frost on the inside of the glass.".
+  Observe lab_log at lab when powered(lab) "The core's log scrolls: a seismic fault under the colony site, then a relay patched in by hand, on a timer, playing the Gloriana's last hail into the dark. The patch is signed with a ship's code: BLACK LANTERN.".
   Relation powered(place).
   Action restart_core(actor: group, site: place) "Bring the outpost's core back up" {
     Requires able(actor) and at(actor, site) and at(actor, lab) and not powered(lab).
     Time 3. Resolve check(actor, mending, dc_fair).
     On success { Assert powered(lab). Assert knows(actor, relay_found). Assert knows(actor, fault_found). }
-    Result "The core hums awake. Its log scrolls: a seismic fault under the colony site, then a relay patched in by hand, on a timer, playing the Gloriana's last hail into the dark. The patch is signed with a ship's code: BLACK LANTERN.".
+    Result "The core hums awake.".
     Otherwise "The core will not take the restart.".
   }
   // The slow way and the sure one, so that a core that will not take the restart is never the end of the road (OR-8620).
-  Action warm_core(actor: group, site: place) "Run a line from your shuttle and wait three hours for the core to warm" {
+  Action warm_core(actor: group, site: place) "Warm the core on a line from your shuttle, three hours" {
     Requires able(actor) and at(actor, site) and at(actor, lab) and not powered(lab).
     Time 18.
     On success { Assert powered(lab). Assert knows(actor, relay_found). Assert knows(actor, fault_found). }
-    Result "Three hours of your shuttle's power go down the line before the core wakes. Its log scrolls: a seismic fault under the colony site, then a relay patched in by hand, on a timer, playing the Gloriana's last hail into the dark. The patch is signed with a ship's code: BLACK LANTERN.".
+    Result "Three hours, and the core wakes.".
   }
   Topic report_relay with chief "Tell Okafor the Gloriana's hail is Malvane's relay" when knows(actor, relay_found) and not reported(actor) once {
     Says "Okafor reads the log twice. 'He faked a ghost to empty the system of salvagers,' she says, 'so he could have the fault to himself.' She authorizes your fee, and a warrant.".
