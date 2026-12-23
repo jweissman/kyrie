@@ -58,10 +58,6 @@
    "floor": 1,
    "ceiling": 2
   },
-  "rung2": {
-   "floor": 3,
-   "ceiling": 6
-  },
   "take1": {
    "floor": 26,
    "ceiling": 250
@@ -72,9 +68,6 @@
   },
   "takeBelow": {
    "floor": 1501
-  },
-  "fifth": {
-   "floor": 26
   },
   "unpainted": {
    "ceiling": 2

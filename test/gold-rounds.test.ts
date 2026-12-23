@@ -51,9 +51,11 @@ describe('the gold on seed owner10, a ranger from the oubliette', () => {
 // with no keen eyes, and they ended her at 34 moves: the way in was reckoned by nothing (a band that lies in wait was
 // not read as falling on whoever comes in), and as met at the door, not as sprung on her (one fight in sixty, where
 // sprung it is one in sixteen). Reckoned as the assault it is (DangerSense.assault, Provocation.arrival), the way in
-// is a fight that could end her, never gold: she lives the walk, and the gold keeps its contract.
+// is a fight that could end her, never gold, and the gold keeps its contract. Since 28 December she comes to that way a
+// second time with nothing else left, the page saying "your aim's way, at a risk" and a hard fight, with no gold on it;
+// the walker takes it and falls there, which is hers to choose and not the gold's (Rounds.ended).
 describe('the gold on seed owner10, a commoner from the oubliette', () => {
-  it('leads her into no fight that ends her, for 160 moves', async () => {
+  it('leads her by the gold into no fight that ends her, for 160 moves', async () => {
     const r = await GoldRounds.walk({ seed: 'owner10', standing: 'commoner', calling: '', opening: 'oubliette' }, 160);
     expect(r.places[0]).toBe('region__s1_oubliette_pit');
     expect({ ended: r.ended, stopped: r.stopped, rounds: r.rounds, breaches: r.breaches })

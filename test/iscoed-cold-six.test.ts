@@ -24,9 +24,9 @@ describe('the golden route, after the sixth cold play', () => {
       }
       await r.ask(line);
     }
-    // Held through the exchanges, on guard or waiting, until the keeper's touch takes her turn: on the dice keyed by who draws
-    // them (OR-6302) its first exchange is a bared tooth, not the touch, so the one read is the first she had no turn
-    // in.
+    // Held through the exchanges, on guard or waiting, until the keeper's touch takes her turn: on the dice keyed by
+    // who draws them (OR-6302) its first exchange is a bared tooth, not the touch, so the one read is the first she had
+    // no turn in.
     const text = (s: Said) => s.scene.lines.join(' ');
     for (let n = 0; n < 12 && last!.moment === 'fight' && !text(last!).includes('Wenna cannot move.'); n++) {
       const rows = [...last!.offer.primary, ...last!.offer.rest];

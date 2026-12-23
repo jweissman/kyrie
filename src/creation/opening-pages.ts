@@ -264,7 +264,7 @@ export class OpeningPages {
     return now.render === 'painted' ? undefined : 'spectrum';
   }
   // Options: each setting a row, what it is now beside it, taken to go on to its next value (option:<key>:<value>);
-  // a save file opened; the encyclopedia, which opens apart (the title's row until OR-1072); and from a game paused its
+  // a save file opened; the encyclopedia, over the page (the title's row until OR-1072); and from a game paused its
   // two ways (FirstChoice.paused), else Back to the title. A page of the backstage's folio (OR-1073). The encyclopedia
   // only once the game in play has earned it, by a library stood in (compactification, OR-1243): never before a game.
   // local: the page is served by the author's own server, where an author's settings are offered too.
@@ -287,7 +287,7 @@ export class OpeningPages {
       rows: [{ ...OpeningPages.crystal, group: 'Reading' }, ...set, { id: 'load-file', label: 'Open a save file', glyph: 'courier', group: 'Books', act: { kind: 'file' },
         aside: 'Downloaded from this browser or another' },
       // The encyclopedia's mark is the knowledge blue, and it has no emblem (the owner, 18 November, OR-86).
-      ...read ? [{ id: 'encyclopedia', label: 'The encyclopedia', group: 'Books', said: 'The encyclopedia, opens apart',
+      ...read ? [{ id: 'encyclopedia', label: 'The encyclopedia', group: 'Books', said: 'The encyclopedia',
         act: { kind: 'read', href: 'encyclopedia/index.html' } as const }] : [],
       ...ways] };
   }

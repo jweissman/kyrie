@@ -10,6 +10,7 @@ import { Narrator } from '../src/presentation/narrator';
 import { ModuleWriter } from 'kyr-lang';
 import type { Region } from '../src/world/region-writer';
 import { Played } from './support/played';
+import { Wounded } from './support/wounded';
 
 // The deep site a Delver country has, played as a player plays it, by the words on the page: heard of at the home
 // inn, walked to by the way that was told, gone into by torchlight; the clock kept to the minute; its dwellers met
@@ -110,16 +111,15 @@ describe('a deep site, from the inn', () => {
     expect(test('tolerates', goblins, 'party') || test('warned', goblins, 'party')).toBe(true);
   }, 90000);
   it('fills again while the company is away: something moves into a room it cleared, and the room shows it', async () => {
-    // A warrior of the second rank: the crossing's goblins, put to flight as their dead would be (OR-1864), now try
-    // their morale, and a warrior of the first, alone against three, fell to the dice it drew after; this is the
-    // renewal's case, not the fight's. On the dice keyed by who draws them (OR-6302) the crossing's three beat a lone
-    // warrior of the second about one fight in four (29 of 40 won over other seeds), and this world's draws are one of
-    // those, for one of the third and for two of the second too: a warrior of the fourth clears it.
-    const { s } = await Delve.start('warrior', 4);
+    // The renewal's case, not the fight's: the crossing's goblins are brought near their end before it.
+    const { s } = await Delve.start('warrior', 6);
     // A second torch from the smith, for the second day.
     await Delve.walk(s, [...Delve.inn, /^Ask Fargrim about the old workings$/, /^Take the door of the Wooden Wolf/,
       /^Take Ulfgar's door/, /^Buy a torch for Wenna/, /^Take Ulfgar's door/, ...Delve.road.slice(1), /^Light a torch$/,
-      /^Take the gallery to the crossing$/, /^Attack the goblins$/, /^Take the gallery to the adit$/,
+      /^Take the gallery to the crossing$/]);
+    const w = s.campaign.world, here = w.one('at', 'party');
+    Wounded.at(s.campaign, w.related('at').find(r => r.args[1] === here && /_dwellers$/.test(r.args[0]!))!.args[0]!);
+    await Delve.walk(s, [/^Attack the goblins$/, /^Take the gallery to the adit$/,
       /^Take the passage to the adit mouth$/, /^Take the way in to Goldhold$/, /^Wait until dark$/,
       /^Wait until first light$/, /^Take the way in to the adit mouth$/, /^Take the passage to the adit$/,
       /^Take the gallery to the crossing$/]);

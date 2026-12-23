@@ -64,6 +64,10 @@ export class QuantityExpeditions {
   static readonly seed = 's0';
   // The lives the ladder is read over (QuantityLadder.median): the reference seeds whose town is the reference game's.
   static readonly seeds = ['s0', 's4', 's7'];
+  // And the lives its purse is read over besides (OR-10550): three were still a lottery. On 28 December s0's purse
+  // after five trips read 295, 119 and 818 under changes that hardly touched a fight of the first level, and the median
+  // of the three with it, where eleven lives read much the same each time (249, 217 and 140).
+  static readonly wider = ['s1', 's2', 's3', 's5', 's6', 's9', 's10', 's11'];
   static readonly steps = 30;
   // Who makes them: the walks' warrior, or another of the reference game's four callings (the core's callings group).
   static as = 'human/warrior/Wenna';
@@ -114,7 +118,7 @@ export class QuantityExpeditions {
   // Five expeditions in each life (the first, the seed's own, whose trips and takes are kept as read), the ladder read
   // over all of them.
   // And, after its fifth return, the authored adventures each life enters, led by the first town (QuantityProvinces).
-  static async lives(seeds = this.seeds): Promise<{ trips: Trip[]; ladder: Ladder;
+  static async lives(seeds = this.seeds, wider: readonly string[] = []): Promise<{ trips: Trip[]; ladder: Ladder;
     takes: { id: string; take: number }[]; lives: Record<string, Trip[]>; entered: Record<string, number> }> {
     const ladders: Record<string, Ladder> = {}, lives: Record<string, Trip[]> = {};
     const entered: Record<string, number> = {};
@@ -125,6 +129,7 @@ export class QuantityExpeditions {
       ladders[seed] = this.ladder!; lives[seed] = trips;
       entered[seed] = await QuantityProvinces.enter(this.session!, seed);
     }
+    for (const seed of wider) { await this.run(5, { grammar: true }, seed); ladders[seed] = this.ladder!; }
     return { ...first!, ladder: QuantityLadder.median(ladders), lives, entered };
   }
   // One expedition, from the town and back to it.

@@ -47,7 +47,7 @@ export class OptionsPage {
       </>} />;
   }
   // A row as the engine gives it, sending its act (PageActs): a setting's (what it is now beside it), the save file's,
-  // the encyclopedia's, which opens apart (a link, said so to a reader), or a way back.
+  // the encyclopedia's (a link, opened over the page: EncyclopediaOverlay), or a way back.
   private static row(app: ReaderApp, row: PageRow) {
     const act = row.act, set = OpeningPages.setting(row);
     if (act.kind === 'read') {

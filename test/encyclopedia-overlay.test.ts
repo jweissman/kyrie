@@ -3,8 +3,8 @@ import type { MouseEvent } from 'react';
 import { EncyclopediaOverlay } from '../web/reader/encyclopedia-overlay';
 import type { ReaderApp } from '../web/reader/reader-app';
 
-// An entry opened in play is opened over the game, not followed out of it (the owner's play of 10 November); off play
-// (the title) a link is a link.
+// An entry opened in play is opened over the game, not followed out of it (the owner's play of 10 November), and
+// from the title and Options over them (OR-8653: a window of its own is refused without a word in an app's page).
 describe('the encyclopedia, from a game', () => {
   const click = (href: string) => {
     const a = { getAttribute: () => href };
@@ -25,9 +25,9 @@ describe('the encyclopedia, from a game', () => {
     EncyclopediaOverlay.caught(a, c.e);
     expect([c.stopped(), set]).toEqual([true, [{ entry: 'encyclopedia/index.html?id=item-battleaxe&q=Battleaxe' }]]);
   });
-  it('lets a link be a link on the title', () => {
-    const { app: a, set } = app('title'), c = click('encyclopedia/index.html');
+  it('opens it over the title and Options as well, never in a window of its own', () => {
+    const { app: a, set } = app('options'), c = click('encyclopedia/index.html');
     EncyclopediaOverlay.caught(a, c.e);
-    expect([c.stopped(), set]).toEqual([false, []]);
+    expect([c.stopped(), set]).toEqual([true, [{ entry: 'encyclopedia/index.html' }]]);
   });
 });

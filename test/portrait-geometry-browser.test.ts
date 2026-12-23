@@ -80,8 +80,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('portraits', () => {
     await d.away();
     await to('region__s2_u_store'); await to('region__s2_u_cellar');
     await d.pick(c => /light|Light/.test(c.label), 'a light');
-    await to('region__s2_u_warren');
-    await d.pick(c => c.id === 'region__s2_u_rats/0:Attack', 'the rats');
+    // The nest's buck: by a light the warren's two rats are a warrior's in one act (Foregone).
+    await to('region__s2_u_warren'); await to('region__s2_u_nest');
+    await d.pick(c => c.id === 'region__s2_u_buck/0:Attack', 'the buck');
     for (let i = 0; i < 200 && !((await d.inspect()).combat?.ours); i++) { await page.waitForTimeout(30); }
     faces.push(...await measure('a fight'));
     const where = new Set(faces.map(f => f.where.split(':')[0]!.replace(/ at \d+x\d+$/, '')));

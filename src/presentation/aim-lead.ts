@@ -172,20 +172,31 @@ export class AimLeading {
   private static restOf(campaign: CampaignView, here: string, site: string): { way?: string[]; shunned: number } {
     const byId = EntityIndex.of(campaign.module.entities).byId, inside = SiteOutsides.siteOf(byId, here) === site;
     const been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party'), shunned = new Set<string>();
+    const shut = new Map<string, string[]>();
     // Past a way something bars too: what bars it is a step of its own (the portal stone's counterweight at the
-    // back-stone), and the rooms beyond are still to be gone to.
+    // back-stone), and the rooms beyond are still to be gone to. One shut with nothing there to open it by (water to
+    // the gallery's roof) only where no other is left: the gold had gone down to the drowned stair's foot for it, and
+    // up again for a room it could go to, over and over (owner10's commoner).
     const over = { able: true, barred: true, ...inside ? { area: site } : {} };
     for (let tries = 0; tries < 8; tries++) {
-      const way = KnownWays.way(campaign, here, id => !been.has(id) && !shunned.has(id)
+      const way = KnownWays.way(campaign, here, id => !been.has(id) && !shunned.has(id) && !shut.has(id)
         && SiteOutsides.siteOf(byId, id) === site, over);
       const room = way?.legs.at(-1)?.to;
-      if (!way || !room) { return { shunned: shunned.size }; }
-      if (!Guarded.dreaded(campaign, room) && !way.legs.slice(0, -1).some(l => Guarded.dreaded(campaign, l.to))) {
-        return { way: way.legs.map(l => l.to), shunned: shunned.size };
+      if (!way || !room) { break; }
+      if (Guarded.dreaded(campaign, room) || way.legs.slice(0, -1).some(l => Guarded.dreaded(campaign, l.to))) {
+        shunned.add(room);
+        continue;
       }
-      shunned.add(room);
+      const legs = way.legs.map(l => l.to);
+      if (!way.legs.some(l => this.sealed(campaign, l))) { return { way: legs, shunned: shunned.size }; }
+      shut.set(room, legs);
     }
-    return { shunned: shunned.size };
+    return { way: [...shut.values()][0], shunned: shunned.size };
+  }
+  // A leg barred where nothing that bars it is there to be worked at.
+  private static sealed(campaign: CampaignView, leg: { from: string; to: string }): boolean {
+    const ways = KnownWays.stand(campaign, leg.from).ways.filter(w => w.to === leg.to);
+    return !!ways.length && ways.every(w => w.barred && !w.bars);
   }
   // Whether the company has been within the site: a site never gone into is still all to be gone to, its way in.
   static goneInto(campaign: CampaignView, site: string): boolean {

@@ -30,8 +30,8 @@ const settings = (render: 'painted' | 'spectrum') => ({ size: 'usual', rolls: 's
 const app = (book: string, render: 'painted' | 'spectrum' = 'painted', bookData?: BookData) => {
   const did: string[] = [];
   return { did, state: { phase: 'book', book, catalog, options: settings(render), bookData },
-    props: { query: new URLSearchParams() }, setState: (p: { phase?: string; book?: string }) => {
-      did.push([p.phase, p.book].filter(Boolean).join(' '));
+    props: { query: new URLSearchParams() }, setState: (p: { phase?: string; book?: string; entry?: string }) => {
+      did.push([p.phase, p.book, p.entry].filter(Boolean).join(' '));
     }, opening: { kept: () => undefined, way: () => undefined, title: () => { did.push('title'); } } } as unknown as
     ReaderApp & { did: string[] };
 };
@@ -47,12 +47,10 @@ describe('Interface › The encyclopedia, brought back subtly', () => {
       + 'data-action="encyclopedia"[^>]*aria-label="The encyclopedia: which book"[^>]*><svg class="rail-glyph"'));
     // The Spectrum draws the same row in its console line, by its emblem, and both send its act.
     const painted = app('books'), zx = app('books', 'spectrum'), book = page.rail!.find(r => r.id === 'encyclopedia')!;
-    // Opened apart, the one encyclopedia's front door (the owner, 14 December: its rail, its chapters at once).
-    const opened: string[] = [], was = (globalThis as { window?: unknown }).window;
-    (globalThis as { window?: unknown }).window = { open: (href: string) => { opened.push(href); return null; } };
-    try { PageActs.take(painted, book)(); } finally { (globalThis as { window?: unknown }).window = was; }
+    // The one encyclopedia's front door (the owner, 14 December: its rail, its chapters at once), over the title.
+    PageActs.take(painted, book)();
     expect(ZxPages.title(zx).rail!.map(m => m.id)).toContain('encyclopedia');
-    expect([painted.did, opened]).toEqual([[], ['encyclopedia/index.html']]);
+    expect(painted.did).toEqual(['encyclopedia/index.html']);
     // Not on how a new game begins, nor on Quit's page.
     expect(OpeningPages.begin().rail).toBeUndefined();
     expect(OpeningPages.closed(false).rail).toBeUndefined();

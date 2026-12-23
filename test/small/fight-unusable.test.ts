@@ -14,8 +14,7 @@ import type { ReaderApp } from '../../web/reader/reader-app';
 // vanished from the fight's acts, and nothing said it would come back). A warrior against a rat, his cleave cooling.
 const fight = (cooling: number) => {
   type Cooling = Fighter & { cooldowns: Record<string, number> };
-  const made = new Content('w').character('warrior', 'w', 'fighters', 'human') as Cooling;
-  const warrior = { ...made, abilities: [...made.abilities, 'cleave'] };
+  const warrior = new Content('w').character('warrior', 'w', 'fighters', 'human') as Cooling;
   const rat = new Content('rat-1').creature('rat', 'r', 'goblins', 1);
   const cleave = warrior.abilities.find(a => a === 'cleave');
   if (cleave && cooling) { warrior.cooldowns = { ...warrior.cooldowns, cleave: cooling }; }

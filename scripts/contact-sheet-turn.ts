@@ -56,11 +56,12 @@ export class SheetTurn {
     return page.locator('[data-region="grind"], [data-choice="onward"]').count();
   }
   // The save: a new life in s0, Ulf the warrior, put in the hall of the bones with the long gallery's banshees there,
-  // its keeper gone; Ulf given a candle, as a warrior made since carries none (OR-8379).
+  // its keeper gone; Ulf given a candle, as a warrior made since carries none (OR-8379),
+  // and of the fourth level, who stands long enough against three banshees for the fight to come to its turn.
   private static async save(): Promise<string> {
     const host = new EngineHost(() => undefined);
     await host.handle({ kind: 'begin', campaign: 'world', seed: 's0',
-      party: [{ name: 'Ulf', raceId: 'human', classId: 'warrior' }] });
+      party: [{ name: 'Ulf', raceId: 'human', classId: 'warrior', level: 4 }] });
     const held = host as unknown as { session: PlaySession }, kept = held.session.checkpoint(), save = kept.save;
     const halls = 'region__s1_ud_halls', room = `${halls}_bone_hall`, band = `${halls}_gallery_dwellers`;
     const candle = FightSave.candled(save, new World(save.module, save.state.world));

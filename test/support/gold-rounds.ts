@@ -21,7 +21,9 @@ import { PlayerView } from '../../src/presentation/player-view';
 // back and forth more than twice with nothing happened between (LedAgain's mark), or the page leading with nothing and
 // saying nothing of why (a frontier said, "Nothing more of the barrow is open to the company as it stands", is true).
 // installed: the modules the life's world holds at its end (an adventure entered is installed: Frontier.province).
-// breaches: each turn where the gold broke its contract (see breach). ended: whether the life ended on the walk.
+// breaches: each turn where the gold broke its contract (see breach). ended: whether the life ended where the
+// gold led it, or in a fight the page had not marked: an end met on a way it left ungilded and said was a hard fight is
+// the walker's own choice (risked).
 // told: each breach of the telling's contract (ToldContract, OR-10066), by the move it came at: reported, held by the
 // experience gate's ratchet over a few lives (Quality's told), not by the gold's specs.
 export interface Rounds {
@@ -59,12 +61,14 @@ export class GoldRounds {
     let stopped: string | undefined;
     const breaches: string[] = [], frontiers: (string | undefined)[] = [];
     const contract = new ToldContract(), told: Rounds['told'] = [];
-    let was: ReturnType<typeof GoldBreach.led> | undefined;
+    let was: ReturnType<typeof GoldBreach.led> | undefined, risked = false;
     for (let n = 0; n < moves && c.running; n++) {
       places.push(c.world.one('at', 'party') ?? ''); marks.push(LedAgain.of(c).mark);
       const from = c.history.length, snapshot = PlayerView.observe(c);
       contract.before(h.glanced.screen);
       const k = h.glanced.glance.continuance;
+      risked = k?.kind !== 'gilded' && !!h.glanced.glance.acts[0]?.marks?.some(m => m.kind === 'fight'
+        && ['hard', 'grave', 'deadly'].includes(m.danger ?? ''));
       frontiers.push(k?.kind === 'frontier' ? k.said ?? '' : undefined);
       const broke = this.breach(c, h.glanced.glance, h.glanced.screen);
       const denied = was && GoldBreach.denied(c, was, h.glanced.glance);
@@ -85,7 +89,7 @@ export class GoldRounds {
     }
     return { life, places, rounds: this.rounds(places, marks), ...stopped ? { stopped } : {},
       installed: c.installed, breaches: [...breaches, ...this.stalls(frontiers, marks)],
-      ended: !c.running, told };
+      ended: !c.running && !risked, told };
   }
   // An aim across the hex followed with no map carried (OR-8852): the opening walked by the page's leads, then told of
   // the first work whose site lies across the hex from there (a harness's reach), its aim followed by the page's leads

@@ -18,7 +18,9 @@ export type Trace = 'hurt' | 'spent' | 'won' | 'routed' | 'town';
 export interface Fight { at: number; foe: string; command: string; traces: Trace[]; told: string[];
   // Each of the company's members' Second Winds in it, by who.
   winds: Record<string, number> }
-export interface Walked { seed: string; player: 'gold' | 'careful'; fights: Fight[]; history: readonly CampaignEvent[] }
+// talked: the bands met below that were talked round in place of a fight.
+export interface Walked { seed: string; player: 'gold' | 'careful'; fights: Fight[]; talked: number;
+  history: readonly CampaignEvent[] }
 export class FirstFights {
   static readonly as = 'human/warrior/Wenna';
   // The acts that are a rest, whatever gives a Second Wind back (Ability.recharges 'rest': any rest).
@@ -26,7 +28,8 @@ export class FirstFights {
   static async walk(seed: string, player: Walked['player'], most = 2): Promise<Walked> {
     const s = player === 'gold' ? await this.gold(seed, most) : await this.careful(seed);
     const history = s.campaign.history, fights = this.fights(history).slice(0, most);
-    return { seed, player, fights, history };
+    const talked = history.filter(e => e.action.startsWith('talk_round(') && e.result !== 'failure').length;
+    return { seed, player, fights, talked, history };
   }
   // Followed by the page's leads until it has fought so many fights, and a few steps on (what it takes up after).
   private static async gold(seed: string, most: number): Promise<PlaySession> {

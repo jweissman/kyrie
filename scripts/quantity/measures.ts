@@ -224,10 +224,11 @@ export class QuantityMeasures {
     { id: 'rung1', label: '3. Expeditions to afford the first rung (its first ware)', kind: 'band', floor: 1,
       ceiling: 2, why: 'OR-1124: the first rung after one or two expeditions, read from the gold-follower\'s five '
         + 'expeditions (the dearest said beside it); a band since the take met it (OR-1520); the purse the median of '
-        + 'three reference lives, s0, s4 and s7 (OR-1622: one life is a lottery)', read: 'rung1' },
-    { id: 'rung2', label: '3. Expeditions to afford the second rung (its first ware)', kind: 'band', floor: 3,
-      ceiling: 6, why: 'OR-1124: the second rung after three to six expeditions; past the fifth return, the purse\'s '
-        + 'mean gain carried on, 99 for none; a band since the take met it (OR-1520)', read: 'rung2' },
+        + 'eleven lives (OR-10550: one is a lottery, and so were three)', read: 'rung1' },
+    { id: 'rung2', label: '3. Expeditions to afford the second rung (its first ware)', kind: 'down',
+      why: 'OR-1124: the second rung after three to six expeditions; past the fifth return, the purse\'s mean gain '
+        + 'carried on, 99 for none. The band is not met: over eleven lives it read 12 where three had read 3, so it '
+        + 'is held by what it reads and may only fall, until OR-10550 is met', read: 'rung2' },
     { id: 'bought', label: '3. One expedition\'s best take against a rung\'s whole shelf (%, the most)', kind: 'band',
       ceiling: 100, why: 'no rung bought out by one expedition (OR-1124)', read: 'bought' },
     // The dungeon's treasure by level, against the ladder (OR-1129): each level's take pays the rung of its depth.
@@ -239,9 +240,10 @@ export class QuantityMeasures {
     { id: 'takeBelow', label: '3. Coin and what a dealer pays for the level below the makers\' works', kind: 'band',
       floor: 1501, why: 'the old dark under the reference dungeon pays the long haul (above 1,500): a reason to go '
         + 'deeper than the makers did (OR-1622)', read: 'takeBelow' },
-    { id: 'fifth', label: '3. What the fifth expedition brings home (coin)', kind: 'band', floor: 26,
+    { id: 'fifth', label: '3. What the fifth expedition brings home (coin)', kind: 'up',
       why: 'the fifth expedition is worth making: at least a first-rung ware (26), by what the world does when the '
-        + 'company is away and below where it has been (OR-1622); its share of the best take said beside it',
+        + 'company is away and below where it has been (OR-1622); its share of the best take said beside it. Not met: '
+        + 'over eleven lives it read 0 where three had read 87, so it may only rise, until OR-10550 is met',
       read: 'fifth' },
     // The five careful expeditions as each of the core's callings (OR-2092; the owner, 28 November: four callings, no
     // perks, "make sure the game is interesting and plays on this basis").

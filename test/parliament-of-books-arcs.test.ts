@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Arcs, Calamy, C, Steps } from './support/calamy';
 import type { Journey } from '../src/session/journey';
+import { Wounded } from './support/wounded';
 
 // The rest of these tests moved into the adventure's own specs (data/adventures/<id>/specs). Those left here are what
 // the spec dialect cannot yet say: the world set by fiat, or a loop (OR-5762: 1 test), a support's own waits,
@@ -104,13 +105,9 @@ describe('A Parliament of Books: the night in the yard', () => {
 
 describe('A Parliament of Books: the Lexicon', () => {
   it('strikes the Lexicon\'s chains: it votes for anything, the Housebook will not sit with it, and the ninth page is learned', async () => {
-    // Seventh level: the case is the Lexicon past the wood of glosses, whose four Scholiasts warn and wait and may be
-    // gone round by woodcraft or a citation; fought, a soldier had beaten them 92 times in 100 at the sixth level, 67
-    // at the fifth and 40 at the fourth (44 before only a wound bled). The fourth had rested on one of those draws
-    // (and the third, before techniques rested in 4fbff0a, on a Second Wind every turn). Seventh level since the
-    // Scholiasts, pixies of Dexterity 18 with daggers, strike at the SRD's rate (FixedStatBlock.natural: +5, where
-    // their Strength had given them -1): four of them felled a sixth-level soldier in mail on this walk's draw.
+    // The case is the Lexicon past the wood of glosses, whose four Scholiasts warn and wait: brought near their end.
     const j = await Calamy.start('vask', [{ ...warrior[0]!, level: 7 }]);
+    Wounded.at(j.campaign, 'calamy__scholiasts');
     await Calamy.play(j, ...Steps.corvell, 'go:corvell_hall', 'Talk to Sir Gideon', 'left of their own accord', 'Take your leave',
       'go:crake_front', 'Talk to Absalom', 'Tell Absalom Crake you told', 'take you where the books go', 'Take your leave', 'go:crake_parlour',
       'ribbon: Take', 'go:reading_room', 'Talk to the Catalogue', 'about the Black Lexicon', 'Take your leave', 'go:gloss_wood', '=+2', '=+2',

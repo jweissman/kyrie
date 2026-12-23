@@ -24,7 +24,8 @@ const pages: [string, EnginePage | { rows: EnginePage['rows'] }][] = [
 const app = (phase = 'title', frame?: Frame) => {
   const did: string[] = [], call = (name: string) => (...a: unknown[]) => { did.push([name, ...a].join(' ')); };
   const page = { did, state: { phase, options: { size: 'usual', rolls: 'shown' }, ...frame ? { frame } : {} },
-    props: { query: new URLSearchParams() }, setState: (p: { phase?: string }) => { did.push(`phase ${p.phase}`); },
+    props: { query: new URLSearchParams() }, setState: (p: { phase?: string; entry?: string }) => {
+      did.push(p.entry ? `entry ${p.entry}` : `phase ${p.phase}`); },
     opening: { kept: () => kept, where: () => ({ kept: 's0' }), way: call('way'), anew: call('anew'),
       beginAs: call('beginAs'), again: call('again'), quit: call('quit'), title: call('title') } };
   return page as unknown as ReaderApp & { did: string[] };
@@ -50,15 +51,10 @@ describe('a row before play', () => {
   it('is done by its act in both of the page\'s clients alike', () => {
     const painted = app(), zx = app();
     const title = OpeningPages.title(kept);
-    // The encyclopedia opened apart by both (its front door: OpeningPages.book), as a link opens it.
-    const opened: string[] = [], was = (globalThis as { window?: unknown }).window;
-    (globalThis as { window?: unknown }).window = { open: (href: string) => { opened.push(href); return null; } };
-    try {
-      for (const row of [...title.rows, ...title.rail!]) { PageActs.take(painted, row)(); }
-      for (const row of [...ZxPages.title(zx).rows, ...ZxPages.title(zx).rail!]) { row.go(); }
-    } finally { (globalThis as { window?: unknown }).window = was; }
-    expect(opened).toEqual(['encyclopedia/index.html', 'encyclopedia/index.html']);
-    expect(painted.did).toEqual(['anew', 'way continue', 'phase options']);
+    // The encyclopedia's front door over the page in both (EncyclopediaOverlay), never a window of its own.
+    for (const row of [...title.rows, ...title.rail!]) { PageActs.take(painted, row)(); }
+    for (const row of [...ZxPages.title(zx).rows, ...ZxPages.title(zx).rail!]) { row.go(); }
+    expect(painted.did).toEqual(['anew', 'way continue', 'phase options', 'entry encyclopedia/index.html']);
     expect(zx.did).toEqual(painted.did);
     const begun = app('begin'), zxBegun = app('begin');
     for (const row of BeginMenu.rows(begun)) { row.go(); }

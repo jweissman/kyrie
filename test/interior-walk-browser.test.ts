@@ -128,9 +128,13 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the interior walk, in the browser',
     }
     await w.shot('05-a-thing-looked-at');
     if (await w.count('.glance .lens')) { await d.click('.rail-mark.opens-look'); }
-    // The rats fought, the target changed from one turn to the next.
+    // The rats fought in one act (a warrior's by a light: Foregone), then the nest's buck on the fight's page, a target
+    // chosen for the blow, and another from one turn to the next where more than one stands.
     await d.pick(c => c.id === 'region__s2_u_rats/0:Attack', 'the rats');
-    const picked: string[] = [];
+    expect((await d.inspect()).mode).not.toBe('combat');
+    await w.to('region__s2_u_nest');
+    await d.pick(c => c.id === 'region__s2_u_buck/0:Attack', 'the buck');
+    const picked: string[] = []; let foes = 0;
     for (let guard = 0; guard < 80 && (await d.inspect()).mode === 'combat'; guard++) {
       const state = await d.inspect();
       if (state.combat?.outcome) { await d.pick(c => c.id === 'onward', 'go on'); break; }
@@ -138,7 +142,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the interior walk, in the browser',
       if (picked.length < 2 && await w.count('.fight .hand-menu [data-action="attack"]')) {
         await d.click('.fight .hand-menu [data-action="attack"]');
         const targets = page.locator('.fight .foes .fighter.target');
-        const n = await targets.count();
+        const n = await targets.count(); foes = Math.max(foes, n);
         if (n) {
           const at = picked.length % n, id = await targets.nth(at).getAttribute('data-fighter');
           if (picked.length === 1) { await w.shot('06-the-target-changed'); }
@@ -153,8 +157,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the interior walk, in the browser',
       await d.key('t');
     }
     expect((await d.inspect()).mode).not.toBe('combat');
-    if (picked.length > 1) { expect(new Set(picked).size).toBeGreaterThan(1); steps.push('target changed'); }
+    expect(picked.length).toBeGreaterThan(0);
+    if (picked.length > 1 && foes > 1) { expect(new Set(picked).size).toBeGreaterThan(1); steps.push('target changed'); }
     // The place as it was after the fight: still inside, its compass and its lenses.
+    await w.to('region__s2_u_warren');
     expect(await w.place()).toBe('region__s2_u_warren');
     expect(await w.sizes(() => w.inside())).toEqual(Interior.sizes.map(() => Interior.within));
     await w.shot('07-after-the-fight'); steps.push('after the fight');

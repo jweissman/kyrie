@@ -10,6 +10,8 @@ export interface ForecastFacts { dark: boolean; ours: [string, number, string[]]
   level: number; kit: string; terms: string; down: string[] }
 // Who is meant by an id, as the cause says them: you (the one who plays), or by name.
 export type Named = (id: string) => { name: string; you: boolean };
+// A clause of a cause, and which way what it tells moves a fight for the company: better, worse, or either.
+type Way = 1 | 0 | -1; type Clause = readonly [string, Way];
 // A forecast as last reckoned for one band and one question (the company attacking it, or it falling on the company):
 // its danger, the facts it stood on, and why it changed there, told while they stand.
 export interface Memo { danger: string; facts: string; was: ForecastFacts; cause?: string }
@@ -47,23 +49,32 @@ export class ForecastCause {
     string | undefined {
     const memo = memos.get(band), facts = JSON.stringify(now.facts);
     if (memo?.facts === facts && memo.danger === now.danger) { return memo.cause; }
-    const cause = memo && memo.danger !== now.danger ? this.said(memo.was, now.facts, names) ?? this.otherwise
-      : undefined;
+    const cause = memo && memo.danger !== now.danger ? this.said(memo.was, now.facts, names,
+      this.way(memo.danger, now.danger)) ?? this.otherwise : undefined;
     memos.set(band, { danger: now.danger, facts, was: now.facts, ...cause ? { cause } : {} });
     return cause;
   }
   // Said where nothing the player can see changed, but the forecast did (what a fighter has made ready, the band's
   // own kit): still a cause, never silence.
   static readonly otherwise = 'things stand otherwise';
-  // What changed from before to now, as at most two clauses ("you are hurt and Wenna Hale is down").
-  static said(before: ForecastFacts, now: ForecastFacts, names: Named): string | undefined {
-    const all = [...before.dark === now.dark ? [] : [now.dark ? 'you are in the dark' : 'you have a light'],
+  // What changed from before to now, as at most two clauses ("you are hurt and Wenna Hale is down"): of a fight that
+  // came to look better or worse (toward), nothing that would have made it look the other way ("Now that Wenna Hale is
+  // hurt, they are no match for you").
+  static said(before: ForecastFacts, now: ForecastFacts, names: Named, toward: Way = 0): string | undefined {
+    const all: Clause[] = [...before.dark === now.dark ? []
+      : [now.dark ? ['you are in the dark', -1] as const : ['you have a light', 1] as const],
       ...this.company(before, now, names), ...this.under(before, now, names),
-      ...now.level > before.level ? ['you are more seasoned'] : [],
-      ...now.kit === before.kit ? [] : ['you are armed otherwise'], ...this.band(before, now),
-      ...now.terms === before.terms ? [] : ['the terms of it are other']];
-    return all.length ? [...new Set(all)].slice(0, 2).join(' and ') : undefined;
+      ...now.level > before.level ? [['you are more seasoned', 1] as const] : [],
+      ...now.kit === before.kit ? [] : [['you are armed otherwise', 0] as const], ...this.band(before, now),
+      ...now.terms === before.terms ? [] : [['the terms of it are other', 0] as const]];
+    const why = all.filter(([, way]) => way === 0 || toward === 0 || way === toward).map(([text]) => text);
+    return why.length ? [...new Set(why)].slice(0, 2).join(' and ') : undefined;
   }
+  // Which way a danger went: 1 to a better fight for the company, -1 to a worse.
+  private static way(from: string, to: string): Way {
+    return Math.sign(this.order.indexOf(from) - this.order.indexOf(to)) as Way;
+  }
+  private static readonly order = ['slight', 'fair', 'hard', 'grave', 'deadly'];
   // The text a reckoning says with its cause: "Now that you have a light, it is no match for you." (A failed word's row
   // says its own words before it: ChoiceFight.)
   static told(text: string, cause: string): string {
@@ -72,42 +83,52 @@ export class ForecastCause {
     return `Now that ${cause}, ${[lower, ...rest].join(' ')}`;
   }
   // Who of the company joined, fell, came back up, left, was hurt or mended.
-  private static company(before: ForecastFacts, now: ForecastFacts, names: Named): string[] {
+  private static company(before: ForecastFacts, now: ForecastFacts, names: Named): Clause[] {
     const was = new Map(before.ours.map(([id, hp]) => [id, hp])), is = new Set(now.ours.map(([id]) => id));
-    const out: [string, string, string][] = [];
+    const out: [string, string, string, Way][] = [];
     for (const [id] of now.ours) {
-      if (!was.has(id)) { out.push(before.down.includes(id) ? [id, 'are up again', 'is up again'] : [id, 'are here', 'is beside you']); }
+      if (!was.has(id)) { out.push(before.down.includes(id) ? [id, 'are up again', 'is up again', 1] : [id, 'are here', 'is beside you', 1]); }
     }
     for (const [id] of before.ours) {
-      if (!is.has(id)) { out.push(now.down.includes(id) ? [id, 'are down', 'is down'] : [id, 'are alone', 'is gone']); }
+      if (!is.has(id)) { out.push(now.down.includes(id) ? [id, 'are down', 'is down', -1] : [id, 'are alone', 'is gone', -1]); }
     }
     for (const [id, hp] of now.ours) {
       const then = was.get(id);
-      if (then !== undefined && hp !== then) { out.push(hp < then ? [id, 'are hurt', 'is hurt'] : [id, 'are mended', 'is mended']); }
+      if (then !== undefined && hp !== then) {
+        out.push(hp < then ? [id, 'are hurt', 'is hurt', -1] : [id, 'are mended', 'is mended', 1]);
+      }
     }
-    return out.map(([id, you, they]) => { const n = names(id); return n.you ? `you ${you}` : `${n.name} ${they}`; });
+    return out.map(([id, you, they, way]) => {
+      const n = names(id); return [n.you ? `you ${you}` : `${n.name} ${they}`, way] as const;
+    });
   }
   // What the company is under that it was not (a light carried, a poison), by its name, or is no longer.
-  private static under(before: ForecastFacts, now: ForecastFacts, names: Named): string[] {
-    const was = new Map(before.ours.map(([id, , c]) => [id, new Set(c)])), out: string[] = [];
+  private static under(before: ForecastFacts, now: ForecastFacts, names: Named): Clause[] {
+    const was = new Map(before.ours.map(([id, , c]) => [id, new Set(c)])), out: Clause[] = [];
     for (const [id, , conditions] of now.ours) {
       const then = was.get(id);
       if (!then) { continue; }
-      const n = names(id), who = n.you ? 'you' : n.name;
+      const n = names(id), who = n.you ? 'you' : n.name, be = `${who} ${n.you ? 'are' : 'is'}`;
       const lit = conditions.find(c => !then.has(c) && /lit$/.test(c));
-      if (lit) { out.push(`${who} ${n.you ? 'go' : 'goes'} by ${lit.replace(/lit$/, '')}light`); continue; }
+      if (lit) { out.push([`${who} ${n.you ? 'go' : 'goes'} by ${lit.replace(/lit$/, '')}light`, 1]); continue; }
       const come = conditions.find(c => !then.has(c)), gone = [...then].find(c => !conditions.includes(c));
-      if (come) { out.push(`${who} ${n.you ? 'are' : 'is'} ${Conditions.name(come).toLowerCase()}`); } else if (gone) {
-        out.push(`${who} ${n.you ? 'are' : 'is'} no longer ${Conditions.name(gone).toLowerCase()}`);
+      if (come) { out.push([`${be} ${this.state(come)}`, this.tones[Conditions.tone(come)]]); } else if (gone) {
+        out.push([`${be} no longer ${this.state(gone)}`, -this.tones[Conditions.tone(gone)] as Way]);
       }
     }
     return out;
   }
+  private static readonly tones = { help: 1, hurt: -1, neutral: 0 } as const;
+  // A condition as one is in it: "poisoned", but "under Owl's Wisdom" where its name is a spell's, not a state's.
+  private static state(id: string): string {
+    const name = Conditions.name(id);
+    return Conditions.spell(id) ? `under ${name}` : name.toLowerCase();
+  }
   // Who of the band stands, and how hurt.
-  private static band(before: ForecastFacts, now: ForecastFacts): string[] {
+  private static band(before: ForecastFacts, now: ForecastFacts): Clause[] {
     const was = new Map(before.foes);
-    if (now.foes.length < before.foes.length) { return ['fewer of them stand']; }
-    if (now.foes.length > before.foes.length) { return ['more of them have come']; }
-    return now.foes.some(([id, hp]) => hp < (was.get(id) ?? hp)) ? ['they are hurt'] : [];
+    if (now.foes.length < before.foes.length) { return [['fewer of them stand', 1]]; }
+    if (now.foes.length > before.foes.length) { return [['more of them have come', -1]]; }
+    return now.foes.some(([id, hp]) => hp < (was.get(id) ?? hp)) ? [['they are hurt', 1]] : [];
   }
 }

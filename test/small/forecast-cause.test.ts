@@ -20,6 +20,11 @@ describe('why a forecast changed', () => {
     expect(ForecastCause.said(facts(), facts({ foes: [['g1', 7]] }), names)).toBe('fewer of them stand');
     expect(ForecastCause.said(facts(), facts(), names)).toBeUndefined();
   });
+  it('says who is under a spell by the spell\'s name, and who is in a state by the state\'s', () => {
+    const under = (id: string) => ForecastCause.said(facts(), facts({ ours: [['tam', 16, []], ['wenna', 13, [id]]] }), names);
+    expect(['Owl\'s Wisdom', 'shield_of_faith', 'poisoned'].map(under)).toEqual(['Wenna Hale is under Owl\'s Wisdom',
+      'Wenna Hale is under Shield of Faith', 'Wenna Hale is poisoned']);
+  });
   it('tells it only where the danger changed, again while the facts stand, and none at the first reckoning', () => {
     const game = new Map<string, Memo>();
     expect(ForecastCause.of(game, 'g', { danger: 'hard', facts: facts() }, names)).toBeUndefined();
@@ -29,6 +34,14 @@ describe('why a forecast changed', () => {
     expect(ForecastCause.of(game, 'g', { danger: 'deadly', facts: facts({ ours: [['tam', 3, []]], down: ['wenna'] }) },
       names)).toBeUndefined();
     expect(ForecastCause.of(game, 'g', { danger: 'hard', facts: facts({ kit: '["x"]' }) }, names)).toBe('Wenna Hale is up again and you are mended');
+  });
+  it('never gives for a fight that looks better what would have made it look worse', () => {
+    const game = new Map<string, Memo>(), at = (over: Partial<ForecastFacts>, danger: string) =>
+      ForecastCause.of(game, 'g', { danger, facts: facts(over) }, names);
+    at({}, 'hard');
+    expect(at({ ours: [['tam', 16, []], ['wenna', 4, []], ['laucian', 12, []]] }, 'slight')).toBe('Laucian is beside you');
+    expect(at({ ours: [['tam', 16, []], ['wenna', 2, []], ['laucian', 12, []]] }, 'fair')).toBe('Wenna Hale is hurt');
+    expect(at({ ours: [['tam', 16, []], ['wenna', 1, []], ['laucian', 12, []]] }, 'slight')).toBe(ForecastCause.otherwise);
   });
   it('says it before what the reckoning says', () => {
     expect(ForecastCause.told('They are more than you can take.', 'you are hurt'))

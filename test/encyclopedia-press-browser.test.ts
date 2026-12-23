@@ -9,7 +9,8 @@ import { MonoBrowser } from './support/mono-browser';
 // One press on the title's book opens the encyclopedia (OR-8653, the owner, 15 December: a single click on it "never
 // opens it"): as the title is still coming up after the studio's mark, when a press on anything but a way in only
 // brings the ways in (TitlePage.useBeat: the rail's marks were not counted among them until 16 December), and once it
-// stands. By a mouse at a desktop's size and by a finger on a phone, each press where the mark is, once.
+// stands. Its front door comes over the title: it had been a window of its own, refused without a word in an app's page
+// or a framed one. By a mouse at a desktop's size and by a finger on a phone, each press where the mark is, once.
 class Book {
   static readonly mark = '.title-rail [data-action="encyclopedia"]';
   // Where the mark is, laid out though the title is still coming up.
@@ -24,8 +25,8 @@ class Book {
     await page.waitForFunction(b => !!document.querySelector(`.beat-${b}`), beat, { polling: 10, timeout: 60000 });
     const { x, y } = await Book.at(page);
     await (touch ? page.touchscreen.tap(x, y) : page.mouse.click(x, y, { delay: 60 }));
-    await page.waitForSelector('[data-mode="book"]', { timeout: 5000 }).catch(() => null);
-    return page.getAttribute('[data-mode]', 'data-mode');
+    const door = await page.waitForSelector('.enc-overlay iframe', { timeout: 5000 }).catch(() => null);
+    return door ? await door.getAttribute('src') : page.getAttribute('[data-mode]', 'data-mode');
   }
 }
 describe.skipIf(!process.env.KYRIE_BROWSER)('the title\'s book', () => {
@@ -45,6 +46,6 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the title\'s book', () => {
       expect(errors).toEqual([]);
       await page.close();
     }
-    expect(opened).toEqual(['reveal: book', 'ready: book']);
+    expect(opened).toEqual(['reveal', 'ready'].map(beat => `${beat}: encyclopedia/index.html`));
   }, 240000);
 });

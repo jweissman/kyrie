@@ -59,7 +59,7 @@ const cases: Case[] = [
       'Take Dunnet’s marked cart-way past the sluice',
       'Stop Surveyor Stour at the water-measure']],
   ['thrume', 'thrume', 'thrume', 'lantern_back', 'salt_road', 'holding(actor, hush_stone)',
-    '5c5b7a328dfefead', [
+    'f0fd903dd7fed3ee', [
       'Lift the board at the end of the salt seam',
       'Offer the blank coin as the price of an empty bed',
       'Show the company’s place on the Ash board',
@@ -192,7 +192,8 @@ async function digest(c: Case): Promise<string> {
 // that harms the undead no longer counted for that against living men (Tactics.score, Targeting.eligible).
 // Re-pinned 28 December (OR-10497, techniques along the levels), each compared path by path against main: six moved by
 // their fight's blows alone, and where a foe's "Attack" row stands in skerrow and thrume; winter-in-carth's by its bard
-// preparing no Charm Person, learned at the second level now.
+// preparing no Charm Person, learned at the second level now. And thrume's again by its fight's blows alone, a hold
+// weighed by its chance and its length (OR-10500).
 describe('the Ash\'s count, staged in thirteen ways in, plays as it did', () => {
   for (const c of cases) {
     it(`${c[0]}: every way through its count, as the player has it, as before`, async () => {

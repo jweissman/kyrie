@@ -131,7 +131,7 @@ export class BookPages {
       aside: b.chapters.map(c => EncyclopediaBooks.title(c)).join(' · ') }));
     return { id: 'book', ask: BookPages.asks, chosen: rows[0]!.id, back: 'back',
       line: seasoned ? 'A reference for travellers: what anyone might read of Imbar.' : EncyclopediaBooks.keptSaid,
-      rows: [...rows, { id: 'search', label: 'Look something up', said: 'Look something up, opens apart',
+      rows: [...rows, { id: 'search', label: 'Look something up', said: 'Look something up',
         act: { kind: 'read', href: 'encyclopedia/index.html' } },
       { id: 'back', label: 'Back', act: { kind: 'title' } }] };
   }
@@ -140,7 +140,7 @@ export class BookPages {
   private static book(b: Book, from: BookSources): Omit<EnginePage, 'hints'> {
     const rows = b.chapters.map(c => BookPages.subject(c, from));
     return { id: 'book', ask: b.title, chosen: rows[0]!.id, back: 'back', line: b.lede,
-      rows: [...rows, { id: 'whole', label: 'The whole book', said: 'The whole book, opens apart',
+      rows: [...rows, { id: 'whole', label: 'The whole book', said: 'The whole book',
         act: { kind: 'read', href: `encyclopedia/${b.id}.html` } },
       { id: 'back', label: 'The books', act: { kind: 'book', at: BookPages.shelf } }] };
   }

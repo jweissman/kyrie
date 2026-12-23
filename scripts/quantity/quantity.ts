@@ -63,7 +63,7 @@ export class Quantity {
       for (const seed of seeds) { r.delved.push(await QuantityDelver.walk(seed)); console.error(`delved ${seed}`); }
     }
     if (groups.includes('expeditions')) {
-      const lives = await QuantityExpeditions.lives();
+      const lives = await QuantityExpeditions.lives(undefined, QuantityExpeditions.wider);
       r.expeditions = lives.trips;
       r.ladder = lives.ladder;
       r.takes = lives.takes;

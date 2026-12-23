@@ -39,7 +39,9 @@ interface Sides { ours: Creature[]; foes: Creature[]; key: ForecastKey; id: stri
 // What one game's forecasts keep (OR-7320): made afresh when another game is reckoned (another world, or another life:
 // its seed), so that nothing one game reckoned is read in another (campaign isolation), and let go with it. A copy of
 // the game played beside it (a what-if: PlaySession.copy) is the same game, and reads what the game has made ahead.
-interface Scope { owner?: string; reckoned: ForecastKept<Reckoning>; verdicts: ForecastKept<boolean>;
+// Its rules made anew as a story is installed in play let its forecasts go but not what was last said of each band
+// (causes), the game's own: a band deadly before and slight after had been told with no word why (OR-10551).
+interface Scope { owner?: string; game?: string; reckoned: ForecastKept<Reckoning>; verdicts: ForecastKept<boolean>;
   asked: ForecastKept<boolean>;
   under: ForecastKept<Trial[]>; tried: ForecastKept<Trial>; foreseen: Map<string, Reckoning>;
   braced: ForecastKept<Sides>; causes: Map<string, Memo>;
@@ -213,8 +215,11 @@ export class DangerSense {
       braced: new ForecastKept(200), causes: new Map() };
   }
   private static within(campaign: CampaignView): void {
-    const owner = JSON.stringify([campaign.module.id, campaign.readout.seed, ForecastKeys.rules(campaign.catalog)]);
-    if (this.scope.owner !== owner) { this.scope = this.fresh(owner); }
+    const game = JSON.stringify([campaign.module.id, campaign.readout.seed]), was = this.scope;
+    const owner = `${game}:${ForecastKeys.rules(campaign.catalog)}`;
+    if (was.owner !== owner) {
+      this.scope = { ...this.fresh(owner), game, ...was.game === game ? { causes: was.causes } : {} };
+    }
   }
   // Every forecast let go, as a host starting over would (and a spec, to make one afresh beside the one kept).
   static forget(): void { this.scope = this.fresh(); }

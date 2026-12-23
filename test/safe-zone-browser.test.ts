@@ -88,8 +88,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the safe zone', () => {
       await p.to('region__s2_u_cellar');
       await driver.pick(c => /light|Light/.test(c.label), 'a light');
       await p.check('cellar');
-      await p.to('region__s2_u_warren');
-      await driver.pick(c => c.id === 'region__s2_u_rats/0:Attack', 'the rats');
+      // The nest's buck: by a light the warren's two rats are a warrior's in one act (Foregone).
+      await p.to('region__s2_u_warren'); await p.to('region__s2_u_nest');
+      await driver.pick(c => c.id === 'region__s2_u_buck/0:Attack', 'the buck');
       let fought = false;
       for (let guard = 0; guard < 200; guard++) {
         const state = await driver.inspect();
@@ -101,8 +102,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the safe zone', () => {
         else if (state.combat?.outcome) { await p.check('fight-end'); await driver.pick(c => c.id === 'onward', 'go on'); }
         else { await page.waitForTimeout(20); }
       }
+      expect(fought).toBe(true);
       await p.check('after-fight');
-      await p.to('region__s2_u_cellar'); await p.to('region__s2_u_store'); await p.to('region__s2_green');
+      await p.to('region__s2_u_warren'); await p.to('region__s2_u_cellar'); await p.to('region__s2_u_store'); await p.to('region__s2_green');
       // Out by the map to the next hex, and back into Fenkeep's own country (a1: hex 89) by its step.
       await driver.mode('m');
       await page.waitForSelector('.field-land.board[data-board="ready"]', { timeout: 180000 });

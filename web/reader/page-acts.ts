@@ -26,8 +26,9 @@ export class PageActs {
       case 'set': PageActs.set(app, act); return;
       // The file is chosen through the page's own hidden field (#load), as a label had opened it.
       case 'file': document.getElementById('load')?.click(); return;
-      // Drawn as a link, which opens it apart; sent, it is opened so too.
-      case 'read': window.open(act.href, '_blank', 'noopener'); return;
+      // The encyclopedia's own front door, over the page it is opened from, in either client (EncyclopediaOverlay): a
+      // window of its own is refused without a word where the page is an app's or framed in another's (OR-8653).
+      case 'read': app.setState({ entry: act.href }); return;
       // A page of the encyclopedia in the frame (BookPages, OR-2514): where in it, the engine's to say.
       // Its content fetched as the books open (BookContent, OR-8504).
       case 'book': BookContent.load(app); app.setState({ phase: 'book', book: act.at }); return;

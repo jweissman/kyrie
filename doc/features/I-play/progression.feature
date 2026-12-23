@@ -105,7 +105,7 @@ Feature: Levels and growth
     Spec: test/small/duel-loops.test.ts
     In: a calling's trail
     Test: begins with no more than four techniques beside its guard, and gains something at least every three levels
-    Status: closed (28 Dec): a warrior begins with Guard, Taunt and Second Wind and comes to Cleave at the second
+    Status: closed (28 Dec): a warrior begins with Guard, Cleave and Second Wind and comes to Taunt at the second
       level, Sweep at the fourth and the charge at the sixth; a thief comes to Backstab at the second, opening every
       fight hidden, and to Hide at the third; a bard begins with Inspire and Cure, and comes to Charm at the second,
       Taunt at the third, Riposte at the fifth

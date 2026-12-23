@@ -19,7 +19,9 @@ beforeAll(async () => {
 describe('the first fights of the reference loop', () => {
   it('are two in every life, and each leaves something the world keeps beyond the experience it gave', () => {
     for (const w of walks) {
-      expect([w.seed, w.player, w.fights.length]).toEqual([w.seed, w.player, 2]);
+      // Or one, where the second band met was talked round (s4's gold-follower: the crossing's goblins).
+      expect([w.seed, w.player, Math.min(2, w.fights.length + w.talked), w.fights.length > 0])
+        .toEqual([w.seed, w.player, 2, true]);
       for (const f of w.fights) {
         expect([w.seed, w.player, f.command, f.traces.length > 0]).toEqual([w.seed, w.player, f.command, true]);
       }

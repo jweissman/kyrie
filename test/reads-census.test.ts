@@ -132,6 +132,8 @@ import kept from '../ratchets.json';
 // groundings asked again 2,590 -> 2,588, nothing 2,144 -> 2,141 and settled unmet 1,701 -> 1,698, each settled unmet
 // before and no longer asked; rules and held the same. Its knot in order (OR-9506), its acts waiting on the stake they
 // serve: groundings 2,588 -> 2,582, nothing 2,141 -> 2,135 and settled unmet 1,698 -> 1,692, the same six fewer.
+// trail-1228 (OR-8127, 28 December): what a company has done is heard of in the two nearest towns, and a story the
+// land grew in the nearest: the shared rules that say who has heard are solved as a day turns, rules 4,021 -> 4,033.
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();

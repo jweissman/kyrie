@@ -38,6 +38,12 @@ export class Conditions {
   static helps(id: string): boolean { return this.tone(id) === 'help'; }
   static law(id: string): boolean { return !!this.of(id)?.law; }
   static name(id: string): string { return this.of(id)?.name ?? id; }
+  // Named for the spell that lays it (Owl's Wisdom, Shield of Faith), so that one stands under it, not one is it: a
+  // spell's own effect, which no catalog lists, or a condition whose source is the spell of its own name.
+  static spell(id: string): boolean {
+    const c = this.of(id);
+    return !c || c.source?.srd35 === `spell:${c.name.toLowerCase().replaceAll(' ', '-')}`;
+  }
   private static sum(record?: Record<string, number>): number {
     return Object.values(record ?? {}).reduce((sum, value) => sum + Math.sign(value), 0);
   }

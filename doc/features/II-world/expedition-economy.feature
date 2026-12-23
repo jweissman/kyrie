@@ -200,3 +200,14 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       the resources and their loops written down as a tabletop sheet, then played by the bots over five expeditions | the owner, 19 December (asks/2026-12-19-opening-variation-economy.md (archived: docs-decisions-2026-12-28))
     Status: open (19 Dec)
     When: M22-beta, World
+
+  @OR-10550 @P1 @requirement
+  Scenario: The second rung comes within six expeditions, and the fifth is worth making, over eleven lives
+    Wanted: The purse was read over three lives, and three are a lottery: s0's after five trips read 295, 119 and 818
+      under changes that hardly touched a fight of the first level. Over eleven the median purse is 249 after five
+      (main's 140), the second rung comes after seven expeditions (main's twelve) and the fifth brings home 20 (main's
+      nothing), against the bands of three to six and of 26 (OR-1124, OR-1622). What a life that stands still at the
+      first level can still do (OR-10543), what each level holds, and what the world does while the company is away;
+      the world gate holds the two readings by ratchet until then | the lead, 28 December
+    Status: open (28 Dec)
+    When: M22-beta, Game

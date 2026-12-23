@@ -1,8 +1,8 @@
 import { useEffect, useRef, type MouseEvent } from 'react';
 import type { ReaderApp } from './reader-app';
 
-// The encyclopedia while a game is played: an entry opens over the game, in the game, and is put away to go on where
-// one was (the owner's play of 10 November: an entry had taken the player out of the game to another page). What opens
+// The encyclopedia while a game is played, and from the title and Options (PageActs' read, OR-8653): an entry opens over
+// the game, in the game, and is put away to go on where one was (the owner's play of 10 November: an entry had taken the player out of the game to another page). What opens
 // is the one encyclopedia, the books' own pages (encyclopedia/), at the entry play linked to (the front door's ?id=
 // takes it to its own reading view): its rail of books and chapters, its front door, and its chapter listings
 // (the owner, 14 December: "it shouldn't have to use the menu action items to
@@ -12,9 +12,9 @@ import type { ReaderApp } from './reader-app';
 // books' parchment throughout (OR-8507), never a slab on the glass.
 export class EncyclopediaOverlay {
   static readonly link = 'a[href^="encyclopedia/"]';
-  // A link into the encyclopedia, clicked in play: opened over the game, not followed.
+  // A link into the encyclopedia: opened over the page it is on, not followed.
   static caught(app: ReaderApp, e: MouseEvent): void {
-    if (app.state.phase !== 'play' || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { return; }
+    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { return; }
     const a = (e.target as HTMLElement).closest?.<HTMLAnchorElement>(EncyclopediaOverlay.link);
     if (!a) { return; }
     e.preventDefault();

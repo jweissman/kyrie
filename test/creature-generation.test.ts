@@ -51,7 +51,7 @@ describe('compositional creature generation', () => {
       expect(c).not.toHaveProperty('team');
     }
     const enemy = new Content('class').character('thief', 'enemy', 'goblins', 'goblin');
-    expect(enemy.abilities).toContain('backstab');
+    expect(enemy.abilities).toContain('dirty_trick');
     expect([enemy.classId, enemy.raceId]).toEqual(['thief', 'goblin']);
     expect(() => new Content('class').character('warrior', 'enemy', 'goblins', 'goblin')).toThrow('cannot be a warrior');
   });

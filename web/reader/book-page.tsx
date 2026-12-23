@@ -111,8 +111,8 @@ export class BookPage {
       : null;
   }
   private static peekId(row: PageRow): string { return `peek-${row.id.replace(/[^a-zA-Z0-9-]+/g, '-')}`; }
-  // A row as the engine gives it: a calling's by its figure, else its words alone; one that opens apart a link saying
-  // so; the way back marked as Escape's.
+  // A row as the engine gives it: a calling's by its figure, else its words alone; the whole book a link, opened
+  // over the page (EncyclopediaOverlay); the way back marked as Escape's.
   private static row(page: EnginePage, row: PageRow, take: BookGo) {
     const own = { 'data-nav': true, ...row.said ? { 'aria-label': row.said } : {},
       ...row.say ? { 'aria-describedby': BookPage.peekId(row) } : {},
