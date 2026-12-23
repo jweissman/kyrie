@@ -135,6 +135,15 @@ export class CompanySenses {
     return AimWords.strangers(campaign.world, o).includes(who) ? AimWords.whereabouts(campaign.world, who)[0]
       : undefined;
   }
+  // The same, as a row leads there from where the company stands (here): on the way to the town the words name, any
+  // way toward it; once in that town, only to a room that says whose it is (Finnan's house), never the lane he keeps
+  // on, which nobody has said (OR-881, OR-10897).
+  static toldFrom(campaign: CampaignView, o: Objective, who: string, here: string): string | undefined {
+    const at = this.toldAt(campaign, o, who), w = campaign.world;
+    if (!at || AimWords.holding(w, at) !== AimWords.holding(w, here)) { return at; }
+    const [name] = ObservationText.entity(w, who)?.name.split(', ') ?? [];
+    return name && ObservationText.entity(w, at)?.name.includes(name) ? at : undefined;
+  }
   // Whether someone is the company's own family (kin: the drover's son's mother), known before the life's first day.
   static family(campaign: CampaignView, who: string): boolean {
     const w = campaign.world;

@@ -334,7 +334,7 @@
     Retract at(woodcutter, {approach}). Assert at(woodcutter, {inn}). Retract at(brother, {approach}). Assert at(brother, {inn}).
   }
   Topic woodcutter_come with woodcutter "Ask the woodcutter whether she would come with you" when at(woodcutter, {inn}) and (wayIn(brother_carried) or wayIn(brother_tended)) and not willing(woodcutter, actor) and not travelsWith(woodcutter, actor) once {
-    Says "The woodcutter turns her axe over on her knees. 'He'll be a month in bed, and he'll talk the whole of it,' she says. 'I'd like to see what has his boot. I'll come.'".
+    Says "The woodcutter turns her axe over on her knees. 'He'll be a month in bed, and talk the whole of it,' she says. 'I'll come.'".
     On discuss { Assert willing(woodcutter, actor). Set hire(woodcutter) to 0. }
   }
   Topic woodcutter_inn with woodcutter "Sit with the woodcutter" when at(woodcutter, {inn}) and (wayIn(brother_carried) or wayIn(brother_tended)) once {

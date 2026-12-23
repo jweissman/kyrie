@@ -34,12 +34,12 @@ export class AimActing {
     const search = AimLeading.lies(campaign, AimLeading.stand(campaign, screen));
     // Whoever sells what opens the aim's way (the means), where the company knows they keep shop, never seen there yet
     // (OR-8980: Streamvillage's chandler, for Cloudtower's broken stair, the journey there laid and nothing gold).
-    // And someone never met whom the aim's own words place, there (CompanySenses.toldAt; OR-10897: the bell taken off
+    // And someone never met whom the aim's own words place, there (CompanySenses.toldFrom; OR-10897: the bell taken off
     // its nail, the money held by Finnan, woodwright at Streamhold, and no way out toward Streamhold gold).
     const step = new Set([...lead.next, ...about,
       ...lead.next.flatMap(id => byId.get(id)?.space ? [] : CompanyRecall.whereabouts(campaign, screen, id)
-        ?? (lead.source === 'means' ? CompanyRecall.shop(campaign, id) : def && CompanySenses.toldAt(campaign, def, id))
-        ?? [])]);
+        ?? (lead.source === 'means' ? CompanyRecall.shop(campaign, id) : def
+          && CompanySenses.toldFrom(campaign, def, id, screen.place.id)) ?? [])]);
     // Where the step is what bars the way, an act whose site is the bar acts on it too (the speaking door's words).
     const skip = lead.source === 'barred' ? ['actor'] : ['actor', 'site'];
     const bound = PlayerFrame.of(campaign).bound(skip);

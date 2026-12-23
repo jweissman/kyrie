@@ -15,9 +15,9 @@ import { Typography } from '../src/presentation/typography';
 // before.
 class Opened {
   static readonly party: Member[] = [{ name: 'Aud', raceId: 'human', classId: 'warrior' }];
-  static readonly origins = ['kin', 'order', 'debt', 'herbs', 'wanderer', 'map', 'lost', 'courier', 'drove', 'pans',
-    'weir'];
-  // The world each begins in: Kite holds the library's eight, Iscoed (the strategic atlas's) its own three.
+  static readonly origins = ['kin', 'order', 'debt', 'herbs', 'wanderer', 'map', 'lost', 'wager', 'courier', 'drove',
+    'pans', 'weir'];
+  // The world each begins in: Kite holds the library's nine, Iscoed (the strategic atlas's) its own three.
   static seed(origin: string): string { return AtlasOrigins.binders.includes(origin) ? 'iscoed' : 'kite'; }
   static async begin(origin: string, apart: boolean, host = new EngineHost(() => undefined)): Promise<Frame> {
     // The debt's chain is the salvage these cases walk (the inn's word, the place told of), not drawn (DebtShapes).

@@ -16,8 +16,8 @@ export class PageWalks {
   static readonly lives = [
     { name: 's0 warrior', seed: 's0', calling: 'warrior' }, { name: 's4 mage', seed: 's4', calling: 'mage' },
     { name: 's7 thief', seed: 's7', calling: 'thief' }, { name: 'g1 ranger', seed: 'g1', calling: 'ranger' },
-    // And a life begun in the undercroft, whose rats are a fight within a few presses (every new life begins in the
-    // oubliette, whose rats come only after the fire is banked and Kell taken).
+    // And a life begun in the undercroft, whose rats are a fight within a few presses (a new life begins on the way
+    // into its town: DR-376).
     { name: 's4 warrior, the undercroft', seed: 's4', calling: 'warrior', opening: 'undercroft' }];
   static readonly steps = 50;
   // A life of the census: made as the page makes one (a world, the calling, set out), then its question pressed.

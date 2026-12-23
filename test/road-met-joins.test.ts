@@ -30,9 +30,9 @@ describe('the one met on the way in', () => {
   }, 120000);
   // The pedlar comes along with one who saved his pack or bought it back, never with one who helped themselves to it
   // while he was robbed (the owner's playtest of 19 November, night: he had said "I'd sooner walk with someone who
-  // stops for a man in a ditch" to whoever had robbed him). p13 is a world whose road has the pedlar on it.
+  // stops for a man in a ditch" to whoever had robbed him). fen is a world whose road has the pedlar on it.
   it('robbed, would not come along', async () => {
-    const s = await DrawnWorld.start('p13', { origin: 'wanderer', party: [{ name: 'Wenna', raceId: 'human',
+    const s = await DrawnWorld.start('fen', { origin: 'wanderer', party: [{ name: 'Wenna', raceId: 'human',
       classId: 'warrior' }] }, NodeBundleSource.shared);
     const c = s.campaign, room = c.module.entities.find(e => /_taproom$/.test(e.id) && e.space)!.id;
     const put = (who: string) => [

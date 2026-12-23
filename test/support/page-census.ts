@@ -17,11 +17,13 @@ import { FightMoves } from '../../web/reader/stage/fight-moves';
 // in it everything pressable that is a menu action item: every button but a likeness (on the painting, act-glyph, or
 // among the people lens's faces) and the rail's marks (rail-mark: a lens, the diamond, Yourself, the compass, the
 // book), which change no world. A list the engine hints (rule 10: a shopkeeper's wares) is one item however many
-// entries it holds (data-list-hint).
-// Each page's kind, as its question asks it: the opening, the place at rest, Yourself's pages (the person
-// lens's, OR-8658: never walked until 28 December, five items on some), a lens over it, a talk, a trade, a fight.
-// Each page sums its items past four (rule 2), its phantoms (an item that is none of the question's rows: rule 1),
-// its repeated intentions among the four at rest (rule 5) and whether it carries a list hint (rule 10).
+// entries it holds (data-list-hint). Each page's kind, as its question asks it: the opening, the place at rest,
+// Yourself's pages (the person lens's, OR-8658: never walked until 28 December, five items on some), a lens over it, a
+// talk, a trade, a fight. Each page sums its items past four (rule 2), its phantoms (an item that is none of the
+// question's rows: rule 1), its repeated intentions among the four at rest (rule 5) and whether it carries a list hint
+// (rule 10). A counter's list is the one the rule is for (AGENTS.md: "long lists only where the engine hints one, as a
+// store"), so a trade's is not summed: since a life begins in its town (DR-376) the walks trade ten times where they
+// had four, and none the worse.
 export type Kind = 'opening' | 'rest' | 'self' | 'lens' | 'talk' | 'trade' | 'fight';
 export interface Item { id: string; label: string; list?: string }
 export interface Page { kind: Kind; items: Item[]; over: number; phantoms: Item[]; repeats: string[]; list: boolean }
@@ -190,7 +192,7 @@ export class PageCensus {
     for (const p of pages) {
       const t = out[p.kind];
       t.pages++; t.over += p.over; t.phantoms += p.phantoms.length; t.repeats += p.repeats.length;
-      t.lists += p.list ? 1 : 0; t.most = Math.max(t.most, p.items.length);
+      t.lists += p.list && p.kind !== 'trade' ? 1 : 0; t.most = Math.max(t.most, p.items.length);
       const why = [p.over ? `${p.items.length} items` : '', p.phantoms.length
         ? `phantoms ${p.phantoms.map(x => `${x.id} «${x.label}»`).join(', ')}` : '',
       p.repeats.length ? `repeated ${p.repeats.join(', ')}` : ''].filter(Boolean).join('; ');
