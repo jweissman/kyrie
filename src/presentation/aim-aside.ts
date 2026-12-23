@@ -2,7 +2,9 @@ import type { CampaignView } from '../campaign-view';
 import { type Objective, EntityIndex, ModuleWriter, Spatial } from 'kyr-lang';
 import { PlayerRevision } from './player-revision';
 import type { Screen } from './screen-types';
-import type { Candidate } from './promotion';
+import { Promotion, type Candidate } from './promotion';
+import type { Continuance } from './aim-continuity';
+import type { Promoted } from './glance-types';
 import { AimLeading, type AimLead } from './aim-lead';
 import type { Stand } from './stand';
 import { Unread } from './unread';
@@ -304,6 +306,12 @@ export class AimAside {
   private static been(campaign: CampaignView, place: string): boolean {
     const byId = EntityIndex.of(campaign.module.entities).byId;
     return [...VisitedPlaces.of(campaign, campaign.playerActor ?? 'party')].some(id => KnownWays.within(byId, id, place));
+  }
+  // Led to at a risk, its row drawn with what it risks, in no gold: the page never names a way it does not offer
+  // (OR-10562: a dragon challenged, "Attack Avarrax: your aim's way, at a risk", and no such row).
+  static led(acts: Promoted[], row: Promoted): { acts: Promoted[]; continuance: Continuance } {
+    return { acts: acts.some(a => a.choice === row.choice) ? acts : [...acts.slice(0, Promotion.all - 1), row],
+      continuance: { kind: 'led', witness: row.choice, said: this.risky(row.label) } };
   }
   static risky(way: string): string { return `${way}: your aim's way, at a risk.`; }
   // The way on to the aim's step, but into a fight that could end the company, or with no coming back: that said, never

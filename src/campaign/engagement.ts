@@ -123,9 +123,10 @@ export class Engagement {
     // Run from, it is run from whoever else fell on the company there as it fought (see withdraw): not come at again,
     // and not said to (OR-10185).
     const others = ran ? this.foes(host).filter(f => f !== foe) : [];
-    // Its own coming, told as the fight opened, is not said again over the place the company ran to.
-    const gone = new Set([...others.map(f => this.announced(host, f, (fight.perceptions ?? []).filter(p => p.kind === 'event')).text),
-      ...ran ? [this.told(host, foe)] : []]);
+    // Its own coming, told as the fight opened, is not said again over the place the company ran to, nor over a fight
+    // it lost, where the foe still stands to be said to come (OR-10563: "The four wardens come at you!" twice).
+    const gone = new Set([this.told(host, foe), ...others.map(f =>
+      this.announced(host, f, (fight.perceptions ?? []).filter(p => p.kind === 'event')).text)]);
     for (const f of others) { changes.push({ kind: 'retract', call: ModuleWriter.call('assails', f, player) }); }
     const here = world.one('at', player);
     const back = ran ? this.cameFrom([...host.history, fight], player, here) : undefined;

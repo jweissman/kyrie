@@ -30,8 +30,8 @@ describe('Sallowfield, under the count', () => {
 
   it('can fall on the purser\'s cart', async () => {
     const j = await purser('reach-sallowfield-fight');
-    const prose = await j.play('Fall on the purser');
-    expect(prose).toMatch(/come at you/);
+    await j.play('Fall on the purser');
+    expect(j.latest).toMatch(/come at you/);
   }, 9000);
 
   it('a captain whose debts were heard may send the purser home', async () => {
