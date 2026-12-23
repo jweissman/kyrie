@@ -27,7 +27,8 @@ import { AimWaits } from './aim-waits';
 import { WayPast } from './way-past';
 import { AimKindle } from './aim-kindle';
 import { SnareRound } from './snare-round';
-import { HeldLead } from './held-lead';
+import { HeldLead } from './held-lead'; import { HeldActs } from './held-acts';
+import { CompanySenses } from './company-senses';
 import type { AimStand } from './aim-stand';
 
 // How the aim followed goes on from here (the owner's trust contracts, 18 November, B: "Gold must not vanish silently
@@ -158,7 +159,10 @@ export class AimContinuity {
   }
   // The aim's end across the hex held by what is beyond the company (AimAside.far): that said, and what is nearer
   // leads; with nothing nearer to lead, the aim's way after all, first and in no gold, the danger said (OR-10761).
-  private static risked(campaign: CampaignView, screen: Screen, at: Led, said: string): Aimed {
+  // Never a way to an adventure known by hearsay alone in its place (OR-10727): only its head is in the world until it
+  // is come to, so that nothing can say whether what is there is beyond the company too.
+  private static risked(campaign: CampaignView, screen: Screen, far: Led, said: string): Aimed {
+    const at = { ...far, acts: far.acts.filter(a => !CompanySenses.heardOnly(campaign, HeldActs.to(a) ?? '')) };
     if (this.nearer(at.acts).length) { return this.besaid(campaign, at, said); }
     const { acts } = this.aimed(campaign, screen, at), gold = acts.find(a => a.continues);
     if (!gold) { return this.besaid(campaign, { ...at, acts }, said); }
