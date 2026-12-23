@@ -1,4 +1,5 @@
-import { type Call, type Entity, type World, Spatial } from 'kyr-lang';
+import type { Call, Entity, World } from 'kyr-lang';
+import { HexBoundary } from '../hex-boundary';
 
 // A site's outsides: each place outside any site that a way joins to one of its rooms (the barrow's mound beside the
 // wood), with the site it leads into. Read once for the ways of a world as they stand (the same list from one world
@@ -42,7 +43,7 @@ export class SiteOutsides {
     return now;
   }
   static siteOf(byId: Map<string, Entity>, id: string): string | undefined {
-    return Spatial.ancestry(byId, id).find(a => a.space?.kind === 'site')?.id;
+    return HexBoundary.siteOf(byId, id);
   }
   // Every place within a site, with its site, in the module's order: found once for a module's entities (an aim's
   // keeper looked for had walked up from every entity of the world, ten thousand of them, for every glance).
