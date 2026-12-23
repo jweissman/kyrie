@@ -1,0 +1,2 @@
+{ "id": "wager", "title": "The wager", "experience": 300, "fits": { "standings": ["commoner", "hero"] }, "binder": "wager", "source": "origin.kyr", "background": "drifter", "coin": 6,
+  "choice": "You said, in front of a full taproom at {home}, that you would go down into {work} and come out again. It is written down now, with twelve coin on it." }
