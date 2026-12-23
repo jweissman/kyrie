@@ -1,5 +1,5 @@
 import type { Leaf, ExchangeLine } from './narrator';
-import type { CampaignEvent } from '../campaign/campaign-types';
+import type { CampaignEvent } from '../record';
 import { Sentences } from './sentences';
 
 // What a scene tells at a glance, held to a budget (Mission 21: "a three-sentence initial narration budget, including

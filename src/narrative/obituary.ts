@@ -1,6 +1,6 @@
 import type { CampaignView } from '../campaign-view';
 import { ObservationText, Endings, Delta } from 'kyr-lang';
-import type { CampaignEvent } from '../campaign/campaign-types';
+import type { CampaignEvent } from '../record';
 import type { CombatEvent } from '../model';
 import { Content } from '../content';
 import { FictionalTime } from '../time';

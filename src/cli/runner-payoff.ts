@@ -1,5 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import type { CampaignEvent } from '../campaign/campaign-types';
+import type { CampaignEvent } from '../record/command-event';
 import { ModuleWriter } from 'kyr-lang';
 
 // What an act changed of the world beyond time and position (the event's own changes, as the engine diffs them), and

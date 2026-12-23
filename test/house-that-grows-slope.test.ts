@@ -3,7 +3,7 @@ import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { ModuleWriter } from 'kyr-lang';
 import { Journey } from '../src/session/journey';
-import type { CampaignEvent } from '../src/campaign/campaign';
+import type { CampaignEvent } from '../src/record/command-event';
 
 // The House That Grows, Act III: the Slope, the gate, the front door, and the three answers to Neme, played by the
 // labels

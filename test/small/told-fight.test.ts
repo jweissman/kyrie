@@ -4,7 +4,8 @@ import { ToldWalk } from '../support/told-walk';
 import { ToldFight } from '../support/told-fight';
 import type { Battle } from '../../src/battle';
 import type { Command } from '../../src/model';
-import type { Campaign, CampaignEvent } from '../../src/campaign/campaign';
+import type { Campaign } from '../../src/campaign/campaign';
+import type { CampaignEvent } from '../../src/record/command-event';
 import type { ExchangeLine } from '../../src/presentation/narrator';
 
 // The fight and the body told true by the record, in tiny worlds, under the telling's contract extended for them

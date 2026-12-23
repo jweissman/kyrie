@@ -4,7 +4,7 @@ import { Glob } from 'bun';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Delta } from 'kyr-lang';
-import { EventDelta } from '../../src/campaign/event-delta';
+import { EventDelta } from '../../src/record/event-delta';
 import { Tiny } from '../support/tiny';
 
 // A command carries what it changed in the world as values (OR-9505; the owner's architecture review of 24 December,
@@ -22,7 +22,7 @@ const root = join(import.meta.dir, '../..');
 // The engine's and the player's readers of what a command did: everything but the persistence boundary (EventDelta,
 // where a restored history is read) and the diagnostics (src/cli, scripts).
 const readers = ['src/**/*.ts', 'web/**/*.ts', 'web/**/*.tsx'];
-const boundary = /^src\/(?:cli\/|campaign\/event-delta\.ts$)/;
+const boundary = /^src\/(?:cli\/|record\/event-delta\.ts$)/;
 const files = () => readers.flatMap(g => [...new Glob(g).scanSync(root)]).filter(f => !boundary.test(f)).sort();
 // The change text read: its reader, a change's words written to be looked for ("+ at(", `- ${r}(`), a pattern for
 // them (/^\+ knows\(/, /^- at\(/, /^[+-] /), or an event's changes taken as text.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import type { ActConsequence } from '../../src/campaign/act-consequences';
+import type { ActConsequence } from '../../src/record/act-consequence';
 import { ConsequencePolicy } from '../../src/campaign/consequence-policy';
 import { ModuleParser } from 'kyr-lang';
 

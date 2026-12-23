@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner } from '../src/cli/runner';
 import type { PlaySession } from '../src/session/play-session';
-import type { CampaignEvent } from '../src/campaign/campaign-types';
+import type { CampaignEvent } from '../src/record/command-event';
 import type { CombatEvent } from '../src/model';
 import type { Danger } from '../src/presentation/danger-sense';
 import { ScreenModel } from '../src/ui/screen-model';

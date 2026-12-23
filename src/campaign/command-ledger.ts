@@ -1,4 +1,4 @@
-import type { CampaignEvent } from './campaign-types';
+import type { CampaignEvent } from '../record/command-event';
 
 // A part of a command: the command's ordinal, counted from none, and which of its parts (its act 0, then each fight
 // that fell on the company after it): what its receipt is known by (CommandResolution.id).

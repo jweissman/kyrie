@@ -1,4 +1,4 @@
-import type { CampaignEvent } from './campaign-types';
+import type { CampaignEvent } from './command-event';
 
 // A leg of a journey after its first: one decision of the player's, however many commands (LedUnchosen; OR-10390).
 // Known as its command is carried (Crossing.travelling), and marked on the record's own entry as it is kept, before it

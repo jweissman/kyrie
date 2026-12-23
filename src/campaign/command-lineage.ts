@@ -1,17 +1,7 @@
 import type { Module, Operator, Phase, SemanticRecord, World } from 'kyr-lang';
+import type { Lineage } from '../record/command-event';
 
-// What a command was within what its authors wrote (OR-9742; the owner's architecture review of 24 December,
-// asks/2026-12-24-arch-review.md): who it bound; the incidents of a Situation it was found to serve (Phase.serves: it
-// writes what their resolution reads, OR-9506); those it resolved; and each declaration whose phase it moved, from and
-// to. Kept in the history by stable identities alone (a record's id, its phases' and incidents' authored ids), so that
-// one causal spine runs from the Kyr to the command and on into the history; where each was written is resolved against
-// the installed module and its sources by whoever asks (inspect --why command), never kept.
-export interface Lineage {
-  bound?: Record<string, string>;
-  served?: { record: string; incident: string }[];
-  resolved?: { record: string; incident: string }[];
-  advanced?: { record: string; from: string; to: string }[];
-}
+// What a command was within what its authors wrote, read off the two worlds it stands between (Lineage).
 export class CommandLineage {
   // The lineage of an act done between two worlds, or none where it served, resolved and moved nothing it can name.
   static of(module: Module, action: Operator, before: World, after: World): Lineage | undefined {

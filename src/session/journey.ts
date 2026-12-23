@@ -2,7 +2,7 @@ import { CommandRefused } from '../campaign/command-refused';
 import { PlaySession, type CombatController } from './play-session'; import { Config } from '../ports/config';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
 import type { BundleSource } from '../campaign/bundle-source';
-import type { CampaignEvent } from '../campaign/campaign';
+import type { CampaignEvent } from '../record';
 import type { CreatureGenerationContext } from '../content';
 import { ModuleWriter, ModuleParser, type World, type Predicate, ObservationText, EndingOrder, Chapters } from 'kyr-lang';
 import type { Screen } from '../presentation/screen-types';

@@ -1,60 +1,9 @@
 import { ModuleWriter, ObservationText, type Change, type Module, type Operator, type World, type WorldDelta } from 'kyr-lang';
 import type { CombatEvent } from '../model';
 import { RegardConsequences } from './regard-consequences';
-import { ToldWitness, type Witness } from './told-witness';
+import type { ActConsequence, Person } from '../record/act-consequence';
+import { ToldWitness, type Witness } from '../record/told-witness';
 
-// What an act did to the company, typed, from its committed change set and its events (OR-8131, OR-5203; the owner, 9
-// December: "we can't tell the consequences or outcome of an action very clearly"; the critical path review of 9
-// December: one spine, committed event, typed consequences, relevance, narration, every client). The one vocabulary of
-// what came of an act, defined here once:
-// - acquired, spent: a thing come into the company or gone out of it (ownedItem of a member; one passed between two of
-//   them is neither), or what it holds of a kind (quantity: coin and goods) risen or fallen, by so much;
-// - joined, parted: someone come into the company or gone (travelsWith, the act's own write, of whoever joined it;
-//   memberOf, of a member's body, where nothing of theirs travelling says it already);
-// - condition: a condition come on one of the company, or gone: weariness and hunger, the company's, from the world;
-//   the rest, a creature's (a torch's light, a fever), read as experience is (BodyConsequences);
-// - opened: a way the company could not pass before and can now;
-// - learned: something the company knows now (knows), or a spell or art one of them has (learned), by its typed
-//   identity: told by the engine unless its lesson's line (a learn event, "Wenna learns Meteor Swarm.") or the act's
-//   own words naming it say it already;
-// - moved: the company come somewhere (at);
-// - fight-ended: a fight over, and how (its end event);
-// - experience, mana: one of the company's risen or fallen (amount, signed), and a level earned by it, not yet taken
-//   (level-ready), or one taken (level): read from what the command changed of its creatures (BodyConsequences,
-//   OR-10210), by its creature;
-// - health: one of the company's hit points risen or fallen (amount, signed; left of most), read the same way
-//   (OR-10271);
-// - regard: how someone the company could see think it thinks of it now: their standing with it risen or fallen
-//   (amount, signed), or their gratitude come or gone (RegardConsequences, OR-9681).
-// Each carries how it is told (handled, see ConsequencePolicy): told by the engine's sentence after the act's own
-// (ToldConsequences), or covered by a line that tells it already, which it names (witness, ToldWitness: the fight's
-// record, the arrival, the act's own words naming the thing or the one who joins, a rule's that wrote it, what is seen
-// of a way opened). The witness is checked as the command's result closes (CommandResult.close), and one the result
-// does not hold leaves the engine to tell it: a cover is never a silence. The census holds that nothing told goes
-// untold (scripts/continuity-census.ts). name: as the world calls it now (or, of what has gone, as it did); owner: the
-// member's, the same; left: what the company holds of a count after it.
-export type Handling = { handled: 'told' } | { handled: 'covered'; witness: Witness };
-export type ActConsequence = (
-  | { kind: 'acquired' | 'spent'; item: string; name: string; by: string; owner: string }
-  | { kind: 'acquired' | 'spent'; of: string; name: string; quantity: number; left: number }
-  | { kind: 'joined' | 'parted'; who: string; name: string }
-  | { kind: 'opened'; way: string; name: string; through?: string[] }
-  | { kind: 'condition'; who: string; name?: string; condition: string; gained: boolean }
-  | { kind: 'learned'; who: string; what: string; name?: string; owner?: string }
-  | { kind: 'moved'; to: string }
-  | { kind: 'fight-ended'; outcome: string }
-  | { kind: 'experience' | 'mana'; who: string; name: string; amount: number; left: number }
-  | { kind: 'health'; who: string; name: string; amount: number; left: number; most: number }
-  | { kind: 'level-ready' | 'level'; who: string; name: string; level: number }
-  | { kind: 'regard'; who: string; name: string; amount: number; grateful?: boolean }) & Handling;
-export type ActConsequenceKind = ActConsequence['kind'];
-export type Thing = Extract<ActConsequence, { item: string }>;
-export type Person = Extract<ActConsequence, { kind: 'joined' | 'parted' }>;
-export type Held = Extract<ActConsequence, { of: string }>;
-export type Bodily = Extract<ActConsequence, { kind: 'experience' | 'mana' }>;
-export type Health = Extract<ActConsequence, { kind: 'health' }>;
-export type Regard = Extract<ActConsequence, { kind: 'regard' }>;
-export type Condition = Extract<ActConsequence, { kind: 'condition' }>;
 // What of the act is read beside its writes: its events; the act (id); the things its own words, as they were said,
 // name (said), and the relations it wrote where it said words of its own (wrote: a topic's "Sib stays at the tally
 // room" retracting travelsWith).
@@ -65,6 +14,8 @@ export interface Act { combat?: readonly CombatEvent[]; id?: string; said?: read
   wrote?: readonly string[]; regarded?: readonly string[]; delta?: WorldDelta }
 // A measure's value before the act and after it, as the delta holds them (its fact gone, its fact come).
 type Measured = Map<string, { before: number; after: number }>;
+// What an act did to the company, read from its delta and its events: the consequences its record keeps
+// (ActConsequence, src/record/act-consequence.ts, which says what each kind is).
 export class ActConsequences {
   static of(company: string | undefined, before: World, after: World, act: Act = {}): ActConsequence[] {
     if (!company) { return []; }
@@ -93,26 +44,6 @@ export class ActConsequences {
   private static at(order: readonly string[], c: ActConsequence): number {
     const i = 'item' in c ? order.indexOf(c.item) : -1;
     return i < 0 ? order.length : i;
-  }
-  // What is the engine's to tell: those told (not covered), less a thing taken by a resolution's gain (Items.take),
-  // told by that event's own line: none is told twice.
-  static untold(consequences: readonly ActConsequence[], events: readonly CombatEvent[]): ActConsequence[] {
-    const told = new Set(events.flatMap(e => e.type === 'gain' && e.item ? [e.item] : []));
-    return consequences.filter(c => c.handled === 'told' && !(c.kind === 'acquired' && 'item' in c
-      && told.has(c.item)));
-  }
-  // What the act's own words name ("{spent} is used up."), by the entities its Result (or Otherwise, or the words told
-  // in their place) refers to: a thing of these that comes or goes is covered by the author's sentence.
-  static said(action: Operator, success: boolean): string[] {
-    const texts = [success ? action.report : action.otherwise, ...(action.told ?? []).filter(t => !t.failed === success)
-      .map(t => t.text)];
-    return texts.flatMap(t => t ? ObservationText.names(t) : []);
-  }
-  // Of those, what its line names (Typed's names): not a thing the words it was told in left out, which the engine
-  // tells.
-  static named(action: Operator, event: { result: string; consequences?: readonly ActConsequence[] }): string[] {
-    return this.said(action, event.result === 'success').filter(n => !event.consequences?.some(c => 'item' in c
-      && c.item === n && c.handled === 'told'));
   }
   // Of a command's act done and settled: its own delta, and, where something was learned by it, what the rules did in
   // answer to that as well (seen: Perceptions.settle), which had made no consequence. words: the act's own words, where
@@ -166,8 +97,6 @@ export class ActConsequences {
   private static quenched(this: void, c: ActConsequence): boolean {
     return c.kind === 'condition' && !c.gained && c.handled === 'told';
   }
-  static thing(this: void, c: ActConsequence): c is Thing { return 'item' in c; }
-  static held(this: void, c: ActConsequence): c is Held { return 'of' in c; }
   private static members(company: string, before: World, after: World): Set<string> {
     return new Set([company, ...this.member(before, company), ...this.member(after, company)]);
   }

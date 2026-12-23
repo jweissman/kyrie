@@ -3,7 +3,7 @@ import { ModuleWriter } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
 import { ActConsequences } from '../../src/campaign/act-consequences';
 import { ToldConsequences } from '../../src/presentation/told-consequences';
-import type { CampaignEvent } from '../../src/campaign/campaign';
+import type { CampaignEvent } from '../../src/record/command-event';
 
 // Whoever joins the company, and a spell or art learned, typed from the act's committed change and said once (OR-8131).
 // A recruit's joining had written travelsWith and no memberOf, so no consequence said it (OR-8574: Dai in the adit,

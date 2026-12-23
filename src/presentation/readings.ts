@@ -1,4 +1,4 @@
-import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../record';
 import type { Told } from './narrator';
 import { FictionalTime } from '../time';
 import { FeedbackSights } from './feedback-sights';

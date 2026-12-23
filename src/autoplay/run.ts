@@ -9,7 +9,7 @@ import { Itineraries } from '../presentation/itinerary';
 import { Travel } from '../session/travel';
 import { Focusing } from '../session/focus';
 import { ModuleWriter } from 'kyr-lang';
-import type { CampaignEvent } from '../campaign/campaign';
+import type { CampaignEvent } from '../record/command-event';
 import { AutoPlayer, type Move, type PolicyName, type Situation } from './player';
 import { Draw } from './draw';
 import { Contradictions, type Contradiction } from './contradictions';

@@ -1,7 +1,7 @@
 import { Nearby } from './nearby';
 import { ObservationText, ModuleWriter, type Module, type World, KyrObservations, Delta, type Changed, type Entity,
   type WorldDelta, type Observation, type WorldRule } from 'kyr-lang';
-import type { CampaignEvent } from './campaign-types';
+import type { CampaignEvent } from '../record/command-event';
 import { CampaignTick, type Happening, type TickHost } from './campaign-tick';
 
 // What the player's company perceives after a command: what happened near it, what its place is now like, and

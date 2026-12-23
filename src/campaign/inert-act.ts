@@ -1,5 +1,5 @@
-import type { CampaignEvent } from './campaign-types';
-import { EventDelta } from './event-delta';
+import type { CampaignEvent } from '../record/command-event';
+import { EventDelta } from '../record/event-delta';
 
 // An act that did nothing: offered, taken, and of it nothing written to the world (not a minute of the clock), nothing
 // said, no fight fought, nothing perceived happening. Every act the player is offered does something told, or says why

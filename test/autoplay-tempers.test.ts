@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { AutoplayRun, type RunSpec } from '../src/autoplay/run';
 import { Invariants } from '../src/autoplay/invariants';
-import type { CampaignEvent } from '../src/campaign/campaign';
+import type { CampaignEvent } from '../src/record/command-event';
 
 // The autoplay laboratory's invariants over varied worlds, origins and tempers (the register's COR-14): each step
 // keeps every creature sound and the game offering something; each command tells something (what was seen or heard,

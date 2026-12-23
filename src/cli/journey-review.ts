@@ -8,7 +8,7 @@
 // replay plays its lines again under the code as it is now, holds each step to the recorded transcript's digest
 // (PlaySession.replay), and says, each on its own, whether the state, the offer and what was shown came out the same.
 import type { PlaySession } from '../session/play-session';
-import type { CampaignEvent } from '../campaign/campaign';
+import type { CampaignEvent } from '../record/command-event';
 import { CampaignTick } from '../campaign/campaign-tick';
 import type { World } from 'kyr-lang';
 import { ScreenModel } from '../ui/screen-model';

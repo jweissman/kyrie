@@ -1,7 +1,7 @@
 import type { Names } from './known-names';
 import { KeptParts } from './kept-parts';
 import { type Observation, EntityIndex, ModuleWriter, ObservationText, type World, QueryIndex, Delta } from 'kyr-lang';
-import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../record';
 import type { PlayerSnapshot } from './player-view';
 import { VisitedPlaces } from './visited-places';
 import { Outcome } from './outcome';

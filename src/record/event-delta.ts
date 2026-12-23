@@ -1,5 +1,5 @@
 import { Delta, WorldChange, type Entity, type WorldDelta } from 'kyr-lang';
-import type { CampaignEvent } from './campaign-types';
+import type { CampaignEvent } from './command-event';
 
 // What one event of the history changed in the world (CampaignEvent.changes, an NPC's decision's), as values
 // (OR-9505). The record keeps the changes as the history's durable text (Delta.lines), written once where the change

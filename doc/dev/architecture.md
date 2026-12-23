@@ -52,7 +52,7 @@ Four units, each importing only from those beneath it, with the clients over all
 | Unit | Rank | Directories (as `Layers.of` reads them) | May import |
 |---|---|---|---|
 | **lang** | 0 | `packages/kyr-lang/src` | ohm-js and Deem only, nothing of Kyrie |
-| **runtime** | 1 | `src/campaign`, `src/process` (its processes as values) and `src/time` (the clock, the calendar, how long an act takes), the named contracts the player reads (`scripts/player-contract.ts`), `src/rules`, `src/ports`, `src/kept`, and every file directly in `src/` (`battle.ts`, `creature-store.ts`, `costs.ts`…) | lang |
+| **runtime** | 1 | `src/campaign`, `src/process` (its processes as values), `src/record` (what a command left: its entry, its consequences) and `src/time` (the clock, the calendar, how long an act takes), the named contracts the player reads (`scripts/player-contract.ts`), `src/rules`, `src/ports`, `src/kept`, and every file directly in `src/` (`battle.ts`, `creature-store.ts`, `costs.ts`…) | lang |
 | **player** | 2 | `src/session`, `src/presentation`, `src/ui`, `src/frame`, `src/narrative`, `src/creation` | lang, runtime |
 | **setting** | 3 | `src/world`, `src/canon`, `src/paintings`, `src/registry`, `data/` | lang, runtime (never the player) |
 | **client** | 4 | `src/cli`, `src/autoplay`, `src/handbook`, `src/composition`, `src/boot`, `src/Kyrie.ts`, `web/` | anything |
@@ -269,21 +269,21 @@ assault after it (`Engagement`), each further fight is a further part. Any throw
 
 ### 3.4 What a command result holds
 
-`CampaignEvent` (`src/campaign/campaign-types.ts`) is the history entry, and `CommandResult`
+`CampaignEvent` (`src/record/command-event.ts`) is the history entry, and `CommandResult`
 (`src/campaign/command-result.ts`) builds it once per part, holds the parts while the command is open, and closes them
 with the telling: `CommandRecord.append` then keeps them together, each frozen, so nothing writes an entry after:
 
 | Part | Type and file | What it is |
 |---|---|---|
 | world delta | `WorldDelta`, `packages/kyr-lang/src/world-delta.ts` | each fact or measure come (+) or gone (−), by relation, args and value, with the sets of relations, entities and measures touched. Made by `World.delta` (`WorldDiff`). What came into the world with it: an installation by its id (`installed`, `CampaignEvent.installed`); who and what none brought, as entities (`introduced`). |
-| creature delta | `CreatureDelta`, `src/campaign/creature-delta.ts` | the store's changes as the same `Changed` values, names beginning `creature` (`creatureHp`, `creatureXp`, `creatureCarries`…), read only from creatures whose version moved. Joined into the event's changes. |
-| changes (text) | `EventDelta`, `src/campaign/event-delta.ts` | the delta's durable text lines (`+ knows(party, x)`), with the live delta attached to the array by a symbol. Engine code reads `EventDelta.of(event)`, never the text. Only a restored history parses the text back (`WorldChange.delta`). |
-| consequences | `ActConsequence[]`, `src/campaign/act-consequences.ts` and `body-consequences.ts` | typed: acquired, spent, joined, parted, opened, learned, moved, condition, fight-ended, experience, mana, health, level-ready; each `handled: 'told' \| 'covered'`. |
-| lineage | `Lineage`, `src/campaign/command-lineage.ts` | what the act was within the Kyr: who it bound, which Situation incidents it served or resolved, which semantic records' phases it moved. Stable ids only. |
+| creature delta | `CreatureDelta`, `src/record/creature-delta.ts` | the store's changes as the same `Changed` values, names beginning `creature` (`creatureHp`, `creatureXp`, `creatureCarries`…), read only from creatures whose version moved. Joined into the event's changes. |
+| changes (text) | `EventDelta`, `src/record/event-delta.ts` | the delta's durable text lines (`+ knows(party, x)`), with the live delta attached to the array by a symbol. Engine code reads `EventDelta.of(event)`, the player `CampaignView.changed(event)`, neither the text. Only a restored history parses the text back (`WorldChange.delta`). |
+| consequences | `ActConsequence[]`, `src/record/act-consequence.ts`, made in `src/campaign/act-consequences.ts` and `body-consequences.ts` | typed: acquired, spent, joined, parted, opened, learned, moved, condition, fight-ended, experience, mana, health, level-ready; each `handled: 'told' \| 'covered'`. |
+| lineage | `Lineage`, `src/record/command-event.ts`, made in `src/campaign/command-lineage.ts` | what the act was within the Kyr: who it bound, which Situation incidents it served or resolved, which semantic records' phases it moved. Stable ids only. |
 | perceptions | `src/campaign/perceptions.ts` | what the company perceived happen, discover, or see of the place now. |
 | combat, voiced, response | | the fight's visible events; the lines voiced (barks, rule words, telling); the act's own words. |
 
-The session's `Commanded` adds `delta` (`EventDelta.of(result)`), the receipt and the step.
+The session's `Commanded` adds `delta` (`changed(result)`), the receipt and the step.
 
 ### 3.5 Receipts, inert acts, and the told contract
 

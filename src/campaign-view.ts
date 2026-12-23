@@ -1,7 +1,8 @@
 import type { Module, Operator, World, WorldDelta } from 'kyr-lang';
 import type { CampaignDefinition, CampaignActor, InstalledModule } from './campaign/definition';
-import type { CampaignEvent, CampaignState } from './campaign/campaign-types';
-import type { Changing } from './campaign/event-delta';
+import type { CampaignEvent } from './record/command-event';
+import type { CampaignState } from './campaign/campaign-types';
+import type { Changing } from './record/event-delta';
 import type { Operators } from './campaign/operators';
 import type { CreatureStore } from './creature-store';
 import type { ItemCatalog } from './item-catalog';

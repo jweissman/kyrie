@@ -5,7 +5,7 @@ import { OverlayBundleSource } from '../../src/campaign/overlay-bundle-source';
 import { Tiny } from '../support/tiny';
 import { PlayTranscript } from '../../src/session/play-transcript';
 import type { ActionFeedback } from '../../src/presentation/action-feedback';
-import type { CampaignEvent } from '../../src/campaign/campaign';
+import type { CampaignEvent } from '../../src/record/command-event';
 import { WayBars } from '../../src/process';
 import { ShutWays } from '../../src/presentation/shut-ways';
 import { ArrivingBeside } from '../../src/campaign/arriving-beside';

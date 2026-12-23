@@ -3,7 +3,7 @@ import { type Entity, EntityIndex, ModuleWriter, type Change } from 'kyr-lang';
 import { HostTransitions } from '../../src/campaign/host-transitions';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../../src/campaign/overlay-bundle-source';
-import { EventDelta } from '../../src/campaign/event-delta';
+import { EventDelta } from '../../src/record/event-delta';
 import { JoinedCheck } from '../../src/campaign/joined-check';
 import { PlaySession } from '../../src/session/play-session';
 import { KeptGame } from '../../web/engine/kept-game';

@@ -3,7 +3,8 @@
 // the order shown and each with where it was made (ReviewProvenance), the offer in the order offered, the aims, and the
 // world in a word (its digest). Nothing is read of the world that the turn did not show, but the time, the place and
 // the digest.
-import type { Campaign, CampaignEvent } from '../campaign/campaign';
+import type { Campaign } from '../campaign/campaign';
+import type { CampaignEvent } from '../record/command-event';
 import { Digest } from '../session/digest';
 import type { ExchangeLine, Leaf } from '../presentation/narrator';
 import type { Promoted } from '../presentation/glance-types';

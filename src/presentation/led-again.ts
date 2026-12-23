@@ -1,5 +1,5 @@
-import { CreatureDelta } from '../campaign/creature-delta';
-import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
+import { CreatureDelta, type CampaignEvent } from '../record';
+import type { CampaignView } from '../campaign-view';
 import { Delta, type Changed, type WorldDelta } from 'kyr-lang';
 import type { Candidate } from './promotion';
 import type { Promoted, Why } from './glance-types';

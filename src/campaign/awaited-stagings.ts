@@ -1,7 +1,7 @@
 import type { BundleSource } from './bundle-source';
 import type { Campaign } from './campaign';
 import { ModuleBundle, type BundleRequest } from './module-bundle';
-import { EventDelta } from './event-delta';
+import { EventDelta } from '../record/event-delta';
 import { Perceptions } from './perceptions';
 import { FoundRoles } from './found-roles';
 

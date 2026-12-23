@@ -1,5 +1,5 @@
 import { PlayTool } from '../../src/cli/play-tool';
-import type { CampaignEvent } from '../../src/campaign/campaign';
+import type { CampaignEvent } from '../../src/record/command-event';
 import type { PlaySession } from '../../src/session/play-session';
 import { QuantityExpeditions } from '../../scripts/quantity/expeditions';
 import { HonestPlayer } from './honest-player';

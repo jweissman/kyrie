@@ -1,6 +1,6 @@
 import { InertAct } from '../campaign/inert-act';
-import { ToldNames } from '../campaign/told-names';
-import type { Campaign, CampaignEvent } from '../campaign/campaign';
+import { ToldPlaces, type CampaignEvent } from '../record';
+import type { Campaign } from '../campaign/campaign';
 import type { Battle } from '../battle';
 import type { Command } from '../model';
 import { Costs } from '../costs';
@@ -146,7 +146,7 @@ export class CommandCoordinator {
   // they named.
   private static told(campaign: Campaign, barked: Voiced[], digest: string): CampaignEvent {
     const result = campaign.result!, event = result.kept, { told, unsaid } = RuleWords.tell(campaign, event);
-    const voiced = [...barked, ...told, ...Telling.tell(campaign, event)], places = ToldNames.places(event, unsaid);
+    const voiced = [...barked, ...told, ...Telling.tell(campaign, event)], places = ToldPlaces.places(event, unsaid);
     return result.close({ ...places.length ? { places } : {}, ...voiced.length || unsaid.length ? { voiced } : {},
       ...unsaid.length ? { unsaid } : {} }, digest);
   }

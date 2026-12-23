@@ -1,7 +1,7 @@
 import { Frozen } from '../frozen';
-import type { CampaignEvent } from './campaign-types';
-import { EventDelta } from './event-delta';
-import { JourneyLeg } from './journey-leg';
+import type { CampaignEvent } from '../record/command-event';
+import { EventDelta } from '../record/event-delta';
+import { JourneyLeg } from '../record/journey-leg';
 import { CommandLedger } from './command-ledger';
 
 // The campaign's record: its entries, and beside them the ledger of what was done (CommandLedger), counted as each

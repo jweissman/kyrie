@@ -3,7 +3,7 @@ import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { ModuleWriter } from 'kyr-lang';
 import { Journey } from '../src/session/journey';
-import type { CampaignEvent } from '../src/campaign/campaign';
+import type { CampaignEvent } from '../src/record/command-event';
 import { Played } from './support/played';
 
 // The House That Grows, played by the labels a player sees. Cobble Ring watches the room in Haddo's barley from its

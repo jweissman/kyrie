@@ -4,7 +4,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlayerView } from '../src/presentation/player-view';
 import { ModuleWriter } from 'kyr-lang';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
-import type { CampaignEvent } from '../src/campaign/campaign';
+import type { CampaignEvent } from '../src/record/command-event';
 import { Played } from './support/played';
 
 // What an author can now say in a few words, played: a clerk's key in his coat; the clerk bought and the key left

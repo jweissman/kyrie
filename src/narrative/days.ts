@@ -1,5 +1,5 @@
 import type { CampaignView } from '../campaign-view';
-import type { CampaignEvent } from '../campaign/campaign-types';
+import type { CampaignEvent } from '../record';
 import { Voice } from './voice';
 import { Editor } from './editor';
 import { Journeys } from './journeys';

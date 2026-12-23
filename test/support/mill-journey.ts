@@ -1,5 +1,5 @@
 import { WorldReceipts, ModuleWriter, type World } from 'kyr-lang';
-import { EventDelta } from '../../src/campaign/event-delta';
+import { EventDelta } from '../../src/record/event-delta';
 import { expect } from 'bun:test';
 import type { Journey } from '../../src/session/journey';
 import { Processes } from '../../src/process';

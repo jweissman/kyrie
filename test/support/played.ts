@@ -1,4 +1,4 @@
-import type { CampaignEvent } from '../../src/campaign/campaign';
+import type { CampaignEvent } from '../../src/record/command-event';
 import type { CombatController, PlaySession } from '../../src/session/play-session';
 
 // A spec's step through the session's one public lifecycle (PlaySession.command, OR-9503), its event alone, told

@@ -9,7 +9,8 @@
 // observation about them), the glance's relaying of what changed and who is here, and a Discovery learned (resulting
 // knowledge, not its telling). A line two producers of the step could both have made, or none did, is unknown, and
 // says why.
-import type { Campaign, CampaignEvent } from '../campaign/campaign';
+import type { Campaign } from '../campaign/campaign';
+import type { CampaignEvent } from '../record/command-event';
 import { FictionalTime } from '../time/fictional-time';
 import { Narration } from '../presentation/narration';
 import { SecondPerson } from '../presentation/second-person';

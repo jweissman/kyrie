@@ -1,7 +1,7 @@
 import { Delta, type WorldDelta, type WorldRule } from 'kyr-lang';
-import type { ActConsequenceKind } from './act-consequences';
-import type { CampaignEvent } from './campaign-types';
-import { EventDelta } from './event-delta';
+import type { ActConsequenceKind } from '../record/act-consequence';
+import type { CampaignEvent } from '../record/command-event';
+import { EventDelta } from '../record/event-delta';
 
 // What came of an act, by kind: the vocabulary the setting's Atlas declares its promises in (data/rules/atlas.mercy,
 // Keeps; OR-10740, DR-369). First the typed consequences the engine tells (ActConsequence), each by its kind; then what

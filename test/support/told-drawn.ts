@@ -1,4 +1,5 @@
-import type { Campaign, CampaignEvent } from '../../src/campaign/campaign';
+import type { Campaign } from '../../src/campaign/campaign';
+import type { CampaignEvent } from '../../src/record/command-event';
 import type { Screen } from '../../src/presentation/screen-types';
 import type { PlayerSnapshot } from '../../src/presentation/player-view';
 import type { ExchangeLine } from '../../src/presentation/narrator';

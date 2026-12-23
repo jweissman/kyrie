@@ -7,7 +7,7 @@ import { Conditions } from '../ports/conditions';
 import { Undertakings } from './undertakings';
 import { Sentences } from './sentences';
 import { BandNames } from '../narrative/band-names';
-import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view'; import { ToldWitness, type CampaignEvent } from '../record';
 import { PlayerView, type PlayerSnapshot } from './player-view';
 import { CombatPresenter } from './combat-presenter';
 import { CombatProjection } from '../combat-projection';
@@ -18,7 +18,7 @@ import { FictionalTime } from '../time';
 import { type Operator, type Predicate, ObservationText, Delta } from 'kyr-lang';
 import { Itineraries } from './itinerary';
 import { Telling } from '../narrative/telling'; import { Days } from '../narrative/days'; import { Answers } from '../narrative/answers';
-import { RuleWords } from '../narrative/rule-words'; import { ToldWitness } from '../campaign/told-witness';
+import { RuleWords } from '../narrative/rule-words';
 type Observed = NonNullable<CampaignView['module']['observations']>[number];
 
 // A line of what happened, made from its event: what it is (a roll, a level, something seen through:

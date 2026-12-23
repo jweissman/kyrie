@@ -3,7 +3,7 @@ import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
 import type { Campaign } from '../src/campaign/campaign';
-import { EventDelta } from '../src/campaign/event-delta';
+import { EventDelta } from '../src/record/event-delta';
 import { Played } from './support/played';
 
 // A command is one with what comes of it after it (the country beyond drawn and installed) and its step in the

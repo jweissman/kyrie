@@ -1,4 +1,4 @@
-import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../record';
 import type { Creature } from '../creature';
 
 // The creatures the fights of some events name, anywhere in what they tell (who struck whom, who fled, the order of

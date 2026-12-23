@@ -1,4 +1,4 @@
-import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../record';
 import { PlayerFrame } from '../presentation/player-frame';
 import { CommandTelling, type Before } from './command-telling';
 

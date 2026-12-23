@@ -1,7 +1,8 @@
 import { OpenCommand, type Receipt, type Spent } from './open-command';
 import type { CreatureGenerationContext } from '../content';
 import { Costs, type Stage } from '../costs';
-import { Campaign, type CampaignEvent, type CampaignSave } from '../campaign/campaign';
+import { Campaign, type CampaignSave } from '../campaign/campaign';
+import type { CampaignEvent } from '../record';
 import type { Assembly } from '../campaign/load-cache';
 import type { BundleSource } from '../campaign/bundle-source';
 import type { Battle } from '../battle';

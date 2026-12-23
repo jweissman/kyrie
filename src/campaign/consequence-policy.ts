@@ -1,6 +1,7 @@
 import { type Changed, type Module, type Predicate, WorldMade } from 'kyr-lang';
-import { ActConsequences, type ActConsequence } from './act-consequences';
-import { CreatureDelta } from './creature-delta';
+import { ConsequencesRead } from '../record/consequences-read';
+import type { ActConsequence } from '../record/act-consequence';
+import { CreatureDelta } from '../record/creature-delta';
 
 // How each change an act committed is told (the relevance policy of the critical path review of 9 December: committed
 // event, typed consequences, relevance, narration): every change in an event's record (CampaignEvent.changes, "+ fact"
@@ -205,7 +206,7 @@ export class ConsequencePolicy {
       }
       switch (c.name) {
         case 'quantity': return ours && this.counted(changes, b, of.company) !== 0
-          && !consequences.some(o => ActConsequences.held(o) && o.of === b);
+          && !consequences.some(o => ConsequencesRead.held(o) && o.of === b);
         // Passed from one of the company to another is neither come nor gone.
         case 'ownedItem': return owned && !changes.some(x => x.sign !== c.sign && x.name === c.name && x.args[0] === a
           && of.company.has(x.args[1] ?? '')) && !consequences.some(o => 'item' in o && o.item === a);
@@ -231,10 +232,10 @@ export class ConsequencePolicy {
   // place; of the company's, told (or covered, or merged into a thing taken); of the world elsewhere, silent.
   private static told(name: string, args: string[], consequences: readonly ActConsequence[],
     company: string): ChangeClass | undefined {
-    const things = consequences.filter(ActConsequences.thing);
+    const things = consequences.filter(ConsequencesRead.thing);
     switch (name) {
       case 'ownedItem': return things.some(c => c.item === args[0]) ? 'told' : 'silent';
-      case 'quantity': return consequences.some(c => ActConsequences.held(c) && c.of === args[1]) ? 'told' : 'silent';
+      case 'quantity': return consequences.some(c => ConsequencesRead.held(c) && c.of === args[1]) ? 'told' : 'silent';
       case 'memberOf': return consequences.some(c => (c.kind === 'joined' || c.kind === 'parted') && c.who === args[0])
         ? 'told' : 'silent';
       // Whoever joins or leaves, told by the engine (or its own line), else as the act's bookkeeping (merged).

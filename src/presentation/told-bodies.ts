@@ -1,4 +1,4 @@
-import type { ActConsequence, Bodily, Condition, Health } from '../campaign/act-consequences';
+import type { ActConsequence, Bodily, Condition, Health } from '../record';
 import { Conditions } from '../ports/conditions';
 import { CombatPresenter } from './combat-presenter';
 import { FieldUse } from '../campaign/field-use';

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Travel, type Journeyed } from '../../src/session/travel';
-import type { CampaignEvent } from '../../src/campaign/campaign';
+import type { CampaignEvent } from '../../src/record/command-event';
 
 // What the world said on a leg passed is said with where it was said (GR-07): the pedlar seen far off on the woodland
 // south of Reedbridge, passed on the way to the landing, is told at the landing as at that place; what the last leg

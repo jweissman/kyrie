@@ -36,8 +36,8 @@ export class Layers {
     // The ports are the runtime's (src/ports): what it asks of an installed domain, declared by the layer that asks.
     // And what a kept game must be to be read (src/kept: KeptShape), beneath every layer that reads one.
     // And its processes as values (src/process), the named contract the player reads them by (OR-10374); and beneath
-    // the campaign, the time it keeps (src/time, OR-10487).
-    if (/^src\/(campaign|process|time|rules|blows|ports|kept)\//.test(path) || /^src\/[^/]+$/.test(path)) { return 'runtime'; }
+    // the campaign, the record of each command and the time it keeps (src/record, src/time, OR-10487).
+    if (/^src\/(campaign|process|record|time|rules|blows|ports|kept)\//.test(path) || /^src\/[^/]+$/.test(path)) { return 'runtime'; }
     // The frame's menu and its marks, worked out once a frame for every client (src/frame, OR-1071), are the player's.
     // Creation is the player's (MT-16, S5): the making of a life as a flow of questions (CreationFlow and its entries,
     // spells, defaults, rules and cards, the first choice) and the protocol the engine and the page speak, moved out

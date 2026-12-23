@@ -5,7 +5,7 @@ import { OverlayBundleSource } from '../../src/campaign/overlay-bundle-source';
 import { AwaitedStagings } from '../../src/campaign/awaited-stagings';
 import { PlaySession } from '../../src/session/play-session';
 import { Journey } from '../../src/session/journey';
-import { EventDelta } from '../../src/campaign/event-delta';
+import { EventDelta } from '../../src/record/event-delta';
 import { Processes } from '../../src/process';
 
 // A story staged that something must happen for (Stage … at … when …; OR-10481): nothing of it is in the world until

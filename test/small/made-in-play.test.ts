@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { EntityIndex, ModuleWriter, World, type Call } from 'kyr-lang';
-import { EventDelta } from '../../src/campaign/event-delta';
+import { EventDelta } from '../../src/record/event-delta';
 import { PlaySession } from '../../src/session/play-session';
 import { Tiny } from '../support/tiny';
 

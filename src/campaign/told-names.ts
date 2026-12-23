@@ -2,7 +2,6 @@ import { ActionParts, type Operator } from 'kyr-lang';
 import { Interruption, type BrokenBy } from './interruption';
 import { CommandResolutions } from './command-resolution';
 import type { Campaign } from './campaign';
-import type { CampaignEvent } from './campaign-types';
 
 // The places a command's telling named, kept with it in the history (CampaignEvent.places): the lead it gave, by the
 // entity its words were written with ({region__s1_taproom}), never by finding a name in its words. Its act's words (a
@@ -23,24 +22,5 @@ export class ToldNames {
     return { ...response ? { response } : {}, ...interrupted?.quotes ? { quotes: interrupted.quotes } : {},
       ...interrupted ? { cut: true as const } : {},
       ...response && places.length && !(deferred && interrupted) ? { places } : {} };
-  }
-  // A rule can name a place through a binding, or say different words on a second hearing.
-  // Use the references resolved as the lines were heard, including a direction given by a
-  // second voice in a conversation. Stage directions have no speaker.
-  static by(event: CampaignEvent, place: string): string | undefined {
-    for (const p of event.perceptions ?? []) {
-      if (event.unsaid?.includes(p.id)) { continue; }
-      const direction = p.directions?.find(d => d.place === place);
-      if (direction) { return direction.by; }
-    }
-    return event.speaker;
-  }
-  static places(event: CampaignEvent, unsaid = event.unsaid): string[] {
-    const places = new Set(event.places);
-    for (const p of event.perceptions ?? []) {
-      if (unsaid?.includes(p.id)) { continue; }
-      for (const d of p.directions ?? []) { places.add(d.place); }
-    }
-    return [...places];
   }
 }

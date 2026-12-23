@@ -12,8 +12,8 @@ describe('the player\'s imports of the campaign', () => {
     const now = PlayerContract.count(), kept = Ratchets.group('player-contract');
     expect(Object.entries(now).filter(([folder, n]) => n > (kept[folder] ?? 0))).toEqual([]);
   });
-  // The runtime's named contracts (its processes, its time): each read by its index alone, what it exports said by
-  // name, and never counted for the campaign's nor taken off it.
+  // The runtime's named contracts (its processes, its record, its time): each read by its index alone, what it exports
+  // said by name, and never counted for the campaign's nor taken off it.
   it('are apart from its contracts, each read by its index alone, each name it exports listed', () => {
     const readers = PlayerContract.readers(), contracts = Object.keys(PlayerContract.contracts);
     expect(Object.entries(readers).filter(([, to]) => to.some(t => !contracts.includes(t)))).toEqual([]);

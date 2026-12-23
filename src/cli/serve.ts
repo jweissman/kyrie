@@ -12,7 +12,7 @@ import type { Commanded } from '../session/command-coordinator';
 import { EntityCard } from '../ui/entity-card';
 import { Doable, type Row } from '../presentation/doable';
 import type { Promoted } from '../presentation/glance-types';
-import type { CampaignEvent } from '../campaign/campaign';
+import type { CampaignEvent } from '../record/command-event';
 
 // One long-lived game over standard input and output, a JSON object a line each way (the forward-design record's
 // second prototype): a world started once, then looked at and played by the same choice ids the page sends, without

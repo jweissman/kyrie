@@ -1,8 +1,8 @@
-import { EventDelta } from './event-delta';
+import { EventDelta } from '../record/event-delta';
 import { CreatureFacts } from './creature-facts';
 import { Interruption, type BrokenBy } from './interruption';
 import { Delta, ModuleWriter, type Change, type Operator } from 'kyr-lang';
-import type { CampaignEvent } from './campaign-types';
+import type { CampaignEvent } from '../record/command-event';
 import type { Moment } from '../model';
 import type { TickHost } from './campaign-tick';
 import type { Battle } from '../arena';

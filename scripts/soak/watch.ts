@@ -1,6 +1,6 @@
 import type { CombatController, PlaySession } from '../../src/session/play-session';
 type Performed = (command: string, controller?: CombatController, id?: unknown) => Promise<CampaignEvent>;
-import type { CampaignEvent } from '../../src/campaign/campaign';
+import type { CampaignEvent } from '../../src/record/command-event';
 import { Invariants, type Violation } from '../../src/autoplay/invariants';
 import { AutoplayRun } from '../../src/autoplay/run';
 import type { Trip, Watch } from '../quantity/expeditions';

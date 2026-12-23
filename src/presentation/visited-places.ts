@@ -1,6 +1,6 @@
 import { PlayerRevision } from './player-revision';
-import { ToldNames } from '../campaign/told-names';
-import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
+import { ToldPlaces, type CampaignEvent } from '../record';
+import type { CampaignView } from '../campaign-view';
 import { EntityIndex, Spatial, Delta, type WorldDelta } from 'kyr-lang';
 
 interface Deck { vessel: string; site: string }
@@ -37,7 +37,7 @@ export class VisitedPlaces {
       if (Delta.facts(delta, 'at').some(([who]) => who === actor)) {
         for (; t.came < t.read; t.came++) {
           const e = log[t.came]!;
-          for (const p of e.places ?? []) { if (!t.told.has(p)) { t.told.set(p, ToldNames.by(e, p)); } }
+          for (const p of e.places ?? []) { if (!t.told.has(p)) { t.told.set(p, ToldPlaces.by(e, p)); } }
         }
       }
       this.moves(delta, t.at);
