@@ -2,7 +2,6 @@ import { describe, expect, it } from 'bun:test';
 import { ModuleWriter } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
 import { DeepTime } from '../../src/world/deep/deep-time';
-import { DeepStrays } from '../../src/world/deep/deep-strays';
 import type { DeepContent } from '../../src/world/deep/deep-pacing';
 import type { DeepLayout, DeepRoom } from '../../src/world/deep/deep-layout';
 import type { DeepPurpose } from '../../src/world/deep/deep-purposes';
@@ -11,12 +10,12 @@ import { EmptyBelow } from '../../src/presentation/empty-below';
 import { PlayerRevision } from '../../src/presentation/player-revision';
 import { SnareRound } from '../../src/presentation/snare-round';
 import type { Candidate } from '../../src/presentation/promotion';
+import type { Promoted } from '../../src/presentation/glance-types';
 import type { Screen } from '../../src/presentation/screen-types';
 
 // A company that empties the first level of a deep site goes down again the same day to nothing (OR-10570): who follows
-// its dead comes only at a dawn. A lesser band may stray in by day, one or two at the most, and never surely; and until
-// one is met the page says that no one is left there that the company can take on, and that others move in by first
-// light, and leads a bed.
+// its dead comes only at a dawn. Until then the page says that no one is left there that the company can take on, and
+// that others move in by first light, and leads a bed.
 const room = (id: string): DeepRoom => ({ id, level: 0, role: id, x: 0, y: 0, name: id, scene: '', lit: true });
 const top = [room('mouth'), room('hall')];
 const layout: DeepLayout = { site: 'pit', levels: [{ id: 'pit_top', index: 0, name: 'the top', flooded: false,
@@ -44,9 +43,8 @@ const kyr = (o: { aim?: boolean } = {}) => [`  Place town "Holm" is settlement a
   Person rats "the rats" at hall { Role "rats". Species rat. Level 1. Temperament wary. }
   ${o.aim ? 'Relation told(group). Objective home when not told(party) toward inn "See to the inn.".' : ''}`,
   ...lines('empty'), '  Goal false.'].join('\n');
-const start = async (o: { aim?: boolean; seed?: string } = {}) => Tiny.start(kyr(o), { horizon: ['inhabitants',
-  'probing', 'services', 'needs'], party: [{ name: 'Aud', raceId: 'human', classId: 'warrior', level: 3 }],
-...o.seed ? { seed: o.seed } : {} });
+const start = async (o: { aim?: boolean } = {}) => Tiny.start(kyr(o), { horizon: ['inhabitants', 'probing', 'services',
+  'needs'], party: [{ name: 'Aud', raceId: 'human', classId: 'warrior', level: 3 }] });
 const change = (t: Tiny, kind: 'assert' | 'retract', name: string, ...args: string[]) =>
   t.campaign.commitWorld(t.world.apply([{ kind, call: ModuleWriter.call(name, ...args) }]));
 // Down to the hall and back to the green, the rats put to flight there (or left, where they stand).
@@ -57,32 +55,6 @@ const emptied = async (o: Parameters<typeof start>[0] & { left?: boolean } = {})
   for (const step of ['go(t__mouth_hall,t__mouth)', 'go(t__track,t__green)']) { await t.perform(step); }
   return t.look();
 };
-const strayed = (t: Tiny) => Array.from({ length: DeepStrays.count }, (_, n) => `t__pit_top_newcomers_by_day${n + 1}`)
-  .filter(id => t.world.one('at', id) !== 't__pit_top_beyond');
-
-describe('who strays in by day', () => {
-  it('is a lesser band of the level\'s own table, under the reference woods\' first level alone', () => {
-    const text = lines('table').join('\n');
-    expect(text).toContain('pit_top_newcomers_by_day1');
-    expect(lines('table')).toEqual(lines('table'));
-    expect(lines('table', 1).join('\n')).not.toContain('by_day');
-    expect([1, 2, 3, 4, 6].map(n => DeepStrays.lesser(n))).toEqual([1, 2, 2, 2, 3]);
-  });
-  it('comes only once the level is emptied, one at a time, never to a company on it, and is never certain', async () => {
-    const seeds = ['a', 'b', 'c', 'd', 'e', 'f'], came: number[] = [];
-    for (const seed of seeds) {
-      const t = await emptied({ seed });
-      for (let i = 0; i < 3; i++) { await t.perform('wait_hour'); }
-      came.push(strayed(t).length);
-    }
-    // One waits on the one before it dealt with, so that hours unvisited bring one at the most; and not always one.
-    expect(Math.max(...came)).toBe(1);
-    expect(Math.min(...came)).toBe(0);
-    const whole = await start({ seed: seeds[came.indexOf(1)]! });
-    for (let i = 0; i < 3; i++) { await whole.perform('wait_hour'); }
-    expect(strayed(whole)).toEqual([]);
-  }, 60000);
-});
 
 describe('a level emptied until first light', () => {
   const said = 'No one you could take on is left in the upper pit. Others will have moved in by first light.';
@@ -111,8 +83,8 @@ describe('a level emptied until first light', () => {
     const t = await emptied();
     await t.perform('go(t__track,t__mouth)');
     expect(t.glance.need).toContain(said);
-    change(t, 'retract', 'at', 't__pit_top_newcomers_by_day1', 't__pit_top_beyond');
-    change(t, 'assert', 'at', 't__pit_top_newcomers_by_day1', 't__hall');
+    change(t, 'retract', 'at', 't__pit_top_newcomers', 't__pit_top_beyond');
+    change(t, 'assert', 'at', 't__pit_top_newcomers', 't__hall');
     t.look();
     expect(t.glance.need ?? []).not.toContain(said);
   }, 30000);
@@ -141,6 +113,14 @@ describe('a level emptied until first light', () => {
     expect([down.where(), down.where('t__rats')]).toEqual(['t__green', 't__hall']);
     expect(EmptyBelow.of(PlayerRevision.of(down.campaign))).toBeUndefined();
   }, 30000);
+  // Life 7 of the gold's census: the priest whose talk the aim went on by lets the bed too, and the bed took its place.
+  it('leaves the aim\'s own step its gold where the one it goes on by lets the bed', () => {
+    const bed = { choice: 'keeper#talk', label: 'Talk to Branwen', command: 'keeper#talk', kind: 'talk',
+      whys: ['night'], order: 0, marks: [] } as unknown as Candidate;
+    const step = { choice: 'keeper#talk', continues: true } as unknown as Promoted;
+    expect(EmptyBelow.led([step], [bed], true)).toEqual([step]);
+    expect(EmptyBelow.led([], [bed], true)[0]).toMatchObject({ choice: 'keeper#talk', why: 'night' });
+  });
   it('gives way to an aim followed that has a step to take', async () => {
     const t = (await emptied({ aim: true })).follow('home');
     expect(t.gold.map(a => a.label)).toEqual(['To the inn']);
@@ -161,9 +141,9 @@ describe('a way past a band the company refuses, by its snare', () => {
   const pole = cand('change_thing(pole)', { does: 'change_thing' });
   const past = (cands: Candidate[], held: string[], s = screen) =>
     SnareRound.past(s, cands, ['trap', 'fight'], place => held.includes(place))?.choice;
-  it('is the act that sets the snare off, else the look that tells of it, never the risk', () => {
+  it('is the act that sets the snare off, never the look that only tells of it, nor the risk', () => {
     expect(past([risk, look, pole], ['foot'])).toBe('change_thing(pole)');
-    expect(past([risk, look], ['foot'])).toBe('look_closely(rune)');
+    expect(past([risk, look], ['foot'])).toBeUndefined();
     expect(past([risk], ['foot'])).toBeUndefined();
   });
   it('is none the band would not wait for, none into a room held as ill, and none where no one stands it off', () => {

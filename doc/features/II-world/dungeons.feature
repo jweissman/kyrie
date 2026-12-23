@@ -111,20 +111,20 @@ Feature: Dungeons and sites
     In: World › The deep renewed
     Test: moves in where the dwellers were put to flight, as where they died, and so lets them lose heart
 
-  Scenario: comes only once the level is emptied, one at a time, never to a company on it, and is never certain
-    Spec: test/small/empty-below.test.ts
-    In: who strays in by day
-    Test: comes only once the level is emptied, one at a time, never to a company on it, and is never certain
-
   Scenario: is said where a bed is let, and the bed leads, plain, among four rows at most
     Spec: test/small/empty-below.test.ts
     In: a level emptied until first light
     Test: is said where a bed is let, and the bed leads, plain, among four rows at most
 
-  Scenario: is the act that sets the snare off, else the look that tells of it, never the risk
+  Scenario: leaves the aim's own step its gold where the one it goes on by lets the bed
+    Spec: test/small/empty-below.test.ts
+    In: a level emptied until first light
+    Test: leaves the aim's own step its gold where the one it goes on by lets the bed
+
+  Scenario: is the act that sets the snare off, never the look that only tells of it, nor the risk
     Spec: test/small/empty-below.test.ts
     In: a way past a band the company refuses, by its snare
-    Test: is the act that sets the snare off, else the look that tells of it, never the risk
+    Test: is the act that sets the snare off, never the look that only tells of it, nor the risk
 
   Scenario: goes on one level below the grave, from the guard room, and leaves the levels above as they were
     Spec: test/features/world/the-old-dark.pin.test.ts

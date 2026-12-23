@@ -67,9 +67,10 @@ export class EmptyBelow {
     return !now.help && !!(now.guard ?? now.shut ?? now.spent);
   }
   // In the town, the bed led for it, where one is let here (within the talk with its host) or a way toward one; or the
-  // wait for dark, before it.
+  // wait for dark, before it. Never before the aim's own step, nor in its place: at the shrine the priest who lets the
+  // bed was the one the aim went on by, and her talk, led again for the bed, had lost its gold.
   static led(acts: Promoted[], cands: readonly Candidate[], emptied: boolean): Promoted[] {
-    const open = emptied ? cands.filter(c => !c.barred && !c.held && c.whys.includes('night')) : [];
+    const open = emptied && !acts.some(a => a.continues) ? cands.filter(c => !c.barred && !c.held && c.whys.includes('night')) : [];
     const bed = open.find(c => this.let(c)) ?? open[0];
     if (!bed) { return acts; }
     const led = Promotion.ledFor(bed.leaves?.night ? { ...bed, for: bed.leaves.night } : bed, 'night');
