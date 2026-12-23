@@ -8,7 +8,6 @@ import type { DeepLayout, DeepLevel } from './deep-layout';
 import { DeepKnown } from './deep-known';
 import { DeepSounds } from './deep-sounds';
 import { DeepCarried } from './deep-carried';
-import { DeepStrays } from './deep-strays';
 
 // Who moves in (id), from where they wait (beyond), on which level, after whom (gone), where (room), and the room's
 // place among those they may move into (n).
@@ -38,11 +37,9 @@ export class DeepTime {
       const pool = purpose.dwellers.find(d => d.depth === level.index)?.groups ?? [];
       if (!held.length || !pool.length) { return []; }
       const beyond = `${level.id}_beyond`;
-      const bands = this.drawn({ purpose, level, content, key, pool }, waves);
       return [...this.kyr('beyond', { beyond, level: level.id }),
-        ...bands.flatMap(wave => this.wave(wave, { layout, level, beyond, held, purpose, key })),
-        ...waves > 1 && level.index === 0 ? DeepStrays.lines({ layout, level, beyond, held, purpose, key, pool,
-          bands: bands.map(b => b.id) }) : []];
+        ...this.drawn({ purpose, level, content, key, pool }, waves).flatMap(wave =>
+          this.wave(wave, { layout, level, beyond, held, purpose, key }))];
     });
   }
   // Newcomers are of a kind not already on the level, nor one come before them: not a second band of bats, where
@@ -69,7 +66,8 @@ export class DeepTime {
   private static wave(w: Wave, at: { layout: DeepLayout; level: DeepLevel; beyond: string; held: DeepContent[];
     purpose: DeepPurpose; key: string }): string[] {
     const { layout, level, beyond, held } = at, { id, group } = w;
-    const { who, kind } = this.kind(group);
+    const who = group.species ? `Species ${group.species}.` : `Ancestry ${group.ancestry}. Calling ${group.calling ?? 'warrior'}.`;
+    const kind = group.species ? Canon.creature(group.species).type : undefined;
     return [...this.kyr('band', { id, label: group.label, beyond, role: group.role, who, count: String(group.count),
       rank: String(w.rank), temperament: group.temperament }),
     // Newcomers of a people, who talk, would rather bargain than fight a company that outmatches them (OR-8103).
@@ -91,11 +89,6 @@ export class DeepTime {
     ...DeepCarried.lines({ id, beyond, purpose: at.purpose, key: `${at.key}:${id}`,
       kind: kind ?? 'humanoid', depth: level.index })];
   }
-  // What a band is, as Kyr writes it, and the kind of creature the catalog has it as.
-  static kind(group: DeepGroup): { who: string; kind?: string } {
-    if (group.species) { return { who: `Species ${group.species}.`, kind: Canon.creature(group.species).type }; }
-    return { who: `Ancestry ${group.ancestry}. Calling ${group.calling ?? 'warrior'}.` };
-  }
   static readonly said = {
     sign: 'The dust at the way onto this level is trodden fresh, and not by you. New dwellers have come in since you were'
       + ' last down.',
@@ -107,7 +100,7 @@ export class DeepTime {
       + ' else now: whoever lives here came after you went.',
   };
   static readonly template = KyrTemplates.parse(text);
-  static kyr(group: string, values: Record<string, string>): string[] {
+  private static kyr(group: string, values: Record<string, string>): string[] {
     return KyrTemplates.group(this.template, group, values, 'deep time');
   }
   // Moved in, they are seen at the way onto the level (OR-1449); and a dawn later, with the company off the level,
