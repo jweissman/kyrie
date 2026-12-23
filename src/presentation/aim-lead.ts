@@ -182,7 +182,7 @@ export class AimLeading {
     const over = { able: true, barred: true, ...inside ? { area: site } : {} };
     for (let tries = 0; tries < 8; tries++) {
       const way = KnownWays.way(campaign, here, id => !been.has(id) && !shunned.has(id) && !shut.has(id)
-        && SiteOutsides.siteOf(byId, id) === site, over);
+        && SiteOutsides.siteOf(byId, id) === site && !CompanySenses.heardOnly(campaign, id), over);
       const room = way?.legs.at(-1)?.to;
       if (!way || !room) { break; }
       if (Guarded.dreaded(campaign, room) || way.legs.slice(0, -1).some(l => Guarded.dreaded(campaign, l.to))) {

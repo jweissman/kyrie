@@ -29,7 +29,7 @@ export interface Choice {
   // One question standing for many it folds (see Act.folds).
   // opens: turning to talk to someone, or to look at a thing, the opener of it (Attending.opener), never its id's
   // spelling (OR-5200).
-  folds?: string[]; opens?: 'talk' | 'look';
+  folds?: string[]; news?: true; opens?: 'talk' | 'look';
   // What kind of act it is, and what it is done to or with (see Act.does, Act.targets).
   does?: string; targets?: string[]; binds?: Record<string, string>; to?: string;
   // Whether doing it takes the company somewhere, or teaches it something (see Act.moves, Act.teaches).
@@ -328,7 +328,7 @@ export class ChoiceList {
       ...(a.moves ? { moves: true } : {}), ...(a.teaches ? { teaches: true } : {}),
       ...(a.grave ? { grave: a.grave } : {}), ...(a.answer ? { answer: true } : {}), ...(a.own ? { own: true } : {}),
       ...(a.deed ? { deed: true } : {}), ...(a.spoken ? { spoken: true } : {}), ...a.versus ? { versus: a.versus } : {},
-      ...(a.again ? { again: true } : {}), ...(a.alone ? { alone: a.alone } : {}),
+      ...(a.again ? { again: true } : {}), ...(a.alone ? { alone: a.alone } : {}), ...(a.news ? { news: true } : {}),
       ...(a.apart ? { apart: a.apart } : {}), ...(a.instead ? { instead: a.instead } : {}),
       ...(a.folds ? { folds: a.folds } : {}), ...(a.lesson ? { lesson: a.lesson } : {}),
       ...SpellSchools.field(a.targets), ...a.price ? { priced: { coin: a.price } } : {} };

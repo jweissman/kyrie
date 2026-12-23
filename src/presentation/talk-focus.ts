@@ -52,8 +52,11 @@ export class TalkFocus {
       && !led.includes(c)) : [];
     // What bears a colour of the Atlas (TalkQuestion's fold) before what bears none: a blue question had stood on the
     // talk's second page behind a plain one, its talk's row blue at the place (thread-1130).
+    // But news of whatever they have heard (Choice.news) comes after what else there is to say: what the town's
+    // people tell of the country round (AdventureHearsay) had put the old folk's hall under the fold.
     const marks = TalkFocus.marked.bind(TalkFocus, new Set(at.coloured ?? []));
-    const rest = fresh.filter(c => !led.includes(c) && !opened.includes(c));
+    const rest = fresh.filter(c => !led.includes(c) && !opened.includes(c))
+      .sort((a, b) => Number(!!a.news) - Number(!!b.news));
     const ranked = [...led, ...opened.filter(marks), ...rest.filter(marks), ...opened.filter(c => !marks(c)),
       ...rest.filter(c => !marks(c))];
     // A short list is shown whole, one flat list of what can be said; only a long one keeps its few and a fold (the
@@ -79,9 +82,10 @@ export class TalkFocus {
     const sales = services.filter(c => !!c.does && /^(sell|appraise)(_|$)/.test(c.does));
     return { sales, rest: services.filter(c => !sales.includes(c)) };
   }
-  // Whether it bears a colour of the Atlas, by the ids of what does (itself, or a row it holds).
+  // Whether it bears a colour of the Atlas, by the ids of what does (itself, or a row it holds), and is put first for
+  // it: never news of whatever they have heard.
   static marked(coloured: ReadonlySet<string>, c: Choice): boolean {
-    return coloured.has(c.id) || !!c.children?.some(k => coloured.has(k.id));
+    return !c.news && (coloured.has(c.id) || !!c.children?.some(k => coloured.has(k.id)));
   }
   // Whether saying it pays the company (see Owed).
   static pays(c: Choice, paying?: string[]): boolean {

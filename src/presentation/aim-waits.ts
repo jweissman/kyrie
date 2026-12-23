@@ -28,6 +28,7 @@ export class AimWaits {
   // for some other want (the house's keeper has no coin to pay with), is none of them.
   static of(campaign: CampaignView, def: Objective | undefined = Undertakings.followed(campaign)): AimWait | undefined {
     if (!def) { return undefined; }
+    const day = this.day(campaign, def); if (day) { return { said: day }; }
     const steps = this.steps(campaign, def), bars = steps.flatMap(s => s.bars.length ? [s.bars] : []);
     if (!steps.length || steps.some(s => !s.bars.length && (s.at === undefined || this.offered(campaign, s, s.at)))) {
       return undefined;
@@ -37,6 +38,14 @@ export class AimWaits {
     if (bars.some(b => b.includes('weary'))) { return { said: this.slept, sleep: true }; }
     if (bars.some(b => b.every(x => x === 'dark'))) { return { said: this.light, sleep: true }; }
     return bars.length === steps.length ? { said: this.now } : undefined;
+  }
+  // Nothing can end it before an hour of a later day, and nothing anyone does brings that sooner (OR-10722): the
+  // Finding before the Council wants the Hearing open, at noon on the seventh day, and from the first the gold had led
+  // to the empty hall and back again. On the day itself its place leads, to be there when it opens.
+  private static day(campaign: CampaignView, def: Objective): string | undefined {
+    const { opens } = Processes.of(campaign, def).waitsOn;
+    return opens !== undefined && Undertakings.later(campaign, opens)
+      ? `Your aim waits for its day, ${Undertakings.until(campaign, opens)}.` : undefined;
   }
   // Where what would further the aim can be done now, each act of it done only at a place it names, and not at the
   // place the aim names (OR-10378: "hire on at the store, or split wood at the house"; the store takes no one on after

@@ -13,6 +13,7 @@ import { type WayInfo, WayBars, Ways } from '../process';
 import { PresenterNode } from './presenter-graph';
 import type { Stand } from './stand';
 import type { Chart, Screen } from './screen-types';
+import { CompanySenses } from './company-senses';
 
 // One leg of a journey: by what way, from where to where, and how long it takes.
 export interface Leg { passage: string; way: string; from: string; to: string; minutes: number }
@@ -194,6 +195,7 @@ export class KnownWays {
   static unseen(campaign: CampaignView, from: string): string[] {
     const been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party'), m = campaign.module;
     const on = KnownWays.way(campaign, from, id => !been.has(id) && !LandModel.tract.test(id)
+      && !CompanySenses.heardOnly(campaign, id)
       && !Passages.leaves(m, from, [id]), { able: true })?.legs.map(l => l.to) ?? [];
     return Passages.leaves(m, from, on) ? [] : on;
   }

@@ -255,4 +255,8 @@ export class Undertakings {
     const days = FictionalTime.day(watch) - FictionalTime.day(campaign.elapsed);
     return days > 1 ? `in ${days} days` : days ? 'tomorrow' : 'today';
   }
+  // Whether it is of a day after this one.
+  static later(campaign: CampaignView, watch: number): boolean {
+    return FictionalTime.day(watch) > FictionalTime.day(campaign.elapsed);
+  }
 }

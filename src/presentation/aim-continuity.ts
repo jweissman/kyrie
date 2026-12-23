@@ -538,6 +538,9 @@ export class AimContinuity {
     // Where the step is to stand here until the day (AimPlaced), the wait for first light acts on it.
     const dawn = lead.source === 'placed' && lead.next[0] === screen.place.id;
     return cands.filter(c => {
+      // Someone the aim names, spoken with already and with nothing new to say or be asked, is no step of it: the
+      // collector whose library is sought had held the gold with every question put to him (OR-10721).
+      if (c.kind === 'talk' && !c.unmet && !c.whys.length) { return false; }
       // A way by where it goes; an act at a way (a look at the door on it) by what it is done to.
       const id = c.command ?? c.choice, way = c.exit && c.kind === 'way' ? ways.get(c.exit) : undefined;
       const far = c.choice.startsWith('travel:') ? c.choice.slice('travel:'.length) : undefined;

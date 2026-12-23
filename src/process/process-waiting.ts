@@ -1,6 +1,7 @@
 import { type Call, type Objective, ModuleWriter } from 'kyr-lang';
 import { ProcessActs } from './process-acts';
 import { ProcessBars } from './process-bars';
+import { ProcessDays } from './process-days';
 import { ProcessDues } from './process-due';
 import { ProcessMemo } from './process-memo';
 import { ProcessNeeds, type Waited } from './process-needs';
@@ -94,4 +95,5 @@ export class ProcessWaiting implements ProcessWaits {
     return w.measures('quantity') ? w.number(ModuleWriter.call('quantity', this.player, 'gold')) : 0;
   }
   get due(): ProcessDue | undefined { return ProcessDues.of(this.at.module, this.of.id, this.of.when); }
+  get opens(): number | undefined { return this.once('opens', () => ProcessDays.of(this.at, this.of)); }
 }

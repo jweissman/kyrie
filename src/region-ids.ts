@@ -17,4 +17,8 @@ export class RegionIds {
   static install(id: string): string { return `p${id}`; }
   // A province's way in within the first town's own hex (OR-8125), apart from its gate out on the country's land.
   static way(id: string): string { return `way_${id}`; }
+  // Whether a place of the world is one, by its id; and the fact the town's lead to it, or finding it, tells
+  // (RegionGates.leads: data/generation/town/notice.kyrt's returnlead).
+  static wayIn(place: string): boolean { return place.startsWith(`${this.region}__${this.way('')}`); }
+  static led(place: string): string { return `${place}_known`; }
 }

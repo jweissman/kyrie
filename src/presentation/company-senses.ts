@@ -2,6 +2,7 @@ import type { CampaignView } from '../campaign-view';
 import { ModuleWriter, ObservationText, type Entity, type Objective,
   type Observation, type Predicate, type World } from 'kyr-lang';
 import type { Ways } from '../process';
+import { RegionIds } from '../region-ids';
 import { AimWords } from './aim-words';
 import type { CardTable } from './screen-types';
 
@@ -49,6 +50,13 @@ export class CompanySenses {
       const at = teller && w.one('at', teller);
       return [{ act: a.id, ...teller ? { teller } : {}, toward: unknown.length ? seen : at ? [at] : [] }];
     });
+  }
+  // An adventure's way in within the first town's own hex (OR-8125) known by hearsay alone: what a townsperson heard
+  // (AdventureHearsay), and neither the town's lead nor the way found (its own fact: RegionGates). It stands on the map
+  // and among the ways, there to be gone to, but the page never leads there: told of Calamy at the store, a warrior
+  // following the page had turned off the old ride before ever seeing the barrow under it.
+  static heardOnly(campaign: CampaignView, place: string): boolean {
+    return RegionIds.wayIn(place) && !this.known(campaign, RegionIds.led(place));
   }
   private static known(campaign: CampaignView, fact: string): boolean {
     const w = campaign.world;

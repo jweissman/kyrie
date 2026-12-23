@@ -6,6 +6,7 @@ import { Undertakings } from '../src/presentation/undertakings';
 import { AdventureCensus } from '../scripts/adventure-census';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { AdventureHeads } from '../src/world/adventure-heads';
+import { Glanced } from './support/glanced';
 import { Itineraries } from '../src/presentation/itinerary';
 import { RegionIds } from '../src/region-ids';
 import { ScreenModel } from '../src/ui/screen-model';
@@ -96,7 +97,12 @@ describe('an adventure heard of in the first town', () => {
     // Its head alone stands there till a company does.
     expect(AdventureHeads.headOnly(c.installations, install)).toBe(true);
     await act('focus:place');
-    for (const leg of Itineraries.plan(c, way)!.legs) { await act(`go(${leg.passage},${leg.to})`); }
+    // The page offers the way there and never leads to it: it was only heard of (CompanySenses.heardOnly).
+    for (const leg of Itineraries.plan(c, way)!.legs) {
+      const led = Glanced.of(s).glance.acts.filter(x => x.command?.endsWith(`,${way})`)).flatMap(x => x.whys as string[]);
+      expect(led.filter(w => ['deeper', 'onward', 'leads', 'toward', 'named'].includes(w))).toEqual([]);
+      await act(`go(${leg.passage},${leg.to})`);
+    }
     expect(c.world.one('at', c.playerActor!)).toBe(way);
     expect(AdventureHeads.headOnly(c.installations, install)).toBe(false);
   }, 60000);
