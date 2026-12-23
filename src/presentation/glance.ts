@@ -234,7 +234,7 @@ export class Glance {
     return { ...aim ? { aim } : {}, ...advances.size ? { advances } : {}, ...coin ? { coin } : {}, holding, schema,
       ...alternatives.size ? { alternatives } : {}, ...AimMeans.kit(campaign, screen, rows, args),
       args, touches, authored, serves: Undertakings.serving(campaign, rows),
-      ...RowSets.of(campaign, rows),
+      ...RowSets.of(campaign.world, rows),
       named, held, occupied: AimLeads.occupied(campaign, named), companions: Companions.possible(campaign),
       sensed: Perception.notes(campaign, at.sensed), opened: new Set(at.told?.feedback.opened),
       ...this.ways(campaign, screen, { named, held, idle }),

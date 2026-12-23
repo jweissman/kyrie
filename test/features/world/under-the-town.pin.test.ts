@@ -9,6 +9,7 @@ import { ScreenModel } from '../../../src/ui/screen-model';
 import { FirstQuarter } from '../../../scripts/first-quarter';
 import { Pursuit } from '../../../src/session/pursuit';
 import { Played } from '../../support/played';
+import { Wounded } from '../../support/wounded';
 
 // Under the town (doc/design/first-hour-beats.md (archived: docs-prune-2026-12-28), 15–35 minutes): fewer, stranger
 // things below, and one sight of awe
@@ -38,6 +39,8 @@ describe('under the town, by the gold', () => {
       // take someone along rather than the way down (the ossuary's raiser).
       const asked = ScreenModel.build(c).people.find(p => !!p.reckoning && !p.companion && !p.state);
       const keeper = asked ? PlayerView.choices(c).find(x => x.choice.id.startsWith(`attack(${asked.id}`)) : undefined;
+      // Its fight is brought near its end: an even one at this level, and what is walked for is past it (OR-10497).
+      if (keeper && asked) { Wounded.at(c, asked.id); }
       // And before going down to it, a careful player rests in the undercroft, where nothing lives, to the full.
       const me = c.readout.creatures.find(x => c.tickState.current.partyIds.includes(x.id));
       const rest = c.world.one('at', 'party') === 'region__s1_u_undercroft' && me && me.state.hp < me.base.maxHp

@@ -6,10 +6,13 @@ export class Wounded {
   // A band brought to a wound's edge before it is fought: for a spec whose subject is what comes of the fight won, so
   // that whether it is won is no throw of its one seed's dice (how often it is, the forecasts' specs hold).
   static at(campaign: Journey['campaign'], who: string, hp = 1): void {
+    this.set(campaign, this.members(campaign, who), c => Math.min(c.state.hp, hp));
+  }
+  private static members(campaign: Journey['campaign'], who: string): string[] {
     const { actors } = (campaign as unknown as TickHost).tickState.definition;
     const members = actors.find(a => a.id === who)?.members ?? [];
     if (!members.length) { throw new Error(`Nobody is of ${who}`); }
-    this.set(campaign, members, c => Math.min(c.state.hp, hp));
+    return [...members];
   }
   // The company's, each as given.
   static company(campaign: Journey['campaign'], hp: (c: { name: string; state: { hp: number } }) => number): void {

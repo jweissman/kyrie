@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { RunnerOffer } from '../src/cli/runner-offer';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
+import { RunnerFight } from '../src/cli/runner-fight';
 import { ScreenModel } from '../src/ui/screen-model';
 
 // The third cold play of the golden route (mission-22/cold/cold-3-report.md), each finding held where it was met:
@@ -53,8 +54,19 @@ describe('the first reference-loop cold round', () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Hawise']));
     const r = new Runner(journey.session);
     const at = new Map<number, Said>();
-    for (const [n, line] of lines.entries()) {
+    // Its fights fought to their ends, however many turns they take now (OR-10497): a line of a fight already over is
+    // passed over, and one that waits on a fight, pressed once it is.
+    let fighting = false;
+    const ask = async (line: string) => {
       const s = await r.ask(line);
+      fighting = 'error' in s ? fighting : s.moment === 'fight';
+      return s;
+    };
+    for (const [n, line] of lines.entries()) {
+      const blow = line.includes('"fight:');
+      if (blow && !fighting) { continue; }
+      for (let i = 0; i < 40 && fighting && !blow; i++) { await ask(JSON.stringify({ act: RunnerFight.through })); }
+      const s = await ask(line);
       if (!('error' in s)) { at.set(n + 1, s); }
     }
     const said = (n: number) => at.get(n)!;

@@ -2,9 +2,9 @@ import { PlayTool } from '../../src/cli/play-tool';
 import type { Journey } from '../../src/session/journey';
 import { Narrator } from '../../src/presentation/narrator';
 import { ScreenModel } from '../../src/ui/screen-model';
-import type { CreatureStore } from '../../src/creature-store';
 import type { Glance } from '../../src/presentation/glance-types';
 import { BannerClaims } from './banner-claims';
+import { Wounded } from './wounded';
 
 // The impatient presser's first cold run (2026-12-26-impatient-presser-v3-1: talirawe, set out at once, Tam a human
 // warrior of the lost sister), replayed headless on its way into the old workings and back to the shrine, as the run
@@ -53,13 +53,7 @@ export class ImpatientWalk {
     j.put('party', 'region__s1_shrine');
     const back: [string | undefined, string[]] = [this.glance(j).continuance?.said,
       BannerClaims.breaches(c, this.glance(j))];
-    const store = (c as unknown as { creatures: CreatureStore }).creatures;
-    const lease = store.acquire([...c.readout.partyIds]);
-    try {
-      for (const m of lease.creatures) { m.state.hp = /Wenna/.test(m.name) ? 0 : 4; }
-      lease.commit(lease.creatures);
-    } finally { lease.release(); }
-    c.refreshProjection();
+    Wounded.company(c, m => /Wenna/.test(m.name) ? 0 : 4);
     j.roll('fail'); await j.play('Tend Wenna Hale'); j.roll();
     return { at, back, down: [this.glance(j).continuance, BannerClaims.breaches(c, this.glance(j))] };
   }

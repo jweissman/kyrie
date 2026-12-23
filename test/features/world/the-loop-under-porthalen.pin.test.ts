@@ -9,6 +9,7 @@ import type { CreatureStore } from '../../../src/creature-store';
 import { GoldenWalk } from '../../support/golden-walk';
 import { TalkWay } from '../../support/talk-way';
 import { Gauntlet } from '../../support/gauntlet';
+import { Wounded } from '../../support/wounded';
 import { Beside } from '../../../src/campaign/beside';
 
 // The brief's reference journey (BRIEF §3.2; sprint 3), in the supported fixture: Porthalen, Iscoed's first town, and
@@ -187,7 +188,13 @@ describe('the reference journey under Porthalen', () => {
     + 'is brought up out of the workings sends the company down again, another way and deeper',
     async () => {
       const walk = await Walk.begun();
-      await walk.play([...established, ...careful]);
+      await walk.play(established);
+      // Whose fights a lone first-level warrior loses as often as not (OR-10497) are brought near their end first: what
+      // the journey is about is what comes after them.
+      for (const who of ['spiders', 'mother', 'dead', 'raiser']) {
+        Wounded.at(walk.session.campaign, `region__s1_u_${who}`);
+      }
+      await walk.play(careful);
       expect(walk.level()).toBe(2);
       expect(walk.holds('knows', 'party', 'region__s1_u_keeper_rite')).toBe(true);
       const coin = walk.s.purse?.coin ?? 0;
