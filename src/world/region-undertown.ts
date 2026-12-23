@@ -47,7 +47,7 @@ export class RegionUndertown {
     // many of the first foes a trouble sets, for the company that takes it (M19-87).
     const t = s.id, standing = { merchant: SettlementWriter.standing(region, s, 'merchant'),
       priest: SettlementWriter.standing(region, s, 'priest'), innkeeper: SettlementWriter.standing(region, s, 'innkeeper') };
-    const sections = KyrTemplates.choose(this.template, `${RegionKey.of(region)}:${t}:undertown`, this.lives(region), fix);
+    const sections = this.chosen(region, s, fix);
     const values = { ...this.values(t, s.name, company, standing), ratsbane: this.ratsbane(s),
       ...sections.some(x => x.group === 'hand') ? this.hand(region, t) : {} };
     return [...sections.flatMap(x => KyrTemplates.declared(x.lines, values, 'undertown')), ...this.catacombs(region, s),
@@ -107,8 +107,17 @@ export class RegionUndertown {
   private static bane(stock: [string, number, number][]): boolean { return stock.some(([what]) => what === 'ratsbane'); }
   // Whether the town has a notice of its troubles on the green (see notice): one of its troubles says itself there.
   static noticed(region: Region, s: Settlement): boolean {
-    return !ReferenceSettlement.is(region, s) && KyrTemplates.choose(this.template, `${RegionKey.of(region)}:${s.id}:undertown`, this.lives(region), StrategicAtlas.fix(region, 'undertown'))
-      .some(x => x.said.length > 0);
+    return !ReferenceSettlement.is(region, s) && this.chosen(region, s).some(x => x.said.length > 0);
+  }
+  // The troubles drawn for a town, each a section of the template.
+  private static chosen(region: Region, s: Settlement, fix = StrategicAtlas.fix(region, 'undertown')): KyrSection[] {
+    return KyrTemplates.choose(this.template, `${RegionKey.of(region)}:${s.id}:undertown`, this.lives(region), fix);
+  }
+  // Which of these rooms the town's troubles have under it, by their own names, read from the troubles drawn: no line
+  // is written (OR-7850: the town's whole undertown, its deep place with it, had been written to be searched).
+  static rooms(region: Region, s: Settlement, names: readonly string[]): string[] {
+    const lines = this.chosen(region, s).flatMap(x => x.lines);
+    return names.filter(n => lines.some(l => l.trimStart().startsWith(`Place {t}_u_${n} `)));
   }
   // The notice on the green that gathers what each trouble chosen says of itself; read, a lead in the Notes, and each
   // job an aim only when the one who gives it is asked (HP-01). Its Kyr is the author's (data/generation/town/
