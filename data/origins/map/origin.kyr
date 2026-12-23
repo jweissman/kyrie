@@ -16,7 +16,7 @@ Module origin "A dead man's map" {
   Objective marked when not carries(party, cache) toward delving "The dead man's map marks {delving}, out in {where}, with a cross at its door. Search there.".
   // Found, it is seen through, and said: the cross on the map had given a box the catalog calls empty, with no word of
   // it and nothing for the finding (round 7, K 139-142).
-  Rule cache_opened when carries(party, cache) once says "The box under the oilcloth is small and heavy, its lid crusted with stones. Inside is only a fold of paper: the drover's mark, and a name crossed through. The stones on the lid are real enough to sell." { }
+  Rule cache_opened when carries(party, cache) once says "The box is heavier than it looks. The stones on its lid are real enough to sell. Inside is only a fold of paper: the drover's mark and a crossed-out name." { }
 {then}  Milestone m_cache "found what the dead man's map marked" worth 100 when carries(party, cache).
   Goal carries(party, cache).
 }

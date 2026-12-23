@@ -166,7 +166,7 @@
     },
     "healed": "A blackbird is singing on the mound, and the sheep have come up onto it to graze.",
     "wooded": {
-      "blight": "Nothing lives on the ledge. Beech roots come down through the rock over the door and stop a hand short of it, dead and grey.",
+      "blight": "The beech roots that come down through the rock over the door are dead and grey.",
       "signs": {
         "rites": "The dead behind this door do not lie still. The dust before it is pressed flat in the shape of a large body, and no tracks come to it.",
         "woodcraft": "Bats hang all down the stair, but none over the door. The rats' runs turn back short of the ledge."
@@ -189,8 +189,8 @@
     ]
   },
   "outside": "The mound lies long on the land, grassed over, higher at its east end. At the high end a forecourt of standing stones curves in to the door, and on the lintel, cut in the old script: {oldup}.",
-  "wooded": "The stair ends at a cold stone door set in the rock, older than the woods above it. On the lintel, cut in the old script: {oldup}.",
-  "under": "The stair ends at a cold stone door set in the rock, older than the town's cellars above it. On the lintel, cut in the old script: {oldup}.",
+  "wooded": "The stair ends at a cold stone door, older than the woods above it. The old letters cut in its lintel say {oldup}.",
+  "under": "The stair ends at a cold stone door, older than the town's cellars above it. The old letters cut in its lintel say {oldup}.",
   "finds": {
     "negligible": ["broken_dagger", "cloth_pouch", "wooden_figurine", "iron_figurine", "candle", "chalk", "hand_mirror", "bell", "simple_ring"],
     "minor": ["bronze_bracelet", "iron_torc", "steel_torc", "broken_flute", "grave_rings", "bronze_statue", "cloak_pin", "iron_idol", "jade_idol"],
