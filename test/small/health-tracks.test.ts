@@ -30,6 +30,11 @@ const read = (over: Partial<TracksRead> = {}): TracksRead => ({ rows, aspects: n
 const track = (id: string, r = read()) => Tracks.all('2026-12-28T06:00:00Z', [], r).find(t => t.id === id)!;
 
 describe('the three tracks', () => {
+  it('are declared so that they can be read: each probe names the rows it waits on, done or not, or what none names', () => {
+    const { expressivity } = MissionGates.read<Declarations>(MissionGates.file);
+    const said = (p: Probe) => Array.isArray(p.waits) && (p.waits.length > 0 || !!p.unnamed);
+    expect(expressivity.filter(p => !said(p)).map(p => p.name)).toEqual([]);
+  });
   it('are read from the gates, the registers and the censuses, each figure with its source', () => {
     expect(track('language').lines).toEqual([
       '1 of 2 gates met; not yet: Gate 1: two (waits on OR-1) (gates.json, the registers).',
