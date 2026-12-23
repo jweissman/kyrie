@@ -64,15 +64,24 @@ describe('a save', () => {
 });
 // Nor does a page hold twice the files its country is written in, as drawn and as a life came into it (OR-10681).
 describe('a country\'s files, kept as drawn and as a life came into it', () => {
-  it('hold once the text the two say alike, each as it was written', () => {
-    const text = 'the old woods '.repeat(300_000), region = {} as Region;
+  it('hold once the text the two say alike, each as it was written', async () => {
+    const text = 'the old woods '.repeat(900_000), region = {} as Region;
     const kept = (key: string) => JSON.stringify({ key, value: { 'region.kyr': text, 'company.kyr': key } });
     const files = new Map(['drawn', 'come into'].map(k => [`-writings-files-${TextHash.of(k)}`, kept(k)]));
     const by = new CountryCache({ content: '', read: () => Promise.resolve(undefined), readNow: k => files.get(k) });
     const writings = new CountryWritings<Record<string, string>>('files', x => ({ ...x }));
     const took = (key: string) => writings.take(by, key, region, () => { throw new Error('written again'); });
     const heap = () => { gcAndSweep(); return heapStats().heapSize; };
-    const began = heap(), drawn = took('drawn'), one = heap() - began, come = took('come into');
+    // What the specs before it left in the process is freed first, over as many tasks as that takes: freed between the
+    // readings, it had been taken from what the files hold (CI, 28 December: 0.8 MB less than none, some 3 MB freed).
+    // The text is several times that.
+    let began = heap();
+    for (let i = 0, last = Infinity; i < 20 && last - began > 65_536; i++) {
+      last = began;
+      await Bun.sleep(1);
+      began = heap();
+    }
+    const drawn = took('drawn'), one = heap() - began, come = took('come into');
     const two = heap() - began;
     expect(one).toBeGreaterThan(text.length / 2);
     expect(two).toBeLessThan(one * 1.2);
