@@ -1,5 +1,5 @@
 import type { Module, Operator, World, WorldDelta } from 'kyr-lang';
-import type { CampaignDefinition, CampaignActor, InstalledModule } from './campaign/definition';
+import type { CampaignActor, InstalledModule } from './campaign/definition';
 import type { CampaignEvent } from './record/command-event';
 import type { CampaignState } from './campaign/campaign-types';
 import type { Changing } from './record/event-delta';
@@ -35,11 +35,12 @@ export interface CampaignView {
   // Read whole, noted as a reading of everything; and by its parts, noted nowhere (ReadoutReads stamps them).
   readonly readout: Readonly<Omit<CampaignState, 'party' | 'creatures'>>
     & { readonly creatures: CreatureStore['live'] };
-  readonly tickState: {
-    readonly definition: Readonly<Pick<CampaignDefinition, 'actors'>>;
-    readonly creatures: Pick<CreatureStore, 'version' | 'versionOf' | 'has' | 'peek' | 'live'>;
-    readonly current: Readonly<Omit<CampaignState, 'party' | 'creatures'>>;
-  };
+  // The actors as they stand, after anyone has joined the company; the creatures, each by its id and its version; the
+  // aim the company follows; and the placements that may wait.
+  readonly live: readonly CampaignActor[];
+  readonly creatureStore: Pick<CreatureStore, 'version' | 'versionOf' | 'has' | 'peek' | 'live'>;
+  readonly following: Readonly<NonNullable<CampaignState['following']>> | undefined;
+  readonly waits: CampaignState['waits'];
   // A reading kept while nothing it read of the world is written (KeptReading.memo).
   readonly readWorld: (key: object, read: () => unknown, options?: { keep?: boolean; scope?: object }) => unknown;
   // What has been done: its record, and whether a command is open on it or a fight of one waits on the player.

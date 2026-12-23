@@ -312,7 +312,7 @@ export class Itineraries {
     const world = campaign.world, actor = campaign.playerActor, { region, key } = at;
     const presented = ObservationText.presented(world), names = at.names ?? presented;
     if (!actor || names !== presented) { return read(names); }
-    const following = campaign.tickState.current.following;
+    const following = campaign.following;
     // (And by the aims held, which rank what is charted: an aim taken up by a talk, the reeve's sea-gate, had left the
     // chart ranked as before it while the company stood where it stood: test/screen-oracle.)
     const from = [campaign.running, following?.id, following?.chosen, KeptParts.token(region),

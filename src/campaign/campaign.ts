@@ -208,9 +208,9 @@ export class Campaign implements WatchHost {
   get readout() { WorldReads.all(); return { ...this.current, creatures: this.creatures.live }; }
   // The clock and who the company is, each read by itself (readout reads everything: OR-8596). None is a world's
   // name: a reading kept by the world's reads that asks one is kept by it too (in its key, or KeptParts' from).
-  get elapsed(): number { return this.current.elapsed; }
-  get minutes(): number | undefined { return this.current.minutes; }
-  get partyIds(): readonly string[] { return this.current.partyIds; }
+  get elapsed(): number { return this.current.elapsed; } get minutes() { return this.current.minutes; }
+  get following() { return this.current.following; } get waits() { return this.current.waits; }
+  get partyIds(): readonly string[] { return this.current.partyIds; } get creatureStore() { return this.creatures; }
   get readWorld() { return KeptReading.memo.bind(KeptReading, this.world); }
   // The record (and, while a command is under way, the parts of it done, held by its result: CommandRecord.history),
   // the action schemas and the company as it would fight, likewise without copies. Never change them.
@@ -407,7 +407,7 @@ export class Campaign implements WatchHost {
 
   // The actors as they stand, after anyone has joined the company (see Membership).
   private liveCache?: LiveCache;
-  private get live(): CampaignActor[] {
+  get live(): CampaignActor[] {
     const { actors, cache } = Membership.live(this.definition?.actors ?? [], this.current, this.liveCache);
     this.liveCache = cache; return actors;
   }

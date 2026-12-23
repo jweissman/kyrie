@@ -10,7 +10,7 @@ import { Content } from '../content';
 export class BandNames {
   static of(campaign: CampaignView): Map<string, string> {
     const party = new Set(campaign.readout.partyIds);
-    const actors = (campaign as Partial<CampaignView>).tickState?.definition.actors ?? [];
+    const actors = (campaign as Partial<CampaignView>).live ?? [];
     // Each creature's band, the first that has it among its members; each band's name, by the entities' index.
     const bands = new Map<string, { id: string; members: string[]; called?: string }>();
     const entities = EntityIndex.of(campaign.module.entities);

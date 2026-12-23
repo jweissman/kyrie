@@ -345,7 +345,7 @@ export class Narrator {
   private static fought(campaign: CampaignView, told?: Told): Set<string> {
     const fell = new Set((told?.event.combat ?? []).filter(e => e.type === 'death').map(e => 'actor' in e ? e.actor : ''));
     if (!fell.size) { return new Set(); }
-    return new Set(campaign.tickState.definition.actors.filter(a => a.members.some(m => fell.has(m))).map(a => a.id));
+    return new Set(campaign.live.filter(a => a.members.some(m => fell.has(m))).map(a => a.id));
   }
   // The roll of who is here is said apart (roll), for a page that shows them by their likenesses instead: the page
   // had known it by its words ("… is here.", "Here are …": AR-05).

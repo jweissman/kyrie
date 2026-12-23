@@ -119,7 +119,7 @@ export class Sittings {
   // The module someone is of, by their id (tinker2Apprentice__tomos), and the placements that may wait by module.
   private static module(id: string): string { return id.slice(0, Math.max(0, id.indexOf('__'))); }
   private static late(campaign: Peopled): Map<string, string> {
-    return new Map((campaign.tickState.current.waits ?? []).flatMap(u => u.modules.map(m => [m, u.id] as const)));
+    return new Map((campaign.waits ?? []).flatMap(u => u.modules.map(m => [m, u.id] as const)));
   }
   // Each in turn given the best left that fits their country, apart from what was given before them elsewhere.
   // One that may wait (shun: the paintings of the others' shares) is given one of its share none holds, else any

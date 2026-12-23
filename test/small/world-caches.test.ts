@@ -95,7 +95,7 @@ describe('a value kept for a world, used again inside a reading', () => {
   it('a reading of the campaign as it stands, read as everything is (CampaignReading)', () => {
     const { w } = start(`Module r "R" { Kind thing. Relation sent(thing). Entity reeve: thing "the reeve". }`);
     const campaign = { world: w, offered: () => [], history: [], installations: [], running: true,
-      tickState: { current: { elapsed: 0 }, creatures: { version: 0 } } } as unknown as Campaign;
+      elapsed: 0, creatureStore: { version: 0 } } as unknown as Campaign;
     const reading = CampaignReading.of(campaign, true), sent = () => w.test(call('sent', 'reeve'));
     expect(reading.reading('sent', sent)).toBe(false);
     expect(KeptReading.read(w, () => reading.reading('sent', sent)).kept).toBeUndefined();

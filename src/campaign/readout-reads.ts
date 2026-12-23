@@ -38,7 +38,7 @@ export class ReadoutReads {
   private static of?: WeakRef<Module>;
   // A creature as it stands now (the readout's own record: never change it), read by its stamp.
   static creature(campaign: CampaignView, id: string): Creature | undefined {
-    const store = campaign.tickState.creatures;
+    const store = campaign.creatureStore;
     this.saw({ part: 'creature', id, stamp: store.versionOf(id) });
     return store.has(id) ? store.peek(id) : undefined;
   }
@@ -104,7 +104,7 @@ export class ReadoutReads {
   }
   // A part's stamp as it is now.
   private static now(campaign: CampaignView, r: Read): unknown {
-    if (r.part === 'creature') { return campaign.tickState.creatures.versionOf(r.id); }
+    if (r.part === 'creature') { return campaign.creatureStore.versionOf(r.id); }
     const readout = this.readout(campaign);
     return r.part === 'creatures' ? readout.creatures
       : r.part === 'inhabitants' ? readout.inhabitants[r.id] : JSON.stringify(readout.waiting ?? {});

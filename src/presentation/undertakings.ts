@@ -45,7 +45,7 @@ export class Undertakings {
   // Only what the player chose to follow (the owner, 12 November: gold only after Follow this; with none followed, no
   // gold at all). The company's own errand is no longer followed for them: it is held, and offered to be followed.
   static followed(campaign: CampaignView, held = this.held(campaign)): Objective | undefined {
-    const kept = campaign.tickState.current.following;
+    const kept = campaign.following;
     // A contested opening's aim is followed without being taken up: its drama leads by gold, never "Take up this aim".
     if (ContestedOpening.holds(campaign)) { return ContestedLead.followed(campaign, held); }
     return kept?.chosen ? held.find(o => o.id === kept.id) : undefined;
@@ -63,7 +63,7 @@ export class Undertakings {
   }
   // Whether the player chose it (in the notes), not the game for them.
   static chosen(campaign: CampaignView): boolean {
-    const kept = campaign.tickState.current.following;
+    const kept = campaign.following;
     return !!kept?.chosen && this.held(campaign).some(o => o.id === kept.id);
   }
   // The aim followed, where a journey set out for is a place it names (or within one): only such a journey ends when

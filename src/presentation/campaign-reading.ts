@@ -61,9 +61,9 @@ export class CampaignReading {
   private static readonly deriving = new WeakMap<CampaignView, Map<string, { world: WeakRef<object>;
     parts: readonly unknown[]; value: unknown }>>();
   private static parts(campaign: CampaignView): unknown[] {
-    const { current, creatures } = campaign.tickState, log = campaign.history;
-    return [campaign.installations.length, current.elapsed, current.minutes ?? 0, campaign.running,
-      current.following?.id ?? '', log.length, log.at(-1) as CampaignEvent | undefined, creatures, creatures.version];
+    const { creatureStore: creatures } = campaign, log = campaign.history;
+    return [campaign.installations.length, campaign.elapsed, campaign.minutes ?? 0, campaign.running,
+      campaign.following?.id ?? '', log.length, log.at(-1) as CampaignEvent | undefined, creatures, creatures.version];
   }
   // The same list on offer, or none either time (Campaign.offered gives a new empty list for each ask while a command
   // is under way: every frame of a fight had been a revision of its own, and what is perceived worked out for each).
