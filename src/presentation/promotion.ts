@@ -548,8 +548,9 @@ export class Promotion {
     const out = new Map<string, Within>();
     for (const w of whys) {
       const command = c.leaves?.[w], borne = w === 'own' || (w === 'spoils' && command === c.sale);
-      // What is next to ask whoever is spoken to is found inside their talk, drawn by nothing of its own.
-      if (!command || (!Aspects.draws(w) && w !== 'talking')) { continue; }
+      // What is next to ask whoever is spoken to, and a room they let, are found inside their talk, drawn by nothing of
+      // their own.
+      if (!command || (!Aspects.draws(w) && w !== 'talking' && w !== 'home')) { continue; }
       const had = out.get(command), drawn = { whys: [w], marks: [] };
       out.set(command, { command, aspects: [...new Set([...had?.aspects ?? [], ...Aspects.of(drawn)])],
         whys: [...new Set([...had?.whys ?? [], w])], ...borne && (!had || had.borne) ? { borne: true as const } : {},
