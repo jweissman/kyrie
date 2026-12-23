@@ -29,11 +29,12 @@ them in a step of their own, before any spec's clock runs.
 | | without | with | more |
 |---|---:|---:|---:|
 | cold start on s0, terminal, ms (2 each) | 8,415 | 8,812 | **397** (it was 17,500) |
-| warm start on s0, terminal, ms (3 each) | 3,615 | 3,883 | 267 |
-| a decision, ms | 218 | 250 | 32 (none in decide-1228's four) |
-| thirty turns, ms | 2,418 | 2,526 | 108 |
-| heap at the start, caches let go, MB | 132.1 | 138.9 | 6.9 |
-| heap after the thirty turns, MB | 192.4 | 200.2 | 7.8 |
+| warm start on s0, terminal, ms (4 each) | 3,579 | 3,757 | 178 |
+| a decision, ms | 213 | 226 | 13 |
+| a turn, ms | 74 | 71 | none |
+| thirty turns, ms | 2,239 | 2,388 | 149 |
+| heap at the start, caches let go, MB | 141.0 | 147.0 | 6.0 (6.7 and 6.9 in two more) |
+| heap after the thirty turns, MB | 200.8 | 208.6 | 7.9 |
 | page's engine under Bun, a new country drawn from the site's parses, best of 3, ms | 9,708 | 9,548 | none seen above the noise |
 | the same, a start made ahead taken up, best of 6, ms | 1,772 | 2,007 | 235 |
 | the same, heap with caches let go, MB | 194.7 | 207.1 | **12.4** |
@@ -61,6 +62,16 @@ the heads now, and the trace comes to the same place, watch and words. test/page
 world as of one country; with the heads some of an adventure's people hang in a painting someone of the country's hangs
 in, as they did once come to, so it now holds the country's own people apart from each other, and each adventure's in
 theirs.
+
+CI found two readers more. The night sky's words took the first sky the world lists, which was an adventure's once the
+country's had changed; the page's weather and they now ask for it by its country (`SkyOver`). The audit of a world's
+stories asked where an adventure's own people would get what they want, before their adventure was there to sell it;
+it waits for the whole. And `kyrie lint --world` draws its worlds without heads, each adventure being linted as itself.
+
+**A decision, again.** On this branch's base the heads had cost a decision 36 ms, not none: two readers walked up from
+both ends of every way of the world for the site each stands in, and every person of the world was painted before the
+first page. A place's site is found once from what holds it (`HexBoundary.siteOf`), and an adventure's people are painted
+when one of them is first asked after (`Sittings`). A decision takes 13 ms more with the heads, 226 against 213.
 
 test/consequence-census holds the rest: on s0, with all 59 heads, the page is the page without them, and at each of the 59
 ways in nothing of the adventure is on it. It holds too that no head's kind of thing has a name the country, its stories or

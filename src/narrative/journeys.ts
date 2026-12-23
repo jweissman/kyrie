@@ -7,6 +7,7 @@ import { Calendar } from '../campaign/calendar';
 import { Voice } from './voice';
 import { Editor } from './editor';
 import { PlaceShelter } from '../campaign/place-shelter';
+import { SkyOver } from '../campaign/sky-over';
 import type { Voiced } from './telling';
 
 // A way across country, told as it goes (data/voice/journey.json): setting out, by the hour and the sky; the land the
@@ -70,8 +71,7 @@ export class Journeys {
   }
   // The sky over a place at an hour, as the voice tables know it: the weather's, else cold or fair.
   static sky(campaign: CampaignView, place: string, elapsed: number): string {
-    const sky = campaign.world.related('state').find(r => /(^|__)sky$/.test(r.args[0]!))?.args[1]
-      ?.replace(/^.*weather_/, '');
+    const sky = SkyOver.of(campaign.world, place)?.replace(/^.*weather_/, '');
     return this.skies[sky ?? ''] ?? (this.wintry(campaign, place, elapsed) ? 'cold' : 'fair');
   }
   // A frost country's sky, and any in winter, is cold unless it is something else: no dew on the grass on a frozen

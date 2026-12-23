@@ -226,7 +226,8 @@ export class KyrLint {
     : Promise<Record<string, Finding[]>> {
     const results: Record<string, Finding[]> = {};
     for (const seed of seeds) {
-      const world = await WorldAssembler.assemble(seed, source, {});
+      // Without its adventures' heads, whose ways and wants are finished by their wholes: each is linted as itself.
+      const world = await WorldAssembler.assemble(seed, source, { heads: false });
       LintSource.drawn.add(world.path);
       results[world.path] = await this.campaign(world.path, world.source);
     }

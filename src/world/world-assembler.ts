@@ -96,7 +96,8 @@ export class WorldAssembler {
     party?: CreatureGenerationContext[]; origin?: string; framework?: string | null;
     // Someone who died in this country before: where they lie, and how they died, which the country remembers.
     // And which standing scenarios it holds, by id (all, unless said): see Drawn.standing. Its countries: CountryCache.
-    memorial?: Memorial; standing?: string[]; chain?: string; opening?: string; countries?: Kept;
+    // heads: false, without its adventures' heads (AdventureHeads), where only what is drawn is read.
+    memorial?: Memorial; standing?: string[]; chain?: string; opening?: string; countries?: Kept; heads?: false;
   } = {}): Promise<{ path: string; source: BundleSource; report: WorldReport }> {
     const vocabulary = Content.vocabulary();
     // The country as drawn for this seed and ask, its own copy (drawn once: see WorldDrawings).
@@ -120,7 +121,7 @@ export class WorldAssembler {
     this.spread(placements, { library: [...library, ...heralds, ...standing], base, region, contacts, context, files,
       root, modules, family, lazy });
     // Every province's head, its key places and faces there from the start, where heads are drawn (AdventureHeads).
-    for (const head of await AdventureHeads.drawn(base, region, files)) { modules.push(head); }
+    if (options.heads !== false) { modules.push(...await AdventureHeads.drawn(base, region, files)); }
     // Where the life begins: its origin, a stock opening chosen ahead of it, and what comes with them (WorldStart).
     const told = await WorldStart.begun(base, origin, options.opening, { seed, region, placements, party, contacts,
       root, files, modules: life });
