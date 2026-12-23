@@ -189,7 +189,7 @@ export class RegionWriter {
   private static *filed(region: Region, company: Company | null, body: string[],
     { taken, vocabulary }: { taken: Record<string, string>; vocabulary: VocabularyContext }):
     Generator<void, [string, string][]> {
-    const head = `Module ${this.id} ${JSON.stringify(region.name)} {`, parts: string[][] = [[]], out: [string, string][] = [];
+    const head = `Module ${this.id} ${JSON.stringify(region.name)} {`, parts: string[][] = [[]], out: [string, string][][] = [];
     const own = body.filter(l => ModuleSource.ownKind(l));
     // A file ends only where a statement does: a rule whose words come on the line after its condition had been cut
     // between them (a rover's coming, 11 November: the drowned stair's country failed to parse).
@@ -215,8 +215,8 @@ export class RegionWriter {
         () => this.deep(region, company))), ...this.told('beyond')]] as
         [string, string[]]] : [],
       ['company.kyr', RegionQuarters.repointed(region, body, ModuleSource.written(() => this.company(region, company)))] as const];
-    for (const [name, lines] of named) { yield; out.push(...RegionWriter.file(head, name, lines)); }
-    return out;
+    for (const [name, lines] of named) { yield; out.push(RegionWriter.file(head, name, lines)); }
+    return out.flat();
   }
   // The module's files, kept whole (CountryWritings) as the country's own lines are (body), for a country as it stands
   // and a company come into it alike (its size, contacts, coin and start, never who they are): the company's part had
@@ -262,11 +262,14 @@ export class RegionWriter {
     Generator<void, string[]> {
     RegionNews.begin(region);
     try {
-      const lines = yield* CountryLines.before(region, taken);
-      lines.push(...RegionRumours.lines(region), ...yield* CountryLines.after(region, taken, vocabulary));
-      yield;
-      return RegionQuarters.laidOut(region, lines);
+      return RegionQuarters.laidOut(region, yield* Turns.gathered(this.allLines(region, taken, vocabulary)));
     } finally { RegionNews.end(region); }
+  }
+  private static *allLines(region: Region, taken: Record<string, string>, vocabulary: VocabularyContext):
+    Generator<string[], void> {
+    yield* CountryLines.before(region, taken);
+    yield RegionRumours.lines(region);
+    yield* CountryLines.after(region, taken, vocabulary);
   }
   // The keeping the files being written are written for (write's `kept`), for as long as they are written.
   private static keeping?: CountryCache;
@@ -295,10 +298,10 @@ export class RegionWriter {
     return RegionQuarters.laidOut(region, lines);
   }
   private static before(region: Region, taken: Record<string, string>): string[] {
-    return Turns.whole(CountryLines.before(region, taken));
+    return Turns.lines(CountryLines.before(region, taken));
   }
   private static after(region: Region, taken: Record<string, string>, vocabulary: VocabularyContext): string[] {
-    return Turns.whole(CountryLines.after(region, taken, vocabulary));
+    return Turns.lines(CountryLines.after(region, taken, vocabulary));
   }
   // The notice of the troubles of the town the company begins in, for an origin that sends it there (Origins.unhired).
   private static notice(region: Region, company?: Company): string[] {

@@ -12,7 +12,7 @@ import { join } from 'node:path';
 // folded or pushed one at a time (Ledger's commitments; a land's heights, hollows, borders and zones and the regions'
 // nearest cells; SaveCodec's runs, a quarter of what they were). Lower the ceiling as one goes; never raise it.
 class Spreads {
-  static readonly ceiling: Record<string, number> = { '.push': 232, '.splice': 4, '.unshift': 1, 'Math.max': 62,
+  static readonly ceiling: Record<string, number> = { '.push': 226, '.splice': 4, '.unshift': 1, 'Math.max': 62,
     'Math.min': 38, 'String.fromCharCode': 1 };
   static readonly roots = ['src', 'web', 'packages'];
   static readonly calls =

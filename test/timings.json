@@ -2696,6 +2696,9 @@
     "test/small/quantity-wander.test.ts": 1100,
     "test/small/dwellers-told.test.ts": 14,
     "test/small/land-along-the-way.test.ts": 432,
-    "test/small/hearsay-ways.test.ts": 550
+    "test/small/hearsay-ways.test.ts": 550,
+    "test/small/bare-label.test.ts": 239,
+    "test/small/runner-speed.test.ts": 877,
+    "test/small/drawn-ahead-turns.test.ts": 2700
   }
 }

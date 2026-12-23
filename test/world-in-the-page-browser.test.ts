@@ -38,6 +38,9 @@ interface Mono { kyrieMono: { inspect(): { pending: boolean; first?: string; err
   receipts(): Promise<unknown[]> } }
 class InThePage {
   static readonly slack = 0.5;
+  // Beta's target for a life begun, in ms from Play (BRIEF §4), its runner's own speed read out where it is slower than
+  // CI's usual: held for a world made ahead, to its first press answered. A world drawn is far from it (OR-10800).
+  static readonly begun = 1500;
   // Each message between the page and its worker, timed in the page (its kind, and for a reply, the request's).
   // A function expression, as the page is given it (a method's text is no expression).
   static readonly hook = function hook(): void {
@@ -193,6 +196,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('A new world in the page', () => {
     // The first press on the kept frame, held apart: a frame drawn sooner is never read as a press answered sooner.
     if (how === 'ahead') {
       expect(said.answered).toBeLessThanOrEqual(InThePage.baseline('answered') * (1 + InThePage.slack));
+      expect(RunnerSpeed.steadied(said.answered, runner)).toBeLessThan(InThePage.begun);
     }
   }, 900000);
   it.each(['ahead', 'unkept'] as const)('the opening, as a player has it: %s', async how => {

@@ -12,6 +12,13 @@ export class Turns {
       if (step.done) { return step.value; }
     }
   }
+  // Lines written a part at a time: gathered whole, or as work with a turn to give after each part.
+  static lines(parts: Generator<string[], void>): string[] { return [...parts].flat(); }
+  static *gathered(parts: Generator<string[], void>): Generator<void, string[]> {
+    const out: string[][] = [];
+    for (const part of parts) { out.push(part); yield; }
+    return out.flat();
+  }
   // Each part is done within (what must hold while a part is written and not between two: ModuleSource.written).
   async through<T>(work: Generator<unknown, T>, within?: Run): Promise<T> {
     for (;;) {

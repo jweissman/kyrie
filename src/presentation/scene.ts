@@ -129,7 +129,7 @@ export class SceneModel {
       ? label.slice(first.length + name.length) : undefined;
     if (!first || after === undefined) { return label; }
     const whole = /\w$/.test(name) !== /^\w/.test(after);
-    if (whole && this.telling.includes(first.slice(0, -1)) || /^,? (to|that) /.test(after)) { return label; }
+    if (whole && this.tells.test(label) || /^,? (to|that) /.test(after)) { return label; }
     return whole && !/^['’]s/.test(after) ? `${first}${after.replace(/^,? ?/, '')}` : label;
   }
   // And the name the label ends with, whole or without its article, in either case.
@@ -141,6 +141,7 @@ export class SceneModel {
   }
   static readonly telling = ['Tell', 'Warn', 'Remind', 'Assure', 'Promise', 'Convince', 'Persuade', 'Urge', 'Beg',
     'Order', 'Bid', 'Let', 'Help'];
+  private static readonly tells = new RegExp(`^(${SceneModel.telling.join('|')}) `);
   // Ways that take more than a few minutes, or set out across wild country, are the ways out; the rest, and any way
   // about the settlement or site the company is in however long (the gauge shaft, the Hall lane), are about here.
   private static far(c: Choice): boolean { return !c.local && ((c.minutes ?? 0) > 10 || !!c.offTrail); }

@@ -47,30 +47,30 @@ export class RegionWorks {
   }
   // The history's facts, then each work, a work at a time (Turns: CountryLines).
   static *written(region: Region, taken: Record<string, string>, vocabulary: VocabularyContext):
-    Generator<void, string[]> {
-    if (!region.history) { return []; }
-    const lines = this.facts(region);
-    for (const site of region.sites.filter(s => s.work)) {
-      lines.push(...yield* this.work(region, site, taken, vocabulary)); yield;
-    }
-    return lines;
+    Generator<string[], void> {
+    if (!region.history) { return; }
+    yield this.facts(region);
+    for (const site of region.sites.filter(s => s.work)) { yield* this.work(region, site, taken, vocabulary); }
   }
   private static *work(region: Region, site: Site, taken: Record<string, string>, vocabulary: VocabularyContext):
-    Generator<void, string[]> {
+    Generator<string[], void> {
     const work = region.history!.works.find(w => w.id === site.id)!, plan = Histories.plan(work.plan);
     const values = this.values(region, site, work), purpose = plan.deep && DeepPurposes.of(work.art);
-    if (purpose) { return taken[site.id] ? [] : yield* DeepSites.written(region, site, { purpose, values }); }
+    if (purpose) {
+      if (!taken[site.id]) { yield* DeepSites.written(region, site, { purpose, values }); }
+      return;
+    }
     const sections = WorkPlans.choose(plan, `${RegionKey.of(region)}:${work.id}:${work.plan}`, values)
       .filter(s => s.group === 'outside' || !taken[site.id]);
     const written = sections.flatMap(s => WorkPlans.declared(s.lines, values, work.plan));
-    yield;
-    const additions = taken[site.id] ? [] : [
+    yield written;
+    if (taken[site.id]) { return; }
+    yield [
       ...RegionDwellers.written(WrittenKyr.of(written, vocabulary)),
       ...RegionRenewal.work(region, site, { plan, written, values, vocabulary }),
       ...RegionStock.work(region, site, { great: !!plan.great, written, values, vocabulary }),
       ...RegionMarvels.work(region, site, { plan: work.plan, written, vocabulary }),
       ...RegionRiddles.work(region, site, written, vocabulary)];
-    return [...written, ...additions];
   }
   // What a work's plan is given to say: the work's ids and names, its makers, and the kingdom after them.
   private static values(region: Region, site: Site, work: Work): Record<string, string> {

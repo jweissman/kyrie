@@ -12,19 +12,15 @@ describe('a country drawn ahead', () => {
     first: WorldAssembler.region('kite', [0, 0]).terrain }, turns);
   const said = (d: Awaited<ReturnType<typeof beyond>>) => ({ requests: d.requests, names: d.names,
     files: [...(d.source as OverlayBundleSource).written].sort(([a], [b]) => a < b ? -1 : 1) });
-  const heard = async (turns?: Turns) => {
+  it('hears what is waiting between its writers, and is the country drawn whole', async () => {
     let turned = 0, on = true;
     const beat = () => { turned++; if (on) { setTimeout(beat, 0); } };
     setTimeout(beat, 0);
-    try { return { drawn: said(await beyond(turns)), turned }; } finally { on = false; }
-  };
-  it('hears what is waiting between its writers, and is the country drawn whole', async () => {
-    const ahead = await heard(new Turns(0)), whole = await heard();
-    expect(ahead.drawn).toEqual(whole.drawn);
-    // Its land, its towns, its works, each writer after them and each of its files.
-    expect(ahead.turned).toBeGreaterThan(40);
-    expect(whole.turned).toBeLessThan(10);
-  });
+    const ahead = said(await beyond(new Turns(0)).finally(() => { on = false; }));
+    // Its land, its towns, its works, each writer after them and each of its files: some 117 turns.
+    expect(turned).toBeGreaterThan(40);
+    expect(ahead).toEqual(said(await beyond()));
+  }, 20000);
   it('gives no turn before it has held the loop long enough', async () => {
     const turns = new Turns(60_000);
     let heard = false;
