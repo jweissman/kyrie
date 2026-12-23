@@ -358,12 +358,23 @@ Feature: The Atlas: marks and their witnesses
       do, as teaching already does (Choice.teaches), gain and company next; the reasons go on ranking and no more |
       the owner, 28 December (asks/2026-12-28-atlas-ontology.md), DR-369
     Status: open (28 Dec)
+    How: the seam is cut (atlas-1228): Aspects.weighs already orders a row without saying anything of it, so a reason
+      leaves Aspects.by once the act says the same. Gain is to be read from the act's typed effects as Keeps reads
+      them after a press (what it gives, a payment owed), company from Willing and Joins; the aim's reasons go to
+      gold's own contract. What is left in by is danger's, which its marks already say.
     When: M22-beta, Game
 
   @OR-10744 @P2 @requirement
   Scenario: A ground that cannot refuse is counted as the Atlas's courtesy
+    Spec: test/small/atlas-grounds.test.ts
+    In: a coloured claim's grounds
+    Test: names a ground that refuses nothing the Atlas's courtesy, and one the company holds never
     Wanted: Four grounds never refuse (anything uncanny; whoever may pay, tell or come along). Each is named a
       courtesy, told apart in the census from what the company knows, and its count read | the owner, 28 December
       (asks/2026-12-28-atlas-ontology.md), DR-369
-    Status: open (28 Dec)
+    Status: closed (28 Dec, atlas-1228): GroundRules.courtesy makes the four (Ground.courtesy), and the honesty census
+      (scripts/atlas-honesty.ts) tells every surface's marks by what the company knows or by courtesy alone: of the
+      marks drawn over the first turns of golden and cold-3, 96 of 125 of company, 65 of 138 of knowledge and all
+      three of wonder. A risk run that did not strike on the one roll replayed is read as a chance, not a promise
+      broken
     When: M22-beta, Game

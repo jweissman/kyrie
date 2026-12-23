@@ -10,7 +10,8 @@
 // And over every surface that draws a mark (AtlasSurfaces, OR-10741: the rows of every page, what openers hold, the
 // lenses and their marks, the closed diamond, the ways, the map, the likenesses), each aspect a row is marked with, by
 // where its mark says it is kept (now, inside, toward) and whether any act it stands for keeps it: one table by
-// surface, aspect and reach. An act is pressed once at a place for an aspect, however many surfaces mark it.
+// surface, aspect and reach, what is drawn by the Atlas's courtesy alone counted apart from what the company knows
+// (OR-10744). An act is pressed once at a place for an aspect, however many surfaces mark it.
 //   bun scripts/atlas-honesty.ts [routes=golden,cold-2,...] [--turns 40] [--json out.json] [--update]
 import { readFileSync, writeFileSync } from 'node:fs';
 import { PlayTool } from '../src/cli/play-tool';
@@ -34,8 +35,9 @@ import { Ratchets } from './ratchet-ledger';
 export interface HonestyBreach { route: string; turn: number; at: string; row: string; aspect: Aspect; colour: string;
   why: 'unwitnessed' | 'unkept' }
 // quiet: promises unkept by what a row bears with no colour (no Atlas mark), told apart and not counted.
-// surfaces: marks drawn on every surface, by `surface aspect reach verdict`; unkept: each of them unkept, once, by the
-// surface, the row and its aspect (unpressed: no act of the frame's stands for it).
+// surfaces: marks drawn on every surface, by `surface aspect reach by verdict`.
+// unkept: each of them unkept, once, by the surface, the row and its aspect (unpressed: no act of the frame's stands
+// for it).
 export interface RouteReading { route: string; turns: number; marks: number; kept: number; chance: number;
   breaches: HonestyBreach[]; quiet: HonestyBreach[]; surfaces: Record<string, number>; unkept: string[] }
 type Verdict = Judged['verdict'] | 'unpressed';
@@ -98,7 +100,7 @@ export class AtlasHonesty {
     const c = session.campaign, save = c.save(), at = c.world.one('at', c.playerActor ?? 'party') ?? '?';
     for (const d of AtlasSurfaces.of(Glanced.of(session).frame()).filter(x => RunnerFidelity.keeps[x.aspect])) {
       const verdict = await this.verdict(d, at, { save, judged });
-      const key = `${d.surface} | ${d.aspect} | ${d.reach} | ${verdict}`;
+      const key = `${d.surface} | ${d.aspect} | ${d.reach} | ${d.by} | ${verdict}`;
       reading.surfaces[key] = (reading.surfaces[key] ?? 0) + 1;
       const said = `${at} ${d.surface} ${d.row} ${d.aspect} (${d.reach}): ${verdict}`;
       if (verdict !== 'kept' && verdict !== 'chance' && !reading.unkept.includes(said)) { reading.unkept.push(said); }
@@ -118,11 +120,12 @@ export class AtlasHonesty {
     }
     return best;
   }
-  // The table over several routes: each surface, aspect and reach, how many marks and how they were kept.
+  // The table over several routes: each surface, aspect, reach and what it is drawn by, how many marks, and how they
+  // were kept.
   static table(readings: readonly RouteReading[]): string[] {
     const rows = new Map<string, Partial<Record<Verdict, number>>>();
     for (const [key, n] of readings.flatMap(r => Object.entries(r.surfaces))) {
-      const [head, verdict] = [key.split(' | ').slice(0, 3).join(' | '), key.split(' | ')[3] as Verdict];
+      const [head, verdict] = [key.split(' | ').slice(0, 4).join(' | '), key.split(' | ')[4] as Verdict];
       const row = rows.get(head) ?? rows.set(head, {}).get(head)!;
       row[verdict] = (row[verdict] ?? 0) + n;
     }
