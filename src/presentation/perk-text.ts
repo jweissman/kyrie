@@ -1,5 +1,5 @@
 import { Abilities } from '../ports/abilities';
-import type { Perk } from '../rules/catalog-schema';
+import type { Perk, Trait } from '../rules/catalog-schema';
 import { MechanicsText } from './mechanics-text';
 
 // What a perk does, said from what it is (its modifiers, bonuses, triggers and where it holds), so the words are the
@@ -13,6 +13,28 @@ export class PerkText {
       perk.weapon ? this.weapon(perk.weapon) : '']
       .filter(Boolean).join(', ');
     return `${perk.name}: ${parts.join(', ') || 'no effect Kyr plays'}${where ? `, ${where}` : ''}.`;
+  }
+  // What taking a trait up changes, in one plain clause, read from all it holds: "Charisma +1", "+1 to hit with a
+  // spear", "Constitution −1, Intelligence +1, +2 to lore checks" (OR-10881: four levels' choices had been put to a
+  // player by their names alone, and "Bearing taken up" was all that was said of the one taken).
+  static changes(t: Trait): string {
+    const said = (id: string) => id.replaceAll('_', ' ');
+    const skills = (t.skills ?? []).map(said), proved = (t.automaticChecks ?? []).map(said);
+    const brings = (t.grants?.abilities ?? []).flatMap(a => Abilities.of(a)?.name ?? []);
+    // A feat's parts say all it does (its modifiers are theirs again); a perk of Mercy's holds its own beside them.
+    return [...t.perks && !t.perk ? [] : MechanicsText.modifiers(t.modifiers),
+      ...skills.length ? [`skilled in ${skills.join(' and ')}`] : [],
+      ...Object.entries(t.checks ?? {}).map(([id, n]) => `${MechanicsText.signed(n)} to ${said(id)} checks`),
+      ...proved.map(id => `${id} checks never fail`),
+      ...(t.perks ?? []).map(p => this.held(p)),
+      ...brings.length ? [`brings ${brings.join(', ')}`] : []].filter(Boolean).join(', ');
+  }
+  // What one of its perks does and where it holds, without its name.
+  private static held(p: Perk): string {
+    const does = [...MechanicsText.modifiers(p.modifiers), ...this.bonuses(p), ...this.triggers(p)].join(', ');
+    const where = [p.environment ? this.places[p.environment] ?? `in ${p.environment}` : '',
+      p.weapon ? this.weapon(p.weapon) : '', p.armor?.type ? `in ${p.armor.type} armour` : ''].filter(Boolean).join(', ');
+    return does && where ? `${does} ${where}` : does;
   }
   // "with a light slashing weapon", or by its kind, "with an axe" (a focus: the kind alone had said "with a  weapon").
   private static weapon(w: NonNullable<Perk['weapon']>): string {

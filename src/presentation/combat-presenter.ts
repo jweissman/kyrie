@@ -9,6 +9,8 @@ import { ItemNames } from 'kyr-lang';
 import { Counted } from '../counted';
 import { Words } from './words';
 import { DefenseTelling } from './defense-telling';
+import { PerkText } from './perk-text';
+import { Traits } from '../ports/traits';
 
 export class CombatPresenter {
   // A condition's own words for starting or running out ("{target} holds up a light."), if it has them.
@@ -51,7 +53,10 @@ export class CombatPresenter {
   // What one gains, said as the thing it is: a level with its hit points, one thing taken into the hands ("Ivo gains 1
   // the deeds of the held", "Ama gains 1 Davy's red coat" are things taken, not counts gained), one of a kind the
   // catalogue names ("Lantern": "Ilse gains 1 Lantern" beside "a lantern" in the same turn, S3-0, GR-10), else a count.
-  private static gained(event: { detail?: string; amount?: number }, target: string): string {
+  private static gained(event: { detail?: string; amount?: number; trait?: string }, target: string): string {
+    // A perk, a feat or a gift taken up says what it changed: "Tam: Bearing (Charisma +1)." (OR-10881).
+    const trait = event.trait ? Traits.of(event.trait) : undefined, changed = trait && PerkText.changes(trait);
+    if (changed) { return `${target}: ${trait!.name} (${changed}).`; }
     const what = event.detail ?? '';
     switch (this.gotten(event)) {
       case 'none': return `${target}: ${what}.`;

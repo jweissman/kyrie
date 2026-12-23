@@ -5,6 +5,8 @@ import { CombatProjection } from '../../../src/combat-projection';
 import { Effects } from '../../../src/effects';
 import { Fighting } from '../../../src/rules/fighting';
 import { DeclaredChoices } from '../../../src/campaign/declared-choices';
+import { PerkText } from '../../../src/presentation/perk-text';
+import { Traits } from '../../../src/ports/traits';
 import type { CreatureStore } from '../../../src/creature-store';
 import type { Creature } from '../../../src/creature';
 
@@ -57,7 +59,12 @@ describe('Character › A perk at rest', () => {
         weapon: { ...f.equipment.weapon, kind } } }));
     };
     const kind = id.replace(/^focus_/, ''), before = hits(member(t), kind);
+    // Its row says what it changes, and its taking what it changed (the cold run of 28 December, P151: OR-10881).
+    const row = perks(t).find(o => o.command === chosen)!.label, clause = PerkText.changes(Traits.of(id)!);
+    expect(clause).toStartWith('+1 to hit with ');
+    expect(row).toEndWith(` · ${clause}`);
     await t.perform(chosen);
+    expect((t.leaf.exchange?.lines ?? []).map(l => l.text).join(' ')).toContain(`${Traits.of(id)!.name} (${clause}).`);
     expect(member(t).traits).toContain(id);
     expect(member(t).state.advances?.perks).toBe(0);
     expect(perks(t)).toEqual([]);

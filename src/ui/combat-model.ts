@@ -164,7 +164,7 @@ export class CombatModel {
     faces?: ReadonlyMap<string, Face>; said?: ReadonlyMap<string, string> } = {}): CombatScreen {
     const fights: Tidied[][] = [], state = this.called(battle.state, called);
     let over = false;
-    for (const e of told) {
+    for (const e of this.summed(told)) {
       if (e.type === 'end') { fights.push([]); }
       over = e.type === 'end' || (over && e.type !== 'initiative');
       const line = over && e.type !== 'action' ? CombatPresenter.format(e, state) : '';
@@ -179,6 +179,21 @@ export class CombatModel {
     // it ends (impatient-presser-v3-3, P100-P106: Wenna's second wind against the slump, 7 to 13, said "unhurt" at the
     // end of the blasting charge's fight that followed it; OR-10301).
     return { ...built, after, ...built.cost ? { cost: this.cost(told, battle.state) } : {} };
+  }
+  // One fight's experience told once, though it is paid in two parts, for those who fell and for those who yielded
+  // (Overcome.award): "each gain 22 experience" and "each gain 165 experience" had stood one under the other with no
+  // word of why, over a page that said 187 (impatient-presser-v3-4, P15; OR-10883).
+  private static summed(told: CombatEvent[]): CombatEvent[] {
+    const out: CombatEvent[] = [];
+    for (const e of told) {
+      const last = out.findLastIndex(x => x.type === 'end');
+      const i = e.type === 'gain' && e.detail === 'experience' && last >= 0 ? out.findIndex((x, n) => n > last
+        && x.type === 'gain' && x.detail === 'experience' && x.target === e.target) : -1;
+      const was = out[i];
+      if (was?.type !== 'gain' || e.type !== 'gain') { out.push(e); continue; }
+      out[i] = { ...was, amount: (was.amount ?? 0) + (e.amount ?? 0) };
+    }
+    return out;
   }
   // Who was beaten in a bout and yielded (Morale.yielded): left a little life, beaten all the same, and said so on
   // their card rather than as hurt (the owner's playtest, 13 December: "the 'defeated' enemy still shows positive hp",
