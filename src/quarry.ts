@@ -10,8 +10,9 @@ import type { BattleState, CombatEvent, Command, Fighter } from './model';
 // the warrior did. Now a beast goes for whoever struck it last, or else the nearest: whoever stands in front (one
 // guarding another, then whoever fights hand to hand, the best armoured first). A band of people goes for whoever has
 // done it the most harm, or else for the company's leader. A coward (a kind that slinks away: its temperament
-// wary) goes for the weakest only once those stronger than itself are down, and until then as a beast does. Every
-// choice is read from the fight as it stands, and ties go to the company's own order, so a seed fights as before.
+// wary) goes for the weakest only once those stronger than itself are down (see stands), and until then as a beast
+// does. Every choice is read from the fight as it stands, and ties go to the company's own order, so a seed fights as
+// before.
 export type Kind = 'band' | 'beast' | 'coward';
 export class Quarry {
   // What a step's blows leave on the fighters: whom each was last hurt by, and the harm each has done the other side.
@@ -35,9 +36,17 @@ export class Quarry {
     if (!enemies.length) { return undefined; }
     const kind = this.kind(actor);
     if (kind === 'band') { return this.dangerous(enemies)?.id ?? enemies[0]!.id; }
-    const weak = kind === 'coward' && !enemies.some(f => f.maxHp > actor.maxHp);
+    const weak = kind === 'coward' && !enemies.some(f => this.stands(f, actor));
     if (weak) { return [...enemies].sort((a, b) => a.hp - b.hp)[0]!.id; }
     return enemies.find(f => f.id === actor.struck)?.id ?? this.front(state, enemies).id;
+  }
+  // Whether one is stronger than a coward, as it judges it: more life in them, or, trading blow for blow, they would
+  // still be up when it is down (each one's life over the chance the other's blow lands). By life alone, wolves of
+  // 13 hit points had gone past a warrior in mail with 12, the SRD's d10, for the mage behind him (OR-10655).
+  private static stands(f: Fighter, coward: Fighter): boolean {
+    if (f.maxHp > coward.maxHp) { return true; }
+    const us = Effects.combatant(f), it = Effects.combatant(coward);
+    return f.maxHp / Math.max(0.05, Fighting.chance(it, us)) > coward.maxHp / Math.max(0.05, Fighting.chance(us, it));
   }
   // Whoever has done the most harm, if anyone has.
   private static dangerous(enemies: Fighter[]): Fighter | undefined {

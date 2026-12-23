@@ -20,7 +20,9 @@ import type { Creature } from '../../src/creature';
 // at the end of four rat fights won in ten, and of six against the ghouls (impatient-presser-v3-3, P57-P68: "should be
 // won … not unhurt", and Wenna was downed, Tam left at four of sixteen): both were hard, and said she could fall. A
 // warrior begins with fewer techniques to spend turns on since OR-10497, and the rats down her in one win of
-// seventeen: "though not unhurt" is true of them now; the ghouls still down her in two wins of five, and it is said.
+// seventeen: "though not unhurt" is true of them now. By the SRD's modifiers (OR-1396) the ghouls' odd scores add a
+// point less to their blows and their armour: they are beaten every time and down her in one win of six, and that is
+// what is said.
 type Kept = Omit<Position, 'catalog' | 'reckoning'>;
 class Fights {
   static readonly kept = JSON.parse(readFileSync('test/fixtures/forecast/talirawe-warrior.json', 'utf8')) as Kept[];
@@ -38,14 +40,14 @@ describe('a fight\'s forecast, held to the fights it forecasts', () => {
     const untrue = readings.filter(r => r.untrue.length).map(r => `${r.label}: ${r.text} (won ${
       Math.round(100 * r.won)}%, downed ${Math.round(100 * r.downed)}% of wins): ${r.untrue.join('; ')}`);
     expect(untrue).toEqual([]);
-    expect(readings.map(r => r.danger)).toEqual(['fair', 'hard']);
-    // And the hard one is not won for nothing (OR-8129): it costs over a fifth of the hit points the company came with.
-    expect(readings[1]!.spent).toBeGreaterThan(0.2);
+    expect(readings.map(r => r.danger)).toEqual(['fair', 'fair']);
+    // And the ghouls are the harder, one of the company downed in more of the fights won: it is said of them alone.
+    expect(readings[1]!.downed).toBeGreaterThan(Math.max(0.1, readings[0]!.downed));
   });
   it('says who the ghouls could down, never only "not unhurt"', () => {
     const ghouls = positions.find(p => /haulage_stores/.test(p.label))!;
     // Either of the two, as the tactics have it: Wenna Hale, and Tam since a hold is weighed (OR-10500).
-    expect(ghouls.reckoning.text).toMatch(/you would likely beat them, but (?:Wenna Hale|you) could fall\./);
+    expect(ghouls.reckoning.text).toMatch(/you should beat them, though (?:Wenna Hale|you) could go down\./);
     expect(ghouls.reckoning.falls).toMatch(/^(?:Wenna Hale|you)$/);
   });
   // The fight joined is reckoned on its own terms (OR-10211): a bout had been played out by the banner's reckoning as a

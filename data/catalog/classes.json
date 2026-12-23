@@ -1,5 +1,5 @@
 {
-  "about": "Classes: adventuring callings a member of an ancestry can take, with Orsino's chassis. hitDie and attributes add to the rolled character (Orsino's classModifier overlay); abilities are known from creation (melee or ranged is added from the equipped weapon); weapons and armor are the starting tables; proficiencies bound what can be equipped; specializations are the trait choices (a mage school, a cleric domain, a warrior disposition), chosen at creation; spellcasting gives a caster's slots by spell level for each character level to 20 (an old-school table that reaches Orsino's spell levels; one more first-level slot for a casting attribute of 14 or more); slots is Orsino's single pool, kept for reference; a class without it casts no levelled spells. powers gives a psion's power points for each character level (the 3.5 SRD's table, the casting attribute's modifier added), the one pool every power spends and a long rest fills (mana, as the engine keeps it); drawn: false keeps a calling out of the draw for one of the world's people whose calling is not given. features are what a calling brings at later levels (techniques it learns and calling traits it takes), Kyr's own progression from executable Orsino techniques and modifiers.",
+  "about": "Classes: adventuring callings a member of an ancestry can take, with Orsino's chassis. hitDie and attributes add to the rolled character (Orsino's classModifier overlay); abilities are known from creation (melee or ranged is added from the equipped weapon); weapons and armor are the starting tables; proficiencies bound what can be equipped; specializations are the trait choices (a mage school, a cleric domain, a warrior disposition), chosen at creation; spellcasting gives a caster's slots by spell level for each character level to 20 (an old-school table that reaches Orsino's spell levels; the SRD's bonus slots for a high casting attribute: one more first-level slot at 12, a second-level one too at 14, and so on); slots is Orsino's single pool, kept for reference; a class without it casts no levelled spells. powers gives a psion's power points for each character level (the 3.5 SRD's table, the casting attribute's modifier added), the one pool every power spends and a long rest fills (mana, as the engine keeps it); drawn: false keeps a calling out of the draw for one of the world's people whose calling is not given. features are what a calling brings at later levels (techniques it learns and calling traits it takes), Kyr's own progression from executable Orsino techniques and modifiers.",
   "classes": {
     "warrior": {
       "name": "Warrior",
@@ -10,7 +10,7 @@
       "regard": "Folk are glad of a warrior at the gate and uneasy with one at the table. A sworn warrior is trusted to stand where the danger comes; a hired one is trusted as far as the next purse. In a village the old soldier is sent for before the reeve when a brawl wants settling.",
       "gather": "Warriors gather where wages are paid: a garrison's yard, or the inn at the head of a caravan road. Between seasons they drink together and compare scars. An old sergeant's word on a stranger counts for more there than any letter.",
       "paid": "A warrior is paid by the day on the road and by the season in a garrison, a few coin a week and board. A company that clears a barrow takes a share of what it carries out, and argues over the shares.",
-      "hitDie": 12,
+      "hitDie": 10,
       "attributes": {
         "strength": 2,
         "dexterity": 1,
@@ -122,8 +122,8 @@
       },
       "source": {
         "orsino": "class:warrior",
-        "fidelity": "faithful",
-        "notes": "Orsino chassis: hit die, attribute modifiers, gold, class abilities (with defend as the core ability and melee or ranged from the weapon), starting weapon and armour tables, proficiencies, specialization choices and spell slots."
+        "fidelity": "adapted",
+        "notes": "Orsino chassis: attribute modifiers, gold, class abilities (with defend as the core ability and melee or ranged from the weapon), starting weapon and armour tables, proficiencies, specialization choices and spell slots. The hit die is the SRD's fighter's, a d10 (Orsino's is a d12): OR-10655."
       },
       "skills": [
         "brawn",
@@ -157,7 +157,7 @@
       "attributes": {
         "strength": -2,
         "dexterity": 1,
-        "constitution": -1,
+        "constitution": 1,
         "intelligence": 3,
         "wisdom": 1
       },
@@ -219,7 +219,7 @@
       "source": {
         "orsino": "class:mage",
         "fidelity": "adapted",
-        "notes": "Orsino chassis: hit die, attribute modifiers, gold, class abilities (with defend as the core ability and melee or ranged from the weapon), starting weapon and armour tables, proficiencies, specialization choices. Orsino gives a caster one pool of slots (mage 6 + level + twice the Intelligence modifier; cleric 4 + level + the Wisdom modifier; bard 3 + level + the Charisma modifier) that any spell up to level ceil(level / 2) spends. Kyr keeps old-school slots by spell level, prepared at rest, reaching the same spell levels as Orsino: a sixth-level spell at 11, a ninth at 17. Bards lag, as in Orsino's smaller pool, and reach seventh-level spells at 18."
+        "notes": "Orsino chassis: hit die, attribute modifiers, gold, class abilities (with defend as the core ability and melee or ranged from the weapon), starting weapon and armour tables, proficiencies, specialization choices. Orsino gives a caster one pool of slots (mage 6 + level + twice the Intelligence modifier; cleric 4 + level + the Wisdom modifier; bard 3 + level + the Charisma modifier) that any spell up to level ceil(level / 2) spends. Kyr keeps old-school slots by spell level, prepared at rest, reaching the same spell levels as Orsino: a sixth-level spell at 11, a ninth at 17. Bards lag, as in Orsino's smaller pool, and reach seventh-level spells at 18. Orsino lowers a mage's Constitution by one; here it is raised by one, so that with the SRD's modifier and least of one hit point (OR-10654) the dice go to Intelligence, then Dexterity and Constitution, as the SRD's own wizard has them."
       },
       "spellcasting": {
         "attribute": "intelligence",
@@ -1066,7 +1066,7 @@
       "regard": "Townsfolk find rangers rough, and are glad of them when the wolves come down. A ranger is trusted to know the way and not to say where it goes. Lords hire them to keep the marches, and suspect them of keeping the deer as well.",
       "gather": "Rangers do not gather much. They meet at the last inn before the wild country, or at the lodges the marches keep for them. A ranger knows a few others by name and leaves word for them where only a ranger would look.",
       "paid": "A ranger is paid by the day to guide and by the carcass to hunt. A march-warden's ranger has a lord's wage and a cottage. The rest sell meat and furs in the autumn and guide whoever pays in the spring.",
-      "hitDie": 10,
+      "hitDie": 8,
       "attributes": {
         "strength": 1,
         "dexterity": 2,
@@ -1186,8 +1186,8 @@
       },
       "source": {
         "orsino": "class:ranger",
-        "fidelity": "faithful",
-        "notes": "Orsino chassis: hit die, attribute modifiers, gold, class abilities (with defend as the core ability and melee or ranged from the weapon), starting weapon and armour tables, proficiencies, specialization choices and spell slots. Kyr adds the woodcraft skill for its deterministic world actions. Orsino's kit's rations are Kyr's company good (data/rules/core.kyr), counted and eaten by the company (needs.kyr, care.kyr), never an item a member carries: every company sets out with two, so the ranger's kit names none apart (proof-slices.md step 7)."
+        "fidelity": "adapted",
+        "notes": "Orsino chassis: attribute modifiers, gold, class abilities (with defend as the core ability and melee or ranged from the weapon), starting weapon and armour tables, proficiencies, specialization choices and spell slots. Kyr adds the woodcraft skill for its deterministic world actions. Orsino's kit's rations are Kyr's company good (data/rules/core.kyr), counted and eaten by the company (needs.kyr, care.kyr), never an item a member carries: every company sets out with two, so the ranger's kit names none apart (proof-slices.md step 7). The hit die is the SRD's ranger's, a d8 (Orsino's is a d10): OR-10655."
       },
       "practice": "Bow and spear, and woodcraft: reads beasts and wild country, and knows the safe way past them."
     },

@@ -292,8 +292,8 @@ export interface CharacterClass {
   };
   // Orsino's maxSpellSlotsForCombatant: base plus 2 + level, plus a multiple of a positive attribute modifier.
   slots: { base: number; attribute?: Attribute; multiplier?: number };
-  // Spell slots by spell level for each character level (row 0 is level 1); a casting attribute of 14 or more adds a
-  // first-level slot. Cantrips need no slot.
+  // Spell slots by spell level for each character level (row 0 is level 1); a high casting attribute adds the SRD's
+  // bonus slots (Spellcasting.bonus). Cantrips need no slot.
   spellcasting?: { attribute: Attribute; slots: number[][] };
   // A psion's power points for each character level (row 0 is level 1), the attribute's modifier added: the one pool
   // (mana) its powers spend, every point back on a long rest (the 3.5 SRD's Psion, OR-2440).

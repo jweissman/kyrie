@@ -33,10 +33,12 @@ describe('compositional creature generation', () => {
     expect([high.name, high.raceId, high.classId]).toEqual(['Chosen', 'dwarf', 'cleric']);
     for (const key of ['strength', 'constitution'] as const) { expect(high.base[key]).toBe(low.base[key]); }
     expect([high.base.strength, high.base.constitution]).toEqual([18, 15]);
-    // A level-1 character: hit die 8 + CON modifier 3. Above level 1, Orsino's NPC formula: 8 + 3 × 8 / 2 + 3.
-    expect([low.base.maxHp, high.base.maxHp]).toEqual([11, 23]);
-    // Slots by spell level from the cleric table (1 at level 1; 2 and 2 at level 4), plus one for WIS 14.
-    expect([low.base.maxSlots, high.base.maxSlots]).toEqual([[2], [3, 2]]);
+    // A level-1 character: hit die 8 + the SRD's modifier for 15, 2. Above level 1, Orsino's NPC formula:
+    // 8 + 3 × 8 / 2 + 2.
+    expect([low.base.maxHp, high.base.maxHp]).toEqual([10, 22]);
+    // Slots by spell level from the cleric table (1 at level 1; 2 and 2 at level 4), plus one of each for WIS 14,
+    // whose modifier of 2 is a bonus slot at both by the SRD (OR-1396).
+    expect([low.base.maxSlots, high.base.maxSlots]).toEqual([[2], [3, 3]]);
     expect(low.state.slots).toEqual([2]);
     expect(high.base.abilities).toEqual(['defend', 'cure_minor', 'sanctify', ...spells]);
     expect(new Content('attributes').generate('attributes', { strength: 18 }).strength).toBe(18);

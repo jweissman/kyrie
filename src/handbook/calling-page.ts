@@ -63,7 +63,7 @@ export class CallingPage {
     const gear = (c.startingGear ?? []).map(name), skills = (c.skills ?? []).map(CallingPage.skill);
     const learns = (c.learns ?? []).map(s => CallingPage.skill(s).toLowerCase());
     const casts: [string, string][] = c.spellcasting
-      ? [['Casts', `by ${HandbookText.capital(c.spellcasting.attribute)}, spells prepared from a book; a first-level slot more at 14`]]
+      ? [['Casts', `by ${HandbookText.capital(c.spellcasting.attribute)}, spells prepared from a book; a first-level slot more at 12, a second-level one at 14`]]
       : c.powers ? [['Powers', `by ${HandbookText.capital(c.powers.attribute)}, a pool of points back with a long rest`]]
         : [];
     return [['Hit die', `d${c.hitDie}`],

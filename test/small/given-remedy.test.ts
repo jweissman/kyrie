@@ -6,11 +6,14 @@ import { Played } from '../support/played';
 // A remedy the world gives the company later, by its kind (`Give antidote to actor.`), is a remedy: the undertown's
 // antidote for the spiders' bite had been offered to be handed round and set down, and never used on the companion
 // it was for (review A's T91: T24-17). Only the kinds the company carried from the start had been told they are used
-// up (ItemTraits). A taproom, a traveller who joins and gives an antidote, and her poisoned.
+// up (ItemTraits). A taproom, a traveller who joins and gives an antidote, and her poisoned. She is a warrior, hardy
+// enough to stand a turn of the poison: a commoner of Constitution 6 has two hit points by the SRD (OR-10654), and it
+// had felled her before the remedy could be read.
 const taproom = `
   Place taproom "the taproom of the Bell" is room at 0, 0.
   Company party "You" of 1 at taproom.
-  Person ysolde "Ysolde" at taproom { Role "a traveller with a pack". Ancestry human. Peaceable. Pronouns she. }
+  Person ysolde "Ysolde" at taproom { Role "a traveller with a pack". Ancestry human. Calling warrior. Peaceable.
+    Pronouns she. }
   Topic come with ysolde "Ask Ysolde to come along" when true once {
     Says "'And you'd best have this,' says Ysolde.". On discuss { Assert willing(ysolde, actor). Give antidote to actor. }
   }

@@ -14,25 +14,29 @@ import { Challenge } from '../src/world/challenge';
 // Measured for the fell owlbear by the SRD's numbers (20 November, case 62): 8, the SRD's challenge 4 for a company of
 // four met by one warrior alone. The long centipede (21 November, case 63): a third, as the SRD's challenge 1/2; the
 // midden rat (case 64): a third, as the SRD's 1/3; the wild boar (case 65): 2, the SRD's 2.
+// Measured again with the lone warrior's body the SRD's (her d10 and her modifiers rounded down: OR-1396, OR-10655) and
+// the breeds' armour exact again (28 December): she is weaker, so that the barrow ghoul is 5 at its first rank and 3 at
+// its fifth, and the wild boar 3.
 describe('the challenge of the SRD kinds', () => {
   it('measures each of them, and none by its base', () => {
     for (const kind of ['unicorn', 'ghoul/barrow', 'golem/flesh', 'owlbear/fell',
       'centipede/long', 'rat/midden', 'boar/wild']) {
       expect([kind, Challenge.measured(kind)]).toEqual([kind, true]);
     }
-    // The barrow ghoul is twice Orsino's: one first-level warrior, against half of one for the base.
-    expect([Challenge.of('ghoul/barrow'), Challenge.of('ghoul')]).toEqual([1, 0.5]);
-    expect(Challenge.of('ghoul/barrow', 5)).toBe(1);
+    // The barrow ghoul is far beyond Orsino's: a lone fifth-level warrior's match, against half a first-level one.
+    expect([Challenge.of('ghoul/barrow'), Challenge.of('ghoul')]).toEqual([5, 0.5]);
+    expect(Challenge.of('ghoul/barrow', 5)).toBe(3);
   }, 60000);
-  // As near even as a match is read (0.455 of two hundred fights since a warrior begins without Cleave, OR-10497).
-  it('measures the ghoul as a first-level match, but not a pair as one', () => {
-    expect(BestiaryTool.won('ghoul/barrow', 1, { warrior: 1, foes: 1 }, BestiaryTool.measured)).toBeGreaterThanOrEqual(0.4);
-    expect(BestiaryTool.won('ghoul/barrow', 1, { warrior: 1, foes: 2 }, BestiaryTool.measured)).toBeLessThan(0.5);
+  // The SRD's ghoul is a match for a company of four, not for one alone, whom one paralysis undoes: a lone first-level
+  // warrior wins a third of two hundred fights (0.455 before her body was the SRD's), one of the fifth two thirds.
+  it('measures the ghoul as beyond a lone first-level warrior, and within a fifth-level one', () => {
+    expect(BestiaryTool.won('ghoul/barrow', 1, { warrior: 1, foes: 1 }, BestiaryTool.measured)).toBeLessThan(0.5);
+    expect(BestiaryTool.won('ghoul/barrow', 1, { warrior: 5, foes: 1 }, BestiaryTool.measured)).toBeGreaterThanOrEqual(0.5);
   }, 60000);
-  it('feels a level apart: the wild boar beats a first-level warrior, not a second-level one', () => {
-    expect(Challenge.of('boar/wild')).toBe(2);
-    expect(BestiaryTool.won('boar/wild', 1, { warrior: 1, foes: 1 }, BestiaryTool.measured)).toBeLessThan(0.5);
-    expect(BestiaryTool.won('boar/wild', 1, { warrior: 2, foes: 1 }, BestiaryTool.measured)).toBeGreaterThanOrEqual(0.5);
+  it('finds the wild boar beats a lone warrior of the second level, and not one of the fourth', () => {
+    expect(Challenge.of('boar/wild')).toBe(3);
+    expect(BestiaryTool.won('boar/wild', 1, { warrior: 2, foes: 1 }, BestiaryTool.measured)).toBeLessThan(0.5);
+    expect(BestiaryTool.won('boar/wild', 1, { warrior: 4, foes: 1 }, BestiaryTool.measured)).toBeGreaterThanOrEqual(0.5);
   }, 60000);
   // Their 10/magic and 5/adamantine: no blade of the catalog's passes either. A warrior of the eighteenth level gets
   // enough past ten to beat the unicorn (the twentieth before its charge was a blow that can miss and Second Wind was

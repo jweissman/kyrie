@@ -35,14 +35,15 @@ export interface AttackRoll {
   concealment?: { die: number; chance: number; missed: boolean; rangedWard?: true };
 }
 
-// Orsino's Fighting rules (src/orsino/rules/Fighting.ts), with Orsino's numbers.
+// Orsino's Fighting rules (src/orsino/rules/Fighting.ts), with Orsino's numbers, but the ability modifier: the SRD's.
 export class Fighting {
+  // The SRD's ability modifier, ⌊(score − 10) / 2⌋ (9 → −1, 11 → 0, 15 → +2), in a fight as in a check (OR-1396):
+  // Orsino's rounded half up (9 → 0, 11 → +1, 15 → +3).
   static statMod(score: unknown): number {
     if (typeof score !== 'number' || !Number.isSafeInteger(score) || score < 1) {
       throw new Error('statMod expects a positive integer ability score');
     }
-    // Orsino's Fighting.statMod: round((score − 10) / 2), with JavaScript's half-up rounding (9 → 0, 11 → +1).
-    return Math.round((score - 10) / 2) || 0;
+    return Math.floor((score - 10) / 2);
   }
   static thac0(level: number): number { return 20 - Math.floor(level / 2); }
   static maxSpellLevel(level: number): number { return Math.ceil(level / 2); }

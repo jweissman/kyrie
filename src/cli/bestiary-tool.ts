@@ -15,9 +15,9 @@ import type { Fighter } from '../model';
 // unmeasured.
 export class BestiaryTool {
   static readonly trials = 12;
-  // The fights a spec reads a kind's share over (test/wild-boar, test/srd-challenge). Over 400, a lone warrior of the
-  // first level beats the wild boar 40% of the time and one of the second 68%, the old boar 94%, the barrow ghoul 57%
-  // and a pair of them 8%; over the measure's twelve the keyed dice (OR-6302) read the boar's 67% and the ghoul's 42%.
+  // The fights a spec reads a kind's share over (test/wild-boar, test/srd-challenge). Over them a lone warrior of the
+  // first level beats the wild boar 19% of the time, one of the second 41% and one of the third half of it, and the
+  // barrow ghoul 34%; twelve fights read a share too far to either side of its line to hold a claim.
   static readonly measured = 200;
   static readonly levels = [1, 2, 3, 4, 5, 6, 8, 10, 12, 14, 16, 18, 20];
   static readonly packs = [2, 3, 4, 6, 8];
