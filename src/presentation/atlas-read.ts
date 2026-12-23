@@ -14,6 +14,8 @@ export interface Atlas {
   iconed: readonly Aspect[]; order: readonly Aspect[];
   signs: Readonly<Record<Aspect, AspectSigns>>; reach: readonly Reach[];
   shades: Readonly<Record<string, Shade>>;
+  // The kinds of thing that keep each aspect's promise (Keeps; ActAnswers), of each aspect that promises something.
+  keeps: Readonly<Record<Aspect, readonly string[]>>;
 }
 export class AtlasRead {
   private static readonly read = new Map<string, Atlas>();
@@ -23,7 +25,7 @@ export class AtlasRead {
     return atlas;
   }
   private static readonly none: Atlas = { tones: {}, words: {}, rgb: {}, precedence: [], iconed: [], order: [],
-    signs: {}, reach: [], shades: {} };
+    signs: {}, reach: [], shades: {}, keeps: {} };
   private static made(o: MercyOntology): Atlas {
     const aspects = o.instances.Aspect, tones = o.instances.Tone;
     if (!aspects || !tones) { throw new Error(`The Atlas ${o.id} declares no form Aspect or Tone`); }
@@ -41,6 +43,12 @@ export class AtlasRead {
       shades: Object.fromEntries((o.instances.Shade ?? []).map(s => [String(s.fields.marks), { id: s.id,
         tone: String(s.fields.tone), rgb: [s.fields.red, s.fields.green, s.fields.blue].map(Number) as
           [number, number, number] }])),
+      keeps: this.kept(o.instances.Keeps ?? []),
     };
+  }
+  private static kept(keeps: MercyOntology['instances'][string]): Atlas['keeps'] {
+    const out: Record<Aspect, string[]> = {};
+    for (const k of keeps) { (out[String(k.fields.aspect)] ??= []).push(String(k.fields.by)); }
+    return out;
   }
 }
