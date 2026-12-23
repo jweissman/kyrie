@@ -14,7 +14,7 @@ Kyr <: KyrEffect {
   Company = "Company" ident string "of" integer CompanyMost? "at" ident "."
   // Of as many as are chosen for it, from the first to the second (LUL-09).
   CompanyMost = "to" integer
-  ItemDecl = "Item" ident string? "is" ident ItemPlace Concealed? ItemOwner? ItemEnd
+  ItemDecl = "Item" ident string? "is" kindPath ItemPlace Concealed? ItemOwner? ItemEnd
   // A thing of its own, with states and changes, carried as well as lying somewhere (QTC-A23).
   ItemEnd = "." -- plain
           | "{" ThingPart* "}" -- parts
@@ -61,7 +61,9 @@ Kyr <: KyrEffect {
   WonderKind = ident ident WonderFor
   WonderFor = "for" ident ("," ident)*
   TriesPart = "Tries" ident ("," ident)* "."
-  StatePart = "State" ident StateFlag* string "."
+  StatePart = "State" ident StateFlag* string StateKind? "."
+  // The kind of thing it is while in this state (OR-10601: a blade whetted is the keener kind, a torn sail no sail).
+  StateKind = "is" kindPath
   StateFlag = "blocking" | "dangerous" | "closed"
   ChangePart = "Change" ident string "from" ident "to" ident ChangeNeeds? ChangeAfter? ChangeConsumes? ChangeAt? ChangeWhen? "."
   // Made only while something holds, and why not while it does not (GTR-07).

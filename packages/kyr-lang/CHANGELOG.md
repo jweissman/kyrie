@@ -3,6 +3,7 @@
 One line for each version of the package's public surface (exports.json, held by test/public-exports), newest first. A
 minor version took something away or changed it; a patch only added.
 
+- 0.8.2: a state of an item may name the kind of thing it is while in that state (`State keen "The edge is bright." is longsword/fine.`; `StateSpec.kind`, lowered to `stateKind`), one that names none being of the item's own; and an item may be of a kind named by its path (`Item sword is longsword/fine at yard`), as a species is.
 - 0.8.1: a module's one index of its entities says where each stands in the module's order (`EntityIndex.at`) and what a place holds however far in (`EntityIndex.held`), so that no reader keeps an index of its own; and a world may be taken as one just built of its facts (`World.begun`).
 - 0.8.0: whether a module was joined from another is asked by that one's mark in its line (`ModuleLine.mark(module)`, a `LineMark`; `ModuleLine.descends(module, mark)`, which had taken the module), so that the answer is the same once the modules between are collected.
 - 0.7.1: a world may be given changes to hold as they are, their calls its own and not copies of them (`World.apply(changes, held)`), by a caller that writes to them no more.

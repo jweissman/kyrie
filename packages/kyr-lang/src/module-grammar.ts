@@ -152,10 +152,12 @@ export class ModuleGrammar {
   }
   static Site(word: Node, id: Node) { return { anchor: word.sourceString, id: id.sourceString }; }
   static ThingKind(_is: Node, kind: Node) { return kind.sourceString; }
-  static StatePart(_s: Node, id: Node, flags: Node, text: Node, _dot: Node): Field {
+  static StatePart(_s: Node, id: Node, flags: Node, text: Node, kind: Node, _dot: Node): Field {
     return { field: 'state', value: { id: id.sourceString, flags: flags.children.map(ModuleGrammar.text),
-      text: ModuleGrammar.ast(text) } };
+      text: ModuleGrammar.ast(text),
+      ...kind.children.length ? { kind: ModuleGrammar.ast(kind.children[0]!) as string } : {} } };
   }
+  static StateKind(_is: Node, kind: Node) { return kind.sourceString; }
   static ChangePart(_c: Node, id: Node, label: Node, _from: Node, from: Node, _to: Node, to: Node, needs: Node,
     after: Node, consumes: Node, at: Node, when: Node, _dot: Node): Field {
     const [a, c, p] = [after, consumes, at].map(node => node.children.length ?

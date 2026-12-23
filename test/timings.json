@@ -2680,6 +2680,7 @@
     "test/small/overcome-paid.test.ts": 4000,
     "test/small/first-aims-rooms.test.ts": 1550,
     "test/small/kept-formulas.test.ts": 840,
-    "test/small/content-valid.test.ts": 1200
+    "test/small/content-valid.test.ts": 1200,
+    "test/small/state-kinds.test.ts": 1700
   }
 }
