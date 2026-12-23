@@ -45,6 +45,7 @@ Module silent_lord "The silent lord" {
   Person bravos "the herald's men" at guest {
     Role "two hired swords in the herald's livery". Ancestry human. Calling warrior. Numbers 2. Level 2. Peaceable. Pronouns they.
     Greets "The two men by the door look you over without a word. One of them has a scar through his eyebrow, and the other sits on the pallet with a sword across his knees and does not stand up, which is a courtesy of a kind.".
+    Warns "The herald's men step apart with their hands on their swords. The one with the scar looks at the door, and waits.".
   }
   Person doorward "the door-ward" at hall {
     Role "a man-at-arms in the castellan's colours, set at the foot of the solar stair". Ancestry human. Calling warrior. Level 2. Temperament territorial. Pronouns he. Guards solar_stair.

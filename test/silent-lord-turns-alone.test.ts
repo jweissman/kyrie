@@ -80,4 +80,29 @@ describe('the silent lord alone: consequences that leave the keep', () => {
     expect(j.at(k('deserters'))).toBe('host__green');
     expect(Keep.state(j, 'levy_post')).toBe(k('abandoned'));
   }, 120000);
+
+  // Neither falls on the company the moment the keep turns on it: each warns, a company that goes is let go, and one
+  // that stays is fallen on (the bands' survey, 28 December: three of the watch had come at once, and won).
+  it('has the watch, once the house is hunting the company, warn before it comes on', async () => {
+    const j = await Keep.at('ward');
+    j.assert('befriended', k('ansel'), 'party'); // (as above: he halts a warrior in the ward for reasons of his own)
+    j.assert(k('hunted'), k('house'));
+    await j.play('=+3');
+    expect(j.at(k('gatewatch'))).toBe(k('ward'));
+    expect(Placed.holds(j, 'warned', k('gatewatch'), 'party')).toBe(true);
+    expect(Placed.holds(j, 'assails', k('gatewatch'), 'party')).toBe(false);
+    await j.play('=+2');
+    expect(j.taken.at(-1)!.label).toBe('Stand your ground'); // (the fight, taken by staying)
+  }, 60000);
+
+  it('has the herald’s men warn whoever is caught at his trunk, and let them go by the door', async () => {
+    const j = await Keep.at('guest');
+    j.assert('state', k('trunk'), k('open')); // (given: the lock and its key have their own specs)
+    await j.play('=+2');
+    expect(Placed.holds(j, 'warned', k('bravos'), 'party')).toBe(true);
+    expect(Placed.holds(j, 'assails', k('bravos'), 'party')).toBe(false);
+    Placed.at(j, k('hall'));
+    await j.play('=+2');
+    expect(Placed.holds(j, 'assails', k('bravos'), 'party')).toBe(false);
+  }, 60000);
 });
