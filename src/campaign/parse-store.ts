@@ -40,19 +40,24 @@ export class ParseStore implements ParseStorage {
     this.prune(store, dir);
     return new ParseStore(dir, version, resolve(root));
   }
-  // Each version of the language keeps its parses apart, and those of a version not read for a day are let go (the
-  // store had grown to eight gigabytes of parses no version would read again); and the store as it was before, one
-  // file a parse of any version, all at once.
+  // Each version of the language keeps its parses apart, and only the newest few are kept, none past a day: the store
+  // had grown to eight gigabytes of parses no version would read again, and once held to a day alone, to five in a
+  // tree where the language was worked on (28 December), each edit to it leaving a version of 200 MB. And the store as
+  // it was before, one file a parse of any version, all at once.
+  static readonly most = 3;
   private static prune(store: string, keep: string) {
-    const stale = Date.now() - 24 * 3600 * 1000;
+    const stale = Date.now() - 24 * 3600 * 1000, versions: { path: string; at: number; dir: boolean }[] = [];
     for (const name of readdirSync(store)) {
       const path = join(store, name);
       try {
         const s = statSync(path);
-        if (path !== keep && (!s.isDirectory() || s.mtimeMs < stale)) {
-          rmSync(path, { recursive: true, force: true });
-        }
-      } catch { /* Gone already, or another process's: only slower. */ }
+        if (path !== keep) { versions.push({ path, at: s.mtimeMs, dir: s.isDirectory() }); }
+      } catch { /* Gone already. */ }
+    }
+    const held = new Set(versions.filter(v => v.dir && v.at >= stale).sort((x, y) => y.at - x.at)
+      .slice(0, ParseStore.most - 1).map(v => v.path));
+    for (const { path } of versions.filter(v => !held.has(v.path))) {
+      try { rmSync(path, { recursive: true, force: true }); } catch { /* Another process's: only slower. */ }
     }
   }
   private static files(dir: string): string[] {

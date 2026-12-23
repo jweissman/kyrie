@@ -16,6 +16,8 @@ base=${2:?usage: worktree.sh <name> <base> [<new branch>]}
 branch=${3:-}
 case "$name" in /*) P=$name ;; *) P=${KYRIE_WORKTREES:-/var/tmp/kyrie}/$name ;; esac
 test ! -e "$P" || { echo "worktree.sh: $P is already there" >&2; exit 1; }
+# One at a time where git writes the repository's shared config: of three trees made at once, two were not (28 December).
+exec 8> "$(git -C "$REPO" rev-parse --path-format=absolute --git-common-dir)/kyrie-worktree.lock" && flock 8
 if [ -n "$branch" ]; then
   git -C "$REPO" worktree add -q --no-checkout -b "$branch" "$P" "$base"
 else
@@ -31,8 +33,9 @@ fi
 git -C "$P" read-tree -mu HEAD
 # The ledgers and the registers, merged by key or by row (.gitattributes), for a rebase by hand too.
 "$here/../landing/merge-drivers.sh" "$P"
+flock -u 8
 (cd "$P" && bun install --frozen-lockfile > /dev/null)
-# The generated files: bun install skips the postinstall bootstrap when nothing changed (OR-7780).
-(cd "$P" && bash scripts/bootstrap-artifacts.sh > /dev/null)
+# The generated files, where bun install did not write them: it skips the postinstall when nothing changed (OR-7780).
+(cd "$P" && { [ -f data/generation/formulas.generated.json ] || bash scripts/bootstrap-artifacts.sh > /dev/null; })
 "$here/cache-seed.sh" in "$P"
 if [ -n "${FULL:-}" ]; then echo "$P (full)"; else echo "$P (without assets/)"; fi
