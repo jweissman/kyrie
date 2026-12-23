@@ -82,7 +82,10 @@ const silent = ['canTrain', 'relieves', 'untilTurn', 'dice', 'watch', 'untilDark
   'deepCarried', 'shedAt', 'quit',
   // The ways a thing can be tried (passages.kyr, written by figments.kyr and probing.kyr, OR-9563): what it answers
   // to, suits and can be probed by, the rules' reckoning of the acts offered on it, as capable and swappable are.
-  'answers', 'suits', 'probeable'] as const;
+  'answers', 'suits', 'probeable',
+  // Word put about of a thing done, and who tells it in words of their own (discovery.kyr's noised, ownWords): nobody
+  // has heard it yet, and it is told a day after, in words, by whoever has.
+  'noised', 'ownWords'] as const;
 const covered = ['knows', 'learned', 'weary', 'hungry', 'fallen', 'dead', 'yielded', 'routed', 'willing', 'achieved', 'keyholder', 'hire'] as const;
 const merged = ['forSale', 'shelf', 'travelsWith'] as const;
 const deferred = ['engaged_in', 'tricksHers'] as const;

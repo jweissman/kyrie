@@ -70,6 +70,12 @@ describe('every relation the kernel changes in play is classified (OR-9518)', ()
   it('holds the latent ratchet falling: each classified since comes off it', () => {
     expect(latent.filter(n => !open.includes(n)), 'classified now: take these off the latent list').toEqual([]);
   });
+  it('classes word put about, which only an author\'s rule writes, as silent: it is told when someone has heard it', () => {
+    // Found by the gold's walk (the continuity census), once it led by way of a theft set right in the first town.
+    expect(['noised', 'ownWords'].map(n => [k.declared.get(n), k.writers.has(n),
+      ConsequencePolicy.witnessed(`+ ${n}(one, other)`, [], 'party')?.class]))
+      .toEqual([['data/rules/discovery.kyr', false, 'silent'], ['data/rules/discovery.kyr', false, 'silent']]);
+  });
   it('reads proficient as the engine writes it, classified by the kernel\'s table', () => {
     expect(k.writers.get('proficient')).toContain('the engine\'s projection (CreatureFacts.written)');
     expect([k.declared.get('proficient'), classified('proficient', k)]).toEqual(['data/rules/belongings.kyr', true]);
