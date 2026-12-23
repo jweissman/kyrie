@@ -14,6 +14,8 @@ import standings from '../../data/standing/standings.json';
 import { ToldContract, type ToldKind } from './told-contract';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { PlayerView } from '../../src/presentation/player-view';
+import { WaysShown } from './ways-shown';
+import { FictionalTime } from '../../src/time/fictional-time';
 
 // The gold followed over many lives (OR-2430): twenty lives on s0 made as creation makes them (test/small/opening-
 // drawn's sample: presenting, standing and calling by turns), each followed by the page's leads alone (HonestPlayer)
@@ -24,14 +26,22 @@ import { PlayerView } from '../../src/presentation/player-view';
 // breaches: each turn where the gold broke its contract (see breach). ended: whether the life ended where the
 // gold led it, or in a fight the page had not marked: an end met on a way it left ungilded and said was a hard fight is
 // the walker's own choice (risked).
+// lost: each open way on not yet taken that a page had by no name (WaysShown, OR-10864), once a place and way.
+// turned: each way the gold led by to a place whose gold was the way straight back, the story unmoved (OR-10863).
 // told: each breach of the telling's contract (ToldContract, OR-10066), by the move it came at: reported, held by the
 // experience gate's ratchet over a few lives (Quality's told), not by the gold's specs.
 export interface Rounds {
-  life: string; places: string[]; rounds: string[]; stopped?: string; installed: string[]; breaches: string[];
-  ended: boolean; told: { move: number; kind: ToldKind; said: string }[] }
+  life: string; day: number; places: string[]; rounds: string[]; stopped?: string; installed: string[];
+  breaches: string[];
+  lost: string[]; turned: string[]; ended: boolean; told: { move: number; kind: ToldKind; said: string }[] }
 // opening: the stock opening asked for, where a life the owner played began in one its seed no longer draws (owner10's
 // oubliette, since the hole is drawn beside it: OR-7913).
-export interface Life { seed: string; standing: string; calling: string; opening?: string }
+// origin: the origin it was given at its first page, where the owner's life had one (OR-8551: tazegoze's map), begun
+// with no opening, as the page began it then.
+// past: how many times it is carried on past a stop the page said: the company lets the day or the night go by, and
+// follows on (OR-8551: what the owner saw came on that life's second day).
+export interface Life { seed: string; standing: string; calling: string; opening?: string; origin?: string;
+  past?: number }
 export class GoldRounds {
   static readonly seed = 's0';
   static readonly callings = ['warrior', 'mage', 'thief', 'monk', 'ranger'];
@@ -41,6 +51,11 @@ export class GoldRounds {
     const host = new EngineHost(() => undefined), choose = (step: CreationChoice, value: string) =>
       host.handle({ kind: 'creation', step, value });
     const n = typeof i === 'number' ? i : 0, given = typeof i === 'number' ? undefined : i;
+    if (given?.origin) {
+      await host.handle({ kind: 'begin', campaign: 'world', seed: given.seed, origin: given.origin, opening: 'none',
+        party: [{ name: 'Randal', raceId: 'human', classId: given.calling }] });
+      return { host, life: `${given.seed}: ${given.origin} ${given.calling}, ${host.played!.campaign.module.id}` };
+    }
     await host.handle({ kind: 'world', seed: given?.seed ?? this.seed });
     await host.handle({ kind: 'creation' });
     const presenting = ['she', 'he', 'they'][n % 3]!, standing = given?.standing ?? this.standings[n % this.standings.length]!;
@@ -62,6 +77,8 @@ export class GoldRounds {
     const breaches: string[] = [], frontiers: (string | undefined)[] = [];
     const contract = new ToldContract(), told: Rounds['told'] = [];
     let was: ReturnType<typeof GoldBreach.led> | undefined, risked = false;
+    const lost = new Set<string>(), turned: string[] = [];
+    let past = typeof i === 'number' ? 0 : i.past ?? 0;
     for (let n = 0; n < moves && c.running; n++) {
       places.push(c.world.one('at', 'party') ?? ''); marks.push(LedAgain.of(c).mark);
       const from = c.history.length, snapshot = PlayerView.observe(c);
@@ -73,6 +90,9 @@ export class GoldRounds {
       const broke = this.breach(c, h.glanced.glance, h.glanced.screen);
       const denied = was && GoldBreach.denied(c, was, h.glanced.glance);
       breaches.push(...[broke, denied].flatMap(b => b ? [`move ${n} at ${places.at(-1)}: ${b}`] : []));
+      for (const way of WaysShown.lost(h.glanced)) { lost.add(`${places.at(-1)}: ${way}`); }
+      const back = this.turned(h.glanced.glance, was, { places, marks });
+      turned.push(...back ? [`move ${n}: ${back}`] : []);
       was = GoldBreach.led(c, h.glanced.glance);
       try {
         // Nothing led, with no frontier said (what stands, what is needed): a silent stop, never a truthful one.
@@ -83,12 +103,13 @@ export class GoldRounds {
           // Said, where the page says what stands (a frontier) or that nothing is left to lead (GoldSaid.quiet).
           const g = h.glanced.glance, said = g.continuance?.kind === 'frontier' || !!g.need?.includes(GoldSaid.quiet);
           stopped = said ? undefined : h.log.at(-1);
-          break;
+          if (!said || past-- <= 0 || !(await this.waited(h))) { break; }
         }
       } catch (e) { stopped = (e as Error).message; break; }
     }
-    return { life, places, rounds: this.rounds(places, marks), ...stopped ? { stopped } : {},
-      installed: c.installed, breaches: [...breaches, ...this.stalls(frontiers, marks)],
+    return { life, places, day: FictionalTime.day(c.elapsed), rounds: this.rounds(places, marks),
+      ...stopped ? { stopped } : {},
+      installed: c.installed, breaches: [...breaches, ...this.stalls(frontiers, marks)], lost: [...lost], turned,
       ended: !c.running && !risked, told };
   }
   // An aim across the hex followed with no map carried (OR-8852): the opening walked by the page's leads, then told of
@@ -126,6 +147,21 @@ export class GoldRounds {
     }
     return { work, mapped, set, within, far: frontiers.some(f => /^By all they say of/.test(f ?? '')), breaches: [...breaches, ...this.stalls(frontiers, marks)],
       log: h.log.slice(-12) };
+  }
+  // The day let go by, or the night, whichever the place offers.
+  private static async waited(h: HonestPlayer): Promise<boolean> {
+    const wait = PlayerView.choices(h.s.campaign).find(r => /^wait_for_(dark|light)\b/.test(r.choice.id))?.choice.id;
+    if (wait) { await h.glanced.perform(wait); }
+    return !!wait;
+  }
+  // Gone in by the gold, and led straight out again by it with nothing done between (OR-10863; impatient-presser-v3-4,
+  // P78 and P79: the hall's gold to the long haulage, the long haulage's back to the hall).
+  private static turned(g: Glance, was: { gold?: string; at: string } | undefined,
+    { places, marks }: { places: string[]; marks: number[] }): string | undefined {
+    const gold = g.acts.find(a => a.continues), here = places.at(-1)!;
+    const by = was?.gold && here !== was.at && marks.at(-1) === marks.at(-2) ? was : undefined;
+    const to = by && /^go\([^,]+,([^)]+)\)/.exec(gold?.command ?? '')?.[1];
+    return by && to === by.at ? `the gold led from ${by.at} to ${here} and straight back` : undefined;
   }
   // The gold's contract at a turn (GoldBreach: kept apart, so that a fragment's spec reads it without the worlds this
   // file begins).

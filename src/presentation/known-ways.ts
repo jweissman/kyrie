@@ -188,6 +188,13 @@ export class KnownWays {
   static first(campaign: CampaignView, from: string, to: (id: string) => boolean, over: Over = {}): string | undefined {
     return this.way(campaign, from, to, over)?.legs[0]?.to;
   }
+  // The first place on the way the gold leads by: the quickest open the whole of it (past no snare set nor keeper),
+  // where there is one; else the quickest the company can take. The gold is never on a way at a risk, so where the
+  // quickest had one, nothing led by it, though a clear way went round: in the Delvers' hall, the rune across the way
+  // out, the gold had gone further in, and in the next room straight back (OR-10863).
+  static led(campaign: CampaignView, from: string, to: (id: string) => boolean, over: Over = {}): string | undefined {
+    return this.first(campaign, from, to, { ...over, clear: true }) ?? this.first(campaign, from, to, over);
+  }
   // The places on the way to the nearest place of the hex the company knows of and has not been to, by the ways it can
   // take, the first first and that place last; none where the way leaves the hex, which is the map's (Passages.leaves;
   // the owner, 25 November). A tract of open country is no such place: what a way leads on to (see LeadsOn, OR-1502).
@@ -406,6 +413,18 @@ export class KnownWays {
       rank: order.indexOf(passages.transition(here, way.to)), name: entities.get(way.to)?.name ?? way.to }))
       .sort((a, b) => Number(a.way.barred) - Number(b.way.barred) || a.rank - b.rank || a.name.localeCompare(b.name))
       .map(l => l.way) };
+  }
+  // The way the company knows toward a place, shut now where it opens only while something is so (WayBars.closed), and
+  // why, in its author's words. One reading, wherever along the way it is shut: the road into Grovewatch had said
+  // "Morrow keeps the ford gate by day", and the market-place one way back, that nothing went on along it, with no
+  // word of why nor of where (OR-10860).
+  static shut(campaign: CampaignView, here: string, to: ReadonlySet<string>): string | undefined {
+    const legs = this.way(campaign, here, id => to.has(id), { barred: true })?.legs ?? [];
+    const leg = legs.find(l => WayBars.closed(campaign, l.passage));
+    const why = leg && this.graph(campaign, false, false, true).get(leg.from)
+      ?.find(w => w.passage === leg.passage)?.reason;
+    const byId = EntityIndex.of(campaign.module.entities).byId, end = legs.at(-1)?.to;
+    return why && end ? `The way toward ${byId.get(end)?.name ?? end} is shut now. ${why}` : undefined;
   }
   private static readonly order = ['walk', 'enter', 'leave', 'level', 'ascend', 'descend', 'travel', 'cross_plane'];
   // What stands on the way from one place to the next and bars it now (the speaking door, sealed).

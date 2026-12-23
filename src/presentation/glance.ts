@@ -113,7 +113,7 @@ export class Glance {
       ...GlanceLines.said(lines), acts, ways, offer,
       ...this.aimed(campaign, screen, reading, { continuance, helped }), ...TellingPoints.said(campaign, screen, told),
       ...Threshold.leads(campaign, screen, reading.named),
-      ...recall.back(screen, Itineraries.enclosed(campaign, here)), lenses,
+      ...LeadsOn.onward(campaign, screen, recall), lenses,
       ...reading.idle?.size ? { idle: [...reading.idle] } : {}, ...reading.legs ? { legs: reading.legs } : {},
       ...Spent.said(cands), ...sensed.length ? { sensed } : {}, why: Promotion.why(leadable, s, offer.primary),
       ...said ? { aim } : {}, ...goal ? { goal } : {}, ...need.length ? { need } : {}, ...after ? { after } : {},
@@ -449,7 +449,7 @@ export class Glance {
     // The nearest by the known ways (KnownWays), its first step by a way open now (the bailey's breach down to the door
     // is barred).
     const open = new Map(screen.exits.filter(e => !e.blocked).map(e => [e.destination.id, e.id]));
-    const first = KnownWays.first(campaign, here, id => places.includes(id), { first: new Set(open.keys()) });
+    const first = KnownWays.led(campaign, here, id => places.includes(id), { first: new Set(open.keys()) });
     return first && open.get(first);
   }
   // The ways into a site (a barrow, a cave, a ruin) not yet taken, or further into the one the company is in, by the
@@ -510,7 +510,7 @@ export class Glance {
   // known ways (KnownWays), the quickest first, or only those the company can take now (able).
   private static leading(campaign: CampaignView,
     at: { here: string; id: string; byId: Map<string, Entity>; area?: string; able?: boolean }): string | undefined {
-    return KnownWays.first(campaign, at.here, id => Itineraries.within(at.byId, id, at.id),
+    return KnownWays.led(campaign, at.here, id => Itineraries.within(at.byId, id, at.id),
       { ...at.area ? { area: at.area } : { legs: 2 }, ...at.able ? { able: true } : {} });
   }
   // The signs perceived here not seen before, by whom or what each is of ('' for the place's own).

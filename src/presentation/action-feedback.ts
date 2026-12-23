@@ -18,7 +18,7 @@ import { FictionalTime } from '../time';
 import { type Operator, type Predicate, ObservationText, Delta } from 'kyr-lang';
 import { Itineraries } from './itinerary';
 import { Telling } from '../narrative/telling'; import { Days } from '../narrative/days'; import { Answers } from '../narrative/answers';
-import { RuleWords } from '../narrative/rule-words';
+import { RuleWords } from '../narrative/rule-words'; import { AimMet } from './aim-met';
 type Observed = NonNullable<CampaignView['module']['observations']>[number];
 
 // A line of what happened, made from its event: what it is (a roll, a level, something seen through:
@@ -94,6 +94,8 @@ export interface ActionFeedback {
   // the words of what the place showed before it (PlayerSnapshot.observations): what a life's first page showed is
   // not told again where the first act teaches by it (TaughtSigns).
   closed?: string; shown?: string[];
+  // The aim followed, met by it (AimMet): on, the aim followed now in its place, in its words.
+  met?: { on?: string };
 }
 export class ActionFeedbackView {
   // An aim is new when it was not one before: the same aim told again with its count gone up (graves opened, five,
@@ -483,7 +485,8 @@ export class ActionFeedbackView {
         after.choices.filter(c => !old.has(c.id)).map(c => c.name) : [],
       unavailable: before.location?.id === after.location?.id ?
         before.choices.filter(c => !now.has(c.id)).map(c => c.name) : [],
-      ...this.opened(before, after, old), ...this.closed(before, after), shown: before.observations.map(o => o.text) };
+      ...this.opened(before, after, old), ...this.closed(before, after), ...AimMet.of(before, after, event),
+      shown: before.observations.map(o => o.text) };
   }
   private static closed(before: PlayerSnapshot, after: PlayerSnapshot): { closed?: string } {
     const was = before.followed;

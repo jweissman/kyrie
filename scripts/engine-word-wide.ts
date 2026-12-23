@@ -109,6 +109,8 @@ export class EngineWordWide {
     ['src/narrative/voice.ts', /day\|journey/, 'catalog-words'],
     ['src/frame/health-walk.ts', /talk_to/, 'act-by-spelling'],
     ['src/frame/menu-model.ts', /\^exit:/, 'row-ids'],
+    ['src/frame/way-back.ts', /\$\{id\}\//, 'row-ids'],
+    ['src/frame/way-back.ts', /'go\('/, 'command-grammar'],
     ['src/frame/place-ways.ts', /exit\?\.id|\$\{c\.id\}/, 'row-ids'],
     ['src/frame/row-depth.ts', /./, 'shaping'],
     ['src/frame/trade-use.ts', /sell_valuable/, 'act-by-spelling'],

@@ -1236,15 +1236,17 @@ Feature: Rows, lenses and the frame
   @OR-8550 @P1 @defect
   Scenario: The way back says where it goes, and stands last
     Wanted: "The way back" is ambiguous and can lead in a circle. Acceptance: its label names where it takes the company; it never leads to where the company just came from in a loop; it stands last of the four | the owner, 13 December, night (asks/2026-12-13-way-back-gold-encyclopedia.md (archived: docs-decisions-2026-12-28))
-    Status: open (13 Dec)
-    How: the way back's label from its destination; a walk that follows it twice and is not where it began
+    Spec: test/small/way-back-goes-on-back.test.ts
+    In: the way back
+    Test: goes on back when it is followed again, and never into the room just left
     When: M22-beta, Game
 
   @OR-8551 @P1 @defect
   Scenario: Gold leads somewhere, never in circles
     Wanted: Gold led the owner back to the shrine of Danu with nothing there, then elsewhere; and back and forth between the barrow and the standing stones three times (tazegoze, a warrior of origin map, day 2). Acceptance: a gold-follower on that life reaches what the gold promised, never the same two places three times; an aim whose gold has nowhere to lead says so | the owner, 13 December, night (asks/2026-12-13-way-back-gold-encyclopedia.md (archived: docs-decisions-2026-12-28))
-    Status: open (13 Dec)
-    How: the gold-follower (test/support/gold-follower) on tazegoze to day 2, its places visited counted; the circling's cause found and fixed at the aim's route
+    Spec: test/gold-rounds-c.test.ts
+    In: the gold on tazegoze, a warrior of the map
+    Test: leads between no two places over and over, and says so where it has nowhere to lead
     When: M22-beta, Game
 
   @OR-8553 @P1 @requirement

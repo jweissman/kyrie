@@ -2695,6 +2695,12 @@
     "test/small/act-lists.test.ts": 900,
     "test/small/quantity-wander.test.ts": 1100,
     "test/small/dwellers-told.test.ts": 14,
+    "test/small/ways-on-have-a-row.test.ts": 1566,
+    "test/small/gold-back-to-a-place-passed.test.ts": 2426,
+    "test/small/aim-shut-said-true.test.ts": 1798,
+    "test/small/aim-met-said.test.ts": 1801,
+    "test/small/talk-rows-keep-order.test.ts": 521,
+    "test/small/way-back-goes-on-back.test.ts": 1712,
     "test/small/land-along-the-way.test.ts": 432,
     "test/small/hearsay-ways.test.ts": 550
   }

@@ -14,7 +14,7 @@ import { FictionalTime } from '../time';
 import { Typography } from './typography';
 import { Narration } from './narration';
 import { ScreenEconomy } from './screen-economy';
-import type { Typed } from './line-moments'; import { ToldConsequences } from './told-consequences';
+import type { Typed } from './line-moments'; import { ToldConsequences } from './told-consequences'; import { AimMet } from './aim-met';
 import { Spoken } from './spoken'; import { SpeechOwed } from './speech-owed'; import type { Owed } from './speech-turns';
 import { Prologue, type Opening, type Told as Opened } from './prologue';
 import { Succession } from './succession'; import { Readings } from './readings';
@@ -324,7 +324,7 @@ export class Narrator {
   private static familiar(campaign: CampaignView, screen: Screen, back = false): Set<string> {
     const grows = CompanySenses.growing(campaign, screen.things.map(t => t.id)), r = CompanyRecall.of(campaign);
     return new Set(screen.things.flatMap(t => (t.says ?? []).filter(text => grows.has(t.id) ? r.told(text)
-      : back && !['person', 'creature'].includes(t.kind) && r.cameTo(text))));
+      : back && !['person', 'creature'].includes(t.kind) && r.cameTo(screen.place.id, text))));
   }
   private static seenBefore(campaign: CampaignView): Set<string> {
     return new Set(campaign.history.slice(0, -1).flatMap(e => (e.perceptions ?? []).map(p => p.id)));
@@ -496,7 +496,7 @@ export class Narrator {
       // saying "You'll live" before the blow that felled the footpad (its friction 3).
       ...fight && !changing ? events : [], ...waiting ? [] : seen,
       // Weariness come on is told after the rest, not in the middle of a scene; and the map earned (LastingTold).
-      ...ToldConsequences.lasting(campaign, event),
+      ...ToldConsequences.lasting(campaign, event), ...AimMet.lines(feedback),
     ];
     const unique = Narration.once(ToldConsequences.witnessed(event, lines));
     // What was learned is noted, unless it has just been said.

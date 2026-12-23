@@ -23,7 +23,7 @@ import { VisitedPlaces } from './visited-places';
 import { Itineraries } from './itinerary';
 import { AimDemand } from './aim-demand';
 import { AimStand, type Standing } from './aim-stand';
-import { Processes, WayBars } from '../process';
+import { Processes } from '../process';
 
 // An aim set aside, from anywhere, while its way is barred by a keeper the company has met there and reckons beyond
 // it, and no help is to be had (the coordinator's call, 24 November, on OR-411 with OR-412): its ways lead no more,
@@ -262,6 +262,10 @@ export class AimAside {
     if (!lead.next[0] || !(['toward', 'deeper', 'beyond'].includes(lead.source) || this.within(campaign, stand, lead))) {
       return undefined;
     }
+    // Nor where what it waits on lies unfound at the place led to, gone past on the way in (AimLeading.passed): the
+    // site is not spent, it is there (OR-10863: "nothing more of the old woods is open", the way back up to the air
+    // shaft gold beside it).
+    if (Undertakings.waits(campaign).searched.includes(lead.next[0])) { return undefined; }
     // Or the step the site's own outside, from the road to it: led there and turned back at it, to and fro (OR-10761).
     const byId = EntityIndex.of(campaign.module.entities).byId, next = lead.next[0];
     const site = SiteOutsides.siteOf(byId, next) ?? SiteOutsides.of(this.world(campaign), byId).get(next);
@@ -307,6 +311,9 @@ export class AimAside {
     if (['hidden', 'taught', 'beyond'].includes(lead.source) && bar !== here) {
       return this.deeper(campaign, KnownWays.stand(campaign, here), lead);
     }
+    // Where the way is to be waited out and nothing here waits it out now, that it is shut and by what (OR-10860).
+    const shut = lead.source === 'placed' && def && KnownWays.shut(campaign, here, Processes.of(campaign, def).about);
+    if (shut) { return shut; }
     if (!['toward', 'route'].includes(lead.source)) { return due ?? (def && this.idle(campaign, here, def)) ?? this.unfound; }
     // Known where a journey there is planned (OR-6020: said with Thea down, the way to Skelder Moor's gate planned), or
     // the company has been there; else, where no way it knows comes there, not.
@@ -317,16 +324,10 @@ export class AimAside {
       }
       if (at[0] === bar && !byId.get(bar)?.space) { return due ?? this.unfound; }
     }
-    const shut = this.unopened(campaign, here, bar);
-    return shut ? `The way toward ${name} is shut now. ${shut}`
-      : `The way toward ${name} is known, but nothing here goes on along it now.`;
-  }
-  // What keeps the way on from here shut, in its author's words, where it opens only while something is so and no act
-  // waits that out (OR-10561): "The sea is over the causeway."
-  private static unopened(campaign: CampaignView, here: string, to: string): string | undefined {
-    const leg = KnownWays.way(campaign, here, id => id === to, { barred: true })?.legs[0];
-    if (!leg || !WayBars.closed(campaign, leg.passage)) { return undefined; }
-    return KnownWays.graph(campaign, false, false, true).get(here)?.find(w => w.passage === leg.passage)?.reason;
+    // What keeps the way shut, in its author's words, where it opens only while something is so and no act waits that
+    // out (OR-10561): "The sea is over the causeway."
+    return KnownWays.shut(campaign, here, new Set([bar]))
+      ?? `The way toward ${name} is known, but nothing here goes on along it now.`;
   }
   private static been(campaign: CampaignView, place: string): boolean {
     const byId = EntityIndex.of(campaign.module.entities).byId;

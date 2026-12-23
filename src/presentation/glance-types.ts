@@ -183,6 +183,8 @@ export interface Glance {
   ways: string[];
   // Inside a site or underground, the way the company came, open to it (an exit id): kept in sight on the scene.
   back?: string;
+  // In a site, or at its door, each open way on not yet taken (exit ids: LeadsOn.onward, OR-10864).
+  onward?: string[];
   // Places left twice having done nothing there, with nothing new since (see CompanyRecall.idle): a way to one has
   // nothing new to give for now, and is drawn dim, though it can be taken (and is lit again when anything changes).
   idle?: string[];

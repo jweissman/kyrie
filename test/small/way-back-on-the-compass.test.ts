@@ -109,12 +109,13 @@ describe('the way back and the person lens', () => {
     const way = framed.screen.exits.find(e => e.destination.id.endsWith('kitchen'))!;
     const came = { ...framed, leaf: { ...framed.leaf, glance: { ...framed.leaf.glance!, back: way.id } } } as Frame;
     const first = asked(MenuTree.framed(came), 0);
-    expect(first.back).toMatchObject({ id: PlaceQuestion.wayCame, label: 'The way back', tone: 'way' });
+    // Named by where it goes (OR-8550, DR-231: "it should express where it's actually taking you").
+    expect(first.back).toMatchObject({ id: PlaceQuestion.wayCame, label: 'Back to the kitchen', tone: 'way' });
     expect(first.back?.command).toBeTruthy();
-    // Led among the four by the way itself (the yard's four lead with the kitchen's door): that row is the way back,
-    // and no second row goes that way (one row an intention: doc/design/menu-items.md rule 5).
+    // Led among the four by the way itself (the yard's four lead with the kitchen's door): there is one row that goes
+    // that way still (one row an intention: doc/design/menu-items.md rule 5), and it is the way back, the last of them.
     expect(first.rows.filter(r => r.command === first.back!.command)).toHaveLength(1);
-    expect(first.rows.map(r => r.id)).not.toContain(PlaceQuestion.wayCame);
+    expect(first.rows.at(-1)?.id).toBe(PlaceQuestion.wayCame);
     // Not led by it: three led, then the way the company came, the fourth (OR-8724).
     const g = came.leaf.glance!, unled = { ...came, leaf: { ...came.leaf, glance: { ...g, offer: { ...g.offer!,
       primary: g.offer!.primary.filter(o => o.choice !== way.id) } } } } as Frame;
