@@ -65,6 +65,21 @@ describe('the quantity gate', () => {
     expect(read('stranded').value).toBe(3);
     expect(read('identity').value).toBe(50);
   });
+  // Each seed's walk takes up the First Aims, the chapter written for every life (OR-443): said, and not counted; an
+  // aim of the world's own that every seed has is counted still, and fails the ratchet at none.
+  it('counts the aims every world tells alike, and only says the chapter written for every life', () => {
+    const aim = (key: string) => ({ id: key, key, kind: 'stage', text: '', travelled: 0, done: false, arrived: false });
+    const of = (...shared: string[]) => Reckon.recurrence({ ...fixed, gold: ['a1', 'b2'].map(seed =>
+      walk(`gold ${seed}`, seed, { aims: [...shared, `${seed}_own`].map(aim) })) });
+    expect(of('aims__orient')).toEqual({ value: 0, note: '0 of 2; written for every life: aims__orient' });
+    const m = QuantityMeasures.all.find(x => x.id === 'recurrence')!, base: Baseline = { bands: {},
+      ratchets: { recurrence: 0 } };
+    expect(Quantity.holds(m, of('aims__orient'), base)).toBe(true);
+    for (const key of ['rats', 'career__dragon']) {
+      expect(of('aims__orient', key).note).toBe(`1 of 3: ${key}; written for every life: aims__orient`);
+      expect(Quantity.holds(m, of('aims__orient', key), base)).toBe(false);
+    }
+  });
   it('holds a band on every value read, and a ratchet only the right way', () => {
     const base: Baseline = { bands: { bands: { floor: 5, ceiling: 40 } }, ratchets: { stranded: 4, fair: 50 } };
     const m = (id: string) => QuantityMeasures.all.find(x => x.id === id)!;
