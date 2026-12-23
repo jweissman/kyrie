@@ -65,6 +65,14 @@
   // their level: one watch in twenty.
   Rule {id}_wanders when able({id}) and at({id}, ?o) and at(party, ?p) and deepLevelOf(?p, {level}) and deepLevelOf(?o, {level}) and distinct(?o, ?p) and dice({id}) <= 5 says {!says} {
     Retract at({id}, ?o). Assert at({id}, ?p). }
+--- homeward
+  // What went about its level and came on the company, or was drawn out of its room, goes home: it is in its own lair
+  // again from the first dawn the company is off the level, as one beaten comes out again the next day (OR-10660).
+  // Nothing had sent it back, so that each stood ever after where it had last met the company, most of them at the foot
+  // of the stair every company comes and goes by. Not from its refuge, nor where others hold its lair now, nor once it
+  // has quit the place.
+  Rule {site}_homeward when untilLight(clock) == 1 and lair(?g, ?h) and at(?g, ?o) and distinct(?o, ?h) and deepLevelOf(?h, ?l) and deepLevelOf(?o, ?l) and able(?g) and not routed(?g) and not quit(?g) and not refuge(?g, ?o) and not (at(party, ?p) and deepLevelOf(?p, ?l)) and not (deepHeld(?n, ?h) and able(?n)) {
+    Retract at(?g, ?o). Assert at(?g, ?h). }
 --- keeper
   // At the bottom of the makers' works, what keeps what they died for: it shrinks back into its refuge from what it
   // fears, and taken from under it, the heart brings it at once, in its own words or its kind's.

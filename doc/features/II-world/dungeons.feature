@@ -121,6 +121,16 @@ Feature: Dungeons and sites
     In: the second level of a deep site
     Test: leaves half of its rooms or more open, whichever one is shut
 
+  Scenario: is in its own lair again by the first dawn the company is off the level
+    Spec: test/small/deep-homeward.test.ts
+    In: a band that went about its level
+    Test: is in its own lair again by the first dawn the company is off the level
+
+  Scenario: stays where it is while the company is on the level, or where others hold its lair
+    Spec: test/small/deep-homeward.test.ts
+    In: a band that went about its level
+    Test: stays where it is while the company is on the level, or where others hold its lair
+
   Scenario: leaves the aim's own step its gold where the one it goes on by lets the bed
     Spec: test/small/empty-below.test.ts
     In: a level emptied until first light

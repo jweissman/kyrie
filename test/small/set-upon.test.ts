@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { Played } from '../support/played';
+import { Runner } from '../../src/cli/runner';
 
 // A journey set upon on the way is stopped there and told so ("You were set upon on the way": Travel.attention), the
 // fight fought on the leg. The witness of that stop since a road's roll became a band's fortune for the day (OR-1345,
@@ -37,5 +38,10 @@ describe('a journey set upon on the way', () => {
     expect(t.where()).toBe('t__mid');
     expect(t.campaign.history.some(e => e.combat.some(x => x.type === 'initiative'))).toBe(true);
     expect(t.world.related('t__sprung').length).toBe(1);
+    // Told once, as it came: an act later the journey is over, for whoever takes the session up afresh (OR-10661).
+    const told = () => new Runner(t.session).said().scene.lines.join(' ');
+    expect(told()).toContain('You were set upon on the way');
+    await Played.leg(t.session, 'wait');
+    expect(told()).not.toContain('You were set upon on the way');
   }, 30000);
 });
