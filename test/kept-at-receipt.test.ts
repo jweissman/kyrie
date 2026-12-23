@@ -130,7 +130,7 @@ describe('the first press of a new life', () => {
     expect(runs.map(r => r.before)).toEqual([0, 0, expect.any(Number), expect.any(Number), 1]);
   }, 120000);
   it.each([0, 10])('goes before the game is first written out, made %i ms after the frame', async ms => {
-    const written = spyOn(PlaySession.prototype, 'checkpoint'), read = spyOn(EngineTakeUp, 'read');
+    const written = spyOn(PlaySession.prototype, 'checkpoint'), read = spyOn(EngineTakeUp, 'reading');
     try {
       const { host, saved, press } = begun();
       // Asked in the turn after the take-up's, as a message come during it is.
