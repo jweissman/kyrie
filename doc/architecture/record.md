@@ -1792,6 +1792,7 @@ registers' readers take from it (the views, the gate, the pace, the census, an i
 | OR-10355 | A two-digit price loses its opening quotation mark and the speaker of… | closed (r5): test/typography | P2 | talk |
 | OR-10356 | Finnan’s news of the lost party, its return and the welcome home… | closed (r5): test/small/told-typed | P2 | talk |
 | OR-10601 | A thing's state changes what it does: a state names the kind the thing is while it lasts | closed (28 Dec, keen-1228): test/small/state-kinds | P2 | architecture |
+| OR-10604 | Speech has terms and authority: a word given binds whoever serves the giver, for its term | closed (28 Dec, word-1228): test/small/word-given | P2 | architecture |
 | P1 | A promoted choice is a promise: a false-promise corpus | reference: lives in AP-01 (R9) | — |  |
 | P2 | Three-level navigation; never an empty scene with a way out | reference: lives in AP-07, E136 | — |  |
 | P3 | Stable control positions | reference: lives in UI-01, E136 | — |  |

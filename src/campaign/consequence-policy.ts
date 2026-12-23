@@ -61,6 +61,9 @@ const silent = ['canTrain', 'relieves', 'untilTurn', 'dice', 'watch', 'untilDark
   // of them is told by the fight's own lines (yielded, routed). The adit's badger takes them as a light shows it
   // (OR-8576), and nothing has happened yet that a line could tell.
   'yields',
+  // How long a word given lasts, who lets the company by for it alone, and that it was told (inhabitants.kyr's admits,
+  // OR-10604): a disposition, as tolerates is; its giving and its end are told in words.
+  'admittedUntil', 'underWord', 'wordTold',
   // The rules' own reckoning of a held card's due (arcana.kyr, OR-9563): the meal or sleep already counted (brideMeal,
   // empressMeal, feverSlept, as nextMeal and lastSlept), the day a toll was last taken (maskedHeartPaid,
   // winterSpoiled: the toll's own rule says its words), and the watch a card was taken up (heldSince, its ripeness).

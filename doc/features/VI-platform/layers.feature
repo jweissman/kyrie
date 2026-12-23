@@ -25,6 +25,15 @@ Feature: Architecture and layers
       save, undone with its act, and shipped as the den's snapped dagger, which a smith makes a dagger for a coin
       (OR-10601)
 
+  Scenario: Speech has terms and authority: a word given binds everyone who serves the giver, until it runs out or is broken
+    Spec: test/small/word-given.test.ts
+    In: A word given (OR-10604)
+    Test: binds whoever serves the giver, and whoever serves those
+    Sources: DR-368; a power's admission (admits) made anyone's word: said in a talk or won by talking a band round, it
+      binds their people and their people's people, runs out at its watch, and is broken by falling out with any of
+      them; no one gives it for those they serve. No new grammar. Shipped at the howe, where the clerk's leave binds the
+      foreman and her company for three days, in place of eight copies by hand (OR-10604)
+
   Scenario: A command that throws in a rule of the world or in its own effects commits nothing at the page's engine
     Spec: test/small/fault-boundary.test.ts
     In: a command that throws partway, at the page's engine
@@ -473,14 +482,6 @@ Feature: Architecture and layers
     Wanted: A terrain declares what it does to weather and to materials carried through it, asked once by every way.
       Today it is a name and a cost | the lead, 28 December, naming what the
       expressivity probes lack (gates.json: Eleven typed terrains to a floating city)
-    Status: open (28 Dec)
-    When: M22-gamma, Instruments
-
-  @OR-10604 @P2 @direction
-  Scenario: Speech has terms and authority
-    Wanted: What is said to someone binds by who says it and on what terms, in the language. Today persuasion,
-      intimidation and reasoning are each an act's own check | the lead, 28 December, naming what the
-      expressivity probes lack (gates.json: Three social approaches by fact and skill)
     Status: open (28 Dec)
     When: M22-gamma, Instruments
 
