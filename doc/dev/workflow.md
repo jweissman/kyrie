@@ -178,7 +178,7 @@ Builders dispatch `ci.yml` only.
 | Stage | Jobs |
 |---|---|
 | 1 | `suite`: the `all` lane in 16 shards |
-| 2 | `quality` (the experience gate) and the cold-start shield; `quantity` (the world gate); `paintings`, `starts` and `earnings` (quantity groups of their own); `kyr-lint` over every campaign and three drawn worlds |
+| 2 | `quality` (the experience gate) and the cold-start shield; `quantity` (the world gate); `paintings`, `starts` and `earnings` (quantity groups of their own); `honesty` (every mark led with, pressed and held to its promise, in three parts); `kyr-lint` over every campaign and three drawn worlds |
 | 3 (evidence) | `play`: autoplay and the experiential matrix |
 | 4 | `long` (long descents); `browser` (the browser lane in 6 shards); `webkit` (the first hour in WebKit); `tour` (the reference hour, evidence) |
 | outside the funnel | `health`: the health meter, the Atlas census's strict pass, and the exit page. It commits health.json, health.md and STATUS.md's head to main. It is a window, never a gate. |

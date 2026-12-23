@@ -982,7 +982,7 @@ Feature: Rows, lenses and the frame
   Scenario: The Atlas's honesty census: every mark a row carries kept by pressing it
     Spec: test/small/atlas-honesty.test.ts
     In: the Atlas's honesty census
-    Test: holds its count of breaches to only fall, and a run of some routes to nothing
+    Test: holds its count of breaches to only fall, and a run of some routes to no more than all may have
     Wanted: Over the golden walk and the cold-play routes, each Atlas mark on a row with its witness and whether
       pressing it keeps its promise (knowledge learnt, a way opened, a thing given, danger met) in its turn or the act
       it leads to; a mark unkept a breach by colour and place; held at zero. Acceptance: the census's first reading, its
