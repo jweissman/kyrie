@@ -25,6 +25,8 @@ Module care "Rest, mending and lessons" {
   // authored line given to whoever of the company qualifies binds a companion by it, never a slot of a ready-made
   // party: Rule … when memberOf(?m, party) and companion(?m) and awake(?m) and brings(?m, lore) says "{?m} …".
   Relation companion(member).
+  // Whether anyone goes with whoever the company is.
+  Query accompanied(c: group) means memberOf(?m, c) and companion(?m).
   Relation fieldUsable(ability).
   // One who falls lies senseless (fallen) until a rest, when they come round or die where they fell (slain).
   Relation fallen(member). Relation levelDrained(member). Relation needsCare(member). Relation canCast(member, ability). Relation treatable(member, ability).

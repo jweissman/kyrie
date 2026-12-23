@@ -34,6 +34,42 @@ Feature: Interlocutors who ask, test and teach
     In: World › The herb-wife asks, and the shrine tests
     Test: asks in turn, teaches for coin what then shows in the woods, and tests before telling
 
+  Scenario: says whose mother went alone, asks who goes with the company, and is kept (OR-10824)
+    Spec: test/small/dealer-asks.test.ts
+    In: the one who buys what the wild gives
+    Test: says whose mother went alone, asks who goes with the company, and is kept
+
+  Scenario: is overheard: whoever at the fire would come puts in a word, and is no stranger after (OR-10824)
+    Spec: test/small/dealer-asks.test.ts
+    In: the one who buys what the wild gives
+    Test: is overheard: whoever at the fire would come puts in a word, and is no stranger after
+
+  Scenario: asks after her when the company comes back up, and says where to look (OR-10824)
+    Spec: test/small/dealer-asks.test.ts
+    In: the one who buys what the wild gives
+    Test: asks after her when the company comes back up, and says where to look
+
+  Scenario: asks where the bell was, will not take it, and hears it hung (OR-10824)
+    Spec: test/small/dealer-asks.test.ts
+    In: the one who buys what the wild gives
+    Test: asks where the bell was, will not take it, and hears it hung
+
+  Scenario: the store lays in what the company says it wanted under the stones, by the next day (OR-10824)
+    Spec: test/small/dealer-asks.test.ts
+    In: what the store lays in
+    Test: is what the company says it wanted under the stones, by the next day
+
+  @OR-10823 @P2 @requirement
+  Scenario: The first people of a settlement drawn by another hand ask, interrupt and remember too
+    Wanted: The first people of a settlement drawn by another hand ask, interrupt and remember too: a life begun on a1
+      comes to Riverview or Fenkeep, whose innkeeper, salter and reeve greet by who one is and answer at length, and
+      put no question of their own, cut in on nobody and speak later of nothing the company told them. The means are
+      the old woods' town's (a put question, a line `said by` someone as another is answered, a fact kept and asked
+      after); what is wanted is their own troubles, written | speak-1228, 28 December (OR-149 played clause by clause:
+      its remainder)
+    Status: open (28 Dec)
+    When: M23, talk
+
   @BO-07 @P1 @requirement
   Scenario: Talking to someone teaches nothing
     Wanted: Talking to someone teaches nothing: 138 talk_to acts in the census, one taught anything; each a greeting,

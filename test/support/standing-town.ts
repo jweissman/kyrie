@@ -23,18 +23,22 @@ export class StandingTown {
       'Place oak_shop "Levan\'s store" is room within oak at 2, 1 indoors.',
       'Passage oak_shop_door "Levan\'s door" is door between oak_shop and oak_green.',
       'Place oak_taproom "Finnan\'s house" is room within oak at 1, 0 indoors.',
+      'Passage oak_inn_door "Finnan\'s door" is door between oak_taproom and oak_green.',
       'Place oak_ud "the stair under the fallen stones" is room within oak at 1, 7 underground.',
       'Passage oak_down "the steps down" is steps between oak_green and oak_ud.',
       'Person oak_priest "Samwise" at oak_shrine { Role "priestess of Lugh". Ancestry human. Calling cleric. Peaceable. Pronouns she. }',
-      'Person oak_merchant "Levan" at oak_shop { Role "keeper of the store". Ancestry human. Peaceable. Pronouns she. Sells rations for 2 coin from 8. Sells lamp_oil for 1 coin from 6. }',
+      'Person oak_merchant "Levan" at oak_shop { Role "keeper of the store". Ancestry human. Peaceable. Pronouns she. Sells rations for 2 coin from 8. Sells lamp_oil for 1 coin from 6. Sells rope for 1 coin from 4. }',
       'Person oak_innkeeper "Finnan" at oak_taproom { Role "herb-wife". Ancestry human. Peaceable. Pronouns she. }',
       'Initially Assert buysValuables(oak_merchant). Initially Set quantity(oak_merchant, gold) to 100.',
+      'Person oak_traveller "Thea" at oak_taproom { Role "soldier". Ancestry human. Calling warrior. Peaceable. Pronouns she. }',
+      // Asserted by the woods' own talk, where they are (woods.kyrt's `dealer`).
+      'Relation oak_wood_bound(group).',
       'Thing oak_altar "the painted wall of Lugh" at oak_shrine is shrine { }',
       'Initially Assert shrineOf(oak_altar, faith_order). Initially Set offering(oak_altar) to 4.',
       ...['priest', 'merchant'].map(p => `Topic oak_${p}_matter with oak_${p} "Ask {oak_${p}} what the matter is in Oakhythe" `
         + `when not toldMatter(oak_${p}, actor) once { Says "'Births and burials.'". On discuss { Assert toldMatter(oak_${p}, actor). } }`),
       edit(TownStanding.write({ t: 'oak', town: 'Oakhythe', called: 'the painted wall of Lugh', faith: 'faith_order',
-        pronoun: 'she', natures: { priest: keeper, merchant, innkeeper } }).join('\n')),
+        pronoun: 'she', traveller: true, natures: { priest: keeper, merchant, innkeeper } }).join('\n')),
       'Company party "You" of 1 at oak_shrine.', `Initially Set quantity(party, gold) to ${coin}.`, 'Goal false.',
     ].join('\n');
   }

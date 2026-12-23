@@ -50,8 +50,8 @@ describe('the natures of the first town\'s people', () => {
   it('speak in a voice of their own, droll or grim, each line within the speech rules', () => {
     const lines = (grades: Partial<typeof even>) => S.kyr(S.nature('provider', 'guardian', grades));
     const warm = (kyr: string) => /Rule oak_warm heard at oak_shrine .* says "([^"]*)"/.exec(kyr)?.[1];
-    expect(warm(lines({ wit: 5 }))).toMatch(/way with strangers/);
-    expect(warm(lines({ demeanor: 1 }))).toMatch(/does not like strangers/);
+    expect(warm(lines({ wit: 5 }))).toMatch(/You need not knock/);
+    expect(warm(lines({ demeanor: 1 }))).toMatch(/I do not like strangers/);
     expect(warm(lines({ wit: 5 }))).not.toBe(warm(lines({ demeanor: 1 })));
     const all = Object.values(TownStanding.said.voices).flatMap(v => Object.values(v))
       .concat(Object.values(TownStanding.said.asks).flatMap(v => [v.ask!, v.heard!]), TownStanding.said.unheard,

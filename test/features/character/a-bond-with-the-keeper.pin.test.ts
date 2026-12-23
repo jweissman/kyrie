@@ -63,9 +63,9 @@ describe('Character › A bond with the keeper', () => {
     const coin = s.purse!.coin, hers = gold('priest');
     await act('^Give Samwise 5 coin for the shrine');
     expect([s.purse!.coin, gold('priest')]).toEqual([coin - 5, hers + 5]);
-    // A provider esteems a gift: two, and warm, said in her droll voice by the one word she is said by.
+    // A provider esteems a gift: two, and warm, which she says herself, in her droll voice.
     expect(standing('priest')).toBe(3);
-    expect(told()).toMatch(/Samwise has an? \w+ way with strangers\. With you it is kinder now\./);
+    expect(told()).toMatch(/‘You need not knock, another time,’ says Samwise\./);
     expect(s.bonds).toEqual([expect.stringMatching(/^Samwise, \w+: warm$/)]);
     await act('^Tell Samwise how far you have come');
     expect(standing('priest')).toBe(3);
@@ -96,9 +96,10 @@ describe('Character › A bond with the keeper', () => {
     await say('company/0:Search here');
     expect(told()).toMatch(/The bottom step rings faintly under your foot\./);
     await act('^Collect a bronze hand-bell');
-    // Levan told what is below: an inventor esteems an honest account too.
+    // Levan asks what the company wanted most below, and an answer is an account too, which an inventor esteems.
     await to('green'); await to('shop');
-    await act('^Tell Levan of the stair under the fallen stones');
+    await act('^Talk to Levan|^Levan: ');
+    await act('^Say you wanted more light');
     expect(standing('merchant')).toBe(4);
     // The bell given back: it hangs in its frame, and she trusts the company.
     await to('green'); await to('shrine');
