@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { DeepPurposes } from '../../src/world/deep/deep-purposes';
 import { DeepLayouts, type DeepLayout, type DeepRoom } from '../../src/world/deep/deep-layout';
-import { DeepPacing } from '../../src/world/deep/deep-pacing';
+import { DeepPacing, type DeepDwellers } from '../../src/world/deep/deep-pacing';
+import { Challenge } from '../../src/world/challenge';
 
 // A deep site's first level, as the pacing places who lives in it (the sites commission, item 4; register SI-01): on
 // the way a company first comes in by (the spine) nothing lies in wait, and an elite stands only at a branch's end;
@@ -28,4 +29,27 @@ describe('a deep site\'s first level', () => {
       expect(near / keys.length).toBeGreaterThanOrEqual(0.8);
     });
   }
+});
+// The foot of each way down is an entrance, a second one's as well as the stair's (OR-10700): whoever holds it is of
+// its level's own danger, never of the deeper end of the run it lies along. The winze's foot of a reference town's mine
+// had held a bear and a hollow-stalker that sprang out beside it, met at the last rung by a company new to the level.
+// A party's danger is what its members come to (Parties: half a level's, for a company of one).
+const danger = (d: DeepDwellers) => [d, ...d.beside ? [d.beside] : []].reduce((n, x) => n + x.group.count
+  * Challenge.of([x.group.species!, ...x.group.variations ?? []].join('/'), x.level), 0);
+describe('the foot of a way down', () => {
+  it('is held by no one graver than its level is where it begins', () => {
+    const held = Object.values(DeepPurposes.all).flatMap(purpose => keys.slice(0, 12).flatMap(key => {
+      const layout = DeepLayouts.make(purpose, 's1_ud', key), plan = DeepPacing.plan(purpose, layout, key);
+      return layout.links.filter(l => l.between).flatMap(l => {
+        const { room, dwellers } = plan.find(c => c.room.id === l.b)!;
+        return room.level > plan.find(c => c.room.id === l.a)!.room.level && dwellers?.group.species
+          && !dwellers.elite && !dwellers.overwhelming ? [{ at: room.id, level: room.level, dwellers }] : [];
+      });
+    }));
+    expect(held.map(h => h.at)).toContain('s1_ud_haulage_winze_foot');
+    for (const h of held.filter(x => x.dwellers.beside)) {
+      expect([h.at, danger(h.dwellers) <= (1 + h.level) / 2]).toEqual([h.at, true]);
+    }
+    for (const h of held) { expect(h.dwellers.level).toBeLessThanOrEqual(1 + h.level); }
+  });
 });
