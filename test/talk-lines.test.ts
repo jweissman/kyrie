@@ -7,6 +7,8 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { TalkStage } from '../web/reader/stage/talk-stage';
 import type { TalkLine } from '../src/frame/talk-lines';
+import { EngineAside } from '../web/engine/engine-aside';
+import type { Question } from '../src/frame/talk-question';
 
 // What a conversation keeps of each thing said or done in it: the company's words, then what came of them. An act
 // whose telling says it again is said once (the Bushweald play read "Give healing herbs to Erevan" over "Aldith
@@ -21,7 +23,7 @@ describe('a conversation\'s lines', () => {
     const text = 'The sister was last seen on the Hollow road.';
     const f = { leaf: { exchange: { said: 'Ask about the sister', tone: 'act', lines: [], notes: [text], learned: [text],
       aims: [{ id: 'sister', text }] } } } as unknown as Frame;
-    expect(TalkLines.lines(f, choice('ask'), '').map(l => [l.kind, l.text])).toEqual([['you', 'Ask about the sister'],
+    expect(TalkLines.lines(f, choice('ask'), '').map(l => [l.kind, l.text])).toEqual([['you', 'You ask about the sister.'],
       ['aim', text]]);
   });
   // Asked again, what was said back word for word earlier in the conversation is told as said again, its words still
@@ -33,13 +35,25 @@ describe('a conversation\'s lines', () => {
     const first = TalkLines.lines(speech('Ask about the ford', answer), choice('ask'), '');
     const again = TalkLines.lines(speech('Ask about the ford again', answer), choice('ask_again'), '', first);
     const other = TalkLines.lines(speech('Ask about the eels', '‘Fat this year,’ says Osric.'), choice('eels'), '', first);
-    expect(again.map(l => [l.kind, l.text])).toEqual([['you', 'Ask about the ford again'],
+    expect(again.map(l => [l.kind, l.text])).toEqual([['you', 'You ask about the ford again.'],
       ['telling', TalkLines.again]]);
     expect(other.map(l => l.kind)).toEqual(['you', 'speech']);
   });
   it('keeps the company\'s words over an answer', () => {
     const lines = TalkLines.lines(frame('Ask about the child', '‘Three days,’ says Erevan.'), choice('ask'), '');
     expect(lines.map(l => l.kind)).toEqual(['you', 'telling']);
+  });
+  // The company's line is never a row's label (OR-149, OR-8010): an act done in the talk is told as done, the company's
+  // very words as said, and one question that stands for many as it was asked, not by the matter it came to.
+  it('tells what the company said or did, never a label', () => {
+    const you = (said: string) => TalkLines.lines(frame(said), choice('x'), '')[0]!.text;
+    expect(you('Help him, for a share of the load')).toBe('You help him, for a share of the load.');
+    expect(['Ask Wren what is wrong', 'We are. The Marchants’ masquers, and we are late', 'Twelve crowns',
+      'Stay. You’d never forgive the house'].map(l => Words.spoken(l))).toEqual(['You ask Wren what is wrong.',
+      '‘We are. The Marchants’ masquers, and we are late.’', '‘Twelve crowns.’', '‘Stay. You’d never forgive the house.’']);
+    const news = { command: 'ask(leif,hum)', label: 'Ask for news', alone: 'Ask Leif for news', folds: ['ask(leif,hum)'] };
+    const said = EngineAside.said(undefined, news.command, { talk: { rows: [news] } } as unknown as Question);
+    expect(said).toEqual({ said: 'Ask Leif for news', move: false, named: false });
   });
   it('says an act once, by its telling, which names who did it', () => {
     const lines = TalkLines.lines(frame('Give healing herbs to Erevan', 'Aldith gives healing herbs to Erevan.',

@@ -6,6 +6,7 @@ import { QuestionAsked } from '../../src/frame/question-asked';
 import { SceneBudget } from '../../src/presentation/scene-budget';
 import { ChoiceList } from '../../src/presentation/choice-list';
 import type { Screen } from '../../src/presentation/screen-types';
+import type { Question } from '../../src/frame/talk-question';
 
 // What the host answers to a command of the session's own, no act of the world (an aim followed, the focus), and the
 // question asked of each frame it tells, from the session's focus (OR-1451, engine-focus.md §4). The frame last told is
@@ -52,8 +53,13 @@ export class EngineAside {
   }
   forget() { this.shown = undefined; }
   // What was done, as the engine words it: a way by the label the screen it last sent gave it, anything else by what
-  // the action was (see PlayTranscript.entry).
-  static said(screen: Screen | undefined, command: string): { said: string; move: boolean; named: boolean } {
+  // the action was (see PlayTranscript.entry). But one question standing for many (NewsFold) is told as the row asked
+  // it, "You ask Leif for news.", never by the matter it came to next (OR-8010).
+  static said(screen: Screen | undefined, command: string, question?: Question):
+    { said: string; move: boolean; named: boolean } {
+    const fold = [...question?.talk?.rows ?? [], ...question?.place?.rows ?? []]
+      .find(r => r.folds && r.command === command);
+    if (fold) { return { said: fold.alone ?? fold.label, move: false, named: false }; }
     const way = ChoiceList.command(ChoiceList.ways(screen?.exits ?? []).choices, command);
     return way ? { said: way.label, move: true, named: false } : { said: '', move: false, named: true };
   }
