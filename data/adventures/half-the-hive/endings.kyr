@@ -26,7 +26,7 @@ Module hume "Half the Hive" {
   Rule fate_agnes_stays within hume_wold when accounting() and not goes(agnes) and not spread(fate_agnes) says "Agnes Mellor stayed. She sits in the Capped Gallery every night in the dark with Tobit, on her stool, talking about the goat." { Assert spread(fate_agnes). }
   Entity fate_agnes: fact "Agnes".
   Rule fate_moth_dead within hume_wold when accounting() and mothDead(deathshead) and not spread(fate_moth) says "Nothing comes into the Capped Gallery in the small hours now." { Assert spread(fate_moth). }
-  Rule fate_moth_alive within hume_wold when accounting() and not mothDead(deathshead) and not spread(fate_moth) says "Something still comes into the Capped Gallery in the small hours, soft and dry, smelling of the Mother, and drinks from the seals of the dead; and the children of the Brow have a name for it, and a rhyme, and will not go up the honey stair after dark." { Assert spread(fate_moth). }
+  Rule fate_moth_alive within hume_wold when accounting() and not mothDead(deathshead) and not spread(fate_moth) says "Something still comes into the Capped Gallery in the small hours and drinks from the seals of the dead, and the children of the Brow will not go up the honey stair after dark." { Assert spread(fate_moth). }
   Entity fate_moth: fact "the Gallery".
   // Nell, and the squire.
   Rule fate_nell_named within hume_wold when accounting() and nellNamed(nell) and not spread(fate_nell) says "Nell Quarrie goes up the stair in the afternoons now, in daylight, scented by Elspet Garnock's own hand, and sits with Aldo, fourth row on the left, with the light coming down the arch; and has shut her shop, because she finds she has no more use for the oil." { Assert spread(fate_nell). }
