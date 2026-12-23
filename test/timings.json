@@ -1417,6 +1417,7 @@
     "test/small/conditions-told.test.ts": 202,
     "test/small/consequence-census.test.ts": 1001,
     "test/small/consequence-policy.test.ts": 373,
+    "test/small/content-valid.test.ts": 1200,
     "test/small/contradictions.test.ts": 990,
     "test/small/contrast-measure.test.ts": 9,
     "test/small/conversation-consequence.test.ts": 1566,
