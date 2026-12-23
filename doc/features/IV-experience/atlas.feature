@@ -333,12 +333,23 @@ Feature: The Atlas: marks and their witnesses
       reach
     When: M22-beta, Game
 
+  Scenario: is on the way not taken alone, and an act led for itself bears nothing where it stands as it stood
+    Spec: test/small/atlas-exploration.test.ts
+    In: exploration
+    Test: is on the way not taken alone, and an act led for itself bears nothing where it stands as it stood
+
   @OR-10742 @P2 @requirement
   Scenario: Exploration means a way toward somewhere not yet been
+    Spec: test/small/atlas-exploration.test.ts
+    In: exploration
+    Test: is a way toward somewhere not yet been, or on from one been to the unseen, whatever it is led for
     Wanted: A row bears it only where following it brings the company somewhere it has not been, or nearer to it. What
       is led for a look, a sign, a hold on another aim or the way back out is led as before and bears nothing. Closes
       OR-8305 with it | the owner, 28 December (asks/2026-12-28-atlas-ontology.md), DR-369
-    Status: open (28 Dec)
+    Status: closed (28 Dec, atlas-1228): Aspects.of draws it only for an act that goes somewhere not yet been, or on
+      from one been to the unseen (leads). Why a row is led still orders it (Promoted.weighs, Aspects.weighs): over
+      194 turns of golden, cold-5 and cold-8 every page, lens, offer and map listed the same rows in the same order
+      before and after. Closes OR-8305
     When: M22-beta, Game
 
   @OR-10743 @P2 @direction

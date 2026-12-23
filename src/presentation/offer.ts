@@ -29,6 +29,8 @@ export interface Offered {
   continues?: true; minutes?: number; bearing?: Bearing;
   // A site's way out as the compass adds it (Compass.offered), last of all (Leaving), never known by "Out to".
   leaves?: true;
+  // Led for a reason that promises nothing (Promoted.weighs).
+  weighs?: true;
   // Every reason it is worth doing, best first (Promoted.whys): what each aspect stands on (see Grounds).
   whys?: Why[];
   // Within an opener, the act each of its reasons is for (Promotion.inside), as the four's are: what it is drawn as is
@@ -284,7 +286,8 @@ export class Offers {
   private static promoted(a: Promoted, c: Candidate | undefined): Offered {
     return { choice: a.choice, ...a.command ? { command: a.command } : {}, ...a.for ? { for: a.for } : {},
       label: a.label,
-      type: c ? this.types[c.kind] : a.choice.startsWith('follow:') ? 'act' : 'other', aspects: a.aspects,
+      type: c ? this.types[c.kind] : a.choice.startsWith('follow:') ? 'act' : 'other',
+      aspects: a.aspects, ...a.weighs ? { weighs: true as const } : {},
       ...a.whys ? { whys: a.whys } : {}, marks: a.marks, ...a.continues ? { continues: true } : {},
       ...c?.minutes ? { minutes: c.minutes } : {},
       ...c?.does && c.command === a.command
@@ -293,11 +296,12 @@ export class Offers {
   // A choice offered for no reason the place leads with: what it is to the company is its reasons' aspects, the aim's
   // gold aside (gold is only the followed aim's next step, which is among the acts).
   private static candidate(c: Candidate): Offered {
-    const inside = Promotion.inside(c, c.whys);
+    const inside = Promotion.inside(c, c.whys), drawn = { ...c, chore: false };
     return { choice: c.choice, ...c.command ? { command: c.command } : {}, label: c.label, type: this.types[c.kind],
       ...c.does ? { does: c.does } : {}, ...c.binds ? { binds: c.binds } : {}, ...c.to ? { to: c.to } : {},
       ...inside.length ? { inside } : {},
-      aspects: Aspects.of(c.whys, c.marks, c.visited === true, !!c.teaches).filter(a => a !== 'undertaking'),
+      aspects: Aspects.of(drawn).filter(a => a !== 'undertaking'),
+      ...Aspects.weighs(drawn) ? { weighs: true as const } : {},
       whys: c.whys, marks: c.marks,
       ...c.minutes ? { minutes: c.minutes } : {} };
   }
