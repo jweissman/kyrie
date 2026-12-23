@@ -226,7 +226,8 @@ export class GlanceLines {
   // pale." the spirits' "A pale, half-seen figure of mist": a part of one word (but its article) goes on to the next,
   // unless that word is the kind itself ("A goshawk, grey above": kind, its last word).
   static clause(sentence: string, kind?: string): string {
-    const parts = sentence.split(/(?<=[,;:])/);
+    // Nor is one within brackets a clause's end: "worked stuff (clay." had stood of the wood golem (OR-10882).
+    const parts = sentence.split(/(?<=[,;:])(?![^(]*\))/);
     let said = parts[0]!;
     for (let i = 1; i < parts.length && said.endsWith(',') && this.lone(parts[i - 1]!, kind); i++) { said += parts[i]; }
     return said.replace(/[,;:]$/, '');

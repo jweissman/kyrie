@@ -76,6 +76,9 @@ describe('Conflict › A fight blows cannot win has a turn in it', () => {
       .toBe('Your blows barely bite them, and they keep most of their strength.');
     expect(FightTurn.grind([...rounds, swing(0, true), bite(0), swing(1, false), swing(1, true), bite(1),
       swing(2, true), bite(2)], [w, ...foes])).toBeUndefined();
+    // None landed yet: it says that, never that they barely bite (cold run careful-reader-v3-8, #73-#81: OR-10880).
+    expect(FightTurn.grind([...rounds, swing(0, false), swing(1, false), swing(1, false), swing(2, false)], [w, ...foes]))
+      .toBe('You have yet to land a blow on them.');
     // Misses against the odds are ill luck, not the foe: not counted.
     expect(FightTurn.grind([...rounds, swing(0, false, 6), swing(1, false, 6), swing(1, false, 6), swing(2, false, 6),
       swing(2, true, 6), bite(2)], [w, ...foes])).toBeUndefined();

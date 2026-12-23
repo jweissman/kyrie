@@ -210,10 +210,14 @@ export class FieldUse {
       lease.commit([c], { advancement: true, bestowed: name === 'bestow' ? 1 : 0 });
       // A skill taken up is said by the command's own result ("Tamsin takes up Climbing."), not again as a gain.
       if (name === 'school' || name === 'tutor') { return []; }
+      // A perk, a feat or a gift is known by its trait, so that its line says what it changed (OR-10881).
+      const trait = name === 'feat' || name === 'perk' || name === 'bestow'
+        ? Traits.of(choice) ? choice : DeclaredChoices.bare(choice) : undefined;
       const what = name === 'improve' ? `${choice.charAt(0).toUpperCase()}${choice.slice(1)} is now ${c.base[choice as Attribute]}`
-        : name === 'feat' || name === 'perk' || name === 'bestow' ? `${(Traits.of(choice) ?? Traits.of(choice.replace(/^\w*?__/, '')))?.name ?? choice} taken up`
+        : trait ? `${Traits.of(trait)?.name ?? choice} taken up`
           : `${Content.abilities.find(a => a.id === choice)?.name ?? choice} learned`;
-      return [{ type: 'gain', turn: 0, actor: member, target: member, detail: what }];
+      return [{ type: 'gain', turn: 0, actor: member, target: member, detail: what,
+        ...trait ? { trait } : {} }];
     } finally { lease.release(); }
   }
   // A work that reads its reader back raises a quality outside the level's development (Resolve endow).

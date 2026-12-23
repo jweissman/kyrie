@@ -7,6 +7,9 @@ import type { CampaignView } from '../campaign-view';
 import { OutOf } from './out-of';
 import { ActIndex } from './act-index';
 import { Patience } from './patience';
+import { PerkText } from './perk-text';
+import { Traits } from '../ports/traits';
+import { DeclaredChoices } from '../campaign/declared-choices';
 
 // The last words on a choice, once it is grounded: a way not named twice, nor for where the company stands; what a
 // thing costs; and how a check looks to the one who would make it.
@@ -55,6 +58,9 @@ export class ChoiceWording {
     // A spell prepared where the one it replaces was already cast says before it is chosen that it waits for a rest
     // (cold play 5, CL-38: "ready after the next rest" had been said only after the hour was spent).
     if (resolve?.name === 'prepare' && this.spent(campaign, resolve)) { name += ' · ready after the next rest'; }
+    // A perk says what it changes, by the row that takes it: it is for good (OR-10881).
+    const perk = resolve?.name === 'perk' && Traits.of(DeclaredChoices.bare(resolve.args[1]!));
+    if (perk) { name += ` · ${PerkText.changes(perk)}`; }
     // What is someone else's says so before it is taken (cold play 5, CL-39's 33: the Hall's silver music box had been
     // "Collect a silver music box for Ilse", nothing said of whose it was until the steward showed the company out).
     const theirs = resolve?.name === 'acquire' && Knowing.theirs(world, resolve.args[0]!, campaign.playerActor ?? 'party');
