@@ -4,7 +4,7 @@ import { useRef, type ReactNode } from 'react';
 import type { Glance, Lens, LensAct, Promoted } from '../../../src/presentation/glance-types';
 import type { Choice } from '../../../src/presentation/choice-list';
 import { ChoiceIds } from '../../../src/presentation/choice-ids';
-import { Wares } from '../../../src/frame/wares';
+import { Attending } from '../../../src/presentation/attending';
 import type { SceneSubject } from '../../../src/presentation/scene';
 import type { ReaderApp } from '../reader-app';
 import { Typography } from '../../../src/presentation/typography';
@@ -455,7 +455,7 @@ export class GlanceStage {
   }
   private static sells(choices: Choice[]): boolean {
     // By what is done (buy_item, buy_goods), not by the words (the headless investigation: meaning from typed data).
-    return choices.some(c => Wares.buying(c) || GlanceStage.sells(c.children ?? []));
+    return choices.some(c => Attending.ware(c) || GlanceStage.sells(c.children ?? []));
   }
   // The aim followed, on every page, with the way to it where the way is known (the owner, 3 November: a clearer
   // quest followed); with none followed, the aim this place is about, when it wants saying.

@@ -51,8 +51,9 @@ class Walk {
   }
 }
 // bench-1's first town holds the boundary stones' quarrel since OR-10361's keyed draw, and the life begins sent to
-// look at them: the priest is led for the stones first, and for the bones in the churchyard once that is asked.
-const asked = ['^Ask .+ about the stones$', ': the bones in the churchyard$'];
+// look at them: the priest is led for the stones first (a stranger, talked to: "Talk to … — ask about the stones"), and
+// for the bones in the churchyard once that is asked.
+const asked = [' about the stones$', ': the bones in the churchyard$'];
 describe('the first town\'s frame', () => {
   it('under the churchyard, the sexton\'s selling and the bone-pickers, laid by putting back what was taken',
     async () => {

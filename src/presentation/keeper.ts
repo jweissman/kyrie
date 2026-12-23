@@ -46,7 +46,7 @@ export class Keeper {
   private static ware(scene: Scene, keeper: string, r: Pick<Reading, 'needs'>):
     string | undefined {
     const wares = Attending.all(scene.subjects.find(s => s.id === keeper)?.choices ?? [])
-      .filter(c => (c.does === 'buy_item' || c.does === 'buy_goods') && !c.disabled);
+      .filter(c => Attending.ware(c) && !c.disabled);
     const wanted = wares.find(c => {
       const kind = c.targets?.[1] ?? '';
       return !!r.needs.unlit?.has(kind) || (kind === 'rations' && r.needs.rations < 2);
