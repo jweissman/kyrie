@@ -3,7 +3,9 @@ import type { CampaignView } from '../campaign-view';
 import { Delta } from 'kyr-lang';
 import type { Candidate, Situation } from './promotion';
 import type { Why } from './glance-types';
+import type { Screen } from './screen-types';
 import { CompanyRecall } from './company-recall';
+import { CompanySenses } from './company-senses';
 
 // A row led again and again, unchosen, gives its place (the owner, 1 December, morning: boredom first; OR-5440).
 // LedAgain holds what was done here with nothing happened since; this holds what was never done: a row in the four
@@ -88,6 +90,11 @@ export class LedUnchosen {
   }
   // What may be led: all but what was passed over.
   static led4(cands: Candidate[]): Candidate[] { return cands.filter(c => !c.passed); }
+  // Nor a way on to an adventure only heard of, before the place's own ways are taken (CompanySenses.heardWays).
+  static leadable(campaign: CampaignView, screen: Pick<Screen, 'exits'>, cands: Candidate[]): Candidate[] {
+    const led = this.led4(cands), heard = CompanySenses.heardWays(led, campaign, screen);
+    return led.filter(c => !heard.has(c.choice));
+  }
   private static order(cands: Candidate[], choice: string): number {
     return cands.find(c => c.choice === choice)!.order;
   }

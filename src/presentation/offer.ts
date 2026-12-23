@@ -11,6 +11,7 @@ import { Aspects } from './aspects';
 import { PileLead } from './pile-lead';
 import { HeldActs } from './held-acts';
 import { DoableJourneys } from './doable-journeys';
+import { CompanySenses } from './company-senses';
 import type { Aspect, Mark, Promoted, Why } from './glance-types';
 
 // The kinds of act a player is offered, few enough to read at a glance (the owner, 14 November: a taxonomy of ten or
@@ -119,7 +120,8 @@ export class Offers {
       .every(c => this.types[c.kind] === 'wait'), bare = !led.length && !live.some(c => c.whys.length);
     // A way into another hex is the map's (the owner, 25 November): never a filler of the four, which would open the
     // map beside the map's own row ("Open the map" and "Open the world map" on one landing); only what leads there.
-    const crossing = this.crossing(live, screen);
+    // Nor, before the place's own ways are taken, a way on to an adventure only heard of (CompanySenses.heardWays).
+    const hearsay = CompanySenses.heardWays(live, campaign, screen), apart = this.crossing(live, screen).union(hearsay);
     // Nor a way the aim to take up leads by, beside it (OR-6901: HeldActs.with); but a way on to where the company was
     // told to go is that lead's own row (ToldPlaces, OR-10202: Myriil named Arannis's house, and the market's four had
     // held its way back for an aim to take up that never named it).
@@ -149,7 +151,7 @@ export class Offers {
         // leading way is the glance's own (Glance.ways: the way on, or back in, PL-26).
         const reasonless = !c.whys.length && !waitsOnly && !(bare && type === 'wait') && !ways.includes(c.choice);
         if (shown.has(c.choice) || (distinct && types.has(type)) || upkeep || again || idle || reasonless
-          || crossing.has(c.choice) || c.passed || c.spent || (beside.has(c.choice) && !c.whys.includes('leads'))
+          || apart.has(c.choice) || c.passed || c.spent || (beside.has(c.choice) && !c.whys.includes('leads'))
           || (!!taking && HeldActs.leadsBy(c, taking.pull, taking.places) && !c.whys.includes('leads'))
           || held.has(c.command ?? '')) { continue; }
         // The ways of one choice side by side, or none of them (OR-242; see Alternatives).
@@ -168,7 +170,7 @@ export class Offers {
       : PerkAsked.lead(screen, live, [...led, ...fill], c => this.candidate(c))).slice(0, this.four);
     const kept = new Set(primary.map(o => o.choice));
     const rest = [...this.once(live.filter(c => !kept.has(c.choice)), primary)
-      .sort((a, b) => this.rank(a) - this.rank(b) || a.order - b.order).map(c => this.candidate(c)),
+      .sort((a, b) => this.later(a, b, hearsay)).map(c => this.candidate(c)),
     ...this.besides4(aside, kept, byChoice)];
     // A site, or under the ground (a town's undertown is one too).
     const site = !!screen && (screen.path.some(p => p.kind === 'site') || !!screen.place.underground);
@@ -255,6 +257,11 @@ export class Offers {
   // (TP-06: 60 rows at the a1 camp, the terminal line's "junk drawer").
   static readonly ranks: readonly ActType[] = ['talk', 'go', 'journey', 'search', 'act', 'study', 'fight', 'light',
     'care', 'wait', 'other'];
+  // By what each is, a way only heard of after the place's own (CompanySenses.heardWays), then the scene's order.
+  private static later(a: Candidate, b: Candidate, hearsay: ReadonlySet<string>): number {
+    return this.rank(a) - this.rank(b) || Number(hearsay.has(a.choice)) - Number(hearsay.has(b.choice))
+      || a.order - b.order;
+  }
   private static rank(c: Candidate): number { return this.ranks.indexOf(this.types[c.kind]); }
   private static readonly gear = new Set(['put_item', 'put_in', 'transfer_item', 'take_from', 'equip_item',
     'unequip_item', 'douse_light', 'prepare_spell']);

@@ -4,7 +4,8 @@ import { ModuleWriter, ObservationText, type Entity, type Objective,
 import type { Ways } from '../process';
 import { RegionIds } from '../region-ids';
 import { AimWords } from './aim-words';
-import type { CardTable } from './screen-types';
+import type { Candidate } from './promotion';
+import type { CardTable, Screen } from './screen-types';
 
 // What the company perceives of itself and of what is about it, for the narrator and the glance's perception (OR-741,
 // the knowledge door's slice of narration and perception): a part of the one door (see Knowing), read of the world
@@ -53,10 +54,22 @@ export class CompanySenses {
   }
   // An adventure's way in within the first town's own hex (OR-8125) known by hearsay alone: what a townsperson heard
   // (AdventureHearsay), and neither the town's lead nor the way found (its own fact: RegionGates). It stands on the map
-  // and among the ways, there to be gone to, but the page never leads there: told of Calamy at the store, a warrior
-  // following the page had turned off the old ride before ever seeing the barrow under it.
+  // and among the ways, there to be gone to, after the place's own (heardWays), and no aim is led there: told of
+  // Calamy at the store, a warrior following the page had turned off the old ride before ever seeing the barrow.
   static heardOnly(campaign: CampaignView, place: string): boolean {
     return RegionIds.wayIn(place) && !this.known(campaign, RegionIds.led(place));
+  }
+  // Of the ways to be taken here, those known so, while a way of the place's own is still to be taken (one within the
+  // hex): offered, after it, and neither led with nor a filler of the four. At the charcoal-burners' the way to the
+  // Organ Stair, heard of at the inn, had led for being untaken over the way up the barrow's mound, and whoever took
+  // the first way not yet taken came to the first dungeon thirty moves later (OR-10726). With the place's own ways
+  // taken, it leads as any other way not yet taken does.
+  static heardWays(cands: readonly Candidate[], campaign?: CampaignView, screen?: Pick<Screen, 'exits'>): Set<string> {
+    if (!campaign || !screen) { return new Set(); }
+    const to = new Map(screen.exits.filter(e => !e.crosses).map(e => [e.id, e.destination.id]));
+    const untaken = cands.filter(c => c.kind === 'way' && !c.visited && !c.barred && to.has(c.exit ?? ''));
+    const heard = untaken.filter(c => this.heardOnly(campaign, to.get(c.exit!)!));
+    return new Set(heard.length < untaken.length ? heard.map(c => c.choice) : []);
   }
   private static known(campaign: CampaignView, fact: string): boolean {
     const w = campaign.world;

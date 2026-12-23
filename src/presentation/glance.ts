@@ -17,7 +17,7 @@ import type { Act, Screen } from './screen-types';
 import { Engaged } from './engaged'; import { AimCare } from './aim-care'; import { Stakes } from './stakes';
 import { Undertakings } from './undertakings'; import { TalkWeight } from './talk-weight';
 import { AimRoute } from './aim-route'; import { CompanySenses } from './company-senses'; import { AimLeading } from './aim-lead'; import { AimMeans } from './aim-means'; import { AimContinuity } from './aim-continuity';
-import { Home } from './home'; import { Stranded } from './stranded';
+import { Home } from './home'; import { Stranded } from './stranded'; 
 import { AimAside } from './aim-aside'; import { LedAgain } from './led-again'; import { LedUnchosen } from './led-unchosen'; import { Spent } from './spent';
 import { Perception } from './perception'; import { Companions } from './companions';
 import { Alternatives } from './alternatives'; import { CompanyRecall } from './company-recall';
@@ -72,8 +72,9 @@ export class Glance {
       { campaign, screen, arrival });
     // What is held is no step of the aim's either: never gilded back in (OR-417). What is passed over (LedUnchosen) is
     // not led, but is still the aim's way where it is one. Nor a row beyond the hex, the map carried or not: the map's,
-    // led only as the aim's step, in gold to the map (DoableJourneys.beyond, OR-9840).
-    const near = DoableJourneys.within(screen, led), leadable = LedUnchosen.led4(near);
+    // led only as the aim's step, in gold to the map (DoableJourneys.beyond, OR-9840). Nor a way on to an adventure
+    // only heard of, before the place's own (CompanySenses.heardWays).
+    const near = DoableJourneys.within(screen, led), leadable = LedUnchosen.leadable(campaign, screen, near);
     const { acts: picked, continuance } = AimContinuity.of(campaign, screen, { acts: Promotion.pick(leadable, s),
       cands: led.filter(c => !c.held), s,
       ...aside ? { aside: aside.said } : {}, ...out ? { out } : {} });
