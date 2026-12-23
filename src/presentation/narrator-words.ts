@@ -1,4 +1,6 @@
 import { Sentences } from './sentences';
+import { SpeechTurns } from './speech-turns';
+import { Typography } from './typography';
 import type { Tally } from './action-feedback';
 
 // The narrator's small reckonings of words, kept apart from its telling (narrator.ts, for the lint's limits): a line as
@@ -19,8 +21,18 @@ export class NarratorWords {
   // now" said it again word for word), or an aim says it again, in its first words.
   static heard(learned: string, said: Set<string>, aims: string[]): boolean {
     const fact = NarratorWords.flat(learned), gist = NarratorWords.gist(learned).replace(/\.$/, '');
-    return [...said].some(l => NarratorWords.flat(l).includes(fact)) || aims.some(a => a.startsWith(gist));
+    const bare = NarratorWords.bare(learned);
+    return [...said].some(l => NarratorWords.flat(l).includes(fact) || NarratorWords.quoted(l).includes(bare))
+      || aims.some(a => a.startsWith(gist));
   }
+  // What of a line is said, without who says it, which may stand between two sentences of it ("‘They say…,’ says
+  // Samwise. ‘That is…’"); and words without their stops, by which the two are known for the same.
+  private static quoted(line: string): string {
+    const text = Typography.curl(line);
+    return NarratorWords.bare(SpeechTurns.spans(text).filter(s => s.quoted).map(s => text.slice(s.from + 1, s.to))
+      .join(' '));
+  }
+  private static bare(text: string): string { return NarratorWords.flat(text).replace(/[.,;:!?…]/g, ''); }
   static flat(text: string): string { return NarratorWords.plain(text).toLowerCase().replace(/\s+/g, ' ').replace(/[.!?'"]+$/, ''); }
   // What was learned, as much of it as can be acted on: its first sentence ("The way to the round tower on the
   // Sharpmunt: north from the ford, then..."), or its first part when the sentence runs long, never cut mid-thought.

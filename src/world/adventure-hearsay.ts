@@ -76,7 +76,12 @@ export class AdventureHearsay {
       ...day > 1 ? ScenarioWord.word('fresh', { topic, day: `${day}` }) : [],
       // The first of each one's day they tell unasked to a company they know.
       ...i % (this.tellers.length * this.each) < this.tellers.length
-        ? ScenarioWord.word('volunteered', { ...of, said: q(`'${said}'`) }) : []];
+        ? ScenarioWord.word('volunteered', { ...of, said: q(this.by(said, t.who)) }) : []];
+  }
+  // As one of them says it unasked, and who does (OR-10822): as the company took its leave it was "‘They say…’", said
+  // by no one.
+  static by(said: string, who: string): string {
+    return `'${said.replace('. That is ', `,' says {${who}}. 'That is `)}'`;
   }
   // A thing of the country's or of a head's it names, as what kind of thing it is.
   private static named(id: string): string[] {

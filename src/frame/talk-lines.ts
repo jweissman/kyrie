@@ -60,7 +60,7 @@ export class TalkLines {
     const exchange = frame.leaf.exchange, words = exchange?.said ?? said.split(' › ').at(-1)!;
     const first = exchange?.lines.find(l => !l.before);
     const restated = first?.passageOfTime || Words.restates(Words.echo(words), first?.text);
-    const you: TalkLine[] = /#talk$/.test(choice.id) || restated ? [] : [{ kind: 'you', text: words }];
+    const you: TalkLine[] = /#talk$/.test(choice.id) || restated ? [] : [{ kind: 'you', text: Words.echo(words) }];
     // What it took up is said from the aims themselves, each by its id (see Exchange.aims); the narration's notes of
     // them are the terminal's.
     // Nor a thing learned in the very words of an aim it took up (the second blind playtest, BL-09: one sentence

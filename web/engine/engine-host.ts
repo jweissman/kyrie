@@ -193,7 +193,8 @@ export class EngineHost {
     this.crossed = !fresh; this.resumed = !fresh; this.apart = fresh && !!apart;
     return this.settled();
   }
-  private async perform(command: string, context: Context = EngineAside.said(this.screen, command)): Promise<Frame> {
+  private async perform(command: string,
+    context: Context = EngineAside.said(this.screen, command, this.session?.told?.question)): Promise<Frame> {
     const session = this.session; if (!session) { throw new Error('No game is under way'); }
     // An aim chosen to follow is the session's command like any other, no event of the world, but told in a line: the
     // first act of play had told nothing, the rows only reshuffling and one turning gold (M22's second review, OR-41).
