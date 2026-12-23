@@ -470,10 +470,6 @@ Feature: Fights that cost
       share a ratchet
     When: M22-beta, Game
 
-  Scenario: keeps the drinker and the beetles' leader on their feet past the first round (OR-6801)
-    Wanted: keeps the drinker and the beetles' leader on their feet past the first round (OR-6801)
-    Toward: test/features/conflict/fights-cost.pin.test.ts (Conflict › Fights that cost: it.failing)
-
   @OR-7114 @P2 @direction
   Scenario: A swarm of beasts' fight on a1 read as the dice or a defect
     Wanted: To settle whether a1's long swarm fights are the dice or a defect. The world gate's delver (a lone

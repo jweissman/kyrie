@@ -57,6 +57,8 @@ describe("a band's morale", () => {
   it('tests a wary band of beasts at its first fallen, and again at half', () => {
     const half = fight(['wolf', 'wolf', 'wolf', 'wolf'], { morale: true, skittish: true }, 'w');
     expect(saves(half).map(e => e.actor).sort()).toEqual(['f2', 'f3']);
+    // Its heart is easier lost than a thinking band's: a save against 15, not 10.
+    expect(saves(half).every(e => e.difficulty === 15)).toBe(true);
     // A pack that is not wary (set on to guard, territorial) holds: Bowle's mastiffs.
     expect(saves(fight(['wolf', 'wolf', 'wolf', 'wolf'], { morale: true }, 'w'))).toEqual([]);
     for (let i = 0; i < 12; i++) {
