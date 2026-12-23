@@ -34,7 +34,7 @@ export class ReckonedContract {
     const shown: (readonly [string, string, { danger: string; text: string; cause?: string }])[] = [
       ...screen.people.flatMap(p => p.reckoning ? [[`row:${p.id}`, p.name, p.reckoning] as const] : []),
       ...[...ToldContract.acts(screen).values()].flatMap(a => a.reckoned && a.command
-        ? [[`act:${screen.place.id}:${a.command}`, a.label, a.reckoned] as const] : [])];
+        ? [[ReckonedContract.act(screen.place.id, a.command), a.label, a.reckoned] as const] : [])];
     for (const [key, label, r] of shown) {
       const was = this.said.get(key);
       if (was && was.danger !== r.danger && !r.cause) {
@@ -44,6 +44,12 @@ export class ReckonedContract {
       this.said.set(key, { danger: r.danger, label });
     }
     return out;
+  }
+  // The foes an act is reckoned against: what is heard in a room is the same band by whichever way it is gone to or
+  // drawn out (the gallery's, its change told at the hall of the bones, had been called untold at the stair's foot).
+  private static act(place: string, command: string): string {
+    const heard = /^(go|draw_out)\((?:.*,)?([^,()]+)\)$/.exec(command);
+    return heard ? `act:${heard[1]}:${heard[2]}` : `act:${place}:${command}`;
   }
   // The banner's "nothing more … is open" against the ways the page offers: none open into a room unvisited.
   static open(c: Campaign, screen: Screen): ToldBreach[] {
