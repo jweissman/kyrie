@@ -35,7 +35,7 @@ export class ReferenceOrigins {
     const s = ReferenceSettlement.of(region);
     if (!s) { return undefined; }
     switch (binder) {
-      case 'map': case 'lost': return this.delve(region, s, by, binder === 'lost');
+      case 'map': case 'lost': case 'wager': return this.delve(region, s, by, binder);
       case 'order': return this.order(region, s, by);
       case 'debt': return this.debt(region, s, by);
       case 'wanderer': return this.wanderer(region, s, by);
@@ -75,21 +75,24 @@ export class ReferenceOrigins {
     if (wild !== 'the old woods') { return `${wild} above ${s.name}`; }
     return `${/woods/.test(RegionUndertown.called(region, s)) ? 'the' : 'the old'} woods above ${s.name}`;
   }
-  private static delve(region: Region, s: Settlement, by: Arrive, lost: boolean): OriginBound {
+  private static delve(region: Region, s: Settlement, by: Arrive, why: 'map' | 'lost' | 'wager'): OriginBound {
     const { start, approach } = by.arriving(region, s);
     // The map marks the stones over the stair; her letter, the other door she went in by, the deep's vent's head in
     // the woods (OR-7353: the two had walked the same way to the same stair). Where the deep has no vent, the stones.
-    const work = lost ? RegionUndertown.called(region, s) : 'the fallen stones';
+    // The wager's bell hangs at the foot of that stair, the door to it known to all the town.
+    const lost = why === 'lost', work = why === 'map' ? 'the fallen stones' : RegionUndertown.called(region, s);
     const vent = lost ? RegionUndertown.vent(region, s) : undefined;
-    return { values: { ...by.approach(region, s), work, where: this.where(region, s), then: this.then(region, lost) },
-      start, imports: { approach, ...this.down(s, vent ? 'top' : 'stones', false, vent), story: [`region.${s.id}_ud_story`, 'fact'],
-        ...lost ? { keeper: [`region.${s.id}_innkeeper`, 'group'] as [string, string] } : {} } };
+    return { values: { ...by.approach(region, s), work, where: this.where(region, s), then: this.then(region, why) },
+      start, imports: { approach, ...why === 'wager' ? this.down(s, 'stair', true)
+        : this.down(s, vent ? 'top' : 'stones', false, vent), story: [`region.${s.id}_ud_story`, 'fact'],
+        ...why !== 'map' ? { keeper: [`region.${s.id}_innkeeper`, 'group'] as [string, string] } : {} } };
   }
   // What a reason's find opens in the reference country (OR-1505: a find decomposed into understanding, not an end):
   // the dead man's box holds his note of what lies with the old king, the sister's pin her mark and what she went
-  // down for; either way the story of the crown is known, and the aim to bring it up (the deep's own) is held.
-  private static then(region: Region, lost: boolean): string {
-    return KyrTemplates.written(this.template, lost ? 'pin' : 'cache', this.told(region));
+  // down for, and whoever pays the wager says what lies further down; in each the story of the crown is known, and the
+  // aim to bring it up (the deep's own) is held.
+  private static then(region: Region, why: 'map' | 'lost' | 'wager'): string {
+    return KyrTemplates.written(this.template, { map: 'cache', lost: 'pin', wager: 'wager' }[why], this.told(region));
   }
 
   // The brothers want the makers' marks at the door under the stones copied, which the shrine-keeper shows the way to.

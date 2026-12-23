@@ -37,7 +37,8 @@ export interface OriginManifest {
   id: string; title: string; binder: string; source: string; choice: string;
   background?: string; coin?: number; gear?: string[]; kinds?: string[];
   // The lives it is drawn for where the past is not asked (see CreationFlow.circumstance): by calling, by standing
-  // (unsaid: every one; a hero's is the standing unchosen).
+  // (unsaid: every one; a hero's is the standing unchosen). No calling at all: begun by name alone, never drawn (the
+  // debt; the owner, 6 December: "These debt openings have got to go", DR-092).
   fits?: { callings?: string[]; standings?: string[] };
   // What is carried in place of the background's trade when another is chosen, so that what the story says the
   // protagonist can do is so (a scribe reads the old script; one who is not carries the brothers' glossary).
@@ -216,7 +217,7 @@ export class Origins {
     const s = region.settlements.find(x => x.id === bound.start.approach?.settlement);
     return s && bound.imports.approach && SettlementWriter.rooms(region, s).taproom ? s : undefined;
   }
-  // Who a life begun by this origin meets first, on its way in (the meeting's option: carter, poacher, pedlar), if it
+  // Who a life begun by this origin meets first, on its way in (the meeting's option: carter, poacher, pedlar…), if it
   // comes in by one: what its first scene is, beside where it begins.
   static met(origin: OriginManifest, region: Region, placements: Placement[], life?: CreatureGenerationContext)
     : string | undefined {
@@ -258,7 +259,7 @@ export class Origins {
       case 'order': return this.order(region);
       case 'wanderer': return this.wanderer(region, placements);
       case 'map': return this.delve(region, 0);
-      case 'lost': return this.lost(region);
+      case 'lost': case 'wager': return this.lost(region);
       case 'courier': return this.courier(region);
       default: return undefined;
     }
