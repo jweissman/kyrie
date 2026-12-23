@@ -82,10 +82,10 @@ Module hume "Half the Hive" {
   }
   Discovery aldo_sat "You sat a while in the Capped Gallery with Aldo Quarrie, fourth row on the left: a kind long face, a lavender sprig, and a worn place on the floor where a stool has stood once a month for six years.".
   // ── The thing in the dark ─────────────────────────────────────────────────────────────────────────────────────────
-  Species deathshead_kind "a death's-head moth" like nightmare temperament savage described "A moth as long as a man's arm, its body thick and furred and banded yellow and black like a Sister's, its wings brown as a dead leaf; and on its back, in pale fur, a skull. It smells, overwhelmingly, of the Mother.".
+  Species deathshead_kind "a death's-head moth" like moth temperament savage described "A moth as long as a man's arm, its body thick and furred and banded yellow and black like a Sister's, its wings brown as a dead leaf; and on its back, in pale fur, a skull. It smells, overwhelmingly, of the Mother.".
   Person deathshead "the Deathshead" at limbo {
     Role "a death's-head moth as long as a man's arm, with a skull in pale fur on its back".
-    Species deathshead_kind. Level 2. Peaceable.
+    Species deathshead_kind. Level 6. Peaceable.
     Known as "something in the dark" when not mothSeen(party).
     Comes "It comes at the light. A shape the size of a dog, soft and fast, out of the rows of the dead, wings rattling like dry paper, and on its back, lit from below, a skull; and it squeals, a high thin sound like a wet finger on glass, so loud and so close it goes into your teeth.".
   }
@@ -95,7 +95,7 @@ Module hume "Half the Hive" {
   Rule gallery_dim when not night() and unlit(capped_gallery) { Retract unlit(capped_gallery). }
   Rule moth_in when hour(clock) >= 1 and hour(clock) < 4 and not mothDead(deathshead) and able(deathshead) and not at(deathshead, capped_gallery) { Assert at(deathshead, capped_gallery). }
   Rule moth_out when at(deathshead, capped_gallery) and (hour(clock) >= 4 or hour(clock) < 1) and peaceable(deathshead) { Assert at(deathshead, limbo). }
-  Observe moth_sound at capped_gallery as sound when at(deathshead, capped_gallery) and peaceable(deathshead) "In the dark, among the rows, something is moving: a soft dry pattering, like a hand brushing a wall, coming nearer, and a smell of the Mother so strong your eyes water. It stops. Close by, at the wax, something squeaks, high and thin, like a wet finger on glass, and then there is a small wet sound, like sucking. Whatever it is, it is drinking from the seals of the dead, and the Sisters on the walls do not stir for it. It smells of home to them." teaches moth_heard.
+  Observe moth_sound at capped_gallery as sound when at(deathshead, capped_gallery) and peaceable(deathshead) "In the dark, among the rows, something comes nearer with a soft dry pattering, and a smell of the Mother so strong your eyes water. It stops. Close by, at the wax, something squeaks, high and thin, and then there is a small wet sound, like sucking. It is drinking from the seals of the dead, and the Sisters on the walls do not stir for it." teaches moth_heard.
   Rule moth_lit at capped_gallery when at(deathshead, capped_gallery) and at(party, capped_gallery) and capable(party, light) and peaceable(deathshead) {
     Retract peaceable(deathshead). Assert assails(deathshead, party). Assert mothSeen(party). }
   Rule light_among when at(party, capped_gallery) and capable(party, light) and night() and at(agnes, capped_gallery) and not lightAmongCapped(party) says "'No,' Agnes says, aloud, appalled, the first thing she has said above a whisper. 'Not here. Not among them.'" { Assert lightAmongCapped(party). }
