@@ -156,6 +156,18 @@ describe('the heads of every adventure in the world', () => {
     });
     expect(seen).toEqual([]);
   }, 60000);
+  // Each head's first settlement is what those who have heard of its adventure say it is at (AdventureHearsay.said);
+  // one that bears its province's name is not said twice (countries.json's eponym).
+  it('names the place each is said to be at, once', () => {
+    const heads = HeadsText.read(HeadDrafts.built!.read()!);
+    const words = (s: string): string[] => s.toLowerCase().match(/\w{4,}/g) ?? [];
+    const wrong = Countries.provinces.filter(c => {
+      const { record, lists } = heads[Provinces.install(c.id)]!, seat = record.exports.seat;
+      const name = lists.entities.find(e => e.id === seat)?.name ?? '';
+      return !name || words(name).some(w => words(c.name).includes(w)) !== !!c.eponym;
+    });
+    expect(wrong.map(c => c.id)).toEqual([]);
+  });
   // A head made ahead is left out of a world that has one of its kinds of thing as something else (HeadDrafts.of), so
   // no kind of theirs may have the name of one the country, its stories or another adventure declares. (An origin's,
   // which joins the world after them, is its installation's own where they have it: ModuleNamespace.renamed.)

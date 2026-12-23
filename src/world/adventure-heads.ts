@@ -5,6 +5,7 @@ import { HeadDrafts } from '../campaign/head-drafts';
 import type { BundleManifest, BundleRequest } from '../campaign/module-bundle';
 import { OverlayBundleSource } from '../campaign/overlay-bundle-source';
 import type { Country } from './countries';
+import { AdventureHearsay } from './adventure-hearsay';
 import { Provinces } from './provinces';
 import { RegionWriter, type Region } from './region-writer';
 import fitted from '../../data/adventures/heads.json';
@@ -35,6 +36,17 @@ export class AdventureHeads {
     /^\{"field":\{"field":"(person|thing|place|passage|item|entity)","value":\{"id":"(\w+)"/;
   private static value(c: string): string | undefined {
     return c.startsWith(DeclaredLines.mark) ? c.slice(DeclaredLines.mark.length) : undefined;
+  }
+  // The first settlement an adventure declares, which its head exports for those who have heard of it to name
+  // (AdventureHearsay).
+  private static readonly town = /^Place (\w+) "[^"]*" is settlement\b/;
+  private static seat(chunks: string[]): string | undefined {
+    for (const c of chunks) {
+      const value = this.value(c), at = value === undefined ? this.town.exec(c)?.[1]
+        : /"kind":"settlement"/.test(value) ? this.values.exec(value)?.[2] : undefined;
+      if (at) { return at; }
+    }
+    return undefined;
   }
   // The name a chunk declares, of the kinds a head may take in, and its kind.
   private static declared(c: string): { kind: string; name: string } | undefined {
@@ -105,6 +117,7 @@ export class AdventureHeads {
       const entity = typeof v === 'string' ? v : (v as { entity: string }).entity;
       return declared.has(entity) && !imports.includes(entity);
     }));
+    exports.seat = this.seat(all) ?? exports.region!;
     files[`${dir}head/module.json`] = JSON.stringify({ ...manifest, source: read.map(r => r.s), imports, exports,
       rules: [manifest.rules ?? []].flat().map(r => r.includes('.') ? `../${r}` : r),
       optional: (manifest.optional ?? []).filter(i => imports.includes(i)),
@@ -156,9 +169,10 @@ export class AdventureHeads {
       return this.request(country, head.bundle);
     }));
   }
-  // Set among a world's requests, after all it has so far.
+  // Set among a world's requests, after all it has so far, and what the first town has heard of them after them.
   static async into(requests: BundleRequest[], base: BundleSource, region: Region, files: Record<string, string>) {
     for (const head of await this.drawn(base, region, files)) { requests.push(head); }
+    AdventureHearsay.into(requests, region, files);
   }
   // The head's request, for a world's manifest: the province's installation, set within the first country.
   static request(country: Country, bundle: string): BundleRequest {

@@ -73,6 +73,16 @@ Feature: Adventures and their endings
     In: the town's leads
     Test: on s0 writes one for each province that has one, nearest first, each read only after the first return
 
+  Scenario: tells of every adventure once, two new to each of the three a day, and gives no aim
+    Spec: test/small/town-leads.test.ts
+    In: what the town has heard of the country round
+    Test: tells of every adventure once, two new to each of the three a day, and gives no aim
+
+  Scenario: is told for the asking, stands on the map as heard of, gives no aim, and is come to by its track
+    Spec: test/aims-across-the-hex.test.ts
+    In: an adventure heard of in the first town
+    Test: is told for the asking, stands on the map as heard of, gives no aim, and is come to by its track
+
   Scenario: the room is not in the field before the company has been below, and is there when it comes up
     Spec: data/adventures/house-that-grows/specs/growing.kyr
     Test: the room is not in the field before the company has been below, and is there when it comes up

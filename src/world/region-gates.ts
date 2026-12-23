@@ -93,9 +93,17 @@ export class RegionGates {
   private static reached(p: Province, who: string): string {
     return `(been(${who}, ${Provinces.room(p.country)}) or been(${who}, ${Provinces.way(p.country)}))`;
   }
-  // The ways within the town's own hex it leads to (see leads), which the country gives others to read.
+  // The ways within the town's own hex it leads to (see leads), with the open place each leaves from and the ways to it
+  // (see course), which the country gives others to speak of (AdventureHearsay).
   static ways(region: Region, s: Settlement): string[] {
-    return this.led(region, s).map(p => Provinces.way(p.country));
+    const led = this.led(region, s).map(p => Provinces.country(p.country));
+    return [...new Set(led.flatMap(c => [Provinces.way(c.id), `${s.id}_wood_${this.host(c)}`, ...this.course(s.id, c)]))];
+  }
+  // The ways from a town's green to a province's way in, one after another: the wild's own to the open place its track
+  // leaves from (data/generation/town/woods.kyrt; every wild has them), and the track.
+  static course(town: string, c: Country): string[] {
+    const wild = ['path', 'into', 'burnway'].slice(0, ['edge', 'ride', 'burners'].indexOf(this.host(c)) + 1);
+    return [...wild.map(w => `${town}_wood_${w}`), `${Provinces.way(c.id)}_track`];
   }
   // The open place of the town's wild a province's track leaves from, by the kind of land the province is (the
   // places every wild of SettlementArchetypes has, known from the first: its edge, its ride and its clearing): wet or

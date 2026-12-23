@@ -246,6 +246,7 @@
    "heard": "Away in the south of the country lies the Bowl of Ammerlin, a city down the inside of a crater, whose lake has been falling for three years; its Office of Measures wants someone from outside to measure it and say why. The Rì's succession is open as the Ash presses for the measure; Teodor Halm says the numbers predate the empty seat and must bear the Office's mark, not a claimant's.",
    "skyline": "the rim of a great crater, with smoke going up out of it",
    "far": "a city down the inside of a crater is losing its lake, and the Ash is pressing for its measure while the Rì's succession is open",
+   "eponym": true,
    "after": {
     "talk": "The talk of the Bowl of Ammerlin has gone off with the lake: the carters say the Office of Measures has put its name to an answer, and half of them say it was the right one.",
     "told": "{keeper} hears you out about the Bowl, the Office of Measures and the lake going down, and is quiet a while. 'Three years,' {keeper} says. 'And nobody would believe anybody. And they sent for someone from outside.' They take a long breath. 'I always thought it would be the lake that was lying.'",
@@ -423,6 +424,7 @@
    "heard": "Away in the west of the country lies Pellam on the Lisk, a wool city whose river has frozen for the first time in thirty-one winters; they are holding a Frost Fair on the ice, under the ice's own law: a lie is no crime on it, and a handshake is the Court's. The Rì's succession is open as the Ash advances. Amos Tallis says the Fair's ice-law binds a claimant as tightly as a carter.",
    "skyline": "a city on a river white with ice from bank to bank",
    "far": "a river has frozen bank to bank under a wool city, and they hold a fair on it where a lie is no crime and a handshake is the law",
+   "eponym": true,
    "after": {
     "talk": "There is no Frost Fair talk on the north road any more; the carters say the Lisk went out in lumps on the fourth morning, and what was landed at the Glove Post before it did is good, and what was not, is not.",
     "told": "{keeper} hears you out about the Fair, the Glove Post and the Court on the ice, and laughs in the places a lie is no crime, and once does not. 'Landed,' {keeper} says. 'Everything shaken before the thaw holds to the sea.' {keeper} looks at their own hand a moment, as if for the first time. 'I shall be careful who I shake with.'",
@@ -501,6 +503,7 @@
    "heard": "Up in the north of the country the fell road climbs over Carth Fell and comes down to Gaunt, a walled city on the Levels where penance is bought and sold by the day, and a barefoot heretic is to be tried on Ash Day. The Rì's succession is open as the Ash advances. Ninian Hern says the Ash Day trial must not become a coronation's excuse for vengeance.",
    "skyline": "a walled city on a white plain, with a great church in it that has one tower and the stump of another",
    "far": "penance is bought and sold by the day, and a barefoot heretic is to be tried at the Minster on Ash Day",
+   "eponym": true,
    "after": {
     "talk": "The fell road's news of Gaunt has gone quiet since Ash Day. A beadle has come back down the march road after all, without his man, and will not say where he left him.",
     "told": "{keeper} listens to the whole of it, the barefoot man and the Consistory and the Gate of Ash, and does not interrupt even at the penance by the day. 'Ash Day came and went up there,' {keeper} says. 'A beadle came down the road a week after, without his man, and sat where you are sitting, and asked for water, and then asked what Lent it was.' {keeper} sets down the cloth. 'I did not know how to answer him. I am not sure I know how to answer you.'"
@@ -588,7 +591,7 @@
    "rumour": "'Up in the north of the country there's a hamlet called Sixways,' says {keeper}, 'and above it a stone, and past the stone a valley you can only walk into one day in seven. The other six the road goes round a hill and back. The Lull, they call it. They don't work in there: whatever's done there without meaning it comes apart at sunset, bread and money and all. And if you sleep a night in it, you lose a week out here. Word from Dun Rì is that the succession is open and the Ash is advancing. Dorcas Trewin says a road open one day in seven will not wait for a royal settlement.'",
    "heard": "Up in the north of the country, above the hamlet of Sixways, a road goes down from a standing stone one day in seven into the Lull, a valley where whatever is done without meaning it comes apart at sunset, and a night slept is a week gone outside. The Rì's succession is open as the Ash advances. Dorcas Trewin says the road will not wait for a royal settlement.",
    "skyline": "a bare green hill with a standing stone on it, and a road that goes round the hill and comes back",
-   "far": "there is a valley you can only walk into one day in seven, where nothing done without meaning it lasts the day",
+   "far": "there is a valley you can walk into one day in seven, where nothing done without meaning lasts the day",
    "after": {
     "talk": "The talk from the north of the country is that something has changed in the Lull, and the carters of Sixways cannot agree whether for better.",
     "told": "{keeper} hears you out about the Lull, the stone and the bridge and the Watching, and is quiet a while. 'One day in seven,' {keeper} says at last. 'I've often thought I could do with that.' Then, after a moment: 'Or maybe not. Maybe I'd mean too little of it.'"
@@ -619,6 +622,7 @@
    "heard": "Away in the west of the country, at the head of a long valley, lies Larum, under a high pass where for nine hundred years the warrior dead could be heard fighting in the snow, and stopped forty days ago; the carters say Larum cannot sleep for the quiet. The Rì's succession is open as the Ash advances. Bet Garside fears the silence will outlast the songs.",
    "skyline": "a high pass full of a white cloud that never moves, between two shoulders of black rock",
    "far": "the dead who fought every day in the snow above a mountain hamlet have stopped, and nobody knows why",
+   "eponym": true,
    "after": {
     "talk": "The carters coming down from the west say there is news out of Larum, and cannot agree whether the dead up the Pass have started again or not, and argue about it at the tables.",
     "told": "{keeper} hears you out about Larum and the Pass and the town of shields, and is quiet a while. 'The dead,' {keeper} says at last. 'Making bread.' {keeper} shakes their head. 'My grandfather fought at Coldharbour. He always said he hoped there was nothing after. I'll not tell him.' Then, after a moment, looking at your hands: 'You're cold. Come to the fire.'",
@@ -692,6 +696,7 @@
    "heard": "Away in the east of the country, down on the coast, lies Sennet: a port with a House of Doors whose doors open on the planes, a hill floating over its bay with the gentry on it, and merfolk in the drowned streets beneath. Its Rector has proclaimed a Grand Tour for the four petals of the Rose; the prize is to be first through the Door of Doors. The Rì's succession is open as the Ash advances. Peg Arklow says four petals cannot buy a claimant the right to the Door of Doors.",
    "skyline": "far off over the sea, a hill hanging in the sky with houses on it, and a chain coming down from it",
    "far": "a hill of houses floats over a bay, and the Rector of its House of Doors has proclaimed a Grand Tour",
+   "eponym": true,
    "notice": {
     "name": "the Rector's proclamation of the Grand Tour",
     "text": "A printed sheet in four colours under a seal of a door: BY THE RECTOR OF THE HOUSE OF DOORS AT SENNET. THE GRAND TOUR IS PROCLAIMED, THE FIRST IN TWO HUNDRED YEARS. WHOSOEVER BRINGS TO THE HOUSE THE FOUR PETALS OF THE ROSE OF THE WINDS SHALL GO FIRST THROUGH THE DOOR OF DOORS. I. QUANCE, RECTOR. Under it, in pencil: east, down the coast road; and someone has drawn a little door, and beside it a little figure falling out of the sky.",
@@ -821,6 +826,7 @@
    "heard": "Down the coast at Tolleth the ketch Dorothea sails on the noon ebb for Skerrow, an island a night and a morning out past a reef called the Combs, where a lamp has burned since before the roads. The Rì's succession is open as the Ash advances. Captain Ingrith Bascom sails on the noon ebb, whatever happens at court.",
    "skyline": "masts, close as reeds, in a harbour the colour of slate",
    "far": "a ketch sails from a slate-grey harbour to an island with a lamp older than the roads",
+   "eponym": true,
    "herald": {
     "scenario": "factors.scenario.json",
     "exports": [
@@ -971,6 +977,7 @@
    "heard": "East of here, a lighthouse stands on a rock at the end of a tidal causeway, and the road to it is only dry for three hours. The Rì's succession is open as the Ash advances. Edmund Seddon keeps his kitchen door open to travellers, whoever wears the crown.",
    "skyline": "a white tower on a grey flat, with posts going out to it",
    "far": "a lighthouse stands at the end of a causeway that the sea closes every day, and people who cross late stay the night",
+   "eponym": true,
    "after": {
     "talk": "The coast road has stopped telling people to cross before twelve. It has not started saying why. A carter who has been out to the Scarth light says only that the tea is as good as ever, and puts his hand flat on the table.",
     "told": "{keeper} hears you out about the light and the sands and the cistern, and does not say a word until you have finished. Then {keeper} gets up and puts the shutters across the window on the sea side, which was not what you expected, and comes back. 'My father used to say the Scarth keepers were the only men in the county who slept with their boots on,' {keeper} says. 'I took it for a joke.' Then, quietly: 'Was there tea?' You say there was. 'Good,' says {keeper}. 'That's something.' {keeper} sets the shutter right. 'The oil comes down from Tolleth, the carters say, and the ketch that sails from there goes to a lamp like yours. I had thought them two stories.'",
@@ -1082,6 +1089,7 @@
    "heard": "East along the sea-bank lies Quillet on the washes, an eel town under a sea higher than its fields. Its church tower has no bell, and its bell-founder no metal. The Rì's succession is open as the Ash advances. Perpetua Sount says the missing bell matters more than a claimant's seal.",
    "skyline": "a church tower with no bell over flat shining washes, and the sea above them",
    "far": "an eel town under a sea higher than its fields has a bell-founder and no bell",
+   "eponym": true,
    "herald": {
     "scenario": "factors.scenario.json",
     "exports": [
@@ -1122,7 +1130,8 @@
    "rumour": "'North, on the lip of the Sour Edge,' says {keeper}, 'there's a town called Hexworth that rings a bell at dusk to bring the peat-cutters in off the moor. They say it cracked this week with nobody near it. The last haul comes in with the fog. Word from Dun Rì is that the succession is open and the Ash is advancing. Gundred Ludlam says the peat-cutters need their dusk bell before the next Rì can call anyone to arms.'",
    "heard": "North, on the lip of the Sour Edge, Hexworth rings its bell at dusk to bring the peat-cutters home off the moor. The bell has cracked. The Rì's succession is open as the Ash advances. Gundred Ludlam says the peat-cutters need their dusk bell before anyone calls them to arms.",
    "skyline": "a bare timber bell-frame over low roofs at the edge of a brown moor",
-   "far": "a town at the edge of a moor that swallows carts has cracked the bell it rings the cutters home by",
+   "far": "a town on a moor that swallows carts has cracked the bell it rings the cutters home by",
+   "eponym": true,
    "lead": {
     "seen": "A peat-cutter's cart stands on {heart} with a broken bell-rope coiled on its load.",
     "ask": "innkeeper",
@@ -1156,6 +1165,7 @@
    "heard": "West, up on the fell, the drove road ends at Seethe: a bath-house on a hot spring, one long roof with a brick wall through it and a door to each side. The Rì's succession is open as the Ash advances. Maud Veale says the bath-house wall is older than every claimant.",
    "skyline": "a long roof smoking at both ends, high on a black-walled fell",
    "far": "a bath-house on a hot spring is one roof with a wall through the middle of it",
+   "eponym": true,
    "lead": {
     "seen": "A drover on {heart} smells of sulphur and hot stone. He has come down the drove road from Seethe.",
     "ask": "innkeeper",
@@ -1189,6 +1199,7 @@
    "heard": "South, at Haddle Cross, sixty soldiers camped on the glebe will not march until their captain has eaten a supper she thinks right. She has praised nine and marched after none. The Rì's succession is open as the Ash advances. Captain Hester Gannick will not march sixty soldiers until supper is right.",
    "skyline": "the smoke of sixty cooking fires going straight up over a low wall",
    "far": "soldiers camped on a town will march when their captain has eaten the right supper, and nine were not",
+   "eponym": true,
    "lead": {
     "seen": "A reeve's man on {heart} is buying every spice in the shop. He says a captain at Haddle Cross must be fed right.",
     "ask": "merchant",
@@ -1323,6 +1334,7 @@
    "heard": "East at the head of a sea-loch lies Tolt, whose tide-mill has stood still eleven days with a whale calf in its race. The Rì's succession is open as the Ash advances. Mabet says no gauger may boil the whale calf before the mill has its wheel back.",
    "skyline": "a long grey sea-loch shut by a bar of pale sand, and a great mill-wheel standing still",
    "far": "a whale calf is wedged in a tide-mill's race at the head of a sea-loch",
+   "eponym": true,
    "lead": {
     "seen": "A dray stands at the trough on {heart} with a copper on it, big enough to boil a cow in.",
     "ask": "innkeeper",
@@ -1351,7 +1363,7 @@
    "rumour": "'South, where the road gives out into white sand,' says {keeper}, 'there is a harbour called Dryquay with no sea in it, and a sand-ship called the Contrary Mary that sails at two. She is carrying the ashes of Wet Drusilla Sarsby two days out across the Ebb, to be sung over, and the Captain is short of hands. Word from Dun Rì is that the succession is open and the Ash is advancing. Captain Pomfret sails the ashes before the court settles the succession.'",
    "heard": "South, where the road gives out into white sand, lies Dryquay, a harbour with no sea. A sand-ship called the Contrary Mary sails from it at two, two days out across the Ebb with a dead woman's ashes, to be sung over. The Rì's succession is open as the Ash advances. Captain Pomfret sails the ashes before the court settles the succession.",
    "skyline": "a white wall at the edge of a plain so bright it has no far side",
-   "far": "a harbour with no sea sends a sand-ship out across the dry bed of it, to scatter a dead woman's ashes and sing",
+   "far": "a harbour with no sea sends a sand-ship over its dry bed, to scatter a dead woman's ashes and sing",
    "lead": {
     "seen": "A sand-sailor on {heart} is asking for hands. Her ship, the Contrary Mary, sails from Dryquay at two.",
     "ask": "innkeeper",
@@ -1416,7 +1428,7 @@
    "rumour": "'South, in the Summermark,' says {keeper}, 'there's a valley town called Orlane gone quiet. A red dragon took their abbey bell at midsummer, and three young fools went up the hill after it. Somebody heard them singing. Word from Dun Rì is that the succession is open and the Ash is advancing. Maelin Vale says the abbey bell is no trophy for a new king.'",
    "heard": "South in the Summermark lies Orlane, a valley of wild roses, and above it Saint Arda's ruined abbey, where the red dragon Avarrax keeps the town's stolen bell. The Rì's succession is open as the Ash advances. Maelin Vale says the abbey bell is no trophy for a new king.",
    "skyline": "a green valley with one black hill in it, and a roofless abbey on the hill that glows red even at noon",
-   "far": "a roofless abbey on a black hill holds a red glimmer even at noon, above a valley gone over to wild roses",
+   "far": "a roofless abbey on a black hill holds a red glimmer even at noon, above a valley of wild roses",
    "lead": {
     "seen": "A woman on {heart} asks every traveller from the south after her son. He went up a hill after a dragon.",
     "ask": "priest",
@@ -1514,6 +1526,7 @@
    "heard": "West, under the Candle Ice, the dyers' town of Woadsel has lost the blue hour that colours its cloth, and its barges come on the fourth morning. The Rì's succession is open as the Ash advances; Ludo Greaves, who has never seen blue, has a word for whoever takes the crown.",
    "skyline": "a town in steaming terraces hung with lemon cloth, and west of it a long glacier shaped like a lens",
    "far": "a town of dyers hangs its cloth to face a glacier, and waits for a colour that does not come",
+   "eponym": true,
    "lead": {
     "seen": "A cloth-buyer on {heart} is unrolling a bolt of grey. He says it was paid for as blue.",
     "ask": "merchant",
@@ -1547,6 +1560,7 @@
    "heard": "West, beside a black mere, Selve puts out every light once in seven years so that the moths can rise from its meadow. The Rì's succession is open as the Ash advances; Ilsabet Quard, the Warden of the Dark, says the Ash counts what is left in the dark.",
    "skyline": "thirty chimneys beside a black mere, and behind them a pale green meadow with a bare hump in its middle",
    "far": "a village beside a mere puts out every light for a night, and the blind lead the sighted through its meadow",
+   "eponym": true,
    "lead": {
     "seen": "A blind man on {heart} is selling places at what he calls the Dimming. He takes the coin by its weight.",
     "ask": "priest",
@@ -1580,6 +1594,7 @@
    "heard": "North, under a pass, the tarn at Sennow stills one night a year and shows next year's sky, and the Rì's lamp at the Gate will drown it. The Rì's succession is open as the Ash advances; Tegwen Corvane, the Reader of the Water, has a word for whoever is crowned.",
    "skyline": "a long dark tarn in a bowl of rock under a pass, and in the pass a stone drum in scaffolding",
    "far": "a tarn under a pass shows next year's sky one night a year, and a lamp is being built over it",
+   "eponym": true,
    "lead": {
     "seen": "A star-chart is pinned inside the shrine's door, dated a year from now.",
     "ask": "priest",
@@ -1613,6 +1628,7 @@
    "heard": "West, in the hills, Ombry Steps waits for the lampmoths that come down off its scarp one night in seven years, after they rise from Selve's meadow. The old Caller is dead, and nobody knows how to answer them. The Rì's succession is open as the Ash advances; the Chamberlain of the Llys wants nine hundred lamps for the vigil.",
    "skyline": "a hill built up in nine terraces like a stair, and over it a long scarp under a grey haze that does not move with the wind",
    "far": "a village built as a stair waits for the moths that come once in seven years, and nobody in it knows how to call them down",
+   "eponym": true,
    "after": {
     "talk": "The talk in the taverns is of Ombry Steps in the west hills, and whether the moths came down. Everyone has an opinion. Nobody has been.",
     "told": "{keeper} hears you out about the scarp, the thorn, and the village's lights going out one window at a time. 'Seven years,' {keeper} says. 'My mother saw the last one from a cart, far off, and cried.' {keeper} sets a cup in front of you and names no price."
@@ -1649,7 +1665,7 @@
    "rumour": "'South, where the old lake was,' says {keeper}, 'there is a dry bed forty miles across called the Pan, and land-sloops sail it on wheels. Corsey on the far shore has had no bread for nineteen days. Avert Maugh, its Master Baker, is at Maing with a crock of sour starter, looking for a sloop and a pair of good ears. Word from Dun Rì is that the succession is open and the Ash is advancing.'",
    "heard": "South lies Ullamar, a drained lake forty miles across, sailed by land-sloops on wheels. Corsey on its east shore has lost the starter its bread rises from, and its Master Baker waits at Maing with a crock of another, for a sloop to carry it over. The Rì's succession is open as the Ash advances; Avert Maugh says a crown kept for one house dies of it.",
    "skyline": "a white floor to the end of sight, and on it a sail with no sea under it",
-   "far": "a baker waits on a dry quay with a crock of living bread, for a sloop to sail it over the salt",
+   "far": "a baker waits on a dry quay with a crock of living bread, for a sloop to cross the salt",
    "lead": {
     "seen": "A carter on {heart} is selling loaves at a price nobody here will pay. He says they are going south, to a town that has no bread.",
     "ask": "merchant",
@@ -1747,6 +1763,7 @@
    "heard": "South lies Haywad, which the Sellow Wood walks through once in thirty-one years, going round whatever stands still and through whatever moves. Its Marshal hires strangers to hold its doorways. The Rì's succession is open as the Ash advances.",
    "skyline": "a dark wood standing very close behind a village, as if it had come to the door",
    "far": "a wood gets up and walks through a village once in thirty-one years, and the village stands still to let it by",
+   "eponym": true,
    "lead": {
     "seen": "A pedlar on {heart} sells seedlings in a bread-crock. Each has four leaves, all facing one way.",
     "ask": "priest",
@@ -1779,7 +1796,7 @@
    "rumour": "'South on the coast,' says {keeper}, 'the Hexam Slakes have gone out further than anyone living has seen, and a hill of shell has come up out of the mud. Old Winnard, they call it. Ebbscar holds a fair on its back, three days, with a wedding.' {keeper} shrugs. 'Word from Dun Rì is that the succession is open and the Ash is advancing. Nan Ibb, who saw the last one, says it is not a hill.'",
    "heard": "South on the coast, at the lowest ebb in sixty-one years, the hill of shell called Old Winnard has risen out of the Hexam Slakes, and Ebbscar holds its Landing Fair on its back for three days. The Rì's succession is open as the Ash advances.",
    "skyline": "a ribbed hill standing up out of a plain of grey mud, with flags on it",
-   "far": "a fair is held on the back of a hill of shell that comes up out of the sea once in sixty-one years",
+   "far": "a fair is held on a hill of shell that comes up out of the sea once in sixty-one years",
    "lead": {
     "seen": "A boy on {heart} is selling pale pearls off a tray. He says they are warm, and one of them ticked.",
     "ask": "merchant",
@@ -1811,6 +1828,7 @@
    "heard": "Up the north road, in a dale that runs down to the sea, lies Brattle, where a thunder eleven years late walks down the Long Field a yard a day toward the green, and the village whispers. The Rì's succession is open as the Ash advances.",
    "skyline": "a steep dale of barley under a dark hill with one split oak on it",
    "far": "a thunder eleven years late is walking down a field toward a dale village, and the village has learned to whisper",
+   "eponym": true,
    "lead": {
     "seen": "A pedlar on {heart} sells plugs of tallow-coloured wax off a tray. His placard says: STAND IN THE PRESENCE OF NOTHING.",
     "ask": "innkeeper",
@@ -1845,6 +1863,7 @@
    "heard": "South lies Thackrow, a town whose roofs touch from end to end. On the second day of its fair they race along the tops of them to a bronze cock on the Minster spire, and the winner may ask the town for one thing. A house on the course has stood shut to the race for nine years. The Rì's succession is open as the Ash advances.",
    "skyline": "a town with no streets to speak of, its roofs run together, and small figures walking on them",
    "far": "a town races along its own rooftops to touch a bronze cock, and the winner may ask the town for one thing",
+   "eponym": true,
    "lead": {
     "seen": "A bill is pasted on {heart}: THE RIDGE RACE AT THACKROW. ROOFS ONLY. THE WINNER ASKS THE TOWN FOR ONE THING.",
     "ask": "merchant",
@@ -1911,7 +1930,7 @@
    "rumour": "'Downwind of the Strewnfield,' says {keeper}, 'there is a glass-town called Cullet. Once in thirty-one years the wind off the Room lets down a Fall over their Catchfield: glass thread and beads, and every bead a voice said there the last time. Dame Isaut Pyrrh, their Warden, says it will take your face off in the open.' {keeper} shrugs. 'Word from Dun Rì is that the succession is open and the Ash is advancing.'",
    "heard": "Downwind of the Strewnfield lies Cullet, a glass-town where once in thirty-one years the sky lets down a Fall of glass over the Catchfield, each bead a voice said there at the last. In the open it flays. The Rì's succession is open as the Ash advances.",
    "skyline": "a town of glass-houses with smoke going straight up, and beyond it a ring of twelve standing stones on grey sand",
-   "far": "once in thirty-one years the sky lets down every word said on a field, as glass beads that speak between the teeth",
+   "far": "once in thirty-one years the sky lets down every word said on a field, as glass beads that speak",
    "lead": {
     "seen": "A woman on {heart} is selling bolts of quilted felt. Her sign says: THE FALL IS TONIGHT, GET UNDER COVER.",
     "ask": "merchant",
@@ -2014,6 +2033,7 @@
    "heard": "East lies Ostrel Mere, so still at night that it holds the sky, where the netters cast for moonlight. A girl has netted the reflection of a drift-whale, and the whale hangs over the village and will not leave without its face. The Rì's succession is open as the Ash advances.",
    "skyline": "a long flat mere holding the sky, and over it a pale shape that is not a cloud",
    "far": "a village has netted the reflection of a whale out of the sky, and the whale will not leave without its face",
+   "eponym": true,
    "lead": {
     "seen": "A carter on {heart} has a crate of grey glass jars, each with a cold glow at the bottom. The crate is stencilled: OSTREL MOONLIGHT, UNSOLD.",
     "ask": "priest",
@@ -2082,6 +2102,7 @@
    "heard": "East at Bell Landing a bell sounds at sunset from an empty belfry, and a novice of the drowned priory has come to collect what the town borrowed. The Rì's succession is open, and the Ash wants the bronze.",
    "skyline": "a low belfry over wet alder, with no bell in its open arch",
    "far": "a bell rings from a belfry with nothing hanging in it",
+   "eponym": true,
    "herald": {
     "scenario": "factors.scenario.json",
     "exports": [

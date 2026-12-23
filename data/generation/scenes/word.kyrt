@@ -5,6 +5,10 @@
 // that says {!said} (`told`); a place a hook names is `place` ({local}). Heard from a carrier, `names` names the site
 // ({local} its name, {!first} none of the earlier tellers there, {!said} said in words of theirs); `leads` where the
 // fact leads, `by` and `via` the ways there. `searched` the way in found by looking about at {place}; `end` ends it.
+// What a first town's people have heard of the adventures round it is written with the same (AdventureHearsay): a
+// `heard` fact is in the words it is told and kept in, and shows the track there, {local}; one still to come to town
+// ({late}) is not to be asked after until its day (`fresh`); one `volunteered` is told unasked to a company the teller
+// knows and is not talking with: as it leaves them, or comes again.
 --- head
 Module word_{instance} {!name} {
   Entity party: group "Your company".
@@ -22,8 +26,17 @@ Module word_{instance} {!name} {
   Entity {topic}: source {!said}.
   Initially Assert knows({carrier}, {fact}). Initially Assert testimony({carrier}, {topic}).
   Initially Assert hearsay({topic}).
-  Initially Assert reveals({topic}, {fact}). Initially Assert noticeable({topic}).
+  Initially Assert reveals({topic}, {fact}).
   Initially Assert at({topic}, {room}).
+--- told unless late
+  Initially Assert noticeable({topic}).
+--- heard
+  Entity {fact}: fact {!said}.
+  Initially Assert established({fact}). Initially Assert revealedBy({local}, {fact}).
+--- fresh
+  Rule {topic}_fresh when day(clock) >= {day} and not noticeable({topic}) { Assert noticeable({topic}). }
+--- volunteered
+  Observe {fact}_heard near {carrier} as hearsay when acquainted({carrier}, party) and not addressed({carrier}, party) and noticeable({topic}) and not knows(party, {fact}) {!said} teaches {fact}.
 --- place
   Place {local} "Where it is" is room.
 --- named

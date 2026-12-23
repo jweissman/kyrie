@@ -24,6 +24,9 @@ export interface Country {
   after?: After;
   // What is said of it a country further off, where it is only heard of: "where ..." (see RegionBorders).
   far?: string;
+  // Whether its first settlement bears its name (Hexworth, in the Hexworth country): what is heard of it then names it
+  // alone (AdventureHearsay.said).
+  eponym?: boolean;
   // What is seen of it from somewhere high in the country next to it, over its march (see RegionSights): a mountain
   // hanging in the sky. The builder's, from what its folk say of it, for its authors to rewrite.
   skyline?: string;

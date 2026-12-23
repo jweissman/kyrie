@@ -7,6 +7,7 @@ import { Provinces } from '../../src/world/provinces';
 import { Countries } from '../../src/world/countries';
 import { ClauseLoad } from '../../src/presentation/clause-load';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
+import { AdventureHearsay } from '../../src/world/adventure-hearsay';
 import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
 import { AdventureCensus } from '../../scripts/adventure-census';
 import kept from '../../ratchets.json';
@@ -82,6 +83,54 @@ describe('the town\'s leads', () => {
         expect([c.id, load.sentences <= 3, load.heavy]).toEqual([c.id, true, []]);
         expect([c.id, /\b(someone|something)\b/i.test(text)]).toEqual([c.id, false]);
       }
+    }
+  });
+});
+// What the town's people have heard of the adventures in the country round (OR-8125), from the first day: hearsay had
+// for the asking, each adventure told of once, by one of the three. Asked in a world, and the way followed:
+// test/aims-across-the-hex.
+describe('what the town has heard of the country round', () => {
+  const written = async () => {
+    const { region } = await WorldDrawings.of('s0', NodeBundleSource.shared), town = ReferenceSettlement.of(region)!;
+    const text = AdventureHearsay.source(region, town);
+    return { t: town.id, text, all: (re: RegExp) => [...text.matchAll(re)].map(m => m[1]!) };
+  };
+  it('tells of every adventure once, two new to each of the three a day, and gives no aim', async () => {
+    const { t, text, all } = await written(), ids = Countries.provinces.map(c => c.id).sort();
+    expect(all(/Entity (\w+)_told: fact/g).sort()).toEqual(ids);
+    expect(all(/testimony\(\w+, (\w+)_word\)/g).sort()).toEqual(ids);
+    // Each puts its way in on the map, shows the track there and tells the ways to it from the green.
+    for (const id of ids) {
+      expect(text).toContain(`leadsTo(${id}_told, ${Provinces.way(id)})`);
+      expect(text).toContain(`revealedBy(${Provinces.way(id)}_track, ${id}_told)`);
+      expect(text).toContain(`leadsVia(${id}_told, ${t}_wood_path)`);
+    }
+    const first = all(/Initially Assert noticeable\((\w+)_word\)/g), who = new Map([...text
+      .matchAll(/testimony\((\w+), (\w+)_word\)/g)].map(m => [m[2]!, m[1]!]));
+    const tellers = AdventureHearsay.tellers.map(x => `${t}_${x}`).sort();
+    const day = (told: string[]) => told.map(id => who.get(id)!).sort();
+    expect(day(first)).toEqual(tellers.flatMap(x => [x, x]));
+    const later: string[][] = [];
+    for (const m of text.matchAll(/Rule (\w+)_word_fresh when day\(clock\) >= (\d+) /g)) {
+      (later[+m[2]! - 2] ??= []).push(m[1]!);
+    }
+    for (const told of later.slice(0, -1)) { expect(day(told)).toEqual(tellers.flatMap(x => [x, x])); }
+    expect([...first, ...later.flat()].sort()).toEqual(ids);
+    // One of a day's to each is told unasked, to a company they know.
+    for (const told of [first, ...later.slice(0, -1)]) {
+      expect(day(told.filter(id => text.includes(`Observe ${id}_told_heard near `)))).toEqual(tellers);
+    }
+    expect(text).not.toMatch(/Objective |Topic /);
+  });
+  it('says each as hearsay, tersely, with what is said of it and where its track leaves the wild', async () => {
+    const { t, text } = await written();
+    for (const c of Countries.provinces) {
+      const said = JSON.parse(/: fact (".*")\.$/m.exec(text.slice(text.indexOf(`Entity ${c.id}_told`)))![1]!) as string;
+      expect(said).toBe(AdventureHearsay.said(c, `${t}_wood_${RegionGates.host(c)}`));
+      expect(said).toMatch(/^They say .+\. That is (in|at) .+, by the \w+ track off \{\w+\}\.$/);
+      expect([c.id, said.includes(c.name), said.includes('_seat}')]).toEqual([c.id, true, !c.eponym]);
+      const load = ClauseLoad.said([said.replace(/\{\w+\}/g, 'Quillet')]);
+      expect([c.id, load.sentences <= 3, load.heavy]).toEqual([c.id, true, []]);
     }
   });
 });

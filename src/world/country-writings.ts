@@ -8,7 +8,8 @@ import { TextHash } from 'kyr-lang';
 // the process: what a country's lines read that their key does not hold (public content a spec changes in place)
 // reaches no start but those. Kept with the paintings their people hung once written, so that whoever is painted after
 // them (the company's part: its scrivener) is painted as after the lines written (seam-1130's CI); the last few kept,
-// and each caller given its own copy.
+// and each caller given its own copy. A file two of those kept say alike is held once: a page had held each file of
+// its country twice, as the country was drawn and as the life came into it, 18 MB of the same words (OR-10681).
 export class CountryWritings<T> {
   private readonly kept = new WeakMap<CountryCache, Map<string, { value: T;
     hung: ReturnType<typeof CommunityWriter.hung> }>>();
@@ -16,12 +17,26 @@ export class CountryWritings<T> {
   constructor(private readonly name: string, private readonly copy: (value: T) => T) {}
   take(by: CountryCache, key: string, region: Region, write: () => T): T {
     const made = this.kept.get(by) ?? this.kept.set(by, new Map()).get(by)!, had = made.get(key) ?? this.read(by, key);
-    if (had) { made.set(key, had); CommunityWriter.hang(region, had.hung); return this.copy(had.value); }
+    if (had) {
+      this.once(had.value, made); made.set(key, had); CommunityWriter.hang(region, had.hung);
+      return this.copy(had.value);
+    }
     const value = write(), hung = CommunityWriter.hung(region);
+    this.once(value, made);
     made.set(key, { value, hung });
     this.write(by, key, value, hung);
     for (const oldest of made.keys()) { if (made.size <= 4) { break; } made.delete(oldest); }
     return this.copy(value);
+  }
+  // The files of one, by name, each the text another kept has for it where the two are the same (lines are left alone).
+  private once(value: T, made: ReadonlyMap<string, { value: T }>): void {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) { return; }
+    const files = value as Record<string, unknown>;
+    for (const other of made.values()) {
+      const kept = other.value as Record<string, unknown>;
+      if (kept === files) { continue; }
+      for (const name of Object.keys(files)) { if (kept[name] === files[name]) { files[name] = kept[name]; } }
+    }
   }
   private file(by: CountryCache, key: string): string {
     return `${by.store!.content}-writings-${this.name}-${TextHash.of(key)}`;

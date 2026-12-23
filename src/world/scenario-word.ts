@@ -16,8 +16,8 @@ export class ScenarioWord {
   static readonly template = KyrTemplates.parse(text);
   // A group of the template's lines, filled: its declarations as values (KyrTemplates.declared), the module's head and
   // its closing brace as their text.
-  private static word(group: string, values: Record<string, string>): string[] {
-    const lines = this.template.sections.filter(s => s.group === group).flatMap(s => s.lines);
+  static word(group: string, values: Record<string, string>): string[] {
+    const lines = KyrTemplates.met(this.template, group, values);
     const head = /^Module /.test(lines[0] ?? '') ? 1 : 0, end = lines.at(-1)?.trim() === '}' ? 1 : 0;
     return [...KyrTemplates.fill(lines.slice(0, head), values),
       ...KyrTemplates.declared(lines.slice(head, lines.length - end), values, 'word'),
