@@ -32,6 +32,8 @@ export interface ProcessBar { readonly at: string; readonly thing: string; reado
 export interface ProcessStep {
   readonly act: string; readonly at?: string; readonly wants: readonly string[]; readonly bars: readonly string[];
 }
+// An act that lasts until something it waits on is so, by its schema's id, and the place it is done at.
+export interface ProcessWait { readonly act: string; readonly at: string }
 // A milestone it is made of, by its id, and whether it is achieved.
 export interface ProcessPart { readonly id: string; readonly done: boolean }
 // What it waits on someone keeping: the kinds of thing they want; each place one grows, with the places round it; and
@@ -89,6 +91,8 @@ export interface ProcessView {
   readonly leads: readonly string[];
   // The acts that advance it, each with where it is done and what bars it.
   readonly steps: readonly ProcessStep[];
+  // The acts that wait out what only the hour brings (a valley open one day in seven), while it is not so.
+  readonly openings: readonly ProcessWait[];
   // Whether an act, by its schema's id, adds to what it counts toward a number: done once, it is still to be done.
   repeats(act: string): boolean;
   // Whether what it waits on comes true by standing somewhere, and whether it would at a place, were the company there

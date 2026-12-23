@@ -68,6 +68,8 @@ export class AimLeading {
     if (route) { return route; }
     const placed = AimPlaced.of(campaign, def);
     if (placed) { return { aim, source: 'placed', next: [placed.place] }; }
+    const waited = AimPlaced.waited(campaign, def);
+    if (waited) { return { aim, source: 'placed', next: waited.next }; }
     // What furthers it to be done now only away from the place it names (the wood at the house, the store shut to
     // hands after dark): there (AimWaits.elsewhere).
     const other = AimWaits.elsewhere(campaign, def, named);

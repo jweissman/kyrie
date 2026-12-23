@@ -93,14 +93,17 @@ describe('World › The town leads out', () => {
       await w.to('wood_ride');
       expect(w.said()).toContain(mark('the Ossel delta'));
       await w.say('exit:region__way_lull', 'To the way to the Lull');
-      // The aim true afterwards: the Lull's own, its gold the road on into it, by the way within the hex.
-      for (const place of ['plull__march_road', 'plull__sx_street']) {
+      // The aim true afterwards: the Lull's own, its gold the road on into it, by the way within the hex; then by the
+      // inn to the Fold-stone, and sat down there until the valley opens, never round again (OR-10561).
+      for (const place of ['march_road', 'sx_street', 'sx_taproom', 'sx_street', 'fold_stone', 'fold_stone']
+        .map(x => `plull__${x}`)) {
         expect(w.s.aim).toStartWith('The valley opens one day in seven');
         const gold = w.s.offer.primary.find(o => o.aspects.includes('undertaking'));
         expect(gold, JSON.stringify(w.s.offer.primary)).toBeDefined();
         await w.say(gold!.id, gold!.label);
         expect(w.at()).toBe(place);
       }
+      expect(w.rows().map(x => x.id)).toContain('exit:plull__tump_shoulder');
       expect(w.holds('earned', 'party', 'the_map')).toBe(false);
       expect(w.breaches).toEqual([]);
       expect(w.path.breaches).toEqual([]);

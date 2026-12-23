@@ -442,6 +442,12 @@ Feature: Aims and the gold thread
     Test: leads to a bed, weary, never to the store, and says it waits until the company has slept
     Sources: OR-7986, OR-7537 (cold play gold-follower-1, 7 Dec: WEARY, the gold to Holgar's salt-house four times)
 
+  Scenario: leads to where an opening is waited for, sits it out, and goes on in by the way it opens (OR-10561)
+    Spec: test/small/gold-waits-opening.test.ts
+    In: an aim whose place opens only at its hour
+    Test: leads to where the opening is waited for, sits it out, and goes on in by the way it opens
+    Sources: OR-10561 (at Sixways, the Lull shut, the gold had gone from the inn to the stone and back)
+
   Scenario: is said as resolving to ask, with its note, and told as an aim taken up (OR-8003)
     Spec: test/small/aim-row-resolve.test.ts
     In: the row that takes up an aim worded as a question

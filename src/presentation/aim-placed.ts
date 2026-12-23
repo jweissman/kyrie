@@ -1,6 +1,7 @@
 import type { CampaignView } from '../campaign-view';
 import { type Objective, ModuleWriter } from 'kyr-lang';
-import { Processes } from '../process';
+import { Acts, Processes, type ProcessWait, WayBars } from '../process';
+import { CompanyRecall } from './company-recall';
 import { KnownWays } from './known-ways';
 
 // Where what the aim followed waits on comes true by the company standing somewhere (ProcessView.standing; CL-65). No
@@ -19,5 +20,32 @@ export class AimPlaced {
       if (to) { return { place: to, day }; }
     }
     return undefined;
+  }
+  // Where what it waits on opens only at its hour, and is waited out (ProcessView.openings; OR-10561), or the way to
+  // its place does (WayBars.waits): the places its author names besides, not yet been to and to be come to now, first
+  // (the inn, to ask what the valley is like); then the place it is waited for at, here or by a way the company knows,
+  // where the wait could be sat out now.
+  static waited(campaign: CampaignView, def: Objective): { next: string[]; acts: ReadonlySet<string> } | undefined {
+    const here = campaign.world.one('at', campaign.playerActor ?? 'party'), aim = Processes.of(campaign, def);
+    const open = here ? [...aim.openings, ...this.shut(campaign, here, aim.about)]
+      .filter(w => Acts.at(campaign, w.at, new Set([w.act])).length) : [];
+    if (!here || !open.length) { return undefined; }
+    const at = new Set(open.map(w => w.at)), recall = CompanyRecall.of(campaign);
+    const first = (def.toward ?? []).filter(id => aim.places.includes(id) && id !== here && !at.has(id)
+      && !recall.been(id) && this.known(campaign, here, id));
+    const next = first.length ? first : [...at].filter(id => id === here || this.known(campaign, here, id));
+    return next.length ? { next, acts: new Set(open.map(w => w.act)) } : undefined;
+  }
+  // The waits for the first way shut on the way it knows to a place the aim is about, where no way open now goes: of
+  // those not been to, where any is not.
+  private static shut(campaign: CampaignView, here: string, about: ReadonlySet<string>): readonly ProcessWait[] {
+    const recall = CompanyRecall.of(campaign), away = [...about].filter(id => id !== here);
+    const fresh = away.filter(id => !recall.been(id)), to = new Set(fresh.length ? fresh : away);
+    if (KnownWays.first(campaign, here, id => to.has(id), { able: true })) { return []; }
+    const legs = KnownWays.way(campaign, here, id => to.has(id), { barred: true })?.legs ?? [];
+    return legs.map(l => WayBars.waits(campaign, l.passage)).find(w => w.length) ?? [];
+  }
+  private static known(campaign: CampaignView, here: string, place: string): boolean {
+    return !!KnownWays.first(campaign, here, id => id === place, { able: true });
   }
 }

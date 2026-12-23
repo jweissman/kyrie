@@ -2,13 +2,14 @@ import type { Objective, Operator, SemanticRecord } from 'kyr-lang';
 import { ProcessActs } from './process-acts';
 import { ProcessMemo } from './process-memo';
 import { ProcessNaming } from './process-names';
+import { ProcessOpenings } from './process-openings';
 import { ProcessParts } from './process-parts';
 import { ProcessRecords } from './process-records';
 import { ProcessStanding } from './process-standing';
 import { ProcessSteps } from './process-steps';
 import { ProcessSupplies } from './process-supplies';
 import type { ProcessEntry, ProcessIncident, ProcessKind, ProcessNames, ProcessPart, ProcessSource, ProcessStep,
-  ProcessTarget, ProcessView } from './process-view';
+  ProcessTarget, ProcessView, ProcessWait } from './process-view';
 import { ProcessWaiting } from './process-waiting';
 
 // A process read of one world (ProcessView): made where it is asked for and let go with it, each part of it worked out
@@ -64,6 +65,7 @@ export class Process implements ProcessView {
     return ProcessMemo.once(this.at, `${this.of.id}|${this.at.playerActor ?? 'party'}|steps`,
       () => ProcessSteps.of(this.at, this.advancesBy));
   }
+  get openings(): readonly ProcessWait[] { return ProcessOpenings.of(this.at, this.of); }
   repeats(act: string): boolean {
     const counted = ProcessParts.counted(this.of.when);
     return counted.size > 0 && !!this.at.module.actions.find(a => a.id === act)?.success

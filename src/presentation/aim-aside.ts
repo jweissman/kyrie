@@ -23,7 +23,7 @@ import { VisitedPlaces } from './visited-places';
 import { Itineraries } from './itinerary';
 import { AimDemand } from './aim-demand';
 import { AimStand, type Standing } from './aim-stand';
-import { Processes } from '../process';
+import { Processes, WayBars } from '../process';
 
 // An aim set aside, from anywhere, while its way is barred by a keeper the company has met there and reckons beyond
 // it, and no help is to be had (the coordinator's call, 24 November, on OR-411 with OR-412): its ways lead no more,
@@ -301,7 +301,16 @@ export class AimAside {
       }
       if (at[0] === bar && !byId.get(bar)?.space) { return due ?? this.unfound; }
     }
-    return `The way toward ${name} is known, but nothing here goes on along it now.`;
+    const shut = this.unopened(campaign, here, bar);
+    return shut ? `The way toward ${name} is shut now. ${shut}`
+      : `The way toward ${name} is known, but nothing here goes on along it now.`;
+  }
+  // What keeps the way on from here shut, in its author's words, where it opens only while something is so and no act
+  // waits that out (OR-10561): "The sea is over the causeway."
+  private static unopened(campaign: CampaignView, here: string, to: string): string | undefined {
+    const leg = KnownWays.way(campaign, here, id => id === to, { barred: true })?.legs[0];
+    if (!leg || !campaign.world.test(ModuleWriter.call(WayBars.shut, leg.passage))) { return undefined; }
+    return KnownWays.graph(campaign, false, false, true).get(here)?.find(w => w.passage === leg.passage)?.reason;
   }
   private static been(campaign: CampaignView, place: string): boolean {
     const byId = EntityIndex.of(campaign.module.entities).byId;

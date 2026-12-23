@@ -10,4 +10,4 @@ export { Ways } from './ways';
 export type { WayOpening } from './way-bars';
 export type { WayFind } from './way-finds';
 export type { WayInfo, WayOn, WayStatus } from './ways';
-export type { ProcessStep, ProcessSupply, ProcessTarget, ProcessView, ProcessWaits } from './process-view';
+export type { ProcessStep, ProcessSupply, ProcessTarget, ProcessView, ProcessWait, ProcessWaits } from './process-view';

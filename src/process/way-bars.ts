@@ -1,6 +1,7 @@
 import { type Module, type Operator, type World, type WorldRule, ModuleWriter } from 'kyr-lang';
 import { ProcessMemo } from './process-memo';
-import type { ProcessSource } from './process-view';
+import { ProcessOpenings } from './process-openings';
+import type { ProcessSource, ProcessWait } from './process-view';
 
 // What it takes to open a thing that bars a way, from the state it is in: whether the company has it, and all that any
 // change of it asks for.
@@ -55,6 +56,11 @@ export class WayBars {
     return rule.effects.find(c => c.kind === 'retract' && c.call.name === this.shut)?.call.args[0];
   }
   static readonly shut = 'unopened';
+  // The acts that wait out a way shut now that opens at its hour (the ebb off a causeway), each where it is done.
+  static waits({ world }: At, passage: string): readonly ProcessWait[] {
+    return world.test(ModuleWriter.call(this.shut, passage))
+      ? ProcessOpenings.way({ world, module: world.module }, passage) : [];
+  }
   private static ways(w: World, from: string, to: string): string[] {
     return w.relatedTo('connects', from).filter(l => l.args[2] === to).map(l => l.args[0]!);
   }

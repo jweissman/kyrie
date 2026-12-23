@@ -8,7 +8,7 @@ import { Tiny } from '../support/tiny';
 // Every fact the contract gives is named here: one added or taken away fails to typecheck until it is said.
 const facts: Record<keyof ProcessView, true> = { id: true, kind: true, phase: true, about: true, participants: true,
   places: true, words: true, target: true, waitsOn: true, advancesBy: true, advancedBy: true, steps: true,
-  openIncidents: true, history: true, mightBy: true, leads: true,
+  openings: true, openIncidents: true, history: true, mightBy: true, leads: true,
   repeats: true, placed: true, standing: true, parts: true };
 const waits: Record<keyof ProcessWaits, true> = { calls: true, facts: true, searched: true, learned: true,
   reached: true, barred: true, teachers: true, coin: true, due: true, supply: true };

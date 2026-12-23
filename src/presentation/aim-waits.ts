@@ -2,6 +2,7 @@ import type { CampaignView } from '../campaign-view';
 import { type Objective, EntityIndex } from 'kyr-lang';
 import { Acts, type ProcessStep, Processes } from '../process';
 import { AimLeads } from './aim-leads';
+import { AimPlaced } from './aim-placed';
 import { CompanyRecall } from './company-recall';
 import { Undertakings } from './undertakings';
 import { Knowing } from './knowing';
@@ -71,7 +72,7 @@ export class AimWaits {
   static led(campaign: CampaignView, at: { acts: Promoted[]; cands: Candidate[] }):
     { acts: Promoted[]; continuance: Continuance } | undefined {
     const wait = this.of(campaign);
-    if (!wait) { return undefined; }
+    if (!wait) { return this.opening(campaign, at); }
     const off = at.acts.filter(a => !a.continues && !Promotion.continuing.includes(a.why));
     const open = wait.sleep ? at.cands.filter(c => !c.barred && !c.held) : [];
     const bed = open.find(c => c.whys.includes('night'))
@@ -80,6 +81,18 @@ export class AimWaits {
     const rest = off.filter(a => a.choice !== bed.choice);
     return { acts: Promotion.continued([Promotion.gild(bed), ...rest].slice(0, Promotion.all)),
       continuance: { kind: 'gilded', witness: bed.choice, said: wait.said, need: true } };
+  }
+  // Here, where what the aim waits on opens at its hour: sitting it out is the step (AimPlaced.waited, OR-10561), and
+  // no way on is, back to the inn it had come from.
+  private static opening(campaign: CampaignView, at: { acts: Promoted[]; cands: Candidate[] }):
+    { acts: Promoted[]; continuance: Continuance } | undefined {
+    const def = Undertakings.followed(campaign), wait = def && AimPlaced.waited(campaign, def);
+    if (!wait?.next.includes(Knowing.here(campaign) ?? '')) { return undefined; }
+    const step = at.cands.find(c => !c.barred && !c.held && wait.acts.has(c.does ?? ''));
+    if (!step) { return undefined; }
+    const rest = at.acts.filter(a => a.choice !== step.choice && !a.continues && !Promotion.continuing.includes(a.why));
+    return { acts: Promotion.continued([Promotion.gild(step), ...rest].slice(0, Promotion.all)),
+      continuance: { kind: 'gilded', witness: step.choice } };
   }
   // Weary, a bed to be had (OR-7537; the review of 9 December: a blocking bodily need outranks an aim whose acts are
   // still possible but unwise now): where the aim's step is a way on (a way gone by, a journey set out on: the debt's
