@@ -17,7 +17,8 @@ Module hume "Half the Hive" {
   Measure scentUntil(group). Relation named(group). Relation anointed(group). Relation tasted(group). Measure tastedAt(group).
   Query scented() means named(party) or anointed(party) and scentUntil(party) > watch(clock).
   Query smoking() means holding(party, bee_smoker).
-  Hazard sting "a Sister's sting" means { Deal (2d6) poison damage to ally unless constitution save against (12). }
+  // One sting, and the company runs from the rest into the light: a hurt, not a death.
+  Hazard sting "a Sister's sting" means { Deal (1d4) poison damage to ally unless constitution save against (12). }
   Entity scent_faded: fact "the scent worn off".
   // ── The things of the Wold ──
   Kind wax_cake "a cake of Brow wax" is treasure worth 2 weighing 1 described "A round cake of yellow wax the size of a cheese, stamped with a hexagon. Searchers are paid in it; anyone in Smoke End will take it as money.".

@@ -73,5 +73,6 @@ Module lowwater "Low Water" {
   }
   // A day and a night of the Deep starved, and the Equals come up the culvert in the small hours and take the logs out.
   Relation equalsRose(place).
-  Hazard culvert_flood "The Deep's water" means { Deal (3d6) physical damage to ally unless strength save against (14). }
+  // Its telling puts the company out alive: rolled about, not killed (Tessary's own drowning is the measure: 2d4).
+  Hazard culvert_flood "The Deep's water" means { Deal (2d4) physical damage to ally unless strength save against (14). }
 }
