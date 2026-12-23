@@ -28,7 +28,7 @@
 //   leadsTo         where it is, on the map of whoever has been told
 //   the Topic       somebody of the town asked, once they have said what the matter is there, until the company has been
 //   the Objective   an aim until then
-// Its holes are {innkeeper}, {merchant}, {priest} and {traveller}, the town's people ("{{merchant}}" says their name),
+// Its holes are {innkeeper}, {merchant} and {priest}, people the town keeps ("{{merchant}}" says their name),
 // and {town}, its name. near bound to one of them gives the situation somebody to tell how it ended: a Topic with near,
 // in the situation, when it has. Where no town is near, none of this is written, and the situation goes without.
 //
@@ -191,12 +191,12 @@
 --- pinder_story heifer
   Stage {e}_heifer "the heifer in the pound" of pound-heifer at {pinfold} when been(party, {pinfold}) {
     keeper bound to {e}.
-    near bound to {traveller}.
+    near bound to {merchant}.
   }
   Entity {e}_told: fact "{name} holds a girl's heifer in the pinfold on {heath}.".
   Initially Assert leadsTo({e}_told, {pinfold}).
-  Topic {e}_word with {traveller} "Ask {{traveller}} what is out on the heath" when toldMatter({traveller}, actor) and not been(party, {pinfold}) once {
-    Says "'One heifer in the pen,' says {{traveller}}, 'and a girl on the wall. She would not go home. {name} likes a fine.'".
+  Topic {e}_word with {merchant} "Ask {{merchant}} what is out on the heath" when toldMatter({merchant}, actor) and not been(party, {pinfold}) once {
+    Says "'One heifer in the pen,' says {{merchant}}, 'and a girl on the wall. She would not go home. {name} likes a fine.'".
     On discuss { Assert knows(actor, {e}_told). }
   }
   Objective {e}_go when knows(party, {e}_told) and not been(party, {pinfold}) toward {pinfold} "{{e}_told}".

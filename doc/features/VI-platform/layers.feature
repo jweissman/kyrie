@@ -1736,8 +1736,8 @@ Feature: Architecture and layers
       which a room is added in play by the same planner and an ordinary delta | the owner, 28 December
       (asks/2026-12-28-independent-world.md; DR-358)
     Status: closed (28 Dec, grown-1228: the eight steps of DR-363's order are in. What it named and does not yet do is
-      two rows: OR-10641, a building the planner draws and adds to in play; and OR-10642, a drawn story whose people are
-      found as it begins, by OR-10640. How it came: tried on world-spike-1228, a keep of storeys, rooms, openings and stairs built from slots and
+      two rows: OR-10640, a story about whoever is there as it begins; and OR-10641, a building the planner draws and adds
+      to in play. How it came: tried on world-spike-1228, a keep of storeys, rooms, openings and stairs built from slots and
       tables, sound over 200 seeds, taken by the runtime with nothing parsed, and a room added to it in play as the act's
       own delta. The verdict is to adapt what there is, not to extract a package: the solver reads five members of a
       module (entities, relations, measures, queries, seen), so the tie is a type's; what is missing is OR-10483.
@@ -1826,14 +1826,16 @@ Feature: Architecture and layers
       act makes one (Make): what is missing is a use of the three together, not a mechanism
     When: gamma
 
-  @OR-10642 @P3 @requirement
+  @OR-10642 @P3 @defect
   Scenario: How a drawn story ended is told to somebody who can still be told
-    Wanted: The one a chain's story leaves to be told how it ended (`near`) is found as it begins, among the town's
-      people who are there still, where today it is one of them fixed as the country is drawn, who may since have joined
-      the company | read in data/generation/wild/chains.kyrt while OR-10640 was built, 28 December; not seen in play
-    Status: open (28 Dec): acceptance: with the traveller gone along with the company before the pinfold is come to, the
-      heifer's end can still be told to somebody of the town
-    How: a fact of whose town each of its people is, which only the travellers have (homeOf), and `near bound to ?who`
+    Spec: test/small/element-template.test.ts
+    In: the land's own chains
+    Test: give what is heard and told back to nobody who may have gone along with the company (OR-10642)
+    Wanted: The one a chain's story is heard from, and is to be told how it ended (`near`), is somebody the town keeps;
+      the heifer's was the town's traveller, who may have joined the company by then, so that it was neither heard of
+      nor told back | read in data/generation/wild/chains.kyrt while OR-10640 was built, 28 December; not seen in play
+    Status: closed (28 Dec, near-1228): the merchant's, and the traveller is no longer among those a chain may name, so
+      one that does is refused at its line. OR-10640 was not needed for it, and has no use in the game's own stories yet
     When: M22-beta
 
   @OR-10483 @P2 @requirement
