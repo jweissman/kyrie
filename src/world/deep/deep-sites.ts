@@ -163,10 +163,10 @@ export class DeepSites {
   // longer it stays the likelier: one watch in twenty (one in a hundred had been as good as never; the owner, 26
   // November: far more fighting).
   private static rest(purpose: DeepPurpose, layout: DeepLayout, content: DeepContent[]): string[] {
-    const rooms = layout.levels.flatMap(l => l.rooms);
+    const rooms = layout.levels.flatMap(l => l.rooms), mouth = rooms[0]!.id;
     const restful = rooms.filter(r => purpose.rest?.includes(r.role) || content.some(c => c.room === r && c.special));
     const lines = [...this.kyr('levels', {}), ...this.kyr('hungry', { site: layout.site }),
-      ...this.kyr('homeward', { site: layout.site }),
+      ...this.kyr('homeward', { site: layout.site, mouth }),
       ...rooms.flatMap(r => this.kyr('levelof', { room: r.id, level: layout.levels[r.level]!.id })),
       ...restful.flatMap(r => this.kyr('restful', { room: r.id }))];
     for (const c of content.filter(x => x.dwellers && !x.dwellers.elite && ['savage', 'territorial'].includes(x.dwellers.group.temperament))) {
