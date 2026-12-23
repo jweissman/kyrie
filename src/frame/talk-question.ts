@@ -60,6 +60,9 @@ export interface Question {
   // At the place at rest, each lens over it as the engine asks it (LensQuestion, OR-8098 rule 6): every page of it,
   // each at most four rows, every one of them the engine's.
   lenses?: Partial<Record<Lens, LensAsked>>;
+  // The lens the player holds over the scene, whatever is done and wherever they go, till they put it away
+  // (PlaySession.lens, OR-8539).
+  lens?: Lens;
   // In a fight, its hand as the engine asks it (FightHand, OR-8098 rule 9): every level at most four rows.
   hand?: Hand;
 }

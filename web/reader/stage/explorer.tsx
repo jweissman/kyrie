@@ -4,6 +4,7 @@ import { GlanceStage } from './glance';
 import { Pastime } from './pastime';
 import { Wayfinder } from './wayfinder';
 import { LensFocused } from './lens-focused';
+import { LensHeld } from './lens-held';
 
 export type Part = 'go' | 'look' | 'wait';
 
@@ -14,10 +15,12 @@ export type Part = 'go' | 'look' | 'wait';
 export class Explorer {
   // After something done in it, what is opened stays only while it has something in it: what was done to the last
   // thing at hand (the cart heaved out of the ditch) is told on the place at rest, not in an empty pane over it.
+  // The lens chosen is still the player's, and is turned on again where it holds something (LensHeld, OR-8539).
   static settle(app: ReaderApp) {
     if (app.state.exploring === 'look' && !app.state.pending && !AtHand.of(app).length) {
       app.setState({ exploring: undefined, kept: false, hovered: undefined });
     }
+    LensHeld.told(app);
   }
   // For automation (kyrieMono.inspect): the lens turned on and the page of its question shown, beside the lenses the
   // glance and the question hold.
@@ -38,7 +41,8 @@ export class Explorer {
     return undefined;
   }
   // One opened: what it shows opened in the menu with it (the lengths of a wait, the acts of the thing led with).
-  static open(app: ReaderApp, part?: Part) {
+  static open(app: ReaderApp, part?: Part) { LensHeld.hold(app, LensHeld.of(part)); Explorer.show(app, part); }
+  static show(app: ReaderApp, part?: Part) {
     const held = part === 'look' ? AtHand.led(app, AtHand.of(app)) ?? AtHand.of(app)[0] : undefined;
     // Put away, what was told in it stays told (not said again on the place at rest); opened, it begins afresh. A way
     // touched once in Go… that asked first is asked again (it goes at a click now: see Wayfinder.go), not taken by the
