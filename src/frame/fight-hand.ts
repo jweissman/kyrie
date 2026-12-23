@@ -28,15 +28,20 @@ export class FightHand {
     const onward = this.choices(sections, 'onward')[0];
     if (onward) { return { levels: { [this.top]: [{ title: '', rows: [onward], to: {} }] } }; }
     // Each kind there is, its moves flat (a fold of "other abilities" opened in it, never a list in a list).
+    // The fight fought on (FightPace.on), where it is offered, stands beside the blow, never under More…; the one
+    // turn left to its fighter's own tactics is then among the other moves.
+    const pace = this.choices(sections, 'pace'), on = pace.filter(c => c.id === 'fight:through');
+    const turn = pace.filter(c => !on.includes(c));
     const kinds = this.kinds.flatMap(([id, title]) => {
-      const moves = this.moves(sections, strike, id);
+      const moves = [...this.moves(sections, strike, id), ...id === 'other' && on.length ? turn : []];
       return moves.length ? [{ id, title, moves }] : [];
     });
-    // The hand's first rows: the blow, the words (a call to yield, the way out of a grave fight), each kind, the pace.
+    // The hand's first rows: the blow, the fight fought on, the words (a call to yield, the way out of a grave fight),
+    // each kind, else the pace.
     const words = [...this.choices(sections, 'away'), ...this.choices(sections, 'words')];
     const turns = Object.fromEntries(kinds.map(k => [this.kindId(k.id), k.id]));
-    const all = [...strike.slice(0, 1), ...words, ...kinds.map(k => ({ id: this.kindId(k.id), label: k.title,
-      tone: 'ability' as const })), ...this.choices(sections, 'pace')];
+    const all = [...strike.slice(0, 1), ...on, ...words, ...kinds.map(k => ({ id: this.kindId(k.id), label: k.title,
+      tone: 'ability' as const })), ...on.length ? [] : turn];
     if (all.length <= this.room) {
       levels[this.top] = [{ title: '', rows: all, to: turns }];
       this.kept(levels, kinds, this.top, all);
