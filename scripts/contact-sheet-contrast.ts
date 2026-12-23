@@ -25,8 +25,10 @@ export class SheetContrast {
   static readonly hide = '*, *::first-letter, *::first-line { color: transparent !important; text-shadow: none !important; '
     + '-webkit-text-stroke: 0 !important; caret-color: transparent !important } '
     + '::placeholder { color: transparent !important }';
+  // What is not text drawn for the eye. A page's heading is kept from a screen reader alone, and is seen (OR-10665).
+  static readonly unseen = 'script, style, [aria-hidden="true"]:not(.asked-heading)';
   static async measure(page: Page): Promise<PageContrast> {
-    const lines = await page.evaluate(SheetContrast.lines);
+    const lines = await page.evaluate(SheetContrast.lines, SheetContrast.unseen);
     if (!lines.length) { return { lines: 0, failing: 0, worst: [] }; }
     await page.evaluate((css: string) => {
       const style = document.createElement('style');
@@ -67,11 +69,11 @@ export class SheetContrast {
   // In the page: every visible line of text, by its text node's own line boxes (Range.getClientRects), within the
   // window and what clips it; its colour with its alpha and its ancestors' opacity; whether it is large.
   // (A property, not a method: Playwright sends a function's own source to the page, and a method's is no expression.)
-  private static readonly lines = (): Drawn[] => {
+  private static readonly lines = (unseen: string): Drawn[] => {
     const out: Drawn[] = [], walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let n = walker.nextNode(); n && out.length < 400; n = walker.nextNode()) {
       const el = n.parentElement, text = n.textContent?.replace(/\s+/g, ' ').trim() ?? '';
-      if (!el || !text || el.closest('script, style, [aria-hidden="true"]')) { continue; }
+      if (!el || !text || el.closest(unseen)) { continue; }
       const st = getComputedStyle(el);
       if (st.visibility !== 'visible' || st.display === 'none') { continue; }
       let opacity = 1;

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { SheetContrast, type ContrastLine } from '../../scripts/contact-sheet-contrast';
 import { SheetRatchet } from '../../scripts/contact-sheet-ratchet';
 import type { SheetShot } from '../../scripts/contact-sheet-camera';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { Ratchets } from '../../scripts/ratchet-ledger';
@@ -25,6 +25,21 @@ describe('a line\'s contrast', () => {
   it('lays a translucent text over each pixel', () => {
     expect(SheetContrast.ratio([255, 255, 255, 0.5], [[0, 0, 0]]))
       .toBeLessThan(SheetContrast.ratio([255, 255, 255, 1], [[0, 0, 0]]));
+  });
+});
+// The headings of a place's later pages had been dim words on the painting itself, unseen against a sky, and passed
+// over here as hidden, which they are from a screen reader alone (OR-10665).
+describe('a page\'s heading', () => {
+  it('is a line the contrast reads, and holds AA on its own ground over the brightest painting', () => {
+    expect(SheetContrast.unseen).toContain(':not(.asked-heading)');
+    const at = (file: string) => readFileSync(join(import.meta.dir, '../../web/reader', file), 'utf8');
+    const rule = /li\.asked-heading \{([^}]*)\}/.exec(at('menu.css'))![1]!;
+    const [r, g, b, a] = /background: rgba\(([^)]*)\)/.exec(rule)![1]!.split(',').map(Number) as
+      [number, number, number, number];
+    expect(rule).toContain('color: var(--dim)');
+    const dim = /--dim: #(\w\w)(\w\w)(\w\w)/.exec(at('foundations.css'))!.slice(1).map(x => parseInt(x, 16));
+    const over = [r, g, b].map(x => x * a + 255 * (1 - a));
+    expect(SheetContrast.ratio([...dim, 1], [over])).toBeGreaterThan(4.5);
   });
 });
 // A place's head held at AA on every page pictured (OR-2485: SheetRatchet.heads), whatever the run's count.
