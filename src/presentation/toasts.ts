@@ -110,7 +110,7 @@ export class Toasts {
   }
   private static people(of: readonly Come[]): Toast[] {
     return of.flatMap((c): Toast[] => c.kind === 'joined' || c.kind === 'parted' ? [{ id: `${c.kind}:${c.who}`,
-      kind: 'person', of: [c], text: `${c.name} ${c.kind === 'joined' ? 'joined' : 'left'}` }] : []);
+      kind: 'person', of: [c], text: `${c.name} ${c.kind === 'joined' ? 'joined' : c.place ? 'left behind' : 'left'}` }] : []);
   }
   // Whose regard for the company moved, and which way (ToldRegard): those moved alike said together, once each.
   private static regard(of: readonly Come[]): Toast[] {

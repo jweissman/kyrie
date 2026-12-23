@@ -134,9 +134,11 @@ export class ToldConsequences {
   }
   private static people(left: readonly ActConsequence[]): string[] {
     const joined = left.flatMap(c => c.kind === 'joined' ? [c.name] : []);
-    const parted = left.flatMap(c => c.kind === 'parted' ? [c.name] : []);
+    const parted = left.flatMap(c => c.kind === 'parted' && !c.place ? [c.name] : []);
+    // Left behind where they are, still the company's to come back for (OR-10870).
+    const behind = left.flatMap(c => c.kind === 'parted' && c.place ? [`${c.name} is left behind at ${c.place}`] : []);
     return [...joined.length ? [`${Words.listed(joined)} ${joined.length === 1 ? 'joins' : 'join'} you`] : [],
-      ...parted.length ? [`${Words.listed(parted)} ${parted.length === 1 ? 'leaves' : 'leave'} you`] : []];
+      ...parted.length ? [`${Words.listed(parted)} ${parted.length === 1 ? 'leaves' : 'leave'} you`] : [], ...behind];
   }
   // A spell or art no line said was learned, by whoever has it now: "you learn Meteor Swarm" (OR-8575).
   private static learned(campaign: CampaignView, left: readonly ActConsequence[], solo: boolean): string[] {

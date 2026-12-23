@@ -69,12 +69,17 @@ export class DeepRooms {
     return (ids ?? []).map(id => ` Variant ${id}.`).join('');
   }
   // A device among the dwellers, as Orsino sets one in a fifth of its encounters, of the kind the place keeps (a tomb's
-  // charge, a temple's ward): set where it stands, and never a creature (data/catalog/devices.json).
+  // charge, a temple's ward): a thing with its own acts, never someone to fight (OR-10873).
   private static device(room: string, level: number, purpose: DeepPurpose): string[] {
     const kinds = purpose.devices ?? [], draw = new Draw(`${room}:device`);
     if (!kinds.length || !draw.chance(0.2)) { return []; }
-    const d = kinds[Math.floor(draw.next() * kinds.length)]!, q = this.q;
-    return this.section('device', { room, label: q(d.label), role: q(d.role), device: d.id, level: String(level) });
+    return this.placed(kinds[Math.floor(draw.next() * kinds.length)]!, room, level);
+  }
+  // One of them in a room, by its kind's section.
+  static placed(d: NonNullable<DeepPurpose['devices']>[number], room: string, level: number): string[] {
+    const q = this.q;
+    return this.section(d.kind, { id: `${room}_device`, room, label: q(d.label), seen: q(d.seen), the: d.label.replace(/^an? /, 'the '),
+      called: d.label.replace(/^an? /, 'The '), harm: `${Math.min(6, 1 + Math.floor(level / 2))}d6` });
   }
   // A casket with a riddle on its lid and four words with a hollow beside each; the right one opens it.
   private static casket(room: string, at: { difficulty: string; purpose: DeepPurpose }): string[] {

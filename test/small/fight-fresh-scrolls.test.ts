@@ -14,7 +14,7 @@ import type { ReaderApp } from '../../web/reader/reader-app';
 // five lines of Fresh at 390 by 844) had filled the turn's fixed region while the telling's heading, shrunk to no
 // height above it, stood over its first lines ("The fight", "Whole fight" over "The banshee II uses Rapid Strike…").
 // The decided layout: the heading keeps its height and never shrinks; Fresh's lines scroll within the turn's fixed
-// region, the newest at its foot (Scrolled.useEnd), what came before under a fade at its head; the rows never move; and
+// region, from the company's own act (OR-10872), what goes on under a fade at its foot; the rows never move; and
 // on a wide screen the telling over the rows fades at its foot and head where it holds more. The sheets' fight walk
 // measures it in a browser after each blow (FightFit: no words over words); this is its cheap floor, the markup and
 // the rules.
@@ -55,10 +55,11 @@ describe('the newest lines in the turn\'s own room, never under the telling\'s h
     const head = html.indexOf('class="telling-head"'), turn = html.indexOf('<div class="turn">');
     expect(head).toBeGreaterThan(0);
     expect(turn).toBeGreaterThan(head);
-    // Fresh the turn's first child, the newest two exchanges in it, whose turn after them.
+    // Fresh the turn's first child, the company's act and both answers in it, whose turn after them.
     expect(html.slice(turn)).toMatch(/^<div class="turn"><div class="fresh" aria-live="polite" data-region="fresh">/);
     const fresh = html.slice(turn, html.indexOf('<p class="now"', turn));
-    expect((fresh.match(/class="told latest"/g) ?? []).length).toBe(2);
+    expect((fresh.match(/class="told latest"/g) ?? []).length).toBe(3);
+    expect(fresh.indexOf('Ilse strikes.')).toBeLessThan(fresh.indexOf('Rapid Strike'));
   });
   // The whole fight read, its newest lines are the log's alone (impatient-presser-v3-1, P17, OR-10180): said again
   // under it, a bite of the round before had read as a second account of a blow in the round that had none.
@@ -66,7 +67,7 @@ describe('the newest lines in the turn\'s own room, never under the telling\'s h
     const app = { state: { frame: long() }, menu: { choices: [], sections: [] } } as unknown as ReaderApp;
     const fresh = (reading: boolean) => renderToStaticMarkup(createElement(FightStage.Fresh, { app, reading }));
     expect([(fresh(false).match(/told latest/g) ?? []).length, (fresh(true).match(/told latest/g) ?? []).length])
-      .toEqual([2, 0]);
+      .toEqual([3, 0]);
   });
   it('keeps the heading\'s height, and scrolls Fresh within the turn\'s fixed region, faded at its head', () => {
     // The heading never shrinks (the telling as tall as its heading, whatever the page lacks room for).
@@ -79,6 +80,7 @@ describe('the newest lines in the turn\'s own room, never under the telling\'s h
       + 'flex-flow: column nowrap; justify-content: flex-end;[^}]*overflow: hidden; \\}'));
     expect(narrow).toContain('.fight .turn .fresh { flex: 0 1 auto; min-height: 0; overflow-y: auto;');
     expect(narrow).toContain('.fight .turn .fresh[data-above] { mask-image: linear-gradient(180deg, transparent, #000 8px); }');
+    expect(narrow).toContain('.fight .turn .fresh[data-more]:not([data-above]) { mask-image: linear-gradient(0deg, transparent, #000 8px); }');
     // On a wide screen the telling over the rows fades where it goes on, as the field does.
     expect(css).toContain('.fight .telling > .beat[data-more] { mask-image: linear-gradient(180deg, #000 calc(100% - 36px), #000d); }');
     expect(css).toContain('.fight .telling > .beat[data-above] { mask-image: linear-gradient(180deg, #000d, #000 36px); }');

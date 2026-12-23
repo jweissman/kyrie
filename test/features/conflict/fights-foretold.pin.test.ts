@@ -146,12 +146,15 @@ const nearLevel = async () => {
 it('tells a level earned in a command\'s first fight where the command is told, and counts both fights\' cost', async () => {
   const j = await nearLevel(), c = j.campaign;
   j.put('party', 'region__s1_ud_haulage_chute_foot');
-  j.assert('assails', 'region__s1_ud_haulage_chute_foot_device', c.playerActor!);
+  // Whoever keeps the way in come down on it after: the charge that had is a thing now, and no foe (OR-10873).
+  const after = 'region__s1_ud_adit_mouth_dwellers';
+  j.put(after, 'region__s1_ud_haulage_chute_foot');
+  j.assert('assails', after, c.playerActor!);
   const walk = new ToldWalk(j), slump = j.choices().find(o => /dwellers/.test(o.command))!;
   let last: Battle | undefined;
   const how = (b: Battle) => { last = b; return PlaySession.auto(b); };
   await walk.turn(() => j.perform(slump.command, slump.label, undefined, how), slump.label);
-  // Two fights in one command: the slump's, then the charge's.
+  // Two fights in one command: the slump's, then theirs.
   expect(c.history.at(-1)!.prelude?.action).toMatch(/dwellers/);
   expect(walk.breaches.filter(b => /drawn by no client/.test(b))).toEqual([]);
   expect(walk.breaches.filter(b => /level 2/.test(b))).toEqual([]);

@@ -8,6 +8,7 @@ import { Barks } from '../narrative/barks';
 import type { BattleState, CombatEvent, Fighter } from '../model';
 import { ItemCatalog } from '../item-catalog';
 import { ItemNames } from 'kyr-lang';
+import { ToldApart } from './told-apart';
 
 // One exchange: what was told, the dice behind it, the round it fell in, and who acted (if anyone did); told as one
 // line of its actor's (the owner, 26 November, the combat experiment's legibility: "one line per actor, cause then
@@ -92,7 +93,17 @@ export class CombatTelling {
   }
   // What is rolled for, whose numbers say how a blow fell.
   private static readonly rolled = new Set<CombatEvent['type']>(['attack', 'damage', 'save', 'check']);
-  private static tell(g: Group, round: number, told: CombatTelling, bark?: string): Telling {
+  // Several of one name in it are told apart in it (ToldApart): one swing's four bats had been one bat, struck four times.
+  private static tell(g: Group, round: number, all: CombatTelling, bark?: string): Telling {
+    const apart = ToldApart.of(g.events, all.state), told = apart.names.length
+      ? new CombatTelling(apart.state, all.unsaid) : all;
+    const t = this.telling(g, round, told, bark), as = (text: string) => ToldApart.introduced(text, apart.names);
+    if (told === all) { return t; }
+    return { ...t, text: as(t.text), ...t.cause ? { cause: as(t.cause) } : {},
+      ...t.parted ? { parted: { told: as(t.parted.told), logged: as(t.parted.logged) } } : {},
+      ...t.effect ? { effect: ToldApart.introduced(t.effect, apart.names.filter(n => !RegExp(n, 'i').test(t.cause ?? ''))) } : {} };
+  }
+  private static telling(g: Group, round: number, told: CombatTelling, bark?: string): Telling {
     const group = g.events, [first, ...rest] = group;
     // One stepping in front of another is told before the blow they stepped into, and the blow as it fell on them:
     // told after it as "steps in front of Carlin and takes it", a miss had read "bite misses Wenna. Wenna steps in
