@@ -20,19 +20,20 @@ page is corrected. Written 28 December 2026, at the close of M22-beta's fourth r
   - declaration identity from source to receipt;
   - no import going the wrong way.
 
-  What remains of it: make the result complete before anything reads it, read no meaning from words, and put the
-  player behind a contract instead of the campaign's internals.
-- **The frontier is the story layer and typed generation.** Kyr says a self-contained scene well. It cannot yet say a
-  story that persists across scenes, a body that changes form, an inference drawn from evidence, or a generated
-  element that grows stories of its own.
-  - The next leap is one runtime object, an undertaking: thread, commitment and a situation's scope in one, lifted
-    from semantic records Kyr already keeps.
-  - Beside it, generation must become typed and keyed by identity.
-- **The content waits on that.** 84% of 1.58M words of content are 24 hand-written adventures. Gamma dissolves them
-  into a library the world rolls on.
+  What remains of it: the player's own reading of the runtime narrowed to its contract (82 of its 414 files still
+  import the campaign), and its specs taken off the campaign's internals.
+- **The frontier is what a story can be about.** Kyr now says a story that is left and taken up again, one the world
+  draws and begins by what happens, a conclusion drawn from evidence, and a chain of generated things that brings
+  stories of its own, its mistakes told at their lines. It cannot yet say a body that changes form, a thing that becomes
+  other things, or a company of two roles acting as one.
+  - Those are gamma's new forms; what the probes lack for them is OR-10600 to OR-10605.
+  - Beside them, the measures of regard each adventure keeps for itself become the world's (OR-10580).
+- **The content is to be dissolved into them.** 84% of 1.58M words of content are 24 hand-written adventures. Gamma
+  turns them into a library the world rolls on.
 - **The product's question stands over it all:** would a player willingly make a fifth expedition? Not yet (cold play's
   median 39 of 100; the start 5 s against a 1 s direction).
-- **Next:** r5 closes the maturity gaps that hold back expressivity. Then gamma builds with Kyrie, not Kyrie.
+- **Next:** r5's seven gaps are closed, and one confirming cold run ends it on 4 January. Then gamma builds with Kyrie,
+  not Kyrie.
 
 ## 2. The map
 
@@ -360,10 +361,10 @@ Each stop is one component, in the order a game flows through them. Each ends wi
 
   | Measure | Direction | Latest |
   |---|---|---|
-  | A decision | under 15 ms | about 17–22 ms |
-  | A turn with no journey | under 30 ms | about 63–86 ms |
-  | A journey leg | under 5 ms | about 17–30 ms |
-  | A new life to its first frame | under 1 s | about 4.7–5 s, 4.3 s of it drawing and composing the country |
+  | A decision | under 15 ms | 14–22 ms, by the runner |
+  | A turn with no journey | under 30 ms | 58–94 ms |
+  | A journey leg | under 5 ms | 14–21 ms |
+  | A new life to its first frame | under 1 s | 3.5–5 s, most of it drawing and composing the country |
 
   The targets are a direction, each said unmet while it is (the owner, 18 December).
 - **Next:** the start under a prepared snapshot (r5). Deferral of whatever the first frame does not need. Stage B's
@@ -611,11 +612,11 @@ author, and C's undertaking; gamma is the rest of C, and D.**
 | Trust | told breaches, gold breaches, client parity: all 0 |
 | Maturity | properties 1, 2, 6 hold; 4 mostly; 5 partly; 3 for processes and ways alone; language gates 7 of 7 |
 | Expressivity | of 20 probes: 1 ripe, 3 near-ripe, 13 green, 3 represented |
-| Spine | the extraction gate: 4 of 6 conditions met; 130 word reads, counted over the campaign and the rules as well, none deciding anything (OR-9547); 82 player files of 412 import the campaign |
+| Spine | the extraction gate: 4 of 6 conditions met; 129 word reads, counted over the campaign and the rules as well, none deciding anything (OR-9547); 82 player files of 414 import the campaign |
 | Generation | choice keyed everywhere (OR-10361); four chains typed, three as data alone; the travellers' homes, kin and knowledge bound by the planner (OR-10482); the other templates not; a mistake in any told at its line (OR-8707) |
 | Features | 144 of 322 capabilities done |
 | Played quality | cold play median 39 of 100, none above 60 |
-| Responsiveness | 0 of 6 targets met; a new life's first frame 3.5 s; one made ahead shown in 0.16 s, its first press in 1.8 |
+| Responsiveness | one of 6 targets met, and only on the latest night: a decision at 14 ms; a new life's first frame 3.5 s; one made ahead shown in 0.16 s, its first press in 1.8 |
 | The corpus | 1.58M words against a 500k budget; adventures 84% |
 
 - **r5** ([r5.md](architecture/mission-22/beta/r5.md)) closes the maturity gaps that hold back expressivity (DR-360), and ends on
@@ -624,8 +625,9 @@ author, and C's undertaking; gamma is the rest of C, and D.**
 - **Gamma** ([gamma/COMMISSION.md](architecture/mission-22/gamma/COMMISSION.md)) is maximal creative expansion
   through the machinery: Stages C and D, the adventures decomposed, the atlas's proving cases, and the marginal cost
   of content falling.
-- **How we work:** one builder at a time; one landing queue; ratchets that only fall on main; the owner's words kept
-  verbatim; lessons kept only as mechanisms ([doc/dev/workflow.md](dev/workflow.md)).
+- **How we work:** helpers build on branches of their own; one lead lands, one at a time (DR-352); ratchets that only
+  fall on main; the owner's words kept verbatim; lessons kept only as mechanisms
+  ([doc/dev/workflow.md](dev/workflow.md)).
 
 ## 9. Open decisions
 
