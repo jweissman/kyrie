@@ -152,8 +152,8 @@ describe('Tethys, led by its gold', () => {
     expect([...turned].filter(([, most]) => most > 4)).toEqual([]);
     expect(turned.size).toBeGreaterThanOrEqual(5);
     expect([...self].filter(l => /clamp|core|shuttle|Okafor|Malvane/.test(l))).toEqual([]);
-    expect([...self].filter(l => /^Search/.test(l))).toEqual([]);
-    expect([...self]).toContain('Wait an hour');
+    expect([...self].filter(l => /^(Search|Wait)/.test(l))).toEqual([]);
+    expect([...self]).toContain('Your character');
   }, 60000);
 });
 

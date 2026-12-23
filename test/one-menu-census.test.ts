@@ -83,6 +83,7 @@ describe('every resting page of the census walks', () => {
       // holds it above: before OR-1495 Something else… had turned through 10.2, 6.9 and 8.8). Raised on purpose on 19
       // December by OR-8724 (doc/design/menu-items.md rule 3, "Back is the fourth"): every page after the four holds
       // three acts and Back, so the same rows take a third more pages (gold 7.7 to 9, mage 6 to 7, warrior 7.5 to 9.2).
+      // Lowered on 28 December (gold 7.5, mage 6.9, warrior 8.7): a kind begins where the last page has room (OR-8658).
       const ceiling = (kept as Record<string, { value: number } | undefined>)[`menu-pages.${w.name}`]?.value ?? 6;
       expect(Number(mean(paged.map(p => p.of)))).toBeLessThanOrEqual(ceiling);
       console.log(`${w.name}: acts across the hex held open by the world: ${across}`);
@@ -162,7 +163,7 @@ describe('every page of the census walks, by its kind', () => {
       }
     }
     // Every kind the walks are to reach, reached.
-    expect((['rest', 'lens', 'talk', 'trade', 'fight'] as Kind[]).filter(k => !t[k].pages)).toEqual([]);
+    expect((['rest', 'self', 'lens', 'talk', 'trade', 'fight'] as Kind[]).filter(k => !t[k].pages)).toEqual([]);
     expect(over).toEqual([]);
   });
 });

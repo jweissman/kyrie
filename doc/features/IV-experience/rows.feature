@@ -1313,7 +1313,19 @@ Feature: Rows, lenses and the frame
       doesn't count as 'yourself' (there should be a separate 'time' lens)": the self lens marked as the self, not by
       the calling's emblem; waiting and the turning of the day under a time lens of their own; part of OR-8629's audit
       | the owner's play, 15 December, night (asks/2026-12-15-playtest-night.md (archived: docs-decisions-2026-12-28))
-    Status: open (15 Dec)
+    Spec: test/small/place-one-page-after.test.ts
+    In: the rest past the four
+    Test: has waits under Time, an act done at the place among its things, and neither among the company's own
+    When: M22-beta, Game
+
+  @OR-10664 @P2 @requirement
+  Scenario: The place's later pages turned by a counted More…
+    Wanted: past the four, a page of the place turned by a row among its four, as Yourself's pages and a focus's are
+      (doc/design/menu-items.md rules 1, 2 and 6): with three acts, Back and a "Next page" control beside them, such a
+      page has five things to press. Met in the dark, where no lens is out, and on the Spectrum. It costs one of the
+      three acts on each page, so the pages a place takes are measured before and after | next-1228, 28 December
+      (split from OR-8658)
+    Status: open (28 Dec)
     When: M22-beta, Game
 
   @OR-8667 @P1 @requirement
