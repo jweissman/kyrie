@@ -209,9 +209,9 @@ Feature: Markets and prices
     Status: closed (1 Dec, boredom2-1201): the Company's old hand, a cleric of the fourth rank, comes up to the board's
       fire on the company's first return. Her hire rose from 150 to 300 coin in r5. She waits until the purse holds it
       (data/generation/town/notice.kyrt, returnveteran). In the original s0 reading at 150, the company saves for four trips,
-      takes her on, and on the sixth trip fights the band it had gone round without her. The economy's flatness, held
-      by scripts/economy-loop.json: 465 coin piled at the fifth return before, 315 after; 12% of the third to fifth
-      trips' earnings spent before, 43% after (doc/design/economy-1201.md (archived: docs-prune-2026-12-28))
+      takes her on, and on the sixth trip fights the band it had gone round without her. The economy's flatness
+      is read against the same life without her (OR-6800): on s4, 90 coin piled at the fifth return against 469
+      (doc/design/economy-1201.md (archived: docs-prune-2026-12-28))
     When: M22-beta, Game
 
   @OR-7946 @P2 @direction
