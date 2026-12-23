@@ -48,6 +48,7 @@
     {"path":"scripts/turn-attribution.last.json","producer":"scripts/turn-attribution.ts","when":"on-demand"},
     {"path":"src/canon/perks.read.generated.json","producer":"scripts/perk-reading.ts","when":"install"},
     {"path":"web/bundles.generated.json","producer":"scripts/build-bundles.ts","when":"install"},
+    {"path":"web/heads.generated.json","producer":"scripts/build-bundles.ts","when":"install"},
     {"path":"web/lookbook/rows.generated.json","producer":"src/cli/lookbook.ts","when":"on-demand"}
  ]
 }

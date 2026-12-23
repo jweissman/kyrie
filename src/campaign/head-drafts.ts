@@ -1,10 +1,10 @@
-import { ParseCache, TextHash, type Module, type VocabularyContext } from 'kyr-lang';
+import type { KindsMade, Module, VocabularyContext } from 'kyr-lang';
 import { ModuleKinds } from '../rules/module-kinds';
 import { Costs } from '../costs';
 import type { BundleSource } from './bundle-source';
-import { DeclaredChoices } from './declared-choices';
 import type { InstalledModule } from './definition';
-import { ModuleBundle, type BundleManifest, type BundleRequest } from './module-bundle';
+import { HeadsText } from './heads-text';
+import { ModuleBundle, type BundleRequest } from './module-bundle';
 import { ModuleInstallations } from './module-installations';
 import { ModuleNamespace, type ModuleDraft } from './module-namespace';
 
@@ -12,25 +12,35 @@ import { ModuleNamespace, type ModuleDraft } from './module-namespace';
 // still an installation of its own by its record (OR-9821). Installed one by one, fifty-nine heads had each been read,
 // composed with the whole of the shared rules, named and joined to the world: two seconds of a warm start for what
 // adds to the world a tenth of what each was composed with. A head declares, does nothing and draws nothing, so what
-// the heads come to is the same in every world but for their seeds: worked out once, kept where the process keeps its
-// parses (ParseCache.store) by the heads' texts and the engine's content, and given each world's seed as it is taken.
-// Of the shared rules it keeps nothing: the country has them (both are played by the standard set).
-interface Kept {
-  module: Module; actors: Draft['actors']; creatures: Draft['creatures']; records: InstalledModule[];
+// each comes to is the same in every world but for its seed: made once, as the site and the bundles are built, and
+// read from there by every start (built; OR-9541: making them reads every adventure's scripts, some seventeen seconds,
+// which no page and no first start may pay). Of the shared rules they keep nothing: the country has them (both are
+// played by the standard set).
+export interface HeadPart {
+  lists: Pick<Module, 'kinds' | 'entities' | 'relations' | 'measures' | 'queries' | 'initial'>;
+  seen?: Module['seen']; semantic?: Module['semantic']; catalog?: KindsMade;
+  actors: Draft['actors']; creatures: Draft['creatures']; record: InstalledModule;
   imports: string[]; roles: NonNullable<ModuleDraft['roles']>;
-  // The kinds of item of their own the country gave to something else, so that they were named apart from it.
-  apart: string[];
 }
+// Each head made, by its installation.
+export type HeadParts = Record<string, HeadPart>;
+// Where the heads made are read from, as text, read afresh each time so that what a world is given is its own: none
+// where none were made, or by another state of the engine or its data. And where those made for want of any are kept.
+export interface HeadsBuilt { read(): string | undefined; write?(text: string): void }
 type Draft = NonNullable<ModuleDraft['instance']['campaign']>;
 interface Joining {
   seed: string; module: Module; installed: InstalledModule[]; vocabulary: VocabularyContext;
 }
 export class HeadDrafts {
   static readonly id = 'heads';
-  // What the engine and its data are (a hash), given by whoever has heads drawn (scripts/performance/heads-start
-  // today; each root, once a world has them: StartSnapshotFiles.hash, or the page's KYRIE_CONTENT): what is kept here
-  // is made by the engine's own code and catalogs, not the language's alone. None, and nothing is kept.
-  static content?: () => string;
+  // Given by each root (NodeBoot: HeadsFile; the page's worker: what its engine was built with).
+  static built?: HeadsBuilt;
+  private static parts(): HeadParts {
+    const text = this.built?.read();
+    return text ? HeadsText.read(text) : {};
+  }
+  // The installations whose heads were made ahead, so that none of their files is asked for (AdventureHeads.drawn).
+  static ahead(): ReadonlySet<string> { return new Set(Object.keys(this.parts())); }
   // One request for all the heads among a world's.
   static request(modules: readonly BundleRequest[]): BundleRequest {
     const heads = modules.filter(m => m.head);
@@ -44,36 +54,21 @@ export class HeadDrafts {
       source), { id: this.id }) : ModuleBundle.load(request, at, source);
   }
   static async of(requests: readonly BundleRequest[], world: Joining, source: BundleSource): Promise<ModuleDraft> {
-    const key = this.content && ParseCache.store ? await this.key(requests, source) : undefined;
-    const known = key ? ParseCache.store!.get(key) as unknown as Kept | undefined : undefined;
-    if (known && this.apart(known.module, world.module).join() === known.apart.join()) {
-      const kept = ParseCache.store!.copies ? known : structuredClone(known);
-      world.vocabulary.install(kept.module.catalog);
-      return this.draft(kept, world.seed);
+    const parts = this.parts(), missing = requests.filter(r => !(r.id in parts));
+    if (missing.length) {
+      Object.assign(parts, await this.made(missing, world, source));
+      this.built?.write?.(HeadsText.of(parts));
     }
-    const made = await this.made(requests, world, source);
-    if (key) { ParseCache.store!.set(key, structuredClone(made) as unknown as Module); }
-    return this.draft(made, world.seed);
+    // One whose own kind of thing the world has as something else (ModuleNamespace.renamed) is left out, its province
+    // as it was before heads were drawn: come to, it is installed whole. No kit's is today (test/consequence-census).
+    const taken = world.module.catalog?.items ?? {};
+    const mine = requests.map(r => parts[r.id]!).filter(p => !Object.entries(p.catalog?.items ?? {})
+      .some(([id, kind]) => taken[id] && ModuleKinds.differs(taken[id], kind)));
+    world.vocabulary.install(ModuleKinds.merge(...mine.map(p => p.catalog)).catalog);
+    return this.draft(mine, world.seed);
   }
-  private static async key(requests: readonly BundleRequest[], source: BundleSource): Promise<string> {
-    const texts = await Promise.all(requests.map(async r => {
-      const path = source.resolve(r.bundle), manifest = await source.read(path);
-      const own = [(JSON.parse(manifest) as BundleManifest).source].flat();
-      return [r.id, r.within ?? '', JSON.stringify(r.imports), manifest,
-        ...await Promise.all(own.map(s => source.read(source.resolve(s, path))))].join('\u0001');
-    }));
-    return `\u0005heads:${this.content!()}:${TextHash.of(texts.join('\u0001'))}`;
-  }
-  // The kinds of item the heads declare that the world has as something else (ModuleNamespace.renamed).
-  private static apart(heads: Module, world: Module): string[] {
-    const taken = world.catalog?.items ?? {};
-    return Object.entries(heads.catalog?.items ?? {}).flatMap(([id, kind]) => {
-      const had = taken[DeclaredChoices.bare(id)];
-      return had && ModuleKinds.differs(had, kind) ? [id] : [];
-    });
-  }
-  // Each head loaded as an installation is, and what they declare joined.
-  private static async made(requests: readonly BundleRequest[], world: Joining, source: BundleSource): Promise<Kept> {
+  // Each head loaded as an installation is, and what each declares.
+  static async made(requests: readonly BundleRequest[], world: Joining, source: BundleSource): Promise<HeadParts> {
     const drafts: ModuleDraft[] = [];
     let kinds = world.module.catalog;
     for (const request of requests) {
@@ -85,13 +80,18 @@ export class HeadDrafts {
       kinds = ModuleKinds.merge(kinds, draft.instance.module.catalog).catalog;
       drafts.push(draft);
     }
-    const roles = new Map(drafts.flatMap(d => (d.roles ?? []).map(r => [JSON.stringify(r), r])));
-    const module = this.joined(drafts);
-    return { module, actors: drafts.flatMap(d => d.instance.campaign!.actors),
-      creatures: drafts.flatMap(d => d.instance.campaign!.creatures),
-      records: drafts.map(d => ModuleNamespace.record(d, 0)),
-      imports: [...new Set(drafts.flatMap(d => d.imports))], roles: [...roles.values()],
-      apart: this.apart(module, world.module) };
+    const rules = new Set(drafts.flatMap(d => [...d.ruleEntities ?? []]));
+    return Object.fromEntries(drafts.map(d => [d.id, this.part(d, rules)]));
+  }
+  // What a head declares, without the shared rules' declarations (named without an installation's scope): the world's.
+  private static part(d: ModuleDraft, rules: ReadonlySet<string>): HeadPart {
+    const m = d.instance.module, campaign = d.instance.campaign!;
+    return { lists: { kinds: m.kinds.filter(this.scoped), entities: m.entities.filter(e => !rules.has(e.id)),
+      relations: this.named(m.relations), measures: this.named(m.measures), queries: this.named(m.queries),
+      initial: m.initial },
+    ...m.seen ? { seen: m.seen } : {}, ...m.semantic?.length ? { semantic: m.semantic } : {},
+    ...m.catalog ? { catalog: m.catalog } : {}, actors: campaign.actors, creatures: campaign.creatures,
+    record: ModuleNamespace.record(d, 0), imports: d.imports, roles: d.roles ?? [] };
   }
   // What is kept for every world is what every world is given alike: a head that did anything, or drew on the world's
   // seed for more than its people's bodies, could not be.
@@ -103,47 +103,41 @@ export class HeadDrafts {
     }
   }
   private static scoped(this: void, name: string): boolean { return name.includes('__'); }
+  private static named<T extends { name: string }>(list: T[]): T[] { return list.filter(x => this.scoped(x.name)); }
   private static own<T>(lists: (T[] | undefined)[], id: (x: T) => string): T[] {
     const by = new Map<string, T>();
     for (const x of lists.flatMap(l => l ?? [])) { if (!by.has(id(x))) { by.set(id(x), x); } }
     return [...by.values()];
   }
-  private static named<T extends { name: string }>(lists: (T[] | undefined)[]): T[] {
-    return this.own(lists, x => x.name).filter(x => this.scoped(x.name));
-  }
-  private static ided<T extends { id: string }>(lists: (T[] | undefined)[]): T[] {
-    return this.own(lists, x => x.id).filter(x => this.scoped(x.id));
-  }
-  // The heads' declarations in their order, each once, without the shared rules' (named without an installation's
-  // scope): those the world has.
-  private static joined(drafts: readonly ModuleDraft[]): Module {
-    const modules = drafts.map(d => d.instance.module), first = modules[0]!;
-    const rules = new Set(drafts.flatMap(d => [...d.ruleEntities ?? []]));
-    const actions = this.ided(modules.map(m => m.actions)), semantic = modules.flatMap(m => m.semantic ?? []);
-    return { ...first, id: this.id, name: this.id,
-      kinds: [...new Set(modules.flatMap(m => m.kinds))].filter(this.scoped),
-      entities: this.own(modules.map(m => m.entities), e => e.id).filter(e => !rules.has(e.id)),
-      relations: this.named(modules.map(m => m.relations)), measures: this.named(modules.map(m => m.measures)),
-      queries: this.named(modules.map(m => m.queries)), rules: this.ided(modules.map(m => m.rules)), actions,
-      observations: this.ided(modules.map(m => m.observations)), objectives: this.ided(modules.map(m => m.objectives)),
-      pursuits: modules.flatMap(m => m.pursuits ?? []), ...semantic.length ? { semantic } : {},
-      initial: this.own([modules.flatMap(m => m.initial)], c => JSON.stringify(c)),
-      ...modules.some(m => m.seen) ? { seen: Object.assign({}, ...modules.map(m => m.seen)) as Module['seen'] } : {},
-      ...ModuleKinds.merge(...modules.map(m => m.catalog)) };
+  // The heads' declarations in their order, each once.
+  private static joined(parts: readonly HeadPart[]): Module {
+    const lists = parts.map(p => p.lists), semantic = parts.flatMap(p => p.semantic ?? []);
+    return { id: this.id, name: this.id, description: '', goal: { kind: 'boolean', value: false },
+      budget: { kind: 'number', value: 0 },
+      kinds: [...new Set(lists.flatMap(l => l.kinds))], entities: this.own(lists.map(l => l.entities), e => e.id),
+      relations: this.own(lists.map(l => l.relations), x => x.name),
+      measures: this.own(lists.map(l => l.measures), x => x.name),
+      queries: this.own(lists.map(l => l.queries), x => x.name),
+      initial: this.own(lists.map(l => l.initial), c => JSON.stringify(c)),
+      rules: [], actions: [], observations: [], objectives: [], pursuits: [], ...semantic.length ? { semantic } : {},
+      ...parts.some(p => p.seen) ? { seen: Object.assign({}, ...parts.map(p => p.seen)) as Module['seen'] } : {},
+      ...ModuleKinds.merge(...parts.map(p => p.catalog)) };
   }
   // A person's or a beast's seed, its installation's with its own after it.
   private static reseeded(seed = '', seeds: ReadonlyMap<string, string>): string {
     const at = seed.lastIndexOf(':creature:'), of = seed.slice(0, at);
     return at < 0 ? seed : `${seeds.get(of) ?? of}${seed.slice(at)}`;
   }
-  // The kept draft as a world of this seed takes it: its people's bodies drawn on the world's own.
-  private static draft(kept: Kept, seed: string): ModuleDraft {
-    const seeds = new Map(kept.records.map(r =>
+  // The heads as a world of this seed takes them: their people's bodies drawn on the world's own.
+  private static draft(parts: readonly HeadPart[], seed: string): ModuleDraft {
+    const seeds = new Map(parts.map(({ record: r }) =>
       [r.seed, JSON.stringify([seed, ...(JSON.parse(r.seed) as string[]).slice(1)])]));
-    const records = kept.records.map(r => ({ ...r, seed: seeds.get(r.seed)! }));
-    const module = kept.module, creatures = kept.creatures.map(c => ({ ...c, seed: this.reseeded(c.seed, seeds) }));
-    const campaign: Draft = { schemas: module.actions, actors: kept.actors, creatures, pressures: [], outcomes: [] };
+    const records = parts.map(p => ({ ...p.record, seed: seeds.get(p.record.seed)! })), module = this.joined(parts);
+    const creatures = parts.flatMap(p => p.creatures).map(c => ({ ...c, seed: this.reseeded(c.seed, seeds) }));
+    const campaign: Draft = { schemas: module.actions, actors: parts.flatMap(p => p.actors), creatures, pressures: [],
+      outcomes: [] };
     return { id: this.id, seed, instance: { module, budget: 0, campaign } as unknown as ModuleDraft['instance'],
-      imports: kept.imports, exports: {}, roles: kept.roles, heads: records };
+      imports: [...new Set(parts.flatMap(p => p.imports))], exports: {}, heads: records,
+      roles: this.own(parts.map(p => p.roles), r => JSON.stringify(r)) };
   }
 }

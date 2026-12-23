@@ -3,6 +3,7 @@ import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { Communities } from '../src/world/community/community';
+import { RegionIds } from '../src/region-ids';
 import { Spatial } from 'kyr-lang';
 import type { Campaign } from '../src/campaign/campaign';
 
@@ -36,7 +37,10 @@ describe('the people of a story', () => {
       if (['ash', 'h2'].includes(seed)) {
         expect([seed, brood?.named]).toEqual([seed, ['Garth', 'Odile']]);
         expect(w.report.region.reserved).toEqual(expect.arrayContaining(['Garth', 'Odile']));
-        expect(c.module.entities.filter(e => e.type === 'group' && /^Odile\b/.test(e.name)).map(e => e.id))
+        // But for the author's own of another adventure (Odile Harrowby, of the Windfall), a march away.
+        const has = Set.prototype.has.bind(new Set(c.module.entities.map(e => e.id)));
+        expect(c.module.entities.filter(e => e.type === 'group' && /^Odile\b/.test(e.name)
+          && !RegionIds.province(e.id, has)).map(e => e.id))
           .toEqual(['brood__odile']);
       }
       expect([seed, Census.alike(c)]).toEqual([seed, []]);

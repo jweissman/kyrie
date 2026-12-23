@@ -1,8 +1,11 @@
 import { Kyrie } from '../../src/Kyrie';
+import { HeadDrafts } from '../../src/campaign/head-drafts';
 import { Composition } from '../../src/world/compose/composition';
 import { ScreenReadings } from '../../src/world/screen-readings';
+import { WorkerHeads } from './worker-heads';
 
 // Kyrie booted in the engine's worker before anything is asked of it (engine-worker.ts imports this first): the
 // setting and its paintings given; no installation carried (the worker plays one campaign), and no parse store on
-// disk (ParseKeep keeps the browser's own).
+// disk (ParseKeep keeps the browser's own). The adventures' heads are those the engine was built with (WorkerHeads).
+HeadDrafts.built = new WorkerHeads();
 Kyrie.boot({ realiser: Composition.realiser, readings: ScreenReadings.given, store: false });

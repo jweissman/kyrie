@@ -5,6 +5,13 @@
 export class RegionIds {
   // The drawn country's own module.
   static readonly region = 'region';
+  // Whether something of a world (by its id) is a province's own, its head's or its whole's: its module is the one
+  // installed for a room the country is left by. Asked by what is ordered as the world holds it, for what an adventure
+  // declared from the start (AdventureHeads) to stand where it did when it came as its country was come to: after.
+  static province(id: string, has: (id: string) => boolean): boolean {
+    const at = id.indexOf('__');
+    return at > 1 && id.startsWith('p') && has(`${this.region}__${this.room(id.slice(1, at))}`);
+  }
   // The room a province is entered by, in its country; the module installed for it.
   static room(id: string): string { return `gate_${id}`; }
   static install(id: string): string { return `p${id}`; }

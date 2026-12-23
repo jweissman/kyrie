@@ -1,6 +1,7 @@
 import { DeclarationParses, DeclaredLines, type Module, ModuleSource, ParseCache, SceneModules, TextHash }
   from 'kyr-lang';
 import type { BundleSource } from '../campaign/bundle-source';
+import { HeadDrafts } from '../campaign/head-drafts';
 import type { BundleManifest, BundleRequest } from '../campaign/module-bundle';
 import { OverlayBundleSource } from '../campaign/overlay-bundle-source';
 import type { Country } from './countries';
@@ -136,17 +137,28 @@ export class AdventureHeads {
     return { bundle: `${dir}module.json`,
       files: Object.fromEntries(Object.entries(files).map(([f, text]) => [`${dir}${f}`, text])) };
   }
-  // Whether a world is drawn with them: off, for what they cost a start's heap and each decision
-  // (doc/architecture/mission-22/beta/adventure-heads.md); on where that is measured (scripts/performance/heads-start).
-  static drawing = false;
-  // The heads of a country's provinces, its files written among the world's (files): their requests, in its order.
+  // Whether a world is drawn with them: turned off only to measure what they cost (scripts/performance/heads-start),
+  // or to compare a world with one that has none (test/consequence-census, scripts/adventure-heads).
+  static drawing = true;
+  // The heads of a country's provinces: their requests, in its order. One made ahead (HeadDrafts.built) names the
+  // adventure's own bundle, of which nothing is read; another's files are derived, and written among the world's
+  // (files) for it to be made of them.
   static async drawn(base: BundleSource, region: Region, files: Record<string, string>): Promise<BundleRequest[]> {
-    if (!this.drawing) { return []; }
-    return Promise.all((region.provinces ?? []).map(async p => {
-      const country = Provinces.country(p.country), head = await this.kept(base, country);
+    if (!this.drawing || !region.provinces?.length) { return []; }
+    const ahead = HeadDrafts.ahead();
+    return Promise.all(region.provinces.map(async p => {
+      const country = Provinces.country(p.country);
+      if (ahead.has(Provinces.install(country.id))) {
+        return this.request(country, base.resolve(`data/adventures/${country.bundle}`));
+      }
+      const head = await this.kept(base, country);
       Object.assign(files, head.files);
       return this.request(country, head.bundle);
     }));
+  }
+  // Set among a world's requests, after all it has so far.
+  static async into(requests: BundleRequest[], base: BundleSource, region: Region, files: Record<string, string>) {
+    for (const head of await this.drawn(base, region, files)) { requests.push(head); }
   }
   // The head's request, for a world's manifest: the province's installation, set within the first country.
   static request(country: Country, bundle: string): BundleRequest {

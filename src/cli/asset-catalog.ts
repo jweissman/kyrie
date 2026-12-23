@@ -1,5 +1,6 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { HeadsFile } from '../campaign/heads-file';
 import { AtomicFile } from './atomic-file';
 
 // The authored files a campaign reads through its bundle source, for the browser. The catalogs are imported by the
@@ -12,6 +13,9 @@ export class AssetCatalog {
   // A module written as scene scripts (.scene, OR-5630; a person's own, .persona, OR-7445) and the phrases they are
   // lowered by (data/rules/scene.mercy).
   static readonly read = /\.(json|kyr|scene|persona)$|^rules\/scene\.mercy$|^openings\/.*\.kyrt$/;
+  // The adventures' heads as made for this tree (HeadsFile), as the text the page's worker reads them from
+  // (worker-boot): none where they are not made, which an engine's build makes first (SiteBuild.engine).
+  static readonly heads = 'web/heads.generated.json';
   // The files under each directory, by repository path: data/, and for browser tests the fixtures too.
   static async files(root: string, dirs = ['data']): Promise<Record<string, string>> {
     const files: Record<string, string> = {};
@@ -24,5 +28,6 @@ export class AssetCatalog {
   }
   static async write(root: string) {
     await AtomicFile.write(join(root, 'web/bundles.generated.json'), JSON.stringify(await this.files(root)));
+    await AtomicFile.write(join(root, this.heads), JSON.stringify(new HeadsFile(root).read() ?? ''));
   }
 }
