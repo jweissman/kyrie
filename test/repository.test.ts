@@ -12,8 +12,9 @@ class Layout {
     return readdirSync(join(this.root, dir), { withFileTypes: true }).flatMap(e => e.isDirectory()
       ? this.files(join(dir, e.name)) : [join(dir, e.name)]);
   }
-  // Where a stale bin/ path would mislead: code, tests, scripts, data, and the living documentation.
-  static readonly living = ['packages', 'src', 'test', 'scripts', 'data', 'web/reader', 'web/engine', 'doc/authoring', 'doc/handbook'];
+  // Where a stale bin/ path would mislead: code, tests, scripts, data, and the living documentation (the handbook is
+  // made on demand, by code read here).
+  static readonly living = ['packages', 'src', 'test', 'scripts', 'data', 'web/reader', 'web/engine', 'doc/authoring'];
 }
 
 describe('the repository', () => {
