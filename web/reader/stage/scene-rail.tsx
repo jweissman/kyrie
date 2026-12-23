@@ -65,27 +65,27 @@ export class SceneRail {
     const search = Pastime.search(app), wait = Pastime.wait(app);
     switch (mark.part) {
       case 'person': return <SceneRail.Person app={app} mark={mark} />;
-      case 'talk': return <SceneRail.Talk app={app} />;
-      case 'look': return <SceneRail.Mark app={app} part="look" glyph={mark.glyph} words={mark.label}
+      case 'talk': return <SceneRail.Talk app={app} mark={mark} />;
+      case 'look': return <SceneRail.Mark app={app} part="look" mark={mark}
         standing={SceneRail.look(app)} />;
       // Each in its own place whether it can be done or not, shut and saying why when not: the rail's marks had moved
       // under the finger as the Search came and went, and a touch for the Eye opened Go (round 7, both players).
-      case 'wait': return <SceneRail.Mark app={app} part="wait" glyph={mark.glyph} words={mark.label}
+      case 'wait': return <SceneRail.Mark app={app} part="wait" mark={mark}
         standing={wait ? {} : { shut: 'nothing to wait for here' }} />;
       // An attention, never a second place to commit: the glass turns the scene to what can be searched and looked at
       // (the Look lens, where the search leads); "Search here" is done by the one foreground, never from the rail (the
       // owner, 15 November: every act through one of the four).
       case 'search': return <button type="button" className="rail-mark by-glyph"
         {...search ? { 'data-action': 'explore' } : {}}
-        disabled={!search} aria-label={search ? mark.label : 'Search: nothing here to search'}
+        disabled={!search} title={RailMarks.hover(mark)} aria-label={search ? mark.label : 'Search: nothing here to search'}
         onClick={() => app.explore('look')}><Glyphs.View id={mark.glyph} className="rail-glyph" /></button>;
-      case 'compass': return <SceneRail.Compass app={app} />;
-      case 'map': return <SceneRail.MapMark app={app} onMap={mark.on} />;
+      case 'compass': return <SceneRail.Compass app={app} mark={mark} />;
+      case 'map': return <SceneRail.MapMark app={app} mark={mark} />;
       case 'book': return <button type="button" className="rail-mark" data-action="book" aria-label={mark.label}
-        onClick={() => app.show(SceneRail.book(app))}>
+        title={RailMarks.hover(mark)} onClick={() => app.show(SceneRail.book(app))}>
         <Glyphs.View id={mark.glyph} className="rail-glyph" /><News.Pip app={app} /></button>;
       case 'keep': return <button type="button" className="rail-mark keep-mark" data-action="keep" data-view={mark.view}
-        aria-label={mark.label} onClick={() => app.show(mark.view ?? 'company')}>
+        aria-label={mark.label} title={RailMarks.hover(mark)} onClick={() => app.show(mark.view ?? 'company')}>
         <Glyphs.View id={mark.glyph} className="rail-glyph" /></button>;
     }
   }
@@ -96,7 +96,7 @@ export class SceneRail {
   }
   // The talk lens: who is here, the company with them, their likenesses shown or put away; its pip, the tone of the
   // first of those not of the company the place has something with (see WorldStage.seen).
-  static Talk({ app }: { app: ReaderApp }) {
+  static Talk({ app, mark }: { app: ReaderApp; mark: RailMark }) {
     // Pressed while it is the one lens on: shown for a danger here only while no other lens is (OR-9216).
     const other = RailMarks.on(SceneRail.list(app));
     const on = SceneRail.talking(app) && (!other || other === 'talk'), people = WorldStage.present(app);
@@ -106,7 +106,7 @@ export class SceneRail {
     // semantic opportunity color"): what someone here is to the company is the one pip by their own likeness, from
     // the glance's aspects; the mark that shows them is a neutral icon.
     return <button type="button" className={`rail-mark opens-talk${on ? ' pressed' : ''}`}
-      data-action="lens" data-part="talk" aria-pressed={on} aria-label={said}
+      data-action="lens" data-part="talk" aria-pressed={on} aria-label={said} title={RailMarks.hover(mark)}
       onClick={() => app.setState({ talking: !on, exploring: undefined })}>
       {/* Anyone here, a hooded head: not the companion's icon, which promises someone who would join (the owner,
           17 November, FM-05: a companion's icon on the mark whose lens then showed no one who would). */}
@@ -126,7 +126,8 @@ export class SceneRail {
   static Person({ app, mark }: { app: ReaderApp; mark: RailMark }) {
     const lit = Fold.mark(mark.leaves ?? [], Guidance.shown(app));
     return <Act.View choice={mark.act!} draw={Act.draw(app)} variant="glyph"
-      className={`rail-mark person-mark${mark.on ? ' pressed' : ''}${lit ? ' lit' : ''}`} said={mark.label}>
+      className={`rail-mark person-mark${mark.on ? ' pressed' : ''}${lit ? ' lit' : ''}`} said={mark.label}
+      hover={RailMarks.hover(mark)}>
       <Glyphs.View id={Glyphs.has(mark.glyph) ? mark.glyph : 'someone'} className="rail-glyph" />
       <Pip.View mark={lit} /></Act.View>;
   }
@@ -134,29 +135,31 @@ export class SceneRail {
   // its hex, which is the places lens (Go), never a way into another hex, which is the map's (OR-1242). Its pip the
   // places lens's own (SceneRail.go); shut where no way on from here is open (in the dark of the adit's fall, OR-211:
   // the places lens had come up with nothing in it to press).
-  static Compass({ app }: { app: ReaderApp }) {
-    return <SceneRail.Mark app={app} part="go" glyph="the_compass" words="The compass" also="opens-compass"
+  static Compass({ app, mark }: { app: ReaderApp; mark: RailMark }) {
+    return <SceneRail.Mark app={app} part="go" mark={mark} also="opens-compass"
       standing={SceneRail.go(app)} />;
   }
   // The world map's one mark (the global crawl, a tool apart from the compass: OR-1880), only once earned (OR-1242):
   // on the map, pressed, back to where the company is; else the map, lit where a journey is the aim's next step.
   // Inside an enclosed place, none: the compass is the way out (RailMarks lists it only where it stands).
-  static MapMark({ app, onMap }: { app: ReaderApp; onMap?: boolean }) {
-    const local = onMap ? SceneRail.local(app) : undefined, lit = onMap ? undefined : SceneRail.map(app);
+  static MapMark({ app, mark: listed }: { app: ReaderApp; mark: RailMark }) {
+    const onMap = listed.on, local = onMap ? SceneRail.local(app) : undefined, lit = onMap ? undefined : SceneRail.map(app);
     const mark = onMap ? { className: 'rail-mark pressed', 'data-action': 'back-to-place', 'aria-pressed': true,
-      'aria-label': 'The map: back to where you are', 'data-tone': local?.tone, go: () => app.outdoor(false) }
+      'aria-label': listed.label, 'data-tone': local?.tone, go: () => app.outdoor(false) }
       : { className: `rail-mark${lit ? ' lit' : ''}`, 'data-action': 'mode', 'data-view': 'map',
-        'aria-label': 'The map', go: () => app.show('map') };
+        'aria-label': listed.label, go: () => app.show('map') };
     const { go, ...attrs } = mark;
-    return <button type="button" data-control="map-mark" {...attrs} onClick={go}><Glyphs.View id="the_map" className="rail-glyph" />
+    return <button type="button" data-control="map-mark" {...attrs} title={RailMarks.hover(listed)} onClick={go}>
+      <Glyphs.View id={listed.glyph} className="rail-glyph" />
       {onMap ? <Pip.View mark={local} label={`Where you are: ${local?.words ?? ''}`} /> : <Pip.View mark={lit} />}</button>;
   }
   // Its pip (see Pip): lit, of the tone of what the rows it opens bear (see SceneRail.go), and a companion's icon
   // where one of them is someone who might join; none with nothing; and the whole mark lowered (dim) with nothing new.
   // Never what its rows are not (the owner, 17 November: a companion on Go… and on none of the rows under it).
   // also: a class of its own beside its lens's (the compass's, which is Go's).
-  static Mark({ app, part, glyph, words, standing, also }: { app: ReaderApp; part: 'go' | 'look' | 'wait';
-    glyph: string; words: string; standing: Standing; also?: string }) {
+  static Mark({ app, part, mark, standing, also }: { app: ReaderApp; part: 'go' | 'look' | 'wait';
+    mark: RailMark; standing: Standing; also?: string }) {
+    const words = mark.label;
     const shut = 'shut' in standing ? standing.shut : undefined, lit = 'lit' in standing ? standing.lit : undefined;
     const companion = !!lit?.companion;
     const said = shut ? `${words}: ${shut}` : 'dim' in standing ? `${words}: ${Signs.idle} for now`
@@ -164,9 +167,9 @@ export class SceneRail {
     return <button type="button" className={`rail-mark opens-${part}${also ? ` ${also}` : ''}${lit ? ' lit' : ''}`
       + `${'dim' in standing ? ' dim' : ''}`} data-action="explore" data-part={part} aria-haspopup="dialog"
         data-condition={Pip.condition({ idle: 'dim' in standing })} data-tone={lit?.tone} data-companion={companion || undefined}
-      aria-expanded={app.state.exploring === part} aria-label={said} disabled={!!shut}
+      aria-expanded={app.state.exploring === part} aria-label={said} disabled={!!shut} title={RailMarks.hover(mark)}
       onClick={() => Explorer.open(app, app.state.exploring === part ? undefined : part)}>
-      <Glyphs.View id={glyph} className="rail-glyph" />
+      <Glyphs.View id={mark.glyph} className="rail-glyph" />
       {!shut && <Pip.View mark={lit} />}
     </button>;
   }

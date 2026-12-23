@@ -29,13 +29,14 @@ export class Act {
   // variant: how the one action system draws it (Mission 21's CN-04: every act in the world one system, never a link):
   // a row (ChoiceRow's look: the default), or a glyph (a likeness, a rail mark, a thing in the pack), which keeps its
   // own picture but carries the same marks (data-act, its id).
-  // said: its name to a reader, where it is drawn by its picture alone (a reticle on a foe's card).
+  // said: its name to a reader, where it is drawn by its picture alone (a reticle on a foe's card); hover: what a hand
+  // hovering reads on it (a rail mark's kind).
   // A choice the menu does not hold (a way of the Wayfinder's, the way into a town, a likeness's look) is drawn by it
   // too, and chosen as itself: the page draws no engine choice by a button of its own (OR-94).
-  static View({ choice: c, draw, className, children: body, marked, quiet, number, variant = 'row', said }: { choice: Choice;
+  static View({ choice: c, draw, className, children: body, marked, quiet, number, variant = 'row', said, hover }: { choice: Choice;
     draw: Draw; className?: string; children?: ReactNode | ((hint?: string) => ReactNode);
     marked?: boolean; quiet?: boolean; number?: number;
-    variant?: 'row' | 'glyph'; said?: string }) {
+    variant?: 'row' | 'glyph'; said?: string; hover?: string }) {
     const i = draw.index.get(c.id) ?? -1, s = draw.app.state, selected = !!s.keyed && i === s.cursor;
     // Every act commits at a tap or its key (IG-07; OR-185: nothing held), what it spends said on its row beforehand.
     // Chosen once and asking again, as the session holds it (Question.armed, OR-2802).
@@ -71,7 +72,7 @@ export class Act {
       <button type="button" className={classes} data-action="choice" data-choice={c.id} data-act={c.id} data-index={i}
         data-number={number}
         aria-current={selected || undefined} aria-disabled={c.disabled ? true : undefined}
-        aria-expanded={opens ? draw.open.has(c.id) : undefined} data-taken={taken} aria-label={said}
+        aria-expanded={opens ? draw.open.has(c.id) : undefined} data-taken={taken} aria-label={said} title={hover}
         onClick={i >= 0 ? Act.click.bind(null, draw.app) : Act.direct.bind(null, draw.app, c)}
         {...press ? held : {}}>
         {children ?? <><span className="row-label">{Typography.curl(words)}</span>{hint && !warned
