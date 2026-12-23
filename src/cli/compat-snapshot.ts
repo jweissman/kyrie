@@ -8,7 +8,7 @@ import type { Campaign } from '../campaign/campaign';
 import { WorldAssembler, type Placement } from '../world/world-assembler';
 import { DrawnWorld } from '../composition/drawn-world';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
-import { ActionTime } from '../campaign/action-time';
+import { ActionTime } from '../time/action-time';
 import type { PlaySession } from '../session/play-session';
 import { CompatJourneys } from './compat-journeys';
 import { PlayTool } from './play-tool';

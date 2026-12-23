@@ -1,6 +1,6 @@
 import type { CampaignView } from '../campaign-view';
 import type { CampaignEvent } from '../campaign/campaign-types';
-import { FictionalTime } from '../campaign/fictional-time';
+import { FictionalTime } from '../time';
 import { Voice } from './voice';
 import { Editor } from './editor';
 import type { Voiced } from './telling';

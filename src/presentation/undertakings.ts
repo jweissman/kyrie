@@ -4,7 +4,7 @@ import { type Entity, type Objective, type Operator, EntityIndex, Spatial, Obser
   from 'kyr-lang';
 import { AimAdvances } from './aim-advances';
 import { Stakes } from './stakes';
-import { FictionalTime } from '../campaign/fictional-time';
+import { FictionalTime } from '../time';
 import { AimWords } from './aim-words'; import { SiteOutsides } from './site-outsides';
 import type { Promoted } from './glance-types';
 import { Stories } from './stories';

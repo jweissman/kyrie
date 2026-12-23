@@ -2,7 +2,7 @@ import type { CampaignView } from '../campaign-view';
 import type { Observation } from 'kyr-lang';
 import type { Screen } from './screen-types';
 import type { Told } from './narrator';
-import { FictionalTime } from '../campaign/fictional-time';
+import { FictionalTime } from '../time';
 import { Narration } from './narration';
 import { Spoken } from './spoken';
 import { SceneBudget } from './scene-budget';

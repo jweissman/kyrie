@@ -5,7 +5,7 @@ import { SessionAttention } from '../../src/session/session-attention';
 import { PlayerView } from '../../src/presentation/player-view'; import { PlayerFrame } from '../../src/presentation/player-frame';
 import type { Commanded, Given } from '../../src/session/command-coordinator';
 import { ActionFeedbackView } from '../../src/presentation/action-feedback';
-import { FictionalTime } from '../../src/campaign/fictional-time';
+import { FictionalTime } from '../../src/time/fictional-time';
 import { Undertakings } from '../../src/presentation/undertakings';
 import { ScreenModel } from '../../src/ui/screen-model'; import { CombatModel } from '../../src/ui/combat-model';
 import { Tactics } from '../../src/tactics'; import { Pressing } from '../../src/pressing'; import { FightStopped } from '../../src/ui/fight-stopped';

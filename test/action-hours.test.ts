@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { Tiny } from './support/tiny';
 import { ModuleParser } from 'kyr-lang';
-import { FictionalTime } from '../src/campaign/fictional-time';
+import { FictionalTime } from '../src/time/fictional-time';
 
 // What an action takes and tells by the clock (test/fixtures/probes/the-hour): hours said as hours (Quittance's bg 16,
 // QTC-A13), until an hour of the clock (Wapshott's Circus friction 10, WPC-10), and a Result for the moment it is done

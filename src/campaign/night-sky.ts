@@ -1,6 +1,6 @@
 import { ModuleWriter } from 'kyr-lang';
 import { SettingPort } from '../ports/setting-port';
-import { Calendar } from './calendar';
+import { Calendar } from '../time/calendar';
 import { PartyCapabilities } from '../rules/party-capabilities';
 import type { CampaignView } from '../campaign-view';
 import { PlaceShelter } from './place-shelter';

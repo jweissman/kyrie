@@ -21,7 +21,7 @@ import { Typography } from '../presentation/typography';
 import { writeFile } from 'node:fs/promises';
 import { Campaign } from '../campaign/campaign';
 import { Battle } from '../battle';
-import { ActionTime } from '../campaign/action-time';
+import { ActionTime } from '../time/action-time';
 import type { BattleState, Command } from '../model';
 import { Tactics } from '../tactics'; import { Foregone } from '../ui/foregone'; import { Pressing } from '../pressing';
 import { BandNames } from '../narrative/band-names';

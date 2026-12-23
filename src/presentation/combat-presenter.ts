@@ -1,5 +1,5 @@
 import { FightEnd } from '../fight-end';
-import { FictionalTime } from '../campaign/fictional-time';
+import { FictionalTime } from '../time';
 import { PresentationResources } from '../ports/presentation-resources';
 import { Content } from '../content';
 import { Conditions } from '../ports/conditions';

@@ -11,7 +11,7 @@ import type { Observation, Shelter } from 'kyr-lang';
 import { PlaceShelter } from '../campaign/place-shelter';
 import type { Screen, TargetRow } from './screen-types';
 import { ActionFeedbackView, type ActionFeedback, type Tally } from './action-feedback';
-import { FictionalTime } from '../campaign/fictional-time';
+import { FictionalTime } from '../time';
 import { Typography } from './typography';
 import { Narration } from './narration';
 import { ScreenEconomy } from './screen-economy';

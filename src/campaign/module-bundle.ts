@@ -13,7 +13,7 @@ import type { BundleSource } from './bundle-source';
 import { ModuleShadow } from './module-shadow';
 import { CompiledModules, type Compiled } from './compiled-modules';
 import { ModuleCanon } from './module-canon';
-import { FictionalTime } from './fictional-time';
+import { FictionalTime } from '../time/fictional-time';
 import { ManifestEntries, Realiser, type Realised, type ManifestEntry } from '../ports/realiser';
 import { ModuleExports, type ExportEntry } from './module-exports';
 import { ModuleFiles } from './module-files';
@@ -63,7 +63,7 @@ export interface CampaignManifest {
   names?: string[];
   // The date it begins on: a day of a month of a year of the Sun and Moon; and the hours of its night, when they are
   // not nine in the evening and six in the morning ("night": { "falls": 17, "lifts": 7 }).
-  calendar?: import('./calendar').CalendarStart; night?: import('./fictional-time').Night | 'none';
+  calendar?: import('../time/calendar').CalendarStart; night?: import('../time/fictional-time').Night | 'none';
   // A campaign of a setting of its own, without the canon (data/imbar): see CanonInstall (BX-01); and the word for its
   // money, where it is not coin.
   canon?: false; currency?: string;

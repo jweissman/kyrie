@@ -1,6 +1,6 @@
 import { Expressions } from '../rules/expressions';
 import { GenerationSetting } from '../canon/generation-setting';
-import { Calendar, type CalendarStart } from '../campaign/calendar';
+import { Calendar, type CalendarStart } from '../time/calendar';
 import { RegionGeography } from './region-geography';
 import { RegionZones } from './region-zones';
 import { SettlementWriter } from './settlement-writer';

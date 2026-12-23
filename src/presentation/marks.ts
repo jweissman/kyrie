@@ -1,4 +1,4 @@
-import { FictionalTime } from '../campaign/fictional-time';
+import { FictionalTime } from '../time';
 import type { Mark } from './glance-types';
 import { ChoiceList, type Choice, type Section } from './choice-list';
 import { Patience } from './patience';

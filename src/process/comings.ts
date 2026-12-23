@@ -1,5 +1,5 @@
 import { type Module, type Predicate, EntityIndex } from 'kyr-lang';
-import { FictionalTime } from '../campaign/fictional-time';
+import { FictionalTime } from '../time/fictional-time';
 import { ProcessMemo } from './process-memo';
 import { ProcessNeeds } from './process-needs';
 import type { ProcessSource } from './process-view';

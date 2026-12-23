@@ -2,7 +2,7 @@ import type { BundleSource } from './bundle-source';
 import { ModuleBundle, type BundleRequest, type CampaignManifest } from './module-bundle';
 import type { Dated } from './campaign-types';
 import type { Module, VocabularyContext } from 'kyr-lang';
-import { FictionalTime } from './fictional-time';
+import { FictionalTime } from '../time/fictional-time';
 import { ModuleCanon } from './module-canon';
 import { ModuleInstallations } from './module-installations';
 import type { InstalledInstance } from './installed-instance';

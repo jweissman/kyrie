@@ -1,4 +1,4 @@
-import { FictionalTime } from '../campaign/fictional-time';
+import { FictionalTime } from '../time/fictional-time';
 import { Sure } from '../presentation/sure';
 import { Toasts } from '../presentation/toasts';
 import { Typography } from '../presentation/typography';

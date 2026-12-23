@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import type { ReaderApp } from './reader-app';
 import { Scenery } from '../../src/ui/scenery';
-import { FictionalTime } from '../../src/campaign/fictional-time';
+import { FictionalTime } from '../../src/time/fictional-time';
 import { Stage } from './stage/stage';
 import { Flame } from './stage/flame';
 import { CardWhole } from './card-whole';

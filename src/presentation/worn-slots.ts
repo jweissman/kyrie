@@ -1,7 +1,7 @@
 import { ItemCatalog } from '../item-catalog';
 import type { Creature } from '../creature';
 import { Burden } from '../rules/burden';
-import { FictionalTime } from '../campaign/fictional-time';
+import { FictionalTime } from '../time';
 
 // What a member wears and carries (the character page's section C,
 // doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28), slice 4):

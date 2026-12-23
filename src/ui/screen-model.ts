@@ -15,8 +15,7 @@ import { Conditions as ConditionSense } from '../ports/conditions'; import { Adv
 import { Bodies } from '../ports/bodies'; import { Content } from '../content';
 import { Illumination } from './illumination'; import { Wards } from '../presentation/wards'; import { Standing } from './standing'; import { Patience } from '../presentation/patience';
 import type { ItemCatalog } from '../item-catalog';
-import { FictionalTime } from '../campaign/fictional-time';
-import { Calendar } from '../campaign/calendar';
+import { FictionalTime, Calendar } from '../time';
 import { PlayerView, type PlayerSnapshot } from '../presentation/player-view'; import { PlayerFrame } from '../presentation/player-frame';
 import type { CampaignView } from '../campaign-view';
 import { Withheld } from './withheld'; import { LightLeft } from './light-left'; import { Wandering } from './wandering';

@@ -24,7 +24,7 @@ import { Campaign } from '../../src/campaign/campaign';
 import { Journey } from '../../src/campaign/journey';
 import { Interruption } from '../../src/campaign/interruption';
 import { Engagement } from '../../src/campaign/engagement';
-import { ActionTime } from '../../src/campaign/action-time';
+import { ActionTime } from '../../src/time/action-time';
 import { Consequences } from '../../src/campaign/consequences';
 import { Arrivals } from '../../src/campaign/arrivals';
 import { ActConsequences } from '../../src/campaign/act-consequences';

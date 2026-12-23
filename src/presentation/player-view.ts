@@ -16,7 +16,7 @@ import { ActionPresentation, type PublicChoice } from './action-presentation';
 import { PlayCensus } from './play-census';
 import { AimWords } from './aim-words';
 import { Agency } from '../campaign/agency';
-import { ActionTime } from '../campaign/action-time';
+import { ActionTime } from '../time';
 import { ChoiceWording } from './choice-wording';
 import { Masked } from './masked';
 import { Frozen } from '../frozen'; import { Costs } from '../costs'; import { Chronicle } from './chronicle';

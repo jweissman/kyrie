@@ -7,7 +7,7 @@ import { MapMenu } from './map-menu';
 import { HexLand } from './hex-land';
 import { Words } from '../../src/presentation/words';
 import { Typography } from '../../src/presentation/typography';
-import { FictionalTime } from '../../src/campaign/fictional-time';
+import { FictionalTime } from '../../src/time/fictional-time';
 import { Marks } from '../../src/presentation/marks';
 
 type Way = ReturnType<typeof MapView.way>;

@@ -1,4 +1,4 @@
-import { FictionalTime } from '../campaign/fictional-time';
+import { FictionalTime } from '../time';
 import type { Names } from './known-names';
 import { EventDelta } from '../campaign/event-delta';
 import { LineMoments, type Typed } from './line-moments';

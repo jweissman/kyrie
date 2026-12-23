@@ -1,6 +1,6 @@
 import { ModuleParser, ModuleWriter, type Module, type Operator, type Predicate,
   type VocabularyContext } from 'kyr-lang';
-import { FictionalTime } from '../campaign/fictional-time';
+import { FictionalTime } from '../time/fictional-time';
 import type { Entry, Section } from './model';
 
 export interface Declaration { kind: string; name: string; signature: string; comment: string[] }

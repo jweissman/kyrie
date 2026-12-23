@@ -1,6 +1,6 @@
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
 import type { Told } from './narrator';
-import { FictionalTime } from '../campaign/fictional-time';
+import { FictionalTime } from '../time';
 import { FeedbackSights } from './feedback-sights';
 import type { SightPart } from './line-moments';
 import { CompanySenses } from './company-senses';

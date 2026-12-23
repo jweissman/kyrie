@@ -38,7 +38,7 @@ import type { History } from './history/histories';
 import { RegionWorks } from './region-works';
 import { RegionBooks } from './region-books';
 import { RegionFellows } from './region-fellows';
-import type { CalendarStart } from '../campaign/calendar';
+import type { CalendarStart } from '../time/calendar';
 import { RegionGrowth } from './region-growth';
 import { RegionMarvels } from './region-marvels';
 import { SettlementWriter } from './settlement-writer';

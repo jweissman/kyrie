@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
-import { FictionalTime } from '../src/campaign/fictional-time';
+import { FictionalTime } from '../src/time/fictional-time';
 import { ClockShift } from '../src/campaign/clock-shift';
 import { type Change, type Module, type Predicate, ModuleWriter } from 'kyr-lang';
 import type { CampaignDefinition } from '../src/campaign/definition';

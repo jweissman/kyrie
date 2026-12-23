@@ -3,7 +3,7 @@ import type { CampaignSave } from '../../src/campaign/campaign-types';
 import type { Call, Entity, WorldState, World } from 'kyr-lang';
 import type { Entry, SaveSummary } from '../../src/creation/protocol';
 import type { Campaign } from '../../src/campaign/campaign';
-import { FictionalTime } from '../../src/campaign/fictional-time';
+import { FictionalTime } from '../../src/time/fictional-time';
 import { BuildStamp } from '../../src/session/build-stamp';
 import { SaveCodec } from './save-codec';
 import { KeptShape } from '../../src/kept/kept-shape';
