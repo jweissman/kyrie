@@ -5,6 +5,7 @@ import { Delta, ModuleWriter, type Change, type Operator } from 'kyr-lang';
 import type { CampaignEvent } from '../record/command-event';
 import type { Moment } from '../model';
 import type { TickHost } from './campaign-tick';
+import { Journey } from './journey';
 import type { Battle } from '../arena';
 import type { CommandResult } from './command-result';
 
@@ -131,11 +132,8 @@ export class Engagement {
     for (const f of others) { changes.push({ kind: 'retract', call: ModuleWriter.call('assails', f, player) }); }
     const here = world.one('at', player);
     const back = ran ? this.cameFrom([...host.history, fight], player, here) : undefined;
-    if (back && here) {
-      changes.push({ kind: 'retract', call: ModuleWriter.call('at', player, here) },
-        { kind: 'assert', call: ModuleWriter.call('at', player, back) });
-    }
-    const after = world.apply(changes);
+    if (back && here) { changes.push(...this.returned(player, here, back)); }
+    const after = Journey.along(world, world.apply(changes), player);
     host.commitWorld(after);
     // Both fights are told: the one the company chose (the mud it attacked), then the one that came at it after.
     // What came of the first is told too (the cage wound up), but not who came at the company: that is told between,
@@ -190,14 +188,20 @@ export class Engagement {
     // charge had been told over the place it ran to, and nothing came of it (impatient-presser-v3-1, P141, OR-10185).
     const foes = this.foes(host), heard = (event.perceptions ?? []).filter(p => p.kind === 'event');
     const gone = new Set(foes.map(foe => this.announced(host, foe, heard).text));
-    const after = world.apply([{ kind: 'retract', call: ModuleWriter.call('at', player, here) },
-      { kind: 'assert', call: ModuleWriter.call('at', player, back) },
-      ...foes.map(foe => ({ kind: 'retract' as const, call: ModuleWriter.call('assails', foe, player) }))]);
+    const after = Journey.along(world, world.apply([...this.returned(player, here, back),
+      ...foes.map(foe => ({ kind: 'retract' as const, call: ModuleWriter.call('assails', foe, player) }))]), player);
     host.commitWorld(after);
     const { response, quotes, ...rest } = event;
     result.keep({ ...rest, ...this.response(response, quotes, gone),
       perceptions: event.perceptions?.filter(p => !p.assailants?.some(f => foes.includes(f))),
       ...EventDelta.said(EventDelta.of(event), after.delta(world)), fledTo: back });
+  }
+  // The company back where it came from; whoever follows it goes with it (Journey.along), as on any way it takes: a man
+  // led out of the old workings had been left at the foot of the stair with the golem it fled, and no page spoke of him
+  // again (impatient-presser-v3-4, P88: OR-10870).
+  private static returned(player: string, here: string, back: string): Change[] {
+    return [{ kind: 'retract', call: ModuleWriter.call('at', player, here) },
+      { kind: 'assert', call: ModuleWriter.call('at', player, back) }];
   }
   private static ran(event: CampaignEvent): boolean {
     return event.combat.some(e => e.type === 'end' && e.outcome === 'escaped' && e.fled?.team !== 'goblins');

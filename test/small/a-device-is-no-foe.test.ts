@@ -1,0 +1,63 @@
+import { describe, expect, it } from 'bun:test';
+import { Tiny } from '../support/tiny';
+import { ToldWalk } from '../support/told-walk';
+import { DeepRooms } from '../../src/world/deep/deep-rooms';
+import type { DeepPurpose } from '../../src/world/deep/deep-purposes';
+import barrow from '../../data/generation/deep/barrow.json';
+import deep from '../../data/generation/deep/deep.json';
+import singing from '../../data/generation/deep/singing.json';
+import waterworks from '../../data/generation/deep/waterworks.json';
+
+// What a generated site sets in a room and is no one is a thing with acts of its own, never someone to fight
+// (OR-10873; impatient-presser-v3-4, P52: "Attack a blasting charge — Easily won", then "The fight is won: the blasting
+// charge has fallen", its portrait DEAD, and 165 experience). Every device of every site's, not the charge alone.
+type Device = NonNullable<DeepPurpose['devices']>[number];
+const devices = [barrow, deep, singing, waterworks].flatMap(p => (p as unknown as DeepPurpose).devices ?? []);
+const room = (d: Device) => `
+  Place hall "the hall" is room at 0, 0 indoors.
+  Company party "You" of 1 at hall.
+${DeepRooms.placed(d, 'hall', 2).join('\n')}
+  Goal false.`;
+const start = async (d: Device) => {
+  const t = await Tiny.start(room(d), { party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }], pages: true });
+  return { t, walk: new ToldWalk(t.journey) };
+};
+const acts = (t: Tiny) => [...t.glance.offer!.primary, ...t.glance.offer!.rest].map(o => o.label);
+const hp = (t: Tiny) => t.campaign.readout.creatures[0]!.state.hp;
+const state = (t: Tiny, s: string) => t.world.test({ kind: 'call', name: 'state', args: ['t__hall_device', `t__${s}`] });
+describe('a device a site sets in a room', () => {
+  it('is a thing on its page, with acts of its own and no attack, whatever it is', async () => {
+    expect(devices.length).toBeGreaterThan(4);
+    for (const d of devices) {
+      expect(DeepRooms.placed(d, 'hall', 2).join('\n')).not.toMatch(/\bPerson\b/);
+      const { t } = await start(d), screen = t.journey.screen();
+      expect([d.label, screen.people.map(p => p.name)]).toEqual([d.label, []]);
+      expect([d.label, acts(t).filter(a => /Attack/.test(a))]).toEqual([d.label, []]);
+      expect([d.label, acts(t).some(a => a.includes(d.label.replace(/^an? /, '')))]).toEqual([d.label, true]);
+    }
+  }, 9000);
+  const charge = devices.find(d => d.label === 'a blasting charge')!;
+  it('a charge is made safe, and says so', async () => {
+    const { t, walk } = await start(charge);
+    await walk.played(['Draw the fuse of the blasting charge', 'pass']);
+    expect(t.journey.page).toContain('leave the halves on the floor');
+    expect([state(t, 'made_safe'), state(t, 'gone_off')]).toEqual([true, false]);
+    expect(walk.breaches).toEqual([]);
+  });
+  it('or goes off, and hurts whoever had a hand on it', async () => {
+    const { t, walk } = await start(charge), was = hp(t);
+    await walk.played(['Draw the fuse of the blasting charge', 'fail']);
+    expect(t.journey.page).toMatch(/goes off\./);
+    expect([state(t, 'gone_off'), hp(t) <= was]).toEqual([true, true]);
+    expect(walk.breaches).toEqual([]);
+  });
+  it('or is set off from outside, to no harm', async () => {
+    const { t, walk } = await start(charge), was = hp(t);
+    await walk.played('Set the blasting charge off from outside the room');
+    expect([state(t, 'gone_off'), hp(t)]).toEqual([true, was]);
+    expect(t.journey.page).not.toMatch(/The fight is won|experience/);
+    t.look();
+    expect(acts(t).filter(a => /fuse|Set the/.test(a))).toEqual([]);
+    expect(walk.breaches).toEqual([]);
+  });
+});

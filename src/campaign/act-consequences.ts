@@ -27,6 +27,7 @@ export class ActConsequences {
       ? this.covered(c, words) : c), ...this.counted(measured, members, after),
       ...this.people(changes, company, before, after).map(c => worded || said.has(c.who)
         ? this.covered(c, words) : c),
+      ...this.behind(company, before, after).map(c => said.has(c.who) ? this.covered(c, words) : c),
       ...this.opened(changes, company, before, after),
       ...this.conditions(changes, members, before, after),
       ...this.learned(changes, members, after, { combat, said, words }),
@@ -71,13 +72,16 @@ export class ActConsequences {
     const heard = new Map(perceptions.map(p => [p.id.split('@')[0]!, p.id]));
     // Whoever a rule's words, heard, brought into the company or sent from it ("Usk stops at his own door"): told by
     // them. The rule that moved that one, not any that moves someone.
+    // One left behind (place), by the words of the rule that put them where they are.
     const ruled = (module.rules ?? []).filter(r => heard.has(r.id)).flatMap(r => r.effects
-      .filter(c => c.call.name === 'travelsWith').map(c => ({ who: c.call.args[0]!, id: heard.get(r.id)! })));
+      .filter(c => ['travelsWith', 'at'].includes(c.call.name))
+      .map(c => ({ who: c.call.args[0]!, at: c.call.name === 'at', id: heard.get(r.id)! })));
     const about = new Map((module.observations ?? []).filter(o => heard.has(o.id) && o.about)
       .map(o => [o.about!, heard.get(o.id)!]));
     event.consequences = event.consequences.map(c => {
       if (c.kind === 'joined' || c.kind === 'parted') {
-        const by = ruled.find(r => r.who === c.who || (r.who.startsWith('?') && this.bound(r.id).includes(c.who)));
+        const by = ruled.find(r => r.at === !!c.place && (r.who === c.who
+          || (r.who.startsWith('?') && this.bound(r.id).includes(c.who))));
         return by ? this.covered(c, `rule:${by.id}`) : c;
       }
       const seen = c.kind === 'opened' ? [c.way, ...c.through ?? []].map(x => about.get(x)).find(x => x) : undefined;
@@ -179,6 +183,20 @@ export class ActConsequences {
       .filter(c => c.call.args[1] === company && ![before, after].some(w => told.has(this.whose(w, c.call.args[0]!))))
       .map(c => this.person(k, c.call.args[0]!, before, after)));
     return [...travelling, ...bodies].sort((a, b) => Number(a.kind === 'parted') - Number(b.kind === 'parted'));
+  }
+  // Whoever followed the company from where it stood and follows it still, and is not where it is now: left behind,
+  // wherever they are, however it came about (OR-10870: a man led out of the old workings, on no page after a flight,
+  // and no line saying so). One dead is not: their fall is told.
+  private static behind(company: string, before: World, after: World): Person[] {
+    const from = before.relates('following') && before.one('at', company), to = after.one('at', company);
+    if (!from || !to) { return []; }
+    return before.related('following').filter(r => r.args[1] === company && before.one('at', r.args[0]!) === from
+      && after.test(ModuleWriter.call('following', r.args[0]!, company))
+      && !(after.relates('dead') && after.test(ModuleWriter.call('dead', r.args[0]!)))).flatMap(r => {
+      const who = r.args[0]!, place = after.one('at', who);
+      return place && place !== to ? [{ kind: 'parted' as const, who, name: ObservationText.label(after, who),
+        place: ObservationText.label(after, place), handled: 'told' as const }] : [];
+    });
   }
   private static person(k: 'assert' | 'retract', who: string, before: World, after: World): Person {
     return k === 'assert' ? { kind: 'joined', who, name: ObservationText.label(after, who), handled: 'told' }

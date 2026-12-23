@@ -281,7 +281,8 @@
     ]
   },
   "rest": ["mourners"],
-  "devices": [{"id": "bomb", "label": "a ticking charge", "role": "a charge"}, {"id": "phylactery", "label": "a dark vessel", "role": "a phylactery"}],
+  "devices": [{"kind": "charge", "label": "a ticking charge", "seen": "An iron ball the size of a loaf sits on the floor with a key in its side. It ticks while anyone walks near it."},
+    {"kind": "vessel", "label": "a dark vessel", "seen": "A vessel of black silver stands in a niche with its lid wired down. The air round it is cold, and there is frost on the stone."}],
   "marks": {"name": "the marks on the kerb-stones", "unread": "Marks run along the kerb-stones of the forecourt in the old script.", "read": "The marks are the makers' own, cut when the mound was raised: who lies within, and what they were.", "label": "Read the marks on the kerb-stones"},
   "cache": {
     "role": "bone_hall",

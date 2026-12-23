@@ -3,6 +3,7 @@ import type { CombatController } from '../../src/session/command-carrier';
 import { PlayerView } from '../../src/presentation/player-view';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { ToldContract } from './told-contract';
+import { TurnContract } from './turn-contract';
 import { PlayTool } from '../../src/cli/play-tool';
 import type { Battle } from '../../src/battle';
 import type { Command } from '../../src/model';
@@ -45,9 +46,11 @@ export class ToldWalk {
       try { await this.turn(() => this.j.play(words), words); } finally { this.j.roll(); }
     }
   }
-  // A step whose fight is fought as the run fought it (a controller of the spec's), its roll forced as above.
+  // A step whose fight is fought as the run fought it (a controller of the spec's), its roll forced as above; each
+  // question the fight asks held to what is told of its turns (TurnContract).
   async fought(words: string, how: CombatController, roll?: 'pass' | 'fail'): Promise<void> {
     this.j.roll(roll);
-    try { await this.turn(() => this.j.fight(words, how), words); } finally { this.j.roll(); }
+    const held = TurnContract.held(this.j.campaign, how, b => { this.breaches.push(`${words}: ${b}`); });
+    try { await this.turn(() => this.j.fight(words, held), words); } finally { this.j.roll(); }
   }
 }
