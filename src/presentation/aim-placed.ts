@@ -11,7 +11,7 @@ import { KnownWays } from './known-ways';
 export class AimPlaced {
   // The place, or here (to be waited at, for the day), or none: where it comes true so nowhere the company knows.
   static of(campaign: CampaignView, def: Objective): { place: string; day: boolean } | undefined {
-    const w = campaign.world, here = w.one('at', campaign.playerActor ?? 'party'), aim = Processes.of(campaign, def);
+    const { w, here } = this.stood(campaign), aim = Processes.of(campaign, def);
     // Holding here already, it is come true, and nothing is to be gone to.
     if (!here || !aim.placed || aim.standing(here)) { return undefined; }
     for (const day of w.test(ModuleWriter.call('dark')) ? [false, true] : [false]) {
@@ -26,7 +26,7 @@ export class AimPlaced {
   // (the inn, to ask what the valley is like); then the place it is waited for at, here or by a way the company knows,
   // where the wait could be sat out now.
   static waited(campaign: CampaignView, def: Objective): { next: string[]; acts: ReadonlySet<string> } | undefined {
-    const here = campaign.world.one('at', campaign.playerActor ?? 'party'), aim = Processes.of(campaign, def);
+    const { here } = this.stood(campaign), aim = Processes.of(campaign, def);
     const open = here ? [...aim.openings, ...this.shut(campaign, here, aim.about)]
       .filter(w => Acts.at(campaign, w.at, new Set([w.act])).length) : [];
     if (!here || !open.length) { return undefined; }
@@ -44,6 +44,11 @@ export class AimPlaced {
     if (KnownWays.first(campaign, here, id => to.has(id), { able: true })) { return []; }
     const legs = KnownWays.way(campaign, here, id => to.has(id), { barred: true })?.legs ?? [];
     return legs.map(l => WayBars.waits(campaign, l.passage)).find(w => w.length) ?? [];
+  }
+  // The world, and where the company stands in it.
+  private static stood(campaign: CampaignView) {
+    const w = campaign.world;
+    return { w, here: w.one('at', campaign.playerActor ?? 'party') };
   }
   private static known(campaign: CampaignView, here: string, place: string): boolean {
     return !!KnownWays.first(campaign, here, id => id === place, { able: true });

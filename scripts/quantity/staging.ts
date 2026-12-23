@@ -79,6 +79,14 @@ export class QuantityStaging {
       if (!buy || !await d.act(s, buy)) { break; }
     }
   }
+  // A level gained is spent at once: the protagonist's strength, each companion's constitution.
+  static async raise(s: PlaySession, d: Stager): Promise<void> {
+    for (let i = 0; i < 6; i++) {
+      const raise = d.ids(s).find(id => /^raise_quality\(region__member_party_1,strength\)/.test(id))
+        ?? d.ids(s).find(id => /^raise_quality\([^,]+,constitution\)/.test(id));
+      if (!raise || !await d.act(s, raise)) { break; }
+    }
+  }
   // Something worth saving for (OR-5443): the Company's old hand, at the board's house once the company has been met
   // there, asked her price, and taken on once the purse holds it (off: test/economy-teeth's contrast, a company that
   // never takes her on).

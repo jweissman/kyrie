@@ -1,0 +1,39 @@
+import type { PlaySession } from '../../src/session/play-session';
+import { QuantityStaging, type Stager } from './staging';
+
+// A hand taken on in the town, where the company's next fight is one it refuses (OR-10543; the lead, 28 December). s9's
+// and s10's careful lives had gone down three times running past the one band left on their way, reckoned more than two
+// of the first level could take, fought nothing, and come home four coin the poorer each time, while the traveller at
+// the house's fire would have come along for six. A player who reads that a fight is beyond the company as it is looks
+// for one more. Only then: a company with a fight it would still take goes down as it is. Read over eleven lives,
+// seven take one on: six come home with more coin at the fifth return, and one, whose foe is still too much, with five
+// less.
+export class QuantityHands {
+  static readonly house = 'region__s1_taproom';
+  // The lives whose last expedition ended with nothing left on its way but what it would not fight.
+  private static readonly refused = new WeakSet<PlaySession>();
+  static came(s: PlaySession, trip: { approach: { avoided: number; turned: string } }): void {
+    const { avoided, turned } = trip.approach;
+    if (avoided > 0 && ['nothing on', 'beyond'].includes(turned)) { this.refused.add(s); } else { this.refused.delete(s); }
+  }
+  // At the house, whoever is there for hire asked whether they would come, and taken on at their price: one a time.
+  // None where the company is kept to itself (QuantityStaging.enlists).
+  static async take(s: PlaySession, d: Stager): Promise<void> {
+    if (!QuantityStaging.enlists || !this.refused.has(s) || !this.waiting(s).length) { return; }
+    await d.walk(s, this.house);
+    for (const hand of this.waiting(s)) {
+      for (const row of [`${hand}_brings`, `recruit(${hand})`]) {
+        const id = d.ids(s).find(x => x.startsWith(row));
+        if (id && await d.act(s, id) && id.startsWith('recruit(')) { return; }
+      }
+    }
+  }
+  // Who is for hire at the house at a price the purse holds, the cheapest first: not the Company's old hand, who is
+  // saved for and whose price is kept beside the purse (QuantityStaging.enlist).
+  private static waiting(s: PlaySession): string[] {
+    const w = s.campaign.world, gold = w.number({ kind: 'call', name: 'quantity', args: ['party', 'gold'] });
+    return w.measured('hire').map(m => ({ who: m.call.args[0]!, price: m.value }))
+      .filter(h => h.price <= gold && h.who !== QuantityStaging.veteran && w.one('at', h.who) === this.house)
+      .sort((a, b) => a.price - b.price).map(h => h.who);
+  }
+}

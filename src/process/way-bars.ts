@@ -34,7 +34,7 @@ export class WayBars {
   static at(at: At, from: string, to: string): string | undefined {
     const w = at.world;
     return this.thing(at, from, to) ?? this.ways(w, from, to)
-      .flatMap(way => w.test(ModuleWriter.call(this.shut, way)) ? this.turning(w.module).get(way) ?? [] : [])[0];
+      .flatMap(way => this.closed(at, way) ? this.turning(w.module).get(way) ?? [] : [])[0];
   }
   // What every way of the module's that opens so turns on (a winch's wheel, a lever).
   static works(module: Module): ReadonlySet<string> {
@@ -56,10 +56,13 @@ export class WayBars {
     return rule.effects.find(c => c.kind === 'retract' && c.call.name === this.shut)?.call.args[0];
   }
   static readonly shut = 'unopened';
+  // Whether a way is shut now that opens only while something is so.
+  static closed({ world }: At, passage: string): boolean {
+    return world.test(ModuleWriter.call(this.shut, passage));
+  }
   // The acts that wait out a way shut now that opens at its hour (the ebb off a causeway), each where it is done.
-  static waits({ world }: At, passage: string): readonly ProcessWait[] {
-    return world.test(ModuleWriter.call(this.shut, passage))
-      ? ProcessOpenings.way({ world, module: world.module }, passage) : [];
+  static waits(at: At, passage: string): readonly ProcessWait[] {
+    return this.closed(at, passage) ? ProcessOpenings.way({ world: at.world, module: at.world.module }, passage) : [];
   }
   private static ways(w: World, from: string, to: string): string[] {
     return w.relatedTo('connects', from).filter(l => l.args[2] === to).map(l => l.args[0]!);

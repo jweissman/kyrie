@@ -2664,6 +2664,7 @@
     "test/small/a-hold-weighed.test.ts": 900,
     "test/small/a-weak-cure.test.ts": 600,
     "test/small/regard-toasts.test.ts": 1570,
-    "test/small/gold-waits-opening.test.ts": 1450
+    "test/small/gold-waits-opening.test.ts": 1300,
+    "test/small/expedition-hands.test.ts": 1100
   }
 }

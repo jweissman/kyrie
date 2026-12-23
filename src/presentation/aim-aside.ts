@@ -309,7 +309,7 @@ export class AimAside {
   // waits that out (OR-10561): "The sea is over the causeway."
   private static unopened(campaign: CampaignView, here: string, to: string): string | undefined {
     const leg = KnownWays.way(campaign, here, id => id === to, { barred: true })?.legs[0];
-    if (!leg || !campaign.world.test(ModuleWriter.call(WayBars.shut, leg.passage))) { return undefined; }
+    if (!leg || !WayBars.closed(campaign, leg.passage)) { return undefined; }
     return KnownWays.graph(campaign, false, false, true).get(here)?.find(w => w.passage === leg.passage)?.reason;
   }
   private static been(campaign: CampaignView, place: string): boolean {

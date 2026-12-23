@@ -15,6 +15,7 @@ import { QuantityProvinces } from './provinces';
 import { QuantityDays } from './days';
 import { QuantityWay } from './way';
 import { QuantityReturns } from './returns';
+import { QuantityHands } from './hands';
 import { QuantityTrace } from './expedition-trace'; import { Played } from '../../test/support/played';
 
 // Five expeditions on the reference seed (OR-1390, the economy review's Priority 0: doc/reviews/conflict-economy-
@@ -178,6 +179,7 @@ export class QuantityExpeditions {
     trip.rooms = s.campaign.world.related('been').filter(r => r.args[0] === 'party' && r.args[1]!.startsWith('region__s1_ud_'))
       .length;
     trip.items = this.items(s);
+    QuantityHands.came(s, trip);
     trip.fell = !this.standing(s); trip.changed.options = options;
     return trip;
   }
@@ -201,12 +203,9 @@ export class QuantityExpeditions {
         await this.act(s, this.ids(s).find(id => id.startsWith(v)));
       }
     }
-    // A level gained is spent at once: the protagonist's strength, each companion's constitution.
-    for (let i = 0; i < 6; i++) {
-      const raise = this.ids(s).find(id => /^raise_quality\(region__member_party_1,strength\)/.test(id))
-        ?? this.ids(s).find(id => /^raise_quality\([^,]+,constitution\)/.test(id));
-      if (!raise || !await this.act(s, raise)) { break; }
-    }
+    await QuantityStaging.raise(s, this as unknown as Stager);
+    // One more taken on where the last trip ended at what the company would not fight (QuantityHands, OR-10543).
+    await QuantityHands.take(s, this as unknown as Stager);
     await QuantityStaging.buy(s, this as unknown as Stager);
   }
   // Down below, as the delver goes: until anyone is down to half, or so many steps.
