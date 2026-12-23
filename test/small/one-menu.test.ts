@@ -65,7 +65,7 @@ describe('the place at rest', () => {
       headings.push(...(q.groups ?? []).map(g => g.label));
     }
     // (Both the yard's ways are among the four.)
-    expect([...new Set(headings)]).toEqual(['People here', 'Things here', 'Yourself']);
+    expect([...new Set(headings)]).toEqual(['People here', 'Things here', 'Time', 'Yourself']);
     expect(page(asked.page.own!).question!.place!.self).toMatchObject({ on: true, command: 'focus:page:0' });
     expect(seen.has(PlaceQuestion.yourself.id)).toBe(true);
     // Every row of the scene, at one flat level, is one of the four or on a page after them.

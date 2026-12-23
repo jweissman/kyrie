@@ -133,7 +133,10 @@ export class MenuCensus {
       .flatMap((q, n) => {
         if (!q) { return []; }
         // The way back is a row, the last of them (OR-8724; doc/design/menu-items.md rule 3: "Back is the fourth").
+        // On the company's own pages the turn on is one too, More…, just before it (rule 2).
+        const own = q.page.own !== undefined && n >= q.page.own;
         const turning = q.rows.filter((r, i) => !(r.id === q.back?.id && i === q.rows.length - 1)
+          && !(own && r.id === PlaceQuestion.more && i === q.rows.length - 2)
           && (/^(Back|Leave|Something else|More)\b/.test(r.label) || /^focus:page:/.test(r.command ?? '')));
         return [...q.rows.length > 4 ? [`page ${n}: ${q.rows.length} rows`] : [],
           ...turning.map(r => `page ${n}: a row "${r.label}"`)];
