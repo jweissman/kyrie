@@ -75,7 +75,7 @@ export class SceneRail {
       // owner, 15 November: every act through one of the four).
       case 'search': return <button type="button" className="rail-mark by-glyph"
         {...search ? { 'data-action': 'explore' } : {}}
-        disabled={!search} title={RailMarks.hover(mark)} aria-label={search ? mark.label : 'Search: nothing here to search'}
+        disabled={!search} data-names={RailMarks.hover(mark)} aria-label={search ? mark.label : 'Search: nothing here to search'}
         onClick={() => app.explore('look')}><Glyphs.View id={mark.glyph} className="rail-glyph" /></button>;
       case 'compass': return <SceneRail.Compass app={app} mark={mark} />;
       case 'map': return <SceneRail.MapMark app={app} mark={mark} />;
@@ -100,7 +100,7 @@ export class SceneRail {
     // semantic opportunity color"): what someone here is to the company is the one pip by their own likeness, from
     // the glance's aspects; the mark that shows them is a neutral icon.
     return <button type="button" className={`rail-mark opens-talk${on ? ' pressed' : ''}`}
-      data-action="lens" data-part="talk" aria-pressed={on} aria-label={said} title={RailMarks.hover(mark)}
+      data-action="lens" data-part="talk" aria-pressed={on} aria-label={said} data-names={RailMarks.hover(mark)}
       onClick={() => { LensHeld.hold(app, on ? undefined : 'people'); app.setState({ talking: !on, exploring: undefined }); }}>
       {/* Anyone here, a hooded head: not the companion's icon, which promises someone who would join (the owner,
           17 November, FM-05: a companion's icon on the mark whose lens then showed no one who would). */}
@@ -131,7 +131,7 @@ export class SceneRail {
       : { className: `rail-mark${lit ? ' lit' : ''}`, 'data-action': 'mode', 'data-view': 'map',
         'aria-label': listed.label, go: () => app.show('map') };
     const { go, ...attrs } = mark;
-    return <button type="button" data-control="map-mark" {...attrs} title={RailMarks.hover(listed)} onClick={go}>
+    return <button type="button" data-control="map-mark" {...attrs} data-names={RailMarks.hover(listed)} onClick={go}>
       <Glyphs.View id={listed.glyph} className="rail-glyph" />
       {onMap ? <Pip.View mark={local} label={`Where you are: ${local?.words ?? ''}`} /> : <Pip.View mark={lit} />}</button>;
   }
@@ -149,7 +149,7 @@ export class SceneRail {
     return <button type="button" className={`rail-mark opens-${part}${also ? ` ${also}` : ''}${lit ? ' lit' : ''}`
       + `${'dim' in standing ? ' dim' : ''}`} data-action="explore" data-part={part} aria-haspopup="dialog"
         data-condition={Pip.condition({ idle: 'dim' in standing })} data-tone={lit?.tone} data-companion={companion || undefined}
-      aria-expanded={app.state.exploring === part} aria-label={said} disabled={!!shut} title={RailMarks.hover(mark)}
+      aria-expanded={app.state.exploring === part} aria-label={said} disabled={!!shut} data-names={RailMarks.hover(mark)}
       onClick={() => Explorer.open(app, app.state.exploring === part ? undefined : part)}>
       <Glyphs.View id={mark.glyph} className="rail-glyph" />
       {!shut && <Pip.View mark={lit} />}
