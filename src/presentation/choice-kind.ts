@@ -9,8 +9,8 @@ export class ChoiceKind {
   }
   static longest(acts: Act[]): number { return Math.max(0, ...this.leaves(acts).map(a => a.minutes ?? 0)); }
   static readonly waits = new Set(['wait', 'wait_hour', 'wait_for_light', 'wait_for_dark', 'wait_watch']);
-  // Done to the place stood in, and to nothing named in it.
-  static readonly places = new Set(['search']);
+  // The turning of the day, the time lens's: the waits, and a night's or six hours' rest.
+  static readonly time = new Set([...this.waits, 'rest', 'rest_unfed', 'camp']);
   static of(a: Act): Pick<Choice, 'does' | 'targets' | 'binds' | 'to' | 'offTrail'> {
     return { ...a.offTrail ? { offTrail: true } : {}, ...a.does ? { does: a.does } : {},
       ...a.targets ? { targets: a.targets } : {},

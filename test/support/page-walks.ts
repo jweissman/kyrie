@@ -9,7 +9,7 @@ import { PageCensus, type Page } from './page-census';
 // offered, most of the time, and a talk or a trade often, so that the walks fight, talk and trade), and a walk to the
 // general store at Porthalen that trades through its whole counter. The picks are drawn from a stream keyed by the
 // life (AGENTS.md: draws keyed by stable identity), so a walk is the same walk every run. Every frame is counted
-// (PageCensus.page), and every lens over each place at rest.
+// (PageCensus.page), and every lens and Yourself over each place at rest.
 type Sent = { kind: string; frame?: Frame };
 export interface Walked { name: string; pages: Page[]; frames: number }
 export class PageWalks {
@@ -77,6 +77,7 @@ export class PageWalks {
     pages.push(PageCensus.page(frame, {}, kind), ...kind === 'fight' ? PageCensus.handPages(frame) : []);
     // The end of a life is drawn as its page whatever lens is open (Held.page, BookStage.Ending): no lens over it.
     if (kind !== 'rest' || !frame.question?.place || !frame.screen.running) { return; }
+    pages.push(...PageCensus.selfPages(frame));
     for (const lens of PageCensus.lenses) { pages.push(...PageCensus.lensPages(frame, lens)); }
   }
   // A command pressed, every fight turn it brings on counted as the page is sent it and pressed through.

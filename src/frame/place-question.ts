@@ -11,6 +11,7 @@ import { Sentences } from '../presentation/sentences';
 import { Typography } from '../presentation/typography';
 import type { MenuNode } from './menu-tree';
 import type { Depth } from './row-depth';
+import { QuestionPages, type Group, type Page } from './question-pages';
 import { SpeechOwed } from '../presentation/speech-owed';
 import { Doable } from '../presentation/doable';
 import type { Owed } from '../presentation/speech-turns';
@@ -64,9 +65,6 @@ export interface PlaceAsked {
 export interface PersonLens extends Choice { on: boolean }
 // A row of another page of the question, as a client lists it: by its id, its words and its command.
 export interface Elsewhere { id: string; label: string; command: string }
-// A page of the question: its rows, the pages see more and Back turn to (none where there is none), and see more's
-// words.
-interface Page { rows: Choice[]; label: string; groups?: Group[] }
 // How a question's pages are turned (PlaceQuestion.pager): the page shown, how many of the first page lead, where Back
 // goes from the first page (out of a focus; else the way the company came), how many pages next turns through.
 // lensed: the rest is the lenses' (rule 4), so no page is turned on from the first.
@@ -75,8 +73,6 @@ interface Paging { page: number; promoted: number; out?: string; came?: Choice; 
 interface Kind { id: string; label: string }
 // What a row's standing on the page after the four is read from (PlaceQuestion.standing).
 interface Worth { marked: Record<string, Leaf[]>; aimed: Set<string>; unseen: Set<string>; ranked: Map<string, number> }
-// A heading on the page after the four: its words, and the row it stands before.
-export interface Group { label: string; at: number }
 // A heading as a client that lists rows by their commands draws it: its words, before the row that does before.
 export interface Heading { label: string; before: string }
 // The page, and the commands of see more and Back, and its headings, as a client given commands takes them.
@@ -237,27 +233,19 @@ export class PlaceQuestion {
     }
     const { four, bumped, kept, promoted } = ranked;
     // The company's own are the person lens's (OR-8198): on pages of their own after the rest, never turned to by
-    // next.
-    const rest = [...bumped, ...kept.filter(c => this.kind(c) !== 'yours')];
-    const mine = this.flat(frame, menu, kept.filter(c => this.kind(c) === 'yours'));
+    // next. The waits and rests are neither its own nor the place's (OR-8658; the owner, 15 December: "'waiting'
+    // doesn't count as 'yourself'"): the time lens's, on pages of their own under their heading, last of the place's.
+    const rest = [...bumped, ...kept.filter(c => !this.apart(c))];
+    const [time, mine] = (['time', 'yours'] as const).map(k => this.flat(frame, menu, kept.filter(c => this.kind(c) === k)));
     const at = { page, promoted, ...came ? { came } : {}, ...lensed ? { lensed } : {} };
-    // All of it on one page where it fits there. Where it does not, the search of the place is seated last, so that it
-    // puts no way or person off a page (OR-10650).
-    const searches = four.length + rest.length > room ? kept.filter(c => this.ofPlace(c)) : [];
-    const others = rest.filter(c => !searches.includes(c));
-    const pages = this.seated(four.length + others.length <= room ? [{ rows: [...four, ...others], label: '' }]
-      : this.turned(frame, menu, { four, rest: others, bumped }), searches);
-    return this.pager(menu, [...pages, ...this.pagesOf(mine.rows, 'Yourself')], { ...at, chain: pages.length });
-  }
-  // The searches of the place on the last page after the first with a seat for one, under the things' heading, else on
-  // a page of their own.
-  private static seated(pages: Page[], searches: Choice[]): Page[] {
-    const label = this.kinds[2]!.label, full = this.room - searches.length;
-    const at = pages.findLastIndex((p, i) => i > 0 && p.rows.length < full);
-    if (at < 0 || !searches.length) { return [...pages, ...this.pagesOf(searches, label)]; }
-    const p = pages[at]!, groups = p.groups ?? [];
-    return pages.with(at, { ...p, rows: [...p.rows, ...searches],
-      groups: groups.at(-1)?.label === label ? groups : [...groups, { label, at: p.rows.length }] });
+    // All of it on one page where it fits there. Where it does not, what is done at the place is seated last, so that
+    // it puts no way or person off a page (OR-10650).
+    const here = four.length + rest.length > room ? kept.filter(c => this.ofPlace(c)) : [];
+    const others = rest.filter(c => !here.includes(c)), acts = this.flat(frame, menu, here).rows;
+    const base = four.length + others.length <= room ? [{ rows: [...four, ...others], label: '' }]
+      : this.turned(frame, menu, { four, rest: others, bumped });
+    const pages = QuestionPages.onward(QuestionPages.onward(base, acts, 'Things here'), time!.rows, 'Time');
+    return this.pager(menu, [...pages, ...QuestionPages.counted(mine!.rows, 'Yourself')], { ...at, chain: pages.length });
   }
   // The aim's next step among the four (rule 4: "the urgent first, then the aim's next step"): with the rest a lens
   // away and no page turned on to it, a row of the rest that bears the aim's gold, where none of the four does, takes
@@ -266,7 +254,7 @@ export class PlaceQuestion {
   private static gilt(menu: MenuNode, at: { four: Choice[]; bumped: Choice[]; kept: Choice[]; promoted: number },
     lensed: boolean, room: number): { four: Choice[]; bumped: Choice[]; kept: Choice[]; promoted: number } {
     if (!lensed || room < 1 || at.four.some(c => this.golden(menu, c))) { return at; }
-    const g = [...at.bumped, ...at.kept.filter(c => this.kind(c) !== 'yours')].find(c => this.golden(menu, c));
+    const g = [...at.bumped, ...at.kept.filter(c => !this.apart(c))].find(c => this.golden(menu, c));
     if (!g) { return at; }
     const keep = at.four.slice(0, room - 1);
     return { four: [...keep, g], bumped: [...at.four.slice(keep.length), ...at.bumped.filter(c => c !== g)],
@@ -313,18 +301,14 @@ export class PlaceQuestion {
   private static turned(frame: Pick<Frame, 'screen' | 'leaf'>, menu: MenuNode,
     at: { four: Choice[]; rest: Choice[]; bumped: Choice[] }): Page[] {
     const { rows, groups } = this.flat(frame, menu, at.rest, at.bumped);
-    // A page for each kind (the lead's call, 10 December: the four, then ways, people, things, yourself, a kind with
-    // more than four paging within itself), each under its heading, the next page named by its kind where it begins.
+    // The four, then ways, people and things, each under its heading and beginning where the last page has room (the
+    // lead's call, 28 December: a page for each kind had left a third of the places' pages part empty, OR-8658).
     const before = rows.slice(0, groups[0]?.at ?? rows.length);
     // Each page after the four keeps its fourth place for the way back (OR-8724).
-    return [{ rows: at.four, label: '' },
-      ...this.chunk(before, this.room - 1).map(r => ({ rows: r, label: '' })),
-      ...groups.flatMap((g, i) => this.pagesOf(rows.slice(g.at, groups[i + 1]?.at), g.label))];
-  }
-  // A kind's rows a page at a time under its heading, the first page named by it.
-  private static pagesOf(rows: Choice[], label: string): Page[] {
-    return this.chunk(rows, this.room - 1).map((r, i) => ({ rows: r, label: i ? '' : this.short(label),
-      groups: [{ label, at: 0 }] }));
+    const first = [{ rows: at.four, label: '' },
+      ...QuestionPages.chunk(before, this.room - 1).map(r => ({ rows: r, label: '' }))];
+    return groups.reduce<Page[]>((pages, g, i) =>
+      QuestionPages.onward(pages, rows.slice(g.at, groups[i + 1]?.at), g.label), first);
   }
   // The question's pages turned by the frame's quiet control (OR-8098; the owner, 9 December: "we should _never_
   // show more than four items, even including 'Back' or 'something else...'"): never a row, and never counted in the
@@ -345,7 +329,7 @@ export class PlaceQuestion {
       : came;
     const turn: Choice | undefined = n < last ? { id: this.more, label: pages[n + 1]!.label
       ? `${pages[n + 1]!.label} ›` : 'Next page', tone: 'way' as const, command: `focus:page:${n + 1}` } : undefined;
-    const controls = turn && n < end ? [turn] : [], lens = turn && !controls.length ? turn : undefined;
+    const on = mine ? undefined : turn, controls = on && n < end ? [on] : [], lens = controls.length ? undefined : on;
     const self: PersonLens | undefined = pages.length > chain ? { id: this.person, label: 'Yourself',
       tone: 'company', command: `focus:page:${mine ? 0 : chain}`, on: mine }
       : undefined;
@@ -353,6 +337,8 @@ export class PlaceQuestion {
     // The menu keeps its children on the subject, away from the displayed row.
     const rows = shown.rows.map(c => !c.command && this.look.test(c.id) && this.opener(menu, c.id)
       ? this.looked(c) : c);
+    // The company's own turn on by a counted More… row, never a control beside four (menu-items.md rules 1 and 2).
+    if (turn && mine) { rows.push({ ...turn, label: 'More…' }); }
     if (back && !rows.some(r => r.command === back.command)) { rows.push(back); }
     return { rows, promoted: n ? 0 : promoted,
       page: { at: n, of: pages.length, top: pages.length, ...self ? { own: chain } : {} },
@@ -368,10 +354,6 @@ export class PlaceQuestion {
     const id = Attending.all(menu.choices).find(c => c.command === back.command)?.id;
     return id ? this.marks(menu, [{ ...back, id }])[id] ?? [] : [];
   }
-  private static chunk<T>(xs: T[], per: number = this.room): T[][] {
-    return Array.from({ length: Math.ceil(xs.length / per) }, (_, i) => xs.slice(i * per, (i + 1) * per));
-  }
-
   // The fold of what these pages hold.
   private static held(menu: MenuNode, marks: Record<string, Leaf[]>, pages: Page[]): Leaf[] {
     return pages.flatMap(p => p.rows).flatMap(c => marks[c.id] ?? this.marks(menu, [c])[c.id] ?? []);
@@ -422,13 +404,14 @@ export class PlaceQuestion {
   private static at(ranked: Map<string, number>, c: Choice): number {
     return ranked.get(c.id) ?? ranked.get(c.command ?? '') ?? Number.MAX_SAFE_INTEGER;
   }
-  // A kind's page as the control that turns to it names it: "People ›".
-  private static short(label: string): string { return label.replace(/ (from here|here)$/, ''); }
   static readonly kinds: Kind[] = [
     { id: 'ways', label: 'Ways from here' }, { id: 'people', label: 'People here' },
-    { id: 'things', label: 'Things here' }, { id: 'yours', label: 'Yourself' }];
+    { id: 'things', label: 'Things here' }, { id: 'time', label: 'Time' },
+    { id: 'yours', label: 'Yourself' }];
+  // Of pages apart from the place's rest: what the time lens and the person lens hold.
+  private static apart(c: Choice): boolean { return ['time', 'yours'].includes(this.kind(c)); }
   private static kind(c: Choice): string {
-    return ['ways', 'people', 'things', 'yours'][this.rank(c)]!;
+    return this.kinds[this.rank(c)]!.id;
   }
   // Each row's leaves: one of the four's as the glance leads it, any other's as the scene's drawer marks it.
   private static marks(menu: MenuNode, rows: Choice[]): Record<string, Leaf[]> {
@@ -478,12 +461,16 @@ export class PlaceQuestion {
       .filter((o, i, all) => all.findIndex(x => x.command === o.command) === i)
       .map(o => ({ id: o.command!, label: o.label, command: o.command!, tone: 'company' as const }));
   }
-  // An act upon the place itself (a search of it) is a thing of the place's, though its tone is the company's, whose
-  // the acts with nothing named to them are (OR-10650: "Search here" had stood on Yourself's pages in every world).
-  private static ofPlace(c: Choice): boolean { return ChoiceKind.places.has(c.does ?? ''); }
+  // An act done at the place, by what its action binds (its site), and none of the day's: the place's own, though it
+  // names no thing there and so stands in the company's tone (OR-10650, OR-8658: a search, a notice read, the sky
+  // watched, a pile gathered up). What binds no place (a light put out, a wound tended) is the company's.
+  private static ofPlace(c: Choice): boolean {
+    return c.tone === 'company' && !!c.binds?.site && !ChoiceKind.time.has(c.does ?? '');
+  }
   private static rank(c: Choice): number {
     if (this.ofPlace(c)) { return 2; }
-    return c.tone === 'way' ? 0 : ['person', 'creature'].includes(c.tone) ? 1 : c.tone === 'thing' ? 2 : 3;
+    return c.tone === 'way' ? 0 : ['person', 'creature'].includes(c.tone) ? 1 : c.tone === 'thing' ? 2
+      : ChoiceKind.time.has(c.does ?? '') ? 3 : 4;
   }
   // The row one of the four is: the menu's own choice that does it, else the act as offered, done by its command, or by
   // the map where it is a journey beyond the hex (Doable's chart: from the middle of a road, OR-10553).

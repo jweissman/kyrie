@@ -92,6 +92,24 @@ describe('the rest past the four', () => {
     expect(at.filter(n => n >= own)).toEqual([]);
     expect(first.page.of).toBeGreaterThan(own);
   });
+  // Waits are the time lens's and an act done at the place the place's, never the company's own (OR-8658; the owner:
+  // "'waiting' doesn't count as 'yourself'"): what binds no place is all Yourself holds.
+  it('has waits under Time, an act done at the place among its things, and neither among the company\'s own', async () => {
+    // More to do in the square itself than its first page leads with.
+    const acts = ['sky', 'smoke', 'gulls', 'road'].map(x => `  Action look_${x} "Watch the ${x}" at square {
+      Time 5 minutes. Result "Nothing changes: the ${x} is as it was.".
+    }
+`).join('');
+    const t = await Tiny.start(town.replace('  Company party', `${acts}  Company party`), { pages: true, horizon: ['discovery', 'probing'] });
+    const first = page(t, 0), own = first.page.own ?? first.page.of;
+    // Each row past the four, under the heading it stands beneath.
+    const under = Array.from({ length: first.page.of }, (_, n) => page(t, n)).slice(1).flatMap((q, i) =>
+      q.rows.map((r, at) => ({ r, page: i + 1, head: (q.groups ?? []).findLast(g => g.at <= at)?.label })));
+    const heads = (does: RegExp) => [...new Set(under.filter(x => does.test(x.r.does ?? '')).map(x => x.head))];
+    expect(heads(/^(wait|rest|camp)/)).toEqual(['Time']);
+    expect(heads(/look_/)).toEqual(['Things here']);
+    expect(under.filter(x => x.page >= own && !!x.r.binds?.site)).toEqual([]);
+  });
   // A held aim's way (Glance.aimed) is the page's first way, never folded: the gold-follower's corn-store had been four
   // presses deep, Something else… › Something else… › Other ways from here… › More of… (OR-7989). And a walk of the
   // town's an aim names stays among the ways though it is no step of this place's.

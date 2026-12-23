@@ -7,6 +7,7 @@ import { Attending } from '../../src/presentation/attending';
 import { ReaderApp, type AppState } from '../../web/reader/reader-app';
 import { Stage } from '../../web/reader/stage/stage';
 import { RowWords } from '../../web/reader/stage/row-words';
+import { MenuTree } from '../../src/frame/menu-tree';
 import { EndingPage } from '../../src/presentation/ending-page';
 import { FightHand } from '../../src/frame/fight-hand';
 import { FightMoves } from '../../web/reader/stage/fight-moves';
@@ -17,16 +18,17 @@ import { FightMoves } from '../../web/reader/stage/fight-moves';
 // among the people lens's faces) and the rail's marks (rail-mark: a lens, the diamond, Yourself, the compass, the
 // book), which change no world. A list the engine hints (rule 10: a shopkeeper's wares) is one item however many
 // entries it holds (data-list-hint).
-// Each page's kind, as its question asks it: the opening, the place at rest, a lens over it, a talk, a trade, a fight.
+// Each page's kind, as its question asks it: the opening, the place at rest, Yourself's pages (the person
+// lens's, OR-8658: never walked until 28 December, five items on some), a lens over it, a talk, a trade, a fight.
 // Each page sums its items past four (rule 2), its phantoms (an item that is none of the question's rows: rule 1),
 // its repeated intentions among the four at rest (rule 5) and whether it carries a list hint (rule 10).
-export type Kind = 'opening' | 'rest' | 'lens' | 'talk' | 'trade' | 'fight';
+export type Kind = 'opening' | 'rest' | 'self' | 'lens' | 'talk' | 'trade' | 'fight';
 export interface Item { id: string; label: string; list?: string }
 export interface Page { kind: Kind; items: Item[]; over: number; phantoms: Item[]; repeats: string[]; list: boolean }
 export interface Tally { pages: number; over: number; phantoms: number; repeats: number; lists: number; most: number;
   examples: string[] }
 export class PageCensus {
-  static readonly kinds: Kind[] = ['opening', 'rest', 'lens', 'talk', 'trade', 'fight'];
+  static readonly kinds: Kind[] = ['opening', 'rest', 'self', 'lens', 'talk', 'trade', 'fight'];
   // The page's own app over a frame, as the page holds it: the place's lenses closed unless one is asked open.
   static app(frame: Frame, patch: Partial<AppState> = {}): ReaderApp {
     const a = Object.create(ReaderApp.prototype) as ReaderApp & { props: unknown; state: AppState };
@@ -140,6 +142,12 @@ export class PageCensus {
     const ids = new Set(Object.values(frame.question?.lenses ?? {}).flatMap(l => Object.values(l.levels))
       .flatMap(l => l.rows).flatMap(r => [r.id, r.command ?? '']).filter(Boolean));
     return ids.has(i.id) || this.engine(frame, i);
+  }
+  // Every page of Yourself over the place at rest (PlaceAsked.page.own and after), as its command turns to it.
+  static selfPages(frame: Frame): Page[] {
+    const framed = MenuTree.framed(frame), at = frame.question?.place?.page;
+    return Array.from({ length: at?.own === undefined ? 0 : at.of - at.own }, (_, i) => this.page({ ...framed,
+      question: MenuTree.question(framed, { kind: 'place', page: at!.own! + i }) } as Frame, {}, 'self'));
   }
   // Every page of a lens's question over the place at rest (Question.lenses: each thing focused and each page turned,
   // LensQuestion.key), as the page draws it at that focus and page (OR-9020: the census had drawn a lens's first page
