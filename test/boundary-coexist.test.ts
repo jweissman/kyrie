@@ -96,6 +96,66 @@ describe('Tethys through the public lifecycle', () => {
   }, 60000);
 });
 
+// Tethys led from its first frame to its cliffhanger (OR-8620; the owner, 15 December: "caught in circles, travelling
+// between two places forever, not at all clear how to break out"): the clamp's lock had been an even chance with
+// nothing gold before it, a purse of two against a fee of ten, and after one failure no row that bore on the aim. Here
+// every roll fails, and each step taken is a row the engine draws gold (the aim taken up first, a talk ended where
+// nothing more is asked of it), till the dead liner calls. On the way each place's question is turned through whole
+// (OR-8652): four rows at most on every page, Yourself's among them, the rail drawn, and none of the episode's own acts
+// (the lock, the core) among Yourself's.
+class Led {
+  static golden(f: Frame): string | undefined {
+    const q = f.question?.place ?? f.question?.talk;
+    const gold = q?.rows.find(r => (q.marks[r.id] ?? []).some(l => l.witnesses
+      .some(w => w.aspects.includes('undertaking'))));
+    return (q?.rows.find(r => r.command?.startsWith('follow:')) ?? gold
+      ?? q?.rows.find(r => r.command?.startsWith('take_leave')))?.command;
+  }
+  // The pages of a place's question: the rows of each, and those of Yourself's by their words.
+  static async pages(host: EngineHost, f: Frame): Promise<{ most: number; self: string[] }> {
+    const place = f.question!.place!, own = place.page.own ?? place.page.of, self: string[] = [];
+    let most = place.rows.length;
+    for (let n = 1; n < place.page.of; n++) {
+      const shown = rows(await host.handle({ kind: 'perform', command: `focus:page:${n}` }) as Frame);
+      most = Math.max(most, shown.length);
+      if (n >= own) { self.push(...shown.map(r => r.label)); }
+    }
+    await host.handle({ kind: 'perform', command: 'focus:page:0' });
+    return { most, self };
+  }
+}
+describe('Tethys, led by its gold', () => {
+  it('goes from the clamped hatch to its cliffhanger with every roll failed, four rows a page', async () => {
+    const host = new EngineHost(() => undefined);
+    const setting = await host.handle({ kind: 'setting', campaign }) as { party: never[] };
+    let frame = await host.handle({ kind: 'begin', campaign, seed: 'halcyon', party: setting.party }) as Frame;
+    const j = Journey.of(session(host), false), way: string[] = [], turned = new Map<string, number>();
+    const self = new Set<string>();
+    while (!j.holds('halcyon__reported', 'party')) {
+      const at = frame.screen.place.id;
+      if (frame.question?.place && !turned.has(at)) {
+        const read = await Led.pages(host, frame);
+        turned.set(at, read.most);
+        for (const label of read.self) { self.add(label); }
+        expect(frame.leaf.glance?.rail?.drawn).toBe(true);
+      }
+      const command = Led.golden(frame);
+      way.push(command ?? `nothing gold at ${at}`);
+      if (!command || way.length > 40) { break; }
+      j.roll('fail');
+      frame = await host.handle({ kind: 'perform', command }) as Frame;
+    }
+    expect(j.holds('halcyon__reported', 'party'), way.join('\n')).toBe(true);
+    expect(j.holds('state', 'halcyon__shuttle', 'halcyon__hailed'), way.join('\n')).toBe(true);
+    // Tried and failed at the lock and at the core on the way, and gone on past both.
+    expect(way.some(c => /cut_clamp/.test(c)) && way.some(c => /restart_core/.test(c))).toBe(true);
+    expect([...turned].filter(([, most]) => most > 4)).toEqual([]);
+    expect(turned.size).toBeGreaterThanOrEqual(5);
+    expect([...self].filter(l => /clamp|core|shuttle|Okafor|Malvane/.test(l))).toEqual([]);
+    expect([...self]).toContain('Wait an hour');
+  }, 60000);
+});
+
 // Tethys painted from its own setting, never against it (the owner, 21 December, OR-9209: "you move from the moon to
 // a placid lake with a dock or something. And the portraits for people are all the old masters"): a census over its
 // episode, every place stood in (the station's by its ways, Tethys IV's surface put to, the clamp on the shuttle being

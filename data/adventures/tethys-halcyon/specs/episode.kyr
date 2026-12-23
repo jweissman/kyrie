@@ -20,4 +20,12 @@ Module halcyon_episode "Tethys: The Ship That Answered, from a clamped hatch to 
     Expect reported(party).
     Expect state(shuttle, hailed).
   }
+  Spec bargain "Malvane's own bargain kept: the clamp off for what Okafor told, with no coin and no roll"
+    seed "halcyon-bargain" {
+    Play "Ask Malvane what the Gloriana has to do with anything", "To the station concourse", "To station operations",
+      "Ask Okafor about her outpost", "To the station concourse", "To Halcyon's docking ring",
+      "Tell Malvane the Gloriana's hail is on a timer".
+    Expect state(shuttle, free).
+    Expect choice "To the landing pad on Tethys IV".
+  }
 }
