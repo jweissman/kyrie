@@ -87,7 +87,7 @@ export class ZxWalk {
       ?? rows.find(r => ZxWalk.way(r.text) && /market|road into|green|square/i.test(r.text) && fresh(r))
       ?? rows.find(r => ZxWalk.way(r.text) && fresh(r))
       ?? rows.find(r => /^Ways/.test(r.text) && fresh(r))
-      ?? rows.find(r => /^(The way back|Back)$/.test(r.text))
+      ?? rows.find(r => /^Back\b/.test(r.text))
       ?? rows[0]!;
     tried.add(`${place}|${pick.text}`);
     return pick;

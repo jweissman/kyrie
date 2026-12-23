@@ -55,10 +55,10 @@ export class TalkFocus {
     // But news of whatever they have heard (Choice.news) comes after what else there is to say: what the town's
     // people tell of the country round (AdventureHearsay) had put the old folk's hall under the fold.
     const marks = TalkFocus.marked.bind(TalkFocus, new Set(at.coloured ?? []));
-    const rest = fresh.filter(c => !led.includes(c) && !opened.includes(c))
+    const others = fresh.filter(c => !led.includes(c) && !opened.includes(c))
       .sort((a, b) => Number(!!a.news) - Number(!!b.news));
-    const ranked = [...led, ...opened.filter(marks), ...rest.filter(marks), ...opened.filter(c => !marks(c)),
-      ...rest.filter(c => !marks(c))];
+    const ranked = [...led, ...opened.filter(marks), ...others.filter(marks), ...opened.filter(c => !marks(c)),
+      ...others.filter(c => !marks(c))];
     // A short list is shown whole, one flat list of what can be said; only a long one keeps its few and a fold (the
     // owner, 15 November: no cluster to open to find the rest; hearsay is one question, NewsFold, so lists are short).
     const most = Math.max(1, TalkFocus.most - (answers.length ? 1 : 0));
@@ -67,11 +67,19 @@ export class TalkFocus {
     // moved every other topic down after each question (round 6, the register's FH-16).
     // And what bears a colour stands with what is led, before the rest in their written place, so that a page cut
     // short keeps it.
-    const few = ranked.slice(0, room), first = [...few.filter(c => led.includes(c)),
-      ...few.filter(c => !led.includes(c) && marks(c))];
-    const salient = [...first, ...said.filter(c => few.includes(c) && !first.includes(c))];
+    const few = ranked.slice(0, room), front = few.filter(c => led.includes(c));
+    const marked = few.filter(c => !led.includes(c) && marks(c));
+    const rest = said.filter(c => few.includes(c) && !front.includes(c) && !marked.includes(c));
+    const salient = [...front, ...TalkFocus.stood([...marked, ...rest], at.heard)];
     return { answers, salient, more: [...ranked.slice(room), ...spent], services,
       opened: new Set(opened.map(c => c.id)) };
+  }
+  // Under what is led now, what stood on the page before keeps the order it stood in (heard, as it was drawn), each in
+  // one of the places they hold now, whatever led there then and leads no more (OR-10866: "Help him" over "Leave him to
+  // it", and after a question between, under it, nothing about either changed; careful-reader-v3-8, P98 and P99).
+  private static stood(rows: Choice[], heard: readonly string[] = []): Choice[] {
+    const were = [...new Set(heard.flatMap(id => rows.find(c => c.id === id) ?? []))], stood = new Set(were);
+    return rows.map(c => stood.has(c) ? were.shift()! : c);
   }
   // A trader's services parted: what the company carries that they would buy, first, and the rest (a bed, care): below
   // six wares and the fold, the sale a trader had promised ("bring me what the old folk buried") was not found for an

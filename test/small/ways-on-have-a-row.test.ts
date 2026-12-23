@@ -1,0 +1,72 @@
+import { describe, expect, it } from 'bun:test';
+import { Tiny } from '../support/tiny';
+import { WaysShown } from '../support/ways-shown';
+import { OnwardRows } from '../../src/frame/onward-rows';
+import { PlaceQuestion, type PlaceAsked } from '../../src/frame/place-question';
+
+// Every open way on not yet taken has its place on the page of a site's room (OR-10864; the cold players of 28
+// December): its own row, or a counted row, More ways…, that names it and turns to it; with no lens, in at most two
+// presses, never over four rows. The way down the winze (impatient-presser-v3-4, P68 to P71) and the stair behind the
+// wall just broken (P89) had been on no row until the compass was pressed.
+// A mine of one hall with things in it to do, a way out, and so many ways on.
+const names = ['the winze', 'the race', 'the old stope', 'the ore bin', 'the stores'];
+const mine = (ways: number) => `
+  Place fell "the fell" is room at 0, 0 outdoors.
+  Place works "the old works" is site at 1, 0.
+  Place hall "the hall" is room within works at 1, 0 underground.
+  ${names.slice(0, ways).map((n, i) => `Place way${i} "${n}" is room within works at ${i}, 2 underground.
+  Passage to${i} "the cutting" is path between hall and way${i}.`).join('\n  ')}
+  Passage mouth "the mouth" is path between fell and hall.
+  Thing pail "a pail" at hall { State dry "A dry pail.". State wet "A wet pail.". Change dip "Dip the pail" from dry to wet. }
+  Thing bench "a bench" at hall { State bare "A bench.". State swept "A swept bench.".
+    Change sweep "Sweep the bench" from bare to swept. }
+  Thing rope "a rope" at hall { State slack "A slack rope.". State taut "A taut rope.". Change pull "Pull the rope" from slack to taut. }
+  Company party "You" of 1 at fell.`;
+class Page {
+  static of(t: Tiny, page = 0): PlaceAsked { return WaysShown.page(t, page)!; }
+  static async in(ways: number, kyr = mine(ways)): Promise<Tiny> {
+    const t = await Tiny.start(kyr, { pages: true, horizon: ['probing'] });
+    return t.perform('go(t__mouth,t__hall)');
+  }
+}
+
+describe('the ways on from a room of a site', () => {
+  it.each([1, 2, 3, 4, 5].map(n => [n]))('are all on the page by name, %i of them, within its four rows', async n => {
+    const t = await Page.in(n), page = Page.of(t);
+    expect(t.glance.onward).toHaveLength(n);
+    expect(WaysShown.lost(t)).toEqual([]);
+    expect(page.rows.length).toBeLessThanOrEqual(PlaceQuestion.room);
+    expect(page.rows.at(-1)?.label).toBe('Back to the fell');
+    // Turned to, the ways are its first rows, and Back is its last.
+    const more = page.rows.find(r => r.id === OnwardRows.id);
+    if (more) {
+      const turned = Page.of(t, 1);
+      expect([turned.rows.length <= PlaceQuestion.room, turned.rows.at(-1)?.label]).toEqual([true, 'Back']);
+    }
+  });
+  it('are gone from it once each is taken, and what there is to do there comes back', async () => {
+    const t = await Page.in(1);
+    await t.perform('go(t__to0,t__way0)');
+    await t.perform('go(t__to0,t__hall)');
+    expect(Page.of(t).rows.map(r => r.id)).not.toContain(OnwardRows.id);
+    expect(Page.of(t).rows.at(-1)?.label).toBe('Back to the fell');
+  });
+  // The way the wall stood across is on the page as soon as it is open; at its other end, the room that heard it
+  // broken from there says so when it is come to (CompanyRecall.cameTo, by the place).
+  const walled = mine(1).replace('Thing rope', `Thing wall "the walled stair" on to0 {
+    State standing blocking "A wall of dressed stone stands across the stair.".
+    State broken "The wall lies in pieces, and the stair is open.".
+    Change break "Break the wall down" from standing to broken.
+    Change rebuild "Build the wall back up" from broken to standing. }
+  Thing rope`);
+  it('come onto the page as they are opened', async () => {
+    const t = await Page.in(1, walled);
+    expect(t.screen.exits.find(e => e.destination.name === names[0])!.blocked).toBeTruthy();
+    await t.perform('change_thing(t__wall_break)');
+    expect(Page.of(t).rows.map(r => r.command)).toContain('go(t__to0,t__way0)');
+    // And back through it, a way with more than one act on it (gone by, built up again) is the way back still.
+    await t.perform('go(t__to0,t__way0)');
+    expect(Page.of(t).rows.at(-1)).toMatchObject({ id: PlaceQuestion.wayCame, label: 'Back to the hall',
+      command: 'go(t__to0,t__hall)' });
+  });
+});

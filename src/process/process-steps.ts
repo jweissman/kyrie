@@ -21,9 +21,17 @@ export class ProcessSteps {
       const params = (act.parameters ?? []).map(p => p.name), [who] = params;
       const placed = ProcessNeeds.atoms(act.requires).filter(c => c.name === 'at' && this.named(c.args[1]!, params));
       const at = placed.find(c => c.args[0] === who)?.args[1];
-      return { act: act.id, ...at === undefined ? {} : { at }, never: this.never(act, who),
+      return { act: act.id, ...at === undefined ? {} : { at },
+        never: this.never(act, who).filter(c => !this.stood(module, c.name)),
         wants: placed.filter(c => c.args[1] === at && this.named(c.args[0]!, params)).map(c => c.args[0]!) };
     });
+  }
+  // Whether it is so of someone by where they stand (benighted: in the dark, nothing lit): it holds there alone, not
+  // wherever the act would be done (OR-10862: down the air shaft with the candle unlit, the search to be made above in
+  // the daylight, the page had said that nothing would further the aim now, with the way up on it).
+  private static stood(module: Module, name: string): boolean {
+    const body = module.queries?.find(q => q.name === name)?.body;
+    return !!body && ProcessNeeds.reads(body).some(c => c.name === 'at');
   }
   private static named(id: string, params: readonly string[]): boolean { return !params.includes(id) && !id.startsWith('?'); }
   // What bars an act wherever it is done: a requirement on the one who acts alone, or on nothing (the hour), that

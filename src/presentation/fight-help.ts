@@ -32,7 +32,7 @@ export class FightHelp {
   static said(campaign: CampaignView, screen: Screen): string | undefined {
     // Someone who would go along, where the company knows to find them (OR-881).
     const world = campaign.world, help = Outmatched.helper(campaign), who = help?.who, where = help?.at;
-    const back = CompanyRecall.of(campaign).back(screen, true).back;
+    const back = CompanyRecall.of(campaign).back(screen, () => false).back;
     const place = back && screen.exits.find(e => e.id === back)?.destination.name;
     const voice = PresentationResources.voice<{ light?: string; hand?: string; back?: string; said?: string }>('fight-help');
     const ways = [...screen.dark && voice?.light ? [voice.light] : [],

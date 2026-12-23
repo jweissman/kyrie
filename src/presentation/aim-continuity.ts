@@ -437,7 +437,7 @@ export class AimContinuity {
     const { lead, back, eligible } = at;
     // Only a way gilded as toward the aim's place: never one led for what the step needs (the chandler's, for a light).
     if (lead.source !== 'toward' || !back || at.gold?.why !== 'toward') { return false; }
-    const first = KnownWays.first(campaign, screen.place.id, id => lead.next.includes(id), { able: true });
+    const first = KnownWays.led(campaign, screen.place.id, id => lead.next.includes(id), { able: true });
     if (!first || first === back.destination.id) { return false; }
     const ways = new Map(screen.exits.map(e => [e.id, e.destination.id]));
     return eligible.some(c => !!c.exit && ways.get(c.exit) === first);
@@ -500,7 +500,7 @@ export class AimContinuity {
       ...Undertakings.waits(campaign).reached,
       ...named.flatMap(id => CompanyRecall.whereabouts(campaign, screen, id) ?? [])]);
     return there.has(to) || (there.size > 0
-      && KnownWays.first(campaign, screen.place.id, id => there.has(id), { able: true }) === to);
+      && KnownWays.led(campaign, screen.place.id, id => there.has(id), { able: true }) === to);
   }
   // An act no longer gold: not continuing, nor of the aim.
   private static plain(a: Promoted): Promoted {

@@ -22,6 +22,11 @@ interface Read {
   saw: Map<string, string>;
   // Where the company came from to where it was before the last command.
   came?: string;
+  // The rooms behind the company on its way here, the nearest last, none of them twice: come again to one of them, it
+  // has gone back to it, and what lay behind it then lies behind it now (OR-8550: the way back had been wherever the
+  // company was last, so that followed twice, from a dead end and from the room before it, it led into the dead end
+  // again, round and round).
+  behind: string[];
   // How many of its commands brought news (something learnt, someone joined, a level), how many it has given where it
   // now stands, and each place it left having done nothing there, at that count and how many times: a place left so
   // twice, with no news since, has nothing to go back for (the page had led a company from the churchyard to the
@@ -39,15 +44,17 @@ interface Read {
 export class CompanyRecall {
   private static readonly logs = new WeakMap<readonly CampaignEvent[], Read>();
   private constructor(private readonly r: Read, private readonly lastly: { talked: Set<string>; done: Set<string>;
-    from?: string; came?: string; left?: string; acted?: boolean; grown: number; failed?: boolean; eased?: boolean;
-    went: Map<string, string | undefined> }) {}
+    from?: string; came?: string; behind?: string; left?: string; acted?: boolean; grown: number; failed?: boolean;
+    eased?: boolean; went: Map<string, string | undefined> }) {}
   // In an enclosed place (indoors, under the ground, in a building or a site: one rule with the compass, see
   // Itineraries.enclosed), the way the company came, open to it, for the page to keep in sight beside Go… (PR-08: five
   // cold players in three rounds could not find the way back or up, and walked out step by step through Go…; inside a
   // building there had been none, the site's rule apart from the compass's).
-  back(screen: Screen, enclosed: boolean): { back?: string } {
-    const came = this.lastly.came, exit = came && enclosed
-      ? screen.exits.find(e => e.destination.id === came && !e.blocked) : undefined;
+  // Come in again to where its way began, with nothing behind it there, the way back is the way out it came in by;
+  // never a room it only looked into from there.
+  back(screen: Screen, enclosed: (place: string) => boolean): { back?: string } {
+    const { behind, came: last } = this.lastly, came = behind ?? (last && !enclosed(last) ? last : undefined);
+    const exit = came ? screen.exits.find(e => e.destination.id === came && !e.blocked) : undefined;
     return exit ? { back: exit.id } : {};
   }
   static of(campaign: CampaignView): CompanyRecall {
@@ -55,8 +62,8 @@ export class CompanyRecall {
     let r = this.logs.get(log);
     if (!r || r.actor !== actor || log.length - 1 < r.read || (r.read > 0 && log[r.read - 1] !== r.last)) {
       r = { actor, read: 0, at: new Map(), visited: new Set(), seen: new Set(), texts: new Set(), talked: new Set(),
-        done: new Map(), spoke: new Map(), saw: new Map(), acts: 0, stay: 0, idle: new Map(), failed: new Map(),
-        grown: 0, tries: new Map(), arrived: new Set(), recalled: new Map() };
+        done: new Map(), spoke: new Map(), saw: new Map(), behind: [], acts: 0, stay: 0, idle: new Map(),
+        failed: new Map(), grown: 0, tries: new Map(), arrived: new Set(), recalled: new Map() };
       for (const c of campaign.module.initial) {
         if (c.kind === 'assert' && c.call.name === 'at') { r.at.set(c.call.args[0]!, c.call.args[1]!); }
       }
@@ -72,11 +79,16 @@ export class CompanyRecall {
       done.add(last.action);
     }
     const moved = !!last && !!from && Delta.has(campaign.changed(last), '-', 'at', [actor, from]);
+    const gone = new Map<string, string>();
+    if (moved) { VisitedPlaces.moves(campaign.changed(last), gone); }
+    const to = gone.get(actor);
+    const behind = (from && to ? CompanyRecall.gone(r.behind, from, to) : r.behind).at(-1);
     const came = moved ? from : r.came, left = moved && !r.stay ? from : undefined;
     const went = last && from && !moved ? this.went(r, campaign.changed(last), from)
       : new Map<string, string | undefined>();
     return new CompanyRecall(r, { talked, done, went, ...from ? { from } : {}, ...came ? { came } : {},
-      ...left ? { left } : {}, acted: !!last && !moved && CompanyRecall.news(campaign.changed(last)), grown: r.grown
+      ...behind ? { behind } : {}, ...left ? { left } : {},
+      acted: !!last && !moved && CompanyRecall.news(campaign.changed(last)), grown: r.grown
         + (last && this.grew(campaign.changed(last)) ? 1 : 0), ...last?.result === 'failure' ? { failed: true } : {},
       ...last && this.eased(campaign, last) ? { eased: true } : {} });
   }
@@ -99,7 +111,7 @@ export class CompanyRecall {
     if (there && there !== here) {
       this.met(r, there);
       for (const p of event.perceptions ?? []) {
-        r.arrived.add(p.text);
+        r.arrived.add(CompanyRecall.come(there, p.text));
         r.recalled.set(p.id, (r.recalled.get(p.id) ?? 0) + 1);
       }
     } else if (there) {
@@ -116,7 +128,12 @@ export class CompanyRecall {
       if (!/^wait\(/.test(event.action)) { r.stay++; }
       if (CompanyRecall.news(delta)) { r.acts++; }
     }
-    if (here && there && there !== here) { r.came = here; }
+    if (here && there && there !== here) { r.came = here; r.behind = CompanyRecall.gone(r.behind, here, there); }
+  }
+  // The rooms behind it, gone from one to another.
+  private static gone(behind: string[], here: string, to: string): string[] {
+    const at = behind.indexOf(to);
+    return at < 0 ? [...behind, here] : behind.slice(0, at);
   }
   // Come to a place: everyone and everything in it seen there.
   private static met(r: Read, place: string) {
@@ -189,11 +206,13 @@ export class CompanyRecall {
   get came(): string | undefined { return this.lastly.came; }
   // Whether this was seen before the last command, by its id or by its words.
   saw(id: string): boolean { return this.r.seen.has(id); }
-  // Whether words were seen as the company came somewhere (said on a return, they are not said again on the next:
-  // OR-5444).
   // How many times a line was seen as the company came somewhere (which of its sentences a return recalls).
   seenOnArrival(id: string): number { return this.r.recalled.get(id) ?? 0; }
-  cameTo(text: string): boolean { return this.r.arrived.has(text); }
+  // Whether words were seen as the company came to this place (said on a return, they are not said again on the next:
+  // OR-5444). By the place: a way's own line, told at its one end, is news at its other (OR-10864: the wall broken from
+  // the stair's foot, the room above it had said nothing of the way now open).
+  cameTo(place: string, text: string): boolean { return this.r.arrived.has(CompanyRecall.come(place, text)); }
+  private static come(place: string, text: string): string { return `${place}|${text}`; }
   // Whether words were seen before the last command, anywhere.
   told(text: string): boolean { return this.r.texts.has(text); }
   // Those the company last spoke with at a place, before the last command.

@@ -30,7 +30,11 @@ export class AimStandoff {
       && !c.marks.some(m => at.grave.includes(m.kind))) ?? at.past?.();
     // Met safely, it does not stand in the aim's way, and is not said to (impatient-presser-v3-3, P143: "The sacred
     // beetles stands in your aim's way", said of them and of the hound while the way on went by them, gold).
-    return safe ? { step: safe, said: `${who} ${many ? 'warn' : 'warns'} you off.` }
+    if (safe) { return { step: safe, said: `${who} ${many ? 'warn' : 'warns'} you off.` }; }
+    // Nor is one said to let nobody by where a way out of the place is open past it, which it does not hold
+    // (impatient-presser-v3-4, P94: the swift beetles "will not let you by", and the next press walked past them).
+    return at.cands.some(c => c.kind === 'way' && !!c.exit && this.answers(c))
+      ? { said: `${who} ${many ? 'warn' : 'warns'} you off here, but ${many ? 'do' : 'does'} not bar the way out.` }
       : { said: `${who} ${many ? 'stand' : 'stands'} in your aim's way, and will not let you by.` };
   }
   // Offered while engaged: neither a step across the country nor a journey (Engaged.rows).

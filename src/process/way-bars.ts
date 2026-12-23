@@ -64,6 +64,16 @@ export class WayBars {
   static waits(at: At, passage: string): readonly ProcessWait[] {
     return this.closed(at, passage) ? ProcessOpenings.way({ world: at.world, module: at.world.module }, passage) : [];
   }
+  // The wait that opens a way shut now, where all that keeps it so is the hour (OR-10860: the ford road, its gate kept
+  // by day and unwatched at night): were it night, or day again, a rule that opens it would hold. The common waits,
+  // had anywhere, so the place to wait is where the way starts.
+  static hour(at: At, passage: string): 'wait_for_dark' | 'wait_for_light' | undefined {
+    const w = at.world, night = ModuleWriter.call('dark');
+    if (!w.relates('dark') || !this.closed(at, passage)) { return undefined; }
+    const dark = w.test(night), turned = w.apply([{ kind: dark ? 'retract' : 'assert', call: night }]);
+    const opens = (w.module.rules ?? []).some(r => this.opened(r) === passage && turned.test(r.when));
+    return opens ? dark ? 'wait_for_light' : 'wait_for_dark' : undefined;
+  }
   private static ways(w: World, from: string, to: string): string[] {
     return w.relatedTo('connects', from).filter(l => l.args[2] === to).map(l => l.args[0]!);
   }
