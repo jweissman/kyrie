@@ -46,10 +46,16 @@ describe('the opening, as the page leads it', () => {
     // A fight the company's side won (its side is the fighters).
     const won = () => c.history.some(e => e.combat.some(x => x.type === 'end' && 'outcome' in x
       && x.outcome === 'fighters'));
-    expect(await p.until(() => won() && carried().some(id => !before.has(id)), 50)).toBe(true);
+    // Where it was won: something may be found after, elsewhere (a brother joins on the green with goods of his own,
+    // the works' tower told as beyond a lone warrior and no longer led to: OR-10761).
+    let where = '';
+    expect(await p.until(() => {
+      if (won()) { where ||= c.world.one('at', 'party') ?? ''; }
+      return won() && carried().some(id => !before.has(id));
+    }, 50)).toBe(true);
     // Down under the town, or, the aim now followed first (HeldActs.follow), at the raiders' ledge, or, its gold step
     // first of the four (the owner, 18 November, OR-110), in the deep site the aim names: a fight won.
-    expect(p.s.campaign.world.one('at', 'party')).toMatch(/_u_|_ud|raidersHold|region__w\d+_/);
+    expect(where).toMatch(/_u_|_ud|raidersHold|region__w\d+_/);
   }, 300000);
   // Mission 20's reference journey, as far as the page's leads take a lone warrior: out to Seolforfyrd, the parley, the
   // stolen bell rung to send the hobs running, the boy untied, the hold walked through and left, the toll-house's

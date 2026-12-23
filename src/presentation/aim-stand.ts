@@ -2,10 +2,12 @@ import type { AimLead } from './aim-lead';
 import type { Stand } from './stand';
 
 // What stands in the aim's way, by kind: a keeper met beyond the company on its way (guard), its place shut to the
-// company (shut) or its site spent (spent), someone here who does not let the company be (demand), its step across the
-// hex with no map (across), what it waits on lying here to be found (lies), and help at hand (help).
+// company (shut), its end across the hex held by what is beyond it (far) or its site spent (spent), someone here who
+// does not let the company be (demand), its step across the hex with no map (across), what it waits on lying here to
+// be found (lies), and help at hand (help).
 export interface Standing {
   guard: { room: string; keeper: string; step?: boolean } | undefined; shut: string | undefined;
+  far: string | undefined;
   spent: string | undefined; demand: { keepers: string[]; said?: string } | undefined; across: boolean; lies: boolean;
   help: { who: string; at: string } | undefined;
   // within: the company is in the site the aim followed names whole, its lead's step here (on into what is not yet
@@ -23,6 +25,7 @@ export class AimStand {
     private readonly reads: (kind: keyof Standing, stand: Stand, lead: AimLead) => Standing[keyof Standing]) {}
   get guard(): Standing['guard'] { return this.read('guard'); }
   get shut(): Standing['shut'] { return this.read('shut'); }
+  get far(): Standing['far'] { return this.read('far'); }
   get spent(): Standing['spent'] { return this.read('spent'); }
   get demand(): Standing['demand'] { return this.read('demand'); }
   get across(): boolean { return this.read('across'); }

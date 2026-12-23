@@ -98,7 +98,9 @@ describe('a1\'s lethal placements, for a lone first-level warrior', () => {
   it('would be caught: a warning keeper made savage, or a fight with no Flight', () => {
     const keeper = groups.find(g => g.won < 0.5 && g.temper === 'temper_territorial' && g.flight)!;
     const changed = groups.map(g => g === keeper ? { ...g, temper: 'temper_savage' } : g);
-    expect(Placed.offenders(changed, c.module.observations ?? [], Placed.tells(c))).toEqual([`${keeper.id}: `
+    // Heard from beside, a works' own keepers are told whatever their temper (OR-10761): its sounds taken away too.
+    const quiet = (c.module.observations ?? []).filter(o => !JSON.stringify(o.when).includes(`"${keeper.id}"`));
+    expect(Placed.offenders(changed, quiet, Placed.tells(c))).toEqual([`${keeper.id}: `
       + 'temper_savage, not told before it is engaged']);
     const band = falls(), held = groups.map(g => g === band ? { ...g, flight: false } : g);
     expect(Placed.offenders(held, c.module.observations ?? [], Placed.tells(c))).toEqual([`${band.id}: no Flight`]);

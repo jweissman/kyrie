@@ -63,7 +63,7 @@ export class EmptyBelow {
     const lead = Undertakings.followed(campaign) && AimLeading.at(campaign, screen);
     if (!lead) { return true; }
     const now = AimAside.standing(campaign, screen, lead);
-    return !now.help && !!(now.guard ?? now.shut ?? now.spent);
+    return !now.help && !!(now.guard ?? now.shut ?? now.far ?? now.spent);
   }
   // In the town, the bed led for it, where one is let here (within the talk with its host) or a way toward one; or the
   // wait for dark, before it. Never before the aim's own step, nor in its place: at the shrine the priest who lets the

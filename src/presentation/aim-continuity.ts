@@ -48,7 +48,9 @@ export type Continuance = { kind: 'step' | 'gilded' | 'led'; witness: string; sa
 
 // What was led with, what could be, and, where the aim's fight would end the one who goes alone, who to take along.
 // out: the ways out of what the aim is about (Threshold.leaving), each a retreat.
-type Led = { acts: Promoted[]; cands: Candidate[]; s: Situation; aside?: string; out?: Set<string> };
+type Said = { acts: Promoted[]; continuance: Continuance };
+type Led = { acts: Promoted[]; cands: Candidate[]; s: Situation; aside?: string; out?: Set<string>;
+  risked?: true };
 
 interface Aimed { acts: Promoted[]; continuance?: Continuance }
 export class AimContinuity {
@@ -97,9 +99,8 @@ export class AimContinuity {
     // in, is its step, and what else there is to do leads, or the way out toward the town (OR-2430).
     const going = !gold || !!back || !!gold.command?.startsWith('travel:');
     const shut = world.shut ?? (going ? world.spent : undefined);
-    if (shut) {
-      return { acts: this.besides(campaign, { acts, cands }), continuance: { kind: 'frontier', said: shut, need: true } };
-    }
+    if (shut) { return this.besaid(campaign, { acts, cands }, shut); }
+    if (world.far && !at.risked) { return this.risked(campaign, screen, { ...at, risked: true }, world.far); }
     if (demand) { return demand; }
     // Where what the aim waits on lies here to be found or learned (AimLeading.lies), no way out is its step: in the
     // ossuary, the lettered flag's ring to be found there, the way on into the crypt had been gold, and in the crypt
@@ -127,11 +128,7 @@ export class AimContinuity {
     const acting = reached.filter(c => !c.exit || !unlit?.has(to.get(c.exit) ?? ''));
     if (!acting.length && reached.length) { return { acts, continuance: { kind: 'frontier', said: this.dark } }; }
     const safe = acting.find(c => !c.marks.some(m => this.grave.includes(m.kind)));
-    if (safe) {
-      const gilded = Promotion.gild(safe), rest = acts.filter(a => a.choice !== safe.choice);
-      const kept = Promotion.continued([gilded, ...rest].slice(0, Promotion.all));
-      return { acts: kept, continuance: { kind: 'gilded', witness: safe.choice } };
-    }
+    if (safe) { return this.gilded(acts, safe); }
     const grave = acting[0];
     if (grave) { return AimAside.led(acts, this.plain(Promotion.gild(grave))); }
     const within = world.within ? this.inward(campaign, screen, { acts, eligible, lead, cands, world }) : undefined;
@@ -159,6 +156,23 @@ export class AimContinuity {
     const bare = acts.length > 0 && acts.every(a => a.why === 'way');
     const said = AimAside.frontier(campaign, screen.place.id, lead, tried);
     return { acts: bare ? this.townward(campaign, at) : acts, continuance: { kind: 'frontier', said } };
+  }
+  // The aim's end across the hex held by what is beyond the company (AimAside.far): that said, and what is nearer
+  // leads; with nothing nearer to lead, the aim's way after all, first and in no gold, the danger said (OR-10761).
+  private static risked(campaign: CampaignView, screen: Screen, at: Led, said: string): Aimed {
+    if (this.nearer(at.acts).length) { return this.besaid(campaign, at, said); }
+    const { acts } = this.aimed(campaign, screen, at), gold = acts.find(a => a.continues);
+    if (!gold) { return this.besaid(campaign, { ...at, acts }, said); }
+    return { acts: [gold, ...acts.filter(a => a !== gold)].map(a => a.continues ? this.plain(a) : a),
+      continuance: { kind: 'led', witness: gold.choice, said, need: true } };
+  }
+  // What leads besides the aim, and what stands in its way said as a need.
+  private static besaid(campaign: CampaignView, at: Pick<Led, 'acts' | 'cands' | 'out'>, said: string): Said {
+    return { acts: this.besides(campaign, at), continuance: { kind: 'frontier', said, need: true } };
+  }
+  // What leads for reasons of its own, neither the aim's nor a bare way on.
+  private static nearer(acts: Promoted[]): Promoted[] {
+    return acts.filter(a => !a.continues && a.why !== 'way' && !Promotion.continuing.includes(a.why));
   }
   // A keeper beyond the company on the aim's way (AimAside.guarded): the gold into it taken off (guarded), else what
   // leads besides the aim; said by the way into it where that is the gold, else by its place.
@@ -189,7 +203,7 @@ export class AimContinuity {
   // undercroft and the charnel passage to and fro, nothing marked: OR-411). With nothing else, the way out toward the
   // town, where the next lead is.
   private static besides(campaign: CampaignView, at: Pick<Led, 'acts' | 'cands' | 'out'>): Promoted[] {
-    const own = at.acts.filter(a => !a.continues && a.why !== 'way' && !Promotion.continuing.includes(a.why));
+    const own = this.nearer(at.acts);
     if (own.length) { return own; }
     // Never the aim's ways after all, where the way toward the town is not to be had here (taken already, nothing
     // since): at the stair, the barrow spent, the way back into it had been led again (OR-2430).
@@ -205,9 +219,7 @@ export class AimContinuity {
     const way = lit && at.cands.find(c => c.whys.includes('retreat') && !!c.exit
       && screen.exits.some(e => e.id === c.exit && e.destination.id === lit));
     if (!way) { return undefined; }
-    const rest = at.acts.filter(a => a.choice !== way.choice && !a.continues);
-    return { acts: Promotion.continued([Promotion.gild(way), ...rest].slice(0, Promotion.all)),
-      continuance: { kind: 'gilded', witness: way.choice } };
+    return this.gilded(at.acts.filter(a => !a.continues), way);
   }
   // Before all else: a threat standing the company off (AimStandoff), one of it down (AimCare), help, the way toward
   // a light, or a demand met.
@@ -225,7 +237,7 @@ export class AimContinuity {
     return (care && this.interim(at.acts, care)) ?? AimWaits.rested(campaign, screen, at)
       ?? AimHurt.rested(campaign.playerActor, screen, at)
       ?? this.early(campaign, at)
-      ?? this.lightward(campaign, screen, at) ?? (demand?.continuance.kind === 'gilded' ? demand : undefined) ?? (map && this.mapped(at.acts, map))
+      ?? this.lightward(campaign, screen, at) ?? (demand?.continuance.kind === 'gilded' ? demand : undefined) ?? (map && this.gilded(at.acts, map, this.unmapped))
       // Every act that would further it refused now wherever it is done (weary, dark): what stands is said, or the bed
       // leads, never a way toward its place (AimWaits: OR-7986, OR-7537).
       ?? AimWaits.led(campaign, at);
@@ -244,17 +256,18 @@ export class AimContinuity {
   // gold; else what stands is said.
   static readonly unmapped = AimAside.unmapped;
   private static mapless(campaign: CampaignView, screen: Screen, acts: Promoted[], cands: Candidate[]):
-    { acts: Promoted[]; continuance: Continuance } {
+    Said {
     const earn = MapEarned.way(campaign, screen, cands, to => this.nearest(campaign, screen, to));
-    return earn ? this.mapped(acts, earn) : { acts, continuance: { kind: 'frontier', need: true, said: AimAside.mapless(campaign) } };
+    return earn ? this.gilded(acts, earn, this.unmapped) : { acts, continuance: { kind: 'frontier', need: true, said: AimAside.mapless(campaign) } };
   }
   private static nearest(campaign: CampaignView, screen: Screen, to: (id: string) => boolean): string | undefined {
     return KnownWays.first(campaign, screen.place.id, to, { able: true });
   }
-  private static mapped(acts: Promoted[], earn: Candidate): { acts: Promoted[]; continuance: Continuance } {
-    const rest = acts.filter(a => a.choice !== earn.choice);
-    return { acts: Promotion.continued([Promotion.gild(earn), ...rest].slice(0, Promotion.all)),
-      continuance: { kind: 'gilded', witness: earn.choice, said: this.unmapped } };
+  // An act gold and first, what else led after it, with what is said beside it.
+  private static gilded(acts: Promoted[], step: Candidate, said?: string): Said {
+    const rest = acts.filter(a => a.choice !== step.choice);
+    return { acts: Promotion.continued([Promotion.gild(step), ...rest].slice(0, Promotion.all)),
+      continuance: { kind: 'gilded', witness: step.choice, ...said ? { said } : {} } };
   }
   // With no aim followed, one of the company down is cared for all the same, and the care is gold (AimCare:
   // their wounds bound, a rest that rests, else the way to a healer or a bed): the gold never lies with one of the
@@ -323,7 +336,7 @@ export class AimContinuity {
     if (!at.aside) { return undefined; }
     // What leads for its own sake stays; with nothing but the bare ways on, the way toward the nearest town, where the
     // notice or the next true lead is (the coordinator's call on OR-411: not to and fro outside; see besides).
-    return { acts: this.besides(campaign, at), continuance: { kind: 'frontier', said: at.aside, need: true } };
+    return this.besaid(campaign, at, at.aside);
   }
   // The way toward the first town (else the nearest); or what was led, where there is none. Also where nothing at all
   // is led (see Glance): the next true lead, not nothing (OR-417). Its ground, not the workings under it: from the
@@ -453,9 +466,7 @@ export class AimContinuity {
       const risky = AimAside.risked(at.cands, this.grave, c => to.get(c.exit ?? '')?.destination.id === next);
       return { acts: at.acts, continuance: { kind: 'frontier', said: risky ?? said } };
     }
-    const rest = at.acts.filter(a => a.choice !== way.choice).map(a => this.plain(a));
-    return { acts: Promotion.continued([Promotion.gild(way), ...rest].slice(0, Promotion.all)),
-      continuance: { kind: 'gilded', witness: way.choice, said } };
+    return this.gilded(at.acts.map(a => this.plain(a)), way, said);
   }
   // With no room not been to a step from here but one past a danger (the robbers' camp past its glyph), the way back
   // through rooms been to toward one not been to by the ways the company knows (come back into the forecourt, the

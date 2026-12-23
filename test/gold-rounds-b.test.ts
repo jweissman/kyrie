@@ -32,15 +32,17 @@ describe('an aim across the hex with no map carried', () => {
   }
 });
 
-// And on past setting out, to the top (OR-8980; the same play: "there is _not_ a tower there"). On pufopude the work is
-// Cloudtower, its broken stair to the door wanting climbing or a coil of rope, which a commoner has not got: at its
-// foot the need is said with who sells what meets it, and the gold goes back across the country to Streamvillage's
-// store (AimMeans: its shop known, never entered), buys the iron spikes, and goes back and up to the ring-room. Before,
-// the foot said "Nothing here bears on your aim now" and the gold wandered the fells.
+// And on past setting out, into the tower (OR-8980; the same play: "there is _not_ a tower there"). On pufopude the
+// work is Cloudtower, its broken stair to the door wanting climbing or a coil of rope, which a commoner has not got:
+// at its foot the need is said with who sells what meets it, and the gold goes back across the country to
+// Streamvillage's store (AimMeans: its shop known, never entered), buys the iron spikes, and goes back and in.
+// Before, the foot said "Nothing here bears on your aim now" and the gold wandered the fells. What keeps the tower
+// is far beyond a lone commoner: that is said before the journey is led, what the town has to do leads first, and
+// within, the way up to it is not led (OR-10761; it had been, to the ring-room).
 describe('an aim at a tower whose way in wants what the company has not got', () => {
-  it('leads to whoever sells it and on up to the top (pufopude)', async () => {
-    const r = await GoldRounds.mapless({ seed: 'pufopude', standing: 'commoner', calling: '' }, 'top');
-    expect({ work: r.work, top: r.top >= 0, breaches: r.breaches }, r.log.join('\n'))
-      .toEqual({ work: 'region__w1_sought', top: true, breaches: [] });
+  it('leads to whoever sells it and on in, what keeps it told of first (pufopude)', async () => {
+    const r = await GoldRounds.mapless({ seed: 'pufopude', standing: 'commoner', calling: '' }, 'in');
+    expect({ work: r.work, within: r.within >= 0, far: r.far, breaches: r.breaches }, r.log.join('\n'))
+      .toEqual({ work: 'region__w1_sought', within: true, far: true, breaches: [] });
   }, 300000);
 });

@@ -40,7 +40,8 @@ export class AimAside {
     // What the aim waits on to be found or learned here is not beyond the keeper (Neblalac's hall: the pillar's marks
     // to read, and the aim had been set aside for the hounds past the water-stair, nothing gold: test/gold-thread).
     if (['hidden', 'taught'].includes(lead!.source) && next === screen.place.id) { return undefined; }
-    const byId = EntityIndex.of(campaign.module.entities).byId, w = campaign.world, outsides = SiteOutsides.of(w, byId);
+    const byId = EntityIndex.of(campaign.module.entities).byId;
+    const w = this.world(campaign), outsides = SiteOutsides.of(w, byId);
     // The site the aim goes into, or whose outside it goes to (Windtower's door, the way into its guard-floor); or
     // that it names, from further off (OR-417: from Brockminster the son had been led out toward Windtower again, its
     // lookouts beyond him, and back, round and round).
@@ -123,7 +124,8 @@ export class AimAside {
     const byId = EntityIndex.of(campaign.module.entities).byId;
     const route = AimLeading.route(campaign, stand)?.next ?? [];
     const across = KnownWays.unmapped(campaign, stand.here, [to ?? next, ...route]);
-    return this.of(campaign, at, false)?.said ?? this.shut(campaign, stand, lead) ?? this.spent(campaign, stand, lead)
+    return this.of(campaign, at, false)?.said ?? this.shut(campaign, stand, lead)
+      ?? this.far(campaign, stand, lead) ?? this.spent(campaign, stand, lead)
       ?? (guard ? Guarded.said(byId.get(guard.room)?.name ?? guard.room, guard.keeper,
         Guarded.many(campaign, guard.keeper)) : undefined)
       ?? (across ? this.mapless(campaign) : undefined);
@@ -153,6 +155,7 @@ export class AimAside {
     switch (kind) {
       case 'guard': return this.guarded(campaign, stand, lead);
       case 'shut': return this.shut(campaign, stand, lead);
+      case 'far': return this.far(campaign, stand, lead);
       case 'spent': return this.spent(campaign, stand, lead);
       case 'demand': return AimDemand.stands(campaign, stand, lead);
       case 'across': return this.across(campaign, stand, lead);
@@ -162,6 +165,7 @@ export class AimAside {
       default: return this.help(campaign, stand, true);
     }
   }
+  private static world(campaign: CampaignView) { return campaign.world; }
   static readonly unmapped = 'That lies across the country, and you carry no map of the land to find the way by.';
   // And what a map costs, where one is sold that the purse does not come to (MapEarned.way leads to no surveyor then).
   static mapless(campaign: CampaignView): string {
@@ -237,19 +241,30 @@ export class AimAside {
     const keeper = Guarded.beyond(campaign, to);
     const shut = !keeper ? AimMeans.shutFrom(campaign, stand.here, to) : undefined;
     return keeper ? Guarded.said(byId.get(to)?.name ?? to, keeper, Guarded.many(campaign, keeper))
-      : shut ? Shut.said(campaign, shut)
-        : Guarded.far(campaign, stand.here, [to, ...Undertakings.waits(campaign).reached]);
+      : shut && Shut.said(campaign, shut);
+  }
+  // A danger beyond the company at the end of its step across the hex (Guarded.far), once it carries the map to go by:
+  // the map itself is earned first, which no one is the worse for.
+  static far(campaign: CampaignView, stand: Stand, lead: AimLead): string | undefined {
+    if (['barred', 'means', 'placed', 'route'].includes(lead.source) || !lead.next[0]
+      || this.across(campaign, stand, lead)) { return undefined; }
+    const to = CompanyRecall.where(campaign, lead.next[0]);
+    return Guarded.far(campaign, stand.here, [...to ? [to] : [], ...Undertakings.waits(campaign).reached]);
   }
   // The site the aim's step goes to, or is in, with nothing of it left open to the company as it stands
   // (AimLeading.rest): said so. Never where the step is something within it (hidden, to be learned, barred, the
   // author's route).
   // Nor where the step is here, but in the site the aim names whole (within): its dead ends had said that what it
   // waits on was still to be found, with the rest of the barrow past more than the company could take (OR-10378).
+  // Nor where the step is known to lie further in, by no way from here (beyond), past what is heard to hold the way on:
+  // in the keep's gate-passage, the wolves of the bailey heard, nothing at all had been led (OR-10761).
   static spent(campaign: CampaignView, stand: Stand, lead: AimLead): string | undefined {
-    if (!lead.next[0] || !(['toward', 'deeper'].includes(lead.source) || this.within(campaign, stand, lead))) {
+    if (!lead.next[0] || !(['toward', 'deeper', 'beyond'].includes(lead.source) || this.within(campaign, stand, lead))) {
       return undefined;
     }
-    const byId = EntityIndex.of(campaign.module.entities).byId, site = SiteOutsides.siteOf(byId, lead.next[0]);
+    // Or the step the site's own outside, from the road to it: led there and turned back at it, to and fro (OR-10761).
+    const byId = EntityIndex.of(campaign.module.entities).byId, next = lead.next[0];
+    const site = SiteOutsides.siteOf(byId, next) ?? SiteOutsides.of(this.world(campaign), byId).get(next);
     if (!site || !AimLeading.goneInto(campaign, site) || !AimLeading.dreadedRest(campaign, stand.here, site)) {
       return undefined;
     }
