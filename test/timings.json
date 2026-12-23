@@ -2272,6 +2272,7 @@
     "test/small/wild-ranked.test.ts": 102,
     "test/small/witnessed.test.ts": 997,
     "test/small/wonder-fragment.test.ts": 733,
+    "test/small/wonder-spent.test.ts": 900,
     "test/small/wonder-violet.test.ts": 643,
     "test/small/woods-go-on.test.ts": 2374,
     "test/small/word-failed-told.test.ts": 737,
