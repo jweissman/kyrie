@@ -15,7 +15,7 @@ Module bound_howe "The Bound Howe" {
   }
   Topic foreman_job with foreman "Offer to keep the Lantern Company off the licence" when knows(actor, rival_aim) and able(foreman) and not foreman_hired(actor) and not turned(foreman) once {
     Says "{foreman} looks you up and down, slowly, the way she looks at timber. 'You?' she says. 'Forty coin, from the chest, if she is off my hill by the time we break through. Not dead. I do not need her dead. I need her *elsewhere*.' She turns a page. 'If you are clever, don't tell me. I am afraid of clever.'".
-    On discuss { Assert foreman_hired(actor). Assert tolerates(foreman, actor). Assert tolerates(crew, actor). Assert tolerates(watchers, actor). Assert tolerates(sentry, actor). }
+    On discuss { Assert foreman_hired(actor). Assert admits(foreman, actor). }
   }
   Topic foreman_pay with foreman "Ask {foreman} for the forty she promised" when foreman_hired(actor) and not foreman_paid() and (turned_rival() or dead(rcaptain) or rival_step(rcaptain) == 8 or rival_step(rcaptain) == 9 or rival_step(rcaptain) == 7) and able(foreman) and at(foreman, lee) once {
     Says "{foreman} counts it out of the chest without looking up, and then looks up. 'She's gone? She's *gone*?' she says, and sits on the cot with the coin in her lap. 'Well. That is a thing I had not planned for,' and for a moment she is eleven years younger. 'Tell nobody I was sorry.'".
@@ -23,7 +23,7 @@ Module bound_howe "The Bound Howe" {
   }
   Rule foreman_betrays heard at lee when at(party, lee) and holding(party, king_torc) and not turned(foreman) and able(foreman) and tolerates(foreman, party)
     says "The foreman has stopped smiling. 'The licence,' she says, 'covers what comes out of the hill. It covers the king's torc. I have eight dead hands, and a clerk, and an obligation, and I am sorry, I am sorry, I like you.' Behind her, four spades come up level." {
-    Retract tolerates(foreman, party). Retract tolerates(crew, party). Retract tolerates(watchers, party). Retract tolerates(sentry, party). }
+    Retract admits(foreman, party). Retract tolerates(foreman, party). }
 
   // ---- The foreman's pay-chest: the crew's security. A thief picks it; a frightened labourer gives the key.
   Kind howe_ledger_kind "the foreman's ledger" is document teaching reeve_double described "A long ledger in a careful square hand. Down one page, in the left column, go the Spade-Company's costs. Down the right go the sums paid by the shire-reeve's hand. At the foot, struck through twice: 'And to the Lantern Co., by the same hand, the same, for the same.'".
@@ -37,7 +37,7 @@ Module bound_howe "The Bound Howe" {
     Requires able(actor) and at(actor, site) and at(actor, lee) and state(pay_chest, locked) and capable(actor, lockwork).
     Resolve check(actor, lockwork, dc_fair).
     On success { Assert state(pay_chest, open). Increase quantity(actor, gold) by 30. Give ledger_item to actor. Assert chest_robbed(). }
-    On failure { Retract tolerates(foreman, actor). Retract tolerates(crew, actor). Retract tolerates(watchers, actor). Retract tolerates(sentry, actor). }
+    On failure { Retract admits(foreman, actor). Retract tolerates(foreman, actor). }
     Result "The lock comes round with the small private sound of a good lie. Thirty coin in a bag, and under it the foreman's ledger, with a page marked.".
     Otherwise "The pick slips and rings on the brass, and across the camp a spade stops.".
   }
@@ -45,13 +45,13 @@ Module bound_howe "The Bound Howe" {
     Requires able(actor) and at(actor, site) and at(actor, lee) and state(pay_chest, locked) and holding(actor, paykey_kind).
     Resolve check(actor, stealth, dc_easy).
     On success { Assert state(pay_chest, open). Increase quantity(actor, gold) by 30. Give ledger_item to actor. Assert chest_robbed(). }
-    On failure { Retract tolerates(foreman, actor). Retract tolerates(crew, actor). Retract tolerates(watchers, actor). Retract tolerates(sentry, actor). }
+    On failure { Retract admits(foreman, actor). Retract tolerates(foreman, actor). }
     Result "The boy's key turns as if it had been made for the lock, which it was. Thirty coin, a ledger, and a smell of someone's hair-oil.".
     Otherwise "The lid goes up with a squeal. Somebody says, quite quietly, 'Oi.'".
   }
   Rule foreman_finds_chest heard at lee when state(pay_chest, open) and at(party, lee) and able(foreman) and not turned(foreman) and tolerates(foreman, party)
     says "The foreman has found the chest. She has not said a word. She has been sitting on the cot for some time with the lid in her hands, and now she looks up, and you can see she is trying to remember if she liked you." {
-    Retract tolerates(foreman, party). Retract tolerates(crew, party). Retract tolerates(watchers, party). Retract tolerates(sentry, party). }
+    Retract admits(foreman, party). Retract tolerates(foreman, party). }
 
   // ---- What the camp shows of the week.
   Observe lee_dig at lee as sound when crew_digging() and not state(face_wall, broken) "From the trench, the ring of picks, in time. It stops when the foreman looks at it, and goes on when she looks away.".

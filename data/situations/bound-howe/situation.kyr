@@ -270,14 +270,14 @@ Module bound_howe "The Bound Howe" {
     On success { Assert state(cans, cut). }
     On failure { Assert state(cans, rung). Assert alerted(). Retract at(watchers, lookout). Assert at(watchers, fold). }
     Result "You go over the line with the tins ticking against your boots, and the thread slackens behind you. Nothing sounds.".
-    Otherwise "A toe finds the thread. The tins go off all at once, rattling away over the heather like a handful of thrown gravel, and from the knuckle of the hill a horn answers.".
+    Otherwise "A toe finds the thread. The tins go off all at once, and from the knuckle of the hill a horn answers.".
   }
   Observe cans_seen at fold as sign noticed by woodcraft when state(cans, strung) "A line of rusted tins is strung across the gap in the wall above you, low, where it would take a foot. The grass beneath it is not trodden.".
-  Observe cans_pole at fold as sign when tried(cans, pushing) and state(cans, strung) "The tins clatter as the pole touches the line, and the sound goes away over the heather like a handful of thrown gravel.".
+  Observe cans_pole at fold as sign when tried(cans, pushing) and state(cans, strung) "The tins clatter as the pole touches the line.".
   Rule cans_clatter when state(cans, strung) and at(party, rise) and not tolerates(watchers, party) and not alerted() says "Behind you the tins on the wall go off like a flock of birds. Over the heather a horn answers, once." { Assert alerted(). Assert state(cans, rung). Retract at(watchers, lookout). Assert at(watchers, rise). }
   Relation alerted().
   Observe fold_scene at fold when true "The fold is a ring of tumbled drystone in the lee of the ridge, grassed over inside, with a hay-rack of grey wood and a flat stone worn hollow by sheep's tongues. A track comes up the wall from the sheep-way.".
-  Observe fold_salt at fold when true "A flat stone worn into a hollow by sheep holds the white crust of what they have licked from it: salt. Beside it lies a twist of the stuff in a cloth, left by a shepherd who did not come back for it.".
+  Observe fold_salt at fold when true "A flat stone worn into a hollow by sheep holds the white crust of what they have licked from it: salt. Beside it lies a twist of the stuff in a cloth.".
 
   // ---- The heather rise, the warden's hearth, and what she knows.
   Observe rise_scene at rise when true "The rise is a plain of heather and pale grass with the wind on it, the highest ground before the howe. Paths go off from it: north on a goat-track, down to the diggers' camp, and out toward the black stones of the ring.".
@@ -331,23 +331,24 @@ Module bound_howe "The Bound Howe" {
   Discovery foreman_lost "The Spade-Company lost eight hands under the howe, in the flooded works below the robbers' shaft, and has not been below since.".
   Action buy_leave(actor: group, site: place) "Pay {foreman} twelve coin for the freedom of the camp" {
     Requires able(actor) and at(actor, site) and at(foreman, site) and able(foreman) and not tolerates(foreman, actor) and quantity(actor, gold) >= 12.
-    On success { Decrease quantity(actor, gold) by 12. Increase quantity(foreman, gold) by 12. Assert tolerates(foreman, actor). }
+    On success { Decrease quantity(actor, gold) by 12. Increase quantity(foreman, gold) by 12. Assert admits(foreman, actor). }
     Result "{foreman} makes a mark in the ledger. 'Twelve,' she says. 'You are welcome in my camp and on my hill. You are not welcome to what we find. The winch is the sentry's, and the sentry is mine. Ask him nicely.'".
   }
   Action turn_foreman(actor: group, site: place) "Tell {foreman} what the torc will cost the country" {
     Speaker foreman.
     Requires able(actor) and at(actor, site) and at(foreman, site) and able(foreman) and knows(actor, torc_price) and not turned(foreman).
     Resolve check(actor, persuasion, dc_hard).
-    On success { Assert tolerates(foreman, actor). Assert turned(foreman). Assert at(foreman, taproom). Retract at(foreman, site). }
+    On success { Assert admits(foreman, actor). Assert turned(foreman). Assert at(foreman, taproom). Retract at(foreman, site). }
     Result "{foreman} is silent so long that the hands behind her stop pretending to dig. Then she shuts the ledger. 'The shire-reeve's licence,' she says, 'does not cover the dead walking down the lane to the town where my sister lives.' She calls the hands in, one at a time, by name, and gives each of them a coin from her own purse. By dusk the tents are down. 'I'll be in the taproom,' she says, 'if anyone wants to ask me about it.'".
     Otherwise "{foreman} hears you out with her pencil still. 'A very fine story,' she says. 'Now say it to the shire-reeve, who pays for this.'".
   }
   Relation turned(group).
-  Rule camp_welcome when tolerates(foreman, party) and able(foreman) { Assert tolerates(crew, party). Assert tolerates(watchers, party). Assert tolerates(sentry, party). Assert restful(lee). }
-  Rule camp_broken when turned(foreman) { Assert tolerates(crew, party). Assert tolerates(sentry, party). Assert tolerates(watchers, party). Assert restful(lee). Retract at(crew, lee). Assert at(crew, taproom). }
+  // Her word is her company's: the crew, the watch and the sentry keep it as she does (serves; inhabitants.kyr's admits).
+  Rule camp_welcome when tolerates(foreman, party) and able(foreman) { Assert restful(lee). }
+  Rule camp_broken when turned(foreman) { Assert admits(foreman, party). Assert restful(lee). Retract at(crew, lee). Assert at(crew, taproom). }
   Observe trench_scene at trench when true "The trench is a raw cutting driven into the howe's flank, twenty paces long and the height of two men, shored with split timber and sheared at the end into a slope of broken stone. Water seeps from the walls.".
   Thing props "the props of the trench" on trench_floor {
-    State loose dangerous "Half the props along the trench floor are splintered and slewed over, and a lip of wet spoil hangs above them, ready to come down. Whoever is working here has plainly been working elsewhere.".
+    State loose dangerous "Half the props along the trench floor are splintered and slewed over, and a lip of wet spoil hangs above them, ready to come down.".
     State shored "The props have been wedged and spiked into line, and the spoil above them hangs quiet.".
     State slipped "The spoil has come down off the wall in a long tongue across the floor. What is left of the roof is hard as a ceiling.".
     Hurts with spoil_slide when loose then slipped.
@@ -594,6 +595,11 @@ Module bound_howe "The Bound Howe" {
   }
   Topic clerk_howe with clerk "Ask {clerk} what he knows of the howe" when knows(actor, levy_told) once {
     Says "'Less than I'd like,' says {clerk}. 'The Spade-Company holds a licence signed in my office. I did not read the small print. The howe is older than the county. There is a stone in its flank, on the south side, squared like a mason's work, with the shire-reeve's own predecessor's mark on it, and some other mark beneath that I cannot read. I am told it is a shepherd's cairn. It is not a shepherd's cairn.'".
+  }
+  // Whose licence it is may say who walks there: his word binds the foreman, and hers her company, for three days.
+  Topic clerk_leave with clerk "Ask {clerk} for leave to walk the Spade-Company's camp" when knows(actor, levy_told) and able(foreman) and not turned(foreman) once {
+    Says "'The licence is my office's,' says {clerk}, writing. 'Three days. She will not like it. She will keep to it.'".
+    On discuss { Assert admits(clerk, actor). Set admittedUntil(clerk, actor) to watch(clock) + 432. }
   }
   Topic clerk_cairn with clerk "Show {clerk} the plate from the survey cairn" when knows(actor, plate_read) once only {
     Says "{clerk} turns the plate over twice and sets it down on his board as if it were hot. 'I have seen that wheel,' he says. 'On a milestone, and on the seal of a bailiff who is not what he says. Whether it is the road's mark or the Kin's, I would not put it in a report. I would put it in a drawer.' He pushes it back across the board. 'Do not show it to the shire-reeve. He will build something.'".

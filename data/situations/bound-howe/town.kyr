@@ -24,7 +24,7 @@ Module bound_howe "The Bound Howe" {
   }
   Topic hirer_sign with hirer "Sign on with {hirer} as a digger for the Spade-Company" when day(clock) >= 2 and not foreman_hired(actor) and not raid_done() once {
     Says "{hirer} makes a mark in a book and gives you a brass tally on a string. 'Four coin in hand,' he says. 'Show it at the lookout and say you are the foreman's. She will say you are not, and then she will say you are. She does that.' He counts out four coin and does not look at your face. 'Don't go in the hill. I mean it kindly.'".
-    On discuss { Assert foreman_hired(actor). Assert tolerates(foreman, actor). Assert tolerates(crew, actor). Assert tolerates(watchers, actor). Assert tolerates(sentry, actor). Increase quantity(actor, gold) by 4. Assert knows(actor, ridge_told). }
+    On discuss { Assert foreman_hired(actor). Assert admits(foreman, actor). Increase quantity(actor, gold) by 4. Assert knows(actor, ridge_told). }
   }
   Observe hire_empty at first_green as sign when raid_done() and not dead(hirer) "The hiring-man's cart stands unharnessed where it stood, with the board face-down on the cobbles. Nobody has picked it up.".
   Topic hirer_after with hirer "Ask {hirer} what has happened to his hands" when raid_done() once {

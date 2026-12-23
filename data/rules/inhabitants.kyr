@@ -90,9 +90,9 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   // The watch it waits until, once it has warned, before it comes at whoever stays: the rest of this one, however
   // many small things are done in it.
   Measure patience(group).
-  // A company that yielded to it in a bout (see yields) is not set upon again by it.
+  // A company that yielded to it in a bout (see yields) is not set upon again by it; nor is one it is bound to let by.
   Query confronts(g: group, c: group) means together(g, c) and company(c) and able(g) and not routed(g)
-    and not tolerates(g, c) and not assails(g, c) and not captured(g, c) and not yielded(c, g) and sees(c, g).
+    and not tolerates(g, c) and not assails(g, c) and not captured(g, c) and not yielded(c, g) and not worded(g, c) and sees(c, g).
   // Whether anyone of a temperament stands where a company does: what every rule a temperament meets the company by
   // asks, said first and asked from the company's place (the few there), so that a watch with no one there asks no
   // more of the rest; asked from the temperaments, every rule had gone through all of them every watch (AX-10).
@@ -252,6 +252,36 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   // at it speaks, once; it is rolled only when it could go either way. Talked to badly, a band gives you the rest of
   // the watch to be gone, and then comes at you, never longer than it had given already (a man who had given eight
   // minutes gave fifteen once he had "no more patience": round 9, Q 71); warned off badly, it comes at you at once.
+  // A word given to a company (OR-10604): who gives it lets the company come and go, and so does everyone who answers
+  // to them, their people and their people's people; no one can give it for those they answer to. It has its terms: it
+  // runs out at the watch it was given till (admittedUntil; none, it stands), and it is broken by falling out with the
+  // giver or with anyone it binds. Whoever let the company by of themselves goes on doing so when it ends (underWord:
+  // who does so for the word alone).
+  Relation admits(group, group). Measure admittedUntil(group, group). Relation underWord(group, group).
+  Query servesUnder(g: group, p: group) means serves(g, p) or (serves(g, ?m) and serves(?m, p)).
+  Query wordSpent(p: group, c: group) means admits(p, c) and admittedUntil(p, c) >= 1 and watch(clock) >= admittedUntil(p, c).
+  Query holdsGood(p: group, c: group) means admits(p, c) and not wordSpent(p, c).
+  Query worded(g: group, c: group) means holdsGood(g, c) or (servesUnder(g, ?p) and holdsGood(?p, c)).
+  Query heads(g: group) means serves(?m, g).
+  Rule word_kept when admits(?g, ?c) and not tolerates(?g, ?c) and not hostile(?g, ?c) and worded(?g, ?c) {
+    Assert tolerates(?g, ?c). Assert underWord(?g, ?c). Retract warned(?g, ?c).
+  }
+  Rule word_obeyed when admits(?p, ?c) and servesUnder(?g, ?p) and not tolerates(?g, ?c) and not hostile(?g, ?c)
+    and worded(?g, ?c) { Assert tolerates(?g, ?c). Assert underWord(?g, ?c). Retract warned(?g, ?c). }
+  Rule word_over when underWord(?g, ?c) and not worded(?g, ?c) { Retract underWord(?g, ?c). Retract tolerates(?g, ?c). }
+  // One talked round says it for theirs, once; its end is told where it bound anyone.
+  Relation wordTold(group, group).
+  Rule word_told when admits(?p, ?c) and spokenTo(?p, ?c) and heads(?p) and together(?p, ?c) and not wordTold(?p, ?c)
+    says "{?p}'s people will let you by too, till this hour tomorrow." { Assert wordTold(?p, ?c). }
+  Rule word_runs_out when wordSpent(?p, ?c) and heads(?p) says "The word {?p} gave you has run out." {
+    Retract admits(?p, ?c). Set admittedUntil(?p, ?c) to 0.
+  }
+  Rule word_lapses when wordSpent(?p, ?c) and not heads(?p) { Retract admits(?p, ?c). Set admittedUntil(?p, ?c) to 0. }
+  Rule word_broken when admits(?p, ?c) and hostile(?g, ?c) and servesUnder(?g, ?p) { Retract admits(?p, ?c). }
+  Rule word_broken_with when admits(?p, ?c) and hostile(?p, ?c) { Retract admits(?p, ?c). }
+  Rule turned when hostile(?power, ?company) and serves(?member, ?power) and tolerates(?member, ?company) {
+    Retract tolerates(?member, ?company). Retract underWord(?member, ?company).
+  }
   Relation hears(temperament). Relation spokenTo(group, group).
   Initially Assert hears(temper_territorial). Initially Assert hears(temper_defensive).
   Initially Assert hears(temper_wary). Initially Assert hears(temper_proud).
@@ -261,7 +291,9 @@ Module inhabitants "How creatures that live somewhere answer those who come into
       and temperament(hearers, ?t) and hears(?t) and not tolerates(hearers, actor) and not assails(hearers, actor)
       and not routed(hearers) and not spokenTo(hearers, actor).
     Resolve check(actor, persuasion, dc_fair).
-    On success { Assert spokenTo(hearers, actor). Assert tolerates(hearers, actor). Retract warned(hearers, actor). }
+    // Their word binds whoever serves them, for a day and a night (admits); they let the company by for good.
+    On success { Assert spokenTo(hearers, actor). Assert tolerates(hearers, actor). Retract warned(hearers, actor).
+      Assert admits(hearers, actor). Set admittedUntil(hearers, actor) to watch(clock) + 144. }
     // A deadline already given stands as it was (patience past this watch); one never given is the rest of the next.
     On failure { Assert spokenTo(hearers, actor). Assert warned(hearers, actor).
       Set patience(hearers) to watch(clock) + 2 - min(max(patience(hearers), watch(clock)) - watch(clock), 1)

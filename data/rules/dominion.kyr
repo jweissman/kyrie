@@ -8,14 +8,9 @@ Module dominion "Who holds what, how a power stands toward a company, and how it
   Relation knowsWay(group, byway). Relation travelling(group, byway).
   Query keepsKind(g: group, k: itemkind) means keeps(g, ?i) and itemKind(?i, k).
   // How a power stands toward a company, kept by the power and obeyed by everyone who serves it: alarmed when
-  // something has gone wrong in what it holds; admitting a company to come and go; or hostile to it on sight.
-  Relation alarmed(group). Relation admits(group, group).
-  Rule admitted when admits(?power, ?company) and serves(?member, ?power) and not tolerates(?member, ?company)
-    and not hostile(?power, ?company) { Assert tolerates(?member, ?company). }
-  Rule turned when hostile(?power, ?company) and serves(?member, ?power) and tolerates(?member, ?company) {
-    Retract tolerates(?member, ?company).
-  }
-  Rule unadmitted when hostile(?power, ?company) and admits(?power, ?company) { Retract admits(?power, ?company). }
+  // something has gone wrong in what it holds; admitting a company to come and go (a word given: inhabitants.kyr); or
+  // hostile to it on sight.
+  Relation alarmed(group).
   // Who takes a toll where: a collector standing on a road. A road nobody tolls is open; trade on it moves.
   Relation tolls(group, place).
   // The power whose toll the company ran, until it settles the offence.
