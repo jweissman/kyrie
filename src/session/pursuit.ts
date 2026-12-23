@@ -3,7 +3,7 @@ import { Undertakings } from '../presentation/undertakings';
 import { AimAside } from '../presentation/aim-aside';
 import { AimLeading } from '../presentation/aim-lead';
 import { Knowing } from '../presentation/knowing';
-import { ContestedOpening } from '../campaign/contested-opening';
+import { ContestedOpening } from '../process';
 
 // The aim the company follows, as the player's own state changes it (OR-8709): chosen in the notes, carried on after a
 // command into its next part or a job taken up, and gone back to once the command that set it aside has ended. Moved

@@ -6,6 +6,7 @@
 // file alone, each name listed in scripts/player-contract.ts.
 export { ConsequencesRead } from './consequences-read';
 export { CreatureDelta } from './creature-delta';
+export { InertAct } from './inert-act';
 export { JourneyLeg } from './journey-leg';
 export { ToldPlaces } from './told-places';
 export { ToldWitness } from './told-witness';

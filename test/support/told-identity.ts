@@ -1,6 +1,6 @@
 import type { Campaign } from '../../src/campaign/campaign';
 import type { CampaignEvent } from '../../src/record/command-event';
-import { InertAct } from '../../src/campaign/inert-act';
+import { InertAct } from '../../src/record/inert-act';
 import { ToldPlaces } from '../../src/record/told-places';
 import { Passages } from '../../src/presentation/passages';
 import { EntityIndex, Spatial } from 'kyr-lang';

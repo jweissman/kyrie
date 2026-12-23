@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { InertAct } from '../../src/campaign/inert-act';
+import { InertAct } from '../../src/record/inert-act';
 import type { CampaignEvent } from '../../src/record/command-event';
 import { Tiny } from '../support/tiny';
 import { ToldWalk } from '../support/told-walk';

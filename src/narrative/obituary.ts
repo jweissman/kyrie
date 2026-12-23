@@ -6,7 +6,7 @@ import { Content } from '../content';
 import { FictionalTime } from '../time';
 import { Telling } from './telling';
 import { BandNames } from './band-names';
-import { Provocation } from '../campaign/provocation';
+import { Provocation } from '../process';
 import { CombatProjection } from '../combat-projection';
 import type { Memorial } from '../memorial';
 import { BlowWeight } from '../blows/blow-weight';

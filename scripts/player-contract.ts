@@ -31,11 +31,12 @@ export class PlayerContract {
   }
   // The contracts, and the names each exports.
   static readonly contracts: Readonly<Record<string, readonly string[]>> = {
-    'src/process': ['Acts', 'Coming', 'Comings', 'ProcessStep', 'ProcessSupply', 'ProcessTarget', 'ProcessView',
-      'ProcessWait', 'ProcessWaits', 'Processes', 'WayBars', 'WayFind', 'WayFinds', 'WayInfo', 'WayOn', 'WayOpening',
+    'src/process': ['Acts', 'Coming', 'Comings', 'ContestedOpening', 'Keepers', 'ProcessStep', 'ProcessSupply', 'ProcessTarget', 'ProcessView',
+      'ProcessWait', 'ProcessWaits', 'Processes', 'Provocation',
+      'RefusalReasons', 'WayBars', 'WayFind', 'WayFinds', 'WayInfo', 'WayOn', 'WayOpening',
       'WayStatus', 'Ways'],
     'src/record': ['ActConsequence', 'Bodily', 'CampaignEvent', 'Condition', 'ConsequencesRead', 'CreatureDelta',
-      'Health', 'Held', 'JourneyLeg', 'Thing', 'ToldPlaces', 'ToldWitness'],
+      'Health', 'Held', 'InertAct', 'JourneyLeg', 'Thing', 'ToldPlaces', 'ToldWitness'],
     'src/time': ['ActionTime', 'Calendar', 'CalendarStart', 'FictionalTime', 'Night'],
   };
   // Those that stand beneath the campaign (src/process reads the campaign's view, so it is not one).

@@ -4,7 +4,7 @@ import type { Names } from './known-names';
 import { PresentedNames } from './presented-names';
 import { ReadoutReads } from '../campaign/readout-reads';
 import { Crossing } from '../campaign/crossing';
-import { ContestedOpening } from '../campaign/contested-opening';
+import { ContestedOpening } from '../process';
 import { OwnWords } from './own-words';
 import { type Operator, Spatial, type Call, type Entity, type MovementMode, ModuleWriter, World, ObservationText,
   EntityIndex, KyrObservations, WorldReads, Delta, type Objective } from 'kyr-lang';

@@ -1,16 +1,16 @@
-import type { Campaign } from './campaign';
+import type { ProcessSource } from './process-view';
 
 // Whether the company stands in a contested opening, not yet released into the town (StockOpenings: its rooms are
 // contested(room)): there the opening's own drama is the aim, and the origin's errand is neither offered nor headed
 // (the oubliette's pit had been headed "The brothers' errand" and offered "Take up this aim" from the flint on).
 export class ContestedOpening {
-  static holds(campaign: Pick<Campaign, 'world'>): boolean { return !!this.room(campaign); }
+  static holds(campaign: Pick<ProcessSource, 'world'>): boolean { return !!this.room(campaign); }
   // Whether the life began in a contested opening (its rooms asserted contested at the start), held or let go of.
-  static began(campaign: Pick<Campaign, 'module'>): boolean {
+  static began(campaign: Pick<ProcessSource, 'module'>): boolean {
     return campaign.module.initial.some(c => c.kind === 'assert' && c.call.name === 'contested');
   }
   // The contested room the company stands in, if any.
-  static room(campaign: Pick<Campaign, 'world'>): string | undefined {
+  static room(campaign: Pick<ProcessSource, 'world'>): string | undefined {
     const w = campaign.world;
     if (!w.relates('contested') || !w.relates('company')) { return undefined; }
     const rooms = new Set(w.related('contested').map(r => r.args[0]!));
@@ -18,11 +18,11 @@ export class ContestedOpening {
   }
   // The opening's own title, which heads its first page in place of the origin's chapter (its rooms are the town's,
   // the opening's and their own: region__s1_oubliette_pit).
-  static title(campaign: Pick<Campaign, 'world' | 'installations'>): string | undefined {
+  static title(campaign: Pick<ProcessSource, 'world' | 'installations'>): string | undefined {
     return this.installed(campaign)?.name;
   }
   // The opening's installation, whose own aims are the company's while it stands in it.
-  static installed(campaign: Pick<Campaign, 'world' | 'installations'>) {
+  static installed(campaign: Pick<ProcessSource, 'world' | 'installations'>) {
     const room = this.room(campaign);
     return room ? campaign.installations.find(i => room.includes(`_${i.id}_`)) : undefined;
   }

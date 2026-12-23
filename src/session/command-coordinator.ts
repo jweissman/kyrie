@@ -1,5 +1,4 @@
-import { InertAct } from '../campaign/inert-act';
-import { ToldPlaces, type CampaignEvent } from '../record';
+import { InertAct, ToldPlaces, type CampaignEvent } from '../record';
 import type { Campaign } from '../campaign/campaign';
 import type { Battle } from '../battle';
 import type { Command } from '../model';

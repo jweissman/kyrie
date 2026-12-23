@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { Acts, Processes, type ProcessView, type ProcessWaits, WayFinds } from '../../src/process';
+import { Acts, Keepers, Processes, type ProcessView, type ProcessWaits, WayFinds } from '../../src/process';
 import { Tiny } from '../support/tiny';
 
 // A campaign's processes read from the runtime's contract alone (OR-10374; DR-350), which is all this spec imports
@@ -224,4 +224,29 @@ describe('what an aim is made of, counts, and comes true by', () => {
     expect(stood()).toEqual([false, true]);
     expect(t.campaign.world.one('at', 'party')).toBe('t__loft');
   });
+});
+
+// Who keeps a room, and what answers them (Keepers; OR-10487): a conger that warns the company off a well, a rite that
+// lays it for whoever has read the rite, and a hand on the bank who warns no one.
+const well = `Place bank "the bank" is room at 0, 0 outdoors. Place well "the well" is room at 0, 1.
+  Passage rungs "the rungs" is stair between bank and well.
+  Company party "You" of 1 at bank.
+  Person hand "Nan" at bank { Role "a hand". Ancestry human. Peaceable. Pronouns she. }
+  Person conger "the conger" at well { Role "a sea-eel". Species eel. Numbers 1. Level 5. Temperament territorial.
+    Lair well. Warns "A grey back rolls past the chain.". }
+  Relation laid(entity). Entity rite: fact "The conger is laid by salt.".
+  Action read(actor: group) "Read the board" { Requires at(actor, bank). On success { Assert knows(actor, rite). } }
+  Action salt(actor: group) "Salt the well" { Requires at(actor, well) and knows(actor, rite).
+    On success { Assert laid(conger). } }
+  Goal false.`;
+describe('a room\'s keeper', () => {
+  it('is whoever warns the company off it, answered once the company knows what the act that answers them asks',
+    async () => {
+      const t = await Tiny.start(well, { horizon: ['inhabitants'] }), c = t.campaign;
+      expect([Keepers.at(c, 't__well'), Keepers.bands(c, 't__well')]).toEqual([['t__conger'], ['t__conger']]);
+      expect([Keepers.at(c, 't__bank'), Keepers.bands(c, 't__bank')]).toEqual([[], []]);
+      expect([Keepers.answered(c, 't__conger'), Keepers.answered(c, 't__hand')]).toEqual([false, false]);
+      await t.play('Read the board');
+      expect([Keepers.answered(c, 't__conger'), Keepers.answered(c, 't__hand')]).toEqual([true, false]);
+    });
 });

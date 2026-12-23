@@ -49,6 +49,14 @@ export class Acts {
     if (!p) { return []; }
     return p.kind === 'and' ? [...this.leaves(p.left), ...this.leaves(p.right)] : [p];
   }
+  // Those that end what a condition asks to be so only until (its `not` of a fact): each that makes one of these facts
+  // so, by their ids (the acts that answer a meeting on the road, told until it is answered).
+  static answering(module: Pick<Module, 'actions'>, when: Predicate): ReadonlySet<string> {
+    const until = new Set(this.leaves(when)
+      .flatMap(p => p.kind === 'not' && p.value.kind === 'call' ? [p.value.name] : []));
+    return new Set(module.actions.filter(a => a.success.some(c => c.kind === 'assert' && until.has(c.call.name)))
+      .map(a => a.id));
+  }
   // Those that teach (assert knows), by their ids; and the first that tells each fact (asserts toldBy of someone
   // named). Each found once a module, and of one joined from another, with the acts the join appended.
   static teaching(module: Module): readonly string[] {

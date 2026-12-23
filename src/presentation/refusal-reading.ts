@@ -3,7 +3,7 @@ import { type Operator, type Predicate, ModuleWriter, EntityIndex } from 'kyr-la
 import type { PublicChoice } from './action-presentation';
 import { PlayerView } from './player-view';
 import { PlayerRevision } from './player-revision';
-import { RefusalReasons } from '../campaign/refusal-reasons';
+import { RefusalReasons } from '../process';
 // A full company's offer, read beside a refused service (Withheld reads both from here).
 export { FullReading } from './full-reading';
 
