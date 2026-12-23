@@ -32,4 +32,9 @@ describe('a hard fight\'s forecast', () => {
     // Of a fight already said to be lost, nothing more.
     expect(judged(fight(0.3, 0.44)).text).not.toMatch(/heal/);
   });
+  it('says you could fall by what fights won take, not by the one in two dozen that went worst (DR-367)', () => {
+    expect(ReckonSample.worst([...Array<number>(47).fill(0.2), 1])).toBe(0.2);
+    expect(ReckonSample.worst([...Array<number>(44).fill(0.2), 1, 1, 1, 1])).toBe(1);
+    expect([ReckonSample.worst([0.2, 0.9]), ReckonSample.worst([])]).toEqual([0.9, 0]);
+  });
 });
