@@ -57,6 +57,14 @@ describe('a band overcome without a killing', () => {
     expect([...fell].sort()).toEqual([1, 2]);
     expect(all.size).toBe(1);
   }, 60000);
+  it('is let by for its price, taken once, and pays the same', async () => {
+    const t = await start('o0', ` Initially Set tribute(gang) to 6. Initially Set quantity(party, gold) to 10.`);
+    const had = xp(t);
+    await t.perform('wait_hour');
+    await t.perform('pay_tribute(t__gang)');
+    expect([passed(t), t.journey.measure('quantity', 'party', 'gold')]).toEqual([true, 4]);
+    expect(xp(t) - had).toBe(await beaten());
+  }, 60000);
   it('pays nothing for a lie, which holds a night, nor for a band left where it stands', async () => {
     expect((await made('pass_off(t__gang)')).gained).toBe(0);
     const t = await start('o0'), had = xp(t);

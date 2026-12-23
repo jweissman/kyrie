@@ -43,7 +43,9 @@
 --- strike
   Action {z}_strike(actor: group, start: place, dest: place) "Strike out across {zone} toward {dest}" {
     Description "Leave the path and go straight there across the country: quicker, if you do not lose your way.".
-    Requires able(actor) and at(actor, start) and {z}_across(start, dest) and been(actor, dest) and not benighted(actor).
+    // Somewhere in it the company has been, asked first, whichever place it stands at (?from any): one that has been
+    // nowhere in it is not asked again at every step.
+    Requires able(actor) and at(actor, start) and been(actor, dest) and {z}_across(?from, dest) and {z}_across(start, dest) and not benighted(actor).
     Time {z}_span(start, dest). On success { Retract at(actor, start). Assert at(actor, {z}_lost). Assert {z}_heading(actor, dest). }
   }
   // One of the company's fellows who reads wild country finds the way, and is seen to.

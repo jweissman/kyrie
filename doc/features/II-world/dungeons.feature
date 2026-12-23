@@ -131,10 +131,20 @@ Feature: Dungeons and sites
     In: a band that went about its level
     Test: stays where it is while the company is on the level, or where others hold its lair
 
+  Scenario: can be spoken with, and names a price; a beast cannot, nor whatever keeps the bottom
+    Spec: test/small/deep-spoken.test.ts
+    In: a band of the deep that has speech
+    Test: can be spoken with, and names a price; a beast cannot, nor whatever keeps the bottom
+
   Scenario: pays what beating it pays, talked round or faced down, and nothing more once it has
     Spec: test/small/overcome-paid.test.ts
     In: a band overcome without a killing
     Test: pays what beating it pays, talked round or faced down, and nothing more once it has
+
+  Scenario: is let by for its price, taken once, and pays the same
+    Spec: test/small/overcome-paid.test.ts
+    In: a band overcome without a killing
+    Test: is let by for its price, taken once, and pays the same
 
   Scenario: pays nothing for a lie, which holds a night, nor for a band left where it stands
     Spec: test/small/overcome-paid.test.ts

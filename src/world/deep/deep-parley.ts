@@ -3,6 +3,8 @@ import { KyrTemplates } from '../kyr-template';
 import { DeepKnown } from './deep-known';
 import type { DeepLayout, DeepLink } from './deep-layout';
 import type { DeepContent } from './deep-pacing';
+import type { DeepGroup } from './deep-purposes';
+import { Canon } from '../../canon/canon';
 
 // What a band that talks says, and what comes of each answer to it (OR-1392, the thinking inhabitants' grammar): a
 // problem with more than one answer, each read later by the place or by the band itself.
@@ -31,13 +33,28 @@ export class DeepParley {
   static ways(layout: DeepLayout, content: DeepContent[]): DeepLink[] {
     return content.flatMap(c => c.dwellers?.group.parley ? this.way(layout, c.dwellers.group.parley) ?? [] : []);
   }
+  // Whether a band has speech (a people, or a kind whose record says its tongues) and a temper that hears words
+  // (inhabitants.kyr, hears): the singing halls' cantors had none to say, being written by their kind (OR-10690).
+  static speaks(g: DeepGroup): boolean {
+    const spoken = !!g.ancestry || !!(Canon.creature(g.species!) as { tongues?: string[] }).tongues;
+    return spoken && ['territorial', 'defensive', 'wary', 'proud'].includes(g.temperament);
+  }
+  // What it lets the company by for: as many coin as newcomers who bargain give a company that outmatches them
+  // (DeepTime). Never a level's warden or keeper: what holds the bottom is not bought.
+  static coin(count: number, level: number): number { return 5 * count * level; }
+  static spoken(b: string, g: DeepGroup, level: number): string[] {
+    if (!this.speaks(g)) { return []; }
+    return [...g.ancestry ? [] : this.kyr('speaks', { b }), ...this.kyr('toll', { b, toll: String(this.coin(g.count, level)) })];
+  }
   static lines(layout: DeepLayout, content: DeepContent[]): string[] {
-    return content.flatMap(c => {
-      const p = c.dwellers?.group.parley, b = c.dwellers?.id;
-      const level = layout.levels[c.room.level], entry = level && DeepKnown.entry(layout, level)?.id;
-      return p && b ? [...this.band(layout, { b, room: c.room.id, p }),
-        ...p.sign && entry ? this.kyr('gone', { b, entry, sign: this.say(b, p.sign) }) : []] : [];
-    });
+    return content.flatMap(c => [...c.dwellers ? this.spoken(c.dwellers.id, c.dwellers.group, c.dwellers.level) : [],
+      ...this.told(layout, c)]);
+  }
+  private static told(layout: DeepLayout, c: DeepContent): string[] {
+    const p = c.dwellers?.group.parley, b = c.dwellers?.id;
+    const level = layout.levels[c.room.level], entry = level && DeepKnown.entry(layout, level)?.id;
+    return p && b ? [...this.band(layout, { b, room: c.room.id, p }),
+      ...p.sign && entry ? this.kyr('gone', { b, entry, sign: this.say(b, p.sign) }) : []] : [];
   }
   private static way(layout: DeepLayout, p: Parley): DeepLink | undefined {
     const level = layout.levels.find(l => l.id === `${layout.site}_${p.way[0]}`);

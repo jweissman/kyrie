@@ -237,7 +237,8 @@ export interface Species {
   alignment?: Alignment;
   // What it looks like, for whoever paints it; and what it is made of (data/catalog/materials.json), for a device.
   looks?: string; material?: string;
-  // The tongues a thinking kind speaks, where it is not Common alone (a dragon's Draconic): see Tongues.
+  // The tongues a kind with speech has, Common among them: a kind that says none is a beast or a mindless thing, and no
+  // band of it is spoken with where the world draws one (DeepParley.speaks).
   tongues?: string[];
   // The axis of variation it is never made without (an elemental is always of an element): its kinds that name one
   // are what is called up and met, never it bare.

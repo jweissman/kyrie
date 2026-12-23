@@ -2674,6 +2674,7 @@
     "test/small/empty-below.test.ts": 2400,
     "test/small/deep-second-way.test.ts": 4400,
     "test/small/deep-homeward.test.ts": 6000,
+    "test/small/deep-spoken.test.ts": 3500,
     "test/small/overcome-paid.test.ts": 4000
   }
 }

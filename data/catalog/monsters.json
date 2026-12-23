@@ -16,6 +16,7 @@
   "species": {
     "angel": {
       "name": "Angel",
+      "tongues": ["common"],
       "type": "celestial",
       "kind": "monster",
       "description": "A celestial of Orsino's bestiary. It fights with longsword, armoured in chain mail, and knows Smite Evil, Heal Ally, Bless and Inspire.",
@@ -68,6 +69,7 @@
     },
     "archon": {
       "name": "Archon",
+      "tongues": ["common"],
       "alignment": "lawful good",
       "type": "celestial",
       "kind": "monster",
@@ -169,6 +171,7 @@
     },
     "balor": {
       "name": "Balor",
+      "tongues": ["common"],
       "alignment": "chaotic evil",
       "type": "demon",
       "kind": "monster",
@@ -226,6 +229,7 @@
     },
     "banshee": {
       "name": "Banshee",
+      "tongues": ["common"],
       "type": "undead",
       "kind": "monster",
       "description": "An undead of Orsino's bestiary. It fights with claws, armoured in clothing, and knows Curse, Scream and Life Drain.",
@@ -496,6 +500,7 @@
     },
     "deva": {
       "name": "Deva",
+      "tongues": ["common"],
       "type": "celestial",
       "kind": "monster",
       "description": "A celestial of Orsino's bestiary. It fights with longsword, armoured in chain mail, and knows Smite Evil, Heal Ally, Bless and Inspire.",
@@ -553,6 +558,7 @@
     },
     "discerner": {
       "name": "Discerner",
+      "tongues": ["common"],
       "type": "aberration",
       "kind": "monster",
       "description": "An aberration of Orsino's bestiary. It fights with tentacles, armoured in hide armor, and knows Terror, Curse, Sleep, Charm Person, Mind Melt, Confuse, Flesh to Stone, Paralyzing Touch and Scream.",
@@ -711,6 +717,7 @@
     },
     "dryad": {
       "name": "Dryad",
+      "tongues": ["common"],
       "type": "fey",
       "kind": "monster",
       "description": "A fey of Orsino's bestiary. It fights with dagger, armoured in leather armor, and knows Charm Person, Sleep, Hide and Call Animal Companion.",
@@ -810,6 +817,7 @@
     },
     "fiend": {
       "name": "Fiend",
+      "tongues": ["common"],
       "type": "demon",
       "kind": "monster",
       "description": "A demon of Orsino's bestiary. It fights with claws, armoured in leather armor, and knows Curse, Terror and Burning Hands.",
@@ -858,6 +866,7 @@
     },
     "ghoul": {
       "name": "Ghoul",
+      "tongues": ["common"],
       "type": "undead",
       "kind": "monster",
       "description": "An undead of Orsino's bestiary. It fights with claws, armoured in clothing, and knows Curse, Scream, Life Drain and Paralyzing Touch.",
@@ -961,6 +970,7 @@
     },
     "ifrit": {
       "name": "Ifrit",
+      "tongues": ["common"],
       "type": "demon",
       "kind": "monster",
       "description": "A demon of Orsino's bestiary. It fights with claws, armoured in leather armor, and knows Curse, Terror, Burning Hands and Fireball.",
@@ -1010,6 +1020,7 @@
     },
     "lich": {
       "name": "Lich",
+      "tongues": ["common"],
       "type": "undead",
       "kind": "monster",
       "description": "An undead of Orsino's bestiary. It fights with claws, armoured in clothing, and knows Curse, Scream, Life Drain, Animate Dead and Death.",
@@ -1067,6 +1078,7 @@
     },
     "marilith": {
       "name": "Marilith",
+      "tongues": ["common"],
       "type": "demon",
       "kind": "monster",
       "description": "A demon of Orsino's bestiary. It fights with claws, armoured in leather armor, and knows Curse, Terror, Burning Hands and Rapid Strike.",
@@ -1123,6 +1135,7 @@
     },
     "mephit": {
       "name": "Mephit",
+      "tongues": ["common"],
       "type": "elemental",
       "kind": "monster",
       "description": "An elemental of Orsino's bestiary. It fights with slam, armoured in scale mail, and knows Defend.",
@@ -1169,6 +1182,7 @@
     },
     "mind_destroyer": {
       "name": "Mind Destroyer",
+      "tongues": ["common"],
       "type": "aberration",
       "kind": "monster",
       "description": "An aberration of Orsino's bestiary. It fights with tentacles, armoured in hide armor, and knows Terror, Curse, Sleep, Charm Person, Mind Melt, Command and Confuse.",
@@ -1282,6 +1296,7 @@
     },
     "mummy": {
       "name": "Mummy",
+      "tongues": ["common"],
       "type": "undead",
       "kind": "monster",
       "description": "An undead of Orsino's bestiary. It fights with claws, armoured in clothing, and knows Curse, Scream, Life Drain, Bane and Reckless Attack.",
@@ -1395,6 +1410,7 @@
     },
     "nymph": {
       "name": "Nymph",
+      "tongues": ["common"],
       "type": "fey",
       "kind": "monster",
       "description": "A fey of Orsino's bestiary. It fights with dagger, armoured in leather armor, and knows Charm Person, Sleep, Hide and Call Animal Companion.",
@@ -1558,6 +1574,7 @@
     },
     "pixie": {
       "name": "Pixie",
+      "tongues": ["common"],
       "type": "fey",
       "kind": "monster",
       "description": "A fey of Orsino's bestiary. It fights with dagger, armoured in leather armor, and knows Charm Person, Sleep, Hide and Confuse.",
@@ -1616,6 +1633,7 @@
     },
     "revenant": {
       "name": "Revenant",
+      "tongues": ["common"],
       "type": "undead",
       "kind": "monster",
       "description": "A barrow's dead warden, risen to drain the living and lull them to sleep.",
@@ -1653,6 +1671,7 @@
     },
     "satyr": {
       "name": "Satyr",
+      "tongues": ["common"],
       "type": "fey",
       "kind": "monster",
       "description": "A fey of Orsino's bestiary. It fights with dagger, armoured in leather armor, and knows Charm Person, Sleep and Hide.",
@@ -1744,6 +1763,7 @@
     },
     "solar": {
       "name": "Solar",
+      "tongues": ["common"],
       "alignment": "neutral good",
       "type": "celestial",
       "kind": "monster",
@@ -1803,6 +1823,7 @@
     },
     "spirit": {
       "name": "Spirit",
+      "tongues": ["common"],
       "type": "undead",
       "kind": "monster",
       "description": "An undead of Orsino's bestiary. It fights with claws, armoured in clothing, and knows Curse, Scream, Life Drain, Slow, Paralyzing Touch and Hide.",
@@ -1860,6 +1881,7 @@
     },
     "sprite": {
       "name": "Sprite",
+      "tongues": ["common"],
       "type": "fey",
       "kind": "monster",
       "description": "A fey of Orsino's bestiary. It fights with dagger, armoured in leather armor, and knows Charm Person, Sleep, Hide and Magic Missile.",
@@ -1912,6 +1934,7 @@
     },
     "titan": {
       "name": "Titan",
+      "tongues": ["common"],
       "type": "giant",
       "kind": "monster",
       "description": "A giant of Orsino's bestiary. It fights with greatsword, armoured in chain mail, and knows Maul, Charge, Taunt and Earthquake.",
@@ -1970,6 +1993,7 @@
     },
     "vampire": {
       "name": "Vampire",
+      "tongues": ["common"],
       "type": "undead",
       "kind": "monster",
       "description": "An undead of Orsino's bestiary. It fights with claws, armoured in clothing, and knows Curse, Scream, Life Drain and Charm Person.",
@@ -2077,6 +2101,7 @@
     },
     "wraith": {
       "name": "Wraith",
+      "tongues": ["common"],
       "type": "undead",
       "kind": "monster",
       "description": "An undead of Orsino's bestiary. It fights with claws, armoured in clothing, and knows Curse, Scream and Life Drain.",
@@ -2378,6 +2403,7 @@
     },
     "lillend": {
       "name": "Lillend",
+      "tongues": ["common"],
       "type": "fey",
       "kind": "monster",
       "description": "A graceful, otherworldly being with an enchanting presence and a connection to the natural world.",
@@ -2405,6 +2431,7 @@
     },
     "locatah": {
       "name": "Locatah",
+      "tongues": ["common"],
       "type": "beast",
       "kind": "monster",
       "description": "The nomadic locathahnim dwell in warm coastal waters, hunting fish and gathering crustaceans for food. Although humanoid in shape, they are clearly more fish than human.",
@@ -2460,6 +2487,7 @@
     },
     "unicorn": {
       "name": "Unicorn",
+      "tongues": ["common"],
       "type": "beast",
       "kind": "monster",
       "description": "These fierce, noble beasts shun contact with all but sylvan creatures (dryads, pixies, and the like), showing themselves only to defend their woodland homes. Unicorns are elusive but occasionally allow themselves to be tamed and ridden by good human or elven maidens of pure heart.",
@@ -2529,6 +2557,7 @@
     },
     "xill": {
       "name": "Xill",
+      "tongues": ["common"],
       "type": "aberration",
       "kind": "monster",
       "description": "Xills are extraplanar beings with insect-like features and a penchant for ambushing travelers. They are known for their agility and deadly combat skills. Malevolent in the extreme, xills are known for brutality and totalitarianism. They combine a healthy dose of evil with a keen love of cruelty.",
@@ -2585,6 +2614,7 @@
     },
     "yuanti": {
       "name": "Yuanti",
+      "tongues": ["common"],
       "type": "humanoid",
       "kind": "monster",
       "description": "Yuanti are serpentine outsiders with a genius intellect and a penchant for manipulation. They are known for their magical abilities and their ability to charm and deceive other creatures. The yuan-ti are descended from humans whose bloodlines have been mingled with those of snakes. Their evilness, cunning, and ruthlessness are legendary.",

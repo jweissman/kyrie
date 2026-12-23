@@ -328,15 +328,16 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   // The room a band of the deep's newcomers moved into, held by it until it dies or is put to flight (DeepTime).
   Relation deepHeld(group, place).
   Query armed(w: passage) means on(?t, w) and state(?t, ?s) and harmsWhen(?t, ?s).
-  // A proud creature's price, paid: it lets the company be.
+  // The price a band has set on its room, paid: it lets the company be (a proud creature's; and in the deep, that of
+  // any band with speech, OR-10690).
   // Said without a pronoun, which a band and one alike agree with ("Give the footpads what it asks": Hessel friction 8).
   // Offered only where a price was set: an unset tribute reads as nothing, and "the price named" had then taken no coin
   // and said it was paid (OR-1480). A proud one without a price is met by talk, a warning off or a fight.
   Action pay_tribute(actor: group, lord: group, site: place) "Pay {lord} the price named" before lord {
     Time 2 minutes.
-    Description "A proud creature names a price for letting you pass; paid, it keeps its word.".
+    Description "A price for letting you pass; paid, it is kept to.".
     Requires warned(lord, actor) and able(lord)
-      and temperament(lord, temper_proud) and tribute(lord) > 0 and quantity(actor, gold) >= tribute(lord).
+      and tribute(lord) > 0 and quantity(actor, gold) >= tribute(lord).
     On success {
       Decrease quantity(actor, gold) by tribute(lord). Increase quantity(lord, gold) by tribute(lord).
       Assert tolerates(lord, actor). Retract warned(lord, actor).

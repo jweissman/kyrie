@@ -2,6 +2,12 @@
 // A Kyr template (see src/world/kyr-template.ts), written for each band whose kind has a parley (see
 // src/world/deep/deep-parley.ts, which finds the way it hides). {b} is the band, {room} its room, {told} knowing the
 // way; its lines are quoted, the band named in them as Kyr names it ({b}); {found} the way's discovery, in words.
+--- speaks
+  // Any band of a kind with speech and a temper that hears words can be spoken with, and lets the company by for a
+  // price ({toll} coin) as well as for words, blows or fear (data/rules/inhabitants.kyr).
+  Initially Assert talks({b}).
+--- toll
+  Initially Set tribute({b}) to {toll}.
 --- hidden
   Discovery {told} "{found}" { Found by searching {a}. }
   Passage {way} "{name}" is {!kind} between {a} and {to} taking {!minutes} minutes hidden until {told}.

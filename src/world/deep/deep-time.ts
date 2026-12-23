@@ -6,6 +6,7 @@ import type { DeepContent } from './deep-pacing';
 import type { DeepGroup, DeepPurpose } from './deep-purposes';
 import type { DeepLayout, DeepLevel } from './deep-layout';
 import { DeepKnown } from './deep-known';
+import { DeepParley } from './deep-parley';
 import { DeepSounds } from './deep-sounds';
 import { DeepCarried } from './deep-carried';
 
@@ -72,7 +73,8 @@ export class DeepTime {
       rank: String(w.rank), temperament: group.temperament }),
     // Newcomers of a people, who talk, would rather bargain than fight a company that outmatches them (OR-8103).
     ...group.bargains ?? !!group.ancestry ? this.kyr('bargain', { id, label: group.label, beyond,
-      pay: String(5 * group.count * w.rank) }) : [],
+      pay: String(DeepParley.coin(group.count, w.rank)) }) : [],
+    ...DeepParley.spoken(id, group, w.rank),
     ...this.seen({ id, beyond, level: level.id, entry: DeepKnown.entry(layout, level)?.id,
       temperament: group.temperament }),
     ...w.after ? [...this.moves({ id, beyond, level: level.id, rule: `${id}_follows`,
