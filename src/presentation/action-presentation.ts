@@ -1,5 +1,6 @@
 import { ActionSchemas } from '../campaign/action-schemas';
 import type { Operator, ExitDefinition } from 'kyr-lang';
+import { ActIndex } from './act-index';
 import { PlayCensus } from './play-census';
 
 export interface PublicChoice {
@@ -15,7 +16,7 @@ export interface PublicChoice {
 // Author label templates name the parameters a player may see; the rest stay implied by the situation.
 export class ActionPresentation {
   static present(action: Operator, schemas: readonly Operator[]): PublicChoice {
-    const schema = schemas.find(s => s.id === action.schema);
+    const schema = ActIndex.of(schemas).get(action.schema);
     const encounter = action.resolve?.name === 'combat', time = action.time;
     const kind = action.schema ?? action.id;
     const category = ['pay', 'give_food'].includes(kind) ? 'gift' : action.speaker || ['tell', 'ask'].includes(kind) ? 'conversation' :

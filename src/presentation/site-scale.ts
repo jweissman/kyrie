@@ -1,4 +1,4 @@
-import type { Call, Entity } from 'kyr-lang';
+import { EntityIndex, type Call, type Entity } from 'kyr-lang';
 
 interface Size { rooms: number; levels: number; up: boolean }
 
@@ -22,7 +22,7 @@ export class SiteScale {
   static behind(entities: readonly Entity[], id: string, ways: readonly Call[]): string | undefined {
     let doors = this.doors.get(ways);
     if (!doors) {
-      const byId = new Map(entities.map(e => [e.id, e]));
+      const { byId } = EntityIndex.of(entities);
       doors = new Map(ways.flatMap(w => {
         const into = this.sites(byId, w.args[2]!)[0];
         return into && !this.sites(byId, w.args[1]!).length && byId.get(w.args[1]!)?.space?.kind !== 'site'
@@ -36,8 +36,8 @@ export class SiteScale {
   private static sizes(entities: readonly Entity[]): Map<string, Size> {
     const kept = this.read.get(entities);
     if (kept) { return kept; }
-    const byId = new Map(entities.map(e => [e.id, e])), sizes = new Map<string, Size>();
-    for (const e of entities.filter(x => x.type === 'place' && x.space)) {
+    const index = EntityIndex.of(entities), { byId } = index, sizes = new Map<string, Size>();
+    for (const e of index.typed('place').filter(x => x.space)) {
       for (const up of this.sites(byId, e.id)) {
         const size = sizes.get(up) ?? sizes.set(up, { rooms: 0, levels: 0, up: false }).get(up)!;
         if (e.space!.kind === 'level') { size.levels++; size.up ||= this.rising.test(e.name); }

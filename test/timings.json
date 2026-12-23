@@ -1260,6 +1260,7 @@
     "test/small/abilities-touch-the-world.test.ts": 810,
     "test/small/act-bound-identity.test.ts": 1283,
     "test/small/act-consequences-told.test.ts": 1439,
+    "test/small/act-lists.test.ts": 900,
     "test/small/act-perceived.test.ts": 1837,
     "test/small/act-place.test.ts": 494,
     "test/small/act-price.test.ts": 469,

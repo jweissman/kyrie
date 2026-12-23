@@ -33,7 +33,8 @@ export class ProcessWaiting implements ProcessWaits {
       .map(c => c.args.at(-1)!);
     const facts = w.related('revealedBy').filter(r => things.includes(r.args[0]!)).map(r => r.args[1]!)
       .filter(f => !w.test(ModuleWriter.call('knows', 'party', f)));
-    return (module.observations ?? []).filter(o => o.teaches && facts.includes(o.teaches) && o.place)
+    return (facts.length ? module.observations ?? [] : [])
+      .filter(o => o.teaches && facts.includes(o.teaches) && o.place)
       .map(o => ModuleWriter.call('searched', '?g', o.place!));
   }
   // A fact it waits on that is learned by seeing something come about (the marks on Neblalac's pillar read, and
@@ -42,7 +43,7 @@ export class ProcessWaiting implements ProcessWaits {
   // (round 11, T).
   private shown(): Call[] {
     const { world: w, module } = this.at, facts = this.unknown('party');
-    return (module.observations ?? []).filter(o => o.teaches && facts.includes(o.teaches) && o.when)
+    return (facts.length ? module.observations ?? [] : []).filter(o => o.teaches && facts.includes(o.teaches) && o.when)
       .flatMap(o => ProcessNeeds.atoms(o.when!)).filter(c => c.name !== 'knows' && !w.test(c));
   }
   private unknown(who: string): string[] {

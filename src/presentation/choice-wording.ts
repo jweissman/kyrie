@@ -5,6 +5,7 @@ import { Checks, type Odds } from '../rules/checks';
 import { Harm } from '../rules/harm';
 import type { CampaignView } from '../campaign-view';
 import { OutOf } from './out-of';
+import { ActIndex } from './act-index';
 import type { Operator } from '../campaign/planner';
 
 // The last words on a choice, once it is grounded: a way not named twice, nor for where the company stands; what a
@@ -107,9 +108,9 @@ export class ChoiceWording {
     const needs = this.needs(action.requires);
     const closing = action.failure.filter(c => (c.kind === 'assert' && needs.not.has(World.key(c.call)))
       || (c.kind === 'retract' && needs.so.has(World.key(c.call))));
-    const undoing = [...(module.rules ?? []).flatMap(r => r.effects), ...module.actions.flatMap(a => a.success)];
-    return closing.some(c => !undoing.some(u => u.call.name === c.call.name && u.kind !== c.kind
-      && ['assert', 'retract'].includes(u.kind)));
+    if (!closing.length) { return false; }
+    const written = ActIndex.of(module.actions).written(module.rules);
+    return closing.some(c => !written[c.kind === 'assert' ? 'retract' : 'assert'].has(c.call.name));
   }
   // What a condition asks, as a chain of ands: what must hold, and what must not.
   private static needs(p: Predicate, out = { so: new Set<string>(), not: new Set<string>() }) {

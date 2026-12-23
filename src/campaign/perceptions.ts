@@ -1,6 +1,6 @@
 import { Nearby } from './nearby';
-import { ObservationText, ModuleWriter, type Module, type World, KyrObservations, Delta, type Changed, type Entity,
-  type WorldDelta, type Observation, type WorldRule } from 'kyr-lang';
+import { EntityIndex, ObservationText, ModuleWriter, type Module, type World, KyrObservations, Delta, type Changed,
+  type Entity, type WorldDelta, type Observation, type WorldRule } from 'kyr-lang';
 import type { CampaignEvent } from './campaign-types';
 import { CampaignTick, type Happening, type TickHost } from './campaign-tick';
 
@@ -24,7 +24,7 @@ export class Perceptions {
         : how.heard.has(f) ? []
         : [{ kind: 'assert' as const, call: ModuleWriter.call(how.read.has(f) ? 'readIn' : 'witnessed', player, f) }]]),
     told: facts.map(f => ({ id: f, kind: 'discovery' as const,
-      text: ObservationText.render(module.entities.find(e => e.id === f)!.name, world) })),
+      text: ObservationText.render(EntityIndex.of(module.entities).byId.get(f)!.name, world) })),
     // How the event's changes record it, so the journal can say when it was seen.
     noted: facts.map(f => ({ sign: '+' as const, name: 'knows', args: [player, f] })) };
   }
@@ -80,7 +80,7 @@ export class Perceptions {
     // What is learned is told as the company knows it at the end of the moment: word of the hobs' hold, with the
     // name the same word gave the place, not what it looks like to a stranger (see KitWord).
     const told = all.map(p => p.kind === 'discovery'
-      ? { ...p, text: ObservationText.render(host.module.entities.find(e => e.id === p.id)!.name, world) } : p);
+      ? { ...p, text: ObservationText.render(EntityIndex.of(host.module.entities).byId.get(p.id)!.name, world) } : p);
     return { perceptions: told.length || perceived ? told.filter((p, i) => told.findIndex(a => a.kind === p.kind
       && a.id === p.id) === i) : undefined, noted: Delta.made(noted, came), answered };
   }
@@ -96,7 +96,7 @@ export class Perceptions {
       ...KyrObservations.read(after, player, dark, Nearby).map(o => ({ ...o, kind: 'observation' as const })),
       ...after.related('knows', player).filter(r =>
          !before.test(ModuleWriter.call('knows', player, r.args[1]!))).map(r => ({
-        id: r.args[1]!, text: ObservationText.render(module.entities.find(e => e.id === r.args[1])!.name, after),
+        id: r.args[1]!, text: ObservationText.render(EntityIndex.of(module.entities).byId.get(r.args[1]!)!.name, after),
         kind: 'discovery' as const }))];
   }
 }
