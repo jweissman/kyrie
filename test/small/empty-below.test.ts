@@ -85,7 +85,7 @@ describe('who strays in by day', () => {
 });
 
 describe('a level emptied until first light', () => {
-  const said = 'You left no one you can take on in the upper pit. Others move in while you are away, by first light.';
+  const said = 'No one you could take on is left in the upper pit. Others will have moved in by first light.';
   it('is known by the rules that move others in, never by a word declared', async () => {
     const before = await start(), at = (t: Tiny) => Comings.due({ module: t.campaign.module, world: t.world,
       playerActor: 'party' });
