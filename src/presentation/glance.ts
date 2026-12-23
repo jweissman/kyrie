@@ -17,7 +17,7 @@ import type { Act, Screen } from './screen-types';
 import { Engaged } from './engaged'; import { AimCare } from './aim-care'; import { Stakes } from './stakes';
 import { Undertakings } from './undertakings'; import { TalkWeight } from './talk-weight';
 import { AimRoute } from './aim-route'; import { CompanySenses } from './company-senses'; import { AimLeading } from './aim-lead'; import { AimMeans } from './aim-means'; import { AimContinuity } from './aim-continuity';
-import { Home } from './home'; import { Stranded } from './stranded'; 
+import { Home } from './home'; import { Stranded } from './stranded';
 import { AimAside } from './aim-aside'; import { LedAgain } from './led-again'; import { LedUnchosen } from './led-unchosen'; import { Spent } from './spent';
 import { Perception } from './perception'; import { Companions } from './companions';
 import { Alternatives } from './alternatives'; import { CompanyRecall } from './company-recall';
