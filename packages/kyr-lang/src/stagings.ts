@@ -2,6 +2,7 @@ import type * as ohm from 'ohm-js';
 import type { Call, Module, Predicate } from './module';
 import { SemanticRecords as S, type Span } from './semantic-record';
 import { ReferenceSpans } from './reference-spans';
+import { ModuleWriter } from './module-writer';
 
 type Node = ohm.Node;
 // A situation of the library staged by a module, as written: the situation (data/situations/<of>), the place it is
@@ -9,14 +10,16 @@ type Node = ohm.Node;
 // tables would otherwise draw given instead (Given terrain "marsh"). Every value not given is drawn, keyed by the
 // staging's identity (the installation and the staging's id), never by the order anything is installed in.
 // when: what brings it into the world, where it is not there from the start; kept as a Query too (Stagings.begins).
+// found: each role bound to a variable of its `when` (guest: ?who), a parameter of that Query's (Stagings.asked).
 // conditions: each role bound to a condition as written, which the module keeps as a Query of its own (see lower).
 // written: each name it binds as written, the place (at(green)) and each role (keeper(sount)), where the symbol table
 // finds it (ReferenceSpans: the reference at its own column).
 export interface StagingSpec {
   id: string; title: string; of: string; at: string; bindings: Record<string, string>; given: Record<string, string>;
-  conditions?: Record<string, Predicate>; when?: Predicate; span?: Span; written?: Call[];
+  conditions?: Record<string, Predicate>; found?: Record<string, string>; when?: Predicate; span?: Span;
+  written?: Call[];
 }
-interface StagePart { call?: Call; role?: string; condition?: Predicate; key?: string; value?: string }
+interface StagePart { call?: Call; role?: string; condition?: Predicate; found?: string; key?: string; value?: string }
 
 // A situation of the library staged at a place, its roles bound and its tables drawn (OR-2152; the owner, 28
 // November: "very easy to invoke them from Kyr"). It is the install a scenario makes (data/scenarios/*.scenario.json:
@@ -30,6 +33,8 @@ interface StagePart { call?: Call; role?: string; condition?: Predicate; key?: s
 //   }
 // One that says when (at green when told(sount, party)) is not there from the start: it comes into the world after the
 // command that makes that so, and that command's result says it was brought in (AwaitedStagings; OR-10481).
+// A role bound to a variable (at hall when at(?who, hall) and owes(?who, party) { guest bound to ?who. }) is whoever or
+// whatever that condition finds as the story comes in, chosen among all it finds by the staging's identity.
 // The binding is the one an Entity is bound to a member by (MemberBinding: `bound to`), so a staging adds one word to
 // the language and no new way of naming. A role bound to a condition is bound to a Query of the module's, written for
 // it (bell_night_due), as if its author had. A staging lowers to nothing else the runtime runs: the module keeps it,
@@ -39,8 +44,8 @@ interface StagePart { call?: Call; role?: string; condition?: Predicate; key?: s
 export class Stagings {
   static readonly actions = { Stage: Stagings.parse, StageHead: Stagings.head, StageOf: Stagings.of,
     StageAt: Stagings.at, StageWhen: Stagings.awaited, StageBody: Stagings.body,
-    StageBinding_name: Stagings.binding, StageBinding_condition: Stagings.condition,
-    ConditionBinding: Stagings.holds, StageGiven: Stagings.given };
+    StageBinding_name: Stagings.binding, StageBinding_found: Stagings.foundBy, FoundBinding: Stagings.variable,
+    StageBinding_condition: Stagings.condition, ConditionBinding: Stagings.holds, StageGiven: Stagings.given };
   // Stage = "Stage" StageHead StageBody
   static parse(word: Node, head: Node, body: Node) {
     const { place, ...named } = Stagings.ast(head) as { place: Call; when?: Predicate },
@@ -65,23 +70,40 @@ export class Stagings {
   static awaited(_when: Node, condition: Node) { return Stagings.ast(condition) as Predicate; }
   // The Query a staging's condition is kept as.
   static begins(s: { id: string }): string { return `${s.id}_begins`; }
+  // Asked of whoever or whatever fills each role it leaves to be found, in the order written: call_begins(?guest).
+  private static asked(s: StagingSpec, when: Predicate) {
+    const found = Object.entries(s.found ?? {}), named = new Map(found.map(([role, v]) => [v, this.sought(role)]));
+    const body = !found.length ? when : ModuleWriter.conditionCalls(when, c => c.args.some(a => named.has(a))
+      ? { ...c, args: c.args.map(a => named.get(a) ?? a) } : c);
+    return { name: this.begins(s), parameters: found.map(([role]) => ({ name: this.sought(role), type: 'entity' })), body };
+  }
+  private static sought(role: string): string { return `found_${role}`; }
   // StageBody = "{" StagePart* "}"
   static body(_open: Node, parts: Node, _close: Node) {
     const bindings: Record<string, string> = {}, given: Record<string, string> = {}, calls: Call[] = [];
-    const conditions: Record<string, Predicate> = {};
+    const conditions: Record<string, Predicate> = {}, found: Record<string, string> = {};
     for (const part of parts.children.map(p => Stagings.ast(p) as StagePart)) {
       const key = part.call?.name ?? part.role ?? part.key!, bound = !part.key;
-      if (key in (bound ? { ...bindings, ...conditions } : given)) { throw new Error(`A staging says ${key} twice`); }
+      const said = bound ? { ...bindings, ...conditions, ...found } : given;
+      if (key in said) { throw new Error(`A staging says ${key} twice`); }
       if (part.call) { bindings[key] = part.call.args[0]!; calls.push(part.call); }
+      else if (part.found) { found[key] = part.found; }
       else if (part.condition) { conditions[key] = part.condition; }
       else { given[key] = part.value!; }
     }
-    return { bindings, given, ...Object.keys(conditions).length ? { conditions } : {}, calls };
+    return { bindings, given, ...Object.keys(conditions).length ? { conditions } : {},
+      ...Object.keys(found).length ? { found } : {}, calls };
   }
   // StageBinding_name = ident MemberBinding "."
   static binding(role: Node, bound: Node, _dot: Node) {
     return { call: Stagings.written(role.sourceString, role, bound.children[2]!) };
   }
+  // StageBinding_found = ident FoundBinding "."
+  static foundBy(role: Node, bound: Node, _dot: Node) {
+    return { role: role.sourceString, found: Stagings.ast(bound) as string };
+  }
+  // FoundBinding = "bound" "to" variable
+  static variable(_bound: Node, _to: Node, name: Node) { return name.sourceString; }
   // StageBinding_condition = ident ConditionBinding "."
   static condition(role: Node, holds: Node, _dot: Node) {
     return { role: role.sourceString, condition: Stagings.ast(holds) as Predicate };
@@ -108,7 +130,7 @@ export class Stagings {
       bindings[role] = `${s.id}_${role}`;
       module.queries.push({ name: bindings[role], parameters: [], body });
     }
-    if (s.when) { module.queries.push({ name: this.begins(s), parameters: [], body: s.when }); }
+    if (s.when) { module.queries.push(this.asked(s, s.when)); }
     (module.stagings ??= []).push(conditions.length ? { ...s, bindings } : s);
     S.add(module, { input: { kind: 'staging', spec: s },
       kind: 'staging', name: s.id, words: s.title, ...s.span ? { span: s.span } : {},

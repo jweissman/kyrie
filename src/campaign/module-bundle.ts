@@ -41,7 +41,9 @@ export interface BundleRequest {
   // The module that staged it (StagedSituations): what it tells of a place, it tells as that module does.
   stagedBy?: string;
   // The query of that module's that brings it into the world, where it is not there from the start (AwaitedStagings).
-  awaits?: string;
+  // found: the roles its staging leaves to be found as it comes in, in the order that query is asked of them, each with
+  // the type it must be; filled: once it comes, who or what each is (FoundRoles).
+  awaits?: string; found?: Record<string, string>; filled?: Record<string, string>;
   // The installed module it is a part of (ModuleExtension): named under that one's namespace, drawing on its random
   // identity, compiled against what it declares; installed after it, as no installation of its own.
   // whole: the whole of which the module it is under is the head (AdventureHeads), compiled as itself, with no
@@ -300,7 +302,7 @@ export class ModuleBundle {
     for (const name of manifest.imports ?? []) {
       const reference = request.imports?.[name];
       const [owner, exported, extra] = reference?.split('.') ?? [];
-      const id = installed?.find(m => m.id === owner)?.exports[exported ?? ''];
+      const id = request.filled?.[name] ?? installed?.find(m => m.id === owner)?.exports[exported ?? ''];
       // An entity of its own, or a relation or measure it declares (KX-03), bound to the one another exports.
       const own = module.entities.some(e => e.id === name) || ModuleExports.word(name, module) !== undefined;
       if (!id || extra || !own) {

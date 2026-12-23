@@ -1,9 +1,9 @@
 import type { BundleSource } from './bundle-source';
 import type { Campaign } from './campaign';
 import { ModuleBundle, type BundleRequest } from './module-bundle';
-import { ModuleWriter } from 'kyr-lang';
 import { EventDelta } from './event-delta';
 import { Perceptions } from './perceptions';
+import { FoundRoles } from './found-roles';
 
 // The stories staged that something must happen for (Stage … at … when …; OR-10481): each kept with the game from when
 // the module that stages it is installed, and brought into the world after the command that makes what it waits for
@@ -27,15 +27,16 @@ export class AwaitedStagings {
     return staged.filter(r => !r.awaits);
   }
   static waiting(campaign: Campaign): readonly BundleRequest[] { return campaign.tickState.current.awaited ?? []; }
-  // Those whose condition holds now, in the order they were staged; one that another's coming makes so, after it.
+  // Those whose condition holds now, in the order they were staged; one that another's coming makes so, after it. One
+  // that leaves a role to be found (FoundRoles) waits until somebody fits it.
   static async begin(campaign: Campaign, source: BundleSource): Promise<void> {
     for (let begun = false; ; begun = true) {
-      const due = this.waiting(campaign).filter(r => campaign.world.test(ModuleWriter.call(r.awaits!)));
+      const due = this.waiting(campaign).map(r => ({ r, filled: FoundRoles.begun(campaign, r) })).filter(d => d.filled);
       if (!due.length) { if (begun) { this.noticed(campaign); } return; }
-      const { current } = campaign.tickState, left = current.awaited!.filter(r => !due.includes(r));
+      const { current } = campaign.tickState, left = current.awaited!.filter(r => !due.some(d => d.r === r));
       if (left.length) { current.awaited = left; } else { delete current.awaited; }
-      for (const [i, waited] of due.entries()) {
-        const request = { ...waited, bundle: this.found(waited, source) };
+      for (const [i, { filled }] of due.entries()) {
+        const request = { ...filled!, bundle: this.found(filled!, source) };
         delete request.awaits;
         await campaign.install(request, source, false, i === due.length - 1);
       }

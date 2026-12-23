@@ -219,6 +219,7 @@
     "when": {"tier": "lowered", "by": ["packages/kyr-lang/src/stagings.ts"]},
     "bindings": {"tier": "lowered", "by": ["packages/kyr-lang/src/stagings.ts", "packages/kyr-lang/src/staging-roles.ts"]},
     "conditions": {"tier": "lowered", "by": ["packages/kyr-lang/src/stagings.ts", "packages/kyr-lang/src/staging-roles.ts"]},
+    "found": {"tier": "lowered", "by": ["packages/kyr-lang/src/stagings.ts", "packages/kyr-lang/src/staging-roles.ts"]},
     "given": {"tier": "host-only", "by": ["src/campaign/staged-situations.ts"]},
     "span": {"tier": "tooling", "by": ["packages/kyr-lang/src/stagings.ts"]},
     "written": {"tier": "tooling", "by": ["packages/kyr-lang/src/symbol-references.ts"]}

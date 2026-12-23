@@ -218,9 +218,12 @@ Kyr <: KyrEffect {
   StageWhen = "when" Predicate
   StageBody = "{" StagePart* "}"
   StagePart = StageBinding | StageGiven
-  // A role bound to a name, or to a condition (due bound to secondDay() and hour(clock) >= 17).
+  // A role bound to a name, to a condition (due bound to secondDay() and hour(clock) >= 17), or to whoever or
+  // whatever its `when` finds (guest bound to ?who).
   StageBinding = ident MemberBinding "." -- name
+               | ident FoundBinding "." -- found
                | ident ConditionBinding "." -- condition
+  FoundBinding = "bound" "to" variable
   ConditionBinding = "bound" "to" Predicate
   StageGiven = "Given" ident string "."
   // A shape of World Kyr written once in Mercy (a Macro: data/rules/*.mercy), used here by name with what fills its

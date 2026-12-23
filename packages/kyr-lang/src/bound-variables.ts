@@ -28,7 +28,7 @@ export class BoundVariables {
     return key === 'when' || (value as { kind?: string } | null)?.kind === 'count' ? 0 : value;
   }
   // The variables a condition binds wherever it holds: of an `or`, only those both sides bind.
-  private static binds(p: Predicate): Set<string> {
+  static binds(p: Predicate): Set<string> {
     switch (p.kind) {
       case 'call': return new Set(ComputedRelations.has(p.name) ? [] : p.args.filter(a => a.startsWith('?')));
       case 'and': return new Set([...this.binds(p.left), ...this.binds(p.right)]);

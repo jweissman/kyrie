@@ -1,4 +1,5 @@
-import type { Module } from './module';
+import type { Module, Predicate } from './module';
+import { BoundVariables } from './bound-variables';
 import type { StagingSpec } from './stagings';
 
 // What a situation of the library asks of a staging, the horizon it is checked within (OR-407, OR-2164): the roles it
@@ -22,10 +23,15 @@ export class StagingRoles {
   // The first thing wrong with a staging, as Kyr says it, or nothing.
   static wrong(module: Module, spec: StagingSpec, roles: SituationRoles): string | undefined {
     const bound = this.bindings(spec, roles);
-    const extra = Object.keys(bound).find(role => !roles.imports.includes(role));
+    const extra = [...Object.keys(bound), ...Object.keys(spec.found ?? {})].find(role => !roles.imports.includes(role));
     if (extra) { return `Stage ${spec.id} binds ${extra}, which ${spec.of} has no role for`; }
     for (const role of roles.imports) {
-      const to = bound[role], type = roles.types[role];
+      const to = bound[role], type = roles.types[role], variable = spec.found?.[role];
+      if (variable) {
+        const lost = this.lost(module, spec, { role, variable, type });
+        if (lost) { return `Stage ${spec.id} binds ${role} to ${variable}, ${lost}`; }
+        continue;
+      }
       if (!to && roles.optional?.includes(role)) { continue; }
       if (!to) { return `Stage ${spec.id} leaves ${spec.of}'s role ${role} unbound: say ${role} bound to …`; }
       const found = module.entities.find(e => e.id === to)?.type ?? this.word(to, module);
@@ -43,6 +49,27 @@ export class StagingRoles {
     const given = Object.keys(spec.given).find(key => !roles.drawn.includes(key));
     return given ? `Stage ${spec.id} gives ${given}, which ${spec.of}'s tables do not draw (${roles.drawn.join(', ')
       || 'none'})` : undefined;
+  }
+  // Why a variable a role is bound to could never fill it: nothing finds it, or what does is of another type.
+  private static lost(module: Module, spec: StagingSpec, at: { role: string; variable: string; type?: string }):
+    string | undefined {
+    const both = Object.entries(spec.found!).find(([role, v]) => role !== at.role && v === at.variable);
+    if (both) { return `and ${both[0]} too, and no one takes two parts`; }
+    if (!spec.when) { return 'and does not say when: at … when … says who that is'; }
+    if (!BoundVariables.binds(spec.when).has(at.variable)) { return 'which its condition does not find'; }
+    if (at.type && this.words.includes(at.type)) { return `and ${at.role} is a ${at.type}, which no condition finds`; }
+    const other = this.askedOf(module, spec.when, at.variable).find(t => at.type && t !== 'entity' && t !== at.type);
+    return other && `a ${other}, where ${at.role} is a ${at.type}`;
+  }
+  // The type of each parameter a condition asks a variable as.
+  private static askedOf(module: Module, p: Predicate, variable: string): string[] {
+    if (p.kind === 'and' || p.kind === 'or') {
+      return [...this.askedOf(module, p.left, variable), ...this.askedOf(module, p.right, variable)];
+    }
+    if (p.kind !== 'call') { return []; }
+    const types = module.relations.find(r => r.name === p.name)?.types
+      ?? module.queries.find(q => q.name === p.name)?.parameters.map(q => q.type) ?? [];
+    return p.args.flatMap((a, i) => a === variable && types[i] ? [types[i]] : []);
   }
   // The first of a situation's own roles it declares wrongly, and why: found as the situation is read, so that it is
   // said where the role is declared and not of a host that binds it. A relation, measure or query named as one of the

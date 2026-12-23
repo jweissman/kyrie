@@ -464,8 +464,8 @@ What each of the others waits on is a row of its own (OR-10600 to OR-10605).
 **What the language needs next,** in order of what it unlocks. The undertaking and a role that binds a condition, first
 on this list until 28 December, are in (OR-10480, OR-10450).
 1. **Undertakings further:** phases, and a history read from lineage.
-2. **Typed generation further:** typed holes, a typed `generate`, and a chain begun in play by the planner that grows
-   the land's (OR-10482); keyed choice and the chain as data are in.
+2. **Typed generation further:** typed holes, a typed `generate`, and a building drawn and added to in play (OR-10641);
+   keyed choice, the chain as data and a story whose people are found as it begins are in (OR-10640).
 3. **Beats, shapes and sagas:** staging when reached, `after` and `when`, list roles, a stake checked against deltas.
 4. **Witnessed inference** that derives knowledge with its support and revises it.
 5. **Effects that write the world;** Effect and Change one transition. The transition IR in

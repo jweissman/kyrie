@@ -280,6 +280,11 @@ Stage call "a caller at the house" of caller at hall {
   until that holds: the command that makes it so brings it in, and its result says so. Without `when` it is there from
   the start, and every start pays for it, so a story the world draws says when. Kept, taken up again and undone, it
   waits as it did (test/small/awaited-stagings).
+- **A role found as it begins.** `Stage lost "the lost purse" of purse at inn when lit(party) and at(?who, inn) { loser
+  bound to ?who. }` is about whoever is at the inn then: all the condition finds, one of them chosen by the staging's
+  identity, and it waits until somebody fits. The company is never chosen, nor anyone who has another part in it; say
+  whatever else matters in the condition (`able(?who)`, or it may be the dead). Its `when` must find the variable, by a
+  relation or a query and on both sides of an `or` (test/small/found-roles).
 - **Speaking of a role:** `{guest}` is their name, `{they guest}`, `{them guest}` and `{their guest}` their pronoun,
   and `{calling guest}` what their Role says they are ("a carter"). A capital is kept (`{Their guest}`).
 - **A role needs a name of its own.** A relation, measure or query named as one of the shared rules' (`settled`) is

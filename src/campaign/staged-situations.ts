@@ -64,12 +64,16 @@ export class StagedSituations {
     return { ...exports, ...Object.fromEntries(staged.flatMap(({ spec, manifest }) =>
       Object.entries(this.bindings(spec, manifest)).map(([role, entity]) => [this.export(spec, role), entity]))) };
   }
+  // The roles it leaves to be found as it comes in, each of its role's type (FoundRoles).
+  private static found({ found }: StagingSpec, { roles }: BundleManifest): Pick<BundleRequest, 'found'> {
+    return found ? { found: Object.fromEntries(Object.keys(found).map(role => [role, roles?.[role]?.type ?? 'entity'])) } : {};
+  }
   private static export(spec: StagingSpec, role: string): string { return `${spec.id}__${role}`; }
   // The requests that install them, after the module that stages them (request: its own).
   static requests(staged: Staged[], request: BundleRequest): BundleRequest[] {
     return staged.map(({ spec, path, manifest }) => ({ id: this.install(request.id, spec.id), bundle: path,
       imports: Object.fromEntries(Object.keys(this.bindings(spec, manifest))
-        .map(role => [role, `${request.id}.${this.export(spec, role)}`])),
+        .map(role => [role, `${request.id}.${this.export(spec, role)}`])), ...this.found(spec, manifest),
       ...Object.keys(spec.given).length ? { context: { ...spec.given } } : {},
       randomIdentity: `${request.randomIdentity ?? request.id}/${spec.id}`, stagedBy: request.stagedBy ?? request.id,
       ...request.chapter ? { chapter: true } : {},

@@ -1727,12 +1727,17 @@ Feature: Architecture and layers
 
   @OR-10482 @P2 @direction
   Scenario: A world is built, asked and changed with no source in the language
+    Spec: packages/kyr-lang/test/world-alone.test.ts
+    In: a world of plain values
+    Test: is changed by an ordinary change, which its delta says, the world before it as it was
     Wanted: The world takes a narrow schema, not a whole module, and is built, queried, inspected and changed with no
       campaign, player, renderer or Kyr file; the language compiles into it. Proved by a building of levels, rooms,
       boundaries and passages drawn from slots, tables and constraints, whose world the runtime takes as it is, and to
       which a room is added in play by the same planner and an ordinary delta | the owner, 28 December
       (asks/2026-12-28-independent-world.md; DR-358)
-    Status: open (28 Dec: tried on world-spike-1228, a keep of storeys, rooms, openings and stairs built from slots and
+    Status: closed (28 Dec, grown-1228: the eight steps of DR-363's order are in. What it named and does not yet do is
+      two rows: OR-10641, a building the planner draws and adds to in play; and OR-10642, a drawn story whose people are
+      found as it begins, by OR-10640. How it came: tried on world-spike-1228, a keep of storeys, rooms, openings and stairs built from slots and
       tables, sound over 200 seeds, taken by the runtime with nothing parsed, and a room added to it in play as the act's
       own delta. The verdict is to adapt what there is, not to extract a package: the solver reads five members of a
       module (entities, relations, measures, queries, seen), so the tie is a type's; what is missing is OR-10483.
@@ -1778,9 +1783,7 @@ Feature: Architecture and layers
       (Planner, out of Composer), with things given; a country told to its ledger as drawn, before it is written
       (RegionLedger); a dimension that may be left out (optional); and each condition read once. Over 80 countries each
       of 400 is whole, a country's five have five kin where they had 4.31, 4.96 homes for 3.29, and of 168 places told
-      of, the town's own inn tells 55 already, for 118. It costs a country 2 to 3 ms of about 300.
-      Remains: a chain begun in play by the same planner; the building drawn from slots and tables, taken by the runtime
-      and added to in play, which the spike alone has shown)
+      of, the town's own inn tells 55 already, for 118. It costs a country 2 to 3 ms of about 300.)
     How: the lake's chain (OR-8707) is grown by the planner, and a second chain added as data alone; if that one still
       needs TypeScript, the line stops there. Relations stay the one authority, stored by relation (of 1,607, 247 hold
       facts; an indexed query under a microsecond)
@@ -1797,6 +1800,41 @@ Feature: Architecture and layers
     In: what an act makes
     Test: is in the world by the command that made it, asked after by a query, and gone into
     Sources: DR-363; asks/2026-12-28-world-substrate.md, its seventh step (OR-10482)
+
+  @OR-10640 @P2 @requirement
+  Scenario: A story is about whoever is there when it begins
+    Spec: test/small/found-roles.test.ts
+    In: a story whose role is found as it comes in
+    Test: is about whoever its condition finds, named on the page and in its acts
+    Wanted: A staging's role may be left to whoever or whatever its `when` finds (`loser bound to ?who`), so that a story
+      begun in play is about somebody who is there then, where its author could name only who was there as the world was
+      drawn | split from OR-10482, 28 December (DR-363)
+    Status: closed (28 Dec, grown-1228): kyr-lang 0.6.1. The story waits until somebody fits; the choice among them is
+      keyed by the staging's identity and theirs, whatever order they are in; no one takes two parts, and never the
+      company; kept, resumed and undone as the story is. A variable the condition does not find, or finds as another
+      type, is refused at the staging's line
+    When: M22-beta r5
+
+  @OR-10641 @P3 @direction
+  Scenario: A building the planner drew gains a room in play
+    Wanted: A building of levels, rooms and ways drawn by the planner from slots and tables, taken by the runtime as it
+      is, and added to in play by the same planner and an ordinary delta | split from OR-10482 (DR-358; shown only on
+      world-spike-1228, 28 December)
+    Status: open (28 Dec): acceptance: one building of the reference world drawn by a kit of slots and constraints, and
+      an act in play whose delta adds a room the same kit places, gone into, saved, undone and replayed
+    How: the planner plans without installing (Planner), a delta introduces a room and its way (World.introduce), and an
+      act makes one (Make): what is missing is a use of the three together, not a mechanism
+    When: gamma
+
+  @OR-10642 @P3 @requirement
+  Scenario: How a drawn story ended is told to somebody who can still be told
+    Wanted: The one a chain's story leaves to be told how it ended (`near`) is found as it begins, among the town's
+      people who are there still, where today it is one of them fixed as the country is drawn, who may since have joined
+      the company | read in data/generation/wild/chains.kyrt while OR-10640 was built, 28 December; not seen in play
+    Status: open (28 Dec): acceptance: with the traveller gone along with the company before the pinfold is come to, the
+      heifer's end can still be told to somebody of the town
+    How: a fact of whose town each of its people is, which only the travellers have (homeOf), and `near bound to ?who`
+    When: M22-beta
 
   @OR-10483 @P2 @requirement
   Scenario: A thing, a household or a place comes into the world by an ordinary change

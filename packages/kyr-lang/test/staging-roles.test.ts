@@ -13,8 +13,8 @@ class House {
   }
   static readonly roles: SituationRoles = { imports: ['door', 'guest', 'due'], optional: ['due'], at: 'door', drawn: [],
     types: { door: 'place', guest: 'group', due: 'query' } };
-  static wrong(bindings: string): string | undefined {
-    const module = this.module(bindings);
+  static wrong(bindings: string, when = ''): string | undefined {
+    const module = this.module(bindings, when);
     return StagingRoles.wrong(module, module.stagings![0]!, this.roles);
   }
 }
@@ -49,5 +49,28 @@ describe('a staging\'s role', () => {
   });
   it('is bound once, by a name or by a condition', () => {
     expect(() => House.module('due bound to late. due bound to at(hobb, hall).')).toThrow('says due twice');
+  });
+});
+
+// A role left to be found as the story comes in (OR-10640; played in test/small/found-roles).
+describe('a staging\'s role bound to a variable of its condition', () => {
+  const there = ' when at(?who, hall)', found = 'guest bound to ?who.';
+  it('is kept as what is to be found, and binds no name', () => {
+    const module = House.module(found, there);
+    new ModuleCompiler().validate(module);
+    expect(module.stagings![0]).toMatchObject({ found: { guest: '?who' }, bindings: {} });
+    expect(module.queries.at(-1)).toMatchObject({ name: 'call_begins', parameters: [{ name: 'found_guest' }],
+      body: { name: 'at', args: ['found_guest', 'hall'] } });
+    expect(module.semantic![0]!.participants).toEqual([{ role: 'at', id: 'hall' }]);
+    expect(House.wrong(found, there)).toBeUndefined();
+  });
+  it('is refused where nothing could fill it', () => {
+    expect(House.wrong(found)).toContain('binds guest to ?who, and does not say when');
+    expect(House.wrong('guest bound to ?other.', there)).toContain('?other, which its condition does not find');
+    expect(House.wrong(found, ' when at(?who, hall) or late()')).toContain('which its condition does not find');
+    expect(House.wrong(found, ' when at(hobb, ?who)')).toContain('?who, a place, where guest is a group');
+    expect(House.wrong('guest bound to hobb. due bound to ?who.', there)).toContain('due is a query, which no condition finds');
+    expect(House.wrong(`${found} due bound to ?who.`, there)).toContain('and due too, and no one takes two parts');
+    expect(() => House.module('guest bound to hobb. guest bound to ?who.', there)).toThrow('says guest twice');
   });
 });
