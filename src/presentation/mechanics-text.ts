@@ -119,7 +119,8 @@ export class MechanicsText {
     const amount = 'amount' in e && e.kind !== 'summon' && e.amount ? this.amount(e.amount, actor) : '';
     const text = (() => {
       switch (e.kind) {
-        case 'attack': return `weapon attack against ${to}${e.spillover ? ', carrying a killing blow on to another' : ''}`;
+        case 'attack': return `weapon attack${e.toHit ? ` at ${e.toHit < 0 ? '−' : '+'}${Math.abs(e.toHit)}` : ''} against ${to}${
+          e.unguarded ? ', who has no Dexterity to turn it' : ''}${e.spillover ? ', carrying a killing blow on to another' : ''}`;
         case 'damage': return `${amount} ${e.damageType} damage to ${to}`;
         case 'heal': return `heal ${to} for ${amount}`;
         case 'revive': return `raise ${to} with ${e.percent ? `${e.percent}% of their health` : `${amount} health`}`

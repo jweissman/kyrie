@@ -12,6 +12,7 @@ import { Reckoned } from './reckoned';
 import type { ArenaAbility } from 'kyr-lang';
 import { Positions } from './rules/positions';
 import { Targeting } from './rules/targeting';
+import { FightOptions } from './fight-options';
 
 // The automatic controller's choice: score each legal command, take the best. Ties are broken explicitly, never by
 // catalog order: first by the position of the ability in the actor's own ability list (its weapon attack last), then by
@@ -103,7 +104,7 @@ export class Tactics {
               : (caught ?? state.combatants).filter(f => f.team !== actor.team && f.hp > 0));
           }
           else if (!target.statuses.some(s => s.id === effect.status) && !(effect.target === 'self' && kept)) {
-            score += 6 + (target === actor ? Tactics.opens(actor, effect.status) : 0);
+            score += 6 + Tactics.opens(actor, effect.status, target);
             kept ||= effect.target === 'self' || effect.target === 'party';
           }
           // A foe's own power (a ghoul's touch) falls on whom its kind goes for, as its blows do.
@@ -115,10 +116,15 @@ export class Tactics {
     return score + Tactics.surer(ability, known, target) - (ability.cost ?? 0);
   }
   // A condition that one of the actor's own techniques waits for is taken before a blow: a thief had hidden and struck
-  // from hiding in none of its fights, since hiding alone does no harm (OR-10499).
-  private static opens(actor: Fighter, status: string): number {
-    return actor.abilities.some(id => Content.ability(id)?.requires?.status === status
-      && !(actor.cooldowns?.[id] ?? 0)) ? 14 : 0;
+  // from hiding in none of its fights, since hiding alone does no harm (OR-10499). So is one laid on the enemy that
+  // serves instead (the thief's Dirty Trick, which blinds: OR-10606), where the technique cannot be used already.
+  private static opens(actor: Fighter, status: string, target: Fighter): number {
+    return actor.abilities.some(id => {
+      const a = Content.ability(id);
+      if (!a?.requires || actor.cooldowns?.[id]) { return false; }
+      return target === actor ? a.requires.status === status
+        : !!a.requires.orEnemy?.includes(status) && !FightOptions.placed(actor, a);
+    }) ? 14 : 0;
   }
   // How much surer a power's harm is to fell the one it is aimed at than the actor's own blow would be, in the
   // score's tens: the chance that it lands (a blow's d20 against what the SRD's to-hit needs; a touch's own odds; a

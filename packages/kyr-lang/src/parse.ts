@@ -13,7 +13,7 @@ type EffectBody =
   // A weapon attack (Orsino's attack effect): an attack roll with the actor's weapon, then its damage. Spillover
   // carries lethal excess damage on to another enemy.
   // with: struck with one of its body's own weapons instead (a lizardfolk's bite), at toHit more or less.
-  | { kind: 'attack'; target: Target; spillover?: true; with?: string; toHit?: number }
+  | { kind: 'attack'; target: Target; spillover?: true; with?: string; toHit?: number; unguarded?: true }
   | { kind: 'damage'; amount: Amount; damageType: string; target: Target }
   | { kind: 'heal'; amount: Amount; target: Target }
   // Orsino's resurrect: a fallen ally back with a share of its health (percent) or the amount, and any traits it
@@ -74,7 +74,8 @@ export interface ArenaAbility {
   spell?: { tradition: 'arcane' | 'divine'; level: number; school?: string; domain?: string; subschool?: string; resistance?: boolean };
   level?: number;
   resist?: { kind: string; difficulty: Amount };
-  requires?: { status?: string; notStatus?: string; interceptWeapon?: true };
+  // orEnemy: conditions of the one aimed at, any of which serves as well as the user's own status does.
+  requires?: { status?: string; orEnemy?: string[]; notStatus?: string; interceptWeapon?: true };
   // Wound up for a turn before it lands; a creature stunned in between loses it.
   windup?: string;
   // How often a day it can be used, until a night's rest (a dragon breathes three times a day).
