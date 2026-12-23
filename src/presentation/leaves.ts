@@ -67,6 +67,13 @@ export class Leaves {
     const c = s.kind === 'person' ? fresh.find(x => x.sways)?.command : undefined;
     return c ? { whys: ['sways'], leaves: { sways: c } } : { whys: [], leaves: {} };
   }
+  // Whether an act meets a marvel, by what it does (OR-2431): one that is not a look, and not spent, a try made here
+  // before that writes nothing of its own and would teach nothing not known (the humming stone, listened at, left, and
+  // listened at again). Never met, what it would give is not the company's to foresee, and it does.
+  static meets(c: Choice, r: Pick<Reading, 'done' | 'tries'>): boolean {
+    return !!c.command && !c.disabled && c.does !== 'look_closely'
+      && (!!c.teaches || !r.done.has(c.command) || !r.tries?.has(c.command));
+  }
   static tries(c: Choice, whys: Why[], r: Pick<Reading, 'done'>): { leaves?: Candidate['leaves'] } {
     const first = c.command ? undefined : Attending.all(c.children ?? [])
       .find(k => k.command && !k.disabled && !k.grave && !k.risk && !r.done.has(k.command))?.command;

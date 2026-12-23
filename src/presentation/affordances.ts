@@ -29,7 +29,8 @@ export interface Reading {
   // What each choice's success changes the standing of: the entities its effects name (the rite of rest, the raiser).
   touches?: Map<string, Set<string>>;
   // What the module's author wrote to be done with something here (Change follow "Follow the ruts"): its own act.
-  authored: Set<string>; bars?: ReadonlySet<string>; // bars: the acts that would bar a way
+  // bars: the acts that would bar a way; tries: those that write only that they were tried (RowSets).
+  authored: Set<string>; bars?: ReadonlySet<string>; tries?: ReadonlySet<string>;
   // The ids the aim shown names (its people, places and things, and the places of a site it names), those the other
   // aims held name, and the ways from here that lead toward a place they name (by exit id, and for which).
   named: Set<string>; held: Set<string>; toward: Map<string, 'toward' | 'held'>;
@@ -460,9 +461,10 @@ export class Affordances {
   // A marvel of the place that can be met: the uncanny, whatever else it is. As its author declares it (`Marvel.`),
   // never by its id's spelling: the one producer had been `wonder_…`, which only the generators write, and no authored
   // marvel could be violet (the atlas study: AT-01).
+  // Not once meeting it again would give nothing more (Leaves.meets, OR-2431, DR-369).
   private static wonder(id: string, at: { person: boolean; leaves: Choice[]; r: Reading }): Why[] {
-    const meets = at.leaves.some(c => c.command && !c.disabled && c.does !== 'look_closely');
-    return !at.person && meets && !!at.r.marvels?.has(id) ? ['wonder'] : [];
+    const met = !at.person && !!at.r.marvels?.has(id) && at.leaves.some(c => Leaves.meets(c, at.r));
+    return met ? ['wonder'] : [];
   }
   private static fresh(exit: ExitRow, whys: Why[]): Why[] { return exit.visited || whys.includes('unvisited') ? [] : ['unvisited']; }
   // Into a site, or further in: the way itself, never a risk taken to get through (a trap's switch); back from a dead
