@@ -47,9 +47,10 @@ called closed.
 Whatever a blind run finds at P0 or P1 comes in as a row of the blind-play stream, named here.
 
 **First builder free:** Explore as a lottery (OR-1200, OR-8560, OR-8736), a loop to choose where the page had wandering.
+**Then:** a fight's threshold of two rows and its page turned across (OR-10899, DR-378), the page alone.
 **The next:** stories decomposed into tables (DR-344, OR-9211), measured by the words no table holds.
 
-**Held:** the five colours as an economy (OR-7715), fatigue as a budget (OR-8737), a shape drawn by Deem (OR-10896);
+**Held:** the five colours as an economy (OR-7715), fatigue as a budget (OR-8737), a shape drawn by Deem (OR-10896), a fight in active time (OR-10930);
 the architecture no unmet condition waits on (OR-10602, OR-10785, OR-2801, OR-8714, the planner's building);
 the Atlas's remainders (OR-10743, OR-10745, OR-10747); the first hex's ideas (DR-372).
 
