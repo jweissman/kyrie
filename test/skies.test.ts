@@ -10,7 +10,9 @@ class Fake {
       { name: 'state', args: ['gaunt__sky', 'gaunt__weather_freezing'] }];
     // The country's written last, once it has changed.
     if (changed) { states.reverse(); }
-    return { related: (name: string) => name === 'state' ? states : [], one: () => at, module: { entities: [] } } as unknown as World;
+    const related = (name: string, of?: string) => name === 'state' ? states.filter(s => !of || s.args[0] === of) : [];
+    const one = (name: string, of: string) => name === 'at' ? at : related(name, of)[0]?.args[1];
+    return { related, one, module: { entities: [] } } as unknown as World;
   }
 }
 

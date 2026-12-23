@@ -121,7 +121,7 @@ export class WorldAssembler {
     this.spread(placements, { library: [...library, ...heralds, ...standing], base, region, contacts, context, files,
       root, modules, family, lazy });
     // Every province's head, its key places and faces there from the start, where heads are drawn (AdventureHeads).
-    if (options.heads !== false) { modules.push(...await AdventureHeads.drawn(base, region, files)); }
+    if (options.heads !== false) { await AdventureHeads.into(modules, base, region, files); }
     // Where the life begins: its origin, a stock opening chosen ahead of it, and what comes with them (WorldStart).
     const told = await WorldStart.begun(base, origin, options.opening, { seed, region, placements, party, contacts,
       root, files, modules: life });

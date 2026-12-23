@@ -156,6 +156,10 @@ export class AdventureHeads {
       return this.request(country, head.bundle);
     }));
   }
+  // Set among a world's requests, after all it has so far.
+  static async into(requests: BundleRequest[], base: BundleSource, region: Region, files: Record<string, string>) {
+    for (const head of await this.drawn(base, region, files)) { requests.push(head); }
+  }
   // The head's request, for a world's manifest: the province's installation, set within the first country.
   static request(country: Country, bundle: string): BundleRequest {
     return { id: Provinces.install(country.id), bundle, imports: { party: `${RegionWriter.id}.party` }, chapter: true,

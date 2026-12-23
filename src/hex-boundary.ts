@@ -1,5 +1,8 @@
 import { type Entity, type LandChart, type Module, EntityIndex, Spatial } from 'kyr-lang';
 
+interface Found { hexes: Map<string, string | undefined>; cells: Map<string, number | undefined>;
+  doors?: Map<string, number>; marked?: Set<string> }
+
 // Which hex of its country's land a place stands at, and whether a way from one place to another crosses from one hex
 // to the next. One reading for the page, which leaves such a way to the map (see Passages), and for the campaign,
 // which carries one out only as a leg of a journey set out on from the map (see Campaign.execute and Travel): the
@@ -15,14 +18,18 @@ export class HexBoundary {
   // land drawn (a ship's deck, a house between the worlds) is on no hex, and going to it crosses none.
   // Read once for each place of a module: a module's places stand where they stand (each exit row of a new place had
   // walked every ancestry again, twice for a crossing: OR-145).
-  private static readonly hexes = new WeakMap<Module, Map<string, string | undefined>>();
-  private static readonly cells = new WeakMap<Module, Map<string, number | undefined>>();
-  static hex(module: Module, id: string): string | undefined {
-    return this.once(this.hexes, module, id, () => this.read(module, id));
+  // What is found of a module's land, kept with the module: each place's hex and cell as it is asked, and once for all
+  // the cells its sites' ways in open onto (door) and its wild countries with landmarks of their own (nowhere).
+  private static readonly lands = new WeakMap<Module, Found>();
+  private static found(module: Module): Found {
+    let found = this.lands.get(module);
+    if (!found) { this.lands.set(module, found = { hexes: new Map(), cells: new Map() }); }
+    return found;
   }
-  private static once<T>(memo: WeakMap<Module, Map<string, T>>, module: Module, id: string, read: () => T): T {
-    let known = memo.get(module);
-    if (!known) { memo.set(module, known = new Map()); }
+  static hex(module: Module, id: string): string | undefined {
+    return this.once(this.found(module).hexes, id, () => this.read(module, id));
+  }
+  private static once<T>(known: Map<string, T>, id: string, read: () => T): T {
     if (!known.has(id)) { known.set(id, read()); }
     return known.get(id) as T;
   }
@@ -39,19 +46,15 @@ export class HexBoundary {
   // data/generation/wild/astray.kyrt has it): a room of a wild country whose landmarks the chart puts each at its own
   // cell, that the chart puts at none, stands at none. It had stood at the wild country's own cell, its edge's, so
   // that striking out across a wood and following the water out of it were each a crossing (TR-20).
-  private static readonly marked = new WeakMap<Module, Set<string>>();
   private static nowhere(module: Module, chart: LandChart, line: Entity[]): boolean {
     const [place, wild] = line;
     if (place?.space?.kind !== 'room' || wild?.space?.kind !== 'wilderness' || chart.places[place.id] !== undefined) {
       return false;
     }
-    let marked = this.marked.get(module);
-    if (!marked) {
-      marked = new Set(module.entities.filter(e => e.space?.kind === 'room' && e.space.parent
-        && chart.places[e.id] !== undefined).map(e => e.space!.parent!));
-      this.marked.set(module, marked);
-    }
-    return marked.has(wild.id);
+    const found = this.found(module);
+    found.marked ??= new Set(module.entities.filter(e => e.space?.kind === 'room' && e.space.parent
+      && chart.places[e.id] !== undefined).map(e => e.space!.parent!));
+    return found.marked.has(wild.id);
   }
   static offTrail(module: Module, id: string): boolean {
     const byId = EntityIndex.of(module.entities).byId;
@@ -61,7 +64,7 @@ export class HexBoundary {
     return !!chart && this.nowhere(module, chart, line);
   }
   static cell(module: Module, id: string): number | undefined {
-    return this.once(this.cells, module, id, () => this.celled(module, id));
+    return this.once(this.found(module).cells, id, () => this.celled(module, id));
   }
   private static celled(module: Module, id: string): number | undefined {
     const line = Spatial.ancestry(EntityIndex.of(module.entities).byId, id);
@@ -73,11 +76,9 @@ export class HexBoundary {
   // The cell a site the chart does not draw stands in: that of the place outside it its way in opens onto. A
   // toll-house's hall, and the hobs' cave behind it, had stood in the middle of their wild country, a hex from their
   // own doorstep, so the page left the way in to the map: a player invited in found no way in (Mission 20's cold play).
-  private static readonly doors = new WeakMap<Module, Map<string, number>>();
   private static door(module: Module, site: string): number | undefined {
-    let doors = this.doors.get(module);
-    if (!doors) { this.doors.set(module, doors = this.opened(module)); }
-    return doors.get(site);
+    const found = this.found(module);
+    return (found.doors ??= this.opened(module)).get(site);
   }
   private static opened(module: Module): Map<string, number> {
     const byId = EntityIndex.of(module.entities).byId, out = new Map<string, number>();
