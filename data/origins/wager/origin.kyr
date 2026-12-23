@@ -1,0 +1,26 @@
+Module origin "The wager" {
+  // A boast to be made good (OR-10898; the owner, 28 December: "positive obvious loops"): in, out again with the proof
+  // in hand, and paid at the inn, where what lies further down is told. {work} is where, {keeper} who holds the money.
+  Kind chapter. Entity title: chapter "The wager".
+  Entity party: group "You".
+  Place approach "The way in" is room. Place delving "Where the bell hangs" is room.
+  // Where it is, and the way: everybody in {home} knows it, and told the company at some length.
+  Entity named: fact "Where it is". Entity found: fact "The way there".
+  Initially Assert knows(party, named). Initially Assert knows(party, found).
+  Entity wager_slip: source "the wager as it was written down". Initially Assert reveals(wager_slip, named).
+  Initially Assert at(wager_slip, approach). Initially Assert learnedFrom(party, wager_slip, named).
+  Entity keeper: group "Whoever holds the money".
+  Observe arrival at approach as fixture when true "{scene}".
+  Observe wager at approach as feature when watch(clock) < 1 "Last night in {home} you said you would go down into {work} and come out again. By the end of your cup it was written down, with twelve coin on it. A bell has hung inside the door there for a hundred years, and nobody in {home} has ever fetched it out. You are to bring the bell.".
+  Relation wagerPaid(group).
+  Item door_bell "the bell from the door" is bell at delving.
+  Observe bell_hangs at delving when at(door_bell, delving) "A small green bell hangs from a nail just inside. The nail is new. You are not the first to come this far, and whoever did hung the bell up again.".
+  Objective wager_go when not carries(party, door_bell) and not wagerPaid(party) toward delving "Twelve coin says you will not go down into {work} and bring out the bell that hangs there.".
+  Objective wager_back when carries(party, door_bell) and not wagerPaid(party) toward keeper "You have the bell. Take it to {keeper}, who holds the money.".
+  Topic wager_won with keeper "Put the bell on the counter" when carries(actor, door_bell) and not wagerPaid(actor) once {
+    Says "{keeper} rings it once, and the room goes quiet. Then it is not quiet at all. {keeper} counts out twelve coin on the counter. 'He says you bought it off a tinker,' says {keeper}. 'He says that every time.'".
+    On discuss { Assert wagerPaid(actor). Increase quantity(actor, gold) by 12. Give door_bell to keeper. }
+  }
+{then}  Milestone m_wager "won the wager at {home}" worth 100 when wagerPaid(party).
+  Goal wagerPaid(party).
+}
