@@ -26,6 +26,7 @@
     {
       "id": "choir",
       "names": ["the choir", "the singing halls"],
+      "round": { "from": "stair_foot", "to": "tuning", "kind": "crawl", "minutes": 30, "names": ["a narrow passage round behind the choir"] },
       "spine": ["stair_foot", "choir_hall", "tuning", "deep_door"],
       "branches": [
         { "at": "choir_hall", "roles": ["cantors", "?school"] },

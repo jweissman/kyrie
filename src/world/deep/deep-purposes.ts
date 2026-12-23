@@ -35,6 +35,9 @@ export interface DeepLevelSpec {
   down?: string; safe?: string; assured?: boolean;
   branches?: { at: string; roles: string[] }[];
   loops?: { from: string; to: string; kind: string; chance: number; names: string[] }[];
+  // A longer way from where the level is come into to beyond the room everything else lies behind, always there
+  // (DeepLayouts.round).
+  round?: { from: string; to: string; kind: string; minutes: number; names: string[] };
 }
 // A way between two levels: from a room of one to a room of the next, of a kind, maybe one way, maybe worked by a
 // mechanism (a cage on a winding wheel, a wall across a stair).

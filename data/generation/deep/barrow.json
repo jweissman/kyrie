@@ -27,6 +27,7 @@
     {
       "id": "halls",
       "names": ["the halls of the dead", "the long halls"],
+      "round": { "from": "stair_foot", "to": "gallery", "kind": "crawl", "minutes": 30, "names": ["a robbers' crawl behind the niches"] },
       "spine": ["stair_foot", "bone_hall", "gallery", "kings_door"],
       "branches": [
         { "at": "bone_hall", "roles": ["mourners", "ossuary"] },

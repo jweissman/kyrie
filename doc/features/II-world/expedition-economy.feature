@@ -206,9 +206,12 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
     Wanted: The purse was read over three lives, and three are a lottery: s0's after five trips read 295, 119 and 818
       under changes that hardly touched a fight of the first level. Over eleven the median purse is 249 after five
       (main's 140), and the second rung comes after seven expeditions (main's twelve), against the band of three to
-      six (OR-1124): unmet. The fifth brings home 48, against 26 (OR-1622): met. With others straying in by day and the
-      page's night slept (OR-10570) both read the same, no trip fights nothing, and the eleven purses sum to 3,637 for
-      3,953. What a life held at the second level's first band can still do (OR-10610), and what each level holds;
-      the world gate holds the two readings by ratchet until then | the lead, 28 December
+      six (OR-1124): unmet. The fifth brings home 48, against 26 (OR-1622): met. The rung is one of prices, its first
+      ware at 300 coin, and not a level of experience: the 1,000 experience of the second level comes at a median third
+      trip (two to five). With a night slept where the page says so (OR-10570) and a way round the second level's first
+      room (OR-10610) the median purse is 252 and the rung reads six, by the three coins between; no trip fights
+      nothing, the fifth brings home 40, falls are three of eleven, and the eleven purses sum to 4,846 for 3,637. To close: a median that holds
+      with room to spare, and what each level holds; the world gate holds the two readings by ratchet until then
+      | the lead, 28 December
     Status: open (28 Dec)
     When: M22-beta, Game

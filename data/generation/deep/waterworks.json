@@ -26,6 +26,7 @@
     {
       "id": "galleries",
       "names": ["the cistern galleries", "the galleries of the springs"],
+      "round": { "from": "stair_foot", "to": "pipe_gallery", "kind": "culvert", "minutes": 30, "names": ["a dry conduit behind the walkway"] },
       "spine": ["stair_foot", "colonnade", "pipe_gallery", "deep_gate"],
       "branches": [
         { "at": "colonnade", "roles": ["wardens_hall", "pump"] },

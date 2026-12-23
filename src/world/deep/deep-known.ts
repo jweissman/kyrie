@@ -32,7 +32,7 @@ export class DeepKnown {
     const down = layout.links.find(l => l.between && ids.has(l.a)), exit = level.rooms.find(r => r.id === down?.a);
     if (!entry || !exit || entry === exit) { return undefined; }
     const plain = layout.links.filter(l => !l.between && ids.has(l.a) && ids.has(l.b) && !l.oneWay && !l.needs
-      && !l.mechanism);
+      && !l.mechanism && !l.round);
     const came = new Map<string, DeepLink | undefined>([[entry.id, undefined]]);
     for (const queue = [entry.id]; queue.length && !came.has(exit.id);) {
       const here = queue.shift()!;

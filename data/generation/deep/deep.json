@@ -81,6 +81,7 @@
         "the haulage level",
         "the deep galleries"
       ],
+      "round": { "from": "shaft_bottom", "to": "hall", "kind": "crawl", "minutes": 30, "names": ["an old heading, half fallen in"] },
       "spine": [
         "shaft_bottom",
         "haulage",
