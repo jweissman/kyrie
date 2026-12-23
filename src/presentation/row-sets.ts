@@ -15,6 +15,8 @@ export class RowSets {
       enlists: this.which(rows, r => Companions.enlists(r.action)),
       // The acts that would bar a way (a wall built back up across the stair).
       bars: this.which(rows, r => WayBars.bars(world, r.action)),
+      // The acts that write only that they were tried (listening, touching): what comes of one is what it tells.
+      tries: this.which(rows, r => !!r.action.success?.length && r.action.success.every(c => c.call?.name === 'tried')),
     };
   }
   private static which(rows: FrameRows, of: (r: FrameRow) => boolean): Set<string> {
