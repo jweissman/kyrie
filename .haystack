@@ -66,3 +66,17 @@ inputs = ["doc/architecture/mission-22/planning.json"]
 [boundary.components]
 files = []
 modules = { language = "packages/kyr-lang/src/**", session = "src/session/**", presentation = "src/presentation/**" }
+
+# DR-011. Match Layers.seen for sources and Layers.of for targets (including data).
+# The exact client entry must precede runtime's src/* pattern: first matching module wins.
+[boundary.layers]
+files = ["packages/kyr-lang/src/**/*.{ts,tsx}", "src/**/*.{ts,tsx}", "web/engine/**/*.{ts,tsx}"]
+ignore = ["**/*.d.ts"]
+allow = { lang = [], runtime = ["lang"], player = ["lang", "runtime"], setting = ["lang", "runtime"], client = ["lang", "runtime", "player", "setting"] }
+
+[boundary.layers.modules]
+client = ["src/Kyrie.ts", "src/{boot,handbook,composition,cli,autoplay}/**", "web/**"]
+lang = "packages/kyr-lang/src/**"
+setting = ["src/{world,canon,paintings,registry}/**", "data/**"]
+player = "src/{session,presentation,ui,frame,narrative,creation}/**"
+runtime = ["src/*", "src/{campaign,process,record,time,rules,blows,ports,kept}/**"]
