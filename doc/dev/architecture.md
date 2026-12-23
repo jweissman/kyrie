@@ -292,7 +292,7 @@ the outcome, the act's identity, and timings by phase (`resolve`, `execute`, `ex
 `settle`, `checkpoint`, `project`, `background`). Work done after the receipt (projecting the frame, keeping the
 game) is charged back to it by `PlaySession.spend`.
 
-`InertAct` (`src/campaign/inert-act.ts`) reads the event by value: an act that changed nothing, said nothing,
+`InertAct` (`src/record/inert-act.ts`) reads the event by value: an act that changed nothing, said nothing,
 fought nothing and perceived nothing is **inert**, and its receipt says so. `InertAct.words` marks acts whose only
 effect is words (`'alone'`) or the clock (`'clock'`). The doctrine is "every act does something told, or is not
 offered". Separately, `test/small/inert-acts.test.ts` counts authored acts whose words are all they do, over every

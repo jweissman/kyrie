@@ -4,7 +4,7 @@ import { Presses, type Held } from '../presentation/press';
 import { PurchaseCompare } from './purchase-compare';
 import { PronounWords } from './pronoun-words';
 import { ActionTime } from '../time';
-import { Provocation } from '../campaign/provocation';
+import { Provocation } from '../process';
 import { ChoiceFight } from './choice-fight';
 import type { ExitActs } from '../presentation/passages';
 import type { Act } from '../presentation/screen-types';

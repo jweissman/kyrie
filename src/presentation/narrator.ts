@@ -1,4 +1,4 @@
-import { ContestedOpening } from '../campaign/contested-opening';
+import { ContestedOpening } from '../process';
 import { Delta } from 'kyr-lang';
 import { Undertakings } from './undertakings';
 import { NarratorWords } from './narrator-words';

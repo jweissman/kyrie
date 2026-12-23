@@ -9,7 +9,7 @@ import { DangerSense } from '../../src/presentation/danger-sense';
 import type { Campaign } from '../../src/campaign/campaign';
 import { AimAside } from '../../src/presentation/aim-aside';
 import { type Objective, EntityIndex, ModuleWriter } from 'kyr-lang';
-import { Processes } from '../../src/process';
+import { Keepers, Processes } from '../../src/process';
 
 // The gold's contract read at one turn, apart from GoldRounds (which begins whole lives), so that a fragment's spec on
 // a declared horizon reads it at every move (the hole's knot, OR-7913).
@@ -83,7 +83,7 @@ export class GoldBreach {
       // Cloudtower's ring-room, its wyvern grave since the reckoning plays plain blows too (OR-10310), first gone into.
       const known = !!to && (a.marks.some(m => m.kind === 'heard')
         || c.world.test(ModuleWriter.call('been', c.playerActor ?? 'party', to)));
-      const band = known && !named.has(to) && Guarded.bands(c, to).find(g => !Knowing.tolerates(c, g) && !named.has(g)
+      const band = known && !named.has(to) && Keepers.bands(c, to).find(g => !Knowing.tolerates(c, g) && !named.has(g)
         && DangerSense.grave.has(DangerSense.there(c, g)?.danger ?? 'slight'));
       return band ? [`gold on ${a.label}, into ${Guarded.named(c, band)}, a fight beyond the company`] : [];
     });

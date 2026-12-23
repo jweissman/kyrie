@@ -165,7 +165,7 @@ export class EngineWordFamilies {
     ['src/campaign/parse-store.ts', /ts\|ohm\|json/, 'typed-in'],
     ['src/campaign/pending-placements.ts', /startsWith\(p\)|includes\('__'\)/, 'namespace'],
     ['src/campaign/progression.ts', /\$\{m\.id\}__/, 'namespace'],
-    ['src/campaign/provocation.ts', /kind: 'call'/, 'world-query'],
+    ['src/process/provocation.ts', /kind: 'call'/, 'world-query'],
     ['src/campaign/schema-families.ts', /world\.test\(a, /, 'world-query'],
     ['src/campaign/single-module.ts', /Module\\s/, 'kyr-syntax'],
     ['src/campaign/staged-situations.ts', /search\(pattern\)/, 'kyr-syntax'],

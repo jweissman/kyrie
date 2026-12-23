@@ -4,7 +4,11 @@
 // it taken away. Who is followed, which row leads, how a thing is worded and what is gold are the player's, never here.
 export { Acts } from './acts';
 export { Comings } from './comings';
+export { ContestedOpening } from './contested-opening';
+export { Keepers } from './keepers';
 export { Processes } from './processes';
+export { Provocation } from './provocation';
+export { RefusalReasons } from './refusal-reasons';
 export { WayBars } from './way-bars';
 export { WayFinds } from './way-finds';
 export { Ways } from './ways';

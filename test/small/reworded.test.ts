@@ -6,11 +6,11 @@ import { Tiny } from '../support/tiny';
 import { PlayTranscript } from '../../src/session/play-transcript';
 import type { ActionFeedback } from '../../src/presentation/action-feedback';
 import type { CampaignEvent } from '../../src/record/command-event';
-import { WayBars } from '../../src/process';
+import { Acts, WayBars } from '../../src/process';
 import { ShutWays } from '../../src/presentation/shut-ways';
 import { ArrivingBeside } from '../../src/campaign/arriving-beside';
 import { BegunRules } from '../../src/campaign/begun-rules';
-import { Provocation } from '../../src/campaign/provocation';
+import { Provocation } from '../../src/process/provocation';
 import { ModuleParser, type Objective } from 'kyr-lang';
 import { Stakes } from '../../src/presentation/stakes';
 import { Undertakings } from '../../src/presentation/undertakings';
@@ -21,7 +21,6 @@ import { InstalledBy } from '../../src/installed-by';
 import { Content } from '../../src/content';
 import { KnownCountry } from '../../src/presentation/known-country';
 import { ProcessStanding } from '../../src/process/process-standing';
-import { Prologue } from '../../src/presentation/prologue';
 import { PlayerView } from '../../src/presentation/player-view';
 import { SceneKinds } from '../../src/ui/scene-kinds';
 import type { Screen } from '../../src/presentation/screen-types';
@@ -171,7 +170,7 @@ describe('installed, the game the same whatever it is called', () => {
       Action carter_ask(actor: group) "Ask his name" { Requires able(actor). Time 1. On success { Assert able(actor). } }
       Action heave(actor: group) "Heave" { Requires able(actor). Time 1. On success { Assert answered(actor). } }
       Goal false. }`);
-    expect([...Prologue.answering({ module: m } as Parameters<typeof Prologue.answering>[0], m.observations![0]!)])
+    expect([...Acts.answering(m, m.observations![0]!.when)])
       .toEqual(['heave']);
   });
   it('says who someone is apart from their name, a comma in it or none', async () => {

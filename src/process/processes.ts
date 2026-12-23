@@ -1,5 +1,5 @@
 import type { Objective } from 'kyr-lang';
-import { ContestedOpening } from '../campaign/contested-opening';
+import { ContestedOpening } from './contested-opening';
 import { InstalledBy } from '../installed-by';
 import { Process } from './process';
 import { ProcessMemo } from './process-memo';

@@ -9,9 +9,8 @@ import { AimWords } from './aim-words'; import { SiteOutsides } from './site-out
 import type { Promoted } from './glance-types';
 import { Stories } from './stories';
 import { CompanyRecall } from './company-recall';
-import { ContestedOpening } from '../campaign/contested-opening';
+import { ContestedOpening, Processes, type ProcessWaits } from '../process';
 import { ContestedLead } from './contested-lead';
-import { Processes, type ProcessWaits } from '../process';
 import { InstalledBy } from '../installed-by';
 
 // The aim the player follows (the owner's "a clearer currently selected quest"; Mission 19, journal and intentions):

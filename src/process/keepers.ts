@@ -1,0 +1,61 @@
+import { DeclaredReads, type Operator, ModuleLine, ModuleWriter } from 'kyr-lang';
+import { Nearby } from '../campaign/nearby';
+import type { CampaignView } from '../campaign-view';
+import { ProcessMemo } from './process-memo';
+import type { ProcessSource } from './process-view';
+
+// Who keeps a place against the company, and what answers them (OR-10487): the bands standing able there, those that
+// have warned it off, and whether some act of the author's names one of these, whose asking the company knows enough
+// for. Whether one is beyond the company, and what is said of it, is the player's (Guarded).
+type At = Pick<ProcessSource, 'world' | 'module' | 'playerActor'>;
+export class Keepers {
+  // Whoever has warned the company off, standing able at a place. warning is the inhabitants' relation: a world without
+  // them has no keepers (DeclaredReads.optional).
+  static at({ world: w }: At, place: string): string[] {
+    const there = Nearby.standing(w, place);
+    return [...new Set(DeclaredReads.optional(w, 'warning').map(r => r.args[0]!))]
+      .filter(g => there.has(g) && w.one('at', g) === place && w.test(ModuleWriter.call('able', g)));
+  }
+  // The bands standing able at a place, none of the company's own, nor peaceable: where each is asked only of those
+  // standing there (Nearby.standing; every band of the world had been asked after for every place weighed, some 440
+  // questions a still turn of the golden walk: OR-8596).
+  static bands(campaign: Pick<CampaignView, 'world' | 'playerActor' | 'readout'>, place: string): string[] {
+    const w = campaign.world, ours = new Set([campaign.playerActor, ...campaign.readout.partyIds]);
+    const there = Nearby.standing(w, place);
+    return Object.keys(campaign.readout.inhabitants).filter(g => !ours.has(g) && there.has(g) && w.one('at', g) === place
+      && w.test(ModuleWriter.call('able', g)) && !(w.relates('peaceable') && w.test(ModuleWriter.call('peaceable', g))));
+  }
+  // Whether an act of the author's names one, in what it asks or does (as Engaged knows an act that answers a threat),
+  // and the company knows what that act asks it to know: the keeper of the vault's rite of the door, read in the book
+  // of the dead, is no answer to one who has not read it (it had made the keeper answered for every company, and the
+  // way back in to it the aim's again: the gold walk to and fro between the vault and the undercroft).
+  static answered(campaign: At & Pick<CampaignView, 'schemaList'>, keeper: string): boolean {
+    const named = this.naming(campaign), party = campaign.playerActor ?? 'party';
+    return [...campaign.schemaList, ...campaign.module.actions].some(o => this.names(named, o).has(keeper)
+      && this.asked(o.requires).every(f => campaign.world.test(ModuleWriter.call('knows', party, f))));
+  }
+  // Every name in what an act asks and does, gathered once for each act (every act of the world had been gone through
+  // again for every keeper asked of, each glance), and carried on to a module joined from another, whose acts are the
+  // same ones and the join's own.
+  private static naming({ module }: At): WeakMap<Operator, ReadonlySet<string>> {
+    const part = 'naming';
+    return ProcessMemo.of(module, part, () => ModuleLine.nearest(module, m =>
+      ProcessMemo.had<WeakMap<Operator, ReadonlySet<string>>>(m, part))?.was ?? new WeakMap());
+  }
+  private static names(kept: WeakMap<Operator, ReadonlySet<string>>, o: Operator): ReadonlySet<string> {
+    let names = kept.get(o);
+    if (!names) { names = new Set(this.strings([o.requires, o.success, o.failure])); kept.set(o, names); }
+    return names;
+  }
+  private static strings(p: unknown): string[] {
+    if (typeof p === 'string') { return [p]; }
+    return p && typeof p === 'object' ? Object.values(p).flatMap(v => this.strings(v)) : [];
+  }
+  // The facts a condition asks to be known, by name (not what it asks not to be known).
+  private static asked(p: unknown): string[] {
+    if (!p || typeof p !== 'object' || (p as { kind?: string }).kind === 'not') { return []; }
+    const n = p as { kind?: string; name?: string; args?: string[] };
+    const own = n.kind === 'call' && n.name === 'knows' && n.args?.[1] && !n.args[1].startsWith('?') ? [n.args[1]] : [];
+    return [...own, ...Object.values(p).flatMap(v => this.asked(v))];
+  }
+}

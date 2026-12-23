@@ -3,7 +3,6 @@ import { AimAside } from './aim-aside';
 import { AimLeading } from './aim-lead';
 import { CompanyRecall } from './company-recall';
 import { DangerSense } from './danger-sense';
-import { Guarded } from './guarded';
 import type { PlayerRevision } from './player-revision';
 import { SiteOutsides } from './site-outsides';
 import { TalkFocus } from './talk-focus';
@@ -12,7 +11,7 @@ import { VisitedPlaces } from './visited-places';
 import { Promotion, type Candidate } from './promotion';
 import type { Promoted } from './glance-types';
 import type { Screen } from './screen-types';
-import { Comings } from '../process';
+import { Comings, Keepers } from '../process';
 
 // A site the company has emptied, until others come in at first light (OR-10570): a company that cleared the first
 // level by its second trip went down three times more the same day, at four coin a trip, to nothing, and was told
@@ -43,7 +42,7 @@ export class EmptyBelow {
   }
   // Whether anyone the company knows to stand at a place is one it would fight, as far as it reckons.
   private static taken({ campaign }: Pick<PlayerRevision, 'campaign'>, place: string): boolean {
-    return Guarded.bands(campaign, place).some(g => CompanyRecall.where(campaign, g) === place
+    return Keepers.bands(campaign, place).some(g => CompanyRecall.where(campaign, g) === place
       && !DangerSense.asks(campaign, g));
   }
   // In a town, with nothing else on: no aim followed, or one with no step open to it now.
@@ -94,7 +93,7 @@ export class EmptyBelow {
   private static come({ campaign }: PlayerRevision, { level, beyond }: Emptied): boolean {
     return EntityIndex.of(campaign.module.entities).within(level.id)
       .some(room => room.id !== beyond
-        && Guarded.bands(campaign, room.id).some(g => CompanyRecall.where(campaign, g) !== room.id));
+        && Keepers.bands(campaign, room.id).some(g => CompanyRecall.where(campaign, g) !== room.id));
   }
   static words({ level }: Emptied): string {
     return `No one you could take on is left in ${level.name}. Others will have moved in by first light.`;
