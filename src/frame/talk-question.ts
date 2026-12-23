@@ -166,14 +166,19 @@ export class TalkQuestion {
     const spread = this.spread(order, room, c => this.hues(replies, c), c => c !== 'trade' && TalkFocus.pays(c, screen.paying ?? []));
     const tail = trades && !leads;
     const later = [...order, ...tail ? ['trade' as const] : []];
-    const paged = spent ? this.rested(later, room, focus.page) : this.paged(spread, tail, room, focus.page);
+    // A question with two answers leaves one row beside the leave: where there is more to say than one thing, it is the
+    // turn on, and the rest is on the pages after, the answers on the first alone (OR-10825: five rows had stood under
+    // a question of two answers, where four is the most a page has, DR-267).
+    const waits = focused.answers.length > 0 && room === 1 && later.length > 1;
+    const paged = spent ? this.rested(later, room, focus.page) : waits ? this.rested(later, 3, focus.page)
+      : this.paged(spread, tail, room, focus.page), answers = waits && paged.at ? [] : focused.answers;
     const out = { talk, lines: conversation?.lines ?? [], trading: focus.trading, ...on ? { owed: on } : {}, asked,
       opened: [...focused.opened],
       answers: focused.answers, shown: paged.shown, page: { at: paged.at, of: paged.pages }, trades, sales, services,
       wares, short: counter?.short ?? [], buys: counter?.buys ?? [] };
     const traded = focus.trading ? TradeQuestion.rows(out, { page: focus.page, who: counter?.name ?? talk.subject.name,
       purse: screen.purse.coin }) : undefined;
-    const rows = (traded?.rows ?? this.talking(out, salient, focused.more)).map(row => {
+    const rows = (traded?.rows ?? this.talking({ ...out, answers }, salient, focused.more)).map(row => {
       const name = campaign && PlayerFrame.keptRows(campaign).find(r => r.choice.id === row.id)?.choice.name;
       return name ? { ...row, label: name } : row;
     });

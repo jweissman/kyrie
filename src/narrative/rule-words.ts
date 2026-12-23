@@ -45,7 +45,8 @@ export class RuleWords {
   private static taught(module: Module): { teaching: Set<string>; noting: Set<string> } {
     const kept = this.teachers.get(module);
     if (kept) { return kept; }
-    const rules = (module.rules ?? []).filter(r => r.teaches && r.say);
+    // A question someone puts may teach something in its words (PutQuestions): it is said, their speech, and no wonder.
+    const rules = (module.rules ?? []).filter(r => r.teaches && r.say && !this.question(module, r.id));
     const facts = EntityIndex.of(module.entities).byId;
     const made = { teaching: new Set(rules.map(r => r.id)),
       noting: new Set(rules.filter(r => !r.effects.length && facts.get(r.teaches!)?.name === r.say).map(r => r.id)) };
@@ -76,11 +77,16 @@ export class RuleWords {
   static askers(module: Module, perceived: readonly { id: string; text: string }[] = []): Map<string, string> {
     const out = new Map<string, string>();
     for (const p of perceived) {
-      const id = p.id.split('@')[0]!, rule = id.endsWith('_put') ? module.rules?.find(r => r.id === id) : undefined;
-      const q = rule && module.actions.find(a => a.id === id.slice(0, -'_put'.length));
-      if (q?.topic && q.speaker && q.speaker === rule!.place) { out.set(p.id, q.speaker); }
+      const q = this.question(module, p.id.split('@')[0]!);
+      if (q) { out.set(p.id, q); }
     }
     return out;
+  }
+  // Who puts the question a rule puts, by its id; none of any other rule.
+  private static question(module: Module, id: string): string | undefined {
+    const rule = id.endsWith('_put') ? module.rules?.find(r => r.id === id) : undefined;
+    const q = rule && module.actions.find(a => a.id === id.slice(0, -'_put'.length));
+    return q?.topic && q.speaker && q.speaker === rule!.place ? q.speaker : undefined;
   }
   // The question someone has put to the company that it has not answered, by the company's own record: the last they
   // put, unless something said since answers it (Operator.answers; PutQuestions). As they last asked it, its last

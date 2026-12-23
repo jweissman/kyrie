@@ -54,6 +54,10 @@ export class PutQuestions {
       const own = spoken.some(x => x.id === a.id) ? this.own(a, asking) : undefined;
       return own ? this.spoken(a, own, answered.get(own.id)!) : a;
     });
+    // Nor is it the company's to ask again (WorldConstructs.recall's copy of a topic that only teaches: "Nell
+    // asks what brings you up here, again" had stood among what the company could say, OR-10825).
+    const theirs = new Set(put.map(q => q.id));
+    module.actions = module.actions.filter(a => !(a.recalls && theirs.has(a.recalls)));
     module.rules = [...module.rules ?? [], ...put.map(q => this.rule(q))];
   }
   private static remembers(a: Action): Action {
@@ -103,11 +107,14 @@ export class PutQuestions {
   // The question put, as the world's rule: when the company is speaking with them and it can be put. One at a time:
   // a second waits until the first is answered, and is put then.
   private static rule(q: Action): NonNullable<Module['rules']>[number] {
-    const asks = PutQuestions.call(this.relation, q.speaker!, '?c');
+    const asks = PutQuestions.call(this.relation, q.speaker!, '?c'), done = this.bound(structuredClone(q.success));
+    // What its words teach ("On discuss { Assert knows(actor, fact). }"), as a rule says so: says "…" teaches fact.
+    const taught = q.report ? done.find(c => c.kind === 'assert' && c.call.name === 'knows' && c.call.args[0] === '?c')
+      : undefined;
     return { id: `${q.id}_put`, anchor: 'near', place: q.speaker!,
       when: { kind: 'and', left: this.bound(structuredClone(q.requires)), right: { kind: 'not', value: asks } },
-      effects: [...this.bound(structuredClone(q.success)), { kind: 'assert', call: asks }],
-      ...q.report ? { say: q.report } : {} };
+      effects: [...done.filter(c => c !== taught), { kind: 'assert', call: asks }],
+      ...q.report ? { say: q.report } : {}, ...taught ? { teaches: taught.call.args[1]! } : {} };
   }
   private static call(name: string, ...args: string[]): Call { return { kind: 'call', name, args }; }
   private static asks(speaker: string): Call { return PutQuestions.call(this.relation, speaker, 'actor'); }

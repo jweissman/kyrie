@@ -106,6 +106,27 @@ describe('a row of the four titled by a question', () => {
     expect(await said('Take your leave')).not.toMatch(/Keep it to yourself|Another time|answer/);
     expect(await said('Talk to Nell')).not.toContain('What brings you up here');
   });
+  // A question of two answers left a row for one thing more and the turn to the rest as a fifth (OR-10825): four at
+  // most (DR-267), the answers and the turn, and what else can be said is on the pages after, without them.
+  it('keeps to four rows under a question of two answers, the rest a page on', async () => {
+    const more = ['bread', 'road', 'dog'].map(x => `Topic nell_${x} with nell "Ask Nell about the ${x}" when true once {
+      Says "'Ask me tomorrow,' says Nell.". }`).join('\n');
+    const t = await Tiny.start(porch.replace('  Goal false.', `${more}\n  Goal false.`), { horizon: [] });
+    await t.perform(t.campaign.offered().find(a => a.name.startsWith('Talk to Nell'))!.id);
+    const talk = () => asked(t).question.talk!, labels = () => talk().rows.map(r => r.label);
+    expect(labels()).toEqual(['Say you have come for herbs', 'Say you would rather not say', 'Take your leave',
+      'Something else…']);
+    const seen = new Set<string>(labels());
+    for (let i = 1; i < 5; i++) {
+      await t.session.command({ key: talk().rows.at(-1)!.command! });
+      expect(labels().length).toBeLessThanOrEqual(4);
+      labels().forEach(l => seen.add(l));
+    }
+    expect([...seen]).toEqual(expect.arrayContaining(['Ask about the bread', 'Ask about the road',
+      'Ask about the dog', 'Say you have come for herbs']));
+    // And her question is hers: never a row of the company's, to be asked again.
+    expect([...seen].filter(l => l.startsWith('Nell asks'))).toEqual([]);
+  });
   // The row is the talk, marked as the talk in every client: the page's four (Question.marks.led, which
   // GlanceStage.marked reads) and the place's question (the terminal's, the runner's) bear the one mark.
   it('bears the one mark on the page\'s four and the place\'s question, and asks at one press', async () => {

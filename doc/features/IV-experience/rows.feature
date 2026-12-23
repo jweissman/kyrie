@@ -225,7 +225,21 @@ Feature: Rows, lenses and the frame
       holds the oldest claim there is to the country"); people who ask, interrupt, refuse and take initiative. One
       genuinely excellent conversation screen first, judged by play and reading aloud | the owner's playtest of the
       deployed build, 20 November, night
-    Status: open (20 Nov)
+    Spec: test/small/dealer-asks.test.ts
+    In: the one who buys what the wild gives
+    Test: says whose mother went alone, asks who goes with the company, and is kept
+    Status: closed (28 Dec, speak-1228), clause by clause, each played on s0, a1 and talirawe. One scrolling page: the
+      replies stand under the last line of the talk and nothing inside it scrolls apart (test/reply-in-view-browser,
+      test/small/talk-how). Immersive: the map, the Book and the place's own rows are gone while it lasts. No little
+      square indicators: speech is type alone, and only a row that leads somewhere bears a mark
+      (test/small/indicator-page). The exchange shown as dialogue: the company's line is a sentence, "You ask Finnan
+      what work there is", never an action's label (test/talk-lines), and what they ask is told before its answers
+      (OR-10820). Speech short, natural and direct: held by the prose lints over every line (test/small/speech-prose)
+      and read aloud here. People who ask, interrupt, refuse and take initiative (test/small/dealer-asks, OR-10824): in the old
+      woods' town the dealer asks what brings you, then who goes with you, since their mother went alone; whoever sits
+      at the fire cuts in; the dealer asks after her when you come back, will not take her bell, and speaks of hearing
+      it hung; the store-keeper asks what you wanted below and lays it in. The excellent conversation first is
+      Finnan's on s0. Towns drawn by other hands are OR-10823, and the wider programme OR-165
     When: M22, page
 
   @OR-1470 @P2 @requirement

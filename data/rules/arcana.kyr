@@ -288,7 +288,6 @@ Module world_arcana "The arcana: cards that are charms" {
   // is seen before it springs); and no more than two companions walk with the holder: a third who would join is
   // turned away. Studying at double speed waits (OR-6244).
   Relation hermitSees(group).
-  Query accompanied(c: group) means memberOf(?m, c) and companion(?m).
   Rule hermit_alone when company(?c) and holding(?c, arcanum_hermit) and not accompanied(?c) and not hermitSees(?c) {
     Assert granted(?c, perception). Assert hermitSees(?c).
   }
