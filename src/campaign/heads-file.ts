@@ -9,12 +9,17 @@ import { TreeContent } from './tree-content';
 // file system; the page's engine is built with them (AssetCatalog.heads).
 export class HeadsFile implements HeadsBuilt {
   static readonly dir = 'node_modules/.cache/kyrie-heads';
+  // The tree this process runs, by its content as first asked: a start asks for the heads twice, as its world is drawn
+  // and as they are installed, and a file changed between the two had left the second with none, and the start refused
+  // ("plongman is no head": OR-10932).
+  private tree?: string;
   constructor(private readonly root = process.cwd()) {}
+  private get hash(): string { return this.tree ??= TreeContent.hash(this.root); }
   private get path(): string { return join(this.root, HeadsFile.dir, 'heads.json'); }
   read(): string | undefined {
     if (!existsSync(this.path)) { return undefined; }
     const text = readFileSync(this.path, 'utf8'), at = text.indexOf('\n');
-    return text.slice(0, at) === TreeContent.hash(this.root) ? text.slice(at + 1) : undefined;
+    return text.slice(0, at) === this.hash ? text.slice(at + 1) : undefined;
   }
   // Moved into place whole, so that whoever reads meanwhile reads all of one or the other. Only a cache: one that
   // cannot be written is only slower.
@@ -22,7 +27,7 @@ export class HeadsFile implements HeadsBuilt {
     const part = `${this.path}.${process.pid}`;
     try {
       mkdirSync(join(this.root, HeadsFile.dir), { recursive: true });
-      writeFileSync(part, `${TreeContent.hash(this.root)}\n${text}`);
+      writeFileSync(part, `${this.hash}\n${text}`);
       renameSync(part, this.path);
     } catch { /* made again by the next */ }
   }

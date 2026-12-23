@@ -1669,6 +1669,7 @@
     "test/small/harm-triggers-installed.test.ts": 413,
     "test/small/haystack.test.ts": 1909,
     "test/small/head-beside-telling.test.ts": 435,
+    "test/small/heads-file.test.ts": 300,
     "test/small/heal-npc.test.ts": 1535,
     "test/small/healing-priced.test.ts": 483,
     "test/small/health-acceptance.test.ts": 362,
