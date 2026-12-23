@@ -858,3 +858,8 @@ Feature: Fights that cost
       quarterstaff no longer beats a greatsword three times in four, but armour's class still settles most duels, and
       no loop holds at 55 (--of=arms, 60 duels a pair at levels 1, 4 and 8). At the third level no loop of paths holds
     When: M22-beta, Game
+
+  Scenario: says the company could fall back only where the fight's standing is hard or worse
+    Spec: test/features/conflict/fights-turn.pin.test.ts
+    In: Conflict › A fight blows cannot win has a turn in it
+    Test: says the company could fall back only where the fight's standing is hard or worse
