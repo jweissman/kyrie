@@ -6,9 +6,9 @@ import { DeepSites } from '../../src/world/deep/deep-sites';
 // Every town answers its own dungeon (sprint 3: a settlement that responds): for each of the deep purposes (the
 // Delvers' mine, the barrow, the cisterns, the singing hall), what the company sold out of it is shown where its buyer
 // keeps it, for as long as he does, by every kind it could be (its ore, or what its makers left); and the inn's keeper
-// is told, once, by the company, that it has been below its first level, and gives it a night on the house. Each purpose
-// says it in words of its own, and none names a way down the company may not have taken (OR-10874: "Down the cage?", to
-// one that went by the ladders and had told no one).
+// is told, once, by the company, that it has been below its first level, and gives it a night on the house. Each
+// purpose says it in words of its own, and none names a way down the company may not have taken (OR-10874: "Down the
+// cage?", to one that went by the ladders and had told no one).
 const values = { w: 'x', name: 'the old place', merchant: 'm', keeper: 'k', keeperat: 'inn' };
 describe('the town answering its dungeon', () => {
   const said = DeepPurposes.order.map(art => {
@@ -30,7 +30,8 @@ describe('the town answering its dungeon', () => {
     });
   }
   it('says it differently for each purpose', () => {
-    const words = said.flatMap(x => x.lines.filter(l => !/Topic/.test(l)).map(l => /"([^"]+)"/.exec(l)?.[1]).filter(Boolean));
+    const words = said.flatMap(x => x.lines.filter(l => !/Topic/.test(l))
+      .map(l => /"([^"]+)"/.exec(l)?.[1]).filter(Boolean));
     expect(new Set(words).size).toBe(words.length);
     expect(words.length).toBe(2 * DeepPurposes.order.length);
   });

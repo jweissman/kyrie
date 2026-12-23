@@ -33,11 +33,13 @@ export class Patience {
   // leaves something of theirs changed whichever way it goes (a scene's act names no one it is put to: "Tell Morrow he
   // has no right to the mill" had read "Captain Morrow will not wait for it", careful-reader-v3-8, #58: OR-10878).
   private static toward(a: Operator, by: string): boolean {
-    const of = (changes: Operator['success']) => changes.some(c => c.call.args[0] === by);
-    return a.speaker === by || (of(a.success) && of(a.failure));
+    return a.speaker === by || (this.changes(a.success, by) && this.changes(a.failure, by));
+  }
+  private static changes(changes: Operator['success'], by: string): boolean {
+    return changes.some(c => c.call.args[0] === by);
   }
   // Whether a try put to whoever warns, failed, brings them on: it takes the last of their patience.
-  static stakes(campaign: CampaignView, action: Operator, minutes: number): boolean {
+  static stakes(campaign: CampaignView, action: Operator, minutes = 0): boolean {
     const warned = action.resolve?.name === 'check' ? this.warning(campaign, 0).warned : undefined;
     return !!warned?.toward?.includes(Patience.base(action.id)) && Math.max(minutes, 1) >= warned.left;
   }

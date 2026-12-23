@@ -26,12 +26,13 @@ export class RoundsTold {
   // What a phone says again where its eye is (FightStage.Fresh): all that is new, the company's own act first and then
   // each answer to it, and where a round begins between them, its head, so that two blows of two rounds are never read
   // as one round's (impatient-presser-v3-2, P30-P31: "the rat's bite catches Aled, for 3." and "the rat's bite misses
-  // Aled." under Round two, a round apart, read as two bites at once). It had been the newest two lines, and an act that
-  // two foes answered was never told (OR-10872; impatient-presser-v3-4, P15 and P130: Aled's turn, and Wenna's, spent,
-  // and only the rat's two bites, and the bear's, said of them). By place in lines.
+  // Aled." under Round two, a round apart, read as two bites at once). It had been the newest two lines, and an act
+  // that two foes answered was never told (OR-10872; impatient-presser-v3-4, P15 and P130: Aled's turn, and Wenna's,
+  // spent, and only the rat's two bites, and the bear's, said of them). By place in lines.
   static fresh(lines: readonly RoundLine[]): Set<number> {
     const from = lines.findIndex(l => l.kind === 'latest');
-    return new Set(from < 0 ? [] : lines.flatMap((l, i) => l.kind === 'latest' || (l.kind === 'round' && i > from) ? [i] : []));
+    return new Set(from < 0 ? [] : lines.flatMap((l, i) =>
+      l.kind === 'latest' || (l.kind === 'round' && i > from) ? [i] : []));
   }
   // Where what is new begins: the company's last act, else the start.
   static since(exchanges: readonly Exchanged[], ours: ReadonlySet<string>): number {

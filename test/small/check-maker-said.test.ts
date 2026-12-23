@@ -63,7 +63,10 @@ describe('a check of the company', () => {
     const warned = Patience.of(t.campaign).warned!;
     const row = (label: string) => PlayerView.choices(t.campaign).find(r => r.choice.name.startsWith(label))!;
     expect(row('Tell Morrow').choice.name).toMatch(/ · fail, and you fight$/);
-    const spends = (label: string) => Patience.spends({ warned, exits: [] }, { id: row(label).choice.id, command: row(label).choice.id, minutes: 10 });
+    const spends = (label: string) => {
+      const { id } = row(label).choice;
+      return Patience.spends({ warned, exits: [] }, { id, command: id, minutes: 10 });
+    };
     expect([spends('Tell Morrow'), spends('Dig')]).toEqual([false, true]);
   });
 });

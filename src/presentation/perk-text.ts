@@ -18,17 +18,17 @@ export class PerkText {
   // spear", "Constitution −1, Intelligence +1, +2 to lore checks" (OR-10881: four levels' choices had been put to a
   // player by their names alone, and "Bearing taken up" was all that was said of the one taken).
   static changes(t: Trait): string {
-    const said = (id: string) => id.replaceAll('_', ' ');
-    const skills = (t.skills ?? []).map(said), proved = (t.automaticChecks ?? []).map(said);
+    const skills = (t.skills ?? []).map(id => this.said(id));
     const brings = (t.grants?.abilities ?? []).flatMap(a => Abilities.of(a)?.name ?? []);
     // A feat's parts say all it does (its modifiers are theirs again); a perk of Mercy's holds its own beside them.
     return [...t.perks && !t.perk ? [] : MechanicsText.modifiers(t.modifiers),
       ...skills.length ? [`skilled in ${skills.join(' and ')}`] : [],
-      ...Object.entries(t.checks ?? {}).map(([id, n]) => `${MechanicsText.signed(n)} to ${said(id)} checks`),
-      ...proved.map(id => `${id} checks never fail`),
+      ...Object.entries(t.checks ?? {}).map(([id, n]) => `${n < 0 ? '−' : '+'}${Math.abs(n)} to ${this.said(id)} checks`),
+      ...(t.automaticChecks ?? []).map(id => `${this.said(id)} checks never fail`),
       ...(t.perks ?? []).map(p => this.held(p)),
       ...brings.length ? [`brings ${brings.join(', ')}`] : []].filter(Boolean).join(', ');
   }
+  private static said(id: string): string { return id.replaceAll('_', ' '); }
   // What one of its perks does and where it holds, without its name.
   private static held(p: Perk): string {
     const does = [...MechanicsText.modifiers(p.modifiers), ...this.bonuses(p), ...this.triggers(p)].join(', ');

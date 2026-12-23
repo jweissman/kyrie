@@ -18,8 +18,8 @@ import { Glyphs } from '../creation/glyphs';
 // and (for a foe) what it means to do; between them what has just happened, large, the latest last, the blows just
 // before it quieter above; whose turn it is and who follows; and beneath, what the one whose turn it is can do, as
 // cards. The whole fight so far is shown in place of what just happened, at a touch, and put away again (it had been
-// a web page's fold: play 7). A word said in the middle of it never hides what happened. Once it has ended, the page stays: the last blows, how it ended and what
-// it was worth, and how each side stands, until the player goes on.
+// a web page's fold: play 7). A word said in the middle of it never hides what happened. Once it has ended, the page
+// stays: the last blows, how it ended and what it was worth, and how each side stands, until the player goes on.
 export class FightStage {
   // Decided: every foe standing is at half its strength or less, and every one of the company above half.
   static decided(c: { foes: { hp: number; maxHp: number }[]; allies: { hp: number; maxHp: number }[] }): boolean {
@@ -50,13 +50,14 @@ export class FightStage {
     // The blows before, quieter, above the last: the middle of the page had been white under one line (Mission 17).
     const earlier = combat.exchanges.filter(e => e.n < seen).slice(-FightStage.kept);
     const first = mark?.first ?? true, after = combat.after ?? [];
-    // Ended, the fight says how, once, above (the owner, 11 November late: "The fight is won" over "The fight is over").
+    // Ended, the fight says how, once, above (the owner, 11 November late: "The fight is won" over "The fight is
+    // over").
     const turn = combat.outcome ? '' : combat.ours ? `${combat.actorName}’s turn` : `${combat.actorName} acts`;
     Scrolled.useCue(moves, combat); Scrolled.useCue(sides, combat); Scrolled.useCue(told, combat); Scrolled.useCue(field, combat);
     // The log at its newest: where the telling scrolls on its own (the field on a wide screen), each blow told and the
-    // fight's end bring its foot into view (the owner's fight of 2 December, looked at to its end: the log had stayed at
-    // round 1, the last blows and what the fight cost under its fold). Before the first blow it stands at its head, where
-    // how the fight began and the reckoning are.
+    // fight's end bring its foot into view (the owner's fight of 2 December, looked at to its end: the log had stayed
+    // at round 1, the last blows and what the fight cost under its fold). Before the first blow it stands at its head,
+    // where how the fight began and the reckoning are.
     useLayoutEffect(() => {
       const el = told.current as HTMLElement | null;
       if (el && !log && combat.exchanges.length && el.scrollHeight > el.clientHeight + 1 && getComputedStyle(el).overflowY !== 'visible') {
@@ -76,7 +77,8 @@ export class FightStage {
       }
     }, [combat.exchanges.length, combat.outcome, log]);
     // The field held in view over the hand to the company's foot (the company the field's last: under the foes in the
-    // field, OR-8024), so that on a phone the hand never stands under a foe cut at the field's fold (the owner, 2 December).
+    // field, OR-8024), so that on a phone the hand never stands under a foe cut at the field's fold (the owner, 2
+    // December).
     Scrolled.useHeld(sides, '.ours', combat);
     // A fight the page never had to ask about (one foregone, fought through by the company's own tactics: BP-01) is
     // told by its end, in a sentence or two, not shown as a fight page.
@@ -233,9 +235,9 @@ export class FightStage {
       {aim && <p><span className="label">Still to do</span>{' '}{Typography.curl(aim)}</p>}
     </div>;
   }
-  // The company, a block of its own under the foes (OR-8024: it had been a line of numbers in the head): each by a small
-  // face, name and numbers over a bar, the one acting marked by a tick at its side (it had been underlined), one down
-  // said so.
+  // The company, a block of its own under the foes (OR-8024: it had been a line of numbers in the head): each by a
+  // small face, name and numbers over a bar, the one acting marked by a tick at its side (it had been underlined), one
+  // down said so.
   static Company({ allies }: { allies: CombatantRow[] }) {
     return <ul className="side ours company" aria-label="The company" data-region="company">{allies.map(a => {
       const down = a.down || a.hp <= 0 || !!a.yielded;
@@ -252,8 +254,8 @@ export class FightStage {
   // tells, then the rounds as one log in the Spectrum's grammar (RoundsTold: each round said where it begins, what
   // came since the company last acted bright), what is coming, and how it stands. How a blow fell, its dice, is in the
   // fight so far (its log, blow by blow), as the Spectrum tells none in the field.
-  // What Fresh says again on a phone is marked (data-fresh) and not drawn in the log there (fight.css, OR-8004: with one
-  // foe the log stood in view beside Fresh, and the newest lines and the end were read twice).
+  // What Fresh says again on a phone is marked (data-fresh) and not drawn in the log there (fight.css, OR-8004: with
+  // one foe the log stood in view beside Fresh, and the newest lines and the end were read twice).
   static Field({ app, first }: { app: ReaderApp; first: boolean }) {
     const frame = app.state.frame!, combat = frame.combat!, ours = new Set(combat.allies.map(a => a.id));
     const lines = RoundsTold.lines(combat.exchanges, ours), fresh = FightStage.fresh(lines), over = !!combat.outcome;
@@ -278,11 +280,12 @@ export class FightStage {
   }
   // What just happened, where a phone's eye is (OR-7160; the owner's sheet of 2 December: on a phone the telling stood
   // under the foes in the one scrolling field, so the bars moved and the blows that moved them were never read, the end
-  // included): between the foes and whose turn, what is new of the engine's own telling (RoundsTold.fresh: the company's
-  // last act and all that answered it), and once the fight is over, how it ended and what it cost, before the way on. Not a control and nothing new said: the same lines as the log's, which stays whole a scroll away. Drawn only on
-  // a phone or an upright screen (fight.css: not on a wide screen, where the log stands in its own column at its
-  // newest), and there the log's own copies of these lines are not drawn (data-fresh, OR-8004), so each is told once:
-  // the log the fight before, this its newest, read (and said to a reader) here.
+  // included): between the foes and whose turn, what is new of the engine's own telling (RoundsTold.fresh: the
+  // company's last act and all that answered it), and once the fight is over, how it ended and what it cost, before the
+  // way on. Not a control and nothing new said: the same lines as the log's, which stays whole a scroll away. Drawn
+  // only on a phone or an upright screen (fight.css: not on a wide screen, where the log stands in its own column at
+  // its newest), and there the log's own copies of these lines are not drawn (data-fresh, OR-8004), so each is told
+  // once: the log the fight before, this its newest, read (and said to a reader) here.
   static Fresh({ app, reading }: { app: ReaderApp; reading?: boolean }) {
     const combat = app.state.frame!.combat!, ours = new Set(combat.allies.map(a => a.id));
     const lines = RoundsTold.lines(combat.exchanges, ours);
@@ -326,8 +329,8 @@ export class FightStage {
     standing?: unknown }): boolean {
     return !!combat.standing && FightStage.beginning(combat);
   }
-  // Which of the telling's lines Fresh says again on a phone: what came since the company last acted, its act first, and
-  // a round's head between them (RoundsTold.fresh).
+  // Which of the telling's lines Fresh says again on a phone: what came since the company last acted, its act first,
+  // and a round's head between them (RoundsTold.fresh).
   static fresh(lines: readonly RoundLine[]): Set<number> { return RoundsTold.fresh(lines); }
   // A heavy blow the company took in the last exchange, as the engine says it (struck, heavy): its key, to shake once.
   static shaken(combat: { exchanges: { n: number; struck?: { id: string; heavy?: boolean }[] }[];

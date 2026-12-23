@@ -10,14 +10,16 @@ export class Searches {
   static done(host: TickHost) {
     const world = host.world;
     if (!world.relates('frisked')) { return; }
-    const said = (name: string) => world.related(name).map(r => r.args as [string, string]);
-    const changes = [...said('frisked').flatMap(([by, company]) => this.taken(world, by, company)),
-      ...said('givesBack').flatMap(([by, company]) => this.returned(world, by, company, false)),
-      ...said('yieldsUp').flatMap(([by, company]) => this.returned(world, by, company, true))];
+    const changes = [...this.said(world, 'frisked').flatMap(([by, company]) => this.taken(world, by, company)),
+      ...this.said(world, 'givesBack').flatMap(([by, company]) => this.returned(world, by, company, false)),
+      ...this.said(world, 'yieldsUp').flatMap(([by, company]) => this.returned(world, by, company, true))];
     if (!changes.length) { return; }
     const next = world.apply(changes), { definition, creatures } = host.tickState;
     CreatureFacts.commitMoney(world, next, definition.actors, creatures);
     host.commitWorld(next);
+  }
+  private static said(world: World, name: string): [string, string][] {
+    return world.related(name).map(r => r.args as [string, string]);
   }
   private static taken(world: World, by: string, company: string): Change[] {
     const has = this.owned(world, company), purse = world.number(ModuleWriter.call('quantity', company, 'gold'));
@@ -37,10 +39,10 @@ export class Searches {
       ...this.moved(world, 'rations', by, company)];
   }
   private static moved(world: World, of: string, from: string, to: string): Change[] {
-    const had = (group: string) => world.number(ModuleWriter.call('quantity', group, of));
-    const set = (group: string, n: number): Change =>
-      ({ kind: 'set', call: ModuleWriter.call('quantity', group, of), value: ModuleWriter.number(n) });
-    return had(from) > 0 ? [set(from, 0), set(to, had(to) + had(from))] : [];
+    const held = ModuleWriter.call('quantity', from, of), theirs = ModuleWriter.call('quantity', to, of);
+    const n = world.number(held);
+    return n > 0 ? [{ kind: 'set', call: held, value: ModuleWriter.number(0) },
+      { kind: 'set', call: theirs, value: ModuleWriter.number(world.number(theirs) + n) }] : [];
   }
   private static members(world: World, group: string): Set<string> {
     return new Set(world.related('memberOf').filter(r => r.args[1] === group).map(r => r.args[0]!));
