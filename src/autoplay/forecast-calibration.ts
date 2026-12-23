@@ -10,8 +10,8 @@ import { ReckonSample } from '../presentation/reckon-sample';
 import { PlainBlows } from '../presentation/plain-blows';
 
 // One fight of a calibration, as it ended: whether the company won it, whether the one who plays fell in it, and how
-// many of the company were down at its end.
-export interface Fought { won: boolean; lead: boolean; fell: number }
+// many of the company were down at its end. spent: the share of the hit points the company came in with that it cost.
+export interface Fought { won: boolean; lead: boolean; fell: number; spent: number }
 // mixed: by turns, as a reckoning plays its own trials (DangerSense: the game's tactics, then plain blows).
 export type Play = 'whole' | 'plain' | 'mixed';
 // A fight to hold a forecast to: the encounter an act begins (Campaign.encounterOf), its fighters as they stood (a
@@ -19,11 +19,12 @@ export type Play = 'whole' | 'plain' | 'mixed';
 export interface Position { label: string; reckoning: Reckoning; encounter: Encounter; creatures: Creature[];
   catalog: ItemCatalog }
 // What the fights showed of a forecast: over n fights, how often won (and the Wilson interval at 95 in 100 about it),
-// how often one of the company was down at the end of a fight won, how often the one who plays fell, and each way the
-// forecast's words are untrue of them.
+// how often one of the company was down at the end of a fight won, how often the one who plays fell, what a fight won
+// cost (the mean share of the company's hit points: "Combat is trivial", OR-8129), and each way the forecast's words
+// are untrue of them.
 export interface Reading { label: string; danger: string; text: string; falls?: string;
   stated: readonly [number, number]; n: number;
-  won: number; low: number; high: number; downed: number; lead: number; untrue: string[] }
+  won: number; low: number; high: number; downed: number; lead: number; spent: number; untrue: string[] }
 
 // A forecast held to the fight it forecasts (OR-10211, OR-10069): the very encounter the act would begin, fought from
 // where everyone stands on many seeds by the game's own fight (Battle, every turn chosen as "Whole fight" chooses it:
@@ -43,10 +44,15 @@ export class ForecastCalibration {
   static fight(p: Pick<Position, 'encounter' | 'creatures' | 'catalog'>, seed: string, play: Play = 'whole'): Fought {
     const store = new CreatureStore(p.catalog, p.creatures);
     const battle = Battle.encounter(store, p.encounter.participants, { ...p.encounter.options, seed, rehearsed: true });
+    const whole = this.stand(battle);
     if (play === 'whole') { Campaign.autofight(battle); } else { this.plain(battle, p.encounter); }
     const ours = battle.view.combatants.filter(f => f.team === 'fighters'), lead = p.encounter.participants[0]?.creatureId;
     return { won: Rehearsed.won(battle), lead: (ours.find(f => f.id === lead)?.hp ?? 0) === 0,
-      fell: ours.filter(f => f.hp === 0).length };
+      fell: ours.filter(f => f.hp === 0).length, spent: 1 - this.stand(battle) / Math.max(1, whole) };
+  }
+  // The hit points the company has among it.
+  private static stand(battle: Battle): number {
+    return battle.view.combatants.reduce((n, f) => n + (f.team === 'fighters' ? f.hp : 0), 0);
   }
   // Its blows found by what the fight offers (PlainBlows: melee or ranged): asked for an "attack" no fight offers, the
   // plain play had fallen to the game's tactics on every turn, and read as the whole fight did (OR-10211).
@@ -71,6 +77,7 @@ export class ForecastCalibration {
     return { label: p.label, danger: p.reckoning.danger, text: p.reckoning.text,
       ...p.reckoning.falls ? { falls: p.reckoning.falls } : {}, stated, n, won: won.length / n,
       low: said.low, high: said.high, downed: won.length ? down / won.length : 0, lead: fell / n,
+      spent: won.reduce((n, f) => n + f.spent, 0) / Math.max(1, won.length),
       untrue: this.untrue(p.reckoning, said).filter(u => play === 'mixed' || u !== 'won more often than said') };
   }
   // Each way the words are untrue of the fights, beyond what their number leaves in doubt (each bound at 95 in 100):

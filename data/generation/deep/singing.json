@@ -80,7 +80,7 @@
   "dwellers": [
     { "depth": 0, "groups": [
       { "species": "bat", "count": 4, "label": "the bats", "role": "bats that roost in the hall of doors", "temperament": "wary" },
-      { "species": "rat", "count": 5, "label": "the rats", "role": "rats that live on what the hill lets fall", "temperament": "wary" },
+      { "species": "rat/midden", "count": 3, "label": "the rats", "role": "rats that live on what the hill lets fall", "temperament": "wary" },
       { "species": "beetle", "count": 3, "label": "the beetles", "role": "beetles as big as a fist, white from the dark", "temperament": "wary" },
       { "species": "centipede", "count": 2, "label": "the centipedes", "role": "centipedes that hunt along the smooth walls", "temperament": "wary" },
       { "species": "pseudodragon", "count": 2, "label": "the little dragons", "role": "little dragons that roost over the doors and sing back", "temperament": "territorial" }

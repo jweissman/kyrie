@@ -533,8 +533,8 @@
       "depth": 0,
       "groups": [
         {
-          "species": "rat",
-          "count": 4,
+          "species": "rat/midden",
+          "count": 3,
           "label": "the rats",
           "role": "rats gone bold in the dark",
           "temperament": "wary"

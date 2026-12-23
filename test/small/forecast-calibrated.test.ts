@@ -39,11 +39,14 @@ describe('a fight\'s forecast, held to the fights it forecasts', () => {
       Math.round(100 * r.won)}%, downed ${Math.round(100 * r.downed)}% of wins): ${r.untrue.join('; ')}`);
     expect(untrue).toEqual([]);
     expect(readings.map(r => r.danger)).toEqual(['fair', 'hard']);
+    // And the hard one is not won for nothing (OR-8129): it costs over a fifth of the hit points the company came with.
+    expect(readings[1]!.spent).toBeGreaterThan(0.2);
   });
   it('says who the ghouls could down, never only "not unhurt"', () => {
     const ghouls = positions.find(p => /haulage_stores/.test(p.label))!;
-    expect(ghouls.reckoning.text).toMatch(/you would likely beat them, but Wenna Hale could fall\./);
-    expect(ghouls.reckoning.falls).toBe('Wenna Hale');
+    // Either of the two, as the tactics have it: Wenna Hale, and Tam since a hold is weighed (OR-10500).
+    expect(ghouls.reckoning.text).toMatch(/you would likely beat them, but (?:Wenna Hale|you) could fall\./);
+    expect(ghouls.reckoning.falls).toMatch(/^(?:Wenna Hale|you)$/);
   });
   // The fight joined is reckoned on its own terms (OR-10211): a bout had been played out by the banner's reckoning as a
   // fight to the death, and its words had dropped that it is a bout, once a blow had changed it from the row's.

@@ -37,8 +37,7 @@ class Slice {
 // The slice's kinds not yet by the SRD's numbers, each with the row that owes it, or why it has no block to meet.
 const owed: Record<string, string> = {
   // The SRD's breeds placed in their stead (rat/midden, beetle/fire, zombie/mound, ghoul/barrow, wolf/grey) moved
-  // 44 of CI's world walks on 26 December, and were held back (OR-10327).
-  'rat': 'OR-10327: the dire rat (rat/midden)',
+  // 44 of CI's world walks on 26 December, and were held back (OR-10327); the rats came first, on 28 December.
   'beetle': 'OR-10327: the giant fire beetle (beetle/fire)',
   'zombie': 'OR-10327: the SRD zombie (zombie/mound)',
   'ghoul': 'OR-10327: the SRD ghoul (ghoul/barrow)',
@@ -60,8 +59,10 @@ describe('the reference slice\'s fights, by the SRD\'s stat blocks', () => {
   it('fields the SRD\'s breeds in the woods: the wolves of the hollow and the old boar', () => {
     expect(kinds).toEqual(expect.arrayContaining(['wolf/grey', 'boar/wild']));
   });
-  it('fields dire rats in the millrace', () => {
+  // The first dungeons' rats too: five plain rats of a hit point each cost a first-level company 7 to 11% (OR-8129).
+  it('fields dire rats in the millrace and the first dungeons, and no rat of a barn', () => {
     expect(kinds).toContain('rat/midden');
+    expect(kinds).not.toContain('rat');
   });
   it('meets each kind\'s SRD block in structure and resolution, or owes it by a row', () => {
     const faithful = (k: string) => !!CreatureFidelity.map[k] && CreatureFidelity.faithful(CreatureFidelity.row(k));

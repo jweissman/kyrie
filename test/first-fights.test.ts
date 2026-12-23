@@ -6,7 +6,7 @@ import { FirstFights, type Walked } from './support/first-fights';
 // steps offer, never a trivial skirmish whose only trace is experience"). The first two fights of a life on the
 // reference seed s0 and on s4, each played by the gold-follower and by the careful player (test/support/first-fights).
 // Read 21 December: each of the eight leaves a hurt, a use spent, a thing won, a band routed or the board's bounty.
-// Not yet held: blood drawn (five of the eight draw none from warriors in mail: OR-8129), a blow taken kept into the
+// Not yet held: blood drawn (five of the eight draw none from warriors in mail: OR-10326), a blow taken kept into the
 // next fight (a lone warrior on s0 healed herself with her Second Wind four times in one fight: OR-9341), and the dark
 // vessel the dead of the mound leave standing on s0, broken in one blow for 165 experience and nothing else of its own
 // (OR-9343). About forty seconds, four lives: CI's suite and the night's, never the push lane's ten seconds.

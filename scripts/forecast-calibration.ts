@@ -55,7 +55,7 @@ class Calibrate implements ProxyHandler<Campaign['encounterBattle']> {
   static row(r: Reading): string {
     const pc = this.pc.bind(this);
     return `${r.label.padEnd(58)} ${r.danger.padEnd(6)} ${pc(r.stated[0])}-${pc(r.stated[1])}  won ${pc(r.won)} `
-      + `[${pc(r.low)}-${pc(r.high)}] downed ${pc(r.downed)} lead ${pc(r.lead)}`
+      + `[${pc(r.low)}-${pc(r.high)}] downed ${pc(r.downed)} lead ${pc(r.lead)} cost ${pc(r.spent)}`
       + (r.untrue.length ? `  UNTRUE: ${r.untrue.join('; ')}` : '');
   }
   static bands(readings: Reading[]): void {
@@ -66,7 +66,7 @@ class Calibrate implements ProxyHandler<Campaign['encounterBattle']> {
       // And those whose wins downed one of the company one time in ten or more, its words naming no one who could fall.
       const unnamed = of.filter(r => !r.falls && r.downed >= ForecastCalibration.downed).length;
       console.log(`${danger.padEnd(6)} fights ${of.length}  won ${Math.round(100 * won)}%  untrue ${
-        of.filter(r => r.untrue.length).length}  downed 1 in 10+ unnamed ${unnamed}`);
+        of.filter(r => r.untrue.length).length}  a win cost ${this.pc(of.reduce((n, r) => n + r.spent, 0) / of.length)}  downed 1 in 10+ unnamed ${unnamed}`);
     }
   }
   static async main(): Promise<void> {
