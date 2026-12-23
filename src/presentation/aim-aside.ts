@@ -297,7 +297,7 @@ export class AimAside {
     if (!Itineraries.plan(campaign, bar) && !this.been(campaign, bar)) {
       const at = AimLeading.lying(campaign, lead);
       if (at.some(id => AimLeading.unknown(campaign, here, id))) {
-        return `You do not know the way to ${CompanySenses.label(campaign, bar)} yet.`;
+        return this.unknown(campaign, bar);
       }
       if (at[0] === bar && !byId.get(bar)?.space) { return due ?? this.unfound; }
     }
@@ -336,7 +336,15 @@ export class AimAside {
     if (away) { return `Your aim waits for ${CompanySenses.label(campaign, away)}, who is not here now.`; }
     const byId = EntityIndex.of(campaign.module.entities).byId;
     const line = new Set(Spatial.ancestry(byId, here).map(e => e.id));
-    return [...Processes.of(campaign, def).about].some(id => line.has(id)) ? this.idled : undefined;
+    if (![...Processes.of(campaign, def).about].some(id => line.has(id))) { return undefined; }
+    // Of two places its author names, the other still to be come to and no way to it known: that is what it wants, not
+    // something to do here (OR-10565).
+    const other = (def.toward ?? []).find(id => byId.get(id)?.space && !line.has(id) && !this.been(campaign, id));
+    return other && !KnownWays.way(campaign, here, id => KnownWays.within(byId, id, other), { barred: true })
+      ? this.unknown(campaign, other) : this.idled;
+  }
+  private static unknown(campaign: CampaignView, place: string): string {
+    return `You do not know the way to ${CompanySenses.label(campaign, place)} yet.`;
   }
   private static upper(s: string): string { return s.charAt(0).toUpperCase() + s.slice(1); }
 }
