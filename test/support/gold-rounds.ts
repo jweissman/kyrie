@@ -12,6 +12,8 @@ import { Passages } from '../../src/presentation/passages';
 import type { Campaign } from '../../src/campaign/campaign';
 import standings from '../../data/standing/standings.json';
 import { ToldContract, type ToldKind } from './told-contract';
+import { TurnContract } from './turn-contract';
+import { PlaySession } from '../../src/session/play-session';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { PlayerView } from '../../src/presentation/player-view';
 
@@ -62,6 +64,10 @@ export class GoldRounds {
     const breaches: string[] = [], frontiers: (string | undefined)[] = [];
     const contract = new ToldContract(), told: Rounds['told'] = [];
     let was: ReturnType<typeof GoldBreach.led> | undefined, risked = false;
+    // Each question its fights ask held to what is told of their turns too (OR-10871, OR-10872).
+    h.glanced.fights = TurnContract.held(c, PlaySession.auto, said => {
+      if (told.at(-1)?.said !== said) { told.push({ move: places.length - 1, kind: 'untold', said }); }
+    });
     for (let n = 0; n < moves && c.running; n++) {
       places.push(c.world.one('at', 'party') ?? ''); marks.push(LedAgain.of(c).mark);
       const from = c.history.length, snapshot = PlayerView.observe(c);

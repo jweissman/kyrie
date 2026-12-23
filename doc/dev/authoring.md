@@ -245,7 +245,8 @@ is
 5. **`## Places`, `## Ways`, `## Things`, `## Cast`**: the sets and the people. A way is `<its words>: a stair from the
    pit to the cellar, 20 minutes, open when <words>`, with a `shut:` line. A thing lists its states and its changes
    (`* Cut the bell-rope [taut to cut; when …; refused: …]`). A cast head is `NAME: Their Name, what they are (in the
-   cellar)`, with their people, calling, level, pronouns, temper and lines below.
+   cellar)`, with their people, calling, level, pronouns, temper and lines below; one who begins as someone's captive
+   says whose (`held by Morrow`).
 6. **Pages**: `SCENE THE PIT, LIT at pit when the pit is lit`. On a page: `*told lines*`, `[when …]` conditions,
    `NAME. speech`, `[teaches fact]`.
 7. **Choices**: `* Strike a match [woodcraft against the draught 25; 1 minute; a match spent either way]`, with

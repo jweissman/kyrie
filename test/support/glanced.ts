@@ -1,7 +1,7 @@
 import { WorldAssembler } from '../../src/world/world-assembler';
 import { Earned } from 'kyr-lang';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
-import { PlaySession } from '../../src/session/play-session';
+import { PlaySession, type CombatController } from '../../src/session/play-session';
 import { PlayerView } from '../../src/presentation/player-view';
 import { ActionFeedbackView } from '../../src/presentation/action-feedback';
 import { Narrator, type Leaf, type Told } from '../../src/presentation/narrator';
@@ -49,13 +49,15 @@ export class Glanced {
     return s;
   }
   static of(s: PlaySession) { return new Glanced(s); }
+  // Who fights its fights, where not the company's own tactics (each question held to a contract: GoldRounds).
+  fights?: CombatController;
   get campaign() { return this.s.campaign; }
   get glance(): View { return this.leaf.glance!; }
   // Sent with the act its choice carries where the page drew it (OR-8750), as the page sends a row's.
   async perform(command: string): Promise<View> {
     const act = this.choices().find(x => x.command === command)?.act;
     const c = this.s.campaign, before = PlayerView.observe(c);
-    const event = await Played.leg(this.s, command, undefined, act);
+    const event = await Played.leg(this.s, command, this.fights, act);
     const moved = before.location?.id !== c.world.one('at', c.playerActor ?? 'party');
     this.screen = ScreenModel.build(c);
     this.told = { event, feedback: ActionFeedbackView.read(c, event, before), said: command, moved };

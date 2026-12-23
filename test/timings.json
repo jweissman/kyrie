@@ -2704,6 +2704,15 @@
     "test/small/plain-copy.test.ts": 1100,
     "test/small/heads-file.test.ts": 300,
     "test/small/hero-page.test.ts": 1930,
-    "test/small/dealer-asks.test.ts": 5000
+    "test/small/dealer-asks.test.ts": 5000,
+    "test/small/goes-with-the-company.test.ts": 4391,
+    "test/small/held-and-along.test.ts": 2778,
+    "test/small/looks-cut-whole.test.ts": 958,
+    "test/small/pronouns-along.test.ts": 2155,
+    "test/small/searched-when-taken.test.ts": 2028,
+    "test/small/a-device-is-no-foe.test.ts": 4749,
+    "test/small/where-it-came-from.test.ts": 2517,
+    "test/small/a-rest-that-rests.test.ts": 821,
+    "test/small/each-turn-told.test.ts": 2746
   }
 }
