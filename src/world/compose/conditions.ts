@@ -1,4 +1,4 @@
-import { ModuleParser, type Predicate } from 'kyr-lang';
+import { Caches, ModuleParser, type Predicate } from 'kyr-lang';
 import type { Ledger } from './ledger';
 
 type Binding = Record<string, string>;
@@ -11,7 +11,9 @@ interface Joined { text: string; upTo: Predicate }
 // is not the next).
 export class Conditions {
   // Each condition read once, whoever asks it: a kit's are asked again of every country drawn.
-  private static readonly parsed = new Map<string, Predicate>();
+  private static weigh(text: string): number { return Caches.text(text) + Caches.parse(text.length); }
+  private static readonly parsed = Caches.make<string, Predicate>({ name: 'conditions of kits', layer: 'setting',
+    scope: 'process', weigh: Conditions.weigh });
   constructor(private readonly ledger: Ledger) {}
   joined(texts: readonly string[]): Joined[] {
     const all: Joined[] = [];
