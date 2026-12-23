@@ -258,3 +258,8 @@ Feature: Conversation held to its focus
       The owner's playtest, 24 December (asks/2026-12-24-playtest.md)
     Status: open (24 Dec)
     When: M22-beta, Game
+
+  Scenario: puts news of whatever they have heard last
+    Spec: test/talk-focus.test.ts
+    In: what is said, as attention holds it
+    Test: puts news of whatever they have heard last
