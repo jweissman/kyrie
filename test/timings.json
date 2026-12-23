@@ -2728,6 +2728,7 @@
     "test/small/exploring.test.ts": 3930,
     "test/small/told-to-you.test.ts": 1100,
     "test/small/rows-to-you.test.ts": 1900,
-    "test/small/lens-held.test.ts": 2200
+    "test/small/lens-held.test.ts": 2200,
+    "test/small/a-bed-found.test.ts": 3000
   }
 }
