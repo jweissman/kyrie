@@ -33,17 +33,36 @@ declared = { file = "doc/architecture/feature-map.json", locator = '"id": "acces
 stricter = "hs holds the feature-map capability census; Kyrie's native gate checks representation, not every capability's continued identity"
 
 # Builder queries. Each uses Kyrie's existing reader and can be discovered with hs support list.
-[support.kyrie_status]
+[support."kyrie.status"]
 description = "What the lead is working toward, with sprint and exit counts"
 command = "scripts/support status"
 permissions = ["repository:read"]
 
-[support.kyrie_health]
+[support."kyrie.health"]
 description = "The latest readings of Kyrie's gates"
 command = "scripts/support health"
 permissions = ["repository:read"]
 
-[support.kyrie_plan]
+[support."kyrie.plan"]
 description = "The declared slice and the lead's active queues, with owners and acceptance"
 command = "bun scripts/planning-views.ts"
 permissions = ["repository:read"]
+
+# Read the kept gate value, failing if unavailable. The nightly owns the measurement.
+[measure."kyrie.responsive_play"]
+command = """jq -er '[.gates[] | select(.id == "exit-3")] | select(length == 1) | .[0].readiness | numbers' doc/architecture/health.json"""
+unit = "%"
+inputs = ["doc/architecture/health.json"]
+
+[report.kyrie-task-cost]
+description = "Local Kyrie task receipts by task and outcome, with average elapsed milliseconds"
+sql = "select capability, status, count(*) as runs, round(avg(duration_ms)) as avg_ms from receipt where capability like 'repo:kyrie.%' group by capability, status order by capability, status"
+
+[plan]
+command = """jq '{slice:(.slice | {name,members,gate:{pri:["P0","P1"],kinds:["defect"]}}), queues:(.active | [ {name:"blockers",limit:.limits.blockers,entries:.blockers}, {name:"platform",limit:.limits.platform,entries:.platform} ])}' doc/architecture/mission-22/planning.json"""
+inputs = ["doc/architecture/mission-22/planning.json"]
+
+# Classification for history reports. Kyrie's native layers check owns the import policy.
+[boundary.components]
+files = []
+modules = { language = "packages/kyr-lang/src/**", session = "src/session/**", presentation = "src/presentation/**" }
