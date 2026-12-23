@@ -35,8 +35,12 @@ export class SpeechOwed {
       // nor holding a later line of theirs behind their own: cut in turns only where nothing of theirs is owed and
       // nothing of theirs follows (the dealer's own question after her greeting had been owed while its answers were
       // offered); else said whole, as they were.
-      if (lines.includes(l) === false && (rest.length || told.slice(i + 1).some(x => x.kind === 'speech'
-        && x.by === who.name))) { out.push(l); continue; }
+      // Nor is a question they put ever owed, or what they said before it, whose rest nothing would offer while the
+      // question stands (OR-10820).
+      const after = told.slice(i + 1).filter(x => x.kind === 'speech' && x.by === who.name);
+      if (l.asks || after.some(x => x.asks) || (!lines.includes(l) && (rest.length || after.length))) {
+        out.push(l); continue;
+      }
       if (rest.length) { rest.push(l.text); continue; }
       const cut = SpeechTurns.cut(l.text);
       out.push(cut.rest ? { ...l, text: cut.said } : l);

@@ -10,7 +10,8 @@ import { EntityIndex, type Module } from 'kyr-lang';
 type Line = { text: string; kind: 'event' | 'change'; update?: true; source?: string; utterance?: string };
 
 // A put question is a whole utterance, including the attribution that follows it.
-type QuestionLine = Omit<Line, 'kind'> & { kind: 'speech'; by: string };
+// asks: a question they put, which the company's answers are offered under: said whole, never owed (SpeechOwed).
+type QuestionLine = Omit<Line, 'kind'> & { kind: 'speech'; by: string; asks?: true };
 
 // What the world's rules say where the company hears them, against the record of what has been told: a rule's words
 // told are kept (CampaignEvent.voiced, kind rule), and the same words of the same rule are not told again within a few
@@ -65,7 +66,7 @@ export class RuleWords {
   }
   private static readonly paid = new WeakMap<object, Set<string>>();
   // The world's words a command is told in: not those held back as heard lately.
-  static said(event: CampaignEvent): NonNullable<CampaignEvent['perceptions']> {
+  static said(event: Pick<CampaignEvent, 'perceptions' | 'unsaid'>): NonNullable<CampaignEvent['perceptions']> {
     const unsaid = new Set(event.unsaid ?? []);
     return (event.perceptions ?? []).filter(p => p.kind === 'event' && !unsaid.has(p.id));
   }
@@ -100,7 +101,10 @@ export class RuleWords {
       if (p.text === told.besides) { continue; }
       const id = p.id.split('@')[0]!, speaker = asked.get(p.id);
       const source = { source: `rule:${id}`, ...noting.has(id) ? { update: true as const } : {} };
-      if (speaker) { questions.push({ ...source, kind: 'speech', text: p.text, by: this.nameOf(module, speaker) }); continue; }
+      if (speaker) { 
+        questions.push({ ...source, kind: 'speech', text: p.text, by: this.nameOf(module, speaker), asks: true });
+        continue;
+      }
       const kind = paid.has(p.id) ? 'change' : 'event';
       if (!p.lines) { events.push({ ...source, text: p.text, kind }); continue; }
       for (const [index, { text, by }] of p.lines.entries()) {

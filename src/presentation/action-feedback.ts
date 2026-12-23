@@ -18,7 +18,7 @@ import { FictionalTime } from '../time';
 import { type Operator, type Predicate, ObservationText, Delta } from 'kyr-lang';
 import { Itineraries } from './itinerary';
 import { Telling } from '../narrative/telling'; import { Days } from '../narrative/days'; import { Answers } from '../narrative/answers';
-import { RuleWords } from '../narrative/rule-words';
+import { RuleWords } from '../narrative/rule-words'; import { Spoken, type Greeted } from './spoken';
 type Observed = NonNullable<CampaignView['module']['observations']>[number];
 
 // A line of what happened, made from its event: what it is (a roll, a level, something seen through:
@@ -69,6 +69,8 @@ export interface ActionFeedback {
   lapsed?: string[];
   // What the legs of a journey before its last brought, one line each, told before where it came (see Travel.way).
   way?: NonNullable<CampaignEvent['way']>;
+  // Of a word said as its talk opened, what the opening told (Spoken.greeted).
+  greeted?: Greeted;
   // Aims taken up or come to by it: reading the makers' marks made the brothers' errand "You have copied the old
   // writing at Riwustagn. Ruven at Faennsīe should see it.", and only the notes said so (play 7).
   aims?: string[];
@@ -476,7 +478,7 @@ export class ActionFeedbackView {
       ...aims.length ? { aims } : {}, ...offered.length ? { offered, offeredIds } : {},
       ...amended.length ? { amended } : {}, ...taken.length ? { taken } : {}, ...this.borne(campaign, before, after),
       // Not the world's words held back as told lately (see RuleWords).
-      events: RuleWords.said(event), ...this.paid(campaign, event),
+      events: RuleWords.said(event), ...this.paid(campaign, event), ...Spoken.greeted(campaign, event),
       observations: changed.map(o => FictionalTime.prose(o.text)),
       ...FeedbackSights.viewed(campaign, changed, this.observation.bind(this)),
       available: before.location?.id === after.location?.id ?

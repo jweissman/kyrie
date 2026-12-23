@@ -306,8 +306,9 @@ export class PlaySession {
     const then = typeof id !== 'string' && !this.replaying ? this.attending.then(command) : undefined;
     const done = await this.performing(command, controller, id);
     if (!then || this.attending.focus.kind !== 'talk' || !this.says(then)) { return done; }
-    this.attending.greet((done.result.voiced ?? []).filter(v => v.kind === 'address').map(v => v.text));
-    return this.performing(then, controller);
+    // Told with what the talk's opening told (CampaignEvent.greeted): a copy, not the campaign's record.
+    const { voiced, perceptions, unsaid } = done.result, after = await this.performing(then, controller);
+    return { ...after, result: { ...after.result, greeted: { voiced, perceptions, unsaid } } };
   }
   // A word said to them, offered now: a question (Topic), something spoken (Speaker) or asking them to join the company
   // (recruit: the row titled "to join the company" had only opened the talk, OR-8017), never a trade or any other act
