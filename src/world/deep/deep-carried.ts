@@ -13,7 +13,8 @@ import { LootTables } from '../../canon/loot-tables';
 // (data/generation/templates/treasure.json): the things themselves, each Orsino's loot of the level's tier, how many
 // they came to, and how much coin. A thing that is a stone is a stone of its own (Stones). It waits with them beyond
 // the workings, and is set down where they fall, in whichever room they had moved into: there to be taken only once
-// they are beaten. Drawn by the band's own key, so that what else the site holds is as it was.
+// they are beaten; and where they yield, or, but for the purse, are warned off or put to flight (inhabitants.kyr,
+// sheds). Drawn by the band's own key, so that what else the site holds is as it was.
 export interface Carried { things: { key: string }[]; count: number; tier: string; coin: number }
 export class DeepCarried {
   static readonly q = JSON.stringify;
@@ -46,7 +47,9 @@ export class DeepCarried {
       lines.push(...DeepRooms.coins(beyond, roll.coin, { id: `${id}_coins`, key, pairs: this.pairs }));
       things.push(`${id}_coins`);
     }
-    return things.length ? [...lines, ...this.dropped(at, things)] : lines;
+    // A hoard's coin is no purse: it lies under what lies on it, which leaves it behind.
+    const purse = roll.coin > 0 && at.kind !== 'hoard' ? this.section('purse', { id, x: `${id}_coins` }) : [];
+    return things.length ? [...lines, ...purse, ...this.dropped(at, things)] : lines;
   }
   // Stones alone, each Orsino's gemstone of its own, drawn one by one until together they come to so much (each by what
   // it comes to: its worth, or a part of it, as a dealer pays half): waiting beyond, and set down where the band falls
@@ -74,10 +77,13 @@ export class DeepCarried {
       + `described ${q(g.text)}.`, { generator: 'deep-carried', construct: 'Kind' }),
     ModuleSource.item(this.provenance, { id: item, name: g.name, kind: g.kind, place: beyond })];
   }
-  // Set down where they fall, in whichever room they had moved into (data/generation/deep/carried.kyrt).
-  private static dropped(at: { id: string; beyond: string; said?: string }, things: string[]): string[] {
-    const { id, beyond } = at, moved = things.map(x => `Retract at(${x}, ${beyond}). Assert at(${x}, ?r).`).join(' ');
-    return KyrTemplates.declared(this.template.sections.flatMap(t => t.lines),
-      { id, beyond, said: at.said ?? this.said, moved }, 'deep carried');
+  // Theirs until they fall or give way, in whichever room they had moved into (data/generation/deep/carried.kyrt).
+  private static dropped(at: { id: string; said?: string }, things: string[]): string[] {
+    const { id } = at;
+    return [...things.flatMap(x => this.section('carried', { id, x })),
+      ...this.section('dropped', { id, said: at.said ?? this.said })];
+  }
+  private static section(group: string, values: Record<string, string>): string[] {
+    return KyrTemplates.group(this.template, group, values, 'deep carried');
   }
 }

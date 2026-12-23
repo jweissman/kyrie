@@ -458,8 +458,8 @@ export class Campaign implements WatchHost {
   // What it gave, as an event may tell it.
   private resolutions(events: CombatEvent[], own: boolean): CombatEvent[] {
     const from = events.length; if (!this.definition) { return []; }
-    Progression.resolutions(this.world, this.definition, this.observations, { elapsed: this.current.elapsed,
-      store: this.creatures, party: this.current.partyIds, events, own });
+    this.commit(Progression.resolutions(this.world, this.definition, this.observations, { elapsed: this.current.elapsed,
+      store: this.creatures, party: this.current.partyIds, events, own }));
     this.refresh(); return events.slice(from).filter(e => e.visibility !== 'private');
   }
   // Each actor's facts are projected again only when its part of the creatures, actors and world has changed.

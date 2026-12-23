@@ -2,6 +2,7 @@ import type { CreatureStore } from '../creature-store';
 import type { CombatEvent } from '../model';
 import { FieldUse } from './field-use';
 import { Overcome } from './overcome';
+import { Spoils } from './spoils';
 import { World, ModuleWriter, type Change, Milestones, ObservationText, type Predicate } from 'kyr-lang';
 import type { CampaignDefinition, InstalledModule } from './definition';
 import type { ModuleStatus } from './campaign-types';
@@ -38,8 +39,9 @@ export class Progression {
   // Experience for each module whose goal now holds for the first time; `seen` records when each was resolved.
   // A module resolved by the company's own action, or while the company is at one of its places, is worth its
   // experience; one resolved by others elsewhere (a shepherd burning out a nest while the company sleeps) is not.
+  // The world with the arms of those who yielded lying where they did.
   static resolutions(world: World, definition: CampaignDefinition, seen: Record<string, number>,
-    award: { elapsed: number; store: CreatureStore; party: string[]; events: CombatEvent[]; own: boolean }) {
+    award: { elapsed: number; store: CreatureStore; party: string[]; events: CombatEvent[]; own: boolean }): World {
     const player = definition.actors.find(a => a.player)?.id;
     for (const m of definition.installations ?? []) {
       const key = `${m.id}.resolved`;
@@ -55,9 +57,10 @@ export class Progression {
         }
       }
     }
-    Overcome.award(world, definition, seen, award);
+    const disarmed = Overcome.award(world, definition, seen, award);
     // And the milestones achieved since (What Tessary Owes: a company grows by what it resolves, not only by fights).
     Progression.milestones(world, seen, award, { definition, player });
+    return disarmed.reduce((w, d) => Spoils.left(w, award.store, d), world);
   }
   // Experience for each milestone achieved since last asked, given to the company that did it, once: by its own act;
   // or one whose condition is the company's own doing wherever it stands, its company named in it (travelsWith(?helper,

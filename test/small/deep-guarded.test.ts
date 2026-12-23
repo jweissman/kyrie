@@ -9,10 +9,10 @@ import { DeepPurposes } from '../../src/world/deep/deep-purposes';
 // world; OR-8900: the hundred starts' census found 17 of 100 first levels holding less than a cache). On each of a
 // deep's first two levels whose rolled stones come to less than a cache, the strongest band drawn there keeps the
 // stones that make it one at a dealer's and not much over, each Orsino's gemstone rolled on Deem's template
-// (DeepGuarded): a place within the level,
-// the stones there, and the rule that sets them down where the band falls. A level that holds a cache already is as it
-// was. Never placed: drawn by keys of its own, the same for the same key. Proved on the deep's plans and the lines they
-// write, every deep of the repertoire, in the woods and under a fen; no world written.
+// (DeepGuarded): a place within the level, and the stones there, carried by the band, which the shared rule sets down
+// where it falls or gives way (inhabitants.kyr, sheds). A level that holds a cache already is as it was. Never placed:
+// drawn by keys of its own, the same for the same key. Proved on the deep's plans and the lines they write, every deep
+// of the repertoire, in the woods and under a fen; no world written.
 const keys = Array.from({ length: 12 }, (_, n) => `guarded:${n}`);
 describe('the first dungeon\'s bosses and their caches', () => {
   it('gives the strongest band of a first or second level short of a cache the stones that make one', () => {
@@ -45,7 +45,8 @@ describe('the first dungeon\'s bosses and their caches', () => {
               ?? 0)), worth = each.reduce((t, w) => t + DeepGuarded.pays(w), own);
             expect([art, key, level.index, worth >= DeepGuarded.cache, worth <= DeepGuarded.cache + DeepGuarded.over])
               .toEqual([art, key, level.index, true, true]);
-            expect(lines).toContain(`Rule ${id}_drops heard near ${id} when dead(${id})`);
+            expect(kinds.every((_, n) => lines.includes(`Assert deepCarried(${id}, ${id}_stone${n}).`))).toBe(true);
+            expect(lines).toContain(`Assert deepSaid(${id}, ${id}_left).`);
           }
           // Below the first two levels, none: their wardens lie on hoards of their own (DeepBelow).
           for (const level of layout.levels.slice(2)) { expect(lines).not.toContain(`within ${level.id}.`); }

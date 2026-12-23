@@ -119,6 +119,26 @@ Module inhabitants "How creatures that live somewhere answer those who come into
     and together(?g, ?c) and able(?g) and plea(?g, ?p) and not yielded(?g, ?c) says "{?p}" {
     Assert yielded(?g, ?c). Assert tolerates(?g, ?c). Retract assails(?g, ?c). Retract warned(?g, ?c).
   }
+  // What a band of the deep has with it, out of sight while it stands (DeepCarried), and which of that is its purse.
+  // Where it was, it leaves it lying, to be taken as any pile is (DR-045; OR-10695: only the dead had left anything, so
+  // that a band faced down took all it had away with it). Dead or yielding, it leaves all of it, and yielding its arms
+  // too (Overcome); warned off or put to flight, the things, and it keeps its purse. One talked round keeps its own,
+  // and lets the company at what only lies in its room (keptBy).
+  // deepSaid: what is told as it falls.
+  Relation deepCarried(group, entity). Relation deepPurse(group, entity). Relation deepSaid(group, fact).
+  Relation shedAt(group, place) exclusive.
+  Query sheds(g: group, x: entity) means deepCarried(g, x) and (dead(g) or yielded(g, ?c) and company(?c)
+    or not deepPurse(g, x) and (warnedOff(g, ?c) and company(?c) or routed(g))).
+  Query deepLaden(g: group) means deepCarried(g, ?x).
+  // Whether any does, asked first and of no one: a band walks about, and gives way seldom.
+  Query letsFall(g: group) means sheds(g, ?x) and not dead(g).
+  Query anyLetsFall() means letsFall(?g).
+  Rule band_falls heard near ?g when dead(?g) and deepLaden(?g) and at(?g, ?r) and deepSaid(?g, ?s) says "{?s}" {
+    Assert shedAt(?g, ?r). }
+  // Broken in a fight, it is gone from where it stood, which is kept as it goes (Aftermath).
+  Rule band_lets_fall heard at ?r when anyLetsFall() and letsFall(?g) and (at(?g, ?r) or shedAt(?g, ?r))
+    says "What {?g} let fall lies here." { Assert shedAt(?g, ?r). }
+  Rule band_shed when shedAt(?g, ?r) and sheds(?g, ?x) { Assert at(?x, ?r). Retract deepCarried(?g, ?x). }
   Rule temper_falls_back when routed(?g) and refuge(?g, ?r) and not at(?g, ?r) { Assert at(?g, ?r). }
   // Warned off, one that has somewhere to go gives ground and goes there (PT-32: a warn-off that came off changed
   // nothing, the robbers staying where they stood with the same choices as before).
@@ -345,7 +365,11 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   }
   // Warned off where it has nowhere of its own to fall back to (a deep site's band, DeepParley), it does not stay to be
   // warned again: once the company has gone, it quits the place, and whoever comes by finds where it was empty.
-  Relation quit(group).
+  // Every band of the deep that can be spoken with (quitsWarned), not the few with something to tell alone.
+  Relation quit(group). Relation quitsWarned(group).
+  Rule band_quits when warnedOff(?g, ?c) and company(?c) and quitsWarned(?g) and at(?g, ?p) and not together(?g, ?c) {
+    Retract at(?g, ?p). Assert quit(?g).
+  }
   // A band overcome without a killing, for good: talked round, faced down, bought or yielding, it lets the company be (a
   // lie holds a night, and is no peace); or it has quit the place; or it was put to flight with no refuge to come back
   // from. The company has the experience of whoever of it still stands, once, as if they had been beaten (Overcome;
