@@ -112,24 +112,35 @@ export class SceneModel {
   // "Take a coil of rope" under the rope is "Take". What is told someone, or asked of them, still says whom: "Tell
   // the dead can rest" and "Tell to leave and never come back" (play 8) were no one's words.
   static bare(c: Choice, name: string): Choice {
-    const short = name.replace(/^(a|an|the|some) /i, '');
-    const whom = new RegExp(`^(${this.telling.join('|')}) ${this.escape(name)}\\b|^\\w+ ${this.escape(name)},? (to|that) `);
-    const asked = whom.test(c.label) ? c.label
-      : c.label.replace(new RegExp(`^(\\w+) ${this.escape(name)}\\b(?!['’]s),? ?`), '$1 ');
-    // "Make much of Fly" is "Make much of"; "Gather a wad of sphagnum moss" keeps what it gathers.
-    const tail = new RegExp(`\\s(${this.escape(name)}|${this.escape(short)})$`, 'i');
-    const cut = asked.replace(tail, '').trim();
+    const cut = this.unnamed(c.label, name).trim();
     const dangling = /\b(of|a|an|the|some|with|to|for|from|on|in|at|over|under|into|about|past|wad|handful|bundle)$/i;
-    const label = dangling.test(cut)
-      && !/^Make much of$/.test(cut) ? asked : cut;
+    // "Make much of Fly" is "Make much of"; "Gather a wad of sphagnum moss" keeps what it gathers.
+    const label = dangling.test(cut) && !/^Make much of$/.test(cut) ? this.unasked(c.label, name) : cut;
     // What it was called before, kept as what it is called standing alone (MT-18: the engine's rows and serve's had
     // said "Ask about home" with no one asked, where the world says "Ask Carlin about home").
     return { ...c, label: label || c.label, ...label && label !== c.label && !c.alone ? { alone: c.label } : {},
       ...c.children ? { children: c.children.map(k => this.bare(k, name)) } : {} };
   }
+  // The name after the first word left out ("Ask Wat about Father"), but where the word tells or asks something of
+  // them. The name is compared as text: a pattern made of each name had been compiled again for every row of a page
+  // (three a row; 4 to 5 ms of a new life's first ways, OR-5350).
+  private static unasked(label: string, name: string): string {
+    const first = /^\w+ /.exec(label)?.[0], after = first && label.startsWith(name, first.length)
+      ? label.slice(first.length + name.length) : undefined;
+    if (!first || after === undefined) { return label; }
+    const whole = /\w$/.test(name) !== /^\w/.test(after);
+    if (whole && this.telling.includes(first.slice(0, -1)) || /^,? (to|that) /.test(after)) { return label; }
+    return whole && !/^['’]s/.test(after) ? `${first}${after.replace(/^,? ?/, '')}` : label;
+  }
+  // And the name the label ends with, whole or without its article, in either case.
+  private static unnamed(label: string, name: string): string {
+    const asked = this.unasked(label, name), low = asked.toLowerCase();
+    const said = [name, name.replace(/^(a|an|the|some) /i, '')].find(n => low.endsWith(n.toLowerCase())
+      && /\s/.test(asked[asked.length - n.length - 1] ?? ''));
+    return said === undefined ? asked : asked.slice(0, asked.length - said.length - 1);
+  }
   static readonly telling = ['Tell', 'Warn', 'Remind', 'Assure', 'Promise', 'Convince', 'Persuade', 'Urge', 'Beg',
     'Order', 'Bid', 'Let', 'Help'];
-  private static escape(text: string): string { return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
   // Ways that take more than a few minutes, or set out across wild country, are the ways out; the rest, and any way
   // about the settlement or site the company is in however long (the gauge shaft, the Hall lane), are about here.
   private static far(c: Choice): boolean { return !c.local && ((c.minutes ?? 0) > 10 || !!c.offTrail); }

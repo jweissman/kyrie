@@ -8,6 +8,7 @@ import { Narrator } from '../../src/presentation/narrator';
 import { ScreenModel } from '../../src/ui/screen-model';
 import type { DangerAhead } from './danger-ahead';
 import { PresentationResources } from '../../src/ports/presentation-resources';
+import { HexBoundary } from '../../src/hex-boundary';
 import { WorldKeying } from './world-keying';
 
 // What the world held back that the company has come within reach of, taken up between frames (OR-6680), while the
@@ -75,10 +76,15 @@ export class EngineTakeUp {
     const c = session.campaign;
     yield AttentionReads.ready(c);
     yield EngineTakeUp.cast(session);
+    yield HexBoundary.ready(c.module);
+    yield EngineTakeUp.sorted();
     const screen = ScreenModel.build(c);
     yield;
     Narrator.leaf(c, screen);
   }
+  // Two names compared as their language sorts them: the first such comparing in a worker builds the tables it is made
+  // by, 8 ms of a life's first way (31 on a busy machine), where the ways on are sorted by name (OR-5350).
+  static sorted(): number { return 'a'.localeCompare('b'); }
   // All of it at once, for what is measured with no page (scripts/quality/walk-timings.ts).
   static read(session: PlaySession): void {
     try { Array.from(EngineTakeUp.reading(session)); } catch { /* the next frame says it */ }
