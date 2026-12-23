@@ -5,7 +5,8 @@
 # funnel's summary and the README's nightly badge:
 #   1. the whole suite, sixteen shards (the push lane and the slow files besides);
 #   2. the gates: the experience gate (scripts/quality: its ratchets and the performance measures), the world gate
-#      (scripts/quantity), the Kyr lint over every campaign and three drawn worlds;
+#      (scripts/quantity), the Atlas's honesty census (scripts/atlas-honesty.ts), the Kyr lint over every campaign and
+#      three drawn worlds;
 #   3. simulated play: the autoplay laboratory's players of every temper over generated worlds, invariants at every
 #      step (scripts/autoplay.ts), and the experiential matrix's three players over the calling × ancestry grid
 #      (scripts/matrix-walk.ts); evidence until a night has seen them green, then gates;
@@ -416,6 +417,34 @@ jobs:
         if: ${{ !cancelled() }}
         continue-on-error: true
         with: { name: "earnings-readings-${{ github.run_attempt }}", path: kyrie/quantity-earnings.json, if-no-files-found: ignore }
+  # The Atlas's honesty census (OR-10748): every mark of the rows led with, over the golden walk and the cold plays'
+  # routes, pressed in a copy of the world and held to what it promises (ratchets.json: atlas-honesty.all). Each part
+  # is held by itself; test/small/atlas-honesty holds the parts to every route.
+  honesty:
+    if: ${{ (!inputs.only && github.ref == 'refs/heads/main') || contains(format(' {0} ', inputs.only), ' honesty ') }}
+    name: "2 · the Atlas's honesty, ${{ matrix.routes }}"
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix: { routes: ["golden,cold-4,cold-7", "cold-2,cold-6", "cold-3,cold-5,cold-8"] }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: kyrie
+          sparse-checkout: |
+            /*
+            !/assets/
+          sparse-checkout-cone-mode: false
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: 1.4.3 }
+      - run: bun install --frozen-lockfile
+      - uses: actions/cache@v4
+        with:
+          path: kyrie/node_modules/.cache/kyrie-parse
+          key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}
+          restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
+      - run: bun scripts/atlas-honesty.ts ${{ matrix.routes }} --led
   # The Kyr lint: every campaign held to errors and recommended content to warnings too; the drawn worlds a1, iscoed
   # and kite held to errors, their warnings told in the log. Then the reference interpreter beside the runtime.
   kyr-lint:
@@ -617,7 +646,7 @@ jobs:
     outputs:
       verdict: ${{ steps.stages.outputs.verdict }}
     if: always()
-    needs: [suite, quality, quantity, paintings, earnings, starts, kyr-lint, play, long, browser, webkit, tour]
+    needs: [suite, quality, quantity, paintings, earnings, honesty, starts, kyr-lint, play, long, browser, webkit, tour]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     defaults: { run: { working-directory: . } }
@@ -626,7 +655,7 @@ jobs:
         id: stages
         env: { NEEDS: "${{ toJSON(needs) }}", ONLY: "${{ inputs.only }}" }
         run: |
-          echo "$NEEDS" | jq -r '"| Stage | Job | Result |", "|---|---|---|", (to_entries[] | "| \(if .key == "suite" then "1" elif (.key | IN("quality","quantity","paintings","earnings","starts","kyr-lint")) then "2" elif .key == "play" then "3 (evidence)" elif .key == "tour" then "4 (evidence)" else "4" end) | \(.key) | \(.value.result) |")' >> "$GITHUB_STEP_SUMMARY"
+          echo "$NEEDS" | jq -r '"| Stage | Job | Result |", "|---|---|---|", (to_entries[] | "| \(if .key == "suite" then "1" elif (.key | IN("quality","quantity","paintings","earnings","honesty","starts","kyr-lint")) then "2" elif .key == "play" then "3 (evidence)" elif .key == "tour" then "4 (evidence)" else "4" end) | \(.key) | \(.value.result) |")' >> "$GITHUB_STEP_SUMMARY"
           bad=$(echo "$NEEDS" | jq -r 'to_entries[] | select((.key | IN("play","tour")) | not) | select(.value.result != "success") | select(env.ONLY == "" or .value.result != "skipped") | .key')
           # Publish exactly the stage names used by this gate before failing the job.
           verdict=${bad:-green}

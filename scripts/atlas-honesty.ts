@@ -12,7 +12,9 @@
 // where its mark says it is kept (now, inside, toward) and whether any act it stands for keeps it: one table by
 // surface, aspect and reach, what is drawn by the Atlas's courtesy alone counted apart from what the company knows
 // (OR-10744). An act is pressed once at a place for an aspect, however many surfaces mark it.
-//   bun scripts/atlas-honesty.ts [routes=golden,cold-2,...] [--turns 40] [--json out.json] [--update]
+//   bun scripts/atlas-honesty.ts [routes=golden,cold-2,...] [--turns 40] [--led] [--json out.json] [--update]
+// --led reads the rows led with alone, which is what the ratchet counts: the nightly's lane, in three parts of the
+// routes (OR-10748). Every surface pressed takes much longer.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
@@ -55,7 +57,7 @@ export class AtlasHonesty {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'iscoed', '--as', PromiseCorpusReplay.as[route]!]));
     return { runner: new Runner(journey.session), session: journey.session, lines };
   }
-  static async walk(route: string, turns = Infinity): Promise<RouteReading> {
+  static async walk(route: string, turns = Infinity, led = false): Promise<RouteReading> {
     const { runner, session, lines } = await this.start(route);
     const reading: RouteReading = { route, turns: 0, marks: 0, kept: 0, chance: 0, breaches: [], quiet: [],
       surfaces: {}, unkept: [] }, judged = new Map<string, Judged>();
@@ -66,7 +68,7 @@ export class AtlasHonesty {
       const glance = said.moment === 'fight' ? undefined : Narrator.leaf(c, ScreenModel.build(c)).glance;
       if (glance) {
         await this.read(reading, glance, c);
-        await this.surfaces(reading, session, judged);
+        if (!led) { await this.surfaces(reading, session, judged); }
       }
       const after = await AsMeant.ask(runner, line);
       if ('error' in after) { continue; }
@@ -147,7 +149,7 @@ export class AtlasHonesty {
     const readings: RouteReading[] = [], turns = argv.includes('--turns')
       ? Number(argv[argv.indexOf('--turns') + 1]) : Infinity;
     for (const route of routes) {
-      const r = await this.walk(route, turns);
+      const r = await this.walk(route, turns, argv.includes('--led'));
       readings.push(r);
       console.log(`${route}: ${r.turns} turns, ${r.marks} marks, ${r.breaches.length} breaches, ${r.chance} on a roll, `
         + `${r.quiet.length} uncoloured promises unkept (not counted)`);
@@ -163,10 +165,14 @@ export class AtlasHonesty {
       && turns === Infinity);
   }
   static kept(): number | undefined { return Ratchets.group(this.ratchet).all; }
-  // The count over every route held to only fall; a run of some routes holds nothing.
+  // The count over every route held to only fall. A run of some routes keeps nothing, and fails where it alone has more
+  // than every route is allowed.
   static hold(routes: string, breaches: number, update: boolean, whole: boolean): number {
-    if (!whole) { console.log(`atlas honesty: ${breaches} breaches over ${routes} (some routes only: no ratchet)`); return 0; }
     const was = this.kept();
+    if (!whole) {
+      console.log(`atlas honesty: ${breaches} breaches over ${routes} (some routes only; ${was} kept over all)`);
+      return was !== undefined && breaches > was ? 1 : 0;
+    }
     if (was !== undefined && breaches > was) {
       console.log(`atlas honesty: ${breaches} breaches, more than the ${was} kept (OR-8299: it may only fall)`);
       return 1;
