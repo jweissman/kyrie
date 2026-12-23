@@ -4,9 +4,10 @@
 // goal is register zero). Read only from what the repository keeps: the register and its archive (RegisterState's one
 // reading), the sprint board, the maturity track's rows, and the SRD reports the generators write (srd-fidelity.md,
 // srd-manifest.md).
-// Regenerate those first for a current SRD reading: bun scripts/srd-fidelity.ts; bun scripts/srd-manifest.ts.
+// Make those again for a current SRD reading: bun scripts/reports.ts srdFidelity srdManifest.
 //   bun scripts/m22-status.ts [--families N]
 import { readFileSync } from 'node:fs';
+import { Reports } from './reports';
 import { RegisterState, type Row } from './register-state';
 import { RegisterTickets } from './register-tickets';
 
@@ -79,10 +80,10 @@ export class MissionStatus {
   static readonly kinds = new RegExp('Creatures with one \\((\\d+)\\):\\s*(\\d+) in structure.*?(\\d+) in '
     + 'resolution.*?(\\d+) proved in\\s+play identity');
   static srd(): string[] {
-    const f = readFileSync(this.fidelity, 'utf8').replace(/\n(?!\n)/g, ' ');
+    const f = Reports.read(process.cwd(), this.fidelity, 'srdFidelity').replace(/\n(?!\n)/g, ' ');
     const spells = this.spells.exec(f), kinds = this.kinds.exec(f);
     const placed = /(\d+) of (\d+) placed encounters in a1 SRD-faithful/.exec(f);
-    const m = readFileSync(this.manifest, 'utf8').split('\n').filter(l => /^\| [a-z]+ \| \d+/.test(l))
+    const m = Reports.read(process.cwd(), this.manifest, 'srdManifest').split('\n').filter(l => /^\| [a-z]+ \| \d+/.test(l))
       .map(l => l.split('|').slice(1, 6).map(x => x.trim()));
     const total = this.column.bind(this, m), pct = this.pct.bind(this);
     return ['## SRD migration',

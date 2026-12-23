@@ -40,17 +40,21 @@ following:
   and the images lane.
 - It sets the merge drivers for this worktree ([merge-drivers.sh](../../scripts/landing/merge-drivers.sh)): the
   ratchets, the kept times and `features.json` merged by key, the registers by row. A plain `git rebase` uses them.
-- It runs `bun install --frozen-lockfile`, then `bash scripts/bootstrap-artifacts.sh`, then seeds tsc's and the Kyr
-  parse store's caches from `/var/tmp/kyrie/cache-seed` ([cache-seed.sh](../../scripts/machine/cache-seed.sh)).
+- It runs `bun install --frozen-lockfile`, which makes the generated files the code loads, then seeds tsc's and the
+  Kyr parse store's caches from `/var/tmp/kyrie/cache-seed` ([cache-seed.sh](../../scripts/machine/cache-seed.sh)).
+  The parse store is shared by hard links, so a new tree costs little of the disk.
 
 Use a dated name, and check that it is free first; the script refuses a path that exists. Remove the worktree once
-its branch has landed. `scripts/support` names every tool in one word: `scripts/support help` lists them.
+its branch has landed. [sweep.py](../../scripts/machine/sweep.py) says which idle worktrees can go with nothing lost,
+and `--apply` gives them back; their branches stay. `scripts/support` names every tool in one word: `scripts/support help` lists them.
 
 ### Generated files
 
-`bash scripts/bootstrap-artifacts.sh` writes the install outputs listed in
-[scripts/generated-outputs.json](../../scripts/generated-outputs.json): the feature map's Markdown, the web bundles,
-the handbooks and the doc inventory. Generated files are never committed; `test/small/doc-links` fails if one is
+[scripts/generated-outputs.json](../../scripts/generated-outputs.json) lists them, in two kinds. What the code reads as
+it loads (the generated tables, the encyclopedia's names, the page's copy of `data/`) is made at install, and again by
+`bash scripts/bootstrap-artifacts.sh` or `bun scripts/build-bundles.ts` after an edit to `data/`: a few seconds. The
+reports (the feature map's Markdown, the handbooks, the lookbook, the SRD and Orsino readings, the doc inventory) are
+made when you ask: `bun scripts/reports.ts`, or `bun scripts/reports.ts handbook` for one. Generated files are never committed; `test/small/doc-links` fails if one is
 tracked. `bun install` skips the bootstrap when nothing changed (OR-7780), so run it yourself after a rebase.
 worktree.sh, land.sh and stack.sh already run it.
 

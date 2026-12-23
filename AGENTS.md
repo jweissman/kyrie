@@ -83,9 +83,8 @@ One line each; the rest are in [doc/DECISIONS.md](doc/DECISIONS.md), by area, ea
 - **Three streams** (DR-004): Game (the lead), World (content), Instruments (Kyr, Deem, testing, foundations; it lands
   only what advances its own direction).
 - **The feature map** (doc/architecture/feature-map.json): aspects, sections and capabilities, each with its pins and
-  layers. `bash scripts/bootstrap-artifacts.sh` regenerates the install outputs (feature-map.md included; generated
-  files are not committed; `bun scripts/feature-map.ts --write` for a focused run). Its negative space shows what is
-  unrepresented, unbuilt, unproven or failing. A request is a wanted scenario; common blockers go in
+  layers. `bun scripts/reports.ts featureMap` writes it to feature-map.md (generated files are not committed). Its
+  negative space shows what is unrepresented, unbuilt, unproven or failing. A request is a wanted scenario; common blockers go in
   register-kinds.json's blockedBy. ("Atlas" means only the design Atlas.)
 
 ## Testing
@@ -144,6 +143,8 @@ One line each; the rest are in [doc/DECISIONS.md](doc/DECISIONS.md), by area, ea
 - **Machine load** (the owner, 26 December; DR-343): one builder at a time, working single file; read-only work may
   run beside it. Every heavy run goes through `scripts/machine/heavy.sh` (three 5 GB slots). No edits in a tree while
   its suite runs; no poll loops; never `pkill -f` a pattern in the command itself. Remove a worktree once it lands.
+  The disk is held under 50 GB (DR-371): `scripts/machine/sweep.py --apply` gives back idle worktrees, their
+  branches kept.
 - **Autonomy** (the owner, 28 December: "in general don't defer to me; use your best judgment"; DR-359): decide design
   calls yourself, direction and art among them, and report each as a trade-off and a call that can be taken back; never
   end a turn waiting on the owner. Ask only before what cannot be undone or goes outward.

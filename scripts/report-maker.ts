@@ -1,0 +1,32 @@
+import { readFileSync } from 'node:fs';
+import { AtomicFile } from '../src/cli/atomic-file';
+import type { Encounters } from '../src/cli/srd-encounters';
+
+// Each report's making, by its name (scripts/reports.ts). What answers anything but nothing or zero has failed.
+export class ReportMaker {
+  async perkMap() {
+    const { PerkMap } = await import('./perk-map');
+    await AtomicFile.write(PerkMap.out, `${PerkMap.markdown()}\n`);
+  }
+  async lookbook() { return (await import('../src/cli/lookbook')).LookbookTool.main(['--build-only']); }
+  async handbook() { return (await import('../src/cli/handbook')).HandbookTool.main([]); }
+  async srdFidelity() {
+    const { SrdFidelityReport } = await import('../src/cli/srd-fidelity-report');
+    const kept = JSON.parse(readFileSync('data/sources/srd35/encounters.json', 'utf8')) as Encounters;
+    await AtomicFile.write('doc/architecture/mission-21/rules/srd-fidelity.md', SrdFidelityReport.markdown(kept));
+  }
+  async orsinoCoverage() { return (await import('../src/cli/orsino-registry')).OrsinoRegistryTool.main(['report']); }
+  async orsinoInventory() { return (await import('../src/cli/orsino-registry')).OrsinoRegistryTool.main(['inventory']); }
+  async featureMap() { return (await import('./feature-map')).FeatureMap.run(['--write']); }
+  async srdManifest() { return (await import('./srd-manifest')).SrdManifest.main([]); }
+  async srdConditions() { return (await import('./srd-condition-manifest')).SrdConditionManifest.main([]); }
+  async srdCreatures() { return (await import('./srd-creature-manifest')).SrdCreatureManifest.main([]); }
+  async srdFeats() { return (await import('./srd-feat-manifest')).SrdFeatManifest.main([]); }
+  async specAudit() { return (await import('./spec-audit')).SpecAudit.main([]); }
+  async exit() { return (await import('./health/exit')).MissionExit.run(true); }
+  async paintings() { return (await import('../src/cli/painting-report')).PaintingReport.write(process.cwd()); }
+  async inventory() {
+    const { DocInventory } = await import('./doc-inventory');
+    await AtomicFile.write(DocInventory.out, DocInventory.render());
+  }
+}

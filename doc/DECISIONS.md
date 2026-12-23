@@ -1866,6 +1866,12 @@ Once the loft is the company's, its keeper will have a still-room built on for f
 
 Source: asks/2026-12-28-arch-review-payoff.md; the lead, under asks/2026-12-28-best-judgment.md. Capability: VI-platform/layers.feature. Rows: OR-10641.
 
+### DR-371 · Made when it is needed, and given back when it is done with · 2026-12-28 · active
+
+An install makes only what the code reads as it loads: the generated tables, the encyclopedia's names and the page's copy of `data/`, in one process and about three seconds where ten had taken sixteen. A report (the handbooks, the lookbook, the feature map, the SRD and Orsino readings, the doc inventory) is made by `bun scripts/reports.ts` when someone asks, or by the reader that finds none. The parse cache is shared among worktrees by hard links, its two newest editions alone, and a tree keeps three. An idle worktree is given back by `scripts/machine/sweep.py`, its commits and any edits left in it kept on a branch. The machine is held under 50 GB where it can be. The lead's calls, under DR-359. The trade: a report found in a tree can be older than the tree, since only its absence makes it again; ask for it by name for a current one.
+
+Source: asks/2026-12-28-bootstrap-disk.md. Capability: VI-platform/layers.feature. Rows: OR-7780.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

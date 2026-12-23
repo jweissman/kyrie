@@ -66,7 +66,7 @@
     "check:quick": "scripts/machine/heavy.sh bun run check:quick:run",
     "check:quick:run": "bun run typecheck:fast && bun run lint:fast && bun run test:quick",
     "build": "bun build --compile ./src/cli/kyrie.ts --outfile out/kyrie",
-    "docs:build": "bun scripts/feature-map.ts --write",
+    "docs:build": "bun scripts/reports.ts",
     "web:bundle": "bash scripts/bootstrap-artifacts.sh",
     "web:build": "bun run web:bundle && bun run scripts/build-web.ts",
     "web:dev": "bun run web:bundle && bun run scripts/build-web.ts --serve",

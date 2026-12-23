@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { PlanningViews } from '../planning-views';
 import { RegisterTickets, type Row } from '../register-tickets';
 import { FeatureCoverage } from '../features/coverage';
+import { Reports } from '../reports';
 import { MissionExit, type Condition, type Criterion } from './exit';
 import { HealthRead } from './read';
 import type { Gate } from './page';
@@ -97,7 +98,7 @@ export class MissionGates {
   // The content's standing against the SRD, with no target: the handbooks' entries the game plays faithfully or
   // adapted, Orsino's entries executable or better, and the fidelity census's spells passing in resolution.
   static content(): Gate {
-    const c = this.read<Coverage>(this.coverage), criteria: Criterion[] = [];
+    const c = JSON.parse(Reports.read(this.root, this.coverage, 'handbook')) as Coverage, criteria: Criterion[] = [];
     for (const book of Object.values(c.books)) {
       const n = book.counts, srd = Object.entries(n).filter(([k]) => k !== 'kyr').reduce((t, [, v]) => t + v, 0);
       const active = (n.faithful ?? 0) + (n.adapted ?? 0);
@@ -108,7 +109,7 @@ export class MissionGates {
     const run = fs.reduce((t, f) => t + f.executable + f['play-validated'], 0);
     criteria.push(MissionExit.criterion('Orsino\'s entries executable or better', `${run} of ${all} `
       + `(${Math.round(100 * run / all)}%)`, 'none set', null));
-    const spells = this.spells.exec(readFileSync(join(this.root, this.fidelity), 'utf8'));
+    const spells = this.spells.exec(Reports.read(this.root, this.fidelity, 'srdFidelity'));
     if (spells) {
       criteria.push(MissionExit.criterion('catalog spells passing the SRD in resolution', `${spells[4]} of `
         + `${spells[2]} (${spells[1]} with an SRD counterpart)`, 'none set', null));

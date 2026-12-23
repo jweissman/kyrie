@@ -1,47 +1,31 @@
-import { AssetCatalog } from '../src/cli/asset-catalog';
-import { GenerationStones } from './generation-stones';
-import { GenerationFormulas } from './generation-formulas';
-import { PerkReading } from './perk-reading';
-import { AtomicFile } from '../src/cli/atomic-file';
-import { readFile } from 'node:fs/promises';
-import type { Encounters } from '../src/cli/srd-encounters';
-import { QualityBaseline } from './quality/baseline';
-import { QuantityBaseline } from './quantity/baseline';
-
-await GenerationFormulas.write(process.cwd());
-GenerationStones.write(process.cwd());
+// The files the code reads as it loads, and the page's copy of data/, made in one process, in the order each needs the
+// last: the install's (scripts/bootstrap-artifacts.sh), and what an edit to data/ asks for. Run without the
+// repository's boot (--config=/dev/null: bunfig.toml's preload starts the engine, which reads what is made here).
+// The reports are made when they are asked for (scripts/reports.ts): made here too, they had been most of the sixteen
+// seconds each tree, rebase and page build paid (28 December).
+const root = process.cwd();
+const { OrsinoCatalog } = await import('../src/cli/orsino-catalog');
+await OrsinoCatalog.write(root);
+const { PerkReading } = await import('./perk-reading');
+await PerkReading.write(root);
+const { GenerationStones } = await import('./generation-stones');
+GenerationStones.write(root);
+const { OrsinoVariantsBuild } = await import('../src/cli/orsino-variants-build');
+await OrsinoVariantsBuild.write(root);
+const { GenerationFeats } = await import('./generation-feats');
+GenerationFeats.write(root);
+const { GenerationSpells } = await import('./generation-spells');
+GenerationSpells.write(root);
+const { OrsinoWorldBuild } = await import('../src/cli/orsino-world-build');
+await OrsinoWorldBuild.write(root);
+const { GenerationFormulas } = await import('./generation-formulas');
+await GenerationFormulas.write(root);
+const { QualityBaseline } = await import('./quality/baseline');
 await QualityBaseline.write();
+const { QuantityBaseline } = await import('./quantity/baseline');
 await QuantityBaseline.write();
-await PerkReading.write(process.cwd());
-await AssetCatalog.write(process.cwd());
-const { PerkMap } = await import('./perk-map');
-await AtomicFile.write(PerkMap.out, `${PerkMap.markdown()}\n`);
-const { LookbookTool } = await import('../src/cli/lookbook');
-await LookbookTool.main(['--build-only']);
-const { HandbookTool } = await import('../src/cli/handbook');
-await HandbookTool.main([]);
+// The book's names are read from the setting, which the boot gives; and the page's copy holds them all.
+await import('../src/boot/preload');
 await import('./encyclopedia-names');
-const { SrdFidelityReport } = await import('../src/cli/srd-fidelity-report');
-const encounters = JSON.parse(await readFile('data/sources/srd35/encounters.json', 'utf8')) as Encounters;
-await AtomicFile.write('doc/architecture/mission-21/rules/srd-fidelity.md', SrdFidelityReport.markdown(encounters));
-const { OrsinoRegistryTool } = await import('../src/cli/orsino-registry');
-if (await OrsinoRegistryTool.main(['report'])) { throw new Error('Orsino report failed'); }
-if (await OrsinoRegistryTool.main(['inventory'])) { throw new Error('Orsino inventory failed'); }
-const { FeatureMap } = await import('./feature-map');
-await FeatureMap.run(['--write']);
-const { SrdManifest } = await import('./srd-manifest');
-if (SrdManifest.main([])) { throw new Error('SRD manifest build failed'); }
-const { SrdConditionManifest } = await import('./srd-condition-manifest');
-if (SrdConditionManifest.main([])) { throw new Error('SRD condition manifest build failed'); }
-const { SrdCreatureManifest } = await import('./srd-creature-manifest');
-if (SrdCreatureManifest.main([])) { throw new Error('SRD creature manifest build failed'); }
-const { SrdFeatManifest } = await import('./srd-feat-manifest');
-if (SrdFeatManifest.main([])) { throw new Error('SRD feat manifest build failed'); }
-const { SpecAudit } = await import('./spec-audit');
-if (SpecAudit.main([])) { throw new Error('Spec audit build failed'); }
-const { MissionExit } = await import('./health/exit');
-if (MissionExit.run(true)) { throw new Error('Exit report build failed'); }
-const { DocInventory } = await import('./doc-inventory');
-const { PaintingReport } = await import('../src/cli/painting-report');
-await PaintingReport.write(process.cwd());
-await AtomicFile.write(DocInventory.out, DocInventory.render());
+const { AssetCatalog } = await import('../src/cli/asset-catalog');
+await AssetCatalog.write(root);

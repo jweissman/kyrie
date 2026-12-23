@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { LandingEvidence } from '../../scripts/landing/evidence';
 import { readFileSync } from 'node:fs';
+import generated from '../../scripts/generated-outputs.json';
 
 // OR-7780: bun install skips the postinstall bootstrap when nothing changed, so the scripts that make or rebase a
 // tree write the generated files themselves.
@@ -31,6 +32,16 @@ describe('the landing scripts bootstrap their generated files', () => {
     expect(asked.filter(name => !drivers.includes(`name ${name} `))).toEqual([]);
     for (const path of ['scripts/machine/worktree.sh', 'scripts/landing/land.sh', 'scripts/landing/stack.sh',
       'scripts/landing/rebase-register.sh']) { expect(read(path)).toContain('/merge-drivers.sh"'); }
+  });
+});
+
+describe('the install makes only what the code reads as it loads', () => {
+  test('makes no report, and every output it does make is the manifest\'s', () => {
+    const outputs = generated.outputs.filter(o => o.when === 'install').map(o => o.path);
+    expect(outputs.filter(path => /^doc\/|lookbook/.test(path))).toEqual([]);
+    const made = [...read('scripts/build-bundles.ts').matchAll(/import\('([^']+)'\)/g)].map(m => m[1]!);
+    expect(made.length).toBeGreaterThan(0);
+    expect(made.filter(path => /report|lookbook|cli\/handbook|feature-map|manifest/.test(path))).toEqual([]);
   });
 });
 
