@@ -1842,6 +1842,7 @@
     "test/small/named-once.test.ts": 1150,
     "test/small/narration-typed.test.ts": 464,
     "test/small/near-dead.test.ts": 985,
+    "test/small/near-ways.test.ts": 1400,
     "test/small/never-thrown.test.ts": 1859,
     "test/small/night-rovers.test.ts": 1778,
     "test/small/no-flash.test.ts": 1075,

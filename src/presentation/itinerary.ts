@@ -1,6 +1,6 @@
 import type { CampaignView } from '../campaign-view';
 import { Undertakings } from './undertakings';
-import { type Call, type Entity, ObservationText, Spatial, EntityIndex, WorldMemo } from 'kyr-lang';
+import { type Call, type Entity, ObservationText, Spatial, EntityIndex, type World, WorldMemo } from 'kyr-lang';
 import { ActionTime } from '../campaign/action-time';
 import { LandModel } from './land-model';
 import type { WayInfo } from '../process';
@@ -10,9 +10,10 @@ import { SiteScale } from './site-scale';
 import { SiteOutsides } from './site-outsides';
 import { RegionIds } from '../region-ids';
 import { Overland } from './overland';
+import { NearWays } from './near-ways';
 import { Costs } from '../costs';
 import { KeptParts } from './kept-parts';
-import { KnownWays, type Leg, type Tree } from './known-ways';
+import { KnownWays, type Leg, type Tree, type Way } from './known-ways';
 import { Passages } from './passages';
 import { KnownCountry } from './known-country';
 import { Descents } from './descents';
@@ -120,13 +121,26 @@ export class Itineraries {
     roam = this.roams(campaign, destination)): Itinerary | undefined {
     const world = campaign.world, here = world.one('at', campaign.playerActor!);
     if (!here || here === destination) { return undefined; }
-    const tree = this.tree(campaign, here, clear, roam), entities = this.byId(campaign);
-    // The first place settled that is the destination or within it: as near as the search came to it.
-    const at = KnownWays.firstWithin(tree, entities, destination);
-    if (!at) { return undefined; }
-    const so = tree.best.get(at)!;
+    const entities = this.byId(campaign);
+    // Across the open country only where the ways about here do not come to it first (NearWays: out of a taproom).
+    const connects = roam ? this.connects(world) : [];
+    const near = roam && !NearWays.opens(connects, here)
+      ? this.settled({ entities, connects }, this.tree(campaign, here, clear, false), destination) : undefined;
+    const found = near ?? this.settled({ entities }, this.tree(campaign, here, clear, roam), destination);
+    if (!found) { return undefined; }
+    const { at, so } = found;
     return { id: destination, to: at, name: this.label(campaign, destination), legs: so.legs,
       minutes: so.minutes };
+  }
+  // Every way of the world, known or not, by its passage and its two ends.
+  private static connects(world: World): readonly Call[] { return world.related('connects'); }
+  // The first place settled that is the destination or within it: as near as the search came to it (connects given:
+  // of a search over the known ways, only where the open country could not alter it).
+  private static settled(on: { entities: Map<string, Entity>; connects?: readonly Call[] }, tree: Tree,
+    destination: string): { at: string; so: Way } | undefined {
+    const at = KnownWays.firstWithin(tree, on.entities, destination);
+    const so = at && (on.connects ? NearWays.to(on.connects, tree, at) : tree.best.get(at));
+    return at && so ? { at, so } : undefined;
   }
   // A place by the words the company knows it by.
   private static label(campaign: CampaignView, id: string): string { return ObservationText.label(campaign.world, id); }
@@ -165,7 +179,7 @@ export class Itineraries {
     // here, not somewhere to set out for; but setting out toward a place in wild country is not the step into it (the
     // raiders' hold a widow looks toward, a path's walk into the wood it stands in).
     // Nor is the place the company is inside (Sanhtusrecs, offered from its own long passage: the cold evaluation).
-    const ways = world.related('connects');
+    const ways = this.connects(world);
     const lay = on.lay ?? this.plan.bind(this, campaign);
     const kept = [...known].filter(id => id !== area?.id && (!on.only || on.only(id, ways))
       && !this.inside(byId, { here, id, ways, entities }) && (told.includes(id) || this.worth(byId.get(id))));
@@ -480,7 +494,7 @@ export class Itineraries {
   }
   // A place set out for, with how big it is where it is a site (see SiteScale).
   private static scaled(campaign: CampaignView, d: Itinerary, names: Map<string, Entity>): NonNullable<Screen['destinations']>[number] {
-    const scale = SiteScale.of(campaign.module.entities, d.id, campaign.world.related('connects'));
+    const scale = SiteScale.of(campaign.module.entities, d.id, this.connects(campaign.world));
     return { ...this.named(d, names), ...scale ? { scale } : {} };
   }
   private static named(d: Itinerary, names: Map<string, Entity>): NonNullable<Screen['destinations']>[number] {

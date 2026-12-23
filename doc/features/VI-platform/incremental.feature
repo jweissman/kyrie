@@ -212,6 +212,14 @@ Feature: Incremental computation
       and a controller's acts had each been looked for among them all, for each (the country beyond's composing, a later
       life, 0.25 to 0.12 s)
 
+  Scenario: A way the ways about here come to first is found without the open country
+    Spec: test/small/near-ways.test.ts
+    In: a way across the open country, found without it where the ways about here come first
+    Test: reads none of the country for the way back out of a taproom
+    Sources: OR-7614 (settle-1228, 28 Dec): the way out of a life's first taproom had read 1,413 ways of the country
+      (NearWays: 6 in all), and every way laid is the whole search's (› lays every way as the whole search does, from each
+      place, near or across the country)
+
   @OR-9100
   Scenario: What a query proposes of the actor is tried only against the parts asking of it, the facts first
     Spec: test/small/fewer-questions.test.ts
