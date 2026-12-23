@@ -28,7 +28,7 @@ export class StatsReadings {
     + 'median', leg: 'A journey leg whole, median', leg95: '  a journey leg, p95', page: 'A leg through the page\'s host, '
     + 'median', page95: '  through the page\'s host, p95', case: 'The corpus case\'s six steps (the Book of Faces)',
   case80: '  its eighty watches after', wide: 'Rows whose intent is wider than the four', heap: 'The heap a turn keeps',
-  ci: 'Main\'s CI on a push, wall-clock' };
+  ci: 'Main\'s CI on a push, its longest job' };
   // BRIEF.md §4's targets and the owner's (PerformanceSynthesis.measures), by the gate's measure.
   static target(id: string): number | undefined { return PerformanceSynthesis.measures.find(m => m.id === id)?.target; }
   static unit(id: string): string {

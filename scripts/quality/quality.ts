@@ -51,7 +51,7 @@
 //   told:      the telling's contract's breaches (test/support/told-contract.ts, OR-10066): a change of note untold, a
 //              false state drawn, a row's promise its act broke, over the census's three walks and three lives the gold
 //              follows (ContinuityCensus.lives), each counted as it begins; a count, which may only fall
-//   ci:        main's last successful CI run on a push, wall-clock minutes (from GitHub; skipped without gh)
+//   ci:        main's last successful CI run on a push, its longest job in minutes (from GitHub; skipped without gh)
 //   text:      the generated declarations a world's start on s0 hands the bundle as Kyr text, not values
 //              (scripts/quality/generated-text.ts; the owner's gate for separation, OR-7970), a count to none
 //   staged:    the library situations a country stages at a new life's start, the most of iscoed and s0, under a cap
@@ -141,9 +141,10 @@ export class Quality {
     for (const l of ContinuityCensus.coverage()) { console.log(`consequence coverage, ${l}`); }
     return { breaches: { value: total, note: counts.join(', ') }, wordsOnly: { value: words, note: acts.join(', ') } };
   }
-  // A push's CI by the time its jobs ran (the union of their spans): the run's start to its end had counted the time
-  // its jobs waited for a runner behind other branches' runs (24 December: run 50102484256 read 11.2 minutes, its
-  // longest job three, the runs either side three and four).
+  // A push's CI by its longest job: none of its jobs waits on another, so with runners free that is how long a push
+  // takes. The run's start to its end had counted the wait for a runner behind other branches' runs (24 December: 11.2
+  // minutes, the longest job three), and so had the union of the jobs' spans where they came to run one after another
+  // (28 December: run 51283625217 read 8.7, its longest job 3.1).
   static ci(): Reading {
     try {
       const out = execSync('gh run list --workflow CI --branch main --event push --status success --limit 1 '
@@ -152,18 +153,12 @@ export class Quality {
       if (!run) { return { value: null, note: 'no run found' }; }
       const jobs = JSON.parse(execSync(`gh run view ${run.databaseId} --json jobs`, { stdio: ['ignore', 'pipe', 'ignore'] })
         .toString()) as { jobs: { startedAt: string; completedAt: string }[] };
-      const minutes = Quality.busy(jobs.jobs.map(j => [Date.parse(j.startedAt), Date.parse(j.completedAt)])) / 60000;
-      return { value: Math.round(minutes * 10) / 10, note: `run ${run.databaseId}, by its jobs' running time` };
+      return { value: Math.round(this.longest(jobs.jobs) * 10) / 10, note: `run ${run.databaseId}, by its longest job` };
     } catch { return { value: null, note: 'gh unavailable' }; }
   }
-  // The length of the union of spans, in their unit.
-  static busy(spans: [number, number][]): number {
-    let total = 0, end = -Infinity;
-    for (const [a, b] of spans.filter(([a, b]) => b > a).sort((x, y) => x[0] - y[0])) {
-      if (b <= end) { continue; }
-      total += b - Math.max(a, end); end = b;
-    }
-    return total;
+  // The longest of some jobs, in minutes.
+  static longest(jobs: { startedAt: string; completedAt: string }[]): number {
+    return Math.max(...jobs.map(j => Date.parse(j.completedAt) - Date.parse(j.startedAt))) / 60000;
   }
   // Whether a reading holds against its baseline: a count may not rise; a time may not pass it by its slack.
   static holds(m: Measure, value: number | null, base: number | undefined): boolean {
