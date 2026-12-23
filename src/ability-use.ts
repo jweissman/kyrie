@@ -15,10 +15,14 @@ import { Volley } from './rules/volley';
 import type { Expressions } from './rules/expressions';
 import type { ArenaAbility, Effect, Save } from 'kyr-lang';
 import type { Fighter } from './model';
-import { Fighting } from './rules/fighting';
+import { Fighting, type Combatant } from './rules/fighting';
 import type { HookKey } from './rules/catalog-schema';
 import { Perks } from './rules/perks';
 import { PerkTriggers } from './rules/perk-triggers';
+
+// A blow as an ability strikes it: with which of the body's weapons (the one in hand, unsaid), what it adds to the
+// roll, and whether the one struck is denied their Dexterity against it.
+type Blow = Pick<Extract<Effect, { kind: 'attack' }>, 'with' | 'toHit' | 'unguarded'>;
 
 export class AbilityUse {
   static readonly weapon = ['melee', 'ranged'];
@@ -258,18 +262,18 @@ export class AbilityUse {
   // attacking (onAttack), hitting (onAttackHit) and being missed (onMissReceived). A spillover attack that kills
   // carries its excess on to another living enemy, chosen from the seeded stream (Orsino uses Math.random).
   static attack(actor: Fighter, target: Fighter, context: EffectContext,
-    effect: { spillover?: true; with?: string; toHit?: number } = {}): boolean {
+    effect: Blow & { spillover?: true } = {}): boolean {
     const spillover = effect.spillover === true;
     const expressions = context.expressions!;
     AbilityUse.hooks(actor, 'onAttack', actor, context);
     if (actor.hp === 0 || target.hp === 0) { return false; }
-    const attacker = AbilityUse.striking(Effects.combatant(actor), actor, effect);
+    const { attacker, defender } = AbilityUse.meeting(actor, target, effect);
     if (!attacker) { return false; }
     if (Images.intercepted(actor, target, context, attacker.weapon.missile === true)) {
       AbilityUse.hooks(actor, 'onAttackResolved', target, context);
       return false;
     }
-    const roll = Fighting.attack(attacker, Effects.combatant(target), () => expressions.number('1d20'),
+    const roll = Fighting.attack(attacker, defender, () => expressions.number('1d20'),
       () => expressions.number('1d100'));
     context.events.push({ type: 'attack', turn: context.turn, actor: actor.id, target: target.id, die: roll.die,
       need: roll.need, toHit: roll.toHit, armorClass: roll.armorClass, weapon: attacker.weapon.id,
@@ -302,12 +306,18 @@ export class AbilityUse {
   }
   // What a blow is struck with: the weapon in hand, or one of the body's own that the effect names (a bite), at what
   // the effect adds to its roll (a lesser blow's -2); none, where the body has no such weapon.
-  private static striking(c: ReturnType<typeof Effects.combatant>, actor: Fighter,
-    effect: { with?: string; toHit?: number }): ReturnType<typeof Effects.combatant> | undefined {
-    if (!effect.with) { return c; }
-    const weapon = actor.equipment?.bodied?.find(w => w.id === effect.with);
+  private static striking(c: Combatant, actor: Fighter, effect: Blow): Combatant | undefined {
+    const weapon = effect.with ? actor.equipment?.bodied?.find(w => w.id === effect.with) : c.weapon;
     const toHit = (c.modifiers.toHit ?? 0) + (effect.toHit ?? 0);
-    return weapon ? { ...c, weapon, modifiers: { ...c.modifiers, toHit } } : undefined;
+    return weapon && (effect.with || effect.toHit) ? { ...c, weapon, modifiers: { ...c.modifiers, toHit } }
+      : weapon && c;
+  }
+  // The two a blow has to do with: who strikes it (none, without the weapon it names), and the one struck, who has no
+  // Dexterity to turn it with where they never saw it coming (unguarded: the SRD's denied their Dexterity bonus).
+  static meeting(actor: Fighter, target: Fighter, effect: Blow): { attacker?: Combatant; defender: Combatant } {
+    const attacker = this.striking(Effects.combatant(actor), actor, effect), defender = Effects.combatant(target);
+    return { ...attacker ? { attacker } : {}, defender: effect.unguarded
+      ? { ...defender, dexterity: Math.min(10, defender.dexterity) } : defender };
   }
   static touchChance(effect: Effect, actor: Fighter, target: Fighter): number {
     return Touch.chance([effect], actor, target) ?? 1;

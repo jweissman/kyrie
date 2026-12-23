@@ -59,14 +59,14 @@
     "backstab": {
       "name": "Backstab",
       "kind": "technique",
-      "description": "Strike from hiding at an enemy who has lost sight of you: a die more harm at the first level, and another every two levels.",
+      "description": "Strike from hiding at an enemy who has lost sight of you, or at one who is blind or helpless: a die more harm at the first level, and another every two levels.",
       "effects": [
         {"kind": "remove", "status": "", "pattern": "Hidden", "target": "self"},
-        {"kind": "attack", "target": "enemy"},
+        {"kind": "attack", "target": "enemy", "toHit": 2, "unguarded": true},
         {"kind": "damage", "amount": {"kind": "deem", "expression": "roll(ceil(#level / 2), 6)"}, "damageType": "piercing", "target": "enemy"}
       ],
-      "requires": {"status": "hidden"},
-      "source": {"orsino": "ability:backstab", "srd35": "class-feature:sneak-attack", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Orsino's one die at every level; the SRD's sneak attack is 1d6 at the first rogue level and 1d6 more every two (28 December, OR-10499)."}
+      "recharge": 0, "requires": {"status": "hidden", "orEnemy": ["blinded", "stun", "paralyzed", "asleep", "frozen", "petrified", "color_unconscious", "color_blinded"]},
+      "source": {"orsino": "ability:backstab", "srd35": "class-feature:sneak-attack", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Orsino's one die at every level; the SRD's sneak attack is 1d6 at the first rogue level and 1d6 more every two (28 December, OR-10499). It lands on whoever is denied their Dexterity, so on the blind and the helpless as well as from hiding, at +2 and with no Dexterity to turn it, and on every such blow: it does not rest (OR-10606). Omitted: flanking (Westernesse's fights keep no squares), the thirty feet, and creatures without vitals."}
     },
     "cure_minor": {
       "name": "Cure Minor Wounds",

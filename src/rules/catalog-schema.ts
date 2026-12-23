@@ -129,7 +129,9 @@ export interface Ability {
   // Orsino's spell save: offensive spells whose damage halves or negates give each target a save first.
   resist?: { kind: string; difficulty: string };
   // A status the user must hold (Charge needs Preparing to Charge), or must not (a countdown not already ticking).
-  requires?: { status?: string; notStatus?: string; interceptWeapon?: true };
+  // orEnemy: or else an enemy under any of these, and then it is aimed at that enemy alone (Backstab, at one who is
+  // blind or helpless: the SRD's sneak attack on whoever is denied their Dexterity).
+  requires?: { status?: string; orEnemy?: string[]; notStatus?: string; interceptWeapon?: true };
   // How often a day it can be used, until a night's rest; and the shape of what it lets loose, which catches whoever
   // stands where it is aimed (see Positions). Orsino's areas name no shape: the rules' combat.areas give them one.
   uses?: number; area?: Area;

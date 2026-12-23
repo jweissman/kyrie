@@ -32,7 +32,8 @@ describe('a thief hidden, who strikes', () => {
     const told = CombatTelling.exchanges(b.events.slice(from), b.state).map(t => t.text).join(' ');
     expect(told).toContain('Sable is seen.');
     turn(b);
-    expect(Unusable.of(b, sable(b)).find(u => u.id === 'backstab')?.why).toBe('only while Hidden');
+    expect(Unusable.of(b, sable(b)).find(u => u.id === 'backstab')?.why)
+      .toBe('only while Hidden, or at an enemy who is blind or helpless');
   });
   it('is not told seen where another lifts a state from them', () => {
     const state = { combatants: [{ id: 'sable', name: 'Sable', team: 'fighters' }, { id: 'ivo', name: 'Ivo', team: 'fighters' }] };

@@ -26,7 +26,8 @@ export class Unusable {
     if (turns) { return `again in ${turns} ${turns === 1 ? 'turn' : 'turns'}`; }
     if (a.spell && m.noSpellcasting) { return 'no spell can be cast now'; }
     if (a.requires?.status && !actor.statuses.some(s => s.id === a.requires!.status)) {
-      return `only while ${ConditionSense.name(a.requires.status)}`;
+      return `only while ${ConditionSense.name(a.requires.status)}${
+        a.requires.orEnemy ? ', or at an enemy who is blind or helpless' : ''}`;
     }
     if (a.requires?.notStatus && actor.statuses.some(s => s.id === a.requires!.notStatus)) {
       return `not while ${ConditionSense.name(a.requires.notStatus)}`;

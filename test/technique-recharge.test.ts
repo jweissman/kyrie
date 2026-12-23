@@ -34,9 +34,11 @@ class Rested {
 describe('a technique rests after use as Orsino rests it', () => {
   it('three turns where it names none, as it names where it does; a blow, waiting and running never', () => {
     expect(Canon.rules.combat.recharge.technique).toBe(3);
-    for (const id of ['second_wind', 'sweep', 'cleave', 'taunt', 'backstab', 'dodge']) {
+    for (const id of ['second_wind', 'sweep', 'cleave', 'taunt', 'hide', 'dodge']) {
       expect([id, Rested.ability(id).cooldown]).toEqual([id, 3]);
     }
+    // The SRD's sneak attack is had on every blow at one who cannot see it coming: what it waits for is its rest.
+    expect(Rested.ability('backstab').cooldown).toBe(0);
     expect(Rested.ability('defend').cooldown).toBe(Canon.abilities.defend!.recharge!);
     for (const id of ['melee', 'ranged', 'wait', 'flee', 'guard']) {
       expect([id, Rested.ability(id).cooldown]).toEqual([id, 0]);

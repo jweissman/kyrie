@@ -21,10 +21,11 @@ describe('a loop of five paths at the sixth level', () => {
     expect(unbeaten(6, ['enchanter', 'oceanist', 'toughness', 'shadowmancer', 'strong_willed'])).toEqual([]);
   });
 });
-// Over eighty fights a pair, 84, 64 and 85 times in 100 at the third level; 84, 78 and 83 at the fifth.
+// Over two hundred fights a pair, 70, 74 and 75 times in 100. The warrior is the tough one and not the brave since the
+// warrior's hit die and the modifiers are the SRD's (OR-1396, OR-10655): the brave and the enchanter are now even.
 describe('a warrior, a mage and a cleric at the third level', () => {
-  it('go round: the brave beats the enchanter, the enchanter the lightbringer, the lightbringer the brave', () => {
-    expect(unbeaten(3, ['brave', 'enchanter', 'lightbringer'])).toEqual([]);
+  it('go round: the tough beats the enchanter, the enchanter the lightbringer, the lightbringer the tough', () => {
+    expect(unbeaten(3, ['toughness', 'enchanter', 'lightbringer'])).toEqual([]);
   });
 });
 describe('what armour turns', () => {

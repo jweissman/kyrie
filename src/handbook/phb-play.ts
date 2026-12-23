@@ -114,6 +114,7 @@ export class PlayChapters {
           facts: [...a.cost ? [['Cost', `${a.cost} mana`] as [string, string]] : [],
             ...again ? [['Again after', `${again} turns`] as [string, string]] : [],
             ...requires.status ? [['Needs', `the holder ${MechanicsText.conditionName(requires.status)}`] as [string, string]] : [],
+            ...requires.orEnemy ? [['Or an enemy', requires.orEnemy.map(MechanicsText.conditionName).join(', ')] as [string, string]] : [],
             ...requires.notStatus ? [['Not while', MechanicsText.conditionName(requires.notStatus)] as [string, string]] : [],
             ...requires.interceptWeapon ? [['Needs', 'a weapon that sets against a charge'] as [string, string]] : [],
             ...a.windup ? [['Wound up', a.windup] as [string, string]] : []],
