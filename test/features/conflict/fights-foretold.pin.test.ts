@@ -61,7 +61,8 @@ class Company {
     const store = (c as unknown as { creatures: CreatureStore }).creatures;
     const lease = store.acquire([...c.readout.partyIds]);
     try {
-      for (const m of lease.creatures) { m.state.hp = hp(m.name); }
+      // No more than the body holds (a warrior's and a ranger's are the SRD's: OR-10655).
+      for (const m of lease.creatures) { m.state.hp = Math.min(hp(m.name), m.base.maxHp); }
       lease.commit(lease.creatures);
     } finally { lease.release(); }
     c.refreshProjection();

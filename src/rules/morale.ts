@@ -34,12 +34,17 @@ export class Morale {
   // Only a band its author has said nothing of (Terms.morale), and only thinking creatures (see Battle): a pack, the
   // dead and the made fight on.
   static readonly courage = 10;
+  // A wary beast's is the SRD's average difficulty, 15, not its easy one: B/X's rats (morale 5) break seven times in
+  // ten, where at 10 a wolf or a rat held more often than it ran, and a lone warrior of the SRD's to-hit (OR-1396)
+  // fought three rats for six rounds to the last of them.
+  static readonly wary = 15;
   static shaken(band: { f: Fighter; wisdom: number }[],
-    at: { turn: number; events: CombatEvent[]; dice: { number(expression: string): number } }): Fighter[] {
+    at: { turn: number; events: CombatEvent[]; dice: { number(expression: string): number }; difficulty: number }):
+    Fighter[] {
     return band.filter(({ f, wisdom }) => {
       const die = at.dice.number('1d20'), modifier = Fighting.statMod(wisdom), rolled = die + modifier;
-      const success = rolled >= Morale.courage;
-      at.events.push({ type: 'save', turn: at.turn, actor: f.id, target: f.id, rolled, difficulty: Morale.courage,
+      const success = rolled >= at.difficulty;
+      at.events.push({ type: 'save', turn: at.turn, actor: f.id, target: f.id, rolled, difficulty: at.difficulty,
         success, die, stat: 'wisdom', modifier, kind: 'morale' });
       return !success;
     }).map(b => b.f);
