@@ -14,7 +14,7 @@ JOINS:
 // has him penned in the Wreck-House until after the Court.
 PERSON lads: the Cawse lads, at limbo
 Role "three young men with a herring net and their fists". Ancestry human. Calling commoner. Level 1.
-Numbers 3. Pronouns they. Temperament territorial.
+Numbers 3. Pronouns they. Temperament territorial. Refuge limbo.
 WARNS:
 *The three Cawse lads spread out across the sand with their net between them. 'Stand off, stranger,' calls the biggest. 'That's the Reeve's shilling, that dog. You'll not come between a man and his shilling in a bad year.'*
 COMES:

@@ -6,7 +6,7 @@ title: A Winter in Carth
 // The serjeants: at the window from half past ten, if they were told.
 PERSON serjeants: the Consistory's serjeants, at limbo
 Role "two serjeants of the Consistory in grey, with staves, waiting in the shadow of the lane".
-Ancestry human. Calling commoner. Level 1. Numbers 2. Pronouns they. Temperament territorial.
+Ancestry human. Calling commoner. Level 1. Numbers 2. Pronouns they. Temperament territorial. Refuge limbo.
 WARNS:
 *Two men in the Consistory's grey step out of a doorway in Gaol Lane with staves. 'In the Consistory's name,' says the elder, without much interest. 'Whoever's for the window, go home. It's Fastens' Eve. Nobody wants this.'*
 PLEADS:
