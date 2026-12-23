@@ -1,4 +1,6 @@
-import { describe, expect, it } from 'bun:test';
+import { describe, expect, it, spyOn } from 'bun:test';
+import { World } from 'kyr-lang';
+import { Outcome } from '../../src/presentation/outcome';
 import { Tiny } from '../support/tiny';
 
 // Blue promises something to learn, and the act it is drawn for teaches the company something it did not make so
@@ -50,5 +52,33 @@ describe('blue on someone, beside a deed done for them', () => {
     const hand = t.glance.acts.find(a => a.command === 't__lend_hand');
     expect(hand).toBeDefined();
     expect(hand!.aspects).not.toContain('knowledge');
+  });
+});
+
+// What a question would teach wakes only the teaching that turns on that very fact (OR-5350: each question at a1's
+// innkeeper had woken all 232 lessons that ask whether the company knows anything, and made the world as it would leave
+// it for each: 80 ms of a life's first way into the town). A carter's question teaches of the mill, which the yard then
+// tells more of; the other lessons, of things the question does not teach, cost it nothing.
+describe('what a question would teach', () => {
+  const others = Array.from({ length: 6 }, (_, i) => `
+  Entity rumour${i}: fact "Rumour ${i} of the ford.".
+  Entity deeper${i}: fact "What lies behind rumour ${i}.".
+  Observe hears${i} at verge when knows(party, rumour${i}) "Rumour ${i} comes clear." teaches deeper${i}.`).join('');
+  const told = verge.replace('  Goal false.', `${others}
+  Entity lamp_seen: fact "A lamp was seen at the mill the night it burned.".
+  Observe lamp_told at verge when knows(party, mill_burned) "A lamp had stood in the mill window." teaches lamp_seen.
+  Goal false.`);
+  it('counts what learning it shows, and makes no world for a lesson it does not touch', async () => {
+    const t = await Tiny.start(told, { horizon: [] });
+    const act = (id: string) => t.campaign.offered().find(x => x.schema === id)!;
+    const ask = act('t__ask_mill'), deed = act('t__lend_hand');
+    const made = spyOn(World.prototype, 'apply');
+    try {
+      expect([...Outcome.taught(t.campaign.module, t.world, ask, 'party')].sort())
+        .toEqual(['t__lamp_seen', 't__mill_burned']);
+      const after = made.mock.calls.length;
+      Outcome.taught(t.campaign.module, t.world, deed, 'party');
+      expect(made.mock.calls.length).toBe(after);
+    } finally { made.mockRestore(); }
   });
 });

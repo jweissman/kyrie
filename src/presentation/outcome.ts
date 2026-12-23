@@ -140,7 +140,9 @@ export class Outcome {
     const index = this.index(module), moved = `at(${actor})`;
     const keys = new Set(success.flatMap(c => c.kind === 'assert' || c.kind === 'retract' ? [this.key(c.call)] : [])
       .filter(k => k !== moved));
-    return { teachers: [...new Set([...keys].flatMap(n => index.get(n) ?? []))], keys };
+    const woke = new Set(success.flatMap(c => c.kind === 'assert' || c.kind === 'retract' ? [this.woke(c.call)] : [])
+      .filter(k => k !== moved));
+    return { teachers: [...new Set([...woke].flatMap(n => index.get(n) ?? []))], keys };
   }
   private static index(module: Module): Map<string, Teacher[]> {
     const had = this.waiting.get(module);
@@ -151,7 +153,7 @@ export class Outcome {
       ...(module.rules ?? []).flatMap(r => r.teaches ? [{ when: r.when, fact: r.teaches,
         ...r.place ? { place: r.place } : {} }] : [])].filter(t => !this.variable(t.when));
     for (const t of teachers) {
-      for (const key of new Set(this.calls(t.when).map(c => this.key(c)))) { out.set(key, [...out.get(key) ?? [], t]); }
+      for (const k of new Set(this.calls(t.when).map(c => this.woke(c)))) { out.set(k, [...out.get(k) ?? [], t]); }
     }
     this.waiting.set(module, out);
     return out;
@@ -159,6 +161,12 @@ export class Outcome {
   // A call by its relation and what it is about (its first argument): state(lantern), not every state in the world, so
   // that an act wakes only the teaching that reads what it changes.
   private static key(c: Call): string { return `${c.name}(${c.args[0] ?? ''})`; }
+  // The same, but what someone knows by the fact as well: every question answered teaches one, and each had woken all
+  // the teaching that asks whether the company knows anything (232 of a1's, a hundred questions at its innkeeper's:
+  // OR-5350). One may know many things at once, so that learning one changes no other.
+  private static woke(c: Call): string {
+    return c.name === 'knows' ? `knows(${c.args[0] ?? ''},${c.args[1] ?? ''})` : this.key(c);
+  }
   // Every call a condition reads, under a not as well (what an act retracts can make a `not` hold).
   private static calls(p: Predicate): Call[] {
     return p.kind === 'call' ? [p] : p.kind === 'not' ? this.calls(p.value)
