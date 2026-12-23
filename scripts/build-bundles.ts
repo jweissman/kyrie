@@ -1,5 +1,6 @@
 import { AssetCatalog } from '../src/cli/asset-catalog';
 import { GenerationStones } from './generation-stones';
+import { GenerationFormulas } from './generation-formulas';
 import { PerkReading } from './perk-reading';
 import { AtomicFile } from '../src/cli/atomic-file';
 import { readFile } from 'node:fs/promises';
@@ -7,6 +8,7 @@ import type { Encounters } from '../src/cli/srd-encounters';
 import { QualityBaseline } from './quality/baseline';
 import { QuantityBaseline } from './quantity/baseline';
 
+await GenerationFormulas.write(process.cwd());
 GenerationStones.write(process.cwd());
 await QualityBaseline.write();
 await QuantityBaseline.write();
