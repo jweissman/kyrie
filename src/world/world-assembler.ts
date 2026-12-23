@@ -1,3 +1,5 @@
+import { CountryBeyond } from './country-beyond';
+import { Turns } from './turns';
 import { CountryWritten, type Kept } from './country-written';
 import { Memorials } from './memorial'; import type { Memorial } from '../memorial';
 import { RegionWeather } from './region-weather';
@@ -153,47 +155,20 @@ export class WorldAssembler {
     return { path, source, report: { seed, region, context, placements, contacts,
       eligibility: library.map((e, i) => ({ scenario: e.manifest.id, ...eligibility[i]! })) } };
   }
-  // The country beyond a border, drawn the first time a company goes there (see Frontier): a region of its own where
-  // it lies in the world, with its own scenarios (none placed anywhere already), and no company of its own. The
-  // names of the regions already drawn on either side are as they are, not as they would have been drawn; its works
-  // are named apart from the works already drawn (`taken`), and its people painted apart from the paintings the
-  // world's people hold (`held`). (first: the terrain of the world's first country, which with the seed decides where
-  // its authored countries lie: see Countries.plan.)
-  static async beyond(seed: string, base: BundleSource, at: { x: number; y: number; calendar?: Region['calendar'];
-    exclude: string[]; named?: Region['beyond']; taken?: string[]; held?: string[]; first: string }):
-    Promise<{ requests: BundleRequest[]; source: BundleSource; region: Region; names: string[] }> {
-    const rid = WorldGrid.id(at.x, at.y);
-    const region = this.region(seed, [at.x, at.y], undefined, { taken: at.taken, first: at.first });
-    region.beyond = { ...region.beyond, ...at.named }; region.calendar = at.calendar; region.held = at.held;
-    region.further = Countries.further(region, seed, at.first);
-    const lib = await this.library(base, 'data/scenarios/library.json');
-    const own = await StrategicAtlas.own(base, region);
-    const recurrent = await this.library(base, this.recurrent);
-    const { context, placements } = this.settle(region, lib, { seed: WorldGrid.seed(seed, at.x, at.y), rid,
-      rounds: [3, 2], exclude: at.exclude, heralds: own, standing: recurrent });
-    const root = `world-${seed.replace(/[^A-Za-z0-9]/g, '').slice(0, 24) || 'world'}/${rid}`;
-    const files: Record<string, string> = {};
-    // Its own random identity, its cell: every drawn country's Kyr module is `Module region`, and a module is seeded
-    // by its own id, so without one each drew its people's bodies alike (the architecture review's AX-02: 88 people
-    // shared seeds between two countries). The first country, drawn above, keeps the seed it had.
-    const modules: BundleRequest[] = [{ id: rid, bundle: base.resolve(`${root}/region/module.json`),
-      imports: { party: `${RegionWriter.id}.party` }, randomIdentity: rid }];
-    this.spread(placements, { library: [...lib, ...own, ...recurrent], base, region, contacts: [], context, files,
-      root, modules });
-    CountryWritten.write(region, { files, root, placements, company: null, beyond: true, modules,
-      vocabulary: Content.vocabulary() });
-    return { requests: modules, source: new OverlayBundleSource(base, files), region,
-      names: StoryPeople.held(region, files, `${root}/region/`) };
-  }
+  // The country beyond a border (CountryBeyond).
+  static beyond(...a: Parameters<typeof CountryBeyond.drawn>) { return CountryBeyond.drawn(...a); }
   // A region where it lies in its world, from its own seed: drawn by Deem, laid on its land, named and peopled.
-  static region(...a: Parameters<typeof WorldAssembler.drew>): Region { return Costs.time('region', () => this.drew(...a)); }
-  private static drew(seed: string, at: [number, number], drawn?: Record<string, DeemValue>,
-    { taken = [], first }: { taken?: string[]; first?: string } = {}): Region {
+  static region(...a: Parameters<typeof WorldAssembler.drawing>): Region { return Costs.time('region', () => Turns.whole(this.drawing(...a))); }
+  // (Left between its parts, for a country drawn ahead: CountryBeyond.)
+  static *drawing(seed: string, at: [number, number], drawn?: Record<string, DeemValue>,
+    { taken = [], first }: { taken?: string[]; first?: string } = {}): Generator<void, Region> {
     const own = WorldGrid.seed(seed, ...at);
     // Where it lies is known before it is named: the first country is named in Common (CommonNames.first).
     const d = { ...WorldGrid.land(seed, at, drawn), at };
     const clear = ReferenceSettlement.country(seed, at, d.terrain, d.ancestry);
-    const laid = this.lay(d, own, { world: seed, taken, clear });
+    yield;
+    const laid = yield* this.laying(d, own, { world: seed, taken, clear });
+    yield;
     const region = { ...StrategicAtlas.named(PlaceNames.render(RegionPeoples.settle(laid, RandomStreams.key(own, 'world')))),
       at, beyond: WorldGrid.beyond(seed, at) };
     // Every country knows what authored country lies beyond it, where one does.
@@ -244,7 +219,7 @@ export class WorldAssembler {
   static readonly standing = 'data/scenarios/standing.json';
   static readonly recurrent = 'data/scenarios/recurrent.json';
   // Each placement's modules, and the module that spreads word of it.
-  private static spread(placements: Placement[], at: { library: Entry[]; base: BundleSource; region: Region;
+  static spread(placements: Placement[], at: { library: Entry[]; base: BundleSource; region: Region;
     contacts: Contact[]; context: Record<string, string>; files: Record<string, string>; root: string;
     modules: BundleRequest[]; family?: { folk?: string; own?: string }; lazy?: LazyUnit[] }) {
     const { library, base, region, context, files, root, modules } = at;
@@ -276,12 +251,15 @@ export class WorldAssembler {
   // A region drawn by Deem laid on land of its own: its atlas, its settlements where people settled, and its sites
   // where each kind can stand (those that can stand nowhere left out).
   // clear: the first town is the reference game's, and nothing of the makers' is placed within two hexes of it.
-  static lay(drawn: Region, seed: string, { world = seed, taken = [], clear = false }:
-    { world?: string; taken?: string[]; clear?: boolean } = {}): Region {
+  static lay(...a: Parameters<typeof WorldAssembler.laying>): Region { return Turns.whole(this.laying(...a)); }
+  private static *laying(drawn: Region, seed: string, { world = seed, taken = [], clear = false }:
+    { world?: string; taken?: string[]; clear?: boolean } = {}): Generator<void, Region> {
     const atlas = Atlases.make(RandomStreams.key(seed, 'world', 'land'), drawn.terrain,
       { tongue: PlaceNames.landTongue(drawn), taken: [drawn.name], ...StrategicAtlas.land(drawn) });
     if (clear && atlas.seats[0]) { atlas.clear = [atlas.seats[0].cell]; }
+    yield;
     const region = RegionRecruits.distinct(Livelihoods.seat(drawn, atlas, seed), seed);
+    yield;
     const history = Histories.make(RandomStreams.key(seed, 'world', 'history'), drawn.terrain, atlas,
       { world: RandomStreams.key(world, 'world', 'history'), taken, arts: StrategicAtlas.arts(drawn) });
     // The region's sites are its makers' works, where their art put them.

@@ -14,6 +14,7 @@ import { DeepRooms } from './deep-rooms';
 import { DeepTime } from './deep-time';
 import { DeepHistory } from './deep-history';
 import { DeepArgument } from './deep-argument';
+import { Turns } from '../turns';
 import { DeepRivals } from './deep-rivals';
 import { DeepSounds } from './deep-sounds';
 import { DeepCache } from './deep-cache';
@@ -47,9 +48,11 @@ export class DeepSites {
   }
   // rivals: whether another company races this one to it (a country's own deep work); not the catacombs under the
   // town the company begins in, which a country's one rival expedition does not go down (see RegionUndertown).
-  static lines(region: Region, site: Site,
+  static lines(...a: Parameters<typeof DeepSites.written>): string[] { return Turns.whole(this.written(...a)); }
+  // The same, left between its ways, its rooms and what befell them (Turns: RegionWorks.written).
+  static *written(region: Region, site: Site,
     at: { purpose: DeepPurpose; values: Record<string, string>; rivals?: boolean; buried?: string; wooded?: boolean }):
-    string[] {
+    Generator<void, string[]> {
     const { purpose, layout, key } = this.laid(region, site, at), values = at.values;
     const content = DeepPacing.plan(purpose, layout, key);
     const handled = this.handled(layout, content), order = DeepOrder.lines(layout, content, { purpose, key });
@@ -57,20 +60,23 @@ export class DeepSites {
     const after = [...purpose.after?.[values.kingdomkind!] ?? [], ...purpose.fallen?.[values.fallen!] ?? []];
     const outside = (at.wooded ? purpose.wooded ?? purpose.outside : at.buried ? purpose.under ?? purpose.outside
       : purpose.outside).replaceAll('{oldup}', values.oldup!);
-    return [...this.kyr('water', {}), ...this.kinds(purpose, DeepHistory.kinds(after)),
+    const lines = [...this.kyr('water', {}), ...this.kinds(purpose, DeepHistory.kinds(after)),
       ...this.kyr('site', { site: site.id, name: this.q(values.name!), land: values.land!, x: values.x!, y: values.y!,
         outside: this.q(outside) }), ...this.marks(site.id, purpose, values),
       ...this.places(layout, purpose, at.buried ? { purpose, town: at.buried, wooded: !!at.wooded } : undefined),
       ...this.ways(layout, handled), ...DeepKnown.lines(layout),
       ...DeepMechanisms.lines(layout, { fate: values.fate!, oldup: values.oldup!,
         ...purpose.bane ? { bane: purpose.bane.cut, taught: `${site.id}_bane` } : {} }, purpose.mechanisms),
-      ...DeepShortcuts.lines(layout, purpose.mechanisms.shortcuts ?? []),
+      ...DeepShortcuts.lines(layout, purpose.mechanisms.shortcuts ?? [])];
+    yield;
+    lines.push(
       // The earlier party's first camp is found first, from the top; those further down are the same party's again.
       ...content.flatMap(c => DeepRooms.lines(c, { site: site.id, purpose, ...this.fragment(region, purpose),
         ...content.find(x => x.special) ? { first: content.find(x => x.special)!.room.id } : {} })),
       ...this.ore(purpose, layout), ...this.rest(purpose, layout, content), ...DeepSounds.listening(layout),
-      ...DeepHistory.finds(layout, purpose), ...DeepCache.lines(layout, purpose, { values, key }), ...order,
-      ...this.heard(layout, content),
+      ...DeepHistory.finds(layout, purpose), ...DeepCache.lines(layout, purpose, { values, key }), ...order);
+    yield;
+    lines.push(...this.heard(layout, content),
       ...DeepTime.lines(purpose, layout, content, { key, waves: at.wooded ? DeepTime.waves : 1 }),
       ...DeepParley.lines(layout, content),
       ...DeepLoosed.lines(layout, content, purpose.mechanisms.seal),
@@ -82,7 +88,8 @@ export class DeepSites {
       ...this.hooks(purpose, values, this.bane(purpose, layout).length > 0), ...this.answers(purpose, values, layout),
       ...DeepArgument.lines(layout, values, purpose),
       ...at.rivals === false ? [] : DeepRivals.lines(region, site, { layout, purpose, values }),
-      ...this.land(purpose, layout, !!at.wooded)];
+      ...this.land(purpose, layout, !!at.wooded));
+    return lines;
   }
   // How it is entered, as it is laid out (the same draw as lines): its first level's mouth, and the room the mouth
   // opens on, where a way from outside comes in (the undercroft's old way: StockOpenings, OR-2320).

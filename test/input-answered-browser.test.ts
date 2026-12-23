@@ -327,7 +327,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('every input answered at once', () =
     }
     runner.push(await RunnerSpeed.read(browser));
     const read = Answered.felt(feel), felt = { ...read, runner,
-      steadied: RunnerSpeed.steadied(read.settled.p95, runner) };
+      steadied: RunnerSpeed.steadied(read.settled.p95, runner),
+      ways: feel.slice(0, 3).map(g => RunnerSpeed.steadied(g.settled, runner)) };
     console.log(`FEEL ${width}x${height} ${JSON.stringify(felt)}`);
     const layered = Answered.layered(feel);
     console.log(`LAYERS ${width}x${height} ${JSON.stringify(layered)}`);
@@ -354,6 +355,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('every input answered at once', () =
       // And an ordinary act settles within beta's budget at the feel's p95, the runner's own speed read out where it
       // is slower than CI's usual (OR-7614: 343 to 381 ms on runners where every act took half as long again).
       expect(felt.steadied).toBeLessThan(Answered.settling);
+      // Each of a new life's first ways among them: the one the gestures' life began with, and the first two of the
+      // feel's own (OR-5350: a town met for the first time, by an engine that has answered nothing yet).
+      expect(felt.ways.map(ms => ms < Answered.settling)).toEqual([true, true, true]);
       // One gesture, one command: the second press and the key while it was answered made none.
       // A talk led for a word in it opens with that word said at the same press (OR-2324): the talk's act and the
       // word's, two receipts of one command (OR-8104); a talk led for nothing, its own alone.
