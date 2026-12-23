@@ -280,7 +280,7 @@
   "knowledge-door.[\"src/ui/screen-prices.ts\",\"facts\"]": {"direction":"min","value":6},
   "knowledge-door.[\"src/ui/screen-prices.ts\",\"world\"]": {"direction":"min","value":1},
   "knowledge-door.[\"src/ui/skies.ts\",\"facts\"]": {"direction":"min","value":2},
-  "knowledge-door.[\"src/ui/town-plan.ts\",\"facts\"]": {"direction":"min","value":2},
+  "knowledge-door.[\"src/ui/town-plan.ts\",\"facts\"]": {"direction":"min","value":1},
   "knowledge-door.[\"src/ui/waylaid.ts\",\"facts\"]": {"direction":"min","value":1},
   "knowledge-door.[\"src/ui/waylaid.ts\",\"rules\"]": {"direction":"min","value":1},
   "knowledge-door.[\"web/engine/bound-journey.ts\",\"facts\"]": {"direction":"min","value":1},
