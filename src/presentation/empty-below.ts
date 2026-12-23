@@ -96,6 +96,6 @@ export class EmptyBelow {
         && Guarded.bands(campaign, room.id).some(g => CompanyRecall.where(campaign, g) !== room.id));
   }
   static words({ level }: Emptied): string {
-    return `You left no one you can take on in ${level.name}. Others move in while you are away, by first light.`;
+    return `No one you could take on is left in ${level.name}. Others will have moved in by first light.`;
   }
 }
