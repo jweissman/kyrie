@@ -128,8 +128,12 @@ export class Outmatched {
     const given = (campaign.module.objectives ?? []).filter(o => ids.has(o.id));
     if (!giver || !given.some(o => this.band(campaign, o))) { return undefined; }
     const w = campaign.world, helper = this.helper(campaign);
-    const voice = PresentationResources.voice<{ help: string; alone: string }>('outmatched');
-    const said = helper ? voice?.help ?? 'Ask {helper}, at {where}, to go with you.'
+    const voice = PresentationResources.voice<{ help: string; here: string; alone: string }>('outmatched');
+    // Someone where the company stands is pointed to, never placed (Finnan, in her own house, had said "Thea at
+    // Finnan's house is looking for work").
+    const here = helper && helper.at === CompanyRecall.where(campaign, giver);
+    const said = here && voice?.here ? voice.here
+      : helper ? voice?.help ?? 'Ask {helper}, at {where}, to go with you.'
       : voice?.alone ?? 'The fight may be beyond you alone.';
     return said.replace('{giver}', ObservationText.label(w, giver))
       .replace('{helper}', helper ? ObservationText.label(w, helper.who) : '')

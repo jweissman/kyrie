@@ -51,16 +51,26 @@ export class RegionWoods {
       || (x.group === `${p}approach` && x.option === approach) || (door && x.group === `${p}top`)
       || (door && x.group === `${p}topvia` && x.option === approach));
   }
-  // Whether a group of the template is an archetype's: under its prefix, or, for the woods, under none of another's.
+  // The groups every archetype's town is written from, its own words of them given as values (its `folk`): the talk of
+  // the one who buys what the wild gives (OR-10824).
+  static readonly shared: ReadonlySet<string> = new Set(['dealer']);
+  // Whether a group of the template is an archetype's: under its prefix, or, for the woods, under none of another's; or
+  // every archetype's.
   private static own(group: string, prefix: string): boolean {
-    return prefix ? group.startsWith(prefix)
-      : !SettlementArchetypes.all.some(a => a.prefix && group.startsWith(a.prefix));
+    return this.shared.has(group) || (prefix ? group.startsWith(prefix)
+      : !SettlementArchetypes.all.some(a => a.prefix && group.startsWith(a.prefix)));
   }
   // What an approach says of itself for the generator (">> name: words"): where the stones lie, the herb-wife's word,
-  // the way drawn on the brothers' letter, where the second door is off.
+  // the way drawn on the brothers' letter, where the second door is off. With the archetype's words of its wild, as its
+  // people say them (its `folk`).
   static said(approach: string, kind = SettlementArchetypes.woods): Record<string, string> {
-    const section = kind.template.sections.find(x => x.group === `${kind.prefix}approach` && x.option === approach);
-    if (!section) { throw new Error(`The ${kind.id} have no approach ${approach}`); }
+    return { wild: kind.words.wild, ...this.saidBy(kind, 'folk', 'folk'), ...this.saidBy(kind, 'approach', approach) };
+  }
+  // What a section of an archetype's says of itself: an approach, or its people's words of its wild (`folk`).
+  private static saidBy(kind: SettlementArchetype, group: string, option: string): Record<string, string> {
+    const section = kind.template.sections.find(x => x.group === `${kind.prefix}${group}`
+      && [option, `${kind.prefix}${option}`].includes(x.option));
+    if (!section) { throw new Error(`The ${kind.id} have no ${group} ${option}`); }
     const lines = section.said.map(l => /^(\w+):\s*(.*)$/.exec(l)).filter(m => !!m);
     return Object.fromEntries(lines.map(m => [m![1]!, m![2]!]));
   }

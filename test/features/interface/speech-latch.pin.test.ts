@@ -57,7 +57,8 @@ describe('Interface › A turn says three things or fills five lines, whichever 
     }
   });
   it('has Aster tell where the woundwort grows in one turn, within both bounds', async () => {
-    const line = says('wood_why_herbs', 'Aster');
+    const said = RegionWoods.said(RegionWoods.ride);
+    const line = says('wood_why_herbs', 'Aster').replace(/\{(\w+)\}/g, (whole, k: string) => said[k] ?? whole);
     const turns = await heard('aster', 'Aster', line);
     expect(turns).toHaveLength(1);
     expect(SpeechTurns.said(turns[0]!)).toBeLessThanOrEqual(SpeechMeasure.things);

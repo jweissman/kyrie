@@ -37,7 +37,7 @@ describe('the path to companionship with the first town', () => {
     await t.play('?^Talk to Samwise', '^Ask Samwise what the matter is');
     expect(S.labels(t).some(l => /what troubles you/.test(l))).toBe(false);
     await t.play('^Ask Samwise what the shrine is short of');
-    expect(S.told(t)).toMatch(/'You carry a weight,' says Samwise\. 'What troubles you\?'/);
+    expect(S.told(t)).toMatch(/'You have not sat down since you came in,' says Samwise\. 'What is it\?'/);
     expect(S.labels(t)).toEqual(expect.arrayContaining(['Tell Samwise what troubles you', 'Say you would rather not say']));
   });
   it('says what the shrine lacks only once she has been asked what the matter is, it having been seen', async () => {
@@ -165,8 +165,8 @@ describe('the path to companionship with the first town', () => {
       '^Ask Levan how the store keeps');
     expect([S.standing(t, 'merchant'), S.holds(t, 'grateful', 't__oak_merchant', 'party')]).toEqual([1, false]);
     await t.play('?^Take your leave', '>t__oak_ud', '>t__oak_green', 'To Levan\'s store', '?^Talk to Levan',
-      '^Tell Levan of the stair under the fallen stones');
-    // An inspector esteems an honest account: three.
+      '^Say you wanted more rope');
+    // Asked what the company wanted there; an inspector esteems an honest account: three.
     expect(S.standing(t, 'merchant')).toBe(3);
     await t.play('?^Take your leave', 'Wait a while', 'Wait a while');
     expect([S.holds(t, 'grateful', 't__oak_merchant', 'party'), price()]).toEqual([true, 1]);

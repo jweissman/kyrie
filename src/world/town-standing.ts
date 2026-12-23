@@ -5,7 +5,6 @@ import { KyrTemplates } from './kyr-template';
 import { RegionKey } from './region-key';
 import { SettlementWriter } from './settlement-writer';
 import { TownNatures, type Nature } from './town-natures';
-import { PersonWords } from '../ports/person-words';
 import type { Founding } from './founding';
 import type { Cult } from './region-faith';
 import type { Region, Settlement } from './region-writer';
@@ -15,9 +14,9 @@ interface Said { voices: Record<string, Voice>; asks: Record<string, Voice>; unh
   trader: Voice }
 type Three = Record<(typeof TownStanding.people)[number], Nature>;
 // What a town's path is written for: its id and name, what its shrine keeps and its faith, the keeper's pronoun, and
-// the three as drawn.
+// the three as drawn; and whether it has a traveller at its fire.
 export interface StandingTown { t: string; town: string; called: string; faith: string; pronoun?: string;
-  natures: Three }
+  natures: Three; traveller?: boolean }
 // A path to companionship with the people of the reference game's first town (OR-2520; the owner, 29 November: "I
 // wish I could invest in her temple, or build up a social relationship"), as data/generation/town/bond.kyrt's town
 // groups say, proved on its shrine's keeper; Trader 1's lighter bond beside it. Each of the town's three is drawn a
@@ -35,15 +34,16 @@ export class TownStanding {
   static lines(region: Region, s: Settlement, f: Founding, cult: Cult): string[] {
     const pronoun = SettlementWriter.pronoun(s, 'priest', f)[0]?.[1] as string | undefined;
     return this.write({ t: s.id, town: s.name, called: `the ${cult.called} of ${cult.name}`,
-      faith: `faith_${cult.domain}`, natures: this.natures(region, s), ...pronoun ? { pronoun } : {} });
+      faith: `faith_${cult.domain}`, natures: this.natures(region, s), ...pronoun ? { pronoun } : {},
+      traveller: !!s.traveller });
   }
   static write(at: StandingTown): string[] {
     const { t, natures } = at, keeper = natures.priest;
     const forms = ({ she: ['she', 'her', 'her'], he: ['he', 'him', 'his'] } as Record<string, string[]>)[at.pronoun ?? '']
       ?? ['they', 'them', 'their'];
     const names: Record<string, string> = { P: `{${t}_priest}`, D: `{${t}_innkeeper}`, M: `{${t}_merchant}`,
-      town: at.town, called: at.called, aword: this.article(PersonWords.said(keeper.grades)), they: forms[0]!,
-      them: forms[1]!, their: forms[2]!, They: forms[0]!.charAt(0).toUpperCase() + forms[0]!.slice(1),
+      town: at.town, called: at.called, they: forms[0]!, them: forms[1]!, their: forms[2]!,
+      They: forms[0]!.charAt(0).toUpperCase() + forms[0]!.slice(1),
       recipient: '{recipient}' };
     const values: Record<string, string> = { t, town: at.town, called: at.called, faith: at.faith,
       dealer: `${t}_innkeeper`, they: forms[0]!, ...this.spoken(this.said.voices[TownNatures.voice(keeper)]!, names),
@@ -53,8 +53,8 @@ export class TownStanding {
     return [...this.people.flatMap(p => TownNatures.lines(`${t}_${p}`, natures[p])),
       ModuleSource.sharing([{ initial: ModuleSource.set('quantity', [`${t}_priest`, 'gold'], 3),
         provenance: { generator: 'town-standing', construct: 'Initially' } }]),
-      ...['shrine', 'bell', 'steps', 'asks', 'trader'].flatMap(g => KyrTemplates.group(this.template, g, values,
-        'town standing'))];
+      ...['shrine', 'bell', 'steps', 'asks', 'mother', ...at.traveller ? ['overheard'] : [], 'trader']
+        .flatMap(g => KyrTemplates.group(this.template, g, values, 'town standing'))];
   }
   // A line of the table as Kyr says it, its names put in.
   private static say(line: string, names: Record<string, string>): string {
@@ -63,5 +63,4 @@ export class TownStanding {
   private static spoken(words: Voice, names: Record<string, string>): Record<string, string> {
     return Object.fromEntries(Object.entries(words).map(([k, v]) => [k, this.say(v, names)]));
   }
-  private static article(word: string): string { return `${/^[aeiou]/i.test(word) ? 'an' : 'a'} ${word}`; }
 }
