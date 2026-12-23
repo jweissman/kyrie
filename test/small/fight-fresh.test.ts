@@ -10,7 +10,7 @@ import type { PlaySession } from '../../src/session/play-session';
 import type { Battle } from '../../src/battle';
 import type { ReaderApp } from '../../web/reader/reader-app';
 
-// What just happened, where a phone's eye is (OR-7160): the newest two lines of the engine's own telling, and once the
+// What just happened, where a phone's eye is (OR-7160): what is new of the engine's own telling, and once the
 // fight is over how it ended and what it cost, drawn between the foes and whose turn (FightStage.Fresh); the same
 // lines as the log's, nothing new said.
 const fight = async (): Promise<Frame> => {
@@ -29,10 +29,10 @@ const fight = async (): Promise<Frame> => {
 const drawn = (frame: Frame) => renderToStaticMarkup(createElement(FightStage.Fresh,
   { app: { state: { frame, fight: undefined } } as unknown as ReaderApp }));
 describe('what just happened, on a phone', () => {
-  it('is the newest two lines of the telling, as the log tells them', async () => {
+  it('is what is new of the telling, as the log tells it', async () => {
     const f = await fight(), combat = f.combat!;
     const latest = RoundsTold.lines(combat.exchanges, new Set(combat.allies.map(a => a.id)))
-      .filter(l => l.kind === 'latest').slice(-2);
+      .filter(l => l.kind === 'latest');
     const html = drawn(f);
     expect(latest.length).toBeGreaterThan(0);
     expect((html.match(/class="told latest"/g) ?? []).length).toBe(latest.length);

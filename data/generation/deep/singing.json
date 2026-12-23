@@ -264,7 +264,8 @@
     ]
   },
   "rest": ["cantors"],
-  "devices": [{"id": "antimagic_ward", "label": "a warding stone", "role": "a warding stone"}, {"id": "barrier", "label": "a barricade", "role": "a barricade"}],
+  "devices": [{"kind": "ward", "label": "a warding stone", "seen": "A warding stone stands in the middle of the floor, cut all over with marks. It hums, and a light held near it burns low."},
+    {"kind": "barricade", "label": "a barricade", "seen": "A barricade of benches and planks stands across half the room. There is space to go round it."}],
   "marks": {"name": "the marks round the cave's mouth", "unread": "Marks run round the smooth rim of the cave's mouth in the old script.", "read": "The marks are the makers' own, cut when the hall was first sung: who made it, and what they held.", "label": "Read the marks round the mouth"},
   "cache": {
     "role": "choir_hall",

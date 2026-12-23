@@ -9,6 +9,7 @@ import type { CombatEvent } from '../model';
 import { RandomStreams } from '../rules/random-streams';
 import type { CampaignActor } from './definition';
 import { Environment } from './environment';
+import { Journey } from './journey';
 
 // A place's law outside a fight (GT-01): what it does at the end of each turn in a fight (the Fire's heat, the
 // Negative's drain, the Positive's mending: its onTurnEnd) it does to the company each watch it stands under it,
@@ -47,7 +48,8 @@ export class PlaneLaws {
     for (const e of events) {
       const actor = e.type === 'travel' ? actors.find(a => a.members.includes(e.actor)) : undefined;
       if (!actor || e.type !== 'travel') { continue; }
-      commit(world.apply([{ kind: 'assert', call: ModuleWriter.call('at', actor.id, e.detail) }]));
+      commit(Journey.along(world, world.apply([{ kind: 'assert', call: ModuleWriter.call('at', actor.id, e.detail) }]),
+        actor.id));
     }
   }
 }

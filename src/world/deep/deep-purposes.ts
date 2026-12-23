@@ -129,8 +129,9 @@ export interface DeepPurpose {
   // level): a pack of gnolls out of the hills, that dens where the old dwellers were.
   incomers?: DeepGroup[];
   // The devices set among those who live here, by what the place was (Orsino's: a tomb's charge, a temple's ward):
-  // one in a fifth of the rooms with dwellers (see DeepRooms.device).
-  devices?: { id: string; label: string; role: string }[];
+  // one in a fifth of the rooms with dwellers (see DeepRooms.device). Its kind is its section in rooms.kyrt, with its
+  // acts; seen, what is seen of it untouched.
+  devices?: { kind: 'charge' | 'vessel' | 'ward' | 'barricade'; label: string; seen: string }[];
   // Who leads at a depth, or is worse than the rest: what an elite room holds.
   elites?: { depth: number; groups: DeepGroup[] }[];
   // What keeps the bottom, too strong to fight when the site is first found: where it shrinks back to, and what it

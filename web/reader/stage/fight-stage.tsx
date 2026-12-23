@@ -278,9 +278,8 @@ export class FightStage {
   }
   // What just happened, where a phone's eye is (OR-7160; the owner's sheet of 2 December: on a phone the telling stood
   // under the foes in the one scrolling field, so the bars moved and the blows that moved them were never read, the end
-  // included): between the foes and whose turn, the newest two lines of the engine's own telling (RoundsTold's latest:
-  // what came since the company last acted), and once the fight is over, how it ended and what it cost, before the way
-  // on. Not a control and nothing new said: the same lines as the log's, which stays whole a scroll away. Drawn only on
+  // included): between the foes and whose turn, what is new of the engine's own telling (RoundsTold.fresh: the company's
+  // last act and all that answered it), and once the fight is over, how it ended and what it cost, before the way on. Not a control and nothing new said: the same lines as the log's, which stays whole a scroll away. Drawn only on
   // a phone or an upright screen (fight.css: not on a wide screen, where the log stands in its own column at its
   // newest), and there the log's own copies of these lines are not drawn (data-fresh, OR-8004), so each is told once:
   // the log the fight before, this its newest, read (and said to a reader) here.
@@ -288,12 +287,15 @@ export class FightStage {
     const combat = app.state.frame!.combat!, ours = new Set(combat.allies.map(a => a.id));
     const lines = RoundsTold.lines(combat.exchanges, ours);
     const latest = reading ? [] : [...FightStage.fresh(lines)].map(i => lines[i]!);
-    const reckoning = FightStage.unacted(combat) ? combat.standing : undefined, at = useRef(null);
+    const reckoning = FightStage.unacted(combat) ? combat.standing : undefined;
     // How the fight began (the foe come on in its own words), until the company first acts: the log is a touch away on
     // a phone, and its onset had been told only there (OR-8772: The Long Man's thing in the floor at 390 by 844).
     const began = FightStage.beginning(combat) ? app.state.frame!.opening.filter(Boolean) : [];
-    // Within the turn's fixed region, at its newest, what came before under a fade at its head (fight.css).
-    Scrolled.useEnd(at, `${combat.exchanges.length}:${combat.outcome ?? ''}`);
+    // Within the turn's fixed region, from the company's own act, what answers it going on under a fade at its foot
+    // (OR-10872); before it has acted, and once the fight is over, at its newest, what came before under a fade at its
+    // head (fight.css).
+    const at = FightStage.useRead(`${combat.exchanges.length}:${combat.outcome ?? ''}`,
+      !combat.outcome && !FightStage.beginning(combat));
     if (!latest.length && !combat.outcome && !reckoning && !began.length) { return null; }
     return <div className="fresh" aria-live="polite" data-region="fresh" ref={at}>
       {/* Its first sentence, as the head had said it: the rest is the log's, at its head (the whole fight). */}
@@ -303,6 +305,14 @@ export class FightStage {
       {combat.outcome && (combat.after ?? []).map(l => <p key={l} className="after">{Typography.curl(l)}</p>)}
       {combat.outcome && <FightStage.Aftermath app={app} />}
     </div>;
+  }
+  // Where the fresh lines are read from as each comes: their head (the act answered), or their foot (the newest).
+  private static useRead(key: string, head: boolean) {
+    const from = useRef<HTMLDivElement>(null), to = useRef<HTMLDivElement>(null);
+    Scrolled.useCue(from, `${key}:${head}`);
+    Scrolled.useEnd(to, `${key}:${head}`);
+    useLayoutEffect(() => { from.current?.scrollTo({ top: 0 }); }, [from, key, head]);
+    return head ? from : to;
   }
   // Before the company has first acted, the fight standing: the reckoning is Fresh's on a phone (OR-8024, never hidden
   // there), and the log's copy is not drawn beside it.
@@ -316,8 +326,8 @@ export class FightStage {
     standing?: unknown }): boolean {
     return !!combat.standing && FightStage.beginning(combat);
   }
-  // Which of the telling's lines Fresh says again on a phone: the newest two of what came since the company last acted,
-  // and a round's head between them (RoundsTold.fresh).
+  // Which of the telling's lines Fresh says again on a phone: what came since the company last acted, its act first, and
+  // a round's head between them (RoundsTold.fresh).
   static fresh(lines: readonly RoundLine[]): Set<number> { return RoundsTold.fresh(lines); }
   // A heavy blow the company took in the last exchange, as the engine says it (struck, heavy): its key, to shake once.
   static shaken(combat: { exchanges: { n: number; struck?: { id: string; heavy?: boolean }[] }[];
