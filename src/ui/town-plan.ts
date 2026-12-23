@@ -48,8 +48,7 @@ export class TownPlan {
     for (const enclosure of within) {
       const plan = new TownPlan(entities, [], EntityIndex.of(world.module.entities));
       // Only the ways with an end in the town or the building: a drawn country has thousands.
-      plan.links = world.related('connects').map(r => [r.args[1]!, r.args[2]!] as [string, string])
-        .filter(([a, b]) => plan.inside(a, enclosure.id) || plan.inside(b, enclosure.id));
+      plan.links = this.linked(world, enclosure.id);
       const drawn = plan.draw(enclosure, here, known, { visited });
       const rooms = drawn.cells.filter(c => !c.door).length;
       if (['building', 'level'].includes(drawn.kind) && rooms < 3 && enclosure !== within.at(-1)) { continue; }
@@ -71,8 +70,7 @@ export class TownPlan {
       .filter(e => ['level', 'site', 'building', 'settlement'].includes(e.space?.kind ?? ''));
     for (const enclosure of within) {
       const plan = new TownPlan(entities, [], EntityIndex.of(world.module.entities));
-      plan.links = world.related('connects').map(r => [r.args[1]!, r.args[2]!] as [string, string])
-        .filter(([a, b]) => plan.inside(a, enclosure.id) || plan.inside(b, enclosure.id));
+      plan.links = this.linked(world, enclosure.id);
       const drawn = plan.draw(enclosure, here, known, { visited, under: true });
       if (drawn.cells.filter(c => !c.door).length > 1) { return { plan: { ...drawn, kind: 'under' } }; }
     }
@@ -126,6 +124,13 @@ export class TownPlan {
       ?? (e && Spatial.ancestry(this.entities, e.id).slice(1).some(a => a.space?.kind === 'building') ? 'indoors' : '');
     return { id, name, x: grid?.[0] ?? NaN, y: grid?.[1] ?? NaN, indoors: shelter === 'indoors',
       here: false, been: false, ...o };
+  }
+  // The ways with an end in an enclosure, in the world's order: found among the places it holds, not by walking up from
+  // both ends of every way of the world.
+  private static linked(world: World, enclosure: string): [string, string][] {
+    const held = EntityIndex.of(world.module.entities).held(enclosure);
+    return world.related('connects').filter(r => held.has(r.args[1]!) || held.has(r.args[2]!))
+      .map(r => [r.args[1]!, r.args[2]!]);
   }
   private inside(id: string, of: string): boolean {
     let line = this.lines.get(id);

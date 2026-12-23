@@ -183,7 +183,7 @@ export class ChartModel {
       && this.entities.get(p)?.space?.shelter === 'underground').flatMap(p => [...this.into(p)]);
   }
   private into(place: string): readonly string[] {
-    return WaysInto.of(this.world.related('connects'), EntityIndex.of(this.world.module.entities).byId, place);
+    return WaysInto.of(this.world.related('connects'), EntityIndex.of(this.world.module.entities), place);
   }
   private inside(id: string, place: string): boolean {
     return id === place || Spatial.ancestry(this.entities, id).some(e => e.id === place);

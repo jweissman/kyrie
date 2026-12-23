@@ -1,4 +1,4 @@
-import { type World, DeclaredReads, type Entity, ModuleWriter } from 'kyr-lang';
+import { type World, DeclaredReads, EntityIndex, ModuleWriter } from 'kyr-lang';
 import type { Terms } from '../model';
 import { FallAwaited } from './fall-awaited';
 
@@ -76,7 +76,7 @@ export class Environment {
     return [...new Set(laws)];
   }
   static of(world: World, actor: string | undefined): string | undefined {
-    const chain = this.chain(world, actor), places = this.places(world.module.entities), here = chain[0];
+    const chain = this.chain(world, actor), places = EntityIndex.of(world.module.entities).byId, here = chain[0];
     if (!here) { return undefined; }
     if (chain.some(id => places.get(id)?.space?.kind === 'settlement')) { return 'urban'; }
     if (world.related('unlit', here).length) { return 'cave'; }
@@ -89,19 +89,10 @@ export class Environment {
   }
   // Where an actor stands, and each place that is within, outward.
   private static chain(world: World, actor: string | undefined): string[] {
-    const places = this.places(world.module.entities), chain: string[] = [];
+    const places = EntityIndex.of(world.module.entities).byId, chain: string[] = [];
     for (let p = actor ? world.one('at', actor) : undefined; p && !chain.includes(p); p = places.get(p)?.space?.parent) {
       chain.push(p);
     }
     return chain;
-  }
-  // A module's entities by id, kept while the list is the same list of the same length (a frontier adds to it).
-  private static readonly indexed = new WeakMap<Entity[], { length: number; byId: Map<string, Entity> }>();
-  private static places(entities: Entity[]): Map<string, Entity> {
-    const kept = this.indexed.get(entities);
-    if (kept?.length === entities.length) { return kept.byId; }
-    const byId = new Map(entities.map(e => [e.id, e]));
-    this.indexed.set(entities, { length: entities.length, byId });
-    return byId;
   }
 }

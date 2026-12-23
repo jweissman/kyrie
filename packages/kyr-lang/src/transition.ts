@@ -3,6 +3,7 @@ import type { Call, Change, Operator, Predicate, Sense, Value } from './module';
 import { Senses } from './senses';
 import type { Effect } from './parse';
 import { World } from './world';
+import { EntityIndex } from './entity-index';
 import { KyrBound } from './kyr-bound';
 
 // Kyr's transition IR, its smallest form
@@ -96,8 +97,6 @@ export interface Plan { binding: Record<string, string>; changes: Change[]; even
   phases: readonly TransitionPhase[] }
 
 export class Transitions {
-  // Each entity's kind, by its id, for a module: what grounds a parameter, made once.
-  private static readonly kinds = new WeakMap<object, Map<string, string>>();
   // Each act's time, read once an act; and its watch.
   private static readonly timed = new WeakMap<Timed, Takes>();
   private static readonly watched = new WeakMap<Watched, Watching | false>();
@@ -296,13 +295,9 @@ export class Transitions {
     resolve: { refused: 'resolve', phases: ['ground', 'require'] },
     admit: { refused: 'admit', phases: ['ground', 'require', 'resolve', 'plan'] } };
   private static ground(world: World, t: Transition, args: Record<string, string>): Record<string, string> | undefined {
-    let kinds = this.kinds.get(world.module);
-    if (!kinds) {
-      kinds = new Map(world.module.entities.map(e => [e.id, e.type]));
-      this.kinds.set(world.module, kinds);
-    }
+    const { byId } = EntityIndex.of(world.module.entities);
     for (const p of t.parameters) {
-      const id = args[p.name], kind = id === undefined ? undefined : kinds.get(id);
+      const id = args[p.name], kind = id === undefined ? undefined : byId.get(id)?.type;
       if (kind === undefined || (p.type !== 'entity' && kind !== p.type)) { return undefined; }
     }
     // Its own parameters alone: an argument it does not take binds nothing in it.

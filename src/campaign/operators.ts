@@ -22,8 +22,6 @@ export class Operators {
   private readonly tables: OperatorTables;
   private readonly labels: Map<string, string>;
   private readonly schemas: Map<string, Operator>;
-  private readonly types: Map<string, string>;
-  private readonly order: Map<string, number>;
   private readonly relations: Set<string>;
   private readonly queries: Set<string>;
   // The actions made most lately, by id, as many as `kept`: a long game's townsfolk plan over tens of thousands of
@@ -39,12 +37,14 @@ export class Operators {
   // from: the operators made before these (its families carried: SchemaFamilies.carry).
   constructor(readonly module: Module, private readonly actors?: Actors, from?: Operators) {
     this.families = new SchemaFamilies(module, from?.families);
-    // Its labels, schemas, types and order, carried from those before where the module was joined from theirs.
+    // Its labels and schemas, carried from those before where the module was joined from theirs.
     this.tables = OperatorTables.of(module, from?.tables);
-    ({ labels: this.labels, schemas: this.schemas, types: this.types, order: this.order } = this.tables);
+    ({ labels: this.labels, schemas: this.schemas } = this.tables);
     this.relations = new Set(module.relations.map(r => r.name));
     this.queries = new Set(module.queries.map(q => q.name));
   }
+  // Its module's entities by id, by type and in their order: the world's one index of them, not tables of its own.
+  private get entities(): EntityIndex { return EntityIndex.of(this.module.entities); }
   // The operator with this id, if its schema exists and its arguments have the declared types.
   get(id: string): Operator | undefined {
     const made = this.recall(id);
@@ -207,7 +207,8 @@ export class Operators {
     return op;
   }
   private fits(schema: Operator, parameter: string, value: string | undefined): boolean {
-    const type = schema.parameters!.find(p => p.name === parameter)!.type, actual = value && this.types.get(value);
+    const { type } = schema.parameters!.find(p => p.name === parameter)!;
+    const actual = value && this.entities.byId.get(value)?.type;
     return !!actual && (type === 'entity' || actual === type)
       && (parameter !== 'actor' || ActionSchemas.mayAct(schema, value!, this.actors));
   }
@@ -260,12 +261,12 @@ export class Operators {
     for (const p of parameters) {
       if (!rows.length) { return []; }
       if (rows[0]![p.name] !== undefined) { continue; }
-      const pool = p.type === 'entity' ? this.module.entities : EntityIndex.of(this.module.entities).typed(p.type);
+      const pool = p.type === 'entity' ? this.module.entities : this.entities.typed(p.type);
       rows = rows.flatMap(row => pool
         .filter(e => this.fits(schema, p.name, e.id)).map(e => ({ ...row, [p.name]: e.id })));
     }
     if (rows.length < 2) { return rows; }
-    const ranked = rows.map(row => ({ row, rank: parameters.map(p => this.order.get(row[p.name]!) ?? 0) }));
+    const ranked = rows.map(row => ({ row, rank: parameters.map(p => this.entities.at(row[p.name]!) ?? 0) }));
     return ranked.sort((a, b) => a.rank.reduce((d, v, i) => d || v - b.rank[i]!, 0)).map(r => r.row);
   }
   // What a query proposes for one pattern of its arguments, found once a world (see WorldMemo) and given back under

@@ -2,6 +2,7 @@ import { ModuleParser } from './module-parser';
 import type { Call, Entity } from './module';
 import { ModuleWriter } from './module-writer';
 import { World } from './world';
+import { EntityIndex } from './entity-index';
 import { Reads } from './reads'; import { WorldReads } from './world-reads';
 import { KeptReading, type Kept } from './kept-reading';
 import { KyrText } from './kyr-text';
@@ -129,20 +130,12 @@ export class ObservationText {
     return this.map(text, (call, _said, suffix) => `{${World.format(transform(call))}${suffix}}`,
       value => `{${id ? id(value) : value}}`);
   }
-  // A module's entities by id, indexed once per entity list (rebuilt if the list grows).
-  private static readonly indexes = new WeakMap<Entity[], { size: number; byId: Map<string, Entity> }>();
   static passage(text: string, world: World, binding: Record<string, string>) {
     const ref = text.startsWith('{') && text.endsWith('}') ? text.slice(1, -1).trim() : '';
     return this.bare(ref) ? this.entity(world, binding[ref] ?? ref)?.lines : undefined;
   }
   static entity(world: World, id: string): Entity | undefined {
-    const entities = world.module.entities;
-    let index = this.indexes.get(entities);
-    if (!index || index.size !== entities.length) {
-      index = { size: entities.length, byId: new Map(entities.map(e => [e.id, e])) };
-      this.indexes.set(entities, index);
-    }
-    return index.byId.get(id);
+    return EntityIndex.of(world.module.entities).byId.get(id);
   }
   // An entity's name, which may itself name others, or what the rule speaking of it bound ("{?g} stands its ground").
   static label(world: World, id: string, binding: Record<string, string> = {}): string {
