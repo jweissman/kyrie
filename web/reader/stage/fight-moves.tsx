@@ -25,7 +25,9 @@ export class FightMoves {
   // leafAt: the page of the level opened to begin on (the page census's, which draws every page of every level).
   static View({ app, aiming, aim, panel, open, leafAt = 0 }: { app: ReaderApp; aiming?: Aiming;
     aim: (a?: Aiming) => void; panel?: string; open: (p?: string) => void; leafAt?: number }) {
-    const sections = app.menu.sections, hand = FightMoves.hand(app), [under, hover] = useState<Choice>();
+    const sections = app.menu.sections, hand = FightMoves.hand(app), [gone, hover] = useState<{ move: Choice; turn: string }>();
+    const fight = app.state.frame?.combat, whose = `${fight?.round ?? 0}:${fight?.actorName ?? ''}`;
+    const under = FightHand.noted(gone, whose);
     // The page of a level opened, held here so that aiming from it and putting the aim aside comes back to the same page.
     const [leaf, turn] = useState(leafAt), [whom, turnWhom] = useState(0);
     const first = FightHand.page(hand, FightHand.top, 0), onward = sections.find(s => s.id === 'onward')?.choices[0];
@@ -36,8 +38,12 @@ export class FightMoves {
     }
     const take = (c: Choice) => { turnWhom(0); FightMoves.take(app, c, aim, open); };
     // The move under the hand said until the hand goes to another (the owner, 2 December, OR-7182: the note "should
-    // not flicker in and out because the pointer briefly leaves an element"; src/presentation/attention's leave).
-    const note = (c: Choice) => ({ onMouseEnter: () => hover(c), onFocus: () => hover(c) });
+    // not flicker in and out because the pointer briefly leaves an element"; src/presentation/attention's leave), or
+    // the turn passes (FightHand.noted).
+    const note = (c: Choice) => {
+      const to = () => hover({ move: c, turn: whose });
+      return { onMouseEnter: to, onFocus: to };
+    };
     const said = <p className="hand-note">{under?.note ? Typography.curl(`${Words.shown(under.label)}: ${under.note}`) : ''}</p>;
     // Whom, asked in place of the hand's rows (the owner's playtest, 26 November, OR-1296: the targets had extended a
     // copy of the menu beneath it): the rows come back once one is chosen, or the aim put aside; a move aimed from a

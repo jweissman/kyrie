@@ -85,6 +85,11 @@ export class FightHand {
     const pages = hand.levels[node] ?? [];
     return pages.length ? pages[((page % pages.length) + pages.length) % pages.length] : undefined;
   }
+  // The move whose help is said under the hand: the one last gone to, while the turn it was gone to in lasts (Ensnare's
+  // had stood over Wenna's turn and Aled's, who have no such thing: careful-reader-v3-8, #61-#62; OR-10884).
+  static noted(gone: { move: Choice; turn: string } | undefined, turn: string): Choice | undefined {
+    return gone?.turn === turn ? gone.move : undefined;
+  }
   // Whom a move is aimed at, a page of them: at most three and Not now, More… the third where they do not fit.
   static whom<T>(targets: T[], page: number): { shown: T[]; at: number; pages: number } {
     return Paging.of(targets, this.room - 1, page);
