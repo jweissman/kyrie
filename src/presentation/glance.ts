@@ -16,7 +16,7 @@ import { SceneModel, type Scene } from './scene';
 import type { Act, Screen } from './screen-types';
 import { Engaged } from './engaged'; import { AimCare } from './aim-care'; import { Stakes } from './stakes';
 import { Undertakings } from './undertakings'; import { TalkWeight } from './talk-weight';
-import { AimRoute } from './aim-route'; import { AimLeading } from './aim-lead'; import { AimMeans } from './aim-means'; import { AimContinuity } from './aim-continuity';
+import { AimRoute } from './aim-route'; import { CompanySenses } from './company-senses'; import { AimLeading } from './aim-lead'; import { AimMeans } from './aim-means'; import { AimContinuity } from './aim-continuity';
 import { Home } from './home'; import { Stranded } from './stranded';
 import { AimAside } from './aim-aside'; import { LedAgain } from './led-again'; import { LedUnchosen } from './led-unchosen'; import { Spent } from './spent';
 import { Perception } from './perception'; import { Companions } from './companions';
@@ -472,6 +472,7 @@ export class Glance {
       // OR-412): further in, the debt's lone warrior had been led up to the hobs' high ledge, its Gaffer grave and able
       // to end her, and died there when the dice went against her (OR-6803).
       return there && (!here || there === here) && e.destination.id !== screen.place.id
+        && !CompanySenses.heardOnly(campaign, e.destination.id)
         && !Guarded.hostile(campaign, e.destination.id);
     }).map(e => e.id));
     return inward.size || !here ? inward : this.onward(campaign, screen, { byId, site: here });

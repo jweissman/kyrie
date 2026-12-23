@@ -151,7 +151,9 @@ export class TalkQuestion {
     // Their care, for a company with one of it hurt or down, a row of its own before what is said, never only inside
     // Trade (impatient-presser-v3-1, P73: a shrine's dressing two pages deep behind Something else… and Trade).
     const care = TradeUse.care(screen.party, Attending.all(focused.services));
-    const salient = [...care, ...focused.salient, ...trades && !leads ? use.wanted : []];
+    // News of whatever they have heard comes after all of it, what the company lacks among it (TalkFocus).
+    const [news, own] = [true, false].map(n => focused.salient.filter(c => !!c.news === n)) as [Choice[], Choice[]];
+    const salient = [...care, ...own, ...trades && !leads ? use.wanted : [], ...news];
     const order: (Choice | 'trade')[] = leads && bears
       ? [...salient.filter(bearing), 'trade', ...salient.filter(c => !bearing(c)), ...focused.more]
       : [...salient, ...leads ? ['trade' as const] : [], ...focused.more];
@@ -184,9 +186,9 @@ export class TalkQuestion {
   // last plain row before it, never what pays (s0's gold-follower at Finnan's, rl1fix-1205: the bounty and his plain
   // question about the matter on the page, the blue question of who drew the map past it, his talk's row blue at the
   // place). A colour already on the page leaves the order as it was (the rats the notice sent the company to Holgar
-  // about, plain, before the first of his blue questions).
+  // about, plain, before the first of his blue questions). Never news of whatever they have heard: the More… bears it.
   private static hues(replies: Record<string, Leaf[]>, c: Choice | 'trade'): string[] {
-    return c === 'trade' ? [] : Emphasis.ranked((replies[c.id] ?? []).flatMap(l => l.witnesses.flatMap(w => w.aspects)), true);
+    return c === 'trade' || c.news ? [] : Emphasis.ranked((replies[c.id] ?? []).flatMap(l => l.witnesses.flatMap(w => w.aspects)), true);
   }
   private static spread<T>(order: readonly T[], room: number, hues: (c: T) => string[], kept: (c: T) => boolean): T[] {
     if (order.length <= room) { return [...order]; }

@@ -64,4 +64,26 @@ describe('how the aim followed goes on', () => {
     expect(t.gold.map(a => a.command)).toEqual([expect.stringMatching(/^take_item\(t__pawl,/)]);
     expect(t.glance.continuance?.kind).toMatch(/^(step|gilded)$/);
   });
+  // Someone the aim names, everything said, is no step of it: at Corvell House in Calamy the gold had stayed on the
+  // collector with every question put to him, and a player who followed it had nothing to say (OR-10721).
+  it('leaves whom the aim names once there is nothing new to say to them, and says what stands', async () => {
+    const t = await Tiny.start(`
+      Place hall "the hall" is room at 0, 0 indoors.
+      Place walk "the walk" is room at 1, 0 outdoors.
+      Passage door "the hall door" is door between hall and walk.
+      Company party "You" of 1 at hall.
+      Person gideon "Sir Gideon" at hall { Role "a collector". Ancestry human. Peaceable. Pronouns he. }
+      Relation told(group).
+      Entity gone: fact "Sir Gideon's library is gone.".
+      Entity walked: fact "The books walked.".
+      Topic loss with gideon "Ask Sir Gideon about his library" when true once {
+        Says "'Gone.'". On discuss { Assert knows(party, gone). } }
+      Objective find when not knows(party, walked) and not told(gideon) "Find out how Sir Gideon's library went.".
+      Goal false.`, { horizon: [] });
+    t.follow('find');
+    expect(t.gold.map(a => a.subject)).toEqual(['t__gideon']);
+    await t.play('Ask Sir Gideon about his library');
+    expect(t.gold).toEqual([]);
+    expect(t.glance.continuance?.kind).toBe('frontier');
+  });
 });

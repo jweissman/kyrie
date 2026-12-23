@@ -57,6 +57,8 @@ export interface ProcessWaits {
   readonly supply: ProcessSupply;
   // Whether it is short of coin, now or by the day it ends on; and that day, where only a day ends it.
   readonly coin: boolean; readonly due?: ProcessDue;
+  // The watch before which nothing can end it, where all that would wants what only that hour brings (ProcessDays).
+  readonly opens?: number;
 }
 // Something open in a situation it is part of: the situation's record, the incident and its words, whether it is of
 // the situation's core, and who or what it is of.

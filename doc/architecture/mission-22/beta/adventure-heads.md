@@ -30,6 +30,15 @@ kind of row.
 told with it. Going there takes the adventure up whole, as going by the town's lead does. No aim is given: the town
 goes on leading to one adventure at a time, after the first return.
 
+**What it does not do.** The first full lane read two ways it got in the way, both mended. The question had taken a
+better one's place on a talk's page ("Ask what the old folk say", the torch a company without a light lacks): whatever
+someone has heard is asked for after all else there is to say to them (`Choice.news`, `TalkFocus`). And the page had led
+on to the place heard of: a warrior turned off the old ride to Calamy before seeing the barrow. A place only heard of is
+offered where its track leaves, and the page never leads there (`CompanySenses.heardOnly`); led to by the town, or its
+waymark found, it leads as before. It also met two faults main has: the gold stayed on a man named by the aim with
+nothing left to say (OR-10721, closed), and led again and again to Ammerlin's empty Moot Hall, days before the Hearing
+(OR-10722, closed).
+
 **A cold first hour.** HonestPlayer, 120 moves, which seeks out nobody for news. Adventures whose way in the company
 has heard of, with this and as main has it:
 

@@ -67,7 +67,7 @@ export class NewsFold {
       if (far) { far.in.splice(far.in.indexOf(far.act), 1); }
       const kept = acts.filter(a => !asks.includes(a));
       targets.set(who, [...kept, { ...pick, key: ChoiceIds.key(kept, label), label,
-        folds: this.commands(far ? [...asks, far.act] : asks),
+        folds: this.commands(far ? [...asks, far.act] : asks), ...reason ? {} : { news: true },
         alone: own ? far.act.alone ?? label : label, about: 'They tell you what they have heard lately.' }]);
     }
   }

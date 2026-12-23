@@ -64,3 +64,42 @@ describe('an aim whose place opens only at its hour', () => {
     expect(await followed(t)).toEqual(['To the sands\' edge', 'To the isle']);
   }, 30000);
 });
+// What an aim wants given on a day that no one brings sooner (OR-10722). In Ammerlin the Finding is heard on the
+// seventh day, and from the first the gold had led to the empty Moot Hall, said there that nothing could be done, and
+// led back to it from wherever the company went: twelve times in a hundred and sixty moves.
+const hearing = `
+  Place town "Holm" is settlement at 0, 0.
+  Place yard "the yard" is room within town at 0, 0 outdoors.
+  Place hall "the hall" is room within town at 1, 0 indoors.
+  Passage door "the hall's door" is door between yard and hall.
+  Company party "You" of 1 at yard.
+  Relation sitting(place). Relation heard(group). Measure sits(place). Initially Set sits(hall) to 336.
+  Rule sit when watch(clock) >= sits(hall) and not sitting(hall) { Assert sitting(hall). }
+  Action speak(actor: group) "Rise and speak" {
+    Requires able(actor) and at(actor, hall) and sitting(hall).
+    Time 1.
+    On success { Assert heard(actor). }
+    Result "You speak.".
+  }
+  Objective plead when not heard(party) toward hall "Speak before the hall.".
+  Goal false.`;
+describe('an aim that waits for its day', () => {
+  it('says how long, and leads to its place on the day and not before', async () => {
+    const t = (await Tiny.start(hearing, { horizon: [] })).follow('plead');
+    expect(t.gold).toEqual([]);
+    expect(t.glance.continuance).toEqual({ kind: 'frontier', said: 'Your aim waits for its day, in 2 days.', need: true });
+    await t.play('=+300');
+    expect(await followed(t)).toEqual(['To the hall']);
+    await t.play('=+40');
+    expect(await followed(t)).toEqual(['Rise and speak']);
+  }, 30000);
+  // Where someone can open it sooner, its place is gone to as ever.
+  it('leads there from the first where an act opens it too', async () => {
+    const t = (await Tiny.start(hearing.replace('Objective plead', `Action call_it(actor: group) "Call them to sit" {
+      Requires able(actor) and at(actor, hall) and not sitting(hall).
+      Time 1. On success { Assert sitting(hall). } Result "They sit.".
+    }
+    Objective plead`), { horizon: [] })).follow('plead');
+    expect(t.gold.map(a => a.label)).toEqual(['To the hall']);
+  }, 30000);
+});

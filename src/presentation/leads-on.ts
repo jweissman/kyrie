@@ -7,6 +7,7 @@ import { AimLeading } from './aim-lead';
 import { SiteOutsides } from './site-outsides';
 import { Guarded } from './guarded';
 import { VisitedPlaces } from './visited-places';
+import { CompanySenses } from './company-senses';
 
 // A visited way that leads on to the unseen (OR-1502): where every way about the place goes somewhere been, the one row
 // toward the nearest place of the hex the company knows of and has not been to, by the ways it knows and can take
@@ -59,7 +60,8 @@ export class LeadsOn {
     const { visited: been, told } = VisitedPlaces.account(campaign, campaign.playerActor ?? 'party');
     const around = new Set((screen.around ?? []).map(d => d.id));
     for (const [place, by] of told) {
-      if (been.has(place) || place === here || Passages.leaves(campaign.module, here, [place])) { continue; }
+      if (been.has(place) || place === here || Passages.leaves(campaign.module, here, [place])
+        || CompanySenses.heardOnly(campaign, place)) { continue; }
       const exit = screen.exits.find(e => e.destination.id === place && !e.crosses && !e.blocked && !e.bearing);
       const choice = around.has(place) ? `travel:${place}` : exit?.id;
       const name = by && EntityIndex.of(campaign.module.entities).byId.get(by)?.name.split(', ')[0];
