@@ -382,15 +382,34 @@ export class QuantityExpeditions {
       if (!sell || !await this.act(s, sell)) { return; }
     }
   }
-  // Way by way; but from a place below the company made sure, the way out in one act, and on from where it comes.
-  private static async walk(s: PlaySession, to: string): Promise<void> {
-    for (const [passage, room] of Journey.way(s.campaign.world, this.here(s), to)) {
+  // Way by way; but from a place below the company made sure, the way out in one act, and on from where it comes. A way
+  // a band keeps, the company run back from it, is gone round by another where there is one (s4's Wenna, at the foot of
+  // the chute with a band on the shaft bottom, had pressed the one way at them three trips running, the winze untried).
+  private static async walk(s: PlaySession, to: string, held = new Set<string>()): Promise<void> {
+    for (const [passage, room] of this.round(s, to, held)) {
       if (!s.campaign.running || !this.standing(s)) { return; }
       const out = QuantityDescents.out(s);
-      if (out && await QuantityDescents.journey(s, out, this as unknown as Delver)) { return this.walk(s, to); }
+      if (out && await QuantityDescents.journey(s, out, this as unknown as Delver)) { return this.walk(s, to, held); }
       if (!await this.act(s, `go(${passage},${room})`)) { return; }
-      if (this.here(s) !== room) { return; }
+      if (this.here(s) !== room) {
+        // Nor round: the night slept where the company stands, if it may be, and the way fought through, not run from
+        // again (cornered: running back to where it was kept in costs nothing and comes to nothing).
+        if (this.cornered || held.size > 3) { return; }
+        if (!held.has(passage)) { return this.walk(s, to, held.add(passage)); }
+        await this.act(s, this.ids(s).find(id => /^(camp|rest)/.test(id)));
+        this.cornered = true;
+        try { return await this.walk(s, to, held); } finally { this.cornered = false; }
+      }
     }
+  }
+  private static cornered = false;
+  // The shortest way, or, where it goes by one held against the company, the shortest that does not, if there is any.
+  private static round(s: PlaySession, to: string, held: Set<string>): [string, string][] {
+    const w = s.campaign.world, here = this.here(s), short = Journey.way(w, here, to);
+    if (!short.some(([p]) => held.has(p))) { return short; }
+    return this.ids(s).flatMap(id => { const m = /^go\(([^,]+),([^,)]+)\)$/.exec(id); return m ? [m] : []; })
+      .filter(m => !held.has(m[1]!)).map(m => [[m[1]!, m[2]!], ...Journey.way(w, m[2]!, to)] as [string, string][])
+      .filter(way => !way.some(([p]) => held.has(p))).sort((x, y) => x.length - y.length)[0] ?? short;
   }
   private static async act(s: PlaySession, id?: string): Promise<CampaignEvent | undefined> {
     if (!id) { return undefined; }
@@ -410,7 +429,7 @@ export class QuantityExpeditions {
   private static fight(b: Battle) {
     const legal = b.legalCommands(), flee = legal.find(c => c.ability === 'flee');
     const steady = QuantityCaution.steady.bind(QuantityCaution, b);
-    if (flee && QuantityCaution.flees(b.state.combatants, b.events, steady)) { this.fled.n++; return flee; }
+    if (flee && !this.cornered && QuantityCaution.flees(b.state.combatants, b.events, steady)) { this.fled.n++; return flee; }
     return Tactics.choose(b.state, b.plain(legal));
   }
   // The options newly legal at a place since the company was last there (its commands, item ids aside).

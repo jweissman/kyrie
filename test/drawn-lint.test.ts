@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { readFileSync } from 'node:fs';
 import { KyrLint } from '../src/cli/kyr-lint';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import type { BundleSource } from '../src/campaign/bundle-source';
@@ -26,8 +27,9 @@ describe('kyrie lint of a drawn world', () => {
     const [findings] = Object.values(await KyrLint.worlds(['a1'], mistaken));
     const mob = findings!.filter(f => f.check === 'never-there' && f.message.includes('walk__mob'));
     expect(mob.length).toBeGreaterThan(0);
-    // At each rule's own line (250, 252, 254), not the mob's.
-    expect(mob.map(f => /^([\w/.-]+:\d+): /.exec(f.message)?.[1]).sort())
-      .toEqual([250, 252, 254].map(n => `${gathering}:${n}`));
+    // At each rule's own line, not the mob's.
+    const at = readFileSync(gathering, 'utf8').split('\n').flatMap((l, i) => /^ *Rule riot_breaks/.test(l) ? [i + 1] : []);
+    expect(at).toHaveLength(3);
+    expect(mob.map(f => /^([\w/.-]+:\d+): /.exec(f.message)?.[1]).sort()).toEqual(at.map(n => `${gathering}:${n}`));
   }, 120000);
 });

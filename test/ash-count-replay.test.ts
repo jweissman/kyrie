@@ -26,7 +26,7 @@ const cases: Case[] = [
       'Throw Jago’s pie to the Cawse hounds',
       'Keep Jory Bracken from claiming the shipwrecked']],
   ['skerrow', 'skerrow', 'skerrow', 'lamp_room', 'shore_road', 'lined(actor)',
-    '35ab0dcff1783e43', [
+    '91389c9f145afb34', [
       'Lift the brass-edged tile under the lamp-room mat',
       'Offer the old coin as the keeper’s due',
       'Show the company’s place on the Ash board',
@@ -34,7 +34,7 @@ const cases: Case[] = [
       'Cross by Seddon’s keeper-line',
       'Hold the chalk causeway against Sergeant Chale']],
   ['tailrace', 'tailrace', 'tailrace', 'sill', 'road', 'holding(actor, tr_herring)',
-    '0b8ffe84d6abf741', [
+    '4d65a2563ae24583', [
       'Turn over the flat stone beside the loch road',
       'Offer the blank coin as a mill token',
       'Show the company’s place on the Ash board',
@@ -43,7 +43,7 @@ const cases: Case[] = [
       'Hold the sill against the deserters']],
   ['the-dorothea', 'the-dorothea', 'dorothea', 'pharos_lamp', 'road_end',
     'booked(actor) and holding(actor, dorothea_netting)',
-    '409a8e520ec2021d', [
+    '84a061ee997e5df2', [
       'Prise out the freshly puttied pane',
       'Offer the old coin as passage through the road books',
       'Show the company’s place on the Ash board',
@@ -51,7 +51,7 @@ const cases: Case[] = [
       'Lay Bascom’s netting across the booked gangway',
       'Keep Captain Dorr’s press-gang off the quay road']],
   ['the-long-man', 'the-long-man', 'longman', 'rest', 'road_end', 'noticedCart(dunnet)',
-    'c1879be764f17368', [
+    '514b6003942d3415', [
       'Lift the stone bowl in the keeper’s niche',
       'Offer the old coin as the mill-keeper’s water mark',
       'Show the company’s place on the Ash board',
@@ -59,7 +59,7 @@ const cases: Case[] = [
       'Take Dunnet’s marked cart-way past the sluice',
       'Stop Surveyor Stour at the water-measure']],
   ['thrume', 'thrume', 'thrume', 'lantern_back', 'salt_road', 'holding(actor, hush_stone)',
-    '0c27cdefe6d0105e', [
+    '5c5b7a328dfefead', [
       'Lift the board at the end of the salt seam',
       'Offer the blank coin as the price of an empty bed',
       'Show the company’s place on the Ash board',
@@ -99,7 +99,7 @@ const cases: Case[] = [
       'Set Tamsin’s sack down as the orchard tithe',
       'Keep Warden Venn from closing the windfall road']],
   ['winter-in-carth', 'a-winter-in-carth', 'gaunt', 'deadfall', 'cross_road', 'following(hern, actor)',
-    '1c4dca694121fb5d', [
+    '7ed1f89261353552', [
       'Search the yew roots below the white thread',
       'Offer the worn coin as the penitent’s old due',
       'Show the company’s place on the Ash board',
@@ -115,7 +115,7 @@ const cases: Case[] = [
       'Show Pinch’s bridge token at the bar',
       'Hold the bridge against Captain Latter']],
   ['wrongboat', 'wrongboat', 'wrongboat', 'hold', 'road', 'bessAlly(actor)',
-    'b585c36944ba29fa', [
+    'e5ad1975aab6881a', [
       'Cut the red sailcloth from the onion sack in the Mary’s hold',
       'Offer the blank coin as the old ferrymen’s toll',
       'Show the company’s place on the Ash board',
@@ -190,6 +190,9 @@ async function digest(c: Case): Promise<string> {
 // Re-pinned 28 December (the SRD's spells), each compared path by path against main: thrume's moved by the prayers Dori
 // is dealt alone (Protection from Good where Heat Drain was); the-long-man's by its lost fight's blows alone, a prayer
 // that harms the undead no longer counted for that against living men (Tactics.score, Targeting.eligible).
+// Re-pinned 28 December (OR-10497, techniques along the levels), each compared path by path against main: six moved by
+// their fight's blows alone, and where a foe's "Attack" row stands in skerrow and thrume; winter-in-carth's by its bard
+// preparing no Charm Person, learned at the second level now.
 describe('the Ash\'s count, staged in thirteen ways in, plays as it did', () => {
   for (const c of cases) {
     it(`${c[0]}: every way through its count, as the player has it, as before`, async () => {

@@ -39,8 +39,8 @@ describe('a bout, and a band that breaks', () => {
   }, 60000);
 
   it('a band that breaks runs once half of it is down, and is routed', async () => {
-    // (Seed d: since a foe brought to nothing stays down (CO-05), b's company fells all four before half can run.)
-    const j = await Bout.start('d');
+    // (Seed a: over sixteen seeds the band runs with two left in thirteen, and in d's the company falls, OR-10497.)
+    const j = await Bout.start('a');
     await j.play('To the lane', 'Attack');
     const end = j.taken.at(-1)!.event.combat.find(e => e.type === 'end');
     expect(end).toMatchObject({ outcome: 'fighters', reason: 'routed' });

@@ -15,8 +15,8 @@ it('lists each action once, then exposes only its eligible targets', () => {
   expect(attack.requiresTarget).toBe(true);
   expect(attack.commands.map(command => command.target)).toEqual(expect.arrayContaining(['goblins-1', 'goblins-2']));
   expect(() => CombatChoices.target(attack, 'fighters-2')).toThrow();
-  const vigor = choices.find(choice => choice.ability.id === 'vigor_up')!;
-  expect(vigor.requiresTarget).toBe(false);
-  expect(vigor.scope).toBe('self');
+  const wind = choices.find(choice => choice.ability.id === 'second_wind')!;
+  expect(wind.requiresTarget).toBe(false);
+  expect(wind.scope).toBe('self');
   expect(battle.events.map(e => e.type)).toEqual(['initiative']);
 });

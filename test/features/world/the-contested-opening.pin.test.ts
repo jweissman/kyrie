@@ -15,6 +15,7 @@ import { ModuleWriter } from 'kyr-lang';
 import { beaten, escapeMill, ambush, payMorrow, spent, pit, grate, aledFree, has, rolled, dark, lit, freed, below,
   armed, millLeft, millRetaken, millByNight } from '../../support/mill-journey';
 import { Walked } from '../../support/walked';
+import { Wounded } from '../../support/wounded';
 import { Runner } from '../../../src/cli/runner';
 import { ChoiceList } from '../../../src/presentation/choice-list';
 import { MenuTree } from '../../../src/frame/menu-tree';
@@ -305,8 +306,9 @@ describe('the contested opening, the oubliette under the mill', () => {
     const told = () => j.taken.at(-1)?.told ?? '';
     const n = (x: string) => j.campaign.world.number(ModuleWriter.call(P(x), 'party'));
     await armed(j);
-    await j.play('Cut Aled Hale loose', 'Cut the bell-rope', 'Up to the mill yard', 'Attack',
-      'To the road into Streamhold', ...['green', 'wood_edge', 'wood_ride', 'wood_stones'].map(x => `>${P(x)}`),
+    await j.play('Cut Aled Hale loose', 'Cut the bell-rope', 'Up to the mill yard');
+    Wounded.at(j.campaign, 'oubliette__captain');
+    await j.play('Attack', 'To the road into Streamhold', ...['green', 'wood_edge', 'wood_ride', 'wood_stones'].map(x => `>${P(x)}`),
       '?Wait an hour', `>${P('ud')}`, `>${P('taproom')}`, 'Talk to Finnan', 'Ask Finnan for the loft, by the week',
       'Ask Finnan to sell you the loft outright');
     expect(j.holds(P('home'), 'party')).toBe(true);

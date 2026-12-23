@@ -99,7 +99,7 @@ class Walk {
         : await TalkWay.find(this.r, this.s, x => new RegExp(step.slice(1), 'i').test(x.label));
       if (way) { this.s = way.said; }
       const row = way?.o;
-      if (step !== 'through') { expect([step, row?.label]).toEqual([step, expect.any(String)]); }
+      if (step !== 'through' && !row) { throw new Error(`No ${step} after ${this.log.slice(-4).join(' / ')}: ${this.said()}`); }
       let said = await AsMeant.ask(this.r, JSON.stringify({ act: row?.id ?? RunnerFight.through }));
       // Pressed on, the fight is handed back at each new danger (PressOn, OR-830), and pressed on again past it.
       for (let i = 0; i < 40 && step === 'through' && !('error' in said) && said.moment === 'fight'; i++) {

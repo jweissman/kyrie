@@ -1211,6 +1211,7 @@
       "abilities": [
         "defend",
         "flurry_of_blows",
+        "roundhouse",
         "meditate"
       ],
       "playable": true,
@@ -1248,12 +1249,6 @@
           "level": 3,
           "traits": [
             "fleet"
-          ]
-        },
-        {
-          "level": 4,
-          "abilities": [
-            "roundhouse"
           ]
         },
         {

@@ -70,7 +70,8 @@ export class Engaged {
     const gravest = screen.people.filter(p => subjects.includes(p.id) && p.reckoning).map(p => p.reckoning!)
       .sort((a, b) => order.indexOf(b.danger) - order.indexOf(a.danger) || Number(!!b.mortal) - Number(!!a.mortal))[0];
     if (!gravest) { return {}; }
-    return { reckoned: { danger: gravest.danger, text: gravest.text, ...gravest.mortal ? { mortal: true } : {} } };
+    const { danger, text, mortal, cause } = gravest;
+    return { reckoned: { danger, text, ...mortal ? { mortal: true } : {}, ...cause ? { cause } : {} } };
   }
   // Doable's rows as the frame is engaged: only those doing what the frame holds (the glance's offer is read from the
   // campaign, not the frame, and had kept its waits and its search), the short wait worded as standing; never a

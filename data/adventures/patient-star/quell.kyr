@@ -137,5 +137,5 @@ Module season "Hold One Season" {
   Event crew_brought_him near dagny when at(garret, mutual_hall) and not broughtBy(garret, party) and at(party, mutual_hall) and kin(party, garret) "Garret is by the hall fire with a blanket round him and a bowl in his hands, and the crew who brought him up are drinking. Dagny does not look at you. Your number on the board is the same as it was.".
   Objective find_garret when not cameUp(garret) and asleep(garret) and kin(party, garret) "Garret, your uncle, is held in an open granary vault under Quell. Dagny will halve your debt if you bring him up.".
   Objective bring_garret when not cameUp(garret) and not asleep(garret) "Garret is awake, and slow, and hungry, a long way under Quell. Bring him up to the Mutual's hall.".
-  Objective held_alive when knows(party, garret_held) and not knows(party, doran_breathed) and not knows(party, prayer_label) toward garret "Are the held truly alive? In Ennick they visit theirs once a month to watch them breathe.".
+  Objective held_alive when knows(party, garret_held) and not knows(party, doran_breathed) and not knows(party, garret_breathes) and not knows(party, prayer_label) toward garret "Are the held truly alive? In Ennick they visit theirs once a month to watch them breathe.".
 }

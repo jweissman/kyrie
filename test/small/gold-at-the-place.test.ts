@@ -73,4 +73,33 @@ describe('gold at the place the aim names', () => {
     await t.perform(t.gold[0]!.command!);
     expect(t.world.test({ kind: 'call', name: 'knows', args: [t.campaign.playerActor!, 't__found_cart'] })).toBe(true);
   });
+  // The way down open at last, what would shut it again is no step along it (OR-10540: toward the heart of the vein the
+  // gold had led to wall the stair up, and then to break the wall down again).
+  it('is never on what would bar the way it leads by', async () => {
+    const t = await start(`
+  Place road "the old workings" is site at 0, 0.
+  Place head "the stairhead" is room within road at 0, 0 indoors.
+  Place foot "the foot of the stair" is room within road at 1, 0 indoors.
+  Place vault "the vault" is room within road at 2, 0 indoors.
+  Company party "You" of 1 at head.
+  Passage stair "the stair" is stair between head and foot taking 1 minutes.
+  Passage shaft "the shaft" is climb between foot and vault taking 1 minutes needing rope.
+  Thing wall "the wall across the stair" on stair {
+    State broken "The wall lies in pieces on the steps.".
+    State standing blocking "A wall stands across the stair.".
+    Change rebuild "Build the wall back up" from broken to standing at head.
+    Change tear "Break the wall down" from standing to broken.
+  }
+  Objective down when not been(party, vault) toward vault "Go down to {vault}.".
+  Goal false.`);
+    t.follow('down');
+    expect(t.journey.choices().some(c => /build the wall back up$/i.test(c.label))).toBe(true);
+    // Down the stair and up again, the shaft past it beyond the company: the way led, and led no more.
+    for (let i = 0; i < 3; i++) {
+      expect(t.glance.acts.filter(a => /wall/i.test(a.label)).map(a => a.label)).toEqual([]);
+      await t.play('To the foot of the stair$');
+      await t.play('To the stairhead');
+    }
+    expect(t.glance.acts.filter(a => /wall/i.test(a.label)).map(a => a.label)).toEqual([]);
+  });
 });

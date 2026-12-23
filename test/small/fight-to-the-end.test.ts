@@ -11,7 +11,7 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // A fight of some danger is the player's, turn by turn; once they judge it settled, one input presses it on to its end
 // by the company's tactics, unless it turns (the owner's headless review, 14 November, HP-05: after calling Edda,
 // `auto` played routine blows turn by turn, the whole table printed each time). A warrior of the third level and six
-// rats (four are foregone, now that he cleaves from the first level): its first turn is asked.
+// rats (four are foregone, his turns no longer spent on what he learns later, OR-10497): its first turn is asked.
 const cellar = () => start(`
   Place cellar "the cellar" is room at 0, 0.
   Person foe "a rat" at cellar { Role "what is in the cellar". Species rat. Numbers 6. }

@@ -213,8 +213,10 @@ Module season "Hold One Season" {
   }
   Initially Assert asleep(garret). Initially Assert slowable(garret). Initially Assert feltClad(garret).
   Initially Set dose(garret) to 2400.
+  Discovery garret_breathes "Garret, eleven months held in the light, breathes: once, while you count forty breaths of your own.".
   Action garret_held "Speak to the man in the light" once before garret {
     Requires asleep(garret). Result "Garret does not answer. His eyes are open and on the jar in front of him, and they do not come round to you. You wait for him to breathe, and count your own breaths while you wait, and get to forty before his chest moves. Whatever you said, he will hear it, if he hears it, some time next week.".
+    On success { Assert knows(actor, garret_breathes). }
   }
   Measure watchedFor(entity).
   Observe garret_moved at vault when heldDeep(garret) and at(garret, vault) and watchedFor(garret) >= 6 "You have watched him for an hour. His hand is a finger's width nearer the jar than it was, and his chest is higher.".

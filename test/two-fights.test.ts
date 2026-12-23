@@ -44,7 +44,8 @@ describe('two fights in one', () => {
     // Each fight's end told once, the rats' and then the keepers' (OR-8701: the second's had been dropped as said).
     // Each in its own words, over whom it was won (FightEnd: the fight's own end, never the other's).
     // Whether the rats left a wound is the dice's: they bite at the SRD's +4.
-    expect(lines.filter(l => /^The fight is won/.test(l))).toEqual([
+    // A blasting charge set across the way may go off after both, a third of its own.
+    expect(lines.filter(l => /^The fight is won/.test(l)).slice(0, 2)).toEqual([
       expect.stringMatching(
         /^The fight is won( without a wound)?: [a-z ]*rats? (has|have) fallen\.$/) as unknown as string,
       'The fight is won over the nimble hollow-stalker and the rest.']);

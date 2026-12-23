@@ -21,8 +21,8 @@ const world = `${dens}
   Company party "You" of 3 at den0.
   Goal false.`;
 const party = ['Aud', 'Bera', 'Cole'].map(name => ({ name, raceId: 'human' as const, classId: 'warrior' as const }));
-// Seeds whose fights would say a line twice without the record: shorter since a warrior cleaves from the first level
-// (OR-10497), most say none twice.
+// Seeds whose fights would say a line twice without the record: shorter since a warrior begins with
+// fewer techniques to spend turns on (OR-10497), most say none twice.
 const seeds = ['tiny6', 'tiny7', 'tiny8'];
 interface Fight { ids: string[]; texts: string[]; told: string }
 

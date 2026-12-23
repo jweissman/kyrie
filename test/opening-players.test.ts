@@ -20,6 +20,7 @@ import { PlaySession } from '../src/session/play-session';
 import { FightBegun } from '../src/presentation/fight-begun';
 import { Creation } from '../web/engine/creation';
 import { ToldWalk } from './support/told-walk';
+import { Wounded } from './support/wounded';
 
 // The opening's successive revelations (OR-441) played by the cheap players of the acceptance ladder, out of the adit:
 // the gold-follower (the autoplay laboratory's gold temper, every step checked by its invariants), and a cold walk that
@@ -288,6 +289,7 @@ describe("the oubliette's knot", () => {
     await played(j, [['Tell Morrow he has no right to the mill', 'fail']], broken);
     expect([j.holds('toldBy', 'oubliette__captain', 'party', 'oubliette__lawless'), j.offers('Tell Morrow he has no right')]).toEqual([true, false]);
     expect(j.offers('Attack')).toBe(true);
+    Wounded.at(j.campaign, 'oubliette__captain');
     await fight(j, broken);
     expect(beaten(j.campaign.world)).toBe(true);
     expect(j.holds('toldBy', backer, 'oubliette__riders', 'oubliette__freed_mill')).toBe(true);
