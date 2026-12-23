@@ -76,16 +76,17 @@ describe('a fight that falls on the company as another ends', () => {
     expect(thane[0]!.head?.title).toBe(RoundsTold.head(thane[0]!.round).title);
   }, 20000);
 });
-// What a phone says again (RoundsTold.fresh): the newest two of what is new, a round's head between them said too, so
+// What a phone says again (RoundsTold.fresh): the company's own act and each answer to it (OR-10872: the act had been
+// left out where two foes answered, impatient-presser-v3-4, P15), a round's head between them said too, so
 // that two blows a round apart are not read as one round's (impatient-presser-v3-2: "catches Aled Hale, for 3." and
 // "misses Aled Hale." under Round two, a round apart).
 describe('what a phone says again', () => {
-  it('says where a round begins between its two newest lines', () => {
+  it('says the company\'s own act first, then each answer, and where a round begins between them', () => {
     const lines = RoundsTold.lines([{ text: 'Aled strikes at the rat and misses.', round: 1, actor: 'aled' },
       { text: 'The rat’s gnawing bite catches Aled Hale, for 3.', round: 1, actor: 'rat' },
       { text: 'The rat’s gnawing bite misses Aled Hale.', round: 2, actor: 'rat' }], new Set(['aled']));
     const fresh = [...RoundsTold.fresh(lines)].sort((a, b) => a - b).map(i => lines[i]!.text);
-    expect(fresh).toEqual(['The rat’s gnawing bite catches Aled Hale, for 3.', 'Round two',
+    expect(fresh).toEqual(['Aled strikes at the rat and misses.', 'The rat’s gnawing bite catches Aled Hale, for 3.', 'Round two',
       'The rat’s gnawing bite misses Aled Hale.']);
   });
 });

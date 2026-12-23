@@ -185,9 +185,68 @@
   // A party's second kind stands beside the first ({by}), and is fought with it (data/rules/inhabitants.kyr, beside).
   Person {id} {!label} at {room} { Role {!role}. Species {species}. Numbers {count}. Level {level}.{!varied} Lair {room}. }
   Initially Assert beside({id}, {by}).
---- device
-  // A device among the dwellers, of the kind the place keeps, set where it stands.
-  Person {room}_device {!label} at {room} { Role {!role}. Device {device}. Level {level}. Temperament obedient. Lair {room}. }
+// What stands in a room and is no one (a tomb's charge, a temple's ward: the purpose's `devices`, by its kind here): a
+// thing with its own acts, to be made safe, set off, broken or gone round, and never a foe. A charge had been fought,
+// "easily won", lain "DEAD" on its page and paid 165 experience (impatient-presser-v3-4, P52: OR-10873). {seen} what is
+// seen of it untouched; {harm} its dice, by the level's danger.
+--- charge
+  Hazard {id}_blast "the blast" means "Deal ({harm}) fire damage to ally unless dexterity save against (12).".
+  Thing {id} {!label} at {room} {
+    State primed {!seen}.
+    State made_safe "{called} lies in two halves with its fuse beside it. It will not go off now.".
+    State gone_off "The floor is black where {the} went off, and there is stone all over it.".
+  }
+  Action {id}_draw(actor: group) "Draw the fuse of {the}" {
+    Description "A slip sets it off in your hands.".
+    Requires able(actor) and at(actor, {room}) and state({id}, primed) and not benighted(actor).
+    Time 1.
+    Resolve check(actor, trapwork, dc_fair).
+    On success { Assert state({id}, made_safe). }
+    On failure { Assert state({id}, gone_off). Assert strikes({id}_blast, actor). }
+    Result "The fuse comes out a finger's breadth at a time, and nothing happens. You take {the} apart and leave the halves on the floor.".
+    Otherwise "Something in it catches. There is time to turn away and no more, and {the} goes off.".
+  }
+  Action {id}_fire(actor: group) "Set {the} off from outside the room" {
+    Requires able(actor) and at(actor, {room}) and state({id}, primed) and not benighted(actor).
+    Time 1.
+    On success { Assert state({id}, gone_off). }
+    Result "You go back out of the room and throw stones until one hits it. {called} goes off. When the dust has come down you go in again.".
+  }
+--- vessel
+  Hazard {id}_drain "the cold of the vessel" means "Deal ({harm}) necrotic damage to ally unless constitution save against (12).".
+  Thing {id} {!label} at {room} {
+    State whole {!seen}.
+    State bound "{called} is shut with the words for it. The air round it is only air.".
+    State broken "{called} is broken. What is left of it is black silver and a smell of cold ash.".
+  }
+  Action {id}_break(actor: group) "Break {the}" {
+    Description "A blow that fails lets out what is in it.".
+    Requires able(actor) and at(actor, {room}) and state({id}, whole) and not benighted(actor).
+    Time 1.
+    Resolve check(actor, brawn, dc_fair).
+    On success { Assert state({id}, broken). }
+    On failure { Assert strikes({id}_drain, actor). }
+    Result "It takes three blows. The silver splits, and a cold breath goes out of it and is gone.".
+    Otherwise "The blow rings and the silver holds. Cold comes up the arm from it.".
+  }
+  Action {id}_bind(actor: group) "Say the rites over {the}" {
+    Requires able(actor) and at(actor, {room}) and state({id}, whole) and not benighted(actor) and capable(actor, rites).
+    Time 2.
+    On success { Assert state({id}, bound). }
+    Result "You say the closing words, and say them again. The lid settles, and frost runs off it as water.".
+  }
+--- barricade
+  Thing {id} {!label} at {room} {
+    State standing {!seen}.
+    State down "The planks of {the} lie where you pulled them.".
+    Change pull "Pull {the} down" from standing to down.
+  }
+--- ward
+  Thing {id} {!label} at {room} {
+    State standing {!seen}.
+    State fallen "{called} lies on its face, and hums no more.".
+    Change tip "Push {the} over" from standing to fallen needing brawn.
+  }
 --- find
   // What lies about in a room: {n} its place among the room's finds.
   Item {room}_find{n} {!name} is {kind} at {room}.

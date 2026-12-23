@@ -62,14 +62,18 @@ describe('a device', () => {
     expect([person.raceId, person.device]).toEqual(['turret', true]);
     expect(ModuleWriter.write(ModuleParser.parse(site))).toContain('Device turret.');
   });
-  it('is kept by the deep sites of a generated country, among their dwellers, by what each site was', async () => {
-    const found: string[] = [];
+  // Set by a site as a thing with acts of its own, and by none as someone to fight (OR-10873: a blasting charge fought,
+  // "easily won" and DEAD, impatient-presser-v3-4, P52).
+  it('is kept by the deep sites of a generated country, among their dwellers, and is no one there', async () => {
+    const things: string[] = [], bodies: string[] = [];
     for (const seed of ['a1', 'b2', 'kite']) {
       const w = await WorldAssembler.assemble(seed, NodeBundleSource.shared, {});
       const s = await PlaySession.start(w.path, seed, w.source);
-      found.push(...s.campaign.readout.creatures.filter(c => Canon.isDevice(c.raceId)).map(c => c.raceId));
+      things.push(...s.campaign.module.entities.filter(e => /_device$/.test(e.id)).map(e => `${e.type} ${e.name}`));
+      bodies.push(...s.campaign.readout.creatures.filter(c => Canon.isDevice(c.raceId)).map(c => c.id));
     }
-    expect(found.length).toBeGreaterThan(0);
-    expect(found.every(id => ids.includes(id))).toBe(true);
+    expect(things.length).toBeGreaterThan(0);
+    expect(things.filter(t => /^group/.test(t))).toEqual([]);
+    expect(bodies).toEqual([]);
   }, 240000);
 });

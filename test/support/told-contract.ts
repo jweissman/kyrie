@@ -25,6 +25,7 @@ import { CreatureDelta } from '../../src/record/creature-delta';
 import { LensWay } from './lens-way';
 import { ReckonedContract } from './reckoned-contract';
 import { ToldDrawn } from './told-drawn';
+import { CompanyContract } from './company-contract';
 
 // What an act's telling says, held to what the act did (OR-10066; the cold runs of 24 December, careful-reader v3-1
 // and v3-2, failed mostly on telling that disagreed with the act). A walked contract: each turn of a cheap walker
@@ -75,6 +76,8 @@ const blows: ReadonlySet<CombatEvent['type']> = new Set(['attack', 'damage']);
 export class ToldContract {
   private fight?: Fight;
   private readonly times = new ToldTimes();
+  // Who went with the company as the turn before ended (OR-10870).
+  private readonly company = new CompanyContract();
   private rows = new Map<string, Act>();
   // The events told so far, by their identity (ToldIdentity: inert, retold).
   readonly identity = new ToldIdentity();
@@ -108,15 +111,17 @@ export class ToldContract {
   turn(c: Campaign, at: { from: number; snapshot: PlayerSnapshot; screen: Screen }): ToldBreach[] {
     const known = new Set(at.snapshot.knowledge.map(k => k.id)), screen = at.screen;
     const noted = new Set(PlayerView.observe(c).knowledge.filter(k => !known.has(k.id)).map(k => k.id));
-    const moved = !!at.snapshot.location && at.snapshot.location.id !== screen.place.id;
+    const moved = !!at.snapshot.location && at.snapshot.location.id !== screen.place.id, all: ExchangeLine[] = [];
     return [...c.history.slice(at.from).flatMap((event, i) => {
       const feedback = ActionFeedbackView.read(c, event, at.snapshot);
       const leaf = Narrator.leaf(c, screen, { event, feedback, moved }), lines = ToldContract.glanced(leaf);
+      all.push(...lines);
       return [...this.event(c, event, { lines, screen, noted, toasts: leaf.toasts ?? [] }),
         ...ToldContract.rested(c, event, lines), ...ToldFight.breaches(c, event, lines),
         ...BodyContract.breaches(c, event, lines),
         ...ToldContract.unrolled(c, event, { at: at.from + i, screen, feedback, lines })];
-    }), ...this.after(c, screen), ...ToldContract.cared(c, screen),
+    }), ...this.company.turn(c, all, c.history.at(-1)?.action ?? ''), ...this.after(c, screen),
+    ...ToldContract.cared(c, screen),
     ...LensWay.breaches(c, { screen, snapshot: at.snapshot, now: ToldContract.acts(screen), moved }),
     ...this.times.kept(c, screen).map(change => ({ kind: 'lie' as const, act: 'look', change, telling: [] })),
     ...ReckonedContract.for(this).turn(c, screen), ...ToldDrawn.breaches(c, at)];

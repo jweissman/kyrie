@@ -706,10 +706,12 @@
   .fight > .slot > .turn, :root .fight.layout-field > .slot > .turn { box-sizing: border-box; height: 100px;
     padding-top: 4px;
     flex: none; flex-flow: column nowrap; justify-content: flex-end; align-items: stretch; overflow: hidden; }
-  /* The newest lines scroll within the turn's fixed region, the newest at its foot (Scrolled.useEnd), what came before
-     them under a fade at its head, as the wide log fades: the rows under it never move. */
+  /* What is new scrolls within the turn's fixed region, from the company's own act (FightStage.useRead, OR-10872), what
+     goes on under a fade at its foot; read on, or once the fight is over, what came before under a fade at its head, as
+     the wide log fades: the rows under it never move. */
   .fight .turn .fresh { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
   .fight .turn .fresh[data-above] { mask-image: linear-gradient(180deg, transparent, #000 8px); }
+  .fight .turn .fresh[data-more]:not([data-above]) { mask-image: linear-gradient(0deg, transparent, #000 8px); }
 }
 @media (max-width: 600px) {
   .fight .hand-detail, .fight .hand-detail:not(:has(.aiming, .whom)) { display: grid; min-height: 40px; }
