@@ -220,6 +220,10 @@ Feature: Wayfinding and bearings
     Status: deferred (17 Dec, the sprint's close-out: held for later sprints at its open, after the town's topology and on the one place tree)
     Note: raised to P1, 13 December: "we really do need that 'meso' map of the whole hex at once" | the owner
       (asks/2026-12-13-priest-plates-simplicity.md (archived: docs-decisions-2026-12-28))
+    Note: asked again, 28 December: "from the beginning zoom out to the meso-view (single hex at once with POIs clearly
+      indicated there etc)", open from the start and not only from a height or a map found; and "we should revisit the
+      design of the world map a bit as we zoom in on the hex this way … more detailed/careful designs for hexes" | the
+      owner (asks/2026-12-28-first-hex.md). After m22: no exit condition of BRIEF.md §11 asks for a view of the hex
 
   @OR-8560 @P1 @requirement
   Scenario: The hex truly explored: a draw into the unknown, and a wander between the places known
@@ -228,6 +232,13 @@ Feature: Wayfinding and bearings
       finds a place not yet known there (OR-1200's lottery, kept to the hex), at a cost in the day; and any place known
       in the hex is reached by walking there from where the company stands, by its rows or the hex at once (OR-8128),
       never only by an aim | the owner, 13 December (asks/2026-12-13-priest-plates-simplicity.md (archived: docs-decisions-2026-12-28))
+    Note: asked again, 28 December: "more interesting combat in the first hex and POIs and interactions -- not within
+      the first town, which should be sparse and mostly services and a few companions; but you should be able to wander
+      the countryside, find interesting things", and, led off by an aim to a wyvern, "I'd have preferred to be able to
+      wander through the single hex for a while" | the owner (asks/2026-12-28-first-hex.md). The one idea of that day
+      that bears on m22's exit: §11.4 asks for real danger met and a world that gestures beyond its valley without
+      story rails. A wander between the places known, and one find or fight by it, would serve it; the exit's criteria
+      do not name this row, and the filled countryside and the sparser town wait for after
     Status: open (13 Dec)
     How: a pin on the reference hex: from the town, Explore… thrice finds a place unknown or an encounter each time,
       and a known place is walked to in one act and back; the wanderer's reach ratchet in the world gate
@@ -254,6 +265,10 @@ Feature: Wayfinding and bearings
       owner, the same evening: "any new icons should be where the icon group currently lives today"). From the act's
       own kind (services.kyr's servicekinds, rest and camp), drawn by every client from one projection | the owner's
       play, 24 December
+    Note: widened, 28 December: "more clear icons for common services (smithing, hostel, safehouse purchase, maybe even
+      just generic 'dungeon' …)": an anvil, a bed, a house to be bought and a dungeon's mouth beside the cross and the
+      campfire, in the same place, right of the label | the owner (asks/2026-12-28-first-hex.md). After m22: no exit
+      condition of BRIEF.md §11 needs it
     Status: open (24 Dec)
     When: M22-beta, Game
 

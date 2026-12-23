@@ -53,21 +53,29 @@ export class DeepSounds {
   private static told(text: string, room: string): string { return this.q(text.replace('{room}', `{${room}}`)); }
   // The band heard in a room, from each room a way leads from it, and from wherever its level's sounds are carried.
   static lines(layout: DeepLayout, band: Band): string[] {
-    const { id, room, temperament, elite, person } = band, kindly = `${temperament}:${band.kind ?? ''}`;
-    const worst = elite ? person ? 'leader' : 'elite' : undefined;
-    const said = this.sounds[worst ?? (this.sounds[kindly] ? kindly : temperament)];
+    const { room, temperament, person } = band, kindly = `${temperament}:${band.kind ?? ''}`, worst = this.worst(band);
     const ways = layout.links.filter(l => [l.a, l.b].includes(room));
     const next = [...new Set([...ways.map(l => l.a === room ? l.b : l.a), ...this.outside(layout, room)])];
+    return [...this.beside(band, next),
+      ...this.carried(layout, band, this.far[worst ?? (person ? 'person' : this.far[kindly] ? kindly : temperament)])];
+  }
+  private static worst(band: Band): 'leader' | 'elite' | undefined {
+    return band.elite ? band.person ? 'leader' : 'elite' : undefined;
+  }
+  // The band heard, or its sign seen, from each of the places beside its room; drawn: it can be drawn out though it
+  // only keeps its ground (a work's dwellers: RegionDwellers).
+  static beside(band: Band, next: string[], drawn = false): string[] {
+    const { id, room, temperament, elite } = band, kindly = `${temperament}:${band.kind ?? ''}`;
+    const said = this.sounds[this.worst(band) ?? (this.sounds[kindly] ? kindly : temperament)];
     const by = !elite && temperament === 'ambush' ? ' as sign noticed by woodcraft' : '';
-    const drawn = said && (elite || temperament === 'savage') ? this.kyr('drawn', { id }) : [];
+    const falls = !!said && (elite || temperament === 'savage');
     const lurks = by ? this.kyr('lurks', { id, room }) : [];
     const seen = by ? this.sounds['ambush:seen']! : undefined;
-    return [...drawn, ...lurks,
+    return [...falls || (drawn && said && !by) ? this.kyr('drawn', { id }) : [], ...lurks,
       ...said ? next.flatMap(at => this.kyr('heard',
         { id, room, at, how: by || ' as sound', said: this.told(said, room) })) : [],
       ...seen ? next.flatMap(at => this.kyr('seen', { id, room, at, said: this.told(seen, room) })) : [],
-      ...drawn.length ? this.tracks(band, next) : [],
-      ...this.carried(layout, band, this.far[worst ?? (person ? 'person' : this.far[kindly] ? kindly : temperament)])];
+      ...falls ? this.tracks(band, next) : []];
   }
   // The way in outside a room, where it has one: the first room's (the stair down to the forecourt), and the vent's,
   // whose rungs climb to it (DeepMechanisms): it is heard from there, as from any next room.
@@ -93,4 +101,5 @@ export class DeepSounds {
     })) : [];
   }
 }
-interface Band { id: string; room: string; temperament: string; elite?: boolean; person?: boolean; kind?: string }
+export interface Band { id: string; room: string; temperament: string; elite?: boolean; person?: boolean;
+  kind?: string }

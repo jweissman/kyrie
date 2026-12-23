@@ -597,6 +597,21 @@ Feature: Dungeons and sites
     Status: open (15 Dec)
     When: M22-beta, World
 
+  @OR-10762 @P2 @direction
+  Scenario: A dungeon is a deep place with a life of its own, and cannot run out
+    Wanted: "dungeon should mean something": the word, and its icon (OR-9911), kept for a place that is "self-renewing/has
+      a monstrous ecosystem of some sort plus 'Explore...' activities so it can't run out … at the limit it could be a
+      40-level deep tower that's preconstructed but it should have some dynamic elements. One level deep is not enough
+      here". So: more than one level; dwellers that move, feed on one another and come back (RegionRenewal takes a work
+      again once only; DeepTime moves a deep's bands in after others fall); Explore… within it (OR-8126); and a site of
+      one level called by what it is (a barrow, a cellar, a tower), never a dungeon | the owner, 28 December
+      (asks/2026-12-28-first-hex.md)
+    Note: after m22. BRIEF.md §11.4 asks that a significant dungeon be explored, and the first dungeon has two levels and
+      more below; a place that cannot run out is not asked
+    Status: open (28 Dec)
+    How: the first dungeon first: its bands' return and an Explore… on each level, read by the fifth-expedition walk
+    When: M23, World
+
   @OR-8900 @P2 @requirement
   Scenario: The first dungeon's first level holds a cache in every start
     Spec: test/small/deep-guarded.test.ts

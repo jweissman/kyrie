@@ -4,7 +4,7 @@ import { WaysInto } from './ways-into';
 import { ActionTime } from '../time';
 import { Ways, type WayInfo } from '../process';
 import { KnownCountry } from './known-country';
-import { LandModel, type Surveys } from './land-model';
+import { LandModel, type Surveys, type Walked } from './land-model';
 import type { Chart, RegionChart } from './screen-types';
 import { ChartHere, type Standing } from './chart-here';
 import { PresenterNode } from './presenter-graph';
@@ -161,7 +161,7 @@ export class ChartModel {
     const home = this.regionOf(this.world.one('at', this.actor));
     const chart = home ? PresentationResources.readings().chart(this.world.module, home) : undefined;
     return chart && { chart, known: new LandModel(chart, this.entities)
-      .known({ visited, sighted: this.sighted(), surveys: this.surveys() }) };
+      .known({ visited, sighted: this.sighted(), surveys: this.surveys(), walked: this.walked(visited) }) };
   }
   // From wherever stands on the open country (a town's green, a site, a road), the way out into the stretch it stands
   // in, walked or not: the road into a town, or a shop in it, is joined to the country about it by the town (from the
@@ -183,7 +183,7 @@ export class ChartModel {
       && this.entities.get(p)?.space?.shelter === 'underground').flatMap(p => [...this.into(p)]);
   }
   private into(place: string): readonly string[] {
-    return WaysInto.of(this.world.related('connects'), EntityIndex.of(this.world.module.entities), place);
+    return WaysInto.of(this.connects(), EntityIndex.of(this.world.module.entities), place);
   }
   private inside(id: string, place: string): boolean {
     return id === place || Spatial.ancestry(this.entities, id).some(e => e.id === place);
@@ -265,6 +265,7 @@ export class ChartModel {
     return this.region(this.ways(visited, false, { home: stands.across, dark: stands.dark }), visited, stands);
   }
   // Whether the world has ways at all: a world of no passages draws no chart.
+  private connects() { return this.world.related('connects'); }
   private connected(): boolean { return this.world.module.relations.some(r => r.name === 'connects'); }
   // The plan of the rooms about where the company stands, and the ways out of it (see plan).
   private rooms(visited: Set<string>, stands: Standing): { chart?: Chart } {
@@ -422,7 +423,7 @@ export class ChartModel {
     return areas.size > 1 || (chart && areas.size) ? { region: { areas: [...areas.values()], edges: [...edges.values()],
       within: Object.fromEntries(this.within), ...terrain ? { terrain } : {},
       ...land ? { land: this.glossed(land.land({ visited, told, sighted: this.sighted(), routes,
-        surveys: this.surveys() }, drawn, [...areas.values()])) } : {} } } : {};
+        surveys: this.surveys(), walked: this.walked(visited) }, drawn, [...areas.values()])) } : {} } } : {};
   }
   // The ways the map draws, of those the company knows (see ways): each it has stood at either end of, and each whose
   // course it was told or knows as from a map (see routes). The country's roads, which a journey may follow, are not
@@ -433,10 +434,16 @@ export class ChartModel {
     const told = new Set(routes);
     return ways.filter(w => visited.has(w.from) || visited.has(w.to) || told.has(w.passage));
   }
+  // The ways it has been to both ends of, for the land along them (LandModel.known); a stretch is lit as stood in.
+  private walked(visited: Set<string>): Walked[] {
+    return !this.connected() ? [] : this.connects()
+      .filter(({ args: [, ...ends] }) => ends.every(id => visited.has(id) && !LandModel.tract.test(id)))
+      .map(c => ({ passage: c.args[0]!, from: c.args[1]!, to: c.args[2]! }));
+  }
   // The places each is joined to by a way, for where a place with no cell of its own stands (see LandModel.stands).
   private joined(): Map<string, string[]> {
     const out = new Map<string, string[]>();
-    for (const c of this.world.related('connects')) { out.set(c.args[1]!, [...out.get(c.args[1]!) ?? [], c.args[2]!]); }
+    for (const c of this.connects()) { out.set(c.args[1]!, [...out.get(c.args[1]!) ?? [], c.args[2]!]); }
     return out;
   }
   // A name is glossed (Westron for "battle gate") once the company knows the place by it: a ruin seen from a tower,

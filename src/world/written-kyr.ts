@@ -49,6 +49,18 @@ export class WrittenKyr {
     const people = new Set(this.people());
     return new Set([...this.facts('at'), ...this.facts('lair')].filter(([p]) => people.has(p!)).map(([, at]) => at!));
   }
+  // Whoever it wrote with a temperament, in the room they are written at, and of what species (none: a person).
+  dwellers(): { id: string; room: string; temperament: string; species?: string }[] {
+    const at = new Map(this.facts('at').map(([p, room]) => [p!, room!]));
+    const kinds = new Map(this.facts('temperament').map(([p, t]) => [p!, t!.replace(/^temper_/, '')]));
+    const species = new Map((this.module.people ?? []).flatMap(p => p.raceId && !p.classId ? [[p.id, p.raceId]] : []));
+    return this.people().filter(p => at.has(p) && kinds.has(p) && !this.peaceable(p)).map(id => ({ id,
+      room: at.get(id)!, temperament: kinds.get(id)!, ...species.has(id) ? { species: species.get(id)! } : {} }));
+  }
+  // The places a way leads to from one, as the ways were written.
+  beside(place: string): string[] {
+    return [...new Set(this.facts('connects').flatMap(([, a, b]) => a === place ? [b!] : b === place ? [a!] : []))];
+  }
   // A passage's two ends, as it was written: from, to.
   ends(passage: string): [string, string] | undefined {
     const c = this.facts('connects').find(([p]) => p === passage);

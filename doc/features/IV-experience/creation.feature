@@ -768,6 +768,11 @@ Feature: Character creation
   Scenario: Setting out shows the character sheet as it will be
     Wanted: Creation's last page, setting out, has for its instrument a replica of the character's sheet as play will
       show it (calling, qualities, kit, purse, sign), read before the life is begun | the owner, 15 December (asks/2026-12-15-tethys-company-rail.md (archived: docs-decisions-2026-12-28))
+    Note: asked again, 28 December: "make the 'commit' a bit clearer on the character … the character sheet as a
+      component render most of its elements here …, as the 'commit to character' instrument"; and before it "a few more
+      pages of discussion about your character; maybe there's one with an instrument that tells more about who you are,
+      where you're from", at a cost in clicks the owner names | the owner (asks/2026-12-28-first-hex.md). After m22:
+      BRIEF.md §11.4 asks that a custom character can be made and played, which it can
     Status: open (15 Dec)
     When: M22-beta, Game
 

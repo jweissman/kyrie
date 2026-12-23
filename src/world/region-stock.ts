@@ -1,5 +1,6 @@
 import { Draw } from './land/draw';
 import { WrittenKyr } from './written-kyr';
+import { RegionDwellers } from './region-dwellers';
 import { ModuleSource, type PersonPart } from './kyr-values';
 import { RegionEcology } from './region-ecology';
 import { Challenge } from './challenge';
@@ -19,19 +20,21 @@ export class RegionStock {
     vocabulary: VocabularyContext }):
     string[] {
     if (at.great) { return []; }
-    const rooms = this.bare(at.written, at.vocabulary), draw = new Draw(`${RegionKey.of(region)}:${site.id}:stock`);
+    const kyr = WrittenKyr.of(at.written, at.vocabulary), rooms = this.bare(kyr);
+    const draw = new Draw(`${RegionKey.of(region)}:${site.id}:stock`);
     if (rooms.length < 2) { return []; }
     const [den, cache] = draw.shuffle(rooms.slice(1));
-    return [...this.den(region, site, den!), ...cache ? this.cache(site, cache, at.values) : []];
+    return [...this.den(region, site, { room: den!, kyr }), ...cache ? this.cache(site, cache, at.values) : []];
   }
   // The rooms no one lives in, in the order the plan wrote them (a room with a thing of its own in it is still one a
   // beast may den in, or something be put by in): read from the written Kyr parsed, its places and who is at or lairs
   // in each, not by matching its text (the owner, 2 November: structure read as structure).
-  private static bare(written: string[], vocabulary: VocabularyContext): string[] {
-    const kyr = WrittenKyr.of(written, vocabulary), lived = kyr.lived();
+  private static bare(kyr: WrittenKyr): string[] {
+    const lived = kyr.lived();
     return kyr.rooms().filter(r => !lived.has(r));
   }
-  private static den(region: Region, site: Site, room: string): string[] {
+  private static den(region: Region, site: Site, at: { room: string; kyr: WrittenKyr }): string[] {
+    const { room, kyr } = at, id = `${site.id}_denned`;
     const habitat = RegionEcology.habitat(region, site), found = RegionEcology.den(region, habitat);
     if (!found) { return []; }
     const beast = RegionEcology.varied(found, { habitat, climate: RegionWeather.climate(region) },
@@ -39,10 +42,11 @@ export class RegionStock {
     const count = RegionStock.numbers(beast.count, Challenge.of(beast.species));
     // One is called as one ("the cave hound", not "the hounds" said of one: the candidate journey of 6 November).
     const label = count > 1 ? beast.label : beast.role.replace(/^(a|an) /, 'the ');
-    return ModuleSource.person({ generator: 'region-stock', construct: 'Person' }, { id: `${site.id}_denned`, name: label,
+    return [...ModuleSource.person({ generator: 'region-stock', construct: 'Person' }, { id, name: label,
       at: room, block: true, parts: [['Role', `${beast.role}, denned in a room of ${site.name}`],
         ['Species', RegionStock.held(beast.species)], ['Numbers', count], ['Level', 1], ['Temperament', 'territorial'],
-        ['Lair', room], ...(beast.variations ?? []).map(v => ['Variant', v] as PersonPart)] });
+        ['Lair', room], ...(beast.variations ?? []).map(v => ['Variant', v] as PersonPart)] }),
+    ...RegionDwellers.lines(kyr, { id, room, temperament: 'territorial', kind: Canon.creature(beast.species).type })];
   }
   // A first den's skeletal beasts (iscoed's bone-hound pairs) without the SRD skeleton's reduction 5/bludgeoning and
   // proof against cold, held until a blunt weapon is on offer in the first town (srd-proving-cases.md case 53): the

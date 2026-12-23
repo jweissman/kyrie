@@ -237,7 +237,8 @@ export class AimAside {
     const keeper = Guarded.beyond(campaign, to);
     const shut = !keeper ? AimMeans.shutFrom(campaign, stand.here, to) : undefined;
     return keeper ? Guarded.said(byId.get(to)?.name ?? to, keeper, Guarded.many(campaign, keeper))
-      : shut && Shut.said(campaign, shut);
+      : shut ? Shut.said(campaign, shut)
+        : Guarded.far(campaign, stand.here, [to, ...Undertakings.waits(campaign).reached]);
   }
   // The site the aim's step goes to, or is in, with nothing of it left open to the company as it stands
   // (AimLeading.rest): said so. Never where the step is something within it (hidden, to be learned, barred, the
