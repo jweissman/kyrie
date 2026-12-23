@@ -5,6 +5,7 @@ import { createRoot } from 'react-dom/client';
 import { ReaderApp } from './reader-app';
 import { Identity } from '../../src/presentation/identity';
 import { Look } from './look';
+import { RowWords } from './stage/row-words';
 import { BoardField } from './board-field';
 import { Tone } from './instrument/tone';
 import { Spectrum } from './spectrum/spectrum';
@@ -22,6 +23,8 @@ class ReaderMain {
     FlightRecorder.begin(); FlightWatch.start();
     // The tab's name is the game's (the build writes it into the page too), or the one the address asks for.
     const query = new URLSearchParams(location.search);
+    // A build walked before it ships fails at the first row that breaks the label's rule (DR-218; RowWords).
+    RowWords.strict = query.has('strict');
     document.title = Identity.spoken(Identity.named(query).game);
     // A design experiment, by the address: another face for the controls.
     const face = query.get('face');

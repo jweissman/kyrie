@@ -48,8 +48,8 @@ export class Attention {
             condition: Pip.condition({ afar: r.faint }) }} onClick={r.pick}
           {...r.choice ? { act: r.choice.id } : {}}
           {...r.mark?.tone ? { indicator: r.mark } : {}}
-          label={<>{r.glyph && <span className="row-glyph" aria-hidden="true">{r.glyph}</span>}{Typography.curl(r.label)}</>}
-          aside={r.note && Typography.curl(r.note)} />
+          label={Typography.curl(r.label)} aside={r.note && Typography.curl(r.note)}
+          extra={r.glyph && <span className="row-glyph" aria-hidden="true">{r.glyph}</span>} />
         {r.chosen && chosen && <Attention.Unfolded draw={draw} held={chosen} />}
       </li>)}
       {/* The row that turns the page: a row of the lens, as LensFocused's is, never a word of the page's own (OR-94). */}

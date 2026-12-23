@@ -8,11 +8,25 @@ import { Doable, type Row } from './doable';
 // the originating action and projection stage"). What the engine hands a client, stage by stage: the screen's acts
 // (each person's, thing's, way's, member's, carried thing's, the camp's), the glance's four and its offer and lenses,
 // and Doable's rows. A word standing alone (Act.alone) that is there must say something too: a client draws it in
-// place of the label, and an empty one had been drawn as nothing. The page's own gate is RowWords (web/reader).
+// place of the label, and an empty one had been drawn as nothing. A sign in its words is refused as no words are
+// (OR-8547). The page's own gate is RowWords (web/reader).
 export interface Unworded { act: string; stage: string; words: string }
 export class Worded {
   // Words a player can read: a letter or a digit, not only spaces and marks.
   static said(words: string | undefined): boolean { return !!words && /[\p{L}\p{N}]/u.test(words); }
+  // Whether its words hold a sign: an arrow, an emblem, a pictograph, a box or a bar (OR-8547; DR-218: "We should not
+  // mix icons into the label of a menu action item"; DR-252: an icon stands beside a row's label, never inside it).
+  // Punctuation and the marks of number (the dash, the ellipsis, ½, ×) are words' own.
+  static signed(words: string | undefined): boolean {
+    return !!words && /[\p{Extended_Pictographic}\u2190-\u21FF\u2300-\u23FF\u2460-\u2BFF\uE000-\uF8FF]/u.test(words);
+  }
+  // A page before play, its rows and its rail's marks (EnginePage), by the same check.
+  static page(page: { id: string; rows: readonly { id: string; label: string }[];
+    rail?: readonly { id: string; label: string }[] }): Unworded[] {
+    const out: Unworded[] = [];
+    for (const r of [...page.rows, ...page.rail ?? []]) { this.check(r.id, `page ${page.id}`, r.label, out); }
+    return out;
+  }
   static of(screen: Screen, glance?: Glance): Unworded[] {
     const out: Unworded[] = [];
     const acts: [string, Act[]][] = [['screen.people', screen.people.flatMap(p => p.acts)],
@@ -45,6 +59,6 @@ export class Worded {
     if (r.called !== undefined) { this.check(r.does ?? r.id, 'Doable (called)', r.called, out); }
   }
   private static check(act: string, stage: string, words: string | undefined, out: Unworded[]): void {
-    if (!this.said(words)) { out.push({ act, stage, words: words ?? '' }); }
+    if (!this.said(words) || this.signed(words)) { out.push({ act, stage, words: words ?? '' }); }
   }
 }

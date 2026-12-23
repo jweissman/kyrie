@@ -22,13 +22,14 @@ export interface RowParts {
   // Its indicator: an opportunity's, made only of the glance's witnesses (Attest); or a plain kind; or none.
   indicator?: Attested; plain?: Plain;
   label: ReactNode; aside?: ReactNode; number?: number; extra?: ReactNode;
-  // An emblem drawn in ink before its words (a spell's school: see Glyphs), never a tone.
+  // An emblem drawn in ink beside its words, right of them (a spell's school: see Glyphs), never a tone and never in
+  // the label (DR-252, OR-8547).
   glyph?: string;
   // What a second look at it says beyond its words (its title where its intent is drawn, why it bears its colour:
   // RowDepths), on its words' title, in plain words; more: on a touch screen, the way to it beside its words, in its
   // key's slot (SecondLook.Mark, OR-2270).
   look?: string; more?: ReactNode;
-  // A calling's figure before its words, the design system's at its icon size (FigureMark, OR-2512), in the row's ink.
+  // A calling's figure beside its words, the design system's at its icon size (FigureMark, OR-2512), in the row's ink.
   figure?: Figure;
 }
 export class ChoiceRow {
@@ -55,14 +56,14 @@ export class ChoiceRow {
         {...indicator?.tone ? { role: 'img', 'aria-label': indicator.words } : { 'aria-hidden': true }} />
       {/* A second look is said by the page's own look line (data-look-line), never a browser's hover text on a row of
           the four (the owner's playtest, 12 December, OR-8375); a reader that reads aloud still hears it. */}
-      <span className="n row-label" {...look ? { 'aria-description': look } : {}}>{figure
-        ? <Figures.View figure={figure} size="icon" className="row-figure" />
-        : glyph && <Glyphs.View id={glyph} className="row-glyph" />}{label}</span>
+      <span className="n row-label" {...look ? { 'aria-description': look } : {}}>{label}</span>
       {/* The icon group, right of the words and never by the indicator: a companion is its icon alone, wherever the
           row's indicator has one (TP-03); beside the words' one line, never on it, so that the line gives way first
-          (OR-8485). */}
-      {indicator?.companion && <span className="row-icons">
-        <Glyphs.View id="companion" className="led-icon" label="could join you" /></span>}
+          (OR-8485); and its emblem or figure, which had stood in the label before its words (OR-8547). */}
+      {(!!indicator?.companion || !!figure || !!glyph) && <span className="row-icons">
+        {figure ? <Figures.View figure={figure} size="icon" className="row-figure" />
+          : glyph && <Glyphs.View id={glyph} className="row-glyph" />}
+        {indicator?.companion && <Glyphs.View id="companion" className="led-icon" label="could join you" />}</span>}
       {aside && <RowAside.View>{aside}</RowAside.View>}
       {extra}
       {more}
@@ -103,6 +104,7 @@ export class ChoiceRow {
   static Link({ className, data, href, own, ...parts }: RowParts & { className?: string;
     data: Record<string, string | undefined>; href: string; own?: AnchorHTMLAttributes<HTMLAnchorElement> & Record<string, unknown> }) {
     if (!RowWords.said(parts.label)) { return RowWords.refuse(data.action ?? href, 'ChoiceRow.Link'); }
+    if (RowWords.signed(parts.label)) { RowWords.unsigned(data.action ?? href, 'ChoiceRow.Link'); }
     return <a className={ChoiceRow.classes(className)} href={href} {...ChoiceRow.data(data)} {...own}>
       <ChoiceRow.Parts {...parts} /></a>;
   }
