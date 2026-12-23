@@ -49,10 +49,10 @@ describe('someone brought', () => {
     const j = await start();
     expect(j.at('p__pinmen')).toBeUndefined();
     await j.play('^To the pantry$');
-    const told = await j.play('Lift the pot from behind the throne');
+    await j.play('Lift the pot from behind the throne');
     expect(j.at('p__pinmen')).toBe('p__pantry');
     expect(j.holds('bringing', 'p__pinmen', 'party')).toBe(false);
-    expect(told).toMatch(/pin-men/);
+    expect(j.latest).toMatch(/pin-men come at you/);
   }, 60000);
   it('comes from a rule to whom it names', async () => {
     const j = await start();

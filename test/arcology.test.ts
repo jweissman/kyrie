@@ -144,7 +144,7 @@ describe('the Count', () => {
     expect(House.n(j, 'errors', 'party')).toBe(1);
     expect(House.hum(j)).toBe(1);
     await j.play('Give the post your number: two');
-    expect(j.latest).toMatch(/The Usher comes at you/);
+    expect(j.latest).toMatch(/The Usher does not wait for a third: it comes off the stair/);
     expect(House.is(j, 'counted', 'party')).toBe(false);
     const k = await House.at('lodge', 'kahitude', 'warrior');
     await k.play('Give the post your number: one');

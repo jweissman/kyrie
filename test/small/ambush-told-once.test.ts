@@ -19,4 +19,19 @@ describe('an ambush lost', () => {
     expect(prelude?.response).toBe('The chain goes across the road. The grey troll comes at you!');
     expect(response ?? '').not.toContain('comes at you!');
   });
+  // The first beaten, what is said to come is the other of its name: told between the fights, not dropped as a repeat.
+  it('says that another of the same name comes, the first beaten', async () => {
+    const t = await Tiny.start(`
+      Place road "the salt road" is room at 0, 0 outdoors. Company party "You" of 1 at road.
+      Person one "the gutter thief" at road { Role "a thief". Ancestry human. Calling thief. Level 1. Peaceable. }
+      Person two "the gutter thief" at road { Role "a thief". Ancestry human. Calling thief. Level 1. Peaceable. }
+      Action stand "Stand against the thieves" at road { Time 1 minute. On success { Retract peaceable(one).
+        Retract peaceable(two). Assert assails(one, actor). Assert assails(two, actor). } Result "The chain drops.". }
+      Goal false.`, { horizon: ['inhabitants'], party: [{ name: 'Tam', raceId: 'human', classId: 'warrior', level: 12 }] });
+    await Played.leg(t.session, t.campaign.offered().find(o => o.id.startsWith('t__stand'))!.id);
+    const { prelude, combat } = t.campaign.history.at(-1)!;
+    expect(combat.filter(e => e.type === 'end' && e.outcome === 'fighters')).toHaveLength(2);
+    expect(prelude?.response).toBe('The chain drops. The gutter thief comes at you!');
+    expect(prelude?.onsets?.map(o => o.told)).toEqual([['The gutter thief comes at you!']]);
+  });
 });

@@ -53,6 +53,7 @@ describe('The Quiet in the Sky, under the count', () => {
 
   it('makes a ring of the dead for a fight with him', async () => {
     const j = await herald('reach-quiet-fight');
-    expect(await j.play('Draw on the herald')).toMatch(/come at you|make a ring/);
+    await j.play('Draw on the herald');
+    expect(j.latest).toMatch(/make a ring.*come at you/);
   }, 9000);
 });

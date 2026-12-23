@@ -180,7 +180,7 @@ describe('Hold One Season', () => {
     await j.waitUntil(() => j.holds('dark'), 'The company: Wait an hour', 12);
     expect(j.measure('season__dose', me)).toBeGreaterThanOrEqual(24);
     await j.play("To the holders' cord");
-    expect(j.page).toMatch(/wolves come at you/);
+    expect(j.page).toMatch(/The wolves have stopped keeping level\. They are coming in\./);
   }, 120000);
 
   it('J12, Saro: the light does not slow her, in the company or out of it', async () => {

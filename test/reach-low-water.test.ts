@@ -52,6 +52,7 @@ describe('Low Water, under the count', () => {
 
   it('can be fought in the dark of the wheel-room', async () => {
     const j = await reader('reach-low-water-fight');
-    expect(await j.play('Put out the reader')).toMatch(/comes? at you|Mind the gate/);
+    await j.play('Put out the reader');
+    expect(j.latest).toMatch(/comes? at you|Mind the gate/);
   }, 9000);
 });

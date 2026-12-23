@@ -49,6 +49,8 @@ export class BandNames {
     members: string[]): string | undefined {
     const kinds = new Set(members.map(id => creatures.get(id)?.raceId));
     const [race] = kinds;
-    return kinds.size === 1 && race ? Content.race(catalog, race)?.name.toLowerCase() : undefined;
+    // Without the article its author named it with ("an umber wolf": "The an umber wolf hits Tamsin").
+    const name = kinds.size === 1 && race ? Content.race(catalog, race)?.name.toLowerCase() : undefined;
+    return name?.replace(/^(a|an|the) /, '');
   }
 }

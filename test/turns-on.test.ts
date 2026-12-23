@@ -13,6 +13,7 @@ describe('someone turned against the company', () => {
     expect([j.holds('warned', 'ruff', 'party'), j.holds('assails', 'ruff', 'party')]).toEqual([true, false]);
     expect(j.offers('Warn Ruff off')).toBe(true);
     // Warned, the one wait is standing one's ground (OR-163: Engaged), and he comes on.
-    expect(await j.play('Stand your ground')).toContain('Ruff comes at you');
+    await j.play('Stand your ground');
+    expect(j.latest).toContain('Ruff comes at you with the cudgel.');
   }, 30000);
 });

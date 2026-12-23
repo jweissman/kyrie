@@ -41,7 +41,10 @@ describe('Conflict › A band answered more ways than one', () => {
     for (let i = 0; i < 30 && !t.world.related('seenThrough').length; i++) { await t.perform('wait_hour'); }
     expect(t.world.related('seenThrough').map(r => r.args)).toEqual([['t__cap', 'party']]);
     await t.perform('go(t__den_hall,t__den)');
-    expect(t.leaf.exchange!.lines.map(l => l.text)).toContain('The captain comes at you!');
+    // In the rule's own words, and once (OR-10563): not again as "The captain comes at you!" over the fight it lost.
+    const lines = t.leaf.exchange!.lines.map(l => l.text);
+    expect([lines[0], lines.filter(l => l.includes('comes at you'))]).toEqual(['A night has gone by since you told the '
+      + 'captain you were after the same thing, and the lie is known. There is no more talking now.', []]);
   });
   it('lied to badly (seed p0), falls on the company at once', async () => {
     const t = await start('p0');
