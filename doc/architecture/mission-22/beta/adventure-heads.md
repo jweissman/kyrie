@@ -56,6 +56,12 @@ would have, and are mended where they are decided:
 - *The order of the adventures begun.* An adventure whose whole joins its head is the last installed, wherever its head
   stood.
 
+Two pins moved. The wren trace's step checksums are written again (scripts/trace-repin.ts): the world they are of holds
+the heads now, and the trace comes to the same place, watch and words. test/page-paintings had read every person of the
+world as of one country; with the heads some of an adventure's people hang in a painting someone of the country's hangs
+in, as they did once come to, so it now holds the country's own people apart from each other, and each adventure's in
+theirs.
+
 test/consequence-census holds the rest: on s0, with all 59 heads, the page is the page without them, and at each of the 59
 ways in nothing of the adventure is on it. It holds too that no head's kind of thing has a name the country, its stories or
 another adventure uses, since a head that had one would be left out of the world.

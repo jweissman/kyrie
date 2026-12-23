@@ -8,6 +8,7 @@ import { Frontier } from '../src/world/frontier';
 import { Canon } from '../src/canon/canon';
 import { Likeness } from '../src/paintings/likeness';
 import { CompanyPortraits } from '../src/paintings/company-portraits';
+import { RegionIds } from '../src/region-ids';
 import { GeneratedWorld } from './support/generated';
 
 // Whom each painting a world's people are met in is of: every one person of a people the paintings are of, but the
@@ -70,8 +71,14 @@ describe('the people on a page', () => {
     // Both women's stories drawn, from a library that holds them (OR-10361: cov11's own rank draws no fever now).
     const cov11 = await Census.generated('cov11', 'kin', 'test/fixtures/fever-and-drover/library.json');
     const held = Census.take(cov11);
-    expect(Census.twice(held)).toEqual([]);
-    expect([...held.values()].flat().length).toBeGreaterThan(45);
+    // Nor in one an adventure's person is in, in their own country within this one, where any else fits them; each of
+    // whom is in the world from its start (AdventureHeads, OR-9541), more than the paintings there are for all.
+    const has = Set.prototype.has.bind(new Set(cov11.campaign.module.entities.map(e => e.id)));
+    const own = new Map([...held].map(([src, ids]) => [src, ids.filter(id => !RegionIds.province(id, has))]));
+    expect(Census.twice(own)).toEqual([]);
+    expect([...own.values()].flat().length).toBeGreaterThan(45);
+    const country = (id: string) => Census.country(cov11, id);
+    expect(Census.twice(held).filter(([, ids]) => new Set(ids.map(country)).size < ids.length)).toEqual([]);
     // The child's mother and the drover's wife are still painted, as women of their years: by the old masters, or
     // (one not of the folk they painted) in a portrait of her own people (CompanyPortraits, none of them a girl).
     for (const id of ['fever__mother', 'drover__wife']) {
