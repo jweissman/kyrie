@@ -730,8 +730,8 @@
 /* ---- The place's head gives way, never the rows nor the newest telling (OR-8718, the lead's call of 19 December; see
    HeadYield, which measures and chooses). Where the panel stands under the head, it is never less tall than what it
    must hold (--need: the newest paragraph whole and the rows under it), up to the zone's top; and where the head as it
-   is would stand in that room, it is set smaller (compact), then to its name, where and how deep, and the purse
-   (least), then lifted into the band over the safe zone, which nothing touched is in (lifted); as wide as what stands
+   is would stand in that room, it is set smaller (compact), then to its name, where, when and how deep, and the purse
+   (least; the hour stays in the heading once said, OR-9898), then lifted into the band over the safe zone, which nothing touched is in (lifted); as wide as what stands
    beside it leaves (--head-w), and at the very last cut at its foot (--head-h). The painting stays whole behind. Read
    from the page as HeadYield measures it (data-over: the head over the panel, as on a phone or an upright tablet),
    not from a size. ---- */
@@ -767,4 +767,4 @@
   line-height: 1.4; min-height: 1.4em; }
 .shell.scene-full .world-page.scale-scene[data-head] > .world-bar .sky-sense { margin-top: 2px; }
 .shell.scene-full .world-page.scale-scene:is([data-head="least"], [data-head="lifted"]) > .world-bar
-  :is(.chapter, .when .hour, .stage-aim, .sky-sense) { display: none; }
+  :is(.chapter, .stage-aim, .sky-sense) { display: none; }
