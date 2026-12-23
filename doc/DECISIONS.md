@@ -1872,6 +1872,12 @@ An install makes only what the code reads as it loads: the generated tables, the
 
 Source: asks/2026-12-28-bootstrap-disk.md. Capability: VI-platform/layers.feature. Rows: OR-7780.
 
+### DR-373 · No question word stands as an object · 2026-12-04 · active
+
+"[...] using a question word as 'quasi-indirect' direct object which I'd like to forbid from all human facing writing in the project, docs or adventure or comment or anything else". Name the thing: "Deem rolls dice and works out expressions", never "Deem generates what no one wrote by hand". It had been held for the rows of a menu alone. New writing keeps it; the old is mended as it is touched.
+
+Source: asks/2026-12-28-found-in-transcripts.md. Capability: IV-experience/narration.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

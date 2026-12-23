@@ -156,3 +156,12 @@ Feature: Creatures with lore
     Spec: test/features/world/bestiary-pages.pin.test.ts
     In: World › The bestiary read as a design instrument
     Test: gathers what an entrance holds and invites a reader in, from the book's own entries (OR-9723)
+
+  @OR-10790 @P3 @direction
+  Scenario: A colour is one thing, whatever creature has it
+    Wanted: Fire affinity and fire lineage are one trait, not two, and a colour variation gives its breath and
+      its ward to any kind it is laid on: a red hyena-folk breathes fire. Today each lineage is a trait beside
+      its affinity, and the red variation is for dragons alone | the owner, 29 November: "there's no separate
+      'lineage' concept"; found in the transcripts and never filed (asks/2026-12-28-found-in-transcripts.md)
+    Status: open (28 Dec)
+    When: M23, Game
