@@ -69,7 +69,7 @@ export class LedAgain {
       .map(c => [c, new Set([a.why, ...whys.get(a.choice) ?? []])] as const))));
   }
   private static following(campaign: CampaignView): string {
-    const f = campaign.tickState.current.following;
+    const f = campaign.following;
     return f?.chosen ? f.id : '';
   }
   static of(campaign: CampaignView): LedAgain {

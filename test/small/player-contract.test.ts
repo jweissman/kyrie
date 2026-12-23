@@ -68,11 +68,11 @@ describe('the campaign as the player reads it', () => {
       // @ts-expect-error Its record is read, never added to.
       view.history.push(...back.history);
       // @ts-expect-error The aim followed is read, never changed.
-      view.tickState.current.following = undefined;
+      view.following = undefined;
       // @ts-expect-error The clock is read, never moved.
       view.readout.elapsed = 0;
       // @ts-expect-error The creatures are read, never put in.
-      view.tickState.creatures.insert(back.readout.creatures[0]!);
+      view.creatureStore.insert(back.readout.creatures[0]!);
     }];
     expect(changing).toHaveLength(1);
     expect(view.world.one('at', view.playerActor!)).toBe('t__yard');

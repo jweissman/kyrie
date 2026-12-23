@@ -237,7 +237,7 @@ export class PlayerView {
   // the revision, which asks for every act on offer: a journey's leg reads it for what it saw on the way, and builds no
   // frame (OR-1361).
   static chronicle(campaign: CampaignView): readonly ChronicleEntry[] {
-    const actor = this.actor(campaign), log = campaign.history, { creatures } = campaign.tickState;
+    const actor = this.actor(campaign), log = campaign.history, { creatureStore: creatures } = campaign;
     const key = [log.length, log.at(-1), campaign.installations.length, creatures, creatures.version, actor];
     const kept = PlayerRevision.keeping ? this.chronicled.get(campaign) : undefined;
     // Used again inside a reading under way, read there as everything is (see CampaignReading).

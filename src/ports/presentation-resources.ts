@@ -41,7 +41,7 @@ export interface Peopled {
   readonly readout: { readonly seed: string; readonly inhabitants: Readonly<Record<string, readonly string[]>>;
     readonly creatures: CreatureStore['live'] };
   // The placements that may wait, each with its modules (PendingPlacements).
-  readonly tickState: { readonly current: { readonly waits?: readonly { id: string; modules: string[] }[] } };
+  readonly waits: readonly { id: string; modules: string[] }[] | undefined;
 }
 export interface SittingResources {
   painted(campaign: Peopled, id: string): boolean;

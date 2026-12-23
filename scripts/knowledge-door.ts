@@ -6,7 +6,7 @@
 // counted here by file and by kind, and each count may only fall (test/small/knowledge-door, against ratchets.json):
 //   world      the campaign's world reached for (`campaign.world`, `c.world`, `context.world`)
 //   facts      a world asked a question (`world.test(…)`, `w.related(…)`, `world.one(…)`)
-//   creatures  the creature store read (`tickState.creatures`, `readout.creatures`)
+//   creatures  the creature store read (`campaign.creatureStore`, `readout.creatures`)
 //   rules      the module's rules read back (`module.rules`, `.observations`, `.pursuits`, `.relations`)
 // Comments are not counted. A fall is written back with --write so that the count holds the gain.
 //   bun scripts/knowledge-door.ts [--write] [--kinds]
@@ -41,7 +41,7 @@ export class KnowledgeDoor {
   static readonly kinds: Record<DoorKind, RegExp> = {
     world: /\b(?:campaign|c|context)\.world\b(?!\s*[(:])/g,
     facts: /\b(?:world|w)\.(?:test|one|related|relatedTo|relates|measured|measuresOf|of|number|apply)\(/g,
-    creatures: /\b(?:tickState|readout)\.creatures\b/g,
+    creatures: /\b(?:(?:tickState|readout)\.creatures|campaign\.creatureStore)\b/g,
     rules: /\bmodule\.(?:rules|observations|pursuits|relations)\b/g,
   };
   static read(root = '.'): DoorFile {
