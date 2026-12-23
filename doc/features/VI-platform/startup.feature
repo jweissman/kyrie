@@ -477,7 +477,11 @@ Feature: Start-up and loading
       generation setting's formulas are read ahead by the install (test/small/kept-formulas; 185 read by the grammar at a
       start, 132 ms, now 51, 24 ms), and the first aims read a town's rooms from the troubles drawn, not from its whole
       undertown written (test/small/first-aims-rooms; 33 ms a town, now under 1); and the setting's catalogs are
-      checked by the specs and `kyrie validate`, not again as each life begins (test/small/content-valid; about 70 ms). What the one hex does not need is
+      checked by the specs and `kyrie validate`, not again as each life begins (test/small/content-valid; about 70 ms).
+      On CI, on two runners of one speed (nightlies 51334549285 and 51346670379), the start into a kept country fell
+      from 1345 to 1141 ms: drawing 254 to 215, who comes installed 589 to 542 (creatures 63 to 32). The start of a
+      country drawn afresh did not move, 3443 and 3415 ms, startSteady 211 both times, so this row's fall is still to
+      be shown there. What the one hex does not need is
       held back or comes in when it is come to, but the fall it was closed on was not the start's: startRatio, the start over a rehearsed
       fight, went from 1363 to about 704 as the fight grew slower with the SRD's spells (2.8 to 3.84 ms before noon of
       22 December, 3.6 to 7.46 after; OR-10492), while the start itself read 3353 to 3752 ms before and 3202 to 4959
