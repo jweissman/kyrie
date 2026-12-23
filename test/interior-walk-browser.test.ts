@@ -63,6 +63,17 @@ class Interior {
   static readonly within = { compass: 1, map: 0, out: 1, marked: 1 };
   async told() { return (await this.d.inspect()).log.length; }
   async place() { return (await this.d.inspect()).place?.id; }
+  // A fight fought to its end by the company's own tactics (T), and gone on from; none where it was foregone.
+  async fought() {
+    for (let guard = 0; guard < 80; guard++) {
+      const state = await this.d.inspect();
+      if (state.mode !== 'combat') { return; }
+      if (state.combat?.outcome || state.choices.some(c => c.id === 'onward')) {
+        await this.d.pick(c => c.id === 'onward', 'go on'); return;
+      }
+      if (state.combat?.ours) { await this.d.key('t'); } else { await this.page.waitForTimeout(40); }
+    }
+  }
 }
 
 describe.skipIf(!process.env.KYRIE_BROWSER)('the interior walk, in the browser', () => {
@@ -134,10 +145,12 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the interior walk, in the browser',
     }
     await w.shot('05-a-thing-looked-at');
     if (await w.count('.glance .lens')) { await d.click('.rail-mark.opens-look'); }
-    // The rats fought in one act (Foregone), then the nest's buck on the fight's page, struck by
-    // the hand's own Attack: a target chosen for the blow, and another from one turn to the next, where more than one
-    // stands (test/interior-walk changes it headlessly).
+    // The rats fought on the fight's page by the company's own tactics: on the SRD's bodies (DR-367) a first-level
+    // warrior beats two of one hit point, but may take five of his twelve for it, so it is no fight foregone. Then
+    // the nest's buck, struck by the hand's own Attack: a target chosen for the blow, and another from one turn to the
+    // next, where more than one stands (test/interior-walk changes it headlessly).
     await d.pick(c => c.id === 'region__s2_u_rats/0:Attack', 'the rats');
+    await w.fought();
     expect((await d.inspect()).mode).not.toBe('combat');
     await w.to('region__s2_u_nest');
     await d.pick(c => c.id === 'region__s2_u_buck/0:Attack', 'the buck');
