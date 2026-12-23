@@ -559,7 +559,7 @@ SCENE THE YARD at yard
 * when the riders are in the yard and Morrow holds the mill:
     RIDERS. Captain! To the gate!
     *Six riders tumble out of the barn, belts in their hands.*
-* Tell Morrow he has no right to the mill [when Morrow is in the yard and Morrow holds the mill and the talk is untried and you have grounds against Morrow; persuasion against temper 16, or 7 when the bell-rope is cut; 5 minutes; cost: Talked round, he rides off whole. Fail, and he comes at you.]
+* Tell Morrow he has no right to the mill [when Morrow is in the yard and Morrow holds the mill and the talk is untried and you have grounds against Morrow; persuasion against temper 16, or 7 when the bell-rope is cut; 5 minutes; cost: Talked round, he rides off whole. Fail, and he has heard enough.]
     success: *Morrow hears you out, his axe on his shoulder.* (Morrow rides off talked round) (the lord's share is kept for the reeve) -> back
         MORROW. The lord's share, is it? And the lord's men on my heels for ever, for a sack of pennies.
         *He spits. His band saddles, and they splash away over the ford.*

@@ -247,7 +247,8 @@ export interface Screen {
   title: string; clock: string; elapsed: number; running: boolean;
   // Who is warning the company off where it stands, and the minutes they will wait (see Patience).
   // also: any others warning it off there too.
-  warned?: { by: string; left: number; id?: string; also?: string[] };
+  // toward: the acts put to them, which are no wait to them (Patience.toward).
+  warned?: { by: string; left: number; id?: string; also?: string[]; toward?: string[] };
   // What the company has entered into that is not a threat, and who or what is in it with it (see Engagement).
   // table: where it is a card table (the arcana's Fog), the hand as it stands, for a client to draw (see Engagement).
   engaged?: { id: string; also?: string[]; table?: CardTable };
