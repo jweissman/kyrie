@@ -481,12 +481,6 @@ Feature: Start-up and loading
       On CI, on two runners of one speed (nightlies 51334549285 and 51346670379), the start into a kept country fell
       from 1345 to 1141 ms: drawing 254 to 215, who comes installed 589 to 542 (creatures 63 to 32). The start of a
       country drawn afresh did not move, 3443 and 3415 ms, startSteady 211 both times, so this row's fall is still to
-      be shown there. What the one hex does not need is
-
-      undertown written (test/small/first-aims-rooms; 33 ms a town, now under 1). What the one hex does not need is
-
-      checked by the specs and `kyrie validate`, not again as each life begins (test/small/content-valid; about 70 ms). What the one hex does not need is
-
       be shown there. Sampled (28 December), a drawn start has no one cut left in it: copying and writing out what is
       made (JSON, clones) is about a sixth of it, spread over dozens of callers at about 1% each, and no function of
       the game's own takes more than about 1% itself. Its fall is to come from making less, not from a faster part. What the one hex does not need is
@@ -618,6 +612,19 @@ Feature: Start-up and loading
       In r5, restoring the same prefix of a list once per opening reduced entries across distinct
       slot arrays from 801,043 to 349,932 on the golden start. Job 156756061628, test/start-snapshot-world
       and test/lazy-placements. See design-lazy-activation.md for the timing and limits.
+    When: M22-beta, Instruments
+
+  @OR-10800 @P1 @requirement
+  Scenario: A world drawn in the page comes to its first frame in a second and a half
+    Wanted: A life made in creation has its world drawn in the page, and waits for it: 5998 ms from Play to the first
+      frame on nightly 51427434995, 9453 on 51455836131, whose runner was 1.45 times slower; from a local file
+      7.6 to 8.0 s and 11.1 to 12.0 (test/play-first-act-browser, the same two). The target is 1500 (BRIEF §4, a
+      direction and not the bar, DR-286). Its two largest parts: the country drawn, and drawn again for its texts,
+      some 2.6 s; its people placed, 1.7 to 2.2 s. The opening's own first page stands over the wait | split from
+      OR-1138 and OR-23, 28 December (speed-1228)
+    Status: open (28 Dec)
+    Note: held from growing by test/world-in-the-page-browser's `drawn` (test/world-in-the-page.json), which only falls
+    How: the country drawn once, its texts made from the first drawing; then its people placed as they are come to
     When: M22-beta, Instruments
 
   @OR-10491 @P2 @requirement
@@ -919,8 +926,16 @@ Feature: Start-up and loading
 
   @OR-8500 @P1 @defect
   Scenario: No press waits behind the country beyond being drawn ahead
+    Spec: test/small/drawn-ahead-turns.test.ts
+    In: a country drawn ahead
+    Test: hears what is waiting between its writers, and is the country drawn whole
     Wanted: The country beyond a march-stone is drawn ahead while the player reads (Frontier.prepare, WorldAssembler.beyond), and its writing (CountryWritten.write: RegionWriter's body, the region's templates matched as text) is one block of 0.4-0.55 s in the engine's worker. An act pressed then waits for it: 0.23-0.6 s before the worker hears it (the press's crossing, Timings.crossed), the browser walk's p99 of 0.6 s where its median is 60 ms. Acceptance: no block over 50 ms in the worker while a country is drawn ahead (its writers given a turn of the loop between them, or the drawing done in a worker of its own), the walk's p99 wait under 50 ms | the lead's browser spikes, 13 December (the owner: "keep pushing here very decisively"): kite's 40-step wander in Chromium, scripts/journey-browser.ts with its crossing columns and --worker-profile
-    Status: open (13 Dec)
+    Status: closed (28 Dec, speed-1228): the block is gone. The drawing is done a part at a time and gives the loop a
+      turn wherever it has held it 12 ms (src/world/turns.ts), as the row asked: its land, its towns, its works, each
+      writer after them and each file read. Kite's southern country, asked on the map, the worker's bundle in V8, three
+      runs of each alternated at load 12 to 14: the longest hold 1625, 2148 and 1791 ms before and 118, 150 and 146
+      after. The country is the one drawn whole, file for file. The acceptance's 50 ms is not shown: what still holds
+      the loop longer is OR-10803. · before: open (13 Dec)
     How: RegionWriter's writers sequenced with a turn between (an async body for drawing ahead alone, the start's kept synchronous), or the drawing moved to a worker of its own (OR-8470's boundary); measured by scripts/journey-browser.ts --think 1000, the crossing's `to` column
     When: M22-beta, Instruments
 
