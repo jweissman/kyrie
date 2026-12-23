@@ -6,7 +6,7 @@ import { RunnerFight } from '../src/cli/runner-fight';
 import { RunnerOffer } from '../src/cli/runner-offer';
 import type { PlaySession } from '../src/session/play-session';
 import { Draw } from '../src/autoplay/draw';
-import { PlaceShelter } from '../src/campaign/place-shelter';
+import { PlaceShelter } from '../src/narrative/place-shelter';
 import { LedUnchosen } from '../src/presentation/led-unchosen';
 import { Engagement } from '../src/presentation/engagement';
 import { AsMeant } from '../test/support/as-meant';

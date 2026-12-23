@@ -1,10 +1,9 @@
 import { RuleConstants } from '../ports/rule-constants';
 import { FictionalTime } from '../time/fictional-time';
 import type { Recovery } from '../rules/daily-uses';
-import type { Operator } from './planner';
 import type { CampaignActor } from './definition';
 import type { CreatureStore } from '../creature-store';
-import { type Call, type Module, type World, ModuleWriter, ObservationText } from 'kyr-lang';
+import { type Operator, type Call, type Module, type World, ModuleWriter, ObservationText } from 'kyr-lang';
 import type { CombatEvent } from '../model';
 import { FieldUse } from './field-use';
 import { Items } from './items';

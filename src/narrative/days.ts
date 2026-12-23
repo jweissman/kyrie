@@ -3,7 +3,7 @@ import type { CampaignEvent } from '../record';
 import { Voice } from './voice';
 import { Editor } from './editor';
 import { Journeys } from './journeys';
-import { PlaceShelter } from '../campaign/place-shelter';
+import { PlaceShelter } from './place-shelter';
 import type { Voiced } from './telling';
 
 // The day's turn as a wait comes to it (data/voice/day.json): first light, or dark, told by where the company waits

@@ -1,4 +1,4 @@
-import type { Operator } from './planner';
+import type { Operator } from 'kyr-lang';
 
 // Whether a rest's shelter still holds when the rest ends: a rough rest anywhere, a rest at a site that is restful and
 // not closed. An action that is no rest is always safe. `holds` asks the world a relation of the site (Campaign.shelter

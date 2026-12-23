@@ -2,7 +2,7 @@ import { PresenterNode } from './presenter-graph';
 import { HexBoundary } from '../hex-boundary';
 import type { ItemCatalog } from '../item-catalog';
 import { ItemKnown } from './item-known';
-import { Valuable } from '../campaign/valuable';
+import { Valuable } from '../narrative/valuable';
 import type { CampaignView } from '../campaign-view';
 import { DeclaredReads, type Predicate, type Call, type Operator, ModuleWriter, ObservationText, WorldReceipts, type World } from 'kyr-lang';
 import { Outcome } from './outcome';

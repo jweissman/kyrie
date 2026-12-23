@@ -6,10 +6,9 @@
 //   the move against the world's size: the world grown by facts of the relation the move writes, and of another;
 //   many journey commitments: N parties placed at the walk's places, each advanced one leg, one at a time and all in
 //   one transaction, and the rules the world asks after them.
-import type { World, Change } from 'kyr-lang';
+import type { Operator, World, Change } from 'kyr-lang';
 import { ModuleWriter } from 'kyr-lang';
 import type { Campaign } from '../../src/campaign/campaign';
-import type { Operator } from '../../src/campaign/planner';
 import { Journey } from '../../src/campaign/journey';
 import { HostTransitions } from '../../src/campaign/host-transitions';
 import { CampaignTick } from '../../src/campaign/campaign-tick';

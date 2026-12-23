@@ -1,8 +1,7 @@
 import type { CampaignView } from '../campaign-view';
-import type { Operator } from '../campaign/planner';
 import type { Focus, Conversation } from '../session/focus';
 import { CampaignReading } from './campaign-reading';
-import { WorldReads } from 'kyr-lang';
+import { type Operator, WorldReads } from 'kyr-lang';
 
 // What the session holds of the player's view apart from the world (the sixth review's second step, 28 November): what
 // the company attends to (the place and its page, or someone talked with, their page and whether their wares are open)

@@ -7,7 +7,7 @@ import { Costs } from '../costs'; import { RuleWords } from '../narrative/rule-w
 import type { CampaignView } from '../campaign-view'; import { ConsequencesRead, type CampaignEvent } from '../record';
 import { SecondPerson } from './second-person';
 import type { Observation, Shelter, WorldDelta } from 'kyr-lang';
-import { PlaceShelter } from '../campaign/place-shelter';
+import { PlaceShelter } from '../narrative/place-shelter';
 import type { Screen, TargetRow } from './screen-types';
 import { ActionFeedbackView, type ActionFeedback, type Tally } from './action-feedback';
 import { FictionalTime } from '../time';

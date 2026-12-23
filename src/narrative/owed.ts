@@ -1,6 +1,6 @@
 import type { CampaignView } from '../campaign-view';
 import type { Change, Module, Operator, World } from 'kyr-lang';
-import { Valuable } from '../campaign/valuable';
+import { Valuable } from './valuable';
 import type { ItemCatalog } from '../item-catalog';
 
 // Who has something for the company now (the owner, 7 November: the wagoner got out of the ditch would pay two coin

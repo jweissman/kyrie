@@ -9,8 +9,9 @@ import { KnowledgeDoor } from '../../scripts/knowledge-door';
 // --write`) so that the count holds the gain. The projector's parts and the diagnostic tools are named in the
 // manifest, each with why, and the calls through which the projection crosses are listed beside it.
 // Its scope is every folder of the player layer, as scripts/layers.ts places them (session, presentation, ui, frame,
-// narrative, creation), and the readings the runtime makes only for the screen (KnowledgeDoor.forScreen: NightSky,
-// PlaceShelter, Valuable), counted at their own files. Until 15 December it counted presentation and ui alone, so that
+// narrative, creation). NightSky, PlaceShelter and Valuable, which only the screen and its tellings ask, stood in the
+// campaign and were counted at their own files there; they are the player's own since 28 December (OR-10487), each
+// count with its file, as it was. Until 15 December it counted presentation and ui alone, so that
 // the cycles' move of Owed to narrative and the night sky to campaign took five reads out of the count unmended
 // (601 by the move, from 606). That measure was unsound, and the count rose once, on 15 December, by the scope's
 // widening alone (601 -> 815: narrative 112, session 83, frame 11, the screen's readings in campaign 8), with no
@@ -28,10 +29,5 @@ describe('the world read outside the knowledge boundary\'s one door', () => {
     expect(Object.entries(kept.manifest).filter(([f, why]) => !existsSync(f) || !why.trim()).map(([f]) => f))
       .toEqual([]);
     expect(kept.crossing.length).toBeGreaterThan(0);
-  });
-  it('counts the readings made for the screen, each with why, which nothing beneath the player imports', () => {
-    expect(Object.entries(KnowledgeDoor.forScreen).filter(([f, why]) => !existsSync(f) || !why.trim()).map(([f]) => f))
-      .toEqual([]);
-    expect(KnowledgeDoor.beneath()).toEqual([]);
   });
 });
