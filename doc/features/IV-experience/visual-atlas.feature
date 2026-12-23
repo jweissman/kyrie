@@ -133,6 +133,14 @@ Feature: Paintings by terrain, subject, season, weather and light
   @OR-8539 @P1 @defect
   Scenario: A lens chosen stays chosen across screens and acts
     Wanted: Lens selections are lost when the screen changes or an act is done; they are part of the HUD, not the scene. Acceptance: a lens chosen stays chosen across acts, screens and a page drawn again, until the player puts it away | the owner, 13 December, night (asks/2026-12-13-rail-and-sheet.md (archived: docs-decisions-2026-12-28))
-    Status: open (13 Dec)
+    Spec: test/small/lens-held.test.ts
+    In: a lens chosen
+    Test: stays chosen across an act, a walk and a game taken up again, till it is put away
+    Status: closed (28 Dec, defects-1228): the lens turned on is the session's (PlaySession.lens), told by the
+      client and said in every frame's question, kept with the game: across acts, across screens and a page drawn
+      again (a reload takes up the game kept) it is drawn over every place at rest that holds something for it, the
+      scene as at rest where it holds nothing, until the player puts it away or turns to their own page (one lens at
+      a time, OR-9216); the terminal keeps it so too. The runner's lens stays a question asked once, and the
+      Spectrum has no lens to keep · before: open (13 Dec)
     How: the chosen lens held by the session (as attention is: SessionAttention), never by the page alone
     When: M22-beta, Game

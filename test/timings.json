@@ -2722,6 +2722,7 @@
     "test/small/aim-met-said.test.ts": 1801,
     "test/small/talk-rows-keep-order.test.ts": 521,
     "test/small/way-back-goes-on-back.test.ts": 1712,
-    "test/small/way-past-a-band.test.ts": 2330
+    "test/small/way-past-a-band.test.ts": 2330,
+    "test/small/lens-held.test.ts": 2200
   }
 }

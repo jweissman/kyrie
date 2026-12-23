@@ -1,0 +1,86 @@
+import { describe, expect, it } from 'bun:test';
+import { Tiny } from '../support/tiny';
+import { EngineHost } from '../../web/engine/engine-host';
+import { PlaySession } from '../../src/session/play-session';
+import { QuestionMenu } from '../../src/frame/question-menu';
+import { RailMarks } from '../../src/frame/rail-marks';
+import { MenuTree } from '../../src/frame/menu-tree';
+import type { Frame } from '../../src/creation/protocol';
+import type { ReaderApp } from '../../web/reader/reader-app';
+import { Explorer } from '../../web/reader/stage/explorer';
+import { LensHeld } from '../../web/reader/stage/lens-held';
+
+// A lens chosen stays chosen (OR-8539; the owner, 13 December: lens selections "are lost when the screen changes or an
+// act is done; they are part of the HUD, not the scene"): the session's, as what is attended is, so that every frame
+// says it, whatever is done and wherever the company goes, and a game taken up again; until the player puts it away.
+const lane = `
+  Place yard "the yard" is room at 0, 0 outdoors.
+  Place byre "the byre" is room at 1, 0.
+  Place loft "the loft" is room at 2, 0.
+  Passage gate "the gate" is path between yard and byre.
+  Passage ladder "the ladder" is path between byre and loft.
+  Company party "You" of 1 at yard.
+  Thing cart "a cart" at yard { State laden "A cart stands laden.". State empty "The cart is empty.".
+    Change unload "Unload the cart" from laden to empty. }
+  Thing crib "a crib" at loft { State full "A crib of hay.". State bare "The crib is bare.".
+    Change strew "Strew the hay" from full to bare. }
+  Goal false.`;
+// The page over the engine's own host: the state a lens reads, each frame settled as the page settles it.
+class Page {
+  lens?: ReaderApp['lens'];
+  state: Record<string, unknown> = { open: [], keyed: false, cursor: 0 };
+  readonly engine: { request: (r: Parameters<EngineHost['handle']>[0]) => Promise<unknown> };
+  constructor(private readonly host: EngineHost, frame: Frame) {
+    this.engine = { request: this.host.handle.bind(this.host) };
+    this.framed(frame);
+  }
+  get app(): ReaderApp { return this as unknown as ReaderApp; }
+  get frame(): Frame { return this.state.frame as Frame; }
+  get menu() { return QuestionMenu.drawn(this.frame, 'here', []); }
+  get on(): unknown { return this.state.exploring; }
+  setState(s: Record<string, unknown>) { this.state = { ...this.state, ...s }; }
+  framed(frame: Frame) { this.setState({ frame, exploring: undefined, open: [] }); LensHeld.told(this.app); }
+  async does(label: string) {
+    const { place, resting } = this.frame.question!, all = [...place!.rows, ...MenuTree.opened(resting!, []).choices];
+    const c = all.find(x => x.label.includes(label) && x.command)!;
+    this.framed(await this.host.handle({ kind: 'perform', command: c.command! }) as Frame);
+  }
+}
+const begun = async () => {
+  const t = await Tiny.start(lane, { horizon: ['probing'] }), host = new EngineHost(() => undefined);
+  return { t, page: new Page(host, host.adopt(t.session)) };
+};
+describe('a lens chosen', () => {
+  it('stays chosen across an act, a walk and a game taken up again, till it is put away', async () => {
+    const { t, page } = await begun();
+    Explorer.open(page.app, 'go');
+    expect([page.on, t.session.lens]).toEqual(['go', 'places']);
+    await page.does('Unload the cart');
+    expect([page.on, page.frame.question?.lens]).toEqual(['go', 'places']);
+    await page.does('To the byre');
+    expect([page.frame.screen.place.name, page.on]).toEqual(['the byre', 'go']);
+    // Every client reads it on the rail as the engine lists it.
+    expect(RailMarks.on(RailMarks.of(page.frame))).toBe('compass');
+    const kept = JSON.parse(JSON.stringify(t.session.checkpoint())) as ReturnType<PlaySession['checkpoint']>;
+    const host = new EngineHost(() => undefined), again = PlaySession.resume(kept);
+    expect(new Page(host, host.adopt(again)).on).toBe('go');
+    Explorer.open(page.app, undefined);
+    expect([page.on, t.session.lens]).toEqual([undefined, undefined]);
+    await page.does('To the loft');
+    expect(page.on).toBeUndefined();
+  });
+  it('is drawn wherever it holds something, and is still the player\'s past a place where it holds nothing', async () => {
+    const { t, page } = await begun();
+    Explorer.open(page.app, 'look');
+    await page.does('To the byre');
+    expect([page.on, t.session.lens]).toEqual([undefined, 'things']);
+    await page.does('To the loft');
+    expect(page.on).toBe('look');
+  });
+  it('gives way to the place\'s own page turned to: one lens at a time', async () => {
+    const { t, page } = await begun();
+    Explorer.open(page.app, 'go');
+    await t.session.command({ key: 'focus:page:1', quiet: true });
+    expect(t.session.lens).toBeUndefined();
+  });
+});

@@ -4,6 +4,7 @@ import type { Attested } from '../../../src/presentation/attest';
 import { Glyphs } from '../creation/glyphs';
 import { Guidance } from '../guidance';
 import { SecondLook } from './second-look';
+import { LensHeld } from './lens-held';
 import { RailMarks } from '../../../src/frame/rail-marks';
 
 // The lenses folded behind one faceted diamond (OR-1084, the owner, 26 November: "fade the lenses rail in the resting
@@ -35,6 +36,8 @@ export class Folded {
   static toggle(app: ReaderApp) {
     const s = app.state, here = s.frame?.screen.place.id;
     if (!Folded.holds(app)) { return; }
+    // Folded, the lens on is put away with them.
+    if (Folded.open(app)) { LensHeld.choose(app); }
     app.setState(Folded.open(app) ? { rail: undefined, folded: here, exploring: undefined, talking: false }
       : { rail: here, folded: undefined });
   }

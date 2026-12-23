@@ -49,7 +49,8 @@ export class RailMarks {
   // scene (the page's), its mark then the way back to where the company is, and the place's own marks put away.
   // open: the lens a client holds open over the scene (the page's Talk, Look, Wait or the compass's places), which
   // takes no time and changes no world: one lens is on at a time (OR-9216; the owner, 21 December: "multiple lenses
-  // can be selected at once"), the one open over the scene, else the person lens where its page is the question's.
+  // can be selected at once"), the one open over the scene (said by the client that draws it, else the one the session
+  // holds, OR-8539), else the person lens where its page is the question's.
   static of(frame: Framed | undefined, at: { onMap?: boolean; open?: RailLens } = {}): RailList {
     if (!frame) { return { marks: [], gathered: false }; }
     const marks = RailMarks.standing(frame, at).map(m => ({ ...m, covers: RailMarks.covered[m.part] }));
@@ -58,7 +59,9 @@ export class RailMarks {
   // Its marks as they stand here, in order.
   private static standing(frame: Framed, at: { onMap?: boolean; open?: RailLens }): Bare[] {
     const rail = frame.leaf.glance?.rail, place = at.onMap ? undefined : frame.question?.place;
-    const marks: Bare[] = [], open = at.onMap ? undefined : at.open;
+    const held = frame.question?.lens, chosen = 'open' in at ? at.open : held && frame.leaf.glance?.lenses?.[held]
+      && Surfaces.railed[held];
+    const marks: Bare[] = [], open = at.onMap ? undefined : chosen;
     if (!at.onMap) {
       marks.push(...RailMarks.lenses(frame).map(m => m.part === open ? { ...m, on: true as const } : m));
     }

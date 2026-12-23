@@ -77,7 +77,7 @@ interface Turn {
   // commanded: the last command's own result (OR-9503), whose projection the scene's screen is built on.
   told?: Told; commanded?: Commanded;
   current?: { screen: Screen; leaf: ReturnType<typeof Narrator.leaf>; question?: Question };
-  scene?: TerminalScene; helped?: boolean; attended?: boolean; profile?: { world?: number }; lens?: Lens;
+  scene?: TerminalScene; helped?: boolean; attended?: boolean; profile?: { world?: number };
   // The page of the lens the turn stands on (LensQuestion.key), turned by its rows (TerminalLens); none, its first.
   lensAt?: string;
   // The last act and how long the engine took over it, for the oracle (OR-1151).
@@ -263,7 +263,7 @@ export class Terminal {
       if (!turn.current) { turn.current = this.scene(session, turn); turn.spaced = false; }
       const { screen, leaf } = turn.current;
       const offered = TerminalDepths.deepened(this.foreground(session, leaf.glance, screen,
-        { ...turn.current.question ? { question: turn.current.question } : {}, lens: turn.lens, opened: turn.opened,
+        { ...turn.current.question ? { question: turn.current.question } : {}, lens: session.lens, opened: turn.opened,
           travel: leaf.travel, ...turn.lensAt ? { lensAt: turn.lensAt } : {} }), turn.current.question);
       this.next(leaf.glance?.next, screen, { all: offered.all, human });
       const answer = human ? await this.picked(input, offered, { turn, session })
@@ -367,7 +367,7 @@ export class Terminal {
     if (answer === 'help' || answer === '?') { console.log(Terminal.commands); return true; }
     // A lens: what is led with, by kind (things, people, places, time); here, the scene's own. It takes no time.
     if (Terminal.lenses.has(answer)) {
-      turn.lens = answer === 'here' ? undefined : answer as Lens; turn.opened = undefined; turn.lensAt = undefined;
+      session.lens = answer === 'here' ? undefined : answer as Lens; turn.opened = undefined; turn.lensAt = undefined;
       return true;
     }
     if (answer === 'map') { TerminalBooks.map(session); return true; }
@@ -459,7 +459,8 @@ export class Terminal {
       turn.last = { label: choice.name, command: choice.id, timing: { engine: Math.round(performance.now() - began) } };
       if (choice.id.startsWith('travel:')) { TerminalBooks.legs(session); }
       turn.told = done.telling().told(choice.name);
-      if (turn.told.moved) { turn.lens = undefined; turn.lensAt = undefined; }
+      // The lens is the player's till they put it away (PlaySession.lens, OR-8539); another place, its first page.
+      if (turn.told.moved) { turn.lensAt = undefined; }
       turn.current = undefined;
     } catch (error) {
       if (error instanceof Error && error.message === quitPlay) { return false; }
