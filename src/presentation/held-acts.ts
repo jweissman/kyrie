@@ -3,6 +3,7 @@ import type { Screen } from './screen-types';
 import { AimSaid } from './aim-said';
 import { Engaged } from './engaged';
 import type { Promoted } from './glance-types';
+import { Promotion } from './promotion';
 
 // A row that may be a way: its command, its exit, its choice, and the aim it is drawn for.
 type Way = { choice: string; command?: string; exit?: string; aim?: string };
@@ -10,6 +11,10 @@ type Way = { choice: string; command?: string; exit?: string; aim?: string };
 interface Confined { here: ReadonlySet<string>; beyond: ReadonlySet<string> }
 // The journey held by the host (see EngineHost.bound), and whether the game was just taken up again.
 export interface Host { bound?: { id: string; name: string; minutes: number }; resumed?: boolean; elapsed?: number }
+
+// What the glance leads with, the aim to take up, and whether that aim is of elsewhere than the adventure the company
+// is in (HeldLead.fold).
+export interface Held { acts: Promoted[]; pull?: Promoted; elsewhere?: boolean }
 
 // The acts the host leads the glance with: the journey set out on, and the aim to follow.
 export class HeldActs {
@@ -25,13 +30,18 @@ export class HeldActs {
   // gold once it is taken up, and two rows of the four had led to the fallen stones on the lost sister's first page
   // ("Your sister went into the fallen stones", "To the fallen stones under the beeches"). The way is still the
   // place's, among its ways.
-  static with(acts: Promoted[], pull?: Promoted, screen?: Pick<Screen, 'aims'>): Promoted[] {
+  static with({ acts, pull, elsewhere }: Held, screen?: Pick<Screen, 'aims'>): Promoted[] {
     if (!pull) { return acts; }
     const beside = this.beside(acts, pull, screen), kept = acts.filter(a => !beside.has(a.choice));
     // After what is urgent (tier 0: a danger, an answer), never before it.
-    const at = kept.findIndex(a => a.tier > 0), i = at < 0 ? kept.length : at;
-    return [...kept.slice(0, i), pull, ...kept.slice(i)];
+    // In an adventure, or at its way in, an aim of elsewhere is after what the place itself leads with, before its
+    // ways back and out and last of the four at most (OR-8125): at the way into the vale of the Wray the barrow's
+    // rescue had come first, and a life the town had just sent there went back down the barrow.
+    const at = kept.findIndex(a => elsewhere ? this.bare.has(a.why) : a.tier > 0), i = at < 0 ? kept.length : at;
+    const n = elsewhere ? Math.min(i, Promotion.all - 1) : i;
+    return [...kept.slice(0, n), pull, ...kept.slice(n)];
   }
+  private static readonly bare: ReadonlySet<string> = new Set(['out', 'way', 'present', 'keeper']);
   // Of the acts led, the ways the aim to take up leads by (by choice): left out of the four, and never filled back in
   // (Offers.scene), the way led for the aim known only here (Promoted.aim; a candidate has none).
   static beside(acts: readonly Promoted[], pull?: Promoted, screen?: Pick<Screen, 'aims'>): ReadonlySet<string> {
