@@ -280,8 +280,9 @@ export class PlayerView {
     const standing = Presence.stand(campaign, actor), { location, perceiving, dark } = standing;
     // A contested opening's aim is held in its dark too: its first step is the light (ContestedOpening).
     const aiming = perceiving || ContestedOpening.holds(campaign);
+    // Not an adventure whose head alone is here (AdventureHeads): it is not come to, and is not said to be.
     const situations = campaign.installations.length ?
-      campaign.installations.map(m => ({ name: m.name, description: m.description ?? '' })) :
+      campaign.installations.filter(m => !m.head).map(m => ({ name: m.name, description: m.description ?? '' })) :
       [{ name: campaign.module.name, description: campaign.module.description }];
     // The frame's rows, the one row set of this revision (PlayerFrame), not a copy of its own.
     const publicChoices = narrow ?? PlayerFrame.of(campaign).rows;
