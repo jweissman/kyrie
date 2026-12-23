@@ -129,7 +129,7 @@ export class SceneCast {
     // What they carry, in words: `in chainmail`, `with a light flail` (OR-9900: what they hold is what they fight with,
     // never their calling's kit drawn over it; Aled's flail had been "Attack with the battleaxe").
     const m = new RegExp(String.raw`^(in|with)\s+(?:an?\s+)?([a-z][\w ]*)$|^keeps\s+(.+)$|^worth\s+(\d+)\s+experience$|`
-      + String.raw`^beside\s+(.+)$|^holds\s+(.+)$`).exec(part);
+      + String.raw`^beside\s+(.+)$|^holds\s+(.+)$|^held by\s+(.+)$`).exec(part);
     if (/^(he|she|they|it)$/.test(part)) { SceneCast.add(parts, `Pronouns ${part}.`, PersonFields.pronouns(part)); }
     else if (part === 'peaceable') { SceneCast.add(parts, 'Peaceable.', PersonFields.peaceable()); }
     else if (this.tempers.has(part)) { SceneCast.add(parts, `Temperament ${part}.`, PersonFields.temperament(part)); }
@@ -139,9 +139,13 @@ export class SceneCast {
     }
     else if (part === 'yields') { initially.push(SceneValues.initially(SceneValues.assert('yields', e.id))); }
     // What is so of them from the start, said in words (OR-8433): a place theirs (`holds the yard`), and their piece
-    // said already, so that they are not met as strangers (`has spoken to you`).
+    // said already, so that they are not met as strangers (`has spoken to you`); and whose captive they are (`held by
+    // Morrow`), until what frees them says so.
     else if (part === 'has spoken to you') {
       initially.push(SceneValues.initially(SceneValues.assert('spokenTo', e.id, 'party')));
+    }
+    else if (m?.[7]) {
+      initially.push(SceneValues.initially(SceneValues.assert('captured', this.someone(m[7], by), e.id)));
     }
     else if (m?.[6]) {
       initially.push(SceneValues.initially(SceneValues.assert('holds', e.id, this.placed(m[6], e, by))));

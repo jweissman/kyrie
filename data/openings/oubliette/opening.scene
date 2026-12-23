@@ -131,7 +131,7 @@ the grate is unbolted: state(pitgrate, raised)
 the grate is still bolted: state(pitgrate, rebolted)
 you are let out: knows(captain, ban) and not captured(captain, you) and at(you, road) and not at(you, pit)
 the grate is opened for you: state(pitgrate, raised)
-Aled is dragged back to the cellar: not travelsWith(miller, you) and at(miller, cellar) and not freedBy(miller, you)
+Aled is dragged back to the cellar: not travelsWith(miller, you) and at(miller, cellar) and not freedBy(miller, you) and captured(captain, miller)
 Wenna stays to bury him: not travelsWith(wenna, you) and at(wenna, yard)
 you are out of it: not holds(captain, yard) or done(slip_out_through_the_wheel_slot_to_the_ford) or knows(captain, ban)
 you are in the cellar: at(you, cellar)
@@ -144,6 +144,7 @@ the rats are dealt with: clear(you)
 Aled is roped in the cellar: at(miller, cellar)
 Aled leaves the wheel-shaft: not at(miller, cellar)
 Aled is free: freedBy(miller, you)
+Aled is no longer Morrow's: not captured(captain, miller)
 Aled is with you: travelsWith(miller, you)
 you know where the silver lies: knows(you, charter)
 you carry the toll-silver: carries(you, tollsack)
@@ -222,6 +223,7 @@ you take the iron bar: recovered(bar) and handed(bar, you)
 the bar is off the shaft: recovered(bar)
 the bar is still on the shaft: not recovered(bar)
 Wenna is out of the pit: not at(wenna, pit)
+Wenna is no longer Morrow's: not captured(captain, wenna)
 you talked Morrow round: knows(you, reeve)
 Morrow rides off talked round: toldBy(captain, you, lawless) and not holds(captain, yard) and not at(captain, yard) and not at(riders, yard)
 you have penned Morrow: captured(you, captain)
@@ -338,12 +340,12 @@ MORROW'S RIDERS: Morrow's riders, Morrow's band of sell-swords, half-dressed, wo
 KELL: Kell, one of Morrow's riders, a sell-sword with a broken nose (nowhere)
     a human warrior; he
 WENNA HALE: Wenna Hale, the miller's daughter (in the pit)
-    a human warrior, with a handaxe; she; peaceable, grim
+    a human warrior, with a handaxe; she; peaceable, grim; held by Morrow
     joins: Wenna wrings the race-water out of her hair and takes a handaxe from the wall.
     seen when you can see and Wenna is in the pit and not Wenna is willing and you are without Wenna: Wenna Hale stands to her waist in black water behind the grille, her arms wrapped round her.
     seen bitter when Wenna told you Aled hanged and you slipped out: Wenna Hale sits under the wheel and will not look at you.
 ALED HALE: Aled Hale, the miller at the ford (in the cellar)
-    a human warrior, with a light flail; he; peaceable, stoic
+    a human warrior, with a light flail; he; peaceable, stoic; held by Morrow
     seen when Aled is still bound and Aled is roped in the cellar: Aled Hale is roped to his own wheel-shaft.
 THE RACE RATS: the race rats, the rats of the millrace, fat on the mill's grain (nowhere)
     two midden rats of the first level; territorial; yields; worth 20 experience
@@ -499,7 +501,7 @@ SCENE THE CELLAR at cellar
 * Take the iron bar off the wheel-shaft [when the bar is still on the shaft; 1 minute; about: Aled's millwright's bar, as long as your arm.]
     *The bar is cold and heavy.* (you take the iron bar) -> back
 * Lever up the race-grating, and pull Wenna out [when Wenna is in the pit and you are without Wenna and the company has room; 10 minutes]
-    *The grating comes up out of the black water on the bar. Wenna comes after it, gasping, and drags herself onto the cellar floor.* (Wenna joins you) (Wenna is out of the pit) -> back
+    *The grating comes up out of the black water on the bar. Wenna comes after it, gasping, and drags herself onto the cellar floor.* (Wenna joins you) (Wenna is out of the pit) (Wenna is no longer Morrow's) -> back
     WENNA. Took you long enough.
 * when you are in the cellar and the rats are dealt with and Aled is still bound and Aled is roped in the cellar and you are without Wenna:
     ALED. Who's there? If you're Morrow's, get it over with.
@@ -507,7 +509,7 @@ SCENE THE CELLAR at cellar
 * Cut Aled Hale loose [id cut_aled_hale_loose_from_the_wheel_shaft; speaker Aled; when Aled is roped in the cellar and Aled is still bound and the company has room; 2 minutes]
     *You saw the ropes through on a sickle from the wall. Aled takes his flail off its hook.*
     ALED. I'll stand with you.
-    (Aled is free) (Aled joins you) (Aled leaves the wheel-shaft) -> back
+    (Aled is free) (Aled is no longer Morrow's) (Aled joins you) (Aled leaves the wheel-shaft) -> back
 // What he says of the yard, only while it is so (a cold play, open-1219: cut loose after Morrow was penned and his
 // riders gone, he had still said they slept in the barn).
 * when Aled is with you and Morrow holds the mill and Morrow is in the yard and the bell can ring:
