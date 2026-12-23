@@ -36,14 +36,14 @@ class Begun {
 }
 
 describe('the first goal of every reason for having come', () => {
-  it('is offered in a country that holds them all: eight', async () => {
+  it('is offered in a country that holds them all: nine', async () => {
     // (The lives a country of the strategic atlas begins are its own: see AtlasOrigins.)
     const all = (await Origins.load(NodeBundleSource.shared))
       .filter(o => !AtlasOrigins.binders.includes(o.manifest.binder)).map(o => o.manifest.id);
-    expect(all.length).toBe(8);
+    expect(all.length).toBe(9);
     expect((await Begun.origins()).sort()).toEqual([...all].sort());
   }, 120000);
-  it.each(['kin', 'order', 'debt', 'herbs', 'wanderer', 'map', 'lost', 'courier'])(
+  it.each(['kin', 'order', 'debt', 'herbs', 'wanderer', 'map', 'lost', 'wager', 'courier'])(
     'of %s is held from the first, kept in the log\'s opening, and names a place the map shows', async origin => {
       const { frame, log, earned } = await Begun.begin(origin), aim = frame.screen.aims?.[0];
       expect(aim?.text.length).toBeGreaterThan(0);

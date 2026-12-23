@@ -27,7 +27,7 @@ const names = { human: { she: ['Wenna'], he: ['Odo'], they: ['Wren'] } };
 const setting: Setting = { title: 'Marshfen', generated: true, pitch: { heading: '', text: '' },
   origins: [{ id: 'debt', title: 'A debt', choice: 'You owe money' }], names,
   party: [Creation.protagonist('human', 'flow', names)] };
-const app = (state: Record<string, unknown>) => ({ state: { options: { size: 'usual', rolls: 'shown' }, ...state },
+const app = (state: Record<string, unknown>) => ({ state: { options: { size: 'usual', rolls: 'shown' }, party: [], ...state },
   props: { query: new URLSearchParams() }, opening: { way: () => undefined, kept: () => kept, beginAs: () => undefined,
     where: () => ({ kept: kept.seed }), apart: () => true, origin: () => state.origin as string | undefined } }) as
   unknown as ReaderApp;

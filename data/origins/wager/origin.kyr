@@ -18,7 +18,7 @@ Module origin "The wager" {
   Objective wager_go when not carries(party, door_bell) and not wagerPaid(party) toward delving "Twelve coin says you will not go down into {work} and bring out the bell that hangs there.".
   Objective wager_back when carries(party, door_bell) and not wagerPaid(party) toward keeper "You have the bell. Take it to {keeper}, who holds the money.".
   Topic wager_won with keeper "Put the bell on the counter" when carries(actor, door_bell) and not wagerPaid(actor) once {
-    Says "{keeper} rings it once, and the room goes quiet. Then it is not quiet at all. {keeper} counts out twelve coin on the counter. 'He says you bought it off a tinker,' says {keeper}. 'He says that every time.'".
+    Says "{keeper} rings it once, and the room goes quiet. Twelve coin are counted out on the counter. 'He'll say you bought it off a tinker,' says {keeper}.".
     On discuss { Assert wagerPaid(actor). Increase quantity(actor, gold) by 12. Give door_bell to keeper. }
   }
 {then}  Milestone m_wager "won the wager at {home}" worth 100 when wagerPaid(party).

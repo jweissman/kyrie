@@ -22,31 +22,9 @@ Module walk "The Walk of the Milestones" {
     Greets "'Mile and mile,' says the nearest of the walkers, a broad woman with a staff notched like a tally-stick. When you do not answer she is not offended. 'And mile,' she says, helpfully. 'You say that back. It is the whole of the secret and the rest is walking.'".
     Greets again "'Mile and mile,' says the broad woman, as to an old friend, and goes on with what she was doing, which is rubbing tallow into her heels.".
   }
-  Thing chalk_a "the chalk on the well-stone" at green_a {
-    State bare "".
-    State l1 "Somebody has chalked a number on the well-stone, large and fresh, and under it a small neat wheel with a wing on it. A few barefoot prints go in and out of the inn's door.".
-    State l2 "The well-stone is chalked from rim to flags: numbers, forty hands' worth of them, and the wheel with the wing drawn as many ways. Barefoot prints, grey with dust, go and come between the well and the camp's gate. It is a Walk now and not a gathering of cranks.".
-    State l3 "The well-stone, the post, the inn's lintel and a good stretch of wall are white with numbers. The green is a camp. Staves are stacked like spears; fires of ash-wood burn in rings; some forty people sit barefoot on the grass, mending feet. When a horn sounds on the road the whole green stands up and says the number back.".
-    State l4 "There is more chalk than wall. The green has been given over: it is hard to cross it without being asked your mile, and nobody here is not barefoot. A hundred and more, and more still on the road. Babies are carried in staves-slings. You could not get a cart through; nobody has tried since morning.".
-    State after_licensed "The chalk has been left. Under the last number a clerk has written, in ink: KEPT BY LEAVE OF THE BENCH. Somebody has added a small wheel with a wing, and nobody has rubbed it out.".
-    State after_suppressed "The chalk has been scrubbed with sand and a brush; the stone is wet and paler in the patches. A bench-man stands by it with his arms folded, not looking at anything.".
-    State after_schism "Two marks are chalked on the stone, side by side and argued over: the wheel with a wing, and beside it a bare staff crossed. Somebody has rubbed out the one and somebody else has put it back, in turn, for days.".
-    State after_usurped "The chalk is boxed in a frame of new wood with a little gate and a slot in it for coin: THE PILGRIM'S MILE, KEPT BY ORDER. The numbers inside are very neat.".
-    State after_riot "The well-stone is black with smoke and cracked across; the chalk has gone to soot and somebody has pulled the rope-post out and thrown it down the well.".
-    State after_fades "The rain has taken most of the chalk. A faint '61' stays in the pitted stone, and a child is tracing it with a finger, on purpose, for nobody.".
-  }
+  Thing chalk_a "the chalk on the well-stone" at green_a { State bare "". State l1 "". State l2 "". State l3 "". State l4 "". State after_licensed "". State after_suppressed "". State after_schism "". State after_usurped "". State after_riot "". State after_fades "". }
   Initially Assert state(chalk_a, bare).
-  Thing notice_a "the notice on the post" at green_a {
-    State none "".
-    State notice "A paper is nailed to the post, over the cow: BY THE BAILIFF OF THE HUNDRED. NO ASSEMBLY OF MORE THAN TWELVE WITHOUT LEAVE OF THE BENCH. NO STAVES CARRIED. NO FIRE AFTER CURFEW WITHIN THE WALLS. Underneath, in a boy's chalk: AND WHO IS TO COUNT THE MILES?".
-    State ultimatum "A second paper is nailed over the first, in a stiffer hand: THE HOST AT THE STATION IS TO DISPERSE BY NOON ON THE TENTH DAY OR BE DISPERSED. BY THE BENCH. Nobody has scratched anything under it.".
-    State end_licensed "A new paper, written in a round clerk's hand and sealed with the Hundred's ash-and-keys: THE WALK IS KEPT BY LEAVE OF THE BENCH, ONCE A YEAR, ON THE ROAD AND NOT ON THE GREEN. THE BAILIFF WALKS THE FIRST MILE. Somebody has stuck a sprig of rosemary in the nail.".
-    State end_suppressed "The notice has been nailed up again with four nails and a bar of tin across it: NO ASSEMBLY. NO STAVES. NO CHALK. A FINE OF TWO CROWNS A HEAD. It has already been torn at one corner by someone with nothing left to lose.".
-    State end_schism "Two papers, side by side: the Bench's old notice with its corner curled, and a sheet in a different hand: THE STATION IS HELD BY THE BRETHREN. THE ROAD IS FREE TO THE FAITHFUL. THE BENCH IS NOT FAITHFUL. A clerk has been round and taken a copy.".
-    State end_usurped "A paper in an unfamiliar hand, sealed with an unfamiliar seal: BY THE BAILIFF OF THE HUNDRED, ON THE ADVICE OF HIS PATRON. THE WALK IS KEPT. A STONE-PENNY IS ASKED OF EVERY WALKER. Somebody has scratched under it: AND WHO IS TO COUNT THE PENNIES?".
-    State end_riot "The notice has been burnt off the post and the post scorched. A new one says, in the Bench's hand and in capitals: CURFEW AT DUSK. ALL STAVES TO THE BENCH. THE ROAD IS CLOSED TO ASSEMBLY UNTIL FURTHER NOTICE.".
-    State end_fades "The notice has curled at the corners and nobody has taken it down. Under it, in no hand at all: the number, small, in pencil.".
-  }
+  Thing notice_a "the notice on the post" at green_a { State none "". State notice "". State ultimatum "". State end_licensed "". State end_suppressed "". State end_schism "". State end_usurped "". State end_riot "". State end_fades "". }
   Initially Assert state(notice_a, none).
   Thing shrine_door_a "the shrine door" at green_a {
     State open "".
@@ -79,31 +57,9 @@ Module walk "The Walk of the Milestones" {
     Greets "'Mile and mile,' says the nearest of the walkers, a broad woman with a staff notched like a tally-stick. When you do not answer she is not offended. 'And mile,' she says, helpfully. 'You say that back. It is the whole of the secret and the rest is walking.'".
     Greets again "'Mile and mile,' says the broad woman, as to an old friend, and goes on with what she was doing, which is rubbing tallow into her heels.".
   }
-  Thing chalk_b "the chalk on the well-stone" at green_b {
-    State bare "".
-    State l1 "Somebody has chalked a number on the well-stone, large and fresh, and under it a small neat wheel with a wing on it. A few barefoot prints go in and out of the inn's door.".
-    State l2 "The well-stone is chalked from rim to flags: numbers, forty hands' worth of them, and the wheel with the wing drawn as many ways. Barefoot prints, grey with dust, go and come between the well and the camp's gate. It is a Walk now and not a gathering of cranks.".
-    State l3 "The well-stone, the post, the inn's lintel and a good stretch of wall are white with numbers. The green is a camp. Staves are stacked like spears; fires of ash-wood burn in rings; some forty people sit barefoot on the grass, mending feet. When a horn sounds on the road the whole green stands up and says the number back.".
-    State l4 "There is more chalk than wall. The green has been given over: it is hard to cross it without being asked your mile, and nobody here is not barefoot. A hundred and more, and more still on the road. Babies are carried in staves-slings. You could not get a cart through; nobody has tried since morning.".
-    State after_licensed "The chalk has been left. Under the last number a clerk has written, in ink: KEPT BY LEAVE OF THE BENCH. Somebody has added a small wheel with a wing, and nobody has rubbed it out.".
-    State after_suppressed "The chalk has been scrubbed with sand and a brush; the stone is wet and paler in the patches. A bench-man stands by it with his arms folded, not looking at anything.".
-    State after_schism "Two marks are chalked on the stone, side by side and argued over: the wheel with a wing, and beside it a bare staff crossed. Somebody has rubbed out the one and somebody else has put it back, in turn, for days.".
-    State after_usurped "The chalk is boxed in a frame of new wood with a little gate and a slot in it for coin: THE PILGRIM'S MILE, KEPT BY ORDER. The numbers inside are very neat.".
-    State after_riot "The well-stone is black with smoke and cracked across; the chalk has gone to soot and somebody has pulled the rope-post out and thrown it down the well.".
-    State after_fades "The rain has taken most of the chalk. A faint '61' stays in the pitted stone, and a child is tracing it with a finger, on purpose, for nobody.".
-  }
+  Thing chalk_b "the chalk on the well-stone" at green_b { State bare "". State l1 "". State l2 "". State l3 "". State l4 "". State after_licensed "". State after_suppressed "". State after_schism "". State after_usurped "". State after_riot "". State after_fades "". }
   Initially Assert state(chalk_b, bare).
-  Thing notice_b "the notice on the post" at green_b {
-    State none "".
-    State notice "A paper is nailed to the post, over the cow: BY THE BAILIFF OF THE HUNDRED. NO ASSEMBLY OF MORE THAN TWELVE WITHOUT LEAVE OF THE BENCH. NO STAVES CARRIED. NO FIRE AFTER CURFEW WITHIN THE WALLS. Underneath, in a boy's chalk: AND WHO IS TO COUNT THE MILES?".
-    State ultimatum "A second paper is nailed over the first, in a stiffer hand: THE HOST AT THE STATION IS TO DISPERSE BY NOON ON THE TENTH DAY OR BE DISPERSED. BY THE BENCH. Nobody has scratched anything under it.".
-    State end_licensed "A new paper, written in a round clerk's hand and sealed with the Hundred's ash-and-keys: THE WALK IS KEPT BY LEAVE OF THE BENCH, ONCE A YEAR, ON THE ROAD AND NOT ON THE GREEN. THE BAILIFF WALKS THE FIRST MILE. Somebody has stuck a sprig of rosemary in the nail.".
-    State end_suppressed "The notice has been nailed up again with four nails and a bar of tin across it: NO ASSEMBLY. NO STAVES. NO CHALK. A FINE OF TWO CROWNS A HEAD. It has already been torn at one corner by someone with nothing left to lose.".
-    State end_schism "Two papers, side by side: the Bench's old notice with its corner curled, and a sheet in a different hand: THE STATION IS HELD BY THE BRETHREN. THE ROAD IS FREE TO THE FAITHFUL. THE BENCH IS NOT FAITHFUL. A clerk has been round and taken a copy.".
-    State end_usurped "A paper in an unfamiliar hand, sealed with an unfamiliar seal: BY THE BAILIFF OF THE HUNDRED, ON THE ADVICE OF HIS PATRON. THE WALK IS KEPT. A STONE-PENNY IS ASKED OF EVERY WALKER. Somebody has scratched under it: AND WHO IS TO COUNT THE PENNIES?".
-    State end_riot "The notice has been burnt off the post and the post scorched. A new one says, in the Bench's hand and in capitals: CURFEW AT DUSK. ALL STAVES TO THE BENCH. THE ROAD IS CLOSED TO ASSEMBLY UNTIL FURTHER NOTICE.".
-    State end_fades "The notice has curled at the corners and nobody has taken it down. Under it, in no hand at all: the number, small, in pencil.".
-  }
+  Thing notice_b "the notice on the post" at green_b { State none "". State notice "". State ultimatum "". State end_licensed "". State end_suppressed "". State end_schism "". State end_usurped "". State end_riot "". State end_fades "". }
   Initially Assert state(notice_b, none).
   Thing shrine_door_b "the shrine door" at green_b {
     State open "".
@@ -131,31 +87,9 @@ Module walk "The Walk of the Milestones" {
     Greets "'Mile and mile,' says the nearest of the walkers, a broad woman with a staff notched like a tally-stick. When you do not answer she is not offended. 'And mile,' she says, helpfully. 'You say that back. It is the whole of the secret and the rest is walking.'".
     Greets again "'Mile and mile,' says the broad woman, as to an old friend, and goes on with what she was doing, which is rubbing tallow into her heels.".
   }
-  Thing chalk_c "the chalk on the well-stone" at green_c {
-    State bare "".
-    State l1 "Somebody has chalked a number on the well-stone, large and fresh, and under it a small neat wheel with a wing on it. A few barefoot prints go in and out of the inn's door.".
-    State l2 "The well-stone is chalked from rim to flags: numbers, forty hands' worth of them, and the wheel with the wing drawn as many ways. Barefoot prints, grey with dust, go and come between the well and the camp's gate. It is a Walk now and not a gathering of cranks.".
-    State l3 "The well-stone, the post, the inn's lintel and a good stretch of wall are white with numbers. The green is a camp. Staves are stacked like spears; fires of ash-wood burn in rings; some forty people sit barefoot on the grass, mending feet. When a horn sounds on the road the whole green stands up and says the number back.".
-    State l4 "There is more chalk than wall. The green has been given over: it is hard to cross it without being asked your mile, and nobody here is not barefoot. A hundred and more, and more still on the road. Babies are carried in staves-slings. You could not get a cart through; nobody has tried since morning.".
-    State after_licensed "The chalk has been left. Under the last number a clerk has written, in ink: KEPT BY LEAVE OF THE BENCH. Somebody has added a small wheel with a wing, and nobody has rubbed it out.".
-    State after_suppressed "The chalk has been scrubbed with sand and a brush; the stone is wet and paler in the patches. A bench-man stands by it with his arms folded, not looking at anything.".
-    State after_schism "Two marks are chalked on the stone, side by side and argued over: the wheel with a wing, and beside it a bare staff crossed. Somebody has rubbed out the one and somebody else has put it back, in turn, for days.".
-    State after_usurped "The chalk is boxed in a frame of new wood with a little gate and a slot in it for coin: THE PILGRIM'S MILE, KEPT BY ORDER. The numbers inside are very neat.".
-    State after_riot "The well-stone is black with smoke and cracked across; the chalk has gone to soot and somebody has pulled the rope-post out and thrown it down the well.".
-    State after_fades "The rain has taken most of the chalk. A faint '61' stays in the pitted stone, and a child is tracing it with a finger, on purpose, for nobody.".
-  }
+  Thing chalk_c "the chalk on the well-stone" at green_c { State bare "". State l1 "". State l2 "". State l3 "". State l4 "". State after_licensed "". State after_suppressed "". State after_schism "". State after_usurped "". State after_riot "". State after_fades "". }
   Initially Assert state(chalk_c, bare).
-  Thing notice_c "the notice on the post" at green_c {
-    State none "".
-    State notice "A paper is nailed to the post, over the cow: BY THE BAILIFF OF THE HUNDRED. NO ASSEMBLY OF MORE THAN TWELVE WITHOUT LEAVE OF THE BENCH. NO STAVES CARRIED. NO FIRE AFTER CURFEW WITHIN THE WALLS. Underneath, in a boy's chalk: AND WHO IS TO COUNT THE MILES?".
-    State ultimatum "A second paper is nailed over the first, in a stiffer hand: THE HOST AT THE STATION IS TO DISPERSE BY NOON ON THE TENTH DAY OR BE DISPERSED. BY THE BENCH. Nobody has scratched anything under it.".
-    State end_licensed "A new paper, written in a round clerk's hand and sealed with the Hundred's ash-and-keys: THE WALK IS KEPT BY LEAVE OF THE BENCH, ONCE A YEAR, ON THE ROAD AND NOT ON THE GREEN. THE BAILIFF WALKS THE FIRST MILE. Somebody has stuck a sprig of rosemary in the nail.".
-    State end_suppressed "The notice has been nailed up again with four nails and a bar of tin across it: NO ASSEMBLY. NO STAVES. NO CHALK. A FINE OF TWO CROWNS A HEAD. It has already been torn at one corner by someone with nothing left to lose.".
-    State end_schism "Two papers, side by side: the Bench's old notice with its corner curled, and a sheet in a different hand: THE STATION IS HELD BY THE BRETHREN. THE ROAD IS FREE TO THE FAITHFUL. THE BENCH IS NOT FAITHFUL. A clerk has been round and taken a copy.".
-    State end_usurped "A paper in an unfamiliar hand, sealed with an unfamiliar seal: BY THE BAILIFF OF THE HUNDRED, ON THE ADVICE OF HIS PATRON. THE WALK IS KEPT. A STONE-PENNY IS ASKED OF EVERY WALKER. Somebody has scratched under it: AND WHO IS TO COUNT THE PENNIES?".
-    State end_riot "The notice has been burnt off the post and the post scorched. A new one says, in the Bench's hand and in capitals: CURFEW AT DUSK. ALL STAVES TO THE BENCH. THE ROAD IS CLOSED TO ASSEMBLY UNTIL FURTHER NOTICE.".
-    State end_fades "The notice has curled at the corners and nobody has taken it down. Under it, in no hand at all: the number, small, in pencil.".
-  }
+  Thing notice_c "the notice on the post" at green_c { State none "". State notice "". State ultimatum "". State end_licensed "". State end_suppressed "". State end_schism "". State end_usurped "". State end_riot "". State end_fades "". }
   Initially Assert state(notice_c, none).
   Thing shrine_door_c "the shrine door" at green_c {
     State open "".
@@ -183,31 +117,9 @@ Module walk "The Walk of the Milestones" {
     Greets "'Mile and mile,' says the nearest of the walkers, a broad woman with a staff notched like a tally-stick. When you do not answer she is not offended. 'And mile,' she says, helpfully. 'You say that back. It is the whole of the secret and the rest is walking.'".
     Greets again "'Mile and mile,' says the broad woman, as to an old friend, and goes on with what she was doing, which is rubbing tallow into her heels.".
   }
-  Thing chalk_d "the chalk on the well-stone" at green_d {
-    State bare "".
-    State l1 "Somebody has chalked a number on the well-stone, large and fresh, and under it a small neat wheel with a wing on it. A few barefoot prints go in and out of the inn's door.".
-    State l2 "The well-stone is chalked from rim to flags: numbers, forty hands' worth of them, and the wheel with the wing drawn as many ways. Barefoot prints, grey with dust, go and come between the well and the camp's gate. It is a Walk now and not a gathering of cranks.".
-    State l3 "The well-stone, the post, the inn's lintel and a good stretch of wall are white with numbers. The green is a camp. Staves are stacked like spears; fires of ash-wood burn in rings; some forty people sit barefoot on the grass, mending feet. When a horn sounds on the road the whole green stands up and says the number back.".
-    State l4 "There is more chalk than wall. The green has been given over: it is hard to cross it without being asked your mile, and nobody here is not barefoot. A hundred and more, and more still on the road. Babies are carried in staves-slings. You could not get a cart through; nobody has tried since morning.".
-    State after_licensed "The chalk has been left. Under the last number a clerk has written, in ink: KEPT BY LEAVE OF THE BENCH. Somebody has added a small wheel with a wing, and nobody has rubbed it out.".
-    State after_suppressed "The chalk has been scrubbed with sand and a brush; the stone is wet and paler in the patches. A bench-man stands by it with his arms folded, not looking at anything.".
-    State after_schism "Two marks are chalked on the stone, side by side and argued over: the wheel with a wing, and beside it a bare staff crossed. Somebody has rubbed out the one and somebody else has put it back, in turn, for days.".
-    State after_usurped "The chalk is boxed in a frame of new wood with a little gate and a slot in it for coin: THE PILGRIM'S MILE, KEPT BY ORDER. The numbers inside are very neat.".
-    State after_riot "The well-stone is black with smoke and cracked across; the chalk has gone to soot and somebody has pulled the rope-post out and thrown it down the well.".
-    State after_fades "The rain has taken most of the chalk. A faint '61' stays in the pitted stone, and a child is tracing it with a finger, on purpose, for nobody.".
-  }
+  Thing chalk_d "the chalk on the well-stone" at green_d { State bare "". State l1 "". State l2 "". State l3 "". State l4 "". State after_licensed "". State after_suppressed "". State after_schism "". State after_usurped "". State after_riot "". State after_fades "". }
   Initially Assert state(chalk_d, bare).
-  Thing notice_d "the notice on the post" at green_d {
-    State none "".
-    State notice "A paper is nailed to the post, over the cow: BY THE BAILIFF OF THE HUNDRED. NO ASSEMBLY OF MORE THAN TWELVE WITHOUT LEAVE OF THE BENCH. NO STAVES CARRIED. NO FIRE AFTER CURFEW WITHIN THE WALLS. Underneath, in a boy's chalk: AND WHO IS TO COUNT THE MILES?".
-    State ultimatum "A second paper is nailed over the first, in a stiffer hand: THE HOST AT THE STATION IS TO DISPERSE BY NOON ON THE TENTH DAY OR BE DISPERSED. BY THE BENCH. Nobody has scratched anything under it.".
-    State end_licensed "A new paper, written in a round clerk's hand and sealed with the Hundred's ash-and-keys: THE WALK IS KEPT BY LEAVE OF THE BENCH, ONCE A YEAR, ON THE ROAD AND NOT ON THE GREEN. THE BAILIFF WALKS THE FIRST MILE. Somebody has stuck a sprig of rosemary in the nail.".
-    State end_suppressed "The notice has been nailed up again with four nails and a bar of tin across it: NO ASSEMBLY. NO STAVES. NO CHALK. A FINE OF TWO CROWNS A HEAD. It has already been torn at one corner by someone with nothing left to lose.".
-    State end_schism "Two papers, side by side: the Bench's old notice with its corner curled, and a sheet in a different hand: THE STATION IS HELD BY THE BRETHREN. THE ROAD IS FREE TO THE FAITHFUL. THE BENCH IS NOT FAITHFUL. A clerk has been round and taken a copy.".
-    State end_usurped "A paper in an unfamiliar hand, sealed with an unfamiliar seal: BY THE BAILIFF OF THE HUNDRED, ON THE ADVICE OF HIS PATRON. THE WALK IS KEPT. A STONE-PENNY IS ASKED OF EVERY WALKER. Somebody has scratched under it: AND WHO IS TO COUNT THE PENNIES?".
-    State end_riot "The notice has been burnt off the post and the post scorched. A new one says, in the Bench's hand and in capitals: CURFEW AT DUSK. ALL STAVES TO THE BENCH. THE ROAD IS CLOSED TO ASSEMBLY UNTIL FURTHER NOTICE.".
-    State end_fades "The notice has curled at the corners and nobody has taken it down. Under it, in no hand at all: the number, small, in pencil.".
-  }
+  Thing notice_d "the notice on the post" at green_d { State none "". State notice "". State ultimatum "". State end_licensed "". State end_suppressed "". State end_schism "". State end_usurped "". State end_riot "". State end_fades "". }
   Initially Assert state(notice_d, none).
   Thing shrine_door_d "the shrine door" at green_d {
     State open "".
@@ -234,6 +146,27 @@ Module walk "The Walk of the Milestones" {
   Rule chalk_d_2 when host(walk_d) == 2 and not decided(walk) and not state(chalk_d, l2) { Assert state(chalk_d, l2). }
   Rule chalk_d_3 when host(walk_d) == 3 and not decided(walk) and not state(chalk_d, l3) { Assert state(chalk_d, l3). }
   Rule chalk_d_4 when host(walk_d) == 4 and not decided(walk) and not state(chalk_d, l4) { Assert state(chalk_d, l4). }
+
+  // ---- What the chalk and the notice say, on whichever green they stand: written once for the road's four towns, each
+  // told of whichever chalk or notice is in that state (OR-9211).
+  Observe chalk_l1 near ?c of ?c when state(?c, l1) "Somebody has chalked a number on the well-stone, large and fresh, and under it a small neat wheel with a wing on it. A few barefoot prints go in and out of the inn's door.".
+  Observe chalk_l2 near ?c of ?c when state(?c, l2) "The well-stone is chalked from rim to flags: numbers, forty hands' worth of them, and the wheel with the wing drawn as many ways. Barefoot prints, grey with dust, go and come between the well and the camp's gate. It is a Walk now and not a gathering of cranks.".
+  Observe chalk_l3 near ?c of ?c when state(?c, l3) "The well-stone, the post, the inn's lintel and a good stretch of wall are white with numbers. The green is a camp. Staves are stacked like spears; fires of ash-wood burn in rings; some forty people sit barefoot on the grass, mending feet. When a horn sounds on the road the whole green stands up and says the number back.".
+  Observe chalk_l4 near ?c of ?c when state(?c, l4) "There is more chalk than wall. The green has been given over: it is hard to cross it without being asked your mile, and nobody here is not barefoot. A hundred and more, and more still on the road. Babies are carried in staves-slings. You could not get a cart through; nobody has tried since morning.".
+  Observe chalk_after_licensed near ?c of ?c when state(?c, after_licensed) "The chalk has been left. Under the last number a clerk has written, in ink: KEPT BY LEAVE OF THE BENCH. Somebody has added a small wheel with a wing, and nobody has rubbed it out.".
+  Observe chalk_after_suppressed near ?c of ?c when state(?c, after_suppressed) "The chalk has been scrubbed with sand and a brush; the stone is wet and paler in the patches. A bench-man stands by it with his arms folded, not looking at anything.".
+  Observe chalk_after_schism near ?c of ?c when state(?c, after_schism) "Two marks are chalked on the stone, side by side and argued over: the wheel with a wing, and beside it a bare staff crossed. Somebody has rubbed out the one and somebody else has put it back, in turn, for days.".
+  Observe chalk_after_usurped near ?c of ?c when state(?c, after_usurped) "The chalk is boxed in a frame of new wood with a little gate and a slot in it for coin: THE PILGRIM'S MILE, KEPT BY ORDER. The numbers inside are very neat.".
+  Observe chalk_after_riot near ?c of ?c when state(?c, after_riot) "The well-stone is black with smoke and cracked across; the chalk has gone to soot and somebody has pulled the rope-post out and thrown it down the well.".
+  Observe chalk_after_fades near ?c of ?c when state(?c, after_fades) "The rain has taken most of the chalk. A faint '61' stays in the pitted stone, and a child is tracing it with a finger, on purpose, for nobody.".
+  Observe notice near ?n of ?n when state(?n, notice) "A paper is nailed to the post, over the cow: BY THE BAILIFF OF THE HUNDRED. NO ASSEMBLY OF MORE THAN TWELVE WITHOUT LEAVE OF THE BENCH. NO STAVES CARRIED. NO FIRE AFTER CURFEW WITHIN THE WALLS. Underneath, in a boy's chalk: AND WHO IS TO COUNT THE MILES?".
+  Observe notice_ultimatum near ?n of ?n when state(?n, ultimatum) "A second paper is nailed over the first, in a stiffer hand: THE HOST AT THE STATION IS TO DISPERSE BY NOON ON THE TENTH DAY OR BE DISPERSED. BY THE BENCH. Nobody has scratched anything under it.".
+  Observe notice_end_licensed near ?n of ?n when state(?n, end_licensed) "A new paper, written in a round clerk's hand and sealed with the Hundred's ash-and-keys: THE WALK IS KEPT BY LEAVE OF THE BENCH, ONCE A YEAR, ON THE ROAD AND NOT ON THE GREEN. THE BAILIFF WALKS THE FIRST MILE. Somebody has stuck a sprig of rosemary in the nail.".
+  Observe notice_end_suppressed near ?n of ?n when state(?n, end_suppressed) "The notice has been nailed up again with four nails and a bar of tin across it: NO ASSEMBLY. NO STAVES. NO CHALK. A FINE OF TWO CROWNS A HEAD. It has already been torn at one corner by someone with nothing left to lose.".
+  Observe notice_end_schism near ?n of ?n when state(?n, end_schism) "Two papers, side by side: the Bench's old notice with its corner curled, and a sheet in a different hand: THE STATION IS HELD BY THE BRETHREN. THE ROAD IS FREE TO THE FAITHFUL. THE BENCH IS NOT FAITHFUL. A clerk has been round and taken a copy.".
+  Observe notice_end_usurped near ?n of ?n when state(?n, end_usurped) "A paper in an unfamiliar hand, sealed with an unfamiliar seal: BY THE BAILIFF OF THE HUNDRED, ON THE ADVICE OF HIS PATRON. THE WALK IS KEPT. A STONE-PENNY IS ASKED OF EVERY WALKER. Somebody has scratched under it: AND WHO IS TO COUNT THE PENNIES?".
+  Observe notice_end_riot near ?n of ?n when state(?n, end_riot) "The notice has been burnt off the post and the post scorched. A new one says, in the Bench's hand and in capitals: CURFEW AT DUSK. ALL STAVES TO THE BENCH. THE ROAD IS CLOSED TO ASSEMBLY UNTIL FURTHER NOTICE.".
+  Observe notice_end_fades near ?n of ?n when state(?n, end_fades) "The notice has curled at the corners and nobody has taken it down. Under it, in no hand at all: the number, small, in pencil.".
 
   // ---- The Bench's notice goes up on the road's greens in its own order: the bailiff's riders are always a day ahead of the Walk.
   Rule notice_a when day(clock) >= 3 and state(notice_a, none) and not decided(walk) { Assert state(notice_a, notice). }

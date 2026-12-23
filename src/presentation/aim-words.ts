@@ -33,7 +33,7 @@ export class AimWords {
     const byId = EntityIndex.of(world.module.entities).byId, named = this.named(o);
     const said = ObservationText.render(o.text, world).toLowerCase();
     return [...new Set(named)].filter(id => {
-      const e = byId.get(id), town = this.town(world, byId, id), at = o.text.indexOf(`{${id}}`);
+      const e = byId.get(id), town = this.town(world, id), at = o.text.indexOf(`{${id}}`);
       if (e?.type !== 'group' || id === company || !world.one('pronouns', id) || !town || at < 0) { return false; }
       if (world.test(ModuleWriter.call('acquainted', id, company)) || ObservationText.knownAs(world, e)) { return false; }
       // A town the aim names is not where they are found in it (the owner's own session, 7 November: "Ask Ulric about
@@ -58,7 +58,7 @@ export class AimWords {
   // that says where already ("woodwright at Oakhythe") is not told where again.
   private static introduced(world: World, id: string, text: string): string {
     const e = ObservationText.entity(world, id)!, [name, calling] = e.name.split(', ');
-    const byId = EntityIndex.of(world.module.entities).byId, town = this.town(world, byId, id);
+    const byId = EntityIndex.of(world.module.entities).byId, town = this.town(world, id);
     const said = ObservationText.render(text, world).toLowerCase(), room = town && this.room(world, byId, id, town);
     const place = town && said.includes(ObservationText.label(world, town).toLowerCase()) && room ? room : town;
     const where = place ? `at ${ObservationText.label(world, place).replace(/^The /, 'the ')}` : '';
@@ -71,10 +71,14 @@ export class AimWords {
     return at && at !== town && byId.get(at)?.space ? at : undefined;
   }
   // The town, or the site, someone is in.
-  private static town(world: World, byId: Map<string, Entity>, id: string): string | undefined {
+  private static town(world: World, id: string): string | undefined {
     const at = this.kept(world, id);
-    return at ? Spatial.ancestry(byId, at).find(e => ['settlement', 'site'].includes(e.space?.kind ?? ''))?.id
-      : undefined;
+    return at ? this.holding(world, at) : undefined;
+  }
+  // The town, or the site, a place lies in.
+  static holding(world: World, at: string): string | undefined {
+    return Spatial.ancestry(EntityIndex.of(world.module.entities).byId, at)
+      .find(e => ['settlement', 'site'].includes(e.space?.kind ?? ''))?.id;
   }
   // Where someone keeps, as their author set them (CompanySenses.kept).
   private static kept(world: World, id: string): string | undefined { return CompanySenses.kept(world.module, id); }

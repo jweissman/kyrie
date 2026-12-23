@@ -25,7 +25,8 @@ describe('the opening while the world is made', () => {
     expect(opening?.beats[0]).toBe("Eleven days you have walked Bran ap Ifor's drove down from the fells to sell. The last "
       + 'mile, in the dark, was the worst.');
     // Drawn while the world is made: that page, no steps of the engine's.
-    const app = { state: { phase: 'loading', leaving: true, approach: 'plate', setting, origin: 'drove', stage: 'Setting out' },
+    const app = { state: { phase: 'loading', leaving: true, approach: 'plate', setting, party: [], origin: 'drove',
+      stage: 'Setting out' },
       opening: { apart: () => true, origin: () => 'drove' } } as unknown as ReaderApp;
     const page = renderToStaticMarkup(createElement(LoadingPage.View, { app }));
     expect(page).toContain(Typography.curl(opening!.beats[0]!));
