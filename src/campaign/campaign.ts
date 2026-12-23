@@ -22,7 +22,7 @@ import { Spoils } from './spoils'; import { CampaignTick } from './campaign-tick
 import { WatchLoop, type WatchHost } from './watch-loop'; import { Encounters, type Encounter } from './encounters';
 import { Interruption } from './interruption'; import { HostTransitions } from './host-transitions';
 import { Journey } from './journey'; import type { ItemCatalog } from '../item-catalog';
-import { ActionTime } from '../time/action-time'; import { Engagement } from './engagement'; import { CommandResult } from './command-result'; import { CommandRecord } from './command-record'; import { CommandRefused } from './command-refused'; import { CommandLineage } from './command-lineage'; import { OwnInstallation } from './own-installation'; import { JoinOrder } from './join-order'; import { AwaitedStagings } from './awaited-stagings'; import { EventDelta } from './event-delta';
+import { ActionTime } from '../time/action-time'; import { Engagement } from './engagement'; import { CommandResult } from './command-result'; import { CommandRecord } from './command-record'; import { CommandRefused } from './command-refused'; import { CommandLineage } from './command-lineage'; import { OwnInstallation } from './own-installation'; import { JoinOrder } from './join-order'; import { AwaitedStagings } from './awaited-stagings'; import { EventDelta, type Changing } from './event-delta';
 
 export type { ModuleStatus, CampaignState, NpcDecision, CampaignSave, CampaignEvent } from './campaign-types'; import type { CampaignState, CampaignSave, CampaignEvent, Dated, Restored } from './campaign-types';
 import { Crossing, type ExecutionContext } from './crossing'; import { KeptShape } from '../kept/kept-shape';
@@ -214,7 +214,7 @@ export class Campaign implements WatchHost {
   get readWorld() { return KeptReading.memo.bind(KeptReading, this.world); }
   // The record (and, while a command is under way, the parts of it done, held by its result: CommandRecord.history),
   // the action schemas and the company as it would fight, likewise without copies. Never change them.
-  get history() { return this.record.history; }
+  get history() { return this.record.history; } changed(by: Changing) { return EventDelta.of(by); }
   // Play sees a province once its whole joins. Assembly and saves keep every reservation in installations.
   get installed(): string[] { return this.installations.filter(m => !m.head).map(m => m.id); }
   get fighters(): Fighter[] { return this.current.partyIds.map(id => CombatProjection.fighter(this.catalog, this.creatures.get(id), 'fighters')); }

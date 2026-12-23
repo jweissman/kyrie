@@ -42,7 +42,8 @@ describe('the deserters\' sergeant at his bar', () => {
     await j.play('To the bar on the road', 'To the far end of the road');
     expect(j.latest).toContain('will not forget that you ran the toll');
     expect(j.holds('ranToll', 'toll__chief', 'party')).toBe(true);
-    const turns = j.campaign.history.flatMap(e => Happenings.read(e, 'party', new Set())).filter(h => h.kind === 'turn');
+    const turns = j.campaign.history.flatMap(e => Happenings.read({ action: e.action,
+      delta: j.campaign.changed(e) }, 'party', new Set())).filter(h => h.kind === 'turn');
     expect(turns).toContainEqual(expect.objectContaining({ actor: 'toll__chief', cause: 'toll' }));
   });
   it('waves a company through that has paid, the same day, with nothing said', async () => {

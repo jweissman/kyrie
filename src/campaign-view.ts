@@ -1,6 +1,7 @@
-import type { Module, Operator, World } from 'kyr-lang';
+import type { Module, Operator, World, WorldDelta } from 'kyr-lang';
 import type { CampaignDefinition, CampaignActor, InstalledModule } from './campaign/definition';
 import type { CampaignEvent, CampaignState } from './campaign/campaign-types';
+import type { Changing } from './campaign/event-delta';
 import type { Operators } from './campaign/operators';
 import type { CreatureStore } from './creature-store';
 import type { ItemCatalog } from './item-catalog';
@@ -42,6 +43,9 @@ export interface CampaignView {
   readonly readWorld: (key: object, read: () => unknown, options?: { keep?: boolean; scope?: object }) => unknown;
   // What has been done: its record, and whether a command is open on it or a fight of one waits on the player.
   readonly history: readonly CampaignEvent[];
+  // What a command of the record changed in the world, or one of its people's decisions, as values: the change it was
+  // kept with, given with it. Its text (CampaignEvent.changes) is the record's, never read here.
+  changed(by: Changing): WorldDelta;
   readonly command?: string;
   readonly fighting: boolean;
   // What may be done now.

@@ -2,7 +2,6 @@ import { Alternatives } from './alternatives';
 import { CommandRefused } from '../campaign/command-refused';
 import type { Names } from './known-names';
 import { PresentedNames } from './presented-names';
-import { EventDelta } from '../campaign/event-delta';
 import { ReadoutReads } from '../campaign/readout-reads';
 import { Crossing } from '../campaign/crossing';
 import { ContestedOpening } from '../campaign/contested-opening';
@@ -368,7 +367,7 @@ export class PlayerView {
         ...(reason ? { reason } : {}) };
     });
     const lastMove = [...campaign.history].reverse()
-      .find(event => Delta.has(EventDelta.of(event), '+', 'at', [actor, location.id]));
+      .find(event => Delta.has(campaign.changed(event), '+', 'at', [actor, location.id]));
     const action = lastMove ? campaign.operator(lastMove.action) : undefined;
     const movement = action?.movement;
     return { ancestry, exits, ...(movement ? { enteredFrom: { id: movement.origin,

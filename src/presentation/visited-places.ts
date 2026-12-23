@@ -1,6 +1,5 @@
 import { PlayerRevision } from './player-revision';
 import { ToldNames } from '../campaign/told-names';
-import { EventDelta } from '../campaign/event-delta';
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
 import { EntityIndex, Spatial, Delta, type WorldDelta } from 'kyr-lang';
 
@@ -34,7 +33,7 @@ export class VisitedPlaces {
     }
     const decks = this.decks(campaign);
     for (; t.read < log.length; t.read++) {
-      const delta = EventDelta.of(log[t.read]!);
+      const delta = campaign.changed(log[t.read]!);
       if (Delta.facts(delta, 'at').some(([who]) => who === actor)) {
         for (; t.came < t.read; t.came++) {
           const e = log[t.came]!;

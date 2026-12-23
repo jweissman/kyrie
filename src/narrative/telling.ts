@@ -1,4 +1,3 @@
-import { EventDelta } from '../campaign/event-delta';
 import type { CampaignView } from '../campaign-view';
 import type { CampaignEvent } from '../campaign/campaign-types';
 import { Happenings, type Happening } from './happening';
@@ -30,11 +29,14 @@ export class Telling {
     // What the world has already said in its own words (a rule's parting, a creature's warning) is not said again; and
     // someone brought home is not told to have left.
     const said = (event.perceptions ?? []).filter(p => p.kind === 'event').map(p => p.text).join(' ');
-    const home = new Set<string | undefined>(Delta.facts(EventDelta.of(event), 'cameHome').map(a => a.join(', ')).filter(Boolean));
+    const delta = campaign.changed(event);
+    const home = new Set<string | undefined>(Delta.facts(delta, 'cameHome').map(a => a.join(', '))
+      .filter(Boolean));
     // In a conversation only the one spoken with greets: a dog coming to see who you are is told after it, with what is
     // done next (OR-149: Patch had barked inside Owain's greeting).
     const action = campaign.operator(event.action), talking = !!action?.topic || action?.schema === 'talk_to';
-    const happenings = [...this.feat(campaign, event), ...Happenings.read(event, company, petted, action),
+    const happenings = [...this.feat(campaign, event),
+      ...Happenings.read({ action: event.action, delta }, company, petted, action),
       ...talking ? [] : Telling.deferred(campaign, event, company, petted)]
       .filter(h => !talking || h.kind !== 'greet' || h.actor === Telling.spokenTo(campaign, event))
       .filter(h => this.priority[h.kind] !== undefined)
@@ -82,7 +84,8 @@ export class Telling {
     const held: Happening[] = [];
     for (let i = past.length - 1; i >= 0 && Telling.talking(campaign, past[i]!.action); i--) {
       const to = Telling.spokenTo(campaign, past[i]!);
-      held.push(...Happenings.read(past[i]!, company, petted).filter(h => h.kind === 'greet' && h.actor !== to
+      const done = { action: past[i]!.action, delta: campaign.changed(past[i]!) };
+      held.push(...Happenings.read(done, company, petted).filter(h => h.kind === 'greet' && h.actor !== to
         && campaign.world.one('at', h.actor ?? '') === campaign.world.one('at', company)));
     }
     return held;
@@ -126,7 +129,7 @@ export class Telling {
   private static met(campaign: CampaignView, event: CampaignEvent, company: string, actors: string[]): string[] {
     const ties = new Set(['following', 'travelsWith', 'addressed', 'greeted']), whom = new Set(actors);
     const before = campaign.history.filter(e => e !== event);
-    const met = new Set(before.flatMap(e => EventDelta.of(e).changes.flatMap(c => c.sign === '+'
+    const met = new Set(before.flatMap(e => campaign.changed(e).changes.flatMap(c => c.sign === '+'
       && ties.has(c.name) && c.value === undefined && c.args.length === 2 && c.args[1] === company
       && whom.has(c.args[0]!) ? [c.args[0]!] : [])));
     // Or has already answered something put to them: Gek, who gave her job and her key to a question asked before any

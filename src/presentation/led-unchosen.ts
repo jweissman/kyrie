@@ -1,4 +1,4 @@
-import { EventDelta } from '../campaign/event-delta'; import { JourneyLeg } from '../campaign/journey-leg';
+import { JourneyLeg } from '../campaign/journey-leg';
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
 import { Delta } from 'kyr-lang';
 import type { Candidate, Situation } from './promotion';
@@ -55,7 +55,7 @@ export class LedUnchosen {
     const log = campaign.history, by = this.logs.get(log);
     if (!by || log.length < this.after) { return cands; }
     const runs = new Map(cands.filter(c => !c.held && !c.passed && this.subject(c, s))
-      .map(c => [c.choice, this.run(log, by, this.key(c))]));
+      .map(c => [c.choice, this.run(campaign, by, this.key(c))]));
     const long = [...runs].filter(([, n]) => n >= this.after);
     if (!long.length) { return cands; }
     const lead = first(cands);
@@ -101,14 +101,15 @@ export class LedUnchosen {
   // elsewhere, a journey's later legs, a fight's blows) is passed over, so that a row passed over in the kitchen is
   // still passed over on coming back from the cellar; one it was drawn before and not led ends the run. Read back no
   // further than `reach` commands.
-  static run(log: readonly CampaignEvent[], by: Map<number, Drawn>, key: string): number {
+  static run(campaign: Pick<CampaignView, 'history' | 'changed'>, by: Map<number, Drawn>, key: string): number {
+    const log = campaign.history;
     let n = 0;
     for (let i = log.length - 1; i >= Math.max(0, log.length - this.reach); i--) {
       // A journey's legs after its first are one decision (test/journey-receipt); and what was said in a talk was
       // chosen from the talk's own page, the place's four not on it (OR-10273: "To Myriil's store" passed over for
       // the questions put to Dayereth).
       if (JourneyLeg.is(log[i]!) || this.talked(log[i]!)) { continue; }
-      if (this.chosen(log[i]!, key)) { return n; }
+      if (this.chosen(campaign, log[i]!, key)) { return n; }
       const at = by.get(i);
       if (!at?.drawn.has(key)) { continue; }
       if (!at.led.has(key)) { return n; }
@@ -119,9 +120,9 @@ export class LedUnchosen {
   // A command chosen from a talk's page: a word put to someone (its speaker), or the leave taken of them.
   static talked(event: CampaignEvent): boolean { return !!event.speaker || event.action.startsWith('take_leave('); }
   // Whether a command was this row's: the act itself, or a way taken to where it leads.
-  private static chosen(event: CampaignEvent, key: string): boolean {
+  private static chosen(campaign: Pick<CampaignView, 'changed'>, event: CampaignEvent, key: string): boolean {
     if (CompanyRecall.same(key, event.action)) { return true; }
     const to = /^to:(.+)$/.exec(key)?.[1];
-    return !!to && Delta.facts(EventDelta.of(event), 'at').some(a => a.length >= 2 && a.at(-1) === to);
+    return !!to && Delta.facts(campaign.changed(event), 'at').some(a => a.length >= 2 && a.at(-1) === to);
   }
 }

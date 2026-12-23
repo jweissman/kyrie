@@ -1,4 +1,3 @@
-import { EventDelta } from '../campaign/event-delta';
 import type { CampaignView } from '../campaign-view';
 import { ObservationText, Endings, Delta } from 'kyr-lang';
 import type { CampaignEvent } from '../campaign/campaign-types';
@@ -73,7 +72,7 @@ export class Obituary {
     const first = campaign.readout.partyIds[0], history = campaign.history;
     const ref = campaign.module.entities.find(e => e.creatureId === first)?.id, dies = [ref ?? ''];
     const died = ref ? [...history].reverse().find(e => !e.combat.some(c => c.type === 'initiative')
-      && Delta.has(EventDelta.of(e), '+', 'slain', dies)) : undefined;
+      && Delta.has(campaign.changed(e), '+', 'slain', dies)) : undefined;
     const since = died ? history.slice(history.indexOf(died) + 1) : [];
     if (!first || !died || since.some(e => e.combat.some(c => c.type === 'revive' && c.target === first))) { return undefined; }
     const who = this.names(campaign).get(first) ?? 'You', where = campaign.world.one('at', campaign.playerActor ?? 'party');
@@ -126,7 +125,7 @@ export class Obituary {
   private static scene(campaign: CampaignView, event: CampaignEvent): string | undefined {
     const who = campaign.playerActor ?? 'party', history = campaign.history;
     for (const e of history.slice(0, history.indexOf(event) + 1).reverse()) {
-      const at = Delta.facts(EventDelta.of(e), 'at').find(a => a.length === 2 && a[0] === who)?.[1];
+      const at = Delta.facts(campaign.changed(e), 'at').find(a => a.length === 2 && a[0] === who)?.[1];
       if (at) { return at; }
     }
     return undefined;

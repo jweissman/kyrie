@@ -33,26 +33,26 @@ const found = () => files().flatMap(f => readFileSync(join(root, f), 'utf8').spl
 
 describe('a command\'s structured delta', () => {
   it('attributes hostility only to the actor the evidence concerns, even with misleading command names', () => {
-    const changes = EventDelta.written(Delta.made([
+    const delta = Delta.made([
       { sign: '+', name: 'objected', args: ['keeper', 'ring'] },
       { sign: '+', name: 'hostile', args: ['keeper', 'party'] },
       { sign: '+', name: 'hostile', args: ['guard', 'party'] },
-    ]));
+    ]);
     for (const action of ['run_errand()', 'pick_flowers()', 'cast_vote()']) {
-      const turns = Happenings.read({ action, changes }, 'party', new Set()).filter(h => h.kind === 'turn');
+      const turns = Happenings.read({ action, delta }, 'party', new Set()).filter(h => h.kind === 'turn');
       expect(turns.map(h => [h.actor, h.cause])).toEqual([['keeper', 'theft'], ['guard', undefined]]);
     }
   });
   it('uses the target of a fight or a spell and the animal bound by a repeated pat', () => {
-    const changes = EventDelta.written(Delta.made([{ sign: '+', name: 'hostile', args: ['guard', 'party'] }]));
-    const event = { action: 'unrelated', changes };
+    const delta = Delta.made([{ sign: '+', name: 'hostile', args: ['guard', 'party'] }]);
+    const event = { action: 'unrelated', delta };
     const cause = (name: string, ...args: string[]) =>
       Happenings.read(event, 'party', new Set(), { resolve: { kind: 'call', name, args } })[0]?.cause;
     expect(cause('combat', 'guard')).toBe('attack');
     expect(cause('invoke', 'bolt', 'mage', 'guard')).toBe('spell');
     expect(cause('invoke', 'bolt', 'guard', 'other')).toBeUndefined();
     const pet = { schema: 'pet', bindings: { animal: 'patch' } };
-    expect(Happenings.read({ ...event, changes: [] }, 'party', new Set(['patch']), pet))
+    expect(Happenings.read({ ...event, delta: Delta.none }, 'party', new Set(['patch']), pet))
       .toEqual([{ actor: 'patch', command: 'unrelated', kind: 'pet' }]);
   });
   it('is carried live, its result\'s text written from it, never read back', async () => {
@@ -65,6 +65,8 @@ describe('a command\'s structured delta', () => {
     expect(Delta.lines(done.delta)).toEqual(done.result.changes);
     expect(EventDelta.of(done.result)).toBe(done.delta);
     expect(EventDelta.of(t.campaign.history.at(-1)!)).toBe(done.delta);
+    // And so the player has it, of the campaign it reads (CampaignView.changed), the record's own.
+    expect(t.campaign.changed(t.campaign.history.at(-1)!)).toBe(done.delta);
     done.projection(); done.telling();
     expect(EventDelta.restored).toBe(restored);
     // A history restored from its text reads back the same values, once.
