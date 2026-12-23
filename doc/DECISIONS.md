@@ -1842,6 +1842,12 @@ The review's order is taken. The seven gaps stand closed unless the confirming r
 
 Source: asks/2026-12-28-arch-review-payoff.md. Capability: VI-platform/layers.feature. Rows: OR-8125, OR-7850, OR-10601, OR-10604, OR-10641.
 
+### DR-370 · A house of the company's own grows by what stands · 2026-12-28 · active
+
+Once the loft is the company's, its keeper will have a still-room built on for forty coin or a cellar dug for twenty-five, a day's work each; the still-room has a healing draught ready each week and the cellar six days' food, found on going in. So the first expedition's coin buys something that a second is the better for. What a house takes, and where, is said by kinds of room (what each brings, needs and takes), and a new kind is a few lines of data. The lead's calls, under DR-359. The trade: the coin might have gone on arms, and the weekly draught makes a long life a little safer; the prices are set above what a week's yield would cost at the counter, so that it pays from the third week. Walls, storeys and stairs are not things in the world yet, and nothing is drawn of a house but what it is built against. Taken back by its file, data/rules/houses.kyr, and the three lines of the loft that name it.
+
+Source: asks/2026-12-28-arch-review-payoff.md; the lead, under asks/2026-12-28-best-judgment.md. Capability: VI-platform/layers.feature. Rows: OR-10641.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

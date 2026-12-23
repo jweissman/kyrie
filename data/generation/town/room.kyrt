@@ -6,13 +6,13 @@
 // pillow instead of left under the scrivener's stone. Coming back to it after time away is told, by the keeper and by
 // the room. Slept in, it is the rules' own room's night (sleep_own_room: data/rules/services.kyr). {t} is the
 // settlement's id, {town} its name; {letterfrom} and {letter} the answer to a letter home (letters.json); the room's
-// name, its way up, its look, what is asked for, its price and its terms by the house that keeps it (RegionRoom); {within}
+// name, its way up, its look, what is asked for, its price and its terms by the house that keeps it (RegionRoom); {under} the room its stair is from; {within}
 // and {roomat} where it is, {!offered} what must hold before it is asked for, {!away} when the company is out.
 --- room
   Relation {t}_rented(group). Measure {t}_rent_until(group). Relation {t}_room_away(group). Measure {t}_room_left(group).
   Relation {t}_room_kept(group). Relation {t}_keeper_saw(group).
   Place {t}_room "{roomname}" is room within {within} at {roomat} indoors.
-  Passage {t}_room_stair "{roomway}" is steps between {t}_taproom and {t}_room opening when {t}_rented(party) "The stair is for those who have a room here.".
+  Passage {t}_room_stair "{roomway}" is steps between {under} and {t}_room opening when {t}_rented(party) "The stair is for those who have a room here.".
   Observe {t}_room_scene at {t}_room when true "{roomscene}".
   Thing {t}_room_chest "the chest at the foot of your bed" at {t}_room {
     State kept "A plain chest stands at the foot of the bed, its lid worn smooth by other people's elbows.".
@@ -24,12 +24,12 @@
   }
   Rule {t}_rent_lapses when {t}_rented(party) and watch(clock) >= {t}_rent_until(party) { Retract {t}_rented(party). Retract keepsRoom(party, {t}_room). }
   // What the house keeps for the company while it is out: the bed made, a candle after dark, a letter from home.
-  Observe {t}_room_made at {t}_room as sign when {t}_rented(party) and {t}_room_kept(party) "The bed has been made while you were out, and the quilt turned down.".
-  Observe {t}_room_candle at {t}_room as sign when dark() and {t}_rented(party) "{{t}_innkeeper} has set a candle in the window for you, and lit it.".
+  Observe {t}_room_made at {t}_room as sign when {t}_rented(party) and {t}_room_kept(party) "The bed has been made and the quilt turned down.".
+  Observe {t}_room_candle at {t}_room as sign when dark() and {t}_rented(party) "{{t}_innkeeper} has lit a candle in the window for you.".
   // Coming back to it after time away (half a day or more out of {town}): the keeper says so, and the room.
   Rule {t}_room_goes when {t}_rented(party) and {!away} and not {t}_room_away(party) { Assert {t}_room_away(party). Set {t}_room_left(party) to watch(clock). Retract {t}_keeper_saw(party). }
-  Rule {t}_keeper_back heard at {t}_taproom when {t}_room_away(party) and at(party, {t}_taproom) and at({t}_innkeeper, {t}_taproom) and watch(clock) >= {t}_room_left(party) + 72 and not {t}_keeper_saw(party) says "'Back, then,' says {{t}_innkeeper}. 'I kept your room. Nobody has been in it but the girl with the broom.'" { Assert {t}_keeper_saw(party). }
-  Rule {t}_room_welcome heard at {t}_room when {t}_room_away(party) and at(party, {t}_room) and watch(clock) >= {t}_room_left(party) + 72 says "Your room is as you left it, the chest where it stood. There is a jug of water and a cup on the sill." { Retract {t}_room_away(party). Assert {t}_room_kept(party). }
+  Rule {t}_keeper_back heard at {t}_taproom when {t}_room_away(party) and at(party, {t}_taproom) and at({t}_innkeeper, {t}_taproom) and watch(clock) >= {t}_room_left(party) + 72 and not {t}_keeper_saw(party) says "'Back, then,' says {{t}_innkeeper}. 'I kept your room.'" { Assert {t}_keeper_saw(party). }
+  Rule {t}_room_welcome heard at {t}_room when {t}_room_away(party) and at(party, {t}_room) and watch(clock) >= {t}_room_left(party) + 72 says "Your room is as you left it, the chest where it stood." { Retract {t}_room_away(party). Assert {t}_room_kept(party). }
   Rule {t}_room_soon when {t}_room_away(party) and at(party, {t}_room) and watch(clock) < {t}_room_left(party) + 72 { Retract {t}_room_away(party). }
 // The letter from home, where the town has a scrivener to send it up from (not the reference game's town).
 --- letter if letterfrom
@@ -47,41 +47,45 @@
 // company's own for good, the week's rent ended. Its shelf keeps what is set on it; who is asked to stay up here waits
 // for the company; coming home from under the stones is cut in the beam, one notch a return, and said by a companion.
 --- home if homeprice
-  Relation {t}_home(group). Measure {t}_returns(group).
-  Topic {t}_home_buy with {t}_innkeeper "Ask {{t}_innkeeper} to sell you {roomask} outright" when {t}_rented(actor) and not {t}_home(actor) and quantity(actor, gold) >= {homeprice} {
+  Measure {t}_returns(group).
+  // The house it is a room of, which more may be built on to (data/rules/houses.kyr): {house} is its name, and what
+  // its rooms are and stand against are drawn by its kit (HouseKit).
+  Entity {t}_house: homestead "{house}".
+  Initially Assert keepsHome({t}_innkeeper, {t}_house). Initially Assert homeStands({t}_house, {t}).
+  Topic {t}_home_buy with {t}_innkeeper "Ask {{t}_innkeeper} to sell you {roomask} outright" when {t}_rented(actor) and not ownsHome(actor, {t}_house) and quantity(actor, gold) >= {homeprice} {
     Says "{!hometerms}".
-    On discuss { Decrease quantity(actor, gold) by {homeprice}. Assert {t}_home(actor). Set {t}_rent_until(actor) to watch(clock) + 1000000. }
+    On discuss { Decrease quantity(actor, gold) by {homeprice}. Assert ownsHome(actor, {t}_house). Set {t}_rent_until(actor) to watch(clock) + 1000000. }
   }
   Thing {t}_room_shelf "the shelf over the bed" at {t}_room {
     State kept "A plank shelf runs under the thatch over the bed.".
   }
   Initially Assert receptacle({t}_room_shelf). Initially Assert surface({t}_room_shelf).
-  Observe {t}_home_owned at {t}_room as sign when {t}_home(party) "The loft is yours now: the hasp on the chest takes your own lock.".
-  Observe {t}_home_kept at {t}_room as sign when {t}_home(party) and inside(?i, {t}_room_shelf) "On the shelf over the bed stands {?i}.".
-  Observe {t}_home_waits at {t}_room as sign when {t}_home(party) and waitsHere(?r, party) and at(?r, {t}_room) "{?r} is up in the loft, waiting for you.".
+  Observe {t}_home_owned at {t}_room as sign when ownsHome(party, {t}_house) "The loft is yours now: the hasp on the chest takes your own lock.".
+  Observe {t}_home_kept at {t}_room as sign when ownsHome(party, {t}_house) and inside(?i, {t}_room_shelf) "On the shelf over the bed stands {?i}.".
+  Observe {t}_home_waits at {t}_room as sign when ownsHome(party, {t}_house) and waitsHere(?r, party) and at(?r, {t}_room) "{?r} is up in the loft, waiting for you.".
   // Set on the shelf, it is told once, by the act that sets it there (put_in, OR-7861: it had been told again here).
   Relation {t}_home_down(group).
-  Rule {t}_home_below when {t}_home(party) and within(party, {t}_ud) and not {t}_home_down(party) { Assert {t}_home_down(party). }
+  Rule {t}_home_below when ownsHome(party, {t}_house) and within(party, {t}_ud) and not {t}_home_down(party) { Assert {t}_home_down(party). }
   // What an expedition met below is the world's record of it (a band dead or driven off, a find taken up), read while
   // the company is down; what was so before it set out is tallied quietly at home, never the expedition's.
   Relation {t}_tallied(entity). Relation {t}_met_below(entity). Relation {t}_found_below(entity).
   Relation {t}_home_remembers(entity). Measure {t}_foes_home(group). Measure {t}_finds_home(group).
-  Rule {t}_home_old_dead when {t}_home(party) and not {t}_home_down(party) and dead(?b) and not {t}_tallied(?b) { Assert {t}_tallied(?b). }
-  Rule {t}_home_old_routed when {t}_home(party) and not {t}_home_down(party) and routed(?b) and not {t}_tallied(?b) { Assert {t}_tallied(?b). }
-  Rule {t}_home_old_find when {t}_home(party) and not {t}_home_down(party) and recovered(?i) and not {t}_tallied(?i) { Assert {t}_tallied(?i). }
+  Rule {t}_home_old_dead when ownsHome(party, {t}_house) and not {t}_home_down(party) and dead(?b) and not {t}_tallied(?b) { Assert {t}_tallied(?b). }
+  Rule {t}_home_old_routed when ownsHome(party, {t}_house) and not {t}_home_down(party) and routed(?b) and not {t}_tallied(?b) { Assert {t}_tallied(?b). }
+  Rule {t}_home_old_find when ownsHome(party, {t}_house) and not {t}_home_down(party) and recovered(?i) and not {t}_tallied(?i) { Assert {t}_tallied(?i). }
   Rule {t}_below_dead when {t}_home_down(party) and dead(?b) and not {t}_tallied(?b) { Assert {t}_tallied(?b). Assert {t}_met_below(?b). }
   Rule {t}_below_routed when {t}_home_down(party) and routed(?b) and not {t}_tallied(?b) { Assert {t}_tallied(?b). Assert {t}_met_below(?b). }
   Rule {t}_below_find when {t}_home_down(party) and recovered(?i) and not {t}_tallied(?i) { Assert {t}_tallied(?i). Assert {t}_found_below(?i). }
   // Home again, said by a companion by what the expedition met: a band put down, a find brought up, or both.
-  Rule {t}_home_back_both heard at {t}_room when {t}_home_down(party) and at(party, {t}_room) and travelsWith(?m, party) and {t}_met_below(?b) and {t}_found_below(?i) says "{?m} drops a pack on the boards and cuts a notch in the beam by the ladder. 'We put down {?b} and came up with {?i},' {?m} says. 'We will go again.'" { Increase {t}_returns(party) by 1. Retract {t}_home_down(party). }
-  Rule {t}_home_back_foe heard at {t}_room when {t}_home_down(party) and at(party, {t}_room) and travelsWith(?m, party) and {t}_met_below(?b) and not {t}_found_below(?i) says "{?m} drops a pack on the boards and cuts a notch in the beam by the ladder. 'We put down {?b},' {?m} says. 'We will go again.'" { Increase {t}_returns(party) by 1. Retract {t}_home_down(party). }
-  Rule {t}_home_back_find heard at {t}_room when {t}_home_down(party) and at(party, {t}_room) and travelsWith(?m, party) and {t}_found_below(?i) and not {t}_met_below(?b) says "{?m} drops a pack on the boards and cuts a notch in the beam by the ladder. 'We came up with {?i},' {?m} says. 'We will go again.'" { Increase {t}_returns(party) by 1. Retract {t}_home_down(party). }
-  Rule {t}_home_back heard at {t}_room when {t}_home_down(party) and at(party, {t}_room) and travelsWith(?m, party) says "{?m} drops a pack on the boards and cuts a notch in the beam by the ladder. 'Down under the stones and home again,' {?m} says. 'We will go again.'" { Increase {t}_returns(party) by 1. Retract {t}_home_down(party). }
+  Rule {t}_home_back_both heard at {t}_room when {t}_home_down(party) and at(party, {t}_room) and travelsWith(?m, party) and {t}_met_below(?b) and {t}_found_below(?i) says "{?m} drops a pack and cuts a notch in the beam by the ladder. 'We put down {?b} and came up with {?i}.'" { Increase {t}_returns(party) by 1. Retract {t}_home_down(party). }
+  Rule {t}_home_back_foe heard at {t}_room when {t}_home_down(party) and at(party, {t}_room) and travelsWith(?m, party) and {t}_met_below(?b) and not {t}_found_below(?i) says "{?m} drops a pack and cuts a notch in the beam by the ladder. 'We put down {?b}.'" { Increase {t}_returns(party) by 1. Retract {t}_home_down(party). }
+  Rule {t}_home_back_find heard at {t}_room when {t}_home_down(party) and at(party, {t}_room) and travelsWith(?m, party) and {t}_found_below(?i) and not {t}_met_below(?b) says "{?m} drops a pack and cuts a notch in the beam by the ladder. 'We came up with {?i}.'" { Increase {t}_returns(party) by 1. Retract {t}_home_down(party). }
+  Rule {t}_home_back heard at {t}_room when {t}_home_down(party) and at(party, {t}_room) and travelsWith(?m, party) says "{?m} drops a pack and cuts a notch in the beam by the ladder. 'Down under the stones and home again.'" { Increase {t}_returns(party) by 1. Retract {t}_home_down(party). }
   Rule {t}_home_notch when {t}_home_down(party) and at(party, {t}_room) { Increase {t}_returns(party) by 1. Retract {t}_home_down(party). }
   // Kept once home: each band and find of the expedition remembered, and counted.
   Rule {t}_home_keeps_foe when not {t}_home_down(party) and at(party, {t}_room) and {t}_met_below(?b) { Retract {t}_met_below(?b). Assert {t}_home_remembers(?b). Increase {t}_foes_home(party) by 1. }
   Rule {t}_home_keeps_find when not {t}_home_down(party) and at(party, {t}_room) and {t}_found_below(?i) { Retract {t}_found_below(?i). Assert {t}_home_remembers(?i). Increase {t}_finds_home(party) by 1. }
-  Observe {t}_home_notches at {t}_room as sign when {t}_home(party) and {t}_returns(party) > 0 "Notches are cut in the beam by the ladder, one for each return from under the stones.".
+  Observe {t}_home_notches at {t}_room as sign when ownsHome(party, {t}_house) and {t}_returns(party) > 0 "Notches are cut in the beam by the ladder, one for each return from under the stones.".
   // The next undertaking, from the world: a level of the deep under the stones (deepLevelOf) not yet walked.
   Query {t}_level_walked(level: place) means deepLevelOf(?r, level) and been(party, ?r).
-  Observe {t}_home_next at {t}_room as sign when {t}_home(party) and {t}_returns(party) > 0 and deepLevelOf(?r, ?l) and not {t}_level_walked(?l) "The stair under the stones goes on down, past the deepest level you have walked.".
+  Observe {t}_home_next at {t}_room as sign when ownsHome(party, {t}_house) and {t}_returns(party) > 0 and deepLevelOf(?r, ?l) and not {t}_level_walked(?l) "The stair under the stones goes on down, past the deepest level you have walked.".
