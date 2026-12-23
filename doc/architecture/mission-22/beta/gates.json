@@ -58,7 +58,9 @@
    "criteria": [
     { "name": "a process read from the contract alone", "spec": "test/small/process-contract.test.ts",
      "test": "is what it is about, waits on and is brought on by, and closes when the vote is taken" },
-    { "name": "offers, time and results by the contract too", "rows": ["OR-10487"] }
+    { "name": "time and results by the contract", "spec": "test/small/player-contract.test.ts",
+     "test": "are fewer only by what stands beneath the campaign and reaches none of it" },
+    { "name": "offers by the contract too", "rows": ["OR-10785"] }
    ] },
   { "id": "property-4", "name": "Property 4: clients determine no meaning",
    "criteria": [
@@ -87,7 +89,7 @@
     { "name": "a structured delta", "rows": ["OR-9505"] },
     { "name": "word reads near zero", "rows": ["OR-9547"] },
     { "name": "player tests off the campaign's internals", "rows": ["OR-8471"] },
-    { "name": "narrow public imports", "rows": ["OR-10487"] },
+    { "name": "narrow public imports", "rows": ["OR-10785"] },
     { "name": "a real scenario through the lifecycle", "spec": "test/boundary-coexist.test.ts",
      "test": "is begun, played, kept and taken up again as the same game, with no canon installed" }
    ] }
