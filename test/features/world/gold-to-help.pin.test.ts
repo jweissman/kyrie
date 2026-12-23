@@ -121,7 +121,7 @@ describe('World › Gold past the snare', () => {
 // the stair. And the eleven modules taken up between frames on the way (take-up:) are placements, never aims: the
 // aim followed and the aims held are the same after them.
 describe('World › One thread of gold to the help', () => {
-  it('gilds one way at a time toward the pump-room spider, by the help, to the stair', async () => {
+  it('gilds one way at a time toward the job taken, by the help, to the stair', async () => {
     const host = new EngineHost(() => undefined);
     // The town's gold thread, as its siblings here: begun without the oubliette every reference life now draws.
     let f = await host.handle({ kind: 'begin', campaign: 'world', seed: 'talirawe', origin: 'wanderer', opening: 'none',
@@ -160,11 +160,13 @@ describe('World › One thread of gold to the help', () => {
       expect.stringMatching(/: Ask Thamior to join the company$/), 'the edge of the old woods: To the old ride',
       expect.stringMatching(/: Down to the stair under the fallen stones$/)]));
     expect(f.screen.place.id).toBe('region__s1_ud_adit_mouth');
-    // OR-7767: on by gold alone to the pump room. In the adit, the goblins there met unfought, the way on to the
-    // crossing behind its hidden switch had been nothing gold (the aim set aside for the keeper of the room the company
-    // stood in): the switch's safe handling is the step; and at the pump-room's door its quieting, never the risk.
-    const deep: string[] = [];
-    for (let acts = 0; acts < 30 && f.screen.place.id !== 'region__s1_ud_haulage_pump'; acts++) {
+    // OR-7767: on by gold alone to where the job is (the pump-room's spider once; since 28 December, the challenges
+    // measured again on the SRD's bodies (OR-10654), the bear at the winze's foot). In the adit, the goblins there met
+    // unfought, the way on to the crossing behind its hidden switch had been nothing gold (the aim set aside for the
+    // keeper of the room the company stood in): the switch's safe handling is the step, never the risk.
+    const deep: string[] = [], job = f.screen.aims!.find(a => a.followed)!.places![0]!;
+    expect(job).toMatch(/^region__s1_ud_haulage_/);
+    for (let acts = 0; acts < 30 && f.screen.place.id !== job; acts++) {
       const rows = GoldFollower.rows(f), gilt = rows.filter(x => x.tone === 'gold');
       const gold = gilt.find(x => x.row.command && !x.row.command.startsWith('focus:page'))?.row
         ?? gilt.flatMap(x => x.row.children ?? []).find(k => k.command);
@@ -179,7 +181,7 @@ describe('World › One thread of gold to the help', () => {
     expect(deep).toEqual(expect.arrayContaining([
       expect.stringMatching(/^change_thing\(region__s1_ud_adit_crossing_snare/),
       'go(region__s1_ud_adit_adit__s1_ud_adit_crossing,region__s1_ud_adit_crossing)']));
-    expect(f.screen.place.id).toBe('region__s1_ud_haulage_pump');
+    expect(f.screen.place.id).toBe(job);
   }, 120000);
 });
 

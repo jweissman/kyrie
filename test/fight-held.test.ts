@@ -48,7 +48,9 @@ describe('a fight the company begins', () => {
   // It opens on what began it, never on what was told before (a fight with bats begun by the company had opened on
   // "Brann lights a torch.": play 13).
   it('does not open on what was told before the command that began it', async () => {
-    const seen: Frame[] = [], { host, session } = await Hounds.host(seen);
+    // Hurt as she comes to it, so that the fight is her page's: at her full three hundred it is reckoned easily won
+    // since 28 December (OR-1396: the hounds' modifiers the SRD's), and fought through as one act (Foregone).
+    const seen: Frame[] = [], { host, session } = await Hounds.host(seen, 80);
     const before = (await host.handle({ kind: 'perform', command: 'wait' }) as Frame).leaf.exchange?.lines
       .map(l => l.text) ?? [];
     expect(before.length).toBeGreaterThan(0);

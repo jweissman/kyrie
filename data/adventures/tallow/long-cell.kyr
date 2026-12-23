@@ -14,7 +14,7 @@ Module tallow "Tallow Deep" {
   Place lc_nella_croft "Nella's croft" is room within westway at 1, 0 outdoors.
   Passage lc_nella_path "the path to Nella's croft" is path between west_end and lc_nella_croft
     taking 30 minutes hidden until lc_nella_croft_known.
-  Hazard lc_nella_nail "a nail in the sack's frame" means { Deal (2) physical damage to ally. }
+  Hazard lc_nella_nail "a nail in the sack's frame" means { Deal (1) physical damage to ally. }
   Action lc_question_account "Challenge the counting circle's account" at west_end {
     Requires at(lc_cell, site)
       and able(lc_cell) and lc_cell_kind(lc_cult) and knows(actor, lc_cell_route) and not lcCellAccountTried(actor)

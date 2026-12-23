@@ -42,9 +42,10 @@ const same = (kept: Played, whole: Played) => {
 describe('a quiet watch, passed over where nothing it reads was written', () => {
   afterEach(() => { QuietWatches.afresh = false; QuietWatches.witness = undefined; });
   it('leaves it so over seeded worlds and the reference game\'s, played by the automated player', async () => {
-    let n = 0;
     // An expedition's temper over a1 and b2 (6 and 18 legs of journeys); the gold followed in the reference game's
-    // (7, 19).
+    // (7, 19). (From quiet1: quiet0's life ends alone at the gatehouse's stair-head snare, 28 December, where a
+    // companion had gone on without her.)
+    let n = 1;
     const runs = [['a1', 'expedition'], ['b2', 'expedition'], ['s0', 'gold'],
       [FreshSeeds.seed(() => `quiet${n++}`), 'gold']] as const;
     for (const [seed, policy] of runs) {
