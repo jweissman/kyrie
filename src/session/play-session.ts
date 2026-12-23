@@ -122,7 +122,8 @@ export class PlaySession {
     const last = this.receipts.at(-1);
     if (last) { OpenCommand.charge(last.timings, spent, ms); }
   }
-  // The last journey set out on (travel:), leg by leg, for a client that tells its legs as the page does.
+  // The journey just made (travel:), leg by leg, for a client that tells its legs as the page does; none once an act of
+  // the world has followed it.
   journeyed?: Journeyed;
   readonly scenario: string;
   readonly seed: string;
@@ -262,7 +263,7 @@ export class PlaySession {
     return { campaign: this.campaign, soon: this.soon.bind(this), performed: this.perform.bind(this),
       journeyed: this.went.bind(this) };
   }
-  private went(done: Journeyed): void { this.journeyed = done; }
+  private went(done?: Journeyed): void { if (done) { this.journeyed = done; } else { delete this.journeyed; } }
   // A command as a client gives it (Given: its key, the act, how it is carried), done and returned whole: its result,
   // receipt and step, and the projection and telling after it, each worked out once (OR-8696, OR-9503). The one way a
   // client acts: a row of the scene, a journey's leg, a journey set out on from the map, an aim followed, the focus.
