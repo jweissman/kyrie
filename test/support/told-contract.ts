@@ -26,6 +26,7 @@ import { LensWay } from './lens-way';
 import { ReckonedContract } from './reckoned-contract';
 import { ToldDrawn } from './told-drawn';
 import { CompanyContract } from './company-contract';
+import { CaptureContract } from './capture-contract';
 
 // What an act's telling says, held to what the act did (OR-10066; the cold runs of 24 December, careful-reader v3-1
 // and v3-2, failed mostly on telling that disagreed with the act). A walked contract: each turn of a cheap walker
@@ -78,6 +79,8 @@ export class ToldContract {
   private readonly times = new ToldTimes();
   // Who went with the company as the turn before ended (OR-10870).
   private readonly company = new CompanyContract();
+  // And whoever held it then (OR-10876).
+  private readonly capture = new CaptureContract();
   private rows = new Map<string, Act>();
   // The events told so far, by their identity (ToldIdentity: inert, retold).
   readonly identity = new ToldIdentity();
@@ -120,7 +123,8 @@ export class ToldContract {
         ...ToldContract.rested(c, event, lines), ...ToldFight.breaches(c, event, lines),
         ...BodyContract.breaches(c, event, lines),
         ...ToldContract.unrolled(c, event, { at: at.from + i, screen, feedback, lines })];
-    }), ...this.company.turn(c, all, c.history.at(-1)?.action ?? ''), ...this.after(c, screen),
+    }), ...this.company.turn(c, all, c.history.at(-1)?.action ?? ''),
+    ...this.capture.turn(c, all, c.history.at(-1)?.action ?? ''), ...this.after(c, screen),
     ...ToldContract.cared(c, screen),
     ...LensWay.breaches(c, { screen, snapshot: at.snapshot, now: ToldContract.acts(screen), moved }),
     ...this.times.kept(c, screen).map(change => ({ kind: 'lie' as const, act: 'look', change, telling: [] })),

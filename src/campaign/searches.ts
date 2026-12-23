@@ -1,0 +1,61 @@
+import { ModuleWriter, type Change, type World } from 'kyr-lang';
+import { CreatureFacts } from './creature-facts';
+import type { TickHost } from './campaign-tick';
+
+// A company searched by whoever took it, given its things back, or given up all that was taken (belongings.kyr's
+// frisked, givesBack and yieldsUp, OR-10876; DR-045: a present-tense consequence is written to the world). Read as
+// facts a scene has said, done at once, and forgotten: what changes hands is then handed over with the rest
+// (Consequences.hand), in the command that said it, so that its telling is that act's.
+export class Searches {
+  static done(host: TickHost) {
+    const world = host.world;
+    if (!world.relates('frisked')) { return; }
+    const said = (name: string) => world.related(name).map(r => r.args as [string, string]);
+    const changes = [...said('frisked').flatMap(([by, company]) => this.taken(world, by, company)),
+      ...said('givesBack').flatMap(([by, company]) => this.returned(world, by, company, false)),
+      ...said('yieldsUp').flatMap(([by, company]) => this.returned(world, by, company, true))];
+    if (!changes.length) { return; }
+    const next = world.apply(changes), { definition, creatures } = host.tickState;
+    CreatureFacts.commitMoney(world, next, definition.actors, creatures);
+    host.commitWorld(next);
+  }
+  private static taken(world: World, by: string, company: string): Change[] {
+    const has = this.owned(world, company), purse = world.number(ModuleWriter.call('quantity', company, 'gold'));
+    return [this.gone('frisked', by, company), ...has.flatMap(([item, member]) => [this.fact('takenOff', item, member),
+      this.fact('handed', item, by)]), ...purse > 0 ? [this.fact('pursed', by, company)] : [],
+    ...this.moved(world, 'gold', company, by), ...this.moved(world, 'rations', company, by)];
+  }
+  // all: what they had kept too, and the purse.
+  private static returned(world: World, by: string, company: string, all: boolean): Change[] {
+    const has = new Set(this.owned(world, by).map(([item]) => item)), kept = this.kept(world, by);
+    const members = this.members(world, company), purse = all && world.test(ModuleWriter.call('pursed', by, company));
+    const owed = world.related('takenOff').filter(r => members.has(r.args[1]!) && has.has(r.args[0]!))
+      .map(r => r.args[0]!).filter(item => all || !kept.has(item));
+    return [this.gone(all ? 'yieldsUp' : 'givesBack', by, company),
+      ...owed.flatMap(item => [this.fact('handed', item, company), ...kept.has(item) ? [this.gone('keeps', by, item)] : []]),
+      ...purse ? [this.gone('pursed', by, company), ...this.moved(world, 'gold', by, company)] : [],
+      ...this.moved(world, 'rations', by, company)];
+  }
+  private static moved(world: World, of: string, from: string, to: string): Change[] {
+    const had = (group: string) => world.number(ModuleWriter.call('quantity', group, of));
+    const set = (group: string, n: number): Change =>
+      ({ kind: 'set', call: ModuleWriter.call('quantity', group, of), value: ModuleWriter.number(n) });
+    return had(from) > 0 ? [set(from, 0), set(to, had(to) + had(from))] : [];
+  }
+  private static members(world: World, group: string): Set<string> {
+    return new Set(world.related('memberOf').filter(r => r.args[1] === group).map(r => r.args[0]!));
+  }
+  private static owned(world: World, group: string): [string, string][] {
+    const members = this.members(world, group);
+    return world.related('ownedItem').filter(r => members.has(r.args[1]!)).map(r => [r.args[0]!, r.args[1]!]);
+  }
+  private static kept(world: World, by: string): Set<string> {
+    return new Set(world.relates('keeps') ? world.related('keeps').filter(r => r.args[0] === by).map(r => r.args[1]!) : []);
+  }
+  private static fact(name: string, ...args: string[]): Change {
+    return { kind: 'assert', call: ModuleWriter.call(name, ...args) };
+  }
+  private static gone(name: string, ...args: string[]): Change {
+    return { kind: 'retract', call: ModuleWriter.call(name, ...args) };
+  }
+}
