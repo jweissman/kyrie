@@ -1,4 +1,4 @@
-import { type Module, type World, type WorldRule, ModuleWriter } from 'kyr-lang';
+import { type Module, type Operator, type World, type WorldRule, ModuleWriter } from 'kyr-lang';
 import { ProcessMemo } from './process-memo';
 import type { ProcessSource } from './process-view';
 
@@ -15,6 +15,11 @@ export class WayBars {
     return ProcessMemo.once({ module: w.module, world: w }, 'blocking', () => new Set(w.relates('blocksWhen')
       ? w.related('blocksWhen').filter(b => w.test(ModuleWriter.call('state', b.args[0]!, b.args[1]!)))
         .map(b => b.args[0]!) : []));
+  }
+  // Whether an act would set something in a state that blocks its way (a wall built back up across the stair).
+  static bars({ world: w }: At, action: Operator): boolean {
+    return w.relates('blocksWhen') && (action.success ?? []).some(c => c.kind === 'assert' && c.call?.name === 'state'
+      && w.test(ModuleWriter.call('blocksWhen', ...c.call.args)));
   }
   // A thing on a way from one place to the next, in a state that blocks it (the speaking door, sealed).
   static thing(at: At, from: string, to: string): string | undefined {

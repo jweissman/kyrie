@@ -8,6 +8,7 @@ import { ScreenModel } from '../../src/ui/screen-model';
 // the level of the dead place a room is on.
 export interface Delver {
   act(s: PlaySession, id?: string): Promise<unknown>; ids(s: PlaySession): string[];
+  here(s: PlaySession): string; standing(s: PlaySession): boolean;
   depth(s: PlaySession, room: string): number;
 }
 // The five expeditions' way down and back up by what the company has made sure (Descents; the cold-play review's

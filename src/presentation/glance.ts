@@ -2,9 +2,8 @@ import type { CampaignView } from '../campaign-view'; import { Offers } from './
 import { Threshold } from './threshold'; import { HeldActs, type Host } from './held-acts';
 import { LedWords } from './led-words'; import { HeldLead } from './held-lead';
 export type { Host };
-import { type Call, type Change, type Entity, type Module, type Objective, type Predicate, Spatial, ModuleWriter, EntityIndex } from 'kyr-lang';
+import { type Call, type Entity, type Module, type Objective, type Predicate, Spatial, ModuleWriter, EntityIndex } from 'kyr-lang';
 import { AimLeads } from './aim-leads';
-import type { FrameRows } from './player-frame';
 import { Affordances, type Reading } from './affordances';
 import { Knowing } from './knowing';
 import { Attending } from './attending';
@@ -29,7 +28,7 @@ import { LeadsOn } from './leads-on';
 import type { Arrival, Glance as View, Promoted, Sensed } from './glance-types';
 import { PlayerFrame } from './player-frame'; import { TalkingWith } from './talking-with';
 import type { Told } from './narrator'; import { ArrivalAttention } from './arrival-attention';
-import { AimRepeats } from './aim-repeats'; import { TellingPoints } from './telling-points'; import { GoldSaid } from './gold-said'; import { Processes } from '../process';
+import { AimRepeats } from './aim-repeats'; import { TellingPoints } from './telling-points'; import { GoldSaid } from './gold-said'; import { Processes } from '../process'; import { RowSets } from './row-sets';
 
 // What the narrator hands the glance: the lines it tells of the place now, whether the company has been here before,
 // and what has changed since it was.
@@ -234,15 +233,8 @@ export class Glance {
     const coin = Undertakings.waits(campaign).coin, holding = this.holding(campaign, screen, named);
     return { ...aim ? { aim } : {}, ...advances.size ? { advances } : {}, ...coin ? { coin } : {}, holding, schema,
       ...alternatives.size ? { alternatives } : {}, ...AimMeans.kit(campaign, screen, rows, args),
-      args, touches, authored, bars: this.bars(campaign, rows), serves: Undertakings.serving(campaign, rows),
-      // What is said to someone and is the author's word to say (a topic, a line spoken), never a word of the rules
-      // said in their talk (asking them to join, for care: OR-9500), which is no question to learn by.
-      speakers: new Set(rows.filter(r => r.action.speaker && !r.action.addressee).map(r => r.choice.id)),
-      again: new Set(rows.filter(r => r.action.recalls).map(r => r.choice.id)),
-      willing: new Set(rows.filter(r => r.action.speaker && (r.action.success ?? []).some(c => c.kind === 'assert'
-        && c.call?.name === 'willing' && c.call.args[0] === r.action.speaker)
-        || Companions.enlists(r.action)).map(r => r.choice.id)),
-      enlists: new Set(rows.filter(r => Companions.enlists(r.action)).map(r => r.choice.id)),
+      args, touches, authored, serves: Undertakings.serving(campaign, rows),
+      ...RowSets.of(campaign, rows),
       named, held, occupied: AimLeads.occupied(campaign, named), companions: Companions.possible(campaign),
       sensed: Perception.notes(campaign, at.sensed), opened: new Set(at.told?.feedback.opened),
       ...this.ways(campaign, screen, { named, held, idle }),
@@ -259,13 +251,6 @@ export class Glance {
         settled: screen.path.some(p => ['settlement', 'site'].includes(p.kind)),
         open: screen.exits.some(e => !!e.bearing), alone: screen.party.length === 1,
         ...CompanyLodging.bed(campaign, screen, schema), ...light } };
-  }
-  // The acts whose doing sets something in a state that blocks its way (a Kyr thing's `blocking` state).
-  private static bars(campaign: CampaignView, rows: FrameRows): Set<string> {
-    const w = campaign.world, blocks = (c: Change) => c.kind === 'assert' && c.call?.name === 'state'
-      && w.test(ModuleWriter.call('blocksWhen', ...c.call.args));
-    return new Set(w.relates('blocksWhen') ? rows.filter(r => (r.action.success ?? []).some(blocks))
-      .map(r => r.choice.id) : []);
   }
   // What the company has done here: not the aim's step only tried and not come off, whose fresh try is still the step
   // (OR-241; see CompanyRecall.missed).

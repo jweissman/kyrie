@@ -15,7 +15,6 @@ import { Played } from './support/played';
 import { Narrator } from '../src/presentation/narrator';
 import { ScreenModel } from '../src/ui/screen-model';
 import { DangerSense } from '../src/presentation/danger-sense';
-import type { CreatureStore } from '../src/creature-store';
 import { PlaySession } from '../src/session/play-session';
 import { FightBegun } from '../src/presentation/fight-begun';
 import { Creation } from '../web/engine/creation';
@@ -151,13 +150,8 @@ describe('the oubliette\'s yard, run from', () => {
     // Then as the run stood after its rout (made so, not fought for: its dice are the page's): Gytha at 4 of 12 and
     // Aled down. Aled tended, the gold never leads up into a Morrow the company reckons it could lose to (grave, or
     // worse: "A fight: beyond you"), and says what stands in its place.
-    const store = (c as unknown as { creatures: CreatureStore }).creatures;
-    const lease = store.acquire([...c.readout.partyIds]);
-    try {
-      for (const m of lease.creatures) { m.state.hp = m.name === 'Gytha' ? 4 : /Aled/.test(m.name) ? 0 : m.state.hp; }
-      lease.commit(lease.creatures);
-    } finally { lease.release(); }
-    c.refreshProjection(); s = r.said('look');
+    Wounded.company(c, m => m.name === 'Gytha' ? 4 : /Aled/.test(m.name) ? 0 : m.state.hp);
+    s = r.said('look');
     expect(DangerSense.grave.has(DangerSense.there(c, 'oubliette__captain')!.danger)).toBe(true);
     for (let n = 0; n < 4 && s.going?.kind === 'gilded' && s.going.act !== `exit:${yard}`; n++) {
       s = await ask(r, s.led![0]!);

@@ -19,8 +19,8 @@ import type { Creature } from '../../src/creature';
 // Played by plain blows as well as the game's tactics (PlainBlows, by turns: the careful readers' yard), Wenna is down
 // at the end of four rat fights won in ten, and of six against the ghouls (impatient-presser-v3-3, P57-P68: "should be
 // won … not unhurt", and Wenna was downed, Tam left at four of sixteen): both were hard, and said she could fall. A
-// warrior begins with fewer techniques to spend turns on since OR-10497, and the rats down her in one win of seventeen: "though not
-// unhurt" is true of them now; the ghouls still down her in two wins of five, and it is said.
+// warrior begins with fewer techniques to spend turns on since OR-10497, and the rats down her in one win of
+// seventeen: "though not unhurt" is true of them now; the ghouls still down her in two wins of five, and it is said.
 type Kept = Omit<Position, 'catalog' | 'reckoning'>;
 class Fights {
   static readonly kept = JSON.parse(readFileSync('test/fixtures/forecast/talirawe-warrior.json', 'utf8')) as Kept[];

@@ -29,9 +29,7 @@ export interface Reading {
   // What each choice's success changes the standing of: the entities its effects name (the rite of rest, the raiser).
   touches?: Map<string, Set<string>>;
   // What the module's author wrote to be done with something here (Change follow "Follow the ruts"): its own act.
-  authored: Set<string>;
-  // The acts that would bar a way (a wall built back up across the stair), never a step along it.
-  bars?: ReadonlySet<string>;
+  authored: Set<string>; bars?: ReadonlySet<string>; // bars: the acts that would bar a way
   // The ids the aim shown names (its people, places and things, and the places of a site it names), those the other
   // aims held name, and the ways from here that lead toward a place they name (by exit id, and for which).
   named: Set<string>; held: Set<string>; toward: Map<string, 'toward' | 'held'>;
@@ -380,8 +378,8 @@ export class Affordances {
   // the place not yet taken, the first thing to try on a way barred.
   private static way(c: Choice, screen: Screen, at: { r: Reading; back: boolean; lightless?: boolean }): Candidate[] {
     const exit = screen.exits.find(e => c.id === e.id || c.id.startsWith(`${e.id}/`)), r = at.r;
-    // An act that would bar the way is no step along it, unless it is what the aim waits on: the gold had led a company
-    // toward the heart of the vein to wall up the stair to it, and break the wall down again (OR-10540).
+    // An act that would bar the way is no step along it, unless the aim waits on it: toward the heart of the vein, the
+    // gold had led to wall the stair up, and break the wall down again (OR-10540).
     if (!exit || (!!c.command && !!r.bars?.has(c.command) && !r.advances?.has(c.command))) { return []; }
     const dest = exit.destination.id, tried = c.id !== exit.id && !!exit.blocked;
     // Back the way it came, in the dark with a light to hand and a way on not yet taken (thorn's adit: OR-326).

@@ -10,7 +10,6 @@ import { GoldFollower } from '../../support/gold-follower';
 import { DangerSense } from '../../../src/presentation/danger-sense';
 import { Marks } from '../../../src/presentation/marks';
 import type { Campaign } from '../../../src/campaign/campaign';
-import type { CreatureStore } from '../../../src/creature-store';
 import { ModuleWriter } from 'kyr-lang';
 import { beaten, escapeMill, ambush, payMorrow, spent, pit, grate, aledFree, has, rolled, dark, lit, freed, below,
   armed, millLeft, millRetaken, millByNight } from '../../support/mill-journey';
@@ -45,14 +44,8 @@ const begin = async (world: string): Promise<Journey> =>
 const morrow = (c: Campaign) => DangerSense.there(c, 'oubliette__captain')!;
 const press = (k: Journey, label: string) => ChoiceList.explore(k.screen()).flatMap(x => x.choices)
   .find(c => c.label.startsWith(label))?.press;
-// The company's hit points set, written through the store, a lease committed: a record lent lies frozen (OR-10220).
-const hurt = (j: Journey, hp: number): void => {
-  const ours = j.campaign.readout.creatures.filter(x => j.campaign.readout.partyIds.includes(x.id)).map(x => x.id);
-  const lease = (j.campaign as unknown as { creatures: CreatureStore }).creatures.acquire(ours);
-  try { lease.creatures.forEach(x => { x.state.hp = hp; }); lease.commit(lease.creatures); } finally {
-    lease.release();
-  }
-};
+// The company's hit points set.
+const hurt = (j: Journey, hp: number): void => Wounded.company(j.campaign, () => hp);
 // The check's row names who of the company makes it (OR-10272, Checks.maker): Wenna on s0, Aled on pufopude.
 const maker = { pass: 'Wenna', fail: 'Aled' } as const;
 
