@@ -59,8 +59,9 @@ describe('advancement', () => {
     expect(dori.base.level).toBe(3);
     expect(dori.base.maxHp).toBeGreaterThan(hp + 1);
     // A level is taken at rest: every slot is ready, and the new second-level slot holds a second-level prayer.
-    expect([dori.base.maxSlots, dori.state.slots]).toEqual([[3, 1], [3, 1]]);
-    expect(dori.state.prepared).toEqual([['cure', 'bless', 'anoint'], ['prayer']]);
+    // One of each more for Wisdom 14, by the SRD's bonus spells (OR-1396).
+    expect([dori.base.maxSlots, dori.state.slots]).toEqual([[3, 2], [3, 2]]);
+    expect(dori.state.prepared).toEqual([['cure', 'bless', 'anoint'], ['prayer', 'cure_moderate']]);
     const again = make(); again.state.experience = 3000;
     Advancement.train(again, 'seed');
     expect(again.base.maxHp).toBe(dori.base.maxHp);

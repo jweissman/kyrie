@@ -68,6 +68,8 @@ describe('a killing blow said only where it is a chance worth weighing', () => {
     const hero = new Content('w').character('warrior', 'w', 'fighters', 'human');
     hero.hp = hp;
     hero.equipment.armorAc = 0;
+    // As quick as she was while her Dexterity of 15 was rounded up to +3 (OR-1396).
+    hero.dexterity = 16;
     const rats = [0, 1, 2, 3, 4].map(i => new Content(`f${i}`).creature('rat', `f${i}`, 'goblins', 1));
     const battle = new Battle({ id: 'bout', combatants: [hero, ...rats], abilities: Content.abilities }, 'swarm');
     while (battle.state.actor !== 'w' && !battle.state.outcome) { battle.step(battle.chosen()); }

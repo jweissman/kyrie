@@ -96,7 +96,9 @@ describe('the bestiary', () => {
     }
     expect(beyond).toBeGreaterThan(10);
     expect(beyond).toBeLessThan(70);
-    expect(mixed).toBeGreaterThan(80);
+    // 76 (over 80 before a lone warrior's body was the SRD's, OR-1396 and OR-10655): the banshees, the golems and their
+    // like measure higher against her, and one of them more often takes the whole budget.
+    expect(mixed).toBeGreaterThan(70);
     // Nothing tame, nothing bare that requires what varies it, none that lives elsewhere.
     for (const k of kinds) {
       expect([k, Canon.creature(k).habitats]).toEqual([k, expect.arrayContaining(['cave'])]);
