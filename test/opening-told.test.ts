@@ -4,7 +4,7 @@ import type { Frame, Member, Message } from '../src/creation/protocol';
 import { Origins } from '../src/world/origins';
 import { AtlasOrigins } from '../src/world/origin-atlas';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
-import { FictionalTime } from '../src/campaign/fictional-time';
+import { FictionalTime } from '../src/time/fictional-time';
 import { Typography } from '../src/presentation/typography';
 
 // A new game's opening, told apart before the first place where the page asks (the owner's OWN-17): the origin's

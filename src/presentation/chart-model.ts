@@ -1,7 +1,7 @@
 import { PresentationResources } from '../ports/presentation-resources';
 import { Spatial, EntityIndex, WorldMemo, ObservationText, type Entity, type LandChart, type World } from 'kyr-lang';
 import { WaysInto } from './ways-into';
-import { ActionTime } from '../campaign/action-time';
+import { ActionTime } from '../time';
 import { Ways, type WayInfo } from '../process';
 import { KnownCountry } from './known-country';
 import { LandModel, type Surveys } from './land-model';

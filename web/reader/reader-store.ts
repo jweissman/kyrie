@@ -1,4 +1,4 @@
-import { FictionalTime } from '../../src/campaign/fictional-time';
+import { FictionalTime } from '../../src/time/fictional-time';
 import type { SaveSummary } from '../../src/creation/protocol';
 import { WorldVault } from './world-vault';
 import { Channel } from './channel';

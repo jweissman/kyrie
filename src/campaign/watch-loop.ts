@@ -1,4 +1,4 @@
-import { ActionTime } from './action-time';
+import { ActionTime } from '../time/action-time';
 import { CampaignTick, type Happening, type TickDecision, type TickHost } from './campaign-tick';
 import { Consequences } from './consequences';
 import { Engagement } from './engagement';

@@ -13,7 +13,7 @@ import { PlaceFacets } from '../../src/presentation/place-facets';
 import { Fold } from '../../src/presentation/fold';
 import { Notices } from './notices';
 import { Typography } from '../../src/presentation/typography';
-import { FictionalTime } from '../../src/campaign/fictional-time';
+import { FictionalTime } from '../../src/time/fictional-time';
 import { Marks } from '../../src/presentation/marks';
 import { Words } from '../../src/presentation/words';
 import { RouteCard } from './route-card';

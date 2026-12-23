@@ -1,4 +1,4 @@
-import { FictionalTime } from '../campaign/fictional-time';
+import { FictionalTime } from '../time';
 import type { PlayerSnapshot } from '../presentation/player-view';
 import type { Screen } from '../presentation/screen-types';
 

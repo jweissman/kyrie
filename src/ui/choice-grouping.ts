@@ -3,7 +3,7 @@ import type { Operator, Predicate } from 'kyr-lang';
 import { Presses, type Held } from '../presentation/press';
 import { PurchaseCompare } from './purchase-compare';
 import { PronounWords } from './pronoun-words';
-import { ActionTime } from '../campaign/action-time';
+import { ActionTime } from '../time';
 import { Provocation } from '../campaign/provocation';
 import { ChoiceFight } from './choice-fight';
 import type { ExitActs } from '../presentation/passages';

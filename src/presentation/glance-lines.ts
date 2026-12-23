@@ -3,7 +3,7 @@ import { Sentences } from './sentences';
 import type { CampaignView } from '../campaign-view';
 import { type Module, type Observation, type Predicate, ModuleWriter, EntityIndex, ObservationText, Senses, Delta,
   type WorldDelta } from 'kyr-lang';
-import { FictionalTime } from '../campaign/fictional-time';
+import { FictionalTime } from '../time';
 import { WayBars } from '../process';
 import type { Screen, TargetRow } from './screen-types';
 import { Typography } from './typography';

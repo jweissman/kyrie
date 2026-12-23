@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { ChoiceList, type Choice } from '../../src/presentation/choice-list';
 import { PlayerView } from '../../src/presentation/player-view';
-import { ActionTime } from '../../src/campaign/action-time';
+import { ActionTime } from '../../src/time/action-time';
 
 // What an act says it takes is what it takes, on the page and in the terminal alike: "Search here · 2 min" had taken
 // twenty minutes in a crypt, and "Bury him · 1 min" two hours (round 12, A and B, T33). Every act offered in a crypt

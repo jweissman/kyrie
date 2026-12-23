@@ -4,7 +4,7 @@ import { ObservationText, Endings, Delta } from 'kyr-lang';
 import type { CampaignEvent } from '../campaign/campaign-types';
 import type { CombatEvent } from '../model';
 import { Content } from '../content';
-import { FictionalTime } from '../campaign/fictional-time';
+import { FictionalTime } from '../time';
 import { Telling } from './telling';
 import { BandNames } from './band-names';
 import { Provocation } from '../campaign/provocation';

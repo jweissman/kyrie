@@ -3,7 +3,7 @@ import type { Observation } from 'kyr-lang';
 import { Conjuncts } from '../campaign/conjuncts';
 import { ContestedOpening } from '../campaign/contested-opening';
 import type { Act, Screen } from './screen-types';
-import { FictionalTime } from '../campaign/fictional-time';
+import { FictionalTime } from '../time';
 import { Typography } from './typography';
 import { InstalledBy } from '../installed-by';
 

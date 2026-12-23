@@ -14,7 +14,7 @@ import { CombatProjection } from '../combat-projection';
 import { Fought } from './fought';
 import { Outmatched } from './outmatched';
 import { Stories } from './stories';
-import { FictionalTime } from '../campaign/fictional-time';
+import { FictionalTime } from '../time';
 import { type Operator, type Predicate, ObservationText, Delta } from 'kyr-lang';
 import { Itineraries } from './itinerary';
 import { Telling } from '../narrative/telling'; import { Days } from '../narrative/days'; import { Answers } from '../narrative/answers';

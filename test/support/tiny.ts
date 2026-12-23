@@ -6,7 +6,7 @@ import { ScreenModel } from '../../src/ui/screen-model';
 import { Itineraries } from '../../src/presentation/itinerary';
 import type { CreatureGenerationContext } from '../../src/content';
 import { type LandChart, Earned } from 'kyr-lang';
-import type { CalendarStart } from '../../src/campaign/calendar';
+import type { CalendarStart } from '../../src/time/calendar';
 import { PlayerView } from '../../src/presentation/player-view';
 import { ActionFeedbackView } from '../../src/presentation/action-feedback';
 import { Narrator, type Leaf } from '../../src/presentation/narrator';

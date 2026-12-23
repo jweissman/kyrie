@@ -1,5 +1,5 @@
-import type { CalendarStart } from './calendar';
-import type { Night } from './fictional-time';
+import type { CalendarStart } from '../time/calendar';
+import type { Night } from '../time/fictional-time';
 import type { CommandResolution } from './command-resolution';
 import type { CampaignDefinition } from './definition';
 import type { Creature } from '../creature';

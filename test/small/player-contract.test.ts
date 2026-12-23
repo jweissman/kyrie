@@ -12,23 +12,33 @@ describe('the player\'s imports of the campaign', () => {
     const now = PlayerContract.count(), kept = Ratchets.group('player-contract');
     expect(Object.entries(now).filter(([folder, n]) => n > (kept[folder] ?? 0))).toEqual([]);
   });
-  // The runtime's named contract (src/process): read by its index alone, what it exports said by name, and never
-  // counted for the campaign's nor taken off it.
-  it('are apart from its processes, read by their index alone, each name it exports listed', () => {
-    const readers = PlayerContract.readers();
-    expect(Object.entries(readers).filter(([, to]) => to.some(t => t !== PlayerContract.contract))).toEqual([]);
-    expect(Object.keys(readers).length).toBeGreaterThan(0);
-    expect(PlayerContract.exported()).toEqual(PlayerContract.exports);
+  // The runtime's named contracts (its processes, its time): each read by its index alone, what it exports said by
+  // name, and never counted for the campaign's nor taken off it.
+  it('are apart from its contracts, each read by its index alone, each name it exports listed', () => {
+    const readers = PlayerContract.readers(), contracts = Object.keys(PlayerContract.contracts);
+    expect(Object.entries(readers).filter(([, to]) => to.some(t => !contracts.includes(t)))).toEqual([]);
+    for (const [contract, names] of Object.entries(PlayerContract.contracts)) {
+      expect(Object.values(readers).some(to => to.includes(contract))).toBe(true);
+      expect(PlayerContract.exported(contract)).toEqual([...names]);
+    }
     const read = (spec: string) => [PlayerContract.contracted('src/ui/a.ts', `import { A } from '${spec}';`),
       PlayerContract.reached('src/ui/a.ts', `import { A } from '${spec}';`)];
     expect(read('../process')).toEqual([['src/process'], []]);
     expect(read('../process/index')).toEqual([['src/process'], []]);
     expect(read('../process/process-needs')).toEqual([['src/process/process-needs'], []]);
+    expect(read('../time')).toEqual([['src/time'], []]);
+  });
+  // What moved out of the campaign is out of it (OR-10487): a contract beneath it is made of nothing of the
+  // campaign's, by itself or by what it imports, so that a file reading it has let the campaign go. src/process reads
+  // the campaign's view, and is found to.
+  it('are fewer only by what stands beneath the campaign and reaches none of it', () => {
+    for (const folder of PlayerContract.beneath) { expect(PlayerContract.above(folder)).toEqual([]); }
+    expect(PlayerContract.above('src/process')).not.toEqual([]);
   });
   it('are read from the source: a type, a value, an import made when wanted; nothing beside the campaign', () => {
     const read = (text: string) => PlayerContract.reached('src/ui/a.ts', text);
     expect(read('import type { Campaign } from \'../campaign/campaign\';')).toEqual(['src/campaign/campaign']);
-    expect(read('import { FictionalTime } from \'../campaign/fictional-time\';')).toEqual(['src/campaign/fictional-time']);
+    expect(read('import { Crossing } from \'../campaign/crossing\';')).toEqual(['src/campaign/crossing']);
     expect(read('let x: import(\'../campaign/planner\').Plan;')).toEqual(['src/campaign/planner']);
     expect(read('import { World } from \'kyr-lang\'; import { Content } from \'../content\';')).toEqual([]);
   });

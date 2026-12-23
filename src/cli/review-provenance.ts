@@ -10,7 +10,7 @@
 // knowledge, not its telling). A line two producers of the step could both have made, or none did, is unknown, and
 // says why.
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
-import { FictionalTime } from '../campaign/fictional-time';
+import { FictionalTime } from '../time/fictional-time';
 import { Narration } from '../presentation/narration';
 import { SecondPerson } from '../presentation/second-person';
 import { Sentences } from '../presentation/sentences';

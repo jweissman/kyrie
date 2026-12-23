@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { ModuleParser, Transitions } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
-import { ActionTime } from '../../src/campaign/action-time';
+import { ActionTime } from '../../src/time/action-time';
 
 // Time in Kyr (the language lane's brief, lang5-1201 item 3): an act's time and cost, said in Kyr (`Time 2.`, `Time 3
 // minutes.`, `Time until hour 6.`, `Time travelTime(way).`, `Cost 4.`), are its transition's (Takes), carried through

@@ -5,7 +5,7 @@ import { ModuleBundle } from './module-bundle';
 import { OverlayBundleSource } from './overlay-bundle-source';
 import { Crossing } from './crossing';
 import { CampaignTick, type Happening } from './campaign-tick';
-import { FictionalTime } from './fictional-time';
+import { FictionalTime } from '../time/fictional-time';
 import { EntityIndex, Spatial } from 'kyr-lang';
 import { Costs } from '../costs';
 

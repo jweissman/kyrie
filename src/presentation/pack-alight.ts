@@ -1,6 +1,6 @@
 import type { ItemRow, Screen } from './screen-types';
 import type { Choice } from './choice-list';
-import { FictionalTime } from '../campaign/fictional-time';
+import { FictionalTime } from '../time';
 
 type Alight = NonNullable<Screen['expedition']['alight']>[number];
 // A flame burning in the dark, shown in the pack of whoever carries it, with what it has left (OR-6187: a torch lit is

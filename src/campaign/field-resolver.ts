@@ -1,5 +1,5 @@
 import { RuleConstants } from '../ports/rule-constants';
-import { FictionalTime } from './fictional-time';
+import { FictionalTime } from '../time/fictional-time';
 import type { Recovery } from '../rules/daily-uses';
 import type { Operator } from './planner';
 import type { CampaignActor } from './definition';

@@ -1,6 +1,6 @@
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
 import { ModuleWriter, ObservationText, EntityIndex } from 'kyr-lang';
-import { FictionalTime } from '../campaign/fictional-time';
+import { FictionalTime } from '../time';
 import { PlayerFrame } from '../presentation/player-frame';
 import { Itineraries, type Leg } from '../presentation/itinerary';
 import { Ways } from '../process';

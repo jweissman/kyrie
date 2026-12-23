@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { Journey } from '../../src/session/journey';
-import { FictionalTime } from '../../src/campaign/fictional-time';
+import { FictionalTime } from '../../src/time/fictional-time';
 
 // Plays a journey's steps (a fixture of phases of labels, as test/fixtures/wrayford keeps them) and writes what the
 // page said under each label to Markdown, folding waits and quoting what happened during them, so that a playthrough

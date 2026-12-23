@@ -4,7 +4,7 @@ import { AimSaid } from '../../../src/presentation/aim-said';
 import type { Frame } from '../../../src/creation/protocol';
 import type { Screen } from '../../../src/presentation/screen-types';
 import type { ReaderApp } from '../reader-app';
-import { FictionalTime } from '../../../src/campaign/fictional-time';
+import { FictionalTime } from '../../../src/time/fictional-time';
 import { Typography } from '../../../src/presentation/typography';
 import { Words } from '../../../src/presentation/words';
 import { Toasts } from '../../../src/presentation/toasts';

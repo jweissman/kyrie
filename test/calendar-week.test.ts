@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { Calendar } from '../src/campaign/calendar';
+import { Calendar } from '../src/time/calendar';
 
 // Imbar keeps a sennight of seven days, named as the Common tongue names them, running on across its thirty-day months
 // (the Lull's friction 11: the Banns at Hessel named weekdays and the Lull kept a sennight, and the calendar had none).

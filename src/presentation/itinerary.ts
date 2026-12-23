@@ -1,7 +1,7 @@
 import type { CampaignView } from '../campaign-view';
 import { Undertakings } from './undertakings';
 import { type Call, type Entity, ObservationText, Spatial, EntityIndex, WorldMemo } from 'kyr-lang';
-import { ActionTime } from '../campaign/action-time';
+import { ActionTime } from '../time';
 import { LandModel } from './land-model';
 import type { WayInfo } from '../process';
 import { VisitedPlaces } from './visited-places';

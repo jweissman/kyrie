@@ -1,5 +1,5 @@
 import { Transitions, type Operator, type Predicate, type World } from 'kyr-lang';
-import { ActionTime } from './action-time';
+import { ActionTime } from '../time/action-time';
 import { Frontier } from './frontier-heap';
 
 export type { Operator } from 'kyr-lang';
