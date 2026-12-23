@@ -9,6 +9,9 @@ import { Kept } from './support/kept';
 // were is Phase II's own spec.
 const host = 'test/fixtures/circus/circus.campaign.json';
 const c = (x: string) => `circus__${x}`;
+// The bard of three acts gone by, as the Revels staged as done have her: at first level the delta fever's bites, never
+// dosed on these walks, kill the SRD's eight hit points (28 December; of nine, she had lived through them at one).
+const party = [{ name: 'Wren', raceId: 'human', classId: 'bard', level: 4 }];
 class Act {
   constructor(readonly j: Journey) {}
   // The act's start, and its voyage to Sarn, are each played once in the file and resumed for each case after (see
@@ -17,7 +20,7 @@ class Act {
   // told only as they end (==, see Journey).
   static async start(seed = 'p4') {
     return new Act(await Kept.of(`act IV ${seed}`, async () => {
-      const a = new Act(await Journey.start(host, seed));
+      const a = new Act(await Journey.start(host, seed, { party }));
       await a.j.play('==day 1 14:30', "To Wapshott's ground");
       a.set('revelsDone', 'wapshotts');
       return a.j;
