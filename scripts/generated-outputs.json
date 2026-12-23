@@ -7,6 +7,7 @@
     {"path":"data/catalog/orsino/traits.json","producer":"scripts/orsino-catalog-build.ts","when":"install"},
     {"path":"data/catalog/orsino/variants.json","producer":"scripts/orsino-variants-build.ts","when":"install"},
     {"path":"data/generation/scenes/orsino-world.json","producer":"scripts/orsino-world-build.ts","when":"install"},
+    {"path":"data/generation/formulas.generated.json","producer":"scripts/generation-formulas.ts","when":"install"},
     {"path":"data/generation/tables/stones.generated.json","producer":"scripts/generation-stones.ts","when":"install"},
     {"path":"data/generation/tables/feats.generated.json","producer":"scripts/generation-feats.ts","when":"install"},
     {"path":"data/generation/tables/spells.generated.json","producer":"scripts/generation-spells.ts","when":"install"},

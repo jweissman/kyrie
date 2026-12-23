@@ -11,6 +11,7 @@ out
 /web/lookbook/rows.generated.json
 /doc/lookbook/specimens.html
 /doc/lookbook/frame-census.json
+/data/generation/formulas.generated.json
 /data/generation/tables/stones.generated.json
 /data/generation/tables/feats.generated.json
 /data/generation/tables/spells.generated.json

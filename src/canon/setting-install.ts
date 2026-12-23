@@ -35,6 +35,8 @@ import { Expressions } from '../rules/expressions';
 import { Persona } from '../ports/persona';
 import { Installed } from '../ports/installed';
 import { GenerationSetting } from './generation-setting';
+import formulas from '../../data/generation/formulas.generated.json';
+import { KeptFormulas, type Formulas } from '../rules/kept-formulas';
 import { FantasyCreatures } from './fantasy-creatures';
 
 // Westernesse gives the runtime its parts (MT-16, S6; see SettingPort): Imbar's reckoning of days and its sky's
@@ -63,7 +65,8 @@ export class SettingInstall {
     Expressions.extend(FantasyFunctions.functions);
     // And the generation setting (src/ports/generation.ts), given here, never by the canon as it loads: the scripts
     // that write its generated tables read the canon first (scripts/bootstrap-artifacts.sh). And the persona's scale,
-    // read from its tables and its persona template.
+    // read from its tables and its persona template; and its formulas, read ahead (OR-7850).
+    KeptFormulas.give(formulas as Formulas);
     Installed.provide('generation', { tables: SettingInstall.generationTables,
       templates: SettingInstall.generationTemplates });
     Persona.give(GenerationSetting.tables, GenerationSetting.templates.persona as Record<string, unknown>);
