@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Land a commit on main from a spare worktree, so the working tree it was made in stays free (Mission 22, 19 November).
-# Waits for main's push lane and Pages to be idle (a workflow_dispatch run is never waited on), rebases onto main there
+# Waits for main's push lane and Pages to be idle (a run dispatched or scheduled is never waited on: the night's is a
+# group of its own, which no push cancels, and had held a landing for its fifty minutes), rebases onto main there
 # and gates it with check:fast if main moved, runs the type-aware lint CI runs (check:fast's is not), pushes, and
 # watches its own run by head sha; it says which register rows cite a spec the landing changes, to be read again
 # (scripts/spec-citers.ts). One landing at a time, whoever runs it (a lock): two at once shared the spare tree and
@@ -18,7 +19,7 @@ flock 9
 c=$(git -C "$from" rev-parse "${1:-HEAD}")
 cd "$L" && git checkout -q --detach "$c" || exit 1
 for i in $(seq 1 40); do
-  busy=$(gh run list --branch main --limit 8 --json status,event -q '[.[] | select(.status!="completed" and .event!="workflow_dispatch")] | length')
+  busy=$(gh run list --branch main --limit 8 --json status,event -q '[.[] | select(.status!="completed" and .event!="workflow_dispatch" and .event!="schedule")] | length')
   if [ "$busy" = "0" ]; then
     git fetch -q
     if ! git merge-base --is-ancestor origin/main HEAD; then
@@ -82,7 +83,7 @@ for i in $(seq 1 40); do
     exit 0
   fi
   id=$(gh run list --branch main --limit 8 --json databaseId,status,event \
-    -q '[.[] | select(.status!="completed" and .event!="workflow_dispatch")][0].databaseId')
+    -q '[.[] | select(.status!="completed" and .event!="workflow_dispatch" and .event!="schedule")][0].databaseId')
   gh run watch "$id" --interval 60 > /dev/null 2>&1
 done
 echo "GAVE UP WAITING"
