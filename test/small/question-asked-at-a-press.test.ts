@@ -99,11 +99,11 @@ describe('a row of the four titled by a question', () => {
       return (t.leaf.exchange?.lines ?? []).map(l => l.text).join(' ');
     };
     expect(await said('Talk to Nell')).toContain('‘What brings you up here?’ Nell asks.');
-    expect(await said('Take your leave')).toMatch(/^‘(Keep it to yourself|Another time), then,’/);
+    expect(await said('Take your leave')).toMatch(/^‘(Keep it to yourself, then|Another time),’ says Nell/);
     expect(await said('Talk to Nell')).toMatch(/Nell.* ‘What brings you up here\?’$/);
     await said('Say you would rather not say');
     // Answered, it is not asked, and nothing is made of it.
-    expect(await said('Take your leave')).not.toMatch(/then,’|answer/);
+    expect(await said('Take your leave')).not.toMatch(/Keep it to yourself|Another time|answer/);
     expect(await said('Talk to Nell')).not.toContain('What brings you up here');
   });
   // The row is the talk, marked as the talk in every client: the page's four (Question.marks.led, which

@@ -78,11 +78,9 @@ export class AdventureHearsay {
       ...i % (this.tellers.length * this.each) < this.tellers.length
         ? ScenarioWord.word('volunteered', { ...of, said: q(this.by(said, t.who)) }) : []];
   }
-  // As one of them says it unasked, and who does (OR-10822): as the company took its leave it was "‘They say…’", said
-  // by no one.
-  static by(said: string, who: string): string {
-    return `'${said.replace('. That is ', `,' says {${who}}. 'That is `)}'`;
-  }
+  // As one of them says it unasked, and who does, before the words (OR-10822): as the company took its leave it was
+  // "‘They say…’", said by no one.
+  static by(said: string, who: string): string { return `{${who}} has news for you. '${said}'`; }
   // A thing of the country's or of a head's it names, as what kind of thing it is.
   private static named(id: string): string[] {
     const kind = this.kind(id);
