@@ -28,6 +28,12 @@ class Interior {
     await this.page.screenshot({ path: join(dir, `${this.size}-${name}.png`) });
   }
   count(selector: string) { return this.page.locator(selector).count(); }
+  // Pressed where it is still drawn; whether it was.
+  async pressed(selector: string): Promise<boolean> {
+    try { await this.page.locator(selector).first().click({ timeout: 2000 }); } catch { return false; }
+    await this.d.settle();
+    return true;
+  }
   // Gone to by the places lens: the way there or the walk there, among its four or the rest unfolded.
   async to(place: string) {
     await LensPages.way(this.page, s => this.d.click(s), place);
@@ -137,10 +143,11 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the interior walk, in the browser',
     const picked: string[] = []; let foes = 0;
     for (let guard = 0; guard < 80 && (await d.inspect()).mode === 'combat'; guard++) {
       const state = await d.inspect();
-      if (state.combat?.outcome || await w.count('.fight [data-choice="onward"]')) { await d.pick(c => c.id === 'onward', 'go on'); break; }
+      if (state.combat?.outcome || state.choices.some(c => c.id === 'onward')) { await d.pick(c => c.id === 'onward', 'go on'); break; }
       if (!state.combat?.ours) { await page.waitForTimeout(40); continue; }
       if (picked.length < 2 && await w.count('.fight .hand-menu [data-action="attack"]')) {
-        await d.click('.fight .hand-menu [data-action="attack"]');
+        // The fight may end between the hand's being counted and its press: what stands is then read again.
+        if (!await w.pressed('.fight .hand-menu [data-action="attack"]')) { continue; }
         const targets = page.locator('.fight .foes .fighter.target');
         const n = await targets.count(); foes = Math.max(foes, n);
         if (n) {
@@ -154,7 +161,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the interior walk, in the browser',
         }
         // No foe to aim at: the hand closed by its own Attack again, not by Escape, which is the way out of play now
         // (the game's own page, e45d964d0) and had left the fight for it.
-        await d.click('.fight .hand-menu [data-action="attack"]');
+        if (!await w.pressed('.fight .hand-menu [data-action="attack"]')) { continue; }
       }
       await d.key('t');
     }

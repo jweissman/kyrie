@@ -73,6 +73,8 @@ export class AsWritten {
         const [name, rest, raw, hole, at] = found as [string?, string?, string?, string?, number?];
         if (whole === '"') { quoted = !quoted; return whole; }
         if (name) { return `{${name}${rest}}`; }
+        // Put in after a condition ("hail(party){after}"), a further one, or none: read without it.
+        if (hole && !quoted && body[at! - 1] === ')') { return ''; }
         // Where a number is asked (Numbers {count}, at {x}, {y}), a number.
         if (hole && !raw && !quoted && (/^[xy]$/.test(hole) || /\b(?:Numbers|Level|worth) $/.test(body.slice(0, at)))) { return '1'; }
         return !hole ? whole : raw && !quoted ? this.hole : quoted ? `{${hole}}` : hole;

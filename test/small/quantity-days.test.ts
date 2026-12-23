@@ -73,9 +73,10 @@ describe('a life\'s days, read by the world gate', () => {
     const swift = Reckon.swift({ gold: [], countries: [], delved: [delve('a1', [3, 3], [3, 11]),
       delve('thorn', [2, 3], [2, 3])] });
     expect(swift.value).toBe(3);
-    expect(swift.each).toEqual({ a1: 3, thorn: 3 });
+    // Of a seed's two fights, the middle: the longer of the two had stood for both.
+    expect(swift.each).toEqual({ a1: 3, thorn: 2.5 });
     expect(swift.note).toContain('a1 2 fights, rounds 3 3 at their median (3 11 as fought)');
-    expect(Reckon.swift({ gold: [], countries: [], delved: [delve('a1', [3, 4], [3, 11])] }).value).toBe(4);
+    expect(Reckon.swift({ gold: [], countries: [], delved: [delve('a1', [3, 4], [3, 11])] }).value).toBe(3.5);
   });
   it('reads the Atlas\'s colours each walk was both offered and took, and each colour\'s offers and takes', () => {
     const r: Readings = { countries: [], gold: [
