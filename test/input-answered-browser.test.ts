@@ -7,6 +7,7 @@ import type { Browser, Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 import { Rail } from './support/rail';
+import { RunnerSpeed } from './support/runner-speed';
 
 // Every input answered at once (OR-91; the owner, 18 November: "we really should never have a user input that we don't
 // respond to immediately somehow"), and nothing held (OR-185, 23 November: "No long presses"; a journey had been held
@@ -317,11 +318,14 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('every input answered at once', () =
   // The feel of ordinary play (OR-5001), in a life of its own: ten more ways taken about the town after the first act,
   // each its acknowledgement and its settling read, for their median and p95 beside the single gestures'.
   async function feel(width: number, height: number, touch: boolean, first: Felt) {
+    // The runner's own speed, read beside the walk before it and after (RunnerSpeed), and said with it.
+    const runner = [await RunnerSpeed.read(browser)];
     const { context, page } = await begin(width, height, touch), feel = [first];
     for (let n = 0; n < Answered.ways.n && await Answered.found(page); n++) {
       feel.push(await Answered.way(page, touch));
     }
-    const felt = Answered.felt(feel);
+    runner.push(await RunnerSpeed.read(browser));
+    const felt = { ...Answered.felt(feel), runner };
     console.log(`FEEL ${width}x${height} ${JSON.stringify(felt)}`);
     const layered = Answered.layered(feel);
     console.log(`LAYERS ${width}x${height} ${JSON.stringify(layered)}`);

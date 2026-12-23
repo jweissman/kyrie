@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import type { Browser } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
+import { RunnerSpeed } from './support/runner-speed';
 import type { AheadIndex } from '../web/engine/first-kept';
 import kept from './world-in-the-page.json';
 
@@ -171,14 +172,16 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('A new world in the page', () => {
     await rm(site, { recursive: true, force: true });
   });
   it.each(['ahead', 'unkept', 'drawn'] as const)('%s', async how => {
-    const rs: Run[] = [], pressed: Pressed[] = [];
+    // The runner's own speed, read before the runs and after (RunnerSpeed), and said with them.
+    const rs: Run[] = [], pressed: Pressed[] = [], runner = [await RunnerSpeed.read(browser)];
     for (let i = 0; i < runs; i++) {
       const r = await InThePage.run(browser, servers[how].port!);
       rs.push(r.run); pressed.push(r.pressed);
     }
+    runner.push(await RunnerSpeed.read(browser));
     const said = InThePage.said(rs), baseline = InThePage.baseline(how);
     console.log(`IN THE PAGE ${how} ${JSON.stringify(said)} totals=${JSON.stringify(rs.map(r => r.total))} `
-      + `baseline=${baseline} pressed=${JSON.stringify(pressed[0])}`);
+      + `baseline=${baseline} runner=${JSON.stringify(runner)} pressed=${JSON.stringify(pressed[0])}`);
     // Every press answered by the engine; and the kept frame the one the engine then told.
     for (const p of pressed) {
       expect(p).toMatchObject({ act: expect.any(String), error: '' });
