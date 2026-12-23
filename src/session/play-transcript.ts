@@ -18,6 +18,7 @@ export interface Said {
 export class PlayTranscript {
   // A line given as words alone (what it gained, its event's: see ActionFeedback.immediate).
   private static as(this: void, text: string): Tidied { return { text }; }
+  private static worded(this: void, l: { text: string }): Tidied { return { text: l.text }; }
   static entry(event: CampaignEvent, f: ActionFeedback, c: Said): Entry {
     const fight = event.combat.some(e => e.type === 'end');
     const plain = c.move && c.moved && event.result === 'success' && !event.prelude;
@@ -30,13 +31,15 @@ export class PlayTranscript {
     // the badger bled and fell (the first blind cold play's P90, OR-259).
     const result = plain && f.fallback === 'arrival' ? [] : [f.result], first = f.ended ? [] : result, last = f.ended ? result : [];
     // Each line as it was made (what it gained goes with it: Narration.gain), the same words once.
-    const lines: Tidied[] = [...[...ambush, ...first, ...voiced].map(PlayTranscript.as),
+    // And what a talk's opening told, where this was said as it opened, on either side of it (Spoken.greeted).
+    const { before = [], asks = [] } = f.greeted ?? {};
+    const lines: Tidied[] = [...before.map(this.worded), ...[...ambush, ...first, ...voiced].map(PlayTranscript.as),
       ...f.immediate.map(l => ({ ...l, text: l.witnessed ?? l.text })),
       // The fight's end as told, with who of the company it left down (LineMoments: down; OR-5203).
       // Of several fights, the last's (bout): each fight's end is its own, though its words are another's (OR-8701).
       ...last.map(text => ({ text, concluded: true as const, ...f.downed ? { down: f.downed } : {},
         ...f.bout === undefined ? {} : { bout: f.bout } })),
-      ...(c.moved ? [] : f.observations).map(PlayTranscript.as), ...f.events.map(e => PlayTranscript.as(e.text))];
+      ...(c.moved ? [] : f.observations).map(PlayTranscript.as), ...[...f.events, ...asks].map(this.worded)];
     const told = Narration.tidy(lines.filter((l, i) => l.text
       && lines.findIndex(o => o.text === l.text && o.bout === l.bout) === i),
       fight ? event.combat.filter(e => e.type === 'action').length : 0);

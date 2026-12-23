@@ -58,7 +58,7 @@ export class TalkLines {
   static readonly again = 'The same answer as before.';
   static lines(frame: Frame, choice: Choice, said: string, heard: readonly TalkLine[] = []): TalkLine[] {
     const exchange = frame.leaf.exchange, words = exchange?.said ?? said.split(' › ').at(-1)!;
-    const first = exchange?.lines[0];
+    const first = exchange?.lines.find(l => !l.before);
     const restated = first?.passageOfTime || Words.restates(Words.echo(words), first?.text);
     const you: TalkLine[] = /#talk$/.test(choice.id) || restated ? [] : [{ kind: 'you', text: words }];
     // What it took up is said from the aims themselves, each by its id (see Exchange.aims); the narration's notes of
@@ -69,17 +69,19 @@ export class TalkLines {
     const before = new Set(heard.filter(l => l.kind === 'speech').map(l => l.text));
     // A check's dice are never a line of what was said, in any client: told by what came of it, its numbers the
     // engine's log's, the Book's Story (OR-2081; the owner, 17 November: a fold to open them "should be forbidden").
-    const told = (exchange?.lines ?? []).filter(l => !l.update && l.kind !== 'roll' && !l.roll)
+    // Said as the talk opened, the company's words come after their greeting and before the answer (OR-2324, OR-10820).
+    const all = (exchange?.lines ?? []).filter(l => !l.update && l.kind !== 'roll' && !l.roll);
+    const [greeting, told] = [true, false].map(g => all.filter(l => !!l.before === g)
       .map(l => l.kind === 'speech' && before.has(l.text)
       ? { kind: 'telling' as const, text: this.again }
-      : { kind: l.kind, text: l.text, ...l.by ? { by: l.by } : {}, ...this.typed(l) });
+      : { kind: l.kind, text: l.text, ...l.by ? { by: l.by } : {}, ...this.typed(l) })) as [TalkLine[], TalkLine[]];
     const notes: TalkLine[] = [...(exchange?.noted ?? []).filter(n => n.kind !== 'tally'
       && (!aims.length || !Noted.aim(n)) && !aimed.has(n.text))
       .map(n => ({ kind: Noted.known(n) ? 'learned' as const : 'aim' as const,
         text: n.text, ...Noted.labels[n.kind] ? { label: Noted.labels[n.kind] } : {} })),
     ...aims.map(a => ({ kind: 'aim' as const, text: a.text, aim: a.id }))]
       .filter(n => n.kind !== 'aim' || !this.offered(frame, n.text));
-    return [...you, ...told, ...this.spare(told, notes)];
+    return [...greeting, ...you, ...told, ...this.spare(told, notes)];
   }
   // An aim the menu offers already is not said again under the talk (the screen's economy, 29 November): the census of
   // four first hours had found four, a debt and an errand said beneath the talk that gave them (quality: doubled).

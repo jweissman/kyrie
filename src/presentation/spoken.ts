@@ -5,12 +5,16 @@ import { Sentences } from './sentences';
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../record';
 import { ObservationText, type Operator, Delta } from 'kyr-lang';
 import type { ActionFeedback } from './action-feedback';
+import type { ExchangeLine } from './narrator';
+import { Voice } from '../narrative/voice';
 import { RuleWords } from '../narrative/rule-words';
 import type { Voiced } from '../narrative/telling';
 import { SpeechTurns } from './speech-turns';
 import { Typography } from './typography';
 import { Words } from './words';
 
+// What a talk's opening told: before the company's word, and the question put after its answer (Spoken.greeted).
+export interface Greeted { before: ExchangeLine[]; asks: ExchangeLine[] }
 // What someone told the company, as they told it: "'Brother Anselm's hand,' says Kendra." The page tells an answer
 // so, and the Story keeps it so, not as "Kendra tells you what they have heard about the opened graves" (the cold
 // evaluation).
@@ -73,6 +77,15 @@ export class Spoken {
     const again = event.voiced?.find(v => v.kind === 'answer-again');
     if (again) { return this.delivery(campaign, again.actor, text, again.delivery); }
     return this.delivery(campaign, event.speaker, text, action?.topic && event.response ? 'prose' : undefined);
+  }
+  // What a talk's opening told, where a word was said in it at the same press (CampaignEvent.greeted, OR-10820): what
+  // came before the company's word (what they did as it came up, their greeting), and the question they put, which is
+  // told after they have answered it. The talk had shown a question's answers with the question itself untold.
+  static greeted(campaign: CampaignView, { greeted }: CampaignEvent): { greeted?: Greeted } {
+    if (!greeted) { return {}; }
+    const [asks, events] = RuleWords.parted(campaign.module, RuleWords.said(greeted));
+    const voiced = (greeted.voiced ?? []).filter(v => !Voice.apart(v.kind)).map(v => this.voiced(campaign, v));
+    return { greeted: { before: [...events, ...voiced].map(l => ({ ...l, before: true as const })), asks } };
   }
   static speech(text: string, speaker: string): string {
     const said = text.trim(), [first, ...rest] = Sentences.split(said);
