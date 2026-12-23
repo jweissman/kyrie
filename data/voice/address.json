@@ -1,5 +1,5 @@
 {
-  "about": "Someone is spoken to: how they take it, by whether they have spoken with the company before (moment first or again), who the company is to them (bond), their manner, and the hour. Said once, when the company turns its attention to them; what can be put to them follows. Someone with a temper of their own (wary, territorial, defensive, as a place's dwellers are) takes it in that temper, whoever they are to the company. Someone fretting, grieving or angry (as what they are doing says: Odile pacing the terrace) takes it as they are, whatever their manner.",
+  "about": "Someone is spoken to: how they take it, by whether they have spoken with the company before (moment first or again), who the company is to them (bond), their manner, and the hour. Said once, when the company turns its attention to them; what can be put to them follows. Someone whose question the company left unanswered (asking) asks it again, whatever else they are: {question} is the last of it. A greeting asks nothing the company has no way to answer. Someone with a temper of their own (wary, territorial, defensive, as a place's dwellers are) takes it in that temper, whoever they are to the company. Someone fretting, grieving or angry (as what they are doing says: Odile pacing the terrace) takes it as they are, whatever their manner.",
   "kinds": [
     "address"
   ],
@@ -99,7 +99,7 @@
         "moment": "first",
         "manner": "cheerful"
       },
-      "speech": true, "text": "‘A new face,’ [say|says] {actor}. ‘What brings you?’"
+      "speech": true, "text": "‘A new face,’ [say|says] {actor}, and [are|is] plainly glad of one."
     },
     {
       "id": "address.first.cheerful.2",
@@ -323,7 +323,7 @@
         "moment": "again",
         "manner": "compassionate"
       },
-      "speech": true, "text": "‘How are you getting on?’ [ask|asks] {actor}, and waits for the answer."
+      "speech": true, "text": "‘There you are,’ [say|says] {actor}. ‘I had been wondering.’"
     },
     {
       "id": "address.again.compassionate.3",
@@ -331,7 +331,7 @@
         "moment": "again",
         "manner": "compassionate"
       },
-      "speech": true, "text": "‘You came back,’ [say|says] {actor}, glad of it. ‘Is it any better?’"
+      "speech": true, "text": "‘You came back,’ [say|says] {actor}, and [are|is] glad of it."
     },
     {
       "id": "address.first.proud",
@@ -387,7 +387,7 @@
         "moment": "first",
         "manner": "acerbic"
       },
-      "speech": true, "text": "‘Lost?’ [say|says] {actor}."
+      "speech": true, "text": "‘Lost, I suppose,’ [say|says] {actor}."
     },
     {
       "id": "address.first.acerbic.2",
@@ -772,6 +772,9 @@
         "moment": "again"
       },
       "speech": true, "text": "{Actor} [stand|stands] when {they} [see|sees] you. ‘You’re back. Tell me.’"
-    }
+    },
+    { "id": "address.asking.1", "when": { "asking": "yes" }, "speech": true, "text": "‘You never said,’ [say|says] {actor}. ‘{question}’" },
+    { "id": "address.asking.2", "when": { "asking": "yes" }, "speech": true, "text": "‘I asked you something,’ [say|says] {actor}. ‘{question}’" },
+    { "id": "address.asking.3", "when": { "asking": "yes" }, "speech": true, "text": "{Actor} [have|has] not forgotten. ‘{question}’" }
   ]
 }
