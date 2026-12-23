@@ -16,10 +16,10 @@ export class TaughtSigns {
   static of(campaign: CampaignView, screen: Pick<Screen, 'place'>, told: Told | undefined, defs: Map<string, Observation>): string[] {
     // Not in a conversation: what the place shows is not said over what someone is saying (OR-149); it is said once
     // the conversation is over, with the next thing done here (the signs seen while Owain was asked).
-    if (!told || told.moved || Spoken.talking(campaign.operator(told.event.action))) { return []; }
+    if (!told || told.moved || Spoken.within(campaign.operator(told.event.action))) { return []; }
     const past = campaign.history.slice(0, -1);
     let talk = past.length;
-    while (talk > 0 && Spoken.talking(campaign.operator(past[talk - 1]!.action))) { talk--; }
+    while (talk > 0 && Spoken.within(campaign.operator(past[talk - 1]!.action))) { talk--; }
     const perceived = [...past.slice(talk).flatMap(e => e.perceptions ?? []), ...told.event.perceptions ?? []];
     const learnt = new Set(perceived.filter(p => p.kind === 'discovery').map(p => p.id));
     if (!learnt.size) { return []; }

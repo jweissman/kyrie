@@ -22,7 +22,7 @@ export class Spoken {
   // What the company said, as said (OR-149, the owner's playtest: a conversation is talking to someone, not operating
   // records): a topic's words as the company says them, "You ask Owain how many head came down.", not the row's label.
   static said(operator: Operator | undefined, label: string): string {
-    return operator?.topic || operator?.schema === 'take_leave' ? Words.echo(label) : label;
+    return operator?.topic ? Words.spoken(label) : operator?.schema === 'take_leave' ? Words.echo(label) : label;
   }
   // What a conversation tells it learned: what the one spoken with told, not what the place taught as it was asked
   // (four facts of the green's notices and boats had come under Owain's answer); the rest is in the Book as ever.
@@ -58,6 +58,11 @@ export class Spoken {
   }
   // A conversation's act: a topic, or turning to someone to talk.
   static talking(operator: Operator | undefined): boolean { return !!operator?.topic || operator?.schema === 'talk_to'; }
+  // And anything said in one: news asked for (ask), a word that may not come off (Speaker), as well as a topic. News
+  // asked of Samwise had the shrine's painted wall told under her answer.
+  static within(operator: Operator | undefined): boolean {
+    return this.talking(operator) || operator?.schema === 'ask' || !!operator?.speaker;
+  }
   // A topic or a person's authored greeting gives the owner of a passage of Kyr prose. Its direct
   // quotations belong to that person. A passage consisting entirely of stage directions stays narration.
   // A voice table, on the other hand, can give a spoken line without any quotation marks at all.
