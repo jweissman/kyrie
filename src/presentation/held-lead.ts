@@ -1,6 +1,9 @@
 import type { CampaignView } from '../campaign-view';
 import type { Operator } from 'kyr-lang';
 import { AimAdvances } from './aim-advances';
+import { AimAside } from './aim-aside';
+import type { Continuance } from './aim-continuity';
+import { AimLeading } from './aim-lead';
 import type { Promoted } from './glance-types';
 import type { Screen } from './screen-types';
 import type { Candidate } from './promotion';
@@ -8,6 +11,8 @@ import { HeldActs } from './held-acts';
 import { PlayerView } from './player-view'; import { PlayerFrame } from './player-frame';
 import { Undertakings } from './undertakings';
 
+// How the aim followed goes on from here, and whether one of the company is down.
+type Waiting = { s: { down?: boolean }; continuance?: Continuance | undefined };
 type Stepping = Pick<Candidate, 'command' | 'for' | 'subject' | 'does'> & { inside?: { command: string }[] };
 // The aim to follow (HeldActs.follow), held and nothing followed, whose next step is an act offered here: that act
 // takes the aim up (OR-466). On the green, "Ask Owain how many head came down" had stood twice, the aim to follow (a
@@ -23,6 +28,46 @@ export class HeldLead {
     const rows = PlayerFrame.of(campaign).rows, moving = AimAdvances.of(campaign, rows, def);
     const lead = rows.find(r => moving.has(r.choice.id));
     return lead && this.says(lead.choice.name, said) ? lead.choice.id : undefined;
+  }
+  // The aim offered to be taken up (HeldActs.follow), none followed: never one beyond the company as it stands
+  // (AimAside.stands), which taken up had said no more than that nothing of it was open; the next held is. The life's
+  // own errand is offered whatever stands in its way, and any is still in the Notes, to be followed there.
+  static pull(campaign: CampaignView, screen: Screen): Promoted | undefined {
+    const aim = this.first(campaign, screen.place.id, screen.aims ?? [],
+      left => HeldActs.follow({ ...screen, aims: left })?.aim);
+    return aim && HeldActs.follow({ ...screen, aims: [aim] });
+  }
+  // The first aim picked that stands open to the company here, or is its own errand.
+  private static first<A extends { id: string; own?: true }>(campaign: CampaignView, here: string, aims: A[],
+    pick: (left: A[]) => string | undefined): A | undefined {
+    for (let left = aims; ;) {
+      const id = pick(left), aim = left.find(a => a.id === id);
+      if (!aim || aim.own || !this.stands(campaign, here, aim.id)) { return aim; }
+      left = left.filter(a => a !== aim);
+    }
+  }
+  private static stands(campaign: CampaignView, here: string, id: string): boolean {
+    const as = Undertakings.as(campaign, id);
+    return !!AimAside.stands(as, AimLeading.stand(as, { place: { id: here } }));
+  }
+  // Another aim held, to be taken up in place of the one followed where that one waits: nothing the company can do here
+  // or go to from here moves it on (the frontier, said), and the other has a step it can take now. The one waiting is
+  // set aside, and gone back to when the other is done (Pursuit.follow, resume). While any aim was followed no other
+  // was offered, so that a thief who followed the barrow's crown past his strength was told for two hundred moves that
+  // nothing more of it was open to him, the way to the Lull told and held all the while, and then was led nothing
+  // (OR-8125). Never while one of the company is down, whose care comes first.
+  private static other(campaign: CampaignView, screen: Screen, at: Waiting): Promoted | undefined {
+    const followed = screen.aims?.find(a => a.followed), waits = at.continuance?.kind === 'frontier' && !at.s.down;
+    if (!followed || !waits || this.open(campaign, screen, followed.id)) { return undefined; }
+    const open = (screen.aims ?? []).find(a => !a.followed && this.open(campaign, screen, a.id));
+    return open && HeldActs.follow({ ...screen, aims: [open] });
+  }
+  // Whether an aim held, were it followed, has a step the company can take now: somewhere to go or something to do,
+  // and nothing beyond it in the way.
+  private static open(campaign: CampaignView, screen: Screen, id: string): boolean {
+    const as = Undertakings.as(campaign, id), lead = AimLeading.at(as, screen);
+    if (!lead?.next.length || this.stands(campaign, screen.place.id, id)) { return false; }
+    return !['here', 'beyond', 'deeper'].includes(lead.source) || AimAdvances.of(as, PlayerFrame.of(campaign).rows).size > 0;
   }
   // Whether a row's words say the aim's act: the same words, or those words said further, as an aim's act is cut to
   // its title (AimSaid.short). "Ask Finnan, woodwright at Oakhythe, about the old woods: …" is said "Ask Finnan", and
@@ -40,7 +85,8 @@ export class HeldLead {
     if (Undertakings.followed(campaign, held)) { return undefined; }
     if (!held.some(o => AimAdvances.of(campaign, this.own(campaign, command), o).has(command))) { return undefined; }
     const view = PlayerView.observe(campaign);
-    const pull = HeldActs.pull(Undertakings.shown(campaign, view.objectives ?? [], view.location?.id ?? '').aims ?? []);
+    const here = view.location?.id ?? '', aims = Undertakings.shown(campaign, view.objectives ?? [], here).aims ?? [];
+    const pull = this.first(campaign, here, aims, left => HeldActs.pull(left)?.id);
     const said = pull && (HeldActs.said({ map: view.map.places }, pull) ?? HeldActs.taking);
     return pull && said && this.of(campaign, pull.id, said) === command ? pull.id : undefined;
   }
@@ -57,9 +103,11 @@ export class HeldLead {
   // talk the four fill in, Offers.scene): the act keeps its doing, and is placed, said, marked and noted as the aim to
   // follow was. A talk is its step where the step is a question put to whoever it is with.
   // Matched by the aim's act as AimSaid reads it (HeldActs.saidOf), the row itself saying it as a decision.
-  static fold(campaign: CampaignView, at: { acts: Promoted[]; cands: Candidate[] }, pull?: Promoted,
-    screen?: Pick<Screen, 'aims' | 'map'>): { acts: Promoted[]; pull?: Promoted } {
-    const said = screen && HeldActs.saidOf(screen, pull?.aim);
+  // Where the aim followed waits, another held, always as a decision of its own (other).
+  static fold(campaign: CampaignView, at: Waiting & { acts: Promoted[]; cands: Candidate[] }, screen: Screen):
+    { acts: Promoted[]; pull?: Promoted } {
+    const pull = this.pull(campaign, screen) ?? this.other(campaign, screen, at);
+    const said = HeldActs.saidOf(screen, pull?.aim);
     const lead = pull?.aim && said && HeldLead.of(campaign, pull.aim, said);
     if (!pull || !lead) { return { acts: at.acts, pull }; }
     const speaker = PlayerFrame.of(campaign).row(lead)?.action.speaker;

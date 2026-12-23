@@ -44,3 +44,40 @@ describe('an aim whose room in no site a keeper met bars', () => {
     expect(String((t.glance.continuance as { said?: string } | undefined)?.said ?? '')).not.toMatch(/^Your aim waits/);
   });
 });
+
+// Another aim beside one that waits (OR-8125, HeldLead.other): on s0 a thief followed the barrow's crown past his
+// strength and was told for two hundred moves that nothing more of it was open to him, the town's word of the Lull
+// asked and held all the while, and then was led nothing. The conger's aim waits, as above; the weir's is to be done.
+const beside = gate('conger', 'well').replace('  Relation found(group).', `  Relation found(group). Relation net(group).
+  Objective nets when not net(party) and not been(party, weir) toward weir "Go and see to the nets on the eel-weir.".
+  Objective deep when not found(party) and not net(party) toward well "Bring up the drowned bell out of the gate-well.".`);
+const taken = (t: Tiny) => t.glance.acts.filter(a => a.command?.startsWith('follow:')).map(a => a.command);
+describe('an aim that waits on what is beyond the company', () => {
+  it('has another held that has a step now offered beside it, in no gold, and is gone back to for none', async () => {
+    const t = await Tiny.start(beside, { horizon: ['inhabitants'], party });
+    t.follow('pawl');
+    // Why it waits is said still; the other is taken up by a decision, first, and the gold is then that one's.
+    expect(t.glance.continuance).toMatchObject({ kind: 'frontier', said: expect.stringMatching(/^Your aim waits/) });
+    expect(t.glance.acts[0]).toMatchObject({ command: 'follow:t__nets',
+      label: 'Resolve to go and see to the nets on the eel-weir' });
+    expect([taken(t), t.gold]).toEqual([['follow:t__nets'], []]);
+    t.follow('nets');
+    expect([taken(t), t.gold.map(a => a.command)]).toEqual([[], ['go(t__weirpath,t__weir)']]);
+    // Done, the one set aside is held still and still beyond the company: not followed again, nor offered.
+    await t.perform('go(t__weirpath,t__weir)');
+    expect(t.campaign.following).toBeUndefined();
+    expect(t.screen.aims?.map(a => a.id).sort()).toEqual(['t__deep', 't__pawl']);
+    expect(taken(t)).toEqual([]);
+  });
+  it('is not what is offered with none followed, where another held is open', async () => {
+    const t = await Tiny.start(beside.replace(/( {2}Objective nets .*\n)([^]*?)( {2}Objective pawl .*\n)/, '$2$3$1'),
+      { horizon: ['inhabitants'], party });
+    expect(t.screen.aims?.map(a => a.id)).toEqual(['t__deep', 't__pawl', 't__nets']);
+    expect(taken(t)).toEqual(['follow:t__nets']);
+  });
+  it('is beside no other while its own step is to be taken', async () => {
+    const t = await Tiny.start(beside, { horizon: ['inhabitants'], party });
+    t.follow('nets');
+    expect(taken(t)).toEqual([]);
+  });
+});

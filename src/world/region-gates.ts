@@ -7,6 +7,7 @@ import type { Country } from './countries';
 import { RegionGeography } from './region-geography';
 import { RegionRoads } from './region-roads';
 import { RegionBorders } from './region-borders';
+import { SettlementWriter } from './settlement-writer';
 import { ModuleSource, type Entity } from './kyr-values';
 
 // The ways into a country's provinces (see Provinces), written as a march is (RegionBorders) but inside the country:
@@ -54,7 +55,8 @@ export class RegionGates {
   // only): one lead for each province that has one (countries.json's lead), seen on its heart and asked of one of the
   // town's three, which tells the province's heard fact and gives the aim of its way in (data/generation/town/
   // notice.kyrt's returnlead). One at a time, the nearest by the road first, each once a way in of the one before has
-  // been reached. Set down with the first return (TownReturn), whose meeting it reads.
+  // been reached. Set down with the first return (TownReturn), and seen from the first homecoming. Seen, it is an aim:
+  // to ask, where the one who knows of it is found (a company home from the deep may have met none of the three).
   // Its way in is in the town's own hex (OR-8125; compactification, the owner, 14 December: "all adventures now create
   // POIs in the single starting hex, organized topologically"): a track off one of the town's wild's open places (see
   // host), placed as the world is made and hidden until the lead tells of it; its gate out on the country's land is
@@ -71,6 +73,7 @@ export class RegionGates {
       return KyrTemplates.group(TownReturn.template, 'returnlead', { t, id: `${room}_lead`, room, who, beyond: `${room}_beyond`,
         after, hostafter: before ? ` and ${this.reached(before, 'party')}` : '',
         seen: q(lead.seen.replaceAll('{heart}', heart)), title: q(`Ask {${who}} about ${lead.about}`),
+        asking: q(`Ask at {${SettlementWriter.standing(region, s, lead.ask)}} about ${lead.about}.`),
         says: q(lead.says.replaceAll('{who}', `{${who}}`)), aim: q(this.aim(country, host, p.name)),
         way, host, reached: this.reached(p, 'party'), reachedby: this.reached(p, 'actor'), wayname: q(`the way to ${p.name}`),
         track: q(`the ${country.side} track toward ${p.name}`),

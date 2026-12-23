@@ -6,6 +6,7 @@ import { RegionWriter } from '../../src/world/region-writer';
 import { RegionGates } from '../../src/world/region-gates';
 import { Provinces } from '../../src/world/provinces';
 import { Countries } from '../../src/world/countries';
+import { RegionIds } from '../../src/region-ids';
 import { ClauseLoad } from '../../src/presentation/clause-load';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { AdventureHearsay } from '../../src/world/adventure-hearsay';
@@ -31,19 +32,26 @@ describe('the town\'s leads', () => {
     // The nearest by the road first: the Lull, whose road leaves the first town's own green.
     expect(led[0]!.country).toBe('lull');
     for (const [i, p] of led.entries()) {
-      const room = Provinces.room(p.country), id = `${room}_lead`, l = lead(p.country)!;
-      // Seen on the green, and only once the first return has been met (the start stays empty); after the first, only
-      // once the way in of the one before has been reached.
+      const room = Provinces.room(p.country), id = `${room}_lead`, l = lead(p.country)!, way = Provinces.way(p.country);
+      // Seen on the green, and only from the first homecoming out of the deep (the start stays empty); after the first,
+      // only once the way in of the one before has been reached. It had waited on the meeting at the board (hail): six
+      // of nine led lives went home to the store or the shrine, and were met only after two more trips (OR-8125).
       // A way in reached is either: its gate, or its way within the hex.
       const before = led[i - 1]?.country ?? '', prev = Provinces.room(before), was = Provinces.way(before);
-      const sign = new RegExp(`Observe ${id}_sign at ${t}_green as sign when ${t}_hail\\(party\\)`
+      const sign = new RegExp(`Observe ${id}_sign at ${t}_green as sign when ${t}_back\\(party\\)`
         + (i ? ` and \\(been\\(party, ${prev}\\) or been\\(party, ${was}\\)\\)` : ' and not \\(been'));
       expect([p.country, sign.test(text)]).toEqual([p.country, true]);
+      // Seen, an aim to ask about it, by the place its asker keeps: who that is, a company may not have met.
+      const at = { innkeeper: 'taproom', merchant: 'shop', priest: 'shrine' }[l.ask];
+      expect(text).toContain(`Objective ${id}_asking when knows(party, ${id}_seen) and not ${id}_led(party) and not `
+        + `(been(party, ${room}) or been(party, ${way})) toward ${t}_${l.ask} "Ask at {${t}_${at}} about ${l.about}.".`);
+      expect([`region__${id}_asking`, `region__${id}_aim`, `region__${t}_job1_aim`].map(a => RegionIds.leadTo(a)))
+        .toEqual([Provinces.install(p.country), Provinces.install(p.country), undefined]);
       // Asked of one person of the town's three, on the grounds seen.
       expect(text).toContain(`Topic ${id}_ask with ${t}_${l.ask} "Ask {${t}_${l.ask}} about ${l.about}" when knows(actor, ${id}_seen)`);
       // Told, the province's heard fact is known, and the aim is its way in, within the hex: no map is given, which
       // had earned the world map unsaid and led the life beyond the hex (OR-9746).
-      const way = Provinces.way(p.country), reached = `(been(party, ${room}) or been(party, ${way}))`;
+      const reached = `(been(party, ${room}) or been(party, ${way}))`;
       expect(text).toContain(`On discuss { Assert knows(actor, ${room}_beyond). Assert knows(actor, ${way}_known). `
         + `Assert ${id}_led(actor). }`);
       expect(text).toContain(`Objective ${id}_aim when ${id}_led(party) and not ${reached} toward ${way} `);
@@ -59,7 +67,7 @@ describe('the town\'s leads', () => {
     for (const [i, p] of led.entries()) {
       const way = Provinces.way(p.country), before = led.slice(0, i).findLast(x => host(x.country) === host(p.country));
       const reached = (id: string) => `(been(party, ${Provinces.room(id)}) or been(party, ${Provinces.way(id)}))`;
-      expect(text).toContain(`Observe ${way}_mark at ${t}_wood_${host(p.country)} as sign against dc_easy when ${t}_hail(party)`
+      expect(text).toContain(`Observe ${way}_mark at ${t}_wood_${host(p.country)} as sign against dc_easy when ${t}_back(party)`
         + `${before ? ` and ${reached(before.country)}` : ''} and not ${reached(p.country)} and not knows(party, ${way}_known) `
         + `"A waymark lies fallen where a track goes off ${Provinces.country(p.country).side}. Its arm reads: ${p.name}." `
         + `teaches ${way}_known.`);
