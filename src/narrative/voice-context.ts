@@ -30,6 +30,7 @@ export class VoiceContext {
       // Whether the company can see them: in the pitch dark they are a voice, never a look or a turned back (OR-9931:
       // Wenna "looks at you for longer than is comfortable" in the oubliette's dark).
       ...Interruption.dark(world, company) ? { sight: 'dark' } : {},
+      ...this.free(campaign, actor, company),
       shelter,
       // A greeting is the first only to someone the company has not had to do with before (see Telling.met).
       moment: pairs.has(`${h.kind}:${actor}`) || (['greet', 'address'].includes(h.kind) && pairs.has(`met:${actor}`))
@@ -41,6 +42,19 @@ export class VoiceContext {
       // {them} says" had been said of a lone grave-robber: round 12, B, T24-19).
       number: (campaign.readout.inhabitants?.[actor]?.length ?? 1) > 1 ? 'many' : 'one' };
   }
+  // Whether they go with the company (one of it, or led by it), and whether they are free to move: held by someone
+  // (bound), or lame (hobbled: a broken leg). Wenna, waist-deep behind the grille, had nodded "and works on until you
+  // speak"; Gilbert Thorne, his leg broken and gone along with the company, had said "Look after yourself" to it
+  // (careful-reader-v3-8, #33, #38; impatient-presser-v3-4, P75, P76: OR-10875).
+  private static free(campaign: CampaignView, actor: string, company: string): { going?: string; held?: string } {
+    const w = campaign.world, state = w.relates('state') ? w.one('state', actor)?.replace(/^.*__/, '') : undefined;
+    const bound = w.relates('captured') && w.related('captured').some(r => r.args[1] === actor)
+      || !!state && this.captive.has(state);
+    return { ...this.holds(campaign, 'travelsWith', actor, company) || this.holds(campaign, 'following', actor, company)
+      ? { going: 'with' } : {}, ...bound ? { held: 'bound' } : this.holds(campaign, 'hobbled', actor) ? { held: 'lame' } : {} };
+  }
+  private static readonly captive: ReadonlySet<string> = new Set(['penned', 'chained', 'bound', 'tied', 'captive',
+    'shackled', 'caged']);
   // Family first; then someone the one who plays has come to with a letter or an errand (who has not met them),
   // someone they owe, someone they have done a good turn, someone paid to come, someone being seen home, a traveller
   // of the country who would come for nothing, someone of the place they grew up in, or a stranger. An animal is

@@ -73,7 +73,9 @@ describe('The voice tables', () => {
     // bright star known by its common name.
     'riding', 'own', 'known',
     // Who did a skilled act, you or a companion (feat: GR-19).
-    'by'];
+    'by',
+    // Whether they go with the company, and whether they are held or lame (OR-10875).
+    'going', 'held'];
   it('every line has its own id, names only circumstances the narrator knows, and says where it came from', () => {
     const ids = Voice.tables.flatMap(t => t.lines.map(l => l.id));
     expect(new Set(ids).size).toBe(ids.length);
