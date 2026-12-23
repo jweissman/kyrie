@@ -92,10 +92,12 @@ export class FourWords {
     const tried = /^exit:[^/]+\/\d+:/.test(c.id) ? / — (.+)$/.exec(c.label)?.[1] : undefined;
     return tried ? Words.upper(tried) : MenuModel.said(at.menu, c);
   }
-  // The words of what a talk is led for within it (the question that teaches, the asking to come along).
+  // The words of what a talk is led for within it (the question that teaches, the asking to come along); none for what
+  // is paid for there, which the talk is not called by (Doable.row).
   static within(a: Promoted, c: Choice): string | undefined {
     const within = a.for ?? a.inside?.[0]?.command ?? a.command;
-    return within && within !== c.command
-      ? Attending.all(c.children ?? []).find(k => k.command === within)?.label : undefined;
+    const word = within && within !== c.command ? Attending.all(c.children ?? []).find(k => k.command === within)
+      : undefined;
+    return word?.costs || (word && Attending.ware(word)) ? undefined : word?.label;
   }
 }

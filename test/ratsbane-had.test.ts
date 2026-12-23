@@ -26,7 +26,6 @@ describe('the corn-store\'s rats, by ratsbane', () => {
     await RunnerFind.act(r, r.said(), /^Lift the weir's trap/);
     await RunnerFind.act(r, r.said(), /^Collect a creel of eels/);
     await GeneratedWorld.travel(journey.session, 's4_green');
-    await RunnerFind.act(r, r.said(), /^Talk to Nest$/);
     await RunnerFind.act(r, r.said(), /^Sell Nest the creel of eels/);
     await RunnerFind.act(r, r.said(), /^Buy a twist of ratsbane/);
     await GeneratedWorld.travel(journey.session, 's4_u_cellar');

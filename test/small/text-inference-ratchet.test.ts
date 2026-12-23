@@ -16,7 +16,7 @@ import { join } from 'node:path';
 // led row's note that is only the aim's was the engine's field (Promoted.aimSaid), not "your aim" matched. 11 and 1
 // once the ids were the engine's to read (OR-5200): a journey and a way's rows by ChoiceIds (journey, under), a fold
 // by ChoiceIds.folded, a book by MenuModel.book, a row's request by MenuModel.request, an opener by Choice.opens, a
-// sale by Wares.buying, a wait and a bed by SceneModel (waits, lodges); and a save's quality by Bearing's fields. 6
+// sale by Attending.ware, a wait and a bed by SceneModel (waits, lodges); and a save's quality by Bearing's fields. 6
 // once a swap of prepared spells was set by what it puts out (Choice.instead), an act at a way or in a group said
 // apart from the words joined before it (Choice.apart), a game taken up again told in the engine's line (its recap's
 // line), and the blow no longer matched against an "Attack…" no rule names (OR-5201, page-1215). 5 once what a group's

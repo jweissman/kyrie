@@ -119,6 +119,14 @@ export class CompanySenses {
     const w = campaign.world;
     return w.relates('kin') && w.test(ModuleWriter.call('kin', campaign.playerActor ?? 'party', who));
   }
+  // The company's own family, known before the life's first day: kin(company, someone); kinship(someone, how). Nobody
+  // else's: the keeper of the first inn had been led as the company's kin, and as someone it had met, because a
+  // traveller of another town was theirs (data/generation/scenes/fellows.kyrt's kin; OR-10591).
+  static household(campaign: CampaignView): Set<string> {
+    const w = campaign.world, own = campaign.playerActor ?? 'party';
+    return new Set([...w.relates('kinship') ? w.related('kinship').map(r => r.args[0]!) : [],
+      ...w.relates('kin') ? w.related('kin', own).map(r => r.args[1]!) : []]);
+  }
   static label(campaign: CampaignView, who: string): string { return ObservationText.label(campaign.world, who); }
   // The one of the company, awake, who brings what a sight wants noticing (see Narrator.noticed): a companion and a
   // member, never a traveller of the country not yet joined.

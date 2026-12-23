@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { Doable } from '../../src/presentation/doable';
+import { Stakes } from '../../src/presentation/stakes';
+import { Runner } from '../../src/cli/runner';
 
 // Each probe on the kernel and the packages it reads (OR-407).
 const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
@@ -39,6 +41,34 @@ describe('a question led to someone not yet met', () => {
     await t.perform('t__ask_road');
     expect(talk(t)?.for).toBe('t__ask_mill');
     expect(talk(t)?.called).toMatch(/^Ask .+ about the mill$/);
+  });
+  // A traveller's kin are the traveller's (data/generation/scenes/fellows.kyrt), not the company's: the keeper of the
+  // first inn had been known to it from the first, and of its family, by whose cousin she was (OR-10591).
+  it('is still a stranger, and no family of the company, whoever else has him for kin', async () => {
+    const kin = (whose: string) => start(verge.replace('Goal false.', `
+      Person pedlar "the pedlar" at verge { Role "a pedlar". Ancestry human. Peaceable. Pronouns she. }
+      Initially Assert kin(${whose}, carter). Goal false.`), { horizon: ['people'] });
+    const theirs = await kin('pedlar'), ours = await kin('party');
+    expect([talk(theirs)?.called, Stakes.of(theirs.campaign).has('t__carter')])
+      .toEqual(['Talk to the wagoner — ask about the mill', false]);
+    expect([talk(ours)?.called, Stakes.of(ours.campaign).has('t__carter')])
+      .toEqual(['Ask the wagoner about the mill', true]);
+  });
+  // "Talk to Levan — a torch — 1 coin" had bought the torch at its press (OR-10592).
+  it('is never talking to them for what they sell: the talk is a talk, the purchase itself', async () => {
+    const t = await start(`
+      Place shop "the shop" is room at 0, 0. Place hall "the hall" is room at 1, 0 indoors.
+      Passage door "the hall door" is door between shop and hall. Initially Assert unlit(hall).
+      Person mabel "Mabel" at shop { Role "a chandler". Ancestry human. Peaceable. Pronouns she.
+        Sells torch for 1 coin from 6. }
+      Company party "You" of 1 at shop. Goal false.`, { horizon: ['belongings', 'services'] });
+    t.journey.coin(20);
+    await t.play('a torch: Set down here', 'a candle: Set down here');
+    const row = Doable.of(t.glance, t.screen).find(r => r.id === 't__mabel#talk')!;
+    expect(row.for).toMatch(/^buy_item\(/);
+    expect([row.called, row.label]).toEqual([undefined, 'Talk to Mabel']);
+    const offered = new Runner(t.session).said().offer.primary.find(o => o.id === row.id)!;
+    expect([offered.label, offered.does]).toEqual([expect.stringMatching(/^Buy a torch/), row.for!]);
   });
   it('drops whom the question names where the talk names them already, and keeps other words whole', () => {
     expect(Doable.called('Talk to Bran ap Ifor', 'Ask Bran what happened')).toBe('Talk to Bran ap Ifor — ask what happened');

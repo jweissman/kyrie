@@ -348,12 +348,14 @@ export class Doable {
     // whole words (LedWords), a stranger's by both, the talk first (CL-45): the act's words from within the talk, else
     // the scene's (MT-18: the runner had said them, the engine nothing).
     // Never by a word that costs coin (OR-9890), nor by one that decides (OR-10432: "Talk to the boy — hold the boy for
-    // the keeper" at one press): the talk is called a talk, and the word is its own row within it.
+    // the keeper" at one press): the talk is called a talk, and the word is its own row within it. Nor a stranger's by
+    // a ware of theirs: it is bought, not said to them ("Talk to Levan — a torch — 1 coin", which bought the torch).
     const inner = led && at.led !== false && c && (act?.unmet || (!!c.command && c.does === 'talk_to'))
       ? Attending.all(c.children ?? []).find(k => k.command === led)
         ?? [...at.tree.values()].find(k => k.command === led)
       : undefined;
-    const within = inner && !inner.costs && !inner.decides ? inner.label : undefined;
+    const within = inner && !inner.costs && !inner.decides && !(act?.unmet && Attending.ware(inner)) ? inner.label
+      : undefined;
     const asked = within && (act?.unmet ? within : act?.words?.[led!] ?? within);
     const full = c?.alone || label, under = c ?? at.commands?.get(act?.command ?? at.command ?? id);
     const offered = act?.command ?? at.command, journey = offered?.startsWith('travel:') ? offered : undefined;

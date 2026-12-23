@@ -12,6 +12,7 @@ export class Attending {
   // Each choice by the kind of act it is (Choice.does), never by its command's words (the architecture review's P0).
   static talking(c: Choice): boolean { return c.does === 'talk_to'; }
   static leaving(c: Choice): boolean { return c.does === 'take_leave'; }
+  static ware(this: void, c: Choice): boolean { return c.does === 'buy_item' || c.does === 'buy_goods'; }
   // The place: someone who can be spoken with is one choice, to speak with them (what can be put to them is put in
   // the conversation); something with things to do with it is one choice, to look at it. Beasts, animals and the
   // ways are as they are.
