@@ -2,7 +2,7 @@ import type { CampaignView } from '../campaign-view';
 import type { CampaignEvent } from '../record';
 import { FictionalTime } from '../time';
 import type { Voiced } from './telling';
-import { EntityIndex, type Module } from 'kyr-lang';
+import { EntityIndex, ModuleWriter, type Module } from 'kyr-lang';
 
 // source: what the line was made from, a rule's words (rule:<id>) or an observation's (observation:<id>), as the
 // relevance policy names its witnesses (ConsequencePolicy), so that a change it covers is known told by what was drawn
@@ -81,6 +81,23 @@ export class RuleWords {
       if (q?.topic && q.speaker && q.speaker === rule!.place) { out.set(p.id, q.speaker); }
     }
     return out;
+  }
+  // The question someone has put to the company that it has not answered (PutQuestions: `asks` stands until it does),
+  // as they last asked it: the last sentence of theirs that asks, without what led up to it ("What brings you up to the
+  // old woods?"). They ask it again when the company turns to them again, and remark on it unanswered (OR-10821).
+  static asked(campaign: CampaignView, person: string): string | undefined {
+    const world = campaign.world, asks = ModuleWriter.call('asks', person, campaign.playerActor ?? 'party');
+    if (!person || !world.relates('asks') || !world.test(asks)) { return undefined; }
+    for (const e of [...campaign.history].reverse()) {
+      const by = this.askers(campaign.module, e.perceptions);
+      const put = e.perceptions?.find(p => by.get(p.id) === person);
+      if (put) { return this.asking(put.text); }
+    }
+    return undefined;
+  }
+  private static asking(text: string): string | undefined {
+    const upto = text.slice(0, text.lastIndexOf('?') + 1);
+    return /(?:^|[.!?…]['’"”]? |(?:^|\s)(?=['‘"“]))['‘"“]?([^.!?…]+\?)$/.exec(upto)?.[1];
   }
   // A line the voice tables or a rule told, as the act's telling says it, with the rule it was made from (source:
   // ToldContract, OR-10066).
