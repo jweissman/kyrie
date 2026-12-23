@@ -17,6 +17,7 @@ import { Guidance } from '../guidance';
 import { LensFocused } from './lens-focused';
 import { LensRows } from './lens-rows';
 import { Act, type Draw } from './act';
+import { RowAside } from './row-aside';
 import { Moments } from './moments';
 import { PlaceStage } from './place-stage';
 import { Told } from './told';
@@ -156,6 +157,7 @@ export class GlanceStage {
       case 'goal': return <p className="first-goal" data-id="goal"><span className="label">Your first goal</span>
         {Typography.curl(Words.upper(p.text))}</p>;
       case 'changed': return <Told.Changed lines={p.lines} />;
+      case 'asked': return s.pending ? null : <Told.Asked text={p.text} />;
       case 'next': return !s.pending && g.next ? <NextPull.View app={app} next={g.next} /> : null;
       default: return null;
     }
@@ -582,14 +584,14 @@ export class GlanceStage {
             data={{ action: 'choice', choice: c.id }} act={c.id} onClick={() => app.choose(c)} number={i + 1}
             {...parts}
             label={Typography.curl(label)} {...note ? { aside: GlanceStage.aside(note) } : {}}
-            extra={a.marks.map(m => <span key={m.kind} className={`led-mark mark-${m.kind}`}>{Typography.curl(Words.upper(m.said))}</span>)} />
+            extra={a.marks.map(GlanceStage.mark)} />
           : <ChoiceRow.Act choice={c} draw={draw} shown={i + 1}
             className={`led-act${c.id === top ? ' first' : ''}${tone ? ` tone-${tone}` : ''}`
               + `${a.afar ? ' afar' : ''}`}
             {...parts}
             label={Typography.curl(label)}
             aside={note && GlanceStage.aside(note)}
-            extra={a.marks.map(m => <span key={m.kind} className={`led-mark mark-${m.kind}${m.danger ? ` danger-${m.danger}` : ''}`}>{Typography.curl(Words.upper(m.said))}</span>)} />}
+            extra={a.marks.map(GlanceStage.mark)} />}
           <PlaceStage.Opened choice={c} draw={draw} />
         </li>;
       })}{after.map((r, i) => <GlanceStage.Asked key={r.id} app={app} draw={draw} row={r} n={shown.length + i + 1}
@@ -603,6 +605,11 @@ export class GlanceStage {
   // form's labels).
   static get kinds(): ReadonlySet<string> {
     return new Set(['an aim', 'another aim', 'your aim', 'for you', ...Object.values(Emphasis.words)]);
+  }
+  // What a row of the four risks, whole where the row has room for it, else in the engine's few words (Mark.brief).
+  static mark(this: void, m: Promoted['marks'][number]): ReactNode {
+    return <RowAside.Fitted key={m.kind} className={`led-mark mark-${m.kind}${m.danger ? ` danger-${m.danger}` : ''}`}
+      {...m.brief ? { brief: Words.upper(m.brief) } : {}}>{Typography.curl(Words.upper(m.said))}</RowAside.Fitted>;
   }
   static aside(note: string): ReactNode {
     return GlanceStage.kinds.has(note.toLowerCase()) ? <span className="sr-only">{note}</span> : Typography.curl(note);

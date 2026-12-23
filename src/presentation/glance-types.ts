@@ -78,7 +78,9 @@ export type MarkKind = 'one-way' | 'grave' | 'fight' | 'trap' | 'unlooked' | 'he
   | 'night' | 'gutters' | 'roused';
 // ask: the page asks again before it is done.
 // danger: a fight's, as reckoned, so that an easy one is not drawn as a deadly one is.
-export interface Mark { kind: MarkKind; said: string; ask?: boolean; danger?: 'slight' | 'fair' | 'hard' | 'grave' | 'deadly' }
+// brief: the same in the fewest words that are still true (a fight's odds), for a row with no room for the whole.
+export interface Mark { kind: MarkKind; said: string; brief?: string; ask?: boolean;
+  danger?: 'slight' | 'fair' | 'hard' | 'grave' | 'deadly' }
 export type Tier = 0 | 1 | 2 | 3 | 4;
 export interface Promoted {
   // The exact id of the choice the page draws (QuestionMenu.drawn(frame, 'here', [])): the page resolves nothing.

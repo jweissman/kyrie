@@ -12,6 +12,9 @@ import { HeadWatch } from './head-watch';
 // needed 608 px beside a head of 233, and Strike a match stood past the window's foot, reached by the keys alone. The
 // painting stays whole behind; what the head leaves out is the Book's and the telling's. Beside the panel (a wide
 // screen) the head has its own room and is never set smaller.
+// All that is told has the room too, as far as three tenths of the screen (--told, rest.css; OR-10892, the phone run of
+// 28 December: Morrow's surrender, eleven lines, in a box of a line and a half under a head of 140 px), and gives it
+// back before the head is cut.
 export class HeadYield {
   static readonly steps = ['compact', 'least', 'lifted'] as const;
   // Between the head's foot and the telling's top, and between the head and what stands beside it.
@@ -34,10 +37,8 @@ export class HeadYield {
     HeadYield.set(el, undefined);
     if (!card || !focus || !told || !rows) { el.style.removeProperty('--need'); delete el.dataset.over; return; }
     Scrolled.newest(told);
-    const f = getComputedStyle(focus);
-    const need = Math.ceil(parseFloat(getComputedStyle(told).minHeight) + rows.offsetHeight + parseFloat(f.paddingTop)
-      + parseFloat(f.paddingBottom));
-    el.style.setProperty('--need', `${need}px`);
+    told.style.setProperty('--told', `${Scrolled.all(told)}px`);
+    HeadYield.need(el, { focus, told, rows });
     // Beside the panel, not over it (a wide screen): the head keeps its room, and the panel its own measure.
     if (focus.getBoundingClientRect().left >= card.getBoundingClientRect().right) { delete el.dataset.over; return; }
     el.dataset.over = '';
@@ -56,6 +57,11 @@ export class HeadYield {
       HeadYield.widen(el, card);
       if (HeadYield.fits(el, card, focus)) { return; }
     }
+    // With the head at its least and still no room, the telling gives back what it takes past its newest paragraph.
+    const over = HeadYield.foot(el, card) - HeadYield.room(focus), least = parseFloat(getComputedStyle(told).minHeight);
+    told.style.setProperty('--told', `${Math.max(0, Math.floor(least - over))}px`);
+    HeadYield.need(el, { focus, told, rows });
+    if (HeadYield.fits(el, card, focus)) { return; }
     const room = HeadYield.room(focus) - card.getBoundingClientRect().top;
     el.style.setProperty('--head-h', `${Math.max(0, Math.floor(room))}px`);
   }
@@ -63,9 +69,17 @@ export class HeadYield {
   // is (--bar-h, as Scrolled.useTall writes it once the frame is drawn).
   private static fits(el: HTMLElement, card: HTMLElement, focus: HTMLElement): boolean {
     el.style.setProperty('--bar-h', `${Math.ceil(card.parentElement!.getBoundingClientRect().height)}px`);
+    return HeadYield.foot(el, card) <= HeadYield.room(focus);
+  }
+  private static foot(el: HTMLElement, card: HTMLElement): number {
     const faces = el.querySelector<HTMLElement>('.surface .portraits')?.getBoundingClientRect();
-    const foot = Math.max(card.getBoundingClientRect().bottom, faces?.height ? faces.bottom : 0);
-    return foot <= HeadYield.room(focus);
+    return Math.max(card.getBoundingClientRect().bottom, faces?.height ? faces.bottom : 0);
+  }
+  // What the panel must hold, written on the page (--need): the telling's least (rest.css) and the rows under it.
+  private static need(el: HTMLElement, { focus, told, rows }: Record<'focus' | 'told' | 'rows', HTMLElement>) {
+    const f = getComputedStyle(focus);
+    el.style.setProperty('--need', `${Math.ceil(parseFloat(getComputedStyle(told).minHeight) + rows.offsetHeight
+      + parseFloat(f.paddingTop) + parseFloat(f.paddingBottom))}px`);
   }
   private static room(focus: HTMLElement): number {
     return focus.getBoundingClientRect().top + parseFloat(getComputedStyle(focus).paddingTop) - HeadYield.clear;

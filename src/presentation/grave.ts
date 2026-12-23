@@ -14,9 +14,11 @@ export class Grave {
     const asks = this.asks(c);
     return asks ? this.asked(asks, !!c.grave) : undefined;
   }
+  // What its row says once it is chosen, where the row has no room for all of it (the telling has: SceneTold.asking).
+  static readonly again = 'Choose it again to do it';
   static asked(said: string, grave: boolean): string {
     const whole = `${said.charAt(0).toUpperCase()}${said.slice(1)}${/[.!?]$/.test(said) ? '' : '.'}`;
-    return `${whole}${grave ? ' It cannot be undone.' : ''} Choose it again to do it.`;
+    return `${whole}${grave ? ' It cannot be undone.' : ''} ${this.again}.`;
   }
   // Whether this row is the one chosen once, as the question says.
   static armed(c: Pick<Choice, 'command'>, question?: { armed?: Armed }): string | undefined {

@@ -192,7 +192,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a place at a glance', () => {
     await Glancing.shot(page, 'one-way-offered');
     await d.click(way);
     await Glancing.shot(page, 'one-way-asked');
-    expect(await page.locator(way).locator('.grave-said').first().innerText())
+    // Asked in the telling, whole and last (SceneTold.asking); the row says as much as it has room for.
+    expect(await page.locator('.told-col [data-id="asked"]').innerText())
       .toMatch(/no coming back.+Choose it again/);
     expect((await d.inspect()).place?.id).toBe('p__ledge');
     await d.click(way);

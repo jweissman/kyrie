@@ -35,12 +35,15 @@ describe('a grave act chosen once', () => {
     const chute = rows.find(c => c.command && Grave.asks(c))!, elapsed = t.campaign.tickState.current.elapsed;
     expect(chute).toBeDefined();
     expect(question.armed).toBeUndefined();
+    expect(question.told?.some(p => p.kind === 'asked')).toBeFalsy();
     const first = Grave.press(chute, question)!;
     expect(first).toBe(Focusing.arm(chute.command!));
     expect(Focusing.parse(first)).toEqual({ kind: 'arm', command: chute.command! });
     await Played.perform(t.session, first);
     ({ question } = ask(t));
     expect(question.armed).toEqual({ command: chute.command!, said: Grave.said(chute)! });
+    // And told, whole, the last thing told (OR-10890), for every client.
+    expect(question.told?.at(-1)).toEqual({ kind: 'asked', text: Grave.said(chute)! });
     expect(Grave.armed(chute, question)).toBe(Grave.said(chute));
     expect(t.campaign.tickState.current.elapsed).toBe(elapsed);
     expect(t.session.transcript.steps.at(-1)?.command).toBe(first);

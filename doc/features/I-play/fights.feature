@@ -610,10 +610,15 @@ Feature: Fights that cost
       Archaeology (21 Dec, B03): after a meaningful opening decision the fight may be committed to: its autoplay obeys
       the same mechanics, dangers and costs as a fight played by hand, and stops at a consequential change | the
       owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, B03).
-    Status: open (8 Dec). A design proposed
+    Status: open (8 Dec). B03 is met by "Fight on" (OR-10893, 28 Dec: FightPace, PressOn). A design proposed
       (doc/design/proposal-2026-12-08-combat.md (archived: docs-prune-2026-12-28)); its direction-level choices are the
       owner's
     When: M22-beta, Game
+
+  Scenario: offers to fight on once the company has made its opening choice, whatever the foes have done (OR-10893)
+    Spec: test/small/fight-pace.test.ts
+    In: the fight's pace
+    Test: offers to fight on once the company has made its opening choice, whatever the foes have done (OR-10893)
 
   Scenario: Globe of Invulnerability and Aegis of Faith are executable
     Spec: test/features/conflict/out-of-reach.pin.test.ts

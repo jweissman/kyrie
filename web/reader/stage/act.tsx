@@ -81,7 +81,7 @@ export class Act {
           {Signs.marks[m.kind]}</span>)}
         {c.disabled && !quiet && <span className="why">{Typography.curl(c.disabled)}</span>}
         {warned && <span className="about">{Typography.curl(c.about!)}</span>}
-        {armed && <span className="grave-said" role="alert">{Typography.curl(armed)}</span>}
+        {armed && <RowAside.Fitted className="grave-said" alert brief={Grave.again}>{Typography.curl(armed)}</RowAside.Fitted>}
       </button>
     );
   }
