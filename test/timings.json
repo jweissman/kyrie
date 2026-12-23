@@ -1157,7 +1157,7 @@
     "test/ring-lamp.test.ts": 8732,
     "test/ring-played.test.ts": 112325,
     "test/ring-responds.test.ts": 122571,
-    "test/road-meeting.test.ts": 66463,
+    "test/road-meeting.test.ts": 95000,
     "test/road-met-joins.test.ts": 22144,
     "test/road-names.test.ts": 155176,
     "test/roadstation.test.ts": 95484,
@@ -2734,6 +2734,8 @@
     "test/small/sheet-menu.test.ts": 2450,
     "test/small/danger-reached.test.ts": 2400,
     "test/small/lens-strip.test.ts": 5,
-    "test/small/contact-sheet-camera.test.ts": 700
+    "test/small/contact-sheet-camera.test.ts": 700,
+    "test/small/condemned.test.ts": 2500,
+    "test/the-wager.test.ts": 9500
   }
 }
