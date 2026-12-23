@@ -98,8 +98,8 @@ export class SceneBudget {
   // with the place's own (the camp at Millholm had told eight sentences: the place's three and then five of the
   // brother's greeting and the dog's).
   static readonly heldable: ReadonlySet<string> = new Set(['telling', 'event', 'speech']);
-  static typed(paragraphs: { parts: { text: string; teaches?: string; aspect?: string; asked?: true }[] }[], presence: string[],
-    gone: string[], arrival: { text: string; kind: string }[] = []): Budgeted {
+  static typed(paragraphs: { parts: { text: string; teaches?: string; aspect?: string; asked?: true }[] }[],
+    presence: string[], gone: string[], arrival: { text: string; kind: string }[] = []): Budgeted {
     const lines: BudgetLine[] = [...paragraphs.flatMap((p, group) => p.parts.map((part, j): BudgetLine => ({
       text: part.text, group, kind: SceneBudget.bears(part) ? 'bearing' : group === 0 && j === 0 ? 'lead' : 'standing' }))),
     ...gone.map((text): BudgetLine => ({ text, kind: 'changed' })), ...presence.map((text): BudgetLine => ({ text, kind: 'life' }))];

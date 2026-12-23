@@ -28,7 +28,8 @@ export class FightMoves {
     const sections = app.menu.sections, hand = FightMoves.hand(app), [gone, hover] = useState<{ move: Choice; turn: string }>();
     const fight = app.state.frame?.combat, whose = `${fight?.round ?? 0}:${fight?.actorName ?? ''}`;
     const under = FightHand.noted(gone, whose);
-    // The page of a level opened, held here so that aiming from it and putting the aim aside comes back to the same page.
+    // The page of a level opened, held here so that aiming from it and putting the aim aside comes back to the same
+    // page.
     const [leaf, turn] = useState(leafAt), [whom, turnWhom] = useState(0);
     const first = FightHand.page(hand, FightHand.top, 0), onward = sections.find(s => s.id === 'onward')?.choices[0];
     if (onward) {

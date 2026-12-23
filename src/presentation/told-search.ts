@@ -1,12 +1,14 @@
 import { Delta } from 'kyr-lang';
-import type { CampaignView } from '../campaign-view'; import type { CampaignEvent, ActConsequence, Thing } from '../record';
+import type { CampaignView } from '../campaign-view';
+import type { CampaignEvent, ActConsequence, Thing } from '../record';
 
 // A company searched by whoever took it, or given its things back (belongings.kyr, OR-10876): what went or came is by
 // whose each thing was (takenOff). Many at once are told in one clause ("all you were carrying is taken from you"), as
 // a list of every torch and candle had buried it; a few by name, as any others are.
 export class ToldSearch {
   private static readonly few = 3;
-  static of(campaign: CampaignView, event: CampaignEvent, left: readonly ActConsequence[]): { parts: string[]; told: ActConsequence[] } {
+  static of(campaign: CampaignView, event: CampaignEvent,
+    left: readonly ActConsequence[]): { parts: string[]; told: ActConsequence[] } {
     const changed = campaign.changed(event), taken = this.items(changed, '+'), back = this.items(changed, '-');
     const went = this.among(left, 'spent', taken), came = this.among(left, 'acquired', back);
     const gone = went.length > this.few ? went : [], own = came.length > this.few ? came : [];

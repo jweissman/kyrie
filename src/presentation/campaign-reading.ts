@@ -74,14 +74,15 @@ export class CampaignReading {
     return a.length === b.length && a.every((x, i) => x === b[i]);
   }
   // A member's pronouns as the world gives them: their own; the ones they had before they joined (joinedAs); or the
-  // company's, for whoever began it, as creation says the hero's of it (VoiceContext.pronoun). With Aled or Wenna along,
-  // "she, her" had been "they" on the hero's own sheet (careful-reader-v3-8, #44, #45, #90: OR-10879).
+  // company's, for whoever began it, as creation says the hero's of it (VoiceContext.pronoun). With Aled or Wenna
+  // along, "she, her" had been "they" on the hero's own sheet (careful-reader-v3-8, #44, #45, #90: OR-10879).
   static pronoun(campaign: CampaignView, member: string): string | undefined {
     const world = campaign.world, company = campaign.playerActor;
     if (!world.relates('pronouns')) { return undefined; }
     const joined = world.relates('joinedAs') ? world.one('joinedAs', member) : undefined;
     const first = company && ReadoutReads.inhabitants(campaign, company)?.[0];
-    const began = !joined && !!first && EntityIndex.of(campaign.module.entities).byId.get(member)?.creatureId === first;
+    const began = !joined && !!first
+      && EntityIndex.of(campaign.module.entities).byId.get(member)?.creatureId === first;
     return (world.one('pronouns', member) ?? (joined ? world.one('pronouns', joined) : undefined)
       ?? (began ? world.one('pronouns', company!) : undefined))?.replace(/^pron_/, '');
   }
