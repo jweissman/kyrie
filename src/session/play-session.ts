@@ -449,7 +449,7 @@ export class PlaySession {
     this.campaign.fighting = true;
     try { return await controller(battle); } finally { this.campaign.fighting = false; }
   }
-  // An aim chosen to follow (the glance offers it as an act: HeldActs.follow): no time passes and no world fact
+  // An aim chosen to follow (the glance offers it as an act: HeldLead.pull): no time passes and no world fact
   // changes, so it is told as a command and kept in the steps, for the browser, the terminal and a replay alike.
   private follow(aim: string): CampaignEvent {
     // `follow:` alone lets the aim go (none is followed again); else the aim must be one held now (a stale one is

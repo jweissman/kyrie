@@ -22,7 +22,8 @@ describe('the second expedition', () => {
     const t = await T.second();
     await down(t);
     await go(t, 'oak_ud_b', 'oak_ud_a', 'oak_ud', 'oak_green');
-    expect(T.holds(t, 't__oak_hail', 'party')).toBe(false);
+    // Come home, though not yet met: what the town gives of the country round is seen from now (OR-8125).
+    expect(['oak_back', 'oak_hail'].map(x => T.holds(t, `t__${x}`, 'party'))).toEqual([true, false]);
     await go(t, 'oak_taproom');
     expect(T.told(t)).toMatch(/'Wenna, back up from the first level,' says Finnan\./);
     expect(T.told(t)).toMatch(/'Swein Pendle's party went down the stair three days ago, and is not up\.'/);

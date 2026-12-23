@@ -4,6 +4,7 @@ import { AimAside } from '../presentation/aim-aside';
 import { AimLeading } from '../presentation/aim-lead';
 import { Knowing } from '../presentation/knowing';
 import { ContestedOpening } from '../process';
+import { RegionIds } from '../region-ids';
 
 // The aim the company follows, as the player's own state changes it (OR-8709): chosen in the notes, carried on after a
 // command into its next part or a job taken up, and gone back to once the command that set it aside has ended. Moved
@@ -65,9 +66,12 @@ export class Pursuit {
       const same = arisen.filter(o => Undertakings.errand(campaign, o) && Undertakings.story(o.id) === story);
       const lone = arisen.length === 1 && (Undertakings.errand(campaign, arisen[0]!)
         || Undertakings.story(arisen[0]!.id) === story) ? arisen[0] : same.length === 1 ? same[0] : undefined;
+      // Or, led by the town's word to an adventure and come to its way in, the adventure's own first aim (OR-8125): the
+      // journey was toward it, and an aim set aside before had been gone back to at its door.
       // Or the one aim that what it taught opened (OR-10865: the sister's pin found, and what she went down for told by
       // it, the aim to bring that up lay unfollowed among the town's, and the gold stopped for ten presses).
-      const next = part.length === 1 ? part[0] : lone ?? Undertakings.opened(campaign, followed, arisen);
+      const led = RegionIds.leadTo(followed), come = led && arisen.find(o => Undertakings.story(o.id) === led);
+      const next = part.length === 1 ? part[0] : (come || lone) ?? Undertakings.opened(campaign, followed, arisen);
       const aside = (kept?.aside ?? []).filter(a => now.has(a));
       // Followed on into its next part, as the player's own choice still; or else back to the aim they last set aside
       // for it, if it is held still (OR-179: the pans' cold boat fetched, the drove's sale Bran waited on, chosen
@@ -91,16 +95,9 @@ export class Pursuit {
     const on = [...back].reverse().find(a => this.open(campaign, a)), rest = back.filter(a => a !== on);
     if (on) { current.following = { id: on, chosen: true, ...rest.length ? { aside: rest } : {} }; }
   }
-  // Whether an aim, were it followed now, stands open to the company where it stands: read with it followed for the
-  // reading only, and put back as it was (nothing is followed while resume reads).
+  // Whether an aim, were it followed now, stands open to the company where it stands (Undertakings.as).
   private static open(campaign: Campaign, id: string): boolean {
-    const current = campaign.tickState.current, kept = current.following, here = Knowing.here(campaign);
-    if (!here) { return true; }
-    current.following = { id, chosen: true };
-    try {
-      return !AimAside.stands(campaign, AimLeading.stand(campaign, { place: { id: here } }));
-    } finally {
-      if (kept) { current.following = kept; } else { delete current.following; }
-    }
+    const here = Knowing.here(campaign), as = Undertakings.as(campaign, id);
+    return !here || !AimAside.stands(as, AimLeading.stand(as, { place: { id: here } }));
   }
 }
