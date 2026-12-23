@@ -84,7 +84,7 @@ export class EngineTakeUp {
   }
   // Two names compared as their language sorts them: the first such comparing in a worker builds the tables it is made
   // by, 8 ms of a life's first way (31 on a busy machine), where the ways on are sorted by name (OR-5350).
-  static sorted(): number { return 'a'.localeCompare('b'); }
+  static sorted(): void { void 'a'.localeCompare('b'); }
   // All of it at once, for what is measured with no page (scripts/quality/walk-timings.ts).
   static read(session: PlaySession): void {
     try { Array.from(EngineTakeUp.reading(session)); } catch { /* the next frame says it */ }

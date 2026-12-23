@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { SceneModel } from '../../src/presentation/scene';
-import type { Choice } from '../../src/presentation/screen-types';
+import type { Choice } from '../../src/presentation/choice-list';
 
 // What a choice is called beside its subject (SceneModel.bare), its subject's name compared as text: the rule as it
 // was written in patterns made of the name, which every row of a page had compiled afresh (OR-5350), says the same of
