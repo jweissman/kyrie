@@ -125,8 +125,9 @@ export type CombatEvent = (
     turn: number; actor: string; target: string; detail: string; amount?: number; seen?: string;
     clock?: 'owner-turn' | 'world-time' | 'until-removed';
     // item: of a thing taken (a gain of one), the thing's entity, so that what tells it is known by it (OR-8131);
-    // milestone: of experience for a milestone achieved, the milestone, so that its line is known to tell it.
-    item?: string; milestone?: string }
+    // milestone: of experience for a milestone achieved, the milestone, so that its line is known to tell it;
+    // trait: of a perk, a feat or a gift taken up, the trait, so that its line says what it changed (OR-10881).
+    item?: string; milestone?: string; trait?: string }
   | { type: 'end'; turn: number; outcome: Outcome; reason: 'elimination' | 'turn-limit' | 'retreat' | 'yielded' | 'routed';
     fled?: { actor: string; team: Team };
     // Won: whom it was won over (the other side, by name) and whether the company came out of it unhurt, the fight's

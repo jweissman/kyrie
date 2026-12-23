@@ -124,4 +124,14 @@ describe('a command of several fights', () => {
     expect(after.slice(2)).toEqual(after.slice(0, 2));
     expect(after[1]).toMatch(/^\S[^,]* and [^,]* each gain 165 experience\.$/);
   });
+  // One fight's paid in two parts, for the fallen and for those who yielded, is told as the one sum its page says
+  // (impatient-presser-v3-4, P15-P17: "22", "165", then "+187 experience each"; OR-10883).
+  it('tells the experience of one fight once, though it is paid in two parts', () => {
+    const battle = Gauntlet.encounter({ calling: 'warrior', mates: ['warrior'], foe: 'goblin', count: 1 }, 'parts');
+    const paid = (amount: number) => ['pc0', 'pc1'].map(target => ({ type: 'gain', turn: 2, actor: target, target,
+      amount, detail: 'experience' }));
+    const after = CombatModel.ended(battle, [{ type: 'end', turn: 2, outcome: 'fighters', reason: 'yielded' },
+      ...paid(22), ...paid(165)] as unknown as CombatEvent[]).after!;
+    expect(after.filter(l => l.includes('experience'))).toEqual([expect.stringMatching(/ each gain 187 experience\.$/)]);
+  });
 });
