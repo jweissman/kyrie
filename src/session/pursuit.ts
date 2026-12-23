@@ -65,7 +65,10 @@ export class Pursuit {
       const same = arisen.filter(o => Undertakings.errand(campaign, o) && Undertakings.story(o.id) === story);
       const lone = arisen.length === 1 && (Undertakings.errand(campaign, arisen[0]!)
         || Undertakings.story(arisen[0]!.id) === story) ? arisen[0] : same.length === 1 ? same[0] : undefined;
-      const next = part.length === 1 ? part[0] : lone, aside = (kept?.aside ?? []).filter(a => now.has(a));
+      // Or the one aim that what it taught opened (OR-10865: the sister's pin found, and what she went down for told by
+      // it, the aim to bring that up lay unfollowed among the town's, and the gold stopped for ten presses).
+      const next = part.length === 1 ? part[0] : lone ?? Undertakings.opened(campaign, followed, arisen);
+      const aside = (kept?.aside ?? []).filter(a => now.has(a));
       // Followed on into its next part, as the player's own choice still; or else back to the aim they last set aside
       // for it, if it is held still (OR-179: the pans' cold boat fetched, the drove's sale Bran waited on, chosen
       // before it, had been left followed by nobody); nothing else is followed for them.

@@ -34,6 +34,13 @@ describe('the gold while a threat stands the company off', () => {
     const back = cand('exit:back', 'way', { whys: ['retreat'], exit: 'exit:back' });
     expect(of([on, attack, back, stand])?.step).toBeUndefined();
   });
+  // Nor is it said to let nobody by where a way out of the place is open past it (OR-10867; impatient-presser-v3-4, P94
+  // and P95: "will not let you by", and the next press, on a row beside it, walked past them).
+  it('never says that a threat lets nobody by beside a way out that it does not hold', () => {
+    const out = cand('exit:out', 'way', { whys: ['out'], exit: 'exit:out' });
+    expect(of([on, attack, out, stand])).toEqual({ said: 'A boar warns you off here, but does not bar the way out.' });
+    expect(of([on, attack, { ...out, barred: true }, stand])?.said).toContain('will not let you by');
+  });
   it('leaves the gold where the aim\'s step is itself an answer, and where nothing stands the company off', () => {
     const way = cand('exit:on', 'way', { whys: ['toward'], exit: 'exit:on' });
     expect(of([way, attack, stand], [gilt(way)])).toBeUndefined();

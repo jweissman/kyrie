@@ -12,7 +12,28 @@ import type { ProcessSource, ProcessWait } from './process-view';
 export class ProcessOpenings {
   // Each act that waits out what the process wants and is not so yet, with the place it is done at.
   static of(at: ProcessSource, of: Objective): ProcessWait[] {
-    return this.due(at, `openings|${of.id}`, () => this.wants(at.module, of));
+    return [...this.due(at, `openings|${of.id}`, () => this.wants(at.module, of)), ...this.sat(at, of)];
+  }
+  // And each act that only passes the time, done while all the process stands on is so (OR-10861: beaten and bolted in
+  // the pit, "Nothing to do but wait", its one act "Sit in the straw and wait", done while the company is caged and the
+  // grate bolted): it changes nothing, and what ends the process comes while it is done. The page had said that nothing
+  // there bore on the aim.
+  private static sat(at: ProcessSource, of: Objective): ProcessWait[] {
+    const party = at.playerActor ?? 'party';
+    return ProcessMemo.of(at.module, `sat|${of.id}|${party}`, () => {
+      // Only of one that waits on nothing to be brought about (no "not"), and is of more than where the company is.
+      const all = ProcessNeeds.conjuncts(of.when), calls = all.flatMap(p => p.kind === 'call' ? [p] : []);
+      const only = calls.length === all.length && calls.some(p => p.name !== 'at');
+      const stands = calls.map(p => JSON.stringify(p));
+      return !only ? [] : at.module.actions
+        .filter(a => !!a.time && !a.success.length && !a.failure.length).flatMap(a => {
+          const who = a.parameters?.[0]?.name, parts = ProcessNeeds.conjuncts(a.requires)
+            .flatMap(p => p.kind === 'call' ? [{ ...p, args: p.args.map(x => x === who ? party : x) }] : []);
+          const place = parts.find(p => p.name === 'at' && p.args[0] === party)?.args[1];
+          const asks = new Set(parts.map(p => JSON.stringify(p)));
+          return place && !place.startsWith('?') && stands.every(s => asks.has(s)) ? [{ act: a.id, at: place }] : [];
+        });
+    });
   }
   // The same, of what a way that is shut opens by (WayBars.waits).
   static way(at: Pick<ProcessSource, 'module' | 'world'>, passage: string): ProcessWait[] {

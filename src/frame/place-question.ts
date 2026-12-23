@@ -12,6 +12,8 @@ import { Typography } from '../presentation/typography';
 import type { MenuNode } from './menu-tree';
 import type { Depth } from './row-depth';
 import { QuestionPages, type Group, type Page } from './question-pages';
+import { WayBack } from './way-back';
+import { OnwardRows, type Laid } from './onward-rows';
 import { SpeechOwed } from '../presentation/speech-owed';
 import { Doable } from '../presentation/doable';
 import type { Owed } from '../presentation/speech-turns';
@@ -68,7 +70,8 @@ export interface Elsewhere { id: string; label: string; command: string }
 // How a question's pages are turned (PlaceQuestion.pager): the page shown, how many of the first page lead, where Back
 // goes from the first page (out of a focus; else the way the company came), how many pages next turns through.
 // lensed: the rest is the lenses' (rule 4), so no page is turned on from the first.
-interface Paging { page: number; promoted: number; out?: string; came?: Choice; chain?: number; lensed?: boolean }
+interface Paging { page: number; promoted: number; out?: string; came?: Choice; chain?: number; lensed?: boolean;
+  ways?: Page[] }
 // A kind of row on the page after the four, under its heading.
 interface Kind { id: string; label: string }
 // What a row's standing on the page after the four is read from (PlaceQuestion.standing).
@@ -83,7 +86,7 @@ export class PlaceQuestion {
   static readonly back = 'place:back';
   static readonly person = 'place:self';
   // The way back that is a way (the way the company came, Glance.back), apart from a page turned back.
-  static readonly wayCame = 'place:came';
+  static readonly wayCame = WayBack.id;
   static readonly room = 4;
   // The person lens's glyph (OR-8724; the owner, 18 December: "'yourself' should _not_ be a changing icon based on
   // player class"): a hand mirror of its own, never the leader's calling emblem nor the talk lens's hooded head.
@@ -202,11 +205,11 @@ export class PlaceQuestion {
     const offer = frame.leaf.glance?.offer, menu = frame.menu;
     if (!offer || !menu || frame.combat) { return undefined; }
     const all = [...Attending.all(menu.choices), ...Attending.all(menu.scene.subjects.flatMap(x => x.choices))];
-    const offered = offer.primary.map(o => this.alone(frame, menu, this.chosen(frame, all, o), o));
-    const led = new Set(offered.flatMap(c => [c.id, c.command ?? '']));
-    // The way the company came takes the fourth place (OR-8724), but where the four lead with that way themselves.
-    const came = this.came(frame, menu), room = this.room - reserved
-      - (came && !offered.slice(0, this.room - reserved).some(c => c.command === came.command) ? 1 : 0);
+    const chosen = offer.primary.map(o => this.alone(frame, menu, this.chosen(frame, all, o), o));
+    const led = new Set(chosen.flatMap(c => [c.id, c.command ?? '']));
+    // The way the company came takes the fourth place (OR-8724), once, whatever else leads that way (WayBack).
+    const came = WayBack.of(frame, menu), { offered, same } = WayBack.last(chosen, came);
+    const room = this.room - reserved - (came ? 1 : 0), gold = !!came && this.golden(menu, came);
     const own = [this.yourself, ...this.top(menu), ...this.lensed(frame, menu), ...this.used(frame, menu)]
       .filter(c => !ItemUses.unlit(c.command, frame.screen));
     const far = this.far(frame), spent = new Set(frame.leaf.glance?.spent ?? []);
@@ -216,60 +219,55 @@ export class PlaceQuestion {
     // first page holds: no page turned on from it (doc/design/menu-items.md rule 4, "The default view has no More…"),
     // the rest a lens away; and the aim's next step stands among them (see gilt).
     const lensed = Object.keys(frame.leaf.glance?.lenses ?? {}).length > 1;
-    const ranked = this.gilt(menu, { four: offered.slice(0, room),
-      bumped: offered.slice(room), kept: kept0, promoted: Math.min(room, offered.length) }, lensed, room);
-    // The route all the way out and the single step back can both be needed (OR-10337).
-    // Keep the gold. Only the unchanged prefix still corresponds to the offer's promoted rows.
+    const gilt = this.gilt(menu, { four: offered.slice(0, room),
+      bumped: offered.slice(room), kept: kept0, promoted: Math.min(room, same) }, lensed && !gold, room);
     const out = frame.leaf.glance?.compass?.out?.command;
-    const exit = out && out !== came?.command && ranked.bumped.find(c => c.command === out);
-    if (exit && lensed) {
-      const at = ranked.four.findLastIndex(c => !this.golden(menu, c));
-      if (at >= 0) {
-        ranked.bumped = [ranked.four[at]!, ...ranked.bumped.filter(c => c !== exit)];
-        ranked.four.splice(at, 1);
-        ranked.four.push(exit);
-        ranked.promoted = Math.min(ranked.promoted, at);
-      }
-    }
-    const { four, bumped, kept, promoted } = ranked;
+    const ranked = lensed && out !== came?.command ? OnwardRows.out(gilt, out, c => this.golden(menu, c)) : gilt;
+    const { four, bumped, kept, promoted, on } = this.onward(frame, menu, ranked, { room, came, out });
     // The company's own are the person lens's (OR-8198): on pages of their own after the rest, never turned to by
     // next. The waits and rests are neither its own nor the place's (OR-8658; the owner, 15 December: "'waiting'
     // doesn't count as 'yourself'"): the time lens's, on pages of their own under their heading, last of the place's.
     const rest = [...bumped, ...kept.filter(c => !this.apart(c))];
     const [time, mine] = (['time', 'yours'] as const).map(k => this.flat(frame, menu, kept.filter(c => this.kind(c) === k)));
-    const at = { page, promoted, ...came ? { came } : {}, ...lensed ? { lensed } : {} };
+    const at = { page, promoted, ways: QuestionPages.of(on, 'Ways from here'), ...came ? { came } : {},
+      ...lensed ? { lensed } : {} };
     // All of it on one page where it fits there. Where it does not, what is done at the place is seated last, so that
     // it puts no way or person off a page (OR-10650).
     const here = four.length + rest.length > room ? kept.filter(c => this.ofPlace(c)) : [];
     const others = rest.filter(c => !here.includes(c)), acts = this.flat(frame, menu, here).rows;
-    const base = four.length + others.length <= room ? [{ rows: [...four, ...others], label: '' }]
+    const whole = !on.length && four.length + others.length <= room;
+    const base = whole ? [{ rows: [...four, ...others.filter(c => c.command !== came?.command)], label: '' }]
       : this.turned(frame, menu, { four, rest: others, bumped });
-    const pages = QuestionPages.onward(QuestionPages.onward(base, acts, 'Things here'), time!.rows, 'Time');
+    const pages = QuestionPages.onward(
+      QuestionPages.onward([base[0]!, ...at.ways, ...base.slice(1)], acts, 'Things here'), time!.rows, 'Time');
     return this.pager(menu, [...pages, ...QuestionPages.counted(mine!.rows, 'Yourself')], { ...at, chain: pages.length });
+  }
+  // Each open way on not yet taken has its place among them (OR-10864, OnwardRows).
+  private static onward(frame: Pick<Frame, 'leaf'>, menu: MenuNode, ranked: Laid,
+    { room, came, out }: { room: number; came: Choice | undefined; out: string | undefined }) {
+    const { four } = ranked;
+    return OnwardRows.laid(ranked, { room, stays: four.filter(c => this.stays(menu, c)),
+      golden: four.filter(c => this.golden(menu, c)), onward: four.filter(c => OnwardRows.onward(frame, c)),
+      out: four.find(c => !!out && c.command === out),
+      ways: OnwardRows.missing(frame, menu, [...four, ...came ? [came] : []]) });
   }
   // The aim's next step among the four (rule 4: "the urgent first, then the aim's next step"): with the rest a lens
   // away and no page turned on to it, a row of the rest that bears the aim's gold, where none of the four does, takes
   // the last of the four's places, after the offer's own (the page draws the offer's, promoted, and then the
   // question's rows after them), the one it displaces the rest's.
-  private static gilt(menu: MenuNode, at: { four: Choice[]; bumped: Choice[]; kept: Choice[]; promoted: number },
-    lensed: boolean, room: number): { four: Choice[]; bumped: Choice[]; kept: Choice[]; promoted: number } {
+  private static gilt(menu: MenuNode, at: Laid, lensed: boolean, room: number): Laid {
     if (!lensed || room < 1 || at.four.some(c => this.golden(menu, c))) { return at; }
     const g = [...at.bumped, ...at.kept.filter(c => !this.apart(c))].find(c => this.golden(menu, c));
     if (!g) { return at; }
     const keep = at.four.slice(0, room - 1);
     return { four: [...keep, g], bumped: [...at.four.slice(keep.length), ...at.bumped.filter(c => c !== g)],
-      kept: at.kept.filter(c => c !== g), promoted: keep.length };
+      kept: at.kept.filter(c => c !== g), promoted: Math.min(keep.length, at.promoted) };
   }
-  private static golden(menu: MenuNode, c: Choice): boolean {
-    return Fold.mark(this.marks(menu, [c])[c.id] ?? [], true)?.tone === 'gold';
-  }
-  // The way the company came into the site it is in (Glance.back), as the scene's row for it does it: the first
-  // page's way back (OR-8198).
-  private static came(frame: Pick<Frame, 'leaf'>, menu: MenuNode): Choice | undefined {
-    const id = frame.leaf.glance?.back;
-    const way = id ? [...Attending.all(menu.choices), ...Attending.all(menu.scene.subjects.flatMap(x => x.choices))]
-      .find(c => c.id === id && !!c.command && !c.disabled) : undefined;
-    return way && { id: this.wayCame, label: 'The way back', tone: 'way', command: way.command!, note: way.label };
+  private static golden(menu: MenuNode, c: Choice): boolean { return this.tone(menu, c) === 'gold'; }
+  // What gives its place among the four to nothing: the aim's gold, a danger.
+  private static stays(menu: MenuNode, c: Choice): boolean { return ['gold', 'red'].includes(this.tone(menu, c) ?? ''); }
+  private static tone(menu: MenuNode, c: Choice): string | undefined {
+    return Fold.mark(c.id === WayBack.id ? this.way(menu, c) : this.marks(menu, [c])[c.id] ?? [], true)?.tone;
   }
   // The walks to the town's places further than a step (MenuModel.around), which are not this place's ways: the whole
   // town had stood in every place's ways, the shrine and the taproom one press from the hilltop (OR-7989; the phone's
@@ -344,7 +342,8 @@ export class PlaceQuestion {
       page: { at: n, of: pages.length, top: pages.length, ...self ? { own: chain } : {} },
       controls, ...shown.groups?.length ? { groups: shown.groups } : {}, ...back ? { back } : {},
       ...self ? { self } : {}, ...lens ? { lens } : {},
-      marks: { ...marks, ...turn ? { [this.more]: this.held(menu, marks, pages.slice(n + 1, last + 1)) } : {},
+      marks: { ...marks, ...n || !at.ways?.length ? {} : { [OnwardRows.id]: this.held(menu, marks, at.ways) },
+        ...turn ? { [this.more]: this.held(menu, marks, pages.slice(n + 1, last + 1)) } : {},
         ...back && !to ? { [back.id]: this.way(menu, back) } : {},
         ...self && !mine ? { [this.person]: this.held(menu, marks, pages.slice(chain)) } : {} },
       others: this.elsewhere(pages, n) };

@@ -69,6 +69,10 @@ world: a lens mark, the diamond, a likeness, a book, a row's second look, a key.
   instead of leaving it. Rule 3 holds for a talk in this order: at most four, the leave and the turn counted.
 - **A focus asked in place of the four** (a riddle's words: OR-1301, OR-9020) turns its pages by a counted More… row,
   never a control beside the rows: two of its words, More… and Back where a page follows, three and Back on the last.
+- **More ways… on the first page** (the lead's brief, 28 December; OR-10864): in a room of a site, each open way on not
+  yet taken has a row of its own among the four; where they do not all fit, one counted row, More ways…, names those left
+  out and turns to a page of them, Back its fourth. It is a kind of row, not a turn to the rest of the page, so rule 4
+  stands for everything else. It never takes the place of the aim's gold, of a danger or of the way back.
 - **A list on the Spectrum** (rule 10; OR-9020): its entries turned within the list four at a time, the rows beside it
   (the turn to the trade's other side, Back) under every page of it, never paged away among its entries.
 

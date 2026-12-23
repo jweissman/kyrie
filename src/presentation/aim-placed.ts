@@ -43,7 +43,11 @@ export class AimPlaced {
     const fresh = away.filter(id => !recall.been(id)), to = new Set(fresh.length ? fresh : away);
     if (KnownWays.first(campaign, here, id => to.has(id), { able: true })) { return []; }
     const legs = KnownWays.way(campaign, here, id => to.has(id), { barred: true })?.legs ?? [];
-    return legs.map(l => WayBars.waits(campaign, l.passage)).find(w => w.length) ?? [];
+    // Or, shut by the hour alone, the common wait for night or for day, sat out where that way starts (OR-10860).
+    return legs.map(l => {
+      const hour = WayBars.hour(campaign, l.passage);
+      return [...WayBars.waits(campaign, l.passage), ...hour ? [{ act: hour, at: l.from }] : []];
+    }).find(w => w.length) ?? [];
   }
   // The world, and where the company stands in it.
   private static stood(campaign: CampaignView) {
