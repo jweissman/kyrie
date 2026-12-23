@@ -131,6 +131,47 @@ Feature: Dungeons and sites
     In: a band that went about its level
     Test: stays where it is while the company is on the level, or where others hold its lair
 
+  Scenario: A band faced down leaves its things where it stood, keeps its purse, and goes
+    Spec: test/small/deep-leaves.test.ts
+    In: what a band of the deep leaves where it was
+    Test: is its things and not its purse where it is faced down, told, taken as a pile, and it goes
+    Sources: OR-10695
+
+  Scenario: A band put to flight leaves its things and keeps its purse, and one killed leaves all it had
+    Spec: test/small/deep-leaves.test.ts
+    In: what a band of the deep leaves where it was
+    Test: is its things and not its purse where it is put to flight, and all it has where it is killed
+    Sources: OR-10695
+
+  Scenario: A band talked round keeps its own
+    Spec: test/small/deep-leaves.test.ts
+    In: what a band of the deep leaves where it was
+    Test: is nothing of its own where it is talked round
+    Sources: OR-10695
+
+  Scenario: A band that yields gives up its things, its purse and its arms
+    Spec: test/small/deep-leaves.test.ts
+    In: what a band of the deep leaves where it was
+    Test: is all it has, its arms and its purse, where it yields
+    Sources: OR-10695
+
+  Scenario: A band that has yielded goes when asked, and what it gave up stays
+    Spec: test/small/deep-leaves.test.ts
+    In: what a band of the deep leaves where it was
+    Test: stays where it is as a band that has yielded goes when asked, handing over no coin
+    Sources: OR-10695, OR-8103
+
+  Scenario: Every band of a deep site leaves what it has with it by one rule
+    Spec: test/small/deep-leaves.test.ts
+    In: what a band of the deep leaves where it was
+    Test: is said of all that any band of a deep site has with it, its coin its purse but a hoard's
+    Sources: OR-10695
+
+  Scenario: can be spoken with, and goes once warned off; a beast cannot, nor whatever keeps the bottom
+    Spec: test/small/deep-spoken.test.ts
+    In: a band of the deep that has speech
+    Test: can be spoken with, and goes once warned off; a beast cannot, nor whatever keeps the bottom
+
   Scenario: pays what beating it pays, talked round or faced down, and nothing more once it has
     Spec: test/small/overcome-paid.test.ts
     In: a band overcome without a killing

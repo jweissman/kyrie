@@ -9,15 +9,14 @@
   Person {id} "{label}" at {beyond} { Role "{role}". {!who} Numbers {count}. Level {rank}. Temperament {temperament}. }
 --- bargain
   // Newcomers of a people that would rather bargain than fight a company that outmatches them (data/rules/inhabitants.kyr,
-  // temper_yields; OR-8103): what they say, and, let be, what they give to stay so when asked ({pay} coin), and
-  // they go back beyond the workings with what is left them.
+  // temper_yields; OR-8103): what they say, putting down their arms, their things and their purse (sheds), which lie in
+  // the room, no coin handed over in words (DR-045). Asked to go, they go back beyond the workings.
   Initially Assert bargains({id}).
   Entity {id}_plea: fact "'No fight,' says the biggest of {label}. 'You pass.'".
   Initially Assert plea({id}, {id}_plea).
-  Entity {id}_paid: fact "Paid off.".
-  Topic {id}_tells with {id} "Ask {label} what it is worth to them" when tolerates({id}, actor) and not knows(actor, {id}_paid) once {
-    Says "'Take it. We go.'".
-    On discuss { Assert knows(actor, {id}_paid). Increase quantity(actor, gold) by {pay}. Assert at({id}, {beyond}). }
+  Topic {id}_tells with {id} "Ask {label} to go" when tolerates({id}, actor) once {
+    Says "'We go.'".
+    On discuss { Assert at({id}, {beyond}). }
   }
 --- sign
   // Moved in, they are seen at the way onto the level (OR-1449).

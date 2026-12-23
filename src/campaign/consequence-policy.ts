@@ -75,6 +75,10 @@ const silent = ['canTrain', 'relieves', 'untilTurn', 'dice', 'watch', 'untilDark
   // meal reckoned (care.kyr's rested), and a band's waiting or forewarning ended with the band or the company's going
   // (inhabitants.kyr's awaits, core.kyr's forewarned), each told by what ended it.
   'pileGathered', 'rested', 'awaits', 'forewarned',
+  // What a band of the deep has with it, taken off as it falls to the floor, and where that was (inhabitants.kyr's
+  // band_shed, Aftermath: OR-10695): told by what it let fall. One warned off is gone once the company has left it
+  // (band_quits), told where it was as they come by again.
+  'deepCarried', 'shedAt', 'quit',
   // The ways a thing can be tried (passages.kyr, written by figments.kyr and probing.kyr, OR-9563): what it answers
   // to, suits and can be probed by, the rules' reckoning of the acts offered on it, as capable and swappable are.
   'answers', 'suits', 'probeable'] as const;

@@ -5,12 +5,12 @@
   "_carried_about": "How the coin a band of newcomers carried lies where they fell (src/world/deep/deep-carried.ts): one pair drawn for each band by its own id, as the hoards are.",
   "carried": [
     [
-      "Coins lie among the fallen, spilled from a pouch one of them wore.",
-      "Nothing is left among the fallen but what they wore."
+      "Coins lie on the ground, spilled from a pouch one of them wore.",
+      "The pouch lies empty on the ground."
     ],
     [
-      "A greasy sack lies where they fell, heavy with coin they had picked out of the old places.",
-      "The greasy sack lies empty where they fell."
+      "A greasy sack lies on the ground, heavy with coin they had picked out of the old places.",
+      "The greasy sack lies empty on the ground."
     ],
     [
       "Coins lie in the litter of their bedding, scraped together from the old dead.",

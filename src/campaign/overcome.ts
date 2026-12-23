@@ -5,17 +5,21 @@ import { Beside } from './beside';
 import type { CampaignDefinition } from './definition';
 import { FieldUse } from './field-use';
 
+// Those of a band who gave up their arms, and where.
+interface Disarmed { fallen: string[]; place?: string }
+
 // A band overcome without a killing, for good (inhabitants.kyr's overcome: talked round, faced down, paid, yielding,
 // quit, or put to flight for good), is worth what beating it is, the SRD's award, once (OR-10662: only the fallen of a
 // fight had been, so that a player who settled a band by words was behind one who killed it). What it paid for
 // is kept beside the milestones' marks, the band and each of it: a fight with them afterwards pays nothing more
-// (unpaid).
+// (unpaid). Those who yielded where the band left what it had (inhabitants.kyr, sheds) give up their arms there too:
+// who, and where, for Spoils to set down.
 export class Overcome {
   private static key(id: string): string { return `${id}.overcome`; }
   static award(world: World, definition: CampaignDefinition, seen: Record<string, number>, award: { elapsed: number;
-    store: CreatureStore; party: string[]; events: CombatEvent[]; own: boolean }) {
-    const player = definition.actors.find(a => a.player)?.id;
-    if (!player || !world.relates('spokenTo')) { return; }
+    store: CreatureStore; party: string[]; events: CombatEvent[]; own: boolean }): Disarmed[] {
+    const player = definition.actors.find(a => a.player)?.id, disarmed: Disarmed[] = [];
+    if (!player || !world.relates('spokenTo')) { return disarmed; }
     for (const band of this.settled(world, player)) {
       const key = this.key(band);
       if (seen[key] !== undefined || !world.test(ModuleWriter.call('overcome', band, player))) { continue; }
@@ -28,7 +32,11 @@ export class Overcome {
       // Those who fell to a fight were paid for as it was won, with any worth its author gave the band.
       FieldUse.award(store, party, world, { opponent: standing.length < all.length ? '' : band,
         members: standing, events: award.events });
+      if (world.test(ModuleWriter.call('yielded', band, player))) {
+        disarmed.push({ fallen: standing, place: world.one('shedAt', band) });
+      }
     }
+    return disarmed;
   }
   // Its own, and those that would be fought with it where it stands (a chief's wolf goes where the chief does).
   private static members(world: World, definition: CampaignDefinition, band: string): string[] {

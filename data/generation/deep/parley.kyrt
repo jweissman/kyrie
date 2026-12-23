@@ -2,6 +2,12 @@
 // A Kyr template (see src/world/kyr-template.ts), written for each band whose kind has a parley (see
 // src/world/deep/deep-parley.ts, which finds the way it hides). {b} is the band, {room} its room, {told} knowing the
 // way; its lines are quoted, the band named in them as Kyr names it ({b}); {found} the way's discovery, in words.
+--- speaks
+  // Any band of a kind with speech and a temper that hears words can be spoken with (data/rules/inhabitants.kyr).
+  Initially Assert talks({b}).
+--- goes
+  // Warned off, it has gone once the company has (inhabitants.kyr, band_quits).
+  Initially Assert quitsWarned({b}).
 --- hidden
   Discovery {told} "{found}" { Found by searching {a}. }
   Passage {way} "{name}" is {!kind} between {a} and {to} taking {!minutes} minutes hidden until {told}.
@@ -13,9 +19,6 @@
     On discuss { Assert knows(actor, {told}). }
   }
   Rule {b}_lets_slip when deceived({b}, party) and not knows(party, {told}) says {!slips} teaches {told} { }
-  Rule {b}_quits when warnedOff({b}, party) and not together({b}, party) and at({b}, {room}) {
-    Retract at({b}, {room}). Assert quit({b}).
-  }
   Observe {b}_quit at {room} when quit({b}) {!quit}.
   Observe {b}_known at {room} when seenThrough({b}, party) and able({b}) {!known}.
 --- gone

@@ -44,7 +44,7 @@ export class Aftermath {
   // nothing to plead goes off, to its holes: it is no longer where the fight was. Two rats that got away had stood on
   // in their den, a hard fight still, after the fight was won (OR-1855: beasts lose heart at the first of them to
   // fall). One with a refuge elsewhere falls back to it, and may rally there (inhabitants.kyr). Not a bout's loser,
-  // nor one that slipped off by a flight of its own.
+  // nor one that slipped off by a flight of its own. Where it stood is kept, for what it let fall as it went (shedAt).
   // Whether some of the band lost heart in the fight (Morale): broken, not slipped off by a flight of its own (a
   // hound that runs from a blow stands routed where it ran, the way it held given up).
   private static disheartened(events: CombatEvent[]): boolean {
@@ -55,7 +55,9 @@ export class Aftermath {
     const refuge = world.relates('refuge') ? world.one('refuge', opponent) : undefined;
     const pleads = world.relates('plea') && world.related('plea').some(x => x.args[0] === opponent);
     return at && !pleads && (!refuge || refuge === at)
-      ? [{ kind: 'retract' as const, call: ModuleWriter.call('at', opponent, at) }] : [];
+      ? [{ kind: 'retract' as const, call: ModuleWriter.call('at', opponent, at) },
+        ...world.relates('shedAt') ? [{ kind: 'assert' as const, call: ModuleWriter.call('shedAt', opponent, at) }] : []]
+      : [];
   }
   private static yielded(world: World, company: string | undefined, opponent: string): World {
     if (!company || !world.relates('yielded')) { return world; }
