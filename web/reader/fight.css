@@ -244,9 +244,8 @@
 .fight .hand-detail .aiming { display: grid; align-content: start; justify-items: start; gap: var(--s3); }
 .fight .hand-say { margin: 0; font: var(--t-choice); color: var(--ivory); }
 /* Whom, in the menu's place (OR-1563): the hand's height kept, one row's room for each of the hand's rows (its tracks,
-   set by FightMoves.Whom), the targets in the first of them, so that nothing beside the hand moves while it is asked.
-   On a phone the question stands under the rows, which take only their own room. */
-@media (max-width: 600px) { .fight .hand-menu:is(.whom, .kind-menu) { grid-template-rows: none !important; } }
+   set by FightMoves.Whom), the targets in the first of them, so that nothing beside the hand moves while it is asked;
+   on a phone too, where taking only their own room had dropped them 104 px with two foes to four rows (28 December). */
 /* The quieter rows at the menu's foot: letting the fight go on, pressing on to its end; quieter in colour, not smaller
    (one height in a list: the owner, 15 November). */
 :root .fight .hand-menu .quiet-row.choice-row.choice-row { color: var(--dim); background: none; }
