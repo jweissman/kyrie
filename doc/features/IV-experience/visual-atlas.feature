@@ -113,7 +113,13 @@ Feature: Paintings by terrain, subject, season, weather and light
   @OR-8537 @P1 @defect
   Scenario: The key lens says what it marks
     Wanted: What the key lens indicates is unclear; at the least a hover names the kind of thing it marks ("places", "people"). Acceptance: every lens names its kind on hover, on every client | the owner, 13 December, night (asks/2026-12-13-rail-and-sheet.md (archived: docs-decisions-2026-12-28))
-    Status: open (13 Dec)
+    Spec: test/small/rail-marks.test.ts
+    In: the rail as one list
+    Test: names the kind of thing each mark marks, for a hover, a key and a reader of the turn
+    Status: closed (28 Dec, defects-1228): each mark of the rail carries the kind of thing it marks from the engine
+      (RailMark.covers: people here, things here, time and rest, a closer look, your own acts, places); the painted
+      page says it on a hover, the terminal beside its key, the runner in its list, and the Spectrum, whose one mark
+      is the diamond, says there what the folded lenses hold · before: open (13 Dec)
     How: a lens's kind as an engine hint beside its marks (one derivation per lens)
     When: M22-beta, Game
 

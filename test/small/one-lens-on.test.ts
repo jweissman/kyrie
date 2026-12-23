@@ -30,7 +30,7 @@ const framed = {
   screen: { surfaces: ['lens_look', 'lens_wait'], people: [], things: [], exits: [], place: { id: 'yard' } },
   leaf: { glance: { rail } }, question: { focus: { kind: 'place' }, place: { marks: {}, rows: [], self } } };
 // The page's rail drawn over a tiny world's own frame and menu, the person lens's page the question's.
-const pressed = async (exploring?: string) => {
+const buttons = async (exploring?: string) => {
   const t = await Tiny.start(yard, { horizon: ['probing'] });
   const frame = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
   const place = frame.question?.place;
@@ -41,8 +41,11 @@ const pressed = async (exploring?: string) => {
     props: { query: new URLSearchParams() }, setState: () => undefined, choose: () => undefined,
     hover: () => undefined, explore: () => undefined, show: () => undefined } as unknown as ReaderApp;
   const html = renderToStaticMarkup(createElement(SceneRail.View, { app }));
-  // The diamond is no lens: it unfolds the lenses it holds while one of them is open.
-  return [...html.matchAll(/<button[^>]*>/g)].map(m => m[0]).filter(b => !/data-action="lenses"/.test(b))
+  return [...html.matchAll(/<button[^>]*>/g)].map(m => m[0]);
+};
+// The marks pressed: the diamond is no lens, and unfolds the lenses it holds while one of them is open.
+const pressed = async (exploring?: string) => {
+  return (await buttons(exploring)).filter(b => !/data-action="lenses"/.test(b))
     .filter(b => /class="[^"]*\bpressed\b/.test(b) || /aria-expanded="true"/.test(b) || /aria-pressed="true"/.test(b))
     .map(b => /data-part="(\w+)"/.exec(b)?.[1] ?? (/person-mark/.test(b) ? 'person' : '?'));
 };
@@ -59,5 +62,12 @@ describe('one lens on at a time', () => {
     expect(await pressed()).toEqual(['person']);
     expect(await pressed('look')).toEqual(['look']);
     expect(await pressed('wait')).toEqual(['wait']);
+  });
+  // Each mark's hover names the kind of thing it marks (OR-8537), as the engine lists it (RailMarks.hover).
+  it('names on a hover the kind of thing each mark marks', async () => {
+    const marks = (await buttons()).filter(b => !/data-action="lenses"/.test(b));
+    expect(marks.map(b => /title="([^"]*)"/.exec(b)?.[1])).toEqual(['Look: things here', 'Wait: time and rest',
+      'Yourself: your own acts', 'The compass: places and the ways to them',
+      'Your character: what you carry, your aims and a save']);
   });
 });

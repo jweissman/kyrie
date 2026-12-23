@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { RailMarks, type Framed } from '../../src/frame/rail-marks';
 import type { Rail } from '../../src/presentation/glance-types';
+import { TerminalMenus } from '../../src/cli/terminal-menus';
 
 // The rail as one list (OR-8296; the owner, 12 December: "the Rail is a _mess_ now … The 'inner sense' yin yang lens
 // isn't treated like a lens. We seem to have lost the diamond"): every client draws the engine's one list, the lenses,
@@ -31,5 +32,18 @@ describe('the rail as one list', () => {
   it('lists the same for the runner, by part, kind and command', () => {
     expect(RailMarks.listed(framed(['look'], { back })).rail?.map(m => [m.part, m.kind, m.command ?? '']))
       .toEqual([['look', 'lens', ''], ['compass', 'tool', ''], ['keep', 'tool', '']]);
+  });
+  // The key lens says what it marks (OR-8537; the owner, 13 December: "at the least a hover names the kind of thing it
+  // marks"): every mark its kind, in the engine's words; the terminal's keys and the runner's list say the same.
+  it('names the kind of thing each mark marks, for a hover, a key and a reader of the turn', () => {
+    const at = framed(['look', 'wait', 'search'], { self: { ...self, on: false } }), list = RailMarks.of(at);
+    expect(list.marks.map(RailMarks.hover)).toEqual(['Look: things here', 'Wait: time and rest', 'Search: a closer look',
+      'Yourself: your own acts', 'The compass: places and the ways to them',
+      'Your character: what you carry, your aims and a save']);
+    expect(RailMarks.listed(at).rail?.map(m => m.covers)).toEqual(list.marks.map(m => m.covers));
+    const keys = TerminalMenus.scene({ all: [], first: [], marks: list.marks } as unknown as
+      Parameters<typeof TerminalMenus.scene>[0]).keys!;
+    expect(['l', 'w', 'g'].map(k => keys[k]?.said)).toEqual(['look: things here', 'wait: time and rest',
+      'go: places and the ways to them']);
   });
 });

@@ -65,8 +65,8 @@ class Page {
       units: [...html.matchAll(/data-action="focus" data-choice="([^"]+)"/g)].map(m => m[1]!) };
   }
   check(at: string) {
-    const go = Page.mark(renderToStaticMarkup(createElement(SceneRail.Mark, { app: this.app, part: 'go', glyph: 'go_on',
-      words: 'Go', standing: SceneRail.go(this.app) })));
+    const go = Page.mark(renderToStaticMarkup(createElement(SceneRail.Mark, { app: this.app, part: 'go',
+      mark: { part: 'compass', kind: 'tool', glyph: 'go_on', label: 'Go', covers: 'places' }, standing: SceneRail.go(this.app) })));
     // The places lens is what Go… opens where the glance has one (the owner, 18 November: Go… gold over a lens of two
     // rows, neither gold); the Wayfinder's list where it has none.
     const drawn = this.lens('go');
