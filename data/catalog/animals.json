@@ -133,7 +133,7 @@
       "portrait": "animals/beetle",
       "statistics": {
         "attributes": {
-          "strength": 5,
+          "strength": 6,
           "dexterity": 5,
           "constitution": 6,
           "intelligence": 4,
@@ -166,8 +166,8 @@
       },
       "source": {
         "orsino": "animal:beetle",
-        "fidelity": "faithful",
-        "notes": "Orsino's animal template: every attribute 3 plus the kind's, its hit points, natural weapon and hide, defend and flee. Its hit points are Orsino's at the first level and grow by one a level (Orsino's were the same at every level)."
+        "fidelity": "adapted",
+        "notes": "Orsino's animal template: every attribute 3 plus the kind's, its hit points, natural weapon and hide, defend and flee. Its hit points are Orsino's at the first level and grow by one a level (Orsino's were the same at every level). Its Strength is 6, not Orsino's 5: by the SRD's modifier (OR-1396) a 5 struck a warrior in mail one blow in ten, where Orsino's rounding and the SRD's smallest vermin strike three in twenty."
       }
     },
     "boar": {

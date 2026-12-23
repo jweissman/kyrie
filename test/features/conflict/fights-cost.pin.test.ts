@@ -7,7 +7,8 @@ import { FirstHourBands, type Banded } from '../../../scripts/first-hour-bands';
 // consequential, legible, genuinely risky): the first hour's fights on the supported route, as its own company plays
 // them (scripts/first-hour-fights.ts): the golden walk's, and every band in the first hour's reach of a new life's
 // start (the big ruin's barrow, the first ruin's keeper, the raiders' ring-fort, Redkeep, the Numbered House), fought
-// by the warrior and the first town's hire, thirty seeded trials a band (ten until the keyed dice, OR-6302). Floors,
+// by the warrior and the first town's hire, a hundred seeded trials a band (ten until the keyed dice, OR-6302, then
+// thirty: the raiding party, which kills a third of the time, read 6 of 30, 15 of 60 and 34 of 100). Floors,
 // not a score (AGENTS.md: experiential pins): a fight that stands costs the company something; the one the company's
 // reckoning calls grave or deadly can kill; one it calls fair or slight is won; a boss lives past the first round.
 // Measured 24 November: the walk meets
@@ -18,7 +19,7 @@ describe('Conflict › Fights that cost', () => {
   beforeAll(async () => {
     walk = await FirstHourFights.walk(FirstHourFights.walks[0]!);
     const begun = (await PlayTool.start(PlayTool.parse(['--earned', '--world', 'iscoed', '--as', 'human/warrior/Wenna']))).journey;
-    bands = FirstHourBands.bands(begun.session.campaign, 30);
+    bands = FirstHourBands.bands(begun.session.campaign, 100);
   }, 600000);
   // A band that stands and fights (a beast that runs before the first blow is not a fight).
   const standing = () => bands.filter(b => FirstHourBands.median(b.rounds) > 0);
@@ -44,17 +45,12 @@ describe('Conflict › Fights that cost', () => {
     const easy = bands.filter(b => b.said === 'fair' || b.said === 'slight');
     expect(easy.filter(b => b.won * 10 < b.trials * 8).map(b => b.name)).toEqual([]);
   });
-  // Read over thirty trials a band, not ten: two stand at their floors, the drinker (a lone boss: past the first
-  // round 20 of 40 on the keyed dice, 27 of 40 on the old stream, under seven in ten on both) and the beetles' leader
-  // (19 of 40 keyed, 20 of 40 old, at half), held apart and failing (OR-6801).
-  const short = ['the drinker', 'the beetles'];
+  // The drinker (a lone boss) and the beetles' leader had stood under these floors (20 and 19 of 40 past the first
+  // round) and were held apart, failing (OR-6801). A warrior's blows are the SRD's now (OR-1396): 80 and 57 of 100.
   const felled = () => [...standing().filter(b => b.members === 1 && b.leaderLived * 10 < b.trials * 7),
     ...standing().filter(b => b.leaderLived * 2 < b.trials)].map(b => b.name);
   it('keeps a boss on its feet past the first round', () => {
     expect(standing().filter(b => b.members === 1).length).toBeGreaterThan(3);
-    expect(felled().filter(n => !short.includes(n))).toEqual([]);
-  });
-  it.failing('keeps the drinker and the beetles\' leader on their feet past the first round (OR-6801)', () => {
-    expect(felled().filter(n => short.includes(n))).toEqual([]);
+    expect(felled()).toEqual([]);
   });
 });

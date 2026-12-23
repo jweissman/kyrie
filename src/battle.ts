@@ -369,7 +369,8 @@ export class Battle {
     const heart = Parley.heart(this.catalog, foes, !!this.terms.skittish);
     const band = heart ? Morale.due(this.fighters, this.departed, { tested: this.tested, beasts: heart === 'beasts' }) : [];
     return !band.length ? [] : Morale.shaken(band.map(f => ({ f, wisdom: Effects.scores(f).wisdom })),
-      { turn: this.turn, events: this.history, dice: this.expressions });
+      { turn: this.turn, events: this.history, dice: this.expressions,
+        difficulty: heart === 'beasts' ? Morale.wary : Morale.courage });
   }
   private depart(f: Fighter) {
     for (const g of [f, ...this.fighters.filter(s => s.summoner === f.id)]) {

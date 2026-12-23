@@ -38,7 +38,8 @@ describe('Conflict › Small fights said truly and settled quickly', () => {
     let read = 0;
     for (let i = 0; i < 8; i++) {
       const [odile] = company();
-      odile!.hp = 10;
+      // A warrior of ten: the one drawn has nine by the SRD's d10 and her Constitution (OR-10655).
+      odile!.hp = 10; odile!.maxHp = Math.max(odile!.maxHp, 10);
       odile!.equipment.armorAc = 0;
       const b = new Battle({ id: 'rats', combatants: [odile!, ...rats(5)], abilities: Content.abilities }, `said${i}`);
       while (b.state.actor !== 'w' && !b.state.outcome) { b.step(b.chosen()); }
