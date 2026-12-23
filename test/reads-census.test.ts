@@ -141,6 +141,10 @@ import kept from '../ratchets.json';
 // planner-1228 (OR-10482): who a traveller has at home is bound by the planner, and the first town's traveller no
 // longer has theirs where the walk goes: held 583 -> 582 (region__s1_traveller_homecoming held 1 -> 0), the rest
 // the same.
+// rung2-1228 (OR-10660): what goes about a deep level goes home by the next dawn, a rule each deep site, asked first
+// whether the company has been in at the site's mouth (two askings, one a site); and whether the company is below, a
+// question of no variable the rules of going hungry there ask, asked again alone as it moves: rules 3,948 -> 3,848,
+// the same holding.
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();
