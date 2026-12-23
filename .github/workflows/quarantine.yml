@@ -30,6 +30,7 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with: { bun-version: 1.4.3 }
       - run: bun install --frozen-lockfile
+      - run: bun scripts/heads-build.ts
       - run: bunx playwright-core install --with-deps chromium
       - continue-on-error: true
         run: bun test $(bun scripts/test-lane.ts quarantine) --reporter=junit --reporter-outfile=junit.xml

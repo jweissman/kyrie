@@ -28,7 +28,8 @@ jobs:
           sparse-checkout-cone-mode: false
       - uses: oven-sh/setup-bun@v2
         with: { bun-version: 1.4.3 }
-      - run: bun install --frozen-lockfile && bun test test/play-session.test.ts test/save-codec.test.ts test/frontier.test.ts && bun run web:build
+      # The adventures' heads made before the specs that draw worlds, and kept for the site's build after them.
+      - run: bun install --frozen-lockfile && bun scripts/heads-build.ts && bun test test/play-session.test.ts test/save-codec.test.ts test/frontier.test.ts && bun run web:build
         working-directory: kyrie
       - name: The site
         run: cp -r kyrie/out/site site

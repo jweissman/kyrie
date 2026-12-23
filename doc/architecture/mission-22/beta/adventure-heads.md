@@ -91,8 +91,9 @@ They are made once, as the site and the bundles are built, and no page lowers an
 
 **Made ahead.** `bun scripts/heads-build.ts` makes them and keeps them for the tree (`HeadsFile`, under
 node_modules/.cache, by the content of the engine and data that made them). `HeadDrafts` reads them at each start and
-gives them the world's own seed. The engine's build makes them if they are not made (`SiteBuild.heads`) and holds them as text
-(web/heads.generated.json, `WorkerHeads`), so that a page opened from a file has them too. A tree changed since makes
+gives them the world's own seed. The engine's build, the worlds made ahead for the site and the experience gate make them if they are
+not made (`HeadsMade`); the engine holds them as text (web/heads.generated.json, `WorkerHeads`), so that a page opened
+from a file has them too. A tree changed since makes
 them again at its first world: some 3 s where the adventures' lowerings are kept, 20 to 28 s where nothing is. CI makes
 them in a step of their own, before any spec's clock runs.
 
