@@ -2676,6 +2676,8 @@
     "test/small/life-length.test.ts": 2600,
     "test/small/deep-homeward.test.ts": 6000,
     "test/small/backstab-openings.test.ts": 420,
-    "test/small/overcome-paid.test.ts": 4000
+    "test/small/overcome-paid.test.ts": 4000,
+    "test/small/first-aims-rooms.test.ts": 1550,
+    "test/small/kept-formulas.test.ts": 840
   }
 }
