@@ -124,11 +124,12 @@ export class Telling {
     const lead = campaign.readout.partyIds[0], you = campaign.module.entities.find(e => e.creatureId === lead)?.id;
     return !bringing.length || (you && bringing.includes(you)) ? undefined : bringing[0];
   }
-  // Whoever the company has had to do with before: followed by, travelled with, spoken to or greeted. Someone met
+  // Whoever the company has had to do with before: followed by, travelled with, spoken to, greeted, or come to know as
+  // they put in a word of their own (Thea from the fire, who had then said "A new face": OR-10824). Someone met
   // again is greeted as one met again (Hern, who had walked a day with the company, greeted it as a stranger: A Winter
   // in Carth's friction 7).
   private static met(campaign: CampaignView, event: CampaignEvent, company: string, actors: string[]): string[] {
-    const ties = new Set(['following', 'travelsWith', 'addressed', 'greeted']), whom = new Set(actors);
+    const ties = new Set(['following', 'travelsWith', 'addressed', 'greeted', 'acquainted']), whom = new Set(actors);
     const before = campaign.history.filter(e => e !== event);
     const met = new Set(before.flatMap(e => campaign.changed(e).changes.flatMap(c => c.sign === '+'
       && ties.has(c.name) && c.value === undefined && c.args.length === 2 && c.args[1] === company

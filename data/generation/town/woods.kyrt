@@ -66,70 +66,6 @@
   // woods by name before it had seen or heard of them).
   Entity {t}_wood_seen: fact "The old woods come down to the last field above {town}.".
   Observe {t}_wood_above at {t}_green as fixture when true "Above the last field the old woods come down, dark under the hill." teaches {t}_wood_seen.
-  // Asked, the one who buys what the woods give asks back, and tells what they know of the woods.
-  Topic {t}_wood_asked with {dealer} "Ask {{dealer}} about the old woods" when knows(actor, {t}_wood_seen) or been(actor, {t}_wood_edge) once {
-    Says "'{advice},' says {{dealer}}. 'Woundwort sells here, and a boar has the holly.'".
-    On discuss { Assert knows(actor, {t}_wood_stones_known). }
-  }
-  // The one who buys what the woods give asks the company in turn (OR-850; packages/kyr-lang/src/put-questions.ts):
-  // what brings it up to the woods, as soon as it is spoken with, and what it carries, once it has something green in
-  // its pack; and teaches, for coin, how to read the woods, so that the old ride's tracks are seen there (woodcraft).
-  Relation {t}_wood_met(group). Relation {t}_wood_shown(group).
-  Topic {t}_wood_why with {dealer} "{{dealer}} asks what brings you to the woods" when addressed({dealer}, actor) once {
-    Says "{{dealer}} looks at your boots before your face. 'You're not from here. What brings you up to the old woods?'".
-    On discuss { Assert {t}_wood_met(actor). }
-  }
-  Topic {t}_wood_why_herbs with {dealer} "Say you have come for herbs" answering {t}_wood_why when true {
-    Says "'Woundwort, then,' says {{dealer}}. 'It grows on the old ride, in the gap where an oak came down and the sun gets in. Bring it here for a price.'".
-    On discuss { Assert knows(actor, {t}_wood_wort). }
-  }
-  Topic {t}_wood_why_stones with {dealer} "Say you are going up to the old stones" answering {t}_wood_why when true {
-    Says "'Then {keep},' says {{dealer}}. '{slope} Go to the shrine first: {{t}_priest} knows what is under the stones.'".
-    On discuss { Assert knows(actor, {t}_wood_stones_known). }
-  }
-  Action {t}_wood_why_lie(actor: group, site: place) "Say you are only passing through" {
-    Speaker {dealer}.
-    Requires able(actor) and at(actor, site) and at({dealer}, site) and asks({dealer}, actor) and {t}_wood_met(actor).
-    Time 1 minute.
-    Resolve check(actor, deception, dc_fair).
-    On success { Assert knows(actor, {t}_wood_tracks). }
-    On failure { Assert knows(actor, {t}_wood_stones_known). }
-    Result "'Then keep out of the holly,' says {{dealer}}. 'A boar has had two dogs in it this year. Where the ground is churned, that's its run.'".
-    Otherwise "'Passing through,' says {{dealer}}, and laughs. 'You've the stones in your face. {slope} See the shrine first.'".
-  }
-  Topic {t}_wood_plant with {dealer} "{{dealer}} asks about the herbs you carry" when addressed({dealer}, actor) and holding(actor, herbs) and {t}_wood_met(actor) once {
-    Says "{{dealer}} has seen the green in your pack. 'Show me that. Do you know what you've got there?'".
-    On discuss { Assert {t}_wood_shown(actor). }
-  }
-  Action {t}_wood_plant_named(actor: group, site: place) "Name the plant" {
-    Speaker {dealer}.
-    Requires able(actor) and at(actor, site) and at({dealer}, site) and asks({dealer}, actor) and {t}_wood_shown(actor).
-    Time 1 minute.
-    Resolve check(actor, woodcraft, dc_fair).
-    On success { Give yarrow_poultice to actor. }
-    Result "Woundwort: the grey down under the leaf gives it away. {{dealer}} nods, and gives you yarrow. 'For the next one of you that bleeds.'".
-    Otherwise "You call it sorrel. 'Woundwort,' says {{dealer}}. 'See the grey under the leaf? I could teach you to read the woods. Five coin.'".
-  }
-  Topic {t}_wood_plant_unknown with {dealer} "Say you do not know" answering {t}_wood_plant when true {
-    Says "'Woundwort, for a wound that won't close,' says {{dealer}}. 'I could teach you to read the woods. Five coin.'".
-  }
-  Action {t}_wood_lesson(actor: group, pupil: member, site: place) "Pay {{dealer}} 5 coin to teach {pupil} to read the woods" {
-    Speaker {dealer}.
-    Requires able(actor) and at(actor, site) and at({dealer}, site) and {t}_wood_met(actor) and memberOf(pupil, actor) and awake(pupil) and not brings(pupil, woodcraft) and quantity(actor, gold) >= 5.
-    Time 6.
-    Resolve tutor(pupil, woodcraft).
-    On success { Decrease quantity(actor, gold) by 5. Increase quantity({dealer}, gold) by 5. }
-    Result "{{dealer}} takes {pupil} out past the field wall for an hour: a deer's slot beside a boar's, where a fox lay up, a stem broken a day ago.".
-  }
-  // The woundwort brought down is a fetch only until it is shown (OR-1503: an exchange, its crux understanding): shown
-  // it, the herb-wife trusts the company with why the burners left the woods, which opens the hut in their clearing
-  // (the lamp under the bench, gear by the way in) and tells what the old ones cut on the stones, which is what the
-  // shrine-keeper asks before she says what lies under them (and so the place's name, which the old sayings of it and
-  // her own grief at the king's door are asked by).
-  Topic {t}_wood_burners_told with {dealer} "Ask {{dealer}} why the burners left the woods" when {t}_wood_shown(actor) and not knows(actor, {t}_wood_hut) once {
-    Says "{{dealer}} puts the woundwort down. 'My father's lamp is under the bench in the burners' hut. There's a door cut on the stone, he said.'".
-    On discuss { Assert knows(actor, {t}_wood_hut). Assert knows(actor, {t}_wood_mark). }
-  }
   // The shrine-keeper tests what the company says it knows of the stones before telling what is under them (OR-851):
   // what the old ones cut there, a shut door (on the burners' bench, and on the stone itself), said or called to mind.
   // A wrong answer sends the company up to look; come back from the stones, it can say what it saw; and one who knows
@@ -192,6 +128,95 @@
     deep bound to {w}.
     buyer bound to {dealer}.
   }
+// The one who buys what the wild gives, in whichever archetype's town (their words of it in the archetype's `folk`
+// below; RegionWoods.shared): asked, they ask back, and tell what they know of it. They ask the company in turn
+// (OR-850; packages/kyr-lang/src/put-questions.ts): what brings it there, as soon as it is spoken with, and what it
+// carries, once it has something green in its pack; and teach, for coin, how to read the ground, so that the tracks
+// are seen there (woodcraft). Written once for the four towns (OR-10824): it had been written out four times.
+--- dealer
+  Topic {t}_wood_asked with {dealer} "Ask {{dealer}} about {wild}" when knows(actor, {t}_wood_seen) or been(actor, {t}_wood_edge) once {
+    Says "'{advice},' says {{dealer}}. '{warned}'".
+    On discuss { Assert knows(actor, {t}_wood_stones_known). }
+  }
+  // bound: the company has said it goes to the stones, or been seen through; the one who asked has more to ask it then
+  // (bond.kyrt's `mother`).
+  Relation {t}_wood_met(group). Relation {t}_wood_shown(group). Relation {t}_wood_bound(group).
+  Topic {t}_wood_why with {dealer} "{{dealer}} asks what brings you {whither}" when addressed({dealer}, actor) once {
+    Says "{{dealer}} looks at your {eyed} before your face. '{stranger} What brings you {whither}?'".
+    On discuss { Assert {t}_wood_met(actor). }
+  }
+  Topic {t}_wood_why_herbs with {dealer} "Say you have come for herbs" answering {t}_wood_why when true {
+    Says "'{herb}, then,' says {{dealer}}. '{grows} Bring it here for a price.'".
+    On discuss { Assert knows(actor, {t}_wood_wort). }
+  }
+  Topic {t}_wood_why_stones with {dealer} "Say you are going {up} to the old stones" answering {t}_wood_why when true {
+    Says "'Then {keep},' says {{dealer}}. '{slope} Go to the shrine first: {{t}_priest} knows what is under the stones.'".
+    On discuss { Assert knows(actor, {t}_wood_stones_known). Assert {t}_wood_bound(actor). }
+  }
+  Action {t}_wood_why_lie(actor: group, site: place) "Say you are only passing through" {
+    Speaker {dealer}.
+    Requires able(actor) and at(actor, site) and at({dealer}, site) and asks({dealer}, actor) and {t}_wood_met(actor).
+    Time 1 minute.
+    Resolve check(actor, deception, dc_fair).
+    On success { Assert knows(actor, {t}_wood_tracks). }
+    On failure { Assert knows(actor, {t}_wood_stones_known). Assert {t}_wood_bound(actor). }
+    Result "'Then {beware},' says {{dealer}}. '{beast}'".
+    Otherwise "'Passing through,' says {{dealer}}, and laughs. '{seen} {slope} See the shrine first.'".
+  }
+  Topic {t}_wood_plant with {dealer} "{{dealer}} asks about the herbs you carry" when addressed({dealer}, actor) and holding(actor, herbs) and {t}_wood_met(actor) once {
+    Says "{{dealer}} has {noticed} in your pack. 'Show me that. Do you know what you've got there?'".
+    On discuss { Assert {t}_wood_shown(actor). }
+  }
+  Action {t}_wood_plant_named(actor: group, site: place) "Name the plant" {
+    Speaker {dealer}.
+    Requires able(actor) and at(actor, site) and at({dealer}, site) and asks({dealer}, actor) and {t}_wood_shown(actor).
+    Time 1 minute.
+    Resolve check(actor, woodcraft, dc_fair).
+    On success { Give yarrow_poultice to actor. }
+    Result "{herb}: {known} gives it away. {{dealer}} nods, and gives you yarrow. 'For the next one of you that bleeds.'".
+    Otherwise "You call it {mistaken}. '{herb},' says {{dealer}}. '{look} I could teach you to read {ground}. Five coin.'".
+  }
+  Topic {t}_wood_plant_unknown with {dealer} "Say you do not know" answering {t}_wood_plant when true {
+    Says "'{herb}, for {cures},' says {{dealer}}. 'I could teach you to read {ground}. Five coin.'".
+  }
+  Action {t}_wood_lesson(actor: group, pupil: member, site: place) "Pay {{dealer}} 5 coin to teach {pupil} to read {ground}" {
+    Speaker {dealer}.
+    Requires able(actor) and at(actor, site) and at({dealer}, site) and {t}_wood_met(actor) and memberOf(pupil, actor) and awake(pupil) and not brings(pupil, woodcraft) and quantity(actor, gold) >= 5.
+    Time 6.
+    Resolve tutor(pupil, woodcraft).
+    On success { Decrease quantity(actor, gold) by 5. Increase quantity({dealer}, gold) by 5. }
+    Result "{{dealer}} takes {pupil} {lesson}.".
+  }
+  // The herb brought down is a fetch only until it is shown (OR-1503: an exchange, its crux understanding): shown it,
+  // they trust the company with why those who worked there left, which opens the hut (the lamp under the bench, gear by
+  // the way in) and tells what the old ones cut on the stones, which is what the shrine-keeper asks before saying what
+  // lies under them (and so the place's name, which the old sayings of it and the keeper's own grief at the king's
+  // door are asked by).
+  Topic {t}_wood_burners_told with {dealer} "Ask {{dealer}} why {left}" when {t}_wood_shown(actor) and not knows(actor, {t}_wood_hut) once {
+    Says "{{dealer}} puts the leaves down. '{lamp}'".
+    On discuss { Assert knows(actor, {t}_wood_hut). Assert knows(actor, {t}_wood_mark). }
+  }
+// What the woods' dealer says of them, as the `dealer` says it.
+--- folk
+>> warned: Woundwort sells here, and a boar has the holly.
+>> whither: up to the old woods
+>> eyed: boots
+>> stranger: You're not from here.
+>> up: up
+>> herb: Woundwort
+>> grows: It grows on the old ride, in the gap where an oak came down and the sun gets in.
+>> beware: keep out of the holly
+>> beast: A boar has had two dogs in it this year. Where the ground is churned, that's its run.
+>> seen: You've the stones in your face.
+>> noticed: seen the green
+>> known: the grey down under the leaf
+>> mistaken: sorrel
+>> look: See the grey under the leaf?
+>> cures: a wound that won't close
+>> ground: the woods
+>> lesson: out past the field wall for an hour: a deer's slot beside a boar's, where a fox lay up, a stem broken a day ago
+>> left: the burners left the woods
+>> lamp: My father's lamp is under the bench in the burners' hut. There's a door cut on the stone, he said.
 // The way up to the stones, drawn for each world (FirstDeep.approach, OR-7353: every seed had gone up the same old
 // ride to the same slope). Each option places the stones and the ways up to them; says how the stones are first seen,
 // and, known, the way as it is walked (OR-1972: a life told of the stones in the town had no way there it knew of; and
@@ -414,63 +439,6 @@
   // Seen from the strand: the ground for asking after the headland.
   Entity {t}_wood_seen: fact "The headland stands out into the sea beyond the strand at {town}.".
   Observe {t}_wood_above at {t}_green as fixture when true "Beyond the last boat the headland stands out into the sea, grey stones along its back." teaches {t}_wood_seen.
-  Topic {t}_wood_asked with {dealer} "Ask {{dealer}} about the headland" when knows(actor, {t}_wood_seen) or been(actor, {t}_wood_edge) once {
-    Says "'{advice},' says {{dealer}}. 'Bring back scurvy-grass: there's a price for it here. Stay off the ledges by the pool: a conger took a man's arm there last spring.'".
-    On discuss { Assert knows(actor, {t}_wood_stones_known). }
-  }
-  Relation {t}_wood_met(group). Relation {t}_wood_shown(group).
-  Topic {t}_wood_why with {dealer} "{{dealer}} asks what brings you to the headland" when addressed({dealer}, actor) once {
-    Says "{{dealer}} looks at your hands before your face. 'You're no fisher. What brings you out to the headland?'".
-    On discuss { Assert {t}_wood_met(actor). }
-  }
-  Topic {t}_wood_why_herbs with {dealer} "Say you have come for herbs" answering {t}_wood_why when true {
-    Says "'Scurvy-grass, then,' says {{dealer}}. 'It grows along the cliff path, on the ledges where the gulls nest. Bring it here for a price.'".
-    On discuss { Assert knows(actor, {t}_wood_wort). }
-  }
-  Topic {t}_wood_why_stones with {dealer} "Say you are going out to the old stones" answering {t}_wood_why when true {
-    Says "'Then {keep},' says {{dealer}}. '{slope} Ask at the shrine before you go: {{t}_priest} knows what is under the stones.'".
-    On discuss { Assert knows(actor, {t}_wood_stones_known). }
-  }
-  Action {t}_wood_why_lie(actor: group, site: place) "Say you are only passing through" {
-    Speaker {dealer}.
-    Requires able(actor) and at(actor, site) and at({dealer}, site) and asks({dealer}, actor) and {t}_wood_met(actor).
-    Time 1 minute.
-    Resolve check(actor, deception, dc_fair).
-    On success { Assert knows(actor, {t}_wood_tracks). }
-    On failure { Assert knows(actor, {t}_wood_stones_known). }
-    Result "'Then stay off the ledges,' says {{dealer}}. 'There's a conger in the pool round the point. Where the gulls' bones are, that's its ground.'".
-    Otherwise "'Passing through,' says {{dealer}}, and laughs. 'You've the stones in your face. {slope} Ask at the shrine before you go.'".
-  }
-  Topic {t}_wood_plant with {dealer} "{{dealer}} asks about the herbs you carry" when addressed({dealer}, actor) and holding(actor, herbs) and {t}_wood_met(actor) once {
-    Says "{{dealer}} has noticed the leaves in your pack. 'Show me that. Do you know what you've got there?'".
-    On discuss { Assert {t}_wood_shown(actor). }
-  }
-  Action {t}_wood_plant_named(actor: group, site: place) "Name the plant" {
-    Speaker {dealer}.
-    Requires able(actor) and at(actor, site) and at({dealer}, site) and asks({dealer}, actor) and {t}_wood_shown(actor).
-    Time 1 minute.
-    Resolve check(actor, woodcraft, dc_fair).
-    On success { Give yarrow_poultice to actor. }
-    Result "Scurvy-grass: the fleshy leaf gives it away. {{dealer}} nods, and gives you a poultice. 'For the next one of you that bleeds.'".
-    Otherwise "You call it sea-kale. 'Scurvy-grass,' says {{dealer}}. 'I can teach you the shore's signs. Five coin.'".
-  }
-  Topic {t}_wood_plant_unknown with {dealer} "Say you do not know" answering {t}_wood_plant when true {
-    Says "'Scurvy-grass, for the gums and the long winter,' says {{dealer}}. 'I could teach you the shore's signs. Five coin.'".
-  }
-  Action {t}_wood_lesson(actor: group, pupil: member, site: place) "Pay {{dealer}} 5 coin to teach {pupil} to read the shore" {
-    Speaker {dealer}.
-    Requires able(actor) and at(actor, site) and at({dealer}, site) and {t}_wood_met(actor) and memberOf(pupil, actor) and awake(pupil) and not brings(pupil, woodcraft) and quantity(actor, gold) >= 5.
-    Time 6.
-    Resolve tutor(pupil, woodcraft).
-    On success { Decrease quantity(actor, gold) by 5. Increase quantity({dealer}, gold) by 5. }
-    Result "{{dealer}} takes {pupil} along the tideline for an hour: where an otter ate, and weed torn an hour ago.".
-  }
-  // The scurvy-grass shown, the net-maker trusts the company with why the salt-boilers left the cove, which opens the
-  // hut there and tells what the old ones cut on the stones, which the shrine-keeper asks.
-  Topic {t}_wood_burners_told with {dealer} "Ask {{dealer}} why the salt-boilers left the cove" when {t}_wood_shown(actor) and not knows(actor, {t}_wood_hut) once {
-    Says "{{dealer}} puts the scurvy-grass down. 'My father left his lamp under the bench in the salt-boilers' hut. There's an eye cut on the stone, he said, shut.'".
-    On discuss { Assert knows(actor, {t}_wood_hut). Assert knows(actor, {t}_wood_mark). }
-  }
   Entity {t}_rite_asks: fact "{{t}_priest} tells what is under the headland's stones only to one who can name the mark cut on them.".
   Entity {t}_rite_look: fact "{{t}_priest} will say what is under the fallen stones to one who has been out and seen what is cut on them.".
   Riddle {t}_rite with {t}_priest "Ask {{t}_priest} what is under the stones on the headland" when knows(actor, {t}_wood_stones_known) until knows(actor, {w}_named) {
@@ -522,6 +490,26 @@
     deep bound to {w}.
     buyer bound to {dealer}.
   }
+--- coastfolk
+>> warned: Bring back scurvy-grass: there's a price for it here. Stay off the ledges by the pool: a conger took a man's arm there last spring.
+>> whither: out to the headland
+>> eyed: hands
+>> stranger: You're no fisher.
+>> up: out
+>> herb: Scurvy-grass
+>> grows: It grows along the cliff path, on the ledges where the gulls nest.
+>> beware: stay off the ledges
+>> beast: There's a conger in the pool round the point. Where the gulls' bones are, that's its ground.
+>> seen: You've the stones in your face.
+>> noticed: noticed the leaves
+>> known: the fleshy leaf
+>> mistaken: sea-kale
+>> look: Feel how fat the leaf is.
+>> cures: the gums and the long winter
+>> ground: the shore
+>> lesson: along the tideline for an hour: where an otter ate, and weed torn an hour ago
+>> left: the salt-boilers left the cove
+>> lamp: My father left his lamp under the bench in the salt-boilers' hut. There's an eye cut on the stone, he said, shut.
 // The way out to the stones, drawn for each world (FirstDeep.approach): up the cliff path, round by the salt-boilers'
 // cove, or up the gully from the strand. The cove's way is the strand under the cliff, tide-bound (the sea covers it
 // but for the day's low water), with the goat-track up from the cove always open beside it; the gold leads by the goat-track.
@@ -714,63 +702,6 @@
   // Seen from the staithe: the ground for asking after the fen.
   Entity {t}_wood_seen: fact "Beyond the last staithe at {town} the fen goes out flat to an island of stones.".
   Observe {t}_wood_above at {t}_green as fixture when true "Beyond the last staithe the reeds go out flat to the sky. Far out, an island stands up with grey stones along its back." teaches {t}_wood_seen.
-  Topic {t}_wood_asked with {dealer} "Ask {{dealer}} about the fen" when knows(actor, {t}_wood_seen) or been(actor, {t}_wood_edge) once {
-    Says "'{advice},' says {{dealer}}. 'Bring back bog-myrtle: there's a price for it here. Mind the reed-runs to the mere: a pike took a dog there last summer.'".
-    On discuss { Assert knows(actor, {t}_wood_stones_known). }
-  }
-  Relation {t}_wood_met(group). Relation {t}_wood_shown(group).
-  Topic {t}_wood_why with {dealer} "{{dealer}} asks what brings you out to the fen" when addressed({dealer}, actor) once {
-    Says "{{dealer}} looks at your boots before your face. 'You're no reed-cutter. What brings you out to the fen?'".
-    On discuss { Assert {t}_wood_met(actor). }
-  }
-  Topic {t}_wood_why_herbs with {dealer} "Say you have come for herbs" answering {t}_wood_why when true {
-    Says "'Bog-myrtle, then,' says {{dealer}}. 'It grows along the causeway, where the stones have sunk. Bring it here for a price.'".
-    On discuss { Assert knows(actor, {t}_wood_wort). }
-  }
-  Topic {t}_wood_why_stones with {dealer} "Say you are going out to the old stones" answering {t}_wood_why when true {
-    Says "'Then {keep},' says {{dealer}}. '{slope} Ask at the shrine before you go: {{t}_priest} knows what is under the stones.'".
-    On discuss { Assert knows(actor, {t}_wood_stones_known). }
-  }
-  Action {t}_wood_why_lie(actor: group, site: place) "Say you are only passing through" {
-    Speaker {dealer}.
-    Requires able(actor) and at(actor, site) and at({dealer}, site) and asks({dealer}, actor) and {t}_wood_met(actor).
-    Time 1 minute.
-    Resolve check(actor, deception, dc_fair).
-    On success { Assert knows(actor, {t}_wood_tracks). }
-    On failure { Assert knows(actor, {t}_wood_stones_known). }
-    Result "'Then mind the reed-runs,' says {{dealer}}. 'There's a pike in the black mere off the causeway. Where the feathers float, that's its water.'".
-    Otherwise "'Passing through,' says {{dealer}}, and laughs. 'Nobody passes through a fen. You've the stones in your face. {slope} Ask at the shrine before you go.'".
-  }
-  Topic {t}_wood_plant with {dealer} "{{dealer}} asks about the herbs you carry" when addressed({dealer}, actor) and holding(actor, herbs) and {t}_wood_met(actor) once {
-    Says "{{dealer}} has smelled the leaves in your pack. 'Show me that. Do you know what you've got there?'".
-    On discuss { Assert {t}_wood_shown(actor). }
-  }
-  Action {t}_wood_plant_named(actor: group, site: place) "Name the plant" {
-    Speaker {dealer}.
-    Requires able(actor) and at(actor, site) and at({dealer}, site) and asks({dealer}, actor) and {t}_wood_shown(actor).
-    Time 1 minute.
-    Resolve check(actor, woodcraft, dc_fair).
-    On success { Give yarrow_poultice to actor. }
-    Result "Bog-myrtle: the smell of it gives it away. {{dealer}} nods, and gives you a poultice. 'For the next one of you that bleeds.'".
-    Otherwise "You call it sweet willow. 'Bog-myrtle,' says {{dealer}}. 'I can teach you the fen's signs. Five coin.'".
-  }
-  Topic {t}_wood_plant_unknown with {dealer} "Say you do not know" answering {t}_wood_plant when true {
-    Says "'Bog-myrtle, against the fen fever,' says {{dealer}}. 'I could teach you the fen's signs. Five coin.'".
-  }
-  Action {t}_wood_lesson(actor: group, pupil: member, site: place) "Pay {{dealer}} 5 coin to teach {pupil} to read the fen" {
-    Speaker {dealer}.
-    Requires able(actor) and at(actor, site) and at({dealer}, site) and {t}_wood_met(actor) and memberOf(pupil, actor) and awake(pupil) and not brings(pupil, woodcraft) and quantity(actor, gold) >= 5.
-    Time 6.
-    Resolve tutor(pupil, woodcraft).
-    On success { Decrease quantity(actor, gold) by 5. Increase quantity({dealer}, gold) by 5. }
-    Result "{{dealer}} takes {pupil} along the reed-edge for an hour: where an otter ate, and reed bent an hour ago.".
-  }
-  // The bog-myrtle shown, the reed-cutter trusts the company with why the cutters left the staithe, which opens the
-  // hut there and tells what the old ones cut on the stones, which the shrine-keeper asks.
-  Topic {t}_wood_burners_told with {dealer} "Ask {{dealer}} why the reed-cutters left the staithe" when {t}_wood_shown(actor) and not knows(actor, {t}_wood_hut) once {
-    Says "{{dealer}} puts the bog-myrtle down. 'My mother left her lamp under the bench in the cutters' hut. There's an eye cut on the stone out there, she said, shut.'".
-    On discuss { Assert knows(actor, {t}_wood_hut). Assert knows(actor, {t}_wood_mark). }
-  }
   Entity {t}_rite_asks: fact "{{t}_priest} tells what is under the stones in the fen only to one who can name the mark cut on them.".
   Entity {t}_rite_look: fact "{{t}_priest} will say what is under the fallen stones to one who has been out and seen what is cut on them.".
   Riddle {t}_rite with {t}_priest "Ask {{t}_priest} what is under the stones in the fen" when knows(actor, {t}_wood_stones_known) until knows(actor, {w}_named) {
@@ -822,6 +753,26 @@
     deep bound to {w}.
     buyer bound to {dealer}.
   }
+--- marshfolk
+>> warned: Bring back bog-myrtle: there's a price for it here. Mind the reed-runs to the mere: a pike took a dog there last summer.
+>> whither: out to the fen
+>> eyed: boots
+>> stranger: You're no reed-cutter.
+>> up: out
+>> herb: Bog-myrtle
+>> grows: It grows along the causeway, where the stones have sunk.
+>> beware: mind the reed-runs
+>> beast: There's a pike in the black mere off the causeway. Where the feathers float, that's its water.
+>> seen: Nobody passes through a fen. You've the stones in your face.
+>> noticed: smelled the leaves
+>> known: the smell of it
+>> mistaken: sweet willow
+>> look: Smell your fingers.
+>> cures: the fen fever
+>> ground: the fen
+>> lesson: along the reed-edge for an hour: where an otter ate, and reed bent an hour ago
+>> left: the reed-cutters left the staithe
+>> lamp: My father left his lamp under the bench in the cutters' hut. There's an eye cut on the stone out there, he said, shut.
 // The way out to the stones, drawn for each world (FirstDeep.approach): along the causeway, by boat from the
 // reed-cutters' staithe, or along the dyke from the end of the causeway. The staithe's way is the open water, a punt
 // poled across it, which the fen floods past poling but for the day's light; the reed-runs from the staithe always
@@ -1016,63 +967,6 @@
   // Seen from the town: the ground for asking after the fell.
   Entity {t}_wood_seen: fact "Above the last roofs of {town} the fell goes up to a shoulder of stones.".
   Observe {t}_wood_above at {t}_green as fixture when true "Above the last roofs the fell goes up in grey scree. High on its shoulder, grey stones stand against the sky." teaches {t}_wood_seen.
-  Topic {t}_wood_asked with {dealer} "Ask {{dealer}} about the fell" when knows(actor, {t}_wood_seen) or been(actor, {t}_wood_edge) once {
-    Says "'{advice},' says {{dealer}}. 'Bring back wild thyme: there's a price for it here. Mind the trod under the crag: a bear took a ewe there last summer.'".
-    On discuss { Assert knows(actor, {t}_wood_stones_known). }
-  }
-  Relation {t}_wood_met(group). Relation {t}_wood_shown(group).
-  Topic {t}_wood_why with {dealer} "{{dealer}} asks what brings you up the fell" when addressed({dealer}, actor) once {
-    Says "{{dealer}} looks at your boots before your face. 'You're no shepherd. What brings you up the fell?'".
-    On discuss { Assert {t}_wood_met(actor). }
-  }
-  Topic {t}_wood_why_herbs with {dealer} "Say you have come for herbs" answering {t}_wood_why when true {
-    Says "'Wild thyme, then,' says {{dealer}}. 'It grows along the drove-way, where the walls have come down. Bring it here for a price.'".
-    On discuss { Assert knows(actor, {t}_wood_wort). }
-  }
-  Topic {t}_wood_why_stones with {dealer} "Say you are going up to the old stones" answering {t}_wood_why when true {
-    Says "'Then {keep},' says {{dealer}}. '{slope} Ask at the shrine before you go: {{t}_priest} knows what is under the stones.'".
-    On discuss { Assert knows(actor, {t}_wood_stones_known). }
-  }
-  Action {t}_wood_why_lie(actor: group, site: place) "Say you are only passing through" {
-    Speaker {dealer}.
-    Requires able(actor) and at(actor, site) and at({dealer}, site) and asks({dealer}, actor) and {t}_wood_met(actor).
-    Time 1 minute.
-    Resolve check(actor, deception, dc_fair).
-    On success { Assert knows(actor, {t}_wood_tracks). }
-    On failure { Assert knows(actor, {t}_wood_stones_known). }
-    Result "'Then mind the trod under the crag,' says {{dealer}}. 'There's a bear in the cave there. Where the fleece hangs on the wall, that's its ground.'".
-    Otherwise "'Passing through,' says {{dealer}}, and laughs. 'The pass is shut till spring. You've the stones in your face. {slope} Ask at the shrine before you go.'".
-  }
-  Topic {t}_wood_plant with {dealer} "{{dealer}} asks about the herbs you carry" when addressed({dealer}, actor) and holding(actor, herbs) and {t}_wood_met(actor) once {
-    Says "{{dealer}} has smelled the leaves in your pack. 'Show me that. Do you know what you've got there?'".
-    On discuss { Assert {t}_wood_shown(actor). }
-  }
-  Action {t}_wood_plant_named(actor: group, site: place) "Name the plant" {
-    Speaker {dealer}.
-    Requires able(actor) and at(actor, site) and at({dealer}, site) and asks({dealer}, actor) and {t}_wood_shown(actor).
-    Time 1 minute.
-    Resolve check(actor, woodcraft, dc_fair).
-    On success { Give yarrow_poultice to actor. }
-    Result "Wild thyme: the smell of it gives it away. {{dealer}} nods, and gives you a poultice. 'For the next one of you that bleeds.'".
-    Otherwise "You call it marjoram. 'Wild thyme,' says {{dealer}}. 'I can teach you the fell's signs. Five coin.'".
-  }
-  Topic {t}_wood_plant_unknown with {dealer} "Say you do not know" answering {t}_wood_plant when true {
-    Says "'Wild thyme, against the cough of the high pasture,' says {{dealer}}. 'I could teach you the fell's signs. Five coin.'".
-  }
-  Action {t}_wood_lesson(actor: group, pupil: member, site: place) "Pay {{dealer}} 5 coin to teach {pupil} to read the fell" {
-    Speaker {dealer}.
-    Requires able(actor) and at(actor, site) and at({dealer}, site) and {t}_wood_met(actor) and memberOf(pupil, actor) and awake(pupil) and not brings(pupil, woodcraft) and quantity(actor, gold) >= 5.
-    Time 6.
-    Resolve tutor(pupil, woodcraft).
-    On success { Decrease quantity(actor, gold) by 5. Increase quantity({dealer}, gold) by 5. }
-    Result "{{dealer}} takes {pupil} along the walls for an hour: where a fox lay up, and a stone turned an hour ago.".
-  }
-  // The thyme shown, the shepherd trusts the company with why the quarrymen left, which opens the hut there and tells
-  // what the old ones cut on the stones, which the shrine-keeper asks.
-  Topic {t}_wood_burners_told with {dealer} "Ask {{dealer}} why the quarrymen left the quarry" when {t}_wood_shown(actor) and not knows(actor, {t}_wood_hut) once {
-    Says "{{dealer}} puts the thyme down. 'My father left his lamp under the bench in the quarry hut. There's a spiral cut on the stone up there, he said, winding in.'".
-    On discuss { Assert knows(actor, {t}_wood_hut). Assert knows(actor, {t}_wood_mark). }
-  }
   Entity {t}_rite_asks: fact "{{t}_priest} tells what is under the stones on the fell only to one who can name the mark cut on them.".
   Entity {t}_rite_look: fact "{{t}_priest} will say what is under the fallen stones to one who has been up and seen what is cut on them.".
   Riddle {t}_rite with {t}_priest "Ask {{t}_priest} what is under the stones on the fell" when knows(actor, {t}_wood_stones_known) until knows(actor, {w}_named) {
@@ -1124,6 +1018,26 @@
     deep bound to {w}.
     buyer bound to {dealer}.
   }
+--- mountainfolk
+>> warned: Bring back wild thyme: there's a price for it here. Mind the trod under the crag: a bear took a ewe there last summer.
+>> whither: up the fell
+>> eyed: boots
+>> stranger: You're no shepherd.
+>> up: up
+>> herb: Wild thyme
+>> grows: It grows along the drove-way, where the walls have come down.
+>> beware: mind the trod under the crag
+>> beast: There's a bear in the cave there. Where the fleece hangs on the wall, that's its ground.
+>> seen: The pass is shut till spring. You've the stones in your face.
+>> noticed: smelled the leaves
+>> known: the smell of it
+>> mistaken: marjoram
+>> look: Smell your fingers.
+>> cures: the cough of the high pasture
+>> ground: the fell
+>> lesson: along the walls for an hour: where a fox lay up, and a stone turned an hour ago
+>> left: the quarrymen left the quarry
+>> lamp: My father left his lamp under the bench in the quarry hut. There's a spiral cut on the stone up there, he said, winding in.
 // The way up to the stones, drawn for each world (FirstDeep.approach): up the drove-way, by the quarry track and the
 // cutting beyond it, or up the gill from the head of the lane. The gill is a climb by a stream, which the dark makes
 // a fall; the quarry track always opens beside it; the gold leads by the road.

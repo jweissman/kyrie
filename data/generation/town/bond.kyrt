@@ -35,7 +35,7 @@
   }
   Observe {c}_paragon_after at {place} when {c}_paragon(party) "{after}".
 // ---- The first town's standing (OR-2520): a path to companionship with its people, written by
-// src/world/town-standing.ts for the reference game's town (the groups shrine, bell, steps, asks and trader).
+// src/world/town-standing.ts for the reference game's town (the groups shrine, bell, steps, asks, mother, overheard and trader).
 // A Kyr template (see src/world/kyr-template.ts), written for the reference game's first town by
 // src/world/town-standing.ts, on the bonds' rules (data/rules/bonds.kyr: standing, what each role esteems). The owner,
 // 29 November: "I wish I could invest in her temple, or build up a social relationship, or that there was at least a
@@ -51,6 +51,7 @@
 // and {They} as a sentence begins. {!x} a line of the keeper's voice (standing.json), said as Kyr.
 --- shrine
   Entity {t}_shrine_lacks: fact "The shrine of {town} is short of thatch, oil for its lamp and the bell for its empty frame.".
+  Entity {t}_mother: fact "{{dealer}}'s mother kept the shrine of {town}. She went to the fallen stones alone, and never came back.".
   Entity {t}_bell_lost: fact "The shrine's bell went down under the fallen stones with the keeper before {{t}_priest}, and did not come up.".
   Relation {t}_shrine_roofed(). Relation {t}_shrine_lamp_lit(). Relation {t}_shrine_bell_hung().
   Relation {t}_lack_told(group). Relation {t}_gave(group). Measure {t}_roof_due(group).
@@ -95,13 +96,13 @@
   Initially Assert valuable({t}_bell_kind).
   Topic {t}_bell_back with {t}_priest "Give {{t}_priest} the bell from under the stones" when holding(actor, {t}_bell_kind) once {
     Says {!bell}.
-    On discuss { Spend {t}_shrine_bell from actor. Assert {t}_shrine_bell_hung(). Assert knows(actor, {t}_bell_lost). Increase standingWith({t}_priest, actor) by 3. If esteemed({t}_priest, deed_cause), Increase standingWith({t}_priest, actor) by 1. }
+    On discuss { Spend {t}_shrine_bell from actor. Assert {t}_shrine_bell_hung(). Assert knows(actor, {t}_bell_lost). Assert knows(actor, {t}_mother). Increase standingWith({t}_priest, actor) by 3. If esteemed({t}_priest, deed_cause), Increase standingWith({t}_priest, actor) by 1. }
   }
   // Sold instead of given back, what the keeper cares about is treated so: their standing falls by two (never below
   // nothing), and they say so when next the company comes to the shrine. It may yet be bought back and given.
   Relation {t}_bell_sold().
   Rule {t}_bell_sold_on when keeps(?buyer, {t}_shrine_bell) and not {t}_bell_sold() { Assert {t}_bell_sold(). If standingWith({t}_priest, party) >= 2, Decrease standingWith({t}_priest, party) by 2. If not standingWith({t}_priest, party) >= 2, Set standingWith({t}_priest, party) to 0. }
-  Rule {t}_sold_heard heard at {t}_shrine when {t}_bell_sold() and at(party, {t}_shrine) and at({t}_priest, {t}_shrine) and not {t}_shrine_bell_hung() once says {!sold} { }
+  Rule {t}_sold_heard heard at {t}_shrine when {t}_bell_sold() and at(party, {t}_shrine) and at({t}_priest, {t}_shrine) and not {t}_shrine_bell_hung() once says {!sold} said by {t}_priest { }
   // Its boon: the bell rung over one of the company before they go below, the god's favour asked for nothing, once a
   // day as the observance is (devotion's bless, its blessing).
   Action {t}_rung_over(actor: group, recipient: member, site: place) "Ask {{t}_priest} to ring the bell over {recipient}" {
@@ -115,8 +116,8 @@
   }
 // The steps of the keeper's standing, said as they come, and the end of the path: asked along at six.
 --- steps
-  Rule {t}_warm heard at {t}_shrine when warmTo({t}_priest, party) once says {!warm} { }
-  Rule {t}_trust heard at {t}_shrine when trustsYou({t}_priest, party) once says {!trust} { }
+  Rule {t}_warm heard at {t}_shrine when warmTo({t}_priest, party) once says {!warm} said by {t}_priest { }
+  Rule {t}_trust heard at {t}_shrine when trustsYou({t}_priest, party) once says {!trust} said by {t}_priest { }
   Topic {t}_along with {t}_priest "Ask {{t}_priest} whether {they} would come with you" when trustsYou({t}_priest, actor) and not willing({t}_priest, actor) and not travelsWith({t}_priest, actor) once {
     Says {!come}.
     On discuss { Assert willing({t}_priest, actor). Set hire({t}_priest) to 0. }
@@ -125,18 +126,67 @@
   Rule {t}_minded when travelsWith({t}_priest, party) and not tendsFor({dealer}, {t}_shrine) { Assert tendsFor({dealer}, {t}_shrine). }
   Rule {t}_unminded when tendsFor({dealer}, {t}_shrine) and not travelsWith({t}_priest, party) { Retract tendsFor({dealer}, {t}_shrine). }
   Observe {t}_minding at {t}_shrine as fixture when tendsFor({dealer}, {t}_shrine) "{{dealer}} comes by to keep the fire while {{t}_priest} is away.".
-// What the keeper asks of the company unasked, once they know its face: their nature's question, and two answers.
+// What the keeper asks of the company, once they know its face: their nature's question, put as anyone puts one
+// (packages/kyr-lang/src/put-questions.ts: said in the talk, its two answers under it, asked again if left).
 --- asks
-  Relation {t}_asked(group). Relation {t}_answered(group).
-  Rule {t}_ask heard at {t}_shrine when knowsYou({t}_priest, party) and at(party, {t}_shrine) and at({t}_priest, {t}_shrine) and not {t}_asked(party) says {!ask} { Assert {t}_asked(party). }
-  Topic {t}_answer_true with {t}_priest {!truly} when {t}_asked(actor) and not {t}_answered(actor) once {
+  Topic {t}_ask with {t}_priest {!asked} when addressed({t}_priest, actor) and knowsYou({t}_priest, actor) once {
+    Says {!ask}.
+  }
+  Topic {t}_answer_true with {t}_priest {!truly} answering {t}_ask when true {
     Says {!heard}.
-    On discuss { Assert {t}_answered(actor). If esteemed({t}_priest, deed_honesty), Increase standingWith({t}_priest, actor) by 1. }
+    On discuss { If esteemed({t}_priest, deed_honesty), Increase standingWith({t}_priest, actor) by 1. }
   }
-  Topic {t}_answer_not with {t}_priest "Say you would rather not say" when {t}_asked(actor) and not {t}_answered(actor) once {
+  Topic {t}_answer_not with {t}_priest "Say you would rather not say" answering {t}_ask when true {
     Says {!unheard}.
-    On discuss { Assert {t}_answered(actor). }
   }
+// Trader 2's own trouble (OR-10824): the keeper before this one was their mother, who went to the fallen stones alone
+// with the bell. Told once the company says it is bound there, and asked who goes with it; whoever sits at the fire
+// and hears that it knows no one may put in a word (`overheard`). Come back from under the stones, it is asked after
+// her; carrying her bell, where it lay; and the bell hung, or on sale, they say what that is to them. What the company
+// answered is kept: that it knows of her, what it was told to look for, and their standing with it.
+--- mother
+  Relation {t}_no_one(group). Relation {t}_down_since(group).
+  Rule {t}_gone_down when knows(party, {t}_mother) and at(party, {t}_ud) once { Assert {t}_down_since(party). }
+  Topic {t}_who with {dealer} "{{dealer}} asks who goes with you" when addressed({dealer}, actor) and {t}_wood_bound(actor) once {
+    Says "'My mother kept the shrine here,' says {{dealer}}. 'She went to the old stones alone, and we never had her back. Who goes with you?'".
+    On discuss { Assert knows(actor, {t}_mother). }
+  }
+  Topic {t}_who_none with {dealer} "Say you know no one here" answering {t}_who when not accompanied(actor) {
+    Says "'Then go no further down than you can see out,' says {{dealer}}.".
+    On discuss { Assert {t}_no_one(actor). }
+  }
+  Topic {t}_who_alone with {dealer} "Say you go better alone" answering {t}_who when not accompanied(actor) {
+    Says "'So she said,' says {{dealer}}. 'Come and tell me when you're back.'".
+  }
+  Topic {t}_who_us with {dealer} "Say you go together" answering {t}_who when accompanied(actor) {
+    Says "'Then come back together,' says {{dealer}}. 'I'll want to know.'".
+  }
+  Topic {t}_saw with {dealer} "{{dealer}} asks after the last keeper" when addressed({dealer}, actor) and {t}_down_since(actor) and not {t}_shrine_bell_hung() and not holding(actor, {t}_bell_kind) once {
+    Says "'You went down,' says {{dealer}}. 'Did you see anything of my mother?'".
+  }
+  Topic {t}_saw_no_one with {dealer} "Say you found no one" answering {t}_saw when true {
+    Says "'Look at the foot of the stair, if you go again,' says {{dealer}}. 'She had a bad hip, and the shrine's bell to carry.'".
+    On discuss { Assert knows(actor, {t}_bell_lost). }
+  }
+  Topic {t}_saw_not with {dealer} "Say you did not look" answering {t}_saw when true {
+    Says "'No,' says {{dealer}}. 'Nor did we.'".
+  }
+  Topic {t}_rag with {dealer} "{{dealer}} asks where the bell was" when addressed({dealer}, actor) and knows(actor, {t}_mother) and holding(actor, {t}_bell_kind) once {
+    Says "{{dealer}} has seen the bell. 'Where was it?'".
+  }
+  Topic {t}_rag_where with {dealer} "Say it lay at the foot of the stair" answering {t}_rag when true {
+    Says "'She tied the clapper so it wouldn't wake us,' says {{dealer}}. 'Let {{t}_priest} hang it.'".
+    On discuss { Increase standingWith({dealer}, actor) by 1. }
+  }
+  Topic {t}_rag_given with {dealer} "Hold the bell out to {{dealer}}" answering {t}_rag when true {
+    Says "'No,' says {{dealer}}. 'Give it to {{t}_priest}. I want to hear it.'".
+    On discuss { Increase standingWith({dealer}, actor) by 1. }
+  }
+  Rule {t}_bell_heard heard at {t}_taproom when {t}_shrine_bell_hung() and knows(party, {t}_mother) and at(party, {t}_taproom) and at({dealer}, {t}_taproom) once says "'I heard the bell,' says {{dealer}}. 'I was at the door before I knew why.'" said by {dealer} { Increase standingWith({dealer}, party) by 2. }
+  Rule {t}_bell_priced heard at {t}_taproom when {t}_bell_sold() and not {t}_shrine_bell_hung() and knows(party, {t}_mother) and at(party, {t}_taproom) and at({dealer}, {t}_taproom) once says "'{{t}_merchant} has my mother's bell on a shelf,' says {{dealer}}. 'With a price on it.'" said by {dealer} { }
+// The one at the fire who would come along, where the town has one: they put in a word of their own.
+--- overheard
+  Rule {t}_overheard when {t}_no_one(party) and at(party, {t}_taproom) and at({t}_traveller, {t}_taproom) and alert({t}_traveller) and not willing({t}_traveller, party) and not travelsWith({t}_traveller, party) once says "'I'm sitting right here,' says {{t}_traveller} from the fire. 'Ask me.'" said by {t}_traveller { Assert acquainted({t}_traveller, party). }
 // Trader 1's lighter bond: learned of, and told what is below, she takes a coin off every ware.
 --- trader
   Relation {t}_store_asked(group). Relation {t}_store_told(group).
@@ -144,8 +194,23 @@
     Says {!store}.
     On discuss { Assert {t}_store_asked(actor). Increase standingWith({t}_merchant, actor) by 1. If esteemed({t}_merchant, deed_question), Increase standingWith({t}_merchant, actor) by 1. }
   }
-  Topic {t}_below with {t}_merchant "Tell {{t}_merchant} of the stair under the fallen stones" when been(actor, {t}_ud) and not {t}_store_told(actor) once {
+  // Back from under the stones, the company is asked what it wanted there, and by the next day the store has more of it.
+  Relation {t}_ordered(itemkind). Measure {t}_order_due(group).
+  Rule {t}_order_in when {t}_ordered(?what) and watch(clock) >= {t}_order_due(party) { Retract {t}_ordered(?what). Increase shelf({t}_merchant, ?what) by 4. }
+  Topic {t}_below with {t}_merchant "{{t}_merchant} asks what you wanted most under the stones" when addressed({t}_merchant, actor) and been(actor, {t}_ud) once {
     Says {!below}.
-    On discuss { Assert {t}_store_told(actor). Increase standingWith({t}_merchant, actor) by 1. If esteemed({t}_merchant, deed_honesty), Increase standingWith({t}_merchant, actor) by 1. }
+    On discuss { Assert {t}_store_told(actor). }
   }
-  Rule {t}_store_thanks heard at {t}_shop when standingWith({t}_merchant, party) >= 2 once says {!discount} { Assert grateful({t}_merchant, party). }
+  Topic {t}_below_light with {t}_merchant "Say you wanted more light" answering {t}_below when true {
+    Says {!light}.
+    On discuss { Assert {t}_ordered(lamp_oil). Set {t}_order_due(actor) to watch(clock) + 144. }
+  }
+  Topic {t}_below_rope with {t}_merchant "Say you wanted more rope" answering {t}_below when true {
+    Says {!rope}.
+    On discuss { Assert {t}_ordered(rope). Set {t}_order_due(actor) to watch(clock) + 144. }
+  }
+  Topic {t}_below_out with {t}_merchant "Say you wanted to be out of there" answering {t}_below when true {
+    Says {!out}.
+  }
+  Rule {t}_store_hears when {t}_store_told(party) and not asks({t}_merchant, party) once { Increase standingWith({t}_merchant, party) by 1. If esteemed({t}_merchant, deed_honesty), Increase standingWith({t}_merchant, party) by 1. }
+  Rule {t}_store_thanks heard at {t}_shop when standingWith({t}_merchant, party) >= 2 once says {!discount} said by {t}_merchant { Assert grateful({t}_merchant, party). }
