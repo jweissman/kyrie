@@ -17,7 +17,9 @@ describe('a riddle on the way, as the gold leads it', () => {
     s.campaign.commitWorld(s.campaign.world.apply([{ kind: 'assert',
       call: ModuleWriter.call('earned', s.campaign.playerActor ?? 'party', 'the_map') }]));
     const p = new HonestPlayer(s);
-    for (let i = 0; i < 30 && s.campaign.world.one('at', 'party') !== 'region__w5_bailey'; i++) {
+    // Past the door is the gate-passage: the wolves of the bailey beyond it are heard from there, and are more than a
+    // lone warrior can take, so the gold goes no further in (OR-10761; it had led on into them).
+    for (let i = 0; i < 30 && s.campaign.world.one('at', 'party') !== 'region__w5_gate'; i++) {
       const lead = p.glanced.glance.acts[0];
       if (lead?.choice === 'exit:region__w5_gate/0:Look at the speaking door') {
         within.push(lead.inside?.map(x => x.command) ?? []);
@@ -27,6 +29,6 @@ describe('a riddle on the way, as the gold leads it', () => {
     // The gold within, turn by turn at the door: the first safe try, the next, then none (the riddle's words left).
     expect(within.slice(0, 3)).toEqual([['push(region__w5_riddle)'], ['listen(region__w5_riddle)'], []]);
     expect(p.log.join('\n')).toMatch(/tries: region__w5_riddle_word2/);
-    expect(s.campaign.world.one('at', 'party')).toBe('region__w5_bailey');
+    expect(s.campaign.world.one('at', 'party')).toBe('region__w5_gate');
   }, 300000);
 });

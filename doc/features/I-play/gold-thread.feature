@@ -29,10 +29,10 @@ Feature: Aims and the gold thread
     In: a tower whose way in wants climbing or a rope
     Test: says the need at its foot and leads to whoever sells a rope, then in and up
 
-  Scenario: A commoner on pufopude, the owner's seed, is led to Cloudtower, back for the iron spikes its broken stair wants, and up to the ring-room (OR-8980)
+  Scenario: A commoner on pufopude, the owner's seed, is led to Cloudtower, what keeps it told of first, back for the iron spikes its broken stair wants, and in (OR-8980, OR-10761)
     Spec: test/gold-rounds-b.test.ts
     In: an aim at a tower whose way in wants what the company has not got
-    Test: leads to whoever sells it and on up to the top (pufopude)
+    Test: leads to whoever sells it and on in, what keeps it told of first (pufopude)
 
   Scenario: A commoner on seed owner10 is led into no fight that ends her, a way into a band that lies in wait reckoned as the assault it is (OR-8981)
     Spec: test/gold-rounds.test.ts
