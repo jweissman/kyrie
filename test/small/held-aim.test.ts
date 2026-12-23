@@ -3,6 +3,10 @@ import { PlayTool } from '../../src/cli/play-tool';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { Narrator } from '../../src/presentation/narrator';
 import { Pursuit } from '../../src/session/pursuit';
+import { HeldActs } from '../../src/presentation/held-acts';
+import { SiteOutsides } from '../../src/presentation/site-outsides';
+import { RegionIds } from '../../src/region-ids';
+import type { Promoted } from '../../src/presentation/glance-types';
 
 // Promise fidelity's held why (the lead's ruling on PF-03): someone another aim names is led for that aim only by what
 // serves it, and says which aim. Two errands in a yard: the lane followed, Halm's lost ring held; Halm is led for the
@@ -15,5 +19,31 @@ describe('an aim held beside the one followed', () => {
     Pursuit.follow(c, 'errands__walk');
     const halm = Narrator.leaf(c, ScreenModel.build(c)).glance!.acts.find(a => a.subject === 'errands__halm')!;
     expect([halm.why, halm.aim, halm.for]).toEqual(['held', 'errands__ring', 'errands__ring']);
+  });
+});
+
+// An adventure come to is gone into (OR-8125): on s4 the town led a mage to the way into the vale of the Wray, where
+// the way on had no reason to lead and the barrow's rescue, held since, was first of the four, and she went back down
+// the barrow. In an adventure and at its way in, an aim of elsewhere is offered after what the place leads with.
+describe('an aim of elsewhere, in an adventure', () => {
+  const act = (choice: string, why: Promoted['why'], tier: Promoted['tier']) => ({ choice, why, tier, label: choice,
+    facets: [], aspects: [], marks: [] }) as unknown as Promoted;
+  const pull = act('follow:region__rescue', 'held', 1), rows = (x: Promoted[]) => x.map(a => a.choice);
+  const acts = [act('danger', 'danger', 0), act('in', 'deeper', 1), act('smith', 'life', 3), act('back', 'out', 3)];
+  it('is after the place\'s own leads and before its ways out; else after what is urgent alone', () => {
+    expect(rows(HeldActs.with({ acts, pull, elsewhere: true }))).toEqual(['danger', 'in', 'smith', pull.choice, 'back']);
+    expect(rows(HeldActs.with({ acts, pull }))).toEqual(['danger', pull.choice, 'in', 'smith', 'back']);
+    expect(rows(HeldActs.with({ acts: [acts[3]!], pull, elsewhere: true }))).toEqual([pull.choice, 'back']);
+  });
+  it('is last of the four at most, never off the page', () => {
+    const four = [acts[1]!, acts[2]!, act('a', 'asked', 3), act('b', 'sign', 3)];
+    expect(rows(HeldActs.with({ acts: four, pull, elsewhere: true })).indexOf(pull.choice)).toBe(3);
+  });
+  it('is beside a way on into the adventure, which its way in in the town\'s wild goes into', () => {
+    const at = 'region__way_wray', byId = new Map(), world = { related: () => [] } as never;
+    expect(RegionIds.door(at)).toBe('pwray');
+    const into = (from: string, id: string) => SiteOutsides.entered({ world, byId, from, town: true }, { id });
+    expect([into(at, 'pwray__road'), into(at, 'region__s1_wood_edge'), into('region__s1_wood_edge', 'pwray__road')])
+      .toEqual(['pwray', undefined, undefined]);
   });
 });

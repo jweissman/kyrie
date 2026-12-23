@@ -1,5 +1,6 @@
 import type { Call, Entity, World } from 'kyr-lang';
 import { HexBoundary } from '../hex-boundary';
+import { RegionIds } from '../region-ids';
 
 // A site's outsides: each place outside any site that a way joins to one of its rooms (the barrow's mound beside the
 // wood), with the site it leads into. Read once for the ways of a world as they stand (the same list from one world
@@ -18,6 +19,18 @@ export class SiteOutsides {
       }));
     this.read.set(ways, { byId, outsides });
     return outsides;
+  }
+  // What a way from a place goes into (from; town: whether that lies in a settlement): the site its end is a room of.
+  // A site's outside (the mound a barrow's door is in) is the way into it too: a place outside any site a way joins
+  // to one of its rooms (the barrow's mound, beside the wood, had been only under Every way).
+  // From a town's own ground, only a way down into a site under it: the Hall and the old stones on the hill, a walk
+  // from the landing, had been led as "further in" ahead of the town's own people (Mission 20's outskirts).
+  // From an adventure's way in, in the town's wild, the adventure (RegionIds.into).
+  static entered(at: { world: World; byId: Map<string, Entity>; from: string; town: boolean },
+    to: { id: string; underground?: boolean | undefined }): string | undefined {
+    const { byId, from, town } = at, on = RegionIds.into(from, to.id);
+    if (on || (town && !to.underground && !this.siteOf(byId, from))) { return on; }
+    return this.siteOf(byId, to.id) ?? (town ? undefined : this.of(at.world, byId).get(to.id));
   }
   // Each way's ends, both ways round, from a room of a site to a place not in that site, in the ways' order: what an
   // aim's places reach out to from a site it names (Undertakings.places).

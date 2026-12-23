@@ -10,6 +10,8 @@ import { AdventureCensus } from '../scripts/adventure-census';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { AdventureHeads } from '../src/world/adventure-heads';
 import { Glanced } from './support/glanced';
+import { HeldActs } from '../src/presentation/held-acts';
+import { Pursuit } from '../src/session/pursuit';
 import { Itineraries } from '../src/presentation/itinerary';
 import { RegionIds } from '../src/region-ids';
 import { ScreenModel } from '../src/ui/screen-model';
@@ -131,5 +133,9 @@ describe('an adventure heard of in the first town', () => {
     }
     expect(c.world.one('at', c.playerActor!)).toBe(way);
     expect(AdventureHeads.headOnly(c.installations, install)).toBe(false);
+    // Come to, it is gone into (OR-8125): with no aim followed, the page leads on into it from its way in.
+    Pursuit.follow(c);
+    expect(Glanced.of(s).glance.acts.map(a => HeldActs.to(a)).filter(x => x?.startsWith(`${install}__`)).length)
+      .toBeGreaterThan(0);
   }, 60000);
 });

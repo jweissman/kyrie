@@ -77,7 +77,8 @@ export class Pursuit {
       // for it, if it is held still (OR-179: the pans' cold boat fetched, the drove's sale Bran waited on, chosen
       // before it, had been left followed by nobody); nothing else is followed for them.
       // Gone back to once the command has ended, where it has a step then (see resume).
-      if (!next) { delete current.following; if (aside.length) { current.resume = aside; } return; }
+      // (Never at an adventure's door: come to where the town's word led, what was set aside is not gone back to.)
+      if (!next) { delete current.following; if (aside.length && !led) { current.resume = aside; } return; }
       current.following = { id: next.id, chosen: true, ...aside.length ? { aside } : {} };
     }
   }
