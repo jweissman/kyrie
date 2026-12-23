@@ -332,7 +332,7 @@
   "memo-census.client": {"direction":"min","value":3},
   "memo-census.lang": {"direction":"min","value":42},
   "memo-census.player": {"direction":"min","value":78},
-  "memo-census.runtime": {"direction":"min","value":58},
+  "memo-census.runtime": {"direction":"min","value":56},
   "memo-census.setting": {"direction":"min","value":30},
   "menu-pages.gold": {"direction":"min","value":9},
   "menu-pages.mage": {"direction":"min","value":7},

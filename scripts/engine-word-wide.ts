@@ -124,7 +124,6 @@ export class EngineWordWide {
     ['src/ui/scenery.ts', /exec\(painting\)/, 'catalog-words'],
     ['src/ui/scenery.ts', /season/, 'own-words-back'],
     ['src/ui/screen-model.ts', /Apply /, 'catalog-words'],
-    ['src/ui/skies.ts', /sky|__/, 'kind-by-name'],
     ['src/campaign/action-schemas.ts', /\^calling/, 'kyr-syntax'],
     ['src/campaign/body-consequences.ts', /level /, 'own-words-back'],
     ['src/campaign/bundle-source.ts', /'\/'/, 'typed-in'],
