@@ -20,9 +20,9 @@ export class SheetRail {
       await page.click('[data-action="start"]');
       await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
     });
-    // A page after the four (OR-8724): Back the last of its rows, the rail without it; then back to the four by it. The
-    // four turn on to no page of their own (menu-items.md rule 4), so it is turned to by its command: the walk had looked
-    // for the control since taken away, and nothing after it had been pictured.
+    // A page after the four (OR-8724): Back the last of its rows, the rail without it; then back to the four by it.
+    // The four turn on to no page of their own (menu-items.md rule 4), so it is turned to by its command: the walk had
+    // looked for the control since taken away, and nothing after it had been pictured.
     await cam.step('page-turned', 'A page after the four: Back the fourth row, none on the rail', async () => {
       await page.evaluate(() => (window as unknown as { kyrieMono: { act(c: string, s: string): void } }).kyrieMono
         .act('focus:page:1', 'The page after'));
