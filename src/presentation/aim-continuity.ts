@@ -133,7 +133,11 @@ export class AimContinuity {
     }
     const grave = acting[0];
     if (grave) {
-      return { acts, continuance: { kind: 'led', witness: grave.choice, said: AimAside.risky(grave.label) } };
+      // Its row drawn with what it risks, in no gold: the page never names a way it does not offer (OR-10562: a dragon
+      // challenged, "Attack Avarrax: your aim's way, at a risk", and no such row).
+      const four = acts.some(x => x.choice === grave.choice) ? acts
+        : [...acts.slice(0, Promotion.all - 1), this.plain(Promotion.gild(grave))];
+      return { acts: four, continuance: { kind: 'led', witness: grave.choice, said: AimAside.risky(grave.label) } };
     }
     const within = world.within ? this.inward(campaign, screen, { acts, eligible, lead, cands, world }) : undefined;
     if (within?.continuance.kind === 'gilded') { return within; }

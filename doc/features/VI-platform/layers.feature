@@ -443,6 +443,54 @@ Feature: Architecture and layers
     How: a direction, after OR-2330
     When: M22-gamma, Instruments
 
+  @OR-10600 @P3 @direction
+  Scenario: A compound owns its parts
+    Wanted: A thing made of others keeps which they are, so that what is done to one is known of the whole. Today a
+      compound keeps its authored component facts alone | the lead, 28 December, naming what the
+      expressivity probes lack (gates.json: Component facts on a compound)
+    Status: open (28 Dec)
+    When: M22-gamma, Instruments
+
+  @OR-10601 @P3 @direction
+  Scenario: A thing's state changes what it does
+    Wanted: A state of a thing (lit, wet, cracked) bears on its effects and acts by its kind's own declaration. Today
+      the state is a fact and each act that heeds it must ask | the lead, 28 December, naming what the
+      expressivity probes lack (gates.json: Item state change)
+    Status: open (28 Dec)
+    When: M22-gamma, Instruments
+
+  @OR-10602 @P3 @direction
+  Scenario: An act done together knows each who took part
+    Wanted: A collective act names its participants, their parts in it and what each gives and pays. Today it is one
+      act with a count | the lead, 28 December, naming what the
+      expressivity probes lack (gates.json: Named two-role collective; Aggregate participation)
+    Status: open (28 Dec)
+    When: M22-gamma, Instruments
+
+  @OR-10603 @P3 @direction
+  Scenario: Terrain bears on what crosses it
+    Wanted: A terrain declares what it does to weather and to materials carried through it, asked once by every way.
+      Today it is a name and a cost | the lead, 28 December, naming what the
+      expressivity probes lack (gates.json: Eleven typed terrains to a floating city)
+    Status: open (28 Dec)
+    When: M22-gamma, Instruments
+
+  @OR-10604 @P3 @direction
+  Scenario: Speech has terms and authority
+    Wanted: What is said to someone binds by who says it and on what terms, in the language. Today persuasion,
+      intimidation and reasoning are each an act's own check | the lead, 28 December, naming what the
+      expressivity probes lack (gates.json: Three social approaches by fact and skill)
+    Status: open (28 Dec)
+    When: M22-gamma, Instruments
+
+  @OR-10605 @P3 @direction
+  Scenario: A kind of place has laws of its own
+    Wanted: A force or a rule (gravity's one way, an updraft's exception) is declared of a kind of place and holds in
+      all its passages. Today each passage declares it | the lead, 28 December, naming what the
+      expressivity probes lack (gates.json: One-way waterfall and released cargo; A state-gated updraft exception)
+    Status: open (28 Dec)
+    When: M22-gamma, Instruments
+
   @OR-2332 @P2 @direction
   Scenario: No rights model
     Wanted: No rights model: possession, control and custody, ownership, claims with grounds, permissions and

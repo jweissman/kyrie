@@ -29,6 +29,20 @@ describe('the gold\'s contract', () => {
     expect(breach({ ...g, acts: plain, continuance: { kind: 'led', witness } })).toBeUndefined();
     expect(breach({ ...g, continuance: { kind: 'frontier', said: ' ' } })).toMatch(/says nothing/);
   });
+  // OR-10562: the page said "Attack Avarrax: your aim's way, at a risk", and offered no such row.
+  it('draws the row of a step it leads to at a risk, in no gold', async () => {
+    const t = (await Tiny.start(`
+      Place town "Hythe" is settlement. Place nave "the nave" is room within town at 0, 0.
+      Place tower "the tower" is room within town at 1, 0. Passage stair "the stair" is stair between nave and tower.
+      Company party "You" of 1 at tower.
+      Person drake "Avarrax" at tower { Role "a troll". Species troll. Level 5. }
+      Objective slay when not dead(drake) "Avarrax stands between you and the hoard.". Goal false.`,
+    { horizon: ['inhabitants'], party: [{ name: 'Tam', raceId: 'human', classId: 'warrior', level: 3 }] })).follow('slay');
+    const g = t.glance, k = g.continuance;
+    expect(k).toMatchObject({ kind: 'led', witness: 't__drake/0:Attack' });
+    expect(g.acts.map(a => [a.label, !!a.continues])).toEqual([['To the nave', false], ['Attack Avarrax', false]]);
+    expect(GoldRounds.breach(t.campaign, g, t.screen)).toBeUndefined();
+  });
   // And the trust it carries (the impatient presser's third cold run, P73-P153; OR-8094): never gold on a row whose
   // own words say it risks the one who goes, never a journey on past one who warns the company off, and never a stop
   // the page does not draw.
