@@ -116,7 +116,9 @@ export class Advancement {
     creature.base.abilities = [...creature.base.abilities, ...learned];
     const taken = due.traits.filter(t => !(creature.traits ?? []).includes(t));
     creature.traits = [...creature.traits ?? [], ...taken];
-    return [...learned.map(a => Abilities.of(a)!.name), ...taken.map(t => Traits.of(t)!.name)].map(detail =>
+    // A technique by its id, as every lesson's event names what it taught: by its name, the act's telling had not known
+    // it told, and said it twice ("Edric learns Backstab. … You learn Backstab.").
+    return [...learned, ...taken.map(t => Traits.of(t)!.name)].map(detail =>
       ({ type: 'learn' as const, turn: 0, actor: creature.id, target: creature.id, detail }));
   }
   static specialist(creature: Creature) {

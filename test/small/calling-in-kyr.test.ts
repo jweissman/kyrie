@@ -60,7 +60,7 @@ describe('a calling in Kyr', () => {
     const [gained] = levelled.flatMap(e => e.type === 'gain' ? [e.amount ?? 0] : []) as [number];
     expect(gained).toBeGreaterThanOrEqual(1);
     expect(gained).toBeLessThanOrEqual(4 + 3);
-    expect(levelled.flatMap(e => e.type === 'learn' ? [e.detail] : [])).toEqual(['Take the high ground']);
+    expect(levelled.flatMap(e => e.type === 'learn' ? [e.detail] : [])).toEqual(['take_high_ground']);
     expect(member.base.abilities).toContain('take_high_ground');
   });
   it('is laid over the process\'s installation once for the callings it lays, never written into it', () => {

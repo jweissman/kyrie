@@ -1,5 +1,6 @@
 import { CombatPresenter } from './combat-presenter';
 import type { BattleState, CombatEvent } from '../model';
+import { Conditions } from '../ports/conditions';
 import { ObservationText, World, type ObservationView } from 'kyr-lang';
 
 // What a line of the telling is, said by the engine that wrote it, so that no client reads it back from its words
@@ -67,6 +68,14 @@ export interface Typed {
   used?: string;
 }
 export class LineMoments {
+  // Whether the next event is the same law felt again by the same one, in the same way, or one more thing they learn:
+  // told with it in one line.
+  static again(e: CombatEvent, next: CombatEvent | undefined): boolean {
+    if (e.type === 'learn') { return next?.type === 'learn' && next.target === e.target; }
+    if (!next || (e.type !== 'damage' && e.type !== 'heal') || next.type !== e.type) { return false; }
+    return !!Conditions.exact(e.actor)?.law && next.actor === e.actor && next.target === e.target
+      && next.damageType === e.damageType && !next.stoppedBy;
+  }
   // Of several fights in one command, which one each end ends and each gain came of (Typed: bout), so that two alike in
   // what they gave are each told (OR-10309); none where there was one fight or none.
   static bouts(events: readonly CombatEvent[]): ReadonlyMap<CombatEvent, number> {
