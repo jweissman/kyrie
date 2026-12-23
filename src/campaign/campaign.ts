@@ -2,7 +2,7 @@ import { ToldNames } from './told-names';
 import { RandomStreams } from '../rules/random-streams'; import { Installed, type InstalledDomain } from '../ports/installed';
 import { SavedDeclarations } from './saved-declarations'; import { CampaignAssembly } from './campaign-assembly'; import { CommandResolutions } from './command-resolution'; import { ActConsequences } from './act-consequences';
 import { Aftermath } from './aftermath'; import { FieldUse } from './field-use'; import { PlaneLaws } from './plane-laws';
-import { Guards, KeptReading, ModuleCompiler, WorldReads, ModuleWriter, Endings, type Module, World,
+import { type Operator, Guards, KeptReading, ModuleCompiler, WorldReads, ModuleWriter, Endings, type Module, World,
   type VocabularyContext } from 'kyr-lang'; import { Operators } from './operators'; import { Shelter } from './shelter';
 import { FieldResolver } from './field-resolver'; import { Perceptions } from './perceptions'; import { Costs } from '../costs';
 import { HeadDrafts } from './head-drafts'; import type { BundleRequest } from './module-bundle'; import type { BundleSource } from './bundle-source';
@@ -17,7 +17,7 @@ import { LoadCache, type Assembly } from './load-cache'; import { CombatProjecti
 import { Content, type CreatureGenerationContext } from '../content';
 import type { CombatEvent, Fighter } from '../model'; import { CommittedWorld } from './committed-world';
 import { Beside } from './beside'; import { Checks } from '../rules/checks';
-import type { Operator } from './planner'; import { RuntimeCapabilities } from './runtime-capabilities';
+import { RuntimeCapabilities } from './runtime-capabilities';
 import { Spoils } from './spoils'; import { CampaignTick } from './campaign-tick'; import { Mercy } from './mercy';
 import { WatchLoop, type WatchHost } from './watch-loop'; import { Encounters, type Encounter } from './encounters';
 import { Interruption } from './interruption'; import { HostTransitions } from './host-transitions';

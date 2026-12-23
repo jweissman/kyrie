@@ -2,7 +2,6 @@ import { Transitions, type Operator, type Predicate, type World } from 'kyr-lang
 import { ActionTime } from '../time/action-time';
 import { Frontier } from './frontier-heap';
 
-export type { Operator } from 'kyr-lang';
 export interface Plan { actions: string[]; cost: number; expanded: number; explanation: string[] }
 // The actions a search may take from a world: a fixed list, or a function of the world (demand-grounded).
 export type Moves = Operator[] | ((world: World) => Operator[]);

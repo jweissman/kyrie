@@ -1,5 +1,5 @@
 import type { CampaignView } from '../campaign-view';
-import type { Operator } from '../campaign/planner';
+import type { Operator } from 'kyr-lang';
 import { PlayerView, type ChoiceRows } from './player-view';
 import { Knowing } from './knowing';
 import { PlayerRevision } from './player-revision';

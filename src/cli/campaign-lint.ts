@@ -10,7 +10,7 @@ import type { Finding } from './kyr-lint';
 import { CommitmentLint } from './commitment-lint';
 import { LintSource } from './lint-source';
 import { ModuleShadow } from '../campaign/module-shadow';
-import { PlaceShelter } from '../campaign/place-shelter';
+import { PlaceShelter } from '../narrative/place-shelter';
 import { Processes } from '../process';
 
 // One campaign's findings, gathered by named checks over its loaded world.

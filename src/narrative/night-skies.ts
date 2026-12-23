@@ -1,6 +1,6 @@
 import type { CampaignView } from '../campaign-view';
 import type { CampaignEvent } from '../record';
-import { NightSky } from '../campaign/night-sky';
+import { NightSky } from './night-sky';
 import { Voice } from './voice';
 import { Editor } from './editor';
 import { Journeys } from './journeys';

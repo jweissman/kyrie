@@ -1,6 +1,5 @@
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../record';
-import type { Operator } from '../campaign/planner';
-import { WorldReads } from 'kyr-lang';
+import { type Operator, WorldReads } from 'kyr-lang';
 import { ReadoutReads } from '../campaign/readout-reads';
 
 // The campaign as a player's reading of it turns on (OR-740; platform-separation.md, the fifth review's step 1), one

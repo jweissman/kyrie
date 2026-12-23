@@ -1,7 +1,7 @@
 import { PresentationResources } from '../ports/presentation-resources';
 import type { CampaignView } from '../campaign-view';
 import type { Screen } from './screen-types';
-import { NightSky } from '../campaign/night-sky';
+import { NightSky } from '../narrative/night-sky';
 
 // An instrument of observation, as the company has it now (the owner, 14 November: earned, contextual, optional,
 // authoritative and honest): what it reads, in words no more precise than the company could know, the emblem it is

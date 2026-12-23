@@ -12,7 +12,7 @@ import { MenuTree } from '../../../src/frame/menu-tree';
 import { EngagedRows } from '../../support/engaged-rows';
 import { ModuleWriter } from 'kyr-lang';
 import { Instruments } from '../../../src/presentation/instruments';
-import { NightSky } from '../../../src/campaign/night-sky';
+import { NightSky } from '../../../src/narrative/night-sky';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Pleasure › Fog in the first town (the arcana's first
 // proof: "one table at the first town's inn"; register OR-2582;

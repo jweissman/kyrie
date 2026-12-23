@@ -6,11 +6,10 @@ import { ReadoutReads } from '../campaign/readout-reads';
 import { Crossing } from '../campaign/crossing';
 import { ContestedOpening } from '../campaign/contested-opening';
 import { OwnWords } from './own-words';
-import { Spatial, type Call, type Entity, type MovementMode, ModuleWriter, World, ObservationText, EntityIndex,
-  KyrObservations, WorldReads, Delta, type Objective } from 'kyr-lang';
+import { type Operator, Spatial, type Call, type Entity, type MovementMode, ModuleWriter, World, ObservationText,
+  EntityIndex, KyrObservations, WorldReads, Delta, type Objective } from 'kyr-lang';
 import type { Creature } from '../creature';
 import type { CampaignView } from '../campaign-view';
-import type { Operator } from '../campaign/planner';
 import { ActionPresentation, type PublicChoice } from './action-presentation';
 import { PlayCensus } from './play-census';
 import { AimWords } from './aim-words';

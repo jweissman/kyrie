@@ -1,4 +1,4 @@
-import { ModuleWriter, EntityIndex, ObservationText, type Call, type Module, type Predicate, type Value,
+import { type Operator, ModuleWriter, EntityIndex, ObservationText, type Call, type Module, type Predicate, type Value,
   World } from 'kyr-lang';
 import { Knowing } from './knowing';
 import { Checks, type Odds } from '../rules/checks';
@@ -6,7 +6,6 @@ import { Harm } from '../rules/harm';
 import type { CampaignView } from '../campaign-view';
 import { OutOf } from './out-of';
 import { ActIndex } from './act-index';
-import type { Operator } from '../campaign/planner';
 
 // The last words on a choice, once it is grounded: a way not named twice, nor for where the company stands; what a
 // thing costs; and how a check looks to the one who would make it.

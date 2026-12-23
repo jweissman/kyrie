@@ -3,7 +3,7 @@ import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
 import { RunnerOffer } from '../src/cli/runner-offer';
 import { ModuleWriter } from 'kyr-lang';
-import { NightSky } from '../src/campaign/night-sky';
+import { NightSky } from '../src/narrative/night-sky';
 import { ScreenModel } from '../src/ui/screen-model';
 import { SettingPort } from '../src/ports/setting-port';
 
