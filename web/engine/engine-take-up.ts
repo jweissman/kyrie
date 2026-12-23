@@ -7,6 +7,7 @@ import { AttentionReads } from '../../src/presentation/attention-reads';
 import { Narrator } from '../../src/presentation/narrator';
 import { ScreenModel } from '../../src/ui/screen-model';
 import type { DangerAhead } from './danger-ahead';
+import { PresentationResources } from '../../src/ports/presentation-resources';
 import { WorldKeying } from './world-keying';
 
 // What the world held back that the company has come within reach of, taken up between frames (OR-6680), while the
@@ -40,10 +41,13 @@ export class EngineTakeUp {
   // first telling leg's cold scans), carried to what the taking up joins.
   ready(session: PlaySession): void {
     const charged = session.charging('background');
-    try { AttentionReads.ready(session.campaign); } catch { /* left for the leg that needs it to say */ } finally {
-      charged();
-    }
+    try { AttentionReads.ready(session.campaign); EngineTakeUp.cast(session); }
+    catch { /* left for the leg that needs it to say */ } finally { charged(); }
   }
+  // Who is painted in what, given to everyone the world holds at once: a life whose first page shows no one had paid
+  // for it within its first way into a town, a sixth of the act (OR-5350). Kept with the world, so asked again it is
+  // nothing.
+  static cast(session: PlaySession): void { PresentationResources.sittings().ready(session.campaign); }
   run(session: PlaySession): Promise<boolean> {
     if (this.taking) { return this.taking; }
     const charged = session.charging('background'), { toward, screen } = this.reach();
@@ -51,16 +55,33 @@ export class EngineTakeUp {
       ...[...screen?.around ?? [], ...screen?.destinations ?? [], ...screen?.roads ?? []].map(d => d.id)];
     this.yielding = false;
     const taking = this.taking = session.takeUp(ids.filter((x): x is string => !!x), () => this.yielding)
-      .then(took => { if (took && !this.yielding) { EngineTakeUp.read(session); } return took; })
+      .then(async took => { if (took) { await this.readAhead(session); } return took; })
       .catch(() => false).finally(() => { if (this.taking === taking) { this.taking = undefined; } charged(); });
     return taking;
   }
   // What the next frame reads of what was taken up, worked out while the player still reads (where the company is,
   // and its glance): the turn after a take-up had paid it cold (OR-7850: a still turn's glance 350 to 530 ms in the
-  // quality walk, the leg's whole expansion when it was taken up within a journey's leg).
-  static read(session: PlaySession): void {
+  // quality walk, the leg's whole expansion when it was taken up within a journey's leg). A step at a time, a press
+  // heard between them and the rest then left to it: in one piece, half a second after a country's taking up, a press
+  // made meanwhile had waited behind the whole of it (OR-7614: taproom returns 650 ms queued).
+  private async readAhead(session: PlaySession): Promise<void> {
+    if (this.yielding) { return; }
+    const c = session.campaign, steps = EngineTakeUp.reading(session);
+    try {
+      while (!this.yielding && session.campaign === c && !steps.next().done) { await this.heard(); }
+    } catch { /* the next frame says it */ }
+  }
+  static *reading(session: PlaySession): Generator<void> {
     const c = session.campaign;
-    try { AttentionReads.ready(c); Narrator.leaf(c, ScreenModel.build(c)); } catch { /* the next frame says it */ }
+    yield AttentionReads.ready(c);
+    yield EngineTakeUp.cast(session);
+    const screen = ScreenModel.build(c);
+    yield;
+    Narrator.leaf(c, screen);
+  }
+  // All of it at once, for what is measured with no page (scripts/quality/walk-timings.ts).
+  static read(session: PlaySession): void {
+    try { Array.from(EngineTakeUp.reading(session)); } catch { /* the next frame says it */ }
   }
   // The country beyond a march-stone a step away, drawn and parsed while the player reads (see Frontier.prepare); one
   // at a time, and what goes wrong is left for the crossing itself to say. And the one beyond where a journey is bound,
@@ -92,7 +113,7 @@ export class EngineTakeUp {
   }
   private async warmed(session: PlaySession): Promise<boolean> {
     await this.heard();
-    if (!this.yielding) { EngineTakeUp.read(session); }
+    await this.readAhead(session);
     return true;
   }
   // The way clear for the game to be kept (EngineHost.saving): what the world held through the first frame taken up,

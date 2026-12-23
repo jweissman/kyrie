@@ -2675,6 +2675,7 @@
     "test/small/deep-second-way.test.ts": 4400,
     "test/small/life-length.test.ts": 2600,
     "test/small/deep-homeward.test.ts": 6000,
-    "test/small/backstab-openings.test.ts": 420
+    "test/small/backstab-openings.test.ts": 420,
+    "test/small/read-ahead-yields.test.ts": 900
   }
 }

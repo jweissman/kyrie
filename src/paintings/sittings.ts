@@ -36,6 +36,8 @@ export class Sittings {
     }
     return asked.get(id);
   }
+  // Who is painted in what, worked out for the world as it stands (EngineTakeUp.cast).
+  static ready(campaign: Peopled): void { this.sat(campaign); }
   // Every painting the world's people hang in: what the world holds, not whom a page has asked after, so the same
   // commands draw the same country beyond the march (see Frontier).
   static held(campaign: Peopled): string[] {
