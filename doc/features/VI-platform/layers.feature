@@ -1817,16 +1817,18 @@ Feature: Architecture and layers
       type, is refused at the staging's line
     When: M22-beta r5
 
-  @OR-10641 @P3 @direction
+  @OR-10641
   Scenario: A building the planner drew gains a room in play
-    Wanted: A building of levels, rooms and ways drawn by the planner from slots and tables, taken by the runtime as it
-      is, and added to in play by the same planner and an ordinary delta | split from OR-10482 (DR-358; shown only on
-      world-spike-1228, 28 December)
-    Status: open (28 Dec): acceptance: one building of the reference world drawn by a kit of slots and constraints, and
-      an act in play whose delta adds a room the same kit places, gone into, saved, undone and replayed
-    How: the planner plans without installing (Planner), a delta introduces a room and its way (World.introduce), and an
-      act makes one (Make): what is missing is a use of the three together, not a mechanism
-    When: gamma
+    Spec: test/small/house-grows.test.ts
+    In: a house its kit drew
+    Test: gains a room in play where the same kit would put it, and what is built decides what may be next
+    Sources: OR-10641 (split from OR-10482, DR-358; closed 28 December, house-1228)
+    Note: the first town's house, whose loft the company may buy. Its rooms are drawn by a kit of one slot and its
+      constraints (data/kits/house) over the footings the shared rules say each kind of room brings, needs and takes
+      (data/rules/houses.kyr), and the act that builds one more (raise_room) asks the same of the same facts. The spec
+      asks the planner of the world in play before every room, and it names the very places the act offers. The room is
+      the act's own delta: gone into, kept in a save, undone and replayed. What it does not have: a storey, a wall or a
+      stair as things in the world, which no act here asks for yet
 
   @OR-10642 @P3 @defect
   Scenario: How a drawn story ended is told to somebody who can still be told

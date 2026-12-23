@@ -32,6 +32,8 @@ for i in $(seq 1 40); do
     fi
     [ -n "${linted:-}" ] || { bun run lint > "$logs/land-lint.log" 2>&1 \
       || { echo "LINT RED"; tail -5 "$logs/land-lint.log"; exit 1; }; linted=1; }
+    # (It reads the generated files, which a tree checked out where main had not moved was never given.)
+    [ -f data/generation/formulas.generated.json ] || bash scripts/bootstrap-artifacts.sh > "$logs/land-bootstrap.log" 2>&1
     # The rows citing a spec this landing changes, to be read again (MT-19, pattern 4): told, never a bar.
     bun scripts/spec-citers.ts origin/main | grep -v ': 0 rows cite' | sed 's/^/READ AGAIN: /'
     h=$(git rev-parse --short HEAD)

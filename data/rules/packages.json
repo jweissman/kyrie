@@ -13,6 +13,9 @@
       "belongings": "forSale, soldBy, price: haggling over goods for sale",
       "station": "genteel: work for one's keep is beneath a house"
     },
+    "houses": {
+      "belongings": "handed: what a room has ready is given"
+    },
     "discovery": {},
     "care": {
       "needs": "lastSlept, weary, nextMeal, hungry: a rest eats and sleeps"

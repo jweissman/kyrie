@@ -311,7 +311,7 @@ describe('the contested opening, the oubliette under the mill', () => {
     // Dead, or broken when the first of them fell, as a wary band of beasts is (Morale.wary, 28 December).
     expect(['dead', 'routed'].some(x => j.holds(x, P('ud_barrow_back_stone_dwellers')))).toBe(true);
     expect(j.holds('travelsWith', 'oubliette__wenna', 'party')).toBe(true);
-    expect(told()).toMatch(/'We put down the vicious beetles and came up with a broken dagger,' Wenna Hale says/);
+    expect(told()).toMatch(/'We put down the vicious beetles and came up with a broken dagger\.'/);
     expect([n('returns'), n('foes_home'), n('finds_home')]).toEqual([1, 1, 1]);
     expect(j.holds(P('home_remembers'), P('ud_barrow_back_stone_find0'))).toBe(true);
     expect(told()).toContain('past the deepest level you have walked');

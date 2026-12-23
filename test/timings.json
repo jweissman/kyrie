@@ -2143,6 +2143,7 @@
     "test/small/state-changes.test.ts": 1515,
     "test/small/state-kinds.test.ts": 1700,
     "test/small/word-given.test.ts": 2900,
+    "test/small/house-grows.test.ts": 2300,
     "test/small/stated-time.test.ts": 1368,
     "test/small/stats-page.test.ts": 2089,
     "test/small/status-page.test.ts": 294,

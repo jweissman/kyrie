@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "id": "house",
+  "name": "One more room to a house",
+  "about": "A room of a house and what it is built against: a room that is of the house already, and lacks nothing the new one needs (data/rules/houses.kyr: footings). Asked once for each room a house has as its country is written (HouseKit), and again in play by the act that builds one more (raise_room), which requires the same of the same facts: test/small/house-grows holds the two to one another.",
+  "slots": {
+    "host": {
+      "is": "roomOf(?host, ?house)",
+      "requires": ["not roomLacks(?host, ?room)"],
+      "prefers": [{ "when": "footingAt(?host, hearthside)", "weight": 1 }]
+    }
+  },
+  "provides": ["roomIs(?made, ?room)", "roomOf(?made, ?house)", "builtOn(?made, ?host)"],
+  "modules": []
+}
