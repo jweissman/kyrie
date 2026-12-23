@@ -37,7 +37,7 @@ describe('an aspect\'s mark is true of the world', () => {
         On discuss { Assert willing(ysolde, actor). }
       }
       Goal false.`;
-    const t = await Tiny.start(world('true'), { horizon: ['services'] });
+    const t = await Tiny.start(world('true'), { horizon: ['conflict', 'services'] });
     const marked = lit(t, 'companionship');
     expect(marked.length).toBeGreaterThan(0);
     await t.perform(command(t, marked[0]!));
@@ -49,7 +49,7 @@ describe('an aspect\'s mark is true of the world', () => {
     if (recruit?.command) { await t.perform(recruit.command); }
     expect(JSON.stringify(t.world.related('travelsWith'))).toContain('t__ysolde');
     // Her yes barred (the topic not to be asked): nothing promises her, here or from the green.
-    const barred = await Tiny.start(world('false'), { horizon: ['services'] });
+    const barred = await Tiny.start(world('false'), { horizon: ['conflict', 'services'] });
     expect(anywhere(barred, 'companionship')).toBe(false);
     barred.journey.put('party', 't__green');
     expect(anywhere(barred.look(), 'companionship')).toBe(false);
@@ -66,12 +66,12 @@ describe('an aspect\'s mark is true of the world', () => {
         On discuss { Assert knows(actor, owed). }
       }
       Goal false.`;
-    const t = await Tiny.start(world(false), { horizon: ['services'] }), marked = lit(t, 'knowledge');
+    const t = await Tiny.start(world(false), { horizon: ['conflict', 'services'] }), marked = lit(t, 'knowledge');
     expect(marked.length).toBeGreaterThan(0);
     expect(t.world.related('knows').some(r => r.args[1] === 't__owed')).toBe(false);
     await t.perform(command(t, marked[0]!));
     expect(t.world.related('knows').some(r => r.args[1] === 't__owed')).toBe(true);
-    expect(lit(await Tiny.start(world(true), { horizon: ['services'] }), 'knowledge')).toEqual([]);
+    expect(lit(await Tiny.start(world(true), { horizon: ['conflict', 'services'] }), 'knowledge')).toEqual([]);
   });
   it('exploration: the way marked goes somewhere not yet been; once been, it is not', async () => {
     const world = `
@@ -82,7 +82,7 @@ describe('an aspect\'s mark is true of the world', () => {
       Passage arch "the arch" is door between porch and hall.
       Company party "You" of 1 at porch.
       Goal false.`;
-    const t = await Tiny.start(world, { horizon: ['services'] }), marked = lit(t, 'exploration').filter(id => id.startsWith('exit:'));
+    const t = await Tiny.start(world, { horizon: ['conflict', 'services'] }), marked = lit(t, 'exploration').filter(id => id.startsWith('exit:'));
     expect(marked.length).toBeGreaterThan(0);
     expect(t.screen.exits.find(e => e.id === marked[0])?.visited).not.toBe(true);
     await t.perform(command(t, marked[0]!));
@@ -99,10 +99,10 @@ describe('an aspect\'s mark is true of the world', () => {
       Company party "You" of 1 at green.
       Person wolf "a grey wolf" at ${seen ? 'green' : 'yard'} { Role "rats, fat and bold". Species rat. Numbers 3. Level 1. }
       Goal false.`;
-    const t = await Tiny.start(world(true), { horizon: ['services'] });
+    const t = await Tiny.start(world(true), { horizon: ['conflict', 'services'] });
     expect(anywhere(t, 'danger')).toBe(true);
     expect(t.screen.people.some(p => p.id === 't__wolf')).toBe(true);
-    const away = await Tiny.start(world(false), { horizon: ['services'] });
+    const away = await Tiny.start(world(false), { horizon: ['conflict', 'services'] });
     expect(lit(away, 'danger')).toEqual([]);
   });
   it('payoff: the act marked pays the company', async () => {
@@ -111,7 +111,7 @@ describe('an aspect\'s mark is true of the world', () => {
       Company party "You" of 1 at green.
       Item garnet "a jewelled box" is jeweled_box at green.
       Goal false.`;
-    const t = await Tiny.start(world, { horizon: ['services'] }), marked = lit(t, 'payoff');
+    const t = await Tiny.start(world, { horizon: ['conflict', 'services'] }), marked = lit(t, 'payoff');
     expect(marked.length).toBeGreaterThan(0);
     expect(t.world.one('at', 't__garnet')).toBe('t__green');
     await t.perform(command(t, marked[0]!));
@@ -132,12 +132,12 @@ describe('an aspect\'s mark is true of the world', () => {
       Person dead "the restless dead" at crypt { Role "the dead, up out of their graves". Species zombie. }
       Objective crypt when true toward dead by yard "Lay the dead under {yard}.".
       Goal false.`;
-    const t = (await Tiny.start(world, { horizon: ['services'] })).follow('crypt'), gold = t.glance.acts.filter(a => a.continues);
+    const t = (await Tiny.start(world, { horizon: ['conflict', 'services'] })).follow('crypt'), gold = t.glance.acts.filter(a => a.continues);
     expect(gold).toHaveLength(1);
     await t.perform(gold[0]!.command ?? gold[0]!.choice);
     expect(t.where()).toBe('t__yard');
     // Moved where the company has not seen (the back lane): the gold is not led there by where they truly are.
-    const moved = (await Tiny.start(world, { horizon: ['services'] })).follow('crypt');
+    const moved = (await Tiny.start(world, { horizon: ['conflict', 'services'] })).follow('crypt');
     moved.journey.put('t__dead', 't__lane');
     const now = moved.look().glance.acts.filter(a => a.continues);
     expect(now.map(a => a.exit ?? a.choice).join(' ')).not.toContain('back');

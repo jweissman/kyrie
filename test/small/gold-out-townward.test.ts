@@ -36,7 +36,7 @@ const party = [{ name: 'Wenna', raceId: 'human' as const, classId: 'ranger' as c
 // Walked as the company walked it: into the woods, the stones, down to the stair and up the seam to the cellar; or to
 // the cellar first, down the seam and up the slot to the stones, the working below the stair not gone into.
 const walked = async (deep: boolean, beforeLast?: () => void) => {
-  const t = await Tiny.start(holm(deep), { party, horizon: [] });
+  const t = await Tiny.start(holm(deep), { party, horizon: ['conflict'] });
   const steps = deep ? ['go(t__woodpath,t__edge)', 'go(t__barley,t__cellar)', 'go(t__seam,t__stair)', 'go(t__slot,t__stones)']
     : ['go(t__woodpath,t__edge)', 'go(t__ride,t__stones)', 'go(t__slot,t__stair)', 'go(t__seam,t__cellar)'];
   for (const step of steps) { if (step === steps.at(-1)) { beforeLast?.(); } await t.perform(step); }
@@ -57,7 +57,7 @@ describe('the way out of a site walked through', () => {
       Observe slate near rail of rail as sign when not knows(party, tide) "A wet notice.".
       Initially Assert askedOf(tide, nell).
       Company party "You" of 1 at green.
-      Goal false.`, { party, horizon: ['discovery', 'probing'] });
+      Goal false.`, { party, horizon: ['conflict', 'discovery', 'probing'] });
     const { oracle } = PresenterNode;
     try {
       PresenterNode.oracle = true;

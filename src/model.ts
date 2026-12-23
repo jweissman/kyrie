@@ -68,7 +68,7 @@ export interface Scenario {
   // Played out only to be reckoned, never kept step by step (see Battle's rehearsed).
   rehearsed?: boolean;
 }
-// What a fight is for, when it is not lives, as the world says of the band fought (core.kyr): a bout to yielding, over
+// What a fight is for, when it is not lives, as the world says of the band (conflict.kyr): a bout to yielding, over
 // at the first fall and killing nobody (yields); a band that breaks and runs when half of it is down (breaks); a band
 // nothing waits on the fall of, which may lose heart once half of it is down, each of it that can (morale: see
 // Morale.shaken); and of those, a wary band, quick to run (skittish: a band of beasts loses heart at the first of

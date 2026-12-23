@@ -61,7 +61,7 @@ class Both {
 
 // The awkward green at Hythe (test/support/hythe), on the kernel: three people, a door, an aim and a companion.
 const start = () => Tiny.start(Hythe.kyr,
-  { pages: true, horizon: [], calendar: Hythe.calendar, earned: true, party: Hythe.party });
+  { pages: true, horizon: ['conflict'], calendar: Hythe.calendar, earned: true, party: Hythe.party });
 describe('the page and the terminal draw one question', () => {
   it('on every page of the place, the aim followed and not, each row the same command and the same mark', async () => {
     for (const followed of [false, true]) {

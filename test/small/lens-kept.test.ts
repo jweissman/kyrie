@@ -46,7 +46,7 @@ const drawn = (t: Tiny, state: Record<string, unknown>, lens: Lens) => {
 };
 describe('a lens opened', () => {
   it('keeps what will not wait and the aim\'s step in sight above it', async () => {
-    const t = await Tiny.start(adit, { horizon: ['probing'], party: [{ name: 'Wynn', raceId: 'human', classId: 'warrior' }] });
+    const t = await Tiny.start(adit, { horizon: ['conflict', 'probing'], party: [{ name: 'Wynn', raceId: 'human', classId: 'warrior' }] });
     t.follow('out');
     const four = t.glance.offer!.primary;
     expect(four.find(o => o.continues)?.choice).toBe('t__prop#look');
@@ -103,7 +103,7 @@ const pit = `
   Goal false.`;
 describe('a lens over a scene with one way on', () => {
   it('keeps the scene\'s own act, what its last act opened and a way out above every lens', async () => {
-    const t = await Tiny.start(pit, { horizon: [], party: [{ name: 'Wynn', raceId: 'human', classId: 'warrior' }] });
+    const t = await Tiny.start(pit, { horizon: ['conflict'], party: [{ name: 'Wynn', raceId: 'human', classId: 'warrior' }] });
     const kept = (lens: Lens) => (t.glance.lenses?.[lens]?.kept ?? []).map(k => k.label);
     const others = (draws: string) => (['things', 'people', 'places', 'time'] as Lens[])
       .filter(l => t.glance.lenses?.[l] && !t.glance.lenses[l].promoted.some(p => p.label === draws));

@@ -44,7 +44,7 @@ const asked = (t: Tiny) => {
 const app = (frame: Frame) => ({ state: { frame }, props: { query: new URLSearchParams() } }) as unknown as ReaderApp;
 describe('one question on the frame', () => {
   it('carries the scene\'s marks whatever the focus, the menu\'s own', async () => {
-    const t = await Tiny.start(lane, { horizon: ['probing'] });
+    const t = await Tiny.start(lane, { horizon: ['conflict', 'probing'] });
     const at = asked(t);
     expect(at.question.marks).toEqual(at.menu.marks);
     expect(at.question.marks!.place.length).toBeGreaterThan(0);
@@ -54,7 +54,7 @@ describe('one question on the frame', () => {
     expect(talking.question.marks).toEqual(at.question.marks!);
   });
   it('is what the painted page draws the scene\'s marks from', async () => {
-    const t = await Tiny.start(lane, { horizon: ['probing'] });
+    const t = await Tiny.start(lane, { horizon: ['conflict', 'probing'] });
     const { frame, question } = asked(t), page = app(frame), marks = question.marks!;
     expect(PlaceMark.facets(page)).toEqual(Fold.mark(marks.place, true)!);
     const read = Object.keys(marks.led).find(id => /tablet#look$/.test(id))!;
@@ -65,7 +65,7 @@ describe('one question on the frame', () => {
     expect(AtHand.leaves(page, { choices: look } as never).length).toBeGreaterThan(0);
   });
   it('carries every way from here whatever the focus, the menu\'s own, and the page\'s Go… reads them there', async () => {
-    const t = await Tiny.start(lane, { horizon: ['probing'] });
+    const t = await Tiny.start(lane, { horizon: ['conflict', 'probing'] });
     const at = asked(t);
     expect(at.question.ways).toEqual(at.menu.ways);
     expect(at.question.ways!.map(w => w.to)).toEqual([t.screen.exits[0]!.destination.id]);
@@ -74,7 +74,7 @@ describe('one question on the frame', () => {
     expect(asked(t).question.ways).toEqual(at.question.ways!);
   });
   it('carries the resting scene\'s menu and the books, which a client draws as they are', async () => {
-    const t = await Tiny.start(lane, { horizon: ['probing'] });
+    const t = await Tiny.start(lane, { horizon: ['conflict', 'probing'] });
     const at = asked(t), { marks, ways, books, lenses, ...resting } = at.menu, frame = at.frame;
     // Each lens over the place, the question's own (LensQuestion, OR-8098 rule 6), worked out with the menu.
     expect([at.question.marks, at.question.ways, at.question.books, at.question.lenses])

@@ -39,6 +39,16 @@ describe('the shared rules, as packages', () => {
   it('keeps the kernel reading nothing beyond itself: nothing of conflict, care, belongings or trade', () => {
     for (const k of packages.kernel) { expect(packages.requires(k)).toEqual([]); }
   });
+  it('declares nothing of a fight in the kernel: no act of it, and none of the words conflict has for one', () => {
+    const fight = ModuleParser.parse(readFileSync('data/rules/conflict.kyr', 'utf8'));
+    expect(fight.actions.map(a => a.id)).toEqual(['assail', 'attack']);
+    const words = new Set([...fight.actions.map(a => a.id), ...fight.relations.map(r => r.name)]);
+    for (const k of packages.kernel) {
+      const m = ModuleParser.parse(readFileSync(`data/rules/${k}.kyr`, 'utf8'));
+      expect([...m.actions.map(a => a.id), ...m.relations.map(r => r.name)].filter(n => words.has(n))).toEqual([]);
+      expect(m.actions.filter(a => a.resolve?.name === 'combat').map(a => a.id)).toEqual([]);
+    }
+  });
   it('says truly what each package reads of another: names that package declares', () => {
     for (const name of packages.names) {
       for (const [other, reads] of Object.entries(declaration.packages[name]!)) {
@@ -77,8 +87,8 @@ describe('the shared rules, as packages', () => {
     expect(packages.closure(['making'])).toEqual(['core', 'passages', 'people', 'needs', 'discovery', 'care',
       'belongings', 'dominion', 'making']);
     // Inhabitants read care's levelOf: a band outmatched would rather bargain (OR-8103).
-    expect(packages.closure(['inhabitants'])).toEqual(['core', 'passages', 'people', 'needs', 'discovery', 'care',
-      'dominion', 'inhabitants']);
+    expect(packages.closure(['inhabitants'])).toEqual(['core', 'conflict', 'passages', 'people', 'needs',
+      'discovery', 'care', 'dominion', 'inhabitants']);
     const t = await Declared.start('inhabitants');
     expect(t.campaign.module.relations.some(r => r.name === 'captured')).toBe(true);
     expect(t.campaign.module.relations.some(r => r.name === 'soldBy')).toBe(false);

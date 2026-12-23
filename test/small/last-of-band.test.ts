@@ -3,7 +3,7 @@ import { Tiny } from '../support/tiny';
 import type { CreatureStore } from '../../src/creature-store';
 
 // Each probe on the kernel and the packages it reads (OR-407).
-const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['conflict'], ...options });
 
 // A band is as many of it as still stand: three cave spiders are here, and down to the last of them it is one, "the
 // last of the cave spiders is here", where review A had "a cave spiders… is here" (T24-17).

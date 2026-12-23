@@ -6,7 +6,7 @@ import { PlayerView } from '../../src/presentation/player-view';
 import type { Asking } from '../../src/cli/terminal-input';
 
 // Each probe on the kernel and the packages it reads (OR-407).
-const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['conflict'], ...options });
 
 // A fight of some danger is the player's, turn by turn; once they judge it settled, one input presses it on to its end
 // by the company's tactics, unless it turns (the owner's headless review, 14 November, HP-05: after calling Edda,

@@ -1,0 +1,31 @@
+Module world_conflict "Falling on another, and the fight it starts" {
+  // A fight with a band its author says yields (Initially Assert yields(lads).) is a bout, not a killing: it is over at
+  // the first fall, and whoever fell gets up. Beaten, the band is routed; the company beaten is yielded to it. A band
+  // that breaks runs once half of it is down, and is routed. An author whose fight waits on the band's fall reads
+  // routed (the band stays able), and gives it a refuge to go to (Fair Weather's FWR-17, the Quiet in the Sky's
+  // QIS-04, the cold review's REV-16). Any other band fights to the death.
+  Relation routed(group). Relation yields(group). Relation breaks(group). Relation yielded(group, group).
+  // Who brought a band down, the last of it in a fight of theirs: the deed itself, whatever else it died of
+  // (Aftermath.felled). The fight's own lines tell it.
+  Relation felled(group, group) private.
+  // Who saw whom fall on whom (Witnesses).
+  Relation witnessedAttack(group, group, group).
+  // One the company is bound not to strike first (a card's vow: data/rules/arcana.kyr): it is not attacked while it
+  // has not fallen on the company.
+  Relation spares(group, group).
+  // Someone falling on another: on the company, it starts a fight there and then.
+  Relation assails(group, group).
+  Action assail(actor: group, prey: group, site: place) "Fall on {prey}" {
+    Description "Someone who means harm closes and attacks.".
+    Requires able(actor) and at(actor, site) and at(prey, site) and able(prey) and distinct(actor, prey)
+      and not peaceable(actor) and not allied(actor, prey) and not tolerates(actor, prey) and not company(actor).
+    On success { Assert assails(actor, prey). }
+    Seen "{actor} closes to attack.".
+  }
+  Action attack(actor: group, opponent: group, site: place) "Attack {opponent}" {
+    Description "Once it starts it goes on until one side is down or runs.".
+    Requires able(actor) and able(opponent) and distinct(actor, opponent) and at(actor, site) and reaches(actor, opponent)
+      and not peaceable(opponent) and not routed(opponent) and not yielded(opponent, actor) and not spares(actor, opponent).
+    Resolve combat(opponent).
+  }
+}

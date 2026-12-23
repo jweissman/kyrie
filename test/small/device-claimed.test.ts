@@ -7,7 +7,7 @@ import { Tiny } from '../support/tiny';
 // written as one.
 const hall = (body: string) => `Place hall "the hall" is room at 0, 0. Company party "You" of 1 at hall.
   Person engine "the engine" at hall { Role "an engine of the makers". ${body} Level 2. }`;
-const start = (body: string) => Tiny.start(hall(body), { horizon: [] });
+const start = (body: string) => Tiny.start(hall(body), { horizon: ['conflict'] });
 describe('a device claimed by its author', () => {
   it('is set where it stands when the catalog keeps it', async () => {
     const t = await start('Device turret.');

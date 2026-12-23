@@ -28,7 +28,7 @@ const attack = (t: Tiny) => t.journey.choices().find(c => /^attack\(/.test(c.com
 
 describe('a weary company\'s fights, in two galleries', () => {
   it('fights in one, walks on into the next, and fights again, kept and replayed alike', async () => {
-    const t = await Tiny.start(galleries, { horizon: ['services'] });
+    const t = await Tiny.start(galleries, { horizon: ['conflict', 'services'] });
     for (const wait of ['wait_for_dark', 'wait_watch']) { await t.perform(wait); }
     expect(t.world.test(ModuleWriter.call('weary', 'party'))).toBe(true);
     await t.perform('go(t__mouth,t__first)');
@@ -40,7 +40,7 @@ describe('a weary company\'s fights, in two galleries', () => {
     expect(second.combat.some(e => e.type === 'end')).toBe(true);
     expect(weary(t.session)).toEqual([]);
     expect(PlaySession.resume(t.session.checkpoint()).canonical()).toBe(t.session.canonical());
-    const replay = await Tiny.start(galleries, { horizon: ['services'] });
+    const replay = await Tiny.start(galleries, { horizon: ['conflict', 'services'] });
     await replay.session.replay(t.session.transcript.steps);
     expect(replay.session.canonical()).toBe(t.session.canonical());
   });

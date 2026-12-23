@@ -53,6 +53,7 @@ export class Tiny {
       ? { ...options, rules: horizon.manifest, own: options.own ?? horizon.canonless } : options);
     const tiny = horizon ? await horizon.within(started) : await started();
     tiny.horizon = horizon;
+    horizon?.peaceful(tiny.world);
     return tiny;
   }
   private static async started(kyr: string | readonly string[],

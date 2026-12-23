@@ -3,7 +3,7 @@ import { Tiny } from '../support/tiny';
 import { Played } from '../support/played';
 
 // Each probe on the kernel and the packages it reads (OR-407).
-const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['conflict'], ...options });
 
 // A kind with Hit Dice is met with their listed average however a world asks for it (the SRD adaptation briefing,
 // §1: a fixture makes the monster through every path and its hit points do not change with encounter rank). The

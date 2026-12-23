@@ -15,7 +15,7 @@ describe('the Short-Handed Passage, staged', () => {
     landing bound to pan.
 ${given}  }
 }`;
-  const start = (given = '', seed = 'tiny') => Tiny.start(quay(given), { horizon: ['probing'], seed });
+  const start = (given = '', seed = 'tiny') => Tiny.start(quay(given), { horizon: ['conflict', 'probing'], seed });
   const name = (t: Tiny, id: string) => t.campaign.module.entities.find(e => e.id === `tcrossing__${id}`)?.name;
   const ended = (t: Tiny) => t.world.related('reached').map(r => r.args[0]);
   const until = async (t: Tiny, done: () => boolean) => {

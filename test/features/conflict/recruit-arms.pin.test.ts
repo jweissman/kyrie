@@ -32,7 +32,7 @@ const ask = async (r: Runner, line: object): Promise<Said> => {
 };
 // Taken on, with the weapon she carries in hand before she joined: her calling's, from its table.
 const joined = async () => {
-  const t = await Tiny.start(inn, { horizon: ['belongings', 'services'] }), c = t.campaign;
+  const t = await Tiny.start(inn, { horizon: ['conflict', 'belongings', 'services'] }), c = t.campaign;
   const kit = c.readout.creatures.find(x => x.id === 't__thea_person')!.state.inventory ?? [];
   const weapon = kit.find(i => i.equipped && c.catalog.find(i.definition)?.weapon)!;
   t.journey.coin(20);

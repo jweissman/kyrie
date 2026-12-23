@@ -4,7 +4,7 @@ import { Runner } from '../../src/cli/runner';
 import { RunnerOffer } from '../../src/cli/runner-offer';
 
 // Each probe on the kernel and the packages it reads (OR-407).
-const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['probing'], ...options });
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['conflict', 'probing'], ...options });
 
 // The aim followed and its next step are one record, read by every client (US-07, PD-08): the aim, where its next step
 // was learned, and the step. At a1's Mistlake the brothers' errand had named only the place the company stood in, and

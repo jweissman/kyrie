@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 
 // Each probe on the kernel and the packages it reads (OR-407).
-const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['belongings'], ...options });
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['conflict', 'belongings'], ...options });
 
 // Where the aim waits on a fight, the fight is its next step, led red for its danger and gold for the aim; the way
 // back to the place the aim's words name is not (M21's playability list, PL-11). In the corn-store's rat-runs the

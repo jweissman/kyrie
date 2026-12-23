@@ -29,7 +29,7 @@ describe('the ravine, staged', () => {
     fellow bound to mab.
 ${given}  }
 }`;
-  const start = (given = '', seed = 'tiny') => Tiny.start(ruin(given), { horizon: [], seed });
+  const start = (given = '', seed = 'tiny') => Tiny.start(ruin(given), { horizon: ['conflict'], seed });
   const id = (local: string) => `tfall__${local}`;
   // The aim taken up, as the page's row does (its id the staging's, not the fragment's own).
   const take = (t: Tiny) => { Pursuit.follow(t.campaign, id('fallen_out')); t.look(); };
@@ -170,7 +170,7 @@ describe("the ravine's knot", () => {
   };
   // Lit, the salvager kept by you, the cut tried: Teague heard at the lip, and why the company is held known.
   const held = async (broken: string[]) => {
-    const t = await Tiny.start(ruin, { horizon: [], seed: 'tiny' });
+    const t = await Tiny.start(ruin, { horizon: ['conflict'], seed: 'tiny' });
     await played(t, broken, 'Feel through the scree for the lantern');
     Pursuit.follow(t.campaign, id('fallen_out'));
     t.look();

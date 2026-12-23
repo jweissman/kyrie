@@ -3,7 +3,7 @@ import { Journey } from '../src/session/journey';
 import { ModuleWriter } from 'kyr-lang';
 import { DangerSense } from '../src/presentation/danger-sense';
 
-// A fight that is not to the death, when its author says so (core.kyr: yields, breaks). Three village lads with their
+// A fight not to the death, when its author says so (conflict.kyr: yields, breaks). Three village lads with their
 // fists killed or were killed (Fair Weather's FWR-17); a sparring bout could only be a roll (the Quiet in the Sky's
 // QIS-04); a fight outlived its decision (the cold review's REV-16). Neither is any band's by default: authored fights
 // wait on a band's fall.

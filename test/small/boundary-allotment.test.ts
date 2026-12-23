@@ -33,10 +33,9 @@ describe('the allotment society, on the platform alone', () => {
     expect(t.campaign.readout.creatures.find(c => c.name === 'Robin Ashe')?.classId).toBe('commoner');
     expect(labels(t).filter(l => /torch|candle|pole|battleaxe|mail|attack|fight/i.test(l))).toEqual([]);
     expect(labels(t).filter(l => /dark|night/i.test(l))).toEqual([]);
-    // Nothing of care, belongings or rule over places installed under its talk. The kernel still declares the two acts
-    // of conflict (core's attack and assail, which the engine assumes: BX-02's remainder), never offered among people
-    // at peace (the labels above).
-    expect(t.campaign.module.actions.map(a => a.id).filter(id => /^(yield|take_item|eat|rest|buy|sell)/.test(id)))
+    // Nothing of a fight (OR-1580), care, belongings or rule over places installed under its talk.
+    expect(t.campaign.module.actions.map(a => a.id)
+      .filter(id => /^(attack|assail|yield|take_item|eat|rest|buy|sell)/.test(id)))
       .toEqual([]);
     expect(t.campaign.module.actions.length).toBeLessThan(40);
   });

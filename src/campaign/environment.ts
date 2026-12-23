@@ -30,7 +30,7 @@ export class Environment {
     const ground = this.heights.find(h => kinds.includes(h));
     return ground ? { ground } : {};
   }
-  // A band its author says yields, or breaks (core.kyr), fights so. Any other may lose heart once half of it is down,
+  // A band its author says yields, or breaks (conflict.kyr), fights so. Any other may lose heart once half is down,
   // if it is a band that can (Morale.shaken: thinking creatures), unless its module waits on its fall (FallAwaited)
   // or its temper is to fight to the end (savage, obedient).
   static terms(world: World, against?: string): Terms | undefined {

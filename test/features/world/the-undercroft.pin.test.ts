@@ -33,7 +33,7 @@ describe('the undercroft, staged', () => {
     fellow bound to cai.
 ${given}  }
 }`;
-  const start = (given = '', seed = 'tiny') => Tiny.start(shrine(given), { horizon: [], seed });
+  const start = (given = '', seed = 'tiny') => Tiny.start(shrine(given), { horizon: ['conflict'], seed });
   const id = (local: string) => `tstorm__${local}`;
   // The aim taken up, as the page's row does (its id the staging's, not the fragment's own).
   const take = (t: Tiny) => { Pursuit.follow(t.campaign, id('shut_in_out')); t.look(); };
@@ -160,7 +160,7 @@ describe("the undercroft's knot", () => {
   };
   // Lit, the novice kept by you, the trapdoor tried: the keeper heard over it, and why the company is held known.
   const held = async (broken: string[]) => {
-    const t = await Tiny.start(shrine, { horizon: [], seed: 'tiny' });
+    const t = await Tiny.start(shrine, { horizon: ['conflict'], seed: 'tiny' });
     await played(t, broken, 'Feel along the wall for the lamp');
     Pursuit.follow(t.campaign, id('shut_in_out'));
     t.look();

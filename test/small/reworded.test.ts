@@ -136,7 +136,7 @@ describe('reworded, the game the same', () => {
   });
   it('names one of a band by the role it was numbered by, whatever each is called', async () => {
     const t = await Tiny.start(`Place yard "the yard" is room. Company party "You" of 1 at yard. Goal false.
-      Person toll "the men at the bar" at yard { Role "a footpad". Ancestry human. Level 1. Numbers 2. }`, { horizon: [] });
+      Person toll "the men at the bar" at yard { Role "a footpad". Ancestry human. Level 1. Numbers 2. }`, { horizon: ['conflict'] });
     const { campaign } = t, band = campaign.tickState.definition.actors.find(a => a.id === 't__toll')!;
     const renamed = Object.create(campaign, { readout: { value: { ...campaign.readout,
       creatures: campaign.readout.creatures.map((c, i) => ({ ...c, name: `One of them, ${i}` })) } } }) as typeof campaign;
@@ -176,7 +176,7 @@ describe('installed, the game the same whatever it is called', () => {
   it('says who someone is apart from their name, a comma in it or none', async () => {
     const t = await Tiny.start(`Place yard "the yard" is room at 0, 0. Company party "You" of 1 at yard.
       Person rook "Rook" at yard { Role "a sentry". Ancestry human. Level 1. }
-      Person band "Three, in grey" at yard { Ancestry human. Level 1. } Goal false.`, { horizon: [] });
+      Person band "Three, in grey" at yard { Ancestry human. Level 1. } Goal false.`, { horizon: ['conflict'] });
     expect(PlayerView.observe(t.campaign).present.filter(p => p.type === 'group').map(p => [p.name, p.role]))
       .toEqual([['Rook, a sentry', 'a sentry'], ['Three, in grey', undefined]]);
   });

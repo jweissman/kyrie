@@ -996,6 +996,7 @@ registers' readers take from it (the views, the gate, the pace, the census, an i
 | OR-1561 | A move aimed from a kind opened in a fight (a spell… | closed (27 Nov): test/small/whom-in-place | P2 |  |
 | OR-1563 | Whom to strike stood away from the menu on a wide screen:… | closed (27 Nov): test/small/whom-in-place | P1 |  |
 | OR-1564 | test/fight-geometry-browser holds nothing on main: its walk to the rats pressed Bask's… | closed (r5) · 27 Nov: test/fight-geometry-browser | P2 | fights |
+| OR-1580 | The kernel still declares the two acts of conflict (split from BX-02) | closed (28 Dec, conflict-1228): test/small/rule-packages | P1 | architecture |
 | OR-1600 | A move re-grounds most of what the company may do to find… | closed (27 Nov, perf2-1127): test/small/grounding-by-place | P1 |  |
 | OR-1601 | The screen's chart is worked out again on 44 of the golden… | closed (27 Nov, perf2-1127): test/small/chart-kept-here | P2 |  |
 | OR-1620 | The five expeditions' delver took up nothing but coins: its policy took… | closed (27 Nov): test/small/expedition-answers | P1 |  |

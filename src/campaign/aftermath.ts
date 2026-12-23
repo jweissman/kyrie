@@ -10,7 +10,7 @@ export class Aftermath {
     return this.felled(this.rout(Exposure.record(before, Witnesses.record(before, after, action, events), action,
       events), action, events), action, events);
   }
-  // Who brought a band down (the shared rules' felled(group, group), core.kyr): the world's record of a fight the
+  // Who brought a band down (the shared rules' felled(group, group), conflict.kyr): the world's record of a fight the
   // company won to the last of its foes, and never of a band that died by anything else (a Slay, a trap, another's
   // fight), so that a deed is claimed by the fight that did it, not by a trophy picked up (CR-01, the hunter's
   // career: "the world's record of what actually happened").

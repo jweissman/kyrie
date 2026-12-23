@@ -3,6 +3,7 @@
   "kernel": ["core", "passages", "people", "discovery"],
   "packages": {
     "core": {},
+    "conflict": {},
     "passages": {},
     "people": {},
     "needs": {},
@@ -28,6 +29,7 @@
     "dominion": {},
     "probing": {},
     "inhabitants": {
+      "conflict": "assails, routed, yielded: a band falls on the company, and how it ended",
       "dominion": "captured: whom a seizing creature has taken",
       "care": "levelOf: a band outmatched would rather bargain (OR-8103)"
     },
@@ -56,6 +58,7 @@
       "belongings": "forSale: surveys exclude goods offered for sale"
     },
     "arcana": {
+      "conflict": "assails, spares, yields: a vow not to strike first, until one falls on the company",
       "needs": "eats, nextMeal, sleeps, weary, lastSlept: a black card's hunger, fever and watch",
       "care": "quality, by_one, companion: what a card teaches, kept (endow); the Hermit's companions counted",
       "belongings": "wearing: the card worn is a table's leader"

@@ -13,7 +13,7 @@ describe('the Silent Bell, staged', () => {
     keeper bound to sount.
 ${given}  }
 }`;
-  const start = (given = '', seed = 'tiny') => Tiny.start(town(given), { horizon: [], seed });
+  const start = (given = '', seed = 'tiny') => Tiny.start(town(given), { horizon: ['conflict'], seed });
   const name = (t: Tiny, id: string) => t.campaign.module.entities.find(e => e.id === `tbellnight__${id}`)?.name;
   const ended = (t: Tiny) => t.world.related('reached').map(r => r.args[0]);
   const learn = async (t: Tiny) => {

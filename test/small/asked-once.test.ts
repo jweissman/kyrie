@@ -22,7 +22,7 @@ const yard = `
   Company party "You" of 1 at yard.`;
 describe('what a client remembers', () => {
   it('draws a person attended to as the engine\'s question of a talk with them, nothing of its own', async () => {
-    const t = await Tiny.start(yard, { horizon: [] });
+    const t = await Tiny.start(yard, { horizon: ['conflict'] });
     const frame = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as Frame) as Frame;
     const who = t.screen.people[0]!.id;
     for (const trading of [false, true]) {

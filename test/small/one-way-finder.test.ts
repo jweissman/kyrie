@@ -9,7 +9,7 @@ import { Played } from '../support/played';
 
 // Each probe on the kernel and the packages it reads (OR-407); on the earned stage, a map of the land carried: the
 // way across the country is the map's, and with no map carried the gold's step across is said, not gold (OR-7112).
-const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], earned: true, ...options });
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['conflict'], earned: true, ...options });
 
 // One way-finder (AR-21): the gold's step, the itinerary's legs and the way the map draws are one way, laid over the
 // ways the company knows by the minutes they take, a road taken only where it is the quicker. A row of six stretches

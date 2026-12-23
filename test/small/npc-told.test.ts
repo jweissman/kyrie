@@ -3,7 +3,7 @@ import { Tiny } from '../support/tiny';
 import { PlayerView } from '../../src/presentation/player-view';
 
 // Each probe on the kernel and the packages it reads (OR-407).
-const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['conflict'], ...options });
 
 // What someone else is seen to do is told in its author's words, or not at all (NP-13, UNT-108): an act with no Seen of
 // its own had gone into the story under its label, the player's imperative after whoever did it ("The raiding party:

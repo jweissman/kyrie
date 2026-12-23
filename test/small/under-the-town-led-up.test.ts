@@ -37,7 +37,7 @@ const town = `
 
 describe('under a town, gone through', () => {
   it('leads up by the way open, marked, never into the crypt to listen at a barred stair', async () => {
-    const t = await Tiny.start(town, { horizon: ['probing', 'services'], party: [{ name: 'Thora', raceId: 'dwarf', classId: 'warrior' }] });
+    const t = await Tiny.start(town, { horizon: ['conflict', 'probing', 'services'], party: [{ name: 'Thora', raceId: 'dwarf', classId: 'warrior' }] });
     await t.perform('light_item(t__party_1__torch)');
     for (const way of ['go(t__mouth,t__adit)', 'go(t__cut,t__hall)', 'go(t__arch,t__crypt)', 'go(t__arch,t__hall)']) {
       await t.perform(way);

@@ -11,7 +11,7 @@ describe('a kind named by its base and overlay', () => {
       ['cave_spider', 'spider/great/cave'], ['earth_elemental', 'elemental/earth_element'], ['iron_golem', 'golem/iron']];
     const world = (i: 0 | 1) => Tiny.start(`Module t "x" {\n  Place room "the room" is room at 0, 0.\n`
       + `  Company party "You" of 1 at room.\n${pairs.map((p, n) => `  Person p${n} "the beasts" at room {`
-        + ` Role "a beast". Species ${p[i]}. Numbers 2. Level 1. }`).join('\n')}\n}`, { horizon: [], seed: 'composed' });
+        + ` Role "a beast". Species ${p[i]}. Numbers 2. Level 1. }`).join('\n')}\n}`, { horizon: ['conflict'], seed: 'composed' });
     const made = async (i: 0 | 1) => ((await world(i)).campaign.readout.creatures as unknown as { id: string }[])
       .map(c => JSON.stringify(c));
     const [was, is] = [await made(0), await made(1)];

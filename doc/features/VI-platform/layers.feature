@@ -74,6 +74,16 @@ Feature: Architecture and layers
     Test: is said by the gain the engine grants for it, and kept by its name
     Sources: AR-05 (ar05-1201)
 
+  Scenario: The kernel declares nothing of a fight: its two acts and their words are a package a world names
+    Spec: test/small/rule-packages.test.ts
+    In: the shared rules, as packages
+    Test: declares nothing of a fight in the kernel: no act of it, and none of the words conflict has for one
+    Sources: BX-02's remainder; data/rules/conflict.kyr holds attack and assail, and routed, yields, breaks, yielded,
+      felled, witnessedAttack, spares and assails; inhabitants and arcana name it, and the standard set keeps its order.
+      Who is hostile to whom, at peace, or lets another be stays in the kernel, which talk and trade read. The
+      allotment society is installed with no act of a fight. A tiny world with someone who could be fought and no
+      conflict on its horizon is refused, for the fight would only be missing (OR-1580)
+
   @OR-2230 @P2 @requirement
   Scenario: Kyr is a package of its own, imported by its one entry
     Wanted: Kyr had no package of its own: src/lang, which imports nothing of Kyrie, was read by deep imports into its
@@ -268,16 +278,6 @@ Feature: Architecture and layers
       "might be the most powerful thing we can do immediately": the next maturity commission after the frame tree's
       increments
     When: M22-beta, Instruments
-
-  @OR-1580 @P1 @requirement
-  Scenario: The kernel still declares the two acts of conflict (split from BX-02)
-    Wanted: The kernel still declares the two acts of conflict (split from BX-02): core's attack and assail, which the
-      engine assumes in some fifty places, so a world of talk and votes is installed with a fight's acts it never
-      offers (the allotment society: core's attack and assail, and core reading passages' reaches for them). Wanted:
-      the acts of conflict in a package of their own, the engine asking whether a world declares them, the kernel then
-      declaring nothing of a fight | BX-02's remainder; test/small/boundary-allotment, test/small/rule-packages
-    Status: open (27 Nov)
-    When: M22-beta, maturity, separation
 
   @OR-1840 @P1 @direction
   Scenario: One statement grammar, the rest of OR-1333 after its `If` slice

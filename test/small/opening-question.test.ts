@@ -21,7 +21,7 @@ const asked = (t: Tiny) => {
   return QuestionAsked.settle(t.session, { screen: t.screen, leaf: t.leaf } as Frame);
 };
 const opening = async (meeting: boolean) => {
-  const t = await Tiny.start(yard, { pages: true, horizon: [] });
+  const t = await Tiny.start(yard, { pages: true, horizon: ['conflict'] });
   const answer = asked(t).resting!.choices.find(c => c.command && !Focusing.is(c.command))!;
   const told: Told = { title: 'Coming home', beats: ['The letter is in your coat.', 'The yard opens before you.'],
     on: Prologue.onward, ...meeting ? { meeting: { who: 'ostler', name: 'the ostler', text: 'The ostler waves you over.',
@@ -64,7 +64,7 @@ describe('a new game\'s opening', () => {
     expect(asked(t).opening?.page).toEqual({ kind: 'after' });
   });
   it('is told only by the host that tells it apart: replayed with no opening, its commands change nothing', async () => {
-    const t = await Tiny.start(yard, { pages: true, horizon: [] });
+    const t = await Tiny.start(yard, { pages: true, horizon: ['conflict'] });
     await Played.perform(t.session, 'focus:opening:1');
     expect(t.session.focus).toEqual({ kind: 'place' });
     expect(asked(t).opening).toBeUndefined();

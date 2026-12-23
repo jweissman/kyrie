@@ -19,7 +19,7 @@ describe('the canon\'s names', () => {
   afterAll(async () => { await rm(dir, { recursive: true, force: true }); });
   it('says a relation or measure the shared rules or the engine name, and a rule and an ending of one name', () => {
     expect(CanonicalNames.shadows(dir)).toEqual([
-      "Relation yields (site.kyr) is the shared rules' Relation (core.kyr): name its own otherwise",
+      "Relation yields (site.kyr) is the shared rules' Relation (conflict.kyr): name its own otherwise",
       "Measure hour (site.kyr) is the engine's clock: name its own otherwise"]);
     expect(CanonicalNames.doubled(dir)).toEqual(['step_again: an Ending (endings.kyr) and a Rule (site.kyr), one rule'
       + ' to the engine']);

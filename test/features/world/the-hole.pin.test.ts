@@ -29,7 +29,7 @@ describe('the hole, staged', () => {
     fellow bound to wat.
 ${given}  }
 }`;
-  const start = (given = '', seed = 'tiny') => Tiny.start(farm(given), { horizon: [], seed });
+  const start = (given = '', seed = 'tiny') => Tiny.start(farm(given), { horizon: ['conflict'], seed });
   const id = (local: string) => `tarmy__${local}`;
   // The aim taken up, as the page's row does (its id the staging's, not the fragment's own).
   const take = (t: Tiny) => { Pursuit.follow(t.campaign, id('hidden_out')); t.look(); };
@@ -113,7 +113,7 @@ ${given}  }
   // Hob a bout (yields, OR-7913), the fight cannot fell the one who plays, and is led (OR-2091's ground is gone); the
   // drummer's sure word stands beside it (OR-2661), and taken, gives the tassel as the talk does.
   it('offers a mage the drummer\'s word beside the bout with Hob', async () => {
-    const t = await Tiny.start(farm(), { horizon: [], seed: 'tiny',
+    const t = await Tiny.start(farm(), { horizon: ['conflict'], seed: 'tiny',
       party: [{ name: 'Odo', raceId: 'human', classId: 'mage' }] });
     await t.play('Put your eye to the gap in the hurdle');
     take(t);
@@ -212,7 +212,7 @@ ${given}  }
   };
   // Lit, the drummer kept by you, the hurdle tried: Hob heard on the horse, and why the company is held known.
   const held = async (broken: string[]) => {
-    const t = await Tiny.start(farm(), { horizon: [], seed: 'tiny' });
+    const t = await Tiny.start(farm(), { horizon: ['conflict'], seed: 'tiny' });
     await played(t, broken, 'Put your eye to the gap in the hurdle');
     Pursuit.follow(t.campaign, id('hidden_out'));
     t.look();

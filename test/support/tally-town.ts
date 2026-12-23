@@ -13,7 +13,7 @@ import type { DeepLayout } from '../../src/world/deep/deep-layout';
 const room = (id: string, level: number, x: number, name: string) => ({ id, level, role: id, x, y: 1, name, scene: '',
   lit: false });
 export class TallyTown {
-  static readonly horizon = ['bonds', 'station', 'services', 'belongings', 'needs', 'care', 'probing'];
+  static readonly horizon = ['conflict', 'bonds', 'station', 'services', 'belongings', 'needs', 'care', 'probing'];
   static readonly layout: DeepLayout = { site: 'oak_ud', links: [], levels: [
     { id: 'oak_ud_one', index: 0, name: 'the first level', flooded: false, rooms: [room('oak_ud_a', 0, 0, 'the mouth'),
       room('oak_ud_b', 0, 1, 'the passage'), room('oak_ud_c', 0, 2, 'the far room')] },

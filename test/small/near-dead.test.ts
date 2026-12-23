@@ -14,7 +14,7 @@ const yard = (dies: boolean) => `
   Observe y at yard when true "A shearing yard.".
   Goal false.`;
 const told = async (dies: boolean) => {
-  const t = await Tiny.start(yard(dies), { horizon: ['care'] });
+  const t = await Tiny.start(yard(dies), { horizon: ['conflict', 'care'] });
   await t.perform('wait_hour');
   return (t.leaf.exchange?.lines ?? []).map(l => l.text);
 };
@@ -40,7 +40,7 @@ describe('one who is dead', () => {
       ${dies ? 'Rule gaffer_dies when not dead(gaffer) { Slay gaffer. }' : ''}
       Goal false.`;
     const taken = async (dies: boolean) => {
-      const t = await Tiny.start(den(dies), { horizon: ['belongings'] });
+      const t = await Tiny.start(den(dies), { horizon: ['conflict', 'belongings'] });
       await t.perform('wait');
       await t.perform('take_item(t__chalice,t__member_party_1)');
       return (t.leaf.exchange?.lines ?? []).map(l => l.text).join(' ');

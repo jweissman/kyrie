@@ -41,7 +41,7 @@ ${given}  }
     Result "The clamp sends a low blue smoke across the gate, and the weigh-men follow the wrong plume.".
   }
 }`;
-  const start = (given = '', leader = 'brice') => Tiny.start(place(given, leader), { pages: true, horizon: ['canon', 'belongings'], seed: 'tiny' });
+  const start = (given = '', leader = 'brice') => Tiny.start(place(given, leader), { pages: true, horizon: ['conflict', 'canon', 'belongings'], seed: 'tiny' });
   const name = (t: Tiny, id: string) => t.campaign.module.entities.find(e => e.id === `tcount__${id}`)?.name;
   const begun = async (t: Tiny) => { t.journey.assert('befell', 'ash_count_begun'); await t.play('=+1'); };
   const here = (t: Tiny, who: string) => t.journey.holds('at', `t__${who}`, 't__gate');
@@ -112,7 +112,7 @@ ${given}  }
     expect(await refused('    Given chorus "A grey board.".\n'))
       .toMatch(/gives chorus, which ash-count's tables do not draw/);
     expect(await Tiny.start(place().replace('dealt_with bound to tDealt.', 'dealt_with bound to tNothing.'),
-      { pages: true, horizon: ['canon', 'belongings'], seed: 'tiny' }).then(() => 'loaded', (e: Error) => e.message))
+      { pages: true, horizon: ['conflict', 'canon', 'belongings'], seed: 'tiny' }).then(() => 'loaded', (e: Error) => e.message))
       .toMatch(/binds dealt_with to tNothing, which this module does not declare/);
   }, 10000);
 });

@@ -47,7 +47,7 @@ ${stagings}
     keeper bound to dyce.
     Given terrain "moor".
   }`;
-  const start = (stagings: string, seed = 'tiny') => Tiny.start(town(stagings), { horizon: [], base, seed });
+  const start = (stagings: string, seed = 'tiny') => Tiny.start(town(stagings), { horizon: ['conflict'], base, seed });
   const label = (t: Tiny, id: string) => t.campaign.module.entities.find(e => e.id === id)?.name;
 
   it('installs the situation after the module, its roles bound to the module\'s own', async () => {

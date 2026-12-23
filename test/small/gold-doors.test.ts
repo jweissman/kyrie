@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 
 // Each probe on the kernel and the packages it reads (OR-407).
-const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['conflict'], ...options });
 
 // At the place an aim is about, a door off it is not the aim's for being a door not yet gone through (M21's
 // playability list, PL-12): at Highburgh's bailey, where the fevered child is, the gold had gone through every door on

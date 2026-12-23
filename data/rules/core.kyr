@@ -84,22 +84,12 @@ Module world_core "Bodies, places, time and the shared catalog" {
   // holds with the one looking as its viewer. Computed, as within is: never asserted (OR-8041).
   Relation sees(group, entity).
   Relation closed(place). Relation indoors(place). Relation settled(place).
-  Relation peaceable(group). Relation routed(group).
-  // A fight with a band its author says yields (Initially Assert yields(lads).) is a bout, not a killing: it is over at
-  // the first fall, and whoever fell gets up. Beaten, the band is routed; the company beaten is yielded to it. A band
-  // that breaks runs once half of it is down, and is routed. An author whose fight waits on the band's fall reads
-  // routed (the band stays able), and gives it a refuge to go to (Fair Weather's FWR-17, the Quiet in the Sky's
-  // QIS-04, the cold review's REV-16). Any other band fights to the death.
-  Relation yields(group). Relation breaks(group). Relation yielded(group, group).
-  // Who brought a band down, the last of it in a fight of theirs: the deed itself, whatever else it died of
-  // (Aftermath.felled). The fight's own lines tell it.
-  Relation felled(group, group) private.
+  Relation peaceable(group).
   // A company told of a band before it goes to meet it (the deep's newcomers, as a town has it) meets it ready, as one
   // that drew it out and waited for it does (inhabitants.kyr's awaits; Environment), for as long as the band stands.
   Relation forewarned(group, group).
   Rule forewarning_over when forewarned(?c, ?g) and not able(?g) { Retract forewarned(?c, ?g). }
   Relation dark().
-  Relation witnessedAttack(group, group, group).
   Relation refusesService(group, group).
   Relation capable(group, capability). Relation brings(member, capability).
   // What the company can do for a while by what it has done, not by what it carries (a brand lit at the ox fire and
@@ -111,9 +101,6 @@ Module world_core "Bodies, places, time and the shared catalog" {
   // stealth, the High Priestess's deceit; data/rules/arcana.kyr): while it is renounced the company is not capable of
   // it, and no act that asks it is offered.
   Relation renounced(group, capability).
-  // One the company is bound not to strike first (a card's vow: data/rules/arcana.kyr): it is not attacked while it
-  // has not fallen on the company.
-  Relation spares(group, group).
   Rule grant_ends when granted(?c, ?k) and grantedUntil(?c, ?k) >= 1 and watch(clock) >= grantedUntil(?c, ?k) {
     Retract granted(?c, ?k).
   }
@@ -151,8 +138,6 @@ Module world_core "Bodies, places, time and the shared catalog" {
   // Where one makes its home (inhabitants: a defensive band fights only for it), read by the kernel's other packages
   // too: what lies there is not gathered up with the rest (belongings' pile, OR-1870).
   Relation lair(group, place).
-  // Someone falling on another: on the company, it starts a fight there and then.
-  Relation assails(group, group).
   // Someone stopping another where they stand (a challenge, a hold-up): on the company, whatever it was doing is
   // broken off, and it must deal with them.
   Relation halts(group, group).
@@ -289,18 +274,5 @@ Module world_core "Bodies, places, time and the shared catalog" {
     Description "Until someone comes or goes, or something changes here; or until the day turns. It mends no wound.".
     Requires able(actor). Time untilTurn(clock). Interrupted when threatened(actor). Watchful.
     Result "Nothing comes, and nothing changes. The hours go by.".
-  }
-  Action assail(actor: group, prey: group, site: place) "Fall on {prey}" {
-    Description "Someone who means harm closes and attacks.".
-    Requires able(actor) and at(actor, site) and at(prey, site) and able(prey) and distinct(actor, prey)
-      and not peaceable(actor) and not allied(actor, prey) and not tolerates(actor, prey) and not company(actor).
-    On success { Assert assails(actor, prey). }
-    Seen "{actor} closes to attack.".
-  }
-  Action attack(actor: group, opponent: group, site: place) "Attack {opponent}" {
-    Description "Once it starts it goes on until one side is down or runs.".
-    Requires able(actor) and able(opponent) and distinct(actor, opponent) and at(actor, site) and reaches(actor, opponent)
-      and not peaceable(opponent) and not routed(opponent) and not yielded(opponent, actor) and not spares(actor, opponent).
-    Resolve combat(opponent).
   }
 }

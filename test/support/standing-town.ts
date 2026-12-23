@@ -9,7 +9,7 @@ import { ModuleWriter } from 'kyr-lang';
 // it reads: the bonds, the shrine's devotion and the store's services.
 export const even: Nature['grades'] = { empathy: 3, integrity: 3, faith: 3, wit: 3, demeanor: 3 };
 export class StandingTown {
-  static readonly horizon = ['bonds', 'devotion', 'services', 'belongings', 'probing'];
+  static readonly horizon = ['conflict', 'bonds', 'devotion', 'services', 'belongings', 'probing'];
   static nature(role: string, nature = 'guardian', grades: Partial<Nature['grades']> = {}): Nature {
     return { nature, role, grades: { ...even, ...grades } };
   }
