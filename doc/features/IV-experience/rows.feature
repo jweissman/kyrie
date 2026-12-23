@@ -1223,7 +1223,14 @@ Feature: Rows, lenses and the frame
   @OR-8547 @P1 @defect
   Scenario: No icon in a menu row's label; a pre-production build fails on one
     Wanted: Icons are mixed into the labels of menu rows, which the design system forbids. Acceptance: a label holding a glyph or an icon is refused by the engine's row check, and in a pre-production build (a query flag the browser walk sets) the page throws, so that one quick browser walk meets it and fails | the owner, 13 December, night (asks/2026-12-13-coins-rest-combat-options.md (archived: docs-decisions-2026-12-28))
-    Status: open (13 Dec)
+    Spec: test/small/row-contract.test.ts
+    In: the one row is made with its indicator and no sign of its own in its words
+    Test: refuses a sign among the letters, in the engine's check and the page's, and every browser walk is strict
+    Status: closed (28 Dec, defects-1228): a label holding a glyph or an icon is refused by the engine's row check
+      (Worded.signed: a page's rows before play, and a frame's in test/frame-words); every row's emblem or figure is
+      drawn beside its words, right of them, where it had stood in the label (ChoiceRow.Parts); and a build walked
+      before it ships throws at the first such row, by the query flag every browser walk now sets (?strict:
+      MonoBrowser.dressed, the contact sheets' too) · before: open (13 Dec)
     How: the label rule in the engine's rows (every selectable row has an intelligible label), and a strict mode for the page the walks turn on
     When: M22-beta, Game
 
