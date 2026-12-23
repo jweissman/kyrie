@@ -3,6 +3,9 @@ import { RunnerOffer } from '../../src/cli/runner-offer';
 import type { TerminalMarks } from '../../src/cli/terminal-marks';
 import type { Offered } from '../../src/cli/runner';
 import { QuantityWalks } from '../../scripts/quantity/walks';
+import { RunnerFidelity } from '../../src/cli/runner-fidelity';
+import { PlaySession } from '../../src/session/play-session';
+import { Tiny } from '../support/tiny';
 
 // A mark borne toward where a row leads is witnessed by what it leads to (OR-9501: a talk's leave bears the aim's step,
 // in gold, its witness the step's): the runner's row carries the witnesses its mark was made of, and the world gate's
@@ -20,5 +23,30 @@ describe('a row witnessed by what its mark was made of', () => {
     const keys = (QuantityWalks as unknown as { keys(o: Offered): string[] }).keys(row);
     expect(keys).toContain('go(green,lane)');
     expect((QuantityWalks as unknown as { keys(o: Offered): string[] }).keys(leave)).not.toContain('go(green,lane)');
+  });
+});
+
+// A danger is run whether or not it strikes (OR-10744's census: the way felt along in the dark, red, had read as a
+// promise broken wherever the save was made): kept where it struck, and on the one roll else.
+describe('a risk run, judged by the one roll a copy of the world replays', () => {
+  const cellar = (against: number) => Tiny.start(`
+    Place cellar "the cellar" is room at 0, 0.
+    Hazard fall "A fall on the steps" means { Deal (1) physical damage to ally unless dexterity save against (${against}). }
+    Action climb(actor: group, whoever: member) "Climb the broken steps; {whoever} goes first" {
+      Requires able(actor) and at(actor, cellar) and memberOf(whoever, actor) and awake(whoever).
+      Resolve expose(fall, whoever).
+      On success { Assert climbed(actor). }
+    }
+    Relation climbed(group).
+    Company party "You" of 1 at cellar.
+    Goal false.`, { horizon: ['services'] });
+  const judged = async (against: number) => {
+    const t = await cellar(against), save = t.campaign.save();
+    const act = t.glance.offer!.primary.concat(t.glance.offer!.rest).find(o => o.command?.includes('climb('))!;
+    const press = { label: act.label, command: act.command!, aspect: 'danger' as const, reach: 'now' as const };
+    return (await RunnerFidelity.judge([press], () => PlaySession.fromSave(structuredClone(save))))[0]!.verdict;
+  };
+  it('is kept where it strikes, and a chance where the save is made', async () => {
+    expect([await judged(40), await judged(0)]).toEqual(['kept', 'chance']);
   });
 });

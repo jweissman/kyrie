@@ -248,8 +248,10 @@ export type Source = 'perception' | 'testimony' | 'reading' | 'memory' | 'infere
 // along a way (distant), worked out (inferred), or possible and no more (uncertain).
 export type Signal = 'immediate' | 'latent' | 'distant' | 'inferred' | 'uncertain';
 // One aspect's justification: its source and signal, the words the interface is entitled to say of it, and the known
-// fact or the one it came from, where there is one.
-export interface Ground { aspect: Aspect; source: Source; signal: Signal; said: string; fact?: string; from?: string }
+// fact or the one it came from, where there is one. courtesy: said of whoever or whatever is there, whatever the
+// company knows (GroundRules.courtesy).
+export interface Ground { aspect: Aspect; source: Source; signal: Signal; said: string; fact?: string; from?: string;
+  courtesy?: true }
 // A claim the engine could make and the company has no grounds for: by the witness's id, the aspect, the words it is
 // drawn by, and why it is unjustified.
 export interface Unjustified { id: string; aspect: Aspect; label: string; why: string }

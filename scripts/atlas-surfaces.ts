@@ -15,8 +15,10 @@ import type { Pressed } from '../src/presentation/presses';
 // question the engine asks, as a client draws it, and nothing reckoned of a mark here.
 export type Surface = 'page' | 'within' | 'lens row' | 'lens' | 'diamond' | 'way' | 'map' | 'likeness';
 export interface Marked { surface: Surface; row: string; leaves: Leaf[] }
-// One aspect a row is marked with: where the mark says it is kept, and the presses any one of which keeps it.
-export interface Drawn { surface: Surface; row: string; aspect: Aspect; reach: Reach; presses: Pressed[] }
+// One aspect a row is marked with: where the mark says it is kept, whether the company knows it or it is the Atlas's
+// courtesy alone (GroundRules.courtesy, OR-10744), and the presses any one of which keeps it.
+export interface Drawn { surface: Surface; row: string; aspect: Aspect; reach: Reach; by: 'known' | 'courtesy';
+  presses: Pressed[] }
 type Act = Pick<Promoted, 'choice' | 'command' | 'inside' | 'aspects' | 'subject'>;
 
 export class AtlasSurfaces {
@@ -63,11 +65,19 @@ export class AtlasSurfaces {
     const aspects = [...new Set(leaves.flatMap(l => l.witnesses.flatMap(w => w.aspects)))];
     return aspects.flatMap(aspect => {
       const reach = Fold.reach(row, leaves, aspect);
-      const presses = leaves.flatMap(l => l.witnesses).filter(w => w.aspects.includes(aspect))
-        .flatMap(w => this.pressed(w, aspect));
-      return reach ? [{ surface, row, aspect, reach, presses: [...new Map(presses.map(p => [p.leaf ?? p.command, p]))
-        .values()] }] : [];
+      const bears = leaves.flatMap(l => l.witnesses).filter(w => w.aspects.includes(aspect));
+      const presses = bears.flatMap(w => this.pressed(w, aspect));
+      return reach ? [{ surface, row, aspect, reach, by: this.by(bears, aspect, presses),
+        presses: [...new Map(presses.map(p => [p.leaf ?? p.command, p])).values()] }] : [];
     });
+  }
+  // By courtesy, where every ground of it is: its witnesses' own, and (a likeness's, a place's on the map) the acts'
+  // they stand for.
+  private by(bears: readonly Witness[], aspect: Aspect, presses: readonly Pressed[]): Drawn['by'] {
+    const held = this.frame.leaf.glance?.grounds ?? {};
+    const grounds = [...bears.flatMap(w => w.grounds ?? []), ...presses.flatMap(p => [p.label, p.command, p.leaf]
+      .flatMap(id => (id && held[id]) || []))].filter(g => g.aspect === aspect);
+    return grounds.length && grounds.every(g => g.courtesy) ? 'courtesy' : 'known';
   }
   // The acts a witness of an aspect stands for: an opener's, each act within it that bears it; a likeness's, each of
   // the acts with them that does; what is perceived along a way, the way's.
