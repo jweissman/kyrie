@@ -11,8 +11,54 @@ this branch** (seven small changes in src/campaign, below). A head for every one
 its own files, installs at the start and takes the census's `absent` from 59 to 0 on s0. Its whole joins it later and
 leaves the same world as the whole installed alone, for all 59. **The heads are not yet drawn into the world**: at
 today's footprint they would add 3 s to a warm start and about 47 MB to the heap the world keeps. Two maturity rows
-shrink that first (OR-9820, OR-9821). The wiring is three lines (below). (28 December: a start and a decision are
-now cheap enough, and the heap is what stops it: the next two sections.)
+shrink that first (OR-9820, OR-9821). The wiring is three lines (below). (28 December: **they are drawn**: the
+next section.)
+
+## 28 December · The heads drawn into every world (OR-9541)
+
+Every world a life begins in now holds the heads of its adventures: on s0 none of the 59 is absent, where all were.
+They are made once, as the site and the bundles are built, and no page lowers an adventure.
+
+**Made ahead.** `bun scripts/heads-build.ts` makes them and keeps them for the tree (`HeadsFile`, under
+node_modules/.cache, by the content of the engine and data that made them). `HeadDrafts` reads them at each start and
+gives them the world's own seed. The engine's build makes them if they are not made (`SiteBuild.heads`) and holds them as text
+(web/heads.generated.json, `WorkerHeads`), so that a page opened from a file has them too. A tree changed since makes
+them again at its first world: some 3 s where the adventures' lowerings are kept, 20 to 28 s where nothing is. CI makes
+them in a step of their own, before any spec's clock runs.
+
+| | without | with | more |
+|---|---:|---:|---:|
+| cold start on s0, terminal, ms (2 each) | 8,415 | 8,812 | **397** (it was 17,500) |
+| warm start on s0, terminal, ms (3 each) | 3,615 | 3,883 | 267 |
+| a decision, ms | 218 | 250 | 32 (none in decide-1228's four) |
+| thirty turns, ms | 2,418 | 2,526 | 108 |
+| heap at the start, caches let go, MB | 132.1 | 138.9 | 6.9 |
+| heap after the thirty turns, MB | 192.4 | 200.2 | 7.8 |
+| page's engine under Bun, a new country drawn from the site's parses, best of 3, ms | 9,708 | 9,548 | none seen above the noise |
+| the same, a start made ahead taken up, best of 6, ms | 1,772 | 2,007 | 235 |
+| the same, heap with caches let go, MB | 194.7 | 207.1 | **12.4** |
+| the same, most memory held at once (new country, median), MB | 649 | 666 | 17 |
+| engine.js, MB (gzip) | 26.0 (6.73) | 27.8 (6.96) | 1.8 (0.23) |
+| a start made ahead, MB (gzip) | 14.2 (1.01) | 16.6 (1.25) | 2.4 (0.24) |
+
+A page holds 12 MB more, not 7: a world read back from a kept start has a string of its own for each name in each fact,
+where one made in the page shares them, and the page also keeps the heads' text (1.8 MB).
+
+**What moved.** Nothing on any of 234 pages of four walks (s0, s1 and a1), with the heads against without. Three things
+would have, and are mended where they are decided:
+
+- *Faces.* An adventure's people are painted after everyone of the country's own (`Sittings`), so that they take no face
+  from them. Against the page before, with no heads in either, two people's paintings changed, on 3 pages of a1, by
+  that order: Absalom Gosse, of a story held back, is now painted before the adventure the company had come to, and
+  Warden Sall, of that adventure, after him.
+- *The order of what is known.* What is an adventure's comes after what is the country's, each adventure's in the order
+  they were come to (`CompanyKnowledge`).
+- *The order of the adventures begun.* An adventure whose whole joins its head is the last installed, wherever its head
+  stood.
+
+test/heads-unseen holds the rest: on s0, with all 59 heads, the page is the page without them, and at each of the 59
+ways in nothing of the adventure is on it. It holds too that no head's kind of thing has a name the country, its stories or
+another adventure uses, since a head that had one would be left out of the world.
 
 ## 28 December · A decision with the heads drawn (OR-10620)
 

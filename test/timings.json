@@ -652,6 +652,7 @@
     "test/handbook.test.ts": 1362,
     "test/happened.test.ts": 1571,
     "test/harm.test.ts": 134,
+    "test/heads-unseen.test.ts": 6530,
     "test/health-walk.test.ts": 17130,
     "test/heard-only.test.ts": 1465,
     "test/herb-recipes.test.ts": 886,

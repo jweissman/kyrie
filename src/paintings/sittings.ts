@@ -73,10 +73,15 @@ export class Sittings {
     const eager = all.filter(id => !late.has(this.module(id)));
     const placed = new Set(all.filter(id => this.portrayed(campaign, id, creatures)
       || Likeness.placed(this.asked(campaign, id, creatures))));
-    const ids = this.order(eager, id => placed.has(id)), sole = this.sole(campaign, eager, creatures);
+    // The adventures' people after everyone else of the country, those that may wait among them: they are in the world
+    // from its start (AdventureHeads) and take nothing the country's own were given before they were.
+    const mine = new Set(eager.filter(id => this.adventure(campaign, id)));
+    const sorted = [...eager.filter(id => !mine.has(id)), ...mine];
+    const ids = this.order(sorted, id => placed.has(id)), sole = this.sole(campaign, sorted, creatures);
     const at = { chosen, given, taken, of, placed, creatures, sole };
-    this.paint(campaign, ids.filter(id => !this.beyond(id)), at);
+    this.paint(campaign, ids.filter(id => !this.beyond(id) && !mine.has(id)), at);
     this.waited(campaign, all.filter(x => late.has(this.module(x))), late, at);
+    this.paint(campaign, ids.filter(id => mine.has(id)), at);
     this.paint(campaign, ids.filter(id => this.beyond(id)), at);
     return chosen;
   }
@@ -157,6 +162,10 @@ export class Sittings {
   // after everyone the country had before them and never in a painting one of those holds, so that a lake changes no
   // other face (OR-10375: cov11's cook and a circus hand had been left one painting between them).
   private static grown(id: string): boolean { return /^(region|x[mp]?\d+y[mp]?\d+)(__)?lk\d+/.test(id); }
+  // One of an adventure's, whose way in the country has (their ids by RegionIds' grammar: province).
+  private static adventure(campaign: Peopled, id: string): boolean {
+    return id.startsWith('p') && this.entities(campaign).has(`region__gate_${this.module(id).slice(1)}`);
+  }
   private static beyond(id: string): boolean { return /^x[mp]\d+y[mp]?\d+__/.test(id); }
   // The people of each country, as the world holds them: a country by the first of its people, and its people in
   // turn, so that whoever the world comes to hold later is painted after everyone it held before.

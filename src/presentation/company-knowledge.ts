@@ -1,9 +1,10 @@
 import type { Names } from './known-names';
 import { EventDelta } from '../campaign/event-delta';
 import { KeptParts } from './kept-parts';
-import { type Observation, EntityIndex, ModuleWriter, ObservationText, type World, QueryIndex, Delta } from 'kyr-lang';
+import { type Entity, type Observation, EntityIndex, ModuleWriter, ObservationText, type World, QueryIndex, Delta } from 'kyr-lang';
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../campaign/campaign';
 import type { PlayerSnapshot } from './player-view';
+import { RegionIds } from '../region-ids';
 import { VisitedPlaces } from './visited-places';
 import { Outcome } from './outcome';
 
@@ -43,7 +44,7 @@ export class CompanyKnowledge {
     // a note (the first day's load, FH-25); the Book's own place for the wonders met is OR-460.
     const spent = CompanyKnowledge.over(world), sources = this.sources(campaign);
     const wonders = new Set(world.relates('wonder') ? world.related('wonder').map(r => r.args[1]!) : []);
-    const known = EntityIndex.of(campaign.module.entities).ordered(world.related('knows', actor).map(r => r.args[1]!))
+    const known = this.known(campaign, world.related('knows', actor).map(r => r.args[1]!))
       .filter(e => e.name && !spent.has(e.id) && !wonders.has(e.id));
     return known.map(e => {
       const told = world.related('toldBy', actor).find(r => r.args[2] === e.id);
@@ -63,6 +64,14 @@ export class CompanyKnowledge {
         ...from ? { from } : {}, ...by ? { at: by.at } : {},
         ...sources.sights.has(e.id) ? { placed: true as const } : {} };
     });
+  }
+  // In the order the world holds them, but what is an adventure's own after the country's, each adventure's as it was
+  // come to: its head declares some of it from the start (AdventureHeads), before the life that began in the country.
+  private static known(campaign: CampaignView, ids: string[]): Entity[] {
+    const index = EntityIndex.of(campaign.module.entities), has = index.byId.has.bind(index.byId);
+    const come = new Map(campaign.installations.map((m, i) => [m.id, i + 1]));
+    return index.ordered(ids).map(e => ({ e, at: RegionIds.province(e.id, has)
+      ? come.get(e.id.slice(0, e.id.indexOf('__'))) ?? 0 : 0 })).sort((a, b) => a.at - b.at).map(({ e }) => e);
   }
   // What was learnt in play by an act that names no source of its own (no witnessing, no telling written for it): the
   // company's own deed, when the act itself made it so (its record: see Outcome); told, when the act

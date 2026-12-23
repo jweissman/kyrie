@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, spyOn } from 'bun:test';
+import { afterEach, beforeEach, describe, expect, it, spyOn } from 'bun:test';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Countries } from '../src/world/countries';
@@ -7,6 +7,7 @@ import { AdventureHeads } from '../src/world/adventure-heads';
 import { ParseCache, SceneModules, type Module, type ParseStorage } from 'kyr-lang';
 import type { Campaign } from '../src/campaign/campaign';
 import { HeadDrafts } from '../src/campaign/head-drafts';
+import { ModuleBundle } from '../src/campaign/module-bundle';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
 import { Content } from '../src/content';
@@ -30,7 +31,9 @@ const worse: readonly Class[] = ['local', 'private', 'opaque', 'absent'];
 const listed = (rows: readonly Counted[], c: Class) => rows.filter(r => r.class === c)
   .sort((a, b) => +b.loop - +a.loop || a.id.localeCompare(b.id))
   .map(r => `${r.loop ? 'loop ' : ''}${r.kinds.join(',')} ${r.id}`);
-// The reference country, started once for both censuses.
+// The reference country, started once for both censuses: without its adventures' heads, which are installed below into
+// copies of it.
+AdventureHeads.drawing = false;
 const reference = PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Wenna']));
 // The speech census over it (OR-9500): acts that address a person outside their talk, a ratchet that only falls. It
 // stood at 24 (28 addressed, 13 of them the rules') before the rules' words to a person were said in the talk of
@@ -67,7 +70,7 @@ describe('the consequence census over the reference country', () => {
 // And on it, an adventure's head (OR-9541): its places, the ways between them and its key face, installed as its
 // province's installation; its whole joined later (BundleRequest.whole) leaves the world the whole alone leaves, as
 // sets: every entity as declared, every fact, every actor, and as many rules, acts and lines. Here, on the reference
-// country's world (heads are not yet drawn with it: adventure-heads.md), to start no world of its own: the Long Man (a
+// country's world, which here has no heads of its own, to start no world of its own: the Long Man (a
 // purse its head's steward is given by an Initially only the whole holds), Wet Drusilla (a situation its whole stages,
 // bound to its exports) and Haywad (a head fitted: data/adventures/heads.json).
 const base = NodeBundleSource.shared;
@@ -117,8 +120,10 @@ describe('the heads of a world\'s adventures', () => {
     return { copies: true, edition: 'spec', get: k => structuredClone(kept.get(k)),
       set: (k, m) => { kept.set(k, structuredClone(m)); } };
   };
-  const was = ParseCache.store;
-  afterEach(() => { ParseCache.store = was; AdventureHeads.drawing = false; delete HeadDrafts.content; });
+  // None made ahead but where a spec makes them.
+  const was = ParseCache.store, { built } = HeadDrafts;
+  beforeEach(() => { delete HeadDrafts.built; });
+  afterEach(() => { ParseCache.store = was; AdventureHeads.drawing = false; HeadDrafts.built = built!; });
   const drawn = async () => {
     AdventureHeads.drawing = true;
     const files: Record<string, string> = {}, requests = await AdventureHeads.drawn(base, region, files);
@@ -152,20 +157,21 @@ describe('the heads of a world\'s adventures', () => {
     expect(ScreenModel.build(given)).toEqual(ScreenModel.build(without));
     expect(PlayerView.observe(given).situations).toEqual(PlayerView.observe(without).situations);
   }, 30000);
-  it('are read and lowered once: found again by their texts, and given each world\'s seed', async () => {
-    ParseCache.store = store(); HeadDrafts.content = () => 'spec';
-    const lower = spyOn(SceneModules, 'lower'), { module, installations } = (await reference).journey.campaign;
+  it('are made once: found again with nothing read or lowered, and given each world\'s seed', async () => {
+    ParseCache.store = store();
+    const { module, installations } = (await reference).journey.campaign;
+    const of = (seed: string, at: Awaited<ReturnType<typeof drawn>>) => HeadDrafts.of(at.requests, { seed, module,
+      installed: [...installations], vocabulary: Content.vocabulary() }, at.source);
+    const afresh = await of('another', await drawn());
+    let text: string | undefined;
+    HeadDrafts.built = { read: () => text, write: made => { text = made; } };
+    await of('one seed', await drawn());
+    const lower = spyOn(SceneModules, 'lower'), parse = spyOn(ModuleBundle, 'load');
     try {
-      const first = await drawn(), lowered = lower.mock.calls.length;
-      expect(lowered).toBe(provinces.length);
-      const of = (seed: string, at: typeof first) => HeadDrafts.of(at.requests, { seed, module,
-        installed: [...installations], vocabulary: Content.vocabulary() }, at.source);
-      await of('one seed', first);
-      const loaded = lower.mock.calls.length, again = await drawn(), found = await of('another', again);
-      expect(again.files).toEqual(first.files);
-      expect(lower.mock.calls.length).toBe(loaded);
-      delete HeadDrafts.content;
-      expect(JSON.stringify(found)).toBe(JSON.stringify(await of('another', again)));
-    } finally { lower.mockRestore(); }
+      const again = await drawn(), found = await of('another', again);
+      expect(again.files).toEqual({});
+      expect([lower.mock.calls.length, parse.mock.calls.length]).toEqual([0, 0]);
+      expect(JSON.stringify(found)).toBe(JSON.stringify(afresh));
+    } finally { lower.mockRestore(); parse.mockRestore(); }
   }, 30000);
 });

@@ -224,9 +224,10 @@ export class ModuleInstallations {
   // A part's exports are its host's, as if declared by it (another module imports the company's approach as the
   // region's): the host's installation, with them.
   private static joinedTo(installations: InstalledModule[], draft: ModuleDraft, elapsed: number): InstalledModule[] {
-    // A whole compiled independently owns its goal, cast and clock, just as at a direct installation.
+    // A whole compiled independently owns its goal, cast and clock, just as at a direct installation: the last of the
+    // world's, as it is come to, wherever its head stood among them.
     if (draft.whole) {
-      return installations.map(m => m.id === draft.id ? ModuleNamespace.record(draft, elapsed) : m);
+      return [...installations.filter(m => m.id !== draft.id), ModuleNamespace.record(draft, elapsed)];
     }
     return installations.map(m => m.id !== draft.id ? m : { ...m,
       exports: { ...m.exports, ...draft.exports },

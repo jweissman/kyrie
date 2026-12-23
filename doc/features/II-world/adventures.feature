@@ -1530,6 +1530,21 @@ Feature: Adventures and their endings
     In: World › Gold to the deep, past a first town's kit
     Test: tells each kit at the house the gold leads to, and begins it there on four starts
 
+  Scenario: none of the reference world's adventures absent as it starts
+    Spec: test/aims-across-the-hex.test.ts
+    In: the adventures present as the world starts
+    Test: leaves no more absent than it did
+
+  Scenario: an adventure's head in the world, and nothing of it on the page before it is come to
+    Spec: test/heads-unseen.test.ts
+    In: the heads of the reference world's adventures
+    Test: are nowhere on the page, nor at any way in
+
+  Scenario: no head's kind of thing named as another's, for which it would be left out
+    Spec: test/heads-unseen.test.ts
+    In: the heads of the reference world's adventures
+    Test: declare no kind of thing by a name of the country's or of another's
+
   @OR-9820 @P1 @requirement
   Scenario: The shared rules' declarations installed once, not copied into every installation
     Wanted: Every installation copies the shared rules' own declarations under its namespace: 46 perks, 11 landkinds,
@@ -1546,11 +1561,11 @@ Feature: Adventures and their endings
   Scenario: An adventure's head compiled ahead, not lowered at each drawing
     Spec: test/consequence-census.test.ts
     In: the heads of a world's adventures
-    Test: are read and lowered once: found again by their texts, and given each world's seed
+    Test: are made once: found again with nothing read or lowered, and given each world's seed
     Status: closed (28 December, heads-1228). Each head's files are kept in the parse store by its adventure's texts, and
       the heads' compiled draft beside them, one for them all and not one an adventure (HeadDrafts). With 59 heads a
       warm s0 start takes 445 ms more, from 2,764 (scripts/performance/heads-start). The lowering cache is under Caches
-      (KeptLowerings). No world is drawn with heads yet, for the heap (OR-9541), adventure-heads.md
+      (KeptLowerings). Since wire-1228 they are made as the site is built (OR-9541), adventure-heads.md
     When: M22-beta, Instruments
 
   @OR-10620 @P1 @requirement
@@ -1561,7 +1576,7 @@ Feature: Adventures and their endings
     Status: closed (28 December, decide-1228). On s0 a decision takes 222 ms with the 59 heads against 226 without, from
       316 against 196; a turn in play 71 against 69, from 111 (scripts/performance/heads-start, medians of four). A
       head brings no rule and no road to take, and a wait, a town's plan and the ways into a place read what is near.
-      The heads are still not drawn, for the heap (OR-9541), adventure-heads.md
+      The heads are drawn since wire-1228 (OR-9541), adventure-heads.md
     When: M22-beta, Instruments
 
   @OR-9822 @P1 @requirement

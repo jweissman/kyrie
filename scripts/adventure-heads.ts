@@ -12,6 +12,8 @@ import type { Campaign } from '../src/campaign/campaign';
 export class HeadsFitted {
   static readonly path = 'data/adventures/heads.json';
   static async fitted(): Promise<Record<string, Mends>> {
+    // Against a world that has none: each is installed as the first of itself.
+    AdventureHeads.drawing = false;
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Wenna']));
     const world = journey.session.campaign as Campaign, base = NodeBundleSource.shared;
     const out: Record<string, Mends> = {};
