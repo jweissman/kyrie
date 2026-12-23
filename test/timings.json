@@ -2686,6 +2686,7 @@
     "test/small/house-grows.test.ts": 2300,
     "test/small/deep-spoken.test.ts": 3500,
     "test/small/deep-leaves.test.ts": 5000,
-    "test/small/atlas-keeps.test.ts": 1100
+    "test/small/atlas-keeps.test.ts": 1100,
+    "test/small/atlas-reach.test.ts": 1300
   }
 }

@@ -36,7 +36,7 @@ export interface Reading {
   // In a site: the ways further into it not yet taken, by exit id; "~" before one back from a dead end toward the rest
   // of it (see Glance.inward). on: where every way about the place goes somewhere been, the row that leads on to the
   // unseen, by its choice (an exit's id, or a walk's travel:), with the words of where it leads on to (see LeadsOn).
-  inward: Set<string>; back?: string; here: string; on?: Map<string, string>;
+  inward: Set<string>; back?: string; here: string; on?: Map<string, string>; legs?: Record<string, number>;
   // A sign perceived here and not seen before, by whom or what it is of ('' for the place's own).
   signs: Map<string, string>;
   // The marvels in view its author declares (`Marvel.`: marvel(thing)), by id (Knowing.marvels).

@@ -1,4 +1,5 @@
-import { Attest, type Attested, type Projected, type Witness } from './attest';
+import { Attest, type Attested, type Projected, type Reach, type Witness } from './attest';
+import type { Aspect } from './glance-types';
 import type { Choice } from './choice-list';
 import { Attending } from './attending';
 
@@ -30,18 +31,27 @@ export class Fold {
     return { id: c.id, witnesses: witnesses.filter((w): w is Witness => !!w) } as unknown as Leaf;
   }
   // A step of a way (a way gone by, a journey set out on): the first step of a route toward something, marked by its
-  // own witness and by what is directional along it (the followed aim's way, someone perceived off along it), and by
+  // own witness and by what is kept toward somewhere along it (the followed aim's way, someone perceived off), and by
   // nothing done elsewhere (AT-07 §4 I7: a remote opportunity reaches a container only through a leaf that goes
   // toward it).
   static step(id: string, witnesses: readonly (Witness | undefined)[]): Leaf {
     const ws = witnesses.filter((w): w is Witness => !!w);
-    const stray = ws.find(w => w.id !== id && w.kind !== 'directional');
+    const stray = ws.find(w => w.id !== id && w.aspects.some(a => w.reach[a] !== 'toward'));
     if (stray) { throw new Error(`Fold: ${stray.id} is done here, not along the way ${id}`); }
     return { id, witnesses: ws } as unknown as Leaf;
   }
   // The one constructor of a container's mark: the union of its leaves' witnesses.
   static mark(leaves: readonly Leaf[], gilded: boolean): Attested | undefined {
     return Attest.of(leaves.flatMap(l => l.witnesses), gilded);
+  }
+  // Where a press on the row its mark is drawn on keeps an aspect, by the leaves it is the fold of (OR-10741, DR-369):
+  // toward, where its witness goes there; inside, where a leaf that bears it is another's (an opener's row, a lens over
+  // its rows, the row that turns a page); else where the witness says. The nearest of its leaves', or none bears it.
+  static reach(row: string, leaves: readonly Leaf[], aspect: Aspect): Reach | undefined {
+    return Attest.nearest(leaves.flatMap(l => l.witnesses.map(w => {
+      const at = w.aspects.includes(aspect) ? w.reach[aspect] : undefined;
+      return at === 'now' && l.id !== row ? 'inside' : at;
+    })));
   }
   // The leaves of a choice as the glance projects it, the one fold every view of the menu reads (the owner, 30
   // November: "the indicator threads should never lie or be broken"; Threads): an opener's rows, each by its own; else
