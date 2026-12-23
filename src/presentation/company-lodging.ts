@@ -12,19 +12,30 @@ export class CompanyLodging {
   // Where a bed is to be had from here, in a settlement at night, weary or hurt, when no one here offers one: whoever
   // offers lodging, where they are, through a door or across the town (RL1, T176: OR-7534).
   // Or by day with nothing else on, a site emptied until first light (emptied: EmptyBelow, OR-10570).
+  // The company's own room first, whoever lets a bed where it stands (OR-8543: a loft bought, and at night the
+  // innkeeper's pallet led to).
   static bed(campaign: CampaignView, screen: Screen, schema: Map<string, string>, emptied = false): { bed?: string } {
-    const w = campaign.world;
-    const hurt = screen.party.some(m => m.hp < m.maxHp / 2);
-    if (!(screen.expedition.daylight === 'night' || screen.expedition.weary || hurt || emptied) || !w.relates('offers')
-      || !w.relates('serviceOf') || [...schema.values()].some(k => k.startsWith('take_lodging'))) { return {}; }
+    const w = campaign.world, { daylight, weary } = screen.expedition;
+    if (!(daylight === 'night' || weary || emptied || screen.party.some(m => m.hp < m.maxHp / 2))) { return {}; }
+    const near = [...screen.exits.filter(e => e.local).map(e => e.destination), ...screen.around ?? []];
+    const own = this.own(campaign), kept = near.find(d => own.has(d.id));
+    if (own.has(screen.place.id)) { return {}; }
+    if (kept) { return { bed: kept.id }; }
+    if (!w.relates('offers') || !w.relates('serviceOf')
+      || [...schema.values()].some(k => k.startsWith('take_lodging'))) { return {}; }
     // Only a bed the company can pay for: one too dear had been led to as "a bed for the night", and nothing there to
     // take (round 8, M: a hayloft at a hamlet's yard, the purse short).
     const purse = w.number(ModuleWriter.call('quantity', campaign.playerActor ?? 'party', 'gold'));
     const hosts = w.related('offers').filter(r => w.test(ModuleWriter.call('serviceOf', r.args[1]!, 'lodging'))
       && w.number(ModuleWriter.call('fee', r.args[1]!)) <= purse);
     const rooms = new Set(hosts.map(r => w.one('at', r.args[0]!)).filter(Boolean));
-    const bed = [...screen.exits.filter(e => e.local).map(e => e.destination), ...screen.around ?? []]
-      .find(d => rooms.has(d.id))?.id; return bed ? { bed } : {};
+    const bed = near.find(d => rooms.has(d.id))?.id;
+    return bed ? { bed } : {};
+  }
+  // The rooms the company keeps (the rules' keepsRoom: a room let by the week, a loft bought outright).
+  private static own(campaign: CampaignView): Set<string> {
+    const w = campaign.world, company = campaign.playerActor ?? 'party';
+    return new Set(w.relates('keepsRoom') ? w.related('keepsRoom').filter(r => r.args[0] === company).map(r => r.args[1]!) : []);
   }
   // What a bed is led for, in its host's talk (abed) and of the way to it (toBed).
   static abed(needs: Abed): string { return this.words[this.reason(needs)].abed; }

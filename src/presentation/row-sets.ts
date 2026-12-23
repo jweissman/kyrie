@@ -13,6 +13,9 @@ export class RowSets {
       willing: this.which(rows, r => (!!r.action.speaker && (r.action.success ?? []).some(c => c.kind === 'assert'
         && c.call?.name === 'willing' && c.call.args[0] === r.action.speaker)) || Companions.enlists(r.action)),
       enlists: this.which(rows, r => Companions.enlists(r.action)),
+      // What gives the company a room it keeps, or a house (the rules' keepsRoom, ownsHome), by what it does.
+      homing: this.which(rows, r => (r.action.success ?? []).some(c => c.kind === 'assert'
+        && ['keepsRoom', 'ownsHome'].includes(c.call?.name ?? ''))),
       // The acts that would bar a way (a wall built back up across the stair).
       bars: this.which(rows, r => WayBars.bars(world, r.action)),
       // The acts that write only that they were tried (listening, touching): what comes of one is what it tells.

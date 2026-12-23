@@ -725,7 +725,16 @@ Feature: Fights that cost
   @OR-8543 @P1 @defect
   Scenario: A bed and a place to rest can be found, and a safehouse set up
     Wanted: It is impossible to find a bed or a place to rest, much less to set up a safehouse. Acceptance: in the reference town a bed to be had (the inn's, paid), a place to rest outdoors (a camp, its risk), and a way to make a place one's own (the home of the basic fantasy: OR-7792), each found from the scene's menu | the owner, 13 December, night (asks/2026-12-13-coins-rest-combat-options.md (archived: docs-decisions-2026-12-28))
-    Status: open (13 Dec; again the owner, 18 December, night: "it's impossible to find: healing, rest, a hostel, never mind find a safe-house you can develop ... this is the whole point of the game really, it should be quite central")
+    Spec: test/small/a-bed-found.test.ts
+    In: a bed and a place to rest
+    Test: is a loft of its own: said to be let, its keeper led to for it, and led home to at night
+    Status: closed (28 Dec, defects-1228): test/small/a-bed-found.test.ts, in a small town with the reference town's
+      own loft (RegionRoom.reference). At night the hostel's bed is led to and had for its coin; a camp in the open
+      is among the four and says what goes about there after dark; the loft is said to be let, its keeper is led to
+      for it, and once let it is the bed led to at night and the first row there. Its buying outright:
+      test/features/world/the-loft-kept.pin.test.ts · before: open (13 Dec; again the owner, 18 December, night:
+      "it's impossible to find: healing, rest, a hostel, never mind find a safe-house you can develop ... this is
+      the whole point of the game really, it should be quite central")
     How: the reference town's inn and the camp offered where they are; the home's first form
     When: M22-beta, Game
 

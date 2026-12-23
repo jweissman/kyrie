@@ -54,7 +54,8 @@ export interface Reading {
   // Someone who would go along, and where, while the aim followed's fight is beyond the company alone (Outmatched).
   help?: { who: string; at: string };
   // The topics whose answer has the one asked willing to come along (Assert willing(them, …)), by choice id.
-  willing?: Set<string>; enlists?: Set<string>;
+  // homing: those that give the company a room or a house of its own (RowSets).
+  willing?: Set<string>; enlists?: Set<string>; homing?: ReadonlySet<string>;
   // What the company's last act opened, by command (see ActionFeedback.opened): led first, as what came of it.
   opened?: Set<string>;
   // The choices that teach what an aim held and not followed waits on, or where it lies (see Undertakings.serving).
@@ -345,7 +346,8 @@ export class Affordances {
   private static served(leaves: Choice[], r: Reading): { why: Why; note: string; choice?: Choice }[] {
     // A bed at night, weary or hurt (abed: a hurt mage in a spent shop had been led nothing), wherever somebody lets
     // one: a wayside shrine's pallet is a bed as a town's is (OR-8846).
-    const bed = r.needs.abed && this.offered(leaves, r, TalkFocus.lodging);
+    // Not where the company keeps a room of its own a step from here (needs.bed: CompanyLodging).
+    const bed = r.needs.abed && !r.needs.bed && this.offered(leaves, r, TalkFocus.lodging);
     const cure = r.needs.hurt.size > 0 && this.offered(leaves, r, ['take_healing']);
     // Something to make light by, from one who sells it, for a company that has none (a cleric whose job lay under
     // the ground had walked from the quarry to the chandler's and back without ever being told a torch was a coin).
@@ -361,7 +363,7 @@ export class Affordances {
       ...light ? [{ why: 'dark' as const, note: `a light: ${ChoicePrice.priced(light)}`, choice: light }] : [],
       ...hand ? [{ why: 'companion' as const, note: `would join you${ChoicePrice.fee(hand)}`, choice: hand }] : [],
       ...cure ? [{ why: 'hurt' as const, note: ChoicePrice.priced(cure), choice: cure }] : [],
-      ...sale ? [{ why: 'spoils' as const, note: ChoicePrice.priced(sale), choice: sale }] : [],
+      ...Home.offered(leaves, r), ...sale ? [{ why: 'spoils' as const, note: ChoicePrice.priced(sale), choice: sale }] : [],
       ...lesson ? [{ why: 'means' as const, choice: lesson, note: `a lesson in ${lesson.lesson ?? ''}` }] : [],
       ...kit ? [{ why: 'means' as const, choice: kit, note: `the way in: ${ChoicePrice.priced(kit)}` }] : []];
   }
@@ -542,7 +544,7 @@ export class Affordances {
     const mended = kind === 'tend' && [...n.hurt].some(id => c.id === `mend:${id}`);
     const whys: Why[] = [...kind === 'light' ? ['dark' as const] : [], ...lit ? ['dark' as const] : [],
       ...mended ? ['hurt' as const] : [], ...c.id.startsWith('ward:') ? ['ward' as const] : [], ...kind === 'eat' && n.hungry && n.rations > 0 ? ['hungry' as const] : [],
-      ...n.emptied === 'dusk' && r.schema.get(c.command ?? '') === 'wait_for_dark' ? ['night' as const] : [], ...kind === 'camp' && ((n.night && !n.settled) || n.weary) ? ['exposed' as const] : [],
+      ...Home.abed(c, r) || n.emptied === 'dusk' && r.schema.get(c.command ?? '') === 'wait_for_dark' ? ['night' as const] : [], ...kind === 'camp' && ((n.night && !n.settled) || n.weary) ? ['exposed' as const] : [],
       // Not a rest with nothing to eat, which mends nothing ("you would get up no better"): a hungry company had been
       // led to lie down and get up again, over and over (the laboratory's lost turns).
       ...kind === 'rest' && n.hurt.size > 0 && !at.threat && r.schema.get(c.command ?? '') !== 'rest_unfed'
@@ -554,7 +556,7 @@ export class Affordances {
       ...this.ownWhy([c], r), ...this.answers(c, at) ? ['danger' as const] : [],
       ...r.schema.get(c.command ?? '') === 'lie_still' ? ['helpless' as const] : []];
     // A light lit in the dark says nothing more: the page says there is no light above it (M19-57).
-    return [this.candidate(c, { kind, whys, r, notes: { ...lit ? { dark: 'until first light' } : {}, night: 'then a bed until first light',
+    return [this.candidate(c, { kind, whys, r, notes: { ...lit ? { dark: 'until first light' } : {}, night: Home.abed(c, r) ? CompanyLodging.abed(n) : 'then a bed until first light',
       helpless: 'you cannot move', ward: 'before going on', hungry: 'you are hungry', exposed: n.weary ? 'you are weary' : 'night in the open', named: 'where your aim is',
       hurt: kind === 'tend' ? c.note ?? '' : 'you are hurt' }, ...lit?.command ? { command: lit.command } : {} })];
   }

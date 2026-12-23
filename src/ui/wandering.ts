@@ -10,6 +10,9 @@ import type { Act } from '../presentation/screen-types';
 export class Wandering {
   static readonly may = 1 / 3;
   static readonly likely = 2 / 3;
+  // A night's rest, or as long: what goes about only after dark is said of it, whatever the odds (OR-8543: a camp in
+  // the wolves' country had said the cold of a pass and the hobs' ambush, and of the wolves nothing).
+  static readonly long = 6 * 60;
   static warned(acts: Act[], world: World, place: string | undefined): Act[] {
     if (!place) { return acts; }
     return acts.map(a => {
@@ -20,7 +23,10 @@ export class Wandering {
   }
   private static said(world: World, place: string, minutes: number): string | undefined {
     const p = Goers.chance(world, place, minutes);
-    if (p < this.may) { return undefined; }
+    if (p < this.may) {
+      return minutes >= this.long && Goers.abroad(world, place, minutes)
+        ? 'Something goes about this country after dark, and may find you here.' : undefined;
+    }
     const part = Goers.part(world, place) ?? 'these parts', span = this.spoken(minutes);
     return p >= this.likely ? `Those who go about ${part} will likely find you here in ${span}.`
       : `Those who go about ${part} may find you here in ${span}.`;
