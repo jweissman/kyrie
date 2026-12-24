@@ -77,14 +77,12 @@ describe('every resting page of the census walks', () => {
         + `${sum(c => c.sources.question ?? 0)}, the page's own ${sum(c => c.sources.opener ?? 0)}; most promoted `
         + `${Math.max(0, ...pages.map(c => c.promoted))}; rails ${pages.filter(c => c.rail).length}`);
       // Pages per place (OR-1495): all of them, and those Something else… turns through before coming round.
-      // Each place once, by the mean of its own pages: read by the turn until 28 December, a walk that came home to a
-      // town's hub read higher than one that ended in a ruin, and no page had grown (gold 7.5 by the turn and 6.1 by
-      // the place, then 7.7 and 5.8, another band fought at Redkeep).
-      const flat = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / Math.max(1, xs.length);
-      const mean = (of: (p: { of: number; top: number }) => number) =>
-        flat([...Map.groupBy(paged, p => p.at).values()].map(ps => flat(ps.map(of)))).toFixed(1);
-      console.log(`${w.name}: pages per place ${mean(p => p.of)} (most ${Math.max(0, ...paged.map(p => p.of))}),`
-        + ` turned through ${mean(p => p.top)} (most ${Math.max(0, ...paged.map(p => p.top))})`);
+      // Each place once (MenuCensus.perPlace): read by the turn until 28 December, a walk that came home to a town's hub
+      // read higher than one that ended in a ruin, and no page had grown.
+      const { mean, by } = MenuCensus.perPlace(paged);
+      console.log(`${w.name}: pages per place ${mean} (most ${Math.max(0, ...paged.map(p => p.of))}), turned through `
+        + `${MenuCensus.perPlace(paged.map(p => ({ at: p.at, of: p.top }))).mean} (most ${Math.max(0,
+          ...paged.map(p => p.top))}); ${[...by].map(([at, n]) => `${at} ${n.toFixed(1)}`).join(', ')}`);
       expect(pages.length).toBeGreaterThan(turns.length / 4);
       // Since OR-8098 the pages are four rows at most, a page for each kind, turned by the frame's own controls: pages
       // per place held by a ratchet that only falls (the lead's ceiling is six; a town's hub of twenty-odd ways is what
@@ -92,8 +90,11 @@ describe('every resting page of the census walks', () => {
       // December by OR-8724 (doc/design/menu-items.md rule 3, "Back is the fourth"): every page after the four holds
       // three acts and Back, so the same rows take a third more pages (gold 7.7 to 9, mage 6 to 7, warrior 7.5 to 9.2).
       // Lowered on 28 December (gold 7.5, mage 6.9, warrior 8.7): a kind begins where the last page has room (OR-8658).
+      // Counted by the place since the same day, each place once (MenuCensus.perPlace), and no more by the turn: main's
+      // own readings so are the bars: gold 6.1, then 5.8 with the fights of the same day, mage 6.1 and warrior 6.9. A
+      // town's green alone is past thirteen pages (OR-10847).
       const ceiling = (kept as Record<string, { value: number } | undefined>)[`menu-pages.${w.name}`]?.value ?? 6;
-      expect(Number(mean(p => p.of))).toBeLessThanOrEqual(ceiling);
+      expect(Number(mean)).toBeLessThanOrEqual(ceiling);
       console.log(`${w.name}: acts across the hex held open by the world: ${across}`);
       met.set(w.name, across);
       marked.set(w.name, MarkedLeft.sum(left));

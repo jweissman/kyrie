@@ -232,4 +232,12 @@ export class MenuCensus {
     const op = acts.get(c), at = { module: campaign.module, world: campaign.world, playerActor: campaign.playerActor };
     return /^travel:(.+)$/.exec(c)?.[1] ?? (op && (Crossing.whither(op) ?? Crossing.carried(at, op)?.to));
   }
+  // The pages a place's menu runs to, over a walk: each place once, by the mean of the pages it was seen to have. By
+  // the turn, a walk that stays longer in a town read as a menu grown, the town's rows the same (OR-8125: 7.5 to 8.4).
+  static perPlace(seen: readonly { at: string; of: number }[]): { mean: string; by: Map<string, number> } {
+    const mean = (xs: readonly number[]) => xs.reduce((a, b) => a + b, 0) / Math.max(1, xs.length);
+    const by = new Map([...new Set(seen.map(p => p.at))]
+      .map(at => [at, mean(seen.filter(p => p.at === at).map(p => p.of))] as const));
+    return { mean: mean([...by.values()]).toFixed(1), by };
+  }
 }
