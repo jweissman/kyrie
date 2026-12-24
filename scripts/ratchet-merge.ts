@@ -136,6 +136,7 @@ export class RatchetMerge {
     'reads-census': 'bun scripts/performance/reads-census.ts --update',
     'page-template': 'bun scripts/page-template-census.ts --update',
     'scene-values': 'bun scripts/census/scene-values.ts --write',
+    'place-shapes': 'bun scripts/place-shapes.ts --write',
   };
   static remeasure(keys: readonly string[]): string[] {
     return [...new Set(keys.flatMap(key => Object.entries(this.writers)

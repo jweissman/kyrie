@@ -1936,6 +1936,7 @@
     "test/small/place-facets.test.ts": 141,
     "test/small/place-marks.test.ts": 441,
     "test/small/place-one-page-after.test.ts": 1600,
+    "test/small/place-shapes.test.ts": 2600,
     "test/small/places-named-apart.test.ts": 3750,
     "test/small/planar-laws.test.ts": 4756,
     "test/small/planning-views.test.ts": 31,

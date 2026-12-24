@@ -534,3 +534,16 @@ Feature: Countries and regions
       a green full lane
     Status: open (28 Dec)
     When: M22-beta r5, World
+
+  @OR-10950 @P2 @requirement
+  Scenario: The first hex drawn as a shape, its ways in spread over open places joined in rings
+    Wanted: the first hex is one star on every seed (scripts/place-shapes.ts, ten seeds): 74 places, 68 of them dead
+      ends, one way round or none, and the 59 adventures' ways in hung half an hour off three places of the wild (its
+      edge, its ride and the burners' clearing, or what stands for them). Acceptance: its places and ways drawn as a
+      graph and only then given positions (DR-315, DR-380); no open place carries more than a handful of ways in; a
+      company that goes out by one way can come home by another on every one of the ten seeds; every adventure is
+      still found, in its order (DR-166)
+    Status: open (28 Dec)
+    How: the third slice of doc/design/proposal-2026-12-28-hex-shape.md, with walking in minutes (OR-9203), the ways'
+      bearings as facts (OR-9521) and the hex view (OR-9204)
+    When: M22-gamma, World

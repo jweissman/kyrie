@@ -3,6 +3,7 @@ import type { DeepLayout, DeepLevel, DeepLink, DeepRoom } from './deep-layout';
 import type { DeepShortcut } from './deep-purposes';
 import { KyrTemplates } from '../kyr-template';
 
+type ShortWay = Pick<DeepLink, 'id' | 'a' | 'b' | 'kind' | 'minutes'>;
 // A delver's way down to a depth already reached (the cold play of 25 November, D1: out of a deep site was one move
 // from anywhere, and in was every cleared room again, eight to eleven moves a trip, so that a fifth expedition was
 // mostly walking). Each level below the first has one, made by the company from below, where it first comes down to
@@ -17,7 +18,7 @@ export class DeepShortcuts {
     return shortcuts.flatMap(s => this.one(layout, s, shortcuts));
   }
   // The ways the shortcuts make, each from where it is gone down from to the room it serves (test/small/depth-steps).
-  static ways(layout: DeepLayout, shortcuts: readonly DeepShortcut[]): Pick<DeepLink, 'id' | 'a' | 'b'>[] {
+  static ways(layout: DeepLayout, shortcuts: readonly DeepShortcut[]): ShortWay[] {
     return shortcuts.flatMap(s => this.way(layout, s, shortcuts) ?? []);
   }
   // Down one level at a time, as every way below ground goes (OR-9201; the owner, 21 December: "we shouldn't be able
@@ -26,12 +27,13 @@ export class DeepShortcuts {
   // past the levels between. The way from the
   // top to a level made sure is walked in one act all the same, by its legs (Descents).
   private static way(layout: DeepLayout, s: DeepShortcut, all: readonly DeepShortcut[]):
-    Pick<DeepLink, 'id' | 'a' | 'b'> | undefined {
+    ShortWay | undefined {
     const room = this.room(layout, s), level = room && layout.levels.find(l => l.rooms.includes(room));
     const above = level && layout.levels.find(l => l.index === level.index - 1);
     const chained = above && all.map(o => this.room(layout, o)).find(r => !!r && above.rooms.includes(r));
     const from = chained ?? (above && level && this.head(layout, above, level)) ?? above?.rooms[0];
-    return room && from ? { id: `${room.id}_short_way`, a: from.id, b: room.id } : undefined;
+    return room && from ? { id: `${room.id}_short_way`, a: from.id, b: room.id, kind: s.kind, minutes: s.minutes }
+      : undefined;
   }
   // The room of the level above that a way between the two goes down from (the mine's shaft head): the shortcut hangs
   // beside it, so that the level above is crossed as before to come to it.

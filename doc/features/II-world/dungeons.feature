@@ -19,6 +19,11 @@ Feature: Dungeons and sites
     In: a way below ground
     Test: joins no two authored places whose depths differ by more than one
 
+  Scenario: What shapes the first hex and its deep are, read as places and ways, is counted on ten seeds and grows no worse (OR-10896)
+    Spec: test/small/place-shapes.test.ts
+    In: the first hex and its deep, on ten seeds
+    Test: have no more dead ends, nor more ground walked twice, nor fewer ways round than kept
+
   Scenario: is walked by the offered rows alone, out and back twice, and the town answers
     Spec: test/features/world/the-loop-under-porthalen.pin.test.ts
     In: the reference journey under Porthalen
@@ -677,7 +682,9 @@ Feature: Dungeons and sites
       short way back, a hub with keys), the threat rising along it, and at least one thing met early that is answered
       late, declared in the template and checked by a spec on ten seeds; the ways back walked by the one who follows
       the page no longer than now | the owner, 28 December (asks/2026-12-28-defects-openings-loops.md)
-    Status: open (28 Dec)
+    Status: open (28 Dec): designed (doc/design/proposal-2026-12-28-hex-shape.md) and counted before it is built, on
+      ten seeds (scripts/place-shapes.ts): 9 to 13 dead ends in 36 to 49 rooms, the way home from the deepest place 21
+      to 28 rooms, 231 of 241 of them gone along on the way in
     How: Orsino's gauntlet tables read first; Deem's own language changed only where a table cannot say it (a strategy
       beside weighted and exhaustive ones, and a name kept from an earlier draw)
     When: M22-gamma, World

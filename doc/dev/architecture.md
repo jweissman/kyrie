@@ -52,7 +52,7 @@ Four units, each importing only from those beneath it, with the clients over all
 | Unit | Rank | Directories (as `Layers.of` reads them) | May import |
 |---|---|---|---|
 | **lang** | 0 | `packages/kyr-lang/src` | ohm-js and Deem only, nothing of Kyrie |
-| **runtime** | 1 | `src/campaign`, `src/process` (its processes as values), `src/record` (what a command left: its entry, its consequences) and `src/time` (the clock, the calendar, how long an act takes), the named contracts the player reads (`scripts/player-contract.ts`), `src/rules`, `src/ports`, `src/kept`, and every file directly in `src/` (`battle.ts`, `creature-store.ts`, `costs.ts`…) | lang |
+| **runtime** | 1 | `src/campaign`, `src/process` (its processes as values), `src/record` (what a command left: its entry, its consequences) and `src/time` (the clock, the calendar, how long an act takes), the named contracts the player reads (`scripts/player-contract.ts`), `src/rules`, `src/ports`, `src/kept`, `src/topology` (places and the ways between them, with no position: what a hex or a deep is drawn as), and every file directly in `src/` (`battle.ts`, `creature-store.ts`, `costs.ts`…) | lang |
 | **player** | 2 | `src/session`, `src/presentation`, `src/ui`, `src/frame`, `src/narrative`, `src/creation` | lang, runtime |
 | **setting** | 3 | `src/world`, `src/canon`, `src/paintings`, `src/registry`, `data/` | lang, runtime (never the player) |
 | **client** | 4 | `src/cli`, `src/autoplay`, `src/handbook`, `src/composition`, `src/boot`, `src/Kyrie.ts`, `web/` | anything |
