@@ -46,4 +46,22 @@ describe('gold on through a site\'s rooms been to', () => {
     await t.follow('jar').play('To the hall', 'To the passage', 'To the hall', 'To a spy-crack');
     expect(golden(t)).toEqual([expect.stringMatching(/hall/)]);
   });
+  // A mage of four hit points and her friend had been led on down to the bone hounds with two rooms of the barrow over
+  // them unseen, and s4's warrior down the ore pass feet first to his death, the shaft beside it not yet looked at
+  // (OR-11102, two led lives).
+  it('leads on to the rest of the site before a way in among what could end the company', async () => {
+    const bears = 'Person bears "the bears" at pit { Role "bears". Species bear. Numbers 3. Temperament territorial. Lair pit. }';
+    const at = async (chute: string, more: string) => {
+      const t = await Tiny.start(hold().replace('  Company party', `
+  Place pit "the pit" is room within hold at 1, 2 underground.
+  Passage chute "the chute" is shaft between crack and pit${chute}.
+  ${more}
+  Company party`), { horizon: ['probing', 'inhabitants'] });
+      return t.follow('jar').play('To the hall', 'To a spy-crack');
+    };
+    for (const chute of ['', ' one way']) {
+      expect(golden(await at(chute, bears))).toEqual([expect.stringMatching(/hall/)]);
+      expect(golden(await at(chute, ''))).toEqual([expect.stringMatching(/pit/)]);
+    }
+  });
 });

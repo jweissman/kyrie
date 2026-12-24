@@ -174,6 +174,8 @@ export class AimLeading {
   // outside (AimContinuity). They had read it apart, and the gold went round: from the barrow's forecourt on toward the
   // halls past the band come to the foot of the stair, from the back-stone out again; from the stair under the fallen
   // stones into the barrow, from its forecourt out again.
+  // First of all a room with no fight on the way to it, nor in it, that the one who plays could fall in
+  // (Guarded.dreading: what its row asks of again), the same from anywhere in the site too.
   // The first place on the known way to that room, from here; none where nothing of the site is left to go to.
   static rest(campaign: CampaignView, here: string, site: string): string | undefined {
     return this.restWay(campaign, here, site)?.[0];
@@ -194,7 +196,7 @@ export class AimLeading {
   private static restOf(campaign: CampaignView, here: string, site: string): { way?: string[]; shunned: number } {
     const byId = EntityIndex.of(campaign.module.entities).byId, inside = SiteOutsides.siteOf(byId, here) === site;
     const been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party'), shunned = new Set<string>();
-    const shut = new Map<string, string[]>();
+    const shut = new Map<string, string[]>(), risky = new Map<string, string[]>();
     // Past a way something bars too: what bars it is a step of its own (the portal stone's counterweight at the
     // back-stone), and the rooms beyond are still to be gone to. One shut with nothing there to open it by (water to
     // the gallery's roof) only where no other is left: the gold had gone down to the drowned stair's foot for it, and
@@ -202,7 +204,7 @@ export class AimLeading {
     const over = { able: true, barred: true, ...inside ? { area: site } : {} };
     for (let tries = 0; tries < 8; tries++) {
       const way = KnownWays.way(campaign, here, id => !been.has(id) && !shunned.has(id) && !shut.has(id)
-        && SiteOutsides.siteOf(byId, id) === site && !CompanySenses.heardOnly(campaign, id), over);
+        && !risky.has(id) && SiteOutsides.siteOf(byId, id) === site && !CompanySenses.heardOnly(campaign, id), over);
       const room = way?.legs.at(-1)?.to;
       if (!way || !room) { break; }
       if (Guarded.dreaded(campaign, room) || way.legs.slice(0, -1).some(l => Guarded.dreaded(campaign, l.to))) {
@@ -210,10 +212,11 @@ export class AimLeading {
         continue;
       }
       const legs = way.legs.map(l => l.to);
-      if (!way.legs.some(l => this.sealed(campaign, l))) { return { way: legs, shunned: shunned.size }; }
-      shut.set(room, legs);
+      const sealed = way.legs.some(l => this.sealed(campaign, l));
+      if (!sealed && !legs.some(id => Guarded.dreading(campaign, id))) { return { way: legs, shunned: shunned.size }; }
+      (sealed ? shut : risky).set(room, legs);
     }
-    return { way: [...shut.values()][0], shunned: shunned.size };
+    return { way: [...risky.values(), ...shut.values()][0], shunned: shunned.size };
   }
   // A leg barred where nothing that bars it is there to be worked at.
   private static sealed(campaign: CampaignView, leg: { from: string; to: string }): boolean {
@@ -267,7 +270,14 @@ export class AimLeading {
     // What bars the only way in is the step, as any bar is (AT-14: a winch's wheel had been a 'deeper' lead, and the
     // gold went on elsewhere).
     if (!into && bar) { return { aim, source: 'barred', next: [bar] }; }
-    return into ? { aim, source: 'deeper', next: [into.to] } : this.unfinished(campaign, stand, aim);
+    // Nor in among dwellers that could end the one who plays while another room of the site is still to be gone to
+    // past none: the rest of it first, back through rooms been to. A mage of four hit points and her friend had been
+    // led down to the bone hounds with two rooms of the barrow over them unseen; and s4's warrior down the ore pass
+    // feet first to his death, the wheel of the cage's shaft beside it not yet looked at (OR-11102; what readies a
+    // company, DR-397).
+    const held = into && Guarded.dreading(campaign, into.to);
+    return (!into || held ? this.unfinished(campaign, stand, aim) : undefined)
+      ?? (into ? { aim, source: 'deeper', next: [into.to] } : undefined);
   }
   // The ways on from here, those crossed at a risk last where dwellers here would fall on the company: a snare's way is
   // crossed at a risk (the lead's ruling of 19 December), but its handling is an act done in place, and the dwellers
