@@ -366,7 +366,9 @@ export class EngineHost {
   private pressing = false; private readonly pressed = new Pressing();
   readonly controller = (battle: Battle) => new Promise<Command>(resolve => {
     // A fight begins where the company now is (it may have just come there), not where the page last showed it.
-    if (!this.opening.length) { this.opening = this.begun(); this.screen = undefined; }
+    if (!this.opening.length) {
+      this.opening = FightBegun.opening(this.session?.campaign, this.began, this.doing); this.screen = undefined;
+    }
     this.pressing ||= Foregone.met(battle);
     const pressed = this.pressed.next(battle, this.pressing, this.session && BandNames.of(this.session.campaign));
     if (pressed.command) { resolve(pressed.command); return; }
@@ -376,11 +378,6 @@ export class EngineHost {
     // The fight's standing reckoned after the frame has gone (OR-1351), the frame sent again where it moved.
     DangerSense.later(battle, () => { this.post({ kind: 'frame', frame: this.frame() }); }, () => this.turn?.battle === battle);
   });
-  // What the fight opens on (see FightBegun); the page's opening is never empty once the fight has begun.
-  private begun(): string[] {
-    const said = this.session ? FightBegun.lines(this.session.campaign, this.began, this.doing) : [];
-    return said.length ? said : [''];
-  }
   // The companion's choice, as one of the commands the fight allows them now; none, and they fight on their own.
   // Whatever was armed in the turn is let go by it.
   private fight(choice?: string) {
