@@ -6,6 +6,7 @@ import type { Why } from './glance-types';
 import type { Screen } from './screen-types';
 import { CompanyRecall } from './company-recall';
 import { CompanySenses } from './company-senses';
+import { Undertakings } from './undertakings';
 
 // A row led again and again, unchosen, gives its place (the owner, 1 December, morning: boredom first; OR-5440).
 // LedAgain holds what was done here with nothing happened since; this holds what was never done: a row in the four
@@ -23,7 +24,11 @@ import { CompanySenses } from './company-senses';
 interface Row { for?: string; command?: string; choice: string }
 // Before one command: the rows led in the four (or given way by this rule), and every row drawn; owed: the
 // word a talk of the four's is owed, by its act, drawn as a row of its own ("Promise Maudlin that Edric's name …").
-interface Drawn { here: string; shown: Set<string>; led: Set<string>; drawn: Set<string>; owed: Set<string> }
+// before: the page an aim was taken up from at the same place in the log (aim: the one followed on this page): chosen
+// from the four as a command is, though it is none (OR-10853: "Resolve to ask at Finnan's house about the unravelled
+// cloth" taken up at the shrine, and the way to the woods in the four an eighth turn).
+interface Drawn { here: string; shown: Set<string>; led: Set<string>; drawn: Set<string>; owed: Set<string>;
+  aim?: string | undefined; before?: Drawn | undefined }
 export class LedUnchosen {
   static readonly after = 6;
   static readonly reach = 400;
@@ -56,7 +61,7 @@ export class LedUnchosen {
   static hold(campaign: CampaignView, cands: Candidate[], s: Pick<Situation, 'aimed'> & { here: string },
     first: (cands: Candidate[]) => string | undefined): Candidate[] {
     const log = campaign.history, by = this.logs.get(log);
-    if (!by || log.length < this.after) { return cands; }
+    if (!by) { return cands; }
     const runs = new Map(cands.filter(c => !c.held && !c.passed && this.subject(c, s))
       .map(c => [c.choice, this.run(campaign, by, this.key(c))]));
     const long = [...runs].filter(([, n]) => n >= this.after);
@@ -104,7 +109,8 @@ export class LedUnchosen {
     const shown = new Set(four.map(a => this.key(a)));
     const led = [...shown, ...cands.filter(c => c.passed).map(c => this.key(c))];
     const owed = new Set(cands.flatMap(c => shown.has(this.key(c)) ? c.leaves?.owed ?? [] : []));
-    by.set(log.length, { here, shown, owed, led: new Set(led),
+    const aim = Undertakings.followed(campaign)?.id, was = by.get(log.length);
+    by.set(log.length, { here, shown, owed, led: new Set(led), aim, before: aim && was?.aim !== aim ? was : was?.before,
       drawn: new Set([...led, ...cands.map(c => this.key(c))]) });
   }
   // The page remembered for the next command: the last one shown (LedPages), none where none was since the last.
@@ -130,9 +136,11 @@ export class LedUnchosen {
       ended = undefined;
       if (this.talked(log[i]!) && !this.turned(log, i, at)) { continue; }
       if (this.chosen(campaign, came, key)) { return n; }
-      if (!at?.drawn.has(key)) { continue; }
-      if (!at.led.has(key)) { return n; }
-      n++;
+      for (let page = at; page; page = page.before) {
+        if (!page.drawn.has(key)) { continue; }
+        if (!page.led.has(key)) { return n; }
+        n++;
+      }
     }
     return n;
   }
