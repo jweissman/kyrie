@@ -49,9 +49,11 @@ export class WorldReceipts {
     return name === 'done' && args.length === 1 && /^[a-z]\w*$/.test(args[0]!) ? { of: args[0]! } : {};
   }
   // Each receipt read of a module made, settled: the act's receipt, or, where the module declares a relation done of
-  // its own, that relation's call as written. True where any was its own (its references change).
+  // its own, that relation's call as written. True where its references change: one was its own, or the receipt
+  // relation was declared for one, whose type is a reference before every condition's (OR-11010: the spans of a module
+  // that reads done(<act>) and keeps no receipt had each been said of the reference after its own).
   static settle(module: Module, occurrences: readonly SymbolOccurrence[]): boolean {
-    const own = module.relations.some(r => r.name === 'done');
+    const own = module.relations.some(r => r.name === 'done'), relations = module.relations.length;
     let read = false;
     for (const o of occurrences) {
       const c = o.call;
@@ -66,7 +68,8 @@ export class WorldReceipts {
         }
       }
     }
-    return own && occurrences.some(o => o.call && o.call.name === 'done' && o.sought === 'act');
+    return module.relations.length > relations
+      || own && occurrences.some(o => o.call && o.call.name === 'done' && o.sought === 'act');
   }
   static lower(module: Module, action: Operator): void {
     const receipt = this.call(module.id, action.id);
