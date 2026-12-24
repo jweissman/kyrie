@@ -18,7 +18,7 @@ const fight = [{ type: 'initiative' }] as unknown as CampaignEvent['combat'];
 
 describe('a turn\'s fights', () => {
   it('are each of the place the company had come to', async () => {
-    const t = await Tiny.start(under);
+    const t = await Tiny.start(under, { horizon: [] });
     await t.perform('go(t__stair,t__drain)');
     await t.perform('go(t__shelf,t__nest)');
     const [down, on] = t.campaign.history.slice(-2) as [CampaignEvent, CampaignEvent];
