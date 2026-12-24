@@ -61,6 +61,8 @@ export class Perceptions {
     const player = host.playerActor;
     // What a life's first page showed is known from it, though its first act has changed what stands there: Wenna's
     // word in the dark, told over the first match, had been "seen for yourself" by the light of the second (OR-10877).
+    // Answered with what the act itself taught (since), so that a milestone it earns is told with it (OR-8577).
+    let since = host.world;
     const opened = seen.first ? this.witness(host.module, seen.before, player,
       this.after(host.module, { before: seen.before, after: seen.before, player, happenings: [] })) : undefined;
     if (opened?.changes.length) { host.commitWorld(host.world.apply(opened.changes)); }
@@ -69,9 +71,8 @@ export class Perceptions {
     let came: readonly Entity[] = [];
     for (let pass = 0; perceived && pass < 3; pass++) {
       const learned = this.witness(host.module, world, player, perceived);
-      if (!learned.changes.length) { break; }
-      const since = host.world;
-      host.commitWorld(since.apply(learned.changes));
+      if (!learned.changes.length && host.world === since) { break; }
+      host.commitWorld(host.world.apply(learned.changes));
       noted.push(...learned.noted);
       all.push(...learned.told);
       const known = host.world, said = CampaignTick.answer(host, since);
@@ -80,7 +81,7 @@ export class Perceptions {
         const { changes, introduced } = host.world.delta(known);
         noted.push(...changes); came = came.concat(introduced ?? []);
       }
-      world = host.world;
+      world = since = host.world;
       perceived = this.after(host.module, { ...seen, player, after: world, happenings: said });
       all.push(...(perceived ?? []).filter(p => !all.some(a => a.kind === p.kind && a.id === p.id)));
     }
