@@ -38,7 +38,7 @@ Module dominion "Who holds what, how a power stands toward a company, and how it
   }
   Goal false.
   Action depart(actor: group, way: byway, origin: place, destination: place) "Set out by {way} toward {destination}" {
-    Description "Someone who knows the land's old ways leaves for a distant place, and is out of sight until they arrive.".
+    Description "Someone who knows the land's old ways leaves for a distant place, out of sight until they arrive.".
     Requires able(actor) and knowsWay(actor, way) and at(actor, origin) and bywayFrom(way, origin)
       and bywayTo(way, destination).
     On success { Retract at(actor, origin). Assert travelling(actor, way). }

@@ -4,7 +4,7 @@ Module world_growing "What grows where, and what can be gathered from it" {
   Relation grows(scenery). Relation crop(item, scenery).
   Goal false.
   Action gather(actor: group, find: item, form: itemkind, stand: scenery, recipient: member, site: place) "Gather {find} for {recipient}" before stand {
-    Description "Cut it, strip it or pick it, and carry it away: what grows wild is anyone's who takes the trouble.".
+    Description "Cut it and carry it away: anything that grows wild is anyone's.".
     Requires grows(stand)
       and crop(find, stand) and itemKind(find, form) and memberOf(recipient, actor) and awake(recipient)
       and not benighted(actor).

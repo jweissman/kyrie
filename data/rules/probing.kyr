@@ -30,8 +30,8 @@ Module probing "Trying things: looking closely, prodding, prying, burning, pushi
     Requires able(actor) and company(actor) and at(actor, site) and connects(way, site, downTo)
       and not connects(way, downTo, site) and visibleTo(way, actor) and not benighted(actor) and not tried(way, looking).
     On success { Assert tried(way, looking). }
-    Result "You look down {way}, as far as you can see: {downTo} below, and something moving down there. There is no climbing back up it." when at(?other, downTo) and able(?other) and not peaceable(?other) and distinct(?other, actor).
-    Result "You look down {way}, as far as you can see: {downTo} below, and nothing moving. There is no climbing back up it.".
+    Result "You look down {way}: {downTo} below, and something moving down there. There is no climbing back up it." when at(?other, downTo) and able(?other) and not peaceable(?other) and distinct(?other, actor).
+    Result "You look down {way}: {downTo} below, and nothing moving. There is no climbing back up it.".
   }
   Action prod(actor: group, target: entity, site: place) "Prod {target} with the pole" {
     Time 2 minutes.

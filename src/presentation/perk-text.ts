@@ -1,5 +1,6 @@
 import { Abilities } from '../ports/abilities';
 import type { Perk, Trait } from '../rules/catalog-schema';
+import { TraitPerks } from '../rules/trait-perks';
 import { MechanicsText } from './mechanics-text';
 
 // What a perk does, said from what it is (its modifiers, bonuses, triggers and where it holds), so the words are the
@@ -20,14 +21,28 @@ export class PerkText {
   static changes(t: Trait): string {
     // A skill whose checks never fail is said by that alone.
     const skills = (t.skills ?? []).filter(id => !t.automaticChecks?.includes(id)).map(id => this.said(id));
-    const brings = (t.grants?.abilities ?? []).flatMap(a => Abilities.of(a)?.name ?? []);
+    // A technique a perk of Mercy's grants, and a one thrown again, are said by its own sentence, whole (says).
+    const brings = t.perk ? [] : (t.grants?.abilities ?? []).flatMap(a => Abilities.of(a)?.name ?? []);
+    const modifiers = t.perk ? { ...t.modifiers, rerollNaturalOnes: undefined } : t.modifiers;
     // A feat's parts say all it does (its modifiers are theirs again); a perk of Mercy's holds its own beside them.
-    return [...t.perks && !t.perk ? [] : MechanicsText.modifiers(t.modifiers),
+    return [...t.perks && !t.perk ? [] : MechanicsText.modifiers(modifiers),
       ...skills.length ? [`skilled in ${skills.join(' and ')}`] : [],
       ...Object.entries(t.checks ?? {}).map(([id, n]) => `${n < 0 ? '−' : '+'}${Math.abs(n)} to ${this.said(id)} checks`),
       ...(t.automaticChecks ?? []).map(id => `${this.said(id)} checks never fail`),
       ...(t.perks ?? []).map(p => this.held(p)),
       ...brings.length ? [`brings ${brings.join(', ')}`] : []].filter(Boolean).join(', ');
+  }
+  // What a perk of Mercy's lets its holder do, by its own sentence, which begins "You can": the player's own as it
+  // stands. A companion's (who: their name) is said of the company they go with, as a skill of anyone's is the
+  // company's; but one that is theirs alone (TraitPerks.own: a second wind) is said of them.
+  static lets(t: Trait, who?: string): string {
+    const says = t.description ?? '', rest = `${says.charAt(0).toLowerCase()}${says.slice(1)}`;
+    return !who || !says ? says : TraitPerks.own(t) ? says.replace(/^You\b/, () => who) : `With ${who} along, ${rest}`;
+  }
+  // The same on a character's page, which is theirs whoever reads it: one of their own had said "You can" of a
+  // companion.
+  static sheet(t: Trait): string {
+    return TraitPerks.own(t) ? (t.description ?? '').replace(/^You can\b/, 'Can') : t.description ?? '';
   }
   private static said(id: string): string { return id.replaceAll('_', ' '); }
   // What one of its perks does and where it holds, without its name.

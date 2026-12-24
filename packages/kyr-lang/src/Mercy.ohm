@@ -110,6 +110,8 @@ Mercy <: Kyr {
   PerkEffects = "{" PerkEffect* "}"
   PerkEffect = "Teach" term "." -- teach
              | "Prove" term "checks" "." -- prove
+             | "Grant" term "." -- grant
+             | "Reroll" "ones" "." -- reroll
              | PerkDirection "initiative" "by" integer "." -- initiative
              | PerkDirection "search" "by" integer "." -- search
              | PerkDirection "hits" "with" term "by" integer "." -- hits

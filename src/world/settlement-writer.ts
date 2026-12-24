@@ -95,7 +95,7 @@ export class SettlementWriter {
       ...this.keeper(s, f, region),
       ...this.priest(s, f, region),
       ...this.merchant(s, f, region),
-      ...TownMatters.lines(s, i || region.at?.some(n => n) ? RegionNews.own(region, s) : undefined),
+      ...TownMatters.withFirstWords(s, i || region.at?.some(n => n) ? RegionNews.own(region, s) : undefined),
       ...TownMerchant.lines(s, true),
       ...RegionRecruits.traveller(s, i, region, has.taproom ? `${s.id}_taproom` : `${s.id}_green`),
       this.observe(`${s.id}_day`, `${s.id}_green`, { aspect: 'fixture', when: 'not dark()',

@@ -50,8 +50,8 @@ describe('the perks the rules read', () => {
     expect([...declared.values()].filter(p => !p.effects.length && !read.has(p.id)).map(p => p.id)).toEqual([]);
   });
   it('are written of the company alone', async () => {
-    const t = await held(pass, ['challenge'], ['inhabitants']);
-    expect(t.world.related('holdsPerk').map(r => r.args)).toEqual([[expect.stringContaining('party_1'), 'challenge']]);
+    const t = await held(pass, ['dares_a_bout'], ['inhabitants']);
+    expect(t.world.related('holdsPerk').map(r => r.args)).toEqual([[expect.stringContaining('party_1'), 'dares_a_bout']]);
   });
   it('Purse First: a band is paid in place of being asked, where there is the coin', async () => {
     expect(at(await held(pass, [], ['inhabitants']))).toEqual(['face_down', 'pass_off', 'talk_round']);
@@ -63,10 +63,10 @@ describe('the perks the rules read', () => {
     expect(at(await held(pass.replace('to 60', 'to 20'), ['purse_first'], ['inhabitants']))).toContain('talk_round');
   });
   it('Challenge: a band is dared to a bout in place of the lie, and it ends at the first fall', async () => {
-    const t = await held(pass, ['challenge'], ['inhabitants']);
+    const t = await held(pass, ['dares_a_bout'], ['inhabitants']);
     expect(at(t)).toEqual(['dare', 'face_down', 'talk_round']);
     await t.perform('dare(t__sons)');
-    expect(told(t)).toContain('the dare is taken');
+    expect(told(t)).toContain('they take the dare');
     // Averil, no fighter, is felled by the first blow: beaten, on their feet, and let be.
     expect(told(t)).toContain('You are beaten, and yield.');
     const you = t.campaign.readout.partyIds[0];
@@ -74,8 +74,8 @@ describe('the perks the rules read', () => {
     expect(t.world.related('yields')).toEqual([]);
     expect(at(t)).toEqual([]);
     // In place of the warning for one whose lies are believed.
-    expect(at(await held(pass, ['challenge', 'believed'], ['inhabitants']))).toEqual(['dare', 'pass_off', 'talk_round']);
-    expect(at(await held(pass, ['challenge', 'believed', 'the_laws_voice'], ['inhabitants'])))
+    expect(at(await held(pass, ['dares_a_bout', 'believed'], ['inhabitants']))).toEqual(['dare', 'pass_off', 'talk_round']);
+    expect(at(await held(pass, ['dares_a_bout', 'believed', 'the_laws_voice'], ['inhabitants'])))
       .toEqual(['dare', 'face_down', 'pass_off']);
   });
   it('Word Carries: the word of a band talked round stands, where another\'s is till this hour tomorrow', async () => {

@@ -38,7 +38,9 @@ export class HandbookText {
   static trait(id: string): string[] {
     const t = Canon.traits[Canon.resolve('traits', id)];
     if (!t) { return []; }
-    const modifiers = MechanicsText.modifiers(t.modifiers ?? {});
+    // A one a perk of Mercy's throws again is said by its own sentence (PerkText.changes).
+    const modifiers = MechanicsText.modifiers(t.perk ? { ...t.modifiers, rerollNaturalOnes: undefined }
+      : t.modifiers ?? {});
     const perks = (t.perks ?? []).filter(p => p.environment || p.weapon || p.triggers || p.bonuses)
       .map(p => PerkText.of(p));
     const skills = (t.skills ?? []).map(s => Canon.skills[s]?.name.toLowerCase() ?? s);

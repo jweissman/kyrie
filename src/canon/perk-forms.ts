@@ -70,6 +70,8 @@ export class PerkForms {
       const m = t.modifiers, n = e.by ?? 0;
       if (e.verb === 'teach') { t.skills = [...t.skills ?? [], e.target!]; }
       if (e.verb === 'prove') { t.automaticChecks = [...t.automaticChecks ?? [], e.target!]; }
+      if (e.verb === 'grant') { t.grants = { abilities: [...t.grants?.abilities ?? [], e.target!] }; }
+      if (e.verb === 'reroll') { m.rerollNaturalOnes = true; }
       if (e.verb === 'initiative') { m.initiative = (m.initiative ?? 0) + n; }
       if (e.verb === 'checks') { (t.checks ??= {})[e.target!] = (t.checks[e.target!] ?? 0) + n; }
       if (e.verb === 'saves') { (m.saves ??= {})[e.target!] = (m.saves[e.target!] ?? 0) + n; }

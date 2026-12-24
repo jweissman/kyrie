@@ -7,6 +7,7 @@ import { Advancement } from '../../src/rules/advancement';
 import { TraitPerks } from '../../src/rules/trait-perks';
 import { Persona } from '../../src/ports/persona';
 import { Traits } from '../../src/ports/traits';
+import { QualityWords } from '../../src/presentation/quality-words';
 import type { Creature } from '../../src/creature';
 import { MercyPerks } from 'kyr-lang';
 
@@ -30,6 +31,17 @@ const ofTraits = (c: Creature, company = {}) => Advancement.perks(c, company)
   .filter(id => TraitPerks.of(Traits.of(id)));
 
 describe('a perk for a trait', () => {
+  it('is one for each of the persona\'s twenty-six words, and each gives something to do or to notice', () => {
+    const of = PerkForms.declared().filter(p => TraitPerks.from(p.offered));
+    // A quality's perk stands for the word its score says (might is strength's).
+    const words = of.map(p => TraitPerks.from(p.offered)!.values[0]!)
+      .map(w => { const quality = TraitPerks.quality(w); return quality ? QualityWords.faculty[quality] : w; });
+    expect(words.sort()).toEqual([...Persona.order].sort());
+    // Never a number alone: a perk with no effect of its own is a rule's (test/small/perks-read).
+    const something = ['teach', 'prove', 'grant', 'reroll', 'search'];
+    expect(of.filter(p => p.effects.length && p.id !== 'iron_gut'
+      && !p.effects.some(e => something.includes(e.verb))).map(p => p.id)).toEqual([]);
+  });
   it('is offered by a word in the upper half of its scale and by none below it, first of the three', () => {
     for (const p of PerkForms.declared()) {
       const from = TraitPerks.from(p.offered), word = from?.values[0];
@@ -77,6 +89,8 @@ describe('a perk for a trait', () => {
       'sly.mercy:1: perk sly is offered on cuning, which is no quality and no word of the persona']);
     expect(read('level >= 2', 'Teach stelth.')).toEqual([
       'sly.mercy:1: perk sly goes by the skill stelth, which is none of data/catalog/skills.json']);
+    expect(read('level >= 2', 'Grant second_wnd.')).toEqual([
+      'sly.mercy:1: perk sly grants second_wnd, which is no ability of the catalog']);
     expect(PerkForms.read().length).toBeGreaterThan(0);
   });
 });

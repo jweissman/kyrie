@@ -175,6 +175,9 @@ export class EncyclopediaLinks {
     const family = unit.key ? EncyclopediaLinks.families[unit.key] : undefined;
     const of = family ? ids.filter(id => family.some(f => id.startsWith(f))) : ids;
     if (family && !of.length) { return null; }
-    return of.length === 1 ? of[0]! : undefined;
+    // A perk or feat has the name of the technique it gives (Second Wind, a calling's and a perk's): the technique's.
+    const techniques = of.filter(id => id.startsWith('ability:')), gifts = of.filter(id => id.startsWith('trait:'));
+    const one = techniques.length === 1 && techniques.length + gifts.length === of.length ? techniques : of;
+    return one.length === 1 ? one[0]! : undefined;
   }
 }

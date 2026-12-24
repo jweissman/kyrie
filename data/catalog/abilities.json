@@ -1873,6 +1873,7 @@
         "notes": "The first foundation of the Gentle Art (Wapshott's Circus): a fall chosen, not suffered. Orsino's dodge status, for one exchange, on a longer recharge than Dodge itself."
       }
     },
+    "long_breath": {"name": "Long Breath", "kind": "technique", "description": "Sit down where you are for three turns, and get health back.", "effects": [{"kind": "heal", "amount": {"kind": "deem", "expression": "2d4 + #level"}, "target": "self"}, {"kind": "apply", "status": "meditating", "duration": 3, "target": "self"}], "source": {"kyr": true, "notes": "A contemplative's or a wiser one's perk (data/rules/perks.mercy, OR-11094): as a monk's Meditate, but had from the second level, and mending at once: one who loses a turn has no turn's end to mend at (Battle.startTurn)."}},
     "feint": {
       "name": "Feint",
       "kind": "technique",

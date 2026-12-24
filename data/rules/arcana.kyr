@@ -96,7 +96,7 @@ Module world_arcana "The arcana: cards that are charms" {
   Rule card_let_go when company(?c) and arcanum(?k) and heldSince(?c, ?k) >= 1 and not holding(?c, ?k) { Set heldSince(?c, ?k) to 0. }
   Query ripe(c: group, k: itemkind) means heldSince(c, k) >= 1 and watch(clock) >= heldSince(c, k) + 431.
   Action learn_card(actor: group, bearer: member, card: item, form: itemkind, quality: quality) "Take to heart what {card} has taught {bearer}" {
-    Description "Carried three days, a card's truth is learnt: what it raises carried is raised for good, by one, whether or not it is carried after. Once for each card.".
+    Description "Carried three days, a card's truth is learnt, once for each: what it raises is raised for good, by one, carried or not.".
     Requires able(actor) and memberOf(bearer, actor) and awake(bearer) and ownedItem(card, bearer)
       and itemKind(card, form) and teachesQuality(form, quality) and ripe(actor, form) and not learntFrom(bearer, form).
     Time 1.
@@ -113,7 +113,7 @@ Module world_arcana "The arcana: cards that are charms" {
   Query tierTaken(m: member, t: booktier) means slotted(?i, m, t).
   Query cardSet(i: item) means slotted(i, ?m, ?t).
   Action slot_card(actor: group, card: item, form: itemkind, bearer: member, tier: booktier) "Set {card} in {bearer}'s {tier}" {
-    Description "A card set in a tier of the book gives what that tier is for: a skill in skills, a knack in abilities, its own price held off in spells and effects, its second price turned to a name in legend, and in bonds a pledge no table can take.".
+    Description "A card gives what its tier of the book is for: a skill in skills, a knack in abilities, its price held off in spells and effects, its second price made a name in legend, a pledge in bonds.".
     Requires able(actor) and memberOf(bearer, actor) and awake(bearer) and ownedItem(card, bearer)
       and itemKind(card, form) and arcanum(form) and not cardSet(card) and not tierTaken(bearer, tier).
     Time 1.

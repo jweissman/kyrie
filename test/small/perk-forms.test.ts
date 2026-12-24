@@ -32,6 +32,8 @@ const reading = (e: PerkEffect, c: Creature): number => {
     case 'teach': return PartyCapabilities.skilled(catalog, e.target!, c) ? 1 : 0;
     case 'prove': return Checks.maker(catalog, [made('rival', [], { base: { ...c.base, intelligence: 18, dexterity: 18,
       wisdom: 18 } }), c], e.target!) === c ? 1 : 0;
+    case 'grant': return c.base.abilities.includes(e.target!) ? 1 : 0;
+    case 'reroll': { const die = [1, 20]; return Fighting.natural(() => die.shift()!, Effects.modifiers(f)); }
     case 'checks': return Checks.racial(c, e.target!);
     case 'saves': return Effects.saveModifier(f, e.target);
     case 'quality': return Effects.scores(f)[e.target as 'strength'];
@@ -117,10 +119,11 @@ describe('the perk form', () => {
     // The same life with the perk and without it.
     const without = made('subject');
     for (const p of declared) {
-      const holder = made('subject', [p.id]);
+      const holder = made('subject');
+      expect(Advancement.bestow(holder, p.id)).toBe(true);
       for (const e of p.effects) {
         const [a, b] = [reading(e, without), reading(e, holder)];
-        if (e.verb === 'teach' && a === 1) { continue; }
+        if ((e.verb === 'teach' || e.verb === 'grant') && a === 1) { continue; }
         expect({ perk: p.id, effect: e, changed: (b - a) * Math.sign(e.by ?? 1) > 0 })
           .toEqual({ perk: p.id, effect: e, changed: true });
       }

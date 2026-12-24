@@ -66,9 +66,8 @@ export class CombatPresenter {
     const trait = event.trait ? Traits.of(event.trait) : undefined, changed = trait && PerkText.changes(trait);
     const about = target === SecondPerson.mark ? '' : `${target}: `;
     if (changed) { return `${about}${trait!.name} (${changed}).`; }
-    // One that changes nothing on the sheet, since a rule goes by it, says what it lets the company do (OR-11094).
-    const lets = trait?.category === 'perk' && trait.description;
-    if (lets) { return about ? `With ${target} along, ${lets.charAt(0).toLowerCase()}${lets.slice(1)}` : lets; }
+    // One that changes nothing on the sheet, since a rule goes by it, says what it lets one do (OR-11094).
+    if (trait?.category === 'perk' && trait.description) { return PerkText.lets(trait, about && target); }
     const what = event.detail ?? '';
     switch (this.gotten(event)) {
       case 'none': return `${about}${what}.`;
