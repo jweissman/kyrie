@@ -72,6 +72,39 @@ describe('how the aim followed goes on', () => {
     expect(t.gold.map(a => a.command)).toEqual(['push(t__grille)']);
     expect(t.glance.continuance?.kind).toMatch(/^(step|gilded)$/);
   });
+  // Never the bar of a room only still to be seen, beside a deed here that moves the aim on (OR-10841): on the
+  // gatehouse leads, the three to be cut down there, the page had said that the gate-ward's door barred the way, had
+  // offered no word of the deed, and had led down to the bank and up again.
+  it('is the deed at hand, not the shut door of a room further in', async () => {
+    const t = await Tiny.start(`
+      Place bank "the bank" is room at 0, 1 outdoors.
+      Place gatehouse "the gatehouse" is site at 1, 0.
+      Place road "the gate road" is room within gatehouse at 0, 0 outdoors.
+      Place leads "the gatehouse leads" is room within gatehouse at 1, 0 outdoors.
+      Place ward "the ward-room" is room within gatehouse at 0, 1 indoors.
+      Passage path "the bank path" is path between road and bank opening when not been(party, leads) "The tide is in.".
+      Passage pier "the pier steps" is steps between bank and leads.
+      Passage arch "the arch" is arch between road and ward.
+      Passage stair "the gate-ward's stair" is stair between road and leads.
+      Thing lock "the gate-ward's door" on stair {
+        State shut blocking "The gate-ward's door is shut.".
+        State open "The gate-ward's door stands open.".
+        Change pick "Pick the lock" from shut to open needing lockwork.
+      }
+      Company party "You" of 1 at road.
+      Relation cut(place).
+      Action cut_down(actor: group, site: place) "Cut the three down" {
+        Requires able(actor) and at(actor, site) and at(actor, leads) and not cut(leads).
+        On success { Assert cut(leads). }
+        Result "You cut them down.".
+      }
+      Objective freed when not cut(leads) toward gatehouse "Three men hang from {gatehouse}.".
+      Goal false.`, { horizon: ['probing', 'inhabitants', 'belongings'] });
+    await t.follow('freed').play('To the bank', 'To the gatehouse leads');
+    expect(t.glance.lead?.source).toBe('deeper');
+    expect(t.gold.map(a => a.command)).toEqual(['t__cut_down(party,t__leads)']);
+    expect(t.glance.continuance?.kind).toBe('step');
+  });
   // At the place the aim names, what its words are about is the step: the pawl to be brought up out of the gate-well,
   // lying there, is taken for it, gold (cold play 5, CL-33: "Collect the sea-gate's pawl" unmarked, and the frontier
   // saying nothing here bore on the aim).
