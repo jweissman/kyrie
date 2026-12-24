@@ -31,10 +31,10 @@ export class ReckonedContract {
   // Each forecast shown now against the one shown for the same foes before: a change says its cause.
   changed(c: Campaign, screen: Screen): ToldBreach[] {
     const act = c.history.at(-1)?.action ?? 'look', out: ToldBreach[] = [];
-    const shown: (readonly [string, string, { danger: string; text: string; cause?: string }])[] = [
+    const shown: (readonly [string, string, { danger: string; text: string; cause?: string; band?: string }])[] = [
       ...screen.people.flatMap(p => p.reckoning ? [[`row:${p.id}`, p.name, p.reckoning] as const] : []),
       ...[...ToldContract.acts(screen).values()].flatMap(a => a.reckoned && a.command
-        ? [[ReckonedContract.act(screen.place.id, a.command), a.label, a.reckoned] as const] : [])];
+        ? [[ReckonedContract.act(screen.place.id, a.command, a.reckoned.band), a.label, a.reckoned] as const] : [])];
     for (const [key, label, r] of shown) {
       const was = this.said.get(key);
       if (was && was.danger !== r.danger && !r.cause) {
@@ -47,9 +47,11 @@ export class ReckonedContract {
   }
   // The foes an act is reckoned against: what is heard in a room is the same band by whichever way it is gone to or
   // drawn out (the gallery's, its change told at the hall of the bones, had been called untold at the stair's foot).
-  private static act(place: string, command: string): string {
+  // Where the row says which band it is (Act.reckoned's band), that band: others come to stand where the first fell are
+  // another's forecast (the corpse-lights at the stair's foot, once its own dead were put down).
+  private static act(place: string, command: string, band?: string): string {
     const heard = /^(go|draw_out)\((?:.*,)?([^,()]+)\)$/.exec(command);
-    return heard ? `act:${heard[1]}:${heard[2]}` : `act:${place}:${command}`;
+    return heard ? `act:${heard[1]}:${band ?? heard[2]}` : `act:${place}:${command}`;
   }
   // The banner's "nothing more … is open" against the ways the page offers: none open into a room unvisited.
   static open(c: Campaign, screen: Screen): ToldBreach[] {

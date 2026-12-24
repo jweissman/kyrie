@@ -98,9 +98,9 @@ export interface Act {
   // A deed someone speaks (Speaker), not a Topic: done at the place, and said to them in their talk too (OR-8659).
   spoken?: boolean;
   // A fight it begins (a challenge to single combat), weighed up before it is chosen, as an attack is; or, failed, one
-  // it brings on (failed: words to a band that talks, OR-2091).
+  // it brings on (failed: words to a band that talks, OR-2091). band: whose it is, where a way goes in to them.
   reckoned?: { danger: Danger; text: string; mortal?: boolean; failed?: true; bout?: true; cause?: string;
-    odds?: readonly [number, number] };
+    band?: string; odds?: readonly [number, number] };
 }
 // underground: below the ground (a cellar, a crypt, a mine), where the town's walks and the map are not to hand; and
 // how many storeys down (see Depth).

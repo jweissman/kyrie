@@ -23,7 +23,7 @@ export class ChoiceFight {
     if (reckoned) { return drawn ? { ...reckoned, text: ChoiceFight.hear(reckoned) } : reckoned; }
     // As it falls on the company coming in, on the moment it gives (DangerSense.assault, OR-8981).
     const met = arrival ? reckon(arrival, true) : undefined;
-    if (met && ChoiceFight.asks(met)) { return { ...met, text: ChoiceFight.hear(met) }; }
+    if (arrival && met && ChoiceFight.asks(met)) { return { ...met, band: arrival, text: ChoiceFight.hear(met) }; }
     // A failure that comes to a fight is the band falling on the company, reckoned as it would (assault): the row's
     // attack is the other question, the page's "A fight:" (OR-10211).
     const after = failing && reckon(failing.band, true);
@@ -35,11 +35,12 @@ export class ChoiceFight {
     return { ...after, failed: true, text: `${failing.now ? ChoiceFight.falls : `${ChoiceFight.falls.slice(0, -1)
     }, unless you go at once.`} ${chance.charAt(0).toUpperCase()}${chance.slice(1)}: ${after.text}` };
   }
-  // A band known to be where a way goes: named where it was seen there, else said as heard (WayPast).
+  // A band known to be where a way goes: named where it was seen there, else said as heard (WayPast). By the one
+  // question of going in, as the heard band's is (arrival), so that it changes only with the world, and says why.
   static past({ band, who }: { band: string; who?: string }, reckon: (group: string, assault?: boolean) => Reckoned
     | undefined): Reckoned | undefined {
-    const met = [reckon(band, true), reckon(band)].find(r => r && ChoiceFight.asks(r));
-    return met && { ...met, text: who ? `${who} in there. ${met.text}` : ChoiceFight.hear(met) };
+    const met = reckon(band, true);
+    return met && { ...met, band, text: who ? `${who} in there. ${met.text}` : ChoiceFight.hear(met) };
   }
   // Whether the row is a risk, as an attack is, and so never the danger's lead (Affordances.gentle): a fight it begins,
   // and words whose failure could end a life unless the page says they are likely or sure to come off (odds: the

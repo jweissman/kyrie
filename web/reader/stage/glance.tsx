@@ -9,6 +9,7 @@ import type { SceneSubject } from '../../../src/presentation/scene';
 import type { ReaderApp } from '../reader-app';
 import { Typography } from '../../../src/presentation/typography';
 import { MenuModel } from '../../../src/frame/menu-model';
+import { WayBack } from '../../../src/frame/way-back';
 import { Aims } from '../aims';
 import { Words } from '../../../src/presentation/words';
 import { Emphasis } from '../../../src/presentation/emphasis';
@@ -192,10 +193,13 @@ export class GlanceStage {
   // of the pages it turns to. Drawn because the engine asks them; the page invents none.
   static Controls({ app, draw, controls }: { app: ReaderApp; draw: Draw; controls: Choice[] }) {
     if (!controls.length) { return null; }
-    const marks = app.state.frame?.question?.place?.marks ?? {};
-    return <li className="question-controls" data-question="controls">{controls.map(c =>
+    const marks = app.state.frame?.question?.place?.marks ?? {}, gilded = Guidance.shown(app);
+    const mark = (c: Choice) => Fold.mark(marks[c.id] ?? [], gilded);
+    // The aim's next step may be the way back (WayBack.last): said on its row as on any other of the four.
+    const on = controls.some(c => c.id === WayBack.id && mark(c)?.tone === 'gold');
+    return <li className="question-controls" data-question="controls" data-continues={on || undefined}>{controls.map(c =>
       <ChoiceRow.Act key={c.id} choice={c} draw={draw} quiet={!!c.disabled} className="led-act asked control quiet-row"
-        {...ChoiceRow.mark(Fold.mark(marks[c.id] ?? [], Guidance.shown(app)))} label={Typography.curl(c.label)} />)}</li>;
+        {...ChoiceRow.mark(mark(c))} label={Typography.curl(c.label)} />)}</li>;
   }
   // A row of the place's question that is not one of the four (a page's rows, Something else…): plain, its mark the
   // fold of its leaves as the question holds them, numbered by its place on the page.
