@@ -49,7 +49,7 @@ export class ZxPlay {
     // owner, 29 November, "The diamond shouldn't be blue unless it actually has investigation/perception/knowledge
     // checks you can do"); else empty.
     const lit = !!held && held.tones.length > 0;
-    return { head: [ZxPages.plain(Words.upper(place.name)), ...place.depth ? [Depth.said(place.depth)] : []],
+    return { head: [ZxPages.plain(Words.upper(place.name)), Depth.where(place) ?? ''].filter(Boolean),
       diamond: held && lit ? { words: held.words, tone: held.tones[0]! } : { words: [] } };
   }
   // What the last act came to (Leaf.toasts), in a line of its own over the rows (ZxParts.toast).

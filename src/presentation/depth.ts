@@ -16,6 +16,16 @@ export class Depth {
   // How deep, as every client says it: in levels, by their number (the owner, 29 November: "4 levels down", where
   // "4 storeys down" had been read as a building's: "down 4 what, stories?").
   static said(depth: number): string { return `${depth} ${depth === 1 ? 'level' : 'levels'} down`; }
+  // The dungeon proper, and which of its levels: under the ground in a site laid out in levels, never a cellar under a
+  // house (OR-11134; the owner, 28 December: "it's not obvious where you really are, if you've found the dungeon
+  // proper"). Under any other ground, how deep. Nothing above it.
+  static dungeon(entities: Map<string, Entity>, id: string): boolean {
+    return entities.get(id)?.space?.shelter === 'underground'
+      && Spatial.ancestry(entities, id).some(e => e.space?.kind === 'level');
+  }
+  static where(place: { depth?: number; dungeon?: boolean }): string | undefined {
+    return !place.depth ? undefined : place.dungeon ? `Dungeon, level ${place.depth}` : this.said(place.depth);
+  }
   static of(entities: Map<string, Entity>, world: World, id: string): number | undefined {
     if (entities.get(id)?.space?.shelter !== 'underground') { return undefined; }
     let depths = this.cache.get(world.module.entities);

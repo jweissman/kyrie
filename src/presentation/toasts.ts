@@ -1,3 +1,4 @@
+import { DungeonCrossed } from './dungeon-crossed';
 import { ToldBodies } from './told-bodies';
 import { ToldConsequences } from './told-consequences';
 import { ToldRegard } from './told-regard';
@@ -6,7 +7,7 @@ import type { Exchange, ExchangeLine, Leaf, Told } from './narrator';
 
 type Event = Told['event'];
 type Come = NonNullable<ExchangeLine['consequences']>[number];
-export type ToastKind = 'coin' | 'goods' | 'thing' | 'growth' | 'body' | 'person' | 'knowledge' | 'check';
+export type ToastKind = 'ground' | 'coin' | 'goods' | 'thing' | 'growth' | 'body' | 'person' | 'knowledge' | 'check';
 // One thing an act came to that no line the player was shown told, in as few words as say it: id, stable for the act
 // (its kind, and what or whom it is of), so that a client draws the same one as the same; of, the consequences it
 // tells, for the telling's contract to read it as their witness (test/support/told-contract).
@@ -20,7 +21,7 @@ type Unit = { event: Event; of: Come[] };
 // flow; what a line of the telling drawn carries already (ExchangeLine.consequences) is not said twice. Merged by kind:
 // five things sold are one sum of coin, a journey's legs one act's.
 export class Toasts {
-  static readonly order: readonly ToastKind[] = ['coin', 'goods', 'thing', 'growth', 'body', 'person', 'knowledge',
+  static readonly order: readonly ToastKind[] = ['ground', 'coin', 'goods', 'thing', 'growth', 'body', 'person', 'knowledge',
     'check'];
   // Between one and the next, for a client that says them in a line.
   static readonly between = ' · ';
@@ -30,9 +31,9 @@ export class Toasts {
     const units = ToldConsequences.units(campaign, event).map((e): Unit => ({ event: e,
       of: ToldConsequences.all(e).filter(c => !drawn.has(JSON.stringify(c)) && !Toasts.fought(e, c)) }));
     const of = units.flatMap(u => u.of);
-    const out = [...this.held(of), ...this.things(of, drawn), ...this.grown(of, party),
-      ...this.bodies(of, party), ...this.people(of), ...this.regard(of),
-      ...this.noted(units), ...this.rolled(units)];
+    const out = [...DungeonCrossed.of(campaign, units.map(u => u.event)), ...this.held(of),
+      ...this.things(of, drawn), ...this.grown(of, party), ...this.bodies(of, party), ...this.people(of),
+      ...this.regard(of), ...this.noted(units), ...this.rolled(units)];
     return out.sort((a, b) => this.order.indexOf(a.kind) - this.order.indexOf(b.kind));
   }
   // As the leaf carries them: none, where there is nothing to say.

@@ -74,6 +74,6 @@ describe('Interface › The Spectrum\'s lessons on the painted page', () => {
   it('says how deep in levels', () => {
     expect(Depth.said(1)).toBe('1 level down');
     expect(Depth.said(4)).toBe('4 levels down');
-    expect(readFileSync('web/reader/stage/stage.tsx', 'utf8')).toContain('Depth.said(frame.screen.place.depth)');
+    expect(readFileSync('web/reader/stage/stage.tsx', 'utf8')).toContain('Depth.where(frame.screen.place)');
   });
 });

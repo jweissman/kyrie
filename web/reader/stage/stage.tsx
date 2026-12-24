@@ -16,6 +16,7 @@ import { HeroPage } from '../hero-page';
 import { Held } from './held';
 import { PrologueStage } from './prologue-stage';
 import { Depth } from '../../../src/presentation/depth';
+import { Glyphs } from '../creation/glyphs';
 
 export type Mode = 'prologue' | 'explore' | 'talk' | 'combat' | 'book' | 'fallen';
 
@@ -104,8 +105,11 @@ export class Stage {
       <p className={`when light-${FictionalTime.part(frame.screen.elapsed)}${app ? ' marked' : ''}`} data-id="clock">
         {app && <PlaceMark.View app={app} />}
         <span className="at">{Typography.curl(where.join(', '))}</span>
-        {/* How deep under the ground the company is (the owner, 4 November), in levels (Depth.said). */}
-        {frame.screen.place.depth && <span className="depth" data-id="depth">{Depth.said(frame.screen.place.depth)}</span>}
+        {/* How deep under the ground the company is (the owner, 4 November); in the dungeon proper its level, by a mark of
+            its own (Depth.where, OR-11134). */}
+        {frame.screen.place.depth && <span className="depth" data-id="depth">
+          {frame.screen.place.dungeon && <Glyphs.View id="place_dungeon" className="depth-glyph" />}
+          {Depth.where(frame.screen.place)}</span>}
         {/* The hour, the weather and the date, kept in the heading once said, where they stood (OR-9898: a careful
             reader saw the date drop out of the heading after an act). */}
         <span className="hour">
