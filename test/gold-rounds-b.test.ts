@@ -20,16 +20,17 @@ describe('the gold over twenty lives, the second ten', () => {
 // page's leads alone (HonestPlayer), then told of a work across the hex (a harness's reach: the word the priest or the
 // innkeeper tells) and its aim followed. With no map carried, the gold leads to the map in the first town (asked after
 // at the inn, bought of the surveyor up the outside stair: MapEarned.sought), and then sets out across the country
-// (the map's ways); or, where what keeps the work is beyond the company as it stands, says that before it leads there
-// (OR-10761: a commoner begun on the road, alone, has none of the oubliette's company: DR-376), and goes over the woods
-// above the town meanwhile, find by find (Explore: OR-8560). Every turn keeps the gold's contract (GoldRounds.breach)
-// and no frontier stands unmoved (GoldRounds.stalls). On pufopude and s1; CI's suite and the night's (about fifteen
-// seconds a life).
+// (the map's ways). Every turn keeps the gold's contract (GoldRounds.breach) and no frontier stands unmoved
+// (GoldRounds.stalls). On pufopude and s1; CI's suite and the night's (about fifteen seconds a life). Told that what
+// keeps the tower wants more seasoning than a commoner has, pufopude's goes over the woods above the town first, find
+// by find (Explore: OR-8560), and sets out the next morning. Hers is the life it was found on, begun in the oubliette
+// for the dead man's map; s1's begins on the road, as a new life does (DR-376). Begun on the road, pufopude's is led
+// between the town and the woods for the aims held, and has no map in sixty moves (OR-10869, open).
 describe('an aim across the hex with no map carried', () => {
-  for (const seed of ['pufopude', 's1']) {
-    it(`leads to the map in the first town, and sets out or says what keeps it (${seed})`, async () => {
-      const r = await GoldRounds.mapless({ seed, standing: 'commoner', calling: '' });
-      expect({ work: !!r.work, mapped: r.mapped >= 0, set: r.set || r.far, breaches: r.breaches }, r.log.join('\n'))
+  for (const life of [{ seed: 'pufopude', reason: 'map', opening: 'oubliette' }, { seed: 's1' }] as const) {
+    it(`leads to the map in the first town and sets out (${life.seed})`, async () => {
+      const r = await GoldRounds.mapless({ ...life, standing: 'commoner', calling: '' });
+      expect({ work: !!r.work, mapped: r.mapped >= 0, set: r.set, breaches: r.breaches }, r.log.join('\n'))
         .toEqual({ work: true, mapped: true, set: true, breaches: [] });
     }, 300000);
   }

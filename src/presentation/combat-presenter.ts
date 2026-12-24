@@ -95,7 +95,9 @@ export class CombatPresenter {
   // A thing by its name's article or owner ("the deeds of the held", "Davy's red coat", "your shortbow").
   private static readonly owned = /^(the|a|an|your) |\w['’]s /i;
   // A thing handed over, by its name's own article or owner, or an article given it.
-  private static thing(what: string): string { return this.owned.test(what) ? what : Words.article(what.toLowerCase()); }
+  private static thing(what: string): string {
+    return this.owned.test(what) ? what : Words.article(what.toLowerCase());
+  }
   // One thing taken into the hands.
   private static taken(event: { detail?: string; amount?: number }): boolean {
     const what = event.detail ?? '';
