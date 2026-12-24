@@ -28,6 +28,27 @@ export class QuestionPages {
     return cut.map((r, i) => ({ rows: r, label: i ? '' : label.replace(/ (from here|here)$/, ''),
       groups: [{ label, at: 0 }] }));
   }
+  // Pages cut again so, each heading kept before the row it stood before, and over the next page where its kind goes
+  // on.
+  static recounted(pages: Page[]): Page[] {
+    const rows = pages.flatMap(p => p.rows), heads: Group[] = [];
+    let from = 0;
+    for (const p of pages) {
+      // Rows of no kind end the heading before them.
+      for (const g of p.groups ?? [{ label: '', at: 0 }]) {
+        if (heads.at(-1)?.label !== g.label) { heads.push({ label: g.label, at: from + g.at }); }
+      }
+      from += p.rows.length;
+    }
+    let at = 0;
+    return this.counted(rows, '').map(({ rows: cut }) => {
+      const from = at, first = heads.findLast(h => h.at <= from);
+      at += cut.length;
+      const groups = [...first ? [{ label: first.label, at: 0 }] : [], ...heads.filter(h => h.at > from && h.at < at)
+        .map(h => ({ label: h.label, at: h.at - from }))].filter(g => g.label);
+      return { rows: cut, label: '', ...groups.length ? { groups } : {} };
+    });
+  }
   // A kind that begins where the last page has room, and goes on over pages of its own.
   static onward(pages: Page[], late: Choice[], label: string): Page[] {
     const last = pages.at(-1)!, room = pages.length > 1 ? Math.max(0, this.acts - last.rows.length) : 0;

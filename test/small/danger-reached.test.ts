@@ -1,0 +1,98 @@
+import { describe, expect, it } from 'bun:test';
+import { Tiny } from '../support/tiny';
+import { Glanced } from '../support/glanced';
+import { MenuCensus } from '../support/menu-census';
+import { MenuTree } from '../../src/frame/menu-tree';
+import type { Frame } from '../../src/creation/protocol';
+
+// Someone here who means the company harm is met where they stand, and everything that can be done about them is on
+// the first page or a press or two off (OR-10935, 28 December: in the ossuary under Valerun, in the dark with a torch
+// carried, the page offered to ask the man with the black candle who he is, and no row to fight him; the question held
+// it on its second page, a lens away, and in the pitch dark no lens is drawn). The ossuary in miniature.
+const ossuary = `
+  Place town "Valerun" is settlement.
+  Place yard "the churchyard" is room within town at 1, 1 outdoors.
+  Place crypt "the crypt" is room within town at 0, 0 underground 1 down.
+  Place bones "the ossuary" is room within town at 1, 0 underground 1 down.
+  Passage arch "a low arch" is path between crypt and bones.
+  Passage stair "a stair" is path between bones and yard.
+  Company party "You" of 1 at crypt.
+  Initially Assert unlit(crypt). Initially Assert unlit(bones).
+  Person raiser "the man with the black candle" at bones {
+    Role "a grave-robber". Ancestry human. Calling mage. Level 2. Temperament defensive. Lair bones. Pronouns he.
+    Warns "A man in a muddy coat stands up.", "'Go back up,' he says." said by raiser.
+  }
+  Topic who with raiser "Ask the man with the black candle who he is" when able(raiser) and at(raiser, bones) once {
+    Says "'A reader,' he says.".
+  }
+  Goal false.`;
+const met = async (light: boolean, more = ''): Promise<Frame> => {
+  const t = await Tiny.start(ossuary.replace('Goal false.', `${more} Goal false.`), { horizon: ['conflict', 'belongings', 'inhabitants', 'discovery'] });
+  await t.play('To the ossuary');
+  if (light) { await t.perform('light_item(t__party_1__torch)'); }
+  return Glanced.of(t.session).frame();
+};
+const rows = (frame: Frame, page = 0) => MenuTree.question(frame, { kind: 'place', page }).place!.rows.map(r => r.label);
+const face = 'Face the man with the black candle…';
+describe('someone who means the company harm', () => {
+  it('has every act there is about them two presses off at most', async () => {
+    const frame = await met(true), presses = MenuCensus.presses(frame);
+    expect(rows(frame)).toEqual(['Ask who he is', 'Attack the man with the black candle', face, 'To the crypt']);
+    for (const does of ['who', 'attack', 'talk_round', 'face_down', 'pass_off']) {
+      const [command, n] = [...presses].find(([c]) => c.replace(/^t__/, '').split('(')[0] === does) ?? [];
+      expect([does, command && n! <= 2]).toEqual([does, true]);
+    }
+    expect(MenuCensus.crowded(frame)).toEqual([]);
+  });
+  it('is fought from the page in the dark, the light led first', async () => {
+    const frame = await met(false);
+    expect(frame.leaf.glance?.rail?.lenses).toEqual([]);
+    expect(rows(frame)).toEqual([expect.stringMatching(/light a torch$/), 'Ask who he is', face, 'To the crypt']);
+    expect(rows(frame, 1)[0]).toBe('Attack the man with the black candle');
+    expect(MenuCensus.presses(frame).get('attack(t__raiser)')).toBe(2);
+    expect(MenuCensus.unfaced(frame)).toEqual([]);
+    expect(MenuCensus.crowded(frame)).toEqual([]);
+  });
+  // Two blows are one intention twice (doc/design/menu-items.md rule 5), so the other stands on the page faced.
+  it('is one blow among the four, though two stand there', async () => {
+    const frame = await met(true, `Person digger "a digger" at bones { Role "a grave-robber". Ancestry human.
+      Calling thief. Level 1. Temperament defensive. Lair bones. Pronouns she. }`), first = rows(frame);
+    expect(first.filter(r => /^Attack/.test(r)).length).toBeLessThan(2);
+    expect(first).toContain('Face those who mean you harm…');
+    // Each said with whom it is struck at.
+    expect(rows(frame, 1)).toEqual(['Attack a digger', 'Attack the man with the black candle', 'More…', 'Back']);
+    const presses = MenuCensus.presses(frame);
+    expect(['raiser', 'digger'].map(x => presses.get(`attack(t__${x})`)! <= 2)).toEqual([true, true]);
+    expect(MenuCensus.crowded(frame)).toEqual([]);
+  });
+  // Drawn by the page as the question has it, the row in the colour of what it turns to.
+  it('is faced by a row the page draws, marked by the danger it turns to', async () => {
+    const frame = await met(false), html = MenuCensus.html(frame), marks = frame.question!.place!.marks;
+    expect(html).toContain('data-choice="place:kind:danger"');
+    expect(marks['place:kind:danger']!.some(l => l.witnesses.some(w => w.aspects.includes('danger')))).toBe(true);
+  });
+});
+// With no light and more to do than the page has rows for, no lens is drawn to hold the rest (Surfaces.rail), so the
+// page turns to it itself (OR-10904).
+describe('a place in the pitch dark', () => {
+  const cellar = `
+    Place town "Wold" is settlement.
+    Place hall "the hall" is room within town at 1, 0 indoors.
+    Place cellar "the cellar" is room within town at 0, 0 underground 1 down.
+    Passage stair "a stair" is path between cellar and hall.
+    Company party "You" of 1 at cellar. Initially Assert unlit(cellar).
+    ${['cask', 'rope', 'sack', 'crock'].map(x => `Action feel_${x} "Feel for the ${x}" at cellar { Result "It is a ${x}, by the feel of it.". }`).join('\n')}
+    Goal false.`;
+  it('turns to what its four rows have not room for, no lens being drawn', async () => {
+    const t = await Tiny.start(cellar, { horizon: ['belongings', 'inhabitants', 'discovery'] });
+    const frame = await Glanced.of(t.session).frame();
+    expect(frame.leaf.glance?.rail?.lenses).toEqual([]);
+    expect(rows(frame).at(-1)).toBe('More…');
+    // Nor is the dark waited for by whoever stands in it already.
+    const waits = [...MenuCensus.presses(frame).keys()].filter(c => c.startsWith('wait'));
+    expect(waits).toContain('wait_hour');
+    expect(waits).not.toContain('wait_for_dark');
+    expect(MenuCensus.undrawn(frame)).toEqual([]);
+    expect(MenuCensus.crowded(frame)).toEqual([]);
+  });
+});

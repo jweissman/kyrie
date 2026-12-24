@@ -2,6 +2,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { Frame } from '../../src/creation/protocol';
 import { QuestionMenu } from '../../src/frame/question-menu';
+import { DangerRows } from '../../src/frame/danger-rows';
 import { PlaceQuestion } from '../../src/frame/place-question';
 import { MenuTree } from '../../src/frame/menu-tree';
 import type { Campaign } from '../../src/campaign/campaign';
@@ -10,6 +11,8 @@ import { Crossing } from '../../src/campaign/crossing';
 import { HexBoundary } from '../../src/hex-boundary';
 import { PlayerView } from '../../src/presentation/player-view';
 import { DoableJourneys } from '../../src/presentation/doable-journeys';
+import { Attending } from '../../src/presentation/attending';
+import { SceneModel } from '../../src/presentation/scene';
 import type { Choice } from '../../src/presentation/choice-list';
 import type { AppState, ReaderApp } from '../../web/reader/reader-app';
 import { WorldStage } from '../../web/reader/stage/world-stage';
@@ -93,6 +96,32 @@ export class MenuCensus {
       && !far.has(a.choice) && !MenuCensus.reached(ids, a))
       .map(a => `${a.choice} (${a.label})`))];
   }
+  // How many presses each act of the place's question is from its first page, by the rows and the turns the page itself
+  // draws (never the turn to the lenses' rest, PlaceAsked.lens, which it does not); by command.
+  static presses(frame: Frame): Map<string, number> {
+    const out = new Map<string, number>(), queue = [{ page: 0, n: 1 }], been = new Set([0]);
+    for (let at = queue.shift(); at; at = queue.shift()) {
+      const q = MenuTree.question(frame, { kind: 'place', page: at.page }).place;
+      for (const r of [...q?.rows ?? [], ...q?.controls ?? []]) {
+        if (r.command && !out.has(r.command)) { out.set(r.command, at.n); }
+        const to = Number(/^focus:page:(\d+)$/.exec(r.command ?? '')?.[1] ?? 0);
+        if (!been.has(to)) { been.add(to); queue.push({ page: to, n: at.n + 1 }); }
+      }
+    }
+    return out;
+  }
+  // What can be done about someone here who means the company harm that the page leaves further off than it may be
+  // (OR-10935: a man with a black candle whom no row fought): the blow more than two presses from the first page, or
+  // any other act more than three, that being where the last of five stands with a light led first. Talking to them and
+  // taking leave open nothing, each question to them being a row itself.
+  static unfaced(frame: Frame): string[] {
+    if (!frame.question?.place) { return []; }
+    const presses = MenuCensus.presses(frame), spent = new Set(frame.leaf.glance?.spent ?? []);
+    return DangerRows.here(SceneModel.build(frame.screen).subjects).flatMap(x => Attending.all(x.choices))
+      .filter(c => !!c.command && !c.disabled && !Attending.talking(c) && !Attending.leaving(c) && !spent.has(c.id)
+        && !spent.has(c.command) && (presses.get(c.command) ?? Infinity) > (c.does === 'attack' ? 2 : 3))
+      .map(c => `${c.id} (${presses.get(c.command!) ?? 'no'} presses)`);
+  }
   // The other way about (doc/design/menu-items.md rule 4: the default view has no More…, the rest a lens away): each
   // row of the place's question past its first page, the person lens's own apart (on the rail, OR-8198), that no lens
   // reaches (by its act, or what its act is done to), nor a likeness on the painting (whoever is here, talked to by
@@ -110,6 +139,16 @@ export class MenuCensus {
       .filter(r => r.id !== q?.back?.id && !/^travel:/.test(r.command ?? '') && !ids.has(r.id)
         && !ids.has(r.command ?? '') && !ids.has(/^(.+?)[#/]/.exec(r.id)?.[1] ?? ''))
       .map(r => `${r.id} (${r.label})`)))];
+  }
+  // In the pitch dark no lens is drawn (Surfaces.rail), so none holds what the first page has not room for: each act of
+  // the place's question there that no row of the page leads to, the person lens's own apart (OR-10904).
+  static undrawn(frame: Frame): string[] {
+    const first = frame.question?.place;
+    if (!first || frame.leaf.glance?.rail?.lenses.length !== 0) { return []; }
+    const presses = MenuCensus.presses(frame);
+    return Array.from({ length: first.page.own ?? first.page.of }, (_, n) =>
+      MenuTree.question(frame, { kind: 'place', page: n }).place).flatMap(q => q?.rows ?? [])
+      .filter(r => !!r.command && !presses.has(r.command)).map(r => `${r.id} (${r.label})`);
   }
   // Each selectable row of every page of the place's question whose words are empty or end unfinished, naming nothing
   // ("Make much of": OR-8081; AGENTS.md: every selectable row has a nonempty, intelligible label).
@@ -131,16 +170,22 @@ export class MenuCensus {
   static crowded(frame: Frame): string[] {
     const first = frame.question?.place;
     if (!first) { return []; }
+    const dark = frame.leaf.glance?.rail?.lenses.length === 0, presses = MenuCensus.presses(frame);
     return Array.from({ length: first.page.of }, (_, n) => MenuTree.question(frame, { kind: 'place', page: n }).place)
       .flatMap((q, n) => {
         if (!q) { return []; }
         // The way back is a row, the last of them (OR-8724; doc/design/menu-items.md rule 3: "Back is the fourth").
         // On the company's own pages the turn on is one too, More…, just before it (rule 2).
-        const own = q.page.own !== undefined && n >= q.page.own;
+        const own = q.page.own !== undefined && n >= q.page.own, led = presses.has(`focus:page:${n}`);
+        // And on the first page a counted row turns to what can be done about a danger here, or in the pitch dark,
+        // where no lens is drawn to hold it, to the rest; a page so turned to turns on by one as well (DangerRows).
+        const turn = q.rows.at(-2), turns = turn?.id === PlaceQuestion.more ? turn : undefined;
         const turning = q.rows.filter((r, i) => !(r.id === q.back?.id && i === q.rows.length - 1)
-          && !(own && r.id === PlaceQuestion.more && i === q.rows.length - 2)
+          && !(!n && (r.id === DangerRows.id || dark && r.id === PlaceQuestion.more))
+          && !(n && r === turns && (own || led))
           && (/^(Back|Leave|Something else|More)\b/.test(r.label) || /^focus:page:/.test(r.command ?? '')));
-        return [...q.rows.length > 4 ? [`page ${n}: ${q.rows.length} rows`] : [],
+        const items = q.rows.length + (n && led ? q.controls.length : 0);
+        return [...items > 4 ? [`page ${n}: ${items} rows`] : [],
           ...turning.map(r => `page ${n}: a row "${r.label}"`)];
       });
   }
