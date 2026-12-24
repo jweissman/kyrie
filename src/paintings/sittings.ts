@@ -316,11 +316,19 @@ export class Sittings {
     }
     return Likeness.of(masters);
   }
-  // The lines a player reads of someone met, by whom they are of.
-  private static seen(campaign: Peopled): Map<string, string[]> {
-    const told = new Map<string, string[]>();
-    for (const o of campaign.module.observations ?? []) {
+  // The lines a player reads of someone met, by whom they are of: what is seen of them where they stand, and how they
+  // greet, what they say themselves left out (OR-11096: "A small grey woman sits on the tail-board …").
+  static seen(campaign: Pick<Peopled, 'module'>): Map<string, string[]> {
+    const told = new Map<string, string[]>(), { module } = campaign;
+    for (const o of module.observations ?? []) {
       if (o.about) { told.set(o.about, [...told.get(o.about) ?? [], o.text]); }
+    }
+    const greets = new Map(module.initial.flatMap(x => x.kind === 'assert' && x.call.name === 'greeting'
+      ? [[x.call.args[1]!, x.call.args[0]!] as const] : []));
+    for (const e of greets.size ? module.entities : []) {
+      const who = greets.get(e.id);
+      const own = e.name.replace(/(?:^|(?<=\s))['‘"].*?['’"](?=\s|$)/g, ' ').trim();
+      if (who) { told.set(who, [...told.get(who) ?? [], own]); }
     }
     return told;
   }

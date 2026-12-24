@@ -224,8 +224,11 @@
 .mode-talk .corner:hover, .mode-talk .corner:focus-visible { opacity: 1; }
 /* Upright, the likeness above and the conversation under it are one page, scrolled as one. */
 @media (max-width: 1023px), (orientation: portrait) {
-  .talk { overflow-y: auto; display: flex; flex-direction: column; margin-top: var(--page-safe-t, 0px);
-    height: calc(var(--frame-h) - var(--page-safe-t, 0px) - var(--page-safe-b, 0px)); }
+  /* Its ground goes to the glass's edges, the clearances above and below it borders of it and never a band of the
+     place's painting cut off hard by the conversation (a strip of water under every talk on a phone). */
+  .talk { overflow-y: auto; display: flex; flex-direction: column; box-sizing: border-box; height: var(--frame-h);
+    border: 0 solid var(--ground); border-top-width: var(--page-safe-t, 0px);
+    border-bottom-width: var(--page-safe-b, 0px); }
   /* The likeness a little over a quarter of the screen, giving way to what is said down to a face's height, so that a
      speaker's opening words and the four rows under them stand inside the safe zone before anything is scrolled
      (test/safe-zone-browser: Bask, painted now, had put Something else… 37 px past it at 390), and the page is not
@@ -233,13 +236,16 @@
      his name off the top as the talk began). */
   .sitter { flex: 1 1 28vh; height: auto; min-height: 132px; max-height: 420px; }
   .sitter.unpainted { flex: none; min-height: 0; }
-  /* The one cut out stands in the middle of the place, head and shoulders, from the very top of the glass, where the
-     place's painting was already, and stays while what is said goes by beneath (OR-8557: on a phone the talk's own
-     face had been scrolled away before it was seen). */
-  .talk:has(.sitter.in-place) { margin-top: 0; height: calc(var(--frame-h) - var(--page-safe-b, 0px)); }
-  .sitter.in-place { position: sticky; top: 0; z-index: 2; min-height: calc(var(--page-safe-t, 0px) + 96px); }
+  /* Whoever is painted stands from the very top of the glass, and stays while what is said goes by beneath (OR-8557: on
+     a phone the talk's own face had been scrolled away before it was seen; an old master had been a slit across the
+     forehead under an empty band); the one cut out, in the middle of the place, head and shoulders. */
+  .talk:has(.sitter:not(.unpainted)) { border-top-width: 0; }
+  .sitter:not(.unpainted) { position: sticky; top: 0; z-index: 2; min-height: calc(var(--page-safe-t, 0px) + 96px); }
   .sitter.in-place > img { position: absolute; left: 0; right: 0; bottom: 0; margin: 0 auto; width: min(64%, 420px);
     height: calc(100% - var(--page-safe-t, 0px) * .55); }
+  /* What goes on below the foot fades there, never a row cut through its letters. */
+  .talk::after { content: ''; flex: none; position: sticky; bottom: 0; height: 24px; margin-top: -24px; pointer-events: none;
+    background: linear-gradient(to bottom, transparent, var(--ground)); }
   /* The page's own foot is clear of the glass's already. */
   .talk .dialogue { flex: none; max-height: none; overflow: visible;
     padding-bottom: calc(var(--safe-b) - var(--page-safe-b, 0px) + 14px); }
@@ -249,8 +255,3 @@
 /* The conversation's words on the dark, never on the place's painting showing through beneath them (OR-506: on a phone
    the reply's rows had stood over the street at 2.3:1). */
 .talk { background: var(--ground); }
-/* And to the glass's edges: the page's own clearances above and below it are its ground too, never a band of the
-   place's painting cut off hard by the conversation (a strip of water under every talk on a phone). */
-@media (max-width: 1023px), (orientation: portrait) {
-  .talk { box-shadow: 0 calc(-1 * var(--page-safe-t, 0px)) 0 var(--ground), 0 var(--page-safe-b, 0px) 0 var(--ground); }
-}

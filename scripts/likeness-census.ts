@@ -16,6 +16,7 @@ import { PlaySession } from '../src/session/play-session';
 import { Portraits } from '../src/ui/portraits';
 import { Likeness } from '../src/paintings/likeness';
 import { Sitters } from '../src/paintings/sitters';
+import { Sittings } from '../src/paintings/sittings';
 import { LikenessWords, type Said } from '../src/paintings/likeness-words';
 import { PaintingConcepts } from '../src/paintings/painting-concepts';
 import seen from '../data/paintings/seen.json';
@@ -71,10 +72,7 @@ export class LikenessCensus {
     const c = (await PlaySession.start(w.path, seed, w.source)).campaign, rows: Row[] = [];
     const at = new Map(c.module.initial.flatMap(x => x.kind === 'assert' && x.call.name === 'at'
       ? [[x.call.args[0]!, x.call.args[1]!] as const] : []).reverse());
-    const seenOf = new Map<string, string[]>();
-    for (const o of c.module.observations ?? []) {
-      if (o.about) { seenOf.set(o.about, [...seenOf.get(o.about) ?? [], o.text]); }
-    }
+    const seenOf = Sittings.seen(c);
     for (const e of c.module.entities) {
       const members = c.readout.inhabitants[e.id], body = members?.length === 1 ? members[0] : undefined;
       const creature = body && c.readout.creatures.find(x => x.id === body);

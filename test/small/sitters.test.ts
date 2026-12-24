@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs';
 import { Likeness } from '../../src/paintings/likeness';
 import { LikenessWords } from '../../src/paintings/likeness-words';
 import { Sitters, type Sought } from '../../src/paintings/sitters';
+import { Sittings } from '../../src/paintings/sittings';
 import { BgImport } from '../../scripts/bg-import';
 
 // The sitters the owner painted for the talk page (OR-10940, DR-379): chosen before any old master for whoever they
@@ -80,5 +81,15 @@ describe('a sitter for whoever they fit', () => {
     expect(years(asked("the players' prompter"))).not.toBe('old');
     expect(years(asked('an old boatwoman playing patience at the window table'))).toBe('old');
     expect(years(asked("a girl of fourteen in a travelling cloak, the lord's ward"))).toBe('young');
+  });
+  // How someone greets is read for it too, less what they say themselves: the players' prompter is small and grey in
+  // her greeting alone, which the casting had not been told.
+  it('are told how someone is met by their greeting, less their own words', () => {
+    const module = { observations: [{ about: 'hob', text: 'Hob mends a net.' }],
+      entities: [{ id: 'hep_greeting', type: 'fact',
+        name: "'An old man told me,' she says. A small grey woman sits sewing." }],
+      initial: [{ kind: 'assert', call: { kind: 'call', name: 'greeting', args: ['hep', 'hep_greeting'] } }] };
+    expect([...Sittings.seen({ module } as unknown as Parameters<typeof Sittings.seen>[0])])
+      .toEqual([['hob', ['Hob mends a net.']], ['hep', ['she says. A small grey woman sits sewing.']]]);
   });
 });

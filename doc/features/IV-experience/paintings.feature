@@ -60,6 +60,11 @@ Feature: Paintings and portraits
     In: a sitter for whoever they fit
     Test: leaves nobody to an old master of other years than are said of them
 
+  Scenario: How someone greets is read for who is painted as them, less their own words (OR-11096)
+    Spec: test/small/sitters.test.ts
+    In: a sitter for whoever they fit
+    Test: are told how someone is met by their greeting, less their own words
+
   Scenario: Every painted sitter is cut out of the dark, with no hard edge, to stand in any place (OR-8556)
     Spec: test/sitters-cut-images.test.ts
     In: the talk page's sitters, cut out

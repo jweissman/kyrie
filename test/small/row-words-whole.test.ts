@@ -58,14 +58,14 @@ describe('a row\'s words', () => {
   it('leave who told of a question, and that it was asked, to its aside', () => {
     const draw = { index: new Map(), open: new Set(), app: { state: {}, numbered: new Map() } } as unknown as
       Parameters<typeof TalkStage.Reply>[0]['draw'];
-    const drawn = (label: string, asked: boolean) => {
-      const choice = { id: 'a', label, command: 'ask(a)', note: 'Gosse told you' } as unknown as Choice;
+    const drawn = (label: string, asked: boolean, again = false) => {
+      const choice = { id: 'a', label, command: 'ask(a)', note: 'Gosse told you', again } as unknown as Choice;
       const html = renderToStaticMarkup(createElement(TalkStage.Reply, { choice, draw, asked }));
       return [/row-label"[^>]*>(.*?)<\/span><\/span>/s.exec(html)?.[1]?.replace(/<[^>]+>/g, ''),
         /row-aside"[^>]*>(.*?)<\/span>/s.exec(html)?.[1]];
     };
     expect(drawn('Ask Hepzibah about Lem', true)).toEqual(['Ask Hepzibah about Lem', '· Gosse told you · asked']);
-    expect(drawn('Ask Hepzibah again about Lem', true)).toEqual(['Ask Hepzibah again about Lem', '· Gosse told you']);
+    expect(drawn('Ask Hepzibah again about Lem', true, true)).toEqual(['Ask Hepzibah again about Lem', '· Gosse told you']);
     expect(drawn('Ask Hepzibah about Lem', false)).toEqual(['Ask Hepzibah about Lem', '· Gosse told you']);
   });
 });

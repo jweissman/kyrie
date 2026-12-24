@@ -361,8 +361,8 @@ export class TalkStage {
   }
   // Who told of what is asked, and that it was asked already, beside the row's words as any row's aside is: whole, or
   // where the row has no room for it not at all (OR-11097: "· aske" on a phone). A row asked again says so itself.
-  private static beside(c: Choice, words: string, asked?: boolean): ReactNode {
-    const said = [c.note, asked && !/\bagain\b/.test(words) ? 'asked' : ''].filter(Boolean).join(' · ');
+  private static beside(c: Choice, asked?: boolean): ReactNode {
+    const said = [c.note, asked && !c.again ? 'asked' : ''].filter(Boolean).join(' · ');
     return said && <RowAside.View>{`· ${Typography.curl(said)}`}</RowAside.View>;
   }
   // depth: its three depths as the engine's question holds them (OR-2223): its intent drawn on a phone, its title and
@@ -381,7 +381,7 @@ export class TalkStage {
         <ChoiceRow.Act choice={c} draw={draw} number={number}
           {...bar ? { indicator } : {}} {...seen.look ? { look: seen.look } : {}} more={seen.more}
           label={<span className="said">{Typography.curl(words)}{pays && <span className="for-you sr-only">, for you</span>}</span>}
-          extra={TalkStage.beside(c, words, asked)} />
+          extra={TalkStage.beside(c, asked)} />
         {c.children && draw.open.has(c.id) && <ol className="opened-list">{c.children.map(k => <TalkStage.Reply key={k.id}
           choice={k} draw={draw} />)}</ol>}
       </li>
