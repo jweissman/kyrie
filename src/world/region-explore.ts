@@ -30,7 +30,7 @@ export class RegionExplore {
         : { ...deep, site: `${t}_ud` } };
       const perilous = find.meeting.said.includes('danger');
       if (!find.place) {
-        const rover = { ...values, r: m, home: 'elsewhere' };
+        const rover = { ...values, r: m, home: 'elsewhere', met: 'crossesPath', odds: '0' };
         return [...KyrTemplates.declared(find.meeting.lines, rover, 'roving'), ...this.written('rover', rover),
           ...perilous ? this.written('danger', rover) : []];
       }

@@ -2,6 +2,8 @@ import type { Why } from './glance-types';
 import { Aspects } from './aspects';
 import { Attending } from './attending';
 import type { Choice } from './choice-list';
+import type { Told } from './narrator';
+import { Delta, type WorldDelta } from 'kyr-lang';
 import type { Reading } from './affordances';
 import type { Candidate, Kind } from './promotion';
 import type { SceneSubject } from './scene';
@@ -75,9 +77,18 @@ export class Leaves {
   // Something to say to someone that would move them to act, a thing the company can say only because it learned it
   // (Telling): its reason, green, and the act within it is for. The reeve told how Mardle counts the droves had stood
   // under her talk with no reason, behind two questions that would teach (cold play 3: CL-31).
-  static swaying(s: SceneSubject, fresh: Choice[]): { whys: Why[]; leaves: Candidate['leaves'] } {
-    const c = s.kind === 'person' ? fresh.find(x => x.sways)?.command : undefined;
-    return c ? { whys: ['sways'], leaves: { sways: c } } : { whys: [], leaves: {} };
+  // And whoever the company's last act brought (brought), while there is anything to say to them.
+  static swaying(s: SceneSubject, fresh: Choice[], r: Reading): { whys: Why[]; leaves: Candidate['leaves'] } {
+    const said = s.kind === 'person' ? fresh : [], c = said.find(x => x.sways)?.command;
+    const come = r.opened?.has(s.id) ? said[0]?.command : undefined;
+    return { whys: [...come ? ['opened' as const] : [], ...c ? ['sways' as const] : []],
+      leaves: { ...come ? { opened: come } : {}, ...c ? { sways: c } : {} } };
+  }
+  // What the last act opened, by command, and whose way it had cross the company's, by who (crossesPath,
+  // exploring.kyr): a shepherd come on by an hour's exploring had been put off the page by two ways on (OR-8560).
+  static brought(told: Told | undefined, delta: WorldDelta | undefined): Set<string> {
+    const crossed = delta ? Delta.facts(delta, 'crossesPath') : [];
+    return new Set([...told?.feedback.opened ?? [], ...crossed.map(args => args[0]!)]);
   }
   // Whether an act meets a marvel, by what it does (OR-2431): one that is not a look, and not spent, a try made here
   // before that writes nothing of its own and would teach nothing not known (the humming stone, listened at, left, and

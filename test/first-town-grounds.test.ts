@@ -9,7 +9,8 @@ import { QuantityOrigins } from '../scripts/quantity/origins';
 // of and the walled stair under the stones never come to are none of them asked; the barrow under the woods, named in
 // the brothers' letter, is asked of with that said (the Stone-Singers' halls, fresh1's first deep since it is drawn:
 // FirstDeep, OR-7353; the Delvers' workings before); every other question is anyone's to ask (what the matter is,
-// news, where someone is going, whether they would come along). About ten seconds: CI's suite, not the push lane.
+// news, where someone is going, whether they would come along; of someone come on in the wood by exploring, about the
+// wood or the country round about they both stand in: OR-8560). About ten seconds: CI's suite, not the push lane.
 describe('a fresh life\'s first town', () => {
   it('asks after nothing unheard of, and says how it knows what it asks', async () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'fresh1', '--origin', 'order',
@@ -19,7 +20,7 @@ describe('a fresh life\'s first town', () => {
     expect(grounds.filter(([label]) => /old folk say/.test(label))).toEqual([
       ['Ask what the old folk say of the old halls under the beeches', "from the brothers' letter"]]);
     const anyone = new RegExp(['what the matter is', 'news of', 'for news$', 'where (he|she|they) (is|are) going',
-      'the country off the road', 'whether .* would come'].join('|'));
+      'the country (off the road|round about)', 'about the wood$', 'whether .* would come'].join('|'));
     expect(grounds.filter(([label, by]) => !by && !anyone.test(label) && !/brothers' letter/.test(label))).toEqual([]);
   }, 30000);
   // Over the reference seed (s0, the owner's) and every life creation offers there (OR-1082, the owner: "you shouldn't
@@ -36,7 +37,7 @@ describe('a fresh life\'s first town', () => {
     expect(await QuantityOrigins.offered('s0')).toEqual([...lives]);
   }, 30000);
   const anyone = new RegExp(['what the matter is', 'news of', 'for news$', 'where (he|she|they) (is|are) going',
-    'the country off the road', 'whether .* would come', 'what (he|she|they) (is|are) carrying',
+    'the country (off the road|round about)', 'about the wood$', 'whether .* would come', 'what (he|she|they) (is|are) carrying',
     'about your sister', 'where a person finds', 'for (\\w+) days more', 'what you owe'].join('|'));
   it.each([["order"], ["debt"], ["wanderer"], ["map"], ["lost"]] as const)(
     'asks nothing unheard of of the %s life creation offers on the reference seed', async origin => {

@@ -55,7 +55,7 @@ export interface Reading {
   help?: { who: string; at: string };
   // The topics whose answer has the one asked willing to come along (Assert willing(them, …)), by choice id.
   willing?: Set<string>; enlists?: Set<string>;
-  // What the company's last act opened, by command (see ActionFeedback.opened): led first, as what came of it.
+  // What the company's last act opened, by command, or brought, by who (Leaves.brought): led first, as what came of it.
   opened?: Set<string>;
   // The choices that teach what an aim held and not followed waits on, or where it lies (see Undertakings.serving).
   serves?: Set<string>;
@@ -267,7 +267,7 @@ export class Affordances {
     const next = this.next(s, r, learned, fresh), joining = leaves.find(c => r.schema.get(c.command!) === 'recruit')
       ?? leaves.find(c => r.willing?.has(c.command!) && !r.done.has(c.command!));
     const whys: Why[] = [...answer ? ['answer' as const] : [], ...named ? ['named' as const] : [], ...kin ? ['kin' as const] : [],
-      ...held ? ['held' as const] : [], ...Leaves.swaying(s, fresh).whys,
+      ...held ? ['held' as const] : [], ...Leaves.swaying(s, fresh, r).whys,
       // What the aim followed waits on, done here (the dead man's box, found, taken up): the aim's own next step,
       // before what else it is (the box had been led as spoils, and the gold gone on into the cave: the owner, 12
       // November).
@@ -300,7 +300,7 @@ export class Affordances {
       ...looked ? { unlooked: looked.command! } : {}, ...person ? this.owedFor(s, leaves, screen) : {},
       ...Leaves.sign(s, { opener: this.command(opener), looked, leaves, r }),
       // The place's own act within (AT-07: the cart in the ditch lit worth a look, and nothing inside it).
-      ...Leaves.own(leaves, r), ...Leaves.swaying(s, fresh).leaves,
+      ...Leaves.own(leaves, r), ...Leaves.swaying(s, fresh, r).leaves,
       ...Object.fromEntries(needs.flatMap(n => n.choice?.command ? [[n.why, n.choice.command]] : [])) };
     const base = { subject: s.id, kind: person ? 'talk' as const : 'act' as const, r,
       sale: needs.find(n => n.why === 'spoils')?.choice?.command };

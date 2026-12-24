@@ -313,10 +313,10 @@
 --- beside way
   Place {p} "{place}" is room within {t}_wood at {x}, {y} outdoors.
   Entity {f}: fact "{{p}} is off {{hub}}.".
-  Passage {p}_way "the way you found" is path between {hub} and {p} taking {n} minutes hidden until {f}.
+  Passage {p}_way "the way you found" is path between {hub} and {p} taking {!n} minutes hidden until {f}.
   Initially Assert offTrack({t}_wood, {f}). Initially Set exploreTurn({f}) to {turn}.
   Initially Assert exploredFrom({p}, {p}, {t}_wood).
-  Rule {p}_come when comesTo(party, {f}) says "An hour off the tracks has brought you to {{p}}, not far from {{hub}}." teaches {f} {
+  Rule {p}_come when exploring(party, {t}_wood) and comesTo(party, {f}) says "An hour off the tracks has brought you to {{p}}, not far from {{hub}}." teaches {f} {
     Retract exploring(party, {t}_wood). Assert at(party, {p}).
   }
 --- beside edge
