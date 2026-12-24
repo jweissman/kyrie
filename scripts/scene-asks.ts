@@ -52,7 +52,7 @@ export class SceneAsks {
   static table(rows: Row[]): string[] {
     const kinds = (scenery as unknown as { kinds: Kind[] }).kinds;
     const looked = (seen as unknown as { paintings: Record<string, Seen> }).paintings;
-    const own = Object.keys((sources as unknown as { sources: object }).sources);
+    const own = Object.keys((sources as unknown as { sources: object }).sources).filter(id => id.startsWith('scene-'));
     const by = new Map<string, Row[]>();
     for (const r of rows.filter(x => x.blank.length)) { by.set(r.kind, [...by.get(r.kind) ?? [], r]); }
     const out = [...by].sort((a, b) => b[1].length - a[1].length).map(([kind, places]) => {

@@ -1,5 +1,5 @@
 {
- "about": "Each owner scene painting's id, its file in assets/bg and digest, and its terrain where its folder says one (scripts/bg-import.ts: a painting moved or renamed keeps its id by its bytes).",
+ "about": "Each of the owner's paintings by its id (a scene of assets/bg, a sitter of assets/sittings), its file and digest, and its terrain where its folder says one (scripts/bg-import.ts: a painting moved or renamed keeps its id by its bytes).",
  "sources": {
   "scene-accountancy-night": {
    "path": "assets/bg/accountancy-night.png",
@@ -2384,6 +2384,130 @@
   "scene-wood-wright": {
    "path": "assets/bg/wood-wright.png",
    "sha1": "802be427762e8b2145e37c2bf4e5602155d159e0"
+  },
+  "sitting-advocate": {
+   "path": "assets/sittings/advocate.png",
+   "sha1": "7784fb53bc4bc09fc9bd5bde11f01cbe73ca6f75"
+  },
+  "sitting-almsman": {
+   "path": "assets/sittings/almsman.png",
+   "sha1": "e11c986d8dadd1ad7951012c8a294693f4f20ccd"
+  },
+  "sitting-apothecary": {
+   "path": "assets/sittings/apothecary.png",
+   "sha1": "42f81412165dc962bb7752533f7227579619d822"
+  },
+  "sitting-artist": {
+   "path": "assets/sittings/artist.png",
+   "sha1": "e7f2a08bf52a6cfce3a43c9ddcd1ce4984eef3bb"
+  },
+  "sitting-drover": {
+   "path": "assets/sittings/drover.png",
+   "sha1": "df234b5de162b00c3de23a65f650efa8413e7381"
+  },
+  "sitting-elder": {
+   "path": "assets/sittings/elder.png",
+   "sha1": "1166730c8ff6e8c898fbe99b6c517e1e662786b8"
+  },
+  "sitting-explorer": {
+   "path": "assets/sittings/explorer.png",
+   "sha1": "bc970487c733c9e2176d4875de88d604d10881e6"
+  },
+  "sitting-factor": {
+   "path": "assets/sittings/factor.png",
+   "sha1": "0153c907654ddaae8939a4cf9bf9910bfa09193c"
+  },
+  "sitting-gentleman": {
+   "path": "assets/sittings/gentleman.png",
+   "sha1": "d46dc561eb693e1851e0345ff0c623efbd00f024"
+  },
+  "sitting-girl": {
+   "path": "assets/sittings/girl.png",
+   "sha1": "d7f31c44bd2698183ff5066beed795e0c108ea1e"
+  },
+  "sitting-healer": {
+   "path": "assets/sittings/healer.png",
+   "sha1": "15375db38a590cb06b6d8fcc435733cdb3af95bc"
+  },
+  "sitting-herald": {
+   "path": "assets/sittings/herald.png",
+   "sha1": "d96ebb7023b8fedbfe3f3211dcaa1606b5a482a0"
+  },
+  "sitting-herbwife": {
+   "path": "assets/sittings/herbwife.png",
+   "sha1": "11c0bfb3e434bc1fbe2d6e789e10eeefcf67a276"
+  },
+  "sitting-lady": {
+   "path": "assets/sittings/lady.png",
+   "sha1": "3fd1de9a51250f22904c1ee7e8b6c3b394e2f639"
+  },
+  "sitting-merchant": {
+   "path": "assets/sittings/merchant.png",
+   "sha1": "1267662f88126b89b72f90ae247eda55a4e85d49"
+  },
+  "sitting-miscreant": {
+   "path": "assets/sittings/miscreant.png",
+   "sha1": "ad174ee4b73f016a66cd784c4a4c7f9ce30b1c74"
+  },
+  "sitting-noblewoman": {
+   "path": "assets/sittings/noblewoman.png",
+   "sha1": "a0e9123ba8f637b5e622b5ee0f18ff11738341f8"
+  },
+  "sitting-physician": {
+   "path": "assets/sittings/physician.png",
+   "sha1": "03d68affb70c9dd25f87d591a4b6925639a707e8"
+  },
+  "sitting-professor": {
+   "path": "assets/sittings/professor.png",
+   "sha1": "a3823ea6cc0c7783ae0e8ad56e33a3b244867890"
+  },
+  "sitting-rogue": {
+   "path": "assets/sittings/rogue.png",
+   "sha1": "a099c38a156cc2409c4a003c32b3f72bce4ca722"
+  },
+  "sitting-scholar": {
+   "path": "assets/sittings/scholar.png",
+   "sha1": "60e724859f1ac2af3820ccd538de1b93d1324917"
+  },
+  "sitting-scullion": {
+   "path": "assets/sittings/scullion.png",
+   "sha1": "2a174f73266f05665ac47dd1196264d2d79916ec"
+  },
+  "sitting-skeptic": {
+   "path": "assets/sittings/skeptic.png",
+   "sha1": "96af2eada29b5e3b64133ecc80999dc0b957d004"
+  },
+  "sitting-smith": {
+   "path": "assets/sittings/smith.png",
+   "sha1": "90da66ce042537520cf36e10257ec7465ccfe1c5"
+  },
+  "sitting-soldier": {
+   "path": "assets/sittings/soldier.png",
+   "sha1": "1ae49e9b79c5494fb3e1b8c6f16e4b0bcf8240a0"
+  },
+  "sitting-tailor": {
+   "path": "assets/sittings/tailor.png",
+   "sha1": "484e35e9a756daf8b510b9f6693b05f0f45f3659"
+  },
+  "sitting-thinker": {
+   "path": "assets/sittings/thinker.png",
+   "sha1": "b945f7b80a955dc95ac4a5f2752604c39ca2f5a8"
+  },
+  "sitting-trader": {
+   "path": "assets/sittings/trader.png",
+   "sha1": "e08401a5fd4bfa36856ee7c760658cc8e48b4866"
+  },
+  "sitting-uncle": {
+   "path": "assets/sittings/uncle.png",
+   "sha1": "76ceda11d4fc8c04fef15339919d0d2d52547f73"
+  },
+  "sitting-woman": {
+   "path": "assets/sittings/woman.png",
+   "sha1": "7e671117ee6f0389da50e0bcd973a9a6a8ca8ee4"
+  },
+  "sitting-youth": {
+   "path": "assets/sittings/youth.png",
+   "sha1": "6a8fe23ea5e2295f52545b91d4e713c2bd63e6bf"
   }
  }
 }

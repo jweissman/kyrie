@@ -66,7 +66,8 @@ export class RegionTraffic {
   }
   private static person(region: Region, t: Traveller): string[] {
     const q = JSON.stringify, k = t.kind, from = t.road.from;
-    const likeness = CommunityWriter.likenessOf(region, { pronoun: t.pronoun, painting: k.painting, id: t.id });
+    const likeness = CommunityWriter.likenessOf(region, { pronoun: t.pronoun, painting: k.painting, id: t.id,
+      said: { role: k.role, background: k.background, folk: from.folk ?? region.ancestry } });
     const sells = (k.sells ?? []).map(([what, fee, n]) => ` Sells ${what} for ${fee} coin from ${n}.`).join('');
     return this.group('person', { t: t.id, name: q(t.name), rest: this.inn(region, from, t.road.way), role: q(k.role),
       ancestry: from.folk ?? region.ancestry, background: k.background, likeness, pronoun: t.pronoun,

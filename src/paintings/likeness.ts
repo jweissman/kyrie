@@ -9,6 +9,8 @@ import { PaintingConcepts } from './painting-concepts';
 export interface Asked { own?: string; background?: string; profession?: string; role?: string; name?: string;
   sex?: 'man' | 'woman' }
 export interface Sitter { sex: 'man' | 'woman'; age?: string; station?: string; era: string; face: number }
+// A sitter painted for the talk page: the callings they sit for, a space between, and what the painting shows.
+export interface Sitting { callings: string; shows: string }
 // Whom a painting is wanted for: as much as the world knows of them.
 export interface Wanted { sex?: 'man' | 'woman'; age?: string; stations?: string[]; concept?: string; mourning?: boolean;
   homely?: boolean;
@@ -33,6 +35,8 @@ export class Likeness {
       return [id, { sex: sex as Sitter['sex'], ...age ? { age } : {}, ...station ? { station } : {}, era: era!,
         face: Number(face) }] as [string, Sitter];
     }));
+  // The sitters painted for the talk page, chosen by Sitters alone and never among the old masters (best).
+  static readonly sittings = (likeness as unknown as { sittings: Record<string, Sitting> }).sittings;
   // Works of the same name, said differently by Orsino's backgrounds and the painters.
   static readonly synonyms: Record<string, string> = { smith: 'blacksmith', woodworker: 'carpenter', herdsman: 'shepherd',
     laborer: 'peasant', beadle: 'reeve', acolyte: 'deacon', stone_mason: 'mason', woodcutter: 'feller', skinner: 'furrier',
@@ -68,8 +72,8 @@ export class Likeness {
     const concept = who.concept && this.resolve(who.concept);
     let best: string | undefined, score = -Infinity;
     for (const [id, s] of this.sitters) {
-      if ((who.sex && s.sex !== who.sex) || this.unfit.has(id) || at.taken.has(id) || (who.elder && s.age === 'young')
-        || (at.fitting && !this.fits(id, who))) {
+      if ((who.sex && s.sex !== who.sex) || this.unfit.has(id) || this.sittings[id] || at.taken.has(id)
+        || (who.elder && s.age === 'young') || (at.fitting && !this.fits(id, who))) {
         continue;
       }
       // For one known only by whose they are, being at home is their station, and their age says which.
@@ -221,7 +225,7 @@ export class Likeness {
       .map(part => part.split(/\s+/).filter(w => w.length > 3 || this.short.has(w))).filter(part => part.length);
   }
   static readonly short = new Set(['son', 'lad', 'boy']);
-  private static hash(text: string): number {
+  static hash(text: string): number {
     let h = 2166136261;
     for (let i = 0; i < text.length; i++) { h = Math.imul(h ^ text.charCodeAt(i), 16777619); }
     return h >>> 0;
