@@ -14,7 +14,7 @@ describe('the player-intent catalogue', () => {
   it('names a proof for each family, and says which have none', () => {
     const root = join(import.meta.dir, '..', '..');
     const missing = IntentCatalogue.families.filter(f => !IntentCatalogue.pins[f]);
-    expect(missing).toEqual(['discovery']);
+    expect(missing).toEqual([]);
     for (const f of IntentCatalogue.families) {
       const pin = IntentCatalogue.pins[f];
       if (pin) { expect(existsSync(join(root, pin))).toBe(true); }

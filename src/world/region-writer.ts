@@ -10,6 +10,7 @@ import { CountryLines } from './country-lines';
 import { Turns } from './turns';
 import { RegionIds } from '../region-ids';
 import type { Landmark } from './region-land';
+import { RegionExplore } from './region-explore';
 import { RegionGeography } from './region-geography';
 import { RegionPeoples } from './region-peoples';
 import { RegionRumours } from './region-rumours';
@@ -320,7 +321,7 @@ export class RegionWriter {
   // among, after the country's own (OR-4544).
   private static deep(region: Region, company: Company | null): string[] {
     const town = ReferenceSettlement.of(region);
-    return company && town ? RegionUndertown.lines(region, town) : [];
+    return company && town ? [...RegionUndertown.lines(region, town), ...RegionExplore.lines(region, town)] : [];
   }
   // Who comes into the country, and where: a region beyond the first has no company of its own.
   private static company(region: Region, company: Company | null): string[] {

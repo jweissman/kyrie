@@ -8,7 +8,7 @@ import { RulePackages } from './rule-packages';
 export class StandardRules {
   static readonly world = ['core', 'conflict', 'passages', 'people', 'needs', 'station', 'services', 'houses', 'discovery',
     'care', 'belongings', 'dominion', 'probing', 'inhabitants', 'growing', 'making', 'belief', 'ambitions', 'canon',
-    'fantasy', 'minds'];
+    'fantasy', 'minds', 'exploring'];
   static readonly names = [...StandardRules.world, 'elements', 'devotion', 'venturing', 'arcana', 'bonds', 'figments'];
   // Its own sources and the shared rules it names, with what they read: "world" as it is listed.
   static async paths(manifest: BundleManifest, path: string, source: BundleSource, canonless = false) {

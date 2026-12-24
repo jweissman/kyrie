@@ -84,6 +84,7 @@ export class GroundRules {
     unvisited: { source: 'perception', signal: 'immediate', said: 'a way you see and have not taken' },
     deeper: { source: 'perception', signal: 'immediate', said: 'further in, not yet gone' },
     onward: { source: 'perception', signal: 'immediate', said: 'onward, not yet gone' },
+    explore: { source: 'perception', signal: 'uncertain', said: 'country off the tracks, not yet seen' },
     opened: { source: 'perception', signal: 'immediate', said: 'a way your last act opened' } };
   private static explored(at: GroundsAt, c: Claim, whys: readonly Why[]): Made | undefined {
     for (const w of whys) {

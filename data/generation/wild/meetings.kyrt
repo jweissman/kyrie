@@ -10,7 +10,8 @@
 // names a site beyond (REV-08: something met at the known edge draws the company on into the wild): {site} is its id,
 // {seen} how it looks to a stranger, {toward} which way it lies from here; teaching {site}_named and {site}_found
 // gives its name and the way to it. One with ">> danger" is written only away from the roads and the towns: a danger
-// gives warning first. Add an option to add a meeting; nothing in the engine needs to change.
+// gives warning first. Add an option to add a meeting; nothing in the engine needs to change. One with a ">> place" line
+// is come on too by exploring the wild beside a first town, at the place it names there (`beside`, at the end).
 --- country
   // What has been done at a meeting, once (the pack gone through, the thanks given).
   Relation wildSpent(entity).
@@ -34,7 +35,7 @@
     On discuss { Assert knows(actor, {site}_named). Assert knows(actor, {site}_found). }
   }
   Topic {m}_burner_thanks with {m}_burner "Tell the charcoal-burner the stack is damped down" when state({m}_stack, damped) and not wildSpent({m}_stack) once {
-    Says "'You saved me a day's burn,' says the charcoal-burner, and hands over two pine-knots, pitched black and ready. 'They'll burn an hour each, in any wind. More use to you than to me.'".
+    Says "'You saved me a day's burn,' says the charcoal-burner, and hands over two pine-knots, pitched black and ready. 'They'll burn an hour each, in any wind.'".
     On discuss { Give 2 torch to actor. Assert wildSpent({m}_stack). }
   }
 >> lead
@@ -53,10 +54,11 @@
     Requires not able({m}_boar) and not wildSpent({m}_pack).
     Time 1.
     On success { Assert wildSpent({m}_pack). Increase quantity(actor, gold) by 7. Give herbs to actor. }
-    Result "In the pack: a heel of bread gone green, a twist of dried herbs, and a purse with seven coin in it. Whoever it was did not come back for it.".
+    Result "In the pack: a heel of bread gone green, a twist of dried herbs, and a purse with seven coin in it.".
   }
 >> danger
 --- wood woundwort 2
+>> place: the wet hollow
   // Something to gather: a stand of woundwort, the herb the hedge-doctors bind on a cut (see data/rules/growing.kyr).
   Thing {m}_stand "the woundwort" at {tract} is scenery {
     State growing "Woundwort grows thick in a wet hollow under the trees, purple-flowered and rank-smelling: the herb the hedge-doctors bind on cuts.".
@@ -67,6 +69,7 @@
   Item {m}_stand_2 "a bunch of woundwort" is herbs in {m}_stand hidden until {m}_stand_hid.
   Initially Assert crop({m}_stand_1, {m}_stand). Initially Assert crop({m}_stand_2, {m}_stand).
 --- wood honey 3
+>> place: the honey glade
   // Demonstration content (Mission 19, journey 5, 7 November: an author's meeting, added as an option of this
   // template and nothing else). A honey-hunter at a wild bees' oak, one-handed on a ladder with the smoke-pot swung
   // out of reach: steadied, the comb is cut, and the thanks are what grows at the foot of the oak, the betony of
@@ -92,11 +95,12 @@
     On discuss { Assert knows(actor, {site}_named). Assert knows(actor, {site}_found). }
   }
   Topic {m}_hunter_thanks with {m}_hunter "Tell the honey-hunter the comb is down safe" when state({m}_oak, cut) and not wildSpent({m}_oak) once {
-    Says "'Not stung once, and that's a first,' says the honey-hunter, and breaks you off a corner of the comb to eat there and then, and pulls two twists of betony from the foot of the oak. 'For the next time. Chew it and lay it on; it takes the sting out, and stops a cut as well.'".
+    Says "'Not stung once,' says the honey-hunter, breaks you off a corner of the comb, and pulls two twists of betony from the foot of the oak. 'Chew it and lay it on. It takes a sting out, and stops a cut.'".
     On discuss { Give 2 betony to actor. Assert wildSpent({m}_oak). }
   }
 >> lead
 --- fell shepherd 3
+>> place: the high edge
   // A shepherd out after strays, who knows every fold and stone of the fell: asked, tells of the place the flock is
   // kept from, and the way; a ewe cragfast on a ledge is a thing a company could help with.
   Person {m}_herd "the shepherd" at {tract} {
@@ -112,11 +116,12 @@
     On discuss { Assert knows(actor, {site}_named). Assert knows(actor, {site}_found). }
   }
   Topic {m}_herd_thanks with {m}_herd "Tell the shepherd the cragfast ewe is back with the flock" when state({m}_ewe, fetched) and not wildSpent({m}_ewe) once {
-    Says "'More than I'd have got for her dead,' says the shepherd, and counts out five coin, and a heel of hard cheese wrapped in a dock leaf besides. 'There. And if you're ever up at the fold, there's a fire.'".
+    Says "'More than I'd have got for her dead,' says the shepherd, and counts out five coin.".
     On discuss { Increase quantity(actor, gold) by 5. Assert wildSpent({m}_ewe). }
   }
 >> lead
 --- fell wolf 2
+>> place: the boulder field
   // A wolf over a kill: the kill seen first, then the wolf, which warns before it fights for it.
   Observe {m}_kill at {tract} as sign when able({m}_wolf) "A ewe lies torn open among the stones, not long dead, and the tracks round her are a dog's, but bigger than any dog's.".
   Person {m}_wolf "a grey wolf" at {tract} {
@@ -134,6 +139,7 @@
   }
 >> danger
 --- heath yarrow 2
+>> place: the ling bank
   // Something to gather on the heath: yarrow among the ling, which a poultice is made of.
   Thing {m}_stand "the yarrow" at {tract} is scenery {
     State growing "Among the ling a patch of yarrow grows, white flat heads and feathery leaves: the soldier's herb, for a wound.".
@@ -144,6 +150,7 @@
   Item {m}_stand_2 "a handful of yarrow" is herbs in {m}_stand hidden until {m}_stand_hid.
   Initially Assert crop({m}_stand_1, {m}_stand). Initially Assert crop({m}_stand_2, {m}_stand).
 --- heath kite 2
+>> place: the windy heath
   Person {m}_maker "the kite-maker" at {tract} {
     Role "a kite-maker kneeling on a coat among the heather". Ancestry {folk}. Background laborer. Peaceable. Pronouns {he}. Manner cheerful. Seen when hour(clock) >= 6 and hour(clock) < 20.
     Greets "'My daughter's coming on Sunday. Bringing her little one. She'll want the old kite to fly.'".
@@ -164,6 +171,7 @@
   }
 >> lead
 --- fen eeler 3
+>> place: the deep channel
   // An eel-catcher at the traps, who knows which tussocks bear a foot and which do not: asked, tells of the place
   // nobody poles to, and the way; a trap jammed in the deep channel is something to lend a hand with.
   Person {m}_eeler "the eel-catcher" at {tract} {
@@ -179,7 +187,7 @@
     On discuss { Assert knows(actor, {site}_named). Assert knows(actor, {site}_found). }
   }
   Topic {m}_eeler_thanks with {m}_eeler "Tell the eel-catcher the trap is up out of the channel" when state({m}_trap, freed) and not wildSpent({m}_trap) once {
-    Says "'A week's eels in one trap,' says the eel-catcher, and gives you three coin and a pot of the black salve the fen-folk put on leech-bites. 'For your trouble. Don't wade in up to your neck, next time.'".
+    Says "'A week's eels in one trap,' says the eel-catcher, and gives you three coin and a pot of the black salve the fen-folk put on leech-bites. 'Don't wade in up to your neck, next time.'".
     On discuss { Increase quantity(actor, gold) by 3. Give bandages to actor. Assert wildSpent({m}_trap). }
   }
 >> lead
@@ -203,6 +211,7 @@
   }
 >> danger
 --- meadow haymaker 3
+>> place: the top field
   // A hayward walking the bounds, who knows the country as far as the beasts are pastured: asked, tells of the place
   // the cattle are kept from, and the way; a beast through the hedge is something to help with.
   Person {m}_hayward "the hayward" at {tract} {
@@ -218,11 +227,12 @@
     On discuss { Assert knows(actor, {site}_named). Assert knows(actor, {site}_found). }
   }
   Topic {m}_hayward_thanks with {m}_hayward "Tell the hayward the heifer is back in her field" when state({m}_heifer, penned) and not wildSpent({m}_heifer) once {
-    Says "'There's that,' says the hayward, and gives you the fine that the heifer's owner will pay at the next court, four coin, out of a purse at the belt. 'I'll have it back off him. Go on.'".
+    Says "The hayward gives you the fine the heifer's owner will pay at the next court, four coin, out of a purse at the belt. 'I'll have it back off him.'".
     On discuss { Increase quantity(actor, gold) by 4. Assert wildSpent({m}_heifer). }
   }
 >> lead
 --- meadow meadowsweet 2
+>> place: the long ditch
   // Something to gather in a wet field: meadowsweet, which takes a fever down.
   Thing {m}_stand "the meadowsweet" at {tract} is scenery {
     State growing "Along a wet ditch meadowsweet stands in a creamy froth, and the smell of it is like honey and almonds.".
@@ -233,16 +243,18 @@
   Item {m}_stand_2 "a sheaf of meadowsweet" is herbs in {m}_stand hidden until {m}_stand_hid.
   Initially Assert crop({m}_stand_1, {m}_stand). Initially Assert crop({m}_stand_2, {m}_stand).
 --- any cache 1
+>> place: the bare knoll
   // A store someone left against need: a sign first (stones set where no stones lie), then found by searching, and
   // taken (REV-02: where something is to be found, a sign beforehand; where nothing is, the search says so).
   Observe {m}_cairn at {tract} as sign when not knows(party, {m}_cache) "Three stones are set one on another here, where no other stones lie, and the ground at their foot has been dug and trodden flat again: somebody's mark.".
-  Discovery {m}_cache "Under the three marked stones, a hollow lined with bark, and a bundle done up in oilcloth: somebody's store against need." {
+  Discovery {m}_cache "Somebody's store lies under the three marked stones." {
     Found by searching {tract} "Under the three marked stones, a hollow lined with bark, and in it a bundle done up in oilcloth.".
   }
   Item {m}_cache_1 "a pitched torch" is torch at {tract} hidden until {m}_cache.
   Item {m}_cache_2 "a flask of lamp oil" is lamp_oil at {tract} hidden until {m}_cache.
   Item {m}_cache_3 "a roll of clean linen" is bandages at {tract} hidden until {m}_cache.
 --- any waystone 2
+>> place: the lost road
   // A fallen stone of the old makers' road, its face under moss: cleared, a hand cut in it points the way the road
   // went, to a site beyond; one who knows the old script reads the place's name, and the way (REV-08).
   Thing {m}_stone "the fallen way-stone" at {tract} {
@@ -274,6 +286,46 @@
     Resolve check(actor, woodcraft, dc_fair).
     On success { Assert knows(actor, {site}_found). }
     Result "You follow them far enough to be sure of them: they go to {seen}, and back, by the same way every time.".
-    Otherwise "You lose them on stony ground, and cast about, and do not find them again. They went {toward}; that much is certain.".
+    Otherwise "You lose them on stony ground, and do not find them again. They went {toward}; that much is certain.".
   }
 >> lead
+// beside: what an hour's exploring comes on in the wild beside a first town (OR-8560, DR-381; data/rules/exploring.kyr;
+// src/world/region-explore.ts). First the lands each archetype's wild has; how the deep under it is spoken of; then,
+// written for each find: a place's way ({t} the town; {p} the place, {place} its name, {f} the fact of its way; {hub}
+// the known place it goes from, {n} minutes off; {x}, {y} on the town's plan; {turn} its turn), and the ways walked to
+// get to that hub, known with it; one who goes about there; a danger.
+--- beside woods
+>> wood meadow any
+--- beside coast
+>> heath meadow any
+--- beside marsh
+>> fen meadow any
+--- beside mountain
+>> fell heath any
+--- beside deep
+>> seen: a row of fallen stones
+>> toward: north
+--- beside open
+  Initially Assert exploredFrom({t}_green, {t}_wood_edge, {t}_wood).
+  Initially Assert exploredFrom({t}_wood_edge, {t}_wood_edge, {t}_wood).
+  Initially Assert exploredFrom({t}_wood_ride, {t}_wood_ride, {t}_wood).
+  Initially Assert exploredFrom({t}_wood_burners, {t}_wood_burners, {t}_wood).
+--- beside way
+  Place {p} "{place}" is room within {t}_wood at {x}, {y} outdoors.
+  Entity {f}: fact "{{p}} is off {{hub}}.".
+  Passage {p}_way "the way you found" is path between {hub} and {p} taking {n} minutes hidden until {f}.
+  Initially Assert offTrack({t}_wood, {f}). Initially Set exploreTurn({f}) to {turn}.
+  Initially Assert exploredFrom({p}, {p}, {t}_wood).
+  Rule {p}_come when comesTo(party, {f}) says "An hour off the tracks has brought you to {{p}}, not far from {{hub}}." teaches {f} {
+    Retract exploring(party, {t}_wood). Assert at(party, {p}).
+  }
+--- beside edge
+  Initially Assert leadsVia({f}, {t}_wood_path).
+--- beside ride
+  Initially Assert leadsVia({f}, {t}_wood_path). Initially Assert leadsVia({f}, {t}_wood_into).
+--- beside burners
+  Initially Assert leadsVia({f}, {t}_wood_path). Initially Assert leadsVia({f}, {t}_wood_into). Initially Assert leadsVia({f}, {t}_wood_burnway).
+--- beside rover
+  Initially Assert goesAbout({t}_wood, {r}). Initially Set exploreTurn({r}) to {turn}.
+--- beside danger
+  Initially Assert perilous({r}).

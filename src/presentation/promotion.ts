@@ -11,9 +11,9 @@ import { MarkedFirst } from './marked-first';
 
 // What a choice is, as far as leading with it goes: talking to someone, an act on someone or something, an attack, a
 // way (a step across the open country apart), a journey about the town, lighting a light, waiting, studying (preparing
-// spells, spending a level), searching, camping, resting, eating, tending, or anything else the company does.
+// spells, spending a level), searching, camping, resting, eating, tending, exploring off the tracks, or anything else.
 export type Kind = 'talk' | 'act' | 'attack' | 'way' | 'step' | 'travel' | 'light' | 'wait' | 'study' | 'search'
-  | 'camp' | 'rest' | 'eat' | 'tend' | 'other';
+  | 'camp' | 'rest' | 'eat' | 'tend' | 'explore' | 'other';
 // One choice the page draws where the company stands, with every reason it might be led with (see Affordances).
 export interface Candidate {
   // The page's own id for it (an opener for what is nested under one: a topic under "Talk to Wat").
@@ -72,7 +72,7 @@ interface Fit { c: Candidate; all: Why[]; whys: Why[]; best: Why; marked: boolea
 // An act within an opener, by the reasons it is for (Promoted.inside).
 type Within = NonNullable<Promoted['inside']>[number] & { whys: Why[] };
 // What the four have taken so far: ways, the place's own acts, talks (plates), rows past one of a choice's ways
-// (extra), and places by subject.
+// and exploring, beside which a way in sight is led all the same (extra), and places by subject.
 interface Taken { ways: number; own: number; plates: number; extra: number; by: Map<string, number> }
 
 export class Promotion {
@@ -98,7 +98,7 @@ export class Promotion {
     keeper: [4, 3],
     // In the company's own room its acts lead before any place's offer (see Home).
     home: [3, -0.5],
-    onward: [3, 5], out: [3, 5], leads: [3, 5], entry: [3, -4],
+    onward: [3, 5], out: [3, 5], leads: [3, 5], explore: [3, 5], entry: [3, -4],
     unvisited: [4, 0], way: [4, 1], present: [4, 2],
   };
   static pick(cands: Candidate[], s: Situation): Promoted[] {
@@ -164,7 +164,7 @@ export class Promotion {
       if (x.c.kind === 'talk') { taken.plates++; }
       const subject = x.c.subject ?? x.c.choice;
       taken.by.set(subject, (taken.by.get(subject) ?? 0) + 1);
-      if (this.way(x.c)) { taken.ways++; }
+      if (this.way(x.c)) { taken.ways++; } else if (x.c.kind === 'explore') { taken.extra++; }
       if (x.best === 'own') { taken.own++; }
       stepped ||= x.whys.includes('advance');
       picked.push(x);
@@ -338,7 +338,7 @@ export class Promotion {
   }
   // Which lens an act is in: the ways, the waiting acts, and what is done about a thing or about someone.
   private static lens(c: Candidate, at: { kinds: Map<string, string>; company: Set<string> }): Lens | undefined {
-    if (['way', 'step', 'travel'].includes(c.kind)) { return 'places'; }
+    if (['way', 'step', 'travel', 'explore'].includes(c.kind)) { return 'places'; }
     // The waits, and the company's own acts (a light lit or put out, spells prepared, a hurt tended, a meal): they take
     // time, and are the time lens's after the waits (the coordinator's ruling, 14 November: they had been in no lens,
     // only on the old Wait page). Anything else of no one here is among things: a search, the place's own acts (a
@@ -453,7 +453,7 @@ export class Promotion {
     if ((at.taken.by.get(subject) ?? 0) >= most) { return false; }
     if (this.way(c) && !['retreat', 'opened'].includes(x.best) && at.taken.ways >= 2) { return false; }
     if (x.best === 'own' && at.taken.own >= 1) { return false; }
-    return x.best !== 'unvisited' || picked.length - at.taken.plates < 2 && picked.length === at.taken.plates + at.taken.ways;
+    return x.best !== 'unvisited' || at.taken.ways < 2 && picked.length - at.taken.plates - at.taken.extra === at.taken.ways;
   }
   // The reasons it may be led with for, as what it is allows: never a wait (but for first light, in the dark with
   // nothing to give light), or studying; a step across the country only toward the aim shown (REV-08: from the edge of

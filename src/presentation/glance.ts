@@ -23,7 +23,7 @@ import { Alternatives } from './alternatives'; import { CompanyRecall } from './
 import { Acquainted } from './acquainted'; import { DecisionFrame } from './decision-frame';
 import { Charge } from './charge'; import { Surfaces } from './surfaces'; import { DoableJourneys } from './doable-journeys'; import { Grounds } from './grounds';
 import { GlanceLines } from './glance-lines'; import { Guarded } from './guarded'; import { SiteOutsides } from './site-outsides';
-import { LeadsOn } from './leads-on'; import { WayPast } from './way-past';
+import { LeadsOn } from './leads-on'; import { WayPast } from './way-past'; import { Leaves } from './leaves';
 import type { Arrival, Glance as View, Promoted, Sensed } from './glance-types';
 import { PlayerFrame } from './player-frame'; import { TalkingWith } from './talking-with';
 import type { Told } from './narrator'; import { ArrivalAttention } from './arrival-attention';
@@ -229,7 +229,7 @@ export class Glance {
     const back = this.outOf(campaign, screen)
       ?? (recall.came && screen.exits.find(e => e.destination.id === recall.came)?.destination.id);
     const commands = this.commands(screen);
-    const authored = new Set(rows.filter(r => this.changes.includes(r.action.schema ?? '')).map(r => r.choice.id));
+    const authored = Leaves.authored(rows, this.changes, screen);
     const aim = screen.aims?.find(a => a.followed)?.text, advances = AimLeads.advances(campaign, rows);
     const alternatives = Alternatives.of(rows), seen = [...screen.people, ...screen.things].map(t => t.id);
     const emptied = EmptyBelow.until(PlayerRevision.of(campaign), screen, schema);

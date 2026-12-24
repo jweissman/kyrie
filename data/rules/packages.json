@@ -49,6 +49,9 @@
     "minds": {
       "care": "ability, canCast: a power known and its points there to pay"
     },
+    "exploring": {
+      "care": "needsCare, companion, levelOf: a danger comes only on a company fit to meet it"
+    },
     "elements": {
       "care": "ability, canCast: a spell that looses an element",
       "probing": "burning: fire's try"

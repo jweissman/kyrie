@@ -33,7 +33,8 @@ describe('the reference game\'s settlement', () => {
   it('has two traders and a shrine-keeper, someone who would come along, and its old woods', () => {
     const { t, text, people } = written('s0');
     // (Its road's travellers are the road's, s1_s4_way_t: not the town's.)
-    const own = people.filter(p => !new RegExp(`^${t}_(wood_|ud|s\\d+_way)`).test(p));
+    // Nor whoever is come on by exploring the wild beside it (RegionExplore, OR-8560).
+    const own = people.filter(p => !new RegExp(`^${t}_(wood_|wx_|ud|s\\d+_way)`).test(p));
     // And Morwen Ashlock at the fire, who deals Fog (the arcana's first table: OR-2582).
     // And the Company's hand at the fire, and the delver overdue below (the second expedition: TownReturn); and its
     // old hand, away below until the first return, worth saving for (OR-5443). And the surveyor up the outside stair,
