@@ -13,8 +13,11 @@ import { ComputedRelations, EntityIndex, FactJoin, QueryIndex, QueryProposals, W
 // only of the actor and what the query proposes (able(opponent), distinct(actor, opponent), reaches(actor, opponent),
 // not peaceable(opponent)): where none holds of any, no act of the schema does (OR-1700).
 interface Proposing { query: Query; args: string[]; open: { name: string; type: string }[]; tests: Predicate[] }
+// And what it asks of the actor and the place it stands at alone, and is no plain fact (not indoors(site), a pile lying
+// there): tried of that place once the rest is met, before the schema is grounded there.
+interface Standing { site: string; tests: Predicate[] }
 // Each part with its facts, where it is facts alone (asked by FactJoin, in the order that costs least), else none.
-interface Asks { parts: Predicate[]; facts: (JoinedFacts | undefined)[]; proposing: Proposing[] }
+interface Asks { parts: Predicate[]; facts: (JoinedFacts | undefined)[]; proposing: Proposing[]; standing?: Standing }
 
 // Whether a schema's every need can be met in a world, asked before it is grounded: where one is not, it grounds to
 // nothing, and what was read to find so is all its grounding read (see KeptGroundings). A schema that needs the
@@ -37,11 +40,16 @@ export class SchemaAsks {
       const met = WorldReads.required(() => facts ? FactJoin.holds(world, facts, bound) : world.test(part, bound));
       if (!met) { return false; }
     }
+    const { standing } = asks;
+    if (standing && !WorldReads.required(() => this.stands(world, standing, actor!))) { return false; }
     for (const need of actor !== undefined ? asks.proposing : []) {
       const met = WorldReads.required(() => this.proposes(world, need, actor!));
       if (!met) { return false; }
     }
     return true;
+  }
+  private static stands(world: World, { site, tests }: Standing, actor: string): boolean {
+    return world.related('at', actor).some(f => tests.every(t => world.test(t, { actor, [site]: f.args[1]! })));
   }
   // Whether anything the query proposes of the actor is of the type asked, and every part asked only of it holds.
   // Where the query is not compiled (QueryProposals: off, or a way it cannot join), it is left to the grounding.
@@ -90,7 +98,19 @@ export class SchemaAsks {
         FactJoin.of(place)]];
     const kept = asked.filter((a): a is [Predicate, JoinedFacts | undefined] => !!a[0]);
     return { parts: kept.map(a => a[0]), facts: kept.map(a => a[1]),
-      proposing: bound ? this.proposing(world, schema) : [] };
+      proposing: bound ? this.proposing(world, schema) : [],
+      ...this.standing(world, schema, open, [...sites].map(a => a.replace('?$', ''))) };
+  }
+  // What is asked of the place alone, where the actor is asked to stand at one place and no more.
+  private static standing(world: World, schema: Operator, open: Set<string>, [site, ...more]: string[]):
+    Pick<Asks, 'standing'> {
+    if (!site || more.length) { return {}; }
+    const tests = this.conjuncts(schema.requires).filter(part => {
+      const names = this.names(part);
+      return names.includes(site) && !this.fact(world, part)
+        && names.every(n => n === site || (!open.has(n) && !n.startsWith('?')));
+    });
+    return tests.length ? { standing: { site, tests } } : {};
   }
   // Each query the precondition asks of the actor and of parameters it alone would bind (reaches(actor, opponent)).
   private static proposing(world: World, schema: Operator): Proposing[] {
