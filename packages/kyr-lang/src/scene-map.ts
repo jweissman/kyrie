@@ -33,10 +33,12 @@ export class SceneMap {
   // every other line where it was): placed as the lowering is (OR-8390).
   // Set again as each is read: lowerings all of whose lines are values part to the same blank lines (a folder's
   // scripts of one length), and the first one's had been what the next was placed by (OR-8407: an act of
-  // long-raven-song.scene said written in long-pool.scene).
+  // long-raven-song.scene said written in long-pool.scene). And where the lowering read has been let go, the parted
+  // text is no other script's to place it by (OR-11010: its acts kept at the lines of whichever was read last).
   static alias(kyr: string, parted: string): void {
-    const kept = this.kept.size ? this.kept.get(kyr) : undefined;
-    if (kept && this.kept.get(parted) !== kept) { this.newest(parted, kept); }
+    if (!this.kept.size || kyr === parted) { return; }
+    const kept = this.kept.get(kyr);
+    if (!kept) { this.kept.delete(parted); } else if (this.kept.get(parted) !== kept) { this.newest(parted, kept); }
   }
   // How a kept Kyr is read again for its records (DeclarationSites: where its names were declared and its calls
   // written, the symbol table's ground) when a fault must be placed: the parser's syntax alone, set by ModuleParser as
