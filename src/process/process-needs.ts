@@ -33,6 +33,12 @@ export class ProcessNeeds {
     for (const w of read.filter(x => x.name === 'travelsWith')) {
       this.step(toward, [ModuleWriter.call('willing', ...w.args)], [w]);
     }
+    // And one who is to come home (people.kyr's brought_home) first comes along: a shepherd's boy untied in the hobs'
+    // pit, his mother waiting, had been asked all he knew and left there, the gold out of the pit and down again, for
+    // nobody was led to say "Come with me" (OR-11106).
+    for (const w of [...read, ...toward.keys()].filter(x => x.name === 'cameHome' && this.named(x))) {
+      this.step(toward, [ModuleWriter.call('following', w.args[0]!, '?company')], [w]);
+    }
     const calls = [...wanted, ...toward.keys()].filter(c => !['at', 'quantity'].includes(c.name));
     return { calls, toward };
   }
