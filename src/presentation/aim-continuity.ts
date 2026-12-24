@@ -334,12 +334,18 @@ export class AimContinuity {
   // and never gold (the owner, 12 November: gold comes only with an aim chosen): a life whose errand was seen through
   // (the sister's cloak-pin taken up at the wood's top) had been led nothing gold and told nothing (OR-9649).
   // And the one who plays badly hurt, a way on what leads: the way toward a healer or a bed first (AimHurt.homeward).
+  // Nor to and fro over ground already walked: with nothing to lead by but bare ways into places been to, the way
+  // toward a town, where the next aim is (OR-11106: the drover's oxen avenged, a cleric of kite went from a fell to a
+  // den and back till every way had been taken, and the page led nowhere).
   private static unaimed(campaign: CampaignView, screen: Screen, at: Led): Aimed {
     const care = at.s.down ? this.care(campaign, screen, at) : undefined;
     if (care) { return care; }
     const home = AimHurt.homeward(campaign.playerActor, screen, at.acts,
       () => this.bed(campaign, screen, at.cands.filter(c => !c.held)).bed);
-    const acts = SnareRound.led(home, this.round(campaign, screen, at.cands));
+    const on = SnareRound.led(home, this.round(campaign, screen, at.cands)), recall = CompanyRecall.of(campaign);
+    const to = new Map(screen.exits.map(e => [e.id, e.destination.id]));
+    const walked = on.length > 0 && on.every(a => a.why === 'way' && recall.been(to.get(a.exit ?? '') ?? ''));
+    const acts = walked ? this.townward(campaign, { ...at, acts: on }) : on;
     return HeldLead.pull(campaign, screen) ? { acts, continuance: { kind: 'frontier', said: this.unfollowed } } : { acts };
   }
   private static round(campaign: CampaignView, screen: Screen, cands: Candidate[]): Candidate | undefined {
