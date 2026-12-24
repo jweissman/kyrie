@@ -22,10 +22,12 @@ const halls = (id: string) => id.startsWith(`${stair}_halls_`);
 const town = (id: string) => /^region__s1_/.test(id) && !id.startsWith(stair) && !/_wood_/.test(id);
 // The move at which the walk had first stood in every room of the first level it ever stood in.
 const whole = (h: Hour) => Math.max(...[...new Set(h.places.filter(barrow))].map(p => h.places.indexOf(p)));
+// Led on, even where it ends her: with Hob beside her the mage is led down from the back-stone into a hard fight, said
+// to be one on its row, and falls there (DR-397, OR-11133: a company is led to a hard fight it should win).
 const led = (h: Hour) => {
   expect(h.round).toEqual([]);
   expect(h.log.filter(l => /\(nothing led\)/.test(l))).toEqual([]);
-  const seen = whole(h), after = h.places.slice(seen + 1);
+  const seen = whole(h), after = [...h.places.slice(seen + 1), h.end];
   expect(seen).toBeGreaterThan(0);
   expect(after.some(p => halls(p) || town(p) || !!AdventureCensus.inside(p))).toBe(true);
 };

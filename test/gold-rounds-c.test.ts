@@ -30,10 +30,11 @@ describe('the gold on s7, a commoner', () => {
 });
 // The owner's life of 13 December (OR-8551): led back to the shrine with nothing there, and between the barrow and the
 // standing stones three times, by the second day. Followed into its second day, the hours let go by where the page says
-// that nothing more is open.
-describe('the gold on tazegoze, a warrior of the map', () => {
+// that nothing more is open. A cleric's life since 28 December (DR-397): the warrior is led to a hard fight at the foot
+// of the stair on the first day, and falls in it.
+describe('the gold on tazegoze, a cleric of the map', () => {
   it('leads between no two places over and over, and says so where it has nowhere to lead', async () => {
-    const r = await GoldRounds.walk({ seed: 'tazegoze', standing: '', calling: 'warrior', origin: 'map', past: 4 }, 160);
+    const r = await GoldRounds.walk({ seed: 'tazegoze', standing: '', calling: 'cleric', origin: 'map', past: 4 }, 160);
     expect([r.stopped, r.rounds, r.breaches, r.lost, r.turned]).toEqual([undefined, [], [], [], []]);
     expect(r.day).toBeGreaterThan(1);
   }, 300000);

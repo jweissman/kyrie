@@ -417,7 +417,7 @@ export class Affordances {
       ...(r.named.has(dest) || r.occupied?.has(dest)) && !r.needs.dark?.has(dest) && !turned
         && !(r.named.has(r.here) && exit.visited && !r.occupied?.has(dest)) && !r.idle?.has(dest) ? ['named' as const] : [],
       ...toward ? [toward] : [], ...r.held.has(dest) && !r.idle?.has(dest) ? ['held' as const] : [],
-      ...r.on?.has(exit.id) && c.id === exit.id ? ['leads' as const] : [], ...this.inward(c, exit.id, r), ...dest === r.needs.bed ? ['night' as const] : [],
+      ...r.on?.has(exit.id) && c.id === exit.id ? ['leads' as const] : [], ...this.inward(c, exit, r), ...dest === r.needs.bed ? ['night' as const] : [],
       ...exit.local && !exit.visited && !r.needs.night ? ['unvisited' as const] : [], ...first ? ['unlooked' as const] : [],
       // An author's own way through what bars it, open to this company (a thief's pick of the corn-store padlock had
       // been only under Every way: Mission 19).
@@ -471,12 +471,13 @@ export class Affordances {
   }
   private static fresh(exit: ExitRow, whys: Why[]): Why[] { return exit.visited || whys.includes('unvisited') ? [] : ['unvisited']; }
   // Into a site, or further in: the way itself, never a risk taken to get through (a trap's switch); back from a dead
-  // end toward the rest of it, after what the room has to do (see Glance.inward).
+  // end toward the rest of it, after what the room has to do (see Glance.inward). Never into the dark with nothing to
+  // see by (CompanyLight).
   // The way itself is its going, where the way has other acts beside it (a band heard in there to be drawn out): the
   // way down from the back-stone to the foot of the stair had been no way on at all (OR-2430).
-  private static inward(c: Choice, exit: string, r: Reading): Why[] {
+  private static inward(c: Choice, { id: exit, destination }: ExitRow, r: Reading): Why[] {
     const going = c.id === exit || (c.id.startsWith(`${exit}/`) && !!c.command && c.does === 'go');
-    if (!going || c.risk) { return []; }
+    if (!going || c.risk || r.needs.dark?.has(destination.id)) { return []; }
     return r.inward.has(exit) ? ['deeper'] : r.inward.has(`~${exit}`) ? ['onward'] : r.inward.has(`^${exit}`) ? ['out'] : [];
   }
   // Where a light is to be had, with an aim followed, the dark ahead and nothing to see by (see CompanyLight).

@@ -12,8 +12,9 @@ export class ReckonSample {
   // one fight in twenty: met on the band's terms, with no word nor ward before it, and the page's gold had walked a
   // commoner into the pump-room's spiders, which fell her one fight in sixteen, and did (OR-8981).
   static readonly assault = 0.05;
-  // (And three in four, where a hard fight is said to be likely won or not: DangerSense.likely, OR-10020.)
-  static readonly lines = [0.25, 0.75, 0.9];
+  // The odds a hard fight is said to be likely won at, or better (OR-10020), one of the lines it is played clear of.
+  static readonly likely = 0.75;
+  static readonly lines = [0.25, this.likely, 0.9];
   static readonly z = 1.6449;
   static settled(played: readonly { won: boolean; lead: boolean }[], line: number, mortality = this.mortality):
     boolean {

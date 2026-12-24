@@ -510,9 +510,17 @@ Feature: Aims and the gold thread
     Spec: test/features/world/gold-to-help.pin.test.ts
     Test: marks Look by what it opens, not by the gold row the four already draw
 
-  Scenario: says the way the aim goes on by, and says so when none of the ways from here is it
+  Scenario: says the way the aim goes on by, and nothing where none of the ways from here is it
     Spec: test/features/world/gold-to-help.pin.test.ts
-    Test: says the way the aim goes on by, and says so when none of the ways from here is it
+    Test: says the way the aim goes on by, and nothing where none of the ways from here is it
+
+  @OR-11150 @P1 @defect
+  Scenario: With nothing to see by, the gold goes out toward a light, and no row leads back into the dark
+    Spec: test/small/dark-ahead.test.ts
+    In: the way into the dark, with nothing to see by
+    Test: leads out toward the town from the mouth of the dark
+    Status: closed (28 Dec): a led life's candle burned out in the old workings (talirawe, a warrior): the gold went out to
+      their mouth and stopped, and the page led on "toward the air shaft", in and out of the dark five times over
 
   @OR-10378 @P1 @defect
   Scenario: An aim that cannot lead says why it cannot, and says only what is true

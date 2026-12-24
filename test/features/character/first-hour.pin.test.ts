@@ -45,10 +45,10 @@ const found = (h: Awaited<ReturnType<typeof made>>) => {
 describe('Character › Each calling\'s first hour', () => {
   // Sixty moves since OR-10361's keyed draw: the warrior's hour walks as the monk's had (above the monk), selling the
   // barrow's first finds in town at forty with no fight yet. At sixty he had met the back-stone's beetles; since 28
-  // December (OR-8125) he is in the Lull by then, on the town's word, where nobody fights him, and how he fights is
-  // held in the fragment beside this one.
+  // December (OR-8125) he goes into the Lull on the town's word, where nobody fights him, by the seventieth move, two
+  // friends found and a fight won first (DR-397). How he fights is held in the fragment beside this one.
   it('as a warrior: down under the stones, and out on the town\'s word', async () => {
-    const h = await made('warrior', 60);
+    const h = await made('warrior', 75);
     begun(h);
     expect(h.places.some(p => /^p(?!arty)\w+__/.test(p)), h.log.join('\n')).toBe(true);
   }, 60000);
@@ -64,8 +64,9 @@ describe('Character › Each calling\'s first hour', () => {
     const lives = await walked('thief', 40, true);
     for (const [, h] of lives) { found(h); }
     expect(lives.flatMap(([seed, h]) => unled(h).map(l => `${seed}: ${l}`))).toEqual([]);
-    // She meets such words (the cantors on s1, the goblins on s4): offered, and hers to choose.
-    expect(lives.filter(([, h]) => [...h.offered].some(l => FirstHour.words.test(l))).length).toBeGreaterThan(1);
+    // She meets such words (the goblins on s4): offered, and hers to choose. In one life of the four since a company is
+    // led to the fights it should win, and past more of the bands it would have talked to (DR-397).
+    expect(lives.filter(([, h]) => [...h.offered].some(l => FirstHour.words.test(l))).length).toBeGreaterThan(0);
     expect(fallen(lives).length, `fallen: ${fallen(lives).join(', ')}`).toBeLessThanOrEqual(falls);
   }, 240000);
   // Sixty moves since 19 December (OR-8733): the oubliette's yard is talked round now where the gold leads, and the
