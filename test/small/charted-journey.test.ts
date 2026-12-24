@@ -51,6 +51,17 @@ describe('a journey across the country', () => {
     expect(DoableJourneys.mapped([row('travel:shrine', 'travel:shrine', true, true)], away).map(r => [r.id, r.does]))
       .toEqual([['map:shrine', 'view:map:shrine'], ['travel:shrine', 'travel:shrine']]);
   });
+  // The aim's journey laid, its stops all within the hex, is walked: led in gold, it had been taken for one across the
+  // country and drawn nowhere (OR-11153: the way to the Candlewood through the old woods, asked for at the store).
+  it('the aim\'s, whose stops lie within the hex, is a walk, led with and never the map\'s', () => {
+    const wood = { ...screen,
+      destinations: [{ ...place('glade', 81), stops: ['edge', 'ride', 'glade'] }] } as unknown as Screen;
+    expect(DoableJourneys.mapped([row('travel:glade', 'travel:glade', true, true)], wood)
+      .map(r => [r.id, r.does, r.map ?? null])).toEqual([['travel:glade', 'travel:glade', null]]);
+    // And with no map carried it is still drawn, where one across the country is not.
+    expect(DoableJourneys.unmapped({ ...wood, surfaces: [] }, 'travel:glade')).toBe(false);
+    expect(DoableJourneys.unmapped({ ...screen, surfaces: [] }, 'travel:reedbridge')).toBe(true);
+  });
   // From the middle of a road, whose own ways reach the town the aim leads to, the menu holds no journey there: the row
   // made for the lead is the map's all the same (OR-10553: it had set out by itself, the map never opened).
   it('led with where the menu holds no row for it, opens the map', () => {

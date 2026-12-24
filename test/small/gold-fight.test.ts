@@ -37,6 +37,21 @@ describe('gold where the aim waits on a fight', () => {
     expect(gold[0]!.aspects).toContain('danger');
     expect(t.glance.acts.find(a => /cellar/.test(a.label))?.continues).toBeUndefined();
   });
+  // Too strong for the company, the fight is waited for: what stands is said of them where they stand, and no gold
+  // goes out of the room for it nor back in (OR-11052: on s1 a player following it had gone between the hall and the
+  // doors 150 times).
+  it('is on no way out of the room nor back into it, where the fight is beyond the company', async () => {
+    const t = await start(store.replace('Species rat. Numbers 3. Level 1.', 'Species wolf. Numbers 3. Level 3.')
+      .replaceAll('Initially Assert unlit', '// ').replace('toward cellar', 'toward runs'));
+    t.follow('clear');
+    await t.perform('go(t__hole,t__runs)');
+    const waits = 'the rats under the corn-store';
+    expect([t.gold, t.glance.need]).toEqual([[], [`Your aim waits: The rats${waits.slice(8)} here are beyond the company `
+      + 'as it is; more hands, or more seasoning, first.']]);
+    await t.perform('go(t__hole,t__cellar)');
+    expect([t.gold, t.glance.need]).toEqual([[], [`Your aim waits: The rat-runs: ${waits} are beyond it, and beyond the `
+      + 'company as it is; more hands, or more seasoning, first.']]);
+  });
   // In the dark the way on is not seen, and not led with: the light first, then the way, gold (PL-10).
   it('leads with no unseen way in the dark, and with the way on once there is light', async () => {
     const t = await start(store);

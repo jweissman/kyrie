@@ -197,12 +197,11 @@ export class AimContinuity {
   private static kept(campaign: CampaignView, at: Led & { screen: Screen; guard: { room: string; keeper: string };
     gold?: Promoted; back?: Screen['exits'][number] }): { acts: Promoted[]; continuance: Continuance } {
     const { screen, guard, gold, back } = at;
-    const name = EntityIndex.of(campaign.module.entities).byId.get(guard.room)?.name;
     const acts = gold && back ? this.guarded(campaign, at.acts, gold, { cands: at.cands, exit: back.id, screen })
       : this.besides(campaign, at);
     return { acts, continuance: { kind: 'frontier',
-      said: Guarded.said(back ? back.way ?? back.name : name ?? guard.room, guard.keeper,
-        Guarded.many(campaign, guard.keeper)), need: true } };
+      said: back ? Guarded.said(back.way ?? back.name, guard.keeper, Guarded.many(campaign, guard.keeper))
+        : Guarded.at(campaign, { room: guard.room, here: screen.place.id }, guard.keeper), need: true } };
   }
   // Where the aim's place is shut to the company from here (Shut): not where the bar itself is the step, or the means.
   // The four without the way into a keeper beyond the company; where that leaves nothing, the way home, plain, out

@@ -111,10 +111,7 @@ export class DoableJourneys {
   // Whether a journey leaves the hex, the map carried or not (in a country drawn in hexes).
   private static leaves(screen: Screen, command?: string): boolean {
     const to = /^travel:(.+)$/.exec(command ?? '')?.[1];
-    if (!to || !screen.region?.land?.tracts) { return false; }
-    // By the journey's own word where the screen lays it (Destination.crosses, by the hexes its stops lie in).
-    const laid = [...screen.around ?? [], ...screen.destinations ?? []].find(d => d.id === to);
-    return laid ? !!laid.crosses : this.crosses(screen, to);
+    return !!to && !!screen.region?.land?.tracts && this.crosses(screen, to);
   }
   // Whether a row of the glance is one no client draws while no map is carried: a journey across the hex (unmapped),
   // or a way walked into another hex (an exit that crosses, which mark() makes the map's). Such a row is never among
@@ -152,9 +149,12 @@ export class DoableJourneys {
   }
   // Whether a journey leaves the hex the company is in: not one into a town a way from here walks into without
   // crossing (Millholm's corn-store from Millholm's own stretch of country, by its gate), nor to a place of the
-  // country's own hex; every other journey across a country drawn in hexes does.
+  // country's own hex; every other journey across a country drawn in hexes does. By the journey's own word first,
+  // where the screen lays it with its stops (Destination.crosses, by the hexes they lie in): the lead asked it and the
+  // row drawn did not, so that the aim's own journey through the wood, led in gold, was drawn nowhere (OR-11153).
   private static crosses(screen: Screen, to: string): boolean {
-    if (JourneyFold.every(screen).some(d => d.id === to && d.crosses)) { return true; }
+    const laid = JourneyFold.every(screen).find(d => d.id === to);
+    if (laid?.crosses || laid?.stops?.length) { return !!laid.crosses; }
     const land = screen.region?.land, towns = Object.keys(land?.towns ?? {}), at = this.town(towns, to);
     if (at && screen.exits.some(e => !e.crosses && this.town(towns, e.destination.id) === at)) { return false; }
     return !LandCrossing.at(screen, to);

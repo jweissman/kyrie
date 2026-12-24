@@ -103,6 +103,13 @@ export class Guarded {
   static said(way: string, keeper: string, many = false): string {
     return `${Guarded.upper(way)}: ${keeper} ${many ? 'are' : 'is'} beyond it, and beyond the company as it is; ${Guarded.tail}`;
   }
+  // The same of a room by its id; and where the company stands in it among them, said of them as they are, here
+  // (OR-11052: "The sleepers' hall: the wolves are beyond it", said in the sleepers' hall).
+  static at(campaign: CampaignView, at: { room: string; here: string }, keeper: string): string {
+    const many = Guarded.many(campaign, keeper), { byId } = EntityIndex.of(campaign.module.entities);
+    return at.room !== at.here ? Guarded.said(byId.get(at.room)?.name ?? at.room, keeper, many)
+      : `${Guarded.upper(keeper)} here ${many ? 'are' : 'is'} beyond the company as it is; ${Guarded.tail}`;
+  }
   // Whether the keeper so named is a band of more than one (its members as the world counts them).
   static many(campaign: CampaignView, keeper: string): boolean {
     const ids = Object.keys(campaign.readout.inhabitants).filter(g => Guarded.named(campaign, g) === keeper);

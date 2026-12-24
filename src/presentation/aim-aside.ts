@@ -62,7 +62,7 @@ export class AimAside {
       const keeper = Guarded.beyond(campaign, e.id);
       if (keeper) { return { said: `Your aim waits: ${Guarded.said(e.name, keeper, Guarded.many(campaign, keeper))}`, room: e.id }; }
     }
-    return this.room(campaign, rooms, names);
+    return this.room(campaign, { rooms, here: screen.place.id }, names);
   }
   // Whether a room of the aim's site lies off its way: the lead's next step is in that site, where the company knows
   // it to be, by a known way from here that does not go through that room; never a step outside the site, beyond
@@ -93,15 +93,12 @@ export class AimAside {
   // gate-well under Gatesend's gatehouse beyond Ilse at 4 hp, and the sea-gate's aim had led back to the gatehouse from
   // the weir, the gate-yard and the sea-bank, round four times). Never a keeper the aim is itself about, whose fight is
   // the aim's own (the old buck rat of the nest the rats' job sends the company to clear: Outmatched, Threshold).
-  private static room(campaign: CampaignView, rooms: Set<string>, names: ReadonlySet<string>):
-    { said: string; room: string } | undefined {
-    const byId = EntityIndex.of(campaign.module.entities).byId;
+  private static room(campaign: CampaignView, { rooms, here }: { rooms: Set<string>; here: string },
+    names: ReadonlySet<string>): { said: string; room: string } | undefined {
     for (const room of rooms) {
       const keeper = Guarded.keeper(campaign, room);
       if (keeper && !names.has(keeper)) {
-        return { said: `Your aim waits: ${Guarded.said(byId.get(room)?.name ?? room, Guarded.named(campaign, keeper),
-          Guarded.many(campaign, Guarded.named(campaign, keeper)))}`,
-          room };
+        return { said: `Your aim waits: ${Guarded.at(campaign, { room, here }, Guarded.named(campaign, keeper))}`, room };
       }
     }
     return undefined;
@@ -121,13 +118,11 @@ export class AimAside {
     if (!lead || !next) { return undefined; }
     if (this.help(campaign, stand)) { return undefined; }
     const to = CompanyRecall.where(campaign, next), guard = this.guarded(campaign, stand, lead);
-    const byId = EntityIndex.of(campaign.module.entities).byId;
     const route = AimLeading.route(campaign, stand)?.next ?? [];
     const across = KnownWays.unmapped(campaign, stand.here, [to ?? next, ...route]);
     return this.of(campaign, at, false)?.said ?? this.shut(campaign, stand, lead)
       ?? this.far(campaign, stand, lead) ?? this.spent(campaign, stand, lead)
-      ?? (guard ? Guarded.said(byId.get(guard.room)?.name ?? guard.room, guard.keeper,
-        Guarded.many(campaign, guard.keeper)) : undefined)
+      ?? (guard ? Guarded.at(campaign, { room: guard.room, here: stand.here }, guard.keeper) : undefined)
       ?? (across ? this.mapless(campaign) : undefined);
   }
   // In the site the aim followed names whole, its lead's step here (AimContinuity's within, OR-7351).
@@ -232,15 +227,14 @@ export class AimAside {
   // the bar itself is the step, or the means.
   static shut(campaign: CampaignView, stand: Stand, lead: AimLead): string | undefined {
     if (['barred', 'means', 'placed', 'route'].includes(lead.source) || !lead.next[0]) { return undefined; }
-    const byId = EntityIndex.of(campaign.module.entities).byId, next = lead.next[0];
     // Where the company knows the one it names to be, never where they went unseen (OR-880).
-    const to = CompanyRecall.where(campaign, next);
+    const to = CompanyRecall.where(campaign, lead.next[0]);
     const def = Undertakings.followed(campaign), unread = to && def ? Unread.at(campaign, to, def) : undefined;
     if (unread) { return Unread.said(campaign, unread); }
     if (!to || to === stand.here) { return undefined; }
     const keeper = Guarded.beyond(campaign, to);
     const shut = !keeper ? AimMeans.shutFrom(campaign, stand.here, to) : undefined;
-    return keeper ? Guarded.said(byId.get(to)?.name ?? to, keeper, Guarded.many(campaign, keeper))
+    return keeper ? Guarded.at(campaign, { room: to, here: stand.here }, keeper)
       : shut && Shut.said(campaign, shut);
   }
   // A danger beyond the company at the end of its step across the hex (Guarded.far), once it carries the map to go by:
