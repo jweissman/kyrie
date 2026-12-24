@@ -1,8 +1,8 @@
 /// <reference lib="dom" />
-// OR-300 in the browser, at a desk's size and a phone's: a game kept, paused from the Book's Options and left by
-// Save and quit; the title then offers Continue and New Game, the engine's rows (OR-1072); Continue takes the game up
-// where it stood. A kept game this build cannot open is refused when tried, said plainly on the title, and remembered
-// after a reload, Continue gone; New Game asks how the new life begins (no map: OR-1271). Opt in with
+// OR-300 in the browser, at a desk's size and a phone's: a game kept, paused by Options from the party's aside and left
+// by Save and quit; the title then offers Continue and New Game, the engine's rows (OR-1072); Continue takes the game
+// up where it stood. A kept game this build cannot open is refused when tried, said plainly on the title, and
+// remembered after a reload, Continue gone; New Game asks how the new life begins (no map: OR-1271). Opt in with
 // KYRIE_BROWSER=1.
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import { mkdtemp, rm } from 'node:fs/promises';
@@ -11,6 +11,7 @@ import { join } from 'node:path';
 import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
+import { Rail } from './support/rail';
 
 // The title's menu is its ways in alone (OR-4850): Options and the encyclopedia are its rail's marks, apart from it.
 const apart: string[] = [];
@@ -33,16 +34,16 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the ways in, and back to the title 
         await driver.settle();
         await page.waitForTimeout(3000);
         const before = (await driver.inspect()).place?.id;
-        // Options on the character's page (the backstage is the character: OR-1492), the game paused, its
-        // last row back to the game; and the title from the game's own page, by Save and quit (OR-8546).
-        await driver.mode('c');
-        await driver.choose('Options');
+        // Options from the party's aside (DR-382), its last row back to the game and the aside as it was left; and the
+        // title from the aside's foot, by Save and quit (OR-8546).
+        await Rail.aside(page, true);
+        await page.click('.aside [data-action="options"]');
         await page.waitForSelector('[data-mode="options"]', { timeout: 5000 });
         expect(await page.$$eval('.options-page .rows [data-action]', els => els.map(e => e.textContent?.trim()).at(-1)))
           .toBe('Back to the game');
         await page.click('.options-page [data-action="back"]');
-        await page.click('[data-control="game-mark"]');
-        await page.click('[data-action="quit"]');
+        await Rail.aside(page, true);
+        await page.click('.aside [data-action="quit"]');
         await page.click('[data-action="title"]');
         await page.waitForSelector('[data-action="continue"]', { timeout: 10000 });
         expect(await ways(page)).toEqual(['begin', 'continue', ...apart]);

@@ -24,12 +24,12 @@ export interface SheetAt { member?: string; page?: string }
 interface SheetAsk { ask: string; choices: Choice[]; of?: string; says?: string[]; list?: number }
 
 // The menus of the sheets that are read over the scene (the character, the notes, the log), worked out for every
-// client: a client holds only which page of one is shown, and turns to another by its row (SheetMenu.turned).
+// client: a client holds only which page of one is shown, and turns to another by its row (SheetMenu.turned). Options
+// is no row of theirs: it is the party's aside's alone (OpeningPages.foot, DR-382), whose mark stands on every sheet.
 export class SheetMenu {
   // The most a page holds beside its way back.
   static readonly most = 3;
   static readonly scene: Choice = { id: 'sheet:back', label: 'Back to the scene', tone: 'way', command: 'view:here' };
-  static readonly options: Choice = { id: 'options', label: 'Options', tone: 'company', command: 'options' };
   // The page a row turns to, where turning is all it does; its first page is ''.
   static turned(command: string | undefined): string | undefined {
     return command?.startsWith('sheet:') ? command.slice('sheet:'.length) : undefined;
@@ -48,15 +48,15 @@ export class SheetMenu {
   static notes(notes: Notes | undefined, page?: string): SheetPage {
     const all = Notebook.all(notes), listed = all.map((n): Choice => ({ id: `note:${n.id}`, label: n.title,
       tone: 'company', note: n.kicker, command: `sheet:note:${n.id}` }));
-    const pages = this.laid({ ask: Notebook.ask, says: notes ? [notes.line] : [], choices: [...listed, this.options],
+    const pages = this.laid({ ask: Notebook.ask, says: notes ? [notes.line] : [], choices: listed,
       list: listed.length });
     for (const n of all) {
       this.lay(pages, `note:${n.id}`, { ask: n.title, of: n.id, choices: this.noted(n), says: this.known(n) }, '');
     }
     return this.found(pages, page, [])!;
   }
-  // The log's, which is only read: its way back, and Options.
-  static log(): SheetPage { return this.found(this.laid({ ask: 'The log', choices: [this.options] }), '', [])!; }
+  // The log's, which is only read: its way back.
+  static log(): SheetPage { return this.found(this.laid({ ask: 'The log', choices: [] }), '', [])!; }
   // What a note's page says of it: the word it stands under, each thing known of it, and its parts.
   private static known(n: Note): string[] {
     return [n.kicker, ...n.facts.map(f => f.how ? `${f.text} (${f.how})` : f.text),
@@ -90,8 +90,7 @@ export class SheetMenu {
       ...things.length ? [{ id: 'carries', label: `What ${m.name} carries`, tone: 'item' as const, children: things }] : [],
       ...deciding.slice(1),
       ...m.sheet ? [{ id: 'read', label: 'Read an act or a quality', tone: 'member' as const, children: this.read(m) }] : [],
-      ...aims.length ? [{ id: 'aims', label: 'What you mean to do', tone: 'company' as const, children: aims }] : [],
-      this.options];
+      ...aims.length ? [{ id: 'aims', label: 'What you mean to do', tone: 'company' as const, children: aims }] : []];
   }
   // Each thing carried, a page of its own: what it is, what is done with it, a card's whole picture (OR-8188), and its
   // entry once the encyclopedia is earned (OR-1243). A flame borne is no item (PackAlight): the body plan's, with

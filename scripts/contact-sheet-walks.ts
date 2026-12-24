@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import type { Browser, Page } from 'playwright-core';
 import { MonoBrowser } from '../test/support/mono-browser';
 import { MonoDriver } from '../test/support/mono-driver';
+import { Rail } from '../test/support/rail';
 import { SheetCamera, type SheetMiss, type SheetShot } from './contact-sheet-camera';
 
 // reduced: the pages opened as for a player who asks for less motion (prefers-reduced-motion; S3-R2, TO-03).
@@ -51,18 +52,17 @@ export class SheetWalks {
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     await page.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
-    // The notes last: the game is paused from their foot (Sheet's Options).
     for (const [key, name, said] of [['c', 'character', 'The Book: character'], ['i', 'pack', 'The Book: pack'],
       ['h', 'story', 'The Book: story'], ['j', 'notes', 'The Book: notes']] as const) {
       await cam.step(name, said, () => driver.mode(key));
     }
     await cam.step('paused', 'Options, the game paused', async () => {
-      await page.click('[data-action="options"]');
+      await Rail.aside(page, true); await page.click('.aside [data-action="options"]');
       await page.waitForSelector('[data-mode="options"]');
     });
     await cam.step('title-kept', 'The title, a life kept', async () => {
-      await page.click('.options-page [data-action="back"]'); await page.click('[data-control="game-mark"]');
-      await page.click('[data-action="quit"]'); await page.click('[data-action="title"]');
+      await page.click('.options-page [data-action="back"]'); await Rail.aside(page, true);
+      await page.click('.aside [data-action="quit"]'); await page.click('[data-action="title"]');
       await page.waitForSelector('[data-action="continue"]');
     });
     await cam.step('new-game-kept', 'New Game, a game kept', async () => {
