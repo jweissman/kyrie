@@ -9,11 +9,11 @@ import type { SheetCamera } from './contact-sheet-camera';
 
 // The fight's layout (OR-4280): fights of stated shapes as the page first draws them, a company of one to four against
 // one to six, each shot and measured (FightFit: what runs past the window or is cut by its own box). KYRIE_FIGHTS
-// names the shapes as company x foes (the default the owner's of 29 November, two against three, and the largest).
+// names the shapes as company x foes (the default the owner's of 29 November, two against three, the largest, and two against one).
 //   bun scripts/contact-sheets.ts --walks fight --sizes 1744x887,1366x650,1536x730,1920x960,1280x800
 export class SheetFight {
   static shapes(): [number, number][] {
-    return (process.env.KYRIE_FIGHTS ?? '2x3,4x6').split(',').map(s => s.split('x').map(Number) as [number, number]);
+    return (process.env.KYRIE_FIGHTS ?? '2x3,4x6,2x1').split(',').map(s => s.split('x').map(Number) as [number, number]);
   }
   static candle(c: { id: string }): boolean { return /^light:.*candle/.test(c.id); }
   static async press(page: Page, words: RegExp): Promise<void> {
@@ -56,11 +56,23 @@ export class SheetFight {
           + `${faults.length} faults`
           + faults.map(f => `\n  ${f}`).join(''));
       });
+      if (!zx) { await SheetFight.answer(page, d, cam); }
       // KYRIE_FIGHT_BLOWS=1: the fight fought on by the company's own tactics (T), its first blows told and then its
       // end, the way on under it (OR-8004: on a phone the newest lines and the end had been drawn twice in one view).
       if (process.env.KYRIE_FIGHT_BLOWS && !zx) { await SheetFight.blows(page, d, cam); }
       await page.close();
     }
+  }
+  // The turn a heavy blow is gathered against, what answers it among the hand's rows with its stake (HeavyBlow,
+  // OR-3304): come to by the company's own tactics, a turn at a time.
+  static async answer(page: Page, d: MonoDriver, cam: SheetCamera): Promise<void> {
+    await cam.step('answer', 'A heavy blow gathered, and what answers it among the rows', async () => {
+      const risen = page.locator('.fight .hand-menu > *', { hasText: /turns its .* aside/ });
+      for (let i = 0; i < 24 && !await risen.count(); i++) { await d.key('t'); await page.waitForTimeout(300); }
+      await risen.first().waitFor({ timeout: 1000 }); await page.waitForTimeout(600);
+      const faults = await FightFit.faults(page, false);
+      console.log(`FIT answer: ${faults.length} faults${faults.map(f => `\n  ${f}`).join('')}`);
+    });
   }
   // The blows and the end, each shot, and every told line standing in the window more than once said (OR-8004).
   static async blows(page: Page, d: MonoDriver, cam: SheetCamera): Promise<void> {
