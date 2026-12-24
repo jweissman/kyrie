@@ -930,6 +930,13 @@ Feature: Start-up and loading
       creatures only from 676 to 664, and made the begin slower (7.5-8.2 s against 4.4; not yet explained, likely
       the take-up). The people are the country module's own: the settlements' residents and the region's company,
       written whole as one installation
+      **28 Dec, one site held back was tried on a copy:** the first town cannot be cut, and the best first piece is the
+      country's one deep work, about 8% of a start's facts and of its creatures. Written and installed late it gave
+      the same world line for line, but for twenty travellers' acts that must be declared early. The gain is estimated
+      at 0.2 to 0.45 seconds of the first frame and could not be measured under that day's load, and the approach
+      costs more than it saves. The lead's call: it proves the contract (DR-391) and buys no speed, so it goes ahead
+      of nothing. What must be said early if it is ever built: the site's face and way in, the keeper's and the
+      merchant's topics on it, the aim it raises, and the rivals' chief
     How: the country itself split into installable units (each settlement beyond the company's hex, and the deep
       sites, written by RegionWriter as units of their own), held back and taken up on approach as placements are;
       the word's hooks declared where its carriers are, so that a story may wait while its word is told; the
