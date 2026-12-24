@@ -4,6 +4,7 @@ import { CreatureStore } from '../src/creature-store';
 import type { Creature } from '../src/creature';
 import type { CombatEvent, Command, Moment } from '../src/model';
 import { DangerSense, type Danger, type Reckoning } from '../src/presentation/danger-sense';
+import { PlainBlows } from '../src/presentation/plain-blows';
 
 // One band against one company, set up as the game sets up the fight (Campaign.encounterBattle): the place's laws,
 // weariness and readiness (Environment.encounter), and the moment a fight that came at the company gives it.
@@ -21,14 +22,15 @@ export interface Tally {
   trials: number; won: number; escaped: number; died: number; taken: number; undecided: number; declined: number;
   fell: number; tried: number; attempts: number; away: number;
 }
-export type Policy = 'stand' | 'careful';
+export type Policy = 'stand' | 'careful' | 'plain';
 
-// The fights, both sides by the game's own choice (Campaign.autofight: battle.chosen()), for two companies:
+// The fights, both sides by the game's own choice (Campaign.autofight: battle.chosen()), for three companies:
 //   stand: fights every band to the end, as PT-11's investigation and the page's reckoning (DangerSense) did;
 //   careful: a novice who does what the page tells it to stay alive. Given a turn (a warning, or a band that holds
 //     off), it takes on no fight the page reckons grave or deadly. In a fight, it runs on its own turn in the moment
 //     before one that came at it closes (sure, PT-10) if the page's word then is grave or deadly, and whenever the one
-//     who plays is at half their hit points or fewer.
+//     who plays is at half their hit points or fewer;
+//   plain: to the end too, every turn the plain blow of a player who only presses Attack (PlainBlows).
 export class NoviceFights {
   static readonly maxTurns = 150;
   static readonly beyond: ReadonlySet<Danger> = new Set<Danger>(['grave', 'deadly']);
@@ -79,6 +81,9 @@ export class NoviceFights {
   }
   static next(battle: Battle, setup: Setup, policy: Policy): Command {
     const chosen = battle.chosen();
+    if (policy === 'plain' && battle.playerControls(battle.state.actor)) {
+      return PlainBlows.turn(battle, battle.legalCommands()) ?? chosen;
+    }
     if (policy === 'stand' || !battle.playerControls(battle.state.actor) || !this.backs(battle, setup)) {
       return chosen;
     }

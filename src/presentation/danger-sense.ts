@@ -560,9 +560,9 @@ export class DangerSense {
     return fight.mended >= DangerSense.mending ? ` ${who} can heal in the fight.` : '';
   }
   // Whether one is the one who could fall, and so not the one who says it: the one who plays, in a fight that
-  // could fell them.
+  // could fell them, before any other who could (it is they who are named).
   private static fails(c: Creature, fight: Fight, ours: Creature[]): number {
-    return Number(c.id === fight.frail || (fight.mortal && c.id === ours[0]!.id));
+    return fight.mortal && c.id === ours[0]!.id ? 2 : Number(c.id === fight.frail);
   }
   // A fight in which most of what the company lands is shrugged off is a long one, whoever wins it, and says so
   // before it is begun, with what would serve better where the foe is the worse for something (PT-23).

@@ -5,6 +5,7 @@ import { Beside } from '../src/campaign/beside';
 import { CombatProjection } from '../src/combat-projection';
 import { Content } from '../src/content';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
+import { PlainBlows } from '../src/presentation/plain-blows';
 import { PlaySession } from '../src/session/play-session';
 import { Tactics } from '../src/tactics';
 import { WorldAssembler } from '../src/world/world-assembler';
@@ -36,7 +37,9 @@ class Placed {
       .map(id => ({ id, temper: world.one('temperament', id)!, at: world.one('at', id)!,
         ...this.fought(c, Beside.foes(world, read, id)) }));
   }
-  // How often a lone first-level warrior beats them, and whether he was offered Flight on his first turn each time.
+  // How often a lone first-level warrior who only presses Attack beats them (28 December: one who answers a heavy
+  // blow wins against the halls' mourners as often as not, this one one time in ten, and is to be told of them
+  // too), and whether he was offered Flight on his first turn each time.
   static fought(c: Campaign, members: string[]): { won: number; flight: boolean } {
     let won = 0, flight = true;
     for (let n = 0; n < fights; n++) {
@@ -51,7 +54,7 @@ class Placed {
       for (let s = 0; !b.state.outcome && s < 5000; s++) {
         const legal = b.legalCommands();
         if (first && b.state.actor === 'hero') { first = false; flight &&= legal.some(x => x.ability === 'flee'); }
-        b.step(Tactics.choose(b.state, b.plain(legal)));
+        b.step((b.state.actor === 'hero' && PlainBlows.turn(b, legal)) || Tactics.choose(b.state, b.plain(legal)));
       }
       // A fight the hero had no turn in (held fast by a ghoul's touch before he moved: the SRD's Ghoul Touch, case 36)
       // is lost, but says nothing of whether Flight is offered; one he acted in does.

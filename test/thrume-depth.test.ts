@@ -34,11 +34,9 @@ class T {
     return s.campaign.readout.creatures.filter(c => s.campaign.readout.partyIds.includes(c.id) && !c.state.hp).length;
   }
   static labels(j: Journey) { return j.choices().map(c => c.label); }
-  // The company fights as a company fights: it strikes if it can, and does nothing cleverer.
-  static fighter(this: void, battle: Battle): Promise<Command> {
-    const legal = battle.legalCommands();
-    return Promise.resolve(legal.find(c => c.ability === 'melee') ?? legal.find(c => c.ability !== 'flee') ?? legal[0]!);
-  }
+  // The company fights as the game's tactics would have it: it guards where the Paid raise both arms over one of it, a
+  // blow that has ended a company that only strikes (28 December, OR-3304).
+  static fighter(this: void, battle: Battle): Promise<Command> { return Promise.resolve(battle.chosen()); }
 }
 const toWages = ['?a torch: Light', '^To the cold forge', '^To the Paymasters'];
 

@@ -26,8 +26,8 @@ export interface Banded {
 }
 // Which bands, and fought by whom: the one who plays alone, or hired, with the first town's hire (the default); the
 // bands under and about a town as well (towns: NoviceCountry.read); those within reach minutes (the first hour's);
-// fought by the game's tactics to the end (stand, the default), or carefully, running when it goes badly
-// (NoviceFights' careful).
+// fought by the game's tactics to the end (stand, the default), by plain blows, or carefully, running when it goes
+// badly (NoviceFights' policies).
 export interface Reckoned { who?: 'alone' | 'hired'; towns?: boolean; reach?: number; policy?: Policy }
 export class FirstHourBands {
   // The first hour's reach: the bands within this many minutes of where a new life begins (the big ruin's barrow, the
@@ -98,7 +98,8 @@ export class FirstHourBands {
     const battle = NoviceFights.battle(setup, run.seed), told: CombatEvent[] = [];
     const ours = new Set(setup.company.map(c => c.id));
     while (!battle.state.outcome) { told.push(...battle.step(NoviceFights.next(battle, setup, run.policy))); }
-    let r = 0, died = 0, lost = 0;
+    // (The first round's order is rolled as the fight is set up, before a step is told.)
+    let r = 1, died = 0, lost = 0;
     for (const x of told) {
       if (x.type === 'initiative') { r++; }
       if (x.type === 'death' && x.actor === leader && !died) { died = r; }

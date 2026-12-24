@@ -1930,7 +1930,7 @@
       "description": "Close wide jaws on one enemy with the whole body behind them.",
       "effects": [
         { "kind": "attack", "target": "enemy", "toHit": 4 },
-        { "kind": "damage", "amount": { "kind": "deem", "expression": "1d6 + 2" }, "damageType": "piercing", "triggers": false, "target": "enemy" }
+        { "kind": "damage", "amount": { "kind": "deem", "expression": "1d6 + 2" }, "damageType": "physical", "triggers": false, "target": "enemy" }
       ],
       "windup": "opens its jaws to their widest",
       "recharge": 1,
@@ -1942,7 +1942,7 @@
       "description": "Leap at one enemy's throat and bear them down.",
       "effects": [
         { "kind": "attack", "target": "enemy", "toHit": 4 },
-        { "kind": "damage", "amount": { "kind": "deem", "expression": "1d6 + 2" }, "damageType": "piercing", "triggers": false, "target": "enemy" }
+        { "kind": "damage", "amount": { "kind": "deem", "expression": "1d6 + 2" }, "damageType": "physical", "triggers": false, "target": "enemy" }
       ],
       "windup": "sinks low, its haunches bunched under it",
       "recharge": 1,
@@ -1954,7 +1954,7 @@
       "description": "Bring both arms down on one enemy.",
       "effects": [
         { "kind": "attack", "target": "enemy", "toHit": 4 },
-        { "kind": "damage", "amount": { "kind": "deem", "expression": "1d8 + 2" }, "damageType": "bludgeoning", "triggers": false, "target": "enemy" }
+        { "kind": "damage", "amount": { "kind": "deem", "expression": "1d8 + 2" }, "damageType": "physical", "triggers": false, "target": "enemy" }
       ],
       "windup": "raises both arms over its head",
       "recharge": 1,
@@ -1966,7 +1966,7 @@
       "description": "Swing at one enemy from the shoulder, with everything behind it.",
       "effects": [
         { "kind": "attack", "target": "enemy", "toHit": 4 },
-        { "kind": "damage", "amount": { "kind": "deem", "expression": "1d8 + #level" }, "damageType": "slashing", "triggers": false, "target": "enemy" }
+        { "kind": "damage", "amount": { "kind": "deem", "expression": "1d8 + #level" }, "damageType": "physical", "triggers": false, "target": "enemy" }
       ],
       "windup": "draws back for a swing from the shoulder",
       "recharge": 1,
@@ -1978,7 +1978,7 @@
       "description": "Spring in under one enemy's guard.",
       "effects": [
         { "kind": "attack", "target": "enemy", "toHit": 4 },
-        { "kind": "damage", "amount": { "kind": "deem", "expression": "1d6 + #level" }, "damageType": "piercing", "triggers": false, "target": "enemy" }
+        { "kind": "damage", "amount": { "kind": "deem", "expression": "1d4 + #level" }, "damageType": "physical", "triggers": false, "target": "enemy" }
       ],
       "windup": "crouches to spring",
       "recharge": 1,
@@ -2002,7 +2002,7 @@
       "description": "Wrap one enemy round and bear down.",
       "effects": [
         { "kind": "attack", "target": "enemy", "toHit": 4 },
-        { "kind": "damage", "amount": { "kind": "deem", "expression": "1d6 + #level" }, "damageType": "bludgeoning", "triggers": false, "target": "enemy" }
+        { "kind": "damage", "amount": { "kind": "deem", "expression": "1d6 + #level" }, "damageType": "physical", "triggers": false, "target": "enemy" }
       ],
       "windup": "uncoils to its whole length",
       "recharge": 1,
