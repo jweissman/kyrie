@@ -415,7 +415,7 @@ export class MechanicsText {
         if (e.operator === '+') {
           // The dice first, the figures added up (a monk's kick had read "1d4 + 1 + 1").
           const terms = this.terms(e), sum = terms.reduce((n, t) => t.kind === 'value' ? n + Number(t.value) : n, 0);
-          const said = [...terms.filter(t => t.kind === 'dice'), ...terms.filter(t => !/^(dice|value)$/.test(t.kind))];
+          const said = [...terms.filter(t => t.kind === 'dice'), ...terms.filter(t => t.kind !== 'dice' && t.kind !== 'value')];
           return [...said.map(t => this.format(t)), ...sum || !said.length ? [String(sum)] : []].join(' + ').replace(/\+ -/g, '− ');
         }
         if (['-', '*', '/'].includes(e.operator)) { return args.join(` ${e.operator === '*' ? '×' : e.operator} `); }
