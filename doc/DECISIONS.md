@@ -1914,6 +1914,18 @@ Source: asks/2026-12-28-hero-page.md. Capability: IV-experience/creation.feature
 
 Source: asks/2026-12-28-fight-threshold-active-time.md. Capability: I-play/fights.feature, III-simulation/party-tactics.feature. Rows: OR-10899, OR-10930, OR-8489, OR-8025, OR-7954, OR-7955.
 
+### DR-380 · The middle map and the shapes it draws are one long branch · 2026-12-28 · active
+
+"maybe we should have a subagent on long-horizon tasks like building out the middle/meso hex map and topological generation since they sort of have to land together and will change lots of things". The lead's calls, each of which can be taken back: one builder keeps one branch until it is whole, brought level with main every day; what changes nothing a player sees (the graph read from today's places, and checked against them) lands early and alone; the shape is drawn by Deem and only then given positions, so that no author and no table writes a coordinate (DR-315); the hex is the world map zoomed in and no second map (DR-313). The trade: a long branch meets more conflicts, and until it lands the first hex keeps the shape it has.
+
+Source: asks/2026-12-28-long-horizon.md. Capability: II-world/country.feature, II-world/dungeons.feature, I-play/wayfinding.feature. Rows: OR-10896, OR-7960, OR-7961, OR-8128, OR-4012.
+
+### DR-381 · The five colours' loops are tried headless, Explore first · 2026-12-28 · active
+
+"Maybe the five-resource economy loops are another one to try." The lead's calls, each of which can be taken back: a loop is a thing gone out for, spent on something wanted, and gone out for again, and it is read over a week of lives nobody plays before a page shows a new number; Explore as a lottery (DR-167) is the first loop, since beta wants it for itself; no sixth resource, and none of the five made a second coin. The trade: the economy may be read and not adopted. It takes DR-084 from held to tried, within DR-265's reduction.
+
+Source: asks/2026-12-28-long-horizon.md. Capability: II-world/expedition-economy.feature. Rows: OR-8560, OR-8126, OR-1200, OR-7715, OR-8737.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
