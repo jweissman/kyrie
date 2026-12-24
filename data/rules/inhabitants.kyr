@@ -357,7 +357,7 @@ Module inhabitants "How creatures that live somewhere answer those who come into
     Description "Ten coin for each of them, and they let you be.".
     Requires able(hearers) and talks(hearers)
       and temperament(hearers, ?t) and hears(?t) and not tolerates(hearers, actor) and not assails(hearers, actor)
-      and not routed(hearers) and paysFirst(actor, hearers).
+      and not routed(hearers) and companyHolds(actor, purse_first) and paysFirst(actor, hearers).
     On success { Decrease quantity(actor, gold) by count(memberOf(?m, hearers)) * 10.
       Increase quantity(hearers, gold) by count(memberOf(?m, hearers)) * 10.
       Assert spokenTo(hearers, actor). Assert tolerates(hearers, actor). Retract warned(hearers, actor).
