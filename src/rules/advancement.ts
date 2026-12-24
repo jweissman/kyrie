@@ -116,7 +116,7 @@ export class Advancement {
     const learned = due.abilities.filter(a => Creation.executable(a) && !creature.base.abilities.includes(a));
     creature.base.abilities = [...creature.base.abilities, ...learned];
     const taken = due.traits.filter(t => !(creature.traits ?? []).includes(t));
-    creature.traits = [...creature.traits ?? [], ...taken];
+    this.takes(creature, taken);
     // A technique by its id, as every lesson's event names what it taught: by its name, the act's telling had not known
     // it told, and said it twice ("Edric learns Backstab. … You learn Backstab.").
     return [...learned, ...taken.map(t => Traits.of(t)!.name)].map(detail =>
@@ -212,9 +212,15 @@ export class Advancement {
   }
   // Holds a trait from now on, and the abilities it grants (a feat's, a perk's).
   private static held(creature: Creature, id: string) {
-    creature.traits = [...creature.traits ?? [], id];
+    this.takes(creature, [id]);
     creature.base.abilities = [...new Set([...creature.base.abilities, ...(Traits.of(id)!.grants?.abilities ?? [])
       .filter(a => Creation.executable(a))])];
+  }
+  // Traits taken up by one already made, with the hit points any gives once (Toughness's).
+  private static takes(creature: Creature, ids: string[]) {
+    creature.traits = [...creature.traits ?? [], ...ids];
+    const more = Perks.bonus(ids, 'hitPoints');
+    creature.base.maxHp += more; creature.state.hp += more;
   }
   // Given a perk for a deed (Resolve bestow: a companion's paragon quest done, OR-7452), no level's choice spent; one
   // already held, or a member senseless, is given nothing. The perk is named as the module that gives it names it,
