@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
 import type { Choice } from '../../src/presentation/choice-list';
 import type { SheetPage } from '../../src/frame/sheet-menu';
 import type { ItemRow } from '../../src/presentation/screen-types';
@@ -11,6 +11,7 @@ import { CardFace } from './card-face';
 import { CardWhole } from './card-whole';
 import { CharacterPage } from './character-page';
 import { PageFrame } from './page-frame';
+import { Scrolled } from './stage/scrolled';
 
 // A sheet's own rows, drawn by the frame beside what is read (OR-8545; the owner, 13 December: "Menu rows are the
 // frame's alone"): the engine's page of them (SheetMenu, Menu.page), its heading and what it says over its rows, a
@@ -19,13 +20,15 @@ import { PageFrame } from './page-frame';
 export class SheetRows {
   // over: the page's list held up as something else than rows (the notes' cards).
   static View({ app, over }: { app: ReaderApp; over?: ReactNode }) {
-    const page = app.menu.page;
+    const page = app.menu.page, list = useRef<HTMLOListElement>(null);
+    // A list longer than its room says so at its foot, as what is read does (OR-9801).
+    Scrolled.useCue(list, `${app.state.member}:${page?.id}`);
     if (!page) { return null; }
     const at = page.list ?? 0;
     return <div className="sheet-menu" {...PageFrame.slot('menu')} data-sheet-page={page.id}>
       {over}
       {page.id !== '' && app.state.view === 'company' && <SheetRows.Asked app={app} page={page} />}
-      {!over && at > 0 && <ol className="led sheet-list" data-list aria-label={page.ask}>{page.rows.slice(0, at).map(c =>
+      {!over && at > 0 && <ol ref={list} className="led sheet-list" data-list aria-label={page.ask}>{page.rows.slice(0, at).map(c =>
         <SheetRows.Row key={c.id} app={app} choice={c} />)}</ol>}
       <ol className="led" aria-label="What can be done">{page.rows.slice(at).map(c =>
         <SheetRows.Row key={c.id} app={app} choice={c} />)}</ol>

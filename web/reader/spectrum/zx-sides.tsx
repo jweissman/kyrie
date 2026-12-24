@@ -92,16 +92,18 @@ export class ZxSides {
       ...m?.portrait ? { picture: ZxPainting.sitter(m.portrait.large, m.portrait) }
         : m?.face ? { picture: ZxPainting.faced(m.face) } : ZxPlay.picture(frame),
       diamond: ZxPlay.head(app, frame).diamond, title: ZxPages.plain(page?.ask ?? m?.name ?? ''),
-      lines: first && m ? [...ZxSides.who(m), ...ZxSides.bonds(frame.screen)] : ZxSides.read(app),
+      lines: first && m ? [...ZxSides.who(m), ...ZxSides.bonds(frame.screen)] : ZxSides.read(app, s.view === 'company' ? m : undefined),
       gauges: first && m ? ZxSides.stats(m) : [], rows, ...fixed ? { fixed } : {}, lit: 0, ...rail.length ? { rail } : {},
       back: app.back, ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} }} />;
   }
   private static readonly named: Record<string, string> = { journal: 'YOUR NOTES', story: 'THE LOG' };
   // What a page of a sheet says: the engine's words of it; the log's, the last of what was told.
-  private static read(app: ReaderApp): ZxLine[] {
+  private static read(app: ReaderApp, m: MemberRow | undefined): ZxLine[] {
+    const page = app.menu.page?.id ?? '';
     const says = app.state.view === 'story' ? app.state.frame!.entries.flatMap(e => e.lines).slice(-ZxSides.last)
       : app.menu.page?.says ?? [];
-    return says.map(text => ({ text: ZxPages.plain(text), kind: 'line' }));
+    return [...says.map(text => ({ text: ZxPages.plain(text), kind: 'line' as const })),
+      ...m && page === 'carries' ? ZxSides.load(m) : [], ...m && page === 'read' ? ZxSides.known(m) : []];
   }
   static readonly last = 6;
   // A row of a sheet's menu as the machine draws it: its words, what is said of it in the line under the rows.
@@ -110,20 +112,24 @@ export class ZxSides {
     return { id: c.id, label: ZxPages.plain(c.label), go: () => app.choose(c), ...asks ? { say: ZxPages.plain(asks) } : {},
       ...c.disabled ? { shut: ZxPages.plain(c.disabled) } : {} };
   }
-  // Who they are, in the statbox's words: what they are, their level and how far to the next, how they are; the skills
-  // each with its check and the difficulty their spells are resisted at, as the sheet says them (OR-6304, slice 2); what
-  // they carry against what they can (slice 4).
+  // Who they are, in the statbox's words: what they are and how they are, and how far to the next level. Their first
+  // page holds this, whom they are bound to and every quality, whole at a desk (OR-9801: at 1280 by 800 a fifth line
+  // here had pushed Wisdom and Charisma under the box's foot); what else the sheet says stands on the page it is of.
   static who(m: MemberRow): ZxLine[] {
-    const sheet = m.sheet;
-    return [{ text: ZxPages.plain(m.line), kind: 'who' },
-      ...m.progress ? [{ text: ZxPages.plain(m.progress), kind: 'line' }] : [],
-      ...m.conditions.length ? [{ text: ZxPages.plain(m.conditions.join(', ')) }] : [],
-      ...sheet?.skills.some(k => !k.means) ? [{ text: ZxPages.plain(`Knows ${sheet.skills.filter(k => !k.means)
-        .map(k => `${k.name.toLowerCase()}${k.check === undefined ? '' : ` ${k.check >= 0 ? '+' : '−'}${Math.abs(k.check)}`}`)
-        .join(', ')}.`), kind: 'line' }] : [],
-      ...sheet?.spellcasting?.dc !== undefined ? [{ text: ZxPages.plain(`Spells resisted at DC ${sheet.spellcasting.dc}.`),
-        kind: 'line' }] : [],
-      ...sheet?.burden ? [{ text: ZxPages.plain(`${sheet.burden.said}.`), kind: 'line' }] : []];
+    return [{ text: ZxPages.plain([m.line, ...m.conditions].join(', ')), kind: 'who' },
+      ...m.progress ? [{ text: ZxPages.plain(m.progress), kind: 'line' as const }] : []];
+  }
+  // The skills, each with its check, and the difficulty their spells are resisted at, as the sheet says them (OR-6304,
+  // slice 2), over the acts and the qualities to be read.
+  static known(m: MemberRow): ZxLine[] {
+    const skills = m.sheet?.skills.filter(k => !k.means) ?? [], dc = m.sheet?.spellcasting?.dc;
+    return [...skills.length ? [{ text: ZxPages.plain(`Knows ${skills.map(k => `${k.name.toLowerCase()}${
+      k.check === undefined ? '' : ` ${k.check >= 0 ? '+' : '−'}${Math.abs(k.check)}`}`).join(', ')}.`), kind: 'line' as const }] : [],
+    ...dc !== undefined ? [{ text: ZxPages.plain(`Spells resisted at DC ${dc}.`), kind: 'line' as const }] : []];
+  }
+  // What they carry against what they can (slice 4), over the things carried.
+  static load(m: MemberRow): ZxLine[] {
+    return m.sheet?.burden ? [{ text: ZxPages.plain(`${m.sheet.burden.said}.`), kind: 'line' }] : [];
   }
   // The book's fifth tier, bonds: one line of whom the company holds a bond with (the engine's rows: BondsShown).
   static bonds(screen: { bonds?: { line: string }[] }): ZxLine[] {
