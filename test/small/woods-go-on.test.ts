@@ -81,6 +81,15 @@ describe('the old woods', () => {
     await t.play('?minor potion of healing: Set down here$');
     expect(aims()).toEqual(['t__n_wood_fetch']);
   });
+  // Promised before the first descent, the herb had been the aim at the foot of the stair, and the gold turned the
+  // company round at the way in (the world gate's indebted lives, 28 December).
+  it('call nobody back from the stair for their herbs', async () => {
+    const t = await Tiny.start(`${woods('rainy')}\nCompany party "You" of 1 at n_ud.
+      Initially Assert n_wood_steeps(party). Initially Assert knows(party, n_wood_wort).\nGoal false.`,
+    { horizon: ['probing', 'inhabitants', 'belongings'] });
+    expect((t.screen.aims ?? []).map(a => a.id)).not.toContain('t__n_wood_fetch');
+    expect(t.world.test(call('t__n_wood_steeps', 'party'))).toBe(true);
+  });
   it('show the boar\'s runs in the rain, and bring an oak down in bad weather once the company has been under them', async () => {
     // A mage, who has no woodcraft to see the runs by in fair weather.
     const t = await Tiny.start(`${woods('rainy')}\nCompany party "You" of 1 at n_ud.
