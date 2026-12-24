@@ -4,16 +4,16 @@ import { Attending } from '../presentation/attending';
 import { ChoiceWords } from '../presentation/choice-words';
 import { SceneModel, type SceneSubject } from '../presentation/scene';
 import type { MenuNode } from './menu-tree';
-import type { Laid } from './onward-rows';
+import { OnwardRows, type Laid } from './onward-rows';
 import { QuestionPages, type Page, type Paged } from './question-pages';
 
 type Lit = Pick<Frame, 'screen' | 'leaf'>;
 // What the page is laid by: its room, the way back, the gold's rows among the four, and the company's own rows.
 interface By { room: number; came: Choice | undefined; golden: readonly Choice[]; mine: readonly Choice[] }
 // The page as it is being filled: its rows, those put off it, what can be done that has no row yet, those given one,
-// and what the page is laid by.
-interface Laying { four: Choice[]; put: Choice[]; on: Choice[]; own: Choice[]; room: number;
-  stays: readonly Choice[]; danger: ReadonlySet<string>; came: Choice | undefined }
+// and what the page is laid by; spare: the row of its room kept for the ways on (OnwardRows), or none.
+interface Laying { four: Choice[]; put: Choice[]; on: Choice[]; own: Choice[]; room: number; spare: number;
+  golden: readonly Choice[]; stays: readonly Choice[]; danger: ReadonlySet<string>; came: Choice | undefined }
 
 // Someone here who means the company harm is met where they stand (Attending.opener): their likeness opens no page and
 // no talk, so everything that can be done about them has its place on the first page or on the page one counted row
@@ -59,11 +59,17 @@ export class DangerRows {
       && !Attending.talking(c) && !Attending.leaving(c)).map(c => ChoiceWords.called(c, c.alone ?? c.label));
     // In the dark the light led with comes before any danger (Promotion.tiers), and gives its place to none of it.
     const light = new Set(frame.leaf.glance?.acts.filter(a => a.why === 'dark').map(a => a.choice));
-    const p: Laying = { four: [...at.four], put: [], own: [], room: by.room, danger, came: by.came,
+    const p: Laying = { four: [...at.four], put: [], own: [], room: by.room, spare: 0, danger, came: by.came,
+      golden: by.golden,
       on: [...acts.filter(this.blow), ...acts.filter(c => !this.blow(c))],
       stays: at.four.filter(c => by.golden.includes(c) || danger.has(c.id) || light.has(c.id)
         || c.command === by.came?.command) };
-    if (!acts.length) { return { ...this.blind(frame, p, at, by.mine), on: [], held: [] }; }
+    // An open way on not yet taken has its row too (OR-10864), so a danger's own rows leave it one.
+    const ways = OnwardRows.missing(frame, menu, [...by.golden, ...by.came ? [by.came] : []]).length > 0;
+    if (!acts.length && !(ways && this.fills(p))) {
+      return { ...this.blind(frame, p, at, by.mine), on: [], held: [] };
+    }
+    p.spare = Number(ways);
     this.filled(p);
     const head = p.four.findLastIndex(c => danger.has(c.id) || light.has(c.id)) + 1;
     const turn = p.on.length ? [this.turn(here)] : [], off = new Set([...acts, ...p.on].map(c => c.id));
@@ -88,7 +94,7 @@ export class DangerRows {
   // Rows give their places until each act has one, or the page turned to has room for the rest. One blow at most among
   // them, two being one intention twice (menu-items.md rule 5).
   private static filled(p: Laying): void {
-    if (!this.seats(p)) { this.gives(p); }
+    while (this.seats(p) < 1 && this.gives(p)) { /* a row put off for each one wanted */ }
     if (p.on.length <= this.seats(p) && [...p.four, ...p.on].filter(this.blow).length < 2) {
       p.own = [...p.own, ...p.on];
       p.on = [];
@@ -99,13 +105,22 @@ export class DangerRows {
       if (at < 0) { break; }
       p.own.push(p.on.splice(at, 1)[0]!);
     }
-    if (this.seats(p)) { return; }
-    // None could: a danger's own act after the first goes with the rest of what can be done about them.
-    const last = p.four.findLastIndex(c => p.danger.has(c.id));
-    if (last >= 0) { p.on.unshift(p.four.splice(last, 1)[0]!); }
+    // None could: a danger's own act goes with the rest of what can be done about them, never the aim's gold for a way.
+    while (this.seats(p) < 1) {
+      const last = p.four.findLastIndex(c => p.danger.has(c.id)
+        && (!p.golden.includes(c) || this.seats(p) + p.spare < 1));
+      if (last < 0) { break; }
+      p.on.unshift(p.four.splice(last, 1)[0]!);
+    }
+    p.on = [...p.on.filter(this.blow), ...p.on.filter(c => !this.blow(c))];
+  }
+  // Whether a danger's own rows hold the page, none of the rest giving its place, and two of them could be one.
+  private static fills(p: Laying): boolean {
+    return this.seats(p) < 1 && p.four.every(c => p.stays.includes(c))
+      && p.four.filter(c => p.danger.has(c.id) && !p.golden.includes(c)).length > 1;
   }
   private static blow(this: void, c: Choice): boolean { return c.does === 'attack'; }
-  private static seats(p: Laying): number { return p.room - p.four.length - p.own.length; }
+  private static seats(p: Laying): number { return p.room - p.spare - p.four.length - p.own.length; }
   // The last row that may give its place, put off the page.
   private static gives(p: Laying): boolean {
     const i = p.four.findLastIndex(c => !p.stays.includes(c));
