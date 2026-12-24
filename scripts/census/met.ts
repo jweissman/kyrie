@@ -10,10 +10,12 @@ import { HonestPlayer } from '../../test/support/honest-player';
 //   foes      kinds fought;            spells    offered in a fight's hands, offered in a place, and cast in either;
 //   things    carried, or named by an act the page draws; deeds    the kinds of act done;
 //   places    stood in, and the sites of the country they are of; back    moves onto ground already stood on;
+//   stopped   the page led nowhere before the moves were done; fell    the company did;
 //   asked     what an act there asked for that nobody of the company had, and at how many places.
 //   bun scripts/census/met.ts [--moves=120] [--callings=warrior,mage] [s0 s1 s4 …]   (a life to a line, as JSON)
 export interface Life {
-  life: string; moves: number; stopped?: string; foes: string[]; things: string[]; places: number; back: number;
+  life: string; moves: number; stopped?: string; fell?: true;
+  foes: string[]; things: string[]; places: number; back: number;
   sites: string[]; deeds: Record<string, number>; known: string[]; field: string[]; cast: string[]; fieldCast: string[];
   asked: Record<string, number>;
 }
@@ -49,7 +51,8 @@ export class Met {
       const x = c.readout.creatures.find(k => k.id === id);
       return [...x?.base.abilities ?? [], ...x?.state.learnedAbilities ?? []];
     }).filter(a => Canon.abilities[a]?.spell);
-    return { life: `${seed} ${calling}`, moves: n, ...stopped ? { stopped } : {}, foes: [...foes], things: [...things],
+    return { life: `${seed} ${calling}`, moves: n, ...stopped ? { stopped } : {}, ...c.running ? {} : { fell: true as const },
+      foes: [...foes], things: [...things],
       places: places.size, back, sites: [...new Set([...places].map(p => /^region__s\d+/.exec(p)?.[0] ?? p))], deeds,
       known: [...new Set(known)], field: [...field], cast: [...cast], fieldCast: [...fieldCast],
       asked: Object.fromEntries([...asked].map(([k, at]) => [k, at.size])) };

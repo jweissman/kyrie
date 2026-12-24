@@ -10,7 +10,7 @@ import { Played } from './support/played';
 // the undercroft and go on down through the vault into a deep site of several levels; each step is said as an aim,
 // so a company that has finished a job is led on, not left at the end of it.
 describe('the old ways under a town', () => {
-  it('lead on from a job done to the undercroft, its floor, and the stair below the vault', async () => {
+  it('lead on from a job done to the undercroft, its floor, the stair below the vault, and the bottom under it', async () => {
     const w = await WorldAssembler.assemble('kahitude', NodeBundleSource.shared, { origin: 'debt',
       party: [{ name: 'W', raceId: 'human', classId: 'warrior' }] });
     const s = await PlaySession.start(w.path, 'kahitude', w.source), c = s.campaign;
@@ -36,5 +36,13 @@ describe('the old ways under a town', () => {
     finally { lease.release(); }
     put('region__s1_u_vault');
     expect(await aims()).toContain('region__s1_ud_below');
+    // On the stair, by whatever road, the way through the first level is after; then the bottom (OR-11099: the aim to
+    // go to the stones ended at the stair, and the reference country's life that came for work went down with none).
+    const far = String(c.module.objectives!.find(o => o.id === 'region__s1_ud_down')!.toward);
+    put('region__s1_ud');
+    expect(await aims()).toContain('region__s1_ud_down');
+    put(far);
+    expect(await aims()).toContain('region__s1_ud_bottom');
+    expect(await aims()).not.toContain('region__s1_ud_down');
   }, 120000);
 });

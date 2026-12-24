@@ -26,7 +26,7 @@ export class DeepPlacement {
   }
   // Where a misplaced band may go: a branch end for an elite, any branch room for what lies in wait; and whatever
   // stands there now must be at home where the band was.
-  private static fits(layout: DeepLayout, c: DeepContent, t: DeepContent): boolean {
+  static fits(layout: DeepLayout, c: DeepContent, t: DeepContent): boolean {
     const room = c.dwellers!.elite ? this.end(layout, t.room) : t.room.y !== 1;
     return t !== c && room && !this.misplaced(layout, t.dwellers, c.room) && !t.dwellers?.elite;
   }
