@@ -64,10 +64,17 @@ export class AimActing {
       // A way by where it goes; an act at a way (a look at the door on it) by what it is done to.
       const id = c.command ?? c.choice, way = c.exit && c.kind === 'way' ? ways.get(c.exit) : undefined;
       const far = c.choice.startsWith('travel:') ? c.choice.slice('travel:'.length) : undefined;
-      return (search && c.kind === 'search') || (!way && !far && (bound.get(id) ?? []).some(x => step.has(x)))
+      return (search && c.kind === 'search')
+        || (!way && !far && (bound.get(id) ?? []).some(x => step.has(x) && !(x === here && this.rests(campaign, id))))
         || (!!way && (step.has(way) || way === first)) || (dawn && c.does === 'wait_for_light')
         || (!!far && [...step].some(x => Itineraries.within(byId, x, far)));
     });
+  }
+  // A night's rest, which is had in a place and does nothing to it: never the step of an aim for the place it is had
+  // in. In a room of the company's own its bed was gold, the room bound as the one kept and the aim read as here, and
+  // a life that followed the gold slept there eleven nights running (OR-10848).
+  private static rests(campaign: CampaignView, id: string): boolean {
+    return PlayerFrame.of(campaign).row(id)?.action.resolve?.name === 'recover';
   }
   // An act done again and again for an aim that counts (OR-8094; the owner, 9 December: gold paths "in circles"): the
   // commoner's living holds while wages(party) < 20, and a day's hire adds three; done once, the hire had counted as
