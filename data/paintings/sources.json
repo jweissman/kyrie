@@ -2401,9 +2401,17 @@
    "path": "assets/sittings/artist.png",
    "sha1": "e7f2a08bf52a6cfce3a43c9ddcd1ce4984eef3bb"
   },
+  "sitting-contemplative": {
+   "path": "assets/sittings/contemplative.png",
+   "sha1": "d92b568c9bfbe77bb31226dedb1dccf587d07b25"
+  },
   "sitting-drover": {
    "path": "assets/sittings/drover.png",
    "sha1": "df234b5de162b00c3de23a65f650efa8413e7381"
+  },
+  "sitting-earl": {
+   "path": "assets/sittings/earl.png",
+   "sha1": "dacc1a893e830717913ff55b8f3c22daede76515"
   },
   "sitting-elder": {
    "path": "assets/sittings/elder.png",
@@ -2425,6 +2433,10 @@
    "path": "assets/sittings/girl.png",
    "sha1": "d7f31c44bd2698183ff5066beed795e0c108ea1e"
   },
+  "sitting-governess": {
+   "path": "assets/sittings/governess.png",
+   "sha1": "beaba6f36e5e69c5787296708ef700915e1f621a"
+  },
   "sitting-healer": {
    "path": "assets/sittings/healer.png",
    "sha1": "15375db38a590cb06b6d8fcc435733cdb3af95bc"
@@ -2436,6 +2448,10 @@
   "sitting-herbwife": {
    "path": "assets/sittings/herbwife.png",
    "sha1": "11c0bfb3e434bc1fbe2d6e789e10eeefcf67a276"
+  },
+  "sitting-homilist": {
+   "path": "assets/sittings/homilist.png",
+   "sha1": "3ff23a37b554d3ec67c7af1e5892de0b01b6bd4c"
   },
   "sitting-lady": {
    "path": "assets/sittings/lady.png",
@@ -2469,9 +2485,21 @@
    "path": "assets/sittings/physician.png",
    "sha1": "03d68affb70c9dd25f87d591a4b6925639a707e8"
   },
+  "sitting-plaintiff": {
+   "path": "assets/sittings/plaintiff.png",
+   "sha1": "fbb0ef028c2b5d49f20daede7f05d377bae3303e"
+  },
   "sitting-professor": {
    "path": "assets/sittings/professor.png",
    "sha1": "a3823ea6cc0c7783ae0e8ad56e33a3b244867890"
+  },
+  "sitting-reader": {
+   "path": "assets/sittings/reader.png",
+   "sha1": "e0cd2e59203c267bf4f2ea547b58264c93007538"
+  },
+  "sitting-rhetorician": {
+   "path": "assets/sittings/rhetorician.png",
+   "sha1": "b5d81533346f529682425b0c14225bc4f735c271"
   },
   "sitting-rogue": {
    "path": "assets/sittings/rogue.png",
@@ -2504,6 +2532,10 @@
   "sitting-thinker": {
    "path": "assets/sittings/thinker.png",
    "sha1": "b945f7b80a955dc95ac4a5f2752604c39ca2f5a8"
+  },
+  "sitting-tinker": {
+   "path": "assets/sittings/tinker.png",
+   "sha1": "f570e26987dec6eb27add621e68eaa41309f3cfa"
   },
   "sitting-trader": {
    "path": "assets/sittings/trader.png",
