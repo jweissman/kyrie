@@ -38,6 +38,15 @@ describe('an aim whose room in no site a keeper met bars', () => {
     expect(t.glance.acts.map(a => a.command)).not.toContain('go(t__rungs,t__well)');
     expect(t.glance.continuance?.kind).toBe('frontier');
   });
+  // Paid off, or won over: the Tallymen, their six coin had, stood aside, and going home past them was said to be
+  // beyond a commoner all the same (OR-11102, s7).
+  it('is not set aside for a keeper that lets the company be', async () => {
+    const t = await Tiny.start(gate('conger', 'well').replace('Initially Assert been(party, well).',
+      'Initially Assert been(party, well). Initially Assert tolerates(conger, party).'),
+    { horizon: ['inhabitants'], party });
+    t.follow('pawl');
+    expect(t.gold.map(a => a.label)).toEqual(['To the gatehouse']);
+  });
   it('is not set aside for a keeper it is itself about', async () => {
     const t = await Tiny.start(gate('conger', 'conger'), { horizon: ['inhabitants'], party });
     t.follow('pawl');

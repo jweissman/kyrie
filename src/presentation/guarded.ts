@@ -26,7 +26,11 @@ export class Guarded {
     if (!party || !w.test(ModuleWriter.call('been', party, place))) { return undefined; }
     // Only where nothing but a fight answers it: one the author gave another answer (the man with the black candle,
     // talked round or his candle put out by the rite) is still the aim's way in, to be answered there (OR-163).
-    return Keepers.at(campaign, place).find(g => !Keepers.answered(campaign, g) && DangerSense.beyond(campaign, g))
+    // And never one that lets the company be (as hostile): the Tallymen, paid their six coin and stood aside, had been
+    // said to hold the drift against a commoner going home, and the page led round behind them for twenty moves
+    // (OR-11102, s7).
+    return Keepers.at(campaign, place).find(g => !Keepers.answered(campaign, g) && !Knowing.tolerates(campaign, g)
+      && DangerSense.beyond(campaign, g))
       ?? Guarded.felling(campaign, place);
   }
   // By its name alone ("the keeper of the vault"), not the role said after it.
@@ -37,7 +41,8 @@ export class Guarded {
   // into none, and the aim's way back in to it had been led again at once, the weir route's buck rat to and fro.
   // Weighed, never said: read of the forecast alone (there), so that why it changed is kept for the page that says it.
   private static felling(campaign: CampaignView, place: string): string | undefined {
-    return Keepers.bands(campaign, place).find(g => !!DangerSense.there(campaign, g)?.mortal);
+    return Keepers.bands(campaign, place).find(g => !Knowing.tolerates(campaign, g)
+      && !!DangerSense.there(campaign, g)?.mortal);
   }
   // Whether a room holds dwellers the page leads into no fight with, as the company would meet them there
   // (DangerSense.shuns: beyond it, or for someone alone one they could fall in; Marks.dreaded at the door; OR-412,
