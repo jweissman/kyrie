@@ -30,6 +30,19 @@ describe('ability text comes from the typed mechanics', () => {
       expect([a.id, text]).not.toEqual([a.id, expect.stringMatching(/#|statMod\(|bonusSpellDC/)]);
     }
   });
+  // A thief's sheet, open at the first turn of a life, said Backstab's harm as "roll(ceil((level / 2)), 6) piercing"
+  // (the sheets of 28 December, OR-10902), and its entry in the books the same.
+  it('says the dice a roll comes to for whoever does it, and how they grow where no one is named', () => {
+    expect(MechanicsText.full(ability('backstab'), actor)).toContain('2d6 (2–12) piercing damage to it');
+    expect(MechanicsText.full(ability('backstab'), { ...actor, level: 1 })).toContain('1d6 (1–6) piercing damage');
+    expect(MechanicsText.full(ability('backstab'))).toContain('1d6 per 2 levels (one at the first) piercing damage');
+    const caster = { ...actor, castingLevel: 3, castingScore: 15 };
+    for (const a of Content.abilities) {
+      expect([a.id, MechanicsText.full(a, caster)])
+        .not.toEqual([a.id, expect.stringMatching(/\b(roll|ceil|floor|min|max)\(/)]);
+      expect([a.id, MechanicsText.full(a)]).not.toEqual([a.id, expect.stringMatching(/\broll\(/)]);
+    }
+  });
   // Found by an independent review of the deployed game: Prepare Charge said what it gave, and not that the next turn
   // could be nothing but the charge, so the company found itself unable to guard or flee.
   it('says what a condition binds its holder to, as well as what it gives', () => {

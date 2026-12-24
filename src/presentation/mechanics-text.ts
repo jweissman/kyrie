@@ -364,6 +364,8 @@ export class MechanicsText {
     if (/cappedLevel/.test(amount.expression)) {
       return amount.expression.replace(/cappedLevel\((\d+)\)/g, '1 per caster level, to $1');
     }
+    const thrown = this.thrown(amount.expression, actor);
+    if (thrown) { return thrown; }
     // The SRD's difficulty (Cone of Cold's), where no caster is named: "15 + the casting score's modifier + half the
     // caster level + the caster's spell bonus".
     if (actor?.castingScore === undefined && /#casting(Score|Level)/.test(amount.expression)) {
@@ -376,6 +378,17 @@ export class MechanicsText {
     const range = this.interval(expression), text = this.format(expression);
     if (!range) { return text.replaceAll('#', ''); }
     return range.min === range.max ? String(range.min) : `${text} (${range.min}–${range.max})`;
+  }
+  // So many dice, however many the actor's figures come to: "3d6 (3–18)"; with no one named, a die every so many
+  // levels said so. A roll is never worked out ahead (it is drawn), and its count had stood unread within it: a thief's
+  // sheet gave Backstab as "roll(ceil((level / 2)), 6)" (OR-10902).
+  private static thrown(expression: string, actor?: Record<string, number>): string | undefined {
+    const [, count, sides] = /^roll\((.+), (\d+)\)$/.exec(expression) ?? [];
+    if (!count) { return undefined; }
+    const found = this.preview.partialEvaluate(count, actor ?? {}), n = found.status === 'value' ? Number(found.value) : NaN;
+    if (n > 0) { return `${n}d${sides} (${n}–${n * Number(sides)})`; }
+    const step = /^ceil\(#level \/ (\d+)\)$/.exec(count)?.[1];
+    return step ? `1d${sides} per ${step} levels (one at the first)` : undefined;
   }
   // max(0, x) only stops a total going negative; show x.
   private static unclamp(e: Expression): Expression {
