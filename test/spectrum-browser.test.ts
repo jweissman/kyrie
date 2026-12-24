@@ -56,10 +56,13 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Spectrum, played', () => {
     const walk = new ZxWalk(page, false);
     await page.waitForSelector('[data-action="options"]', { timeout: 120000 });
     await page.click('[data-action="options"]');
+    await page.click('[data-action="options:page"]');
     await page.click('[data-action="option"][data-key="render"]');
     // The frame applies the engine's theme to the whole application: Options drawn again in the Spectrum's dress.
     await page.waitForSelector('.zx[data-template="page"] [data-row="option:render:painted"]');
     expect(await page.evaluate(() => document.documentElement.dataset.render)).toBe('spectrum');
+    await page.keyboard.press('Escape');
+    await page.waitForSelector('.zx [data-row="options:page"]');
     await page.keyboard.press('Escape');
     await page.waitForSelector('.zx [data-row="begin"]');
     await walk.take(1);

@@ -63,18 +63,19 @@ export class ZxGrids {
   // The box of words, in one place on every page (the owner, 29 November: "We shouldn't flip between full screen menus
   // and side menus; let's choose one menu style and stick to it"; OR-3053): on a phone the whole width at the foot (the
   // painting above it, at least a third of the page where there is one); on a desk at the right, a cell in from the
-  // edges, its foot on the console's line, whether or not a painting stands beside it (the title, Options and the
-  // making of a life too, which had stood in a box in the middle). The fight's actions stand in the same columns
-  // (ZxGrids.field). Its height is its words', in whole cells (rows), no more than most.
+  // edges, its foot a cell above the console's line (the owner, 13 December, OR-8548: "fixed hard to the bottom"; it
+  // floats a little over it, as the fight's regions do), whether or not a painting stands beside it (the title,
+  // Options and the making of a life too, which had stood in a box in the middle). The fight's actions stand in the
+  // same columns (ZxGrids.field). Its height is its words', in whole cells (rows), no more than most.
   static place(grid: ZxGrid, pictured: boolean, rows: number): ZxPlace {
     const { cols } = grid;
     if (grid.phone) {
-      const most = pictured ? grid.rows - 2 - Math.ceil(grid.rows / 3) : grid.rows - 2, h = Math.min(rows, most);
-      return { left: 0, width: cols, most, top: grid.rows - 1 - h };
+      const most = pictured ? grid.rows - 3 - Math.ceil(grid.rows / 3) : grid.rows - 3, h = Math.min(rows, most);
+      return { left: 0, width: cols, most, top: grid.rows - 2 - h };
     }
     // The status line across the top, the console's line across the foot.
-    const most = grid.rows - 3, h = Math.min(rows, most), width = ZxGrids.column(grid);
-    return { left: cols - width - 1, width, most, top: grid.rows - 1 - h };
+    const most = grid.rows - 4, h = Math.min(rows, most), width = ZxGrids.column(grid);
+    return { left: cols - width - 1, width, most, top: grid.rows - 2 - h };
   }
   // The menu's column at a desk: its width in cells, the same on every page: about nine twentieths of the screen,
   // twenty cells at the least where the screen leaves the fight's foes ten beside it.

@@ -36,7 +36,7 @@ export interface ZxGauge { id: string; name: string; value: string; bar?: number
 export interface ZxPicture { src: string; focus?: number; across?: number; sitter?: boolean }
 // A mark of the page's rail (the title's Options and encyclopedia, OR-4850): the engine's row, drawn in the console
 // line by its emblem as the machine would draw it, one cell of eight by eight (ZxScreen.udg), its words said to a
-// pointer and a reader.
+// pointer and a reader; its words themselves where it has no emblem (the making's Set out now and Back).
 export interface ZxMark { id: string; label: string; said?: string; glyph?: string; go: () => void }
 export interface ZxParts {
   kind: ZxKind;
@@ -48,7 +48,7 @@ export interface ZxParts {
   head?: string[]; emblem?: string; status?: string; diamond?: { tone?: string; words: string[] };
   title?: string; lines: ZxLine[]; rows: ZxRow[];
   // What the last act came to, between the words and the rows: whole, on as many lines as it takes, and no row moved by
-  // it, since the box stands on the screen's foot and grows upward (ZxGrids.place); never scrolled away with the words.
+  // it, since the box stands at the screen's foot and grows upward (ZxGrids.place); never scrolled away with the words.
   toast?: string;
   // What a template lays out under the words (a spread of cards, a table): its own, drawn in the box.
   body?: ReactNode;
@@ -142,7 +142,7 @@ export class ZxScreen {
   // under the hand or the keys; its words said to a pointer and a reader.
   private static Mark({ mark }: { mark: ZxMark }) {
     const cell = mark.glyph ? ZxScreen.udg[mark.glyph] : undefined;
-    return <button type="button" className="zx-mark" data-control="title-mark" data-action={mark.id}
+    return <button type="button" className={`zx-mark${cell ? '' : ' words'}`} data-control="title-mark" data-action={mark.id}
       aria-label={mark.said ?? mark.label} onClick={mark.go}>
       {cell ? <svg viewBox="0 0 8 8" aria-hidden="true" focusable="false" shapeRendering="crispEdges">
         <path d={ZxScreen.cells(cell)} /></svg> : mark.label.toUpperCase()}</button>;
@@ -154,6 +154,8 @@ export class ZxScreen {
     the_book: ['........', '.##..##.', '###..###', '###..###', '###..###', '###..###', '.######.', '........'],
     // The fight's sword (RoundsTold.head's emblem), point up and to the right: blade, guard, grip and pommel.
     fight: ['......##', '.....###', '....###.', '#..###..', '.####...', '..##....', '.#.##...', '#...#...'],
+    // The die a hand of names is dealt again by.
+    die: ['.######.', '#......#', '#.#..#.#', '#......#', '#..##..#', '#.#..#.#', '#......#', '.######.'],
     the_tools: ['........', '#####.#.', '######..', '#####.#.', '..##....', '..##....', '..##....', '..##....'] };
   // A cell's lit pixels as one path of unit squares.
   static cells(rows: readonly string[]): string {
@@ -279,8 +281,8 @@ export class ZxScreen {
       requestAnimationFrame(() => requestAnimationFrame(() => { press(undefined); row.go(); }));
     } };
   }
-  // A long list a page at a time: per rows, then More… where there are more pages (O and P turn them too). The four
-  // and the rest a page on (the owner's ruling: one menu, at most four promoted), never a fifth choice beside them.
+  // A long list a page at a time: per rows, More… among them where there are more pages (O and P turn them too; OR-8548:
+  // four and a More… had been five rows). The four and the rest a page on (the owner's ruling: one menu, at most four promoted), never a fifth choice beside them.
   // fixed: the rows after a list that stand under every page of it, the list's entries alone turned (ZxParts.fixed).
   static paged(rows: ZxRow[], at: { per: number; page: number; fixed?: number }):
     { rows: ZxRow[]; pages: number; page: number } {
@@ -288,7 +290,7 @@ export class ZxScreen {
     if (list.length <= at.per && (fixed || rows.length <= at.per)) { return { rows, pages: 1, page: 0 }; }
     // The list's entries four a page (rule 10: a list more than four, by the engine's hint; the frame's four a page of
     // its entries), the rows beside it under them.
-    const under = rows.slice(rows.length - fixed), each = Math.max(1, at.per);
+    const under = rows.slice(rows.length - fixed), each = Math.max(1, fixed ? at.per : at.per - 1);
     const pages = Math.ceil(list.length / each), page = ((at.page % pages) + pages) % pages;
     const more: ZxRow = { id: 'zx-more', label: `More… (${page + 1} of ${pages})`, go: () => undefined };
     return { rows: [...list.slice(page * each, page * each + each), ...pages > 1 ? [more] : [], ...under], pages, page };

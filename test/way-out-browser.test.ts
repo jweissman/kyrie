@@ -80,7 +80,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the way out of play', () => {
         await page.click('[data-control="game-mark"]');
         await page.waitForSelector(WayOut.gamePage);
         await page.locator('[data-action="options"], .zx [data-row="options"]').first().click();
+        await page.locator('[data-action="options:page"], .zx [data-row="options:page"]').first().click();
         await page.locator('[data-key="size"][data-id="larger"], .zx [data-row="option:size:larger"]').first().click();
+        await page.keyboard.press('Escape');
+        await page.waitForSelector('[data-action="options:page"], .zx [data-row="options:page"]');
         await page.keyboard.press('Escape');
         await page.waitForSelector(WayOut.gamePage);
         await page.keyboard.press('Escape');

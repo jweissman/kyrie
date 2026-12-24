@@ -27,10 +27,9 @@ const app = (phase: string, frame?: object) => ({ state: { phase, frame, options
 describe('Interface › The way out of play', () => {
   it('is the engine\'s page: Continue, Options, A new life held over a life in play, Save and quit', () => {
     const alive = OpeningPages.game(true), ended = OpeningPages.game(false);
-    // The crystal ball among them since 30 November (OR-1151, the owner: "enable a crystal ball on every platform").
-    expect(alive.rows.map(r => r.label)).toEqual(['Continue', 'Options', 'A new life', 'The crystal ball',
-      'Save and quit']);
-    expect(alive.rows.map(r => r.act.kind)).toEqual(['play', 'options', 'new', 'ball', 'quit']);
+    // Four, and no more (DR-267): the crystal ball, a fifth since 30 November (OR-1151), is Options' (OR-8546).
+    expect(alive.rows.map(r => r.label)).toEqual(['Continue', 'Options', 'A new life', 'Save and quit']);
+    expect(alive.rows.map(r => r.act.kind)).toEqual(['play', 'options', 'new', 'quit']);
     expect(alive.chosen).toBe('play');
     // A life in play is let go only by a hold; a life ended loses nothing, and is begun again at a press.
     const anew = (page: typeof alive) => page.rows.find(r => r.id === 'anew')!;

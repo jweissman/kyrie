@@ -1,5 +1,5 @@
 import { writeFileSync } from 'node:fs';
-import { OpeningPages, type EnginePage, type PageRow } from '../creation/opening-pages';
+import { OpeningPages, type BallFrom, type EnginePage, type OptionsAt, type PageRow } from '../creation/opening-pages';
 import { Oracle, type OracleAct } from '../presentation/oracle';
 import { BuildStamp } from '../session/build-stamp';
 import { ScreenModel } from '../ui/screen-model';
@@ -8,9 +8,10 @@ import type { Asking } from './terminal-input';
 import { TerminalSlots } from './terminal-slots';
 
 // The terminal's way out of play (OpeningPages.game, OR-4480) and its crystal ball (OR-1151, OpeningPages.ball): the
-// engine's own pages, as numbered lines, typed `game` (or `ball`, the ball at once). Options are the page's in a
-// browser, said and listed so (the letters, the dice, the client); the crystal ball prints the oracle's report and
-// saves the game's record (the transcript the replay tools read) as a file here. Nothing leaves the machine.
+// engine's own pages, as numbered lines, typed `game` (or `ball`, the ball at once). Options turns to its parts as the
+// page does (OR-8546); its settings are the page's, in a browser, and a press on one says so; the crystal ball, among
+// its saves and reports, prints the oracle's report and saves the game's record (the transcript the replay tools
+// read) as a file here. Nothing leaves the machine.
 export class TerminalGame {
   static readonly words = new Set(['game', 'ball']);
   // The page taken, and what the terminal is to do after: 'q' to quit, else nothing.
@@ -29,8 +30,10 @@ export class TerminalGame {
           input.close();
           return 'q';
         case 'new': console.log('A new life: quit (q), and begin it from the title (bin/kyrie adventure).'); return undefined;
-        case 'options': console.log(this.options()); break;
-        case 'ball': page = this.ball(session, last); break;
+        case 'options': page = this.options(row.act.at); break;
+        case 'set': console.log('That is the page\'s, in a browser; here the terminal reads as it stands.'); break;
+        case 'file': console.log('A save file is opened on the page, in a browser.'); break;
+        case 'ball': page = this.ball(session, last, 'options'); break;
         case 'copy': console.log('The report is above, to copy as it stands.'); break;
         case 'record': console.log(`Saved the game's record: ${this.record(session)}`); break;
         case 'game': page = OpeningPages.game(session.campaign.running); break;
@@ -38,9 +41,9 @@ export class TerminalGame {
       }
     }
   }
-  static ball(session: PlaySession, last?: OracleAct): EnginePage {
+  static ball(session: PlaySession, last?: OracleAct, from: BallFrom = 'game'): EnginePage {
     const report = Oracle.text(Oracle.of(BuildStamp.about, session, ScreenModel.build(session.campaign), last));
-    return OpeningPages.ball(['client terminal', ...report.split('\n')], true);
+    return OpeningPages.ball(['client terminal', ...report.split('\n')], true, undefined, from);
   }
   // The record written beside where the terminal was begun, by its seed and turn.
   static record(session: PlaySession): string {
@@ -48,15 +51,13 @@ export class TerminalGame {
     writeFileSync(path, Oracle.record(session));
     return path;
   }
-  static options(): string {
-    const page = OpeningPages.options({ size: 'usual', rolls: 'shown' }, true);
-    return ['Options (the page\'s, in a browser; here, as the terminal reads):',
-      ...page.rows.filter(r => r.act.kind === 'set').map(r => `  ${r.label}: ${r.aside ?? ''}`)].join('\n');
+  static options(at?: OptionsAt): EnginePage {
+    return OpeningPages.options({ size: 'usual', rolls: 'shown' }, { paused: true, ...at ? { at } : {} });
   }
   private static async row(page: EnginePage, input: Asking): Promise<PageRow | undefined> {
     console.log(`\n${page.ask}`);
     for (const line of page.report ?? []) { console.log(`  ${line}`); }
-    page.rows.forEach((r, i) => { console.log(`${i + 1}. ${r.label}${r.say ? ` · ${r.say}` : ''}`); });
+    page.rows.forEach((r, i) => { console.log(`${i + 1}. ${[r.label, r.aside ?? r.say].filter(Boolean).join(' · ')}`); });
     const answer = await input.ask('> ');
     if (answer === null) { return undefined; }
     return page.rows[Number(answer) - 1]

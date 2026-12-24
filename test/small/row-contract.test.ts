@@ -42,8 +42,9 @@ describe('the one row is made with its indicator and no sign of its own in its w
     expect(plain.map(w => Worded.signed(w))).toEqual(plain.map(() => false));
     expect(Worded.page({ id: 'options', rows: [{ id: 'a', label: '⚙ Options' }, { id: 'b', label: 'Back' }] }))
       .toEqual([{ act: 'a', stage: 'page options', words: '⚙ Options' }]);
-    const options = OpeningPages.options({ size: 'usual', rolls: 'shown' }, true, true, true);
-    for (const page of [OpeningPages.title(), OpeningPages.begin(), options, OpeningPages.game(true),
+    const options = ([undefined, 'page', 'dice', 'saves', 'more'] as const).map(at => OpeningPages.options(
+      { size: 'usual', rolls: 'shown' }, { paused: true, read: true, local: true, ...at ? { at } : {} }));
+    for (const page of [OpeningPages.title(), OpeningPages.begin(), ...options, OpeningPages.game(true),
       OpeningPages.game(false, false), OpeningPages.ball([], true), OpeningPages.closed(true)]) {
       expect(Worded.page(page)).toEqual([]);
     }

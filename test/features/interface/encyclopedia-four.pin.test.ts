@@ -161,8 +161,8 @@ describe('Interface › The encyclopedia, brought back subtly', () => {
   });
   it('changes nothing in play: the encyclopedia stays unearned there until a library is stood in', () => {
     const now = { size: 'usual', rolls: 'shown' } as const;
-    expect(OpeningPages.options(now, true).rows.map(r => r.id)).not.toContain('encyclopedia');
-    expect(OpeningPages.options(now, true, true).rows.map(r => r.id)).toContain('encyclopedia');
-    expect(OpeningPages.options(now, true).rail).toBeUndefined();
+    expect(OpeningPages.options(now, { paused: true, at: 'saves' }).rows.map(r => r.id)).not.toContain('encyclopedia');
+    expect(OpeningPages.options(now, { paused: true, read: true, at: 'saves' }).rows.map(r => r.id)).toContain('encyclopedia');
+    expect(OpeningPages.options(now, { paused: true }).rail).toBeUndefined();
   });
 });

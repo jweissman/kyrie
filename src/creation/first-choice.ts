@@ -38,9 +38,6 @@ export interface TitleStep {
   // A line the title says of the game kept here where it could not be opened: plainly, never a row.
   told?: string;
 }
-// What can be done from the game, paused (the in-game Options): back to it, or to the title, where it stays kept.
-export type Paused = 'back' | 'title';
-export interface PausedStep { id: 'options'; ask: string; chosen: Paused; cards: (CreationCard & { id: Paused })[] }
 export class FirstChoice {
   // New Game's question: how the life begins, in a country never seen; and Back to the title. Where a game is kept
   // here, each act that sets out says in its own words that the saved game is replaced then (OR-1271); with none kept,
@@ -72,11 +69,6 @@ export class FirstChoice {
   static refusal(reason: string): string {
     return `The game kept here cannot be opened by this edition, so it cannot be continued: begin a new game. `
       + `(${reason})`;
-  }
-  // The in-game Options' ways (the owner, 23 November: "an options menu within the game, like a pause menu").
-  static paused(): PausedStep {
-    return { id: 'options', ask: 'Options', chosen: 'back', cards: [
-      { id: 'back', name: 'Back to the game' }, { id: 'title', name: 'Return to title' }] };
   }
   // A seed at random, as the title names one (page and terminal alike); a new life's is drawn by the engine from these
   // (FreshSeeds), never used as it comes.

@@ -68,13 +68,13 @@ describe('Interface › The Spectrum\'s frame', () => {
     expect(Frame.rule('.zx-canvas')).toMatch(/width: calc\(100% \+ 2 \* var\(--zx-cell\)\)/);
     expect(Frame.rule('.zx-box')).toContain('background: var(--zx-paper)');
     // A desk's 1280 by 800: thirty-nine cells by twenty-four (a cell's worth of the console's border about it), the box
-    // beside the painting at the right, a cell in, over the console's line; a phone's 390 by 844 at three device
-    // pixels: seventeen by thirty-eight, the box the whole width at the foot, over the console's line.
+    // beside the painting at the right, a cell in, a cell over the console's line (OR-8548); a phone's 390 by 844 at
+    // three device pixels: seventeen by thirty-eight, the box the whole width at the foot, a cell over it too.
     const desk = ZxGrids.of(1280, 800, 1), phone = ZxGrids.of(390, 844, 3);
     expect([desk.cols, desk.rows, desk.cell]).toEqual([39, 24, 32]);
-    expect(ZxGrids.place(desk, true, 10)).toEqual({ left: 18, width: 20, top: 13, most: 21 });
+    expect(ZxGrids.place(desk, true, 10)).toEqual({ left: 18, width: 20, top: 12, most: 20 });
     expect([phone.cols, phone.rows, phone.phone]).toEqual([17, 38, true]);
-    expect(ZxGrids.place(phone, true, 10)).toEqual({ left: 0, width: 17, top: 27, most: 23 });
+    expect(ZxGrids.place(phone, true, 10)).toEqual({ left: 0, width: 17, top: 26, most: 22 });
   });
   it('stands the menu in one place on every page: the right column at a desk, the foot on a phone', () => {
     // The owner, 29 November: "We shouldn't flip between full screen menus and side menus; let's choose one menu style
@@ -85,8 +85,8 @@ describe('Interface › The Spectrum\'s frame', () => {
         ZxGrids.place(grid, true, 30), ZxGrids.place(grid, false, 30)];
       const columns = new Set(places.map(p => `${p.left}+${p.width}`));
       expect(columns.size).toBe(1);
-      // Its foot on the console's line, whatever its height.
-      expect(places.every(p => p.top + Math.min(p.most, p === places[0] || p === places[1] ? 6 : 30) === grid.rows - 1))
+      // Its foot a cell above the console's line, whatever its height (OR-8548: it had stood hard on it).
+      expect(places.every(p => p.top + Math.min(p.most, p === places[0] || p === places[1] ? 6 : 30) === grid.rows - 2))
         .toBe(true);
       if (!grid.phone) {
         const actions = ZxGrids.field(grid).actions;

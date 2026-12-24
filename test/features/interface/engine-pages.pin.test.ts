@@ -20,7 +20,7 @@ const app = (phase: string, extra: Record<string, unknown> = {}) => ({ state: { 
   rolls: 'shown', render: 'painted' }, ...extra }, props: { query: new URLSearchParams() },
 opening: { way: () => undefined, kept: () => kept, beginAs: () => undefined, where: () => ({ kept: kept.seed }) } }) as
   unknown as ReaderApp;
-const actions = (html: string) => [...html.matchAll(/data-action="([\w-]+)"/g)].map(m => m[1]);
+const actions = (html: string) => [...html.matchAll(/data-action="([\w:-]+)"/g)].map(m => m[1]);
 // The title's rows, its menu (the studio's mark before it has its own Skip, which is the mark's, not the page's).
 const menu = (html: string) => actions(/<nav class="title-menu[\s\S]*?<\/nav>/.exec(html)![0]);
 describe('Interface › Pages the engine draws', () => {
@@ -43,7 +43,7 @@ describe('Interface › Pages the engine draws', () => {
     // No map asked (OR-1271): the acts that set out say the saved game is replaced then.
     expect(OpeningPages.begin({ kept: 'bakelo' }).rows[0]!.say).toMatch(/saved game is replaced as this life sets out/);
     // Options and the Book are the backstage's folio, by the engine's hint, which the frame applies (OR-1073).
-    expect(OpeningPages.options({ size: 'usual', rolls: 'shown', render: 'painted' }, false).hints.theme).toBe('folio');
+    expect(OpeningPages.options({ size: 'usual', rolls: 'shown', render: 'painted' }).hints.theme).toBe('folio');
   });
   it('is drawn by the page as the engine gives it, no row of the page\'s own', () => {
     const title = renderToStaticMarkup(createElement(TitlePage.View, { app: app('title') }));
@@ -54,11 +54,13 @@ describe('Interface › Pages the engine draws', () => {
     const closed = renderToStaticMarkup(createElement(TitlePage.View, { app: app('closed') }));
     expect(menu(closed)).toEqual(OpeningPages.closed(true).rows.map(r => r.id));
     const options = renderToStaticMarkup(createElement(OptionsPage.View, { app: app('options') }));
-    const rows = OpeningPages.options({ size: 'usual', rolls: 'shown', render: 'painted' }, false).rows;
+    const rows = OpeningPages.options({ size: 'usual', rolls: 'shown', render: 'painted' }).rows;
     expect(actions(options)).toEqual(rows.map(r => r.id.startsWith('option:') ? 'option' : r.id));
     expect(options).toContain('data-theme="folio"');
     const paused = renderToStaticMarkup(createElement(OptionsPage.View, { app: app('options', { frame: {} }) }));
-    expect(actions(paused).slice(-2)).toEqual(['back', 'title']);
+    // Its last row goes back to the game; the title is the game's own page's, by Save and quit (OR-8546).
+    expect(actions(paused).slice(-1)).toEqual(['back']);
+    expect(paused).toContain('Back to the game');
   });
   it('is asked in the terminal by the same rows, and the terminal\'s own way out after them', async () => {
     const said: string[] = [], answers = ['2'];

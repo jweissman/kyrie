@@ -21,7 +21,8 @@ Feature: Testing instruments
       changed), a row of the game's own page and of Options (OpeningPages.ball) in the painted page and the Spectrum,
       and the terminal's `game` and `ball`; the engine's report with the last twenty acts, the census (collided,
       pruned, caught, the last error caught) and the start's and decisions' times; Copy the report; Save the game's
-      record, which replays to the same digests. Within two presses of every page (crystal-ball.pin's first case)
+      record, which replays to the same digests. Within two presses of every page then; within three by Options since
+      28 December, when the game's page and Options came down to four rows (OR-8546; crystal-ball.pin's first case)
     When: M22-beta, Instruments
 
   @OR-508 @P1 @requirement

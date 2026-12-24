@@ -5,7 +5,8 @@ import { SheetWalks, type SheetRun } from './contact-sheet-walks';
 import type { SheetCamera } from './contact-sheet-camera';
 
 // Back returns to the page it came from (the owner's play, 5 December, OR-7620): the title, its hammer (Options), the
-// crystal ball, then Back to Options and Back to the title, in both clients; never the game's page, never seen here.
+// crystal ball among its saves and reports, then Back to those, to Options and to the title, in both clients; never
+// the game's page, never seen here.
 //   bun scripts/contact-sheets.ts --walks ballback --sizes 1280x800,390x844
 export class SheetBallBack {
   static async walk(run: SheetRun): Promise<void> {
@@ -28,17 +29,24 @@ export class SheetBallBack {
     await cam.step('options', `${name}: the hammer, Options`, async () => {
       await page.locator(zx ? '.zx [data-mark="options"], .zx button[aria-label^="Options"]'
         : '[data-control="title-mark"][data-action="options"]').first().click();
-      await page.getByText(/crystal ball/i).first().waitFor({ timeout: 20000 }); await page.waitForTimeout(800);
+      await page.getByText(/saves and reports/i).first().waitFor({ timeout: 20000 }); await page.waitForTimeout(800);
     });
+    for (const [at, label] of [['page', /^\W*Page/], ['saves', /^\W*Saves and reports/]] as const) {
+      await cam.step(`options-${at}`, `${name}: Options, ${at}`, async () => {
+        if (at === 'saves') { await page.keyboard.press('Escape'); await page.waitForTimeout(500); }
+        await SheetBallBack.press(page, zx, label); await page.waitForTimeout(800);
+      });
+    }
     await cam.step('ball', `${name}: the crystal ball, from Options`, async () => {
       await SheetBallBack.press(page, zx, /crystal ball/i);
       await page.getByText(/copy the report/i).first().waitFor({ timeout: 20000 }); await page.waitForTimeout(800);
     });
-    await cam.step('back-options', `${name}: Back, to Options`, async () => {
+    await cam.step('back-options', `${name}: Back, to the saves and reports it was opened from`, async () => {
       await SheetBallBack.press(page, zx, /^\W*Back\W*$/);
-      await page.getByText(/letters/i).first().waitFor({ timeout: 20000 }); await page.waitForTimeout(800);
+      await page.getByText(/save file/i).first().waitFor({ timeout: 20000 }); await page.waitForTimeout(800);
     });
-    await cam.step('back-title', `${name}: Back again (Escape), to the title`, async () => {
+    await cam.step('back-title', `${name}: Back again (Escape), to Options, and to the title`, async () => {
+      await page.keyboard.press('Escape'); await page.waitForTimeout(500);
       await page.keyboard.press('Escape'); await page.waitForTimeout(1500);
     });
   }
