@@ -2750,6 +2750,10 @@
     "test/small/perks-read.test.ts": 3400,
     "test/small/perks-in-a-fight.test.ts": 1860,
     "test/small/walker-warned-off.test.ts": 1255,
-    "test/small/aim-besides.test.ts": 900
+    "test/small/aim-besides.test.ts": 900,
+    "test/small/who-comes-asks.test.ts": 4500,
+    "test/small/mill-morrow.test.ts": 8500,
+    "test/small/mill-water.test.ts": 9000,
+    "test/mill-dead-ends.test.ts": 700000
   }
 }
