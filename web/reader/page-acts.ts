@@ -19,7 +19,7 @@ export class PageActs {
       case 'begin': opening.beginAs(act.how); return;
       case 'world': void opening.pick(act.campaign); return;
       case 'again': opening.again(); return;
-      case 'options': app.setState({ phase: 'options' }); return;
+      case 'options': app.setState({ phase: 'options', optionsAt: act.at }); return;
       case 'quit': opening.quit(); return;
       case 'title': opening.title(); return;
       case 'play': app.setState({ phase: 'play' }); return;

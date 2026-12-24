@@ -93,7 +93,7 @@ const rows: Record<string, string[]> = {
   'web/reader/book-page.tsx': ['action'],
   // Options: the engine's page, every row by its own id (OpeningPages.options, OR-382).
   'web/reader/options-page.tsx': ['action'],
-  // Leaving: a save file, and Options (the game paused, Return to title there: OR-300).
+  // Leaving: a save file, and Options (the game paused: OR-300).
   // And a note's page's rows, the engine's (Notebook, OR-5141), each by its act: follow it, its place on the map, back.
   'web/reader/sheet.tsx': ['export', 'options', 'action'],
   'web/reader/stage/at-hand.tsx': ['pick'],

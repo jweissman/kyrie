@@ -64,18 +64,15 @@
   text-transform: none; color: var(--ink); }
 
 /* Options on the folio: its name at the paper's head, and its rows in the frame's one menu column (OR-305: --menu-x,
-   --menu-rows; the sheet's words begin at the safe zone's left, inside its border), quiet, a gap before the ways back,
-   and whose game it is at the foot, the build beside it. On a narrow or upright screen the column is the paper's. */
+   --menu-rows; the sheet's words begin at the safe zone's left, inside its border), quiet, and whose game it is at the foot, the build beside it. On a narrow or upright screen the column is the paper's. */
 [data-theme="folio"].options-page .folio-sheet { display: grid; align-content: start;
   grid-template-columns: max(0px, calc(var(--menu-x) - var(--safe-l) - 1px)) var(--menu-rows); }
 [data-theme="folio"].options-page .folio-sheet h1 { grid-column: 1; grid-row: 1 / span 6; }
-[data-theme="folio"].options-page .folio-sheet :is(.option-set, .rows.back, .colophon) { grid-column: 2; }
+[data-theme="folio"].options-page .folio-sheet :is(.rows, .colophon) { grid-column: 2; }
 @media (max-width: 899px), (orientation: portrait) {
   [data-theme="folio"].options-page .folio-sheet { display: block; }
 }
-[data-theme="folio"].options-page .option-set { margin: 0 0 var(--row-gap); }
 [data-theme="folio"].options-page .rows { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--row-gap); }
-[data-theme="folio"].options-page .rows.back { margin-top: var(--row-gap); }
 [data-theme="folio"].options-page .colophon { margin: var(--s6) 0 0; padding: 0; font: italic 400 var(--fs-caption)/1.4 var(--told);
   color: var(--dim); }
 [data-theme="folio"].options-page .colophon .build { font: 400 var(--fs-caption)/1.4 var(--do); font-style: normal; }

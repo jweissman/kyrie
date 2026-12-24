@@ -26,7 +26,7 @@ describe('the way to the line', () => {
   });
   it('offers Sources in Options only where the author\'s server serves the page', () => {
     const now = { size: 'usual', rolls: 'shown', render: 'painted' } as const;
-    const ids = (local: boolean) => OpeningPages.options(now, false, false, local).rows.map(r => r.id);
+    const ids = (local: boolean) => OpeningPages.options(now, { local, at: 'saves' }).rows.map(r => r.id);
     expect(ids(false).some(id => id.startsWith('option:sources'))).toBe(false);
     expect(ids(true)).toContain('option:sources:shown');
     expect(OpeningPages.set(now, { id: 'option:sources:shown', label: 'Sources',

@@ -129,10 +129,10 @@ Feature: The Spectrum: the player descaled, a rendering option
     In: Interface › The Spectrum's sound
     Test: is a setting of Options in the Spectrum's dress alone, off the first time
 
-  Scenario: draws the sign's twelve three at a time, one More…, and Set out now, at a desk and on a phone
+  Scenario: draws the sign's twelve three at a time, one More…, and no row past the four, at a desk and on a phone
     Spec: test/features/interface/spectrum-making.pin.test.ts
     In: Interface › One More… on a step of the Spectrum's making
-    Test: draws the sign's twelve three at a time, one More…, and Set out now, at a desk and on a phone
+    Test: draws the sign's twelve three at a time, one More…, and no row past the four, at a desk and on a phone
 
   Scenario: keeps one More… where the step deals again too, and none where its cards are four or fewer
     Spec: test/features/interface/spectrum-making.pin.test.ts

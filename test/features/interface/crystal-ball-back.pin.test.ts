@@ -7,35 +7,32 @@ import type { ReaderApp } from '../../../web/reader/reader-app';
 
 // Back returns to the page it came from (the owner's play, 5 December, OR-7620: "I got brought back to a different
 // [page] after clicking hammer → crystal ball (back then brought me to a page I had never seen)"). The title's hammer
-// is Options (OpeningPages.tools); its first row is the crystal ball, whose Back had always opened the game's page.
+// is Options (OpeningPages.tools); among its saves and reports is the crystal ball, whose Back had always opened the
+// game's page.
 // Back is the engine's record of the page the ball was opened from, the same for every client.
 const settings = { size: 'usual', rolls: 'shown' } as const;
 // The engine's pages before play, each reached by an act, the ball's remembering the page it was opened from.
 const open = (act: PageAct, at: EnginePage, playing: boolean): EnginePage => {
   switch (act.kind) {
-    case 'options': return OpeningPages.options(settings, playing);
+    case 'options': return OpeningPages.options(settings, { paused: playing, ...act.at ? { at: act.at } : {} });
     case 'game': return OpeningPages.game(playing, playing);
     case 'title': return OpeningPages.title();
     case 'ball': return OpeningPages.ball([], playing, undefined, at.id as BallFrom);
     default: throw new Error(`no page for ${act.kind}`);
   }
 };
-const row = (p: EnginePage, kind: string) => [...p.rows, ...p.rail ?? []].find(r => r.act.kind === kind)!;
+const row = (p: EnginePage, id: string) => [...p.rows, ...p.rail ?? []].find(r => r.id === id)!;
 const back = (p: EnginePage) => p.rows.find(r => r.id === 'back' || r.id === 'title')!;
 describe('Interface › The crystal ball', () => {
   it('Back returns to the page it came from: walks the hammer, the ball and Back, each Back landing on the page before, never one unseen', () => {
     let at = OpeningPages.title();
-    const seen = [at.id];
-    for (const kind of ['options', 'ball']) { at = open(row(at, kind).act, at, false); seen.push(at.id); }
-    expect(seen).toEqual(['title', 'options', 'ball']);
-    for (const want of ['options', 'title'] as const) {
-      at = open(back(at).act, at, false);
-      expect(at.id).toBe(want);
-      expect(seen).toContain(at.id);
-    }
+    const seen = [at.ask];
+    for (const id of ['options', 'options:saves', 'ball']) { at = open(row(at, id).act, at, false); seen.push(at.ask); }
+    expect(seen.slice(1)).toEqual(['Options', 'Saves and reports', 'The crystal ball']);
+    for (const want of [...seen].reverse().slice(1)) { at = open(back(at).act, at, false); expect(at.ask).toBe(want); }
   });
   it('from the game\'s page, the ball goes back to the game\'s page', () => {
-    const game = OpeningPages.game(true, true), ball = open(row(game, 'ball').act, game, true);
+    const game = OpeningPages.game(false, false), ball = open(row(game, 'ball').act, game, false);
     expect(back(ball).act).toEqual({ kind: 'game' });
   });
   it('in the browser, the ball keeps where it was opened from and its Back goes there', async () => {

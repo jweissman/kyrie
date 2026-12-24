@@ -24,8 +24,8 @@ class Moment {
 }
 describe('Interface › The Spectrum\'s colour from the moment', () => {
   it('is a row of Options in the Spectrum\'s dress alone, its first value the default', () => {
-    const spec = OpeningPages.options({ size: 'usual', rolls: 'shown', render: 'spectrum' }, false);
-    const mono = OpeningPages.options({ size: 'usual', rolls: 'shown', render: 'painted' }, false);
+    const spec = OpeningPages.options({ size: 'usual', rolls: 'shown', render: 'spectrum' }, { at: 'page' });
+    const mono = OpeningPages.options({ size: 'usual', rolls: 'shown', render: 'painted' }, { at: 'page' });
     expect(spec.rows.some(r => r.id.startsWith('option:colour:'))).toBe(true);
     expect(mono.rows.some(r => r.id.startsWith('option:colour:'))).toBe(false);
     const first = OpeningPages.settings.find(s => s.key === 'colour')!.values[0]!.id;

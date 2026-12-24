@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import type { ReaderApp } from '../../web/reader/reader-app';
 import type { Frame } from '../../src/creation/protocol';
-import { OpeningPages, type EnginePage, type PageAct } from '../../src/creation/opening-pages';
+import { OpeningPages, type EnginePage, type OptionsAt, type PageAct } from '../../src/creation/opening-pages';
 import { EndingPage } from '../../src/presentation/ending-page';
 import { PageActs } from '../../web/reader/page-acts';
 import { ZxPages } from '../../web/reader/spectrum/zx-pages';
@@ -17,8 +17,9 @@ const ending = (memorial: boolean) => ({ ending: { title: 'Fallen', lines: [], .
 const pages: [string, EnginePage | { rows: EnginePage['rows'] }][] = [
   ['title', OpeningPages.title()], ['title, kept', OpeningPages.title(kept)], ['begin', OpeningPages.begin()],
   ['begin, kept', OpeningPages.begin({ kept: 's0' })], ['closed', OpeningPages.closed(true)],
-  ['waiting', OpeningPages.waiting()], ['options', OpeningPages.options({ size: 'usual', rolls: 'shown' }, false)],
-  ['options, paused', OpeningPages.options({ size: 'usual', rolls: 'shown' }, true, true)],
+  ['waiting', OpeningPages.waiting()], ['options', OpeningPages.options({ size: 'usual', rolls: 'shown' })],
+  ...(['page', 'dice', 'saves', 'more'] as const).map(at => [`options, paused, ${at}`, OpeningPages.options(
+    { size: 'usual', rolls: 'shown' }, { paused: true, read: true, local: true, at })] as [string, EnginePage]),
   ['ending', EndingPage.of(ending(true))]];
 // A page as each client is handed it, the opening's calls recorded as the acts they do.
 const app = (phase = 'title', frame?: Frame) => {
@@ -40,8 +41,14 @@ describe('a row before play', () => {
       { kind: 'read', href: 'encyclopedia/index.html' }]);
     expect(acts(OpeningPages.begin())).toEqual([{ kind: 'begin', how: 'build' }, { kind: 'begin', how: 'set-out-now' },
       { kind: 'title' }]);
-    expect(acts(OpeningPages.options({ size: 'usual', rolls: 'shown' }, true, true)).map(a => a.kind))
-      .toEqual(['ball', 'set', 'set', 'set', 'set', 'set', 'set', 'file', 'read', 'play', 'title']);
+    // Options' rows turn to its parts, each part's set or open, and Back goes to where it was turned to from (OR-8546).
+    const options = (at?: OptionsAt) => acts(OpeningPages.options({ size: 'usual', rolls: 'shown' },
+      { paused: true, read: true, ...at ? { at } : {} }));
+    expect(options()).toEqual([{ kind: 'options', at: 'page' }, { kind: 'options', at: 'dice' },
+      { kind: 'options', at: 'saves' }, { kind: 'play' }]);
+    expect(options('page').map(a => a.kind)).toEqual(['set', 'set', 'set', 'options']);
+    expect(options('dice').map(a => a.kind)).toEqual(['set', 'set', 'set', 'options']);
+    expect(options('saves').map(a => a.kind)).toEqual(['file', 'ball', 'read', 'options']);
     expect(acts(EndingPage.of(ending(true)))).toEqual([{ kind: 'again' }, { kind: 'title' }]);
   });
   it('sets what its act names, never what its id says', () => {

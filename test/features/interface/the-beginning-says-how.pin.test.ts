@@ -36,7 +36,7 @@ describe('Interface › The beginning says how to go on', () => {
   it('asks every page of the beginning with a row, or says that it waits', () => {
     const pages: EnginePage[] = [OpeningPages.title(), OpeningPages.title(kept), OpeningPages.begin(),
       OpeningPages.begin({ kept: kept.seed }), OpeningPages.closed(true), OpeningPages.closed(false),
-      OpeningPages.options({ size: 'usual', rolls: 'shown' }, false), OpeningPages.options({ size: 'usual', rolls: 'shown' }, true),
+      OpeningPages.options({ size: 'usual', rolls: 'shown' }), OpeningPages.options({ size: 'usual', rolls: 'shown' }, { paused: true }),
       OpeningPages.waiting(), OpeningPages.waiting('Drawing the world')];
     expect(pages.filter(p => !OpeningPages.says(p)).map(p => p.id)).toEqual([]);
     // The wait says it waits, and its way on stands under it.

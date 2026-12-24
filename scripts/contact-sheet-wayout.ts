@@ -60,9 +60,11 @@ export class SheetWayOut {
     });
     await cam.step('options', `${name}: Options, from the game's page, Larger`, async () => {
       await page.click(row('options'));
+      await page.click(row('options:page'));
       await page.click(zx ? '.zx [data-row="option:size:larger"]' : '[data-key="size"][data-id="larger"]');
     });
     await cam.step('place-larger', `${name}: the place at Larger, the game's mark`, async () => {
+      await page.keyboard.press('Escape'); await page.waitForSelector(row('options:page'));
       await page.keyboard.press('Escape'); await page.waitForSelector(row('anew'));
       await page.keyboard.press('Escape'); await page.waitForSelector('[data-control="game-mark"]');
       await page.waitForTimeout(800);

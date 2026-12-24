@@ -43,7 +43,7 @@ export class SheetWalks {
     await page.close();
   }
   // The backstage with a life kept (OR-1073): a life set out on at once in a1, the Book's pages on the folio, the game
-  // paused for its Options there, then Return to title, where Continue now leads, and New Game with its World row.
+  // paused for its Options there, then saved and quit, where Continue now leads, and New Game with its World row.
   static async kept(run: SheetRun): Promise<void> {
     const { page, driver } = await MonoBrowser.page(run.browser, run.size, { site: run.site, query: '?world=a1', reduced: run.reduced });
     page.setDefaultTimeout(30000);
@@ -61,7 +61,8 @@ export class SheetWalks {
       await page.waitForSelector('[data-mode="options"]');
     });
     await cam.step('title-kept', 'The title, a life kept', async () => {
-      await page.click('.options-page [data-action="title"]');
+      await page.click('.options-page [data-action="back"]'); await page.click('[data-control="game-mark"]');
+      await page.click('[data-action="quit"]'); await page.click('[data-action="title"]');
       await page.waitForSelector('[data-action="continue"]');
     });
     await cam.step('new-game-kept', 'New Game, a game kept', async () => {
