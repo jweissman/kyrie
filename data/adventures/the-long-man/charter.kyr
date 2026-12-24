@@ -29,7 +29,7 @@ Module longman "The Long Man" {
   Relation bellSpent().
   // A fair copy of the writ, for a parish that has learnt to want one. Mother Ysolt writes it out in the vestry, in the
   // clerkly hand of her nuns, the Latin above and her own plain English below; it is hers to give or to keep.
-  Place beyond_map "beyond the map" is wilderness within dale at 9, 9.
+  Place beyond_map "beyond the dale" is wilderness within dale at 9, 9.
   Place nowhere "nowhere" is room within beyond_map at 0, 0.
   Item writ_copy "a fair copy of the Prefect's writ" is prefects_writ at nowhere owned by ysolt.
   Relation copied(group).

@@ -5,7 +5,7 @@ Module dorothea "The Dorothea" {
   // her deck and does not leave her; where she is, is a fact of the world, and the clock moves her.
   Place tolleth "Tolleth" is region.
   Place harbour "Tolleth harbour" is settlement within tolleth at 0, 0.
-  Place road_wild "the coast road" is wilderness within tolleth at 0, 1.
+  Place road_wild "the Tolleth road" is wilderness within tolleth at 0, 1.
   Place road_end "the end of the coast road" is room within road_wild at 0, 0.
   Place anchor_inn "the Anchor and Hope" is building within harbour.
   Place chandlery "Garrick's chandlery" is building within harbour.

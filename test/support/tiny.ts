@@ -98,7 +98,10 @@ export class Tiny {
     const oracle = this.oracle;
     if (oracle) {
       return this.within(async () => {
-        for (const step of steps) { await this.journey.play(step); oracle.step(step, this.world, this.came); }
+        for (const step of steps) {
+          oracle.before(this.world);
+          await this.journey.play(step); oracle.step(step, this.world, this.came);
+        }
         return this.look();
       });
     }
@@ -107,6 +110,7 @@ export class Tiny {
   // A command by its id, as the page sends it, told as the page tells it.
   async perform(command: string): Promise<this> {
     const c = this.campaign, before = PlayerView.observe(c);
+    this.oracle?.before(this.world);
     const event = await this.within(() => Played.leg(this.session, command));
     this.oracle?.performed(command, this.world, this.came);
     const moved = before.location?.id !== c.world.one('at', c.playerActor ?? 'party');

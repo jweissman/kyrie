@@ -105,6 +105,9 @@ describe.skipIf(!process.env.KYRIE_LONG)('deep sites played to their hearts', ()
     const r = s.campaign.readout;
     expect(r.partyIds.every(id => (r.creatures.find(c => c.id === id)?.state.hp ?? 0) > 0)).toBe(true);
   }, 900000);
+  // (28 December: with a fight's rounds as they are now told and fled (OR-10870 to OR-10873), Wenna is down from the
+  // chorus's fight, and the unsung stone over the dirge bell ended the two still standing: she is bound up, and the
+  // company goes back to the cantors' rooms to rest before it takes the bell.)
   it('brings the Stone-Singers\' tuning-stone up out of their hall, by a bard who reads the old script', async () => {
     const s = await Descent.play('d4', 'bard');
     expect(s.campaign.world.test(ModuleWriter.call('region__w8_raised'))).toBe(true);

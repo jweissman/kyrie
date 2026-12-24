@@ -7,7 +7,7 @@ Module tallow "Tallow Deep" {
   Place foot "the foot of the Edge" is wilderness within edge at 1, 2.
   Place swallet "Swallet" is settlement within edge at 1, 1.
   Place upland "the Tallow upland" is wilderness within edge at 1, 0.
-  Place westway "the west road" is wilderness within edge at 0, 1.
+  Place westway "the Tallow road" is wilderness within edge at 0, 1.
   Place deep "Tallow Deep" is site within edge at 2, 1.
   Place inn "the Chandler's Arms" is building within swallet.
   Place assay "the assay house" is building within swallet.

@@ -49,6 +49,15 @@ export class ActScan {
         PlayCensus.said(error)}` });
     }
   }
+  // The stories that wait for the company to have been somewhere (AwaitedStagings), due once it has stood everywhere:
+  // brought in by a wait that is kept, as in play, not with each act after it and undone with it (three stories an act,
+  // most of the scan's time).
+  private static async settled(j: Journey, at: string, found: ScanFound[]) {
+    j.put('party', at);
+    try { await Played.perform(j.session, 'wait'); } catch (error) {
+      found.push({ kind: 'thrown', at, act: 'wait', said: `performing: ${PlayCensus.said(error)}` });
+    }
+  }
   static places(j: Journey): string[] {
     return j.campaign.world.module.entities.filter(e => e.type === 'place').map(e => e.id);
   }
@@ -69,6 +78,7 @@ export class ActScan {
           if (!first.has(key) && this.performable(row.choice.id)) { first.set(key, { at, act: row.choice.id }); }
         }
       }
+      if (perform) { await this.settled(j, places[0]!, found); }
       let performed = 0;
       const slowest: Scanned['slowest'] = [];
       for (const { at, act } of perform ? first.values() : []) {

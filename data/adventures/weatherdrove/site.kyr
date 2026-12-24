@@ -2,7 +2,7 @@ Module weatherdrove "The Weather Drove" {
   // Wickering and its three outposts: the drove camp on the common, the Gillyflower House on the ridge, the pans on the flats.
   Place country "the Sere country" is region within imbar.
   Place wickering "Wickering" is settlement within country at 1, 1.
-  Place sere_road "the salt road" is wilderness within country at 1, 0.
+  Place sere_road "the Sere road" is wilderness within country at 1, 0.
   Place common "Wickering common" is wilderness within country at 0, 1.
   Place ridge "the Gillyflower ridge" is site within country at 2, 0.
   Place flats "the Skewes pans" is site within country at 2, 2.
