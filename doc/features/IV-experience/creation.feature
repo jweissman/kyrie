@@ -818,6 +818,26 @@ Feature: Character creation
     Status: open (25 Dec)
     When: M22-beta, Game
 
+  @OR-11090 @P3 @direction
+  Scenario: A commoner begins with ordinary scores, so that a standing means something
+    Wanted: A commoner's and an aristocrat's scores come out at the elite array's total as a hero's do (71 and 69 against
+      71; the SRD's standard array 63): a people's and a past trade's additions lift 3d6 to it. Acceptance: the standard
+      array's total for a life that is not a hero's, its fights and its first hour read for each calling before it is
+      kept | the owner, 28 December: "Maybe starting bonuses shouldn't be so strong? (They all come out looking like
+      elite stats now?)" (asks/2026-12-28-playtest-fights-pages.md)
+    Status: open (28 Dec): after OR-11016 and the first dungeons' foes, which move a warrior more
+    When: M22-beta, Game
+
+  @OR-11091 @P2 @requirement
+  Scenario: The character's pages are parted by what each is for
+    Wanted: "each backstage page one function": the character to be read, gear, growth, and cards (each card in its
+      place, laid there by an act the engine offers, dragging only a second way to it); no page with two of these, and
+      "Your character" and "Yourself" never side by side | the owner, 28 December
+      (asks/2026-12-28-playtest-fights-pages.md; DR-389)
+    Status: open (28 Dec)
+    How: gear apart from the character first; growth and cards after the fights' branch, which draws the same cards
+    When: M22-beta, Game
+
   @OR-10937 @P1 @requirement
   Scenario: A mage sets out with a good set of spells, and choosing them is only for whoever asks to
     Wanted: Creation stops at no page of spells: a set that serves the first day is given and seen on the character's page,
