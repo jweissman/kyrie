@@ -68,3 +68,29 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
     Spec: test/wild-meetings.test.ts
     In: somebody living by a lake
     Test: is come to, asked, and helped: the false tokens
+
+  @OR-11112 @P2 @requirement
+  Scenario: The page leads to a person with a choice in them, never to one of its ways
+    Wanted: Where what may be said to somebody would end a situation in more than one way (the market's man told who
+      casts the tokens, or shown his sister's scarf), the page leads to them and marks none of the ways as the one to
+      take. Today a telling the company has learned is led with alone (Telling, why "sways"), so each of five led lives
+      set down by a lake with the false tokens in it gave the fisher up, and none tried the scarf shown beside it.
+      Acceptance: such a talk led to with no way in it marked; led lives that try each way in turn meet two ends of
+      the false tokens in five countries | the brick builder's reading, 28 December (OR-11111)
+    Status: open (28 Dec)
+    How: Leaves.swaying and Affordances (within.sways), asked whether another act of the same talk ends the same
+      situation (the incidents each act serves are known: Situations)
+    When: M22-beta, Game
+
+  @OR-11113 @P1 @requirement
+  Scenario: A life led through a town hears what its people say of the country round it
+    Wanted: What a town says of somebody who lives out in the country (the Topic each of the land's stories has with its
+      innkeeper, merchant or priest) is led to by the page, so that a life led by it goes there. Today the Topic waits
+      until they have been asked what the matter is, and the page leads past them: a life set down in the town that had
+      heard of the false tokens was led forty moves round its rooms, and never to the innkeeper. Acceptance: of led
+      lives begun in such a town, most hear of a story of the land's within forty moves, and some go to it | the
+      brick builder's reading, 28 December (OR-11111; the owner: "It's no use if we add a bunch of things to the game
+      that don't actually end up encountered in play")
+    Status: open (28 Dec)
+    How: OR-11104; the reading of what a life meets (DR-395); the Topics of data/generation/wild/chains.kyrt
+    When: M22-beta, World

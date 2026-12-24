@@ -72,7 +72,7 @@ describe('a brick', () => {
   it('has its socket filled by a complication, which ends it another way and leaves its own mark', async () => {
     const t = await Hut.named();
     expect(t.journey.seen()).toContain('A red scarf hangs on a nail');
-    await t.play('Ask the market\'s man who knitted his scarf', 'Show the market\'s man the scarf on the nail');
+    await t.play('Show the market\'s man the scarf on the nail');
     expect(t.journey.latest).toContain('Tell her I never came');
     expect(t.journey.seen()).toContain('Two red scarves');
     // The situation is over by it: he is gone, and the farms keep their stalls.
@@ -80,7 +80,7 @@ describe('a brick', () => {
     expect(t.journey.offers('Talk to the market')).toBe(false);
     await t.play('To the road', 'Tell Abel Moss the market\'s man found nobody');
     const paid = await Hut.named();
-    await paid.play('Ask the market\'s man who knitted his scarf', 'Ask the market\'s man for five coins');
+    await paid.play('Ask the market\'s man for five coins');
     expect(paid.journey.seen()).toContain('the ash smells of wool');
   }, 10000);
 

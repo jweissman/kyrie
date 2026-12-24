@@ -41,8 +41,8 @@ class Wild {
       'Tell {who} about the stake'], after: /I was too angry/, left: /waits for word of the fishing lines/ },
     // What turns the market's man is the brick his staging drew: of those there are, the scarf (OR-11110).
     tokens: { heard: ['who minds the market', 'the market\'s man found nobody'], acts: ['Ask {who} what the market\'s man wants',
-      'Talk to the market\'s man', 'Ask the market\'s man who knitted', 'Show the market\'s man the scarf'],
-    after: /Lead tokens hang by the door/, left: /market's man still sits at/ },
+      'Talk to the market\'s man', 'Show the market\'s man the scarf'],
+      after: /Lead tokens hang by the door/, left: /market's man still sits at/ },
     dish: { heard: ['where the flour comes from', 'the second rim is off'], acts: ['Ask {who} why the yard is empty', 'Look over the toll-dish', 'Show {who} the second rim'],
       after: /a cart has come into the yard/, left: /wheel still stands idle/ },
     peat: { heard: ['whether anyone is missing', 'the man in the peat is a stranger'], acts: ['Ask {who} about the lamp in the window', 'Lift the sack', 'Tell {who} this man died'],
