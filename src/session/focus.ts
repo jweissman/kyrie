@@ -1,5 +1,6 @@
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../record';
-import type { Operator } from 'kyr-lang';
+import { ModuleWriter, PutQuestions, type Operator } from 'kyr-lang';
+import { EventDelta } from '../record/event-delta';
 import type { TalkLine } from '../frame/talk-lines';
 import type { Owed } from '../presentation/speech-turns';
 import type { Told as Opened } from '../presentation/prologue';
@@ -34,7 +35,8 @@ export interface Opening { beats: string[] }
 // act of the world was done, whose exchange is told).
 export interface Conversation {
   with: string; since: number; at: number; lines: TalkLine[]; asked: string[]; heard?: string[]; turned: string[];
-  untold?: { opening: boolean; exchange: boolean; said?: string; turn?: number };
+  // came: it is they who came to the company, in the course of an act that was none of theirs (Focusing.comer).
+  untold?: { opening: boolean; exchange: boolean; said?: string; turn?: number; came?: true };
 }
 // The session's commands of focus, which change no world fact and take no watch, kept as steps of the transcript so
 // that a replay reaches the same focus (as follow: is).
@@ -92,6 +94,19 @@ export class Focusing {
   static where(campaign: CampaignView): string | undefined {
     return campaign.world.one('at', campaign.playerActor ?? 'party');
   }
+  // Whoever has come to the company in the course of an act and asks it something (Comers, DR-390): spoken to by them,
+  // by no word of the company's to them. The act they came upon says nothing to them, and answers nothing.
+  private static comer(op: Operator | undefined, event: CampaignEvent, campaign: CampaignView): string | undefined {
+    const player = campaign.playerActor ?? 'party';
+    return EventDelta.of(event).changes.flatMap(c => c.sign === '+' && c.name === 'addressed' && c.args[1] === player
+      ? [c.args[0]!] : []).find(who => !this.theirs(op, who) && this.there(campaign, who)
+      && campaign.world.test(ModuleWriter.call(PutQuestions.relation, who, player)));
+  }
+  private static turnedTo(person: string, elapsed: number, turned: string[]):
+    { focus: Focus; conversation: Conversation } {
+    return { focus: { kind: 'talk', with: person, page: 0, trading: false }, conversation: { with: person,
+      since: elapsed, at: elapsed, lines: [], asked: [], turned, untold: { opening: true, exchange: true } } };
+  }
   // The focus after an act of the world, by its kind (Choice.does: the act's schema, never its words): talking to
   // someone opens a conversation with them, or goes on with the one under way with them; taking leave, going anywhere,
   // a fight, the end, or the long silence closes it; an act that is the one talked with's goes on with it (asked); an
@@ -107,14 +122,17 @@ export class Focusing {
     }
     const ended = at.moved || at.fought || !campaign.running || schema === 'take_leave';
     if (ended) { return { focus: this.place }; }
+    const comer = this.comer(op, event, campaign);
+    if (comer) {
+      const { focus: to, conversation } = this.turnedTo(comer, event.elapsed, []);
+      return { focus: to, conversation: { ...conversation, untold: { opening: true, exchange: true, came: true } } };
+    }
     if (schema === 'talk_to') {
       const person = this.whom(op);
       if (!person) { return { focus: this.place }; }
-      const again = focus.kind === 'talk' && focus.with === person && was;
-      return { focus: { kind: 'talk', with: person, page: 0, trading: false },
-        conversation: again ? { ...was, at: event.elapsed, untold: { opening: false, exchange: true } }
-          : { with: person, since: event.elapsed, at: event.elapsed, lines: [], asked: [], turned: at.turned,
-            untold: { opening: true, exchange: true } } };
+      const to = this.turnedTo(person, event.elapsed, at.turned);
+      return focus.kind === 'talk' && focus.with === person && was
+        ? { ...to, conversation: { ...was, at: event.elapsed, untold: { opening: false, exchange: true } } } : to;
     }
     if (focus.kind !== 'talk' || !was || event.elapsed - at.before >= this.night || !this.theirs(op, focus.with)
       || !this.there(campaign, focus.with)) { return { focus: this.place }; }
