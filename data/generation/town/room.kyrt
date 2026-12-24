@@ -9,7 +9,7 @@
 // name, its way up, its look, what is asked for, its price, the card that says it is to let ({tolet}) and its terms by the house that keeps it (RegionRoom); {under} the room its stair is from; {within}
 // and {roomat} where it is, {!offered} what must hold before it is asked for ({!seen} before it is said to be let), {!away} when the company is out.
 --- room
-  Relation {t}_rented(group). Measure {t}_rent_until(group). Relation {t}_room_away(group). Measure {t}_room_left(group).
+  Relation {t}_rented(group). Measure {t}_rent_until(group). Relation {t}_room_away(group) private. Measure {t}_room_left(group) private.
   Relation {t}_room_kept(group). Relation {t}_keeper_saw(group).
   Place {t}_room "{roomname}" is room within {within} at {roomat} indoors.
   Passage {t}_room_stair "{roomway}" is steps between {under} and {t}_room opening when {t}_rented(party) "The stair is for those who have a room here.".
