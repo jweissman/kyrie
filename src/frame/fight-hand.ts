@@ -12,18 +12,33 @@ import { Paging } from './paging';
 // in the order drawn, at most four, Back and More… among them; to: of a row that turns (a kind, More…, Back), the node
 // it turns to (Back the level it came from; More… the same node, its next page).
 export interface HandPage { title: string; rows: Choice[]; to: Record<string, string> }
-export interface Hand { levels: Record<string, HandPage[]> }
+// opens: the level it is asked at first, where that is not the hand's first rows: the fight's threshold (OR-10899).
+export interface Hand { levels: Record<string, HandPage[]>; opens?: string }
 export class FightHand {
   static readonly room = 4;
   static readonly top = 'hand';
   static readonly rest = 'more';
   static readonly back = 'hand:back';
   static readonly more = 'hand:more';
+  static readonly threshold = 'threshold';
+  static readonly engage = 'hand:engage';
   // The kinds of move a hand opens, by section and as it says them.
   static readonly kinds: [string, string][] = [['abilities', 'Abilities'], ['spells', 'Spells'], ['carried', 'Items'],
     ['other', 'Other']];
   static kindId(kind: string): string { return `hand:kind:${kind}`; }
-  static of(sections: Section[]): Hand {
+  // threshold: whether the fight stands at its threshold (CombatScreen.threshold), asked before the hand's first rows.
+  static of(sections: Section[], threshold = false): Hand {
+    const hand = this.hand(sections), at = threshold && this.opening(sections);
+    return at ? { levels: { ...hand.levels, [this.threshold]: [at] }, opens: this.threshold } : hand;
+  }
+  // The fight's threshold (OR-10899, DR-378): Engage, which turns to the hand's first rows, and the way out; a call to
+  // yield besides, where the foes themselves would hear one. None where there is no way out to choose.
+  private static opening(sections: Section[]): HandPage | undefined {
+    const flee = sections.flatMap(s => s.choices).find(c => c.id === 'ability:flee');
+    return flee && { title: '', rows: [{ id: this.engage, label: 'Engage', tone: 'ability' as const }, flee,
+      ...this.choices(sections, 'words')].slice(0, this.room), to: { [this.engage]: this.top } };
+  }
+  private static hand(sections: Section[]): Hand {
     const strike = this.choices(sections, 'strike'), levels: Record<string, HandPage[]> = {};
     const onward = this.choices(sections, 'onward')[0];
     if (onward) { return { levels: { [this.top]: [{ title: '', rows: [onward], to: {} }] } }; }

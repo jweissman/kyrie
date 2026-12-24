@@ -164,8 +164,9 @@ export class SheetHour {
   // score of steps at most.
   async fight(): Promise<void> {
     const { page, d, cam } = this;
-    const found = await cam.step('fight', 'A fight: the company to act', () => this.toFight());
+    const found = await cam.step('threshold', 'A fight: at its threshold', () => this.toFight());
     if (!found) { return; }
+    await cam.step('fight', 'A fight: engaged, the company to act', () => d.engage());
     if (await page.locator('.moves .act.opens').count()) {
       await cam.step('fight-moves', 'A fight: a kind of move opened', () => page.locator('.moves .act.opens').first().click());
       await d.key('Escape').catch(SheetHour.none);

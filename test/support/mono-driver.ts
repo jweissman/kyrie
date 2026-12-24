@@ -418,6 +418,9 @@ export class MonoDriver {
   // as a player who has read what it risks.
   async pick(test: (c: ChoiceShape) => boolean, what: string) {
     let state = await this.inspect(), index = state.choices.findIndex(test);
+    // One of the fight's own moves, asked for at its threshold: engaged first, as a player must (OR-10899).
+    if (index >= 0 && state.combat && !await this.page.locator(
+      `.fight.threshold [data-choice="${state.choices[index]!.id.replace(/["\\]/g, '\\$&')}"]`).count()) { await this.engage(); }
     // What is bought or had for coin is in the trading, opened from the conversation as a player opens it (Trade is
     // among what can be said, a page at a time).
     // Each page read as it is turned to (the talk's pages: Something else…).
@@ -607,6 +610,12 @@ export class MonoDriver {
   private way(id: string, destination: string): boolean {
     const head = id.split('/')[0]!;
     return head === `exit:${destination}` || (head.startsWith('exit:') && head.endsWith(`__${destination}`));
+  }
+  // Past a fight's threshold, where the page asks it (OR-10899): Engage pressed, and the page come across.
+  async engage() {
+    const at = '.fight.threshold [data-action="engage"]';
+    if (!await this.page.locator(at).count()) { return; }
+    await this.click(at); await this.page.waitForSelector('.fight.across'); await this.settle();
   }
   async fight(strategy: (state: MonoInspection) => Promise<void> = () => this.key('t')) {
     for (let guard = 0; guard < 200; guard++) {

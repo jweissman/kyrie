@@ -154,6 +154,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the interior walk, in the browser',
     expect((await d.inspect()).mode).not.toBe('combat');
     await w.to('region__s2_u_nest');
     await d.pick(c => c.id === 'region__s2_u_buck/0:Attack', 'the buck');
+    await d.engage();
     const picked: string[] = []; let foes = 0, struck = 0;
     for (let guard = 0; guard < 80 && (await d.inspect()).mode === 'combat'; guard++) {
       const state = await d.inspect();

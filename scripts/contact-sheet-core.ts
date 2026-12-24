@@ -53,6 +53,7 @@ export class SheetCore {
       await hour.toFight();
     });
     await cam.step('combat-aim', 'A fight: Attack pressed, whom to strike being chosen', async () => {
+      await d.engage();
       await page.locator('.fight .hand-menu .choice-row').first().click();
       await page.waitForSelector('.fight .fighter.target', { timeout: 10000 });
     });

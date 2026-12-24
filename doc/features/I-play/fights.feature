@@ -899,15 +899,12 @@ Feature: Fights that cost
     In: Conflict › A fight blows cannot win has a turn in it
     Test: says the company could fall back only where the fight's standing is hard or worse
 
-  @OR-10899 @P1 @requirement
+  @OR-10899 @P1
   Scenario: A fight opens on a threshold of two rows, and its page turns across
-    Wanted: Just before a fight the menu is Engage and Flee, under a sentence saying who stands there and the company as
-      the fight will show them; more only where a perk or the foes themselves give it. Engaged, the whole page slides
-      to the left: the orders are now at the left and the foes at the right, each foe a row a fifth or a sixth of the
-      screen's height | the owner, 28 December (asks/2026-12-28-fight-threshold-active-time.md; DR-378)
-    How: the engagement's own question drawn at the threshold (the frame), the turn one move of the page and none where
-      motion is unwanted, no rule of the fight changed; looked at in both sizes
-    Status: open (28 Dec)
+    Spec: test/small/fight-threshold.test.ts
+    In: a fight's threshold
+    Test: asks two things, Engage and the way out, and a third only where the foes would hear a call to yield
+    Status: closed (28 Dec: DR-378)
 
   @OR-10930 @P2 @direction
   Scenario: A fight in active time, the company leaned by one order

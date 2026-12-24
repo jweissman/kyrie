@@ -28,7 +28,7 @@ export class SheetFight {
         query: zx ? '?render=spectrum' : '', reduced: run.reduced });
       page.setDefaultTimeout(30000);
       const cam = SheetWalks.camera(run, page, `${zx ? 'zx' : ''}fight${company}x${foes}`, d);
-      await cam.step('fight', `A company of ${company} against ${foes}, as the fight is first drawn`, async () => {
+      await cam.step('threshold', `A company of ${company} against ${foes}, at the fight's threshold`, async () => {
         await page.waitForFunction(() => 'kyrieMono' in window);
         await page.evaluate(`window.kyrieMono.resume(${JSON.stringify(text)})`);
         // The Spectrum's rows are pressed by their words (SheetFight.press); the page's by the driver.
@@ -46,6 +46,9 @@ export class SheetFight {
         }
         await page.waitForSelector(zx ? '.zx-fight .zx-rows li' : '.fight .hand-menu > *', { timeout: 30000 });
         await d.settle(); await page.waitForTimeout(800);
+      });
+      await cam.step('fight', `A company of ${company} against ${foes}, engaged, as the fight is first drawn`, async () => {
+        await d.engage(); await page.waitForTimeout(800);
         const faults = zx ? await FightFit.faults(page, false, root)
           : [...await FightFit.faults(page), ...await FightFit.scrolled(page)];
         console.log(`FIT ${zx ? 'spectrum ' : ''}${SheetWalks.label(run)} ${company}x${foes}: `

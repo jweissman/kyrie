@@ -44,6 +44,7 @@ class Reading {
     for (let i = 0; i < 6 && (await d.inspect()).mode !== 'combat'; i++) {
       await d.pick(c => c.label.startsWith('Attack'), 'attack');
     }
+    await d.engage();
   }
 }
 

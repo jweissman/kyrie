@@ -98,6 +98,7 @@ describe('a fight\'s rows clear of its cards, its foes in their likenesses', () 
       await d.settle();
       await d.pick(c => /^light:.*candle/.test(c.id), 'a candle');
       await page.waitForSelector('.fight .hand-menu > *', { timeout: 30000 });
+      await d.engage();
       await d.settle(); await page.waitForTimeout(400);
       const states: Record<string, Awaited<ReturnType<typeof seen>>> = {};
       states.first = await seen(page);
@@ -213,6 +214,7 @@ describe('a fight\'s cards at a laptop\'s, a desk\'s and a phone\'s sizes (OR-73
       await page.waitForTimeout(400);
       if (!await page.locator('.fight').count()) { await d.pick(c => /:Attack$/.test(c.id) && !c.id.startsWith('exit:'), 'the attack'); }
       await page.waitForSelector('.fight .hand-menu > *', { timeout: 30000 });
+      await d.engage();
       const faults: string[] = [];
       const look = async (state: string) => {
         for (const [width, height] of more) {

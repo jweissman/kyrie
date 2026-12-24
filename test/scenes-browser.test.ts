@@ -95,6 +95,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the scenes', () => {
     await s.to('region__s2_u_warren'); await s.to('region__s2_u_nest');
     await d.pick(c => c.id === 'region__s2_u_buck/0:Attack', 'the buck');
     for (let i = 0; i < 100 && !((await d.inspect()).combat?.ours); i++) { await page.waitForTimeout(30); }
+    faults.push(...await s.held('combat')); await s.shot('combat', 'threshold');
+    await d.engage();
     faults.push(...await s.held('combat')); await s.shot('combat');
     await d.click('.fight .hand-menu [data-action="attack"]');
     await s.shot('combat', 'aiming');
