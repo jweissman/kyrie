@@ -65,6 +65,12 @@ export class SceneValues {
   static set(name: string, args: string[], n: number): Change {
     return { kind: 'set', call: ModuleWriter.call(name, ...args), value: ModuleWriter.number(n) };
   }
+  // A measure made what a condition says it is (`arrivedAt(captain) == watch(clock)`).
+  static so(condition: string): Change {
+    const is = this.condition(condition);
+    if (is.kind !== 'compare' || is.left.kind !== 'call') { throw new Error(`${condition}: says no measure is so much`); }
+    return { kind: 'set', call: is.left, value: is.right };
+  }
   static assert(name: string, ...args: string[]): Change {
     return { kind: 'assert', call: ModuleWriter.call(name, ...args) };
   }

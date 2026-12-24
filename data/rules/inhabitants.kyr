@@ -286,7 +286,7 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   // runs out at the watch it was given till (admittedUntil; none, it stands), and it is broken by falling out with the
   // giver or with anyone it binds. Whoever let the company by of themselves goes on doing so when it ends (underWord:
   // who does so for the word alone).
-  Relation admits(group, group). Measure admittedUntil(group, group). Relation underWord(group, group).
+  Measure admittedUntil(group, group). Relation underWord(group, group).
   Query servesUnder(g: group, p: group) means serves(g, p) or (serves(g, ?m) and serves(?m, p)).
   Query wordSpent(p: group, c: group) means admits(p, c) and admittedUntil(p, c) >= 1 and watch(clock) >= admittedUntil(p, c).
   Query holdsGood(p: group, c: group) means admits(p, c) and not wordSpent(p, c).

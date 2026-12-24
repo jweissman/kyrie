@@ -705,7 +705,7 @@
     "test/iscoed-cold-three.test.ts": 21229,
     "test/iscoed-cold-two.test.ts": 20401,
     "test/iscoed-fen-boat.test.ts": 22322,
-    "test/iscoed-opening.test.ts": 56262,
+    "test/iscoed-opening.test.ts": 77262,
     "test/iscoed-reeve-book.test.ts": 10643,
     "test/iscoed-roads.test.ts": 53977,
     "test/iscoed-sea-gate.test.ts": 92731,
@@ -2761,7 +2761,6 @@
     "test/small/mill-page-words.test.ts": 7000,
     "test/small/mill-colours.test.ts": 4900,
     "test/small/scene-questions.test.ts": 1200,
-    "test/opening-adit.test.ts": 21000,
     "test/mill-dead-ends-b.test.ts": 1500000
   }
 }

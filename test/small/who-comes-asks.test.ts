@@ -32,7 +32,7 @@ const command = (t: Tiny, label: string) => t.journey.find(label)!.command!;
 
 describe('whoever comes with a question', () => {
   it('asks it of a company that stood where they came, and the page is their talk', async () => {
-    const t = await Tiny.start(mill);
+    const t = await Tiny.start(mill, { horizon: ['people'] });
     await t.perform(command(t, 'Whistle'));
     const page = asked(t);
     expect(t.session.focus).toMatchObject({ kind: 'talk', with: 't__hob' });
@@ -44,7 +44,7 @@ describe('whoever comes with a question', () => {
     expect(t.journey.holds('asks', 't__hob', 'party')).toBe(false);
   });
   it('says nothing first to a company that comes to them', async () => {
-    const t = await Tiny.start(mill);
+    const t = await Tiny.start(mill, { horizon: ['people'] });
     await t.play('To the yard');
     expect(t.session.focus.kind).toBe('place');
     expect(t.journey.holds('asks', 't__hob', 'party')).toBe(false);

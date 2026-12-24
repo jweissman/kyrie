@@ -75,7 +75,7 @@ describe('a question put, in the script dialect', () => {
       .toMatch(/^loft\.scene:1:1: \[the falling weight \(a bruise\)\]: what the risk does /);
   });
   it('plays them: he asks as he is spoken to, one answer is given, and the hoist goes down where the stair is roped', async () => {
-    const t = await Tiny.start([prelude, body(lowered(script))]);
+    const t = await Tiny.start([prelude, body(lowered(script))], { horizon: ['people', 'probing'] });
     await t.play('Talk to Osk');
     expect(t.journey.latest).toContain('What do you want up here?');
     expect(t.journey.offers('What you want')).toBe(false);

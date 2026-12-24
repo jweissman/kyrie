@@ -1,4 +1,5 @@
 import { Grammars } from './grammars';
+import { ModuleWriter } from './module-writer';
 import { SceneValues } from './scene-values';
 import type { SceneFile } from './scene-types';
 
@@ -137,8 +138,8 @@ export class SceneGlossary {
     const literals = p.condition.split(/\s+and\s+/).map(l => l.trim());
     const out: string[] = [];
     for (const l of literals) {
-      const so = /^(\w+\([^()]*\))\s*==\s*(\d+|\w+\([^()]*\))$/.exec(l);
-      if (so && !not) { out.push(`Set ${so[1]} to ${so[2]}.`.replace(/\byou\b/g, who)); continue; }
+      const so = /^\w+\([^()]*\)\s*==\s*(\d+|\w+\([^()]*\))$/.test(l);
+      if (so && !not) { out.push(ModuleWriter.change(SceneValues.so(l.replace(/\byou\b/g, who)))); continue; }
       const m = /^(not\s+)?(\w+\([^()]*\))$/.exec(l);
       if (!m) { return undefined; }
       if (not && literals.length > 1) { return undefined; }
