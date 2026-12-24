@@ -18,7 +18,7 @@ import { Engaged } from './engaged'; import { AimCare } from './aim-care'; impor
 import { Undertakings } from './undertakings'; import { TalkWeight } from './talk-weight';
 import { AimRoute } from './aim-route'; import { CompanySenses } from './company-senses'; import { AimLeading } from './aim-lead'; import { AimMeans } from './aim-means'; import { AimContinuity } from './aim-continuity';
 import { Home } from './home'; import { Stranded } from './stranded';
-import { AimAside } from './aim-aside'; import { LedAgain } from './led-again'; import { LedPages } from './led-pages'; import { LedUnchosen } from './led-unchosen'; import { Spent } from './spent';
+import { AimAside } from './aim-aside'; import { AimStride } from './aim-stride'; import { LedAgain } from './led-again'; import { LedPages } from './led-pages'; import { LedUnchosen } from './led-unchosen'; import { Spent } from './spent';
 import { Perception } from './perception'; import { Companions } from './companions';
 import { Alternatives } from './alternatives'; import { CompanyRecall } from './company-recall';
 import { Acquainted } from './acquainted'; import { DecisionFrame } from './decision-frame';
@@ -187,7 +187,7 @@ export class Glance {
     { continuance, helped }: { continuance?: View['continuance']; helped: boolean }):
     Pick<View, 'aimed' | 'following' | 'lead' | 'continuance'> {
     const byId = EntityIndex.of(campaign.module.entities).byId, lead = AimLeading.at(campaign, screen);
-    const following = helped ? [] : [...new Set(this.going({ screen, r, byId }, r.named, 'toward'))];
+    const following = helped ? [] : AimStride.past(screen, continuance, this.going({ screen, r, byId }, r.named, 'toward'));
     const aimed = [...new Set([...following, ...this.going({ screen, r, byId }, r.held, 'held')])];
     return { aimed, ...following.length ? { following } : {}, ...lead ? { lead } : {},
       ...continuance ? { continuance } : {} };

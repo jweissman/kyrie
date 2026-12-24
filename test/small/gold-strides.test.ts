@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { ModuleWriter } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
+import { Attest } from '../../src/presentation/attest';
 
 // The gold over ground the company has walked goes as far as one walk about the town goes (AimStride, OR-11102): sent
 // back down to a stair it had been to once, a led life was led there one place at a time, and eleven of its first
@@ -38,6 +39,9 @@ describe('the gold over walked ground', () => {
   it('is one walk about the town as far as it goes, by the name of where it goes, and then the next way on', async () => {
     const t = await led([...there, ...back]);
     expect(t.gold.map(a => [a.command, a.label])).toEqual([['travel:t__stones', 'To the fallen stones']]);
+    // Nor is the inn door it begins by in the aim's gold anywhere on the page (one thread, OR-7700).
+    expect([...Attest.index(t.glance)].filter(([, w]) => w.aspects.includes('undertaking')).map(([id]) => id))
+      .not.toContain('exit:t__green');
     // Nor its first step beside it, which would be the same way led twice.
     expect(t.glance.acts.map(a => a.exit)).not.toContain('exit:t__green');
     await t.perform(t.gold[0]!.command!);
