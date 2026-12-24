@@ -291,7 +291,8 @@ export class ChoiceGrouping {
       return;
     }
     if (!rule) { this.fallback(out, row, context, leaf); return; }
-    const told = rule.tells && b[rule.tells] ? context.tell?.(b[rule.tells]!) : ItemUses.offered(schema, b, context);
+    const told = rule.tells && b[rule.tells] ? context.tell?.(b[rule.tells]!, b.member)
+      : ItemUses.offered(schema, b, context);
     Object.assign(leaf, told ? { about: told } : {});
     const data = { choice: choice.name, b, context }, named = { choice: keyed, b, context };
     Object.assign(leaf, ChoiceGrouping.versus(schema, data));

@@ -62,7 +62,7 @@ export class TerminalBooks {
     const yet = sheet.does.filter(d => d.yet);
     if (yet.length) { console.log(`Not yet: ${yet.map(d => `${d.name} (level ${d.level})`).join(', ')}`); }
     if (sheet.skills.length) {
-      console.log(`Skills: ${sheet.skills.map(k => `${k.name}${k.check === undefined ? '' : ` ${CharacterSheets.signed(k.check)}`}`)
+      console.log(`Skills: ${sheet.skills.map(k => `${k.name}${k.sure ? ' (never fails)' : k.check === undefined ? '' : ` ${CharacterSheets.signed(k.check)}`}`)
         .join(' · ')}`);
     }
   }

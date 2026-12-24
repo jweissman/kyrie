@@ -23,6 +23,7 @@ import type { CreatureStore } from '../creature-store';
 import { DeclaredChoices } from './declared-choices';
 import type { CombatEvent, Fighter } from '../model';
 import type { Attribute, Creature } from '../creature';
+import type { CompanyWords } from '../rules/trait-perks';
 
 export class FieldUse {
   // Experience for a won encounter, the SRD's (OR-8123): what its creatures are worth to a company of the level of
@@ -191,7 +192,8 @@ export class FieldUse {
     return grants.includes('light') && grants.includes('flame');
   }
   // What a companion does with study: prepare a spell, or spend a level's advance on a quality, a skill or a spell.
-  static study(store: CreatureStore, name: string, args: string[]): CombatEvent[] {
+  // company: what a perk offered by a member's wealth or sway is taken by (PersonaFacts.company).
+  static study(store: CreatureStore, name: string, args: string[], company?: CompanyWords): CombatEvent[] {
     if (name === 'prepare') { return this.prepare(store, args as [string, string, string, string]); }
     if (name === 'endow') { return this.endow(store, args as [string, string, string]); }
     const [member, declared] = args as [string, string], lease = store.acquire([member]);
@@ -201,7 +203,7 @@ export class FieldUse {
       const c = lease.creatures[0]!;
       if (name === 'improve') { Advancement.improve(c, choice as Attribute); } else if (name === 'feat') {
         Advancement.feat(c, choice);
-      } else if (name === 'perk') { Advancement.perk(c, choice); } else if (name === 'school') { Advancement.school(store.catalog, c, choice); } else if (name === 'tutor') {
+      } else if (name === 'perk') { Advancement.perk(c, choice, company); } else if (name === 'school') { Advancement.school(store.catalog, c, choice); } else if (name === 'tutor') {
         if (!Advancement.tutor(store.catalog, c, choice)) { return []; }
       } else if (name === 'bestow') {
         if (!Advancement.bestow(c, choice)) { return []; }

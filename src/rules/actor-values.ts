@@ -15,6 +15,12 @@ export class ActorValues {
   static readonly attributes: Attribute[] = [
     'strength', 'dexterity', 'intelligence', 'wisdom', 'constitution', 'charisma',
   ];
+  // Where a quality's score stands on its scale of four words, from nought (QualityWords): under 10 the first, 10 to 13
+  // (a check's modifier of 0 or 1) the second, 14 to 17 the third, 18 and over the fourth.
+  static step(score: number): number {
+    const modifier = Math.floor((score - 10) / 2);
+    return modifier < 0 ? 0 : modifier < 2 ? 1 : modifier < 4 ? 2 : 3;
+  }
   static hitDice(actor: Fighter): number { return CharacterFacts.given.hitDice(actor); }
   static of(actor: Fighter, bonusSpellDC: number): Record<string, number> {
     const hitDice = this.hitDice(actor);

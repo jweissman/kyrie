@@ -1,4 +1,5 @@
 import type { Attribute } from '../creature';
+import { ActorValues } from '../rules/actor-values';
 
 // The six qualities said as graded words, the owner's chancery ratings (29 November: "We should usually present the
 // basic stats in terms of chancery's ratings … at least see how it feels"; OR-2537): each a scale of four from least to
@@ -17,8 +18,5 @@ export class QualityWords {
   // out (one word per faculty: OR-7999, "INTELLIGENCE dense" beside "Mental incisive").
   static readonly faculty: Record<Attribute, string> = { strength: 'brawn', dexterity: 'agility',
     constitution: 'verve', intelligence: 'acuity', wisdom: 'gravity', charisma: 'presence' };
-  static of(id: Attribute, score: number): string {
-    const modifier = Math.floor((score - 10) / 2);
-    return this.scales[id][modifier < 0 ? 0 : modifier < 2 ? 1 : modifier < 4 ? 2 : 3];
-  }
+  static of(id: Attribute, score: number): string { return this.scales[id][ActorValues.step(score)]!; }
 }

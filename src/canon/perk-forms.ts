@@ -4,6 +4,7 @@ import perksRead from './perks.read.generated.json';
 import arms from '../../data/catalog/items/arms.json';
 import armour from '../../data/catalog/items/armour.json';
 import type { Perk, Trait } from '../rules/catalog-schema';
+import { PerkNames } from './perk-names';
 
 export type Tone = 'gold' | 'blue' | 'red' | 'green' | 'violet';
 // The perks of data/rules/perks.mercy (OR-6090), lowered to the traits the rules already hold (a skill taught, a check
@@ -37,7 +38,10 @@ export class PerkForms {
     return this.expanded ??= MercyPerks.expand(perksRead as unknown as PerkDeclaration[], this.domains);
   }
   // The perks the text declares, read by Mercy now (for the kept reading, and the spec that holds it to the text).
-  static read(): PerkDeclaration[] { return MercyPerks.read(perksText, 'data/rules/perks.mercy'); }
+  static read(): PerkDeclaration[] {
+    const file = 'data/rules/perks.mercy';
+    return PerkNames.checked(MercyPerks.read(perksText, file), file);
+  }
   // The perks as the text reads now, the kept reading set aside (for the script that writes it).
   static reread(): PerkDeclaration[] { return this.expanded = MercyPerks.expand(this.read(), this.domains); }
   // Every perk as the trait it is held as.

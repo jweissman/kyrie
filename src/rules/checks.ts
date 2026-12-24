@@ -110,7 +110,8 @@ export class Checks {
   private static lucky(c: Pick<Creature, 'traits'>): boolean {
     return (c.traits ?? []).some(t => !!Traits.of(t)?.modifiers?.rerollNaturalOnes);
   }
-  private static automatic(c: Creature, skill: string): boolean {
+  // Whether a check of a skill never fails them (a perk that proves it: Trait.automaticChecks).
+  static automatic(c: Creature, skill: string): boolean {
     return (c.traits ?? []).some(t => Traits.of(t)?.automaticChecks?.includes(skill));
   }
   private static threshold(skill: string, difficulty: number, trained: boolean): number {

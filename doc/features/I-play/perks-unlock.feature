@@ -89,6 +89,21 @@ Feature: Perks that make possible what was impossible
       a fragment spec
     When: M23, Game
 
+  Scenario: a level offers a perk that comes of a trait, and the page says which word and what it lets you do
+    Spec: test/features/character/a-perk-at-rest.pin.test.ts
+    In: Character › A trait's perk
+    Test: is offered by the word on its taker's page, which the page says, first of the level's perks
+
+  Scenario: a trait's perk is offered only by a word in the upper half of its scale
+    Spec: test/small/trait-perks.test.ts
+    In: a perk for a trait
+    Test: is offered by a word in the upper half of its scale and by none below it, first of the three
+
+  Scenario: a perk that would teach its taker nothing new is not offered
+    Spec: test/small/trait-perks.test.ts
+    In: a perk for a trait
+    Test: is none that teaches what they know already: a thief goes unseen, a warrior has brawn
+
   Scenario: every perk declared in Mercy changes what its holder can do
     Spec: test/small/perk-forms.test.ts
     In: the perk form
@@ -171,7 +186,9 @@ Feature: Perks that make possible what was impossible
       one whose own word stands in the scale's upper half, the offer saying the word it comes from; each giving
       something to do or to notice on what the rules hold already, never a small bonus alone; one that must wait for a
       seam named as waiting | the owner, 28 December (asks/2026-12-28-perk-for-each-trait.md; DR-394)
-    Status: open (28 Dec)
+    Status: open (28 Dec): thirteen of the twenty-six stand (brawn, cunning, agility, guile, worldliness, acuity,
+      gravity, education, presence, empathy, faith, demeanor, justice); nine wait on Kyr that reads a perk held
+      (holdsPerk), four on two effects of Mercy's (an ability granted, a natural 1 thrown again)
     How: the persona's measure read by the Perk form's `offered when`; the effects from the perk map; two lives of one
       calling and different words offered different perks, on a fragment
     When: M22-beta, Game

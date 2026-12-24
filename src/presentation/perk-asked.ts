@@ -1,6 +1,8 @@
 import type { Act, Screen } from './screen-types';
 import type { Candidate } from './promotion';
 import type { Offered } from './offer';
+import { TraitPerks } from '../rules/trait-perks';
+import { Traits } from '../ports/traits';
 
 // A perk to take, asked as the four (OR-8123; the owner, 9 December: "We don't seem to select perks"): a member who
 // has gained a level at a sheltered rest has a perk to choose (Advancement.train), and the place's first page leads
@@ -11,11 +13,22 @@ export class PerkAsked {
   // The candidates that take the first member's perks, of those the scene offers (none, where no one has one).
   static of(screen: Screen | undefined, live: readonly Candidate[]): Candidate[] {
     for (const m of screen?.party ?? []) {
-      const takes = new Set(this.all(m.acts).filter(a => a.does === 'take_perk' && a.command).map(a => a.command!));
-      const asked = live.filter(c => !!c.command && takes.has(c.command));
-      if (asked.length) { return asked; }
+      const takes = this.takes(m.acts), traits = new Set(takes.filter(a => this.trait(a)).map(a => a.command));
+      const asked = live.filter(c => !!c.command && takes.some(a => a.command === c.command));
+      // The one that comes of a trait of theirs first (OR-11094), as it is told above the rows.
+      if (asked.length) { return asked.sort((a, b) => Number(traits.has(b.command)) - Number(traits.has(a.command))); }
     }
     return [];
+  }
+  // What is told as the perks are asked: of the one that comes of a trait of theirs, the word it comes from and what it
+  // lets them do (PerkWord); nothing where none of those led does.
+  static told(screen: Screen, primary: readonly { command?: string }[]): string | undefined {
+    const led = new Set(primary.map(o => o.command));
+    return screen.party.flatMap(m => this.takes(m.acts)).find(a => led.has(a.command) && this.trait(a))?.about;
+  }
+  private static trait(a: Act): boolean { return !!TraitPerks.of(Traits.declared(a.binds?.choice ?? '')); }
+  private static takes(acts: readonly Act[]): Act[] {
+    return this.all(acts).filter(a => a.does === 'take_perk' && a.command);
   }
   // The rows the four would lead with, the perks to take before them (and not again among them).
   static lead(screen: Screen | undefined, live: readonly Candidate[], rows: Offered[],

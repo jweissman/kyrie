@@ -46,7 +46,8 @@ export interface GroupingContext {
   exposed?: Map<string, string>; night?: boolean;
   // Where a band lies in wait after dark, and who (see Waylaid).
   waylaid?: Map<string, string>;
-  tell?: (id: string) => string | undefined;
+  // What an act's rule says it tells of (Rule.tells), and whom it is done by or to, where a member (a perk's taker).
+  tell?: (id: string, member?: string) => string | undefined;
   // Who takes an item the company picks up or buys; the other hands are not offered.
   carrier?: (item: string) => string | undefined;
   // Whom each thing is offered to, of those the choices offer it to (see Carriers.hands); how whole each of the company
