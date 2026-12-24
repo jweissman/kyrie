@@ -51,7 +51,7 @@ const fight = () => {
 // The page's spells, folds opened: each spell's commands, by whom it can be cast at.
 const offered = (battle: Battle): Map<string, Choice> => {
   const spells = ChoiceList.combat(CombatModel.build(battle)).find(s => s.id === 'spells')?.choices ?? [];
-  return new Map(spells.flatMap(c => /^more:/.test(c.id) ? c.children ?? [] : [c]).map(c => [c.label.split(' → ')[0]!, c]));
+  return new Map(spells.flatMap(c => /^more:/.test(c.id) ? c.children ?? [] : [c]).map(c => [c.label.split(': ')[0]!, c]));
 };
 const at = (c: Choice | undefined): string[] => c?.children?.flatMap(t => t.command ? [t.command] : [])
   ?? (c?.command ? [c.command] : []);
