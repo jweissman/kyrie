@@ -49,10 +49,7 @@ class Rows {
     }, where);
   }
   static async to(page: Page, d: MonoDriver, place: string) {
-    await Rail.click(page, '.opens-go');
-    const row = `.glance .lens :is([data-act="travel:${place}"], [data-act^="exit:${place}"]) >> nth=0`;
-    await LensPages.seek(page, row);
-    await d.click(row);
+    await LensPages.way(page, s => d.click(s), place);
   }
 }
 
@@ -85,7 +82,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the rows of a menu', () => {
     await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
     await Rows.to(page, d, 'region__s2_green');
     uneven.push(...await Rows.uneven(page, 'the green'));
-    await Rail.click(page, '.opens-go');
+    await Rail.open(page, 'go');
     uneven.push(...await Rows.uneven(page, 'the places lens'));
     await d.key('Escape');
     await d.talk();

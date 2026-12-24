@@ -8,6 +8,7 @@ import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 import type { MonoDriver } from './support/mono-driver';
 import { LensPages } from './support/lens-pages';
+import { Rail } from './support/rail';
 
 // The interior walk in the browser (the owner, 14 November: CN-08, the half of the acceptance the page shows; the
 // headless half is test/interior-walk). In a1's undertown at Fenkeep, under the corn-store: the salter talked to in
@@ -42,7 +43,9 @@ class Interior {
   // its left (OR-188: it had been a row of the page's own, an arrow where the indicator stands); nothing across the
   // country offered.
   out() { return this.page.locator('.glance .choice-row', { hasText: /^\s*Out to / }); }
+  // The compass walked by is on still (OR-8539): put away by its mark first, for the scene's own four.
   async inside() {
+    await Rail.rest(this.page);
     const out = this.out();
     return { compass: await this.count('.scene-rail .opens-compass'), map: await this.count('.scene-rail [data-view="map"]'),
       out: await out.count(), marked: await out.locator('> .row-mark').count() };

@@ -55,9 +55,11 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('The Long Man in the browser', () =>
     // What is carried is on the character's own page (the backstage is your character: OR-1492), drawn as the pack's
     // grid, each thing with what can be done with it.
     await d.mode('i');
-    expect(await page.locator('.sheet.view-company:visible .pack-owner').count()).toBeGreaterThan(0);
+    // Below a desk's width the menu's list of them is read in the grid's own room (sheet-menu.css, OR-8545).
+    const carried = pointer ? '.sheet-menu .sheet-list li' : '.sheet.view-company:visible .pack-owner';
+    expect(await page.locator(carried).count()).toBeGreaterThan(0);
     expect(await page.locator('.intentions [data-action="choice"]:visible').count()).toBeGreaterThan(3);
-    await d.back();
+    await d.shut();
     await d.away();
     expect(await page.textContent('[data-id="response"]')).toBeTruthy();
     await Merrow.act(d, '^Out to Merrow green', '^To the Hall yard', '^Into the Hall cellar', '^Search here',

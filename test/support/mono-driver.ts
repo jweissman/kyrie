@@ -581,6 +581,11 @@ export class MonoDriver {
     // A conversation has no × (its leave is its last row): Escape turns away from it, as from anything opened.
     if (button || ['talk', 'examine'].includes((await this.inspect()).mode)) { await this.key('Escape'); }
   }
+  // Out of a sheet (the character, the notes) to the scene, page by page as its Back row goes (SheetPage.back): what
+  // they carry, opened by I, is a page of the character's.
+  async shut() {
+    for (let i = 0; i < 4 && ['party', 'journal'].includes((await this.inspect()).mode); i++) { await this.back(); }
+  }
   // Out of a conversation or a thing looked at, back to the place: taking leave, or turning away.
   async away() {
     for (let i = 0; i < 3 && ['talk', 'examine'].includes((await this.inspect()).mode); i++) { await this.back(); }

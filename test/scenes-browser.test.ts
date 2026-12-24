@@ -87,7 +87,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the scenes', () => {
     // The Pack.
     await d.mode('i');
     faults.push(...await s.held('pack')); await s.shot('pack');
-    await d.key('Escape');
+    await d.shut();
     // A fight: the rats under the corn-store.
     await s.to('region__s2_u_store'); await s.to('region__s2_u_cellar');
     await d.pick(c => /light|Light/.test(c.label), 'a light');

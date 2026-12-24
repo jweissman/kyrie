@@ -71,9 +71,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a journey through the world, laid o
     await driver.pick(c => /light|Light/.test(c.label), 'a light');
     expect(await page.locator('.scene-surface .scenery img').count()).toBe(1);
     // The way up among the places lens's acts, and the lens put away by its own mark.
-    await Rail.click(page, '.rail-mark.opens-go');
+    await Rail.open(page, 'go');
     expect(await LensPages.seek(page, '.glance .lens-places [data-act^="exit:region__s2_u_store"]')).toBe(true);
-    await Rail.click(page, '.rail-mark.opens-go');
+    await Rail.rest(page);
     await w.to('region__s2_u_warren');
     await driver.pick(c => c.id === 'region__s2_u_rats/0:Attack', 'the rats');
     await driver.fight();

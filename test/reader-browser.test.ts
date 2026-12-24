@@ -86,7 +86,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the reader', () => {
     // Lit there, the page stays on the character's (a book's page is put away by the player), the talk left.
     await d.choose('A candle', 'Light');
     expect([(await d.inspect()).mode, (await d.inspect()).talk]).toEqual(['party', []]);
-    await d.back();
+    await d.shut();
     expect((await d.inspect()).mode).toBe('explore');
     // Across country to the causeway; the map shows where the company is.
     await d.go('causeway');

@@ -73,12 +73,12 @@ export class MenuPlacement {
     // The surfaces a player earns (the lenses, the map, the book: OR-1245, hidden under compactification until found)
     // taken up, so that each page of them is measured.
     await Rail.earn(page);
-    for (const part of ['talk', 'go']) {
+    for (const part of ['talk', 'go'] as const) {
       const mark = page.locator(`.rail-mark.opens-${part}`);
       if (!await mark.count() || !await mark.isEnabled()) { continue; }
       // Put away by a second press on its mark: Escape with nothing nearer to go back to is the way out of play now
       // (the game's own page, e45d964d0), and had ended the walk there.
-      await Rail.click(page, `.rail-mark.opens-${part}`); await d.settle(); await at(`lens:${part}`);
+      await Rail.open(page, part); await d.settle(); await at(`lens:${part}`);
       await page.click(`.rail-mark.opens-${part}`); await d.settle();
     }
     const talk = page.locator('[data-act$="#talk"]').first();
@@ -90,8 +90,12 @@ export class MenuPlacement {
       if (s === 'map') { await map.click(); }
       await d.settle(); await page.waitForTimeout(1200); await at(s);
       if (s === 'book') {
-        await page.click('[data-action="options"]'); await page.waitForSelector('[data-mode="options"]'); await at('options');
+        // Options is the party's aside's alone (DR-382), whose mark stands on the book too.
+        await Rail.aside(page, true); await page.click('.aside [data-action="options"]');
+        await page.waitForSelector('[data-mode="options"]'); await at('options');
         await page.click('.options-page [data-action="back"]');
+        // Back in play with the aside as it was left, beside the scene: put away, for the scene's own width.
+        await page.waitForSelector('.aside'); await Rail.aside(page, false);
       } else { await page.keyboard.press('Escape'); }
       await d.settle();
     }

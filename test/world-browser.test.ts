@@ -86,7 +86,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a generated world in the browser', 
     await page.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     await driver.pick(c => /^To the market-place/.test(c.label), 'the market-place');
-    await Rail.click(page, '.rail-mark.opens-go');
+    await Rail.open(page, 'go');
     const names: boolean[] = [];
     await LensPages.every(page, async () => {
       names.push(...await page.$$eval('.glance .lens-places [data-act]', tiles => tiles.map(t => {

@@ -72,4 +72,12 @@ export class Rail {
     await Rail.click(page, mark);
     await page.waitForSelector(`${mark}:is([aria-pressed="true"], [aria-expanded="true"])`, { state: 'visible' });
   }
+  // The place at rest: the lens the player has on (kept from place to place, OR-8539) put away by its own mark, as a
+  // player puts it away who wants the scene's own four.
+  static readonly on = '.rail-mark:is(.opens-go, .opens-look, .opens-wait)[aria-expanded="true"]';
+  static async rest(page: Page): Promise<void> {
+    if (!await page.locator(Rail.on).count()) { return; }
+    await Rail.click(page, `${Rail.on} >> nth=0`);
+    await page.waitForSelector(Rail.on, { state: 'detached' });
+  }
 }

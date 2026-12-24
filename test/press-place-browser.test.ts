@@ -106,7 +106,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a press\'s words in their own place
     await page.waitForSelector('.zx [data-row="begin"]', { timeout: 120000 });
     // The life begun as quickly as the pages allow (New Game, then each page's way on), to the first scene.
     for (let i = 0; i < 24 && await page.locator('.zx').first().getAttribute('data-template') !== 'scene'; i++) {
-      const on = page.locator('.zx-row', { hasText: /New Game|Set out now/ }).first();
+      const on = page.locator('.zx :is(.zx-row, .zx-mark)', { hasText: /New Game|Set out now/i }).first();
       if (await on.count()) { await on.click(); } else if (await page.locator('.zx-row').count()) {
         await page.locator('.zx-row').first().click();
       }

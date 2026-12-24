@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
+import { Rail } from './support/rail';
 import type { MonoDriver } from './support/mono-driver';
 
 // What Tessary Owes as a player meets it in the page, at a desk and on a phone: chosen from the title page, the notice
@@ -48,6 +49,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('What Tessary Owes in the browser', 
     // Turning away from what was read is putting Look away (what is opened over the place: see Explorer).
     await d.lookAbout();
     await act(d, '^To the Withies');
+    // The compass, where the way was gone by it, is on still (OR-8539): put away, for who is here to talk to.
+    await Rail.rest(page);
     const withies = await page.evaluate(() => document.body.innerText);
     expect(withies).toContain('Withies');
     expect(withies).toContain('Wick');

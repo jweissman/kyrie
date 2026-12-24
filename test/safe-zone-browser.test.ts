@@ -68,10 +68,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the safe zone', () => {
       await p.check('opening');
       await p.to('region__s2_green');
       await p.check('town');
-      await Rail.click(page, '.opens-go'); await p.check('go-open'); await driver.key('Escape');
+      await Rail.open(page, 'go'); await p.check('go-open'); await driver.key('Escape');
       // The book, which the zone had never been checked on: its Back stood 14px from the top (the contact sheet).
-      await driver.mode('i'); await p.check('pack'); await driver.mode('c'); await p.check('character');
-      await page.keyboard.press('e'); await driver.settle();
+      await driver.mode('c'); await p.check('character'); await driver.mode('i'); await p.check('pack');
+      await driver.shut();
       await driver.talk(); await p.check('talk-lens');
       await page.click('.surface .portraits [data-subject="region__s2_merchant"] .portrait');
       await p.check('talk');
@@ -125,6 +125,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the safe zone', () => {
       // A journey made from the scene comes to the country's scene, its way into the town among the acts (no map card).
       await page.waitForSelector('ol.led li', { timeout: 60000 });
       await p.check('town-hex');
+      // The compass walked by is on still (OR-8539): the scene's own four are under it.
+      await Rail.rest(page);
       const into = page.locator('ol.led li', { hasText: 'Fenkeep' }).locator('button').first();
       expect(await into.textContent()).toContain('Fenkeep');
       await into.click();

@@ -25,11 +25,11 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a lens', () => {
       query: '?world=a1&origin=lost' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     await page.click('[data-action="start"]'); await driver.settle();
-    await Rail.click(page, '.rail-mark.opens-go'); await driver.settle();
+    await Rail.open(page, 'go'); await driver.settle();
     await page.locator('.glance .lens [data-act]').first().click(); await driver.settle();
     const stray: string[] = [];
-    for (const part of ['go', 'look', 'wait', 'talk']) {
-      await Rail.click(page, `.rail-mark.opens-${part} >> nth=0`); await driver.settle();
+    for (const part of ['go', 'look', 'wait', 'talk'] as const) {
+      await Rail.open(page, part); await driver.settle();
       await LensPages.every(page, async () => {
         stray.push(...(await page.evaluate(() => [...document.querySelectorAll('.glance .do-col *')].filter(e =>
           // What is seen of a thing is said once above the acts, never among them (Glance's lens-seen), not stray; nor
