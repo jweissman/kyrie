@@ -48,7 +48,9 @@ describe('a row before play', () => {
       { kind: 'options', at: 'saves' }, { kind: 'play' }]);
     expect(options('page').map(a => a.kind)).toEqual(['set', 'set', 'set', 'options']);
     expect(options('dice').map(a => a.kind)).toEqual(['set', 'set', 'set', 'options']);
-    expect(options('saves').map(a => a.kind)).toEqual(['file', 'ball', 'read', 'options']);
+    // A paused game's save file is downloaded there too (OR-8545), so that the encyclopedia is a page on.
+    expect(options('saves').map(a => a.kind)).toEqual(['file', 'ball', 'options', 'options']);
+    expect(options('more').map(a => a.kind)).toEqual(['export', 'read', 'options']);
     expect(acts(EndingPage.of(ending(true)))).toEqual([{ kind: 'again' }, { kind: 'title' }]);
   });
   it('sets what its act names, never what its id says', () => {

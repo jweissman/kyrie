@@ -10,8 +10,8 @@ import { Words } from '../presentation/words';
 // pressed, and none is hidden by a fold or a scroll). ask: its heading; says: what it tells (a thing's kind, an act's
 // rule, what is known in a note); rows: what can be chosen, its way back the last of them, four at most; list: the
 // engine's hint that so many of them, from the first, are one list, scrolled or turned within the menu's place, the
-// rest under it (as a stall's goods); of: the thing or the act it is about, for the sheet to mark; back: the page its
-// way back turns to (none: the scene).
+// rest under it (as a stall's goods); of: the thing, the act or the note it is about, for the sheet to mark; back: the
+// page its way back turns to (none: the scene).
 export interface SheetPage {
   id: string; ask: string; says: string[]; rows: Choice[]; list?: number; of?: string; back?: string;
   // The company by their faces, whose page it is chosen there: the page's rail, never among its rows.
@@ -50,7 +50,9 @@ export class SheetMenu {
       tone: 'company', note: n.kicker, command: `sheet:note:${n.id}` }));
     const pages = this.laid({ ask: Notebook.ask, says: notes ? [notes.line] : [], choices: [...listed, this.options],
       list: listed.length });
-    for (const n of all) { this.lay(pages, `note:${n.id}`, { ask: n.title, choices: this.noted(n), says: this.known(n) }, ''); }
+    for (const n of all) {
+      this.lay(pages, `note:${n.id}`, { ask: n.title, of: n.id, choices: this.noted(n), says: this.known(n) }, '');
+    }
     return this.found(pages, page, [])!;
   }
   // The log's, which is only read: its way back, and Options.
@@ -92,17 +94,18 @@ export class SheetMenu {
       this.options];
   }
   // Each thing carried, a page of its own: what it is, what is done with it, a card's whole picture (OR-8188), and its
-  // entry once the encyclopedia is earned (OR-1243). A flame borne is the body plan's, with nothing done to it here
-  // (PackAlight).
+  // entry once the encyclopedia is earned (OR-1243). A flame borne is no item (PackAlight): the body plan's, with
+  // nothing done to it here.
   private static things(screen: Screen, carried: Choice[]): Choice[] {
     const read = Surfaces.has(screen, 'the_encyclopedia');
-    return carried.filter(c => !c.id.startsWith('alight:')).map(c => {
+    return carried.flatMap(c => {
       const item = screen.items.find(i => i.id === c.id);
-      return { ...c, about: [c.about, item?.packed].filter(Boolean).join(' '), children: [...c.children ?? [],
-        ...item?.plate?.card ? [{ id: `whole:${c.id}`, label: 'See the whole picture', tone: 'item' as const,
+      if (!item) { return []; }
+      return [{ ...c, about: [c.about, item.packed].filter(Boolean).join(' '), children: [...c.children ?? [],
+        ...item.plate?.card ? [{ id: `whole:${c.id}`, label: 'See the whole picture', tone: 'item' as const,
           command: `whole:${c.id}` }] : [],
-        ...read && item ? [{ id: `entry:${item.kind}`, label: 'Its entry in the encyclopedia', tone: 'item' as const,
-          command: `read:${this.entry(item.kind)}` }] : []] };
+        ...read ? [{ id: `entry:${item.kind}`, label: 'Its entry in the encyclopedia', tone: 'item' as const,
+          command: `read:${this.entry(item.kind)}` }] : []] }];
     });
   }
   // Its kind's entry, found there by its id (EncyclopediaHtml.script); a kind with none opens the search for its name.

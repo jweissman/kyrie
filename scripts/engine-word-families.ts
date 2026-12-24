@@ -37,7 +37,7 @@ export class EngineWordFamilies {
       + 'catalog is the authority (an emblem by a thing\'s word, the scene kinds by their words, a view\'s fit by its '
       + 'rule\'s pattern, the voice tables\' lines by their kind)' },
     'requests': { class: 'protocol', why: 'the engine\'s own request grammar (travel:, follow:, focus:page:, '
-      + 'focus:ask:, view:, advance:, prepare:, exit:, ward:, light:, mend:, a fold\'s id), read in the layer that '
+      + 'focus:ask:, view:, sheet:, advance:, prepare:, exit:, ward:, light:, mend:, a fold\'s id), read in the layer that '
       + 'writes it' },
     'row-ids': { class: 'protocol', why: 'a row\'s id under its way\'s or group\'s (<exit>/<key>), and the story\'s '
       + 'own mark: the engine\'s id hierarchy, read where it is made' },
@@ -145,6 +145,7 @@ export class EngineWordFamilies {
     ['src/frame/place-ways.ts', /startsWith\(`\$\{exit\}\/`\)/, 'row-ids'],
     ['src/frame/row-depth.ts', /\[A-Z\]|\(what\|where/, 'agreement'],
     ['src/frame/scene-told.ts', /\[\.!\?\]/, 'shaping'],
+    ['src/frame/sheet-menu.ts', /'sheet:'/, 'requests'],
     ['src/frame/threads.ts', /focus:page:/, 'requests'],
     ['src/frame/trade-use.ts', /\(for\|to\)/, 'shaping'],
     ['src/ui/choice-grouping.ts', /\\S\/\.test\(data\.choice\)/, 'shaping'],
