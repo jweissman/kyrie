@@ -91,6 +91,23 @@ describe('a journey led', () => {
     };
     expect({ held: await again('held'), followed: await again('toward') }).toEqual({ held: true, followed: false });
   });
+  // Nor from somewhere else, once it has been led for the aim held: the store had been led to from the green, from the
+  // woods' edge and from the shrine in turn, once from each (gold-rounds-b, a commoner of pufopude: OR-10869). The aim
+  // followed may be led on from wherever the company stands.
+  it('is led once from anywhere for an aim only held, with nothing done since', async () => {
+    const held = async (why: 'held' | 'toward') => {
+      const t = await Tiny.start(row, { horizon: ['inhabitants'] });
+      for (const step of ['go(t__slope,t__ride)', 'go(t__door,t__store)', 'go(t__door,t__ride)', 'go(t__slope,t__stones)']) {
+        await t.perform(step);
+      }
+      LedAgain.led(t.campaign, [lead('travel:t__store', why)], []);
+      await t.perform('travel:t__store');
+      await t.perform('go(t__door,t__ride)');
+      const way = { choice: 'x', command: 'travel:t__store', kind: 'travel', whys: [why] } as unknown as Candidate;
+      return LedAgain.hold(t.campaign, 't__ride', [way])[0]!.held === true;
+    };
+    expect({ held: await held('held'), followed: await held('toward') }).toEqual({ held: true, followed: false });
+  });
   // The company's meals are no part of its story: a ration eaten on each day's walk had counted as something come of
   // it, and the landing and the barrow led to each other three times over (a mage's first hour on s0).
   it('is counted as led again though a ration was eaten on the way', async () => {
