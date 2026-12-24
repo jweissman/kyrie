@@ -9,8 +9,8 @@ import { DoableJourneys } from '../../../src/presentation/doable-journeys';
 // Feature pins: see test/features/choice/consequence.pin.test.ts. World › The town leads out (the owner, 1 December:
 // the reference town may give one grounded lead per adventure province, seen in town, asked of one person, only after
 // the company's first return from the deep; data/generation/town/notice.kyrt's returnlead, RegionGates.leads). The
-// reference life on s0 (TwoExpeditions): down under the stones and back, met at the board; then on the green a
-// pedlar's cart of Lull cloth, half of it unravelled, which Finnan is asked about. She tells of the Lull and gives no
+// reference life on s0 (TwoExpeditions): down under the stones and back, and on the green, come home, a pedlar's cart
+// of Lull cloth, half of it unravelled, which Finnan is asked about. She tells of the Lull and gives no
 // map (hers had earned the world map unsaid: OR-9746). Its aim is the way in, which a gold-follower is led to, where
 // the Lull is installed (Frontier.province): its way within the first town's own hex, a track off the old woods
 // hidden until she tells of it (OR-8125), not its gate hexes off. Before the first return the green shows nothing of
@@ -21,12 +21,15 @@ describe('World › The town leads out', () => {
   it('after the first return, a sign on the green is asked of one person, and its aim leads a life into the province',
     async () => {
       const w = await TwoExpeditions.start({ follow: true, census: true });
-      await w.first(); await w.back('main');
+      const seen = () => w.steps.map(x => x.told.join(' ')).filter(x => /handcart|Lull/.test(x)).join(' ');
+      await w.first();
       // The start stays empty: nothing of the province was seen in the town before the first return.
-      expect(w.steps.filter(x => /handcart|Lull/.test(x.told.join(' '))).map(x => x.label)).toEqual([]);
+      expect(seen()).toBe('');
+      await w.back('main');
       w.trip = 'lead';
       await w.to('green');
-      expect(w.said()).toMatch(/A pedlar[’']s handcart stands on the landing at Streamhold/);
+      // On the landing from the homecoming itself, on the way to the inn, met there or not (OR-8125).
+      expect(seen()).toMatch(/A pedlar[’']s handcart stands on the landing at Streamhold/);
       await w.to('taproom');
       await w.act('^Ask Finnan about the unravelled cloth');
       const told = w.steps.at(-1)!.told.join(' ');

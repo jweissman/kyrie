@@ -73,7 +73,7 @@ export class RegionGates {
       return KyrTemplates.group(TownReturn.template, 'returnlead', { t, id: `${room}_lead`, room, who, beyond: `${room}_beyond`,
         after, hostafter: before ? ` and ${this.reached(before, 'party')}` : '',
         seen: q(lead.seen.replaceAll('{heart}', heart)), title: q(`Ask {${who}} about ${lead.about}`),
-        asking: q(`Ask at {${SettlementWriter.standing(region, s, lead.ask)}} about ${lead.about}.`),
+        standing: SettlementWriter.standing(region, s, lead.ask), about: lead.about,
         says: q(lead.says.replaceAll('{who}', `{${who}}`)), aim: q(this.aim(country, host, p.name)),
         way, host, reached: this.reached(p, 'party'), reachedby: this.reached(p, 'actor'), wayname: q(`the way to ${p.name}`),
         track: q(`the ${country.side} track toward ${p.name}`),
