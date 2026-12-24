@@ -73,7 +73,8 @@ export class QuantityProvinces {
     if (!lead) { return undefined; }
     said = await this.go(r, said, s.campaign.world.one('at', lead.who)!);
     const about = Countries.provinces.find(c => c.id === lead.country)!.lead!.about;
-    const way = await TalkWay.find(r, said, o => this.plain(o.label).endsWith(`about ${about}`));
+    const first = await this.asked(r, said, about);
+    const way = first.o ? first : await this.asked(r, await this.answered(r, first.said, lead.who), about);
     if (!way.o) { return undefined; }
     said = await this.act(r, way.said, way.o);
     const aim = `region__${Provinces.room(lead.country)}_lead_aim`;
@@ -89,6 +90,19 @@ export class QuantityProvinces {
       said = await this.act(r, said, next);
     }
     return ways.includes(this.at(s)) ? lead.country : undefined;
+  }
+  private static asked(r: Runner, said: Said, about: string): Promise<{ said: Said; o?: Offered }> {
+    return TalkWay.find(r, said, o => this.plain(o.label).endsWith(`about ${about}`));
+  }
+  // Whoever has a question of their own to put first offers nothing but its answers: answered, by the first of them, as
+  // a player would before asking anything (s0's Levan, spoken to for the first time since the company went under the
+  // stones, asks what it wanted there, and the lead asked of him was never found).
+  private static async answered(r: Runner, said: Said, who: string): Promise<Said> {
+    if (!r.session.campaign.world.test({ kind: 'call', name: 'asks', args: [who, 'party'] })) { return said; }
+    // (Greeted already, as the search for the lead greets them: turned to, not greeted again.)
+    const talk = await r.ask(JSON.stringify({ act: `talk:${who}` }));
+    const answer = 'error' in talk ? undefined : TalkWay.rows(talk).find(x => !/^Take your leave/.test(x.label));
+    return 'error' in talk || !answer ? said : this.act(r, talk, answer);
   }
   private static at(s: PlaySession): string { return s.campaign.world.one('at', 'party') ?? ''; }
   private static plain(text: string): string { return text.replace(/[‘’]/g, "'"); }
