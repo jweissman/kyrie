@@ -246,5 +246,6 @@
   image-rendering: pixelated; image-rendering: crisp-edges; }
 .zx-console-line { min-width: 0; flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; }
 /* The way to the party's aside (DR-382): three lines in a cell of the console line's right, by the diamond's, in its dim
-   ink (.zx-mark), bright where what it unfolds holds something new. */
+   ink (.zx-mark), two spaces from the line, bright where what it unfolds holds something new. */
+.zx-game { margin-left: 2ch; }
 .zx-game.holds { color: var(--zx-bright); }

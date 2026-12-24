@@ -91,22 +91,23 @@ describe('surfaces earned', () => {
     expect(Earned.has([], 'lens_look')).toBe(false);
   });
 });
-// Every client alike: the terminal's keys for a lens and the map only once each is earned.
+// Every client alike: the terminal's keys for a lens and the map only once each is earned; P, the party's aside
+// (DR-382), from the start.
 describe('the terminal\'s keys, by what is earned', () => {
   it('offers no lens and no map before they are earned, and the lenses once they are', () => {
     const keys = (surfaces?: Surface[]) => Object.keys(TerminalMenus.scene({ first: [], all: [],
       ...surfaces ? { surfaces } : {} }).keys ?? {}).sort().join('');
-    expect(keys([])).toBe('acos');
-    expect(keys([...Earned.lenses])).toBe('acglostw');
-    expect(keys()).toBe('acglmostw');
+    expect(keys([])).toBe('acops');
+    expect(keys([...Earned.lenses])).toBe('acglopstw');
+    expect(keys()).toBe('acglmopstw');
   });
   // With the engine's rail (OR-1880), the compass's G from the start, and the lenses it holds.
   it('offers the compass from the start, and a lens as the rail holds it', () => {
     const keys = (lenses: RailLens[]) => Object.keys(TerminalMenus.scene({ first: [], all: [], surfaces: [],
       rail: { fold: 'folded', lenses, tools: ['compass', 'book'], diamond: [], unfolded: false, drawn: true } }).keys ?? {})
       .sort().join('');
-    expect(keys([])).toBe('acgos');
-    expect(keys(['look'])).toBe('acglos');
+    expect(keys([])).toBe('acgops');
+    expect(keys(['look'])).toBe('acglops');
   });
 });
 // The oracle's reach (OR-1245: "or accessible through oracle"): the report says what is earned and how to earn the
