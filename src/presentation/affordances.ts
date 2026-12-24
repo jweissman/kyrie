@@ -634,7 +634,9 @@ export class Affordances {
   private static candidate(c: Choice, at: { kind: Kind; whys: Why[]; r: Reading; subject?: string; exit?: string;
     notes?: Candidate['notes']; leaves?: Candidate['leaves']; sale?: string; command?: string; for?: string; visited?: boolean;
     pointed?: boolean }): Candidate {
-    const command = at.command ?? this.command(c);
+    // A talk whose first row is a question asked already stands for what it is led for, not yet asked: dropped as a
+    // question asked again (Promotion.allowed), it had hidden the aim's own, and the page said that nothing bore on it.
+    const row = at.command ?? this.command(c), command = row && at.for && at.r.again?.has(row) ? at.for : row;
     // Done here already, and going nowhere, it is not the way toward the aim: the speaking door listened at, and
     // listened at again, had kept the gold (the owner, 12 November: never round a loop that advances nothing).
     // Nor a grave act, which the gold would have the company guess at (see command).

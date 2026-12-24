@@ -60,7 +60,10 @@ export class HeldLead {
   private static other(campaign: CampaignView, screen: Screen, at: Waiting): Promoted | undefined {
     const followed = screen.aims?.find(a => a.followed), waits = at.continuance?.kind === 'frontier' && !at.s.down;
     if (!followed || !waits || this.open(campaign, screen, followed.id)) { return undefined; }
-    const open = (screen.aims ?? []).find(a => !a.followed && this.open(campaign, screen, a.id));
+    // Never one set aside for the aim that waits now: the spiders' nest to be burnt, with nothing to burn it, and the
+    // finding of one's feet had been taken up in turn, from the brood-chamber to the green and back, for thirty acts.
+    const aside = new Set(campaign.following?.aside);
+    const open = (screen.aims ?? []).find(a => !a.followed && !aside.has(a.id) && this.open(campaign, screen, a.id));
     return open && HeldActs.follow({ ...screen, aims: [open] });
   }
   // Whether an aim held, were it followed, has a step the company can take now: somewhere to go or something to do,
