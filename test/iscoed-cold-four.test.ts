@@ -71,12 +71,13 @@ describe('the golden route, after the fourth cold play', () => {
       .toMatch(/^You make a noise at the way into the hall of the bones.*The ghouls come at you without a sound\.$/);
     expect(text(at('region__w8_barrow_chamber'))).toContain('The rats are here, each a brown rat of the barns');
   });
-  // Defect 19: the torch had gone out in the fight with no word, and the dark come on after it.
-  it('says the torch went out in the fight', () => {
-    // (It gives out in the search at the stair's foot now, before the lich's fight, on the longer way down.)
-    const after = told.find(s => s.at === 'region__w8_halls_stair_foot' && s.moment === 'outcome'
-      && text(s).includes('gutters out'));
-    expect(text(after)).toMatch(/Your torch gutters out\.[\s\S]*It is pitch dark/);
+  // Defect 19: the torch had gone out in the fight with no word, and the dark come on after it. (A torch's own last
+  // words, and the dark that comes on, are test/torch-out's. Here the candle now gives out first, over the glyph in the
+  // treasury, and Carlin's burns on: the fights before it are fewer rounds, 28 December, OR-3304.)
+  it('says a light went out, in the telling of the act it went out in', () => {
+    const after = told.find(s => s.at === 'region__w8_grave_treasury' && s.moment === 'outcome'
+      && text(s).startsWith('You look closely at the shimmering glyph'));
+    expect(text(after)).toMatch(/Your candle burns down to nothing\./);
   });
   // CL-44, defects 22–24: no label before the king's own paragraph; his crown lifted, he comes; and the way out of
   // the barrow is one act, not seven.

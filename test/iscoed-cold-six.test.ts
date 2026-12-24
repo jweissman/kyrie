@@ -30,7 +30,7 @@ describe('the golden route, after the sixth cold play', () => {
     const text = (s: Said) => s.scene.lines.join(' ');
     for (let n = 0; n < 12 && last!.moment === 'fight' && !text(last!).includes('You cannot move.'); n++) {
       const rows = [...last!.offer.primary, ...last!.offer.rest];
-      const guard = ['fight:defend', 'fight:wait'].map(x => rows.find(o => o.id.startsWith(x))).find(Boolean);
+      const guard = ['fight:wait'].map(x => rows.find(o => o.id.startsWith(x))).find(Boolean);
       const s = await r.ask(JSON.stringify({ act: guard?.id ?? 'fight:auto' }));
       if ('error' in s) { throw new Error(s.error); }
       last = s;

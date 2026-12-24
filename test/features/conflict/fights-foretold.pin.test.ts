@@ -99,9 +99,13 @@ describe('Conflict › One fact, one reckoning', async () => {
     expect(hurt.row.danger).not.toBe(whole.row.danger);
     expect(hurt.row.cause).toBe('Wenna Hale is down and you are hurt');
     expect(hurt.row.text).toMatch(/^Now that Wenna Hale is down and you are hurt, /);
-    // The parley's failure, the row and the banner's reading: one reckoning, the same words of why.
+    // The parley's failure, the row and the banner's reading: the same words of why. The failure is the other fight,
+    // begun by them (ChoiceFight), so its word may be the worse, never the kinder (28 December: beyond Tam at four
+    // where they fall on him, could be lost where he strikes first).
     expect(hurt.parley.length).toBeGreaterThan(0);
-    expect(hurt.parley.every(p => p.danger === hurt.row.danger && p.cause === hurt.row.cause)).toBe(true);
+    const worst: readonly string[] = ['slight', 'fair', 'hard', 'grave', 'deadly'];
+    expect(hurt.parley.every(p => worst.indexOf(p.danger) >= worst.indexOf(hurt.row.danger)
+      && p.cause === hurt.row.cause)).toBe(true);
     expect(hurt.there).toBe(hurt.row.danger);
     expect(read().row.cause).toBe(hurt.row.cause);
     Company.set(c, n => /Wenna/.test(n) ? 13 : 16);

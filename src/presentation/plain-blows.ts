@@ -1,5 +1,7 @@
 import type { Command } from '../model';
 import type { Battle } from '../battle';
+import { Content } from '../content';
+import { HeavyBlow } from '../heavy-blow';
 import { Tactics } from '../tactics';
 
 // The blow a player who only ever presses Attack strikes: the first of the company's own weapon attacks the fight
@@ -10,16 +12,24 @@ import { Tactics } from '../tactics';
 // plays its fights both ways by turns (DangerSense), and a calibration holds its words to each (ForecastCalibration).
 // One who casts plays as the game's tactics do, plainly or not: the obvious row of a calling of spells is a spell, and
 // a sixteenth-level mage striking with a staff had made the Eye's dragon lost where the party wins it eight fights in
-// ten (test/the-eye).
+// ten (test/the-eye). But no one who plays plainly guards against a heavy blow, casting or not: a lone cleric had been
+// told of a ghoul as a fight she should win, on fights that turned every blow it gathered (28 December: 57 of 60, and
+// 27 before it gathered any).
 export class PlainBlows {
   static readonly kinds: ReadonlySet<string> = new Set(['melee', 'ranged', 'attack']);
   static of(legal: readonly Command[]): Command | undefined {
     return legal.find(c => PlainBlows.kinds.has(c.ability));
   }
-  // The plain blow of whoever acts now, where they strike plainly (none for one who casts: the tactics' turn).
+  // The plain blow of whoever acts now, where they strike plainly (none for one who casts: the tactics' turn, but with
+  // no guard raised against a blow gathered).
   static turn(battle: Battle, legal: readonly Command[]): Command | undefined {
     const view = battle.view, f = view.combatants.find(c => c.id === view.actor);
-    return f && PlainBlows.casts(f) ? undefined : PlainBlows.of(legal);
+    if (!f || !PlainBlows.casts(f)) { return PlainBlows.of(legal); }
+    return HeavyBlow.gathering(view.combatants, f.team).length ? PlainBlows.unguarded(battle, legal) : undefined;
+  }
+  private static unguarded(battle: Battle, legal: readonly Command[]): Command | undefined {
+    const rest = legal.filter(c => { const a = Content.ability(c.ability); return !a || !HeavyBlow.guards(a); });
+    return rest.length ? Tactics.choose(battle.view, battle.plain(rest)) : undefined;
   }
   static casts(f: { maxMana?: number; maxSlots?: number[] }): boolean {
     return (f.maxMana ?? 0) > 0 || (f.maxSlots ?? []).some(n => n > 0);
