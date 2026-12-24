@@ -217,11 +217,6 @@
   // rule woken as the company moves; the meeting's below read what it set (due), never where the company is.
   Relation {t}_due(group).
   Rule {t}_home when at(party, {house}) and {t}_deepest(party) >= 1 and not {t}_due(party) { Assert {t}_due(party). }
-  // Come home from it, to the green or the board's house, met there or not (back): what the town gives of the country
-  // round is seen from then (returnlead). A life with something to sell or a wound to mend goes to the store or the
-  // shrine first, and had been back down the deep twice before it was met at the inn and shown a way anywhere else.
-  Relation {t}_back(group).
-  Rule {t}_came_back when (at(party, {t}_green) or at(party, {house})) and {t}_deepest(party) >= 1 and not {t}_back(party) { Assert {t}_back(party). }
   // The first return met (hail), the matter set (stake), the one thing the Company stands (kit), and the rescue (saved).
   Relation {t}_hail(group). Relation {t}_stake(group). Relation {t}_kit(group). Relation {t}_kit_hand(group).
   Relation {t}_blessed(group). Relation {t}_found(group). Relation {t}_saved(group). Relation {t}_dead(group). Relation {t}_fetched(group). Relation {t}_let_by(group). Relation {t}_stood(group).
@@ -356,27 +351,28 @@
   Entity {t}_ward_{b}_known: fact "{bandup} will not come at one marked with the shrine's ash, and break once half of them are down.".
   Rule {t}_ward_{b} when {t}_blessed(party) and together(party, {b}) and able({b}) and not {t}_let_by({b}) says "{bandup} catch the ash on your brow and draw back. They will not come at you while it is there." teaches {t}_ward_{b}_known { Assert {t}_let_by({b}). }
 // What the reference game's first town gives of the provinces, written by RegionGates (src/world/region-gates.ts:
-// leads) and set down with the first return (src/world/town-return.ts), for each province of the country that has a lead
-// (data/adventures/countries.json; the owner, 1 December: one grounded lead per province, asked of one person, only
-// after the company's first return from the deep, so the start stays empty): once it has come home ({t}_back), met at
-// the board or not. One at a time, the nearest first: each is seen on the green once the company has been to the way in
-// of the one before it ({after}). Seen, it is an aim to ask about it where {who} is found ({standing}: OR-8125; a sign
-// seen and no more had been walked past, home after home), and it can be asked of {who}, who says what the town knows
-// of it ({!says}): the province's heard fact ({beyond}) is known from then, with its way in {room} on the map, and the
-// company's aim is to go there ({!aim}). None gives a map: the first had given
-// a map of the district for the way across the country, which earned the world map unsaid once the way in lay in the
-// town's hex (OR-9746). {t} the town's id; {id} the lead's;
-// {!seen} what is seen on its heart (the green, or a landing: its founding's); {!title} what is asked.
-// Its way in within the town's own hex (OR-8125), {way}: a place of the town's wild ({!wayname}), off its open place
-// {host} by a track ({!track}) hidden until the lead tells of it ({way}_known, {!wayfact}), where the province is
-// entered as at its gate {room} (Frontier.province); the aim leads there, and either reached ({reached}, {reachedby}
-// as the one who asks) is the lead's way in reached. Found without the lead too (OR-9520): a waymark at {host}, noticed
-// by the company's watch, once it is back from the deep and until the track is known. One at a time a place: each once
+// leads) and set down with the first return (src/world/town-return.ts), for each province of the country that has a
+// lead (data/adventures/countries.json; the owner, 1 December: one grounded lead per province, asked of one person,
+// only after the company's first return from the deep, so the start stays empty): once it stands on the green with a
+// level of the deep reached ({t}_deepest), met at the board or not: a life with something to sell or a wound to mend
+// had been back down the deep twice before it was met at the inn and shown a way anywhere else. One at a time, the
+// nearest first: each is seen on the green once the company has been to the way in of the one before it ({after}).
+// Seen, it is an aim to ask about it where {who} is found ({standing}: OR-8125; a sign seen and no more had been walked
+// past, home after home), and it can be asked of {who}, who says what the town knows of it ({!says}): the province's
+// heard fact ({beyond}) is known from then, with its way in {room} on the map, and the company's aim is to go there
+// ({!aim}). None gives a map: the first had given a map of the district for the way across the country, which earned
+// the world map unsaid once the way in lay in the town's hex (OR-9746). {t} the town's id; {id} the lead's; {!seen}
+// what is seen on its heart (the green, or a landing: its founding's); {!title} what is asked. Its way in within the
+// town's own hex (OR-8125), {way}: a place of the town's wild ({!wayname}), off its open place {host} by a track
+// ({!track}) hidden until the lead tells of it ({way}_known, {!wayfact}), where the province is entered as at its gate
+// {room} (Frontier.province); the aim leads there, and either reached ({reached}, {reachedby} as the one who asks) is
+// the lead's way in reached. Found without the lead too (OR-9520): a waymark at {host}, noticed by the company's watch,
+// once it has been back at the board's house ({t}_due) and until the track is known. One at a time a place: each once
 // the way in before it off that same place has been reached ({hostafter}), whichever the town leads to meanwhile.
 --- returnlead
   Relation {id}_led(group).
   Entity {id}_seen: fact {!seen}.
-  Observe {id}_sign at {t}_green as sign when {t}_back(party){after} and not {reached} and not {id}_led(party) {!seen} teaches {id}_seen.
+  Observe {id}_sign at {t}_green as sign when {t}_deepest(party) >= 1{after} and not {reached} and not {id}_led(party) {!seen} teaches {id}_seen.
   Objective {id}_asking when knows(party, {id}_seen) and not {id}_led(party) and not {!reached} toward {who} "Ask at {{standing}} about {about}.".
   Topic {id}_ask with {who} {!title} when knows(actor, {id}_seen) and not {id}_led(actor) and not {reachedby} once {
     Says {!says}.
@@ -387,7 +383,7 @@
   Passage {way}_track {!track} is path between {host} and {way} taking 30 minutes hidden until {way}_known.
   Entity {way}_known: fact {!wayfact}.
   Observe {way}_scene at {way} as fixture when true {!wayscene}.
-  Observe {way}_mark at {host} as sign against dc_easy when {t}_back(party){hostafter} and not {reached} and not knows(party, {way}_known) {!waymark} teaches {way}_known.
+  Observe {way}_mark at {host} as sign against dc_easy when {t}_due(party){hostafter} and not {reached} and not knows(party, {way}_known) {!waymark} teaches {way}_known.
 // The Pendles' arcs (OR-7452; the owner, 4 December: "always have at least a few stories … a paragon quest that grants
 // a perk, a turn in a personal arc quest, a dramatic death or exit from the stage — although if you intervene they can
 // live a quiet life"). The Company's own are a family: {vetname} the mother, {lostname} the son who was overdue below,
