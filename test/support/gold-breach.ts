@@ -61,12 +61,13 @@ export class GoldBreach {
     return { at: Knowing.here(c) ?? '', ...gold ? { gold: gold.label } : {}, ...aim ? { aim } : {} };
   }
   // The marks the gold never carries: a trap risked, what cannot be undone, a way with no coming back to what is
-  // beyond the company (Guarded.over); and a fight asked again before it is taken (it could be lost, or could fell the
-  // one who plays: Marks.asks). A drop looked down first, nothing below it that could, is the aim's way on, and its
-  // row says what it is (the gold goes on to where the aim is: World › One thread of gold to the help goes down one).
+  // beyond the company (Guarded.hostile); and a fight asked again before it is taken (it could be lost, or could fell
+  // the one who plays: Marks.asks). A drop looked down first, nothing below it that could, is the aim's way on, and
+  // its row says what it is (the gold goes on to where the aim is: World › One thread of gold to the help goes down
+  // one).
   static readonly grave: ReadonlySet<string> = new Set(['trap', 'grave']);
   private static fatal(c: Campaign, gold: Promoted[], screen: Screen): string | undefined {
-    const ends = (a: Promoted) => screen.exits.some(e => e.id === a.exit && Guarded.over(c, e.destination.id));
+    const ends = (a: Promoted) => screen.exits.some(e => e.id === a.exit && Guarded.hostile(c, e.destination.id));
     const bad = gold.find(a => a.marks.some(m => this.grave.has(m.kind) || (m.kind === 'fight' && m.ask)
       || (m.kind === 'one-way' && ends(a))));
     return bad && `gold on ${bad.label}, which says: ${bad.marks.map(m => m.said).join(' ')}`;

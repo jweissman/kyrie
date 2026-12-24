@@ -427,14 +427,14 @@ export class AimContinuity {
   // A row whose own words ask a fight again before it is joined, one that could be lost or fell the one who goes
   // (Marks.asks): the way down from the back-stone, the halls' foot reckoned hard with the monk who could fall there
   // since the reckoning plays plain blows too (OR-10310), had been gold (GoldBreach's fatal). A drop made safe to go
-  // down (the ore pass, looked down first) stays the step; but not one with something in wait below it that is beyond
-  // the company (Guarded.over), with no coming back. A fight it should win, however hard, is no reason to turn round,
-  // its row saying what waits: refused, the aim had led talirawe's warrior from the ore pass out of the deep and in
-  // again.
+  // down (the ore pass, looked down first) stays the step; but not one with something in wait below it that the page
+  // leads into no fight with (Guarded.hostile), there being no coming back. A fight a company should win is no reason
+  // to turn round, the drop's row saying that something waits: refused, the aim had led talirawe's warrior from the
+  // ore pass out of the deep and in again.
   private static risks(campaign: CampaignView, screen: Screen, a: Pick<Promoted, 'marks' | 'exit'> | undefined): boolean {
     const has = new Set(a?.marks.map(m => m.kind)), to = screen.exits.find(e => e.id === a?.exit)?.destination.id;
     return !!a?.marks.some(m => m.kind === 'fight' && !!m.ask)
-      || (has.has('one-way') && has.has('lurks') && !!to && Guarded.over(campaign, to));
+      || (has.has('one-way') && has.has('lurks') && !!to && Guarded.hostile(campaign, to));
   }
   private static aside(campaign: CampaignView, screen: Screen,
     at: { lead: AimLead; gold?: Promoted; back?: Screen['exits'][number]; eligible: Candidate[] }): boolean {

@@ -85,17 +85,22 @@ export class Marks {
   // Whether a fight is asked before it is begun: one that could be lost, or one in which the one who plays fell in a
   // fight the reckoning played out (DangerSense's mortal; OR-322). The quantity gate's census reads this one rule.
   static asks(r: { danger: string; mortal?: boolean }): boolean {
-    return this.beyond(r) || !!r.mortal;
+    return r.danger === 'grave' || r.danger === 'deadly' || !!r.mortal;
   }
-  // Whether it is beyond the company: more likely lost than it should risk, however it goes for the one who plays.
-  private static beyond(r: { danger: string }): boolean { return r.danger === 'grave' || r.danger === 'deadly'; }
-  // A way into a room whose dwellers, drawn out, the company reckons beyond it (by its acts: the draw-out's fight) is
+  // Whether the page keeps from leading to it: beyond the company, or one that someone alone could fall in
+  // (DangerSense.shuns).
+  private static shuns(r: { danger: string; mortal?: boolean }, party: readonly { hp: number }[]): boolean {
+    return r.danger === 'grave' || r.danger === 'deadly' || (!!r.mortal && party.filter(m => m.hp > 0).length < 2);
+  }
+  // A way into a room whose dwellers, drawn out, it is kept from (by its acts: the draw-out's fight; shuns) is
   // never led, as a fight the page asks of is not (OR-412): gone round, or in by the company's own choice. A
   // lone mage of four hit points come over the hills had been led into the robbers' camp, "unvisited", and the
   // forecourt's dead killed her there (OR-2092).
   // A way into a band heard from here that falls on whoever comes in is marked so (heard) and reckoned on its going,
   // but still led: withheld, the aim led back to it from outside, round and round (OR-2761); a ward is led before it.
-  static dreaded(acts: readonly Act[]): boolean { return this.drawn(acts, r => this.beyond(r)); }
+  static dreaded(acts: readonly Act[], party: Screen['party']): boolean {
+    return this.drawn(acts, r => this.shuns(r, party));
+  }
   // As dreaded, of a fight there that would be asked before it is begun, a hard one too: what a ward is raised before.
   static braced(acts: readonly Act[]): boolean { return this.drawn(acts, r => this.asks(r)); }
   private static drawn(acts: readonly Act[], is: (r: NonNullable<Act['reckoned']>) => boolean): boolean {

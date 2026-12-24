@@ -38,7 +38,7 @@ describe('Conflict › A band heard below, reckoned on the way down', () => {
     expect(go!.reckoned!.text).toMatch(/^By the sound of it/);
     // Still a way, not a risk withheld from the lead: withheld, the aim had led back to it from outside, round and
     // round (OR-2761); a ward is led before it instead (Character › A ward before).
-    expect(Marks.dreaded(exit.acts)).toBe(false);
+    expect(Marks.dreaded(exit.acts, screen.party)).toBe(false);
     expect(go!.risk).toBeUndefined();
     const [ways] = Marks.on(screen, [ChoiceList.ways(screen.exits)]);
     const marks = down(ways!.choices).flatMap(c => c.marks ?? []).map(m => m.kind);
