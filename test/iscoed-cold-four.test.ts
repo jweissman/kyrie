@@ -47,7 +47,8 @@ describe('the golden route, after the fourth cold play', () => {
   // Defect 13: a room's things had been in its acts alone.
   it('says what lies in a room the first time it is come to', () => {
     // (The long passage is fought into since OR-1234, its keeper set across the way: it is told as a fight.)
-    expect(text(at('region__w8_barrow_chamber'))).toContain('You see a bone flute and a small heart-cut topaz.');
+    // (The dark vessel is a thing of the room since OR-10873, and no longer one of those who stand in it.)
+    expect(text(at('region__w8_barrow_chamber'))).toContain('You see a dark vessel, a bone flute and a small heart-cut topaz.');
     expect(text(at('region__w8_barrow_back_stone'))).toContain('You see scattered coins, a damp notebook and a rotted pack.');
   });
   // Defect 17: a fight had opened on a line of hit points, and an ossuary on "The snakes are here."
