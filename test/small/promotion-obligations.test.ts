@@ -22,6 +22,10 @@ const busy = () => [cand('notice', 'act', ['own'], { subject: 'notice' }), cand(
   cand('meal', 'eat', ['hungry']), cand('bed', 'camp', ['night'])];
 
 describe('the four, by obligation', () => {
+  it('tends one badly hurt by the company\'s own cure before another\'s for coin, whichever the scene has first (OR-11120)', () => {
+    const priest = cand('priest', 'talk', ['hurt'], { subject: 'priest' }), cure = cand('mend:hob', 'tend', ['hurt']);
+    expect(four([priest, cure])).toEqual(['mend:hob', 'priest']);
+  });
   it('keeps a sale inside a talk by its offer even when the commands suggest the opposite (OR-7530)', () => {
     const sale = 'barter(ring)', take = 'sell_story(chest)';
     const trader = cand('aldred', 'talk', ['spoils'], { sale, leaves: { spoils: sale } });
