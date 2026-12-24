@@ -156,7 +156,8 @@ export class Items {
         && store.catalog.get(i.definition).slot === slot);
       (to.state.inventory ??= []).push({ ...item, equipped: free });
       lease.commit(lease.creatures);
-      return [{ type: 'gain', turn: 0, actor: owner, target: recipient, detail: label ?? store.catalog.get(item.definition).name }];
+      return [{ type: 'gain', turn: 0, actor: owner, target: recipient,
+        detail: label ?? store.catalog.get(item.definition).name, item: id }];
     } finally { lease.release(); }
   }
   // An item out of its carrier's hands: set down, given, sold, put away or used up, as the action says it was; the

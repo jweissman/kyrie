@@ -14,11 +14,11 @@ Module origin "The wager" {
   Observe wager at approach as feature when watch(clock) < 1 "Last night in {home} you bet twelve coin that you would go down into {work} and come out again. A bell has hung inside the door there for a hundred years, and you are to bring it back.".
   Relation wagerPaid(group).
   Item door_bell "the bell from the door" is bell at delving.
-  Observe bell_hangs at delving when at(door_bell, delving) "A small green bell hangs just inside, from a new nail. Someone has been here before you, and hung it up again.".
+  Observe bell_hangs at delving when at(door_bell, delving) "A small green bell hangs just inside, from a new nail. It has been taken down before, and hung up again.".
   Objective wager_go when not carries(party, door_bell) and not wagerPaid(party) toward delving "Twelve coin says you will not go down into {work} and bring out the bell that hangs there.".
   Objective wager_back when carries(party, door_bell) and not wagerPaid(party) toward keeper "You have the bell. Take it to {keeper}, who holds the money.".
   Topic wager_won with keeper "Put the bell on the counter" when carries(actor, door_bell) and not wagerPaid(actor) once {
-    Says "{keeper} rings it once, and the room goes quiet. Twelve coin are counted out on the counter.".
+    Says "{keeper} rings {door_bell} once, and the room goes quiet. Twelve coin come over the counter.".
     On discuss { Assert wagerPaid(actor). Increase quantity(actor, gold) by 12. Give door_bell to keeper. }
   }
 {then}  Milestone m_wager "won the wager at {home}" worth 100 when wagerPaid(party).

@@ -53,24 +53,29 @@ export class CombatPresenter {
   // What one gains, said as the thing it is: a level with its hit points, one thing taken into the hands ("Ivo gains 1
   // the deeds of the held", "Ama gains 1 Davy's red coat" are things taken, not counts gained), one of a kind the
   // catalogue names ("Lantern": "Ilse gains 1 Lantern" beside "a lantern" in the same turn, S3-0, GR-10), else a count.
-  private static gained(event: { detail?: string; amount?: number; trait?: string }, target: string): string {
+  private static gained(event: { detail?: string; amount?: number; trait?: string; item?: string },
+    target: string): string {
     // A perk, a feat or a gift taken up says what it changed: "Tam: Bearing (Charisma +1)." (OR-10881).
     const trait = event.trait ? Traits.of(event.trait) : undefined, changed = trait && PerkText.changes(trait);
     if (changed) { return `${target}: ${trait!.name} (${changed}).`; }
     const what = event.detail ?? '';
     switch (this.gotten(event)) {
       case 'none': return `${target}: ${what}.`;
+      case 'handed': return `${target} has ${this.thing(what)} now.`;
       case 'level': return `${target} reaches ${what} (+${event.amount} HP).`;
       case 'taken': return `${target} takes ${this.theirs(what)}.`;
       case 'one': return `${target} takes ${Words.article(what.toLowerCase())}.`;
       default: return `${target} gains ${event.amount} ${this.counted(event)}.`;
     }
   }
-  // What a gain's line says it is (see gained): nothing counted, a level, a thing taken by its name's article or owner,
+  // What a gain's line says it is (see gained): nothing counted, a thing handed over (Items.transfer), a level,
+  // a thing taken by its name's article or owner,
   // one of a kind the catalogue names, or a count.
-  private static gotten(event: { detail?: string; amount?: number }): 'none' | 'level' | 'taken' | 'one' | 'count' {
+  private static gotten(event: { detail?: string; amount?: number; item?: string }):
+    'none' | 'handed' | 'level' | 'taken' | 'one' | 'count' {
     const what = event.detail ?? '';
-    return event.amount === undefined ? 'none' : what.startsWith('level ') ? 'level' : this.taken(event) ? 'taken'
+    if (event.amount === undefined) { return event.item ? 'handed' : 'none'; }
+    return what.startsWith('level ') ? 'level' : this.taken(event) ? 'taken'
       : event.amount === 1 && /^[A-Z][a-z]+( [a-z]+)*$/.test(what) ? 'one' : 'count';
   }
   // Whether an event's line is an engine update (ScreenEconomy: the log's and the Book's, never the flow's): a level
@@ -84,6 +89,10 @@ export class CombatPresenter {
   // Of one of the company named, a thing called "your" is "the" ("Gytha gains 1 your shortbow": OR-9902), as where
   // several are told together (ToldConsequences.owned).
   private static theirs(what: string): string { return what.replace(/^your /i, 'the '); }
+  // A thing handed over, by its name's own article or owner, or an article given it.
+  private static thing(what: string): string {
+    return this.owned.test(what) ? this.theirs(what) : Words.article(what.toLowerCase());
+  }
   // One thing taken into the hands.
   private static taken(event: { detail?: string; amount?: number }): boolean {
     const what = event.detail ?? '';
@@ -101,8 +110,10 @@ export class CombatPresenter {
   }
   // One thing got, as its line says it (gained: "Elen takes the silver.", "Elen gains 1 Torch."): who, and the thing in
   // the line's words, from the event itself (LineMoments: got; OR-5203), never read back from the line.
-  static got(event: { detail?: string; amount?: number }, target: string): { who: string; what: string } | undefined {
+  static got(event: { detail?: string; amount?: number; item?: string }, target: string):
+    { who: string; what: string } | undefined {
     const what = event.detail ?? '';
+    if (this.gotten(event) === 'handed') { return { who: target, what: this.thing(what) }; }
     if (event.amount !== 1 || what.startsWith('level ')) { return undefined; }
     if (this.taken(event)) { return { who: target, what: this.theirs(what) }; }
     if (/^[A-Z][a-z]+( [a-z]+)*$/.test(what)) { return { who: target, what: Words.article(what.toLowerCase()) }; }

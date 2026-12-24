@@ -116,4 +116,17 @@ describe('narration typed from its events', () => {
     const said: Tidied & { kind: string } = { text: 'Wenna takes 4 slashing damage, she says, every winter.', kind: 'speech' };
     expect(Narration.placeFirst(true, Narration.tidied([said], false))).toBe(true);
   });
+  // A thing handed to someone (Items.transfer) had been told in the engine's shorthand, "Finnan: the bell from the
+  // door.", under the act's own words for it; it is a sentence, and gives way to an act that names the thing.
+  it('says a thing handed over in a sentence, and not again where the act has told it', () => {
+    const e = { type: 'gain', turn: 0, actor: 'w', target: 'h', detail: 'the bell from the door',
+      item: 'bell' } as CombatEvent;
+    const text = CombatPresenter.format(e, state);
+    const line = { text, item: 'bell', ...LineMoments.moment(e, state) } as Tidied;
+    expect(text).toBe('Hild has the bell from the door now.');
+    expect(CombatPresenter.format({ ...e, detail: 'Torch' } as CombatEvent, state)).toBe('Hild has a torch now.');
+    expect(Narration.tidy([line])).toEqual([text]);
+    expect(Narration.tidy([{ text: 'Hild rings it once.', names: ['bell'] } as Tidied, line]))
+      .toEqual(['Hild rings it once.']);
+  });
 });

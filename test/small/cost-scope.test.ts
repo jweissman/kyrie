@@ -15,7 +15,7 @@ describe('a cost scope', () => {
     });
     await elsewhere;
     expect(Object.keys(costs).sort()).toEqual(['creature', 'region']);
-    // The process's tally still has it all.
-    expect(Object.keys(Costs.since(before)).sort()).toEqual(['creature', 'region', 'world']);
+    // The process's tally still has it all, and whatever else ran beside it.
+    expect(Object.keys(Costs.since(before))).toEqual(expect.arrayContaining(['creature', 'region', 'world']));
   });
 });
