@@ -64,4 +64,24 @@ describe('gold on through a site\'s rooms been to', () => {
       expect(golden(await at(chute, ''))).toEqual([expect.stringMatching(/pit/)]);
     }
   });
+  // A mage had been led to the head of a cage's shaft, out of it and straight back, its wheel on no row led: the only
+  // other way on went in among what could end her (OR-11102, s4's). What else is done in the wheel's room is no step:
+  // she had put beads in a casket there and taken them out again, seven times over, in gold.
+  it('leads to what bars the way to the rest of the site, and to nothing else in its room', async () => {
+    const low = '  Passage low "a low way" is path between passage and store';
+    const at = (turn: string) => Tiny.start(hold()
+      .replace(low, `${low} opening when state(wheel, free) "The grating is down."`)
+      .replace('  Company party', `
+  Place pit "the pit" is room within hold at 2, 1 underground.
+  Passage chute "the chute" is shaft between passage and pit.
+  Person bears "the bears" at pit { Role "bears". Species bear. Numbers 3. Temperament territorial. Lair pit. }
+  Thing casket "a casket" at passage { State open_c "A casket stands open.". Holds. }
+  Thing wheel "the wheel" at passage { State stuck "A wheel holds the grating down.". State free "The grating is up.". ${turn} }
+  Company party`), { horizon: ['probing', 'inhabitants', 'belongings'] })
+      .then(t => t.follow('jar').play('To the hall', 'To a spy-crack', 'To the hall', 'To the passage'));
+    expect(golden(await at('Change turn "Turn the wheel" from stuck to free.'))).toEqual([expect.stringMatching(/wheel/i)]);
+    const fast = await at('');
+    expect(golden(fast)).toEqual([]);
+    expect(fast.glance.continuance).toMatchObject({ kind: 'frontier', said: expect.stringMatching(/wheel bars the way/) });
+  });
 });

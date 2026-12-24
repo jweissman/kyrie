@@ -40,13 +40,15 @@ export class AimActing {
       ...lead.next.flatMap(id => byId.get(id)?.space ? [] : CompanyRecall.whereabouts(campaign, screen, id)
         ?? (lead.source === 'means' ? CompanyRecall.shop(campaign, id) : def
           && CompanySenses.toldFrom(campaign, def, id, screen.place.id)) ?? [])]);
-    // Where the step is what bars the way, an act whose site is the bar acts on it too (the speaking door's words).
-    const skip = lead.source === 'barred' ? ['actor'] : ['actor', 'site'];
+    // Where the step is what bars the way, an act whose site is the bar acts on it too (the speaking door's words); one
+    // whose site is the room the bar stands in does not (beads put in a casket there and taken out, over and over, for
+    // a cage's wheel: OR-11102).
+    const barred = lead.source === 'barred', skip = barred ? ['actor'] : ['actor', 'site'];
     const bound = PlayerFrame.of(campaign).bound(skip);
     const ways = new Map(screen.exits.map(e => [e.id, e.destination.id]));
     // A way is on the step too where it is the first of the known way there (CL-65: from the barrow's halls the way
     // out to the daylight is two rooms long, and only a way straight to the step had counted).
-    const here = screen.place.id;
+    const here = screen.place.id, room = barred && !lead.next.includes(here);
     // Or the first leg of the way the frontier says is known (Itineraries.plan), where the step is a site and its
     // known way goes on to a room within it: the wood's edge had said the way toward the barrow known, and no way of
     // its own had acted on it, so the gold went round by the green and the store (OR-8860).
@@ -65,7 +67,8 @@ export class AimActing {
       const id = c.command ?? c.choice, way = c.exit && c.kind === 'way' ? ways.get(c.exit) : undefined;
       const far = c.choice.startsWith('travel:') ? c.choice.slice('travel:'.length) : undefined;
       return (search && c.kind === 'search')
-        || (!way && !far && (bound.get(id) ?? []).some(x => step.has(x) && !(x === here && this.rests(campaign, id))))
+        || (!way && !far && (bound.get(id) ?? []).some(x => step.has(x)
+          && !(x === here && (room || this.rests(campaign, id)))))
         || (!!way && (step.has(way) || way === first)) || (dawn && c.does === 'wait_for_light')
         || (!!far && [...step].some(x => Itineraries.within(byId, x, far)));
     });

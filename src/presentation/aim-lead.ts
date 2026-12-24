@@ -276,7 +276,7 @@ export class AimLeading {
     // feet first to his death, the wheel of the cage's shaft beside it not yet looked at (OR-11102; what readies a
     // company, DR-397).
     const held = into && Guarded.dreading(campaign, into.to);
-    return (!into || held ? this.unfinished(campaign, stand, aim) : undefined)
+    return (!into || held ? this.unfinished(campaign, stand, aim, held) : undefined)
       ?? (into ? { aim, source: 'deeper', next: [into.to] } : undefined);
   }
   // The ways on from here, those crossed at a risk last where dwellers here would fall on the company: a snare's way is
@@ -296,9 +296,14 @@ export class AimLeading {
   // in the barrow's forecourt the lead had read the aim as here, and the long passage on to the cross-chamber was never
   // gold). Only inside it: from the stair outside, the way back in had led a lone monk past Lambert, waiting there to
   // be asked along, and in alone (World › The first level led on).
-  private static unfinished(campaign: CampaignView, stand: Stand, aim: string): AimLead | undefined {
+  private static unfinished(campaign: CampaignView, stand: Stand, aim: string,
+    held?: string): AimLead | undefined {
     const byId = EntityIndex.of(campaign.module.entities).byId, site = this.siteOf(byId, stand.here);
     const first = site ? this.rest(campaign, stand.here, site) : undefined;
+    // Where the open way on is passed by (held) and its first step is by a way something bars, what bars it (the wheel
+    // of a cage's shaft: a mage had been led to its head, out of it, and straight back, the wheel on no row led).
+    const bar = held ? stand.ways.find(w => w.to === first && w.barred)?.bars : undefined;
+    if (bar) { return { aim, source: 'barred', next: [bar] }; }
     return first && this.siteOf(byId, first) === site ? { aim, source: 'deeper', next: [first] } : undefined;
   }
   // What the aim names lying on another level of the site the company is in, and a room of that level known: the way
