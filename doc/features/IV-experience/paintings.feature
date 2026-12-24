@@ -54,6 +54,16 @@ Feature: Paintings and portraits
     In: a sitter for whoever they fit
     Test: is never against their years, their looks or their people
 
+  Scenario: Every painted sitter is cut out of the dark, with no hard edge, to stand in any place (OR-8556)
+    Spec: test/sitters-cut-images.test.ts
+    In: the talk page's sitters, cut out
+    Test: has a copy of every sitting, whole, its field clear and its dark edges soft
+
+  Scenario: Someone spoken with stands in the place they are met in, cut out of the dark (OR-8557)
+    Spec: test/small/sitters.test.ts
+    In: a sitter for whoever they fit
+    Test: is shown cut out of the dark, and nobody else is
+
   Scenario: No two people of a country hang in one painted sitter (OR-10940)
     Spec: test/small/sitters.test.ts
     In: a sitter for whoever they fit
@@ -374,18 +384,20 @@ Feature: Paintings and portraits
       under 99.8% since); the plates 2.6 to 3.5 MB
     When: M22-beta, Game
 
-  @OR-8556 @P1 @requirement
-  Scenario: Every portrait's figure cut out once, to rest on any scene
-    Wanted: Huge portraits of the characters, ideally easily cut out so they rest against the background. Acceptance: each portrait's figure separated from its painted ground (an alpha mask kept beside the portrait, made once by a script), drawn on any scene in TV, the conversation page and the sheet | the owner, 13 December, night (asks/2026-12-13-tv-portraits.md (archived: docs-decisions-2026-12-28))
-    Status: open (13 Dec)
-    How: a cut-out script over the portraits (segmentation, then a hand-checked sheet), its masks served beside them; the images lane's spec
+  @OR-11015 @P3 @requirement
+  Scenario: The old masters' and the player characters' portraits cut out too
+    Wanted: The rest of OR-8556: whoever is not drawn as one of the talk page's own sitters (OR-8556, met for those)
+      is still shown on their painting's own ground, in a talk, on the sheet and on television. Acceptance: a figure cut
+      out of a painted ground, not a black one, with no hard edge, and drawn in the place as the sitters are | the
+      owner, 13 December, night (asks/2026-12-13-tv-portraits.md (archived: docs-decisions-2026-12-28))
+    Status: open (28 Dec, split from OR-8556)
     When: M22-beta, Game
 
   @OR-8557 @P2 @direction
   Scenario: Big heads while speaking, in every renderer
     Wanted: TV's staging (the one who speaks large on the scene) taken back into the other renderers as a dialogue modality, above all for several speakers; the two-party conversation page, one of the only screens the owner truly likes, kept and evolved from, never replaced | the owner, 13 December, night (asks/2026-12-13-tv-portraits.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec)
-    How: after OR-8556; a design pass on the conversation page with several speakers
+    How: the two-party page's sitter stands in the place since 28 December (DR-389); then several speakers
     When: M22-beta, Game
 
   @OR-8561 @P3 @requirement

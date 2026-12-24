@@ -375,6 +375,21 @@ Feature: Openings
     In: speech said by a declared speaker
     Test: parts a line into its event and the speaker's words
 
+  @OR-11019 @P1 @requirement
+  Scenario: The oubliette plays well as itself, Morrow a person in it, before it is a shape
+    Wanted: "Morrow isn't a _character_, just a gate at the end; the situation isn't complex, doesn't involve any knots,
+      doesn't introduce the atlas colors really, doesn't have any puzzles or traps or anything really contesting your
+      movement, not even a complex topology to worm your way out of" | the owner, 28 December
+      (asks/2026-12-28-perfect-the-oubliette.md). Acceptance: Morrow met within the first acts, on the talk page, with
+      his portrait and something he wants of the player, and what was said to him said back later; the mill with a loop,
+      a drop, a way the player opens and someone about in it to be kept clear of; one puzzle whose parts are seen before
+      they are understood and one alarm, each shown before it bites; two troubles taken in either order, each with more
+      than one way through and each changing the talk with Morrow; each of the page's colours first met there, one at a
+      time; fewer words than now. No slots or tables until it has been played and found good (DR-390)
+    Status: open (28 Dec)
+    How: played as it stands, a design of two pages, then built (pit-1228)
+    When: M22-beta, Game
+
   @OR-7922 @P2 @requirement
   Scenario: Morrow reached within ten acts of the first
     Wanted: The yard reached by the tenth act on the gold walk (the owner, 6 December: "target 10"); now twelve on s0
