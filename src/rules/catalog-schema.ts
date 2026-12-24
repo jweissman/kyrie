@@ -440,7 +440,7 @@ export interface Combat {
   // a camp), for an ability that recharges only by night or by day (Ability.recharges).
   recharge: { technique: number; free: string[]; nights: string[] };
   fist: { id: string; name: string; damage: string; type: string; natural: boolean; triggers?: false };
-  ids: { slain: string; raising: string; roughRest: string; shelteredRest: string; drained: string };
+  ids: { slain: string; raising: string; roughRest: string; shelteredRest: string; care: string; drained: string };
   // Orsino's spells a day for a creature with no calling (Combat.maxSpellSlotsForLevel: 2 + level), which its own
   // powers draw on; and the shapes of the areas the catalog's abilities name none for.
   castings: { base: number; perLevel: number }; areas: Record<Area, string[]>;

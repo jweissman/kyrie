@@ -9,7 +9,7 @@ Module world_minds "The mind's arts: a power that works on the world, not on a f
   Relation feels(group, fact).
   // Empathy, while someone talks: their feeling read, for a power point and a minute's quiet, and known.
   Action read_feeling(actor: group, reader: member, person: group, feeling: fact, site: place) "Have {reader} reach for what {person} feels" {
-    Description "Empathy: a power point, and a minute's quiet, for the feeling under what they say.".
+    Description "A power point, for the feeling under what they say.".
     Requires able(actor) and at(actor, site) and at(person, site) and addressed(person, actor)
       and memberOf(reader, actor) and awake(reader) and canCast(reader, empathy)
       and feels(person, feeling) and not knows(actor, feeling).

@@ -36,6 +36,8 @@ export class Conditions {
     return score > 0 ? 'help' : score < 0 ? 'hurt' : 'neutral';
   }
   static helps(id: string): boolean { return this.tone(id) === 'help'; }
+  // Sorely hurt: more than a third of their health gone.
+  static sorely(hp: number, max: number): boolean { return 3 * hp < 2 * max; }
   static law(id: string): boolean { return !!this.of(id)?.law; }
   static name(id: string): string { return this.of(id)?.name ?? id; }
   // Named for the spell that lays it (Owl's Wisdom, Shield of Faith), so that one stands under it, not one is it: a

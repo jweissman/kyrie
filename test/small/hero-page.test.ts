@@ -41,6 +41,15 @@ describe('the hero page', () => {
     // Everything looked at has its words, which the page says in the one line it keeps for them.
     expect([...hero.bars, ...hero.figures].filter(x => !x.said)).toEqual([]);
   });
+  it('says what they are at heart among what made them, and looked at, what that lets them do and where', async () => {
+    const made = async (role: string) => HeroPage.of((await Tiny.start(yard.replace('of 2', 'of 1'), { horizon: [],
+      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', backgroundId: 'soldier',
+        role }] })).screen)!.hero.made.at(-1)!;
+    expect(await made('provider')).toEqual({ id: 'heart', value: 'a provider at heart',
+      said: 'Provider. You can find the company a day\'s food outside a town, once a day.' });
+    // One whose role lets them do nothing yet (OR-11025) is still told by it.
+    expect(await made('persuader')).toEqual({ id: 'heart', value: 'a persuader at heart' });
+  });
   it('has the six bars in its head beside the name, and says what is looked at of whoever is shown (DR-389)', () => {
     const [wenna, odo] = t.screen.party.map(m => HeroPage.of(t.screen, m.id)!.hero);
     const head = renderToStaticMarkup(createElement(Page.Head, { hero: wenna! }));

@@ -42,7 +42,7 @@ export interface Authored {
 }
 const silent = ['canTrain', 'relieves', 'untilTurn', 'dice', 'watch', 'untilDark', 'untilMorning', 'untilLight', 'hour',
   'nightCount', 'day', 'dayDice', 'season', 'lastSlept', 'lingered', 'treatable', 'needsCare', 'carried', 'brings',
-  'capable', 'stale', 'changedBy', 'patience', 'recovered', 'tried', 'unopened', 'nextMeal', 'swappable', 'canCast',
+  'sorelyHurt', 'capable', 'stale', 'changedBy', 'patience', 'recovered', 'tried', 'unopened', 'nextMeal', 'swappable', 'canCast',
   // A binding tried and not come off is not tried again while they lie there (care.kyr): the rules' own reckoning.
   'bindingTried',
   // What a member can wield, said only of the kinds they carry (belongings.kyr; OR-9360): the rules' reckoning of a

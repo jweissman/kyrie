@@ -30,7 +30,7 @@ export class Spent {
   // fights, gear) never do.
   static readonly tried = new Set(['search', 'look_closely', 'examine', 'listen', 'prod', 'push', 'pry', 'look_down',
     'read_feeling', 'read_item', 'watch_sky', 'pet', 'gather', 'ask', 'tell', 'sing_supper', 'experiment', 'appraise',
-    'appraise_beyond', 'draw_out']);
+    'appraise_beyond', 'draw_out', 'rouse']);
   private static readonly logs = new WeakMap<readonly CampaignEvent[], Read>();
   // Whether an act of this command rests once tried: one of the rules' kinds of trying, or an author's own.
   static rests(command: string): boolean {

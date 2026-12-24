@@ -1917,6 +1917,14 @@
         "notes": "A warrior's interception, in place of positions or reach."
       }
     },
+    "stand_between": {
+      "name": "Stand Between",
+      "kind": "technique",
+      "description": "Stand between a companion and harm: until your next turn, blows aimed at them strike you, and a heavy blow gathered against either of you is turned aside.",
+      "effects": [{ "kind": "apply", "status": "guarded", "duration": 2, "target": "ally" }, { "kind": "apply", "status": "defending", "duration": 1, "target": "self" }],
+      "recharge": 2,
+      "source": { "kyr": true, "notes": "A protector's at heart (OR-11095): Guard and Defend in one turn, for whoever has a companion to stand in front of." }
+    },
     "defend": {
       "name": "Defend",
       "kind": "technique",

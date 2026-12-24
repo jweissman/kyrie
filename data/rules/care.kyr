@@ -29,7 +29,7 @@ Module care "Rest, mending and lessons" {
   Query accompanied(c: group) means memberOf(?m, c) and companion(?m).
   Relation fieldUsable(ability).
   // One who falls lies senseless (fallen) until a rest, when they come round or die where they fell (slain).
-  Relation fallen(member). Relation levelDrained(member). Relation needsCare(member). Relation canCast(member, ability). Relation treatable(member, ability).
+  Relation fallen(member). Relation levelDrained(member). Relation needsCare(member). Relation sorelyHurt(member). Relation canCast(member, ability). Relation treatable(member, ability).
   // Whoever a rule or an act makes whole (Restore x): every hit point, no condition, risen if fallen or dead; the
   // engine does it and forgets that it was asked to (Consequences.restore).
   Relation madeWhole(group).
@@ -40,7 +40,7 @@ Module care "Rest, mending and lessons" {
   Goal false.
   Action field_spell(actor: group, caster: member, technique: ability, recipient: member, site: place) "Have {caster} use {technique} on {recipient}" {
     Time 2 minutes.
-    Description "A healing, a cleansing, a ward, or a raising of a companion who has died, for its usual cost in mana.".
+    Description "A healing, a cleansing, a ward or a raising, for its usual cost in mana.".
     Requires able(actor) and at(actor, site) and memberOf(caster, actor) and memberOf(recipient, actor)
       and fieldUsable(technique) and awake(caster) and (awake(recipient) or slain(recipient)) and canCast(caster, technique)
       and treatable(recipient, technique).
@@ -54,7 +54,7 @@ Module care "Rest, mending and lessons" {
   Relation woundsBound(member). Relation bindingTried(member).
   Action bind_wounds(actor: group, fallen_one: member) "Bind {fallen_one}'s wounds" {
     Time 1.
-    Description "Stop the bleeding and keep them warm. Bound, they come round at the next rest, where they might have died; no cure reaches them yet.".
+    Description "Bound, they come round at the next rest, where they might have died; no cure reaches them yet.".
     Requires able(actor) and memberOf(fallen_one, actor) and fallen(fallen_one) and not slain(fallen_one)
       and not woundsBound(fallen_one) and not bindingTried(fallen_one) and not benighted(actor).
     Resolve check(actor, mending, dc_easy).
@@ -64,32 +64,32 @@ Module care "Rest, mending and lessons" {
     Otherwise "The bleeding will not stop for long. {fallen_one} needs a host's bed, or a healer.".
   }
   Action prepare_spell(actor: group, caster: member, tier: circle, outgoing: ability, incoming: ability) "Have {caster} prepare {incoming} in place of {outgoing}, in a {tier}" {
-    Description "An hour of study or prayer. A spell prepared in a slot still ready can be cast at once; in a slot already spent, after the next rest.".
+    Description "An hour of study or prayer. In a slot still ready it can be cast at once; in one already spent, after the next rest.".
     Requires able(actor) and memberOf(caster, actor) and awake(caster) and swappable(caster, tier, outgoing, incoming).
     Time 6.
     Resolve prepare(caster, tier, outgoing, incoming).
     Result "{caster} spends an hour over {incoming}.".
   }
   Action raise_quality(actor: group, member: member, quality: quality) "Have {member} raise {quality}" {
-    Description "One for each level gained: a point of a quality, or a skill their calling teaches. Strength lands blows, Dexterity turns them, and Constitution adds hit points at the next level. Intelligence, Wisdom or Charisma feeds a caster's spells.".
+    Description "One for each level gained. Strength lands blows, Dexterity turns them, and Constitution adds hit points at the next level. Intelligence, Wisdom or Charisma feeds a caster's spells.".
     Requires able(actor) and memberOf(member, actor) and awake(member) and improvable(member).
     Resolve improve(member, quality).
     Result "{member} grows in {quality}.".
   }
   Action learn_skill(actor: group, member: member, skill: capability) "Have {member} take up {skill}" {
-    Description "One for each level gained: a point of a quality, or a skill their calling teaches. A skill opens what it is for (a lock picked, a wound bound, a lie told) and helps every check that rests on it.".
+    Description "One for each level gained, in place of a point of a quality. It opens what it is for (a lock, a wound, a lie) and helps every check that rests on it.".
     Requires able(actor) and memberOf(member, actor) and awake(member) and skillOpen(member, skill).
     Resolve school(member, skill).
     Result "{member} takes up {skill}.".
   }
   Action learn_spell(actor: group, member: member, spell: ability) "Have {member} learn {spell}" {
-    Description "One for each level gained: a spell of their tradition, of a level they can cast, to be prepared from then on.".
+    Description "One for each level gained, of a level they can cast, to be prepared from then on.".
     Requires able(actor) and memberOf(member, actor) and awake(member) and learnable(member, spell).
     Resolve learn(member, spell).
     Result "{member} learns {spell}.".
   }
   Action take_feat(actor: group, member: member, choice: feat) "Have {member} take up {choice}" {
-    Description "One of their calling's feats, at the fifth, tenth and fifteenth levels. Some rule others out: a knight is no barbarian.".
+    Description "At the fifth, tenth and fifteenth levels. Some rule others out: a knight is no barbarian.".
     Requires able(actor) and memberOf(member, actor) and awake(member) and featOpen(member, choice).
     Resolve feat(member, choice).
     Result "{member} takes up {choice}.".
@@ -105,7 +105,7 @@ Module care "Rest, mending and lessons" {
     Description "An hour, a grave and words said over it. What they carried goes with them.".
     Requires able(actor) and at(actor, site) and memberOf(lost, actor) and slain(lost) and not indoors(site).
     Time 6. Resolve inter(lost).
-    Result "You dig a grave for {lost} and lay them in it, and say what can be said over them. Then you go on without them.".
+    Result "You dig a grave for {lost}, say what can be said, and go on without them.".
   }
   Action rest(actor: group, site: place) "Rest and recover at {site}" {
     Description "Six hours and a ration. The living get their strength and mana back, and bleeding is stopped; poison is not mended. Whoever has fallen comes round if bound, or may die (a d20 and their Constitution against 10).".
@@ -133,7 +133,7 @@ Module care "Rest, mending and lessons" {
     Description "Six hours and a ration, somewhere safe; and there is no ration left.".
     Requires able(actor) and at(actor, site) and restful(site) and quantity(actor, rations) < 1.
     Time 1 minute.
-    Result "There is nothing left to eat. You could lie down, but you would get up no better: a rest wants a ration with it, and there are rations at any inn.".
+    Result "Lying down would do you no good: a rest wants a ration, and any inn has them.".
   }
   Action learn_reward(actor: group, gift: reward, recipient: member, lesson: ability, proof: fact, site: place) "Accept {gift} for {recipient}" {
     Time 1 minute.

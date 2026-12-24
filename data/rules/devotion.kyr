@@ -29,7 +29,7 @@ Module world_devotion "Shrines, offerings and the favour of the gods" {
     Time 3.
     Resolve bless(altar, devotion, recipient).
     On success { Assert honored(actor, altar). }
-    Result "You keep the observance at {altar} as its own keep it, and leave nothing but the words.".
+    Result "You keep the observance at {altar}, and leave nothing but the words.".
   }
   // An observance can be kept again the next day.
   Rule devotion_renewed when untilLight(clock) == 1 and honored(?g, ?a) { Retract honored(?g, ?a). }

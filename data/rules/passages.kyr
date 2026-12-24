@@ -123,7 +123,7 @@ Module world_passages "Passages, obstacles and the condition of things" {
     Seen "{actor} takes {way} toward {destination}.".
   }
   Action slip_past(actor: group, way: passage, origin: place, destination: place, gatekeeper: group) "Slip past {gatekeeper} by {way}" {
-    Description "Someone who moves quietly takes the company past, with no fight and no bargain. The watcher stays, and will be there on the way back.".
+    Description "One who moves quietly takes the company past. The watcher stays, and will be there on the way back.".
     Requires able(actor) and at(actor, origin) and connects(way, origin, destination) and guards(gatekeeper, way)
       and able(gatekeeper) and state(gatekeeper, ?t) and blocksWhen(gatekeeper, ?t) and not tolerates(gatekeeper, actor)
       and (at(gatekeeper, origin) or at(gatekeeper, destination))

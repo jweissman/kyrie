@@ -154,7 +154,7 @@ describe('the path to companionship with the first town', () => {
     expect(t.screen.bonds).toBeUndefined();
     await S.asked(t);
     expect(t.screen.bonds?.map(b => [b.name, b.step, b.line])).toEqual([['Samwise', 'acquainted',
-      'Samwise, impoverished: acquainted']]);
+      'Samwise, impoverished, a provider at heart: acquainted']]);
     await t.play('^Give Samwise 5 coin for the shrine');
     expect(t.screen.bonds?.map(b => b.step)).toEqual(['warm']);
   });

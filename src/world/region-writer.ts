@@ -440,7 +440,7 @@ export class RegionWriter {
       assembly: { commitments: own.flatMap(p => [['practises', p.id, p.craft], ['dwells', p.id, p.at],
         ...p.written ? [['written', p.id]] : []]) } };
   }
-  private static readonly rules = ['world', 'elements', 'devotion', 'arcana', 'bonds'];
+  private static readonly rules = ['world', 'elements', 'devotion', 'arcana', 'bonds', 'roles'];
   // The canon a country names: Imbar, and the canon's cities seated in it.
   private static canon(region: Region): string[] {
     return [ModuleCanon.imbar, ...region.settlements.flatMap(s => s.seat ? [s.seat] : [])];

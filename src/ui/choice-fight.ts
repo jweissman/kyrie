@@ -3,6 +3,7 @@ import { DangerSense, type Danger } from '../presentation/danger-sense';
 import { ForecastCause } from '../presentation/forecast-cause';
 import { ChoiceList } from '../presentation/choice-list';
 import type { Act } from '../presentation/screen-types';
+import { Provocation } from '../process';
 import type { Odds } from '../rules/checks';
 
 export type Reckoned = NonNullable<Act['reckoned']>;
@@ -19,7 +20,7 @@ export class ChoiceFight {
   static of(action: Operator, at: { foe?: string; failing?: { band: string; now: boolean }; arrival?: string;
     signed?: boolean },
     reckon: (group: string, assault?: boolean) => Reckoned | undefined): Reckoned | undefined {
-    const { foe, failing, arrival } = at, drawn = (action.schema ?? action.id) === 'draw_out';
+    const { foe, failing, arrival } = at, drawn = Provocation.draws.has(action.schema ?? action.id);
     const reckoned = foe ? reckon(foe) : undefined;
     if (reckoned) { return drawn ? { ...reckoned, text: ChoiceFight.hear(reckoned) } : reckoned; }
     // As it falls on the company coming in, on the moment it gives (DangerSense.assault, OR-8981).

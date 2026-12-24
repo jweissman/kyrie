@@ -2,6 +2,7 @@ import type { CampaignView } from '../campaign-view'; import type { CampaignEven
 import { type Operator, WorldReads, EntityIndex } from 'kyr-lang';
 import { ReadoutReads } from '../campaign/readout-reads';
 import type { Creature } from '../creature';
+import { Roles } from '../ports/roles';
 
 // The campaign as a player's reading of it turns on (OR-740; platform-separation.md, the fifth review's step 1), one
 // immutable value for as long as none of it changes, from which the rows, what is perceived and what is withheld are
@@ -84,6 +85,10 @@ export class CampaignReading {
   static scores(campaign: CampaignView, member: string): Creature['base'] | undefined {
     const id = EntityIndex.of(campaign.module.entities).byId.get(member)?.creatureId ?? member;
     return ReadoutReads.creature(campaign, id)?.base;
+  }
+  // The role somebody of the world's has at heart (bonds.kyr's roleOf), said once they know the company.
+  static role(campaign: CampaignView, id: string): string | undefined {
+    return campaign.world.relates('roleOf') ? Roles.of(campaign.world.one('roleOf', id)) : undefined;
   }
   // A member's pronouns as the world gives them: their own; the ones they had before they joined (joinedAs); or the
   // company's, for whoever began it, as creation says the hero's of it (VoiceContext.pronoun). With Aled or Wenna

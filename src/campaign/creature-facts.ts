@@ -45,7 +45,7 @@ export class CreatureFacts {
   // Every relation or measure `project` writes.
   static readonly written = ['capable', 'memberOf', 'companion', 'awake', 'needsCare', 'ownedItem', 'wearing', 'proficient', 'canTrain',
     'treatable', 'relieves', 'canCast', 'able', 'dead', 'quantity', 'swappable', 'company', 'improvable', 'learnable',
-    'brings', 'featOpen', 'perkOpen', 'holdsPerk', 'skillOpen', 'temperament', 'fallen', 'slain', 'craft', 'levelOf', 'hasCalling', 'learned', 'levelDrained',
+    'brings', 'featOpen', 'perkOpen', 'holdsPerk', 'skillOpen', 'temperament', 'fallen', 'slain', 'sorelyHurt', 'craft', 'levelOf', 'hasCalling', 'learned', 'levelDrained',
     'hasAncestry', 'earned', 'keenness', 'persona'];
   static readonly crafts = ['wild', 'roads', 'mechanisms', 'shadows', 'healing', 'faith', 'learning', 'earth', 'arms',
     'water', 'stage', 'trade', 'court', 'margins'];
@@ -67,7 +67,7 @@ export class CreatureFacts {
   // So too the surfaces a company has earned (Earned), which a save from before them never said.
   // So too who each of the company is (PersonaFacts), which a save from before the persona never said, and the perks
   // they hold.
-  static readonly revised: ReadonlySet<string> = new Set(['needsCare', 'proficient', 'earned', 'keenness', 'persona',
+  static readonly revised: ReadonlySet<string> = new Set(['needsCare', 'sorelyHurt', 'proficient', 'earned', 'keenness', 'persona',
     'holdsPerk']);
   // A saved world's creature facts as the creatures project them: the same, or stale; anything else is refused.
   static saved(world: World, actors: CampaignActor[], store: CreatureStore): 'same' | 'stale' {
@@ -237,6 +237,21 @@ export class CreatureFacts {
     ...world.related('companion').filter(r => !refs.includes(r.args[0]!))
       .map(r => ({ kind: 'retract' as const, call: ModuleWriter.call('companion', r.args[0]!) }))];
   }
+  // How they are: hurt, fallen, drained or dead, each where the world has a word for it.
+  private static condition(c: Creature, reference: string, has: Scope['has']): Change[] {
+    const { hp, conditions } = c.state, max = c.base.maxHp;
+    const states: [string, boolean][] = [
+      // Hurt, or under something that does not help them: a torch's light is no wound (Odo had bound "the hurt" of a
+      // company with nothing wrong but a lit torch: M21's playability list, PL-09).
+      ['needsCare', hp < max || conditions.some(k => !ConditionSense.helps(k.id))],
+      // And sorely hurt: what is worth an hour of somebody's care wherever they stand (roles.kyr).
+      ['sorelyHurt', hp > 0 && ConditionSense.sorely(hp, max)], ['fallen', hp === 0],
+      // Wounds bound, or a try at binding them, hold only while they lie there (care.kyr's bind_wounds).
+      ...hp > 0 ? [['woundsBound', false], ['bindingTried', false]] as [string, boolean][] : [],
+      ['levelDrained', !!LevelDrain.levels(conditions)], ['slain', hp === 0 && conditions.some(s => s.id === 'slain')]];
+    return states.filter(([name]) => has.has(name)).map(([name, holds]) =>
+      ({ kind: holds ? 'assert' : 'retract', call: ModuleWriter.call(name, reference) }));
+  }
   // One companion: whose they are, whether awake or hurt, what they own and wear and can wield, and what they could
   // be taught, could treat, and could cast now.
   private static member(c: Creature, actor: string, scope: Scope, company: boolean): Change[] {
@@ -249,22 +264,7 @@ export class CreatureFacts {
     if (scope.measures.has('levelOf')) {
       changes.push({ kind: 'set', call: ModuleWriter.call('levelOf', reference), value: ModuleWriter.number(c.base.level) });
     }
-    // Hurt, or under something that does not help them: a torch's light is no wound (Odo had bound "the hurt" of a
-    // company with nothing wrong but a lit torch: M21's playability list, PL-09).
-    const ailing = c.state.hp < c.base.maxHp || c.state.conditions.some(k => !ConditionSense.helps(k.id));
-    if (has.has('needsCare')) { changes.push({ kind: ailing ? 'assert' : 'retract', call: ModuleWriter.call('needsCare', reference) }); }
-    if (has.has('fallen')) { changes.push({ kind: c.state.hp === 0 ? 'assert' : 'retract', call: ModuleWriter.call('fallen', reference) }); }
-    // Wounds bound, or a try at binding them, hold only while they lie there (care.kyr's bind_wounds).
-    changes.push(...['woundsBound', 'bindingTried'].filter(r => c.state.hp > 0 && has.has(r))
-      .map(r => ({ kind: 'retract' as const, call: ModuleWriter.call(r, reference) })));
-    if (has.has('levelDrained')) {
-      changes.push({ kind: LevelDrain.levels(c.state.conditions) ? 'assert' : 'retract',
-        call: ModuleWriter.call('levelDrained', reference) });
-    }
-    if (has.has('slain')) {
-      const slain = c.state.hp === 0 && c.state.conditions.some(s => s.id === 'slain');
-      changes.push({ kind: slain ? 'assert' : 'retract', call: ModuleWriter.call('slain', reference) });
-    }
+    changes.push(...this.condition(c, reference, has));
     // What a member owns and wears; the kinds they can use; what they could be taught; what they could treat, and
     // cast now. Each is written as the whole set: what holds now, and the end of what held and no longer does.
     const mine = (c.state.inventory ?? []).filter(i => scope.itemIds.has(i.id));

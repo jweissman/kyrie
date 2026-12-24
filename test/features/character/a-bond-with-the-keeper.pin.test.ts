@@ -56,7 +56,7 @@ describe('Character › A bond with the keeper', () => {
     await act('what the shrine is short of');
     expect(told()).toMatch(/The bell went under the stones with the last keeper/);
     expect(standing('priest')).toBe(1);
-    expect(s.bonds).toEqual([expect.stringMatching(/^Samwise, \w+: acquainted$/)]);
+    expect(s.bonds).toEqual([expect.stringMatching(/^Samwise, \w+, a provider at heart: acquainted$/)]);
     // She asks unasked, by her nature (a guardian's: have you eaten?).
     expect(told()).toMatch(/‘Have you eaten\?’ says Samwise/);
     // A gift into the shrine's own purse: the coin goes from the company to hers, every piece of it.
@@ -66,7 +66,7 @@ describe('Character › A bond with the keeper', () => {
     // A provider esteems a gift: two, and warm, which she says herself, in her droll voice.
     expect(standing('priest')).toBe(3);
     expect(told()).toMatch(/‘You need not knock, another time,’ says Samwise\./);
-    expect(s.bonds).toEqual([expect.stringMatching(/^Samwise, \w+: warm$/)]);
+    expect(s.bonds).toEqual([expect.stringMatching(/^Samwise, \w+, a provider at heart: warm$/)]);
     await act('^Tell Samwise how far you have come');
     expect(standing('priest')).toBe(3);
     // Oil for the lamp, bought of Levan; Levan asked how the store keeps.
@@ -108,8 +108,9 @@ describe('Character › A bond with the keeper', () => {
     expect(standing('priest')).toBe(8);
     expect(told()).toMatch(/The old bell hangs in its frame by the door again\./);
     expect(told()).toMatch(/‘I would lend you the god’s own lamp,’ says Samwise/);
-    expect(s.bonds).toEqual(expect.arrayContaining([expect.stringMatching(/^Samwise, \w+: trusted$/),
-      expect.stringMatching(/^Levan, \w+: warm$/)]));
+    expect(s.bonds).toEqual(expect.arrayContaining([
+      expect.stringMatching(/^Samwise, \w+, a provider at heart: trusted$/),
+      expect.stringMatching(/^Levan, \w+, an inventor at heart: warm$/)]));
     // And now she can be asked along: she says who keeps the fire, and joins for nothing.
     await act('^Ask Samwise whether she would come with you');
     expect(told()).toMatch(/Finnan can tend the fire\. I will come\./);

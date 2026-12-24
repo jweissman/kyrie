@@ -1,5 +1,6 @@
 import { SettingPort } from './ports/setting-port';
 import { Persona } from './ports/persona';
+import { Roles } from './ports/roles';
 import { Callings } from './ports/callings';
 import { ItemCatalog } from './item-catalog';
 import { Materials } from './ports/materials';
@@ -42,6 +43,8 @@ export interface Creature {
   // Who a person is, in eco's twenty-six graded words, as the person template drew them (see Persona): twenty-six
   // digits of 1 to 6 in the template's order. None of a creature that is not a person.
   persona?: string;
+  // The role they have at heart, one of sixteen, drawn with the persona (see Roles).
+  role?: string;
   // What it is beside its kind (data/catalog/variations.json): old, of iron, of the red lineage; kept as it was made.
   variations?: string[];
   base: Attributes & {
@@ -101,6 +104,9 @@ export class CreatureSchema {
     }
     if (creature.persona !== undefined && !Persona.valid(creature.persona)) {
       throw new Error(`${creature.id}: a persona is twenty-six graded words, each of 1 to 6`);
+    }
+    if (creature.role !== undefined && !Roles.valid(creature.role)) {
+      throw new Error(`${creature.id}: a role is one of the sixteen, not ${creature.role}`);
     }
   }
   static validate(creature: Creature, catalog: ItemCatalog) {
