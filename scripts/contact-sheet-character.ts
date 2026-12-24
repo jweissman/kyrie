@@ -4,6 +4,7 @@ import { MonoBrowser } from '../test/support/mono-browser';
 import type { MonoDriver } from '../test/support/mono-driver';
 import { CharacterCompanies } from '../test/support/character-companies';
 import { PlacePages } from '../test/support/place-pages';
+import type { SheetCamera } from './contact-sheet-camera';
 import { SheetWalks, type SheetRun } from './contact-sheet-walks';
 
 // The character's page, the kernel of the game (the owner, 4 December: "the information architecture and layout and
@@ -36,15 +37,27 @@ export class SheetCharacter {
     await cam.step('thing', `The character on the Spectrum, ${caption}: one thing of it`, () => d.key('Enter'));
     await page.close();
   }
-  // The frame's menu beside it (SheetMenu, OR-8545): what they carry, one thing of it, and an act read.
-  static async menu(cam: ReturnType<typeof SheetWalks.camera>, d: MonoDriver, caption: string): Promise<void> {
-    await cam.step('menu-carries', `The character, ${caption}: the list of what they carry`,
-      () => d.pick(c => c.id === 'carries', 'what they carry'));
-    await cam.step('menu-thing', `The character, ${caption}: one thing of it`,
-      () => d.click('.sheet-list .choice-row >> nth=1'));
+  // The frame's menu beside the page (SheetMenu, OR-8545): what they carry, where they carry anything, else the acts
+  // and qualities, the longest list there is of them; one of it; and the first page again.
+  static async menu(cam: SheetCamera, d: MonoDriver, caption: string): Promise<void> {
+    const list = (await d.inspect()).choices.some(c => c.id === 'carries') ? 'carries' : 'read';
+    await cam.step(`menu-${list}`, `The character, ${caption}: the list of what they ${list === 'read' ? 'can do'
+      : 'carry'}`, () => d.pick(c => c.id === list, list));
+    await cam.step('menu-thing', `The character, ${caption}: one of it`,
+      () => d.click('.sheet-menu .choice-row >> nth=1'));
     await cam.step('menu-back', `The character, ${caption}: back at the first page`, async () => {
       await d.key('Escape'); await d.key('Escape');
     });
+  }
+  // Each of the others turned to, by their faces.
+  static async turned(cam: SheetCamera, d: MonoDriver, page: Page, caption: string): Promise<void> {
+    const faces = page.locator('.members.roster > .act');
+    for (let i = 1; i < await faces.count(); i++) {
+      await cam.step(`member-${i + 1}`, `The character, ${caption}: the ${['', 'second', 'third', 'fourth',
+        'fifth'][i]} of them`, async () => {
+        await faces.nth(i).click(); await d.settle(); await SheetCharacter.still(page);
+      });
+    }
   }
   static async walk(run: SheetRun): Promise<void> {
     for (const company of CharacterCompanies.all) {
@@ -95,13 +108,7 @@ export class SheetCharacter {
       await page.evaluate(() => document.querySelectorAll('.folio-leaf, .book-page').forEach(e => { e.scrollTop = 0; }));
       await SheetCharacter.menu(cam, d, company.caption);
       await SheetCharacter.dressed(run, text, company.caption, company.id);
-      const faces = page.locator('.members.roster > .act');
-      for (let i = 1; i < await faces.count(); i++) {
-        await cam.step(`member-${i + 1}`, `The character, ${company.caption}: the ${['', 'second', 'third', 'fourth',
-          'fifth'][i]} of them`, async () => {
-          await faces.nth(i).click(); await d.settle(); await SheetCharacter.still(page);
-        });
-      }
+      await SheetCharacter.turned(cam, d, page, company.caption);
       await page.close();
     }
   }
