@@ -32,14 +32,16 @@ export class DeepCountries {
   // the level's run (so that the level's traps, riddles and treasure are as they were): of the same bearing, one that
   // slinks off for one that slinks off and one that stands for one that stands, so that the way in still meets the
   // resistance it did (DeepPacing.standing, secured). Its aspect kept only for a creature.
-  static band(d: DeepDwellers, purpose: DeepPurpose): DeepDwellers {
+  static band(d: DeepDwellers, purpose: DeepPurpose, key: string): DeepDwellers {
     const c = purpose.country;
     if (!c) { return d; }
     const wary = d.group.temperament === 'wary';
     const list = (d.elite ? c.elites : c.dwellers).filter(g => (g.temperament === 'wary') === wary);
+    // By the world's key and the room: a room has the same id in every world, and by the id alone the same rooms had
+    // held the country's band in all of them, and most rooms in none (the snow's tiger in one start of fourteen).
     // Whether, and which, each by a key of its own: one draw's first two numbers had never picked the first of two.
-    if (!list.length || !new Draw(`${d.id}:country`).chance(d.elite ? this.odds.elite : this.odds.band)) { return d; }
-    const group = new Draw(`${d.id}:country:which`).pick(list), { aspect, ...rest } = d;
+    if (!list.length || !new Draw(`${key}:${d.id}:country`).chance(d.elite ? this.odds.elite : this.odds.band)) { return d; }
+    const group = new Draw(`${key}:${d.id}:country:which`).pick(list), { aspect, ...rest } = d;
     return { ...rest, group, ...aspect && group.species ? { aspect } : {} };
   }
   // A leader of the second level standing for the country's (OR-8901): a room held by one of the deep's own leaders,
@@ -47,13 +49,13 @@ export class DeepCountries {
   // one of the country's instead one time in two, drawn by the room under keys of its own, so that the level's traps,
   // riddles and treasure are as they were. Of the same bearing, at the leader's level, and no heavier than the one it
   // stands for (Challenge, by kind and count): who keeps the way down differs from start to start, never more of it.
-  static leader(d: DeepDwellers, purpose: DeepPurpose): DeepDwellers {
+  static leader(d: DeepDwellers, purpose: DeepPurpose, key: string): DeepDwellers {
     const c = purpose.country;
     if (!c?.leaders.length || !d.elite) { return d; }
     const wary = d.group.temperament === 'wary', most = this.weight(d.group);
     const list = c.leaders.filter(g => (g.temperament === 'wary') === wary && this.weight(g) <= most);
-    if (!list.length || !new Draw(`${d.id}:country`).chance(this.odds.elite)) { return d; }
-    const group = new Draw(`${d.id}:country:which`).pick(list);
+    if (!list.length || !new Draw(`${key}:${d.id}:country`).chance(this.odds.elite)) { return d; }
+    const group = new Draw(`${key}:${d.id}:country:which`).pick(list);
     return { id: d.id, level: d.level, group, elite: true, ...d.aspect ? { aspect: d.aspect } : {} };
   }
   // How much a band is, as Parties spends a budget (Challenge, by its kind and count).
