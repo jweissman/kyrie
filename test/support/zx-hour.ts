@@ -170,8 +170,8 @@ export class ZxHour {
   async opening() { await this.walk.opening(async i => { await this.look(`the opening, page ${i + 1}`); }); }
   // The town: talk to whoever is at the first scene and leave; the store, its keeper talked to, a trade: the cheapest
   // ware bought, a thing sold, Back, the leave; the character's page and back.
-  // The life made begins where every new life does, in the oubliette under the mill (its first scene, read), a dark
-  // cell with no store; and a life made at creation meets on its way in what is drawn by who it is, in a country of
+  // The life made begins where its origin does (its first scene, read); and a life made at creation meets on its way in
+  // what is drawn by who it is, in a country of
   // its own (OR-8748: set out on the road, the hour met the robbers' fight at the town's edge, a store of another
   // name, or none). The town is walked in a life set out as a spec scripts it (MonoBrowser.scripted): s0's reference
   // life, come for herbs to Streamhold's landing, whose store is Levan's and whose deep is under the fallen stones (the

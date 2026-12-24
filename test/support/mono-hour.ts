@@ -116,6 +116,8 @@ export class MonoHour {
     await this.page.waitForSelector('[data-mode="prologue"], [data-mode="explore"]', { timeout: 120000 });
     for (let i = 0; i < 14 && await this.mode() !== 'explore'; i++) {
       await this.page.waitForTimeout(2600);
+      // An answer on the road may come to a fight (the pedlar's robbers): fought on, as play's fights are.
+      if (await this.mode() === 'combat') { await this.d.fight(); continue; }
       if (await this.mode() === 'prologue') { await this.census(`the opening ${i + 1}`); }
       await this.page.keyboard.press(await this.page.locator('[data-action="answer"]').count() ? '1' : 'Enter');
     }

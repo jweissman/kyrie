@@ -65,8 +65,8 @@ export class AtlasCensus {
       await host.handle({ kind: 'ahead', seed: this.seed });
       await host.handle({ kind: 'world', seed: this.seed });
       await host.handle({ kind: 'creation', step: 'origin', value: origin });
-      // The town's first act, begun without the oubliette every life now draws (7 December); the oubliette's own claims
-      // are to be added to the census (OR-7962).
+      // The town's first act, begun with no stock opening (7 December); the oubliette's own claims are to be added to
+      // the census (OR-7962).
       let frame = await host.handle({ kind: 'set-out', rolled: true, opening: 'none' }) as Frame;
       this.read(frame, 0, 'set out', out);
       for (const [n, step] of steps.entries()) {

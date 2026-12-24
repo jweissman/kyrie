@@ -159,7 +159,7 @@ Feature: Openings
     In: the hole's knot
     Test: lost to in the yard: Hob takes the drummer back over the ridge
 
-  Scenario: The hole begun by name, never drawn: every new life draws the oubliette alone (OR-7913)
+  Scenario: The hole begun by name, never drawn (OR-7913)
     Spec: test/features/world/the-hole-opening.pin.test.ts
     In: the hole, opened in the reference country
     Test: is begun by name, never drawn
@@ -219,6 +219,11 @@ Feature: Openings
     Spec: test/features/interface/notices-to-the-log.pin.test.ts
     In: Interface › Notices go to the log
     Test: says no first goal on any page of the opening
+
+  Scenario: The road's meeting answered, the first place is told as first come to, with the life's first goal (OR-11021)
+    Spec: test/first-goal.test.ts
+    In: the first place after the road's meeting is answered
+    Test: says the first goal and something of the place, whoever is met left to it
 
   Scenario: a fight begun from the opening's meeting asks the fight, never the opening's page over it, and settles
     Spec: test/small/fight-takes-the-question.test.ts
@@ -294,9 +299,8 @@ Feature: Openings
       the world; openings drawn across a range, constrained to expansive | the owner, 6 December
       (doc/design/direction-2026-12-06-contested.md (archived: docs-prune-2026-12-28), contest-1206)
     Note: asked again, 28 December: "start varying the opening (or just dropping oubliette entirely for now, but ideally
-      it's part of a broader situation)" | the owner (asks/2026-12-28-first-hex.md). Every new life draws the oubliette
-      alone, the others begun by name (stock-openings.ts); what is asked is a second opening drawn beside it, or the
-      oubliette one place in a wider trouble. After m22: §11.4 asks for a character who can begin, not for several ways
+      it's part of a broader situation)" | the owner (asks/2026-12-28-first-hex.md). Done in part the same day (OR-10895): a new life begins at its
+      origin, the oubliette only the condemned's; what is still asked is the oubliette one place in a wider trouble. After m22: §11.4 asks for a character who can begin, not for several ways
     Status: open (7 Dec, register-1207)
     How: the oubliette first (contest-1206, pit-1206), played cold; then further openings
     When: M22-beta, Game

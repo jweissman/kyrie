@@ -448,7 +448,7 @@ describe("the oubliette's cold plays", () => {
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. World › Wenna's knowledge, paced (OR-8721, the
 // owner's playtest of 18 December: "Wenna just gives you all this exposition at once; but it needs to be processed
-// more gradually than that"; the architecture review of 21 December, item 7). Every new life begins in the oubliette.
+// more gradually than that"; the architecture review of 21 December, item 7). The condemned's life begins there.
 // What Wenna says comes when the company has grounds to hear it, and each telling says why she says it now:
 // - woken, in the dark, she says what she needs (a light: her tinder is wet, and the life lies on the only dry straw)
 //   and why (Morrow hangs her father at noon), and nothing else;

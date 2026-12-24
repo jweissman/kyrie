@@ -157,7 +157,9 @@ export class ActionCensus {
       const beat = await page.locator('.prologue-page').first().getAttribute('data-beat', { timeout: 3000 })
         .catch(() => '-');
       await at(`opening:${beat}`);
-      if (await page.locator('[data-action="answer"]').count()) { await page.keyboard.press('1'); continue; }
+      // Whoever is met on the road, left to it: the first answer may be a try that comes to a fight.
+      const answers = await page.locator('[data-action="answer"]').count();
+      if (answers) { await page.keyboard.press(String(answers)); continue; }
       if (await page.locator('.prologue-page .go-on').count()) { await MonoDriver.enter(page, '.prologue-page .go-on'); }
     }
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 }); await d.settle(); await d.enter();

@@ -235,7 +235,7 @@ Feature: The Atlas: marks and their witnesses
 
   @OR-7962 @P2 @requirement
   Scenario: The Atlas census reads the oubliette's first act
-    Wanted: The Atlas census (scripts/atlas-census.ts) walks the first act every life now draws, the oubliette, and
+    Wanted: The Atlas census (scripts/atlas-census.ts) walks the oubliette, the condemned's first act (OR-10895), and
       holds each coloured claim there grounded, as it does the town's; until then its town walk begins without it |
       the lead, 7 December (pulp-1211)
     Status: open (7 Dec)

@@ -11,7 +11,8 @@ import { GoldRounds } from './support/gold-rounds';
 // nothing (GoldSaid.quiet).
 describe('the gold on talirawe, a warrior from the oubliette', () => {
   it('leads round nowhere, into no risk that could kill, and never stops without a word', async () => {
-    const life = { seed: 'talirawe', standing: 'hero', calling: 'warrior', opening: 'oubliette' };
+    const life = { seed: 'talirawe', standing: 'hero', calling: 'warrior', opening: 'oubliette',
+      reason: 'wanderer' };
     const r = await GoldRounds.walk(life, 160);
     expect([r.stopped, r.rounds, r.breaches, r.lost, r.turned]).toEqual([undefined, [], [], [], []]);
     expect(r.places.length).toBeGreaterThan(100);

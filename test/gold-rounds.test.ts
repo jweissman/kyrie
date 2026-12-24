@@ -56,7 +56,8 @@ describe('the gold on seed owner10, a ranger from the oubliette', () => {
 // the walker takes it and falls there, which is hers to choose and not the gold's (Rounds.ended).
 describe('the gold on seed owner10, a commoner from the oubliette', () => {
   it('leads her by the gold into no fight that ends her, for 160 moves', async () => {
-    const r = await GoldRounds.walk({ seed: 'owner10', standing: 'commoner', calling: '', opening: 'oubliette' }, 160);
+    const r = await GoldRounds.walk({ seed: 'owner10', standing: 'commoner', calling: '', opening: 'oubliette',
+      reason: 'map' }, 160);
     expect(r.places[0]).toBe('region__s1_oubliette_pit');
     expect({ ended: r.ended, stopped: r.stopped, rounds: r.rounds, breaches: r.breaches })
       .toEqual({ ended: false, stopped: undefined, rounds: [], breaches: [] });

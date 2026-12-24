@@ -45,9 +45,12 @@ describe('an aim across the hex with no map carried', () => {
 // In at move 176 of 200 (28 December, OR-8560), where main's was 87 of 120: what is nearer leads, and the woods above
 // the town have finds in them now; and a hundred of those moves are between the store and the stones, two aims held
 // leading to each other (OR-10869, open: fixed, the bound comes down).
+// The life it was found on, begun in the oubliette for the dead man's map, with the coin and the company it comes out
+// with: one begun on the road alone has neither, and is led to earn them first (OR-10869, where that goes round).
 describe('an aim at a tower whose way in wants what the company has not got', () => {
   it('leads to whoever sells it and on in, what keeps it told of first (pufopude)', async () => {
-    const r = await GoldRounds.mapless({ seed: 'pufopude', standing: 'commoner', calling: '' }, 'in');
+    const r = await GoldRounds.mapless({ seed: 'pufopude', standing: 'commoner', calling: '', reason: 'map',
+      opening: 'oubliette' }, 'in');
     expect({ work: r.work, within: r.within >= 0, far: r.far, breaches: r.breaches }, r.log.join('\n'))
       .toEqual({ work: 'region__w1_sought', within: true, far: true, breaches: [] });
   }, 300000);

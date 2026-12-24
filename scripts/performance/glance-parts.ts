@@ -4,7 +4,7 @@
 // JourneyLedger), what no named method takes the glance's own. The mean a glance of each, the largest first, and the
 // calls a glance.
 // Or (--oubliette) a warrior's life made as the page makes it on the reference seed, walked through the oubliette by
-// its gold to its release (FirstHour.made: the reference life's opening, the acts OR-8474's profile read).
+// its gold to its release (FirstHour.made: the condemned's opening, the acts OR-8474's profile read).
 //   bun scripts/performance/glance-parts.ts [--all] [--oubliette]
 import { PlayTool } from '../../src/cli/play-tool';
 import { Runner } from '../../src/cli/runner';
@@ -88,7 +88,7 @@ export class GlanceParts {
       if (journey) {
         const r = new Runner(journey.session);
         for (const line of GoldenWalk.lines()) { await AsMeant.ask(r, line); r.idle(); }
-      } else { await FirstHour.made('warrior'); }
+      } else { await FirstHour.made('warrior', 'oubliette'); }
     } finally { g.of = of; this.ledger.unwrap(); }
   }
   private glance(of: Fn, ...a: unknown[]): unknown {

@@ -56,9 +56,11 @@ class Passage {
     for (const v of values) { if (high > 0.95 && v < 0.5) { return true; } high = Math.max(high, v); }
     return false;
   }
-  // The opening read on: a meeting on the road answered by its first answer, any other page gone on from.
+  // The opening read on: whoever is met on the road left to it (the last answer, settled at once: the first may
+  // be a try that comes to a fight), any other page gone on from.
   static async on(page: Page): Promise<void> {
-    await page.keyboard.press(await page.locator('[data-action="answer"]').count() ? '1' : 'Enter');
+    const answers = await page.locator('[data-action="answer"]').count();
+    await page.keyboard.press(answers ? String(answers) : 'Enter');
   }
   // One fade from a kept life taken up by Continue: the game kept as it stands, the title come to again (asking for
   // the opening), Continue pressed, and the first scene as it came up.
@@ -102,7 +104,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the way into the first scene', () =
       await Passage.record(page);
       await page.click('[data-action="set-out-now"]');
       // The opening as drawn: told pages first (the way into a town), or none, the life opening in its first scene (a
-      // stock opening, the oubliette under the mill, played by acts in the dark: OR-7976's walker had waited two
+      // stock opening, as the condemned's under the mill, played by acts in the dark: OR-7976's walker had waited two
       // minutes on a told page that never comes).
       await MonoBrowser.entered(page);
       for (let i = 0; i < 12 && !await page.locator('[data-mode="explore"]').count(); i++) {
@@ -116,8 +118,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the way into the first scene', () =
       // is told, nothing painted before the first scene (OR-8021: a forest had risen behind an origin's words the life
       // was never told, and gone to the oubliette's dark).
       // An opening told over the dark (the oubliette's first lines, StockOpenings.told) paints nothing before the
-      // first scene; one with a painting paints that one alone (OR-8672: since every new life began in the oubliette,
-      // 6 December, its told pages had been read as one painting missing).
+      // first scene; one with a painting paints that one alone (OR-8672: the oubliette's told pages were read as one
+      // painting missing).
       expect(new Set(opening.map(x => x.plate)).size).toBe(opening.length ? 1 : 0);
       expect(Passage.plates(before)).toEqual(Passage.plates(opening));
       expect(Passage.plates(before).length).toBeLessThanOrEqual(1);

@@ -24,6 +24,16 @@ class GoldOnThePage {
   static mark(s: MonoInspection): string {
     return JSON.stringify((s.aims ?? []).map(a => [a.id, a.text, !!a.followed]));
   }
+  // The opening read on to the life's first place, whoever is met on the road left to it (the last answer): its pages
+  // lead nothing, and the gold is followed from the first scene (a life begins on the road into its town, OR-10895).
+  static async opened(d: MonoDriver): Promise<void> {
+    for (let n = 0; n < 20 && (await d.inspect()).mode === 'prologue'; n++) {
+      const answers = await d.page.locator('[data-action="answer"]').count();
+      await d.page.waitForTimeout(500);
+      await d.page.keyboard.press(answers ? String(answers) : 'Enter');
+      await d.settle();
+    }
+  }
   // The gold row's choice, where one is drawn and visible. Where the engine's glance leads (its act that continues the
   // aim), the page is given a moment to draw it: a page that settled and drew no gold row at once had been read as a
   // stop (the branch lanes of 17 December, after Morrow's check: OR-9648).
@@ -34,6 +44,11 @@ class GoldOnThePage {
   static async gold(d: MonoDriver, s: MonoInspection): Promise<string | undefined> {
     const row = d.page.locator(this.row).and(d.page.locator(':visible')).first();
     if (s.glance?.acts.some(a => a.continues)) { await row.waitFor({ timeout: 3000 }).catch(() => undefined); }
+    return await row.count() ? await row.getAttribute('data-choice') ?? undefined : undefined;
+  }
+  // An aim the page offers to be taken up, by its row.
+  static async offered(d: MonoDriver): Promise<string | undefined> {
+    const row = d.page.locator('.intentions [data-choice^="follow:"] >> visible=true').first();
     return await row.count() ? await row.getAttribute('data-choice') ?? undefined : undefined;
   }
   // A stop said with what the engine led and what the page drew in its place.
@@ -61,6 +76,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the gold on the deployed page, from
     await page.click('[data-action="begin"]');
     await page.click('[data-action="set-out-now"]');
     await MonoBrowser.entered(page, ['explore', 'prologue'], 180000);
+    await GoldOnThePage.opened(d);
     const places: string[] = [], marks: number[] = [], seen = new Map<string, number>(), by: string[] = [];
     let stopped: string | undefined;
     for (let n = 0; n < GoldOnThePage.moves; n++) {
@@ -74,6 +90,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the gold on the deployed page, from
         await page.click(GoldOnThePage.further); continue;
       }
       if (!gold && ['talk', 'examine'].includes(s.mode)) { await d.away(); s = await d.inspect(); gold = await GoldOnThePage.gold(d, s); }
+      // No aim followed yet, and one offered to take up (a new life's first row): taken up, the gold is that aim's.
+      if (!gold && !(s.aims ?? []).some(a => a.followed)) { gold = await GoldOnThePage.offered(d); }
       const mark = GoldOnThePage.mark(s);
       if (!seen.has(mark)) { seen.set(mark, seen.size); }
       places.push(s.place?.id ?? s.mode); marks.push(seen.get(mark)!);

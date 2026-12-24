@@ -56,7 +56,7 @@ export class SheetTurn {
     return page.locator('[data-region="grind"], [data-choice="onward"]').count();
   }
   // The save: a new life in s0, Ulf the warrior, put in the hall of the bones with the long gallery's banshees there,
-  // its keeper gone; Ulf given a candle, as a warrior made since carries none (OR-8379),
+  // its keeper gone; Ulf with a candle to light, his own or one given him (FightSave.candled),
   // and of the fourth level, who stands long enough against three banshees for the fight to come to its turn.
   private static async save(): Promise<string> {
     const host = new EngineHost(() => undefined);

@@ -40,10 +40,12 @@ export interface Rounds {
 // oubliette, since the hole is drawn beside it: OR-7913).
 // origin: the origin it was given at its first page, where the owner's life had one (OR-8551: tazegoze's map), begun
 // with no opening, as the page began it then.
+// reason: its reason for coming, chosen as it is made, where the spec is of a life someone played: the reasons a
+// country holds are dealt by their number, and one more of them (the wager's, 28 December) deals every life another.
 // past: how many times it is carried on past a stop the page said: the company lets the day or the night go by, and
 // follows on (OR-8551: what the owner saw came on that life's second day).
 export interface Life { seed: string; standing: string; calling: string; opening?: string; origin?: string;
-  past?: number }
+  reason?: string; past?: number }
 export class GoldRounds {
   static readonly seed = 's0';
   static readonly callings = ['warrior', 'mage', 'thief', 'monk', 'ranger'];
@@ -68,6 +70,7 @@ export class GoldRounds {
     const own = standings.standings.some(x => x.id === standing && 'calling' in x && x.calling);
     const calling = own ? '' : given?.calling ?? this.callings[n % this.callings.length]!;
     if (calling) { await choose('calling', calling); }
+    if (given?.reason) { await choose('origin', given.reason); }
     await host.handle({ kind: 'set-out', ...given?.opening ? { opening: given.opening } : {} });
     return { host, life: `${given?.seed ?? n}: ${standing} ${calling || 'heir'}, ${host.played!.campaign.module.id}` };
   }

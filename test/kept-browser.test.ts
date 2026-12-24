@@ -19,8 +19,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a game kept in the browser', () => 
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     await page.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
-    // A step anywhere in the town (no stock opening drawn, so the life begins in it, OR-8672: the oubliette's dark had
-    // no way to the green): the place it leads to is the one kept.
+    // A step anywhere in the town (no stock opening asked, so the life begins in it, OR-8672): the place it leads to is
+    // the one kept.
     await driver.pick(c => c.id.startsWith('exit:'), 'a way on'); await driver.settle();
     await page.waitForTimeout(4000);
     const before = (await driver.inspect()).place?.id;

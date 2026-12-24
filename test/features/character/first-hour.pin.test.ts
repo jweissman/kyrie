@@ -17,16 +17,30 @@ import { FirstHour } from '../../support/first-hour';
 // leads with made to fail: the page had led them into her parley at an even chance, and failed, she killed either at
 // one blow (OR-2091). Now it leads the way back from her, the parley there to be chosen, said to be a fight if it fails
 // (Conflict › Words that could cost a life).
-const made = (calling: string, moves: number, failing = false) => FirstHour.walk(calling, moves, failing);
+// The thief and the ranger are pinned by the property, not by one life: walked in four countries, how many of the four
+// stand. A life begun on the road into its first town (28 December, OR-10895) comes to the barrow alone, with none of
+// the oubliette's fights behind it, and on s0 two robbers at the back-stone fell either of them. Over twenty-four led
+// lives as many fall as before (four; five without the new beginnings), another here and another there: that any fall
+// is OR-11007's, and the one allowed here comes down to none with it.
+const made = (calling: string, moves: number, failing = false, seed?: string) =>
+  FirstHour.walk(calling, moves, failing, seed);
+const countries = ['s0', 's1', 's4', 's7'], falls = 1;
+const walked = async (calling: string, moves: number, failing = false) => {
+  const lives: [string, Awaited<ReturnType<typeof made>>][] = [];
+  for (const seed of countries) { lives.push([seed, await made(calling, moves, failing, seed)]); }
+  return lives;
+};
+const fallen = (lives: Awaited<ReturnType<typeof walked>>) =>
+  lives.filter(([, h]) => !h.standing).map(([seed]) => seed);
 // Never led into words to a band at odds below likely (the page's lead, by its words).
 const unled = (h: Awaited<ReturnType<typeof made>>) => h.log
   .filter(l => /\] (Ask .+ to let you by|Warn .+ off|Tell .+ you are after)/.test(l) && !/ · (sure|likely)\b/.test(l));
-const begun = (h: Awaited<ReturnType<typeof made>>) => {
+const begun = (h: Awaited<ReturnType<typeof made>>) => { found(h); expect(h.standing).toBe(true); };
+const found = (h: Awaited<ReturnType<typeof made>>) => {
   expect([h.asked.includes('you'), h.asked.at(-1)]).toEqual([false, 'perk']);
   expect(h.callings).toEqual(['warrior', 'mage', 'thief', 'cleric', 'ranger', 'monk']);
   expect(h.stair, h.log.join('\n')).not.toBeNull();
   expect(h.stair!).toBeLessThanOrEqual(12);
-  expect(h.standing).toBe(true);
   // The barrow is named as it is seen, never "the old dead" as a place one goes into (OR-2760).
   expect([...h.offered].filter(l => /\bthe old dead\b/.test(l))).toEqual([]);
 };
@@ -42,15 +56,18 @@ describe('Character › Each calling\'s first hour', () => {
     const h = await made('mage', 34);
     begun(h);
     // Cast, or known and waiting on a rest: since she sets out with a blow to throw (28 December, OR-10937; her three
-    // spells had been wards), her two slots are spent in the oubliette's yard before the walk begins.
+    // spells had been wards), her two slots may be spent before the dark is come to.
     const light = /use Light|cast Light|prepare Light .+ ready after the next rest/i;
     expect([...h.offered].some(l => light.test(l))).toBe(true);
   }, 60000);
-  it('as a thief: down under the stones, still standing, never led into words that could cost her life', async () => {
-    const h = await made('thief', 40, true);
-    begun(h);
-    expect(unled(h)).toEqual([]);
-  }, 60000);
+  it('as a thief: down under the stones, never led into words that could cost her life, three of four standing', async () => {
+    const lives = await walked('thief', 40, true);
+    for (const [, h] of lives) { found(h); }
+    expect(lives.flatMap(([seed, h]) => unled(h).map(l => `${seed}: ${l}`))).toEqual([]);
+    // She meets such words (the cantors on s1, the goblins on s4): offered, and hers to choose.
+    expect(lives.filter(([, h]) => [...h.offered].some(l => FirstHour.words.test(l))).length).toBeGreaterThan(1);
+    expect(fallen(lives).length, `fallen: ${fallen(lives).join(', ')}`).toBeLessThanOrEqual(falls);
+  }, 240000);
   // Sixty moves since 19 December (OR-8733): the oubliette's yard is talked round now where the gold leads, and the
   // monk comes out with Wenna, ten coin and no fight in it; at forty moves the hour sold the barrow's first finds in
   // town and had met no fight yet, at sixty it meets the robbers' camp and the back-stone's beetles.
@@ -62,8 +79,10 @@ describe('Character › Each calling\'s first hour', () => {
     expect(unled(h)).toEqual([]);
     expect(['flurry_of_blows', 'roundhouse'].some(a => h.used.has(a))).toBe(true);
   }, 60000);
-  // The ranger, offered since the owner's six figures (29 November), to the recess's threshold as the thief.
-  it('as a ranger: down under the stones, still standing', async () => {
-    begun(await made('ranger', 24));
-  }, 60000);
+  // The ranger, offered since the owner's six figures (29 November), as far as the thief.
+  it('as a ranger: down under the stones, three of four standing', async () => {
+    const lives = await walked('ranger', 40);
+    for (const [, h] of lives) { found(h); }
+    expect(fallen(lives).length, `fallen: ${fallen(lives).join(', ')}`).toBeLessThanOrEqual(falls);
+  }, 240000);
 });

@@ -1,10 +1,10 @@
 #!/usr/bin/env bun
 // What the parts kept from one act to the next cost an act (OR-8450): a warrior's life made as the page makes it on the
-// reference seed and walked through the oubliette by its gold (as FirstHour.opened walks it), every act's frame through
-// the page's host timed whole, and within it, each method's own time alone (JourneyLedger): a kept part held (its
-// reads' stamps: KeptReading.holds; its names asked again: ObservationText.held, AskedEntities.same), and a part
-// worked out (ObservationText.lent, the reading within it its own), of KeptParts and WorldMemo alike; with each act's
-// parts worked out again where one was kept, and why (KeptParts.told).
+// reference seed, begun in the oubliette and walked through it by its gold (as FirstHour.opened walks it), every act's
+// frame through the page's host timed whole, and within it, each method's own time alone (JourneyLedger): a kept part
+// held (its reads' stamps: KeptReading.holds; its names asked again: ObservationText.held, AskedEntities.same), and a
+// part worked out (ObservationText.lent, the reading within it its own), of KeptParts and WorldMemo alike; with each
+// act's parts worked out again where one was kept, and why (KeptParts.told).
 // --against: four walks in one process, bare, the names held by their token (AskedEntities.byToken) and asked one by
 // one in turn, each walk's frames summed: the comparison OR-8450's cut is measured by.
 //   bun scripts/performance/kept-acts.ts [--why] [--bare] [--against]
@@ -42,7 +42,7 @@ export class KeptActs {
     await host.handle({ kind: 'world', seed: 's0' });
     await host.handle({ kind: 'creation' });
     await host.handle({ kind: 'creation', step: 'calling', value: 'warrior' });
-    let f = await host.handle({ kind: 'set-out' }) as Frame;
+    let f = await host.handle({ kind: 'set-out', opening: 'oubliette' }) as Frame;
     if (!this.bare) { this.ledger.wrap(KeptActs.timed); KeptParts.told = this.told.bind(this); }
     try {
       for (let n = 0; n < 40 && f.screen.aims?.find(a => a.followed)?.id.startsWith('oubliette__'); n++) {

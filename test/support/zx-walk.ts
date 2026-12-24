@@ -41,7 +41,7 @@ export class ZxWalk {
   // else the way the page leads with (its gold: the life's reason leads every life to the deep, as the gold-follower
   // walks it; its aim taken up as a player would), else leave a talk, else a way not yet taken from here (the town's
   // heart first), else the ways' own page, else back. A fresh country's first place is anyone's (the road in, a store:
-  // since every new life began in the oubliette, a walk with no stock opening drawn begins in a country never seen,
+  // a walk begun with no country named begins in one never seen,
   // OR-8672), so the walk finds the deep from wherever it stands, each row from each place tried once (the walk had
   // wandered Riverkeep's ford, lanes and Hall for its 32 steps, never led: OR-8748). Read apart from the page (pick),
   // so that a headless walk takes the same rows from the engine's frames (World › Gold to the deep:

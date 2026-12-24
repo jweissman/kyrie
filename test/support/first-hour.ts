@@ -32,18 +32,20 @@ export interface Hour {
 }
 export class FirstHour {
   static readonly seed = 's0';
-  // opening 'none': a spec whose claim is the town's or the deep's, not the opening's, begins without it (7 December).
-  static async made(calling: string, opening?: 'none', seed = this.seed): Promise<{ s: PlaySession; state: CreationState }> {
+  // opening: 'none', a spec whose claim is the town's or the deep's begins without one whatever its country keeps (7
+  // December); 'oubliette', one whose claim is that opening's begins there, as the condemned do.
+  static async made(calling: string, opening?: 'none' | 'oubliette', seed = this.seed): Promise<{ s: PlaySession; state: CreationState }> {
     const host = new EngineHost(() => undefined);
     await host.handle({ kind: 'world', seed });
     const first = await host.handle({ kind: 'creation' }) as CreationState;
     const state = await host.handle({ kind: 'creation', step: 'calling', value: calling }) as CreationState;
     const f = await host.handle({ kind: 'set-out', ...opening ? { opening } : {} }) as Frame;
-    if (!opening) { await this.opened(host, f); }
+    if (opening !== 'none') { await this.opened(host, f); }
     return { s: host.played!, state: { ...state, steps: first.steps } };
   }
-  // Every reference life begins in the oubliette (OR-7910): walked first by its gold alone, as the contested opening's
-  // pin walks it (Walked.fought), to its release; the hour, and its dozen moves to the stair, are counted from there.
+  // A life begun in the oubliette (every reference life's beginning, 6 to 28 December; the condemned's since, OR-10895)
+  // is walked first by its gold alone, as the contested opening's pin walks it (Walked.fought), to its release; the
+  // hour, and its dozen moves to the stair, are counted from there. One begun on the road is there already.
   static async opened(host: EngineHost, frame: Frame): Promise<void> {
     let f = frame;
     for (let acts = 0; acts < 40; acts++) {

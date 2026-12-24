@@ -14,8 +14,9 @@ import type { Creature } from '../../src/creature';
 // Likeness.portrait's focus). Every playable people and calling has a portrait of its own, so none is drawn by an
 // initial. The members are the ready companies' own.
 type Member = { name: string; raceId: string; classId: string; backgroundId?: string; level?: number };
-// What the first member carries, where the company is given a kit (the character page's section C, slice 4): each
-// thing by its kind, worn or not; and a flame borne, by its condition and what is left of it in ticks.
+// What the first member carries, in place of what they set out with, where the company is given a kit (the character
+// page's section C, slice 4): each thing by its kind, worn or not; and a flame borne, by its condition and what is
+// left of it in ticks.
 type Kit = { gear: [string, boolean][]; flame?: [string, number] };
 export interface CharacterCompany { id: string; caption: string; members: Member[]; hurt?: boolean;
   painted?: Record<string, string>; carries?: Kit }
@@ -65,8 +66,8 @@ export class CharacterCompanies {
     return await host.handle({ kind: 'checkpoint' }) as string;
   }
   private static kit(c: Creature, kit: Kit) {
-    c.state.inventory = [...c.state.inventory ?? [], ...kit.gear.map(([definition, equipped], n) =>
-      ({ id: `${c.id}__kit_${n}`, definition, ...equipped ? { equipped } : {} }))];
+    c.state.inventory = kit.gear.map(([definition, equipped], n) =>
+      ({ id: `${c.id}__kit_${n}`, definition, ...equipped ? { equipped } : {} }));
     if (kit.flame) { c.state.conditions = [...c.state.conditions, { id: kit.flame[0], remaining: kit.flame[1], clock: 'world-time' }]; }
   }
 }

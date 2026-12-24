@@ -141,15 +141,25 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the opening\'s pages read before th
     }
     expect(await Opening.beat(page)).toBe('meeting');
     await page.waitForTimeout(800);
-    // Answered, and the hand goes on clicking where it answered, every 120 ms for two seconds.
-    const answer = (await page.locator('.prologue-page [data-action="answer"]').first().boundingBox())!;
+    // Answered, and the hand goes on clicking where it answered, every 120 ms for two seconds. By the last answer,
+    // leaving them to it, which is settled at once: a1's first, standing up to a pedlar's robbers, is a try that may
+    // come to a fight, with no page of what came of it before the fight is over.
+    const answer = (await page.locator('.prologue-page [data-action="answer"]').last().boundingBox())!;
     const at = { x: answer.x + answer.width / 2, y: answer.y + answer.height / 2 };
     const watched = Opening.stood(page, 6000);
-    for (let i = 0; i < 17; i++) { await page.mouse.click(at.x, at.y); await page.waitForTimeout(120); }
+    // Then where the way on has come up, as a hand that answered there would have it under it.
+    const on = page.locator('[data-beat="after"] .go-on').first();
+    for (let i = 0; i < 17; i++) {
+      const up = await on.count() ? await on.boundingBox({ timeout: 500 }).catch(() => null) : null;
+      await page.mouse.click(up ? up.x + up.width / 2 : at.x, up ? up.y + up.height / 2 : at.y);
+      await page.waitForTimeout(120);
+    }
     const pages = await watched, after = pages.find(p => p.beat === 'after');
     if (process.env.KYRIE_SPEC_LOG) { console.log(JSON.stringify(pages)); }
     expect(after).toBeTruthy();
     expect(after!.ms).toBeGreaterThanOrEqual(1300);
+    // And is gone on from by that hand once it may be: its clicks had been landing on the way on.
+    expect(pages.at(-1)!.beat).toBe('place');
     expect(errors).toEqual([]);
     await page.close();
   }, 300000);

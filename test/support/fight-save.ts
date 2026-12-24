@@ -9,7 +9,8 @@ import { ModuleWriter, World } from 'kyr-lang';
 // in the reference dungeon's hall of the bones with a band of one, three, five or six of its dwellers there, its keeper
 // gone; a candle lit there brings the banshees on at once, and the others are attacked. The owner's fight of 29
 // November (a thief and an elf ranger against three zombies) had run off the window's right edge; one warrior alone
-// had fit. A life begins with no candle since its kit was thinned (OR-8379), so the first of the company is given one.
+// had fit. The first of the company has a candle to light: their own, as a life begun on the road into its first town
+// carries one, or one given them, where their opening took it (the oubliette's lives come up with nothing: OR-8379).
 export class FightSave {
   static readonly people = [{ name: 'Dunstan', raceId: 'human', classId: 'thief' },
     { name: 'Naivara', raceId: 'elf', classId: 'ranger' }, { name: 'Hild', raceId: 'dwarf', classId: 'cleric' },
@@ -26,11 +27,13 @@ export class FightSave {
     if (!FightSave.kept.has(key)) { FightSave.kept.set(key, FightSave.make(company, foes)); }
     return FightSave.kept.get(key)!;
   }
-  // A candle given to the first of the company, as the banshees' fight begins by lighting one: carried, an item of
-  // the module as the riders' candles are, and of their kind. What to assert of the world is returned.
+  // A candle for the first of the company, as the banshees' fight begins by lighting one: the one they carry, else one
+  // given them, an item of the module as the riders' candles are, and of their kind. What to assert of the world is
+  // returned.
   static candled(save: { module: { entities: { id: string; type?: string; name?: string }[] };
     creatures: { id: string; state: { inventory?: { id: string; definition: string }[] } }[] }, world: World) {
     const carrier = save.creatures.find(c => c.id === 'region__party_1')!, id = `${carrier.id}__candle`;
+    if (carrier.state.inventory?.some(i => i.definition === 'candle')) { return []; }
     const like = save.module.entities.find(e => e.type === 'item' && /__candle$/.test(e.id))!;
     save.module.entities.push({ id, type: 'item', name: 'a candle' });
     carrier.state.inventory = [...carrier.state.inventory ?? [], { id, definition: 'candle' }];

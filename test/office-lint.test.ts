@@ -15,6 +15,7 @@ describe('the office lint', () => {
     expect(office('region__s1_daughter', "Bet Fenn, the reeve's daughter")).toBeUndefined();
     expect(office('region__s1_old', 'Old Hob, once reeve here')).toBeUndefined();
   });
+  // Half a minute on an ordinary runner; on a slow one it had come to within six seconds of two (CI, 28 December).
   it('finds Porthalen\'s two reeves in iscoed, each at its line, as a warning', async () => {
     const [findings] = Object.values(await KyrLint.worlds(['iscoed']));
     const offices = findings!.filter(f => f.check === 'office');
@@ -29,5 +30,5 @@ describe('the office lint', () => {
     const gate = 'data/goings-on/iscoed-gate/situation.kyr';
     const line = readFileSync(gate, 'utf8').split('\n').findIndex(l => /^\s*Person reeve\b/.test(l)) + 1;
     expect(offices[0]!.message).toContain(`"Reeve Annis Talfryn" (titled "Reeve Annis Talfryn"), ${gate}:${line}`);
-  }, 120000);
+  }, 240000);
 });

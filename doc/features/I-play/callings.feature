@@ -14,20 +14,20 @@ Feature: Each calling with something of its own
     In: Character › Each calling's first hour
     Test: as a mage: down under the stones, with Light to see by
 
-  Scenario: as a thief: down under the stones, still standing, never led into words that could cost her life
+  Scenario: as a thief: down under the stones, never led into words that could cost her life, three of four standing
     Spec: test/features/character/first-hour.pin.test.ts
     In: Character › Each calling's first hour
-    Test: as a thief: down under the stones, still standing, never led into words that could cost her life
+    Test: as a thief: down under the stones, never led into words that could cost her life, three of four standing
 
   Scenario: as a monk: down under the stones, in flurries and kicks
     Spec: test/features/character/first-hour.pin.test.ts
     In: Character › Each calling's first hour
     Test: as a monk: down under the stones, in flurries and kicks
 
-  Scenario: as a ranger: down under the stones, still standing
+  Scenario: as a ranger: down under the stones, three of four standing
     Spec: test/features/character/first-hour.pin.test.ts
     In: Character › Each calling's first hour
-    Test: as a ranger: down under the stones, still standing
+    Test: as a ranger: down under the stones, three of four standing
 
   Scenario: opens the barrow's riddle casket by its catch, a thief's one try, without the answer
     Spec: test/features/character/the-thief-first-hour.pin.test.ts

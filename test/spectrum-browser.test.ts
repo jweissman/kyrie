@@ -2,7 +2,7 @@
 // The Spectrum, played (OR-2222; the owner, 29 November: "even a rough version of the zx spectrum client up and
 // playable? Ideally just a rendering option in the main kyrie player"): the first minutes of a new life in the
 // Spectrum's dress, from the title through the opening to the stair under the fallen stones, the first dungeon's way
-// in (no stock opening drawn: every new life in the reference game now begins in the oubliette, the owner, 6 December),
+// in (no stock opening asked: a new life begins at its origin, OR-10895),
 // at a desk's size by the keys (the dress chosen in Options, as a player chooses it) and at a phone's by touch (the
 // dress asked by the address, ?render=spectrum). At every step the page is one of the Spectrum's templates and nothing
 // of the painted page's; each painting is filtered (the canvas drawn, its time kept); nothing throws. The walk follows

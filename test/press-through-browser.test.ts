@@ -50,7 +50,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a held press, lifted on the next pa
     await page.evaluate(`(${Finger.heard.toString()})()`);
     for (let i = 0; i < 8 && await page.locator('[data-mode="prologue"]').count(); i++) {
       await page.waitForTimeout(1800);
-      if (await page.locator('[data-action="answer"]').count()) { await page.keyboard.press('1'); continue; }
+      // Whoever is met on the road, left to it: the last answer, which is settled at once (the first may be a try that
+      // comes to a fight).
+      const answers = await page.locator('[data-action="answer"]').count();
+      if (answers) { await page.keyboard.press(String(answers)); continue; }
       await Finger.hold(page, '.prologue-page .go-on');
     }
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
