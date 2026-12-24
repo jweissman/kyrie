@@ -231,13 +231,13 @@
      (test/safe-zone-browser: Bask, painted now, had put Something else… 37 px past it at 390), and the page is not
      brought down past the face to show the last row (OR-11013: the wagoner's two paragraphs had put his likeness and
      his name off the top as the talk began). */
-  .talk .sitter { flex: 1 1 28vh; height: auto; min-height: 132px; max-height: 420px; }
-  .talk:has(.sitter.unpainted) .sitter { flex: none; min-height: 0; }
+  .sitter { flex: 1 1 28vh; height: auto; min-height: 132px; max-height: 420px; }
+  .sitter.unpainted { flex: none; min-height: 0; }
   /* The one cut out stands in the middle of the place, head and shoulders, from the very top of the glass, where the
      place's painting was already, and stays while what is said goes by beneath (OR-8557: on a phone the talk's own
      face had been scrolled away before it was seen). */
   .talk:has(.sitter.in-place) { margin-top: 0; height: calc(var(--frame-h) - var(--page-safe-b, 0px)); }
-  .talk .sitter.in-place { position: sticky; top: 0; z-index: 2; min-height: calc(var(--page-safe-t, 0px) + 96px); }
+  .sitter.in-place { position: sticky; top: 0; z-index: 2; min-height: calc(var(--page-safe-t, 0px) + 96px); }
   .sitter.in-place > img { position: absolute; left: 0; right: 0; bottom: 0; margin: 0 auto; width: min(64%, 420px);
     height: calc(100% - var(--page-safe-t, 0px) * .55); }
   /* The page's own foot is clear of the glass's already. */

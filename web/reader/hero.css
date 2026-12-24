@@ -82,7 +82,7 @@
 @media (max-width: 1023px), (orientation: portrait) {
   .hero-page { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(16%, 1fr) auto; }
   .hero-page:not(:has(> .slot > .sitter)) { grid-template-rows: minmax(0, 1fr); }
-  .hero-page .sitter { grid-row: 1; height: auto; min-height: 0; }
+  .hero-page .sitter { grid-row: 1; height: auto; min-height: 0; max-height: none; }
   .hero-page .hero-col { grid-column: 1; grid-row: 2; height: auto; max-height: calc(var(--frame-h) * .84); max-width: none;
     justify-content: flex-start; padding: 8px var(--safe-r) var(--safe-b) var(--safe-l); }
   .hero-page:not(:has(> .slot > .sitter)) .hero-col { grid-row: 1; max-height: none; padding-top: var(--safe-t); }
