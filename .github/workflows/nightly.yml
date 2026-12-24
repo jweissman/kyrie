@@ -423,6 +423,35 @@ jobs:
         if: ${{ !cancelled() }}
         continue-on-error: true
         with: { name: "earnings-readings-${{ github.run_attempt }}", path: kyrie/quantity-earnings.json, if-no-files-found: ignore }
+  # What led lives meet (scripts/census/met-night.ts, OR-11102): sixteen lives led by the page alone, four countries
+  # each to a process, the kinds of foe, thing, place and spell they came upon held by ratchets (ratchets.json: met).
+  met:
+    if: ${{ (!inputs.only && github.ref == 'refs/heads/main') || contains(format(' {0} ', inputs.only), ' met ') }}
+    name: "2 · what led lives meet"
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: kyrie
+          sparse-checkout: |
+            /*
+            !/assets/
+          sparse-checkout-cone-mode: false
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: 1.4.3 }
+      - run: bun install --frozen-lockfile
+      - uses: actions/cache@v4
+        with:
+          path: kyrie/node_modules/.cache/kyrie-parse
+          key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}-heads
+          restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
+      - run: bun scripts/heads-build.ts
+      - run: bun scripts/census/met-night.ts
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        with: { name: "met-readings-${{ github.run_attempt }}", path: kyrie/met.jsonl, if-no-files-found: ignore }
   # The five colours over a week nobody plays (OR-11050, scripts/five-loops.ts): sixteen lives, said and never held.
   # Only where a dispatch names it (-f only=loops), so outside the funnel's verdict and every night of its own.
   loops:
@@ -688,7 +717,7 @@ jobs:
     outputs:
       verdict: ${{ steps.stages.outputs.verdict }}
     if: always()
-    needs: [suite, quality, quantity, paintings, earnings, honesty, starts, kyr-lint, play, long, browser, webkit, tour]
+    needs: [suite, quality, quantity, paintings, earnings, met, honesty, starts, kyr-lint, play, long, browser, webkit, tour]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     defaults: { run: { working-directory: . } }
@@ -697,7 +726,7 @@ jobs:
         id: stages
         env: { NEEDS: "${{ toJSON(needs) }}", ONLY: "${{ inputs.only }}" }
         run: |
-          echo "$NEEDS" | jq -r '"| Stage | Job | Result |", "|---|---|---|", (to_entries[] | "| \(if .key == "suite" then "1" elif (.key | IN("quality","quantity","paintings","earnings","honesty","starts","kyr-lint")) then "2" elif .key == "play" then "3 (evidence)" elif .key == "tour" then "4 (evidence)" else "4" end) | \(.key) | \(.value.result) |")' >> "$GITHUB_STEP_SUMMARY"
+          echo "$NEEDS" | jq -r '"| Stage | Job | Result |", "|---|---|---|", (to_entries[] | "| \(if .key == "suite" then "1" elif (.key | IN("quality","quantity","paintings","earnings","met","honesty","starts","kyr-lint")) then "2" elif .key == "play" then "3 (evidence)" elif .key == "tour" then "4 (evidence)" else "4" end) | \(.key) | \(.value.result) |")' >> "$GITHUB_STEP_SUMMARY"
           bad=$(echo "$NEEDS" | jq -r 'to_entries[] | select((.key | IN("play","tour")) | not) | select(.value.result != "success") | select(env.ONLY == "" or .value.result != "skipped") | .key')
           # Publish exactly the stage names used by this gate before failing the job.
           verdict=${bad:-green}

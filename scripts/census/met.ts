@@ -9,12 +9,12 @@ import { HonestPlayer } from '../../test/support/honest-player';
 // of every catalogue what each came upon. The stage after "placed", which says only that a life could (ItemPipeline).
 //   foes      kinds fought;            spells    offered in a fight's hands, offered in a place, and cast in either;
 //   things    carried, or named by an act the page draws; deeds    the kinds of act done;
-//   places    stood in, and the sites of the country they are of;
+//   places    stood in, and the sites of the country they are of; back    moves onto ground already stood on;
 //   asked     what an act there asked for that nobody of the company had, and at how many places.
 //   bun scripts/census/met.ts [--moves=120] [--callings=warrior,mage] [s0 s1 s4 …]   (a life to a line, as JSON)
 export interface Life {
-  life: string; moves: number; stopped?: string; foes: string[]; things: string[]; places: number; sites: string[];
-  deeds: Record<string, number>; known: string[]; field: string[]; cast: string[]; fieldCast: string[];
+  life: string; moves: number; stopped?: string; foes: string[]; things: string[]; places: number; back: number;
+  sites: string[]; deeds: Record<string, number>; known: string[]; field: string[]; cast: string[]; fieldCast: string[];
   asked: Record<string, number>;
 }
 export class Met {
@@ -24,10 +24,11 @@ export class Met {
     const foes = new Set<string>(), things = new Set<string>(), places = new Set<string>(), field = new Set<string>();
     const cast = new Set<string>(), fieldCast = new Set<string>(), deeds: Record<string, number> = {};
     const asked = new Map<string, Set<string>>();
-    let stopped: string | undefined, n = 0;
+    let stopped: string | undefined, n = 0, back = 0, last = '';
     for (; n < moves && c.running; n++) {
       const here = c.world.one('at', 'party') ?? '';
-      places.add(here);
+      if (here !== last && places.has(here)) { back++; }
+      places.add(last = here);
       for (const { skill } of SkillReading.read(c).wanting) {
         (asked.get(skill) ?? asked.set(skill, new Set()).get(skill)!).add(here);
       }
@@ -49,7 +50,7 @@ export class Met {
       return [...x?.base.abilities ?? [], ...x?.state.learnedAbilities ?? []];
     }).filter(a => Canon.abilities[a]?.spell);
     return { life: `${seed} ${calling}`, moves: n, ...stopped ? { stopped } : {}, foes: [...foes], things: [...things],
-      places: places.size, sites: [...new Set([...places].map(p => /^region__s\d+/.exec(p)?.[0] ?? p))], deeds,
+      places: places.size, back, sites: [...new Set([...places].map(p => /^region__s\d+/.exec(p)?.[0] ?? p))], deeds,
       known: [...new Set(known)], field: [...field], cast: [...cast], fieldCast: [...fieldCast],
       asked: Object.fromEntries([...asked].map(([k, at]) => [k, at.size])) };
   }
