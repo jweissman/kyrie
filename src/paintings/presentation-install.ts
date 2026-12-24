@@ -31,7 +31,7 @@ export class PresentationInstall {
   static creature(...args: Parameters<typeof CreaturePortraits.of>) { return CreaturePortraits.of(...args); }
   static painted(...args: Parameters<typeof Sittings.painted>) { return Sittings.painted(...args); }
   static sitting(...args: Parameters<typeof Sittings.of>) { return Sittings.of(...args); }
-  static cast(...args: Parameters<typeof Sittings.ready>) { Sittings.ready(...args); }
+  static cast(...args: Parameters<typeof Sittings.ready>) { return Sittings.ready(...args); }
   static item(...args: Parameters<typeof ItemPlates.of>) { return ItemPlates.of(...args); }
   static kind(...args: Parameters<typeof ItemPlates.kind>) { return ItemPlates.kind(...args); }
 }

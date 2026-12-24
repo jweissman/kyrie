@@ -2727,6 +2727,7 @@
     "test/small/party-aside.test.ts": 1000,
     "test/small/exploring.test.ts": 3930,
     "test/small/told-to-you.test.ts": 1100,
-    "test/small/rows-to-you.test.ts": 1900
+    "test/small/rows-to-you.test.ts": 1900,
+    "test/small/order-kept-once.test.ts": 300
   }
 }

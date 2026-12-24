@@ -7,6 +7,7 @@ import { RuleWakes } from './rule-wakes';
 import { ModuleInstallations } from './module-installations';
 import { KeptJoins, type KeptJoinOrder, type SlotHeld } from './kept-joins';
 import { JoinLookups } from './join-lookups';
+import { SlotsRead } from './slots-read';
 
 // What a campaign is as a module joins it: its module, its definition, its world and its creatures.
 export interface Joined { module: Module; definition: CampaignDefinition; world: World; store: CreatureStore }
@@ -31,6 +32,9 @@ export class JoinOrder {
   private readonly ranks = new Map<unknown, number>();
   // What was read of the lists placed, for the next placement (see JoinLookups).
   private readonly look = new JoinLookups();
+  // What was read of the slots' lists as they were last kept, for them all; begun again where a slot is taken up, whose
+  // join writes the lists anyway.
+  private read = new SlotsRead();
   // The lists of the module and of its definition that a module's join adds to, each by what names an entry once: its
   // mark and its fields (none: the entry itself).
   private static readonly module: Record<string, readonly string[]> = { entities: ['e', 'id'],
@@ -65,7 +69,7 @@ export class JoinOrder {
   kept(now: Joined): KeptJoinOrder | undefined {
     if (!this.slots.size) { return undefined; }
     const is = { ...now, creatures: JoinOrder.ids(now.store) }, keys = { module: JoinOrder.module,
-      definition: JoinOrder.definition };
+      definition: JoinOrder.definition, read: this.read };
     const out: KeptJoinOrder = { slots: [...this.slots].map(([id, slot]) => KeptJoins.slot(id, slot, is, keys)),
       ranks: [], entries: [], listed: [] };
     let listed: Map<unknown, [string, number]> | undefined;
@@ -122,7 +126,7 @@ export class JoinOrder {
     next: { module: Module; campaign?: CampaignDefinition; own: Module }): Joined {
     const now = { ...joined, module: next.module, definition: next.campaign! }, slot = this.slots.get(id);
     if (!slot) { return now; }
-    this.slots.delete(id);
+    this.slots.delete(id); this.read = new SlotsRead();
     const at = { rank: slot.rank, own: next.own };
     const module = this.lists(JoinOrder.module, at, [was.module, slot.module, now.module]);
     const catalog = this.catalog(at, [was.module, slot.module, module]);

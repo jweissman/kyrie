@@ -46,8 +46,8 @@ export interface Peopled {
 export interface SittingResources {
   painted(campaign: Peopled, id: string): boolean;
   of(campaign: Peopled, id: string): string | undefined;
-  // Everyone of the world as it stands given their painting, ahead of the first page to show anyone.
-  ready(campaign: Peopled): void;
+  // Everyone of the world as it stands given their painting, ahead of the first page to show anyone: a few at a step.
+  ready(campaign: Peopled): Iterable<void>;
 }
 export interface ItemPlateResources {
   of(world: World, item: string, catalog: ItemCatalog): Portrait | undefined;
@@ -104,7 +104,8 @@ export class PresentationResources {
   private static noFace(): Face | undefined { return undefined; }
   private static noCreature(): Portrait | undefined { return undefined; }
   private static unpainted(): boolean { return false; }
-  private static unready(): void { /* no one is painted */ }
+  // No one is painted.
+  private static unready(): Iterable<void> { return []; }
   private static noSitting(): string | undefined { return undefined; }
   private static noItem(): Portrait | undefined { return undefined; }
   private static noKind(): Portrait | undefined { return undefined; }
