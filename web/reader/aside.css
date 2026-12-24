@@ -11,8 +11,11 @@
 .game-mark:is(:hover, :focus-visible) { color: var(--ivory); }
 .game-mark:focus-visible { outline: 1.5px solid var(--edge-strong); outline-offset: -6px; border-radius: 10px; }
 .game-mark-lines { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5;
-  stroke-linecap: round;
-  filter: drop-shadow(0 0 2px rgba(10, 11, 14, .9)); }
+  stroke-linecap: round; position: relative; }
+/* On a round of the rail's dark glass, so that it is seen over a bright sky; none on the aside, dark itself. */
+.game-mark::before { content: ''; position: absolute; inset: 4px; border-radius: 50%;
+  background: rgba(10, 11, 14, .8); }
+.aside .game-mark::before { content: none; }
 .game-mark > .unread { position: absolute; top: 9px; right: 8px; width: 7px; height: 7px; border-radius: 50%;
   background: var(--ivory); box-shadow: 0 0 0 2px rgba(10, 11, 14, .94); }
 
