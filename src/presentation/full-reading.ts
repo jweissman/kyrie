@@ -14,6 +14,7 @@ export class FullReading {
   static read(campaign: CampaignView): Crowded[] {
     return PlayerRevision.of(campaign).reading('company full', () => this.crowded(campaign));
   }
+  static full(campaign: CampaignView): boolean { return campaign.partyIds.length >= Membership.most; }
   private static crowded(campaign: CampaignView): Crowded[] {
     return PlayerView.offer(campaign, Membership.crowded(campaign));
   }
