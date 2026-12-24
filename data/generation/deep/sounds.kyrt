@@ -28,10 +28,10 @@
   // OR-10896): {at} is where the ways part, {room} one they lead to. A band that is loud, or lies in wait, tells itself.
   Observe {at}_{room}_quiet at {at} as sound when not stirs({room}, party) "No sound comes from {{room}}.".
 --- soft
-  Observe {at}_{room}_soft at {at} as sound when able({band}) and at({band}, {room}) "From {{room}} come soft steps that stop to listen.".
+  Observe {at}_{room}_soft at {at} as sound when able({band}) and at({band}, {room}) "Soft steps in {{room}} stop to listen.".
 --- met_heard
   // What a shaped level's arrival ({from}) shows of its end ({to}) and what keeps it ({warden}).
-  Observe {to}_far at {from} as sound when able({warden}) and at({warden}, {to}) "Far in, where both ways go, a great weight drags over stone and stops.".
+  Observe {to}_far at {from} as sound when able({warden}) and at({warden}, {to}) "Far in, where both ways go, a great weight drags.".
 --- met_seen
-  Observe {to}_over at {from} as fixture when not been(party, {to}) "Over your head a worn chute comes out of the rock, too steep and smooth to climb.".
-  Observe {to}_over_known at {from} as fixture when been(party, {to}) "The worn chute overhead is the way down from {{to}}.".
+  Observe {to}_over at {from} as fixture when not been(party, {to}) "Overhead opens a worn chute, too smooth to climb.".
+  Observe {to}_over_known at {from} as fixture when been(party, {to}) "The chute overhead comes down from {{to}}.".
