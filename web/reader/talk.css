@@ -8,13 +8,21 @@
    darkened into the room, so that a portrait on a light ground (107 of the 434: OR-1095) reads as a painting hung in a
    dark room, not a lit slab beside the talk; one on a dark ground is hardly touched. */
 .sitter { position: relative; height: var(--frame-h); overflow: hidden; background: var(--deep); }
-.sitter img { display: block; width: 100%; height: 100%; object-fit: cover; animation: settle-in 1s var(--ease) both; }
+.sitter > img { display: block; width: 100%; height: 100%; object-fit: cover; animation: settle-in 1s var(--ease) both; }
 .sitter::after { content: ''; position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(ellipse 90% 80% at 50% 38%, transparent 48%, rgba(7, 8, 10, .62) 100%),
     linear-gradient(180deg, transparent 72%, rgba(7, 8, 10, .78) 100%),
     linear-gradient(270deg, rgba(18, 19, 24, .6), transparent 18%); }
 .sitter .credit { position: absolute; left: var(--safe-l); bottom: 18px; z-index: 1; margin: 0; font: 400 11.5px var(--do);
   color: rgba(236, 230, 217, .78); }
+/* One of the talk page's own sitters, cut out of the black they were painted on, stands in the place they are met in
+   (OR-8557): its painting behind them, a little out of focus and lower than on the resting page, so that the person is
+   what is looked at; and they in the light of its hour. */
+.sitter.in-place > img { position: relative; }
+.sitter .scene-surface .scene-view .scenery { inset: -8px; }
+.sitter .scene-surface:not(.unlit) .scene-view .scenery img { filter: blur(2.5px) brightness(.62) saturate(.8); }
+.sitter .scene-surface.at-evening ~ img { filter: brightness(.94) sepia(.08); }
+.sitter .scene-surface:is(.at-night, .unlit) ~ img { filter: brightness(.84) saturate(.88); }
 /* Unpainted: a plate in the painting's place, as the books' are: the emblem inked in a ruled frame of a portrait's
    proportion, on the room's ground, a little light falling on it. */
 .sitter.unpainted { display: grid; place-items: center; border-right: 1px solid var(--edge);
@@ -216,14 +224,27 @@
 .mode-talk .corner:hover, .mode-talk .corner:focus-visible { opacity: 1; }
 /* Upright, the likeness above and the conversation under it are one page, scrolled as one. */
 @media (max-width: 1023px), (orientation: portrait) {
-  .talk { overflow-y: auto; grid-template-rows: auto auto; margin-top: var(--page-safe-t, 0px);
+  .talk { overflow-y: auto; display: flex; flex-direction: column; margin-top: var(--page-safe-t, 0px);
     height: calc(var(--frame-h) - var(--page-safe-t, 0px) - var(--page-safe-b, 0px)); }
-  /* The likeness a little over a quarter of the screen, so that a speaker's opening words and the four rows under
-     them stand inside the safe zone before anything is scrolled (test/safe-zone-browser: Bask, painted now, had put
-     Something else… 37 px past it at 390). */
-  .talk .sitter { height: clamp(160px, 28vh, 420px); }
-  .talk:has(.sitter.unpainted) .sitter { height: auto; }
-  .talk .dialogue { max-height: none; overflow: visible; }
+  /* The likeness a little over a quarter of the screen, giving way to what is said down to a face's height, so that a
+     speaker's opening words and the four rows under them stand inside the safe zone before anything is scrolled
+     (test/safe-zone-browser: Bask, painted now, had put Something else… 37 px past it at 390), and the page is not
+     brought down past the face to show the last row (OR-11013: the wagoner's two paragraphs had put his likeness and
+     his name off the top as the talk began). */
+  .talk .sitter { flex: 1 1 28vh; height: auto; min-height: 132px; max-height: 420px; }
+  .talk:has(.sitter.unpainted) .sitter { flex: none; min-height: 0; }
+  /* The one cut out stands in the middle of the place, head and shoulders, from the very top of the glass, where the
+     place's painting was already, and stays while what is said goes by beneath (OR-8557: on a phone the talk's own
+     face had been scrolled away before it was seen). */
+  .talk:has(.sitter.in-place) { margin-top: 0; height: calc(var(--frame-h) - var(--page-safe-b, 0px)); }
+  .talk .sitter.in-place { position: sticky; top: 0; z-index: 2; min-height: calc(var(--page-safe-t, 0px) + 96px); }
+  .sitter.in-place > img { position: absolute; left: 0; right: 0; bottom: 0; margin: 0 auto; width: min(64%, 420px);
+    height: calc(100% - var(--page-safe-t, 0px) * .55); }
+  /* The page's own foot is clear of the glass's already. */
+  .talk .dialogue { flex: none; max-height: none; overflow: visible;
+    padding-bottom: calc(var(--safe-b) - var(--page-safe-b, 0px) + 14px); }
+  /* Room for one line of coin come or gone, not three. */
+  .talk .answer > .stage-toasts { min-height: 1.4em; }
 }
 /* The conversation's words on the dark, never on the place's painting showing through beneath them (OR-506: on a phone
    the reply's rows had stood over the street at 2.3:1). */

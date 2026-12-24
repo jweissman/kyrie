@@ -23,6 +23,11 @@ export class SceneSurface {
       return <div className="scene-surface sky-up" data-region="scene-surface">
         <SkyOpen.View instruments={instruments} /></div>;
     }
+    return <SceneSurface.Painted screen={screen} region="scene-surface" />;
+  }
+  // The place's painting in the light of its hour, and barely seen in the dark: the play's surface, and what stands
+  // behind someone spoken with there (TalkStage.Sitter).
+  static Painted({ screen, region }: { screen: Screen; region?: string }) {
     const view = Scenery.seen(screen);
     // Out of doors, the painting goes the way of the day: dimmed at night, warmer and lower toward evening (every round
     // since the ninth: sunny paintings under "night" and "evening" in the heading).
@@ -30,7 +35,7 @@ export class SceneSurface {
     const hour = out && when === 'night' ? ' at-night' : out && when === 'evening' ? ' at-evening' : '';
     return (
       <div className={`scene-surface painted${screen.dark ? ' unlit' : ''}${screen.place.underground ? ' under' : ''}${hour}`}
-        data-region="scene-surface">
+        data-region={region}>
         <div className={`scene-view${view ? '' : ' plain'}`}>{view && <PlaceStage.Country view={view} />}</div>
       </div>
     );
