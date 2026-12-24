@@ -41,9 +41,11 @@
   Relation {z}_across(place, place). Relation {z}_heading(group, place). Relation {z}_astray(group). Relation {z}_casting(group).
   Measure {z}_span(place, place).
 --- strike
+  // {z}_across(dest, ?on) says only that dest is a landmark here: asked before where the company stands, it leaves the act
+  // unasked at every move of a company that has not been in this wild.
   Action {z}_strike(actor: group, start: place, dest: place) "Strike out across {zone} toward {dest}" {
     Description "Leave the path and go straight there across the country: quicker, if you do not lose your way.".
-    Requires able(actor) and at(actor, start) and {z}_across(start, dest) and been(actor, dest) and not benighted(actor).
+    Requires able(actor) and at(actor, start) and {z}_across(start, dest) and been(actor, dest) and {z}_across(dest, ?on) and not benighted(actor).
     Time {z}_span(start, dest). On success { Retract at(actor, start). Assert at(actor, {z}_lost). Assert {z}_heading(actor, dest). }
   }
   // One of the company's fellows who reads wild country finds the way, and is seen to.
