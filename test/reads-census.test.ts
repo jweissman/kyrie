@@ -162,6 +162,10 @@ import kept from '../ratchets.json';
 // lying there, a place to search), is tried of that place before the act is grounded there (SchemaAsks.standing: camp,
 // search and a pile gathered up), and so settled without: whole 769 -> 700, with the walk's warrior a field marshal at
 // heart now, whose drawing out of a band next door is asked fifteen times and gives two.
+// And a schema's need of the place is asked of what stands there before where the company does (SchemaAsks.made), so
+// that a move elsewhere wakes nothing: the dens' rites, the winding-key and the tower's sigils, each asked once a turn
+// of a world where a skill is supposed, no longer: groundings 2,475 -> 2,391 and nothing 2,028 -> 1,944, the rouse's
+// fifteen and a keeper healer's three among them, and settled unmet with them; the rest the same.
 // What is held of them is now what is grounded whole, the groundings asked again less those settled unmet: 799, and
 // no more. Settled unmet had been held from below, and fell whenever a question was no longer asked at all, which is
 // less work and not more (2,439 -> 2,438, 2,438 -> 2,363, 2,388 -> 1,993, 1,888 -> 1,701 and four more above, each
