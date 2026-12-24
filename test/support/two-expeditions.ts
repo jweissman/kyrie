@@ -210,8 +210,10 @@ export class TwoExpeditions {
     if (this.wiped()) { return; }
     await this.maybe('^Lever the jammed counterweight'); await this.lit();
     this.scene = `problem-${choice}`;
-    await this.act('^Down to the foot of the stair'); await this.lit();
+    await this.act('^Down to the foot of the stair');
+    // What going down told, before any light made after it (whoever bore the torch may fall there).
     this.told.foot = this.steps.at(-1)!.told.join(' ');
+    await this.lit();
     if (choice === 'hand') { await this.maybe('^Attack'); await this.lit(); }
     if (this.wiped()) { return; }
     await this.act(`^Ask ${this.name('overdue')} to come with you`);
