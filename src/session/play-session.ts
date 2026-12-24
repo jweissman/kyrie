@@ -18,6 +18,7 @@ import { Travel, type Journeyed } from './travel';
 import { HexBoundary } from '../hex-boundary';
 import { Undertakings } from '../presentation/undertakings'; import { HeldLead } from '../presentation/held-lead';
 import { HeldActs } from '../presentation/held-acts';
+import { AimWords } from '../presentation/aim-words';
 import { Digest } from './digest';
 import { SessionAttention } from './session-attention'; import type { Lens } from '../presentation/glance-types';
 import { RepeatGuard } from './repeat-guard';
@@ -461,7 +462,7 @@ export class PlaySession {
     // Told as the act it is, a decision, by the aim it takes up (HeldActs.made), never as a deed ("You set your mind to
     // it" beside "Ask Owain how many head came down": OR-8003). Nor is a screen built for it (OR-91).
     return { action: 'follow', elapsed: 0, changes: [], result: 'success', combat: [],
-      response: held ? HeldActs.made(held.text) : 'You set your mind to nothing in particular.' };
+      response: held ? HeldActs.made(AimWords.render(this.campaign.world, held)) : 'You set your mind to nothing in particular.' };
   }
   // A command of the session's own, no act of the world: an aim followed (follow:), or the focus (focus:…), whose
   // steps are kept as follow:'s are, so that a replay reaches the same focus; told as no event of the world.
