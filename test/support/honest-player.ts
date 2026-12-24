@@ -67,6 +67,14 @@ export class HonestPlayer {
       if (out) { this.log.push(`  leaves: ${out.choice.name}`); await this.perform(out.choice.id); return true; }
       this.log.push(`  says: ${pick.label}`);
       await this.perform(pick.command);
+    } else if (lead.why === 'home') {
+      // A room of the company's own (OR-8543), its own things always led there: the page opens the chest at a press,
+      // and what is put by is the player's to say (its first row had been taken, the sword in the hand put away, and
+      // the company gone down unarmed). One who follows the page has the door they wanted, and goes on out by it.
+      const out = PlayerView.choices(this.s.campaign).find(r => r.choice.id.startsWith('go('));
+      if (!out) { this.log.push('  no way out'); return false; }
+      this.log.push(`  leaves: ${out.choice.name}`);
+      await this.perform(out.choice.id);
     } else if (lead.command?.startsWith('travel:')) {
       Walked.drawn(g.screen, lead.command);
       const done = await Travel.go({ campaign: this.s.campaign,
