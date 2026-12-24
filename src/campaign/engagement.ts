@@ -132,7 +132,7 @@ export class Engagement {
     for (const f of others) { changes.push({ kind: 'retract', call: ModuleWriter.call('assails', f, player) }); }
     const here = world.one('at', player);
     const back = ran ? this.cameFrom([...host.history, fight], player, here) : undefined;
-    if (back && here) { changes.push(...this.returned(player, here, back)); }
+    for (const c of back && here ? this.returned(player, here, back) : []) { changes.push(c); }
     const after = Journey.along(world, world.apply(changes), player);
     host.commitWorld(after);
     // Both fights are told: the one the company chose (the mud it attacked), then the one that came at it after.

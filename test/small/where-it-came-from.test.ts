@@ -38,12 +38,12 @@ const ground = (t: Tiny, topic: string) => TopicGrounds.said(PlayerView.observe(
   'party', t.campaign.module.actions.find(a => a.id === topic)!);
 describe('where what is known came from', () => {
   it('is whoever said it on the first page, not the light struck after', async () => {
-    const t = await Tiny.start(pit, { pages: true });
+    const t = await Tiny.start(pit, { pages: true, horizon: [] });
     await t.play('Strike a match');
     expect(ground(t, 't__silver')).toBe('Wenna Hale told you');
   });
   it('is on the page, where it was seen', async () => {
-    const t = await Tiny.start(house, { pages: true });
+    const t = await Tiny.start(house, { pages: true, horizon: [] });
     const c = t.campaign, snapshot = PlayerView.observe(c);
     await t.play('To the taproom');
     const event = c.history.at(-1)!, feedback = ActionFeedbackView.read(c, event, snapshot);

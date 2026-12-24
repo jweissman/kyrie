@@ -119,7 +119,7 @@ you are out of the yard: not at(you, yard)
 // bar with the purse; Kell gives back the rest on the road; Morrow gone, what he kept is the company's again.
 Morrow's men search you: frisked(captain, you) and keeps(captain, tollsack) and keeps(captain, bar)
 Kell gives your gear back: givesBack(captain, you)
-Morrow has what he took off you: pursed(captain, you) or (takenOff(tollsack, ?m) and carries(captain, tollsack))
+Morrow has what he took off you: purseHeld(captain, you) or (takenOff(tollsack, ?m) and carries(captain, tollsack))
 Morrow gives up what he took: yieldsUp(captain, you)
 Morrow has the toll-silver: carries(captain, tollsack)
 Aled is by you: travelsWith(miller, you) or (at(miller, cellar) and at(you, cellar))

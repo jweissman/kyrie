@@ -36,7 +36,7 @@ const cellar = `
   Company party "You" of 2 at cellar.`;
 describe('a turn of the company\'s own', () => {
   it('is told first, whatever answers it, at every question of a fight', async () => {
-    const t = await Tiny.start(cellar, { party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' },
+    const t = await Tiny.start(cellar, { horizon: ['conflict'], party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' },
       { name: 'Aled', raceId: 'human', classId: 'warrior' }], pages: true });
     const walk = new ToldWalk(t.journey), asked: Battle[] = [];
     await walk.fought('Attack', (b): Promise<Command> => {

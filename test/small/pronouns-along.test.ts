@@ -16,7 +16,7 @@ const yard = `
   Goal false.`;
 describe('a sheet\'s pronouns', () => {
   it('are the hero\'s own with someone along, and theirs who joined', async () => {
-    const t = await Tiny.start(yard, { party: [{ name: 'Sibyl', raceId: 'human', classId: 'warrior', pronouns: 'she' }] });
+    const t = await Tiny.start(yard, { horizon: ['inhabitants'], party: [{ name: 'Sibyl', raceId: 'human', classId: 'warrior', pronouns: 'she' }] });
     const said = () => t.world.related('memberOf').filter(r => r.args[1] === 'party')
       .map(r => CampaignReading.pronoun(t.campaign, r.args[0]!)).sort();
     expect(said()).toEqual(['she']);

@@ -23,7 +23,7 @@ const said = (table: string, when: string) => Voice.table(table)!.lines.filter(l
 const oneOf = (page: string, lines: string[]) => lines.some(l => new RegExp(l.replace(/\?/g, '\\?')).test(page));
 describe('who is held, and who goes along', () => {
   it('has the lame spoken to where they lie, and one going with you say no goodbye', async () => {
-    const t = await Tiny.start(world, { pages: true });
+    const t = await Tiny.start(world, { pages: true, horizon: ['inhabitants'] });
     await t.play('Talk to Gilbert');
     expect(oneOf(t.journey.page, said('address', 'lame'))).toBe(true);
     await t.play('Take your leave');
@@ -37,7 +37,7 @@ describe('who is held, and who goes along', () => {
     expect(fit.map(l => l.id.replace(/\.\d$/, ''))).toEqual(['join.lame', 'join.lame']);
   });
   it('has the captive neither work on nor turn away', async () => {
-    const t = await Tiny.start(world, { pages: true });
+    const t = await Tiny.start(world, { pages: true, horizon: ['inhabitants'] });
     for (let n = 0; n < 3; n++) {
       await t.play('Talk to Wenna');
       expect([/works on|looks up|wipes/.test(t.journey.page), oneOf(t.journey.page, said('address', 'bound'))]).toEqual([false, true]);
