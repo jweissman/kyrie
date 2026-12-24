@@ -1,6 +1,6 @@
 import type { Module, Predicate } from './module';
 import { BoundVariables } from './bound-variables';
-import type { StagingSpec } from './stagings';
+import { Stagings, type StagingSpec } from './stagings';
 
 // What a situation of the library asks of a staging, the horizon it is checked within (OR-407, OR-2164): the roles it
 // imports, each one's type, the role its place binds, the roles that may be left to the situation's own declaration of
@@ -18,7 +18,11 @@ export class StagingRoles {
   // What a staging binds: the company, where the situation imports it; its place; and its own bindings.
   static bindings(spec: StagingSpec, roles: SituationRoles): Record<string, string> {
     return { ...roles.imports.includes('party') ? { party: 'party' } : {},
-      ...roles.at ? { [roles.at]: spec.at } : {}, ...spec.bindings };
+      ...roles.at && !spec.at.startsWith('?') ? { [roles.at]: spec.at } : {}, ...spec.bindings };
+  }
+  // What it leaves to be found as it comes in, each a variable of its `when`: its place first, where that is one.
+  static found(spec: StagingSpec, roles: SituationRoles): Record<string, string> {
+    return { ...roles.at ? Stagings.placed(spec, roles.at) : {}, ...spec.found };
   }
   // A staging that asks for any that fits, given the one it is to be (of, its roles): its roles bound to what it binds
   // or, where it does not say, to the module's own of that name and type, and what that one has no role for let go; or
@@ -38,13 +42,13 @@ export class StagingRoles {
   }
   // The first thing wrong with a staging, as Kyr says it, or nothing.
   static wrong(module: Module, spec: StagingSpec, roles: SituationRoles): string | undefined {
-    const bound = this.bindings(spec, roles);
-    const extra = [...Object.keys(bound), ...Object.keys(spec.found ?? {})].find(role => !roles.imports.includes(role));
+    const bound = this.bindings(spec, roles), sought = this.found(spec, roles);
+    const extra = [...Object.keys(bound), ...Object.keys(sought)].find(role => !roles.imports.includes(role));
     if (extra) { return `Stage ${spec.id} binds ${extra}, which ${spec.of} has no role for`; }
     for (const role of roles.imports) {
-      const to = bound[role], type = roles.types[role], variable = spec.found?.[role];
+      const to = bound[role], type = roles.types[role], variable = sought[role];
       if (variable) {
-        const lost = this.lost(module, spec, { role, variable, type });
+        const lost = this.lost(module, { ...spec, found: sought }, { role, variable, type });
         if (lost) { return `Stage ${spec.id} binds ${role} to ${variable}, ${lost}`; }
         continue;
       }

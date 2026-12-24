@@ -9,7 +9,8 @@ import { ModuleInstallations } from './module-installations';
 // Stage … when at(?who, hall) and owes(?who, party); OR-10640): its Query asked of each (Stagings.asked), and of all
 // that answer, one chosen by the staging's identity and theirs, so that the choice is the same however the world came
 // to list them, and one more who might have been chosen changes it only by being chosen. Each is of its role's type;
-// and no one takes two parts: never the company, nor whoever has joined it, nor what another role of the staging is.
+// and no one takes two parts: never the company, nor what another role of the staging is. Nor whoever has joined it,
+// but where the condition itself asks for one who has (travelsWith(?who, party)): a favour they ask (OR-11135).
 export class FoundRoles {
   // The request with each found role filled, once what it waits for is so; or nothing, while it is not, or no one fits.
   static begun(campaign: Campaign, request: BundleRequest): BundleRequest | undefined {
@@ -17,9 +18,11 @@ export class FoundRoles {
     const roles = Object.keys(found ?? {}), asked = ModuleWriter.call(request.awaits!, ...roles.map(r => `?${r}`));
     if (!found) { return world.test(asked) ? request : undefined; }
     const taken = this.taken(campaign, request), fits = new Map<string, string[]>();
+    const joined = new Set(Object.keys(campaign.tickState.current.enlisted ?? {}));
+    const along = this.along(campaign, request);
     for (const b of world.solve(asked, {})) {
       const ids = roles.map(role => b[`?${role}`]!);
-      const fit = ids.every((id, i) => !taken.has(id) && ids.indexOf(id) === i
+      const fit = ids.every((id, i) => !taken.has(id) && (!joined.has(id) || along.has(i)) && ids.indexOf(id) === i
         && this.typed(campaign, id, found[roles[i]!]!));
       if (fit) { fits.set(ids.join(' '), ids); }
     }
@@ -36,13 +39,23 @@ export class FoundRoles {
     return new Expressions(RandomStreams.key(seed, 'found', request.randomIdentity ?? request.id,
       ...ids.map(id => RandomStreams.identity(installations, id)))).number('1d1000000000');
   }
-  // The company, those who have joined it, and what its other roles are bound to, by their exports.
+  // Which of the roles, by their order, the condition asks for among those who go with the company.
+  private static along({ world: { module } }: Campaign, request: BundleRequest): Set<number> {
+    const query = module.queries.find(q => q.name === request.awaits), asked = new Set<string>();
+    if (!query) { return new Set(); }
+    ModuleWriter.conditionCalls(query.body, c => {
+      if (c.name === 'travelsWith') { asked.add(c.args[0]!); }
+      return c;
+    });
+    return new Set(query.parameters.flatMap((p, i) => asked.has(p.name) ? [i] : []));
+  }
+  // The company, and what the staging's other roles are bound to, by their exports.
   private static taken(campaign: Campaign, request: BundleRequest): Set<string> {
-    const { definition: { installations = [] }, current: { enlisted = {} } } = campaign.tickState;
+    const { definition: { installations = [] } } = campaign.tickState;
     const bound = Object.values(request.imports ?? {}).flatMap(reference => {
       const [owner, exported] = reference.split('.');
       return installations.find(m => m.id === owner)?.exports[exported ?? ''] ?? [];
     });
-    return new Set([campaign.playerActor!, ...Object.keys(enlisted), ...bound]);
+    return new Set([campaign.playerActor!, ...bound]);
   }
 }

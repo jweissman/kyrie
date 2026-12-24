@@ -85,8 +85,10 @@ export class StagedSituations {
       Object.entries(this.bindings(spec, manifest)).map(([role, entity]) => [this.export(spec, role), entity]))) };
   }
   // The roles it leaves to be found as it comes in, each of its role's type (FoundRoles).
-  private static found({ found }: StagingSpec, { roles }: BundleManifest): Pick<BundleRequest, 'found'> {
-    return found ? { found: Object.fromEntries(Object.keys(found).map(role => [role, roles?.[role]?.type ?? 'entity'])) } : {};
+  private static found(spec: StagingSpec, manifest: BundleManifest): Pick<BundleRequest, 'found'> {
+    const found = Object.keys(StagingRoles.found(spec, this.roles(manifest)));
+    return found.length ? { found: Object.fromEntries(found.map(role =>
+      [role, manifest.roles?.[role]?.type ?? 'entity'])) } : {};
   }
   private static export(spec: StagingSpec, role: string): string { return `${spec.id}__${role}`; }
   // The requests that install them, after the module that stages them (request: its own).

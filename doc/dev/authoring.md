@@ -323,9 +323,10 @@ Stage call "a caller at the house" of caller at hall {
   waits as it did (test/small/awaited-stagings).
 - **A role found as it begins.** `Stage lost "the lost purse" of purse at inn when lit(party) and at(?who, inn) { loser
   bound to ?who. }` is about whoever is at the inn then: all the condition finds, one of them chosen by the staging's
-  identity, and it waits until somebody fits. The company is never chosen, nor anyone who has another part in it; say
-  whatever else matters in the condition (`able(?who)`, or it may be the dead). Its `when` must find the variable, by a
-  relation or a query and on both sides of an `or` (test/small/found-roles).
+  identity, and it waits until somebody fits. The company is never chosen, nor anyone who has another part in it; one
+  who has joined it only where the condition asks for one (`travelsWith(?who, party)`). Say whatever else matters in the
+  condition (`able(?who)`, or it may be the dead). Its `when` must find the variable, by a relation or a query and on
+  both sides of an `or`. Its place may be found so too: `at ?here when at(party, ?here) and …` (test/small/found-roles).
 - **A brick** (DR-396) is a situation of the library in one file, `data/situations/<id>/situation.scene`, with no
   `module.json`: its front matter says its `order:` (a complication, a situation or a frame), its `stakes:`, and its
   sockets under `bound:`, a line each: `keeper: the keeper` a person, `home: the house, a place`, `…, a way`, `…, a
