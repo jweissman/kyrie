@@ -61,7 +61,9 @@ describe('advancement', () => {
     // A level is taken at rest: every slot is ready, and the new second-level slot holds a second-level prayer.
     // One of each more for Wisdom 14, by the SRD's bonus spells (OR-1396).
     expect([dori.base.maxSlots, dori.state.slots]).toEqual([[3, 2], [3, 2]]);
-    expect(dori.state.prepared).toEqual([['cure', 'bless', 'anoint'], ['prayer', 'cure_moderate']]);
+    // Those every cleric has come before those picked (OR-11120); what a slot names does not bind what it casts.
+    expect(dori.state.prepared).toEqual([['comprehend_languages_divine', 'obscuring_mist_divine', 'cure'],
+      ['prayer', 'cure_moderate']]);
     const again = make(); again.state.experience = 3000;
     Advancement.train(again, 'seed');
     expect(again.base.maxHp).toBe(dori.base.maxHp);

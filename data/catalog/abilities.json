@@ -1879,7 +1879,7 @@
         "notes": "The cleric's Comprehend Languages (the SRD's Clr 1; the arcane one is comprehend_languages), as Protection from Evil has its two: a prayer every cleric may say, who has not the lore a mage has (OR-11120)."
       }
     },
-    "obscuring_mist": {
+    "obscuring_mist_divine": {
       "name": "Obscuring Mist",
       "kind": "spell",
       "description": "Fog rises about you and yours and goes where you go for some ten minutes, and nobody sees far into it.",
@@ -1893,7 +1893,7 @@
       },
       "source": {
         "kyr": true,
-        "notes": "The SRD's Obscuring Mist (Air, Clr, Drd, Sor/Wiz, Water 1), which Orsino's catalog lacks: whoever goes in it goes as one who moves quietly does (stealth), for ten minutes, the world's shortest measure, where the SRD's is a minute a level. Kept to the divine. Omitted: that it stays where it rose, and the miss it gives a blow struck in it, which would be as much the foe's as the company's (OR-11120)."
+        "notes": "The cleric's Obscuring Mist (the SRD's Clr 1; the arcane one, Orsino's, hides its caster for a fight and is obscuring_mist): whoever goes in it goes as one who moves quietly does (stealth), for ten minutes, the world's shortest measure, where the SRD's is a minute a level. Omitted: that it stays where it rose, and the miss it gives a blow struck in it, which would be as much the foe's as the company's (OR-11120)."
       }
     },
     "silent_image": {
@@ -1918,7 +1918,7 @@
       "kind": "spell",
       "description": "The one you touch, yourself or a companion, stands twice as tall for some ten minutes: stronger, slower on their feet, and easier to hit.",
       "effects": [
-        { "kind": "apply", "status": "enlarged", "duration": 1, "clock": "world-time", "target": "ally" }
+        { "kind": "apply", "status": "grown_tall", "duration": 1, "clock": "world-time", "target": "ally" }
       ],
       "spell": {
         "tradition": "arcane",
