@@ -239,10 +239,34 @@ Feature: Wayfinding and bearings
       that bears on m22's exit: §11.4 asks for real danger met and a world that gestures beyond its valley without
       story rails. A wander between the places known, and one find or fight by it, would serve it; the exit's criteria
       do not name this row, and the filled countryside and the sparser town wait for after
-    Status: open (13 Dec)
-    How: a pin on the reference hex: from the town, Explore… thrice finds a place unknown or an encounter each time,
-      and a known place is walked to in one act and back; the wanderer's reach ratchet in the world gate
+    Spec: test/small/exploring.test.ts
+    In: the wild beside the first town
+    Test: has something come of the first three explorings in every kind of country
+    Status: closed (28 Dec, loops-1228): Explore from the first town's green and anywhere in its wild, an hour, dealt
+      from a deck the country's seed orders (data/rules/exploring.kyr, data/generation/wild/meetings.kyrt): five of the
+      land's places, each with its meeting, and three who go about there; each try comes on the next, a danger only on
+      a company fit to meet one, and where nothing is left it is not offered. A place come on is walked to in one act
+      from the green and back. The world gate's reading of it is OR-10970; a wild that has more to find later, OR-10971
     When: M22-beta, Game
+
+  @OR-10970 @P2 @requirement
+  Scenario: The world gate reads how far a wanderer gets by exploring
+    Wanted: The world gate's lives (bun run quantity) read, for a life that explores its first wild with no aim, the
+      places and people it comes on in a day and in a week, by ratchet: OR-8560's proof is a fragment of the country,
+      not a whole life in it | the loops builder, 28 December, split from OR-8560
+    Status: open (28 Dec)
+    How: with the five loops' reading in scripts/quantity (DR-381)
+    When: M22-beta, Instruments
+
+  @OR-10971 @P2 @requirement
+  Scenario: The first wild has more to be come on after its deck is dealt out
+    Wanted: The first town's wild holds eight finds, a day of explorings; then Explore is gone from it for good. Wanted:
+      some come round again as the woods do (herbs grown, another pack in, the pedlar back another week), so that going
+      out again is worth it, and still never a blank | the loops builder, 28 December
+    Status: open (28 Dec)
+    How: tried with the five colours' conversions (DR-381); the woods' renewals (data/generation/works/renewal.kyrt) the
+      pattern
+    When: M22-beta, World
 
   @OR-9842 @P2 @requirement
   Scenario: Every surface earned in play is said as it is earned
