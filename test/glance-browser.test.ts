@@ -96,6 +96,7 @@ class Glancing {
   // over it, the telling kept; the places lens holds the ways and nothing else (no one to talk to, no acts on things);
   // the same mark puts it away.
   static async atRest(page: Page) {
+    await Rail.rest(page);
     const at = (s: string) => page.locator(`.world-page ${s}`).count();
     const rest = { talk: await at('.opens-talk'), go: await at('.opens-go'),
       told: await at('.focus .setting p') > 0, folds: await at('details'), listed: await at('.focus .ways-here'),

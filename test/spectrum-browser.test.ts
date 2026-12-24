@@ -27,10 +27,12 @@ import { ZxWalk } from './support/zx-walk';
 
 // The address of a life in the reference country (ZxHour.world), set out at once, its opening told.
 const known = `?opening&origin=kin&stock=none&world=${ZxHour.world}`;
+// Set out now: a row of the page that asks how a life begins, a mark at the console's edge as one is made (OR-8548).
+const setOut = '.zx :is([data-row="set-out-now"], [data-action="set-out-now"])';
 // The opening of a life in the known country, from creation's first page: Set out now taken, the opening read.
 async function opened(page: Page, walk: ZxWalk) {
-  await page.waitForSelector('.zx [data-row="set-out-now"]', { timeout: 120000 });
-  await walk.row('set-out-now');
+  await page.waitForSelector(setOut, { timeout: 120000 });
+  await page.click(setOut);
   await walk.opening();
 }
 // The reference life (ZxHour.life), set out as a spec scripts it: where the walk to the stair begins.
@@ -66,7 +68,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Spectrum, played', () => {
     await page.keyboard.press('Escape');
     await page.waitForSelector('.zx [data-row="begin"]');
     await walk.take(1);
-    await page.waitForSelector('.zx [data-row="set-out-now"]');
+    await page.waitForSelector(setOut);
     // The life in the known country, the address naming no dress: the one chosen.
     await at(page, known);
     await opened(page, walk);
@@ -148,12 +150,12 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Spectrum, played', () => {
       await page.waitForSelector('.zx [data-row="begin"]', { timeout: 120000 });
       await look('title');
       await walk.take(1);
-      await page.waitForSelector('.zx [data-row="set-out-now"]');
+      await page.waitForSelector(setOut);
       await look('begin');
       await at(page, `${known}&render=spectrum`);
       await page.waitForSelector('.zx-head:has-text("Step 1 of")', { timeout: 120000 });
       await look('creation');
-      await page.locator('.zx [data-row="set-out-now"]').click();
+      await page.locator(setOut).click();
       await walk.opening(async i => { await look(`opening ${i}`); });
       await reference(page);
       await walk.toTheStair(async i => { await look(`play ${i}`); });

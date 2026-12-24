@@ -30,8 +30,9 @@ class WayOut {
   }
   static async begun(page: Page, spectrum: boolean) {
     if (spectrum) {
-      await page.waitForSelector('.zx [data-row]', { timeout: 120000 });
-      await page.locator('.zx [data-row]', { hasText: /set out now/i }).first().click();
+      // A mark of the console's edge there, no row of the page (OR-8548).
+      await page.waitForSelector('.zx [data-action="set-out-now"]', { timeout: 120000 });
+      await page.click('.zx [data-action="set-out-now"]');
     } else {
       await page.waitForSelector('[data-action="start"]', { timeout: 120000 });
       await page.click('[data-action="start"]');

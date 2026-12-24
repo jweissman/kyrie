@@ -137,11 +137,6 @@ export class ZxWalk {
       await this.page.waitForTimeout(200);
     }
   }
-  // A row taken by its id (the engine's: set-out-now), by its number on the keys or by a tap.
-  async row(id: string) {
-    const n = await this.page.locator(`.zx-row[data-row="${id}"]`).first().getAttribute('data-n');
-    await this.take(Number(n));
-  }
   // Each painting filtered, and drawn.
   async filtered(): Promise<{ src: string; ms: number; filter: number }[]> {
     return (await this.page.evaluate(() => (window as unknown as { kyrieMono: { spectrum(): {

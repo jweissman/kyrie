@@ -20,7 +20,11 @@ const roster = (page: Page) => page.evaluate(() => {
     const probe = document.createElement('div'); probe.style.width = v; document.body.append(probe);
     const w = probe.getBoundingClientRect().width; probe.remove(); return w;
   };
-  return { share: (nav.width * nav.height) / (innerWidth * innerHeight),
+  // What the faces themselves take, first to last, the page's margins about them apart.
+  const faces = [...document.querySelectorAll('.book-frame > .members.roster > .act')].map(e => e.getBoundingClientRect());
+  const across = Math.max(...faces.map(f => f.right)) - Math.min(...faces.map(f => f.left));
+  const down = Math.max(...faces.map(f => f.bottom)) - Math.min(...faces.map(f => f.top));
+  return { share: (across * down) / (innerWidth * innerHeight),
     inside: nav.right <= innerWidth - px(shell.getPropertyValue('--safe-r')) + 1
       && nav.bottom <= innerHeight - px(shell.getPropertyValue('--safe-b')) + 1,
     flowing: getComputedStyle(document.querySelector('.book-frame > .members.roster')!).position === 'static',
