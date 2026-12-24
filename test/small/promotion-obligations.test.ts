@@ -118,6 +118,10 @@ describe('the four, by obligation', () => {
     const head = cand('head', 'act', ['own'], { subject: 'head', marks: spends }), s = { ...at, warned: true };
     const answer = cand('bailiffs#talk', 'talk', ['danger'], { subject: 'bailiffs' });
     expect(four([head, answer], s)).toEqual(['bailiffs#talk']);
+    const fight = [{ kind: 'fight' as const, said: 'the bailiffs will not wait, and it means a fight', ask: true as const }];
+    for (const why of ['own', 'asked', 'spoils'] as const) {
+      expect(four([{ ...head, whys: [why], marks: fight }, answer], s)).toEqual(['bailiffs#talk']);
+    }
     expect(four([{ ...head, marks: [] }, answer], s)).toContain('head');
     expect(four([head, answer])).toContain('head');
   });

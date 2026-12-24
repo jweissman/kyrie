@@ -29,7 +29,7 @@ export class LedUnchosen {
   static readonly reach = 400;
   // What was led before each command, by the command's place in the log (see led), and what this rule gave way.
   private static readonly logs = new WeakMap<readonly CampaignEvent[], Map<number, Drawn>>();
-  // What cannot wait, and the followed aim's own steps (Promotion's continuing reasons and what the aim names).
+  // What cannot wait, and the followed aim's own steps (LensKept's continuing reasons and what the aim names).
   static readonly kept = new Set<Why>(['helpless', 'answer', 'danger', 'retreat', 'warned', 'dark', 'help']);
   static readonly aimed = new Set<Why>(['advance', 'bound', 'kin', 'about', 'named', 'toward']);
   // What a row is, across turns: what it is led for, else its command, else the page's id for it.
