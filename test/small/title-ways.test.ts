@@ -12,11 +12,11 @@ describe("the title's ways in", () => {
   const opening = { way: () => undefined, kept: () => undefined };
   const app = { state: {}, props: { query: new URLSearchParams() }, opening } as never;
   const html = renderToStaticMarkup(createElement(TitlePage.View, { app }));
-  it('offers New Game alone as a way in with nothing kept, Options and the encyclopedia on its rail', () => {
+  it('offers New Game alone as a way in with nothing kept, the serial, Options and the encyclopedia on its rail', () => {
     const menu = /<nav class="title-menu[^"]*"[^>]*>(.*?)<\/nav>/s.exec(html)?.[1] ?? '';
     expect([...menu.matchAll(/data-action="([^"]+)"/g)].map(m => m[1])).toEqual(['begin']);
     const rail = /<nav class="title-rail"[^>]*>(.*?)<\/nav>/s.exec(html)?.[1] ?? '';
-    expect([...rail.matchAll(/data-action="([^"]+)"/g)].map(m => m[1])).toEqual(['options', 'encyclopedia']);
+    expect([...rail.matchAll(/data-action="([^"]+)"/g)].map(m => m[1])).toEqual(['serial', 'options', 'encyclopedia']);
     expect(menu).toContain('>New Game<');
     // No row carries an icon (the studio's emblem beside the name is the heading's, not a row's).
     expect([...menu.matchAll(/<li>.*?<\/li>/gs)].some(m => m[0].includes('<svg'))).toBe(false);
