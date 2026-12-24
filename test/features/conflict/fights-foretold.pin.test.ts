@@ -6,6 +6,7 @@ import { ReckonedContract } from '../../support/reckoned-contract';
 import { ToldContract } from '../../support/told-contract';
 import { ScreenModel } from '../../../src/ui/screen-model';
 import { DangerSense } from '../../../src/presentation/danger-sense';
+import { Undertakings } from '../../../src/presentation/undertakings';
 import type { Campaign } from '../../../src/campaign/campaign';
 import type { CreatureStore } from '../../../src/creature-store';
 import { ToldWalk } from '../../support/told-walk';
@@ -71,7 +72,10 @@ class Company {
 describe('Conflict › One fact, one reckoning', async () => {
   const j = await ImpatientWalk.tam(), c = j.campaign;
   await ImpatientWalk.out(j);
-  await ImpatientWalk.gold(j, 9);
+  // To the pin at the air shaft, and round to the adit's mouth: the gold goes in by the shaft since her pin's own aim
+  // is followed (OR-10865), and what is held to the reckoning here is met from the mouth.
+  for (let n = 0; n < 12 && Undertakings.followed(c)?.id === 'origin__gone'; n++) { await ImpatientWalk.gold(j, 1); }
+  j.put('party', 'region__s1_ud_adit_mouth');
   for (let n = 0; n < 12 && j.offers('Attack'); n++) { await j.fight('Attack'); }
   it('never says nothing more is open where a way on into the workings is offered', () => {
     Company.set(c, n => /Wenna/.test(n) ? 13 : 8);
@@ -117,7 +121,9 @@ describe('Conflict › One fact, one reckoning', async () => {
     // Re-pinned 26 December (ed170ffa8, OR-10310: the reckoning plays plain blows by turns with the tactics): beyond
     // the crossing reads "a hard fight … you could fall" by torchlight and by candlelight alike, so the candle changes
     // nothing to tell; where it changes the forecast, it says so (the clause itself: test/small/forecast-cause).
-    expect(after?.cause).toBe(after?.danger === before?.danger ? undefined : 'you go by candlelight');
+    // And from the dark, the light had is part of why (28 December: set down at the mouth, she carries no torch lit).
+    expect(after?.cause).toEqual(after?.danger === before?.danger ? undefined
+      : expect.stringMatching(/^(you have a light and )?you go by candlelight$/));
     expect(contract.changed(c, ScreenModel.build(c))).toEqual([]);
   });
 });

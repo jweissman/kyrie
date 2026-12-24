@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { LedAgain } from '../../src/presentation/led-again';
+import { Promotion, type Candidate, type Situation } from '../../src/presentation/promotion';
+import type { Promoted } from '../../src/presentation/glance-types';
 
 // The gold never goes round (AT-14), held for every lead, of any setting (OR-2096): a way the page led with and the
 // company took, nothing happened since, is not led again from where it was taken, so that the page never leads twice
@@ -60,5 +62,21 @@ describe('a way led once', () => {
     await t.perform(listen);
     expect(t.journey.holds('tried', 't__doorstone', 'listening')).toBe(true);
     expect(LedAgain.of(t.campaign).mark).toBe(mark);
+  });
+  // Where nothing leads but the ways themselves, one led and taken from here once, however the company came back, is
+  // the last of them to lead: the store at Streamhold, its keeper left without a word, had led again and again from the
+  // landing, the first of its ways.
+  it('gives its place among the bare ways to one not taken yet', async () => {
+    const t = await Tiny.start(stone, { horizon: ['inhabitants', 'probing'] });
+    const way = (id: string, order: number) => ({ choice: id, command: `go(t__slope,${id})`, label: id, kind: 'way',
+      whys: [], order, marks: [], visited: true }) as Candidate;
+    const ways = [way('t__ride', 0), way('t__store', 1)], bare = () =>
+      Promotion.pick(LedAgain.hold(t.campaign, 't__stones', ways), {} as Situation).map(a => a.choice);
+    expect(bare()).toEqual(['t__ride', 't__store']);
+    LedAgain.led(t.campaign, [{ choice: 't__ride', command: 'go(t__slope,t__ride)', why: 'way' } as Promoted], []);
+    await t.perform('go(t__slope,t__ride)');
+    LedAgain.led(t.campaign, [], []);
+    await t.perform('go(t__slope,t__stones)');
+    expect(bare()).toEqual(['t__store', 't__ride']);
   });
 });

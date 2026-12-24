@@ -90,7 +90,7 @@ describe('Tethys through the public lifecycle', () => {
     expect(resumed.screen.place.name).toBe('the station concourse');
     expect(rows(resumed).map(r => r.label)).toEqual(rows(frame).map(r => r.label));
     expect(session(again).canonical()).toBe(session(host).canonical());
-    const back = await press(again, resumed, 'To Halcyon\'s docking ring');
+    const back = await press(again, resumed, 'Back to Halcyon\'s docking ring');
     expect(back.screen.place.name).toBe('Halcyon\'s docking ring');
     expect(session(again).campaign.module.entities.map(e => e.id).filter(id => canon.test(id))).toEqual([]);
   }, 60000);

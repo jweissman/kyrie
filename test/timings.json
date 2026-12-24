@@ -2543,7 +2543,7 @@
     "test/small/destroyed-grave.test.ts": 397,
     "test/small/gold-rests-hurt.test.ts": 1450,
     "test/small/idle-after-wait.test.ts": 745,
-    "test/gold-rounds-c.test.ts": 117878,
+    "test/gold-rounds-c.test.ts": 245184,
     "test/small/ledger-merge.test.ts": 1500,
     "test/small/test-for.test.ts": 1800,
     "test/small/combat-alone.test.ts": 2600,

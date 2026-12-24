@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import type { Frame } from '../../src/creation/protocol';
 import { QuestionMenu } from '../../src/frame/question-menu';
 import { PlaceQuestion } from '../../src/frame/place-question';
+import { OnwardRows } from '../../src/frame/onward-rows';
 import { MenuTree } from '../../src/frame/menu-tree';
 import type { Campaign } from '../../src/campaign/campaign';
 import type { Operator } from 'kyr-lang';
@@ -75,7 +76,10 @@ export class MenuCensus {
     if (!first) { return []; }
     const rows = Array.from({ length: first.page.of }, (_, n) =>
       MenuTree.question(frame, { kind: 'place', page: n }).place?.rows ?? []).flat();
-    const ids = new Set(rows.flatMap(r => [r.id, r.command ?? '']));
+    // The way back is its way's own row (WayBack), and stands for the tries at that way as the way does
+    // (PlaceQuestion.gone).
+    const back = frame.leaf.glance?.back;
+    const ids = new Set(rows.flatMap(r => [r.id, r.command ?? '', ...r.id === PlaceQuestion.wayCame && back ? [back] : []]));
     const lenses = Object.values(frame.leaf.glance?.lenses ?? {});
     const acts = lenses.flatMap(l => [...l.promoted, ...l.rest, ...Object.values(l.leaves ?? {}).flat(),
       ...l.kept ?? []]);
@@ -135,7 +139,9 @@ export class MenuCensus {
         // The way back is a row, the last of them (OR-8724; doc/design/menu-items.md rule 3: "Back is the fourth").
         // On the company's own pages the turn on is one too, More…, just before it (rule 2).
         const own = q.page.own !== undefined && n >= q.page.own;
+        // And on the first page a counted row turns to the ways it names, More ways… (OnwardRows).
         const turning = q.rows.filter((r, i) => !(r.id === q.back?.id && i === q.rows.length - 1)
+          && !(r.id === OnwardRows.id && !n)
           && !(own && r.id === PlaceQuestion.more && i === q.rows.length - 2)
           && (/^(Back|Leave|Something else|More)\b/.test(r.label) || /^focus:page:/.test(r.command ?? '')));
         return [...q.rows.length > 4 ? [`page ${n}: ${q.rows.length} rows`] : [],

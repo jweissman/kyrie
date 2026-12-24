@@ -40,6 +40,8 @@ describe('an aim met', () => {
     const t = await taken(shaft.replace(/ {2}Rule pin_story.*\n/, '').replace('knows(party, story) and not raised', 'carries(party, pin) and not raised'));
     expect(Undertakings.followed(t.campaign)).toBeUndefined();
     expect(told(t)).toEqual(['Your aim is met.']);
+    // And nothing is gold, which the page says (OR-9649: nothing gold and nothing said, the old stones' aim held).
+    expect([t.gold, t.glance.continuance]).toEqual([[], { kind: 'frontier', said: expect.stringMatching(/^No aim is followed/) }]);
   });
   it('is not said where none was followed, nor of one that ends with nothing seen through', async () => {
     expect(told(await taken(shaft, false))).toEqual([]);
