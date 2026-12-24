@@ -65,6 +65,17 @@ export class GeometryKit {
     }
     return foot;
   }
+  // Whether a line is shown in part, cut across its height, by a scroller that does not say there is more of it
+  // (Scrolled's data-more and data-above: a sign, or a fade), or by the window.
+  static cut(el: Element, r: DOMRect, shown: readonly number[]): boolean {
+    if (r.height - shown[3]! <= 3) { return false; }
+    for (let e: Element | null = el; e; e = e.parentElement) {
+      if (getComputedStyle(e).overflowY === 'visible') { continue; }
+      const b = e.getBoundingClientRect();
+      if (r.top < b.top - 1 || r.bottom > b.bottom + 1) { return !e.matches('[data-more], [data-above]'); }
+    }
+    return true;
+  }
   static piece(el: Element, kind: PieceKind, r: DOMRect, text?: string): Piece | undefined {
     // A line drawn outside every slot is still measured (the ending's head and telling had been drawn over each other,
     // neither in a slot): of none.
