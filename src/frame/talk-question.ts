@@ -162,14 +162,13 @@ export class TalkQuestion {
     // it unchosen for ten turns.
     const spent = !salient.length && !leads && !focused.answers.length && !on && order.length > 0
       && order.every(c => c !== 'trade' && this.spent(asked, c));
-    const spread = this.spread(order, room, c => this.hues(replies, c), c => c !== 'trade' && TalkFocus.pays(c, screen.paying ?? []));
+    const spread = this.spread(order, room, c => this.hues(replies, c),
+      c => c !== 'trade' && TalkFocus.pays(c, screen.paying ?? []));
     const tail = trades && !leads;
     const later = [...order, ...tail ? ['trade' as const] : []];
-    // A question with two answers leaves one row beside the leave: where there is more to say than one thing, it is the
-    // turn on, and the rest is on the pages after, the answers on the first alone (OR-10825: five rows had stood under
-    // a question of two answers, where four is the most a page has, DR-267).
     const waits = focused.answers.length > 0 && room === 1 && later.length > 1;
-    const paged = spent ? this.rested(later, room, focus.page) : waits ? this.rested(later, 3, focus.page)
+    const promised = waits ? spread.filter(c => this.hues(replies, c).length).slice(0, 1) : [];
+    const paged = spent ? this.rested(later, room, focus.page) : waits ? this.waiting(later, promised, focus.page)
       : this.paged(spread, tail, room, focus.page), answers = waits && paged.at ? [] : focused.answers;
     const out = { talk, lines: conversation?.lines ?? [], trading: focus.trading, ...on ? { owed: on } : {}, asked,
       opened: [...focused.opened],
@@ -216,6 +215,13 @@ export class TalkQuestion {
     const all = Paging.of([...order, 'trade' as const], room, page);
     if (all.pages > 1 || !order.length || room <= 0) { return all; }
     return page % 2 ? { shown: ['trade' as const], at: 1, pages: 2 } : { shown: [...order], at: 0, pages: 2 };
+  }
+  // Under a question with two answers one row is left beside the leave (waits). What bears a colour takes it, as their
+  // mark at the place promised (Threads: promotion), and the rest waits for the answer, as it does under a question of
+  // three; where nothing does, it is the turn on, the rest on the pages after, the answers on the first alone
+  // (OR-10825: five rows had stood under a question of two answers, where four is the most a page has, DR-267).
+  private static waiting<T>(order: T[], promised: T[], page: number): { shown: T[]; at: number; pages: number } {
+    return promised.length ? { shown: promised, at: 0, pages: 1 } : this.rested(order, 3, page);
   }
   // A talk with nothing new in it: its first page the leave alone, what can be asked again on the pages after.
   private static rested<T>(order: T[], room: number, page: number): { shown: T[]; at: number; pages: number } {

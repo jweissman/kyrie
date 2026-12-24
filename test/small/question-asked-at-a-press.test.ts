@@ -127,6 +127,22 @@ describe('a row of the four titled by a question', () => {
     // And her question is hers: never a row of the company's, to be asked again.
     expect([...seen].filter(l => l.startsWith('Nell asks'))).toEqual([]);
   });
+  // What bears a colour is on the page her own row's colour promised, in the turn's place (test/thread-census: Finnan's
+  // two answers had put his blue question a page on).
+  it('keeps what bears a colour beside two answers, and the rest until she is answered', async () => {
+    const more = `Entity well: fact "The well is dry.".
+      Topic nell_bread with nell "Ask Nell about the bread" when true once { Says "'Ask me tomorrow,' says Nell.". }
+      Topic nell_well with nell "Ask Nell about the well" when not knows(actor, well) once {
+        Says "'Dry,' says Nell.". On discuss { Assert knows(actor, well). } }`;
+    const t = await Tiny.start(porch.replace('  Goal false.', `${more}\n  Goal false.`), { horizon: [] });
+    await t.perform(t.campaign.offered().find(a => a.name.startsWith('Talk to Nell'))!.id);
+    const labels = () => asked(t).question.talk!.rows.map(r => r.label);
+    expect(labels()).toEqual(['Say you have come for herbs', 'Say you would rather not say', 'Ask about the well',
+      'Take your leave']);
+    await t.perform(t.campaign.offered().find(a => a.name.startsWith('Say you would rather'))!.id);
+    expect(labels()).toEqual(expect.arrayContaining(['Ask about the well', 'Take your leave']));
+    expect(labels()).toHaveLength(4);
+  });
   // The row is the talk, marked as the talk in every client: the page's four (Question.marks.led, which
   // GlanceStage.marked reads) and the place's question (the terminal's, the runner's) bear the one mark.
   it('bears the one mark on the page\'s four and the place\'s question, and asks at one press', async () => {
