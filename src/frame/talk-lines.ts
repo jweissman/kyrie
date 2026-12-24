@@ -65,6 +65,14 @@ export class TalkLines {
       .filter(n => n.kind !== 'aim' || !this.offered(frame, n.text));
     return [...greeting, ...you, ...told, ...this.spare(told, notes)];
   }
+  // Where they came to the company in the course of what it did (Focusing.comer): what it did, the place it did it in
+  // by the first thing now seen there, and then their coming and what they say. The rest that is seen is the place's
+  // to tell once they are answered or left (Morrow had asked his question over four lines of the pit he asked it in).
+  static coming(lines: readonly TalkLine[]): TalkLine[] {
+    const done = lines.filter(l => l.kind === 'telling' || l.kind === 'you');
+    return [...done, ...lines.filter(l => l.kind === 'change').slice(0, 1),
+      ...lines.filter(l => l.kind !== 'change' && !done.includes(l))];
+  }
   // An aim the menu offers already is not said again under the talk (the screen's economy, 29 November): the census of
   // four first hours had found four, a debt and an errand said beneath the talk that gave them (quality: doubled).
   private static offered(frame: Frame, text: string): boolean {

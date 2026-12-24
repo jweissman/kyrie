@@ -4,6 +4,7 @@ import { Consequences } from './consequences';
 import { Engagement } from './engagement';
 import { Interruption, type BrokenBy } from './interruption';
 import { Arrivals } from './arrivals';
+import { Comers } from './comers';
 import { Journey, type Leg } from './journey';
 import { QuietWatches } from './quiet-watches';
 import { type Operator, type World, Transitions } from 'kyr-lang';
@@ -56,12 +57,13 @@ export class WatchLoop {
     const npc: TickDecision[] = [], happenings: Happening[] = [];
     const player = host.playerActor, watches = WatchLoop.spend(host, ActionTime.minutes(action, before));
     const watch = Interruption.begin(host.world, action, player, host.tickState.current.elapsed);
-    let why: BrokenBy | undefined, present = Arrivals.present(host.world, player);
+    let why: BrokenBy | undefined, present = Arrivals.present(host.world, player), asking = Comers.present(host);
     // Something done in no time at all, or in a few minutes (a word, a pat on the head, a lid lifted), takes no watch,
     // but the world still answers it: its rules, and whatever it sets off.
     if (!watches && host.persistent) {
       CampaignTick.rules(host, happenings);
       Arrivals.tell(host.world, player, present, happenings);
+      Comers.speak(host, asking, happenings);
       Consequences.strike(host, combat); Consequences.hand(host, combat); Consequences.restore(host);
       Consequences.slay(host);
       const foe = Engagement.foe(host);
@@ -81,6 +83,7 @@ export class WatchLoop {
         present = Arrivals.tell(host.world, player, present, happenings);
         CampaignTick.rules(host, happenings, began);
         present = Arrivals.tell(host.world, player, present, happenings);
+        asking = Comers.speak(host, asking, happenings, began);
         Consequences.strike(host, combat); Consequences.hand(host, combat); Consequences.restore(host);
         Consequences.slay(host);
         host.settleWatch(combat);

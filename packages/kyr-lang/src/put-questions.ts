@@ -116,6 +116,12 @@ export class PutQuestions {
       effects: [...done.filter(c => c !== taught), { kind: 'assert', call: asks }],
       ...q.report ? { say: q.report } : {}, ...taught ? { teaches: taught.call.args[1]! } : {} };
   }
+  // Who puts a question by a rule of the world's, if it is one (rule).
+  static putBy(rule: NonNullable<Module['rules']>[number]): string | undefined {
+    if (!rule.id.endsWith('_put') || rule.anchor !== 'near') { return undefined; }
+    return rule.effects.some(e => e.kind === 'assert' && e.call.name === this.relation && e.call.args[0] === rule.place)
+      ? rule.place : undefined;
+  }
   private static call(name: string, ...args: string[]): Call { return { kind: 'call', name, args }; }
   private static asks(speaker: string): Call { return PutQuestions.call(this.relation, speaker, 'actor'); }
   // The act's own parameters as the rule's variables: the company and where it stands.

@@ -28,8 +28,10 @@ export class QuestionAsked {
       // the greeting (TalkLines.lines).
       const turning = untold.opening && !c.asked.length;
       const choice = { id: turning ? `${c.with}#talk` : '', label: untold.said ?? '', tone: 'person' } as Choice;
-      session.tell([...says ? [{ kind: 'telling' as const, text: says }] : [], ...untold.exchange
-        ? TalkLines.lines(asked as Frame, choice, untold.said ?? '', c.lines).filter(l => this.said(l)) : []]);
+      const lines = untold.exchange
+        ? TalkLines.lines(asked as Frame, choice, untold.said ?? '', c.lines).filter(l => this.said(l)) : [];
+      session.tell([...says && !untold.came ? [{ kind: 'telling' as const, text: says }] : [],
+        ...untold.came ? TalkLines.coming(lines) : lines]);
     }
     // What the act's telling owes of what was said, before the question that offers asking for it (SpeechOwed).
     session.owe(frame.leaf.exchange);
