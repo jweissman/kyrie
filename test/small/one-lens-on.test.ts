@@ -31,8 +31,8 @@ const framed = {
   screen: { surfaces: ['lens_look', 'lens_wait'], people: [], things: [], exits: [], place: { id: 'yard' } },
   leaf: { glance: { rail } }, question: { focus: { kind: 'place' }, place: { marks: {}, rows: [], self } } };
 // The page's rail drawn over a tiny world's own frame and menu, the person lens's page the question's.
-const buttons = async (exploring?: string) => {
-  const t = await Tiny.start(yard, { horizon: ['probing'] });
+const buttons = async (exploring?: string, world = yard) => {
+  const t = await Tiny.start(world, { horizon: ['probing'] });
   const frame = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
   const place = frame.question?.place;
   if (place) { place.self = { ...self, tone: 'company' }; }
@@ -72,5 +72,14 @@ describe('one lens on at a time', () => {
     const marks = (await buttons()).filter(b => !/data-action="lenses"/.test(b));
     expect(marks.map(b => /data-names="([^"]*)"/.exec(b)?.[1])).toEqual(['Look: things here', 'Wait: time and rest',
       'The compass: places and the ways to them']);
+  });
+  // The mark of a lens that is on puts it away, though nothing is left to do under it (Low Water's gauge read, the
+  // nightly of 28 December: Look stood open and its mark shut).
+  it('is put away by its mark even where nothing is left for it to show', async () => {
+    const bare = yard.replace(/ {2}Thing cart[^}]*}/, '');
+    for (const on of [undefined, 'look']) {
+      const look = (await buttons(on, bare)).find(b => /data-part="look"/.test(b));
+      expect([on, /\sdisabled/.test(look ?? '')]).toEqual([on, !on]);
+    }
   });
 });

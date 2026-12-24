@@ -141,16 +141,18 @@ export class SceneRail {
   // also: a class of its own beside its lens's (the compass's, which is Go's).
   static Mark({ app, part, mark, standing, also }: { app: ReaderApp; part: 'go' | 'look' | 'wait';
     mark: RailMark; standing: Standing; also?: string }) {
-    const words = mark.label;
-    const shut = 'shut' in standing ? standing.shut : undefined, lit = 'lit' in standing ? standing.lit : undefined;
+    const words = mark.label, on = app.state.exploring === part;
+    // While its lens is on it is never shut: it is what puts the lens away (Low Water's gauge read, 28 December: Look
+    // stood open over nothing more to do, and its mark could not be pressed).
+    const shut = 'shut' in standing && !on ? standing.shut : undefined, lit = 'lit' in standing ? standing.lit : undefined;
     const companion = !!lit?.companion;
     const said = shut ? `${words}: ${shut}` : 'dim' in standing ? `${words}: ${Signs.idle} for now`
       : companion ? `${words}: ${Signs.sensed('companionship')}` : words;
     return <button type="button" className={`rail-mark opens-${part}${also ? ` ${also}` : ''}${lit ? ' lit' : ''}`
       + `${'dim' in standing ? ' dim' : ''}`} data-action="explore" data-part={part} aria-haspopup="dialog"
         data-condition={Pip.condition({ idle: 'dim' in standing })} data-tone={lit?.tone} data-companion={companion || undefined}
-      aria-expanded={app.state.exploring === part} aria-label={said} disabled={!!shut} data-names={RailMarks.hover(mark)}
-      onClick={() => Explorer.open(app, app.state.exploring === part ? undefined : part)}>
+      aria-expanded={on} aria-label={said} disabled={!!shut} data-names={RailMarks.hover(mark)}
+      onClick={() => Explorer.open(app, on ? undefined : part)}>
       <Glyphs.View id={mark.glyph} className="rail-glyph" />
       {!shut && <Pip.View mark={lit} />}
     </button>;

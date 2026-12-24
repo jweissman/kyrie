@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
+import { MenuCensus } from '../support/menu-census';
 import { EngineHost } from '../../web/engine/engine-host';
 import { PlaySession } from '../../src/session/play-session';
 import { QuestionMenu } from '../../src/frame/question-menu';
@@ -76,6 +77,27 @@ describe('a lens chosen', () => {
     expect([page.on, t.session.lens]).toEqual([undefined, 'things']);
     await page.does('To the loft');
     expect(page.on).toBe('look');
+  });
+  // Carried on by itself, it takes nothing from what is told of a place just come to: the place had been told by its
+  // first paragraph alone and nobody said to be there, to whoever walked on by the compass (the nightly of 28 December:
+  // the Withies told without Wick, the chart table without its millpond of glass). Turned on by the hand, over what has
+  // been read, it still has the room.
+  it('leaves a place just come to told whole, and takes the room only where the player turns it on there', async () => {
+    const { page } = await begun(), told = () => {
+      const question = { ...page.frame.question!, told: [{ kind: 'setting' as const, lines: ['A low byre.'],
+        presence: ['Wat the carter sits on a pail.'], held: [] }] };
+      return MenuCensus.html({ ...page.frame, question }, { exploring: 'go', open: [],
+        ...page.state.carried ? { carried: true } : {} });
+    };
+    Explorer.open(page.app, 'go');
+    expect(LensHeld.brief(page.app)).toBe(true);
+    await page.does('To the byre');
+    expect([page.on, LensHeld.brief(page.app)]).toEqual(['go', false]);
+    expect(told()).toContain('Wat the carter sits');
+    Explorer.open(page.app, undefined);
+    Explorer.open(page.app, 'go');
+    expect(LensHeld.brief(page.app)).toBe(true);
+    expect(told()).not.toContain('Wat the carter sits');
   });
   it('gives way to the place\'s own page turned to: one lens at a time', async () => {
     const { t, page } = await begun();
