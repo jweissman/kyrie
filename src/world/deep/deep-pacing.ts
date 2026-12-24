@@ -65,7 +65,7 @@ export class DeepPacing {
     let stood = false;
     const path = level.index === 0 ? this.way(layout, level, order[0]?.room.id) : new Set<string>();
     const feet = this.feet(layout, level);
-    return this.assured(spec, this.secured(DeepPlacement.settled(order.map(({ room, way }, i) => {
+    return this.assured(spec, this.doored(this.secured(DeepPlacement.settled(order.map(({ room, way }, i) => {
       const guide = i === 0 ? 'entrance' : sequence[i % sequence.length]!, odds = this.tables.overlays[guide]!;
       const content: DeepContent = { room, guide };
       if (draw.next() < Math.max(odds.encounter, this.fights[guide] ?? 0) && groups.length && !kept.has(room.role)) {
@@ -90,7 +90,7 @@ export class DeepPacing {
       content.treasure = this.treasure({ purpose, depth: level.index, key: room.id }, odds.treasure, draw);
       if (guide === 'special') { content.special = true; }
       return content;
-    }), layout, level), path), { depth: level.index, draw: new Draw(`${level.id}:assured`), kept, order, laid });
+    }), layout, level), path), layout, kept), { depth: level.index, draw: new Draw(`${level.id}:assured`), kept, order, laid });
   }
   // A level below the makers' works is sure of a riddle and a trap (the owner's play of 5 December: every floor with
   // its puzzle and its trap): where its run drew none, the first room past where it is entered that is no keeper's or
@@ -132,6 +132,23 @@ export class DeepPacing {
       if (target) { DeepPlacement.swap(c, target); }
     }
     return contents;
+  }
+  // Its other door from outside, a vent to the hillside, is as secure as the stair (OR-11107: a lone mage sent to
+  // search the old air shaft had climbed down on to a great cave spider, on the fifth act of her life): a band there
+  // that lies in wait, falls on whoever comes in or is beyond a company of one changes rooms with one off both ways in
+  // that is none of these, the furthest in of them, else goes to an empty room; each where it may stand
+  // (DeepPlacement).
+  private static doored(contents: DeepContent[], layout: DeepLayout, kept: Set<string | undefined>): DeepContent[] {
+    const door = contents.find(c => c.room.role === 'vent');
+    if (!door || this.mild(door)) { return contents; }
+    const off = contents.filter(t => !kept.has(t.room.role) && this.mild(t) && DeepPlacement.fits(layout, door, t));
+    const target = off.findLast(t => !!t.dwellers) ?? off.at(-1);
+    if (target) { DeepPlacement.swap(door, target); }
+    return contents;
+  }
+  private static mild(c: DeepContent): boolean {
+    const d = c.dwellers, how = d?.group.temperament;
+    return !d || (!d.elite && !d.beside && how !== 'ambush' && (how === 'wary' || this.fits(d.group)));
   }
   private static fits(g: DeepGroup): boolean { return this.weight(g) <= 1; }
   // How much a band is, as Parties spends a budget (Challenge, by its kind and count); one that falls on whoever

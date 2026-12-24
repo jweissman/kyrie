@@ -12,13 +12,14 @@ class Lives {
   static readonly three = [
     this.of('a mage', { foes: ['wolf'], things: ['rope', 'torch'], back: 30, deeds: { go: 60 }, known: ['cure', 'light'],
       cast: ['cure'], fieldCast: ['cure', 'light'], asked: { lore: 2 } }),
-    this.of('a warrior', { foes: ['wolf', 'beetle'], things: ['torch'], back: 10, deeds: { go: 40 }, asked: { lore: 1, stealth: 1 } }),
+    this.of('a warrior', { foes: ['wolf', 'beetle'], things: ['torch'], back: 10, deeds: { go: 40 }, asked: { lore: 1, stealth: 1 },
+      fell: true }),
     this.of('a thief', { foes: ['wolf', 'beetle', 'troll'], things: ['torch', 'rope', 'candle'], back: 20, deeds: { go: 50 } })];
 }
 describe('what led lives meet, read every night', () => {
   it('counts the kinds a middling life meets, the kinds any did, and what of its acts was walking', () => {
     expect(MetNight.read(Lives.three)).toEqual({ foes: 2, 'foes all': 3, things: 2, 'things all': 3, sites: 1,
-      'spells known': 0, 'spells cast': 0, 'spells cast all': 2, walked: 50, 'crossed again': 20 });
+      'spells known': 0, 'spells cast': 0, 'spells cast all': 2, walked: 50, 'crossed again': 20, 'ran out': 0, fell: 1 });
     expect(MetNight.asked(Lives.three)).toEqual([['lore', 3], ['stealth', 1]]);
   });
   it('fails a night on which lives meet fewer kinds or walk more, by more than a tenth, and names which', () => {

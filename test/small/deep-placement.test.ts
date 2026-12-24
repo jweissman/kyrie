@@ -30,6 +30,22 @@ describe('a deep site\'s first level', () => {
     });
   }
 });
+// The vent to the hillside is a door like the stair (OR-11107: a lone mage sent to search the old air shaft had climbed
+// down on to great cave spiders on the fifth act of her life).
+describe('a deep site\'s second door', () => {
+  it('opens on no one that lies in wait, falls on whoever comes in, or is beyond a first-level company', () => {
+    const met = Object.values(DeepPurposes.all).flatMap(purpose => keys.flatMap(key => {
+      const layout = DeepLayouts.make(purpose, 's1_ud', key);
+      return DeepPacing.plan(purpose, layout, key).filter(c => c.room.level === 0 && c.room.role === 'vent');
+    }));
+    expect(met.length).toBeGreaterThan(20);
+    const graver = met.filter(c => c.dwellers && (!!c.dwellers.elite || !!c.dwellers.beside
+      || ['ambush', 'savage'].includes(c.dwellers.group.temperament ?? '') || (c.dwellers.group.temperament !== 'wary'
+        && Challenge.of(c.dwellers.group.species ?? c.dwellers.group.ancestry ?? '') * c.dwellers.group.count > 1)));
+// But for the odd level with nowhere else to put it (three doors in two hundred and more).
+    expect(graver.length / met.length).toBeLessThanOrEqual(0.02);
+  });
+});
 // The foot of each way down is an entrance, a second one's as well as the stair's (OR-10700): whoever holds it is of
 // its level's own danger, never of the deeper end of the run it lies along. The winze's foot of a reference town's mine
 // had held a bear and a hollow-stalker that sprang out beside it, met at the last rung by a company new to the level.

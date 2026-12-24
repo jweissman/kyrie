@@ -15,7 +15,7 @@ export class MetNight {
   static readonly slack = 0.1;
   static readonly rising = ['foes', 'foes all', 'things', 'things all', 'sites', 'spells known', 'spells cast',
     'spells cast all'];
-  static readonly falling = ['walked', 'crossed again'];
+  static readonly falling = ['walked', 'crossed again', 'ran out', 'fell'];
   static median(xs: readonly number[]): number {
     const s = [...xs].sort((a, b) => a - b), m = s.length >> 1;
     return s.length % 2 ? s[m]! : ((s[m - 1] ?? 0) + (s[m] ?? 0)) / 2;
@@ -26,7 +26,8 @@ export class MetNight {
   static casts(l: Life): string[] { return [...new Set([...l.cast, ...l.fieldCast])]; }
   static share(n: number, l: Life): number { return Math.round((100 * n) / Math.max(1, l.moves)); }
   static middling(lives: readonly Life[], of: (l: Life) => number): number { return this.median(lives.map(of)); }
-  // Kinds a middling life meets, and the kinds any of them did; walking and crossing again as shares of its acts (%).
+  // Kinds a middling life meets, and the kinds any of them did; walking and crossing again as shares of its acts (%);
+  // and the lives that came to a page leading nowhere, or fell, before their moves were done (OR-11106, OR-11107).
   static read(lives: readonly Life[]): Record<string, number> {
     return { foes: this.middling(lives, l => l.foes.length), 'foes all': this.all(lives, l => l.foes).length,
       things: this.middling(lives, l => l.things.length), 'things all': this.all(lives, l => l.things).length,
@@ -34,7 +35,8 @@ export class MetNight {
       'spells cast': this.middling(lives, l => this.casts(l).length),
       'spells cast all': this.all(lives, l => this.casts(l)).length,
       walked: this.middling(lives, l => this.share(l.deeds.go ?? 0, l)),
-      'crossed again': this.middling(lives, l => this.share(l.back, l)) };
+      'crossed again': this.middling(lives, l => this.share(l.back, l)),
+      'ran out': lives.filter(l => l.stopped).length, fell: lives.filter(l => l.fell).length };
   }
   static ledger(now: Record<string, number>): RatchetLedger {
     return Object.fromEntries(Object.entries(now).map(([k, value]) =>

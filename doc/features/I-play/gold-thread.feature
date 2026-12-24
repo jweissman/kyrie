@@ -15,9 +15,9 @@ Feature: Aims and the gold thread
     Test: never past the well whose conger the company reckons beyond it
 
   Scenario: Whoever stands on the stair of the first deep has an aim there, by whatever road they came (OR-11099)
-    Spec: test/deep-aims.test.ts
-    In: the stair of the first deep
-    Test: gives whoever stands there somewhere to go: the far side of its first level, then its bottom
+    Spec: test/undertown-onward.test.ts
+    In: the old ways under a town
+    Test: lead on from a job done to the undercroft, its floor, the stair below the vault, and the bottom under it
 
   Scenario: No lead goes into a lair whose sign shows and whose keeper could end the company (OR-10952)
     Spec: test/small/aim-continuity.test.ts
