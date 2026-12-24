@@ -77,7 +77,8 @@ export class RegionMarket {
   private static yard(region: Region, s: Settlement): string[] {
     const t = this.teacher(region, s, 'arms'), who = `${s.id}_drill_master`;
     const taught = t.draw.shuffle(this.techniques).slice(0, 3), fee = 20 + Math.floor(t.draw.next() * 4) * 5;
-    const likeness = CommunityWriter.likenessOf(region, { pronoun: t.pronoun, painting: 'fencing-master', id: who });
+    const likeness = CommunityWriter.likenessOf(region, { pronoun: t.pronoun, painting: 'fencing-master', id: who,
+      said: { role: 'master-at-arms', folk: s.folk ?? region.ancestry } });
     const blades = t.draw.shuffle(this.blades).slice(0, 3);
     // And one coat of the smith's best, drawn after the rest, so that nothing drawn before it moves (OR-323).
     const coat = t.draw.pick(this.coats), wares = [...blades, coat];
@@ -99,7 +100,8 @@ export class RegionMarket {
   private static scrivener(region: Region, s: Settlement, read: boolean): string[] {
     const t = this.teacher(region, s, 'arcane'), who = `${s.id}_scriv_reader`;
     const taught = t.draw.shuffle(this.spells).slice(0, 3), fee = 45 + Math.floor(t.draw.next() * 4) * 5;
-    const likeness = CommunityWriter.likenessOf(region, { pronoun: t.pronoun, painting: 'esotericist', id: who });
+    const likeness = CommunityWriter.likenessOf(region, { pronoun: t.pronoun, painting: 'esotericist', id: who,
+      said: { role: 'reader', folk: s.folk ?? region.ancestry } });
     const at = { s: s.id, town: s.name, folk: s.folk ?? region.ancestry, name: t.name, pronoun: t.pronoun,
       fee: String(fee), likeness, lessons: this.lessons(taught) };
     return [...this.section('scrivener', at), ...read ? this.section('scrivenerletter', this.letter(region, s)) : [],

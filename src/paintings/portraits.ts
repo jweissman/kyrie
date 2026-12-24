@@ -1,4 +1,5 @@
 import { Likeness, type Wanted } from './likeness';
+import { Sitters, type Sought } from './sitters';
 
 // A country's people each have a painting of their own: a portrait is given to one person in a country, never to a
 // second; where none is left of their sex, none, and they are met in words. One the world's people hold already (a
@@ -7,8 +8,10 @@ export class Portraits {
   private readonly taken = new Set<string>();
   private readonly held: ReadonlySet<string>;
   constructor(held: Iterable<string> = []) { this.held = new Set(held); }
-  take(who: Wanted, key: string): string | undefined {
-    const id = Likeness.choose(who, key, this.taken, this.held);
+  // said: what is said of them, for a sitter that fits them, before any other (DR-379).
+  take(who: Wanted, key: string, said?: Omit<Sought, 'key' | 'taken' | 'held'>): string | undefined {
+    const id = (said && Sitters.of({ ...said, key, taken: this.taken, held: this.held }))
+      ?? Likeness.choose(who, key, this.taken, this.held);
     if (id) { this.taken.add(id); }
     return id;
   }

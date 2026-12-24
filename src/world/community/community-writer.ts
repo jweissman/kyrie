@@ -13,6 +13,7 @@ import type { Animal, Community, Resident, Workplace } from './community';
 import { Features } from '../features';
 import { Likeness } from '../../paintings/likeness';
 import { Portraits } from '../../paintings/portraits';
+import type { Sought } from '../../paintings/sitters';
 import { RegionKey } from '../region-key';
 
 // A community written as Kyr: its workplaces off the green; each of its people at their work by day, at the inn or
@@ -73,7 +74,8 @@ export class CommunityWriter {
   // country (see Portraits).
   private static readonly portraits = new WeakMap<Region, Portraits>();
   private static likeness(region: Region, r: Resident): string {
-    return this.likenessOf(region, { pronoun: r.pronoun, painting: r.work.painting, id: r.id });
+    return this.likenessOf(region, { pronoun: r.pronoun, painting: r.work.painting, id: r.id,
+      said: { role: r.work.name, background: r.work.background, folk: r.ancestry, seen: [r.seen, r.tavern] } });
   }
   // The same for anyone of the country (a traveller on its roads): no two of its people hang in the same painting, and
   // a country drawn beyond the march hangs none the world's people hold already while another fits (region.held):
@@ -91,13 +93,15 @@ export class CommunityWriter {
   static hang(region: Region, portraits: Portraits | undefined): void {
     if (portraits) { this.portraits.set(region, portraits.copy()); } else { this.portraits.delete(region); }
   }
-  static likenessOf(region: Region, who: { pronoun: string; painting: string; id: string }): string {
+  // said: their role, trade and people, for a sitter painted for the talk page that fits them (Sitters).
+  static likenessOf(region: Region, who: { pronoun: string; painting: string; id: string;
+    said?: Omit<Sought, 'key' | 'taken' | 'held' | 'sex'> }): string {
     const portraits = this.portraits.get(region) ?? this.portraits.set(region, new Portraits(region.held)).get(region)!;
     const station = Likeness.stations[who.painting];
     const work = station === 'high' ? { stations: ['middling', 'labouring'] }
       : { concept: who.painting, ...station ? { stations: [station] } : {} };
-    const id = portraits.take({ ...who.pronoun === 'she' ? { sex: 'woman' as const } : who.pronoun === 'he' ? { sex: 'man' as const } : {},
-      ...work }, `${RegionKey.of(region)}:${who.id}`);
+    const sex = who.pronoun === 'she' ? { sex: 'woman' as const } : who.pronoun === 'he' ? { sex: 'man' as const } : {};
+    const id = portraits.take({ ...sex, ...work }, `${RegionKey.of(region)}:${who.id}`, { ...who.said, ...sex });
     return id ? ` Likeness ${this.q(id)}.` : '';
   }
   // Their own lines in the author's words (community.kyrt's `resident`, then what they know, tell and recognise, then

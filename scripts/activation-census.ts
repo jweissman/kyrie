@@ -73,7 +73,7 @@ export class ActivationCensus {
     const mapped = new Set<string>(), text = JSON.stringify({ ...scenery, about: '' });
     for (const m of text.matchAll(/"([a-z][a-z0-9-]*)"/g)) { mapped.add(m[1]!); }
     // The owner's paintings, wherever in assets/bg they are kept, each by the id it has for good (sources.json).
-    const bg = Object.keys(sources.sources).map(id => id.replace(/^scene-/, ''));
+    const bg = Object.keys(sources.sources).filter(id => id.startsWith('scene-')).map(id => id.slice('scene-'.length));
     const registered = registry.paintings as { id: string; concept: { kind: string } }[];
     const ids = new Set(registered.map(p => p.id));
     // An owner's painting is imported as scene-<name> (a bare name may be an old master's of the same word).

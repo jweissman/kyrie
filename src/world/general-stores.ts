@@ -99,7 +99,8 @@ export class GeneralStores {
   private static store(region: Region, at: ReturnType<typeof GeneralStores.keepers>[number]): string[] {
     const k = this.table.kinds[at.kind]!, s = at.s, id = `${s.id}_${at.kind}`, keeper = `${id}_keeper`;
     const store = this.table.stores[at.kind]!, purse = store.purse[this.size(region, at.i)];
-    const likeness = CommunityWriter.likenessOf(region, { pronoun: at.pronoun, painting: k.painting, id: keeper });
+    const likeness = CommunityWriter.likenessOf(region, { pronoun: at.pronoun, painting: k.painting, id: keeper,
+      said: { role: k.role, folk: s.folk ?? region.ancestry } });
     const sells = this.shelves(region, at.i, at.kind).map(([what, fee, n]) => `Sells ${what} for ${fee} coin from ${n}.`)
       .join(' ');
     return RegionShops.trader({ t: s.id, id, room: k.room.replace('{keeper}', at.name), x: '4',

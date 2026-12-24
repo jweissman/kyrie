@@ -1,5 +1,6 @@
 import { EntityIndex, type Entity } from 'kyr-lang';
 import { Likeness, type Asked } from './likeness';
+import { Sitters } from './sitters';
 import { CompanyPortraits } from './company-portraits';
 import type { Peopled } from '../ports/presentation-resources';
 
@@ -14,18 +15,18 @@ interface Painting {
 // first asked after: they take nothing from anyone painted before them.
 interface Sat { chosen: Map<string, string | undefined>; rest?: () => void }
 
-// Who in a world is painted in what, the same wherever they are met: their own likeness, or one for their work and
-// what they are to others (see Likeness). No two people of one country hang in one painting: a country (all that is
-// within the place its people's places are within: a generated country, an authored world) has its people's own
-// likenesses taken first, then each of its people in the order the world holds them is given the best left that
-// fits, or none. A widow in black and a sick child's mother of two villages had been one smiling woman gutting a fish
-// (the cold evaluation), and the drover's wife a chandler's painting two towns off (M17-65): each home had been
-// painted apart. Whoever comes later (a story begun in a town, a country beyond the march) takes nothing from anyone
-// met before, and a painting held in a country before is given again only where nothing else fits as well, a march
-// away; a country drawn beyond the march is drawn apart from them too (see held). It had been chosen apart from
-// whoever else was on the page, so a brother met on the landing among five others was an old man in a window, and a
-// young shepherd once he had joined (play 10). One of the company's own family is painted as what they are to the
-// company (your mother), as well as what the world says of them.
+// Who in a world is painted in what, the same wherever they are met: their own likeness, a sitter that fits them (see
+// Sitters), or one for their work and what they are to others (see Likeness). No two people of one country hang in
+// one painting: a country (all that is within the place its people's places are within: a generated country, an
+// authored world) has its people's own likenesses taken first, then each of its people in the order the world holds
+// them is given the best left that fits, or none. A widow in black and a sick child's mother of two villages had been
+// one smiling woman gutting a fish (the cold evaluation), and the drover's wife a chandler's painting two towns off
+// (M17-65): each home had been painted apart. Whoever comes later (a story begun in a town, a country beyond the
+// march) takes nothing from anyone met before, and a painting held in a country before is given again only where
+// nothing else fits as well, a march away; a country drawn beyond the march is drawn apart from them too (see held).
+// It had been chosen apart from whoever else was on the page, so a brother met on the landing among five others was
+// an old man in a window, and a young shepherd once he had joined (play 10). One of the company's own family is
+// painted as what they are to the company (your mother), as well as what the world says of them.
 interface Cast extends Sat { asked: Map<string, string | undefined> }
 export class Sittings {
   private static readonly cast = new WeakMap<object, Cast>();
@@ -283,6 +284,10 @@ export class Sittings {
     const key = id.startsWith('region__') ? `${campaign.readout.seed}:${id}` : id;
     const masters = { ...asked, key, taken: at.taken, ...at.held ? { held: at.held } : {},
       ...sole !== undefined ? { sole } : {} };
+    // A sitter painted for the talk page first, where one fits (DR-379).
+    const sitter = asked.own ? undefined : Sitters.of({ ...masters, seen: this.seen(campaign, id),
+      folk: this.member(campaign, id, at.creatures)?.raceId ?? '' });
+    if (sitter) { return sitter; }
     // Their own people's portrait, else, where every one of them is taken in their country, the old masters' by their
     // work (an elf innkeeper of a green of elves had been met by her emblem, a talk with no portrait: the world gate's
     // paintings, 22 of 834 first frames, once portraits-1129 painted every other people by their own sheets).
@@ -291,6 +296,19 @@ export class Sittings {
         ...at.creatures ? { creatures: at.creatures } : {} }) ?? Likeness.of(masters);
     }
     return Likeness.of(masters);
+  }
+  // The lines a player reads of someone met, by whom they are of.
+  private static readonly told = new WeakMap<object, Map<string, string[]>>();
+  private static seen(campaign: Peopled, id: string): readonly string[] {
+    let told = this.told.get(campaign.module);
+    if (!told) {
+      told = new Map<string, string[]>();
+      for (const o of campaign.module.observations ?? []) {
+        if (o.about) { told.set(o.about, [...told.get(o.about) ?? [], o.text]); }
+      }
+      this.told.set(campaign.module, told);
+    }
+    return told.get(id) ?? [];
   }
   private static asked(campaign: Peopled, id: string, creatures?: Map<string, Creature>): Asked {
     const w = campaign.world, entities = this.entities(campaign), member = this.member(campaign, id, creatures);

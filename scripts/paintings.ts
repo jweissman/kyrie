@@ -1,8 +1,9 @@
 #!/usr/bin/env bun
-// The painting corpus: every image in assets/portraits (authorized for this project; public-domain and CC0 works), read
-// as images, not as file names. For each: its size and digest, what its own metadata says of it (the Web Gallery of
-// Art's comment, Art UK's EXIF and IPTC captions, XMP), parsed into artist, title, date, medium and where it hangs; the
-// concept it was filed under; and a small copy for the game (web/reader/paintings).
+// The painting corpus: every image in assets/portraits (authorized for this project: public-domain and CC0 works, and
+// the owner's own scenes and sitters, brought in by scripts/bg-import.ts), read as images, not as file names. For each:
+// its size and digest, what its own metadata says of it (the Web Gallery of Art's comment, Art UK's EXIF and IPTC
+// captions, XMP), parsed into artist, title, date, medium and where it hangs; the concept it was filed under; and a
+// small copy for the game (web/reader/paintings).
 //   bun scripts/paintings.ts [dir]     writes data/paintings/registry.json, the copies, and doc/paintings/registry.md
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -52,6 +53,9 @@ class PaintingsTool {
       // The portraits of one person, by what they show: sex, age, station, era, and the face's height in the picture.
       sitters: Object.fromEntries(entries.filter(e => e.seen.form === 'portrait')
         .map(e => [e.id, [e.seen.sex, e.seen.age ?? '', e.seen.station ?? '', e.seen.era, e.seen.face ?? 25].join('|')])),
+      // The sitters painted for the talk page: the callings each sits for, and what each shows (Sitters).
+      sittings: Object.fromEntries(entries.filter(e => e.seen.callings)
+        .map(e => [e.id, { callings: e.seen.callings, shows: e.seen.shows }])),
       // The station of whoever a painting shows, portrait or not (the farmer's field hand is labouring).
       stations: Object.fromEntries(entries.filter(e => e.seen.station).map(e => [e.id, e.seen.station])),
       // Where the face, or what matters, sits in the others, for cropping.

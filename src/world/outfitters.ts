@@ -63,7 +63,8 @@ export class Outfitters {
     const draw = new Draw(`${RegionKey.of(region)}:${s.id}:chandler:manner`);
     const sells = [...c.stock, ...GeneralStores.village(region, s, c.stock.map(([what]) => what))]
       .map(([what, fee, n]) => `Sells ${what} for ${fee} coin from ${n}.`).join(' ');
-    const likeness = CommunityWriter.likenessOf(region, { pronoun, painting: 'shopkeeper', id: keeper });
+    const likeness = CommunityWriter.likenessOf(region, { pronoun, painting: 'shopkeeper', id: keeper,
+      said: { role: c.role, folk: ancestry } });
     return RegionShops.trader({ t: s.id, id, room: `${name}'s ${c.shop}`, x: '3', y: '0', keeper, name, role: c.role,
       ancestry, likeness, pronoun, manner: draw.pick(['proud', 'cheerful', 'acerbic', 'stoic', 'jovial']), sells,
       purse: '', scene: c.scene ?? '' }, 'outfitters');

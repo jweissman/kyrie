@@ -62,6 +62,8 @@ export class PaintingConcepts {
     const extra = { ...family ? { backgrounds: [bg] } : {}, ...occupations ? { occupations } : {} };
     // A scene painted for a kind of place (scene-forge, scene-inn-town: data/paintings/scenery.json) is a place.
     if (this.places.includes(id) || id.startsWith('scene-')) { return { kind: 'place', ...extra }; }
+    // A sitter painted for the talk page (sitting-uncle) is a person, whatever they are called.
+    if (id.startsWith('sitting-')) { return { kind: 'person' }; }
     if (this.creatures.includes(id)) { return { kind: 'creature', ...extra }; }
     if (this.events.includes(id)) { return { kind: 'event', ...extra }; }
     if (this.objects.includes(id)) { return { kind: 'object', ...extra }; }
