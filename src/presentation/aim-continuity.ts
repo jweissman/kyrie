@@ -132,7 +132,7 @@ export class AimContinuity {
     const unlit = CompanyLight.of(campaign, screen).dark, to = new Map(screen.exits.map(e => [e.id, e.destination.id]));
     const reached = AimActing.of(campaign, screen, lead, eligible);
     const acting = reached.filter(c => !c.exit || !unlit?.has(to.get(c.exit) ?? ''));
-    if (!acting.length && reached.length) { return { acts, continuance: { kind: 'frontier', said: this.dark } }; }
+    if (!acting.length && reached.length) { return this.unseeing(campaign, { ...at, acts }); }
     const safe = acting.find(c => !c.marks.some(m => this.grave.includes(m.kind)));
     if (safe) { return this.gilded(acts, safe); }
     const grave = acting[0];
@@ -240,6 +240,14 @@ export class AimContinuity {
       && screen.exits.some(e => e.id === c.exit && e.destination.id === lit));
     if (!way) { return undefined; }
     return this.gilded(at.acts.filter(a => !a.continues), way);
+  }
+  // Somewhere lit, the aim's way on into the dark and nothing to see by: the way toward the town, where a light is had,
+  // is the step (a lone warrior's candle burned out in the old workings: at their mouth the gold stopped, and the page
+  // led back into the dark and out of it five times over). None known there: said, and nothing gold.
+  private static unseeing(campaign: CampaignView, at: Pick<Led, 'acts' | 'cands'>): { acts: Promoted[]; continuance: Continuance } {
+    const home = this.homeward(campaign, at.cands);
+    return home ? this.gilded(at.acts.filter(a => !a.continues), home, this.dark)
+      : { acts: at.acts, continuance: { kind: 'frontier', said: this.dark } };
   }
   // Before all else: a threat standing the company off (AimStandoff), one of it down (AimCare), help, the way toward
   // a light, or a demand met.
@@ -475,6 +483,7 @@ export class AimContinuity {
         - Number(to.get(a.exit!)?.destination.id === next));
     const way = into[0] ?? SnareRound.safe(at, { to, grave: this.grave, next, ...unlit ? { unlit } : {} })
       ?? this.onward(campaign, screen, at.eligible.filter(c => !unlit?.has(to.get(c.exit ?? '')?.destination.id ?? '')), next);
+    if (!way && unlit && !!next && unlit.has(next)) { return this.unseeing(campaign, at); }
     if (!way) {
       const risky = AimAside.risked(at.cands, this.grave, c => to.get(c.exit ?? '')?.destination.id === next);
       return { acts: at.acts, continuance: { kind: 'frontier', said: risky ?? said } };

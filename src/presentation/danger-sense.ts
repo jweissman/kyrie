@@ -42,7 +42,7 @@ interface Sides { ours: Creature[]; foes: Creature[]; key: ForecastKey; id: stri
 // Its rules made anew as a story is installed in play let its forecasts go but not what was last said of each band
 // (causes), the game's own: a band deadly before and slight after had been told with no word why (OR-10551).
 interface Scope { owner?: string; game?: string; reckoned: ForecastKept<Reckoning>; verdicts: ForecastKept<boolean>;
-  asked: ForecastKept<boolean>;
+  asked: ForecastKept<boolean>; doubted: ForecastKept<boolean>;
   under: ForecastKept<Trial[]>; tried: ForecastKept<Trial>; foreseen: Map<string, Reckoning>;
   braced: ForecastKept<Sides>; causes: Map<string, Memo>;
   last?: { seen: string; catalog: ItemCatalog; store: CreatureStore } }
@@ -167,14 +167,31 @@ export class DangerSense {
     scope.under.delete(id);
     return scope.verdicts.set(id, canon, DangerSense.grave.has(this.forecast(set).danger));
   }
-  // Whether the page keeps from leading into a fight with a group (Guarded): one beyond the company; and, for someone
-  // alone, one they could fall in too (asks), for no one then stands over them. With a friend beside them a hard fight
-  // they should win is led to, its row saying what it may cost (DR-397, OR-11133): refused, near every room of a first
-  // level had been, and s4's warrior and her friend, goblins behind the first door they would beat three times in four
-  // or better, were offered only the way out. Led to alone, a ranger fell in two countries of four within forty moves.
+  // Whether the page keeps from leading into a fight with a group (Guarded): for a company, one its words would not say
+  // it would likely beat (doubted); for someone alone, one they could fall in too (asks), for no one then stands over
+  // them. With a friend beside them a hard fight they should win is led to, its row saying what it may cost (DR-397,
+  // OR-11133): refused, near every room of a first level had been, and s4's warrior and her friend, goblins behind the
+  // first door they would beat three times in four or better, were offered only the way out. Led to alone, a ranger
+  // fell in two countries of four within forty moves; led on to every hard fight, "it could go against you" among them,
+  // s7's thief and her friend had fallen in the third of three one after another.
   static shuns(campaign: CampaignView, group: string): boolean {
     const alone = this.standing(campaign, campaign.readout.partyIds).length < 2;
-    return alone ? this.asks(campaign, group) : this.beyond(campaign, group);
+    return alone ? this.asks(campaign, group) : this.doubted(campaign, group);
+  }
+  // Whether a fight would not be said to be likely won (judge's likely: three in four, and by the worse side of its
+  // doubt where the fights played to the most still sit across it), by as few of the same fights as settle that.
+  private static doubted(campaign: CampaignView, group: string): boolean {
+    const set = this.setup(campaign, group);
+    if (!set) { return false; }
+    const { id, canon } = set, kept = this.scope.doubted, made = kept.get(id, canon);
+    if (made !== undefined) { return made; }
+    const played: Trial[] = [];
+    let under: boolean | undefined;
+    while (under === undefined && played.length < ReckonSample.most) {
+      for (let n = 0; n < this.trials; n++) { played.push(this.trial(set, played.length)); }
+      under = ReckonSample.side(played, this.likely);
+    }
+    return kept.set(id, canon, under ?? true);
   }
   static readonly grave: ReadonlySet<Danger> = new Set(['grave', 'deadly']);
   // Who would fight, the key their fights are seeded by, and where; none where either side has no one standing.
@@ -220,7 +237,7 @@ export class DangerSense {
   private static scope: Scope = DangerSense.fresh();
   private static fresh(owner?: string): Scope {
     return { ...owner ? { owner } : {}, reckoned: new ForecastKept(200),
-      verdicts: new ForecastKept(200), asked: new ForecastKept(200),
+      verdicts: new ForecastKept(200), asked: new ForecastKept(200), doubted: new ForecastKept(200),
       under: new ForecastKept(200), tried: new ForecastKept(2000), foreseen: new Map(),
       braced: new ForecastKept(200), causes: new Map() };
   }
@@ -560,7 +577,7 @@ export class DangerSense {
   }
   // The odds a fight is said to be likely won at, or better (OR-10020); a line a reckoning is played clear of
   // (ReckonSample.lines), so that the word does not turn on the dice.
-  static readonly likely = 0.75;
+  static readonly likely = ReckonSample.likely;
   // A fight the company is told it would win, in which the foes win back a quarter of their strength or more on the
   // mean (a captain's Second Wind, twice in a fight), says so (OR-10020: Morrow came back to unhurt twice, and the
   // company that was told it would likely beat him fled).

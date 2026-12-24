@@ -100,4 +100,30 @@ describe('the way into the dark, with nothing to see by', () => {
     t.follow('rats');
     expect(t.gold.map(a => a.label)).toEqual([expect.stringMatching(/chandler|landing/)]);
   });
+  // At a mine's mouth, the light burned out and more of it unseen within: the gold goes out toward the town, where a
+  // light is had, and no row leads back into the dark (a lone warrior had been led in and out of one five times over).
+  it('leads out toward the town from the mouth of the dark', async () => {
+    const t = await Tiny.start(`
+      Place town "Lowmouth" is settlement.
+      Place green "the landing" is room within town at 5, 0 outdoors.
+      Place road "the cart road" is room at 3, 0 outdoors.
+      Place mine "the old workings" is site at 0, 0.
+      Place mouth "the mouth" is room within mine at 0, 0 outdoors.
+      Place adit "the adit" is room within mine at 0, 1 underground.
+      Place stope "the stope" is room within mine at 0, 2 underground.
+      Passage cart "the ruts" is path between green and road.
+      Passage track "the track" is path between road and mouth.
+      Passage timber "the timbers" is passage between mouth and adit.
+      Passage fall "the fall" is passage between adit and stope.
+      Initially Assert unlit(adit). Initially Assert unlit(stope).
+      Company party "You" of 1 at green.
+      Objective ore when true toward stope "See {stope}.".
+      Goal false.`, { horizon: ['belongings'] });
+    for (const way of ['cart,t__road', 'track,t__mouth', 'timber,t__adit', 'timber,t__mouth']) { await t.perform(`go(t__${way})`); }
+    Dark.out(t);
+    t.follow('ore');
+    expect(t.gold.map(a => a.label)).toEqual([expect.stringMatching(/cart road/)]);
+    expect(t.glance.need ?? []).toContain('No light');
+    expect(t.glance.acts.filter(a => /adit/.test(a.label) && a.why !== 'way')).toEqual([]);
+  });
 });

@@ -1026,7 +1026,9 @@ Feature: Fights that cost
       DR-397)
     Status: open (28 Dec): read over sixteen led lives (scripts/census/met.ts), the median life strikes in one fight in a
       hundred moves and meets one kind of foe; a warrior in four to ten. The page's gold goes round whatever is reckoned
-      beyond a company of one, and most rooms and all roads by day hold nobody
+      beyond a company of one, and most rooms and all roads by day hold nobody. Since then a company is led to the hard
+      fights it would likely win (DangerSense.shuns): the median life of the sixteen strikes in two, and three fell
+      before and two after
     How: what comes to a life (the road, the camp, the rooms gone back through), then who stands in the rooms, then their
       numbers, then whom a life has beside it; each read by the nightly's met lane before the next
     When: M22-beta, Game

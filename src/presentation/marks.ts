@@ -2,6 +2,7 @@ import { FictionalTime } from '../time';
 import type { Mark } from './glance-types';
 import { ChoiceList, type Choice, type Section } from './choice-list';
 import { Patience } from './patience';
+import { ReckonSample } from './reckon-sample';
 import type { Act, ExitRow, Screen, TargetRow } from './screen-types';
 
 // What a choice risks, said on it before it is chosen, wherever it is drawn (the glance, every way, More): a way with
@@ -87,10 +88,11 @@ export class Marks {
   static asks(r: { danger: string; mortal?: boolean }): boolean {
     return r.danger === 'grave' || r.danger === 'deadly' || !!r.mortal;
   }
-  // Whether the page keeps from leading to it: beyond the company, or one that someone alone could fall in
-  // (DangerSense.shuns).
-  private static shuns(r: { danger: string; mortal?: boolean }, party: readonly { hp: number }[]): boolean {
-    return r.danger === 'grave' || r.danger === 'deadly' || (!!r.mortal && party.filter(m => m.hp > 0).length < 2);
+  // Whether the page keeps from leading to it: one a company would not likely win, or one that someone alone could
+  // fall in (DangerSense.shuns).
+  private static shuns(r: Pick<NonNullable<Act['reckoned']>, 'danger' | 'mortal' | 'odds'>, party: Screen['party']): boolean {
+    return party.filter(m => m.hp > 0).length < 2 ? this.asks(r)
+      : r.danger === 'grave' || r.danger === 'deadly' || (r.danger === 'hard' && (r.odds?.[0] ?? 1) < ReckonSample.likely);
   }
   // A way into a room whose dwellers, drawn out, it is kept from (by its acts: the draw-out's fight; shuns) is
   // never led, as a fight the page asks of is not (OR-412): gone round, or in by the company's own choice. A

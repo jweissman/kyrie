@@ -1335,7 +1335,7 @@ Feature: Rows, lenses and the frame
   Scenario: Gold leads somewhere, never in circles
     Wanted: Gold led the owner back to the shrine of Danu with nothing there, then elsewhere; and back and forth between the barrow and the standing stones three times (tazegoze, a warrior of origin map, day 2). Acceptance: a gold-follower on that life reaches what the gold promised, never the same two places three times; an aim whose gold has nowhere to lead says so | the owner, 13 December, night (asks/2026-12-13-way-back-gold-encyclopedia.md (archived: docs-decisions-2026-12-28))
     Spec: test/gold-rounds-c.test.ts
-    In: the gold on tazegoze, a warrior of the map
+    In: the gold on tazegoze, a cleric of the map
     Test: leads between no two places over and over, and says so where it has nowhere to lead
     When: M22-beta, Game
 

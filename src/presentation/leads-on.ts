@@ -8,6 +8,7 @@ import { SiteOutsides } from './site-outsides';
 import { Guarded } from './guarded';
 import { VisitedPlaces } from './visited-places';
 import { CompanySenses } from './company-senses';
+import { CompanyLight } from './company-light';
 import type { CompanyRecall } from './company-recall';
 import { Engaged } from './engaged';
 import type { Glance } from './glance-types';
@@ -52,7 +53,10 @@ export class LeadsOn {
     const rest = [...at.inward].filter(id => id.startsWith('~')).map(id => id.slice(1));
     // Nor on past a room on the way there whose dwellers it reckons beyond it (OR-8094: from the fallen stones down
     // past the gate-hall's eels a hurt mage had fled, and up again, round and round).
-    const held = (rest.length && !rest.includes(choice ?? '')) || on.some(p => Guarded.dreaded(campaign, p));
+    // Nor into the dark with nothing to see by (a lone warrior's candle had burned out in the ore pass: the gold led
+    // out to the adit's mouth, and there the page led on into the dark again, five times over: the led lives' reading).
+    const held = (rest.length && !rest.includes(choice ?? '')) || on.some(p => Guarded.dreaded(campaign, p))
+      || !!CompanyLight.of(campaign, screen).dark?.has(on[0]!);
     return choice && !held ? { on: new Map([[choice, said]]),
       legs: { [choice]: on.length - (walk ? on.indexOf(walk) : 0) } } : {};
   }

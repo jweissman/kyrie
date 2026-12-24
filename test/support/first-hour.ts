@@ -27,6 +27,8 @@ export interface Hour {
   // the way's words. Something come since moves the mark (the dead of the mound come up the passage: the way back
   // from them).
   places: string[]; round: string[];
+  // Where the walk ended: the place its last move brought the company to, whether or not anyone stood after it.
+  end: string;
   // Their power points of their most after every move (a mystic's: none for a calling without them).
   points: [number, number][];
 }
@@ -104,7 +106,7 @@ export class FirstHour {
     const callings = state.steps.find(x => x.id === 'calling')?.cards.map(x => x.id) ?? [];
     return { asked: state.steps.map(x => x.id), callings, life: state.life, stair: at,
       standing: c.running && (you?.hp ?? 0) > 0, offered, used, log: h.log, hp: [you?.hp ?? 0, you?.maxHp ?? 0],
-      running: c.running, places, round, points };
+      running: c.running, places, round, points, end: c.world.one('at', 'party') ?? '' };
   }
   // The spells among what was used.
   static spells(used: Map<string, number>): string[] {

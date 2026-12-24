@@ -239,9 +239,9 @@ it('marks Look by what it opens, not by the gold row the four already draw', asy
 
 // The compass says what it shows as it opens the places lens (impatient-presser-v3-3, P110-P111, OR-10307): pressed
 // twice at the ore bin, it had only changed which rows stood, and nothing said where to go. Its bearing is the way the
-// aim goes on by, where one of the ways from here is the aim's next step; else, with an aim followed, that none of them
-// is. Said by the engine's lens for every client: the glance's lens, and the first page of its question.
-it('says the way the aim goes on by, and says so when none of the ways from here is it', async () => {
+// aim goes on by, where one of the ways from here is the aim's next step; else nothing (DR-397). Said by the engine's
+// lens for every client: the glance's lens, and the first page of its question.
+it('says the way the aim goes on by, and nothing where none of the ways from here is it', async () => {
   const j = await ImpatientWalk.tam();
   for (const [step, roll] of [['Turn your back to the draught', 'pass'], ['Strike a match', 'pass'],
     ['Ask Wenna how to get out', 'pass'], ['Bank the fire'], ['Take Kell as he steps off the ladder', 'pass']] as const) {
@@ -257,5 +257,6 @@ it('says the way the aim goes on by, and says so when none of the ways from here
   j.put('party', 'region__s1_ud_haulage_chute_foot');
   frame = new EngineHost(() => undefined).adopt(j.session);
   const there = frame.leaf.glance?.lenses?.places?.said;
-  expect(there).toMatch(/^The compass (shows the ways from here|points your aim's way)/);
+  // Nothing where no way from here is it: "The compass shows the ways from here" told nobody anything (DR-397).
+  expect(there ?? "The compass points your aim's way").toMatch(/^The compass points your aim's way/);
 });
