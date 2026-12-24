@@ -60,10 +60,12 @@ describe('the spells shown at creation', () => {
       expect(t.spells!.filter(s => s.id === 'conjure_light').map(s => s.own)).toEqual([true]);
       expect(t.picks).not.toContain('conjure_light');
     }
-    // An evoker's first-level picks are three of its own school's, though Light is of it too.
+    // An evoker's first-level picks have one of its own school's among them besides the Light, which is of it too, and
+    // not three: a set for the first day, not three blows (DR-383, OR-10937).
     const evoker = catalog.callings.find(c => c.id === 'mage')!.specializations.find(t => t.id === 'evoker')!;
     const first = evoker.spells!.filter(s => s.level === 1 && !s.own);
-    expect([first.length, first.every(s => Canon.abilities[s.id]?.spell?.school === 'evocation')]).toEqual([3, true]);
+    const own = first.filter(s => Canon.abilities[s.id]?.spell?.school === 'evocation');
+    expect([first.length, own.length]).toEqual([3, 1]);
   });
   it('draws each school, god and way, and each thing a spell is for, with an emblem of its own', () => {
     const emblems = [...catalog.callings.flatMap(c => c.specializations.map(t => t.id)), ...SpellKinds.emblems];

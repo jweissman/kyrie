@@ -49,6 +49,9 @@ export class HeroPage {
     return <div className="hero-told">
       {hero.made.length > 0 && <p className="hero-made">{hero.made.map((p, i) => <Fragment key={p.id}>{i > 0 && ', '}
         <span data-fact={p.id} {...at(p.said)}>{Typography.curl(p.value)}</span></Fragment>)}</p>}
+      {hero.known && <p className="hero-made hero-known">{hero.known.head}: {hero.known.spells.map((p, i) => <Fragment key={p.id}>
+        {i > 0 && ', '}<span data-spell={p.id} {...at(p.said)}>{Typography.curl(p.value)}</span></Fragment>)}
+        {hero.known.more && ` and ${hero.known.more}`}</p>}
       {hero.told && <p className="hero-like">{Typography.curl(hero.told)}</p>}
       <ul className="hero-bars" aria-label="Attributes">{hero.bars.map(b => <HeroPage.Bar key={b.id} bar={b} at={at} />)}</ul>
       <p className="hero-said" aria-hidden="true">{Typography.curl(looked ?? hero.rests)}</p>

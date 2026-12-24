@@ -23,6 +23,10 @@ type Row = NonNullable<CreationEntry['groups']>[number]['rows'][number];
 // people's gifts by birth, a calling's first abilities), then what comes later. The fuller words are the
 // encyclopedia's. Each is written once: steps() is asked at every press, and a choice answers in milliseconds.
 export class CreationEntries {
+  // A way as the reference has it (the spells one who takes it sets out knowing listed under it: CreationSpells.shown).
+  static way(t: Catalog['callings'][number]['specializations'][number]): CreationEntry {
+    return { facts: t.entry?.facts ?? [], rules: t.rules?.length ? t.rules : t.entry?.rules ?? [] };
+  }
   // How many of a calling's levels its card says the later gifts of: the first five, as its page had set them out.
   static readonly soon = 5;
   // Kept for each installation (OR-8702, campaign isolation): an entry is made of the installation's own ancestry,

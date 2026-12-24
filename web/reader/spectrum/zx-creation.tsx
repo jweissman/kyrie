@@ -30,7 +30,7 @@ export class ZxCreation {
         : c.say ?? c.line ? { say: ZxPages.plain(c.say ?? c.line ?? '') } : {},
       ...c.shut ? { shut: c.shut } : {}, ...step.press && !c.face?.down ? { press: step.press } : {},
       ...c.figure && FigureMark.square(c.figure) ? { figure: c.figure } : {},
-      chosen: step.chosen === c.id || !!step.picked?.includes(c.id), go: () => ZxCreation.choose(app, step, c.id) }));
+      chosen: step.chosen === c.id, go: () => ZxCreation.choose(app, step, c.id) }));
     if (page?.more) { rows.push({ id: 'more', label: `${page.more.label} (${page.more.aside})`, go: () => app.opening.turn() }); }
     if (step.roll !== undefined) { rows.push({ id: 'roll', label: step.again ?? 'Other names…', go: () => app.opening.roll() }); }
     rows.push(...ZxCreation.edges(app, step.edges));
@@ -52,12 +52,11 @@ export class ZxCreation {
     return [...edges.filter(x => x.act === 'set-out'), ...edges.filter(x => x.act === 'back')]
       .map(e => ({ id: e.id, label: e.label, ...e.say ? { say: e.say } : {}, go: () => app.opening.edge(e.act) }));
   }
-  // A card taken: at a step of many, each one taken or let go and the last going on; a name drawn borne as drawn.
+  // A card taken; a name drawn borne as drawn.
   static choose(app: ReaderApp, step: CreationStep, id: string) {
     if (app.state.waiting) { return; }
     // A card of the draw face down is turned over at a press (CardDraw); turned, it is taken as the step says.
     if (step.cards.find(c => c.id === id)?.face?.down) { app.opening.face(id); return; }
-    if (step.many && id !== step.cards.at(-1)?.id) { app.opening.choose(step.id, id); return; }
     if (step.write !== undefined) { app.opening.drawn(id); } else { app.opening.choose(step.id, id); }
   }
   // A name of one's own, written in place: Enter goes on with it.
@@ -76,8 +75,9 @@ export class ZxCreation {
   // Setting out: the life in a few sentences, the row that sets out, and each step's choice a row back to it.
   static go(app: ReaderApp): ZxParts {
     const name = app.state.party[0]?.name ?? '', country = app.state.setting?.title ?? 'the country';
-    const review = app.state.creation?.review ?? [];
+    const review = app.state.creation?.review ?? [], learn = app.state.creation?.learn;
     const rows: ZxRow[] = [{ id: 'set-out', label: `Set out into ${ZxPages.plain(country)}`, go: app.opening.begin },
+      ...learn ? [{ id: 'learn', label: learn.label, go: () => app.opening.to('learn') }] : [],
       ...review.map(r => ({ id: `review-${r.step}`, label: `${r.head}: ${ZxPages.plain(r.name)}`,
         go: () => app.opening.to(r.step) })), ...ZxCreation.edges(app, app.state.creation?.edges)];
     return { kind: 'page', id: 'create:go', title: ZxPages.plain(name), rows, lit: 0, ...ZxCreation.face(app),

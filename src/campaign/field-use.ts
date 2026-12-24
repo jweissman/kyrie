@@ -15,6 +15,7 @@ import { Effects } from '../effects';
 import { Fighting } from '../rules/fighting';
 import { AbilityUse } from '../ability-use';
 import { Expressions } from '../rules/expressions';
+import { OutsideFight } from '../rules/outside-fight';
 import { RandomStreams } from '../rules/random-streams';
 import { QuietWatches } from './quiet-watches';
 import { Exposure } from './exposure';
@@ -246,33 +247,9 @@ export class FieldUse {
         : `${name} will be ready after the next rest: ${was} had been cast from that slot` }];
     } finally { lease.release(); }
   }
-  // A healing, a cleansing, a lasting ward; or a raising of the dead as themselves (Raise Dead, Resurrection: not one
-  // that raises them as something else, animate_dead's undead).
-  static safe(id: string): boolean {
-    let safe = this.safeOnes.get(Content.abilities);
-    if (!safe) {
-      const first = new Map<string, ArenaAbility>();
-      for (const a of Content.abilities) { if (!first.has(a.id)) { first.set(a.id, a); } }
-      safe = new Set([...first.values()].filter(a => this.safeAbility(a)).map(a => a.id));
-      this.safeOnes.set(Content.abilities, safe);
-    }
-    return safe.has(id);
-  }
-  // Those of the setting's abilities that are, found once (each had been looked for among them all, for each).
-  private static readonly safeOnes = new WeakMap<readonly ArenaAbility[], Set<string>>();
-  private static safeAbility(ability: ArenaAbility): boolean {
-    return ability.effects.every(e => ((['heal', 'remove'].includes(e.kind) && e.target === 'ally'
-      || (e.kind === 'remove' && e.dispel && e.target === 'creature')
-      || (e.kind === 'apply' && Effects.status(e.status).lifetime === 'persistent' && e.target === 'ally')) && !e.save
-      || (e.kind === 'revive' && e.target === 'dead ally' && !e.traits?.length)));
-  }
-  // A spell that takes those it is cast at out of what they were doing (asleep, held), and nothing else: castable at a
-  // band outside a fight (CF-03), where a blow-by-blow effect would end with the moment (see Items.use).
-  static hostile(id: string): boolean {
-    const ability = Content.abilities.find(a => a.id === id);
-    return !!ability?.spell && !!ability.effects.length && ability.effects.every(e => e.kind === 'apply'
-      && /enem/.test(e.target) && !!Content.statuses[e.status] && Effects.skips(e.status));
-  }
+  // What the field takes, by its effects (OutsideFight): a healing or a lasting ward, and a spell laid on a band.
+  static safe(id: string): boolean { return OutsideFight.safe(id); }
+  static hostile(id: string): boolean { return OutsideFight.hostile(id); }
   // A hostile spell cast at a band outside a fight (the casting-fiction invariant, CF-03): by a named caster who knows
   // it and can cast it now, for the slot it costs in a fight, each of the band saving as in a fight; what it lays on
   // them lasts as many watches of the world's clock as it would have lasted turns, and wears off as time passes, so a

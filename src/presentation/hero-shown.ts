@@ -4,6 +4,7 @@ import { CharacterSheets, type CharacterSheet, type QualityRow } from './charact
 import type { Face, Portrait } from '../ports/presentation-resources';
 import { Sentences } from './sentences';
 import { Words } from './words';
+import { Counted } from '../counted';
 
 // Someone of the company as their display page shows them (the owner, 28 December, DR-377: "a really stripped down
 // version of the character page … big left-3/4 portrait of the hero, then almost all details on the right, but again --
@@ -32,6 +33,8 @@ export interface HeroShown {
   // What they are like, in a sentence.
   told?: string;
   bars: HeroBar[]; figures: HeroFact[]; made: HeroPart[];
+  // The spells they know, under their word, so many of them, and how many more there are ("two more").
+  known?: { head: string; spells: HeroPart[]; more?: string };
   // What stands in the line under the histogram while nothing is looked at.
   rests: string;
 }
@@ -48,7 +51,8 @@ export class Heroes {
   static of(who: HeroWho, sheet: CharacterSheet): HeroShown {
     const likeness = this.likeness(who), told = sheet.persona && Sentences.split(sheet.persona)[0];
     return { name: who.name, line: `${Words.upper(who.line)}, level ${who.level}`, ...likeness ? { likeness } : {},
-      ...told ? { told } : {}, bars: sheet.qualities.map(q => this.bar(q)), figures: this.figures(who, sheet),
+      ...told ? { told } : {}, ...this.known(sheet),
+      bars: sheet.qualities.map(q => this.bar(q)), figures: this.figures(who, sheet),
       made: this.made(who, sheet), rests: this.rests(sheet.qualities) };
   }
   // A life with its name and its likeness and nothing more worked out yet: its bars and its figures in their places,
@@ -80,6 +84,15 @@ export class Heroes {
     const least = rows.reduce((a, b) => b.score < a.score ? b : a);
     if (best.score === least.score) { return 'Even in everything.'; }
     return `Best in ${best.name.toLowerCase()} (${best.word}), least in ${least.name.toLowerCase()} (${least.word}).`;
+  }
+  // A line of the page's, the greatest first: of a first-level mage, the three chosen and the Light every mage has.
+  static readonly spells = 4;
+  private static known({ known: all = [], specialty }: CharacterSheet): Pick<HeroShown, 'known'> {
+    const spells = all.slice(0, this.spells).map(s => ({ id: s.id, value: s.name,
+      said: `${s.name}. ${Words.upper(s.does)}.` }));
+    const more = all.length - spells.length;
+    return spells.length ? { known: { head: specialty?.prayers ? 'Prayers' : 'Spells', spells,
+      ...more ? { more: `${Counted.words[more] ?? more} more` } : {} } } : {};
   }
   private static readonly labels = { hits: 'Hit points', armour: 'Armour class', hand: 'In hand' };
   private static figures(who: HeroWho, sheet: CharacterSheet): HeroFact[] {

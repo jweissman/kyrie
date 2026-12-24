@@ -32,6 +32,13 @@ export class SpellLines {
     scalded: 'scalds {o}', blinded: 'blinds {o}', drenched: 'drenches {o}', paralyzed: 'paralyses {o}',
     fear: 'frightens {o}', weakened: 'weakens {o}', sunmarked: 'brands {o}', fleeing: 'puts {o} to flight',
     despair: 'fills {o} with despair', entangled: 'entangles {o}', calm: 'calms {o}', mocked: 'mocks {o}',
+    // Those a first-level caster lays, which the character's page says (OR-10937).
+    second_sight: 'lets {o} see the unseen', lettered: 'lets {o} read any writing', shield_of_faith: 'shields {o}',
+    resistant: 'steadies {o} against harm', heartened: 'heartens {o}', entropic_ward: 'turns shots aside from {o}',
+    warded_from_evil: 'wards {o} against evil', warded_from_chaos: 'wards {o} against chaos',
+    warded_from_law: 'wards {o} against law', warded_from_good: 'wards {o} against good', dazzled: 'dazzles {o}',
+    dazed: 'dazes {o}', srd_shaken: 'shakes {o}', enfeebled: 'saps {o}', baned: 'unnerves {o}',
+    true_strike_focus: 'guides {p} next blow',
     prone: 'fells {o}', poison: 'poisons {o}', disease: 'sickens {o}',
   };
   // What a condition is called when it is ended.

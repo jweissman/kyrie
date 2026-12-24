@@ -46,7 +46,7 @@ export class CreationPortrait {
       phase.steps.push({ id: s.id, label: CreationReview.heads[s.id] });
     }
     return Stages.phased([...phases, { id: 'go', label: 'Set out', steps: [{ id: 'go', label: 'Set out' }] }],
-      flow.current(), CreationPortrait.reached);
+      flow.spells()[0]?.from ?? flow.current(), CreationPortrait.reached);
   }
   // The making's phases (the owner, 29 November: "let's make sure we do work out phases so we can show steps of
   // creation"), each the steps it gathers in the order they are asked: who one is (how one presents, the people, the
@@ -56,7 +56,7 @@ export class CreationPortrait {
   static readonly phases: { id: string; label: string; steps: CreationStepId[] }[] = [
     { id: 'who', label: 'Who', steps: ['presenting', 'you', 'sign'] },
     { id: 'standing', label: 'Standing', steps: ['standing'] },
-    { id: 'calling', label: 'Calling', steps: ['calling', 'specialty', 'learn'] },
+    { id: 'calling', label: 'Calling', steps: ['calling', 'specialty'] },
     { id: 'before', label: 'Before', steps: ['before', 'trade'] },
     { id: 'name', label: 'Name', steps: ['name'] }, { id: 'perk', label: 'Perk', steps: ['perk'] }];
   private static named(id: string): string {

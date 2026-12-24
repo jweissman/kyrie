@@ -29,8 +29,9 @@ class Conform {
     const input = { close: () => undefined, ask: async () => {
       const at = said.findLastIndex(l => l.startsWith('\n')), ask = said[at]!;
       if (/^\nChoose your name/.test(ask)) { return wanted.name!; }
-      const step = (await host.handle({ kind: 'creation' }) as CreationState).steps.find(s => ask.includes(s.ask))!;
-      const name = step.cards.find(c => c.id === wanted[step.id])?.name;
+      const step = (await host.handle({ kind: 'creation' }) as CreationState).steps.find(s => ask.includes(s.ask));
+      // Setting out, asked of a caster as no step of the making: Enter sets out with the spells given (DR-383).
+      const name = step?.cards.find(c => c.id === wanted[step.id])?.name;
       if (!name) { return ''; }
       const line = said.slice(at).findLast(l => new RegExp(`^ {2}\\d+\\. (\\S+ )?${name} `).test(`${l} `));
       if (line) { return /^ {2}(\d+)\./.exec(line)![1]!; }

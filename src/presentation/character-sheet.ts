@@ -27,7 +27,7 @@ import { PersonaStory } from './persona-story';
 import { CampaignReading } from './campaign-reading';
 import { CompanySenses } from './company-senses';
 import { BattleLines, type BattleLine } from './battle-line';
-import { DoesRows, type DoesRow, type SpellSlots } from './does-rows';
+import { DoesRows, type DoesRow, type KnownSpell, type SpellSlots } from './does-rows';
 import { WornSlots, type WornSlot, type Load } from './worn-slots';
 import { WeaponMeasure } from './weapon-measure';
 
@@ -66,6 +66,8 @@ export interface CharacterSheet {
   // What they do (section B): every act they can choose, each by its kind and its dice (DoesRows); and a caster's
   // slots by level with the difficulty their spells are resisted at.
   does: DoesRow[]; spellcasting?: SpellSlots;
+  // Every spell they know and can cast, in a fight or outside one, for the page that shows them (HeroShown.known).
+  known?: KnownSpell[];
   // What they carry (section C): the body plan, every slot in the body's order with what is worn in it (WornSlots),
   // and how much they carry against what they can.
   worn: WornSlot[]; burden: Load;

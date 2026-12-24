@@ -10,7 +10,7 @@ import { type FirstStep, type Where } from '../creation/first-choice';
 import { OpeningPages, type EnginePage, type PageRow } from '../creation/opening-pages';
 
 // A step as it is asked: creation's (CreationFlow), or how the game begins (FirstChoice).
-type Asked = Pick<CreationStep, 'ask' | 'cards' | 'chosen' | 'drawn' | 'all' | 'many' | 'picked' | 'place'>;
+type Asked = Pick<CreationStep, 'ask' | 'cards' | 'chosen' | 'drawn' | 'all' | 'place'>;
 
 // Who comes into the world, chosen in the terminal as the page chooses: by asking the engine where the making of a
 // life stands and sending it each choice, through the same requests the page's worker answers (world, creation,
@@ -56,12 +56,21 @@ export class TerminalCreation {
     let state = await host.handle({ kind: 'creation' }) as CreationState;
     // The step asked is the engine's (CreationState.at), read again after each choice: a card chosen goes on, and a
     // name written is gone on from.
-    for (let step = TerminalCreation.asked(state); step; step = TerminalCreation.asked(state)) {
+    for (let step = TerminalCreation.asked(state); step || await this.others(state);
+      step = TerminalCreation.asked(state)) {
+      if (!step) { state = await host.handle({ kind: 'creation', step: 'to', value: 'learn' }) as CreationState; continue; }
       const value = step.id === 'name' ? await this.name(step) : (await this.card(step)).id;
       state = await host.handle({ kind: 'creation', step: step.id, value }) as CreationState;
       if (step.id === 'name') { state = await host.handle({ kind: 'creation', step: 'onward' }) as CreationState; }
     }
     return { state, setting };
+  }
+  // Setting out, for a caster: whether to choose other first spells than those given (CreationState.learn), asked with
+  // the life as it stands, its spells named.
+  private async others(state: CreationState): Promise<boolean> {
+    if (!state.learn) { return false; }
+    return (await this.card({ ask: state.life.join(' '), all: true,
+      cards: [{ id: 'go', name: 'Set out' }, { id: 'learn', name: state.learn.label }] })).id === 'learn';
   }
   // A step's cards by number, under their groups; a card that cannot be taken says why, and is not taken.
   private async card(step: Asked): Promise<CreationCard> {
@@ -75,13 +84,12 @@ export class TerminalCreation {
       if (c.group && c.group !== group) { group = c.group; this.say(`  ${Typography.plain(group)}`); }
       const sign = c.emblem && Signs.emblem(c.emblem);
       this.say(`  ${i + 1}. ${sign ? `${sign} ` : ''}${Typography.plain(c.name)}${c.line ? ` — ${Typography.plain(c.line)}` : ''}`
-        + `${c.shut ? ` (${c.shut})` : ''}${c.id === step.chosen || step.picked?.includes(c.id) ? ' *' : ''}`);
+        + `${c.shut ? ` (${c.shut})` : ''}${c.id === step.chosen ? ' *' : ''}`);
     });
     if (shown.length < step.cards.length) { this.say(`  (${step.cards.length - shown.length} more: more)`); }
-    // Enter takes the card chosen already, or the first; at a step of many its last, which goes on.
-    const last = step.many ? step.cards.at(-1) : undefined;
+    // Enter takes the card chosen already, or the first.
     const taken = step.chosen ?? step.drawn;
-    const fallback = last ?? step.cards.find(c => c.id === taken && !c.shut) ?? step.cards.find(c => !c.shut)!;
+    const fallback = step.cards.find(c => c.id === taken && !c.shut) ?? step.cards.find(c => !c.shut)!;
     for (;;) {
       const answer = (await this.input.ask('> '))?.trim() ?? '';
       if (answer === 'more' && shown.length < step.cards.length) {
@@ -106,14 +114,12 @@ export class TerminalCreation {
   static menu(step: Asked): Menu {
     const rows: Row[] = step.cards.map(c => {
       const sign = c.emblem && Signs.emblem(c.emblem);
-      const taken = step.picked?.includes(c.id) ? ' *' : '';
-      return { id: c.id, label: `${Typography.plain(c.name)}${taken}`, ...sign ? { icon: sign } : {},
+      return { id: c.id, label: Typography.plain(c.name), ...sign ? { icon: sign } : {},
         ...c.line ? { note: Typography.plain(c.line) } : {}, ...c.group ? { group: Typography.plain(c.group) } : {},
         ...c.shut ? { shut: `${c.shut}.` } : {}, about: c.text ? [Typography.plain(c.text)] : [] };
     });
-    // At a step of many the focus is on going on, once it can be gone on (CreationStep.many).
-    const last = step.many ? step.cards.at(-1) : undefined, at = step.all ? rows.length : 4;
-    const chosen = (last && !last.shut ? last.id : undefined) ?? step.chosen ?? step.drawn
+    const at = step.all ? rows.length : 4;
+    const chosen = step.chosen ?? step.drawn
       ?? step.cards.find(c => !c.shut)?.id;
     return { title: Typography.plain(step.ask), rows: rows.slice(0, at), rest: rows.slice(at),
       ...chosen ? { focus: chosen } : {} };

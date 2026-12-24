@@ -1,80 +1,107 @@
 import type { Catalog, FirstSpell, Member } from './protocol';
+import type { PageHints } from './opening-pages';
+import { FirstHand } from './first-hand';
+import { CreationReview } from './creation-review';
 import type { CreationCard, CreationStep } from './creation-flow';
 import { SpellSchools } from '../presentation/spell-schools';
 import { Words } from '../presentation/words';
 
-type Way = Catalog['callings'][number]['specializations'][number];
-export type SpellStepId = 'learn';
+type Calling = Catalog['callings'][number];
+type Way = Calling['specializations'][number];
+export type SpellStepId = 'learn' | 'instead';
 
-// A caster's first spells, chosen all at once (the owner, 18 November: "a multiselect is really the only path forward …
-// you shouldn't have to page through all the spells three at a time"; OR-93 had asked them in turn, a step each): after
-// the art or the god's keeping, one step that asks for as many first-level spells as the rules give a first-level
-// specialist (SpellSelection: three for a mage or a cleric). Each spell open to the way is a row, its own art's first,
-// every one in view; a press takes it or lets it go, and a full hand shuts the rest until one is let go. The spells set
-// out with until then are the way's own picks (FirstSpells.picks), so a life set out at once has what it always had.
-// The last row learns them (a hold, as every choice of creation), shut until the hand is full and has one of the way's
-// own (SpellSelection.validate), drawn as a list (seventeen to twenty rows, two to a line, all in view on a laptop's
-// screen, as one had not been in a column: OR-98's browser check); its entry is the instrument of what the way sets out
-// knowing, the spells chosen among them (CreationSpells.shown). What is chosen is the protagonist's alone
-// (member.spells); those drawn are unchanged. The spells known from the start of the second and third level are the
-// way's own picks, as before.
+// A caster's first spells, given (FirstHand: one to attack with, one to defend with, one for outside a fight, the
+// life's own art among them) and changed only by whoever asks to (the owner, 28 December: the page of spells "is
+// largely miserable; I think it should be only an option if you want to customize"; DR-383, OR-10937). Creation goes by
+// no page of them: the life made shows them (HeroShown.spells), and a row there (CreationState.learn) opens the choice,
+// two pages in the frame's own rows. The first is the spells set out with, a row each, and Keep these; a press on one
+// asks for another in its place, three rows and More… to a page: those that serve the same first, the life's own art
+// before the rest. One taken comes back to the first page, and from there to the life made, so the set is whole at
+// every step. Between 18 November (OR-93, OR-98) and then it had been one page of twenty-two rows and more, which every
+// mage and cleric had to pass.
+// One of the first spells is always of the way's own school or god (SpellSelection.validate): one whose taking would
+// leave none is shut, and says so. What is chosen is the protagonist's alone (member.spells); those drawn are
+// unchanged. The spells known from the start of the second and third level are the way's own picks, as before.
 export class CreationSpells {
-  static readonly done = 'learned';
-  static is(step: string): step is SpellStepId { return step === 'learn'; }
-  // The step, for a first-level caster whose way has first-level spells to choose among; none for anyone else.
-  static steps(m: Member, calling?: Catalog['callings'][number]): CreationStep[] {
+  static readonly kept = 'kept';
+  static is(step: string | undefined): step is SpellStepId { return step === 'learn' || step === 'instead'; }
+  // The row on the life made that opens the choice, for a first-level caster whose way has first-level spells to choose
+  // among; none for anyone else.
+  static row(m: Member, calling?: Calling): { label: string } | undefined {
+    return CreationSpells.way(m, calling) && { label: `Choose other ${CreationSpells.noun(calling)}s` };
+  }
+  // The pages open where the making stands at one: the first, and beside it the second while a spell is being changed
+  // (so that Back shows the first at once). The second is taken by a hold, being read where it is chosen; each waits
+  // for the engine, as what comes next hangs on it.
+  static asked(on: { at?: string; instead?: string }, m: Member, calling: Calling | undefined, hints: PageHints):
+    CreationStep[] {
+    if (!CreationSpells.is(on.at)) { return []; }
+    return [undefined, ...on.instead ? [on.instead] : []].flatMap(out => CreationSpells.step(m, calling, out) ?? [])
+      .map(step => {
+        const press = CreationReview.press(step.id);
+        return { ...step, leads: true, hints, ...press ? { press } : {} };
+      });
+  }
+  // The page asked: the spells set out with, or what might be known in place of one of them.
+  private static step(m: Member, calling: Calling | undefined, instead?: string): CreationStep | undefined {
+    const way = CreationSpells.way(m, calling);
+    if (!way) { return undefined; }
+    const open = way.first.open, mine = CreationSpells.mine(m, way), noun = CreationSpells.noun(calling);
+    const known = mine.flatMap(id => open.find(s => s.id === id) ?? []), out = known.find(s => s.id === instead);
+    if (!out) {
+      return { id: 'learn', present: 'rows', emblems: true, from: 'go', ask: `Which ${noun} would you change?`,
+        cards: [...known.map(s => CreationSpells.card(s, way)), { id: CreationSpells.kept, name: 'Keep these',
+          say: `You set out knowing ${Words.listed(known.map(s => s.name))}.` }] };
+    }
+    const others = mine.some(id => id !== out.id && way.first.school.includes(id));
+    return { id: 'instead', present: 'rows', emblems: true, from: 'go', ask: `Which ${noun} in place of ${out.name}?`,
+      cards: CreationSpells.nearest(open.filter(s => !mine.includes(s.id)), out, way).map(s => ({
+        ...CreationSpells.card(s, way),
+        ...others || way.first.school.includes(s.id) ? {} : { shut: `One must be of ${way.of ?? 'your way'}` } })) };
+  }
+  // Those that might stand in for one given up: what serves the same first, and the life's own art before the rest.
+  private static nearest(open: readonly FirstSpell[], out: FirstSpell, way: Way): FirstSpell[] {
+    return [...open].sort((a, b) => CreationSpells.near(a, out, way) - CreationSpells.near(b, out, way));
+  }
+  private static near(s: FirstSpell, out: FirstSpell, way: Way): number {
+    const alike = s.serves.some(x => out.serves.includes(x)) || !s.serves.length && !out.serves.length;
+    return (alike ? 0 : 2) + (way.first!.school.includes(s.id) ? 0 : 1);
+  }
+  // The first-level spells the life sets out with, by name.
+  static known(m: Member, calling?: Calling): string[] {
+    const way = CreationSpells.way(m, calling);
+    return way ? CreationSpells.mine(m, way).flatMap(id => way.first.open.find(s => s.id === id)?.name ?? []) : [];
+  }
+  // One spell taken in place of another.
+  static settle(m: Member, calling: Calling | undefined, instead: string, value: string) {
+    const way = CreationSpells.way(m, calling);
+    if (!way?.first.open.some(s => s.id === value)) { return; }
+    m.spells = (m.spells ?? way.picks ?? []).map(id => id === instead ? value : id);
+  }
+  private static noun(calling?: Calling): string { return calling?.id === 'cleric' ? 'prayer' : 'spell'; }
+  private static way(m: Member, calling?: Calling): Way & { first: NonNullable<Way['first']> } | undefined {
     const way = calling?.specializations.find(t => t.id === m.traits?.[0]), first = way?.first;
-    if (!way || !first?.count || (m.level ?? 1) !== 1) { return []; }
-    const mine = CreationSpells.mine(m, way), cleric = calling!.id === 'cleric', noun = cleric ? 'prayer' : 'spell';
-    const art = first.open.filter(s => first.school.includes(s.id));
-    const open = [...art, ...first.open.filter(s => !art.includes(s))], n = Words.many(first.count, noun);
-    return [{ id: 'learn', present: 'list', emblems: true, all: true, many: first.count, picked: mine,
-      ask: `Which ${n} ${cleric ? 'were you taught' : 'did you learn'} first?`,
-      cards: [...open.map(s => CreationSpells.card(s, mine, way)), CreationSpells.learned(mine, way, calling!, m)] }];
+    return way && first?.count && (m.level ?? 1) === 1 ? { ...way, first } : undefined;
   }
-  // A spell taken, or let go; or the hand learned (the flow goes on: see CreationFlow.choose).
-  static settle(m: Member, catalog: Catalog, value: string) {
-    const calling = catalog.callings.find(c => c.id === m.classId);
-    const way = calling?.specializations.find(t => t.id === m.traits?.[0]);
-    if (!way?.first?.open.some(s => s.id === value)) { return; }
-    const mine = CreationSpells.mine(m, way), ids = new Set(way.first.open.map(s => s.id));
-    const now = mine.includes(value) ? mine.filter(id => id !== value)
-      : mine.length < way.first.count ? [...mine, value] : mine;
-    m.spells = [...now, ...(m.spells ?? way.picks ?? []).filter(id => !ids.has(id))];
-  }
-  // Whether the hand may be learned: full, and one of the way's own among it.
-  static ready(m: Member, way: Way): boolean {
-    const mine = CreationSpells.mine(m, way);
-    return mine.length === way.first!.count && mine.some(id => way.first!.school.includes(id));
-  }
-  // The first-level spells chosen so far.
+  // The first-level spells the life sets out with, as it stands.
   private static mine(m: Member, way: Way): string[] {
     const ids = new Set(way.first!.open.map(s => s.id));
     return (m.spells ?? way.picks ?? []).filter(id => ids.has(id));
   }
-  private static card(s: FirstSpell, mine: string[], way: Way): CreationCard {
-    const taken = mine.includes(s.id), full = mine.length >= way.first!.count, school = way.first!.school;
-    const emblem = SpellSchools.emblem(s.id);
-    return { id: s.id, name: s.name, say: `${Words.upper(s.line)}.`, ...emblem ? { emblem } : {},
-      ...taken ? { aside: 'learned' } : full ? { shut: 'Hand full' } : {},
-      entry: { facts: [['Level', 'First'], ...way.of && school.includes(s.id) ? [['Of', Words.upper(way.of)] as [string, string]]
-        : []], rules: [`${Words.upper(s.does)}.`, ...s.rules] } };
-  }
-  // The row that learns the hand: its entry the way's instrument with the spells chosen.
-  private static learned(mine: string[], way: Way, calling: Catalog['callings'][number], m: Member): CreationCard {
-    const count = way.first!.count, short = count - mine.length, noun = calling.id === 'cleric' ? 'prayer' : 'spell';
-    const shut = short > 0 ? `${Words.upper(Words.many(short, noun))} more to choose`
-      : !mine.some(id => way.first!.school.includes(id)) ? `One must be of ${way.of || 'your way'}` : undefined;
-    return { id: CreationSpells.done, name: `Learn ${count === 3 ? 'these three' : `these ${count}`}`,
-      say: 'What you set out knowing.', ...shut ? { shut } : {},
-      entry: { facts: [], rules: [], ...CreationSpells.shown(way, calling.name.toLowerCase(), m) } };
+  // A spell by its emblem and what it serves, its line said as it is considered, and the reference beside it.
+  private static card(s: FirstSpell, way: Way): CreationCard {
+    const emblem = SpellSchools.emblem(s.id), of = way.of && way.first!.school.includes(s.id) ? Words.upper(way.of) : '';
+    const aside = [s.serves[0] ? FirstHand.said[s.serves[0]] : '', of ? `of ${way.of}` : ''].filter(Boolean).join(', ');
+    return { id: s.id, name: s.name, say: `${Words.upper(s.line)}.`, ...emblem ? { emblem } : {}, ...aside ? { aside } : {},
+      entry: { facts: [['Level', 'First'], ...of ? [['Of', of] as [string, string]] : []],
+        rules: [`${Words.upper(s.does)}.`, ...s.rules] } };
   }
   // The spells a way sets out knowing, as the reference beside its card shows them (OWN-15's strip, restored: OR-92):
   // those cast from the first, under when (at will; first level), each with the emblem of what it is for and what it
   // does in a line; then the calling's own and those known now and cast later, by name. The first-level spells are the
   // ones chosen, where they are this way's.
   static shown(way: Way, calling: string, m?: Member): Pick<NonNullable<CreationCard['entry']>, 'groups' | 'after'> {
-    const spells = CreationSpells.known(way, m), now = spells.filter(s => s.level <= 1 && !s.own);
+    const spells = CreationSpells.knows(way, m), now = spells.filter(s => s.level <= 1 && !s.own);
     const groups = ([[0, 'At will'], [1, 'First level']] as const).map(([level, heading]) => ({ heading,
       rows: now.filter(s => s.level === level).map(s => ({ id: s.id, name: s.name, line: s.line, emblem: s.kind })) }))
       .filter(g => g.rows.length);
@@ -83,7 +110,7 @@ export class CreationSpells {
       later.length ? `Later: ${Words.listed(later)}.` : ''].filter(Boolean).join(' ');
     return { ...groups.length ? { groups } : {}, ...after ? { after } : {} };
   }
-  private static known(way: Way, m?: Member): FirstSpell[] {
+  private static knows(way: Way, m?: Member): FirstSpell[] {
     const shown = way.spells ?? [], first = new Map((way.first?.open ?? []).map(s => [s.id, s]));
     if (!m?.spells || m.traits?.[0] !== way.id || !way.first) { return shown; }
     return [...shown.filter(s => !first.has(s.id) || s.own), ...m.spells.flatMap(id => first.get(id) ?? [])]

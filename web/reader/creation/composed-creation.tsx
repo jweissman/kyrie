@@ -106,8 +106,6 @@ export class ComposedCreation {
     useEffect(() => { ComposedCreation.focus(); }, [step?.id]);
     const choose = (id: string) => {
       if (!step) { return; }
-      // At a step of many a press takes a card or lets it go, and the page stays (see CreationSpells).
-      if (step.many && id !== step.cards.at(-1)?.id) { app.opening.choose(step.id, id); return; }
       if (leaving.current) { return; }
       leaving.current = true;
       send({ kind: 'commit', id });
@@ -168,7 +166,7 @@ export class ComposedCreation {
       background={sky && !narrow && <>{sky && instrument(false)}
         {/* Back out to the twelve: the sky's own quiet word, never a row of the four (OR-8367). */}
         {zoom && <ComposedCreation.Mark id="back" action="whole-sky" label="All twelve" words go={out} />}</>}
-      header={<>{app.state.creation && <StagesRail.View stages={app.state.creation.stages} at={step.id} label="The making's stages"
+      header={<>{app.state.creation && <StagesRail.View stages={app.state.creation.stages} at={step.from ?? step.id} label="The making's stages"
         go={id => app.opening.to(id as never)} />}
         <h1 className="ask">{Typography.curl(step.ask)}</h1>
         {sky && narrow && <div className="sky-window" data-region="sky">{instrument(true)}</div>}{step.present === 'draw'
@@ -181,7 +179,6 @@ export class ComposedCreation {
       narrative={step.present === 'draw' ? undefined
         : <p className="consider" aria-live="polite">{Typography.curl(offer.say(lit))}</p>}
       menu={<ComposedCreation.Options committed={app.state.waiting} offer={offer} page={step.page} turn={app.opening.turn.bind(app.opening)} chosen={step.chosen} lit={lit}
-        {...step.many ? { picked: step.picked ?? [], learn: step.cards.at(-1)?.id } : {}}
         consider={row} choose={choose} read={reads} press={step.press} list={step.present === 'list' || (sky && !!step.all)}
         after={<><ComposedCreation.Own app={app} step={step} onward={onward} />{under && entry}
           {step.how && <p className="composed-how" role="note">{Typography.curl(step.how)}</p>}</>} />} />;
@@ -259,12 +256,10 @@ export class ComposedCreation {
     const row = document.querySelector(`.composed-rows [data-option="${CSS.escape(id)}"]`);
     return !!row && (keys ? row === document.activeElement : row.matches(':hover'));
   }
-  // picked: at a step of many, those taken: each a press that takes or lets go, its last card (learn) going on.
   // press: how the step's rows are taken (CreationStep.press), read: what a press does where a hold takes them.
-  static Options({ offer, page, turn, chosen, lit, consider, choose, read, press, after, list, committed, picked,
-    learn }: { committed?: string; offer: Offer; page?: StepPage; turn: () => void; chosen?: string; lit: string;
+  static Options({ offer, page, turn, chosen, lit, consider, choose, read, press, after, list, committed }: { committed?: string; offer: Offer; page?: StepPage; turn: () => void; chosen?: string; lit: string;
     consider: (id: string) => void; choose: (id: string) => void; read?: (id: string) => void; press?: Press;
-    after?: ReactNode; list?: boolean; picked?: string[]; learn?: string }) {
+    after?: ReactNode; list?: boolean }) {
     // Never more than four at once, cards or rows (the owner, 15 and 16 November): the engine's page of them
     // (CreationPages, OR-2411: three and More… where there are more, the page that holds the choice first, More… the
     // engine's turn), unless the step's instrument shows them all at once (the sky's twelve).
@@ -273,18 +268,14 @@ export class ComposedCreation {
     const rest = !more ? [] : [<ComposedRow.View key="more" option={{ id: 'more', name: more.label,
       aside: more.aside }} onConsider={() => undefined} onChoose={turn} />];
     const rows = shown.map((o, k) => <ComposedRow.View key={o.id} option={o} n={k < 9 ? k + 1 : undefined}
-      chosen={chosen === o.id || !!picked?.includes(o.id)} lit={lit === o.id} taken={committed === o.id}
-      onConsider={consider} {...read ? { onRead: read } : {}} {...press && (!learn || o.id === learn) ? { press } : {}}
+      chosen={chosen === o.id} lit={lit === o.id} taken={committed === o.id}
+      onConsider={consider} {...read ? { onRead: read } : {}} {...press ? { press } : {}}
       onChoose={id => choose(id)} />);
-    // A list is one of the four, its options set close together in it (creation's one dense menu: a people's names);
-    // the row that learns a hand stands over it, the step's one way on, in view however long the list (the owner's
-    // play, 15 December, OR-8660: under a cleric's twenty prayers at 1366 by 650 it stood below the fold, and the only
-    // rows in view were the spells and Set out now, which skips the rest of the making).
+    // A list is one of the four, its options set close together in it (creation's one dense menu: a people's names).
     return (
       <div className={`composed-rows${shown.length > 7 && !list ? ' many' : ''}`} role="menu"
-        {...committed ? { 'aria-busy': true, 'data-committed': committed } : {}} {...picked ? { 'data-many': true } : {}}>
-        {list && learn && rows.at(-1)}
-        {list ? <div className="composed-list" data-list>{learn ? rows.slice(0, -1) : rows}</div>
+        {...committed ? { 'aria-busy': true, 'data-committed': committed } : {}}>
+        {list ? <div className="composed-list" data-list>{rows}</div>
           : rows}
         {rest}
         {after}

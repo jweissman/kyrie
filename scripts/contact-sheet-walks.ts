@@ -144,7 +144,6 @@ export class SheetWalks {
   }
   private static async choose(page: Page, where: string): Promise<void> {
     let pick = '[data-option]:not([data-option="more"]):not(:disabled) >> nth=0';
-    if (await page.locator('[data-option="learned"]').count()) { pick = '[data-option="learned"]'; }
     // The hero's standing, today's start, so the first place pictured is the one every sheet has shown (the four
     // standings have their own walk: SheetStandings).
     if (where === 'standing') { pick = '[data-option="hero"]'; }

@@ -4,6 +4,7 @@ import type { Creature } from '../creature';
 import type { Fighter } from '../model';
 import { CombatProjection } from '../combat-projection';
 import { Effects } from '../effects';
+import { Callings } from '../ports/callings';
 import { Fighting } from '../rules/fighting';
 import { Amounts } from '../rules/amounts';
 import { DailyUses } from '../rules/daily-uses';
@@ -48,21 +49,33 @@ export interface SpellSlots {
   levels: { level: number; ready: number; spent: number; slots: { id: string; name: string; ready: boolean }[] }[];
 }
 
+// A spell known and within their power, in a fight or outside one, by its name and what it does in a line.
+export interface KnownSpell { id: string; name: string; does: string }
+
 export class DoesRows {
-  static of(catalog: ItemCatalog, c: Creature): { does: DoesRow[]; spellcasting?: SpellSlots } {
+  static of(catalog: ItemCatalog, c: Creature): { does: DoesRow[]; known: KnownSpell[]; spellcasting?: SpellSlots } {
     const f = CombatProjection.fighter(catalog, c, 'fighters'), values = Effects.context(f);
     const b = BattleLines.of(catalog, c), weapon = Effects.combatant(f).weapon;
     const blow: DoesRow = { id: weapon.missile ? 'ranged' : 'melee', name: weapon.name, kind: 'blow', dice: b.blow,
       average: b.average, hits: b.hits, first: b.first, from: 'weapon',
       text: `Hits on ${b.hits} or more against one unarmoured; ${b.first >= 0 ? `+${b.first}` : `−${-b.first}`} to act first.` };
     const most = Fighting.maxSpellLevel(f.level);
-    const acts = f.abilities.map(id => Repertoire.given.abilities().find(a => a.id === id))
-      .filter((a): a is ArenaAbility => !!a && !a.world && !f.stock?.[a.id])
-      .map(a => this.row(a, f, values, most));
+    const held = f.abilities.map(id => Repertoire.given.abilities().find(a => a.id === id))
+      .filter((a): a is ArenaAbility => !!a && !f.stock?.[a.id]);
+    const acts = held.filter(a => !a.world).map(a => this.row(a, f, values, most));
     const order = { blow: 0, ability: 1, cantrip: 2, spell: 3 } as const;
     const does = [blow, ...acts.sort((x, y) => order[x.kind] - order[y.kind] || (x.level ?? 0) - (y.level ?? 0))];
     const slots = this.slots(f, does);
-    return { does, ...slots ? { spellcasting: slots } : {} };
+    const known = this.known(c, held.filter(a => !f.abilitySources?.[a.id] && (a.spell?.level ?? 0) <= most));
+    return { does, known, ...slots ? { spellcasting: slots } : {} };
+  }
+  // The spells known, the greatest first and those cast at will last; of a level, those chosen before the one every
+  // life of the calling has (a mage's Light).
+  private static known(c: Creature, held: ArenaAbility[]): KnownSpell[] {
+    const taught = Callings.table()[c.classId ?? '']?.abilities ?? [];
+    return held.filter(a => a.spell).sort((x, y) => y.spell!.level - x.spell!.level
+      || Number(taught.includes(x.id)) - Number(taught.includes(y.id)))
+      .map(a => ({ id: a.id, name: a.name, does: SpellLines.of(a) }));
   }
   private static row(a: ArenaAbility, f: Fighter, values: Record<string, number>, most: number): DoesRow {
     const level = a.spell?.level ?? 0, kind = a.spell ? level ? 'spell' : 'cantrip' : 'ability';

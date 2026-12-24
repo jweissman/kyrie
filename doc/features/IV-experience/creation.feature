@@ -823,5 +823,16 @@ Feature: Character creation
     Wanted: Creation stops at no page of spells: a set that serves the first day is given and seen on the character's page,
       and a row there opens the choice in the frame's own rows, never a modal nor a page all must pass | the owner's play,
       28 December ("largely miserable … only an option if you want to customize"; asks/2026-12-28-playtest-you-and-aside.md, DR-383)
-    Status: open (28 Dec)
+    Status: met (28 Dec, you-1228): creation asks no step of them; each of the eight schools and the twelve gods sets out
+      with a blow to strike, a guard and a spell of use outside a fight, one at least of its own art (FirstHand; an
+      abjurer had had three wards and no attack, an evoker three attacks); the character's page names them and says what
+      each does, and Choose other spells there asks which to change and what in its place, four rows to a page
     When: M22-beta, Game
+    Spec: test/small/first-spells-chosen.test.ts
+    In: a caster's first spells
+    Test: are changed one for another, the hand whole at every step, and known by the life set out with
+
+  Scenario: Every school and every god sets out able to attack, to defend and to do something outside a fight
+    Spec: test/small/first-spells-chosen.test.ts
+    In: a caster's first spells
+    Test: let every school and every god attack, defend and do something outside a fight, by its own art too

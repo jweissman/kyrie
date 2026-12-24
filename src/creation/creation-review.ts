@@ -8,11 +8,10 @@ import { FigureMark } from '../presentation/figure-mark';
 // November: "these are consequential decisions; you should commit to them, and again at least be able to read about
 // them").
 // - The press: each step that settles who the life is (its people, its stars, its calling and art, its life before and
-//   its trade, what sets it apart) is taken by a hold, a press reading it; how one presents, the first spells (each a
-//   press that takes or lets go, the hand read as it is made) and the name (written, or another hand drawn) are taken
-//   at a press, being read where they are chosen. Since the owner's evening play of 28 November (OR-2228) the steps
-//   are taken in order of their weight, the presses first, and the first spells and the name are held too (a spell
-//   is still taken or let go at a press; the row that learns them is held); setting out is held long.
+//   its trade, what sets it apart) is taken by a hold, a press reading it; how one presents and the name (written, or
+//   another hand drawn) are taken at a press, being read where they are chosen. Since the owner's evening play of 28
+//   November (OR-2228) the steps are taken in order of their weight, the presses first, and the name is held too, as a
+//   spell taken in place of another is (CreationSpells); setting out is held long.
 // - The review: before the life begins, what each step took (or would set out with, unchosen), each by the step it is
 //   of, for a client to set out and go back to (CreationChoice 'to').
 // - The sky: where each sign stands round the ring, by its month (a sign a twelfth of the turn), and the one overhead
@@ -26,7 +25,7 @@ export class CreationReview {
   static readonly takes: Partial<Record<CreationStepId, string>> = { you: 'Be born of this people',
     sign: 'Be born under these stars', standing: 'Be born to this', calling: 'Take up this calling', specialty: 'Follow this way',
     before: 'Have lived this life', trade: 'Have followed this trade', perk: 'Take this to heart', card: 'Keep this card',
-    learn: 'Learn these', name: 'Be called this' };
+    instead: 'Learn this instead', name: 'Be called this' };
   static press(id: CreationStepId): Press | undefined {
     const take = CreationReview.takes[id];
     return take ? Presses.hold(take) : undefined;
@@ -47,14 +46,14 @@ export class CreationReview {
   // What each step is called in the review.
   static readonly heads: Record<CreationStepId, string> = { you: 'Ancestry', presenting: 'Presents', sign: 'Born under',
     standing: 'Standing',
-    calling: 'Calling', specialty: 'Way', learn: 'First spells', before: 'Before this', trade: 'Trade',
+    calling: 'Calling', specialty: 'Way', learn: 'First spells',
+    instead: 'First spells', before: 'Before this', trade: 'Trade',
     perk: 'Perk', card: 'Carries', name: 'Name' };
   static review(steps: CreationStep[], name?: string): Reviewed[] {
     return steps.flatMap(step => {
       const value = step.chosen ?? step.drawn;
-      const card = step.many || step.id === 'name' ? undefined : step.cards.find(c => c.id === value);
-      const said = step.id === 'name' ? name : step.many ? step.cards.filter(c => step.picked?.includes(c.id))
-        .map(c => c.name).join(', ') : card?.name;
+      const card = step.id === 'name' ? undefined : step.cards.find(c => c.id === value);
+      const said = step.id === 'name' ? name : card?.name;
       return said ? [{ step: step.id, head: CreationReview.heads[step.id], name: said,
         ...card?.figure && FigureMark.square(card.figure) ? { figure: card.figure } : {} }] : [];
     });
