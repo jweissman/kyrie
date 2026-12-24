@@ -208,7 +208,8 @@ export class PlaceQuestion {
     const chosen = offer.primary.map(o => this.alone(frame, menu, this.chosen(frame, all, o), o));
     const led = new Set(chosen.flatMap(c => [c.id, c.command ?? '']));
     // The way the company came takes the fourth place (OR-8724), once, whatever else leads that way (WayBack).
-    const came = WayBack.of(frame, menu), { offered, same } = WayBack.last(chosen, came);
+    const came = WayBack.of(frame, menu);
+    const { offered, same } = WayBack.last(frame, chosen, came, c => this.golden(menu, c));
     const room = this.room - reserved - (came ? 1 : 0), gold = !!came && this.golden(menu, came);
     const own = [this.yourself, ...this.top(menu), ...this.lensed(frame, menu), ...this.used(frame, menu)]
       .filter(c => !ItemUses.unlit(c.command, frame.screen));
