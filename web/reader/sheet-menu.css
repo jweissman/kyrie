@@ -13,6 +13,8 @@
 .sheet-menu > ol.sheet-list { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin-bottom: var(--row-gap);
   scrollbar-width: thin; scrollbar-color: var(--edge-strong) transparent; }
 .sheet-asked { flex: 0 1 auto; min-height: 0; overflow-y: auto; margin: 0 0 10px; }
+/* A heading alone is a line, never cut to give its list room. */
+.sheet-asked:not(:has(p)) { flex: none; }
 .sheet-asked:has(p) { min-height: 3.2em; }
 .sheet-asked::after { content: ''; display: block; clear: both; }
 .sheet-asked .asked { margin: 0 0 4px; font: 400 var(--fs-subtitle)/1.2 var(--told); color: var(--ink); }
@@ -22,6 +24,14 @@
 .asked-plate img { width: 84%; height: 84%; object-fit: contain; }
 .asked-plate > .card-face { height: 100%; width: auto; }
 :root [data-sheet][data-theme="folio"] .folio-leaf.folio-leaf { padding-right: var(--read-r, var(--safe-r)); }
+/* Below a desk's width a list is read in the sheet's own room, under the faces: the two together had left the sheet a
+   sliver of its head, and on a phone nothing, its sign drawn over the list's heading. */
+@media (max-width: 1100px) {
+  .shell #page[data-sheet]:not([data-sheet="cards"]):has(> .sheet-menu > .sheet-list) {
+    grid-template: "head" auto "company" auto "menu" minmax(0, 1fr) / minmax(0, 1fr); }
+  [data-sheet]:has(> .sheet-menu > .sheet-list) > .sheet-menu { max-height: none; }
+  [data-sheet]:has(> .sheet-menu > .sheet-list) > .book { display: none; }
+}
 @media (min-width: 1101px) {
   .shell #page[data-sheet] { --read-r: 28px;
     grid-template: "head head" auto "company menu" auto "read menu" minmax(0, 1fr) / minmax(0, 1fr) calc(320px + var(--safe-r)); }
