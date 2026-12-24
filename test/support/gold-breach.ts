@@ -27,7 +27,7 @@ export class GoldBreach {
     const drawn = k && 'witness' in k && g.acts.some(a => a.choice === k.witness);
     const owed = Undertakings.held(c).length > 0 || AimCare.down(c, screen).length > 0;
     const named = followed ? new Set(Processes.of(c, followed).about) : new Set<string>();
-    const trust = this.fatal(gold) ?? this.barred(c, gold, { screen, named }) ?? this.unsaid(g);
+    const trust = this.fatal(c, gold, screen) ?? this.barred(c, gold, { screen, named }) ?? this.unsaid(g);
     if (trust) { return trust; }
     if (!followed) { return k && !owed ? `no aim followed nor held, yet ${k.kind}` : undefined; }
     if (!k) { return `${followed.id} followed, and no step, lead nor frontier`; }
@@ -60,11 +60,15 @@ export class GoldBreach {
     const gold = g.acts.find(a => a.continues && /^(go\(|enter\(|travel:)/.test(a.command ?? '')), aim = Undertakings.followed(c)?.id;
     return { at: Knowing.here(c) ?? '', ...gold ? { gold: gold.label } : {}, ...aim ? { aim } : {} };
   }
-  // The marks the gold never carries: a trap risked, what cannot be undone, a way with no coming back; and a fight
-  // asked again before it is taken (it could be lost, or could fell the one who plays: Marks.asks).
-  static readonly grave: ReadonlySet<string> = new Set(['trap', 'grave', 'one-way']);
-  private static fatal(gold: Promoted[]): string | undefined {
-    const bad = gold.find(a => a.marks.some(m => this.grave.has(m.kind) || (m.kind === 'fight' && m.ask)));
+  // The marks the gold never carries: a trap risked, what cannot be undone, a way with no coming back to what is
+  // beyond the company (Guarded.over); and a fight asked again before it is taken (it could be lost, or could fell the
+  // one who plays: Marks.asks). A drop looked down first, nothing below it that could, is the aim's way on, and its
+  // row says what it is (the gold goes on to where the aim is: World › One thread of gold to the help goes down one).
+  static readonly grave: ReadonlySet<string> = new Set(['trap', 'grave']);
+  private static fatal(c: Campaign, gold: Promoted[], screen: Screen): string | undefined {
+    const ends = (a: Promoted) => screen.exits.some(e => e.id === a.exit && Guarded.over(c, e.destination.id));
+    const bad = gold.find(a => a.marks.some(m => this.grave.has(m.kind) || (m.kind === 'fight' && m.ask)
+      || (m.kind === 'one-way' && ends(a))));
     return bad && `gold on ${bad.label}, which says: ${bad.marks.map(m => m.said).join(' ')}`;
   }
   // Warned off where it stands, the gold answers the warning (done toward them, a way within the place's hex): never a
