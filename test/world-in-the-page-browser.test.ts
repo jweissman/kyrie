@@ -192,10 +192,12 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('A new world in the page', () => {
       expect(p.first).toBe(how === 'ahead' ? 'same' : undefined);
     }
     expect(rs.every(r => r.setOut > 0)).toBe(true);
-    expect(said.total).toBeLessThanOrEqual(baseline * (1 + InThePage.slack));
+    // As on a usual runner (RunnerSpeed): one half as slow again had read 2,154 ms, red, where it was 1,485.
+    expect(RunnerSpeed.steadied(said.total, runner)).toBeLessThanOrEqual(baseline * (1 + InThePage.slack));
     // The first press on the kept frame, held apart: a frame drawn sooner is never read as a press answered sooner.
     if (how === 'ahead') {
-      expect(said.answered).toBeLessThanOrEqual(InThePage.baseline('answered') * (1 + InThePage.slack));
+      expect(RunnerSpeed.steadied(said.answered, runner))
+        .toBeLessThanOrEqual(InThePage.baseline('answered') * (1 + InThePage.slack));
       expect(RunnerSpeed.steadied(said.answered, runner)).toBeLessThan(InThePage.begun);
     }
   }, 900000);
