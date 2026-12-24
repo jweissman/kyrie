@@ -20,7 +20,8 @@
    measured of the window's width is measured of what is left. */
 :root[data-aside="beside"] .shell { right: var(--aside-w); contain: layout;
   --vw: calc(100vw / var(--z, 1) - var(--aside-w)); --menu-w: min(34rem, 42 * var(--vw) / 100);
-  --safe-r: max(10 * var(--vw) / 100, 8px); --safe-l: max(10 * var(--vw) / 100, calc(env(safe-area-inset-left) + 8px)); }
+  --safe-r: max(10 * var(--vw) / 100, 8px);
+  --safe-l: max(10 * var(--vw) / 100, calc(env(safe-area-inset-left) + 8px)); }
 :root[data-aside="beside"] .fight.layout-field.fight { --card-w: clamp(18rem, 32 * var(--vw) / 100, 30rem); }
 :root[data-aside="beside"] .zx-app { right: var(--aside-w); }
 /* Over it, the page is neither seen nor reached until the aside is put away. */
