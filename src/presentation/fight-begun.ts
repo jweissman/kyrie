@@ -10,6 +10,11 @@ import { CombatPresenter } from './combat-presenter';
 // opened on a line of hit points, the ghouls drawn out of the bone hall unsaid (cold play 4, CL-42).
 // since: how long the story was when the command under way began; doing: that command's words.
 export class FightBegun {
+  // As a page opens it, never empty once the fight has begun.
+  static opening(campaign: CampaignView | undefined, since: number, doing?: string): string[] {
+    const said = campaign ? this.lines(campaign, since, doing) : [];
+    return said.length ? said : [''];
+  }
   static lines(campaign: CampaignView, since: number, doing?: string): string[] {
     const history = campaign.history, last = history.length > since ? history.at(-1) : undefined;
     // A try that failed into the fight is said by its roll first, as a word said is (Spoken.rolled): "Tell Morrow he
