@@ -29,9 +29,9 @@ export const Colours = ['red', 'gold', 'green', 'blue', 'violet'] as const;
 export type Colour = typeof Colours[number];
 export interface Move { day: number; minute: number; act: string; at: string; out: boolean; colour: Colour; by: number }
 export interface Day { day: number; held: Record<Colour, number>; wonders: number; draughts: number; idle: number;
-  turns: number }
+  lost: number; turns: number }
 export interface Lived { life: string; days: Day[]; moves: Move[]; asked: Record<Colour, number>; turns: number;
-  adrift?: { turn: number; day: number; at: string }; ended: string; ms: number }
+  adrift?: { turn: number; day: number; at: string }; refused?: string[]; ended: string; ms: number }
 // A loop as the moves read: gained away from the town, spent, and gained away from it again after. rounds: how many
 // times gained out and then spent; again: how many of those were followed by another gain out; days: from a round's
 // gain to the next one's, each.
@@ -121,7 +121,8 @@ export class WeekLedger {
   today(): Day {
     const day = Math.min(Math.floor(this.minute / FiveLoops.day), this.length - 1);
     while (this.days.length <= day) {
-      this.days.push({ day: this.days.length, held: {} as Day['held'], wonders: 0, draughts: 0, idle: 0, turns: 0 });
+      this.days.push({ day: this.days.length, held: {} as Day['held'], wonders: 0, draughts: 0, idle: 0, lost: 0,
+        turns: 0 });
     }
     const d = this.days[day]!;
     d.held = Object.fromEntries(Colours.map(c => [c, FiveLoops.held(this.held, c)])) as Day['held'];
@@ -144,7 +145,8 @@ export class WeekLedger {
 }
 
 export class FiveLoopsWeek {
-  // So many turns together with nothing leading: the page has left the player to find the next thing.
+  // So many turns together in the town with nothing leading: the page has left the player to find the next thing. In
+  // a deep it is otherwise: its rooms are there to be gone into, and nothing need lead.
   static readonly adrift = 10;
   static async life(name: string, days: number, most: number): Promise<Lived> {
     const [seed, calling, player] = name.split('/') as [string, string, string], t0 = performance.now();
@@ -187,11 +189,9 @@ export class FiveLoopsWeek {
     const held = (aim: string) => Undertakings.held(s.campaign).some(o => o.id.endsWith(aim));
     if (!s.campaign.running) { return; }
     await d.walk(s, 'region__s1_taproom');
-    const ask = first(/_wood_draught$/);
-    if (ask) { await d.act(s, ask); }
     if (held('_wood_fetch')) {
       await d.walk(s, 'region__s1_wood_ride');
-      const pick = first(/_wood_pick(?![a-z])/) ?? first(/^take_item\(region__s1_wood_herbs,/);
+      const pick = first(/_wood_pick(?![a-z])/);
       if (pick) { await d.act(s, pick); }
     }
     if (held('_wood_bring')) {
@@ -205,6 +205,7 @@ export class FiveLoopsWeek {
     const r = new Runner(journey.session), l = new WeekLedger(journey.session, days);
     let said: Said = r.said('look'), tried = new Map<string, number>(), day = 0;
     let adrift: Lived['adrift'], run: number[] = [];
+    const refused: string[] = [];
     while (!l.over && !said.end && l.turns < most) {
       const at = FiveLoops.here(l.session), today = l.today();
       if (today.day > day) { day = today.day; tried = new Map(); }
@@ -215,29 +216,43 @@ export class FiveLoopsWeek {
         if ('error' in on) { break; }
         said = on; continue;
       }
-      // Nothing of the aim's among the four, and no aim to follow: the page leaves the next thing to the player.
-      if (said.moment !== 'fight' && !said.led?.length && !said.offer.primary.some(o => o.aspects.includes('undertaking'))) {
-        today.idle++; run.push(l.turns);
+      if (said.moment !== 'fight') {
+        const lost = this.unled(said) && !FiveLoops.out(l.session, at);
+        today.idle += Number(this.unled(said)); today.lost += Number(lost);
+        run = lost ? [...run, l.turns] : [];
         if (run.length === this.adrift) { adrift ??= { turn: run[0]!, day: today.day, at }; }
-      } else if (said.moment !== 'fight') { run = []; }
+      }
       const act = pick ?? this.waits(said);
-      if (!act) { break; }
+      if (!act) { refused.push(`${at}: nothing to do but ${said.offer.primary.map(o => o.label).join(' | ')}`); break; }
       if (pick && said.moment !== 'fight') { RepetitionCensus.taken(said, tried, said.at ?? '', act); }
       const since = l.session.campaign.history.length, on = await r.ask(JSON.stringify({ act }));
-      if ('error' in on) { break; }
+      // A row the page drew and would not do: kept, and passed over for the day.
+      if ('error' in on) {
+        refused.push(`${at}: ${act}`);
+        tried.set(`${said.at ?? ''}|${act}`, 9);
+        if (refused.length > this.adrift) { break; }
+        continue;
+      }
       said = on;
       l.read(l.session.campaign.history.slice(since).map(e => e.action).join(' + ') || act, at);
     }
     return { ...this.told(l, said.end ? 'fallen' : l.turns >= most ? 'turns' : this.ended(l)),
-      ...adrift ? { adrift } : {} };
+      ...adrift ? { adrift } : {},
+      ...refused.length ? { refused } : {} };
+  }
+  // Nothing of the aim's among the four, and no aim to follow: the page leaves the next thing to the player.
+  private static unled(said: Said): boolean {
+    return !said.led?.length && !said.offer.primary.some(o => o.aspects.includes('undertaking'));
   }
   private static ended(l: WeekLedger): string {
     return !l.session.campaign.running ? 'fallen' : l.over ? 'week' : 'stopped';
   }
-  // Nothing left to do here today: a bed, a camp, or the hours let go by.
+  // Nothing left to do here today: the talk left, a bed, a camp, or the hours let go by.
   private static waits(said: Said): string | undefined {
     const rows = RunnerOffer.flat([...said.offer.primary, ...said.offer.rest]);
-    const sleeps = [/^take_lodging/, /^camp\(/, /^rest\(/, /^wait_for_(dark|light)/, /^wait/];
+    const leave = rows.find(o => /^Take your leave|^Back$/.test(o.label));
+    if (leave) { return leave.id; }
+    const sleeps = [/^sleep_/, /^take_lodging/, /^camp\(/, /^rest\(/, /^wait_for_(dark|light)/, /^wait/];
     return sleeps.map(v => rows.find(o => v.test(o.does ?? o.id) || v.test(o.id))).find(Boolean)?.id;
   }
 }
@@ -266,26 +281,33 @@ export class FiveLoopsReport {
     for (const m of moves) { n.set(this.verb(m), (n.get(this.verb(m)) ?? 0) + Math.abs(m.by)); }
     return [...n].sort((a, b) => b[1] - a[1]);
   }
-  static top(xs: [string, number][]): string { return xs.slice(0, 5).map(([k, n]) => `${k} ${n}`).join(', ') || 'nothing'; }
-  static median(xs: number[]): number { return [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)] ?? 0; }
+  static top(xs: [string, number][]): string {
+    return xs.slice(0, 5).map(([k, n]) => `${k} ${n}`).join(', ') || 'nothing';
+  }
   static life(l: Lived): string[] {
-    const idle = l.days.reduce((n, d) => n + d.idle, 0);
-    return [`${l.life}: ${l.turns} turns over ${l.days.length} days (${l.ended}, ${Math.round(l.ms / 1000)} s); ${idle} nothing led${l.adrift
-      ? `, ten together from turn ${l.adrift.turn}, day ${l.adrift.day + 1}, ${l.adrift.at}` : ''}`,
+    const n = (f: (d: Day) => number) => l.days.reduce((t, d) => t + f(d), 0), a = l.adrift;
+    const led = l.life.endsWith('careful') ? 'its own plan, no lead read'
+      : `nothing led on ${n(d => d.idle)}, ${n(d => d.lost)} of them in the town`;
+    const from = a ? `, ten together from turn ${a.turn}, day ${a.day + 1}, ${a.at}` : '';
+    return [`${l.life}: ${l.turns} turns over ${l.days.length} days (${l.ended}, ${Math.round(l.ms / 1000)} s); `
+      + led + from,
     ...Colours.map(c => {
       const x = this.loop(l, c);
-      return `  ${c.padEnd(6)} got ${x.got} (${x.out} out), spent ${x.spent}, rounds ${x.rounds}, gone out again ${x.again}`
-        + `${x.days.length ? ` after ${x.days.join(', ')} days` : ''}; asked for on ${l.asked[c]} turns; held by day `
-        + `${l.days.map(d => d.held[c]).join(' ')}\n         from ${this.top(x.from)}; to ${this.top(x.to)}`;
-    }), `  wonders held by day ${l.days.map(d => d.wonders).join(' ')}; draughts ${l.days.map(d => d.draughts).join(' ')}`];
+      return `  ${c.padEnd(6)} got ${x.got} (${x.out} out), spent ${x.spent}, rounds ${x.rounds}, gone out again `
+        + `${x.again}${x.days.length ? ` after ${x.days.join(', ')} days` : ''}; asked for on ${l.asked[c]} turns; `
+        + `held by day ${l.days.map(d => d.held[c]).join(' ')}\n`
+        + `         from ${this.top(x.from)}; to ${this.top(x.to)}`;
+    }), `  wonders held by day ${l.days.map(d => d.wonders).join(' ')}; draughts `
+      + l.days.map(d => d.draughts).join(' '), ...(l.refused ?? []).map(x => `  refused ${x}`)];
   }
   static all(lives: Lived[]): string[] {
     return ['colour  | got | of it out | spent | share spent | lives with a round | rounds | gone out again | left',
       ...Colours.map(c => {
         const xs = lives.map(l => this.loop(l, c)), n = (f: (x: Loop) => number) => xs.reduce((t, x) => t + f(x), 0);
         return `${c.padEnd(7)} | ${n(x => x.got)} | ${n(x => x.out)} | ${n(x => x.spent)} | `
-          + `${Math.round(100 * n(x => x.spent) / Math.max(1, n(x => x.got)))}% | ${xs.filter(x => x.rounds).length} of `
-          + `${xs.length} | ${n(x => x.rounds)} | ${n(x => x.again)} | ${n(x => x.left)}`;
+          + `${Math.round(100 * n(x => x.spent) / Math.max(1, n(x => x.got)))}% | `
+          + `${xs.filter(x => x.rounds).length} of ${xs.length} | ${n(x => x.rounds)} | ${n(x => x.again)} | `
+          + `${n(x => x.left)}`;
       })];
   }
   static async main(argv: string[]): Promise<number> {

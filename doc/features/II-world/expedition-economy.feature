@@ -217,3 +217,68 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       | the lead, 28 December
     Status: open (28 Dec)
     When: M22-beta, Game
+
+  @OR-11050 @P1 @requirement
+  Scenario: What a week gives and takes of each of the five colours is read over lives nobody plays
+    Wanted: DR-381's reading before its numbers: over a few seeds and callings, a week each, what was gained of meat,
+      coin, herbs, rumours and ancient coins, on what it was spent, whether it was gone out for again, and where it
+      only piled up. Said, and never a gate; on no page
+      | the lead, 28 December (asks/2026-12-28-long-horizon.md), under DR-381
+    Spec: test/small/woods-go-on.test.ts
+    In: the old woods
+    Test: are gone back to for a draught, and again once it is gone
+    Status: closed (28 Dec, loops2-1228): `bun scripts/five-loops.ts`, some ten minutes for its six lives, in no lane.
+      Its spec holds the reading to one herb and one draught carried and gone: it had looked for them on the
+      company's creatures, which own nothing, and read none in a week of any life. The numbers and what is made of
+      them: doc/design/proposal-2026-12-28-five-loops.md
+    When: M22-beta, World
+
+  @OR-11051 @P1 @requirement
+  Scenario: The herbs on the ride are gone out for again: a bunch is a draught, and grows back
+    Wanted: Of the five, the herbs' loop is the nearest to closing (OR-11050): they grow an hour from the town, they
+      grow back, and nobody in it asked for them but to buy a bunch for a coin. Wanted: whoever knows herbs asks for
+      them, near where they grow, and gives for them something the next descent spends
+      | the loops builder, 28 December, from OR-11050's reading
+    Spec: test/small/woods-go-on.test.ts
+    In: the old woods
+    Test: are gone back to for a draught, and again once it is gone
+    Status: closed (28 Dec, loops2-1228): back from the first descent, the dealer says so unasked; a bunch picked on
+      the ride is steeped into a draught for no coin; it is up again the third dawn, as often as it is picked, but not
+      in winter; and it is an aim only while the company carries no draught of the kind
+    When: M22-beta, World
+
+  @OR-11054 @P2 @requirement
+  Scenario: Meat is gone out for: what is hunted feeds the next trip
+    Wanted: Rations are bought with coin or given in thanks, and eaten: in the week's reading (OR-11050) no life of
+      sixteen went out for food twice, and one that keeps to the page is hungry from its second or third day.
+      Acceptance: in half the lives of the reading food is got out of the town, eaten, and gone out for again
+      | the loops builder, 28 December, from OR-11050's reading
+    Status: open (28 Dec)
+    When: M22-beta, World
+
+  @OR-11055 @P2 @requirement
+  Scenario: A rumour is worth something to someone else
+    Wanted: Rumours are heard and followed, and that is their whole use: three in four of a week's still lead somewhere
+      nobody has gone at its end, and no one takes one in payment. Acceptance: someone in the first hex gives a thing
+      for a place told of, the place still known after (OR-7715's archaeology: never the proposition itself spent),
+      and the reading shows it asked for | the loops builder, 28 December, from OR-11050's reading
+    Status: open (28 Dec)
+    When: M22-beta, World
+
+  @OR-11056 @P2 @requirement
+  Scenario: The old makers' coins are in the world, and wondrous things cost them alone
+    Wanted: No ancient coin was come by in any of the reading's weeks (OR-11050): nothing in the first hex gives one,
+      and the town's wondrous wares are priced in common coin, against DR-084. Acceptance: the first deep holds some,
+      one ware in the first town is had for them and for nothing else, and the reading shows both
+      | the loops builder, 28 December, from OR-11050's reading
+    Status: open (28 Dec)
+    When: M22-beta, World
+
+  @OR-11057 @P3 @requirement
+  Scenario: What is gathered in the wild is wanted too, not only the bunch on the ride
+    Wanted: Two lives of the reading's sixteen gathered plants wherever they found them, and carried most of them to
+      the week's end: the draught is steeped of what was picked on the ride alone, so that the dealer's own dried
+      bunches, a coin each, are no way round a draught's price. Acceptance: whatever the company has gathered itself
+      serves, and what is bought does not | the loops builder, 28 December, from OR-11050's reading
+    Status: open (28 Dec)
+    When: M22-beta, World
