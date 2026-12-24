@@ -1287,6 +1287,7 @@
     "test/small/aim-short.test.ts": 13,
     "test/small/aim-target-lint.test.ts": 650,
     "test/small/aim-two-places.test.ts": 1100,
+    "test/small/aim-waits-place-leads.test.ts": 700,
     "test/small/alchemist.test.ts": 714,
     "test/small/alone-echo.test.ts": 846,
     "test/small/alone-set.test.ts": 400,

@@ -79,7 +79,7 @@ export class Glance {
       ...aside ? { aside: aside.said } : {}, ...out ? { out } : {} });
     const main = EmptyBelow.led(picked, led, !!reading.needs.emptied);
     const { acts: on, continuance, said: past } = WayPast.led(campaign, screen, { ...s, cands, continuance: next,
-      acts: main.length ? main : GlanceSituation.fallback([near, led], reading.needs,
+      acts: main.length ? main : GlanceSituation.fallback([near, led], { ...reading.needs, leadable, s },
         cands => AimContinuity.townward(campaign, { acts: picked, cands, ...out ? { out } : {} })) });
     const held = TalkWeight.heldFor(campaign, Undertakings.heldFor(campaign, screen, on));
     const folded = HeldLead.fold(campaign, { acts: held, cands: led }, HeldActs.follow(screen), screen);
