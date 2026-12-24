@@ -406,9 +406,11 @@ export class AimContinuity {
   // A row whose own words ask a fight again before it is joined, one that could be lost or fell the one who goes
   // (Marks.asks): the way down from the back-stone, the halls' foot reckoned hard with the monk who could fall there
   // since the reckoning plays plain blows too (OR-10310), had been gold (GoldBreach's fatal). A drop made safe to go
-  // down (the ore pass, looked down first) stays the step.
+  // down (the ore pass, looked down first) stays the step; but not one with something lying in wait below it
+  // (talirawe's ore pass, gone down in gold to whatever that was, with no coming back).
   private static risks(a: Pick<Promoted, 'marks'> | undefined): boolean {
-    return !!a?.marks.some(m => m.kind === 'fight' && !!m.ask);
+    const has = new Set(a?.marks.map(m => m.kind));
+    return !!a?.marks.some(m => m.kind === 'fight' && !!m.ask) || (has.has('one-way') && has.has('lurks'));
   }
   private static aside(campaign: CampaignView, screen: Screen,
     at: { lead: AimLead; gold?: Promoted; back?: Screen['exits'][number]; eligible: Candidate[] }): boolean {
