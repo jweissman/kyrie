@@ -18,7 +18,6 @@ the tokens are buried: buried(keeper)
 the farms keep their stalls: buried(keeper) or aside(against)
 it is settled: named(keeper) or buried(keeper) or aside(against)
 it is open: not named(keeper) and not buried(keeper) and not aside(against)
-the market's man is gone: not at(against, home)
 you have gone: knows(you, tokens_told) and not at(you, home)
 it is left open: unsettled(keeper)
 ---
@@ -66,10 +65,10 @@ NEAR. Then eggs will be six coins.
 (you tell near of stalls lost)
 ---
 EVENT kept at home when the farms keep their stalls
-(the market's man is gone) (the shops hear of stalls kept) (near will hear of stalls kept from you)
+(the market's man leaves) (you part from the market's man) (the shops hear of stalls kept) (near will hear of stalls kept from you)
 ---
 EVENT lost at home when the maker is named
-(the market's man is gone) (the shops hear of stalls lost) (near will hear of stalls lost from you)
+(the market's man leaves) (you part from the market's man) (the shops hear of stalls lost) (near will hear of stalls lost from you)
 ---
 EVENT gone when you have gone and it is open
 (it is left open)

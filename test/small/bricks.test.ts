@@ -64,7 +64,8 @@ describe('a brick', () => {
     await t.play('Ask Nell Rook what the market\'s man wants', 'Tell the market\'s man that Nell Rook casts them');
     expect(t.journey.latest).toContain('ten coins');
     expect(t.journey.seen()).toContain('a seal on it in red wax');
-    expect(t.journey.offers('Talk to the market')).toBe(false);
+    // He is gone, and the talk with him, in the act that sent him in.
+    expect([t.journey.offers('Talk to the market'), t.journey.offers('Take your leave of the market')]).toEqual([false, false]);
     await t.play('To the road', 'Tell Abel Moss that Nell Rook\'s lead-pot is shut');
     expect(t.journey.latest).toContain('six coins');
   }, 10000);

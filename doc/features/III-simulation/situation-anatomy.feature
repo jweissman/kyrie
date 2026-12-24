@@ -73,12 +73,12 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
   Scenario: The page leads to a person with a choice in them, never to one of its ways
     Wanted: Where what may be said to somebody would end a situation in more than one way (the market's man told who
       casts the tokens, or shown his sister's scarf), the page leads to them and marks none of the ways as the one to
-      take. Today a telling the company has learned is led with alone (Telling, why "sways"), so each of five led lives
-      set down by a lake with the false tokens in it gave the fisher up, and none tried the scarf shown beside it.
-      Acceptance: such a talk led to with no way in it marked; led lives that try each way in turn meet two ends of
-      the false tokens in five countries | the brick builder's reading, 28 December (OR-11111)
+      take. Today it leads with one, and a life that follows the page takes it: of five lives set down by a lake with
+      the false tokens in it, all five showed the scarf; and all five had given the fisher up while a question stood
+      before the scarf. Acceptance: such a talk led to with no way in it marked; led lives that try each way in turn
+      meet two ends of the false tokens in five countries | the brick builder's reading, 28 December (OR-11111)
     Status: open (28 Dec)
-    How: Leaves.swaying and Affordances (within.sways), asked whether another act of the same talk ends the same
+    How: Leaves.swaying, what is owed, and Affordances (within.sways), asked whether another act of the same talk ends the same
       situation (the incidents each act serves are known: Situations)
     When: M22-beta, Game
 
