@@ -239,7 +239,8 @@ Feature: Rows, lenses and the frame
       woods' town the dealer asks what brings you, then who goes with you, since their mother went alone; whoever sits
       at the fire cuts in; the dealer asks after her when you come back, will not take her bell, and speaks of hearing
       it hung; the store-keeper asks what you wanted below and lays it in. The excellent conversation first is
-      Finnan's on s0. Towns drawn by other hands are OR-10823, and the wider programme OR-165
+      Finnan's on s0. Towns drawn by other hands are OR-10823, the card of figures in a hireling's talk OR-10831,
+      and the wider programme OR-165
     When: M22, page
 
   @OR-1470 @P2 @requirement

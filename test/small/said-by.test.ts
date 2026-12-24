@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'bun:test';
+import { readFileSync } from 'node:fs';
+import { Glob } from 'bun';
 import { SpeechOwed } from '../../src/presentation/speech-owed';
 import { RuleWords } from '../../src/narrative/rule-words';
 import { ModuleParser, ModuleWriter } from 'kyr-lang';
@@ -50,6 +52,16 @@ describe('speech said by a declared speaker', () => {
     expect(book.entities.find(e => e.id === 'cry')?.lines).toBeUndefined();
     const read = ModuleParser.parse(ModuleWriter.write(book));
     expect(read.entities.find(e => e.id === fact)?.lines).toEqual([{ text: "'Hold!'", by: 'nell' }]);
+  });
+  // What somebody says as the world's own rule had stood small and grey among what happened, as no one's speech: the
+  // fevered child's mother, answering the herbs (a1's first talk), the innkeeper on the company's wounds (OR-10828).
+  // Not one whose words tell what came to the purse, which is a change and said whatever the room (OR-696), nor one
+  // said by whichever of the company it finds, whom a rule cannot name.
+  it('is signed wherever a rule of the first town has somebody speak', () => {
+    const unsigned = [...new Glob('data/{generation/town,goings-on/fever}/*.{kyr,kyrt}').scanSync('.')].flatMap(f =>
+      readFileSync(f, 'utf8').split('\n').filter(l => /^\s*Rule .* says "(?:'|[^"]* ')[A-Z][^"]*[.,!?]'/.test(l)
+        && !l.includes('said by') && !/_thanks |says "\{\?m\}/.test(l)).map(l => `${f}: ${l.trim().slice(0, 60)}`));
+    expect(unsigned).toEqual([]);
   });
   it('keeps the speaker through writing a rule and its later words', () => {
     const book = ModuleParser.parse(`Module m "M" {
