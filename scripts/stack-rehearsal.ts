@@ -29,7 +29,9 @@ class StackRehearsal {
       // both are said to the page, never thrown, and a stack overflowed in either would pass unseen.
       const unkept = [];
       let saved = 0;
-      const host = new EngineGuard(m => { if (m.kind === 'unkept') { unkept.push(m.reason); } if (m.kind === 'saved') { saved++; } });
+      const host = new EngineGuard(m => { if (m.kind === 'unkept') { unkept.push(m.reason); } if (m.kind === 'saved') { saved++;
+        // Said to be kept, as the page says it: unsaid, the host holds the world's text (31 MB) to send again.
+        if (m.world) { void host.handle({ kind: 'kept', key: m.key, ok: true }); } } });
       const ask = r => host.handle(r);
       const began = performance.now();
       let frame = await ask({ ...${JSON.stringify(HealthWalk.begin)}, seed: ${JSON.stringify(seed)} });
