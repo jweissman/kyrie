@@ -86,10 +86,18 @@ export class LookbookSite {
     const { LookbookTool } = await import('./lookbook');
     await LookbookTool.main(['--build-only']);
     await mkdir(out, { recursive: true });
+    await LookbookSite.pages(out);
+    await cp(join(SiteBuild.root, 'web/lookbook/lookbook.css'), join(out, 'lookbook.css'));
+    await LookbookSite.bundle(out);
+  }
+  // The lookbook's page, and the page each specimen is drawn in.
+  static async pages(out: string) {
     await writeFile(join(out, 'index.html'), LookbookSite.page(LookbookSite.facts()));
     await writeFile(join(out, 'specimen.html'), LookbookSite.document('<div id="specimen"></div>',
       { title: 'A specimen', base: '../', script: '<script src="lookbook/lookbook.js"></script>' }));
-    await cp(join(SiteBuild.root, 'web/lookbook/lookbook.css'), join(out, 'lookbook.css'));
+  }
+  // The specimens' script: the game's own components.
+  static async bundle(out: string) {
     const built = await Bun.build({ entrypoints: [join(SiteBuild.root, LookbookSite.script)], target: 'browser',
       format: 'iife', outdir: out, naming: 'lookbook.js', minify: true,
       plugins: [{ name: 'single-ohm', setup: SiteBuild.singleOhm }],

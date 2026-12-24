@@ -2,6 +2,8 @@ import { describe, expect, it } from 'bun:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Told } from '../../web/reader/stage/told';
+import { EncyclopediaOverlay } from '../../web/reader/encyclopedia-overlay';
+import { AimSaid } from '../../src/presentation/aim-said';
 import { Typography } from '../../src/presentation/typography';
 import { Tiny } from '../support/tiny';
 import { HeldActs } from '../../src/presentation/held-acts';
@@ -31,11 +33,21 @@ describe('the row that takes up an aim worded as a question', () => {
     expect(t.glance.acts.filter(a => a.label === 'Ask Owain how many head came down')).toEqual([]);
     await t.perform(take!.command!);
     const told = (t.leaf.exchange?.lines ?? []).map(l => l.text).join(' ');
-    // Its "your aim" a link the page answers by the aside, at the aim (OR-11131); a plain client says the words alone.
-    expect(told).toContain('You make it [[your aim|#your-aim]] to ask Owain how many head came down.');
     expect(Typography.plain(told)).toContain('You make it your aim to ask Owain how many head came down.');
-    expect(renderToStaticMarkup(createElement(Told.Said, { text: told }))).toContain('<a class="wikilink" href="#your-aim">your aim</a>');
     expect(told).not.toMatch(/set your mind/);
+  });
+  // The words the page answers by the aside, the aim lit in it (EncyclopediaOverlay.caught; the owner, 28 December:
+  // "it could deep-link the text 'your aim' into the aside"); a plain client says the words alone.
+  it('links "your aim" in the telling to the aside, at the aim', async () => {
+    const t = await Tiny.start(world('Ask Owain how many head came down.'), { horizon: ['probing', 'inhabitants'] });
+    await t.perform('follow:t__head');
+    const [told] = (t.leaf.exchange?.lines ?? []).map(l => l.text);
+    expect(renderToStaticMarkup(createElement(Told.Said, { text: told! })))
+      .toBe('You make it <a class="wikilink" href="#your-aim">your aim</a> to ask Owain how many head came down.');
+    const opened: unknown[] = [], frame = {}, app = { state: { frame }, setState: (s: unknown) => opened.push(s) };
+    const pressed = { closest: (sel: string) => sel.includes(AimSaid.link) ? {} : null };
+    EncyclopediaOverlay.caught(app as never, { target: pressed, preventDefault: () => undefined } as never);
+    expect(opened).toEqual([{ aside: 'play', lit: frame }]);
   });
   it('is said by taking it up where the aim says how things stand, its words beside it', async () => {
     const t = await Tiny.start(world('Fifty coin by market day, owed to Owain.'), { horizon: ['probing', 'inhabitants'] });

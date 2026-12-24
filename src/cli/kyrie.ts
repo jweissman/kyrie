@@ -88,7 +88,7 @@ export class KyrieCli {
     '           bin/kyrie prose <campaign.json>          (a campaign\'s own words, each under its id)',
     '           bin/kyrie deem browse | sample <generator> <study> | show | compare | inspect | select | reject | replay',
     '                (the Deem workbench: generated things drawn by seed, judged, the data revised, drawn again)',
-    '           bin/kyrie voice show|moments|coverage|review|orsino | voice repeats <module dir> | handbook [--html <dir>] | lookbook [--html <dir>]',
+    '           bin/kyrie voice show|moments|coverage|review|orsino | voice repeats <module dir> | handbook [--html <dir>] | lookbook [--html <dir>] [--watch [--port 8090]]',
     '           bin/kyrie stats [<adventure folder or id>]  (the corpus\'s counts and derived figures, or one adventure\'s',
     '                beside the corpus\'s median; counted from the compiled modules, nothing played)',
     '           bin/kyrie kyr check <file.kyr> | kyr run <file.kyr> [<act> ...]  (Kyr alone, on its reference interpreter:',

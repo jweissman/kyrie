@@ -142,6 +142,14 @@ Feature: Paintings and portraits
     Status: open (25 Nov)
     When: M22-beta, platform
 
+  @OR-11137 @P2
+  Scenario: takes up a stylesheet saved in place, draws the frames again for a component, and nothing for the rest
+    Spec: test/small/lookbook-watch.test.ts
+    In: the lookbook kept live
+    Test: takes up a stylesheet saved in place, draws the frames again for a component, and nothing for the rest
+    Sources: OR-11137 (the owner, 28 December: "it would be nice to have a hot-reloadable lookbook!", DR-399)
+    Status: closed (28 Dec): `bin/kyrie lookbook --watch [--port 8090]`
+
   @OR-543 @P3 @direction
   Scenario: A lookbook (the owner, 25 November)
     Wanted: A lookbook (the owner, 25 November): `bin/kyrie lookbook` writes a design manual beside the handbooks, a

@@ -3,11 +3,13 @@
 // (doc/lookbook/frame-census.json, whose count only falls); with --html <dir>, its pages for the site
 // (bin/kyrie lookbook [--html out/site/lookbook]). Run it after a change to a component of the page or the rows.
 // `bin/kyrie lookbook --check` writes nothing and says where the rows or the specimens kept differ from those made now
+// `bin/kyrie lookbook --watch` serves it live while a page is designed (LookbookWatch).
 // (test/small/lookbook runs it in a process of its own, so that nothing another spec left drawn is drawn into them).
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { LookbookRows } from './lookbook-rows';
 import { LookbookSite } from './lookbook-site';
+import { LookbookWatch } from './lookbook-watch';
 import { FrameCensus } from './frame-census';
 import { AtomicFile } from './atomic-file';
 import { Ratchets } from '../../scripts/ratchet-ledger';
@@ -15,6 +17,7 @@ import { Ratchets } from '../../scripts/ratchet-ledger';
 export class LookbookTool {
   static readonly root = resolve(import.meta.dir, '../..');
   static async main(args: string[]): Promise<number> {
+    if (args.includes('--watch')) { await LookbookWatch.main(args); return new Promise<number>(() => { /* until stopped */ }); }
     const rows = await LookbookRows.make();
     if (args.includes('--check')) { return LookbookTool.check(rows); }
     await AtomicFile.write(resolve(this.root, LookbookRows.file), LookbookRows.text(rows));

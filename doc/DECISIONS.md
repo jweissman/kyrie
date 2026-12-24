@@ -2026,6 +2026,11 @@ Source: asks/2026-12-28-playtest-footpads-more-combat.md. Adds to: DR-389, DR-39
 A review the owner passed on "if it helps our sequencing". The lead's calls, which can be taken back. Its order for the platform is taken: a crossing settled by the engine from its offer to its receipt (OR-8751, then OR-8750 and OR-10785), the same crossing proved over the public runtime under inspection, restore and both transports (OR-8471), then a second one written by an author in another world with no native edit. The stolen writing (OR-11005, OR-2220, OR-2331) stays the language's next milestone. Its first cause for the slow start is out of date, and the correction is kept beside it: the country is written once and its count again. Fights, aims and the one scene (DR-397) come before it, being what beta is judged by.
 Source: asks/2026-12-28-arch-crit-crossing-twice.md. Adds to: DR-384, DR-385, DR-387, DR-388. Capability: VI-platform/incremental.feature, VI-platform/startup.feature, VI-platform/layers.feature. Rows: OR-8751, OR-8750, OR-10785, OR-8471, OR-10800, OR-11005, OR-2220, OR-2331.
 
+### DR-399 · The title as an edition, its line down the side; the lookbook kept live · 2026-12-28 · active
+
+"Just wanted to give permission to explore the title a bit and try to revamp it (and maybe the studio stabs too which seem a bit tired to me now)": the line set "vertical-rl" to the left of the name, the name "a 'royal stamp' or even … an edition of a pulp serial of some kind". The lead's calls, which can be taken back. The lookbook comes first, kept live from the checkout, since a title is found by eye and by many small changes. Then several titles side by side in it at both sizes, one kept; then the stab made again to go out into that title, as one design with the field of embers through both (OR-7765, OR-9684). What stands holds: no light behind the title (DR-047), nothing that flashes, no Atlas colour as ornament.
+Source: asks/2026-12-28-title-as-an-edition.md. Adds to: DR-047, DR-389. Capability: IV-experience/title.feature, IV-experience/paintings.feature. Rows: OR-11137, OR-11138, OR-11139, OR-7765, OR-9684.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

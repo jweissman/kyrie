@@ -560,3 +560,21 @@ Feature: The title and Play
     How: the embers' field (OR-8372, OR-8654) drawn by the page shell before the worker boots; the reveal an engine
       hint, so every client times it alike; no light behind the title
     When: M22-gamma, Game
+
+  @OR-11138 @P2 @direction
+  Scenario: The title as an edition: a stamped name, its line down the side
+    Wanted: The game's name drawn as an identity, a royal stamp or the masthead of a pulp serial ("Vol 1 | Iss 1"
+      somewhere on it), and "A History of Emprise" set down its left side (vertical-rl) in place of under it; tried as
+      several compositions side by side in the lookbook at 1280 and 390, one kept | the owner, 28 December
+      (asks/2026-12-28-title-as-an-edition.md, DR-399)
+    Status: open (28 Dec)
+    How: the lookbook kept live (OR-11137); no light behind the title (DR-047), nothing that flashes; both clients
+    When: M22-beta, Game
+
+  @OR-11139 @P2 @direction
+  Scenario: The studio's stab made again
+    Wanted: The stab before the title made new ("the studio stabs too which seem a bit tired to me now"), of a piece with
+      the title it goes out into | the owner, 28 December (asks/2026-12-28-title-as-an-edition.md, DR-399)
+    Status: open (28 Dec)
+    How: beside OR-7765 (the stab and the title one field) and OR-9684 (the field first): the three taken as one design
+    When: M22-beta, Game

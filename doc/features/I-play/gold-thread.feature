@@ -607,13 +607,10 @@ Feature: Aims and the gold thread
       make _what_ your aim?")
     Status: closed (28 Dec)
 
-  @OR-11131 @P2 @requirement
-  Scenario: "Your aim" in the telling opens the aside at the aim
-    Wanted: Where the page tells that an aim is taken up ("You make it your aim to ask Owain …"), the words "your aim"
-      open the party's aside with the aim lit in it, by the press, the keys and a screen's reader alike, and the words
-      stay the ink of the rest | the owner's play, 28 December ("maybe … it could deep-link the text 'your aim' into the
-      aside and highlight "Your Aim" there"; asks/2026-12-28-playtest-footpads-more-combat.md, DR-397)
-    Status: open (28 Dec): which aim it is, is said (OR-11109, met: test/small/aim-row-resolve.test.ts)
-    How: a link of the telling's own (Typography.spans has them for the encyclopedia: Told.Link), made by the engine, that
-      the painted page answers by the aside and a plain client says as words
-    When: M22-beta, Game
+  @OR-11131 @P2
+  Scenario: links "your aim" in the telling to the aside, at the aim (OR-11131)
+    Spec: test/small/aim-row-resolve.test.ts
+    In: the row that takes up an aim worded as a question
+    Test: links "your aim" in the telling to the aside, at the aim
+    Sources: OR-11131 (the owner's play, 28 December: "maybe … it could deep-link the text 'your aim' into the aside")
+    Status: closed (28 Dec)
