@@ -27,6 +27,7 @@ import { MapEarned } from './map-earned';
 import { AimWaits } from './aim-waits';
 import { WayPast } from './way-past';
 import { AimKindle } from './aim-kindle';
+import { AimStride } from './aim-stride';
 import { SnareRound } from './snare-round';
 import { HeldLead } from './held-lead'; import { HeldActs } from './held-acts'; import { Processes } from '../process';
 import { CompanySenses } from './company-senses';
@@ -122,7 +123,10 @@ export class AimContinuity {
     if (going && world.across) {
       return this.mapless(campaign, screen, acts.map(a => a.continues ? AimBesides.plain(a) : a), cands);
     }
-    if (gold && !off) { return { acts, continuance: { kind: 'step', witness: gold.choice } }; }
+    if (gold && !off) {
+      const walk = AimStride.of(campaign, screen, { lead, step: gold, cands: eligible, grave: this.grave });
+      return walk ? this.gilded(acts.filter(a => a !== gold), walk) : { acts, continuance: { kind: 'step', witness: gold.choice } };
+    }
     if (gold) {
       return this.of(campaign, screen, { ...at, acts: acts.map(a => a === gold ? AimBesides.plain(a) : a) });
     }
@@ -134,7 +138,10 @@ export class AimContinuity {
     const acting = reached.filter(c => !c.exit || !unlit?.has(to.get(c.exit) ?? ''));
     if (!acting.length && reached.length) { return this.unseeing(campaign, { ...at, acts }); }
     const safe = acting.find(c => !c.marks.some(m => this.grave.includes(m.kind)));
-    if (safe) { return this.gilded(acts, safe); }
+    if (safe) {
+      const walk = AimStride.of(campaign, screen, { lead, step: safe, cands: eligible, grave: this.grave });
+      return this.gilded(acts, walk ?? safe);
+    }
     // At a risk where nothing safe acts on it, or where the act is done to nobody (OR-11083).
     const grave = acting[0] ?? eligible.find(c => c.whys.includes('advance') && this.risks(campaign, screen, c));
     if (grave) { return AimAside.led(acts, AimBesides.plain(Promotion.gild(grave))); }
