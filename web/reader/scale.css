@@ -34,6 +34,12 @@
   .shell.scene-full:has(.scene-rail[data-fold="folded"].unfolded) { --rail-room: 0px; --rail-under: 134px;
     --fold-max: none; --fold-wrap: nowrap; }
 }
+/* On an upright tablet too in one row, the place's head beside it and no wider than what it leaves: in two rows it had
+   stood over the first line told at 820 (OR-10905). */
+@media (min-width: 600px) and (max-width: 899px), (min-width: 600px) and (orientation: portrait) {
+  .shell.scene-full:has(.scene-rail[data-fold="folded"].unfolded) { --rail-room: 284px;
+    --fold-max: none; --fold-wrap: nowrap; }
+}
 @media (max-width: 600px) {
   :root .scene-rail .rail-gap { margin: 0 2px; }
   :root .scene-rail[data-fold="folded"] .rail-mark.lenses-mark .glint { inset: 9px; }
