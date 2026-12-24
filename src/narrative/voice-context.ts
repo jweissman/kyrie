@@ -47,7 +47,7 @@ export class VoiceContext {
   // speak"; Gilbert Thorne, his leg broken and gone along with the company, had said "Look after yourself" to it
   // (careful-reader-v3-8, #33, #38; impatient-presser-v3-4, P75, P76: OR-10875).
   private static free(campaign: CampaignView, actor: string, company: string): { going?: string; held?: string } {
-    const w = campaign.world, state = w.relates('state') ? w.one('state', actor)?.replace(/^.*__/, '') : undefined;
+    const w = campaign.world, state = this.given(campaign, 'state', actor);
     const bound = w.relates('captured') && w.related('captured').some(r => r.args[1] === actor)
       || !!state && this.captive.has(state);
     return { ...this.holds(campaign, 'travelsWith', actor, company) || this.holds(campaign, 'following', actor, company)
@@ -95,10 +95,15 @@ export class VoiceContext {
   private static owing(campaign: CampaignView, h: Happening): { owing?: string } {
     return h.actor && ['greet', 'address'].includes(h.kind) && Owed.of(campaign).has(h.actor) ? { owing: 'yes' } : {};
   }
+  // What the world gives of someone (their state, their temper), by its own name, without its installation's mark.
+  private static given(campaign: CampaignView, relation: string, actor: string): string | undefined {
+    const w = campaign.world;
+    return w.relates(relation) ? w.one(relation, actor)?.replace(/^.*__/, '') : undefined;
+  }
   // The temper a group has of its own (a place's dwellers: wary, territorial), which colours how it takes anything.
   private static temper(campaign: CampaignView, actor: string): { temper?: string } {
-    const temper = campaign.world.relates('temperament') ? campaign.world.one('temperament', actor) : undefined;
-    return temper ? { temper: temper.replace(/^(.*__)?temper_/, '') } : {};
+    const temper = this.given(campaign, 'temperament', actor);
+    return temper ? { temper: temper.replace(/^temper_/, '') } : {};
   }
   // How they are now, where what they are doing says it (Odile pacing the terrace, fretting for her spiders): it
   // colours a greeting more than their manner does (play 9's Odile, frightened, said "Now then! A new face." as the
@@ -111,8 +116,8 @@ export class VoiceContext {
     grieving: 'grieving', mourning: 'grieving', weeping: 'grieving', angry: 'angry', bitter: 'angry',
     brooding: 'angry' };
   private static mood(campaign: CampaignView, actor: string): { mood?: string } {
-    const state = campaign.world.relates('state') ? campaign.world.one('state', actor) : undefined;
-    const mood = state && this.moods[state.replace(/^.*__/, '')];
+    const state = this.given(campaign, 'state', actor);
+    const mood = state && this.moods[state];
     return mood ? { mood } : {};
   }
   // Their manner as the world says it; or one of Orsino's seven, the same one each time for the same person.

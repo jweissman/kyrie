@@ -24,7 +24,8 @@ const stair = `
     Retract at(gil, hall). Assert at(gil, stair). Retract swept(hall). }
   Goal false.`;
 const start = async () => {
-  const t = await Tiny.start(stair, { party: [{ name: 'Hild', raceId: 'human', classId: 'warrior' }], pages: true });
+  const t = await Tiny.start(stair, { party: [{ name: 'Hild', raceId: 'human', classId: 'warrior' }], pages: true,
+    horizon: ['conflict', 'inhabitants'] });
   return { t, walk: new ToldWalk(t.journey) };
 };
 const flee = (b: Battle): Promise<Command> => {

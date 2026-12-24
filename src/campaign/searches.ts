@@ -24,18 +24,18 @@ export class Searches {
   private static taken(world: World, by: string, company: string): Change[] {
     const has = this.owned(world, company), purse = world.number(ModuleWriter.call('quantity', company, 'gold'));
     return [this.gone('frisked', by, company), ...has.flatMap(([item, member]) => [this.fact('takenOff', item, member),
-      this.fact('handed', item, by)]), ...purse > 0 ? [this.fact('pursed', by, company)] : [],
+      this.fact('handed', item, by)]), ...purse > 0 ? [this.fact('purseHeld', by, company)] : [],
     ...this.moved(world, 'gold', company, by), ...this.moved(world, 'rations', company, by)];
   }
   // all: what they had kept too, and the purse.
   private static returned(world: World, by: string, company: string, all: boolean): Change[] {
     const has = new Set(this.owned(world, by).map(([item]) => item)), kept = this.kept(world, by);
-    const members = this.members(world, company), purse = all && world.test(ModuleWriter.call('pursed', by, company));
+    const members = this.members(world, company), purse = all && world.test(ModuleWriter.call('purseHeld', by, company));
     const owed = world.related('takenOff').filter(r => members.has(r.args[1]!) && has.has(r.args[0]!))
       .map(r => r.args[0]!).filter(item => all || !kept.has(item));
     return [this.gone(all ? 'yieldsUp' : 'givesBack', by, company),
       ...owed.flatMap(item => [this.fact('handed', item, company), ...kept.has(item) ? [this.gone('keeps', by, item)] : []]),
-      ...purse ? [this.gone('pursed', by, company), ...this.moved(world, 'gold', by, company)] : [],
+      ...purse ? [this.gone('purseHeld', by, company), ...this.moved(world, 'gold', by, company)] : [],
       ...this.moved(world, 'rations', by, company)];
   }
   private static moved(world: World, of: string, from: string, to: string): Change[] {

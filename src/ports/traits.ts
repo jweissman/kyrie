@@ -10,6 +10,8 @@ export interface TraitsDomain {
 }
 export class Traits {
   static of(id: string): Trait | undefined { return this.installed().one(id); }
+  // One by the id a module declares it by: canon__far_seeing, its installation's mark before the catalog's own id.
+  static declared(id: string): Trait | undefined { return this.of(id) ?? this.of(id.split('__').at(-1)!); }
   static table(): Readonly<Record<string, Trait>> { return this.installed().table(); }
   private static installed(): TraitsDomain { return Installed.need('traits'); }
 }

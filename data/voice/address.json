@@ -776,6 +776,7 @@
     { "id": "address.asking.1", "when": { "asking": "yes" }, "speech": true, "text": "‘You never said,’ [say|says] {actor}. ‘{question}’" },
     { "id": "address.asking.2", "when": { "asking": "yes" }, "speech": true, "text": "‘I asked you something,’ [say|says] {actor}. ‘{question}’" },
     { "id": "address.asking.3", "when": { "asking": "yes" }, "speech": true, "text": "{Actor} [have|has] not forgotten. ‘{question}’" },
+    { "id": "address.bound.troubled", "when": { "held": "bound", "mood": "troubled", "moment": "first", "kind": "person" }, "speech": true, "text": "‘Get me out of this,’ [say|says] {actor}." },
     { "id": "address.bound.1", "when": { "held": "bound", "kind": "person" }, "text": "{Actor} [turn|turns] to you, as far as {they} can." },
     { "id": "address.bound.2", "when": { "held": "bound", "kind": "person" }, "speech": true, "text": "‘Well?’ [say|says] {actor}. ‘I’m going nowhere.’" },
     { "id": "address.lame", "when": { "held": "lame", "kind": "person" }, "text": "{Actor} [look|looks] up at you, and [do|does] not try to stand." }

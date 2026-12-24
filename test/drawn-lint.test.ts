@@ -14,7 +14,7 @@ const mistaken: BundleSource = {
   resolve(relative: string, from?: string) { return NodeBundleSource.shared.resolve(relative, from); },
   async read(path: string) {
     const text = await NodeBundleSource.shared.read(path);
-    return path.endsWith(gathering) ? text.replace(/(flashpoint\(f_[bcd]\))\n/g, '$1 and at(mob, ?m)\n') : text;
+    return path.endsWith(gathering) ? text.replace(/(Rule riot_breaks [^\n]*)\n/, '$1 and at(mob, ?m)\n') : text;
   },
 };
 describe('kyrie lint of a drawn world', () => {
@@ -27,9 +27,9 @@ describe('kyrie lint of a drawn world', () => {
     const [findings] = Object.values(await KyrLint.worlds(['a1'], mistaken));
     const mob = findings!.filter(f => f.check === 'never-there' && f.message.includes('walk__mob'));
     expect(mob.length).toBeGreaterThan(0);
-    // At each rule's own line, not the mob's.
+    // At the rule's own line, not the mob's (one rule for whichever town the Gathering is at, since 28 December).
     const at = readFileSync(gathering, 'utf8').split('\n').flatMap((l, i) => /^ *Rule riot_breaks/.test(l) ? [i + 1] : []);
-    expect(at).toHaveLength(3);
+    expect(at).toHaveLength(1);
     expect(mob.map(f => /^([\w/.-]+:\d+): /.exec(f.message)?.[1]).sort()).toEqual(at.map(n => `${gathering}:${n}`));
   }, 120000);
 });
