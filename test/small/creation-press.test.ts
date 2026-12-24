@@ -27,10 +27,10 @@ describe('the press each choice of creation is taken by', () => {
     e.choose('specialty', 'abjurer');
     const steps = e.state().steps;
     const held = steps.filter(s => s.press?.kind === 'hold').map(s => s.id);
-    // The first spells and the name held too since OR-2228 (a spell itself still taken or let go at a press), and how
+    // The name held too since OR-2228 (the first spells are no step of the making since DR-383), and how
     // one presents, the one step a press takes, asked first: the making teaches its grammar in turn. The perk last of
     // all since DR-383, after the name.
-    expect(held).toEqual(['you', 'sign', 'calling', 'specialty', 'learn', 'before', 'name', 'perk']);
+    expect(held).toEqual(['you', 'sign', 'calling', 'specialty', 'before', 'name', 'perk']);
     expect(steps.filter(s => !s.press).map(s => s.id)).toEqual(['presenting']);
     expect(steps[0]!.how).toBe('Press one to choose it.');
     const you = steps.find(s => s.id === 'you')!;

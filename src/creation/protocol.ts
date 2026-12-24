@@ -1,3 +1,4 @@
+import type { SpellUse } from './first-hand';
 import type { CreatureGenerationContext } from '../content';
 import type { Transcript } from '../session/play-session';
 import type { Repeat } from '../presentation/press';
@@ -81,9 +82,10 @@ export interface CardFace {
 }
 // A spell a protagonist sets out knowing, as creation shows it: its name, what it does in a short line and in whole
 // (see SpellLines), what the conditions it lays do and the save that resists it, its level (0 a cantrip), its emblem
-// (what it is for: see SpellKinds), and whether the calling teaches it.
+// (what it is for: see SpellKinds), what it serves (FirstHand), and whether the calling teaches it.
 export interface FirstSpell {
-  id: string; name: string; line: string; does: string; rules: string[]; level: number; kind: string; own?: boolean;
+  id: string; name: string; line: string; does: string; rules: string[]; level: number; kind: string;
+  serves: SpellUse[]; own?: boolean;
 }
 
 // A reference entry as creation is given it: its facts and rules, and for a people its words under their heads and the

@@ -30,9 +30,10 @@ const made = () => {
   flow.choose('calling', 'mage');
   const school = Creation.catalog().callings.find(c => c.id === 'mage')!.specializations.find(s => s.id === 'abjurer')!;
   flow.choose('specialty', school.id);
-  for (const id of flow.member.spells!.slice(0, 3)) { flow.choose('learn', id); }
-  for (const id of ['magic_missile', 'armor', 'ward']) { flow.choose('learn', id); }
-  flow.choose('learn', 'learned');
+  // The set given has Mage Armor; the missile and the ward taken in place of the others (CreationSpells).
+  const wanted = ['magic_missile', 'ward'], given = flow.member.spells!.slice(0, 3).filter(id => id !== 'armor');
+  flow.choose('to', 'learn');
+  given.forEach((id, i) => { flow.choose('learn', id); flow.choose('instead', wanted[i]!); });
   return flow.member;
 };
 const fight = () => {

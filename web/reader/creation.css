@@ -192,9 +192,6 @@
   -webkit-box-orient: vertical; text-align: left; max-width: none; }
 .composed .composed-rows { min-height: calc(var(--choice-h) * 5 + 16px); overflow: visible; margin: 0; padding: 0; }
 .composed .composed-rows.many { min-height: 0; }
-/* A hand taken from many (a caster's first spells, seventeen to twenty, two to a line): its sentence in two lines, so
-   that the row that learns them stands clear of the rail's marks at the foot of the page (OR-98's browser check). */
-.composed .composed-col:has(.composed-rows[data-many]) .consider { height: 3em; -webkit-line-clamp: 2; }
 @media (max-width: 760px) {
   /* The step scrolls inside the safe zone (its top margin outside its box: a scroller shows its padding, and the rows
      scrolled up under the sign's sky had shown again above it, at the screen's top: OR-8297's census). */

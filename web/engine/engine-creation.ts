@@ -32,6 +32,8 @@ export interface CreationState {
   edges: CreationEdge[];
   // The life made so far, an instrument beside the making; its stages, a rail apart from the menu; and setting out's
   // second act, the steps to change among (CreationPortrait, OR-2256).
+  // learn: a caster's row that opens the choice of its first spells, given until then (CreationSpells).
+  learn?: { label: string };
   portrait: Portrait; stages: Stage[]; change: typeof CreationPortrait.change;
   // The life made, as its own page will show it once it has set out (EngineHero, DR-377): at setting out, and at a
   // step that goes on to it, so that the page is whole at the press and never waits on an engine making a start ready.
@@ -62,7 +64,8 @@ export class EngineCreation {
     const flow = this.made(), turned = this.turned, origin = flow.circumstance();
     // Each step its page and its ways out, so that a client gone on to a step before the engine's answer draws that
     // step's own (ReaderOpening.pressed), never the step it left.
-    const steps = flow.steps().map((s, i) => ({ ...s, page: CreationPages.of(s, s.id === turned.at ? turned.n : 0),
+    const learn = flow.learn(), asked = [...flow.steps(), ...flow.spells()];
+    const steps = asked.map((s, i) => ({ ...s, page: CreationPages.of(s, s.id === turned.at ? turned.n : 0),
       edges: CreationPages.edges(i > 0, true) }));
     return { steps, edges: CreationPages.edges(steps.length > 0, false),
       // Where the life begins as it stands now (CreationFlow.circumstance, drawn by who the life is), never what a
@@ -73,6 +76,7 @@ export class EngineCreation {
       made: { press: CreationReview.made, how: CreationReview.hows.made, taken: CreationReview.setting },
       portrait: CreationPortrait.of(flow), stages: CreationPortrait.stages(flow), change: CreationPortrait.change,
       ...[flow.current(), flow.next()].includes('go') ? { hero: this.hero(flow) } : {},
+      ...learn ? { learn } : {},
       ...flow.beside(-1) ? { back: flow.beside(-1) } : {} };
   }
   choose(step: CreationChoice, value: string): CreationState {

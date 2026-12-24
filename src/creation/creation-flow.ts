@@ -82,12 +82,12 @@ export type CreationChoice = CreationStepId | 'trade' | 'weapon' | 'place' | 're
 // how one presents), so a client waits for the engine's answer before going on, never showing the next step as it
 // stood before.
 // emblems: each card's emblem is drawn beside its name, whatever the step is drawn as (a school's, a spell's school).
-// many: how many are taken at the step (a caster's first spells), each card a press that takes it or lets it go
-// (picked: those taken), and the last card the one that goes on with them.
+// from: the page it is opened from and goes back to, for a step nobody is asked on the way (a caster's first spells,
+// opened from setting out: CreationSpells).
 export interface CreationStep {
   id: CreationStepId; ask: string; cards: CreationCard[]; chosen?: string; names?: string[]; present: CreationPresent;
-  all?: boolean; write?: string; roll?: string; again?: string; leads?: boolean; emblems?: boolean; many?: number;
-  picked?: string[];
+  all?: boolean; write?: string; roll?: string; again?: string; leads?: boolean; emblems?: boolean;
+  from?: 'go';
   // What the life would set out with at this step unchosen (drawn or defaulted, OR-1684): not shown as chosen, but what
   // a client that takes a step's own answer (the terminal's Enter) takes, as setting out at once does.
   drawn?: string;
@@ -139,6 +139,8 @@ export class CreationFlow {
   // The step the making stands at ('go': setting out), and the hands of names dealt since the people or the way of
   // presenting last changed.
   private at?: CreationStepId | 'go';
+  // The first spell being changed for another, while one is (CreationSpells).
+  private instead?: string;
   private rolls = 0;
   // Who one is, chosen by the player (the owner's playtest, 26 November, OR-1272: ancestry and presentation had shown
   // as chosen before they were): until a step is chosen, none of its cards is marked chosen. So of every step (the
@@ -202,7 +204,7 @@ export class CreationFlow {
   // Whether a step asks anything: one with a single card and no field to write in is not shown, its card simply
   // taken (the reference game's one people: CreationOffers), never a page with one option on it.
   private static asking(step: CreationStep): boolean {
-    return step.cards.length > 1 || !!step.write || !!step.many;
+    return step.cards.length > 1 || !!step.write;
   }
   // How one presents leads too: the names asked next are drawn for it, and the page going on before the engine's answer
   // had shown the hand drawn before (a woman's names) and then swapped in the new (OR-119: the names page flickering).
@@ -214,16 +216,17 @@ export class CreationFlow {
   // Where the making stands: the step asked now (the first until another), or setting out.
   current(): CreationStepId | 'go' {
     const ids = this.steps().map(x => x.id);
-    return this.at === 'go' || (this.at && ids.includes(this.at)) ? this.at : ids[0] ?? 'go';
+    return this.at === 'go' || this.spells().length || (this.at && ids.includes(this.at)) ? this.at! : ids[0] ?? 'go';
   }
   // What each step took, or would set out with unchosen, for the review before setting out (CreationReview).
   review(): Reviewed[] { return CreationReview.review(this.steps(), this.member.name); }
   // The step a step on, or back (from setting out, the last step); back from the first, none.
   beside(by: 1 | -1): CreationStepId | 'go' | undefined {
+    if (this.spells().length) { return this.instead ? 'learn' : 'go'; }
     const ids: (CreationStepId | 'go')[] = [...this.steps().map(x => x.id), 'go'], i = ids.indexOf(this.current());
     return ids[Math.min(ids.length - 1, i + by)];
   }
-  private move(by: 1 | -1) { this.at = this.beside(by) ?? this.at; }
+  private move(by: 1 | -1) { this.at = this.beside(by) ?? this.at; this.instead = undefined; }
   // Where a card chosen at the step asked goes on to: the next step, or back to setting out where it was revised.
   next(): CreationStepId | 'go' {
     const here = this.current();
@@ -303,7 +306,7 @@ export class CreationFlow {
           .map(x => ({ id: x.id, name: x.name, line: x.line, text: x.text, emblem: x.id,
           ...x.figure ? { figure: x.figure } : {}, ...x.art ? { art: x.art } : {}, ...CreationFlow.said(x),
           ...CreationFlow.has(CreationEntries.calling(x)) })) }),
-      ...this.specialty(), ...this.spells(),
+      ...this.specialty(),
       // Every kind of life at once, each said by what it is and beside it the reference's entry (the owner, 18
       // November, OR-88: "it's reasonable to show all of them rather than force multiple pages… some indication from
       // the encyclopedia of what the choice means"); then the trade within it, asked in its own words (OR-90).
@@ -362,20 +365,20 @@ export class CreationFlow {
     return [{ id: 'specialty', ask, present: 'list', all: true, emblems: true, ...this.mine('specialty', m.traits?.[0]), cards: calling.specializations
       .map(t => ({ id: t.id, name: t.name, emblem: t.id, ...t.line ? { line: t.line } : {},
         ...t.text ? { say: t.text } : {}, ...forbids.includes(t.id) ? { shut: 'Not for your people' } : {},
-        ...CreationFlow.has(CardDraw.marked(c, { ...CreationFlow.way(t), ...CreationSpells.shown(t,
+        ...CreationFlow.has(CardDraw.marked(c, { ...CreationEntries.way(t), ...CreationSpells.shown(t,
           calling.name.toLowerCase(), m) }, t.difficult)) })) }];
   }
-  // The first spells, chosen, where the art is asked (see CreationSpells).
-  private spells(): CreationStep[] {
-    const m = this.member;
-    return this.specialty().length ? CreationSpells.steps(m, this.catalog.callings.find(x => x.id === m.classId)) : [];
+  // The first spells changed, where whoever plays has asked to at setting out (CreationSpells): the page asked, none
+  // while the making stands anywhere else.
+  spells(): CreationStep[] {
+    return CreationSpells.asked({ at: this.at, instead: this.instead }, this.member, this.calling(),
+      CreationFlow.hints);
   }
+  // The row at setting out that opens it.
+  learn(): { label: string } | undefined { return CreationSpells.row(this.member, this.calling()); }
+  private calling() { return this.catalog.callings.find(x => x.id === this.member.classId); }
   static readonly asks: Record<string, string> = { mage: 'Which art did you learn?', cleric: 'What does your god keep?',
     mystic: 'Where does your mind reach?' };
-  // A way as the reference has it (the spells one who takes it sets out knowing listed under it: CreationSpells.shown).
-  private static way(t: Catalog['callings'][number]['specializations'][number]): CreationEntry {
-    return { facts: t.entry?.facts ?? [], rules: t.rules?.length ? t.rules : t.entry?.rules ?? [] };
-  }
   // The trade within the kind of life chosen (once it is chosen), asked in the kind's own words ("What did you do on
   // the water?"), a hand of them at a time, the one best suited to the calling first (the calling's own, where it has
   // one of the kind).
@@ -400,8 +403,7 @@ export class CreationFlow {
   // named it, not the trade filled in for it. Why the life came is the world's to give at setting out, not told here.
   life(): string[] {
     const catalog = this.catalog, m = this.member, people = catalog.ancestries.find(a => a.id === m.raceId);
-    const calling = catalog.callings.find(c => c.id === m.classId);
-    const special = calling?.specializations.find(t => t.id === m.traits?.[0]);
+    const calling = this.calling(), special = calling?.specializations.find(t => t.id === m.traits?.[0]);
     const held = m.weapon ?? (calling && CreationRules.best(calling.weapons, m, catalog)?.id);
     const weapon = calling?.weapons.find(w => w.id === held);
     const origin = this.asked ? this.setting.origins?.find(o => o.id === this.origin) : undefined;
@@ -414,6 +416,7 @@ export class CreationFlow {
       ...origin ? [`${Words.upper(origin.title.replace(/\.$/, ''))}.`] : [],
       ...life && !this.traded ? [`Before this, ${life.name.toLowerCase()}.`] : was
         ? [`Once ${Words.article(BackgroundCatalog.called(was, m.pronouns).toLowerCase())}.`] : [],
+      ...this.learn() ? [`${Words.listed(CreationSpells.known(m, calling))} by heart.`] : [],
       CreationFlow.hand(catalog.standings?.find(x => x.id === m.standing)?.carries ?? weapon?.name.toLowerCase())];
   }
   // What is in hand as setting out tells it: the standing's own (a commoner's knife), else the calling's weapon.
@@ -428,22 +431,27 @@ export class CreationFlow {
     // Back to a step done: from setting out, a step revised comes back to it (OR-1975); from a step on the way (the
     // stages' rail, OR-2256), the making goes on from there as before.
     if (step === 'to') {
-      if (this.steps().some(x => x.id === value)) { this.revising = here === 'go'; this.at = value as CreationStepId; }
+      if (value === 'learn' ? !this.learn() : !this.steps().some(x => x.id === value)) { return; }
+      this.revising = here === 'go' && value !== 'learn'; this.instead = undefined; this.at = value as CreationStepId;
       return;
     }
     if (step === 'roll') { if (here === 'trade') { this.dealt++; } else { this.rolls++; } return; }
     if (step === 'face') { this.turned.add(value); return; }
     // A card shut is not taken (a way the people may not take, a spell that would leave none of the art).
-    if (step === here && this.steps().find(x => x.id === here)?.cards.find(c => c.id === value)?.shut) { return; }
-    // At a step of many, a card is taken or let go and the flow stays; its last card goes on (see CreationSpells).
-    if (step === here && CreationSpells.is(step)) {
-      if (value === CreationSpells.done) { this.onward(); return; }
-      CreationSpells.settle(this.member, this.catalog, value);
-      return;
-    }
+    if (step === here && [...this.steps(), ...this.spells()]
+      .some(x => x.id === here && x.cards.some(c => c.id === value && c.shut))) { return; }
+    if (step === here && CreationSpells.is(step)) { this.spell(value); return; }
     // A card chosen at the step asked goes on to the next; a name being written, or a choice behind Details, does not.
     if ((step === here && step !== 'name') || (step === 'drawn' && here === 'name')) { this.settled(step, value); this.onward(); return; }
     this.settled(step, value);
+  }
+  // At the first spells: one to be changed asks what in its place, one taken comes back to them, and Keep these goes
+  // back to setting out.
+  private spell(value: string) {
+    const out = this.instead;
+    if (out) { CreationSpells.settle(this.member, this.calling(), out, value); }
+    this.instead = out || value === CreationSpells.kept ? undefined : value;
+    this.at = this.instead ? 'instead' : value === CreationSpells.kept ? 'go' : 'learn';
   }
   // And a card held that the life is no longer dealt (a calling changed from a mage's) is let go.
   private settled(step: CreationChoice, value: string) {

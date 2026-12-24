@@ -70,28 +70,35 @@
 .hero-page .creation-edge { left: 44%; padding: 0 var(--safe-r) var(--safe-b) clamp(24px, 4vw, 56px); }
 .hero-page:has(.creation-edge) .hero-col { padding-bottom: calc(var(--safe-b) + 44px); }
 .composed.hero-page .composed-how { margin-top: 6px; }
+/* A caster's has a line and a row more (its spells, and the choosing of others): the sentence of what they are like is
+   left to play and the bars are lower, so that the three figures of a fight stay in sight. */
+.composed.hero-page:has(.hero-known) .hero-like { display: none; }
+@media (min-width: 1024px) and (orientation: landscape) {
+  .composed.hero-page:has(.hero-known) .hero-bar { --tall: clamp(48px, 7vh, 110px); }
+}
 
-/* On an upright or narrow page the likeness is a band over the rest, as a conversation's is, whatever room is left. */
+/* On an upright or narrow page the likeness is a band over the rest, as a conversation's is, whatever room is left: a
+   sixth of the page at the least, where a caster's spells and the row that changes them want the rest. */
 @media (max-width: 1023px), (orientation: portrait) {
-  .hero-page { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(22%, 1fr) auto; }
+  .hero-page { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(16%, 1fr) auto; }
   .hero-page:not(:has(> .slot > .sitter)) { grid-template-rows: minmax(0, 1fr); }
   .hero-page .sitter { grid-row: 1; height: auto; min-height: 0; }
-  .hero-page .hero-col { grid-column: 1; grid-row: 2; height: auto; max-height: calc(var(--frame-h) * .78); max-width: none;
-    justify-content: flex-start; padding: 12px var(--safe-r) var(--safe-b) var(--safe-l); }
+  .hero-page .hero-col { grid-column: 1; grid-row: 2; height: auto; max-height: calc(var(--frame-h) * .84); max-width: none;
+    justify-content: flex-start; padding: 8px var(--safe-r) var(--safe-b) var(--safe-l); }
   .hero-page:not(:has(> .slot > .sitter)) .hero-col { grid-row: 1; max-height: none; padding-top: var(--safe-t); }
   .hero-like { margin-top: 6px; font-size: 16.5px; line-height: 1.4; }
-  .hero-bars { margin-top: 10px; }
-  .hero-bar { --tall: 68px; }
+  .hero-bars { margin-top: 4px; }
+  .hero-bar { --tall: 42px; }
   .hero-said { margin-top: 8px; font-size: 14.5px; }
   .hero-page dl { gap: 0 12px; }
   .hero-page dd { font-size: 18px; }
-  .hero-page .hero-figures { padding-top: 10px; }
-  .hero-made { font-size: 14px; }
-  .hero-page .hero-menu, .composed.hero-page .composed-rows { margin-top: 14px; }
+  .hero-page .hero-figures { margin-top: 0; padding-top: 6px; }
+  .hero-made { font-size: 14px; line-height: 1.35; }
+  .hero-page .hero-menu, .composed.hero-page .composed-rows { margin-top: 10px; }
   /* At setting out the stages stand over the name and the way back under the rows: the sentence of what they are like
      is left to play, so that the three figures of a fight are in sight with no scrolling. */
   .composed.hero-page .hero-like { display: none; }
-  .hero-page .stages-rail { padding-bottom: 8px; }
+  .hero-page .stages-rail { padding-bottom: 4px; }
   .hero-page .creation-edge { left: 0; padding-left: var(--safe-l); }
 }
 @media (prefers-reduced-motion: reduce) { .hero-bar i { transition: none; } }
