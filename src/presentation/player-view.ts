@@ -17,6 +17,7 @@ import { Agency } from '../campaign/agency';
 import { ActionTime } from '../time';
 import { ChoiceWording } from './choice-wording';
 import { Masked, type Unnamed } from './masked'; import { RowPerson } from './row-person';
+import { ActIndex } from './act-index'; import { CampaignReading } from './campaign-reading';
 import { Frozen } from '../frozen'; import { Costs } from '../costs'; import { Chronicle } from './chronicle';
 import { CompanyKnowledge } from './company-knowledge';
 import { CompanyMap } from './company-map'; import { Undertakings } from './undertakings';
@@ -144,7 +145,7 @@ export class PlayerView {
   }
   private static list(campaign: CampaignView, offered: readonly Operator[]) {
     const world = campaign.world, unnamed = Masked.unnamed(world), actor = campaign.playerActor ?? '';
-    const here = ChoiceWording.here(campaign), you = RowPerson.you(campaign);
+    const here = ChoiceWording.here(campaign), who = CampaignReading.player(campaign);
     // Nothing can be done to someone the company does not see.
     const seen = world.module.seen ? offered.filter(a => this.sees(world, actor, a)) : offered;
     const visible = OwnWords.unasked(world.module, seen);
@@ -154,7 +155,7 @@ export class PlayerView {
       // A measure its label says ("Ask {healer} for {service}, {fee(service)} coin") is said by what it is bound to.
       // Choices are grounded with every name; a place the company has not learned is said as it is seen, someone known
       // as something while that holds as that (the Book of Faces' BOF-01: "Talk to Tibb" beside "an old man").
-      const yours = RowPerson.name(campaign, row.action, you), at = { unnamed, ...here ? { here } : {} };
+      const yours = who && this.yours(campaign, row.action, who), at = { unnamed, ...here ? { here } : {} };
       row.choice.name = PlayerView.worded(campaign, row.action, row.choice.name, at);
       if (yours !== undefined) {
         row.choice.keyed = row.choice.name;
@@ -173,6 +174,12 @@ export class PlayerView {
     // plate, each drawn with a stylus: The Patient Star's P4, the audit's F7) it is two.
     const said = new Set<string>();
     return rows.filter(row => { const key = this.alike(world, row); return !said.has(key) && !!said.add(key); });
+  }
+  // A row's words where the one who plays stands in it (OR-10997), its other places filled as every row's are.
+  private static yours(campaign: CampaignView, action: Operator, who: { you: string; lone: boolean }) {
+    const schema = ActIndex.of(campaign.schemaList).get(action.schema);
+    const said = schema && RowPerson.said(schema, action, who);
+    return said === undefined ? undefined : campaign.operators.reworded(schema!, said, action.bindings!, who.you);
   }
   private static worded(campaign: CampaignView, action: Operator, name: string,
     { unnamed, here }: { unnamed: readonly Unnamed[]; here?: string }): string {

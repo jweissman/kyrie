@@ -73,6 +73,12 @@ export class CampaignReading {
   static same(a: readonly unknown[], b: readonly unknown[]): boolean {
     return a.length === b.length && a.every((x, i) => x === b[i]);
   }
+  // Who plays, by the member they are in the world (not the company that acts), and whether they have come alone.
+  static player(campaign: CampaignView): { you: string; lone: boolean } | undefined {
+    const ids = campaign.readout.partyIds;
+    const you = ids[0] === undefined ? undefined : EntityIndex.of(campaign.module.entities).bodied(ids[0])?.id;
+    return you === undefined ? undefined : { you, lone: ids.length === 1 };
+  }
   // A member's pronouns as the world gives them: their own; the ones they had before they joined (joinedAs); or the
   // company's, for whoever began it, as creation says the hero's of it (VoiceContext.pronoun). With Aled or Wenna
   // along, "she, her" had been "they" on the hero's own sheet (careful-reader-v3-8, #44, #45, #90: OR-10879).

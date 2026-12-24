@@ -20,7 +20,6 @@ import { PlayerView, type PlayerSnapshot } from '../presentation/player-view'; i
 import type { CampaignView } from '../campaign-view';
 import { Withheld } from './withheld'; import { LightLeft } from './light-left'; import { Wandering } from './wandering';
 import { DangerSense } from '../presentation/danger-sense'; import { WayPast } from '../presentation/way-past';
-import { RowPerson } from '../presentation/row-person';
 import { FightHelp } from '../presentation/fight-help';
 import { ChoiceGrouping } from './choice-grouping'; import type { Grouped } from '../presentation/grouping-types';
 import { Carriers } from '../presentation/carriers';
@@ -37,6 +36,7 @@ import { ScreenPrices } from './screen-prices';
 import { TopicGrounds } from './topic-grounds';
 import { WaresStacked } from './wares-stacked'; import { InstalledBy } from '../installed-by';
 import { ChoiceWording } from '../presentation/choice-wording'; import { CompanySenses } from '../presentation/company-senses';
+import { CampaignReading } from '../presentation/campaign-reading';
 
 // Builds the renderer-independent game screen from the authoritative campaign. Pure: same campaign, same screen.
 export class ScreenModel {
@@ -87,7 +87,7 @@ export class ScreenModel {
     const grouped = ChoiceGrouping.group(Withheld.rows(campaign, frame.rows), { present, names, prices, passageOf, fees,
       tell: ScreenModel.tell, news: knowing.news(frame.rows), bearer,
       offTrail: knowing.offTrail.bind(knowing), ...Exposure.of(world),
-      ...view.party.length === 1 ? { solo: true } : {}, ...RowPerson.of(campaign),
+      ...view.party.length === 1 ? { solo: true } : {}, ...CampaignReading.player(campaign),
       world, reckon: DangerSense.reckon.bind(DangerSense, campaign), worn: Carriers.worn(campaign),
       holder: Carriers.holder.bind(Carriers, campaign), past: WayPast.met.bind(WayPast, campaign),
       odds: ChoiceWording.of.bind(ChoiceWording, campaign),

@@ -1,6 +1,4 @@
-import { EntityIndex, type Operator, SecondPerson } from 'kyr-lang';
-import type { CampaignView } from '../campaign-view';
-import { ActIndex } from './act-index';
+import { type Operator, SecondPerson } from 'kyr-lang';
 
 interface Company { party: readonly { id: string }[] }
 // How a row is said of the one who plays (OR-10997, by the means of DR-383): the act's own words are read with their
@@ -10,23 +8,13 @@ interface Company { party: readonly { id: string }[] }
 // and the player is "you" or "yourself" where they cannot be left out. A row's id and command are made of the row's
 // words before this (PublicChoice.keyed, ActTree.insert), so that they are the same whoever plays.
 export class RowPerson {
-  // Who plays, by the member they are in the world, not the company that acts.
-  static you(campaign: Pick<CampaignView, 'module' | 'readout'>): string | undefined {
-    const first = campaign.readout.partyIds[0];
-    return first === undefined ? undefined : EntityIndex.of(campaign.module.entities).bodied(first)?.id;
-  }
-  static of(campaign: Pick<CampaignView, 'module' | 'readout'>): { you?: string } {
-    const you = this.you(campaign);
-    return you === undefined ? {} : { you };
-  }
-  // A row's words where the one who plays stands in it; nothing where they do not.
-  static name(campaign: CampaignView, action: Operator, you: string | undefined): string | undefined {
-    const b = action.bindings, schema = b && ActIndex.of(campaign.schemaList).get(action.schema);
-    if (!b || !schema || you === undefined || !Object.values(b).includes(you)) { return undefined; }
+  // An act's words where the one who plays stands in it (its rule's, its other places still unfilled); nothing where
+  // they do not.
+  static said(schema: Operator, action: Operator, at: { you: string; lone: boolean }): string | undefined {
+    const b = action.bindings;
+    if (!b || !Object.values(b).includes(at.you)) { return undefined; }
     const called = action.called?.findIndex(c => c.text === action.name) ?? -1;
-    const words = this.words(schema.called?.[called]?.text ?? schema.name, b,
-      { you, lone: campaign.readout.partyIds.length === 1 });
-    return campaign.operators.reworded(schema, words, b, you);
+    return this.words(schema.called?.[called]?.text ?? schema.name, b, at);
   }
   // A rule's words with the one who plays marked where they stand in them (SecondPerson.worded says them).
   static part(text: string, b: Record<string, string>, you: string): string {
