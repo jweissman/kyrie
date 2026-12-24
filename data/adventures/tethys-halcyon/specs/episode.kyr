@@ -28,8 +28,8 @@ Module halcyon_episode "Tethys: The Ship That Answered, from a clamped hatch to 
     Expect state(shuttle, free).
     Expect choice "To the landing pad on Tethys IV".
   }
-  // DR-393: the show watched at the Comet, asked about, and heard again behind the Gloriana's last hail.
-  Spec westernesse "Westernesse watched on the set over the bar is Sully's to argue about, and is heard behind the last hail"
+  // DR-393: the show watched at the Comet, asked about, and heard again before the Gloriana's last hail.
+  Spec westernesse "Westernesse watched on the set over the bar is Sully's to argue about, and is heard before the last hail"
     seed "halcyon-westernesse" {
     Roll pass.
     Play "Cut the clamp's lock", "To the station concourse", "To the Gilded Comet".
@@ -38,5 +38,11 @@ Module halcyon_episode "Tethys: The Ship That Answered, from a clamped hatch to 
     Expect viewed(party, a_fever_on_the_green).
     Play "Talk to Sully", "Ask Sully whether Westernesse was ever a real place".
     Expect knows(party, westernesse_record).
+    Play "To the station concourse", "To Halcyon's docking ring", "To the landing pad on Tethys IV",
+      "Into the survey outpost", "To the outpost laboratory", "Bring the outpost's core back up",
+      "To the outpost airlock", "Out to the landing pad on Tethys IV", "To Halcyon's docking ring",
+      "To the station concourse", "To station operations", "Talk to Chief Okafor", "Tell Okafor".
+    Expect overheard(party).
+    Expect state(shuttle, hailed).
   }
 }
