@@ -69,18 +69,26 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
     In: somebody living by a lake
     Test: is come to, asked, and helped: the false tokens
 
-  @OR-11112 @P2 @requirement
-  Scenario: The page leads to a person with a choice in them, never to one of its ways
-    Wanted: Where what may be said to somebody would end a situation in more than one way (the market's man told who
-      casts the tokens, or shown his sister's scarf), the page leads to them and marks none of the ways as the one to
-      take. Today it leads with one, and a life that follows the page takes it: of five lives set down by a lake with
-      the false tokens in it, all five showed the scarf; and all five had given the fisher up while a question stood
-      before the scarf. Acceptance: such a talk led to with no way in it marked; led lives that try each way in turn
-      meet two ends of the false tokens in five countries | the brick builder's reading, 28 December (OR-11111)
-    Status: open (28 Dec)
-    How: Leaves.swaying, what is owed, and Affordances (within.sways), asked whether another act of the same talk ends the same
-      situation (the incidents each act serves are known: Situations)
-    When: M22-beta, Game
+  @OR-11112
+  Scenario: Where a story may end one way or another, every end stands as a row and none is gold (OR-11112)
+    Spec: test/small/story-ends.test.ts
+    In: a story that may end one way or another
+    Test: has every end led to, and none in gold nor what a talk is led to for: false-tokens
+
+  Scenario: An aim that comes to a choice of ends says that how it ends is the player's to choose (OR-11112)
+    Spec: test/small/story-ends.test.ts
+    In: a story that may end one way or another
+    Test: says so where its aim is followed and nothing here is its one step
+
+  Scenario: Come back to for the aim it left, a story's ends are led before any way on (OR-11112)
+    Spec: test/small/story-ends.test.ts
+    In: a story that may end one way or another
+    Test: leads its ends before any way on, come back to for the aim it left
+
+  Scenario: Two who keep to the page and take different rows of it bring one story to different ends (OR-11112)
+    Spec: test/small/story-ends.test.ts
+    In: a story that may end one way or another
+    Test: comes to different ends for two who keep to the page and take a different row of those it leads with: peat-man
 
   @OR-11113
   Scenario: A trouble somebody of a town knows of is brought up to a company that has not asked, with the row that takes it up (OR-11113)

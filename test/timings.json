@@ -2752,6 +2752,7 @@
     "test/small/walker-warned-off.test.ts": 1255,
     "test/small/aim-besides.test.ts": 900,
     "test/small/bricks.test.ts": 3100,
-    "test/small/trouble-brought-up.test.ts": 2600
+    "test/small/trouble-brought-up.test.ts": 2600,
+    "test/small/story-ends.test.ts": 6100
   }
 }

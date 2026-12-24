@@ -37,7 +37,32 @@ export class Leaves {
   // What a place offers of itself: its own act; or, while its wild has something to come on, an hour off the tracks
   // (exploring.kyr), done as often as it is offered.
   static offered(choices: Choice[], r: Reading): Why[] {
-    return this.owned(choices, r) ? ['own'] : choices.some(c => r.schema.get(c.command ?? '') === 'explore') ? ['explore'] : [];
+    return [...choices.some(c => r.ends?.has(c.command ?? '')) ? ['ends' as const] : [], ...this.owned(choices, r) ? ['own' as const]
+      : choices.some(c => r.schema.get(c.command ?? '') === 'explore') ? ['explore' as const] : []];
+  }
+  // The first act on somebody with nothing to say, and each other that is an end (the heifer's fine paid, or begged off
+  // her keeper).
+  static ends(s: SceneSubject, at: { gentle: Choice; whys: Why[]; r: Reading },
+    make: (c: Choice, at: { subject: string; kind: Kind; r: Reading; whys: Why[] }) => Candidate): Candidate[] {
+    const { gentle, r } = at, of = { subject: s.id, kind: 'act' as const, r }, whys: Why[] = ['ends'];
+    return [make(gentle, { ...of, whys: at.whys }), ...s.choices.filter(c => c !== gentle && c.command && !c.disabled
+      && r.ends?.has(c.command)).map(c => make(c, { ...of, whys }))];
+  }
+  // What is done about somebody beside their talk is the place's own, until it is done, or an end.
+  static deed(c: Choice, r: Reading): Why[] {
+    return r.ends?.has(c.command!) ? ['ends'] : r.done.has(c.command!) ? [] : ['own'];
+  }
+  // The acts an opener opens; and those that it may be led for, never what would end a story here one way of several,
+  // unless it answers what is asked of the company.
+  static within(opener: Choice, r: Reading): { all: Choice[]; leaves: Choice[] } {
+    const all = Attending.all(opener.children ?? []).filter(c => c.command && !c.disabled);
+    return { all, leaves: all.filter(c => !!c.answer || !r.ends?.has(c.command!)) };
+  }
+  // The ends a story here may come to, had by more rows than one (the lines cut, or a stake driven beside them; the
+  // heifer paid for to her keeper, or let out by night), are led side by side or not at all (OR-11112).
+  static sided(c: Candidate, all: readonly Candidate[]): Candidate {
+    const ends = c.whys.includes('ends') && !c.together ? all.filter(x => x.whys.includes('ends') && !x.together) : [];
+    return ends.length > 1 && ends.length < 4 ? { ...c, together: ends.map(x => x.choice) } : c;
   }
   // The acts here that are an author's own changes (Glance.changes); in a wild beside a town, not on its green, what
   // grows there is the place's own too.
@@ -48,7 +73,7 @@ export class Leaves {
   }
   static owned(choices: Choice[], r: Reading): Choice | undefined {
     return choices.find(c => c.command && (c.own || r.authored.has(c.command)) && !r.speakers.has(c.command)
-      && !r.done.has(c.command));
+      && !r.done.has(c.command) && !r.ends?.has(c.command));
   }
   // Offered by the last act where the company stayed (Reading.opened): its command, or one of the acts it opens
   // (Candidate.opened, kept in sight under any lens: LensKept).

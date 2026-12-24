@@ -71,7 +71,7 @@ export class AimContinuity {
     // (the weir route's drain: the centipede there, the old buck rat beyond it, is Guarded's to say).
     const world = AimAside.standing(campaign, screen, lead), led = { ...at, lead, world };
     const demand = this.demand(campaign, screen, led);
-    const early = this.first(campaign, screen, led, demand); if (early) { return early; }
+    const early = this.first(campaign, screen, led, demand) ?? this.forked(campaign, at); if (early) { return early; }
     // A way gold by the glance's reading is the step only where it goes on the lead's way, when it goes back to a
     // place already been to (AT-14: from the back-stone the gold had led back to the chamber the lead had come from,
     // and the two pointed at each other) or where another way offered here does go on it (AT-15: from the chamber,
@@ -140,6 +140,16 @@ export class AimContinuity {
     const within = world.within ? this.inward(campaign, screen, { acts, eligible, lead, cands, world }) : undefined;
     if (within?.continuance.kind === 'gilded') { return within; }
     return this.stopped(campaign, { ...at, screen, lead });
+  }
+  // Where all there is to do here for the aim is to end it, one way or another (OR-11112), each end is led before all
+  // else and none in gold, and that is said: a life that had taken up what it owed the turf-cutter was led out of his
+  // hut to the wood's edge and in again, to and fro.
+  private static forked(campaign: CampaignView, at: Led): Said | undefined {
+    if (!AimAdvances.forked(campaign, PlayerFrame.of(campaign).rows)) { return undefined; }
+    const ends = at.cands.filter(c => !c.held && !c.barred && c.whys.includes('ends')).map(c => at.acts
+      .find(a => a.choice === c.choice) ?? Promotion.ledFor(c, 'ends')), rest = at.acts.filter(a => !ends.includes(a));
+    return { acts: [...ends, ...rest].slice(0, Promotion.all).map(a => AimBesides.plain(a)),
+      continuance: { kind: 'frontier', said: AimAside.forked } };
   }
   // Nothing here acts on the aim's step: what stands, said.
   private static stopped(campaign: CampaignView, at: Led & { screen: Screen; lead: AimLead }):

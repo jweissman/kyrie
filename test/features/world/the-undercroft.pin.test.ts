@@ -123,7 +123,8 @@ ${given}  }
 // world keeps: talked round through the boards (she lifts the beam, owning her fright), answered with the shrine's
 // office (she lifts it and blesses the company), or left, the company out by the old way past the rat in its broken
 // arch (the first fight, met looking for the way out), the keeper come round to in the shrine. At every move the gold
-// keeps its contract (GoldBreach).
+// keeps its contract (GoldBreach). Staged contested, as every opening is in play (StockOpenings): there the opening's
+// own drama leads, and how the keeper is answered is no fork left unled (OR-11112).
 describe("the undercroft's knot", () => {
   const shrine = `Module t "A shrine in a storm" {
   Place cellar "the undercroft" is room at 0, 0 underground.
@@ -132,7 +133,7 @@ describe("the undercroft's knot", () => {
   Place forecourt "the forecourt" is room at 2, 0 underground.
   Passage on "the low way" is passage between passage and forecourt.
   Passage lane "the lane up to the shrine" is passage between forecourt and shrine.
-  Initially Assert unlit(cellar).
+  Initially Assert unlit(cellar). Initially Assert contested(cellar).
   Company party "You" of 1 at cellar.
   Person samwise "Samwise" at shrine { Role "priestess of Lugh". Peaceable. }
   Person cai "Brother Cai" nowhere { Role "the shrine's novice". Pronouns he. Peaceable. Ancestry human. Calling monk. }

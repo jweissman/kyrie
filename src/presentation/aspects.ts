@@ -34,9 +34,9 @@ export class Aspects {
   // Reasons a row is led for that promise nothing by themselves, whatever doing it would bring: the place's own act, a
   // sign noticed, a thing not looked at yet or the first try at a way barred, the way out of a site gone through. Each
   // had been exploration, "worth a look", and Look had opened on a list of looks that brought nothing (OR-8305). They
-  // rank as they always have (weighs).
+  // rank as they always have (weighs). So do the ends a story may come to, the player's to choose (OR-11112).
   static readonly looked: readonly Why[] = ['own', 'sign', 'unlooked'];
-  private static readonly led: readonly Why[] = [...this.looked, 'out'];
+  private static readonly led: readonly Why[] = [...this.looked, 'out', 'ends'];
   // A fight or a trap the company can see is a danger whatever it is led for, and so is a way with something heard in
   // there (Marks: a band that can be drawn out): the company has perceived it, so the way says so in red (M22's sites
   // audit: the way into a band was told only in the room's prose, unmarked); and so is a way whose mouth shows that

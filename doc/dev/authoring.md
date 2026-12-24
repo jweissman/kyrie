@@ -245,7 +245,9 @@ one part's forms; `data/openings/oubliette/opening.scene` is the fullest example
    ```
 
    Each line is an incident: its words; `of` whom; `after` which other incidents; `resolved when`. `core` marks the
-   incident that must be resolved; `turn:` and `done when` close it; `left:` says what stands where it is given up.
+   incident that must be resolved; `turn:` and `done when` close it; `left:` says what stands where it is given up. A
+   core `resolved when` one thing `or` another, each of them some act's doing, is a choice of ends: the page has a row
+   for each, and none of them in the aim's gold (OR-11112).
 4. **`## Aims`**: `id: what the company is told; when <words>; toward <place or thing>`. Each lowers to an
    `Objective`.
 5. **`## Places`, `## Ways`, `## Things`, `## Cast`**: the sets and the people. A way is `<its words>: a stair from the

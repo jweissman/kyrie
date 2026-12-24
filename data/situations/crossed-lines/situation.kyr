@@ -59,7 +59,7 @@ Module crossedlines "The crossed lines" {
   // Walked away from once told of it, it stands as they left it, theirs to come back to.
   Rule lines_left when knows(party, lines_told) and not at(party, home) and not at(party, water) and not staked(keeper) and not cut(keeper) and not linesLeft(keeper) { Assert linesLeft(keeper). }
   Situation lines "The crossed lines" at home {
-    Incident quarrel "the lines laid over each other" of keeper resolved when staked(keeper) or cut(keeper).
+    Core quarrel "the lines laid over each other" of keeper resolved when staked(keeper) or cut(keeper).
     Core word "word brought back" of keeper after quarrel resolved when answered(keeper).
     Turn "the lines are parted" when staked(keeper) or cut(keeper).
     Done when answered(keeper) or linesLeft(keeper).

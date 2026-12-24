@@ -24,9 +24,16 @@ export class HonestPlayer {
   // What has been tried at a look the page opened (a riddle's rows), so that the next try is the next row.
   private readonly tried = new Set<string>();
   // passes: the rows this player leaves be, by their choice (an aim offered that they would rather not take up).
-  constructor(readonly s: PlaySession, private readonly passes?: RegExp) { this.g = Glanced.of(s); }
+  // nth: which they take where the page leads with several ends of a story and with none of them first (OR-11112).
+  constructor(readonly s: PlaySession, private readonly passes?: RegExp, private readonly nth = 0) {
+    this.g = Glanced.of(s);
+  }
   get glanced(): Glanced { return this.g; }
-  private get lead() { return this.g.glance.acts.find(a => !this.passes?.test(a.choice)); }
+  private get lead() {
+    const acts = this.g.glance.acts.filter(a => !this.passes?.test(a.choice));
+    return acts[0]?.why === 'ends' ? this.taken(acts.filter(a => a.why === 'ends')) : acts[0];
+  }
+  private taken<T>(ways: readonly T[]): T | undefined { return ways[this.nth % ways.length]; }
   // Takes the page's lead, once; false when the page leads with nothing new.
   async step(): Promise<boolean> {
     const g = this.g, lead = this.lead, here = this.s.campaign.world.one('at', 'party') ?? '';
@@ -60,7 +67,7 @@ export class HonestPlayer {
       if (want && !gold.length && want === lead.command) { this.log.push(`  does: ${lead.label}`); await this.perform(want); return true; }
       const shown = TalkFocus.of(replies, { ...lead.for ? { led: lead.for } : {}, asked: [],
         weighty: g.screen.weighty ?? [] }).salient;
-      const pick = gold[0] ?? shown[0];
+      const pick = gold[0] ?? this.taken(shown);
       if (!pick?.command) { this.log.push('  nothing to say'); return false; }
       // A keeper led for no more than being there, with nothing but goods to talk of, is left by the way out: one who
       // follows the page buys what they want, not the first of the shelf for ever (OR-10378: eight torches, six candles

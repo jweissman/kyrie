@@ -1,6 +1,7 @@
 import { Carriers } from './carriers';
 import type { CampaignView } from '../campaign-view';
 import type { Objective, Operator } from 'kyr-lang';
+import { InstalledBy } from '../installed-by';
 import { Acts, Processes } from '../process';
 import { Undertakings } from './undertakings';
 import { AimLeads } from './aim-leads';
@@ -16,7 +17,24 @@ export class AimAdvances {
   // (Of another aim held, where one is given: what the talk sets apart as weighty, see TalkWeight.)
   static of(campaign: CampaignView, rows: readonly { choice: { id: string }; action: Operator }[],
     def = Undertakings.followed(campaign)): Set<string> {
-    return this.possible(campaign, rows, this.advancing(campaign, rows, def));
+    const led = this.advancing(campaign, rows, def);
+    for (const r of this.ends(campaign, rows, led)) { led.delete(r.choice.id); }
+    return this.possible(campaign, rows, led);
+  }
+  // One of the ends a story may come to is for the player to choose, and never the aim's step (OR-11112).
+  private static ends(campaign: CampaignView, rows: readonly { choice: { id: string }; action: Operator }[],
+    led: ReadonlySet<string>) {
+    return rows.filter(r => led.has(r.choice.id) && Processes.ending(campaign, r.action));
+  }
+  // Whether all there is to do here for the aim followed is to end it, one way or another: the ends offered are of its
+  // own story, or bring about what it waits on, and nothing else here does.
+  static forked(campaign: CampaignView, rows: readonly { choice: { id: string }; action: Operator }[]): boolean {
+    const def = Undertakings.followed(campaign);
+    const ends = def ? rows.filter(r => Processes.ending(campaign, r.action)) : [];
+    if (!def || !ends.length) { return false; }
+    const led = this.advancing(campaign, rows, def), story = InstalledBy.of(def);
+    return ends.some(r => led.has(r.choice.id) || (!!story && r.action.identity?.installation === story))
+      && [...led].every(id => ends.some(r => r.choice.id === id));
   }
   // Never a check the engine reads beyond the company, where an act offered beside it changes what it must beat (the
   // oubliette's last match "beyond you", gold, and the back turned to the draught that brings it within reach plain:
