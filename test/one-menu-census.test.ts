@@ -59,11 +59,14 @@ describe('every resting page of the census walks', () => {
         const crossed = MenuCensus.crossing(s.campaign, frame);
         across += MenuCensus.across(s.campaign).length;
         const crowded = MenuCensus.crowded(frame), unlensed = MenuCensus.unlensed(frame);
+        const unfaced = MenuCensus.unfaced(frame), undrawn = MenuCensus.undrawn(frame);
         const why = [c.menus !== 1 ? `${c.menus} menus (${c.holders.join(' ')})` : '',
           c.promoted > 4 ? `${c.promoted} promoted` : '', c.sources.opener ? `${c.sources.opener} rows of the page's own` : '',
           lost.length ? `out of reach: ${lost.join('; ')}` : '',
           unnamed.length ? `words naming nothing: ${unnamed.join('; ')}` : '',
           crowded.length ? `more than four, or a turning row: ${crowded.join('; ')}` : '',
+          unfaced.length ? `about a danger here, out of reach: ${unfaced.join('; ')}` : '',
+          undrawn.length ? `in the dark, turned to by nothing: ${undrawn.join('; ')}` : '',
           unlensed.length ? `past the four and a lens away from none: ${unlensed.join('; ')}` : ''].filter(Boolean);
         crossings.push(...crossed.map(x => `${w.name} t${turn} ${screen.place.id}: ${x}`));
         if (why.length) { wrong.push(`t${turn} ${screen.place.id}: ${why.join(', ')}`); }
