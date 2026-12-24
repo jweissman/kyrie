@@ -39,13 +39,17 @@ export class HeldActs {
     // elsewhere in an adventure or at its way in, or one beside an aim that waits (OR-8125): at the way into the vale
     // of the Wray the barrow's rescue had come first, and a life the town had just sent there went back down the
     // barrow; and a commoner who had chosen the tower had been drawn off it, first of all, at every place it waited.
-    const at = kept.findIndex(a => before ? before.has(a.why) : a.tier > 0), i = at < 0 ? kept.length : at;
+    // And before the ways it leads by itself, where they are all there is (beside).
+    const only = !!before && this.leading(kept, pull, screen);
+    const at = kept.findIndex(a => only || !before ? a.tier > 0 : before.has(a.why)), i = at < 0 ? kept.length : at;
     const n = before ? Math.min(i, Promotion.all - 1) : i;
     return [...kept.slice(0, n), pull, ...kept.slice(n)];
   }
   static readonly bare: ReadonlySet<string> = new Set(['out', 'way', 'present', 'keeper']);
-  // And a way led for no more than not having been taken, which an aim with a step to take comes before.
-  static readonly idle: ReadonlySet<string> = new Set([...HeldActs.bare, 'unvisited']);
+  // And a way led for no more than not having been taken, or as the way on to what has not been, which an aim with a
+  // step to take comes before: led first, the way on from the fallen stones had sent a company back to the edge of the
+  // woods, whose gold led to the stones, over and over (tazegoze).
+  static readonly idle: ReadonlySet<string> = new Set([...HeldActs.bare, 'unvisited', 'onward']);
   // In an adventure, or at its way in, a way toward an aim of elsewhere is after the place's own leads, as the aim is
   // (with): at seven ways in one after another the way to the store, where the town's next word was to be asked for,
   // had led over the way on, and a commoner the town had sent to each turned back at its door (OR-8125).
@@ -63,8 +67,16 @@ export class HeldActs {
     // Only beside the row that takes the aim up as a decision: folded into an act (HeldLead.fold), the aim is that act
     // (asking Owain), and a way the aim also leads by (the customs-house) is another act, not the same one twice.
     if (!pull.choice.startsWith('follow:')) { return new Set(); }
+    // Nor every lead there is, where the aim is offered beside one followed that waits: whoever keeps to theirs had
+    // been left with nothing but the offer (at the fallen stones, the way back to the landing, for the ring tower).
+    if (screen?.aims?.some(a => a.followed) && this.leading(acts, pull, screen)) { return new Set(); }
     const places = HeldActs.own(screen, pull.aim);
     return new Set(acts.filter(a => HeldActs.leadsBy(a, pull, places)).map(a => a.choice));
+  }
+  // Whether every act led is a way the aim to take up leads by.
+  private static leading(acts: readonly Promoted[], pull: Promoted, screen?: Pick<Screen, 'aims'>): boolean {
+    const places = HeldActs.own(screen, pull.aim);
+    return pull.choice.startsWith('follow:') && acts.every(a => HeldActs.leadsBy(a, pull, places));
   }
   // The place the aim is about itself, its most particular (Undertakings.places: what its words or condition name
   // first): never what it lies in or passes by, the town round it or a site's outside, which other ways go into.
