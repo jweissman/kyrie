@@ -110,7 +110,8 @@ export class SceneModel {
   // the dead can rest" and "Tell to leave and never come back" (play 8) were no one's words.
   static bare(c: Choice, name: string): Choice {
     const cut = this.unnamed(c.label, name).trim();
-    const dangling = /\b(of|a|an|the|some|with|to|for|from|on|in|at|over|under|into|about|past|wad|handful|bundle)$/i;
+    const dangling =
+      /\b(of|a|an|the|some|with|to|for|from|on|in|at|over|under|into|about|past|off|wad|handful|bundle)$/i;
     // "Make much of Fly" is "Make much of"; "Gather a wad of sphagnum moss" keeps what it gathers.
     const label = dangling.test(cut) && !/^Make much of$/.test(cut) ? this.unasked(c.label, name) : cut;
     // What it was called before, kept as what it is called standing alone (MT-18: the engine's rows and serve's had

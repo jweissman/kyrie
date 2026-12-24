@@ -5,7 +5,7 @@ import { Patience } from './patience'; import { Tending } from './tending'; impo
 import type { Press } from './press'; import { Counted } from '../counted'; import { OutOf } from './out-of';
 import { SpellSchools } from './spell-schools'; import { ChoicePrice } from './choice-price';
 import type { Mark } from './glance-types';
-import { ChoiceWords } from './choice-words';
+import { ChoiceWords } from './choice-words'; import type { CastSaid } from './spell-words';
 import { ChoiceTries } from './choice-tries';
 import { TradeModel } from './trade-model';
 import { WayNames } from './way-names'; import { PackAlight } from './pack-alight'; import { ChoiceIds } from './choice-ids'; import { Wards } from './wards';
@@ -23,7 +23,7 @@ export interface Choice {
   // act: the grounded act its row carries (row.action.id), which a client sends with the command (OR-8750).
   command?: string; act?: string; children?: Choice[];
   // cast: the spell cast for it, by whom and what it spends (Act.cast), which its note says too.
-  note?: string; cast?: string; about?: string; risk?: boolean; minutes?: number; disabled?: string; gutters?: string;
+  note?: string; cast?: CastSaid; about?: string; risk?: boolean; minutes?: number; disabled?: string; gutters?: string;
   roused?: string;
   // What it is called standing alone, out of its group (see Act.alone); what it is said as apart from the words
   // joined before it by a dash, a way's or a group's ("Look at the corn-store padlock" of "To the old corn-store — look
@@ -324,7 +324,7 @@ export class ChoiceList {
     // One that cannot be made now says why beneath it (the coin it costs, the skill it wants), not that no one can.
     // Of a fight only failing would bring on, that it would be one: its odds are the check's, said on the row.
     const odds = a.reckoned ? a.reckoned.failed ? 'a fight if it fails' : this.chances[a.reckoned.danger] : '';
-    const note = a.disabled ? '' : [priced, span, a.cast, a.by?.join(', '), odds, a.ground].filter(Boolean).join(' · ');
+    const note = a.disabled ? '' : [priced, span, a.cast?.said, a.by?.join(', '), odds, a.ground].filter(Boolean).join(' · ');
     const about = [a.about, a.reckoned?.text].filter(Boolean).join(' ');
     return { id, label, tone, ...(a.command ? { command: a.command } : {}), ...a.act ? { act: a.act } : {},
       ...(note ? { note } : {}), ...a.cast && !a.disabled ? { cast: a.cast } : {},
@@ -340,7 +340,8 @@ export class ChoiceList {
       ...(a.again ? { again: true } : {}), ...(a.alone ? { alone: a.alone } : {}), ...(a.news ? { news: true } : {}),
       ...(a.apart ? { apart: a.apart } : {}), ...(a.instead ? { instead: a.instead } : {}),
       ...(a.folds ? { folds: a.folds } : {}), ...(a.lesson ? { lesson: a.lesson } : {}),
-      ...SpellSchools.field(a.targets), ...a.price ? { priced: { coin: a.price } } : {} };
+      ...SpellSchools.field(a.targets), ...a.cast?.emblem ? { emblem: a.cast.emblem } : {},
+      ...a.price ? { priced: { coin: a.price } } : {} };
   }
   // Nothing is held (the owner, 23 November, OR-185: "No long presses"; a night's rest, a camp and a journey had been,
   // 16 and 18 November): every act is done at one press, and what one spends is said on its row before it is chosen,

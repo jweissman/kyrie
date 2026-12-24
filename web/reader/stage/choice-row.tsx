@@ -71,7 +71,8 @@ export class ChoiceRow {
     </>;
   }
   // An engine choice as a row. number: the key it is pressed by where that is held apart from its place among the
-  // choices (a conversation's; see Act.View); shown: a number drawn only (the scene's 1, 2, 3, its place).
+  // choices (a conversation's; see Act.View); shown: a number drawn only (the scene's 1, 2, 3, its place). One a spell
+  // is cast for says the spell's name alone where the row has no room for who casts it and what it spends (Choice.cast).
   static Act({ choice, draw, className, number, shown, quiet, ...parts }: Omit<RowParts, 'number'> & { choice: Choice;
     draw: Draw; className?: string; quiet?: boolean; number?: number; shown?: number }) {
     const drawn = number ?? shown;
@@ -79,8 +80,8 @@ export class ChoiceRow {
     if (RowWords.signed(parts.label)) { RowWords.unsigned(choice.id, 'ChoiceRow.Act'); }
     return <Act.View choice={choice} draw={draw} quiet={quiet} number={number}
       className={`${ChoiceRow.cls}${className ? ` ${className}` : ''}`}>
-      {hint => <ChoiceRow.Parts {...parts} {...hint ? { aside: hint, brief: '' } : {}} glyph={parts.glyph ?? choice.emblem}
-        {...drawn !== undefined ? { number: drawn } : {}} />}</Act.View>;
+      {hint => <ChoiceRow.Parts {...parts} brief={parts.brief ?? choice.cast?.brief} {...hint ? { aside: hint, brief: '' } : {}}
+        glyph={parts.glyph ?? choice.emblem} {...drawn !== undefined ? { number: drawn } : {}} />}</Act.View>;
   }
   // Anything else that is chosen as a row (a fight's move, Trade): a button with its own data.
   // act: the id of the act it does, where it does one (the action system's mark: data-act); none for what only opens

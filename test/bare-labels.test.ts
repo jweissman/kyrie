@@ -10,6 +10,7 @@ describe('a choice beside its subject', () => {
     expect(bare('Take a coil of rope', 'a coil of rope')).toBe('Take');
     expect(bare('Pay Sel what you owe', 'Sel')).toBe('Pay what you owe');
     expect(bare('Talk to Leoric', 'Leoric')).toBe('Talk to Leoric');
+    expect(bare('Steal a sack of meal off the cart', 'the cart')).toBe('Steal a sack of meal off the cart');
   });
   it('keeps whom something is told, or asked to do', () => {
     expect(bare('Tell Selene the dead can rest', 'Selene')).toBe('Tell Selene the dead can rest');

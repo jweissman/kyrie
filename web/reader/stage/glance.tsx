@@ -332,7 +332,7 @@ export class GlanceStage {
     const [going, how] = Words.going(RowDepths.words(app.state.frame?.question?.lenses?.[lens]?.depths?.[a.choice],
       () => a.label));
     const spends = lens === 'time' && c?.note && !going.toLowerCase().includes(c.note.toLowerCase()) ? c.note : '';
-    const risks = [how ?? '', spends, ...(c?.marks ?? []).map(m => Words.upper(m.said))].filter(Boolean).join(' · ');
+    const risks = [how ?? '', spends, c?.cast?.said, ...(c?.marks ?? []).map(m => Words.upper(m.said))].filter(Boolean).join(' · ');
     if (c && draw.index.has(c.id)) {
       // What it opens (the words that can be said at a door) opened beneath it, as under the four.
       return <><ChoiceRow.Act choice={c} draw={draw} label={Typography.curl(going)} {...mark}
@@ -342,13 +342,15 @@ export class GlanceStage {
     // Else the engine's one row for it (Doable), never a choice of the page's own; none where it is refused.
     const own = c ?? GlanceStage.made(app, a.choice, { label: a.label, command: a.command, shut: a.disabled });
     if (!own) { return null; }
+    // The spell cast for it said beside it here too, by its name alone where there is no room for more (OR-11129).
+    const cast = own.cast && !a.disabled ? { aside: Typography.curl(own.cast.said), brief: own.cast.brief } : {};
     // One that asks before it is done is drawn as every act is, saying what it asks once chosen (OR-2821).
     if (!a.disabled && !own.disabled && Act.asks(own)) {
-      return <ChoiceRow.Act choice={own} draw={draw} label={Typography.curl(a.label)} {...mark} />;
+      return <ChoiceRow.Act choice={own} draw={draw} label={Typography.curl(a.label)} {...mark} {...cast} />;
     }
     return <ChoiceRow.Button className={a.disabled ? 'shut' : ''} data={{ choice: a.choice }} act={a.choice} {...mark}
       onClick={() => { if (!a.disabled && !own.disabled) { app.choose(own); } }} label={Typography.curl(a.label)}
-      {...a.disabled ? { aside: Typography.curl(a.disabled) } : {}} />;
+      {...own.emblem ? { glyph: own.emblem } : {}} {...a.disabled ? { aside: Typography.curl(a.disabled) } : cast} />;
   }
   // A notice put up here and not yet read, met on the scene itself (M19-86: the notice that sets a town's jobs had been
   // under Look…, one thing among others): the place's own offer to learn something, by what its act does (it teaches
@@ -438,7 +440,7 @@ export class GlanceStage {
     return kids.map(k => {
       const kid: Promoted = { ...a, choice: k.id, label: alone(k)!, command: k.command! };
       // Of what it is led for, nothing is its own to say, but the spell cast for it (Choice.cast).
-      if (k.cast) { kid.note = k.cast; } else { delete kid.note; }
+      if (k.cast) { kid.note = k.cast.said; } else { delete kid.note; }
       return kid;
     });
   }
