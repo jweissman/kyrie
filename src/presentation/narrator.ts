@@ -22,9 +22,8 @@ import { Compass } from './compass'; import { Noted, type Note } from './noted';
 import { Likenesses } from './likenesses'; import { LensSubjects } from './lens-subjects';
 import { ToldOnce } from './told-once'; import { Toasts, type Toast } from './toasts'; import { CompanyRecall } from './company-recall';
 import { Glance } from './glance'; import { PlayerRevision } from './player-revision'; import { Grounds } from './grounds'; import { CompanySenses } from './company-senses'; import { Instruments } from './instruments'; import { Introduced } from './introduced';
-import { AskedAbout } from './asked-about';
 import { SceneBudget } from './scene-budget'; import { Voice } from '../narrative/voice';
-import { GlanceLines } from './glance-lines';
+import { GlanceLines } from './glance-lines'; import { AskedAbout } from './asked-about';
 import { TaughtSigns } from './taught-signs'; import { Charge } from './charge'; import { ShutWays } from './shut-ways'; import { InstalledBy } from '../installed-by';
 import type { Glance as GlanceView } from './glance-types'; import type { Asked } from './travel-question';
 
