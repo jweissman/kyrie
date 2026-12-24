@@ -362,14 +362,24 @@ export class AimAside {
     // Of two places its author names, the other still to be come to and no way to it known: that is what it wants, not
     // something to do here (OR-10565).
     const other = (def.toward ?? []).find(id => byId.get(id)?.space && !line.has(id) && !this.been(campaign, id));
-    return other && !KnownWays.way(campaign, here, id => KnownWays.within(byId, id, other), { barred: true })
-      ? this.unknown(campaign, other) : this.idled;
+    return other && this.wayless(campaign, here, other) ? this.unknown(campaign, other) : this.idled;
+  }
+  // Whether a place lies in the site the company is in.
+  private static beside(campaign: CampaignView, here: string, place: string): boolean {
+    const byId = EntityIndex.of(campaign.module.entities).byId, site = SiteOutsides.siteOf(byId, here);
+    return !!site && !!byId.get(place)?.space && SiteOutsides.siteOf(byId, place) === site;
+  }
+  private static wayless(campaign: CampaignView, here: string, place: string): boolean {
+    const byId = EntityIndex.of(campaign.module.entities).byId;
+    return !KnownWays.way(campaign, here, id => KnownWays.within(byId, id, place), { barred: true });
   }
   // Elsewhere, its rules naming a place its author sends no one toward, and no way known comes there: that said, never
   // that what it waits on is still to be found (OR-8125: that Hightown drifts north, an aim taken up in the Corrow,
-  // said nothing of Hightown there or anywhere outside).
+  // said nothing of Hightown there or anywhere outside). So of a room of the site the company is in, never come to
+  // (the foreman's office under the Blind Shaft, from the bat chimney).
   private static apart(campaign: CampaignView, here: string, def: Objective): string | undefined {
-    const to = [...Processes.of(campaign, def).about].find(id => AimLeading.unknown(campaign, here, id));
+    const to = [...Processes.of(campaign, def).about].find(id => AimLeading.unknown(campaign, here, id)
+      || (this.beside(campaign, here, id) && !this.been(campaign, id) && this.wayless(campaign, here, id)));
     return to && this.unknown(campaign, to);
   }
   private static unknown(campaign: CampaignView, place: string): string {
