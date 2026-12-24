@@ -54,13 +54,13 @@ export class SymbolReferences {
     }
   }
   // A staging's place and each name it binds to a role (keeper bound to sount): an entity it mentions, at the column
-  // it was written (OR-2164), or at the staging's line where the parse noted none.
+  // it was written (OR-2164), or at the staging's line where the parse noted none; a place to be found is no name.
   private stagings(m: Module) {
     for (const s of m.stagings ?? []) {
       const within = { namespace: 'staging' as const, name: s.id };
       const written = s.written ?? [{ kind: 'call' as const, name: 'at', args: [s.at] },
         ...Object.entries(s.bindings).map(([role, to]) => ({ kind: 'call' as const, name: role, args: [to] }))];
-      for (const call of written) {
+      for (const call of written.filter(c => !c.args[0]!.startsWith('?'))) {
         this.add({ name: call.args[0]!, sought: 'entity', role: 'mention', within, lexical: false, call, argIndex: 0 });
       }
     }
