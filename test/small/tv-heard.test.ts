@@ -14,4 +14,25 @@ describe('a Kyrie TV line as it is heard', () => {
     expect(TvEpisode.heard('The grille gives (d20 17) at last.')).toBe('The grille gives at last.');
     expect(TvEpisode.heard('Pitch dark. Two matches left.')).toBe('Pitch dark. Two matches left.');
   });
+  // The stage (DR-392): what is told of a place, then the choice where it is answered, and whoever is there speaking
+  // their own words out of the telling, cut out where they were painted for it.
+  it('stages the place, the player\'s part and each speaker\'s own words, and holds its pictures within it', () => {
+    const at = { focus: 30, across: 50 }, wagoner = { src: '', large: 'paintings/large/jester.webp', ...at };
+    const amice = { src: '', large: 'paintings/large/sitting-reader.webp', cut: 'paintings/cut/sitting-reader.webp', ...at };
+    const beat = { place: 'the road', day: 0, fight: false, painting: 'scene-apothecary',
+      faces: { 'THE WAGONER': wagoner, 'AMICE GODSELL': amice } };
+    const cues = TvEpisode.cues([
+      { ...beat, turn: -1, chose: '', title: 'The cart', said: [{ kind: 'place', text: 'A cart is in the ditch.' }] },
+      { ...beat, turn: 0, chose: 'Help him', said: [{ kind: 'event', text: '‘A share?’ says the wagoner. You push.' }] },
+      { ...beat, turn: 1, chose: 'Talk', talk: 'Amice Godsell',
+        said: [{ kind: 'speech', text: '‘The lockwrights’ ledger is his.’', by: 'Amice Godsell' }] }]);
+    expect(cues.map(c => [c.kind, c.speaker ?? '', c.text ?? c.painting, c.cut ?? c.at])).toEqual([
+      ['scene', '', 'scene-apothecary', undefined], ['card', '', 'Day 1', undefined], ['card', '', 'the road', undefined],
+      ['narration', '', 'A cart is in the ditch.', undefined], ['choice', '', 'Help him.', undefined],
+      ['line', 'THE WAGONER', 'A share?', [50, 30]], ['narration', '', 'You push.', undefined],
+      ['line', 'AMICE GODSELL', 'The lockwrights’ ledger is his.', amice.cut]]);
+    const page = TvEpisode.page('The cart', cues);
+    expect([page.includes('{{'), /(?:src|url)\W+(?:https?:|paintings)/.test(page), page.includes('<b>The cart</b>')])
+      .toEqual([false, false, true]);
+  });
 });

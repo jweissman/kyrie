@@ -1,6 +1,7 @@
-import { writeFileSync } from 'node:fs';
-import { dirname, relative, resolve } from 'node:path';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { Teleplay, type Beat } from './teleplay';
+import { SpokenWords } from './tv/spoken-words';
 
 // Kyrie TV, slice 1 (OR-8137; the owner, 9 December: "an illustrated radio serial is sufficient … Do not conceal
 // simulation deficiencies by inventing events"): a played run (Teleplay) staged as a serial. Each scene its painting
@@ -9,93 +10,114 @@ import { Teleplay, type Beat } from './teleplay';
 // voice and moves on. Nothing is added but the staging: an [EDITOR] line stays, said as it is.
 //   written beside the three scripts as <out>.tv.json and <out>.tv.html by `bun scripts/teleplay.ts … --out <dir/name>`
 export interface Cue { kind: 'card' | 'scene' | 'line' | 'narration' | 'choice' | 'aside'; text?: string;
-  speaker?: string; face?: string; painting?: string }
+  speaker?: string; face?: string; cut?: string; painting?: string; act?: true;
+  // Where an old master's sitter has their face, across and down their picture, in hundredths.
+  at?: [number, number] }
+type Faces = NonNullable<Beat['faces']>;
 export class TvEpisode {
   static cues(beats: Beat[]): Cue[] {
     const out: Cue[] = [];
-    let shown: string | undefined;
+    let shown: string | undefined, where: string | undefined;
     for (const { beat, cut, line } of Teleplay.staged(beats)) {
       if (beat.painting && beat.painting !== shown) { out.push({ kind: 'scene', painting: beat.painting }); shown = beat.painting; }
-      if (cut) { out.push({ kind: 'card', text: cut }); continue; }
-      if (!line) { continue; }
-      // The choice an act was is its command, an engine id, never shown nor said (the owner, 13 December: the first
-      // line spoken had been one); what it did is told next.
-      if (/^\[chooses: /.test(line)) { continue; }
-      const aside = /^\[(.*)\]$/.exec(line), spoken = /^([A-Z][A-Z0-9'’ ,.-]*[A-Z])\. (.*)$/.exec(line);
-      const told = TvEpisode.heard(spoken?.[2] ?? line);
-      if (!told) { continue; }
-      if (aside) { out.push({ kind: 'aside', text: aside[1]! }); }
-      else if (spoken && spoken[1] === 'NARRATOR') { out.push({ kind: 'narration', text: told }); }
-      else if (spoken) {
-        const faces = beat.faces ?? {}, face = faces[spoken[1]!] ?? Object.entries(faces).find(([n]) => n.startsWith(`${spoken[1]!} `))?.[1];
-        out.push({ kind: 'line', speaker: spoken[1]!, text: told, ...face ? { face } : {} });
-      } else { out.push({ kind: 'narration', text: told }); }
+      if (cut) {
+        const card = TvEpisode.card(cut);
+        // A place is named as it is come to, not again as each talk there opens and closes.
+        if (card.act || card.text !== where) { out.push(card); }
+        // A day's card, then where it finds them.
+        if (card.act) { out.push({ kind: 'card', text: beat.place }); }
+        where = beat.place;
+      } else if (line) { out.push(...TvEpisode.told(beat, line)); }
     }
     return out;
   }
+  private static told(beat: Beat, line: string): Cue[] {
+    const chose = /^\[chooses: (.*)\]$/.exec(line);
+    if (chose) { return TvEpisode.choice(beat, chose[1]!); }
+    const aside = /^\[(.*)\]$/.exec(line), spoken = /^([A-Z][A-Z0-9'’ ,.-]*[A-Z])\. (.*)$/.exec(line);
+    const told = TvEpisode.heard(spoken?.[2] ?? line);
+    if (!told) { return []; }
+    if (aside) { return [{ kind: 'aside', text: aside[1]! }]; }
+    if (spoken && spoken[1] !== 'NARRATOR') { return [TvEpisode.line(beat.faces ?? {}, spoken[1]!, told)]; }
+    return TvEpisode.voiced(beat.faces ?? {}, told);
+  }
+  // The choice an act was, shown where it is answered in speech (‘A share?’ says the wagoner), as a player's own part
+  // of the talk; never an engine id (the owner, 13 December: the first line spoken had been one).
+  private static choice(beat: Beat, chose: string): Cue[] {
+    const answered = /^‘/.test(beat.said[0]?.text ?? '') && beat.said[0]?.kind !== 'speech';
+    return answered && !/[#_(]/.test(chose) ? [{ kind: 'choice', text: `${chose.replace(/ · .*$/, '')}.` }] : [];
+  }
+  private static line(faces: Faces, speaker: string, text: string): Cue {
+    const face = faces[speaker] ?? Object.entries(faces).find(([n]) => n.startsWith(`${speaker} `))?.[1];
+    return { kind: 'line', speaker, text, ...face?.cut ? { cut: face.cut }
+      : face ? { face: face.large, at: [face.across ?? 50, face.focus] } : {} };
+  }
+  // Told words with someone's own among them, where the telling names each who speaks and they are there with a
+  // likeness: their words theirs, the rest the teller's. Anyone else's stay told.
+  private static readonly named = '(?:the )?[\\w’]+(?: [A-Z][\\w’]*)?';
+  private static readonly speech = new RegExp(`(?:^|\\s)(${SpokenWords.quoted.source})(?: (?:(?:says|asks|calls) (${this.named})`
+    + `|(${this.named}) (?:says|asks|calls)(?: to ${this.named})?)[.,])?`, 'g');
+  private static voiced(faces: Faces, text: string): Cue[] {
+    const parts = [...text.matchAll(this.speech)].map(p => ({ from: p.index, to: p.index + p[0].length, words: p[1]!,
+      by: p[3] ?? p[4] }));
+    const names = Object.keys(faces), who = parts.map(p => names.find(n => `${n} `.startsWith(`${p.by?.toUpperCase()} `)));
+    if (!who[0] || parts.some((p, i) => p.by && !who[i])) { return [{ kind: 'narration', text }]; }
+    const out: Cue[] = [];
+    let at = 0, speaker = who[0];
+    for (const [i, p] of parts.entries()) {
+      out.push({ kind: 'narration', text: text.slice(at, p.from).trim() });
+      speaker = who[i] ?? speaker;
+      out.push(this.line(faces, speaker, SpokenWords.lifted(p.words).words));
+      at = p.to;
+    }
+    // ‘Eat,’ says Honoria, and gives him a bowl: told on its own, Honoria gives him a bowl.
+    const rest = text.slice(at).trim().replace(/^and (?=\w+s )/, `${parts.findLast(p => p.by)!.by!} `);
+    return [...out, { kind: 'narration' as const, text: `${rest.charAt(0).toUpperCase()}${rest.slice(1)}` }].filter(c => c.text);
+  }
+  // A heading as the stage shows it: a day has a card of its own, a place is named over its painting; a talk or a fight
+  // within a place is seen, not announced.
+  private static card(cut: string): Cue {
+    const act = /^ACT\. DAY (\d+)$/.exec(cut)?.[1];
+    return act ? { kind: 'card', act: true, text: `Day ${act}` }
+      : { kind: 'card', text: cut.replace(/^SCENE\. /, '').replace(/(?:, with .*|: a fight)$/, '') };
+  }
   // A line as a listener hears it: a check told as what came of it, never its dice ("Cecily fails the woodcraft check
   // (d20 6 + wisdom -1 = 5 against 16)" is "Cecily tries, and fails."); a die's working left out wherever it stands;
-  // and nothing that holds an engine id (a double underscore) said at all.
+  // and nothing that holds an engine id (a double underscore) said at all, nor the page's own word of an aim met.
   static heard(line: string): string | undefined {
-    if (line.includes('__')) { return undefined; }
+    if (line.includes('__') || line === 'Your aim is met.') { return undefined; }
     const check = /^(.+?) (makes|fails) the [\w ]+ check \(.*\)\.?$/.exec(line);
     if (check) { return check[2] === 'makes' ? `${check[1]} manages it.` : `${check[1]} tries, and fails.`; }
-    return line.replace(/\s*\(d\d+[^)]*\)/g, '').trim() || undefined;
+    return line.replace(/\s*\((?:d\d+[^)]*|-?\d+ HP left)\)/g, '').trim() || undefined;
   }
-  // The episode and its player, the pictures read from the reader's own paintings beside the repository.
-  static write(beats: Beat[], out: string): void {
-    const cues = this.cues(beats), base = relative(dirname(resolve(out)), resolve('web/reader')) || '.';
+  // The episode as one file that plays anywhere, its pictures within it: the place full frame, whoever speaks standing
+  // in it as on the talk page (scripts/tv/stage.html; the owner, 28 December: "another round of westernesse tv with the
+  // more unified compositional approach"). Its cues beside it.
+  static write(beats: Beat[], out: string, title = beats.find(b => b.title)?.title ?? 'A life'): void {
+    const cues = this.cues(beats);
     writeFileSync(`${out}.tv.json`, `${JSON.stringify(cues, null, 1)}\n`);
-    writeFileSync(`${out}.tv.html`, this.page(out.replace(/^.*\//, ''), cues, base));
+    writeFileSync(`${out}.tv.html`, this.page(title, cues));
   }
-  static page(title: string, cues: Cue[], base: string): string {
-    return `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kyrie TV · ${title}</title>
-<style>
-html,body{margin:0;height:100%;background:#07080a;color:#ece6d9;font:20px/1.5 Georgia,serif;overflow:hidden}
-#paint{position:fixed;inset:0;background:#07080a center/cover no-repeat;transition:background-image 1.2s,opacity 1.2s}
-#card{position:fixed;inset:0;display:none;place-items:center;background:#07080a;font:600 28px/1.3 system-ui,sans-serif;
- letter-spacing:.12em;text-transform:uppercase;text-align:center;padding:2em}
-#line{position:fixed;left:50%;bottom:6vh;transform:translateX(-50%);width:min(900px,90vw);
- background:rgba(10,11,14,.86);padding:18px 22px;border-radius:6px}
-#line.spoken{left:auto;right:4vw;transform:none;width:min(620px,52vw)}
-/* The one who speaks, large, standing on the scene: their portrait feathered into the painting, so that it rests
-   against it as a figure cut out (the owner, 13 December: "huge portraits of the characters"). */
-#face{position:fixed;left:3vw;bottom:0;height:82vh;aspect-ratio:3/4;background:center/cover no-repeat;display:none;
- -webkit-mask-image:radial-gradient(ellipse 48% 56% at 50% 48%,#000 58%,transparent 100%);
- mask-image:radial-gradient(ellipse 48% 56% at 50% 48%,#000 58%,transparent 100%);
- filter:drop-shadow(0 0 40px rgba(0,0,0,.6));transition:opacity .6s}
-#who{font:600 13px/1 system-ui,sans-serif;letter-spacing:.14em;opacity:.7;margin-bottom:6px}
-#text.aside,#text.narration{font-style:italic}#text.choice{opacity:.75}
-#go{position:fixed;top:16px;right:16px;font:14px system-ui;background:#191b21;color:#ece6d9;border:1px solid #333;
- padding:8px 14px;border-radius:4px;cursor:pointer}
-</style>
-<div id="paint"></div><div id="card"></div>
-<div id="face"></div><div id="line"><div id="who"></div><div id="text">Press play.</div></div>
-<button id="go">Play</button>
-<script>
-const cues=${JSON.stringify(cues)},base=${JSON.stringify(base)};
-const $=id=>document.getElementById(id);let at=0,playing=false;
-const src=p=>base+'/'+(p.startsWith('paintings/')?p:'paintings/'+p+'.webp');
-function say(text,done){if(!('speechSynthesis'in window)){setTimeout(done,1200+text.length*45);return}
- const u=new SpeechSynthesisUtterance(text);u.rate=1.02;u.onend=done;u.onerror=done;speechSynthesis.speak(u)}
-function step(){if(!playing||at>=cues.length){playing=false;$('go').textContent='Play';return}
- const c=cues[at++];
- if(c.kind==='scene'){$('paint').style.backgroundImage='url('+src(c.painting)+')';return step()}
- if(c.kind==='card'){$('card').style.display='grid';$('card').textContent=c.text;$('line').style.visibility='hidden';
-  return say(c.text,()=>{$('card').style.display='none';$('line').style.visibility='visible';step()})}
- $('face').style.display=c.face?'block':'none';if(c.face)$('face').style.backgroundImage='url('+src(c.face)+')';$('line').className=c.face?'spoken':'';
- $('who').textContent=c.kind==='line'?c.speaker:'';
- $('text').className=c.kind;$('text').textContent=c.text;say(c.text,step)}
-// #N shows the N-th cue still, its painting the one in force there (for a contact sheet of the serial).
-function still(n){let p;for(let i=0;i<=n&&i<cues.length;i++)if(cues[i].kind==='scene')p=cues[i].painting;
- if(p){$('paint').style.transition='none';$('paint').style.backgroundImage='url('+src(p)+')'}const c=cues[n];if(!c)return;
- if(c.kind==='card'){$('card').style.display='grid';$('card').textContent=c.text;$('line').style.visibility='hidden';return}
- $('face').style.display=c.face?'block':'none';if(c.face)$('face').style.backgroundImage='url('+src(c.face)+')';$('line').className=c.face?'spoken':'';
- $('who').textContent=c.kind==='line'?c.speaker:'';$('text').className=c.kind;$('text').textContent=c.text}
-const fromHash=()=>{if(location.hash)still(Number(location.hash.slice(1)))};fromHash();addEventListener('hashchange',fromHash);
-$('go').onclick=()=>{playing=!playing;$('go').textContent=playing?'Pause':'Play';if(playing)step();else speechSynthesis.cancel()};
-</script>
-`;
+  static page(title: string, cues: Cue[]): string {
+    const shown = [...new Set(cues.flatMap(c => [c.painting, c.cut ?? c.face]).filter((p): p is string => !!p))];
+    const pictures = Object.fromEntries(shown.map(p => [p, this.picture(p)]));
+    const fill: Record<string, string> = { title, fonts: this.fonts(), cues: this.held(cues),
+      pictures: this.held(pictures) };
+    return readFileSync(resolve(import.meta.dir, 'tv/stage.html'), 'utf8').replace(/\{\{(\w+)\}\}/g, (_, k: string) => fill[k] ?? '');
+  }
+  private static held(value: unknown): string { return JSON.stringify(value).replaceAll('<', '\\u003c'); }
+  // The game's own type, within the file: the teller's roman and italic, and the controls' sans.
+  private static fonts(): string {
+    return ['Newsreader|normal|newsreader-normal-latin', 'Newsreader|italic|newsreader-italic-latin',
+      'Source Sans 3|normal|source-sans-3-normal-latin'].map(f => f.split('|')).map(([family, style, file]) =>
+      `@font-face { font-family: '${family}'; font-style: ${style}; font-weight: 200 900; `
+        + `src: url(data:font/woff2;base64,${this.bytes(`fonts/${file}.woff2`)}) format('woff2'); }`).join('\n  ');
+  }
+  private static bytes(path: string): string {
+    return readFileSync(resolve(import.meta.dir, '../web/reader', path)).toString('base64');
+  }
+  // A painting by its id, or a portrait by its path, read from the reader's own.
+  private static picture(p: string): string {
+    return `data:image/webp;base64,${this.bytes(p.startsWith('paintings/') ? p : `paintings/large/${p}.webp`)}`;
   }
 }

@@ -405,8 +405,11 @@ Feature: Narration
     Status: open (7 Dec)
     When: M22-beta, Game
 
-  @OR-8137 @P2 @requirement
+  @OR-8137
   Scenario: Kyrie TV, slice 1: an autoplay life watched as an illustrated serial
+    Spec: test/small/tv-heard.test.ts
+    In: a Kyrie TV line as it is heard
+    Test: stages the place, the player's part and each speaker's own words, and holds its pictures within it
     Wanted: An autoplay life through the oubliette and the first town played from its typed trace as an illustrated serial:
       paintings, portraits, speakers' lines, the consequences told (OR-8131), the browser's speech synthesis to begin;
       its raw trace and dialogue-only script kept beside it; meant to show the deficiencies, not to wait for them | the
@@ -415,7 +418,9 @@ Feature: Narration
       Archaeology (21 Dec, K01): a trace is not a drama: the authoritative event trace kept apart from choosing
       scenes, finding transitions, staging participants and writing the dialogue that expresses their intentions | the
       owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, K01).
-    Status: open (9 Dec)
+    Status: closed (28 Dec): `bun scripts/teleplay.ts --curious 14 --world kite --as human/warrior/Oswin --out <dir/name>`
+      plays a life through its first town and writes its three scripts and one file that plays anywhere: paintings,
+      portraits, each speaker's lines, the browser's voice (scripts/tv/stage.html; DR-392).
 
   @OR-8138 @P2 @requirement
   Scenario: A day's reckoning told at rest
