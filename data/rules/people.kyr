@@ -47,7 +47,7 @@ Module world_people "Company and intention" {
   Action recruit(actor: group, recruit: group, site: place) "Ask {recruit} to join the company" {
     Speaker recruit.
     Time 5 minutes.
-    Description "They come with you from now on: they fight beside you, and what they can do, you can.".
+    Description "They fight beside you from now on, and what they can do, you can.".
     Requires able(actor) and company(actor) and able(recruit) and distinct(actor, recruit) and at(actor, site)
       and at(recruit, site) and willing(recruit, actor) and quantity(actor, gold) >= hire(recruit) and not companyFull(actor).
     Resolve enlist(recruit, actor).

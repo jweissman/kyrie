@@ -24,9 +24,11 @@ export class PerkWord {
     if (!word) { return says || undefined; }
     const then = `${says.charAt(0).toLowerCase()}${says.slice(1)}`;
     if (member === CampaignReading.player(campaign)?.you) { return `Being ${word}, you could take ${t.name}: ${then}`; }
-    // A companion's is said of the company they go with, as a skill of anyone's is the company's.
+    // A companion's is said of the company they go with, as a skill of anyone's is the company's; but one that is
+    // theirs alone, of them (TraitPerks.own).
     const actor = campaign.module.entities.find(e => e.id === member)?.name ?? 'your companion';
-    return VoiceWords.render(`Being ${word}, {actor} could take ${t.name}. With {them} along, ${then}`,
+    const can = TraitPerks.own(t) ? `: ${then.replace(/^you\b/, '{they}')}` : `. With {them} along, ${then}`;
+    return VoiceWords.render(`Being ${word}, {actor} could take ${t.name}${can}`,
       { actor, pronoun: CampaignReading.pronoun(campaign, member) ?? 'they' });
   }
   // The word it comes from, as their page says it: a quality's from the score, any other as the world holds it.

@@ -99,7 +99,7 @@ Module world_core "Bodies, places, time and the shared catalog" {
   Query companyHolds(c: group, p: perk) means memberOf(?m, c) and awake(?m) and holdsPerk(?m, p).
   Entity iron_gut: perk "Iron Gut". Entity purse_first: perk "Purse First".
   Entity smooth_it_over: perk "Smooth It Over". Entity word_carries: perk "Word Carries".
-  Entity challenge: perk "Challenge". Entity good_for_it: perk "Good for It".
+  Entity dares_a_bout: perk "Challenge". Entity good_for_it: perk "Good for It".
   Entity spoken_to_first: perk "Spoken To First". Entity good_company: perk "Good Company".
   Entity asks_again: perk "Asks Again". Entity believed: perk "Believed". Entity the_laws_voice: perk "The Law's Voice".
   // Who has refused a company and been asked once more, by one who does not take the first no (Asks Again).

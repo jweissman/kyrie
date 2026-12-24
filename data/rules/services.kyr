@@ -37,7 +37,7 @@ Module world_services "Lodging, goods and camping" {
     Time untilMorning(clock). Resolve recover(actor). Meanwhile asleep(actor).
     On success { Retract hungry(actor). Increase nextMeal(actor) by 144.
       Set lastSlept(actor) to watch(clock) + untilMorning(clock) + 36. Retract weary(actor). }
-    Result "You sleep in your own bed with your own things about you, and wake before anyone calls you, rested as you have not been since the road.".
+    Result "You sleep in your own bed, your own things about you, and wake rested as you have not been since the road.".
   }
   // Work at an inn: an evening's fetching and carrying for whoever keeps it, for the night's bed and supper on the house;
   // and for one who can hold a room (a bard, or anyone with a tongue for it), a song for the supper, and what the room
@@ -60,7 +60,7 @@ Module world_services "Lodging, goods and camping" {
   // the night until it is settled there; a house still owed gives no second.
   Measure owedBed(group, group).
   Action take_lodging_on_word(actor: group, host: group, service: service, site: place) "Take {service} from {host} on your word" {
-    Description "A night under a roof, to be paid for when you can: the company wakes rested, mended and fed, the fallen too.".
+    Description "A night under a roof, to be paid for when you can.".
     Requires able(actor) and able(host) and distinct(actor, host) and at(actor, site) and at(host, site)
       and not refusesService(host, actor) and not onTheHouse(host, actor) and offers(host, service)
       and serviceOf(service, lodging) and fee(service) > 0 and owedBed(host, actor) == 0
@@ -68,7 +68,7 @@ Module world_services "Lodging, goods and camping" {
     Time untilMorning(clock). Resolve recover(actor). Meanwhile asleep(actor).
     On success { Set owedBed(host, actor) to fee(service). Retract hungry(actor). Increase nextMeal(actor) by 144.
       Set lastSlept(actor) to watch(clock) + untilMorning(clock). Retract weary(actor). }
-    Result "{host} puts it on the slate and asks for nothing. You eat, and sleep long, under a roof.".
+    Result "{host} puts it on the slate. You eat, and sleep long, under a roof.".
   }
   Action settle_bed(actor: group, host: group, site: place) "Settle with {host} for the bed" {
     Requires able(actor) and able(host) and distinct(actor, host) and at(actor, site) and at(host, site)
@@ -76,7 +76,7 @@ Module world_services "Lodging, goods and camping" {
     Time 1 minute.
     On success { Decrease quantity(actor, gold) by owedBed(host, actor). Increase quantity(host, gold) by owedBed(host, actor).
       Set owedBed(host, actor) to 0. }
-    Result "{host} wipes the slate clean. Your word is as good as it was.".
+    Result "{host} wipes the slate clean.".
   }
   Action sing_supper(actor: group, host: group, service: service, site: place) "Sing for your supper at {host}'s" {
     Requires able(actor) and able(host) and distinct(actor, host) and at(actor, site) and at(host, site)
@@ -101,7 +101,7 @@ Module world_services "Lodging, goods and camping" {
   // night's vigil: the companion comes back weak, with half their health, and what killed them gone.
   Action take_raising(actor: group, healer: group, service: service, lost: member, site: place) "Ask {healer} to raise {lost} from the dead" {
     Speaker healer.
-    Description "A long vigil at the shrine, a night's worth of hours, and the price of it. They come back with half their health.".
+    Description "A night's vigil at the shrine, and its price. They come back with half their health.".
     Requires able(actor) and able(healer) and distinct(actor, healer) and at(actor, site) and at(healer, site)
       and not refusesService(healer, actor) and offers(healer, service) and serviceOf(service, raising)
       and memberOf(lost, actor) and fallen(lost) and quantity(actor, gold) >= fee(service).
@@ -113,7 +113,7 @@ Module world_services "Lodging, goods and camping" {
   // shrine: an hour's prayer, for a price; nothing else gives them back.
   Action take_restoration(actor: group, healer: group, service: service, lost: member, site: place) "Ask {healer} to restore {lost}" {
     Speaker healer.
-    Description "An hour's prayer at the shrine, and the price of it. Every level the dead took comes back.".
+    Description "An hour's prayer at the shrine, and its price. Every level the dead took comes back.".
     Requires able(actor) and able(healer) and distinct(actor, healer) and at(actor, site) and at(healer, site)
       and not refusesService(healer, actor) and offers(healer, service) and serviceOf(service, restoring)
       and memberOf(lost, actor) and levelDrained(lost) and quantity(actor, gold) >= fee(service).
@@ -176,7 +176,7 @@ Module world_services "Lodging, goods and camping" {
       and (refusesService(person, actor) or haggledUp(person)) and not smoothedOver(person, actor)
       and companyHolds(actor, smooth_it_over).
     On success { Assert smoothedOver(person, actor). Retract refusesService(person, actor). }
-    Result "You say the right thing, and then have the sense to stop. {person} will deal with you again, as before.".
+    Result "You say the right thing, and stop. {person} will deal with you again.".
   }
   Rule eased_item when smoothedOver(?m, ?c) and haggledUp(?m) and soldBy(?w, ?m) and forSale(?w) and haggledItem(?w)
     and not easedItem(?w) { Decrease price(?w) by 1. Assert easedItem(?w). }

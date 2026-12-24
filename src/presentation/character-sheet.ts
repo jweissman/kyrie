@@ -226,7 +226,7 @@ export class CharacterSheets {
   }
   private static perks(c: Creature): Pick<CharacterSheet, 'perks'> {
     const perks = (c.traits ?? []).map(id => Traits.of(id)).filter(t => t?.category === 'perk' && t.perk?.offered !== 'creation');
-    return perks.length ? { perks: perks.map(t => ({ name: t!.name, lets: t!.description ?? '' })) } : {};
+    return perks.length ? { perks: perks.map(t => ({ name: t!.name, lets: PerkText.sheet(t!) })) } : {};
   }
   // A gift by name and what it does, the name said once: a gift whose one perk is called as it is ("Lamplit eye:
   // +2 to searching") already begins with it (OR-258).
@@ -311,6 +311,8 @@ export class CharacterSheets {
         : `no hit is avoided (${this.signed(m.evasion)})` }] : [],
       ...Object.keys(m.resist ?? {}).length ? [{ label: 'Turns aside', value: Object.entries(m.resist!)
         .map(([kind, amount]) => `${amount} ${this.harm(kind)} damage per hit`).join(', ') }] : [],
+      // A luck with the dice: a halfling's, or a perk's (OR-11094).
+      ...m.rerollNaturalOnes ? [{ label: 'Rolls again', value: 'a 1' }] : [],
       ...m.untargetable ? [{ label: 'Out of reach', value: 'nothing can be aimed at them' }] : []];
   }
   // A kind of harm and by how much: a tenth's proof and a third's had read alike (the staves' census, OR-10498).

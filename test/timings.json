@@ -2745,6 +2745,7 @@
     "test/small/aim-waits-place-leads.test.ts": 700,
     "test/small/quantity-fought-where.test.ts": 1520,
     "test/small/trait-perks.test.ts": 1022,
-    "test/small/perks-read.test.ts": 3400
+    "test/small/perks-read.test.ts": 3400,
+    "test/small/perks-in-a-fight.test.ts": 1860
   }
 }

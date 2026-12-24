@@ -14,14 +14,23 @@ export class TownMatters {
   // The first town's have the undertown and its lodgers to speak of; every other's, what there is of a place of its
   // kind (own: RegionNews.own).
   static lines(s: Settlement, own?: Record<Asked, string>): string[] {
-    const town = s.name, keeper = `${s.id}_innkeeper`, merchant = `${s.id}_merchant`, priest = `${s.id}_priest`;
+    return this.told(s, own).flatMap(([who, says]) => TownMatters.asked(who, TownMatters.label(s, who), says));
+  }
+  // The same, said as well to a company somebody comes over to unasked (bonds.kyr's firstWord).
+  static withFirstWords(s: Settlement, own?: Record<Asked, string>): string[] {
+    return [...this.lines(s, own), ...this.told(s, own).flatMap(([who, says]) => TownMatters.firstWord(who, says))];
+  }
+  private static label(s: Settlement, who: string): string { return `Ask {${who}} what the matter is in ${s.name}`; }
+  // Each of its three, and the words they have for it.
+  private static told(s: Settlement, own?: Record<Asked, string>): [string, string][] {
+    const keeper = `${s.id}_innkeeper`, merchant = `${s.id}_merchant`, priest = `${s.id}_priest`;
     return [
-      ...TownMatters.topic(keeper, `Ask {${keeper}} what the matter is in ${town}`, own ? this.said(own.innkeeper, keeper)
-        : `'Who owes the house, who lodges upstairs, and what is under the town that nobody goes near,' says {${keeper}}. 'Ask me.'`),
-      ...TownMatters.topic(merchant, `Ask {${merchant}} what the matter is in ${town}`, own ? this.said(own.merchant, merchant)
-        : `'Trade is poor,' says {${merchant}}. 'Folk talk of the old places out in the country, and of trouble under the town.'`),
-      ...TownMatters.topic(priest, `Ask {${priest}} what the matter is in ${town}`, own ? this.said(own.priest, priest)
-        : `'The dead do not all lie quiet here,' says {${priest}}, 'and the living bring me their quarrels.'`)];
+      [keeper, own ? this.said(own.innkeeper, keeper)
+        : `'Who owes the house, who lodges upstairs, and what is under the town that nobody goes near,' says {${keeper}}. 'Ask me.'`],
+      [merchant, own ? this.said(own.merchant, merchant)
+        : `'Trade is poor,' says {${merchant}}. 'Folk talk of the old places out in the country, and of trouble under the town.'`],
+      [priest, own ? this.said(own.priest, priest)
+        : `'The dead do not all lie quiet here,' says {${priest}}, 'and the living bring me their quarrels.'`]];
   }
   // A piece of news said by somebody: its first sentence, who says it, and the rest.
   private static said(news: string, who: string): string {
@@ -33,14 +42,15 @@ export class TownMatters {
   // cellar to ask after, and its three say so in their own words (OR-1082).
   // Each archetype's three say it in their own words (SettlementArchetypes: the woods' and the coast's).
   static plain(s: Settlement, said: [string, string, string]): string[] {
-    const town = s.name, keeper = `${s.id}_innkeeper`, merchant = `${s.id}_merchant`, priest = `${s.id}_priest`;
-    return [keeper, merchant, priest].flatMap((who, i) => TownMatters.topic(who, `Ask {${who}} what the matter is in ${town}`,
-      said[i]!.replace('{keeper}', `{${keeper}}`).replace('{merchant}', `{${merchant}}`).replace('{priest}', `{${priest}}`)));
+    const keeper = `${s.id}_innkeeper`, merchant = `${s.id}_merchant`, priest = `${s.id}_priest`;
+    return [keeper, merchant, priest].flatMap((who, i) => {
+      const says = said[i]!.replace('{keeper}', `{${keeper}}`).replace('{merchant}', `{${merchant}}`)
+        .replace('{priest}', `{${priest}}`);
+      return [...TownMatters.asked(who, TownMatters.label(s, who), says), ...TownMatters.firstWord(who, says)];
+    });
   }
-  // What they say of it is their first word, too, to a company they come over to unasked (bonds.kyr's firstWord).
-  private static topic(who: string, label: string, says: string): string[] {
-    return [...this.asked(who, label, says),
-      ModuleSource.entity(this.provenance, `${who}_word`, 'fact', says.replaceAll(`{${who}}`, '{?g}')),
+  private static firstWord(who: string, says: string): string[] {
+    return [ModuleSource.entity(this.provenance, `${who}_word`, 'fact', says.replaceAll(`{${who}}`, '{?g}')),
       ModuleSource.asserted(this.provenance, 'firstWord', who, `${who}_word`)];
   }
   private static readonly provenance = { generator: 'town-matters', construct: 'Initially' };
