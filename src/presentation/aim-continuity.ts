@@ -62,13 +62,8 @@ export class AimContinuity {
   static readonly dark = 'Your aim\'s way goes into the dark, and you have nothing to see by.';
   // A light to kindle in the dark is the step before the lead is read: where it is dark the way on is not seen, so no
   // lead is had (AimKindle).
-  // And one alone asks whoever would go along before the way into a site (AimFriend).
   static of(campaign: CampaignView, screen: Screen, at: Led): Aimed {
-    const recall = CompanyRecall.of(campaign);
-    return AimKindle.led(campaign, screen, at)
-      || AimFriend.first(screen, at.cands, this.aimed(campaign, screen, at), { alone: Outmatched.alone(campaign),
-        been: recall.been.bind(recall), byId: EntityIndex.of(campaign.module.entities).byId,
-        who: CompanySenses.label.bind(CompanySenses, campaign) });
+    return AimKindle.led(campaign, screen, at) || this.aimed(campaign, screen, at);
   }
   private static aimed(campaign: CampaignView, screen: Screen, at: Led): Aimed {
     const { acts, cands } = at, lead = AimLeading.at(campaign, screen);
