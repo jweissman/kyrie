@@ -20,8 +20,8 @@ const begin = (r: Setting, seed: string, party: Member[]) => EngineStarts.at({ c
 describe('how a new life of the reference game begins', () => {
   it('is on the way into its town, whatever its calling and its name, never on the debt', async () => {
     const setting = await drawn('s0');
-    // The reference game asks for no perk, so it has nothing to tell of one.
-    expect(setting.begun).toBeUndefined();
+    // The perk is offered here as everywhere (OR-153), and it alone begins a life elsewhere than its reason would.
+    expect(Object.keys(setting.begun ?? {})).toEqual(['condemned']);
     expect(begin(setting, 's0', setting.party)?.opening).toBeUndefined();
     const reasons = new Set<string>();
     for (const classId of ['warrior', 'mage', 'monk', 'thief', 'ranger'] as const) {
