@@ -34,26 +34,32 @@ gone to (rumours), old makers' coins (ancient coins).
 
 ## The herbs' loop, closed
 
-Back from the first descent, the one who knows herbs says it unasked: "Bring me a bunch, and I'll steep you a
-draught." The bunch grows on the ride, an hour off. It is up again the third dawn after it is picked, but not in
-winter. The draught costs no coin, and it is an aim only while the company carries none of its kind.
+From the morning after the first descent, a company in the town with no draught has one more aim: ask the one who knows
+herbs. The answer: "Bring me a bunch for a draught." The bunch grows on the ride, an hour off, and is up again the
+third dawn after it is picked, but not in winter. The draught costs no coin. The aim is held by daylight, never below,
+and stands behind any aim already followed.
 
-| The same sixteen lives | Main | With the draught |
+| The same sixteen lives | Main at 51f8137fa | With the draught |
 |---|---|---|
-| Herbs got, spent | 25, 4 | 43, 24 |
-| Lives with a round | 3 | 12 |
-| Rounds, gone out for again | 3, 1 | 21, 10 |
-| Lives fallen | 4 | 4, the same ones |
-| The gold's follower: turns in town with nothing led | 494 of 1,522 | 221 of 1,429 |
+| Herbs got, spent | 25, 4 | 16, 13 |
+| Lives with a round: careful, following the gold | 2 of 8, 1 of 8 | 7 of 8, 4 of 8 |
+| Rounds, gone out for again | 3, 1 | 13, 3 |
+| Lives fallen | 4, and one left lying hurt | 3 |
+| The gold's follower: turns in town with nothing led | 494 of 1,522 | 421 of 2,261 |
 
-Two cautions. The careful player runs the errand whenever the page holds it for an aim, so its eight lives show that
-the loop can be gone round and not that it is wanted. The gold's follower is the fairer witness: a round in four of
-its eight lives, where there was one, and once gone out for again. And its lives are short: three fall and one lies
-hurt within two days on either side, so four lives carry that line.
+- **The draught saved two lives.** On s2 and s3 the gold's follower fell on the second day; now each has a draught by
+  then, drinks it and lives on.
+- **Nobody following the gold went out twice.** Two kept their draught to the end; two drank it, and were not home by
+  daylight again before their turns or their week ran out.
+- **The careful player proves less.** It runs the errand whenever the page holds it, so it shows that the loop can be
+  gone round, not that it is wanted.
+- **The two readings stand on different mains,** fifty-eight commits apart. s4 and s7, read again on today's main without
+  the draught, came out as they had before. The other lives were not read again so; s1's change is not the draught's,
+  for it had none. The aims' wording was mended after the second reading.
 
-On s0 the page led nowhere in the town on some turns of every day of the week, 89 in all. With the errand offered it
-did so on the first evening alone, 49 turns, most of them questions put to one man; the four days it then had turns
-for went on by the board's jobs.
+**Where nothing leads now.** s7's town goes from 121 such turns to 10. s4's does not close: 218 before, 268 now, most of
+them on its second and third days with a draught in the pack. On s0 the board's jobs lead on into the Lull, and it is
+there, not in the town, that nothing leads for a hundred turns (OR-11059): the second trip out was not what s0 lacked.
 
 ## What would close the others
 

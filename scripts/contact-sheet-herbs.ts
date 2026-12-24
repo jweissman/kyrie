@@ -20,7 +20,7 @@ export class SheetHerbs {
     { id: 'ride', caption: 'The old ride, the woundwort up', ways: ['wood_ride'], did: /^Pick the woundwort$/,
       press: ['picked', 'The bunch picked', /^Pick the woundwort$/] },
     { id: 'back', caption: 'Back with the bunch', ways: ['taproom'],
-      press: ['steeped', 'The herbs steeped, for no coin', /^Have Finnan steep your herbs/] }];
+      press: ['steeped', 'The herbs steeped, for no coin', /^Have your herbs steeped/] }];
   private static kept?: Promise<string[]>;
   static saves(): Promise<string[]> { return SheetHerbs.kept ??= SheetHerbs.walked(); }
   private static async walked(): Promise<string[]> {

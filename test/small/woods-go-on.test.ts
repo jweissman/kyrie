@@ -77,25 +77,31 @@ describe('the old woods', () => {
     // The week's reading sees what the company carries (scripts/five-loops.ts).
     const held = () => { const h = ColourHoldings.holdings(t); return [h.green.size, h.draughts]; };
     expect(held()).toEqual([1, 0]);
-    await t.play('^Have Sable steep your herbs');
+    // Said without her name: in her own talk a row leaves it out, and "Have Sable steep your herbs" had lost its sense.
+    await t.play('^Have your herbs steeped$');
     expect([aims(), kinds(), coin(), held()]).toEqual([[], ['minor_healing_potion'], had, [0, 1]]);
     await days(t, 4);
     expect(aims()).toEqual([]);
     await t.play('?minor potion of healing: Set down here$');
     expect(aims()).toEqual(['t__n_wood_fetch']);
   });
-  // Promised before the first descent, the herb had been the aim at the foot of the stair, and the gold turned the
-  // company round at the way in (the world gate's indebted lives, 28 December).
-  it('call nobody back from the stair for their herbs', async () => {
-    const t = await Tiny.start(`${woods('rainy')}\nCompany party "You" of 1 at n_ud.
+  // Below, the herb had been the aim, and the gold turned the company round at the stair and in the rooms past it (the
+  // world gate's indebted lives; s3's week, 28 December): the stair is the town's, the rooms the deep's own site's.
+  it('call nobody back from the deep for their herbs', async () => {
+    const t = await Tiny.start(`${woods('rainy')}
+      Place n_ud_site "the barrow" is site. Place n_ud_room "the passage" is room within n_ud_site.
+      Passage n_ud_way "the way in" is path between n_ud and n_ud_room.
+      Company party "You" of 1 at n_ud_room.
       Initially Assert n_wood_steeps(party). Initially Assert n_wood_due(party).
       Initially Assert knows(party, n_wood_wort). Initially Assert knows(party, n_wood_door).
       Initially Assert knows(party, n_wood_stones_known).\nGoal false.`,
     { horizon: ['probing', 'inhabitants', 'belongings'] });
-    expect((t.screen.aims ?? []).map(a => a.id)).not.toContain('t__n_wood_fetch');
-    expect(t.world.test(call('t__n_wood_steeps', 'party'))).toBe(true);
+    const herbs = () => (t.screen.aims ?? []).map(a => a.id).filter(id => /_wood_(ask|fetch|bring)$/.test(id));
+    expect(herbs()).toEqual([]);
+    await t.play('>t__n_ud$');
+    expect(herbs()).toEqual([]);
     await t.play('>t__n_wood_ride');
-    expect((t.screen.aims ?? []).map(a => a.id)).toContain('t__n_wood_fetch');
+    expect(herbs()).toEqual(['t__n_wood_fetch']);
   });
   it('show the boar\'s runs in the rain, and bring an oak down in bad weather once the company has been under them', async () => {
     // A mage, who has no woodcraft to see the runs by in fair weather.
