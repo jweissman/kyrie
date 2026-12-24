@@ -15,7 +15,8 @@ export class PlacePages {
   static readonly backable = PlacePages.back;
   // The person lens (OR-8198), the company's own page, given from the first page.
   static readonly self = '[data-choice="place:self"]';
-  static readonly turn = `${PlacePages.more}, ${PlacePages.back}, ${PlacePages.self}`;
+  static readonly kind = '[data-choice^="place:kind:"]';
+  static readonly turn = `${PlacePages.more}, ${PlacePages.back}, ${PlacePages.self}, ${PlacePages.kind}`;
   // The most pages turned in seeking, past any place's chain of pages (Iscoed's green: twelve, and its own three).
   static readonly most = 24;
   static async seek(page: Page, find: string, settle: () => Promise<unknown>): Promise<boolean> {
@@ -30,7 +31,7 @@ export class PlacePages {
     for (let turns = 0; turns < PlacePages.most; turns++) {
       if (await page.locator(find).count()) { return true; }
       // A kind folded into pages of its own (OR-1495), opened where it may hold what is sought.
-      const kind = page.locator('[data-choice^="place:kind:"]');
+      const kind = page.locator(PlacePages.kind);
       for (let i = 0; i < await kind.count(); i++) {
         await kind.nth(i).click(); await settle();
         if (await PlacePages.kindHolds(page, find, settle)) { return true; }

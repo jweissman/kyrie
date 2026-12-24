@@ -91,7 +91,7 @@ export class SheetAside {
     });
     await Rail.aside(page, false);
     await cam.step('set-out', 'Set out into a town, the aside unfolded', async () => {
-      await page.locator('[data-action="start"], .zx [data-row]', { hasText: /set out/i }).first().click();
+      await page.locator('[data-action="start"], .zx :is([data-row], .zx-mark)', { hasText: /set out/i }).first().click();
       await page.waitForSelector('[data-mode="explore"], [data-mode="prologue"], .zx[data-template="scene"]');
       await d.settle(); await Rail.aside(page, true); await page.waitForTimeout(1000);
     });

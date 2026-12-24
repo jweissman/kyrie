@@ -50,7 +50,8 @@ export class SheetCamera {
       this.broken = true;
       const why = String(error).split('\n')[0]!.slice(0, 1200);
       this.at.misses.push({ size: this.at.size, walk: this.at.walk, step: name, why });
-      console.log(`missed ${this.at.size} ${this.at.walk}/${name}: ${why}`);
+      // Whole in the run's log: what a press waited for, and what stood in its way.
+      console.log(`missed ${this.at.size} ${this.at.walk}/${name}: ${String(error).slice(0, 3000)}`);
       // The camera's miss, never the player's (OR-9802: an outside review had read it as a player with no way back).
       await this.shot(`missed-${name}`, `The camera missed its step, "${caption}"; the page as it stood`)
         .catch(SheetCamera.none);
