@@ -1,9 +1,10 @@
 import type { Entry, Frame } from '../../src/creation/protocol';
 import type { Screen } from '../../src/presentation/screen-types';
 import type { ReaderApp } from './reader-app';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Words } from '../../src/presentation/words';
 import { StorySearch } from './story-search';
+import { Scrolled } from './stage/scrolled';
 import { Told } from './stage/told';
 import { Typography } from '../../src/presentation/typography';
 import { CharacterPage } from './character-page';
@@ -48,8 +49,9 @@ export class Sheet {
   }
   // The notes' cards, a group to a kind, as the encyclopedia's four are the menu of its first page (BookPage).
   static Cards({ app, frame }: { app: ReaderApp; frame: Frame }) {
-    const fresh = new Set((app.state.reading ?? []).map(i => i.text));
-    return <div className="note-cards notes-book" data-list>{frame.question?.books?.notes.groups.map(g =>
+    const fresh = new Set((app.state.reading ?? []).map(i => i.text)), at = useRef<HTMLDivElement>(null);
+    Scrolled.useCue(at, app.menu.choices.length);
+    return <div ref={at} className="note-cards notes-book" data-list>{frame.question?.books?.notes.groups.map(g =>
       <section key={g.kind} className="notes-group" data-kind={g.kind} aria-label={g.title}>
         <h2 className="book-running">{g.title}</h2>
         <nav className="book-cards">{g.notes.map(n => <Sheet.Card key={n.id} note={n} app={app}
@@ -63,7 +65,7 @@ export class Sheet {
     const at = app.menu.choices.findIndex(c => c.id === `note:${n.id}`), row = app.menu.choices[at];
     const lit = !!app.state.keyed && at === app.state.cursor;
     return <button type="button" className={`book-card note-card${n.followed ? ' followed' : ''}${lit ? ' sel' : ''}`}
-      data-nav data-action="note" data-note={n.id} data-choice={row?.id} aria-current={lit || undefined}
+      data-nav data-action="note" data-note={n.id} data-choice={row?.id} data-act={row?.id} aria-current={lit || undefined}
       onClick={() => { if (row) { app.choose(row); } }}>
       <span className="book-card-n">{Typography.curl(n.kicker)}{fresh ? ' · new' : ''}</span>
       <h2>{Typography.curl(n.title)}</h2>

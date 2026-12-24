@@ -81,6 +81,9 @@
 /* Names and bars in columns (the fighters, the character's qualities). */
 .zx-gauges { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 1ch; row-gap: 0.5em;
   margin: 1em 0; }
+/* A character's first page at a desk: its lines set closer, so that every quality stands whole over four rows (OR-9801). */
+.zx-book:not(.phone) .zx-text:has(.zx-gauges) :is(.zx-title, .zx-line) { margin-bottom: .5em; }
+.zx-book:not(.phone) .zx-gauges { row-gap: .25em; margin: .5em 0 0; }
 .zx-gauges:first-child, .zx-title + .zx-gauges { margin-top: 0; }
 .zx-gauge { display: contents; }
 .zx-gauge-name { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: clip; }
