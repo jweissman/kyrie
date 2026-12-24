@@ -51,8 +51,8 @@
     },
     "magical rune": {
       "called": "the glowing rune",
-      "sign": "A rune is laid in the floor across the way, its lines lit with a dull glow that comes and goes, slow as breathing.",
-      "seen": "The rune is laid in the floor where a foot must cross it. It is waiting for weight, or warmth; it cannot tell the one from the other.",
+      "sign": "A rune glows in the floor across the way, slow as breathing.",
+      "seen": "The rune waits for a foot to cross it.",
       "ways": [
         { "id": "unsay", "label": "Break the rune's lines with the right words", "needing": "lore", "to": "made_safe" },
         { "id": "spring", "label": "Lay the pole's end on the rune from as far off as it allows", "needing": "pole", "to": "drawn" },

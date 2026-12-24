@@ -80,7 +80,7 @@ export class AdventureHearsay {
   }
   // As one of them says it unasked, and who does, before the words (OR-10822): as the company took its leave it was
   // "‘They say…’", said by no one.
-  static by(said: string, who: string): string { return `{${who}} has news for you. '${said}'`; }
+  static by(said: string, who: string): string { return `{${who}} has news for you: '${said}'`; }
   // A thing of the country's or of a head's it names, as what kind of thing it is.
   private static named(id: string): string[] {
     const kind = this.kind(id);

@@ -20,7 +20,7 @@ describe('a panorama', () => {
     ['To the north-west, not far off: a square doorway in a hillside in Beorquudu.',
       sight('north_west', 'near', 'a square doorway in a hillside in Beorquudu')],
     ['You know it by its look: that is Paliduslac.', { part: 'known', name: 'Paliduslac' }],
-    ['It is your wayfinding that makes it out.', { part: 'credit' }],
+    ['Your wayfinding makes it out.', { part: 'credit' }],
     ['The way to a square doorway in a hillside in Beorquudu: to the edge of Beorquudu, and on to the old bank, where the track to it starts.',
       { part: 'way', way: 'to the edge of Beorquudu, and on to the old bank, where the track to it starts' }],
     ['To the north, not far off: the edge of Beorquudu by Weligtún.', sight('north', 'near', 'the edge of Beorquudu by Weligtún')],
@@ -41,7 +41,7 @@ describe('a panorama', () => {
       ['north-west', 'some way off', 'Fearnglaed']]);
     expect(sights[2]!.beyond).toBe('Beyond it: a mountain hanging in the sky, with nothing under it but air.');
     expect(sights[3]).toMatchObject({ seen: 'a square doorway in a hillside in Beorquudu',
-      by: 'It is your wayfinding that makes it out.',
+      by: 'Your wayfinding makes it out.',
       way: 'The way: to the edge of Beorquudu, and on to the old bank, where the track to it starts.' });
   });
   // Told once, in words (the owner, 26 November, OR-1253): no row for each place seen, none to set out or to look at
