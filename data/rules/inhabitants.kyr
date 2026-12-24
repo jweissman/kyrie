@@ -115,7 +115,13 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   // band the company does not outmatch warns or falls on as before.
   Query outmatched(g: group, c: group) means memberOf(?m, c) and memberOf(?f, g) and levelOf(?m) > levelOf(?f).
   Relation bargains(group).
-  Rule temper_yields when (routed(?g) or bargains(?g) and talks(?g) and outmatched(?g, ?c)) and company(?c)
+  // Whether anyone with a plea stands where a company does, and who, asked from the company's place before anything of
+  // them (as faced and facing): asked first whom each bargaining band of the country is outmatched by, with the company
+  // not yet said, every step had set each of them against every member of every group (OR-10286).
+  Query implored() means company(?c) and at(?c, ?p) and at(?g, ?p) and plea(?g, ?w).
+  Query imploring(g: group) means company(?c) and at(?c, ?p) and at(g, ?p) and plea(g, ?w).
+  Rule temper_yields when implored() and imploring(?g) and company(?c)
+    and (routed(?g) or bargains(?g) and talks(?g) and outmatched(?g, ?c))
     and together(?g, ?c) and able(?g) and plea(?g, ?p) and not yielded(?g, ?c) says "{?p}" {
     Assert yielded(?g, ?c). Assert tolerates(?g, ?c). Retract assails(?g, ?c). Retract warned(?g, ?c).
   }
