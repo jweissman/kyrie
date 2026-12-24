@@ -1,34 +1,30 @@
-import type { Module, Operator, Predicate, World } from 'kyr-lang';
+import type { Operator, Predicate, World } from 'kyr-lang';
 
 interface Call { kind: 'call'; name: string; args: string[] }
-// Which schemas name a skill outright, and which ask for whatever a thing or a way needs.
-export interface Asks { named: ReadonlyMap<string, ReadonlySet<string>>; needing: ReadonlySet<string> }
-// What a world's acts ask a skill for: read by what tells the player who does each and what they lack (SkillReading),
-// and by what a spell of theirs would answer (SpellAnswers).
+// What a module's acts ask a skill for: read by what tells the player who does each and what they lack (SkillReading),
+// and by what a spell of theirs would answer (SpellAnswers); kept by its operators (Operators.asks).
 export class SkillAsks {
-  // Read once for a module's actions (and again if they grow), not for every screen.
-  private static readonly kept = new WeakMap<readonly Operator[], { length: number; asks: Asks }>();
-  static of(module: Pick<Module, 'actions'>): Asks {
-    const { actions } = module, kept = this.kept.get(actions);
-    if (kept?.length === actions.length) { return kept.asks; }
-    const asks = this.read(actions);
-    this.kept.set(actions, { length: actions.length, asks });
-    return asks;
+  // The skills a schema names outright (capable(actor, lore)), each with the schemas that do; and the schemas that ask
+  // for whatever a thing or a way needs (equippedFor, meets): a change that needs lockwork, a way that needs climbing.
+  readonly named: ReadonlyMap<string, ReadonlySet<string>>;
+  readonly needing: ReadonlySet<string>;
+  private readonly length: number;
+  // Read once for a module's actions, and again where they grow; was: what was read before.
+  static of(actions: readonly Operator[], was?: SkillAsks): SkillAsks {
+    return was?.actions === actions && was.length === actions.length ? was : new SkillAsks(actions);
   }
-  // The skills a schema names outright (capable(actor, lore)), and the schemas that ask for whatever a thing or a
-  // way needs (equippedFor, meets): a change that needs lockwork, a way that needs climbing.
-  private static read(actions: readonly Operator[]): Asks {
+  private constructor(private readonly actions: readonly Operator[]) {
     const named = new Map<string, Set<string>>(), needing = new Set<string>();
     for (const a of actions) {
       const params = new Set((a.parameters ?? []).map(p => p.name));
-      for (const c of this.calls(a.requires)) {
+      for (const c of SkillAsks.calls(a.requires)) {
         if (c.name === 'capable' && c.args[1] && !params.has(c.args[1])) {
           (named.get(c.args[1]) ?? named.set(c.args[1], new Set()).get(c.args[1])!).add(a.id);
         }
         if (['equippedFor', 'meets'].includes(c.name) && a.id !== 'go') { needing.add(a.id); }
       }
     }
-    return { named, needing };
+    this.named = named; this.needing = needing; this.length = actions.length;
   }
   private static calls(p: Predicate | undefined, out: Call[] = []): Call[] {
     if (!p) { return out; }
@@ -41,9 +37,9 @@ export class SkillAsks {
   }
   // What the things near the company need, each need its thing and its kind.
   // Only needs of what is near the company count: the things here, the ways out, and what stands on them.
-  static needs(world: World, actor: string): readonly { args: readonly string[] }[] {
+  needs(world: World, actor: string): readonly { args: readonly string[] }[] {
     if (!world.relates('needs')) { return []; }
-    const near = this.near(world, actor);
+    const near = SkillAsks.near(world, actor);
     return world.related('needs').filter(r => near.has(r.args[0]!));
   }
   // The things at the company's place, the ways out of it and what is on or guards them, and their changes.

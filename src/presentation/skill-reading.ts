@@ -1,11 +1,10 @@
 import type { CampaignView } from '../campaign-view';
 import { EntityIndex, type Operator, ModuleWriter, ItemNames } from 'kyr-lang';
-import { SkillAsks } from '../campaign/skill-asks';
-import { SpellActs } from '../campaign/spell-act';
+import { Spells } from '../process';
+import { SpellActs } from '../record';
 import { PartyCapabilities } from '../rules/party-capabilities';
 import { ActionPresentation, type PublicChoice } from './action-presentation';
 import { SkillSources } from './skill-sources';
-import { SpellWords } from './spell-words';
 import { PlayerRevision } from './player-revision';
 
 // A choice the company could make with a skill it lacks: the skill, and anything else that would do instead (a crowbar,
@@ -16,7 +15,7 @@ export interface Wanting {
   thing?: boolean;
   // Where the skill is to be had, as the page says it: "Bertilak, at the shrine, sells a glossary of the old script."
   had?: string;
-  // Who of the company knows a spell that answers it and cannot cast it now (SpellWords), "you" for the one who plays.
+  // Who of the company knows a spell that answers it and cannot cast it now (Spells), "you" for the one who plays.
   knower?: string;
 }
 // Who does each skilled choice, and what a skill the company lacks would open.
@@ -40,7 +39,7 @@ export class SkillReading {
     const world = campaign.world, actor = campaign.playerActor;
     const uses = new Map<string, string[]>(), wanting: Wanting[] = [];
     if (!actor) { return { uses, wanting }; }
-    const { named, needing } = SkillAsks.of(campaign.module);
+    const { asks } = campaign.operators, { named, needing } = asks;
     const live = campaign.readout, you = live.partyIds[0];
     const creatures = live.creatures.filter(c => live.partyIds.includes(c.id));
     const needs = world.related('needs');
@@ -59,7 +58,7 @@ export class SkillReading {
     // What a skill nobody has would open here: the schemas that could ask for it, in a world where the company has it.
     // One a spell of theirs answers is offered already, with its cast (SpellAnswers), and wants nothing.
     const legal = new Set(PlayerRevision.of(campaign).offered.flatMap(a => [a.id, SpellActs.act(a)]));
-    const nearNeeds = SkillAsks.needs(world, actor);
+    const nearNeeds = asks.needs(world, actor);
     const lacking = [...this.capabilities(campaign).filter(e => !this.has(campaign, actor, e.id))
       .map(skill => ({ skill, only: new Set([...named.get(skill.id) ?? [],
         ...nearNeeds.some(r => r.args[1] === skill.id) ? needing : []]) })), ...this.things(campaign, actor, nearNeeds)
@@ -78,7 +77,7 @@ export class SkillReading {
       for (const row of ActionPresentation.choices(opened, campaign.schemaList)) {
         const or = this.instead(campaign, row.action, needs).filter(n => n !== skill.name);
         const had = 'thing' in skill ? undefined : SkillSources.where(campaign, skill.id);
-        const knower = 'thing' in skill ? undefined : SpellWords.unready(campaign, creatures, skill.id);
+        const knower = 'thing' in skill ? undefined : Spells.unready(campaign, creatures, skill.id);
         wanting.push({ ...row, skill: skill.id, name: skill.name, or, ...'thing' in skill ? { thing: true } : {},
           ...had ? { had } : {}, ...knower ? { knower } : {} });
       }

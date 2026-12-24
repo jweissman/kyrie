@@ -1879,7 +1879,7 @@
     "test/small/open-never-a-room.test.ts": 450,
     "test/small/opened-borne.test.ts": 785,
     "test/small/opened-box.test.ts": 734,
-    "test/small/opened-by-art.test.ts": 1001,
+    "test/small/opened-by-art.test.ts": 2222,
     "test/small/opener-command.test.ts": 837,
     "test/small/opening-drawn.test.ts": 4575,
     "test/small/opening-goes-on.test.ts": 325,
@@ -2767,6 +2767,7 @@
     "test/small/bricks.test.ts": 3100,
     "test/small/trouble-brought-up.test.ts": 2600,
     "test/small/story-ends.test.ts": 6100,
-    "test/small/roles-read.test.ts": 4400
+    "test/small/roles-read.test.ts": 4400,
+    "test/small/spell-asked-for.test.ts": 4051
   }
 }
