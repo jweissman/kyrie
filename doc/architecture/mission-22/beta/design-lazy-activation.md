@@ -382,7 +382,7 @@ frame, as before. (The heap kept a turn fails its band on main and the branch al
 
 ## Taken in the owner's order (21 December, start-1221)
 
-The owner's review of 21 December (asks/2026-12-21-arch-review-and-hang.md, item 5): "1. Activate deferred placements
+The owner's review of 21 December (asks/2026-12-16-arch-review-and-hang.md, item 5): "1. Activate deferred placements
 in canonical world order. 2. Batch all placements due at the same boundary. 3. Project once after the batch. 4. Add
 declared time-based activation for early hooks. 5. Split local hooks from distant bodies where authorially honest.
 6. Reuse the prepared country in the browser worker. 7. Measure first frame and first act together."

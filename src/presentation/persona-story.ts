@@ -2,7 +2,7 @@ import { VoiceWords } from 'kyr-lang';
 import { Persona } from '../ports/persona';
 
 // Who somebody is, told as a short story of their graded words (the owner, 28 December: "turn the attributes into a
-// little story", asks/2026-12-28-sheet-encyclopedia-loops.md): how they appear, how they stand in the world, their mind
+// little story", asks/2026-12-22-sheet-encyclopedia-loops.md): how they appear, how they stand in the world, their mind
 // and their nature. Each word is well said or ill of somebody (data/generation/tables/persona.json's personaFeeling),
 // and two that agree are joined by "and", two that do not by "but" or "though". It says every word it is given, once.
 export interface Told { name: string; pronouns?: string; words: Record<string, string>; well: Record<string, boolean> }

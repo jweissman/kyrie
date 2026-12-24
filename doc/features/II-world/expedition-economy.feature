@@ -131,7 +131,7 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       OR-1206
       Archaeology (21 Dec, C14): a unit of the blue resource may pay for an exchange or stand for informational
       capital, but never stands in for the specific proposition the character has learned | the owner's archaeology,
-      21 December (asks/2026-12-21-archaeology.md, C14).
+      21 December (asks/2026-12-16-archaeology.md, C14).
     Status: open (7 Dec, register-1207)
     How: a design note mapping it to the engine first, then stages; held for the next sprint
     When: M23, Game

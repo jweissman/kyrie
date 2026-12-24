@@ -223,7 +223,7 @@ Feature: Wayfinding and bearings
     Note: asked again, 28 December: "from the beginning zoom out to the meso-view (single hex at once with POIs clearly
       indicated there etc)", open from the start and not only from a height or a map found; and "we should revisit the
       design of the world map a bit as we zoom in on the hex this way … more detailed/careful designs for hexes" | the
-      owner (asks/2026-12-28-first-hex.md). After m22: no exit condition of BRIEF.md §11 asks for a view of the hex
+      owner (asks/2026-12-23-first-hex.md). After m22: no exit condition of BRIEF.md §11 asks for a view of the hex
 
   @OR-8560 @P1 @requirement
   Scenario: The hex truly explored: a draw into the unknown, and a wander between the places known
@@ -235,7 +235,7 @@ Feature: Wayfinding and bearings
     Note: asked again, 28 December: "more interesting combat in the first hex and POIs and interactions -- not within
       the first town, which should be sparse and mostly services and a few companions; but you should be able to wander
       the countryside, find interesting things", and, led off by an aim to a wyvern, "I'd have preferred to be able to
-      wander through the single hex for a while" | the owner (asks/2026-12-28-first-hex.md). The one idea of that day
+      wander through the single hex for a while" | the owner (asks/2026-12-23-first-hex.md). The one idea of that day
       that bears on m22's exit: §11.4 asks for real danger met and a world that gestures beyond its valley without
       story rails. A wander between the places known, and one find or fight by it, would serve it; the exit's criteria
       do not name this row, and the filled countryside and the sparser town wait for after
@@ -291,7 +291,7 @@ Feature: Wayfinding and bearings
       play, 24 December
     Note: widened, 28 December: "more clear icons for common services (smithing, hostel, safehouse purchase, maybe even
       just generic 'dungeon' …)": an anvil, a bed, a house to be bought and a dungeon's mouth beside the cross and the
-      campfire, in the same place, right of the label | the owner (asks/2026-12-28-first-hex.md). After m22: no exit
+      campfire, in the same place, right of the label | the owner (asks/2026-12-23-first-hex.md). After m22: no exit
       condition of BRIEF.md §11 needs it
     Status: open (24 Dec)
     When: M22-beta, Game
@@ -327,6 +327,6 @@ Feature: Wayfinding and bearings
   Scenario: One map by scale, scrolled in and out
     Wanted: The scene, the hex with its places, the hexes about and the region with its kingdoms are one map, each a scroll in
       or out from the next; the ways are the same acts on the map and in the menu, and going is drawn on it as on the world
-      map; then the rail needs no marks for finding the way | the owner's play, 28 December (asks/2026-12-28-playtest-you-and-aside.md, DR-382)
+      map; then the rail needs no marks for finding the way | the owner's play, 28 December (asks/2026-12-23-playtest-you-and-aside.md, DR-382)
     Status: open (28 Dec): the middle map (DR-380) is its next piece
     When: M23-gamma, Game

@@ -120,7 +120,7 @@ Feature: Companions and hirelings
       Archaeology (21 Dec, A01): the proof is a life, not a feature: the ranger and her animal companion played from
       creation to a fifth expedition; beside the Befriender, the impoverished scholar and the wandering smith wanted
       as vignettes of their own (the knight with a free company is the Commander, PV-04) | the owner's archaeology, 21
-      December (asks/2026-12-21-archaeology.md, A01).
+      December (asks/2026-12-16-archaeology.md, A01).
     Status: open · progress (15 Nov)
     How: pinned, test/small/befriender (an animal as an escort, led, left and found again; the bond outlasts
       separation); open: an animal as a member of the company
@@ -307,6 +307,6 @@ Feature: Companions and hirelings
       sickens, is fed and can die, and does something crunchy for the company (carries thirty more, a pace on the road
       it sets or slows, a care it asks); bought from a drover, never from a shelf. The owner: "why is 'pack mule'
       listed as gear, perhaps it's something a bit more abstract like a member of your extended retinue. Certainly it
-      should be modelled as a living thing in the simulation" | the owner, 24 December (asks/2026-12-24-gear.md)
+      should be modelled as a living thing in the simulation" | the owner, 24 December (asks/2026-12-17-gear.md)
     Status: open (24 Dec)
     When: M22-beta, World

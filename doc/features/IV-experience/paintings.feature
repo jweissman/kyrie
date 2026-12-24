@@ -338,7 +338,7 @@ Feature: Paintings and portraits
       corpus)
     Status: open (26 Nov): acceptance: the measure kept as a field of the registry (scripts/paintings.ts), the chooser
       preferring a dark-field portrait among equals, and the conversation page composed for a light ground
-    Note: 23 December, the owner (asks/2026-12-23-design-threads.md): "Curate dark-field portraits; prepare suitable
+    Note: 23 December, the owner (asks/2026-12-17-design-threads.md): "Curate dark-field portraits; prepare suitable
       variants of existing assets before commissioning replacements. Preserve contextual paintings for other uses": a
       dark-field variant of a portrait made from the painting we have (its ground darkened, its subject kept), the
       original kept for its scenes
@@ -457,7 +457,7 @@ Feature: Paintings and portraits
       phenomena can be translated into the Spectrum client's palette, contrast and displacement effects. This is an art
       direction exercise, not authorization to add independent animation systems to every page." Acceptance: each field
       a lookbook specimen in both clients, its four layers named, its cost per frame measured; one tried in a
-      conversation and judged on a contact sheet | the owner, 23 December (asks/2026-12-23-design-threads.md)
+      conversation and judged on a contact sheet | the owner, 23 December (asks/2026-12-17-design-threads.md)
     Status: open (23 Dec)
     How: one field engine hinted (as the weather and the title's embers are), drawn by one shared drawer per client;
       nothing flashes a colour (test/small/no-flash); the weather a field reads where the outside is seen (paintings

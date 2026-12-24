@@ -101,7 +101,7 @@ Feature: Levels and growth
       seventeenth level, a bard with six and gains one, at the ninth; no calling gains anything at its second but the
       mystic. Accepted where no playable calling begins with more than four beside its guard, and none goes more than
       three levels without something new to the twelfth | the owner, 28 December
-      (asks/2026-12-28-sheet-encyclopedia-loops.md)
+      (asks/2026-12-22-sheet-encyclopedia-loops.md)
     Spec: test/small/duel-loops.test.ts
     In: a calling's trail
     Test: begins with no more than four techniques beside its guard, and gains something at least every three levels

@@ -50,7 +50,7 @@ describe('Conflict › Fights foretold', () => {
 });
 
 // Conflict › One fact, one reckoning (OR-10211; the
-// owner's family 2 of 26 December, asks/2026-12-26-structure.md; the impatient presser's second run,
+// owner's family 2 of 26 December, asks/2026-12-18-structure.md; the impatient presser's second run,
 // impatient-presser-v3-2). Tam's life replayed headless into the old workings (ImpatientWalk), the wolves at the adit
 // mouth fought, and the company then set as the run had it there:
 // - P33/P45: "nothing more of the old workings … is open … more hands" stood beside "To the adit", which went on in;

@@ -906,9 +906,9 @@ Feature: Architecture and layers
 
   @OR-9514 @P2 @direction
   Scenario: The catalogue of authorable types: what an author can make
-    Wanted: For each authorable kind (spell, ability, feat, perk, creature, ancestry, profession, material, plant, item, institution, environment, encounter, situation, mechanism, wonder), its declaration form, properties, references, compositional dimensions, effects, examples, validation and limits, derived from the language and the installed definitions, never a second account kept by hand; one canonical semantic representation of each kind for the setting, generation, the rules, tools and presentation. Acceptance: the catalogue generated, and a person adds a plant, a spell, a monster family or a perk without reading TypeScript | the owner, 21 December (asks/2026-12-21-expressivity-authorability.md)
+    Wanted: For each authorable kind (spell, ability, feat, perk, creature, ancestry, profession, material, plant, item, institution, environment, encounter, situation, mechanism, wonder), its declaration form, properties, references, compositional dimensions, effects, examples, validation and limits, derived from the language and the installed definitions, never a second account kept by hand; one canonical semantic representation of each kind for the setting, generation, the rules, tools and presentation. Acceptance: the catalogue generated, and a person adds a plant, a spell, a monster family or a perk without reading TypeScript | the owner, 21 December (asks/2026-12-16-expressivity-authorability.md)
     Status: open (21 Dec)
-    Note: 23 December, the owner (asks/2026-12-23-design-threads.md), Gamma's creative purpose: "Develop the uniform
+    Note: 23 December, the owner (asks/2026-12-17-design-threads.md), Gamma's creative purpose: "Develop the uniform
       catalogue of authorable types. Saturate the surviving stories and world with spells, monsters, items, feats,
       perks, abilities, checks, meaningful rewards and structured variations in situations. The objective is not more
       words. It is more possibilities for action, more distinct forms of life, greater variation between playthroughs,
@@ -918,13 +918,13 @@ Feature: Architecture and layers
 
   @OR-9515 @P2 @direction
   Scenario: Deem's compositional generation, sampled directly
-    Wanted: Templates describe the construction of a kind of thing and tables its choices and variations: a creature's lineage, maturity, environment and adaptations as dimensions, not an enumerated creature each; characters, items, settlements, institutions and situations from reusable dimensions; templates kept readable; module-local tables, explicit dependencies, stable identities and provenance. Acceptance: a specimen of a kind generated, constrained, compared and validated, its provenance inspected, without a campaign | the owner, 21 December (asks/2026-12-21-expressivity-authorability.md)
+    Wanted: Templates describe the construction of a kind of thing and tables its choices and variations: a creature's lineage, maturity, environment and adaptations as dimensions, not an enumerated creature each; characters, items, settlements, institutions and situations from reusable dimensions; templates kept readable; module-local tables, explicit dependencies, stable identities and provenance. Acceptance: a specimen of a kind generated, constrained, compared and validated, its provenance inspected, without a campaign | the owner, 21 December (asks/2026-12-16-expressivity-authorability.md)
     Status: open (21 Dec)
     When: M22-gamma, Instruments
 
   @OR-9516 @P1 @direction
   Scenario: The creative dividend measured
-    Wanted: The marginal cost of authoring a spell, a build, a conversation, an institution, an opening or a scenario: the native code it changes, the bespoke control machinery it needs, how fast it is verified and revised, read for each change of creative material and reported beside the performance measures. Acceptance: an instrument (scripts/health or planning-instruments) that reads, for the commits that add or change creative material, the share of them that touch no native code, trending, never a gate | the owner, 21 December (asks/2026-12-21-expressivity-authorability.md)
+    Wanted: The marginal cost of authoring a spell, a build, a conversation, an institution, an opening or a scenario: the native code it changes, the bespoke control machinery it needs, how fast it is verified and revised, read for each change of creative material and reported beside the performance measures. Acceptance: an instrument (scripts/health or planning-instruments) that reads, for the commits that add or change creative material, the share of them that touch no native code, trending, never a gate | the owner, 21 December (asks/2026-12-16-expressivity-authorability.md)
     Spec: test/small/creative-dividend.test.ts
     In: the creative dividend (OR-9516)
     Test: trends the share data alone by week, from its Monday
@@ -939,19 +939,19 @@ Feature: Architecture and layers
 
   @OR-9517 @P2 @direction
   Scenario: Deem expressions and Kyr effects explainable in context
-    Wanted: Partially evaluable in context, so that descriptions, tooltips, dice explanations, forecasts, balance tests and authoring diagnostics read one mechanical semantics, never a second copy of it. Acceptance: one spell's and one check's explanation drawn from their evaluated expressions on the page and in a balance test | the owner, 21 December (asks/2026-12-21-expressivity-authorability.md)
+    Wanted: Partially evaluable in context, so that descriptions, tooltips, dice explanations, forecasts, balance tests and authoring diagnostics read one mechanical semantics, never a second copy of it. Acceptance: one spell's and one check's explanation drawn from their evaluated expressions on the page and in a balance test | the owner, 21 December (asks/2026-12-16-expressivity-authorability.md)
     Status: open (21 Dec)
     When: M22-gamma, Instruments
 
   @OR-9510 @P1 @direction
   Scenario: The testing monolith broken apart: tests at their layer, full-world tests few and journey-shaped
-    Wanted: Tests isolated, lowered and cheapened to the layer they prove, never vacuous; full-world specs pruned back to a few journey walks; kyrie-runtime and kyrie-player each a test target importing nothing above its layer; an adventure's specs colocated in its folder. Measured 21 December: 2,416 timed spec files, 668 minutes; the 739 over ten seconds carry 626 of them; the hundred slowest 297; 700 start a whole world. Acceptance: the world-starters ratchet and the suite's kept minutes each halved, every moved spec proving what it proved before | the owner, 21 December (asks/2026-12-21-gamma-prep.md, the second message)
+    Wanted: Tests isolated, lowered and cheapened to the layer they prove, never vacuous; full-world specs pruned back to a few journey walks; kyrie-runtime and kyrie-player each a test target importing nothing above its layer; an adventure's specs colocated in its folder. Measured 21 December: 2,416 timed spec files, 668 minutes; the 739 over ten seconds carry 626 of them; the hundred slowest 297; 700 start a whole world. Acceptance: the world-starters ratchet and the suite's kept minutes each halved, every moved spec proving what it proved before | the owner, 21 December (asks/2026-12-16-gamma-prep.md, the second message)
     Status: open (21 Dec)
     When: M22-beta, Instruments
 
   @OR-9509 @P1 @direction
   Scenario: A preparatory pass for gamma: the housecleaning done in beta
-    Wanted: In order: main's nightly green (its reds' own rows); the inner loop fast (OR-9508); the testing monolith broken apart (OR-9510); data/ as setting and scenario (OR-8329); the corpus pruned and decomposed to its budget within each story, every adventure kept installed (OR-9211); the authoring surface restored, a story written in the scene script alone; then the headroom that performance buys, spent on visual processing, motion and deeper players and themes. Acceptance: each named row closed on its own proof | the owner, 21 December (asks/2026-12-21-gamma-prep.md)
+    Wanted: In order: main's nightly green (its reds' own rows); the inner loop fast (OR-9508); the testing monolith broken apart (OR-9510); data/ as setting and scenario (OR-8329); the corpus pruned and decomposed to its budget within each story, every adventure kept installed (OR-9211); the authoring surface restored, a story written in the scene script alone; then the headroom that performance buys, spent on visual processing, motion and deeper players and themes. Acceptance: each named row closed on its own proof | the owner, 21 December (asks/2026-12-16-gamma-prep.md)
     Status: open (21 Dec)
     When: M22-beta, Instruments
 
@@ -1494,7 +1494,7 @@ Feature: Architecture and layers
       packages/ than for the prototype, since a package promoted there is closer to production software: the prettier
       pass first, the limits after; deferred to a quiet time after the extraction lands, the owner being "very
       hesitant to spend cycles on pure polish when the actual experience is so rough" | the owner, 24 December
-      (asks/2026-12-24-prettier.md)
+      (asks/2026-12-17-prettier.md)
     Status: deferred (24 Dec): a quiet time, after the package extraction
     When: M22-gamma, Instruments
 
@@ -1502,7 +1502,7 @@ Feature: Architecture and layers
     Spec: test/small/event-delta.test.ts
     In: a command's structured delta
     Test: is carried live, its result's text written from it, never read back
-    Sources: OR-9505 (delta-1224), the owner's architecture review of 24 December (asks/2026-12-24-arch-review.md §2)
+    Sources: OR-9505 (delta-1224), the owner's architecture review of 24 December (asks/2026-12-17-arch-review.md §2)
 
   Scenario: No reader in the engine or the player parses a command's change text: only a history restored and the diagnostics read it
     Spec: test/small/event-delta.test.ts
@@ -1561,7 +1561,7 @@ Feature: Architecture and layers
       (run5fight built FightChange on the battle's own event log in its place) and a fight's forecast cannot be kept
       by its fighters' stamps (OR-9974). Acceptance: a fight's command delta names each fighter's hit points before
       and after; FightChange and the forecast's key read from it; the told contract compares a blow's line with it |
-      the lead, 26 December (asks/2026-12-26-structure.md, family 1 and 2; the run5fight builder's finding)
+      the lead, 26 December (asks/2026-12-18-structure.md, family 1 and 2; the run5fight builder's finding)
     Spec: test/small/creature-delta.test.ts
     In: a command's delta of its creatures
     Test: names each fighter's hit points before and after a fight, in its history's text too
@@ -1645,7 +1645,7 @@ Feature: Architecture and layers
       through a pin: a snapshot of the package's public exports that a change to them bumps (its version and a line of
       its changelog), the corpus's lint (`bin/kyrie lint` over data/) as its contract test, its own lane and CI job
       on packages/kyr-lang, its timings kept in the package, its defects in the language aspect's feature files | the
-      owner, 28 December (asks/2026-12-28-gamma-ground.md: "an agent _just_ living in kyr-lang and working its issues
+      owner, 28 December (asks/2026-12-21-gamma-ground.md: "an agent _just_ living in kyr-lang and working its issues
       down")
     Status: closed (28 Dec, lang-1228): the entry names its 327 exports, kept in exports.json and changed only at a
       raised version with its changelog line; `bun run test:lang` typechecks the package and runs its specs from its
@@ -1667,7 +1667,7 @@ Feature: Architecture and layers
       known-ways.ts:365–386, aim-aside.ts, aim-lead.ts, undertakings.ts by id prefix). Proved by the allotment
       scenario and a Tiny world importing the contract alone: a command after resume, a replay compared, an aim
       followed and read, a stale offer refused | the architecture review the owner adopted, 28 December
-      (asks/2026-12-28-arch-review-streams.md, "One adjustment"; DR-350)
+      (asks/2026-12-21-arch-review-streams.md, "One adjustment"; DR-350)
     How: measured at main, 28 December: 164 of 408 player files import src/campaign (197 with the root's runtime
       files) and scripts/layers.ts allows it; 142 of the 143 Campaign imports are types only read. First a read-only
       view type over Campaign (82 files), then the command result's family as Commanded (21; EventDelta.of called 29
@@ -1730,7 +1730,7 @@ Feature: Architecture and layers
       the world, its phase read by the predicates there are, its history from the commands' lineage, and facts of its own
       for being taken up, given up, failed or fulfilled alone; seen by the player only as a process view. Proved by the
       oubliette, played from its declaration through the kept commands to the aim | the owner, 28 December, passing on a
-      review (asks/2026-12-28-process-views-first.md; DR-357)
+      review (asks/2026-12-22-process-views-first.md; DR-357)
     Status: closed (28 Dec, undertaking-1228): a Situation says what stands when it is done with its core unresolved, and
       what that leads toward (`Left`); the language lowers it to an objective and a phase of the Situation's own, so its
       history, its following and its process view are the ones there were. The oubliette's opening is so declared: slipped
@@ -1749,7 +1749,7 @@ Feature: Architecture and layers
     Wanted: OR-10480's object, with nothing added for it, carries a picayune the world drew (the lent lamp, or the crossed
       lines at the lake), begun in play by something that happens and said by that command to have come in (OR-10483), so
       that an undertaking is not the opening's quest under another name | the owner, 28 December,
-      passing on a review (asks/2026-12-28-process-views-first.md; DR-357)
+      passing on a review (asks/2026-12-22-process-views-first.md; DR-357)
     Status: closed (28 Dec, gaps-1228): a staging may say when it comes into the world (`Stage … at … when …`;
       AwaitedStagings). It waits with the game, comes in by the command that makes its condition so, whose result names
       it and tells what is seen of it there, and is undone with that command. The four stories of the land's chains
@@ -1768,7 +1768,7 @@ Feature: Architecture and layers
       campaign, player, renderer or Kyr file; the language compiles into it. Proved by a building of levels, rooms,
       boundaries and passages drawn from slots, tables and constraints, whose world the runtime takes as it is, and to
       which a room is added in play by the same planner and an ordinary delta | the owner, 28 December
-      (asks/2026-12-28-independent-world.md; DR-358)
+      (asks/2026-12-22-independent-world.md; DR-358)
     Status: closed (28 Dec, grown-1228: the eight steps of DR-363's order are in. What it named and does not yet do is
       two rows: OR-10640, a story about whoever is there as it begins; and OR-10641, a building the planner draws and adds
       to in play. How it came: tried on world-spike-1228, a keep of storeys, rooms, openings and stairs built from slots and
@@ -1827,13 +1827,13 @@ Feature: Architecture and layers
     Spec: test/small/fellows-planned.test.ts
     In: whoever goes along, planned
     Test: has all that is said of them there in the country as written
-    Sources: DR-363; asks/2026-12-28-world-substrate.md, its fifth step (OR-10482)
+    Sources: DR-363; asks/2026-12-22-world-substrate.md, its fifth step (OR-10482)
 
   Scenario: What an act makes in play lasts: a shelter raised at a camp is kept, asked after, slept in and undone
     Spec: test/small/made-in-play.test.ts
     In: what an act makes
     Test: is in the world by the command that made it, asked after by a query, and gone into
-    Sources: DR-363; asks/2026-12-28-world-substrate.md, its seventh step (OR-10482)
+    Sources: DR-363; asks/2026-12-22-world-substrate.md, its seventh step (OR-10482)
 
   @OR-10640 @P2 @requirement
   Scenario: A story is about whoever is there when it begins
@@ -1881,7 +1881,7 @@ Feature: Architecture and layers
     Wanted: A world's delta says who or what came to be or is gone, its properties, and a way opened or closed, with its
       identity and what brought it about, in the persistence and stamps facts have; today a delta says facts and measures
       alone, everything in the world having been declared before play | the owner, 28 December
-      (asks/2026-12-28-independent-world.md; DR-358)
+      (asks/2026-12-22-independent-world.md; DR-358)
     Status: closed (28 Dec, entities-1228): the committed world's module is the one owner of who and what there is
       (CommittedWorld; Campaign.compiled is gone, and a command's undoing puts the world back and nothing beside it).
       What a command brings in is in its result and its delta by its installation (installed), kept in the history,
@@ -1900,7 +1900,7 @@ Feature: Architecture and layers
   Scenario: A later situation reads the cause of a durable object's change of custody, after a resume
     Wanted: One writing keeps its identity through a transfer, a save and a restore, and a later command asks who holds it
       now and, apart from that, who passed it on and why, from the committed record | split from OR-2330 | a review the owner
-      passed on, 28 December (asks/2026-12-28-crossing-and-stolen-writing.md, DR-384)
+      passed on, 28 December (asks/2026-12-23-crossing-and-stolen-writing.md, DR-384)
     Status: open (28 Dec)
     When: M22-gamma, Instruments
 
@@ -1908,6 +1908,6 @@ Feature: Architecture and layers
   Scenario: Two consumers propose their change by the same placement operation
     Wanted: A second structural constraint, two existing spaces joined, is proposed as an ordinary delta by the operation the
       house's new room uses (OR-10641): inspected headlessly, refused whole where it does not fit, committed and replayed in
-      play | a review the owner passed on, 28 December (asks/2026-12-28-crossing-and-stolen-writing.md, DR-384)
+      play | a review the owner passed on, 28 December (asks/2026-12-23-crossing-and-stolen-writing.md, DR-384)
     Status: open (28 Dec): evidence for whether kyr-world is a package; no more freestanding construction demos before it
     When: M22-gamma, Instruments

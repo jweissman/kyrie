@@ -9,7 +9,7 @@ Feature: Markets, caravans and routes joining the work of different towns
     Wanted: A spring flood silts the ford on the coast road and the salt carts stop. Within a fortnight the fishers
       cannot keep their catch, the tannery lays off its hands, and salt in the first town costs three times what it
       did. The company that clears the ford, or guards the long way round, restores what the route carried, and
-      everyone along it knows | the owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, E10)
+      everyone along it knows | the owner's archaeology, 21 December (asks/2026-12-16-archaeology.md, E10)
     How: a route a carrier of capacities between places, a break felt by every process downstream (III supply-breaks,
       transport), its repair an act with consequences told by people
     Status: open (21 Dec): recorded, not activated; in no slice or queue

@@ -540,7 +540,7 @@ mission-22/beta/cold (doc/architecture/mission-22/beta/cold/README.md (archived:
   failure is triaged into the register (checked against main, deduplicated, given a priority and a verification),
   never straight from a report. A failed run is patched, and the same run is played again on the patched main.
 - **Families.** Since 26 December
-  ([asks/2026-12-26-structure.md](../architecture/mission-22/beta/asks/2026-12-26-structure.md)), a cold-run failure
+  ([asks/2026-12-18-structure.md](../architecture/mission-22/beta/asks/2026-12-18-structure.md)), a cold-run failure
   is classed into a family, and each family is one missing invariant of the engine. There are four:
   1. the telling is written apart from the change (OR-10210);
   2. one fact has several reckonings (OR-10211);
@@ -596,7 +596,7 @@ as words only. The written rows are the next revision's work.
 | 35 | The gold is continuous | **Enforced** | GoldRounds, `test/small/gold-contract` |
 | 36 | Colour belongs to indicators; nothing flashes | **Enforced** | `test/small/colour-grammar`, `test/small/no-flash` |
 | 37 | Every page change is looked at in a contact sheet at 1280 and 390 | **Partly** | The contrast and geometry ratchets hold on a whole contact-sheets run, which gates nothing. Looking at it is written only (AGENTS.md). |
-| 38 | A cold-run failure is mended by its family's invariant, not as a case | **Written** | asks/2026-12-26-structure.md. The told contract carries the families that have become mechanisms. |
+| 38 | A cold-run failure is mended by its family's invariant, not as a case | **Written** | asks/2026-12-18-structure.md. The told contract carries the families that have become mechanisms. |
 | 39 | A higher-rung failure becomes the cheapest lower-rung test | **Written** | AGENTS.md (the acceptance ladder) |
 | 40 | Cold-agent success is never reported as human acceptance | **Written** | AGENTS.md; the wording of STATUS.md's generator |
 | 41 | A census over a set asserts that the set is not empty | **Written** | retro-2026-12-16.md, postscript |

@@ -600,7 +600,7 @@ Feature: Start-up and loading
     How: the country's writings for who comes taken up whole beside it (RegionWriter, WorldStart, spread); the
       shared rules validated once per content (OR-5411); the country's actors projected as it is kept, its projection's
       inputs kept with it, so that the last install reads again only those a remedy helps
-    Note: the owner's order of 21 December (asks/2026-12-21-arch-review-and-hang.md, item 5), taken in turn (start-1221;
+    Note: the owner's order of 21 December (asks/2026-12-16-arch-review-and-hang.md, item 5), taken in turn (start-1221;
       design-lazy-activation.md, 14 to 17): 1 to 3 stand built (JoinOrder; one take-up a boundary, projected once, now
       held by test/lazy-placements, OR-9362); 7, the first frame and first act read together (OR-9361: the gate's
       atOnce, start-stages --frame, fresh-start); 4 built and refuted by the record oracle (OR-9360: the howe and the

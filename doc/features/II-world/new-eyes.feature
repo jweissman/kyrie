@@ -9,7 +9,7 @@ Feature: New instruments and skills that make known places new
     Wanted: The windmill on the green has always had odd stones set in its footing. A character who has learnt
       Astronomy at the orrery comes back and sees that they are a calendar: they mark the rising points of three
       stars, and the mill was built on something much older that watched the sky. Nothing at the mill changed; the
-      character did | the owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, H03, L07)
+      character did | the owner's archaeology, 21 December (asks/2026-12-16-archaeology.md, H03, L07)
     How: a place's readings gated by the character's knowledge, instruments and senses (OR-7211, OR-4011), the motif
       of the ordinary building over an ancient installation
       (doc/design/worldbuilding-record.md (archived: docs-prune-2026-12-28))

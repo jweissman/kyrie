@@ -61,10 +61,13 @@ So "28 December" in these documents means some day from 21 to 24 December; "19 D
   test/small/calendar, which every landing passes, refuses a file named for a day the clock has not reached and a
   stamp ahead of it.
 - **STATUS.md's "Last reconciled"** says the day its line was written, the 23rd.
-- **Not rewritten:** the dates already written, some nine thousand mentions in fourteen hundred files. A day of
-  the drift stands for up to four real days, so none can be turned into a true one by rule; each needs the commit
-  that wrote it. The sixty-six asks can be renamed exactly, each to its first commit's day, and the citations of them
-  with them. That is the owner's record, and waits on the owner's word.
+- **The asks:** the sixty-five of mission-22/beta/asks named ahead of their day are renamed, each to the day of its
+  first commit (the author's clock), with the 430 references to them, their headings, and the day in the heading of
+  each of the 89 decisions whose source is one of them. So "the owner, 28 December" of DR-359 is the 22nd.
+- **Not rewritten:** every other date already written, some nine thousand mentions in fourteen hundred files, the
+  owner's words cited by day without a decision's number among them, and the asks under archive tags. A day of the
+  drift stands for up to four real days, so none can be turned into a true one by rule; each needs the commit that
+  wrote it. The tags of branches and archives (`p1-1228`, `docs-decisions-2026-12-28`) are names, and stay.
 - **Not moved:** the sprint "of 28 December – 4 January" was opened on the 23rd and gives itself a week. By the clock
   its close is the 30th; its page still says 4 January.
 - **Read with care:** whatever reckons pace from a row's stamped day (`HealthPace.closedOn`) has read days that had

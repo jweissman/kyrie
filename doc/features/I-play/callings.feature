@@ -162,7 +162,7 @@ Feature: Each calling with something of its own
   Scenario: A calling's page carries its progression to level 20
     Wanted: A calling's page carries its progression to level 20: the experience for each level and the feats or perks
       taken at each, read from the rules' own tables, never written by hand | The owner, 24 December
-      (asks/2026-12-24-encyclopedia-notes.md)
+      (asks/2026-12-17-encyclopedia-notes.md)
     Spec: test/features/character/calling-pages.pin.test.ts
     In: Character › Each calling's page, a page deep
     Test: gives every calling offered its statbox, levels, definition, place among folk and ways
@@ -191,6 +191,6 @@ Feature: Each calling with something of its own
     Wanted: Each background or profession has a perk of its own, a chain of quests that brings two or three
       more, and at its end an ability found nowhere else; and its trade is work without end. The profession's
       small perks and acts are OR-6097's | the owner, 29 November; found in the transcripts and never filed
-      (asks/2026-12-28-found-in-transcripts.md)
+      (asks/2026-12-23-found-in-transcripts.md)
     Status: open (28 Dec)
     When: M23, Game

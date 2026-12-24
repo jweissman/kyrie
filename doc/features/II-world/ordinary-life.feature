@@ -23,7 +23,7 @@ Feature: Ordinary life with worth of its own, apart from danger and loot
       comfort the dying, write a song, build a wall
       Archaeology (21 Dec, I07): an ordinary life as an authored fantasy: a farmer's, librarian's, physician's or
       innkeeper's day with its own satisfying rhythm, a play that does not revolve around becoming a warrior | the
-      owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, I07).
+      owner's archaeology, 21 December (asks/2026-12-16-archaeology.md, I07).
     Status: open (29 Nov)
     Sources: the owner, 20 Nov (doc/design/directions-2026-11-20.md), §10, a proving experiment of the seven programs
       (kept whole, not commissioned; filed by the asks audit of 29 Nov)

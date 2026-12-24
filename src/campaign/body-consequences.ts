@@ -11,7 +11,7 @@ import type { ActConsequence } from '../record/act-consequence';
 // One of the company, as the part left them, and what the part's own record holds.
 interface Body { who: string; name: string; most: number; combat: readonly CombatEvent[] }
 // What a command did to the company's bodies, typed, from what it changed of its creatures (CreatureDelta, OR-10221),
-// never from a comparison of its own (OR-10210; asks/2026-12-26-structure.md, family 1): experience and mana risen or
+// never from a comparison of its own (OR-10210; asks/2026-12-18-structure.md, family 1): experience and mana risen or
 // fallen, each of one of the company by its creature; a level earned by the experience it gained, not yet taken (a
 // level is taken at a sheltered rest: Advancement.train), and one taken; hit points risen or fallen (OR-10271); and
 // each condition come on them or gone (a torch lit or burnt out, a fever, a blessing). Its coin is the world's count

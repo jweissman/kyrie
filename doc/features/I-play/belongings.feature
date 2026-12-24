@@ -41,7 +41,7 @@ Feature: Belongings with a history
       taken back by Westernesse (a war-band's formation) | the owner, 26 November
       (doc/design/direction-2026-11-26-tethys.md (archived: docs-prune-2026-12-28))
       Archaeology (21 Dec, B09): a formation first as a set of protections, attack preferences, reactions and orders,
-      needing no spatial grid | the owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, B09).
+      needing no spatial grid | the owner's archaeology, 21 December (asks/2026-12-16-archaeology.md, B09).
     Status: open (26 Nov)
     How: a direction, with Tethys's next slice
     When: M22-beta, Instruments
@@ -485,7 +485,7 @@ Feature: Belongings with a history
       pursuers; flint and steel to start a fire; a flask or waterskin drunk from and filled again; a ladder set up
       that changes a place's topology; a hand mirror to see one's own face; a musical instrument played; manacles to
       walk a prisoner to gaol. Each as a capability or need (OR-9741), never one flag; held by item-pipeline.usable
-      and useful rising | the owner, 24 December (asks/2026-12-24-gear.md)
+      and useful rising | the owner, 24 December (asks/2026-12-17-gear.md)
     Status: open (24 Dec)
     When: M22-beta, World
 
@@ -495,7 +495,7 @@ Feature: Belongings with a history
       kit, table or story (8 consumables, the elixirs and the physic of actaea; 6 valuables, the philosopher's stone
       and the diviner's eye among them; 7 wonders, the wand of wonder and the necromancer's staff among them): each
       placed by a table or a story, or shelved with its reason; held by item-pipeline.placed rising | the owner, 24
-      December (asks/2026-12-24-gear.md)
+      December (asks/2026-12-17-gear.md)
     Status: open (24 Dec)
     When: M22-beta, World
 
@@ -504,7 +504,7 @@ Feature: Belongings with a history
     Wanted: Spells, creatures and abilities read through the same pipeline as things (defined, usable, aligned,
       placed, useful, integrated), each stage a ratchet that only rises: a spell castable and cast somewhere it
       matters, a creature placed and met, an ability that changes a fight or a check; the encyclopedia's likeness
-      census (OR-9726) is the creatures' first reading | the owner, 24 December (asks/2026-12-24-gear.md)
+      census (OR-9726) is the creatures' first reading | the owner, 24 December (asks/2026-12-17-gear.md)
     Status: open (24 Dec)
     When: M22-beta, Instruments
 
@@ -514,7 +514,7 @@ Feature: Belongings with a history
       and place each comes upon, and how many of the catalogue any of them does; each a ratchet that only rises, read
       nightly. Acceptance: scripts/census/met.ts in the nightly over sixteen lives, its medians in ratchets.json, and
       what is placed and met by none of them listed by name | the owner, 28 December
-      (asks/2026-12-28-content-push.md)
+      (asks/2026-12-24-content-push.md)
     Status: open (28 Dec)
     How: the census is written (scripts/census/met.ts); its first reading is in DR-395
     When: M22-beta, Instruments

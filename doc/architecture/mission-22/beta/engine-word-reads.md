@@ -1,6 +1,6 @@
 # The engine's reads of words: a census (OR-9547)
 
-The owner's architecture review of 24 December (asks/2026-12-24-arch-review.md, §4): "The page reads no semantic
+The owner's architecture review of 24 December (asks/2026-12-17-arch-review.md, §4): "The page reads no semantic
 meaning from words now. The engine still has roughly 25 suspected cases, and OR-9547 does not yet have its required
 complete census. First build that census and classify each match." This is that census, taken on commanded-1224 (24
 December), with one family moved as a sample. Nothing else is migrated yet.

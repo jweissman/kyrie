@@ -155,7 +155,7 @@ Feature: Pastimes and pleasures
       hand's moves the four
       Archaeology (21 Dec, I06): Fog designed until it is worth playing again: its deck, choices, collecting,
       strategies and rewards, so that a second and a third game are played by choice | the owner's archaeology, 21
-      December (asks/2026-12-21-archaeology.md, I06).
+      December (asks/2026-12-16-archaeology.md, I06).
 
   Scenario: tells a thief on s0 the moon and the weather in the sky's own terms, and opens the sky
     Spec: test/features/pleasure/fog-in-the-first-town.pin.test.ts

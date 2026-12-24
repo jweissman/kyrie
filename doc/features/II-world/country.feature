@@ -159,7 +159,7 @@ Feature: Countries and regions
       towers are identities nobody builds; no settlement is larger than a town
       Archaeology (21 Dec, H12): the great city an order of play of its own: residency, citizenship, wards, guild
       membership, palace access, patronage and institutional knowledge each a deeper entry into its society | the
-      owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, H12).
+      owner's archaeology, 21 December (asks/2026-12-16-archaeology.md, H12).
     Status: open (17 Nov)
     How: the slice gives its country (Rìerdan) the atlas's population and institutions as facts; a city generator
       (wards, the towers built) is a later mission's, after CR-02
@@ -193,7 +193,7 @@ Feature: Countries and regions
       (doc/design/direction-2026-11-26-transformations.md (archived: docs-prune-2026-12-28))
       Archaeology (21 Dec, E04): the graph materially realisable: a handful of root professions and simple tools
       first, each more complex tool letting a new industry appear, so that the graph is shown buildable, not only
-      logically connected | the owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, E04).
+      logically connected | the owner's archaeology, 21 December (asks/2026-12-16-archaeology.md, E04).
     Status: open (26 Nov)
     How: a direction, with the civilizational atlas (doc/design/direction-2026-11-24-civilization.md)
     When: M22-beta, World
@@ -554,7 +554,7 @@ Feature: Countries and regions
       life, thirteen lives of 28 December). What stands on the way is multiplied from tables until it is under 40%: a
       thing to find, someone to meet, a trouble with a choice in it, a danger seen coming, drawn by the ground and never
       met twice in a country. Acceptance: the census of what is met reads under 40% at the median, the words of the
-      corpus no more than they were | the owner, 28 December (asks/2026-12-28-content-push.md)
+      corpus no more than they were | the owner, 28 December (asks/2026-12-24-content-push.md)
     Status: open (28 Dec)
     How: the chains and stories of data/generation/wild/chains.kyrt, filled by the bricks of OR-11104; ways of one
       choice joined

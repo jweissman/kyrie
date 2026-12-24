@@ -620,7 +620,7 @@ Feature: Dungeons and sites
       here". So: more than one level; dwellers that move, feed on one another and come back (RegionRenewal takes a work
       again once only; DeepTime moves a deep's bands in after others fall); Explore… within it (OR-8126); and a site of
       one level called by what it is (a barrow, a cellar, a tower), never a dungeon | the owner, 28 December
-      (asks/2026-12-28-first-hex.md)
+      (asks/2026-12-23-first-hex.md)
     Note: after m22. BRIEF.md §11.4 asks that a significant dungeon be explored, and the first dungeon has two levels and
       more below; a place that cannot run out is not asked
     Status: open (28 Dec)
@@ -677,7 +677,7 @@ Feature: Dungeons and sites
       ambitious epic and prestige designs as the long-range horizon. Continue closing beta rather than expanding its
       critical path to encompass all of this immediately." Acceptance: the proving ground as a small world (a fragment
       where it can be); three companies' walks through it kept, their uses of capabilities counted; the rarely-useful
-      list generated | the owner, 23 December (asks/2026-12-23-design-threads.md)
+      list generated | the owner, 23 December (asks/2026-12-17-design-threads.md)
     Status: open (23 Dec)
     How: the integration census's fifth level (OR-9690); the reference dungeon's floors the source of its challenges;
       the encounter-pressure tables (OR-9695)
@@ -691,7 +691,7 @@ Feature: Dungeons and sites
       deep whose shape is a Deem template, not only its rooms: a graph kind it is drawn as (a gauntlet, a loop with a
       short way back, a hub with keys), the threat rising along it, and at least one thing met early that is answered
       late, declared in the template and checked by a spec on ten seeds; the ways back walked by the one who follows
-      the page no longer than now | the owner, 28 December (asks/2026-12-28-defects-openings-loops.md)
+      the page no longer than now | the owner, 28 December (asks/2026-12-23-defects-openings-loops.md)
     Status: open (28 Dec): designed (doc/design/proposal-2026-12-28-hex-shape.md) and counted before it is built, on
       ten seeds (scripts/place-shapes.ts): 9 to 13 dead ends in 36 to 49 rooms, the way home from the deepest place 21
       to 28 rooms, 231 of 241 of them gone along on the way in. 28 Dec: the way of drawing is built and proved on the

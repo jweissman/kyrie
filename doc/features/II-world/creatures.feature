@@ -86,7 +86,7 @@ Feature: Creatures with lore
     Wanted: A creature's page cross-links its common spells and says how often it casts each (at will, so many a day,
       once a long rest), never spelling a common spell out; only an ability truly its own is written out, and the room
       freed goes to the creature: its habitat, behaviour and society | The owner, 24 December
-      (asks/2026-12-24-encyclopedia-notes.md)
+      (asks/2026-12-17-encyclopedia-notes.md)
     Spec: test/features/world/bestiary-pages.pin.test.ts
     In: World › The bestiary read as a design instrument
     Test: links a creature's spells to Magic with how often it casts them, never defining them again (OR-9724)
@@ -100,7 +100,7 @@ Feature: Creatures with lore
   @OR-9725 @P2 @requirement
   Scenario: A creature's feats are headed Feats
     Wanted: The creature page's section listing its feats is headed "Feats", not "See also", its wikilinks to the
-      traits kept | The owner, 24 December (asks/2026-12-24-encyclopedia-notes.md)
+      traits kept | The owner, 24 December (asks/2026-12-17-encyclopedia-notes.md)
     Spec: test/features/world/bestiary-pages.pin.test.ts
     In: World › The bestiary read as a design instrument
     Test: heads a creature's traits "Feats", each still a link, in the book apart and in the frame (OR-9725)
@@ -113,7 +113,7 @@ Feature: Creatures with lore
   Scenario: Creatures differ from one another
     Wanted: Creatures want more unique behaviour, profile and abilities, differentiated more broadly: some will come
       with the SRD made accurate; the encyclopedia is read as the design instrument that shows where kinds blur | The
-      owner, 24 December (asks/2026-12-24-encyclopedia-notes.md)
+      owner, 24 December (asks/2026-12-17-encyclopedia-notes.md)
     How: an instrument first (books-1224): bun scripts/creature-likeness.ts reads the bestiary as its pages read and
       marks each kind alike (the same abilities and traits as another's), bare (none of its own), without a habitat,
       without a bearing (no temperament) or templated (its description the generator's). Its first reading, 24
@@ -162,7 +162,7 @@ Feature: Creatures with lore
     Wanted: Fire affinity and fire lineage are one trait, not two, and a colour variation gives its breath and
       its ward to any kind it is laid on: a red hyena-folk breathes fire. Today each lineage is a trait beside
       its affinity, and the red variation is for dragons alone | the owner, 29 November: "there's no separate
-      'lineage' concept"; found in the transcripts and never filed (asks/2026-12-28-found-in-transcripts.md)
+      'lineage' concept"; found in the transcripts and never filed (asks/2026-12-23-found-in-transcripts.md)
     Status: open (28 Dec)
     When: M23, Game
 
@@ -173,6 +173,6 @@ Feature: Creatures with lore
       kind stands in some ground's table by what lives there; the traps come in by one form (what springs it, what it
       does, how it is seen, turned or used) drawn by the deep's own tables. Acceptance: no kind unplaced; the median led
       life meets five kinds; forty traps drawn, each seen, passed and sprung in a spec over the table | the owner, 28
-      December (asks/2026-12-28-content-push.md)
+      December (asks/2026-12-24-content-push.md)
     Status: open (28 Dec)
     When: M22-beta, World

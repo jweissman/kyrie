@@ -26,7 +26,7 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
       descriptive prose." And: "Prefer a small set of intelligible scenario grammars realized through these material and
       cultural differences to dozens of cosmetically renamed fetchquests." Acceptance: the stakes table and two
       terrains' realizations as Deem tables; a situation drawn across seeds differing in its strategies and
-      consequences, measured, not in its names | the owner, 23 December (asks/2026-12-23-design-threads.md)
+      consequences, measured, not in its names | the owner, 23 December (asks/2026-12-17-design-threads.md)
     Status: open (23 Dec)
     How: Deem's compositional generation (OR-9515); the varied repertoire of OR-310 and OR-311; the corpus decomposed
       into situations and kits (OR-9211)
@@ -39,7 +39,7 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
       for one item or flag that gives it; the fiction moved into the simulation so that every situation is open to
       several solutions. Acceptance: a census of authored conditions that name an item or a private flag where a
       capability would serve, falling, beginning with the openings | The owner, 24 December
-      (asks/2026-12-24-encyclopedia-notes.md)
+      (asks/2026-12-17-encyclopedia-notes.md)
     Status: open (24 Dec)
     When: M22-beta, World
 
@@ -51,7 +51,7 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
       or by asking for any that fits. Acceptance: six bricks distilled from three adventures, one held in another's
       socket; each read through as a scene by someone who does not know the engine; met and ended by led lives in three
       countries, its ends told differently by what was done; the adventures' words fewer by what was distilled | the
-      owner, 28 December (asks/2026-12-28-content-push.md)
+      owner, 28 December (asks/2026-12-24-content-push.md)
     Status: open (28 Dec)
     How: DR-396; Stage and its roles (OR-2152), the land's stories (OR-10375); a table of stakes as its index
       (OR-9689)

@@ -62,7 +62,7 @@ Feature: Saving and loading
       Archaeology (21 Dec, P16): before accounts and services, a local play server as an experimental instrument: an
       external agent given a bounded authoritative interface to creation, campaign loading, observation and action, so
       that it can play, narrate or oppose another player without inventing world state | the owner's archaeology, 21
-      December (asks/2026-12-21-archaeology.md, P16).
+      December (asks/2026-12-16-archaeology.md, P16).
     Status: open (7 Dec, register-1207)
     How: held
     When: M25

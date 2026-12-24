@@ -57,7 +57,7 @@ The exit conditions are told at four levels (implemented, structurally proved, c
 **M22-beta is building, at its fifth revision** ([mission-22/beta/r5.md](architecture/mission-22/beta/r5.md)), under
 the owner's commission ([mission-22/beta/BRIEF.md](architecture/mission-22/beta/BRIEF.md)).
 
-**r5 closes the maturity gaps that hold back expressivity** (the owner, 28 December; DR-360): whatever stops an author
+**r5 closes the maturity gaps that hold back expressivity** (the owner, 22 December; DR-360): whatever stops an author
 from saying a thing, or makes them write TypeScript to say it. Its seven gaps are closed, and an author can add a story,
 a generated chain and a new kind of place in Kyr alone. What is left of it is one confirming cold run at the sprint's
 close; r5.md keeps the readings.

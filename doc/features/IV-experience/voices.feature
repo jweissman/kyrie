@@ -55,7 +55,7 @@ Feature: Voices and dialogue
       cuts improve the telling, never fabricate a consequential act or hide a contradiction); voice, optional
       subtitles and a durable transcript together; and episodes of extraordinary play (a great institution, another
       plane, high magic, a historic event), not only the first expedition | the owner's archaeology, 21 December
-      (asks/2026-12-21-archaeology.md, J11, K07, K09).
+      (asks/2026-12-16-archaeology.md, J11, K07, K09).
     Status: open (5 Dec)
     When: M23, World
 
@@ -70,6 +70,6 @@ Feature: Voices and dialogue
     Wanted: A roll of the player's is asked for in one place, which a client may listen at, for its sound, its
       movement and its touch, and a rare gift may add to. The gift is filed with the spells; the one door is not
       | the owner, 3 December: "any time a player rolled the die, it could go through a custom function"; found
-      in the transcripts and never filed (asks/2026-12-28-found-in-transcripts.md)
+      in the transcripts and never filed (asks/2026-12-23-found-in-transcripts.md)
     Status: open (28 Dec)
     When: M23, Game

@@ -558,7 +558,7 @@ Feature: Lore, history and the codex
       images". A chapter's entries and an entry's own page set as the handbooks of 1978 to 1981 were: two
       hyphenated columns ruled between where the page holds two measures, one on a phone; heads in bold capitals; a
       creature's and a spell's facts as run-in stat lines; tables ruled; plates inset in the column | the owner, 21
-      December (asks/2026-12-21-imbarion.md)
+      December (asks/2026-12-16-imbarion.md)
     Spec: test/small/encyclopedia-register.test.ts
     In: the encyclopedia in the one register
     Test: sets its listings and an entry read alone in two hyphenated columns, one on a phone
@@ -570,7 +570,7 @@ Feature: Lore, history and the codex
     Wanted: "nothing should live in specialized data structures just for itself; everything should be uniform Deem
       tables we can utilize for variation". Every list, table and account the books show (the encyclopedia's kinds,
       wonders, words, plates) a uniform Deem table the world also draws on, so that variation and the books read one
-      source; a census of the books' own data files, held to fall | the owner, 21 December (asks/2026-12-21-imbarion.md)
+      source; a census of the books' own data files, held to fall | the owner, 21 December (asks/2026-12-16-imbarion.md)
     Status: open (21 Dec)
     How: a census first: data/rules/encyclopedia-kinds.json and src/handbook's own lists, each with the Deem table it
       would be
@@ -581,7 +581,7 @@ Feature: Lore, history and the codex
     Wanted: "There should be no hardcoded information about the structure of the ontology for the encyclopaedia
       (although the overall tripartite book structure of phb/mm/dmg is probably fine); it should all be projected from
       the world database". The books' chapters, sections and kinds projected from the world's ontology (Mercy's kinds),
-      the three books' order alone fixed in the books' code | the owner, 21 December (asks/2026-12-21-imbarion.md)
+      the three books' order alone fixed in the books' code | the owner, 21 December (asks/2026-12-16-imbarion.md)
     Status: open (21 Dec)
     How: after OR-7718 (one query layer over the known) and OR-9621
     When: M23, Instruments
@@ -591,7 +591,7 @@ Feature: Lore, history and the codex
     Wanted: "maybe it even simplifies because Cyclopaedia can in theory be 'one page' with a given world query result
       transformed into components? But more of an open-ended question". An open question: whether every page of the
       books is one page drawing a world query's result as components, the chapters and entries its queries | the
-      owner, 21 December (asks/2026-12-21-imbarion.md)
+      owner, 21 December (asks/2026-12-16-imbarion.md)
     Status: open (21 Dec)
     How: a design note, after OR-7718 and OR-9622
     When: M23, Instruments

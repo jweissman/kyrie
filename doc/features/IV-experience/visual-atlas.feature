@@ -32,7 +32,7 @@ Feature: Paintings by terrain, subject, season, weather and light
       direction, 24 Nov (doc/design/direction-2026-11-24-civilization.md)
     Status: deferred (24 Nov)
     How: M22-gamma (doc/architecture/mission-22/gamma/COMMISSION.md); beta prepares only its proving cases
-    Note: 23 December, the owner (asks/2026-12-23-design-threads.md), the visual corpus: every retained active painting
+    Note: 23 December, the owner (asks/2026-12-17-design-threads.md), the visual corpus: every retained active painting
       with at least one meaningful consuming context (portrait, environment, canonical place, wonder, encyclopedia,
       tarot, book, vision, memory); the visual atlas and portrait censuses extended both ways, reporting unillustrated
       fiction and unconsumed artwork; distinctive paintings as creative seeds, generation able to begin from an asset's
@@ -92,7 +92,7 @@ Feature: Paintings by terrain, subject, season, weather and light
   @OR-8446 @P1 @requirement
   Scenario: The frame grows with a large desk
     Wanted: At 1920x1440 the fight's field, its telling and its rows keep their 1280 sizes in a sea of painting (the external review: "the combat UI is tucked into a tiny box"). The frame's type, its columns and the fight's cards scale with a large desk, as the frame's grid does at its other sizes. Acceptance: the 1920x1440 sheets of the fight, a resting scene and a talk looked at: the field and the rows a proportion of the window, not a fixed size | the owner, 13 December, afternoon (asks/2026-12-13-contact-sheets-review-journey.md (archived: docs-decisions-2026-12-28))
-    Status: open (13 Dec): asked again by the external design review of 24 December for creation too (asks/2026-12-24-design-review.md): at
+    Status: open (13 Dec): asked again by the external design review of 24 December for creation too (asks/2026-12-17-design-review.md): at
       1920x1440 creation's question hugs the left and its rows the right, some 500 px of black between them
     When: M22-beta, Game
 

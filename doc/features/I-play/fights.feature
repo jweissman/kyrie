@@ -483,7 +483,7 @@ Feature: Fights that cost
       can make shows the share that climb it, held low ("most builds shouldn't be able to solve it": the owner, 1 Dec)
       Archaeology (21 Dec, D06): builds also designed backwards: a remarkable result chosen first, the combination of
       characteristics that makes it possible established, and that build made obtainable through ordinary play | the
-      owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, D06).
+      owner's archaeology, 21 December (asks/2026-12-16-archaeology.md, D06).
     Status: open (1 Dec)
     How: a Ladder in data beside the start; a census script over creation's builds (callings × perks × gear), its
       share a ratchet
@@ -598,7 +598,7 @@ Feature: Fights that cost
       Archaeology (21 Dec, B12): the census over thousands of legal combatants and parties, the exceptional
       combinations among them, says which abilities matter, which choices are dominated, which reactions are
       pathological, the time to resolution and the different routes to victory | the owner's archaeology, 21 December
-      (asks/2026-12-21-archaeology.md, B12).
+      (asks/2026-12-16-archaeology.md, B12).
     Status: open (7 Dec)
     When: M22-beta, Game
 
@@ -628,7 +628,7 @@ Feature: Fights that cost
       needs a full rethinking … we need a clearer design" (asks/2026-12-08-play-notes.md (archived: docs-decisions-2026-12-28))
       Archaeology (21 Dec, B03): after a meaningful opening decision the fight may be committed to: its autoplay obeys
       the same mechanics, dangers and costs as a fight played by hand, and stops at a consequential change | the
-      owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, B03).
+      owner's archaeology, 21 December (asks/2026-12-16-archaeology.md, B03).
     Status: open (8 Dec). B03 is met by "Fight on" (OR-10893, 28 Dec: FightPace, PressOn). A design proposed
       (doc/design/proposal-2026-12-08-combat.md (archived: docs-prune-2026-12-28)); its direction-level choices are the
       owner's
@@ -737,7 +737,7 @@ Feature: Fights that cost
     Wanted: Combat active and engaging by default: the player controls the hero alone at first (a companion's casting and items in hand only at a certain intimacy, later), everyone else acting by themselves on a clock; the acts chosen go into a queue; automations that answer a condition, each role or archetype beginning with one (a healer heals one at 20%, a tank strikes the highest defence, a skirmisher the lowest hit points), the player able to set them | the owner's playtest, 13 December, evening (asks/2026-12-13-playtest-evening.md (archived: docs-decisions-2026-12-28))
       Archaeology (21 Dec, B05): a policy is equipment for the mind (protect, survive, conserve magic, focus the
       dangerous foe, retreat at a threshold), set for a companion or the company, and a part of a build | the owner's
-      archaeology, 21 December (asks/2026-12-21-archaeology.md, B05).
+      archaeology, 21 December (asks/2026-12-16-archaeology.md, B05).
     Status: open (13 Dec; after the fast combat simulation, OR-8477)
     When: M22-beta, Game
 
@@ -775,7 +775,7 @@ Feature: Fights that cost
       arbitrary spell-specific locks. The dungeon's ordinary physical and social properties should provide opportunities
       for spells outside combat as well as within combat." Acceptance: the pressure tables in Deem, drawn by the
       reference dungeon; a census of the acts that won its fights by the cheap players, plain melee's share falling |
-      the owner, 23 December (asks/2026-12-23-design-threads.md)
+      the owner, 23 December (asks/2026-12-17-design-threads.md)
     Status: open (23 Dec)
     How: the fast combat simulation (OR-8477) reads each pressure's effect on the acts that win; the spell families'
       laws (OR-9692) are what a pressure tests
@@ -865,7 +865,7 @@ Feature: Fights that cost
   @OR-10499 @P2 @requirement
   Scenario: Who beats whom goes round, by calling first
     Wanted: Loops of advantage as in rock, paper, scissors, ideally of five | the owner, 28 December
-      (asks/2026-12-28-sheet-encyclopedia-loops.md)
+      (asks/2026-12-22-sheet-encyclopedia-loops.md)
     Spec: test/small/duel-loops.test.ts
     In: a loop of five paths at the sixth level
     Test: has each beat the next more often than not
@@ -911,7 +911,7 @@ Feature: Fights that cost
   @OR-10520 @P2 @requirement
   Scenario: Advantage goes round among weapons, armour and peoples
     Wanted: Loops of three and of five among things borne and peoples too, as among the paths | the owner, 28 December
-      (asks/2026-12-28-sheet-encyclopedia-loops.md)
+      (asks/2026-12-22-sheet-encyclopedia-loops.md)
     Status: open (28 Dec). Each kind of armour turns the wound of one kind of weapon now (metal a point's bleeding,
       leather a bludgeon's stunning, cloth has nothing to shred), and a bludgeon stuns for one turn, not three; so a
       quarterstaff no longer beats a greatsword three times in four, but armour's class still settles most duels, and
@@ -939,7 +939,7 @@ Feature: Fights that cost
     Wanted: Time flows and everyone acts in their own moment by their own judgement; the player sets anyone's next act
       or stops the clock, and gives the whole company one order at a time (mend, strike, hold, fall back) that leans
       what each decides. The same clock may carry an argument or a rivalry of companies later (OR-7955) | the owner, 28
-      December (asks/2026-12-28-fight-threshold-active-time.md; DR-378)
+      December (asks/2026-12-23-fight-threshold-active-time.md; DR-378)
     How: first read without a page: whole fights by the game's own tactics under each order, over the reference fights;
       kept only if an order changes who wins or what it costs, then OR-8489's queue and clock on the page
     Status: open (28 Dec): gamma's first experiment in fights
@@ -970,7 +970,7 @@ Feature: Fights that cost
   Scenario: A first fight asks for a decision worth making
     Wanted: In the first hour's fights, over many seeds, most rounds the player is asked about hold two choices that lead to
       different ends, and a fight with none is told in a line and not played out | the owner's play, 28 December ("Fights are
-      dull"; asks/2026-12-28-playtest-you-and-aside.md, DR-383)
+      dull"; asks/2026-12-23-playtest-you-and-aside.md, DR-383)
     Status: open (28 Dec): the heavy blow (OR-3304) gives a choice every third round, and one easily won is told in a line
       (OR-11031). Not shown to be most. The combat study plays whole fights and does not try both choices at a round: in
       s0's deep, where a fight is not reckoned deadly, 61% of the rounds asked are in fights that the best play and the

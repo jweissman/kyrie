@@ -758,7 +758,7 @@ Feature: Character creation
   Scenario: Creation begins by proposing a whole character, each detail shown and changeable
     Wanted: Creation able to begin from a proposed character: the life drawn whole (people, sign, calling, before, trade, perk, name), its details shown and each changeable by going to its step, taken by the long hold alone, unlike a cold start which shows none. Its fall is held by creation.presses (OR-8378: nine on the reference walk). Acceptance: the proposed life set out in two presses or fewer; the census's count falls | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night-2.md (archived: docs-decisions-2026-12-28))
     Status: open (13 Dec): the external design review of 24 December asks to go back to any step from the
-      phases (asks/2026-12-24-design-review.md), which this row's changeable details give
+      phases (asks/2026-12-17-design-review.md), which this row's changeable details give
     When: M22-beta, Game
 
   @OR-9800 @P2 @requirement
@@ -770,7 +770,7 @@ Feature: Character creation
       (the standings' emblems, OR-8121; the schools' figures; the perk's glyph large; a name written), on the dark glass,
       no parchment, no words in a hue, no light behind. Acceptance: the make walk at 1920x1440 and 390x844, each step a
       silhouette of its own at thumbnail size, looked at page by page | the external design review of 24 December
-      (asks/2026-12-24-design-review.md), on the owner's direction of 2 December
+      (asks/2026-12-17-design-review.md), on the owner's direction of 2 December
     Status: open (24 Dec)
     When: M22-beta, Game
 
@@ -781,7 +781,7 @@ Feature: Character creation
     Note: asked again, 28 December: "make the 'commit' a bit clearer on the character … the character sheet as a
       component render most of its elements here …, as the 'commit to character' instrument"; and before it "a few more
       pages of discussion about your character; maybe there's one with an instrument that tells more about who you are,
-      where you're from", at a cost in clicks the owner names | the owner (asks/2026-12-28-first-hex.md). After m22:
+      where you're from", at a cost in clicks the owner names | the owner (asks/2026-12-23-first-hex.md). After m22:
       BRIEF.md §11.4 asks that a custom character can be made and played, which it can
     Spec: test/set-out-ready.test.ts
     In: a life made by the engine, set out on
@@ -796,7 +796,7 @@ Feature: Character creation
   Scenario: A page or two of creation about who you are and where you are from
     Wanted: "a few more pages of discussion about your character; maybe there's one with an instrument that tells more
       about who you are, where you're from", at a cost in clicks the owner names; split from OR-8633 as the last page
-      became the hero's own | the owner (asks/2026-12-28-first-hex.md)
+      became the hero's own | the owner (asks/2026-12-23-first-hex.md)
     Status: open (28 Dec)
     When: M22-gamma, Game
 
@@ -813,7 +813,7 @@ Feature: Character creation
   Scenario: Professions differ from one another
     Wanted: A background (a profession: a trade of a kind of life) is more than its kind's skill and its qualities:
       professions specialised and told apart from one another, each with something its own ("professions need a lot
-      more specialization/differentiation") | the owner, 24 December (asks/2026-12-24-encyclopedia-design.md; split
+      more specialization/differentiation") | the owner, 24 December (asks/2026-12-17-encyclopedia-design.md; split
       from OR-9991)
     Status: open (25 Dec)
     When: M22-beta, Game
@@ -824,7 +824,7 @@ Feature: Character creation
       71; the SRD's standard array 63): a people's and a past trade's additions lift 3d6 to it. Acceptance: the standard
       array's total for a life that is not a hero's, its fights and its first hour read for each calling before it is
       kept | the owner, 28 December: "Maybe starting bonuses shouldn't be so strong? (They all come out looking like
-      elite stats now?)" (asks/2026-12-28-playtest-fights-pages.md)
+      elite stats now?)" (asks/2026-12-24-playtest-fights-pages.md)
     Status: open (28 Dec): after OR-11016 and the first dungeons' foes, which move a warrior more
     When: M22-beta, Game
 
@@ -833,7 +833,7 @@ Feature: Character creation
     Wanted: "each backstage page one function": the character to be read, gear, growth, and cards (each card in its
       place, laid there by an act the engine offers, dragging only a second way to it); no page with two of these, and
       "Your character" and "Yourself" never side by side | the owner, 28 December
-      (asks/2026-12-28-playtest-fights-pages.md; DR-389)
+      (asks/2026-12-24-playtest-fights-pages.md; DR-389)
     Status: open (28 Dec)
     How: gear apart from the character first; growth and cards after the fights' branch, which draws the same cards
     When: M22-beta, Game
@@ -842,7 +842,7 @@ Feature: Character creation
   Scenario: A mage sets out with a good set of spells, and choosing them is only for whoever asks to
     Wanted: Creation stops at no page of spells: a set that serves the first day is given and seen on the character's page,
       and a row there opens the choice in the frame's own rows, never a modal nor a page all must pass | the owner's play,
-      28 December ("largely miserable … only an option if you want to customize"; asks/2026-12-28-playtest-you-and-aside.md, DR-383)
+      28 December ("largely miserable … only an option if you want to customize"; asks/2026-12-23-playtest-you-and-aside.md, DR-383)
     Status: met (28 Dec, you-1228): creation asks no step of them; each of the eight schools and the twelve gods sets out
       with a blow to strike, a guard and a spell of use outside a fight, one at least of its own art (FirstHand; an
       abjurer had had three wards and no attack, an evoker three attacks); the character's page names them and says what

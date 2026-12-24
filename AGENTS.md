@@ -149,7 +149,7 @@ One line each; the rest are in [doc/DECISIONS.md](doc/DECISIONS.md), by area, ea
   its suite runs; no poll loops; never `pkill -f` a pattern in the command itself. Remove a worktree once it lands.
   The disk is held under 50 GB (DR-371): `scripts/machine/sweep.py --apply` gives back idle worktrees, their
   branches kept.
-- **Autonomy** (the owner, 28 December: "in general don't defer to me; use your best judgment"; DR-359): decide design
+- **Autonomy** (the owner, 22 December: "in general don't defer to me; use your best judgment"; DR-359): decide design
   calls yourself, direction and art among them, and report each as a trade-off and a call that can be taken back; never
   end a turn waiting on the owner. Ask only before what cannot be undone or goes outward.
 - **Cloud builders** (the owner, 25 November): bounded tasks in copilot-setup-steps.yml's environment, on their own

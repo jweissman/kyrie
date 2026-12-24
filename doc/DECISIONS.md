@@ -434,7 +434,7 @@ Source: asks/2026-12-14-game-feel.md (archived: docs-decisions-2026-12-28). Capa
 ### DR-250 · The Atlas's colours as challenges to a heroic attribute · 2026-12-15 · held
 
 "a lightweight reinterpretation": a colour may mean "a challenge to the relevant heroic attribute"; green stays the colour of gain; blue and violet need a contested roll or real work; coral is narrowed to genuine charisma challenges; dexterity and constitution are the negative space. (A direction, not applied)
-Source: asks/2026-12-15-atlas-attributes.md (archived: docs-decisions-2026-12-28); asks/2026-12-23-design-threads.md. Capability: IV-experience/atlas.feature. Rows: OR-8651.
+Source: asks/2026-12-15-atlas-attributes.md (archived: docs-decisions-2026-12-28); asks/2026-12-17-design-threads.md. Capability: IV-experience/atlas.feature. Rows: OR-8651.
 
 ### DR-252 · An icon stands beside a row's label, never inside it · 2026-12-15 · active
 
@@ -469,7 +469,7 @@ Source: asks/2026-12-15-tethys-company-rail.md (archived: docs-decisions-2026-12
 ### DR-265 · The economy reduced, with the story behind resource loops · 2026-12-15 · active
 
 "reduction and simplification": gold rarely, other resources mostly. Fatigue-paid processes build stocks and flows, and a safe-house is bought and improved. The story is "blocked on at least a few basic resource development loops", but the first dungeon, healing and rest, and the safe-house are always reachable. On 19 December, tabletop-style resources. (First slice wanted)
-Source: asks/2026-12-15-standings-tethys-economy.md (archived: docs-decisions-2026-12-28); asks/2026-12-19-opening-variation-economy.md (archived: docs-decisions-2026-12-28); asks/2026-12-23-design-threads.md. Supersedes: DR-073. Capability: II-world/expedition-economy.feature, III-simulation/holdings.feature. Rows: OR-8617, OR-8737.
+Source: asks/2026-12-15-standings-tethys-economy.md (archived: docs-decisions-2026-12-28); asks/2026-12-19-opening-variation-economy.md (archived: docs-decisions-2026-12-28); asks/2026-12-17-design-threads.md. Supersedes: DR-073. Capability: II-world/expedition-economy.feature, III-simulation/holdings.feature. Rows: OR-8617, OR-8737.
 
 ### DR-266 · The rail's grammar: lenses only filter, rows change the world · 2026-12-15 · active
 
@@ -484,7 +484,7 @@ Source: asks/2026-12-15-tethys-company-rail.md (archived: docs-decisions-2026-12
 ### DR-268 · Buying and selling apart, and a trader asks which first · 2026-12-15 · active
 
 "Buying comes logically before selling. But we may just want to split buy from sell entirely. Not everyone should buy everything." On 24 December: "maybe best to ask 'buying or selling' first before just jumping in".
-Source: asks/2026-12-15-tethys-company-rail.md (archived: docs-decisions-2026-12-28); asks/2026-12-24-playtest.md. Capability: III-simulation/trader-stock.feature. Rows: OR-8628, OR-9745.
+Source: asks/2026-12-15-tethys-company-rail.md (archived: docs-decisions-2026-12-28); asks/2026-12-17-playtest.md. Capability: III-simulation/trader-stock.feature. Rows: OR-8628, OR-9745.
 
 ### DR-269 · One frame: gathering is one act, and focus is no separate path or template · 2026-12-15 · active
 
@@ -504,7 +504,7 @@ Source: asks/2026-12-15-tethys-roster.md (archived: docs-decisions-2026-12-28); 
 ### DR-273 · The game menu unfolds an aside, never a modal · 2026-12-16 · active
 
 The hamburger becomes "a genuine hamburger" unfolding an aside: a large image of your character and a reactive run-down, still with Options and retirement; "Anything but a modal here".
-Source: asks/2026-12-16-playtest-rows-aside-focus.md (archived: docs-decisions-2026-12-28); asks/2026-12-21-rail-kinds.md. Capability: IV-experience/rows.feature. Rows: OR-8668, OR-9217.
+Source: asks/2026-12-16-playtest-rows-aside-focus.md (archived: docs-decisions-2026-12-28); asks/2026-12-16-rail-kinds.md. Capability: IV-experience/rows.feature. Rows: OR-8668, OR-9217.
 
 ### DR-279 · The heroic title, in the game's one row style, its sigil per world · 2026-12-17 · active
 
@@ -524,7 +524,7 @@ Source: asks/2026-12-18-playtest-night.md (archived: docs-decisions-2026-12-28).
 ### DR-289 · The character sheet is the build, and the sheet and the world mirror each other · 2026-12-18 · active
 
 "Any difference that makes a difference in the engine about a character should show in the character sheet. And anything in the character sheet should be impactful in the world": "at least tens of scenarios" for each skill, ratcheted. The main sheet shows the build, with inventory and spells on sheets of their own. ("it shouldn't come before making the core experience great")
-Source: asks/2026-12-18-playtest-night.md (archived: docs-decisions-2026-12-28); asks/2026-12-23-design-threads.md. Capability: I-play/sheet-kinds.feature. Rows: OR-8728, OR-8729, OR-8373.
+Source: asks/2026-12-18-playtest-night.md (archived: docs-decisions-2026-12-28); asks/2026-12-17-design-threads.md. Capability: I-play/sheet-kinds.feature. Rows: OR-8728, OR-8729, OR-8373.
 
 ### DR-296 · Explore… rolls a scenario table for a fatigue point · 2026-12-19 · active
 
@@ -536,60 +536,60 @@ Source: asks/2026-12-19-opening-variation-economy.md (archived: docs-decisions-2
 A would-be companion who could not be asked: "in that case it shouldn't be advertised".
 Source: asks/2026-12-19-play-night.md (archived: docs-decisions-2026-12-28). Capability: none (buglist). Rows: OR-8851.
 
-### DR-301 · No dialogue narrativized; conversation stays apart for now · 2026-12-21 · active
+### DR-301 · No dialogue narrativized; conversation stays apart for now · 2026-12-16 · active
 
 "Maybe a good rule would be to forbid that -- I'd rather expand conversation to handle multiple speakers than have convesration that isn't semantically conversation in the engine!" On the scene: "for now I think it's probably best to keep it logically separate", the portrait page being "one of the nicest pages".
-Source: asks/2026-12-21-dialogue-and-review2.md. Capability: I-play/talk-focus.feature. Rows: OR-9500, OR-9501, OR-9641.
+Source: asks/2026-12-16-dialogue-and-review2.md. Capability: I-play/talk-focus.feature. Rows: OR-9500, OR-9501, OR-9641.
 
-### DR-313 · The hex view is the world map zoomed in · 2026-12-21 · active
+### DR-313 · The hex view is the world map zoomed in · 2026-12-16 · active
 
 "the hex view map (one hex zoomed in) should 'just' be the zoomed-in view of the current world map". Places are laid out topology first, then mapped onto the hex's space, with props and the portrait hovered "exactly the same way as for the hexcrawl map". (Direction; designed before page work)
-Source: asks/2026-12-21-hex-zoom.md; asks/2026-12-21-topology-compass.md. Supersedes: DR-057. Capability: none (buglist: page-ui). Rows: OR-9204, OR-9511.
+Source: asks/2026-12-16-hex-zoom.md; asks/2026-12-16-topology-compass.md. Supersedes: DR-057. Capability: none (buglist: page-ui). Rows: OR-9204, OR-9511.
 
-### DR-314 · The compass is an instrument; in-hex travel takes minutes · 2026-12-21 · active
+### DR-314 · The compass is an instrument; in-hex travel takes minutes · 2026-12-16 · active
 
 "The compass should be an _instrument_": it shows the local hex map, a destination is pointed at and travelled to, and it points outdoors from a deep structure "but not through a 'labyrinth'". Outside, travel between adjacent places "is denominated in minutes (maybe seconds sometimes)." (Direction)
-Source: asks/2026-12-21-topology-compass.md. Capability: none (buglist: page-ui, travel). Rows: OR-9205, OR-9203.
+Source: asks/2026-12-16-topology-compass.md. Capability: none (buglist: page-ui, travel). Rows: OR-9205, OR-9203.
 
-### DR-316 · The Imbarion: books to get lost in, set as an early manual, derived from the world · 2026-12-21 · active
+### DR-316 · The Imbarion: books to get lost in, set as an early manual, derived from the world · 2026-12-16 · active
 
 "These should be beautiful texts you get lost in"; the two columns come back; the brand is the Imbarion; it should "look _very close_ to an early OSR manual".
-Source: asks/2026-12-21-imbarion.md. Supersedes: The 17 December review's hold on "further encyclopedia … surface beyond P1 defects". Capability: II-world/lore.feature. Rows: OR-9620, OR-9621, OR-9622, OR-9573, OR-7720.
+Source: asks/2026-12-16-imbarion.md. Supersedes: The 17 December review's hold on "further encyclopedia … surface beyond P1 defects". Capability: II-world/lore.feature. Rows: OR-9620, OR-9621, OR-9622, OR-9573, OR-7720.
 
-### DR-317 · The rail's two kinds; misfits to the aside; indicated acts first · 2026-12-21 · active
+### DR-317 · The rail's two kinds; misfits to the aside; indicated acts first · 2026-12-16 · active
 
 Rail items are instruments, "tinted by whatever indicators they 'contain'" (the diamond by every lens's pips, the map and compass by their ways), or lenses, each with a pip. The book and Yourself are misfits and go to the hamburger's aside. Multiple lenses at once is a defect.
-Source: asks/2026-12-21-rail-kinds.md. Capability: none (buglist: page-ui). Rows: OR-9215, OR-9216, OR-9217, OR-9218, OR-9219.
+Source: asks/2026-12-16-rail-kinds.md. Capability: none (buglist: page-ui). Rows: OR-9215, OR-9216, OR-9217, OR-9218, OR-9219.
 
-### DR-319 · One dependable composition; a quieter interface · 2026-12-23 · active
+### DR-319 · One dependable composition; a quieter interface · 2026-12-17 · active
 
 The action area is anchored and "must not bounce". Conversation is one composition of portrait, darkness, type and choices; dark-field portrait variants come from existing assets before commissions; there is "a very small vocabulary of presentational components". "The interface itself should become quieter and more spatially dependable as the fiction becomes richer." (Beta-adjacent, outside the exit's scope)
-Source: asks/2026-12-23-design-threads.md. Rows: OR-9680.
+Source: asks/2026-12-17-design-threads.md. Rows: OR-9680.
 
-### DR-320 · Mechanical consequences told as toasts drawn from the command result · 2026-12-23 · active
+### DR-320 · Mechanical consequences told as toasts drawn from the command result · 2026-12-17 · active
 
 "Separate fictional speech and narration from mechanical reporting." There is a minimal vocabulary of toasts derived from command results (resources, acquisitions, checks, knowledge, relationships, conditions, growth). They "never move the action rows or demand acknowledgment", and durable state stays reachable apart from them. Authors need not narrate routine mechanics. (Beta-adjacent)
-Source: asks/2026-12-23-design-threads.md. Capability: IV-experience/narration.feature.
+Source: asks/2026-12-17-design-threads.md. Capability: IV-experience/narration.feature.
 
-### DR-321 · Atmospheric fields; the title reveals its field first · 2026-12-23 · active
+### DR-321 · Atmospheric fields; the title reveals its field first · 2026-12-17 · active
 
 "establishes the atmospheric field first, then reveals the identity and choices together"; the embers alive from the earliest frames, without waiting on the world. "Presentation must never obstruct command readiness or produce a long mandatory transition"; a static composition where there is no motion.
-Source: asks/2026-12-23-design-threads.md. Supersedes: DR-065, DR-042. Capability: IV-experience/title.feature.
+Source: asks/2026-12-17-design-threads.md. Supersedes: DR-065, DR-042. Capability: IV-experience/title.feature.
 
-### DR-332 · A talk is left by an engine-offered dismiss, in every client · 2026-12-24 · active
+### DR-332 · A talk is left by an engine-offered dismiss, in every client · 2026-12-17 · active
 
 "it makes sense for there to be an 'x' in the upper-right corner during conversation … it should always be available in the play environment ('back', 'take your leave') without needing a menu item", so "remove 'take your leave' from conversation options unless there's literally nothing else", with "analogous affordances for all clients".
-Source: asks/2026-12-24-playtest.md. Capability: I-play/talk-focus.feature. Rows: OR-9744.
+Source: asks/2026-12-17-playtest.md. Capability: I-play/talk-focus.feature. Rows: OR-9744.
 
-### DR-334 · The encyclopedia as a design instrument: links everywhere, slim prose, each world's own books · 2026-12-24 · active
+### DR-334 · The encyclopedia as a design instrument: links everywhere, slim prose, each world's own books · 2026-12-17 · active
 
 "Almost anything that _can_ be a wikilink should be", with "a modal hover on wikilinks" as an interaction the play will share. Prose is "slim/honest [rather] than repetitious": creatures cross-link their common spells. Unused paintings serve the books. (The fourth theme a direction)
-Source: asks/2026-12-24-encyclopedia-design.md; asks/2026-12-24-encyclopedia-notes.md; asks/2026-12-24-spells.md. Capability: I-play/the-book.feature, II-world/creatures.feature. Rows: OR-9990, OR-9992, OR-9995, OR-9996, OR-9724.
+Source: asks/2026-12-17-encyclopedia-design.md; asks/2026-12-17-encyclopedia-notes.md; asks/2026-12-17-spells.md. Capability: I-play/the-book.feature, II-world/creatures.feature. Rows: OR-9990, OR-9992, OR-9995, OR-9996, OR-9724.
 
-### DR-337 · Money and weather are senses; only meaningful changes surface · 2026-12-24 · active
+### DR-337 · Money and weather are senses; only meaningful changes surface · 2026-12-17 · active
 
 Coin on the resting page is "an 'economics' sense -- we can only show it if you _do_ have currency". Coins are "a distinct concept, a 'Widget' or money-sense", never mixed into the place's head. A weather sense is optional. (The aristocrat's change held: "it's fine as is")
-Source: asks/2026-12-24-playtest.md; asks/2026-12-25-letter-of-credit.md. Supersedes: The lead's letter-of-credit calls (withdrawn the same night). Capability: IV-experience/standing-start.feature, III-simulation/senses.feature. Rows: OR-9748, OR-10062, OR-10063, OR-10064, OR-10060.
+Source: asks/2026-12-17-playtest.md; asks/2026-12-17-letter-of-credit.md. Supersedes: The lead's letter-of-credit calls (withdrawn the same night). Capability: IV-experience/standing-start.feature, III-simulation/senses.feature. Rows: OR-9748, OR-10062, OR-10063, OR-10064, OR-10060.
 
 ## The world and content
 
@@ -783,35 +783,35 @@ Source: asks/2026-12-15-standings-tethys-economy.md (archived: docs-decisions-20
 Decisions should be real dilemmas and trilemmas, not "just slight variations". The owner: "Some of this may be deeper simulationism; but some of it is just writing, too." (Direction)
 Source: asks/2026-12-18-playtest-night.md (archived: docs-decisions-2026-12-28). Capability: III-simulation/choices.feature. Rows: OR-8723.
 
-### DR-302 · The dialogue rewrite waits until dialogue is modelled as conversation · 2026-12-21 · held
+### DR-302 · The dialogue rewrite waits until dialogue is modelled as conversation · 2026-12-16 · held
 
 The prose's mouthfeel is "flat and heavy and deathly". "I'd almost declare dialogue bankruptcy … but given that I'm currently not even sure all dialogue is even properly modeled as such, maybe we wait on constraints like that." (Until OR-9500)
-Source: asks/2026-12-21-dialogue-and-review2.md. Capability: none (buglist: prose). Rows: OR-9502.
+Source: asks/2026-12-16-dialogue-and-review2.md. Capability: none (buglist: prose). Rows: OR-9502.
 
-### DR-310 · Gamma as creative commissions, and a worldbuilding bible apart from the register · 2026-12-21 · held
+### DR-310 · Gamma as creative commissions, and a worldbuilding bible apart from the register · 2026-12-16 · held
 
 Gamma is "a creative invasion of the platform": small worlds that press much of the platform (a condemned gladiator, an astronomical academy, a magician's laboratory, a sheep-mystery investigation …), "future creative commissions, not reasons to postpone the Beta close". The cosmology and history go into "a coherent, revisable worldbuilding record", settled canon apart from possibilities. (Gamma)
-Source: asks/2026-12-21-archaeology.md. Capability: II-world/cosmology.feature.
+Source: asks/2026-12-16-archaeology.md. Capability: II-world/cosmology.feature.
 
-### DR-318 · A corpus budget of 500,000 words; the first hour's words are no ceiling · 2026-12-21 · active
+### DR-318 · A corpus budget of 500,000 words; the first hour's words are no ceiling · 2026-12-16 · active
 
 "I'm not sure the ratchet should prevent us from adding _first hour_ words -- if anything we should probably prune and decompose adventures that aren't working … I do think a global budget of half a million words is reasonable for now". Sentence quality stays held. (How a table's prose is counted is BIBLE §9.7, open)
-Source: asks/2026-12-21-word-budget.md. Supersedes: DR-017. Capability: V-language/authored-patterns.feature. Rows: OR-9211.
+Source: asks/2026-12-16-word-budget.md. Supersedes: DR-017. Capability: V-language/authored-patterns.feature. Rows: OR-9211.
 
-### DR-322 · A character begins embedded in a world · 2026-12-23 · held
+### DR-322 · A character begins embedded in a world · 2026-12-17 · held
 
 "a character should begin as somebody already embedded in a world". Ancestry, nativity, upbringing, household, profession, culture, standing, allegiance and calling are distinct dimensions, and "Demonyms describe belonging to places". Terrain tables drive generation; prefer "a small set of intelligible scenario grammars" over renamed fetch quests. (Gamma)
-Source: asks/2026-12-23-design-threads.md. Capability: II-world/peoples.feature. Rows: OR-450, OR-453, OR-454.
+Source: asks/2026-12-17-design-threads.md. Capability: II-world/peoples.feature. Rows: OR-450, OR-453, OR-454.
 
-### DR-325 · Spells as traditions, worked back from their summits · 2026-12-23 · held
+### DR-325 · Spells as traditions, worked back from their summits · 2026-12-17 · held
 
 Review the spells as magical families, treating "an extraordinary upper-level power as a possible summit of a magical tradition" (Wish as oneiromancy's summit). The medium is kept apart from the form ("A lance is a form"); "Do not blindly generate the Cartesian product." (Gamma; the SRD and Orsino alignment pass may run now)
-Source: asks/2026-12-23-design-threads.md; asks/2026-12-24-spells.md. Capability: III-simulation/spell-anatomy.feature.
+Source: asks/2026-12-17-design-threads.md; asks/2026-12-17-spells.md. Capability: III-simulation/spell-anatomy.feature.
 
-### DR-326 · A viable build at every stage of a life, and denser challenges · 2026-12-23 · held
+### DR-326 · A viable build at every stage of a life, and denser challenges · 2026-12-17 · held
 
 Each supported build has a starting signature, early uses, a progression and advanced possibilities, reachable from creation through perks; the Hologram Mage is "the lodestar". Encounter-pressure tables come before monster tables, because "Ordinary melee attacks too often suffice". A compact proving dungeon is played by martial, magical and mixed companies. (Gamma; "Continue closing beta rather than expanding its critical path")
-Source: asks/2026-12-23-design-threads.md. Capability: I-play/progression.feature.
+Source: asks/2026-12-17-design-threads.md. Capability: I-play/progression.feature.
 
 ## Stories and generation
 
@@ -955,20 +955,20 @@ Source: asks/2026-12-19-opening-variation-economy.md (archived: docs-decisions-2
 "if we _don't_ introduce _some_ variation soon it really is going to become too difficult to playtest … roll 100 random starting environments and sample them; you should have starts in every terrain"; the starting town has its basics and some unusual sites; "There's a dungeon in your hex." (Its "every opening type" part superseded the same night by "one opening until its beats are understood")
 Source: asks/2026-12-19-opening-variation-economy.md (archived: docs-decisions-2026-12-28). Superseded in part by: DR-295. Capability: IV-experience/openings.feature, II-world/adventures.feature. Rows: OR-8735.
 
-### DR-312 · Every adventure installed, and made accessible in the world · 2026-12-21 · active
+### DR-312 · Every adventure installed, and made accessible in the world · 2026-12-16 · active
 
 "The whole point is to install all the adventures, not to kick them out arbitrarily"; and "not only don't _exclude_ the adventures, but _include_ them into the world -- make them accessible". The cost of installing them is the engine's to cut. (Qualified 2026-12-28: adventures dissolve into tables)
-Source: asks/2026-12-21-gamma-prep.md. Superseded in part by: DR-344. Supersedes: DR-043. Capability: II-world/adventures.feature. Rows: OR-8125, OR-9820, OR-9821.
+Source: asks/2026-12-16-gamma-prep.md. Superseded in part by: DR-344. Supersedes: DR-043. Capability: II-world/adventures.feature. Rows: OR-8125, OR-9820, OR-9821.
 
-### DR-323 · Situations generated from a table of stakes and composable dimensions · 2026-12-23 · active
+### DR-323 · Situations generated from a table of stakes and composable dimensions · 2026-12-17 · active
 
 "a universal table of stakes" (subsistence, safety, liberty … discovery), realized by terrain and culture. Situations are decomposed into stakes, participants, incidents, pressures, clocks, evidence and rewards. Constrained Deem draws "establish persistent world facts, not transient page content". "Variation must change the actual circumstances, available strategies and consequences of play, not merely names". (Gamma; taken up on 28 December by DR-396)
-Source: asks/2026-12-23-design-threads.md. Capability: III-simulation/situation-anatomy.feature.
+Source: asks/2026-12-17-design-threads.md. Capability: III-simulation/situation-anatomy.feature.
 
-### DR-344 · Decomposition in four moves, until almost no literal adventures are left · 2026-12-28 · active
+### DR-344 · Decomposition in four moves, until almost no literal adventures are left · 2026-12-21 · active
 
 "(a) turn scenes from existing stories into scenario tables you can roll on; (b) reassemble larger stories as frame stories with rollable components…; (c) extract picaresque stories … into a table of picayunes…; (d) assemble more things organically through procgen and world assembly". (Gamma's prelude; the first chain is BIBLE §9.8, open)
-Source: asks/2026-12-28-gamma-ground.md. Supersedes: DR-043, DR-044, DR-312. Capability: II-world/adventures.feature. Rows: OR-9211, OR-8127.
+Source: asks/2026-12-21-gamma-ground.md. Supersedes: DR-043, DR-044, DR-312. Capability: II-world/adventures.feature. Rows: OR-9211, OR-8127.
 
 ## The engine and architecture
 
@@ -1161,12 +1161,12 @@ Source: asks/2026-12-16-two-kernels.md (archived: docs-decisions-2026-12-28) (an
 ### DR-276 · CampaignEvent grows into the command result; no parallel outcome system · 2026-12-17 · active
 
 "`CampaignEvent` should evolve into the missing contract; it should not be replaced by a competing authority." "Avoid introducing another Outcome or transition-summary system beside it" (19 December). "Finish and exploit the command result you have built—not introduce another architectural center" (26 December).
-Source: asks/2026-12-17-architecture-review-4.md (archived: docs-decisions-2026-12-28); asks/2026-12-19-architecture-reframe.md (archived: docs-decisions-2026-12-28); asks/2026-12-26-arch-review.md (external reviews, adopted). Capability: IV-experience/narration.feature, VI-platform/incremental.feature. Rows: OR-8671, OR-8131, OR-5203.
+Source: asks/2026-12-17-architecture-review-4.md (archived: docs-decisions-2026-12-28); asks/2026-12-19-architecture-reframe.md (archived: docs-decisions-2026-12-28); asks/2026-12-18-arch-review.md (external reviews, adopted). Capability: IV-experience/narration.feature, VI-platform/incremental.feature. Rows: OR-8671, OR-8131, OR-5203.
 
 ### DR-277 · Session coordinates; Commanded is the only public act lifecycle · 2026-12-17 · active
 
 The transaction moves into CommandCoordinator, "a public player-layer contract", and every client sends the grounded act. Old transcripts go through an adapter. A projection is sealed before the next command runs. `perform` and `leg` are made private, a source gate stops clients calling them, and "no client reconstructing semantic feedback from campaign state".
-Source: asks/2026-12-17-architecture-review-4.md (archived: docs-decisions-2026-12-28); asks/2026-12-19-architecture-reframe.md (archived: docs-decisions-2026-12-28); asks/2026-12-21-dialogue-and-review2.md; and 1 more. Capability: VI-platform/layers.feature, VI-platform/incremental.feature. Rows: OR-8696, OR-8750, OR-9503, OR-9504, OR-8695.
+Source: asks/2026-12-17-architecture-review-4.md (archived: docs-decisions-2026-12-28); asks/2026-12-19-architecture-reframe.md (archived: docs-decisions-2026-12-28); asks/2026-12-16-dialogue-and-review2.md; and 1 more. Capability: VI-platform/layers.feature, VI-platform/incremental.feature. Rows: OR-8696, OR-8750, OR-9503, OR-9504, OR-8695.
 
 ### DR-283 · kyr-cli: CLI, MCP and API derived from one map of Kyr's powers · 2026-12-17 · held
 
@@ -1176,62 +1176,62 @@ Source: asks/2026-12-17-reduction-and-kyr-cli.md (archived: docs-decisions-2026-
 ### DR-284 · Packages for cheaper tests; kyr-rules upstream; the test monolith broken up · 2026-12-18 · active
 
 Separate packages "would have additional benefits. We could cheapen tests and co-locate them". `kyr-rules` "just only imports kyr and judges consequences" and checks a ruleset cheaply. "Avoid all but a tiny few tests being long e2es." On 21 December: full-world tests "very few and journey-oriented", adventure tests co-located, "break apart the testing monolith".
-Source: asks/2026-12-18-packages-and-inner-loop.md (archived: docs-decisions-2026-12-28); asks/2026-12-21-gamma-prep.md. Capability: VI-platform/startup.feature, VI-platform/layers.feature. Rows: OR-8703, OR-8704, OR-9510.
+Source: asks/2026-12-18-packages-and-inner-loop.md (archived: docs-decisions-2026-12-28); asks/2026-12-16-gamma-prep.md. Capability: VI-platform/startup.feature, VI-platform/layers.feature. Rows: OR-8703, OR-8704, OR-9510.
 
 ### DR-291 · Stand: one reading of an aim; the gold capability-aware · 2026-12-19 · active
 
 The world gives the aim's next step, obstruction, help and map need (`Stand`); Presentation only chooses which row bears it, or tells the obstruction. Each turn holds exactly one of: a gold step, a grave but led step, a stated frontier, or a finished aim.
-Source: asks/2026-12-19-architecture-reframe.md (archived: docs-decisions-2026-12-28); asks/2026-12-21-arch-review-and-hang.md (external reviews, adopted). Capability: I-play/gold-thread.feature. Rows: OR-8751, OR-8752, OR-8094, OR-8980, OR-8981.
+Source: asks/2026-12-19-architecture-reframe.md (archived: docs-decisions-2026-12-28); asks/2026-12-16-arch-review-and-hang.md (external reviews, adopted). Capability: I-play/gold-thread.feature. Rows: OR-8751, OR-8752, OR-8094, OR-8980, OR-8981.
 
 ### DR-292 · Incremental by measured node, never a universal graph or an untested cache · 2026-12-19 · active
 
 "Do not build a universal graph first. Convert the most expensive measured node, prove equality, measure". "No cache should land without an eager-versus-incremental equivalence test." The presenter graph grows one query at a time, by the timing profile.
-Source: asks/2026-12-19-architecture-reframe.md (archived: docs-decisions-2026-12-28); asks/2026-12-21-dialogue-and-review2.md; asks/2026-12-24-arch-review.md; and 1 more. Supersedes: DR-051. Capability: VI-platform/incremental.feature. Rows: OR-8596, OR-9743, OR-10217.
+Source: asks/2026-12-19-architecture-reframe.md (archived: docs-decisions-2026-12-28); asks/2026-12-16-dialogue-and-review2.md; asks/2026-12-17-arch-review.md; and 1 more. Supersedes: DR-051. Capability: VI-platform/incremental.feature. Rows: OR-8596, OR-9743, OR-10217.
 
-### DR-303 · A structured world delta, serialized only at the boundaries · 2026-12-21 · active
+### DR-303 · A structured world delta, serialized only at the boundaries · 2026-12-16 · active
 
 The live command result carries changed relations, entities and measures as structures. The rule is "structured values inside the engine and player; serialization at persistence and diagnostic boundaries; no internal consumer reparses the serialization". The one delta feeds consequences, narration, invalidation, tracing and the recorder.
-Source: asks/2026-12-21-dialogue-and-review2.md; asks/2026-12-24-arch-review.md (external reviews, adopted). Capability: IV-experience/narration.feature, VI-platform/incremental.feature. Rows: OR-9505.
+Source: asks/2026-12-16-dialogue-and-review2.md; asks/2026-12-17-arch-review.md (external reviews, adopted). Capability: IV-experience/narration.feature, VI-platform/incremental.feature. Rows: OR-9505.
 
-### DR-307 · Catalogue growth must not raise the cost of a local act · 2026-12-21 · active
+### DR-307 · Catalogue growth must not raise the cost of a local act · 2026-12-16 · active
 
 "increasing the number of possible creatures, spells, perks, items and situations should not proportionally increase the cost of an ordinary local act": definitions are shared, only what is relevant is realized, and catalogue growth is measured apart from world growth. "An alternative implementation language is not a goal in itself."
-Source: asks/2026-12-21-expressivity-authorability.md. Capability: VI-platform/bounded-cost.feature.
+Source: asks/2026-12-16-expressivity-authorability.md. Capability: VI-platform/bounded-cost.feature.
 
-### DR-311 · data/ split into setting and scenario; the gamma-prep pass · 2026-12-21 · active
+### DR-311 · data/ split into setting and scenario; the gamma-prep pass · 2026-12-16 · active
 
 "`data` is broken down into `setting` (global campaign details) and `scenario` with specific stories/adventures", with the authoring surface restored and "a massive pruning/decomposition pass". Why: "A lot of the clarity of arch boundaries was to enable more expressiveness in scripting, but that's hardly worthwhile as long as the prose is so monstrous".
-Source: asks/2026-12-21-gamma-prep.md. Capability: VI-platform/author-feedback.feature, VI-platform/layers.feature. Rows: OR-8329, OR-9509.
+Source: asks/2026-12-16-gamma-prep.md. Capability: VI-platform/author-feedback.feature, VI-platform/layers.feature. Rows: OR-8329, OR-9509.
 
-### DR-327 · Telemetry and a play server wait for gamma's platform · 2026-12-23 · held
+### DR-327 · Telemetry and a play server wait for gamma's platform · 2026-12-17 · held
 
 The owner asked whether telemetry was "maybe overkill while it's just me?". The lead ruled it off beta's path: the flight recorder keeps its record on the device; a play server, a tiny Neon database and a play API belong with gamma's platform work.
-Source: asks/2026-12-23-design-threads.md (the lead's call). Rows: OR-9661.
+Source: asks/2026-12-17-design-threads.md (the lead's call). Rows: OR-9661.
 
-### DR-330 · Semantic lineage from an act to its authored record · 2026-12-24 · active
+### DR-330 · Semantic lineage from an act to its authored record · 2026-12-17 · active
 
 A conformed action carries action identity → authored semantic record → source span → role or phase. It is proved on four oubliette commands, so that `inspect` answers where an act was authored, which Situation or Incident it served, who was bound, what changed, which phase advanced, and what was told.
-Source: asks/2026-12-24-arch-review.md (external review, adopted). Capability: IV-experience/narration.feature, V-language/authored-patterns.feature. Rows: OR-9742.
+Source: asks/2026-12-17-arch-review.md (external review, adopted). Capability: IV-experience/narration.feature, V-language/authored-patterns.feature. Rows: OR-9742.
 
-### DR-333 · Fiction moved into the simulation: needs met by any means · 2026-12-24 · active
+### DR-333 · Fiction moved into the simulation: needs met by any means · 2026-12-17 · active
 
 "it would be nice to have an effort to move fiction into the sim, to make things inherently open to multiple solutions (eg 'heat' could be from a torch, a spell, a potion, a device etc)". Darkness is simulated, and sight must be separated from light before any darkvision.
-Source: asks/2026-12-24-encyclopedia-notes.md. Capability: III-simulation/senses.feature, III-simulation/situation-anatomy.feature. Rows: OR-9741, OR-9740.
+Source: asks/2026-12-17-encyclopedia-notes.md. Capability: III-simulation/senses.feature, III-simulation/situation-anatomy.feature. Rows: OR-9741, OR-9740.
 
-### DR-339 · One command, one truth · 2026-12-26 · active
+### DR-339 · One command, one truth · 2026-12-18 · active
 
 What an act changed is told from its delta, and the parallel snapshots are deleted. An offered act "either: commits a meaningful delta; advances a named authored process; or returns a typed refusal". "A narration string by itself must not count as 'something happened.'" Told events have identities. Present-tense claims are verified against the world.
-Source: asks/2026-12-26-arch-review.md (external review, adopted); asks/2026-12-26-structure.md. Supersedes: DR-051, DR-050. Capability: IV-experience/narration.feature. Rows: OR-10210, OR-10211, OR-10212, OR-10213, OR-10216.
+Source: asks/2026-12-18-arch-review.md (external review, adopted); asks/2026-12-18-structure.md. Supersedes: DR-051, DR-050. Capability: IV-experience/narration.feature. Rows: OR-10210, OR-10211, OR-10212, OR-10213, OR-10216.
 
-### DR-346 · Truly independent workstreams, with a kyr-lang agent · 2026-12-28 · held
+### DR-346 · Truly independent workstreams, with a kyr-lang agent · 2026-12-21 · held
 
 "finish package-extract, once we're actually ready for it … to permit multiple truly independent workstreams (… version packages within the monorepo). It would be nice to have an agent _just_ living in kyr-lang and working its issues down." (It would amend the one-builder ruling: BIBLE §9.6, open)
-Source: asks/2026-12-28-gamma-ground.md. Capability: VI-platform/layers.feature.
+Source: asks/2026-12-21-gamma-ground.md. Capability: VI-platform/layers.feature.
 
-### DR-348 · A database for the instruments, not the runtime · 2026-12-28 · held
+### DR-348 · A database for the instruments, not the runtime · 2026-12-21 · held
 
 The owner's idea of "a prepared/generated sqlite/IDB core for things we need to lookup frequently" ("Maybe overkill for now"). The lead ruled out a runtime store, since the world is already an in-memory relational store.
-Source: asks/2026-12-28-retro.md (the lead's call). Capability: VI-platform/startup.feature. Rows: OR-7850.
+Source: asks/2026-12-21-retro.md (the lead's call). Capability: VI-platform/startup.feature. Rows: OR-7850.
 
 ## The language
 
@@ -1340,20 +1340,20 @@ Source: asks/2026-12-12-scene-fivefold.md (archived: docs-decisions-2026-12-28).
 "Saying 'Assert' everywhere is clunky." The lead's call: not "Let", which binds names; inside an effect block a bare fact is what becomes so. Review the corpus so that "everything is exemplary, transparent, reasonable Kyr code", with the legacy count at zero. State top-down "how Kyr builds a World" from a blank slate.
 Source: asks/2026-12-14-perf-kyr-platform.md (archived: docs-decisions-2026-12-28). Capability: V-language/forms.feature; V-language/authored-patterns.feature. Rows: OR-8580, OR-8581, OR-8582.
 
-### DR-304 · A new form only from shared obligations: incident dependency, then a pause · 2026-12-21 · active
+### DR-304 · A new form only from shared obligations: incident dependency, then a pause · 2026-12-16 · active
 
 Only concepts shared by the oubliette and the adit become forms; explicit incident dependency comes next. After it, "pause. The language needs corpus migration more than another burst of productions." A form must remove repeated obligations, keep play, improve diagnostics, keep provenance, and simplify a second case.
-Source: asks/2026-12-21-dialogue-and-review2.md; asks/2026-12-24-arch-review.md; asks/2026-12-26-arch-review.md (external reviews, adopted). Supersedes: DR-075. Capability: V-language/authored-patterns.feature, V-language/forms.feature. Rows: OR-9506, OR-9162, OR-10218, OR-9641.
+Source: asks/2026-12-16-dialogue-and-review2.md; asks/2026-12-17-arch-review.md; asks/2026-12-18-arch-review.md (external reviews, adopted). Supersedes: DR-075. Capability: V-language/authored-patterns.feature, V-language/forms.feature. Rows: OR-9506, OR-9162, OR-10218, OR-9641.
 
-### DR-306 · One catalogue of authorable types; compositional Deem; one handoff · 2026-12-21 · active
+### DR-306 · One catalogue of authorable types; compositional Deem; one handoff · 2026-12-16 · active
 
 "one canonical semantic representation of each authored kind of thing", derived "from the actual language and installed definitions". Deem: "Templates describe the construction of kinds of things; tables supply particular choices", with no generator per monster and no "obscure programs written inside Deem templates". (Gamma's, prepared in beta)
-Source: asks/2026-12-21-expressivity-authorability.md. Capability: VI-platform/shared-mechanisms.feature, V-language/generation.feature. Rows: OR-9514, OR-9515, OR-9517.
+Source: asks/2026-12-16-expressivity-authorability.md. Capability: VI-platform/shared-mechanisms.feature, V-language/generation.feature. Rows: OR-9514, OR-9515, OR-9517.
 
-### DR-315 · Authors give topology and depth, never coordinates · 2026-12-21 · active
+### DR-315 · Authors give topology and depth, never coordinates · 2026-12-16 · active
 
 "We really should not offer geometric coordinates to adventure authors."
-Source: asks/2026-12-21-topology-compass.md. Capability: none (buglist: authoring). Rows: OR-9202, OR-9201.
+Source: asks/2026-12-16-topology-compass.md. Capability: none (buglist: authoring). Rows: OR-9202, OR-9201.
 
 ## Process and how we work
 
@@ -1505,12 +1505,12 @@ Source: asks/2026-12-15-instruments-cosmopolite-hs.md (archived: docs-decisions-
 ### DR-278 · A green nightly every morning; corpus-scale edits run their adventure specs · 2026-12-17 · active
 
 The evidence floor comes first: gating nightly shards and browser groups green, or every red explicitly dispositioned; deliberate changes re-pinned apart from regressions; "future corpus-scale changes run the affected adventure specs before landing".
-Source: asks/2026-12-17-architecture-review-4.md (archived: docs-decisions-2026-12-28); asks/2026-12-19-architecture-reframe.md (archived: docs-decisions-2026-12-28); asks/2026-12-21-gamma-prep.md ("Would be really good to get nightlies passing again"). Capability: VI-platform/testing.feature. Rows: OR-8672, OR-8924.
+Source: asks/2026-12-17-architecture-review-4.md (archived: docs-decisions-2026-12-28); asks/2026-12-19-architecture-reframe.md (archived: docs-decisions-2026-12-28); asks/2026-12-16-gamma-prep.md ("Would be really good to get nightlies passing again"). Capability: VI-platform/testing.feature. Rows: OR-8672, OR-8924.
 
 ### DR-285 · The inner loop first: fast gates that are honest · 2026-12-18 · active
 
 "making sure the quick tests and fast gates aren't just advertising"; "move the lever back so that Kyr isn't the bottleneck"; a warm play server is worth contemplating. On 21 December: "the perf work is intended to improve inner loop before anything else", then headroom for visual processing and motion. Why: Slow verification "blocks the rapid experimentation that will actually break us out of beta".
-Source: asks/2026-12-18-packages-and-inner-loop.md (archived: docs-decisions-2026-12-28); asks/2026-12-21-gamma-prep.md. Capability: VI-platform/startup.feature. Rows: OR-8706, OR-8705, OR-9508.
+Source: asks/2026-12-18-packages-and-inner-loop.md (archived: docs-decisions-2026-12-28); asks/2026-12-16-gamma-prep.md. Capability: VI-platform/startup.feature. Rows: OR-8706, OR-8705, OR-9508.
 
 ### DR-297 · No gate on human play; cold-play bots are the score · 2026-12-19 · active
 
@@ -1522,55 +1522,55 @@ Source: asks/2026-12-19-opening-variation-economy.md (archived: docs-decisions-2
 "always trying to have an agent on maturity, on defects, and on variation … this is our probe into gamma expansion readiness".
 Source: asks/2026-12-19-three-streams-always.md (archived: docs-decisions-2026-12-28). Superseded by: DR-343. Supersedes: DR-246. Rows: OR-7850, OR-8672, OR-8735.
 
-### DR-308 · Fixed reference seeds beside variable journeys · 2026-12-21 · active
+### DR-308 · Fixed reference seeds beside variable journeys · 2026-12-16 · active
 
 "Keep deliberately fixed seeds and reference journeys for regression verification. Separately develop variable journeys for evaluating the actual experience and the breadth of its possibilities."
-Source: asks/2026-12-21-expressivity-authorability.md. Capability: VI-platform/testing.feature.
+Source: asks/2026-12-16-expressivity-authorability.md. Capability: VI-platform/testing.feature.
 
-### DR-309 · Record intentions without activating them; fill capabilities with real experiences · 2026-12-21 · active
+### DR-309 · Record intentions without activating them; fill capabilities with real experiences · 2026-12-16 · active
 
 Reconcile the archaeology's punchlist "in a bounded pass", strengthening existing rows and not duplicating them; "distinguish recording something from activating it", not "another 150–180 registry entries". Empty capability files are filled with "interesting fictional experiences of their own, not generic scenario names or artificial tests". "The aim of r4 remains to close Beta."
-Source: asks/2026-12-21-archaeology.md. Capability: none (the feature map).
+Source: asks/2026-12-16-archaeology.md. Capability: none (the feature map).
 
-### DR-324 · Measure content by participation: an integration pipeline for every catalogue · 2026-12-23 · active
+### DR-324 · Measure content by participation: an integration pipeline for every catalogue · 2026-12-17 · active
 
 Material is measured as catalogued, usable, connected, reachable and exercised. Gear runs through defined, usable, aligned, placed, useful and integrated: "all items should use usable and useful -- perhaps there's a ratchet". Every retained painting has a consuming context. Some share of the exit is "completeness", with the content pipeline's bottlenecks made visible.
-Source: asks/2026-12-23-design-threads.md; asks/2026-12-24-gear.md; asks/2026-12-24-encyclopedia-design.md. Capability: I-play/belongings.feature, VI-platform/testing.feature. Rows: OR-9860, OR-9862, OR-9863, OR-9865, OR-9999.
+Source: asks/2026-12-17-design-threads.md; asks/2026-12-17-gear.md; asks/2026-12-17-encyclopedia-design.md. Capability: I-play/belongings.feature, VI-platform/testing.feature. Rows: OR-9860, OR-9862, OR-9863, OR-9865, OR-9999.
 
-### DR-328 · Playtesting is design; device failures are proved on the device · 2026-12-23 · active
+### DR-328 · Playtesting is design; device failures are proved on the device · 2026-12-17 · active
 
 The iPad hang is "P0 and a beta exit blocker"; "Do not mistake testing an iPad-sized desktop viewport for testing the actual failure. Playtesting must increasingly be an exercise in game design, not repeated discovery of fundamental software defects." On 24 December, every boundary is observable: a flight recorder from input to paint. (OR-9660 awaits the owner's device record)
-Source: asks/2026-12-23-ipad-hang.md; asks/2026-12-24-arch-review.md; asks/2026-12-26-arch-review.md. Capability: VI-platform/testing.feature. Rows: OR-9660, OR-9661, OR-9665.
+Source: asks/2026-12-17-ipad-hang.md; asks/2026-12-17-arch-review.md; asks/2026-12-18-arch-review.md. Capability: VI-platform/testing.feature. Rows: OR-9660, OR-9661, OR-9665.
 
-### DR-331 · Cold play v3: no caps; a failed run is patched and run again · 2026-12-24 · active
+### DR-331 · Cold play v3: no caps; a failed run is patched and run again · 2026-12-17 · active
 
 "I'd say 'no caps' and I'd rather count any test that fails the basic elements or hits p0s/gamebreakers as a 'failed run' and immediately patch any issues from it and run it again. We need clean data here, I can't be the only one playtesting". (Runs paused on 26 December until the invariants land)
-Source: asks/2026-12-24-cold-play.md. Supersedes: DR-177, DR-076. Capability: VI-platform/testing.feature. Rows: OR-9866, OR-9867.
+Source: asks/2026-12-17-cold-play.md. Supersedes: DR-177, DR-076. Capability: VI-platform/testing.feature. Rows: OR-9866, OR-9867.
 
-### DR-335 · Authoring rope-works: from an entry to its line, edited and hot-reloaded · 2026-12-24 · active
+### DR-335 · Authoring rope-works: from an entry to its line, edited and hot-reloaded · 2026-12-17 · active
 
 "maybe ultimately the encyclopedia itself can take you to the line it's referencing so you can edit it and hot-reload (we need to think of ways to shorten the inner-loop here if we can and give me a rope-works so that I can help you help me!)". (Direction, P1)
-Source: asks/2026-12-24-encyclopedia-design.md. Capability: VI-platform/author-feedback.feature. Rows: OR-9994.
+Source: asks/2026-12-17-encyclopedia-design.md. Capability: VI-platform/author-feedback.feature. Rows: OR-9994.
 
-### DR-336 · No pure polish while the experience is rough · 2026-12-24 · held
+### DR-336 · No pure polish while the experience is rough · 2026-12-17 · held
 
 Formatting kyr-lang with prettier and sharper limits for `packages/` wait for a quiet time: "let's land the transformation first … I'm very hesitant to spend cycles on pure polish when the actual experience is so rough". (After package extraction)
-Source: asks/2026-12-24-prettier.md. Capability: VI-platform/layers.feature. Rows: OR-9910.
+Source: asks/2026-12-17-prettier.md. Capability: VI-platform/layers.feature. Rows: OR-9910.
 
-### DR-340 · A failure is mended by the invariant behind it, not patched case by case · 2026-12-26 · active
+### DR-340 · A failure is mended by the invariant behind it, not patched case by case · 2026-12-18 · active
 
 "I worry we're just issuing superficial fixes … a clean run through, that may not be possible _until_ arch/trust/structure are repaired." A cold run's failure is mended by its family's invariant at the one act lifecycle, or by the one query a fact has. Cold runs pause until those land.
-Source: asks/2026-12-26-structure.md; asks/2026-12-26-arch-review.md. Capability: VI-platform/testing.feature. Rows: OR-10210, OR-10211, OR-10212, OR-10213.
+Source: asks/2026-12-18-structure.md; asks/2026-12-18-arch-review.md. Capability: VI-platform/testing.feature. Rows: OR-10210, OR-10211, OR-10212, OR-10213.
 
 ### DR-343 · One builder at a time, working single file · 2026-12-26 · active
 
 "one builder at a time for now, working single file", after "four parallel builders turned main red four times in a day". Read-only work may run beside it. Every heavy run goes through heavy.sh's slots. (A kyr-lang exception is BIBLE §9.6, open)
 Source: AGENTS.md (27 December) › Ways of working › Machine load (26 December; not in the asks folder). Supersedes: DR-299.
 
-### DR-345 · Consolidate the guidance; purge only what is captured; bankruptcy deliberately · 2026-12-28 · active
+### DR-345 · Consolidate the guidance; purge only what is captured; bankruptcy deliberately · 2026-12-21 · active
 
 "please update things so they're consistent, especially AGENTS since every contributor looks there". Purge "pretty aggressively", "as long as it's definitively outdated and the actual info is captured _somewhere_". "We could also declare register bankruptcy … but probably good to do that very deliberately". (Bankruptcy held: BIBLE §9.13, the owner's)
-Source: asks/2026-12-28-gamma-ground.md. Capability: VI-platform/docs.feature.
+Source: asks/2026-12-21-gamma-ground.md. Capability: VI-platform/docs.feature.
 
 ## Priorities and the mission
 
@@ -1689,87 +1689,87 @@ Source: asks/2026-12-19-architecture-reframe.md (archived: docs-decisions-2026-1
 "Let's keep to one until we're sure we understand what beats are needed and then can work out the variances." Every new life draws the oubliette; the other openings stay in the data, reachable by name.
 Source: asks/2026-12-19-play-night.md (archived: docs-decisions-2026-12-28). Superseded by: DR-376. Supersedes: DR-043, DR-294. Capability: IV-experience/openings.feature.
 
-### DR-300 · The order of 21 December: the hang first, then closing the contracts · 2026-12-21 · ~~superseded~~
+### DR-300 · The order of 21 December: the hang first, then closing the contracts · 2026-12-16 · ~~superseded~~
 
 The P0 hang; the floor; OR-9020/9021; OR-5201 and typed narration; the gold with capability-aware danger; coordinator ownership; lazy activation batched; OR-8669, OR-8133; incremental nodes; the oubliette proof; the expedition vertical; packages. Marsh variation "should not displace the reference loop or be counted as beta product maturity".
-Source: asks/2026-12-21-arch-review-and-hang.md (external review, adopted). Superseded by: DR-329. Supersedes: DR-290. Rows: OR-9200, OR-9020, OR-5201, OR-8094, OR-8980.
+Source: asks/2026-12-16-arch-review-and-hang.md (external review, adopted). Superseded by: DR-329. Supersedes: DR-290. Rows: OR-9200, OR-9020, OR-5201, OR-8094, OR-8980.
 
-### DR-305 · The marginal cost of creative work must fall; gamma is saturation, not story accumulation · 2026-12-21 · active
+### DR-305 · The marginal cost of creative work must fall; gamma is saturation, not story accumulation · 2026-12-16 · active
 
 "We must emerge from Beta with a platform on which the marginal cost of creative development is substantially falling." The principles: semantic compression, subtraction by construction, the creative dividend measured, preserve-and-extend. "Gamma is to be a mission of mechanical and generative saturation, not another mission of story accumulation." This does not widen beta's exit.
-Source: asks/2026-12-21-expressivity-authorability.md; asks/2026-12-23-design-threads.md. Supersedes: DR-052. Capability: VI-platform/shared-mechanisms.feature. Rows: OR-9516, OR-9211.
+Source: asks/2026-12-16-expressivity-authorability.md; asks/2026-12-17-design-threads.md. Supersedes: DR-052. Capability: VI-platform/shared-mechanisms.feature. Rows: OR-9516, OR-9211.
 
-### DR-329 · The queue of 24 December · 2026-12-24 · ~~superseded~~
+### DR-329 · The queue of 24 December · 2026-12-17 · ~~superseded~~
 
 OR-9660 and OR-9661 are the P0 reliability pair; OR-9503 a blocker; OR-9547 in the third platform slot; OR-9505 after OR-9503; OR-9162, then OR-9506, in the World stream. "The project no longer needs another general architectural conception. It needs to complete the semantic chain it has already discovered".
-Source: asks/2026-12-24-arch-review.md (external review, adopted). Superseded by: DR-341. Supersedes: DR-300. Rows: OR-9660, OR-9503, OR-9547, OR-9505, OR-9162.
+Source: asks/2026-12-17-arch-review.md (external review, adopted). Superseded by: DR-341. Supersedes: DR-300. Rows: OR-9660, OR-9503, OR-9547, OR-9505, OR-9162.
 
-### DR-338 · Hold new content except where defects and architecture require it · 2026-12-24 · active
+### DR-338 · Hold new content except where defects and architecture require it · 2026-12-17 · active
 
 The owner, tentatively: "Perhaps we've structurally or procedurally blocked ourselves from content, which may be right (to basically hold on new content or features except as dictated by fixing defects and improving architecture for the moment, since the changes needed become easier if the platform is more mature".
-Source: asks/2026-12-24-encyclopedia-design.md. Rows: OR-9999.
+Source: asks/2026-12-17-encyclopedia-design.md. Rows: OR-9999.
 
-### DR-341 · The queue of 26 December; adventure heads wait on shared installation · 2026-12-26 · active
+### DR-341 · The queue of 26 December; adventure heads wait on shared installation · 2026-12-18 · active
 
 OR-9660 from evidence; OR-10210 to OR-10213; delta and version invalidation on one family, with a lower measured baseline; the next OR-9547 family; one cold run; then gold (OR-8094) and combat (OR-8129). "Adventure heads should not be wired while they add roughly three seconds and 47 MB" until OR-9820 and OR-9821 close. (Carried into r5)
-Source: asks/2026-12-26-arch-review.md (external review, adopted). Supersedes: DR-329. Capability: II-world/adventures.feature, VI-platform/incremental.feature. Rows: OR-9660, OR-10217, OR-9547, OR-9820, OR-9821.
+Source: asks/2026-12-18-arch-review.md (external review, adopted). Supersedes: DR-329. Capability: II-world/adventures.feature, VI-platform/incremental.feature. Rows: OR-9660, OR-10217, OR-9547, OR-9820, OR-9821.
 
-### DR-347 · r5 is short and prepares gamma; the exit read by objective measures · 2026-12-28 · active
+### DR-347 · r5 is short and prepares gamma; the exit read by objective measures · 2026-12-21 · active
 
 "I'm hoping r5 can be short and mostly just prep for gamma"; "we can't let it spin out indefinitely!!". The exit is "reframing as entirely objective measurements, but cold-play readings can be part of that"; "closing perf is also important to unlocking expressive breadth. So is maturity and architecture and language depth". (Beta's end and r5's scope are BIBLE §9.11–12, open)
-Source: asks/2026-12-28-retro.md.
+Source: asks/2026-12-21-retro.md.
 
-### DR-349 · r5 worked on the critical path alone, reported by five readings · 2026-12-28 · active
+### DR-349 · r5 worked on the critical path alone, reported by five readings · 2026-12-21 · active
 
 "Work the critical path in its order… Before starting anything, name the path step it advances. If it advances none, don't do it; file it, or tell me." Each day: cold-play caps with Return and Variety; the slice's P0/P1; the start in the page; the variation census; the share of landed commits on the path. "Delete as you go… Don't grow doc/." "Measure before you claim." The unlanded experiments are not merged: "not being better than what's already there".
-Source: asks/2026-12-28-r5-builder-brief.md. Rows: OR-10361.
+Source: asks/2026-12-21-r5-builder-brief.md. Rows: OR-10361.
 
-### DR-350 · The joins sealed before the story layer: ordinal, immutable result, a narrow player contract · 2026-12-28 · active
+### DR-350 · The joins sealed before the story layer: ordinal, immutable result, a narrow player contract · 2026-12-21 · active
 
 "why don't you start a few work streams and see about making progress in the foreground on derisking upcoming work?" The review passed on, adopted: the problem is "boundary-completion"; a command gets "a stable ordinal independent of `history.length`", its result finalized and "append[ed] once"; "do not postpone the public player contract until after the undertaking" (proved on Tiny and a canonless scenario); the undertaking's state stays world facts, lifted from the semantic records; OR-10361 landed "as an explicit generation-version transition", its moved seeds inspected, "rather than mass re-pinning"; the first chain read for start, heap, reachability, map and painting. Streams beside the one builder derisk and land nothing (DR-343 stands).
-Source: asks/2026-12-28-arch-review-streams.md (the owner's words, and an external review adopted). Rows: OR-10361, OR-8743, OR-10210.
+Source: asks/2026-12-21-arch-review-streams.md (the owner's words, and an external review adopted). Rows: OR-10361, OR-8743, OR-10210.
 
-### DR-351 · A spec that weighs the fast gates moves to CI's lane; quarantine is for flaky specs · 2026-12-28 · active
+### DR-351 · A spec that weighs the fast gates moves to CI's lane; quarantine is for flaky specs · 2026-12-21 · active
 
 "a single test was like 90% of the weight of `check:fast`, we should exclude/quarantine it if you think that's the right move -- casting-audit." The builder's call: a slow, deterministic spec is moved out of test/small to CI's lane with its kept time measured (test/casting-audit: about 15 s with the parse cache cold, 0.65 s warm, kept at a warm 92 ms), never quarantined; quarantine stays for flaky specs with a replacement. And "integrate `agent/srd-breadth-20261220` if you have bandwidth": landed through the gate on its own green full lane.
-Source: asks/2026-12-28-srd-breadth-casting-audit.md.
+Source: asks/2026-12-21-srd-breadth-casting-audit.md.
 
-### DR-352 · Helpers overnight, on debt and the gates; one lander · 2026-12-28 · active
+### DR-352 · Helpers overnight, on debt and the gates; one lander · 2026-12-21 · active
 
 "spin up some background helpers. Try to press overnight and close as much arch and tech debt as you can, and try to make some progress on the major gates!" DR-343 is lifted for the night: helpers build on branches of their own over disjoint files, and the lead alone lands, one at a time.
-Source: asks/2026-12-28-overnight-helpers.md. Rows: OR-10373, OR-10374, OR-10361.
+Source: asks/2026-12-21-overnight-helpers.md. Rows: OR-10373, OR-10374, OR-10361.
 
-### DR-353 · The causes under the cold runs' failures, not another round · 2026-12-28 · active
+### DR-353 · The causes under the cold runs' failures, not another round · 2026-12-21 · active
 
 A failed run and its immediate fixes are "an expensive loop and we also need to focus on arch/perf/content things that will actually resolve the issues they're facing in a less superficial way". Work is chosen by the structural causes the failed runs share; a round is run again to confirm a cause gone. (Sharpens DR-331 and DR-340)
-Source: asks/2026-12-28-structure-over-cold-play.md. Capability: VI-platform/testing.feature.
+Source: asks/2026-12-21-structure-over-cold-play.md. Capability: VI-platform/testing.feature.
 
-### DR-354 · Power rated by the odds of winning; the sprints again · 2026-12-28 · active
+### DR-354 · Power rated by the odds of winning; the sprints again · 2026-12-21 · active
 
 "judge power by sum of spell effect contribution to likely-victory points": an effect's rating is what it does to the odds of winning an even fight, in log-odds, summed and checked against the whole; the SRD first where a spell departs from it. And "get back to using the sprint system": a week, a fixed list of rows, a close-out, counted by `scripts/support status`. "Land whatever goes green."
-Source: asks/2026-12-28-balance-and-sprints.md. Capability: I-play/spellcasting.feature. Rows: OR-10410, OR-10411.
+Source: asks/2026-12-21-balance-and-sprints.md. Capability: I-play/spellcasting.feature. Rows: OR-10410, OR-10411.
 
-### DR-355 · The SRD's rules and content land; the tournament stays an experiment · 2026-12-28 · active
+### DR-355 · The SRD's rules and content land; the tournament stays an experiment · 2026-12-22 · active
 
 "land as much of the rules and content as you can -- the tournament was just a design experiment although we could adopt some of it if necessary". The breadth branch's spells, feats, weapons, Dispel Magic and rats are taken in, its edits to existing specs with them: "you can make whatever edits are needed to achieve your goals". (Settles what DR-349 left unlanded)
-Source: asks/2026-12-28-land-the-rules-and-pace.md. Capability: I-play/spellcasting.feature. Rows: OR-10410.
+Source: asks/2026-12-22-land-the-rules-and-pace.md. Capability: I-play/spellcasting.feature. Rows: OR-10410.
 
-### DR-356 · Speed won back by component: the ceremonies refocused, the parts separated by a plan · 2026-12-28 · active
+### DR-356 · Speed won back by component: the ceremonies refocused, the parts separated by a plan · 2026-12-22 · active
 
 "We should not be precious here, if anything we need to claw back the ability to move quickly." The pins and ratchets are to stand "around the specific components -- ie lots of pins and ratchets for the language, the interpreter, the player, the combat engine"; the whole decomposed into "a bunch of small sharp tools", but by "a careful plan". Product and platform separated "ultimately for inner-loop velocity but also enabling expressive breadth in the next phase". The language, expressivity and maturity tracks are kept in view.
-Source: asks/2026-12-28-land-the-rules-and-pace.md. Capability: VI-platform/layers.feature. Rows: OR-10369, OR-10484.
+Source: asks/2026-12-22-land-the-rules-and-pace.md. Capability: VI-platform/layers.feature. Rows: OR-10369, OR-10484.
 
-### DR-357 · The process view first, then one undertaking; packages last · 2026-12-28 · active
+### DR-357 · The process view first, then one undertaking; packages last · 2026-12-22 · active
 
 The review passed on, adopted: keyed draws, the first chain and the frozen command are invariants now; "OR-10374 is now the most important architectural node", finished "by capability rather than import count". The runtime owns what a process is (its phase, participants, places, what it waits on, what obstructs it); the player keeps the policy (what is followed, what leads, what is gold). Then kyr-lang's contract, the one real chain typed, one undertaking (the oubliette, then a generated picayune), and only after them threads and beats, and packages. (Sharpens DR-350)
-Source: asks/2026-12-28-process-views-first.md (the owner's words, and an external review adopted). Rows: OR-10374, OR-10369, OR-8707, OR-10480, OR-10481.
+Source: asks/2026-12-22-process-views-first.md (the owner's words, and an external review adopted). Rows: OR-10374, OR-10369, OR-8707, OR-10480, OR-10481.
 
-### DR-358 · A world built without the language: adapted from what there is, not a package · 2026-12-28 · active
+### DR-358 · A world built without the language: adapted from what there is, not a package · 2026-12-22 · active
 
 "it's not clear where the world model or world assembly itself would live … maybe worth a bit of research into what architecture goals come *after* this". A world "independently constructible, queryable, inspectable and transformable without a campaign, player, renderer or necessarily a Kyr source file", relations its one authority. The builder's call: investigated beside the path, and on the evidence adapted, not extracted: what a world lacks is a change that brings an entity in (OR-10483), which stands after the runtime's contract and before the undertaking; the first real generator shapes the rest; no package of it before the others. World assembly and story assembly share the binder and its trace, no more until the undertaking exists.
-Source: asks/2026-12-28-independent-world.md (the owner's words and brief, and an external review). Rows: OR-10482, OR-10483.
+Source: asks/2026-12-22-independent-world.md (the owner's words and brief, and an external review). Rows: OR-10482, OR-10483.
 
-### DR-359 · The builder decides; the bible's thirteen open decisions taken · 2026-12-28 · active
+### DR-359 · The builder decides; the bible's thirteen open decisions taken · 2026-12-22 · active
 
 "I agree with your recommendations but in general don't defer to me; use your best judgment." Direction-level choices are the builder's too, written down with their trade-off and reversible; what stays the owner's is what cannot be taken back or goes outward. Taken on that word:
 
@@ -1787,62 +1787,62 @@ Source: asks/2026-12-28-independent-world.md (the owner's words and brief, and a
 12. ~~r5 is gamma's ground alone; feel takes what play finds broken, and leads the round after.~~ Superseded by DR-360.
 13. **Register bankruptcy:** at the sprint's close, by the sweep's rule C, each row's text kept at the archive tag. Not before: the sprint's readings count those rows.
 
-Source: asks/2026-12-28-best-judgment.md. Supersedes: DR-243. Capability: VI-platform/layers.feature. Rows: OR-9547, OR-10420.
+Source: asks/2026-12-22-best-judgment.md. Supersedes: DR-243. Capability: VI-platform/layers.feature. Rows: OR-9547, OR-10420.
 
-### DR-360 · r5 closes the maturity gaps that hold back expressivity · 2026-12-28 · active
+### DR-360 · r5 closes the maturity gaps that hold back expressivity · 2026-12-22 · active
 
 "I would r5's scope is closing the longstanding maturity gaps that have been hindering expressivity and higher levels of creative development". A gap is r5's if it stops an author, or makes them write TypeScript to say a thing; seven are named in r5.md, each with its row and the reading that closes it. The builder's calls on it: a thing brought into the world in play, the drawn picayune, the second chain and a role that binds a condition come forward from gamma; beats, shapes, sagas, the kernel's new forms, the packages' move and the fight as a protocol stay out. The trade-off: r5 is longer than its week, and the demo's feel waits on it, except where play finds a break in trust.
-Source: asks/2026-12-28-r5-scope.md. Supersedes: DR-359's twelfth. Capability: VI-platform/layers.feature. Rows: OR-10374, OR-10480, OR-10481, OR-10482, OR-10483, OR-8707, OR-10450, OR-9547, OR-7850.
+Source: asks/2026-12-22-r5-scope.md. Supersedes: DR-359's twelfth. Capability: VI-platform/layers.feature. Rows: OR-10374, OR-10480, OR-10481, OR-10482, OR-10483, OR-8707, OR-10450, OR-9547, OR-7850.
 
 ### DR-361 · A story the world draws begins by what happens · 2026-12-28 · active
 
 A staging may say when it comes into the world (`Stage … at … when …`), and one the world draws does. The builder's call, under DR-359. The trade: the start pays for none of the drawn stories, so the library may grow; the turn that brings one in pays its join (about 150 ms, once), and until then nothing of it can be heard of from afar. A story others speak of before the company comes is staged from the start, or begins by the hearing. Taken back by leaving the `when` out.
 
-Source: the builder, under asks/2026-12-28-best-judgment.md. Capability: VI-platform/layers.feature. Rows: OR-10481, OR-7850.
+Source: the builder, under asks/2026-12-22-best-judgment.md. Capability: VI-platform/layers.feature. Rows: OR-10481, OR-7850.
 
 ### DR-362 · Putting together what is known is the player's act · 2026-12-28 · active
 
 A conclusion worth the pleasure of drawing is an act (`Inference … from … says …`), offered once all it rests on is known and never again; a thing plain on sight stays a rule that teaches. The builder's call, under DR-359. The trade: the row tells an attentive player that there is something to be concluded, and one who passes it by goes without; three deductions that had made themselves (the wake's lodger, the two who write, the Palazzo's heir) are so now. Taken back, each, by its rule.
 
-Source: the owner's playtest of 25 November (OR-424); the builder, under asks/2026-12-28-best-judgment.md. Capability: I-play/talk-focus.feature. Rows: OR-424.
+Source: the owner's playtest of 25 November (OR-424); the builder, under asks/2026-12-22-best-judgment.md. Capability: I-play/talk-focus.feature. Rows: OR-424.
 
-### DR-363 · The world made a substrate, one operation and one generator at a time · 2026-12-28 · active
+### DR-363 · The world made a substrate, one operation and one generator at a time · 2026-12-22 · active
 
 The review's order is taken for OR-10482: the planner sound, the world of a narrow definition, a delta that may introduce an entity, then one real chain grown by the planner, then something made in play that lasts; the package question only once two consumers stand on the definition. "Adapt, do not extract" (DR-358) holds of the package and is no reason to leave the world tied to a whole module. The trade: OR-10483's ruling that no act alone makes an entity is reopened, for the steps that ask for one, and each step shares the lead's time with the start, the fights and the first hour's friction rather than displacing them.
 
-Source: asks/2026-12-28-world-substrate.md. Capability: VI-platform/layers.feature. Rows: OR-10482, OR-10485, OR-10483.
+Source: asks/2026-12-22-world-substrate.md. Capability: VI-platform/layers.feature. Rows: OR-10482, OR-10485, OR-10483.
 
-### DR-364 · The character told as a story; the book's story before its effects; advantage goes round · 2026-12-28 · active
+### DR-364 · The character told as a story; the book's story before its effects; advantage goes round · 2026-12-22 · active
 
 The owner's thoughts of 28 December, and the calls taken on them. The sheet's graded words are one story in place of four lists, each word judged well or ill beside the words themselves; the trade is that a word is found by reading, not by its column. Every entry and every card of the book tells the story first and then the effects, and an entry with an effect always shows it; a spell's page gives up the SRD's figures-first order for it. A relic stands on its own shelf as well as among the wonders. Techniques are to be a trail over the levels, great staves to rival the Staff of Power, and advantage to go round among the callings: read first by duels, then moved by the trail, since the strongest calling is the one that begins with most. The aim is a loop that can be felt, never an even share for all.
 
-Source: asks/2026-12-28-sheet-encyclopedia-loops.md. Capability: I-play/sheet-kinds.feature. Rows: OR-10495, OR-10496, OR-10497, OR-10498, OR-10499.
+Source: asks/2026-12-22-sheet-encyclopedia-loops.md. Capability: I-play/sheet-kinds.feature. Rows: OR-10495, OR-10496, OR-10497, OR-10498, OR-10499.
 
-### DR-365 · Techniques along the levels; what armour turns; a loop of five · 2026-12-28 · active
+### DR-365 · Techniques along the levels; what armour turns; a loop of five · 2026-12-22 · active
 
 The lead's calls, each of which can be taken back. No calling begins with more than four techniques beside its guard; the rest come one or two a level. A warrior has Cleave from the first, as the SRD's fighter may, and Taunt from the second. For a day it was the other way about, since the first fights cost nothing with it; the first dungeons' rats are the SRD's dire rats now, and without it a warrior's first trips came home hurt and poor. A thief hides from the third. Orsino's figures gave way where the duels showed one choice always best: a charge is a blow that can miss, Second Wind is had once until a rest, a sweep and a gust cost one turn and not three, backstab grows with the thief as the SRD's sneak attack does, and a thief opens a fight hidden, as the SRD's rogue strikes the flat-footed. Each kind of armour turns the wound of one kind of weapon (metal a point, leather a bludgeon, cloth has no armour to shred), which is Kyrie's own and not the SRD's. The game's own fighters now take a condition that one of their techniques waits for. The trade is that every fight, forecast and kept walk moves a little; what it buys is that a player choosing a path, a weapon or a staff is choosing among real answers. The measure is loops among paths, not an even share for each calling: a warrior is still the best in a plain duel.
 
-Source: asks/2026-12-28-sheet-encyclopedia-loops.md. Capability: I-play/fights.feature. Rows: OR-10497, OR-10498, OR-10499, OR-10520.
+Source: asks/2026-12-22-sheet-encyclopedia-loops.md. Capability: I-play/fights.feature. Rows: OR-10497, OR-10498, OR-10499, OR-10520.
 
 ### DR-366 · A host's bed tends the fallen as a healer does · 2026-12-28 · active
 
 A night taken as somebody's service, a pallet or an inn's bed, brings round whoever of the company lies senseless, with no system shock, as a healer's dressing does: the binding that fails says they need a bed or a healer, and the banner says the host can tend them. A camp, a rest or one's own kept room, with nobody to tend them, keeps the roll unless their wounds are bound. The lead's call, under DR-359. The trade: a fall near an inn costs a coin and a night, where it might have cost a life. Taken back in one line, FieldResolver's reading of who tends, with the words that promise it.
 
-Source: the lead, under asks/2026-12-28-best-judgment.md. Capability: I-play/lodging.feature. Rows: OR-8846.
+Source: the lead, under asks/2026-12-22-best-judgment.md. Capability: I-play/lodging.feature. Rows: OR-8846.
 
 ### DR-367 · A first-level body is the SRD's, and the first hour is measured against it · 2026-12-28 · active
 
 A score's modifier is rounded down, a first-level character has the die and the modifier and never less than 1, a warrior's die is d10 and a ranger's d8, and the mage's and the cleric's spell slots are the SRD's table (the bard keeps the setting's: OR-10671). What that made deadlier is mended where it was wrong, never by a looser gate: every kind's challenge measured again, so that the budget weighs a band against the body it meets; a drawn mage puts a better score in Constitution; a wary band of beasts tests its morale at 15, a band that thinks at 10; a first-level barrow stands two zombies and not three, and a cave one spider; the ravine's spider is the cat-sized one its words describe. A thief's Backstab lands on the blind and the helpless as well as from hiding, at the SRD's +2, with no rest between (OR-10606); flanking is left out, as a duel has none and a company's thief is well served already. The builder's calls, under DR-022 and DR-359. The trade: a lone warrior loses two or three hit points and wins fewer of her first fights, and persons above first level keep the old formula until OR-10672. Taken back a part at a time: the slots in classes.json, the morale in Morale, the thief in abilities.json.
 
-Source: the lead, under asks/2026-12-28-best-judgment.md. Capability: II-world/creatures.feature. Rows: OR-1396, OR-10654, OR-10655, OR-10606, OR-10670, OR-10671, OR-10672.
+Source: the lead, under asks/2026-12-22-best-judgment.md. Capability: II-world/creatures.feature. Rows: OR-1396, OR-10654, OR-10655, OR-10606, OR-10670, OR-10671, OR-10672.
 
-### DR-368 · Cash the architecture out: denser hex, second expedition, two capabilities, then the planner's building · 2026-12-28 · active
+### DR-368 · Cash the architecture out: denser hex, second expedition, two capabilities, then the planner's building · 2026-12-23 · active
 
 The review's order is taken. The seven gaps stand closed unless the confirming run, still on 4 January, finds one open. What a player meets comes first: adventures in the hex, and a second expedition worth making; then the start, one performance lane at a time and no broad campaign. Two of the expressivity probes' gaps are built next and no third is begun: a thing's state changing what it does, then speech with terms and authority, each proved in a situation a first hour reaches. Then one building drawn by the planner gains a room in play. The player contract is finished only where one of these is made simpler by it; packages, a general query engine and an entity store wait for two consumers or a measured bottleneck. The trade: participant sets, compounds, terrain and the laws of places wait, and so does OR-10376.
 
-Source: asks/2026-12-28-arch-review-payoff.md. Capability: VI-platform/layers.feature. Rows: OR-8125, OR-7850, OR-10601, OR-10604, OR-10641.
+Source: asks/2026-12-23-arch-review-payoff.md. Capability: VI-platform/layers.feature. Rows: OR-8125, OR-7850, OR-10601, OR-10604, OR-10641.
 
-### DR-369 · An Atlas indicator says one thing: press this, and something of this kind comes · 2026-12-28 · active
+### DR-369 · An Atlas indicator says one thing: press this, and something of this kind comes · 2026-12-23 · active
 
 An indicator is a promise about a press, true of what the act does, and never a description of the world. It says that
 there is something and of what kind; the row's words say how far off, how likely, and what the company knows of it. So:
@@ -1858,161 +1858,161 @@ The colours and their look stay as they are. No new look is given to "may", "ins
 shown to misread them. The trade: a mark goes on telling the player that something is there when the company could only
 guess, said openly as the Atlas's courtesy and counted apart, for hiding it would hide most of what there is to ask.
 
-Source: asks/2026-12-28-atlas-ontology.md. Capability: IV-experience/atlas.feature. Rows: OR-10740, OR-10741, OR-10742, OR-10743, OR-10744, OR-8305, OR-2431, OR-1134.
+Source: asks/2026-12-23-atlas-ontology.md. Capability: IV-experience/atlas.feature. Rows: OR-10740, OR-10741, OR-10742, OR-10743, OR-10744, OR-8305, OR-2431, OR-1134.
 
-### DR-370 · A house of the company's own grows by what stands · 2026-12-28 · active
+### DR-370 · A house of the company's own grows by what stands · 2026-12-23 · active
 
 Once the loft is the company's, its keeper will have a still-room built on for forty coin or a cellar dug for twenty-five, a day's work each; the still-room has a healing draught ready each week and the cellar six days' food, found on going in. So the first expedition's coin buys something that a second is the better for. What a house takes, and where, is said by kinds of room (what each brings, needs and takes), and a new kind is a few lines of data. The lead's calls, under DR-359. The trade: the coin might have gone on arms, and the weekly draught makes a long life a little safer; the prices are set above what a week's yield would cost at the counter, so that it pays from the third week. Walls, storeys and stairs are not things in the world yet, and nothing is drawn of a house but what it is built against. Taken back by its file, data/rules/houses.kyr, and the three lines of the loft that name it.
 
-Source: asks/2026-12-28-arch-review-payoff.md; the lead, under asks/2026-12-28-best-judgment.md. Capability: VI-platform/layers.feature. Rows: OR-10641.
+Source: asks/2026-12-23-arch-review-payoff.md; the lead, under asks/2026-12-22-best-judgment.md. Capability: VI-platform/layers.feature. Rows: OR-10641.
 
-### DR-371 · Made when it is needed, and given back when it is done with · 2026-12-28 · active
+### DR-371 · Made when it is needed, and given back when it is done with · 2026-12-23 · active
 
 An install makes only what the code reads as it loads: the generated tables, the encyclopedia's names and the page's copy of `data/`, in one process and about three seconds where ten had taken sixteen. A report (the handbooks, the lookbook, the feature map, the SRD and Orsino readings, the doc inventory) is made by `bun scripts/reports.ts` when someone asks, or by the reader that finds none. The parse cache is shared among worktrees by hard links, its two newest editions alone, and a tree keeps three. An idle worktree is given back by `scripts/machine/sweep.py`, its commits and any edits left in it kept on a branch. The machine is held under 50 GB where it can be. The lead's calls, under DR-359. The trade: a report found in a tree can be older than the tree, since only its absence makes it again; ask for it by name for a current one.
 
-Source: asks/2026-12-28-bootstrap-disk.md. Capability: VI-platform/layers.feature. Rows: OR-7780.
+Source: asks/2026-12-23-bootstrap-disk.md. Capability: VI-platform/layers.feature. Rows: OR-7780.
 
-### DR-372 · Close m22 first; the first hex's ideas are filed, its two defects mended · 2026-12-28 · active
+### DR-372 · Close m22 first; the first hex's ideas are filed, its two defects mended · 2026-12-23 · active
 
 The owner's playtest of 28 December asks for much of the first hex (varied openings, more pages about the character, service icons, a dungeon that means something, a countryside to wander, the hex seen at once from the start) and says to "stay laser-focused on closing m22 if we can". So the two defects it names are mended now, and the ideas are added to the rows that already asked for them, one new. None is made a condition of the exit; a wander in the first hex that finds something (OR-8560) bears most on §11.4. The builder's calls on the mends (firsthex-1228), under DR-359. A way both of whose ends the company has been to is known along its whole length, whichever way it went between them. A danger far off that holds an aim's end is told as hearsay before the gold will lead to it, for a company of any size; what is nearer leads, and with nothing nearer left its way is led in no gold, the danger said beside it. The map still goes there by the player's own choice. The trade: a new life has fewer far aims gold, and hears that a place is held before it has seen it. Taken back by AimAside.far.
 
-Source: asks/2026-12-28-first-hex.md. Capability: I-play/wayfinding.feature; I-play/gold-thread.feature. Rows: OR-10760, OR-10761, OR-10762, OR-8128, OR-8560, OR-8633, OR-7750, OR-9911.
+Source: asks/2026-12-23-first-hex.md. Capability: I-play/wayfinding.feature; I-play/gold-thread.feature. Rows: OR-10760, OR-10761, OR-10762, OR-8128, OR-8560, OR-8633, OR-7750, OR-9911.
 
 ### DR-373 · No question word stands as an object · 2026-12-04 · active
 
 "[...] using a question word as 'quasi-indirect' direct object which I'd like to forbid from all human facing writing in the project, docs or adventure or comment or anything else". Name the thing: "Deem rolls dice and works out expressions", never "Deem generates what no one wrote by hand". It had been held for the rows of a menu alone. New writing keeps it; the old is mended as it is touched.
 
-Source: asks/2026-12-28-found-in-transcripts.md. Capability: IV-experience/narration.feature.
+Source: asks/2026-12-23-found-in-transcripts.md. Capability: IV-experience/narration.feature.
 
-### DR-374 · A sprint cut from beta's unmet exit conditions, several streams at once · 2026-12-28 · active
+### DR-374 · A sprint cut from beta's unmet exit conditions, several streams at once · 2026-12-23 · active
 
 "fill up a sprint, get several workstreams going, do our best to close out beta cleanly". The sprint's rows are BRIEF.md §11's conditions not yet met, and a row that closes none of them waits: responsive play and its defects (1, 3), conversation (4), an adventure entered by a life that follows the page (1), and blind play until three runs in a row pass and score above 60 (4, 7; OR-9867). The lead's calls, each of which can be taken back: blind play begins at the sprint's open and not at its close, since the last ten runs failed and one run on the last day would leave no time to act on it (DR-353 stands in what is mended: the cause a family of failures shares, never the case); helpers build side by side and the lead alone lands (DR-352); no architecture is opened that no unmet condition waits on, so OR-10602, OR-10785 and the planner's building wait.
 
-Source: asks/2026-12-28-close-beta.md. Capability: VI-platform/testing.feature. Rows: OR-7614, OR-5350, OR-23, OR-1138, OR-9665, OR-9660, OR-8125, OR-149, OR-9867.
+Source: asks/2026-12-23-close-beta.md. Capability: VI-platform/testing.feature. Rows: OR-7614, OR-5350, OR-23, OR-1138, OR-9665, OR-9660, OR-8125, OR-149, OR-9867.
 
 ### DR-375 · A fight is fought on once the company has made its opening choice · 2026-12-28 · active
 
 The owner's B03 (21 December): "After a meaningful opening decision, commit to letting a fight play out. Autoplay respects exactly the same mechanics, dangers and resource expenditures as manual combat and can interrupt at consequential changes." The lead's call, after both blind runs of 28 December gave a press to every swing: "Fight on, until something changes" stands beside the blow from the company's first act, for the page and the runner by one rule (FightPace), and stops where PressOn has stopped since 25 November: one of the company down or badly hurt, a killing blow possible, a foe come or running, blows that barely bite. One turn left to a fighter's own tactics moves under Other. The trade-off: a player can now pass over most of a fight's choices, as OR-8025's larger design will have to weigh. It can be taken back by offering it again only of a fight as good as won.
 
-Source: asks/2026-12-21-archaeology.md. Capability: I-play/fights.feature. Rows: OR-10893, OR-8025.
+Source: asks/2026-12-16-archaeology.md. Capability: I-play/fights.feature. Rows: OR-10893, OR-8025.
 
-### DR-376 · Defects to zero P0 and P1; the oubliette is a perk's opening, no longer every life's · 2026-12-28 · active
+### DR-376 · Defects to zero P0 and P1; the oubliette is a perk's opening, no longer every life's · 2026-12-23 · active
 
 "open up a workstream on defects and try to get to zero p0/p1 as rapidly as possible"; "Get rid of oubliette opening (ideally: it stays but is gated by perks)"; "Less wandering/circularity in general". The lead's calls, each of which can be taken back. The P0 and P1 defects no stream held get a builder of their own, and each is played before it is mended, since many were filed two weeks ago and may be gone. A new life begins where its origin begins, in the first town, with its errand and an adventure within a short walk; the oubliette is drawn only for a life that takes the perk that means it. That a life opens in debt stays ruled out (DR-092). Explore as a lottery takes the first builder free, and decomposition (DR-344) the next. The five colours as an economy, fatigue as a budget and a shape drawn by Deem wait for gamma, as no unmet condition of beta waits on them. The trade: the oubliette is the most worked quarter of an hour in the game, and a life begun in the town must be as clear in its first five minutes before this is landed.
 
-Source: asks/2026-12-28-defects-openings-loops.md. Supersedes: DR-295; DR-092 in part (every life constrained). Capability: IV-experience/openings.feature, VI-platform/testing.feature. Rows: OR-10895, OR-10896, OR-8560, OR-8736, OR-1200, OR-9211.
+Source: asks/2026-12-23-defects-openings-loops.md. Supersedes: DR-295; DR-092 in part (every life constrained). Capability: IV-experience/openings.feature, VI-platform/testing.feature. Rows: OR-10895, OR-10896, OR-8560, OR-8736, OR-1200, OR-9211.
 
-### DR-377 · The hero is shown on a page composed as a talk is; what is changed about them is the backstage's · 2026-12-28 · active
+### DR-377 · The hero is shown on a page composed as a talk is; what is changed about them is the backstage's · 2026-12-23 · active
 
 "if we _reuse_ the basic composition from conversation … big left-3/4 portrait of the hero, then almost all details on the right, but again -- stripped down, just the core"; "inventory management doesn't belong there"; "reconceive the backstage around 'reconfiguration' and have a nice presentation or 'display' version of the character". The lead's calls, each of which can be taken back: one component draws the hero in creation's last page and in the Book, from the engine's own sheet; the six attributes are one histogram, in a palette of their own that is the Atlas's nowhere and never on a word (DR-035); the fuller sheet stays whole behind one row until reconfiguration is designed. The trade: the Book's character page takes one press more to reach its slots and its kit. Built 28 December: the life shown at setting out is the very one that sets out (test/set-out-ready), carried with the step before so that the page opens filled; what is hovered or touched is said in one line kept under the histogram, so nothing floats; C and I still go straight to the sheet.
 
-Source: asks/2026-12-28-hero-page.md. Capability: IV-experience/creation.feature, I-play/companions.feature, I-play/sheet-kinds.feature. Rows: OR-8633, OR-9686, OR-1977, OR-8189.
+Source: asks/2026-12-23-hero-page.md. Capability: IV-experience/creation.feature, I-play/companions.feature, I-play/sheet-kinds.feature. Rows: OR-8633, OR-9686, OR-1977, OR-8189.
 
-### DR-378 · A fight opens on a threshold of two, turns its page across, and is tried in active time · 2026-12-28 · active
+### DR-378 · A fight opens on a threshold of two, turns its page across, and is tried in active time · 2026-12-23 · active
 
 "the right menu action list becomes very simple: Engage vs Flee"; "The entire page 'slides' to the left, signalling combat has begun … your enemies on the right"; "We really should experiment with 'active time' combat where your party takes their own actions … _party-wide commands_". The lead's calls, each of which can be taken back: the threshold holds Engage and Flee, and a third or fourth row only where a perk or the foes themselves give it; the page turns once, still where motion is unwanted; active time is read first in fights nobody plays, whether an order to the whole company changes who wins and at what cost, before a page shows a clock. The trade: the fight page is made again before the rules under it are settled, so the threshold and the turn must hold for either. It takes DR-225's timer further and stays within DR-140's clarity. Built 28 December, the threshold and the turned page: the rows are a level of the fight's own question (FightHand), asked until one of the company has acted, so a foe quicker than they are has struck first and it is said there; the reckoning read at the threshold is not said again beside the orders; T, the fight gone on with, engages and strikes nothing. A fight costs one press more, and none where there is no way out to choose. On a phone the page comes across and stays upright, foes over orders, as before. The Spectrum walks a fight's sections in its own way (OR-2414) and does not ask the threshold yet.
 
-Source: asks/2026-12-28-fight-threshold-active-time.md. Capability: I-play/fights.feature, III-simulation/party-tactics.feature. Rows: OR-10899, OR-10930, OR-8489, OR-8025, OR-7954, OR-7955.
+Source: asks/2026-12-23-fight-threshold-active-time.md. Capability: I-play/fights.feature, III-simulation/party-tactics.feature. Rows: OR-10899, OR-10930, OR-8489, OR-8025, OR-7954, OR-7955.
 
-### DR-379 · Sitters painted for the talk page come first for whom they fit; the books' pictures are made into plates · 2026-12-28 · active
+### DR-379 · Sitters painted for the talk page come first for whom they fit; the books' pictures are made into plates · 2026-12-23 · active
 
 "I did add a number of portraits for NPCS as `assets/sittings` and some possible incidental illustrations for the encyclopedia at `assets/illustrations` (we'll probably want to process those to align with the encyclopedia's look and feel)". The lead's calls, each of which can be taken back: a sitter is chosen by calling, sex and age, before the old masters and never against what is said of the person, and no two people of one town share one; an illustration is made into a plate on the books' parchment by a script, the original kept as it came, and stands once, at the chapter it belongs to, never as decoration between entries. The trade: the talk page gains one hand and one distance where a sitter fits, and beside an old master the difference shows. It follows DR-038 (portraits by calling) and DR-221 (the books are parchment).
 
-Source: asks/2026-12-28-sittings-illustrations.md. Capability: IV-experience/paintings.feature, IV-experience/visual-atlas.feature. Rows: OR-10940, OR-10941.
+Source: asks/2026-12-23-sittings-illustrations.md. Capability: IV-experience/paintings.feature, IV-experience/visual-atlas.feature. Rows: OR-10940, OR-10941.
 
-### DR-380 · The middle map and the shapes it draws are one long branch · 2026-12-28 · active
+### DR-380 · The middle map and the shapes it draws are one long branch · 2026-12-23 · active
 
 "maybe we should have a subagent on long-horizon tasks like building out the middle/meso hex map and topological generation since they sort of have to land together and will change lots of things". The lead's calls, each of which can be taken back: one builder keeps one branch until it is whole, brought level with main every day; what changes nothing a player sees (the graph read from today's places, and checked against them) lands early and alone; the shape is drawn by Deem and only then given positions, so that no author and no table writes a coordinate (DR-315); the hex is the world map zoomed in and no second map (DR-313). The trade: a long branch meets more conflicts, and until it lands the first hex keeps the shape it has.
 
-Source: asks/2026-12-28-long-horizon.md. Capability: II-world/country.feature, II-world/dungeons.feature, I-play/wayfinding.feature. Rows: OR-10896, OR-7960, OR-7961, OR-8128, OR-4012.
+Source: asks/2026-12-23-long-horizon.md. Capability: II-world/country.feature, II-world/dungeons.feature, I-play/wayfinding.feature. Rows: OR-10896, OR-7960, OR-7961, OR-8128, OR-4012.
 
-### DR-381 · The five colours' loops are tried headless, Explore first · 2026-12-28 · active
+### DR-381 · The five colours' loops are tried headless, Explore first · 2026-12-23 · active
 
 "Maybe the five-resource economy loops are another one to try." The lead's calls, each of which can be taken back: a loop is a thing gone out for, spent on something wanted, and gone out for again, and it is read over a week of lives nobody plays before a page shows a new number; Explore as a lottery (DR-167) is the first loop, since beta wants it for itself; no sixth resource, and none of the five made a second coin. The trade: the economy may be read and not adopted. It takes DR-084 from held to tried, within DR-265's reduction.
 
 Explore's own calls (28 December, loops-1228), each of which can be taken back: what a wild holds is dealt as a deck ordered by the country's seed, not rolled, so that no try is a blank and the same country is the same to every life in it; it costs an hour of daylight, no fatigue while the rules have none; it lands the company at the place found; a danger comes only on a company unhurt and past its first level or not alone; it stands third on the green's page, after the aim and the service; a place out of doors once been to is among the town's walks; whoever comes on the company, by its exploring or on their own rounds, leads the page that brings them; and one rule brings every rover of a country, each one's words a fact of its own (roving.kyrt), where each had had a rule.
 
-Source: asks/2026-12-28-long-horizon.md. Capability: II-world/expedition-economy.feature. Rows: OR-8560, OR-8126, OR-1200, OR-7715, OR-8737.
+Source: asks/2026-12-23-long-horizon.md. Capability: II-world/expedition-economy.feature. Rows: OR-8560, OR-8126, OR-1200, OR-7715, OR-8737.
 
-### DR-382 · The hamburger unfolds a thin aside of the party, and the word Game goes · 2026-12-28 · active
+### DR-382 · The hamburger unfolds a thin aside of the party, and the word Game goes · 2026-12-23 · active
 
 "The 'Game [hamburger]' at the top of every page is immersion breaking and needs to go away. I know I've asked for this before"; "a hamburger that activates a thin aside (phone-width; on desktop you can leave it up as a separate viewport)"; "HUD-style information about your party, it could bear the book link, which leaves only diamond for lenses and nav utils"; "it doesn't change or pause the game"; "a big circular image of some kind [to] ground it compositionally". The lead's calls, which can be taken back: built now and at P1, having been ruled on twice and not built; an engine page drawn beside the scene, the same in every client; on a wide screen the scene keeps its place beside it and it may be left open, on a phone it covers the page's width; Yourself goes into it with the book, and the rail keeps the diamond, which fades unused, and the marks for finding the way. Options, a new life and saving stand at its foot.
 As built (28 December), each a call that can be taken back: the aside is 360 px, and stands beside the scene where 880 are left to it, else it covers the window, a tablet's too; Escape unfolds it at rest, as it had opened the game's page, which is gone with its Continue; the health is the ring about each likeness, in the neutral ink; the light is said only where it bears on anything; the mark bears a plain pip where the book holds news or Yourself an opportunity, whose colour is on the row alone; before play it holds the game's rows and nothing else; the crystal ball stays among them, two presses from any page.
 Later, by scale: "nav eventually just becomes unified with scrolling in/out", the scene, the hex, the hexes about and the region as one map scrolled through, the same acts on the map and in the menu; then the rail's ways go too. The middle map (DR-380) is its next piece.
-Source: asks/2026-12-28-playtest-you-and-aside.md. Adds to: DR-273, DR-317, DR-313. Capability: IV-experience/rows.feature, I-play/wayfinding.feature. Rows: OR-8668, OR-10939, OR-9217.
+Source: asks/2026-12-23-playtest-you-and-aside.md. Adds to: DR-273, DR-317, DR-313. Capability: IV-experience/rows.feature, I-play/wayfinding.feature. Rows: OR-8668, OR-10939, OR-9217.
 
-### DR-383 · The one who plays is always "you", by the structure of the telling · 2026-12-28 · active
+### DR-383 · The one who plays is always "you", by the structure of the telling · 2026-12-23 · active
 
 "I want to semantically structure almost all non-dialogical output and put it through a normalizer so the protag is always 'you'", after "Sibyl takes your sister's cloak pin". The lead's calls, which can be taken back: what is told outside speech is made of who acts, what they do, to whom and whose things they are, and one place in the engine words it, "you" and "your" for the one who plays, in company as alone; finished sentences are no longer turned by a list of verbs once a family of tellings has moved over, and a count of the tellings still turned that way only falls. Speech in quotation marks is left as it is said. Built 28 December for every telling (OR-10936): a mark stands where the one who plays does, by their id, and one place words it; a name is never looked for in finished words; what is yours is "your" whoever of the company takes it ("Bran takes your shortbow"); the words of rows followed the same day (OR-10997: the player's own act leaves them out, alone or in company, a companion's names them, a thing had back is "Take it from Gareth"; ids and commands unmoved), and the fight's tallies (OR-10998: the order, whose turn, the arrow and the cost say "you"; a card keeps its name). From the same play: "Still no perks page during creation" (the step is built and this world offers it none: it is offered, last; built 28 December, asked after the name in every country, the reference game's empty list of 28 November taken back); the spell page "should be only an option if you want to customize" (a mage sets out with a good set, and choosing is a row on the character's page, in the frame's own rows, never a modal: built 28 December, the set one spell to attack with, one to defend with and one for outside a fight, one at least of the life's own art, for every school and god); "Fights are dull" (filed: the threshold changes the page and not the choices).
-Source: asks/2026-12-28-playtest-you-and-aside.md. Capability: IV-experience/narration.feature, IV-experience/creation.feature, I-play/fights.feature. Rows: OR-10936, OR-153, OR-10937, OR-10938, OR-10997, OR-10998.
+Source: asks/2026-12-23-playtest-you-and-aside.md. Capability: IV-experience/narration.feature, IV-experience/creation.feature, I-play/fights.feature. Rows: OR-10936, OR-153, OR-10937, OR-10938, OR-10997, OR-10998.
 
-### DR-384 · The crossing proves the offer and the second authoring; the stolen writing proves the language · 2026-12-28 · active
+### DR-384 · The crossing proves the offer and the second authoring; the stolen writing proves the language · 2026-12-23 · active
 
 A review the owner passed on "if it changes our sequencing at all", with "run only 5-6 agents overnight". The lead's calls, which can be taken back: helpers are held to five or six; the sprint's exit blockers keep their place, and after them, in order, the offer carried from its row to its receipt (OR-8750, first slice of OR-10785, with OR-10747: reading the grant or paying the toll changes what the crossing offers, an earlier offer is refused with its reason, and page and terminal submit the same act); a second placement of the crossing, cast from people already in that world, its cost counted as native code touched, private control facts removed and time from edit to passing proof (OR-7956, OR-9515, OR-8870); then the stolen writing (OR-2334) in three steps, its custody and cause (OR-11005), one binding across two situations paid once (OR-2220), one claim corrected by evidence (OR-2331). Rights, agency and participation (OR-2332, OR-2333, OR-10602) wait on a story that needs them. No more freestanding construction demos: a package decision waits on two real consumers of one placement operation (OR-11006).
-Source: asks/2026-12-28-crossing-and-stolen-writing.md. Adds to: DR-368, DR-352. Capability: VI-platform/layers.feature, VI-platform/incremental.feature, II-world/adventures.feature, II-world/dungeons.feature. Rows: OR-8750, OR-10785, OR-10747, OR-8471, OR-8870, OR-2334, OR-11005, OR-11006.
+Source: asks/2026-12-23-crossing-and-stolen-writing.md. Adds to: DR-368, DR-352. Capability: VI-platform/layers.feature, VI-platform/incremental.feature, II-world/adventures.feature, II-world/dungeons.feature. Rows: OR-8750, OR-10785, OR-10747, OR-8471, OR-8870, OR-2334, OR-11005, OR-11006.
 
-### DR-385 · What a receipt is for: subtraction, refusal and schedule independence are proved inside the crossing · 2026-12-28 · active
+### DR-385 · What a receipt is for: subtraction, refusal and schedule independence are proved inside the crossing · 2026-12-24 · active
 
 Two reviews the owner passed on "if it helps our sequencing". They keep DR-384's order, and say what fell out of it: what comes after a receipt. The lead's calls, which can be taken back. First, beta's evidence: each led life of the adventure census says at which step it failed (a lead found, chosen, its way in come to, the adventure entered), and the next work on wayfinding is the first step that fails, no other. Then the crossing carries, beside the offer and its receipt, a first case each of three rows that stood with none: OR-2055 (one way not offered is told apart as withheld by a rule, unknown to the player, passed over by the page, or stale when sent), OR-2056 (the civic vote with one optional instrument left out has no control of it, no computation and no dependency), and OR-2052 (the same commands cold and warm, inspected and not, in the background and before the page, come to the same offers, receipts, digest and next draw; and work begun for one game never publishes into the next). OR-2052's is taken first, with the start's work in the background, since that work grows now. The second crossing is also read by its author: a row's source opened, a condition changed, the walk replayed to that point (OR-8136's smallest case). The stolen writing's later readers read committed history alone, and its one event away from the company is the keeper moving the writing once (OR-9823, OR-2333's first case). The memory lane (OR-9665) answers for OR-2050's map of what is kept and until when. Not taken up: rights, chronicles (OR-2332, OR-2354) and one transition model for Effect and Change (OR-1205, OR-1331, OR-9878) until a story or the custody slice asks for them. The trade: the crossing is a longer slice, and nothing of it starts before the sprint's exit rows have landed.
-Source: asks/2026-12-28-receipts-and-subtraction.md. Adds to: DR-384, DR-368. Capability: VI-platform/layers.feature, VI-platform/testing.feature, VI-platform/incremental.feature. Rows: OR-2050, OR-2052, OR-2055, OR-2056, OR-8125, OR-8136, OR-8471, OR-8750, OR-9823.
+Source: asks/2026-12-24-receipts-and-subtraction.md. Adds to: DR-384, DR-368. Capability: VI-platform/layers.feature, VI-platform/testing.feature, VI-platform/incremental.feature. Rows: OR-2050, OR-2052, OR-2055, OR-2056, OR-8125, OR-8136, OR-8471, OR-8750, OR-9823.
 
-### DR-386 · A foe's heavy blow is the house's own rule, and a fight easily won is told in a line · 2026-12-28 · active
+### DR-386 · A foe's heavy blow is the house's own rule, and a fight easily won is told in a line · 2026-12-23 · active
 
 "Fights are dull." The lead's calls, which can be taken back. **The heavy blow** is a rule of our own beside the SRD, whose nearest are total defense and the concentration a blow breaks. A foe draws back as a round opens and the blow lands as the next opens, so that each of the company has one turn between; one of a band at a time, in turn. A guard by the one it is aimed at turns it whole and leaves the striker open until the round ends; an act that takes a quarter of the striker's strength, or costs it its turn, breaks it; left alone, it lands whole. A guard is ready again in two turns, where it had been four. Each kind has its blow by data. Of the kinds built to the SRD's own numbers the barrow's ghoul, the king's mummy and the long centipede have none; the dead of the mound and the fire beetle keep theirs, since the first hours meet them. Rats and bats have none. The answers and their odds stand on their rows among the four, on that turn alone. It had been drawn as a guard that takes half: measured so, the choice changed little, since at first level any plain hit takes a quarter.
 **An easily won fight that comes at you** is fought through from its first moment and told in a line where you stand, its costs said and the world's state written, as one you begin already was; it is handed back if it turns.
 **As measured** (scripts/fight-study.ts, s0's deep, 16 trials a band): the best play and the plain blow end a hard fight differently in 41% of fights, from 21%, and a grave one in 52%, from 33%. The best play on other dice differs from itself in 48% and 69%, so that luck still decides more than the choice, and the bar set for it is missed (OR-11030).
 **The trade:** whoever answers wins more of the middling fights with one foe, and whoever only strikes loses more. A lone warrior of the first level wins 98% of fights with one revenant by answering, from 70%, and 52% by striking alone, from 57%. In hard and grave fights the plain blow wins 35%, from 55%; the same reading counts more bands as grave than it had.
-Source: asks/2026-12-28-playtest-you-and-aside.md. Adds to: DR-383, DR-022, DR-267. Capability: I-play/fights.feature. Rows: OR-3304, OR-10938, OR-11030, OR-11031.
+Source: asks/2026-12-23-playtest-you-and-aside.md. Adds to: DR-383, DR-022, DR-267. Capability: I-play/fights.feature. Rows: OR-3304, OR-10938, OR-11030, OR-11031.
 
-### DR-387 · One decision of where the player should go: the route's answer first, then what was led, then a rest settled · 2026-12-28 · active
+### DR-387 · One decision of where the player should go: the route's answer first, then what was led, then a rest settled · 2026-12-24 · active
 
 A review the owner passed on of the three hottest centres (Glance, AimContinuity, Campaign). The lead's calls, which can be taken back. Its order is taken: first OR-8751's slice, one reading of a route with a known danger on it (a first leg open, the first leg of a clear way round, or what stands in the way, with its passage and the source of its warning), asked by the aim, the retreat and the way to a light, and settled before any row is gilded; the policy is OR-11001's, a clear way round is used, and a danger that is the only way out stays open and is explained, never gold for that alone. Then Glance's memory of what it led: a reading of the page changes nothing, and what was led is recorded only where a page is shown (OR-2052's first case in the glance). Then one interrupted rest settled by values in Campaign, a slice of OR-8671 and wanted before OR-11005. Each cut is judged by the questions its callers stop asking, never by the size of a file. The trade: the route's slice waits for the openings and the adventure branches, which are changing the same files; the memory of what was led does not, and is taken at once.
-Source: asks/2026-12-28-glance-aim-campaign.md. Adds to: DR-385, DR-368. Capability: VI-platform/incremental.feature, VI-platform/testing.feature, I-play/gold-thread.feature. Rows: OR-8751, OR-2052, OR-2055, OR-8671, OR-10281, OR-11005.
+Source: asks/2026-12-24-glance-aim-campaign.md. Adds to: DR-385, DR-368. Capability: VI-platform/incremental.feature, VI-platform/testing.feature, I-play/gold-thread.feature. Rows: OR-8751, OR-2052, OR-2055, OR-8671, OR-10281, OR-11005.
 
-### DR-388 · Performance: stop whole classes of work; the act now, one outlying site after the country's branches land · 2026-12-28 · active
+### DR-388 · Performance: stop whole classes of work; the act now, one outlying site after the country's branches land · 2026-12-24 · active
 
 A review the owner passed on "if we want to start a workstream there". The lead's calls, which can be taken back. Begun at once: the act's own share of a decision (OR-10286, with OR-10802's legs), one costly family of rules or plans stopped by what it reads, counted before it is timed, and held to the fresh pass. Next, once the openings, the middle map and the adventure branches have landed, since all three change how a country is drawn: one outlying site or settlement held back through the first act (OR-8490), its identity, ways and any fact a rumour or a price needs kept early, and its files, declarations, creatures and facts not made at all until it is neared; read on the same seeds at the first frame, the press at once, the first approach and an ordinary turn, so that work moved is not called work saved (OR-9363 had brought the frame forward and made the press slower). After it, the country written twice for its texts (OR-10800), and what a kept country still rebuilds (OR-10491). Preparing may be dropped at any time; installing, the clock and what is published belong to a command. The three starts (prepared, kept country, cold) are read apart. The trade: a sixth helper through the sprint, on ground no other branch holds; beta's exit rows keep the first claim on landings.
-Source: asks/2026-12-28-perf-defer-the-country.md. Adds to: DR-015, DR-286. Capability: VI-platform/startup.feature, VI-platform/incremental.feature. Rows: OR-8490, OR-10286, OR-10491, OR-10800, OR-10802, OR-9363.
+Source: asks/2026-12-24-perf-defer-the-country.md. Adds to: DR-015, DR-286. Capability: VI-platform/startup.feature, VI-platform/incremental.feature. Rows: OR-8490, OR-10286, OR-10491, OR-10800, OR-10802, OR-9363.
 
-### DR-389 · Portraits stand in the place; the page is one resting scene; challenge comes from the SRD's own numbers · 2026-12-28 · active
+### DR-389 · Portraits stand in the place; the page is one resting scene; challenge comes from the SRD's own numbers · 2026-12-24 · active
 
 "Don't let this interrupt your sequencing! But just some things to think about." The lead's calls, which can be taken back. **Portraits:** each sitter painted for the talk page is cut out of the black and stands in the painting of the place they are met in, in the light of its hour; on a phone the face stays at the head of the glass while what is said goes by. No edge is a step: "jagged/gross doesn't meet the aesthetic bar". The talk keeps a page of its own while its words need the dark (OR-506); doing without one waits until that has been played. **The one scene:** a thing is taken in one press and has no page of its own where it holds one act; the aside holds the company, the aim and the ways to the game's pages, and no act; hit points are said once, by a lime ring that is not the Atlas's green; the hamburger bears no mark. Then the compass and the map go into the aside, and the character's page is parted by what each is for: the character to be read, gear, growth, cards. **Fights:** 120 lives drawn and fourteen early bands fought over by each calling (28 December). A life's scores do come out at the elite array's total (27 points of point-buy, against 25), a commoner's as good as a hero's; but the warrior's ease is the Toughness trait (armour class and a tenth off all harm, where the SRD gives three hit points), and the first dungeons' foes are mostly weaker than the SRD's. So Toughness, the lizardfolk's armour and the foes' own numbers go to the SRD first, no ruling wanted (DR-022); scores are left, since cutting them moves a warrior less than Toughness does and falls hardest on the thief and the mage, who already lose most fights alone.
-Source: asks/2026-12-28-playtest-fights-pages.md; asks/2026-12-28-world-opens-in-microseconds.md. Adds to: DR-210, DR-301, DR-379, DR-382. Capability: IV-experience/paintings.feature, IV-experience/creation.feature, I-play/fights.feature. Rows: OR-8556, OR-8557, OR-11015, OR-11016, OR-11017, OR-11018, OR-11090, OR-11091, OR-8049, OR-10320, OR-10321, OR-10323, OR-10327.
+Source: asks/2026-12-24-playtest-fights-pages.md; asks/2026-12-24-world-opens-in-microseconds.md. Adds to: DR-210, DR-301, DR-379, DR-382. Capability: IV-experience/paintings.feature, IV-experience/creation.feature, I-play/fights.feature. Rows: OR-8556, OR-8557, OR-11015, OR-11016, OR-11017, OR-11018, OR-11090, OR-11091, OR-8049, OR-10320, OR-10321, OR-10323, OR-10327.
 
-### DR-390 · The oubliette made good before it is made a shape · 2026-12-28 · active
+### DR-390 · The oubliette made good before it is made a shape · 2026-12-24 · active
 
 "In general we should _perfect_ things like the oubliette before abstracting and turning them into perk-based story-shapes that we can socket other rolls/generative things into … let's make sure it actually hits the meaningful dramatic beats first before uplifting it into a blessed story shape." Morrow is a person met early, with a portrait and a talk of his own, who wants something of the player and is answered later by what was said; the mill is a place with a loop, a drop, a way the player opens and something about in it to be kept clear of; its troubles bear on each other and may be taken in either order; and each of the page's colours is first met there on a row that means it. One written place and one cast until it plays well; no slots, tables or shape until then. The rule is general: a situation is lifted into a shape only after one written instance of it has been played and found good. The trade: the perk stays the only way into it while it is rebuilt, and what is cut from the present script is not kept as a variant.
-Source: asks/2026-12-28-perfect-the-oubliette.md. Adds to: DR-376, DR-374. Capability: IV-experience/openings.feature. Rows: OR-11019, OR-7922, OR-8801.
+Source: asks/2026-12-24-perfect-the-oubliette.md. Adds to: DR-376, DR-374. Capability: IV-experience/openings.feature. Rows: OR-11019, OR-7922, OR-8801.
 
-### DR-391 · A world is opened before it is built; the outlying site is held back where it would be written · 2026-12-28 · active
+### DR-391 · A world is opened before it is built; the outlying site is held back where it would be written · 2026-12-24 · active
 
 A review the owner passed on, "maybe useful for us". It sharpens DR-388's next step and does not move it. The lead's calls, which can be taken back. Opening a world fixes its seed, its versions, what is shared and the commitments that stand from the first visit; a place not yet neared is a recipe under its own stable name. So OR-8490's one site is held back at the writer, not at the installing: no file, no creature and no fact of its inside is made at the first frame or at a first press made at once. A question asked of a place not yet built is told that it is not built, never that nobody is there, and what a rumour, a road or a price needs of it is said early. Proved by the same offers, consequences and later draws as a life begun with it whole, through entry and a save taken up; then by ten times as many such recipes adding next to nothing to the start. World open, first frame, a press at once and the first approach are read apart; microseconds are the kernel's measure of the first, and the product's targets stay the frame and the press. The trade: a question that truly crosses the country must say so and pay for it.
-Source: asks/2026-12-28-world-opens-in-microseconds.md. Adds to: DR-388. Capability: VI-platform/startup.feature, VI-platform/testing.feature. Rows: OR-8490, OR-2052, OR-11006, OR-9363.
+Source: asks/2026-12-24-world-opens-in-microseconds.md. Adds to: DR-388. Capability: VI-platform/startup.feature, VI-platform/testing.feature. Rows: OR-8490, OR-2052, OR-11006, OR-9363.
 
-### DR-392 · Westernesse TV is staged as the talk page is, from a life lived by someone who asks · 2026-12-28 · active
+### DR-392 · Westernesse TV is staged as the talk page is, from a life lived by someone who asks · 2026-12-24 · active
 
 "It might also be interesting to try another round of westernesse tv with the more unified compositional approach." The lead's calls, which can be taken back. **The stage:** the place's painting full frame, out of focus behind whoever speaks; a cut-out sitter stands in it, and whoever they speak with stays across from them in less light; an old master's sitter is lit out of the same dark, their own wall gone before the picture ends. The words are the game's, in the game's type. **The life:** played by the engine's lead, but stopping to ask whoever is met (`--curious`), since a life that only follows the lead speaks seven lines in ninety-four. **What is told of a place** is in the script now: it had been left out, and with it every opening. A cook had been drawn as a bacchante half out of her dress; that painting is cast for no one the game makes. Still wanting: every painted person cut out as the sitters are (OR-11015), and a voice better than the browser's.
-Source: asks/2026-12-28-westernesse-tv-again.md. Adds to: DR-389, DR-112. Capability: IV-experience/narration.feature. Rows: OR-8137, OR-11015, OR-7815.
+Source: asks/2026-12-24-westernesse-tv-again.md. Adds to: DR-389, DR-112. Capability: IV-experience/narration.feature. Rows: OR-8137, OR-11015, OR-7815.
 
-### DR-393 · Westernesse TV plays in the game itself, from the title and from a set in Tethys · 2026-12-28 · active
+### DR-393 · Westernesse TV plays in the game itself, from the title and from a set in Tethys · 2026-12-24 · active
 
 "Maybe there could be a little TV button on the title page that starts up the TV … ie Westernesse is a show in the tethys universe (or an actual historical account!)". The lead's calls, which can be taken back. **One stage:** the engine folds an episode's script into moments (who stands in the place, who is silent, the words, how long they are left), and both clients draw them, the painted page and the Spectrum; the file that played by itself is gone. **The title:** a small set at the head of its corner marks, no third row. **The marks while it plays:** held or going on, read aloud or not, turned off; reading aloud is off until asked for, and remembered. A press on the picture or an arrow goes on. **In Tethys:** a set over the Gilded Comet's bar; watching it takes half an hour and is kept as a fact, so the barkeep can be asked whether Westernesse was ever real (he holds it is the first landing's own record; the studio's lawyers hold otherwise), and the Gloriana's last hail has the episode playing faintly behind it. An act puts an episode on by the fact it writes, so any world may have a set.
-Source: asks/2026-12-28-westernesse-on-tethys-tv.md. Adds to: DR-392, DR-026. Capability: IV-experience/title.feature, IV-experience/narration.feature. Rows: OR-11092, OR-11093.
+Source: asks/2026-12-24-westernesse-on-tethys-tv.md. Adds to: DR-392, DR-026. Capability: IV-experience/title.feature, IV-experience/narration.feature. Rows: OR-11092, OR-11093.
 
-### DR-394 · A perk for each trait of the persona, and a trait for each archetype · 2026-12-28 · active
+### DR-394 · A perk for each trait of the persona, and a trait for each archetype · 2026-12-24 · active
 
 "It would be interesting to give a perk for each personality trait in the big eco matrix -- it would be a lot but very direct and would help differentiation at least a bit maybe. We could also have traits for the archetypes." The lead's calls, which can be taken back. The twenty-six traits are drawn for everyone already and shown on the character's page, and no perk reads them. **Offered by who someone is:** a trait's perk is offered only to one whose own word stands in its upper half, so a life is offered about half of them and no two lives the same half; the offer says the word it comes from ("because you are incisive"). **What each gives is something done,** not a small bonus alone: a kind of row, a thing noticed, a way of paying or of being answered, each on what the rules already hold; one that can only add to a roll waits for its seam and is said to wait. **The archetypes:** the sixteen roles, by the four temperaments, each one standing trait held from the start, drawn with the person and readable in the people met as well as in the player's own. Twenty-six first, then the sixteen.
-Source: asks/2026-12-28-perk-for-each-trait.md. Adds to: DR-182. Capability: I-play/perks-unlock.feature. Rows: OR-11094, OR-11095, OR-7422, OR-7330.
+Source: asks/2026-12-24-perk-for-each-trait.md. Adds to: DR-182. Capability: I-play/perks-unlock.feature. Rows: OR-11094, OR-11095, OR-7422, OR-7330.
 
-### DR-395 · A content push, read by what a life meets · 2026-12-28 · active
+### DR-395 · A content push, read by what a life meets · 2026-12-24 · active
 
 "More POIs, more combat, more things to do, more items, more spells. Just multiply and see where the pressure lines are before gamma"; and "It's no use if we add a bunch of things to the game that don't actually end up encountered in play, or spells that's don't matter or else can't be used correctly, eg in the overworld (_knock_ etc)". The lead's calls, which can be taken back. **The pipeline first, by participation** (DR-324): its stages end at what a life could come by; one is added after it, **met**, read over lives led by the page alone (scripts/census/met.ts), and nothing counts as added until led lives meet it. **What the first reading says** (thirteen lives, up to a hundred moves each): more than half of what is done is walking; a life meets two kinds of foe, a dozen kinds of thing and no spell cast outside a fight but a healing; of 337 spells 36 can be cast outside one. **Before multiplying, what is there is made to answer:** a spell that gives what an obstacle asks for (a lock, a light, a climb, a crossing) is offered wherever that is asked, by one rule and never a line a spell, so that a new spell matters at every place that asks, the ones already written among them; Knock opens the deep's own sealed doors. **Then multiplied from tables,** not written one by one, in this order: what stands on the way from place to place; foes and hazards of the deep; things; spells that answer. **Then pressed** until something gives (words, four rows, an act's time, the start, the heap), and that is gamma's ground.
-Source: asks/2026-12-28-content-push.md. Adds to: DR-324, DR-305. Capability: I-play/belongings.feature, I-play/spellcasting.feature, II-world/country.feature. Rows: OR-9865, OR-11099, OR-11100, OR-11101, OR-11102, OR-11103, OR-11105.
+Source: asks/2026-12-24-content-push.md. Adds to: DR-324, DR-305. Capability: I-play/belongings.feature, I-play/spellcasting.feature, II-world/country.feature. Rows: OR-9865, OR-11099, OR-11100, OR-11101, OR-11102, OR-11103, OR-11105.
 
-### DR-396 · Story-shapes: the adventures distilled into bricks with sockets, written as scenes and rolled from tables · 2026-12-28 · active
+### DR-396 · Story-shapes: the adventures distilled into bricks with sockets, written as scenes and rolled from tables · 2026-12-24 · active
 
 "Transform at least some parts of our existing adventure corpus into reusable story-shapes (some kind of a nesting-graph structure with bricks/sockets at different orders for scenario, stakes, etc that go into making up a situation) -- fill out a bunch of story-situation tables we can roll on with Deem, and in turn be able to use/embed those in a Kyr scenario. Ideally the resulting kits are still largely `.scene` code and human readable." The lead's calls, which can be taken back. **A brick is a library situation written as a `.scene`:** its front matter says its order, the stakes it is about and its sockets, each a kind of thing it needs from where it stands (a person, a place, a way, or another brick); its `## Stakes` say how it opens, turns and ends. **Orders:** a complication (one trouble, one choice, one end); a situation (stakes, those concerned, and sockets for complications); a frame (an opening, a middle of sockets, an end that reads what they came to). A brick may only hold bricks of a lower order, so that the graph has no rounds. **Tables name bricks by what they are about,** Deem draws one for a socket by its order, stakes and ground, keyed by what it stands on, and a Kyr scenario may stage one by name or ask for any that fits. **Distilled, not copied:** a brick is the choice an adventure turned on, in as few words as say it, and the words leave the adventure as it goes. The staging, its roles and the attachment of a story to what the land grows are built already (story-shapes-findings.md, its first two changes); roles that bind a condition, with a default, are next, and threads only when a frame needs one. The first proof: six bricks from three adventures, one of them held in another's socket, met by led lives in three countries. DR-323's table of stakes is no longer held: it is this work's index.
-Source: asks/2026-12-28-content-push.md. Adds to: DR-344. Takes up: DR-323. Capability: III-simulation/situation-anatomy.feature, II-world/adventures.feature. Rows: OR-11104, OR-9689, OR-9211.
+Source: asks/2026-12-24-content-push.md. Adds to: DR-344. Takes up: DR-323. Capability: III-simulation/situation-anatomy.feature, II-world/adventures.feature. Rows: OR-11104, OR-9689, OR-9211.
 
 ## Done
 
@@ -2027,5 +2027,5 @@ Met and closed; kept as one line each for the record.
 - DR-109 · The terminal keeps the colour grammar · 2026-12-06: Remove the terminal's little left arrow wherever there is colour ("2x more usable to me"). Source: asks/2026-12-06-terminal-arrow.md (archived: docs-decisions-2026-12-28).
 - DR-112 · Westernesse Radio: a cold run desk-checked in three versions · 2026-12-06: Desk-check the literary substance of a real cold run in three versions: the full transcript, dialogue only, and a dramatic script (no invented dialogue, any narrator marked). Source: asks/2026-12-06-westernesse-radio.md (archived: docs-decisions-2026-12-28).
 - DR-115 · Committed-action receipts replace private latches · 2026-12-07: A receipt keyed by the bound Action identity becomes part of the committed event. `once` and `done(action)` read it; save, replay and tracing carry it; the `done_<id>` relation lowering is deleted. Source: asks/2026-12-07-maturity-path.md (archived: docs-decisions-2026-12-28); asks/2026-12-09-morning-play-and-review.md (archived: docs-decisions-2026-12-28).
-- DR-256 · Every encyclopedia entry has its own page beside the combined listing · 2026-12-15: "we should still have the combined listing, but you should be able to go to an individual page"; on 21 December: "make sure there's an individual entity/article at-once view". Source: asks/2026-12-15-pages-creatures-compactification.md (archived: docs-decisions-2026-12-28); asks/2026-12-21-imbarion.md.
-- DR-342 · Close r4 against beta's goals, not the cold-play loop · 2026-12-26: "let's not get too obsessed with the cold play loop I think!" Source: asks/2026-12-26-close-r4.md.
+- DR-256 · Every encyclopedia entry has its own page beside the combined listing · 2026-12-15: "we should still have the combined listing, but you should be able to go to an individual page"; on 21 December: "make sure there's an individual entity/article at-once view". Source: asks/2026-12-15-pages-creatures-compactification.md (archived: docs-decisions-2026-12-28); asks/2026-12-16-imbarion.md.
+- DR-342 · Close r4 against beta's goals, not the cold-play loop · 2026-12-26: "let's not get too obsessed with the cold play loop I think!" Source: asks/2026-12-18-close-r4.md.

@@ -127,7 +127,7 @@ Feature: Conversation held to its focus
       conversation in the engine!" A talk with two or more people at once (Wenna and Kell in the pit, Pell and Fell,
       the hobs' parley): each topic said by its own speaker within the one conversation, its turn theirs, the page's
       likeness the one speaking; so that an act now said to several people outside a talk (OR-9641) can be made
-      conversation rather than kept a deed | the owner, 21 December (asks/2026-12-21-dialogue-and-review2.md), split
+      conversation rather than kept a deed | the owner, 21 December (asks/2026-12-16-dialogue-and-review2.md), split
       from OR-9500 (speech-1223)
     Status: open (23 Dec)
     When: M22-beta, Game
@@ -221,7 +221,7 @@ Feature: Conversation held to its focus
   Scenario: The hero's own portrait large in conversation, subject and field composed
     Wanted: In a conversation the hero's portrait drawn large beside the speaker's, composed by what the TV prototype taught (a clean subject against its field), so the content is shown off. Acceptance: the conversation page looked at with both portraits at 1280 and 390 | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night.md (archived: docs-decisions-2026-12-28))
     Status: open (12 Dec)
-    Note: 23 December, the owner (asks/2026-12-23-design-threads.md): "Explore the hero and interlocutor as figures
+    Note: 23 December, the owner (asks/2026-12-17-design-threads.md): "Explore the hero and interlocutor as figures
       composed within the same field, drawing on the TV prototype, without requiring two equally large portraits in
       every conversation"; the composition one field, not two plates (OR-9683)
     When: M23, Game
@@ -240,7 +240,7 @@ Feature: Conversation held to its focus
       become quieter and more spatially dependable as the fiction becomes richer." Continue ratcheting toward the global
       page frame. Acceptance: two or three compositions of one conversation in the lookbook, compared on contact sheets
       at 1280 and 390, one chosen, and the presentational components it uses counted, their number only falling | the
-      owner, 23 December (asks/2026-12-23-design-threads.md)
+      owner, 23 December (asks/2026-12-17-design-threads.md)
     Status: open (23 Dec)
     How: builds on OR-149 (talking to someone), OR-8374 (the hero's figure, extended the same day) and OR-8557 (big
       heads while speaking); dark-field portraits from OR-1095; the frame census of OR-2540
@@ -255,7 +255,7 @@ Feature: Conversation held to its focus
       options unless there's literally nothing else; expect the 'x' to be pressed instead, and we will need to provide
       analogous affordances for all clients". It amends the four (Back is the fourth where there is somewhere to go
       back to) for a talk and every page that is left by dismissing it; one projection, never a client's own control |
-      The owner's playtest, 24 December (asks/2026-12-24-playtest.md)
+      The owner's playtest, 24 December (asks/2026-12-17-playtest.md)
     Status: open (24 Dec)
     When: M22-beta, Game
 

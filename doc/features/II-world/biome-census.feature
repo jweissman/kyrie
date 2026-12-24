@@ -18,7 +18,7 @@ Feature: A terrain's peoples, beasts, gems and materials
       of its own | the owner's direction, 24 Nov (doc/design/direction-2026-11-24-civilization.md)
     Status: deferred (24 Nov)
     How: M22-gamma (doc/architecture/mission-22/gamma/COMMISSION.md); beta prepares only its proving cases
-    Note: 23 December, the owner (asks/2026-12-23-design-threads.md): "Demonyms describe belonging to places, not
+    Note: 23 December, the owner (asks/2026-12-17-design-threads.md): "Demonyms describe belonging to places, not
       exclusively ancestry. A Sea Dwarf or a Sand Elf should have a coherent geographic, cultural and potentially
       historical basis. The terrain correspondence tables must participate in actual generation, population, ecology,
       geology, production, trade, knowledge, naming, institutions and available activities": each correspondence read by

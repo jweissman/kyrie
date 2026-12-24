@@ -25,7 +25,7 @@ Feature: Spells and rites with targets, needs, costs, durations and consequences
       material … A catalogue approaching a thousand meaningfully integrated spells is an interesting aspirational
       target." Acceptance: each spell of the catalogue given its dimensions; the pairwise report generated, its holes
       each a deliberate exclusion or a gap; one medium's shared law (sound heard beyond its place) met by every spell of
-      that medium | the owner, 23 December (asks/2026-12-23-design-threads.md)
+      that medium | the owner, 23 December (asks/2026-12-17-design-threads.md)
     Status: open (23 Dec)
     How: the figments' senses (data/rules/figments.kyr, OR-8585) the first shared law; light's level and sound's
       carrying next (OR-8334, OR-8348)
@@ -34,7 +34,7 @@ Feature: Spells and rites with targets, needs, costs, durations and consequences
   @OR-9873 @P2 @requirement
   Scenario: Zephyrwild brought over from Orsino
     Wanted: Orsino's high-level spells brought over where the rules can play them: "I feel like we didn't actually bring
-      over all the high-level spells from Orsino" | the owner, 24 December (asks/2026-12-24-spells.md)
+      over all the high-level spells from Orsino" | the owner, 24 December (asks/2026-12-17-spells.md)
     Spec: test/zephyrwild.test.ts
     In: Zephyrwild, brought over from Orsino
     Test: carries the caster and every ally, hasted, flying and enlightened, and no foe
@@ -47,7 +47,7 @@ Feature: Spells and rites with targets, needs, costs, durations and consequences
 
   @OR-9874 @P2 @requirement
   Scenario: The spells' structure as the SRD has it
-    Wanted: "a pass on SRD alignment of existing spell corpus" | the owner, 24 December (asks/2026-12-24-spells.md)
+    Wanted: "a pass on SRD alignment of existing spell corpus" | the owner, 24 December (asks/2026-12-17-spells.md)
     Spec: test/srd-spell-structure.test.ts
     In: the spells' structure, as the SRD has it
     Test: stands each spell of the pass at the SRD's school, and at its level where that moves no draw

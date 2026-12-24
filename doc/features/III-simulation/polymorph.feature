@@ -10,7 +10,7 @@ Feature: A changed form that keeps who it is
       the way out, she cannot speak, she can outrun the dogs and squeeze under the gate, and the dogs want her. Her
       pack and her bow lie where she stood. When the spell breaks she is herself, with the scratch the bramble gave
       the hare. A transformation keeps the identity and the consequences of what it transforms | the owner's
-      archaeology, 21 December (asks/2026-12-21-archaeology.md, G10)
+      archaeology, 21 December (asks/2026-12-16-archaeology.md, G10)
     How: a changed form as a body swapped under a kept identity (VI stable-identity, III bodies), its capabilities,
       belongings and bonds each read rightly
     Status: open (21 Dec): recorded, not activated; in no slice or queue

@@ -1,6 +1,6 @@
 import type { Entity } from './world-definition';
 // What a command changed in the world, as values (OR-9505; the owner's architecture review of 24 December,
-// asks/2026-12-24-arch-review.md §2): each fact or measure come (+) or gone (-), by its relation's name, its arguments
+// asks/2026-12-17-arch-review.md §2): each fact or measure come (+) or gone (-), by its relation's name, its arguments
 // and, for a measure, its value; with the relations, the entities and the measures it touched. Made once, where the
 // world is compared (World.delta), and carried live with the command (Commanded.delta) to everyone who reads what an
 // act did. Its text ("+ knows(party, adit__seam__wonder)", "- carried(region__member_party_1) = 12") is written only

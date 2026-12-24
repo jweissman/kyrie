@@ -18,7 +18,7 @@ told lines) is counted by `bun scripts/corpus-words.ts`. The budget is 500,000 w
 (never delete it), write the fall back with `bun scripts/corpus-words.ts --write`, then add. The cheapest room is a line
 written out once for each of several places: a relation says which they are, and one line tells it of any
 (`Observe camp_view at ?p as feature when walkCamp(?p) "…"`, data/situations/walk/towns.kyr). The owner's ruling is in
-[asks/2026-12-21-word-budget.md](../architecture/mission-22/beta/asks/2026-12-21-word-budget.md) (OR-9211).
+[asks/2026-12-16-word-budget.md](../architecture/mission-22/beta/asks/2026-12-16-word-budget.md) (OR-9211).
 
 ## 1. Which language for which part
 

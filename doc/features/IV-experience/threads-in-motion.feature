@@ -21,7 +21,7 @@ Feature: A life begun inside threads already in motion: a debt, a feud, a claim,
       Archaeology (21 Dec, A02): an origin's antecedent (a crime, a debt, an allegiance, a loss, a relationship, a
       commission) is a world fact that keeps operating after the opening (a creditor still owed, a hunter still
       hunting, a liege still loyal); never discarded once its introductory text is told | the owner's archaeology, 21
-      December (asks/2026-12-21-archaeology.md, A02).
+      December (asks/2026-12-16-archaeology.md, A02).
     Status: open (29 Nov)
     How: origins and finds that carry a feud, a claim or a provenance the world remembers (III provenance, ownership;
       II artifact-lives)

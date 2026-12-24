@@ -9,7 +9,7 @@ Feature: A place searched again, finding more by conditions, skill, gear and tim
     Wanted: In the autumn the ledge above the first deep held nothing but the companion who waited there. In spring,
       after the thaw has brought down part of the bank, a company with a better lamp and a climber's rope searches it
       again and finds the old adit the fall uncovered. Returning to a known place can find new things because time,
-      skill, gear or conditions have changed | the owner's archaeology, 21 December (asks/2026-12-21-archaeology.md,
+      skill, gear or conditions have changed | the owner's archaeology, 21 December (asks/2026-12-16-archaeology.md,
       H02)
     How: a place's finds keyed by conditions (season, light, gear, skill, prior discoveries), stable by identity so a
       search again under the same conditions finds the same (OR-8126)

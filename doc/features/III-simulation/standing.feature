@@ -26,7 +26,7 @@ Feature: Reputation and standing
       standing builder)
       Archaeology (21 Dec, D02): advancement by more roads than adventuring experience: wealth, education, service,
       marriage, office, training, exploration and achievement each advance a life in its own way | the owner's
-      archaeology, 21 December (asks/2026-12-21-archaeology.md, D02).
+      archaeology, 21 December (asks/2026-12-16-archaeology.md, D02).
     Status: open (29 Nov)
     Sources: the owner, 19 Nov (doc/design/directions-2026-11-19.md (archived: docs-prune-2026-12-28)), §3 (kept whole;
       filed by the asks audit of 29 Nov)

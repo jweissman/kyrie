@@ -1,6 +1,6 @@
 import { execSync } from 'node:child_process';
 
-// The creative dividend (OR-9516; the owner, 21 December, asks/2026-12-21-expressivity-authorability.md, principle 3
+// The creative dividend (OR-9516; the owner, 21 December, asks/2026-12-16-expressivity-authorability.md, principle 3
 // and section 9): of the commits that change creative material, the share that touch no native code, trended by week
 // and read by the kind of material. Developing Westernesse should come to mean authoring it, so the share should rise
 // as the platform matures. Reported, never a gate.

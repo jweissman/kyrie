@@ -11,7 +11,7 @@ Feature: Orders, troupes and companies
       hall in town and a patron in the Concord Warden, and wants what lies below for reasons of its own. It may arrive
       first, fail, ask for help, or become an enemy. Two orders written apart, one the Venturing Guild and one the
       Grey Lantern, find each other through the common world, not a scripted crossover | the owner's archaeology, 21
-      December (asks/2026-12-21-archaeology.md, F05, F06, F07)
+      December (asks/2026-12-16-archaeology.md, F05, F06, F07)
     How: companies as institutions with members, facilities, resources and aims that advance off-screen (OR-8648,
       MT-22), rival parties exploring the same sites; two modules authored apart that meet only through shared places
       and vocabulary (P19)
