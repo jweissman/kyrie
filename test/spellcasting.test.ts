@@ -100,8 +100,8 @@ describe('prepared spells', () => {
     expect([0, 1, 4, 5].map(m => [1, 2, 3, 4].map(level => Spellcasting.bonus(m, level))))
       .toEqual([[0, 0, 0, 0], [1, 0, 0, 0], [1, 1, 1, 1], [2, 1, 1, 1]]);
     expect(dori.base.maxMana).toBe(0);
-    // A first preparation takes each level's own prayers in turn.
-    expect(dori.state.prepared).toEqual([['cure', 'bless', 'anoint'], ['prayer']]);
+    // A first preparation takes each level's own prayers in turn: those every cleric has, then those picked (OR-11120).
+    expect(dori.state.prepared).toEqual([['comprehend_languages_divine', 'obscuring_mist_divine', 'cure'], ['prayer']]);
     expect(dori.state.ready).toEqual(dori.state.prepared);
     expect(new Content('slots').createCreature(ItemCatalog.canon, 'bran', { raceId: 'human', classId: 'warrior' }).base.maxSlots).toBeUndefined();
   });
@@ -112,7 +112,7 @@ describe('prepared spells', () => {
     Casters.cast(store, 'cure_minor');
     expect(store.get('dori').state.slots).toEqual([3, 1]);
     Casters.cast(store, 'cure');
-    expect(store.get('dori').state.ready).toEqual([['bless', 'anoint'], ['prayer']]);
+    expect(store.get('dori').state.ready).toEqual([['comprehend_languages_divine', 'obscuring_mist_divine'], ['prayer']]);
     Casters.cast(store, 'cure');
     expect(store.get('dori').state.slots).toEqual([1, 1]);
     // Resist Fire is known and was not prepared: it is cast all the same, from the second level's slot.
@@ -190,6 +190,8 @@ describe('prepared spells', () => {
   });
   it('preparing a spell in a ready slot readies it at once; in a spent slot, after the next rest', () => {
     const dori = Casters.cleric(3);
+    dori.state.prepared![0] = ['cure', 'bless', 'anoint'];
+    dori.state.ready![0] = ['cure', 'bless', 'anoint'];
     expect(Spellcasting.prepare(dori.state, 0, 'bless', 'cure')).toBe(true);
     expect(dori.state.ready![0]).toEqual(['cure', 'cure', 'anoint']);
     Spellcasting.spend(dori.state, { id: 'anoint', spell: { level: 1 } });
@@ -212,7 +214,8 @@ describe('prepared spells', () => {
   it('a creature saved before preparation existed prepares when it is loaded', () => {
     const old = Casters.cleric(3);
     delete old.base.maxSlots; delete old.state.slots; delete old.state.prepared; delete old.state.ready;
-    expect(new CreatureStore(ItemCatalog.canon, [old]).get('dori').state.prepared).toEqual([['cure', 'bless', 'anoint'], ['prayer']]);
+    expect(new CreatureStore(ItemCatalog.canon, [old]).get('dori').state.prepared)
+      .toEqual([['comprehend_languages_divine', 'obscuring_mist_divine', 'cure'], ['prayer']]);
   });
 });
 

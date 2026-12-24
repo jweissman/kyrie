@@ -304,7 +304,7 @@
   "comprehend_languages_divine": "comprehend-languages",
   "detect_secret_doors": "detect-secret-doors",
   "enlarge_person": "enlarge-person",
-  "obscuring_mist": "obscuring-mist",
+  "obscuring_mist_divine": "obscuring-mist",
   "silent_image": "silent-image",
   "cone_of_cold": "cone-of-cold",
   "confuse": "confusion-lesser",
@@ -476,7 +476,7 @@
   "comprehend_languages_divine": "test/small/first-hour-spells.test.ts",
   "detect_secret_doors": "test/small/first-hour-spells.test.ts",
   "enlarge_person": "test/small/first-hour-spells.test.ts",
-  "obscuring_mist": "test/small/first-hour-spells.test.ts",
+  "obscuring_mist_divine": "test/small/first-hour-spells.test.ts",
   "silent_image": "test/small/first-hour-spells.test.ts",
   "acid_splash": "test/acid-splash.test.ts",
   "disrupt_undead": "test/disrupt-undead.test.ts",
@@ -749,7 +749,7 @@
    "target": "laid on a companion too, not only the caster, so that it is cast between fights as a ward is",
    "duration": "an hour, where the SRD's is ten minutes a level"
   },
-  "obscuring_mist": {
+  "obscuring_mist_divine": {
    "target": "on one who then goes in it, and the company with them (stealth), where the SRD's stays where it rose",
    "duration": "ten minutes on the world's clock, its shortest measure, where the SRD's is a minute a level"
   },

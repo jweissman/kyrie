@@ -557,7 +557,7 @@
         "defend",
         "cure_minor",
         "comprehend_languages_divine",
-        "obscuring_mist"
+        "obscuring_mist_divine"
       ],
       "playable": true,
       "skills": [

@@ -39,7 +39,7 @@ export class SpellLines {
     warded_from_law: 'wards {o} against law', warded_from_good: 'wards {o} against good', dazzled: 'dazzles {o}',
     dazed: 'dazes {o}', srd_shaken: 'shakes {o}', enfeebled: 'saps {o}', baned: 'unnerves {o}',
     true_strike_focus: 'guides {p} next blow',
-    misted: 'hides {o} in fog', unremarked: 'hides {o} behind an image', enlarged: 'makes {o} tall and strong',
+    misted: 'hides {o} in fog', unremarked: 'hides {o} behind an image', grown_tall: 'makes {o} tall and strong',
     prone: 'fells {o}', poison: 'poisons {o}', disease: 'sickens {o}',
   };
   // What a verb tried comes to (data/rules/probing.kyr).
