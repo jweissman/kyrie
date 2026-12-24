@@ -47,7 +47,9 @@ export type PageAct = { kind: 'continue' } | { kind: 'new'; letGo?: true } | { k
   | { kind: 'set'; key: keyof Settings; value: string } | { kind: 'file' } | { kind: 'read'; href: string }
   | { kind: 'book'; at: string } | { kind: 'wait' } | { kind: 'game' }
   // The crystal ball (OpeningPages.ball): its page, its report copied, the game's record saved.
-  | { kind: 'ball' } | { kind: 'copy' } | { kind: 'record' };
+  | { kind: 'ball' } | { kind: 'copy' } | { kind: 'record' }
+  // The game in play as a file to keep (among what Options keeps: OpeningPages.held).
+  | { kind: 'export' };
 // A row: its id, its words, what it does (act), and as needed what it does said to a reader (said), what the row the
 // keys are on means (say), what it is now (aside), the group it stands under, its emblem, and whether its mark holds
 // every tone (the way into a new life, as the title has always drawn it); a calling's figure before its words, and
@@ -232,7 +234,7 @@ export class OpeningPages {
   // Whether a page says how to go on: a row to take, or that it waits (OR-2104).
   static says(page: EnginePage): boolean { return page.rows.some(r => !!r.label.trim()) || !!page.waits; }
   static readonly settings: readonly Setting[] = [
-    { key: 'size', label: 'Letters', glyph: 'look_about', brief: '… letters', values: [
+    { key: 'size', label: 'Letters', glyph: 'life_learning', brief: '… letters', values: [
       { id: 'smaller', label: 'Smaller', note: '' }, { id: 'usual', label: 'Usual', note: '' },
       { id: 'larger', label: 'Larger', note: '' }] },
     { key: 'rolls', label: 'Dice', glyph: 'search', values: [
@@ -306,13 +308,16 @@ export class OpeningPages {
       return { id: `options:${at}`, label, glyph, aside, said: `${label}: ${aside}`, act };
     });
   }
-  // What a part holds: its settings; and of what is kept, a save file opened, the crystal ball (OR-1151) and, once the
+  // What a part holds: its settings; and of what is kept, a save file opened, the crystal ball (OR-1151), a game paused
+  // downloaded as a save file (it had stood on the character sheet, a row of the sheet's own: OR-8545) and, once the
   // game in play has earned it by a library stood in (OR-1243), the encyclopedia.
   private static held(now: Settings, seen: OptionsSeen, at: OptionsAt): PageRow[] {
     const set = OpeningPages.offered(now, seen, at).map(s => OpeningPages.row(s, now));
     if (at === 'page' || at === 'dice') { return set; }
     const kept: PageRow[] = [{ id: 'load-file', label: 'Open a save file', glyph: 'courier', act: { kind: 'file' },
       say: 'Downloaded from this browser or another.' }, OpeningPages.crystal,
+    ...seen.paused ? [{ id: 'export', label: 'Download a save file', act: { kind: 'export' } as const,
+      say: 'The game as it stands, to keep or to open in another browser.' }] : [],
     // The encyclopedia's mark is the knowledge blue, and it has no emblem (the owner, 18 November, OR-86).
     ...seen.read ? [{ id: 'encyclopedia', label: 'The encyclopedia', said: 'The encyclopedia',
       act: { kind: 'read', href: 'encyclopedia/index.html' } as const }] : [], ...set];

@@ -50,7 +50,10 @@ describe('the options page', () => {
     const saves = (s: OptionsSeen) => OpeningPages.options(dressed('painted'), s).rows.map(r => r.id);
     // The encyclopedia once it is earned, and only then (OR-1243); no handbooks, which are an author's.
     expect(saves({ at: 'saves' })).toEqual(['load-file', 'ball', 'back']);
-    expect(saves({ at: 'saves', paused: true, read: true })).toEqual(['load-file', 'ball', 'encyclopedia', 'back']);
+    expect(saves({ at: 'saves', paused: true, read: true })).toEqual(['load-file', 'ball', 'options:more', 'back']);
+    expect(saves({ at: 'more', paused: true, read: true })).toEqual(['export', 'encyclopedia', 'back']);
+    // A game paused is downloaded here, no longer from the character sheet (OR-8545); before play there is none.
+    expect(saves({ at: 'saves', paused: true })).toEqual(['load-file', 'ball', 'export', 'back']);
     expect(saves({ at: 'saves', read: true, local: true })).toEqual(['load-file', 'ball', 'options:more', 'back']);
     expect(saves({ at: 'more', read: true, local: true })).toEqual(['encyclopedia', 'option:sources:shown', 'back']);
   });
@@ -87,6 +90,8 @@ describe('the options page', () => {
     for (const at of parts) {
       const page = ZxPages.options(app('spectrum', { ...at ? { optionsAt: at } : {} }));
       expect([page.lines, page.head, rows(page).length <= 4]).toEqual([[], undefined, true]);
+      // Its name alone over its rows: no empty bar across the top where the head's words would stand.
+      expect(renderToStaticMarkup(createElement(ZxScreen.View, { parts: page }))).not.toContain('zx-head');
     }
     expect(rows(ZxPages.options(app('spectrum')))).toEqual(['options:page', 'options:dice', 'options:saves', 'back']);
     for (const [w, h, dpr] of [[1280, 800, 1], [390, 844, 3]] as const) {
