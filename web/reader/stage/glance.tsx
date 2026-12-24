@@ -195,8 +195,10 @@ export class GlanceStage {
     if (!controls.length) { return null; }
     const marks = app.state.frame?.question?.place?.marks ?? {}, gilded = Guidance.shown(app);
     const mark = (c: Choice) => Fold.mark(marks[c.id] ?? [], gilded);
-    // The aim's next step may be the way back (WayBack.last): said on its row as on any other of the four.
-    const on = controls.some(c => c.id === WayBack.id && mark(c)?.tone === 'gold');
+    // The aim's next step may be the way back (WayBack.last): said on its row as on any other of the four, and so where
+    // a danger on that way takes the first of its colours.
+    const on = gilded && controls.some(c => c.id === WayBack.id
+      && mark(c)?.witnesses.some(w => w.aspects.includes('undertaking')));
     return <li className="question-controls" data-question="controls" data-continues={on || undefined}>{controls.map(c =>
       <ChoiceRow.Act key={c.id} choice={c} draw={draw} quiet={!!c.disabled} className="led-act asked control quiet-row"
         {...ChoiceRow.mark(mark(c))} label={Typography.curl(c.label)} />)}</li>;
