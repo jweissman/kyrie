@@ -28,6 +28,6 @@ describe('what a rule says in the command that carries the company elsewhere', (
     const page = j.taken.at(-1)!.page;
     expect(j.at('party')).toBe('p__foot');
     expect(page).toMatch(new RegExp('The fight is lost\\. ‘Come again,’ says the Second, and they carry you down\\. '
-      + 'You come round, with 1 hit point \\(1 of 9\\)\\. The foot of the stair'));
+      + 'You come round, with 1 hit point \\(1 of 12\\)\\. The foot of the stair'));
   }, 60000);
 });
