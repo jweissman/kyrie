@@ -82,7 +82,7 @@ export class GoldRounds {
     let stopped: string | undefined;
     const breaches: string[] = [], frontiers: (string | undefined)[] = [];
     const contract = new ToldContract(), told: Rounds['told'] = [];
-    let was: ReturnType<typeof GoldBreach.led> | undefined, risked = false;
+    let was: ReturnType<typeof GoldBreach.led> | undefined, risked = false, tired = false;
     // Each question its fights ask held to what is told of their turns too (OR-10871, OR-10872).
     h.glanced.fights = TurnContract.held(c, PlaySession.auto, said => {
       if (told.at(-1)?.said !== said) { told.push({ move: places.length - 1, kind: 'untold', said }); }
@@ -101,7 +101,9 @@ export class GoldRounds {
       const denied = was && GoldBreach.denied(c, was, h.glanced.glance);
       breaches.push(...[broke, denied].flatMap(b => b ? [`move ${n} at ${places.at(-1)}: ${b}`] : []));
       for (const way of WaysShown.lost(h.glanced)) { lost.add(`${places.at(-1)}: ${way}`); }
-      const back = this.turned(h.glanced.glance, was, { places, marks });
+      const weary = !!h.glanced.glance.need?.includes('Weary');
+      const back = weary && !tired ? undefined : this.turned(h.glanced.glance, was, { places, marks });
+      tired = weary;
       turned.push(...back ? [`move ${n}: ${back}`] : []);
       was = GoldBreach.led(c, h.glanced.glance);
       try {
@@ -185,7 +187,9 @@ export class GoldRounds {
     return !!wait;
   }
   // Gone in by the gold, and led straight out again by it with nothing done between (OR-10863; impatient-presser-v3-4,
-  // P78 and P79: the hall's gold to the long haulage, the long haulage's back to the hall).
+  // P78 and P79: the hall's gold to the long haulage, the long haulage's back to the hall). Not where the company grew
+  // weary on the way, and the bed is where it set out from: a need come on since is a reason of its own (tazegoze's
+  // cleric, the green a watch from the shrine).
   private static turned(g: Glance, was: { gold?: string; at: string } | undefined,
     { places, marks }: { places: string[]; marks: number[] }): string | undefined {
     const gold = g.acts.find(a => a.continues), here = places.at(-1)!;
