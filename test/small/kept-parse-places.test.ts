@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { ModuleParser, SceneLowering, SceneModules } from 'kyr-lang';
+import { ModuleParser, SceneLowering, SceneMap, SceneModules } from 'kyr-lang';
 import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
 import { SceneTexts } from '../../src/cli/scene-texts';
 
@@ -27,5 +27,18 @@ describe('a parse kept by its Kyr', () => {
       expect(modules.some(m => m.acts.length)).toBe(true);
       for (const m of modules) { expect(m.acts.filter(f => f !== m.file)).toEqual([]); }
     }
+  });
+  // Read first as Kyr no script is known for (the lint's, which had let its map go: OR-10972), it had been kept placed
+  // nowhere, and the scene corpus's two lowerings then differed wherever that parse was kept on disk.
+  it('says where its acts are written though its first reader knew of no script', () => {
+    const kyr = 'Module kept_unplaced "Kept" { Entity green: place "the green". Action ring(actor: group, site: place) '
+      + '"Ring the bell" {\n    Requires at(actor, site) and not done(ring). On success { Assert rung(actor). }\n  }\n  '
+      + 'Relation rung(group). Goal false. }';
+    const read = () => (ModuleParser.parseWithin(CanonVocabulary.context(), kyr).bound?.acts ?? [])
+      .map(a => a.authored?.file);
+    expect(read().length).toBeGreaterThan(0);
+    expect(read().filter(f => f)).toEqual([]);
+    SceneMap.keep(kyr, 'bell.scene', kyr.split('\n').map((_, i) => ({ line: i + 1, fence: true })), kyr);
+    expect(new Set(read())).toEqual(new Set(['bell.scene']));
   });
 });
