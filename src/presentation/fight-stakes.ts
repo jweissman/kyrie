@@ -10,8 +10,9 @@ export class FightStakes {
     const best = [...a.targets].filter(t => t.breaks).sort((x, y) => y.breaks!.odds - x.breaks!.odds)[0];
     return a.turns ?? (best && this.breaks(best));
   }
+  // The odds first: a phone's row cuts its end.
   static breaks(t: Move['targets'][number]): string {
-    return t.breaks ? `breaks its ${t.breaks.blow}: ${Odds.said(t.breaks.odds)}` : '';
+    return t.breaks ? `${Odds.said(t.breaks.odds)} breaks its ${t.breaks.blow}` : '';
   }
   // The guard, where it is aimed at the one acting; else the one the tactics would soonest take of those that may break
   // it. Never the plain blow, which stands first already.

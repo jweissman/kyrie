@@ -9,7 +9,8 @@ import type { SheetCamera } from './contact-sheet-camera';
 
 // The fight's layout (OR-4280): fights of stated shapes as the page first draws them, a company of one to four against
 // one to six, each shot and measured (FightFit: what runs past the window or is cut by its own box). KYRIE_FIGHTS
-// names the shapes as company x foes (the default the owner's of 29 November, two against three, the largest, and two against one).
+// names the shapes as company x foes (the default the owner's of 29 November, two against three, the largest, and two
+// against one).
 //   bun scripts/contact-sheets.ts --walks fight --sizes 1744x887,1366x650,1536x730,1920x960,1280x800
 export class SheetFight {
   static shapes(): [number, number][] {
