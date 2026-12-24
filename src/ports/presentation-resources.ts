@@ -7,7 +7,8 @@ import { Installed } from './installed';
 export interface Face { id: string; src: string; medium: string; at?: [number, number] }
 // focus: where the face sits down, across: where it sits across, each a percentage of the painting's height or width.
 // card: where the thing is a card of the arcana, its face as every page draws a card (CardPictures, OR-8188).
-export interface Portrait { src: string; large: string; focus: number; across?: number; credit?: string;
+// cut: a sitter's figure alone, its field let through, for the place to be seen behind them.
+export interface Portrait { src: string; large: string; cut?: string; focus: number; across?: number; credit?: string;
   card?: CardPicture }
 export interface EmblemSet { about?: string; paths: Record<string, string>; text?: Record<string, string> }
 // The owner's drawn emblems (OR-7170): a sheet of nine cut to ink on nothing, each cell under web/reader/paintings at

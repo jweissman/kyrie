@@ -168,7 +168,8 @@ export interface TargetRow {
   // A painting of someone who could be them: the small copy, the large one for conversation, where the face sits (a
   // percentage of the height, for cropping, and across, of the width), and who painted it, as far as the painting
   // itself says.
-  portrait?: { src: string; large: string; focus: number; across?: number; credit?: string; card?: CardPicture };
+  portrait?: { src: string; large: string; cut?: string; focus: number; across?: number; credit?: string;
+    card?: CardPicture };
   // Someone who would join the company: what they would bring, seen before they are asked.
   recruit?: Recruit;
   // Someone the company has a stake in (its family; whoever an aim it holds turns on): met first (see Stakes).
@@ -231,7 +232,8 @@ export interface MemberRow {
   // level's development still to spend, each way with what it would change (see CharacterSheets).
   sheet?: CharacterSheet; development?: Development;
   // The painting chosen to be them, where one was (the protagonist's, at creation).
-  portrait?: { src: string; large: string; focus: number; across?: number; credit?: string; card?: CardPicture };
+  portrait?: { src: string; large: string; cut?: string; focus: number; across?: number; credit?: string;
+    card?: CardPicture };
   // A portrait of someone of their calling, people and presentation, where one fits (see CompanyPortraits).
   face?: Face;
   // Either, as a round frame holds it by its face (see LikenessFrames): what every client draws a member's face by.

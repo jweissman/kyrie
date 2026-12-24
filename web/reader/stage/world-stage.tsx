@@ -181,7 +181,8 @@ export class WorldStage {
     const into = x.live || x.kind === 'animal' || x.kind === 'creature' ? WorldStage.into(x) : undefined;
     // Whoever can be turned to has their large likeness fetched while the scene shows them, so a conversation opens
     // with them in it (M22's second review, OR-43: the sitter had come a second after the page).
-    useEffect(() => { if (into && x.portrait?.large) { WorldStage.fetched(x.portrait.large); } }, [into, x.portrait?.large]);
+    const large = x.portrait?.cut ?? x.portrait?.large;
+    useEffect(() => { if (into && large) { WorldStage.fetched(large); } }, [into, large]);
     const face = x.portrait
       ? /(^|\/)(animals|monsters)\//.test(x.portrait.src)
         ? <img className="whole" src={x.portrait.src} alt="" decoding="async" />
