@@ -37,7 +37,14 @@ export class TownMatters {
     return [keeper, merchant, priest].flatMap((who, i) => TownMatters.topic(who, `Ask {${who}} what the matter is in ${town}`,
       said[i]!.replace('{keeper}', `{${keeper}}`).replace('{merchant}', `{${merchant}}`).replace('{priest}', `{${priest}}`)));
   }
+  // What they say of it is their first word, too, to a company they come over to unasked (bonds.kyr's firstWord).
   private static topic(who: string, label: string, says: string): string[] {
+    return [...this.asked(who, label, says),
+      ModuleSource.entity(this.provenance, `${who}_word`, 'fact', says.replaceAll(`{${who}}`, '{?g}')),
+      ModuleSource.asserted(this.provenance, 'firstWord', who, `${who}_word`)];
+  }
+  private static readonly provenance = { generator: 'town-matters', construct: 'Initially' };
+  private static asked(who: string, label: string, says: string): string[] {
     const q = TownMatters.q, then = [ModuleSource.change('assert', 'toldMatter', who, 'actor')];
     const kyr = [`  Topic ${who}_matter with ${who} ${q(label)} when not toldMatter(${who}, actor) once {\n`
       + `    Says ${q(says)}.\n    On discuss { Assert toldMatter(${who}, actor). }\n  }`];

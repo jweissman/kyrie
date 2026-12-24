@@ -40,7 +40,7 @@ export class CompanyBed {
     const open = cands.filter(c => !c.barred), home = this.home(campaign), healers = CompanySenses.healers(campaign);
     const ways = new Map(screen.exits.map(e => [e.id, e.destination.id]));
     const laid = home ? (screen.destinations ?? []).find(d => d.id === home) : undefined;
-    return this.had(open, /^take_healing\(/) ?? this.had(open, /^take_lodging(_guest)?\(/)
+    return this.had(open, /^take_healing\(/) ?? this.had(open, /^take_lodging(_guest|_on_word)?\(/)
       ?? open.find(c => healers.has(this.to(c, ways) ?? ''))
       ?? open.find(c => c.kind === 'travel' && !!home && this.to(c, ways) === home)
       ?? (laid ? { choice: `travel:${laid.id}`, command: `travel:${laid.id}`, kind: 'travel', order: 0,

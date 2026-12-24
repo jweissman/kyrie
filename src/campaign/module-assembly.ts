@@ -329,8 +329,9 @@ export class ModuleAssembly {
         ModuleAssembly.declare(module, declared, { id, type: 'feat', name: t.name });
       }
     }
-    // Each perk (data/rules/perks.mercy), where the module takes them up (OR-6093).
-    if (module.kinds.includes('perk')) {
+    // Each perk (data/rules/perks.mercy), where the module takes them up (OR-6093); those a rule goes by are declared
+    // with the rules (core.kyr).
+    if (module.relations.some(r => r.name === 'perkOpen')) {
       for (const [id, t] of Object.entries(Traits.table()).filter(([, t]) => t.category === 'perk')) {
         ModuleAssembly.declare(module, declared, { id, type: 'perk', name: t.name });
       }

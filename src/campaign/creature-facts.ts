@@ -45,7 +45,7 @@ export class CreatureFacts {
   // Every relation or measure `project` writes.
   static readonly written = ['capable', 'memberOf', 'companion', 'awake', 'needsCare', 'ownedItem', 'wearing', 'proficient', 'canTrain',
     'treatable', 'relieves', 'canCast', 'able', 'dead', 'quantity', 'swappable', 'company', 'improvable', 'learnable',
-    'brings', 'featOpen', 'perkOpen', 'skillOpen', 'temperament', 'fallen', 'slain', 'craft', 'levelOf', 'hasCalling', 'learned', 'levelDrained',
+    'brings', 'featOpen', 'perkOpen', 'holdsPerk', 'skillOpen', 'temperament', 'fallen', 'slain', 'craft', 'levelOf', 'hasCalling', 'learned', 'levelDrained',
     'hasAncestry', 'earned', 'keenness', 'persona'];
   static readonly crafts = ['wild', 'roads', 'mechanisms', 'shadows', 'healing', 'faith', 'learning', 'earth', 'arms',
     'water', 'stage', 'trade', 'court', 'margins'];
@@ -65,8 +65,10 @@ export class CreatureFacts {
   // lit torch (PL-09). A save that differs only in these is brought up to date, not refused.
   // So too what everyone outside the company could wield, which is no longer said (Mission 21).
   // So too the surfaces a company has earned (Earned), which a save from before them never said.
-  // So too who each of the company is (PersonaFacts), which a save from before the persona never said.
-  static readonly revised: ReadonlySet<string> = new Set(['needsCare', 'proficient', 'earned', 'keenness', 'persona']);
+  // So too who each of the company is (PersonaFacts), which a save from before the persona never said, and the perks
+  // they hold.
+  static readonly revised: ReadonlySet<string> = new Set(['needsCare', 'proficient', 'earned', 'keenness', 'persona',
+    'holdsPerk']);
   // A saved world's creature facts as the creatures project them: the same, or stale; anything else is refused.
   static saved(world: World, actors: CampaignActor[], store: CreatureStore): 'same' | 'stale' {
     const different = this.changes(world, actors, store);
@@ -98,8 +100,10 @@ export class CreatureFacts {
       if (scope.has.has('featOpen')) { changes.push(...this.feats(world, members, scope.references)); }
       if (scope.has.has('perkOpen')) {
         changes.push(...this.choices(world, 'perkOpen', members.map(c => [scope.references.get(c.id)!,
-          DeclaredChoices.of(world.module, 'perk',
-            Advancement.perks(c, PersonaFacts.company(world, actor.id, members)))])));
+          DeclaredChoices.of(world.module, 'perk', Advancement.perks(c, PersonaFacts.company(world, actor.id, members)))])));
+      }
+      if (actor.player && scope.has.has('holdsPerk')) {
+        changes.push(...this.choices(world, 'holdsPerk', DeclaredChoices.perks(world.module, members, scope.references)));
       }
       if (scope.has.has('skillOpen')) { changes.push(...this.schooling(world, members, scope)); }
       if (scope.has.has('temperament')) { changes.push(...this.temperament(world, actor.id, members, scope.catalog)); }

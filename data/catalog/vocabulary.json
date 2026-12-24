@@ -142,6 +142,7 @@
       "nights": [
         "take_lodging",
         "take_lodging_guest",
+        "take_lodging_on_word",
         "sleep_own_room",
         "camp"
       ],
