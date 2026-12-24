@@ -33,11 +33,12 @@ export class SheetCore {
         await d.click(PlacePages.more);
       });
     }
-    await cam.step('character', 'Your character: the backstage, one page (OR-1492)', async () => {
+    await cam.step('character', 'Your character: their likeness and what they are (DR-377)', async () => {
       // Among what is worth doing, or under Yourself… (OR-1495).
       await PlacePages.seek(page, '[data-choice="view:company"]', () => d.settle());
       await d.click('[data-choice="view:company"]');
     });
+    await cam.step('sheet', 'Change gear and skills: the backstage, one page (OR-1492)', () => d.reconfigure());
     await page.keyboard.press('Escape'); await d.settle();
     await cam.step('conversation', 'A conversation: someone who keeps a stall', () => hour.trader());
     await cam.step('trade', "Trade: the stall's goods", () => d.click('[data-action="trade"]'));

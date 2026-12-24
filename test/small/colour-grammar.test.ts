@@ -41,6 +41,13 @@ describe('the colour grammar', () => {
     expect(ColourCensus.sureDrawn()).toEqual(['background', 'border-radius', 'display', 'height', 'margin',
       'vertical-align', 'width']);
   });
+  // The attributes' six lights (the owner, 28 December, DR-377: "the prismatic histogram for attributes") are a palette
+  // of the hero page's own beside the Atlas's: cast through its bars, never on a word, a ground or a row.
+  it('casts the attributes\' six lights through the histogram\'s bars alone', () => {
+    const lit = ColourCensus.files().flatMap(f => [...ColourCensus.rules(css(f))]
+      .filter(r => /(?:^|;)\s*(?!--)[\w-]+\s*:[^;]*var\(--light\b/.test(r.body)).map(r => `${f}: ${r.selector}`));
+    expect(lit).toEqual(['hero.css: .hero-bar i']);
+  });
   it('flashes no colour', () => { expect(ColourCensus.flashes()).toEqual([]); });
   it('lights a row in neutral ink, never its tone', () => {
     expect(css('menu.css')).not.toMatch(/choice-row[^{]*\{\s*--row-tone:\s*var\(--tone-/);

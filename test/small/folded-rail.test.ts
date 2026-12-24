@@ -20,7 +20,7 @@ const yard = `
   Company party "You" of 1 at yard.`;
 const wenna = (more: { level?: number; perk?: string } = {}) => ({ name: 'Wenna', raceId: 'human', classId: 'warrior',
   level: 1, backgroundId: 'soldier', ...more });
-const keep = { view: 'company' as const, label: 'Your character' };
+const keep = { view: 'hero' as const, label: 'Your character' };
 describe('the rail', () => {
   it('is, in act I, the compass and the book, every lens folded, no diamond drawn where none adds a row', async () => {
     const first = await Tiny.start(yard, { horizon: [], party: [wenna()] });

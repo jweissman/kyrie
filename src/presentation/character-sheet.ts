@@ -73,6 +73,8 @@ export interface CharacterSheet {
   specialty?: { name: string; about: string; of: string; prayers: boolean };
   // The sign they were born under and every gift of it, each by its rule (OR-117: "Just give them both things").
   born?: { sign: string; gifts: string[] };
+  // The perk a life began with, by its name and what it says (OR-1975's "what sets one apart").
+  apart?: { name: string; line: string };
   // Who they are, told as a story of eco's graded words (PersonaStory), as the world holds them (core.kyr's persona),
   // never a figure; a quality's own faculty (the brawn of strength, the acuity of intelligence) is said once, by the
   // quality's word, not again here (OR-7999).
@@ -198,7 +200,7 @@ export class CharacterSheets {
       fighting: this.fighting(catalog, c), saves: this.saves(catalog, c), skills: this.skills(catalog, c),
       battle: BattleLines.of(catalog, c), ...DoesRows.of(catalog, c),
       worn: WornSlots.of(catalog, c), burden: WornSlots.load(catalog, c),
-      ...this.specialty(c), ...this.born(c) };
+      ...this.specialty(c), ...this.born(c), ...this.apart(c) };
   }
   // What a check on a quality adds: its modifier, rounded down.
   private static check(catalog: ItemCatalog, c: Creature, id: Attribute): number {
@@ -209,6 +211,10 @@ export class CharacterSheets {
     const sign = SettingPort.sky.signs.find(s => s.id === c.sign);
     return sign ? { born: { sign: sign.name.replace(/^the /, 'The '), gifts: SkyGifts.of(c.sign)
       .map(g => this.gift(g)) } } : {};
+  }
+  private static apart(c: Creature): Pick<CharacterSheet, 'apart'> {
+    const perk = (c.traits ?? []).map(id => Traits.of(id)).find(t => t?.category === 'perk' && t.perk?.offered === 'creation');
+    return perk ? { apart: { name: perk.name, line: perk.description ?? '' } } : {};
   }
   // A gift by name and what it does, the name said once: a gift whose one perk is called as it is ("Lamplit eye:
   // +2 to searching") already begins with it (OR-258).

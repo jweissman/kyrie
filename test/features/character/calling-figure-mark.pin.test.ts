@@ -9,7 +9,6 @@ import { ComposedOptions } from '../../../web/reader/creation/composed-options';
 import { ComposedCreation } from '../../../web/reader/creation/composed-creation';
 import { ComposedRow } from '../../../web/reader/creation/composed-row';
 import { CreationCards } from '../../../web/reader/creation/creation-cards';
-import { LifeCard } from '../../../web/reader/creation/life-card';
 import { StagesRail } from '../../../web/reader/stages-rail';
 import { FigureMark } from '../../../src/presentation/figure-mark';
 import { ReferenceSettlement } from '../../../src/world/reference-settlement';
@@ -28,7 +27,7 @@ import making from '../../../data/origins/making.json';
 // we use them here … they need to become design system elements … not only on the menu item … but also in the
 // encyclopedia entry for the class"; OR-2512): one element (FigureMark: the page's Figures.View and the encyclopedia's
 // FigureMark.svg the same), at three sizes each a whole fraction of the 64 px cell, and no other: icon, 32 px, wherever
-// a calling is named (the calling's row of figures, its page in the book, the life made, the review, the encyclopedia),
+// a calling is named (the calling's row of figures, its page in the book, the review, the encyclopedia),
 // tiny, 16 px, in the making's rail, whole, 64 px, for the one come forward. Documented in doc/design/foundations.md;
 // its rules in foundations.css, the encyclopedia given the same.
 const names = { human: { she: ['Wenna'], he: ['Odo'], they: ['Wren'] } };
@@ -60,14 +59,13 @@ describe('Character › A calling\'s figure, the design system\'s', () => {
       press: step.press }));
     expect(drawn(html)).toEqual([]);
   });
-  it('stands at its icon size by the calling\'s name on its page in the book, in the life made and in the review', () => {
+  it('stands at its icon size by the calling\'s name on its page in the book and in the review', () => {
     const e = made(), step = e.state().steps.find(s => s.id === 'calling')!, card = step.cards.find(c => c.id === 'thief')!;
     const page = renderToStaticMarkup(createElement(CreationCards.Book, { card, section: 'Callings',
       back: () => undefined, before: card, after: card, page: () => undefined }));
     expect(drawn(/<h2 class="book-title">.*?<\/h2>/.exec(page)![0])).toEqual([['icon', 32, 32]]);
     e.choose('presenting', 'she'); e.choose('sign', 'sign_fox'); e.choose('calling', 'thief');
     const s = e.state();
-    expect(drawn(renderToStaticMarkup(createElement(LifeCard.View, { portrait: s.portrait })))).toEqual([['icon', 32, 32]]);
     const reviewed = CreationReview.review(s.steps).find(r => r.step === 'calling')!;
     expect(reviewed.figure).toEqual(ReferenceSettlement.figure('thief'));
     const row = renderToStaticMarkup(createElement(ComposedRow.View, { option: { id: 'change-calling', name: reviewed.head,

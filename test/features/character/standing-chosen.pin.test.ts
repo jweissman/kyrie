@@ -59,8 +59,8 @@ describe('Character › A standing chosen at the start', () => {
       .toEqual(['name', 'commoner', 'commoner', 'commoner', false]);
     expect(e.starting().party[0]).toMatchObject({ standing: 'commoner', classId: 'commoner' });
     const after = e.state();
-    expect(after.portrait.facts.filter(f => ['Standing', 'Carries'].includes(f.head)).map(f => [f.head, f.value]))
-      .toEqual([['Standing', 'Commoner'], ['Carries', 'A knife']]);
+    // The life made as its own page will show it (EngineHero, DR-377), once setting out is next.
+    expect(after.hero!.line).toBe('Human commoner, level 1');
     expect(after.life.at(-1)).toBe('A knife in hand.');
     expect(after.review.find(r => r.step === 'standing')).toEqual({ step: 'standing', head: 'Standing', name: 'Commoner' });
     expect(e.starting().party[0]!.standing).toBe('commoner');

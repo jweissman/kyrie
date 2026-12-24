@@ -61,13 +61,13 @@ describe('the way back and the person lens', () => {
     expect(second.controls.map(r => r.id)).not.toContain(PlaceQuestion.back);
     // The person lens's page: the company's own, the character's page first; pressed, and turned back to the four.
     const mine = asked(framed, self);
-    expect(mine.rows[0]?.command).toBe('view:company');
+    expect(mine.rows[0]?.command).toBe('view:hero');
     expect(mine.self).toMatchObject({ on: true, command: 'focus:page:0' });
     expect(mine.back?.command).toBe('focus:page:0');
     expect(mine.rows.at(-1)?.id).toBe(PlaceQuestion.back);
     // Off the first page's rows on every page: no Back, no Yourself, no character's page.
     for (let n = 0; n < self; n++) {
-      expect(asked(framed, n).rows.map(r => r.command)).not.toContain('view:company');
+      expect(asked(framed, n).rows.map(r => r.command)).not.toContain('view:hero');
     }
     // The page: the way back the menu's last row and never on the rail; the person lens on the rail, by its own glyph.
     const html = drawn(framed, 1), rail = /<nav[^>]*scene-rail[\s\S]*?<\/nav>/.exec(html)?.[0] ?? '';

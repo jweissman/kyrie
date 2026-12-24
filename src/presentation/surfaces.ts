@@ -86,7 +86,7 @@ export class Surfaces {
   // What the character has from the start: the compass, and the book. Nothing yet says a character cannot read
   // (OR-1881): when something does, the book is left out for them here, and every client with it.
   static tools(): RailTool[] { return ['compass', 'book']; }
-  static readonly keep: Keep = { view: 'company', label: 'Your character' };
+  static readonly keep: Keep = { view: 'hero', label: 'Your character' };
   // Whether a lens stands on the rail: had, or the rail said nothing of what is (a frame without the hint). The
   // compass's Go stands wherever the compass does.
   static lens(rail: Rail | undefined, lens: RailLens): boolean {

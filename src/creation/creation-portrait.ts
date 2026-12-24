@@ -1,40 +1,20 @@
-import { CreationRules } from './creation-rules';
 import { CreationDefaults } from './creation-defaults';
 import { PresentationResources, type Face } from '../ports/presentation-resources';
 import { CreationReview } from './creation-review';
-import { BackgroundCatalog } from '../rules/background-catalog';
 import { Stages, type Phase, type Stage } from '../presentation/stages';
-import { Words } from '../presentation/words';
 import type { CreationFlow, CreationStepId } from './creation-flow';
-import type { Figure } from './protocol';
 
-// The life made so far, said as an instrument beside the making rather than as rows of its menu (the owner's play, 28
-// November, evening: "we use/abuse the menu action items to tell the current state of the character, rather than
-// displaying the information as an instrument on the left. They should only even show real actions"; OR-2256): its
-// name, its calling with its figure, the stars it was born under, what it did before (drawn, not asked: OR-2227) and
-// what it carries. And the making's stages, a rail apart from the menu (Stages): where the making stands, the steps
-// done (each gone back to from the rail), and setting out last. And the review's two real acts: set out, or change
-// something, the steps to change among.
+// What stands beside the making rather than among its menu's rows (the owner's play, 28 November, evening: "we
+// use/abuse the menu action items to tell the current state of the character … They should only even show real
+// actions"; OR-2256): the life's likeness; the making's stages, a rail (Stages): where the making stands, the steps
+// done (each gone back to from the rail), and setting out last; and the last page's two real acts: set out, or change
+// something, the steps to change among. The life made is shown whole there by its own page (EngineHero, DR-377).
 // face: the portrait the life will set out with, once its people and calling are chosen (see CreationPortrait.face).
-export interface Portrait { name: string; facts: { head: string; value: string; figure?: Figure }[]; face?: Face }
+export interface Portrait { face?: Face }
 export class CreationPortrait {
   static of(flow: CreationFlow): Portrait {
-    const c = flow.catalog, m = flow.member, calling = c.callings.find(x => x.id === m.classId);
-    const sign = c.signs.find(s => s.id === m.sign), was = c.backgrounds.find(b => b.id === m.backgroundId);
-    const held = m.weapon ?? (calling && CreationRules.best(calling.weapons, m, c)?.id);
-    const weapon = calling?.weapons.find(w => w.id === held)?.name.toLowerCase();
-    // A standing's own kit in place of the calling's arms (a commoner's knife: Standings).
-    const lot = c.standings?.find(x => x.id === m.standing);
-    const carries = (lot?.carries ? [lot.carries] : [weapon, ...was?.gear ?? []]).filter((x): x is string => !!x);
-    const people = c.ancestries.find(a => a.id === m.raceId)?.name.toLowerCase();
-    const who = [people, calling?.name.toLowerCase()].filter(Boolean).join(' ');
     const face = CreationPortrait.face(flow);
-    return { name: m.name ?? '', ...face ? { face } : {}, facts: [
-      ...who ? [{ head: 'Calling', value: Words.upper(who), ...calling?.figure ? { figure: calling.figure } : {} }] : [],
-      ...sign ? [{ head: 'Born under', value: sign.name.replace(/^the /, 'The ') }] : [],
-      ...lot ? [{ head: 'Standing', value: lot.name }] : [],
-      ...was ? [{ head: 'Before this', value: Words.upper(BackgroundCatalog.called(was, m.pronouns).toLowerCase()) }] : [],
-      { head: 'Carries', value: carries.length ? Words.upper(Words.listed(carries)) : 'Nothing but the clothes they stand in' }] };
+    return face ? { face } : {};
   }
   // The portrait of the life made, as the company's page will show it once it has set out (the installed setting's
   // CompanyPortraits, drawn by its people, calling, background, how it presents and the name it sets out with), the

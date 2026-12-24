@@ -61,7 +61,6 @@
 .composed .composed-rows { display: flex; flex-direction: column; gap: 4px; overflow-y: auto; overscroll-behavior: contain;
   margin: 0 -4px; padding: 0 4px; }
 .composed .consider { min-height: 3em; margin: 0; font: italic 400 17px/1.5 var(--told); color: var(--ivory); opacity: .88; }
-.composed .life { margin: 0; font: italic 400 18px/1.5 var(--told); color: var(--ivory); }
 /* How a choice is made, under the first step's rows: a note, neutral (OR-255). */
 .composed .composed-how { margin: 10px 0 0; font: var(--type-note); color: var(--dim); }
 @media (orientation: portrait) {
@@ -268,17 +267,6 @@
   .stages-rail ol { gap: 8px 12px; }
   .stages-rail li:not([data-stage="here"]) .stage-name > span { display: none; }
 }
-/* The life made, an instrument beside the making's last page (LifeCard, OR-2256), in the entry's room; on a phone over
-   the two acts, in the question's flow. */
-/* Its calling by the design system's figure at its icon size (OR-2512), beside the calling's name. */
-.composed .creation-life dd:has(> .life-figure) { display: flex; align-items: center; gap: 10px; }
-@media (orientation: portrait), (max-width: 899px) {
-  .composed .creation-life { display: block; position: static; width: auto; max-width: none; max-height: none;
-    margin-top: 18px; padding: 0; }
-}
-/* Its acts where every step's rows stand: the life's sentence in the room a step's sentence has (OR-2484). */
-.composed .composed-go .life { order: -1; min-height: 6em; }
-
 /* ---- The ancestry's cards (CreationCards, OR-1801): the step's own cards beside the menu, in the room the entry had,
    one to each of the menu's rows. A card is a dark leaf with a fine double rule, its people's emblem in ink, its name
    and its line; the one considered is lit in ink as its row is, nothing moving or growing to show it. Pressed, it turns
@@ -396,12 +384,6 @@
 .observatory.whole.turning { cursor: grabbing; }
 .observatory.whole.turning .obs-sign { pointer-events: none; }
 
-/* ---- What is taken, before setting out (the engine's review, OR-1975): under the row that sets out, each step's
-   choice a quiet row, its step beside it, pressed to go back to it. One column, close. ---- */
-.composed .composed-review { display: grid; gap: 2px; margin-top: 18px; padding-top: 12px;
-  border-top: 1px solid rgba(236, 230, 217, .12); }
-:root .composed .composed-review .choice-row.choice-row { min-height: 0; padding-top: 6px; padding-bottom: 6px; }
-
 /* ---- The card's page (OR-1973, OR-1974): what it gives in play first, in a ruled box as an encyclopedia sets a
    people's rules apart from its account; the six qualities a stat block's row; then the people. Its foot's two leaves,
    the pages either side, by name; a page turned slides in from the side it was turned from. ---- */
@@ -494,11 +476,10 @@
   .composed[data-page="sign"] .composed-step { pointer-events: none; }
   .composed[data-page="sign"] .composed-step :is(.ask, .stages-rail, .composed-col) { pointer-events: auto; }
 }
-/* Setting out held long (SetOut, OR-2228), and the life made: the row's fill whole and held, the name over the page
-   come forward and the review behind it quiet; no light crosses it (OR-2510). Opacity and transform alone; no colour. */
-.composed-go .ask, .composed-go .composed-review { transition: transform .6s var(--ease), opacity .6s var(--ease); }
-.composed-go:has([data-made]) .ask { transform: scale(1.06); transform-origin: 0 50%; }
-.composed-go:has([data-made]) .composed-review { opacity: .3; }
+/* Setting out held long (SetOut, OR-2228), and the life made: the row's fill whole and held, the name over it
+   come forward; no light crosses it (OR-2510). Opacity and transform alone; no colour. */
+.composed-go .hero-name { transition: transform .6s var(--ease), opacity .6s var(--ease); }
+.composed-go:has([data-made]) .hero-name { transform: scale(1.06); transform-origin: 0 50%; }
 .composed-go .set-out { overflow: hidden; }
 
 /* ---- The draw (CreationPresent 'draw', DrawSpread: the owner, 1 December, "a clean picker"): the cards dealt, large,

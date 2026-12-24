@@ -3,7 +3,8 @@ import { EngineHost } from '../web/engine/engine-host';
 import { PlaySession } from '../src/session/play-session';
 import { Digest } from '../src/session/digest';
 import type { CreationChoice } from '../src/creation/creation-flow';
-import type { Message } from '../src/creation/protocol';
+import type { Frame, Message } from '../src/creation/protocol';
+import { HeroPage } from '../src/frame/hero-page';
 import type { CreationState } from '../web/engine/engine-creation';
 import { Creation } from '../web/engine/creation';
 import { CreationRules } from '../src/creation/creation-rules';
@@ -71,5 +72,23 @@ describe('a life made by the engine, set out on', () => {
     expect(shown).toBeTruthy();
     await host.handle({ kind: 'set-out' });
     expect(host.played!.transcript.drawn?.party?.[0]?.weapon).toBe(shown);
+  }, 240000);
+  // The making's last page shows the life as its own page will (EngineHero, DR-377): the very one that sets out, its
+  // scores, its hit points, its armour and what it holds, with the reason it came for and its standing's own kit; an
+  // opening that takes its gear away left out.
+  it('shows the life whole before setting out, the one the country then begins with', async () => {
+    const { host } = Making.host();
+    await host.handle({ kind: 'world', seed: Making.seed });
+    await Making.choose(host, [['you', 'dwarf'], ['standing', 'commoner']]);
+    let made = await host.handle({ kind: 'creation' }) as CreationState;
+    for (let i = 0; made.at !== 'go' && i < 20; i++) {
+      made = await host.handle({ kind: 'creation', step: 'onward', value: '' }) as CreationState;
+    }
+    const f = await host.handle({ kind: 'set-out', opening: 'none' }) as Frame, now = HeroPage.of(f.screen)!.hero;
+    const { likeness: before, ...shown } = made.hero!, { likeness: after, ...played } = now;
+    expect(shown).toEqual(played);
+    // A commoner's own knife, no calling's arms.
+    expect([shown.line, shown.figures.find(x => x.id === 'hand')?.value]).toEqual(['Dwarf commoner, level 1', 'Dagger']);
+    expect([before?.across, before?.down]).toEqual([after?.across, after?.down]);
   }, 240000);
 });

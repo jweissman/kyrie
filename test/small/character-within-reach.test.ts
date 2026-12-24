@@ -25,7 +25,7 @@ describe('the company\'s own page', () => {
   it('is kept within reach with nothing earned, by the engine\'s hint, the book beside the compass', async () => {
     const t = await start(yard, { party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', level: 1,
       backgroundId: 'soldier' }] });
-    expect(t.leaf.glance?.rail?.keep).toEqual({ view: 'company', label: 'Your character' });
+    expect(t.leaf.glance?.rail?.keep).toEqual({ view: 'hero', label: 'Your character' });
     const html = drawn(t);
     expect(marks(html)).toEqual(['explore', 'explore', 'lenses', 'explore', 'keep']);
     expect(html).toMatch(/data-fold="folded"/);

@@ -10,7 +10,6 @@ import { CallingNote } from '../../../web/reader/creation/calling-note';
 import { StagesRail } from '../../../web/reader/stages-rail';
 import { CallingPage } from '../../../src/handbook/calling-page';
 import { Canon } from '../../../src/canon/canon';
-import { LifeCard } from '../../../web/reader/creation/life-card';
 import type { Setting } from '../../../src/creation/protocol';
 import making from '../../../data/origins/making.json';
 
@@ -21,7 +20,7 @@ import making from '../../../data/origins/making.json';
 // is no corresponding authoritative action item"). The engine says the step's instrument is the owner's emblems, on
 // the folio; the page sets the rows (the authority, their names alone) and the wheel of emblems in the same order, the
 // same three operations on each; the encyclopedia's note follows attention and keeps the last; once taken, the calling
-// stands as its tiny figure in the rail and in the life made, nowhere large.
+// stands as its tiny figure in the rail, nowhere large.
 const names = { human: { she: ['Wenna'], he: ['Odo'], they: ['Wren'] } };
 const core: Setting = { title: 'Marshfen', generated: true, pitch: { heading: '', text: '' }, names,
   party: [Creation.protagonist('human', 'instrument', names)],
@@ -75,15 +74,13 @@ describe('Character › The calling as an instrument', () => {
     expect(note).not.toContain('run-in');
     expect(note.match(/class="book-(lede|para)"/g)).toHaveLength(1 + CallingPage.account(Canon.classes.monk!).length);
   });
-  it('once taken, stands for the life tiny in the rail, and at its icon size in the life made', () => {
+  it('once taken, stands for the life tiny in the rail', () => {
     const e = made();
     e.choose('presenting', 'he'); e.choose('sign', 'sign_fox'); e.choose('calling', 'monk');
     const s = e.state(), rail = renderToStaticMarkup(createElement(StagesRail.View, { stages: s.stages,
       label: 'stages', go: () => undefined }));
     // The design system's figure (FigureMark, OR-2512): tiny in the rail, 16 px, a quarter of its cell (the 12 to 16
-    // asked); in the life made at its icon size, 32 px, half the cell (the owner, 29 November: "one tick higher").
+    // asked).
     expect(rail).toContain('<svg class="calling-figure figure-tiny stage-figure" width="16" height="16" viewBox="0 0 64 64"');
-    const life = renderToStaticMarkup(createElement(LifeCard.View, { portrait: s.portrait }));
-    expect(life).toContain('<svg class="calling-figure figure-icon life-figure" width="32" height="32" viewBox="0 0 64 64"');
   });
 });

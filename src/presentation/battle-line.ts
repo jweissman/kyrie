@@ -45,7 +45,9 @@ export class BattleLines {
     const m = Effects.modifiers(f), extra = [m.bonusDamage, missile ? undefined : m.bonusMeleeDamage];
     const bonus = own + extra.reduce<number>((n, x) => n + (typeof x === 'number' ? x : 0), 0);
     const added = extra.filter(x => typeof x === 'string' && x.trim()).map(x => `+${String(x)}`).join('');
-    const dice = `${weapon.damage}${bonus > 0 ? `+${bonus}` : bonus < 0 ? `−${-bonus}` : ''}${added}`;
+    // The weapon's own addition and the hand's are one ("1d6+4", never "1d6+2+2").
+    const [, die, plus] = /^(.*?)(?:\+(\d+))?$/.exec(weapon.damage)!, more = bonus + Number(plus ?? 0);
+    const dice = `${die!}${more > 0 ? `+${more}` : more < 0 ? `−${-more}` : ''}${added}`;
     const average = Math.max(1, this.average(dice));
     const blow = `${dice} ${weapon.type}`;
     const first = Fighting.statMod(Effects.scores(f).dexterity) + (m.initiative ?? 0);

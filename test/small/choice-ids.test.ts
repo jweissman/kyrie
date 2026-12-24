@@ -47,8 +47,9 @@ describe('a row\'s id', () => {
       .toEqual(['elmham', undefined, undefined]);
     expect([ChoiceIds.under('exit:a', 'exit:a'), ChoiceIds.under('exit:a/0:Pick', 'exit:a'),
       ChoiceIds.under('exit:ab', 'exit:a')]).toEqual([true, true, false]);
-    expect([MenuModel.book('view:map:elmham'), MenuModel.book('view:company'), MenuModel.book('travel:x')])
-      .toEqual([{ view: 'map', at: 'elmham' }, { view: 'company' }, undefined]);
+    expect([MenuModel.book('view:map:elmham'), MenuModel.book('view:company'), MenuModel.book('view:hero'),
+      MenuModel.book('travel:x')])
+      .toEqual([{ view: 'map', at: 'elmham' }, { view: 'company' }, { view: 'hero' }, undefined]);
     expect([MenuModel.request('travel:elmham').kind, MenuModel.request('wait()').kind]).toEqual(['travel', 'perform']);
   });
 });

@@ -21,7 +21,7 @@ export type RailPart = Exclude<RailLens, 'go'> | 'person' | 'compass' | 'map' | 
 // engine's act it takes, where it is one (the person lens); leaves: what its pip is the fold of, where
 // the engine holds them (the act's marks); view: the page it opens (the book, the keep).
 export interface RailMark { part: RailPart; kind: RailKind; label: string; glyph: string; on?: true; act?: Choice;
-  leaves?: Leaf[]; view?: 'company' | 'journal' }
+  leaves?: Leaf[]; view?: 'hero' | 'journal' }
 // The rail as every client draws it (OR-8296; the owner, 12 December: "the Rail is a _mess_ now … The 'inner sense'
 // yin yang lens isn't treated like a lens. We seem to have lost the diamond that was supposed to gather up the
 // lenses"): one list, in its order, the lenses, then the tools. gathered: the lenses folded

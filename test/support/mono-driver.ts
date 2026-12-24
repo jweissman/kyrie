@@ -582,11 +582,18 @@ export class MonoDriver {
       if (!await has('[data-action="book"]') && !await has('[data-action="keep"]')) { await this.away(); }
       if (await has('[data-action="book"]')) { await this.click('[data-action="book"]'); }
       else if (await has('[data-action="keep"]')) { await this.click('[data-action="keep"]'); }
-      else { await this.pick(c => c.id === 'view:company' || c.command === 'view:company', 'your character'); }
+      else { await this.pick(c => c.id === 'view:company' || c.command === 'view:hero', 'your character'); }
+      // Your character opens their display page (HeroPage, DR-377): the sheet, the pack and the tabs are a row on.
+      await this.reconfigure();
       const opened = { j: 'journal', c: 'party', i: 'party', m: 'map', h: 'story' }[key];
       if ((await this.inspect()).mode === opened || !await has(tab)) { return; }
     }
     await this.click(tab);
+  }
+  // From the character's display page to the sheet its gear and its skills are changed on; nothing anywhere else.
+  async reconfigure() {
+    const row = this.page.locator('.hero-page [data-choice="hero:change"]');
+    if (await row.count()) { await row.click(); await this.settle(); }
   }
   // A row that turns to someone to talk with them: the person's talk, or a command that turns to them.
   static talks(c: ChoiceShape): boolean {

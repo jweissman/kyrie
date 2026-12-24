@@ -14,6 +14,7 @@ import { TalkStage } from './talk-stage';
 import { ThingStage } from './thing-stage';
 import { FightStage } from './fight-stage';
 import { BookStage } from './book-stage';
+import { HeroPage } from '../hero-page';
 import { Held } from './held';
 import { PrologueStage } from './prologue-stage';
 import { Depth } from '../../../src/presentation/depth';
@@ -41,7 +42,7 @@ export class Stage {
           {mode === 'prologue' && <PrologueStage.View app={app} />}
           {mode === 'fallen' && <BookStage.Ending app={app} />}
           {mode === 'combat' && <FightStage.View app={app} />}
-          {mode === 'book' && <BookStage.View app={app} />}
+          {mode === 'book' && (s.view === 'hero' ? <HeroPage.View app={app} /> : <BookStage.View app={app} />)}
           {mode === 'talk' && menu.talk && <TalkStage.View app={app} talk={menu.talk} />}
           {mode === 'examine' && menu.examined && <ThingStage.View app={app} examined={menu.examined} />}
           {mode === 'explore' && <WorldStage.View app={app} />}
@@ -79,7 +80,7 @@ export class Stage {
   // What automation knows the stage as: a book is what it holds.
   private static inspected(app: ReaderApp, mode: Mode): string {
     if (mode === 'book') {
-      return { here: 'explore', company: 'party', pack: 'pack', journal: 'journal', map: 'map', story: 'story' }[app.state.view];
+      return { here: 'explore', hero: 'hero', company: 'party', pack: 'pack', journal: 'journal', map: 'map', story: 'story' }[app.state.view];
     }
     return mode;
   }

@@ -10,6 +10,8 @@ import type { Held } from '../../src/presentation/press';
 import { CreationPortrait, type Portrait } from '../../src/creation/creation-portrait';
 import { CreationPages, type CreationEdge } from '../../src/creation/creation-pages';
 import type { Stage } from '../../src/presentation/stages';
+import type { HeroShown } from '../../src/presentation/hero-shown';
+import { EngineHero } from './engine-hero';
 
 // Where making a life stands, as the engine holds it for any client: every step as it now is (its question, its
 // cards, the four it leads with first, which is chosen), whom the choices have made so far, why they came, and the
@@ -31,6 +33,9 @@ export interface CreationState {
   // The life made so far, an instrument beside the making; its stages, a rail apart from the menu; and setting out's
   // second act, the steps to change among (CreationPortrait, OR-2256).
   portrait: Portrait; stages: Stage[]; change: typeof CreationPortrait.change;
+  // The life made, as its own page will show it once it has set out (EngineHero, DR-377): at setting out, and at a
+  // step that goes on to it, so that the page is whole at the press and never waits on an engine making a start ready.
+  hero?: HeroShown;
 }
 // The making of a life held by the engine (the owner, 14 November: Kyrie the source of truth for the structure and
 // progression of player workflows; the terminal and the page consume the same decisions rather than each making
@@ -67,6 +72,7 @@ export class EngineCreation {
       review: flow.review(),
       made: { press: CreationReview.made, how: CreationReview.hows.made, taken: CreationReview.setting },
       portrait: CreationPortrait.of(flow), stages: CreationPortrait.stages(flow), change: CreationPortrait.change,
+      ...[flow.current(), flow.next()].includes('go') ? { hero: this.hero(flow) } : {},
       ...flow.beside(-1) ? { back: flow.beside(-1) } : {} };
   }
   choose(step: CreationChoice, value: string): CreationState {
@@ -91,6 +97,11 @@ export class EngineCreation {
       party: [{ ...member, name: CreationDefaults.named(member, flow.setting), ...weapon ? { weapon } : {},
         ...at.terrain ? { terrain: at.terrain } : {} }],
       ...at.terrain ? { terrain: at.terrain } : {}, ...origin ? { origin } : {} };
+  }
+  private hero(flow: CreationFlow): HeroShown {
+    const start = this.starting(), face = CreationPortrait.face(flow);
+    const origin = flow.setting.origins?.find(o => o.id === start.origin);
+    return EngineHero.of(start, { ...face ? { face } : {}, ...origin ? { origin } : {} });
   }
   // What the country told over the dark while the world was drawn, where it told the stock opening's own first lines
   // (Origins.told, OR-8078): the first place goes on after them (Prologue.dark).

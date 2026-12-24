@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'bun:test';
-import { createElement } from 'react';
+import { createElement, Fragment } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Creation } from '../../../web/engine/creation';
 import { EngineCreation } from '../../../web/engine/engine-creation';
 import { StagesRail } from '../../../web/reader/stages-rail';
-import { LifeCard } from '../../../web/reader/creation/life-card';
+import { HeroPage } from '../../../web/reader/hero-page';
 import type { Setting } from '../../../src/creation/protocol';
 import making from '../../../data/origins/making.json';
 
@@ -13,8 +13,8 @@ import making from '../../../data/origins/making.json';
 // rather than displaying the information as an instrument on the left. They should only even show real actions … show
 // a rail of stages/phases for complex actions like character creation … if the decision is set out or change
 // something, let those be the two actions"; OR-2256). The engine says the making's stages (done, here, ahead; a done
-// one reached back to), the life made as an instrument's facts, and setting out's second act; the page draws the
-// stages as a rail apart from the menu and the life as a card beside it.
+// one reached back to), the life made whole as its own page will show it (Heroes, DR-377), and setting out's second
+// act; the page draws the stages as a rail apart from the menu, over the life's own page.
 const names = { human: { she: ['Wenna'], he: ['Odo'], they: ['Wren'] } };
 const core: Setting = { title: 'Marshfen', generated: true, pitch: { heading: '', text: '' }, names,
   party: [Creation.protagonist('human', 'stages', names)],
@@ -42,16 +42,21 @@ describe('Interface › Creation\'s stages and the life made', () => {
       go: () => undefined }));
     expect(ahead).toContain('<li data-stage="here" data-phase="name" aria-current="step"><span class="stage-mark">');
   });
-  it('draws the life made as an instrument, the calling by its figure, and offers two acts at its end', () => {
+  it('shows the life made as its own page will, ready at the step before setting out, and offers two acts there', () => {
     const e = made();
     e.choose('calling', 'thief');
-    const s = e.state();
-    expect(s.portrait.facts.map(f => f.head)).toEqual(['Calling', 'Born under', 'Before this', 'Carries']
-      .filter(h => s.portrait.facts.some(f => f.head === h)));
-    expect(s.portrait.facts[0]).toMatchObject({ head: 'Calling', value: 'Human thief', figure: { sheet: 'callings', at: 1 } });
-    expect(s.change.label).toBe('Change something');
-    const html = renderToStaticMarkup(createElement(LifeCard.View, { portrait: s.portrait }));
-    expect(html).toContain('data-region="life"');
-    expect(html).toContain('<dt>Calling</dt>');
+    expect(e.state().hero).toBeUndefined();
+    for (let i = 0; e.state().on !== 'go' && i < 20; i++) { e.choose('onward', ''); }
+    const before = e.state().hero!, s = e.choose('onward', ''), hero = s.hero!;
+    expect(before).toEqual(hero);
+    expect([s.at, hero.line, s.change.label]).toEqual(['go', 'Human thief, level 1', 'Change something']);
+    expect(hero.bars.map(b => b.short)).toEqual(['STR', 'DEX', 'CON', 'INT', 'WIS', 'CHA']);
+    expect(hero.figures.map(f => f.label)).toEqual(['Hit points', 'Armour class', 'In hand']);
+    const parts = HeroPage.parts(hero);
+    const html = renderToStaticMarkup(createElement(Fragment, {}, parts.background, parts.header, parts.narrative));
+    expect(html.match(/class="hero-bar"/g)).toHaveLength(6);
+    expect(html).toContain(`<h1 class="hero-name">${hero.name}</h1>`);
+    // What is looked at is said in the one line kept for it; at rest, their best and their least.
+    expect(html).toContain(`<p class="hero-said" aria-hidden="true">${hero.rests}</p>`);
   });
 });

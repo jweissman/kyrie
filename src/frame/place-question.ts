@@ -89,7 +89,7 @@ export class PlaceQuestion {
   // player class"): a hand mirror of its own, never the leader's calling emblem nor the talk lens's hooded head.
   static readonly glyph = 'yourself';
   static readonly yourself: Choice = { id: 'view:company', label: 'Your character', tone: 'company',
-    command: 'view:company' };
+    command: 'view:hero' };
   // owed: what the one who last spoke has yet to say, asked for by the row after the four (SpeechOwed).
   // An opener's focus asked in place of the four (OR-1301): the speaking door's riddle said (says), its words and tries
   // the rows, Back to the four; none where the opener is no longer here (answered, the door open), and the four come

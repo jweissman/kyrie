@@ -267,15 +267,15 @@ export type RailLens = 'talk' | 'go' | 'look' | 'wait' | 'search';
 // who might join, in the one precedence; none, and it is dim.
 // unfolded: whether the lenses stand open beside it: never of the engine's own accord since OR-8423 (the diamond
 // absorbs them, lit by what they hold); the player unfolds them at the diamond.
-// keep: the company's own page, reachable from every resting scene whatever is earned (the owner's play, 27 November,
-// OR-1685: "minimally we may always want the book available, even if tucked away"): what the book opens.
+// keep: the company's own page (HeroPage), reachable from every resting scene whatever is earned (the owner's play, 27
+// November, OR-1685: "minimally we may always want the book available, even if tucked away"): what the book opens.
 export type RailTool = 'compass' | 'book';
 // why: what each colour of the diamond signifies here, and how the company knows it, each from the grounds of the
 // folded lenses' rows (Grounds.rail): the near-diamond explanation's one source.
 // drawn: whether the diamond stands at all: a lens had that adds a row to the menu (Surfaces.rail, OR-2108).
 export interface Rail { fold: 'folded'; lenses: RailLens[]; keep?: Keep; tools: RailTool[]; diamond: Aspect[];
   unfolded: boolean; drawn: boolean; why?: { aspect: Aspect; said: string; source: Source; signal: Signal }[] }
-export interface Keep { view: 'company'; label: string }
+export interface Keep { view: 'hero'; label: string }
 // What pulls once an aim is seen through (PL-06): the deed's own consequence (the yoke, to be hung over the drover's
 // hearth: at, where) or a lead not followed (an aim held, to follow; or a place something known leads to). Its words
 // are the act's, the aim's or the fact's, one sentence at most; the choice is the command or the aim's following.

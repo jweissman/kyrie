@@ -185,7 +185,8 @@ Feature: Companions and hirelings
       columns: skills, abilities, perks, then marks of distinction; charms in any slot) and live beneath the diamond |
       the owner's play, 28 November morning (the deployed page at 37fec5ea4)
     Status: open (28 Nov): a requirement; acceptance by the owner's eye on a contact sheet, built on
-      doc/design/notes-2026-11-27-book-and-charms.md (archived: docs-prune-2026-12-28)
+      doc/design/notes-2026-11-27-book-and-charms.md (archived: docs-prune-2026-12-28); 28 Dec: the display page apart
+      from the form (HeroPage, DR-377), the form a row on from it, awaiting the owner's eye
     When: M22-beta, Game
 
   @OR-7341 @P1 @requirement

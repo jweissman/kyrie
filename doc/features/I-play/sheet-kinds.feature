@@ -19,6 +19,26 @@ Feature: Skills as competence, abilities as interventions, perks as exceptional 
     In: a quality a perk raises (OR-6099)
     Test: is read by a field check as by a fight, and counted once
 
+  Scenario: the hero page leads to the sheet they are changed on, to the next of the company, and back
+    Spec: test/small/hero-page.test.ts
+    In: the hero page
+    Test: leads to the sheet they are changed on, to the next of the company, and back, and to nothing else
+
+  Scenario: the hero page says the core alone: six attributes, three figures, and what made them in a line
+    Spec: test/small/hero-page.test.ts
+    In: the hero page
+    Test: says the core alone: six attributes, three figures, and what made them in a line
+
+  Scenario: the hero page marks what a score was born at only where it is changed now
+    Spec: test/small/hero-page.test.ts
+    In: the hero page
+    Test: marks what a score was born at only where it is changed now
+
+  Scenario: the hero page holds every place before the life is worked out, so that nothing moves when it is
+    Spec: test/small/hero-page.test.ts
+    In: the hero page
+    Test: holds every place of the page before the life is worked out, so that nothing moves when it is
+
   @OR-6300 @P2 @requirement
   Scenario: Every difference the rules make shows on the character sheet: the census's hidden count at zero
     Wanted: Every difference in the engine that makes a difference also makes one on the character sheet (the owner,
@@ -224,7 +244,9 @@ Feature: Skills as competence, abilities as interventions, perks as exceptional 
       creation, the sheet and a company of three side by side, compared in the lookbook at 1280 and 390; the repeated
       numbers it replaces counted and removed; a change of a value (a level, a drain) seen on it | the owner, 23
       December (asks/2026-12-23-design-threads.md)
-    Status: open (23 Dec)
+    Status: open (23 Dec); advanced 28 Dec (DR-377): one histogram from one derivation (Heroes) on the last page of
+      creation and on Your character, its six lights its own, a score changed now marked against what it was born at.
+      Left: the sheet's own numbers replaced by it, three of a company side by side, and the lookbook's comparison
     How: the colours tried against OR-8651's (each colour a challenge to a heroic attribute) before any operational
       meaning moves; the attributes' colours a palette of their own beside the Atlas's, never on words
     When: M22-gamma, Game

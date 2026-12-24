@@ -135,10 +135,15 @@ Feature: Character creation
     In: Interface › Creation's stages and the life made
     Test: says the making's stages, setting out last, the done ones reached back to from the rail
 
-  Scenario: draws the life made as an instrument, the calling by its figure, and offers two acts at its end
+  Scenario: shows the life made as its own page will, ready at the step before setting out, and offers two acts there
     Spec: test/features/interface/creation-stages.pin.test.ts
     In: Interface › Creation's stages and the life made
-    Test: draws the life made as an instrument, the calling by its figure, and offers two acts at its end
+    Test: shows the life made as its own page will, ready at the step before setting out, and offers two acts there
+
+  Scenario: shows the life whole before setting out, the one the country then begins with
+    Spec: test/set-out-ready.test.ts
+    In: a life made by the engine, set out on
+    Test: shows the life whole before setting out, the one the country then begins with
 
   Scenario: gathers the steps asked into phases, the steps not asked counted in none
     Spec: test/features/interface/creation-phases.pin.test.ts
@@ -155,10 +160,10 @@ Feature: Character creation
     In: Character › The calling as an instrument
     Test: draws the rows as names alone and the wheel in their order, one card lit in both
 
-  Scenario: once taken, stands for the life tiny in the rail, and at its icon size in the life made
+  Scenario: once taken, stands for the life tiny in the rail
     Spec: test/features/character/calling-instrument.pin.test.ts
     In: Character › The calling as an instrument
-    Test: once taken, stands for the life tiny in the rail, and at its icon size in the life made
+    Test: once taken, stands for the life tiny in the rail
 
   Scenario: drifts for two seconds and more, eased in and out, never overshooting
     Spec: test/features/interface/sky-drift.pin.test.ts
@@ -419,10 +424,10 @@ Feature: Character creation
     In: Character › A calling's figure, the design system's
     Test: stands nowhere on the calling's own step, whose wheel is the owner's emblems
 
-  Scenario: stands at its icon size by the calling's name on its page in the book, in the life made and in the review
+  Scenario: stands at its icon size by the calling's name on its page in the book and in the review
     Spec: test/features/character/calling-figure-mark.pin.test.ts
     In: Character › A calling's figure, the design system's
-    Test: stands at its icon size by the calling's name on its page in the book, in the life made and in the review
+    Test: stands at its icon size by the calling's name on its page in the book and in the review
 
   Scenario: stands at its icon size by each offered calling's name in the encyclopedia, and in a row on its card
     Spec: test/features/character/calling-figure-mark.pin.test.ts
@@ -773,8 +778,19 @@ Feature: Character creation
       pages of discussion about your character; maybe there's one with an instrument that tells more about who you are,
       where you're from", at a cost in clicks the owner names | the owner (asks/2026-12-28-first-hex.md). After m22:
       BRIEF.md §11.4 asks that a custom character can be made and played, which it can
-    Status: open (15 Dec)
+    Status: closed (28 Dec): the life made, on the page play shows it on (DR-377): its likeness, its six attributes, its
+      hit points, armour and weapon, its sign, its trade and its perk, the very life that sets out, held by
+      test/set-out-ready.test.ts; its purse and its pack stay on the sheet, by the owner's word that they do not belong
+      on the display page. The pages of discussion before it are OR-10933
     When: M22-beta, Game
+
+  @OR-10933 @P3 @direction
+  Scenario: A page or two of creation about who you are and where you are from
+    Wanted: "a few more pages of discussion about your character; maybe there's one with an instrument that tells more
+      about who you are, where you're from", at a cost in clicks the owner names; split from OR-8633 as the last page
+      became the hero's own | the owner (asks/2026-12-28-first-hex.md)
+    Status: open (28 Dec)
+    When: M22-gamma, Game
 
   @OR-8674 @P2 @requirement
   Scenario: A world without a names table names an unnamed protagonist of its own

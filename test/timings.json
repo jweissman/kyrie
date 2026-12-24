@@ -1218,7 +1218,7 @@
     "test/set-out-now.test.ts": 32551,
     "test/set-out-origin.test.ts": 42136,
     "test/set-out-page.test.ts": 37111,
-    "test/set-out-ready.test.ts": 48717,
+    "test/set-out-ready.test.ts": 66000,
     "test/set-out-unnamed.test.ts": 21220,
     "test/seventhdark-placed.test.ts": 20000,
     "test/seventhdark.test.ts": 20000,
@@ -2701,6 +2701,7 @@
     "test/small/runner-speed.test.ts": 877,
     "test/small/drawn-ahead-turns.test.ts": 2700,
     "test/small/plain-copy.test.ts": 1100,
-    "test/small/heads-file.test.ts": 300
+    "test/small/heads-file.test.ts": 300,
+    "test/small/hero-page.test.ts": 1930
   }
 }

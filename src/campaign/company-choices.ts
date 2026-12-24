@@ -88,29 +88,35 @@ export class CompanyChoices {
         || !CreatureSchema.attributes.every(q => CompanyChoices.die(rolled[q])))) {
         throw new Error('Place one roll of three dice on each of the six qualities');
       }
-      entry.context = { name: context.name.trim(), raceId: context.raceId,
-        classId: Creation.classId(context.classId), level: context.level ?? entry.context.level ?? 1,
-        ...(gear.length ? { gear } : {}),
-        ...(context.outfit ? { outfit: context.outfit } : {}),
-        ...(context.backgroundId ? { backgroundId: context.backgroundId } : {}),
-        ...(context.traits ? { traits: [...context.traits] } : {}),
-        ...(formations.length ? { formations } : {}),
-        ...(context.spells ? { spells: [...context.spells] } : {}),
-        ...(context.weapon ? { weapon: context.weapon } : {}),
-        ...(context.armor ? { armor: context.armor } : {}),
-        ...(context.rolled ? { rolled: { ...context.rolled } } : {}),
-        ...(context.likeness ? { likeness: context.likeness } : {}),
-        ...(context.sign ? { sign: context.sign } : {}),
-        ...(context.perk ? { perk: context.perk } : {}),
-        ...(context.pronouns ? { pronouns: context.pronouns } : {}) };
+      const at = { ...context, level: context.level ?? entry.context.level ?? 1 };
+      entry.context = CompanyChoices.life(at, gear, formations);
       const entity = draft.instance.module.entities.find(e => e.creatureId === entry.id);
       if (entity) { entity.name = context.name; }
     });
     CompanyChoices.pronounce(draft, party, player.id);
   }
+  // What a companion chosen is made from, as the first module's company keeps it: the making of the life on the page
+  // that ends its making (DraftLife) and of the one that sets out alike.
+  static life(context: CreatureGenerationContext, gear: string[], formations: string[]): CreatureGenerationContext {
+    return { name: context.name!.trim(), raceId: context.raceId!,
+      classId: Creation.classId(context.classId!), level: context.level ?? 1,
+      ...(gear.length ? { gear } : {}),
+      ...(context.outfit ? { outfit: context.outfit } : {}),
+      ...(context.backgroundId ? { backgroundId: context.backgroundId } : {}),
+      ...(context.traits ? { traits: [...context.traits] } : {}),
+      ...(formations.length ? { formations } : {}),
+      ...(context.spells ? { spells: [...context.spells] } : {}),
+      ...(context.weapon ? { weapon: context.weapon } : {}),
+      ...(context.armor ? { armor: context.armor } : {}),
+      ...(context.rolled ? { rolled: { ...context.rolled } } : {}),
+      ...(context.likeness ? { likeness: context.likeness } : {}),
+      ...(context.sign ? { sign: context.sign } : {}),
+      ...(context.perk ? { perk: context.perk } : {}),
+      ...(context.pronouns ? { pronouns: context.pronouns } : {}) };
+  }
   // The gear a companion sets out with: what was given, and the black card chosen at creation, carried from the first
   // (worn, where the charm slot is free: the arcana).
-  private static gear(context: CreatureGenerationContext, catalog: ItemCatalogReader): string[] {
+  static gear(context: CreatureGenerationContext, catalog: ItemCatalogReader): string[] {
     if (context.charm && !catalog.has(catalog.itemId(context.charm))) { throw new Error('Unknown black card'); }
     return [...context.gear ?? [], ...context.charm ? [context.charm] : []];
   }

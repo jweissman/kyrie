@@ -47,6 +47,7 @@ import { Stage } from './stage/stage';
 import { Attending } from '../../src/presentation/attending';
 import { ArmedRow } from '../../src/frame/armed-row';
 import { QuestionMenu } from '../../src/frame/question-menu';
+import { HeroPage } from '../../src/frame/hero-page';
 import { GlanceStage } from './stage/glance';
 import { Folds } from './folds';
 import { FlightRecorder } from './flight-recorder';
@@ -535,7 +536,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   show(asked: View, who?: string) {
     if (this.state.frame?.combat && asked !== 'here') { return; }
     // Only what is earned (Surfaces): no map yet, and the notes and the story only with the journal; else the company.
-    const screen = this.state.frame?.screen, view = ReaderApp.earned(asked, screen);
+    const screen = this.state.frame?.screen, view = ReaderApp.earned(Spectrum.dressed(this) ? HeroPage.sheet(asked) : asked, screen);
     if (!view) { return; }
     // The Book's notes opened: what was unread is read there, and the pip goes.
     if (view === 'journal' && this.state.news?.length) { this.setState({ reading: this.state.news, news: [] }); }
@@ -554,7 +555,9 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
       this.outdoor(true); return;
     }
     const member = who ?? (this.state.member || (this.state.frame?.screen.party[0]?.id ?? ''));
-    this.setState({ view: this.state.view === view ? 'here' : view, cursor: 0, open: [], hovered: undefined, member });
+    // Asked for again it is put away; another of the company's asked for is turned to.
+    const again = this.state.view === view && member === this.state.member;
+    this.setState({ view: again ? 'here' : view, cursor: 0, open: [], hovered: undefined, member });
     if (view === 'story' && this.state.view !== 'story') {
       this.setState({ story: undefined });
       void this.engine.request<Entry[]>({ kind: 'story' }).then(story => { this.setState({ story }); });
@@ -612,7 +615,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     const mode = s.phase !== 'play' ? { title: 'title', begin: 'begin', closed: 'closed', game: 'game', ball: 'ball', options: 'options', book: 'book',
       campaigns: 'campaigns', company: 'create', loading: 'create' }[s.phase]
       : Stage.prologue(this) ? 'prologue' : frame?.combat ? 'combat' : s.view === 'here' && this.attention.kind !== 'place'
-        ? { person: 'talk', thing: 'examine' }[this.attention.kind] : { here: 'explore', company: 'party', pack: 'pack',
+        ? { person: 'talk', thing: 'examine' }[this.attention.kind] : { here: 'explore', hero: 'hero', company: 'party', pack: 'pack',
           journal: 'journal', map: 'map', story: 'story' }[s.view];
     return { mode, observed: this.observed(), place: frame?.screen.place, path: frame?.screen.path,
       attention: this.attention, talk: frame?.question?.talk?.lines ?? [],

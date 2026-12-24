@@ -2,6 +2,7 @@
 import type { Page } from 'playwright-core';
 import { MonoBrowser } from '../test/support/mono-browser';
 import { CharacterCompanies } from '../test/support/character-companies';
+import { PlacePages } from '../test/support/place-pages';
 import { SheetWalks, type SheetRun } from './contact-sheet-walks';
 
 // The character's page, the kernel of the game (the owner, 4 December: "the information architecture and layout and
@@ -23,11 +24,25 @@ export class SheetCharacter {
         reduced: run.reduced });
       page.setDefaultTimeout(30000);
       const cam = SheetWalks.camera(run, page, `character-${company.id}`, d);
-      await cam.step('first', `The character, ${company.caption}`, async () => {
+      await cam.step('rests', `At rest, ${company.caption}`, async () => {
         await page.waitForFunction(() => 'kyrieMono' in window);
         await page.evaluate(`window.kyrieMono.resume(${JSON.stringify(text)})`);
         await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
         await d.settle();
+      });
+      // Their display page, as Your character opens it (HeroPage, DR-377), and the next of them turned to.
+      await cam.step('hero', `Shown, ${company.caption}`, async () => {
+        await PlacePages.seek(page, '[data-choice="view:company"]', () => d.settle());
+        await d.click('[data-choice="view:company"]');
+        await page.waitForSelector('.hero-page'); await SheetCharacter.still(page);
+      });
+      if (await page.locator('.hero-page [data-choice^="hero:"]').count() > 2) {
+        await cam.step('hero-next', `Shown, ${company.caption}: the next of them`, async () => {
+          await page.locator('.hero-page [data-choice^="hero:"]').nth(1).click(); await d.settle();
+          await SheetCharacter.still(page);
+        });
+      }
+      await cam.step('first', `The character, ${company.caption}`, async () => {
         await d.mode('c');
         await page.waitForSelector('.character');
         await SheetCharacter.still(page);

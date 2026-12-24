@@ -48,8 +48,9 @@ export interface OriginManifest {
 }
 // An origin as the creation page offers it; with the background it makes the protagonist, if it makes one.
 // kinds: the kinds of past whose lives begin so, beyond its own background's (see CreationFlow.circumstance).
+// gear, otherwise: what it puts in their pack (Origins.member), for the life made to be shown as it will set out.
 export interface OriginChoice { id: string; title: string; choice: string; background?: string; kinds?: string[];
-  fits?: OriginManifest['fits']; opening?: OriginOpening }
+  gear?: string[]; otherwise?: string[]; fits?: OriginManifest['fits']; opening?: OriginOpening }
 // What an origin is bound to in one world: the words its text is filled with, the entities it imports (with their
 // types), and where the protagonist begins.
 export interface OriginBound { values: Record<string, string>; imports: Record<string, [string, string]>; start: Start }
@@ -83,6 +84,8 @@ export class Origins {
       const opening = bound && OriginOpenings.of(this.fill(o.source, bound.values), o.manifest.title, vocabulary);
       return bound ? [{ id: o.manifest.id, title: o.manifest.title, choice: this.fill(o.manifest.choice, bound.values),
         ...opening ? { opening } : {}, ...o.manifest.background ? { background: o.manifest.background } : {},
+        ...o.manifest.gear ? { gear: o.manifest.gear } : {},
+        ...o.manifest.otherwise ? { otherwise: o.manifest.otherwise } : {},
         ...o.manifest.kinds ? { kinds: o.manifest.kinds } : {},
         ...o.manifest.fits ? { fits: o.manifest.fits } : {} }] : [];
     });
@@ -114,7 +117,8 @@ export class Origins {
   // particular keeps the trade they chose.
   // The origin's trade is the one set out with unless another was chosen (the owner, 3 November: an aphorist chosen
   // at creation set out a trader, the origin's).
-  static member(origin: OriginManifest, member: CreatureGenerationContext, chosen = false): CreatureGenerationContext {
+  static member(origin: Pick<OriginManifest, 'background' | 'gear' | 'otherwise'>, member: CreatureGenerationContext,
+    chosen = false): CreatureGenerationContext {
     const own = chosen && member.backgroundId, other = !!own && own !== origin.background;
     const gear = [...origin.gear ?? [], ...other ? origin.otherwise ?? [] : []];
     return { ...member, ...origin.background && !own ? { backgroundId: origin.background } : {},

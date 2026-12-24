@@ -144,7 +144,7 @@ export class ComposedCreation {
       show(step?.id); flared(undefined); open(undefined); change(false); leaving.current = false;
     }
     // Setting out drawn in this same frame, the page the node it was (FM-01).
-    if (!step) { return <PageFrame.View {...ComposedGo.parts({ app, frame, changing, change, narrow })} />; }
+    if (!step) { return <PageFrame.View {...ComposedGo.parts({ app, frame, changing, change })} />; }
     // The callings' emblems, the step's instrument (CallingStep): its rows the same rows, read and taken the same way,
     // on the same page frame as every step's.
     if (step.hints?.instrument === 'emblems') {

@@ -16,7 +16,7 @@ import { MapWays } from '../presentation/map-ways';
 // A journey under way: from where, to where, by what way and how long. Said while the engine works it out, never
 // held on the screen for its own sake.
 export interface Travel { from: string; to: string; way: string; minutes: number }
-export type View = 'here' | 'company' | 'pack' | 'journal' | 'map' | 'story';
+export type View = 'here' | 'hero' | 'company' | 'pack' | 'journal' | 'map' | 'story';
 // What can be chosen now: the scene (who and what is here, the ways, yourself), or a conversation with one of them, or
 // one thing looked at; in a fight, the acting companion's options; or the company's or the pack's. Every choice in
 // the order it is drawn, with what is open after its opener.
