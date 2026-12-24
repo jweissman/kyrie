@@ -421,36 +421,6 @@
 }
 
 
-/* ---- One thing, looked at: the thing set large in a pool of light on the left, what can be seen of it and what came
-   of the last thing done to it; on the right, what can be done with it, by kind of doing (look closer, handle it, work
-   it, take from it), going through it anyway last and in ember; turning back at the foot. A mechanism is worked here:
-   its parts are keys in a row under what they share. ---- */
-.thing { height: var(--frame-h); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(300px, 1fr); position: relative; }
-.thing .face { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: clamp(28px, 6vh, 64px) clamp(24px, 4vw, 56px) 32px;
-  background: radial-gradient(ellipse 70% 55% at 40% 30%, rgba(239, 230, 209, .07), transparent 70%); }
-.thing .face .kicker { font: 500 11px/1.2 var(--do); letter-spacing: .24em; text-transform: uppercase; color: var(--accent);
-  margin: 0 0 10px; }
-.thing .face .n { font: 300 clamp(32px, 3.8vw, 52px)/1.08 var(--do); margin: 0 0 12px; text-wrap: balance; }
-.thing .face .when { margin: 0 0 24px; }
-.thing .face .r { font: 500 12px/1.4 var(--do); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
-.thing .face .entry a { font: 500 11px/1 var(--do); letter-spacing: .14em; text-transform: uppercase; color: var(--dim);
-  text-decoration: underline; text-underline-offset: 3px; }
-.thing .face .seen { font-size: 19.5px; line-height: 1.6; }
-.thing .face .happened { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--edge); }
-.thing .uses { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: clamp(64px, 9vh, 88px) clamp(20px, 3vw, 40px) 28px;
-  border-left: 1px solid var(--edge); background: linear-gradient(180deg, rgba(25, 27, 33, .7), rgba(18, 19, 24, 0) 70%); }
-.thing .uses .group + .group { margin-top: 20px; }
-.thing .uses .acts.column { display: grid; gap: 6px; }
-.thing .uses .acts.column .act { display: flex; width: 100%; }
-.thing .uses .group.risky .label { color: var(--ivory); }
-.thing .uses .group.risky .act::before { border-color: var(--ember); }
-.thing .uses .lead { font: italic 400 16px/1.45 var(--told); color: var(--dim); margin: 0 0 8px; }
-.thing .uses .acts.parts { display: flex; flex-wrap: wrap; gap: 8px; }
-.thing .uses .act.part { min-width: 6.5rem; justify-content: center; font: 500 14.5px/1.2 var(--do); letter-spacing: .06em; }
-.thing .away { margin: 26px 0 0; }
-/* Back from a thing, whole and quieter: dashed is for what cannot be done (see talk.css's leave). */
-.thing .away .act { display: flex; width: 100%; color: var(--dim); }
-
 /* ---- A road's line across the country (the country in bands, you on it). ---- */
 .strip { margin: 0; }
 .strip .ends { display: flex; justify-content: space-between; font: 500 11px var(--do); letter-spacing: .18em;
@@ -472,11 +442,6 @@
 .act.onward-act .n { font: 500 16px/1.25 var(--do); }
 .act.onward-act .r { font: 400 12.5px/1.35 var(--do); color: var(--dim); }
 .end-way:not(.back) .act.onward-act { align-items: flex-end; text-align: right; }
-@media (max-width: 1023px), (orientation: portrait) {
-  .thing { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
-  .thing .face { max-height: calc(var(--frame-h) * .5); padding-top: max(56px, env(safe-area-inset-top)); }
-  .thing .uses { padding-top: 16px; border-left: 0; border-top: 1px solid var(--edge); }
-}
 /* ---- The die on the table: a roll made outside a fight, as it fell. Its twenty faces in a row, those that would have
    done it lit, and the die come down on one, in gold when it did and in ember when it fell short: the road's own
    marker (.strip .you), not a widget. ---- */

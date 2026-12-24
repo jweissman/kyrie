@@ -173,8 +173,8 @@ export class MenuTree {
   }
   // One flat level outside a fight (AGENTS.md: "Unfolding menus only in a fight"; the owner's playtest, 26 November,
   // OR-1295: "Look at the bronze ring" had opened its acts beneath it): no row of the resting scene unfolds rows of its
-  // own. A thing looked at or someone talked to is a page of their own (Attending: the thing's page, the
-  // conversation), so its rows are that page's, never under its row here; any other row's rows (a way's obstacle, a
+  // own. A thing looked at is asked in place of the four (ThingAsked) and someone talked to in the conversation
+  // (Attending), so its rows are that question's, never under its row here; any other row's rows (a way's obstacle, a
   // fold of the company's acts) stand flat beside it, the fold itself gone; and no row carries rows.
   static readonly paged = /#(look|talk)$/;
   // A riddle's focus (the speaking door's words under the question it reads out whole) is asked in place of the four

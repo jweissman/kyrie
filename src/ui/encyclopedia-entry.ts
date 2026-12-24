@@ -27,9 +27,4 @@ export class EncyclopediaEntry {
     if (!told || Object.keys(told.unsupported ?? {}).length || (told.weapon && !told.slot)) { return undefined; }
     return { id: `item-${kind!.replace(/[^a-zA-Z0-9]+/g, '-')}`, name: told.name };
   }
-  // The page that opens it, beside the game (see EncyclopediaHtml.script); in play, its own page of the book over the
-  // game (EncyclopediaOverlay.address reads the id).
-  static href(entry: { id: string; name: string }): string {
-    return `encyclopedia/index.html?id=${encodeURIComponent(entry.id)}&q=${encodeURIComponent(entry.name)}`;
-  }
 }

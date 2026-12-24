@@ -107,7 +107,7 @@ export class SceneRail {
       <Glyphs.View id="someone" className="rail-glyph" />
     </button>;
   }
-  // The rail where the scene's own panel is not drawn (the map open over it, a thing looked at): the same list, the map's
+  // The rail where the scene's own panel is not drawn (the map open over it): the same list, the map's
   // mark pressed on the map and touched back to where the company is (the owner, 11 November: the map had had its own
   // bar of Map and Book across its top).
   static Books({ app, onMap }: { app: ReaderApp; alone?: boolean; onMap?: boolean }) {

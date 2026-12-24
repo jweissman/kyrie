@@ -54,7 +54,7 @@ export class FourWords {
     const journey = /^travel:/.test(a.command ?? a.choice);
     const charted = g && screen && journey ? Doable.one(g, screen, a.choice, a.command) : undefined;
     if (charted?.chart) { return { ...c, id: a.choice, label: charted.label, command: charted.does! }; }
-    // A look's acts are the thing's own page's (OR-1295: the frame's rows carry none), read from the scene.
+    // A look's acts are asked in place of the four (OR-1295: the frame's rows carry none), read from the scene.
     const kids = c.children ?? Attending.all(at.menu.scene?.subjects.flatMap(s => s.choices) ?? [])
       .find(k => k.id === c.id)?.children;
     if (c.focus || !kids?.length || !g || !screen) { return c; }

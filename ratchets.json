@@ -97,7 +97,7 @@
   "engine-word-reads.escaped": {"direction":"min","value":0},
   "engine-word-reads.semantic": {"direction":"min","value":9},
   "engine-word-reads.wide": {"direction":"min","value":116},
-  "frame-census": {"direction":"min","value":12},
+  "frame-census": {"direction":"min","value":11},
   "generated-kyr.campaign": {"direction":"min","value":1},
   "generated-kyr.kyr-lang": {"direction":"min","value":41},
   "generated-kyr.world": {"direction":"min","value":46},

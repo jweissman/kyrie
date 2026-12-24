@@ -13,7 +13,6 @@ import { Act, type Draw } from './act';
 import { Told } from './told';
 import { GlanceStage } from './glance';
 import { Raised } from './raised';
-import { ThingStage } from './thing-stage';
 import { ChoiceRow } from './choice-row';
 import { Fold } from '../../../src/presentation/fold';
 import { Guidance } from '../guidance';
@@ -192,8 +191,19 @@ export class PlaceStage {
       {c.focus && <p className="focus-said"><Told.Said text={c.focus} /></p>}
       {rest.length > 0 && <ul className="acts column unfolded">{rest.map(k => <li key={k.id}>
         <PlaceStage.Within choice={k} draw={draw} /></li>)}</ul>}
-      {alike.length > 0 && <ThingStage.Choices choices={alike} draw={draw} />}
+      {alike.length > 0 && <PlaceStage.Alike choices={alike} draw={draw} />}
     </div>;
+  }
+  // Choices alike: as a column, or, where they differ in one part only, that part of each in a row under what they
+  // share ("Press the word … on the casket: Starlight · Thunder · Darkness · Cloud").
+  static Alike({ choices, draw }: { choices: Choice[]; draw: Draw }) {
+    const shared = choices.some(c => c.children || c.note) ? undefined : Words.shared(choices.map(c => c.label));
+    if (!shared) { return <Act.List choices={choices} draw={draw} className="column" />; }
+    return <>
+      <p className="lead">{Typography.curl(`${shared.lead} … ${shared.tail}`.trim())}</p>
+      <ul className="acts parts">{choices.map((c, i) => <li key={c.id}><Act.View choice={c} draw={draw} className="part">
+        {Typography.curl(shared.parts[i]!)}</Act.View></li>)}</ul>
+    </>;
   }
   // A row inside an opener, marked by its own witnesses (Attest.within: what the opener is led for, found again on the
   // act that bears it), never the opener's (AT-07 §5 step 3: Act.List had drawn them with no indicator at all, so an

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { MenuTree } from '../../src/frame/menu-tree';
 import { QuestionAsked } from '../../src/frame/question-asked';
+import { Drawn } from '../support/drawn';
 import { QuestionMenu } from '../../src/frame/question-menu';
 import { TalkQuestion } from '../../src/frame/talk-question';
 import { SheetTree } from '../../src/frame/sheet-tree';
@@ -89,7 +90,7 @@ describe('one question on the frame', () => {
     expect(QuestionMenu.drawn(frame, 'company', [], { member: 'nobody' }).page)
       .toEqual(SheetMenu.character(t.screen, books!.company[first]!.sections, {}, books!.notes)!);
     const tablet = /^(.+)#look$/.exec(resting.choices.find(c => /tablet#look$/.test(c.id))!.id)![1]!;
-    expect(QuestionMenu.drawn(frame, 'here', [], { examined: tablet }).examined?.subject.id).toBe(tablet);
+    expect(Drawn.thing(frame, tablet).at(-1)?.label).toBe('Back');
     await Played.perform(t.session, `focus:talk:${t.screen.people[0]!.id}`);
     const talking = asked(t).frame;
     expect(QuestionMenu.drawn(talking, 'here', [])).toEqual(TalkQuestion.menu(talking)!);

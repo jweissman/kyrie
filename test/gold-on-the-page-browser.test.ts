@@ -89,7 +89,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the gold on the deployed page, from
       if (!gold && s.mode === 'talk' && await page.locator(GoldOnThePage.further).count()) {
         await page.click(GoldOnThePage.further); continue;
       }
-      if (!gold && ['talk', 'examine'].includes(s.mode)) { await d.away(); s = await d.inspect(); gold = await GoldOnThePage.gold(d, s); }
+      if (!gold && (s.mode === 'talk' || s.asking)) { await d.away(); s = await d.inspect(); gold = await GoldOnThePage.gold(d, s); }
       // No aim followed yet, and one offered to take up (a new life's first row): taken up, the gold is that aim's.
       if (!gold && !(s.aims ?? []).some(a => a.followed)) { gold = await GoldOnThePage.offered(d); }
       const mark = GoldOnThePage.mark(s);

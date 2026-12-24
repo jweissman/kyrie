@@ -15,7 +15,7 @@ export class ArmedRow {
   // The row offered now that is this act, wherever the question draws it.
   static row(command: string, question: Asked): Choice | undefined {
     const { resting, books, place, talk, fight } = question;
-    // The scene whole too: a thing's own page draws its acts from it, not from the menu's rows.
+    // The scene whole too: a thing's acts are asked from it, not from the menu's rows.
     const scene = resting?.scene;
     const lists: Choice[][] = [place?.rows ?? [], talk?.rows ?? [], resting?.choices ?? [],
       ...(resting?.sections ?? []).map((s: Section) => s.choices),
