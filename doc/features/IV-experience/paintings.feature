@@ -54,6 +54,12 @@ Feature: Paintings and portraits
     In: a sitter for whoever they fit
     Test: is never against their years, their looks or their people
 
+  @OR-11096
+  Scenario: Whoever no sitter fits is drawn by an old master of the years said of them, in their role or as they are met
+    Spec: test/small/sitters.test.ts
+    In: a sitter for whoever they fit
+    Test: leaves nobody to an old master of other years than are said of them
+
   Scenario: Every painted sitter is cut out of the dark, with no hard edge, to stand in any place (OR-8556)
     Spec: test/sitters-cut-images.test.ts
     In: the talk page's sitters, cut out

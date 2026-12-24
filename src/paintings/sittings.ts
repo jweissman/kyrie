@@ -300,11 +300,11 @@ export class Sittings {
     // A generated country's people are keyed by its world too: by id alone, the first town's innkeeper of every world
     // (region__s1_innkeeper) had been one face, the art-dealer's (CO-03).
     const key = id.startsWith('region__') ? `${campaign.readout.seed}:${id}` : id;
-    const masters = { ...asked, key, taken: at.taken, ...at.held ? { held: at.held } : {},
+    const seen = (at.seen ?? this.seen(campaign)).get(id) ?? [];
+    const masters = { ...asked, key, seen, taken: at.taken, ...at.held ? { held: at.held } : {},
       ...sole !== undefined ? { sole } : {} };
     // A sitter painted for the talk page first, where one fits (DR-379).
     const sitter = asked.own ? undefined : Sitters.of({ ...masters,
-      seen: (at.seen ?? this.seen(campaign)).get(id) ?? [],
       folk: this.member(campaign, id, at.creatures)?.raceId ?? '' });
     if (sitter) { return sitter; }
     // Their own people's portrait, else, where every one of them is taken in their country, the old masters' by their

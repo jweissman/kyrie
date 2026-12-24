@@ -20,6 +20,7 @@ import { AimNear } from '../aim-near';
 import { Guidance } from '../guidance';
 import { Pip } from './pip';
 import { Fold, type Leaf } from '../../../src/presentation/fold';
+import { RowAside } from './row-aside';
 import { ChoiceRow } from './choice-row';
 import { RowDepths } from './row-depths';
 import { SecondLook } from './second-look';
@@ -358,6 +359,12 @@ export class TalkStage {
             leaves={drawn(c)} gilded={gilded} pays={TalkFocus.pays(c, paying)} depth={depths?.[c.id]} />)}</ol>
     </>;
   }
+  // Who told of what is asked, and that it was asked already, beside the row's words as any row's aside is: whole, or
+  // where the row has no room for it not at all (OR-11097: "· aske" on a phone). A row asked again says so itself.
+  private static beside(c: Choice, words: string, asked?: boolean): ReactNode {
+    const said = [c.note, asked && !/\bagain\b/.test(words) ? 'asked' : ''].filter(Boolean).join(' · ');
+    return said && <RowAside.View>{`· ${Typography.curl(said)}`}</RowAside.View>;
+  }
   // depth: its three depths as the engine's question holds them (OR-2223): its intent drawn on a phone, its title and
   // why on a second look.
   static Reply({ choice: c, draw, number, asked, fresh, leaves, gilded = true, pays, depth }: { choice: Choice;
@@ -373,8 +380,8 @@ export class TalkStage {
         {/* What is said beside its number, wrapping beside it: on a phone a long one had gone under its number. */}
         <ChoiceRow.Act choice={c} draw={draw} number={number}
           {...bar ? { indicator } : {}} {...seen.look ? { look: seen.look } : {}} more={seen.more}
-          label={<span className="said">{Typography.curl(words)}{c.note && <small> · {Typography.curl(c.note)}</small>}
-            {asked && <small> · asked</small>}{pays && <span className="for-you sr-only">, for you</span>}</span>} />
+          label={<span className="said">{Typography.curl(words)}{pays && <span className="for-you sr-only">, for you</span>}</span>}
+          extra={TalkStage.beside(c, words, asked)} />
         {c.children && draw.open.has(c.id) && <ol className="opened-list">{c.children.map(k => <TalkStage.Reply key={k.id}
           choice={k} draw={draw} />)}</ol>}
       </li>
