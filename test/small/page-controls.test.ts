@@ -99,7 +99,7 @@ const rows: Record<string, string[]> = {
   // The end of a life: the engine's page, every row by its own id (EndingPage, OR-2416).
   'web/reader/stage/book-stage.tsx': ['action'],
   'web/reader/stage/fight-moves.tsx': ['attack', 'engage', 'words', 'panel', 'whom', 'move', 'more-moves', 'action'],
-  'web/reader/stage/glance.tsx': ['choice', 'aim-map', 'choice', 'choice'],
+  'web/reader/stage/glance.tsx': ['choice', 'aim-map', 'choice'],
   'web/reader/stage/lens-focused.tsx': ['defocus', 'lens-page', 'focus'],
   'web/reader/stage/next-pull.tsx': ['next'],
   'web/reader/stage/prologue-stage.tsx': ['answer', 'action'],

@@ -115,13 +115,12 @@
   right: var(--safe-x, var(--safe-r)); width: 44px; height: 44px; display: grid; place-items: center;
   font: 300 28px/1 var(--do); color: var(--dim); z-index: 6; }
 .close:hover, .close:focus-visible { color: var(--accent); outline: none; }
-/* In a conversation, or with one thing looked at, the book is a quiet mark beside the close. */
-.mode-talk .corner, .mode-examine .corner { right: calc(var(--safe-x, var(--safe-r)) + 48px);
+/* In a conversation, the book is a quiet mark beside the close. */
+.mode-talk .corner { right: calc(var(--safe-x, var(--safe-r)) + 48px);
   top: var(--safe-y, var(--safe-t)); width: 44px; min-height: 44px; padding: 0; justify-content: center;
   background: transparent; border-color: transparent; color: var(--dim); backdrop-filter: none; }
-.mode-talk .corner .corner-label, .mode-examine .corner .corner-label { display: none; }
-.mode-talk .corner:hover, .mode-examine .corner:hover { color: var(--accent); }
-.thing .face .when { margin: -2px 0 22px; }
+.mode-talk .corner .corner-label { display: none; }
+.mode-talk .corner:hover { color: var(--accent); }
 
 /* On an upright screen the painting takes whatever the conversation leaves, down to a quarter of the stage, and the
    conversation sits under it at the foot, as tall as what is in it (M17-44). */

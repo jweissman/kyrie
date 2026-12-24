@@ -58,8 +58,7 @@ describe('the cards\' faces', () => {
     CardWhole.open(CardFaces.of('the_fool')!, 'the Fool');
     expect(renderToStaticMarkup(createElement(CardWhole.View))).toContain('aria-modal="true"');
     CardWhole.close();
-    for (const f of ['web/reader/creation/draw-spread.tsx', 'web/reader/pack-grid.tsx',
-      'web/reader/stage/thing-stage.tsx']) {
+    for (const f of ['web/reader/creation/draw-spread.tsx', 'web/reader/pack-grid.tsx', 'web/reader/sheet-rows.tsx']) {
       expect({ f, drawn: readFileSync(f, 'utf8').includes('<CardFace.View picture=') }).toEqual({ f, drawn: true });
     }
     const css = readFileSync('web/reader/foundations.css', 'utf8');

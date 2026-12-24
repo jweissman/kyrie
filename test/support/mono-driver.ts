@@ -12,6 +12,8 @@ export interface MonoInspection {
   choices: ChoiceShape[]; selected?: string; trail: string[];
   // The engine's question at a place: the rows it asks (PlaceQuestion), a row the four draw from inside an opener too.
   asked?: ChoiceShape[];
+  // The thing, or the riddle, asked in place of the four, where one is (Focus.asking).
+  asking?: string;
   combat?: { ours: boolean; outcome: string | null; actorName: string; foes: { name: string; hp: number }[] };
   log: { title: string; lines: string[] }[]; party?: { name: string; hp: number }[]; pending: boolean; error: string;
   talk?: { kind: string; text: string }[];
@@ -346,12 +348,9 @@ export class MonoDriver {
       if (await this.asks(drawn, id)) { await this.click(drawn); }
       return 'page';
     }
-    // Looking at a thing, an act it does not hold is reached by turning back from it first, as a player does (OR-8924:
-    // the prop's drawer stays open on what pushing the bar did, Turn back its one row, and the way up to the drift's
-    // mouth is the place's).
-    if (state.mode === 'examine' && !await this.page.locator(`.intentions [data-choice="${id}"]`).count()) {
-      await this.away();
-    }
+    // Of a thing asked in place of the four (OR-8669), an act it does not hold is reached by turning back from it
+    // first, as a player does (OR-8924: the way up to the drift's mouth is the place's).
+    if (state.asking && !await this.page.locator(`.intentions [data-choice="${id}"]`).count()) { await this.away(); }
     // A thing whose few acts the four draw flat, each its own row in its own words (GlanceStage.flat: the pinch-bar the
     // badger's scrapings turn up, its look among the choices and "Collect an old miner's pinch-bar" drawn in its place,
     // OR-8924): its one act drawn is pressed where the thing's own row is not.
@@ -576,7 +575,7 @@ export class MonoDriver {
     }
     if (button && this.pointer) { await this.click(button); return; }
     // A conversation has no × (its leave is its last row): Escape turns away from it, as from anything opened.
-    if (button || ['talk', 'examine'].includes((await this.inspect()).mode)) { await this.key('Escape'); }
+    if (button || this.turned(await this.inspect())) { await this.key('Escape'); }
   }
   // Out of a sheet (the character, the notes) to the scene, page by page as its Back row goes (SheetPage.back): what
   // they carry, opened by I, is a page of the character's.
@@ -585,8 +584,10 @@ export class MonoDriver {
   }
   // Out of a conversation or a thing looked at, back to the place: taking leave, or turning away.
   async away() {
-    for (let i = 0; i < 3 && ['talk', 'examine'].includes((await this.inspect()).mode); i++) { await this.back(); }
+    for (let i = 0; i < 3 && this.turned(await this.inspect()); i++) { await this.back(); }
   }
+  // Whether attention is turned from the place: to someone talked to, or a thing asked in place of the four.
+  private turned(s: { mode: string; asking?: string }): boolean { return s.mode === 'talk' || !!s.asking; }
   // A book opened as a player would: by its key, or, by pointer, from the book in the corner and then its tab.
   async mode(key: string) {
     // The map and the journal's pages are earned (OR-1245): a spec that opens one stands on the earned stage.

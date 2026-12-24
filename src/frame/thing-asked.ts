@@ -23,9 +23,13 @@ export class ThingAsked {
     delete row.children;
     return row;
   }
-  // What asks by this id: a thing's look, a way's riddle.
+  // What asks by this id: a thing's look, a way's riddle; and an animal's or a creature's, whose acts are rows of the
+  // scene and which only its likeness looks at.
   static opener(menu: Scened, id: string): Choice | undefined {
-    const scene = menu.scene;
+    const scene = menu.scene, x = scene.subjects.find(s => `${s.id}#look` === id);
+    if (x?.choices.length && ['animal', 'creature'].includes(x.kind)) {
+      return { id, label: `Look at ${x.name}`, tone: 'thing', children: x.choices };
+    }
     const tops = [...scene.subjects.flatMap(x => x.choices), ...scene.near, ...scene.far, ...scene.you];
     return Attending.all(tops)
       .find(c => c.id === id && (c.focus || this.look.test(c.id)) && c.children?.length);

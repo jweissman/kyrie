@@ -583,16 +583,7 @@ export class GlanceStage {
           data-next={app.state.frame?.leaf.glance?.after?.next?.choice === a.choice || undefined}>
           {/* One row, as every choice is (see ChoiceRow): its one indicator, neutral where it is nothing in
               particular. */}
-          {/* A thing's look among the four opens what can be done with it in place, under it, as the things lens does:
-              chosen, it had turned the page to the thing, and done there the thing's page had stayed with only Back
-              on it (Low Water's channel head, What Tessary Owes's notice). */}
-          {(c.focus || (/#look$/.test(c.id) && !c.command)) && c.children?.length ? <ChoiceRow.Button className={`led-act${tone ? ` tone-${tone}` : ''}`}
-            data={{ action: 'choice', choice: c.id }} act={c.id} expanded={draw.open.has(c.id)} number={i + 1}
-            onClick={() => app.setState({ open: draw.open.has(c.id) ? app.state.open.filter(o => o !== c.id)
-              : [...app.state.open, c.id] })}
-            {...parts}
-            label={Typography.curl(label)} {...note ? { aside: GlanceStage.aside(note) } : {}} />
-          : !draw.index.has(c.id) ? <ChoiceRow.Button className={`led-act${tone ? ` tone-${tone}` : ''}`}
+          {!draw.index.has(c.id) ? <ChoiceRow.Button className={`led-act${tone ? ` tone-${tone}` : ''}`}
             data={{ action: 'choice', choice: c.id }} act={c.id} onClick={() => app.choose(c)} number={i + 1}
             {...parts}
             label={Typography.curl(label)} {...note ? { aside: GlanceStage.aside(note) } : {}}

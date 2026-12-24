@@ -28,8 +28,8 @@ export class MonoHour {
     this.d = new MonoDriver(page);
   }
   static readonly rows = '#page .choice-row, .shell .choice-row';
-  // The pages where the company stands somewhere: a place, a talk there, a thing looked at, a fight, a book over it.
-  static readonly placed = new Set(['explore', 'talk', 'examine', 'combat', 'journal', 'party', 'pack', 'story', 'map']);
+  // The pages where the company stands somewhere: a place, a talk there, a fight, a book over it.
+  static readonly placed = new Set(['explore', 'talk', 'combat', 'journal', 'party', 'pack', 'story', 'map']);
   async mode(): Promise<string> { return (await this.d.inspect()).mode; }
   async census(at: string): Promise<MonoPage> {
     await this.page.mouse.move(0, 0);

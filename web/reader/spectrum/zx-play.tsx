@@ -20,8 +20,8 @@ import { ZxPages } from './zx-pages';
 import { ZxPainting } from './zx-painting';
 
 // Play in the Spectrum's templates (OR-2222): the scene (the place's painting, what came of the last act and the place
-// in a few sentences, the engine's four and Something else…: the place's question, PlaceQuestion), talk (the one
-// talked with in their likeness, the exchange's last lines, the talk's question) and a thing looked at (its acts).
+// in a few sentences, the engine's four and Something else…: the place's question, PlaceQuestion), and talk (the one
+// talked with in their likeness, the exchange's last lines, the talk's question).
 // Each row's words its intent where the engine carries its depths, its one colour cell the first tone of its marks;
 // taken by app.choose as the painted page takes it; a grave act said first and done when chosen again, which is
 // chosen once the session's (Question.armed, OR-2802) and its words the engine's (Grave.said).
@@ -65,13 +65,14 @@ export class ZxPlay {
     // the person lens a mark of the console line, as it is one of the painted page's rail.
     const listed = asked ? PlaceQuestion.drawn(asked).filter(c => c !== asked.self) : app.menu.choices;
     const rows = listed.map(c => ZxPlay.row(app, c, { ...asked ? { marks: asked.marks } : {}, depths }));
+    const focus = frame.question?.focus, asking = focus?.kind === 'place' && focus.asking || '';
     const armed = frame.question?.armed, lit = armed ? Math.max(0, listed.findIndex(c => c.command === armed.command)) : 0;
     // The place's question a page at a time, the engine's (PlaceQuestion: four rows at most, OR-8098): drawn as it is,
     // never paged again.
-    return { kind: 'scene', id: `scene:${frame.screen.elapsed}:${frame.screen.place.id}:${asked?.page.at ?? 0}`,
+    return { kind: 'scene', id: `scene:${frame.screen.elapsed}:${frame.screen.place.id}:${asked?.page.at ?? 0}:${asking}`,
       ...asked ? { paged: true } : {},
       ...ZxPlay.head(app, frame), ...ZxPlay.toast(frame), ...ZxPlay.picture(frame), rows, lit, ...ZxPlay.rail(app, frame),
-      lines: ZxPlay.told(app, frame), ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} };
+      lines: [...ZxPlay.told(app, frame), ...ZxPlay.lines('says', asked?.says ? [asked.says] : [])], ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} };
   }
   // The person lens (RailMarks), the one lens the Spectrum turns to by a mark: the others' acts are the diamond's to say.
   static rail(app: ReaderApp, frame: Frame): Pick<ZxParts, 'rail'> {
@@ -124,15 +125,4 @@ export class ZxPlay {
       ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} };
   }
   static readonly heard = 6;
-  // A thing looked at: what it is, and what can be done to it, and back.
-  static examined(app: ReaderApp): ZxParts {
-    const s = app.state, frame = s.frame!, ex = app.menu.examined!;
-    const choices = [...ex.groups.flatMap(g => g.choices), ex.back];
-    return { kind: 'scene', id: `thing:${ex.subject.id}:${frame.screen.elapsed}`, ...ZxPlay.head(app, frame),
-      ...ZxPlay.toast(frame),
-      ...ZxPlay.picture(frame), title: ZxPages.plain(ex.subject.name),
-      lines: (ex.subject.says ?? []).map(t => ({ text: ZxPages.plain(t) })),
-      rows: choices.map(c => ZxPlay.row(app, c, { marks: frame.question?.marks?.rows ?? {}, depths: undefined })), lit: 0,
-      back: app.back, ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} };
-  }
 }

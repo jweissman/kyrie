@@ -1,4 +1,3 @@
-import { SceneRail } from './scene-rail';
 import { PlaceMark } from './place-mark';
 import { AimSaid } from '../../../src/presentation/aim-said';
 import type { Frame } from '../../../src/creation/protocol';
@@ -11,7 +10,6 @@ import { Toasts } from '../../../src/presentation/toasts';
 import { PlanView } from '../plan-view';
 import { WorldStage } from './world-stage';
 import { TalkStage } from './talk-stage';
-import { ThingStage } from './thing-stage';
 import { FightStage } from './fight-stage';
 import { BookStage } from './book-stage';
 import { HeroPage } from '../hero-page';
@@ -19,12 +17,12 @@ import { Held } from './held';
 import { PrologueStage } from './prologue-stage';
 import { Depth } from '../../../src/presentation/depth';
 
-export type Mode = 'prologue' | 'explore' | 'talk' | 'examine' | 'combat' | 'book' | 'fallen';
+export type Mode = 'prologue' | 'explore' | 'talk' | 'combat' | 'book' | 'fallen';
 
 // Play, one composition at a time, chosen by what the player is attending to: a place (the page of it, with who and
-// what is there and the ways out), a road (the line across the country), someone spoken with (their painting when
-// one fits, and the conversation), one thing looked at (the thing set large), a fight (the two sides and what just
-// passed between them), or a book (the character, notes, the pack, the map, the story). Every one is on the same
+// what is there and the ways out, and what one thing there asks in place of the four), a road (the line across the
+// country), someone spoken with (their painting when one fits, and the conversation), a fight (the two sides and what
+// just passed between them), or a book (the character, notes, the pack, the map, the story). Every one is on the same
 // white page; the dark, the night and the deep are told, not painted over it. Nothing stands across any of them but
 // the book in the corner, which opens the books (the owner's interim report: a bar of utilities across every page,
 // a conversation's too, had made play a web application). Before all of them in a new game is its opening, over the
@@ -37,14 +35,12 @@ export class Stage {
         {/* In the scene first, the map and the book are on its rail (see SceneRail). Not in a conversation: it recedes
             (OR-149), and the rail had stood over its words, faded over the reply on a phone and over the wares
             (OR-503: nothing floats over text); M and C still open them. */}
-        {mode === 'examine' && <SceneRail.Books app={app} alone />}
         <div className="intentions" data-region="choices">
           {mode === 'prologue' && <PrologueStage.View app={app} />}
           {mode === 'fallen' && <BookStage.Ending app={app} />}
           {mode === 'combat' && <FightStage.View app={app} />}
           {mode === 'book' && (s.view === 'hero' ? <HeroPage.View app={app} /> : <BookStage.View app={app} />)}
           {mode === 'talk' && menu.talk && <TalkStage.View app={app} talk={menu.talk} />}
-          {mode === 'examine' && menu.examined && <ThingStage.View app={app} examined={menu.examined} />}
           {mode === 'explore' && <WorldStage.View app={app} />}
         </div>
       </div>
@@ -56,7 +52,6 @@ export class Stage {
     if (held) { return held; }
     if (s.view !== 'here') { return 'book'; }
     if (app.attention.kind === 'person' && menu.talk) { return 'talk'; }
-    if (app.attention.kind === 'thing' && menu.examined) { return 'examine'; }
     // A road is open country like any other (the owner, 4 November, night: no road page apart from the hex): on the
     // map when come to, and entered to deal with whatever stopped the journey there.
     return 'explore';

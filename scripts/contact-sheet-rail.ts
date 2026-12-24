@@ -33,6 +33,13 @@ export class SheetRail {
     });
     const back = page.locator('ol.led [data-choice="place:back"]').first();
     if (await back.count()) { await back.click(); await d.settle(); }
+    // A thing of several acts looked at (OR-9300): asked in place of the four in the one frame, its words over them,
+    // Back the last of them.
+    await cam.step('thing', 'A thing looked at: its words, its acts and Back, in the one frame', async () => {
+      await page.locator('ol.led [data-choice$="#look"]').first().click(); await d.settle();
+      await page.waitForSelector('ol.led [data-choice="place:back"]');
+    });
+    await d.away();
     // Yourself pressed (the person lens's page): its one glyph lit, its rows, Back to the four.
     await cam.step('yourself', 'Yourself pressed: the person lens\'s page, its glyph on', async () => {
       await SheetRail.yourself(page, d);

@@ -13,7 +13,6 @@ import { Guidance } from '../guidance';
 import { GlanceStage } from './glance';
 import { PlaceStage } from './place-stage';
 import { SceneSurface } from './scene-surface';
-import { ThingStage } from './thing-stage';
 import { Told } from './told';
 
 // One thing at hand: what it is, what is said of it, and what can be done with it (opened from the groups that hold
@@ -80,7 +79,7 @@ export class AtHand {
     const kept = [...scene.subjects, ...scene.still ?? []].filter(x => x.kind === 'thing' && !x.danger);
     const things = kept.filter(x => AtHand.real(x, told)).map(x => {
       const opener = x.choices.find(c => /#look$/.test(c.id));
-      return { id: x.id, name: x.name, ...x.note ? { note: x.note } : {}, seen: ThingStage.seen(situation, x.name, x.about),
+      return { id: x.id, name: x.name, ...x.note ? { note: x.note } : {}, seen: AtHand.sight(situation, x.name, x.about),
         choices: opener?.children ?? x.choices, opens: opener ? [opener.id] : [] };
     });
     // What is on a way off this place, to be done to (a tripwire, a padlock, a portcullis, a door's words): each a
@@ -122,6 +121,14 @@ export class AtHand {
       choices: plants.flatMap(p => p.choices), opens: plants.flatMap(p => p.opens) };
     const at = held.indexOf(plants[0]!);
     return [...held.slice(0, at).filter(h => !plants.includes(h)), group, ...held.slice(at).filter(h => !plants.includes(h))];
+  }
+  // What can be seen of it: what is said of it where it stands, and what the place says of it by name, sentence by
+  // sentence (a notice nailed up in a taproom is that sentence, not the taproom's colliers and stair).
+  static sight(situation: string[], name: string, about?: string): string[] {
+    const bare = name.replace(/^(the|a|an|some) /i, '').toLowerCase();
+    const said = situation.flatMap(p => p.match(/[^.!?]+[.!?]+['’”]?(\s|$)/g) ?? [p]).map(t => t.trim())
+      .filter(t => t.toLowerCase().includes(bare) && !(about && about.includes(t)));
+    return [...about ? [about] : [], ...said.length ? [said.join(' ')] : []];
   }
   // Whether a thing has something real to show or do (the owner's own play, 7 November: Look… "has never shown anything
   // but 'it is what it seems'", a cart, a lockup door and a bill each offered for a close look that found nothing): an
