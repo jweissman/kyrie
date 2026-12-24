@@ -50,6 +50,32 @@ describe('a template section read by its declarations', () => {
     expect(reads(() => fields(section, { ...b, id: 'tx3', fact: q('A pedlar.') }))).toBe(0);
   });
 });
+// The ids a generator writes into a piece of Kyr put in as it is are a world's, and holes with the rest (OR-1138): a
+// declaration read for one world's is known in the next, whichever gate, town or person its condition names, and is
+// the field its filled text parses to. What the piece says otherwise (its numbers, its relations) is read as it is.
+describe('a piece put in as it is, with a world\'s ids in it', () => {
+  const store = ParseCache.store;
+  beforeAll(() => { ParseCache.store = undefined; });
+  afterAll(() => { ParseCache.store = store; });
+  const lines = ['  Observe {id}_said at {town}_green as sign when {!hail} and not {id}_led(party) "A sign.".',
+    '  Objective {id}_led when {hail} toward {to} {!aim}.', '  Passage {id}_way "a way" is path between {to} and {town}_green {!long}.'];
+  const of = (n: number) => ({ id: `pc${n}`, town: `s${n}`, to: `w${n}`, aim: '"Go to {w1_hall}."', long: 'taking 2 hours',
+    hail: `s${n}_hail(party) and (been(party, gate_a${n}) or been(party, way_a${n}))` });
+  it('fills as its filled text parses, the grammar asked nothing for the next world\'s', () => {
+    expect(fields(lines, of(1))).toEqual(parsed(lines, of(1)));
+    expect(reads(() => fields(lines, of(2)))).toBe(0);
+    expect(fields(lines, of(2))).toEqual(parsed(lines, of(2)));
+  });
+  it('says what each piece says, and reads again for one that says something else', () => {
+    const v = of(3);
+    for (const piece of [`knows(party, w3_named) and ${v.hail}`, 'not together(s3_merchant, party)',
+      'hour(clock) >= 12 and at(party, s3_green)']) {
+      const said = { ...v, hail: piece };
+      expect(fields([lines[0]!], said)).toEqual(parsed([lines[0]!], said));
+    }
+    expect(reads(() => fields(lines, { ...of(4), long: 'taking 40 minutes' }))).toBe(1);
+  });
+});
 // Several declarations on one line (`Initially Assert a(x). Initially Assert b(x).`) are that line's values together,
 // each the field its text parses to, and the line kept as one: what follows keeps its line, and the file put back
 // whole is the filled text (ModuleSource.parted, .whole).

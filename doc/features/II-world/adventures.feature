@@ -1614,3 +1614,9 @@ Feature: Adventures and their endings
     Spec: test/features/world/the-town-leads-out.pin.test.ts
     In: World › The town leads out
     Test: a life on talirawe with the map carried is led by the page to no way beyond the hex
+
+  @OR-10932
+  Scenario: A start is made with the same heads throughout, though a file of the tree changes meanwhile (OR-10932)
+    Spec: test/small/heads-file.test.ts
+    In: the heads kept for a tree
+    Test: are the same to one process however the tree changes under it, and none of another process's tree

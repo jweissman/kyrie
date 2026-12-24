@@ -1,0 +1,162 @@
+> look
+> shot
+> press Set out now
+> press Go on
+> shot
+> look
+> press Go on
+> shot
+> press Turn your back
+> press Strike a match
+> press Ask Wenna how
+> press Take your leave
+> press Bank the fire
+> press Take Kell
+> press To the wheel
+> press Cut Aled
+> press Gather up
+> shot
+> press Attack the race rats
+> press Let Tam fight this turn
+> key t
+> key t
+> press Go on
+> press Take the iron bar
+> press Lever up
+> press Cut the bell-rope
+> press Ask Wenna about Morrow
+> press Up to the mill yard
+> press Attack Captain Morrow
+> press Whole fight
+> press Back to now
+> key t
+> key t
+> key t
+> key t
+> key t
+> press Other
+> key Escape
+> key t
+> key t
+> key t
+> key t
+> key t
+> key t
+> key t
+> key t
+> key t
+> key t
+> key t
+> key t
+> press Go on
+> shot
+> press To the old air shaft
+> press Into the old workings
+> press Tam: light your candle
+> press Collect a string
+> press To the old stope
+> press To the crossing
+> press Attack a blasting charge
+> press Attack the bats
+> key t
+> key t
+> key t
+> key t
+> key t
+> key t
+> press Go on
+> press To the head of the winze
+> key t
+> key t
+> key t
+> key t
+> key t
+> key t
+> press Go on
+> press Look at a damp
+> press Unstrap
+> press The compass
+> press Down to the foot
+> shot
+> press To the haulage way
+> press To the shaft bottom
+> press Ask Gilbert to come
+> press Take your leave
+> press The compass
+> press To the Delvers
+> press To the long haulage
+> press To the sealed stair
+> press Study the mural
+> press Break the wall down
+> press Down to the foot of the stair
+> press Attack the wood golem
+> shot
+> press Attack the wood golem
+> key t
+> key t
+> press Flee
+> press Go on
+> press The compass
+> press To the long haulage
+> press The compass
+> press The compass
+> press To the Delvers
+> press Out to the market
+> press Out to the market
+> press The compass
+> press More
+> press More
+> press More
+> press To the mill yard
+> press Your character
+> press #1
+> press To Arannis
+> press Ask about your sister
+> press Take your leave
+> press Claim from Arannis
+> press The compass
+> press Take your leave
+> press To the old air shaft
+> press The compass
+> press Search here
+> press Collect your sister
+> press The compass
+> press The lenses
+> press The lenses
+> press More
+> press More
+> press The compass
+> press More
+> press More
+> press More
+> press Down to the sealed stair
+> press Tam: light your torch
+> press Go on to the sealed stair
+> press Attack the sturdy bear
+> key t
+> key t
+> key t
+> key t
+> key t
+> key t
+> key t
+> key t
+> key t
+> key t
+> press Attack with
+> press Attack with
+> press Attack with
+> press Attack with
+> press Go on
+> press Go on to the sealed stair
+> press Out to the market
+> press Go on to the market
+> press To the shrine of Arawn
+> press Talk to Dayereth
+> press Something else
+> press Something else
+> press Trade
+> press Take a pallet
+> press Have Tam take Bearing
+> press Have Wenna Hale take Slight
+> press Take up this aim

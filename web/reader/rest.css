@@ -41,6 +41,8 @@
 .told-col .first-goal .label { color: #DDD6CB; }
 .told-col .first-goal .label { display: block; margin-bottom: 2px; font: 500 11px/1.4 var(--do); letter-spacing: .2em;
   text-transform: uppercase; color: var(--dim); }
+/* What a grave act chosen once asks (Told.Asked), the newest thing told, in the telling's own ink. */
+.told-col .asked-said { margin: .4em 0 .2em; font: 500 15.5px/1.5 var(--told); color: var(--ivory); }
 .told-col .next-pull { margin: .6em 0 .8em; font: 400 15px/1.5 var(--told); color: var(--ivory); }
 .told-col .next-pull .at { color: var(--dim); }
 .told-col .came { margin: 0 0 .7em; font: 400 15px/1.5 var(--told); color: var(--dim); }
@@ -668,10 +670,25 @@
    line like a stroke through it). */
 .shell.scene-full .world-page.scale-scene .focus > .glance > .told-col:is([data-more], [data-above]) {
   mask-image: none; -webkit-mask-image: none; }
+/* The band is as tall as the line it would cut (Scrolled.whole), so that a line is shown whole or not at all, and holds
+   the sign that the telling goes on, at the foot and at the head: a small chevron in the meta ink, no Atlas colour
+   (OR-10892). A sticky band keeps within the column's padding, so it is set back over it (--pad-foot, --pad-head), to
+   the column's very edge: a sliver of the next line had shown past it. */
+.shell.scene-full .world-page.scale-scene .focus > .glance > .told-col { --sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='M2 1.5l5 5 5-5' fill='none' stroke='%23ECE6D9' stroke-opacity='.8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.shell.scene-full .world-page.scale-scene .focus > .glance > .told-col[data-more]::after,
+.shell.scene-full .world-page.scale-scene .focus > .glance > .told-col[data-above]::before {
+  content: ''; position: sticky; z-index: 1; display: block; pointer-events: none;
+  background: var(--sign) no-repeat 50% calc(100% - 3px) var(--ground); }
 .shell.scene-full .world-page.scale-scene .focus > .glance > .told-col[data-more]::after {
-  content: ''; position: sticky; z-index: 1; display: block; height: 14px; pointer-events: none;
-  bottom: 0; margin: 0 0 -14px; background: linear-gradient(0deg, var(--ground) 20%, transparent); }
+  bottom: calc(-1 * var(--pad-foot, 0px)); height: var(--cut-foot, 14px); margin: 0 0 calc(-1 * var(--cut-foot, 14px)); }
+.shell.scene-full .world-page.scale-scene .focus > .glance > .told-col[data-above]::before {
+  top: calc(-1 * var(--pad-head, 0px)); height: var(--cut-head, 14px); margin: 0 0 calc(-1 * var(--cut-head, 14px));
+  transform: scaleY(-1); }
 @media (max-width: 899px), (orientation: portrait) {
+  /* All that is told, as far as three tenths of the screen, the head giving way (HeadYield), never less than its
+     newest paragraph. */
+  .shell.scene-full .world-page.scale-scene .focus > .glance > .told-col {
+    min-height: max(min(var(--newest, 0px), 46dvh), min(var(--told, 0px), 30dvh)); }
   /* The telling's own square keeps its padding on a phone (a rule above sets the column's sides to nothing, for the
      panel's box it no longer has). */
   .shell.scene-full .world-page.scale-scene .focus > .glance > .told-col { padding: 12px 14px; }
@@ -713,8 +730,8 @@
 /* ---- The place's head gives way, never the rows nor the newest telling (OR-8718, the lead's call of 19 December; see
    HeadYield, which measures and chooses). Where the panel stands under the head, it is never less tall than what it
    must hold (--need: the newest paragraph whole and the rows under it), up to the zone's top; and where the head as it
-   is would stand in that room, it is set smaller (compact), then to its name, where and how deep, and the purse
-   (least), then lifted into the band over the safe zone, which nothing touched is in (lifted); as wide as what stands
+   is would stand in that room, it is set smaller (compact), then to its name, where, when and how deep, and the purse
+   (least; the hour stays in the heading once said, OR-9898), then lifted into the band over the safe zone, which nothing touched is in (lifted); as wide as what stands
    beside it leaves (--head-w), and at the very last cut at its foot (--head-h). The painting stays whole behind. Read
    from the page as HeadYield measures it (data-over: the head over the panel, as on a phone or an upright tablet),
    not from a size. ---- */
@@ -750,4 +767,4 @@
   line-height: 1.4; min-height: 1.4em; }
 .shell.scene-full .world-page.scale-scene[data-head] > .world-bar .sky-sense { margin-top: 2px; }
 .shell.scene-full .world-page.scale-scene:is([data-head="least"], [data-head="lifted"]) > .world-bar
-  :is(.chapter, .when .hour, .stage-aim, .sky-sense) { display: none; }
+  :is(.chapter, .stage-aim, .sky-sense) { display: none; }

@@ -4,6 +4,7 @@ import { EngineTakeUp } from '../../web/engine/engine-take-up';
 import { AttentionReads } from '../../src/presentation/attention-reads';
 import { Narrator } from '../../src/presentation/narrator';
 import { ScreenModel } from '../../src/ui/screen-model';
+import { HexBoundary } from '../../src/hex-boundary';
 import type { PlaySession } from '../../src/session/play-session';
 
 // What the next page reads is worked out while the player reads, a step at a time (OR-7614): in one piece it had kept a
@@ -15,13 +16,13 @@ describe('what the next page reads, worked out ahead', () => {
   const taken = (s: PlaySession) => ({ campaign: s.campaign, soon: () => Promise.resolve(true),
     charging: () => () => undefined }) as unknown as PlaySession;
   const watched = () => ({ ready: spyOn(AttentionReads, 'ready'), cast: spyOn(EngineTakeUp, 'cast'),
-    built: spyOn(ScreenModel, 'build'), told: spyOn(Narrator, 'leaf') });
+    built: spyOn(ScreenModel, 'build'), told: spyOn(Narrator, 'leaf'), doors: spyOn(HexBoundary, 'ready'),
+    names: spyOn(EngineTakeUp, 'sorted') });
   it('is all read where no one presses, the casting among it', async () => {
     const t = await Tiny.start(yard, { horizon: [] }), seen = watched();
     try {
       await new EngineTakeUp(() => ({ toward: [] }), () => undefined).soon(taken(t.session));
-      expect([seen.ready, seen.cast, seen.built, seen.told].map(x => x.mock.calls.length > 0))
-        .toEqual([true, true, true, true]);
+      expect(Object.values(seen).map(x => x.mock.calls.length > 0)).toEqual(Object.values(seen).map(() => true));
     } finally { Object.values(seen).forEach(x => { x.mockRestore(); }); }
   });
   it('stops after the step under way where one is pressed', async () => {

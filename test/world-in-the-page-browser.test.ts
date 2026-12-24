@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import type { Browser } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
+import { RunnerSpeed } from './support/runner-speed';
 import type { AheadIndex } from '../web/engine/first-kept';
 import kept from './world-in-the-page.json';
 
@@ -37,6 +38,9 @@ interface Mono { kyrieMono: { inspect(): { pending: boolean; first?: string; err
   receipts(): Promise<unknown[]> } }
 class InThePage {
   static readonly slack = 0.5;
+  // Beta's target for a life begun, in ms from Play (BRIEF §4), its runner's own speed read out where it is slower than
+  // CI's usual: held for a world made ahead, to its first press answered. A world drawn is far from it (OR-10800).
+  static readonly begun = 1500;
   // Each message between the page and its worker, timed in the page (its kind, and for a reply, the request's).
   // A function expression, as the page is given it (a method's text is no expression).
   static readonly hook = function hook(): void {
@@ -171,14 +175,16 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('A new world in the page', () => {
     await rm(site, { recursive: true, force: true });
   });
   it.each(['ahead', 'unkept', 'drawn'] as const)('%s', async how => {
-    const rs: Run[] = [], pressed: Pressed[] = [];
+    // The runner's own speed, read before the runs and after (RunnerSpeed), and said with them.
+    const rs: Run[] = [], pressed: Pressed[] = [], runner = [await RunnerSpeed.read(browser)];
     for (let i = 0; i < runs; i++) {
       const r = await InThePage.run(browser, servers[how].port!);
       rs.push(r.run); pressed.push(r.pressed);
     }
+    runner.push(await RunnerSpeed.read(browser));
     const said = InThePage.said(rs), baseline = InThePage.baseline(how);
     console.log(`IN THE PAGE ${how} ${JSON.stringify(said)} totals=${JSON.stringify(rs.map(r => r.total))} `
-      + `baseline=${baseline} pressed=${JSON.stringify(pressed[0])}`);
+      + `baseline=${baseline} runner=${JSON.stringify(runner)} pressed=${JSON.stringify(pressed[0])}`);
     // Every press answered by the engine; and the kept frame the one the engine then told.
     for (const p of pressed) {
       expect(p).toMatchObject({ act: expect.any(String), error: '' });
@@ -190,6 +196,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('A new world in the page', () => {
     // The first press on the kept frame, held apart: a frame drawn sooner is never read as a press answered sooner.
     if (how === 'ahead') {
       expect(said.answered).toBeLessThanOrEqual(InThePage.baseline('answered') * (1 + InThePage.slack));
+      expect(RunnerSpeed.steadied(said.answered, runner)).toBeLessThan(InThePage.begun);
     }
   }, 900000);
   it.each(['ahead', 'unkept'] as const)('the opening, as a player has it: %s', async how => {

@@ -70,16 +70,23 @@ export class DeclarationSites {
   }
   private since(before: Counts,
     of: (ns: SymbolNamespace, name: string) => { span: number; lowered: boolean } | undefined) {
-    const m = this.module, lists: [SymbolNamespace, string[]][] = [['entity', m.entities.map(e => e.id)],
-      ['person', (m.people ?? []).map(p => p.id)],
-      ['relation', m.relations.map(r => r.name)], ['measure', m.measures.map(r => r.name)],
-      ['query', m.queries.map(q => q.name)], ['kind', m.kinds], ['act', m.actions.map(a => a.id)],
-      ['verb', (m.verbs ?? []).map(v => v.name)],
-      ['rule', (m.rules ?? []).map(r => r.id)], ['observation', (m.observations ?? []).map(o => o.id)],
-      ['objective', (m.objectives ?? []).map(o => o.id)], ['pursuit', (m.pursuits ?? []).map(p => p.id)],
-      ['staging', (m.stagings ?? []).map(s => s.id)]];
+    // Each list read from where it had come to: named whole at every declaration, a long file's had been read through
+    // as many times as it has declarations.
+    const m = this.module, lists: [SymbolNamespace, string[]][] = [
+      ['entity', m.entities.slice(before.entity).map(e => e.id)],
+      ['person', (m.people ?? []).slice(before.person).map(p => p.id)],
+      ['relation', m.relations.slice(before.relation).map(r => r.name)],
+      ['measure', m.measures.slice(before.measure).map(r => r.name)],
+      ['query', m.queries.slice(before.query).map(q => q.name)], ['kind', m.kinds.slice(before.kind)],
+      ['act', m.actions.slice(before.act).map(a => a.id)],
+      ['verb', (m.verbs ?? []).slice(before.verb).map(v => v.name)],
+      ['rule', (m.rules ?? []).slice(before.rule).map(r => r.id)],
+      ['observation', (m.observations ?? []).slice(before.observation).map(o => o.id)],
+      ['objective', (m.objectives ?? []).slice(before.objective).map(o => o.id)],
+      ['pursuit', (m.pursuits ?? []).slice(before.pursuit).map(p => p.id)],
+      ['staging', (m.stagings ?? []).slice(before.staging).map(s => s.id)]];
     for (const [namespace, names] of lists) {
-      for (const name of names.slice(before[namespace])) {
+      for (const name of names) {
         const site = of(namespace, name);
         if (site) { this.declared.push({ namespace, name, ...site }); }
       }

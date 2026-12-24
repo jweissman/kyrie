@@ -136,11 +136,33 @@ export class TemplateShapes {
       if (typeof v !== 'string') { out += t; continue; }
       if (/qz\d+zq|90909/.test(v)) { return undefined; }
       if (m[4] && worded && !quoted && this.literal.test(v)) { out += `"${hole(JSON.parse(v) as string, false)}"`; continue; }
-      if (m[4]) { out += v; quoted = this.quoting(v, quoted); continue; }
-      out += this.put(v, quoted, [out.at(-1) ?? '', line[last] ?? ''], hole);
+      if (m[4]) {
+        out += worded && !quoted ? this.piece(v, [out.at(-1) ?? '', line[last] ?? ''], hole) : v;
+        quoted = this.quoting(v, quoted); continue;
+      }
+      const beside: [string, string] = [out.at(-1) ?? '', line[last] ?? ''], put = this.put(v, quoted, beside, hole);
+      // Nothing of it a hole, and nothing in it to escape: a piece of Kyr, for all it is not put in as one.
+      out += worded && !quoted && put === v ? this.piece(v, beside, hole) : put;
     }
     return out + line.slice(last);
   }
+  // A piece of Kyr put in as it is ("{!when}": a condition a generator wrote), outside a string and read worded: its
+  // strings' words and the ids in it that are a world's (a name with "_" or a digit in it, which no word of Kyr's own
+  // has: "gate_calamy", "s3_merchant") made holes, so that one reading of the declaration serves every world (OR-1138:
+  // some 220 declarations of each new world had been read by the grammar for the ids in such pieces alone). Its
+  // numbers stay as they are (a length of time is read into minutes, and would not be found again), as does a piece
+  // with anything in it that this does not know.
+  private static piece(v: string, beside: [string, string], hole: (fill: string, number: boolean) => string): string {
+    const parts = v.match(this.pieces) ?? [];
+    if (parts.some(t => t === '"' || t === '\\' || t === '//')) { return v; }
+    return parts.map((t, i) => {
+      const before = parts[i - 1]?.at(-1) ?? beside[0], after = parts[i + 1]?.[0] ?? beside[1];
+      if (t[0] === '"') { return `"${hole(JSON.parse(t) as string, false)}"`; }
+      if (/[\w?.-]/.test(before) || /\w/.test(after)) { return t; }
+      return /^[A-Za-z]\w*[_\d]\w*$/.test(t) ? hole(t, false) : t;
+    }).join('');
+  }
+  private static readonly pieces = /"(?:[^"\\\n\r]|\\["\\])*"|\/\/|\w+|[\s\S]/g;
   // A value where its placeholder is: in a string, a hole for its words; outside one, a hole for a name or a part of
   // one (beside: the characters either side) or for a whole number; else its text, as KyrTemplates.fill puts it.
   private static put(v: string, quoted: boolean, beside: [string, string],

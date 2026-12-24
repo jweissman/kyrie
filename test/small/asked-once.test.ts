@@ -43,7 +43,10 @@ describe('what a client remembers', () => {
     expect(ZxPlay.row(app as unknown as ReaderApp, c, { depths: undefined }).say).toBe(said);
     const draw = { app, index: new Map<string, number>(), open: new Set<string>() } as never;
     const html = renderToStaticMarkup(createElement(Act.View, { choice: c, draw }));
-    expect(html).toContain(`<span class="grave-said" role="alert">${said}</span>`);
+    // Whole on its row where the row has the room (RowAside.Fitted), else that it is chosen again.
+    expect(html).toContain(`role="alert"><span class="whole">${said}</span>`);
+    expect(html).toContain(`<span class="brief-said">${Grave.again}</span>`);
+    expect(said.endsWith(`${Grave.again}.`)).toBe(true);
     expect(Grave.said({ ...c, grave: undefined })).toBeUndefined();
   });
 });

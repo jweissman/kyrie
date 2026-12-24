@@ -1,0 +1,6 @@
+revision: c44f3b41
+world: talirawe
+viewport: 1280x800
+render: painted
+begun: 2026-12-23T22:00:45.030Z
+on the reference loop's version 3

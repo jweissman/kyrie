@@ -1,0 +1,79 @@
+# Sprint of 28 December – 4 January: beta closed out
+
+Opened 28 December by the lead, on the owner's word ("fill up a sprint, get several workstreams going, do our best to
+close out beta cleanly"; DR-374). It closes on **4 January** whatever its state, with its close-out below.
+`scripts/support status` counts its rows.
+
+## What closes beta
+
+BRIEF.md §11 has seven conditions. Three hold (2, trust; 5, authorial leverage; 6, a portable platform). This sprint is
+the other four, and nothing else:
+
+| Condition | What is short of it at the open |
+|---|---|
+| 1. No P0, and no P1 that blocks trust or play, in the first fifteen minutes | six rows: four of speed and the start, the adventures no led life enters, the iPad's hang |
+| 3. Responsive play, each budget measured and an unmet one said to be | an act settles in time on a usual runner and not on a slow one; a world not made ahead takes 6 s against 1.5 |
+| 4. Played quality | no blind run above 60 of 100; conversation has moved least since alpha |
+| 7. Independent acceptance | the last ten blind runs all failed; none played since 26 December |
+
+**Beta closes** when 1 and 3 are met or say honestly what is unmet and why, and three blind runs in a row pass and score
+above 60 (OR-9867; `scripts/health/exit.ts`). If the 4th comes and they have not, the close-out says so, and beta is not
+called closed.
+
+## The rules
+
+- **Fixed intake.** A row is here because an unmet condition waits on it. Anything else is filed.
+- **Done means landed,** on main with its proving spec.
+- **Helpers build on branches of their own; the lead alone lands** (DR-352), in batches where several are ready.
+- **A failed blind run is mended by the cause its failures share** (DR-353), and the same run is played again.
+
+## The rows
+
+| Row | Condition | Stream | Acceptance | State |
+|---|---|---|---|---|
+| OR-7614 | 1, 3 | speed | An ordinary act's settled p95 under 300 ms at both sizes, asserted on CI | met: 214 to 268 ms over three browser runs at two sizes, scaled to the usual runner, asserted by test/input-answered-browser |
+| OR-5350 | 1, 3 | speed | The first and second ways of a new life each settle under 300 ms at both sizes | met: the slowest of the first three ways 236 to 270 ms, asserted there |
+| OR-23 | 1, 3 | speed | From Play to a first frame with no machinery between, for a life made as for one at once | met; the wait that is left is OR-10800 |
+| OR-1138 | 1, 3 | speed | The two largest parts of a world drawn in the page cut; what is left said against 1.5 s | met: the world drawn in the page about 5.8 s, from 6.5; a world made ahead answers a first press inside 1.5 s; what is left is OR-10800 |
+| OR-9665 | 1 | the lead | The engine's held heap under a budget, or its largest holders named | open |
+| OR-8125 | 1 | adventures | A life that follows the page enters an adventure by its second or third expedition, on three seeds | open |
+| OR-149 | 4 | conversation | One excellent conversation in the first town, by play and by reading aloud | open |
+| OR-9867 | 4, 7 | blind play | Three runs in a row pass on version 3, each above 60 | open |
+| The 16 P0 and P1 defects no stream held (of 23 live) | 1, 4 | defects 10, speed 4, ways 2 | Each played first, then mended with its spec or closed as gone with the spec that says so | open |
+| OR-10895 | 1, 4 | the lead | A new life begins at its origin, clear in its first five minutes; the oubliette for the perk that means it | open |
+| OR-8633, OR-9686, OR-1977 in part | 4 | the lead | The hero's page (DR-377): one component in creation's last page and the Book, looked at in both sizes | open |
+| OR-9660 | 1 | the lead, with the owner's record | The hang's boundary read from the owner's iPad, and mended there | open |
+
+Whatever a blind run finds at P0 or P1 comes in as a row of the blind-play stream, named here.
+
+**First builder free:** Explore as a lottery (OR-1200, OR-8560, OR-8736), a loop to choose where the page had wandering.
+**Then:** a fight's threshold of two rows and its page turned across (OR-10899, DR-378), the page alone.
+**The next:** stories decomposed into tables (DR-344, OR-9211), measured by the words no table holds.
+
+**Held:** the five colours as an economy (OR-7715), fatigue as a budget (OR-8737), a shape drawn by Deem (OR-10896), a fight in active time (OR-10930);
+the architecture no unmet condition waits on (OR-10602, OR-10785, OR-2801, OR-8714, the planner's building);
+the Atlas's remainders (OR-10743, OR-10745, OR-10747); the first hex's ideas (DR-372).
+
+## What the blind runs of 28 December found
+
+Two runs on version 3, world talirawe, main c44f3b41e, both failed: the careful reader at a desk
+([v3-8](cold/results/2026-12-28-careful-reader-v3-8/judge.md); would have scored 46) and the impatient presser on a phone
+([v3-4](cold/results/2026-12-28-impatient-presser-v3-4/judge.md)). Mended by the cause their failures share, then the
+same two runs are played again:
+
+| Cause | Runs | Stream | State |
+|---|---|---|---|
+| The way the story asks for is not on the page: open ways that are no row until the compass is pressed, gold that circles or stops, an aim with no road | both; it ended the careful reader's | ways-1228 (OR-10860 on) | building |
+| What an act did is not told, or what never happened is: a companion gone without a word, a turn spent untold, gear kept after a capture, tags and pronouns not drawn from the one record | both | tell-1228 (OR-10870 on) | building |
+| The story read through a slot, a risk's question cut on its own row | both | phone-1228 (OR-10890, OR-10891, OR-10892) | built |
+| A press for every swing of a long fight | both | phone-1228 (OR-10893, DR-375) | built |
+
+## Readings at the open
+
+Those at the close of [the sprint before](sprint-2026-12-28.md), with these: 59 of 59 adventures in the first hex and
+findable, and none entered by a led life on s0, s4 or s7 (ratchets.json, adventure-census); of the 27 scored blind runs
+in the window the median 39, none above 60 (exit.md).
+
+## The close-out
+
+Written on 4 January: each condition met or not, on what evidence; what did not land and why; and gamma's scope.

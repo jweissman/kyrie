@@ -3,6 +3,7 @@ import type { Declared, DeclaredField } from './module-source';
 import { ModuleDeclarations } from './module-declarations';
 import type { VocabularyContext } from './vocabulary';
 import { DeclarationSites } from './declaration-sites';
+import { PlainCopy } from './plain-copy';
 
 type Into = Parameters<typeof ModuleDeclarations.declare>[3];
 // A value as the module's sites tell it (DeclarationSites): what it is, its name, where its line was and who made it.
@@ -28,14 +29,14 @@ export class DeclaredValues {
   // The module's own kinds made as values, each with where its line was and who made it, a copy each.
   static kinds(): { field: DeclaredField; at: number; generator: string }[] {
     return this.placing.filter(d => DeclaredValues.kind(d)).map(d => ({
-      field: structuredClone((d as { field: DeclaredField }).field), at: d.at ?? 0,
+      field: PlainCopy.of((d as { field: DeclaredField }).field), at: d.at ?? 0,
       generator: `${d.provenance.generator}/${d.provenance.construct}` }));
   }
   // The capabilities the module's values name (`Entity astronomy: capability "Astronomy".`), a copy each: what its
   // own kinds may teach or grant is read with them (CatalogParser.declare); each is declared where its line was too.
   static capabilities(): DeclaredField[] {
     return this.placing.flatMap(d => 'field' in d && d.field.field === 'entity'
-      && (d.field.value as { type?: string }).type === 'capability' ? [structuredClone(d.field)] : []);
+      && (d.field.value as { type?: string }).type === 'capability' ? [PlainCopy.of(d.field)] : []);
   }
   // starts: where each of the text's declarations begins, by the character; declare: the text's i-th declared;
   // placed: each value declared, told what it is.
@@ -68,10 +69,10 @@ export class DeclaredValues {
   // element its line makes; a copy each, the value being the generator's.
   private static place(context: VocabularyContext, module: Module, d: Declared, into: Into) {
     if ('passage' in d) { ModuleDeclarations.declare(context, module,
-      { field: 'passage', value: structuredClone(d.passage) }, into); }
-    else if ('observation' in d) { (module.observations ??= []).push(structuredClone(d.observation)); }
-    else if ('initial' in d) { module.initial.push(structuredClone(d.initial)); }
-    else if ('field' in d) { ModuleDeclarations.declare(context, module, structuredClone(d.field), into); }
-    else { module.actions.push(structuredClone(d.action)); }
+      { field: 'passage', value: PlainCopy.of(d.passage) }, into); }
+    else if ('observation' in d) { (module.observations ??= []).push(PlainCopy.of(d.observation)); }
+    else if ('initial' in d) { module.initial.push(PlainCopy.of(d.initial)); }
+    else if ('field' in d) { ModuleDeclarations.declare(context, module, PlainCopy.of(d.field), into); }
+    else { module.actions.push(PlainCopy.of(d.action)); }
   }
 }

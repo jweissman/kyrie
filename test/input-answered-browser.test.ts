@@ -7,6 +7,7 @@ import type { Browser, Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 import { Rail } from './support/rail';
+import { RunnerSpeed } from './support/runner-speed';
 
 // Every input answered at once (OR-91; the owner, 18 November: "we really should never have a user input that we don't
 // respond to immediately somehow"), and nothing held (OR-185, 23 November: "No long presses"; a journey had been held
@@ -29,6 +30,8 @@ interface Layers { press: number; queued: number; waited: number; act: number; s
   host: number; back: number; decode: number }
 class Answered {
   static readonly budget = 100;
+  // An ordinary act settled, at p95 (BRIEF.md §4).
+  static readonly settling = 300;
   // The ordinary acts read for the feel of play (OR-5001) after the first: how many, and of what rows (turned to where
   // the rows shown hold none: found).
   static readonly ways = { n: 10, of: '[data-act^="exit:"]:visible' };
@@ -229,9 +232,8 @@ class Answered {
   static async gesture(page: Page, go: () => Promise<void>) {
     const [receipts, sent] = [await Answered.committed(page), await Answered.sent(page)];
     await Answered.reset(page);
-    // Settled: from the press until the page is idle again, the answer drawn (measured from here, so a little over;
-    // logged as a baseline for beta's 300 ms budget, not asserted:
-    // doc/architecture/mission-22/beta/sprint-0-baseline.md (archived: docs-archive-2026-12-28)).
+    // Settled: from the press until the page is idle again, the answer drawn (measured from here, so a little over),
+    // held to beta's 300 ms at its p95 over the feel.
     const began = performance.now();
     await go();
     await Answered.idle(page);
@@ -317,11 +319,16 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('every input answered at once', () =
   // The feel of ordinary play (OR-5001), in a life of its own: ten more ways taken about the town after the first act,
   // each its acknowledgement and its settling read, for their median and p95 beside the single gestures'.
   async function feel(width: number, height: number, touch: boolean, first: Felt) {
+    // The runner's own speed, read beside the walk before it and after (RunnerSpeed), and said with it.
+    const runner = [await RunnerSpeed.read(browser)];
     const { context, page } = await begin(width, height, touch), feel = [first];
     for (let n = 0; n < Answered.ways.n && await Answered.found(page); n++) {
       feel.push(await Answered.way(page, touch));
     }
-    const felt = Answered.felt(feel);
+    runner.push(await RunnerSpeed.read(browser));
+    const read = Answered.felt(feel), felt = { ...read, runner,
+      steadied: RunnerSpeed.steadied(read.settled.p95, runner),
+      ways: feel.slice(0, 3).map(g => RunnerSpeed.steadied(g.settled, runner)) };
     console.log(`FEEL ${width}x${height} ${JSON.stringify(felt)}`);
     const layered = Answered.layered(feel);
     console.log(`LAYERS ${width}x${height} ${JSON.stringify(layered)}`);
@@ -345,6 +352,12 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('every input answered at once', () =
       expect(felt.layered.queued?.p95).toBeLessThan(Answered.budget);
       // The feel read over the first way and all ten after it, never fewer (OR-5261: two, its p95 a first way's).
       expect(felt.acts).toBe(Answered.ways.n + 1);
+      // And an ordinary act settles within beta's budget at the feel's p95, the runner's own speed read out where it
+      // is slower than CI's usual (OR-7614: 343 to 381 ms on runners where every act took half as long again).
+      expect(felt.steadied).toBeLessThan(Answered.settling);
+      // Each of a new life's first ways among them: the one the gestures' life began with, and the first two of the
+      // feel's own (OR-5350: a town met for the first time, by an engine that has answered nothing yet).
+      expect(felt.ways.map(ms => ms < Answered.settling)).toEqual([true, true, true]);
       // One gesture, one command: the second press and the key while it was answered made none.
       // A talk led for a word in it opens with that word said at the same press (OR-2324): the talk's act and the
       // word's, two receipts of one command (OR-8104); a talk led for nothing, its own alone.

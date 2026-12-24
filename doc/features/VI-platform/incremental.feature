@@ -1338,3 +1338,24 @@ Feature: Incremental computation
     In: a rehearsal
     Test: is the fight itself, event for event
     Sources: OR-10391; danger-1228, 28 Dec
+
+  @OR-10801 @P2 @requirement
+  Scenario: The way into a country not yet entered settles as any act does
+    Wanted: The last leg of a journey over a march-stone settles in 1.4 to 3.1 s headless on a busy machine (28
+      December, crossing-profile --asked at load 10) against an ordinary act's 300 ms. It comes once a country. Within
+      300 ms, or a budget of its own for this one act, set on what a CI runner reads | split from OR-5320, 28 December
+      (speed-1228)
+    Status: open (28 Dec)
+    How: what joins the world checked for what it adds alone; a country's composing done ahead of the
+      crossing, a turn at a time, as its drawing is (OR-8500)
+    When: M22-beta, after r5
+
+  @OR-10802 @P2 @requirement
+  Scenario: A journey's leg takes five milliseconds at the median
+    Wanted: A leg's median is 14 to 19 ms on CI (three nightlies' quality gates) against 5 (BRIEF §4). Most of
+      it is the world's rules woken by the watches the leg passes, 10 to 15 ms | split from OR-4881, 28 December
+      (speed-1228)
+    Status: open (28 Dec)
+    How: a rule asked again only where what it read has changed, the people's moves waking no rule that asks after
+      another (OR-2070's direction)
+    When: M22-beta, after r5

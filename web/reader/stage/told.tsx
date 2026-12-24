@@ -54,8 +54,13 @@ export class Told {
           {p.lines.slice(1).map((l, i) => <p key={i}><Told.Sure sure={p.sure} text={l} /><Told.Said text={l} /></p>)}</div>;
       case 'presence': return <Told.Presence lines={p.lines} quiet={!!p.quiet} />;
       case 'changed': return <Told.Changed lines={p.lines} />;
+      case 'asked': return s.pending ? null : <Told.Asked text={p.text} />;
       default: return null;
     }
+  }
+  // What a grave act chosen once asks before it is done (SceneTold.asking), brought into view (Scrolled.useEnd).
+  static Asked({ text }: { text: string }) {
+    return <p className="asked-said" data-id="asked" data-newest="" role="alert">{Typography.curl(text)}</p>;
   }
   // What has changed since the company was last here.
   static Changed({ lines }: { lines: string[] }) {

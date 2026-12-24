@@ -1,6 +1,7 @@
 import type { CampaignView } from '../campaign-view';
 import type { Choice } from '../presentation/choice-list';
 import { Attending } from '../presentation/attending';
+import { TalkFocus } from '../presentation/talk-focus';
 import type { Ware } from './wares';
 import type { Screen } from '../presentation/screen-types';
 
@@ -35,12 +36,16 @@ export class TradeUse {
     });
     return { useful, wanted };
   }
-  // Care had of them where one of the company is hurt (under half) or down and not dead: the first healing they give
-  // that can be had, the act itself (services.kyr's take_healing), else none.
-  static care(party: Screen['party'], services: readonly Choice[]): Choice[] {
-    const hurt = party.some(m => m.hp < m.maxHp / 2 && !m.conditions.includes('slain'));
-    const cure = hurt ? services.find(c => c.does === 'take_healing' && !!c.command && !c.disabled) : undefined;
-    return cure ? [cure] : [];
+  // Care had of them that the company needs now, each the act itself that can be had: healing where one of it is hurt
+  // (under half) or down and not dead; a bed at night or weary; and whatever else of theirs the page leads the company
+  // to them for (led: Promoted.for). OR-10894, the phone run of 28 December: led to the shrine for "a bed for the
+  // night", the player found the pallet on the talk's third page, inside Trade.
+  static care(screen: Pick<Screen, 'party' | 'expedition'>, services: readonly Choice[], led?: string): Choice[] {
+    const open = services.filter(c => !!c.command && !c.disabled), { daylight, weary } = screen.expedition;
+    const hurt = screen.party.some(m => m.hp < m.maxHp / 2 && !m.conditions.includes('slain'));
+    return [...new Set([hurt ? open.find(c => c.does === 'take_healing') : undefined,
+      daylight === 'night' || weary ? open.find(c => TalkFocus.lodging.has(c.does ?? '')) : undefined,
+      led ? open.find(c => c.command === led) : undefined])].filter((c): c is Choice => !!c);
   }
   // Whether a ware of this kind is one the company is without and needs.
   private static lacks(need: (typeof TradeUse.needs)[number], kind: string,

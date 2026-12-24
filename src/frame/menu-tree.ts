@@ -111,7 +111,7 @@ export class MenuTree {
     const asked = fight ? { ...question, fight, hand: FightHand.of(fight.sections) } : question;
     // The grave act chosen once, where it is still offered (OR-2802).
     const armed = ArmedRow.of(focus.armed, asked);
-    return armed ? { ...asked, armed } : asked;
+    return armed ? { ...asked, armed, ...asked.told ? { told: SceneTold.asking(asked.told, armed) } : {} } : asked;
   }
   private static rested(menu: MenuNode): Pick<Question, 'marks' | 'ways' | 'resting' | 'books'> {
     const { marks, ways, books, ...kept } = menu, resting: Resting = { ...kept };

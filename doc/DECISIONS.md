@@ -184,7 +184,7 @@ Source: asks/2026-12-06-contested-opening.md (archived: docs-decisions-2026-12-2
 ### DR-092 · No debt openings: every life begins constrained, orchestrated and pulp · 2026-12-06 · active
 
 "These debt openings have got to go. It needs to be all the constrained situation. The constraints need to genuinely feel like puzzles." The opening is orchestrated: a dramatic first light, then a talk, a recruitment and a fight, then the puzzle, then open exploration with very obvious points. (OR-7910 to OR-7912 met)
-Source: asks/2026-12-06-opening-orchestrated.md (archived: docs-decisions-2026-12-28). Capability: IV-experience/openings.feature. Rows: OR-7910, OR-7911, OR-7912, OR-7915, OR-7916.
+Source: asks/2026-12-06-opening-orchestrated.md (archived: docs-decisions-2026-12-28). Superseded in part by: DR-376. Capability: IV-experience/openings.feature. Rows: OR-7910, OR-7911, OR-7912, OR-7915, OR-7916.
 
 ### DR-093 · An exhausted conversation is renewed by the world's changes · 2026-12-06 · active
 
@@ -1684,10 +1684,10 @@ Source: asks/2026-12-18-performance-direction.md (archived: docs-decisions-2026-
 Evidence floor; command transaction; semantic closure (OR-5201, OR-5203) before the gold's walk; startup; turn cost; page contract; product loop; OR-8097; packages. Milestone: "One grounded act enters one atomic coordinator, yields one complete semantic result and one engine projection; the player can follow its gold into a dangerous dungeon…"
 Source: asks/2026-12-19-architecture-reframe.md (archived: docs-decisions-2026-12-28) (external review, adopted by the lead). Superseded by: DR-300. Supersedes: DR-275. Rows: OR-8672, OR-8696, OR-8094, OR-7850, OR-8097.
 
-### DR-295 · One opening until its beats are understood · 2026-12-19 · active
+### DR-295 · One opening until its beats are understood · 2026-12-19 · ~~superseded~~
 
 "Let's keep to one until we're sure we understand what beats are needed and then can work out the variances." Every new life draws the oubliette; the other openings stay in the data, reachable by name.
-Source: asks/2026-12-19-play-night.md (archived: docs-decisions-2026-12-28). Supersedes: DR-043, DR-294. Capability: IV-experience/openings.feature.
+Source: asks/2026-12-19-play-night.md (archived: docs-decisions-2026-12-28). Superseded by: DR-376. Supersedes: DR-043, DR-294. Capability: IV-experience/openings.feature.
 
 ### DR-300 · The order of 21 December: the hang first, then closing the contracts · 2026-12-21 · ~~superseded~~
 
@@ -1883,6 +1883,36 @@ Source: asks/2026-12-28-first-hex.md. Capability: I-play/wayfinding.feature; I-p
 "[...] using a question word as 'quasi-indirect' direct object which I'd like to forbid from all human facing writing in the project, docs or adventure or comment or anything else". Name the thing: "Deem rolls dice and works out expressions", never "Deem generates what no one wrote by hand". It had been held for the rows of a menu alone. New writing keeps it; the old is mended as it is touched.
 
 Source: asks/2026-12-28-found-in-transcripts.md. Capability: IV-experience/narration.feature.
+
+### DR-374 · A sprint cut from beta's unmet exit conditions, several streams at once · 2026-12-28 · active
+
+"fill up a sprint, get several workstreams going, do our best to close out beta cleanly". The sprint's rows are BRIEF.md §11's conditions not yet met, and a row that closes none of them waits: responsive play and its defects (1, 3), conversation (4), an adventure entered by a life that follows the page (1), and blind play until three runs in a row pass and score above 60 (4, 7; OR-9867). The lead's calls, each of which can be taken back: blind play begins at the sprint's open and not at its close, since the last ten runs failed and one run on the last day would leave no time to act on it (DR-353 stands in what is mended: the cause a family of failures shares, never the case); helpers build side by side and the lead alone lands (DR-352); no architecture is opened that no unmet condition waits on, so OR-10602, OR-10785 and the planner's building wait.
+
+Source: asks/2026-12-28-close-beta.md. Capability: VI-platform/testing.feature. Rows: OR-7614, OR-5350, OR-23, OR-1138, OR-9665, OR-9660, OR-8125, OR-149, OR-9867.
+
+### DR-375 · A fight is fought on once the company has made its opening choice · 2026-12-28 · active
+
+The owner's B03 (21 December): "After a meaningful opening decision, commit to letting a fight play out. Autoplay respects exactly the same mechanics, dangers and resource expenditures as manual combat and can interrupt at consequential changes." The lead's call, after both blind runs of 28 December gave a press to every swing: "Fight on, until something changes" stands beside the blow from the company's first act, for the page and the runner by one rule (FightPace), and stops where PressOn has stopped since 25 November: one of the company down or badly hurt, a killing blow possible, a foe come or running, blows that barely bite. One turn left to a fighter's own tactics moves under Other. The trade-off: a player can now pass over most of a fight's choices, as OR-8025's larger design will have to weigh. It can be taken back by offering it again only of a fight as good as won.
+
+Source: asks/2026-12-21-archaeology.md. Capability: I-play/fights.feature. Rows: OR-10893, OR-8025.
+
+### DR-376 · Defects to zero P0 and P1; the oubliette is a perk's opening, no longer every life's · 2026-12-28 · active
+
+"open up a workstream on defects and try to get to zero p0/p1 as rapidly as possible"; "Get rid of oubliette opening (ideally: it stays but is gated by perks)"; "Less wandering/circularity in general". The lead's calls, each of which can be taken back. The P0 and P1 defects no stream held get a builder of their own, and each is played before it is mended, since many were filed two weeks ago and may be gone. A new life begins where its origin begins, in the first town, with its errand and an adventure within a short walk; the oubliette is drawn only for a life that takes the perk that means it. That a life opens in debt stays ruled out (DR-092). Explore as a lottery takes the first builder free, and decomposition (DR-344) the next. The five colours as an economy, fatigue as a budget and a shape drawn by Deem wait for gamma, as no unmet condition of beta waits on them. The trade: the oubliette is the most worked quarter of an hour in the game, and a life begun in the town must be as clear in its first five minutes before this is landed.
+
+Source: asks/2026-12-28-defects-openings-loops.md. Supersedes: DR-295; DR-092 in part (every life constrained). Capability: IV-experience/openings.feature, VI-platform/testing.feature. Rows: OR-10895, OR-10896, OR-8560, OR-8736, OR-1200, OR-9211.
+
+### DR-377 · The hero is shown on a page composed as a talk is; what is changed about them is the backstage's · 2026-12-28 · active
+
+"if we _reuse_ the basic composition from conversation … big left-3/4 portrait of the hero, then almost all details on the right, but again -- stripped down, just the core"; "inventory management doesn't belong there"; "reconceive the backstage around 'reconfiguration' and have a nice presentation or 'display' version of the character". The lead's calls, each of which can be taken back: one component draws the hero in creation's last page and in the Book, from the engine's own sheet; the six attributes are one histogram, in a palette of their own that is the Atlas's nowhere and never on a word (DR-035); the fuller sheet stays whole behind one row until reconfiguration is designed. The trade: the Book's character page takes one press more to reach its slots and its kit.
+
+Source: asks/2026-12-28-hero-page.md. Capability: IV-experience/creation.feature, I-play/companions.feature, I-play/sheet-kinds.feature. Rows: OR-8633, OR-9686, OR-1977, OR-8189.
+
+### DR-378 · A fight opens on a threshold of two, turns its page across, and is tried in active time · 2026-12-28 · active
+
+"the right menu action list becomes very simple: Engage vs Flee"; "The entire page 'slides' to the left, signalling combat has begun … your enemies on the right"; "We really should experiment with 'active time' combat where your party takes their own actions … _party-wide commands_". The lead's calls, each of which can be taken back: the threshold holds Engage and Flee, and a third or fourth row only where a perk or the foes themselves give it; the page turns once, still where motion is unwanted; active time is read first in fights nobody plays, whether an order to the whole company changes who wins and at what cost, before a page shows a clock. The trade: the fight page is made again before the rules under it are settled, so the threshold and the turn must hold for either. It takes DR-225's timer further and stays within DR-140's clarity.
+
+Source: asks/2026-12-28-fight-threshold-active-time.md. Capability: I-play/fights.feature, III-simulation/party-tactics.feature. Rows: OR-10899, OR-10930, OR-8489, OR-8025, OR-7954, OR-7955.
 
 ## Done
 

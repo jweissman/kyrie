@@ -5,6 +5,7 @@ import { OverlayBundleSource } from '../campaign/overlay-bundle-source';
 import { Borders, type Side } from './land/borders';
 import { Career } from './career';
 import { WorldAssembler } from './world-assembler';
+import { Turns } from './turns';
 import { ModuleBundle, type BundleRequest } from '../campaign/module-bundle';
 import { AwaitedStagings } from '../campaign/awaited-stagings';
 import { WorldGrid } from './world-grid';
@@ -250,7 +251,9 @@ export class Frontier {
       named: this.named(campaign, [x, y]), taken: this.works(campaign), held: Sittings.held(campaign),
       first: this.first(campaign) };
     const key = JSON.stringify(at);
-    const drawing = this.ahead.get(key) ?? WorldAssembler.beyond(this.seed, this.base, at);
+    // Drawn ahead, it gives the loop its turns, so that no press waits behind the whole of it (OR-8500).
+    const drawing = this.ahead.get(key)
+      ?? WorldAssembler.beyond(this.seed, this.base, at, keep ? new Turns() : undefined);
     if (keep && !this.ahead.has(key)) {
       this.ahead.set(key, drawing);
       drawing.catch(() => { if (this.ahead.get(key) === drawing) { this.ahead.delete(key); } });

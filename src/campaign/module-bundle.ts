@@ -3,7 +3,7 @@ import { Costs } from '../costs'; import { Content } from '../content';
 import { RoleRequirements, type RoleContract } from './role-requirements';
 import { WorldConstructs, ModuleParser, KeptParses, TextHash, type VocabularyContext, type ReadAmong, type KindReads,
   type Module, Diagnostics, type SourceFile, Superseded, WayLaws, Bringing, ModuleSource, type FileSource,
-  SemanticRecords, Routes, Caches, SceneMap, type WorldRule } from 'kyr-lang';
+  SemanticRecords, Routes, Caches, PlainCopy, SceneMap, type WorldRule } from 'kyr-lang';
 import { ModuleKinds } from '../rules/module-kinds';
 import { RandomStreams } from '../rules/random-streams';
 import { ModuleAssembly, type AdventureManifest } from './module-assembly';
@@ -172,14 +172,13 @@ export class ModuleBundle {
   // a module's own file read before another declared a kind it places is read again after (see `own`).
   // declared: what a generator declared for the file as values (ModuleSource), declared where their lines were.
   private static parsed(context: VocabularyContext, file: SourceFile, declared: FileSource['declared'] = []): Module {
-    try { return structuredClone(this.kept(context, file.text, declared)); }
-    catch (error) { throw Diagnostics.parse(error, file.path); }
+    return PlainCopy.of(this.uncopied(context, file, declared));
   }
   // One file's parse as it is kept, uncopied, for a reader that writes nothing of it: the shared rules' files, read
   // for each install by the verbs the vocabulary binds (FantasyVerbs.forRules), had each been copied whole for every
   // install (OR-1744; test/frozen-modules: the parses kept, frozen, read so).
-  private static uncopied(context: VocabularyContext, file: SourceFile): Module {
-    try { return this.kept(context, file.text); } catch (error) { throw Diagnostics.parse(error, file.path); }
+  private static uncopied(context: VocabularyContext, file: SourceFile, declared: FileSource['declared'] = []): Module {
+    try { return this.kept(context, file.text, declared); } catch (error) { throw Diagnostics.parse(error, file.path); }
   }
   // The parse kept, uncopied (each caller copies what it changes: KeptParses), its own kinds declared again.
   private static kept(context: VocabularyContext, text: string, declared: FileSource['declared'] = []): Module {
@@ -234,7 +233,7 @@ export class ModuleBundle {
     const local = context.fork();
     const read = files.map((f, i) => {
       try {
-        const reader = local.fork(), module = this.parsed(reader, f, sources[i]?.declared);
+        const reader = local.fork(), module = this.uncopied(reader, f, sources[i]?.declared);
         local.install(module.catalog);
         return { module, kinds: local.fingerprint() };
       }
@@ -242,7 +241,7 @@ export class ModuleBundle {
     });
     const all = local.fingerprint();
     return read.map((r, i) => {
-      if (r?.kinds === all) { return ActionBinding.filed(r.module, files[i]!.path); }
+      if (r?.kinds === all) { return ActionBinding.filed(PlainCopy.of(r.module), files[i]!.path); }
       const reader = local.fork(), module = this.parsed(reader, files[i]!, sources[i]?.declared);
       local.install(module.catalog); return ActionBinding.filed(module, files[i]!.path);
     });

@@ -70,8 +70,12 @@ export class FightMoves {
             return <ChoiceRow.Button key={c.id} className="move" data={{ action: 'words', choice: c.id }} act={c.id}
               onClick={() => take(c)} events={note(c)} label={Typography.curl(Words.shown(c.label))} />;
           }
-          // The fight's pace, the contract's own acts (ChoiceList.pace: fight:auto, and fight:through when as good as
-          // won): rows of the one menu, quieter, at its foot.
+          // The fight's pace, the contract's own acts (FightPace.of): the fight fought on, a row beside the blow that
+          // says what stops it; one turn left to its fighter's tactics, quieter, at the menu's foot.
+          if (c.command === 'fight:through') {
+            return <ChoiceRow.Act key={c.id} choice={c} draw={Act.draw(app)} className="move"
+              label={Typography.curl(c.label)} {...c.note ? { aside: Typography.curl(c.note) } : {}} />;
+          }
           return <ChoiceRow.Act key={c.id} choice={c} draw={Act.draw(app)} className="move quiet-row"
             label={Typography.curl(Words.shown(c.label))} {...c.id === 'fight:auto' ? { extra: <kbd className="row-key">T</kbd> } : {}} />;
         })}

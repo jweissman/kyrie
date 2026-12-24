@@ -51,6 +51,7 @@ export { ObservationText, type Said } from './observation-text';
 export { AbilityParser, parseAbility, type Amount, type Area, type ArenaAbility, type Effect, type Save, type Target,
   type VerbResolver } from './parse';
 export { ParseCache, type ParseStorage } from './parse-cache';
+export { PlainCopy } from './plain-copy';
 export { QueryIndex } from './query-index';
 export { ReadDependents, type Asleep } from './read-dependents';
 export { Reads } from './reads';

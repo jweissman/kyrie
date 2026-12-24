@@ -3,6 +3,7 @@ import type { BundleRequest } from '../campaign/module-bundle';
 import { RegionWriter, type Company, type Region } from './region-writer';
 import type { Placement } from './world-assembler';
 import { QuarterImports } from './quarter-imports';
+import type { Turns } from './turns';
 
 export type Kept = Parameters<typeof RegionWriter.write>[3]['kept'];
 // A country written into a world's files (RegionWriter), and then each scenario's place in one of its towns bound to
@@ -18,6 +19,13 @@ export class CountryWritten {
       vocabulary: at.vocabulary, ...at.kept ? { kept: at.kept } : {}, ...at.beyond ? { beyond: true } : {} });
     QuarterImports.bind(at.modules ?? [], at.files, at.root);
     return key;
+  }
+  // A country beyond the first written so, the loop given its turns (Turns: drawn ahead while the player reads).
+  static async turned(region: Region, at: { files: Record<string, string>; root: string; placements: Placement[];
+    vocabulary: VocabularyContext; modules: readonly BundleRequest[]; turns: Turns }): Promise<void> {
+    await RegionWriter.writeTurned(at.files, at.root, region, { taken: this.taken(at.placements),
+      vocabulary: at.vocabulary, turns: at.turns });
+    QuarterImports.bind(at.modules, at.files, at.root);
   }
   // The sites scenarios have taken, which no kit may also take.
   static taken(placements: Placement[]): Record<string, string> {

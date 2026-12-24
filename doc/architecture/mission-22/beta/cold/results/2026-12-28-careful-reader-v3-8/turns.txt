@@ -1,0 +1,167 @@
+> look
+> look
+> shot
+> press #1
+> shot
+> press The Lantern
+> press #6
+> press Hero
+> press Aristocrat
+> press Hero
+> press Hero
+> shot
+> press #7
+> press #13
+> press Sibyl
+> shot
+> press Sibyl
+> shot
+> hold Set out into Greengrove
+> shot
+> press Go on
+> shot
+> press Strike a match
+> press Turn your back
+> press Talk to Wenna
+> press Ask Wenna who
+> press Ask Wenna how
+> press Take your leave
+> press Strike a match
+> press Feel through the straw
+> press Yourself
+> press Your character
+> shot
+> press #1
+> press Talk to Wenna
+> press #3
+> press Strike a match
+> shot
+> press Ask Wenna how
+> press Ask Wenna Hale to go on
+> press Ask Wenna about the toll
+> press Ask Wenna about Morrow
+> press Ask Wenna Hale to go on
+> press Take your leave
+> press Search here
+> press The lenses
+> press Bank the fire
+> press Take Kell as
+> press Talk to Wenna Hale
+> press Take your leave
+> press The compass
+> press #1
+> shot
+> press Cut Aled
+> press Gather up
+> shot
+> press Your character
+> press #2
+> press #3
+> press #1
+> press Attack the race rats
+> shot
+> press Shoot with
+> press #4
+> press #2
+> press #2
+> press Go on
+> press Take the iron bar
+> press Lever up
+> press Cut the bell-rope
+> press Lift the wheel-pit
+> press Up to the mill yard
+> shot
+> press Tell Morrow he has no right
+> press Abilities
+> press Ensnare
+> shot
+> press Attack with the handaxe
+> press Abilities
+> press More abilities
+> press Guard
+> press #2
+> press Attack with the handaxe
+> press Abilities
+> press Hunter
+> press Attack with the light flail
+> press Other
+> press Defend
+> press Attack with the handaxe
+> press Abilities
+> press Second Wind
+> press Shoot with the shortbow
+> press #5
+> press Back
+> press #4
+> press #2
+> press Attack with the light flail
+> shot
+> press Shoot with the shortbow
+> press #2
+> press Attack with the light
+> press Let 
+> press More…
+> press Let 
+> press #3
+> press Go on
+> shot
+> press Your character
+> press #1
+> look
+> press Talk to Wenna Hale
+> press Ask Wenna what now
+> press Take your leave
+> press Sit in the straw
+> press Rest six hours
+> press Climb out past
+> shot
+> press Talk to the wagoner
+> press Ask what he is carrying
+> press Help him, for a share
+> press Take your leave
+> press Resolve to ask
+> press To Arannis
+> shot
+> press Ask Arannis about the old woods
+> press Say you have come for herbs
+> press Take your leave
+> press To the shrine
+> press Talk to Dayereth
+> press Ask for a dressing
+> press Take your leave
+> press To Myriil
+> press Talk to Myriil
+> press Ask what the matter
+> press Ask for news
+> press Ask Myriil to go on
+> press Trade
+> press Sell
+> press Back
+> press Take your leave
+> press To the market
+> press The compass
+> press More…
+> look
+> press More…
+> press The compass: a companion
+> shot
+> press To the country
+> press Look out over
+> press The compass
+> press To the market
+> press The compass
+> press More…
+> press To the road
+> press Your character
+> press Follow Captain Morrow
+> look
+> press #1
+> press To Arannis
+> look
+> press Thamior
+> press Ask Thamior to join
+> press Take your leave
+> press The compass
+> press More…
+> press More…
+> shot

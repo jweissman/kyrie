@@ -610,10 +610,15 @@ Feature: Fights that cost
       Archaeology (21 Dec, B03): after a meaningful opening decision the fight may be committed to: its autoplay obeys
       the same mechanics, dangers and costs as a fight played by hand, and stops at a consequential change | the
       owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, B03).
-    Status: open (8 Dec). A design proposed
+    Status: open (8 Dec). B03 is met by "Fight on" (OR-10893, 28 Dec: FightPace, PressOn). A design proposed
       (doc/design/proposal-2026-12-08-combat.md (archived: docs-prune-2026-12-28)); its direction-level choices are the
       owner's
     When: M22-beta, Game
+
+  Scenario: offers to fight on once the company has made its opening choice, whatever the foes have done (OR-10893)
+    Spec: test/small/fight-pace.test.ts
+    In: the fight's pace
+    Test: offers to fight on once the company has made its opening choice, whatever the foes have done (OR-10893)
 
   Scenario: Globe of Invulnerability and Aegis of Faith are executable
     Spec: test/features/conflict/out-of-reach.pin.test.ts
@@ -893,3 +898,23 @@ Feature: Fights that cost
     Spec: test/features/conflict/fights-turn.pin.test.ts
     In: Conflict › A fight blows cannot win has a turn in it
     Test: says the company could fall back only where the fight's standing is hard or worse
+
+  @OR-10899 @P1 @requirement
+  Scenario: A fight opens on a threshold of two rows, and its page turns across
+    Wanted: Just before a fight the menu is Engage and Flee, under a sentence saying who stands there and the company as
+      the fight will show them; more only where a perk or the foes themselves give it. Engaged, the whole page slides
+      to the left: the orders are now at the left and the foes at the right, each foe a row a fifth or a sixth of the
+      screen's height | the owner, 28 December (asks/2026-12-28-fight-threshold-active-time.md; DR-378)
+    How: the engagement's own question drawn at the threshold (the frame), the turn one move of the page and none where
+      motion is unwanted, no rule of the fight changed; looked at in both sizes
+    Status: open (28 Dec)
+
+  @OR-10930 @P2 @direction
+  Scenario: A fight in active time, the company leaned by one order
+    Wanted: Time flows and everyone acts in their own moment by their own judgement; the player sets anyone's next act
+      or stops the clock, and gives the whole company one order at a time (mend, strike, hold, fall back) that leans
+      what each decides. The same clock may carry an argument or a rivalry of companies later (OR-7955) | the owner, 28
+      December (asks/2026-12-28-fight-threshold-active-time.md; DR-378)
+    How: first read without a page: whole fights by the game's own tactics under each order, over the reference fights;
+      kept only if an order changes who wins or what it costs, then OR-8489's queue and clock on the page
+    Status: open (28 Dec): gamma's first experiment in fights

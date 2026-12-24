@@ -79,7 +79,8 @@ export class Marks {
     const said = [failed ? reckoning.text : [ChoiceList.chances[reckoning.danger], reckoning.text].filter(Boolean)
       .join(': '), ...help].join(' ');
     return { kind: 'fight', said,
-      danger: reckoning.danger, ...this.asks(reckoning) ? { ask: true } : {} };
+      danger: reckoning.danger, ...this.asks(reckoning) ? { ask: true } : {},
+      ...failed ? {} : { brief: ChoiceList.chances[reckoning.danger] } };
   }
   // Whether a fight is asked before it is begun: one that could be lost, or one in which the one who plays fell in a
   // fight the reckoning played out (DangerSense's mortal; OR-322). The quantity gate's census reads this one rule.

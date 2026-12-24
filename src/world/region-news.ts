@@ -18,9 +18,12 @@ export class RegionNews {
   // One who tells of a place again tells the same news of it.
   private static readonly told = new WeakMap<Region, Map<string, string>>();
   static writing<T>(region: Region, write: () => T): T {
-    this.told.set(region, new Map());
-    try { return write(); } finally { this.told.delete(region); }
+    this.begin(region);
+    try { return write(); } finally { this.end(region); }
   }
+  // A country's writing begun and ended apart, where it is left and taken up again (RegionWriter.stepped).
+  static begin(region: Region): void { this.told.set(region, new Map()); }
+  static end(region: Region): void { this.told.delete(region); }
   static of(region: Region, s: Settlement, teller = ''): Record<string, string> {
     const i = region.settlements.indexOf(s), f = Foundings.of(region, i), told = this.told.get(region);
     const kind = (tables.gossip as Record<string, string[]>)[f.kind] ?? tables.gossip.farm, key = `${teller}:${s.id}`;

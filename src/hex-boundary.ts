@@ -80,6 +80,9 @@ export class HexBoundary {
     const found = this.found(module);
     return (found.doors ??= this.opened(module)).get(site);
   }
+  // The cells every site's way in opens onto, read before a page asks for one (the engine, between frames): some
+  // eleven thousand ways walked, which a new life's first way out of doors had paid for (OR-5350).
+  static ready(module: Module): void { this.found(module).doors ??= this.opened(module); }
   private static opened(module: Module): Map<string, number> {
     const byId = EntityIndex.of(module.entities).byId, out = new Map<string, number>();
     for (const c of module.initial) {
