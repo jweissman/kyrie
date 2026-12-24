@@ -5,6 +5,7 @@ import { Process } from './process';
 import { ProcessMemo } from './process-memo';
 import { ProcessRecords } from './process-records';
 import type { ProcessSource, ProcessView } from './process-view';
+import { Troubles } from './troubles';
 
 // The one door to a campaign's processes (OR-10374): the aims its company holds, any aim by its declaration or its id,
 // and the situations its modules declare, each as it stands.
@@ -36,6 +37,10 @@ export class Processes {
       ModuleWriter.conditionCalls(o.when, c => { known ||= c.name === 'knows' && facts.has(c.args[1]!); return c; });
       return known;
     });
+  }
+  // The troubles near where the company stands (Troubles), none in a place that is an adventure's own (story).
+  static troubles(campaign: ProcessSource, here: string, story?: string): Troubles {
+    return story ? Troubles.none : Troubles.at(campaign, here, this.situations(campaign));
   }
   static situations(campaign: ProcessSource): ProcessView[] {
     return (campaign.module.semantic ?? []).filter(r => r.kind === 'situation')

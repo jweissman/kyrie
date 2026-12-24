@@ -217,6 +217,10 @@
   // rule woken as the company moves; the meeting's below read what it set (due), never where the company is.
   Relation {t}_due(group).
   Rule {t}_home when at(party, {house}) and {t}_deepest(party) >= 1 and not {t}_due(party) { Assert {t}_due(party). }
+  // Its three bring up nothing of the country round (bringsUp: the elements' stories) until the company has been below: a
+  // first town is thin (the owner, 26 November, loosened for what is told once the company is back, 1 December).
+  Initially Assert holdsTongue({t}_innkeeper). Initially Assert holdsTongue({t}_merchant). Initially Assert holdsTongue({t}_priest).
+  Rule {t}_speaks when {t}_deepest(party) >= 1 and holdsTongue(?g) { Retract holdsTongue(?g). }
   // The first return met (hail), the matter set (stake), the one thing the Company stands (kit), and the rescue (saved).
   Relation {t}_hail(group). Relation {t}_stake(group). Relation {t}_kit(group). Relation {t}_kit_hand(group).
   Relation {t}_blessed(group). Relation {t}_found(group). Relation {t}_saved(group). Relation {t}_dead(group). Relation {t}_fetched(group). Relation {t}_let_by(group). Relation {t}_stood(group).
@@ -384,6 +388,9 @@
   Entity {way}_known: fact {!wayfact}.
   Observe {way}_scene at {way} as fixture when true {!wayscene}.
   Observe {way}_mark at {host} as sign against dc_easy when {t}_due(party){hostafter} and not {reached} and not knows(party, {way}_known) {!waymark} teaches {way}_known.
+// The way to the one small trouble of the town's own hex (RegionElements.home): there once somebody has told of it.
+--- returntrack
+  Passage {door}_track {!track} is path between {t}_wood_edge and {door} taking 30 minutes hidden until {fact}.
 // The Pendles' arcs (OR-7452; the owner, 4 December: "always have at least a few stories … a paragon quest that grants
 // a perk, a turn in a personal arc quest, a dramatic death or exit from the stage — although if you intervene they can
 // live a quiet life"). The Company's own are a family: {vetname} the mother, {lostname} the son who was overdue below,

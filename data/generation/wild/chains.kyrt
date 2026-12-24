@@ -7,6 +7,8 @@
 //   >> stands <ground> <percent> <hole>  it is a root: one for each such ground of the country, so often of a hundred. A
 //                                        ground is a lake (stood beside), a river, or wild country: a wood, fen, heath
 //                                        or fell. <hole> is what the ground's name is called in this chain ({water}).
+//   >> home <Name>                       one may stand in the hex of a country's first town, its ground called after the
+//                                        town (the Brookland Mere): one root's does, grown as far as a story
 //   >> spawns <kind> <percent>           what may grow from it, each drawn by its own key
 //   >> sign <sign>                       what the map shows it as: camp, tarn, ruin, tower, cave, barrow, shrine, crag, grove
 //   >> afar <words>                      how it looks across the open country
@@ -22,12 +24,13 @@
 // that a start pays for none of them, and the command that brings it in says so. A situation is staged here once its
 // roles are said in picayunes.json, as its own module.json has them.
 //
-// Beside its Stage a story has what is heard of it in the nearest town, where one is within a day's walk (never the
-// first town, which knows only its old woods): four declarations, as each story below has them.
-//   the fact        what they say, as they say it: never what only going there would show, nor how it ends
-//   leadsTo         where it is, on the map of whoever has been told
-//   the Topic       somebody of the town asked, once they have said what the matter is there, until the company has been
-//   the Objective   an aim until then
+// Beside its Stage a story has what is heard of it in the nearest town, where one is within a day's walk (the first
+// town, of the one in its own hex alone, once the company is back from below): five declarations, as each below has them.
+//   a fact      _told: what they know of it: never what only going there would show, nor how it ends
+//   leadsTo     where it is, on the map of whoever has been told
+//   bringsUp    which of the town's people brings it up, to a company that has not asked (data/rules/bonds.kyr)
+//   a Rule      _said: the line they do it in, and that the company knows of it by them
+//   an Objective, to go there, until the company has been: the page offers it to be taken up
 // Its holes are {innkeeper}, {merchant} and {priest}, people the town keeps ("{{merchant}}" says their name),
 // and {town}, its name. near bound to one of them gives the situation somebody to tell how it ended: a Topic with near,
 // in the situation, when it has. Where no town is near, none of this is written, and the situation goes without.
@@ -39,6 +42,7 @@
 // A lake, its shore, a hut on it and who fishes from it (OR-10375).
 --- lake
 >> stands lake 100 water
+>> home Mere
 >> spawns lakeside 100
 --- lakeside
   // The shore that can be walked: what a story binds the water to (dived from, searched along), never the fen or the
@@ -84,11 +88,9 @@
   }
   Entity {e}_told: fact "A green lamp used to hang over {name}'s door on the {water}, they say in {town}.".
   Initially Assert leadsTo({e}_told, {hut}).
-  Topic {e}_word with {innkeeper} "Ask {{innkeeper}} where the perch comes from" when toldMatter({innkeeper}, actor) and not been(party, {hut}) once {
-    Says "'From the {water},' says {{innkeeper}}. '{name} is out there alone. A green lamp used to hang over that door, and nobody asks where it went.'".
-    On discuss { Assert knows(actor, {e}_told). }
-  }
-  Objective {e}_go when knows(party, {e}_told) and not been(party, {hut}) toward {hut} "{{e}_told}".
+  Initially Assert bringsUp({innkeeper}, {e}_told).
+  Rule {e}_said when bringingUp(?who, {e}_told) says "'The perch is from the {water},' says {?who}. '{name} is out there alone. A green lamp used to hang over that door, and nobody asks where it went.'" teaches {e}_told { Assert toldBy(party, ?who, {e}_told). Retract bringingUp(?who, {e}_told). }
+  Objective {e}_go when knows(party, {e}_told) and not been(party, {hut}) toward {hut} "Go out to {name} about the green lamp.".
 --- fisherman_story bell
   // From The Still Hours: a cat that came back without its collar, and the one who went after it.
   Stage {e}_bell "the cat's bell" of cats-bell at {hut} when been(party, {lakeside}) {
@@ -98,11 +100,9 @@
   }
   Entity {e}_told: fact "The {water} took {name}'s brother, and {name} blames the cat.".
   Initially Assert leadsTo({e}_told, {hut}).
-  Topic {e}_word with {priest} "Ask {{priest}} who is prayed for here" when toldMatter({priest}, actor) and not been(party, {hut}) once {
-    Says "'{name}'s brother,' says {{priest}}. 'The {water} took him. {name} blames the cat.'".
-    On discuss { Assert knows(actor, {e}_told). }
-  }
-  Objective {e}_go when knows(party, {e}_told) and not been(party, {hut}) toward {hut} "{{e}_told}".
+  Initially Assert bringsUp({priest}, {e}_told).
+  Rule {e}_said when bringingUp(?who, {e}_told) says "'I am praying for {name}'s brother,' says {?who}. 'The {water} took him. {name} blames the cat.'" teaches {e}_told { Assert toldBy(party, ?who, {e}_told). Retract bringingUp(?who, {e}_told). }
+  Objective {e}_go when knows(party, {e}_told) and not been(party, {hut}) toward {hut} "Go out to {name} about the cat.".
 --- fisherman_story lines
   // Two boats' lines laid over each other, and the mark that kept them apart gone.
   Stage {e}_lines "the crossed lines" of crossed-lines at {hut} when been(party, {lakeside}) {
@@ -112,11 +112,9 @@
   }
   Entity {e}_told: fact "Two boats quarrel over the fishing on the {water}. One of them is {name}'s.".
   Initially Assert leadsTo({e}_told, {hut}).
-  Topic {e}_word with {merchant} "Ask {{merchant}} who brings in the fish" when toldMatter({merchant}, actor) and not been(party, {hut}) once {
-    Says "'Two boats on the {water}, and each says the fish are its own,' says {{merchant}}. 'Ask {name}. I only sell them.'".
-    On discuss { Assert knows(actor, {e}_told). }
-  }
-  Objective {e}_go when knows(party, {e}_told) and not been(party, {hut}) toward {hut} "{{e}_told}".
+  Initially Assert bringsUp({merchant}, {e}_told).
+  Rule {e}_said when bringingUp(?who, {e}_told) says "'No fish today,' says {?who}. 'Two boats on the {water}, and each says the fish are its own. Ask {name}. I only sell them.'" teaches {e}_told { Assert toldBy(party, ?who, {e}_told). Retract bringingUp(?who, {e}_told). }
+  Objective {e}_go when knows(party, {e}_told) and not been(party, {hut}) toward {hut} "Go out to {name} about the two boats.".
 --- fisherman_story tokens
   // From Quittance's Mark-Forger: lead cast for net weights, and for market tokens. What may turn the market's man is
   // drawn for the staging, from the table of bricks (OR-11110).
@@ -126,17 +124,16 @@
   }
   Entity {e}_told: fact "The market's man went out to {name}'s on the {water}, and he is still there.".
   Initially Assert leadsTo({e}_told, {hut}).
-  Topic {e}_word with {innkeeper} "Ask {{innkeeper}} who minds the market" when toldMatter({innkeeper}, actor) and not been(party, {hut}) once {
-    Says "'Nobody,' says {{innkeeper}}. 'Its man is out at {name}'s on the {water}, with his glass.'".
-    On discuss { Assert knows(actor, {e}_told). }
-  }
-  Objective {e}_go when knows(party, {e}_told) and not been(party, {hut}) toward {hut} "{{e}_told}".
+  Initially Assert bringsUp({innkeeper}, {e}_told).
+  Rule {e}_said when bringingUp(?who, {e}_told) says "'Nobody is minding the market,' says {?who}. 'Its man is out at {name}'s on the {water}, with his glass.'" teaches {e}_told { Assert toldBy(party, ?who, {e}_told). Retract bringingUp(?who, {e}_told). }
+  Objective {e}_go when knows(party, {e}_told) and not been(party, {hut}) toward {hut} "Go out to {name} about the market's man.".
 //
 // A mill on a river, and its miller (OR-10482): the second chain, added here and in data alone.
 --- mill
   Place {e} "the mill on the {water}" is room within {within} at {x}, {y} outdoors.
   Observe {e}_scene at {e} as fixture when true "A small mill stands over its race, with a worn stone set by the door.".
 >> stands river 30 water
+>> home Water
 >> spawns miller 80
 >> sign camp
 >> afar a mill by the river
@@ -154,17 +151,16 @@
   }
   Entity {e}_told: fact "The farms will not grind at {name}'s mill on the {water}. They say it keeps too much back.".
   Initially Assert leadsTo({e}_told, {mill}).
-  Topic {e}_word with {merchant} "Ask {{merchant}} where the flour comes from" when toldMatter({merchant}, actor) and not been(party, {mill}) once {
-    Says "'Not from {name},' says {{merchant}}. 'The mill on the {water} keeps too much back. The farms cart their corn a day further.'".
-    On discuss { Assert knows(actor, {e}_told). }
-  }
-  Objective {e}_go when knows(party, {e}_told) and not been(party, {mill}) toward {mill} "{{e}_told}".
+  Initially Assert bringsUp({merchant}, {e}_told).
+  Rule {e}_said when bringingUp(?who, {e}_told) says "'None of this flour is {name}'s,' says {?who}. 'The mill on the {water} keeps too much back. The farms cart their corn a day further.'" teaches {e}_told { Assert toldBy(party, ?who, {e}_told). Retract bringingUp(?who, {e}_told). }
+  Objective {e}_go when knows(party, {e}_told) and not been(party, {mill}) toward {mill} "Go out to {name}'s mill about the toll.".
 //
 // A turf-hut on a fen, and who cuts there (OR-10482): the third chain.
 --- turfhut
   Place {e} "the turf-hut on {fen}" is room within {within} at {x}, {y} outdoors.
   Observe {e}_scene at {e} as fixture when true "A hut of cut turf stands on the firm ground, with peat stacked along its wall to dry.".
 >> stands fen 60 fen
+>> home Moss
 >> spawns turfcutter 90
 >> sign camp
 >> afar a turf hut on the fen
@@ -182,17 +178,16 @@
   }
   Entity {e}_told: fact "{name}'s father went out on {fen} to cut peat and was never found.".
   Initially Assert leadsTo({e}_told, {turfhut}).
-  Topic {e}_word with {priest} "Ask {{priest}} whether anyone is missing" when toldMatter({priest}, actor) and not been(party, {turfhut}) once {
-    Says "'{name}'s father,' says {{priest}}. 'He went out on {fen} with a spade when {name} was six. There is a place kept for him by the wall.'".
-    On discuss { Assert knows(actor, {e}_told). }
-  }
-  Objective {e}_go when knows(party, {e}_told) and not been(party, {turfhut}) toward {turfhut} "{{e}_told}".
+  Initially Assert bringsUp({priest}, {e}_told).
+  Rule {e}_said when bringingUp(?who, {e}_told) says "'There is a place by the wall for {name}'s father,' says {?who}. 'He went out on {fen} with a spade when {name} was six.'" teaches {e}_told { Assert toldBy(party, ?who, {e}_told). Retract bringingUp(?who, {e}_told). }
+  Objective {e}_go when knows(party, {e}_told) and not been(party, {turfhut}) toward {turfhut} "Go out to {name} about the lost father.".
 //
 // A pinfold on a heath, and its pinder (OR-10482): a pen for strays, let out again for a fine.
 --- pinfold
   Place {e} "the pinfold on {heath}" is room within {within} at {x}, {y} outdoors.
   Observe {e}_scene at {e} as fixture when true "Four stone walls stand in the heather, with a gate and no roof. A board says STRAYS KEPT HERE.".
 >> stands heath 60 heath
+>> home Field
 >> spawns pinder 90
 >> sign camp
 >> afar a stone pen on the heath
@@ -209,8 +204,6 @@
   }
   Entity {e}_told: fact "{name} holds a girl's heifer in the pinfold on {heath}.".
   Initially Assert leadsTo({e}_told, {pinfold}).
-  Topic {e}_word with {merchant} "Ask {{merchant}} what is out on the heath" when toldMatter({merchant}, actor) and not been(party, {pinfold}) once {
-    Says "'One heifer in the pen,' says {{merchant}}, 'and a girl on the wall. She would not go home. {name} likes a fine.'".
-    On discuss { Assert knows(actor, {e}_told). }
-  }
-  Objective {e}_go when knows(party, {e}_told) and not been(party, {pinfold}) toward {pinfold} "{{e}_told}".
+  Initially Assert bringsUp({merchant}, {e}_told).
+  Rule {e}_said when bringingUp(?who, {e}_told) says "'One heifer in the pen on {heath},' says {?who}, 'and a girl on the wall. She would not go home. {name} likes a fine.'" teaches {e}_told { Assert toldBy(party, ?who, {e}_told). Retract bringingUp(?who, {e}_told). }
+  Objective {e}_go when knows(party, {e}_told) and not been(party, {pinfold}) toward {pinfold} "Go out to {name} about the girl's heifer.".

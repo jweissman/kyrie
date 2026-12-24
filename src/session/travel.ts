@@ -1,6 +1,6 @@
 import type { Campaign } from '../campaign/campaign';
 import type { CampaignEvent } from '../record';
-import { ModuleWriter, ObservationText, EntityIndex } from 'kyr-lang';
+import { ModuleWriter, ObservationText, EntityIndex, type WorldRule } from 'kyr-lang';
 import { FictionalTime } from '../time';
 import { PlayerFrame } from '../presentation/player-frame';
 import { Itineraries, type Leg } from '../presentation/itinerary';
@@ -218,11 +218,21 @@ export class Travel {
     const seen = SeenPerceptions.of(campaign);
     return (event.perceptions ?? []).some(p => p.kind !== 'discovery' && (seen.get(p.id) ?? 0) < 2);
   }
-  // Whether something said is said by one who goes with the company: an Event near them.
+  // Whether something said is said by one who goes with the company (an Event near them), or is a trouble somebody
+  // brings up as the company goes by (bonds.kyr's bringingUp, OR-11113): told on the leg and kept in the Notes, to be
+  // taken up at the journey's end. Finnan's journey to the waterside had stopped on the green to be called to.
   private static aside(campaign: Campaign, id: string): boolean {
-    const rule = (campaign.module.rules ?? []).find(r => r.id === id), by = rule?.anchor === 'near' ? rule.place : undefined;
+    // Words said by whoever the rule's condition found (?who) are kept by the rule and them: "mill_said@tulan".
+    const rule = (campaign.module.rules ?? []).find(r => r.id === id.split('@')[0]);
+    if (rule && this.bringsUp(rule)) { return true; }
+    const by = rule?.anchor === 'near' ? rule.place : undefined;
     const world = campaign.world, company = campaign.playerActor!;
     return !!by && ['travelsWith', 'following'].some(n => world.relates(n) && world.test(ModuleWriter.call(n, by, company)));
+  }
+  private static bringsUp(rule: WorldRule): boolean {
+    let reads = false;
+    ModuleWriter.conditionCalls(rule.when, c => { reads ||= c.name === 'bringingUp'; return c; });
+    return reads || rule.effects.some(e => e.call.name === 'bringingUp');
   }
   // What was said, as the stop says it: the words spoken where it begins with them, else its first sentence.
   private static gist(said: string): string {

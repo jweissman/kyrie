@@ -8,8 +8,7 @@ interface Fielded { id: string; name: string; space: { parent: string; grid: [Nu
   sides: [string, string]; minutes: Numeral; place: string; aspect: string; text: string; role: string; raceId: string;
   backgroundId: string; manner?: { text: string }[]; speaker: string; report: string; title: string; of: string;
   at: string; when?: object; bindings: Record<string, string>; type: string; toward: string[];
-  call: { name: string; args: string[] }; requires: { right: { value?: unknown } };
-  success: { call: { args: string[] } }[] }
+  call: { name: string; args: string[] }; requires: { right: { value?: unknown } }; say: string; teaches: string }
 
 // The one place an element's declarations meet the language: its author's Kyr read into them (read), and each made
 // into the field of today's Module that the parser makes of the same Kyr (field), which a country's files carry as a
@@ -28,8 +27,8 @@ export class ElementLowering {
   }
   private static readonly shapes = 'a Place (a room within, at, outdoors), a Passage (a path, taking minutes), an '
     + 'Observe (when true), a Person (Role, Ancestry, Background, Peaceable, Pronouns, Manner), a Topic (when, once, '
-    + 'that Says, and asserts that the actor knows a fact), a fact, an Initially Assert leadsTo of one, an Objective '
-    + '(when, toward) or a Stage';
+    + 'that Says), a fact, an Initially Assert leadsTo or bringsUp of one, a Rule '
+    + '(when it is brought up, that says and teaches it), an Objective (when, toward) or a Stage';
 
   // A country's line for a declaration of an element's, its holes filled: its value, with the Kyr it stands for.
   static line(kind: string, w: Written, values: Values): string[] {
@@ -60,16 +59,20 @@ export class ElementLowering {
       case 'answer': return ['action', { id: d.id, name: d.asked, description: '', speaker: d.of, topic: true,
         report: d.says, once: true, parameters: [{ name: 'actor', type: 'group' }, { name: 'site', type: 'place' }],
         requires: { kind: 'and', left: TemplatedPredicates.topic(d.of, false, ModuleParser.predicate),
-          right: d.when ?? this.always }, success: d.teaches ? [this.asserted('knows', 'actor', d.teaches),
-          this.asserted('toldBy', 'actor', d.of, d.teaches)] : [], failure: [], cost: 1, time: 0 }];
+          right: d.when ?? this.always }, success: [], failure: [], cost: 1, time: 0 }];
       case 'fact': return ['entity', { id: d.id, type: 'fact', name: d.says }];
       case 'lead': return ['initial', this.asserted('leadsTo', d.id, d.to)];
+      case 'teller': return ['initial', this.asserted('bringsUp', d.by, d.id)];
+      case 'word': return ['rule', { id: d.id, when: this.bringing(d.teaches).call, effects: [
+        this.asserted('toldBy', 'party', '?who', d.teaches), { ...this.bringing(d.teaches), kind: 'retract' }],
+      say: d.says, teaches: d.teaches }];
       case 'aim': return ['objective', { id: d.id, when: d.when, text: d.text, toward: [d.toward] }];
       case 'staging': return ['stage', { id: d.id, title: d.title, of: d.situation, at: d.at,
         ...d.when ? { when: d.when } : {}, bindings: d.roles, given: {} }];
     }
   }
   private static readonly always = { kind: 'boolean', value: true };
+  private static bringing(fact: string) { return this.asserted('bringingUp', '?who', fact); }
   private static asserted(name: string, ...args: string[]) {
     return { kind: 'assert', call: { kind: 'call', name, args } };
   }
@@ -84,14 +87,22 @@ export class ElementLowering {
       case 'person': return { is: 'person', id, name, at: v.place, role: v.role, folk: v.raceId,
         background: v.backgroundId, pronouns, manner };
       case 'action': return { is: 'answer', id, of: v.speaker, asked: name, says: v.report,
-        ...v.requires.right.value === true ? {} : { when: v.requires.right },
-        ...v.success.length ? { teaches: v.success[0]!.call.args[1]! } : {} };
+        ...v.requires.right.value === true ? {} : { when: v.requires.right } };
       case 'entity': return v.type === 'fact' ? { is: 'fact', id, says: name } : undefined;
-      case 'initial': return v.call.name === 'leadsTo' ? { is: 'lead', id: v.call.args[0]!, to: v.call.args[1]! }
-        : undefined;
+      case 'initial': return this.known(v.call);
+      case 'rule': return { is: 'word', id, says: v.say, teaches: v.teaches };
       case 'objective': return { is: 'aim', id, when: v.when!, text: v.text, toward: v.toward?.[0] as string };
       case 'stage': return { is: 'staging', id, title: v.title, situation: v.of, at: v.at,
         ...v.when ? { when: v.when } : {}, roles: v.bindings };
+      default: return undefined;
+    }
+  }
+
+  // What the world begins with of a fact: where it leads, or who brings it up.
+  private static known({ name, args: [a, b] }: Fielded['call']): ElementDeclaration | undefined {
+    switch (name) {
+      case 'leadsTo': return { is: 'lead', id: a!, to: b! };
+      case 'bringsUp': return { is: 'teller', id: b!, by: a! };
       default: return undefined;
     }
   }

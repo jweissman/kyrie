@@ -8,6 +8,7 @@ import type { Promoted } from './glance-types';
 import type { Screen } from './screen-types';
 import type { Candidate } from './promotion';
 import { HeldActs, type Held } from './held-acts';
+import { Processes } from '../process';
 import { Stories } from './stories';
 import { PlayerView } from './player-view'; import { PlayerFrame } from './player-frame';
 import { Undertakings } from './undertakings';
@@ -111,8 +112,14 @@ export class HeldLead {
   static fold(campaign: CampaignView, at: Waiting & { acts: Promoted[]; cands: Candidate[] }, screen: Screen): Held {
     const first = this.pull(campaign, screen), pull = first ?? this.other(campaign, screen, at);
     const story = Stories.at(campaign, screen.place.id), of = pull?.aim && Undertakings.story(pull.aim);
-    const acts = story ? HeldActs.within(at.acts, to => Stories.at(campaign, to) === story) : at.acts;
-    const before = story && of && of !== story ? HeldActs.bare : first ? undefined : HeldActs.idle;
+    // So too at an open story of the country's own (Processes.troubles): come out to somebody about their trouble, a
+    // life had been led off from their door to the town's next errand, and nobody spoken to (OR-11113).
+    const { places: open } = Processes.troubles(campaign, screen.place.id, story);
+    const acts = story ? HeldActs.within(at.acts, to => Stories.at(campaign, to) === story)
+      : open.size ? HeldActs.within(at.acts, to => open.has(to)) : at.acts;
+    const elsewhere = story ? !!of && of !== story
+      : !!open.size && !!pull && screen.aims?.find(a => a.id === pull.aim)?.near !== 'here';
+    const before = elsewhere ? HeldActs.bare : first ? undefined : HeldActs.idle;
     return { ...this.folded(campaign, { ...at, acts }, screen, pull), ...before ? { before } : {} };
   }
   private static folded(campaign: CampaignView, at: { acts: Promoted[]; cands: Candidate[] }, screen: Screen,

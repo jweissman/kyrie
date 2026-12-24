@@ -46,9 +46,14 @@ export class Perceptions {
     const from = new Map(told ? [...said.flatMap(r => r.by ? [[r.teaches!, r.by] as const] : []),
       ...observed.filter(o => o.aspect === 'sound' && o.about && !o.about.startsWith('?')).map(o => [o.teaches!, o.about!] as const),
       ...observed.filter(o => o.aspect === 'hearsay').map(o => [o.teaches!, o.place] as const)] : []);
-    const seen = new Set([...observed.filter(o => o.aspect !== 'sound'), ...said.filter(r => !r.by)].map(o => o.teaches!));
-    return { read, from, heard: new Set(observed.filter(o => o.aspect === 'sound' && !seen.has(o.teaches!))
-      .map(o => o.teaches!)) };
+    // Nor is what a rule says somebody has told (voiced: a trouble brought up by whoever knows of it).
+    const seen = new Set([...observed.filter(o => o.aspect !== 'sound'), ...said.filter(r => !this.voiced(r))].map(o => o.teaches!));
+    return { read, from, heard: new Set([...observed.filter(o => o.aspect === 'sound'), ...said.filter(r => !r.by && this.voiced(r))]
+      .map(o => o.teaches!).filter(f => !seen.has(f))) };
+  }
+  // Whether what a rule says is somebody's word: said by them, or written by the rule itself as told.
+  private static voiced(r: WorldRule): boolean {
+    return !!r.by || r.effects.some(e => e.call.name === 'toldBy' && e.call.args[2] === r.teaches);
   }
   // What the company perceives after a command, and learns by it, settled: what it learns may show it more (once
   // the cart is found, the brother kneeling by it), and the world's rules answer it (a conclusion drawn from what was

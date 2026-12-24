@@ -108,13 +108,14 @@ export class HeldActs {
     const aim = row.choice.slice('follow:'.length);
     return { pull: { choice: row.choice, aim }, places: HeldActs.own(screen, aim) };
   }
-  // Which aim is offered to be followed: the company's own errand, else the first held (as the Notes list them).
+  // Which aim is offered to be followed: a small story's the company has come to, or has just been told of in the town
+  // it is in (near: Troubles), its own errand, else the first held (as the Notes list them).
   // Shut in (every way from here barred), the aim about here first (its places here, or among who and what is here, or
   // where the barred ways go): under the shrine, its trapdoor pinned, the undercroft's own aim had been offered after
   // the brothers' errand, which has no step there (OR-2321).
-  static pull<A extends { own?: true; places?: string[] }>(aims: A[], confined?: Confined): A | undefined {
+  static pull<A extends { own?: true; near?: 'here' | 'told'; places?: string[] }>(aims: A[], confined?: Confined): A | undefined {
     const out = confined && (this.about(aims, confined.here) ?? this.about(aims, confined.beyond));
-    return out ?? aims.find(a => a.own) ?? aims[0];
+    return out ?? aims.find(a => a.near === 'here') ?? aims.find(a => a.near) ?? aims.find(a => a.own) ?? aims[0];
   }
   private static about<A extends { places?: string[] }>(aims: A[], at: ReadonlySet<string>): A | undefined {
     return aims.find(a => a.places?.some(p => at.has(p)));

@@ -20,16 +20,19 @@ Module crossedlines "The crossed lines" {
     Says "'Mine as far as the alder,' she says. 'It came down two winters ago. Now it is mine as far as I say.'".
     On discuss { Assert knows(actor, alder_told). }
   }
+  // Told of it, there is the water to go to, and that done, somebody to go back to.
+  Objective part_lines when knows(party, lines_told) and not staked(keeper) and not cut(keeper) and not linesLeft(keeper) toward water "Settle the two boats' quarrel at the crossed lines.".
+  Objective bring_word when (staked(keeper) or cut(keeper)) and not answered(keeper) toward home "Go back to {keeper} about the lines.".
   Action stake "Drive a stake at the alder's stump" at water {
     Requires knows(actor, alder_told) and not staked(keeper) and not cut(keeper).
     Time 1 hour.
-    On success { Assert staked(keeper). }
+    On success { Assert staked(keeper). Retract linesLeft(keeper). }
     Result "The stake goes in beside the stump. The woman watches, then draws her line over to her own side.".
   }
   Action cut_lines "Cut the other boat's lines" at water {
     Requires knows(actor, lines_told) and not staked(keeper) and not cut(keeper).
     Time 10 minutes.
-    On success { Assert cut(keeper). }
+    On success { Assert cut(keeper). Retract linesLeft(keeper). }
     Result "The cords part one by one. The woman says nothing. She ships her oar and rows for the far shore.".
   }
   Topic tell_staked with keeper "Tell {keeper} about the stake" when staked(keeper) once {
@@ -54,13 +57,13 @@ Module crossedlines "The crossed lines" {
     On discuss { Assert heardOf(near, lines_cut). Assert toldBy(near, actor, lines_cut). }
   }
   // Walked away from once told of it, it stands as they left it, theirs to come back to.
-  Rule lines_left when knows(party, lines_told) and not at(party, home) and not at(party, water) and not answered(keeper) and not linesLeft(keeper) { Assert linesLeft(keeper). }
+  Rule lines_left when knows(party, lines_told) and not at(party, home) and not at(party, water) and not staked(keeper) and not cut(keeper) and not linesLeft(keeper) { Assert linesLeft(keeper). }
   Situation lines "The crossed lines" at home {
     Incident quarrel "the lines laid over each other" of keeper resolved when staked(keeper) or cut(keeper).
     Core word "word brought back" of keeper after quarrel resolved when answered(keeper).
     Turn "the lines are parted" when staked(keeper) or cut(keeper).
     Done when answered(keeper) or linesLeft(keeper).
-    Left "{keeper} still waits for word of the fishing lines." toward home.
+    Left "{keeper} still waits for word of the fishing lines." toward water.
   }
   Goal false.
 }

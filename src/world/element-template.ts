@@ -86,6 +86,7 @@ export class ElementTemplate {
     const o: ElementOption = { kind, name, weight, line, declares: [], spawns: [], storied: 0 };
     if (!weight) { throw this.fault(line, `a ${kind} of no weight is never drawn`); }
     const words = new Set<string>();
+    let home: { line: number; name: string } | undefined;
     for (const { line: at, word, rest } of s.said) {
       const [grown = '', odds] = word === 'spawns' ? rest.split(/\s+/) : ['', rest], said = `${word} ${grown}`.trim();
       if (words.has(said)) { throw this.fault(at, `${said} is said twice`); }
@@ -93,12 +94,15 @@ export class ElementTemplate {
       switch (word) {
         case 'spawns': o.spawns.push({ kind: grown, odds: this.odds(at, odds), line: at }); break;
         case 'stands': o.stands = this.stands(at, rest); break;
+        case 'home': home = { line: at, name: this.worded(at, word, rest, /^[A-Z][a-z]+$/) }; break;
         case 'storied': o.storied = this.odds(at, odds); break;
         case 'sign': o.sign = this.worded(at, word, rest, /^\w+$/); break;
         case 'afar': o.afar = this.worded(at, word, rest, /^[^{}]+$/); break;
-        default: throw this.fault(at, `${word} is nothing an element says: stands, spawns, storied, sign or afar`);
+        default: throw this.fault(at, `${word} is nothing an element says: stands, home, spawns, storied, sign or afar`);
       }
     }
+    if (home && !o.stands) { throw this.fault(home.line, `a ${kind} stands on no ground, to be called ${home.name}`); }
+    if (home) { o.stands!.home = home.name; }
     return o;
   }
   // Where a root stands, how often of a hundred, and what the name of the ground it stands on is called in its chain.
@@ -201,7 +205,7 @@ export class ElementTemplate {
   }
   // A story is one staging, its situation known, each of the situation's roles bound to an element of the role's type;
   // and beside it only what is heard of it. A role given to somebody of the town near by is one it may go without.
-  private static readonly heard: readonly string[] = ['fact', 'lead', 'answer', 'aim'];
+  private static readonly heard: readonly string[] = ['fact', 'lead', 'teller', 'word', 'aim'];
   private staged(story: ElementStory): void {
     const [d, more] = story.declares.filter(x => !ElementTemplate.heard.includes(x.says.is));
     if (d?.says.is !== 'staging' || more) {

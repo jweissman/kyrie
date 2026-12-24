@@ -14,10 +14,13 @@ Module lentlamp "The lamp the water took" {
     Says "'My father's lamp,' says {keeper}. 'He hung it on the boat when the squall came. The boat came home. The lamp is down off the stones.'".
     On discuss { Assert knows(actor, lamp_lent). }
   }
+  // Told of it, there is the water to go to, and that done, somebody to go back to.
+  Objective find_lamp when knows(party, lamp_lent) and not lampFound(keeper) and not lampLeft(keeper) toward water "Look for the lamp in the water.".
+  Objective bring_lamp when lampFound(keeper) and not lampHung(keeper) toward home "Take the lamp back to {keeper}.".
   Action dive "Dive for the lamp off the stones" at water {
     Requires knows(actor, lamp_lent) and not lampFound(keeper).
     Time 30 minutes.
-    On success { Assert lampFound(keeper). }
+    On success { Assert lampFound(keeper). Retract lampLeft(keeper). }
     Result "On the third dive your hand closes on cold brass in the weed. The lamp comes up streaming, its green glass whole.".
   }
   Action hang "Hang the lamp in the ring over the door" at home before keeper {
@@ -33,13 +36,13 @@ Module lentlamp "The lamp the water took" {
     On discuss { Assert heardOf(near, lamp_burns). Assert toldBy(near, actor, lamp_burns). }
   }
   // Walked away from once told of it, it stands as they left it, theirs to come back to.
-  Rule lamp_left when knows(party, lamp_lent) and not at(party, home) and not at(party, water) and not lampHung(keeper) and not lampLeft(keeper) { Assert lampLeft(keeper). }
+  Rule lamp_left when knows(party, lamp_lent) and not at(party, home) and not at(party, water) and not lampFound(keeper) and not lampLeft(keeper) { Assert lampLeft(keeper). }
   Situation lent "The lamp the water took" at home {
     Incident lamp "the lamp under the water" of keeper resolved when lampFound(keeper).
     Core ring "the empty ring" of keeper after lamp resolved when lampHung(keeper).
     Turn "the lamp comes up" when lampFound(keeper).
     Done when lampHung(keeper) or lampLeft(keeper).
-    Left "The ring over {keeper}'s door still hangs empty." toward home.
+    Left "The ring over {keeper}'s door still hangs empty." toward water.
   }
   Goal false.
 }

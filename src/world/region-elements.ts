@@ -9,19 +9,23 @@ import { ElementDeclarations, type ElementOption, type ElementStory, type Holes,
 import { ElementLowering } from './element-lowering';
 import { ElementTemplate } from './element-template';
 import { ReferenceSettlement } from './reference-settlement';
+import { KyrTemplates } from './kyr-template';
 import { RegionGeography } from './region-geography';
 import { RegionKey } from './region-key';
 import { RegionTracts, type Standing } from './region-tracts';
 import { Zones } from './land/zones';
 import { StoryPeople } from './story-people';
-import type { Region } from './region-writer';
+import { TownReturn } from './town-return';
+import type { Region, Settlement } from './region-writer';
 
 // One thing the land has grown: its kind, the option of the kind drawn for it, the cell it stands on, and what the
 // template's holes are for it. Its id is its parent's and its kind's: the same whatever else its country grows.
 // root: the kind its chain grows from; door: the place it is at or within that the open country leads into, its chain's
 // first, if there is one yet.
+// home: of a chain in the reference game's own hex, its town, what the ground is called, and the story at its end.
 export interface Element { id: string; kind: string; option: ElementOption; cell: number; values: Values;
-  root: string; door?: string }
+  root: string; door?: string; home?: Home }
+interface Home { town: Settlement; name: string; story?: ElementStory }
 // A named thing of the land a root may stand on: its cells, and those an element of it could be at.
 interface Ground { cells: readonly number[]; stand: readonly number[]; name: string }
 type Sprung = Omit<Element, 'option'>;
@@ -47,20 +51,19 @@ export class RegionElements {
       holes: { x: 'number', y: 'number', within: 'id' }, person: { name: 'text', folk: 'word', he: 'word' },
       near: this.near, stages: picayunes.stages as Stages });
   }
-  // The town that knows of an element, the nearest within a long day's walk of it, where there is one: its people, each
-  // of whom may have heard of it, and its name. Never the reference game's, which hears of nothing out in the country
-  // but its old woods until the company is back from them (OR-1074; ScenarioWord.towns). Nor is its traveller one of
-  // them, who may go along with the company, and would then neither say what is heard nor be told how it ended
-  // (OR-10642).
+  // The town that knows of an element, its people, each of whom may bring it up, and its name: the nearest within a
+  // long day's walk of it, where there is one. Never the reference game's, which hears of nothing out in the country
+  // (OR-1074), but of the one that stands in its own hex (home). Nor is a town's traveller one of them, who may go
+  // along with the company, and would then neither say what is heard nor be told how it ended (OR-10642).
   static readonly near: Holes = { innkeeper: 'id', merchant: 'id', priest: 'id', town: 'text' };
   static readonly heard = 8;
-  private static town(region: Region, cell: number): Values {
+  static town(region: Region, { cell, home }: Pick<Element, 'cell' | 'home'>): Values {
     const land = RegionGeography.atlas(region).land;
-    const [town] = ReferenceSettlement.others(region).filter(s => s.cell !== undefined)
+    const [town] = home ? [home.town] : ReferenceSettlement.others(region).filter(s => s.cell !== undefined)
       .map(s => ({ s, far: Terrain.distance(land, s.cell!, cell) })).filter(t => t.far <= this.heard)
-      .sort((a, b) => a.far - b.far);
+      .sort((x, y) => x.far - y.far).map(t => t.s);
     return town ? Object.fromEntries(Object.entries(this.near).map(([who, type]) =>
-      [who, type === 'text' ? town.s.name : `${town.s.id}_${who}`])) : {};
+      [who, type === 'text' ? town.name : `${town.id}_${who}`])) : {};
   }
   // The most stories a country's elements have at once: each is a module installed at the start (17 to 25 ms, 43 KB).
   static readonly most = 12;
@@ -71,7 +74,7 @@ export class RegionElements {
     const roots = by.roots();
     if (!roots.length) { return []; }
     const open = this.open(region);
-    return roots.flatMap(root => this.grounds(region, root.stands.on).flatMap(ground => {
+    const grown = roots.flatMap(root => this.grounds(region, root.stands.on).flatMap(ground => {
       const id = this.root(root, ground), { odds, named } = root.stands;
       if (Draw.index(`${RegionKey.of(region)}:${id}:stands`, 100) >= odds) { return []; }
       const free = ground.stand.filter(c => open.free.has(c)), quiet = free.filter(c => !open.roads.has(c));
@@ -79,6 +82,36 @@ export class RegionElements {
       return cell === undefined ? [] : this.grow(region, { id, kind: root.kind, root: root.kind, cell,
         values: { ...this.at(region, cell), [named]: ground.name } }, by);
     }));
+    return [...grown, ...this.home(region, by, new Set(this.stories(region, grown, by).values()))];
+  }
+  // One chain more where there is the reference game's town, in the town's own hex, of any root that may stand there
+  // (home), grown as far as somebody with a story nobody else of the country has: a company back from its deep has
+  // somewhere near to go, with no map of the land yet (OR-11113), as its provinces' ways in are there (RegionGates).
+  // Drawn after all the rest, it moves nothing of theirs, and is gone to by its own track alone (track): it stands on
+  // no stretch of the open country, nor on the map.
+  private static home(region: Region, by: ElementTemplate, told: ReadonlySet<ElementStory>): Element[] {
+    const town = ReferenceSettlement.of(region), key = `${RegionKey.of(region)}:home`;
+    const ends = town?.cell === undefined || told.size >= this.most ? [] : by.roots().filter(r => r.stands.home)
+      .flatMap(root => this.storied(by, [root.kind]).flatMap(path => by.stories(path.at(-1)!)
+        .filter(s => !told.has(s)).map(story => ({ root, path, story }))));
+    const [end] = this.ranked(key, ends, e => `${e.story.kind}:${e.story.name}`);
+    if (!end) { return []; }
+    const { on, named, home } = end.root.stands, water = on === 'lake' || on === 'river', out: Element[] = [];
+    let at: Omit<Sprung, 'id' | 'kind'> = { root: end.root.kind, cell: town!.cell!, values: { x: 3, y: 2,
+      within: `${town!.id}_wood`, [named]: `${town!.name} ${home}` },
+    home: { town: town!, name: `${water ? 'the ' : ''}${town!.name} ${home}` } };
+    for (const kind of end.path) {
+      const element = this.drawn(region, { ...at, id: `${out.at(-1)?.id ?? 'home'}_${kind}`, kind }, by)!;
+      if (!element.door && element.option.is === 'place') { element.door = element.id; }
+      out.push(element); at = element;
+    }
+    out.at(-1)!.home = { ...at.home!, story: end.story };
+    return out;
+  }
+  // Every way from a kind down to one that has stories.
+  private static storied(by: ElementTemplate, path: string[]): string[][] {
+    const kind = path.at(-1)!, on = [...new Set(by.of(kind).flatMap(o => o.spawns.map(s => s.kind)))];
+    return [...by.stories(kind).length ? [path] : [], ...on.flatMap(k => this.storied(by, [...path, k]))];
   }
   // A root's id: the first cell of its ground's and its kind, as several may stand on one ground. (A lake's is its cell
   // alone: it is the ground itself, whose cells are water that no other ground has.)
@@ -110,7 +143,7 @@ export class RegionElements {
   // Where on the land a chain stands, which all that grows in it is told by.
   private static at(region: Region, cell: number): Values {
     const [x, y] = RegionGeography.spot(region, cell);
-    return { x, y, within: this.within(region, cell), ...this.town(region, cell) };
+    return { x, y, within: this.within(region, cell) };
   }
   // The cells that can be walked to from the country's towns with nothing built on them (free), and those its roads
   // cross.
@@ -144,7 +177,7 @@ export class RegionElements {
   static stories(region: Region, elements = this.of(region), by = this.template): Map<string, ElementStory> {
     const key = `${RegionKey.of(region)}:picayune`, out = new Map<string, ElementStory>();
     for (const { kind: root } of by.roots()) {
-      const storied = this.ranked(`${key}:kept`, elements.filter(e => e.root === root
+      const storied = this.ranked(`${key}:kept`, elements.filter(e => e.root === root && !e.home
         && Draw.index(`${key}:${e.id}:storied`, 100) < e.option.storied), e => e.id);
       for (const kind of new Set(storied.map(e => e.kind))) {
         const rows = by.stories(kind), told = [...out.values()];
@@ -155,12 +188,13 @@ export class RegionElements {
         }
       }
     }
+    for (const e of elements) { if (e.home?.story) { out.set(e.id, e.home.story); } }
     return out;
   }
   // Where the elements stand, for the stretch of country each chain is in, chain by chain: gone into by its first
   // place, and seen from afar as the first thing in it that can be.
   static views(region: Region, by = this.template): Standing[][] {
-    const all = this.of(region, by);
+    const all = this.of(region, by).filter(e => !e.home);
     return by.roots().map(({ kind }) => all.filter(e => e.root === kind && e.door === e.id).map(door => {
       const seen = all.find(e => e.door === door.id && e.option.afar);
       return { id: seen?.id ?? door.id, room: door.id, cell: door.cell, ...seen ? { afar: seen.option.afar! } : {} };
@@ -169,16 +203,23 @@ export class RegionElements {
   static standing(region: Region, by = this.template): Standing[] { return this.views(region, by).flat(); }
   // The places among them, each with its cell and what the map shows it as.
   static places(region: Region): { id: string; cell: number; sign?: string }[] {
-    return this.of(region).flatMap(e => e.option.sign ? [{ id: e.id, cell: e.cell, sign: e.option.sign }] : []);
+    return this.of(region).filter(e => !e.home)
+      .flatMap(e => e.option.sign ? [{ id: e.id, cell: e.cell, sign: e.option.sign }] : []);
   }
   static lines(region: Region, by = this.template): string[] {
     const elements = this.of(region, by), stories = this.stories(region, elements, by);
     const people = this.people(region, elements);
     return elements.flatMap(e => {
-      const values = { ...e.values, ...people.get(e.id) };
-      return ElementDeclarations.heard(e.option.declares, stories.get(e.id)?.declares ?? [], values, this.near)
-        .flatMap(d => ElementLowering.line(e.kind, d, values));
+      const values = { ...e.values, ...this.town(region, e), ...people.get(e.id) };
+      return [...ElementDeclarations.heard(e.option.declares, stories.get(e.id)?.declares ?? [], values, this.near)
+        .flatMap(d => ElementLowering.line(e.kind, d, values)), ...this.track(e)];
     });
+  }
+  // The way to the one in the reference game's own hex, off its wild's edge, as its provinces' ways in go
+  // (RegionGates.leads): there to be seen once somebody has brought up the trouble at the end of it.
+  private static track({ id, home, door }: Element): string[] {
+    return home?.story ? KyrTemplates.group(TownReturn.template, 'returntrack', { t: home.town.id, door: door!,
+      track: JSON.stringify(`the track to ${home.name}`), fact: `${id}_told` }, 'elements') : [];
   }
   // Who each person among them is: he or she, of the people of the nearest town, by a name nobody else of the country
   // has; each ranks the names by its own id, so that only two who would have the same name move each other.

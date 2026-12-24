@@ -82,15 +82,28 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
       situation (the incidents each act serves are known: Situations)
     When: M22-beta, Game
 
-  @OR-11113 @P1 @requirement
-  Scenario: A life led through a town hears what its people say of the country round it
-    Wanted: What a town says of somebody who lives out in the country (the Topic each of the land's stories has with its
-      innkeeper, merchant or priest) is led to by the page, so that a life led by it goes there. Today the Topic waits
-      until they have been asked what the matter is, and the page leads past them: five lives, each set down with the
-      innkeeper who had heard of the false tokens and led forty moves (one of them ninety), never asked. Acceptance: of led
-      lives begun in such a town, most hear of a story of the land's within forty moves, and some go to it | the
-      brick builder's reading, 28 December (OR-11111; the owner: "It's no use if we add a bunch of things to the game
-      that don't actually end up encountered in play")
-    Status: open (28 Dec)
-    How: OR-11104; the reading of what a life meets (DR-395); the Topics of data/generation/wild/chains.kyrt
-    When: M22-beta, World
+  @OR-11113
+  Scenario: A trouble somebody of a town knows of is brought up to a company that has not asked, with the row that takes it up (OR-11113)
+    Spec: test/small/trouble-brought-up.test.ts
+    In: a trouble somebody knows of
+    Test: is called across the green to a company that comes in, unasked, with the row that takes it up
+
+  Scenario: Troubles are brought up one at a time, a second no sooner than two days after (OR-11113)
+    Spec: test/small/trouble-brought-up.test.ts
+    In: a trouble somebody knows of
+    Test: is one at a time: a second no sooner than two days after
+
+  Scenario: A trouble just told of is offered before the company's own errand, in the town that told it (OR-11113)
+    Spec: test/small/trouble-brought-up.test.ts
+    In: a trouble somebody knows of
+    Test: is offered before the company's own errand in the town that told it, and after it once gone from there
+
+  Scenario: A trouble called out as the company goes by is told on the way, and stops no journey (OR-11113)
+    Spec: test/small/trouble-brought-up.test.ts
+    In: a trouble somebody knows of
+    Test: is told on the way, and stops no journey
+
+  Scenario: Whoever keeps to the page brings a small story to its end, there and back (OR-11113)
+    Spec: test/small/picayunes.test.ts
+    In: a picayune kept to by the page alone
+    Test: is brought to its end, there and back

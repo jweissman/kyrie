@@ -102,16 +102,17 @@ export class Undertakings {
     static shown(campaign: CampaignView, held: { id: string; text: string }[], here: string) {
     const followed = this.followed(campaign)?.id, chosen = this.chosen(campaign);
     const defs = new Map((campaign.module.objectives ?? []).map(o => [o.id, o]));
+    const at = { followed, troubles: Processes.troubles(campaign, here, Stories.at(campaign, here)) };
     // The aim followed first, the company's own errand, then the stories' aims, then the rest (see Stories): the
     // numbers every client follows by.
     const ordered = Stakes.here(campaign, held, here)
-      .toSorted((a, b) => this.rank(campaign, defs.get(a.id), a.id, followed)
-        - this.rank(campaign, defs.get(b.id), b.id, followed))
-      .map(o => ({ o, def: defs.get(o.id), story: Stories.of(campaign, o.id) }))
-      .map(({ o, def, story }) => ({ id: o.id, text: FictionalTime.prose(o.text), ...story ? { story } : {},
+      .toSorted((a, b) => this.rank(campaign, defs.get(a.id), a.id, at)
+        - this.rank(campaign, defs.get(b.id), b.id, at))
+      .map(o => ({ o, def: defs.get(o.id), story: Stories.of(campaign, o.id), near: at.troubles.near(defs.get(o.id)) }))
+      .map(({ o, def, story, near }) => ({ id: o.id, text: FictionalTime.prose(o.text), ...story ? { story } : {},
         ...o.id === followed ? { followed: true as const } : { follow: `follow:${o.id}` },
         ...o.id === followed && chosen ? { chosen: true as const } : {},
-        ...def && Stakes.own(def) ? { own: true as const } : {},
+        ...def && Stakes.own(def) ? { own: true as const } : {}, ...near && near !== 'known' ? { near } : {},
         ...def ? { places: this.places(campaign, def) } : {}, ...def && this.who(campaign, def).length
           ? { who: this.who(campaign, def) } : {}, ...this.parts(campaign, def) }));
     const folded = this.folded(campaign, ordered), leads = this.leads(campaign);
@@ -147,8 +148,13 @@ export class Undertakings {
   // Where the first town leads to an adventure ranks as the story's own aims do, before the town's jobs and the deep's
   // further aims (OR-8125): sorted among those, it had come after three jobs off the board, and after the jar of day
   // that a mage come home with four hit points went back down for and died.
-  private static rank(campaign: CampaignView, def: Objective | undefined, id: string, followed?: string): number {
-    return id === followed ? 0 : def && Stakes.own(def) ? 1 : Stories.of(campaign, id) || RegionIds.leadTo(id) ? 2 : 3;
+  // A trouble told of comes before them, and one the company has come to, or has just been told of in the town it is
+  // in, before its own errand (Troubles).
+  private static rank(campaign: CampaignView, def: Objective | undefined, id: string,
+    at: { followed: string | undefined; troubles: ReturnType<typeof Processes.troubles> }): number {
+    const by = at.troubles.near(def);
+    return id === at.followed ? 0 : by === 'here' ? 1 : by === 'told' ? 2 : def && Stakes.own(def) ? 3 : by ? 4
+      : Stories.of(campaign, id) || RegionIds.leadTo(id) ? 5 : 6;
   }
   // A work's own aim (somewhere named, to be gone into: its _sought) is part of another aim held for the same site,
   // not an aim beside it: "Your sister went into Albustagn" and "The springs … were held somewhere under Albustagn"

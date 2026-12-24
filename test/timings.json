@@ -1926,7 +1926,7 @@
     "test/small/phrase-collisions.test.ts": 574,
     "test/small/phrase-values.test.ts": 420,
     "test/small/awaited-stagings.test.ts": 1600,
-    "test/small/picayunes.test.ts": 4300,
+    "test/small/picayunes.test.ts": 5200,
     "test/small/pin-deep-mine.test.ts": 1082,
     "test/small/pin-familiar-scouting.test.ts": 662,
     "test/small/pin-fiery-blade.test.ts": 2132,
@@ -2751,6 +2751,7 @@
     "test/small/perks-in-a-fight.test.ts": 1860,
     "test/small/walker-warned-off.test.ts": 1255,
     "test/small/aim-besides.test.ts": 900,
-    "test/small/bricks.test.ts": 3100
+    "test/small/bricks.test.ts": 3100,
+    "test/small/trouble-brought-up.test.ts": 2600
   }
 }
