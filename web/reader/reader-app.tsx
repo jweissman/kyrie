@@ -20,7 +20,7 @@ import { Held } from './stage/held';
 import type { Lens } from '../../src/presentation/glance-types';
 import { TalkLines } from '../../src/frame/talk-lines';
 import { TalkQuestion } from '../../src/frame/talk-question';
-import { PlaceQuestion } from '../../src/frame/place-question';
+import { PlaceQuestion, type PlaceAsked } from '../../src/frame/place-question';
 import { ThingAsked } from '../../src/frame/thing-asked';
 import { Focusing } from '../../src/session/focus';
 import { Grave } from '../../src/presentation/grave';
@@ -150,10 +150,6 @@ export interface AppState {
   // What is under way, as it is said; a journey, by what way (where it is known), and that it is one.
   // taken: the choice it was, drawn taken while the engine answers.
   pending?: { said: string; travel?: Travel; going?: boolean; taken?: string };
-  // The one thing looked at, if any (its page: examination moves into the engine's focus with OR-1452). Whom the
-  // company talks with, what has been said and asked, and the wares open are the engine's (Frame.question, OR-1451),
-  // never the page's.
-  examined?: string;
   // Whether the likenesses of who is here are shown (the talk lens, see SceneRail.Talk): put away while Go or Look is
   // open, whose lenses stand where they do.
   talking?: boolean;
@@ -171,9 +167,6 @@ export interface AppState {
   // That the last game could not be kept: in the engine's words where the engine could not keep it (KeepFailure),
   // else this browser's storage refused it (see ReaderStore.write).
   unkept?: string | true;
-  // The thing the last command was done to, from its own page: what came of it is told there, and not under another
-  // thing looked at after (leave taken of the steward, told under his hook).
-  acted?: string;
 }
 
 // The page. The engine decides everything that happens; this keeps what is on show, which choice the keys are on,
@@ -266,7 +259,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
           ...ReaderApp.aimed(message.frame) } : undefined;
       const news = [...this.state.news ?? [], ...News.of(message.frame, this.state.news)];
       this.setState({ frame: message.frame, pending: undefined, cursor: 0, open: [], hovered: undefined, fight, news,
-        examined: undefined, charted: undefined, view: combat ? 'here' : this.state.view,
+        charted: undefined, view: combat ? 'here' : this.state.view,
         outdoors: !!message.frame.screen.region?.land && !combat && Surfaces.has(message.frame.screen, 'the_map') },
         () => { LensHeld.told(this); });
       if (this.props.query.has('earned') && message.frame.screen.surfaces?.length !== Earned.surfaces.length) {
@@ -309,17 +302,15 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     // Not kept (the browser's storage is full, or refused): the player is told, and given the save to take.
     else if (!this.state.unkept) { this.setState({ unkept: true }); }
   }
-  private built?: { frame?: Frame; view: View; open: string[]; examined?: string; member: string; sheet?: string; menu: Menu };
-  // What can be chosen now, drawn once for each frame, view, thing looked at, member and page shown and open choices:
+  private built?: { frame?: Frame; view: View; open: string[]; member: string; sheet?: string; menu: Menu };
+  // What can be chosen now, drawn once for each frame, view, member and page shown and open choices:
   // the engine's question as it is (QuestionMenu.drawn, OR-2803: a talk's rows, the resting scene's, a fight's hand,
   // the pack and the company's pages), as every client has it.
   get menu(): Menu {
-    const { frame, view, open, examined, member, sheet } = this.state, b = this.built;
-    if (b && b.frame === frame && b.view === view && b.open === open && b.examined === examined && b.member === member
+    const { frame, view, open, member, sheet } = this.state, b = this.built;
+    if (b && b.frame === frame && b.view === view && b.open === open && b.member === member
       && b.sheet === sheet) { return b.menu; }
-    const thing = ReaderApp.attending(this.state);
-    this.built = { frame, view, open, examined, member, sheet, menu: QuestionMenu.drawn(frame, view, open,
-      { ...thing.kind === 'thing' ? { examined: thing.id } : {}, member, page: sheet }) };
+    this.built = { frame, view, open, member, sheet, menu: QuestionMenu.drawn(frame, view, open, { member, page: sheet }) };
     return this.built.menu;
   }
   // A choice made: what it opens is shown beneath it (or put away again); a fight goes on; or the company does it.
@@ -336,15 +327,13 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     const book = MenuModel.book(pressed.command);
     // A fight's report goes on by its one row; a page opened over it is opened as from anywhere (OR-11070).
     if (frame.combat?.outcome && this.state.view === 'here' && !book) { this.onward(); return; }
-    // A thing looked at, or looked away from, on the page's own (until OR-1452); someone talked to, or left, is the
-    // engine's, by the row's command (talk_to or focus:talk, take_leave or focus:place).
+    // Someone talked to, or left, is the engine's, by the row's command (talk_to or focus:talk, take_leave or
+    // focus:place).
     // A thing of several acts is the engine's focus, asked in place of the four in the one frame (OR-8669), never a
     // page of the page's own; one of one act is that act (OR-8049).
     const choice = ThingAsked.pressed(frame, pressed);
     if (ThingAsked.asks(choice)) { void this.perform(choice, choice.label); return; }
-    const turned = TalkLines.turn(choice);
-    if (turned && turned.kind !== 'person' && !/#leave$/.test(choice.id)) { this.attend(choice, turned); return; }
-    if (turned && choice.command) { void this.perform(choice, choice.label); return; }
+    if (TalkLines.turns(choice) && choice.command) { void this.perform(choice, choice.label); return; }
     if (SheetRows.take(this, choice)) { return; }
     if (choice.children) { Folds.toggle(this, choice); return; }
     if (!choice.command) { return; }
@@ -379,22 +368,16 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     try { this.setState({ frame: await this.engine.request<Frame>(MenuModel.request(command, undefined, this.state.frame?.revision)) }); }
     catch (error) { this.failed(error); } finally { this.arming = false; }
   }
-  // Attention turned to a thing, or back from it to the place.
-  // Turned to by an act of the engine's (a thing collected by its row: "Collect the dead man's box"), the page turns
-  // once the act is answered, if the thing is still there (OR-7183): turned at the press, the thing's own page and its
-  // rows (Take, Back) had stood a moment under the hand while the act took it away, and then the place came back.
-  private attend(choice: Choice, attention: Attention) {
-    const toward = attention.kind === 'thing' ? attention.id : undefined, later = !!toward && !!choice.command;
-    this.setState({ ...later ? {} : { examined: toward }, open: [], cursor: 0, hovered: undefined, keyed: false });
-    if (choice.command) { void this.perform(choice, choice.label, undefined, later ? toward : undefined); }
-  }
-  // What the page attends to: whom the engine's focus talks with (Frame.question), else the thing looked at, else the
-  // place.
+  // What the page attends to: whom the engine's focus talks with (Frame.question), else the place.
   get attention(): Attention { return ReaderApp.attending(this.state); }
-  static attending(s: Pick<AppState, 'frame' | 'examined'>): Attention {
+  static attending(s: Pick<AppState, 'frame'>): Attention {
     const focus = s.frame?.question?.focus;
-    return focus?.kind === 'talk' ? { kind: 'person', id: focus.with }
-      : s.examined ? { kind: 'thing', id: s.examined } : TalkLines.place;
+    return focus?.kind === 'talk' ? { kind: 'person', id: focus.with } : { kind: 'place' };
+  }
+  // What the engine asks in place of the four (Focus.asking), while the scene is what is shown.
+  private get asked(): PlaceAsked | undefined {
+    const q = this.state.frame?.question;
+    return q?.focus.kind === 'place' && q.focus.asking ? q.place : undefined;
   }
   // Automation (kyrieMono.act): a command done by its id, as choosing it would, and timed as a choice is.
   readonly act = (command: string, said: string) => {
@@ -428,8 +411,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   }
   private readonly failed = (error: unknown) => { this.setState({ pending: undefined, error: Failure.said(error) }); };
   // hand: chosen by the player's hand, which the engine refuses as the act just done, again back to back, unless again.
-  // toward: the thing the act turns the page to, once answered (see attend).
-  private async perform(choice: Choice, said: string, hand?: { again: boolean }, toward?: string) {
+  private async perform(choice: Choice, said: string, hand?: { again: boolean }) {
     performance.mark('page:perform');
     // What the row asks of the engine (MenuModel.request): a journey set out on, or anything else.
     const frame = this.state.frame!, travel = MenuModel.travel(choice, frame), asked = MenuModel.request(choice.command!, hand, frame.revision);
@@ -453,18 +435,13 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
       performance.mark('page:walked');
       // Whom the company is talking with, and what was said, is the engine's (Frame.question): what is done from the
       // pack or the company page in the middle of a conversation is the session's to put aside (Focusing.after).
-      // A thing looked at stays looked at while it is there and the company has not gone, nor done it from the pack.
-      const aside = this.state.view === 'pack' || this.state.view === 'company', thing = toward ?? this.state.examined;
-      const held = thing && !aside ? TalkLines.holds({ kind: 'thing', id: thing }, frame, next) : TalkLines.place;
-      const attention = ReaderApp.attending({ frame: next, examined: held.kind === 'thing' ? held.id : undefined });
       const keeps = ReaderApp.keeps(this.state.exploring, frame, next);
       performance.mark('page:frame');
       this.setState({ frame: next, pending: undefined, cursor: 0,
-        open: keeps ? this.state.open : this.kept(next, attention), hovered: keeps ? this.state.hovered : undefined,
+        open: keeps ? this.state.open : this.kept(next), hovered: keeps ? this.state.hovered : undefined,
         // Set out from the map, the journey is told where it arrives; anything else done from the map or the company
         // leaves it open.
         view: !going && !next.combat && ['map', 'company'].includes(this.state.view) ? this.state.view : 'here', stage: '',
-        examined: attention.kind === 'thing' ? attention.id : undefined,
         // A journey across the land (from one hex to another) is told on the map, and come to a town the company is at
         // its gate, not yet in it: entering is the player's. Set out on from the scene, the scene is back once the walk
         // is shown. A walk within a town or a site never raises the map (the
@@ -481,8 +458,8 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
         // Talk is a lens on one place: gone on to another, it is put away (the contact sheet, 12 November: the rats
         // lay dead in the next room's foot, Talk still on).
         talking: next.screen.place.id === frame.screen.place.id && !ReaderApp.selfTurned(frame, next)
-          ? this.state.talking : undefined,
-        acted: thing }, () => { Explorer.settle(this); if (next.serial) { SerialSet.open(this, next.serial); } });
+          ? this.state.talking : undefined },
+        () => { Explorer.settle(this); if (next.serial) { SerialSet.open(this, next.serial); } });
     } catch (error) { this.failed(error); }
   }
   // Whether the map is up after a command: come into open country, it is; come into a town or a site, or anything done
@@ -503,7 +480,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     return (part === 'look' || part === 'wait') && !after.combat && after.screen.place.id === before.screen.place.id;
   }
   // The map up, or put away (entering where the company stands, or backing out of it to the map).
-  readonly outdoor = (up: boolean) => { this.setState({ outdoors: up, view: 'here', examined: undefined, cursor: 0,
+  readonly outdoor = (up: boolean) => { this.setState({ outdoors: up, view: 'here', cursor: 0,
     open: [], hovered: undefined, exploring: undefined }, () => { LensHeld.settle(this); }); };
   // The map up with a place on it chosen, brought into view clear of the card that says it: "A lone tower, on the
   // map", in the Notes, had opened the map on the town, the tower neither chosen nor in sight (the fresh playtest of 7
@@ -525,9 +502,8 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   static readonly longest = 6000;
   // A conversation goes on: what was open with someone (what to buy from them) stays open, if they are still there
   // with more to offer. Anything else is put away.
-  private kept(next: Frame, attention: Attention): string[] {
-    const subjects = QuestionMenu.drawn(next, 'here', [], attention.kind === 'thing' ? { examined: attention.id } : {})
-      .scene?.subjects ?? [];
+  private kept(next: Frame): string[] {
+    const subjects = QuestionMenu.drawn(next, 'here', []).scene?.subjects ?? [];
     return this.state.open.filter(id => subjects.some(s => s.kind !== 'thing' && s.choices.some(c => c.id === id && c.children)));
   }
   readonly back = () => { ReaderApp.backOf(this); };
@@ -554,7 +530,8 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     else if (s.outdoors && s.charted?.id) { app.setState({ charted: undefined }); }
     else if (s.view !== 'here') { app.setState({ view: 'here', cursor: 0 }); }
     else if (app.attention.kind === 'person' && app.menu.talk) { app.choose(app.menu.talk.leave); }
-    else if (s.examined) { app.setState({ examined: undefined, cursor: 0 }); }
+    // From what is asked in place of the four (a thing's acts, a riddle's words), by its own way back.
+    else if (app.asked?.back) { app.choose(app.asked.back); }
     // Nothing nearer to go back to: the party's aside, the game's own rows at its foot (PartyAside, OR-4480).
     else { app.aside(); }
   }
@@ -644,7 +621,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     const mode = s.phase !== 'play' ? { title: 'title', begin: 'begin', closed: 'closed', ball: 'ball', options: 'options', book: 'book', serial: 'serial',
       campaigns: 'campaigns', company: 'create', loading: 'create' }[s.phase]
       : Stage.prologue(this) ? 'prologue' : frame && Held.page(frame, s.view) === 'combat' ? 'combat' : s.view === 'here' && this.attention.kind !== 'place'
-        ? { person: 'talk', thing: 'examine' }[this.attention.kind] : { here: 'explore', hero: 'hero', company: 'party', pack: 'pack',
+        ? 'talk' : { here: 'explore', hero: 'hero', company: 'party', pack: 'pack',
           journal: 'journal', map: 'map', story: 'story' }[s.view];
     return { mode, observed: this.observed(), place: frame?.screen.place, path: frame?.screen.path,
       attention: this.attention, talk: frame?.question?.talk?.lines ?? [],
@@ -652,6 +629,8 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
       choices: menu.choices.map(MenuModel.shape), selected: s.keyed ? menu.choices[s.cursor]?.id : undefined, trail: s.open,
       // The engine's question at the place: the rows it asks, the four first (PlaceQuestion), which the page draws.
       ...frame?.question?.place ? { asked: frame.question.place.rows.map(MenuModel.shape) } : {},
+      // The thing, or the riddle, asked in place of the four (Focus.asking), where one is.
+      ...this.asked ? { asking: frame?.question?.focus.kind === 'place' && frame.question.focus.asking } : {},
       // A place at a glance: how the company came, what it leads with and why, the ways it rows; where the rest is drawn;
       // and a choice chosen once that asks again before it is done.
       ...frame?.leaf.glance && menu.sheets && s.view === 'here' && this.attention.kind === 'place' && !frame.combat

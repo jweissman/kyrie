@@ -128,7 +128,6 @@ export class Spectrum {
       case 'book': return <ZxSides.Book app={app} />;
       case 'talk': return <ZxScreen.View parts={!app.state.frame.question?.talk ? ZxPlay.scene(app)
         : app.state.frame.question.talk.trading ? ZxTrade.parts(app) : ZxPlay.talk(app)} />;
-      case 'examine': return <ZxScreen.View parts={ZxPlay.examined(app)} />;
       default: return <ZxScreen.View parts={ZxPlay.scene(app)} />;
     }
   }

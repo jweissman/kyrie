@@ -472,9 +472,8 @@ export class PlaceQuestion {
     return { id: o.choice, label: o.label, tone: 'way', command: row?.chart ? row.does! : o.command ?? o.choice };
   }
   // The page shown as every client does it (OR-1494: one projection): each row that does something by a command, with
-  // the Atlas aspects its mark bears, the question's controls apart (next, back); a thing's page (opened, not done) and
-  // the company's own page (the page's view) are the page's alone to open, the terminal and the runner listing them
-  // under all.
+  // the Atlas aspects its mark bears, the question's controls apart (next, back); the company's
+  // own page (the page's view) is the page's alone to open, the terminal and the runner listing it under all.
   static paged(place: PlaceAsked): { id: string; label: string; command: string; aspects: string[]; note?: string;
     spent?: true }[] {
     return place.rows.flatMap(r => !r.command || r.command.startsWith('view:') || r.id === place.back?.id ? [] : [{

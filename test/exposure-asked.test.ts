@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from './support/tiny';
+import { Drawn } from './support/drawn';
 import { QuestionMenu } from '../src/frame/question-menu';
 import type { Frame } from '../src/creation/protocol';
 import type { Choice } from '../src/presentation/choice-list';
@@ -30,11 +31,11 @@ describe('an act that exposes one of the company to a hazard', () => {
     const t = await Tiny.start(gallery);
     const frame = MenuTree.framed({ title: '', screen: t.screen, entries: [], leaf: t.leaf, opening: [], chronicle: [],
       transcript: { steps: [] } } as unknown as Frame);
-    // The scene's rows, and each thing's own page (one flat level outside a fight, OR-1295: a thing's acts are its
-    // page's): the prop's heave is on the prop's page.
+    // The scene's rows, and what each thing asks in place of the four (one flat level outside a fight, OR-1295,
+    // OR-8669): the prop's heave is asked by the prop.
     const scene = flat(QuestionMenu.drawn(frame, 'here', []).choices);
     const things = scene.map(c => /^(.+)#look$/.exec(c.id)?.[1]).filter((id): id is string => !!id);
-    const pages = things.flatMap(id => flat(QuestionMenu.drawn(frame, 'here', [], { examined: id }).choices));
+    const pages = things.flatMap(id => Drawn.thing(frame, id));
     const drawn = [...scene, ...pages].filter(c => c.command);
     const heave = drawn.find(c => /heave/.test(c.command!))!, look = drawn.find(c => /look_about/.test(c.command!))!;
     expect(heave.risk).toBe(true);

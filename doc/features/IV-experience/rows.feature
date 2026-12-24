@@ -108,12 +108,29 @@ Feature: Rows, lenses and the frame
     When: M22
 
   @OR-1452 @P1 @requirement
-  Scenario: A thing examined is the page's (attention, focused, acted)
-    Wanted: A thing examined is the page's (attention, focused, acted): the thing looked at and the lens path into a
-      run of its acts should be the session's examine focus | the Game builder, 27 November (OR-1364's design,
-      engine-focus.md §6, step 2)
-    Status: open (27 Nov)
+  Scenario: A thing examined is the engine's question, whichever row or likeness it was asked by
+    Spec: test/small/thing-focus-one-frame.test.ts
+    In: a thing of several acts, looked at
+    Test: is asked in place of the four in the one frame, its acts the rows and Back fourth
+    Status: closed (28 Dec, one-press-1228): the page keeps no thing of its own (AppState.examined and acted, the
+      stage's mode, MenuModel.examined and TalkLines.holds deleted): a row or a likeness asks the session's focus
+      (ThingAsked, focus:ask), and every client draws its answer. The lens path into a run of acts is OR-1454's
     When: M22-beta, Instruments
+
+  Scenario: The likeness of an animal asks what may be done with it
+    Spec: test/small/thing-focus-one-frame.test.ts
+    In: a thing of several acts, looked at
+    Test: is asked by the likeness of an animal, its acts the rows
+
+  Scenario: The Spectrum says a thing looked at, and tells there what came of an act of it (OR-2961)
+    Spec: test/small/thing-focus-one-frame.test.ts
+    In: a thing of several acts, looked at
+    Test: is said by the Spectrum too, and what comes of an act of it is told in the same frame
+
+  Scenario: Escape turns away from a thing looked at
+    Spec: test/small/thing-focus-one-frame.test.ts
+    In: a thing of several acts, looked at
+    Test: is turned away from by Escape, as by its Back
 
   @OR-1453 @P1 @requirement
   Scenario: The map's selection and paging are the clients' (outdoors, charted, mapPage
@@ -495,18 +512,19 @@ Feature: Rows, lenses and the frame
     Test: counts what does not go through the one frame, and the count only falls
 
   @OR-2540 @P2 @requirement
-  Scenario: Fourteen pages and parts are drawn outside the one frame
-    Wanted: Fourteen pages and parts are drawn outside the one frame (the lookbook's census, doc/lookbook/frame-census.json):
-      the resting scene (WorldStage), the place's glance page (PlaceStage), a thing looked at (ThingStage), the Book
+  Scenario: Eleven pages and parts are drawn outside the one frame
+    Wanted: Eleven pages and parts are drawn outside the one frame (the lookbook's census, doc/lookbook/frame-census.json):
+      the resting scene (WorldStage), the place's glance page (PlaceStage), the Book
       and the end of a life (BookStage), a fight told by its end (FightStage.Told) and the Spectrum's screen and boot
       make their pages themselves, marking PageFrame's slots by hand or not at all (the resting scene's rail carries
       no rail slot); the campaigns' and an authored company's pages draw no frame; and the place-mark, the stages
       rail, the creation card and the calling's figure are drawn by the painted page alone. Wanted: each page drawn by
       PageFrame.View (the Spectrum's screen its dress of it), the census falling to none | lookbook-1129, 29 November
     Status: open (29 Nov): the census's count only falls (test/small/lookbook); each page moved through the frame is
-      one divergence fewer, written by `bin/kyrie lookbook`
+      one divergence fewer, written by `bin/kyrie lookbook`. Fourteen at first; the thing looked at went on 28
+      December, its page deleted (OR-9300)
     How: the frame's slots given what WorldStage lays out today (its painting, head, told column, menu and rail),
-      then the Book, the thing and the fight told; the Spectrum's ZxScreen made a dress of PageFrame (its slots its
+      then the Book and the fight told; the Spectrum's ZxScreen made a dress of PageFrame (its slots its
       regions), not a frame of its own
     When: M22-beta, Instruments
 

@@ -1,6 +1,4 @@
 import type { Choice } from '../presentation/choice-list';
-import { Attending, type Attention } from '../presentation/attending';
-import { SceneModel } from '../presentation/scene';
 import type { Frame } from '../creation/protocol';
 import { Words } from '../presentation/words';
 import { Noted } from '../presentation/noted';
@@ -26,30 +24,14 @@ export interface TalkLine extends Pick<Typed, 'ended' | 'levelled' | 'roll'> {
   label?: string;
 }
 
-// Where the player's attention goes, and what a conversation keeps. Turning to someone, to a thing, away from a thing
-// or taking leave are choices like any other, known by their ids; whether attention holds after something is done is
-// the world's to say: it holds while the one spoken with (or the thing looked at) is still there, and the company has
-// not gone anywhere, come to blows, or slept the night (or half a day) away.
+// What a conversation keeps. Turning to someone and taking leave are choices like any other, known by their ids;
+// whether a talk goes on after something is done is the session's to say (Focusing).
 export class TalkLines {
-  static readonly place: Attention = { kind: 'place' };
-  // Ten-minute turns: past six hours, whatever was being said is over.
-  static readonly night = 36;
   static typed({ ended, levelled, roll }: Typed): Typed {
     return { ...ended ? { ended } : {}, ...levelled ? { levelled } : {}, ...roll ? { roll } : {} };
   }
-  static turn(choice: Choice): Attention | undefined {
-    const m = /^(.+)#(talk|look|leave|back)$/.exec(choice.id);
-    if (!m) { return undefined; }
-    return m[2] === 'talk' ? { kind: 'person', id: m[1]! } : m[2] === 'look' ? { kind: 'thing', id: m[1]! } : this.place;
-  }
-  static holds(attention: Attention, before: Frame, after: Frame): Attention {
-    if (attention.kind === 'place' || after.combat || !after.screen.running
-      || after.screen.place.id !== before.screen.place.id
-      || after.screen.elapsed - before.screen.elapsed >= this.night) { return this.place; }
-    const scene = SceneModel.build(after.screen);
-    const there = attention.kind === 'person' ? Attending.talk(scene, attention.id) : Attending.thing(scene, attention.id);
-    return there ? attention : this.place;
-  }
+  // Whether a row turns to someone, or takes leave of them, by its id: done by its command, whatever it holds.
+  static turns(choice: Choice): boolean { return /#(talk|leave)$/.test(choice.id); }
   // What a frame adds: the company's words (not for the turning to them, which the greeting answers, nor for an act
   // whose telling says it again: "Give healing herbs to Erevan" over "Aldith gives healing herbs to Erevan"), then
   // what came of them, then what was learned.

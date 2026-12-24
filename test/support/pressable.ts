@@ -37,7 +37,6 @@ export class Pressable {
       + '(OR-94)'],
     ['a.wikilink', "a word of the telling with an entry of its own: a look at the encyclopedia, nothing done"],
     ['button.card-face', "a card looked at, opened to its whole painting (CardWhole, OR-8188; the owner, 10 December): a look"],
-    ['p.entry > a.quiet-word', "a thing's entry in the encyclopedia, a look (OR-1243)"],
     ['.story-search input', "the log searched by its words, the page's own find: nothing in the game changes"],
     ['.field-map :is(.field-shut, [data-action^="map-"])', "the map as an instrument: put away, nearer, further, here, a "
       + 'place on it let go of'],

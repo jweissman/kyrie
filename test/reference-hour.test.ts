@@ -61,10 +61,10 @@ describe.skipIf(!process.env.KYRIE_TOUR)('the reference hour, through the page',
         await go.click(); await shot('set-out');
         continue;
       }
-      // A thing looked at (a find led with, in Look… or on its own page): the first thing its pane offers to do (Take,
+      // A thing looked at (a find led with, in Look… or asked in place of the four): the first thing it offers (Take,
       // Gather), then the place again.
-      const offered = page.locator('.ah-pane .acts button:visible, [data-mode="examine"] .acts button:visible');
-      if (st.mode === 'examine' || await offered.count()) {
+      const offered = page.locator(st.asking ? '.asked-page .choice-row:visible' : '.ah-pane .acts button:visible');
+      if (st.asking || await offered.count()) {
         const act = offered.first(), said = (await act.textContent().catch(() => ''))?.trim() ?? '';
         log.push(`${step} look: ${said || 'nothing to do'}`);
         if (said) { await act.click(); await shot(`look-${said}`); }

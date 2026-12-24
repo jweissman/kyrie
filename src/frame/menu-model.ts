@@ -2,7 +2,7 @@ import type { Choice, Section } from '../presentation/choice-list';
 import { ChoiceTree } from '../ui/choice-tree';
 import { ChoiceIds } from '../presentation/choice-ids';
 import { SceneModel, type Scene } from '../presentation/scene';
-import type { Examined, Talk } from '../presentation/attending';
+import type { Talk } from '../presentation/attending';
 import type { Frame, Request } from '../creation/protocol';
 import type { Glance, Promoted } from '../presentation/glance-types';
 import { Words } from '../presentation/words';
@@ -23,7 +23,7 @@ export type View = 'here' | 'hero' | 'company' | 'pack' | 'journal' | 'map' | 's
 // one thing looked at; in a fight, the acting companion's options; or the company's or the pack's. Every choice in
 // the order it is drawn, with what is open after its opener.
 export interface Menu {
-  sections: Section[]; choices: Choice[]; scene?: Scene; talk?: Talk; examined?: Examined; destinations?: Choice[];
+  sections: Section[]; choices: Choice[]; scene?: Scene; talk?: Talk; destinations?: Choice[];
   // The other places of the town, further than a step, walked to directly.
   around?: Choice[];
   // In a town or a site, the ways out into the country the page does not draw (they are the map's): what the glance

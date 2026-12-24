@@ -33,6 +33,7 @@ import { Look } from '../look';
 import { Folded } from './folded-rail';
 import { SkySense } from './sky-sense';
 import { HeadYield } from './head-yield';
+import { ThingAsked } from '../../../src/frame/thing-asked';
 
 // Where the company is, as a world it moves through (the owner, 4 November, evening; spatial-play.md). Across the
 // stage the place bar (where, how deep, the hour); under it the surface and, beside it, the focus.
@@ -196,14 +197,13 @@ export class WorldStage {
     // The fallen are drawn fallen (the owner, 7 November: the dead had stood in their likenesses as if alive).
     const fell = x.state ? ` fallen ${x.state}` : '';
     if (!into) { return <WorldStage.Still subject={x} fell={fell}>{body}</WorldStage.Still>; }
-    // An animal's own page is the page's to open (no command of the engine's), and is opened as one.
     return <Act.View choice={into} draw={draw} quiet variant="glyph" className={`portrait${fell}`}>{body}</Act.View>;
   }
-  // What touching a likeness opens: talking to a person; an animal's or a creature's own page, with what can be done
-  // with it (meeting a danger, fighting it, among it).
+  // What touching a likeness opens: talking to a person; an animal or a creature asked in place of the four, with what
+  // can be done with it (meeting a danger, fighting it, among it).
   static into(x: SceneSubject): Choice | undefined {
     if (['animal', 'creature'].includes(x.kind) && x.choices.length && !x.choices.some(c => /#(look|talk)$/.test(c.id))) {
-      return { id: `${x.id}#look`, label: `Look at ${x.name}`, tone: 'thing' };
+      return ThingAsked.looked({ id: `${x.id}#look`, label: `Look at ${x.name}`, tone: 'thing' });
     }
     return PlaceStage.into(x);
   }
