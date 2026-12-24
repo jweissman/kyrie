@@ -126,9 +126,10 @@ export class Sittings {
   // Those that may wait, each placement from what the world's first people left, in a share of the paintings of its
   // own (shares), never one another holds: painted from the same leavings in sorted order, the brood's shepherd and a
   // story's bailiff had been one painting in cov11, and two placements could share one, whichever was taken up first.
-  // Where its share has nothing that fits, any none holds; where none is left, they are met by their emblem, as a
-  // country beyond the march's people are, never in a painting another holds. What they are given the country beyond
-  // avoids.
+  // Where its share has none of their station, the nearest of their sex and years in it; where none is left there,
+  // they are met by their emblem, as a country beyond the march's people are. Never one of another's share: whoever
+  // their own did not fit had been given any no one held at the start, and in five worlds of eight two or three people
+  // of two stories hung in one painting (OR-11098). What they are given the country beyond avoids.
   private static *waited(campaign: Peopled, ids: readonly string[], late: Map<string, string>, at: Painting):
     Generator<void, void> {
     const left = at.taken.map(t => new Set(t)), kept = new Map(at.given), units = new Map<string, string[]>();
@@ -164,8 +165,8 @@ export class Sittings {
     return new Map((campaign.waits ?? []).flatMap(u => u.modules.map(m => [m, u.id] as const)));
   }
   // Each in turn given the best left that fits their country, apart from what was given before them elsewhere.
-  // One that may wait (shun: the paintings of the others' shares) is given one of its share none holds, else any
-  // none holds, else none: met by their emblem, as the country beyond's are (see waited).
+  // One that may wait (shun: the paintings of the others' shares) is given one of its share none holds, else none:
+  // met by their emblem, as the country beyond's are (see waited).
   private static *paint(campaign: Peopled, ids: readonly string[], at: Painting): Generator<void, void> {
     const { chosen, given, taken, of, placed, creatures, sole, shun, seen } = at;
     for (const [i, id] of ids.entries()) {
@@ -176,8 +177,8 @@ export class Sittings {
       // words place them nowhere, but a life's own cast (see order).
       const apart = this.beyond(id) || this.grown(id) || (!placed.has(id) && !this.life(id));
       const strict = new Set([...taken[n]!, ...given.keys()]);
-      const painting = shun ? this.fit(campaign, id, { taken: new Set([...strict, ...shun]), creatures, sole, seen })
-        ?? this.fit(campaign, id, { taken: strict, creatures, sole, seen })
+      const share = shun && { taken: new Set([...strict, ...shun]), creatures, sole, seen };
+      const painting = share ? this.fit(campaign, id, share) ?? this.fit(campaign, id, { ...share, near: true })
         : this.fit(campaign, id, apart ? { taken: strict, creatures, sole }
           : { taken: taken[n]!, held, creatures, sole, seen });
       chosen.set(id, painting);
@@ -294,7 +295,8 @@ export class Sittings {
     return h >>> 0;
   }
   private static fit(campaign: Peopled, id: string, at: { taken: Set<string>; held?: Set<string>;
-    creatures?: Map<string, Creature>; sole?: Map<string, string>; seen?: Map<string, string[]> }): string | undefined {
+    creatures?: Map<string, Creature>; sole?: Map<string, string>; seen?: Map<string, string[]>; near?: boolean }):
+    string | undefined {
     const asked = this.asked(campaign, id, at.creatures);
     const sole = !at.sole || !Likeness.work(asked) ? undefined : at.sole.has(id);
     // A generated country's people are keyed by its world too: by id alone, the first town's innkeeper of every world
@@ -302,7 +304,7 @@ export class Sittings {
     const key = id.startsWith('region__') ? `${campaign.readout.seed}:${id}` : id;
     const seen = (at.seen ?? this.seen(campaign)).get(id) ?? [];
     const masters = { ...asked, key, seen, taken: at.taken, ...at.held ? { held: at.held } : {},
-      ...sole !== undefined ? { sole } : {} };
+      ...sole !== undefined ? { sole } : {}, ...at.near ? { near: true } : {} };
     // A sitter painted for the talk page first, where one fits (DR-379).
     const sitter = asked.own ? undefined : Sitters.of({ ...masters,
       folk: this.member(campaign, id, at.creatures)?.raceId ?? '' });

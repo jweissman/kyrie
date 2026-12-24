@@ -60,6 +60,9 @@ describe('the people on a page', () => {
         const shown = ScreenModel.build(c).people.flatMap(p => p.kind === 'person' && p.portrait ? [p.portrait.src] : []);
         expect([room.id, shown.length - new Set(shown).size]).toEqual([room.id, 0]);
       }
+      // Nor any two of one country, of whatever stories: three people of three had been one detective in kite (OR-11098).
+      expect([seed, Census.twice(Census.take(s)).filter(([, ids]) =>
+        new Set(ids.map(id => Census.country(s, id))).size < ids.length)]).toEqual([seed, []]);
     }
   }, 180000);
   // Nor are two people of one country, whichever village each is met in: a widow in black and a sick child's mother

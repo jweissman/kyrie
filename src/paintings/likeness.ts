@@ -129,8 +129,9 @@ export class Likeness {
   // `sole`: whether their work's own painting is theirs (CO-03): it is one worker's in a world, and every other of
   // the work is painted by their station, as one whose work has no painting is.
   // placed: only as their words place them, never as one of the middling folk (see placed).
+  // near: where none of their station is left, the nearest to it of their sex and years, whatever its own (Sittings).
   static of(at: Asked & { key?: string; taken?: ReadonlySet<string>; held?: ReadonlySet<string>; sole?: boolean;
-    placed?: boolean }): string | undefined {
+    placed?: boolean; near?: boolean }): string | undefined {
     if (at.own && this.ids.has(at.own)) { return at.own; }
     const { words, kin, concept: read } = this.read(at);
     const concept = at.sole === false && read && this.work(at) ? undefined : read;
@@ -176,7 +177,10 @@ export class Likeness {
         if (id) { return id; }
       }
     }
-    return undefined;
+    if (!at.near || !sex) { return undefined; }
+    const years = said ?? (wanted.youth ? 'young' : undefined), key = at.key ?? words.join(' ');
+    return this.best({ ...wanted, stations: [painted, ...beside, ...common], ...years ? { years } : {} }, key,
+      { taken: at.taken ?? new Set() });
   }
   // The stations one of a station may be painted in where none of their own is left.
   static readonly beside: Record<string, string[]> = { labouring: ['middling'], middling: ['labouring'] };
