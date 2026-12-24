@@ -7,6 +7,7 @@ import { RegionGates } from '../src/world/region-gates';
 import { Provinces } from '../src/world/provinces';
 import { Countries } from '../src/world/countries';
 import { ReferenceSettlement } from '../src/world/reference-settlement';
+import { RegionIds } from '../src/region-ids';
 
 // The corpus in the reference hex (OR-8125; the owner, 9 December: "Under compactification there should be 60+
 // adventures in the hex but it seems like there's almost none?"). Every authored adventure is a province of the first
@@ -33,6 +34,7 @@ import { ReferenceSettlement } from '../src/world/reference-settlement';
 //   bun scripts/adventure-census.ts [seed ...]
 export interface Placed { corpus: number; placed: number; inHex: number; near: number; findable: number; open: number;
   second: number }
+export type Step = typeof AdventureCensus.steps[number];
 export class AdventureCensus {
   static readonly seeds = ['s0', 's4', 's7'];
   static readonly counts = ['placed', 'inHex', 'near', 'findable', 'open', 'second'] as const;
@@ -83,6 +85,18 @@ export class AdventureCensus {
   static inside(place: string): string | undefined {
     return Countries.provinces.map(c => c.id).find(id => place.startsWith(`${Provinces.install(id)}__`));
   }
+  // How far toward an adventure a led life has come (DR-385), each step past the one before it: none; a lead found (the
+  // town's lead to one held, to be asked about or gone to: not hearsay alone, which gives no way); chosen (that aim
+  // followed); its way in come to, within the hex or its gate on the land; entered. Read of where the company stands
+  // and the aims it holds, so that a walk says it of each move.
+  static readonly steps = ['none', 'found', 'chosen', 'way in', 'entered'] as const;
+  static step(place: string, held: readonly string[], followed?: string): Step {
+    if (this.inside(place)) { return 'entered'; }
+    if (RegionIds.wayIn(place) || place.startsWith(`${RegionIds.region}__${RegionIds.room('')}`)) { return 'way in'; }
+    if (followed && RegionIds.leadTo(followed)) { return 'chosen'; }
+    return held.some(aim => !!RegionIds.leadTo(aim)) ? 'found' : 'none';
+  }
+  static further(a: Step, b: Step): boolean { return this.steps.indexOf(a) > this.steps.indexOf(b); }
 }
 
 if (import.meta.main) {

@@ -17,6 +17,7 @@ import { PlaySession } from '../../src/session/play-session';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { PlayerView } from '../../src/presentation/player-view';
 import { WaysShown } from './ways-shown';
+import { AdventureCensus, type Step } from '../../scripts/adventure-census';
 import { FictionalTime } from '../../src/time/fictional-time';
 
 // The gold followed over many lives (OR-2430): twenty lives on s0 made as creation makes them (test/small/opening-
@@ -122,13 +123,19 @@ export class GoldRounds {
       ended: !c.running && !risked, told };
   }
   // One life followed until it stands somewhere the walk is for (in an adventure: OR-8125), or its moves are done, or
-  // the page leads with nothing: where it came.
+  // the page leads with nothing: where it came, after how many moves; and how far toward an adventure it had come at
+  // most (AdventureCensus.step, DR-385), with the move it first came so far at.
   static async until(life: Life, moves: number, there: (place: string) => boolean):
-    Promise<{ life: string; at: string }> {
+    Promise<{ life: string; at: string; moves: number; step: Step; since: number }> {
     const { host, life: name } = await this.begun(life), s = host.played!, c = s.campaign, h = new HonestPlayer(s);
     const at = () => c.world.one('at', 'party') ?? '';
-    for (let n = 0; n < moves && c.running && !there(at()); n++) { if (!(await h.step())) { break; } }
-    return { life: name, at: at() };
+    let n = 0, step: Step = 'none', since = 0;
+    for (; ; n++) {
+      const now = AdventureCensus.step(at(), Undertakings.held(c).map(o => o.id), Undertakings.followed(c)?.id);
+      if (AdventureCensus.further(now, step)) { step = now; since = n; }
+      if (n >= moves || !c.running || there(at()) || !(await h.step())) { break; }
+    }
+    return { life: name, at: at(), moves: n, step, since };
   }
   // An aim across the hex followed with no map carried (OR-8852): the opening walked by the page's leads, then told of
   // the first work whose site lies across the hex from there (a harness's reach), its aim followed by the page's leads

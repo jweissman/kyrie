@@ -21,4 +21,13 @@ describe('the corpus in the reference hex', () => {
       }
     }, 60000);
   }
+  // Each step of a led life toward an adventure past the one before it (DR-385; walked in test/adventures-entered).
+  it('says how far toward an adventure a life has come: its lead found, chosen, its way in come to, entered', () => {
+    const lead = 'region__gate_lull_lead', green = 'region__s1_green', step = AdventureCensus.step.bind(AdventureCensus);
+    const steps = [step(green, ['region__s1_ud_bring']), step(green, [`${lead}_asking`], 'region__s1_ud_bring'),
+      step(green, [`${lead}_aim`], `${lead}_aim`), step('region__way_lull', [`${lead}_aim`], `${lead}_aim`),
+      step('plull__march_road', [])];
+    expect(steps).toEqual([...AdventureCensus.steps]);
+    expect(steps.slice(1).every((s, i) => AdventureCensus.further(s, steps[i]!))).toBe(true);
+  });
 });
