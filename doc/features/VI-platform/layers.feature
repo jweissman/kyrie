@@ -1889,3 +1889,19 @@ Feature: Architecture and layers
       first. By the spike's reading, what installation brings in is in no command's delta; that mended here too. After
       OR-10374 and before the undertaking (OR-10480), whose history is read from the deltas
     When: M22-beta r5
+
+  @OR-11005 @P2 @requirement
+  Scenario: A later situation reads the cause of a durable object's change of custody, after a resume
+    Wanted: One writing keeps its identity through a transfer, a save and a restore, and a later command asks who holds it
+      now and, apart from that, who passed it on and why, from the committed record | split from OR-2330 | a review the owner
+      passed on, 28 December (asks/2026-12-28-crossing-and-stolen-writing.md, DR-384)
+    Status: open (28 Dec)
+    When: M22-gamma, Instruments
+
+  @OR-11006 @P2 @requirement
+  Scenario: Two consumers propose their change by the same placement operation
+    Wanted: A second structural constraint, two existing spaces joined, is proposed as an ordinary delta by the operation the
+      house's new room uses (OR-10641): inspected headlessly, refused whole where it does not fit, committed and replayed in
+      play | a review the owner passed on, 28 December (asks/2026-12-28-crossing-and-stolen-writing.md, DR-384)
+    Status: open (28 Dec): evidence for whether kyr-world is a package; no more freestanding construction demos before it
+    When: M22-gamma, Instruments
