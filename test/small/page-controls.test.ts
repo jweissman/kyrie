@@ -34,15 +34,13 @@ const allowed: Record<string, [string, Why][]> = {
   'web/reader/route-card.tsx': [['map-unchoose', 'map']],
   'web/reader/map-view.tsx': [['close', 'map']],
   'web/reader/stage/book-stage.tsx': [['back', 'book'], ['country', 'map']],
-  // A note's card of your own encyclopedia, which opens its page (Notebook, OR-5141): the book's own, as an entry is.
+  // A note's card of your own encyclopedia, which opens its page (Notebook, OR-5141): a row of the frame's menu (the
+  // notes' list: SheetMenu.notes), held up as a card.
   'web/reader/sheet.tsx': [['note', 'book']],
-  'web/reader/pack-grid.tsx': [['consider-item', 'book']],
   // A card of the arcana opened to its whole painting (CardWhole, OR-8188; the owner, 10 December: "a special
   // interaction you can do to 'zoom' into a tarot card and get a full-screen version of the painting"): the card
-  // itself, in the book or looked at, read closer; it does nothing in the world.
+  // itself, looked at, read closer; it does nothing in the world.
   'web/reader/card-face.tsx': [['card-whole', 'book']],
-  // A rule read in place on the character page (ReadInPlace: an act's, a quality's), the page's one disclosure.
-  'web/reader/read-in-place.tsx': [['read', 'book']],
   'web/reader/stage/fight-stage.tsx': [['fight-log', 'book']],
   'web/reader/toast.tsx': [['dismiss', 'notice']],
   'web/reader/oracle-mark.tsx': [['oracle', 'developer'], ['oracle-copy', 'developer']],
@@ -93,9 +91,6 @@ const rows: Record<string, string[]> = {
   'web/reader/book-page.tsx': ['action'],
   // Options: the engine's page, every row by its own id (OpeningPages.options, OR-382).
   'web/reader/options-page.tsx': ['action'],
-  // Leaving: a save file, and Options (the game paused: OR-300).
-  // And a note's page's rows, the engine's (Notebook, OR-5141), each by its act: follow it, its place on the map, back.
-  'web/reader/sheet.tsx': ['export', 'options', 'action'],
   'web/reader/stage/at-hand.tsx': ['pick'],
   'web/reader/stage/attention.tsx': ['pick', 'lens-page'],
   // The end of a life: the engine's page, every row by its own id (EndingPage, OR-2416).
@@ -171,9 +166,11 @@ describe('the page\'s own controls', () => {
   // dice toggle gone (OR-2081, 1 December: the dice are the engine's log's). 51 with a card opened whole (OR-8188, the
   // owner, 10 December), the card itself read closer. 50 with the encyclopedia over the game the engine's page of the
   // book (OR-8504), its way back to the place a row of the frame's (OR-8545), not a button of its own.
-  it('count no more than they did: 70 in 28 files on 18 November, 53 on the 19th, 35 on the 25th, 50 now', async () => {
+  // 48 with the character sheet read and not pressed (OR-8545, 28 December): a thing carried chosen in the grid and a
+  // rule read in place are rows of the frame's menu (SheetMenu).
+  it('count no more than they did: 70 in 28 files on 18 November, 53 on the 19th, 35 on the 25th, 48 now', async () => {
     const drawn = await Source.scan(src => Source.tags(src, '<button').map(t => Source.button(t)));
-    expect(Object.values(drawn).flat().length).toBe(50);
+    expect(Object.values(drawn).flat().length).toBe(48);
   });
   it('make rows of the one row of no kind not named', async () => {
     const drawn = await Source.scan(src => Source.tags(src, '<ChoiceRow.Button').map(t => Source.row(t)));

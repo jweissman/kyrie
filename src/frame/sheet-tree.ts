@@ -9,7 +9,8 @@ import type { Theme } from '../creation/opening-pages';
 // opener's rows beneath it in the order drawn, and of each row the openers it is inside (within), so that a client
 // chooses only which of its rows are open (SheetTree.opened) and composes none of them. The fight's is asked with the
 // question (Question.fight); the pack's and the character's are the question's too (Question.books), kept with its
-// screen. What can be prepared in place of each spell is drawn under it, open, never folded (CharacterPage.Prepared).
+// screen; the character's are drawn as the pages of the sheet's own menu (SheetMenu, OR-8545). What can be prepared in
+// place of each spell stands under it, open.
 export interface SheetNode { sections: Section[]; choices: Choice[]; within: string[][] }
 // notes: your notes as your own encyclopedia's pages (Notebook, OR-5141); theme: the hint the frame applies to every
 // page of the Book (the backstage's folio, over the whole window: OR-5142), never a client's own choice.

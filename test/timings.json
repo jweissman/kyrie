@@ -2724,6 +2724,7 @@
     "test/small/way-back-goes-on-back.test.ts": 1712,
     "test/small/way-past-a-band.test.ts": 2330,
     "test/small/lens-held.test.ts": 2200,
-    "test/small/a-bed-found.test.ts": 3000
+    "test/small/a-bed-found.test.ts": 3000,
+    "test/small/sheet-menu.test.ts": 2450
   }
 }

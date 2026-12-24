@@ -2,44 +2,15 @@
 import type { Page } from 'playwright-core';
 import { MonoDriver } from './mono-driver';
 import { Rail } from './rail';
+import { Pressable } from './pressable';
 
 // The page's one structure (the owner, 16 November night): a background, a header, the narrative, the menu of four,
 // and perhaps a rail of icons. Everything that can be pressed is in the page's menu ([data-menu]) or its rail
-// ([data-rail]); what else may be pressed is named here, each with why, and the list only shrinks.
-export interface Pressable { surface: string; text: string; why?: string }
+// ([data-rail]); what else may be pressed is named in Pressable, each with why, and the list only shrinks.
+export interface Stray { surface: string; text: string; why?: string }
 export class ActionCensus {
-  // What may be pressed outside the menu and the rail, and why.
-  static readonly allowed: [string, string][] = [
-    ['.more-told', 'a disclosure of more of the place (ruling 1: information, not an act)'],
-    ['details.how > summary', 'how a roll fell, a disclosure (ruling 1)'],
-    ['.board-labels *', "the map's own marks: places, signs, as the instrument draws them"],
-    ['.portraits :is([data-act], .portrait.still)', "a likeness on the scene: the scene's people, who open a "
-      + 'conversation (the settled resting scene, M19; OR-38 decided), or, with nothing to say now, say why at a touch '
-      + '(WorldStage.Still, round 6: a pedlar answered on the road)'],
-    ['.book-head .quiet-word', "the Book's way back, the header's one way back (OR-38 decided)"],
-    ['input[data-field="name"]', 'writing your own name'],
-    ['.note-card', 'a note of your own encyclopedia, opened to its page (Notebook, OR-5141: a presentation gesture, as a '
-      + 'cell chosen on the map is)'],
-    ['.fight .telling-head .quiet-word', 'the whole fight, a disclosure on the telling it opens (ruling 1)'],
-    ['[data-action="whole-sky"]', "the sky's way back to the twelve from a sign drawn up, shown only while one is (OR-89, the owner's: a "
-      + 'gesture of the instrument, as Escape and a touch on the open sky are; page-controls names it)'],
-    ['.creation-cards [data-card]', "an ancestry's card, the instrument drawn from the menu's own rows: a press turns it "
-      + 'over to its page, never chooses (the owner, 27 November; OR-1801)'],
-    ['.creation-book [data-option]', "the menu's own row for the ancestry at the foot of its page, choosing as the "
-      + "menu's does (OR-1801)"],
-    ['.creation-book .book-out', "the page's way back to the cards, a gesture of the instrument, as Escape is "
-      + '(OR-1801)'],
-    ['.wheel-emblem[data-control="emblem"]', "a calling's emblem on the making's wheel, the instrument drawn from the menu's own "
-      + 'rows (the owner, 2 December: an instrument per creation page): a press reads it, a hold takes it as its row does'],
-    ['.draw-card[data-control="draw-card"]', "a card of the making's draw (CardDraw, OR-8188): a press turns it over or reads "
-      + "it, a hold takes it as its row does; the menu's rows choose as before"],
-    ['.game-mark', "the way out of play, the engine's quiet mark in the frame's corner on every page of play and the making "
-      + '(OpeningPages.mark, OR-4480: the owner, 29 November, night: "resorted to hard-refresh"), never one of the four'],
-    ['.stages-rail [data-control="stage"]', "a stage of the making done, a press back to it (5e6639580, the owner's "
-      + 'phases), as Back is: the engine goes back, the page chooses nothing'],
-  ];
   // Every pressable thing in view on the page as it is now, outside the menu, the rail and what is allowed.
-  static stray(page: Page, surface: string): Promise<Pressable[]> {
+  static stray(page: Page, surface: string): Promise<Stray[]> {
     return page.evaluate(({ surface, allowed }) => {
       const sel = 'button, a[href], [role="button"], summary, input, select, [data-act], [data-action]';
       const out: { surface: string; text: string }[] = [], seen = new Set<Element>();
@@ -55,16 +26,17 @@ export class ActionCensus {
           .replace(/\s+/g, ' ').trim().slice(0, 50) });
       }
       return out;
-    }, { surface, allowed: ActionCensus.allowed.map(([s]) => s) });
+    }, { surface, allowed: Pressable.allowed.map(([s]) => s) });
   }
   // Rows of the menu not of the one height (the owner, 16 November night: "the heights of the items can't vary from
   // page to page"); a card (ancestry, calling) and a likeness's tile are compositions of their own.
   // The calling's and the cards' figures are cards of their own (the owner's figures: 5e6639580, 2ddea91b6).
   // The title's hero rack (OR-8688; the owner, 17 December: "a 'heroic' version of the menu action item rack that's
   // extra large and centered") is the one rack of its own height.
-  static readonly shaped = '.card, .figure-card, .person, .creature, .lens-tile, details.how > summary, '
+  // A note of the company's own encyclopedia is a card of its book, as the encyclopedia's four are (Notebook, OR-5141).
+  static readonly shaped = '.card, .figure-card, .note-card, .person, .creature, .lens-tile, details.how > summary, '
     + '.title-menu.hero .way-in';
-  static uneven(page: Page, surface: string): Promise<Pressable[]> {
+  static uneven(page: Page, surface: string): Promise<Stray[]> {
     return page.evaluate(({ surface, shaped }) => {
       const h = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--choice-h')) || 46;
       return Array.from(document.querySelectorAll('[data-menu] :is(button, [data-act])')).filter(el => {
@@ -77,7 +49,7 @@ export class ActionCensus {
   }
   // Rows of the menu not drawn by the one row (ChoiceRow: its class, .choice-row): the same mark, words, aside and key,
   // whatever the page (the owner, 16 November night: "always render the menu items in the same structured way").
-  static foreign(page: Page, surface: string): Promise<Pressable[]> {
+  static foreign(page: Page, surface: string): Promise<Stray[]> {
     return page.evaluate(({ surface, shaped }) => Array.from(document.querySelectorAll(
       '[data-menu] :is(button, a[href], [data-act], [role="button"])')).filter(el => {
       const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
@@ -89,7 +61,7 @@ export class ActionCensus {
   }
   // More than one menu in view (the owner, 16 November night: "the four promoted actions", one menu a page): each
   // visible [data-menu] not inside another, by what it holds.
-  static menus(page: Page, surface: string): Promise<Pressable[]> {
+  static menus(page: Page, surface: string): Promise<Stray[]> {
     return page.evaluate(surface => {
       const shown = Array.from(document.querySelectorAll('[data-menu]')).filter(m => {
         const r = m.getBoundingClientRect(), cs = getComputedStyle(m);
@@ -103,7 +75,7 @@ export class ActionCensus {
   // More than four rows in a menu's view (the owner, 17 November: "I shouldn't see any more than four action items
   // under any circumstances"): a pager is a row, and counts. The narrow exception is a list that scrolls in the menu's
   // place ([data-list]: a long counter), counted as one.
-  static crowded(page: Page, surface: string): Promise<Pressable[]> {
+  static crowded(page: Page, surface: string): Promise<Stray[]> {
     return page.evaluate(surface => Array.from(document.querySelectorAll('[data-menu]')).filter(m =>
       !m.parentElement?.closest('[data-menu]') && !m.closest('[aria-hidden="true"]')).flatMap(m => {
       const rows = Array.from(m.querySelectorAll('.choice-row')).filter(el => {
@@ -119,7 +91,7 @@ export class ActionCensus {
   // or nothing's (a creation rail's marks had been drawn with pointer-events none, on main for one push). Not what is
   // scrolled out of view within what scrolls (the Book's rows under a long page of notes, a scroll away, as one out of
   // the window is: OR-873 asks whether the Book's menu should stand in view).
-  static unreachable(page: Page, surface: string): Promise<Pressable[]> {
+  static unreachable(page: Page, surface: string): Promise<Stray[]> {
     return page.evaluate(surface => Array.from(document.querySelectorAll(
       ':is([data-menu], [data-rail]) :is(button, a[href], [data-act])')).filter(el => {
       const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
@@ -139,7 +111,7 @@ export class ActionCensus {
   // night: "a background, a header, narrative/description block, the four promoted actions, and possibly an icon
   // rail"). Surfaces not yet drawn in the one page's parts are named, with why, and the list only shrinks.
   static readonly unframed: Record<string, string> = {};
-  static framed(page: Page, surface: string): Promise<Pressable[]> {
+  static framed(page: Page, surface: string): Promise<Stray[]> {
     if (ActionCensus.unframed[surface.split(':')[0]!]) { return Promise.resolve([]); }
     return page.evaluate(surface => {
       const shown = (slot: string) => Array.from(document.querySelectorAll(`[data-slot="${slot}"]`)).filter(e => {
@@ -158,8 +130,8 @@ export class ActionCensus {
   }
   // The opening as a player walks it: the title, each step of a life, setting out, the opening's pages, and the
   // first place, its lenses, someone talked to, the map and the Book: what is stray on each.
-  static async walk(page: Page, site: string): Promise<Pressable[]> {
-    const found: Pressable[] = [], d = new MonoDriver(page), at = async (s: string) => {
+  static async walk(page: Page, site: string): Promise<Stray[]> {
+    const found: Stray[] = [], d = new MonoDriver(page), at = async (s: string) => {
       await page.waitForTimeout(600);
       found.push(...await ActionCensus.stray(page, s), ...await ActionCensus.uneven(page, s),
         ...await ActionCensus.foreign(page, s), ...await ActionCensus.menus(page, s),
