@@ -1,4 +1,4 @@
-{ "id": "oubliette", "title": "The mill at the ford", "source": ["opening.scene", "mill.kyr"], "contested": true, "holds": "cellar",
+{ "id": "oubliette", "title": "The mill at the ford", "source": "opening.scene", "contested": true, "holds": "cellar",
   "told": "the pit, dark: its first one voice",
   "rooms": [
     { "id": "pit", "name": "the oubliette under the mill", "under": true, "unlit": true },

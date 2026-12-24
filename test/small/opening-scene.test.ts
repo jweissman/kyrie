@@ -30,18 +30,18 @@ describe('an opening in scene form', () => {
       c.kind === 'retract' && c.call.name === 'travelsWith' && c.call.args[0] === 'wenna'));
     expect(farewell.map(r => r.by)).toEqual(['wenna']);
     const recalls = mill.actions.filter(a => a.recalls);
-    expect(recalls.length).toBeGreaterThanOrEqual(13);
+    // Fewer than there were (13): what a life was told by asking, Morrow now asks of it (DR-390).
+    expect(recalls.length).toBeGreaterThanOrEqual(12);
     for (const a of recalls) {
       const receipt = WorldReceipts.call(mill.id, a.recalls!);
       expect(a.requires).toMatchObject({ kind: 'and', right: receipt });
       expect(mill.actions.find(q => q.id === a.recalls)!.success).toContainEqual({ kind: 'assert', call: receipt });
     }
-    const trap = mill.actions.find(a => a.id === 'tell_morrow_the_silver_lies_in_the_toll_pit')!;
+    const trap = mill.actions.find(a => a.id === 'kell_below')!;
     expect(trap.success).toContainEqual({ kind: 'assert', call: ModuleWriter.call('captured', 'actor', 'captain') });
     const ambush = mill.actions.find(a => a.id === 'take_kell_as_he_steps_off_the_ladder')!;
     expect(ambush.success).toContainEqual({ kind: 'assert', call: ModuleWriter.call('captured', 'actor', 'kell') });
-    expect(ambush.failure).toContainEqual({ kind: 'assert', call: ModuleWriter.call('toldBy', 'captain', 'kell', 'alarm') });
-    expect(ambush.failure).toContainEqual({ kind: 'assert', call: ModuleWriter.call('knows', 'captain', 'alarm') });
+    expect(ambush.failure).toContainEqual({ kind: 'assert', call: ModuleWriter.call('assails', 'kell', 'actor') });
   });
   it('reads the heap from the items still lying there, even with no gear taken', async () => {
     const m = await OpeningSpine.module('oubliette');
@@ -120,59 +120,57 @@ describe('an opening in scene form', () => {
   it('lowers the oubliette\'s stakes, talk, facts, witnesses, aims and clock from the script alone', async () => {
     const o = await StockOpenings.load(NodeBundleSource.shared, 'oubliette'), source = DeclaredLines.text(o.source);
     expect(source).toContain('Situation mill_held "The mill at the ford" at pit {');
-    // Morrow resolved four ways (OR-8733): talked round, outwitted, paid or fought.
-    expect(source).toContain('Core captain "Captain Morrow in the mill yard, talked round, outwitted, paid or fought" of '
-      + 'captain resolved when (not holds(captain, yard)).');
-    // Its incidents interlock (OR-8734): the grate forced before the cellar, the means found past the rats before
-    // Wenna, the order said where the incidents are (OR-9506), never again in the acts' conditions.
+    // Morrow resolved by his going, whichever way he goes (OR-8733, DR-390): turned, read to, paid, penned or beaten.
+    expect(source).toContain('Core captain "Captain Morrow" of captain resolved when (not holds(captain, yard)).');
+    // Its two knots stand side by side, in any order (DR-390): only the grate is before them, by the ways' own
+    // conditions, and each is resolved by what the world holds, never a flag of the script's (OR-9506).
     expect(source).toContain('Thing pitgrate "the pit grate" nowhere {');
-    expect(source).toContain('Incident grate "the grate bolted over the toll-pit, with Kell\'s key in it" of kell resolved '
-      + 'when (state(pitgrate, raised)).');
-    expect(source).toContain('Incident means "Aled\'s iron bar on the wheel-shaft, past the rats" of party after rats '
-      + 'resolved when (recovered(bar)).');
+    expect(source).toContain('Incident grate "the pit grate" of kell resolved when (state(pitgrate, raised)) or '
+      + '(been(party, wheelpit)).');
     expect(source).toMatch(/Incident miller .* resolved when \(freedBy\(miller, party\)\)/);
+    expect(source).toMatch(/Incident wenna_will "[^"]*" of wenna resolved when \(travelsWith\(wenna, party\)\)/);
+    expect(source).not.toMatch(/(Incident|Core) \w+ "[^"]*" of \w+ after /);
     expect(source).not.toMatch(/Relation (grateForced|barTaken|freed|unbolted)\(/);
-    expect(source).toMatch(/Incident wenna_will "[^"]*" of wenna after means resolved when/);
-    expect(/Action take_the_iron_bar[^]*?Requires ([^\n]*)/.exec(source)?.[1]).not.toMatch(/rats|clear/);
-    expect(/Action lever_up_the_race_grating[^]*?Requires ([^\n]*)/.exec(source)?.[1]).not.toMatch(/barTaken/);
-    expect(source).toMatch(/Topic wenna_silver with wenna "Ask Wenna about the toll-silver" when .* once \{/);
-    expect(source).toContain('Entity charter: fact "The mill at the ford keeps the ford toll by an old charter.');
-    // And its witnesses, its aims (## Aims) and its clock (the
-    // EVENTs at noon): none of them Kyr beside the script either; nor is anything else (OR-8097): the opening is its
-    // script alone, the company it is bound to its front matter's (company: You), noon twelve o'clock in
-    // the glossary's words, the reason known from the start a front-matter form (known:), whoever joins let go from
-    // where they stood by the act that joins them, and the pit's bed made by the day going on.
-    expect(source).toContain('Assert witnessed(kell, threat).');
+    expect(/Action lift_the_loose_flag[^]*?Requires ([^\n]*)/.exec(source)?.[1]).toContain('state(sluice, dry)');
+    expect(source).toMatch(/Topic aled_silver with miller "Ask Aled where the silver is" when .* once \{/);
+    expect(source).toContain('Entity charter: fact "The lord\'s share of the toll lies under the wheel-pit floor.');
+    // And its witnesses, its aims (## Aims) and its clock (the EVENTs at noon) are the script's too, and nothing is
+    // left to Kyr beside it, neither the weight over the steps, nor Morrow's talk (OR-8097):
+    // the company it is bound to its front matter's (company: You), noon twelve o'clock in the glossary's words, the
+    // reason known from the start a front-matter form (known:), whoever joins let go from where they stood by the act
+    // that joins them, and the pit's bed made by the day going on.
+    expect(source).toContain('Assert witnessed(captain, gleam).');
     expect(source).toContain('toldBy(party, wenna, hanged)');
     expect(readFileSync('data/openings/oubliette/opening.scene', 'utf8')).not.toMatch(/^flags:/m);
-    expect(source).toContain('Objective o_pit when (state(pitgrate, raised)) and (not been(party, cellar)) toward cellar ');
+    expect(source).toContain('Objective o_pit when (state(pitgrate, raised)) and (not been(party, cellar)) and '
+      + '(not captured(captain, party)) toward cellar ');
     expect(source).toMatch(new RegExp(String.raw`Rule noon_hangs when \(day\(clock\) > 1 or hour\(clock\) >= 12\) .* `
       + String.raw`\{ Slay miller\. Retract at\(miller, cellar\)\. Retract at\(miller, yard\)\.`));
     expect(o.manifest.source).toBe('opening.scene');
     expect(existsSync('data/openings/oubliette/opening.kyr')).toBe(false);
     expect(source).toContain('Entity party: group "You".');
-    expect(source).toMatch(new RegExp(String.raw`Action lever_up_the_race_grating[^]*?On success `
-      + String.raw`\{ Assert travelsWith\(wenna, actor\)\. Retract at\(wenna, pit\)\. Retract captured\(captain, wenna\)\. \}`));
-    expect(source).toMatch(new RegExp(String.raw`Rule \w+ when \(state\(pitgrate, raised\)\) and \(not restful\(pit\)\) `
+    expect(source).toMatch(new RegExp(String.raw`Action lift_wenna_s_grating[^]*?On success `
+      + String.raw`\{ Assert state\(pengrate, lifted\)\. Retract at\(wenna, pen\)\. Retract at\(wenna, pit\)\. `
+      + String.raw`Retract captured\(captain, wenna\)\. Assert travelsWith\(wenna, actor\)\. \}`));
+    expect(source).toMatch(new RegExp(String.raw`Rule \w+ when \(not unlit\(pit\)\) and \(not restful\(pit\)\) `
       + String.raw`\{ Assert restful\(pit\)\. \}`));
     expect(source).not.toMatch(/hangsAt|noon\(\)|Goal /);
-    // What the climb's row says it costs is what its failure does (OR-9770: it had said a fall was a bruise, and dealt
-    // none): the hour, the bar loosened; and no choice's words read as a page waited on (`him_done`, OR-9162).
-    const climb = /Action climb_to_the_grate[^]*?\n {2}\}/.exec(source)?.[0] ?? '';
-    expect(climb).toContain('Description "Wet stone up to the grate. A fall costs the hour.".');
+    // What the slip's row says it costs is what its going does (OR-9770, of the climb there was here): who is left
+    // roped hangs at noon; and no choice's words read as a page waited on (`him_done`, OR-9162).
+    const slip = /Action slip_out_by_the_wheel_slot[^]*?\n {2}\}/.exec(source)?.[0] ?? '';
+    expect(slip).toContain('Description "Whoever is still roped hangs at noon.".');
     expect(source).not.toMatch(/Relation \w+_done\(/);
   });
-  // What Aled says of the yard is said only while it is so (OR-8802, a cold play: cut loose after Morrow was penned and
-  // his riders gone, he had still said they slept in the barn and Morrow stood alone in the yard).
-  it('has Aled tell of the sleeping riders only while Morrow holds the yard and the bell can ring', async () => {
+  // What is said of the yard is said only while it is so (OR-8802, a cold play: cut loose after Morrow was penned and
+  // his riders gone, Aled had still said they slept in the barn and Morrow stood alone in the yard). It is Wenna who
+  // tells of the six now, and only while Morrow holds the mill and nothing has woken them.
+  it('has Wenna tell of the sleeping six only while Morrow holds the mill and the bell is quiet', async () => {
     const o = await StockOpenings.load(NodeBundleSource.shared, 'oubliette'), source = DeclaredLines.text(o.source);
-    const cut = /Action cut_aled_hale_loose[^]*?\n {2}\}/.exec(source)?.[0] ?? '';
-    expect(cut).toContain('I\'ll stand with you');
-    expect(cut).not.toContain('asleep in my barn');
-    const told = source.split('\n').find(l => l.includes('Six riders asleep in my barn')) ?? '';
+    expect(/Action cut_aled_hale_loose[^]*?\n {2}\}/.exec(source)?.[0]).toContain('I\'ll stand with you');
+    expect(source.match(/asleep in our barn/g)).toHaveLength(1);
+    const told = /Topic wenna_morrow with wenna "[^"]*" when ([^\n]*)\{\n[^\n]*asleep in our barn/.exec(source)?.[1];
     expect(told).toMatch(/holds\(captain, yard\)/);
-    expect(told).toMatch(/at\(captain, yard\)/);
-    expect(told).toMatch(/state\(bellrope, taut\)/);
+    expect(told).toMatch(/state\(bellrope, taut\) or state\(bellrope, tied\)/);
   });
   // A breed before its kind (OR-8129): `two midden rats` lowers to the kind and its variant, as Variant midden is
   // written in Kyr; a calling after an ancestry, and a kind alone, as before.
@@ -180,7 +178,7 @@ describe('an opening in scene form', () => {
     const path = 'data/openings/oubliette/opening.scene', bred = readFileSync(path, 'utf8');
     const text = bred.replace('two midden rats of the first level', 'two rats of the first level');
     expect(text).not.toBe(bred);
-    expect(bred.match(/rats the size of dogs/gi)).toHaveLength(2);
+    expect(bred.match(/rats the size of dogs/gi)).toHaveLength(1);
     const [plain, breed] = await Promise.all([text, bred].map(async t =>
       DeclaredLines.text((await SceneModules.lower([path], [t], NodeBundleSource.shared))[0]!)));
     expect(breed).toMatch(/Person rats "the race rats" nowhere \{[^}]*Numbers 2\.\s+Species rat\.\s+Variant midden\./);

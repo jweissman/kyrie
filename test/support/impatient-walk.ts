@@ -5,6 +5,7 @@ import { ScreenModel } from '../../src/ui/screen-model';
 import type { Glance } from '../../src/presentation/glance-types';
 import { BannerClaims } from './banner-claims';
 import { Wounded } from './wounded';
+import { refused, roundFromBelow } from './mill-journey';
 
 // The impatient presser's first cold run (2026-12-26-impatient-presser-v3-1: talirawe, set out at once, Tam a human
 // warrior of the lost sister), replayed headless on its way into the old workings and back to the shrine, as the run
@@ -30,17 +31,17 @@ export class ImpatientWalk {
       await j.perform(a.command ?? a.choice, a.label);
     }
   }
-  // Out of the pit, Aled cut loose, the rats fought, Wenna freed, Morrow talked round.
+  // Out of the pit, Morrow at its grate refused, Kell asked what is owed, Aled cut loose, Wenna levered out, and Morrow
+  // talked round.
   static async out(j: Journey): Promise<void> {
     for (const [step, roll] of [['Turn your back to the draught', 'pass'], ['Strike a match', 'pass'],
-      ['Ask Wenna how to get out', 'pass'], ['Bank the fire'], ['Take Kell as he steps off the ladder', 'pass'],
-      ['To the wheel-race cellar'], ['Cut Aled Hale loose'], ['Gather up what lies here']] as const) {
+      ...refused.map(r => [r] as const), ['Ask Wenna how to get out', 'pass'], ['Bank the fire'],
+      ['Take Kell as he steps off the ladder', 'pass'], ['Ask Kell what Morrow pays him'], ['To the wheel cellar'],
+      ['Cut Aled Hale loose'], ['Gather up what lies here'], ['Draw the iron bar'], ['To the wheel-pit'],
+      ["Lever up Wenna's grating"], ['Ask Wenna about Morrow'], ...roundFromBelow.map(r => [r] as const),
+      ['Tell Morrow there is no pay in this mill', 'pass']] as const) {
       j.roll(roll); await j.play(step); j.roll();
     }
-    for (let n = 0; n < 12 && j.offers('Attack'); n++) { await j.fight('Attack'); }
-    await j.play('Take the iron bar off the wheel-shaft', 'Lever up the race-grating', 'Cut the bell-rope',
-      'Ask Wenna about Morrow', 'Up to the mill yard');
-    j.roll('pass'); await j.play('Tell Morrow he has no right'); j.roll();
   }
   // Back at the shrine from the adit; then Wenna down, Tam at four, her binding tried and failed: what the banner
   // said each time, and its breaches.
