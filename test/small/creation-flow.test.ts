@@ -53,10 +53,10 @@ describe('making the protagonist', () => {
   });
   it('is one flow: its steps, its cards, and what a choice settles', () => {
     const flow = new CreationFlow(setting, Creation.catalog()), ids = () => flow.steps().map(s => s.id);
-    // A perk is asked last before the name (OR-153).
+    // A perk is asked last of all, after the name (OR-153, DR-383).
     // A warrior's way is not asked, but the calling's own until chosen in play; the trade within a kind of life is
     // asked once there is one (OR-90).
-    expect(ids()).toEqual(['presenting', 'you', 'sign', 'calling', 'before', 'perk', 'name']);
+    expect(ids()).toEqual(['presenting', 'you', 'sign', 'calling', 'before', 'name', 'perk']);
     flow.choose('you', 'elf');
     expect(flow.steps().find(s => s.id === 'calling')!.cards.map(c => c.id)).not.toContain('cleric');
     flow.choose('calling', 'mage');

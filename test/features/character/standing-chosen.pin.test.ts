@@ -21,7 +21,7 @@ import making from '../../../data/origins/making.json';
 const names = { human: { she: ['Wenna'], he: ['Odo'], they: ['Wren'] } };
 const core: Setting = { title: 'Marshfen', generated: true, pitch: { heading: '', text: '' }, names,
   party: [Creation.protagonist('human', 'standing', names)],
-  offers: { ancestries: making.ancestries, callings: making.callings, perks: making.perks, unasked: ['before', 'trade'],
+  offers: { ancestries: making.ancestries, callings: making.callings, unasked: ['before', 'trade'],
     standings: making.standings } };
 const made = (setting = core) => {
   const e = new EngineCreation(); e.begun(setting, { campaign: 'generated', seed: 'standing' }); return e;
@@ -31,7 +31,8 @@ describe('Character › A standing chosen at the start', () => {
   it('asks the standing in a phase of its own, its four by what each holds and owes, taken by a hold', () => {
     const e = made(), s = step(e);
     expect(e.state().stages.map(x => [x.id, x.steps!.map(t => t.id)])).toEqual([['who', ['presenting', 'sign']],
-      ['standing', ['standing']], ['calling', ['calling']], ['name', ['name']], ['go', ['go']]]);
+      ['standing', ['standing']], ['calling', ['calling']], ['name', ['name']], ['perk', ['perk']],
+      ['go', ['go']]]);
     expect([s.ask, s.present, s.press]).toEqual(['Choose your standing', 'rows',
       { kind: 'hold', ms: expect.any(Number), take: 'Be born to this' }]);
     // Each line says the wealth chart's purse (OR-7451): a commoner none, an aristocrat ten thousand, a prince's not
@@ -58,7 +59,7 @@ describe('Character › A standing chosen at the start', () => {
     expect([s.at, s.member.standing, step(e).chosen, s.member.classId, s.steps.some(x => x.id === 'calling')])
       .toEqual(['name', 'commoner', 'commoner', 'commoner', false]);
     expect(e.starting().party[0]).toMatchObject({ standing: 'commoner', classId: 'commoner' });
-    const after = e.state();
+    const after = e.choose('drawn', s.member.name!);
     // The life made as its own page will show it (EngineHero, DR-377), once setting out is next.
     expect(after.hero!.line).toBe('Human commoner, level 1');
     expect(after.life.at(-1)).toBe('A knife in hand.');

@@ -16,26 +16,26 @@ import making from '../../../data/origins/making.json';
 const names = { human: { she: ['Wenna'], he: ['Odo'], they: ['Wren'] } };
 const setting = (offers?: Setting['offers']): Setting => ({ title: 'Marshfen', generated: true,
   pitch: { heading: '', text: '' }, names, party: [Creation.protagonist('human', 'phases', names)], ...offers ? { offers } : {} });
-const core = setting({ ancestries: making.ancestries, callings: making.callings, perks: making.perks,
+const core = setting({ ancestries: making.ancestries, callings: making.callings,
   unasked: ['before', 'trade'] });
 const made = (s: Setting) => { const e = new EngineCreation(); e.begun(s, { campaign: 'generated', seed: 'phases' }); return e; };
 const phases = (e: EngineCreation) => e.state().stages.map(s => [s.id, s.label, s.steps!.map(t => t.id)]);
 describe('Interface › The phases of creation', () => {
   it('gathers the steps asked into phases, the steps not asked counted in none', () => {
     const e = made(core);
-    // The reference game's core: one people (not asked), no perk, no life before (unasked).
+    // The reference game's core: one people (not asked), no life before (unasked), and the perk last (DR-383).
     expect(phases(e)).toEqual([['who', 'Who', ['presenting', 'sign']], ['calling', 'Calling', ['calling']],
-      ['name', 'Name', ['name']], ['go', 'Set out', ['go']]]);
+      ['name', 'Name', ['name']], ['perk', 'Perk', ['perk']], ['go', 'Set out', ['go']]]);
     // A mage's art and first spells are the calling's phase, asked once the calling is.
     e.choose('presenting', 'she'); e.choose('sign', 'sign_fox'); e.choose('calling', 'mage');
     expect(phases(e)[1]).toEqual(['calling', 'Calling', ['calling', 'specialty', 'learn']]);
     const s = e.state().stages;
-    expect(s.map(x => x.state)).toEqual(['done', 'here', 'ahead', 'ahead']);
+    expect(s.map(x => x.state)).toEqual(['done', 'here', 'ahead', 'ahead', 'ahead']);
     expect(s[1]!.steps!.map(t => t.state)).toEqual(['done', 'here', 'ahead']);
-    // A whole catalog asks the people and the perk: the people among who one is, the perk with the life before.
+    // A whole catalog asks the people too, among who one is, and the life before.
     const whole = made(setting());
     expect(phases(whole).map(([id, , steps]) => [id, steps])).toEqual([['who', ['presenting', 'you', 'sign']],
-      ['calling', ['calling']], ['before', ['before', 'perk']], ['name', ['name']], ['go', ['go']]]);
+      ['calling', ['calling']], ['before', ['before']], ['name', ['name']], ['perk', ['perk']], ['go', ['go']]]);
   });
   it('sets the calling\'s figure beside its phase once it is taken, and the rail draws it tiny', () => {
     const e = made(core);

@@ -11,7 +11,7 @@ import { MonoDriver } from './support/mono-driver';
 // How you present and your name, as creation asks them (the owner, 2026-10-30 and 17 November; PA-03, PA-04): a woman,
 // a man or neither, each with the words the world will speak of you in; then a hand of up to six of your people's
 // names for how you present, as one list, two to a line, Roll again dealing names all new, and a field to write your
-// own. A name taken from the list goes on to setting out; one written goes on by Enter. Set out as a man, your
+// own. A name taken from the list goes on; one written goes on by Enter. Set out as a man, your
 // portrait is a man's. At a tablet's size and a phone's, nothing wider than the screen.
 class Naming {
   static at(page: Page) { return page.getAttribute('.creation', 'data-page'); }
@@ -82,22 +82,26 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the name and how you present', () =
       .map(o => o.getAttribute('data-option')).join('|') !== was, his.join('|'), { timeout: 5000 });
     const again = await Naming.names(page);
     expect([again.length >= 3, again.filter(n => his.includes(n))]).toEqual([true, []]);
-    // Written, by Enter, setting out.
+    // Written, by Enter, and gone on from.
     await page.fill('[data-field="name"]', 'Halloran');
     await page.keyboard.press('Enter');
-    await Naming.to(page, 'go');
+    await Naming.to(page, 'perk');
+    // The perk, asked last (OR-153): its first, and setting out.
+    await Naming.on(page, 'go');
     // The page's step comes a moment before its words on a loaded runner (the full run, 19 Nov).
     await page.waitForFunction(() => document.querySelector('.hero-name')?.textContent === 'Halloran', null,
       { timeout: 10000 }).catch(() => undefined);
     expect(await page.textContent('.hero-name')).toBe('Halloran');
     // Back, and one of the list taken instead.
-    await page.keyboard.press('Escape'); await Naming.to(page, 'name');
+    await Naming.back(page, 'name');
     // The second name, read from its row as it is drawn (the list is drawn again as it comes: a label read after a
     // count had found none, CI, 19 Nov).
     const chosen = String(await (await page.waitForFunction(() =>
       document.querySelectorAll('.composed-list [data-option]')[1]?.getAttribute('data-option') || false)).jsonValue());
     await MonoDriver.enter(page, `.composed-list [data-option="${chosen}"]`);
-    await Naming.to(page, 'go');
+    await Naming.on(page, 'go');
+    await page.waitForFunction(n => document.querySelector('.hero-name')?.textContent === n, chosen, { timeout: 10000 })
+      .catch(() => undefined);
     expect(await page.textContent('.hero-name')).toBe(chosen);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await MonoDriver.enter(page, '[data-option="set-out"]');

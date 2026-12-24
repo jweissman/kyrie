@@ -51,8 +51,8 @@ describe('a life before, and a caster\'s art', () => {
     // The life's trade is among them, none shown as chosen until the player chooses (OR-1684).
     expect([trade.cards.map(c => c.id).includes(flow.member.backgroundId!), trade.chosen]).toEqual([true, undefined]);
     flow.choose('trade', 'fisherman');
-    // The trade chosen, the perk is asked next, the last before the name (OR-153).
-    expect([flow.member.backgroundId, flow.current()]).toEqual(['fisherman', 'perk']);
+    // The trade chosen, the name is asked next, and the perk after it (OR-153, DR-383).
+    expect([flow.member.backgroundId, flow.current()]).toEqual(['fisherman', 'name']);
     expect(flow.life()).toContain('Once a fisherman.');
   });
 

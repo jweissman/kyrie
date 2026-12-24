@@ -19,7 +19,7 @@ import making from '../../../data/origins/making.json';
 const names = { human: { she: ['Wenna'], he: ['Odo'], they: ['Wren'] } };
 const core: Setting = { title: 'Marshfen', generated: true, pitch: { heading: '', text: '' }, names,
   party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', pronouns: 'she' }],
-  offers: { ancestries: making.ancestries, callings: making.callings, perks: making.perks, cards: making.cards,
+  offers: { ancestries: making.ancestries, callings: making.callings, cards: making.cards,
     standings: making.standings, unasked: making.unasked as NonNullable<Setting['offers']>['unasked'] } };
 const catalog = Creation.catalog();
 const life = (m: Partial<Member>, setting = core) => new CreationFlow({ ...setting,

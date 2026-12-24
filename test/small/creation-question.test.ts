@@ -16,7 +16,7 @@ describe('creation as the engine asks it', () => {
     const steps = new CreationFlow(setting, Creation.catalog()).steps();
     const of = (id: string) => steps.find(x => x.id === id)!;
     expect(steps.map(x => [x.id, x.present])).toEqual([['presenting', 'rows'], ['you', 'cards'], ['sign', 'sky'],
-      ['calling', 'rows'], ['before', 'list'], ['perk', 'list'], ['name', 'list']]);
+      ['calling', 'rows'], ['before', 'list'], ['name', 'list'], ['perk', 'rows']]);
     // A step shown whole as rows is four at most, the menu's four (the census's 28 November: five perks as rows).
     expect(steps.filter(x => x.present === 'rows' && x.all && x.cards.length > 4).map(x => x.id)).toEqual([]);
     expect(of('presenting').cards.map(c => c.aside)).toEqual(['she, her', 'he, him', 'they, them']);
@@ -40,18 +40,18 @@ describe('creation as the engine asks it', () => {
     flow.choose('back', '');
     expect(flow.current()).toBe('presenting');
     for (const id of ['onward', 'onward', 'onward', 'onward', 'onward']) { flow.choose(id as 'onward', ''); }
-    // The perk is the last thing asked of who one is, before the name (OR-153).
-    expect(flow.current()).toBe('perk');
-    flow.choose('onward', '');
     expect(flow.current()).toBe('name');
-    // A name being written stays at the name; gone on from, setting out; a name drawn goes on at once.
+    // A name being written stays at the name; gone on from, the perk; a name drawn goes on at once.
     flow.choose('name', 'Odri');
     expect(flow.current()).toBe('name');
     flow.choose('onward', '');
-    expect(flow.current()).toBe('go');
+    expect(flow.current()).toBe('perk');
     flow.choose('back', '');
     flow.choose('drawn', 'Wenna');
-    expect([flow.current(), flow.member.name]).toEqual(['go', 'Wenna']);
+    expect([flow.current(), flow.member.name]).toEqual(['perk', 'Wenna']);
+    // The perk is the last thing asked (OR-153, DR-383): taken, setting out.
+    flow.choose('perk', 'haggler');
+    expect([flow.current(), flow.member.perk]).toEqual(['go', 'haggler']);
   });
 
   it('deals another hand of names on asking, and begins again for a new way of presenting', () => {

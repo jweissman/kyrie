@@ -58,7 +58,7 @@ export class LookbookRows {
     const names = { human: { she: ['Wenna'], he: ['Odo'], they: ['Wren'] } };
     const setting: Setting = { title: 'The green', generated: true, pitch: { heading: '', text: '' }, names,
       party: [Creation.protagonist('human', 'lookbook', names)],
-      offers: { ancestries: making.ancestries, callings: making.callings, perks: making.perks,
+      offers: { ancestries: making.ancestries, callings: making.callings,
         unasked: ['before', 'trade'] } };
     const e = new EngineCreation();
     e.begun(setting, { campaign: 'generated', seed: 'lookbook' });

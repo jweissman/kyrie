@@ -33,7 +33,7 @@ import making from '../../../data/origins/making.json';
 const names = { human: { she: ['Wenna'], he: ['Odo'], they: ['Wren'] } };
 const core: Setting = { title: 'Marshfen', generated: true, pitch: { heading: '', text: '' }, names,
   party: [Creation.protagonist('human', 'figure-mark', names)],
-  offers: { ancestries: making.ancestries, callings: making.callings, perks: making.perks, unasked: ['before', 'trade'] } };
+  offers: { ancestries: making.ancestries, callings: making.callings, unasked: ['before', 'trade'] } };
 const made = () => { const e = new EngineCreation(); e.begun(core, { campaign: 'generated', seed: 'figure-mark' }); return e; };
 // Each figure drawn in a piece of markup: its size's class and its pixels.
 const svg = /<svg class="calling-figure figure-(\w+)[^"]*" width="(\d+)" height="(\d+)"/g;

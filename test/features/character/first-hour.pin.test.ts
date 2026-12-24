@@ -4,9 +4,10 @@ import { FirstHour } from '../../support/first-hour';
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Character › Each calling's first hour (the owner, 28
 // November, "really dialing things back … make sure the game is interesting and plays on this basis"; register
 // OR-2090). On the reference seed, a life made by the engine's own creation as each of the core's callings (no
-// ancestry asked and no perk; the reason for coming the world's own) and followed by the page's leads alone: it stands
-// at the stair under the fallen stones within the dozen moves every reason holds to (World › Every life finds the
-// deep), and is still standing through the town, the old woods and the barrow's first rooms. In its fights the warrior
+// ancestry asked, the perk asked last since 28 December, OR-153; the reason for coming the world's own) and followed by
+// the page's leads alone: it stands at the stair under the fallen stones within the dozen moves every reason holds to
+// (World › Every life finds the deep), and is still standing through the town, the old woods and the barrow's first
+// rooms. In its fights the warrior
 // sweeps and cleaves, and the monk strikes in flurries and kicks round; the mage is offered Light in the dark. What
 // each alone can do with the barrow's locks, traps and dark is pinned in a fragment beside this one (the thief's, the
 // monk's, the mage's and the warrior's first hours). The warrior and the mage are walked on through the robbers'
@@ -21,7 +22,7 @@ const made = (calling: string, moves: number, failing = false) => FirstHour.walk
 const unled = (h: Awaited<ReturnType<typeof made>>) => h.log
   .filter(l => /\] (Ask .+ to let you by|Warn .+ off|Tell .+ you are after)/.test(l) && !/ · (sure|likely)\b/.test(l));
 const begun = (h: Awaited<ReturnType<typeof made>>) => {
-  expect(h.asked.filter(id => id === 'you' || id === 'perk')).toEqual([]);
+  expect([h.asked.includes('you'), h.asked.at(-1)]).toEqual([false, 'perk']);
   expect(h.callings).toEqual(['warrior', 'mage', 'thief', 'cleric', 'ranger', 'monk']);
   expect(h.stair, h.log.join('\n')).not.toBeNull();
   expect(h.stair!).toBeLessThanOrEqual(12);

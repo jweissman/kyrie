@@ -18,7 +18,7 @@ import making from '../../../data/origins/making.json';
 const names = { human: { she: ['Wenna'], he: ['Odo'], they: ['Wren'] } };
 const core: Setting = { title: 'Marshfen', generated: true, pitch: { heading: '', text: '' }, names,
   party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', pronouns: 'she' }],
-  offers: { ancestries: making.ancestries, callings: making.callings, perks: making.perks } };
+  offers: { ancestries: making.ancestries, callings: making.callings } };
 describe('Character › The callings\' figures', () => {
   it('gives each calling offered its cell of the sheet, the mage first, the mystic\'s its fifth', () => {
     const figures = Object.fromEntries(Creation.catalog().callings.map(c => [c.id, c.figure]));

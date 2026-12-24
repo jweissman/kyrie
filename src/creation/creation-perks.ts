@@ -1,4 +1,6 @@
 import { Traits } from '../ports/traits';
+import type { CreationStep } from './creation-flow';
+import type { Catalog } from './protocol';
 
 export type Family = 'gold' | 'blue' | 'red' | 'green' | 'violet';
 // The perks a life may begin with, one of each of the Atlas's five families (the owner, 26 November: "perk selection at
@@ -27,6 +29,13 @@ export class CreationPerks {
   static said(perk: { line: string; buys?: string }): string {
     const what = perk.line.split(':')[0]!.replace(/\.$/, '');
     return perk.buys ? `${what}. ${perk.buys.charAt(0).toUpperCase()}${perk.buys.slice(1)}.` : perk.line;
+  }
+  // The perk asked: a row each, a page of them at a time (CreationPages: three and More…), what it gives beside its
+  // name, and its whole account as it is considered.
+  static step(perks: Catalog['perks']): CreationStep {
+    return { id: 'perk', ask: 'Choose your perk', present: 'rows', emblems: true,
+      cards: perks.map(x => ({ id: x.id, name: x.name, line: x.line, say: this.said(x),
+        emblem: this.emblems[x.id] ?? x.id, ...x.gives ? { aside: x.gives } : {} })) };
   }
   // The one a life begun at once is given, by its name, so the same life is given the same.
   // Among those offered (all five, unless the setting narrows them: CreationOffers).

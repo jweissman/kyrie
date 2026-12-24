@@ -79,16 +79,15 @@ Feature: Character creation
     In: Character › Each people told by where it lives, how it lives, and a life begun as one
     Test: is the page creation turns a card over to
 
-  Scenario: asks no ancestry and no perk, and offers the callings
+  Scenario: asks no ancestry, offers the callings, and asks the perk last
     Spec: test/features/character/the-core.pin.test.ts
     In: Character › The core's making
-    Test: asks no ancestry and no perk, and offers the callings
+    Test: asks no ancestry, offers the callings, and asks the perk last
 
-  Scenario: makes whoever it begins with one of the set: a human, of an offered calling, named as humans are, with no perk
+  Scenario: makes whoever it begins with one of the set: a human, of an offered calling, named as humans are, with a perk of its own
     Spec: test/features/character/the-core.pin.test.ts
     In: Character › The core's making
-    Test: makes whoever it begins with one of the set: a human, of an offered calling, named as humans are, with no
-      perk
+    Test: makes whoever it begins with one of the set: a human, of an offered calling, named as humans are, with a perk of its own
 
   Scenario: offers the same callings in every other country, its people and its perks whole
     Spec: test/features/character/the-core.pin.test.ts
@@ -216,17 +215,28 @@ Feature: Character creation
   @OR-153 @P1 @requirement
   Scenario: Perk selection as the last stage of character creation
     Wanted: Perk selection as the last stage of character creation: the owner, "I do think adding perk selection
-      should be considered pretty important as a last stage in the character creation flow". What a perk is offered
-      from (calling, background, sign), how many, and where it is seen again; within creation's flat pages, no long
-      list (the owner's unfold ruling) | the owner, 20 November, night (after the cards pin)
-    Status: open (20 Nov)
-    How: a requirement of creation; filed at P1 on the owner's word · 26 Nov, a first spike (perk-1126): a perk step
-      last before the name, one of each of the Atlas's five families (far-seeing, keen-eyed, tactician, haggler,
-      pattern-sighted: CreationPerks), each a trait of the new perk category giving what traits already carry (a
-      skill, a modifier), held by the creature from creation (test/small/creation-perk); a life begun at once is given
-      one by its name. Still to come: perks offered by calling, background and sign, more than one family's depth, the
-      lens each earns (with OR-1240's earned surfaces), and where it is seen again
-    When: M22/M23, creation
+      should be considered pretty important as a last stage in the character creation flow" (20 November); "Still no perks
+      page during creation" (28 December, DR-383)
+    Status: met (28 Dec, you-1228): asked last, after the name, in every country and the reference game too, which had
+      asked none since the core of 28 November (OR-2090, "no perks": making.json offered an empty list); three rows and
+      More… to a page, each with what it gives beside its name; what is taken stands on the character's page
+    When: M22-beta, Game
+    Spec: test/small/creation-perk.test.ts
+    In: a perk chosen at creation
+    Test: is asked in the reference game, four rows to a page, each saying what it changes, and is told on the page
+
+  Scenario: The perk is asked of every life last of all, one of each of the five families
+    Spec: test/small/creation-perk.test.ts
+    In: a perk chosen at creation
+    Test: is asked of every life last of all, one of each of the five families
+
+  @OR-10995 @P3 @direction
+  Scenario: The perks a life is offered follow from who it has been made
+    Wanted: The perks offered at creation lead with those its calling, its life before and its sign bring (every life is
+      offered the same five now, in one order), each family with more than one to choose, and each earning the lens it is
+      named for (OR-1240) | the rest of OR-153, split 28 December
+    Status: open (28 Dec)
+    When: M23, Game
 
   @OR-1083 @P2 @direction
   Scenario: A feat or perk chosen at every level (the owner

@@ -24,6 +24,7 @@ import { CharacterSheets } from '../../src/presentation/character-sheet';
 import { Fighting } from '../../src/rules/fighting';
 import { Creation as RulesCreation } from '../../src/rules/creation';
 import { ItemCatalog } from '../../src/item-catalog';
+import { Sentences } from '../../src/presentation/sentences';
 import { MechanicsText } from '../../src/presentation/mechanics-text';
 import { Checks } from '../../src/rules/checks';
 import type { Trait } from '../../src/rules/catalog-schema';
@@ -72,6 +73,7 @@ export class Creation {
         entry: ReferenceCatalog.entry(`sign:${s.id}`) })),
       perks: CreationPerks.offered.map(([id, family]) => ({ id, name: Traits.of(id)?.name ?? id,
         line: Traits.of(id)?.description ?? '', family, buys: Creation.buys(Traits.of(id)),
+        gives: Creation.gives(Traits.of(id)),
         ...Creation.difficult((Traits.of(id) as { difficult?: string } | undefined)?.difficult) })),
       cards: CreationArcana.cards(),
       // The standings a life may begin in (Standings), as the setting offers them.
@@ -115,7 +117,7 @@ export class Creation {
       specializations: (c?.specializations ?? []).map(t => this.specialization(id, t)),
       qualities: { ...c?.attributes ?? {} } as Record<string, number>,
       hitDie: c?.hitDie ?? 4, armour: this.armour(id),
-      skills: (c?.skills ?? []).map(k => Canon.skills[k]?.name ?? k),
+      skills: (c?.skills ?? []).map(k => Creation.skill(k)?.name ?? k),
       ...c?.spellcasting ? { casts: c.spellcasting.attribute } : {},
       ...braces ? { braces } : {},
       entry: ReferenceCatalog.entry(`class:${id}`), weapons: this.arms(id), ...this.figure(id) };
@@ -186,24 +188,31 @@ export class Creation {
   // the skill is used (its own words), then what its modifiers do (MechanicsText): "Insight +2, for reading what
   // someone means from how they say it; +1 to will saves". Initiative says what it changes: who acts first in a fight.
   static buys(t?: Trait): string {
-    if (!t) { return ''; }
-    const skills = (t.skills ?? []).map(id => {
-      const s = Canon.skills[id], when = s?.description.split(':')[0]!.replace(/\.$/, '');
-      return `${s?.name ?? id} +${Checks.proficiency(1)}${when ? `, for ${when.charAt(0).toLowerCase()}${when.slice(1)}` : ''}`;
+    const skills = (t?.skills ?? []).map(id => {
+      // The first sentence of it, and of that what stands before its colon: the rest is the reference's.
+      const when = Sentences.split(Creation.skill(id)?.description ?? '')[0]?.split(':')[0]!.replace(/\.$/, '');
+      return `${Creation.taught(id)}${when ? `, for ${when.charAt(0).toLowerCase()}${when.slice(1)}` : ''}`;
     });
-    const mods = MechanicsText.modifiers(t.modifiers ?? {})
+    const mods = MechanicsText.modifiers(t?.modifiers ?? {})
       .map(m => /initiative$/.test(m) ? `${m}: you act sooner when a fight begins` : m);
-    return [...skills, ...mods].join('; ');
+    const sure = (t?.automaticChecks ?? []).map(id => `${(Creation.skill(id)?.name ?? id).toLowerCase()} checks never fail`);
+    return [...skills, ...mods, ...sure].join('; ');
   }
+  // The same in the few words a row has room for: "Insight +2, +1 to will saves".
+  static gives(t?: Trait): string {
+    return [...(t?.skills ?? []).map(id => Creation.taught(id)), ...MechanicsText.modifiers(t?.modifiers ?? {})].join(', ');
+  }
+  private static skill(id: string) { return Canon.skills[id]; }
+  private static taught(id: string): string { return `${Creation.skill(id)?.name ?? id} +${Checks.proficiency(1)}`; }
   // A kind of life's skill, by its name and what it is for.
   private static does(id: string): string {
-    const s = Canon.skills[id];
+    const s = Creation.skill(id);
     return `${s?.name ?? id}: ${s?.description ?? ''}`;
   }
   private static gift(t: Trait): string {
     const said = /\d/.test(t.description ?? '') && !t.omits ? t.description!.replace(/\.$/, '') : '';
     const bonuses = (t.perks ?? []).flatMap(p => Object.entries(p.bonuses ?? {}).map(([k, n]) =>
-      `${n > 0 ? '+' : '−'}${Math.abs(n as number)} to ${(Canon.skills[k]?.name ?? k).toLowerCase()}`));
+      `${n > 0 ? '+' : '−'}${Math.abs(n as number)} to ${(Creation.skill(k)?.name ?? k).toLowerCase()}`));
     return said || [...MechanicsText.modifiers(t.modifiers), ...bonuses].join(', ') || (t.description ?? '').replace(/\.$/, '');
   }
   private static armour(calling: string): string {
@@ -222,8 +231,8 @@ export class Creation {
     // Each skill with what it is for in play, its description's last clause ("lore: reading what others only see"):
     // "knows lore" alone had said nothing of what a scribe could do that another could not (amendment 7, 2).
     const skills = (b?.skills ?? []).map(s => {
-      const name = Canon.skills[s]?.name.toLowerCase() ?? s, gloss = Canon.skills[s]?.description?.split(': ').at(-1);
-      return gloss && gloss !== Canon.skills[s]?.description ? `${name} (${gloss.replace(/\.$/, '')})` : name;
+      const name = Creation.skill(s)?.name.toLowerCase() ?? s, gloss = Creation.skill(s)?.description?.split(': ').at(-1);
+      return gloss && gloss !== Creation.skill(s)?.description ? `${name} (${gloss.replace(/\.$/, '')})` : name;
     });
     const gear = (b?.gear ?? []).map(g => ItemCatalog.canon.definition(g)?.name.toLowerCase() ?? g);
     return [skills.length ? `knows ${skills.join(' and ')}` : '', gear.length ? `carries ${gear.join(', ')}` : '']

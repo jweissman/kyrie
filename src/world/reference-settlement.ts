@@ -64,21 +64,21 @@ export class ReferenceSettlement {
       : [RegionZones.room(z, i)]));
     return [s.id, `${s.id}_green`, ...ways, ...wild].map(id => ['quiet', id]);
   }
-  // What a life begun in a country may be (data/origins/making.json): in the reference game's, a human of four callings
-  // with no perk (the owner, 28 November); in every other, any people and any perk, and the same four callings (the
-  // owner, 28 November, evening: "just figure out four classes for now, not seven"). The other callings stay the
-  // world's, its people's and its foes', and are not offered to a new life.
+  // What a life begun in a country may be (data/origins/making.json): in the reference game's, a human (the owner, 28
+  // November); in every other, any people; and in each the same callings (the owner, 28 November, evening: "just
+  // figure out four classes for now, not seven"). The other callings stay the world's, its people's and its foes', and
+  // are not offered to a new life. Any perk offered at creation, in each (the owner, 28 December: "Still no perks page
+  // during creation"; DR-383): the reference game had asked none since 28 November.
   // No drawn country asks what the life did before, nor its trade (the owner, 28 November, evening, OR-2227: "must be
   // answered diegetically or not at all"): drawn, as a life set out at once draws them.
   // Either may begin with one of the black cards, or none (the arcana: making.json's cards); and either asks the
   // standing the life begins in (making.json's standings:
   // doc/design/direction-2026-11-29-standing.md (archived: docs-prune-2026-12-28)).
-  static offers(region: Region): { ancestries?: string[]; callings: string[]; perks?: string[]; unasked: string[];
-    cards: string[]; standings: string[] } {
+  static offers(region: Region): { ancestries?: string[]; callings: string[]; unasked: string[]; cards: string[];
+    standings: string[] } {
     const unasked = [...making.unasked], cards = [...making.cards], standings = [...making.standings];
     if (!this.of(region)) { return { callings: [...making.callings], unasked, cards, standings }; }
-    return { ancestries: [...making.ancestries], callings: [...making.callings], perks: [...making.perks], unasked,
-      cards, standings };
+    return { ancestries: [...making.ancestries], callings: [...making.callings], unasked, cards, standings };
   }
   // The country's settlements but the reference game's.
   // A calling's small figure, where the owner's sheet has one (making.json's figures; FigureMark draws it, OR-2512).
