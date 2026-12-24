@@ -126,7 +126,7 @@ export class ArrivalAttention {
   private static payoff(campaign: CampaignView, r: FrameRow, frame: Rows): boolean {
     const schema = r.action.schema ?? r.action.id;
     if (['train_member', 'learn_spell'].includes(schema)) { return true; }
-    if (Deals.is(campaign.world, schema, frame.bound.get(r.choice.id)?.[0])) { return true; }
+    if (Deals.is(campaign, schema, frame.bound.get(r.choice.id)?.[0])) { return true; }
     const item = /^(take_item|take_out)\(/.test(r.choice.id) ? frame.bound.get(r.choice.id)?.[0] : undefined;
     return !!item && Knowing.spoils(campaign, item);
   }

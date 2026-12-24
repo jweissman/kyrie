@@ -2777,6 +2777,7 @@
     "test/small/gold-escort.test.ts": 1900,
     "test/features/world/a-deal-to-the-sale.pin.test.ts": 2000,
     "test/small/foes-hit-as-the-srd.test.ts": 700,
-    "test/small/toughness.test.ts": 700
+    "test/small/toughness.test.ts": 700,
+    "test/small/gold-out-to-help.test.ts": 780
   }
 }

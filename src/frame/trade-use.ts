@@ -21,7 +21,7 @@ export class TradeUse {
     if (!campaign) { return { useful: true, wanted: [] }; }
     const world = campaign.world, actor = campaign.playerActor ?? 'party';
     const recovered = world.relates('recovered') ? new Set(world.related('recovered').map(r => r.args[0]!)) : new Set();
-    const useful = sales.some(s => /^appraise/.test(s.does ?? '') || Deals.is(world, s.does, s.binds?.ware)
+    const useful = sales.some(s => /^appraise/.test(s.does ?? '') || Deals.is(campaign, s.does, s.binds?.ware)
       || (s.targets ?? []).some(t => recovered.has(t)));
     const members = new Set(world.relates('memberOf') ? world.relatedTo('memberOf', actor).map(r => r.args[0]!) : []);
     const kinds = new Set((world.relates('ownedItem') ? world.related('ownedItem') : [])

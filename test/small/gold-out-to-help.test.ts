@@ -1,0 +1,40 @@
+import { describe, expect, it } from 'bun:test';
+import { Tiny } from '../support/tiny';
+
+// Where the aim's fight is beyond the company and whoever would go along is in the town, the way out to them leads
+// before the ways on to the unseen (OR-10869; test/gold-rounds-c, a warrior of talirawe: at the adit's mouth, told to
+// ask Thamior in the town, she had been led back in, out again, in again, and then nowhere).
+const row = `
+  Place holm "Holm" is settlement at 0, 0.
+  Place green "the green" is room within holm at 0, 0 outdoors.
+  Place workings "the workings" is site at 0, 2.
+  Place mouth "the adit mouth" is room within workings at 0, 2 outdoors.
+  Place adit "the adit" is room within workings at 0, 3 underground.
+  Place stope "the stope" is room within workings at 0, 4 underground.
+  Place hall "the troll's hall" is room within workings at 1, 3 underground.
+  Place ford "the ford" is room at 0, 1 outdoors.
+  Passage lane "the lane" is path between green and ford taking 10 minutes.
+  Passage track "the track" is path between ford and mouth taking 10 minutes.
+  Passage way_in "the way in" is path between mouth and adit.
+  Passage drift "the drift" is path between adit and stope.
+  Passage arch "the arch" is path between adit and hall.
+  Person hob "Hob" at green { Role "a hired hand". Ancestry human. Calling warrior. Peaceable. Pronouns he. }
+  Person troll "the troll" at hall { Role "a troll". Species troll. Level 6. }
+  Entity named: fact "Holm keeps a green, where hands are hired.".
+  Initially Assert established(named). Initially Assert knows(party, named). Initially Assert leadsTo(named, green).
+  Initially Assert willing(hob, party). Initially Set hire(hob) to 0.
+  Objective slay when not dead(troll) toward troll "Put down {troll}.".
+  Company party "You" of 1 at green.
+  Goal false.`;
+
+describe('the way out to whoever would go along', () => {
+  it('leads from a site before its ways on to the unseen', async () => {
+    const t = await Tiny.start(row, { horizon: ['conflict'], party: [{ name: 'Alma', raceId: 'human', classId: 'warrior' }] });
+    t.follow('slay');
+    for (const step of ['go(t__lane,t__ford)', 'go(t__track,t__mouth)', 'go(t__way_in,t__adit)', 'go(t__way_in,t__mouth)']) {
+      await t.perform(step);
+    }
+    expect(t.glance.continuance?.said).toBe('Your aim\'s fight is beyond you alone: ask Hob, at the green, to go with you.');
+    expect(t.glance.acts.map(a => `${a.why} ${a.label}`)).toEqual(['out Out to the ford']);
+  }, 60000);
+});
