@@ -101,12 +101,15 @@ export class LedAgain {
   // And a walk led on to somewhere for nothing of the aim's (travel:, LeadsOn), once, nothing having happened since,
   // however the company came back (a journey's last leg is no step the page led): a weary commoner, nothing at the
   // store she could do, had been led out to the woods' edge and the aim led her straight back, over and over
-  // (gold-rounds, 3 December).
+  // (gold-rounds, 3 December). A walk led for an aim only held, not the one followed, is such a walk: the aim followed
+  // waiting behind a fight too grave for the company, two held aims had led a commoner's heir from the store to the
+  // fallen stones and back, twice over (gold-rounds, life 5).
   again(place: string, command: string, whys: readonly Why[]): boolean {
     const back = this.r.came.get(place) === this.r.mark;
-    const journey = command.startsWith('travel:') && !whys.some(w => LedAgain.aimed.has(w));
+    const journey = command.startsWith('travel:') && !whys.some(w => w !== 'held' && LedAgain.aimed.has(w));
+    const waits = journey && whys.includes('held');
     return [...this.r.done.get(place) ?? []].some(([led, d]) => d.mark === this.r.mark
-      && d.times >= (((d.step && back) || journey) && d.aim === this.aim && !d.aimed ? 1 : 2)
+      && d.times >= (d.aim === this.aim && (d.aimed ? waits : journey || (d.step && back)) ? 1 : 2)
       && whys.every(w => d.whys.has(w)) && CompanyRecall.same(command, led));
   }
   // The aim's journey back to a place the company was led away from for nothing of the aim's, nothing having happened
