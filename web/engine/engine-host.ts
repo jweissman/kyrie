@@ -428,22 +428,24 @@ export class EngineHost {
       at = session.keeping(this.bound);
       if (!checkpoint || !at) { return; }
       // Marked kept before it is packed: a second keep asked meanwhile (a followed aim's) finds nothing to keep.
-      this.session.kept(at);
+      session.kept(at);
       const world = this.worlds.of(checkpoint);
       const save = session.spend('checkpoint', () => JSON.stringify({ ...KeptGame.split(checkpoint, world, this.log,
         session.campaign.world), ...this.bound ? { bound: this.bound } : {} }));
       // The world goes with the state until the page says it has kept it (see WorldKeying.acknowledged).
+      const summary = KeptGame.summary(session.campaign, this.screen?.place.name ?? '', this.frontier && session.seed);
       const fresh = world.kept || world.sent ? undefined : { key: world.key, text: await WorldKeying.packed(world) };
-      this.post({ kind: 'saved', save: await SaveCodec.pack(save), summary: KeptGame.summary(this.session.campaign,
-        this.screen?.place.name ?? '', this.frontier && this.session.seed), key: world.key,
-        ...fresh ? { world: fresh } : {} });
+      const packed = await SaveCodec.pack(save);
+      // Left for another while it was packed, it is kept nowhere: the one begun is the game this page keeps.
+      if (this.session !== session) { return; }
+      this.post({ kind: 'saved', save: packed, summary, key: world.key, ...fresh ? { world: fresh } : {} });
       if (fresh) { world.sent = true; }
       this.unkept.kept();
     } catch (error) {
-      if (at) { this.session.kept(''); }
+      if (at) { session.kept(''); }
       // A command begun before the game could be kept: it is kept after that one. Anything else is said to the page,
       // once, and tried again (KeepFailure).
-      if (this.busy !== this.game) { this.unkept.failed(error); }
+      if (this.session === session && this.busy !== this.game) { this.unkept.failed(error); }
     }
     this.rest();
   }
