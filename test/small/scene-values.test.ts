@@ -39,7 +39,10 @@ const script = ['---', 'id: cell', 'cast: moll (Moll)', 'things: lamp (the lamp)
   'OTHERWISE:', '*It holds.*', '> Leave it -> the hall', '> Wait it out', 'LATER.', '*Footsteps go by.*',
   // And the rules a page tells by (OR-8396): a talk's opening, an EVENT page heard where it holds, once.
   '---', 'SCENE ask-moll at cell with moll', 'MOLL. You again.', 'PROTAGONIST. Me again.', 'MOLL. Sit.',
-  '---', 'EVENT the-bell at cell once when the cell is dark', '*A bell, far off.* (Moll is free) (+1 gold)'].join('\n');
+  '---', 'EVENT the-bell at cell once when the cell is dark', '*A bell, far off.* (Moll is free) (+1 gold)',
+  // And a question of theirs with the answers to it, one of which closes it (OR-11080).
+  '---', 'SCENE moll-asks with moll', '> [id moll_who] [asks] Who you are', 'MOLL. And you are?',
+  '> [id moll_none] [answers moll_who] Say nothing', 'MOLL. Suit yourself.'].join('\n');
 const lowered = (asText: boolean): string => {
   ModuleSource.asText = asText;
   try { return SceneLowering.lower([{ file: 'cell.scene', text: script }], phrases).modules[0]!.kyr; }
@@ -59,7 +62,7 @@ describe('the scene lowering\'s head, as values', () => {
       'Initially', 'Initially', 'Measure', 'Measure', 'Measure', 'Observe', 'Observe', 'Observe', 'Observe',
       'Observe', 'Person', 'Place', 'Place', 'Query', 'Relation', 'Relation', 'Relation', 'Relation', 'Rule', 'Rule',
       'Rule',
-      'Rule', 'Rule', 'Thing', 'Topic', 'Topic']);
+      'Rule', 'Rule', 'Thing', 'Topic', 'Topic', 'Topic', 'Topic']);
     expect(text.includes(DeclaredLines.mark)).toBe(false);
     expect(values.split('\n').length).toBe(text.split('\n').length);
     const [a, b] = [parsed(values), parsed(text)];
@@ -160,6 +163,7 @@ describe('the scene lowering\'s head, as values', () => {
       // How he is seen near him (OR-8436): an observation of him, while its condition holds.
       '    seen when lit(yard): Hob squats by the lamp.', '    seen sulking: Hob sulks.',
       '    greets when lit(yard): Hob blinks.', '    greets again: Hob nods.',
+      '    farewell when lit(yard): Hob yawns.',
       '---', 'PERSON wenna: Wenna Pellow, at yard', 'Pronouns she. Manner proud. Peaceable.',
       'Role "the miller" when lit(yard). Level 2.', 'WENNA. Well met.', 'AGAIN:', 'WENNA. You again.', 'FAREWELL:',
       'WENNA. Go well.'].join('\n');

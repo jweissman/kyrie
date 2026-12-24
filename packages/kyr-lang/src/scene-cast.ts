@@ -86,9 +86,10 @@ export class SceneCast {
       // words.
       const seen = /^seen(?:\s+([a-z]\w*))?(?:\s+when\s+(.+?))?:\s*(.+)$/.exec(text);
       if (seen) { initially.push(this.seen(e, seen, { file, line: b.line })); continue; }
-      // What they say as they are spoken to, and while what holds: `greets when <words>: …`, `greets again when …`.
-      const greets = /^greets(\s+again)?(?:\s+when\s+(.+?))?:\s*(.+)$/.exec(text);
-      if (greets) { parts.push(this.greeting(greets, { file, line: b.line })); continue; }
+      // What they say as they are spoken to and as they are left, and while what holds: `greets when <words>: …`,
+      // `greets again when …`, `farewell when …`.
+      const address = /^(greets|greets again|farewell)(?:\s+when\s+(.+?))?:\s*(.+)$/.exec(text);
+      if (address) { parts.push(this.address(address, { file, line: b.line })); continue; }
       const said = /^(\w+)(?:\s+(in|on|at)\s+(.+?)\s+when\s+(.+)|:\s*(.+))$/.exec(text);
       if (said && this.lines[said[1]!.toLowerCase()]) {
         const word = this.lines[said[1]!.toLowerCase()]!;
@@ -111,10 +112,11 @@ export class SceneCast {
       p.kyr), ...parts.every(p => p.field) ? { values: { place, parts: parts.map(p => p.field!) } } : {} }),
     ...initially];
   }
-  private static greeting([, again, held, told]: RegExpExecArray, at: { file: SceneFile; line: number }): Part {
-    const words = told!.trim(), when = held && SceneHeads.said(held, at.file.file, at.line).replace(/\byou\b/g, 'party');
-    return { kyr: `Greets ${again ? 'again ' : ''}${JSON.stringify(words)}${when ? ` when ${when}` : ''}.`,
-      field: PersonFields.words(again ? 'GreetsAgain' : 'Greets', words, when ? SceneValues.condition(when) : undefined) };
+  private static address([, kind, held, told]: RegExpExecArray, at: { file: SceneFile; line: number }): Part {
+    const word = kind![0]!.toUpperCase() + kind!.slice(1), words = told!.trim();
+    const when = held && SceneHeads.said(held, at.file.file, at.line).replace(/\byou\b/g, 'party');
+    return { kyr: `${word} ${JSON.stringify(words)}${when ? ` when ${when}` : ''}.`, field: PersonFields.words(
+      word === 'Greets again' ? 'GreetsAgain' : word, words, when ? SceneValues.condition(when) : undefined) };
   }
   private static part(part: string, by: { e: Entry; file: SceneFile; names: SceneNames; line: number; parts: Part[];
     initially: string[] }): void {

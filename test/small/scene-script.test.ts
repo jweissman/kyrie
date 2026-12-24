@@ -136,6 +136,12 @@ AMA. Stand back.
     expect(said(['*Bo sits.*', 'BO. Passengers, (beat) pay.', '*Then Ama says,*', 'AMA. Thank you.']))
       .toBe("Bo sits. 'Passengers,' he says, 'pay.' Then Ama says, 'Thank you.'");
   });
+  // OR-11086: the sluice wound shut had left the company on the page it wound it from, its `-> back` dropped unsaid.
+  it('keeps where a direction goes on to', () => {
+    const beats = SceneScript.read('SCENE THE BANK at bank\n* Wind it shut\n    *The sluice drops.* (it is shut) -> back\n')
+      .pages.flatMap(p => p.beats);
+    expect(beats.find(b => b.kind === 'narration')).toMatchObject({ text: 'The sluice drops.', link: 'back' });
+  });
   // OR-5633: a thing and its states written as a page, each state a line of prose under its name.
   it('writes a thing\'s states as lines of prose under their names, and its other parts as its Kyr', () => {
     const text = kyr(['THING plank: the gangway, at quay', 'DOWN. The gangway lies from the quay to the deck.',

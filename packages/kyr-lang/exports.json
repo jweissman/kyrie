@@ -1,5 +1,5 @@
 {
- "version": "0.9.1",
+ "version": "0.10.0",
  "world": {
   "Arithmetic": "interface { kind, left, op, right }",
   "Asked": "interface { every?, ids, names, of? }",
@@ -67,7 +67,7 @@
   "Aspect": "type 'fixture' | 'feature' | 'sign' | 'weather' | 'ambience' | 'event' | 'revelation' | 'reading' | 'hearsay' | 'sound' | 'felt'",
   "At": "interface { capabilities, joined, pass? }",
   "AuthoredPlace": "interface { column, file, line }",
-  "Beat": "type Said & { kind: 'speech'; colon?: true; speaker: string; parentheticals: string[]; words: string; directions: string[]; guards: string[]; } | Said & { kind: 'narration'; text: string; guards: string[]; } | Said & { kind: 'acts'; link?: string; } | Said & { kind: 'choice'; guards: string[]; label: string; told: string; directions: string[]; link?: string; } | { kind: 'option'; label: string; guards: string[]; link?: string; line: number; } | Said & { kind: 'branch'; outcome: 'success' | 'failure'; words: string; directions: string[]; link?: string; } | { kind: 'slug'; text: string; line: number; } | { kind: 'transition'; word: string; text: string; line: number; } | { kind: 'fence'; text: string; line: number; lines: number; } | { kind: 'plain'; text: string; guards: string[]; line: number; made?: { field: string; value: unknown; }; }",
+  "Beat": "type Said & { kind: 'speech'; colon?: true; speaker: string; parentheticals: string[]; words: string; directions: string[]; guards: string[]; } | Said & { kind: 'narration'; text: string; guards: string[]; link?: string; } | Said & { kind: 'acts'; link?: string; } | Said & { kind: 'choice'; guards: string[]; label: string; told: string; directions: string[]; link?: string; } | { kind: 'option'; label: string; guards: string[]; link?: string; line: number; } | Said & { kind: 'branch'; outcome: 'success' | 'failure'; words: string; directions: string[]; link?: string; } | { kind: 'slug'; text: string; line: number; } | { kind: 'transition'; word: string; text: string; line: number; } | { kind: 'fence'; text: string; line: number; lines: number; } | { kind: 'plain'; text: string; guards: string[]; line: number; made?: { field: string; value: unknown; }; }",
   "Bound": "type '>=' | '<=' | '>' | '<' | '!='",
   "BoundReferences": "interface { acts }",
   "BoundUnit": "type Brand<{ parsed: ParsedUnit; module: Module; information: DiscoveryDefinition[]; sites: DeclarationSites; }, 'bound'>",
@@ -232,7 +232,7 @@
   "SceneCast": "class { static ancestries, static callings, static counts, static cry, static levels, static lines, static lower, static tempers, static untempered }",
   "SceneCounts": "interface { fenceLines, fences, files, inline, lines, pages }",
   "SceneFile": "interface { file, front, lead, pages, persona? }",
-  "SceneGlossary": "class { awkward, condition, declared, file, has, makes, opposite, queries, static of, static you }",
+  "SceneGlossary": "class { awkward, condition, declared, file, has, makes, opposite, queries, start, static of, static you }",
   "SceneLine": "interface { fence, line }",
   "SceneLowered": "interface { counts, modules, origins, seams }",
   "SceneLowering": "class { static declarations, static links, static lower, static texts }",

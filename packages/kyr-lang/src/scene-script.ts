@@ -182,10 +182,10 @@ export class SceneScript {
       words: words.sourceString.trim(), ...SceneScript.tail(tail) };
   }
   private static narration(this: void, start: Node, guards: Node, directions: Node, end: Node): Beat {
-    const { acts, directions: more } = SceneScript.tail(end.children[0]!);
+    const { acts, directions: more, link } = SceneScript.tail(end.children[0]!);
     return { kind: 'narration', line: SceneScript.at(start), guards: SceneScript.guards(guards),
       text: [...directions.children.map(SceneScript.between), ...more].map(t => t.replace(/\s*\n\s*/g, ' '))
-        .join(' '), acts };
+        .join(' '), acts, ...link ? { link } : {} };
   }
   private static acts(this: void, start: Node, acts: Node, link: Node, _e: Node): Beat {
     return { kind: 'acts', line: SceneScript.at(start),
