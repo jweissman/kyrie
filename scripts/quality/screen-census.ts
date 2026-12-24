@@ -43,7 +43,8 @@ export class ScreenCensus {
   static readonly bounds = { lines: 4, clauses: 10 };
   static async walk(calling: string, moves = this.moves): Promise<Screened[]> {
     const { s } = await FirstHour.made(calling), h = new HonestPlayer(s), scene = new TerminalScene();
-    const out: Screened[] = [this.screen(h, scene, { turned: 'arrive', at: 'the first screen', talked: false })];
+    const out = [...this.opening(h, scene),
+      this.screen(h, scene, { turned: 'arrive', at: 'the first screen', talked: false })];
     for (let i = 0; i < moves && s.campaign.running; i++) {
       const from = h.log.length, ok = await h.step(), log = h.log.slice(from);
       const talked = log.some(l => l.startsWith('  says: '));
@@ -62,12 +63,18 @@ export class ScreenCensus {
     return (aims ?? []).map(a => Typography.plain(a.text)).some(text => [AimSaid.title(text), AimSaid.short(text),
       AimSaid.act(text)].some(t => !!t && said.includes(t.toLowerCase())));
   }
+  // An opening is told a page at a time, each brought on by the player (PrologueStage, OpeningQuestion): each of its
+  // beats is a screen, and whoever is met on the way in another. They had been added up as one.
+  private static opening(h: HonestPlayer, scene: TerminalScene): Screened[] {
+    const p = scene.leaf(h.s.campaign, h.glanced.screen, h.glanced.told).prologue;
+    return p ? [...p.beats, ...p.meeting ? [p.meeting.text] : []].map((l, i) =>
+      this.read(`the opening, page ${i + 1}`, [Typography.plain(l)])) : [];
+  }
   private static screen(h: HonestPlayer, scene: TerminalScene,
     { turned, at, talked }: { turned: Turned; at: string; talked: boolean }): Screened {
-    const g = h.glanced, leaf = scene.leaf(h.s.campaign, g.screen, g.told), p = leaf.prologue;
-    const opening = p ? [...p.beats, ...p.meeting ? [p.meeting.text] : []] : [];
+    const g = h.glanced, leaf = scene.leaf(h.s.campaign, g.screen, g.told);
     scene.lines(g.screen, leaf, turned);
-    const told = [...opening, ...scene.told.at(-1)!.lines];
+    const told = scene.told.at(-1)!.lines;
     // What a talk's page draws under the answer besides it: what is known now, an aim.
     const noted = talked ? TalkLines.lines(g.frame(), { id: 'said' } as Choice, '')
       .filter(l => l.kind === 'learned' || l.kind === 'aim').map(l => l.text) : [];
@@ -75,6 +82,9 @@ export class ScreenCensus {
     const held = (g.screen.aims ?? []).map(a => AimSaid.title(Typography.plain(a.text)));
     const doubled = lines.filter(l => noted.includes(l) && held.some(t => l.includes(t))
       || this.taken(l, g.screen.aims));
+    return this.read(at, lines, doubled);
+  }
+  private static read(at: string, lines: string[], doubled: string[] = []): Screened {
     const sentences = lines.flatMap(l => Sentences.split(l));
     return { at, lines, words: lines.reduce((n, l) => n + l.split(/\s+/).filter(w => /\w/.test(w)).length, 0),
       clauses: ScreenEconomy.clausesOf(lines), doubled, updates: lines.filter(l => ScreenCensus.update(l)),
