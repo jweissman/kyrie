@@ -31,8 +31,13 @@ export class WayBack {
   static under(c: Choice, id: string): boolean { return c.id.startsWith(`${id}/`); }
   // The offer's rows with the way back out of its place among them, for it is the question's own last row (of), marked
   // as that way is, gold where it is the aim's step. same: how many of them lead still as the offer has them.
-  static last(offered: Choice[], came: Choice | undefined): { offered: Choice[]; same: number } {
-    const at = came ? offered.findIndex(c => c.command === came.command) : -1;
-    return at < 0 ? { offered, same: offered.length } : { offered: offered.filter((_, i) => i !== at), same: at };
+  // Nor the journey out to the place that way goes to (Compass's "Out to the green", beside "Back to the green" at the
+  // wood's edge after an hour's exploring from the green), but where it is the aim's gold.
+  static last(frame: Pick<Frame, 'screen' | 'leaf'>, offered: Choice[], came: Choice | undefined,
+    golden: (c: Choice) => boolean): { offered: Choice[]; same: number } {
+    const to = `travel:${frame.screen.exits.find(e => e.id === frame.leaf.glance?.back)?.destination.id}`;
+    const kept = offered.filter(c => !came || (c.command !== came.command && (c.command !== to || golden(c))));
+    return { offered: kept, same: kept.length === offered.length ? kept.length
+      : offered.findIndex((c, i) => c !== kept[i]) };
   }
 }

@@ -64,4 +64,25 @@ describe('the way back', () => {
       expect(page.rows.filter(r => r.command === page.back!.command)).toHaveLength(1);
     }
   });
+  // At the wood's edge, come to by exploring from the green, "Out to the green" had stood above "Back to the green"
+  // (OR-8560): the way all the way out, where it is the one step back, is that row alone.
+  it('is not drawn a second time as the way all the way out of a site', async () => {
+    const t = await Tiny.start(`
+      Place vale "the vale" is settlement. Place green "the green" is room within vale at 0, 0 outdoors.
+      Place wood "the wood" is site within vale at 0, 4.
+      Place eaves "the edge of the wood" is room within wood at 0, 0 outdoors.
+      Place ride "the old ride" is room within wood at 1, 0 outdoors.
+      Passage up "the path up" is path between green and eaves taking 15 minutes.
+      Passage on "the ride in" is path between eaves and ride taking 30 minutes.
+      Place ford "the ford" is room within wood at 2, 0 outdoors.
+      Place glade "the glade" is room within wood at 0, 1 outdoors.
+      Place bank "the bank" is room within wood at 1, 1 outdoors.
+      Passage down "the way down" is path between eaves and ford taking 30 minutes.
+      Passage deer "the deer path" is path between eaves and glade taking 30 minutes.
+      Passage ditch "the ditch" is path between eaves and bank taking 30 minutes.
+      Company party "You" of 1 at green.`, { pages: true, horizon: ['probing'] });
+    await House.to(t, 'eaves');
+    expect(t.glance.offer!.primary.map(o => o.command)).toContain('travel:t__green');
+    expect(House.page(t).rows.map(r => r.label).filter(l => /the green$/.test(l))).toEqual(['Back to the green']);
+  });
 });
