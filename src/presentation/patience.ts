@@ -31,9 +31,11 @@ export class Patience {
   }
   // An act put to whoever warns, by what it does and not by its words: theirs to answer (its speaker), or one that
   // leaves something of theirs changed whichever way it goes (a scene's act names no one it is put to: "Tell Morrow he
-  // has no right to the mill" had read "Captain Morrow will not wait for it", careful-reader-v3-8, #58: OR-10878).
+  // has no right to the mill" had read "Captain Morrow will not wait for it", careful-reader-v3-8, #58: OR-10878). One
+  // with nothing to fail at goes one way (six coin for the lantern's loan had read "the Tallymen on watch will not wait
+  // for it, and it means a fight", said of the coin that has them stand aside: OR-11102, s7's commoner).
   private static toward(a: Operator, by: string): boolean {
-    return a.speaker === by || (this.changes(a.success, by) && this.changes(a.failure, by));
+    return a.speaker === by || (this.changes(a.success, by) && (!a.resolve || this.changes(a.failure, by)));
   }
   private static changes(changes: Operator['success'], by: string): boolean {
     return changes.some(c => c.call.args[0] === by);

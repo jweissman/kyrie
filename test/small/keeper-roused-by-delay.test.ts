@@ -24,14 +24,14 @@ const stair = (keepers: string): string => `
   }
   Objective down when not been(party, vault) toward vault "Go down to {vault}.".
   Goal false.`;
-const come = async (keepers: string, level: number) => {
-  const t = await Tiny.start(stair(keepers), { horizon: ['inhabitants', 'probing'], party: [{ name: 'Gytha', raceId: 'human', classId: 'warrior', level }] });
+const come = async (keepers: string, level: number, { more = '', said = /[Bb]reak the wall/ } = {}) => {
+  const t = await Tiny.start(stair(keepers).replace('  Objective', `${more}\n  Objective`), { horizon: ['inhabitants', 'probing'], party: [{ name: 'Gytha', raceId: 'human', classId: 'warrior', level }] });
   t.follow('down');
   await t.play('To the stairhead');
-  const act = t.glance.acts.find(a => /Break the wall/.test(a.label))!;
+  const act = t.glance.acts.find(a => said.test(a.label))!;
   const frame = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
   const question = QuestionAsked.settle(t.session, frame);
-  return { act, row: question.place!.rows.find(r => /break the wall/.test(r.label))!, t };
+  return { act, row: question.place!.rows.find(r => said.test(r.label))!, t };
 };
 describe('an act that outlasts a keeper\'s patience', () => {
   it('is no gold where their fight could end the one who plays, and says what it begins', async () => {
@@ -46,5 +46,15 @@ describe('an act that outlasts a keeper\'s patience', () => {
     const { act, row } = await come('"the rat" at head { Role "a rat". Species rat. Numbers 1. Level 1.', 6);
     expect(row.note).toBe('The rat will not wait for it');
     expect([act.continues, act.marks]).toEqual([true, [{ kind: 'warned', said: 'The rat will not wait for it' }]]);
+  });
+  // Six coin for the lantern's loan had been said to bring the Tallymen on, of the coin that has them stand aside
+  // (OR-11102, s7's commoner).
+  it('is not said of an act that settles with them and cannot fail', async () => {
+    const more = `Action feed(actor: group, site: place) "Leave the spiders the sheep, and wait" before keepers {
+      Requires able(actor) and at(actor, site) and at(keepers, site) and not tolerates(keepers, actor). Time 60 minutes.
+      On success { Assert tolerates(keepers, actor). } }`;
+    const { act, t } = await come('"the spiders" at head { Role "spiders". Species spider. Numbers 2. Level 1.', 1,
+      { more, said: /[Ll]eave the spiders/ });
+    expect([t.screen.warned?.by, act.marks]).toEqual(['the spiders', []]);
   });
 });
