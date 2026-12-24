@@ -11,6 +11,7 @@ import { Burden } from '../rules/burden';
 import { Fighting } from '../rules/fighting';
 import { Checks } from '../rules/checks';
 import { Advancement } from '../rules/advancement';
+import { Searching } from '../rules/searching';
 import { PartyCapabilities } from '../rules/party-capabilities';
 import { Overlays } from '../overlays';
 import { CreatureSchema, type Attribute, type Creature } from '../creature';
@@ -49,7 +50,9 @@ export interface QualityRow {
   // What it bears on, read in the quality's focus with its score.
   rests: string;
 }
-export interface SkillRow { id: string; name: string; text: string; from: string; check?: number; means?: boolean }
+// sure: a check of it never fails them (a perk that proves it), theirs by training or not.
+export interface SkillRow { id: string; name: string; text: string; from: string; check?: number; means?: boolean;
+  sure?: true }
 // A save says, as fields, the quality it rests on and what it holds out against (OR-5200: the page had read them back
 // out of its label, "Against poison and disease (Constitution)").
 // Where some kinds of a save hold out better than the rest (a perk's +2 against charms), each figure with the kinds it
@@ -271,6 +274,8 @@ export class CharacterSheets {
       // What they can carry, and what they do (Burden: ten and twice their strength; a belt, a card of Summer, a perk
       // that raises it showed nowhere on the sheet: the sheet census's capacity, OR-8179).
       { label: 'Can carry', value: `${Burden.capacity(catalog, c)}, carrying ${Burden.load(catalog, c)}` },
+      // Whether they find what is hidden, searching: the best of the company's does, every time or never (Searching).
+      { label: 'To find what is hidden', value: `${Searching.score(c)}, where ${Searching.difficulty} finds it` },
       { label: 'Each level adds', value: `1d${Callings.table()[c.classId ?? '']?.hitDie ?? 6}`
         + `${Fighting.statMod(c.base.constitution) ? ` ${this.signed(Fighting.statMod(c.base.constitution))}` : ''}`
         + ' hit points' }];
@@ -353,16 +358,21 @@ export class CharacterSheets {
   static readonly harms: Record<string, string> = MechanicsText.harms;
   // The skills the member brings, where each comes from, and what a check on it adds.
   static skills(catalog: ItemCatalog, c: Creature): SkillRow[] {
-    return Object.entries(CharacterFacts.given.skills()).filter(([id]) => PartyCapabilities.brings(catalog, id, c))
+    return Object.entries(CharacterFacts.given.skills())
+      .filter(([id]) => PartyCapabilities.brings(catalog, id, c) || Checks.automatic(c, id))
       .map(([id, s]) => ({ id, name: s.name, text: s.description, from: this.from(c, id),
-        ...s.means ? { means: true } : {},
+        ...s.means ? { means: true } : {}, ...Checks.automatic(c, id) ? { sure: true as const } : {},
         ...Checks.qualities[id] ? { check: Checks.total(catalog, c, id) } : {} }));
   }
   private static from(c: Creature, id: string): string {
     if ((c.state.skills ?? []).includes(id)) { return 'taken up'; }
     if (Overlays.skills(c).includes(id)) { return 'background'; }
-    if (PartyCapabilities.gifted(id, c)) { return 'sign'; }
-    return (Callings.table()[c.classId ?? '']?.skills ?? []).includes(id) ? 'calling' : 'gear';
+    if (PartyCapabilities.gifted(id, c)) {
+      const perk = (c.traits ?? []).some(t => Traits.of(t)?.category === 'perk' && Traits.of(t)!.skills?.includes(id));
+      return perk ? 'perk' : 'sign';
+    }
+    if ((Callings.table()[c.classId ?? '']?.skills ?? []).includes(id)) { return 'calling'; }
+    return Checks.automatic(c, id) ? 'perk' : 'gear';
   }
   // A level's development: what is left to spend, and each way of spending it with what it would change; where the
   // engine offers it now, the command that spends it (`offered`: the member's commands, by id), and where it does

@@ -15,6 +15,7 @@ import { Creation } from './creation';
 import { Perks } from './perks';
 import type { CombatEvent } from '../model';
 import { PartyCapabilities } from './party-capabilities';
+import { TraitPerks, type CompanyWords } from './trait-perks';
 
 // Old-school advancement: experience from defeated creatures and resolved situations; a level is gained at the
 // next sheltered rest once its threshold is reached. Each level rolls the class hit die (plus Constitution, at
@@ -157,34 +158,44 @@ export class Advancement {
   }
   // The perks a member with one to take may choose (OR-6093): of those declared in Mercy (data/rules/perks.mercy), not
   // held, each condition it is offered on holding (a level, a calling, a profession, the country they began in, a
-  // quality, a perk held). At most three, so that the choice is a choice and never a store's list: those that ask more
-  // than a level and a quality first (a conjunction, the second list's "Howdy, Sheriff"), then the rest drawn by who
-  // they are and the level, the same for the same life.
-  static perks(creature: Creature): string[] {
-    return creature.state.advances?.perks && creature.state.hp > 0 ? this.perksOffered(creature) : [];
+  // quality, a word of their persona, a perk held). At most three, so that the choice is a choice and never a store's
+  // list: one that comes of a trait of theirs, where they have one (TraitPerks, OR-11094: the strongest word first,
+  // then drawn); those that ask more than a level and a quality (a conjunction, the second list's "Howdy, Sheriff");
+  // and the rest drawn by who they are and the level, the same for the same life. None that would add nothing.
+  // company: what its coin and its station make of every member's wealth and sway (PersonaFacts.company).
+  static perks(creature: Creature, company?: CompanyWords): string[] {
+    return creature.state.advances?.perks && creature.state.hp > 0 ? this.perksOffered(creature, company) : [];
   }
   static readonly perksAtOnce = 3;
-  static perksOffered(creature: Creature): string[] {
+  static perksOffered(creature: Creature, company?: CompanyWords): string[] {
     const held = new Set(creature.traits ?? []);
     const open = Object.entries(Traits.table()).filter(([id, t]) => t.category === 'perk' && !held.has(id)
-      && Array.isArray(t.perk?.offered) && t.perk.offered.every(c => this.holds(creature, c)));
-    const first = open.filter(([, t]) => this.particular(t)).map(([id]) => id);
-    const rest = open.filter(([, t]) => !this.particular(t)).map(([id]) => id)
-      .sort((a, b) => this.drawKey(creature, a) - this.drawKey(creature, b));
-    return [...first, ...rest].slice(0, this.perksAtOnce);
+      && Array.isArray(t.perk?.offered) && t.perk.offered.every(c => this.holds(creature, c, company))
+      && TraitPerks.adds(creature, t)).sort(([a], [b]) => this.drawKey(creature, a) - this.drawKey(creature, b));
+    const traits = open.filter(([, t]) => TraitPerks.of(t))
+      .map(([id, t]) => ({ id, strength: TraitPerks.strength(creature, t, company) }))
+      .sort((a, b) => b.strength - a.strength).slice(0, 1);
+    const others = open.filter(([, t]) => !TraitPerks.of(t))
+      .sort(([, a], [, b]) => Number(this.particular(b)) - Number(this.particular(a))).map(([id]) => id);
+    return [...traits.map(t => t.id), ...others].slice(0, this.perksAtOnce);
   }
   // A perk offered on more than a level and a quality: a conjunction (a calling, a profession, a country, a perk held).
   private static particular(t: Trait): boolean {
     return (t.perk!.offered as PerkCondition[]).some(c => c.kind !== 'level' && c.kind !== 'quality');
   }
+  // Keyed by the person, who is their persona and not their id alone (every life's first is party_1, and each had been
+  // offered the same two at its second level).
   private static drawKey(creature: Creature, id: string): number {
-    return [...`${creature.id}|${creature.base.level}|${id}`]
+    return [...`${creature.id}|${creature.persona ?? ''}|${creature.base.level}|${id}`]
       .reduce((h, ch) => Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0, 2166136261);
   }
   // Whether one condition a perk is offered on holds for this member.
-  static holds(creature: Creature, c: PerkCondition): boolean {
+  static holds(creature: Creature, c: PerkCondition, company?: CompanyWords): boolean {
     if (c.kind === 'level') { return this.compared(c, creature.base.level); }
-    if (c.kind === 'quality') { return this.compared(c, creature.base[c.values[0] as Attribute] ?? 0); }
+    if (c.kind === 'quality') {
+      const value = TraitPerks.value(creature, c.values[0]!, company);
+      return value !== undefined && this.compared(c, value);
+    }
     if (c.kind === 'calling') { return c.values.includes(creature.classId ?? ''); }
     if (c.kind === 'profession') {
       return c.values.includes(creature.professionId ?? '') || c.values.includes(creature.backgroundId ?? '');
@@ -194,8 +205,8 @@ export class Advancement {
   }
   private static compared(c: PerkCondition, v: number): boolean { return c.compare === '<=' ? v <= c.n! : v >= c.n!; }
   // Takes a perk with a level's choice of one: the trait, held from then on.
-  static perk(creature: Creature, id: string) {
-    if (!this.perks(creature).includes(id)) { throw new Error(`${creature.id} cannot take ${id}`); }
+  static perk(creature: Creature, id: string, company?: CompanyWords) {
+    if (!this.perks(creature, company).includes(id)) { throw new Error(`${creature.id} cannot take ${id}`); }
     creature.traits = [...creature.traits ?? [], id];
     creature.state.advances!.perks!--;
   }

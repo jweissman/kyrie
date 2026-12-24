@@ -18,7 +18,8 @@ export class PerkText {
   // spear", "Constitution −1, Intelligence +1, +2 to lore checks" (OR-10881: four levels' choices had been put to a
   // player by their names alone, and "Bearing taken up" was all that was said of the one taken).
   static changes(t: Trait): string {
-    const skills = (t.skills ?? []).map(id => this.said(id));
+    // A skill whose checks never fail is said by that alone.
+    const skills = (t.skills ?? []).filter(id => !t.automaticChecks?.includes(id)).map(id => this.said(id));
     const brings = (t.grants?.abilities ?? []).flatMap(a => Abilities.of(a)?.name ?? []);
     // A feat's parts say all it does (its modifiers are theirs again); a perk of Mercy's holds its own beside them.
     return [...t.perks && !t.perk ? [] : MechanicsText.modifiers(t.modifiers),

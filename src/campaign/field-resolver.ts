@@ -9,6 +9,8 @@ import { FieldUse } from './field-use';
 import { Items } from './items';
 import { Environment } from './environment';
 import { Checks } from '../rules/checks';
+import { PersonaFacts } from './persona-facts';
+import type { CompanyWords } from '../rules/trait-perks';
 
 interface FieldHost {
   module: Module; creatures: CreatureStore; actors: CampaignActor[]; world: World; seed: string;
@@ -24,6 +26,11 @@ export class FieldResolver {
     const nights = RuleConstants.combat.recharge.nights, id = action.id.split('__').at(-1)!;
     return { kind: nights.includes(id) ? 'night' : 'rest',
       day: FictionalTime.day(host.world.number(ModuleWriter.call('watch', 'clock'))) };
+  }
+  // What a member's company makes of their wealth and sway, for a perk offered by either.
+  private static company({ actors, creatures, world }: FieldHost, member: string): CompanyWords {
+    const actor = actors.find(a => a.members.includes(member));
+    return actor ? PersonaFacts.company(world, actor.id, actor.members.map(id => creatures.peek(id))) : {};
   }
   static resolve(action: Operator, host: FieldHost): CombatEvent[] {
     const call = structuredClone(action.resolve!), { creatures, seed } = host;
@@ -51,7 +58,7 @@ export class FieldResolver {
         target: call.args[1]!, seed, service: 'reward' });
     }
     if (['prepare', 'improve', 'endow', 'learn', 'teach', 'feat', 'perk', 'bestow', 'school', 'tutor'].includes(call.name)) {
-      return FieldUse.study(creatures, call.name, call.args);
+      return FieldUse.study(creatures, call.name, call.args, call.name === 'perk' ? this.company(host, call.args[0]!) : {});
     }
     if (call.name === 'invoke' && FieldUse.carries(call.args[0]!)) {
       const [ability, caster, destination] = call.args as [string, string, string];

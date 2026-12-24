@@ -33,10 +33,14 @@ export class PartyCapabilities {
   // ordinary thing in their hands (the owner, 7 November: tools enable tasks; they don't grant expertise).
   static skilled(catalog: ItemCatalog, id: string, c: Creature, at: PerkContext = {}): boolean {
     if (!this.up(c)) { return this.unheld(id, c); }
-    return this.trained(id, c) || (Callings.of(c.classId ?? '')?.skills ?? []).includes(id)
+    return this.knows(id, c)
       || (c.state.inventory ?? []).some(i => this.lends(catalog, i, id))
       || c.state.conditions.some(s => Conditions.of(s.id)?.grants?.includes(id))
       || (id === this.keen && Searching.finds(c, at));
+  }
+  // Whether they know it for good, whatever they carry or are under: by training, calling or a trait held.
+  static knows(id: string, c: Creature): boolean {
+    return this.trained(id, c) || (Callings.of(c.classId ?? '')?.skills ?? []).includes(id);
   }
   // The thing a companion carries that helps them at a skill's checks: an ordinary thing whose use it is, for anyone
   // (pitons, for a climb); a professional's tool, only for one skilled in it (thieves' tools, for a lock).

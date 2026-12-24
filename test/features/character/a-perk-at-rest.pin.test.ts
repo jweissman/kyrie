@@ -9,6 +9,10 @@ import { PerkText } from '../../../src/presentation/perk-text';
 import { Traits } from '../../../src/ports/traits';
 import type { CreatureStore } from '../../../src/creature-store';
 import type { Creature } from '../../../src/creature';
+import { MenuTree } from '../../../src/frame/menu-tree';
+import { PlaceQuestion } from '../../../src/frame/place-question';
+import { Persona } from '../../../src/ports/persona';
+import type { Frame } from '../../../src/creation/protocol';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Character › A perk at rest (OR-8123; the owner, 9
 // December: "We don't seem to select perks"): a level gained at a sheltered rest asks its perk as the place's four,
@@ -71,5 +75,63 @@ describe('Character › A perk at rest', () => {
     // A weapon's focus: a blow with that kind of weapon lands more often.
     expect(id).toStartWith('focus_');
     expect(hits(member(t), kind)).toBe(before + 1);
+  });
+});
+
+// Character › A trait's perk (OR-11094, DR-394; the
+// owner, 28 December: "give a perk for each personality trait in the big eco matrix … would help differentiation"):
+// two people of one calling, one crafty and one devout, are offered different perks at the same level; the page says
+// the word each comes from and what it lets them do; and the act it opens is theirs to do at once.
+// The act opened: a sentry on the stair of the inn, whom only one who moves quietly takes the company past.
+const guarded = `Place inn "the inn" is room at 0, 0 indoors. Place loft "the loft" is room at 1, 0 indoors.
+  Passage stair "the loft stair" is path between inn and loft.
+  Person sentry "the sentry" at loft { Role "a sentry at the head of the stair". Species human. Peaceable.
+    State watching blocking "A sentry leans at the head of the stair.". Guards stair. }
+  Company party "You" of 2 at inn. Initially Assert restful(inn). Initially Set quantity(party, rations) to 3.`;
+// The one named gains a level at the inn, their words plain but those given.
+const rested = async (words: Record<string, number>, who = 0) => {
+  const t = await Tiny.start(guarded, { horizon: ['care', 'passages'], party: ['Averil', 'Wenna']
+    .map(name => ({ name, raceId: 'human', classId: 'warrior', rolled: { strength: 11, dexterity: 11, constitution: 11,
+      intelligence: 11, wisdom: 11, charisma: 11 } })) });
+  const store = (t.campaign as unknown as { creatures: CreatureStore }).creatures;
+  const lease = store.acquire([t.campaign.readout.partyIds[who]!]), c = lease.creatures[0]!;
+  c.persona = Persona.order.map(w => String(words[w] ?? 2)).join('');
+  c.state.experience = Advancement.threshold(2);
+  lease.commit(lease.creatures); lease.release();
+  await t.look().perform('rest(t__inn)');
+  return t;
+};
+const page = (t: Tiny) => {
+  const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
+  const q = MenuTree.question(framed, { kind: 'place', page: 0 })!;
+  return { rows: PlaceQuestion.drawn(q.place!), asked: q.told!.flatMap(p => p.kind === 'asked' ? [p.text] : []) };
+};
+const slips = (t: Tiny) => page(t).rows.filter(r => r.command?.startsWith('slip_past('));
+
+describe('Character › A trait\'s perk', () => {
+  it('is offered by the word on its taker\'s page, which the page says, first of the level\'s perks', async () => {
+    const crafty = page(await rested({ cunning: 5 })), devout = page(await rested({ faith: 4 }));
+    expect(crafty.asked).toEqual(['Being crafty, you could take Back Way: you can lead the company quietly past a '
+      + 'watcher, with no fight and no bargain.']);
+    expect(crafty.rows[0]!.label).toBe('Take Back Way · skilled in stealth');
+    expect(devout.asked).toEqual(['Being devout, you could take Keeps the Hours: you can say the rites that give the '
+      + 'dead rest.']);
+    expect(devout.rows[0]!.label).toBe('Take Keeps the Hours · skilled in rites');
+    // A companion's is said of the company they go with; one of no such word is told of none.
+    expect(page(await rested({ cunning: 6 }, 1)).asked[0])
+      .toStartWith('Being manipulative, Wenna could take Back Way. With ');
+    expect(page(await rested({})).asked).toEqual([]);
+  });
+  it('is theirs once taken: what it lets them do is the company\'s to do, and no more is asked', async () => {
+    const t = await rested({ cunning: 5 });
+    expect(slips(t)).toEqual([]);
+    const row = page(t).rows[0]!;
+    expect(DeclaredChoices.bare(/,([^,)]+)\)$/.exec(row.command!)![1]!)).toBe('back_way');
+    await t.perform(row.command!);
+    expect(page(t).asked).toEqual([]);
+    // On the page at once: the first act the perk opens.
+    expect(slips(t).map(r => r.label)).toEqual(['To the loft — slip past the sentry']);
+    await t.perform(slips(t)[0]!.command!);
+    expect(t.where()).toBe('t__loft');
   });
 });

@@ -91,7 +91,8 @@ export class CharacterDoes {
   static Skills({ heading, skills }: { heading: string; skills: SkillRow[] }) {
     if (!skills.length) { return null; }
     return <section className="skills-of"><h3>{heading}</h3><p className="skill-line">{skills.map((k, i) =>
-      <span key={k.id}>{i > 0 && ' · '}{k.name}{k.check !== undefined && <b className="check"> {CharacterDoes.signed(k.check)}</b>}
+      <span key={k.id}>{i > 0 && ' · '}{k.name}{k.sure ? ' (never fails)'
+        : k.check !== undefined && <b className="check"> {CharacterDoes.signed(k.check)}</b>}
       </span>)}</p></section>;
   }
   static signed(n: number): string { return n >= 0 ? `+${n}` : `−${-n}`; }

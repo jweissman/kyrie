@@ -9,6 +9,7 @@ import { Fighting } from '../../src/rules/fighting';
 import { Checks } from '../../src/rules/checks';
 import { Searching } from '../../src/rules/searching';
 import { Advancement } from '../../src/rules/advancement';
+import { TraitPerks } from '../../src/rules/trait-perks';
 import { PartyCapabilities } from '../../src/rules/party-capabilities';
 import { Traits } from '../../src/ports/traits';
 import { Callings } from '../../src/ports/callings';
@@ -148,7 +149,7 @@ describe('a perk at every level', () => {
       const c = { ...made('sheriff'), ...more };
       c.state.experience = Advancement.threshold(2);
       Advancement.train(c, 'perks');
-      return Advancement.perks(c);
+      return Advancement.perks(c).filter(id => !TraitPerks.of(Traits.of(id)));
     };
     expect(at({ terrain: 'desert', backgroundId: 'reeve' })[0]).toBe('howdy_sheriff');
     expect(at({ terrain: 'desert', professionId: 'lawyer' })[0]).toBe('howdy_sheriff');
