@@ -52,7 +52,7 @@ export class ScreenEconomy {
     sound: new RegExp(String.raw`\b(hear|hears|heard|sound|sounds|hum|hums|humming|drip|drips|dripping|slap|`
       + String.raw`scrape|scrapes|ring(?! of\b)|rings(?! of\b)|echo|echoes|whisper|whispers|call|calls|called|cry|cries|shout|shouts|`
       + String.raw`sing|sings|song|silence|silent|quiet|noise|creak|creaks|clatter|bell|says|said|ask|asks|hiss|`
-      + String.raw`hisses|growl|growls|without a sound|hums to herself)\b`, 'i'),
+      + String.raw`hisses|growl|growls|bark|barks|barking|without a sound|hums to herself)\b`, 'i'),
     smell: /\b(smell|smells|smelt|reek|reeks|stink|stinks|scent|odour|odor|whiff|smoke-sweet|musty)\b/i,
     touch: new RegExp(String.raw`\b(feel|feels|felt|cold|warm|wet|damp|draught|draft|wind|underfoot|rough|smooth|`
       + String.raw`touch|touches|hand|cheek|under your|brushes|chill|heat|grip|weight|heavy)\b`, 'i'),

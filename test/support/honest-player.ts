@@ -65,7 +65,8 @@ export class HonestPlayer {
       const out = lead.why === 'keeper' && !want && /^Buy /.test(pick.label)
         ? PlayerView.choices(this.s.campaign).find(r => r.choice.id.startsWith('go(')) : undefined;
       if (out) { this.log.push(`  leaves: ${out.choice.name}`); await this.perform(out.choice.id); return true; }
-      this.log.push(`  says: ${pick.label}`);
+      // A blow struck at a creature that stands in the way is no talk, though it is among what is done with them.
+      this.log.push(`  ${pick.does === 'attack' ? 'strikes' : 'says'}: ${pick.label}`);
       await this.perform(pick.command);
     } else if (lead.command?.startsWith('travel:')) {
       Walked.drawn(g.screen, lead.command);

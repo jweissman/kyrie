@@ -25,7 +25,7 @@
     // page in every walk that tried it (PP-07).
     Greets "The wagoner looks up from the wheel. 'If you're stopping, take the horse's head,' he says. 'If not, go on.'" when state(cart, ditched).
   }
-  Observe meeting near carter when not answered(party) "A cart has slid off the road. One wheel is in the ditch up to the hub, and the horse is straining in the shafts. The wagoner stands in the ditch, pushing at the wheel with his shoulder. He looks up as you come, but he does not ask for help.".
+  Observe meeting near carter when not answered(party) "A cart has slid off the road, and one wheel is in the ditch up to the hub. The wagoner stands in the ditch with his shoulder to it, and the horse strains in the shafts. He looks up as you come, but he does not ask for help.".
   Thing cart "the cart" at {approach} {
     // Only what the meeting does not say: the cart was told twice, word for word nearly, on the road in (the headless
     // terminal, 12 November).
@@ -172,7 +172,7 @@
     Comes "The bigger of them comes at you with his fists up, and the other picks up the pedlar's stick.".
   }
   Initially Assert yields(robbers).
-  Observe meeting near pedlar when not answered(party) "Two men are robbing a pedlar: they have his pack open in the middle of the road, and are going through it. The pedlar sits in the ditch with a hand to his head, blood between the fingers. One of them holds a lantern up to the light and laughs. Then they see you, and stop laughing. They wait to see what you are.".
+  Observe meeting near pedlar when not answered(party) "Two men are robbing a pedlar. They have his pack open in the middle of the road, and he sits in the ditch with blood between his fingers. Then they see you, and wait to see what you are.".
   Entity pack_saved: fact "On the way into {home} you stood up to two men robbing a pedlar on the road.".
   Entity pack_bought: fact "On the way into {home} you paid off two men robbing a pedlar.".
   Entity pack_shared: fact "On the way into {home} you took a pedlar's lantern while two men robbed him.".
@@ -237,7 +237,7 @@
     Comes "The yellow dog comes at you low and fast, and the black one goes round behind.".
   }
   Initially Assert yields(dogs).
-  Observe meeting near gatherer when not answered(party) "A gatherer is sitting in the fork of an ash tree by the road. Two thin dogs with no collars go round and round the trunk. Her basket has tipped over in the grass. 'They have been at this since it got light,' she says. One of the dogs stops and looks at you.".
+  Observe meeting near gatherer when not answered(party) "A gatherer is sitting in the fork of an ash tree by the road. Two thin dogs go round and round the trunk. 'They have been at this since it got light,' she says. One of the dogs stops and looks at you.".
   Entity dogs_faced: fact "On the way into {home} you drove two starved dogs off from under a gatherer's tree.".
   Entity dogs_fed: fact "On the way into {home} you gave two starved dogs your food, and a gatherer got down from her tree.".
   Entity basket_taken: fact "On the way into {home} you took a gatherer's basket while two dogs kept her up a tree.".
@@ -300,7 +300,7 @@
     Greets "'It was a very good bet,' says the woodcutter's brother, and shuts his eyes.".
   }
   Rule brother_bound when at(brother, {inn}) and state(brother, hurt) { Assert state(brother, bandaged). }
-  Observe meeting near woodcutter when not answered(party) "A woodcutter is pulling a door along the road by a rope over her shoulder. Her brother is lying on the door under two coats, with a shirt tied round his leg. 'He went down underground for a bet,' she says. 'Something down there had hold of him, and he left his boot with it.' She sets the rope down and flexes her fingers. {home} is still a mile off.".
+  Observe meeting near woodcutter when not answered(party) "A woodcutter is pulling a door along the road by a rope. Her brother lies on it under two coats, a shirt tied round his leg. 'He went down underground for a bet,' she says. 'Something down there had hold of him.'".
   Entity brother_carried: fact "On the way into {home} you took one end of a door, and helped a woodcutter carry her brother in.".
   Entity brother_tended: fact "On the way into {home} you saw to the wound of a woodcutter's brother.".
   Entity brother_hired: fact "On the way into {home} you had a coin of a woodcutter for helping to carry her brother.".
