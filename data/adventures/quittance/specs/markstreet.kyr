@@ -98,7 +98,7 @@ Module quittance_markstreet_specs "Mark Street" {
     Expect no choice "Certify a third thing".
     Play "Tell Captain Garrity that you are not here to order her".
     Expect measure arc(garrity) = 1.
-    Play "Elen goes first", "Take the Peascods. policy-book", "^Out to Mark Street", "Read the Peascods".
+    Play "you go first", "Take the Peascods. policy-book", "^Out to Mark Street", "Read the Peascods".
     Expect knows(party, ms_proof).
     Play "Certify a third thing".
     Expect ms_v_third(ms_nine).
@@ -117,7 +117,7 @@ Module quittance_markstreet_specs "Mark Street" {
   }
 
   Spec certifying_mark_false_ask "certifying the mark false (no ask): the Lamprey wins, Garrity is shamed, and she cannot be asked after" seed quittance {
-    Play markstreet_licensed, "Elen goes first", "Take the Peascods. policy-book", "^Out to Mark Street", "Read the Peascods".
+    Play markstreet_licensed, "you go first", "Take the Peascods. policy-book", "^Out to Mark Street", "Read the Peascods".
     Expect no choice "Certify a third thing".
     Play "Certify the mark false".
     Expect ms_v_lamprey(ms_nine).
