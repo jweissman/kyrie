@@ -9,6 +9,7 @@ import { Canon } from '../src/canon/canon';
 import { CreatureSchema, type Attribute } from '../src/creature';
 import { RandomStreams } from '../src/rules/random-streams';
 import { Expressions } from '../src/rules/expressions';
+import { Perks } from '../src/rules/perks';
 import { FantasyFunctions } from '../src/canon/fantasy-functions';
 import { GenerationSetting } from '../src/canon/generation-setting';
 const { templates } = GenerationSetting;
@@ -74,10 +75,13 @@ describe('score-only attributes and derived statMod', () => {
     expect(values.filter(value => value >= 15).length / values.length).toBeGreaterThan(0.07);
   });
   // The SRD's first level: the calling's die at its most and the Constitution modifier, a penalty taken as a bonus is
-  // given (OR-10654), and never less than one; the fighter's die a d10 and the ranger's a d8 (OR-10655).
+  // given (OR-10654), and never less than one; the fighter's die a d10 and the ranger's a d8 (OR-10655). Less
+  // what Toughness is worth, for one who draws it (OR-11016).
   it('gives a first-level body its die and its modifier, never less than one', () => {
-    const hp = (classId: string, constitution: number) => new Content('first').createCreature(ItemCatalog.canon, 'first',
-      { raceId: 'human', classId, constitution }).base.maxHp;
+    const hp = (classId: string, constitution: number) => {
+      const made = new Content('first').createCreature(ItemCatalog.canon, 'first', { raceId: 'human', classId, constitution });
+      return made.base.maxHp - Perks.bonus(made.traits, 'hitPoints');
+    };
     expect([hp('warrior', 10), hp('warrior', 7), hp('warrior', 14)]).toEqual([10, 8, 12]);
     expect([hp('ranger', 10), hp('ranger', 9)]).toEqual([8, 7]);
     expect([hp('mage', 7), hp('mage', 3)]).toEqual([2, 1]);
@@ -97,7 +101,8 @@ describe('score-only attributes and derived statMod', () => {
     }
     const chosen = { strength: 3, dexterity: 6, intelligence: 9, wisdom: 12, constitution: 15, charisma: 18 };
     expect(new Content('overrides').generate('attributes', chosen)).toEqual(chosen);
-    const creature = new Content('overrides').createCreature(ItemCatalog.canon, 'hero', { ...chosen, raceId: 'human', classId: 'warrior' });
+    const creature = new Content('overrides').createCreature(ItemCatalog.canon, 'hero', { ...chosen, raceId: 'human', classId: 'warrior',
+      traits: ['brave'] });
     for (const key of CreatureSchema.attributes) { expect(creature.base[key]).toBe(chosen[key]); }
     expect(creature.base).not.toHaveProperty('scores');
     expect(creature.base.maxHp).toBe(10 + 2); // the SRD fighter's hit die (OR-10655) and CON 15's modifier

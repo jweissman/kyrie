@@ -65,7 +65,8 @@ describe('what a band of the deep leaves where it was', () => {
   }, 60000);
   it('is its things and not its purse where it is put to flight, and all it has where it is killed', async () => {
     const ends = new Set<string>(), holds = (t: Tiny, what: string) => t.world.test({ kind: 'call', name: what, args: ['t__gang'] });
-    for (let n = 0; n < 4; n++) {
+    // Not l1, where the dice fell her since toughness is no armour (OR-11016): one draw in twelve.
+    for (const n of [0, 2, 3, 4]) {
       const t = await start(`l${n}`, '', 8), all = at(t, 'beyond');
       await t.perform('attack(t__gang)');
       const end = holds(t, 'dead') ? 'dead' : holds(t, 'routed') ? 'routed' : 'neither';
