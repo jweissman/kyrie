@@ -25,12 +25,17 @@ export class SpellActs {
   // The act it does, by its own id; the act itself where no spell is cast for it.
   static act(op: Operator): string { return this.read(op.id)?.act ?? op.id; }
   // The offer with each cast said once: a spell offered at a thing by itself (data/rules/elements.kyr's loose_at) and
-  // for an act on that thing is the act's row alone.
+  // for an act on that thing is the act's row alone; and beside the act by hand, where the company may try that too.
   static once(offered: readonly Operator[]): readonly Operator[] {
-    const cast = offered.filter(a => !!this.cast(a)?.tried);
-    return !cast.length ? offered : offered.filter(a => !!this.cast(a) || a.resolve?.name !== 'invoke'
-      || !cast.some(c => this.cast(c)!.ability === a.resolve!.args[0]
-        && Object.values(c.bindings ?? {}).includes(a.resolve!.args[2]!)));
+    const casts = new Map(offered.flatMap(a => this.cast(a) ? [[this.act(a), a] as const] : []));
+    if (!casts.size) { return offered; }
+    const tried = [...casts.values()].filter(a => !!this.cast(a)?.tried);
+    const plain = offered.filter(a => !this.cast(a) && (a.resolve?.name !== 'invoke'
+      || !tried.some(c => this.cast(c)!.ability === a.resolve!.args[0]
+        && Object.values(c.bindings ?? {}).includes(a.resolve!.args[2]!))));
+    const by = new Set(plain.map(a => a.id));
+    return [...plain.flatMap(a => [a, ...casts.has(a.id) ? [casts.get(a.id)!] : []]),
+      ...[...casts].flatMap(([act, a]) => by.has(act) ? [] : [a])];
   }
   // An act with a spell cast for it. What a spell tries comes off: a check of the skill it does without is not made,
   // nor one of a skill the act would take in its place (a hand for locks, or an eye for hidden catches).
