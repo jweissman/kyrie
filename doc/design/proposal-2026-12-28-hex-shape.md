@@ -109,7 +109,10 @@ down the drop.
 
 And one gap in the page's lead showed on the new floors: where the way on goes through a lair, the page said that the
 way was held by more than the company can take, and led in all the same; a led life died of it. No lead goes into such a
-lair now (Guarded.lairs, OR-10952).
+lair now (Guarded.lairs, OR-10952), but by the aim's own way, marked.
+
+The band that a shape sets graver than its floor keeps its post, as the wardens do: met by the way that tells of it, and
+never come upon elsewhere on the floor.
 
 ## Calls made, each of which can be taken back
 

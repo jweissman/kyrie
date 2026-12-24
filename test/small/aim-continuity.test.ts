@@ -23,6 +23,10 @@ const hold = (aim: string, more = '') => `
   Goal false.`;
 const debt = 'Objective debt when quantity(party, gold) < 50 toward hold "You owe fifty coin: what is in such places could pay it.".';
 const words = 'Relation read(entity). Objective words when not read(writing) toward writing "Copy the old writing in {hold}.".';
+// Spiders that lie in wait in a room, and could end the company, their sign at the way to it (DeepSounds).
+const spiders = (room: string, from: string) => `Person spiders "the spiders" at ${room} { Role "spiders". Species spider.
+    Numbers 6. Level 6. Temperament ambush. Lair ${room}. }
+  ${DeepSounds.beside({ id: 'spiders', room, temperament: 'ambush' }, [from]).join('\n')}`;
 describe('how the aim followed goes on', () => {
   it('is its step, gold, where an act here is the step', async () => {
     const t = await Tiny.start(hold(words), { horizon: ['probing', 'inhabitants'] });
@@ -44,12 +48,19 @@ describe('how the aim followed goes on', () => {
   // What lies in wait shows by a sign alone, which no mark reckons: the way on had been said to be held by more than
   // the company can take, and led in gold all the same, and the company died of it (tazegoze's warrior, OR-10952).
   it('leads into no lair whose keeper could end the company, and says what is left lies past it', async () => {
-    const lair = DeepSounds.beside({ id: 'spiders', room: 'crack', temperament: 'ambush' }, ['hall']).join('\n');
-    const t = await Tiny.start(hold(debt, `Person spiders "the spiders" at crack { Role "spiders". Species spider.
-      Numbers 6. Level 6. Temperament ambush. Lair crack. }\n${lair}`), { horizon: ['probing', 'inhabitants', 'canon'] });
+    const t = await Tiny.start(hold(debt, spiders('crack', 'hall')), { horizon: ['probing', 'inhabitants', 'canon'] });
     await t.follow('debt').play('To the hall');
     expect(t.glance.acts.filter(x => x.command?.includes('t__crack'))).toEqual([]);
     expect(t.glance.continuance).toEqual({ kind: 'frontier', said: AimLeading.past('the hold'), need: true });
+  });
+  // But the aim's own way in from outside is led, marked: withheld, it had led s4's seeker of a lost sister away from
+  // the air shaft and back to it, round (OR-10952).
+  it('leads by the aim\'s own way into a lair from outside, marked, never round it', async () => {
+    const into = 'Objective in when not been(party, door) toward door "Look into the hold.".';
+    const t = await Tiny.start(hold(into, spiders('door', 'moor')).replace('of 1 at door', 'of 1 at moor'),
+      { horizon: ['probing', 'inhabitants', 'canon'] });
+    t.follow('in');
+    expect(t.glance.acts[0]).toMatchObject({ command: 'go(t__track,t__door)', marks: [{ kind: 'lurks' }] });
   });
   // A bar across the way to the step: what is done to it is the step, gold (b2's strongroom door, with nothing to do
   // to it, says "… bars the way, and nothing here opens it yet": scripts/gold-continuity.ts).

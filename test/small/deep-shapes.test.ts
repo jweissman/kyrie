@@ -71,14 +71,17 @@ describe('a floor below the makers\' works', () => {
 });
 describe('the ways through a floor below the makers\' works, on ten seeds', () => {
   it('part before its way down, something told of each before one is taken, and its end shown where it begins', () => {
-    const untold: string[] = [];
+    const untold: string[] = [], roaming: string[] = [];
     for (const seed of PlaceShapes.seeds) {
       const region = WorldAssembler.region(seed, [0, 0]), town = ReferenceSettlement.of(region)!;
       region.provinces = Provinces.flood(region, Provinces.situate(region));
       const purpose = RegionUndertown.purpose(region)!, site = { id: `${town.id}_ud`, kind: '', name: '', hours: 0 };
       const { layout } = DeepSites.laid(region, site, { purpose, wooded: true });
-      const told = RegionUndertown.lines(region, town).map(l => DeclaredLines.text(l)).join('\n').split('\n')
-        .filter(l => /^\s*Observe /.test(l));
+      const lines = RegionUndertown.lines(region, town).map(l => DeclaredLines.text(l)).join('\n').split('\n');
+      const told = lines.filter(l => /^\s*Observe /.test(l));
+      // And a band graver than its floor keeps its post, met by the way that tells of it: none goes about.
+      const posts = layout.levels.flatMap(l => l.rooms).filter(r => r.threat).map(r => `Rule ${r.id}_dwellers_wanders `);
+      roaming.push(...posts.filter(p => lines.some(l => l.includes(p))));
       for (const floor of layout.levels.filter(l => l.shape)) {
         const forks = DeepForks.forks(layout, floor), { from, to } = floor.shape!;
         expect(forks.size).toBeGreaterThan(0);
@@ -91,6 +94,7 @@ describe('the ways through a floor below the makers\' works, on ten seeds', () =
       }
     }
     expect(untold).toEqual([]);
+    expect(roaming).toEqual([]);
   }, 30000);
 });
 describe('a shape that cannot be drawn', () => {
