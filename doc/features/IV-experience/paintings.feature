@@ -65,6 +65,7 @@ Feature: Paintings and portraits
     In: a sitter for whoever they fit
     Test: are told how someone is met by their greeting, less their own words
 
+  @OR-8556 @P1 @requirement
   Scenario: Every painted sitter is cut out of the dark, with no hard edge, to stand in any place (OR-8556)
     Spec: test/sitters-cut-images.test.ts
     In: the talk page's sitters, cut out
