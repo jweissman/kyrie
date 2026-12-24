@@ -21,7 +21,7 @@ export class IntentCatalogue {
   // are one capability: see `distinct`.
   static readonly table: Record<Family, string[]> = {
     perception: ['look_closely', 'look_down', 'examine', 'listen', 'read_item', 'appraise', 'appraise_beyond'],
-    discovery: ['search', 'prod', 'pry', 'experiment', 'guild_survey', 'guild_no_lead', 'copy_map'],
+    discovery: ['search', 'explore', 'prod', 'pry', 'experiment', 'guild_survey', 'guild_no_lead', 'copy_map'],
     movement: ['go', 'arrive', 'depart', 'slip_past', 'steal_by', 'plane_shift'],
     social: ['talk_to', 'ask', 'tell', 'hear_word_of', 'talk_round', 'pass_off', 'sing_supper', 'pay_tribute',
       'make_offering', 'keep_as_kin', 'haggle', 'haggle_wares', 'read_feeling'],
@@ -47,7 +47,7 @@ export class IntentCatalogue {
   // The proof a family has, a spec in which the player meets, recognizes, does and is told the result of its intent
   // (an authoritative fixture or a real walk); none, and the family is named as unproven, not claimed. (15 November)
   static readonly pins: Record<Family, string | undefined> = {
-    perception: 'test/small/look-in-place.test.ts', discovery: undefined, movement: 'test/follow-offered-browser.test.ts',
+    perception: 'test/small/look-in-place.test.ts', discovery: 'test/small/exploring.test.ts', movement: 'test/follow-offered-browser.test.ts',
     social: 'test/news-asked.test.ts', manipulation: 'test/small/given-remedy.test.ts',
     practice: 'test/gathered-plates.test.ts', relationships: 'test/small/commander.test.ts',
     conflict: 'test/small/mage-casts.test.ts', reflection: 'test/small/quiet-wait.test.ts',

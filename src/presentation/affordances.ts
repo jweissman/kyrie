@@ -566,7 +566,7 @@ export class Affordances {
     return !!touched && [...at.threats ?? []].some(t => touched.has(t));
   }
   // One of the place's own acts not done here (not a topic: what is asked of someone is theirs).
-  private static ownWhy(choices: Choice[], r: Reading): Why[] { return Leaves.owned(choices, r) ? ['own'] : []; }
+  private static ownWhy(choices: Choice[], r: Reading): Why[] { return Leaves.offered(choices, r); }
   // A thing at a place the aim names is not the aim's for being there: what its act brings about must be what the aim
   // waits on (see AimAdvances), as the ruts the father's cart went off by are. A town's own trouble at the old place a
   // debt is to be paid from (the cairn of offerings at Seolforfyrd, and at Tenebraetumulo for the oxen) had taken the
@@ -585,7 +585,7 @@ export class Affordances {
     if (kinds.length && kinds.every(k => SceneModel.waiting(k))) { return 'wait'; }
     const kind = kinds[0] ?? '';
     return ({ attack: 'attack', search: 'search', camp: 'camp', rest: 'rest', rest_unfed: 'rest', eat: 'eat',
-      talk_to: 'talk' } as Record<string, Kind>)[kind] ?? (c.own ? 'act' : 'other');
+      talk_to: 'talk', explore: 'explore' } as Record<string, Kind>)[kind] ?? (c.own ? 'act' : 'other');
   }
   // A way's acts gone by in turn, never one that is grave or a risk: the speaking door's first word had been pressed
   // at random, as the way's next act (the owner, 12 November).

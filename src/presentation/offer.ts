@@ -54,7 +54,7 @@ export class Offers {
   static readonly four = 4;
   static readonly types: Record<Kind, ActType> = { talk: 'talk', attack: 'fight', act: 'act', search: 'search',
     way: 'go', step: 'go', travel: 'journey', light: 'light', wait: 'wait', rest: 'wait', camp: 'wait', eat: 'care',
-    tend: 'care', study: 'study', other: 'other' };
+    tend: 'care', study: 'study', explore: 'journey', other: 'other' };
   // The four are four different things to do (doc/design/menu-items.md rule 5; the owner, 15 December: "there
   // shouldn't be three 'light a torch' items unless there's really nothing else to do"): of the lights led, the first
   // alone (the best means at hand, as the reasons rank it), the others the rest's, a lens away, wherever something

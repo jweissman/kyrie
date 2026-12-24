@@ -28,6 +28,8 @@ export class Aspects {
     // the rest of a site, the way toward an aim held; and a way been along that leads on to the unseen (OR-1502: the
     // shrine and the first level's recesses had shown nothing in reach worth going to).
     unvisited: 'exploration', deeper: 'exploration', onward: 'exploration', held: 'exploration', leads: 'exploration',
+    // And an hour off the tracks, which goes to somewhere no way here is seen to go (OR-8560).
+    explore: 'exploration',
   };
   // Reasons a row is led for that promise nothing by themselves, whatever doing it would bring: the place's own act, a
   // sign noticed, a thing not looked at yet or the first try at a way barred, the way out of a site gone through. Each
@@ -49,7 +51,7 @@ export class Aspects {
   // hall", four turns running, brought nothing new: PB-24), but one that leads on.
   private static kept(c: Drawing, w: Why): Aspect | undefined {
     const a = this.by[w];
-    return a !== 'exploration' || (this.goes(c) && (w === 'leads' || !c.visited)) ? a : undefined;
+    return a !== 'exploration' || w === 'explore' || (this.goes(c) && (w === 'leads' || !c.visited)) ? a : undefined;
   }
   private static whys(c: Drawing): readonly Why[] { return c.chore ? c.whys.filter(w => w !== 'own') : c.whys; }
   private static danger(c: Drawing): boolean {

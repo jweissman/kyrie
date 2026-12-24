@@ -1,0 +1,49 @@
+Module world_exploring "What an hour off the tracks turns up" {
+  // The country about a place, explored (OR-8560, DR-381): an hour off the tracks, and something come of it each time.
+  // What a stretch of wild has to be come on is dealt as a deck is, its turns drawn as the country is written (by its
+  // seed: RegionExplore), so that the same try in the same country comes on the same thing, and the next on another. A
+  // place not yet known is come to, and its way known from then on; one who goes about there crosses the company's way.
+  // Where nothing is left to come on, Explore is not offered: it never comes to nothing.
+  //
+  // Where one can set out from to explore a stretch, and the place it is gone into by (a town's green, by the wood's
+  // edge; a glade, from itself).
+  Relation exploredFrom(place, place, place).
+  // What is there to be come on: the way to a place, told by leadsTo; who goes about there. Each has its turn.
+  Relation offTrack(place, fact). Relation goesAbout(place, group). Measure exploreTurn(entity).
+  // One that is a danger comes only on a company fit to meet it: nobody hurt, and past its first level or not alone.
+  Relation perilous(entity).
+  Query fitToMeet(a: group) means not anyHurt(a)
+    and ((memberOf(?m, a) and levelOf(?m) >= 2) or (memberOf(?n, a) and companion(?n))).
+  Query anyHurt(a: group) means memberOf(?m, a) and needsCare(?m).
+  // Whose way has crossed the company's, and where. Whoever goes about says how they come (roving.kyrt).
+  Relation crossesPath(group, place) private.
+  Query placeLeft(a: group, w: place, f: fact) means offTrack(w, f) and not knows(a, f).
+  Query someoneLeft(w: place, g: group) means goesAbout(w, g) and able(g) and not crossesPath(g, ?p).
+  Query placeNext(a: group, w: place, f: fact) means placeLeft(a, w, f) and (not perilous(f) or fitToMeet(a)).
+  Query someoneNext(a: group, w: place, g: group) means someoneLeft(w, g) and (not perilous(g) or fitToMeet(a)).
+  Query soonerFound(a: group, w: place, x: entity) means (placeNext(a, w, ?found) and exploreTurn(?found) < exploreTurn(x))
+    or (someoneNext(a, w, ?met) and exploreTurn(?met) < exploreTurn(x)).
+  // Holds while the hour lasts (an act's own writes come after its time): the company goes in under the trees as it
+  // begins, and what is come on comes at the end of it. A place says for itself that it is come to, and teaches its
+  // way (`Rule … when comesTo(party, <the way>) says … teaches <the way> { Assert at(party, <it>). }`).
+  Relation exploring(group, place) private. Measure exploreDue(group) private. Relation explored(group, place) private.
+  Rule exploring_begun when exploring(?a, ?w) and at(?a, ?s) and exploredFrom(?s, ?o, ?w)
+    and exploreDue(?a) < watch(clock) {
+    Set exploreDue(?a) to watch(clock) + 5. Assert at(?a, ?o).
+  }
+  Query hourGone(a: group, w: place) means exploring(a, w) and exploreDue(a) == watch(clock).
+  Query comesTo(a: group, f: fact) means hourGone(a, ?w) and placeNext(a, ?w, f) and not soonerFound(a, ?w, f).
+  Action explore(actor: group, site: place, wilds: place) "Explore {wilds}" {
+    Description "Leave the tracks for an hour, and see what is there.".
+    Requires able(actor) and company(actor) and at(actor, site) and exploredFrom(site, ?by, wilds)
+      and not dark() and untilDark(clock) > 6 and not benighted(actor) and not threatened(actor)
+      and (placeNext(actor, wilds, ?find) or someoneNext(actor, wilds, ?other)).
+    Time 6. Meanwhile exploring(actor, wilds).
+    On success { Assert explored(actor, wilds). }
+  }
+  // One hour, one find: whichever comes ends the exploring.
+  Rule explored_with when hourGone(?a, ?w) and someoneNext(?a, ?w, ?g) and not soonerFound(?a, ?w, ?g) and at(?a, ?p) {
+    Retract exploring(?a, ?w). Assert crossesPath(?g, ?p).
+  }
+  Goal false.
+}

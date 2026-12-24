@@ -32,6 +32,18 @@ export class Leaves {
     const touched = command ? r.touches?.get(command) : undefined;
     return !!touched?.size && [...touched].every(a => a === 'actor' || a === 'party');
   }
+  // What a place offers of itself: its own act; or, while its wild has something to come on, an hour off the tracks
+  // (exploring.kyr), done as often as it is offered.
+  static offered(choices: Choice[], r: Reading): Why[] {
+    return this.owned(choices, r) ? ['own'] : choices.some(c => r.schema.get(c.command ?? '') === 'explore') ? ['explore'] : [];
+  }
+  // The acts here that are an author's own changes (Glance.changes); in a wild beside a town, not on its green, what
+  // grows there is the place's own too.
+  static authored(rows: readonly { choice: { id: string }; action: { schema?: string } }[], changes: readonly string[],
+    screen: Screen): Set<string> {
+    const own = new Set([...changes, ...screen.path.some(p => p.kind === 'site') ? ['gather'] : []]);
+    return new Set(rows.filter(r => own.has(r.action.schema ?? '')).map(r => r.choice.id));
+  }
   static owned(choices: Choice[], r: Reading): Choice | undefined {
     return choices.find(c => c.command && (c.own || r.authored.has(c.command)) && !r.speakers.has(c.command)
       && !r.done.has(c.command));

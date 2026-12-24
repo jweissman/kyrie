@@ -24,7 +24,9 @@ const drawn = (why: Why, at: { to?: string; visited?: boolean }) =>
 describe('exploration', () => {
   it('is a way toward somewhere not yet been, or on from one been to the unseen, whatever it is led for', () => {
     const every = [...Object.keys(Aspects.by), 'own', 'sign', 'unlooked', 'out', 'retreat', 'way'] as Why[];
-    const by = (at: { to?: string; visited?: boolean }) => every.filter(w => drawn(w, at)).sort();
+    // But for an hour off the tracks, no way at all, and only ever to somewhere not yet known (OR-8560).
+    const by = (at: { to?: string; visited?: boolean }) => every.filter(w => w !== 'explore' && drawn(w, at)).sort();
+    expect(drawn('explore', {})).toBe(true);
     expect(by({ to: 'b' })).toEqual(['deeper', 'held', 'leads', 'onward', 'unvisited']);
     expect(by({ to: 'b', visited: true })).toEqual(['leads']);
     expect(by({})).toEqual([]);

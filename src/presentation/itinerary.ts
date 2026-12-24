@@ -488,9 +488,11 @@ export class Itineraries {
   }
   private static readonly towns = new WeakMap<Map<string, Entity>, Map<string, ReadonlySet<string>>>();
   // Of a site standing in the town (the Hall), only the way into it: its inner rooms are gone to from within it (the
-  // old tree on the hill had been listed among the town's walks).
+  // old tree on the hill had been listed among the town's walks). But a place out of doors the company has been to
+  // (a glade of the wood beside the town, come on by exploring) is walked back to from anywhere in it (OR-8560).
   private static entrance(campaign: CampaignView, byId: Map<string, Entity>, id: string): boolean {
-    return this.area(byId, id)?.space?.kind !== 'site' || SiteOutsides.door(campaign.world, byId, id);
+    return this.area(byId, id)?.space?.kind !== 'site' || SiteOutsides.door(campaign.world, byId, id)
+      || (byId.get(id)?.space?.shelter === 'outdoors' && this.country(campaign).been(id));
   }
   // A place set out for, with how big it is where it is a site (see SiteScale).
   private static scaled(campaign: CampaignView, d: Itinerary, names: Map<string, Entity>): NonNullable<Screen['destinations']>[number] {
