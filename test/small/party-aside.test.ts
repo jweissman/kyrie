@@ -49,7 +49,7 @@ describe('the party\'s aside', () => {
   it('says who is in the company and how each is, what they go by, the hour and the aim', () => {
     const a = PartyAside.of(frame);
     expect(a.members.map(m => m.name)).toEqual(['Ilse', 'Odo']);
-    expect(a.members.every(m => /^\d+, unhurt$/.test(m.said) && !m.down && m.opens?.command === `view:hero:${m.id}`))
+    expect(a.members.every(m => /^\d+ hit points, unhurt$/.test(m.said) && !m.down && m.opens?.command === `view:hero:${m.id}`))
       .toBe(true);
     expect(a.when?.hour).toBe(frame.screen.clock);
     expect(a.facts.map(f => f.id)).toEqual(['food', 'coin']);
@@ -78,7 +78,7 @@ describe('the party\'s aside', () => {
     const hurt = PartyAside.of(changed(members((m, i) => i ? { hp: 0, fallen: 'Dying: 2 rounds left.' }
       : { hp: 1, conditions: ['Poisoned', 'poisoned', 'weary'] })));
     const [ilse, odo] = hurt.members as [AsideMember, AsideMember];
-    expect([ilse.said, ilse.ails]).toEqual([`1 of ${ilse.maxHp}`, ['poisoned', 'weary']]);
+    expect([ilse.said, ilse.ails]).toEqual([`1 of ${ilse.maxHp} hit points`, ['poisoned', 'weary']]);
     expect([odo.said, odo.down]).toEqual(['Down', 'Dying: 2 rounds left.']);
   });
   it('has each as the fight has them in a fight, only to be read, and no row of the place\'s', () => {
@@ -86,7 +86,7 @@ describe('the party\'s aside', () => {
     const combat = { allies: [{ id: ilse.id, hp: 2, maxHp: ilse.maxHp, statuses: ['Prone'] },
       { id: odo.id, hp: 0, maxHp: odo.maxHp, statuses: [], down: true }] } as unknown as CombatScreen;
     const a = PartyAside.of(changed({}, { combat }));
-    expect(a.members.map(m => [m.said, m.ails, m.opens])).toEqual([[`2 of ${ilse.maxHp}`, ['prone'], undefined],
+    expect(a.members.map(m => [m.said, m.ails, m.opens])).toEqual([[`2 of ${ilse.maxHp} hit points`, ['prone'], undefined],
       ['Down', [], undefined]]);
     expect(a.foot.map(r => r.id)).toEqual(['options', 'anew', 'ball', 'quit']);
   });
@@ -119,6 +119,18 @@ describe('the party\'s aside', () => {
     const fighting = PageCensus.app({ ...frame, combat: { ...combat, outcome: null } } as Frame), had = set.length;
     fighting.show('hero', odo.id);
     expect(set).toHaveLength(had);
+  });
+  it('says hit points once, by the ring, its figures for a reader; in words only what ails them, and one down', () => {
+    const whole = drawn();
+    expect(words(whole)).not.toMatch(/\d+ of \d+|unhurt/);
+    expect(whole).not.toContain('aside-how');
+    expect(whole).toMatch(/aria-label="Ilse, \d+ hit points, unhurt: their page"/);
+    const [ilse, odo] = frame.screen.party as [MemberRow, MemberRow];
+    const html = drawn({ frame: changed({ party: [{ ...ilse, hp: 2, conditions: ['Poisoned'] },
+      { ...odo, hp: 0, fallen: 'Dying: 2 rounds left.' }] }) as Frame });
+    expect(words(html)).not.toMatch(/\d+ of \d+/);
+    expect(html).toMatch(new RegExp(`role="img" aria-label="2 of ${ilse.maxHp} hit points"`));
+    for (const said of ['poisoned', 'Down', 'Dying: 2 rounds left.']) { expect(words(html)).toContain(said); }
   });
   it('is its foot alone before play', () => {
     const a = PartyAside.of();
@@ -182,7 +194,7 @@ describe('the party\'s aside', () => {
       await TerminalGame.asked(t.session, 'party', taking(''), { current: frame });
     } finally { console.log = log; }
     const text = said.join('\n');
-    expect(text).toMatch(/The party\n {2}.*\n {2}Ilse, .*: \d+, unhurt/);
+    expect(text).toMatch(/The party\n {2}.*\n {2}Ilse, .*: \d+ hit points, unhurt/);
     expect(text).toMatch(/\n1\. Options.*\n2\. A new life/);
   });
 });

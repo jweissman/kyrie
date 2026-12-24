@@ -979,3 +979,14 @@ Feature: Fights that cost
       the same moment and the fight played on alike, over the same dice, more than half ending differently. Active time
       is OR-10930
     When: M22-beta, Game
+
+  @OR-11072 @P3 @requirement
+  Scenario: A fight's hit points are drawn in the one colour of health
+    Wanted: The company's bars in a fight in the lime that the party's aside and the character's page draw hit points in
+      (--hp), and nothing else on the page in it: the fight has a green of its own still (--life), close by the Atlas's
+      | the owner, 28 December ("XP could "always" be white, green could "always" be HP; maybe a specific lime
+      that is visually distinct from atlas payoff/green indicator"; DR-389)
+    Status: open (28 Dec): the remainder of the aside's measure, left while the fight's page is being changed
+    How: web/reader/fight.css's two rules of --life take --hp, the token goes, and test/small/colour-grammar's list of
+      what draws --hp has them
+    When: M22-beta, Game

@@ -82,16 +82,19 @@ export class AsideView {
     return m.likeness ? <CharacterPage.Likeness frame={m.likeness} className="aside-likeness" />
       : <span className="aside-likeness initial" aria-hidden="true">{m.name.charAt(0)}</span>;
   }
-  // What they have left of their hit points, as so much of a ring in ink; a fine ring under it for the whole.
+  // What they have left of their hit points, as so much of a ring in the one colour of health (--hp), a fine ring under
+  // it for the whole: said by the ring alone, its figures for a reader (the owner, 28 December: "Why would we display
+  // the party members HP _again_").
   static Ring({ m }: { m: AsideMember }) {
     const left = m.maxHp ? Math.min(100, 100 * m.hp / m.maxHp) : 0;
-    return <svg className="aside-ring" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+    return <svg className="aside-ring" viewBox="0 0 100 100" role="img" aria-label={m.said} focusable="false">
       <circle cx="50" cy="50" r="49" pathLength="100" />
       {left > 0 && <circle className="left" cx="50" cy="50" r="49" pathLength="100" strokeDasharray={`${left} 100`} />}</svg>;
   }
-  // How they are in words: their health, or that they are down and why, and what ails them.
+  // How they are in words, where the ring does not say it: that they are down and why, and what ails them.
   static How({ m }: { m: AsideMember }) {
-    return <p className="aside-how"><b>{m.said}</b>
+    if (!m.down && !m.ails.length) { return null; }
+    return <p className="aside-how">{m.down && <b>{m.said}</b>}
       {m.ails.length > 0 && <span>{AsideView.words(m.ails.join(', '))}</span>}
       {m.down && <span className="aside-why">{AsideView.words(m.down)}</span>}</p>;
   }

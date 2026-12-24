@@ -123,7 +123,7 @@ export class CharacterPage {
       <div className="body-of">
         <div className="gauges">
           <p className="gauge health"><span className="label">Hit points</span><span className="of"><b>{m.hp}</b> of {m.maxHp}
-          </span><span className="bar" aria-hidden="true"><i className={m.hp < m.maxHp ? 'hurt' : undefined}
+          </span><span className="bar" aria-hidden="true"><i
             style={{ width: `${m.maxHp ? (m.hp / m.maxHp) * 100 : 0}%` }} /></span></p>
           {m.maxMana > 0 && <p className="gauge power"><span className="label">Power points</span><span className="of">
             <b>{m.mana}</b> of {m.maxMana}</span><span className="bar" aria-hidden="true"><i className="mana"
