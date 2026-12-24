@@ -14,7 +14,7 @@ import { Touch } from '../rules/touch';
 import { Images } from '../rules/images';
 import type { BattleState, CombatEvent, Fighter } from '../model';
 import { type ArenaAbility, ItemNames, SecondPerson } from 'kyr-lang';
-import { CombatChoices } from './combat-choices';
+import { CombatChoices } from './combat-choices'; import { FightAnswers } from './fight-answers';
 import { Unusable } from './unusable';
 import { CombatPresenter } from '../presentation/combat-presenter';
 import { CombatTelling } from './combat-telling';
@@ -51,6 +51,7 @@ export class CombatModel {
     const foes = state.combatants.filter(f => f.team !== 'fighters')
       .map(f => this.row(battle.catalog, f, state,
         { face: portraits.face(battle.catalog, f.raceId), told: told.get(f.id), yielded: yielded.has(f.id) }));
+    const answers = new Map(choices.map(c => [c.ability.id, FightAnswers.of(state, actor!, c.ability)]));
     const screen: CombatScreen = {
       turn: state.turn, actor: state.actor, actorName: actor?.name ?? '', ours, outcome: state.outcome,
       ...state.you ? { you: state.you } : {}, ...state.outcome ? {} : { whose: this.whose(state, actor?.name ?? '', ours) },
@@ -66,11 +67,13 @@ export class CombatModel {
         cost: c.ability.cost ?? 0, price: MechanicsText.price(c.ability),
         cooldown: c.ability.cooldown ?? 0, scope: c.scope,
         ...this.gist(c.ability, actor),
+        ...FightAnswers.said(answers.get(c.ability.id)!),
         rank: Math.max(...c.commands.map(command => Tactics.score(state, command))),
         ...(c.ability.spell ? { spell: { level: c.ability.spell.level,
           ready: actor ? Spellcasting.casts(actor, c.ability) : 0 } } : {}),
-        targets: c.requiresTarget ? c.commands.map(cmd => this.target(c.ability, actor!, cmd.target!, { state, told }))
-          : [],
+        targets: c.requiresTarget ? c.commands.map(cmd => ({
+          ...this.target(c.ability, actor!, cmd.target!, { state, told }),
+          ...FightAnswers.broken(answers.get(c.ability.id)!, cmd.target!) })) : [],
         ...c.ability.effects.some(e => e.kind === 'flee') ? { odds: battle.flight() } : {},
         ...c.ability.id === 'demand' && actor ? { odds: battle.parley() } : {},
         ...actor?.stock?.[c.ability.id] ? { carried: actor.stock[c.ability.id]!.length } : {} })),

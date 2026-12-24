@@ -9,6 +9,8 @@ import type { Battle } from '../battle';
 import { CombatTelling } from '../ui/combat-telling';
 import { RoundsTold } from '../ui/rounds-told';
 import { FoeIntents } from '../foe-intents';
+import { FightAnswers, type Answers } from '../ui/fight-answers';
+import { FightStakes } from '../presentation/fight-stakes';
 
 // A fight in the terminal, on the company's turn: its moves in one order from turn to turn, a strike first and the
 // rest by name, four in the hand and every one a step further, as the page's fight leads with. Typed (headless) by
@@ -46,7 +48,7 @@ export class TerminalFight {
     : Promise<Command | null> {
     // In one order from turn to turn, a strike first and the rest by name, and each to be had by its name too: as
     // drawn, the list had changed its order each turn, and the key that was Cleave became Flee (the same review).
-    const choices = this.choices(legal);
+    const choices = this.choices(state, legal);
     if (TerminalInput.picks(input)) { return this.picked(state, legal, input, onward); }
     // By name, never by id ("region__s2_u_rats_person_2" had stood in the table: the headless review, 12 November).
     console.table(state.combatants.map(f => ({ name: f.name, hp: `${f.hp}/${f.maxHp}`,
@@ -56,7 +58,8 @@ export class TerminalFight {
     let every = false;
     for (;;) {
       const shown = every ? choices : choices.slice(0, 4);
-      shown.forEach((choice, i) => console.log(`${i + 1}. ${choice.ability.name} — ${choice.scope} (mana ${choice.ability.cost ?? 0})`));
+      shown.forEach((choice, i) => console.log(`${i + 1}. ${choice.ability.name} — ${choice.scope} (mana ${choice.ability.cost ?? 0})`
+        + [this.said(state, choice)].filter(Boolean).map(t => ` · ${t}`).join('')));
       if (shown.length < choices.length) { console.log(`(${choices.length - shown.length} more: all)`); }
       const answer = await input.ask(`Action number or name, auto${onward ? ', end' : ''}, or q: `);
       if (answer === null || answer === 'q') { return null; }
@@ -72,9 +75,21 @@ export class TerminalFight {
       return target;
     }
   }
-  private static choices(legal: Command[]): ActionChoice[] {
+  private static choices(state: BattleState, legal: Command[]): ActionChoice[] {
+    // A guard against a heavy blow gathered stands next after the strike (FightStakes).
+    const guards = new Map(CombatChoices.actions(legal, Content.abilities)
+      .map(c => [c.ability.id, Number(!this.stake(state, c).turns)] as const));
     return CombatChoices.actions(legal, Content.abilities).sort((x, y) => this.blow(x) - this.blow(y)
+      || guards.get(x.ability.id)! - guards.get(y.ability.id)!
       || x.ability.name.localeCompare(y.ability.name));
+  }
+  // What a move does to a heavy blow gathered against the company, and in words, as the page's row says it.
+  private static stake(state: BattleState, c: ActionChoice): Answers {
+    return FightAnswers.of(state, state.combatants.find(f => f.id === state.actor)!, c.ability);
+  }
+  private static said(state: BattleState, c: ActionChoice): string {
+    const a = this.stake(state, c), best = Object.entries(a.breaks ?? {}).sort((x, y) => y[1].odds - x[1].odds)[0];
+    return FightAnswers.said(a).turns ?? (best ? FightStakes.breaks({ id: best[0], name: '', breaks: best[1] }) : '');
   }
   // A strike is the weapon's own blow, melee or ranged, by its id: by its name, "Melee Attack" had come fifth.
   private static blow(c: ActionChoice): number { return Number(!['melee', 'ranged'].includes(c.ability.id)); }
@@ -82,12 +97,12 @@ export class TerminalFight {
   // wants one, back to the moves.
   private static async picked(state: BattleState, legal: Command[], input: Picking, onward?: () => void)
     : Promise<Command | null> {
-    const choices = this.choices(legal);
+    const choices = this.choices(state, legal);
     const depth = TerminalColour.depth();
     console.log(`\n${TerminalMenus.fighters(state, depth).join('\n')}`);
     // Each move said by what it does, under it while focused ("choose target" had been all Ensnare said of itself).
     const rows = choices.map((c, i) => ({ id: String(i), label: c.ability.name, icon: c.requiresTarget ? '⚔' : '·',
-      note: [c.ability.description, c.ability.cost ? `mana ${c.ability.cost}` : ''].filter(Boolean).join(' · ')
+      note: [this.said(state, c), c.ability.description, c.ability.cost ? `mana ${c.ability.cost}` : ''].filter(Boolean).join(' · ')
         || c.scope, about: [c.scope] }));
     const actor = state.combatants.find(f => f.id === state.actor)!.name;
     for (;;) {

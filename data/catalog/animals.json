@@ -74,6 +74,7 @@
         }
       },
       "abilities": [
+        "bearing_leap",
         "defend",
         "flee"
       ],
@@ -151,6 +152,7 @@
         }
       },
       "abilities": [
+        "crushing_bite",
         "defend",
         "flee"
       ],
@@ -284,6 +286,7 @@
         "armor": "fur"
       },
       "abilities": [
+        "bearing_leap",
         "flee"
       ],
       "source": {
@@ -324,6 +327,7 @@
         }
       },
       "abilities": [
+        "crushing_bite",
         "defend",
         "flee",
         "venomous_bite"
@@ -1626,6 +1630,7 @@
         "strikes": [{ "attackBonus": 4, "damageBonus": -4 }]
       },
       "abilities": [
+        "bearing_leap",
         "defend",
         "flee"
       ],

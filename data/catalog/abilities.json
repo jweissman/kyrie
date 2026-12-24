@@ -1916,6 +1916,110 @@
         "notes": "A warrior's interception, in place of positions or reach."
       }
     },
+    "defend": {
+      "name": "Defend",
+      "kind": "technique",
+      "description": "Stand on guard until your next turn: harder to hit, and a heavy blow gathered against you is turned aside and leaves its striker open.",
+      "effects": [{ "kind": "apply", "status": "defending", "duration": 1, "target": "self" }],
+      "recharge": 2,
+      "source": { "orsino": "ability:defend", "fidelity": "adapted", "notes": "Orsino's, but ready again in two turns, not four, so that a guard can answer each heavy blow (28 December, OR-3304)." }
+    },
+    "crushing_bite": {
+      "name": "Crushing Bite",
+      "kind": "natural",
+      "description": "Close wide jaws on one enemy with the whole body behind them. Gathered for a turn first. A guard turns it and leaves its striker open; a quarter of its strength taken from it, or a turn lost, breaks it.",
+      "effects": [
+        { "kind": "attack", "target": "enemy", "toHit": 4 },
+        { "kind": "damage", "amount": { "kind": "deem", "expression": "1d6 + 2" }, "damageType": "piercing", "triggers": false, "target": "enemy" }
+      ],
+      "windup": "opens its jaws to their widest",
+      "recharge": 1,
+      "source": { "kyr": true, "notes": "A heavy blow of Kyr's own (HeavyBlow, 28 December, OR-3304), for whatever bites with pincers." }
+    },
+    "bearing_leap": {
+      "name": "Bearing Leap",
+      "kind": "natural",
+      "description": "Leap at one enemy's throat and bear them down. Gathered for a turn first. A guard turns it and leaves its striker open; a quarter of its strength taken from it, or a turn lost, breaks it.",
+      "effects": [
+        { "kind": "attack", "target": "enemy", "toHit": 4 },
+        { "kind": "damage", "amount": { "kind": "deem", "expression": "1d6 + 2" }, "damageType": "piercing", "triggers": false, "target": "enemy" }
+      ],
+      "windup": "sinks low, its haunches bunched under it",
+      "recharge": 1,
+      "source": { "kyr": true, "notes": "A heavy blow of Kyr's own (HeavyBlow, 28 December, OR-3304), for hounds." }
+    },
+    "falling_blow": {
+      "name": "Falling Blow",
+      "kind": "natural",
+      "description": "Bring both arms down on one enemy. Gathered for a turn first. A guard turns it and leaves its striker open; a quarter of its strength taken from it, or a turn lost, breaks it.",
+      "effects": [
+        { "kind": "attack", "target": "enemy", "toHit": 4 },
+        { "kind": "damage", "amount": { "kind": "deem", "expression": "1d8 + 2" }, "damageType": "bludgeoning", "triggers": false, "target": "enemy" }
+      ],
+      "windup": "raises both arms over its head",
+      "recharge": 1,
+      "source": { "kyr": true, "notes": "A heavy blow of Kyr's own (HeavyBlow, 28 December, OR-3304), for the slow dead." }
+    },
+    "great_swing": {
+      "name": "Great Swing",
+      "kind": "natural",
+      "description": "Swing at one enemy from the shoulder, with everything behind it. Gathered for a turn first. A guard turns it and leaves its striker open; a quarter of its strength taken from it, or a turn lost, breaks it.",
+      "effects": [
+        { "kind": "attack", "target": "enemy", "toHit": 4 },
+        { "kind": "damage", "amount": { "kind": "deem", "expression": "1d8 + #level" }, "damageType": "slashing", "triggers": false, "target": "enemy" }
+      ],
+      "windup": "draws back for a swing from the shoulder",
+      "recharge": 1,
+      "source": { "kyr": true, "notes": "A heavy blow of Kyr's own (HeavyBlow, 28 December, OR-3304), for a fighter with a weapon in hand." }
+    },
+    "darting_stab": {
+      "name": "Darting Stab",
+      "kind": "natural",
+      "description": "Spring in under one enemy's guard. Gathered for a turn first. A guard turns it and leaves its striker open; a quarter of its strength taken from it, or a turn lost, breaks it.",
+      "effects": [
+        { "kind": "attack", "target": "enemy", "toHit": 4 },
+        { "kind": "damage", "amount": { "kind": "deem", "expression": "1d6 + #level" }, "damageType": "piercing", "triggers": false, "target": "enemy" }
+      ],
+      "windup": "crouches to spring",
+      "recharge": 1,
+      "source": { "kyr": true, "notes": "A heavy blow of Kyr's own (HeavyBlow, 28 December, OR-3304), for goblins." }
+    },
+    "cold_embrace": {
+      "name": "Cold Embrace",
+      "kind": "natural",
+      "description": "Close on one enemy and pass through them, taking their warmth. Gathered for a turn first. A guard turns it and leaves its striker open; a quarter of its strength taken from it, or a turn lost, breaks it.",
+      "effects": [
+        { "kind": "attack", "target": "enemy", "toHit": 4 },
+        { "kind": "damage", "amount": { "kind": "deem", "expression": "1d6 + #level" }, "damageType": "necrotic", "triggers": false, "target": "enemy" }
+      ],
+      "windup": "spreads its arms, and the air round it goes cold",
+      "recharge": 1,
+      "source": { "kyr": true, "notes": "A heavy blow of Kyr's own (HeavyBlow, 28 December, OR-3304), for the dead that have no body." }
+    },
+    "closing_coils": {
+      "name": "Closing Coils",
+      "kind": "natural",
+      "description": "Wrap one enemy round and bear down. Gathered for a turn first. A guard turns it and leaves its striker open; a quarter of its strength taken from it, or a turn lost, breaks it.",
+      "effects": [
+        { "kind": "attack", "target": "enemy", "toHit": 4 },
+        { "kind": "damage", "amount": { "kind": "deem", "expression": "1d6 + #level" }, "damageType": "bludgeoning", "triggers": false, "target": "enemy" }
+      ],
+      "windup": "uncoils to its whole length",
+      "recharge": 1,
+      "source": { "kyr": true, "notes": "A heavy blow of Kyr's own (HeavyBlow, 28 December, OR-3304), for whatever has tentacles." }
+    },
+    "white_blaze": {
+      "name": "White Blaze",
+      "kind": "natural",
+      "description": "Burst over one enemy in a blaze of white light. Gathered for a turn first. A guard turns it and leaves its striker open; a quarter of its strength taken from it, or a turn lost, breaks it.",
+      "effects": [
+        { "kind": "attack", "target": "enemy", "toHit": 4 },
+        { "kind": "damage", "amount": { "kind": "deem", "expression": "1d4 + #level" }, "damageType": "radiant", "triggers": false, "target": "enemy" }
+      ],
+      "windup": "swells, whiter and whiter",
+      "recharge": 1,
+      "source": { "kyr": true, "notes": "A heavy blow of Kyr's own (HeavyBlow, 28 December, OR-3304), for lights that lead the living astray." }
+    },
     "maul": {
       "name": "Maul",
       "kind": "natural",

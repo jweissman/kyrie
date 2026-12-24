@@ -3,6 +3,24 @@
   "conditions": {
     "preparing_to_charge": {"name": "Preparing to Charge", "description": "Preparing to Charge", "lifetime": "encounter", "modifiers": {"toHit": 2, "bonusDamage": 2}, "hooks": {"onAttackResolved": [{"kind": "remove", "status": "", "pattern": "Preparing to Charge", "target": "self"}]}, "compel": "charge", "source": {"orsino": "ability:prepare_charge", "fidelity": "adapted", "notes": "Spent by the charge it readies, landed or missed: the SRD's charge is a blow that can miss (28 December, OR-10499)."}},
     "bleed": {"name": "Bleeding", "description": "Suffering from a grievous wound.", "lifetime": "encounter", "modifiers": {"onTurnEnd": [{"kind": "damage", "amount": "1d2", "damageType": "bleed"}]}, "trigger": "piercing", "turnedBy": "metal", "saveKind": "bleed", "source": {"orsino": "status:bleed", "fidelity": "adapted", "notes": "Orsino's, but for its armour: metal turns the point (28 December, OR-10499)."}},
+    "defending": {
+      "name": "Defending",
+      "description": "On guard until its next turn: harder to hit, and a heavy blow gathered against it is turned aside.",
+      "lifetime": "encounter",
+      "modifiers": { "ac": -2 },
+      "braces": true,
+      "source": { "orsino": "status:defending", "fidelity": "adapted",
+        "notes": "Orsino's, but that it stands until its holder's next turn, as the SRD's total defense does, and turns a heavy blow (28 December, OR-3304)." }
+    },
+    "overreached": {
+      "name": "Overreached",
+      "description": "Its heavy blow met a guard: until the round ends a blow at it hardly misses, and goes in twice as deep.",
+      "lifetime": "encounter",
+      "modifiers": { "ac": 10, "resistances": { "all": -1 } },
+      "begins": "{target} has overreached, and stands open.",
+      "ends": "{target} is on guard again.",
+      "source": { "kyr": true, "notes": "The answer to a guard taken against a heavy blow (28 December, OR-3304)." }
+    },
     "stun": {"name": "Stunned", "description": "Dazed and unable to act.", "lifetime": "encounter", "modifiers": {"noActions": true, "allRolls": -2}, "trigger": "bludgeoning", "turnedBy": "leather", "duration": 1, "saveKind": "stun", "source": {"orsino": "status:stun", "fidelity": "adapted", "notes": "Orsino's, but for its armour: padded leather takes the shock; and a blow's lasts a turn, not three, which had made any bludgeon the best of weapons (a quarterstaff beat a greatsword three times in four) (28 December, OR-10499)."}},
     "shred": {"name": "Armor Shred", "description": "Armor compromised and less effective.", "lifetime": "encounter", "modifiers": {"ac": 2}, "trigger": "slashing", "turnedBy": "cloth", "saveKind": "reflex", "source": {"orsino": "status:shred", "fidelity": "adapted", "notes": "Orsino's, but for its armour: cloth has no armour to shred (28 December, OR-10499)."}},
     "dazed": {

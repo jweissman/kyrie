@@ -37,6 +37,8 @@ export interface EffectContext {
   resisting?: Map<string, boolean>;
   // A bout (Terms.yields): whoever falls in it is beaten, not saved against death (see Morale.yielded).
   bout?: boolean;
+  // A heavy blow landing, gathered the turn before: whoever is braced for it turns it (HeavyBlow).
+  gathered?: boolean;
   // Outside a fight (a hazard met, a shrine's touch, a thing used in the field): what lasts a fight does not begin.
   field?: boolean;
   // Runs a lapsing condition's effects (set by the battle, which knows how to resolve them).

@@ -256,6 +256,7 @@
         }
       },
       "abilities": [
+        "cold_embrace",
         "curse",
         "fear",
         "life_drain"
@@ -893,6 +894,7 @@
         }
       },
       "abilities": [
+        "falling_blow",
         "curse",
         "fear",
         "life_drain",
@@ -1323,6 +1325,7 @@
         }
       },
       "abilities": [
+        "falling_blow",
         "curse",
         "fear",
         "life_drain",
@@ -1647,6 +1650,7 @@
         "armor": "cloth"
       },
       "abilities": [
+        "falling_blow",
         "defend",
         "curse",
         "fear",
@@ -1850,6 +1854,7 @@
         }
       },
       "abilities": [
+        "cold_embrace",
         "curse",
         "fear",
         "life_drain",
@@ -2020,6 +2025,7 @@
         }
       },
       "abilities": [
+        "cold_embrace",
         "curse",
         "fear",
         "life_drain",
@@ -2272,6 +2278,7 @@
         "weapon": "flutter"
       },
       "abilities": [
+        "white_blaze",
         "defend",
         "flee"
       ],
@@ -2297,6 +2304,7 @@
         "undead"
       ],
       "abilities": [
+        "falling_blow",
         "enrage",
         "infect"
       ],
@@ -2329,6 +2337,7 @@
         "armor": "chitin"
       },
       "abilities": [
+        "bearing_leap",
         "flee"
       ],
       "habitats": [
@@ -2360,6 +2369,7 @@
         "armor": "hide_armor"
       },
       "abilities": [
+        "closing_coils",
         "fear",
         "charm"
       ],
@@ -2570,7 +2580,7 @@
         "weapon": "claws",
         "armor": "chitin"
       },
-      "abilities": [],
+      "abilities": [ "falling_blow"],
       "traits": [],
       "worth": {
         "base": 120,

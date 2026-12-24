@@ -11,7 +11,7 @@ import { Tactics } from './tactics'; import { Parley } from './parley'; import {
 import { Quarry } from './quarry'; 
 import { ItemCatalog } from './item-catalog'; import type { ArenaAbility } from 'kyr-lang';
 import { BattleAbilities } from './battle-abilities'; import { BattleDraws } from './battle-draws';
-import { Telegraph } from './telegraph'; import { FighterBody } from './rules/fighter-body';
+import { HeavyBlow } from './heavy-blow'; import { Telegraph } from './telegraph'; import { FighterBody } from './rules/fighter-body';
 import type { BattleState, CombatEvent, Command, EncounterParticipant, Fighter, Moment, Outcome, Scenario, Team } from './model';
 
 // Orsino's combat loop (Combat.round and Combat.turn): each round everyone rolls initiative (d20 + DEX modifier +
@@ -196,7 +196,13 @@ export class Battle {
   // if it still can (its target may have fallen, or it may be compelled), and otherwise does the best it can.
   chosen(): Command {
     const intent = this.intents.get(this.actor().id);
-    return intent && this.could(intent) ? { ...intent } : Tactics.choose(this.view, this.plain(this.legalCommands()));
+    return intent && this.could(intent) ? { ...intent }
+      : Tactics.choose(this.view, this.ungathered(this.plain(this.legalCommands())));
+  }
+  // Less the heavy blows it could begin: one is gathered only as a round opens (declare), so that each of the company
+  // has a turn before it lands.
+  private ungathered(legal: Command[]): Command[] {
+    return HeavyBlow.without(legal, this.fighters.find(f => f.id === legal[0]?.actor), this.kit);
   }
   // The commands that use up nothing carried. What is chosen for anyone rather than by the company itself (a turn
   // left to the game's tactics, "auto", the laboratory's players) leaves what it carries to the company's own call.
@@ -218,13 +224,20 @@ export class Battle {
   // company sees those intents and can answer them before they land. One winding up a blow means to land it.
   private declare() {
     this.intents.clear();
-    for (const f of this.fighters.filter(x => x.hp > 0 && x.team !== 'fighters')) {
+    const theirs = this.fighters.filter(x => x.hp > 0 && x.team !== 'fighters');
+    // One of a band gathers a heavy blow at a time, each of those who could in turn; and none where the company, having
+    // seen them first, acts before anyone: it would land with no turn between.
+    const begins = this.opening === 'seen' ? undefined : HeavyBlow.next(theirs, this.kit, this.rounds);
+    for (const f of theirs) {
       const legal = this.commandsFor(f);
       const wound = f.windup && legal.find(c => c.ability === f.windup!.ability && c.target === f.windup!.target);
       if (f.windup && !wound) { delete f.windup; }
-      if (legal.length) { this.intents.set(f.id, wound ?? Tactics.choose({ ...this.view, actor: f.id }, legal)); }
+      const free = f === begins ? legal : this.ungathered(legal);
+      if (legal.length) { this.intents.set(f.id, wound ?? Tactics.choose({ ...this.view, actor: f.id }, free)); }
     }
   }
+  // Whether one means a heavy blow this round, to gather or to land.
+  private heavy(id: string): boolean { return !!this.kit.get(this.intents.get(id)?.ability ?? '')?.windup; }
   private winding(actor: Fighter, command: Command): boolean {
     return !!actor.windup && actor.windup.ability === command.ability && actor.windup.target === command.target;
   }
@@ -254,13 +267,16 @@ export class Battle {
       if (!this.outcome) { this.advance(); }
       return this.settled(start);
     }
+    const landing = !!ability.windup && !!actor.windup;
     delete actor.windup;
     if (ability.id === Parley.id) { this.demand(actor, command); return this.settled(start); }
     const context = this.context(actor);
+    if (landing) { context.gathered = true; }
     if (actor.abilitySources?.[ability.id]) { context.source = actor.abilitySources[ability.id]; }
     AttackRoutine.strike(actor, ability.id, this.history, () => { AbilityUse.perform(ability, command.target,
       this.expressions, context); return (this.fighters.find(f => f.id === command.target)?.hp ?? 0) <= 0; });
     this.spend(actor, ability.id);
+    if (landing) { HeavyBlow.overreached(actor, start, this.context(actor)); }
     if (actor.team === 'fighters' && ability.effects.some(e => e.kind === 'flee') && !context.retreat) { this.held++; }
     // One foe of several getting away leaves the fight alone, and the rest fight on; the last, or the company, ends
     // it (one wolf of three fleeing ended the fight, and counted as a win over all three: the review's A15).
@@ -290,7 +306,9 @@ export class Battle {
   // A step done: who it hurt and by whom (see Quarry), what it made of the intents declared, the fight kept, and what
   // happened in it.
   private settled(start: number): CombatEvent[] {
-    Quarry.record(this.fighters, this.history.slice(start));
+    const happened = this.history.slice(start);
+    Quarry.record(this.fighters, happened);
+    for (const f of HeavyBlow.broken(this.fighters, happened)) { HeavyBlow.lose(f, this.kit, this.context()); }
     this.redeclare();
     this.commit();
     // A rehearsal's events are read, never kept: not copied (yard-1201).
@@ -306,7 +324,7 @@ export class Battle {
       const legal = f && f.hp > 0 ? this.commandsFor(f) : [];
       if (legal.some(c => c.ability === intent.ability && c.target === intent.target)) { continue; }
       if (!legal.length) { this.intents.delete(id); continue; }
-      this.intents.set(id, Tactics.choose({ ...this.view, actor: id }, this.plain(legal)));
+      this.intents.set(id, Tactics.choose({ ...this.view, actor: id }, this.ungathered(this.plain(legal))));
     }
   }
   // What can be done in this fight: the catalog's abilities, and the things the company carries to use up.
@@ -347,10 +365,13 @@ export class Battle {
     this.cursor = 0;
     this.history.push({ type: 'initiative', turn: this.turn, order: rolls }); this.expressions.keyed(`${this.rounds}:round`);
     for (const f of living) {
-      for (const s of f.statuses.filter(c => !c.clock && !c.waits)) { s.remaining--; }
+      // One who guards themselves guards until their own next turn (standDown).
+      for (const s of f.statuses.filter(c => !c.clock && !c.waits && !Effects.status(c.id).braces)) { s.remaining--; }
       Effects.expire(f, s => !s.clock, this.context());
     }
     this.declare();
+    // A heavy blow is gathered, and lands, before anyone else acts in the round (HeavyBlow).
+    this.order = rolls.sort((a, b) => Number(this.heavy(b.id)) - Number(this.heavy(a.id))).map(r => r.id);
   }
   private first(id: string): number { return Number(this.fighters.find(f => f.id === id)?.team === 'fighters'); }
   // Combat.round: a foe that has turned to flight leaves before anyone rolls, and what it summoned goes with it; and
@@ -415,11 +436,7 @@ export class Battle {
         return;
       }
       // A creature that loses its turn loses the blow it was winding up.
-      if (actor.windup) {
-        this.history.push({ type: 'interrupt', turn: this.turn, actor: actor.id, target: actor.windup.target,
-          detail: this.abilities.find(a => a.id === actor.windup!.ability)?.name ?? actor.windup.ability });
-        delete actor.windup;
-      }
+      if (actor.windup) { HeavyBlow.lose(actor, this.kit, this.context()); }
       ShakingOff.tick(actor, this.context(actor)); this.history.push({ type: 'skip', turn: this.turn, actor: actor.id });
       if (this.turn >= this.maxTurns) { this.finish('draw', 'turn-limit'); return; }
       do {
@@ -429,7 +446,7 @@ export class Battle {
       } while (!this.actor() || this.actor().hp === 0);
     }
   }
-  // A guard stands over a companion until the guard's own next turn.
+  // A guard stands, over a companion or for oneself, until the guard's own next turn.
   private standDown(guard: Fighter) {
     for (const f of this.fighters) {
       if (!f.statuses.some(s => Battle.guarding(s, guard))) { continue; }
@@ -438,7 +455,8 @@ export class Battle {
     }
   }
   private static guarding(s: Fighter['statuses'][number], guard: Fighter): boolean {
-    return s.by === guard.id && Effects.status(s.id).guard === true;
+    const held = Effects.status(s.id);
+    return s.by === guard.id && !!(held.guard ?? held.braces);
   }
   private finishIfEliminated() {
     if (this.outcome) { return; }

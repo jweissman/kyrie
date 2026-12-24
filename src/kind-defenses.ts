@@ -3,7 +3,7 @@ import { Effects, type EffectContext } from './effects';
 import { Defenses, type Defense, type Mitigated } from './rules/defenses';
 import { Fighting } from './rules/fighting';
 import { FighterBody } from './rules/fighter-body';
-import { Bestiary } from './ports/bestiary';
+import { Bestiary } from './ports/bestiary'; import { Conditions } from './ports/conditions';
 import type { Fighter } from './model';
 import type { Effect } from 'kyr-lang';
 
@@ -53,6 +53,10 @@ export class KindDefenses {
   // A harm's blow: its amount and kind, and whether its kind sets off what it triggers (see Effect's triggers).
   static blow(e: Extract<Effect, { kind: 'damage' | 'drain' }>, amount: number, otherwise = 'physical'): Hit {
     return { amount, type: e.damageType ?? otherwise, triggers: e.triggers };
+  }
+  // A heavy blow met by a guard is turned (HeavyBlow).
+  static braced(target: Fighter, amount: number, context: EffectContext): number {
+    return context.gathered && target.statuses.some(s => Conditions.of(s.id)?.braces) ? 0 : amount;
   }
   // What its defenses did to a blow, for the event's account: what held, and what a tag passed.
   static account(m: Mitigated): Pick<Mitigated, 'guarded' | 'bypassed'> {

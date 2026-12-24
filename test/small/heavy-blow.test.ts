@@ -1,0 +1,133 @@
+import { describe, expect, it } from 'bun:test';
+import { Battle } from '../../src/arena';
+import { Content } from '../../src/content';
+import { HeavyBlow } from '../../src/heavy-blow';
+import type { CombatEvent, Command } from '../../src/model';
+import { RunnerFight } from '../../src/cli/runner-fight';
+import { FightHand } from '../../src/frame/fight-hand';
+import { ChoiceList } from '../../src/presentation/choice-list';
+import { CombatModel } from '../../src/ui/combat-model';
+import { CombatTelling } from '../../src/ui/combat-telling';
+import { Foregone } from '../../src/ui/foregone';
+
+// A heavy blow and what answers it (HeavyBlow; OR-3304, OR-10938, the owner's "Fights are dull", 28 December): a foe
+// gathers one as a round opens and it lands as the next opens; a guard turns it and leaves the striker open, a quarter
+// of its strength taken breaks it, and left alone it lands whole.
+type Way = (b: Battle) => Command;
+const fight = (kind: string, n: number, seed: string, level = 1): Battle => new Battle({ id: 'bout', combatants: [
+  new Content('w').character('warrior', 'w', 'fighters', 'human'),
+  ...Array.from({ length: n }, (_, i) => new Content(`f${i}`).creature(kind, `f${i}`, 'goblins', level))],
+abilities: Content.abilities }, `heavy-${seed}`);
+const seeds = Array.from({ length: 16 }, (_, i) => String(i));
+const does = (b: Battle, ability: string, target?: string) =>
+  b.legalCommands().find(c => c.ability === ability && (!target || c.target === target));
+const gathered = (b: Battle) => HeavyBlow.gathering(b.state.combatants, 'fighters');
+// Every fight of the seeds played, the company's turns by the way given; seen is called at each of them.
+const play = (b: Battle, way: Way, seen?: (b: Battle) => void) => {
+  for (let i = 0; i < 80 && !b.state.outcome; i++) {
+    const ours = b.playerControls(b.state.actor);
+    if (ours) { seen?.(b); }
+    b.step(ours ? way(b) : b.chosen());
+  }
+  return b;
+};
+const waits: Way = b => does(b, 'wait')!, best: Way = b => b.chosen();
+const guards: Way = b => (gathered(b).length ? does(b, 'defend') : undefined) ?? does(b, 'wait')!;
+// The blows landed: each act of an ability that is gathered first, with the events that came of it.
+const landings = (events: readonly CombatEvent[]) => events.flatMap((e, i) => {
+  if (e.type !== 'action' || !Content.ability(e.command.ability)?.windup) { return []; }
+  const end = events.findIndex((x, k) => k > i && x.type === 'action');
+  return [{ at: i, by: e.command.actor, came: events.slice(i, end < 0 ? undefined : end) }];
+});
+const harm = (came: readonly CombatEvent[]) => came.reduce((n, e) => n + (e.type === 'damage' && e.target === 'w' ? e.amount : 0), 0);
+
+describe('a heavy blow', () => {
+  it('is gathered by one of a band at a time, and leaves you one turn to answer it', () => {
+    let blows = 0;
+    for (const seed of seeds) {
+      const b = play(fight('zombie', 3, seed), waits, x => { expect(gathered(x).length).toBeLessThanOrEqual(1); });
+      for (const { at, by } of landings(b.events)) {
+        const from = b.events.slice(0, at).findLastIndex(e => e.type === 'windup' && e.actor === by);
+        const turns = b.events.slice(from, at).filter(e => e.type === 'action' && e.command.actor === 'w');
+        expect(turns).toHaveLength(1);
+        blows++;
+      }
+    }
+    expect(blows).toBeGreaterThan(8);
+  });
+  it('is turned by a guard, which leaves the striker open on your next turn', () => {
+    let met = 0;
+    for (const seed of seeds) {
+      const b = fight('hollow_stalker', 1, seed, 2);
+      let braced = false;
+      play(b, guards, x => {
+        if (!braced) { braced = !!gathered(x).length && !!does(x, 'defend'); return; }
+        braced = false;
+        const last = landings(x.events).at(-1);
+        if (!last) { return; }
+        expect(harm(last.came)).toBe(0);
+        expect(x.state.combatants.find(f => f.id === 'f0')!.statuses.map(s => s.id)).toContain('overreached');
+        expect(CombatTelling.since(x.events, last.at, x.state).map(t => t.text).join(' ')).toMatch(/guard turns it/);
+        met++;
+      });
+    }
+    expect(met).toBeGreaterThan(4);
+  });
+  it('lands whole on one who leaves it alone', () => {
+    const all = seeds.flatMap(seed => landings(play(fight('hollow_stalker', 1, seed, 2), waits).events));
+    expect(Math.max(...all.map(l => harm(l.came)))).toBeGreaterThan(5);
+  });
+  it('is broken by a blow that takes a quarter of its striker\'s strength, and by nothing less', () => {
+    let broke = 0, held = 0;
+    const strikes: Way = b => {
+      const [foe] = gathered(b), blow = foe && does(b, 'melee', foe.id);
+      if (!foe || !blow) { return does(b, 'wait')!; }
+      return blow;
+    };
+    for (const seed of seeds) {
+      const b = fight('hollow_stalker', 1, seed, 4);
+      for (let i = 0; i < 80 && !b.state.outcome; i++) {
+        const [foe] = gathered(b), ours = b.playerControls(b.state.actor), from = b.events.length;
+        b.step(ours ? strikes(b) : b.chosen());
+        const after = b.state.combatants.find(f => f.id === 'f0')!, took = HeavyBlow.harm(b.events.slice(from), 'f0');
+        if (!ours || !foe || !took || !after.hp) { continue; }
+        const breaks = took >= Math.ceil(foe.maxHp / HeavyBlow.share);
+        expect(b.events.slice(from).some(e => e.type === 'interrupt' && e.actor === 'f0')).toBe(breaks);
+        if (breaks) { broke++; } else { held++; }
+      }
+    }
+    expect([broke > 0, held > 0]).toEqual([true, true]);
+  });
+  it('raises what answers it among the four rows for that turn alone, with what it does', () => {
+    let risen = 0, quiet = 0;
+    const seen = (b: Battle) => {
+      const screen = CombatModel.build(b, undefined, undefined, { quick: true });
+      const hand = FightHand.of(ChoiceList.combat(screen), false), rows = hand.levels[FightHand.top]![0]!.rows;
+      expect(rows.length).toBeLessThanOrEqual(4);
+      const answer = rows.find(r => r.stake && !/melee|ranged/.test(r.id));
+      if (gathered(b).length && does(b, 'defend')) { expect(answer?.stake).toMatch(/^turns its .* aside$/); risen++; }
+      if (!gathered(b).length) { expect(rows.filter(r => r.stake)).toEqual([]); quiet++; }
+    };
+    for (const seed of seeds.slice(0, 6)) { play(fight('zombie', 2, seed), best, seen); }
+    expect([risen > 0, quiet > 0]).toEqual([true, true]);
+  });
+});
+
+describe('a fight that comes at you', () => {
+  const rat = (level: number, kind = 'rat') => new Battle({ id: 'bout', combatants: [
+    { ...new Content('w').character('warrior', 'w', 'fighters', 'human'), hp: 80, maxHp: 80, level },
+    new Content('f0').creature(kind, 'f0', 'goblins', 1)], abilities: Content.abilities }, 'met');
+  it('is fought through and told in a line where it is easily won, no turn of it asked', async () => {
+    const runner = new RunnerFight(), b = rat(10);
+    expect(Foregone.met(b)).toBe(true);
+    while (!b.state.outcome) { b.step(b.playerControls(b.state.actor) ? await runner.controller(b) : b.chosen()); }
+    expect([b.state.outcome, runner.fighting]).toEqual(['fighters', false]);
+  });
+  it('is asked where it could be lost, and once you have acted', () => {
+    const hard = fight('owlbear', 1, 'met', 5), easy = rat(10);
+    expect(Foregone.met(hard)).toBe(false);
+    while (!easy.playerControls(easy.state.actor)) { easy.step(easy.chosen()); }
+    easy.step(does(easy, 'wait')!);
+    expect(Foregone.met(easy)).toBe(false);
+  });
+});
