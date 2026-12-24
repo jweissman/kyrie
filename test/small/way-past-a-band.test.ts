@@ -119,6 +119,20 @@ describe('the one way home past a band the company met there', () => {
     expect(Below.led(t)[0]).toBe('Up to the yard');
     expect(t.glance.need).toContain(out);
   });
+  // Nor does a second band that warns the company off where it stands leave it nowhere to go: between the beetles of
+  // the long haulage and what had come to the hall behind them, a cleric had been led to look at coins, and then
+  // nothing (OR-11102, s4).
+  it('is led where another band warns the company off, its own answer spent', async () => {
+    const pike = `Person pike "Captain Pike" at cellar { Role "a reaver". Ancestry human. Calling warrior. Level 8.
+      Temperament territorial. Lair cellar. Warns "Captain Pike looks at you, and at the steps.". }
+      Initially Assert drawable(rook).`;
+    const works = cellars().replace('  Place cellar', '  Place works "the works" is site at 2, 0.\n  Place cellar')
+      .replaceAll(/is room at ([23], 0) underground/g, 'is room within works at $1 underground');
+    const t = Below.hurt(await Below.under(`${works} ${pike}`, 'yard', 'cellar', 'vault', 'cellar'));
+    expect(t.screen.warned?.by).toBe('Captain Pike');
+    expect(Below.led(t)).toEqual(['Out to the yard']);
+    expect(t.glance.need).toContain(out);
+  });
   it('is as it was with nobody there', async () => {
     const t = Below.hurt(await Below.under(cellars({ keeper: false }), 'yard', 'cellar', 'vault', 'cellar'));
     expect(Below.led(t)).toEqual(['Up to the yard']);
