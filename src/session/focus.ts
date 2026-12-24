@@ -1,6 +1,5 @@
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../record';
-import { ModuleWriter, PutQuestions, type Operator } from 'kyr-lang';
-import { EventDelta } from '../record/event-delta';
+import type { Operator } from 'kyr-lang';
 import type { TalkLine } from '../frame/talk-lines';
 import type { Owed } from '../presentation/speech-turns';
 import type { Told as Opened } from '../presentation/prologue';
@@ -98,9 +97,8 @@ export class Focusing {
   // by no word of the company's to them. The act they came upon says nothing to them, and answers nothing.
   private static comer(op: Operator | undefined, event: CampaignEvent, campaign: CampaignView): string | undefined {
     const player = campaign.playerActor ?? 'party';
-    return EventDelta.of(event).changes.flatMap(c => c.sign === '+' && c.name === 'addressed' && c.args[1] === player
-      ? [c.args[0]!] : []).find(who => !this.theirs(op, who) && this.there(campaign, who)
-      && campaign.world.test(ModuleWriter.call(PutQuestions.relation, who, player)));
+    return campaign.changed(event).changes.flatMap(c => c.sign === '+' && c.name === 'addressed' && c.args[1] === player
+      ? [c.args[0]!] : []).find(who => !this.theirs(op, who) && this.there(campaign, who));
   }
   private static turnedTo(person: string, elapsed: number, turned: string[]):
     { focus: Focus; conversation: Conversation } {

@@ -227,6 +227,10 @@ Module world_core "Bodies, places, time and the shared catalog" {
   // Whether one would see what another does where both are: awake, there, and not hidden from them.
   Relation unseen(group, group).
   Query perceives(o: group, s: group) means at(o, ?p) and at(s, ?p) and alert(o) and not unseen(s, o).
+  // Whether a band lets a company be for now, so that no fight with it is ahead: a peaceable one, one that has given the
+  // company its word while the word holds (OR-11081; its terms: inhabitants.kyr), or one the company lies hidden from.
+  Relation admits(group, group).
+  Query letsBe(g: group, c: group) means peaceable(g) or admits(g, c) or unseen(c, g).
   Measure quantity(entity, good). Measure watch(clock). Measure encounterXp(group).
   Goal false.
   // Someone who means the company no good where it is: a long wait or a rest is broken off when one arrives.

@@ -11,20 +11,14 @@ export interface Asking { here?: string; who: ReadonlySet<string> }
 // anything to ask is their question's own condition: no script says that they are met. The company coming to them is
 // not their coming, and they are then spoken to as anyone is.
 export class Comers {
-  private static readonly put = new WeakMap<readonly WorldRule[], { n: number; of: Map<string, WorldRule[]> }>();
   // The questions put in a module, by who puts them.
   private static questions(rules: readonly WorldRule[]): Map<string, WorldRule[]> {
-    let kept = this.put.get(rules);
-    if (kept?.n !== rules.length) {
-      const of = new Map<string, WorldRule[]>();
-      for (const rule of rules) {
-        const who = PutQuestions.putBy(rule);
-        if (who) { of.set(who, [...of.get(who) ?? [], rule]); }
-      }
-      kept = { n: rules.length, of };
-      this.put.set(rules, kept);
+    const of = new Map<string, WorldRule[]>();
+    for (const rule of rules) {
+      const who = PutQuestions.putBy(rule);
+      if (who) { of.set(who, [...of.get(who) ?? [], rule]); }
     }
-    return kept.of;
+    return of;
   }
   static present(host: TickHost): Asking {
     const { world, playerActor: player } = host, asking = this.questions(host.module.rules ?? []);
@@ -59,7 +53,7 @@ export class Comers {
       && !this.holds(world, 'addressed', who, player)
       && KyrObservations.noticed(world, who, player);
   }
-  private static holds(world: World, name: string, ...args: string[]): boolean {
-    return world.test(ModuleWriter.call(name, ...args));
+  private static holds(world: World, relation: string, ...args: string[]): boolean {
+    return world.test(ModuleWriter.call(relation, ...args));
   }
 }

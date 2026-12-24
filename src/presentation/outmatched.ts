@@ -38,11 +38,7 @@ export class Outmatched {
     return [...new Set(named.flatMap(id => byId.get(id)?.space ? w.related('at').filter(r => r.args[1] === id)
       .map(r => r.args[0]!) : [id]).filter(id => id !== actor && byId.get(id)?.type === 'group'
       && w.test(ModuleWriter.call('able', id))
-      && !(w.relates('peaceable') && w.test(ModuleWriter.call('peaceable', id)))
-      // Nor one who has given the company its word for a time, while the word holds (OR-11081).
-      && !(w.relates('admits') && w.test(ModuleWriter.call('admits', id, actor)))
-      // Nor one the company lies hidden from, while it does: to lie still is no fight.
-      && !(w.relates('unseen') && w.test(ModuleWriter.call('unseen', actor, id)))))];
+      && !w.test(ModuleWriter.call('letsBe', id, actor))))];
   }
   // Whether a band the aim names, or that stands where it names, is beyond the company as it stands, allies and all
   // (a contested opening's lead: ContestedLead).
@@ -126,17 +122,15 @@ export class Outmatched {
     }
     return undefined;
   }
-  // Nobody warns the company of their own people, nor of themselves (Morrow, asked for his price at the grate, had
-  // said "Not on your own" of the fight with Kell, whom he had set on it).
-  private static warns(campaign: CampaignView, giver: string, band: string | undefined): boolean {
-    return !!band && band !== giver && !campaign.world.test(ModuleWriter.call('allied', giver, band));
-  }
   // What the one who gave an aim says of it, where its fight is beyond the company: by those aims just taken.
   static warning(campaign: CampaignView, event: CampaignEvent, taken: { id: string }[]): string | undefined {
     const giver = campaign.operator(event.action)?.speaker, ids = new Set(taken.map(t => t.id));
     const given = (campaign.module.objectives ?? []).filter(o => ids.has(o.id));
-    if (!giver || !given.some(o => this.warns(campaign, giver, this.band(campaign, o)))) { return undefined; }
-    const w = campaign.world, helper = this.helper(campaign);
+    const w = campaign.world, bands = giver ? given.flatMap(o => this.band(campaign, o) ?? []) : [];
+    // Nobody warns the company of their own people, nor of themselves (Morrow, asked for his price at the grate, had
+    // said "Not on your own" of the fight with Kell, whom he had set on it).
+    if (!giver || !bands.some(b => b !== giver && !w.test(ModuleWriter.call('allied', giver, b)))) { return undefined; }
+    const helper = this.helper(campaign);
     const voice = PresentationResources.voice<{ help: string; here: string; alone: string }>('outmatched');
     // Someone where the company stands is pointed to, never placed (Finnan, in her own house, had said "Thea at
     // Finnan's house is looking for work").
