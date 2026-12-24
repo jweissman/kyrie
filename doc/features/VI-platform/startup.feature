@@ -618,7 +618,8 @@ Feature: Start-up and loading
   Scenario: A world drawn in the page comes to its first frame in a second and a half
     Wanted: A life made in creation has its world drawn in the page, and waits for it: 5998 ms from Play to the first
       frame on nightly 51427434995, 9453 on 51455836131, whose runner was 1.45 times slower; from a local file
-      7.6 to 8.0 s and 11.1 to 12.0 (test/play-first-act-browser, the same two). The target is 1500 (BRIEF §4, a
+      7.6 to 8.0 s and 11.1 to 12.0 (test/play-first-act-browser, the same two). Last read 7667 ms, on 51472553039, a
+      runner 1.31 times slower than CI's usual. The target is 1500 (BRIEF §4, a
       direction and not the bar, DR-286). Its two largest parts: the country drawn, and drawn again for its texts,
       some 2.6 s; its people placed, 1.7 to 2.2 s. The opening's own first page stands over the wait | split from
       OR-1138 and OR-23, 28 December (speed-1228)
@@ -628,7 +629,14 @@ Feature: Start-up and loading
       test/small/plain-copy) and not by structuredClone, which had been a tenth of it, 900,000 objects; a module's file
       is copied once and not twice as its kinds are settled (ModuleBundle.own); and a declaration's names are read from
       where each list had come to (DeclarationSites.since). In V8, alternated pairs on one seed, the same world to the
-      byte: some 6 parts in a hundred of its processor time in the quiet pairs, more in the noisy ones
+      byte: some 6 parts in a hundred of its processor time in the quiet pairs, more in the noisy ones; and a headless
+      start on s0 with nothing kept, three pairs, holds 241.7 MB at its end where it held 245. In the browser, their
+      runners' speeds read out, some 5800 ms (51472553039, with them) against some 6500 and 6600 (51455836131 and
+      51467401839, without): one run with them, so a gain likely and its size not yet known
+    Note: where the time goes, one profile in V8 before those cuts (8.0 s of processor time on this machine): the
+      country's texts written 2.0 s (its lines 1.0, its deep places 0.35, its files cut 0.18), its modules composed and
+      checked 1.0, its files parsed 0.65, the memory given back 0.58, the first frame 0.49, the world begun 0.48, and
+      no one function of the game's own above 3 parts in a hundred
     How: the country drawn once, its texts made from the first drawing; then its people placed as they are come to
     When: M22-beta, Instruments
 
