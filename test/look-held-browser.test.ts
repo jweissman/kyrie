@@ -58,7 +58,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the menu\'s note held with attentio
     await page.waitForTimeout(1200);
     const row = await Look.row(page), box = (await row.boundingBox())!;
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 5 });
-    await page.waitForFunction(() => (document.querySelector('[data-look-line]')?.textContent ?? '') !== '');
+    // The row's own look, not that of a row the hand passed over on its way up to it (said for a frame: the hand comes
+    // from the start's button, under the rows).
+    const own = (await row.locator('.row-label').getAttribute('aria-description'))!;
+    await page.waitForFunction(look => document.querySelector('[data-look-line]')?.textContent?.startsWith(look), own);
     const said = await Look.line(page);
     // Off the rows, to the narration at the left: the line as it was.
     await page.mouse.move(120, box.y + box.height / 2, { steps: 6 });
