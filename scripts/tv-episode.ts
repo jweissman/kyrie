@@ -1,18 +1,14 @@
-import { readFileSync, writeFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { writeFileSync } from 'node:fs';
+import type { Cue, Episode } from '../src/presentation/serial';
 import { Teleplay, type Beat } from './teleplay';
 import { SpokenWords } from './tv/spoken-words';
 
 // Kyrie TV, slice 1 (OR-8137; the owner, 9 December: "an illustrated radio serial is sufficient … Do not conceal
 // simulation deficiencies by inventing events"): a played run (Teleplay) staged as a serial. Each scene its painting
 // as the page draws it, each line its speaker's portrait where the screen has one, the act and scene cards the
-// dramatic version's headings, the words the engine's as told; the page reads each line aloud with the browser's own
-// voice and moves on. Nothing is added but the staging: an [EDITOR] line stays, said as it is.
-//   written beside the three scripts as <out>.tv.json and <out>.tv.html by `bun scripts/teleplay.ts … --out <dir/name>`
-export interface Cue { kind: 'card' | 'scene' | 'line' | 'narration' | 'choice' | 'aside'; text?: string;
-  speaker?: string; face?: string; cut?: string; painting?: string; act?: true;
-  // Where an old master's sitter has their face, across and down their picture, in hundredths.
-  at?: [number, number] }
+// dramatic version's headings, the words the engine's as told. Nothing is added but the staging: an [EDITOR] line
+// stays, said as it is. The game's own player shows it (SerialStage, DR-393).
+//   written beside the three scripts as <out>.tv.json by `bun scripts/teleplay.ts … --out <dir/name>`
 type Faces = NonNullable<Beat['faces']>;
 export class TvEpisode {
   static cues(beats: Beat[]): Cue[] {
@@ -90,34 +86,12 @@ export class TvEpisode {
     if (check) { return check[2] === 'makes' ? `${check[1]} manages it.` : `${check[1]} tries, and fails.`; }
     return line.replace(/\s*\((?:d\d+[^)]*|-?\d+ HP left)\)/g, '').trim() || undefined;
   }
-  // The episode as one file that plays anywhere, its pictures within it: the place full frame, whoever speaks standing
-  // in it as on the talk page (scripts/tv/stage.html; the owner, 28 December: "another round of westernesse tv with the
-  // more unified compositional approach"). Its cues beside it.
+  // The episode as the game's own player stages it (SerialStage), beside the scripts: put in data/serial and named in
+  // Serials, it is on the title's set.
   static write(beats: Beat[], out: string, title = beats.find(b => b.title)?.title ?? 'A life'): void {
-    const cues = this.cues(beats);
-    writeFileSync(`${out}.tv.json`, `${JSON.stringify(cues, null, 1)}\n`);
-    writeFileSync(`${out}.tv.html`, this.page(title, cues));
+    writeFileSync(`${out}.tv.json`, `${JSON.stringify(this.episode(beats, title), null, 1)}\n`);
   }
-  static page(title: string, cues: Cue[]): string {
-    const shown = [...new Set(cues.flatMap(c => [c.painting, c.cut ?? c.face]).filter((p): p is string => !!p))];
-    const pictures = Object.fromEntries(shown.map(p => [p, this.picture(p)]));
-    const fill: Record<string, string> = { title, fonts: this.fonts(), cues: this.held(cues),
-      pictures: this.held(pictures) };
-    return readFileSync(resolve(import.meta.dir, 'tv/stage.html'), 'utf8').replace(/\{\{(\w+)\}\}/g, (_, k: string) => fill[k] ?? '');
-  }
-  private static held(value: unknown): string { return JSON.stringify(value).replaceAll('<', '\\u003c'); }
-  // The game's own type, within the file: the teller's roman and italic, and the controls' sans.
-  private static fonts(): string {
-    return ['Newsreader|normal|newsreader-normal-latin', 'Newsreader|italic|newsreader-italic-latin',
-      'Source Sans 3|normal|source-sans-3-normal-latin'].map(f => f.split('|')).map(([family, style, file]) =>
-      `@font-face { font-family: '${family}'; font-style: ${style}; font-weight: 200 900; `
-        + `src: url(data:font/woff2;base64,${this.bytes(`fonts/${file}.woff2`)}) format('woff2'); }`).join('\n  ');
-  }
-  private static bytes(path: string): string {
-    return readFileSync(resolve(import.meta.dir, '../web/reader', path)).toString('base64');
-  }
-  // A painting by its id, or a portrait by its path, read from the reader's own.
-  private static picture(p: string): string {
-    return `data:image/webp;base64,${this.bytes(p.startsWith('paintings/') ? p : `paintings/large/${p}.webp`)}`;
+  static episode(beats: Beat[], title: string): Episode {
+    return { id: title.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, ''), title, cues: this.cues(beats) };
   }
 }

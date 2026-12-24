@@ -89,6 +89,8 @@ const rows: Record<string, string[]> = {
   'web/reader/notices.tsx': ['download'],
   // The encyclopedia's own pages in the frame: the engine's, every row by its own id (BookPages, OR-2514).
   'web/reader/book-page.tsx': ['action'],
+  // The serial played out: the engine's two rows (SerialPage, DR-393).
+  'web/reader/serial-stage.tsx': ['action'],
   // Options: the engine's page, every row by its own id (OpeningPages.options, OR-382).
   'web/reader/options-page.tsx': ['action'],
   'web/reader/stage/at-hand.tsx': ['pick'],

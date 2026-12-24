@@ -36,7 +36,7 @@ import { Oracle, type OracleAct } from '../../src/presentation/oracle';
 import { EngineAside } from './engine-aside';
 import { AwaitedStagings } from '../../src/campaign/awaited-stagings'; import { Likenesses } from '../../src/presentation/likenesses';
 import { Glance } from '../../src/presentation/glance'; import { DangerAhead } from './danger-ahead'; import { DangerSense } from '../../src/presentation/danger-sense';
-import { FlightMarks } from './flight-marks'; import { BoundJourney } from './bound-journey'; import { LegTold, type LegPassed } from './leg-told'; import { Earned } from 'kyr-lang'; import { Atmospheres } from '../../src/presentation/atmosphere'; import { Scenery } from '../../src/ui/scenery';
+import { FlightMarks } from './flight-marks'; import { BoundJourney } from './bound-journey'; import { LegTold, type LegPassed } from './leg-told'; import { Earned } from 'kyr-lang'; import { Atmospheres } from '../../src/presentation/atmosphere'; import { Scenery } from '../../src/ui/scenery'; import { Serials } from './serials';
 
 // A journey as it goes: each leg as it was told, and the frame the last one left, if it left one. passed: where the
 // last leg was told by its receipt, the host as it was before it (see passed), for the frame built where it ends.
@@ -106,7 +106,7 @@ export class EngineHost {
       // New Game makes a life in this world alone: a world of its own is chosen at the door before any world (the
       // owner, 17 December, OR-8691: "'Another World' should not be an option in Creation").
       case 'beginning': return FirstChoice.step(request.kept ? { kept: request.kept } : {});
-      case 'idle': await this.idle(); return null;
+      case 'idle': await this.idle(); return null; case 'serial': return Serials.of(request.id) ?? null;
       case 'creation': return request.step ? this.chosen(request.step, request.value ?? '') : this.made.state();
       // Set out now (rolled): the life drawn whole from the flow's defaults, as the start made ahead was (OR-120).
       case 'set-out': return this.begin({ ...this.made.setting(request.origin, request.rolled),
@@ -541,7 +541,7 @@ export class EngineHost {
       ...this.screen.running ? {} : { ending: Obituary.ending(campaign) },
       chronicle: PlayerView.chronicle(campaign)
         .map(e => ({ at: FictionalTime.at(e.at), text: e.text, detail: e.detail })),
-      ...going, transcript: session.transcript });
+      ...going, ...Serials.shown(campaign, this.told?.event), transcript: session.transcript });
   }
   // The frame with the question asked of it from the session's focus (OR-1451), kept as the last frame told.
   protected readonly aside = new EngineAside(); private readonly keeping = this.kept.bind(this);

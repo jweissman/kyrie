@@ -58,11 +58,13 @@ import { Folds } from './folds';
 import { FlightRecorder } from './flight-recorder';
 import type { Stall } from './engine-watchdog';
 import { AuthorLink } from './author-link';
+import { SerialSet, type SerialOn } from './serial-set';
+import { SerialStageView } from './serial-stage';
 import type { Authoring } from '../../src/presentation/source-links';
 
 // begin: how a new game begins, asked over the title (see FirstChoice); closed: the game put away by Quit
 // (OpeningPages.closed); book: a page of the encyclopedia in the frame (BookPages, OR-2514).
-export type Phase = 'title' | 'begin' | 'closed' | 'ball' | 'options' | 'book' | 'campaigns' | 'company' | 'loading' | 'play';
+export type Phase = 'title' | 'begin' | 'closed' | 'ball' | 'options' | 'book' | 'serial' | 'campaigns' | 'company' | 'loading' | 'play';
 // Where the company last chose in a fight: how many exchanges had been told, and how each fighter then stood, so the
 // page can show what happened since and what each blow took; and how the company stood as it began, for what the fight
 // cost it (see FightStage.Aftermath).
@@ -98,6 +100,8 @@ export interface AppState {
   optionsAt?: OptionsAt;
   // The crystal ball's report, as the engine read it (CrystalBall), and what was last done with it.
   ball?: { report: string[]; done?: 'copy' | 'record'; over?: Phase };
+  // The episode on the set, while the serial is the page (SerialSet, DR-393).
+  serial?: SerialOn;
   // The party's aside unfolded: play's, or the one before play, each put away or left open apart (AsideStands).
   aside?: 'play' | 'before';
   // Whether the protagonist's name is one the player wrote: a name drawn for them is drawn again for a new people.
@@ -475,7 +479,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
         // lay dead in the next room's foot, Talk still on).
         talking: next.screen.place.id === frame.screen.place.id && !ReaderApp.selfTurned(frame, next)
           ? this.state.talking : undefined,
-        acted: thing }, () => { Explorer.settle(this); });
+        acted: thing }, () => { Explorer.settle(this); if (next.serial) { SerialSet.open(this, next.serial); } });
     } catch (error) { this.failed(error); }
   }
   // Whether the map is up after a command: come into open country, it is; come into a town or a site, or anything done
@@ -633,7 +637,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     const armed = command ? Attending.all(menu.choices).find(c => c.command === command)
       ?? ArmedRow.row(command, frame.question!)
       : undefined;
-    const mode = s.phase !== 'play' ? { title: 'title', begin: 'begin', closed: 'closed', ball: 'ball', options: 'options', book: 'book',
+    const mode = s.phase !== 'play' ? { title: 'title', begin: 'begin', closed: 'closed', ball: 'ball', options: 'options', book: 'book', serial: 'serial',
       campaigns: 'campaigns', company: 'create', loading: 'create' }[s.phase]
       : Stage.prologue(this) ? 'prologue' : frame?.combat ? 'combat' : s.view === 'here' && this.attention.kind !== 'place'
         ? { person: 'talk', thing: 'examine' }[this.attention.kind] : { here: 'explore', hero: 'hero', company: 'party', pack: 'pack',
@@ -674,6 +678,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
       case 'title': case 'begin': case 'closed': case 'ball': return <TitlePage.View app={this} />;
       case 'options': return <OptionsPage.View app={this} />;
       case 'book': return <BookPage.View app={this} />;
+      case 'serial': return <SerialStageView.View app={this} />;
       case 'campaigns': return <CampaignPage.View app={this} />;
       case 'company': return !this.state.setting?.generated ? <CompanyPage.View app={this} />
         : <ComposedCreation.View app={this} />;

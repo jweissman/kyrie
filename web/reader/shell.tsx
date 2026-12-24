@@ -9,6 +9,7 @@ import { EncyclopediaOverlay } from './encyclopedia-overlay';
 import { Guidance } from './guidance';
 import { OracleMark } from './oracle-mark';
 import { GameMark } from './game-mark';
+import { SerialSet } from './serial-set';
 import type { Frame } from '../../src/creation/protocol';
 
 // The lantern: a dark ground with the country's painting far behind it, dim and out of focus and tinted by the hour,
@@ -123,6 +124,7 @@ export class Shell {
       const asked = s.creation ? s.creation.hints.backdrop === 'country' : !s.setting.generated;
       return asked ? Scenery.country(s.setting.terrain, s.seed) : undefined;
     }
+    if (s.phase === 'serial') { return SerialSet.moment(app)?.painting; }
     return Shell.approaching(app) ? s.approach : undefined;
   }
   // The way in, as a new game's opening paints it: as its words tell it, and the country the life was chosen over

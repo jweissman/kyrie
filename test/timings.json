@@ -2737,6 +2737,7 @@
     "test/small/contact-sheet-camera.test.ts": 700,
     "test/small/condemned.test.ts": 2500,
     "test/small/page-read-only.test.ts": 900,
-    "test/sitters-cut-images.test.ts": 7000
+    "test/sitters-cut-images.test.ts": 7000,
+    "test/small/serial-stage.test.ts": 1200
   }
 }

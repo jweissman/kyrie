@@ -19,13 +19,13 @@ describe('Interface › The title\'s two', () => {
     expect(OpeningPages.title().rows.map(r => r.label)).toEqual(['New Game']);
     expect(OpeningPages.title({ ...kept, ended: true }).rows.map(r => r.id)).toEqual(['begin']);
     expect(OpeningPages.title({ ...kept, refused: 'no such world' }).rows.map(r => r.id)).toEqual(['begin']);
-    // Options and the encyclopedia on its rail, by their emblems; no Quit anywhere on it.
+    // The serial, Options and the encyclopedia on its rail, by their emblems (DR-393); no Quit anywhere on it.
     expect(OpeningPages.title(kept).rail!.map(r => [r.id, r.glyph, r.act.kind])).toEqual([
-      ['options', 'the_tools', 'options'], ['encyclopedia', 'the_book', 'read']]);
+      ['serial', 'the_set', 'serial'], ['options', 'the_tools', 'options'], ['encyclopedia', 'the_book', 'read']]);
     const all = [...OpeningPages.title(kept).rows, ...OpeningPages.title(kept).rail!];
     expect(all.filter(r => r.act.kind === 'quit')).toEqual([]);
   });
-  it('is drawn as those rows and its rail\'s two marks, and nothing else to press', () => {
+  it('is drawn as those rows and its rail\'s three marks, and nothing else to press', () => {
     for (const saved of [undefined, kept]) {
       const app = { state: { phase: 'title', options: {} }, props: { query: new URLSearchParams('dev') },
         opening: { way: () => undefined, kept: () => saved, quit: () => undefined } } as never;
@@ -35,7 +35,7 @@ describe('Interface › The title\'s two', () => {
         .map(m => /data-action="([^"]+)"/.exec(m[0])?.[1] ?? '(unnamed)').filter(id => id !== 'skip');
       expect(pressed).toEqual([...OpeningPages.title(saved).rows.map(r => r.id),
         ...OpeningPages.rail.map(r => r.id)]);
-      expect([...html.matchAll(/class="rail-mark title-mark" data-control="title-mark"/g)]).toHaveLength(2);
+      expect([...html.matchAll(/class="rail-mark title-mark" data-control="title-mark"/g)]).toHaveLength(3);
     }
   });
   it('takes Quit honestly where it is still offered: the game put away, kept, and a way back to the title', () => {

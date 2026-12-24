@@ -1,0 +1,47 @@
+import { describe, expect, it } from 'bun:test';
+import { OpeningPages } from '../../src/creation/opening-pages';
+import { SerialPage } from '../../src/creation/serial-page';
+import { SerialStage, type Cue } from '../../src/presentation/serial';
+import { Serials } from '../../web/engine/serials';
+import { PlaySession } from '../../src/session/play-session';
+import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
+import { PlayerFrame } from '../../src/presentation/player-frame';
+
+// Westernesse, the serial, in the game's own player (DR-393; the owner, 28 December: "a little TV button on the title
+// page that starts up the TV … 'watch TV' as an action in Tethys"): what stands on the stage at each moment is the
+// engine's, the same for both clients; the title's mark puts it on; and an act in a world puts it on by the fact it
+// writes.
+describe('the serial on the set', () => {
+  const line = (speaker: string, text: string, cut = `${speaker}.webp`): Cue => ({ kind: 'line', speaker, text, cut });
+  it('stands whoever speaks in the place, the other across from them, a third in place of who spoke longer ago', () => {
+    const { moments } = SerialStage.of({ id: 'x', title: 'The cart', cues: [{ kind: 'scene', painting: 'road' },
+      { kind: 'card', text: 'the road' }, { kind: 'narration', text: 'A cart is in the ditch.' }, line('A', 'Help.'),
+      line('B', 'No.'), { kind: 'aside', text: 'B turns away.' }, line('C', 'I will.'), { kind: 'narration', text: 'Rain.' },
+      { kind: 'narration', text: 'Dark.' }] });
+    const seen = moments.map(m => [m.card ?? m.words?.text, m.where, m.left && `${m.left.who}${m.left.silent ? ' silent' : ''}`,
+      m.right && `${m.right.who}${m.right.silent ? ' silent' : ''}`]);
+    expect(seen).toEqual([['The cart', undefined, undefined, undefined],
+      ['A cart is in the ditch.', 'the road', undefined, undefined], ['Help.', 'the road', 'A', undefined],
+      ['No.', 'the road', 'A silent', 'B'], ['B turns away.', 'the road', 'A silent', 'B silent'],
+      ['I will.', 'the road', 'C', 'B silent'], ['Rain.', 'the road', 'C silent', 'B silent'],
+      ['Dark.', 'the road', undefined, undefined], ['The end', undefined, undefined, undefined]]);
+    expect(moments.every(m => m.painting === 'road')).toBe(true);
+  });
+  it('is the title\'s own mark, and a page of marks while it plays and two rows at its end', () => {
+    expect(OpeningPages.rail[0]).toBe(SerialPage.mark);
+    const playing = SerialPage.of({ playing: true }), ended = SerialPage.of({ ended: true, from: 'play' });
+    expect([playing.rows, playing.rail!.map(r => r.id)]).toEqual([[], ['hold', 'voice', 'off']]);
+    expect([ended.rail, ended.rows.map(r => r.label)]).toEqual([undefined, ['Watch it again', 'Turn away from the set']]);
+  });
+  it('is put on by the act that watches it in Tethys, and by no other', async () => {
+    const s = await PlaySession.start('data/campaigns/tethys.campaign.json', 'serial', NodeBundleSource.shared);
+    const does = async (said: string) => {
+      const row = PlayerFrame.of(s.campaign).rows.find(r => r.choice.name.includes(said))!;
+      return Serials.shown(s.campaign, (await s.command({ key: row.choice.id, act: row.action.id })).result).serial;
+    };
+    expect(await does('Take the ring corridor')).toBeUndefined();
+    expect(await does('the Comet')).toBeUndefined();
+    const put = await does('Watch Westernesse');
+    expect([put, Serials.of(put)?.title]).toEqual(['a_fever_on_the_green', 'A fever on the green']);
+  });
+});

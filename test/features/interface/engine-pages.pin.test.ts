@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { OpeningPages } from '../../../src/creation/opening-pages';
+import { SerialPage } from '../../../src/creation/serial-page';
 import { Identity } from '../../../src/presentation/identity';
 import { TerminalCreation } from '../../../src/cli/terminal-creation';
 import { TerminalPlay } from '../../../src/cli/terminal-play';
@@ -29,8 +30,8 @@ describe('Interface › Pages the engine draws', () => {
     const page = OpeningPages.title(kept);
     expect(page.rows.map(r => r.id)).toEqual(['begin', 'continue']);
     expect(page.hints).toEqual({ backdrop: 'embers', heading: 'hero' });
-    // And its rail (OR-4850): Options and the encyclopedia, the engine's rows with their own acts, apart from its rows.
-    expect(page.rail).toEqual([OpeningPages.tools, OpeningPages.book]);
+    // And its rail (OR-4850, DR-393): the serial, Options and the encyclopedia, the engine's rows with their own acts.
+    expect(page.rail).toEqual([SerialPage.mark, OpeningPages.tools, OpeningPages.book]);
     // Its line under the name, the engine's words (OR-529), drawn under the heading; the studio's emblem the column's
     // sigil over the name (OR-7192: the owner, 2 December, "a purely graphic emblem or sigil at the top").
     expect(page.line).toBe(Identity.line);

@@ -218,6 +218,8 @@ export interface Frame {
   // The weather and the light of the moment, from the world's state (Atmospheres.of): the hint a client draws and
   // sounds them by, the same for every client.
   atmosphere?: Atmosphere;
+  // The episode of the serial the act just done put on (Serials.shown, DR-393), which the client opens.
+  serial?: string;
 }
 
 export type Request =
@@ -238,6 +240,8 @@ export type Request =
   | { kind: 'beginning'; kept?: string }
   // For automation: answered once nothing is under way (a country drawn ahead, a start made ready: EngineHost.idle).
   | { kind: 'idle' }
+  // An episode of the serial, staged moment by moment (SerialStage), the title's own where none is named: a Serial.
+  | { kind: 'serial'; id?: string }
   // Making a life, as the engine holds it: where it stands, or a choice at a step and where it then stands (see
   // EngineCreation); and setting out as it stands, the start the page's Begin asks.
   | { kind: 'creation'; step?: import('./creation-flow').CreationChoice; value?: string }

@@ -28,7 +28,7 @@ const app = (phase = 'title', frame?: Frame) => {
     props: { query: new URLSearchParams() }, setState: (p: { phase?: string; entry?: string }) => {
       did.push(p.entry ? `entry ${p.entry}` : `phase ${p.phase}`); },
     opening: { kept: () => kept, where: () => ({ kept: 's0' }), way: call('way'), anew: call('anew'),
-      beginAs: call('beginAs'), again: call('again'), quit: call('quit'), title: call('title') } };
+      beginAs: call('beginAs'), again: call('again'), quit: call('quit'), title: call('title') }, engine: { request: () => Promise.resolve(null) } };
   return page as unknown as ReaderApp & { did: string[] };
 };
 describe('a row before play', () => {
@@ -36,8 +36,8 @@ describe('a row before play', () => {
     expect(pages.flatMap(([at, p]) => p.rows.filter(r => !r.act?.kind).map(r => `${at}: ${r.id}`))).toEqual([]);
     const acts = (p: { rows: { act: PageAct }[] }) => p.rows.map(r => r.act);
     expect(acts(OpeningPages.title(kept))).toEqual([{ kind: 'new' }, { kind: 'continue' }]);
-    // And its rail's (OR-4850): Options, and the encyclopedia's first page.
-    expect(acts({ rows: [...OpeningPages.title(kept).rail!] })).toEqual([{ kind: 'options' },
+    // And its rail's (OR-4850): the serial (DR-393), Options, and the encyclopedia's first page.
+    expect(acts({ rows: [...OpeningPages.title(kept).rail!] })).toEqual([{ kind: 'serial', to: 'on' }, { kind: 'options' },
       { kind: 'read', href: 'encyclopedia/index.html' }]);
     expect(acts(OpeningPages.begin())).toEqual([{ kind: 'begin', how: 'build' }, { kind: 'begin', how: 'set-out-now' },
       { kind: 'title' }]);
@@ -61,7 +61,7 @@ describe('a row before play', () => {
     // The encyclopedia's front door over the page in both (EncyclopediaOverlay), never a window of its own.
     for (const row of [...title.rows, ...title.rail!]) { PageActs.take(painted, row)(); }
     for (const row of [...ZxPages.title(zx).rows, ...ZxPages.title(zx).rail!]) { row.go(); }
-    expect(painted.did).toEqual(['anew', 'way continue', 'phase options', 'entry encyclopedia/index.html']);
+    expect(painted.did).toEqual(['anew', 'way continue', 'phase serial', 'phase options', 'entry encyclopedia/index.html']);
     expect(zx.did).toEqual(painted.did);
     const begun = app('begin'), zxBegun = app('begin');
     for (const row of BeginMenu.rows(begun)) { row.go(); }
