@@ -9,6 +9,7 @@ import { Days } from './days'; import { Answers } from './answers';
 import { NightSkies } from './night-skies';
 import { RuleWords } from './rule-words';
 import { ModuleWriter, ObservationText, EntityIndex, Delta } from 'kyr-lang';
+import { SpellActs } from '../campaign/spell-act';
 
 export type Voiced = NonNullable<CampaignEvent['voiced']>[number];
 // What the company is told of what a command made happen, in the voice tables' words: chosen for the moment, never
@@ -107,7 +108,10 @@ export class Telling {
     if (tool) { return [{ kind: 'feat', object: tool.args[1]!, command: event.action }]; }
     const skill = needs.find(r => byId.get(r.args[1]!)?.type === 'capability');
     if (!skill) { return []; }
-    const by = this.featBy(campaign, skill.args[1]!);
+    // With a spell (SpellActs), whoever cast it did it; one the spell itself did is told as the cast, no hand's work.
+    const cast = SpellActs.read(event.action)?.cast;
+    if (cast?.tried) { return []; }
+    const by = cast ? this.other(campaign, cast.caster) : this.featBy(campaign, skill.args[1]!);
     return [{ kind: 'feat', object: skill.args[1]!, command: event.action, ...by ? { actor: by } : {} }];
   }
   // The tools a feat is told by, where the company carries one (data/voice/feat.json's lines for them).
@@ -123,8 +127,12 @@ export class Telling {
     const company = campaign.playerActor ?? 'party', world = campaign.world;
     const bringing = world.related('brings').filter(r => r.args[1] === skill).map(r => r.args[0]!)
       .filter(m => world.test(ModuleWriter.call('memberOf', m, company)));
-    const lead = campaign.readout.partyIds[0], you = campaign.module.entities.find(e => e.creatureId === lead)?.id;
-    return !bringing.length || (you && bringing.includes(you)) ? undefined : bringing[0];
+    return bringing.some(m => !this.other(campaign, m)) ? undefined : bringing[0];
+  }
+  // One of the company, where it is not the one who plays.
+  private static other(campaign: CampaignView, member: string): string | undefined {
+    const lead = campaign.readout.partyIds[0];
+    return campaign.module.entities.find(e => e.creatureId === lead)?.id === member ? undefined : member;
   }
   // Whoever the company has had to do with before: followed by, travelled with, spoken to, greeted, or come to know as
   // they put in a word of their own (Thea from the fire, who had then said "A new face": OR-10824). Someone met

@@ -38,7 +38,8 @@ export interface Grouped {
   members: Map<string, Act[]>; camp: Act[]; unplaced: Act[];
 }
 // A legal command, or one the company could make with a skill it lacks (wanting says which), and who it needs.
-export interface Row { choice: PublicChoice; action: Operator; wanting?: string; by?: string[] }
+// cast: the spell cast for it, by whom, and what it spends (SpellWords.aside).
+export interface Row { choice: PublicChoice; action: Operator; wanting?: string; by?: string[]; cast?: string }
 export interface GroupingContext {
   names: Names; prices: Map<string, number>; present: Set<string>; passageOf: Map<string, string>;
   fees?: Map<string, number>; several?: Set<string>;

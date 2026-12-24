@@ -437,7 +437,8 @@ export class GlanceStage {
     if (!kids.length || kids.length > 3 || !kids.every(k => k.command && !k.disabled && !k.children && alone(k))) { return [a]; }
     return kids.map(k => {
       const kid: Promoted = { ...a, choice: k.id, label: alone(k)!, command: k.command! };
-      delete kid.note;
+      // Of what it is led for, nothing is its own to say, but the spell cast for it (Choice.cast).
+      if (k.cast) { kid.note = k.cast; } else { delete kid.note; }
       return kid;
     });
   }

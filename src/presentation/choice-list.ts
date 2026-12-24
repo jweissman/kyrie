@@ -22,7 +22,8 @@ export interface Choice {
   id: string; label: string; tone: Tone;
   // act: the grounded act its row carries (row.action.id), which a client sends with the command (OR-8750).
   command?: string; act?: string; children?: Choice[];
-  note?: string; about?: string; risk?: boolean; minutes?: number; disabled?: string; gutters?: string;
+  // cast: the spell cast for it, by whom and what it spends (Act.cast), which its note says too.
+  note?: string; cast?: string; about?: string; risk?: boolean; minutes?: number; disabled?: string; gutters?: string;
   roused?: string;
   // What it is called standing alone, out of its group (see Act.alone); what it is said as apart from the words
   // joined before it by a dash, a way's or a group's ("Look at the corn-store padlock" of "To the old corn-store — look
@@ -323,10 +324,11 @@ export class ChoiceList {
     // One that cannot be made now says why beneath it (the coin it costs, the skill it wants), not that no one can.
     // Of a fight only failing would bring on, that it would be one: its odds are the check's, said on the row.
     const odds = a.reckoned ? a.reckoned.failed ? 'a fight if it fails' : this.chances[a.reckoned.danger] : '';
-    const note = a.disabled ? '' : [priced, span, a.by?.join(', '), odds, a.ground].filter(Boolean).join(' · ');
+    const note = a.disabled ? '' : [priced, span, a.cast, a.by?.join(', '), odds, a.ground].filter(Boolean).join(' · ');
     const about = [a.about, a.reckoned?.text].filter(Boolean).join(' ');
     return { id, label, tone, ...(a.command ? { command: a.command } : {}), ...a.act ? { act: a.act } : {},
-      ...(note ? { note } : {}), ...a.costs ? { costs: a.costs } : {}, ...a.decides ? { decides: true } : {},
+      ...(note ? { note } : {}), ...a.cast && !a.disabled ? { cast: a.cast } : {},
+      ...a.costs ? { costs: a.costs } : {}, ...a.decides ? { decides: true } : {},
       ...(a.minutes ? { minutes: a.minutes } : {}), ...(about ? { about } : {}),
       ...(a.risk ? { risk: true } : {}), ...(a.gutters ? { gutters: a.gutters } : {}),
       ...(a.roused ? { roused: a.roused } : {}), ...(a.sways ? { sways: true } : {}),

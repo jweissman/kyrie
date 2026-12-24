@@ -78,11 +78,12 @@ export class ThingAsked {
     // And what that act asks before it is done (Grave.asks), so that the question finds it armed when chosen once
     // (ArmedRow) and no client does it at one press (OR-8715: the statue's Break, pressed in the lens, armed again and
     // again, never said nor done).
-    const { grave, risk, about, marks } = kid;
+    // And the spell cast for it, said beside it (Choice.cast).
+    const { grave, risk, about, marks, cast, note } = kid;
     // In the engine's words for it standing alone (Doable's: "Collect a silver penny for Sibyl", as the page says it),
     // never the act's bare word under its thing ("Take": the census's rest phantoms, OR-8098).
     const thing = { ...c, drawnAs: kid.id, label: row.called ?? row.label ?? kid.label, command: kid.command!,
-      ...grave ? { grave } : {}, ...risk ? { risk } : {},
+      ...cast ? { cast, ...note ? { note } : {} } : {}, ...grave ? { grave } : {}, ...risk ? { risk } : {},
       ...about ? { about } : {}, ...marks?.length ? { marks } : {} };
     delete thing.children;
     return thing;

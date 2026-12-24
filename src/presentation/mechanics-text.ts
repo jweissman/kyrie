@@ -104,9 +104,10 @@ export class MechanicsText {
   // What using an ability spends, in a few words: "1st-level slot", "cantrip", "2 power points", or nothing.
   static price(ability: ArenaAbility): string {
     const level = ability.spell?.level ?? 0;
-    return level ? `${['1st', '2nd', '3rd'][level - 1] ?? `${level}th`}-level slot` : ability.spell ? 'cantrip'
+    return level ? MechanicsText.slot(level) : ability.spell ? 'cantrip'
       : ability.cost ? MechanicsText.points(ability.cost) : '';
   }
+  static slot(level: number): string { return `${['1st', '2nd', '3rd'][level - 1] ?? `${level}th`}-level slot`; }
   // The summary followed by what each condition it applies does.
   static full(ability: ArenaAbility, actor?: Record<string, number>, told?: Told): string {
     const t = this.ability(ability, actor, told);
