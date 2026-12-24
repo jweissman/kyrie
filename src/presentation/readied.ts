@@ -1,20 +1,35 @@
 import type { Promoted, Why } from './glance-types';
+import { Promotion, type Candidate } from './promotion';
 
-// A hard fight ahead comes after what makes a company ready for it (OR-11151, DR-397): where the page would lead first
-// into one its row asks of again (Marks.asks: it could be lost, or the one who plays could fall), a fight here that
-// should be won leads before it, and else another way on not yet taken with no such fight along it. Nothing is taken
-// off the page, and the aim's way stands next. A thief of the first level and her friend had been led past the
-// beetles they would easily beat, a level down into the restless dead, and on by the hardest of three doors; she fell
-// so within forty moves on each of three countries.
+// A hard fight ahead, or a snare across the way, comes after what makes a company ready for it (OR-11151, DR-397):
+// where the page would lead first by a way its row asks of again (Marks.asks: the fight could be lost, or the one who
+// plays could fall; or a snare lies on it), what is safe to do at the snare leads before it (a close look, then what
+// the look taught); else a fight here that should be won; else another way on not yet taken with neither along it; else
+// what is safe to do at a snare on another way. Nothing is taken off the page, and the aim's way stands next. A thief
+// of the first level and her friend had been led past the beetles they would easily beat, a level down into the
+// restless dead, and on by the hardest of three doors; she fell so within forty moves on each of three countries. And
+// one alone in the old workings, with eight hit points, was led first through a glyph said to do about seven, the
+// close look at it on no row led.
 export class Readied {
   private static readonly on: ReadonlySet<Why> = new Set(['named', 'toward', 'deeper', 'unvisited', 'onward']);
-  static led(acts: Promoted[]): Promoted[] {
+  private static readonly crossing: ReadonlySet<string> = new Set(['go', 'risk']);
+  static led(acts: Promoted[], cands: readonly Candidate[] = []): Promoted[] {
     const [first, ...rest] = acts;
-    if (!first?.exit || first.continues || !this.hard(first)) { return acts; }
-    const before = rest.find(a => a.why === 'danger' && this.fought(a) && !this.hard(a))
-      ?? rest.find(a => !!a.exit && this.on.has(a.why) && !this.hard(a));
-    return before ? [before, ...acts.filter(a => a !== before)] : acts;
+    if (!first?.exit || first.continues || !this.asks(first)) { return acts; }
+    const before = this.safe(first, cands)
+      ?? rest.find(a => a.why === 'danger' && this.has(a, 'fight') && !this.asks(a))
+      ?? rest.find(a => !!a.exit && this.on.has(a.why) && !this.asks(a))
+      ?? rest.map(a => this.safe(a, cands)).find(a => !!a);
+    return before ? [before, ...acts.filter(a => a.choice !== before.choice)].slice(0, Promotion.all) : acts;
   }
-  private static fought(a: Promoted): boolean { return a.marks.some(m => m.kind === 'fight'); }
-  private static hard(a: Promoted): boolean { return a.marks.some(m => m.kind === 'fight' && !!m.ask); }
+  // What can be done at the snare on that way and has not been, going neither by it nor through it.
+  private static safe(a: Promoted, cands: readonly Candidate[]): Promoted | undefined {
+    const c = !a.exit || !this.has(a, 'trap') ? undefined : cands.find(c => c.exit === a.exit && !!c.command
+      && !this.crossing.has(c.does ?? '') && !c.spent && !c.barred && !c.held && !c.marks.some(m => m.ask));
+    return c && Promotion.ledFor(c, 'unlooked');
+  }
+  private static has(a: Promoted, kind: 'fight' | 'trap'): boolean { return a.marks.some(m => m.kind === kind); }
+  private static asks(a: Promoted): boolean {
+    return a.marks.some(m => (m.kind === 'fight' || m.kind === 'trap') && !!m.ask);
+  }
 }

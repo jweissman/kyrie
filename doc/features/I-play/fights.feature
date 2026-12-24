@@ -1023,7 +1023,9 @@ Feature: Fights that cost
     Test: is led to after a fight here that should be won, or else another way on with none
     Status: closed (28 Dec): a first-level thief and her friend, going as the page led, passed fights they would easily win,
       went a level down into the restless dead and on by the hardest of three doors, and fell within forty moves on
-      three countries of four; the first quarter's thief stands again (test/features/character/first-hour.pin.test.ts)
+      three countries of four; the first quarter's thief stands again (test/features/character/first-hour.pin.test.ts).
+      One hurt under half below, with nowhere to rest, is led home before the next room (AimHurt). And a snare on
+      the way is looked at closely, and undone by what the look taught, before the page leads through it
 
   @OR-11133 @P1 @requirement
   Scenario: A life meets ten times the fights, and they are harder

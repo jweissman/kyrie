@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from 'bun:test';
 import { PlayTool } from '../src/cli/play-tool';
 import { DangerSense } from '../src/presentation/danger-sense';
+import { Keepers } from '../src/process/keepers';
 import { EntityIndex } from 'kyr-lang';
 import { GoldRounds } from './support/gold-rounds';
 import { HonestPlayer } from './support/honest-player';
@@ -39,7 +40,16 @@ describe('a fight asked of on the way down', () => {
       return asked;
     };
     const { host } = await GoldRounds.begun(13), h = new HonestPlayer(host.played!);
-    for (let n = 0; n < 50 && await h.step(); n++) { /* the page's lead, followed */ }
+    // Asked here of every band a way leads to, as it stands beside the company then: the page asks it of few, since a
+    // company is led by how likely it is to win (DangerSense.shuns).
+    const c = host.played!.campaign, met = new Set<string>();
+    for (let n = 0; n < 50 && await h.step(); n++) {
+      const { exits, party } = h.glanced.screen, stood = party.map(m => m.hp).join();
+      for (const band of exits.flatMap(e => Keepers.bands(c, e.destination.id))) {
+        if (met.has(`${band}|${stood}`)) { continue; }
+        met.add(`${band}|${stood}`); DangerSense.asks(c, band);
+      }
+    }
     expect(said.filter(s => s.asked !== s.whole)).toEqual([]);
     expect(bands.size).toBeGreaterThan(3);
     expect(new Set(said.map(s => s.asked)).size).toBe(2);

@@ -8,11 +8,15 @@ import type { Screen } from './screen-types';
 // The one who plays under half their hit points, the gold's step a way on into somewhere not yet been (OR-10194; the
 // impatient presser's first cold run, P138: at five of sixteen, the gold "down the winze" led into a hollow-stalker and
 // a bear at once). What lies there is not known, so its row cannot say what it risks: a rest here that rests, else a
-// bed to be had, leads first, gold, and says why; with neither, the way on leads as before, its row saying what is
-// known of what waits there. As AimWaits.rested leads a weary company to bed before it sets out.
+// bed to be had, leads first, gold, and says why. As AimWaits.rested leads a weary company to bed before it sets out.
+// Down in a site with neither, or where the step is a journey, the way to a healer or a bed leads, room by room, until
+// they are mended: the way on had led as before, and s0's monk, at two of nine with her friend at four of twelve, was
+// led from the restless dead into the revenant's hall (OR-11151). Elsewhere the way on leads, its row saying what is
+// known of what waits there.
 export class AimHurt {
   static readonly said = 'You are hurt: rest before you go on into what you have not seen.';
-  static rested(actor: string | undefined, screen: Pick<Screen, 'party' | 'exits'>, at: { acts: Promoted[]; cands: Candidate[] }):
+  static rested(actor: string | undefined, screen: Pick<Screen, 'party' | 'exits' | 'path'>,
+    at: { acts: Promoted[]; cands: Candidate[] }, bed: () => Candidate | undefined):
     { acts: Promoted[]; continuance: Continuance } | undefined {
     if (!this.low(actor, screen)) { return undefined; }
     const gold = at.acts.find(a => a.continues), step = gold && at.cands.find(c => c.choice === gold.choice);
@@ -22,11 +26,11 @@ export class AimHurt {
     // Finish the detour at the host before leading back over familiar ground (OR-10347).
     // The host may offer more than one service. Lead the lodging itself through the talk.
     const host = open.find(c => c.leaves?.night);
-    const rest = host ? { ...host, for: host.leaves!.night } : into && !into.visited
-      ? open.find(c => CompanyLodging.mends(c))
-        ?? open.find(c => c.whys.includes('night'))
+    const home = !into || screen.path.some(p => p.kind === 'site');
+    const rest = host ? { ...host, for: host.leaves!.night } : home || !into.visited
+      ? open.find(c => CompanyLodging.mends(c)) ?? open.find(c => c.whys.includes('night')) ?? (home ? bed() : undefined)
       : undefined;
-    if (!rest) { return undefined; }
+    if (!rest || rest.choice === gold!.choice) { return undefined; }
     const others = AimBesides.of(at.acts).filter(a => a.choice !== rest.choice);
     return { acts: Promotion.continued([Promotion.gild(rest), ...others].slice(0, Promotion.all)),
       continuance: { kind: 'gilded', witness: rest.choice, said: this.said, need: true } };

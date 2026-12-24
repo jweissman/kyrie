@@ -34,7 +34,7 @@ const cases: Case[] = [
       'Cross by Seddon’s keeper-line',
       'Hold the chalk causeway against Sergeant Chale']],
   ['tailrace', 'tailrace', 'tailrace', 'sill', 'road', 'holding(actor, tr_herring)',
-    'eefdde78827e246d', [
+    'f1cb81ff31cbf352', [
       'Turn over the flat stone beside the loch road',
       'Offer the blank coin as a mill token',
       'Show the company’s place on the Ash board',
@@ -67,7 +67,7 @@ const cases: Case[] = [
       'Carry Hesper’s hush-stone through the salt watch',
       'Break Deacon Lo’s watch at the salt road']],
   ['warmwall', 'warmwall', 'warmwall', 'cold_wheel', 'road', 'holding(actor, wm_maul)',
-    '896fea04ca560e9e', [
+    '44aa38e646063483', [
       'Pull the old wedge from the cold wheelhouse door',
       'Offer the old bath coin as a place in the queue',
       'Show the company’s place on the Ash board',
@@ -91,7 +91,7 @@ const cases: Case[] = [
       'Use Nan’s tide-table to cross below Wyle’s board',
       'Keep Sergeant Wyle from closing the causeway']],
   ['windfall', 'windfall', 'windfall', 'sluice_house', 'road', 'holding(actor, wf_sack)',
-    '801fbb5221e79110', [
+    '0bfc6bb72fe6b985', [
       'Turn the stone beneath the sluice-house lintel',
       'Offer the blank coin as the old tide-gate toll',
       'Show the company’s place on the Ash board',
@@ -205,6 +205,9 @@ async function digest(c: Case): Promise<string> {
 // Re-pinned 28 December (OR-10997: a row of the one who plays leaves them out or says "you"), each compared path by
 // path against the commit before: the five with companions (skerrow's, the-dorothea's, the-long-man's, thrume's and
 // wrongboat's) moved by one row alone, "Give to Elen" of a companion's thing, now "Take it from Bran".
+// Re-pinned 28 December (OR-11108: one of a band is called by the band's own noun), each compared path by path against
+// the commit before: tailrace's, warmwall's and windfall's moved by their lost fight's telling alone, "Human 5 hits
+// you." now "The mill deserter hits you."; with the foes' names masked each is the same, blow for blow.
 describe('the Ash\'s count, staged in thirteen ways in, plays as it did', () => {
   for (const c of cases) {
     it(`${c[0]}: every way through its count, as the player has it, as before`, async () => {

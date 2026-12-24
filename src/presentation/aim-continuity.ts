@@ -263,7 +263,7 @@ export class AimContinuity {
     const map = at.world.across ? MapEarned.here(campaign, cands) : undefined;
     // Weary with a bed to be had, the bed before the aim's way on (AimWaits.rested, OR-7537).
     return (care && this.interim(at.acts, care)) ?? AimWaits.rested(campaign, screen, at)
-      ?? AimHurt.rested(campaign.playerActor, screen, at)
+      ?? AimHurt.rested(campaign.playerActor, screen, at, () => this.bed(campaign, screen, cands).bed)
       ?? this.early(campaign, at)
       ?? this.lightward(campaign, screen, at) ?? (demand?.continuance.kind === 'gilded' ? demand : undefined) ?? (map && this.gilded(at.acts, map, this.unmapped))
       // Every act that would further it refused now wherever it is done (weary, dark): what stands is said, or the bed

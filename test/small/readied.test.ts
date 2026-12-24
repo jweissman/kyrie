@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Readied } from '../../src/presentation/readied';
 import type { Mark, Promoted, Why } from '../../src/presentation/glance-types';
+import type { Candidate } from '../../src/presentation/promotion';
 
 // What comes before a hard fight ahead (OR-11151, DR-397): of rows as the page leads them, by their own marks.
 const row = (label: string, why: Why, o: Partial<Promoted> = {}): Promoted =>
@@ -24,5 +25,18 @@ describe('a hard fight ahead', () => {
   it('moves nothing where the first row is the aim\'s gold, no way, or no such fight', () => {
     const gold = { ...stair, continues: true as const }, fair = { ...stair, marks: fight('fair') };
     for (const first of [gold, fair, dagger]) { expect(led(first, hall, beetles)[0]).toBe(first.label); }
+  });
+  it('and a snare across the way after what is safe to do at it, or else another way with none', () => {
+    const snare: Mark[] = [{ kind: 'trap', said: 'About 7 harm to whoever goes first.', ask: true } as Mark];
+    const glyph = row('To the adit: risk the glyph', 'unvisited', { exit: 'adit', marks: snare });
+    const act = (label: string, does: string, o: Partial<Candidate> = {}): Candidate =>
+      ({ choice: label, label, command: `${does}(glyph)`, does, exit: 'adit', kind: 'way', whys: [], order: 1, marks: [], ...o }) as Candidate;
+    const risk = act(glyph.label, 'risk', { marks: snare }), look = act('Look closely at the glyph', 'look_closely');
+    const at = (...cands: Candidate[]) => Readied.led([glyph, hall], cands).map(a => a.label);
+    expect(at(risk, look)).toEqual([look, glyph, hall].map(a => a.label));
+    expect(at(risk, { ...look, spent: true })).toEqual([hall, glyph].map(a => a.label));
+    expect(at(risk, { ...look, spent: true }, act('Unsay the glyph', 'change_thing'))[0]).toBe('Unsay the glyph');
+    // And where the way first led has the fight, the look at the snare on the other before either.
+    expect(Readied.led([stair, glyph], [risk, look]).map(a => a.label)).toEqual([look, stair, glyph].map(a => a.label));
   });
 });

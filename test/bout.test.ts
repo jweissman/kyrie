@@ -22,7 +22,7 @@ describe('a bout, and a band that breaks', () => {
     // Reckoned before it, it is said to be a bout (QIS-04: the label misstated what was at stake).
     expect(DangerSense.reckon(j.campaign, 'p__lads')?.text).toContain(DangerSense.bout);
     await j.play('Attack');
-    expect(Bout.hp(j, 'Human').every(n => n > 0)).toBe(true);
+    expect(Bout.hp(j, 'Cawse lad').map(n => n > 0)).toEqual([true, true, true]);
     expect([Bout.holds(j, 'routed', 'p__lads'), Bout.holds(j, 'at', 'p__lads', 'p__slip')]).toEqual([true, true]);
     // What their plea and the author's rule on routed said is on the fight's own page (GOS-13).
     expect(j.latest).toContain('The Cawse lads back off with their hands up');
@@ -44,7 +44,7 @@ describe('a bout, and a band that breaks', () => {
     await j.play('To the lane', 'Attack');
     const end = j.taken.at(-1)!.event.combat.find(e => e.type === 'end');
     expect(end).toMatchObject({ outcome: 'fighters', reason: 'routed' });
-    expect(Bout.hp(j, 'Four footpads').filter(n => n > 0).length).toBe(2);
+    expect(Bout.hp(j, 'Footpad').filter(n => n > 0).length).toBe(2);
     expect(Bout.holds(j, 'routed', 'p__pads')).toBe(true);
   }, 60000);
 
