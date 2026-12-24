@@ -35,19 +35,19 @@ called closed.
 | OR-5350 | 1, 3 | speed | The first and second ways of a new life each settle under 300 ms at both sizes | met: the slowest of the first three ways 236 to 270 ms, asserted there |
 | OR-23 | 1, 3 | speed | From Play to a first frame with no machinery between, for a life made as for one at once | met; the wait that is left is OR-10800 |
 | OR-1138 | 1, 3 | speed | The two largest parts of a world drawn in the page cut; what is left said against 1.5 s | met: the world drawn in the page about 5.8 s, from 6.5; a world made ahead answers a first press inside 1.5 s; what is left is OR-10800 |
-| OR-9665 | 1 | the lead | The engine's held heap under a budget, or its largest holders named | open |
-| OR-8125 | 1 | adventures | A life that follows the page enters an adventure by its second or third expedition, on three seeds | open |
-| OR-149 | 4 | conversation | One excellent conversation in the first town, by play and by reading aloud | open |
+| OR-9665 | 1 | the lead | The engine's held heap under a budget, or its largest holders named | open: waits on the owner's record from the iPad, with OR-9660 |
+| OR-8125 | 1 | adventures | A life that follows the page enters an adventure by its second or third expedition, on three seeds | building (enter-1228): twelve led lives of twelve enter one within a hundred moves there; not landed |
+| OR-149 | 4 | conversation | One excellent conversation in the first town, by play and by reading aloud | met: closed 28 December clause by clause, played on s0, a1 and talirawe; what the blind runs say of it next is theirs |
 | OR-9867 | 4, 7 | blind play | Three runs in a row pass on version 3, each above 60 | open |
-| The 16 P0 and P1 defects no stream held (of 23 live) | 1, 4 | defects 10, speed 4, ways 2 | Each played first, then mended with its spec or closed as gone with the spec that says so | open |
-| OR-10895 | 1, 4 | the lead | A new life begins at its origin, clear in its first five minutes; the oubliette for the perk that means it | open |
-| OR-8633, OR-9686, OR-1977 in part | 4 | the lead | The hero's page (DR-377): one component in creation's last page and the Book, looked at in both sizes | open |
+| The 16 P0 and P1 defects no stream held (of 23 live) | 1, 4 | defects 10, speed 4, ways 2 | Each played first, then mended with its spec or closed as gone with the spec that says so | three P0 or P1 live on main of the supported hour: OR-9660, OR-9665, OR-8125. OR-5320 and OR-4881 left the count by being split (OR-10801, OR-10802), not by being met |
+| OR-10895 | 1, 4 | the lead | A new life begins at its origin, clear in its first five minutes; the oubliette for the perk that means it | building (openings-1228), not landed |
+| OR-8633, OR-9686, OR-1977 in part | 4 | the lead | The hero's page (DR-377): one component in creation's last page and the Book, looked at in both sizes | landed (DR-377): OR-8633 closed; OR-9686's sheet and company of three, and the owner's eye on OR-1977, left |
 | OR-9660 | 1 | the lead, with the owner's record | The hang's boundary read from the owner's iPad, and mended there | open |
 
 Whatever a blind run finds at P0 or P1 comes in as a row of the blind-play stream, named here.
 
-**First builder free:** Explore as a lottery (OR-1200, OR-8560, OR-8736), a loop to choose where the page had wandering.
-**Then:** a fight's threshold of two rows and its page turned across (OR-10899, DR-378), the page alone.
+**Landed beside them:** Explore as a draw into the unknown (OR-8560); a fight's threshold of two rows, its page turned
+across (OR-10899, DR-378); whoever plays is "you" in everything told and on every row (OR-10936, OR-10997, DR-383).
 **The next:** stories decomposed into tables (DR-344, OR-9211), measured by the words no table holds.
 
 **Held:** the five colours as an economy (OR-7715), fatigue as a budget (OR-8737), a shape drawn by Deem (OR-10896), a fight in active time (OR-10930);
@@ -63,10 +63,10 @@ same two runs are played again:
 
 | Cause | Runs | Stream | State |
 |---|---|---|---|
-| The way the story asks for is not on the page: open ways that are no row until the compass is pressed, gold that circles or stops, an aim with no road | both; it ended the careful reader's | ways-1228 (OR-10860 on) | building |
-| What an act did is not told, or what never happened is: a companion gone without a word, a turn spent untold, gear kept after a capture, tags and pronouns not drawn from the one record | both | tell-1228 (OR-10870 on) | building |
-| The story read through a slot, a risk's question cut on its own row | both | phone-1228 (OR-10890, OR-10891, OR-10892) | built |
-| A press for every swing of a long fight | both | phone-1228 (OR-10893, DR-375) | built |
+| The way the story asks for is not on the page: open ways that are no row until the compass is pressed, gold that circles or stops, an aim with no road | both; it ended the careful reader's | ways-1228 (OR-10860 on) | landed; gold the page did not mark as the way on (OR-10910) is on defects-pages-1228 |
+| What an act did is not told, or what never happened is: a companion gone without a word, a turn spent untold, gear kept after a capture, tags and pronouns not drawn from the one record | both | tell-1228 (OR-10870 on) | landed |
+| The story read through a slot, a risk's question cut on its own row | both | phone-1228 (OR-10890, OR-10891, OR-10892) | landed |
+| A press for every swing of a long fight | both | phone-1228 (OR-10893, DR-375) | landed |
 
 ## Readings at the open
 
