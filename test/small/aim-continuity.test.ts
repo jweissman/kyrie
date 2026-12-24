@@ -120,8 +120,9 @@ describe('how the aim followed goes on', () => {
     expect(t.glance.continuance?.kind).toBe('step');
   });
   // Whom the aim is pursued toward has asked something of the company, and nothing else is said to them until it is
-  // answered: their talk leads, in no gold, and the page says why, never that nothing here bears on the aim (OR-8125).
-  it('says that whom it is pursued toward waits for an answer', async () => {
+  // answered; answered, the aim's own question leads again, though the first row of their talk is one asked already
+  // (OR-8125: dropped as asked again, the talk had hidden it, and the page said that nothing here bore on the aim).
+  it('leads to the aim\'s own question again once an answer is given', async () => {
     const t = await Tiny.start(`
       Place house "the house" is room at 0, 0 indoors.
       Person fin "Finnan" at house { Role "the innkeeper". Ancestry human. Peaceable. Pronouns he. }
@@ -142,11 +143,8 @@ describe('how the aim followed goes on', () => {
       Objective asking when not knows(party, cloth) toward fin "Ask {fin} about the cloth.".
       Goal false.`, { horizon: ['inhabitants', 'services'] });
     await t.follow('asking').perform('t__fin_news');
-    const first = t.glance.acts[0]!;
-    expect([first.why, first.label]).toEqual(['answer', 'Talk to Finnan']);
+    expect(t.glance.acts.map(x => [x.why, x.label])).toEqual([['answer', 'Talk to Finnan']]);
     expect(t.gold).toEqual([]);
-    expect(t.glance.continuance).toEqual({ kind: 'led', witness: first.choice,
-      said: 'Finnan waits for your answer first.' });
     await t.perform('t__fin_herbs');
     expect(t.gold.map(a => a.label)).toEqual(['Talk to Finnan']);
   });
