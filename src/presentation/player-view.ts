@@ -4,7 +4,7 @@ import type { Names } from './known-names';
 import { PresentedNames } from './presented-names';
 import { ReadoutReads } from '../campaign/readout-reads';
 import { Crossing } from '../campaign/crossing';
-import { SpellActs } from '../campaign/spell-act';
+import { SpellActs } from '../record';
 import { ContestedOpening } from '../process';
 import { OwnWords } from './own-words';
 import { type Operator, Spatial, type Call, type Entity, type MovementMode, ModuleWriter, World, ObservationText,

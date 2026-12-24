@@ -1,5 +1,5 @@
 import type { CampaignView } from '../campaign-view';
-import type { CampaignEvent } from '../record';
+import { type CampaignEvent, SpellActs } from '../record';
 import { Happenings, type Happening } from './happening';
 import { Voice, type VoiceLine } from './voice';
 import { VoiceContext } from './voice-context';
@@ -9,7 +9,6 @@ import { Days } from './days'; import { Answers } from './answers';
 import { NightSkies } from './night-skies';
 import { RuleWords } from './rule-words';
 import { ModuleWriter, ObservationText, EntityIndex, Delta } from 'kyr-lang';
-import { SpellActs } from '../campaign/spell-act';
 
 export type Voiced = NonNullable<CampaignEvent['voiced']>[number];
 // What the company is told of what a command made happen, in the voice tables' words: chosen for the moment, never

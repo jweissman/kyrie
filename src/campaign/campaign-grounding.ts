@@ -5,7 +5,7 @@ import { Crossing } from './crossing';
 import { Membership } from './membership';
 import type { Campaign } from './campaign';
 import { type Bodies, SpellAnswers } from './spell-answers';
-import { SpellActs } from './spell-act';
+import { SpellActs } from '../record/spell-act';
 
 // A campaign's actions grounded on demand: its operators, made again only when its module, its actions, its entities
 // or its controllers change; and the actions open to the player, worked out once for each world. A thing given the

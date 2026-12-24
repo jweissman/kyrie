@@ -1879,7 +1879,7 @@
     "test/small/open-never-a-room.test.ts": 450,
     "test/small/opened-borne.test.ts": 785,
     "test/small/opened-box.test.ts": 734,
-    "test/small/opened-by-art.test.ts": 1001,
+    "test/small/opened-by-art.test.ts": 2222,
     "test/small/opener-command.test.ts": 837,
     "test/small/opening-drawn.test.ts": 4575,
     "test/small/opening-goes-on.test.ts": 325,
@@ -2763,6 +2763,7 @@
     "test/small/mill-colours.test.ts": 8344,
     "test/small/scene-questions.test.ts": 2729,
     "test/mill-dead-ends-b.test.ts": 1500000,
-    "test/small/calendar.test.ts": 400
+    "test/small/calendar.test.ts": 400,
+    "test/small/spell-asked-for.test.ts": 4051
   }
 }

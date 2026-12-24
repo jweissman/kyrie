@@ -75,7 +75,7 @@ export interface Act {
   ground?: string;
   // Who in the company makes it possible (the one with the skill it needs), or why it cannot be done.
   by?: string[]; disabled?: string;
-  // The spell cast for it, by whom, and what it spends (SpellWords.aside).
+  // The spell cast for it, by whom, and what it spends (SpellWords.cast).
   cast?: string;
   // The names of what it is done to or with, to tell it from another choice that reads the same.
   bound?: string[];

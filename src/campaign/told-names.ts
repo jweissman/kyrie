@@ -3,7 +3,7 @@ import { Interruption, type BrokenBy } from './interruption';
 import { CommandResolutions } from './command-resolution';
 import type { Campaign } from './campaign';
 import { Membership } from './membership';
-import { SpellActs } from './spell-act';
+import { SpellActs } from '../record/spell-act';
 
 // The places a command's telling named, kept with it in the history (CampaignEvent.places): the lead it gave, by the
 // entity its words were written with ({region__s1_taproom}), never by finding a name in its words. Its act's words (a

@@ -738,14 +738,40 @@ Feature: Spellcasting
 
   @OR-11101 @P1 @requirement
   Scenario: A spell that answers what an obstacle asks for is offered where it is asked
-    Wanted: An obstacle asks for a capability (lockwork, brawn, light, a climb, woodcraft, lore: some two hundred and
-      thirty places ask one today); a spell may say which it answers and for how long. Wherever the capability is asked
-      and nobody of the company has it, the spell stands as a way beside the others, saying what it costs, and casting
-      it does the act. One rule, no line a spell and no author's edit at the place. Acceptance: Knock, a climb and a
-      reading of old letters cast at places written before them; some twenty-five of the SRD's spells for use outside a
-      fight (spider climb, jump, levitate, feather fall, mage hand, detect secret doors, find traps, water breathing,
-      speak with animals and the like) defined by it; over led lives with a caster, a spell cast outside a fight in most
-      | the owner, 28 December (asks/2026-12-24-content-push.md)
+    Wanted: An act that asks for a skill nobody of the company has (lockwork, lore) stands live where it stood shut, once
+      one of them has ready a spell that answers it: the act's own title, and beside it who casts what and what it
+      spends. One press casts it and does the act, both in the record. What a spell answers is read from its effects,
+      with no line a spell and no author's edit at the place | the owner, 28 December
+      (asks/2026-12-28-content-push.md)
+    Spec: test/small/spell-asked-for.test.ts
+    In: a spell for what an act asks
+    Test: lends the skill: the act by its own title, who casts what and what it spends beside it, one press for both
+    Status: closed (28 Dec): SpellAnswers reads what a spell would write (a condition that brings the skill, a verb
+      tried that wants it) and offers the act with its cast (SpellActs), tried first on a copy of the company; a cast
+      that leaves the act impossible is not offered, and a spell known and not ready is said in the shut words. The
+      spells themselves are OR-11120, a way's climb and a fight brought on are OR-11121
+    When: M22-beta, Game
+
+  @OR-11120 @P1 @requirement
+  Scenario: The SRD's spells for use outside a fight answer what the country asks
+    Wanted: Three spells answer anything today (Light, Knock, Comprehend Languages), and some two hundred and thirty
+      places ask for a skill. Acceptance: some twenty-five of the SRD's spells for use outside a fight (spider climb,
+      jump, levitate, feather fall, mage hand, detect secret doors, find traps, water breathing, speak with animals and
+      the like) defined by what they lend or try, in the catalogue alone; over led lives with a caster, a spell cast
+      outside a fight in most | split from OR-11101, 28 December (asks/2026-12-28-content-push.md)
     Status: open (28 Dec)
-    How: capable(actor, x) answered by a spell ready to cast, as a perk or a tool answers it now; OR-9741's other half
+    How: a condition that grants the skill for as long as the spell lasts, or a verb it tries and what that verb needs
+      (Initially Assert needs(opening, lockwork)); SpellAnswers does the rest
+    When: M22-beta, Game
+
+  @OR-11121 @P2 @requirement
+  Scenario: A way that asks a skill, and an act that brings on a fight, are answered by a spell too
+    Wanted: A way that asks for a climb says what it needs on its own row and is read apart from the acts, and a fight is
+      drawn up before the act that brings it on is settled, so that a cast for either would come too late; neither is
+      offered with a spell yet. Acceptance: a way shut for want of a skill is gone by with the spell cast for it, at one
+      press, saying who casts it and what it spends; an act that brings on a fight is offered so with the cast made
+      before the first blow | split from OR-11101, 28 December
+    Status: open (28 Dec)
+    How: SkillAsks reads go beside the rest, as SkillReading's uses do; the cast settled before the battle is drawn up
+      (Campaign.execute), not in settle
     When: M22-beta, Game

@@ -1,6 +1,6 @@
 import { Transitions, type Invocation, type Operator, type Transition, type TransitionContext, type World }
   from 'kyr-lang';
-import { SpellActs } from './spell-act';
+import { SpellActs } from '../record/spell-act';
 
 // The host's acts run through Kyr's transition IR
 // (packages/kyr-lang/doc/design/ground-up-kyr.md (archived: docs-prune-2026-12-28) §5 and §19, step 8;

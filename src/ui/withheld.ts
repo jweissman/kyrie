@@ -2,6 +2,7 @@ import type { CampaignView } from '../campaign-view';
 import type { Row } from '../presentation/grouping-types';
 import { SkillReading, type Wanting } from '../presentation/skill-reading';
 import { SpellWords } from '../presentation/spell-words';
+import { Spells } from '../process';
 import { CoinReading } from '../presentation/coin-reading';
 import { RefusalReading, FullReading } from '../presentation/refusal-reading';
 
@@ -30,8 +31,8 @@ export class Withheld {
   }
   // Of an act a spell is cast for (SpellAnswers), its cast: who casts what, and what it spends.
   private static cast(campaign: CampaignView, r: Row): Pick<Row, 'cast'> {
-    const cast = SpellWords.aside(campaign, r.action);
-    return cast ? { cast } : {};
+    const cast = Spells.cast(campaign, r.action);
+    return cast ? { cast: SpellWords.cast(cast) } : {};
   }
   // "Can use it now", not "has": a bard senseless after a fight had been said not to have persuasion (round 8, N).
   static wanting(w: Wanting): string {
