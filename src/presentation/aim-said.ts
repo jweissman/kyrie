@@ -22,6 +22,16 @@ export class AimSaid {
     const parts = followed.parts ?? [], done = parts.filter(p => p.done).length;
     return `${this.short(followed.text)}${parts.length > 1 ? ` · ${done} of ${parts.length} done` : ''}`;
   }
+  // The aim followed where there is room for its words (the party's aside, DR-382): its first sentences, as many as
+  // room holds, and how far along it is, where its parts are counted.
+  static roomy(screen: Screen, room = 130): { text: string; parts?: string } | undefined {
+    const followed = screen.aims?.find(a => a.followed);
+    if (!followed) { return undefined; }
+    const parts = followed.parts ?? [], [first = '', ...rest] = followed.text.split(/(?<=[.!?])\s+/);
+    let text = first;
+    for (const s of rest) { if (`${text} ${s}`.length > room) { break; } text = `${text} ${s}`; }
+    return { text, ...parts.length > 1 ? { parts: `${parts.filter(p => p.done).length} of ${parts.length} done` } : {} };
+  }
   // An aim by its first clause, as a title: what the aim is, before what it says of it.
   static title(aim: string): string {
     return /^[^,;:.!?]+/.exec(aim)?.[0]?.trim() ?? aim;

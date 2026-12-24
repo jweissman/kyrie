@@ -74,13 +74,12 @@ export class ZxPages {
     const page = BeginMenu.page(app);
     const rows: ZxRow[] = BeginMenu.rows(app).map(r => ({ id: r.id, label: r.label, go: r.go,
       ...r.press ? { press: r.press } : {}, ...r.say ? { say: ZxPages.plain(r.say) } : {} }));
-    // Back from the game's page is to the game as it stood (OR-4480); from the others, to the title.
-    const back = page.id === 'game' && app.state.frame ? () => app.setState({ phase: 'play' })
-      : page.id === 'ball' ? () => PageActs.send(app, OpeningPages.backTo(app.state.ball?.from ?? 'game')) : app.opening.title;
-    // The game's own page and the crystal ball's drawn whole, never paged (five rows since the ball joined the way
-    // out: Save and quit had gone behind a More…).
+    // Back from the crystal ball is to where it was opened from; from the others, to the title.
+    const back = page.id === 'ball' ? () => PageActs.send(app, OpeningPages.backTo(app.state.ball?.from ?? 'aside'))
+      : app.opening.title;
+    // The crystal ball's drawn whole, never paged.
     return { kind: 'page', id: page.id, title: ZxPages.plain(page.ask), rows, lit: 0, back,
-      ...page.id === 'game' || page.id === 'ball' ? { paged: true } : {},
+      ...page.id === 'ball' ? { paged: true } : {},
       ...page.hints.backdrop ? { backdrop: page.hints.backdrop } : {},
       lines: [...(page.report ?? []).map(t => ({ text: ZxPages.plain(t), kind: 'told' })),
         ...page.line ? [{ text: page.line }] : []] };
@@ -91,7 +90,7 @@ export class ZxPages {
     const frame = app.state.frame, read = !!frame && Surfaces.has(frame.screen, 'the_encyclopedia');
     const page = OpeningPages.options(app.state.options, !!frame, read, !!app.state.authoring);
     const rows = page.rows.map(row => ZxPages.option(app, row));
-    const back = frame ? app.pause : () => app.setState({ phase: 'title' });
+    const back = frame ? () => app.setState({ phase: 'play' }) : () => app.setState({ phase: 'title' });
     return { kind: 'page', id: 'options', title: page.ask, rows, lit: 0, back,
       lines: [{ text: `${Identity.spoken(Identity.named(app.props.query).game)}, build ${Build.commit}`, kind: 'line' },
         { text: ZxConsole.rom, kind: 'line' }],

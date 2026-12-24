@@ -1,3 +1,4 @@
+import { AsideStands } from '../aside-stands';
 import { useEffect, useState, type Dispatch, type SetStateAction } from 'react';
 
 // The Spectrum's screen as a grid of character cells (the owner, 29 November: "make the image take up the entire
@@ -37,12 +38,12 @@ export class ZxGrids {
     return grid;
   }
   // Measured again when the window resizes, and when Options' size changes the page's zoom (data-size), which resizes
-  // nothing a resize observer sees.
+  // nothing a resize observer sees, or the party's aside takes or gives back its width (data-aside).
   static watch(set: Dispatch<SetStateAction<ZxGrid>>): () => void {
     const again = ZxGrids.again.bind(ZxGrids, set);
     const watch = new ResizeObserver(again), sized = new MutationObserver(again);
     watch.observe(document.documentElement);
-    sized.observe(document.documentElement, { attributes: true, attributeFilter: ['data-size'] });
+    sized.observe(document.documentElement, { attributes: true, attributeFilter: ['data-size', 'data-aside'] });
     return ZxGrids.unwatch.bind(ZxGrids, watch, sized);
   }
   static again(set: Dispatch<SetStateAction<ZxGrid>>): void { set(g => ZxGrids.same(g, ZxGrids.now())); }
@@ -58,7 +59,7 @@ export class ZxGrids {
   static now(): ZxGrid {
     if (typeof innerWidth !== 'number') { return ZxGrids.of(1280, 800, 1); }
     const z = Number(getComputedStyle(document.documentElement).getPropertyValue('--z')) || 1;
-    return ZxGrids.of(innerWidth / z, innerHeight / z, (devicePixelRatio || 1) * z);
+    return ZxGrids.of(innerWidth / z - AsideStands.taken(), innerHeight / z, (devicePixelRatio || 1) * z);
   }
   // The box of words, in one place on every page (the owner, 29 November: "We shouldn't flip between full screen menus
   // and side menus; let's choose one menu style and stick to it"; OR-3053): on a phone the whole width at the foot (the

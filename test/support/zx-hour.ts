@@ -1,5 +1,6 @@
 /// <reference lib="dom" />
 import type { Page } from 'playwright-core';
+import { Rail } from './rail';
 import { ZxWalk, type ZxWalkRow } from './zx-walk';
 
 // The Spectrum's first hour, walked as a player meets it (test/spectrum-hour-browser, scripts/spectrum-sheets): the
@@ -204,7 +205,8 @@ export class ZxHour {
     await this.look('a thing sold');
     await this.find(/^Back$/);
     await this.take(ZxHour.leave);
-    await this.find(/^Yourself/);
+    // Yourself, in the party's aside (DR-382).
+    await Rail.click(this.page, '.aside [data-choice="place:self"]', this.touch);
     await this.look('yourself');
     await this.take(/^Your character/);
     await this.look('the character');

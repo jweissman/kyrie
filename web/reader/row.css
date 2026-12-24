@@ -15,32 +15,32 @@
    - shut: half light, and nothing it does.
    Nothing on the press path changes a box's size or place (IG-08). ---- */
 :root { --row-hover: 7%; --row-lit: 13%; --row-press: 26%; --row-out: 140ms; }
-:root :is(.shell, .world-page, .talk, .fight, .field-map, .composed) .choice-row.choice-row {
+:root :is(.shell, .aside, .world-page, .talk, .fight, .field-map, .composed) .choice-row.choice-row {
   background-color: transparent; border-color: transparent; outline: none; background-image: none; animation: none;
   transition: background-color var(--row-out) var(--ease), color var(--row-out) var(--ease); }
 /* The mark is one height and one light in every state of the hand, the keys and a press (the owner, 17 November: it
    had grown under the hand and a press; 9 December, OR-8093: it had brightened under the hand). Only what an
    opportunity is (its condition: afar, shut) sets its light. */
-:root :is(.shell, .world-page, .talk, .fight, .field-map, .composed) .choice-row.choice-row > .row-mark {
+:root :is(.shell, .aside, .world-page, .talk, .fight, .field-map, .composed) .choice-row.choice-row > .row-mark {
   transform: none; opacity: .55; transition: none; }
 /* At rest: a row's faint ground, so that it reads as a thing to press and not as a line of text (OR-1135). Set before
    the states below, which it must never outweigh: as one rule of the same weight after them, it had held every row at
    its rest ground lit, pressed and taken alike (OR-4854: the keys' row and a press had shown in the words alone). */
-:root :is(.shell, .world-page, .talk, .fight, .field-map, .composed)
+:root :is(.shell, .aside, .world-page, .talk, .fight, .field-map, .composed)
   .choice-row.choice-row:not(.shut, [disabled], [aria-disabled="true"], .quiet-row, .move.quiet) {
   background-color: color-mix(in oklab, var(--row-tone) 4%, transparent); }
 /* Under the hand: its ground a little deeper in its own tone (a row's colour is never replaced as the hand passes over
    it: the owner, 18 November), its mark untouched (OR-8093). Never while the hand is still on a page that came under
    it (PressGuard's data-still: OR-97, test/press-guard-browser), as it had been until hover came back. */
-:root:not([data-still]) :is(.shell, .world-page, .talk, .fight, .field-map, .composed)
+:root:not([data-still]) :is(.shell, .aside, .world-page, .talk, .fight, .field-map, .composed)
   .choice-row.choice-row:hover:not(.shut, [disabled], [aria-disabled="true"]) {
   background-color: color-mix(in oklab, var(--row-tone) var(--row-hover), transparent); }
 /* Where the keys are, or what is considered. */
-:root :is(.shell, .world-page, .talk, .fight, .field-map, .composed)
+:root :is(.shell, .aside, .world-page, .talk, .fight, .field-map, .composed)
   .choice-row.choice-row:is(.sel, :focus-visible, [data-considered]):not(.shut, [disabled], [aria-disabled="true"]) {
   background-color: color-mix(in oklab, var(--row-tone) var(--row-lit), transparent); color: #fff; transition: none; }
 /* Pressed, taken: deeper, at once. */
-:root :is(.shell, .world-page, .talk, .fight, .field-map, .composed)
+:root :is(.shell, .aside, .world-page, .talk, .fight, .field-map, .composed)
   .choice-row.choice-row:is(:active, [data-taken]):not(.shut, [disabled], [aria-disabled="true"]) {
   background-color: color-mix(in oklab, var(--row-tone) var(--row-press), transparent); color: #fff; transition: none; }
 :root .stage[aria-busy] :is(.choice-row, .act-glyph):not([data-taken]) {
@@ -49,7 +49,7 @@
    as taken (OR-145: a long press done had left the page open to more input). */
 :root .stage[aria-busy], :root .stage[aria-busy] * { pointer-events: none; }
 :root .stage[aria-busy] [data-taken] { cursor: progress; }
-:root :is(.shell, .world-page, .talk, .fight, .field-map, .composed)
+:root :is(.shell, .aside, .world-page, .talk, .fight, .field-map, .composed)
   .choice-row.choice-row:is(.shut, [disabled], [aria-disabled="true"]) { opacity: .5; cursor: default; }
 @media (prefers-reduced-motion: reduce) {
   :root .choice-row.choice-row, :root .choice-row.choice-row > .row-mark {
@@ -72,12 +72,12 @@
 
 /* An emblem beside a row's words (a people's, a calling's, a school's, a spell's school: OR-92), small, in ink: the
    row's own colour, never a tone. */
-:root :is(.shell, .world-page, .talk, .fight, .field-map, .composed) .choice-row > .row-label > .row-glyph {
+:root :is(.shell, .aside, .world-page, .talk, .fight, .field-map, .composed) .choice-row > .row-label > .row-glyph {
   width: 20px; height: 20px; margin: 0 10px -4px 0; fill: none; stroke: currentColor; stroke-width: 1.5; opacity: .85; }
 /* Or a calling's figure, the design system's at its icon size (FigureMark, OR-2512), standing beside the words. */
-:root :is(.shell, .world-page, .talk, .fight, .field-map, .composed) .choice-row > .row-label:has(> .row-figure) {
+:root :is(.shell, .aside, .world-page, .talk, .fight, .field-map, .composed) .choice-row > .row-label:has(> .row-figure) {
   display: flex; align-items: center; gap: 10px; }
-:root :is(.shell, .world-page, .talk, .fight, .field-map, .composed) .choice-row > .row-label > .row-figure { margin: -8px 0; }
+:root :is(.shell, .aside, .world-page, .talk, .fight, .field-map, .composed) .choice-row > .row-label > .row-figure { margin: -8px 0; }
 
 /* ---- Portraits are true circles (OR-504, the owner's playtest of 24 November), wherever a face is drawn small: a
    square box, round, its picture covering it (a beast's whole figure contained on its parchment within the circle).
@@ -97,16 +97,16 @@
 /* ---- Contrast (OR-506): no text faded below its ink. A row that cannot be done now says so in words (its why) and
    is drawn in the meta ink, its mark faint, never the whole row at half its light; a key's figure, a log's earlier
    lines, a colophon and a card's labels in the meta ink; the Book's count a light numeral on the dark. ---- */
-:root :is(.shell, .world-page, .talk, .fight, .field-map, .composed)
+:root :is(.shell, .aside, .world-page, .talk, .fight, .field-map, .composed)
   .choice-row.choice-row:is(.shut, [disabled], [aria-disabled="true"]) { opacity: 1; color: var(--text-meta); }
-:root :is(.shell, .world-page, .talk, .fight, .field-map, .composed)
+:root :is(.shell, .aside, .world-page, .talk, .fight, .field-map, .composed)
   .choice-row.choice-row:is(.shut, [disabled], [aria-disabled="true"]) > .row-mark { opacity: .3; }
-:root :is(.shell, .world-page, .talk, .fight, .field-map) .choice-row.choice-row > .row-key { opacity: 1; color: var(--text-meta); }
+:root :is(.shell, .aside, .world-page, .talk, .fight, .field-map) .choice-row.choice-row > .row-key { opacity: 1; color: var(--text-meta); }
 :root .fight .beat .what.earlier { color: var(--text-meta); }
 :root .options-page .colophon, :root .route-card .rc-facts dt { color: var(--text-meta); }
 /* A row lit or considered stands on a lighter ground: its aside in ink, not dim, so it is not lost on it (OR-506: "Quick
    to any trade" at 3.0:1 on creation's considered row). */
-:root :is(.shell, .world-page, .talk, .fight, .field-map, .composed)
+:root :is(.shell, .aside, .world-page, .talk, .fight, .field-map, .composed)
   .choice-row.choice-row:is(.sel, :focus-visible, [data-considered], :active, [data-taken]) > .row-aside { color: var(--ivory); }
 :root .rail-mark > .unread { background: var(--ivory); box-shadow: 0 0 0 2px rgba(10, 11, 14, .94); }
 /* Words over a painting stand on a scrim: a soft feathered darkening behind the words' region, never a panel, the
@@ -121,12 +121,12 @@
    ink about it; shut stays at half light (above). ---- */
 /* Its weight held whether or not the hand or the keys are on it: let go as they came, a chosen row's words had narrowed
    and could take a line fewer, moving every row under it (OR-6600: a state is drawn by ink and ground alone). */
-:root :is(.shell, .world-page, .talk, .fight, .field-map, .composed) .choice-row.choice-row[aria-current="true"] {
+:root :is(.shell, .aside, .world-page, .talk, .fight, .field-map, .composed) .choice-row.choice-row[aria-current="true"] {
   font-weight: 600; }
-:root :is(.shell, .world-page, .talk, .fight, .field-map, .composed)
+:root :is(.shell, .aside, .world-page, .talk, .fight, .field-map, .composed)
   .choice-row.choice-row[aria-current="true"]:not(.sel, :focus-visible, [data-considered]) {
   box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--row-tone) 34%, transparent); }
-:root :is(.shell, .world-page, .talk, .fight, .field-map, .composed)
+:root :is(.shell, .aside, .world-page, .talk, .fight, .field-map, .composed)
   .choice-row.choice-row[aria-current="true"] > .row-mark { opacity: 1; }
 /* In creation the one chosen stays told apart from the one considered (the external review weighed by the lead,
    1 December, OR-5145: a spell learned and under the keys had read as only under the keys): chosen, its words heavier

@@ -24,7 +24,7 @@ type Glance = NonNullable<Leaf['glance']>;
 // pull": cold play 5, CL-34). The rest an opener's rows each its own, by lens, every row by the command that does it.
 export class RunnerOffer {
   // The rail as every client lists it (RailMarks, OR-8296), the runner's turn's rail.
-  static railed(frame: Framed): { rail?: Railed[] } { return RailMarks.listed(frame); }
+  static railed(frame: Framed): { rail?: Railed[]; aside?: Railed[] } { return RailMarks.listed(frame); }
   // Each row done here with nothing new to give said spent, as the page draws it grey (Glance.spent, OR-6700).
   static greyed<T extends { offer: { primary: Offered[]; rest: Offered[] } }>(out: T, g?: Leaf['glance']): T {
     const spent = new Set(g?.spent ?? []);

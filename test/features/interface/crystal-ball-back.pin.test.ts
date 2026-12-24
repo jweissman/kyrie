@@ -7,14 +7,14 @@ import type { ReaderApp } from '../../../web/reader/reader-app';
 
 // Back returns to the page it came from (the owner's play, 5 December, OR-7620: "I got brought back to a different
 // [page] after clicking hammer → crystal ball (back then brought me to a page I had never seen)"). The title's hammer
-// is Options (OpeningPages.tools); its first row is the crystal ball, whose Back had always opened the game's page.
-// Back is the engine's record of the page the ball was opened from, the same for every client.
+// is Options (OpeningPages.tools); its first row is the crystal ball, whose Back had always opened the game's page
+// (gone since DR-382: the ball is a row of the party's aside, whose Back is play as it stood). Back is the engine's
+// record of the page the ball was opened from, the same for every client.
 const settings = { size: 'usual', rolls: 'shown' } as const;
 // The engine's pages before play, each reached by an act, the ball's remembering the page it was opened from.
 const open = (act: PageAct, at: EnginePage, playing: boolean): EnginePage => {
   switch (act.kind) {
     case 'options': return OpeningPages.options(settings, playing);
-    case 'game': return OpeningPages.game(playing, playing);
     case 'title': return OpeningPages.title();
     case 'ball': return OpeningPages.ball([], playing, undefined, at.id as BallFrom);
     default: throw new Error(`no page for ${act.kind}`);
@@ -34,9 +34,9 @@ describe('Interface › The crystal ball', () => {
       expect(seen).toContain(at.id);
     }
   });
-  it('from the game\'s page, the ball goes back to the game\'s page', () => {
-    const game = OpeningPages.game(true, true), ball = open(row(game, 'ball').act, game, true);
-    expect(back(ball).act).toEqual({ kind: 'game' });
+  it('from the aside\'s foot, the ball goes back to play as it stood', () => {
+    expect(OpeningPages.foot(true).some(r => r.act.kind === 'ball')).toBe(true);
+    expect(back(OpeningPages.ball([], true, undefined, 'aside')).act).toEqual({ kind: 'play' });
   });
   it('in the browser, the ball keeps where it was opened from and its Back goes there', async () => {
     const app = { state: { phase: 'options', options: settings }, opening: { kept: () => undefined },

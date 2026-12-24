@@ -12,7 +12,7 @@ import type { ReaderApp } from '../../../web/reader/reader-app';
 // night: "Can we see the embers in zx somehow? … Ideally it's already expressed as an engine hint ('render this page
 // with these options, plus embers if you have them')"; OR-4490): the engine's backdrop hint (PageHints.backdrop) is
 // drawn by the Spectrum as it is given, the embers where it is 'embers' (the title, New Game) and none elsewhere
-// (Options, the game put away, the game's page), on a canvas of the machine's pixels under the words; and the sparks
+// (Options, the game put away, the crystal ball), on a canvas of the machine's pixels under the words; and the sparks
 // keep its rules: whole cells, between the status line and the console line, risen a cell a tick, slowly, a spark's
 // BRIGHT its own for its life and its ink cooling once, yellow to red, never back (test/small/no-flash holds the
 // flashing).
@@ -30,7 +30,7 @@ describe('Interface › The Spectrum\'s embers', () => {
       expect(drawn(parts))
         .toMatch(/<canvas class="zx-embers" data-region="embers" data-sparks="\d+" aria-hidden="true"/);
     }
-    for (const phase of ['closed', 'game']) {
+    for (const phase of ['closed', 'ball']) {
       const parts = ZxPages.begin(app(phase));
       expect(parts.backdrop).toBe('dark');
       expect(drawn(parts)).not.toContain('zx-embers');

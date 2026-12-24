@@ -18,7 +18,7 @@ Feature: Testing instruments
       copy button"), widened by the owner, 30 November, night ("enable a crystal ball on every platform, and make sure
       you can always reach options (it can just be tucked away in a corner) but it could report useful repro
       information"): on every build (its corner mark; test/features/interface/oracle.pin, whose dev-only scenario
-      changed), a row of the game's own page and of Options (OpeningPages.ball) in the painted page and the Spectrum,
+      changed), a row of the aside's foot (the game's own page then) and of Options (OpeningPages.ball) in the painted page and the Spectrum,
       and the terminal's `game` and `ball`; the engine's report with the last twenty acts, the census (collided,
       pruned, caught, the last error caught) and the start's and decisions' times; Copy the report; Save the game's
       record, which replays to the same digests. Within two presses of every page (crystal-ball.pin's first case)

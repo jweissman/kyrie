@@ -14,7 +14,8 @@ import type { Frame } from '../../src/creation/protocol';
 // is on while its page is the place's question (PlaceAsked.self.on); a lens the page holds open over the scene (Look,
 // Wait, Talk, the compass's places) takes no time and changes no world, and while it is open it is the one on, the
 // person lens's page under it. The rail as the engine lists it says which (RailMarks.of, every client alike), and the
-// page draws its marks pressed by that alone: Yourself had stayed pressed with Look open over its page.
+// page draws its marks pressed by that alone: Yourself had stayed pressed with Look open over its page. Yourself is
+// the party's aside's since 28 December (DR-382), and on there by the same rule (RailMarks.asided).
 const rail: Rail = { fold: 'folded', lenses: ['look', 'wait'], tools: ['compass', 'book'], diamond: [], unfolded: false,
   drawn: false };
 const self = { id: 'place:self', label: 'Yourself', tone: 'company', command: 'focus:page:0', on: true };
@@ -44,19 +45,21 @@ const pressed = async (exploring?: string) => {
   // The diamond is no lens: it unfolds the lenses it holds while one of them is open.
   return [...html.matchAll(/<button[^>]*>/g)].map(m => m[0]).filter(b => !/data-action="lenses"/.test(b))
     .filter(b => /class="[^"]*\bpressed\b/.test(b) || /aria-expanded="true"/.test(b) || /aria-pressed="true"/.test(b))
-    .map(b => /data-part="(\w+)"/.exec(b)?.[1] ?? (/person-mark/.test(b) ? 'person' : '?'));
+    .map(b => /data-part="(\w+)"/.exec(b)?.[1] ?? '?');
 };
 describe('one lens on at a time', () => {
   it('is the lens open over the scene, else the person lens while its page is the question\'s', () => {
     const f = framed as unknown as Framed;
-    expect(RailMarks.on(RailMarks.of(f))).toBe('person');
+    expect(RailMarks.on(RailMarks.of(f))).toBeUndefined();
+    expect(RailMarks.asided(f).find(m => m.on)?.part).toBe('person');
     for (const open of ['look', 'wait', 'go'] as const) {
       const list = RailMarks.of(f, { open });
       expect(list.marks.filter(m => m.on).map(m => m.part)).toEqual([open === 'go' ? 'compass' : open]);
+      expect(RailMarks.asided(f, open).filter(m => m.on)).toEqual([]);
     }
   });
   it('draws one mark pressed on the page, whichever is open', async () => {
-    expect(await pressed()).toEqual(['person']);
+    expect(await pressed()).toEqual([]);
     expect(await pressed('look')).toEqual(['look']);
     expect(await pressed('wait')).toEqual(['wait']);
   });

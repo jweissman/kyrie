@@ -35,6 +35,7 @@ import { SheetCallings } from './contact-sheet-callings';
 import { SheetClasses } from './contact-sheet-classes';
 import { SheetStandings } from './contact-sheet-standings';
 import { SheetWayOut } from './contact-sheet-wayout';
+import { SheetAside } from './contact-sheet-aside';
 import { SheetBallBack } from './contact-sheet-ballback';
 import { SheetBackstage } from './contact-sheet-backstage';
 import { SheetEncyclopedia } from './contact-sheet-encyclopedia';
@@ -63,7 +64,7 @@ export class ContactSheets {
     ['home', SheetHome.walk], ['fight', SheetFight.walk], ['undercroft', SheetUndercroft.walk],
     ['hole', SheetOpenings.walkHole], ['ravine', SheetOpenings.walkRavine], ['coast', SheetOpenings.walkCoast],
     ['oubliette', SheetOpenings.walkOubliette], ['collect', SheetOpenings.walkCollect], ['callings', SheetCallings.walk],
-    ['standings', SheetStandings.walk], ['wayout', SheetWayOut.walk], ['ballback', SheetBallBack.walk], ['backstage', SheetBackstage.walk],
+    ['standings', SheetStandings.walk], ['wayout', SheetWayOut.walk], ['aside', SheetAside.walk], ['ballback', SheetBallBack.walk], ['backstage', SheetBackstage.walk],
     ['sure', SheetSure.walk], ['classes', SheetClasses.walk], ['encyclopedia', SheetEncyclopedia.walk],
     ['character', SheetCharacter.walk], ['sky', SheetSky.walk], ['dark', SheetDark.walk],
     ['lake', SheetLake.walk]];

@@ -91,9 +91,9 @@ export class WorldStage {
                 {frame.leaf.glance ? <GlanceStage.View app={app} draw={draw} apart />
                   : <div className="telling"><Told.Place app={app}
                     here={<PlaceStage.Here app={app} draw={draw} />} /></div>}</>}
-            {panel && <SceneRail.View app={app} draw={draw} />}
+            {panel && <SceneRail.View app={app} />}
           </aside>
-          {resting && !panel && <SceneRail.View app={app} draw={draw} />}
+          {resting && !panel && <SceneRail.View app={app} />}
           {(overworld || !frame.leaf.glance) && <SceneRail.Books app={app} alone onMap={overworld} />}
         </div>
       </article>

@@ -8,7 +8,7 @@ import { ChoiceRow } from './stage/choice-row';
 // are asked for, and anything that went wrong. With the map open they are said over the map, which covers the rest.
 export class Notices {
   private static readonly keys: [string, string][] = [['↑ ↓', 'move between choices'], ['Enter', 'do it'],
-    ['1–9', 'do one at once'], ['Esc', 'put away, or go back'], ['L', 'look: what is at hand'],
+    ['1–9', 'do one at once'], ['Esc', 'put away, or go back; else the party'], ['L', 'look: what is at hand'],
     ['G', 'go: the ways from here'], ['Z', 'wait'], ['M', 'the map'], ['J', 'your notes'],
     ['I', 'what you carry'], ['C', 'the company'], ['H', 'the story so far'],
     ['T', 'in a fight, let a companion fight on their own']];

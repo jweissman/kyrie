@@ -57,11 +57,12 @@ export class TerminalMenus {
       ...s.lens ? { title: `${this.lensSaid[s.lens][0]!.toUpperCase()}${this.lensSaid[s.lens].slice(1)}`, back: 'here' }
         : s.with ? { title: `With ${Typography.plain(s.with)}` } : {},
       keys: { ...keys, o: { command: 'look', said: 'look about' }, ...map,
-        c: { command: 'character', said: 'company' }, a: { command: 'aims', said: 'aims' },
+        p: { command: 'party', said: 'party' }, c: { command: 'character', said: 'company' }, a: { command: 'aims', said: 'aims' },
         s: { command: 'save', said: 'save' } },
       ...s.focus ? { focus: s.focus } : {} };
   }
-  // The rail's marks as keys, in its order (RailMarks): each lens and tool by its key, the person lens's page by y.
+  // The rail's marks as keys, in its order (RailMarks): each lens and tool by its key; and the party's aside's
+  // (DR-382), Yourself by y.
   private static readonly railKeys: Partial<Record<RailPart, [string, Lens | 'map' | 'you']>> = { talk: ['t', 'people'],
     compass: ['g', 'places'], look: ['l', 'things'], wait: ['w', 'time'], map: ['m', 'map'], person: ['y', 'you'] };
   private static marked(s: Scene): Record<string, { command: string; said: string }> {

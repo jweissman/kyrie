@@ -408,10 +408,10 @@ Feature: The title and Play
     Sources: callport-1129, porting OR-2514 onto main (29 Nov)
     When: M22-beta, Game
 
-  Scenario: is the engine's page: Continue, Options, A new life held over a life in play, Save and quit
+  Scenario: is the engine's rows: Options, A new life held over a life in play, Save and quit
     Spec: test/features/interface/way-out.pin.test.ts
     In: Interface › The way out of play
-    Test: is the engine's page: Continue, Options, A new life held over a life in play, Save and quit
+    Test: is the engine's rows: Options, A new life held over a life in play, Save and quit
 
   Scenario: asks once: a new life let go of by the hold opens how it begins, which asks nothing of it again
     Spec: test/features/interface/way-out.pin.test.ts
@@ -423,19 +423,19 @@ Feature: The title and Play
     In: Interface › The way out of play
     Test: is opened by its quiet mark, the engine's row, drawn in play alone and never among the four
 
-  Scenario: lets Escape pass in the Spectrum where its screen has no way back of its own, to the page's (the game's page)
+  Scenario: lets Escape pass in the Spectrum where its screen has no way back of its own, to the page's (the aside)
     Spec: test/features/interface/way-out.pin.test.ts
     In: Interface › The way out of play
-    Test: lets Escape pass in the Spectrum where its screen has no way back of its own, to the page's (the game's page)
+    Test: lets Escape pass in the Spectrum where its screen has no way back of its own, to the page's (the aside)
 
   @OR-4855 @P2 @requirement
-  Scenario: The game's page keeps a Save and quit a browser has no use for
-    Wanted: The game's page keeps a Save and quit a browser has no use for: the title's Quit went for that reason (the
+  Scenario: The aside's foot keeps a Save and quit a browser has no use for
+    Wanted: The aside's foot keeps a Save and quit a browser has no use for: the title's Quit went for that reason (the
       owner, 30 November, night: Quit "makes little sense in a browser game … safe to remove it"; OR-4850), and the
-      game's own page (OpeningPages.game, OR-4480) still offers Save and quit, which puts the game away to a page that
+      foot of the party's aside (OpeningPages.foot, OR-4480, DR-382) still offers Save and quit, which puts the game away to a page that
       says it may be closed; the game is kept as each act is done, so the row does nothing a closed tab would not
     Status: open (30 Nov, title-1130)
-    How: drop it from the game's page in the browser (the terminal keeps its own way out); the closed page with it if
+    How: drop it from the aside's foot in the browser (the terminal keeps its own way out); the closed page with it if
       nothing else leads there; test/features/interface/way-out.pin holds the page's rows
     When: M22-beta, Game
 

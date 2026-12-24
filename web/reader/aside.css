@@ -1,0 +1,121 @@
+/* ---- The party's aside (DR-382; the owner, 28 December): the hamburger in the window's top right corner, and the thin
+   column of dark glass it unfolds. Where the window has the room for both (AsideStands: --scene-least beside --aside-w)
+   it stands beside the scene, which is laid out in the width left of it as in a narrower window; on any other it takes
+   the whole window, its words in one column. One composition: the hour, a large round likeness with the health of whom
+   it shows as the ring about it, the rest of the company, what they go by, the aim, the two rows of play, and the
+   game's own at the foot, quieter than all of them. No box within it; space and three hairlines part it. ---- */
+:root { --aside-w: 360px; --scene-least: 880px; }
+.game-mark { all: unset; box-sizing: border-box; position: fixed; z-index: 60; top: max(4px, env(safe-area-inset-top));
+  right: max(6px, env(safe-area-inset-right)); width: 44px; height: 44px; display: grid; place-items: center;
+  color: var(--dim); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.game-mark:is(:hover, :focus-visible) { color: var(--ivory); }
+.game-mark:focus-visible { outline: 1.5px solid var(--edge-strong); outline-offset: -6px; border-radius: 10px; }
+.game-mark-lines { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round;
+  filter: drop-shadow(0 0 2px rgba(10, 11, 14, .9)); }
+.game-mark > .unread { position: absolute; top: 9px; right: 8px; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--ivory); box-shadow: 0 0 0 2px rgba(10, 11, 14, .94); }
+
+/* Beside it the scene is a narrower window: what is fixed to the window is fixed to the scene (contain), and what is
+   measured of the window's width is measured of what is left. */
+:root[data-aside="beside"] .shell { right: var(--aside-w); contain: layout;
+  --vw: calc(100vw / var(--z, 1) - var(--aside-w)); --menu-w: min(34rem, 42 * var(--vw) / 100);
+  --safe-r: max(10 * var(--vw) / 100, 8px); --safe-l: max(10 * var(--vw) / 100, calc(env(safe-area-inset-left) + 8px)); }
+:root[data-aside="beside"] .fight.layout-field.fight { --card-w: clamp(18rem, 32 * var(--vw) / 100, 30rem); }
+:root[data-aside="beside"] .zx-app { right: var(--aside-w); }
+/* Over it, the page is neither seen nor reached until the aside is put away. */
+:root[data-aside="over"] :is(.shell, .zx-app) { visibility: hidden; }
+
+.aside { position: fixed; z-index: 50; top: 0; right: 0; bottom: 0; width: var(--aside-w); box-sizing: border-box;
+  display: flex; flex-direction: column; align-items: center; overflow: hidden; color: var(--ivory);
+  background: linear-gradient(180deg, #101116, #0B0C10); border-left: 1px solid var(--edge); }
+:root[data-aside="over"] .aside { left: 0; width: auto; border: 0; }
+/* The hour and the mark keep the head; what is under them scrolls where it is longer than the window. */
+.aside :is(.aside-head, .aside-in) { box-sizing: border-box; width: 100%; max-width: 420px; }
+.aside-head { flex: none; min-height: calc(66px + env(safe-area-inset-top));
+  padding: calc(17px + env(safe-area-inset-top)) 60px 0 24px; }
+.aside-in { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 18px; overflow: hidden auto;
+  overscroll-behavior: contain; scrollbar-width: none; padding: 4px 24px calc(14px + env(safe-area-inset-bottom)); }
+.aside-in::-webkit-scrollbar { display: none; }
+.aside-in > * { flex: none; }
+.aside :is(p, dl, dd, ul, ol) { margin: 0; padding: 0; list-style: none; }
+.aside-when { font: var(--type-note); color: var(--dim); }
+.aside-when b { display: block; font-weight: 600; color: var(--ivory); }
+
+.aside-lead { display: grid; justify-items: center; gap: 6px; text-align: center; }
+.aside :is(.aside-who, .aside-who.act-glyph) { all: unset; box-sizing: border-box; display: grid; justify-items: center;
+  cursor: default; -webkit-tap-highlight-color: transparent; }
+.aside button.aside-who { cursor: pointer; }
+.aside-round { position: relative; display: block; width: clamp(150px, 22 * var(--vh) / 100, 212px); aspect-ratio: 1;
+  margin-bottom: 12px; }
+.aside-likeness { position: absolute; inset: 7px; border-radius: 50%; overflow: hidden; background: var(--raised); }
+.aside-likeness img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.aside-likeness.initial { display: grid; place-items: center; font: var(--type-heading); color: var(--dim); }
+.aside-ring { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; transform: rotate(-90deg);
+  overflow: visible; stroke: rgba(236, 230, 217, .16); stroke-width: 1; }
+.aside-ring .left { stroke: rgba(236, 230, 217, .82); stroke-width: 1.7; }
+.aside button.aside-who:is(:hover, :focus-visible) .aside-name { text-decoration: underline;
+  text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.aside .down .aside-likeness { filter: grayscale(1) brightness(.5); }
+.aside-name { font: var(--t-title); }
+.aside-line { font: var(--type-note); color: var(--dim); }
+.aside-how { font: var(--type-note); color: var(--dim); }
+.aside-how > * { display: block; }
+.aside-how b { font-weight: 600; color: var(--ivory); }
+
+/* The rest of them, a line each, their likeness small: the same ring, and how they are at the right. */
+.aside-company { display: grid; gap: 10px; margin-top: 16px !important; }
+.aside-other { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 12px; }
+.aside .aside-other :is(.aside-who, .aside-who.act-glyph) { grid-template-columns: 48px minmax(0, 1fr); align-items: center;
+  justify-items: start; gap: 0 12px; }
+.aside-other .aside-round { width: 48px; margin: 0; }
+.aside-other .aside-likeness { inset: 3px; }
+.aside-other .aside-likeness.initial { font: var(--t-choice); }
+.aside-other .aside-ring { stroke-width: 2.6; }
+.aside-other .aside-ring .left { stroke-width: 4.4; }
+.aside-other .aside-name { font: var(--t-choice); overflow-wrap: anywhere; }
+.aside-other .aside-how { max-width: 150px; text-align: right; }
+
+.aside-facts { display: grid; gap: 7px; padding-top: 16px !important; border-top: 1px solid var(--edge); }
+.aside-facts > div { display: grid; grid-template-columns: 72px minmax(0, 1fr); font: var(--type-note); }
+.aside-facts dt { color: var(--dim); }
+.aside-facts dd span { color: var(--dim); }
+.aside-facts dd span::before { content: ', '; }
+.aside-facts .pressing :is(dd, dd span) { color: #fff; font-weight: 600; }
+.aside-aim { display: grid; gap: 4px; font: var(--type-note); }
+.aside-aim p:first-child { color: var(--dim); }
+.aside-aim p:last-child { font: var(--t-tell); }
+.aside-rows { display: grid; gap: 4px; margin: 0 -10px !important; }
+
+/* The game's own, smaller and dim, held to the foot; before play, where there is nothing else, at the head. */
+.aside-foot { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--edge); }
+.aside-foot ul { margin: 0 -10px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+:root .aside .aside-foot .choice-row.choice-row { min-height: 36px; padding: 4px 12px 4px 10px; font: var(--type-note);
+  color: var(--dim); }
+:root .aside .aside-foot .choice-row.choice-row:is(:hover, [data-considered]) { color: var(--ivory); }
+:root .aside.aside .aside-foot .choice-row.choice-row:not(:hover, [data-considered], :active) { background-color: transparent; }
+:root .aside .aside-foot .choice-row.choice-row > .row-mark { display: none; }
+.aside-said { margin-top: 6px !important; font: var(--type-note); color: var(--dim); }
+.aside-foot:only-child { margin-top: 0; border: 0; }
+.aside-foot:only-child ul { grid-template-columns: minmax(0, 1fr); }
+@media (pointer: coarse) { :root .aside .aside-foot .choice-row.choice-row { min-height: 44px; } }
+
+/* In the Spectrum's dress: its face and its inks, square and solid; a chosen row in inverse video. Its letters are wide,
+   so it takes a little more of the window. */
+:root[data-render="spectrum"] { --aside-w: 424px; --scene-least: 800px; }
+:root[data-render="spectrum"] .aside { --told: 'Unscii', monospace; --do: 'Unscii', monospace; --ivory: #FFFFFF;
+  --dim: #9A9A9A; --edge: #9A9A9A; --raised: #000000; background: #000000; border-left-width: 2px;
+  font-family: 'Unscii', monospace; -webkit-font-smoothing: none; }
+:root[data-render="spectrum"][data-aside="over"] .aside { border: 0; }
+:root[data-render="spectrum"] .aside :is(p, b, dt, dd, dd span, .aside-name, .aside-line, .row-label) {
+  font: 400 16px/1.25 'Unscii', monospace !important; letter-spacing: 0; }
+:root[data-render="spectrum"] .aside-likeness img { filter: grayscale(1) contrast(1.6); image-rendering: pixelated; }
+:root[data-render="spectrum"] .aside-ring { stroke: #9A9A9A; shape-rendering: crispEdges; }
+:root[data-render="spectrum"] .aside-ring .left { stroke: #FFFFFF; }
+:root[data-render="spectrum"] .aside-facts > div { grid-template-columns: 96px minmax(0, 1fr); }
+:root[data-render="spectrum"] .aside.aside.aside .choice-row.choice-row { min-height: 32px; padding: 4px 8px 4px 24px;
+  border-radius: 0; background-color: #000000; opacity: 1; }
+:root[data-render="spectrum"] .aside.aside.aside .aside-foot .choice-row.choice-row { padding-left: 10px; }
+:root[data-render="spectrum"] .aside.aside.aside .choice-row.choice-row > .row-mark { width: 8px; left: 8px; top: 8px;
+  bottom: 8px; border-radius: 0; opacity: 1; box-shadow: none; }
+:root[data-render="spectrum"] .aside.aside.aside .choice-row.choice-row:is(:hover, :focus-visible, [data-considered]) {
+  background-color: #D7D7D7; color: #000000; }

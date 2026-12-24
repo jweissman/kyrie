@@ -290,7 +290,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the opening and the choice of a lif
       // Each page goes on only by its one Continue, at a press (the owner, 16 November: some sign that input is wanted;
       // nothing by itself, nor at a touch anywhere else; 23 November, OR-169: no long presses, it had been held).
       const first = (await page.textContent('[data-id="beat"]'))!;
-      expect(await page.locator('[data-action="book"], [data-action="keep"], .place-foot, .on-pane, [data-action="choice"]')
+      expect(await page.locator('.aside, .place-foot, .on-pane, [data-action="choice"]')
         .count()).toBe(0);
       expect((await Stage.bounds(page)).margin).toBe(0);
       const on = async (action: string) => {
@@ -327,9 +327,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the opening and the choice of a lif
       const place = (await page.textContent('.world-page .focus'))!, opens = (t: string) => /^.*?[.!?](?=\s|$)/.exec(t)?.[0] ?? t;
       expect([place.includes(opens(first)), place.includes(opens(second)), place.includes('looking for work')])
         .toEqual([false, false, false]);
-      // The character's book in reach: the notes where the journal is earned, else the company's own page tucked at
-      // the rail's place (OR-1685, OR-1880; the book had been asked for alone, which a life with no scribe has not).
-      expect(await page.locator('[data-action="book"], [data-action="keep"]').count()).toBe(1);
+      // The character's book in reach, in the party's aside (DR-382): the notes where the journal is earned, else the
+      // company's own page (OR-1685, OR-1880).
+      await Rail.aside(page, true);
+      expect(await page.locator('.aside :is([data-choice="aside:book"], [data-choice="aside:keep"])').count()).toBe(1);
       expect(errors).toEqual([]);
       await page.close();
     }, 240000);

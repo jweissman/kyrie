@@ -39,7 +39,7 @@ export class FightStage {
     useEffect(() => { aim(undefined); open(undefined); }, [combat.round, combat.actorName, combat.exchanges.length]);
     // A level at a time, as Not now and Back are (OR-1561): out of aiming to the kind it was aimed from, then the hand.
     // Taken before the page's own keys (capture) and kept from them while there is something to put away: Escape had
-    // put the aiming away and opened the game's own page over the fight as well (OR-4480's app.back, 2 December).
+    // put the aiming away and opened the game's own page of then over the fight as well (OR-4480's app.back, 2 December).
     useEffect(() => {
       const key = (e: KeyboardEvent) => {
         if (e.key !== 'Escape' || !(aiming || panel)) { return; }

@@ -22,7 +22,8 @@ export class PageActs {
       case 'options': app.setState({ phase: 'options' }); return;
       case 'quit': opening.quit(); return;
       case 'title': opening.title(); return;
-      case 'play': app.setState({ phase: 'play' }); return;
+      // Back into play as it stood; or, before play, to the page the crystal ball was opened over.
+      case 'play': app.setState({ phase: app.state.frame ? 'play' : app.state.ball?.over ?? 'title' }); return;
       case 'set': PageActs.set(app, act); return;
       // The file is chosen through the page's own hidden field (#load), as a label had opened it.
       case 'file': document.getElementById('load')?.click(); return;
@@ -33,8 +34,8 @@ export class PageActs {
       // Its content fetched as the books open (BookContent, OR-8504).
       case 'book': BookContent.load(app); app.setState({ phase: 'book', book: act.at }); return;
       case 'wait': return;
-      // The game's own page, from play (OpeningPages.game, OR-4480).
-      case 'game': app.setState({ phase: 'game', help: false }); return;
+      // The party's aside, unfolded beside play or put away (PartyAside, DR-382).
+      case 'aside': app.aside(); return;
       case 'ball': PageBall.open(app); return;
       case 'copy': PageBall.copy(app); return;
       case 'record': PageBall.record(app); return;

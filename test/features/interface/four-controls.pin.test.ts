@@ -12,7 +12,8 @@ import { MenuCensus } from '../../support/menu-census';
 // counted, Back the fourth where there is somewhere to go back to, and the default view has no More…: with every lens
 // out (OR-8629) the first page is the four alone, no page turned on from it, and every row the place has past them a
 // lens away (MenuCensus.unlensed). A page past the four, reached by a command, keeps rule 3: Back the last of its rows.
-// The person lens is on the rail (OR-8198), drawn by the Spectrum at its rows' foot (PlaceQuestion.drawn).
+// The person lens is the party's aside's in both of the page's dresses (DR-382), last in the one list of a place's
+// rows (PlaceQuestion.drawn).
 const yard = `
   Place yard "the yard" is room at 0, 0 outdoors.
   Place lane "the lane" is room at 0, 1 outdoors.
@@ -55,8 +56,8 @@ describe('Interface › The question\'s controls', () => {
     // the menu).
     expect(MenuCensus.html(page(1))).toMatch(/<ol[^>]*class="led[^"]*"(?:(?!<\/ol>)[\s\S])*data-choice="place:back"/);
     expect(second.rows.at(-1)?.id).toBe(PlaceQuestion.back);
-    // The terminal: the way back as back; the Spectrum: the acts (the way back the last of them), the controls, then
-    // the person lens at their foot.
+    // The terminal: the way back as back; the one list: the acts (the way back the last of them), the controls,
+    // then the person lens, which the page's two dresses give to the party's aside.
     const said = TerminalPlace.offered(second, new Map(), { all: [], shown: [] });
     expect(said?.back?.command).toBe('focus:page:0');
     expect(PlaceQuestion.drawn(second).slice(second.rows.length)).toEqual([...second.controls, second.self!]);
