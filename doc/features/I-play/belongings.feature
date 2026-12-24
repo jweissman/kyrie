@@ -507,3 +507,14 @@ Feature: Belongings with a history
       census (OR-9726) is the creatures' first reading | the owner, 24 December (asks/2026-12-24-gear.md)
     Status: open (24 Dec)
     When: M22-beta, Instruments
+
+  @OR-11102 @P1 @requirement
+  Scenario: What a led life meets is read every night, a stage after placed
+    Wanted: The pipeline's stage after "placed": over lives led by the page alone, how many kinds of foe, thing, spell
+      and place each comes upon, and how many of the catalogue any of them does; each a ratchet that only rises, read
+      nightly. Acceptance: scripts/census/met.ts in the nightly over sixteen lives, its medians in ratchets.json, and
+      what is placed and met by none of them listed by name | the owner, 28 December
+      (asks/2026-12-28-content-push.md)
+    Status: open (28 Dec)
+    How: the census is written (scripts/census/met.ts); its first reading is in DR-395
+    When: M22-beta, Instruments

@@ -1,0 +1,78 @@
+import type { CampaignView } from '../../src/campaign-view';
+import { Canon } from '../../src/canon/canon';
+import { PlayerView } from '../../src/presentation/player-view';
+import { FirstHour } from '../../test/support/first-hour';
+import { HonestPlayer } from '../../test/support/honest-player';
+
+// What a life meets (DR-395; the owner, 28 December: "It's no use if we add a bunch of things to the game that don't
+// actually end up encountered in play"): lives made as the page makes one and led by the page alone (HonestPlayer), and
+// of every catalogue what each came upon. The stage after "placed", which says only that a life could (ItemPipeline).
+//   foes      kinds fought;            spells    offered in a fight's hands, offered in a place, and cast in either;
+//   things    carried, offered or sold; deeds    the kinds of act done;
+//   places    stood in, and the sites of the country they are of.
+//   bun scripts/census/met.ts [--moves=120] [--callings=warrior,mage] [s0 s1 s4 …]   (a life to a line, as JSON)
+export interface Life {
+  life: string; moves: number; stopped?: string; foes: string[]; things: string[]; places: number; sites: string[];
+  deeds: Record<string, number>; known: string[]; field: string[]; cast: string[]; fieldCast: string[];
+}
+export class Met {
+  static readonly callings = ['warrior', 'mage', 'thief', 'cleric'];
+  static async life(seed: string, calling: string, moves: number): Promise<Life> {
+    const { s } = await FirstHour.made(calling, undefined, seed), c = s.campaign, h = new HonestPlayer(s);
+    const foes = new Set<string>(), things = new Set<string>(), places = new Set<string>(), field = new Set<string>();
+    const cast = new Set<string>(), fieldCast = new Set<string>(), deeds: Record<string, number> = {};
+    let stopped: string | undefined, n = 0;
+    for (; n < moves && c.running; n++) {
+      places.add(c.world.one('at', 'party') ?? '');
+      for (const id of PlayerView.choices(c).map(r => r.choice.id)) {
+        for (const x of Met.named(c, id)) { (Canon.abilities[x]?.spell ? field : things).add(x); }
+      }
+      for (const i of h.glanced.screen.items) { things.add(i.kind); }
+      const from = c.history.length;
+      try { if (!await h.step()) { stopped = 'nothing led'; break; } } catch (e) { stopped = String(e).slice(0, 160); break; }
+      for (const e of c.history.slice(from)) {
+        const deed = /^\w+/.exec(e.action)?.[0] ?? e.action;
+        deeds[deed] = (deeds[deed] ?? 0) + 1;
+        for (const x of Met.named(c, e.action)) { if (Canon.abilities[x]?.spell) { fieldCast.add(x); } }
+        Met.fought(c, e.combat, foes, cast);
+      }
+    }
+    const known = c.readout.partyIds.flatMap(id => {
+      const x = c.readout.creatures.find(k => k.id === id);
+      return [...x?.base.abilities ?? [], ...x?.state.learnedAbilities ?? []];
+    }).filter(a => Canon.abilities[a]?.spell);
+    return { life: `${seed} ${calling}`, moves: n, ...stopped ? { stopped } : {}, foes: [...foes], things: [...things],
+      places: places.size, sites: [...new Set([...places].map(p => /^region__s\d+/.exec(p)?.[0] ?? p))], deeds,
+      known: [...new Set(known)], field: [...field], cast: [...cast], fieldCast: [...fieldCast] };
+  }
+  // The catalogue's ids among an act's arguments: a thing's own id ends in its kind.
+  static named(c: Pick<CampaignView, 'catalog'>, id: string): string[] {
+    return id.split(/[(),]/).slice(1).flatMap(a => [a, a.split('__').at(-1)!])
+      .filter(a => !!c.catalog.definition(a) || !!Canon.abilities[a]?.spell);
+  }
+  static fought(c: Pick<CampaignView, 'readout'>, events: readonly { type: string }[], foes: Set<string>,
+    cast: Set<string>): void {
+    for (const e of events) {
+      if (e.type !== 'action') { continue; }
+      const { command } = e as unknown as { command: { actor: string; ability: string; target?: string } };
+      const { actor, ability, target } = command;
+      if (c.readout.partyIds.includes(actor) && Canon.abilities[ability]?.spell) { cast.add(ability); }
+      for (const id of [actor, target]) {
+        const x = c.readout.creatures.find(k => k.id === id);
+        if (x && !c.readout.partyIds.includes(x.id)) { foes.add(x.raceId === 'human' ? `human ${x.classId ?? ''}` : x.raceId); }
+      }
+    }
+  }
+  static asked(args: readonly string[], of: string): string | undefined {
+    return args.find(a => a.startsWith(`--${of}=`))?.slice(of.length + 3);
+  }
+  static async main(args: string[]): Promise<void> {
+    const seeds = args.filter(a => !a.startsWith('--')), moves = Number(this.asked(args, 'moves') ?? 120);
+    for (const seed of seeds.length ? seeds : ['s0']) {
+      for (const calling of this.asked(args, 'callings')?.split(',') ?? this.callings) {
+        console.log(JSON.stringify(await this.life(seed, calling, moves)));
+      }
+    }
+  }
+}
+if (import.meta.main) { await Met.main(process.argv.slice(2)); }

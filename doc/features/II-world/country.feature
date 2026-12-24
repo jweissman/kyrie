@@ -547,3 +547,15 @@ Feature: Countries and regions
     How: the third slice of doc/design/proposal-2026-12-28-hex-shape.md, with walking in minutes (OR-9203), the ways'
       bearings as facts (OR-9521) and the hex view (OR-9204)
     When: M22-gamma, World
+
+  @OR-11103 @P1 @requirement
+  Scenario: Less than two fifths of what a led life does is walking
+    Wanted: Over lives led by the page alone, 55% of the acts done are going from one place to the next (43 to 69% a
+      life, thirteen lives of 28 December). What stands on the way is multiplied from tables until it is under 40%: a
+      thing to find, someone to meet, a trouble with a choice in it, a danger seen coming, drawn by the ground and never
+      met twice in a country. Acceptance: the census of what is met reads under 40% at the median, the words of the
+      corpus no more than they were | the owner, 28 December (asks/2026-12-28-content-push.md)
+    Status: open (28 Dec)
+    How: the chains and stories of data/generation/wild/chains.kyrt, filled by the bricks of OR-11104; ways of one
+      choice joined
+    When: M22-beta, World

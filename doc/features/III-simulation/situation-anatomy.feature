@@ -42,3 +42,17 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
       (asks/2026-12-24-encyclopedia-notes.md)
     Status: open (24 Dec)
     When: M22-beta, World
+
+  @OR-11104 @P1 @requirement
+  Scenario: A brick of a story written as a scene, its sockets filled by lesser bricks drawn from a table
+    Wanted: The adventures distilled into bricks: a library situation written as a `.scene` whose front matter says its
+      order (complication, situation, frame), what is at stake and its sockets; a socket filled by a brick of a lower
+      order that Deem draws by its stakes and its ground, keyed by what it stands on; staged in a Kyr scenario by name,
+      or by asking for any that fits. Acceptance: six bricks distilled from three adventures, one held in another's
+      socket; each read through as a scene by someone who does not know the engine; met and ended by led lives in three
+      countries, its ends told differently by what was done; the adventures' words fewer by what was distilled | the
+      owner, 28 December (asks/2026-12-28-content-push.md)
+    Status: open (28 Dec)
+    How: DR-396; Stage and its roles (OR-2152), the land's stories (OR-10375); a table of stakes as its index
+      (OR-9689)
+    When: M22-beta, World

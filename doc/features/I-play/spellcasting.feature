@@ -735,3 +735,17 @@ Feature: Spellcasting
       own page not to be had; its rounds from the repository's fidelity report. How strong it is at the seventh level is
       OR-10410's to say: the trial's fighters were all of the first
     When: M22-beta r5, Game
+
+  @OR-11101 @P1 @requirement
+  Scenario: A spell that answers what an obstacle asks for is offered where it is asked
+    Wanted: An obstacle asks for a capability (lockwork, brawn, light, a climb, woodcraft, lore: some two hundred and
+      thirty places ask one today); a spell may say which it answers and for how long. Wherever the capability is asked
+      and nobody of the company has it, the spell stands as a way beside the others, saying what it costs, and casting
+      it does the act. One rule, no line a spell and no author's edit at the place. Acceptance: Knock, a climb and a
+      reading of old letters cast at places written before them; some twenty-five of the SRD's spells for use outside a
+      fight (spider climb, jump, levitate, feather fall, mage hand, detect secret doors, find traps, water breathing,
+      speak with animals and the like) defined by it; over led lives with a caster, a spell cast outside a fight in most
+      | the owner, 28 December (asks/2026-12-28-content-push.md)
+    Status: open (28 Dec)
+    How: capable(actor, x) answered by a spell ready to cast, as a perk or a tool answers it now; OR-9741's other half
+    When: M22-beta, Game

@@ -165,3 +165,14 @@ Feature: Creatures with lore
       'lineage' concept"; found in the transcripts and never filed (asks/2026-12-28-found-in-transcripts.md)
     Status: open (28 Dec)
     When: M23, Game
+
+  @OR-11105 @P2 @requirement
+  Scenario: Every kind of creature, and the dungeon's traps, are placed where a life may meet them
+    Wanted: Of the creatures in the catalogue thirty-six kinds are placed nowhere, and a led life of a hundred moves
+      meets two; Orsino's hundred traps and hundred furnishings of rooms are in our sources and none is in play. Each
+      kind stands in some ground's table by what lives there; the traps come in by one form (what springs it, what it
+      does, how it is seen, turned or used) drawn by the deep's own tables. Acceptance: no kind unplaced; the median led
+      life meets five kinds; forty traps drawn, each seen, passed and sprung in a spec over the table | the owner, 28
+      December (asks/2026-12-28-content-push.md)
+    Status: open (28 Dec)
+    When: M22-beta, World
