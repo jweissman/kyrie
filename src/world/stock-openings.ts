@@ -38,7 +38,8 @@ export interface OpeningManifest {
   contested?: boolean;
   // holds: the room of its module the company's gear is taken to ({held} in its source: OpeningHeld).
   holds?: string;
-  rooms: { id: string; name: string; under?: boolean; unlit?: boolean;
+  // indoors: a room under a roof above the ground (the mill's grinding floor); under: below it; else open to the sky.
+  rooms: { id: string; name: string; under?: boolean; indoors?: boolean; unlit?: boolean;
     within?: { scenario: string; place: string; part?: string } }[];
   binds?: Record<string, { region?: string; module?: string; type: string }>;
   // rules: the rule packages its module reads besides the world's (the oubliette's bonds: the standing of whom Morrow
@@ -216,7 +217,7 @@ export class StockOpenings {
   static lines(o: Opened): string[] {
     const q = JSON.stringify;
     return [...o.rooms.map(r => `  Place ${r.id} ${q(r.name)} is room within ${r.within ?? o.settlement} `
-      + `${r.under ? 'underground' : 'outdoors'}.`),
+      + `${r.under ? 'underground' : r.indoors ? 'indoors' : 'outdoors'}.`),
     ...o.rooms.filter(r => r.unlit).map(r => `  Initially Assert unlit(${r.id}).`),
     ...o.contested ? o.rooms.map(r => `  Initially Assert contested(${r.id}).`) : [],
     ...o.exit ? [`  Passage ${o.exit.id} ${q(o.exit.way)} is road between ${o.exit.from} and ${o.to} taking `
