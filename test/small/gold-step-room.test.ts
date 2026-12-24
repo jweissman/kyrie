@@ -28,8 +28,9 @@ describe('the aim\'s next step among dangers', () => {
     // way out, and is not led until the boar is answered; nor are the rats and the wolf, which do not warn, fought.
     expect(t.glance.acts.map(a => a.label)).toEqual(['Attack a boar', 'Out to the moor']);
     await t.play('^Attack');
+    // Hurt by the boar, she could lose a fight with what is left: the way back is led in the wolf's place (OR-11018).
     const led = t.glance.acts;
-    expect(led.filter(a => a.aspects.includes('danger')).length).toBeGreaterThanOrEqual(2);
+    expect(led.filter(a => a.aspects.includes('danger') || a.why === 'retreat').length).toBeGreaterThanOrEqual(2);
     expect(led.filter(a => a.continues).map(a => a.label)).toEqual([expect.stringMatching(/^Search/)]);
   }, 60000);
 });

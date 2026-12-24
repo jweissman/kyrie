@@ -47,9 +47,10 @@ describe('the rats\' nest', () => {
     if (!lit) { await choose(s, /^light_item\(/); }
     return s;
   };
-  // At the second level the old buck rat cannot end him, and is led at.
+  // At the third level the old buck rat cannot end him, and is led at (the second, until toughness was no armour:
+  // OR-11016).
   it('leads at the buck rat for the aim, and then back up toward the one owed word of it', async () => {
-    const s = await nest(2);
+    const s = await nest(3);
     const before = glance(s), gold = before.acts.find(a => a.continues);
     expect(gold?.command).toBe('attack(region__s1_u_buck)');
     expect(before.acts.filter(a => a.why === 'toward')).toEqual([]);

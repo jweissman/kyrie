@@ -43,7 +43,7 @@ const cases: Case[] = [
       'Hold the sill against the deserters']],
   ['the-dorothea', 'the-dorothea', 'dorothea', 'pharos_lamp', 'road_end',
     'booked(actor) and holding(actor, dorothea_netting)',
-    '87ab917cff8ddc43', [
+    'a249e810da490d7e', [
       'Prise out the freshly puttied pane',
       'Offer the old coin as passage through the road books',
       'Show the company’s place on the Ash board',
@@ -115,7 +115,7 @@ const cases: Case[] = [
       'Show Pinch’s bridge token at the bar',
       'Hold the bridge against Captain Latter']],
   ['wrongboat', 'wrongboat', 'wrongboat', 'hold', 'road', 'bessAlly(actor)',
-    '0ba5db2bc1778fbe', [
+    '4370831b2853672e', [
       'Cut the red sailcloth from the onion sack in the Mary’s hold',
       'Offer the blank coin as the old ferrymen’s toll',
       'Show the company’s place on the Ash board',
@@ -212,6 +212,9 @@ async function digest(c: Case): Promise<string> {
 // main: skerrow's, the-long-man's, thrume's and winter-in-carth's moved by the rows of the two spells their cleric or
 // bard has of their calling alone, to cast from the pack and to prepare; with those rows withheld all thirty-two paths
 // are byte for byte the same, each fight's blows among them.
+// Re-pinned 24 December (OR-11018, a foe's blow landing as the SRD says; OR-11016, Toughness three hit points), each
+// compared path by path against the commit before: the five with companions (the same five) moved by their lost fight's
+// blows alone; every other path byte for byte the same.
 describe('the Ash\'s count, staged in thirteen ways in, plays as it did', () => {
   for (const c of cases) {
     it(`${c[0]}: every way through its count, as the player has it, as before`, async () => {

@@ -42,7 +42,9 @@ const fight = async (seed: string, pressed?: (battle: Battle) => void) => {
   });
   return turns;
 };
-const seeds = ['bones0', 'bones1', 'bones2', 'bones3'];
+// Since their blows land as often as the SRD says (OR-11018) he is down by the sixth round in most: bones10 stands for
+// bones3, a second that lasts.
+const seeds = ['bones0', 'bones1', 'bones2', 'bones10'];
 // A fight that lasts past its fourth round, where a turn can be said. Since the danger round of 5 December the
 // banshees strike at the SRD's rate, and in some seeds they put a lone warrior down by the fifth round, before any
 // grind: that fight is not a grind to tell, and is not counted (bones2 fell at the fifth, bones3 had no turn).
