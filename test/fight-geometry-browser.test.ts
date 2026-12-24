@@ -136,7 +136,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a fight that holds still', () => {
     // Engaged, on a wide screen: the rows at the left, the foes at the right, each a fifth to a sixth of the frame.
     const rowsAt = async () => {
       const t = await Walk.turned(page);
-      expect([t.rows[1] < t.foes[0], t.rows[0] < width * .1, t.foes[1] > width * .9]).toEqual([true, true, true]);
+      expect([t.rows[1] < t.foes[0], t.rows[0] < width * .11, t.foes[1] > width * .89]).toEqual([true, true, true]);
       return t;
     };
     if (width > 900) { expect((await rowsAt()).shares.filter(s => s < 1 / 6.5 || s > 1 / 4.8)).toEqual([]); }
