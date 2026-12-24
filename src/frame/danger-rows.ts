@@ -76,7 +76,7 @@ export class DangerRows {
       || !this.seats(p) && !this.gives(p)) { return at; }
     const last = p.four.at(-1), end = p.four.length - Number(!!last && last.command === p.came?.command);
     return { ...at, four: [...p.four.slice(0, end), this.more, ...p.four.slice(end)], bumped: [...p.put, ...at.bumped],
-      promoted: Math.min(at.promoted, end, ...p.put.map(c => at.four.indexOf(c))) };
+      promoted: p.put.reduce((n, c) => Math.min(n, at.four.indexOf(c)), Math.min(at.promoted, end)) };
   }
   private static readonly more: Choice = { id: 'place:more', label: 'More…', tone: 'way', command: 'focus:page:1' };
   // Rows give their places until each act has one, or the page turned to has room for the rest. One blow at most among
@@ -84,25 +84,26 @@ export class DangerRows {
   private static filled(p: Laying): void {
     if (!this.seats(p)) { this.gives(p); }
     if (p.on.length <= this.seats(p) && [...p.four, ...p.on].filter(this.blow).length < 2) {
-      p.own.push(...p.on.splice(0));
+      p.own = [...p.own, ...p.on];
+      p.on = [];
       return;
     }
     while (p.on.length > QuestionPages.acts && (this.seats(p) > 1 || this.gives(p))) {
       const struck = [...p.four, ...p.own].some(this.blow), at = p.on.findIndex(c => !struck || !this.blow(c));
       if (at < 0) { break; }
-      p.own.push(...p.on.splice(at, 1));
+      p.own.push(p.on.splice(at, 1)[0]!);
     }
     if (this.seats(p)) { return; }
     // None could: a danger's own act after the first goes with the rest of what can be done about them.
     const last = p.four.findLastIndex(c => p.danger.has(c.id));
-    if (last >= 0) { p.on.unshift(...p.four.splice(last, 1)); }
+    if (last >= 0) { p.on.unshift(p.four.splice(last, 1)[0]!); }
   }
   private static blow(this: void, c: Choice): boolean { return c.does === 'attack'; }
   private static seats(p: Laying): number { return p.room - p.four.length - p.own.length; }
   // The last row that may give its place, put off the page.
   private static gives(p: Laying): boolean {
     const i = p.four.findLastIndex(c => !p.stays.includes(c));
-    if (i >= 0) { p.put.unshift(...p.four.splice(i, 1)); }
+    if (i >= 0) { p.put.unshift(p.four.splice(i, 1)[0]!); }
     return i >= 0;
   }
   private static turn(here: SceneSubject[]): Choice {
