@@ -121,7 +121,7 @@
 :root[data-render="spectrum"] .aside-facts > div { grid-template-columns: 6em minmax(0, 1fr);
   font-size: var(--zx-aside); }
 :root[data-render="spectrum"] .aside-foot ul { grid-template-columns: minmax(0, 1fr); }
-:root[data-render="spectrum"] .aside-other .aside-how { max-width: 190px; }
+:root[data-render="spectrum"] .aside-other .aside-how { max-width: calc(10.5 * var(--zx-aside)); }
 :root[data-render="spectrum"] .aside.aside.aside .choice-row.choice-row { min-height: 32px; padding: 4px 8px 4px 24px;
   border-radius: 0; background-color: #000000; opacity: 1; }
 :root[data-render="spectrum"] .aside.aside.aside .aside-foot .choice-row.choice-row { padding-left: 10px; }

@@ -50,7 +50,9 @@ export class SheetWayOut {
     const row = SheetWayOut.row.bind(null, zx), name = zx ? 'spectrum' : 'painted';
     await cam.step('title', `${name}: the title`, () => page.waitForSelector(row('begin'), { timeout: 120000 }));
     if (zx && page.viewportSize()?.width === 390 && !cam.broken) { await this.measure(page); }
-    await cam.step('begin', `${name}: New Game`, () => page.click(row('begin')));
+    await cam.step('begin', `${name}: New Game`, async () => {
+      await page.click(row('begin')); await page.waitForTimeout(900);
+    });
     await cam.step('place', `${name}: a life at once, its place, the aside's mark`, async () => {
       await page.click(row('set-out-now')); await SheetWayOut.played(page);
       await page.keyboard.press('Escape'); await page.waitForTimeout(600);
@@ -63,6 +65,7 @@ export class SheetWayOut {
     await cam.step('options', `${name}: Options, from the aside, Larger`, async () => {
       await page.click(row('options'));
       await page.click(zx ? '.zx [data-row="option:size:larger"]' : '[data-key="size"][data-id="larger"]');
+      await page.waitForTimeout(900);
     });
     await cam.step('place-larger', `${name}: the place at Larger, the aside's mark`, async () => {
       await page.keyboard.press('Escape'); await Rail.aside(page, false);

@@ -4,8 +4,7 @@
 html, body { overflow: hidden; }
 .shell { --gx: clamp(16px, 5vw, 140px); --gy: clamp(12px, 3.5vh, 48px);
   --frame-w: min(calc(var(--vw) - 2 * var(--gx)), 1320px); --frame-h: min(calc(var(--vh) - 2 * var(--gy)), 940px);
-  position: fixed; inset: 0; display: grid; place-items: center; background: var(--ground); overflow: clip;
-  container: shell / inline-size; }
+  position: fixed; inset: 0; display: grid; place-items: center; background: var(--ground); overflow: clip; }
 @media (orientation: portrait) { .shell { --frame-h: min(calc(var(--vh) - 2 * var(--gy)), 1240px); } }
 .shell.hour-morning { --hour: rgba(246, 205, 140, .12); }
 .shell.hour-afternoon { --hour: rgba(242, 189, 76, .10); }

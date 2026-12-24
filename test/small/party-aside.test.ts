@@ -1,4 +1,5 @@
 import { beforeAll, describe, expect, it } from 'bun:test';
+import { Glob } from 'bun';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Tiny } from '../support/tiny';
@@ -93,6 +94,16 @@ describe('the party\'s aside', () => {
     expect(AsideStands.toggled(app({}))).toEqual({ aside: undefined, help: false });
     expect(AsideStands.toggled(app({ phase: 'company', frame: undefined, aside: undefined })).aside).toBe('before');
     expect([AsideStands.open(app({})), AsideStands.open(app({ phase: 'options' }))]).toEqual([true, false]);
+  });
+  // A size container on the shell left the whole window unpainted as New Game followed the title (Chromium: every
+  // element visible, nothing drawn, the picture of the page one flat colour), so a page that is laid out by its own
+  // width is its own container (the character's sheet: folio.css).
+  it('leaves the shell no size container, by which New Game was drawn blank', async () => {
+    const css = (await Promise.all([...new Glob('web/reader/**/*.css').scanSync('.')].map(f => Bun.file(f).text())))
+      .join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
+    const holds = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(m => /(^|[;\s])container(-type)?:/.test(m[2]!));
+    expect(holds.length).toBeGreaterThan(0);
+    expect(holds.map(m => m[1]!.trim()).filter(s => /\.shell(?![^,]*[\s>])/.test(s))).toEqual([]);
   });
   it('is printed by the terminal, its rows the commands they stand for', async () => {
     const said: string[] = [], log = console.log;

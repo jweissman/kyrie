@@ -324,8 +324,11 @@
 :root [data-theme="folio"] .character .kit .burden { margin: 10px 0 0; font: 400 var(--fs-body)/1.4 var(--do); color: var(--ink);
   font-variant-numeric: tabular-nums; }
 :root [data-theme="folio"] .character :is(.bonds, .company-goals) h3 { margin-top: 16px; }
-/* Between 641 and 1100 px of the shell, narrower than the window where the party's aside stands beside it: A and B side by side, C and D under them in two columns, E across beneath. */
-@container shell (max-width: 1100px) {
+/* Between 641 and 1100 px of the sheet's own page, narrower than the window where the party's aside stands beside it: A
+   and B side by side, C and D under them in two columns, E across beneath. The page is the container and never the
+   shell: a size container there leaves the whole window unpainted as the phase changes (Chromium). */
+.book-frame[data-theme="folio"] { container: folio / inline-size; }
+@container folio (max-width: 1100px) {
   :root [data-theme="folio"] .character .sheet-frame { grid-template-columns: minmax(260px, 288px) minmax(0, 1fr);
     grid-template-areas: "one acts-of" "kit stands" "build build"; }
   :root [data-theme="folio"] .character :is(.col.two, .col.three) { display: contents; }
