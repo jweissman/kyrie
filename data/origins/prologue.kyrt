@@ -189,10 +189,10 @@
   }
   // The bout, won: they break and run, and the lantern is the pedlar's to give. Lost: the company is the worse for it
   // (the hurt is the fight's own), and they go with a fistful of the pack.
-  Rule robbers_run when routed(robbers) and at(robbers, {approach}) says "The two of them break and run over the field, the smaller one holding his ribs. The pedlar gets up, picks the lantern out of the mud, and puts it in your hands. 'Keep it,' he says. 'You earned it the hard way.'" {
+  Rule robbers_run when routed(robbers) and at(robbers, {approach}) says "The two of them break and run over the field, the smaller one holding his ribs. The pedlar gets up, picks the lantern out of the mud, and puts it in your hands. 'Keep it,' he says. 'You earned it the hard way.'" said by pedlar {
     Retract at(robbers, {approach}). Give lantern to party.
   }
-  Rule robbers_win when yielded(party, robbers) and at(robbers, {approach}) says "You are sitting in the road with blood in your mouth. They go off over the field laughing, with a fistful of the pack. The pedlar helps you up. 'Brave,' he says, 'and a fool. I'll say so at the inn, both.'" {
+  Rule robbers_win when yielded(party, robbers) and at(robbers, {approach}) says "You are sitting in the road with blood in your mouth. They go off over the field laughing, with a fistful of the pack. The pedlar helps you up. 'Brave,' he says, 'and a fool. I'll say so at the inn, both.'" said by pedlar {
     Retract at(robbers, {approach}).
   }
   // Paid, helped or walked past, they go on their way with what they have.

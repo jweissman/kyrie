@@ -439,7 +439,7 @@
    "ST-08": "authoring: the adventure-structure brief",
    "R10-01": "deferred by the owner to M23 (combat as a mode of the scene); a first fight's defects are rows of their own",
    "CR-01": "a career, beyond the first hour",
-   "OR-165": "M23's conversation programme; its M22 slice is OR-149, in the slice and the queue",
+   "OR-165": "M23's conversation programme; its M22 slice is OR-149, in the slice, closed 28 December",
    "OR-1580": "platform: the kernel without the acts of conflict (BX-02's remainder, the separation proof); no first-hour play meets it",
    "OR-280": "drawn countries beyond Iscoed: the supported first hour is Iscoed's, whose opening dungeon OR-311 pins",
    "OR-508": "a standing rule of process (every page change with a contact sheet looked at), not a defect a player meets",
@@ -504,11 +504,6 @@
     "id": "OR-8125",
     "owner": "The adventures stream (enter-1228)",
     "accept": "a life that follows the page enters an adventure by its second or third expedition, on s0, s4 and s7"
-   },
-   {
-    "id": "OR-149",
-    "owner": "The conversation stream (speak-1228)",
-    "accept": "one excellent conversation in the first town, by play and by reading aloud"
    }
   ],
   "platform": [
