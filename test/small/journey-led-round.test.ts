@@ -58,6 +58,25 @@ describe('a journey led', () => {
     // The step up the slope was never taken for itself: it may still be led.
     expect(led.again('t__stones', up, ['onward'])).toBe(false);
   });
+  // Two aims only held, each with something at the place the other leads from, had walked the company between them
+  // twice over (gold-rounds, life 5): one walk there and back is enough. The followed aim's own walk may go round once.
+  it('is led once for an aim only held, and twice for the one followed', async () => {
+    const rounds = async (why: 'held' | 'toward') => {
+      const t = await Tiny.start(row, { horizon: ['inhabitants'] });
+      for (const step of ['go(t__slope,t__ride)', 'go(t__door,t__store)', 'go(t__door,t__ride)', 'go(t__slope,t__stones)']) {
+        await t.perform(step);
+      }
+      for (let n = 1; n < 4; n++) {
+        for (const to of ['travel:t__store', 'travel:t__stones']) {
+          LedAgain.led(t.campaign, [lead(to, why)], []);
+          await t.perform(to);
+        }
+        if (LedAgain.of(t.campaign).again('t__stones', 'travel:t__store', [why])) { return n; }
+      }
+      return 0;
+    };
+    expect({ held: await rounds('held'), followed: await rounds('toward') }).toEqual({ held: 1, followed: 2 });
+  });
   // The company's meals are no part of its story: a ration eaten on each day's walk had counted as something come of
   // it, and the landing and the barrow led to each other three times over (a mage's first hour on s0).
   it('is counted as led again though a ration was eaten on the way', async () => {
