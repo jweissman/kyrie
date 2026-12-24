@@ -14,8 +14,7 @@ import type { CampaignActor } from './definition';
 import { Exposure } from './exposure';
 import { FieldUse } from './field-use';
 import type { Operators } from './operators';
-import { SkillAsks } from './skill-asks';
-import { type Cast, type SpellAct, SpellActs } from './spell-act';
+import { type Cast, type SpellAct, SpellActs } from '../record/spell-act';
 
 // The creatures as they stand, and the actors after anyone has joined the company (Campaign is one).
 export interface Bodies { readonly creatureStore: CreatureStore; readonly live: readonly CampaignActor[] }
@@ -36,8 +35,8 @@ export class SpellAnswers {
   static of(at: Asking, only?: ReadonlySet<string>): SpellAct[] {
     const answers = this.ready(at);
     if (!answers.size) { return []; }
-    const { world, actor, operators } = at, { named, needing } = SkillAsks.of(world.module), out: SpellAct[] = [];
-    const needs = SkillAsks.needs(world, actor), done = new Set<string>(), after = new Map<Cast, After | undefined>();
+    const { world, actor, operators } = at, { asks } = operators, { named, needing } = asks, out: SpellAct[] = [];
+    const needs = asks.needs(world, actor), done = new Set<string>(), after = new Map<Cast, After | undefined>();
     for (const [skill, able] of answers) {
       const asking = new Set([...named.get(skill) ?? [], ...needs.some(r => r.args[1] === skill) ? needing : []]
         .filter(id => !only || only.has(id)));
@@ -145,17 +144,12 @@ export class SpellAnswers {
   private static skill(module: Module, id: string): boolean {
     return EntityIndex.of(module.entities).byId.get(id)?.type === 'capability';
   }
-  // Whether an ability could answer a skill anywhere, by its effects alone, asked once: used outside a fight, sure to
-  // take (none of it turns on a save or a condition), it lays a condition that brings one, or tries a verb.
-  private static readonly could = new WeakMap<ArenaAbility, boolean>();
+  // Whether an ability could answer a skill anywhere, by its effects alone: used outside a fight, sure to take (none of
+  // it turns on a save or a condition), it lays a condition that brings one, or tries a verb.
   private static answers(ability: ArenaAbility): boolean {
-    let could = this.could.get(ability);
-    if (could === undefined) {
-      could = !ability.effects.some(e => e.when ?? e.save) && (this.tries(ability) ? FieldUse.looses(ability.id)
-        : FieldUse.safe(ability.id) && ability.effects.some(e => e.kind === 'apply' && !!Conditions.of(e.status)?.grants?.length));
-      this.could.set(ability, could);
-    }
-    return could;
+    if (ability.effects.some(e => e.when ?? e.save)) { return false; }
+    return this.tries(ability) ? FieldUse.looses(ability.id) : FieldUse.safe(ability.id)
+      && ability.effects.some(e => e.kind === 'apply' && !!Conditions.of(e.status)?.grants?.length);
   }
   private static tries(ability: ArenaAbility): boolean { return ability.effects.some(e => !!Exposure.tried(e)); }
 }

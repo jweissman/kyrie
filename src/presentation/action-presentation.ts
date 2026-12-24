@@ -1,6 +1,6 @@
 import { ActionSchemas } from '../campaign/action-schemas';
 import type { Operator, ExitDefinition } from 'kyr-lang';
-import { SpellActs } from '../campaign/spell-act';
+import { SpellActs } from '../record';
 import { ActIndex } from './act-index';
 import { PlayCensus } from './play-census';
 

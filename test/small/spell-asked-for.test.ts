@@ -42,7 +42,7 @@ const start = async (kyr: string, { spells = [], calling = 'cleric', left }:
   { spells?: string[]; calling?: string; left?: [number, number] } = {}) => {
   const party = [{ name: 'Aud', raceId: 'human', classId: 'warrior' },
     { name: 'Edric', raceId: 'human', classId: calling, level: 3 }] as never;
-  const t = await Tiny.start(kyr, { rules: ['world', 'elements'], party });
+  const t = await Tiny.start(kyr, { horizon: ['elements', 'probing'], party });
   const lease = (t.campaign as unknown as { creatures: CreatureStore }).creatures.acquire(['t__party_2']);
   try {
     const { state } = lease.creatures[0]!;
