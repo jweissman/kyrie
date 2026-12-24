@@ -27,9 +27,7 @@ class GoldOnThePage {
   // The gold row's choice, where one is drawn and visible. Where the engine's glance leads (its act that continues the
   // aim), the page is given a moment to draw it: a page that settled and drew no gold row at once had been read as a
   // stop (the branch lanes of 17 December, after Morrow's check: OR-9648).
-  // Gold the way the company came, it is on the way back, the last of the four and the first of its controls (WayBack).
-  static readonly row = 'li[data-continues]:not(.question-controls) [data-choice], '
-    + 'li.question-controls[data-continues] [data-choice="place:came"]';
+  static readonly row = 'li[data-continues] [data-choice]';
   static async gold(d: MonoDriver, s: MonoInspection): Promise<string | undefined> {
     const row = d.page.locator(this.row).and(d.page.locator(':visible')).first();
     if (s.glance?.acts.some(a => a.continues)) { await row.waitFor({ timeout: 3000 }).catch(() => undefined); }

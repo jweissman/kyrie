@@ -37,8 +37,8 @@ export class MenuCensus {
       get menu() { return QuestionMenu.drawn(page.state.frame, 'here', page.state.open); } };
     return page as unknown as ReaderApp;
   }
-  static html(frame: Frame): string {
-    return renderToStaticMarkup(createElement(WorldStage.View, { app: MenuCensus.app(frame) }));
+  static html(frame: Frame, patch: Partial<AppState> = {}): string {
+    return renderToStaticMarkup(createElement(WorldStage.View, { app: MenuCensus.app(frame, patch) }));
   }
   // The page's menus and rows, read from its markup: each element opened is pushed with whether it is a menu, and each
   // act (a button with data-act, not a glyph) is counted in the menu it stands in, or in the element holding it.

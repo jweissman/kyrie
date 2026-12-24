@@ -1,7 +1,6 @@
 import type { Lens } from '../../../src/presentation/glance-types';
 import type { ReaderApp } from '../reader-app';
 import { Explorer, type Part } from './explorer';
-import { AtHand } from './at-hand';
 import { Pastime } from './pastime';
 import { SceneRail } from './scene-rail';
 import { WorldStage } from './world-stage';
@@ -31,8 +30,11 @@ export class LensHeld {
     const s = app.state, lens = app.lens;
     if (!lens || s.exploring || s.talking || !LensHeld.resting(app) || !LensHeld.holds(app, lens)) { return; }
     const part = LensHeld.parts[lens];
-    if (part) { Explorer.show(app, part); } else { app.setState({ talking: true }); }
+    if (part) { Explorer.show(app, part); app.setState({ carried: true }); } else { app.setState({ talking: true }); }
   }
+  // Whether the scene is told in brief, for the lens's rows: where the player turned it on over what they had read, not
+  // where it came with them to what they have not (GlanceStage.Rest).
+  static brief(app: ReaderApp): boolean { return !!app.state.exploring && !app.state.carried; }
   // The place at rest, its four the question's: no fight, talk, opening, map or page of the place's own over it.
   private static resting(app: ReaderApp): boolean {
     const { frame, outdoors, pending } = app.state, q = frame?.question;
@@ -42,7 +44,8 @@ export class LensHeld {
   private static holds(app: ReaderApp, lens: Lens): boolean {
     switch (lens) {
       case 'places': return !SceneRail.noWayOn(app);
-      case 'things': return AtHand.of(app).length > 0;
+      // As its mark says: a thing with nothing left to do with it is nothing to look at.
+      case 'things': return !('shut' in SceneRail.look(app));
       case 'time': return !!Pastime.wait(app);
       case 'people': return WorldStage.present(app).some(x => x.kind !== 'companion' && !x.state);
     }

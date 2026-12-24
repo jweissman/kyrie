@@ -52,7 +52,7 @@ export class Explorer {
     const lens = part === 'look' ? 'things' : part === 'go' ? 'places' : part === 'wait' ? 'time' : undefined;
     const inner = Object.keys((lens && app.state.frame?.leaf.glance?.lenses?.[lens]?.leaves) ?? {});
     const ways = [...part === 'look' ? GlanceStage.holders(app, 'things') : [], ...inner];
-    app.setState({ exploring: part, hovered: held?.id, kept: part ? false : app.state.kept, keyed: false,
+    app.setState({ exploring: part, carried: undefined, hovered: held?.id, kept: part ? false : app.state.kept, keyed: false,
       focused: undefined, paged: undefined,
       open: held ? [...new Set([...held.opens, ...ways])] : ways.length ? ways : app.state.open });
   }

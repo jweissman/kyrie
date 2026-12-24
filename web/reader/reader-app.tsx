@@ -127,7 +127,8 @@ export interface AppState {
   // What is opened over a place at rest, if anything (see Explorer): the wayfinder, what is at hand, a wait, or
   // everyone here the picture has no room for; and whether what is told in it is what came of something done there
   // (it stays open over what was done to a thing or a wait, and closes on going anywhere).
-  exploring?: Part; kept?: boolean;
+  // carried: it is the lens the player had on already, turned on again over what the engine tells next (LensHeld).
+  exploring?: Part; kept?: boolean; carried?: boolean;
   // What is focused in the lens turned on, outermost first: a thing that did not fit its four, then a run of its acts
   // alike (a riddle's words): see LensFocus.
   focused?: string[];

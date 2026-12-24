@@ -92,6 +92,38 @@ describe('someone who means the company harm', () => {
     expect(marks['place:kind:danger']!.some(l => l.witnesses.some(w => w.aspects.includes('danger')))).toBe(true);
   });
 });
+// Beside a danger's rows the aim's step stands below them, or is the way the company came, the last of the four; it is
+// the aim's step there as at the head of the page (the gold on the deployed page, 28 December: walked back from a
+// listening-room with foes in it, the page's gold was drawn and said on no row to whatever reads the page).
+describe('the aim\'s step beside a danger', () => {
+  const halls = (toward: string) => `
+    Place halls "the halls" is site.
+    Place doors "the hall of doors" is room within halls at 0, 0 underground 1 down.
+    Place hall "the listening-room" is room within halls at 1, 0 underground 1 down.
+    Place well "the well-room" is room within halls at 0, 1 underground 1 down.
+    Place shaft "the shaft" is room within halls at 2, 0 underground 1 down.
+    Passage arch "a low arch" is path between doors and hall.
+    Passage stair "a stair" is path between doors and well.
+    Passage crack "a crack" is path between hall and shaft.
+    Thing door "the low arch" on arch { Tries listening. }
+    Company party "You" of 1 at doors.
+    Person raiser "the man with the black candle" at hall {
+      Role "a grave-robber". Ancestry human. Calling mage. Level 2. Temperament defensive. Lair hall. Pronouns he.
+      Warns "A man stands up.", "'Go back up,' he says." said by raiser.
+    }
+    Objective head when true toward ${toward} "Find {${toward}}.". Goal false.`;
+  for (const [toward, place, row] of [['well', 'the way back', 'place:came'], ['shaft', 'a way on', 'exit:t__shaft']] as const) {
+    it(`is said on its one row, ${place}`, async () => {
+      const t = await Tiny.start(halls(toward), { horizon: ['conflict', 'belongings', 'inhabitants', 'discovery', 'probing'] });
+      t.follow('head');
+      await t.perform('go(t__arch,t__hall)');
+      const html = MenuCensus.html(await Glanced.of(t.session).frame());
+      const said = html.split('<li ').filter(li => li.slice(0, li.indexOf('>')).includes('data-continues'));
+      expect(said.map(li => /data-choice="([^"]*)"/.exec(li)?.[1])).toEqual([row]);
+      expect(said[0]).toContain('--tone-gold');
+    });
+  }
+});
 // With no light and more to do than the page has rows for, no lens is drawn to hold the rest (Surfaces.rail), so the
 // page turns to it itself (OR-10904).
 describe('a place in the pitch dark', () => {

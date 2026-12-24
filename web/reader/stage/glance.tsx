@@ -9,7 +9,6 @@ import type { SceneSubject } from '../../../src/presentation/scene';
 import type { ReaderApp } from '../reader-app';
 import { Typography } from '../../../src/presentation/typography';
 import { MenuModel } from '../../../src/frame/menu-model';
-import { WayBack } from '../../../src/frame/way-back';
 import { Aims } from '../aims';
 import { Words } from '../../../src/presentation/words';
 import { Emphasis } from '../../../src/presentation/emphasis';
@@ -26,6 +25,7 @@ import { NextPull } from './next-pull';
 import { SceneSurface } from './scene-surface';
 import { SceneModel } from '../../../src/presentation/scene';
 import { Pastime } from './pastime';
+import { LensHeld } from './lens-held';
 import { Wayfinder } from './wayfinder';
 import { Scrolled } from './scrolled';
 import { Attention } from './attention';
@@ -126,9 +126,11 @@ export class GlanceStage {
   // and with the lenses in the scene it was told nowhere (the grave spec's statue broken, and nothing said). Each
   // part as the engine tells it, in its order (SceneTold): a lens on (Go, Look, Wait) has the room, so what is drawn
   // at rest alone is not drawn under it, nor the place but by its first paragraph (Mission 21's scenes: the time lens
-  // had sat under five paragraphs at an iPad's height); something done here, the place is drawn only looked about.
+  // had sat under five paragraphs at an iPad's height); something done here, the place is drawn only looked about. Only
+  // where the player turned it on over what they had read: carried on to a place just come to (LensHeld), the place is
+  // told whole under it, or whoever walks on by the compass would read of nowhere they come to, nor who is there.
   static Rest({ app, glance: g }: { app: ReaderApp; glance: Glance }) {
-    const s = app.state, screen = s.frame!.screen, ready = Moments.ready(screen);
+    const s = app.state, screen = s.frame!.screen, ready = Moments.ready(screen), brief = LensHeld.brief(app);
     const col = useRef<HTMLDivElement>(null);
     Scrolled.useCue(col, s.frame);
     Scrolled.useEnd(col, s.frame);
@@ -136,7 +138,7 @@ export class GlanceStage {
     // While an act is answered its words stand in the telling's place, held at its height (HeldPlace), as the other
     // stages draw it (at hand, a thing, a pastime): set over the telling they had pushed it under the rows.
     const working = !!s.pending && !s.exploring;
-    const shown = working ? [] : Told.parts(app).filter(p => !(s.exploring && 'rest' in p && p.rest)
+    const shown = working ? [] : Told.parts(app).filter(p => !(brief && 'rest' in p && p.rest)
       && !(p.kind === 'setting' && p.look && s.exploring !== 'look'));
     return <div className="told-col" data-region="told" ref={col} {...PageFrame.slot('narrative')}>
       {working && <Told.Working pending={{ ...s.pending!, stage: s.stage }} />}
@@ -152,7 +154,7 @@ export class GlanceStage {
       case 'came': return <GlanceStage.Came app={app} came={p.text} />;
       case 'dark': return <p className="dark-note">{p.text}</p>;
       case 'life': return <GlanceStage.Life app={app} life={p} />;
-      case 'setting': return <Told.Setting app={app} part={p} brief={!!s.exploring} />;
+      case 'setting': return <Told.Setting app={app} part={p} brief={LensHeld.brief(app)} />;
       // Said in so many words (the owner's play of 7 November: the opening told the story of the father's cart, and
       // nothing said that it was something to do).
       case 'goal': return <p className="first-goal" data-id="goal"><span className="label">Your first goal</span>
@@ -195,11 +197,7 @@ export class GlanceStage {
     if (!controls.length) { return null; }
     const marks = app.state.frame?.question?.place?.marks ?? {}, gilded = Guidance.shown(app);
     const mark = (c: Choice) => Fold.mark(marks[c.id] ?? [], gilded);
-    // The aim's next step may be the way back (WayBack.last): said on its row as on any other of the four, and so where
-    // a danger on that way takes the first of its colours.
-    const on = gilded && controls.some(c => c.id === WayBack.id
-      && mark(c)?.witnesses.some(w => w.aspects.includes('undertaking')));
-    return <li className="question-controls" data-question="controls" data-continues={on || undefined}>{controls.map(c =>
+    return <li className="question-controls" data-question="controls">{controls.map(c =>
       <ChoiceRow.Act key={c.id} choice={c} draw={draw} quiet={!!c.disabled} className="led-act asked control quiet-row"
         {...ChoiceRow.mark(mark(c))} label={Typography.curl(c.label)} />)}</li>;
   }
@@ -211,10 +209,18 @@ export class GlanceStage {
     const words = RowDepths.words(depth, () => row.label);
     const seen = SecondLook.parts(open, app.state.frame, row.id, { depth, drawn: words, gilded: Guidance.shown(app) });
     // Done here with nothing new to give (Spent, OR-6700): its words grey, as every client draws it.
-    return <li data-question="row" data-condition={Pip.condition({ spent: !!row.spent })}>
+    return <li data-question="row" data-continues={GlanceStage.continues(app, row) || undefined}
+      data-condition={Pip.condition({ spent: !!row.spent })}>
       <ChoiceRow.Act choice={row} draw={draw} shown={n} className="led-act asked"
         {...ChoiceRow.mark(Fold.mark(leaves, Guidance.shown(app)))} {...seen.look ? { look: seen.look } : {}}
         more={seen.more} label={Typography.curl(words)} {...row.note ? { aside: Typography.curl(row.note) } : {}} /></li>;
+  }
+  // Whether a row of the question is the act the aim is carried on by, said on it as on one the glance leads with
+  // (Acts): the way the company came, the last of the four, or a way on beside a danger's rows, which stand first.
+  private static continues(app: ReaderApp, row: Choice): boolean {
+    const led = app.state.frame?.leaf.glance?.acts.find(a => a.continues);
+    if (!led || !Guidance.shown(app)) { return false; }
+    return row.id === led.choice || !!row.command && row.command === (led.command ?? GlanceStage.taken(app, led)?.command);
   }
   // A row's three depths as the engine's question at the place holds them (OR-2223: RowDepths), by its id or, of the
   // four, by the act the glance leads with.
