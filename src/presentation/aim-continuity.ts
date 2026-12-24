@@ -114,7 +114,7 @@ export class AimContinuity {
     }
     // Nor a risk taken at a snare (OR-7768: the pump-room's enchanted object, Orm going first, had been the step), nor
     // a row whose own words risk the one who goes (risks): the gold never carries one, and the lead decides.
-    const off = candidate?.does === 'risk' || this.risks(gold) || this.astray(campaign, screen, { lead, gold, back, eligible })
+    const off = candidate?.does === 'risk' || this.risks(campaign, screen, gold) || this.astray(campaign, screen, { lead, gold, back, eligible })
       || this.aside(campaign, screen, { lead, gold, back, eligible });
     // Its next step across the hex, the map's, which no client draws without one (OR-7280): decided by the lead's step,
     // never by a row the aims pass by (the lead's ruling on OR-8741, 19 December). Nor is a way out toward it gold: the
@@ -427,11 +427,13 @@ export class AimContinuity {
   // A row whose own words ask a fight again before it is joined, one that could be lost or fell the one who goes
   // (Marks.asks): the way down from the back-stone, the halls' foot reckoned hard with the monk who could fall there
   // since the reckoning plays plain blows too (OR-10310), had been gold (GoldBreach's fatal). A drop made safe to go
-  // down (the ore pass, looked down first) stays the step; but not one with something lying in wait below it
-  // (talirawe's ore pass, gone down in gold to whatever that was, with no coming back).
-  private static risks(a: Pick<Promoted, 'marks'> | undefined): boolean {
-    const has = new Set(a?.marks.map(m => m.kind));
-    return !!a?.marks.some(m => m.kind === 'fight' && !!m.ask) || (has.has('one-way') && has.has('lurks'));
+  // down (the ore pass, looked down first) stays the step; but not one with something in wait below it that is beyond
+  // the company (Guarded.over), with no coming back. A fight it should win, however hard, is no reason to turn round,
+  // its row saying what waits: refused, the aim had led talirawe's warrior from the ore pass out of the deep and in again.
+  private static risks(campaign: CampaignView, screen: Screen, a: Pick<Promoted, 'marks' | 'exit'> | undefined): boolean {
+    const has = new Set(a?.marks.map(m => m.kind)), to = screen.exits.find(e => e.id === a?.exit)?.destination.id;
+    return !!a?.marks.some(m => m.kind === 'fight' && !!m.ask)
+      || (has.has('one-way') && has.has('lurks') && !!to && Guarded.over(campaign, to));
   }
   private static aside(campaign: CampaignView, screen: Screen,
     at: { lead: AimLead; gold?: Promoted; back?: Screen['exits'][number]; eligible: Candidate[] }): boolean {
