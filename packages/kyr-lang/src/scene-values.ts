@@ -114,14 +114,15 @@ export class SceneValues {
   // as the parser's own field. Its Kyr, written here from the same, is its twin's words; a row that puts a check
   // (resolve: the dialect's own part) or does what is not all values (success: none) is its Kyr.
   static topic(t: { id: string; with: string; label: string; when: When; says: string; discuss: string[];
-    success?: Change[]; resolve?: string[]; once?: boolean; only?: boolean; otherwise?: string }): string {
-    const kyr = [`Topic ${t.id} with ${t.with} ${JSON.stringify(t.label)} when ${this.words(t.when)}${t.once ? ' once' : ''}`
+    success?: Change[]; resolve?: string[]; once?: boolean; only?: boolean; otherwise?: string;
+    answers?: string }): string {
+    const kyr = [`Topic ${t.id} with ${t.with} ${JSON.stringify(t.label)}${t.answers ? ` answering ${t.answers}` : ''} when ${this.words(t.when)}${t.once ? ' once' : ''}`
       + `${t.only ? ' only' : ''} {`, ...(t.resolve ?? []).map(r => `  ${r}`), `  Says ${JSON.stringify(t.says)}.`,
     ...t.otherwise ? [`  Otherwise ${JSON.stringify(t.otherwise)}.`] : [],
     ...t.discuss.length ? [`  On discuss { ${t.discuss.join(' ')} }`] : [], '}'].join('\n');
     if (!t.success || t.resolve?.length || /\{\w+\}/.test(this.words(t.when))) { return kyr; }
     const value = { id: t.id, name: t.label, description: '', speaker: t.with, topic: true, report: t.says,
-      ...t.once ? { once: true } : {}, ...t.only ? { only: true } : {},
+      ...t.once ? { once: true } : {}, ...t.only ? { only: true } : {}, ...t.answers ? { answers: t.answers } : {},
       ...t.otherwise ? { otherwise: t.otherwise } : {}, parameters: [{ name: 'actor', type: 'group' }, { name: 'site', type: 'place' }],
       requires: { kind: 'and', left: TemplatedPredicates.topic(t.with, false, ModuleParser.predicate),
         right: this.condition(t.when) },
@@ -129,7 +130,8 @@ export class SceneValues {
       // lowers a Topic's discussing (ModuleGrammar.Topic).
       success: PersonParser.told(Guards.read(`Topic ${t.id}`, t.success, new Set(['actor', 'site'])), t.with),
       failure: [], cost: 1, time: 0 } as unknown as Operator & { once: true };
-    return DeclaredLines.padded(ModuleSource.value({ ...t.once ? { field: { field: 'action' as const, value } }
+    // Put once, or an answer, it keeps a latch, which the module's declaring of it adds.
+    return DeclaredLines.padded(ModuleSource.value({ ...t.once || t.answers ? { field: { field: 'action' as const, value } }
       : { action: value }, kyr, provenance: this.of('Topic') }), kyr);
   }
   // A choice of a page's (SceneOptions' act): the parser's own Action, its parts assigned in the order its Kyr writes
@@ -264,9 +266,10 @@ export class SceneValues {
       `Rule ${id} when ${ModuleWriter.predicate(when)} { ${effects.map(e => ModuleWriter.change(e)).join(' ')} }`,
       this.of('Rule'));
   }
-  // A fact asserted or retracted as the dialect writes one (`Assert unlit(pit).`, a glossary's phrase made so, a link's
-  // page opened), as the parser makes it; none where it is anything else.
+  // A fact asserted or retracted, or a measure set, as the dialect writes one (`Assert unlit(pit).`, a glossary's
+  // phrase made so, a link's page opened), as the parser makes it; none where it is anything else.
   static fact(statement: string): Change | undefined {
+    if (/^Set /.test(statement)) { return StatementsInPlace.read(statement.trim())?.[0]; }
     const m = /^(Assert|Retract) (\w+)\(([\w, ]*)\)\.$/.exec(statement.trim());
     if (!m) { return undefined; }
     const args = m[3]!.split(',').map(a => a.trim()).filter(Boolean);

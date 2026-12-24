@@ -9,6 +9,7 @@ import type { Beat, SceneFile } from './scene-types';
 //   ## Ways        the stone steps up into the yard: a stair from the cellar to the yard
 //                  the ford road down into {town}: a road from the yard to the road, 20 minutes, open when <words>
 //                      shut: Morrow stands between you and the ford gate.
+//                  the sack-hoist: a shaft from the loft to the bank, 1 minute
 //   ## Things      (SceneThings: a thing and its states and changes, or an item of a kind of the catalog's)
 // Each lowers to the Place, Passage and Thing the engine holds, a way named by its words.
 export class SceneSets {
@@ -29,7 +30,8 @@ export class SceneSets {
   // `<its words>: a <stair> from <place> to <place>[, 20 minutes][, open when <words>]`.
   private static readonly way = new RegExp(String.raw`^(.+?):\s*an?\s+(\w+)\s+from\s+(.+?)\s+to\s+(.+?)`
     + String.raw`(?:,\s*(\d+)\s+(minutes?|hours?))?(?:,\s*open\s+when\s+(.+))?$`);
-  private static readonly kinds = new Set(['stair', 'road', 'path', 'door', 'gate', 'passage', 'way', 'track']);
+  private static readonly kinds = new Set(['stair', 'road', 'path', 'door', 'gate', 'passage', 'way', 'track',
+    'shaft']);
   private static ways(beats: readonly Beat[], file: SceneFile): string[] {
     const out: { kyr: string[]; line: number }[] = [];
     for (const b of beats) {

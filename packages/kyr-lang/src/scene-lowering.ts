@@ -13,6 +13,7 @@ import { SceneGlossary } from './scene-glossary';
 import { SceneAims } from './scene-aims';
 import { SceneStakes } from './scene-stakes';
 import { SceneClaims } from './scene-claims';
+import { SceneRisks } from './scene-risks';
 import { SceneCounters } from './scene-counters';
 import { SceneHeads } from './scene-heads';
 import { SceneCast } from './scene-cast';
@@ -91,6 +92,11 @@ export class SceneLowering {
       for (const d of glossary?.declared(SceneNames.list(f.front.flags ?? '')) ?? []) {
         declared.set(`flag_${declared.size}`, d);
       }
+      // `harms:`: what a thing of the script's may hurt with, said as a choice's risk is.
+      SceneRisks.harms(f.front, { file: f.file, declared });
+      if (f.front.start && !glossary) { throw new Error(`${f.file}: start: with no glossary to say it in`); }
+      // `start:`: what is so before the first page, in the glossary's phrases.
+      for (const d of glossary?.start(f.front.start ?? '') ?? []) { declared.set(`start_${declared.size}`, d); }
       SceneHeads.glossary = glossary;
       try {
         // The cast in words (## Cast): each a Person, and what is so of them at the start.

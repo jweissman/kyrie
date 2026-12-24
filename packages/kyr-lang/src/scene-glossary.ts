@@ -115,15 +115,30 @@ export class SceneGlossary {
     }
     return out;
   }
+  // What is so from the start, said in the glossary's phrases (front matter's `start:`, `,` apart): each made so before
+  // the first page, as an act would make it (`start: the rope is strung across the steps, his men answer to him`).
+  start(words: string): string[] {
+    return words.split(',').map(w => w.trim()).filter(Boolean).flatMap(w => {
+      const made = this.makes(w, 'party')?.map(s => SceneValues.fact(s));
+      if (!made?.length || !made.every(c => c && c.kind !== 'retract')) {
+        throw new Error(`${this.file}: start: ${w}: ${this.has(w) ? 'more than facts, which nothing can make so'
+          : 'no phrase of the glossary'}`);
+      }
+      return made.map(c => SceneValues.initially(c!));
+    });
+  }
   has(words: string): boolean { return this.phrases.has(SceneGlossary.key(words.replace(/^not\s+/, ''))); }
-  // What making a phrase so writes (its facts asserted, its `not` facts retracted), for whoever; undefined where its
-  // condition is more than facts (a count, a query), which no act can make so.
+  // What making a phrase so writes (its facts asserted, its `not` facts retracted, a measure it says is so much set to
+  // it: `he comes down: at(captain, cellar) and arrivedAt(captain) == watch(clock)`), for whoever; undefined where its
+  // condition is more (at least so many, either of two), which no act can make so.
   makes(words: string, who: string): string[] | undefined {
     const not = /^not\s+/.test(words.trim()), p = this.phrases.get(SceneGlossary.key(words.replace(/^not\s+/, '')));
     if (!p) { return undefined; }
     const literals = p.condition.split(/\s+and\s+/).map(l => l.trim());
     const out: string[] = [];
     for (const l of literals) {
+      const so = /^(\w+\([^()]*\))\s*==\s*(\d+|\w+\([^()]*\))$/.exec(l);
+      if (so && !not) { out.push(`Set ${so[1]} to ${so[2]}.`.replace(/\byou\b/g, who)); continue; }
       const m = /^(not\s+)?(\w+\([^()]*\))$/.exec(l);
       if (!m) { return undefined; }
       if (not && literals.length > 1) { return undefined; }

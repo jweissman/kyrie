@@ -22,13 +22,28 @@ export class SceneRisks {
   static is(item: string): boolean { return this.item.test(item); }
   // The risk an item says, its hazard declared among the module's own (declared) where it is first written.
   static read(item: string, at: { file: string; line: number; declared: Map<string, string> }): Risk {
-    const m = this.item.exec(item)!, harm = this.harm.exec(m[3]!.trim());
+    const m = this.item.exec(item)!;
+    return { member: this.member, role: m[1]!.trim(), hazard: this.made(m[2]!.trim(), m[3]!, { ...at, item }) };
+  }
+  // The harms a script names apart from any choice (front matter's `harms:`, each its words and in parentheses what it
+  // does, as a risk says it: `harms: the falling weight (1d4 unless a dexterity save against 12)`), for its glossary to
+  // say what hurts with one (`hurtsWith(bellrope, risk_falling_weight)`): what stands in a way is then the rules' own.
+  static harms(front: Record<string, string>, at: { file: string; declared: Map<string, string> }): void {
+    for (const entry of SceneNames.list(front.harms ?? '')) {
+      const m = SceneNames.held.exec(entry);
+      if (!m) { throw new Error(`${at.file}: harms: ${entry}: its words, and in parentheses what it does`); }
+      this.made(m[1]!.trim(), m[2]!, { ...at, line: 1, item: entry });
+    }
+  }
+  // The hazard of its words, declared where it is first written; its id.
+  private static made(words: string, does: string, at: { file: string; line: number; declared: Map<string, string>;
+    item: string }): string {
+    const { item } = at, harm = this.harm.exec(does.trim());
     if (!harm) {
       throw new Error(`${at.file}:${at.line}: [${item}]: what the risk does is <dice> [<kind>] unless a <ability> save `
         + 'against <n> (whoever goes first risks a knock in the dark: 1d4 unless a dexterity save against 11)');
     }
     // Named as a check's difficulty is (dc_<name>), by what a page's choice declares: risk_<its words>.
-    const words = m[2]!.trim();
     const id = `risk_${SceneNames.ident(words.replace(/['’]/g, '').replace(/^(an?|the)\s+/i, ''))}`;
     const effect = `Deal (${harm[1]!.replace(/\s+/g, '')}) ${harm[2] ?? 'physical'} damage to ally unless ${harm[3]} `
       + `save against (${harm[4]}).`;
@@ -37,7 +52,7 @@ export class SceneRisks {
     }
     const name = words.charAt(0).toUpperCase() + words.slice(1);
     if (!at.declared.has(id)) { at.declared.set(id, this.hazard(id, name, effect)); }
-    return { member: this.member, role: m[1]!.trim(), hazard: id };
+    return id;
   }
   // The hazard, the parser's own field for its line (ModuleGrammar.HazardDecl); its Kyr its twin's words.
   private static hazard(id: string, name: string, effect: string): string {

@@ -230,17 +230,20 @@ one part's forms; `data/openings/oubliette/opening.scene` is the fullest example
    `facts: id (text), …` (things that can be known), `flags: name, …` (relations of the company, such as
    `ivorDeaf` in `data/openings/adit/opening.scene`), `bound: id (name)` (someone the opening binds from the world),
    `carries: 3 matches` (a count a choice spends), `claims:` (what its people hold true, and who holds it; a fact may
-   refute one or bear it out), and an opening's `gear:`.
+   refute one or bear it out), an opening's `gear:`, `harms: the falling weight (1d4 unless a dexterity save against
+   12)` (the harm a thing of the script's does, said as a choice's risk is), and `start:` (glossary phrases that hold
+   before the first page).
 2. **`## Glossary`**: `<words>: <condition>`, the one place a predicate is written. `you` is the company, or whoever
-   acts. Pages then use the words: `[when the pit is lit]`. A phrase of facts alone is also an act: `(Aled is free)`.
+   acts. Pages then use the words: `[when the pit is lit]`. A phrase of facts alone, or of a measure said to be so much
+   (`arrivedAt(captain) == watch(clock)`), is also an act: `(Aled is free)`.
 3. **`## Stakes`**: the situation, written in words (see §5). From the oubliette:
 
    ```
    MILL HELD: The mill at the ford (at the pit)
-       rats: the rats of the wheel-race; of the race rats; resolved when the rats are down or the rats are routed …
-       means: Aled's iron bar on the wheel-shaft, past the rats; of you; after the rats; resolved when the bar is off the shaft
-       core captain: Captain Morrow in the mill yard, talked round, outwitted, paid or fought; of Morrow; resolved when Morrow is gone
-       turn: Morrow is gone from the mill; when Morrow is gone
+       grate: the pit grate; of Kell; resolved when the grate is forced or you have seen the wheel-pit
+       water: the race; of the sluice; resolved when the race is dry or the bar is off the shaft
+       core captain: Captain Morrow; of Morrow; resolved when Morrow is gone
+       turn: Morrow is gone; when Morrow is gone
        done when you slipped out or you were thrown out or Morrow is gone and you are in the yard
    ```
 
@@ -262,7 +265,9 @@ one part's forms; `data/openings/oubliette/opening.scene` is the fullest example
    you)`, `(+30 gold)`, `(pay Widow Arkle 6 gold)`.
 8. **Beats**: `* when <words>:` lines the page plays itself when they come to hold.
 9. **Talk pages**: `SCENE cavel-rubbing with cavel`, then topics as `> [once] Ask Brother Cavel what the rubbing came
-   off`, speech below, and `(learn bell_borrowing)` to teach (`data/goings-on/factors/cavel.scene`).
+   off`, speech below, and `(learn bell_borrowing)` to teach (`data/goings-on/factors/cavel.scene`). A question that is
+   theirs to put, and not the company's, is `> [id captain_who] [asks] Who you are`, put as they are spoken with; what
+   may be said to it is `> [answers captain_who] Say nothing`, one answer and no more.
 
 A spoken line is tagged by the prose's convention (`says Ysmay`), at the end of its first sentence or where you write
 `(beat)`; a parenthetical says how it is said. On a page shown only in the dark, a line is told only where it is said to

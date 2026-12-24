@@ -10,7 +10,7 @@ interface Said { line: number; acts: SceneAct[] }
 export type Beat =
   | Said & { kind: 'speech'; colon?: true; speaker: string; parentheticals: string[]; words: string; directions: string[];
     guards: string[] }
-  | Said & { kind: 'narration'; text: string; guards: string[] }
+  | Said & { kind: 'narration'; text: string; guards: string[]; link?: string }
   | Said & { kind: 'acts'; link?: string }
   | Said & { kind: 'choice'; guards: string[]; label: string; told: string; directions: string[]; link?: string }
   // A choice under its scene (`* label [bracket] -> link`) and a check's outcome under it (`success: … -> link`).

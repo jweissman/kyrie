@@ -18,7 +18,7 @@ export class SceneProse {
       // So are the sets', but for a way's refusal and a thing's states (descriptions, read as narration).
       if (page.kind === 'GLOSSARY' || page.kind === 'PLACES') { return []; }
       const told = {
-        CAST: /^(?:joins|warns|comes|pleads|arrives|greets(?: again)?(?: when [^:]+)?|farewell):\s*(.+)$/,
+        CAST: /^(?:joins|warns|comes|pleads|arrives|(?:greets(?: again)?|farewell)(?: when [^:]+)?):\s*(.+)$/,
         WAYS: /^shut:\s*(.+)$/,
         THINGS: /^\w+:\s*(.+)$/ }[page.kind as string];
       if (told) {

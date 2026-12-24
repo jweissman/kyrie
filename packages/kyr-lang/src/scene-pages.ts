@@ -193,11 +193,12 @@ export class ScenePages {
     this.unheard(page, at);
     const actor: PageWhere = { ...at, who: 'actor' };
     for (const [i, { choice, beats }] of this.choices(page).entries()) {
-      const h = SceneHeads.guards(choice.guards, head, at.file, choice.line);
+      const q = this.question(choice.guards), h = SceneHeads.guards(q.guards, head, at.file, choice.line);
       const withWho = h.with ?? this.firstSpeaker(beats, at);
       if (!withWho) { throw new Error(`${at.file}:${choice.line}: ${choice.label}: talk with no one (SCENE … with <who>)`); }
       const o = this.outcome(beats, actor, choice.link);
-      const when = [...this.conditions(h, actor, 'party'), ...o.acts.needs];
+      const when = [...q.asks ? [`addressed(${withWho}, actor)`] : [], ...this.conditions(h, actor, 'party'),
+        ...o.acts.needs];
       const id = h.id ?? `${at.page}_${i + 1}`;
       at.origins[id] = { file: at.file, line: choice.line };
       this.unspent([o.acts], at.file, 'a talk');
@@ -205,9 +206,18 @@ export class ScenePages {
       // As values, where all it does is (OR-8393); a check it puts (Resolve) is the dialect's part, still its Kyr.
       this.emit(at, choice.line, SceneValues.topic({ id, with: withWho, label: choice.label,
         when, says: o.told.text || choice.label, discuss: o.success, resolve,
-        ...o.changes ? { success: o.changes } : {}, ...h.once ? { once: true } : {}, ...h.only ? { only: true } : {},
+        ...o.changes ? { success: o.changes } : {}, ...h.once || q.asks ? { once: true } : {},
+        ...h.only ? { only: true } : {}, ...q.answers ? { answers: q.answers } : {},
         ...o.failed.text ? { otherwise: o.failed.text } : {} }));
     }
+  }
+  // A question that is theirs to put, not the company's (`> [id his_price] [asks] His price`: put as they are spoken
+  // with, once, its label how it is noted), and what the company may say to it (`> [answers his_price] Take it`), one
+  // of them and no more (PutQuestions).
+  private static question(guards: readonly string[]): { asks: boolean; answers?: string; guards: string[] } {
+    const answers = guards.map(g => /^answers\s+(\w+)$/.exec(g.trim())?.[1]).find(Boolean);
+    return { asks: guards.some(g => g.trim() === 'asks'), ...answers ? { answers } : {},
+      guards: guards.filter(g => !/^(asks|answers\s+\w+)$/.test(g.trim())) };
   }
   // A line of a talk page before its first `>` choice has no turn to be told in: refused at its line, never lowered
   // to nothing (OR-9181: the store-keeper's refusal, `[when …] *…*` above his talk's one choice, was said nowhere).
